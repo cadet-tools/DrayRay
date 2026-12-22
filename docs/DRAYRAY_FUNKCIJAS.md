@@ -9,8 +9,8 @@ Funkcijas, kas bija vecākās versijās, bet nebija D3. Izvērtēts 2026-12-22.
 | Kalibrācijas saglabāšana | P0 | Neieviest tagad | Ja kamera pakustas, vecā kalibrācija dod nepareizus punktus. Auto kalibrācija ir ātra, un K4 dēļ saglabātos nepareizs slieksnis |
 | Spoguļošana | P0, P1 | Atlikt | Skat. zemāk |
 | Balss komandas | P3 | Atlikt līdz fiziskajai pārbaudei | Skat. zemāk |
-| Vidējais rezultāts | P3 | Pievienot kopā ar jaunajiem šāvēju logiem | Vienkārši aprēķināms, bet logā jāatrod vieta |
-| Loga krāsa katram šāvējam | V5 | Kopā ar jaunajiem šāvēju logiem | Skat. zemāk |
+| Vidējais rezultāts | P3 | **Ieviests 0.14.0** | Ir katrā dalībnieka logā |
+| Loga krāsa katram šāvējam | V5 | **Ieviesta 0.14.0** | Citi toņi, lai nesajauktu ar statusiem |
 | Kustīgi digitālie mērķi | P0 | Atsevišķs posms pēc 1.0.0 | Tas ir cits režīms ar projektoru, nevis pazudusi poga |
 
 ## Spoguļošana
@@ -29,11 +29,9 @@ P3 teksta runai izmanto pārlūka `speechSynthesis`. Latviešu balss ir atkarīg
 
 ![V5](ekranuznemumi/V5_4_saveji_1366.jpg)
 
-Ko pārņemt nākotnes saskarnē:
+Pārņemts versijā 0.14.0 ([dizaina koncepcija](DRAYRAY_DIZAINS.md)):
 
 - Katram dalībniekam sava krāsa loga malai, ne tikai mērķa līnijām.
-- Punktu panelim rezervēta vieta; mazā ekrānā saraujas kameras attēls. **Jau ieviests 0.13.0.**
-- Statuss un „Pabeigts” brīvi redzams, nevis zem pogām. **Jau ieviests 0.13.0.**
+- Punktu panelim rezervēta vieta; mazā ekrānā saraujas kameras attēls.
+- Statuss un „Pabeigts” brīvi redzams, nevis zem pogām.
 - Sarkanais tikai brīdinājumiem un apturēšanai.
-
-Nemainās D3 šūnu sākuma ekrāns, DRY RAY logotips un LV/EN. Krāsu un logu pārbūve ir būtiska dizaina izmaiņa, tāpēc pirms tās Jānim jāparāda makets.

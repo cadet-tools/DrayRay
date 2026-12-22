@@ -8,6 +8,7 @@ Mērķis: līdz 2027. gada janvāra vidum stabila, praktiski aprobējama pamatve
 - Visas versijas saglabātas GitHub.
 - Apstiprināta pamatversija: D3 (`app/`).
 - Versija 0.13.0: statusi, kameras kļūdas, sesiju vadība, pauze, iestatījumu saglabāšana, izkārtojums, LV/EN.
+- Versija 0.14.0: vienota saskarne pēc [dizaina koncepcijas](DRAYRAY_DIZAINS.md).
 
 ## 1. prioritāte: uzticama trāpījumu reģistrācija
 
@@ -25,7 +26,8 @@ Uzdevuma apraksts: [nākamais uzdevums](DRAYRAY_NAKAMAIS_UZDEVUMS.md). Katrai k�
 ## 2. prioritāte: redzami punkti un saprotamas kļūdas
 
 - ~~R1–R4, R6, R8 un K7–K16~~ izdarīts versijā 0.13.0.
-- OpenCV.js un fonti projektā, lai strādā bez interneta.
+- ~~Fonti projektā~~ izdarīts versijā 0.14.0.
+- OpenCV.js projektā, lai strādā bez interneta.
 
 ## 3. prioritāte: fiziskā pārbaude
 
@@ -35,11 +37,11 @@ Uzdevuma apraksts: [nākamais uzdevums](DRAYRAY_NAKAMAIS_UZDEVUMS.md). Katrai k�
 
 ## 4. prioritāte: saskarne
 
-Dizaina pārbūve pēc apstiprinātas koncepcijas ([arhitektūra, 8. sadaļa](DRAYRAY_ARCHITECTURE.md)). Ja līdz janvāra vidum laika nepietiek, šī daļa tiek pārcelta, nevis 1.–3. prioritāte.
+~~Dizaina pārbūve~~ izdarīta versijā 0.14.0. Turpmāk tikai labojumi pēc Jāņa un lietotāju atsauksmēm.
 
 ## Pēc pamatversijas
 
-1. Dalībnieku vārdi, sesiju vēsture un eksports.
+1. Sesiju vēsture un eksports.
 2. Otrs ekrāns projektoram vai tāfelei.
 3. No vecajām versijām: spoguļošana, balss komandas, kustīgie mērķi.
 4. Telefoni ar QR savienošanu.
