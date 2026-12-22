@@ -12,6 +12,23 @@ function opencvReady() {
   return !!(cv && cv.Mat && cv.imread && cv.MatVector && cv.getPredefinedDictionary);
 }
 
+// OpenCV.js nāk no interneta: 'ready' | 'loading' | 'failed'.
+export function opencvState() {
+  if (opencvReady()) return 'ready';
+  return window.opencvFailed ? 'failed' : 'loading';
+}
+
+export function retryOpenCv() {
+  if (opencvState() !== 'failed') return;
+  window.opencvFailed = false;
+  const old = document.querySelector('script[src*="opencv.js"]');
+  const script = document.createElement('script');
+  script.async = true;
+  script.src = old.src;
+  script.onerror = () => { window.opencvFailed = true; };
+  old.replaceWith(script);
+}
+
 function createDetector(cv, dictionary) {
   const params = cv.aruco_DetectorParameters ? new cv.aruco_DetectorParameters() : null;
   const refine = cv.aruco_RefineParameters ? new cv.aruco_RefineParameters(10, 3, true) : null;
@@ -53,7 +70,7 @@ export class OpenCVArucoReader {
 
   isReady() {
     if (!opencvReady()) {
-      this.lastError = 'loading';
+      this.lastError = opencvState();
       return false;
     }
 

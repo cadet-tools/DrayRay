@@ -1,6 +1,9 @@
 import { getFrameData, applyExposureToImageData } from './laser.js';
 import { t } from './i18n.js';
 
+// Bez drošas adreses (localhost vai HTTPS) pārlūks kameru vispār nepiedāvā.
+export const cameraSupported = () => !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+
 export async function listVideoInputs() {
   try {
     const devices = await navigator.mediaDevices.enumerateDevices();
@@ -25,6 +28,7 @@ export async function primePermissions() {
 
 // Teksta atslēga ar iemeslu un nākamo soli (i18n.js).
 export function cameraErrorKey(error) {
+  if (!cameraSupported()) return 'cam.insecure';
   switch (error && error.name) {
     case 'NotAllowedError':
     case 'SecurityError':
@@ -221,13 +225,13 @@ export class CameraController {
       video: { width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 60 } }
     };
     if (deviceId) constraints.video.deviceId = { exact: deviceId };
+    // Telefonā bez izvēlētas kameras lieto aizmugurējo: priekšējā mērķi neredz.
+    else if (window.matchMedia('(pointer:coarse)').matches) constraints.video.facingMode = { ideal: 'environment' };
 
     try {
       this._stopStream();
       this.running = false;
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        throw new Error('getUserMedia nav pieejams');
-      }
+      if (!cameraSupported()) throw new Error('getUserMedia nav pieejams');
       const stream = await navigator.mediaDevices.getUserMedia(constraints);
       if (this.disposed) { stream.getTracks().forEach((t) => t.stop()); return false; }
       this.stream = stream;

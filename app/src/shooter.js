@@ -1,6 +1,6 @@
 import { TARGET_CONFIG } from './config.js';
 import { applyHomography, invert3x3, targetHomographyFromCorners } from './homography.js';
-import { calibrationFromMarkers, drawDetectedMarkers } from './aruco-opencv.js';
+import { calibrationFromMarkers, drawDetectedMarkers, opencvState } from './aruco-opencv.js';
 import { detectLaserInRegion, drawDetectionMask, measureRegionLight, buildRegionGrid, findDeltaSpot, analyzeSpotAt } from './laser.js';
 import { scoreOf, groupStats, seriesSummary } from './scoring.js';
 import { drawDigitalTarget, drawShotTraces } from './digitalTarget.js';
@@ -114,7 +114,7 @@ export class Shooter {
           <button class="icon fullscreen-toggle" type="button" data-i18n-attr="title:win.fullscreen;aria-label:win.fullscreen">${icon('full')}</button>
         </header>
         <div class="view-target">
-          <canvas class="view"></canvas>
+          <canvas class="view" role="img"></canvas>
           <button class="cam-retry hidden" type="button" data-i18n="cam.retry"></button>
           <div class="light-hud" data-i18n-attr="title:light.title">
             <span class="lh-state"></span>
@@ -184,6 +184,7 @@ export class Shooter {
     this.elAvg = root.querySelector('.s-avg');
 
     if (this.name) putRaw(this.nameEl, this.name); else put(this.nameEl, 'person.n', { n: this.index });
+    this._labelView();
     TARGET_CONFIG.targets.forEach((_, i) => {
       const o = document.createElement('option');
       o.value = String(i);
@@ -214,6 +215,8 @@ export class Shooter {
   // Vārds paziņojumiem: dalībnieka ierakstītais vai „Dalībnieks 2”.
   get _label() { return this.name || t('person.n', { n: this.index }); }
 
+  _labelView() { putAttr(this.canvas, 'aria-label', 'win.view', { name: this._label }); }
+
   _toggleDetails(open = this.detailsEl.classList.contains('hidden')) {
     this.detailsEl.classList.toggle('hidden', !open);
     this.detailsBtn.classList.toggle('on', open);
@@ -235,14 +238,23 @@ export class Shooter {
     this.restartBtn.addEventListener('click', () => { this.audio.click(); this._requestRestart(); });
     this.detailsBtn.addEventListener('click', () => { this.audio.click(); this._toggleDetails(); });
     this.modeBtn.addEventListener('click', () => { this.audio.click(); this.toggleMode(); });
-    if (this.fullscreenBtn) this.fullscreenBtn.addEventListener('click', () => { this.audio.click(); this.toggleFullscreen(); });
+    // Aizver „Mērķis un kamera” ar Esc un atgriež fokusu pogai.
+    this.root.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || this.detailsEl.classList.contains('hidden')) return;
+      e.stopPropagation();
+      this._toggleDetails(false);
+      this.detailsBtn.focus();
+    });
+    // iPhone pārlūks pilnekrānu elementam neatbalsta, tāpēc pogu tur nerāda.
+    this.fullscreenBtn.classList.toggle('hidden', !document.fullscreenEnabled);
+    this.fullscreenBtn.addEventListener('click', () => { this.audio.click(); this.toggleFullscreen(); });
     this.targetSelect.addEventListener('change', () => {
       this.audio.click();
       this.changeTarget(Number(this.targetSelect.value));
     });
     this.canvas.addEventListener('click', (e) => { this._toggleDetails(false); this._onCanvasClick(e); });
     // Skaitļi un nosaukumi, ko raksta programma, jāatjauno arī pēc valodas maiņas.
-    this._offLang = onLang(() => { this._refreshScore(); this.render(); });
+    this._offLang = onLang(() => { this._labelView(); this._refreshScore(); this.render(); });
     this.canvas.addEventListener('mousemove', (e) => this._onCanvasHover(e));
     this.canvas.addEventListener('mouseleave', () => this._setHighlight(-1));
   }
@@ -1460,6 +1472,8 @@ export class Shooter {
       case STATE.PAUSED: return ['phase.paused', 'warn', { n, of }];
       default: {
         if (this.mode === 'manual') return ['phase.click', 'warn'];
+        const cv = opencvState();
+        if (cv !== 'ready') return cv === 'failed' ? ['phase.cvFailed', 'bad'] : ['phase.cvLoading', ''];
         const found = this._idList().filter((id) => this.camera.markers.some((m) => m.id === id)).length;
         if (!found) return ['phase.notFound', 'warn'];
         return found < 4 ? ['phase.partial', 'warn', { n: found }] : ['phase.found', ''];

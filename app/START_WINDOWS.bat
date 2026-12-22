@@ -8,7 +8,7 @@ echo  Sausanas simulatora lokalais serveris - NODE
 echo ==================================================
 echo.
 echo Programma NAV japalaiž ar index.html dubultklikski.
-echo Atversies caur: http://127.0.0.1:%PORT%/
+echo Atversies caur: http://localhost:%PORT%/
 echo.
 echo SVARIGI: neaizver so logu, kamer serveris darbojas.
 echo.
@@ -21,7 +21,7 @@ if errorlevel 1 (
   exit /b 1
 )
 
-start "" "http://127.0.0.1:%PORT%/"
+start "" "http://localhost:%PORT%/"
 echo Izmantoju Node serveri: node scripts\local-server.cjs %PORT%
 echo.
 node scripts\local-server.cjs %PORT%
