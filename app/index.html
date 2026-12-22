@@ -166,6 +166,7 @@
       </div>
     </section>
   </main>
+  <span class="app-version" id="appVersion"></span>
 </div>
 
 <!-- ============ TRENIŅA EKRĀNS ============ -->
@@ -194,7 +195,7 @@
         <button data-c="red" data-i18n="red">Sarkans</button>
         <button data-c="green" data-i18n="green">Zaļš</button>
       </div>
-      <label><span class="lbl">IR kanāls <small data-i18n="ir_only">(tikai IR režīmā)</small></span></label>
+      <label><span class="lbl"><span data-i18n="ir_channel">IR kanāls</span> <small data-i18n="ir_only">(tikai IR režīmā)</small></span></label>
       <div class="seg" id="irChannelSeg">
         <button data-ch="auto" class="on">Auto</button>
         <button data-ch="green" data-i18n="green">Zaļš</button>
@@ -217,7 +218,8 @@
       <label><span class="lbl" data-i18n="max_spot">Max. punkta izmērs</span><span class="val-unit"><span class="val" id="spotSizeV">18</span>%</span></label>
       <input type="range" id="spotSize" min="5" max="50" value="18" step="1">
       <button class="primary" id="autoCalibBtn" type="button" data-i18n="autocalib">Auto kalibrācija</button>
-      <div class="status" id="autoCalibStatus" data-i18n="autocalib_status">Salīdzina fonu ar lāzera uzplaiksnījumu un pielāgo detektēšanu.</div>
+      <div class="status" id="autoCalibStatus" data-i18n="autocalib_status">Izmēra fonu bez lāzera un pielāgo detektēšanu.</div>
+      <button class="ghost compact" id="resetPanelBtn" type="button" data-i18n="reset_panel">Atjaunot noklusējumu</button>
     </div>
     <div class="sp-group">
       <h3 data-i18n="guides">Norādes</h3>
@@ -248,6 +250,7 @@
 
   <section class="global-controls" aria-label="Kopējās treniņa vadības pogas">
     <button class="primary" id="startAllBtn" type="button" data-i18n="start_all">Sākt visiem</button>
+    <button class="ghost" id="pauseAllBtn" type="button" disabled>Pauze visiem</button>
     <button class="stop" id="stopAllBtn" type="button" data-i18n="stop_all">Pārtraukt visiem</button>
     <button class="ghost" id="restartAllBtn" type="button" data-i18n="restart_all">Restartēt visiem</button>
   </section>

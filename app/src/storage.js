@@ -1,0 +1,66 @@
+// Lietotāja izvēļu saglabāšana pārlūkā (localStorage), tikai šajā datorā.
+// Auto kalibrācijas rezultātus un mērķa ģeometriju NESAGLABĀ: tie atkarīgi no telpas
+// un kameras novietojuma, tāpēc katrā treniņā jānosaka no jauna.
+
+const KEY = 'dryray_settings_v1';
+
+const int = (v, lo, hi) => (Number.isInteger(v) && v >= lo && v <= hi ? v : undefined);
+const num = (v, lo, hi) => (typeof v === 'number' && v >= lo && v <= hi ? v : undefined);
+const one = (v, list) => (list.includes(v) ? v : undefined);
+const obj = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? v : {});
+const compact = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined));
+
+function cleanPanel(p) {
+  const s = obj(p);
+  return compact({
+    colorMode: one(s.colorMode, ['any', 'red', 'green']),
+    irChannel: one(s.irChannel, ['auto', 'green', 'min', 'max']),
+    threshold: num(s.threshold, 100, 255),
+    refractory: num(s.refractory, 80, 800),
+    cameraExposure: num(s.cameraExposure, 50, 180),
+    glareArea: num(s.glareArea, 5, 30),
+    glareContrast: num(s.glareContrast, 8, 60),
+    spotSize: num(s.spotSize, 5, 50)
+  });
+}
+
+// Bojātas vai vecas vērtības izlaiž, lai tās nevar sabojāt palaišanu.
+export function cleanSaved(raw) {
+  const r = obj(raw), s = obj(r.setup), u = obj(r.ui), p = obj(r.panel);
+  return {
+    setup: compact({
+      shooterCount: int(s.shooterCount, 1, 4),
+      cameraCount: int(s.cameraCount, 1, 4),
+      shotCount: int(s.shotCount, 1, 100),
+      detectionMode: one(s.detectionMode, ['auto', 'manual']),
+      cameraProfile: one(s.cameraProfile, ['webcam', 'ir']),
+      deviceIds: Array.isArray(s.deviceIds)
+        ? s.deviceIds.slice(0, 4).map((d) => (typeof d === 'string' ? d : null))
+        : undefined
+    }),
+    ui: compact({
+      volume: num(u.volume, 0, 100),
+      muted: typeof u.muted === 'boolean' ? u.muted : undefined,
+      guides: typeof u.guides === 'boolean' ? u.guides : undefined
+    }),
+    // Katram kameras tipam savi sliekšņi.
+    panel: { webcam: cleanPanel(p.webcam), ir: cleanPanel(p.ir) }
+  };
+}
+
+export function loadSaved() {
+  try {
+    return cleanSaved(JSON.parse(localStorage.getItem(KEY) || '{}'));
+  } catch (_) {
+    return cleanSaved({});
+  }
+}
+
+export function save(data) {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(data));
+    return true;
+  } catch (_) {
+    return false; // privātais režīms vai pilna krātuve — darbs turpinās bez saglabāšanas
+  }
+}
