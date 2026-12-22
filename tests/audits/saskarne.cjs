@@ -51,7 +51,7 @@ const G = {
       await p.click(`[data-cell="${cell}"]`);
       const vis = await p.$$eval('[data-pane]', (e) => e.filter((x) => x.checkVisibility()).map((x) => x.dataset.pane));
       ok(`šūna „${title}” atver tikai savu paneli`, vis.join() === cell && await text(p, '#detailTitle') === title, vis);
-      ok(`šūna „${title}” ir iezīmēta`, await p.$$eval('[aria-current]', (e) => e.map((x) => x.dataset.cell).join()) === cell);
+      ok(`šūna „${title}” ir iezīmēta`, await p.$$eval('#trainingSetup [aria-current]', (e) => e.map((x) => x.dataset.cell).join()) === cell);
     }
     const path = [];
     while (await p.isVisible('#nextBtn')) { await p.click('#nextBtn'); path.push(await text(p, '#detailNo')); }
@@ -208,7 +208,7 @@ const G = {
     const attrs = () => p.evaluate(() => [...document.querySelectorAll('[title],[aria-label],[placeholder]')].flatMap((e) => ['title', 'aria-label', 'placeholder'].map((a) => e.getAttribute(a))).filter((v) => v && /[āčēģīķļņšūž]/i.test(v)));
     await p.click('#setup [data-lang-set="en"]');
     ok('EN: padomi un apraksti bez latviešu teksta', !(await attrs()).length, await attrs());
-    ok('lapas valoda un nosaukums', await p.evaluate(() => document.documentElement.lang + '|' + document.title) === 'en|DRY RAY — training simulator');
+    ok('lapas valoda un nosaukums', await p.evaluate(() => document.documentElement.lang + '|' + document.title) === 'en|DrayRay — training and education');
     await go(p, 2); await phases(p, '^Ready'); await p.waitForTimeout(300);
     ok('EN treniņā', await text(p, '#appStatus') === 'Everyone is ready. Press “Start all”.' && !(await attrs()).length, [await text(p, '#appStatus'), await attrs()]);
     // Valodas maiņa sērijas laikā nedrīkst neko pārtraukt.
@@ -278,7 +278,7 @@ const G = {
     ok('4 lapas ar 4 kodiem katrā', await p.$$eval('.sheet', (e) => e.map((s) => s.querySelectorAll('.mwrap svg').length).join()) === '4,4,4,4');
     ok('lapa ir A4', await p.$eval('.sheet', (e) => { const r = e.getBoundingClientRect(); return Math.abs(r.width - 793.7) < 1 && Math.abs(r.height - 1122.5) < 1; }));
     await p.click('[data-lang-set="en"]');
-    ok('EN bez latviešu teksta', !/[āčēģīķļņšūž]/i.test(await p.evaluate(() => document.body.innerText)) && (await texts(p, '.sheet .title'))[1] === 'DRY RAY — TARGET 2');
+    ok('EN bez latviešu teksta', !/[āčēģīķļņšūž]/i.test(await p.evaluate(() => document.body.innerText)) && (await texts(p, '.sheet .title'))[1] === 'DrayRay — TARGET 2');
     ok('valodas maiņa lapas nedubulto', (await p.$$('.sheet')).length === 4);
     noErrors(p);
   }

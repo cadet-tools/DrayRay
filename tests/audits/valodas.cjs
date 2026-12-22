@@ -19,19 +19,20 @@ const ok = (name, list) => { if (list.length) bad++; console.log(`${list.length 
   ok('daudzskaitlim ir visas formas', keys.filter((k) => T[k].some((v, i) => typeof v === 'object' && (i ? ['one', 'other'] : ['zero', 'one', 'other']).some((f) => !v[f]))));
   ok('angļu tekstos nav latviešu burtu', keys.filter((k) => forms(T[k][1]).some((s) => /[āčēģīķļņšūž]/i.test(s))));
 
-  const files = ['index.html', 'targets/generator.html', ...fs.readdirSync(path.join(app, 'src')).filter((f) => f !== 'i18n.js').map((f) => `src/${f}`)];
+  const files = ['index.html', 'targets/generator.html', ...fs.readdirSync(path.join(app, 'src'), { recursive: true }).filter((f) => f.endsWith('.js') && f !== 'i18n.js').map((f) => `src/${f}`)];
   const code = files.map(read).join('\n');
-  const isKey = /['":`]((?:app|lang|common|person|target|camera|setup|cell|shooters|shots|mode|cams|bar|all|one|status|cam|phase|win|score|legend|light|set|cal|aruco|toast|dlg|print)\.[a-zA-Z]+)(?=['";`])/g;
+  const isKey = /['":`]((?:app|lang|common|person|target|camera|setup|cell|shooters|shots|mode|cams|bar|all|one|status|cam|phase|win|score|legend|light|set|cal|aruco|toast|dlg|print|edu|task|about|level|shape)\.[a-zA-Z0-9.]+)(?=['";`])/g;
   const used = new Set([...code.matchAll(isKey)].map((m) => m[1]));
   ok('visas lietotās atslēgas ir vārdnīcā', [...used].filter((k) => !T[k]));
   // Saliktas atslēgas: `cell.${solis}`, `${all|one}.poga`.
-  const dynamic = /^(cell|all|one)\./;
+  const dynamic = /^(cell|all|one|edu\.cell|task|about|level|shape)\./;
   ok('vārdnīcā nav lieku atslēgu', keys.filter((k) => !used.has(k) && !dynamic.test(k)));
 
   // Teksti kodā ārpus vārdnīcas (komentāri neskaitās).
   const stray = [];
   for (const f of files) {
-    const body = read(f).replace(/<!--[\s\S]*?-->|\/\*[\s\S]*?\*\/|^\s*\/\/.*$|\s\/\/ .*$/gm, '').replace(/<p id="boot"[\s\S]*?<\/p>/, '');
+    if (f === 'src/edu/questions.js') continue; // abu valodu jautājumus pārbauda izglitiba.cjs
+    const body = read(f).replace('Jānis Eglis', '').replace(/<!--[\s\S]*?-->|\/\*[\s\S]*?\*\/|^\s*\/\/.*$|\s\/\/ .*$/gm, '').replace(/<p id="boot"[\s\S]*?<\/p>/, '');
     body.split('\n').forEach((line) => { if (/[āčēģīķļņšūž]/i.test(line)) stray.push(`${f}: ${line.trim().slice(0, 60)}`); });
   }
   ok('nav tekstu ārpus vārdnīcas', stray);
