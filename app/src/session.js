@@ -5,6 +5,7 @@ import { OpenCVArucoReader } from './aruco-opencv.js';
 import { Shooter } from './shooter.js';
 import { audio } from './audio.js';
 import { runAutoCalibration } from './autoCalib.js';
+import { assignCameraSlots, assignTargets, usedCameraCount } from './assign.js';
 
 export class Session {
   constructor(setup) {
@@ -59,20 +60,26 @@ export class Session {
     this.stopAnnounced = false;
     this.groupCountdownToken = 0;
     this._running = false;
+    this._closed = false;
   }
 
+  // Atgriež false, ja sesija aizvērta, kamēr kameras vēl ieslēdzās.
   async start() {
     await this._createCameras();
+    if (this._closed) return false;
     this.setCameraExposure(this.settings.cameraExposure);
     this._createShooters();
     this._running = true;
     requestAnimationFrame(() => this._loop());
     this._updateOcvStatus();
+    this.refreshStatus();
+    return true;
   }
 
   async _createCameras() {
     const byDevice = new Map();
-    for (let slot = 0; slot < this.setup.cameraCount; slot++) {
+    const count = usedCameraCount(this.setup.shooterCount, this.setup.cameraCount);
+    for (let slot = 0; slot < count && !this._closed; slot++) {
       const devId = this.setup.deviceIds[slot] || null;
       const key = devId || `slot-${slot}`;
       let cam = byDevice.get(key);
@@ -80,25 +87,80 @@ export class Session {
         cam = new CameraController(TARGET_CONFIG);
         cam.profile = this.cameraProfile;          // 'webcam' | 'ir'
         cam.irChannel = this.settings.irChannel;   // auto|green|min|max
-        const ok = await cam.start(devId);
-        if (!ok) setStatus(el('appStatus'), 'Kameras kļūda: ' + cam.error, 'bad');
-        // IR režīmā cieti fiksē ekspozīciju zemā līmenī, lai fons nelec (auto-AGC
-        // izraisītu viltus šāvienus). Fiksācija jau notiek start() iekšienē, bet šeit
-        // to pielietojam ar profila ekspozīcijas līmeni un paziņojam, ja neizdevās.
-        if (ok && this.cameraProfile === 'ir' && this.settings.forceExposureLock) {
-          const locked = await cam.lockCameraControls(this.settings.exposureLevel);
-          if (!cam.manualLocked) {
-            setStatus(el('appStatus'),
-              'IR režīms: kamera neatļauj manuālo ekspozīciju — ieslēdz to kameras draiverī/utilītā, citādi iespējami viltus šāvieni.',
-              'warn');
-          }
-          void locked;
-        }
+        cam.onChange = () => this._onCameraChange();
         byDevice.set(key, cam);
-        this.cameras.push(cam);
+        this.cameras.push(cam); // pirms start(), lai teardown() to vienmēr var izslēgt
+        const ok = await cam.start(devId);
+        if (ok) await this._lockIrExposure(cam);
       }
       this.cameraBySlot[slot] = cam;
     }
+  }
+
+  // IR režīmā cieti fiksē ekspozīciju zemā līmenī, lai fons nelec (auto-AGC
+  // izraisītu viltus šāvienus). Fiksācija jau notiek start() iekšienē, bet šeit
+  // to pielietojam ar profila ekspozīcijas līmeni.
+  async _lockIrExposure(cam) {
+    if (this.cameraProfile !== 'ir' || !this.settings.forceExposureLock) return;
+    await cam.lockCameraControls(this.settings.exposureLevel);
+  }
+
+  _onCameraChange() {
+    if (this._closed) return;
+    this.shooters.forEach((s) => s.onCameraChange());
+    this.refreshStatus();
+  }
+
+  // Atkārtoti ieslēdz pazudušu vai liegtu kameru, saglabājot šāvējus un rezultātus.
+  async retryCamera(cam) {
+    if (this._closed || cam.running || cam.retrying) return;
+    cam.retrying = true;
+    setStatus(el('appStatus'), 'Atjauno kameru…', '');
+    try {
+      const ok = await cam.start(cam.requestedDeviceId);
+      if (this._closed) return;
+      if (ok) {
+        await this._lockIrExposure(cam);
+        this.setCameraExposure(this.settings.cameraExposure);
+      }
+    } finally {
+      cam.retrying = false;
+      this._onCameraChange();
+    }
+  }
+
+  // Galvenā statusa rinda: vispirms problēmas, tad treniņa gaita.
+  refreshStatus() {
+    if (this._closed) return;
+    const node = el('appStatus');
+    const bad = this.cameras.filter((c) => c.error);
+    if (bad.length) {
+      setStatus(node, bad[0].error, 'bad');
+    } else if (this.shooters.some((s) => s.isPaused)) {
+      setStatus(node, 'Pauze. Spied „Turpināt”.', 'warn');
+    } else if (this.shooters.some((s) => s.isLive)) {
+      setStatus(node, 'Treniņš notiek', 'ok');
+    } else if (this.shooters.some((s) => s.isActive)) {
+      setStatus(node, 'Atskaite…', 'ok');
+    } else if (this.shooters.length && this.shooters.every((s) => s.isDone)) {
+      setStatus(node, 'Treniņš pabeigts. Spied „Restartēt visiem”, lai sāktu no jauna.', 'ok');
+    } else if (this.cameraProfile === 'ir' && this.cameras.some((c) => !c.manualLocked)) {
+      setStatus(node,
+        'IR režīms: kamera neatļauj manuālo ekspozīciju — ieslēdz to kameras draiverī/utilītā, citādi iespējami viltus šāvieni.',
+        'warn');
+    } else {
+      setStatus(node, 'Gatavs. Kalibrē mērķus un spied „Sākt”.', 'ok');
+    }
+    this._updatePauseAllBtn();
+  }
+
+  _updatePauseAllBtn() {
+    const btn = el('pauseAllBtn');
+    if (!btn) return;
+    const live = this.shooters.some((s) => s.isLive);
+    const paused = this.shooters.some((s) => s.isPaused);
+    btn.disabled = !live && !paused;
+    btn.textContent = !live && paused ? 'Turpināt visiem' : 'Pauze visiem';
   }
 
   _createShooters() {
@@ -106,15 +168,15 @@ export class Session {
     grid.innerHTML = '';
     grid.dataset.count = String(this.setup.shooterCount);
 
-    const perCam = Math.ceil(this.setup.shooterCount / this.setup.cameraCount);
+    const slots = assignCameraSlots(this.setup.shooterCount, this.setup.cameraCount);
+    const cams = slots.map((slot) => this.cameraBySlot[slot]);
+    const targets = assignTargets(cams, TARGET_CONFIG.targets.length);
 
     for (let i = 0; i < this.setup.shooterCount; i++) {
-      const camIndex = Math.min(this.setup.cameraCount - 1, Math.floor(i / perCam));
-      const slotInCam = i - camIndex * perCam;
-      const camera = this.cameraBySlot[camIndex];
+      const camera = cams[i];
       // Drošais risinājums: katram šāvējam uz vienas kameras savs UNIKĀLS mērķis
       // (Mērķis 1/2/3/4). Lietotājs katram logam var mainīt mērķi.
-      const target = TARGET_CONFIG.targets[slotInCam % TARGET_CONFIG.targets.length];
+      const target = TARGET_CONFIG.targets[targets[i]];
 
       const shooter = new Shooter({
         index: i + 1,
@@ -122,7 +184,9 @@ export class Session {
         target,
         settings: this.settings, // koplietots objekts globālajai sinhronizācijai
         audio,
-        onFinish: (sh) => this._onShooterFinish(sh)
+        onFinish: (sh) => this._onShooterFinish(sh),
+        onState: () => this.refreshStatus(),
+        onRetryCamera: (cam) => this.retryCamera(cam)
       });
       this.shooters.push(shooter);
       grid.appendChild(shooter.root);
@@ -192,6 +256,23 @@ export class Session {
     return runAutoCalibration(this, onStatus);
   }
 
+  // Detektēšanas slīdņi atpakaļ uz izvēlētā kameras tipa noklusējumu.
+  resetDetectionSettings() {
+    const o = (CAMERA_PROFILES[this.cameraProfile] || {}).overrides || {};
+    const def = (key, base) => o[key] ?? base;
+    Object.assign(this.settings, {
+      colorMode: def('colorMode', 'any'),
+      threshold: def('threshold', TARGET_CONFIG.laserThreshold),
+      refractory: TARGET_CONFIG.refractoryMs,
+      glareAreaLimit: def('glareAreaLimit', TARGET_CONFIG.glareAreaLimit),
+      glareContrastMin: def('glareContrastMin', TARGET_CONFIG.glareContrastMin),
+      spotSizeMax: def('spotSizeMax', TARGET_CONFIG.spotSizeMax),
+      deltaMargin: def('deltaMargin', TARGET_CONFIG.deltaMargin ?? 0)
+    });
+    this.setIrChannel((CAMERA_PROFILES[this.cameraProfile] || {}).irChannel ?? 'auto');
+    this.setCameraExposure(def('cameraExposure', TARGET_CONFIG.cameraExposure));
+  }
+
   setShotCount(n) {
     this.settings.shotCount = n;
     this.shooters.forEach((s) => s.setShotCount(n));
@@ -201,19 +282,33 @@ export class Session {
     this.stopAnnounced = false;
     const ready = this.shooters.filter((s) => s.armForGroupCountdown());
     if (!ready.length) {
-      setStatus(el('appStatus'), 'Neviens šāvējs nav kalibrēts / gatavs', 'warn');
+      if (this.shooters.some((s) => s.isActive)) return; // treniņš jau notiek
+      if (this.cameras.some((c) => c.error)) { this.refreshStatus(); return; }
+      setStatus(el('appStatus'), 'Neviens šāvējs nav gatavs. Parādi kamerai mērķus.', 'warn');
       return;
     }
     const token = ++this.groupCountdownToken;
-    setStatus(el('appStatus'), `Kopējā atskaite — ${ready.length} šāvēji`, 'ok');
+    const total = this.shooters.length;
+    setStatus(el('appStatus'),
+      ready.length < total ? `Atskaite: gatavi ${ready.length} no ${total}` : 'Atskaite…',
+      ready.length < total ? 'warn' : 'ok');
     audio.countdown(this.settings.countdownFrom, {
+      isCancelled: () => this._closed || token !== this.groupCountdownToken || !ready.some((s) => s.isCountdown),
       onTick: (num) => { if (token === this.groupCountdownToken) ready.forEach((s) => s.showCountdown(num)); },
       onFire: () => { if (token === this.groupCountdownToken) ready.forEach((s) => s.goLive()); }
     });
   }
 
+  // Aptur visus, kas šauj; ja visi jau pauzē, turpina.
+  togglePauseAll() {
+    const live = this.shooters.filter((s) => s.isLive);
+    if (live.length) live.forEach((s) => s.pause());
+    else this.shooters.filter((s) => s.isPaused).forEach((s) => s.resume());
+  }
+
   stopAll() {
     this.groupCountdownToken += 1;
+    if (!this.shooters.some((s) => s.isActive)) { this.refreshStatus(); return; }
     this.shooters.forEach((s) => s.stopEarly());
     setStatus(el('appStatus'), 'Treniņš pārtraukts', 'warn');
   }
@@ -222,11 +317,14 @@ export class Session {
     this.stopAnnounced = false;
     this.groupCountdownToken += 1;
     this.shooters.forEach((s) => s.restart());
-    setStatus(el('appStatus'), 'Visi šāvēji restartēti', '');
+    if (!this.cameras.some((c) => c.error)) setStatus(el('appStatus'), 'Visi šāvēji restartēti', '');
   }
 
   teardown() {
+    this._closed = true;
     this._running = false;
+    this.groupCountdownToken += 1;
+    this.shooters.forEach((s) => s.dispose());
     this.cameras.forEach((c) => c.stop());
   }
 

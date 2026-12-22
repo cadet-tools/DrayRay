@@ -22,6 +22,25 @@ export async function primePermissions() {
   }
 }
 
+// Lietotājam saprotams paziņojums ar nākamo soli.
+export function cameraErrorText(error) {
+  switch (error && error.name) {
+    case 'NotAllowedError':
+    case 'SecurityError':
+      return 'Kamerai nav atļaujas. Atļauj to pārlūka adreses joslā un spied „Atjaunot kameru”.';
+    case 'NotFoundError':
+    case 'OverconstrainedError':
+      return 'Kamera nav atrasta. Pievieno to un spied „Atjaunot kameru”.';
+    case 'NotReadableError':
+    case 'AbortError':
+      return 'Kamera ir aizņemta. Aizver citas programmas, kas to lieto, un spied „Atjaunot kameru”.';
+    default:
+      return 'Kameru neizdevās ieslēgt. Pārbaudi savienojumu un spied „Atjaunot kameru”.';
+  }
+}
+
+const CAMERA_LOST = 'Kamera atvienota. Pievieno to un spied „Atjaunot kameru”.';
+
 // Viena fiziska kamera. Vienu CameraController var koplietot vairāki šāvēji
 // (kad 1 kamera detektē vairākus mērķus).
 export class CameraController {
@@ -49,6 +68,9 @@ export class CameraController {
     this.markers = [];
     this.frameData = null;
     this.error = '';
+    this.requestedDeviceId = null; // ko prasīja lietotājs (atjaunošanai)
+    this.disposed = false;         // sesija aizvērta — vēlu atvērtu straumi uzreiz izslēdz
+    this.onChange = null;          // sesija: kamera pazuda vai atjaunota
     this.exposureGain = 1;
     this.track = null;            // aktīvais video celiņš (īstai ekspozīcijas vadībai)
     this.manualLocked = false;    // vai izdevās fiksēt īsto ekspozīciju (nevis tikai programmatūras gain)
@@ -195,20 +217,28 @@ export class CameraController {
   }
 
   async start(deviceId) {
+    this.requestedDeviceId = deviceId || null;
     const constraints = {
       video: { width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 60 } }
     };
     if (deviceId) constraints.video.deviceId = { exact: deviceId };
 
     try {
-      if (this.stream) this.stream.getTracks().forEach((t) => t.stop());
-      this.stream = await navigator.mediaDevices.getUserMedia(constraints);
+      this._stopStream();
+      this.running = false;
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        throw new Error('getUserMedia nav pieejams');
+      }
+      const stream = await navigator.mediaDevices.getUserMedia(constraints);
+      if (this.disposed) { stream.getTracks().forEach((t) => t.stop()); return false; }
+      this.stream = stream;
       this.video.srcObject = this.stream;
       await this.video.play();
 
       const track = this.stream.getVideoTracks()[0];
       this.label = track ? track.label : '';
       this.track = track || null;
+      if (track) track.addEventListener('ended', () => this._onTrackEnded(track));
       this.deviceId = deviceId || (track && track.getSettings ? track.getSettings().deviceId : null);
       try { this.camCaps = track && track.getCapabilities ? track.getCapabilities() : null; } catch (_) { this.camCaps = null; }
       // Fiksē balto balansu/fokusu un (ja iespējams) īsto ekspozīciju, lai fons nelec.
@@ -220,14 +250,34 @@ export class CameraController {
       this.processCanvas.width = this.config.processWidth;
       this.processCanvas.height = Math.round(this.config.processWidth * vh / vw);
 
+      if (this.disposed) { this._stopStream(); return false; }
       this.running = true;
       this.error = '';
       return true;
     } catch (error) {
-      this.error = error.message || String(error);
+      console.warn('Kamera:', error);
+      this._stopStream();
+      this.error = cameraErrorText(error);
       this.running = false;
       return false;
     }
+  }
+
+  // Pārlūks ziņo, ka kamera pazudusi (atvienots vads, atņemta atļauja).
+  _onTrackEnded(track) {
+    if (this.disposed || track !== this.track) return;
+    this.running = false;
+    this.frameData = null;
+    this.markers = [];
+    this._markerSmooth.clear();
+    this.manualLocked = false;
+    this.error = CAMERA_LOST;
+    if (this.onChange) this.onChange(this);
+  }
+
+  _stopStream() {
+    if (this.stream) this.stream.getTracks().forEach((t) => t.stop());
+    this.stream = null;
   }
 
   _readFrame(ctx, canvas) {
@@ -311,7 +361,8 @@ export class CameraController {
   }
 
   stop() {
-    if (this.stream) this.stream.getTracks().forEach((t) => t.stop());
+    this.disposed = true;
+    this._stopStream();
     this.running = false;
   }
 }

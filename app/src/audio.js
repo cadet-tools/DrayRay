@@ -102,11 +102,13 @@ export class AudioEngine {
   }
 
   // Atskaite: īsi pīkstieni (3, 2, 1), garāks pīkstiens = „Uguni!”.
-  countdown(from, { onTick, onFire } = {}) {
+  // isCancelled: ja atgriež true, atskaite klusi beidzas (bez pīkstieniem un onFire).
+  countdown(from, { onTick, onFire, isCancelled } = {}) {
     this.resume();
     return new Promise((resolve) => {
       let n = from;
       const step = () => {
+        if (isCancelled && isCancelled()) { resolve(); return; }
         if (n > 0) {
           this.countBeep(false);
           if (onTick) onTick(n);
