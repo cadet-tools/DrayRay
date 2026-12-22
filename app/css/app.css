@@ -1,410 +1,368 @@
 /* ============================================================
-   DRY RAY — Tactical Dry-Fire Training System
-   Apvienots: ejošā simulatora loģika + V6 taktiskais dizains
-   + jauna heksagonāla sākuma izvēlne.
+   DRY RAY saskarne. Principi: docs/DRAYRAY_DIZAINS.md
+   Sarkans = zīmols, navigācijas šūnas un apturēšana. Zaļš = sākt / gatavs.
+   Dalībnieka krāsa (--sh) nekad nenozīmē statusu.
    ============================================================ */
-:root{
-  --bg:#0B0E0F;
-  --panel:#020303;
-  --panel2:#0d1213;
-  --ink:#f4f4ef;
-  --muted:#a9aaa3;
-  --dim:#777b76;
-  --red:#e20000;
-  --red2:#ff1717;
-  --redDark:#850000;
-  --green:#777a65;
-  --ok:#36d399;
-  --warn:#ffb020;
-  --bad:#ff2a22;
-  --blue:#1f9bff;
-  --line:#263031;
-  --line2:#ff1616;
-  --input:#12191b;
-  --font-ui:"Oswald","Bahnschrift Condensed","Aptos Condensed","Arial Narrow","Roboto Condensed",Arial,sans-serif;
-  --font-text:Inter,"Segoe UI",Arial,sans-serif;
-  --pad:clamp(8px,1.05vw,18px);
-  --gap:clamp(8px,.95vw,16px);
-  --cut:12px;
-  --btn-h:clamp(30px,3.35vh,42px);
-  --mini-h:clamp(27px,3vh,36px);
-}
-*{box-sizing:border-box}
-html,body{min-height:100%;margin:0;background:var(--bg);color:var(--ink)}
-html{font-size:14px}
-body{font-family:var(--font-text);overflow-x:hidden;background:var(--bg)}
-.hidden{display:none!important}
-button,a,select,input{-webkit-tap-highlight-color:transparent}
-button,select,input{font:inherit}
-button{appearance:none;border:0;margin:0;padding:0;background:transparent;color:inherit;cursor:pointer}
-button:disabled{cursor:not-allowed;opacity:.45}
-button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:3px}
-img{user-select:none;-webkit-user-drag:none}
+@font-face{font-family:Oswald;src:url(../assets/fonts/oswald-latin-ext-wght-normal.woff2) format("woff2");font-weight:200 700;font-display:swap;unicode-range:U+0100-02FF,U+1E00-1EFF}
+@font-face{font-family:Oswald;src:url(../assets/fonts/oswald-latin-wght-normal.woff2) format("woff2");font-weight:200 700;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Inter;src:url(../assets/fonts/inter-latin-ext-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-02FF,U+1E00-1EFF}
+@font-face{font-family:Inter;src:url(../assets/fonts/inter-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
 
-/* ---------- Taktiskais slīpo stūru rāmis (octagon) ----------
-   Rāmis tiek zīmēts ar pseudo-elementiem; saturs NETIEK griezts nost. */
-button,.card,.shooter,.app-title,.settings-panel,.shot-catalog,.assign-item,.slot{
-  --frame-bg:#030303;
-  --frame-edge:var(--line2);
-  --frame-cut:var(--cut);
-  --frame-line:2px;
-  position:relative;
-  isolation:isolate;
+:root{
+  --bg:#0a0d0e;
+  --surface:#111617;
+  --surface-2:#1a2122;
+  --line:#2c3638;
+  --line-2:#4a585b;
+  --ink:#f3f4f0;
+  --muted:#a9b3b0;
+  --brand:#e10600;
+  --brand-dim:#260a0a;
+  --go:#35c486;
+  --go-ink:#04140d;
+  --warn:#ffb020;
+  --bad:#ff6257;
+  --display:Oswald,"Arial Narrow",sans-serif;
+  --text:Inter,"Segoe UI",Arial,sans-serif;
+  --gap:12px;
+  --pad:clamp(10px,1.2vw,20px);
+  --btn-h:40px;
 }
-button::before,button::after,
-.card::before,.card::after,
-.shooter::before,.shooter::after,
-.app-title::before,.app-title::after,
-.settings-panel::before,.settings-panel::after,
-.shot-catalog::before,.shot-catalog::after,
-.assign-item::before,.assign-item::after,
-.slot::before,.slot::after{
-  content:"";position:absolute;inset:0;pointer-events:none;
-  clip-path:polygon(var(--frame-cut) 0,calc(100% - var(--frame-cut)) 0,100% var(--frame-cut),100% calc(100% - var(--frame-cut)),calc(100% - var(--frame-cut)) 100%,var(--frame-cut) 100%,0 calc(100% - var(--frame-cut)),0 var(--frame-cut));
+@media (pointer:coarse){:root{--btn-h:44px}}
+
+*{box-sizing:border-box}
+html{color-scheme:dark}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink)}
+body{font:400 14px/1.45 var(--text);overflow-x:hidden}
+.hidden{display:none!important}
+h1,h2,h3,h4,p,ol,dl,dd{margin:0;padding:0}
+h1,h2{font-family:var(--display);font-weight:500;letter-spacing:.04em;text-transform:uppercase;line-height:1.3}
+h1{font-size:22px}
+h2{font-size:20px}
+h3,h4{font-size:14px;font-weight:600;line-height:1.4}
+h4{font-weight:500}
+button,select,input{font:inherit;color:inherit}
+.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:square}
+.hint{color:var(--muted);font-size:14px;max-width:62ch}
+.boot{max-width:520px;margin:20vh auto;padding:0 20px;font-size:16px;color:var(--muted)}
+
+/* ---------- Nošķelto stūru forma (no D3) ---------- */
+button,.detail,.dialog,.toast{
+  --cut:8px;--edge:var(--line-2);--fill:var(--surface);--w:1px;
+  --shape:polygon(var(--cut) 0,calc(100% - var(--cut)) 0,100% var(--cut),100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,var(--cut) 100%,0 calc(100% - var(--cut)),0 var(--cut));
+  position:relative;isolation:isolate;
 }
-button::before,.card::before,.shooter::before,.app-title::before,.settings-panel::before,.shot-catalog::before,.assign-item::before,.slot::before{z-index:-2;background:var(--frame-edge)}
-button::after,.card::after,.shooter::after,.app-title::after,.settings-panel::after,.shot-catalog::after,.assign-item::after,.slot::after{z-index:-1;inset:var(--frame-line);background:var(--frame-bg)}
+button::before,button::after,.detail::before,.detail::after,.dialog::before,.dialog::after,.toast::before,.toast::after{
+  content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;background:var(--edge);clip-path:var(--shape)}
+button::after,.detail::after,.dialog::after,.toast::after{inset:var(--w);z-index:-1;background:var(--fill)}
 
 /* ---------- Pogas ---------- */
 button{
-  --frame-bg:#050505;--frame-edge:var(--red2);--frame-cut:9px;
-  min-height:var(--btn-h);padding:0 clamp(10px,.9vw,18px);
-  display:inline-grid;place-items:center;color:var(--ink);
-  font-family:var(--font-ui);font-weight:700;font-size:clamp(10px,.78vw,14px);
-  line-height:1;letter-spacing:clamp(.045em,.22vw,.14em);text-transform:uppercase;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:var(--btn-h);min-width:0;padding:0 14px;border:0;background:none;cursor:pointer;
+  font-weight:600;line-height:1.2;text-align:center;
 }
-button.primary{--frame-bg:var(--red);--frame-edge:var(--red2);color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.45)}
-button.stop{--frame-bg:var(--red);--frame-edge:var(--red2);color:#fff}
-button.ghost{--frame-bg:#030303;--frame-edge:var(--red2);color:#fff}
-button.ghost.on{--frame-bg:#160405;--frame-edge:var(--red2);color:#fff;box-shadow:0 0 20px rgba(226,0,0,.16)}
-button:hover{filter:brightness(1.14)}
-button.big{width:100%;min-height:clamp(42px,5vh,54px);font-size:clamp(14px,1.12vw,19px)}
-button.compact{min-height:var(--mini-h);padding-inline:clamp(8px,.7vw,14px);font-size:clamp(9px,.68vw,12px)}
+button:hover:not(:disabled){--edge:var(--ink)}
+button:active:not(:disabled){--fill:var(--surface-2)}
+button:disabled{cursor:not-allowed;color:#77827f;--edge:var(--line)}
+button.on{--fill:var(--ink);--edge:var(--ink);color:var(--bg)}
+button.go{--fill:var(--go);--edge:var(--go);color:var(--go-ink)}
+button.go:hover:not(:disabled){--fill:#52d79c;--edge:#52d79c}
+button.go:disabled{--fill:var(--surface);--edge:var(--line);color:#77827f}
+button.danger:not(:disabled){--edge:var(--brand);--fill:var(--brand-dim)}
+button.danger:hover:not(:disabled){--fill:var(--brand)}
+button.icon{width:var(--btn-h);padding:0;flex:none}
+:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.detail:focus{outline:none}
 
 /* ---------- Ievades ---------- */
-input[type=number],select{
-  background:var(--input);color:var(--ink);border:1px solid rgba(255,255,255,.13);border-radius:0;
-  min-height:var(--mini-h);padding:0 10px;font-size:13px;font-weight:700;min-width:0;width:100%;
-}
-select{appearance:none;text-transform:uppercase;font-family:var(--font-ui);letter-spacing:.06em}
-input[type=number]{font-family:var(--font-text)}
-input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
-input[type=number]{-moz-appearance:textfield}
-input::placeholder{color:#7d8583}
-input[type=range]{width:100%;accent-color:var(--red2);height:5px;margin:0}
-label{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:8px 0 5px;font-size:13px;color:#e9ece8}
-small{font-size:11px;color:var(--muted);font-weight:500;text-transform:none;letter-spacing:0}
-.hint{margin:.5rem 0 0;color:var(--muted);font-size:clamp(11px,.74vw,13px);line-height:1.32;text-transform:none}
-.status{font-weight:800}
-.status.ok{color:var(--ok)}.status.warn{color:var(--warn)}.status.bad{color:var(--bad)}
-.val-unit,.val{font-weight:900;color:#fff}
+input[type=number],input[type=text],select{
+  width:100%;min-width:0;min-height:var(--btn-h);padding:0 12px;background:var(--bg);border:1px solid var(--line-2);border-radius:0}
+select{appearance:none;padding-right:34px;text-overflow:ellipsis;cursor:pointer;
+  background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);
+  background-position:calc(100% - 17px) 55%,calc(100% - 12px) 55%;background-size:5px 5px;background-repeat:no-repeat}
+select:disabled{color:#77827f;border-color:var(--line);cursor:not-allowed}
+option{background:var(--surface);color:var(--ink)}
+input[type=number]{appearance:textfield}
+input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{appearance:none;margin:0}
+input::placeholder{color:#8b9694}
+input[aria-invalid=true]{border-color:var(--bad)}
+.field-error{color:var(--bad);font-weight:500}
+input[type=range]{--fill:50%;appearance:none;display:block;width:100%;height:28px;margin:0;background:none;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:4px;background:linear-gradient(90deg,var(--ink) var(--fill),var(--line-2) var(--fill))}
+input[type=range]::-moz-range-track{height:4px;background:var(--line-2)}
+input[type=range]::-moz-range-progress{height:4px;background:var(--ink)}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:18px;height:18px;margin-top:-7px;background:var(--ink);border:0;transform:rotate(45deg)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;background:var(--ink);border:0;border-radius:0;transform:rotate(45deg)}
+.choices{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}
+.choices button{padding-inline:6px}
+.custom-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
 
-.chooser,.seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(40px,1fr));gap:7px;min-width:0}
-.chooser button,.seg button{min-height:var(--mini-h);padding-inline:6px;font-size:clamp(10px,.75vw,13px)}
-.chooser button.on,.seg button.on{--frame-bg:var(--red);--frame-edge:var(--red2);color:#fff}
-.custom-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px;margin-top:8px;min-width:0}
-.device-selects{display:grid;gap:7px;margin-top:8px}
-.device-row{display:grid;gap:3px;color:var(--muted);font-size:12px}
-.device-row span{font-size:11px;text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+/* ---------- Statusi: krāsa kopā ar zīmi ---------- */
+.status{font-weight:500}
+.status:empty{display:none}
+.status::before{display:inline-block;margin-right:.5em;font-weight:700}
+.status.live::before{content:"●";color:var(--go)}
+.status.ok::before{content:"✓";color:var(--go)}
+.status.warn::before{content:"!";color:var(--warn)}
+.status.bad::before{content:"✕";color:var(--bad)}
+.status.warn{color:var(--warn)}
+.status.bad{color:var(--bad)}
+
+/* ---------- Dalībnieka zīme ---------- */
+.badge{display:inline-grid;place-items:center;flex:none;width:32px;height:32px;background:var(--sh);color:#071012;
+  font:600 20px/1 var(--display);clip-path:polygon(22% 0,78% 0,100% 50%,78% 100%,22% 100%,0 50%)}
+
+/* ---------- Augšējā josla ---------- */
+.topbar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:var(--gap)}
+.logo{display:block;width:auto;height:42px}
+.lang{display:flex;gap:4px;justify-self:end}
+.lang button{--edge:transparent;--fill:transparent;min-width:44px;padding:0 8px;color:var(--muted)}
+.lang button.on{--fill:var(--surface-2);--edge:var(--line-2);color:var(--ink)}
 
 /* ============================================================
-   SĀKUMA IZVĒLNE — DRY RAY HUB
+   SĀKUMA EKRĀNS
    ============================================================ */
-.menu{min-height:100dvh;padding:clamp(10px,1.4vw,22px);display:grid;grid-template-rows:auto minmax(0,1fr);gap:clamp(10px,1.5vh,20px);background:var(--bg)}
+.setup{min-height:100dvh;padding:var(--pad);display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:var(--gap)}
+.setup-main{--hx:clamp(150px,min(16vw,calc((100dvh - 250px)/2.72)),270px);
+  display:grid;grid-template-columns:auto minmax(0,560px);align-items:center;justify-content:center;gap:clamp(24px,5vw,96px)}
 
-.menu-topbar{display:grid;grid-template-columns:minmax(180px,1fr) auto minmax(120px,1fr);align-items:center;gap:16px}
-.brand{display:flex;align-items:center;min-width:0;text-decoration:none}
-.brand img{display:block;width:min(46vw,clamp(190px,20vw,330px));height:auto;object-fit:contain}
-.menu-title{justify-self:center;font-family:var(--font-ui);font-weight:700;font-size:clamp(24px,2.05vw,39px);
-  line-height:1;letter-spacing:.27em;text-transform:uppercase;color:#fff;white-space:nowrap}
-.lang-toggle{justify-self:end;display:flex;align-items:center;gap:8px;font-family:var(--font-ui);font-weight:700}
-.lang-toggle .lang{min-height:0;padding:4px 8px;background:transparent;border:0;color:var(--dim);
-  font-size:clamp(12px,1vw,16px);letter-spacing:.16em;filter:none}
-.lang-toggle .lang::before,.lang-toggle .lang::after{display:none}
-.lang-toggle .lang.on{color:#fff}
-.lang-toggle .lang:hover{color:#fff;filter:none}
-.lang-sep{color:var(--dim)}
+/* Sešas vienādas šūnas ap DR zīmi, kā Jāņa maketā design/DIZAINS.pptx */
+.ring{--hy:calc(var(--hx)*.866);--g:8px;--dx:calc(var(--hx)*.75 + var(--g));--dy:calc((var(--hy) + var(--g))/2);
+  position:relative;width:calc(var(--dx)*2 + var(--hx));height:calc(var(--dy)*4 + var(--hy))}
+.hex{--shape:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);--edge:var(--brand);--fill:var(--surface);--w:2px;
+  position:absolute;left:calc(50% - var(--hx)/2 + var(--x,0px));top:calc(50% - var(--hy)/2 + var(--y,0px));
+  width:var(--hx);height:var(--hy);padding:0 14%;flex-direction:column;gap:2px}
+.hex--top{--y:calc(var(--dy)*-2)}
+.hex--bottom{--y:calc(var(--dy)*2)}
+.hex--ul{--x:calc(var(--dx)*-1);--y:calc(var(--dy)*-1)}
+.hex--ur{--x:var(--dx);--y:calc(var(--dy)*-1)}
+.hex--ll{--x:calc(var(--dx)*-1);--y:var(--dy)}
+.hex--lr{--x:var(--dx);--y:var(--dy)}
+.hex-no{font:500 14px/1.2 var(--display);color:var(--muted)}
+.hex-label{font:500 clamp(14px,calc(var(--hx)*.088),20px)/1.25 var(--display);letter-spacing:.03em;text-transform:uppercase}
+[data-cur]{white-space:nowrap}
+.hex-value{font-size:14px;font-weight:500;color:var(--muted);line-height:1.3}
+.hex:hover:not(:disabled){--fill:var(--brand-dim);--edge:var(--brand)}
+.hex.on{--fill:var(--brand);--edge:var(--brand);color:#fff}
+.hex.on .hex-no,.hex.on .hex-value{color:#fff}
+.hex--quiet{--edge:var(--line-2)}
+.hex--quiet:hover:not(:disabled){--fill:var(--surface-2);--edge:var(--ink)}
+.hex--go{--fill:var(--go);--edge:var(--go);color:var(--go-ink)}
+.hex--go:hover:not(:disabled){--fill:#52d79c;--edge:#52d79c}
+.hex--go .hex-value{color:var(--go-ink)}
+.hex--go .hex-label{font-size:clamp(16px,calc(var(--hx)*.105),24px)}
+.hex:focus-visible{outline:none;--edge:#fff;--w:4px}
+.ring-core{position:absolute;left:50%;top:50%;width:calc(var(--hx)*.68);height:auto;transform:translate(-50%,-50%);pointer-events:none}
 
-/* HUB izkārtojums */
-.hub{display:grid;gap:clamp(10px,1.22vw,22px);align-content:center;min-height:0;position:relative;
-  grid-template-columns:minmax(0,1.04fr) minmax(0,.84fr) minmax(0,1.04fr) minmax(0,.84fr) minmax(0,1.04fr);
-  grid-template-rows:minmax(112px,.82fr) minmax(128px,.96fr) minmax(112px,.82fr) minmax(116px,.58fr);
-  grid-template-areas:
-    "tl  ml  title  mr  tr"
-    "tl  ml  core   mr  tr"
-    "bl  ll  launch lr  br"
-    "assign assign assign assign assign";
-}
-.slot{--frame-bg:rgba(6,8,9,.96);--frame-edge:var(--red2);--frame-line:2px;display:grid;min-width:0;min-height:0}
-.slot-in{padding:clamp(12px,1.2vw,20px);display:flex;flex-direction:column;gap:8px;min-width:0;min-height:0;justify-content:center}
-.slot h2{font-family:var(--font-ui);font-size:clamp(14px,1.15vw,21px);line-height:1;margin:0;
-  letter-spacing:.14em;text-transform:uppercase;color:#fff;font-weight:600}
-.slot .hint{margin-top:4px}
+.detail{--cut:16px;--edge:var(--line);display:flex;flex-direction:column;gap:16px;min-height:min(440px,60vh);padding:clamp(18px,2vw,28px);scroll-margin-top:12px}
+.detail>h2{display:flex;align-items:baseline;gap:10px;font-size:24px}
+.step{color:var(--brand);filter:brightness(1.25)}
+.pane{display:flex;flex-direction:column;gap:10px}
+.pane>h3:not(:first-child){margin-top:8px}
+.names{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.name-row{display:flex;align-items:center;gap:8px;min-width:0}
+.device-selects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.device-selects:empty{display:none}
+.device-row{display:grid;gap:4px;min-width:0;color:var(--muted)}
+.device-row select{color:var(--ink)}
+.next{align-self:flex-end;margin-top:auto}
 
-.bar--tl{grid-area:tl}.bar--tr{grid-area:tr}.bar--bl{grid-area:bl}.bar--br{grid-area:assign}
-.hex--ml{grid-area:ml}.hex--mr{grid-area:mr}.hex--title{grid-area:title}.hex--launch{grid-area:launch}
-
-/* Heksagonālie sloti (smailes pa kreisi/labi) */
-.hex{--frame-cut:0}
-.hex::before,.hex::after{
-  clip-path:polygon(26px 0,calc(100% - 26px) 0,100% 50%,calc(100% - 26px) 100%,26px 100%,0 50%);
-}
-.hex--title,.hex--launch{align-items:center;text-align:center}
-.hex--title{--frame-bg:rgba(7,9,10,.96);--frame-edge:var(--red2)}
-.hex--title .slot-in{align-items:center;gap:3px}
-.hex-action{width:100%;min-height:100%;padding:clamp(16px,1.7vw,26px);font-size:clamp(16px,1.38vw,28px);
-  line-height:1.4;letter-spacing:.24em;white-space:normal}
-.hex-action::before,.hex-action::after{display:none}
-.hex--launch{--frame-bg:rgba(7,9,10,.96)}
-.hex--launch .slot-in{gap:9px;padding-inline:clamp(26px,2.4vw,42px)}
-.hex--launch .status{font-size:12px;color:var(--muted);min-height:0;text-align:center}
-
-/* Mazie dekoratīvie heksagoni (ll, lr) */
-.hex--ll{grid-area:ll}.hex--lr{grid-area:lr}
-.hex--ll,.hex--lr{--frame-bg:rgba(6,8,9,.7)}
-.hex--ll .slot-in,.hex--lr .slot-in{place-items:center;align-items:center}
-.hex-ic{font-size:clamp(22px,2.4vw,38px);color:var(--red2);opacity:.55;line-height:1;text-align:center}
-
-/* ---- Interaktīvās šūnas: uzraksts mierā, iestatījumi uznirst ---- */
-.cell{cursor:pointer;transition:filter .12s ease}
-.cell .cell-face{display:flex;flex-direction:column;gap:6px;min-width:0;justify-content:center;
-  padding:clamp(12px,1.3vw,22px);text-align:center;align-items:center}
-.bar.cell .cell-face{align-items:center;text-align:center;justify-content:center;padding-inline:clamp(16px,1.7vw,26px)}
-.hex.cell .cell-face{padding-inline:clamp(30px,2.6vw,46px)}
-.cell-no{font-family:var(--font-ui);font-size:clamp(10px,.78vw,13px);letter-spacing:.34em;color:var(--red2);font-weight:700}
-.cell-label{font-family:var(--font-ui);font-size:clamp(14px,1.18vw,22px);letter-spacing:.13em;text-transform:uppercase;color:#fff;font-weight:600;line-height:1.06}
-.cell-cur{font-family:var(--font-ui);font-size:clamp(12px,.92vw,16px);letter-spacing:.06em;color:var(--muted);text-transform:uppercase;min-height:0}
-.cell-cur:empty{display:none}
-.cell-cue{font-family:var(--font-ui);font-size:clamp(9px,.7vw,11px);letter-spacing:.2em;color:var(--dim);text-transform:uppercase;margin-top:2px}
-.cell:hover{--frame-bg:rgba(38,8,8,.97)}
-.cell:hover .cell-cue{color:var(--red2)}
-.cell:focus-visible{outline:none;--frame-edge:#fff}
-.cell.open{--frame-edge:#fff;--frame-bg:rgba(40,9,9,.98);z-index:200}
-.cell.open .cell-cue{color:var(--red2)}
-
-.bar--tl .cell-face,.bar--tr .cell-face,.bar--bl .cell-face{min-height:100%}
-.bar--br{--frame-bg:rgba(4,6,7,.98);align-self:stretch}
-.bar--br .cell-face{gap:clamp(8px,.8vw,14px);padding:clamp(12px,1vw,18px) clamp(22px,1.8vw,34px);align-items:stretch}
-.bar--br .cell-label{font-size:clamp(16px,1.22vw,24px);letter-spacing:.26em;text-align:center}
-.bar--br:hover{--frame-bg:rgba(4,6,7,.98)}
-.bar--br.open{--frame-edge:var(--red2);--frame-bg:rgba(4,6,7,.98)}
-
-/* Uznirstošais iestatījumu lodziņš */
-.cell-pop{position:absolute;z-index:210;display:none;left:0;top:calc(100% + 10px);
-  width:min(340px,86vw);padding:clamp(14px,1.15vw,19px);flex-direction:column;gap:10px;text-align:left;
-  background:rgba(3,4,4,.99);border:2px solid var(--red2);
-  clip-path:polygon(13px 0,calc(100% - 13px) 0,100% 13px,100% calc(100% - 13px),calc(100% - 13px) 100%,13px 100%,0 calc(100% - 13px),0 13px);
-  box-shadow:0 24px 78px rgba(0,0,0,.74),0 0 34px rgba(226,0,0,.18)}
-.cell-pop--wide{width:min(430px,90vw)}
-.cell.open .cell-pop{display:flex}
-.cell-pop h2{font-family:var(--font-ui);font-size:clamp(15px,1.2vw,21px);margin:0;letter-spacing:.12em;text-transform:uppercase;color:#fff;font-weight:600}
-.cell-pop .hint{margin-top:0}
-.cell-pop .device-selects{display:grid;gap:7px}
-
-/* Centrālā DR emblēma — tīra, bez rāmja un sarkanām līnijām */
-.core{--frame-bg:transparent;--frame-edge:transparent;background:transparent;place-items:center}
-.core::before,.core::after{display:none}
-.core-mark{width:min(100%,clamp(145px,14vw,260px));height:auto;object-fit:contain;
-  filter:drop-shadow(0 6px 26px rgba(0,0,0,.65))}
-
-/* assignPreview izvēlnē */
-.assign{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,.9vw,16px);min-height:0;overflow:hidden;padding:0}
-.assign-item{--frame-bg:#050808;--frame-cut:9px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;
-  gap:9px;align-items:center;padding:8px 11px;min-width:0}
-.bar--br .assign-item{min-height:clamp(38px,4.8vh,54px);grid-template-columns:auto;align-items:center;justify-items:start;padding-inline:12px}
-.bar--br .assign-item>div{display:none}
-.bar--br .ai-badge{font-size:clamp(24px,1.8vw,36px);line-height:.85}
-.ai-badge{font-family:var(--font-ui);font-size:24px;line-height:1;font-weight:700;color:#fff}
-.ai-sub,.ai-ids{color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ai-target{text-align:right;font-weight:700;color:#fff;font-family:var(--font-ui);text-transform:uppercase;letter-spacing:.06em}
+.roster{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px 20px;padding-top:var(--gap);border-top:1px solid var(--line)}
+.roster h2{font-size:16px;color:var(--muted)}
+.roster ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;list-style:none}
+.assign-item{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:10px;align-items:center}
+.assign-item .badge{grid-row:span 2}
+.assign-item b,.ai-sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.assign-item b{font-weight:600}
+.ai-sub{color:var(--muted)}
+.app-version{color:var(--muted);font-size:13px}
 
 /* ============================================================
    TRENIŅA EKRĀNS
    ============================================================ */
-#app{height:100dvh;overflow:hidden;padding:var(--pad);display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:var(--gap);background:var(--bg)}
-.app-bar{display:grid;grid-template-columns:minmax(190px,300px) minmax(220px,1fr) minmax(360px,.95fr);gap:var(--gap);align-items:center;min-width:0}
-.brand--app{padding-inline:clamp(4px,.6vw,12px)}
-.brand--app img{width:min(100%,clamp(190px,17vw,300px))}
-.app-title{--frame-bg:rgba(0,0,0,.88);--frame-cut:14px;min-height:var(--btn-h);padding:8px clamp(12px,1.6vw,26px);
-  display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;min-width:0;text-transform:uppercase}
-.app-title strong{font-family:var(--font-ui);font-size:clamp(13px,1vw,18px);line-height:1;letter-spacing:.16em;white-space:nowrap;font-weight:600}
-.app-title .status{font-family:var(--font-ui);font-size:clamp(12px,.9vw,16px);line-height:1.05;letter-spacing:.08em;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff;text-align:center;font-weight:600}
-/* Problēmas tekstam jābūt izlasāmam līdz galam. */
-.app-title .status.bad,.app-title .status.warn{white-space:normal;line-height:1.3;letter-spacing:.02em;text-transform:none}
-.app-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(6px,.55vw,10px);align-items:center;min-width:0}
-.app-actions button{width:100%}
+#app{height:100dvh;padding:var(--pad);display:grid;gap:var(--gap);
+  grid-template:"bar" auto "grid" minmax(0,1fr) "ctl" auto / minmax(0,1fr)}
+#app.with-drawer{grid-template:"bar bar" auto "grid drawer" minmax(0,1fr) "ctl drawer" auto / minmax(0,1fr) 340px}
+.topbar--app{grid-area:bar;grid-template-columns:auto minmax(0,1fr) auto auto}
+.logo--mark{height:36px}
+.statusbar{min-width:0;padding-left:4px;font-size:16px}
+.statusbar .status{display:block;line-height:1.35;text-wrap:balance}
+.actions{display:flex;gap:8px}
+.global-controls{grid-area:ctl;display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:var(--gap);width:min(100%,1100px);margin:0 auto}
+.global-controls button{min-height:48px;font-size:16px}
 
-.settings-panel{--frame-bg:rgba(2,3,3,.985);--frame-cut:16px;padding:clamp(12px,1vw,18px);
-  position:fixed;top:clamp(58px,8.5vh,92px);left:50%;transform:translateX(-50%);z-index:140;
-  width:min(96vw,1080px);max-height:min(82vh,760px);overflow:auto;
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:clamp(10px,1vw,16px);
-  box-shadow:0 28px 90px rgba(0,0,0,.72),0 0 0 1px rgba(255,22,22,.22),0 0 40px rgba(226,0,0,.14)}
-.sp-group{min-width:0;display:flex;flex-direction:column;gap:6px}
-.sp-group h3{font-family:var(--font-ui);font-size:clamp(14px,1.03vw,19px);margin:0 0 4px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:#fff}
-.sp-group .hint{font-size:12px}
-.sp-group .status{font-size:12px;line-height:1.25;margin-top:6px;color:var(--muted);font-weight:600}
-
-/* Šāvēju režģis — adaptīvs pēc šāvēju skaita (izlabots) */
-#shooterGrid{display:grid;gap:var(--gap);min-height:0;align-items:stretch;
-  --row:minmax(260px,1fr);overflow-x:hidden;overflow-y:auto;
+/* Logu režģis: rindas dalās vienādi, bet nekad nekļūst zemākas par lasāmu logu. */
+#shooterGrid{--row:minmax(264px,1fr);grid-area:grid;display:grid;gap:var(--gap);min-height:0;overflow-y:auto;overflow-x:hidden;
   grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:var(--row)}
-#shooterGrid[data-count="1"]{grid-template-columns:minmax(0,1fr);grid-template-rows:var(--row)}
-#shooterGrid[data-count="2"]{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:var(--row)}
-#shooterGrid[data-count="3"]{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:var(--row)}
-#shooterGrid[data-count="4"]{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,var(--row))}
-@media (min-width:1500px){#shooterGrid[data-count="4"]{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:var(--row)}}
-@media (orientation:portrait){
-  #shooterGrid[data-count="2"]{grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(2,var(--row))}
-  #shooterGrid[data-count="3"]{grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(3,var(--row))}
+#shooterGrid[data-count="1"]{grid-template-columns:minmax(0,1fr)}
+#shooterGrid[data-count="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (min-width:1700px){#shooterGrid[data-count="4"]{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:1100px){#shooterGrid[data-count="3"]{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (orientation:portrait){#shooterGrid[data-count="2"],#shooterGrid[data-count="3"]{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- Dalībnieka logs ---------- */
+.shooter{container-type:size;min-width:0;min-height:0;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--sh)}
+.shooter-body{height:100%;display:grid;gap:10px;padding:10px;
+  grid-template:"head" auto "view" minmax(0,1fr) "side" auto / minmax(0,1fr)}
+.shooter-head{grid-area:head;display:flex;align-items:center;gap:10px;min-width:0}
+.shooter-head .badge{width:40px;height:40px;font-size:24px}
+.who{flex:1;min-width:0}
+.name{font-size:18px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.phase{font-size:14px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shooter[data-state=live]{border-color:var(--go);border-left-color:var(--sh)}
+.shooter[data-state=paused]{border-color:var(--warn);border-left-color:var(--sh)}
+.shooter[data-state=error]{border-color:var(--bad);border-left-color:var(--sh)}
+
+.view-target{grid-area:view;position:relative;min-width:0;min-height:0;overflow:hidden;background:#000}
+/* Audekls aizpilda konteineru absolūti, tāpēc bufera izmērs neietekmē izkārtojumu. */
+.view{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cam-retry{position:absolute;left:50%;top:62%;transform:translateX(-50%);white-space:nowrap}
+.light-hud{position:absolute;left:0;bottom:0;display:none;flex-wrap:wrap;gap:2px 10px;max-width:100%;padding:4px 10px;background:rgba(10,13,14,.82);font-size:13px}
+.light-hud.show[data-s=warn],.light-hud.show[data-s=bad],.tuning .light-hud.show{display:flex}
+.lh-peak,.lh-bg{display:none;color:var(--muted)}
+.tuning .lh-peak,.tuning .lh-bg{display:inline}
+.lh-state{font-weight:600}
+.light-hud[data-s=warn] .lh-state{color:var(--warn)}
+.light-hud[data-s=bad] .lh-state{color:var(--bad)}
+
+.details{position:absolute;inset:0 0 auto auto;z-index:3;width:min(320px,100%);max-height:100%;overflow:auto;padding:14px;display:grid;gap:10px;background:var(--surface-2)}
+.details .field{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);align-items:center;gap:10px}
+.details dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;color:var(--muted)}
+.details dd{text-align:right;overflow-wrap:anywhere;color:var(--ink)}
+
+.side{grid-area:side;display:flex;flex-direction:column;gap:8px;min-width:0;min-height:0}
+.scoreboard{display:grid;grid-template-columns:1.5fr repeat(4,1fr);gap:0 10px;align-items:end}
+.stat{min-width:0}
+.stat span{display:block;color:var(--muted);font-size:13px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat b{display:block;font:500 20px/1.25 var(--display);white-space:nowrap;font-variant-numeric:tabular-nums}
+.stat--total b{font-size:34px;font-weight:600;line-height:1.1}
+.shot-strip{flex:none;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.chip{flex:1 0 26px;max-width:44px;height:26px;display:grid;place-items:center;background:var(--surface-2);font:500 15px/1 var(--display)}
+.chip.empty{background:none;border:1px solid var(--line)}
+.chip.last{background:var(--ink);color:var(--bg)}
+.chip.miss{color:var(--bad)}
+.chip.last.miss{background:var(--bad);color:var(--bg)}
+.shot-catalog{display:flex;flex-direction:column;min-height:0;max-height:112px}
+.catalog-cols,.catalog-row{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:8px;padding:3px 8px;font-variant-numeric:tabular-nums}
+.catalog-cols{color:var(--muted);font-size:13px}
+.catalog-body{overflow:auto;min-height:0}
+.catalog-row{border-top:1px solid var(--line)}
+.catalog-row .cat-score{font-weight:600}
+.catalog-row.miss .cat-score{color:var(--bad)}
+.catalog-row.hi{background:var(--surface-2)}
+.cat-time{padding:4px 8px 0;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+.shooter-controls{display:flex;gap:8px}
+.shooter-controls button{flex:1 1 0;padding-inline:6px;white-space:nowrap}
+/* Vienam dalībniekam vadība ir tikai apakšā; pilnekrānā tā atgriežas logā. */
+#app[data-count="1"] .shooter:not(:fullscreen) .solo{display:none}
+#app[data-count="1"] .shooter:not(:fullscreen) .arm-toggle.hidden{display:none}
+
+@container (max-width:360px){
+  .scoreboard{grid-template-columns:repeat(4,auto)}
+  .stat--total{grid-column:1/-1}
 }
+/* Plats vai zems logs: rezultāti blakus attēlam, nevis zem tā. */
+@container (min-width:620px) or ((min-width:430px) and (max-height:440px)){
+  .shooter-body{grid-template:"head side" auto "view side" minmax(0,1fr) / minmax(0,1fr) clamp(196px,34cqw,360px);column-gap:14px}
+  .scoreboard{grid-template-columns:1fr 1fr;gap:4px 12px}
+  .stat--total{grid-column:1/-1}
+  .shot-catalog{max-height:none;flex:0 1 auto}
+  .shooter-controls{margin-top:auto;flex-wrap:wrap}
+  .shooter-controls .start{flex-basis:100%}
+}
+@container (min-width:620px) and (min-height:480px){
+  .side{gap:16px}
+  .shooter-head .badge{width:52px;height:52px;font-size:30px}
+  .name{font-size:22px}
+  .phase{font-size:16px}
+  .stat b{font-size:28px}
+  .stat--total b{font-size:clamp(56px,11cqh,104px)}
+  .scoreboard{gap:12px}
+  .chip{height:34px;max-width:56px;font-size:18px}
+  .shot-strip{flex-wrap:wrap}
+}
+/* Ļoti zems logs: kopsumma vienā rindā ar nosaukumu, lai vadības pogas paliek logā. */
+@container (min-width:430px) and (max-height:300px){
+  .scoreboard{gap:2px 12px}
+  .stat--total{display:flex;align-items:baseline;justify-content:space-between}
+}
+.shooter:fullscreen{width:100vw;height:100vh;padding:var(--pad);border-width:0 0 0 6px}
 
-/* ---------- ŠĀVĒJA LOGS ---------- */
-.shooter{--frame-bg:#030303;--frame-cut:14px;container-type:inline-size;display:grid;
-  grid-template-rows:auto minmax(0,1fr) auto auto auto;gap:clamp(5px,.65vw,9px);
-  padding:clamp(7px,.72vw,12px);min-width:0;min-height:0;box-shadow:0 0 26px rgba(226,0,0,.08)}
-.shooter::after{background:linear-gradient(180deg,rgba(255,255,255,.018),transparent 20%),var(--frame-bg)}
-.shooter-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:start;min-width:0}
-.shooter-head .title{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px;align-items:start;min-width:0}
-.badge{font-family:var(--font-ui);font-weight:700;font-size:clamp(28px,3.2vw,52px);line-height:.78;letter-spacing:-.04em;color:#fff;text-shadow:0 0 14px rgba(255,255,255,.12)}
-.name{font-family:var(--font-ui);font-size:clamp(14px,1.05vw,21px);line-height:1.25;font-weight:700;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff}
-.sub{margin-top:2px;font-family:var(--font-ui);font-size:clamp(10px,.72vw,14px);line-height:1.05;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:#cfd2cb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.head-ctl{display:grid;grid-template-columns:minmax(78px,1.35fr) minmax(52px,.95fr);gap:6px;align-items:start;min-width:0;max-width:min(58cqw,210px)}
-/* Mērķa izvēlne — select ar tādu pašu slīpo pogas rāmi kā Auto/Man. vadībai */
-.target-picker{--frame-bg:#030303;--frame-edge:var(--red2);--frame-cut:9px;--frame-line:2px;
-  position:relative;isolation:isolate;min-height:var(--mini-h);height:var(--mini-h);width:100%;min-width:0}
-.target-picker::before,.target-picker::after{content:"";position:absolute;inset:0;pointer-events:none;
-  clip-path:polygon(var(--frame-cut) 0,calc(100% - var(--frame-cut)) 0,100% var(--frame-cut),100% calc(100% - var(--frame-cut)),calc(100% - var(--frame-cut)) 100%,var(--frame-cut) 100%,0 calc(100% - var(--frame-cut)),0 var(--frame-cut))}
-.target-picker::before{z-index:-2;background:var(--frame-edge)}
-.target-picker::after{z-index:-1;inset:var(--frame-line);background:var(--frame-bg)}
-.target-picker:hover{--frame-edge:#fff}
-.target-picker:focus-within{--frame-edge:#fff}
-.target-select{appearance:none;-webkit-appearance:none;min-height:var(--mini-h);height:var(--mini-h);width:100%;
-  font-family:var(--font-ui);font-size:clamp(10px,2.7cqw,13px);font-weight:600;letter-spacing:.04em;color:#fff;
-  background-color:transparent;border:0;
-  padding:0 22px 0 9px;line-height:1;cursor:pointer;
-  background-image:linear-gradient(45deg,transparent 50%,#fff 50%),linear-gradient(135deg,#fff 50%,transparent 50%);
-  background-position:calc(100% - 13px) center,calc(100% - 8px) center;
-  background-size:5px 5px,5px 5px;background-repeat:no-repeat;
-  text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
-.target-select option{background:#0b0e0f;color:#fff}
-.mode-toggle{min-height:var(--mini-h);font-size:clamp(9px,2.6cqw,12px);padding-inline:6px;width:100%;letter-spacing:.07em}
+/* ---------- Iestatījumu panelis ---------- */
+.drawer{grid-area:drawer;display:flex;flex-direction:column;min-height:0;background:var(--surface);border:1px solid var(--line)}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding:10px 10px 6px 16px}
+.drawer-head .icon{--edge:transparent}
+.tabs{display:grid;grid-auto-flow:column;grid-auto-columns:auto;border-bottom:1px solid var(--line);padding:0 8px}
+.tabs button{padding:0 8px;color:var(--muted);border-bottom:3px solid transparent}
+.tabs button::before,.tabs button::after{display:none}
+.tabs button:hover{color:var(--ink)}
+.tabs button.on{color:var(--ink);border-bottom-color:var(--brand)}
+.drawer-body{flex:1;min-height:0;overflow:auto;padding:16px}
+.drawer-body [role=tabpanel]{display:flex;flex-direction:column;gap:12px}
+.drawer-body h3:not(:first-child){margin-top:10px}
+.drawer-body .field{display:grid;gap:6px}
+.field-top{display:flex;justify-content:space-between;gap:10px;font-weight:500}
+.field-top output{font-weight:600;font-variant-numeric:tabular-nums}
+.drawer-foot{padding:12px 16px;border-top:1px solid var(--line)}
+.drawer-foot button{width:100%}
 
-.view-wrap{min-height:0;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
-.view-wrap.has-catalog{grid-template-columns:minmax(0,1.25fr) minmax(160px,.78fr)}
-.view-target{position:relative;min-width:0;overflow:hidden;background:#000;
-  min-height:0; /* zemā ekrānā saraujas kameras attēls, nevis tiek aizklāti punkti */
-  border-top:4px solid var(--red2);border-bottom:2px solid var(--red2)}
-.view-target::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05),inset 0 0 60px rgba(0,0,0,.4)}
-/* Kanvas absolūti aizpilda konteineri — bufera izmērs (clientW/H) nekad neietekmē
-   izkārtojumu, tāpēc pēc šāvieniem vairs nenotiek "runaway" izstiepšanās. */
-.view{position:absolute;inset:0;width:100%;height:100%;display:block;background:#000;cursor:crosshair}
-.view-wrap.has-catalog .view{cursor:default}
-.phase{position:absolute;left:0;top:0;z-index:5;max-width:min(74%,520px);min-height:30px;padding:7px 12px;
-  background:rgba(0,0,0,.66);color:#fff;font-size:clamp(11px,.78vw,14px);font-weight:700;line-height:1.1;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:none}
-.phase.warn{background:var(--red);color:#fff}.phase.flash{background:var(--bad);color:#fff}.phase:empty{display:none}
-.result-badge{position:absolute;right:calc(clamp(30px,2.2vw,38px) + 16px);top:8px;z-index:6;padding:7px 10px;background:var(--ok);color:#04140d;
-  font-family:var(--font-ui);font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:0;transition:.18s;font-size:12px}
-.result-badge.show{opacity:1}
-.app-version{position:fixed;right:8px;bottom:2px;font-size:11px;line-height:1.35;color:#8b9494;pointer-events:none}
-.cam-retry{position:absolute;left:50%;top:62%;transform:translateX(-50%);z-index:8;min-height:40px;padding-inline:18px;font-size:13px}
-input[aria-invalid="true"]{outline:2px solid var(--warn)}
-.light-hud{position:absolute;left:8px;bottom:8px;z-index:6;display:none;gap:8px;align-items:center;
-  max-width:calc(100% - 16px);padding:5px 9px;background:rgba(0,0,0,.72);font-size:11px;white-space:nowrap;overflow:hidden;color:#fff}
-.light-hud.show{display:flex}.lh-state{font-weight:900}
-.light-hud[data-s="ok"] .lh-state{color:var(--ok)}.light-hud[data-s="warn"] .lh-state{color:var(--warn)}
-.light-hud[data-s="bad"] .lh-state{color:var(--bad)}.light-hud[data-s="muted"] .lh-state{color:var(--muted)}
-
-.frame-icon{position:absolute;z-index:7;right:8px;top:8px;width:clamp(30px,2.2vw,38px);min-width:0;
-  min-height:clamp(28px,2vw,36px);height:clamp(28px,2vw,36px);padding:0;font-size:clamp(15px,1.15vw,20px);letter-spacing:0;line-height:1}
-.fullscreen-toggle{--frame-bg:rgba(3,3,3,.72);--frame-cut:8px}
-.fullscreen-toggle:hover{--frame-bg:rgba(226,0,0,.85)}
-.shooter:fullscreen{width:100vw;height:100vh;padding:clamp(10px,1vw,18px);background:var(--bg);grid-template-rows:auto minmax(0,1fr) auto auto auto}
-.shooter:fullscreen .view{min-height:0;height:100%}
-.shooter:fullscreen .view-target{height:100%;min-height:0}
-
-.scoreboard{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;min-width:0;background:transparent}
-.scoreboard .stat{background:#080d0e;border:1px solid rgba(255,22,22,.55);padding:clamp(5px,.47vw,8px) 4px;text-align:center;min-width:0;overflow:hidden}
-.scoreboard .stat span{display:block;font-family:var(--font-ui);font-size:clamp(11px,.7vw,13px);line-height:1.35;letter-spacing:.08em;text-transform:uppercase;color:#cfd2cb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.scoreboard .stat b{display:block;margin-top:3px;font-family:var(--font-ui);font-size:clamp(14px,1.1vw,22px);line-height:1;color:#fff;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-
-.shot-strip{display:flex;gap:4px;flex-wrap:nowrap;min-height:0;max-height:34px;overflow:auto;padding:0 2px}
-.shot-strip:empty{display:none}
-.chip{display:inline-grid;place-items:center;min-width:27px;height:24px;padding:0 7px;background:#0c1112;border:1px solid rgba(255,22,22,.65);color:#fff;font-family:var(--font-ui);font-weight:700;font-size:12px}
-.chip.last{background:var(--red);border-color:var(--red2)}
-
-.shooter-controls{display:grid;grid-template-columns:1.05fr .9fr 1fr 1.1fr;gap:6px;min-width:0}
-.shooter-controls button{min-height:clamp(29px,3.1vh,38px);padding-inline:6px;font-size:clamp(9px,.64vw,12px);letter-spacing:.06em;width:100%}
-
-.global-controls{display:grid;grid-template-columns:repeat(4,minmax(150px,1fr));gap:clamp(12px,1.4vw,28px);
-  align-items:center;justify-content:center;width:min(100%,1360px);margin:0 auto;padding:0 clamp(4px,.8vw,12px)}
-.global-controls button{min-height:clamp(40px,5vh,58px);font-size:clamp(14px,1.05vw,21px);letter-spacing:clamp(.1em,.3vw,.24em);padding-inline:clamp(14px,1.5vw,28px);width:100%}
-.global-controls .stop{--frame-bg:var(--red);--frame-edge:var(--red2);color:#fff}
-
-/* Šāvienu katalogs (rezultātu saraksts) */
-.shot-catalog{--frame-bg:#050808;--frame-cut:12px;padding:10px;min-width:0;overflow:hidden;display:grid;grid-template-rows:auto auto minmax(0,1fr)}
-.shot-catalog.hidden{display:none!important}
-.catalog-head{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
-.catalog-stat{background:#0b1112;border:1px solid rgba(255,22,22,.5);padding:6px 4px;text-align:center}
-.catalog-stat span,.catalog-cols{font-family:var(--font-ui);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.catalog-stat b{display:block;color:#fff;font-family:var(--font-ui);font-size:18px}
-.catalog-cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin:8px 0 5px}
-.catalog-body{overflow:auto;display:grid;gap:4px;min-height:0}
-.catalog-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;background:#0b1112;border:1px solid rgba(255,255,255,.06);padding:5px;color:#fff;font-size:12px;text-align:center;align-items:center}
-.catalog-row.miss .cat-score{color:#ff6b35;font-weight:700}
-.catalog-row.hi,.catalog-row:hover{border-color:var(--red2);background:rgba(255,22,22,.1)}
-.cat-round b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#0c1112;border:1px solid var(--line2);font-size:12px;color:#fff}
-.cat-score{font-size:14px;font-weight:700;color:#fff}
-.cat-time{font-size:12px;color:var(--muted)}
+/* ---------- Paziņojumi un dialogs ---------- */
+.toasts{position:fixed;left:50%;top:12px;z-index:50;transform:translateX(-50%);display:grid;justify-items:center;gap:8px;width:min(560px,calc(100vw - 24px));pointer-events:none}
+.toast{--fill:var(--surface-2);--edge:var(--line-2);padding:12px 18px;color:var(--ink)!important;animation:toast-in .16s ease-out}
+.toast.ok{--edge:var(--go)}
+.toast.warn{--edge:var(--warn)}
+.toast.bad{--edge:var(--bad)}
+@keyframes toast-in{from{opacity:0;transform:translateY(-8px)}}
+.dialog{--cut:16px;--fill:var(--surface-2);width:min(440px,calc(100vw - 32px));padding:24px;border:0;background:none;color:var(--ink);overflow:visible}
+.dialog[open]{position:fixed}
+.dialog::backdrop{background:rgba(0,0,0,.68)}
+.dialog p{margin:10px 0 22px;font-size:16px}
+.dialog-actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:10px}
+@media (prefers-reduced-motion:reduce){.toast{animation:none}}
 
 /* ============================================================
-   RESPONSĪVS
+   MAZĀKI EKRĀNI
    ============================================================ */
-@media (max-width:1360px){
-  .app-bar{grid-template-columns:minmax(170px,240px) minmax(200px,1fr) minmax(320px,.9fr)}
-  .brand--app img{width:min(100%,240px)}
+@media (max-width:1240px){
+  .actions button:not(#backBtn):not(#settingsToggle) span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 }
-@media (max-width:1180px){
-  /* Hub pārvēršas par tīru kartīšu režģi (bez heksagoniem) */
-  .hub{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;grid-template-areas:none;align-content:start}
-  .hub .slot{grid-area:auto!important}
-  .core{order:-2;grid-column:1/-1!important;min-height:clamp(120px,22vh,200px)}
-  .hex::before,.hex::after{clip-path:polygon(var(--cut) 0,calc(100% - var(--cut)) 0,100% var(--cut),100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,var(--cut) 100%,0 calc(100% - var(--cut)),0 var(--cut))}
-  .hex .slot-in{padding-inline:clamp(12px,1.2vw,20px)}
-  .hex.cell .cell-face,.bar.cell .cell-face{padding-inline:clamp(12px,3vw,20px);align-items:center;text-align:center}
-  .cell-pop,.cell-pop--wide{width:min(92vw,420px)}
-  .hex--title{grid-column:1/-1!important;order:-1}
-  .hex--ll,.hex--lr{display:none}
-  .bar--br{grid-column:1/-1!important}
+/* Šaurā ekrānā iestatījumi ir virs logiem, nevis blakus. */
+@media (max-width:1100px){
+  #app.with-drawer{grid-template:"bar" auto "grid" minmax(0,1fr) "ctl" auto / minmax(0,1fr)}
+  .drawer{position:fixed;inset:0 0 0 auto;z-index:40;width:min(400px,100vw);box-shadow:-24px 0 60px rgba(0,0,0,.6)}
 }
-@media (max-width:1080px){
-  #app{grid-template-rows:auto minmax(0,1fr) auto}
-  .app-bar{grid-template-columns:1fr;align-items:stretch}
-  .brand--app{justify-content:center}.brand--app img{width:min(74vw,300px)}
-  .app-title{grid-template-columns:1fr;text-align:center;gap:4px}.app-title .status{white-space:normal;text-align:center}
-  .settings-panel{max-height:82vh}
-  #shooterGrid[data-count="3"]{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,var(--row))}
-  .global-controls{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%}
-  .global-controls button{font-size:13px;letter-spacing:.06em;padding-inline:8px}
+@media (max-width:900px),(orientation:portrait){
+  .setup-main{--hx:min(24vw,210px);grid-template-columns:minmax(0,680px);justify-items:center;align-content:center;gap:20px}
+  .detail{width:100%;min-height:0}
+  .ai-sub{white-space:normal}
 }
 @media (max-width:680px){
-  :root{--pad:8px;--gap:8px;--btn-h:34px;--mini-h:31px}
-  .menu-topbar{grid-template-columns:1fr auto;grid-template-areas:"brand lang" "title title"}
-  .menu-topbar .brand{grid-area:brand}.menu-title{grid-area:title;margin-top:4px}.lang-toggle{grid-area:lang;justify-self:end}
-  .hub{grid-template-columns:1fr}.settings-panel{grid-template-columns:1fr;width:96vw}
-  .assign{grid-template-columns:repeat(2,minmax(0,1fr))}
-  #shooterGrid,#shooterGrid[data-count="2"],#shooterGrid[data-count="3"],#shooterGrid[data-count="4"]{grid-template-columns:1fr;grid-auto-rows:max-content;grid-template-rows:none}
-  .app-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+  :root{--gap:10px}
+  .setup-main{--hx:min(calc((100vw - 38px)/2.5),200px)}
+  .hex{padding:0 11%}
+  .hex-label{letter-spacing:0}
+  .topbar:not(.topbar--app){grid-template-columns:1fr auto}
+  .topbar:not(.topbar--app) h1{grid-row:2;grid-column:1/-1}
+  .logo{height:34px}
+  .roster{grid-template-columns:1fr auto}
+  .roster ol{grid-column:1/-1;grid-row:2;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .topbar--app{grid-template-columns:auto 1fr auto}
+  .topbar--app .statusbar{grid-column:1/-1;grid-row:2;padding:0}
+  .actions{justify-self:end}
+  .actions button span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .actions button{width:var(--btn-h);padding:0}
+  .lang button{min-width:40px}
+  #shooterGrid,#shooterGrid[data-count]{grid-template-columns:minmax(0,1fr);grid-auto-rows:max-content}
+  .shooter{container-type:inline-size}
+  .shooter-body{height:auto;grid-template-rows:auto auto auto}
+  .view-target{height:clamp(240px,42vh,420px)}
   .global-controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-  .global-controls button{min-height:40px;font-size:14px}
-  .view-wrap.has-catalog{grid-template-columns:1fr}.view-target{min-height:240px}
-  .shooter-head{grid-template-columns:1fr}.head-ctl{max-width:220px;width:auto;grid-template-columns:minmax(86px,1.4fr) minmax(56px,1fr)}
-  .brand img{width:60vw}
+  .global-controls button{min-height:44px;font-size:14px}
 }
-@media (max-height:780px) and (min-width:1180px){
-  :root{--btn-h:32px;--mini-h:28px}
-  .core-mark{width:min(100%,clamp(100px,9vw,180px))}
-  .global-controls button{min-height:38px}
+/* Zems ekrāns (telefons guļus): treniņa ekrāns ritinās. */
+@media (max-height:520px) and (min-width:681px){
+  #app{height:auto;min-height:100dvh}
+  #shooterGrid,#shooterGrid[data-count]{--row:300px;overflow:visible;grid-template-columns:minmax(0,1fr)}
+  .setup-main{--hx:150px}
 }

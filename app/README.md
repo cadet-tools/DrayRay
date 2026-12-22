@@ -1,49 +1,20 @@
-# DRY RAY — Tactical Dry-Fire Training System
+# DRY RAY treniņu simulators
 
-Lāzera šaušanas simulators ar ArUco auto-kalibrāciju. Atbalsta **1–4 šāvējus** un
-**1–4 kameras**, katram šāvējam savs logs ar dzīvo kameras attēlu, mērķi, punktu
-skaitītāju, atsevišķām pogām un skaņas efektiem.
+Lāzera šaušanas simulators pārlūkā. Kamera atrod drukātu mērķi pēc stūru kodiem, uztver
+lāzera punktu un skaita punktus **1–4 dalībniekiem** ar **1–4 kamerām**.
 
-> **Par šo versiju.** Šī ir pilnībā funkcionējošā simulatora **loģika** (100 %
-> saglabāta no strādājošā varianta), apvienota ar jauno **DRY RAY taktisko dizainu**:
-> sešstūru (hex) sākuma izvēlne pēc parauga, leņķiskas sarkanas rāmju formas,
-> kondensēti fonti un tumša tēma. Izvēlnes izkārtojuma nepilnības no dizaina
-> varianta ir izlabotas (šāvēju režģis tagad pielāgojas šāvēju skaitam, samazināti
-> skatu augstumi, sakārtota atsaucība uz mazākiem ekrāniem). Pievienota **LV / EN**
-> valodu pārslēgšana (augšā pa labi). Logotipi integrēti.
-
-> **Aktīvā izstrādes versija.** Šī mape sākās kā D3 kopija (0.12.0) un tagad tiek
-> mainīta. Numurs ir redzams izvēlnes apakšējā labajā stūrī; izmaiņas ir failā
-> `../CHANGELOG.md`.
-
-## Jaunākais lietošanā
-
-- **Pauze** katram šāvējam vai visiem (poga vai taustiņš **P**). Pauzes laiks netiek
-  skaitīts, un punkti pauzē netiek reģistrēti.
-- **Atjaunot kameru**: ja kamera atvienojas sērijā, sērija automātiski nonāk pauzē.
-- **Iestatījumi saglabājas** šajā pārlūkā. „Atjaunot noklusējumu” atgriež kameras
-  slīdņus sākuma vērtībās. Kalibrācija netiek saglabāta.
-- **Taustiņi**: Atstarpe vai Enter sāk visus, P ir pauze.
+Šī ir aktīvā izstrādes versija. Numurs redzams sākuma ekrāna apakšējā labajā stūrī,
+izmaiņas ir failā `../CHANGELOG.md`, dizaina principi `../docs/DRAYRAY_DIZAINS.md`.
 
 ## Galvenās iespējas
 
-- **Iestatīšanas izvēlne**: šāvēju skaits (1–4), kameru skaits (1–4), šāvienu skaits
-  (ātrā izvēle 3 / 5 / 10 + brīvi ievadāms skaitlis), mērķa noteikšana auto/manuāli.
-- **Vairāki mērķi vienā kamerā**: ja izmanto 1 kameru vairākiem šāvējiem, katrs
-  šāvējs izmanto savu ArUco kodu komplektu (skat. zemāk), un sistēma atšķir mērķus.
-- **Atsevišķs logs katram šāvējam**: kameras attēls pilnā apmērā (bez melnām malām),
-  ap mērķi uzzīmēta robeža un viegli iekrāsota zona, projicēti gredzeni 1–10,
-  reāllaikā redzami šāvieni ar kārtas numuriem.
-- **Punktu skaitītājs** katrā logā: šāvieni, pēdējais, kopā, labākais + šāvienu josla.
-- **Rezultātu skats**: pēc noteiktā šāvienu skaita logā parādās virtuālais mērķis ar
-  visiem šāvieniem, to secību (savienojuma līnija) un kopējo punktu skaitu. Katrs
-  šāvējs rezultātu saņem uzreiz, negaidot pārējos.
-- **Pogas Sākt / Restartēt** katram logam un **Sākt visiem / Restartēt visiem**.
-- **Skaņas efekti**: pogu klikšķi, šāviena skaņa, atskaite „3, 2, 1 — Uguni!“,
-  paziņojums kad šāvējs pabeidz, un „STOP!“ kad visi pabeiguši. Skaļuma regulators
-  un skaņas izslēgšana.
-- **Papildu**: pārgaismojuma maska, lāzera krāsas/sliekšņa/aiztures regulēšana,
-  grupas izmērs (mm), klaviatūras saīsnes (Atstarpe/Enter = sākt visiem, R = restartēt).
+- **Sākuma ekrāns** ar četriem soļiem: dalībnieki un vārdi, šāvieni, mērķa noteikšana, kameras.
+- **Logs katram dalībniekam**: kameras attēls, statuss, punkti, vidējais un katra šāviena vieta.
+- **Pauze, tests un restarts** katram dalībniekam vai visiem. Testā punkti netiek skaitīti.
+- **Rezultāti** uzreiz pēc sērijas: mērķis ar šāvieniem, saraksts ar laikiem un grupas izmērs.
+- **LV / EN** visā programmā, arī sērijas laikā.
+- **Izvēles saglabājas** šajā pārlūkā. Kalibrācija netiek saglabāta.
+- **Taustiņi**: Atstarpe vai Enter sāk visus, P ir pauze, R restartē.
 
 ## Palaišana (Windows)
 
@@ -65,19 +36,20 @@ Tad atver `http://localhost:8000`. Kamera pārlūkā strādā tikai uz `localhos
 
 ## Lietošana
 
-1. **Izvēlnē** izvēlies šāvēju skaitu, kameru skaitu un (pēc „Atļaut / atjaunot
-   kameras“) katrai kamerai ierīci. Izvēlies šāvienu skaitu un noteikšanas režīmu.
-   Sadalījuma sadaļa parāda, kurš šāvējs izmanto kuru kameru un mērķa ID.
-2. Spied **Sākt treniņu**.
-3. Katrā logā kalibrē mērķi:
-   - **Auto**: parādi kamerai attiecīgā šāvēja ArUco mērķi — ap to parādīsies robeža.
-   - **Manuāli**: logā noklikšķini 4 mērķa stūrus secībā TL → TR → BR → BL.
-4. Spied **Sākt** (vienam) vai **Sākt visiem** — sākas atskaite, tad var šaut.
-5. Pēc noteiktā šāvienu skaita logā parādās rezultāti. **Restartēt** sāk no jauna.
+1. **Sākuma ekrānā** izej soļus 1–4. Solī „Kameras” spied „Atļaut un atrast kameras”.
+   Apakšā redzams, kuram dalībniekam ir kura kamera un mērķis.
+2. Spied **Uz treniņu**. Ieslēdzas kameras.
+3. Parādi kamerai mērķus. Kad mērķis atrasts, logā ir „Gatavs”. Manuālajā režīmā noklikšķini
+   četrus stūrus: augšā pa kreisi, augšā pa labi, apakšā pa labi, apakšā pa kreisi.
+4. Spied **Sākt** vai **Sākt visiem**. Pēc atskaites var šaut.
+5. Pēc pēdējā šāviena logā ir rezultāti. **Sākt** sāk jaunu sēriju.
+
+Mērķi, noteikšanas veidu un kustības līnijas maina ar pogu loga galvenē. Ekspozīcija un
+auto kalibrācija ir **Iestatījumi → Kamera**, sliekšņi ir **Iestatījumi → Papildu**.
 
 ## Kameras tips (web kamera vs IR / global shutter)
 
-Izvēlnē 5. punkts **„Kameras tips“** izvēlas detektēšanas profilu:
+Sākuma ekrāna solis **„Kameras”** izvēlas detektēšanas profilu:
 
 - **Web kamera** — vecā, nemainītā uzvedība. Krāsu kamera + redzamais (sarkans/zaļš)
   lāzers. Viens spožs kadrs = šāviens. Ja tev tas jau strādā, neko nemaini.
@@ -156,7 +128,7 @@ Vārdnīca: `DICT_4X4_250` (ID līdz 160 neietilpst `DICT_4X4_50`). Katram šāv
 starp kreisā un labā marķiera centru sagatavotajā A4 mērķī ir `15.1 cm`.
 
 > Svarīgi: tā kā vārdnīca nomainīta uz `DICT_4X4_250`, **vecie izdrukātie mērķi vairs neder** —
-> izdrukā no jauna ar `targets/generator.html` (poga „Mērķi drukāšanai“).
+> izdrukā no jauna ar `targets/generator.html` (šūna „Mērķi drukāšanai”).
 
 ### Kā izveidot mērķus
 
@@ -179,9 +151,12 @@ Faili tiek saglabāti mapē `targets/`. Drukā **100% mērogā, bez mērogošana
 index.html              Iestatīšanas + treniņa ekrāns
 css/app.css
 src/
-  app.js                Ieejas punkts, izvēlne, globālo vadību pieslēgšana
-  session.js            Orķestrators: kameras, šāvēji, kopējās vadības, galvenais cikls
-  shooter.js            Viena šāvēja logs, stāvokļu mašīna, renderēšana
+  app.js                Ieejas punkts: ekrānu maiņa, kopējās pogas, taustiņi
+  menu.js               Sākuma ekrāna šūnas un soļu paneļi
+  panel.js              Iestatījumu panelis treniņā
+  ui.js                 Statuss, paziņojumi, apstiprinājuma dialogs
+  session.js            Orķestrators: kameras, dalībnieki, kopējās vadības, galvenais cikls
+  shooter.js            Viena dalībnieka logs, stāvokļu mašīna, renderēšana
   camera.js             Vienas kameras kontrolieris (koplietojams)
   audio.js              Skaņas dzinējs (sintezēts) + balss komandas
   aruco-opencv.js       ArUco detektēšana + kalibrācija katram mērķim
@@ -192,7 +167,7 @@ src/
   assign.js             Šāvēju, kameru un mērķu sadalījums
   storage.js            Iestatījumu saglabāšana pārlūkā
   version.js            Programmas versijas numurs
-  i18n.js, menu.js      LV/EN teksti un izvēlnes šūnas
+  i18n.js               Visi LV/EN teksti
   config.js             Konfigurācija (mērķu ID, gredzeni, noklusējumi)
   dom.js                Palīgfunkcijas
 targets/

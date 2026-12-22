@@ -16,7 +16,7 @@ export function solveHomography(src, dst) {
 // detektēšanas troksni, gan nelielu mērķa salocīšanos (centrs nenobīdās).
 export function solveHomographyLS(src, dst) {
   const n = src.length;
-  if (n < 4) throw new Error('Vajag vismaz 4 punktus homogrāfijai.');
+  if (n < 4) throw new Error('at least 4 points needed');
   // M (2n x 8), rhs (2n). Atrisinām normālvienādojumus (M^T M) h = M^T rhs.
   const ATA = Array.from({ length: 8 }, () => new Array(8).fill(0));
   const ATb = new Array(8).fill(0);
@@ -47,7 +47,7 @@ function gauss(A, b) {
     [b[c], b[p]] = [b[p], b[c]];
 
     const pivot = A[c][c];
-    if (Math.abs(pivot) < 1e-12) throw new Error('Kalibrācijas punkti nav derīgi homogrāfijai.');
+    if (Math.abs(pivot) < 1e-12) throw new Error('degenerate calibration points');
 
     for (let r = 0; r < n; r++) {
       if (r === c) continue;
@@ -70,7 +70,7 @@ export function applyHomography(H, x, y) {
 export function invert3x3(H) {
   const [a, b, c, d, e, f, g, h, i] = H;
   const det = a * (e * i - f * h) - b * (d * i - f * g) + c * (d * h - e * g);
-  if (Math.abs(det) < 1e-12) throw new Error('Homogrāfiju nevar invertēt.');
+  if (Math.abs(det) < 1e-12) throw new Error('homography is not invertible');
   return [
     (e * i - f * h) / det, (c * h - b * i) / det, (b * f - c * e) / det,
     (f * g - d * i) / det, (a * i - c * g) / det, (c * d - a * f) / det,

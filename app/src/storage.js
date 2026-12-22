@@ -10,6 +10,9 @@ const one = (v, list) => (list.includes(v) ? v : undefined);
 const obj = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? v : {});
 const compact = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined));
 
+export const NAME_MAX = 20;
+export const cleanName = (v) => (typeof v === 'string' ? v.replace(/\s+/g, ' ').trim().slice(0, NAME_MAX) : '');
+
 function cleanPanel(p) {
   const s = obj(p);
   return compact({
@@ -36,7 +39,8 @@ export function cleanSaved(raw) {
       cameraProfile: one(s.cameraProfile, ['webcam', 'ir']),
       deviceIds: Array.isArray(s.deviceIds)
         ? s.deviceIds.slice(0, 4).map((d) => (typeof d === 'string' ? d : null))
-        : undefined
+        : undefined,
+      names: Array.isArray(s.names) ? s.names.slice(0, 4).map(cleanName) : undefined
     }),
     ui: compact({
       volume: num(u.volume, 0, 100),

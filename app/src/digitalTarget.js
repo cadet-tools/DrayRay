@@ -1,6 +1,8 @@
 // Digitālā mērķa zīmēšana — pilna A4 lapa ar marķieriem, gredzeniem un visiem šāvieniem
 // (arī garām trāpījumiem ārpus gredzeniem).
 
+import { t } from './i18n.js';
+
 export function targetLayout(canvas, config) {
   const W = canvas.width;
   const Hh = canvas.height;
@@ -194,7 +196,7 @@ function drawPageSheet(ctx, layout, config) {
   }
 
   // Ciparu apzīmējumi.
-  ctx.font = `bold ${Math.max(8, Rpx / 14)}px ui-monospace, monospace`;
+  ctx.font = `bold ${Math.max(8, Rpx / 14)}px Inter, sans-serif`;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   for (let s = 1; s <= rings - 1; s++) {
@@ -248,7 +250,7 @@ function drawShotMarker(ctx, p, shot, index, options) {
 
   if (showOrder) {
     ctx.fillStyle = miss ? (isHi ? '#ff3b30' : '#c44a20') : '#fff';
-    ctx.font = `bold ${Math.max(8, dot * (isHi ? 1.15 : 1))}px ui-monospace, monospace`;
+    ctx.font = `bold ${Math.max(8, dot * (isHi ? 1.15 : 1))}px Inter, sans-serif`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText(miss ? '0' : String(index + 1), p.x, p.y);
@@ -298,29 +300,28 @@ export function drawDigitalTarget(ctx, canvas, shots, config, options = {}) {
 
   if (title) {
     ctx.fillStyle = 'rgba(230,239,233,.9)';
-    ctx.font = `bold ${Math.max(10, layout.Rpx / 16)}px ui-monospace, monospace`;
+    ctx.font = `bold ${Math.max(10, layout.Rpx / 16)}px Inter, sans-serif`;
     ctx.textAlign = 'left';
     ctx.textBaseline = 'top';
     ctx.fillText(title, 8, 8);
   }
 
   const missCount = shots.filter((s) => !s.score).length;
-  ctx.font = `${Math.max(9, layout.Rpx / 18)}px ui-monospace, monospace`;
+  ctx.font = `${Math.max(9, layout.Rpx / 18)}px Inter, sans-serif`;
   ctx.textAlign = 'left';
   ctx.textBaseline = 'bottom';
   ctx.fillStyle = 'rgba(200,210,205,.85)';
-  const legend = '● trāpījums   ○ garām (0)';
-  ctx.fillText(window.DRYRAY_I18N ? window.DRYRAY_I18N.tr(legend) : legend, 8, Hh - 8);
+  ctx.fillText(t('legend.hits'), 8, Hh - 8);
   if (missCount) {
     ctx.textAlign = 'right';
     ctx.fillStyle = '#ff8c69';
-    ctx.fillText(`Garām: ${missCount}`, W - 8, Hh - 8);
+    ctx.fillText(t('legend.missed', { n: missCount }), W - 8, Hh - 8);
   }
 
   if (showTotal) {
     const total = shots.reduce((s, x) => s + x.score, 0);
     ctx.fillStyle = '#36d399';
-    ctx.font = `bold ${Math.max(12, layout.Rpx / 9)}px ui-monospace, monospace`;
+    ctx.font = `bold ${Math.max(12, layout.Rpx / 9)}px Inter, sans-serif`;
     ctx.textAlign = 'right';
     ctx.textBaseline = 'top';
     ctx.fillText(`${total} p.`, W - 8, 8);

@@ -1,5 +1,7 @@
 import { TARGET_CONFIG, CAMERA_PROFILES } from './config.js';
-import { el, setStatus } from './dom.js';
+import { el } from './dom.js';
+import { confirmAction, setStatus, toast } from './ui.js';
+import { put } from './i18n.js';
 import { CameraController } from './camera.js';
 import { OpenCVArucoReader } from './aruco-opencv.js';
 import { Shooter } from './shooter.js';
@@ -9,7 +11,7 @@ import { assignCameraSlots, assignTargets, usedCameraCount } from './assign.js';
 
 export class Session {
   constructor(setup) {
-    this.setup = setup; // { shooterCount, cameraCount, deviceIds[], shotCount, detectionMode }
+    this.setup = setup; // { shooterCount, cameraCount, deviceIds[], shotCount, detectionMode, names[] }
 
     this.cameraProfile = setup.cameraProfile || TARGET_CONFIG.defaultCameraProfile || 'webcam';
     const profile = CAMERA_PROFILES[this.cameraProfile] || CAMERA_PROFILES.webcam;
@@ -65,6 +67,9 @@ export class Session {
 
   // Atgriež false, ja sesija aizvērta, kamēr kameras vēl ieslēdzās.
   async start() {
+    // Kamēr kameras slēdzas iekšā, neredz iepriekšējā treniņa logus un nevar neko sākt.
+    el('shooterGrid').replaceChildren();
+    this._updateGlobalButtons();
     await this._createCameras();
     if (this._closed) return false;
     this.setCameraExposure(this.settings.cameraExposure);
@@ -115,7 +120,7 @@ export class Session {
   async retryCamera(cam) {
     if (this._closed || cam.running || cam.retrying) return;
     cam.retrying = true;
-    setStatus(el('appStatus'), 'Atjauno kameru…', '');
+    setStatus(el('appStatus'), 'status.reconnecting');
     try {
       const ok = await cam.start(cam.requestedDeviceId);
       if (this._closed) return;
@@ -129,44 +134,56 @@ export class Session {
     }
   }
 
-  // Galvenā statusa rinda: vispirms problēmas, tad treniņa gaita.
-  refreshStatus() {
-    if (this._closed) return;
-    const node = el('appStatus');
-    const bad = this.cameras.filter((c) => c.error);
-    if (bad.length) {
-      setStatus(node, bad[0].error, 'bad');
-    } else if (this.shooters.some((s) => s.isPaused)) {
-      setStatus(node, 'Pauze. Spied „Turpināt”.', 'warn');
-    } else if (this.shooters.some((s) => s.isLive)) {
-      setStatus(node, 'Treniņš notiek', 'ok');
-    } else if (this.shooters.some((s) => s.isActive)) {
-      setStatus(node, 'Atskaite…', 'ok');
-    } else if (this.shooters.length && this.shooters.every((s) => s.isDone)) {
-      setStatus(node, 'Treniņš pabeigts. Spied „Restartēt visiem”, lai sāktu no jauna.', 'ok');
-    } else if (this.cameraProfile === 'ir' && this.cameras.some((c) => !c.manualLocked)) {
-      setStatus(node,
-        'IR režīms: kamera neatļauj manuālo ekspozīciju — ieslēdz to kameras draiverī/utilītā, citādi iespējami viltus šāvieni.',
-        'warn');
-    } else {
-      setStatus(node, 'Gatavs. Kalibrē mērķus un spied „Sākt”.', 'ok');
-    }
-    this._updatePauseAllBtn();
+  // Vai notiek sērija, kuras rezultātus vēl var pazaudēt.
+  get isBusy() { return this.shooters.some((s) => s.isActive); }
+
+  // Galvenā statusa rinda: vispirms problēmas, tad treniņa gaita, tad nākamais solis.
+  _statusNow() {
+    const list = this.shooters;
+    const of = list.length;
+    const count = (key) => list.filter((s) => s[key]).length;
+    const bad = this.cameras.find((c) => c.error);
+    if (bad) return [bad.retrying ? 'status.reconnecting' : bad.error, bad.retrying ? '' : 'bad'];
+    if (count('isPaused')) return ['status.paused', 'warn'];
+    const done = count('isDone');
+    if (count('isLive')) return done ? ['status.liveDone', 'live', { n: done, of }] : ['status.live', 'live'];
+    if (count('isActive')) return ['status.countdown', 'live'];
+    if (count('isArmed')) return ['status.test', ''];
+    if (done) return ['status.done', 'ok'];
+    if (this.cameraProfile === 'ir' && this.cameras.some((c) => !c.manualLocked)) return ['status.irExposure', 'warn'];
+    const ready = count('isReady');
+    if (!ready) return [list.every((s) => s.mode === 'manual') ? 'status.clickCorners' : 'status.searching', 'warn'];
+    if (ready < of) return ['status.partReady', 'warn', { n: ready, of }];
+    return [of === 1 ? 'status.ready' : 'status.allReady', 'ok'];
   }
 
-  _updatePauseAllBtn() {
-    const btn = el('pauseAllBtn');
-    if (!btn) return;
+  refreshStatus() {
+    if (this._closed || !this.shooters.length) return;
+    const [key, kind, params] = this._statusNow();
+    setStatus(el('appStatus'), key, kind, params);
+    this._updateGlobalButtons();
+  }
+
+  // Vienam dalībniekam pogas nesauc „visiem”.
+  _updateGlobalButtons() {
+    const g = this.setup.shooterCount > 1 ? 'all' : 'one';
     const live = this.shooters.some((s) => s.isLive);
     const paused = this.shooters.some((s) => s.isPaused);
-    btn.disabled = !live && !paused;
-    btn.textContent = !live && paused ? 'Turpināt visiem' : 'Pauze visiem';
+    put(el('startAllBtn'), `${g}.start`);
+    put(el('stopAllBtn'), `${g}.stop`);
+    put(el('restartAllBtn'), `${g}.restart`);
+    put(el('pauseAllBtn'), !live && paused ? `${g}.resume` : `${g}.pause`);
+    el('pauseAllBtn').disabled = !live && !paused;
+    el('stopAllBtn').disabled = !this.isBusy;
+    el('restartAllBtn').disabled = !this.shooters.length;
+    el('startAllBtn').disabled = this.shooters.every((s) => s.isActive);
   }
 
   _createShooters() {
     const grid = el('shooterGrid');
     grid.innerHTML = '';
     grid.dataset.count = String(this.setup.shooterCount);
+    el('app').dataset.count = String(this.setup.shooterCount);
 
     const slots = assignCameraSlots(this.setup.shooterCount, this.setup.cameraCount);
     const cams = slots.map((slot) => this.cameraBySlot[slot]);
@@ -180,6 +197,7 @@ export class Session {
 
       const shooter = new Shooter({
         index: i + 1,
+        name: (this.setup.names || [])[i] || '',
         camera,
         target,
         settings: this.settings, // koplietots objekts globālajai sinhronizācijai
@@ -279,19 +297,19 @@ export class Session {
   }
 
   startAll() {
+    if (!this.shooters.length) return; // kameras vēl ieslēdzas
     this.stopAnnounced = false;
     const ready = this.shooters.filter((s) => s.armForGroupCountdown());
     if (!ready.length) {
-      if (this.shooters.some((s) => s.isActive)) return; // treniņš jau notiek
-      if (this.cameras.some((c) => c.error)) { this.refreshStatus(); return; }
-      setStatus(el('appStatus'), 'Neviens šāvējs nav gatavs. Parādi kamerai mērķus.', 'warn');
+      if (this.isBusy) return; // treniņš jau notiek
+      if (!this.cameras.some((c) => c.error)) toast('toast.noneReady', 'warn');
+      this.refreshStatus();
       return;
     }
     const token = ++this.groupCountdownToken;
     const total = this.shooters.length;
-    setStatus(el('appStatus'),
-      ready.length < total ? `Atskaite: gatavi ${ready.length} no ${total}` : 'Atskaite…',
-      ready.length < total ? 'warn' : 'ok');
+    this.refreshStatus();
+    if (ready.length < total) toast('toast.partStart', 'warn', { n: ready.length, of: total });
     audio.countdown(this.settings.countdownFrom, {
       isCancelled: () => this._closed || token !== this.groupCountdownToken || !ready.some((s) => s.isCountdown),
       onTick: (num) => { if (token === this.groupCountdownToken) ready.forEach((s) => s.showCountdown(num)); },
@@ -308,16 +326,24 @@ export class Session {
 
   stopAll() {
     this.groupCountdownToken += 1;
-    if (!this.shooters.some((s) => s.isActive)) { this.refreshStatus(); return; }
+    if (!this.isBusy) return;
+    const hadResults = this.shooters.some((s) => s.isLive || s.isPaused);
     this.shooters.forEach((s) => s.stopEarly());
-    setStatus(el('appStatus'), 'Treniņš pārtraukts', 'warn');
+    if (hadResults) toast('toast.stopped', 'warn');
+  }
+
+  // Notiekošu sēriju bez apstiprinājuma neizdzēš.
+  async requestRestartAll() {
+    if (this.isBusy && !(await confirmAction({ title: 'dlg.restartTitle', text: 'dlg.restartText', ok: 'dlg.restartOk' }))) return;
+    if (!this._closed && this.shooters.length) this.restartAll();
   }
 
   restartAll() {
     this.stopAnnounced = false;
     this.groupCountdownToken += 1;
     this.shooters.forEach((s) => s.restart());
-    if (!this.cameras.some((c) => c.error)) setStatus(el('appStatus'), 'Visi šāvēji restartēti', '');
+    this.refreshStatus();
+    if (!this.cameras.some((c) => c.error)) toast('toast.restarted', 'ok');
   }
 
   teardown() {
@@ -334,9 +360,11 @@ export class Session {
     const tick = () => {
       if (!this._running) return;
       if (this.reader.isReady()) {
-        setStatus(node, 'ArUco: gatavs', 'ok');
+        setStatus(node, 'aruco.ready', 'ok');
       } else {
-        setStatus(node, 'ArUco: ' + this.reader.lastError, 'warn');
+        const msg = this.reader.lastError;
+        if (msg === 'loading') setStatus(node, 'aruco.loading', 'warn');
+        else setStatus(node, 'aruco.error', 'bad', { msg });
         setTimeout(tick, 1000);
       }
     };
@@ -364,5 +392,9 @@ export class Session {
     }
 
     for (const s of this.shooters) s.update();
+
+    // Mērķis atrasts vai pazudis: statusu atjauno tikai tad, ja kāds stāvoklis mainījies.
+    const states = this.shooters.map((s) => s.state + s.mode).join();
+    if (states !== this._shownStates) { this._shownStates = states; this.refreshStatus(); }
   }
 }

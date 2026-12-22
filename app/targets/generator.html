@@ -3,17 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mērķu ģenerators — drukāšanai</title>
+<title data-i18n="print.title">DRY RAY</title>
+<link rel="icon" href="../assets/dr-mark.png">
 <style>
-  :root{--ink:#0b0e0f;--bg:#e9edf0;--accent:#0a7a4f;--line:#cfd6da}
+  @font-face{font-family:Oswald;src:url(../assets/fonts/oswald-latin-ext-wght-normal.woff2) format("woff2");font-weight:200 700;unicode-range:U+0100-02FF}
+  @font-face{font-family:Oswald;src:url(../assets/fonts/oswald-latin-wght-normal.woff2) format("woff2");font-weight:200 700;unicode-range:U+0000-00FF,U+2000-206F}
+  @font-face{font-family:Inter;src:url(../assets/fonts/inter-latin-ext-wght-normal.woff2) format("woff2");font-weight:100 900;unicode-range:U+0100-02FF}
+  @font-face{font-family:Inter;src:url(../assets/fonts/inter-latin-wght-normal.woff2) format("woff2");font-weight:100 900;unicode-range:U+0000-00FF,U+2000-206F}
+  /* Tie paši toņi, kas css/app.css; lapas paliek gaišas, jo tās drukā. */
+  :root{--ink:#f3f4f0;--bg:#0a0d0e;--accent:#35c486;--line:#2c3638}
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);font-family:ui-monospace,Consolas,monospace}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Segoe UI",Arial,sans-serif}
   .bar{display:flex;gap:12px;align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);
-    position:sticky;top:0;background:#fff;z-index:5;flex-wrap:wrap}
-  .bar h1{font-size:14px;letter-spacing:.16em;text-transform:uppercase;margin:0}
-  .bar .status{margin-left:auto;font-size:12px;color:#5a6a72}
-  button{font:inherit;background:var(--accent);color:#fff;border:0;border-radius:6px;
-    padding:9px 14px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;cursor:pointer}
+    position:sticky;top:0;background:#111617;z-index:5;flex-wrap:wrap}
+  .bar h1{font:500 20px/1.3 Oswald,"Arial Narrow",sans-serif;letter-spacing:.04em;text-transform:uppercase;margin:0}
+  .bar .status{font-size:14px;color:#a9b3b0}
+  .lang{margin-left:auto;display:flex;gap:4px}
+  .lang button{background:none;color:#a9b3b0}
+  .lang button.on{background:#f3f4f0;color:#0a0d0e}
+  button{font:600 14px/1 Inter,"Segoe UI",Arial,sans-serif;background:var(--accent);color:#04140d;border:0;
+    min-height:44px;padding:0 16px;cursor:pointer}
+  button:focus-visible{outline:2px solid #fff;outline-offset:2px}
   .sheets{padding:18px;display:flex;flex-direction:column;align-items:center;gap:18px}
   .sheet{width:210mm;height:297mm;background:#c0c0c0;color:#000;position:relative;
     box-shadow:0 0 0 1px #0002, 0 10px 30px #0003;overflow:hidden;
@@ -25,8 +35,6 @@
   .mlbl{position:absolute;font-family:Arial;font-size:2.8mm;color:#555;text-align:center;width:43mm}
   .brand{position:absolute;display:flex;align-items:center;justify-content:center;overflow:hidden}
   .brand img{max-width:100%;max-height:100%;object-fit:contain}
-  .brand .ph{width:100%;height:100%;border:0.6mm dashed #bbb;border-radius:1.5mm;display:flex;
-    align-items:center;justify-content:center;font-family:Arial;font-size:3mm;color:#bbb;text-align:center}
   @media print{
     body{background:#fff}
     .bar{display:none}
@@ -38,13 +46,16 @@
 </head>
 <body>
 <div class="bar">
-  <h1>Mērķu ģenerators</h1>
-  <button id="printBtn">Drukāt visus</button>
-  <span class="status" id="status">Ģenerē…</span>
+  <h1 data-i18n="print.title"></h1>
+  <button id="printBtn" data-i18n="print.button"></button>
+  <span class="status" id="status"></span>
+  <span class="lang"><button data-lang-set="lv">LV</button><button data-lang-set="en">EN</button></span>
 </div>
 <div class="sheets" id="sheets"></div>
 
-<script>
+<script type="module">
+import { t, put, onLang, initLang } from '../src/i18n.js';
+
 /* ===========================================================================
    MĒRĶU GENERATORS — pilnībā autonoms (bez OpenCV.js).
    ArUco DICT_4X4_250 marķieru bitu raksti ir iegulti zemāk (ID -> 4x4 režģis,
@@ -53,7 +64,7 @@
 
 // --- ŠEIT IELIEC SAVU BRENDA ATTĒLU (PNG) -----------------------------------
 // Ieliec base64 datu URL (piem. 'data:image/png;base64,iVBORw0...') VAI
-// relatīvu ceļu (piem. 'brand.png'). Atstāj tukšu, lai rādītu vietturi.
+// relatīvu ceļu (piem. 'brand.png'). Ja tukšs, vieta paliek brīva.
 const BRAND_IMAGE = '';
 const BRAND = { src: BRAND_IMAGE, wmm: 55, hmm: 16 }; // logo izmērs mm (augšā centrā)
 // ---------------------------------------------------------------------------
@@ -80,10 +91,10 @@ const MARKER_BITS = {
 
 // Jāsakrīt ar src/config.js -> TARGET_CONFIG.targets
 const TARGETS = [
-  { name:'Mērķis 1', ids:{ TL:10, TR:20, BR:30, BL:40 } },
-  { name:'Mērķis 2', ids:{ TL:50, TR:60, BR:70, BL:80 } },
-  { name:'Mērķis 3', ids:{ TL:90, TR:100, BR:110, BL:120 } },
-  { name:'Mērķis 4', ids:{ TL:130, TR:140, BR:150, BL:160 } }
+  { n:1, ids:{ TL:10, TR:20, BR:30, BL:40 } },
+  { n:2, ids:{ TL:50, TR:60, BR:70, BL:80 } },
+  { n:3, ids:{ TL:90, TR:100, BR:110, BL:120 } },
+  { n:4, ids:{ TL:130, TR:140, BR:150, BL:160 } }
 ];
 
 // Ģeometrija (mm). Jāsakrīt ar config: ārējais rāmis = lapa - 2*MARGIN.
@@ -143,50 +154,45 @@ function ringsSVG() {
 }
 
 function brandHTML() {
+  if (!BRAND.src) return '';
   const left = (W - BRAND.wmm) / 2;
-  const inner = BRAND.src
-    ? `<img src="${BRAND.src}" alt="brand">`
-    : `<div class="ph">Brenda logo (PNG)</div>`;
+  const inner = `<img src="${BRAND.src}" alt="">`;
   return `<div class="brand" style="left:${left}mm;top:14mm;width:${BRAND.wmm}mm;height:${BRAND.hmm}mm">${inner}</div>`;
 }
 
-function buildSheet(t) {
+function buildSheet(target) {
   const sheet = document.createElement('div');
   sheet.className = 'sheet';
-  const idStr = `TL=${t.ids.TL}, TR=${t.ids.TR}, BR=${t.ids.BR}, BL=${t.ids.BL}`;
+  const idStr = `TL=${target.ids.TL}, TR=${target.ids.TR}, BR=${target.ids.BR}, BL=${target.ids.BL}`;
 
   let markers = '';
   for (const key of ['TL', 'TR', 'BR', 'BL']) {
     const [x, y] = pos[key];
     markers += `<div class="mwrap" style="left:${x - QUIET}mm;top:${y - QUIET}mm;
       width:${MARKER + QUIET * 2}mm;height:${MARKER + QUIET * 2}mm;padding:${QUIET}mm">
-      ${markerSVG(t.ids[key])}</div>`;
-    markers += `<div class="mlbl" style="left:${x + MARKER / 2 - 21.5}mm;top:${y + MARKER + QUIET + 0.3}mm">${key} · ID ${t.ids[key]}</div>`;
+      ${markerSVG(target.ids[key])}</div>`;
+    markers += `<div class="mlbl" style="left:${x + MARKER / 2 - 21.5}mm;top:${y + MARKER + QUIET + 0.3}mm">${key} · ID ${target.ids[key]}</div>`;
   }
 
   sheet.innerHTML =
-    `<div class="title">ŠAUŠANAS SIMULATORS — ${t.name.toUpperCase()}</div>
+    `<div class="title">${t('print.sheet', { n: target.n })}</div>
      <div class="ids">ArUco DICT_4X4_250 · ${idStr}</div>
      ${brandHTML()}
      ${ringsSVG()}
      ${markers}
-     <div class="foot">Ārējais rāmis: ${frameW} × ${frameH} mm. Drukāt 100% mērogā (A4, bez mērogošanas).</div>`;
+     <div class="foot">${t('print.foot', { w: frameW, h: frameH })}</div>`;
   return sheet;
 }
 
+// Lapas pārzīmē arī pēc valodas maiņas, jo teksts ir uz pašas lapas.
 function run() {
-  const sheets = document.getElementById('sheets');
-  const status = document.getElementById('status');
-  try {
-    TARGETS.forEach((t) => sheets.appendChild(buildSheet(t)));
-    status.textContent = 'Gatavs. Spied „Drukāt visus” (4 lapas).';
-  } catch (e) {
-    status.textContent = 'Kļūda: ' + (e.message || e);
-  }
+  document.getElementById('sheets').replaceChildren(...TARGETS.map(buildSheet));
+  put(document.getElementById('status'), 'print.ready');
 }
 
 document.getElementById('printBtn').addEventListener('click', () => window.print());
-run();
+onLang(run);
+initLang();
 </script>
 </body>
 </html>

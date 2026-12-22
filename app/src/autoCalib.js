@@ -92,7 +92,7 @@ async function tuneRealExposure(session, onStatus) {
     await sleep(220);
     const prof = await measureBackgroundOnly(session, 360);
     const lvl = prof ? prof.p95 : 0;
-    if (onStatus) onStatus(`Ekspozīcija ${(mid * 100).toFixed(0)}% · fons p95 ${Math.round(lvl)}`, '');
+    if (onStatus) onStatus('cal.exposure', '', { pct: (mid * 100).toFixed(0), bg: Math.round(lvl) });
     if (lvl > TARGET_HI) hi = mid;
     else if (lvl < TARGET_LO) lo = mid;
     else break;
@@ -116,14 +116,14 @@ export async function runAutoCalibration(session, onStatus) {
   if (session._autoCalibrating) return null;
   const shooters = calibratedShooters(session);
   if (!shooters.length) {
-    onStatus('Vispirms jākalibrē mērķi (ArUco redzami kadrā)', 'warn');
+    onStatus('cal.needTarget', 'warn');
     return null;
   }
 
   session._autoCalibrating = true;
   try {
     // 1. Fiksē kameras vadību (balts balanss/fokuss/ekspozīcija), lai fons nelec.
-    onStatus('1/2 — Fiksē kameru. Lāzers NAV jātur, mērķis tukšs.', '');
+    onStatus('cal.lock', '');
     let realExp = false;
     for (const c of uniqueCameras(session)) {
       await c.lockCameraControls(0.25);
@@ -139,10 +139,10 @@ export async function runAutoCalibration(session, onStatus) {
     await sleep(250);
 
     // 2. Izmēra fonu (lāzers izslēgts).
-    onStatus('2/2 — Mēra fonu ~2.5 s. Netēmē, neej priekšā.', '');
+    onStatus('cal.measure', '');
     const prof = await measureBackgroundOnly(session, 2500);
     if (!prof) {
-      onStatus('Neizdevās nolasīt fona kadrus', 'bad');
+      onStatus('cal.noFrames', 'bad');
       return null;
     }
 
@@ -158,12 +158,9 @@ export async function runAutoCalibration(session, onStatus) {
     // 4. Atiestata fona atsauci, lai šāvēji mācās no jauna ar fiksēto ekspozīciju.
     session.shooters.forEach((s) => { s._bgGrid = null; s._bgNoise = settings.measuredNoise; });
 
-    const expNote = realExp ? 'ekspozīcija fiksēta' : 'programmatūras ekspozīcija (kamera neatbalsta manuālo)';
-    onStatus(
-      `Gatavs (tikai fons): troksnis ${settings.measuredNoise} · delta-slieksnis ${settings.deltaMargin} · ` +
-      `fons p95 ${Math.round(prof.p95)} · ${expNote}`,
-      realExp ? 'ok' : 'warn'
-    );
+    onStatus(realExp ? 'cal.done' : 'cal.doneSoft', realExp ? 'ok' : 'warn', {
+      noise: settings.measuredNoise, delta: settings.deltaMargin, bg: Math.round(prof.p95)
+    });
 
     // Atgriež UI-saderīgu objektu (sinhronizē slīdņus, ja tādi ir).
     return {
@@ -177,7 +174,7 @@ export async function runAutoCalibration(session, onStatus) {
       deltaMargin: settings.deltaMargin
     };
   } catch (err) {
-    onStatus('Kļūda: ' + (err?.message || err), 'bad');
+    onStatus('status.error', 'bad', { msg: err?.message || err });
     return null;
   } finally {
     session._autoCalibrating = false;

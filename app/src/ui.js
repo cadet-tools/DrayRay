@@ -1,0 +1,41 @@
+// Kopīgie saskarnes elementi: statuss, īslaicīgi paziņojumi un apstiprinājuma dialogs.
+import { el } from './dom.js';
+import { put } from './i18n.js';
+
+// Pastāvīgs stāvoklis. kind: '' | live | ok | warn | bad (krāsa un zīme kopā, ne tikai krāsa).
+export function setStatus(node, key, kind = '', params) {
+  if (!key) { node.className = 'status'; delete node.dataset.i18n; node.textContent = ''; return; }
+  const cls = 'status' + (kind ? ` ${kind}` : '');
+  if (node.className !== cls) node.className = cls;
+  put(node, key, params);
+}
+
+// Notikums, kas pats pazūd. Tas pats paziņojums neuzkrājas.
+export function toast(key, kind = '', params) {
+  const area = el('toasts');
+  area.querySelectorAll('.toast').forEach((n) => { if (n.dataset.key === key) n.remove(); });
+  const node = document.createElement('div');
+  node.className = `toast status ${kind}`;
+  node.dataset.key = key;
+  put(node, key, params);
+  area.appendChild(node);
+  while (area.children.length > 3) area.firstChild.remove();
+  setTimeout(() => node.remove(), kind === 'warn' || kind === 'bad' ? 6000 : 3500);
+}
+
+export const dialogOpen = () => !!document.querySelector('dialog[open]');
+
+// Jautā tikai pirms darbības, kas izdzēš notiekošas sērijas rezultātus.
+export function confirmAction({ title, text, ok }) {
+  const dlg = el('confirmDlg');
+  if (dlg.open) return Promise.resolve(false);
+  put(el('confirmTitle'), title);
+  put(el('confirmText'), text);
+  put(el('confirmOk'), ok);
+  dlg.returnValue = '';
+  dlg.showModal();
+  el('confirmCancel').focus();
+  return new Promise((resolve) => {
+    dlg.addEventListener('close', () => resolve(dlg.returnValue === 'ok'), { once: true });
+  });
+}
