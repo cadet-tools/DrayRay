@@ -18,11 +18,18 @@ const mime = {
 };
 
 const server = http.createServer((req, res) => {
-  let reqPath = decodeURIComponent(req.url.split('?')[0]);
+  let reqPath;
+  try {
+    reqPath = decodeURIComponent(req.url.split('?')[0]);
+  } catch (_) {
+    res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('Nederiga adrese');
+    return;
+  }
   if (reqPath === '/') reqPath = '/index.html';
   const filePath = path.normalize(path.join(root, reqPath));
 
-  if (!filePath.startsWith(root)) {
+  if (!filePath.startsWith(root + path.sep)) {
     res.writeHead(403);
     res.end('Forbidden');
     return;
@@ -42,6 +49,15 @@ const server = http.createServer((req, res) => {
     });
     res.end(data);
   });
+});
+
+server.on('error', (err) => {
+  if (err.code === 'EADDRINUSE') {
+    console.error(`Ports ${port} jau ir aiznemts. Aizver iepriekso servera logu un megini velreiz.`);
+  } else {
+    console.error('Servera kluda:', err.message);
+  }
+  process.exit(1);
 });
 
 server.listen(port, '127.0.0.1', () => {
