@@ -1,6 +1,6 @@
 # Neatrisinātie jautājumi
 
-Viens saraksts visam, kas atlikts vai gaida Jāni. Saskarnes posmā (0.14.0) nekas no šī nav mainīts.
+Viens saraksts visam, kas atlikts vai gaida Jāni. Posmos 0.14.0 un 0.15.0 nekas no šī nav labots.
 
 ## Fiziskais aprīkojums
 
@@ -16,7 +16,7 @@ Uz šiem jautājumiem var atbildēt tikai Jānis vai pārbaude ar īstu aprīkoj
 
 Zināms pēc Jāņa vārdiem: ELP global shutter kamera trāpījumus reģistrēja, bet parasta web kamera reģistrēja tikai sarkano lāzeru.
 
-Fiziskie testi F1–F14 ([testu plāns](DRAYRAY_TEST_PLAN.md)) **vēl nav veikti**.
+Fiziskie testi F1–F14 ([testu plāns](DRAYRAY_TEST_PLAN.md)) **vēl nav veikti**. Arī skārienvadība un ekrāna lasītājs vēl nav pārbaudīti ar īstu telefonu, tāfeli vai lietotāju.
 
 ## Trāpījumu reģistrācija (K1–K6)
 
@@ -31,6 +31,8 @@ Atrastas ar imitētu kameru. Sīkāk [auditā](DRAYRAY_AUDIT.md), labošanas sec
 | K5 | Liels gaišs laukums tiek ieskaitīts | Viltus šāviens; „Gaišā zona” un „Lielākais punkts” to nenovērš |
 | K6 | Krāsu filtrs neietekmē galveno detektoru | Ar izvēli „Sarkans” ieskaita arī zaļu punktu |
 
+K1 atkārtojās arī 0.15.0 ekrānuzņēmumu gatavošanā: divi mērķi, katrs ap 30% no kadra platuma, un neviens no pieciem imitētajiem šāvieniem netika ieskaitīts. Tas pats skats ar nedaudz mazākiem mērķiem strādā.
+
 Lai saskarne nemaldinātu, K5 un K6 izvēles ir cilnē „Papildu” ar piezīmi, ka tās neietekmē galveno detektoru. Kad kļūdas izlabos, piezīme (`set.backupHint`) jānoņem.
 
 ## Lēmumi
@@ -41,3 +43,6 @@ Lai saskarne nemaldinātu, K5 un K6 izvēles ir cilnē „Papildu” ar piezīmi
 | L2 | Kāda licence? |
 | L3 | Nosaukums: projekts ir „DrayRay”, bet logotipā un programmā „DRY RAY” |
 | L4 | Vai vajag balss komandas, spoguļošanu un kustīgos mērķus? ([izvērtējums](DRAYRAY_FUNKCIJAS.md)) |
+| L5 | Vai OpenCV.js iekļaut projektā, lai automātiskā noteikšana strādā bez interneta? Ieteikums: jā, pēc salīdzinājuma ar īstu kameru ([izvērtējums](DRAYRAY_BEZSAISTE.md)) |
+| L6 | Kas ir logotipa autors, un vai ir tiesības to lietot komerciāli? ([licences](DRAYRAY_LICENCES.md)) |
+| L7 | Izglītības režīms: vecums, ierīces, rezultātu glabāšana, zīmols ([jautājumi I-1 līdz I-4](DRAYRAY_IZGLITIBA.md)) |

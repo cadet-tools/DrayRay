@@ -21,6 +21,10 @@
 | 2026-12-22 | Vienota [dizaina koncepcija](DRAYRAY_DIZAINS.md): D3 šūnas un forma, V5 logu skaidrība | Jāņa prasība, risinājums no izstrādes | Izstrāde |
 | 2026-12-22 | „Šāvējs” saskarnē ir „Dalībnieks”; „Tests” un „Kustība” no Jāņa maketa | Der arī izglītības režīmam | Izstrāde |
 | 2026-12-22 | Nākotnes režīmiem ir vieta dizainā, bet programmā nav pogu | Nerādīt nepabeigtas funkcijas | Jānis |
+| 2026-12-22 | 0.14.0 dizains ir turpmākās izstrādes vizuālais pamats | Jāņa apstiprinājums | Jānis |
+| 2026-12-22 | K1–K6 un aparatūras jautājumus pagaidām tikai dokumentē | Jāņa prasība | Jānis |
+| 2026-12-22 | Paslēptā logā sērija apstājas pauzē | Pārlūks tad kadrus neapstrādā | Izstrāde |
+| 2026-12-22 | OpenCV.js pagaidām paliek internetā | Bibliotēkas maiņa jāpārbauda ar īstu kameru | Izstrāde |
 
 ## Neatrisinātie jautājumi
 

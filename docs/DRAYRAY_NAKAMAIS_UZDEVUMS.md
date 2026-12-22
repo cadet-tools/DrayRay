@@ -1,8 +1,8 @@
 # Nākamais uzdevums: uzticama trāpījumu reģistrācija
 
-Mērķa versija: **0.15.0**. Sākuma punkts: `app/` 0.14.0.
+Mērķa versija: **0.16.0**. Sākuma punkts: `app/` 0.15.0.
 
-Jānis 2026-12-22 šo darbu atlika līdz saskarnes posma beigām. Kopsavilkums ir [neatrisināto jautājumu sarakstā](DRAYRAY_NEATRISINATIE.md).
+Jānis 2026-12-22 lika K1–K6 pagaidām tikai dokumentēt, tāpēc darbu sāk pēc viņa ziņas. Kopsavilkums ir [neatrisināto jautājumu sarakstā](DRAYRAY_NEATRISINATIE.md).
 
 ## Mērķis
 
@@ -26,7 +26,7 @@ K4 ir pirmais, jo no tā atkarīgi pārējo sliekšņi.
 - Katrai kļūdai vispirms tests, kas to parāda, tad labojums, atsevišķā commit.
 - Pēc katra labojuma `suite.cjs … score` joprojām dod 10, 9, 8, 5 un 0.
 - Jāņa agrākā pieredze: ELP global shutter kamera strādāja, un web kamera strādāja ar sarkanu lāzeru. Labojumi nedrīkst pasliktināt šīs divas kombinācijas, tāpēc izmaiņas detektorā jātur mazas.
-- Saskarnes testi (`saskarne.cjs`, `faze2.cjs`) joprojām izpildās.
+- Visi testi (`npm test`) joprojām izpildās. Labotās K kļūdas testu pievieno `visi.cjs`, lai tā neatgrieztos.
 - `legacy/` netiek mainīts.
 
 ## Pēc tam: fiziskā pārbaude kopā ar Jāni

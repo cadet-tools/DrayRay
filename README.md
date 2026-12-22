@@ -2,9 +2,9 @@
 
 Pārlūkā darbināma lāzera treniņu simulācijas platforma: kamera atrod mērķi un gaismas punktu, programma skaita punktus. Paredzēta izglītībai un izklaidei.
 
-**Aktīvā versija: 0.14.0**, mape [`app/`](app/). Tā balstās uz D3, ko Jānis 2026-12-22 apstiprināja par pamatversiju. Izstrāde notiek tikai šajā mapē; `legacy/` ir nemainīts atsauces materiāls.
+**Aktīvā versija: 0.15.0**, mape [`app/`](app/). Tā balstās uz D3, ko Jānis 2026-12-22 apstiprināja par pamatversiju. Izstrāde notiek tikai šajā mapē; `legacy/` ir nemainīts atsauces materiāls.
 
-**Stāvoklis (2026-12-22):** jauna, vienota saskarne ar LV/EN. Trāpījumu reģistrācijas kļūdas K1–K6 vēl nav labotas, un šī versija nav fiziski pārbaudīta. Viss atliktais ir [neatrisināto jautājumu sarakstā](docs/DRAYRAY_NEATRISINATIE.md).
+**Stāvoklis (2026-12-22):** apstiprināts dizains, LV/EN saskarne un automātiski testi. Trāpījumu reģistrācijas kļūdas K1–K6 vēl nav labotas, un šī versija nav fiziski pārbaudīta. Viss atliktais ir [neatrisināto jautājumu sarakstā](docs/DRAYRAY_NEATRISINATIE.md).
 
 ![Četri dalībnieki](docs/ekranuznemumi/0.14_4_dalibnieki.jpg)
 
@@ -20,7 +20,9 @@ Pārlūkā darbināma lāzera treniņu simulācijas platforma: kamera atrod mēr
    Windows datorā var arī divreiz uzklikšķināt uz `app/START_WINDOWS.bat`.
 3. Atver `http://localhost:8000` un atļauj kameru.
 
-Vajag internetu, jo OpenCV.js tiek ielādēts no `docs.opencv.org`. `index.html` nevar atvērt ar dubultklikšķi. Lietošana aprakstīta [`app/README.md`](app/README.md).
+Pilna **lietotāja instrukcija**: [latviski](docs/LIETOTAJA_INSTRUKCIJA.md), [in English](docs/USER_GUIDE.md).
+
+Automātiskajai mērķa noteikšanai vajag internetu, jo OpenCV.js tiek ielādēts no `docs.opencv.org`; [bez interneta](docs/DRAYRAY_BEZSAISTE.md) strādā manuālā. `index.html` nevar atvērt ar dubultklikšķi. Tehniskais apraksts ir [`app/README.md`](app/README.md).
 
 ## Mapes
 
@@ -35,6 +37,8 @@ Vajag internetu, jo OpenCV.js tiek ielādēts no `docs.opencv.org`. `index.html`
 
 ## Dokumentācija
 
+- [Licences](docs/DRAYRAY_LICENCES.md)
+- [Izglītības režīma koncepcija](docs/DRAYRAY_IZGLITIBA.md)
 - [Versiju vēsture un numerācija](docs/DRAYRAY_VERSIJAS.md)
 - [Dizaina koncepcija](docs/DRAYRAY_DIZAINS.md)
 - [Neatrisinātie jautājumi](docs/DRAYRAY_NEATRISINATIE.md)
@@ -52,7 +56,9 @@ Vajag internetu, jo OpenCV.js tiek ielādēts no `docs.opencv.org`. `index.html`
 - Manuālā kalibrācija P0, P4, V2–V5, D1 un D2 versijās, punktu skaitīšana P4, atkārtotu detekciju kontrole P0 un P4, kā arī vairākas kameras P3 šajā auditā **nav pārbaudītas**. Matricā tās vietām apzīmētas ar „A” vai „–”.
 - P2 un P3 pārbaudīti ar sarkanu punktu un tumšāku attēlu, jo to fiksētais slieksnis reaģē arī uz baltu papīru.
 
-## Atgriešanās pie 0.13.0
+## Atgriešanās pie iepriekšējām versijām
+
+0.14.0, kuras dizainu Jānis apstiprināja, ir `main` ierakstā `6a39011`.
 
 Versija pirms saskarnes maiņas ir zarā `atjaunosana-v0.13.0`:
 

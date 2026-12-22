@@ -11,6 +11,19 @@ P daļas rezultāts nekad nav pierādījums, ka fiziskā uztveršana strādā.
 
 Vajag Node.js 22 un Google Chrome. Ja Chrome nav noklusējuma vietā, ceļu norāda mainīgajā `CHROME`.
 
+**Visas automātiskās pārbaudes ar vienu komandu:**
+
+```bash
+cd tests/audits
+npm ci
+npm test                      # viss
+node visi.cjs stabilitate     # tikai viena daļa
+```
+
+To pašu GitHub Actions („Saskarnes testi”) palaiž katram izmaiņu pieprasījumam un katrai izmaiņai `main`. Ja kaut kas neizdodas, ekrānuzņēmumi ir pie palaišanas rezultāta. Tur pārbauda arī to, ka `legacy/` faili nav mainīti.
+
+Atsevišķi skripti:
+
 ```bash
 cd tests/audits
 npm install
@@ -39,7 +52,7 @@ node suite.cjs D3 8111 score
 
 Automātiski „OK/KĻŪDA” testi:
 
-| Fails | Ko pārbauda | 0.14.0 |
+| Fails | Ko pārbauda | 0.15.0 |
 |---|---|---|
 | `saskarne.cjs 8111 sakums` | Šūnas, soļi, vērtības, nederīga ievade, tastatūra | Izturēts |
 | `saskarne.cjs 8111 dalibnieki` | 1 un 4 dalībnieki, vārdi, atsevišķs starts, tests, pilnekrāns | Izturēts |
@@ -47,9 +60,16 @@ Automātiski „OK/KĻŪDA” testi:
 | `saskarne.cjs 8111 dialogi` | Iziešana un restarts sērijas laikā, taustiņi, kameru izslēgšana | Izturēts |
 | `saskarne.cjs 8111 statusi` | Daļēja gatavība, nav mērķa, pogu pieejamība | Izturēts |
 | `saskarne.cjs 8111 valoda` | LV/EN maiņa arī sērijas laikā, padomi, decimālzīme | Izturēts |
-| `saskarne.cjs 8111 ekrani` | 9 ekrānu izmēri abās valodās: pārklāšanās, nogriezti teksti, pogu izmērs | Izturēts |
+| `saskarne.cjs 8111 ekrani` | 11 ekrānu izmēri abās valodās: pārklāšanās, nogriezti teksti, pogu izmērs | Izturēts |
 | `saskarne.cjs 8111 druka` | Mērķu lapas | Izturēts |
 | `faze2.cjs 8111 pauze`, `kamera`, `saglabat`, `valoda`, `izkartojums` | 0.13.0 funkcijas | Izturēts |
+| `stabilitate.cjs 8111 bezsaiste` | Darbs bez interneta, manuālā noteikšana, atkārtota ielāde | Izturēts |
+| `stabilitate.cjs 8111 navigacija` | Pārlūka „Atpakaļ”, pārlādēšana, atcelta palaišana, fokuss | Izturēts |
+| `stabilitate.cjs 8111 kludas` | Paslēpts logs, pilna krātuve, nedroša adrese, neparedzēta kļūda | Izturēts |
+| `stabilitate.cjs 8111 pieejamiba` | axe pārbaude visiem ekrāniem, treniņš tikai ar tastatūru, augsts kontrasts | Izturēts |
+| `stabilitate.cjs 8111 mobilais` | Skārienvadība, pogu izmērs, aizmugurējā kamera, pagriešana | Izturēts |
+| `stabilitate.cjs 8111 ilgums` | 12 treniņi pēc kārtas: nekas neuzkrājas, kameras izslēdzas | Izturēts |
+| `licences.cjs` | Katrs resurss un bibliotēka ir licenču sarakstā | Izturēts |
 | `valodas.cjs` | Katram tekstam ir abas valodas, nav tekstu ārpus vārdnīcas | Izturēts |
 | `versija.cjs` | Versijas numurs sakrīt visos failos | Izturēts |
 

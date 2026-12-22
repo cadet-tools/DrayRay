@@ -71,7 +71,7 @@ Sākuma ekrāns
 ```
 
 - **Režīmu izvēle** aizstās virsrakstu „Treniņa iestatīšana” augšējās joslas vidū. To pievieno tikai tad, kad strādā vismaz divi režīmi.
-- **Izglītība** lieto to pašu gredzenu ar četriem saviem soļiem, piemēram, uzdevums, grupas, laiks un ierīces. Tāpēc programmā jau tagad ir „dalībnieks”, nevis „šāvējs”.
+- **Izglītība** ([koncepcija](DRAYRAY_IZGLITIBA.md)) lieto to pašu gredzenu ar četriem saviem soļiem, piemēram, uzdevums, grupas, laiks un ierīces. Tāpēc programmā jau tagad ir „dalībnieks”, nevis „šāvējs”.
 - **Prezentācija** ir atsevišķs logs projektoram bez vadības pogām. Tā pamatā ir viena dalībnieka izkārtojums: mērķis, numurs, vārds un lieli punkti. Punktu izmērs jau tagad aug līdzi loga augstumam.
 - **Vairāk nekā četri dalībnieki** prasīs sarakstu, nevis mazākus logus.
 

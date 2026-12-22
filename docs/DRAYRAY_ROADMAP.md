@@ -9,6 +9,7 @@ Mērķis: līdz 2027. gada janvāra vidum stabila, praktiski aprobējama pamatve
 - Apstiprināta pamatversija: D3 (`app/`).
 - Versija 0.13.0: statusi, kameras kļūdas, sesiju vadība, pauze, iestatījumu saglabāšana, izkārtojums, LV/EN.
 - Versija 0.14.0: vienota saskarne pēc [dizaina koncepcijas](DRAYRAY_DIZAINS.md).
+- Versija 0.15.0: stabilitāte, pieejamība, GitHub Actions testi, instrukcijas, licences, izglītības koncepcija.
 
 ## 1. prioritāte: uzticama trāpījumu reģistrācija
 
@@ -27,7 +28,7 @@ Uzdevuma apraksts: [nākamais uzdevums](DRAYRAY_NAKAMAIS_UZDEVUMS.md). Katrai k�
 
 - ~~R1–R4, R6, R8 un K7–K16~~ izdarīts versijā 0.13.0.
 - ~~Fonti projektā~~ izdarīts versijā 0.14.0.
-- OpenCV.js projektā, lai strādā bez interneta.
+- OpenCV.js projektā, lai automātiskā noteikšana strādā bez interneta: [izvērtēts](DRAYRAY_BEZSAISTE.md), gaida salīdzinājumu ar īstu kameru.
 
 ## 3. prioritāte: fiziskā pārbaude
 
@@ -44,7 +45,8 @@ Uzdevuma apraksts: [nākamais uzdevums](DRAYRAY_NAKAMAIS_UZDEVUMS.md). Katrai k�
 1. Sesiju vēsture un eksports.
 2. Otrs ekrāns projektoram vai tāfelei.
 3. No vecajām versijām: spoguļošana, balss komandas, kustīgie mērķi.
-4. Telefoni ar QR savienošanu.
-5. Tāfeles pārlūka režīms.
-6. Elektroniskie mērķi.
-7. Licencēšana un komerciālais izvietojums.
+4. Izglītības režīms bez lāzera ([koncepcija](DRAYRAY_IZGLITIBA.md)); var sākt arī agrāk, jo nav atkarīgs no K1–K6.
+5. Telefoni ar QR savienošanu.
+6. Tāfeles pārlūka režīms.
+7. Elektroniskie mērķi.
+8. Licencēšana un komerciālais izvietojums.
