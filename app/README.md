@@ -12,6 +12,19 @@ skaitītāju, atsevišķām pogām un skaņas efektiem.
 > skatu augstumi, sakārtota atsaucība uz mazākiem ekrāniem). Pievienota **LV / EN**
 > valodu pārslēgšana (augšā pa labi). Logotipi integrēti.
 
+> **Aktīvā izstrādes versija.** Šī mape sākās kā D3 kopija (0.12.0) un tagad tiek
+> mainīta. Numurs ir redzams izvēlnes apakšējā labajā stūrī; izmaiņas ir failā
+> `../CHANGELOG.md`.
+
+## Jaunākais lietošanā
+
+- **Pauze** katram šāvējam vai visiem (poga vai taustiņš **P**). Pauzes laiks netiek
+  skaitīts, un punkti pauzē netiek reģistrēti.
+- **Atjaunot kameru**: ja kamera atvienojas sērijā, sērija automātiski nonāk pauzē.
+- **Iestatījumi saglabājas** šajā pārlūkā. „Atjaunot noklusējumu” atgriež kameras
+  slīdņus sākuma vērtībās. Kalibrācija netiek saglabāta.
+- **Taustiņi**: Atstarpe vai Enter sāk visus, P ir pauze.
+
 ## Galvenās iespējas
 
 - **Iestatīšanas izvēlne**: šāvēju skaits (1–4), kameru skaits (1–4), šāvienu skaits
@@ -176,6 +189,10 @@ src/
   scoring.js            Punkti 1–10, grupas statistika
   digitalTarget.js      Detalizēts mērķis ar gredzeniem, šāvieniem, secību, kopsummu
   homography.js         Homogrāfijas matemātika
+  assign.js             Šāvēju, kameru un mērķu sadalījums
+  storage.js            Iestatījumu saglabāšana pārlūkā
+  version.js            Programmas versijas numurs
+  i18n.js, menu.js      LV/EN teksti un izvēlnes šūnas
   config.js             Konfigurācija (mērķu ID, gredzeni, noklusējumi)
   dom.js                Palīgfunkcijas
 targets/

@@ -1,0 +1,70 @@
+# DrayRay versiju vēsture un numerācija
+
+## Aktīvā versija
+
+**0.13.0**, mape `app/`, zars `main`. Tā ir vienīgā vieta, kur notiek izstrāde. Numuru rāda izvēlnes apakšējais labais stūris.
+
+## Attīstības secība
+
+Laiki ir pēc Latvijas laika, no failu saglabāšanas datumiem. Vēsturisko mapju saturs un nosaukumi nav mainīti; vienotais numurs ir tikai apzīmējums šajā tabulā.
+
+| Numurs | ID | Saglabāts | Sākotnējā mape vai fails | Jāņa secībā | Kas mainījās |
+|---|---|---|---|---|---|
+| 0.1.0 | P0 | 2025-11-02 | `index.html` | nav minēta | CADET.LV ekrāna spēle |
+| 0.2.0 | P1 | 2026-06-07 17:33 | `jaunais/lazertesteris.html` | nav minēta | Punkta detekcijas testeris |
+| 0.3.0 | P2 | 2026-06-07 17:34 | `jaunais/treninsapp.html` | „sākuma fails” | Viens šāvējs, manuāla kalibrācija |
+| 0.4.0 | P3 | 2026-06-07 18:20 | `jaunais/clode gala versija/laserrange` | LaserRange | 1–4 šāvēji, balss komandas |
+| 0.5.0 | P4 | 2026-06-07 18:30 | `jaunais/darbinams uz cursor/…_node_start` | Node Start | P2 sadalīts moduļos, ArUco, Node serveris |
+| 0.6.0 | V2 | 2026-06-10 12:58 | `jaunais/cursor v2/…/shooting-simulator-aruco_v2` | Cursor V2/V3 | 1–4 šāvēji un kameras, katalogs, maska, jauns detektors |
+| 0.7.0 | V3 | 2026-06-10 21:56 | `uzlabota kameru darbība IR/…_v3_IR` | IR V3 | IR kameras profils |
+| 0.8.0 | V4 | 2026-06-10 22:18 | `…_v4_IR` | IR V4 | IR ekspozīcijas slīdnis vada sensoru |
+| 0.9.0 | V5 | 2026-06-10 22:35 | `…_v5_IR` | IR V5 | IR kanāla izvēle |
+| 0.10.0 | D1 | 2026-06-14 | `DRYRAY_SIMULATOR.zip` | nav minēta atsevišķi | Pirmais DRY RAY dizains, LV/EN |
+| 0.11.0 | D2 | 2026-06-14 23:15 | `DRYRAY_SIMULATOR (1)` | DRYRAY_SIMULATOR | Šūnu izvēlne |
+| 0.12.0 | D3 | 2026-06-15 00:01 | `DRYRAY_SIMULATOR_izvelne_fix_20260614` | izvelne_fix_20260614 | Izvēlnes izkārtojuma labojums |
+| **0.13.0** | – | 2026-12-22 | `app/` | – | Pirmā versija ar Git vēsturi, skat. [izmaiņu žurnālu](../CHANGELOG.md) |
+
+P3 un P4 ir divi atsevišķi virzieni no vienas dienas: P4 mapē ir P2 fails (`original_treninsapp.html`, saturs identisks), nevis P3 kods. Tālākā līnija turpinās no P4.
+
+## Cursor sarunas
+
+Pēc Jāņa sniegtās informācijas saglabātas četras sarunas, visas par V2 mapi. Pārējām versijām sarunu un Git vēstures nav.
+
+| Kad (2026) | Tēma | Ko mainīja |
+|---|---|---|
+| 7. jūn. 19:04 – 8. jūn. | Kameras un mērķi | 1–4 šāvēji un kameras, ArUco ID 10–160, drukas ģenerators, maska |
+| līdz 10. jūn. 01:09 | Katalogs un lāzers | Rezultātu katalogs, Stop, signāli, trases, piešaušana, ekspozīcija, stabila detektēšana |
+| 10. jūn. ap 01:32 | Dizaina salabošana | Fonti, šāvienu skaita lauks, maska tikai uz mērķa |
+| 10. jūn. ap 16:33 | Kataloga atjaunošana | Kataloga CSS, trases pēc reģistrēšanas, sarkana Stop poga; 850 nm IR tikai apspriests |
+
+## Salīdzinājums ar auditu
+
+Secība **sakrīt**. Mapes salīdzinātas ar `legacy/` pēc SHA-256, un katra atbilst savam ID.
+
+Apstiprināts failos:
+
+- `laser.js` ir baits baitā vienāds no V2 līdz D3 (17 487 baiti). Tāpēc detekcijas kļūdas ir kopīgas visām šīm versijām.
+- D3 `shooter.js` ir par 58 baitiem lielāks nekā D2.
+- V2–V5 README visur sauc sevi par „v3”, tāpēc README numurs versiju neidentificē.
+
+Precizējumi:
+
+- **Papildu versijas auditā:** P0, P1, P2 un D1. D1 bija tikai ZIP failā.
+- **IR profils (780 nm, ELP OV9281) parādās jau V3**, nevis V5. V5 pievieno IR kanāla izvēli.
+- **D2 un D3 atšķiras ne tikai ar `shooter.js`**, bet arī ar `app.css` un `index.html`; tur ir pats izvēlnes labojums.
+- **V2 pabeigšanas laiks nav pilnīgi skaidrs.** CSS un HTML pēdējoreiz saglabāti 10. jūnijā 12:58, lai gan ceturtā saruna minēta ap 16:33. `laser.js` datums 11. jūnijā 00:01 ir vēlāks par V5, bet saturs ir tas pats.
+
+## Numerācijas kārtība
+
+Formāts ir `GALVENAIS.VIDĒJAIS.LABOJUMS`:
+
+- **0.x.0**: jauna funkcija vai pabeigts posms pirms fiziskās apstiprināšanas.
+- **0.x.y**: tikai kļūdu labojumi.
+- **1.0.0**: pirmā pamatversija, kas izturējusi fiziskās pārbaudes ar Jāņa līdzdalību.
+
+Mainot versiju:
+
+1. Maina numuru `app/src/version.js`, `app/package.json`, `app/package-lock.json` un `README.md`.
+2. Pievieno ierakstu `CHANGELOG.md` augšā.
+3. Palaiž `node tests/audits/versija.cjs`; tas pārbauda, vai numuri sakrīt.
+4. Jaunas mapju kopijas ar versiju nosaukumos vairs neveido. Vēsturi glabā Git.

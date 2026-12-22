@@ -12,7 +12,7 @@ OpenCV.js oficiālā adrese testa vidē nebija sasniedzama, tāpēc testos lieto
 
 ## 2. Atrastās versijas
 
-Arhīvā ir 11 atšķirīgas versijas. Mapju un ZIP/7z dublikāti salīdzināti pēc SHA-256. Versija D1 bija tikai failā `DRYRAY_SIMULATOR.zip`.
+Arhīvā ir 12 atšķirīgas versijas. Pilna attīstības secība un vienotie numuri ir [versiju vēsturē](DRAYRAY_VERSIJAS.md). Mapju un ZIP/7z dublikāti salīdzināti pēc SHA-256. Versija D1 bija tikai failā `DRYRAY_SIMULATOR.zip`.
 
 | ID | Datums | Vieta repozitorijā | Apraksts |
 |---|---|---|---|
@@ -29,7 +29,7 @@ Arhīvā ir 11 atšķirīgas versijas. Mapju un ZIP/7z dublikāti salīdzināti 
 | D2 | 2026-06-14 | `legacy/D2_dryray_sunu_izvelne` | Šūnu izvēlne ar atveramiem lodziņiem |
 | D3 | 2026-06-14 | `app` | Izvēlnes labojums; **jaunākā versija** |
 
-P1 un P2 ir atsevišķi faili, tāpēc kopā ar P0 tabulā ir 12 rindas; P1 un P2 veido vienu 7. jūnija prototipu pāri. Papildus saglabāti dizaina maketi (`design/DIZAINS.pptx`, `IZVELNE.pptx`, `4SAVEJU.pptx`) un logotipi.
+Datumi tabulā ir pēc UTC. Pēc Latvijas laika D3 faili saglabāti 2026-06-15 plkst. 00:01. Papildus saglabāti dizaina maketi (`design/DIZAINS.pptx`, `IZVELNE.pptx`, `4SAVEJU.pptx`) un logotipi.
 
 Git vēsture: arhīvā bija viens repozitorijs ar vienu ierakstu (`ff1cb1a`, 2025-11-02, „hello”), kurā bija tikai P0 fails. Saturs saglabāts, vēsture nav apvienota.
 
@@ -96,6 +96,8 @@ Apzīmējumi: **OK** darbojas un pārbaudīta ar imitāciju; **D** darbojas daļ
 - Atgriežoties izvēlnē, kamera tiek izslēgta. JavaScript kļūdu testos nebija.
 
 ## 6. Konstatētās kļūdas
+
+> Šī sadaļa apraksta D3 pirms izmaiņām. K7–K16 un R1–R4, R6, R8 labotas versijā 0.13.0, skat. [izmaiņu žurnālu](../CHANGELOG.md).
 
 ### Kritiskas
 

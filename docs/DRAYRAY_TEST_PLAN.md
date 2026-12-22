@@ -33,11 +33,31 @@ node suite.cjs D3 8111 score
 | `man.cjs`, `proto.cjs` | Manuālā kalibrācija, vecie prototipi | Izpildās |
 | `marker_bits.py` | Marķieru raksti pret OpenCV | Sakrīt |
 
-Skripti izdrukā rezultātus; tie vēl nav automātiski „izturēts/neizturēts” testi.
+Šie skripti izdrukā rezultātus, un stāvokļa kolonna attiecas uz D3 pirms labojumiem. Versijā 0.13.0 `cams`, `control` un `overlap` vairs neatrod K7–K12 un R1–R2.
+
+Automātiski „OK/KĻŪDA” testi:
+
+| Fails | Ko pārbauda | 0.13.0 |
+|---|---|---|
+| `faze2.cjs 8111 pauze` | Pauze, turpināšana, laiki, taustiņš P | Izturēts |
+| `faze2.cjs 8111 kamera` | Liegta un atvienota kamera, atjaunošana | Izturēts |
+| `faze2.cjs 8111 saglabat` | Saglabāšana, šāvienu skaita lauks, bojāti dati | Izturēts |
+| `faze2.cjs 8111 valoda` | EN bez latviešu teksta visos stāvokļos | Izturēts |
+| `faze2.cjs 8111 izkartojums` | 4 šāvēji četros ekrāna izmēros | Izturēts |
+| `versija.cjs` | Versijas numurs sakrīt visos failos | Izturēts |
 
 ## F. Fiziskie testi
 
-Šajā auditā **neviens no tiem nav veikts**.
+**Neviens no tiem vēl nav veikts** šī plāna ietvaros.
+
+### Agrākā pieredze pēc Jāņa vārdiem
+
+Šo 2026-12-22 pastāstīja Jānis. Tie nav šeit izmērīti rezultāti, un nav zināms, ar kuru versiju tie iegūti.
+
+- Ar ELP global shutter kameru trāpījumi reģistrējās.
+- Ar parastu web kameru reģistrējās tikai sarkanais lāzers.
+
+Kods min ELP OV9281 un 780 nm IR lāzeru, bet precīzs modelis un lāzers vēl jāapstiprina. Šīs divas kombinācijas ir pirmās, ar ko atkārtot F3, F5, F6 un F7.
 
 ### Drošība
 

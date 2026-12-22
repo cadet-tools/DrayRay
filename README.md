@@ -2,7 +2,9 @@
 
 Pārlūkā darbināma lāzera treniņu simulācijas platforma: kamera atrod mērķi un gaismas punktu, programma skaita punktus. Paredzēta izglītībai un izklaidei.
 
-**Stāvoklis (2026-12-22):** audits pabeigts, izstrāde vēl nav atsākta. `app/` ir jaunākā saglabātā versija bez izmaiņām, un tai ir zināmas kļūdas.
+**Aktīvā versija: 0.13.0**, mape [`app/`](app/). Tā balstās uz D3, ko Jānis 2026-12-22 apstiprināja par pamatversiju. Izstrāde notiek tikai šajā mapē; `legacy/` ir nemainīts atsauces materiāls.
+
+**Stāvoklis (2026-12-22):** salabota sesiju vadība, statusi, izkārtojums un saskarnes kļūdas. Trāpījumu reģistrācijas kļūdas K1–K6 vēl nav labotas, un šī versija nav fiziski pārbaudīta.
 
 ## Palaišana
 
@@ -22,15 +24,18 @@ Vajag internetu, jo OpenCV.js tiek ielādēts no `docs.opencv.org`. `index.html`
 
 | Mape | Saturs |
 |---|---|
-| `app/` | Jaunākā versija (D3) un ieteicamā pamatversija |
-| `legacy/` | Visas vecākās versijas, nemainītas |
+| `app/` | Aktīvā izstrādes versija |
+| `legacy/` | Vēsturiskās versijas P0–D2, nemainītas |
 | `design/` | Logotipi un dizaina maketi |
 | `tests/audits/` | Testi ar imitētu kameru |
 | `docs/` | Dokumentācija un ekrānuzņēmumi |
-| `MANIFEST.sha256` | Kontrolsummas `app/`, `legacy/` un `design/` failiem |
+| `MANIFEST.sha256` | Kontrolsummas sākotnējiem failiem, ieskaitot nemainīto D3 |
 
 ## Dokumentācija
 
+- [Versiju vēsture un numerācija](docs/DRAYRAY_VERSIJAS.md)
+- [Nākamais uzdevums](docs/DRAYRAY_NAKAMAIS_UZDEVUMS.md)
+- [Zudušo funkciju izvērtējums](docs/DRAYRAY_FUNKCIJAS.md)
 - [Audits](docs/DRAYRAY_AUDIT.md)
 - [Arhitektūra un dizaina koncepcija](docs/DRAYRAY_ARCHITECTURE.md)
 - [Izstrādes plāns](docs/DRAYRAY_ROADMAP.md)
@@ -40,16 +45,20 @@ Vajag internetu, jo OpenCV.js tiek ielādēts no `docs.opencv.org`. `index.html`
 
 ### Precizējumi auditam
 
-- Atšķirīgo versiju ir **12** (P0–P4, V2–V5, D1–D3), nevis 11.
 - Manuālā kalibrācija P0, P4, V2–V5, D1 un D2 versijās, punktu skaitīšana P4, atkārtotu detekciju kontrole P0 un P4, kā arī vairākas kameras P3 šajā auditā **nav pārbaudītas**. Matricā tās vietām apzīmētas ar „A” vai „–”.
 - P2 un P3 pārbaudīti ar sarkanu punktu un tumšāku attēlu, jo to fiksētais slieksnis reaģē arī uz baltu papīru.
 
 ## Atjaunošana citā datorā
 
-Klonē repozitoriju un pārbaudi failus (Git Bash vai Linux):
+Klonē repozitoriju un pārbaudi vēsturiskos failus (Git Bash vai Linux):
 
 ```bash
-sha256sum -c MANIFEST.sha256 --quiet
+grep -v ' [ *]\?app/' MANIFEST.sha256 | sha256sum -c --quiet
 ```
 
-Ja nekas netiek izdrukāts, visi faili ir neskarti. Sākotnējais stāvoklis atrodas zarā `audits-sakumstavoklis-2026-12-22`.
+Ja nekas netiek izdrukāts, faili ir neskarti. `app/` tagad mainās, tāpēc tās sākotnējās summas atbilst tikai zaram `audits-sakumstavoklis-2026-12-22`. Tur glabājas neskarta D3:
+
+```bash
+git fetch origin audits-sakumstavoklis-2026-12-22
+git worktree add ../DrayRay-D3 origin/audits-sakumstavoklis-2026-12-22
+```

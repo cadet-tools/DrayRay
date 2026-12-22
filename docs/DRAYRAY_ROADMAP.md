@@ -6,7 +6,8 @@ Mērķis: līdz 2027. gada janvāra vidum stabila, praktiski aprobējama pamatve
 
 - Audits un versiju salīdzināšana.
 - Visas versijas saglabātas GitHub.
-- Izvēlēta ieteicamā pamatversija: D3 (`app/`).
+- Apstiprināta pamatversija: D3 (`app/`).
+- Versija 0.13.0: statusi, kameras kļūdas, sesiju vadība, pauze, iestatījumu saglabāšana, izkārtojums, LV/EN.
 
 ## 1. prioritāte: uzticama trāpījumu reģistrācija
 
@@ -19,15 +20,11 @@ Mērķis: līdz 2027. gada janvāra vidum stabila, praktiski aprobējama pamatve
 | Liels gaišs laukums netiek ieskaitīts | K5 | `suite.cjs noise` dod 0 |
 | Krāsu filtrs strādā vai tiek noņemts | K6 | Izvēle atbilst rezultātam |
 
-Katrai kļūdai vispirms tests, tad labojums, atsevišķā ierakstā.
+Uzdevuma apraksts: [nākamais uzdevums](DRAYRAY_NAKAMAIS_UZDEVUMS.md). Katrai kļūdai vispirms tests, tad labojums, atsevišķā ierakstā.
 
 ## 2. prioritāte: redzami punkti un saprotamas kļūdas
 
-- Punktu panelis redzams visos atbalstītajos izmēros (R1–R4).
-- Kameras atļaujas un atvienošanas paziņojumi (K7).
-- Kameru sadalījums un izvēle (K8, K9).
-- Mazākās kļūdas K10–K16.
-- Iestatījumu saglabāšana starp palaišanām (R6).
+- ~~R1–R4, R6, R8 un K7–K16~~ izdarīts versijā 0.13.0.
 - OpenCV.js un fonti projektā, lai strādā bez interneta.
 
 ## 3. prioritāte: fiziskā pārbaude
@@ -44,7 +41,7 @@ Dizaina pārbūve pēc apstiprinātas koncepcijas ([arhitektūra, 8. sadaļa](DR
 
 1. Dalībnieku vārdi, sesiju vēsture un eksports.
 2. Otrs ekrāns projektoram vai tāfelei.
-3. No vecajām versijām: pauze, spoguļošana, balss komandas, kustīgie mērķi.
+3. No vecajām versijām: spoguļošana, balss komandas, kustīgie mērķi.
 4. Telefoni ar QR savienošanu.
 5. Tāfeles pārlūka režīms.
 6. Elektroniskie mērķi.
