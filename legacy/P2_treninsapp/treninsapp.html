@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="lv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Šaušanas treniņš</title>
+<style>
+  :root{--bg:#0b0e0f;--panel:#13181a;--line:#222b2e;--ink:#e6efe9;
+    --muted:#7d8e88;--accent:#36d399;--hit:#ff3b30;--warn:#ffb020}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:ui-monospace,Menlo,Consolas,monospace}
+  body{display:grid;grid-template-columns:1fr 340px;min-height:100vh}
+  @media(max-width:860px){body{grid-template-columns:1fr}}
+  header{grid-column:1/-1;display:flex;align-items:center;gap:14px;
+    padding:13px 18px;border-bottom:1px solid var(--line)}
+  header h1{font-size:14px;letter-spacing:.18em;text-transform:uppercase;margin:0}
+  header .step{margin-left:auto;font-size:12px;color:var(--muted)}
+  header .step b{color:var(--accent)}
+  main{position:relative;display:flex;align-items:center;justify-content:center;
+    background:#000;min-height:50vh;overflow:hidden}
+  .stage{position:relative;line-height:0}
+  video{display:block;max-width:100%;max-height:80vh}
+  canvas#overlay{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
+  aside{border-left:1px solid var(--line);background:var(--panel);
+    display:flex;flex-direction:column;gap:13px;padding:15px;overflow:auto}
+  .group{border:1px solid var(--line);border-radius:8px;padding:12px}
+  .group h2{font-size:11px;letter-spacing:.15em;text-transform:uppercase;
+    color:var(--muted);margin:0 0 9px}
+  label{display:flex;justify-content:space-between;font-size:12px;margin:7px 0;gap:8px}
+  label .val{color:var(--accent)}
+  input[type=range]{width:100%;accent-color:var(--accent)}
+  input[type=number]{width:72px;background:#0c1011;color:var(--ink);
+    border:1px solid var(--line);border-radius:5px;padding:4px 6px;font:inherit}
+  select,button{font:inherit;background:#0c1011;color:var(--ink);
+    border:1px solid var(--line);border-radius:6px;padding:8px 10px;width:100%}
+  button{cursor:pointer;text-transform:uppercase;letter-spacing:.08em;font-size:12px}
+  button.primary{background:var(--accent);color:#04140d;border-color:var(--accent);font-weight:700}
+  button.ghost{background:transparent}
+  button:disabled{opacity:.4;cursor:not-allowed}
+  .row{display:flex;gap:8px}
+  .seg{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+  .seg button{border:0;border-radius:0;padding:7px}
+  .seg button.on{background:var(--accent);color:#04140d;font-weight:700}
+  #digital{width:100%;background:#0c1011;border-radius:6px;display:block}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-size:12px}
+  .stats div{display:flex;justify-content:space-between}
+  .stats b{color:var(--accent)}
+  .big{font-size:34px;text-align:center;letter-spacing:.04em}
+  table{width:100%;border-collapse:collapse;font-size:11px}
+  th,td{text-align:right;padding:3px 6px;border-bottom:1px solid var(--line)}
+  th{color:var(--muted);text-transform:uppercase;font-weight:400;letter-spacing:.06em}
+  .log{max-height:150px;overflow:auto}
+  .hint{font-size:11px;color:var(--muted);line-height:1.5}
+  .status{font-size:12px;padding:6px 0}
+  .status.ok{color:var(--accent)} .status.warn{color:var(--warn)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Šaušanas treniņš</h1>
+  <span class="step" id="phase">Solis 1: startē kameru</span>
+</header>
+
+<main>
+  <div class="stage">
+    <video id="video" playsinline muted></video>
+    <canvas id="overlay"></canvas>
+  </div>
+</main>
+
+<aside>
+  <div class="group">
+    <h2>Kamera</h2>
+    <select id="camSel"></select>
+    <div class="row" style="margin-top:8px">
+      <button class="primary" id="startBtn">Sākt kameru</button>
+    </div>
+    <div class="status" id="camStatus"></div>
+  </div>
+
+  <div class="group">
+    <h2>Lāzers</h2>
+    <div class="seg" id="colorSeg">
+      <button data-c="any" class="on">Jebkura</button>
+      <button data-c="red">Sarkans</button>
+      <button data-c="green">Zaļš</button>
+    </div>
+    <label style="margin-top:8px">Spilgtuma slieksnis <span class="val" id="thrV">235</span></label>
+    <input type="range" id="thr" min="120" max="255" value="235">
+    <label>Aizture (ms) <span class="val" id="refV">280</span></label>
+    <input type="range" id="ref" min="80" max="800" value="280" step="10">
+  </div>
+
+  <div class="group">
+    <h2>Kalibrēšana</h2>
+    <p class="hint" id="calHint">Vispirms startē kameru, tad spied „Kalibrēt" un noklikšķini
+    mērķa 4 stūru krustiņus secībā 1 → 2 → 3 → 4.</p>
+    <div class="row">
+      <button id="calBtn" disabled>Kalibrēt</button>
+      <button class="ghost" id="calClear" disabled>Notīrīt</button>
+    </div>
+    <label style="margin-top:10px">Mērķa platums (cm)
+      <input type="number" id="widthCm" value="18" min="1" step="0.1"></label>
+  </div>
+
+  <div class="group">
+    <h2>Digitālais mērķis</h2>
+    <canvas id="digital" width="320" height="320"></canvas>
+    <div class="big" id="lastScore">—</div>
+  </div>
+
+  <div class="group">
+    <h2>Sērija</h2>
+    <div class="stats">
+      <div><span>Šāvieni</span><b id="sShots">0</b></div>
+      <div><span>Punkti</span><b id="sTotal">0</b></div>
+      <div><span>Vidēji</span><b id="sAvg">—</b></div>
+      <div><span>Pēdējais</span><b id="sLast">—</b></div>
+      <div><span>Grupa %</span><b id="sGrpP">—</b></div>
+      <div><span>Grupa mm</span><b id="sGrpM">—</b></div>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <button class="ghost" id="resetBtn">Jauna sērija</button>
+    </div>
+  </div>
+
+  <div class="group">
+    <h2>Žurnāls</h2>
+    <div class="log">
+      <table>
+        <thead><tr><th>#</th><th>Punkti</th><th>X%</th><th>Y%</th></tr></thead>
+        <tbody id="logBody"></tbody>
+      </table>
+    </div>
+  </div>
+</aside>
+
+<script>
+const el=id=>document.getElementById(id);
+const video=el('video'), overlay=el('overlay'), octx=overlay.getContext('2d');
+const proc=document.createElement('canvas'), pctx=proc.getContext('2d',{willReadFrequently:true});
+const dig=el('digital'), dctx=dig.getContext('2d');
+
+let stream=null, running=false, colorMode='any';
+let mode='idle';              // idle | calibrating | live
+let calPts=[];                // klikšķinātie stūri (native px)
+let H=null, Hinv=null;        // homogrāfija kamera->plakne un atpakaļ
+let present=false, lastShotT=-1e9;
+let shots=[];                 // {n,u,v,score}
+const PROC_W=480;
+const RING=0.045, OUTER=0.45; // gredzenu solis un ārējā rādiuss (normalizēti)
+
+/* ---------- UI pamati ---------- */
+function bindR(id,vid){const r=el(id),v=el(vid);const u=()=>v.textContent=r.value;
+  r.addEventListener('input',u);u();}
+bindR('thr','thrV'); bindR('ref','refV');
+document.querySelectorAll('#colorSeg button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('#colorSeg button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on'); colorMode=b.dataset.c;}));
+
+/* ---------- Homogrāfija ---------- */
+function solveH(src,dst){
+  const A=[],b=[];
+  for(let i=0;i<4;i++){
+    const{x,y}=src[i], {x:u,y:v}=dst[i];
+    A.push([x,y,1,0,0,0,-x*u,-y*u]); b.push(u);
+    A.push([0,0,0,x,y,1,-x*v,-y*v]); b.push(v);
+  }
+  const h=gauss(A,b);            // h0..h7, h8=1
+  return [h[0],h[1],h[2],h[3],h[4],h[5],h[6],h[7],1];
+}
+function gauss(A,b){
+  const n=8;
+  for(let c=0;c<n;c++){
+    let p=c; for(let r=c+1;r<n;r++) if(Math.abs(A[r][c])>Math.abs(A[p][c])) p=r;
+    [A[c],A[p]]=[A[p],A[c]]; [b[c],b[p]]=[b[p],b[c]];
+    for(let r=0;r<n;r++){ if(r===c) continue;
+      const f=A[r][c]/A[c][c];
+      for(let k=c;k<n;k++) A[r][k]-=f*A[c][k];
+      b[r]-=f*b[c];
+    }
+  }
+  return b.map((bi,i)=>bi/A[i][i]);
+}
+function apply(H,x,y){
+  const w=H[6]*x+H[7]*y+H[8];
+  return {x:(H[0]*x+H[1]*y+H[2])/w, y:(H[3]*x+H[4]*y+H[5])/w};
+}
+function inv3(H){
+  const[a,b,c,d,e,f,g,h,i]=H;
+  const det=a*(e*i-f*h)-b*(d*i-f*g)+c*(d*h-e*g);
+  return [
+    (e*i-f*h)/det,(c*h-b*i)/det,(b*f-c*e)/det,
+    (f*g-d*i)/det,(a*i-c*g)/det,(c*d-a*f)/det,
+    (d*h-e*g)/det,(b*g-a*h)/det,(a*e-b*d)/det];
+}
+
+/* ---------- Vērtēšana ---------- */
+function scoreOf(u,v){
+  const r=Math.hypot(u-0.5,v-0.5);
+  if(r>OUTER) return 0;
+  return Math.max(0,Math.min(10,10-Math.floor(r/RING)));
+}
+
+/* ---------- Kamera ---------- */
+async function listCams(){
+  try{
+    const d=await navigator.mediaDevices.enumerateDevices();
+    const sel=el('camSel'),cur=sel.value; sel.innerHTML='';
+    d.filter(x=>x.kind==='videoinput').forEach((c,i)=>{
+      const o=document.createElement('option');
+      o.value=c.deviceId;o.textContent=c.label||('Kamera '+(i+1));sel.appendChild(o);});
+    if(cur)sel.value=cur;
+  }catch(e){}
+}
+async function start(){
+  const sel=el('camSel');
+  const cs={video:{width:{ideal:1280},height:{ideal:720},frameRate:{ideal:60}}};
+  if(sel.value)cs.video.deviceId={exact:sel.value};
+  try{
+    if(stream)stream.getTracks().forEach(t=>t.stop());
+    stream=await navigator.mediaDevices.getUserMedia(cs);
+    video.srcObject=stream; await video.play(); await listCams();
+    const vw=video.videoWidth,vh=video.videoHeight;
+    proc.width=PROC_W; proc.height=Math.round(PROC_W*vh/vw);
+    overlay.width=vw; overlay.height=vh;
+    el('camStatus').textContent=vw+'×'+vh+' — gatavs';
+    el('camStatus').className='status ok';
+    el('calBtn').disabled=false;
+    if(!running){running=true;loop();}
+    setPhase();
+  }catch(e){
+    el('camStatus').textContent='Kļūda: '+e.message+' (vajag HTTPS vai localhost)';
+    el('camStatus').className='status warn';
+  }
+}
+el('startBtn').addEventListener('click',start);
+el('camSel').addEventListener('change',()=>{if(running)start();});
+
+/* ---------- Kalibrēšana ---------- */
+el('calBtn').addEventListener('click',()=>{
+  mode='calibrating'; calPts=[]; H=null; Hinv=null;
+  el('calClear').disabled=false; setPhase();
+});
+el('calClear').addEventListener('click',()=>{
+  mode='idle'; calPts=[]; H=null; Hinv=null; setPhase();
+});
+overlay.addEventListener('click',e=>{
+  if(mode!=='calibrating')return;
+  const r=overlay.getBoundingClientRect();
+  const x=(e.clientX-r.left)*overlay.width/r.width;
+  const y=(e.clientY-r.top)*overlay.height/r.height;
+  calPts.push({x,y});
+  if(calPts.length===4){
+    const dst=[{x:0,y:0},{x:1,y:0},{x:1,y:1},{x:0,y:1}];
+    H=solveH(calPts,dst); Hinv=inv3(H);
+    mode='live';
+  }
+  setPhase();
+});
+
+function setPhase(){
+  const p=el('phase');
+  if(!running){p.innerHTML='Solis 1: <b>startē kameru</b>';return;}
+  if(mode==='calibrating'){
+    p.innerHTML='Solis 2: klikšķini stūri <b>'+(calPts.length+1)+'</b> / 4';return;}
+  if(mode==='live'){p.innerHTML='Solis 3: <b>šauj</b> — trāpījumi tiek skaitīti';return;}
+  p.innerHTML='Solis 2: <b>spied „Kalibrēt"</b>';
+}
+
+/* ---------- Sērija / statistika ---------- */
+function reset(){shots=[];renderStats();drawDigital();el('logBody').innerHTML='';
+  el('lastScore').textContent='—';}
+el('resetBtn').addEventListener('click',reset);
+
+function renderStats(){
+  const n=shots.length;
+  el('sShots').textContent=n;
+  const tot=shots.reduce((s,x)=>s+x.score,0);
+  el('sTotal').textContent=tot;
+  el('sAvg').textContent=n?(tot/n).toFixed(1):'—';
+  el('sLast').textContent=n?shots[n-1].score:'—';
+  // grupa: maks. attālums starp punktiem (normalizēts platumā)
+  let maxd=0;
+  for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){
+    const d=Math.hypot(shots[i].u-shots[j].u,shots[i].v-shots[j].v);
+    if(d>maxd)maxd=d;
+  }
+  if(n>=2){
+    el('sGrpP').textContent=(maxd*100).toFixed(1);
+    const cm=+el('widthCm').value||0;
+    el('sGrpM').textContent=cm?(maxd*cm*10).toFixed(0):'—';
+  }else{el('sGrpP').textContent='—';el('sGrpM').textContent='—';}
+}
+
+/* ---------- Digitālais mērķis ---------- */
+function drawDigital(){
+  const W=dig.width,c=W/2,R=W*0.46;
+  dctx.clearRect(0,0,W,W);
+  for(let k=10;k>=1;k--){
+    dctx.beginPath();
+    dctx.arc(c,c,R*(RING*k/OUTER),0,7);
+    dctx.strokeStyle=k===10?'#36d399':'#2c3a36';
+    dctx.lineWidth=k===10?1.5:1; dctx.stroke();
+  }
+  dctx.strokeStyle='#3a4a45';
+  dctx.beginPath();dctx.moveTo(c-6,c);dctx.lineTo(c+6,c);
+  dctx.moveTo(c,c-6);dctx.lineTo(c,c+6);dctx.stroke();
+  shots.forEach((s,i)=>{
+    const x=c+(s.u-0.5)/OUTER*R, y=c+(s.v-0.5)/OUTER*R;
+    const last=i===shots.length-1;
+    dctx.beginPath();dctx.arc(x,y,last?6:4,0,7);
+    dctx.fillStyle=last?'#ff3b30':'#e6efe9';dctx.fill();
+    dctx.fillStyle='#0c1011';dctx.font='bold 8px monospace';
+    dctx.textAlign='center';dctx.textBaseline='middle';
+    dctx.fillText(i+1,x,y);
+  });
+}
+
+/* ---------- Galvenā cilpa ---------- */
+function loop(){
+  if(!running)return; requestAnimationFrame(loop);
+  if(video.readyState<2)return;
+  const w=proc.width,h=proc.height;
+  pctx.drawImage(video,0,0,w,h);
+  const data=pctx.getImageData(0,0,w,h).data;
+  const thr=+el('thr').value, refractory=+el('ref').value, margin=35;
+
+  let sx=0,sy=0,n=0;
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+    const i=(y*w+x)*4, r=data[i],g=data[i+1],b=data[i+2];
+    const bright=r>g?(r>b?r:b):(g>b?g:b);
+    if(bright<thr)continue;
+    let hit=colorMode==='any';
+    if(colorMode==='red')hit=(r-g>margin&&r-b>margin);
+    if(colorMode==='green')hit=(g-r>margin&&g-b>margin);
+    if(hit){sx+=x;sy+=y;n++;}
+  }
+
+  octx.clearRect(0,0,overlay.width,overlay.height);
+  // kalibrēšanas punkti
+  if(calPts.length){
+    octx.strokeStyle='#ffb020';octx.fillStyle='#ffb020';
+    octx.lineWidth=overlay.width/350;
+    octx.beginPath();
+    calPts.forEach((p,i)=>{i?octx.lineTo(p.x,p.y):octx.moveTo(p.x,p.y);});
+    if(calPts.length===4)octx.closePath();
+    octx.stroke();
+    calPts.forEach((p,i)=>{octx.beginPath();octx.arc(p.x,p.y,overlay.width/120,0,7);octx.fill();
+      octx.fillStyle='#0c1011';octx.font='bold '+(overlay.width/60)+'px monospace';
+      octx.textAlign='center';octx.textBaseline='middle';octx.fillText(i+1,p.x,p.y);
+      octx.fillStyle='#ffb020';});
+  }
+  // projicētie gredzeni dzīvajā kadrā (pārbaudei)
+  if(Hinv){
+    octx.strokeStyle='rgba(54,211,153,.55)';octx.lineWidth=overlay.width/500;
+    for(let k=10;k>=2;k-=2){
+      octx.beginPath();
+      for(let a=0;a<=64;a++){
+        const t=a/64*Math.PI*2, rr=RING*k;
+        const u=0.5+rr*Math.cos(t), v=0.5+rr*Math.sin(t);
+        const pt=apply(Hinv,u,v);
+        a?octx.lineTo(pt.x,pt.y):octx.moveTo(pt.x,pt.y);
+      }
+      octx.stroke();
+    }
+  }
+
+  const detected=n>=2;
+  const now=performance.now();
+  if(detected){
+    const cx=sx/n/w*overlay.width, cy=sy/n/h*overlay.height;
+    octx.strokeStyle='#ff3b30';octx.lineWidth=overlay.width/250;
+    const cr=overlay.width/45;
+    octx.beginPath();octx.arc(cx,cy,cr,0,7);octx.stroke();
+
+    if(mode==='live'&&H&&!present&&now-lastShotT>refractory){
+      lastShotT=now;
+      const camX=sx/n/w*overlay.width, camY=sy/n/h*overlay.height;
+      const p=apply(H,camX,camY);
+      if(p.x>-0.1&&p.x<1.1&&p.y>-0.1&&p.y<1.1){
+        const sc=scoreOf(p.x,p.y);
+        shots.push({u:p.x,v:p.y,score:sc});
+        el('lastScore').textContent=sc;
+        const tr=document.createElement('tr');
+        tr.innerHTML='<td>'+shots.length+'</td><td>'+sc+'</td><td>'+
+          (p.x*100).toFixed(0)+'</td><td>'+(p.y*100).toFixed(0)+'</td>';
+        el('logBody').prepend(tr);
+        renderStats(); drawDigital();
+      }
+    }
+    present=true;
+  }else present=false;
+}
+
+navigator.mediaDevices?.enumerateDevices().then(listCams).catch(()=>{});
+drawDigital();
+</script>
+</body>
+</html>

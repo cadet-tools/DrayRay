@@ -1,0 +1,271 @@
+import { getFrameData, applyExposureToImageData } from './laser.js';
+
+export async function listVideoInputs() {
+  try {
+    const devices = await navigator.mediaDevices.enumerateDevices();
+    return devices
+      .filter((d) => d.kind === 'videoinput')
+      .map((d, i) => ({ deviceId: d.deviceId, label: d.label || `Kamera ${i + 1}` }));
+  } catch (_) {
+    return [];
+  }
+}
+
+// Atver kameru atļaujas, lai ierīču nosaukumi būtu pieejami sarakstā.
+export async function primePermissions() {
+  try {
+    const s = await navigator.mediaDevices.getUserMedia({ video: true });
+    s.getTracks().forEach((t) => t.stop());
+    return true;
+  } catch (_) {
+    return false;
+  }
+}
+
+// Viena fiziska kamera. Vienu CameraController var koplietot vairāki šāvēji
+// (kad 1 kamera detektē vairākus mērķus).
+export class CameraController {
+  constructor(config) {
+    this.config = config;
+    this.video = document.createElement('video');
+    this.video.playsInline = true;
+    this.video.muted = true;
+    this.video.setAttribute('playsinline', '');
+
+    this.processCanvas = document.createElement('canvas');
+    this.processCtx = this.processCanvas.getContext('2d', { willReadFrequently: true });
+
+    this.arucoCanvas = document.createElement('canvas');
+    this.arucoCtx = this.arucoCanvas.getContext('2d', { willReadFrequently: true });
+
+    this.stream = null;
+    this.running = false;
+    this.deviceId = null;
+    this.label = '';
+    this.profile = 'webcam';      // 'webcam' | 'ir' — uzstāda session pirms start()
+    this.markers = [];
+    this.frameData = null;
+    this.error = '';
+    this.exposureGain = 1;
+    this.track = null;            // aktīvais video celiņš (īstai ekspozīcijas vadībai)
+    this.manualLocked = false;    // vai izdevās fiksēt īsto ekspozīciju (nevis tikai programmatūras gain)
+    this.camCaps = null;          // track.getCapabilities() rezultāts
+    this._markerSmooth = new Map();
+    this.markersFrame = 0;
+    this.motionLevel = 0;
+  }
+
+  _markerMotion(raw) {
+    let maxDelta = 0;
+    for (const m of raw) {
+      const prev = this._markerSmooth.get(m.id);
+      if (!prev) continue;
+      for (let i = 0; i < m.corners.length; i++) {
+        const c = m.corners[i];
+        const p = prev.corners[i];
+        if (!p) continue;
+        maxDelta = Math.max(maxDelta, Math.hypot(c.x - p.x, c.y - p.y));
+      }
+    }
+    return maxDelta;
+  }
+
+  _markerSmoothAlpha(motion) {
+    if (motion >= 0.028) return 0.58;
+    if (motion >= 0.012) return 0.38;
+    if (motion >= 0.005) return 0.24;
+    return 0.14;
+  }
+
+  _smoothMarkerList(raw, alpha = 0.18) {
+    const out = [];
+    for (const m of raw) {
+      const prev = this._markerSmooth.get(m.id);
+      let smoothed;
+      if (!prev) {
+        smoothed = {
+          id: m.id,
+          corners: m.corners.map((c) => ({ x: c.x, y: c.y })),
+          center: { x: m.center.x, y: m.center.y }
+        };
+      } else {
+        const corners = m.corners.map((c, i) => {
+          const p = prev.corners[i] || c;
+          return {
+            x: p.x + alpha * (c.x - p.x),
+            y: p.y + alpha * (c.y - p.y)
+          };
+        });
+        smoothed = {
+          id: m.id,
+          corners,
+          center: {
+            x: corners.reduce((s, p) => s + p.x, 0) / corners.length,
+            y: corners.reduce((s, p) => s + p.y, 0) / corners.length
+          }
+        };
+      }
+      this._markerSmooth.set(m.id, smoothed);
+      out.push(smoothed);
+    }
+    return out;
+  }
+
+  setExposureGain(gain) {
+    // Ja izdevies fiksēt ĪSTO kameras ekspozīciju, programmatūras pastiprinājumu turam ~1,
+    // lai atkārtoti nepastiprinātu troksni (citādi viltus šāvieni atgriežas).
+    // IR režīmā nekad nepastiprinām virs 1 — gaišs IR punkts tāpat piesātinās, un
+    // pastiprināšana tikai pavairotu fona troksni (→ viltus šāvieni).
+    if (this.manualLocked) { this.exposureGain = 1; return; }
+    const g = Math.max(0.5, Math.min(1.8, gain));
+    this.exposureGain = this.profile === 'ir' ? Math.min(1, g) : g;
+  }
+
+  // Fiksē balto balansu, fokusu un (ja atbalstīts) manuālo ekspozīciju. Tas aptur
+  // webkameras auto-"medīšanu", kas, mainoties gaismai, rada viltus šāvienus.
+  // exposureLevel: 0..1 daļa no atbalstītā ekspozīcijas diapazona (mazāks = tumšāks/stabilāks).
+  async lockCameraControls(exposureLevel = 0.25) {
+    const track = this.track;
+    if (!track || !track.applyConstraints) return false;
+    let caps = this.camCaps;
+    if (!caps) { try { caps = track.getCapabilities ? track.getCapabilities() : null; } catch (_) { caps = null; } }
+    if (!caps) return false;
+    const adv = {};
+    if (Array.isArray(caps.whiteBalanceMode) && caps.whiteBalanceMode.includes('manual')) adv.whiteBalanceMode = 'manual';
+    if (Array.isArray(caps.focusMode) && caps.focusMode.includes('manual')) adv.focusMode = 'manual';
+    if (Array.isArray(caps.exposureMode) && caps.exposureMode.includes('manual')) {
+      adv.exposureMode = 'manual';
+      if (caps.exposureTime && typeof caps.exposureTime.min === 'number') {
+        const { min, max, step } = caps.exposureTime;
+        let t = min + (max - min) * Math.max(0, Math.min(1, exposureLevel));
+        if (step) t = Math.round(t / step) * step;
+        adv.exposureTime = t;
+      }
+    } else if (Array.isArray(caps.exposureMode) && caps.exposureMode.includes('continuous')) {
+      adv.exposureMode = 'continuous';
+    }
+    if (!Object.keys(adv).length) return false;
+    try {
+      await track.applyConstraints({ advanced: [adv] });
+      this.manualLocked = !!adv.exposureMode && adv.exposureMode === 'manual';
+      if (this.manualLocked) this.exposureGain = 1;
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  // Iestata īsto ekspozīcijas laiku (0..1 daļa no diapazona). Atgriež true, ja izdevās.
+  async setRealExposureFraction(level) {
+    const track = this.track;
+    const caps = this.camCaps;
+    if (!track || !track.applyConstraints || !caps || !caps.exposureTime) return false;
+    if (!(Array.isArray(caps.exposureMode) && caps.exposureMode.includes('manual'))) return false;
+    const { min, max, step } = caps.exposureTime;
+    let t = min + (max - min) * Math.max(0, Math.min(1, level));
+    if (step) t = Math.round(t / step) * step;
+    try {
+      await track.applyConstraints({ advanced: [{ exposureMode: 'manual', exposureTime: t }] });
+      this.manualLocked = true;
+      this.exposureGain = 1;
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  get supportsRealExposure() {
+    return !!(this.camCaps && Array.isArray(this.camCaps.exposureMode) &&
+      this.camCaps.exposureMode.includes('manual') && this.camCaps.exposureTime);
+  }
+
+  get ready() {
+    return this.running && this.video.readyState >= 2 && this.video.videoWidth > 0;
+  }
+
+  get aspect() {
+    return this.video.videoWidth / this.video.videoHeight || 16 / 9;
+  }
+
+  async start(deviceId) {
+    const constraints = {
+      video: { width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 60 } }
+    };
+    if (deviceId) constraints.video.deviceId = { exact: deviceId };
+
+    try {
+      if (this.stream) this.stream.getTracks().forEach((t) => t.stop());
+      this.stream = await navigator.mediaDevices.getUserMedia(constraints);
+      this.video.srcObject = this.stream;
+      await this.video.play();
+
+      const track = this.stream.getVideoTracks()[0];
+      this.label = track ? track.label : '';
+      this.track = track || null;
+      this.deviceId = deviceId || (track && track.getSettings ? track.getSettings().deviceId : null);
+      try { this.camCaps = track && track.getCapabilities ? track.getCapabilities() : null; } catch (_) { this.camCaps = null; }
+      // Fiksē balto balansu/fokusu un (ja iespējams) īsto ekspozīciju, lai fons nelec.
+      // IR režīmā ekspozīciju fiksējam zemāku (tikai punkts spīd).
+      await this.lockCameraControls(this.profile === 'ir' ? 0.18 : 0.25);
+
+      const vw = this.video.videoWidth;
+      const vh = this.video.videoHeight;
+      this.processCanvas.width = this.config.processWidth;
+      this.processCanvas.height = Math.round(this.config.processWidth * vh / vw);
+
+      this.running = true;
+      this.error = '';
+      return true;
+    } catch (error) {
+      this.error = error.message || String(error);
+      this.running = false;
+      return false;
+    }
+  }
+
+  _readFrame(ctx, canvas) {
+    ctx.drawImage(this.video, 0, 0, canvas.width, canvas.height);
+    const imageData = getFrameData(ctx, canvas.width, canvas.height);
+    applyExposureToImageData(imageData, this.exposureGain);
+    return imageData;
+  }
+
+  grab() {
+    if (!this.ready) { this.frameData = null; return null; }
+    this.processCtx.drawImage(this.video, 0, 0, this.processCanvas.width, this.processCanvas.height);
+    this.frameData = getFrameData(this.processCtx, this.processCanvas.width, this.processCanvas.height);
+    applyExposureToImageData(this.frameData, this.exposureGain);
+    return this.frameData;
+  }
+
+  // Palaiž ArUco detektēšanu augstākā izšķirtspējā, atjauno this.markers.
+  detectMarkers(reader) {
+    if (!this.ready) return { ready: false, markers: [], error: 'kamera nav gatava' };
+    const vw = this.video.videoWidth;
+    const vh = this.video.videoHeight;
+    const aw = Math.min(this.config.arucoProcessWidth, vw);
+    const ah = Math.round(aw * vh / vw);
+    if (this.arucoCanvas.width !== aw || this.arucoCanvas.height !== ah) {
+      this.arucoCanvas.width = aw;
+      this.arucoCanvas.height = ah;
+    }
+    const imageData = this._readFrame(this.arucoCtx, this.arucoCanvas);
+    this.arucoCtx.putImageData(imageData, 0, 0);
+    const res = reader.detect(this.arucoCanvas, 1 / aw, 1 / ah);
+    if (res.ready) {
+      const motion = this._markerMotion(res.markers);
+      this.motionLevel = this.motionLevel
+        ? this.motionLevel * 0.55 + motion * 0.45
+        : motion;
+      const alpha = this._markerSmoothAlpha(motion);
+      this.markers = this._smoothMarkerList(res.markers, alpha);
+      this.markersFrame++;
+    }
+    return res;
+  }
+
+  stop() {
+    if (this.stream) this.stream.getTracks().forEach((t) => t.stop());
+    this.running = false;
+  }
+}

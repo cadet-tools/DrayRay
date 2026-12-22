@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="lv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Šaušanas treniņš — ArUco multi-šāvējs</title>
+  <link rel="stylesheet" href="./css/app.css">
+  <script>
+    window.Module = {
+      onRuntimeInitialized(){ window.dispatchEvent(new Event('opencv-ready')); }
+    };
+  </script>
+  <script async src="https://docs.opencv.org/4.x/opencv.js"></script>
+</head>
+<body>
+
+<!-- ============ IESTATĪŠANAS EKRĀNS ============ -->
+<div id="setup">
+  <header class="setup-head">
+    <h1>Šaušanas treniņš</h1>
+    <p class="tagline">ArUco auto-kalibrācija · līdz 4 šāvējiem · līdz 4 kamerām</p>
+  </header>
+
+  <div class="setup-body">
+    <div class="card">
+      <h2>1 · Šāvēju skaits</h2>
+      <div class="chooser" id="shooterChooser">
+        <button data-n="1">1</button>
+        <button data-n="2" class="on">2</button>
+        <button data-n="3">3</button>
+        <button data-n="4">4</button>
+      </div>
+      <p class="hint">Katram šāvējam tiek izveidots savs logs ar mērķi un punktu skaitītāju.</p>
+    </div>
+
+    <div class="card">
+      <h2>2 · Kameru skaits</h2>
+      <div class="chooser" id="cameraChooser">
+        <button data-n="1" class="on">1</button>
+        <button data-n="2">2</button>
+        <button data-n="3">3</button>
+        <button data-n="4">4</button>
+      </div>
+      <p class="hint">Vienai kamerai var izmantot vairākus <b>vienādus</b> mērķus — novieto tos blakus (pa kreisi → pa labi), un sistēma tos atšķir pēc novietojuma. Ar vairāk kamerām katra kamera apkalpo savu šāvēju daļu.</p>
+      <button class="ghost" id="enumBtn" type="button">Atļaut / atjaunot kameras</button>
+      <div id="deviceSelects" class="device-selects"></div>
+    </div>
+
+    <div class="card">
+      <h2>3 · Šāvienu skaits</h2>
+      <div class="chooser" id="setupShotPresets">
+        <button data-n="3">3</button>
+        <button data-n="5" class="on">5</button>
+        <button data-n="10">10</button>
+      </div>
+      <div class="custom-row">
+        <input type="number" id="setupShotCustom" min="1" max="100" placeholder="Cits skaits">
+        <button class="ghost" id="setupShotCustomBtn" type="button">Iestatīt</button>
+      </div>
+      <p class="hint">Instruktora izvēle — pēc šī skaita šāvieniem šāvēja logā parādās rezultāts.</p>
+    </div>
+
+    <div class="card">
+      <h2>4 · Mērķa noteikšana</h2>
+      <div class="seg" id="setupModeSeg">
+        <button data-m="auto" class="on">Automātiski</button>
+        <button data-m="manual">Manuāli</button>
+      </div>
+      <p class="hint">Automātiski: ArUco kodi tiek atpazīti un ap mērķi tiek uzzīmēta robeža. Manuāli: katrā logā noklikšķini 4 mērķa stūrus.</p>
+    </div>
+
+    <div class="card">
+      <h2>5 · Kameras tips</h2>
+      <div class="seg" id="setupCamProfileSeg">
+        <button data-p="webcam" class="on">Web kamera</button>
+        <button data-p="ir">IR / Global shutter</button>
+      </div>
+      <p class="hint" id="camProfileHint">Parastā krāsu web kamera + redzamais (sarkans/zaļš) lāzers. Vecā, pārbaudītā uzvedība.</p>
+    </div>
+
+    <div class="card preview-card">
+      <h2>Sadalījums</h2>
+      <div id="assignPreview" class="assign"></div>
+      <div class="status" id="setupStatus"></div>
+      <button class="primary big" id="launchBtn" type="button">Sākt treniņu</button>
+    </div>
+  </div>
+
+  <footer class="setup-foot">
+    <button class="primary" id="printTargetsBtnSetup" type="button">🖨 Atvērt mērķus drukāšanai</button>
+    <p>Vienai kamerai izdrukā vienu un to pašu „Mērķis 1“ tik reižu, cik šāvēju, un novieto blakus. (Vajadzības gadījumā katram logam var izvēlēties citu mērķi.) Drukā 100% mērogā.</p>
+  </footer>
+</div>
+
+<!-- ============ TRENIŅA EKRĀNS ============ -->
+<div id="app" class="hidden">
+  <header class="app-bar">
+    <div class="app-title">
+      <strong>Treniņš</strong>
+      <span class="status" id="appStatus"></span>
+    </div>
+    <div class="app-actions">
+      <button class="primary" id="startAllBtn" type="button">Sākt visiem</button>
+      <button class="ghost" id="restartAllBtn" type="button">Restartēt visiem</button>
+      <button class="ghost" id="printTargetsBtn" type="button">🖨 Mērķi</button>
+      <button class="ghost" id="settingsToggle" type="button">Iestatījumi</button>
+      <button class="ghost on" id="muteBtn" type="button">Skaņa: ieslēgta</button>
+      <button class="ghost" id="backBtn" type="button">← Izvēlne</button>
+    </div>
+  </header>
+
+  <div id="settingsPanel" class="settings-panel hidden">
+    <div class="sp-group">
+      <h3>Lāzers</h3>
+      <div class="seg" id="colorSeg">
+        <button data-c="any" class="on">Jebkura</button>
+        <button data-c="red">Sarkans</button>
+        <button data-c="green">Zaļš</button>
+      </div>
+      <label><span class="lbl">IR kanāls <small>(tikai IR režīmā — nomāc rozā fonu)</small></span></label>
+      <div class="seg" id="irChannelSeg">
+        <button data-ch="auto" class="on">Auto</button>
+        <button data-ch="green">Zaļš</button>
+        <button data-ch="min">Min</button>
+        <button data-ch="max">Izsl.</button>
+      </div>
+      <label><span class="lbl">Spilgtuma slieksnis</span><span class="val-unit"><span class="val" id="thrV">220</span></span></label>
+      <input type="range" id="thr" min="100" max="255" value="220">
+      <label><span class="lbl">Aizture (ms)</span><span class="val-unit"><span class="val" id="refV">200</span></span></label>
+      <input type="range" id="ref" min="80" max="800" value="200" step="10">
+    </div>
+    <div class="sp-group">
+      <h3>Kamera un uzplaiksnījums</h3>
+      <label><span class="lbl">Ekspozīcija</span><span class="val-unit"><span class="val" id="expV">100</span>%</span></label>
+      <input type="range" id="exposure" min="50" max="180" value="100" step="5">
+      <label><span class="lbl">Gaišā zona</span><span class="val-unit"><span class="val" id="glareAreaV">14</span>%</span></label>
+      <input type="range" id="glareArea" min="5" max="30" value="14" step="1">
+      <label><span class="lbl">Min. kontrasts</span><span class="val-unit"><span class="val" id="glareCtrV">22</span>%</span></label>
+      <input type="range" id="glareContrast" min="8" max="60" value="22" step="2">
+      <label><span class="lbl">Max. punkta izmērs</span><span class="val-unit"><span class="val" id="spotSizeV">18</span>%</span></label>
+      <input type="range" id="spotSize" min="5" max="50" value="18" step="1">
+      <button class="primary" id="autoCalibBtn" type="button">Auto kalibrācija</button>
+      <div class="status" id="autoCalibStatus">Salīdzina fonu ar lāzera uzplaiksnījumu un pielāgo detektēšanu.</div>
+      <p class="hint">Max. punkta izmērs — cik lielu gaišo laukumu drīkst uzskatīt par lāzeri (mazāks = stingrāk). Auto kalibrācija to arī pielāgo.</p>
+    </div>
+    <div class="sp-group">
+      <h3>Norādes</h3>
+      <button class="ghost on" id="guidesBtn" type="button">Kodi: ieslēgti</button>
+      <p class="hint">Sarkanā maska šāvēja logā rāda zonas, kur lāzera detektēšana var nestrādāt.</p>
+    </div>
+    <div class="sp-group">
+      <h3>Šāvienu skaits</h3>
+      <div class="chooser" id="shotPresets">
+        <button data-n="3">3</button>
+        <button data-n="5" class="on">5</button>
+        <button data-n="10">10</button>
+      </div>
+      <div class="custom-row">
+        <input type="number" id="shotCustom" min="1" max="100" placeholder="Cits">
+        <button class="ghost" id="shotCustomBtn" type="button">Iestatīt</button>
+      </div>
+    </div>
+    <div class="sp-group">
+      <h3>Skaņa</h3>
+      <label><span class="lbl">Skaļums</span><span class="val-unit"><span class="val" id="volV">90</span>%</span></label>
+      <input type="range" id="volume" min="0" max="100" value="90">
+      <div class="status" id="ocvStatus">ArUco: gaida…</div>
+    </div>
+  </div>
+
+  <main id="shooterGrid"></main>
+</div>
+
+<script type="module" src="./src/app.js"></script>
+</body>
+</html>

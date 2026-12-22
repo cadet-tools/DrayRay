@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="lv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mērķis — druka</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#2a2f31;color:#e6efe9;font-family:ui-monospace,Menlo,Consolas,monospace}
+  .toolbar{display:flex;gap:12px;align-items:center;padding:14px 18px;border-bottom:1px solid #333}
+  .toolbar h1{font-size:14px;letter-spacing:.16em;text-transform:uppercase;margin:0}
+  .sp{flex:1}
+  button{font:inherit;cursor:pointer;background:#36d399;color:#04140d;border:0;border-radius:6px;
+    padding:9px 16px;text-transform:uppercase;letter-spacing:.08em;font-weight:700;font-size:12px}
+  .hint{padding:10px 18px;font-size:12px;color:#9fb0a9;line-height:1.5}
+  .sheet{background:#fff;margin:18px auto;display:block;box-shadow:0 6px 30px #0008}
+  @media print{body{background:#fff}.toolbar,.hint{display:none}.sheet{margin:0;box-shadow:none}@page{size:A4 portrait;margin:6mm}}
+</style>
+</head>
+<body>
+<div class="toolbar"><h1>Treniņa mērķis</h1><div class="sp"></div>
+  <button onclick="window.print()">Drukāt</button></div>
+<p class="hint">Drukā mērogā 100%. Melnie stūru kvadrāti 1→2→3→4 ir reģistrācijas punkti — manuālā
+režīmā klikšķini to centrus, automātiskajā tos atrod programma. Pēc izdrukas izmēri attālumu starp
+stūru centriem (cm) un ievadi lietotnē, lai grupējumu rādītu milimetros.</p>
+
+<svg class="sheet" width="200mm" height="200mm" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <rect width="200" height="200" fill="#fff"/>
+  <g id="rings" fill="none" stroke="#000"></g>
+  <line x1="100" y1="93" x2="100" y2="107" stroke="#000" stroke-width="0.5"/>
+  <line x1="93" y1="100" x2="107" y2="100" stroke="#000" stroke-width="0.5"/>
+  <g id="corners"></g>
+</svg>
+
+<script>
+const NS='http://www.w3.org/2000/svg', rings=document.getElementById('rings');
+const step=8.1, cx=100, cy=100;
+for(let k=10;k>=1;k--){
+  const c=document.createElementNS(NS,'circle');
+  c.setAttribute('cx',cx);c.setAttribute('cy',cy);c.setAttribute('r',(step*k).toFixed(2));
+  c.setAttribute('stroke-width',k===10?'0.7':'0.4');rings.appendChild(c);
+  const t=document.createElementNS(NS,'text');
+  t.setAttribute('x',cx);t.setAttribute('y',(cy-step*k+3.1).toFixed(2));
+  t.setAttribute('text-anchor','middle');t.setAttribute('font-size','3');
+  t.setAttribute('font-family','monospace');t.textContent=(11-k);rings.appendChild(t);
+}
+const cs=[[10,10,'1'],[190,10,'2'],[190,190,'3'],[10,190,'4']];
+const g=document.getElementById('corners');
+cs.forEach(([x,y,n])=>{
+  const r=document.createElementNS(NS,'rect');
+  r.setAttribute('x',x-6);r.setAttribute('y',y-6);r.setAttribute('width',12);r.setAttribute('height',12);
+  r.setAttribute('fill','#000');g.appendChild(r);
+  const d=document.createElementNS(NS,'circle');
+  d.setAttribute('cx',x);d.setAttribute('cy',y);d.setAttribute('r',1);d.setAttribute('fill','#fff');g.appendChild(d);
+  const t=document.createElementNS(NS,'text');
+  t.setAttribute('x',x+(x<100?10:-10));t.setAttribute('y',y+(y<100?2:3));
+  t.setAttribute('text-anchor',x<100?'start':'end');t.setAttribute('font-size','6');
+  t.setAttribute('font-family','monospace');t.setAttribute('fill','#000');t.textContent=n;g.appendChild(t);
+});
+</script>
+</body>
+</html>

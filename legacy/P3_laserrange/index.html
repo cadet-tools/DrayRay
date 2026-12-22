@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="lv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lāzera šautuve</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ===== IESTATĪŠANA ===== -->
+<section id="setup">
+  <h1>Lāzera šautuve</h1>
+  <p class="sub">Iestati treniņu un spied „Izveidot".</p>
+
+  <div class="field">
+    <label>Šāvēju skaits</label>
+    <div class="seg" id="segShooters">
+      <button data-v="1">1</button><button data-v="2" class="on">2</button>
+      <button data-v="3">3</button><button data-v="4">4</button>
+    </div>
+  </div>
+
+  <div class="field">
+    <label>Kameru skaits</label>
+    <div class="seg" id="segCameras">
+      <button data-v="1" class="on">1</button><button data-v="2">2</button>
+      <button data-v="3">3</button><button data-v="4">4</button>
+    </div>
+    <p class="sub" style="margin-top:8px">1 kamera — visiem šāvējiem viena kamera, katram sava zona.
+    Vairākas — katram logam izvēlies kameru sarakstā.</p>
+  </div>
+
+  <div class="field">
+    <label>Šāvienu skaits sērijā</label>
+    <div class="shotrow">
+      <div class="seg" id="segShots">
+        <button data-v="3">3</button><button data-v="5" class="on">5</button><button data-v="10">10</button>
+      </div>
+      <input type="number" id="shotsCustom" min="1" max="100" placeholder="cits">
+    </div>
+  </div>
+
+  <div class="field">
+    <label>Mērķa noteikšana</label>
+    <div class="seg" id="segDetect">
+      <button data-v="manual" class="on">Manuāli (4 klikšķi)</button>
+      <button data-v="auto">Automātiski</button>
+    </div>
+  </div>
+
+  <div class="field">
+    <label>Mērķa platums cm (grupai mm)</label>
+    <input type="number" id="widthCm" value="18" min="1" step="0.1" style="width:110px">
+  </div>
+
+  <div class="field">
+    <button class="primary" id="buildBtn" style="width:100%;padding:13px">Izveidot</button>
+  </div>
+  <p class="sub">Vajadzīga kamera un HTTPS vai localhost. Mērķi izdrukā no <code>targets/merkis.html</code>.</p>
+</section>
+
+<!-- ===== LIETOTNE ===== -->
+<section id="app">
+  <div id="bar">
+    <h1>Lāzera šautuve</h1>
+    <span class="tag">Sērija: <b id="barShots">5</b> šāvieni</span>
+    <span class="tag" id="barDetect">manuāli</span>
+    <div class="sp"></div>
+    <button id="soundBtn">🔊 Skaņa</button>
+    <button id="fsBtn">⛶ Pilnekrāns</button>
+    <button class="primary" id="globalStart">▶ Sākt visiem</button>
+    <button class="danger" id="globalReset">⟲ Restartēt visiem</button>
+    <button id="exitBtn">Iziet</button>
+  </div>
+  <div id="grid"></div>
+</section>
+
+<script type="module" src="src/app.js"></script>
+</body>
+</html>

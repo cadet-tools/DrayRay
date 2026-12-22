@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="lv" data-lang="lv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>DRY RAY — taktiskais sausās šaušanas treniņu simulators</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="./css/app.css">
+  <script>
+    window.Module = {
+      onRuntimeInitialized(){ window.dispatchEvent(new Event('opencv-ready')); }
+    };
+  </script>
+  <script async src="https://docs.opencv.org/4.x/opencv.js"></script>
+</head>
+<body>
+
+<!-- ============ IESTATĪŠANAS EKRĀNS — DRY RAY HUB ============ -->
+<div id="setup" class="menu">
+  <header class="menu-topbar">
+    <a class="brand" href="#" aria-label="DRY RAY">
+      <img src="./assets/dryray-logo.png" alt="DRY RAY — Tactical Dry-Fire Training System">
+    </a>
+    <div class="lang-toggle" id="langToggle" role="group" aria-label="Valoda / Language">
+      <button type="button" class="lang on" data-lang-set="lv">LV</button>
+      <span class="lang-sep">/</span>
+      <button type="button" class="lang" data-lang-set="en">EN</button>
+    </div>
+  </header>
+
+  <main class="hub">
+    <!-- TOP-LEFT bar: Šāvēju skaits -->
+    <section class="slot bar bar--tl" aria-labelledby="h-shooters">
+      <div class="slot-in">
+        <h2 id="h-shooters" data-i18n="shooters">Šāvēju skaits</h2>
+        <div class="chooser" id="shooterChooser">
+          <button data-n="1">1</button>
+          <button data-n="2" class="on">2</button>
+          <button data-n="3">3</button>
+          <button data-n="4">4</button>
+        </div>
+        <p class="hint" data-i18n="shooters_hint">Katram šāvējam savs logs ar mērķi un punktu skaitītāju.</p>
+      </div>
+    </section>
+
+    <!-- TOP-CENTER hexagon: title / lietotājs -->
+    <section class="slot hex hex--title">
+      <div class="slot-in">
+        <span class="hex-title" data-i18n="user">LIETOTĀJS</span>
+        <span class="hex-sub" data-i18n="setup_sub">Iestatīšana</span>
+      </div>
+    </section>
+
+    <!-- TOP-RIGHT bar: Kameru skaits -->
+    <section class="slot bar bar--tr" aria-labelledby="h-cameras">
+      <div class="slot-in">
+        <h2 id="h-cameras" data-i18n="cameras">Kameru skaits</h2>
+        <div class="chooser" id="cameraChooser">
+          <button data-n="1" class="on">1</button>
+          <button data-n="2">2</button>
+          <button data-n="3">3</button>
+          <button data-n="4">4</button>
+        </div>
+        <button class="ghost compact" id="enumBtn" type="button" data-i18n="enum">Atļaut / atjaunot kameras</button>
+        <div id="deviceSelects" class="device-selects"></div>
+        <p class="hint" data-i18n="cameras_hint">Vienai kamerai var izmantot vairākus vienādus mērķus — novieto tos blakus.</p>
+      </div>
+    </section>
+
+    <!-- MID-LEFT hexagon: Šāvienu skaits -->
+    <section class="slot hex hex--ml" aria-labelledby="h-shots">
+      <div class="slot-in">
+        <h2 id="h-shots" data-i18n="shots">Šāvienu skaits</h2>
+        <div class="chooser" id="setupShotPresets">
+          <button data-n="3">3</button>
+          <button data-n="5" class="on">5</button>
+          <button data-n="10">10</button>
+        </div>
+        <div class="custom-row">
+          <input type="number" id="setupShotCustom" min="1" max="100" placeholder="Cits" data-i18n-ph="other_count">
+          <button class="ghost compact" id="setupShotCustomBtn" type="button" data-i18n="set">Iestatīt</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CENTER: DR emblem -->
+    <section class="slot core">
+      <div class="core-ring">
+        <img src="./assets/dr-mark.png" alt="DR" class="core-mark">
+      </div>
+    </section>
+
+    <!-- MID-RIGHT hexagon: Mērķa noteikšana -->
+    <section class="slot hex hex--mr" aria-labelledby="h-mode">
+      <div class="slot-in">
+        <h2 id="h-mode" data-i18n="detect">Mērķa noteikšana</h2>
+        <div class="seg" id="setupModeSeg">
+          <button data-m="auto" class="on" data-i18n="auto">Automātiski</button>
+          <button data-m="manual" data-i18n="manual">Manuāli</button>
+        </div>
+        <p class="hint" data-i18n="detect_hint">Auto: ArUco kodi tiek atpazīti. Manuāli: noklikšķini 4 stūrus.</p>
+      </div>
+    </section>
+
+    <!-- BOTTOM-LEFT bar: Kameras tips -->
+    <section class="slot bar bar--bl" aria-labelledby="h-camtype">
+      <div class="slot-in">
+        <h2 id="h-camtype" data-i18n="camtype">Kameras tips</h2>
+        <div class="seg" id="setupCamProfileSeg">
+          <button data-p="webcam" class="on" data-i18n="webcam">Web kamera</button>
+          <button data-p="ir" data-i18n="ir">IR / Global</button>
+        </div>
+        <p class="hint" id="camProfileHint" data-i18n="camtype_hint">Parastā krāsu web kamera + redzamais lāzers. Pārbaudīta uzvedība.</p>
+      </div>
+    </section>
+
+    <!-- LOWER-LEFT decorative hexagon -->
+    <section class="slot hex hex--ll" aria-hidden="true"><div class="slot-in"><span class="hex-ic">⌖</span></div></section>
+
+    <!-- LOWER-RIGHT decorative hexagon -->
+    <section class="slot hex hex--lr" aria-hidden="true"><div class="slot-in"><span class="hex-ic">◎</span></div></section>
+
+    <!-- BOTTOM-CENTER hexagon: LAUNCH -->
+    <section class="slot hex hex--launch">
+      <div class="slot-in">
+        <div class="status" id="setupStatus"></div>
+        <button class="primary big" id="launchBtn" type="button" data-i18n="launch">Sākt treniņu</button>
+        <button class="ghost compact" id="printTargetsBtnSetup" type="button" data-i18n="print_targets">Mērķi drukāšanai</button>
+      </div>
+    </section>
+
+    <!-- BOTTOM-RIGHT bar: Sadalījums -->
+    <section class="slot bar bar--br" aria-labelledby="h-assign">
+      <div class="slot-in">
+        <h2 id="h-assign" data-i18n="assign">Sadalījums</h2>
+        <div id="assignPreview" class="assign"></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- ============ TRENIŅA EKRĀNS ============ -->
+<div id="app" class="hidden">
+  <header class="app-bar">
+    <a class="brand brand--app" href="#" aria-label="DRY RAY">
+      <img src="./assets/dryray-logo.png" alt="DRY RAY">
+    </a>
+    <div class="app-title">
+      <strong data-i18n="status">Statuss</strong>
+      <span class="status" id="appStatus"></span>
+    </div>
+    <div class="app-actions">
+      <button class="ghost compact" id="printTargetsBtn" type="button" data-i18n="targets">Mērķi</button>
+      <button class="ghost compact" id="settingsToggle" type="button" data-i18n="settings">Iestatījumi</button>
+      <button class="ghost compact on" id="muteBtn" type="button" data-i18n="sound_on">Skaņa: ieslēgta</button>
+      <button class="ghost compact" id="backBtn" type="button" data-i18n="menu">Izvēlne</button>
+    </div>
+  </header>
+
+  <div id="settingsPanel" class="settings-panel hidden">
+    <div class="sp-group">
+      <h3 data-i18n="laser">Lāzers</h3>
+      <div class="seg" id="colorSeg">
+        <button data-c="any" class="on" data-i18n="any">Jebkura</button>
+        <button data-c="red" data-i18n="red">Sarkans</button>
+        <button data-c="green" data-i18n="green">Zaļš</button>
+      </div>
+      <label><span class="lbl">IR kanāls <small data-i18n="ir_only">(tikai IR režīmā)</small></span></label>
+      <div class="seg" id="irChannelSeg">
+        <button data-ch="auto" class="on">Auto</button>
+        <button data-ch="green" data-i18n="green">Zaļš</button>
+        <button data-ch="min">Min</button>
+        <button data-ch="max" data-i18n="off">Izsl.</button>
+      </div>
+      <label><span class="lbl" data-i18n="bright_thr">Spilgtuma slieksnis</span><span class="val-unit"><span class="val" id="thrV">220</span></span></label>
+      <input type="range" id="thr" min="100" max="255" value="220">
+      <label><span class="lbl" data-i18n="delay">Aizture (ms)</span><span class="val-unit"><span class="val" id="refV">200</span></span></label>
+      <input type="range" id="ref" min="80" max="800" value="200" step="10">
+    </div>
+    <div class="sp-group">
+      <h3 data-i18n="cam_flash">Kamera un uzplaiksnījums</h3>
+      <label><span class="lbl" data-i18n="exposure">Ekspozīcija</span><span class="val-unit"><span class="val" id="expV">100</span>%</span></label>
+      <input type="range" id="exposure" min="50" max="180" value="100" step="5">
+      <label><span class="lbl" data-i18n="bright_zone">Gaišā zona</span><span class="val-unit"><span class="val" id="glareAreaV">14</span>%</span></label>
+      <input type="range" id="glareArea" min="5" max="30" value="14" step="1">
+      <label><span class="lbl" data-i18n="min_contrast">Min. kontrasts</span><span class="val-unit"><span class="val" id="glareCtrV">22</span>%</span></label>
+      <input type="range" id="glareContrast" min="8" max="60" value="22" step="2">
+      <label><span class="lbl" data-i18n="max_spot">Max. punkta izmērs</span><span class="val-unit"><span class="val" id="spotSizeV">18</span>%</span></label>
+      <input type="range" id="spotSize" min="5" max="50" value="18" step="1">
+      <button class="primary" id="autoCalibBtn" type="button" data-i18n="autocalib">Auto kalibrācija</button>
+      <div class="status" id="autoCalibStatus" data-i18n="autocalib_status">Salīdzina fonu ar lāzera uzplaiksnījumu un pielāgo detektēšanu.</div>
+    </div>
+    <div class="sp-group">
+      <h3 data-i18n="guides">Norādes</h3>
+      <button class="ghost on" id="guidesBtn" type="button" data-i18n="codes_on">Kodi: ieslēgti</button>
+      <p class="hint" data-i18n="guides_hint">Sarkanā maska šāvēja logā rāda zonas, kur lāzera detektēšana var nestrādāt.</p>
+    </div>
+    <div class="sp-group">
+      <h3 data-i18n="shots">Šāvienu skaits</h3>
+      <div class="chooser" id="shotPresets">
+        <button data-n="3">3</button>
+        <button data-n="5" class="on">5</button>
+        <button data-n="10">10</button>
+      </div>
+      <div class="custom-row">
+        <input type="number" id="shotCustom" min="1" max="100" placeholder="Cits" data-i18n-ph="other_count">
+        <button class="ghost compact" id="shotCustomBtn" type="button" data-i18n="set">Iestatīt</button>
+      </div>
+    </div>
+    <div class="sp-group">
+      <h3 data-i18n="sound">Skaņa</h3>
+      <label><span class="lbl" data-i18n="volume">Skaļums</span><span class="val-unit"><span class="val" id="volV">90</span>%</span></label>
+      <input type="range" id="volume" min="0" max="100" value="90">
+      <div class="status" id="ocvStatus">ArUco: gaida…</div>
+    </div>
+  </div>
+
+  <main id="shooterGrid"></main>
+
+  <section class="global-controls" aria-label="Kopējās treniņa vadības pogas">
+    <button class="primary" id="startAllBtn" type="button" data-i18n="start_all">Sākt visiem</button>
+    <button class="stop" id="stopAllBtn" type="button" data-i18n="stop_all">Pārtraukt visiem</button>
+    <button class="ghost" id="restartAllBtn" type="button" data-i18n="restart_all">Restartēt visiem</button>
+  </section>
+</div>
+
+<script src="./src/i18n.js"></script>
+<script type="module" src="./src/app.js"></script>
+</body>
+</html>

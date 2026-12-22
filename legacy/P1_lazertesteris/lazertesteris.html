@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="lv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lāzera detektors — tests</title>
+<style>
+  :root{
+    --bg:#0b0e0f; --panel:#13181a; --line:#222b2e; --ink:#e6efe9;
+    --muted:#7d8e88; --hit:#ff3b30; --ok:#36d399; --warn:#ffb020;
+    --accent:#36d399;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+  body{display:grid;grid-template-columns:1fr 320px;min-height:100vh}
+  @media(max-width:820px){body{grid-template-columns:1fr}}
+  header{grid-column:1/-1;display:flex;align-items:baseline;gap:14px;
+    padding:14px 18px;border-bottom:1px solid var(--line)}
+  header h1{font-size:15px;letter-spacing:.18em;text-transform:uppercase;margin:0}
+  header .dot{width:9px;height:9px;border-radius:50%;background:var(--muted);
+    display:inline-block;transition:background .15s}
+  header .dot.live{background:var(--hit);box-shadow:0 0 12px var(--hit)}
+  header .meta{margin-left:auto;color:var(--muted);font-size:12px}
+  main{position:relative;display:flex;align-items:center;justify-content:center;
+    background:#000;overflow:hidden;min-height:50vh}
+  .stage{position:relative;line-height:0}
+  video{display:block;max-width:100%;max-height:78vh}
+  canvas#overlay{position:absolute;inset:0;width:100%;height:100%}
+  aside{padding:16px;border-left:1px solid var(--line);background:var(--panel);
+    display:flex;flex-direction:column;gap:14px;overflow:auto}
+  .group{border:1px solid var(--line);border-radius:8px;padding:12px}
+  .group h2{font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--muted);margin:0 0 10px}
+  label{display:flex;justify-content:space-between;align-items:center;
+    font-size:12px;margin:8px 0;gap:8px}
+  label span.val{color:var(--accent)}
+  input[type=range]{width:100%;accent-color:var(--accent)}
+  select,button{font:inherit;background:#0c1011;color:var(--ink);
+    border:1px solid var(--line);border-radius:6px;padding:8px 10px;width:100%}
+  button{cursor:pointer;text-transform:uppercase;letter-spacing:.1em;font-size:12px}
+  button.primary{background:var(--accent);color:#04140d;border-color:var(--accent);font-weight:700}
+  button.ghost{background:transparent}
+  .row{display:flex;gap:8px}
+  .seg{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+  .seg button{border:0;border-radius:0;background:transparent;padding:7px}
+  .seg button.on{background:var(--accent);color:#04140d;font-weight:700}
+  .bar{height:7px;background:#0c1011;border-radius:4px;overflow:hidden;margin-top:6px}
+  .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .05s}
+  .stat{display:flex;justify-content:space-between;font-size:12px;padding:3px 0}
+  .stat b{color:var(--accent)}
+  .count{font-size:42px;text-align:center;letter-spacing:.05em}
+  table{width:100%;border-collapse:collapse;font-size:11px}
+  th,td{text-align:right;padding:4px 6px;border-bottom:1px solid var(--line)}
+  th{color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-weight:400}
+  .log{max-height:200px;overflow:auto}
+  .hint{font-size:11px;color:var(--muted);line-height:1.5}
+</style>
+</head>
+<body>
+<header>
+  <span class="dot" id="liveDot"></span>
+  <h1>Lāzera detektors</h1>
+  <span class="meta" id="meta">kamera nav startēta</span>
+</header>
+
+<main>
+  <div class="stage">
+    <video id="video" playsinline muted></video>
+    <canvas id="overlay"></canvas>
+  </div>
+</main>
+
+<aside>
+  <div class="group">
+    <h2>Kamera</h2>
+    <select id="camSel"></select>
+    <div class="row" style="margin-top:8px">
+      <button class="primary" id="startBtn">Sākt</button>
+      <button class="ghost" id="mirrorBtn">Spogulis</button>
+    </div>
+  </div>
+
+  <div class="group">
+    <h2>Krāsa</h2>
+    <div class="seg" id="colorSeg">
+      <button data-c="any" class="on">Jebkura</button>
+      <button data-c="red">Sarkans</button>
+      <button data-c="green">Zaļš</button>
+    </div>
+  </div>
+
+  <div class="group">
+    <h2>Jūtīgums</h2>
+    <label>Spilgtuma slieksnis <span class="val" id="thrV">230</span></label>
+    <input type="range" id="thr" min="120" max="255" value="230">
+    <label>Min. punkta izmērs <span class="val" id="minV">2</span></label>
+    <input type="range" id="minBlob" min="1" max="40" value="2">
+    <label>Atkārtojuma aizture (ms) <span class="val" id="refV">250</span></label>
+    <input type="range" id="ref" min="60" max="800" value="250" step="10">
+    <div style="margin-top:10px">
+      <div class="hint">Detektēts pašlaik</div>
+      <div class="bar"><i id="strength"></i></div>
+    </div>
+  </div>
+
+  <div class="group">
+    <h2>Reģistrēti šāvieni</h2>
+    <div class="count" id="count">0</div>
+    <div class="stat"><span>FPS</span><b id="fps">—</b></div>
+    <div class="stat"><span>Spilgtākais px</span><b id="maxb">—</b></div>
+    <div class="row" style="margin-top:8px">
+      <button class="ghost" id="resetBtn">Nullēt</button>
+    </div>
+  </div>
+
+  <div class="group">
+    <h2>Žurnāls</h2>
+    <div class="log">
+      <table>
+        <thead><tr><th>#</th><th>s</th><th>X%</th><th>Y%</th></tr></thead>
+        <tbody id="logBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="group">
+    <p class="hint">Tumšākā telpā un ar augstāku slieksni mazāk viltus trāpījumu.
+    Pacel slieksni, ja loga gaisma vai lampas tiek detektētas; pazemini, ja lāzers netiek noķerts.
+    Šis tests ķer vienu punktu — vairāku mērķu atbalsts ir nākamais solis.</p>
+  </div>
+</aside>
+
+<script>
+const video=document.getElementById('video');
+const overlay=document.getElementById('overlay');
+const octx=overlay.getContext('2d');
+const proc=document.createElement('canvas');
+const pctx=proc.getContext('2d',{willReadFrequently:true});
+
+let stream=null, running=false, mirror=false;
+let colorMode='any';
+let shots=0, startTime=0;
+let present=false, lastShotT=-1e9;
+let frames=0, lastFpsT=0, fps=0;
+
+const el=id=>document.getElementById(id);
+const PROC_W=480; // apstrādes izšķirtspēja (ātrumam)
+
+function bind(rangeId,valId){
+  const r=el(rangeId), v=el(valId);
+  const upd=()=>v.textContent=r.value;
+  r.addEventListener('input',upd); upd();
+}
+bind('thr','thrV'); bind('minBlob','minV'); bind('ref','refV');
+
+document.querySelectorAll('#colorSeg button').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('#colorSeg button').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on'); colorMode=b.dataset.c;
+  });
+});
+
+el('mirrorBtn').addEventListener('click',()=>{mirror=!mirror;
+  video.style.transform=mirror?'scaleX(-1)':'none';
+  overlay.style.transform=mirror?'scaleX(-1)':'none';});
+
+el('resetBtn').addEventListener('click',()=>{
+  shots=0; el('count').textContent='0'; el('logBody').innerHTML=''; startTime=performance.now();
+});
+
+async function listCams(){
+  try{
+    const devs=await navigator.mediaDevices.enumerateDevices();
+    const cams=devs.filter(d=>d.kind==='videoinput');
+    const sel=el('camSel'); const cur=sel.value;
+    sel.innerHTML='';
+    cams.forEach((c,i)=>{
+      const o=document.createElement('option');
+      o.value=c.deviceId; o.textContent=c.label||('Kamera '+(i+1));
+      sel.appendChild(o);
+    });
+    if(cur) sel.value=cur;
+  }catch(e){}
+}
+
+async function start(){
+  const sel=el('camSel');
+  const constraints={video:{
+    width:{ideal:1280}, height:{ideal:720}, frameRate:{ideal:60}
+  }};
+  if(sel.value) constraints.video.deviceId={exact:sel.value};
+  try{
+    if(stream) stream.getTracks().forEach(t=>t.stop());
+    stream=await navigator.mediaDevices.getUserMedia(constraints);
+    video.srcObject=stream; await video.play();
+    await listCams();
+    const vw=video.videoWidth, vh=video.videoHeight;
+    proc.width=PROC_W; proc.height=Math.round(PROC_W*vh/vw);
+    overlay.width=vw; overlay.height=vh;
+    el('meta').textContent=vw+'×'+vh;
+    if(!running){running=true; startTime=performance.now(); loop();}
+  }catch(e){
+    el('meta').textContent='Kļūda: '+e.message+' (vajag HTTPS vai localhost)';
+  }
+}
+el('startBtn').addEventListener('click',start);
+el('camSel').addEventListener('change',()=>{if(running)start();});
+
+function loop(){
+  if(!running) return;
+  requestAnimationFrame(loop);
+  if(video.readyState<2) return;
+  const w=proc.width,h=proc.height;
+  pctx.drawImage(video,0,0,w,h);
+  const data=pctx.getImageData(0,0,w,h).data;
+
+  const thr=+el('thr').value;
+  const minBlob=+el('minBlob').value;
+  const refractory=+el('ref').value;
+  const margin=35;
+
+  let sx=0,sy=0,n=0,maxB=0;
+  for(let y=0;y<h;y++){
+    for(let x=0;x<w;x++){
+      const i=(y*w+x)*4;
+      const r=data[i],g=data[i+1],b=data[i+2];
+      const bright=r>g?(r>b?r:b):(g>b?g:b);
+      if(bright<thr) continue;
+      let hit=false;
+      if(colorMode==='any') hit=true;
+      else if(colorMode==='red') hit=(r-g>margin && r-b>margin);
+      else if(colorMode==='green') hit=(g-r>margin && g-b>margin);
+      if(hit){sx+=x;sy+=y;n++; if(bright>maxB)maxB=bright;}
+    }
+  }
+
+  const now=performance.now();
+  octx.clearRect(0,0,overlay.width,overlay.height);
+  el('strength').style.width=Math.min(100,n/Math.max(minBlob,1)*40)+'%';
+  el('maxb').textContent=n?maxB:'—';
+
+  const detected=n>=minBlob;
+  if(detected){
+    const cx=sx/n/w, cy=sy/n/h;           // 0..1
+    const X=cx*overlay.width, Y=cy*overlay.height;
+    octx.strokeStyle='#36d399'; octx.lineWidth=overlay.width/300;
+    const R=overlay.width/40;
+    octx.beginPath();octx.arc(X,Y,R,0,7);octx.stroke();
+    octx.beginPath();octx.moveTo(X-R*1.6,Y);octx.lineTo(X+R*1.6,Y);
+    octx.moveTo(X,Y-R*1.6);octx.lineTo(X,Y+R*1.6);octx.stroke();
+    el('liveDot').classList.add('live');
+
+    if(!present && now-lastShotT>refractory){
+      shots++; lastShotT=now;
+      el('count').textContent=shots;
+      const tr=document.createElement('tr');
+      const t=((now-startTime)/1000).toFixed(1);
+      let px=(cx*100).toFixed(1);
+      if(mirror) px=(100-cx*100).toFixed(1);
+      tr.innerHTML=`<td>${shots}</td><td>${t}</td><td>${px}</td><td>${(cy*100).toFixed(1)}</td>`;
+      el('logBody').prepend(tr);
+    }
+    present=true;
+  } else {
+    present=false; el('liveDot').classList.remove('live');
+  }
+
+  frames++;
+  if(now-lastFpsT>500){fps=Math.round(frames*1000/(now-lastFpsT));
+    el('fps').textContent=fps; frames=0; lastFpsT=now;}
+}
+
+navigator.mediaDevices?.enumerateDevices().then(listCams).catch(()=>{});
+</script>
+</body>
+</html>

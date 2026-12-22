@@ -1,0 +1,212 @@
+import { TARGET_CONFIG } from './config.js';
+import { el, setStatus } from './dom.js';
+import { CameraController } from './camera.js';
+import { OpenCVArucoReader } from './aruco-opencv.js';
+import { Shooter } from './shooter.js';
+import { audio } from './audio.js';
+import { runAutoCalibration } from './autoCalib.js';
+
+export class Session {
+  constructor(setup) {
+    this.setup = setup; // { shooterCount, cameraCount, deviceIds[], shotCount, detectionMode }
+
+    this.settings = {
+      colorMode: 'any',
+      threshold: TARGET_CONFIG.laserThreshold,
+      refractory: TARGET_CONFIG.refractoryMs,
+      brightMask: false,
+      maskThreshold: TARGET_CONFIG.brightMaskThreshold,
+      showGuides: true, // ArUco kodu cipari un dzeltenā robeža ap marķieriem
+      detectionMode: setup.detectionMode,
+      shotCount: setup.shotCount,
+      countdownFrom: TARGET_CONFIG.countdownFrom,
+      rings: TARGET_CONFIG.rings,
+      ringStep: TARGET_CONFIG.ringStep,
+      outerRadius: TARGET_CONFIG.outerRadius,
+      calibrationWidthCm: TARGET_CONFIG.calibrationWidthCm,
+      targetAspect: TARGET_CONFIG.targetAspect,
+      pageMarginMm: TARGET_CONFIG.pageMarginMm,
+      markerSizeMm: TARGET_CONFIG.markerSizeMm,
+      markerSpanXmm: TARGET_CONFIG.markerSpanXmm,
+      markerSpanYmm: TARGET_CONFIG.markerSpanYmm,
+      cameraExposure: TARGET_CONFIG.cameraExposure,
+      glareAreaLimit: TARGET_CONFIG.glareAreaLimit,
+      glareContrastMin: TARGET_CONFIG.glareContrastMin,
+      spotSizeMax: TARGET_CONFIG.spotSizeMax,
+      deltaMargin: TARGET_CONFIG.deltaMargin ?? 0
+    };
+
+    this.reader = new OpenCVArucoReader(TARGET_CONFIG);
+    this.cameras = [];        // unikāli CameraController
+    this.cameraBySlot = [];   // slota indekss -> CameraController
+    this.shooters = [];
+    this.frameCount = 0;
+    this.stopAnnounced = false;
+    this._running = false;
+  }
+
+  async start() {
+    await this._createCameras();
+    this.setCameraExposure(this.settings.cameraExposure);
+    this._createShooters();
+    this._running = true;
+    requestAnimationFrame(() => this._loop());
+    this._updateOcvStatus();
+  }
+
+  async _createCameras() {
+    const byDevice = new Map();
+    for (let slot = 0; slot < this.setup.cameraCount; slot++) {
+      const devId = this.setup.deviceIds[slot] || null;
+      const key = devId || `slot-${slot}`;
+      let cam = byDevice.get(key);
+      if (!cam) {
+        cam = new CameraController(TARGET_CONFIG);
+        const ok = await cam.start(devId);
+        if (!ok) setStatus(el('appStatus'), 'Kameras kļūda: ' + cam.error, 'bad');
+        byDevice.set(key, cam);
+        this.cameras.push(cam);
+      }
+      this.cameraBySlot[slot] = cam;
+    }
+  }
+
+  _createShooters() {
+    const grid = el('shooterGrid');
+    grid.innerHTML = '';
+    grid.dataset.count = String(this.setup.shooterCount);
+
+    const perCam = Math.ceil(this.setup.shooterCount / this.setup.cameraCount);
+
+    for (let i = 0; i < this.setup.shooterCount; i++) {
+      const camIndex = Math.min(this.setup.cameraCount - 1, Math.floor(i / perCam));
+      const slotInCam = i - camIndex * perCam;
+      const camera = this.cameraBySlot[camIndex];
+      // Drošais risinājums: katram šāvējam uz vienas kameras savs UNIKĀLS mērķis
+      // (Mērķis 1/2/3/4). Lietotājs katram logam var mainīt mērķi.
+      const target = TARGET_CONFIG.targets[slotInCam % TARGET_CONFIG.targets.length];
+
+      const shooter = new Shooter({
+        index: i + 1,
+        camera,
+        target,
+        settings: this.settings, // koplietots objekts globālajai sinhronizācijai
+        audio,
+        onFinish: (sh) => this._onShooterFinish(sh)
+      });
+      this.shooters.push(shooter);
+      grid.appendChild(shooter.root);
+    }
+  }
+
+  _onShooterFinish() {
+    const anyActive = this.shooters.some((s) => s.isActive);
+    if (!anyActive && !this.stopAnnounced) {
+      this.stopAnnounced = true;
+      setTimeout(() => audio.stopAll(), 600);
+    }
+  }
+
+  // ---------- Globālo iestatījumu seteri (sauc no app.js) ----------
+  setColorMode(c) { this.settings.colorMode = c; }
+  setThreshold(v) { this.settings.threshold = v; }
+  setRefractory(v) { this.settings.refractory = v; }
+  setMaskThreshold(v) { this.settings.maskThreshold = v; }
+  setBrightMask(on) { this.settings.brightMask = on; }
+  setShowGuides(on) { this.settings.showGuides = on; this.shooters.forEach((s) => s.render()); }
+
+  setCameraExposure(percent) {
+    this.settings.cameraExposure = percent;
+    const gain = Math.max(0.5, Math.min(1.8, percent / 100));
+    this.cameras.forEach((c) => c.setExposureGain(gain));
+    this.shooters.forEach((s) => s.render());
+  }
+
+  setGlareAreaLimit(percent) {
+    this.settings.glareAreaLimit = percent / 100;
+  }
+
+  setGlareContrastMin(v) {
+    this.settings.glareContrastMin = v;
+  }
+
+  setSpotSizeMax(percent) {
+    this.settings.spotSizeMax = percent / 100;
+  }
+
+  setDeltaMargin(v) {
+    this.settings.deltaMargin = Math.max(0, Math.round(v));
+  }
+
+  async autoCalibrateCamera(onStatus) {
+    return runAutoCalibration(this, onStatus);
+  }
+
+  setShotCount(n) {
+    this.settings.shotCount = n;
+    this.shooters.forEach((s) => s.setShotCount(n));
+  }
+
+  startAll() {
+    this.stopAnnounced = false;
+    const ready = this.shooters.filter((s) => s.armForGroupCountdown());
+    if (!ready.length) {
+      setStatus(el('appStatus'), 'Neviens šāvējs nav kalibrēts / gatavs', 'warn');
+      return;
+    }
+    setStatus(el('appStatus'), `Kopējā atskaite — ${ready.length} šāvēji`, 'ok');
+    audio.countdown(this.settings.countdownFrom, {
+      onTick: (num) => ready.forEach((s) => s.showCountdown(num)),
+      onFire: () => ready.forEach((s) => s.goLive())
+    });
+  }
+
+  restartAll() {
+    this.stopAnnounced = false;
+    this.shooters.forEach((s) => s.restart());
+    setStatus(el('appStatus'), 'Visi šāvēji restartēti', '');
+  }
+
+  teardown() {
+    this._running = false;
+    this.cameras.forEach((c) => c.stop());
+  }
+
+  _updateOcvStatus() {
+    const node = el('ocvStatus');
+    if (!node) return;
+    const tick = () => {
+      if (!this._running) return;
+      if (this.reader.isReady()) {
+        setStatus(node, 'ArUco: gatavs', 'ok');
+      } else {
+        setStatus(node, 'ArUco: ' + this.reader.lastError, 'warn');
+        setTimeout(tick, 1000);
+      }
+    };
+    tick();
+  }
+
+  _loop() {
+    if (!this._running) return;
+    requestAnimationFrame(() => this._loop());
+    this.frameCount++;
+
+    for (const cam of this.cameras) {
+      if (!cam.ready) continue;
+      cam.grab();
+      const needsAruco = this.shooters.some((s) => s.camera === cam && s.mode === 'auto');
+      if (needsAruco) {
+        const motion = cam.motionLevel || 0;
+        const interval = motion >= 0.02
+          ? TARGET_CONFIG.arucoEveryNFramesFast
+          : (motion >= 0.007 ? TARGET_CONFIG.arucoEveryNFrames : TARGET_CONFIG.arucoEveryNFramesSlow);
+        if (this.frameCount % interval === 0) {
+          cam.detectMarkers(this.reader);
+        }
+      }
+    }
+
+    for (const s of this.shooters) s.update();
+  }
+}

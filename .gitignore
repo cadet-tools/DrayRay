@@ -1,0 +1,27 @@
+# Atkarības un kešatmiņa
+node_modules/
+__pycache__/
+*.pyc
+.cache/
+
+# Sistēmas un redaktoru faili
+.DS_Store
+Thumbs.db
+~$*
+.vscode/
+.idea/
+
+# Noslēpumi un vietējā konfigurācija
+.env
+.env.*
+*.pem
+*.key
+
+# Žurnāli un testu izvade
+*.log
+tests/audits/shots/
+tests/audits/sheet*.png
+
+# Arhīvu kopijas (oriģināli glabājas pie projekta īpašnieka)
+*.7z
+*.zip

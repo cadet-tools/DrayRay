@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="lv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Šaušanas treniņš — ArUco auto kalibrācija</title>
+  <link rel="stylesheet" href="./css/app.css">
+  <script>
+    window.Module = {
+      onRuntimeInitialized(){
+        window.dispatchEvent(new Event('opencv-ready'));
+      }
+    };
+  </script>
+  <!-- Auto kalibrācijai vajag OpenCV.js ar ArUco/objdetect atbalstu.
+       Ja šis CDN build neatbalsta ArUco, manuālā kalibrēšana joprojām strādās. -->
+  <script async src="https://docs.opencv.org/4.x/opencv.js"></script>
+</head>
+<body>
+<header>
+  <h1>Šaušanas treniņš</h1>
+  <span class="step" id="phase">Solis 1: startē kameru</span>
+</header>
+
+<main>
+  <div class="stage">
+    <video id="video" playsinline muted></video>
+    <canvas id="overlay"></canvas>
+  </div>
+</main>
+
+<aside>
+  <div class="group">
+    <h2>Kamera</h2>
+    <select id="camSel"></select>
+    <div class="row" style="margin-top:8px">
+      <button class="primary" id="startBtn">Sākt kameru</button>
+    </div>
+    <div class="status" id="camStatus"></div>
+  </div>
+
+  <div class="group">
+    <h2>Lāzers</h2>
+    <div class="seg" id="colorSeg">
+      <button data-c="any" class="on">Jebkura</button>
+      <button data-c="red">Sarkans</button>
+      <button data-c="green">Zaļš</button>
+    </div>
+    <label style="margin-top:8px">Spilgtuma slieksnis <span class="val" id="thrV">235</span></label>
+    <input type="range" id="thr" min="120" max="255" value="235">
+    <label>Aizture (ms) <span class="val" id="refV">280</span></label>
+    <input type="range" id="ref" min="80" max="800" value="280" step="10">
+  </div>
+
+  <div class="group">
+    <h2>Auto kalibrēšana</h2>
+    <p class="hint">
+      Mērķim jābūt ar ArUco kodiem: TL=10, TR=20, BR=30, BL=40.
+      Kad kamera redz visus 4 marķierus, programma pati aprēķina mērķa plakni.
+    </p>
+    <div class="row">
+      <button id="autoBtn" disabled>Auto: ieslēgts</button>
+      <button class="ghost" id="manualBtn" disabled>Manuāli</button>
+    </div>
+    <div class="status" id="arucoStatus">ArUco: gaida kameru</div>
+  </div>
+
+  <div class="group">
+    <h2>Manuālā kalibrēšana</h2>
+    <p class="hint" id="calHint">
+      Rezerves režīms: spied „Kalibrēt” un noklikšķini 4 mērķa stūrus secībā:
+      augšā pa kreisi → augšā pa labi → apakšā pa labi → apakšā pa kreisi.
+    </p>
+    <div class="row">
+      <button id="calBtn" disabled>Kalibrēt</button>
+      <button class="ghost" id="calClear" disabled>Notīrīt</button>
+    </div>
+    <label style="margin-top:10px">Kalibrācijas platums (cm)
+      <input type="number" id="widthCm" value="15.1" min="1" step="0.1"></label>
+  </div>
+
+  <div class="group">
+    <h2>Digitālais mērķis</h2>
+    <canvas id="digital" width="320" height="320"></canvas>
+    <div class="big" id="lastScore">—</div>
+  </div>
+
+  <div class="group">
+    <h2>Sērija</h2>
+    <div class="stats">
+      <div><span>Šāvieni</span><b id="sShots">0</b></div>
+      <div><span>Punkti</span><b id="sTotal">0</b></div>
+      <div><span>Vidēji</span><b id="sAvg">—</b></div>
+      <div><span>Pēdējais</span><b id="sLast">—</b></div>
+      <div><span>Grupa %</span><b id="sGrpP">—</b></div>
+      <div><span>Grupa mm</span><b id="sGrpM">—</b></div>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <button class="ghost" id="resetBtn">Jauna sērija</button>
+    </div>
+  </div>
+
+  <div class="group">
+    <h2>Žurnāls</h2>
+    <div class="log">
+      <table>
+        <thead><tr><th>#</th><th>Punkti</th><th>X%</th><th>Y%</th></tr></thead>
+        <tbody id="logBody"></tbody>
+      </table>
+    </div>
+  </div>
+</aside>
+
+<script type="module" src="./src/app.js"></script>
+</body>
+</html>

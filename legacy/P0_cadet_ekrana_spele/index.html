@@ -1,0 +1,1461 @@
+<!doctype html>
+<html lang="lv">
+<head>
+  <meta charset="utf-8" />
+  <title>CADET.LV – Lāzera šaušanas simulators</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    :root{
+      --bg:#0b0d12;
+      --panel:#12151b;
+      --text:#e6e9ff;
+      --muted:#aab4d4;
+      --line:rgba(255,255,255,.08);
+      --accent:#437e12;
+      --accent2:#ff7a00;
+      --radius:16px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      background:#06070b;
+      font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+      color:var(--text);
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:16px;
+    }
+    #app{width:min(1100px,100%);}
+    .sim-wrap{
+      position:relative;
+      background:linear-gradient(180deg,#0f1319 0%,#0b0d12 70%,#08090e);
+      border:1px solid rgba(255,255,255,.06);
+      border-radius:var(--radius);
+      box-shadow:0 18px 40px -22px rgba(0,0,0,.5);
+      overflow:hidden;
+    }
+    .sim-topbar{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      justify-content:space-between;
+      background:rgba(9,11,14,.85);
+      border-bottom:1px solid rgba(255,255,255,.04);
+      padding:10px 14px;
+      backdrop-filter:blur(4px);
+      transition:opacity .2s ease;
+    }
+    .title{
+      font-weight:700;
+      letter-spacing:.2px;
+      font-size:14px;
+      display:flex;
+      gap:8px;
+      align-items:center;
+      color:var(--muted)
+    }
+    .led{
+      width:10px;height:10px;border-radius:999px;
+      background:#22c55e;
+      box-shadow:0 0 8px rgba(34,197,94,.8);
+    }
+    .btn{
+      background:linear-gradient(180deg,#191d23 0%,#121517 100%);
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:10px;
+      color:var(--text);
+      padding:6px 10px;
+      font-size:12px;
+      font-weight:600;
+      display:flex;
+      align-items:center;
+      gap:5px;
+      cursor:pointer;
+    }
+    .btn.alt{
+      background:linear-gradient(180deg,#28312f 0%,#161d1a 100%);
+    }
+    .btn[disabled]{opacity:.5;cursor:not-allowed}
+    .hud{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+      font-size:12px;
+      color:var(--muted);
+    }
+    .hud b{color:var(--text)}
+    .sim-play{
+      position:relative;
+      width:100%;
+      aspect-ratio:16/9;
+      background:#040507;
+    }
+    canvas#game{
+      width:100%;
+      height:100%;
+      display:block;
+    }
+
+    /* Kamera box */
+    .cam-box{
+      position:absolute;
+      right:14px;
+      top:14px;
+      width:260px;
+      background:rgba(0,0,0,.3);
+      border:1px solid rgba(255,255,255,.04);
+      border-radius:12px;
+      overflow:hidden;
+      backdrop-filter:blur(3px);
+      z-index:10;
+      transition:opacity .2s ease;
+    }
+    .cam-head{
+      background:rgba(0,0,0,.5);
+      padding:4px 8px;
+      font-size:10px;
+      display:flex;
+      gap:6px;
+      align-items:center;
+      justify-content:space-between;
+      color:var(--muted);
+    }
+    #cam-status{color:#f97316;}
+    #cam-preview{
+      display:block;
+      background:#000;
+      width:260px;
+      height:148px;
+    }
+    #laser-video{display:none;}
+
+    .cam-controls{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:6px;
+      padding:6px;
+      background:rgba(2,6,23,.4);
+    }
+    .cam-controls label{
+      font-size:10px;
+      color:#cbd5f5;
+      display:flex;
+      gap:6px;
+      align-items:center;
+      justify-content:space-between;
+      background:rgba(255,255,255,.03);
+      border:1px solid rgba(255,255,255,.05);
+      border-radius:8px;
+      padding:4px 6px;
+      line-height:1.2;
+    }
+    .cam-controls span{
+      display:flex;
+      align-items:center;
+      gap:4px;
+    }
+    .cam-controls input[type=range]{width:88px;}
+    .cam-controls .row{
+      grid-column:1/-1;
+      display:flex;
+      flex-wrap:wrap;
+      gap:6px;
+    }
+
+    .overlay{
+      position:absolute;
+      inset:0;
+      display:grid;
+      place-items:center;
+      background:rgba(0,0,0,.45);
+      backdrop-filter:blur(3px);
+    }
+    .overlay.hidden{display:none !important;}
+    .card{
+      background:#0f172a;
+      border:1px solid rgba(255,255,255,.1);
+      border-radius:14px;
+      padding:16px 18px;
+      text-align:center;
+      min-width:240px;
+      box-shadow:0 16px 46px -26px rgba(0,0,0,.7);
+    }
+
+    .fs-btn{
+      background:rgba(15,23,42,.4);
+      border:1px solid rgba(255,255,255,.05);
+      border-radius:10px;
+      padding:5px 8px;
+      cursor:pointer;
+    }
+
+    /* STRIKTĀ TUMSĀ – paslēpt baltos UI kalibrācijas/spēles laikā */
+    .strict-dark .sim-topbar,
+    .strict-dark .cam-box{
+      opacity:0;
+      pointer-events:none;
+    }
+
+    @media(max-width:720px){
+      .cam-box{width:180px;right:8px;top:8px;}
+      #cam-preview{width:180px;height:102px;}
+      .cam-controls input[type=range]{width:70px;}
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <div class="sim-wrap" id="sim">
+      <div class="sim-topbar" id="topbar">
+        <div class="title"><span class="led"></span>CADET.LV – Lāzera šaušanas simulators</div>
+        <div class="hud">
+          <span>Laiks: <b id="hud-time">60</b>s</span>
+          <span>Punkti: <b id="hud-score">0</b></span>
+          <span>Šāvieni: <b id="hud-shots">0</b></span>
+          <span>Trāpījumi: <b id="hud-hits">0</b></span>
+          <span>Precizitāte: <b id="hud-acc">100%</b></span>
+        </div>
+        <div style="display:flex;gap:6px;align-items:center">
+          <button class="btn" id="btn-start">▶ Sākt</button>
+          <button class="btn" id="btn-pause" disabled>II Pauze</button>
+          <button class="btn" id="btn-restart" disabled>↻ No jauna</button>
+          <button class="btn alt" id="btn-auto" title="Automātiskā kalibrācija">◎ Auto</button>
+          <button class="btn alt" id="btn-calib" title="Manuālā 5p kalibrācija">◎ Manuāli</button>
+          <button class="fs-btn" id="btn-fs" title="Pilnekrāns">⛶</button>
+        </div>
+      </div>
+
+      <div class="sim-play">
+        <canvas id="game"></canvas>
+
+        <!-- Kamera -->
+        <div class="cam-box">
+          <div class="cam-head">
+            <span>🎥 Kamera</span>
+            <span id="cam-status">gaida atļauju…</span>
+          </div>
+          <canvas id="cam-preview" width="260" height="148"></canvas>
+          <video id="laser-video" autoplay playsinline muted></video>
+          <div class="cam-controls">
+            <label>V min
+              <span><input id="l-minv" type="range" min="100" max="255" value="190"><b id="v-val">190</b></span>
+            </label>
+            <label>S min
+              <span><input id="l-mins" type="range" min="50" max="255" value="120"><b id="s-val">120</b></span>
+            </label>
+
+            <label>Zaļais
+              <input id="l-green" type="checkbox">
+            </label>
+
+            <label>Spogulis
+              <input id="l-mirror" type="checkbox">
+            </label>
+
+            <label>Cooldown ms
+              <span><input id="cooldown" type="range" min="60" max="400" value="150"><b id="cd-val">150</b></span>
+            </label>
+            <label>Min On frames
+              <span><input id="onframes" type="range" min="1" max="5" value="2"><b id="on-val">2</b></span>
+            </label>
+            <label>ROI %
+              <span><input id="roi" type="range" min="60" max="100" value="80"><b id="roi-val">80</b></span>
+            </label>
+
+            <div class="row">
+              <button class="btn" id="btn-switch">📷↺ Kamera</button>
+              <button class="btn" id="btn-save">💾 Saglabāt</button>
+              <button class="btn" id="btn-load">⤓ Ielādēt</button>
+              <button class="btn" id="btn-clear-calib" title="Dzēst saglabāto homogrāfiju">✖ Kalibrācija</button>
+              <button class="btn" id="btn-recalib" title="Sākt manuālo kalibrāciju no jauna">↺ 5p no jauna</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Game over -->
+        <div class="overlay hidden" id="game-over">
+          <div class="card">
+            <h3>Laiks beidzies!</h3>
+            <p>Punkti: <b id="final-score">0</b></p>
+            <p>Trāpījumi: <b id="final-hits">0</b> no <b id="final-shots">0</b></p>
+            <p>Precizitāte: <b id="final-acc">0%</b></p>
+            <button class="btn" id="btn-play-again">↻ Spēlēt vēlreiz</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- OpenCV bootstrap -->
+  <script>
+    window.Module = {
+      onRuntimeInitialized(){
+        window.__cvReady = true;
+        console.log("OpenCV gatavs");
+      }
+    };
+  </script>
+  <script async src="https://docs.opencv.org/4.x/opencv.js"></script>
+
+  <script>
+  (()=>{
+
+    // ===== DOM =====
+    const sim=document.getElementById('sim');
+    const game=document.getElementById('game');
+    const gctx=game.getContext('2d');
+
+    const btnStart=document.getElementById('btn-start');
+    const btnPause=document.getElementById('btn-pause');
+    const btnRestart=document.getElementById('btn-restart');
+    const btnAuto=document.getElementById('btn-auto');
+    const btnCalib=document.getElementById('btn-calib');
+    const btnFS=document.getElementById('btn-fs');
+    const btnPlayAgain=document.getElementById('btn-play-again');
+
+    const hudTime=document.getElementById('hud-time');
+    const hudScore=document.getElementById('hud-score');
+    const hudShots=document.getElementById('hud-shots');
+    const hudHits=document.getElementById('hud-hits');
+    const hudAcc=document.getElementById('hud-acc');
+
+    const over=document.getElementById('game-over');
+    const fScore=document.getElementById('final-score');
+    const fHits=document.getElementById('final-hits');
+    const fShots=document.getElementById('final-shots');
+    const fAcc=document.getElementById('final-acc');
+
+    const camPrev=document.getElementById('cam-preview');
+    const camPrevCtx=camPrev.getContext('2d');
+    const camStatus=document.getElementById('cam-status');
+
+    const lVideo=document.getElementById('laser-video');
+
+    // regulējami sliekšņi UI
+    const lMinV=document.getElementById('l-minv');
+    const lMinS=document.getElementById('l-mins');
+    const lGreen=document.getElementById('l-green');
+    const mirrorChk=document.getElementById('l-mirror');
+
+    const cooldownRange=document.getElementById('cooldown');
+    const onframesRange=document.getElementById('onframes');
+    const roiRange=document.getElementById('roi');
+
+    const vVal=document.getElementById('v-val');
+    const sVal=document.getElementById('s-val');
+    const cdVal=document.getElementById('cd-val');
+    const onVal=document.getElementById('on-val');
+    const roiVal=document.getElementById('roi-val');
+
+    const btnSwitch=document.getElementById('btn-switch');
+    const btnSave=document.getElementById('btn-save');
+    const btnLoad=document.getElementById('btn-load');
+    const btnClearCalib=document.getElementById('btn-clear-calib');
+    const btnRecalib=document.getElementById('btn-recalib');
+
+    // ===== IZMĒRI =====
+    const DPR=Math.max(1,Math.min(2.5,window.devicePixelRatio||1));
+    let W=0,H=0;
+    function resize(){
+      const r=game.getBoundingClientRect();
+      W=Math.floor(r.width*DPR);
+      H=Math.floor(r.height*DPR);
+      game.width=W;
+      game.height=H;
+    }
+    resize();
+    window.addEventListener('resize',resize);
+
+    // ===== STRICT DARK režīms =====
+    function setStrictDark(on){
+      document.body.classList.toggle('strict-dark', on);
+    }
+
+    // ===== SPĒLES STĀVOKLIS =====
+    const GAME_DURATION=60;
+    let running=false, paused=false;
+    let timeLeft=GAME_DURATION;
+    let score=0, shots=0, hits=0;
+    let last=performance.now();
+    let spawnTimer=0;
+    const targets=[], holes=[], puffs=[];
+    let lastLaserFlash=null;
+    let laserDetectionPoint=null; // lāzera detekcijas punkts uz spēles laukuma
+
+    function updateHUD(){
+      hudTime.textContent=Math.max(0,Math.ceil(timeLeft));
+      hudScore.textContent=Math.floor(score);
+      hudShots.textContent=shots;
+      hudHits.textContent=hits;
+      hudAcc.textContent=(shots?Math.round(100*hits/shots):100)+"%";
+    }
+    function resetGame(){
+      running=false;
+      paused=false;
+      timeLeft=GAME_DURATION;
+      score=0;
+      shots=0;
+      hits=0;
+      targets.length=0;
+      holes.length=0;
+      puffs.length=0;
+      spawnTimer=0;
+      lastLaserFlash=null;
+      laserDetectionPoint=null; // reset arī detekcijas punktu
+      updateHUD();
+    }
+
+    function spawnTarget(){
+      if(targets.length>=8) return;
+      const r=(14+Math.random()*(34-14))*DPR;
+      const side=Math.random()<.5?'l':'r';
+      const y=r+Math.random()*(H-r*2);
+      const sp=90*(0.7+Math.random()*0.6);
+      const vx=side==='l'?sp:-sp;
+      const vy=(Math.random()-.5)*sp*.35;
+      const x=side==='l'?-r-10:W+r+10;
+      const basePts=10+(34*DPR-r)*0.4;
+      targets.push({x,y,r,vx,vy,basePts});
+    }
+
+    function updateTargets(dt){
+      for(let i=targets.length-1;i>=0;i--){
+        const t=targets[i];
+        t.x+=t.vx*dt;
+        t.y+=t.vy*dt;
+        if(t.y<t.r){t.y=t.r;t.vy*=-1;}
+        if(t.y>H-t.r){t.y=H-t.r;t.vy*=-1;}
+        if(t.x<-t.r-20 || t.x>W+t.r+20) targets.splice(i,1);
+      }
+    }
+
+    function drawTargets(){
+      for(const t of targets){
+        const g=gctx.createRadialGradient(t.x,t.y,1,t.x,t.y,t.r*1.4);
+        g.addColorStop(0,'rgba(67,126,18,.28)');
+        g.addColorStop(1,'rgba(67,126,18,0)');
+        gctx.fillStyle=g;
+        gctx.beginPath();
+        gctx.arc(t.x,t.y,t.r*1.5,0,Math.PI*2);
+        gctx.fill();
+
+        gctx.beginPath();
+        gctx.fillStyle='#182217';
+        gctx.strokeStyle='#2b3b25';
+        gctx.lineWidth=2*DPR;
+        gctx.arc(t.x,t.y,t.r,0,Math.PI*2);
+        gctx.fill();
+        gctx.stroke();
+
+        gctx.beginPath();
+        gctx.fillStyle='#2b7d13';
+        gctx.arc(t.x,t.y,t.r*0.22,0,Math.PI*2);
+        gctx.fill();
+      }
+    }
+
+    function addHole(x,y){
+      holes.push({x,y,t:0});
+    }
+    function drawHoles(dt){
+      for(let i=holes.length-1;i>=0;i--){
+        const h=holes[i];
+        h.t+=dt*1000;
+        const a=1-h.t/900;
+        if(a<=0){
+          holes.splice(i,1);
+          continue;
+        }
+        gctx.globalAlpha=a;
+        gctx.beginPath();
+        gctx.fillStyle='rgba(0,0,0,.8)';
+        gctx.arc(h.x,h.y,3*DPR,0,Math.PI*2);
+        gctx.fill();
+        gctx.globalAlpha=1;
+      }
+    }
+
+    function addPuff(x,y){
+      for(let i=0;i<10;i++){
+        const ang=Math.random()*Math.PI*2;
+        const sp=(50+Math.random()*110)*DPR;
+        puffs.push({
+          x,y,
+          vx:Math.cos(ang)*sp,
+          vy:Math.sin(ang)*sp,
+          life:450+Math.random()*250,
+          t:0
+        });
+      }
+    }
+
+    function drawPuffs(dt){
+      for(let i=puffs.length-1;i>=0;i--){
+        const p=puffs[i];
+        p.t+=dt*1000;
+        const k=1-p.t/p.life;
+        if(k<=0){
+          puffs.splice(i,1);
+          continue;
+        }
+        p.x+=p.vx*dt;
+        p.y+=p.vy*dt;
+        p.vx*=.99;
+        p.vy*=.99;
+        gctx.globalAlpha=k*.7;
+        gctx.beginPath();
+        gctx.fillStyle='var(--accent2)';
+        gctx.arc(p.x,p.y,2.5*DPR*(1.1-k),0,Math.PI*2);
+        gctx.fill();
+        gctx.globalAlpha=1;
+      }
+    }
+
+    function shootAt(x,y, fromLaser=false){
+      if(!running || paused) return;
+      shots++;
+      if(fromLaser){
+        lastLaserFlash={x,y,t:performance.now()};
+      }
+
+      let hitIndex=-1;
+      let best=1e9;
+      for(let i=0;i<targets.length;i++){
+        const t=targets[i];
+        const dx=x-t.x;
+        const dy=y-t.y;
+        const d2=dx*dx+dy*dy;
+        if(d2<=t.r*t.r && d2<best){
+          best=d2;hitIndex=i;
+        }
+      }
+
+      addHole(x,y);
+
+      if(hitIndex>=0){
+        const t=targets[hitIndex];
+        hits++;
+        score+=t.basePts;
+        addPuff(t.x,t.y);
+        targets.splice(hitIndex,1);
+      }
+
+      updateHUD();
+    }
+
+    // Lāzera šāvienu interpretē kā peles klikšķi uz canvas
+    const LASER_AS_POINTER=true;
+    function fireLaserShot(cssX, cssY){
+      if(LASER_AS_POINTER){
+        const r=game.getBoundingClientRect();
+        const evt=new PointerEvent('pointerdown',{
+          bubbles:true,
+          clientX:r.left + cssX,
+          clientY:r.top + cssY,
+          pointerId:1,
+          pointerType:'mouse',
+          isPrimary:true
+        });
+        game.dispatchEvent(evt);
+      } else {
+        shootAt(cssX*DPR, cssY*DPR, true);
+      }
+    }
+
+    // Lietotājs klikšķina ar peli/ekrānu -> šāviens
+    game.addEventListener('pointerdown', e=>{
+      const r=game.getBoundingClientRect();
+      const x=(e.clientX-r.left)*DPR;
+      const y=(e.clientY-r.top)*DPR;
+      shootAt(x,y,false);
+    });
+
+    function startGame(){
+      resetGame();
+      running=true;
+      btnStart.disabled=true;
+      btnPause.disabled=false;
+      btnRestart.disabled=false;
+      over.classList.add('hidden');
+      setStrictDark(true); // paslēpt baltos elementus spēles laikā
+    }
+
+    function endGame(){
+      running=false;
+      btnStart.disabled=false;
+      btnPause.disabled=true;
+      btnRestart.disabled=false;
+
+      const acc=shots?Math.round(100*hits/shots):100;
+      fScore.textContent=Math.floor(score);
+      fHits.textContent=hits;
+      fShots.textContent=shots;
+      fAcc.textContent=acc+'%';
+
+      over.classList.remove('hidden');
+      setStrictDark(false); // atgriezt UI
+    }
+
+    function togglePause(){
+      if(!running) return;
+      paused=!paused;
+      btnPause.textContent = paused ? '▶ Turpināt' : 'II Pauze';
+      // ja pauze, parādam UI atpakaļ
+      setStrictDark(!paused && running);
+    }
+
+    function restartGame(){
+      startGame();
+    }
+
+    btnStart.onclick=startGame;
+    btnPause.onclick=togglePause;
+    btnRestart.onclick=restartGame;
+    btnPlayAgain.onclick=restartGame;
+    btnFS.onclick=()=>{
+      if(!document.fullscreenElement){
+        sim.requestFullscreen?.();
+      } else {
+        document.exitFullscreen?.();
+      }
+    };
+
+    // ===== Kamera =====
+    const camCanvas=document.createElement('canvas');
+    const camCtx=camCanvas.getContext('2d',{willReadFrequently:true});
+
+    let mirror=false;
+    mirrorChk.addEventListener('change', ()=>{
+      mirror=mirrorChk.checked;
+      camStatus.textContent = mirror ? 'spog. ON' : 'OK';
+      saveSettings(false);
+    });
+
+    let mediaStream=null;
+    let facingMode='user'; // 'user' vai 'environment'
+
+    async function startCamera(mode=facingMode){
+      try{
+        // izslēdz iepriekšējo straumi
+        if(mediaStream){
+          mediaStream.getTracks().forEach(t=>t.stop());
+        }
+
+        const constraints={
+          video:{
+            width:{ideal:640},
+            height:{ideal:360},
+            facingMode:{ideal:mode}
+          }
+        };
+
+        mediaStream=await navigator.mediaDevices.getUserMedia(constraints);
+        lVideo.srcObject=mediaStream;
+        await lVideo.play();
+
+        camCanvas.width = lVideo.videoWidth || 640;
+        camCanvas.height= lVideo.videoHeight || 360;
+
+        camStatus.textContent='OK';
+      }catch(e){
+        console.warn(e);
+        camStatus.textContent='kamera kļūda';
+      }
+    }
+
+    startCamera();
+
+    btnSwitch.addEventListener('click', async ()=>{
+      facingMode = (facingMode==='user'?'environment':'user');
+      await startCamera(facingMode);
+      saveSettings(false);
+    });
+
+    // Mazā preview (kameras logs labajā augšā)
+    function previewLoop(){
+      requestAnimationFrame(previewLoop);
+      if(!lVideo.videoWidth) return;
+
+      camPrevCtx.save();
+      camPrevCtx.clearRect(0,0,camPrev.width,camPrev.height);
+      if(mirror){
+        camPrevCtx.scale(-1,1);
+        camPrevCtx.drawImage(lVideo,-camPrev.width,0,camPrev.width,camPrev.height);
+        camPrevCtx.setTransform(1,0,0,1,0,0);
+      } else {
+        camPrevCtx.drawImage(lVideo,0,0,camPrev.width,camPrev.height);
+      }
+      camPrevCtx.restore();
+    }
+    previewLoop();
+
+    // ===== Kalibrācija =====
+    let autoCalib=false;
+    let autoStable=0;
+    let autoCamRect=null;
+    let prevRect=null;
+    let camSettleUntil=0;
+    let autoCalibStartTime=0;
+    const AUTO_CALIB_TIMEOUT=30000; // 30 sekundes
+
+    let manualCalib=false;
+    let manualStep=0;          // 0..4 (pieci punkti)
+    const manualCamPts=[];
+    let manualHold=0;
+    let manualCalibStartTime=0;
+    const MANUAL_CALIB_TIMEOUT=60000; // 60 sekundes
+
+    let Hmat=null;
+    let hasHomography=false;
+
+    // Funkcija kalibrācijas atcelšanai
+    function cancelCalibration(){
+      autoCalib=false;
+      manualCalib=false;
+      autoStable=0;
+      autoCamRect=null;
+      prevRect=null;
+      manualStep=0;
+      manualCamPts.length=0;
+      manualHold=0;
+      camSettleUntil=0;
+      autoCalibStartTime=0;
+      manualCalibStartTime=0;
+      setStrictDark(running && !paused);
+      camStatus.textContent = mirror ? 'spog. ON' : 'OK';
+      btnAuto.textContent = '◎ Auto';
+    }
+
+    btnAuto.onclick=()=>{
+      if(autoCalib){
+        // stop auto kalibrāciju
+        cancelCalibration();
+        return;
+      }
+      // start autokalibrāciju
+      setStrictDark(true);
+      autoCalib=true;
+      autoStable=0;
+      autoCamRect=null;
+      prevRect=null;
+      autoCalibStartTime=performance.now();
+      // dodam laikam kamerai nofokusēties/autoexposure
+      camSettleUntil=performance.now()+1200;
+      camStatus.textContent='autokalibr... (gaida fokus.)';
+      btnAuto.textContent = '■ Auto gatavs';
+    };
+
+    function startManual5p(){
+      // ja jau ir auto kalibrācija, to vispirms atceļam
+      if(autoCalib){
+        cancelCalibration();
+      }
+      setStrictDark(true);
+      manualCalib=true;
+      manualStep=0;
+      manualCamPts.length=0;
+      manualHold=0;
+      manualCalibStartTime=performance.now();
+      camStatus.textContent='5p manuāli (1/5)... [ESC lai atceltu]';
+    }
+
+    btnCalib.onclick=startManual5p;
+    btnRecalib.onclick=startManual5p;
+
+    // ESC taustiņš kalibrācijas atcelšanai
+    document.addEventListener('keydown', (e)=>{
+      if(e.key==='Escape' && (autoCalib || manualCalib)){
+        cancelCalibration();
+        e.preventDefault();
+      }
+    });
+
+    // punktu koordinātas uz ekrāna
+    function getScreenPts(){
+      return [
+        [W*0.08, H*0.08],
+        [W*0.92, H*0.08],
+        [W*0.92, H*0.92],
+        [W*0.08, H*0.92],
+        [W*0.5,  H*0.5],
+      ];
+    }
+
+    function drawAutoPattern(){
+      // melnbalts "šahs", lai autoCalib var paņemt lielo gaišo bloku
+      const w=W, h=H, hw=w/2, hh=h/2;
+      gctx.fillStyle='#fff'; gctx.fillRect(0,0,hw,hh);
+      gctx.fillStyle='#000'; gctx.fillRect(hw,0,hw,hh);
+      gctx.fillStyle='#000'; gctx.fillRect(0,hh,hw,hh);
+      gctx.fillStyle='#fff'; gctx.fillRect(hw,hh,hw,hh);
+
+      gctx.fillStyle='rgba(0,0,0,.7)';
+      gctx.font=16*DPR+'px system-ui';
+      gctx.fillText('AUTOMĀTISKĀ KALIBRĀCIJA – tur kameru uz ekrāna', 20*DPR, 30*DPR);
+
+      const waitLeft = Math.max(0, camSettleUntil - performance.now());
+      if(waitLeft>0){
+        gctx.fillText('Gaida fokusu...', 20*DPR, 52*DPR);
+      }
+      
+      // timeout info
+      if(autoCalibStartTime>0){
+        const elapsed = performance.now() - autoCalibStartTime;
+        const timeLeft = Math.max(0, AUTO_CALIB_TIMEOUT - elapsed);
+        if(timeLeft<5000){
+          gctx.fillStyle='rgba(255,122,0,.9)';
+          gctx.fillText('ESC lai atceltu', 20*DPR, 74*DPR);
+        }
+      }
+    }
+
+    function computeHomography(srcPts, dstPts){
+      const A=[];
+      for(let i=0;i<4;i++){
+        const [x,y]=srcPts[i];
+        const [u,v]=dstPts[i];
+        A.push([-x,-y,-1,0,0,0,x*u,y*u,u]);
+        A.push([0,0,0,-x,-y,-1,x*v,y*v,v]);
+      }
+
+      function gauss(M){
+        const m=M.length,n=M[0].length;
+        for(let i=0;i<m;i++){
+          let max=i;
+          for(let r=i+1;r<m;r++){
+            if(Math.abs(M[r][i])>Math.abs(M[max][i])) max=r;
+          }
+          const tmp=M[i]; M[i]=M[max]; M[max]=tmp;
+
+          const d=M[i][i]||1e-12;
+          for(let j=i;j<n;j++) M[i][j]/=d;
+
+          for(let r=0;r<m;r++){
+            if(r===i) continue;
+            const f=M[r][i];
+            for(let j=i;j<n;j++){
+              M[r][j]-=f*M[i][j];
+            }
+          }
+        }
+        return M;
+      }
+
+      const R=gauss(A);
+      const h=R.map(r=>r[8]);
+      return [
+        [h[0],h[1],h[2]],
+        [h[3],h[4],h[5]],
+        [h[6],h[7],h[8]],
+      ];
+    }
+
+    function applyHomography(H,x,y){
+      const a=H[0][0]*x+H[0][1]*y+H[0][2];
+      const b=H[1][0]*x+H[1][1]*y+H[1][2];
+      const c=H[2][0]*x+H[2][1]*y+H[2][2];
+      return [a/c, b/c];
+    }
+
+    // ===== UI iestatījumu saglabāšana =====
+    const GATE={
+      minOnFrames:2,
+      minOffFrames:2,
+      cooldownMs:150,
+      maxAreaFrac:0.02 // relatīvs laukums pret visu kadru
+    };
+    let roiPct=80; // % no kadra pa īsāko malu
+
+    function reflectUI(){
+      vVal.textContent=lMinV.value;
+      sVal.textContent=lMinS.value;
+      cdVal.textContent=GATE.cooldownMs;
+      onVal.textContent=GATE.minOnFrames;
+      roiVal.textContent=roiPct;
+      mirrorChk.checked=mirror;
+    }
+    lMinV.oninput=()=>{ vVal.textContent=lMinV.value; };
+    lMinS.oninput=()=>{ sVal.textContent=lMinS.value; };
+    cooldownRange.oninput=()=>{
+      GATE.cooldownMs=+cooldownRange.value;
+      cdVal.textContent=GATE.cooldownMs;
+    };
+    onframesRange.oninput=()=>{
+      GATE.minOnFrames=+onframesRange.value;
+      onVal.textContent=GATE.minOnFrames;
+    };
+    roiRange.oninput=()=>{
+      roiPct=+roiRange.value;
+      roiVal.textContent=roiPct;
+    };
+    reflectUI();
+
+    function saveSettings(showMsg=true){
+      const s={
+        minV:+lMinV.value,
+        minS:+lMinS.value,
+        green:!!lGreen.checked,
+        mirror,
+        cooldown:GATE.cooldownMs,
+        onframes:GATE.minOnFrames,
+        roi:roiPct,
+        facing:facingMode
+      };
+      localStorage.setItem('sim_settings', JSON.stringify(s));
+      if(Hmat){
+        const flat=[
+          Hmat[0][0],Hmat[0][1],Hmat[0][2],
+          Hmat[1][0],Hmat[1][1],Hmat[1][2],
+          Hmat[2][0],Hmat[2][1],Hmat[2][2]
+        ];
+        localStorage.setItem('sim_calib', JSON.stringify(flat));
+      }
+      if(showMsg) camStatus.textContent='Iestatījumi saglabāti';
+    }
+
+    function loadSettings(showMsg=true){
+      try{
+        const s=JSON.parse(localStorage.getItem('sim_settings')||'{}');
+        if(s.minV){ lMinV.value=s.minV; }
+        if(s.minS){ lMinS.value=s.minS; }
+        if(typeof s.green==='boolean'){ lGreen.checked=s.green; }
+        if(typeof s.mirror==='boolean'){
+          mirror=s.mirror;
+          mirrorChk.checked=mirror;
+        }
+        if(s.cooldown){
+          GATE.cooldownMs=s.cooldown;
+          cooldownRange.value=GATE.cooldownMs;
+        }
+        if(s.onframes){
+          GATE.minOnFrames=s.onframes;
+          onframesRange.value=GATE.minOnFrames;
+        }
+        if(s.roi){
+          roiPct=s.roi;
+          roiRange.value=roiPct;
+        }
+        if(s.facing && s.facing!==facingMode){
+          facingMode=s.facing;
+          startCamera(facingMode);
+        }
+        reflectUI();
+
+        const c=JSON.parse(localStorage.getItem('sim_calib')||'null');
+        if(Array.isArray(c)&&c.length===9){
+          Hmat=[
+            [c[0],c[1],c[2]],
+            [c[3],c[4],c[5]],
+            [c[6],c[7],c[8]]
+          ];
+          hasHomography=true;
+        }
+        if(showMsg) camStatus.textContent='Iestatījumi ielādēti';
+      }catch(e){
+        console.warn(e);
+        if(showMsg) camStatus.textContent='Ielāde neizdevās';
+      }
+    }
+
+    btnSave.onclick=()=>saveSettings(true);
+    btnLoad.onclick=()=>loadSettings(true);
+    btnClearCalib.onclick=()=>{
+      hasHomography=false;
+      Hmat=null;
+      localStorage.removeItem('sim_calib');
+      camStatus.textContent='Kalibrācija dzēsta';
+    };
+
+    // ielādējam sākumā no localStorage
+    loadSettings(false);
+
+    // ===== Spēles galvenā cilpa =====
+    function gameLoop(now){
+      const dt=Math.min(0.033,(now-last)/1000);
+      last=now;
+
+      if(running && !paused){
+        timeLeft-=dt;
+        spawnTimer-=dt*1000;
+        if(spawnTimer<=0){
+          spawnTarget();
+          spawnTimer=650*(0.7+Math.random()*0.6);
+        }
+        updateTargets(dt);
+        updateHUD();
+        if(timeLeft<=0){
+          endGame();
+        }
+      }
+
+      // zīmē
+      gctx.clearRect(0,0,W,H);
+
+      if(autoCalib){
+        drawAutoPattern();
+      }else{
+        drawTargets();
+        drawPuffs(dt);
+        drawHoles(dt);
+      }
+
+      if(manualCalib){
+        const spts=getScreenPts();
+        const [px,py]=spts[manualStep];
+        // oranžs aplis, zaļš punkts, cipars
+        gctx.beginPath();
+        gctx.lineWidth=6*DPR;
+        gctx.strokeStyle='rgba(255,122,0,.9)';
+        gctx.arc(px,py,48*DPR,0,Math.PI*2);
+        gctx.stroke();
+
+        gctx.beginPath();
+        gctx.fillStyle='rgba(67,126,18,.9)';
+        gctx.arc(px,py,10*DPR,0,Math.PI*2);
+        gctx.fill();
+
+        gctx.font=18*DPR+'px system-ui';
+        gctx.fillStyle='rgba(255,122,0,.9)';
+        gctx.fillText((manualStep+1)+"/5", px+18*DPR, py-18*DPR);
+        
+        // timeout info
+        if(manualCalibStartTime>0){
+          const elapsed = performance.now() - manualCalibStartTime;
+          const timeLeft = Math.max(0, MANUAL_CALIB_TIMEOUT - elapsed);
+          gctx.font=14*DPR+'px system-ui';
+          gctx.fillStyle='rgba(255,255,255,.7)';
+          gctx.fillText('ESC lai atceltu', 20*DPR, H-20*DPR);
+        }
+      }
+
+      if(lastLaserFlash){
+        const age=now-lastLaserFlash.t;
+        if(age<180){
+          const a=1-age/180;
+          gctx.globalAlpha=a;
+          gctx.beginPath();
+          gctx.strokeStyle='var(--accent2)';
+          gctx.lineWidth=3*DPR;
+          gctx.arc(lastLaserFlash.x,lastLaserFlash.y,12*DPR,0,Math.PI*2);
+          gctx.stroke();
+          gctx.globalAlpha=1;
+        } else {
+          lastLaserFlash=null;
+        }
+      }
+
+      // Zīmējam lāzera detekcijas punktu
+      if(laserDetectionPoint){
+        const age=now-laserDetectionPoint.t;
+        const fadeTime=300; // cik ilgi redzams pēc pēdējās detekcijas (ms)
+        if(age<fadeTime){
+          const a=1-age/fadeTime;
+          gctx.globalAlpha=a*0.8;
+          // ārējais aplis ar mirdzumu
+          gctx.beginPath();
+          gctx.strokeStyle='rgba(255,122,0,0.6)';
+          gctx.lineWidth=2*DPR;
+          gctx.arc(laserDetectionPoint.x,laserDetectionPoint.y,18*DPR,0,Math.PI*2);
+          gctx.stroke();
+          // iekšējais pilns aplis
+          gctx.beginPath();
+          gctx.fillStyle='rgba(255,122,0,0.9)';
+          gctx.arc(laserDetectionPoint.x,laserDetectionPoint.y,8*DPR,0,Math.PI*2);
+          gctx.fill();
+          gctx.globalAlpha=1;
+        } else {
+          laserDetectionPoint=null;
+        }
+      }
+
+      requestAnimationFrame(gameLoop);
+    }
+    requestAnimationFrame(gameLoop);
+
+
+    // ===== Lāzera detekcija (OpenCV cilpa) =====
+    let onFrames=0, offFrames=10, lastShotAt=0;
+
+    function laserLoop(){
+      requestAnimationFrame(laserLoop);
+
+      if(!window.__cvReady) return;
+      if(!lVideo.videoWidth) return;
+
+      // strict-dark ieslēgts ja:
+      setStrictDark(
+        autoCalib ||
+        manualCalib ||
+        (running && !paused)
+      );
+
+      // sagatavo video kadru canvasā
+      if(!camCanvas.width){
+        camCanvas.width=lVideo.videoWidth;
+        camCanvas.height=lVideo.videoHeight;
+      }
+
+      const cw=camCanvas.width;
+      const ch=camCanvas.height;
+
+      camCtx.save();
+      if(mirror){
+        camCtx.scale(-1,1);
+        camCtx.drawImage(lVideo, -cw,0,cw,ch);
+        camCtx.setTransform(1,0,0,1,0,0);
+      } else {
+        camCtx.drawImage(lVideo,0,0,cw,ch);
+      }
+      camCtx.restore();
+
+      // Izvelkam kadru uz OpenCV Mat
+      const src=cv.imread(camCanvas);
+      const hsv=new cv.Mat();
+      cv.cvtColor(src,hsv,cv.COLOR_RGBA2RGB);
+      cv.cvtColor(hsv,hsv,cv.COLOR_RGB2HSV);
+
+      let mask=new cv.Mat();
+
+      if(autoCalib){
+        // timeout pārbaude
+        if(autoCalibStartTime>0 && (performance.now()-autoCalibStartTime)>AUTO_CALIB_TIMEOUT){
+          cancelCalibration();
+          camStatus.textContent='Auto kalibrācija pārtraukta (timeout)';
+          src.delete(); hsv.delete(); mask.delete();
+          return;
+        }
+        
+        // gaida kameras fokusēšanos
+        if(performance.now()<camSettleUntil){
+          src.delete(); hsv.delete(); mask.delete();
+          return;
+        }
+
+        // atrodam lielāko gaišo četru kvadrantu reģionu
+        const lo=new cv.Mat(ch,cw,cv.CV_8UC3,new cv.Scalar(0,0,210));
+        const hi=new cv.Mat(ch,cw,cv.CV_8UC3,new cv.Scalar(179,80,255));
+        cv.inRange(hsv,lo,hi,mask);
+        lo.delete();hi.delete();
+
+        const contours=new cv.MatVector();
+        const hier=new cv.Mat();
+        cv.findContours(mask,contours,hier,cv.RETR_EXTERNAL,cv.CHAIN_APPROX_SIMPLE);
+
+        let bestRect=null;
+        let bestArea=0;
+
+        for(let i=0;i<contours.size();i++){
+          const cnt=contours.get(i);
+          const rect=cv.boundingRect(cnt);
+          const area=rect.width*rect.height;
+          if(area>bestArea){
+            bestArea=area;
+            bestRect=rect;
+          }
+        }
+
+        if(bestRect){
+          autoCamRect={
+            x:bestRect.x,
+            y:bestRect.y,
+            w:bestRect.width,
+            h:bestRect.height
+          };
+
+          if(prevRect){
+            const cx0=prevRect.x+prevRect.w/2;
+            const cy0=prevRect.y+prevRect.h/2;
+            const cx1=bestRect.x+bestRect.w/2;
+            const cy1=bestRect.y+bestRect.height/2;
+            const dist=Math.hypot(cx1-cx0, cy1-cy0);
+
+            const area0=prevRect.w*prevRect.h;
+            const area1=bestRect.w*bestRect.h;
+            const areaDiff=Math.abs(area1-area0)/Math.max(1,area0);
+
+            if(dist<10 && areaDiff<0.15){
+              autoStable++;
+            }else{
+              autoStable=0;
+            }
+          }
+
+          prevRect=bestRect;
+
+          // zīmējam preview taisnstūri
+          const sx=camPrev.width/cw;
+          const sy=camPrev.height/ch;
+          camPrevCtx.beginPath();
+          camPrevCtx.strokeStyle='rgba(0,200,255,.9)';
+          camPrevCtx.lineWidth=2;
+          camPrevCtx.strokeRect(
+            bestRect.x*sx,
+            bestRect.y*sy,
+            bestRect.width*sx,
+            bestRect.height*sy
+          );
+        } else {
+          autoStable=0;
+          prevRect=null;
+        }
+
+        // ja pietiekami stabils -> nobeidz autokalibrāciju
+        if(autoStable>=15){
+          autoCalib=false;
+          camStatus.textContent = mirror ? 'spog. ON' : 'OK';
+          btnAuto.textContent = '◎ Auto';
+
+          if(autoCamRect){
+            // ekrāna koordinātas, kurām jāatbilst šaha rakstam
+            const dst4=[
+              [W*0.03, H*0.03],
+              [W*0.97, H*0.03],
+              [W*0.97, H*0.97],
+              [W*0.03, H*0.97],
+            ];
+            // kameras taisnstūris -> 4 punkti
+            const src4=[
+              [autoCamRect.x, autoCamRect.y],
+              [autoCamRect.x+autoCamRect.w, autoCamRect.y],
+              [autoCamRect.x+autoCamRect.w, autoCamRect.y+autoCamRect.h],
+              [autoCamRect.x, autoCamRect.y+autoCamRect.h],
+            ];
+            Hmat=computeHomography(src4,dst4);
+            hasHomography=true;
+            saveSettings(false);
+          }
+
+          // ja spēle turpinās, paliek dark, citādi UI atpakaļ
+          setStrictDark(running && !paused);
+        }
+
+        contours.delete();
+        hier.delete();
+
+      } else {
+        // LĀZERA REŽĪMS
+
+        const minV=+lMinV.value|0;
+        const minS=+lMinS.value|0;
+
+        // ROI = centrālā daļa (lai malas / baltie atspīdumi netraucē)
+        const rw = Math.floor(cw * (roiPct/100));
+        const rh = Math.floor(ch * (roiPct/100));
+        const rx = Math.floor((cw - rw)/2);
+        const ry = Math.floor((ch - rh)/2);
+
+        // Sarkanais lāzers: HSV diapazoni 0-12 un 165-179
+        const lo1=new cv.Mat(ch,cw,cv.CV_8UC3,new cv.Scalar(0,minS,minV));
+        const hi1=new cv.Mat(ch,cw,cv.CV_8UC3,new cv.Scalar(12,255,255));
+        const lo2=new cv.Mat(ch,cw,cv.CV_8UC3,new cv.Scalar(165,minS,minV));
+        const hi2=new cv.Mat(ch,cw,cv.CV_8UC3,new cv.Scalar(179,255,255));
+        const m1=new cv.Mat();
+        const m2=new cv.Mat();
+
+        cv.inRange(hsv,lo1,hi1,m1);
+        cv.inRange(hsv,lo2,hi2,m2);
+        cv.add(m1,m2,mask);
+
+        lo1.delete();hi1.delete();
+        lo2.delete();hi2.delete();
+        m1.delete();m2.delete();
+
+        // Zaļais lāzers (pēc vajadzības)
+        if(lGreen.checked){
+          const gLo=new cv.Mat(ch,cw,cv.CV_8UC3,new cv.Scalar(40,minS,minV));
+          const gHi=new cv.Mat(ch,cw,cv.CV_8UC3,new cv.Scalar(85,255,255));
+          const gmask=new cv.Mat();
+          cv.inRange(hsv,gLo,gHi,gmask);
+          cv.add(mask,gmask,mask);
+          gLo.delete();
+          gHi.delete();
+          gmask.delete();
+        }
+
+        // Izgriežam ārpus ROI: uzliekam 0 (melns)
+        // augša
+        cv.rectangle(mask,new cv.Point(0,0),         new cv.Point(cw, ry),          new cv.Scalar(0),-1);
+        // apakša
+        cv.rectangle(mask,new cv.Point(0,ry+rh),     new cv.Point(cw, ch),          new cv.Scalar(0),-1);
+        // kreisā mala
+        cv.rectangle(mask,new cv.Point(0,ry),        new cv.Point(rx,ry+rh),        new cv.Scalar(0),-1);
+        // labā mala
+        cv.rectangle(mask,new cv.Point(rx+rw,ry),    new cv.Point(cw,ry+rh),        new cv.Scalar(0),-1);
+
+        // DEBUG ROI preview rāmis
+        const sxP = camPrev.width/cw;
+        const syP = camPrev.height/ch;
+        camPrevCtx.beginPath();
+        camPrevCtx.strokeStyle='rgba(0,200,255,.5)';
+        camPrevCtx.lineWidth=1;
+        camPrevCtx.strokeRect(rx*sxP, ry*syP, rw*sxP, rh*syP);
+
+        // Mazs morfoloģiskais "open", lai samazinātu troksni
+        const k=cv.Mat.ones(3,3,cv.CV_8U);
+        cv.morphologyEx(mask,mask,cv.MORPH_OPEN,k);
+        k.delete();
+
+        // Atrodam lielāko kontūru
+        const contours=new cv.MatVector();
+        const hier=new cv.Mat();
+        cv.findContours(mask,contours,hier,cv.RETR_EXTERNAL,cv.CHAIN_APPROX_SIMPLE);
+
+        let best=null;
+        let bestA=0;
+        for(let i=0;i<contours.size();i++){
+          const cnt=contours.get(i);
+          const area=cv.contourArea(cnt);
+          if(area>bestA){
+            best=cnt;bestA=area;
+          }
+        }
+
+        // ignorē pārāk lielus laukumus (spīdumi)
+        const maxAllowed = GATE.maxAreaFrac * (cw*ch);
+
+        let laserX=null;
+        let laserY=null;
+
+        if(best && bestA>6 && bestA<maxAllowed){
+          const m=cv.moments(best);
+          laserX=(m.m10/m.m00)|0;
+          laserY=(m.m01/m.m00)|0;
+        }
+
+        if(laserX!==null && laserY!==null){
+          // ========= MANUĀLĀ KALIBRĀCIJA =========
+          if(manualCalib){
+            // timeout pārbaude
+            if(manualCalibStartTime>0 && (performance.now()-manualCalibStartTime)>MANUAL_CALIB_TIMEOUT){
+              cancelCalibration();
+              camStatus.textContent='Manuālā kalibrācija pārtraukta (timeout)';
+              src.delete(); hsv.delete(); mask.delete();
+              return;
+            }
+            
+            manualHold++;
+            if(manualHold>=3){
+              manualCamPts.push([laserX,laserY]);
+              manualStep++;
+              manualHold=0;
+
+              camStatus.textContent='5p manuāli ('+manualStep+'/5)... [ESC lai atceltu]';
+
+              if(manualStep>=5){
+                // Uztaisām homogrāfiju pēc 4 punktiem
+                const spts=getScreenPts();
+                const Htmp=computeHomography(
+                  manualCamPts.slice(0,4),
+                  spts.slice(0,4)
+                );
+
+                // 5tais punkts = verifikācija
+                const testCam = manualCamPts[4];
+                const testScr = spts[4]; // centrs
+                const proj = applyHomography(Htmp, testCam[0], testCam[1]);
+                const errPx = Math.hypot(proj[0]-testScr[0], proj[1]-testScr[1]);
+
+                if(errPx <= 40*DPR){
+                  Hmat=Htmp;
+                  hasHomography=true;
+                  manualCalib=false;
+                  camStatus.textContent='Kalibrēts ✓ ('+Math.round(errPx/DPR)+'px kļūda)';
+                  setStrictDark(running && !paused);
+
+                  // saglabā homogrāfiju lokāli
+                  const flat=[
+                    Hmat[0][0],Hmat[0][1],Hmat[0][2],
+                    Hmat[1][0],Hmat[1][1],Hmat[1][2],
+                    Hmat[2][0],Hmat[2][1],Hmat[2][2]
+                  ];
+                  localStorage.setItem('sim_calib', JSON.stringify(flat));
+                } else {
+                  // pārāk liela kļūda -> sākam kalibrāciju no sākuma
+                  camStatus.textContent='Kalibrācijas kļūda '+Math.round(errPx/DPR)+'px — mēģini vēlreiz';
+                  manualCalib=true;
+                  manualStep=0;
+                  manualCamPts.length=0;
+                  manualHold=0;
+                  manualCalibStartTime=performance.now(); // atjauno timeout
+                }
+              }
+            }
+
+          // ========= PARASTĀ SPĒLE =========
+          } else {
+            onFrames++;
+            offFrames=0;
+            const nowTs=performance.now();
+
+            // Kartēšana uz spēles ekrānu (vienmēr, pat ja netiek šauts)
+            let cssX, cssY;
+            if(hasHomography && Hmat){
+              const p=applyHomography(Hmat, laserX, laserY);
+              // p ir canvas koordinātēs (DPR mērogā)
+              cssX = p[0];
+              cssY = p[1];
+            } else {
+              // bez kalibrācijas: mērogs pēc attiecībām
+              cssX = (laserX / cw) * W;
+              cssY = (laserY / ch) * H;
+            }
+
+            // Atjauninām lāzera detekcijas punktu
+            laserDetectionPoint={x:cssX, y:cssY, t:performance.now()};
+
+            if(
+              onFrames>=GATE.minOnFrames &&
+              (nowTs-lastShotAt)>=GATE.cooldownMs
+            ){
+              // Izsaucam reālu klikšķi (izmantojam CSS koordinātas)
+              fireLaserShot(cssX/DPR, cssY/DPR);
+              lastShotAt=nowTs;
+              onFrames=0;
+
+              // vizuāls marķieris preview logā
+              const sxp = laserX * (camPrev.width / cw);
+              const syp = laserY * (camPrev.height / ch);
+              camPrevCtx.beginPath();
+              camPrevCtx.strokeStyle='rgba(255,122,0,.95)';
+              camPrevCtx.lineWidth=2;
+              camPrevCtx.arc(sxp,syp,5,0,Math.PI*2);
+              camPrevCtx.stroke();
+            }
+
+          } // end if(manualCalib) else { spēle }
+
+        } else {
+          // nav lāzera šajā kadrā
+          offFrames++;
+          onFrames=0;
+          if(manualCalib){
+            // timeout pārbaude arī kad nav lāzera
+            if(manualCalibStartTime>0 && (performance.now()-manualCalibStartTime)>MANUAL_CALIB_TIMEOUT){
+              cancelCalibration();
+              camStatus.textContent='Manuālā kalibrācija pārtraukta (timeout)';
+              src.delete(); hsv.delete(); mask.delete();
+              return;
+            }
+          }
+          manualHold=0;
+        }
+
+//hello
+        contours.delete();
+        hier.delete();
+      }
+
+      // atbrīvo Mat resursus
+      src.delete();
+      hsv.delete();
+      mask.delete();
+    }
+    laserLoop();
+
+  })();
+  </script>
+</body>
+</html>

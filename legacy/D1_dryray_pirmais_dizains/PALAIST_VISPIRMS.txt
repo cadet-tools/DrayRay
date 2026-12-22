@@ -1,0 +1,13 @@
+NEDRĪKST atvērt index.html ar dubultklikšķi.
+
+Tā kā programma ir sadalīta pa failiem (src/app.js, src/camera.js utt.), pārlūks bloķē moduļu ielādi no file:// adreses.
+
+Windows:
+1) Atver šo mapi.
+2) Dubultklikšķis uz START_WINDOWS.bat.
+3) Pārlūkā atveras http://localhost:8000
+
+Ja pārlūks neatveras pats, ieraksti adresi manuāli:
+http://localhost:8000
+
+Ja parādās, ka nav Python vai Node.js, uzinstalē Python un atkārto.

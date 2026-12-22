@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="lv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mērķu ģenerators — drukāšanai</title>
+<style>
+  :root{--ink:#0b0e0f;--bg:#e9edf0;--accent:#0a7a4f;--line:#cfd6da}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:ui-monospace,Consolas,monospace}
+  .bar{display:flex;gap:12px;align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);
+    position:sticky;top:0;background:#fff;z-index:5;flex-wrap:wrap}
+  .bar h1{font-size:14px;letter-spacing:.16em;text-transform:uppercase;margin:0}
+  .bar .status{margin-left:auto;font-size:12px;color:#5a6a72}
+  button{font:inherit;background:var(--accent);color:#fff;border:0;border-radius:6px;
+    padding:9px 14px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;cursor:pointer}
+  .sheets{padding:18px;display:flex;flex-direction:column;align-items:center;gap:18px}
+  .sheet{width:210mm;height:297mm;background:#c0c0c0;color:#000;position:relative;
+    box-shadow:0 0 0 1px #0002, 0 10px 30px #0003;overflow:hidden;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .sheet .title{position:absolute;left:0;right:0;top:4mm;text-align:center;font-family:Arial;font-size:4.4mm;font-weight:700}
+  .sheet .ids{position:absolute;left:0;right:0;top:9.5mm;text-align:center;font-family:Arial;font-size:2.8mm;color:#444}
+  .sheet .foot{position:absolute;left:0;right:0;bottom:3mm;text-align:center;font-family:Arial;font-size:2.6mm;color:#555}
+  .mwrap{position:absolute;background:#fff}
+  .mlbl{position:absolute;font-family:Arial;font-size:2.8mm;color:#555;text-align:center;width:43mm}
+  .brand{position:absolute;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .brand img{max-width:100%;max-height:100%;object-fit:contain}
+  .brand .ph{width:100%;height:100%;border:0.6mm dashed #bbb;border-radius:1.5mm;display:flex;
+    align-items:center;justify-content:center;font-family:Arial;font-size:3mm;color:#bbb;text-align:center}
+  @media print{
+    body{background:#fff}
+    .bar{display:none}
+    .sheets{padding:0;gap:0}
+    .sheet{box-shadow:none;page-break-after:always}
+    @page{size:A4;margin:0}
+  }
+</style>
+</head>
+<body>
+<div class="bar">
+  <h1>Mērķu ģenerators</h1>
+  <button id="printBtn">Drukāt visus</button>
+  <span class="status" id="status">Ģenerē…</span>
+</div>
+<div class="sheets" id="sheets"></div>
+
+<script>
+/* ===========================================================================
+   MĒRĶU GENERATORS — pilnībā autonoms (bez OpenCV.js).
+   ArUco DICT_4X4_250 marķieru bitu raksti ir iegulti zemāk (ID -> 4x4 režģis,
+   1=balts, 0=melns). Tie precīzi atbilst tam, ko atpazīst lietotne.
+   =========================================================================== */
+
+// --- ŠEIT IELIEC SAVU BRENDA ATTĒLU (PNG) -----------------------------------
+// Ieliec base64 datu URL (piem. 'data:image/png;base64,iVBORw0...') VAI
+// relatīvu ceļu (piem. 'brand.png'). Atstāj tukšu, lai rādītu vietturi.
+const BRAND_IMAGE = '';
+const BRAND = { src: BRAND_IMAGE, wmm: 55, hmm: 16 }; // logo izmērs mm (augšā centrā)
+// ---------------------------------------------------------------------------
+
+// ArUco DICT_4X4_250 bitu raksti (rotācija 0), iegūti no OpenCV avota.
+const MARKER_BITS = {
+  10:[[1,1,1,1],[1,0,0,1],[1,0,0,1],[0,0,0,1]],
+  20:[[1,0,0,0],[0,1,1,0],[1,0,0,0],[1,0,1,1]],
+  30:[[0,1,0,0],[0,1,0,0],[0,0,0,1],[0,1,0,1]],
+  40:[[0,0,0,1],[0,1,1,1],[0,0,0,1],[1,0,0,0]],
+  50:[[0,1,0,1],[0,0,0,1],[1,0,0,1],[0,1,0,0]],
+  60:[[0,1,1,0],[0,1,1,1],[1,1,0,1],[1,1,1,1]],
+  70:[[1,0,0,1],[1,1,1,1],[1,0,1,0],[0,0,0,1]],
+  80:[[1,1,0,0],[1,1,0,0],[1,0,0,1],[1,0,0,0]],
+  90:[[0,1,1,1],[0,1,1,0],[0,0,0,1],[0,1,1,1]],
+  100:[[0,1,1,1],[1,0,1,0],[0,1,1,0],[1,1,1,0]],
+  110:[[0,0,0,0],[0,0,0,0],[0,0,0,1],[1,1,0,0]],
+  120:[[0,0,0,1],[0,0,0,0],[0,1,1,1],[1,0,0,0]],
+  130:[[0,0,0,0],[1,1,1,0],[1,1,1,1],[0,0,1,0]],
+  140:[[0,0,0,1],[1,1,0,1],[1,0,0,0],[0,0,0,0]],
+  150:[[0,0,1,0],[0,0,1,0],[1,1,1,1],[0,1,1,1]],
+  160:[[0,0,1,1],[1,0,1,0],[0,1,0,0],[1,0,0,1]]
+};
+
+// Jāsakrīt ar src/config.js -> TARGET_CONFIG.targets
+const TARGETS = [
+  { name:'Mērķis 1', ids:{ TL:10, TR:20, BR:30, BL:40 } },
+  { name:'Mērķis 2', ids:{ TL:50, TR:60, BR:70, BL:80 } },
+  { name:'Mērķis 3', ids:{ TL:90, TR:100, BR:110, BL:120 } },
+  { name:'Mērķis 4', ids:{ TL:130, TR:140, BR:150, BL:160 } }
+];
+
+// Ģeometrija (mm). Jāsakrīt ar config: ārējais rāmis = lapa - 2*MARGIN.
+const W = 210, H = 297, MARGIN = 12, MARKER = 35, QUIET = 3;
+const cx = W / 2, cy = H / 2;
+const frameX0 = MARGIN, frameY0 = MARGIN;
+const frameW = W - 2 * MARGIN;          // 186 mm (ārējo stūru platums)
+const frameH = H - 2 * MARGIN;          // 273 mm
+const ringStep = frameW * 0.045;        // jāsakrīt ar config.ringStep
+const RINGS = 10;
+
+// Marķieru pozīcijas (kreisais-augšējais stūris).
+const pos = {
+  TL:[MARGIN, MARGIN],
+  TR:[W - MARGIN - MARKER, MARGIN],
+  BR:[W - MARGIN - MARKER, H - MARGIN - MARKER],
+  BL:[MARGIN, H - MARGIN - MARKER]
+};
+
+// ArUco marķieris kā SVG: 6x6 šūnas (1 šūnas melna apmale + 4x4 dati).
+function markerSVG(id) {
+  const bits = MARKER_BITS[id];
+  let cells = '<rect width="6" height="6" fill="#000"/>';
+  for (let r = 0; r < 4; r++) {
+    for (let c = 0; c < 4; c++) {
+      if (bits[r][c]) cells += `<rect x="${c + 1}" y="${r + 1}" width="1" height="1" fill="#fff"/>`;
+    }
+  }
+  return `<svg width="${MARKER}mm" height="${MARKER}mm" viewBox="0 0 6 6"
+    shape-rendering="crispEdges" style="display:block">${cells}</svg>`;
+}
+
+function ringsSVG() {
+  // Viegls ārējais rāmis pa marķieru ārējiem stūriem (mērķa robeža).
+  let circles = `<rect x="${frameX0}" y="${frameY0}" width="${frameW}" height="${frameH}"
+    fill="none" stroke="#777" stroke-width="0.3" stroke-dasharray="2 2"/>`;
+  // Melnais bullis (vērtības >=7 ietilpst melnajā laukā).
+  circles += `<circle cx="${cx}" cy="${cy}" r="${ringStep * 4}" fill="#2b2b2b"/>`;
+  // 10 gredzeni: ārpus buļļa tumši, buļļa iekšpusē balti.
+  for (let k = RINGS; k >= 1; k--) {
+    const stroke = k <= 4 ? '#f0f0f0' : '#1b1b1b';
+    circles += `<circle cx="${cx}" cy="${cy}" r="${ringStep * k}" fill="none" stroke="${stroke}" stroke-width="0.5"/>`;
+  }
+  // Cipari 1–9 HORIZONTĀLI pa abām pusēm + X centrā (kā paraugā).
+  let nums = '';
+  const fs = ringStep * 0.62; // cipara izmērs proporcionāls gredzenam
+  for (let s = 1; s <= 9; s++) {
+    const r = ringStep * ((10 - s) + 0.5);
+    const fill = s >= 7 ? '#f0f0f0' : '#1b1b1b';
+    nums += `<text x="${cx - r}" y="${cy + fs * 0.35}" text-anchor="middle" font-family="Arial" font-weight="700" font-size="${fs}" fill="${fill}">${s}</text>`;
+    nums += `<text x="${cx + r}" y="${cy + fs * 0.35}" text-anchor="middle" font-family="Arial" font-weight="700" font-size="${fs}" fill="${fill}">${s}</text>`;
+  }
+  nums += `<text x="${cx}" y="${cy + fs * 0.35}" text-anchor="middle" font-family="Arial" font-weight="700" font-size="${fs}" fill="#f0f0f0">X</text>`;
+  return `<svg style="position:absolute;left:0;top:0" width="${W}mm" height="${H}mm" viewBox="0 0 ${W} ${H}">
+    ${circles}${nums}
+  </svg>`;
+}
+
+function brandHTML() {
+  const left = (W - BRAND.wmm) / 2;
+  const inner = BRAND.src
+    ? `<img src="${BRAND.src}" alt="brand">`
+    : `<div class="ph">Brenda logo (PNG)</div>`;
+  return `<div class="brand" style="left:${left}mm;top:14mm;width:${BRAND.wmm}mm;height:${BRAND.hmm}mm">${inner}</div>`;
+}
+
+function buildSheet(t) {
+  const sheet = document.createElement('div');
+  sheet.className = 'sheet';
+  const idStr = `TL=${t.ids.TL}, TR=${t.ids.TR}, BR=${t.ids.BR}, BL=${t.ids.BL}`;
+
+  let markers = '';
+  for (const key of ['TL', 'TR', 'BR', 'BL']) {
+    const [x, y] = pos[key];
+    markers += `<div class="mwrap" style="left:${x - QUIET}mm;top:${y - QUIET}mm;
+      width:${MARKER + QUIET * 2}mm;height:${MARKER + QUIET * 2}mm;padding:${QUIET}mm">
+      ${markerSVG(t.ids[key])}</div>`;
+    markers += `<div class="mlbl" style="left:${x + MARKER / 2 - 21.5}mm;top:${y + MARKER + QUIET + 0.3}mm">${key} · ID ${t.ids[key]}</div>`;
+  }
+
+  sheet.innerHTML =
+    `<div class="title">ŠAUŠANAS SIMULATORS — ${t.name.toUpperCase()}</div>
+     <div class="ids">ArUco DICT_4X4_250 · ${idStr}</div>
+     ${brandHTML()}
+     ${ringsSVG()}
+     ${markers}
+     <div class="foot">Ārējais rāmis: ${frameW} × ${frameH} mm. Drukāt 100% mērogā (A4, bez mērogošanas).</div>`;
+  return sheet;
+}
+
+function run() {
+  const sheets = document.getElementById('sheets');
+  const status = document.getElementById('status');
+  try {
+    TARGETS.forEach((t) => sheets.appendChild(buildSheet(t)));
+    status.textContent = 'Gatavs. Spied „Drukāt visus” (4 lapas).';
+  } catch (e) {
+    status.textContent = 'Kļūda: ' + (e.message || e);
+  }
+}
+
+document.getElementById('printBtn').addEventListener('click', () => window.print());
+run();
+</script>
+</body>
+</html>
