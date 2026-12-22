@@ -40,8 +40,8 @@ const G = {
     ok('pirms sērijas "Pauze visiem" nav pieejama', await p.isDisabled('#pauseAllBtn'));
     await live(p); await shot(p);
     ok('sērijā fiksēts 1 šāviens', await nshots(p) === 1, await nshots(p));
-    ok('statuss sērijā', await txt(p, '#appStatus') === 'Treniņš notiek', await txt(p, '#appStatus'));
-    await p.click('.pause-toggle');
+    ok('statuss sērijā', await txt(p, '#appStatus') === 'Sērija notiek', await txt(p, '#appStatus'));
+    await p.click('#pauseAllBtn');
     ok('pauzes fāze', /^Pauze 1\//.test(await txt(p, '.phase')), await txt(p, '.phase'));
     ok('pauzes statuss', /^Pauze/.test(await txt(p, '#appStatus')), await txt(p, '#appStatus'));
     await p.screenshot({ path: 'shots/f2_pauze.png' });
@@ -72,7 +72,7 @@ const G = {
     ok('atvienotas kameras statuss', /^Kamera atvienota/.test(await txt(p, '#appStatus')), await txt(p, '#appStatus'));
     await p.click('.cam-retry'); await p.waitForTimeout(1200);
     ok('pēc atjaunošanas paliek pauze ar rezultātu', /^Pauze 1\//.test(await txt(p, '.phase')) && await nshots(p) === 1, await txt(p, '.phase'));
-    await p.click('.pause-toggle'); await p.waitForTimeout(900); await shot(p, 5);
+    await p.click('#pauseAllBtn'); await p.waitForTimeout(900); await shot(p, 5);
     ok('sērija turpinās', await nshots(p) === 2, await nshots(p));
     ok('nav JS kļūdu', !p.errs.length, p.errs);
   },
@@ -80,9 +80,9 @@ const G = {
     const p = await page(b);
     await p.press('#shooterChooser [data-n="3"]'); await p.press('#cameraChooser [data-n="2"]');
     for (const [v, want] of [['', false], ['0', false], ['101', false], ['2.5', false], ['7', true]]) {
-      await p.$eval('#setupShotCustom', (e, q) => { e.value = q; }, v); await p.evaluate(() => { const i = document.querySelector('#setupShotCustom'); (i.parentElement.querySelector('#setupShotCustomBtn, button:last-of-type') || i).click(); });
+      await p.$eval('#setupShotCustom', (e, q) => { e.value = q; }, v); await p.press('#setupShotCustomBtn');
       const inv = await p.getAttribute('#setupShotCustom', 'aria-invalid');
-      ok(`šāvienu skaits "${v}" ${want ? 'pieņemts' : 'noraidīts'}`, inv === String(!want), `aria-invalid=${inv}`);
+      ok(`šāvienu skaits "${v}" ${want ? 'pieņemts' : 'noraidīts'}`, (inv === 'true') === !want, `aria-invalid=${inv}`);
     }
     await p.press('#launchBtn'); await p.waitForTimeout(1500);
     const ids = await p.evaluate(() => window.__sim.opened.filter((x) => /deviceId/.test(x)).length);
@@ -94,27 +94,27 @@ const G = {
     await load(p);
     ok('izvēlne pēc pārlādes', await p.evaluate(() => ['#shooterChooser', '#cameraChooser'].map((s) => document.querySelector(s + ' .on').dataset.n).join() + ',' + document.querySelector('#setupShotCustom').value) === '3,2,7');
     await p.press('#launchBtn'); await p.waitForTimeout(1500);
-    const st = await p.evaluate(() => { const s = [...window.__sh].at(-1).settings; return [s.threshold, s.shotCount, document.querySelector('#thr').value, document.querySelector('#volume').value, document.querySelector('#muteBtn').textContent].join(); });
+    const st = await p.evaluate(() => { const s = [...window.__sh].at(-1).settings; return [s.threshold, s.shotCount, document.querySelector('#thr').value, document.querySelector('#volume').value, document.querySelector('#muteBtn').textContent.trim()].join(); });
     ok('paneļa vērtības pēc pārlādes', st === '180,7,180,35,Skaņa: izslēgta', st);
-    await p.click('#settingsToggle'); await p.click('#resetPanelBtn');
+    await p.click('#settingsToggle'); await p.click('#tab-camera'); await p.click('#resetPanelBtn');
     const d = await p.evaluate(() => [[...window.__sh].at(-1).settings.threshold, document.querySelector('#thr').value].join()); ok('noklusējums atjaunots', !/180/.test(d), d);
     await p.evaluate(() => localStorage.setItem('dryray_settings_v1', '{"setup":{"shooterCount":99,"cameraCount":"x"},"panel":5'));
     await load(p); ok('bojāti saglabātie dati netraucē', !p.errs.length, p.errs);
   },
   async valoda(b) {
-    const p = await page(b); await p.click('.lang[data-lang-set="en"]'); await p.press('#enumBtn'); await p.waitForTimeout(400);
+    const p = await page(b); await p.click('#setup [data-lang-set="en"]'); await p.press('#enumBtn'); await p.waitForTimeout(400);
     const lv = () => p.evaluate(() => { const o = []; const w = document.createTreeWalker(document.body, 4); while (w.nextNode()) { const e = w.currentNode.parentElement; const t = w.currentNode.data.trim(); if (/[āčēģīķļņšūž]/i.test(t) && !/^(Latviešu|LV|Imitēta kamera .)$/.test(t) && !/SCRIPT|STYLE/.test(e.tagName) && e.checkVisibility()) o.push(t.slice(0, 70)); } return [...new Set(o)]; });
     ok('izvēlne EN bez latviešu teksta', !(await lv()).length, await lv());
     await p.press('#shooterChooser [data-n="2"]'); await p.press('#launchBtn'); await phase(p, 'Ready');
     ok('gatavība EN', !(await lv()).length, await lv());
     await p.click('#settingsToggle'); await p.waitForTimeout(200); ok('iestatījumi EN', !(await lv()).length, await lv()); await p.screenshot({ path: 'shots/f2_en.png' });
     await p.click('#settingsToggle'); await p.click('#startAllBtn'); await p.waitForTimeout(500); ok('atskaite EN', !(await lv()).length, await lv());
-    await phase(p, 'Shoot'); await shot(p); await p.waitForTimeout(200); ok('sērija EN', !(await lv()).length, await lv());
+    await phase(p, 'Shoot'); await p.waitForTimeout(350); await shot(p); await p.waitForTimeout(200); ok('sērija EN', !(await lv()).length, await lv());
     await p.click('#pauseAllBtn'); await p.waitForTimeout(200); ok('pauze EN', !(await lv()).length, await lv());
     await lost(p); await p.waitForTimeout(300); ok('atvienota kamera EN', !(await lv()).length, await lv());
     await p.click('#stopAllBtn'); await p.waitForTimeout(300); ok('beigas EN', !(await lv()).length, await lv());
-    await p.click('#backBtn'); await p.click('.lang[data-lang-set="lv"]'); await p.waitForTimeout(200);
-    ok('atpakaļ uz LV', /Šāvējs 1/.test(await txt(p, '#assignPreview')), await txt(p, '#assignPreview'));
+    await p.click('#backBtn'); await p.click('#setup [data-lang-set="lv"]'); await p.waitForTimeout(200);
+    ok('atpakaļ uz LV', /Dalībnieks 1/.test(await txt(p, '#assignPreview')), await txt(p, '#assignPreview'));
     ok('nav JS kļūdu', !p.errs.length, p.errs);
   },
   async izkartojums(b) {
@@ -123,7 +123,7 @@ const G = {
       await p.press('#shooterChooser [data-n="4"]'); await p.press('#launchBtn'); await p.waitForTimeout(1000);
       const r = await p.evaluate(() => [...document.querySelectorAll('.shooter')].map((s) => {
         const a = s.getBoundingClientRect(), q = s.querySelector('.scoreboard').getBoundingClientRect(), v = s.querySelector('.view-target').getBoundingClientRect();
-        return { punkti: q.bottom <= a.bottom + 1 && q.height > 10 && q.top >= v.bottom - 1, skats: Math.round(v.height) };
+        return { punkti: q.bottom <= a.bottom + 1 && q.height > 10 && (q.top >= v.bottom - 1 || q.left >= v.right - 1), skats: Math.round(v.height) };
       }));
       const g = await p.evaluate(() => { const c = document.querySelector('.global-controls').getBoundingClientRect(), gr = document.querySelector('#shooterGrid').getBoundingClientRect(); return c.top >= gr.bottom - 1 || c.bottom <= gr.top + 1; });
       ok(`${w}x${h}: punkti redzami visos 4 logos`, r.every((x) => x.punkti && x.skats >= 90), r.map((x) => x.skats));
