@@ -309,7 +309,8 @@ export function drawDigitalTarget(ctx, canvas, shots, config, options = {}) {
   ctx.textAlign = 'left';
   ctx.textBaseline = 'bottom';
   ctx.fillStyle = 'rgba(200,210,205,.85)';
-  ctx.fillText('● trāpījums   ○ garām (0)', 8, Hh - 8);
+  const legend = '● trāpījums   ○ garām (0)';
+  ctx.fillText(window.DRYRAY_I18N ? window.DRYRAY_I18N.tr(legend) : legend, 8, Hh - 8);
   if (missCount) {
     ctx.textAlign = 'right';
     ctx.fillStyle = '#ff8c69';
