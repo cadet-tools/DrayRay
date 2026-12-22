@@ -1,10 +1,13 @@
 {
   "name": "shooting-simulator-aruco",
-  "version": "0.15.0",
+  "version": "0.16.0",
+  "author": "Jānis Eglis",
+  "license": "UNLICENSED",
   "private": true,
   "type": "module",
   "scripts": {
     "start": "node scripts/local-server.cjs 8000",
-    "dev": "node scripts/local-server.cjs 8000"
+    "dev": "node scripts/local-server.cjs 8000",
+    "tikls": "node scripts/local-server.cjs 8000 tikls"
   }
 }

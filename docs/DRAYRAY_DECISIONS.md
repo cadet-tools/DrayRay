@@ -25,6 +25,16 @@
 | 2026-12-22 | K1–K6 un aparatūras jautājumus pagaidām tikai dokumentē | Jāņa prasība | Jānis |
 | 2026-12-22 | Paslēptā logā sērija apstājas pauzē | Pārlūks tad kadrus neapstrādā | Izstrāde |
 | 2026-12-22 | OpenCV.js pagaidām paliek internetā | Bibliotēkas maiņa jāpārbauda ar īstu kameru | Izstrāde |
+| 2026-12-22 | **Zīmola identitāte apstiprināta.** Oficiālais nosaukums parastā tekstā ir DrayRay, saīsinājums DR | Jāņa lēmums | Jānis |
+| 2026-12-22 | Esošos logotipus, to stilizēto rakstību, proporcijas un grafiskos elementus nemaina | Jāņa lēmums; tāpēc skolām nav atsevišķas zīmes bez tēmekļa | Jānis |
+| 2026-12-22 | Autors: Jānis Eglis. © 2025–2026 Jānis Eglis. Visas tiesības aizsargātas. Jānis ir visu logotipu autors | [Autortiesības](../AUTORTIESIBAS.md) | Jānis |
+| 2026-12-22 | DrayRay ir komerciāls produkts; atvērtā pirmkoda licenci pagaidām neizvēlas, repozitorijs paliek publisks | Jāņa lēmums | Jānis |
+| 2026-12-22 | Izglītības režīms ir 0.16.0, pirms K1–K6 labošanas | Nav atkarīgs no aprīkojuma | Jānis |
+| 2026-12-22 | Fiziskā simulatora gatavību neapstiprina, kamēr nav aprobācijas | Testi ir ar imitētu kameru | Jānis |
+| 2026-12-22 | Izglītības režīmā OpenCV.js neielādē un kameru neprasa | Darbojas bez interneta un atļaujām | Izstrāde |
+| 2026-12-22 | Programma tīklā redzama tikai pēc atsevišķas komandas `npm run tikls` | Planšetēm un tāfelēm bez publiskas izvietošanas | Izstrāde |
+| 2026-12-22 | Grupas atbild pēc kārtas, otru pieskārienu ignorē | Ne visas tāfeles atšķir vairākus pieskārienus | Izstrāde |
+| 2026-12-22 | Skolēnu rezultātus nesaglabā, saglabā tikai izvēles un skolotāja jautājumus | Datu aizsardzība; jautājums I-3 paliek atvērts | Izstrāde |
 
 ## Neatrisinātie jautājumi
 

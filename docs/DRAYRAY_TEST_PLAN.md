@@ -1,8 +1,9 @@
 # DrayRay testu plāns
 
-Divas pārbaudes, kuras nedrīkst jaukt:
+Trīs pārbaudes, kuras nedrīkst jaukt:
 
 - **P daļa:** programmatūras testi ar imitētu kameru un punktu.
+- **E daļa:** izglītības režīms ar īstu tāfeli, planšeti un telefonu.
 - **F daļa:** fiziskie testi ar īstu kameru, mērķi un treniņa lāzeru.
 
 P daļas rezultāts nekad nav pierādījums, ka fiziskā uztveršana strādā.
@@ -52,7 +53,7 @@ node suite.cjs D3 8111 score
 
 Automātiski „OK/KĻŪDA” testi:
 
-| Fails | Ko pārbauda | 0.15.0 |
+| Fails | Ko pārbauda | 0.16.0 |
 |---|---|---|
 | `saskarne.cjs 8111 sakums` | Šūnas, soļi, vērtības, nederīga ievade, tastatūra | Izturēts |
 | `saskarne.cjs 8111 dalibnieki` | 1 un 4 dalībnieki, vārdi, atsevišķs starts, tests, pilnekrāns | Izturēts |
@@ -63,6 +64,14 @@ Automātiski „OK/KĻŪDA” testi:
 | `saskarne.cjs 8111 ekrani` | 11 ekrānu izmēri abās valodās: pārklāšanās, nogriezti teksti, pogu izmērs | Izturēts |
 | `saskarne.cjs 8111 druka` | Mērķu lapas | Izturēts |
 | `faze2.cjs 8111 pauze`, `kamera`, `saglabat`, `valoda`, `izkartojums` | 0.13.0 funkcijas | Izturēts |
+| `izglitiba.cjs 8111 logika` | Tūkstošiem ģenerētu uzdevumu: ir risinājums, vērtējums un padoms pareizs; jautājumu dati | Izturēts |
+| `izglitiba.cjs 8111 rezims` | Režīmu izvēle, saglabāšana, „Atpakaļ”; nekas netiek prasīts no interneta un kameras; serveris tīklā tikai ar `tikls` | Izturēts |
+| `izglitiba.cjs 8111 pieskariens` | Visi 6 uzdevumi 3 līmeņos ar emulētu pieskārienu: pareizi, nepareizi, otrs mēģinājums; plauksta | Izturēts |
+| `izglitiba.cjs 8111 tastatura` | Visi uzdevumi tikai ar tastatūru | Izturēts |
+| `izglitiba.cjs 8111 stunda` | 3 grupas, punkti, laiks, kopsavilkums, reakcijas mērījumi | Izturēts |
+| `izglitiba.cjs 8111 jautajumi` | Skolotāja jautājumi no teksta un faila, bojātas rindas, HTML drošība | Izturēts |
+| `izglitiba.cjs 8111 pieejamiba` | axe visiem uzdevumiem un kopsavilkumam, šaušanas valodas aizliegums | Izturēts |
+| `izglitiba.cjs 8111 ekrani` | 12 izmēri no 320×640 līdz 3840×2160, abās valodās | Izturēts |
 | `stabilitate.cjs 8111 bezsaiste` | Darbs bez interneta, manuālā noteikšana, atkārtota ielāde | Izturēts |
 | `stabilitate.cjs 8111 navigacija` | Pārlūka „Atpakaļ”, pārlādēšana, atcelta palaišana, fokuss | Izturēts |
 | `stabilitate.cjs 8111 kludas` | Paslēpts logs, pilna krātuve, nedroša adrese, neparedzēta kļūda | Izturēts |
@@ -74,6 +83,20 @@ Automātiski „OK/KĻŪDA” testi:
 | `versija.cjs` | Versijas numurs sakrīt visos failos | Izturēts |
 
 `suite.cjs` grupas `score`, `bias`, `noise` un `ir` palaistas gan ar 0.13.0, gan 0.14.0. Punkti un nobīdes sakrīt, tātad saskarnes maiņa uztveršanu neietekmē. Kļūdas K1–K6 paliek.
+
+## E. Izglītības režīms ar īstām ierīcēm
+
+Vēl nav veikts. Lāzers nav vajadzīgs.
+
+| Nr. | Pārbaude | Sagaidāmais |
+|---|---|---|
+| E1 | Interaktīvā tāfele: visi 6 uzdevumi ar pirkstu un pildspalvu | Atzīme parādās tur, kur pieskaras |
+| E2 | Tāfele: plauksta vai otrs skolēns pieskaras vienlaikus | Lieka atzīme neparādās |
+| E3 | Teksts un laukums no klases aizmugures | Uzdevumu var izlasīt |
+| E4 | Zemāko pogu aizsniedzamība jaunākiem skolēniem | Visas pogas aizsniedzamas |
+| E5 | Planšete un telefons, stāvus un guļus | Nekas nav nogriezts, lapa neritinās, velkot krustiņu |
+| E6 | Reakcijas laiks vienā ierīcē, 10 mērījumi | Vērtības ticamas un savstarpēji salīdzināmas |
+| E7 | Viena stunda ar skolotāju | Skolotājs pats palaiž uzdevumu un sagatavo savus jautājumus |
 
 ## F. Fiziskie testi
 

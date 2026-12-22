@@ -59,21 +59,29 @@ Virsraksti un skaitļi ir Oswald, pārējais ir Inter. Abi fonti ir projektā (`
 | Paziņojums | Kaut kas tikko notika; pazūd pats | „Sērijā būs 10 šāvienu.” |
 | Dialogs | Tikai tad, ja pazustu notiekošas sērijas rezultāti | „Beigt treniņu?” |
 
-## 7. Vieta nākotnes režīmiem
-
-Programmā par šiem režīmiem nekas nav redzams. Dizainā tiem ir paredzēta vieta:
+## 7. Darbības režīmi
 
 ```text
 Sākuma ekrāns
-┌ DRY RAY ───── [ Treniņš | Izglītība | Prezentācija ] ───── LV EN ┐
-│   šūnu gredzens            soļa panelis                          │
-└ Sadalījums ──────────────────────────────────────────────────────┘
+┌ logotips ────────── [ Treniņš | Izglītība ] ─────────────── LV EN ┐
+│   šūnu gredzens            soļa panelis                           │
+└ Sadalījums vai īss skaidrojums · autortiesības · versija ─────────┘
 ```
 
-- **Režīmu izvēle** aizstās virsrakstu „Treniņa iestatīšana” augšējās joslas vidū. To pievieno tikai tad, kad strādā vismaz divi režīmi.
-- **Izglītība** ([koncepcija](DRAYRAY_IZGLITIBA.md)) lieto to pašu gredzenu ar četriem saviem soļiem, piemēram, uzdevums, grupas, laiks un ierīces. Tāpēc programmā jau tagad ir „dalībnieks”, nevis „šāvējs”.
-- **Prezentācija** ir atsevišķs logs projektoram bez vadības pogām. Tā pamatā ir viena dalībnieka izkārtojums: mērķis, numurs, vārds un lieli punkti. Punktu izmērs jau tagad aug līdzi loga augstumam.
+- **Režīmu izvēle** ir augšējās joslas vidū, telefonā otrajā rindā. Izvēle saglabājas. Rāda tikai strādājošus režīmus.
+- **Izglītība** (no 0.16.0) lieto to pašu gredzenu: uzdevums, grupas, līmenis, laiks un pelēkā šūna saviem jautājumiem. Zaļā šūna sāk.
+- **Uzdevuma ekrāns:** laukums pa kreisi, jautājums, atbilde un grupas pa labi, trīs lielas pogas apakšā, lai uz tāfeles tās aizsniedz. Stāvā ekrānā laukums ir zem jautājuma, un pogas ir pielipušas apakšā.
+- **Krāsas nozīmē to pašu:** zaļš ir pareizi vai turpināt, sarkans ir aizliegts vai nepareizi, grupas krāsa ir dalībnieka krāsa. Katrai krāsai blakus ir zīme (✓, ✕, cipars).
+- **Izmēri:** atbilžu lauki vismaz 64 px. No 2400 px platuma teksts un pogas aug, lai tos redz no klases aizmugures.
+- **Prezentācija** (vēl nav) ir atsevišķs logs projektoram bez vadības pogām, uz viena dalībnieka izkārtojuma pamata.
 - **Vairāk nekā četri dalībnieki** prasīs sarakstu, nevis mazākus logus.
+
+## 7.1. Zīmols
+
+Jānis 2026-12-22 apstiprināja zīmola identitāti:
+
+- Parastā tekstā raksta **DrayRay**, saīsinājums ir **DR**.
+- Esošos logotipus, to stilizēto rakstību, proporcijas un grafiskos elementus nemaina, arī izglītības režīmā.
 
 ## 8. Valodas
 

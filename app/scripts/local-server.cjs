@@ -1,9 +1,13 @@
 const http = require('http');
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
 
 const root = path.resolve(__dirname, '..');
 const port = Number(process.argv[2]) || 8000;
+// Parasti programma redzama tikai saja datora. Ar vardu "tikls" to var atvert ari planseti vai
+// tafele taja pasa Wi-Fi; der tikai izglitibas rezimam, jo kamerai parluks prasa localhost vai HTTPS.
+const shared = process.argv[3] === 'tikls';
 
 const mime = {
   '.html': 'text/html; charset=utf-8',
@@ -61,7 +65,13 @@ server.on('error', (err) => {
   process.exit(1);
 });
 
-server.listen(port, '127.0.0.1', () => {
-  console.log(`Sausanas simulators darbojas: http://localhost:${port}`);
+server.listen(port, shared ? '0.0.0.0' : '127.0.0.1', () => {
+  console.log(`DrayRay darbojas: http://localhost:${port}`);
+  if (shared) {
+    Object.values(os.networkInterfaces()).flat()
+      .filter((a) => a.family === 'IPv4' && !a.internal)
+      .forEach((a) => console.log(`Citas ierices saja tikla: http://${a.address}:${port}`));
+    console.log('Lieto tikai uzticama tikla.');
+  }
   console.log('Lai apturetu, nospied Ctrl+C.');
 });

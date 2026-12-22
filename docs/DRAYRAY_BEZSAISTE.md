@@ -1,16 +1,19 @@
 # Darbība bez interneta
 
-Izvērtēts 2026-12-22 versijai 0.15.0. Tabulas rindas pārbauda `tests/audits/stabilitate.cjs … bezsaiste` ar atslēgtu internetu un imitētu kameru.
+Izvērtēts 2026-12-22 versijai 0.15.0, papildināts versijai 0.16.0. Tabulas rindas pārbauda `tests/audits/stabilitate.cjs … bezsaiste` ar atslēgtu internetu un imitētu kameru.
 
 ## Īsā atbilde
 
-Bez interneta DrayRay strādā **ar manuālu mērķa noteikšanu**. Automātiskajai noteikšanai vajag vienu failu no interneta, OpenCV.js. Viss pārējais ir projektā.
+**Izglītības režīms** bez interneta strādā pilnībā: tas neko neielādē no ārpuses.
+
+**Treniņš** bez interneta strādā **ar manuālu mērķa noteikšanu**. Automātiskajai noteikšanai vajag vienu failu no interneta, OpenCV.js. Viss pārējais ir projektā.
 
 ## Kas strādā
 
 | Funkcija | Bez interneta |
 |---|---|
 | Programmas atvēršana, izskats, fonti, LV/EN | Jā |
+| Izglītības režīms: visi uzdevumi, gatavie un savi jautājumi | Jā |
 | Mērķu lapu sagatavošana un druka | Jā |
 | Manuāla noteikšana, sērijas, punkti, rezultāti | Jā |
 | Iestatījumu un vārdu saglabāšana | Jā |

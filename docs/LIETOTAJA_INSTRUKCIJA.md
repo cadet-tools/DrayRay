@@ -1,10 +1,13 @@
 # DrayRay lietotāja instrukcija
 
-Versijai 0.15.0. [In English](USER_GUIDE.md)
+Versijai 0.16.0. [In English](USER_GUIDE.md)
 
-DrayRay ar kameru atrod izdrukātu mērķi un lāzera punktu uz tā, skaita punktus un rāda rezultātus. Vienlaikus var trenēties 1–4 dalībnieki.
+DrayRay ir divi režīmi, ko izvēlas sākuma ekrāna augšā:
 
-> Šī versija ir pārbaudīta ar imitētu kameru, bet vēl nav pārbaudīta ar īstu aprīkojumu. Punktus pagaidām neizmanto sacensībām.
+- **Treniņš:** kamera atrod izdrukātu mērķi un lāzera punktu uz tā, programma skaita punktus. Vienlaikus var trenēties 1–4 dalībnieki.
+- **Izglītība:** seši mācību uzdevumi tāfelei, planšetei vai datoram. Vajag tikai programmu un pārlūku. Skat. [Izglītības režīms](#izglītības-režīms).
+
+> Treniņa režīms ir pārbaudīts ar imitētu kameru, bet vēl nav pārbaudīts ar īstu aprīkojumu. Punktus pagaidām neizmanto sacensībām.
 
 ## Drošība
 
@@ -13,7 +16,7 @@ DrayRay ar kameru atrod izdrukātu mērķi un lāzera punktu uz tā, skaita punk
 - IR lāzera stars nav redzams, tāpēc rīkojies ar to īpaši uzmanīgi.
 - Telpā nedrīkst būt īsta munīcija.
 
-## Kas vajadzīgs
+## Kas vajadzīgs treniņam
 
 - Dators ar Chrome vai Edge un [Node.js](https://nodejs.org/).
 - Web kamera un redzams lāzers vai IR kamera un IR lāzers.
@@ -34,6 +37,8 @@ DrayRay ar kameru atrod izdrukātu mērķi un lāzera punktu uz tā, skaita punk
 4. Piestiprini lapu līdzeni. Visiem četriem stūru kodiem jābūt redzamiem.
 
 ## 3. Iestati treniņu
+
+Augšā izvēlies **Treniņš**.
 
 ![Sākuma ekrāns](ekranuznemumi/0.15_sakums_lv.jpg)
 
@@ -90,9 +95,44 @@ Poga ar slīdņiem dalībnieka logā ļauj mainīt mērķi un noteikšanas veidu
 2. Kameras attēlā noklikšķini četru stūra kodu **ārējos stūrus**, tieši melnā kvadrāta malā: augšā pa kreisi, augšā pa labi, apakšā pa labi, apakšā pa kreisi. Jo precīzāk, jo pareizāki punkti.
 3. Pēc tam nekustini ne kameru, ne mērķi. Ja tie pakustējušies, atzīmē stūrus no jauna.
 
+## Izglītības režīms
+
+![Izglītības izvēlne](ekranuznemumi/0.16_izglitiba_izvelne.jpg)
+
+1. Augšā izvēlies **Izglītība**.
+2. Šūnās izvēlies uzdevumu, grupu skaitu (1–4), uzdevumu skaitu, līmeni un laiku.
+3. Spied **Sākt**. Uz tāfeles ieslēdz **Pilnekrānu**.
+4. Augšā redzams, kura grupa atbild. Pieskaries laukumam, tad spied **Pārbaudīt**. **Atsaukt** noņem pēdējo pieskārienu, **Padoms** palīdz, bet dod mazāk punktu.
+5. Pēc skaidrojuma spied **Tālāk**. Beigās ir kopsavilkums ar to, ko atkārtot.
+
+![Uzdevums](ekranuznemumi/0.16_izrekini_un_trapi.jpg)
+
+| Uzdevums | Ko dara |
+|---|---|
+| Izrēķini un trāpi | Savāc uzdoto summu ar mērķa gredzeniem |
+| Koordinātas | Atrod punktu koordinātu tīklā |
+| Vidējais un izkliede | Atzīmē vidējo vai salīdzina divas punktu grupas |
+| Reakcijas laiks | Pieskaras, tiklīdz parādās zaļais aplis |
+| Atbilžu lauki | Izvēlas pareizo atbildi |
+| Secība | Atkārto redzēto simbolu secību |
+
+**Savi jautājumi.** Šūnā **Savi jautājumi** katrā rindā raksti: `jautājums; pareizā atbilde; nepareizā; nepareizā`. Der arī `.txt` vai `.csv` fails. Tos lieto uzdevums „Atbilžu lauki”.
+
+**Tastatūra:** bultiņas pārvieto krustiņu, Enter atzīmē, Backspace atsauc, Tab ved uz pogām.
+
+Rezultāti netiek saglabāti. Ja tos vajag, uzņem kopsavilkuma ekrānattēlu. Gatavos jautājumus pirms stundas pārskati. Sīkāk: [izglītības režīma apraksts](DRAYRAY_IZGLITIBA.md).
+
 ## Telefons un planšete
 
-Saskarne der arī mazam ekrānam. Taču pārlūks kameru atļauj tikai adresē `localhost` vai ar HTTPS, tāpēc telefonā nepietiek ar datora IP adresi. Pagaidām treniņam lieto datoru.
+Izglītības režīmu var atvērt citā ierīcē tajā pašā Wi-Fi:
+
+1. Datorā mapē `app` palaid `npm run tikls`. Ja Windows jautā, atļauj piekļuvi privātajā tīklā.
+2. Planšetē, telefonā vai tāfeles pārlūkā atver adresi, ko parāda logs, piemēram, `http://192.168.1.20:8000`.
+3. Lieto tikai uzticamā tīklā. Kad beidz, aizver servera logu.
+
+Tāfelei, kas pieslēgta datoram kā ekrāns, tas nav vajadzīgs: pietiek ar parasto palaišanu.
+
+Treniņa saskarne der arī mazam ekrānam, taču pārlūks kameru atļauj tikai adresē `localhost` vai ar HTTPS, tāpēc telefonā nepietiek ar datora IP adresi. Pagaidām treniņam lieto datoru.
 
 ## Ja kaut kas nestrādā
 
@@ -111,4 +151,8 @@ Zināmās nepilnības ir [neatrisināto jautājumu sarakstā](DRAYRAY_NEATRISINA
 
 ## Privātums
 
-Kameras attēls tiek apstrādāts tikai pārlūkā. Tas netiek ierakstīts vai nosūtīts. Vārdi un iestatījumi glabājas tikai šajā pārlūkā; tos izdzēš, notīrot vietnes datus.
+Kameras attēls tiek apstrādāts tikai pārlūkā. Tas netiek ierakstīts vai nosūtīts. Vārdi, iestatījumi un skolotāja jautājumi glabājas tikai šajā pārlūkā; tos izdzēš, notīrot vietnes datus. Izglītības rezultāti netiek saglabāti.
+
+## Autortiesības
+
+Autors: Jānis Eglis. © 2025–2026 Jānis Eglis. Visas tiesības aizsargātas. Ārējās bibliotēkas un resursi saglabā to attiecīgās licences.

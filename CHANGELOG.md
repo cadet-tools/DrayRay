@@ -2,6 +2,33 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRAYRAY_VERSIJAS.md](docs/DRAYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRAYRAY_AUDIT.md) punkti.
 
+## [0.16.0] – 2026-12-22
+
+Izglītības režīms, kas strādā bez lāzera, kameras un interneta. Treniņa funkcijas un trāpījumu uztveršana nav mainītas. Pārbaudīts tikai pārlūkā ar skārienekrāna emulāciju un imitētu kameru.
+
+### Pievienots
+
+- Režīmu izvēle **Treniņš / Izglītība** sākuma ekrānā. Pēdējā izvēle saglabājas.
+- Seši uzdevumi, katrs trijos līmeņos: Izrēķini un trāpi, Koordinātas, Vidējais un izkliede, Reakcijas laiks, Atbilžu lauki, Secība. Sīkāk: [izglītības režīms](docs/DRAYRAY_IZGLITIBA.md).
+- 1–4 grupas pēc kārtas, 3, 5 vai 10 uzdevumi katrai, laiks izslēgts, 30 s vai 60 s.
+- Padoms, otrs mēģinājums, paskaidrojums pēc katras atbildes un kopsavilkums ar to, ko atkārtot.
+- 36 gatavi jautājumi un skolotāja jautājumi no teksta vai faila.
+- Vadība ar pieskārienu, peli un tastatūru; pilnekrāns; lielāks teksts 4K tāfelēm.
+- `npm run tikls`: izglītības režīmu var atvērt planšetē, telefonā vai tāfeles pārlūkā tajā pašā Wi-Fi. Parastā palaišana joprojām ir redzama tikai šajā datorā.
+- [Autortiesību paziņojums](AUTORTIESIBAS.md), redzams arī sākuma ekrānā.
+- Testu grupas `izglitiba.cjs`.
+
+### Mainīts
+
+- Parastā tekstā nosaukums visur ir **DrayRay**, arī lapas virsrakstā un uz drukātajiem mērķiem. Logotipi nav mainīti.
+- OpenCV.js ielādē tikai treniņam.
+- Versija sākuma ekrānā ir apakšējā rindā blakus autortiesībām.
+
+### Zināms, nav labots
+
+- Trāpījumu reģistrācijas kļūdas K1–K6 un fiziskā aprīkojuma jautājumi: [saraksts](docs/DRAYRAY_NEATRISINATIE.md). Fiziskā simulatora gatavība nav apstiprināta.
+- Izglītības režīms vēl nav izmēģināts ar īstu tāfeli, planšeti, telefonu vai skolēniem.
+
 ## [0.15.0] – 2026-12-22
 
 Stabilitāte, pieejamība un dokumentācija. Apstiprinātais 0.14.0 dizains un trāpījumu uztveršana nav mainīti. Pārbaudīts tikai ar imitētu kameru.

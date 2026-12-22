@@ -1,6 +1,6 @@
 # DrayRay arhitektūra
 
-Šis dokuments izvērtē nākotni. Nekas no 2.–6. sadaļas vēl nav izstrādāts.
+Šis dokuments izvērtē nākotni. No 2.–6. sadaļas izstrādāti tikai izglītības uzdevumi bez lāzera (0.16.0).
 
 ## 1. Tagad
 
@@ -68,7 +68,7 @@ Visi avoti (dators, telefons, elektronisks mērķis) sūta vienādu notikumu. Vi
 
 ## 6. Izglītības režīms un ārējie mērķi
 
-- **Uzdevumi bez lāzera:** pieskāriens tāfelei dod to pašu notikumu, skat. [koncepciju](DRAYRAY_IZGLITIBA.md).
+- **Uzdevumi bez lāzera** (izdarīts, `app/src/edu/`): laukums pārvērš pieskārienu vērtībā, un uzdevuma loģika ekrānu nepazīst. Tāpēc lāzeru vēlāk var pievienot kā vēl vienu ievadi, skat. [aprakstu](DRAYRAY_IZGLITIBA.md).
 - **Projektors vai tāfele ar HDMI/USB-C:** atsevišķs Display logs otrajā ekrānā. Nav vajadzīgs tīkls, tāpēc šis ir pirmais solis.
 - **Tāfeles pārlūks:** tas pats Display skats, pievienots ar QR kodu.
 - **Arduino vai ESP32:** mērķis sūta to pašu `hit` notikumu. Ja tas zina tikai zonu, nevis vietu, notikumā ir `zone` lauks `u` un `vPos` vietā.

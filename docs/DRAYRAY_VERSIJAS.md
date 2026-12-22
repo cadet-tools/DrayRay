@@ -2,9 +2,9 @@
 
 ## Aktīvā versija
 
-**0.15.0**, mape `app/`. Tā ir vienīgā vieta, kur notiek izstrāde. Numuru rāda sākuma ekrāna apakšējais labais stūris.
+**0.16.0**, mape `app/`. Tā ir vienīgā vieta, kur notiek izstrāde. Numuru rāda sākuma ekrāna apakšējais labais stūris.
 
-Atjaunošanas punkti: `main` ieraksts `6a39011` (0.14.0, apstiprinātais dizains), zars `atjaunosana-v0.13.0` (pirms saskarnes maiņas) un `audits-sakumstavoklis-2026-12-22` (neskarta D3).
+Atjaunošanas punkti: `main` ieraksts `e71e888` (0.15.0, Jāņa apstiprināta), `6a39011` (0.14.0, apstiprinātais dizains), zars `atjaunosana-v0.13.0` (pirms saskarnes maiņas) un `audits-sakumstavoklis-2026-12-22` (neskarta D3).
 
 ## Attīstības secība
 
@@ -26,7 +26,8 @@ Laiki ir pēc Latvijas laika, no failu saglabāšanas datumiem. Vēsturisko mapj
 | 0.12.0 | D3 | 2026-06-15 00:01 | `DRYRAY_SIMULATOR_izvelne_fix_20260614` | izvelne_fix_20260614 | Izvēlnes izkārtojuma labojums |
 | 0.13.0 | – | 2026-12-22 | `app/` | – | Pirmā versija ar Git vēsturi |
 | 0.14.0 | – | 2026-12-22 | `app/` | – | Jauna saskarne; Jāņa apstiprināts dizains |
-| **0.15.0** | – | 2026-12-22 | `app/` | – | Stabilitāte, pieejamība, automātiski testi, skat. [izmaiņu žurnālu](../CHANGELOG.md) |
+| 0.15.0 | – | 2026-12-22 | `app/` | – | Stabilitāte, pieejamība, automātiski testi |
+| **0.16.0** | – | 2026-12-22 | `app/` | – | Izglītības režīms, režīmu izvēle, autortiesības, skat. [izmaiņu žurnālu](../CHANGELOG.md) |
 
 P3 un P4 ir divi atsevišķi virzieni no vienas dienas: P4 mapē ir P2 fails (`original_treninsapp.html`, saturs identisks), nevis P3 kods. Tālākā līnija turpinās no P4.
 

@@ -18,15 +18,25 @@ export function opencvState() {
   return window.opencvFailed ? 'failed' : 'loading';
 }
 
+// Ielādē tikai treniņam: izglītības režīmam ne OpenCV.js, ne internets nav vajadzīgs.
+const OPENCV_URL = 'https://docs.opencv.org/4.x/opencv.js';
+let script = null;
+
+export function loadOpenCv() {
+  if (script) return;
+  script = document.createElement('script');
+  script.async = true;
+  script.src = OPENCV_URL;
+  script.onerror = () => { window.opencvFailed = true; };
+  document.head.appendChild(script);
+}
+
 export function retryOpenCv() {
   if (opencvState() !== 'failed') return;
   window.opencvFailed = false;
-  const old = document.querySelector('script[src*="opencv.js"]');
-  const script = document.createElement('script');
-  script.async = true;
-  script.src = old.src;
-  script.onerror = () => { window.opencvFailed = true; };
-  old.replaceWith(script);
+  script?.remove();
+  script = null;
+  loadOpenCv();
 }
 
 function createDetector(cv, dictionary) {
