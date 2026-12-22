@@ -1,10 +1,13 @@
 # DrayRay user guide
 
-For version 0.15.0. [Latviski](LIETOTAJA_INSTRUKCIJA.md)
+For version 0.16.0. [Latviski](LIETOTAJA_INSTRUKCIJA.md)
 
-DrayRay uses a camera to find a printed target and the laser spot on it, counts points and shows the results. One to four participants can train at the same time.
+DrayRay has two modes, chosen at the top of the start screen:
 
-> This version has been tested with a simulated camera, but not yet with real equipment. Do not use the points for competitions yet.
+- **Training:** a camera finds a printed target and the laser spot on it, and the app counts the points. One to four participants can train at the same time.
+- **Education:** six learning tasks for a whiteboard, tablet or computer. You only need the app and a browser. See [Education mode](#education-mode).
+
+> Training mode has been tested with a simulated camera, but not yet with real equipment. Do not use the points for competitions yet.
 
 ## Safety
 
@@ -13,7 +16,7 @@ DrayRay uses a camera to find a printed target and the laser spot on it, counts 
 - An IR laser beam is invisible, so handle it with extra care.
 - There must be no live ammunition in the room.
 
-## What you need
+## What you need for training
 
 - A computer with Chrome or Edge and [Node.js](https://nodejs.org/).
 - A webcam and a visible laser, or an IR camera and an IR laser.
@@ -34,6 +37,8 @@ DrayRay uses a camera to find a printed target and the laser spot on it, counts 
 4. Attach the sheet so that it is flat. All four corner codes must be visible.
 
 ## 3. Set up the training
+
+Choose **Training** at the top.
 
 ![Start screen](ekranuznemumi/0.15_sakums_en.jpg)
 
@@ -90,9 +95,44 @@ The slider button in a participant's window changes the target and detection met
 2. In the camera image, click the **outer corners** of the four corner codes, exactly at the edge of the black square: top left, top right, bottom right, bottom left. The more precise, the more accurate the points.
 3. After that, do not move the camera or the target. If they have moved, mark the corners again.
 
+## Education mode
+
+![Education menu](ekranuznemumi/0.16_izglitiba_izvelne_en.jpg)
+
+1. Choose **Education** at the top.
+2. In the cells, choose the task, the number of groups (1–4) and tasks, the level and the time.
+3. Press **Start**. On a whiteboard, turn on **Full screen**.
+4. The top line shows which group answers. Touch the board, then press **Check**. **Undo** removes the last touch; **Hint** helps but gives fewer points.
+5. After the explanation press **Next**. At the end there is a summary with what to review.
+
+![Task](ekranuznemumi/0.16_izrekini_un_trapi_en.jpg)
+
+| Task | What to do |
+|---|---|
+| Add it up | Collect the given sum with the rings of the target |
+| Coordinates | Find a point on the coordinate grid |
+| Mean and spread | Mark the mean or compare two groups of points |
+| Reaction time | Touch as soon as the green circle appears |
+| Answer fields | Choose the correct answer |
+| Sequence | Repeat the sequence of symbols you saw |
+
+**Own questions.** In the **Own questions** cell, write in each line: `question; correct answer; wrong; wrong`. A `.txt` or `.csv` file also works. The task “Answer fields” uses them.
+
+**Keyboard:** arrow keys move the crosshair, Enter marks, Backspace undoes, Tab moves to the buttons.
+
+Results are not saved. If you need them, take a screenshot of the summary. Review the ready-made questions before the lesson.
+
 ## Phone and tablet
 
-The interface also fits a small screen. However, browsers allow the camera only at `localhost` or over HTTPS, so the computer's IP address is not enough on a phone. For now, use a computer for training.
+Education mode can be opened on another device in the same Wi-Fi network:
+
+1. On the computer, run `npm run tikls` in the `app` folder. If Windows asks, allow access on private networks.
+2. On the tablet, phone or whiteboard browser, open the address shown in the window, for example `http://192.168.1.20:8000`.
+3. Use it only on a network you trust. Close the server window when you finish.
+
+A whiteboard connected to the computer as a screen does not need this: the normal start is enough.
+
+The training interface fits a small screen too, but browsers allow the camera only at `localhost` or over HTTPS, so the computer's IP address is not enough on a phone. For now, use a computer for training.
 
 ## If something does not work
 
@@ -111,4 +151,8 @@ Known problems are in the [open issues list](DRAYRAY_NEATRISINATIE.md) (in Latvi
 
 ## Privacy
 
-The camera image is processed only in the browser. It is not recorded or sent anywhere. Names and settings are stored only in this browser; clear the site data to delete them.
+The camera image is processed only in the browser. It is not recorded or sent anywhere. Names, settings and the teacher’s questions are stored only in this browser; clear the site data to delete them. Education results are not saved.
+
+## Copyright
+
+Author: Jānis Eglis. © 2025–2026 Jānis Eglis. All rights reserved. Third-party libraries and assets keep their own licences.

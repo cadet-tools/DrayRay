@@ -1,12 +1,21 @@
-# Bibliotēku un grafikas licences
+# Autortiesības un licences
+
+- **Autors:** Jānis Eglis
+- **Autortiesības:** © 2025–2026 Jānis Eglis
+- **Visas tiesības aizsargātas.**
+- Ārējās bibliotēkas un resursi saglabā to attiecīgās licences.
+
+Paziņojums ir arī failā [AUTORTIESIBAS.md](../AUTORTIESIBAS.md) un programmas sākuma ekrānā.
 
 Stāvoklis 2026-12-22. Saraksta pilnīgumu pārbauda `tests/audits/licences.cjs`: jauns resurss bez ieraksta šeit testu neiztur. Šis ir tehnisks pārskats, nevis juridisks atzinums.
 
 ## Kopsavilkums
 
 - Programmā nav nevienas bibliotēkas ar noteikumiem, kas liegtu komerciālu lietošanu.
-- **Pašam projektam licences vēl nav** (jautājums L2). Kamēr tās nav, repozitoriju var skatīt, bet citiem nav atļaujas kodu pārpublicēt vai izmantot savos produktos.
-- Diviem dizaina failiem izcelsme jāapstiprina (zemāk atzīmēti ar **?**). Programmā tie netiek lietoti.
+- **DrayRay nav atvērtā pirmkoda projekts.** Tas paredzēts kā komerciāls produkts; MIT, GPL vai cita atvērtā licence pagaidām nav izvēlēta (Jāņa lēmums 2026-12-22). `package.json` tāpēc ir `UNLICENSED`.
+- Repozitorijs izstrādes laikā ir publisks. To var skatīt, un GitHub noteikumi ļauj to atzarot vietnē, bet tas nedod atļauju izmantot kodu vai logotipu citos produktos.
+- **Logotipu autors ir apstiprināts:** Jānis Eglis visus DrayRay logotipus un to variācijas izstrādājis pats.
+- Vienam dizaina failam un vienam fontam licence vēl jāapstiprina (zemāk atzīmēti ar **?**). Programmā tie netiek lietoti.
 
 ## Programmā (`app/`)
 
@@ -15,9 +24,10 @@ Stāvoklis 2026-12-22. Saraksta pilnīgumu pārbauda `tests/audits/licences.cjs`
 | OpenCV.js | Ielādē no `https://docs.opencv.org`, projektā nav | OpenCV | [Apache-2.0](https://opencv.org/license/) (no versijas 4.5.0) | Ja to iekļaus projektā, jāpievieno licences teksts un paziņojumi |
 | Inter: `inter-latin-wght-normal.woff2`, `inter-latin-ext-wght-normal.woff2` | `app/assets/fonts/` | The Inter Project Authors | SIL OFL 1.1, teksts failā `LICENSE-Inter.txt` | Licences fails paliek blakus fontam; fontu nedrīkst pārdot atsevišķi |
 | Oswald: `oswald-latin-wght-normal.woff2`, `oswald-latin-ext-wght-normal.woff2` | `app/assets/fonts/` | The Oswald Project Authors | SIL OFL 1.1, teksts failā `LICENSE-Oswald.txt` | Tas pats |
-| Logotips `dryray-logo.png` un zīme `dr-mark.png` | `app/assets/` | Projekta materiāls no Jāņa | Projekta īpašums | Autorība jāapstiprina (L6) |
-| Ikonas | `app/index.html`, SVG | Zīmētas šim projektam 0.14.0 | Projekta īpašums | – |
+| Logotips `dryray-logo.png` un zīme `dr-mark.png` | `app/assets/` | Jānis Eglis | © Jānis Eglis | Nemaina rakstību, proporcijas un elementus |
+| Ikonas un uzdevumu simboli | `app/index.html`, `app/src/edu/boards.js`, SVG | Zīmēti šim projektam | Projekta īpašums | – |
 | Skaņas | `app/src/audio.js` | Rada programma; audio failu nav | Projekta īpašums | – |
+| Izglītības uzdevumi un jautājumi | `app/src/edu/` | Sastādīti šim projektam | Projekta īpašums | Faktus pirms lietošanas skolā pārskata skolotājs |
 | Mērķu stūru kodi | `app/targets/` | Raksti no OpenCV vārdnīcas `DICT_4X4_250` | Apache-2.0 | Drukātajām lapām papildu prasību neesam atraduši |
 
 `npm` pakotņu programmai nav. OpenCV.js adrese `4.x` vienmēr rāda jaunāko 4. versiju, tāpēc lietotais laidiens var mainīties bez mūsu ziņas. Vairāk: [bezsaistes izvērtējums](DRAYRAY_BEZSAISTE.md).
@@ -42,12 +52,12 @@ Lieto Python pakotnes `opencv-python` un Pillow. Projektā to nav, lietotājs t�
 
 | Fails | Izcelsme | Lieto programmā |
 |---|---|---|
-| `DRYRAY FULL LOGO.png`, `DRYRAY FULL LOGO.svg`, `DRYRAY_FULL_LOGO_clean_no_background.svg`, `DRYRAY_editable_layers.png`, `DRYRAY_editable_layers.psd`, `DRY_editable_layers.svg`, `logo_skice_2026-06-13.png` | Jāņa logotipa materiāli **?** | Nē, tikai no tiem veidotais logotips |
-| `LOGO/DR.png`, `LOGO/DRYRAY_4K.png`, `LOGO/DRYRAY_FULL.psd`, `LOGO/DRYRAY_FULL.svg`, `LOGO/DRYRAY_FULL_NO_BG.png`, `LOGO/DRYRAY_FULL_NO_BG.svg`, `LOGO/DR_BG.png`, `LOGO/DR_NO_BG.svg` | Jāņa logotipa materiāli **?** | Nē, tikai no tiem veidotais logotips |
+| `DRYRAY FULL LOGO.png`, `DRYRAY FULL LOGO.svg`, `DRYRAY_FULL_LOGO_clean_no_background.svg`, `DRYRAY_editable_layers.png`, `DRYRAY_editable_layers.psd`, `DRY_editable_layers.svg`, `logo_skice_2026-06-13.png` | Jānis Eglis, apstiprināts | Nē, tikai no tiem veidotais logotips |
+| `LOGO/DR.png`, `LOGO/DRYRAY_4K.png`, `LOGO/DRYRAY_FULL.psd`, `LOGO/DRYRAY_FULL.svg`, `LOGO/DRYRAY_FULL_NO_BG.png`, `LOGO/DRYRAY_FULL_NO_BG.svg`, `LOGO/DR_BG.png`, `LOGO/DR_NO_BG.svg` | Jānis Eglis, apstiprināts | Nē, tikai no tiem veidotais logotips |
 | `DIZAINS.pptx`, `IZVELNE.pptx`, `4SAVEJU.pptx`, `10POINTTARGET.docx` | Jāņa maketi | Nē, tikai paraugs |
 | `dropdown-arrow-svgrepo-com.svg` | SVG Repo **?** | Nē |
 
-- **Logotips.** Jānis vai cits autors to zīmējis, failos nav norādīts. Ja lietots mākslīgā intelekta rīks, veidne vai cits dizainers, pirms komercializācijas vajag skaidras lietošanas tiesības. `DRYRAY_FULL.svg` tekstā min fontu Doppio One.
+- **Fonts logotipa avota failā ?** `DRYRAY_FULL.svg` tekstā min fontu Doppio One. Fonts projektam nav pievienots; tā licence jāpārbauda pirms komercializācijas.
 - **SVG Repo bultiņa.** Vietnē katrai ikonai ir sava licence. [Līdzīga ikona ar to pašu nosaukumu](https://www.svgrepo.com/svg/509905/dropdown-arrow) ir ar MIT licenci, bet nav apstiprināts, ka tā ir tieši šī. Programma lieto savu bultiņu.
 
 ## Vēsturiskās versijas (`legacy/`)
@@ -56,7 +66,7 @@ Tur ir projekta kods un mērķu attēli; citu autoru bibliotēku kopiju nav. P0 
 
 ## Pirms komercializācijas
 
-1. Izvēlēties projekta licenci (L2) un pievienot failu `LICENSE`.
-2. Apstiprināt logotipa autorību (L6).
+1. Sagatavot lietošanas noteikumus pircējiem (komerciālo licenci).
+2. Apstiprināt vai izņemt no lietošanas SVG Repo bultiņu un pārbaudīt Doppio One fonta licenci (L6).
 3. Ja OpenCV.js iekļauj projektā, pievienot Apache-2.0 tekstu.
-4. Pārbaudīt, vai nosaukums „DRY RAY” nav aizņemts kā preču zīme.
+4. Pārbaudīt, vai nosaukums DrayRay un logotipa rakstība „DRYRAY” nav aizņemts kā preču zīme.

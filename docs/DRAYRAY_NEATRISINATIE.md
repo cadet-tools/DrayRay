@@ -1,6 +1,8 @@
 # Neatrisinātie jautājumi
 
-Viens saraksts visam, kas atlikts vai gaida Jāni. Posmos 0.14.0 un 0.15.0 nekas no šī nav labots.
+Viens saraksts visam, kas atlikts vai gaida Jāni. Posmos 0.14.0–0.16.0 K1–K6 un aprīkojuma jautājumi nav risināti.
+
+**Fiziskā simulatora gatavība nav apstiprināta**, kamēr nav veikta aprobācija ar īstu kameru, mērķi un lāzeru. Izglītības režīms no tā nav atkarīgs, bet arī tas vēl nav izmēģināts ar īstu tāfeli vai skolēniem.
 
 ## Fiziskais aprīkojums
 
@@ -40,9 +42,10 @@ Lai saskarne nemaldinātu, K5 un K6 izvēles ir cilnē „Papildu” ar piezīmi
 | Nr. | Jautājums |
 |---|---|
 | L1 | Vai Jāņa datora mapē ir kaut kas, kā nav arhīvā? |
-| L2 | Kāda licence? |
-| L3 | Nosaukums: projekts ir „DrayRay”, bet logotipā un programmā „DRY RAY” |
+| L2 | Atbildēts: atvērtā licence pagaidām nav, visas tiesības aizsargātas. Pirms pārdošanas vajag komerciālos lietošanas noteikumus ([licences](DRAYRAY_LICENCES.md)) |
+| L3 | Atbildēts: tekstā nosaukums ir DrayRay (DR), logotipu rakstība paliek nemainīta |
 | L4 | Vai vajag balss komandas, spoguļošanu un kustīgos mērķus? ([izvērtējums](DRAYRAY_FUNKCIJAS.md)) |
 | L5 | Vai OpenCV.js iekļaut projektā, lai automātiskā noteikšana strādā bez interneta? Ieteikums: jā, pēc salīdzinājuma ar īstu kameru ([izvērtējums](DRAYRAY_BEZSAISTE.md)) |
-| L6 | Kas ir logotipa autors, un vai ir tiesības to lietot komerciāli? ([licences](DRAYRAY_LICENCES.md)) |
-| L7 | Izglītības režīms: vecums, ierīces, rezultātu glabāšana, zīmols ([jautājumi I-1 līdz I-4](DRAYRAY_IZGLITIBA.md)) |
+| L6 | Logotipu autors apstiprināts: Jānis Eglis. Atlicis: SVG Repo bultiņas un Doppio One fonta licence; programmā tos nelieto ([licences](DRAYRAY_LICENCES.md)) |
+| L7 | Izglītības režīms: vecums, ierīces, rezultātu glabāšana ([jautājumi I-1 līdz I-3](DRAYRAY_IZGLITIBA.md)). Zīmols atbildēts |
+| L8 | Kura interaktīvā tāfele un pārlūks būs pirmajā izmēģinājumā? No tā atkarīgs, ko pārbaudīt vispirms |

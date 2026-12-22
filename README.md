@@ -1,12 +1,19 @@
 # DrayRay
 
-Pārlūkā darbināma lāzera treniņu simulācijas platforma: kamera atrod mērķi un gaismas punktu, programma skaita punktus. Paredzēta izglītībai un izklaidei.
+Pārlūkā darbināma platforma ar diviem režīmiem:
 
-**Aktīvā versija: 0.15.0**, mape [`app/`](app/). Tā balstās uz D3, ko Jānis 2026-12-22 apstiprināja par pamatversiju. Izstrāde notiek tikai šajā mapē; `legacy/` ir nemainīts atsauces materiāls.
+- **Treniņš:** kamera atrod mērķi un lāzera punktu, programma skaita punktus.
+- **Izglītība:** seši mācību uzdevumi tāfelei, planšetei vai datoram. Kamera, lāzers un internets nav vajadzīgi.
 
-**Stāvoklis (2026-12-22):** apstiprināts dizains, LV/EN saskarne un automātiski testi. Trāpījumu reģistrācijas kļūdas K1–K6 vēl nav labotas, un šī versija nav fiziski pārbaudīta. Viss atliktais ir [neatrisināto jautājumu sarakstā](docs/DRAYRAY_NEATRISINATIE.md).
+Autors: Jānis Eglis. © 2025–2026 Jānis Eglis. Visas tiesības aizsargātas. Atvērtā pirmkoda licences nav ([autortiesības](AUTORTIESIBAS.md)); ārējās bibliotēkas un resursi saglabā to attiecīgās licences ([saraksts](docs/DRAYRAY_LICENCES.md)).
+
+**Aktīvā versija: 0.16.0**, mape [`app/`](app/). Tā balstās uz D3, ko Jānis 2026-12-22 apstiprināja par pamatversiju. Izstrāde notiek tikai šajā mapē; `legacy/` ir nemainīts atsauces materiāls.
+
+**Stāvoklis (2026-12-22):** apstiprināts dizains, LV/EN saskarne, izglītības režīms un automātiski testi. Lāzera treniņā trāpījumu reģistrācijas kļūdas K1–K6 vēl nav labotas, un **fiziskā simulatora gatavība nav apstiprināta**: testi notiek ar imitētu kameru un pārlūka emulāciju. Viss atliktais ir [neatrisināto jautājumu sarakstā](docs/DRAYRAY_NEATRISINATIE.md).
 
 ![Četri dalībnieki](docs/ekranuznemumi/0.14_4_dalibnieki.jpg)
+
+![Izglītības uzdevums](docs/ekranuznemumi/0.16_izrekini_un_trapi.jpg)
 
 ## Palaišana
 
@@ -18,7 +25,7 @@ Pārlūkā darbināma lāzera treniņu simulācijas platforma: kamera atrod mēr
    npm start
    ```
    Windows datorā var arī divreiz uzklikšķināt uz `app/START_WINDOWS.bat`.
-3. Atver `http://localhost:8000` un atļauj kameru.
+3. Atver `http://localhost:8000` un augšā izvēlies režīmu. Treniņam atļauj kameru.
 
 Pilna **lietotāja instrukcija**: [latviski](docs/LIETOTAJA_INSTRUKCIJA.md), [in English](docs/USER_GUIDE.md).
 
@@ -37,8 +44,8 @@ Automātiskajai mērķa noteikšanai vajag internetu, jo OpenCV.js tiek ielādē
 
 ## Dokumentācija
 
-- [Licences](docs/DRAYRAY_LICENCES.md)
-- [Izglītības režīma koncepcija](docs/DRAYRAY_IZGLITIBA.md)
+- [Autortiesības](AUTORTIESIBAS.md) un [licences](docs/DRAYRAY_LICENCES.md)
+- [Izglītības režīms](docs/DRAYRAY_IZGLITIBA.md)
 - [Versiju vēsture un numerācija](docs/DRAYRAY_VERSIJAS.md)
 - [Dizaina koncepcija](docs/DRAYRAY_DIZAINS.md)
 - [Neatrisinātie jautājumi](docs/DRAYRAY_NEATRISINATIE.md)
@@ -58,7 +65,7 @@ Automātiskajai mērķa noteikšanai vajag internetu, jo OpenCV.js tiek ielādē
 
 ## Atgriešanās pie iepriekšējām versijām
 
-0.14.0, kuras dizainu Jānis apstiprināja, ir `main` ierakstā `6a39011`.
+Apstiprinātās versijas ir `main` ierakstos: 0.15.0 ir `e71e888`, 0.14.0 ir `6a39011`.
 
 Versija pirms saskarnes maiņas ir zarā `atjaunosana-v0.13.0`:
 

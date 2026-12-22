@@ -10,6 +10,7 @@ Mērķis: līdz 2027. gada janvāra vidum stabila, praktiski aprobējama pamatve
 - Versija 0.13.0: statusi, kameras kļūdas, sesiju vadība, pauze, iestatījumu saglabāšana, izkārtojums, LV/EN.
 - Versija 0.14.0: vienota saskarne pēc [dizaina koncepcijas](DRAYRAY_DIZAINS.md).
 - Versija 0.15.0: stabilitāte, pieejamība, GitHub Actions testi, instrukcijas, licences, izglītības koncepcija.
+- Versija 0.16.0: režīmu izvēle, [izglītības režīms](DRAYRAY_IZGLITIBA.md) ar sešiem uzdevumiem, autortiesību un licenču uzskaite.
 
 ## 1. prioritāte: uzticama trāpījumu reģistrācija
 
@@ -33,6 +34,7 @@ Uzdevuma apraksts: [nākamais uzdevums](DRAYRAY_NAKAMAIS_UZDEVUMS.md). Katrai k�
 ## 3. prioritāte: fiziskā pārbaude
 
 - [Testu plāna](DRAYRAY_TEST_PLAN.md) F daļa ar īstu kameru un aprīkojumu.
+- Izglītības režīms ar īstu interaktīvo tāfeli, planšeti un telefonu (E daļa).
 - Atrasto kļūdu labošana un atkārtota pārbaude.
 - Pamatversijas atzīme GitHub.
 
@@ -45,7 +47,7 @@ Uzdevuma apraksts: [nākamais uzdevums](DRAYRAY_NAKAMAIS_UZDEVUMS.md). Katrai k�
 1. Sesiju vēsture un eksports.
 2. Otrs ekrāns projektoram vai tāfelei.
 3. No vecajām versijām: spoguļošana, balss komandas, kustīgie mērķi.
-4. Izglītības režīms bez lāzera ([koncepcija](DRAYRAY_IZGLITIBA.md)); var sākt arī agrāk, jo nav atkarīgs no K1–K6.
+4. ~~Izglītības režīms bez lāzera~~ izdarīts versijā 0.16.0. Tālāk: izmēģinājums stundā ar skolotāju un labojumi pēc tā.
 5. Telefoni ar QR savienošanu.
 6. Tāfeles pārlūka režīms.
 7. Elektroniskie mērķi.
