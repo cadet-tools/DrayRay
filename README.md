@@ -5,6 +5,8 @@ Pārlūkā darbināma platforma ar diviem režīmiem:
 - **Treniņš:** kamera atrod mērķi un lāzera punktu, programma skaita punktus.
 - **Izglītība:** seši mācību uzdevumi tāfelei, planšetei vai datoram. Kamera, lāzers un internets nav vajadzīgi.
 
+**[Atvērt izstrādes demonstrāciju](https://cadet-tools.github.io/DrayRay/)** pārlūkā vai telefonā. Kamera un šāvieni tajā ir imitēti ([kā tā darbojas](docs/DRAYRAY_DEMONSTRACIJA.md)).
+
 Autors: Jānis Eglis. © 2025–2026 Jānis Eglis. Visas tiesības aizsargātas. Atvērtā pirmkoda licences nav ([autortiesības](AUTORTIESIBAS.md)); ārējās bibliotēkas un resursi saglabā to attiecīgās licences ([saraksts](docs/DRAYRAY_LICENCES.md)).
 
 **Aktīvā versija: 0.16.0**, mape [`app/`](app/). Tā balstās uz D3, ko Jānis 2026-12-22 apstiprināja par pamatversiju. Izstrāde notiek tikai šajā mapē; `legacy/` ir nemainīts atsauces materiāls.
@@ -36,6 +38,7 @@ Automātiskajai mērķa noteikšanai vajag internetu, jo OpenCV.js tiek ielādē
 | Mape | Saturs |
 |---|---|
 | `app/` | Aktīvā izstrādes versija |
+| `demo/` | Publiskās demonstrācijas salikšana un imitētā kamera |
 | `legacy/` | Vēsturiskās versijas P0–D2, nemainītas |
 | `design/` | Logotipi un dizaina maketi |
 | `tests/audits/` | Testi ar imitētu kameru |

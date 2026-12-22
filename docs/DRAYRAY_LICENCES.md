@@ -21,7 +21,7 @@ Stāvoklis 2026-12-22. Saraksta pilnīgumu pārbauda `tests/audits/licences.cjs`
 
 | Kas | Kur | Avots un autors | Licence | Kas jāievēro |
 |---|---|---|---|---|
-| OpenCV.js | Ielādē no `https://docs.opencv.org`, projektā nav | OpenCV | [Apache-2.0](https://opencv.org/license/) (no versijas 4.5.0) | Ja to iekļaus projektā, jāpievieno licences teksts un paziņojumi |
+| OpenCV.js | Ielādē no `https://docs.opencv.org`, projektā nav | OpenCV | [Apache-2.0](https://opencv.org/license/) (no versijas 4.5.0) | Ja to iekļaus projektā, jāpievieno licences teksts un paziņojumi. [Publiskajā demonstrācijā](DRAYRAY_DEMONSTRACIJA.md) ir kopija no `@techstark/opencv-js` ar licences tekstu `vendor/opencv-LICENSE.txt` |
 | Inter: `inter-latin-wght-normal.woff2`, `inter-latin-ext-wght-normal.woff2` | `app/assets/fonts/` | The Inter Project Authors | SIL OFL 1.1, teksts failā `LICENSE-Inter.txt` | Licences fails paliek blakus fontam; fontu nedrīkst pārdot atsevišķi |
 | Oswald: `oswald-latin-wght-normal.woff2`, `oswald-latin-ext-wght-normal.woff2` | `app/assets/fonts/` | The Oswald Project Authors | SIL OFL 1.1, teksts failā `LICENSE-Oswald.txt` | Tas pats |
 | Logotips `dryray-logo.png` un zīme `dr-mark.png` | `app/assets/` | Jānis Eglis | © Jānis Eglis | Nemaina rakstību, proporcijas un elementus |

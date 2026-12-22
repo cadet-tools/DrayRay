@@ -5,7 +5,7 @@
 | Datums | Lēmums | Pamatojums | Kas pieņēma |
 |---|---|---|---|
 | 2026-12-22 | Repozitorijs pagaidām ir publisks | Private tiks izvērtēts pirms komercializācijas | Jānis |
-| 2026-12-22 | GitHub Pages un publiska izvietošana netiek ieslēgta | Projekta pamatnoteikums | Jānis |
+| 2026-12-22 | GitHub Pages un publiska izvietošana netiek ieslēgta (**atcelts**, skat. tabulas beigas) | Projekta pamatnoteikums | Jānis |
 | 2026-12-22 | D3 ir turpmākās izstrādes pamatversija | Pilnīgākais funkciju kopums, detekcija kā V5 | Jānis |
 | 2026-12-22 | V5 šāvēju logi ir paraugs nākotnes saskarnei | Punkti un statuss labi salasāmi | Jānis |
 | 2026-12-22 | D3 šūnu sākuma ekrāns un LV/EN paliek | Projekta prasība | Jānis |
@@ -35,6 +35,8 @@
 | 2026-12-22 | Programma tīklā redzama tikai pēc atsevišķas komandas `npm run tikls` | Planšetēm un tāfelēm bez publiskas izvietošanas | Izstrāde |
 | 2026-12-22 | Grupas atbild pēc kārtas, otru pieskārienu ignorē | Ne visas tāfeles atšķir vairākus pieskārienus | Izstrāde |
 | 2026-12-22 | Skolēnu rezultātus nesaglabā, saglabā tikai izvēles un skolotāja jautājumus | Datu aizsardzība; jautājums I-3 paliek atvērts | Izstrāde |
+| 2026-12-22 | [Publiskā izstrādes demonstrācija](DRAYRAY_DEMONSTRACIJA.md) GitHub Pages, automātiski no `main` | Jāņa prasība; atceļ agrāko aizliegumu | Jānis |
+| 2026-12-22 | Demonstrācijā kamera un šāvieni ir imitēti, `app/` nemainās | Telefonā jāstrādā bez aprīkojuma | Izstrāde |
 
 ## Neatrisinātie jautājumi
 

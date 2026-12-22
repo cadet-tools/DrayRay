@@ -2,6 +2,10 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRAYRAY_VERSIJAS.md](docs/DRAYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRAYRAY_AUDIT.md) punkti.
 
+## Bez versijas – 2026-12-22
+
+- [Publiskā izstrādes demonstrācija](docs/DRAYRAY_DEMONSTRACIJA.md) GitHub Pages ar imitētu kameru un šāvieniem. To automātiski publicē no `main`. Programma `app/` nav mainīta.
+
 ## [0.16.0] – 2026-12-22
 
 Izglītības režīms, kas strādā bez lāzera, kameras un interneta. Treniņa funkcijas un trāpījumu uztveršana nav mainītas. Pārbaudīts tikai pārlūkā ar skārienekrāna emulāciju un imitētu kameru.

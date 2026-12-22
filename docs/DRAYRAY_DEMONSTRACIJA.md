@@ -1,0 +1,28 @@
+# Publiskā izstrādes demonstrācija
+
+Adrese: <https://cadet-tools.github.io/DrayRay/>
+
+Tā ir **izstrādes demonstrācija**, nevis gatavs produkts. To katras lapas augšā rāda dzeltena josla latviski vai angliski. Demonstrācija neapstiprina fiziskā simulatora gatavību; K1–K6 un aprīkojuma jautājumi paliek [neatrisināto sarakstā](DRAYRAY_NEATRISINATIE.md).
+
+## Kas tajā darbojas
+
+| Daļa | Demonstrācijā |
+|---|---|
+| Sākuma ekrāns, navigācija, iestatījumi, LV/EN, mērķu druka | Tā pati programma, kas `app/` |
+| Treniņš | Īstā programma ar **imitētu kameru**. Attēlā ir zīmēti drukas mērķi, un pēc „Sākt” šāvieni rodas paši |
+| Izglītības režīms | Pilnībā, bez imitācijas |
+
+Īsto kameru demonstrācija neprasa. Node.js serveris, lāzers un cits aprīkojums nav vajadzīgi. Izvēles saglabājas tikai skatītāja pārlūkā. Mērķu atpazīšana (OpenCV.js, ap 10 MB) ielādējas treniņa režīmā no tās pašas adreses, tāpēc pirmā reize telefonā var ilgt dažas sekundes.
+
+Imitētajiem mērķiem ir maigāks kontrasts nekā drukātajiem, jo pie dažiem izmēriem pilns kontrasts izraisa K1 un šāvienus neieskaita. Imitētā kamera arī „atbalsta” manuālu ekspozīciju, citādi IR profils punktus neieskaita (K2). Tāpēc demonstrācijas rezultāti neko nepasaka par īstu kameru un lāzeru.
+
+## Kā tā tiek publicēta
+
+1. Izmaiņas nonāk `main` zarā.
+2. `.github/workflows/demonstracija.yml` ar `demo/build.cjs` saliek vietni no `app/` un pievieno `demo/demo.js`. Mapē `app/` nekas nemainās.
+3. `tests/audits/demo.cjs` pārbauda vietējo kopiju Chromium un WebKit pārlūkā sešos ekrāna izmēros. Ja kaut kas neizdodas, publicēšana nenotiek.
+4. GitHub Pages publicē vietni, un tā pati pārbaude atver publisko adresi.
+
+Ierīces pārbaudēs ir emulētas. Vietējā pārbaude: `cd tests/audits && npm ci && node demo.cjs`.
+
+Lai publicēšanu apturētu, [Pages iestatījumos](https://github.com/cadet-tools/DrayRay/settings/pages) izvēlies „Unpublish site” vai izslēdz darbplūsmu „Demonstrācija”.
