@@ -4,6 +4,9 @@ import { calibrationFromMarkers, drawDetectedMarkers } from './aruco-opencv.js';
 import { detectLaserInRegion, drawDetectionMask, measureRegionLight, buildRegionGrid, findDeltaSpot, analyzeSpotAt } from './laser.js';
 import { scoreOf, groupStats, seriesSummary } from './scoring.js';
 import { drawDigitalTarget, drawShotTraces } from './digitalTarget.js';
+import { icon } from './dom.js';
+import { confirmAction, toast } from './ui.js';
+import { num, onLang, put, putAttr, putRaw, t, translate } from './i18n.js';
 
 const TRACE_MIN_DIST = 0.0006;
 const TRACE_MAX_POINTS = 500;
@@ -22,16 +25,11 @@ function adaptiveViewAlpha(jump) {
   return 0.1;
 }
 
-// Canvas tekstiem: tulkojums, ja ieslēgta EN valoda.
-const tr = (text) => (window.DRYRAY_I18N && window.DRYRAY_I18N.tr ? window.DRYRAY_I18N.tr(text) : text);
+// Dalībnieku krāsas. Tās apzināti atšķiras no statusu krāsām (zaļa, dzeltena, sarkana),
+// un blakus vienmēr ir arī numurs.
+export const SHOOTER_COLORS = ['#35c6e8', '#a78bfa', '#f472b6', '#c6e34f'];
 
-// Raksta DOM tikai tad, ja teksts mainījies. Tulkotājs LV tekstu glabā __lv laukā.
-function setText(node, text) {
-  const shown = node.__en !== undefined && node.textContent === node.__en ? node.__lv : node.textContent;
-  if (shown !== text) node.textContent = text;
-}
-
-const SHOOTER_COLORS = ['#36d399', '#1f9bff', '#ffb020', '#ff6b6b'];
+const FIRE = 'fire'; // atskaites beigas; tekstu izvēlas i18n
 
 const STATE = {
   IDLE: 'idle',
@@ -45,10 +43,11 @@ const STATE = {
 };
 
 export class Shooter {
-  constructor({ index, camera, target, settings, audio, onFinish, onState, onRetryCamera }) {
+  constructor({ index, name, camera, target, settings, audio, onFinish, onState, onRetryCamera }) {
     this.index = index;
+    this.name = name;              // dalībnieka vārds vai ''
     this.camera = camera;
-    this.target = target;          // { name, ids }
+    this.target = target;          // { ids }
     this.settings = settings;      // koplietots iestatījumu objekts
     this.audio = audio;
     this.onFinish = onFinish;
@@ -104,72 +103,66 @@ export class Shooter {
     root.style.setProperty('--sh', this.color);
 
     root.innerHTML = `
-      <div class="shooter-head">
-        <div class="title">
+      <div class="shooter-body">
+        <header class="shooter-head">
           <span class="badge">${this.index}</span>
-          <div>
-            <div class="name">Šāvējs ${this.index}</div>
-            <div class="sub"></div>
+          <div class="who">
+            <h2 class="name"></h2>
+            <div class="phase"></div>
           </div>
-        </div>
-        <div class="head-ctl">
-          <div class="target-picker">
-            <select class="target-select" title="Kuru mērķi (ArUco kodus) šis logs uztver" aria-label="Izvēlēties mērķi"></select>
-          </div>
-          <button class="mode-toggle ghost" type="button"></button>
-        </div>
-      </div>
-      <div class="view-wrap">
+          <button class="icon details-toggle" type="button" aria-expanded="false" data-i18n-attr="title:win.details;aria-label:win.details">${icon('gear')}</button>
+          <button class="icon fullscreen-toggle" type="button" data-i18n-attr="title:win.fullscreen;aria-label:win.fullscreen">${icon('full')}</button>
+        </header>
         <div class="view-target">
           <canvas class="view"></canvas>
-          <button class="frame-icon fullscreen-toggle" type="button" title="Atvērt šo šāvēja logu pilnekrānā" aria-label="Pilnekrāns">⛶</button>
-          <div class="phase"></div>
-          <button class="cam-retry primary hidden" type="button">Atjaunot kameru</button>
-          <div class="result-badge"></div>
-          <div class="light-hud" title="Gaismas līmenis mērķa zonā">
-            <span class="lh-peak">Pīķis —</span>
-            <span class="lh-bg">Fons —</span>
+          <button class="cam-retry hidden" type="button" data-i18n="cam.retry"></button>
+          <div class="light-hud" data-i18n-attr="title:light.title">
             <span class="lh-state"></span>
+            <span class="lh-peak"></span>
+            <span class="lh-bg"></span>
+          </div>
+          <div class="details hidden">
+            <label class="field"><span data-i18n="win.target"></span><select class="target-select"></select></label>
+            <div class="field"><span data-i18n="win.detection"></span><button class="mode-toggle" type="button"></button></div>
+            <div class="field"><span data-i18n="win.motion"></span><button class="trace-toggle" type="button"></button></div>
+            <dl><dt data-i18n="win.camera"></dt><dd class="cam-name"></dd><dt data-i18n="win.codes"></dt><dd class="codes"></dd></dl>
+            <p class="hint locked-note hidden" data-i18n="win.locked"></p>
           </div>
         </div>
-        <aside class="shot-catalog hidden">
-          <div class="catalog-head">
-            <div class="catalog-stat"><span>Šāvieni</span><b class="cat-rounds">0</b></div>
-            <div class="catalog-stat"><span>Kopā</span><b class="cat-total">0</b></div>
-            <div class="catalog-stat"><span>Laiks</span><b class="cat-time">0s</b></div>
+        <div class="side">
+          <div class="scoreboard">
+            <div class="stat stat--total"><span data-i18n="score.total"></span><b class="s-total">0</b></div>
+            <div class="stat"><span data-i18n="score.shots"></span><b class="s-shots">0 / 0</b></div>
+            <div class="stat"><span data-i18n="score.last"></span><b class="s-last">—</b></div>
+            <div class="stat"><span data-i18n="score.best"></span><b class="s-best">—</b></div>
+            <div class="stat"><span data-i18n="score.avg"></span><b class="s-avg">—</b></div>
           </div>
-          <div class="catalog-cols"><span>Šāviens</span><span>Punkti</span><span>Laiks</span></div>
-          <div class="catalog-body"></div>
-        </aside>
-      </div>
-      <div class="scoreboard">
-        <div class="stat"><span>Šāvieni</span><b class="s-shots">0 / 0</b></div>
-        <div class="stat"><span>Pēdējais</span><b class="s-last">—</b></div>
-        <div class="stat"><span>Kopā</span><b class="s-total">0</b></div>
-        <div class="stat"><span>Labākais</span><b class="s-best">—</b></div>
-      </div>
-      <div class="shot-strip"></div>
-      <div class="shooter-controls">
-        <button class="start primary" type="button">Sākt</button>
-        <button class="pause-toggle ghost hidden" type="button">Pauze</button>
-        <button class="arm-toggle ghost" type="button" title="Atļaut šaut sagatavošanās režīmā bez Sākt">Ieroči</button>
-        <button class="trace-toggle ghost on" type="button" title="Rādīt vai paslēpt noviržu trases">Novirzes</button>
-        <button class="restart ghost" type="button">Restartēt</button>
+          <div class="shot-strip"></div>
+          <div class="shot-catalog hidden">
+            <div class="catalog-cols"><span data-i18n="score.shot"></span><span data-i18n="score.points"></span><span data-i18n="score.time"></span></div>
+            <div class="catalog-body"></div>
+            <div class="cat-time"></div>
+          </div>
+          <div class="shooter-controls">
+            <button class="start go solo" type="button"></button>
+            <button class="pause-toggle solo hidden" type="button"></button>
+            <button class="arm-toggle" type="button" data-i18n-attr="title:win.testTitle"></button>
+            <button class="restart solo" type="button" data-i18n="one.restart"></button>
+          </div>
+        </div>
       </div>
     `;
 
     this.root = root;
-    this.viewWrap = root.querySelector('.view-wrap');
     this.canvas = root.querySelector('.view');
     this.catalogEl = root.querySelector('.shot-catalog');
     this.catalogBody = root.querySelector('.catalog-body');
-    this.catRounds = root.querySelector('.cat-rounds');
-    this.catTotal = root.querySelector('.cat-total');
     this.catTime = root.querySelector('.cat-time');
     this.ctx = this.canvas.getContext('2d');
-    this.subEl = root.querySelector('.sub');
+    this.nameEl = root.querySelector('.name');
+    this.detailsEl = root.querySelector('.details');
+    this.detailsBtn = root.querySelector('.details-toggle');
     this.phaseEl = root.querySelector('.phase');
-    this.resultBadge = root.querySelector('.result-badge');
     this.lightHud = root.querySelector('.light-hud');
     this.lhPeak = root.querySelector('.lh-peak');
     this.lhBg = root.querySelector('.lh-bg');
@@ -188,15 +181,18 @@ export class Shooter {
     this.elLast = root.querySelector('.s-last');
     this.elTotal = root.querySelector('.s-total');
     this.elBest = root.querySelector('.s-best');
+    this.elAvg = root.querySelector('.s-avg');
 
-    TARGET_CONFIG.targets.forEach((t, i) => {
+    if (this.name) putRaw(this.nameEl, this.name); else put(this.nameEl, 'person.n', { n: this.index });
+    TARGET_CONFIG.targets.forEach((_, i) => {
       const o = document.createElement('option');
       o.value = String(i);
-      o.textContent = t.name;
+      put(o, 'target.n', { n: i + 1 });
       if (i === this.targetIndex) o.selected = true;
       this.targetSelect.appendChild(o);
     });
 
+    translate(root);
     this._updateModeBtn();
     this._updateArmBtn();
     this._updateTraceBtn();
@@ -210,12 +206,18 @@ export class Shooter {
   }
 
   _updateSub() {
-    const cam = this.camera.label ? this.shortLabel(this.camera.label) : 'kamera';
-    this.subEl.textContent = `ID ${this._idList().join('/')} · ${cam}`;
+    const cam = this.root.querySelector('.cam-name');
+    if (this.camera.label) putRaw(cam, this.camera.label); else put(cam, 'camera.default');
+    this.root.querySelector('.codes').textContent = this._idList().join(' / ');
   }
 
-  shortLabel(s) {
-    return s.length > 18 ? s.slice(0, 16) + '…' : s;
+  // Vārds paziņojumiem: dalībnieka ierakstītais vai „Dalībnieks 2”.
+  get _label() { return this.name || t('person.n', { n: this.index }); }
+
+  _toggleDetails(open = this.detailsEl.classList.contains('hidden')) {
+    this.detailsEl.classList.toggle('hidden', !open);
+    this.detailsBtn.classList.toggle('on', open);
+    this.detailsBtn.setAttribute('aria-expanded', String(open));
   }
 
   _bind() {
@@ -230,14 +232,17 @@ export class Shooter {
     });
     this.armBtn.addEventListener('click', () => this._toggleArm());
     this.traceBtn.addEventListener('click', () => this._toggleTraces());
-    this.restartBtn.addEventListener('click', () => { this.audio.click(); this.restart(); });
+    this.restartBtn.addEventListener('click', () => { this.audio.click(); this._requestRestart(); });
+    this.detailsBtn.addEventListener('click', () => { this.audio.click(); this._toggleDetails(); });
     this.modeBtn.addEventListener('click', () => { this.audio.click(); this.toggleMode(); });
     if (this.fullscreenBtn) this.fullscreenBtn.addEventListener('click', () => { this.audio.click(); this.toggleFullscreen(); });
     this.targetSelect.addEventListener('change', () => {
       this.audio.click();
       this.changeTarget(Number(this.targetSelect.value));
     });
-    this.canvas.addEventListener('click', (e) => this._onCanvasClick(e));
+    this.canvas.addEventListener('click', (e) => { this._toggleDetails(false); this._onCanvasClick(e); });
+    // Skaitļi un nosaukumi, ko raksta programma, jāatjauno arī pēc valodas maiņas.
+    this._offLang = onLang(() => { this._refreshScore(); this.render(); });
     this.canvas.addEventListener('mousemove', (e) => this._onCanvasHover(e));
     this.canvas.addEventListener('mouseleave', () => this._setHighlight(-1));
   }
@@ -271,8 +276,7 @@ export class Shooter {
   _notify() { if (this.onState) this.onState(this); }
 
   _updateModeBtn() {
-    this.modeBtn.textContent = this.mode === 'auto' ? 'Auto' : 'Man.';
-    this.modeBtn.classList.toggle('on', this.mode === 'auto');
+    put(this.modeBtn, this.mode === 'auto' ? 'common.auto' : 'common.manual');
   }
 
   toggleMode() {
@@ -691,37 +695,35 @@ export class Shooter {
     this.lightHud.classList.add('show');
     const peak = Math.round(L.peak || 0);
     const bg = Math.round(L.background != null ? L.background : (L.avg || 0));
-    this.lhPeak.textContent = `Pīķis ${peak}`;
-    this.lhBg.textContent = `Fons ${bg}`;
+    put(this.lhPeak, 'light.peak', { n: peak });
+    put(this.lhBg, 'light.bg', { n: bg });
 
     const thr = this._effectiveThreshold();
     const contrast = L.localContrast != null ? L.localContrast : (peak - bg);
-    let state = '', cls = 'ok';
+    let state = 'light.ok', cls = 'ok';
     const glareArea = this.settings.glareAreaLimit ?? 0.10;
     const glareCtr = this.settings.glareContrastMin ?? 30;
     const spotMax = this.settings.spotSizeMax ?? 0.18;
     const spotPct = Math.round((L.spotFrac || 0) * 100);
     const live = this.state === STATE.LIVE || this.state === STATE.ARMED;
-    if (L.delta != null) this.lhPeak.textContent = `Pīķis ${peak} · Δ${Math.round(L.delta)}`;
+    if (L.delta != null) put(this.lhPeak, 'light.peak', { n: `${peak} · Δ${Math.round(L.delta)}` });
     // IR režīmā parāda, pa kuru kanālu pašlaik detektē (auto izvēlas) — palīdz saprast fonu.
     if (this.settings.cameraProfile === 'ir' && this.camera) {
-      const ch = { green: 'zaļš', min: 'min', max: 'pilns' }[this.camera.activeIrChannel] || this.camera.activeIrChannel;
-      this.lhBg.textContent = `Fons ${bg} · kanāls: ${ch}`;
+      const ch = { green: 'light.chGreen', min: 'light.chMin' }[this.camera.activeIrChannel] || 'light.chMax';
+      put(this.lhBg, 'light.bgChannel', { n: bg, ch: t(ch) });
     }
-    if (this._lastLaser && this._lastLaser.detected) { state = 'Lāzers noķerts'; cls = 'ok'; }
-    else if ((L.brightFrac || 0) > glareArea) { state = '⚠ Pārāk gaišs fons'; cls = 'bad'; }
+    if (this._lastLaser && this._lastLaser.detected) { state = 'light.caught'; cls = 'ok'; }
+    else if ((L.brightFrac || 0) > glareArea) { state = 'light.tooBright'; cls = 'bad'; }
     else if (L.oversized || ((L.spotFrac || 0) > spotMax && peak >= thr)) {
-      state = `⚠ Punkts pārāk liels (${spotPct}%)`; cls = 'warn';
+      state = 'light.tooLarge'; cls = 'warn';
     }
     else if (live && L.delta != null && L.delta < Math.max(14, Math.round(glareCtr * 0.6))) {
-      state = 'Gaida lāzeri'; cls = 'muted';
+      state = 'light.waiting'; cls = 'muted';
     }
     else if (live && contrast < glareCtr && L.delta == null) {
-      state = '⚠ Atspīdums (vājš kontrasts)'; cls = 'warn';
+      state = 'light.glare'; cls = 'warn';
     }
-    else if (this.state === STATE.ARMED) { state = 'Sagatavošanās — šauj!'; cls = 'ok'; }
-    else { state = this.state === STATE.LIVE ? 'Šauj!' : 'Gatavs'; cls = 'ok'; }
-    this.lhState.textContent = state;
+    put(this.lhState, state, { n: spotPct });
     this.lightHud.dataset.s = cls;
   }
 
@@ -777,17 +779,19 @@ export class Shooter {
 
   _updateStartBtn() {
     const active = this.isActive;
-    setText(this.startBtn, active ? 'Stop' : 'Sākt');
-    this.startBtn.classList.toggle('primary', !active);
-    this.startBtn.classList.toggle('stop', active);
-    // Sērijas laikā „Ieroči” vietā ir „Pauze”; mērķi un režīmu tad mainīt nevar.
+    put(this.startBtn, active ? 'win.stop' : 'win.start');
+    this.startBtn.classList.toggle('go', !active);
+    this.startBtn.classList.toggle('danger', active);
+    // Sērijas laikā testa vietā ir pauze; mērķi un noteikšanu tad mainīt nevar.
     const pausable = this.isLive || this.isPaused;
     this.pauseBtn.classList.toggle('hidden', !pausable);
     this.armBtn.classList.toggle('hidden', pausable);
-    setText(this.pauseBtn, this.isPaused ? 'Turpināt' : 'Pauze');
-    this.pauseBtn.classList.toggle('on', this.isPaused);
+    this.armBtn.disabled = this.state !== STATE.READY && this.state !== STATE.ARMED;
+    put(this.pauseBtn, this.isPaused ? 'one.resume' : 'one.pause');
     this.targetSelect.disabled = active;
     this.modeBtn.disabled = active;
+    this.root.querySelector('.locked-note').classList.toggle('hidden', !active);
+    this.root.dataset.state = this.camera.error ? 'error' : this.state;
     this.camRetryBtn.classList.toggle('hidden', !this.camera.error);
     this.camRetryBtn.disabled = !!this.camera.retrying;
   }
@@ -808,7 +812,7 @@ export class Shooter {
 
   resume() {
     if (this.state !== STATE.PAUSED) return;
-    if (!this.camera.ready) { this._flashPhase('Vispirms atjauno kameru'); return; }
+    if (!this.camera.ready) { toast('toast.cameraFirst', 'warn', { name: this._label }); return; }
     const now = performance.now();
     const gap = now - (this._pausedAt || now);
     if (this._liveStartTime != null) this._liveStartTime += gap;
@@ -835,13 +839,12 @@ export class Shooter {
   dispose() {
     this._countdownGen += 1;
     this.state = STATE.IDLE;
+    this._offLang();
   }
 
   _updateTraceBtn() {
-    this.traceBtn.classList.toggle('on', this.showTraces);
-    this.traceBtn.title = this.showTraces
-      ? 'Noviržu trases ir redzamas — klikšķis, lai paslēptu'
-      : 'Noviržu trases ir paslēptas — klikšķis, lai rādītu';
+    this.traceBtn.setAttribute('aria-pressed', String(this.showTraces));
+    put(this.traceBtn, this.showTraces ? 'win.on' : 'win.off');
   }
 
   _toggleTraces() {
@@ -854,14 +857,13 @@ export class Shooter {
   _updateArmBtn() {
     const armed = this.state === STATE.ARMED;
     this.armBtn.classList.toggle('on', armed);
-    this.armBtn.title = armed
-      ? 'Sagatavošanās režīms aktīvs — klikšķis, lai aizliegtu šaušanu'
-      : 'Atļaut šaut sagatavošanās režīmā bez Sākt';
+    this.armBtn.setAttribute('aria-pressed', String(armed));
+    put(this.armBtn, armed ? 'win.testOff' : 'win.test');
   }
 
   _toggleArm() {
     this.audio.click();
-    if (!this.H) { this._flashPhase('Nav kalibrēts'); return; }
+    if (!this.H) { toast('toast.notCalibrated', 'warn', { name: this._label }); return; }
     if (this.isActive || this.state === STATE.DONE) return;
     if (this.state !== STATE.ARMED && !this.camera.ready) return;
 
@@ -881,6 +883,7 @@ export class Shooter {
     }
     this._updateArmBtn();
     this.render();
+    this._notify();
   }
 
   _clearPrepShots() {
@@ -893,20 +896,36 @@ export class Shooter {
 
   _renderPrepScore() {
     const n = this.prepShots.length;
-    const sum = seriesSummary(this.prepShots);
-    this.elShots.textContent = `${n} sag.`;
-    this.elLast.textContent = n ? this.prepShots[n - 1].score : '—';
-    this.elTotal.textContent = sum.total;
-    this.elBest.textContent = n ? sum.best : '—';
+    put(this.elShots, 'score.testShots', { n });
+    this._renderTotals(this.prepShots);
+    this._renderStrip(this.prepShots, n);
+  }
 
-    this.stripEl.innerHTML = '';
-    this.prepShots.forEach((s, i) => {
+  _refreshScore() {
+    if (this.state === STATE.ARMED) this._renderPrepScore(); else this._renderScore();
+    if (this.state === STATE.DONE) this._renderCatalog();
+  }
+
+  _renderTotals(shots) {
+    const sum = seriesSummary(shots);
+    const n = shots.length;
+    this.elTotal.textContent = sum.total;
+    this.elLast.textContent = n ? shots[n - 1].score : '—';
+    this.elBest.textContent = n ? sum.best : '—';
+    this.elAvg.textContent = n ? num(sum.average, 1) : '—';
+  }
+
+  // Katram sērijas šāvienam sava vieta, lai uzreiz redz, cik vēl atlicis.
+  _renderStrip(shots, slots) {
+    this.stripEl.replaceChildren(...Array.from({ length: Math.max(slots, shots.length) }, (_, i) => {
       const chip = document.createElement('span');
-      chip.className = 'chip prep';
-      chip.textContent = s.score;
-      chip.title = `Sagatavošanās ${i + 1}: ${s.score} p.`;
-      this.stripEl.appendChild(chip);
-    });
+      const shot = shots[i];
+      chip.className = 'chip' + (shot ? (shot.score ? '' : ' miss') : ' empty') + (i === shots.length - 1 ? ' last' : '');
+      if (shot) { chip.textContent = shot.score; putAttr(chip, 'title', 'score.chip', { n: i + 1, p: shot.score }); }
+      return chip;
+    }));
+    const last = this.stripEl.children[shots.length - 1];
+    if (last) this.stripEl.scrollLeft = last.offsetLeft - this.stripEl.clientWidth / 2;
   }
 
   stopEarly() {
@@ -922,8 +941,8 @@ export class Shooter {
   }
 
   startSolo() {
-    if (!this.camera.ready) { this._flashPhase('Vispirms atjauno kameru'); return; }
-    if (!this.H) { this._flashPhase('Nav kalibrēts'); return; }
+    if (!this.camera.ready) { toast('toast.cameraFirst', 'warn', { name: this._label }); return; }
+    if (!this.H) { toast('toast.notCalibrated', 'warn', { name: this._label }); return; }
     if (this.isActive) return;
     if (this.state === STATE.DONE) {
       this._resetSession();
@@ -985,7 +1004,7 @@ export class Shooter {
 
   goLive() {
     if (this.state !== STATE.COUNTDOWN) return;
-    this.countLabel = 'UGUNI!';
+    this.countLabel = FIRE;
     this.state = STATE.LIVE;
     this.present = false;
     this._captureBackground(true);   // tīra fona atsauce tieši pirms šaušanas
@@ -996,7 +1015,7 @@ export class Shooter {
     this._traceWindowUntil = 0;
     this.render();
     this._notify();
-    setTimeout(() => { if (this.countLabel === 'UGUNI!') { this.countLabel = null; this.render(); } }, 900);
+    setTimeout(() => { if (this.countLabel === FIRE) { this.countLabel = null; this.render(); } }, 900);
   }
 
   _finish() {
@@ -1025,11 +1044,16 @@ export class Shooter {
     this._pendingHit = null;
     this._resultKey = '';
     this.shotCount = this.settings.shotCount;
-    this.viewWrap.classList.remove('has-catalog');
     this.catalogEl.classList.add('hidden');
+    this.stripEl.classList.remove('hidden');
     this.catalogBody.innerHTML = '';
     this._renderScore();
     this.state = this.H ? STATE.READY : STATE.IDLE;
+  }
+
+  async _requestRestart() {
+    if (this.isActive && !(await confirmAction({ title: 'dlg.restartTitle', text: 'dlg.restartText', ok: 'dlg.restartOk' }))) return;
+    this.restart();
   }
 
   restart() {
@@ -1040,24 +1064,13 @@ export class Shooter {
       this._updateArmBtn();
       this._renderScore();
       this.render();
+      this._notify();
       return;
     }
     this._resetSession();
     this._updateArmBtn();
     this.render();
     this._notify();
-  }
-
-  // Īss paziņojums; _updatePhaseText to nepārraksta, kamēr laiks nav beidzies.
-  _flashPhase(text) {
-    this._flashUntil = performance.now() + 1600;
-    this.phaseEl.textContent = text;
-    this.phaseEl.classList.add('flash');
-    setTimeout(() => {
-      if (performance.now() < this._flashUntil - 20) return;
-      this.phaseEl.classList.remove('flash');
-      this._updatePhaseText();
-    }, 1620);
   }
 
   // ---------- Renderēšana ----------
@@ -1138,10 +1151,10 @@ export class Shooter {
       ctx.fillStyle = '#0c1011';
       ctx.fillRect(0, 0, W, Hh);
       ctx.fillStyle = '#7d8e88';
-      ctx.font = `${Math.max(11, W / 26)}px ui-monospace, monospace`;
+      ctx.font = `${Math.max(11, W / 26)}px Inter, sans-serif`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText(tr(this.camera.error ? 'Nav kameras attēla' : 'Gaida kameru…'), W / 2, Hh / 2);
+      ctx.fillText(t(this.camera.error ? 'cam.noImage' : 'cam.waiting'), W / 2, Hh / 2);
     }
 
     // Detektēšanas risks maska — vienmēr, kur mērķis kalibrēts (tie paši sliekšņi kā šāvienam).
@@ -1249,7 +1262,7 @@ export class Shooter {
       ctx.arc(c.x, c.y, 8, 0, Math.PI * 2);
       ctx.fill();
       ctx.fillStyle = '#0c1011';
-      ctx.font = 'bold 11px ui-monospace, monospace';
+      ctx.font = 'bold 11px Inter, sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText(String(i + 1), c.x, c.y);
@@ -1343,20 +1356,19 @@ export class Shooter {
     ctx.save();
     ctx.fillStyle = 'rgba(0,0,0,.35)';
     ctx.fillRect(0, 0, W, Hh);
-    ctx.fillStyle = this.countLabel === 'UGUNI!' ? '#36d399' : '#fff';
-    ctx.font = `bold ${this.countLabel === 'UGUNI!' ? W / 7 : W / 4}px ui-monospace, monospace`;
+    const fire = this.countLabel === FIRE;
+    ctx.fillStyle = fire ? '#35c486' : '#fff';
+    ctx.font = `600 ${Math.min(Hh * 0.6, fire ? W / 6 : W / 3)}px Oswald, "Arial Narrow", sans-serif`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    let _lbl = String(this.countLabel);
-    if (_lbl === 'UGUNI!' && window.DRYRAY_I18N && window.DRYRAY_I18N.get() === 'en') _lbl = 'FIRE!';
-    ctx.fillText(_lbl, W / 2, Hh / 2);
+    ctx.fillText(fire ? t('phase.fire') : String(this.countLabel), W / 2, Hh / 2);
     ctx.restore();
   }
 
   _renderResults() {
     this._syncCanvasSize();
-    this.viewWrap.classList.add('has-catalog');
     this.catalogEl.classList.remove('hidden');
+    this.stripEl.classList.add('hidden');
     // render() tiek saukts katrā kadrā; pārzīmē tikai tad, ja kaut kas mainījies.
     this._syncCanvasSize();
     const key = [this.canvas.width, this.canvas.height, this.shots.length, this._highlightShot, this.showTraces, document.documentElement.lang].join('|');
@@ -1364,8 +1376,6 @@ export class Shooter {
     if (!this._resultKey) this._renderCatalog();
     this._resultKey = key;
     this._drawResultTarget();
-    setText(this.resultBadge, 'PABEIGTS');
-    this.resultBadge.classList.add('show');
   }
 
   _drawResultTarget() {
@@ -1380,11 +1390,8 @@ export class Shooter {
   }
 
   _renderCatalog() {
-    const sum = seriesSummary(this.shots);
     const totalTime = this.shots.reduce((s, x) => s + (x.time || 0), 0);
-    this.catRounds.textContent = String(this.shots.length);
-    this.catTotal.textContent = String(sum.total);
-    this.catTime.textContent = `${totalTime.toFixed(2)}s`;
+    put(this.catTime, 'score.timeTotal', { s: num(totalTime, 2) });
 
     this.catalogBody.innerHTML = '';
     this.shots.forEach((shot, i) => {
@@ -1392,9 +1399,9 @@ export class Shooter {
       row.className = 'catalog-row' + (i === this._highlightShot ? ' hi' : '') + (!shot.score ? ' miss' : '');
       row.dataset.idx = String(i);
       row.innerHTML = `
-        <span class="cat-round"><b>${i + 1}</b></span>
+        <span>${i + 1}</span>
         <span class="cat-score">${shot.score}</span>
-        <span class="cat-time">${(shot.time || 0).toFixed(2)}s</span>
+        <span>${num(shot.time || 0, 2)} s</span>
       `;
       row.addEventListener('mouseenter', () => this._setHighlight(i));
       row.addEventListener('mouseleave', () => this._setHighlight(-1));
@@ -1426,80 +1433,45 @@ export class Shooter {
   }
 
   _renderScore() {
-    const sum = seriesSummary(this.shots);
-    this.elShots.textContent = `${this.shots.length} / ${this.shotCount}`;
-    this.elLast.textContent = this.shots.length ? this.shots[this.shots.length - 1].score : '—';
-    this.elTotal.textContent = sum.total;
-    this.elBest.textContent = this.shots.length ? sum.best : '—';
+    putRaw(this.elShots, `${this.shots.length} / ${this.shotCount}`);
+    this._renderTotals(this.shots);
+    this._renderStrip(this.shots, this.shotCount);
+  }
 
-    this.stripEl.innerHTML = '';
-    this.shots.forEach((s, i) => {
-      const chip = document.createElement('span');
-      chip.className = 'chip';
-      chip.textContent = s.score;
-      chip.title = `Šāviens ${i + 1}: ${s.score} p.`;
-      this.stripEl.appendChild(chip);
-    });
+  // Loga statuss: [teksta atslēga, veids, parametri]. Veids: '' | live | ok | warn | bad.
+  _phaseNow() {
+    const n = this.shots.length, of = this.shotCount;
+    if (this.state === STATE.DONE) {
+      const g = n >= 2 ? groupStats(this.shots, this.settings.calibrationWidthCm) : null;
+      return g ? ['phase.doneGroup', 'ok', { mm: g.mm.toFixed(0) }] : ['phase.done', 'ok'];
+    }
+    // Bez kameras „Gatavs” būtu maldinošs. Rezultātus gan rāda arī tad.
+    if (!this.camera.ready) {
+      if (this.isPaused) return ['phase.pausedNoCam', 'bad', { n, of }];
+      if (this.camera.retrying) return ['status.reconnecting', ''];
+      return this.camera.error ? ['cam.noImage', 'bad'] : ['cam.waiting', ''];
+    }
+    switch (this.state) {
+      case STATE.CALIBRATING: return ['phase.corner', 'warn', { n: this.calPts.length + 1 }];
+      case STATE.READY: return ['phase.ready', 'ok'];
+      case STATE.ARMED: return ['phase.test', '', { n: this.prepShots.length }];
+      case STATE.COUNTDOWN: return ['phase.countdown', 'live'];
+      case STATE.LIVE: return ['phase.live', 'live', { n, of }];
+      case STATE.PAUSED: return ['phase.paused', 'warn', { n, of }];
+      default: {
+        if (this.mode === 'manual') return ['phase.click', 'warn'];
+        const found = this._idList().filter((id) => this.camera.markers.some((m) => m.id === id)).length;
+        if (!found) return ['phase.notFound', 'warn'];
+        return found < 4 ? ['phase.partial', 'warn', { n: found }] : ['phase.found', ''];
+      }
+    }
   }
 
   _updatePhaseText() {
-    if (this._flashUntil && performance.now() < this._flashUntil) return;
-    const widthCm = this.settings.calibrationWidthCm;
-    let text = '';
-    let warn = false;
-    switch (this.state) {
-      case STATE.IDLE:
-        if (this.mode === 'auto') {
-          const found = this._idList().filter((id) => this.camera.markers.some((m) => m.id === id)).length;
-          if (found === 0) {
-            text = `⚠ Mērķis nav atrasts · ${this.target.name} (${this._idList().join('/')})`;
-            warn = true;
-          } else if (found < 4) {
-            text = `Meklē ${this.target.name}: kodi ${found}/4 (${this._idList().join('/')})`;
-            warn = true;
-          } else {
-            text = `Atrasts ${this.target.name}: kodi 4/4`;
-          }
-        } else {
-          text = 'Klikšķini 4 mērķa stūrus';
-        }
-        break;
-      case STATE.CALIBRATING:
-        text = `Stūris ${this.calPts.length + 1} / 4`;
-        break;
-      case STATE.READY:
-        text = this.prepShots.length
-          ? `Gatavs · ${this.prepShots.length} sagatavošanās šāv. — spied „Sākt” vai „Restartēt”`
-          : `Gatavs · ${this.target.name} — spied „Sākt”`;
-        break;
-      case STATE.ARMED:
-        text = `Sagatavošanās · ${this.prepShots.length} šāv. — var šaut bez Sākt`;
-        break;
-      case STATE.COUNTDOWN:
-        text = 'Atskaite…';
-        break;
-      case STATE.LIVE:
-        text = `Šauj! ${this.shots.length}/${this.shotCount}`;
-        break;
-      case STATE.PAUSED:
-        text = `Pauze ${this.shots.length}/${this.shotCount}`;
-        warn = true;
-        break;
-      case STATE.DONE: {
-        const g = this.shots.length >= 2 ? groupStats(this.shots, widthCm) : null;
-        text = g ? `Grupa: ${g.mm.toFixed(0)} mm` : 'Pabeigts';
-        break;
-      }
-    }
-    // Bez kameras „Gatavs” būtu maldinošs. Rezultātus gan rāda arī tad.
-    if (this.state !== STATE.DONE && !this.camera.ready) {
-      text = this.camera.retrying ? 'Atjauno kameru…' : (this.camera.error ? 'Nav kameras attēla' : 'Gaida kameru…');
-      if (this.isPaused) text = `Pauze ${this.shots.length}/${this.shotCount} · nav kameras`;
-      warn = !!this.camera.error;
-    }
-    setText(this.phaseEl, text);
-    this.phaseEl.classList.toggle('warn', warn);
-    if (this.state !== STATE.DONE) this.resultBadge.classList.remove('show');
+    const [key, kind, params] = this._phaseNow();
+    const cls = `phase status ${kind}`.trim();
+    if (this.phaseEl.className !== cls) this.phaseEl.className = cls;
+    put(this.phaseEl, key, params);
   }
 
   setShotCount(n) {
@@ -1512,6 +1484,7 @@ export class Shooter {
   }
 
   get isReady() { return this.state === STATE.READY; }
+  get isArmed() { return this.state === STATE.ARMED; }
   get isDone() { return this.state === STATE.DONE; }
   get isLive() { return this.state === STATE.LIVE; }
   get isPaused() { return this.state === STATE.PAUSED; }

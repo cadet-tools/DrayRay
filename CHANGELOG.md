@@ -2,6 +2,41 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRAYRAY_VERSIJAS.md](docs/DRAYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRAYRAY_AUDIT.md) punkti.
 
+## [0.14.0] – 2026-12-22
+
+Jauna saskarne. Pārbaudīts tikai programmatūrā ar imitētu kameru. Trāpījumu uztveršana nav mainīta: salīdzinošie testi dod tos pašus rezultātus kā 0.13.0.
+
+### Pievienots
+
+- Vienota [dizaina koncepcija](docs/DRAYRAY_DIZAINS.md) no D3 un V5.
+- Dalībnieku vārdi (nav obligāti, glabājas tikai šajā pārlūkā).
+- Vidējais rezultāts, vieta katram sērijas šāvienam un kopējais laiks.
+- Apstiprinājums, pirms pazūd notiekošas sērijas rezultāti.
+- Īslaicīgi paziņojumi un kopējais statuss ar skaitu, piemēram, „Gatavi 2 no 4”.
+- Paziņojums, ja programma neielādējas.
+- [Neatrisināto jautājumu saraksts](docs/DRAYRAY_NEATRISINATIE.md).
+
+### Mainīts
+
+- Sākuma ekrāns: sešas vienādas šūnas ap DR zīmi, iestatījumi panelī blakus, nevis uznirstošos lodziņos.
+- Dalībnieku logi: sava krāsa, statuss galvenē, lieli punkti. Vienam dalībniekam ir viena vadības rinda.
+- Iestatījumi ir četrās cilnēs blakus kameras attēlam. IR kanāls redzams tikai IR kamerai.
+- „Sākt” ir zaļš; sarkans paliek zīmolam un apturēšanai.
+- Nosaukumi: „Šāvējs” ir „Dalībnieks”, „Ieroči” ir „Tests”, „Novirzes” ir „Kustības līnijas”.
+- Visi LV/EN teksti ir vienā vārdnīcā. Arī mērķu drukas lapa ir abās valodās.
+- Fonti ir projektā, nevis Google serverī.
+- Mērķu lapā vairs nav tukšā „Brenda logo” rāmja. Kodi, gredzeni un izmēri nav mainīti, tāpēc izdrukātie mērķi der.
+
+### Labots
+
+- Sākot nākamo treniņu, kamēr kameras ieslēdzas, vairs neredz iepriekšējā treniņa logus ar „Gatavs” un aktīvu „Sākt”.
+- Bez atrasta mērķa vairs netiek rādīts „Gatavs”.
+- Aizejot no treniņa sērijas laikā, rezultāti vairs nepazūd bez brīdinājuma.
+
+### Zināms, nav labots
+
+- Trāpījumu reģistrācijas kļūdas K1–K6.
+
 ## [0.13.0] – 2026-12-22
 
 Pārbaudīts tikai programmatūrā ar imitētu kameru. Trāpījumu detekcija nav mainīta.
@@ -27,7 +62,7 @@ Pārbaudīts tikai programmatūrā ar imitētu kameru. Trāpījumu detekcija nav
 
 ### Zināms, nav labots
 
-- Trāpījumu reģistrācijas kļūdas K1–K6. Skat. [nākamo uzdevumu](docs/DRAYRAY_NAKAMAIS_UZDEVUMS.md).
+- Trāpījumu reģistrācijas kļūdas K1–K6. Skat. [neatrisināto jautājumu sarakstu](docs/DRAYRAY_NEATRISINATIE.md).
 
 ## Audits – 2026-12-22
 

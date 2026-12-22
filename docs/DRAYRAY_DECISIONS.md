@@ -17,11 +17,11 @@
 | 2026-12-22 | Vecā Git vēsture nav apvienota | Tajā bija viens ieraksts ar P0 failu | Audits |
 | 2026-12-22 | Biroja failiem noņemts autora vārds | Repozitorijs ir publisks | Audits |
 | 2026-12-22 | Tehnoloģijas netiek mainītas | Esošais kods strādā bez būvēšanas soļa | Audits |
+| 2026-12-22 | 0.13.0 ir apstiprināts izstrādes pamats; nākamais posms ir saskarne, K1–K6 atliktas | Jāņa prasība | Jānis |
+| 2026-12-22 | Vienota [dizaina koncepcija](DRAYRAY_DIZAINS.md): D3 šūnas un forma, V5 logu skaidrība | Jāņa prasība, risinājums no izstrādes | Izstrāde |
+| 2026-12-22 | „Šāvējs” saskarnē ir „Dalībnieks”; „Tests” un „Kustība” no Jāņa maketa | Der arī izglītības režīmam | Izstrāde |
+| 2026-12-22 | Nākotnes režīmiem ir vieta dizainā, bet programmā nav pogu | Nerādīt nepabeigtas funkcijas | Jānis |
 
 ## Neatrisinātie jautājumi
 
-1. Kāds ir precīzs ELP kameras modelis un ar kādu lāzeru (sarkanu vai IR) tā agrāk strādāja? Zināmais ir [testu plānā](DRAYRAY_TEST_PLAN.md).
-2. Vai datora mapē ir kaut kas, kā nav arhīvā? Audita laikā tā nebija pieejama.
-3. Kāda licence? Bez licences faila tiesības citiem nav piešķirtas, bet publisku kodu ikviens var redzēt.
-4. Nosaukums: projekts saucas „DrayRay”, bet logotipā un programmā ir „DRY RAY”.
-5. Vai vajag balss komandas, spoguļošanu un kustīgos mērķus? Ieteikumi ir [funkciju izvērtējumā](DRAYRAY_FUNKCIJAS.md).
+Visi ir vienā vietā: [neatrisināto jautājumu saraksts](DRAYRAY_NEATRISINATIE.md).

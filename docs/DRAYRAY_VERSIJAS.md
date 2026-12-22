@@ -2,7 +2,9 @@
 
 ## Aktīvā versija
 
-**0.13.0**, mape `app/`, zars `main`. Tā ir vienīgā vieta, kur notiek izstrāde. Numuru rāda izvēlnes apakšējais labais stūris.
+**0.14.0**, mape `app/`. Tā ir vienīgā vieta, kur notiek izstrāde. Numuru rāda sākuma ekrāna apakšējais labais stūris.
+
+Atjaunošanas punkti: zars `atjaunosana-v0.13.0` (pirms saskarnes maiņas) un `audits-sakumstavoklis-2026-12-22` (neskarta D3).
 
 ## Attīstības secība
 
@@ -22,7 +24,8 @@ Laiki ir pēc Latvijas laika, no failu saglabāšanas datumiem. Vēsturisko mapj
 | 0.10.0 | D1 | 2026-06-14 | `DRYRAY_SIMULATOR.zip` | nav minēta atsevišķi | Pirmais DRY RAY dizains, LV/EN |
 | 0.11.0 | D2 | 2026-06-14 23:15 | `DRYRAY_SIMULATOR (1)` | DRYRAY_SIMULATOR | Šūnu izvēlne |
 | 0.12.0 | D3 | 2026-06-15 00:01 | `DRYRAY_SIMULATOR_izvelne_fix_20260614` | izvelne_fix_20260614 | Izvēlnes izkārtojuma labojums |
-| **0.13.0** | – | 2026-12-22 | `app/` | – | Pirmā versija ar Git vēsturi, skat. [izmaiņu žurnālu](../CHANGELOG.md) |
+| 0.13.0 | – | 2026-12-22 | `app/` | – | Pirmā versija ar Git vēsturi |
+| **0.14.0** | – | 2026-12-22 | `app/` | – | Jauna saskarne, skat. [izmaiņu žurnālu](../CHANGELOG.md) |
 
 P3 un P4 ir divi atsevišķi virzieni no vienas dienas: P4 mapē ir P2 fails (`original_treninsapp.html`, saturs identisks), nevis P3 kods. Tālākā līnija turpinās no P4.
 

@@ -10,10 +10,10 @@ export const TARGET_CONFIG = {
   // lai vienā kamerā nepārprotami atšķirtu vairākus mērķus. Izdrukā attiecīgo
   // mērķi katram šāvējam (poga „Mērķi drukāšanai“).
   targets: [
-    { name: 'Mērķis 1', ids: { topLeft: 10, topRight: 20, bottomRight: 30, bottomLeft: 40 } },
-    { name: 'Mērķis 2', ids: { topLeft: 50, topRight: 60, bottomRight: 70, bottomLeft: 80 } },
-    { name: 'Mērķis 3', ids: { topLeft: 90, topRight: 100, bottomRight: 110, bottomLeft: 120 } },
-    { name: 'Mērķis 4', ids: { topLeft: 130, topRight: 140, bottomRight: 150, bottomLeft: 160 } }
+    { ids: { topLeft: 10, topRight: 20, bottomRight: 30, bottomLeft: 40 } },
+    { ids: { topLeft: 50, topRight: 60, bottomRight: 70, bottomLeft: 80 } },
+    { ids: { topLeft: 90, topRight: 100, bottomRight: 110, bottomLeft: 120 } },
+    { ids: { topLeft: 130, topRight: 140, bottomRight: 150, bottomLeft: 160 } }
   ],
 
   // Saglabāts saderībai ar veco kodu (pirmais mērķis).
@@ -90,13 +90,8 @@ export const TARGET_CONFIG = {
 // (punktam jāparādās vairākos kadros pēc kārtas), augstāks pīķa/kontrasta/delta
 // slieksnis, mazāks max. punkta izmērs un cieta ekspozīcijas fiksācija.
 export const CAMERA_PROFILES = {
-  webcam: {
-    label: 'Parastā web kamera',
-    hint: 'Krāsu kamera + redzamais (sarkans/zaļš) lāzers. Vecā, pārbaudītā uzvedība.'
-  },
+  webcam: {},
   ir: {
-    label: 'IR / Global shutter (780 nm)',
-    hint: 'Monohroma global-shutter kamera (ELP OV9281 u.c.) ar 780 nm IR lāzeru. Stingra viltus šāvienu nomākšana.',
     // Iestatījumu pārrakstījumi (sapludināti session.settings).
     overrides: {
       colorMode: 'any',          // mono sensors nevar atšķirt krāsu

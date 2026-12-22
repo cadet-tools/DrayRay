@@ -31,14 +31,14 @@ function createDetector(cv, dictionary) {
         lastError = error;
       }
     }
-    throw lastError || new Error('Neizdevās izveidot ArUco detektoru');
+    throw lastError || new Error('ArUco detector failed');
   }
 
   if (cv.aruco && cv.aruco.detectMarkers) {
     return { type: 'legacy', detector: null, params, refine };
   }
 
-  throw new Error('Šim OpenCV.js build nav ArUco detektora');
+  throw new Error('no ArUco detector in OpenCV.js');
 }
 
 export class OpenCVArucoReader {
@@ -53,7 +53,7 @@ export class OpenCVArucoReader {
 
   isReady() {
     if (!opencvReady()) {
-      this.lastError = 'OpenCV.js vēl nav ielādējies';
+      this.lastError = 'loading';
       return false;
     }
 
@@ -61,7 +61,7 @@ export class OpenCVArucoReader {
     const dictCode = cv[this.config.arucoDictionary];
 
     if (dictCode === undefined) {
-      this.lastError = `OpenCV.js build neatpazīst ${this.config.arucoDictionary}`;
+      this.lastError = `OpenCV.js does not know ${this.config.arucoDictionary}`;
       return false;
     }
 

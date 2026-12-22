@@ -1,6 +1,8 @@
 # Nākamais uzdevums: uzticama trāpījumu reģistrācija
 
-Mērķa versija: **0.14.0**. Sākuma punkts: `app/` 0.13.0.
+Mērķa versija: **0.15.0**. Sākuma punkts: `app/` 0.14.0.
+
+Jānis 2026-12-22 šo darbu atlika līdz saskarnes posma beigām. Kopsavilkums ir [neatrisināto jautājumu sarakstā](DRAYRAY_NEATRISINATIE.md).
 
 ## Mērķis
 
@@ -15,7 +17,7 @@ Katrs lāzera punkts tiek ieskaitīts vienu reizi un pareizajā vietā, un citas
 | 3 | K3: punkta centrs, nevis pirmais pikselis | `laser.js` | Nobīde zem 1 mm testa rādiusiem |
 | 4 | K5: liels laukums netiek ieskaitīts | `laser.js`, `shooter.js` | `suite.cjs … noise` dod 0 |
 | 5 | K2: IR profils bez manuālas ekspozīcijas | `config.js`, `shooter.js` | `ir.cjs` visos režīmos dod 10, 9, 8 |
-| 6 | K6: krāsu filtrs | `laser.js` | „Sarkans” neieskaita zaļu punktu |
+| 6 | K6: krāsu filtrs | `laser.js` | „Sarkans” neieskaita zaļu punktu; no saskarnes noņemta piezīme `set.backupHint` |
 
 K4 ir pirmais, jo no tā atkarīgi pārējo sliekšņi.
 
@@ -24,6 +26,7 @@ K4 ir pirmais, jo no tā atkarīgi pārējo sliekšņi.
 - Katrai kļūdai vispirms tests, kas to parāda, tad labojums, atsevišķā commit.
 - Pēc katra labojuma `suite.cjs … score` joprojām dod 10, 9, 8, 5 un 0.
 - Jāņa agrākā pieredze: ELP global shutter kamera strādāja, un web kamera strādāja ar sarkanu lāzeru. Labojumi nedrīkst pasliktināt šīs divas kombinācijas, tāpēc izmaiņas detektorā jātur mazas.
+- Saskarnes testi (`saskarne.cjs`, `faze2.cjs`) joprojām izpildās.
 - `legacy/` netiek mainīts.
 
 ## Pēc tam: fiziskā pārbaude kopā ar Jāni

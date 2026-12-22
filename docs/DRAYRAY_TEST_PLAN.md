@@ -35,16 +35,25 @@ node suite.cjs D3 8111 score
 
 Šie skripti izdrukā rezultātus, un stāvokļa kolonna attiecas uz D3 pirms labojumiem. Versijā 0.13.0 `cams`, `control` un `overlap` vairs neatrod K7–K12 un R1–R2.
 
+`resp.cjs` un `vis.cjs` ir rakstīti D3 izvēlnei; jaunajai saskarnei to vietā ir `saskarne.cjs ekrani`.
+
 Automātiski „OK/KĻŪDA” testi:
 
-| Fails | Ko pārbauda | 0.13.0 |
+| Fails | Ko pārbauda | 0.14.0 |
 |---|---|---|
-| `faze2.cjs 8111 pauze` | Pauze, turpināšana, laiki, taustiņš P | Izturēts |
-| `faze2.cjs 8111 kamera` | Liegta un atvienota kamera, atjaunošana | Izturēts |
-| `faze2.cjs 8111 saglabat` | Saglabāšana, šāvienu skaita lauks, bojāti dati | Izturēts |
-| `faze2.cjs 8111 valoda` | EN bez latviešu teksta visos stāvokļos | Izturēts |
-| `faze2.cjs 8111 izkartojums` | 4 šāvēji četros ekrāna izmēros | Izturēts |
+| `saskarne.cjs 8111 sakums` | Šūnas, soļi, vērtības, nederīga ievade, tastatūra | Izturēts |
+| `saskarne.cjs 8111 dalibnieki` | 1 un 4 dalībnieki, vārdi, atsevišķs starts, tests, pilnekrāns | Izturēts |
+| `saskarne.cjs 8111 iestatijumi` | Cilnes, visu vērtību saglabāšana, noklusējums, IR, 0.13.0 dati | Izturēts |
+| `saskarne.cjs 8111 dialogi` | Iziešana un restarts sērijas laikā, taustiņi, kameru izslēgšana | Izturēts |
+| `saskarne.cjs 8111 statusi` | Daļēja gatavība, nav mērķa, pogu pieejamība | Izturēts |
+| `saskarne.cjs 8111 valoda` | LV/EN maiņa arī sērijas laikā, padomi, decimālzīme | Izturēts |
+| `saskarne.cjs 8111 ekrani` | 9 ekrānu izmēri abās valodās: pārklāšanās, nogriezti teksti, pogu izmērs | Izturēts |
+| `saskarne.cjs 8111 druka` | Mērķu lapas | Izturēts |
+| `faze2.cjs 8111 pauze`, `kamera`, `saglabat`, `valoda`, `izkartojums` | 0.13.0 funkcijas | Izturēts |
+| `valodas.cjs` | Katram tekstam ir abas valodas, nav tekstu ārpus vārdnīcas | Izturēts |
 | `versija.cjs` | Versijas numurs sakrīt visos failos | Izturēts |
+
+`suite.cjs` grupas `score`, `bias`, `noise` un `ir` palaistas gan ar 0.13.0, gan 0.14.0. Punkti un nobīdes sakrīt, tātad saskarnes maiņa uztveršanu neietekmē. Kļūdas K1–K6 paliek.
 
 ## F. Fiziskie testi
 

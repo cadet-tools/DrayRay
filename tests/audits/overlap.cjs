@@ -14,7 +14,7 @@ const L = require('./lib.cjs');
     const p = await (await L.ctx(b)).newPage(); await p.goto('http://127.0.0.1:8111/');
     await p.waitForFunction(() => window.cv && window.cv.Mat, null, { timeout: 40000 });
     await p.evaluate(([s]) => { window.__sim.load([s], [{ x: 420, y: 20, w: 400 }]); document.querySelector('#shooterChooser [data-n="1"]').click(); document.querySelector('#launchBtn').click(); }, [L.sheets[0]]);
-    await p.waitForTimeout(3000); await p.click('#settingsToggle'); await p.click('#autoCalibBtn'); await p.waitForTimeout(5000);
+    await p.waitForTimeout(3000); await p.click('#settingsToggle'); await p.evaluate(() => document.querySelector('#autoCalibBtn').click()); await p.waitForTimeout(5000);
     console.log('D3 auto kalibrācija:', await p.$eval('#autoCalibStatus', (e) => e.textContent), '| slieksnis', await p.$eval('#thrV', (e) => e.textContent));
   })()]);
   await b.close();

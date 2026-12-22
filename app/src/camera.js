@@ -1,11 +1,12 @@
 import { getFrameData, applyExposureToImageData } from './laser.js';
+import { t } from './i18n.js';
 
 export async function listVideoInputs() {
   try {
     const devices = await navigator.mediaDevices.enumerateDevices();
     return devices
       .filter((d) => d.kind === 'videoinput')
-      .map((d, i) => ({ deviceId: d.deviceId, label: d.label || `Kamera ${i + 1}` }));
+      .map((d, i) => ({ deviceId: d.deviceId, label: d.label || t('camera.n', { n: i + 1 }) }));
   } catch (_) {
     return [];
   }
@@ -22,24 +23,22 @@ export async function primePermissions() {
   }
 }
 
-// Lietotājam saprotams paziņojums ar nākamo soli.
-export function cameraErrorText(error) {
+// Teksta atslēga ar iemeslu un nākamo soli (i18n.js).
+export function cameraErrorKey(error) {
   switch (error && error.name) {
     case 'NotAllowedError':
     case 'SecurityError':
-      return 'Kamerai nav atļaujas. Atļauj to pārlūka adreses joslā un spied „Atjaunot kameru”.';
+      return 'cam.denied';
     case 'NotFoundError':
     case 'OverconstrainedError':
-      return 'Kamera nav atrasta. Pievieno to un spied „Atjaunot kameru”.';
+      return 'cam.missing';
     case 'NotReadableError':
     case 'AbortError':
-      return 'Kamera ir aizņemta. Aizver citas programmas, kas to lieto, un spied „Atjaunot kameru”.';
+      return 'cam.busy';
     default:
-      return 'Kameru neizdevās ieslēgt. Pārbaudi savienojumu un spied „Atjaunot kameru”.';
+      return 'cam.failed';
   }
 }
-
-const CAMERA_LOST = 'Kamera atvienota. Pievieno to un spied „Atjaunot kameru”.';
 
 // Viena fiziska kamera. Vienu CameraController var koplietot vairāki šāvēji
 // (kad 1 kamera detektē vairākus mērķus).
@@ -257,7 +256,7 @@ export class CameraController {
     } catch (error) {
       console.warn('Kamera:', error);
       this._stopStream();
-      this.error = cameraErrorText(error);
+      this.error = cameraErrorKey(error);
       this.running = false;
       return false;
     }
@@ -271,7 +270,7 @@ export class CameraController {
     this.markers = [];
     this._markerSmooth.clear();
     this.manualLocked = false;
-    this.error = CAMERA_LOST;
+    this.error = 'cam.lost';
     if (this.onChange) this.onChange(this);
   }
 

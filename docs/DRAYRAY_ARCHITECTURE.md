@@ -14,7 +14,7 @@ Galvenā robeža nākotnei: `shooter.js` (ap 1390 rindu) vienlaikus satur detekc
 |---|---|---|
 | Vision | Kamera, mērķis, trāpījuma notikums | `camera.js`, `laser.js`, `aruco-opencv.js`, `homography.js` |
 | Kodols | Sesija, dalībnieki, punkti, laiks | `session.js`, `scoring.js`, daļa no `shooter.js` |
-| Control | Vadības saskarne | `app.js`, `menu.js` |
+| Control | Vadības saskarne | `app.js`, `menu.js`, `panel.js`, `ui.js`, `i18n.js` |
 | Display | Prezentācijas skats, tikai lasīšanai | `digitalTarget.js` |
 | Connect | Ierīču savienošana | jauns |
 
@@ -80,21 +80,4 @@ Visi avoti (dators, telefons, elektronisks mērķis) sūta vienādu notikumu. Vi
 
 ## 8. Dizaina koncepcija
 
-Pamatā ir Jāņa paša makets [`DIZAINS.pptx`](../design/DIZAINS.pptx): sešas šūnas ap DR zīmi un paneļi sānos.
-
-![Izvēlnes makets](ekranuznemumi/makets_izvelne.jpg)
-
-| Skats tagad | Problēma | Ieteikums |
-|---|---|---|
-| [Izvēlne](ekranuznemumi/D3_izvelne.jpg) | Šūnas stiepjas dažādos augstumos, divas ir tukšas | Sešas vienādas šūnas, katrai viens uzdevums un redzama vērtība |
-| [4 šāvēji](ekranuznemumi/D3_4_saveji_1366.jpg) | Punkti aizklāti | Punktu panelim rezervēta vieta; kamera saraujas pirmā |
-| [Rezultāti](ekranuznemumi/D3_rezultati.jpg) | Statuss zem pogas | Statuss vienmēr loga galvenē |
-| [Iestatījumi](ekranuznemumi/D3_iestatijumi.jpg) | Tehniskie slīdņi redzami visiem | Vienkāršais skats un atsevišķs „Papildu” |
-
-Vienotie principi:
-
-- **Krāsas:** melni pelēks fons, balts teksts. Sarkanais paliek zīmolam un bīstamām darbībām; „Sākt” ir zaļš. Tagad „Sākt”, „Pārtraukt” un brīdinājumi ir vienādi sarkani.
-- **Dalībnieks:** vārds vai numurs, sava krāsa un lieli punkti. Marķieru ID un kameras nosaukums paliek detaļās.
-- **Statuss:** viens teikums un nākamais solis, piemēram, „Kamera atvienota. Pievieno to un spied Atjaunot”.
-- **Lasāmība:** teksts vismaz 14 px, pogas vismaz 44 px augstas, garumzīmes nedrīkst tikt nogrieztas.
-- **Izmēri:** dators 1366 × 768, 1920 × 1080 un planšete abos virzienos.
+Ieviesta versijā 0.14.0 un aprakstīta atsevišķi: [DrayRay dizaina koncepcija](DRAYRAY_DIZAINS.md). Vieta izglītības un prezentācijas režīmam ir tās 7. sadaļā.
