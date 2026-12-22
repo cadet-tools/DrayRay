@@ -45,13 +45,13 @@
 </style>
 </head>
 <body>
-<div class="bar">
+<header class="bar">
   <h1 data-i18n="print.title"></h1>
   <button id="printBtn" data-i18n="print.button"></button>
   <span class="status" id="status"></span>
   <span class="lang"><button data-lang-set="lv">LV</button><button data-lang-set="en">EN</button></span>
-</div>
-<div class="sheets" id="sheets"></div>
+</header>
+<main class="sheets" id="sheets"></main>
 
 <script type="module">
 import { t, put, onLang, initLang } from '../src/i18n.js';

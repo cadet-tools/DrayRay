@@ -2,6 +2,40 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRAYRAY_VERSIJAS.md](docs/DRAYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRAYRAY_AUDIT.md) punkti.
 
+## [0.15.0] – 2026-12-22
+
+Stabilitāte, pieejamība un dokumentācija. Apstiprinātais 0.14.0 dizains un trāpījumu uztveršana nav mainīti. Pārbaudīts tikai ar imitētu kameru.
+
+### Pievienots
+
+- Visas saskarnes pārbaudes ar vienu komandu (`npm test` mapē `tests/audits`) un automātiski GitHub Actions.
+- Lietotāja instrukcija [latviski](docs/LIETOTAJA_INSTRUKCIJA.md) un [angliski](docs/USER_GUIDE.md).
+- [Licenču pārskats](docs/DRAYRAY_LICENCES.md), [bezsaistes izvērtējums](docs/DRAYRAY_BEZSAISTE.md) un [izglītības režīma koncepcija](docs/DRAYRAY_IZGLITIBA.md).
+- Ekrāns treniņa laikā nenodziest, ja pārlūks to atļauj.
+- Poga „Mēģināt vēlreiz”, ja mērķu atpazīšana neielādējas.
+
+### Mainīts
+
+- Pārlūka „Atpakaļ” ved uz izvēlni, nevis ārā no programmas. Sērijas laikā programma pārjautā; tāpat, pārlādējot lapu.
+- Paslēptā logā sērija apstājas pauzē, jo pārlūks tad kadrus neapstrādā un šāvieni pazustu.
+- Telefonā bez izvēlētas kameras lieto aizmugurējo.
+- Fokuss seko ekrānam, Esc aizver loga iestatījumus, augstā kontrasta režīmā pogām ir malas.
+- `START_WINDOWS.bat` atver `localhost`, tāpat kā instrukcijās. Kas agrāk lietoja `127.0.0.1`, tam iestatījumi vienreiz jāizvēlas no jauna.
+
+### Labots
+
+- Bez interneta programma rādīja „Mērķis nav atrasts”; tagad tā nosauc īsto iemeslu.
+- Manuālās noteikšanas teksts nepateica, ka jāatzīmē kodu ārējie stūri.
+- Nedrošā adresē (piemēram, datora IP telefonā) paziņojums vainoja kameru, nevis adresi.
+- Neizdevusies iestatījumu saglabāšana un neparedzētas kļūdas tagad ir redzamas ekrānā.
+- Paziņojumi redzami arī pilnekrānā.
+- Atgriežoties izvēlnē, kamēr meklē kameras, treniņš vairs neatveras pats.
+- 320 px platā ekrānā nekas neiziet ārpus malas.
+
+### Zināms, nav labots
+
+- Trāpījumu reģistrācijas kļūdas K1–K6 un fiziskā aprīkojuma jautājumi: [saraksts](docs/DRAYRAY_NEATRISINATIE.md).
+
 ## [0.14.0] – 2026-12-22
 
 Jauna saskarne. Pārbaudīts tikai programmatūrā ar imitētu kameru. Trāpījumu uztveršana nav mainīta: salīdzinošie testi dod tos pašus rezultātus kā 0.13.0.

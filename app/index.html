@@ -11,7 +11,7 @@
       onRuntimeInitialized(){ window.dispatchEvent(new Event('opencv-ready')); }
     };
   </script>
-  <script async src="https://docs.opencv.org/4.x/opencv.js"></script>
+  <script async src="https://docs.opencv.org/4.x/opencv.js" onerror="window.opencvFailed=true"></script>
 </head>
 <body>
 
@@ -131,7 +131,8 @@
 <div id="app" class="hidden">
   <header class="topbar topbar--app">
     <img class="logo logo--mark" src="./assets/dr-mark.png" alt="DRY RAY" width="900" height="717">
-    <div class="statusbar"><span class="status" id="appStatus" role="status"></span></div>
+    <h1 class="sr-only" id="appTitle" tabindex="-1" data-i18n="bar.training"></h1>
+    <div class="statusbar"><span class="status" id="appStatus" role="status"></span><button type="button" class="hidden" id="cvRetryBtn" data-i18n="aruco.retry"></button></div>
     <div class="actions">
       <button id="printTargetsBtn" type="button" data-i18n-attr="title:setup.printHint"><svg class="ic" aria-hidden="true"><use href="#ic-print"/></svg><span data-i18n="bar.targets"></span></button>
       <button id="muteBtn" type="button"><svg class="ic" aria-hidden="true"><use href="#ic-sound"/></svg><span id="muteLabel"></span></button>
@@ -230,14 +231,14 @@
   </aside>
 
   <section class="global-controls" data-i18n-attr="aria-label:bar.controls">
-    <button class="go" id="startAllBtn" type="button"></button>
+    <button class="go" id="startAllBtn" type="button" disabled></button>
     <button id="pauseAllBtn" type="button" disabled></button>
     <button class="danger" id="stopAllBtn" type="button" disabled></button>
-    <button id="restartAllBtn" type="button"></button>
+    <button id="restartAllBtn" type="button" disabled></button>
   </section>
 </div>
 
-<div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+<div id="toasts" class="toasts" role="status" aria-live="polite" popover="manual"></div>
 
 <dialog id="confirmDlg" class="dialog" aria-labelledby="confirmTitle" aria-describedby="confirmText">
   <form method="dialog">

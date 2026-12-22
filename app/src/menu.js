@@ -3,7 +3,7 @@ import { TARGET_CONFIG } from './config.js';
 import { el, markChoice, onChoice } from './dom.js';
 import { setStatus } from './ui.js';
 import { t, put, putRaw, putAttr, onLang } from './i18n.js';
-import { listVideoInputs, primePermissions } from './camera.js';
+import { cameraSupported, listVideoInputs, primePermissions } from './camera.js';
 import { audio } from './audio.js';
 import { assignCameraSlots, assignTargets, usedCameraCount } from './assign.js';
 import { cleanName, NAME_MAX } from './storage.js';
@@ -97,7 +97,7 @@ export class Menu {
     const detail = el('detail');
     detail.focus({ preventScroll: true });
     // Mazā ekrānā panelis ir zem šūnām.
-    if (detail.getBoundingClientRect().bottom > window.innerHeight) detail.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    if (detail.getBoundingClientRect().bottom > window.innerHeight) detail.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
   }
 
   _renderNext() {
@@ -162,7 +162,8 @@ export class Menu {
     const allowed = await primePermissions();
     s.devices = (await listVideoInputs()).filter((d) => d.deviceId);
     const n = s.devices.length;
-    if (!allowed) setStatus(el('setupStatus'), 'cams.denied', 'bad');
+    if (!cameraSupported()) setStatus(el('setupStatus'), 'cam.insecure', 'bad');
+    else if (!allowed) setStatus(el('setupStatus'), 'cams.denied', 'bad');
     else if (!n) setStatus(el('setupStatus'), 'cams.none', 'warn');
     else setStatus(el('setupStatus'), 'cams.found', 'ok', { n });
     this.sync();
@@ -183,7 +184,9 @@ export class Menu {
       s.devices.forEach((d) => sel.add(new Option(d.label, d.deviceId)));
       // Iepriekšējā izvēle ir svarīgāka par secību, ja šī kamera joprojām ir pievienota.
       const known = s.devices.some((d) => d.deviceId === s.deviceIds[i]);
-      const pick = known ? s.deviceIds[i] : (s.devices[i] || s.devices[0]).deviceId;
+      // Telefonā saraksta pirmā parasti ir priekšējā kamera, bet mērķi redz aizmugurējā.
+      const rear = i === 0 && window.matchMedia('(pointer:coarse)').matches && s.devices.find((d) => /back|rear|environment|aizmug/i.test(d.label));
+      const pick = known ? s.deviceIds[i] : (rear || s.devices[i] || s.devices[0]).deviceId;
       sel.value = pick;
       s.deviceIds[i] = pick;
       sel.addEventListener('change', () => {

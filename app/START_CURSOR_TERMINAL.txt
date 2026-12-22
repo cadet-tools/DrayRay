@@ -1,7 +1,7 @@
 PALAISANA NO CURSOR / VS CODE
 
 1) Cursor programmā: File -> Open Folder
-2) Izvēlies mapi: shooting-simulator-aruco
+2) Izvēlies mapi: app
 3) Atver Terminal -> New Terminal
 4) Ieraksti:
 
@@ -9,6 +9,6 @@ node scripts\local-server.cjs 8000
 
 5) Atver pārlūkā:
 
-http://127.0.0.1:8000/
+http://localhost:8000/
 
 Servera logu netaisi ciet, kamēr lieto simulatoru.

@@ -1,6 +1,13 @@
 {
   "name": "drayray-audits",
   "private": true,
-  "description": "DrayRay programmatūras audita testi ar imitētu kameru",
-  "dependencies": { "@techstark/opencv-js": "4.12.0-release.1", "playwright-core": "^1.50.0" }
+  "description": "DrayRay programmatūras testi ar imitētu kameru",
+  "scripts": {
+    "test": "node visi.cjs"
+  },
+  "dependencies": {
+    "@techstark/opencv-js": "4.12.0-release.1",
+    "axe-core": "^4.14.1",
+    "playwright-core": "^1.50.0"
+  }
 }

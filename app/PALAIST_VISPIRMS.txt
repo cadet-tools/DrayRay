@@ -10,4 +10,4 @@ Windows:
 Ja pārlūks neatveras pats, ieraksti adresi manuāli:
 http://localhost:8000
 
-Ja parādās, ka nav Python vai Node.js, uzinstalē Python un atkārto.
+Ja parādās, ka nav Node.js, uzinstalē to no https://nodejs.org un atkārto.

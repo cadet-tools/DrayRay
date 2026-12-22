@@ -1,0 +1,84 @@
+// Visas automātiskās pārbaudes ar vienu komandu: npm test. To pašu palaiž GitHub Actions.
+// Visur IMITĒTA kamera; tas nav fiziska lāzera tests.
+// Atsevišķas grupas: node visi.cjs saskarne  vai  node visi.cjs "stabilitate.cjs 8111 kludas"
+const { spawn } = require('child_process');
+const fs = require('fs');
+const net = require('net');
+const os = require('os');
+
+const PORT = 8111;
+const LIMIT_MS = 180000;
+const group = (file, names) => names.map((n) => ({ cmd: `${file} ${PORT} ${n}` }));
+const JOBS = [
+  { cmd: 'versija.cjs' },
+  { cmd: 'valodas.cjs' },
+  { cmd: 'licences.cjs' },
+  ...group('saskarne.cjs', ['ekrani 1920,1366', 'ekrani 1280,820', 'ekrani 768,390,320', 'ekrani 1024,844', 'ekrani 683,360',
+    'sakums', 'dalibnieki', 'iestatijumi', 'dialogi', 'statusi', 'valoda', 'druka']),
+  ...group('stabilitate.cjs', ['bezsaiste', 'navigacija', 'kludas', 'pieejamiba', 'mobilais', 'ilgums']),
+  ...group('faze2.cjs', ['pauze', 'kamera', 'saglabat', 'valoda', 'izkartojums']),
+  // Uztveršanas pamats: imitēti punkti zināmās vietās. K1–K6 šeit netiek vērtētas.
+  { cmd: `suite.cjs app ${PORT} score`, expect: '[[10,9,8,5,0]]' }
+];
+
+const run = (cmd) => new Promise((resolve) => {
+  const started = Date.now();
+  const child = spawn(process.execPath, cmd.split(' '), { cwd: __dirname });
+  let out = '';
+  child.stdout.on('data', (d) => { out += d; });
+  child.stderr.on('data', (d) => { out += d; });
+  const timer = setTimeout(() => { out += `\nKĻŪDA pārsniegts ${LIMIT_MS / 1000} s laiks`; child.kill('SIGKILL'); }, LIMIT_MS);
+  child.on('close', (code) => { clearTimeout(timer); resolve({ code, out, s: Math.round((Date.now() - started) / 1000) }); });
+});
+
+const portOpen = () => new Promise((resolve) => {
+  const s = net.connect(PORT, '127.0.0.1');
+  s.on('connect', () => { s.destroy(); resolve(true); });
+  s.on('error', () => resolve(false));
+});
+
+(async () => {
+  const only = process.argv[2];
+  const jobs = JOBS.filter((j) => !only || j.cmd.includes(only));
+  if (!jobs.length) { console.log(`Nav tādas grupas: ${only}`); process.exit(1); }
+  fs.mkdirSync(`${__dirname}/shots`, { recursive: true });
+
+  let server = null;
+  if (!(await portOpen())) {
+    server = spawn(process.execPath, ['srv.cjs'], { cwd: __dirname, stdio: 'ignore' });
+    for (let i = 0; i < 50 && !(await portOpen()); i++) await new Promise((r) => setTimeout(r, 100));
+  }
+  let failed = 0, checks = 0;
+  const rows = [];
+  try {
+    // Mērķu attēlus vienmēr veido no pašreizējām drukas lapām.
+    const gen = await run('gen.cjs');
+    if (gen.code) throw new Error(`Mērķu attēli nav sagatavoti:\n${gen.out}`);
+
+    const queue = jobs.slice();
+    const worker = async () => {
+      for (let job; (job = queue.shift());) {
+        const r = await run(job.cmd);
+        const okCount = (r.out.match(/^OK/gm) || []).length;
+        const pass = !r.code && !/^KĻŪDA/m.test(r.out) && (job.expect ? r.out.includes(job.expect) : okCount > 0);
+        checks += job.expect && pass ? 1 : okCount;
+        if (!pass) failed++;
+        rows.push([pass ? 'OK' : 'KĻŪDA', job.cmd.replace(` ${PORT}`, ''), job.expect ? 1 : okCount, r.s]);
+        console.log(`${pass ? 'OK   ' : 'KĻŪDA'} ${job.cmd} (${r.s} s)`);
+        if (!pass) console.log(r.out.split('\n').filter((l) => !/^OK/.test(l)).join('\n'));
+      }
+    };
+    await Promise.all(Array.from({ length: Math.max(1, Math.min(3, os.cpus().length - 1)) }, worker));
+  } catch (e) {
+    failed++;
+    console.log(e.message);
+  } finally {
+    server?.kill();
+  }
+  const total = `${checks} pārbaudes izturētas, ${failed} grupas ar kļūdām (no ${jobs.length}).`;
+  console.log(`\n${total}`);
+  if (process.env.GITHUB_STEP_SUMMARY) {
+    fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `## DrayRay saskarnes testi\n\n${total} Imitēta kamera, nevis fizisks lāzers.\n\n| Rezultāts | Grupa | Pārbaudes | Laiks, s |\n|---|---|---|---|\n${rows.map((r) => `| ${r.join(' | ')} |`).join('\n')}\n`);
+  }
+  process.exit(failed ? 1 : 0);
+})();

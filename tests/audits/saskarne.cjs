@@ -220,7 +220,7 @@ const G = {
   },
 
   async ekrani(b) {
-    const sizes = [[1920, 1080], [1366, 768], [1280, 720], [1024, 768], [820, 1180], [768, 1024], [844, 390], [390, 844], [360, 640]]
+    const sizes = [[1920, 1080], [1366, 768], [1280, 720], [1024, 768], [820, 1180], [768, 1024], [844, 390], [683, 384], [390, 844], [360, 640], [320, 568]]
       .filter(([w]) => !part || part.split(',').includes(String(w)));
     const check = (p) => p.evaluate(() => {
       const vis = (e) => e.checkVisibility() && e.getBoundingClientRect().width > 1;

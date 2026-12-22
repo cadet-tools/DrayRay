@@ -19,6 +19,11 @@ export function toast(key, kind = '', params) {
   node.dataset.key = key;
   put(node, key, params);
   area.appendChild(node);
+  // Virsējais slānis: paziņojums redzams arī tad, ja logs ir pilnekrānā.
+  if (area.showPopover) {
+    if (area.matches(':popover-open')) area.hidePopover();
+    area.showPopover();
+  }
   while (area.children.length > 3) area.firstChild.remove();
   setTimeout(() => node.remove(), kind === 'warn' || kind === 'bad' ? 6000 : 3500);
 }

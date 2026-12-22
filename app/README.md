@@ -40,7 +40,7 @@ Tad atver `http://localhost:8000`. Kamera pārlūkā strādā tikai uz `localhos
    Apakšā redzams, kuram dalībniekam ir kura kamera un mērķis.
 2. Spied **Uz treniņu**. Ieslēdzas kameras.
 3. Parādi kamerai mērķus. Kad mērķis atrasts, logā ir „Gatavs”. Manuālajā režīmā noklikšķini
-   četrus stūrus: augšā pa kreisi, augšā pa labi, apakšā pa labi, apakšā pa kreisi.
+   četru kodu ārējos stūrus: augšā pa kreisi, augšā pa labi, apakšā pa labi, apakšā pa kreisi.
 4. Spied **Sākt** vai **Sākt visiem**. Pēc atskaites var šaut.
 5. Pēc pēdējā šāviena logā ir rezultāti. **Sākt** sāk jaunu sēriju.
 

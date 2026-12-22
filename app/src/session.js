@@ -3,7 +3,7 @@ import { el } from './dom.js';
 import { confirmAction, setStatus, toast } from './ui.js';
 import { put } from './i18n.js';
 import { CameraController } from './camera.js';
-import { OpenCVArucoReader } from './aruco-opencv.js';
+import { OpenCVArucoReader, opencvState } from './aruco-opencv.js';
 import { Shooter } from './shooter.js';
 import { audio } from './audio.js';
 import { runAutoCalibration } from './autoCalib.js';
@@ -152,6 +152,11 @@ export class Session {
     if (done) return ['status.done', 'ok'];
     if (this.cameraProfile === 'ir' && this.cameras.some((c) => !c.manualLocked)) return ['status.irExposure', 'warn'];
     const ready = count('isReady');
+    // Kamēr atpazīšana nav ielādēta, „mērķis nav atrasts” būtu maldinošs.
+    const cv = opencvState();
+    if (cv !== 'ready' && list.some((s) => s.mode === 'auto' && !s.isReady)) {
+      return cv === 'failed' ? ['status.cvFailed', 'bad'] : ['status.cvLoading', ''];
+    }
     if (!ready) return [list.every((s) => s.mode === 'manual') ? 'status.clickCorners' : 'status.searching', 'warn'];
     if (ready < of) return ['status.partReady', 'warn', { n: ready, of }];
     return [of === 1 ? 'status.ready' : 'status.allReady', 'ok'];
@@ -161,6 +166,7 @@ export class Session {
     if (this._closed || !this.shooters.length) return;
     const [key, kind, params] = this._statusNow();
     setStatus(el('appStatus'), key, kind, params);
+    el('cvRetryBtn').classList.toggle('hidden', key !== 'status.cvFailed');
     this._updateGlobalButtons();
   }
 
@@ -302,7 +308,8 @@ export class Session {
     const ready = this.shooters.filter((s) => s.armForGroupCountdown());
     if (!ready.length) {
       if (this.isBusy) return; // treniņš jau notiek
-      if (!this.cameras.some((c) => c.error)) toast('toast.noneReady', 'warn');
+      // Kameras vai atpazīšanas kļūda jau ir redzama statusā.
+      if (!this.cameras.some((c) => c.error) && opencvState() === 'ready') toast('toast.noneReady', 'warn');
       this.refreshStatus();
       return;
     }
@@ -322,6 +329,19 @@ export class Session {
     const live = this.shooters.filter((s) => s.isLive);
     if (live.length) live.forEach((s) => s.pause());
     else this.shooters.filter((s) => s.isPaused).forEach((s) => s.resume());
+  }
+
+  // Neredzamā cilnē pārlūks aptur kadru apstrādi, un šāvieni pazustu nemanot.
+  onHidden() {
+    if (this.shooters.some((s) => s.isCountdown)) {
+      this.groupCountdownToken += 1;
+      this.shooters.filter((s) => s.isCountdown).forEach((s) => s.stopEarly());
+      toast('toast.hiddenCountdown', 'warn');
+    }
+    const live = this.shooters.filter((s) => s.isLive);
+    if (!live.length) return;
+    live.forEach((s) => s.pause());
+    toast('toast.hidden', 'warn');
   }
 
   stopAll() {
@@ -364,6 +384,7 @@ export class Session {
       } else {
         const msg = this.reader.lastError;
         if (msg === 'loading') setStatus(node, 'aruco.loading', 'warn');
+        else if (msg === 'failed') setStatus(node, 'aruco.failed', 'bad');
         else setStatus(node, 'aruco.error', 'bad', { msg });
         setTimeout(tick, 1000);
       }
@@ -394,7 +415,7 @@ export class Session {
     for (const s of this.shooters) s.update();
 
     // Mērķis atrasts vai pazudis: statusu atjauno tikai tad, ja kāds stāvoklis mainījies.
-    const states = this.shooters.map((s) => s.state + s.mode).join();
+    const states = this.shooters.map((s) => s.state + s.mode).join() + opencvState();
     if (states !== this._shownStates) { this._shownStates = states; this.refreshStatus(); }
   }
 }
