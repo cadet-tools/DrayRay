@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title data-i18n="app.title">DRY RAY</title>
+  <title data-i18n="app.title">DrayRay</title>
   <link rel="icon" href="./assets/dr-mark.png">
   <link rel="stylesheet" href="./css/app.css">
   <script>
@@ -11,7 +11,6 @@
       onRuntimeInitialized(){ window.dispatchEvent(new Event('opencv-ready')); }
     };
   </script>
-  <script async src="https://docs.opencv.org/4.x/opencv.js" onerror="window.opencvFailed=true"></script>
 </head>
 <body>
 
@@ -34,16 +33,18 @@
 <!-- ============ SĀKUMA EKRĀNS ============ -->
 <div id="setup" class="setup hidden">
   <header class="topbar">
-    <img class="logo" src="./assets/dryray-logo.png" alt="DRY RAY" width="1600" height="344">
-    <!-- Šī vidusdaļa ir vieta nākotnes režīmu izvēlei; skat. docs/DRAYRAY_DIZAINS.md, 7. sadaļu. -->
-    <h1 data-i18n="setup.title"></h1>
+    <img class="logo" src="./assets/dryray-logo.png" alt="DrayRay" width="1600" height="344">
+    <div class="modes">
+      <h1 class="sr-only" id="setupTitle"></h1>
+      <div class="choices" id="appModeSeg" role="group" data-i18n-attr="aria-label:common.appMode"><button type="button" data-app="training" data-i18n="bar.training"></button><button type="button" data-app="edu" data-i18n="common.education"></button></div>
+    </div>
     <div class="lang" role="group" data-i18n-attr="aria-label:lang.label">
       <button type="button" data-lang-set="lv" lang="lv">LV</button>
       <button type="button" data-lang-set="en" lang="en">EN</button>
     </div>
   </header>
 
-  <main class="setup-main">
+  <main class="setup-main" id="trainingSetup">
     <nav class="ring" id="ring" data-i18n-attr="aria-label:setup.nav">
       <button type="button" class="hex hex--ul" data-cell="shooters" aria-controls="detail">
         <span class="hex-no">1</span>
@@ -120,22 +121,146 @@
     </section>
   </main>
 
-  <section class="roster" aria-labelledby="rosterTitle">
+  <!-- Izglītības režīms: tas pats šūnu gredzens, citi soļi. Kamera nav vajadzīga. -->
+  <main class="setup-main hidden" id="eduSetup">
+    <nav class="ring" data-i18n-attr="aria-label:setup.nav">
+      <button type="button" class="hex hex--ul" data-edu-cell="task" aria-controls="eduDetail">
+        <span class="hex-no">1</span>
+        <span class="hex-label" data-i18n="edu.cell.task"></span>
+        <span class="hex-value" data-edu-cur="task"></span>
+      </button>
+      <button type="button" class="hex hex--ur" data-edu-cell="groups" aria-controls="eduDetail">
+        <span class="hex-no">2</span>
+        <span class="hex-label" data-i18n="edu.cell.groups"></span>
+        <span class="hex-value" data-edu-cur="groups"></span>
+      </button>
+      <button type="button" class="hex hex--ll" data-edu-cell="level" aria-controls="eduDetail">
+        <span class="hex-no">3</span>
+        <span class="hex-label" data-i18n="edu.cell.level"></span>
+        <span class="hex-value" data-edu-cur="level"></span>
+      </button>
+      <button type="button" class="hex hex--lr" data-edu-cell="time" aria-controls="eduDetail">
+        <span class="hex-no">4</span>
+        <span class="hex-label" data-i18n="edu.cell.time"></span>
+        <span class="hex-value" data-edu-cur="time"></span>
+      </button>
+      <button type="button" class="hex hex--top hex--quiet" data-edu-cell="own" aria-controls="eduDetail">
+        <span class="hex-label" data-i18n="edu.cell.own"></span>
+        <span class="hex-value" data-edu-cur="own"></span>
+      </button>
+      <img class="ring-core" src="./assets/dr-mark.png" alt="">
+      <button type="button" class="hex hex--bottom hex--go" id="eduGoBtn">
+        <span class="hex-label" data-i18n="edu.go"></span>
+        <span class="hex-value" data-i18n="edu.goHint"></span>
+      </button>
+    </nav>
+
+    <section class="detail" id="eduDetail" aria-labelledby="eduDetailTitle" tabindex="-1">
+      <h2><span class="step" id="eduDetailNo"></span><span id="eduDetailTitle"></span></h2>
+
+      <div class="pane" data-edu-pane="task">
+        <div class="choices choices--tasks" id="eduTaskChooser" role="group" data-i18n-attr="aria-label:edu.cell.task"><button type="button" data-task="add" data-i18n="task.add"></button><button type="button" data-task="coord" data-i18n="task.coord"></button><button type="button" data-task="mean" data-i18n="task.mean"></button><button type="button" data-task="react" data-i18n="task.react"></button><button type="button" data-task="quiz" data-i18n="task.quiz"></button><button type="button" data-task="memory" data-i18n="task.memory"></button></div>
+        <p class="hint" id="eduTaskAbout"></p>
+      </div>
+
+      <div class="pane" data-edu-pane="groups">
+        <h3 data-i18n="edu.groupCount"></h3>
+        <div class="choices" id="eduGroupChooser" role="group" data-i18n-attr="aria-label:edu.groupCount"><button type="button" data-n="1">1</button><button type="button" data-n="2">2</button><button type="button" data-n="3">3</button><button type="button" data-n="4">4</button></div>
+        <p class="hint" data-i18n="edu.groupHint"></p>
+        <h3 data-i18n="edu.roundCount"></h3>
+        <div class="choices" id="eduRoundChooser" role="group" data-i18n-attr="aria-label:edu.roundCount"><button type="button" data-n="3">3</button><button type="button" data-n="5">5</button><button type="button" data-n="10">10</button></div>
+      </div>
+
+      <div class="pane" data-edu-pane="level">
+        <h3 data-i18n="edu.levelAsk"></h3>
+        <div class="choices" id="eduLevelChooser" role="group" data-i18n-attr="aria-label:edu.levelAsk"><button type="button" data-n="1">1</button><button type="button" data-n="2">2</button><button type="button" data-n="3">3</button></div>
+        <p class="hint" id="eduLevelAbout"></p>
+      </div>
+
+      <div class="pane" data-edu-pane="time">
+        <h3 data-i18n="edu.timeAsk"></h3>
+        <div class="choices" id="eduTimeChooser" role="group" data-i18n-attr="aria-label:edu.timeAsk"><button type="button" data-n="0" data-i18n="edu.off"></button><button type="button" data-n="30">30 s</button><button type="button" data-n="60">60 s</button></div>
+        <p class="hint" id="eduTimeAbout"></p>
+      </div>
+
+      <div class="pane" data-edu-pane="own">
+        <label for="eduOwn" class="hint" data-i18n="edu.ownHow"></label>
+        <textarea id="eduOwn" rows="7" spellcheck="false" aria-describedby="eduOwnStatus" data-i18n-attr="placeholder:edu.ownExample"></textarea>
+        <p class="status" id="eduOwnStatus" role="status"></p>
+        <div class="own-row">
+          <button type="button" id="eduOwnFileBtn" data-i18n="edu.ownFile"></button>
+          <button type="button" id="eduOwnClearBtn" data-i18n="edu.ownClear"></button>
+          <input type="file" id="eduOwnFile" accept=".txt,.csv,text/plain,text/csv" hidden>
+        </div>
+        <p class="hint" data-i18n="edu.ownStored"></p>
+      </div>
+
+      <button type="button" class="next" id="eduNextBtn"><span id="eduNextLabel"></span><svg class="ic" aria-hidden="true"><use href="#ic-next"/></svg></button>
+    </section>
+  </main>
+
+  <section class="roster" id="trainingRoster" aria-labelledby="rosterTitle">
     <h2 id="rosterTitle" data-i18n="setup.roster"></h2>
     <ol id="assignPreview"></ol>
-    <span class="app-version" id="appVersion"></span>
   </section>
+  <footer class="about">
+    <p class="hint hidden" id="eduFoot" data-i18n="edu.foot"></p>
+    <span>© 2025–2026 Jānis Eglis. <span data-i18n="common.rights"></span></span><span class="app-version" id="appVersion"></span>
+  </footer>
+</div>
+
+<!-- ============ IZGLĪTĪBAS UZDEVUMS ============ -->
+<div id="edu" class="hidden">
+  <header class="topbar topbar--app">
+    <img class="logo logo--mark" src="./assets/dr-mark.png" alt="DrayRay" width="900" height="717">
+    <h1 class="sr-only" id="eduHeading" tabindex="-1" data-i18n="common.education"></h1>
+    <div class="statusbar"><span class="status" id="eduStatus"></span></div>
+    <div class="actions">
+      <button id="eduFullBtn" type="button"><svg class="ic" aria-hidden="true"><use href="#ic-full"/></svg><span id="eduFullLabel"></span></button>
+      <button id="eduMuteBtn" type="button" data-mute><svg class="ic" aria-hidden="true"><use href="#ic-sound"/></svg><span class="mute-label"></span></button>
+      <button id="eduBackBtn" type="button"><svg class="ic" aria-hidden="true"><use href="#ic-back"/></svg><span data-i18n="bar.menu"></span></button>
+    </div>
+    <div class="lang" role="group" data-i18n-attr="aria-label:lang.label">
+      <button type="button" data-lang-set="lv" lang="lv">LV</button>
+      <button type="button" data-lang-set="en" lang="en">EN</button>
+    </div>
+  </header>
+
+  <section class="edu-ask" aria-live="polite">
+    <p class="edu-title" id="eduTitle"></p>
+    <h2 id="eduAsk"></h2>
+  </section>
+  <main id="eduBoard"></main>
+  <section class="edu-info" data-i18n-attr="aria-label:edu.info">
+    <p class="edu-clock hidden" id="eduClock"></p>
+    <div class="edu-boxes" id="eduBoxes" aria-hidden="true"></div>
+    <div class="edu-note" aria-live="polite">
+      <p id="eduProgress"></p>
+      <p class="status" id="eduVerdict"></p>
+      <p id="eduWhy"></p>
+    </div>
+    <div class="edu-groups">
+      <h3 id="eduGroupsTitle"></h3>
+      <ol id="eduGroups"></ol>
+    </div>
+  </section>
+  <section class="edu-controls" data-i18n-attr="aria-label:edu.controls">
+    <button type="button" id="eduUndo" data-i18n="edu.undo"></button>
+    <button type="button" id="eduHint" data-i18n="edu.hint"></button>
+    <button type="button" class="go" id="eduMain"></button>
+  </section>
+  <p class="sr-only" id="eduSay" aria-live="assertive"></p>
 </div>
 
 <!-- ============ TRENIŅA EKRĀNS ============ -->
 <div id="app" class="hidden">
   <header class="topbar topbar--app">
-    <img class="logo logo--mark" src="./assets/dr-mark.png" alt="DRY RAY" width="900" height="717">
+    <img class="logo logo--mark" src="./assets/dr-mark.png" alt="DrayRay" width="900" height="717">
     <h1 class="sr-only" id="appTitle" tabindex="-1" data-i18n="bar.training"></h1>
     <div class="statusbar"><span class="status" id="appStatus" role="status"></span><button type="button" class="hidden" id="cvRetryBtn" data-i18n="aruco.retry"></button></div>
     <div class="actions">
       <button id="printTargetsBtn" type="button" data-i18n-attr="title:setup.printHint"><svg class="ic" aria-hidden="true"><use href="#ic-print"/></svg><span data-i18n="bar.targets"></span></button>
-      <button id="muteBtn" type="button"><svg class="ic" aria-hidden="true"><use href="#ic-sound"/></svg><span id="muteLabel"></span></button>
+      <button id="muteBtn" type="button" data-mute><svg class="ic" aria-hidden="true"><use href="#ic-sound"/></svg><span class="mute-label"></span></button>
       <button id="settingsToggle" type="button" aria-expanded="false" aria-controls="settingsPanel"><svg class="ic" aria-hidden="true"><use href="#ic-gear"/></svg><span data-i18n="bar.settings"></span></button>
       <button id="backBtn" type="button"><svg class="ic" aria-hidden="true"><use href="#ic-back"/></svg><span data-i18n="bar.menu"></span></button>
     </div>

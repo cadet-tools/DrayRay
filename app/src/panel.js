@@ -106,20 +106,23 @@ export class SettingsPanel {
 
   // ---------- Skaņa ----------
   _wireSound() {
-    const btn = el('muteBtn');
+    // Treniņa un izglītības ekrānā ir sava poga, bet skaņa ir viena.
+    const buttons = document.querySelectorAll('[data-mute]');
     const show = (muted) => {
       audio.setMuted(muted);
-      put(el('muteLabel'), muted ? 'bar.soundOff' : 'bar.soundOn');
-      btn.querySelector('use').setAttribute('href', muted ? '#ic-mute' : '#ic-sound');
-      btn.setAttribute('aria-pressed', String(!muted));
+      buttons.forEach((btn) => {
+        put(btn.querySelector('.mute-label'), muted ? 'bar.soundOff' : 'bar.soundOn');
+        btn.querySelector('use').setAttribute('href', muted ? '#ic-mute' : '#ic-sound');
+        btn.setAttribute('aria-pressed', String(!muted));
+      });
     };
     show(!!this.saved.ui.muted);
-    btn.addEventListener('click', () => {
+    buttons.forEach((btn) => btn.addEventListener('click', () => {
       const muted = !audio.muted;
       show(muted);
       this._saveUi('muted', muted);
       if (!muted) audio.click();
-    });
+    }));
     if (this.saved.ui.volume != null) {
       this._setRange('volume', 'volV', this.saved.ui.volume);
       audio.setVolume(this.saved.ui.volume / 100);

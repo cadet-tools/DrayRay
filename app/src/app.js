@@ -1,14 +1,15 @@
 // Ieejas punkts: saista sākuma ekrānu, treniņa sesiju, iestatījumu paneli un taustiņus.
 import { TARGET_CONFIG } from './config.js';
-import { el } from './dom.js';
+import { el, markChoice, onChoice } from './dom.js';
 import { confirmAction, dialogOpen, setStatus, toast } from './ui.js';
-import { initLang } from './i18n.js';
+import { initLang, put } from './i18n.js';
 import { audio } from './audio.js';
 import { Session } from './session.js';
 import { Menu } from './menu.js';
 import { SettingsPanel } from './panel.js';
 import { loadSaved, save } from './storage.js';
-import { retryOpenCv } from './aruco-opencv.js';
+import { loadOpenCv, retryOpenCv } from './aruco-opencv.js';
+import { Education } from './edu/education.js';
 import { APP_VERSION } from './version.js';
 
 const saved = loadSaved();
@@ -64,22 +65,35 @@ const panel = new SettingsPanel({
 });
 
 // ---------- Ekrānu maiņa ----------
-function showScreen(training) {
-  el('setup').classList.toggle('hidden', training);
-  el('app').classList.toggle('hidden', !training);
+// Katram ekrānam elements, kam pēc maiņas atdod fokusu, lai tastatūra un ekrāna lasītājs nepaliek paslēptā daļā.
+const SCREENS = { setup: null, app: 'appTitle', edu: 'eduHeading' };
+let screen = 'setup';
+function showScreen(name) {
+  screen = name;
+  for (const id of Object.keys(SCREENS)) el(id).classList.toggle('hidden', id !== name);
   window.scrollTo(0, 0);
-  // Fokuss seko ekrānam, lai tastatūra un ekrāna lasītājs nepaliek paslēptā daļā.
-  el(training ? 'appTitle' : 'launchBtn').focus({ preventScroll: true });
+  el(SCREENS[name] || (saved.ui.appMode === 'edu' ? 'eduGoBtn' : 'launchBtn')).focus({ preventScroll: true });
 }
 
-// Telefona vai planšetes ekrāns treniņa laikā nedrīkst nodzist.
+// Darbības režīms: treniņš ar kameru vai izglītība bez aprīkojuma.
+function showAppMode(mode) {
+  const edu = mode === 'edu';
+  saved.ui.appMode = mode;
+  markChoice(el('appModeSeg'), 'app', mode);
+  for (const id of ['trainingSetup', 'trainingRoster']) el(id).classList.toggle('hidden', edu);
+  for (const id of ['eduSetup', 'eduFoot']) el(id).classList.toggle('hidden', !edu);
+  put(el('setupTitle'), edu ? 'edu.setupTitle' : 'setup.title');
+  if (!edu) loadOpenCv();
+}
+
+// Telefona, planšetes vai tāfeles ekrāns darba laikā nedrīkst nodzist.
 async function keepAwake() {
-  if (!session || !navigator.wakeLock || document.hidden) return;
+  if (!(session || edu.playing) || !navigator.wakeLock || document.hidden) return;
   try {
     const lock = await navigator.wakeLock.request('screen');
     wakeLock?.release();
     wakeLock = lock;
-    if (!session) letSleep();
+    if (!session && !edu.playing) letSleep();
   } catch (_) { /* pārlūks vai baterijas režīms neatļauj */ }
 }
 function letSleep() { wakeLock?.release(); wakeLock = null; }
@@ -88,7 +102,7 @@ async function launch() {
   audio.resume();
   audio.click();
   const no = ++launchNo;
-  showScreen(true);
+  showScreen('app');
   setStatus(el('appStatus'), 'status.starting');
   // Pārlūka „Atpakaļ” ved uz izvēlni, nevis ārā no programmas.
   if (!history.state?.training) history.pushState({ training: true }, '');
@@ -133,10 +147,29 @@ async function leave() {
   // Lai nākamais treniņš nesākas ar šī logiem un aktīvām pogām.
   el('shooterGrid').replaceChildren();
   document.querySelectorAll('.global-controls button').forEach((b) => { b.disabled = true; });
-  showScreen(false);
+  showScreen('setup');
   return true;
 }
-const inTraining = () => !el('app').classList.contains('hidden');
+
+const edu = new Education({
+  saved,
+  store,
+  awake: (on) => (on ? keepAwake() : letSleep()),
+  screen(name) {
+    if (!history.state?.edu) history.pushState({ edu: true }, '');
+    if (screen !== name) showScreen(name);
+  }
+});
+async function leaveEdu() {
+  if (!(await edu.leave())) return false;
+  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  showScreen('setup');
+  return true;
+}
+el('eduBackBtn').addEventListener('click', async () => {
+  audio.click();
+  if (await leaveEdu() && history.state?.edu) history.back();
+});
 
 el('backBtn').addEventListener('click', async () => {
   audio.click();
@@ -144,23 +177,24 @@ el('backBtn').addEventListener('click', async () => {
 });
 
 window.addEventListener('popstate', async () => {
-  if (!inTraining() || history.state?.training) return;
-  // Kamēr atbilde uz jautājumu nav zināma, treniņš paliek vēsturē.
-  if (session?.isBusy) {
-    history.pushState({ training: true }, '');
-    if (await leave()) history.back();
-  } else leave();
+  const now = { app: { state: 'training', busy: session?.isBusy, leave }, edu: { state: 'edu', busy: edu.busy, leave: leaveEdu } }[screen];
+  if (!now || history.state?.[now.state]) return;
+  // Kamēr atbilde uz jautājumu nav zināma, ekrāns paliek vēsturē.
+  if (now.busy) {
+    history.pushState({ [now.state]: true }, '');
+    if (await now.leave()) history.back();
+  } else now.leave();
 });
 
 // Pārlādējot vai aizverot lapu sērijas laikā, pārlūks pārjautā.
-window.addEventListener('beforeunload', (e) => { if (session?.isBusy) e.preventDefault(); });
+window.addEventListener('beforeunload', (e) => { if (session?.isBusy || edu.busy) e.preventDefault(); });
 
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) session?.onHidden(); else keepAwake();
 });
 
 el('cvRetryBtn').addEventListener('click', () => { audio.click(); retryOpenCv(); });
-window.addEventListener('online', retryOpenCv);
+window.addEventListener('online', () => { if (saved.ui.appMode !== 'edu') retryOpenCv(); });
 
 // Neparedzēta kļūda nedrīkst palikt tikai pārlūka konsolē.
 let lastError = -Infinity;
@@ -201,6 +235,8 @@ document.addEventListener('keydown', (e) => {
 
 // ---------- Palaišana ----------
 initLang();
+onChoice('appModeSeg', 'app', (mode) => { audio.click(); showAppMode(mode); store(); });
+showAppMode(saved.ui.appMode || 'training');
 el('appVersion').textContent = `v${APP_VERSION}`;
 el('boot').remove();
 el('setup').classList.remove('hidden');

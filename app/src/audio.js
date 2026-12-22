@@ -129,6 +129,18 @@ export class AudioEngine {
     this._tone({ freq: 660, type: 'sine', dur: 0.12, gain: 0.22 });
   }
 
+  // Izglītības režīms: mierīgi signāli bez šāviena skaņas.
+  right() {
+    this.resume();
+    this._tone({ freq: 523, type: 'sine', dur: 0.14, gain: 0.22 });
+    this._tone({ freq: 784, type: 'sine', dur: 0.22, gain: 0.22, when: 0.12 });
+  }
+
+  wrong() {
+    this.resume();
+    this._tone({ freq: 247, type: 'triangle', dur: 0.22, gain: 0.22 });
+  }
+
   stopAll() {
     this.resume();
     this._tone({ freq: 440, type: 'square', dur: 1.0, gain: 0.35 });

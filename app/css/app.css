@@ -1,5 +1,5 @@
 /* ============================================================
-   DRY RAY saskarne. Principi: docs/DRAYRAY_DIZAINS.md
+   DrayRay saskarne. Principi: docs/DRAYRAY_DIZAINS.md
    Sarkans = zīmols, navigācijas šūnas un apturēšana. Zaļš = sākt / gatavs.
    Dalībnieka krāsa (--sh) nekad nenozīmē statusu.
    ============================================================ */
@@ -33,7 +33,7 @@
 @media (pointer:coarse){
   :root{--btn-h:44px}
   /* Mazāku tekstu laukā iPhone, to atverot, pietuvina visu lapu. */
-  input[type=number],input[type=text],select{font-size:16px!important}
+  input[type=number],input[type=text],select,textarea{font-size:16px!important}
 }
 
 *{box-sizing:border-box}
@@ -130,8 +130,11 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;background:var(--ink)
 /* ============================================================
    SĀKUMA EKRĀNS
    ============================================================ */
-.setup{min-height:100dvh;padding:var(--pads);display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:var(--gap)}
-.setup-main{--hx:clamp(150px,min(16vw,calc((100dvh - 250px)/2.72)),270px);
+.modes .choices{gap:6px}
+.modes button{min-width:112px;min-height:44px}
+.about{display:flex;justify-content:space-between;gap:4px 20px;flex-wrap:wrap;color:var(--muted);font-size:13px}
+.setup{min-height:100dvh;padding:var(--pads);display:grid;grid-template-rows:auto minmax(0,1fr);grid-auto-rows:auto;gap:var(--gap)}
+.setup-main{--hx:clamp(150px,min(16vw,calc((100dvh - 280px)/2.72)),270px);
   display:grid;grid-template-columns:auto minmax(0,560px);align-items:center;justify-content:center;gap:clamp(24px,5vw,96px)}
 
 /* Sešas vienādas šūnas ap DR zīmi, kā Jāņa maketā design/DIZAINS.pptx */
@@ -175,7 +178,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;background:var(--ink)
 .device-row select{color:var(--ink)}
 .next{align-self:flex-end;margin-top:auto}
 
-.roster{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px 20px;padding-top:var(--gap);border-top:1px solid var(--line)}
+.roster{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:8px 20px;padding-top:var(--gap);border-top:1px solid var(--line)}
 .roster h2{font-size:16px;color:var(--muted)}
 .roster ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;list-style:none}
 .assign-item{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:10px;align-items:center}
@@ -183,7 +186,14 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;background:var(--ink)
 .assign-item b,.ai-sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .assign-item b{font-weight:600}
 .ai-sub{color:var(--muted)}
-.app-version{color:var(--muted);font-size:13px}
+#eduSetup .hex{padding:0 calc(var(--hx)*.13)}
+#eduWhy,.edu-summary li span span{white-space:pre-line}
+#eduFoot{flex:1 0 100%;max-width:none;padding-top:var(--gap);border-top:1px solid var(--line)}
+.choices--tasks{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}
+.choices--tasks button{min-height:52px}
+textarea{width:100%;min-height:130px;padding:10px 12px;background:var(--bg);border:1px solid var(--line-2);border-radius:0;font:inherit;color:inherit;resize:vertical}
+textarea::placeholder{color:#8b9694}
+.own-row{display:flex;flex-wrap:wrap;gap:8px}
 
 /* ============================================================
    TRENIŅA EKRĀNS
@@ -315,6 +325,146 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;background:var(--ink)
 .drawer-foot{padding:12px 16px;border-top:1px solid var(--line)}
 .drawer-foot button{width:100%}
 
+/* ============================================================
+   IZGLĪTĪBAS UZDEVUMS
+   Krāsas un formas tās pašas; vadība apakšā, lai uz tāfeles to aizsniedz.
+   ============================================================ */
+#edu{height:100dvh;padding:var(--pads);display:grid;gap:var(--gap);
+  grid-template:"bar bar" auto "board ask" auto "board info" minmax(0,1fr) "ctl ctl" auto / minmax(0,1fr) clamp(300px,32vw,620px)}
+#edu .topbar--app{grid-area:bar}
+.edu-ask{grid-area:ask;min-width:0}
+.edu-title{color:var(--muted);font-size:clamp(14px,1.2vw,20px);font-weight:500}
+.edu-ask h2{font-size:clamp(22px,2.3vw,44px);letter-spacing:.01em;text-transform:none;line-height:1.25;overflow-wrap:anywhere}
+#eduBoard{grid-area:board;container-type:size;display:grid;place-items:center;min-width:0;min-height:0;padding:0;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--sh)}
+.edu-info{grid-area:info;display:flex;flex-direction:column;gap:var(--gap);min-width:0;min-height:0;overflow-y:auto;font-size:clamp(16px,1.3vw,24px)}
+.edu-clock{align-self:flex-start;padding:2px 14px;border:1px solid var(--line-2);font:500 clamp(20px,1.8vw,34px)/1.4 var(--display);font-variant-numeric:tabular-nums}
+.edu-clock.low{border-color:var(--warn);color:var(--warn)}
+.edu-boxes{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}
+.edu-boxes .box{display:grid;place-items:center;height:clamp(48px,8dvh,104px);border:1px solid var(--line-2);background:var(--surface);font:600 clamp(24px,3vw,52px)/1 var(--display)}
+.edu-boxes .empty{border-style:dashed;color:var(--muted)}
+.edu-note{display:grid;gap:6px}
+.edu-note p:empty{display:none}
+.edu-note .status{font-weight:600}
+/* Zem ritinātas daļas ir pielipušās vadības pogas. */
+.edu-note{scroll-margin-block:12px 110px}
+.edu-groups{margin-top:auto}
+.edu-groups h3{color:var(--muted);text-align:right;font-size:clamp(14px,1vw,18px)}
+.edu-groups ol{list-style:none}
+.edu-group{display:flex;align-items:center;gap:12px;padding:8px 12px;border:1px solid transparent}
+.edu-group[aria-current]{border-color:var(--line-2);background:var(--surface-2)}
+.edu-group b{margin-left:auto;font:500 1.3em/1.2 var(--display);white-space:nowrap}
+.edu-gname{font-weight:500}
+.edu-controls{grid-area:ctl;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:var(--gap);width:min(100%,1300px);margin:0 auto}
+.edu-controls button{min-height:clamp(52px,7dvh,84px);font-size:clamp(16px,1.3vw,24px)}
+
+.edu-canvas{width:min(100cqw,100cqh);height:min(100cqw,100cqh)}
+.edu-canvas svg{display:block;width:100%;height:100%;cursor:crosshair;touch-action:none;user-select:none;-webkit-user-select:none}
+.edu-canvas svg:focus-visible{outline-offset:-3px}
+.edu-canvas text{font-family:var(--text);font-weight:600;text-anchor:middle;pointer-events:none}
+.ring-out{fill:#f4efe3;stroke:#4d4d4d;stroke-width:2.5}
+.ring-in{fill:#161616;stroke:#f4efe3;stroke-width:2.5}
+.ring-ban{fill:none;stroke:var(--brand);stroke-opacity:.6;stroke-dasharray:14 10}
+.ring-no{font-size:34px;fill:#161616}
+.ring-no.in{fill:#f4efe3}
+.ring-no.small{font-size:24px}
+.grid-line{fill:none;stroke:var(--line);stroke-width:2.5}
+.grid-tick,.grid-axis{fill:none;stroke:var(--ink);stroke-width:4}
+.grid-no{font-size:34px;fill:var(--ink);paint-order:stroke;stroke:var(--surface);stroke-width:8px}
+.grid-no.left{text-anchor:end!important}
+.grid-name{font-size:38px;fill:var(--ink)}
+.grid-guide{fill:none;stroke:var(--go);stroke-width:5;stroke-dasharray:14 10}
+.edu-dot circle{fill:var(--sh);stroke:#fff;stroke-width:5}
+.edu-dot text{font-size:32px;fill:#071012}
+.edu-dot.given circle{r:17px;fill:var(--ink);stroke:var(--bg)}
+.edu-dot.right circle{fill:var(--go)}
+.edu-dot.wrong circle{fill:var(--bad)}
+.edu-cursor{fill:none;stroke:#fff;stroke-width:6;paint-order:stroke;filter:drop-shadow(0 0 3px #000) drop-shadow(0 0 3px #000);pointer-events:none}
+
+.edu-key{--cut:12px;font-size:inherit;color:var(--ink)}
+.edu-key[aria-disabled=true]{cursor:default}
+.edu-key[data-mark=right]{--edge:var(--go);--w:4px}
+.edu-key[data-mark=wrong]{--edge:var(--bad);--w:4px}
+.edu-mark:empty{display:none}
+.edu-mark{position:absolute;top:8px;right:12px;font-size:clamp(22px,2.4vw,40px);font-weight:700;color:var(--go)}
+[data-mark=wrong] .edu-mark{color:var(--bad)}
+.edu-letter{font:600 clamp(20px,2.2vw,40px)/1 var(--display);color:var(--muted)}
+.edu-key.on .edu-letter{color:inherit}
+.edu-fields{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(64px,1fr);gap:var(--gap);width:100%;height:100%;padding:var(--gap)}
+.edu-fields .edu-key{flex-direction:column;gap:10px;padding:10px}
+.edu-answer{font-size:clamp(18px,2.4vw,46px);overflow-wrap:anywhere}
+.edu-fields .dropped{opacity:.35}
+.edu-pair{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);width:100%;height:100%;padding:var(--gap)}
+.edu-pair .edu-key{flex-direction:column;padding:10px}
+.edu-pair svg{width:100%;flex:1;min-height:0}
+.pair-ring{fill:none;stroke:var(--line-2);stroke-width:1.5}
+.pair-dot{fill:var(--ink);stroke:var(--bg);stroke-width:1.5}
+.pair-spread{fill:none;stroke:var(--go);stroke-width:2;stroke-dasharray:5 4}
+.pair-mean{fill:none;stroke:var(--go);stroke-width:4}
+.edu-pair .on .pair-dot{fill:var(--bg);stroke:var(--ink)}
+.edu-memory,.edu-react.many{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap);width:100%;height:100%;padding:var(--gap)}
+.edu-memory[data-n="4"]{grid-template-columns:repeat(2,1fr)}
+.edu-memory .edu-key,.edu-react .edu-key{min-height:64px;padding:6px;touch-action:none}
+.shape{width:min(60%,22cqh);height:auto;max-height:80%;fill:currentColor;aspect-ratio:1}
+.edu-key.lit{--fill:var(--sh);--edge:#fff;--w:4px;color:#071012}
+.edu-react{width:100%;height:100%;padding:var(--gap);user-select:none;-webkit-user-select:none}
+.edu-react:not(.many) .edu-key{width:100%;height:100%;flex-direction:column;font-size:clamp(20px,3vw,48px)}
+.react-sign{display:contents}
+.edu-react .go{--fill:var(--go);--edge:#fff;--w:4px;color:var(--go-ink)}
+.edu-react .decoy{--fill:var(--warn);color:#201400}
+.edu-react.many .edu-key{font:500 clamp(20px,2.4vw,40px)/1 var(--display);color:var(--muted)}
+.edu-react.many .go{color:var(--go-ink)}
+.edu-react.many .go .react-text{position:absolute;left:14px;top:10px}
+
+.edu-summary{width:100%;height:100%;overflow:auto;padding:clamp(14px,2vw,32px);font-size:clamp(16px,1.3vw,24px)}
+.edu-summary>*+*{margin-top:18px}
+.edu-summary table{width:100%;border-collapse:collapse}
+.edu-summary th,.edu-summary td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;overflow-wrap:anywhere}
+.edu-summary thead th{color:var(--muted);font-size:.85em;font-weight:500}
+.edu-summary td{font:500 1.2em/1.3 var(--display)}
+.edu-summary tbody th{display:flex;align-items:center;gap:12px;font-weight:600}
+.edu-summary h3{font-size:1.1em}
+.edu-summary ul{margin:0;margin-top:8px;padding:0;list-style:none}
+.edu-summary li{display:flex;align-items:flex-start;gap:12px;padding:10px 8px;border-bottom:1px solid var(--line)}
+.edu-summary li b,.edu-summary li span span{display:block}
+#edu.is-summary{grid-template:"bar" auto "ask" auto "board" minmax(0,1fr) "ctl" auto / minmax(0,1fr)}
+#edu.is-summary .edu-info,#edu.is-summary .edu-title+h2:empty{display:none}
+#edu.is-summary #eduBoard{border-left-width:1px;border-left-color:var(--line)}
+#edu.is-summary .edu-controls{width:min(100%,520px)}
+
+/* 4K tāfele bez mērogošanas: tekstam jābūt salasāmam no klases. */
+@media (min-width:2400px){
+  #edu{--btn-h:76px;font-size:28px}
+  #edu .statusbar,#edu .actions button,#edu .lang button{font-size:28px}
+  #edu .logo--mark{height:64px}
+  #edu .ic{width:34px;height:34px}
+  #edu .badge{width:60px;height:60px;font-size:36px}
+  .edu-title,.edu-groups h3{font-size:28px}
+  .edu-ask h2{font-size:clamp(44px,2.2vw,84px)}
+  .edu-info,.edu-summary{font-size:clamp(24px,1.1vw,44px)}
+  .edu-clock{font-size:52px}
+  .edu-boxes .box{height:150px;font-size:80px}
+  .edu-controls{width:min(100%,2400px)}
+  .edu-controls button{min-height:120px;font-size:40px}
+  .edu-answer,.edu-letter{font-size:72px}
+}
+/* Stāvs ekrāns: uzdevums, laukums, tad atbilde un grupas vienā rindā. */
+@media (orientation:portrait),(max-width:680px){
+  #edu{height:auto;min-height:100dvh;grid-template:"bar" auto "ask" auto "board" auto "info" 1fr "ctl" auto / minmax(0,1fr)}
+  #eduBoard{height:min(calc(100vw - 2*var(--pad)),64dvh)}
+  .edu-ask h2{font-size:clamp(20px,3.6vw,40px)}
+  .edu-info{overflow:visible}
+  .edu-groups ol{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}
+  .edu-groups h3{text-align:left}
+  .edu-group{gap:8px;padding:6px 8px}
+  .edu-controls{position:sticky;bottom:0;padding-top:8px;background:var(--bg)}
+  #edu.is-summary{height:100dvh}
+  #edu.is-summary #eduBoard{height:auto}
+}
+@media (max-width:680px){
+  .edu-gname{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .edu-controls button{padding-inline:6px}
+}
+
 /* ---------- Paziņojumi un dialogs ---------- */
 .toasts{position:fixed;inset:max(12px,env(safe-area-inset-top)) auto auto 50%;margin:0;padding:0;border:0;background:none;color:inherit;overflow:visible;z-index:50;transform:translateX(-50%);display:grid;justify-items:center;gap:8px;width:min(560px,calc(100vw - 24px));pointer-events:none}
 .toast{--fill:var(--surface-2);--edge:var(--line-2);padding:12px 18px;color:var(--ink)!important;animation:toast-in .16s ease-out}
@@ -358,7 +508,8 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;background:var(--ink)
   .hex{padding:0 11%}
   .hex-label{letter-spacing:0}
   .topbar:not(.topbar--app){grid-template-columns:1fr auto}
-  .topbar:not(.topbar--app) h1{grid-row:2;grid-column:1/-1}
+  .topbar:not(.topbar--app) .modes{grid-row:2;grid-column:1/-1}
+  .modes button{min-width:0}
   .logo{height:34px}
   .roster{grid-template-columns:1fr auto}
   .roster ol{grid-column:1/-1;grid-row:2;grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -386,4 +537,14 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;background:var(--ink)
   #app{height:auto;min-height:100dvh}
   #shooterGrid,#shooterGrid[data-count]{--row:300px;overflow:visible;grid-template-columns:minmax(0,1fr)}
   .setup-main{--hx:150px}
+  /* Zemā ekrānā svarīgākais ir laukums; atbilde ritinās blakus. */
+  #edu{grid-template-rows:auto auto minmax(0,1fr) auto;--gap:8px}
+  .edu-ask h2{font-size:18px}
+  .edu-controls button{min-height:44px}
+  .edu-info{gap:6px}
+  .edu-boxes .box{height:36px;font-size:20px}
+  .edu-group{gap:6px;padding:2px 6px}
+  .edu-groups ol{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+  .edu-groups h3{text-align:left}
+  .edu-gname{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 }

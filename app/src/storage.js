@@ -2,6 +2,9 @@
 // Auto kalibrācijas rezultātus un mērķa ģeometriju NESAGLABĀ: tie atkarīgi no telpas
 // un kameras novietojuma, tāpēc katrā treniņā jānosaka no jauna.
 
+import { TASK_IDS } from './edu/tasks.js';
+import { OWN_MAX } from './edu/questions.js';
+
 const KEY = 'dryray_settings_v1';
 
 const int = (v, lo, hi) => (Number.isInteger(v) && v >= lo && v <= hi ? v : undefined);
@@ -29,7 +32,7 @@ function cleanPanel(p) {
 
 // Bojātas vai vecas vērtības izlaiž, lai tās nevar sabojāt palaišanu.
 export function cleanSaved(raw) {
-  const r = obj(raw), s = obj(r.setup), u = obj(r.ui), p = obj(r.panel);
+  const r = obj(raw), s = obj(r.setup), u = obj(r.ui), p = obj(r.panel), e = obj(r.edu);
   return {
     setup: compact({
       shooterCount: int(s.shooterCount, 1, 4),
@@ -45,7 +48,17 @@ export function cleanSaved(raw) {
     ui: compact({
       volume: num(u.volume, 0, 100),
       muted: typeof u.muted === 'boolean' ? u.muted : undefined,
-      guides: typeof u.guides === 'boolean' ? u.guides : undefined
+      guides: typeof u.guides === 'boolean' ? u.guides : undefined,
+      appMode: one(u.appMode, ['training', 'edu'])
+    }),
+    // Izglītība: tikai izvēles un skolotāja jautājumi, nekad skolēnu rezultāti.
+    edu: compact({
+      task: one(e.task, TASK_IDS),
+      groups: int(e.groups, 1, 4),
+      rounds: one(e.rounds, [3, 5, 10]),
+      level: int(e.level, 1, 3),
+      time: one(e.time, [0, 30, 60]),
+      own: typeof e.own === 'string' ? e.own.slice(0, OWN_MAX) : undefined
     }),
     // Katram kameras tipam savi sliekšņi.
     panel: { webcam: cleanPanel(p.webcam), ir: cleanPanel(p.ir) }

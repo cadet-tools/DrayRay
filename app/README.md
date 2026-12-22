@@ -1,12 +1,17 @@
-# DRY RAY treniņu simulators
+# DrayRay
 
-Lāzera šaušanas simulators pārlūkā. Kamera atrod drukātu mērķi pēc stūru kodiem, uztver
+Divi režīmi pārlūkā: **Treniņš** ar kameru un lāzeru un **Izglītība** ar uzdevumiem bez aprīkojuma
+(aprakstīta [`../docs/DRAYRAY_IZGLITIBA.md`](../docs/DRAYRAY_IZGLITIBA.md)).
+
+© 2025–2026 Jānis Eglis. Visas tiesības aizsargātas.
+
+Treniņā kamera atrod drukātu mērķi pēc stūru kodiem, uztver
 lāzera punktu un skaita punktus **1–4 dalībniekiem** ar **1–4 kamerām**.
 
 Šī ir aktīvā izstrādes versija. Numurs redzams sākuma ekrāna apakšējā labajā stūrī,
 izmaiņas ir failā `../CHANGELOG.md`, dizaina principi `../docs/DRAYRAY_DIZAINS.md`.
 
-## Galvenās iespējas
+## Galvenās iespējas (treniņš)
 
 - **Sākuma ekrāns** ar četriem soļiem: dalībnieki un vārdi, šāvieni, mērķa noteikšana, kameras.
 - **Logs katram dalībniekam**: kameras attēls, statuss, punkti, vidējais un katra šāviena vieta.
@@ -170,6 +175,11 @@ src/
   i18n.js               Visi LV/EN teksti
   config.js             Konfigurācija (mērķu ID, gredzeni, noklusējumi)
   dom.js                Palīgfunkcijas
+  edu/
+    education.js        Izglītības režīms: izvēlne, gaita grupām pēc kārtas, kopsavilkums
+    tasks.js            Sešu uzdevumu loģika: sagatavo, pārbauda, dod padomu, paskaidro (bez ekrāna)
+    boards.js           Uzdevumu laukumi: pieskāriens, pele, tastatūra
+    questions.js        Gatavie jautājumi LV/EN un skolotāja jautājumu nolasīšana
 targets/
   generator.html        Mērķu ģenerators drukāšanai (OpenCV.js)
 tools/
