@@ -9,6 +9,7 @@ async function open(b, { sheets = [0], pos = [{ x: 420, y: 20, w: 400 }], pre, n
   const p = await c.newPage();
   p.errs = []; p.on('pageerror', (e) => p.errs.push(e.message));
   await p.goto(`http://127.0.0.1:${port}/#/iestatijumi`);
+  await L.enter(p);
   await p.waitForFunction(() => window.cv && window.cv.Mat, null, { timeout: 40000 });
   await p.evaluate(async ([u, pos]) => {
     const { Shooter } = await import('/src/shooter.js');
@@ -26,8 +27,8 @@ async function open(b, { sheets = [0], pos = [{ x: 420, y: 20, w: 400 }], pre, n
     if (n) k(`#shooterChooser [data-n="${n}"]`);
     if (cams) k(`#cameraChooser [data-n="${cams}"]`);
     if (prof) k(`#setupCamProfileSeg [data-p="${prof}"]`);
-    k('#launchBtn');
   }, [n || 1, cams, prof]);
+  await L.start(p);
   return p;
 }
 const phases = (p) => p.$$eval('.phase', (e) => e.map((x) => x.textContent));
@@ -103,7 +104,7 @@ const G = {
     await p.click('#backBtn'); await p.waitForTimeout(300);
     rec('atpakaļ uz izvēlni: kameras apturētas', await p.evaluate(() => window.__sim.streams.every((s) => s.getTracks().every((t) => t.readyState === 'ended'))));
     rec('localStorage atslēgas', await p.evaluate(() => Object.keys(localStorage)));
-    await p.evaluate(() => { document.querySelector('#launchBtn').click(); document.querySelector('#backBtn').click(); }); await p.waitForTimeout(1200);
+    await L.start(p); await p.evaluate(() => document.querySelector('#backBtn').click()); await p.waitForTimeout(1200);
     rec('ātri "Izvēlne" kameras startēšanas laikā: kamera palika ieslēgta?', await p.evaluate(() => window.__sim.streams.at(-1).getTracks().some((t) => t.readyState === 'live')));
     rec('JS kļūdas', p.errs);
   },

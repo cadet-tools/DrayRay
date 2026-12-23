@@ -207,7 +207,7 @@ const G = {
     await p.click('#confirmCancel'); ok('„Atcelt” paliek uzdevumā', await p.isVisible('#edu'));
     await p.click('#eduBackBtn'); await p.click('#confirmOk'); await p.waitForSelector('#eduGoBtn:visible');
     ok('apstiprinot atgriežas izvēlnē', !(await p.isVisible('#edu')));
-    await p.click('#menuBtn'); await p.click('#navDlg a[data-route=""]'); await p.waitForSelector('#launchBtn:visible');
+    await p.click('#backHome'); await L.enter(p);
     ok('no arhīva sadaļas izvēlne ved uz sākumu', !(await p.isVisible('#eduGoBtn')));
     // Vietējais serveris: parasti tikai šim datoram, ar „tikls” arī citām ierīcēm.
     const lan = Object.values(require('os').networkInterfaces()).flat().find((a) => a.family === 'IPv4' && !a.internal)?.address;

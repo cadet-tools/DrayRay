@@ -1,4 +1,5 @@
-// Sākuma ekrāns: šūnu gredzens izvēlas soli, blakus panelis rāda šī soļa iestatījumus.
+// Sagatavošana: nodarbības 4 soļi (maketi 16a–16d) un tās pašas izvēles kā atsevišķas lapas
+// „Dalībnieki”, „Aprīkojums” un „Drošība”.
 import { TARGET_CONFIG } from './config.js';
 import { el, markChoice, onChoice } from './dom.js';
 import { setStatus } from './ui.js';
@@ -8,8 +9,10 @@ import { audio } from './audio.js';
 import { assignCameraSlots, assignTargets, usedCameraCount } from './assign.js';
 import { cleanName, NAME_MAX } from './storage.js';
 import { SHOOTER_COLORS } from './shooter.js';
+import { byShots, exercise } from './exercises.js';
 
-const STEPS = ['shooters', 'shots', 'mode', 'cameras'];
+export const STEPS = ['exercise', 'shooters', 'equip', 'safety'];
+const HEADINGS = { exercise: 'prep.qExercise', shooters: 'prep.qShooters', equip: 'prep.qEquip', safety: 'prep.qSafety' };
 
 // Šāvienu skaits no lauka: 1–100 vai null, ja ievade nav derīga.
 export function readShotCount(input, errorNode) {
@@ -38,18 +41,27 @@ export function bindShotInput(inputId, buttonId, errorId, onPick) {
 
 export class Menu {
   // state: kopīgais iestatījumu objekts; onChange: saglabāt izvēles.
-  constructor(state, onChange) {
+  // onStep(solis): vednī pāriet uz citu soli; onSafetyChange: apstiprinājumi mainījušies.
+  constructor(state, onChange, { onStep, onSafetyChange }) {
     this.state = state;
     this.onChange = onChange;
-    this.step = 'shooters';
+    this.onSafetyChange = onSafetyChange;
+    this.step = 'exercise';
+    this.wizard = true;
 
-    document.querySelectorAll('[data-cell]').forEach((b) => {
-      b.addEventListener('click', () => { audio.click(); this.open(b.dataset.cell, true); });
-    });
     el('nextBtn').addEventListener('click', () => {
       audio.click();
-      this.open(STEPS[STEPS.indexOf(this.step) + 1], true);
+      onStep(STEPS[STEPS.indexOf(this.step) + 1]);
     });
+    el('prepBack').addEventListener('click', () => {
+      audio.click();
+      onStep(STEPS[STEPS.indexOf(this.step) - 1]);
+    });
+    el('prepSteps').addEventListener('click', (e) => {
+      const b = e.target.closest('button[data-step]');
+      if (b) { audio.click(); onStep(b.dataset.step); }
+    });
+    el('safetyChecks').addEventListener('change', () => { this.sync(); this.onSafetyChange(); });
 
     const pick = (id, attr, key, cast = Number) => onChoice(id, attr, (v) => {
       audio.click();
@@ -58,14 +70,13 @@ export class Menu {
     });
     pick('shooterChooser', 'n', 'shooterCount');
     pick('cameraChooser', 'n', 'cameraCount');
-    pick('setupShotPresets', 'n', 'shotCount');
+    onChoice('setupShotPresets', 'n', (v) => { audio.click(); this.setShots(Number(v)); });
     pick('setupModeSeg', 'm', 'detectionMode', String);
     pick('setupCamProfileSeg', 'p', 'cameraProfile', String);
-    bindShotInput('setupShotCustom', 'setupShotCustomBtn', 'setupShotError', (n) => { state.shotCount = n; this.sync(); });
+    bindShotInput('setupShotCustom', 'setupShotCustomBtn', 'setupShotError', (n) => this.setShots(n));
     el('enumBtn').addEventListener('click', () => { audio.click(); this.findCameras(); });
 
     this._buildNames();
-    this.open('shooters');
     this.sync();
     onLang(() => this.sync());
 
@@ -79,33 +90,57 @@ export class Menu {
     }
   }
 
-  open(step, focus = false) {
+  setShots(n) {
+    this.state.shotCount = n;
+    this.state.exercise = byShots(n);
+    this.sync();
+  }
+
+  get safetyDone() { return [...el('safetyChecks').querySelectorAll('input')].every((x) => x.checked); }
+  get safetyCount() { return [...el('safetyChecks').querySelectorAll('input')].filter((x) => x.checked).length; }
+  resetSafety() {
+    el('safetyChecks').querySelectorAll('input').forEach((x) => { x.checked = false; });
+    this.sync();
+  }
+
+  // wizard: rāda soļu joslu un „Tālāk”; citādi tikai šo vienu lapu.
+  open(step, wizard = true) {
     this.step = step;
-    document.querySelectorAll('[data-cell]').forEach((b) => {
-      const on = b.dataset.cell === step;
-      b.classList.toggle('on', on);
-      if (on) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
-    });
+    this.wizard = wizard;
+    el('prep').classList.toggle('single', !wizard);
     document.querySelectorAll('[data-pane]').forEach((p) => p.classList.toggle('hidden', p.dataset.pane !== step));
-    const i = STEPS.indexOf(step);
-    el('detailNo').textContent = String(i + 1);
-    put(el('detailTitle'), `cell.${step}`);
-    const next = STEPS[i + 1];
-    el('nextBtn').classList.toggle('hidden', !next);
-    this._renderNext();
-    if (!focus) return;
-    const detail = el('detail');
-    detail.focus({ preventScroll: true });
-    // Mazā ekrānā panelis ir zem šūnām.
-    if (detail.getBoundingClientRect().bottom > window.innerHeight) detail.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+    put(el('detailTitle'), HEADINGS[step]);
+    this.sync();
   }
 
-  _renderNext() {
-    const next = STEPS[STEPS.indexOf(this.step) + 1];
-    if (next) put(el('nextLabel'), 'setup.next', { name: t(`cell.${next}`) });
+  _renderSteps() {
+    const s = this.state;
+    const sub = {
+      exercise: this._exerciseName(),
+      shooters: t('prep.people', { n: s.shooterCount }),
+      equip: `${s.cameraCount} · ${t(s.cameraProfile === 'ir' ? 'cams.irShort' : 'cams.webShort')}`,
+      safety: t('prep.confirmed', { n: this.safetyCount, of: 4 })
+    };
+    el('prepSteps').replaceChildren(...STEPS.map((step, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.dataset.step = step;
+      if (step === this.step) { b.className = 'on'; b.setAttribute('aria-current', 'step'); }
+      const no = document.createElement('span'); no.className = 'step-no'; no.textContent = i + 1;
+      const name = document.createElement('b'); name.textContent = t(`prep.${step}`);
+      const small = document.createElement('small'); small.textContent = sub[step];
+      if (step === 'safety' && !this.safetyDone) small.className = 'pending';
+      b.append(no, name, small);
+      return b;
+    }));
   }
 
-  // Viss sākuma ekrāns atbilstoši stāvoklim.
+  _exerciseName() {
+    const ex = exercise(this.state.exercise);
+    return t(`ex.${ex.id}`, { n: this.state.shotCount });
+  }
+
+  // Viss sagatavošanas saturs atbilstoši stāvoklim.
   sync() {
     const s = this.state;
     markChoice(el('shooterChooser'), 'n', s.shooterCount);
@@ -116,12 +151,6 @@ export class Menu {
     el('setupShotCustom').value = TARGET_CONFIG.shotPresets.includes(s.shotCount) ? '' : s.shotCount;
     clearShotError(el('setupShotCustom'), el('setupShotError'));
 
-    const cur = (k) => document.querySelector(`[data-cur="${k}"]`);
-    putRaw(cur('shooters'), String(s.shooterCount));
-    putRaw(cur('shots'), String(s.shotCount));
-    put(cur('mode'), s.detectionMode === 'auto' ? 'common.auto' : 'common.manual');
-    putRaw(cur('cameras'), `${s.cameraCount} · ${t(s.cameraProfile === 'ir' ? 'cams.irShort' : 'cams.webShort')}`);
-
     put(el('modeHint'), s.detectionMode === 'auto' ? 'mode.hintAuto' : 'mode.hintManual');
     put(el('camProfileHint'), s.cameraProfile === 'ir' ? 'cams.hintIr' : 'cams.hintWebcam');
     const used = usedCameraCount(s.shooterCount, s.cameraCount);
@@ -129,7 +158,18 @@ export class Menu {
     else put(el('camCountHint'), 'cams.hintCount');
 
     this.nameInputs.forEach((row, i) => row.classList.toggle('hidden', i >= s.shooterCount));
-    this._renderNext();
+
+    const i = STEPS.indexOf(this.step);
+    const next = STEPS[i + 1];
+    this._renderSteps();
+    put(el('prepCount'), 'prep.stepOf', { n: i + 1, of: STEPS.length });
+    el('prepCount').classList.toggle('hidden', !this.wizard);
+    el('prepBack').classList.toggle('hidden', !this.wizard || !i);
+    el('nextBtn').classList.toggle('hidden', !this.wizard || !next);
+    if (next) put(el('nextLabel'), 'setup.next', { name: t(`prep.${next}`) });
+    el('launchBtn').classList.toggle('hidden', !this.wizard || !!next);
+    el('launchBtn').disabled = !this.safetyDone;
+
     this._renderDevices();
     this._renderRoster();
     this.onChange();

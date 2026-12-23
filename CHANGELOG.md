@@ -2,6 +2,28 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
+## [0.20.0] – 2026-12-23
+
+Jauna lietotāja saskarne ar divām vidēm un nosaukums **DRYRAY** (plāna 02. posms). Trāpījumu uztveršana, sliekšņi un punktu skaitīšana nav mainīta. Pārbaudīts ar imitētu kameru un pārlūka emulāciju.
+
+### Pievienots
+
+- „Kas trenējas?”: **Individuāli** vai **Instruktors**, bez pieteikšanās.
+- Divas sākumlapas ar šūnām, sānu izvēlne katrai videi, lapa **Iestatījumi**.
+- Vingrinājumi: Precizitāte 3, 5 un 10, savs skaits un brīvais treniņš. Aprakstīti vienā failā `app/src/exercises.js`.
+- Drošības animācija pirms uzdevuma, IR kamerai ar atsevišķu brīdinājumu.
+- Individuālais ceļš: starts, treniņš ar lielu digitālo mērķi un rezultāts ar „Vēlreiz”.
+- Grupas nodarbība četros soļos; sērijā katrā logā digitālais mērķis.
+- Rezultāti kā dati ar `eventId`, `deviceId` un laiku (tikai šajā pārlūkā, bez vārdiem).
+- Tests `celi.cjs`: ceļš no starta līdz rezultātam, kameras kļūda, drošības bloķēšana un „Atpakaļ”.
+
+### Mainīts
+
+- Nosaukums visur DRYRAY; dokumentu faili `docs/DRYRAY_*`. Jauni aktivitāšu faili ir `dryray-activities`; vecos joprojām var importēt.
+- Atbalsta un saziņas adrese: cadet.latvia@gmail.com.
+- Nepabeigtās sadaļas rāda žetonu „Izstrādē” un paskaidrojumu.
+- Profila izvēlne un kājenes saites noņemtas; tās pašas lapas ir sadaļās „Profils un konts” un „Par DRYRAY”.
+
 ## [0.19.0] – 2026-12-23
 
 Uztveršanas dzinējs atdalīts no treniņa loģikas un ekrāna. Lietotājam nekas nemainās: sliekšņi, laiki un zināmās kļūdas K1–K6 ir tādas pašas. Pārbaudīts ar imitētiem kadriem un imitētu kameru.

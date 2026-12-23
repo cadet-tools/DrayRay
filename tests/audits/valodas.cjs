@@ -21,11 +21,11 @@ const ok = (name, list) => { if (list.length) bad++; console.log(`${list.length 
 
   const files = ['index.html', 'targets/generator.html', ...fs.readdirSync(path.join(app, 'src'), { recursive: true }).filter((f) => f.endsWith('.js') && f !== 'i18n.js').map((f) => `src/${f}`)];
   const code = files.map(read).join('\n');
-  const isKey = /['":`]((?:app|lang|common|person|target|camera|setup|cell|shooters|shots|mode|cams|bar|all|one|status|cam|phase|win|score|legend|light|set|cal|aruco|toast|dlg|print|edu|task|about|level|shape|lib|cat|ed|nav|foot|boot|acc)\.[a-zA-Z0-9.]+)(?=['";`])/g;
+  const isKey = /['":`]((?:app|lang|common|person|target|camera|setup|cell|shooters|shots|mode|cams|bar|all|one|status|cam|phase|win|score|legend|light|set|cal|aruco|toast|dlg|print|edu|task|about|level|shape|lib|cat|ed|nav|foot|boot|acc|who|menu|home|ex|prep|equip|safety|solo|wip)\.[a-zA-Z0-9.]+)(?=['";`])/g;
   const used = new Set([...code.matchAll(isKey)].map((m) => m[1]));
   ok('visas lietotās atslēgas ir vārdnīcā', [...used].filter((k) => !T[k]));
   // Saliktas atslēgas: `cell.${solis}`, `${all|one}.poga`.
-  const dynamic = /^(cell|all|one|edu\.cell|task|about|level|shape|cat|lib|nav)\./;
+  const dynamic = /^(cell|all|one|edu\.cell|task|about|level|shape|cat|lib|nav|who|ex|prep|wip)\./;
   ok('vārdnīcā nav lieku atslēgu', keys.filter((k) => !used.has(k) && !dynamic.test(k)));
 
   // Teksti kodā ārpus vārdnīcas (komentāri neskaitās).

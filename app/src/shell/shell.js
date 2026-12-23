@@ -1,12 +1,12 @@
 // Kopējā apvalka vadība: adreses (#/lapa), sānu izvēlne, profila izvēlne un BOOT animācija.
 import { el } from '../dom.js';
-import { put, putRaw, onLang } from '../i18n.js';
-import { currentUser, onAuth } from '../account/auth.js';
-import { signOut } from '../account/views.js';
+import { put } from '../i18n.js';
 import { h, link } from './dom.js';
 import { PAGE_ROUTES } from './pages.js';
+import { WIP_ROUTES } from '../flow/home.js';
 
-const SETUP_ROUTES = ['', 'iestatijumi', 'izglitiba'];
+export const PREP_ROUTES = { dalibnieki: 'shooters', aprikojums: 'equip', drosiba: 'safety' };
+const SETUP_ROUTES = ['', 'kas', 'vingrinajumi', 'nodarbiba', ...Object.keys(PREP_ROUTES), 'iestatijumi', 'izglitiba', ...WIP_ROUTES];
 export const isPage = (route) => PAGE_ROUTES.includes(route);
 
 // Nezināma adrese atver sākumu.
@@ -18,7 +18,7 @@ export const urlFor = (route) => (route ? `#/${route}` : location.pathname + loc
 
 // ---------- Sānu izvēlne ----------
 export function markRoute(route) {
-  document.querySelectorAll('#navDlg a[data-route], #foot a[data-route]').forEach((a) => {
+  document.querySelectorAll('#navDlg a[data-route]').forEach((a) => {
     if (a.dataset.route === route) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   });
 }
@@ -26,7 +26,6 @@ export function markRoute(route) {
 function initNav() {
   const dlg = el('navDlg');
   el('menuBtn').addEventListener('click', () => {
-    closeProfile();
     dlg.showModal();
     (dlg.querySelector('[aria-current]') || el('navClose')).focus();
   });
@@ -35,56 +34,46 @@ function initNav() {
   dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
 }
 
-// ---------- Profila izvēlne ----------
-function renderProfile() {
-  const user = currentUser();
-  const item = (route, key) => { const a = link(`#/${route}`); put(a, key); return h('li', {}, a); };
-  const who = h('p', { class: 'profile-who' });
-  if (user) putRaw(who, user.name || user.email); else put(who, 'acc.guest');
-  let items;
-  if (user) {
-    const out = h('button', { type: 'button', class: 'plain' });
-    put(out, 'nav.signOut');
-    out.addEventListener('click', () => { closeProfile(); signOut(); });
-    items = [item('konts', 'nav.konts'), item('konts-privatums', 'nav.kontsPrivatums'), item('piekluve', 'nav.piekluve'), h('li', {}, out)];
-  } else {
-    items = [item('pieteikties', 'nav.pieteikties'), item('registreties', 'nav.registreties'), item('piekluve', 'nav.piekluve'), item('konts-privatums', 'nav.kontsPrivatums')];
-  }
-  el('profileMenu').replaceChildren(who, h('ul', {}, ...items));
-  el('profileMenu').dataset.state = user ? 'user' : 'guest';
-  el('loginLink').classList.toggle('hidden', !!user);
-}
+// ---------- Izvēlnes saturs atkarībā no vides (maketi 14 un 19) ----------
+// [adrese, nosaukuma atslēga, apraksta atslēga, „Izstrādē”]
+const MENU = {
+  solo: ['menu.groupTraining', [['', 'nav.home'], ['vingrinajumi', 'home.exercises'], ['pamatkurss', 'home.course', '', true], ['progress', 'home.progress', '', true], ['duelis', 'home.duel', '', true]]],
+  instructor: ['menu.groupLessons', [['', 'nav.home'], ['nodarbiba', 'menu.prepare'], ['vingrinajumi', 'home.exercises'], ['dalibnieki', 'home.participants'], ['rezultati', 'home.results', '', true], ['aprikojums', 'home.equipment'], ['drosiba', 'home.safety']]]
+};
+const program = (role) => [
+  ...(role === 'solo' ? [['aprikojums', 'home.equipment', 'menu.equipmentSub']] : []),
+  ['kas', 'menu.switch', 'menu.switchSub'],
+  ['konts', 'menu.account', 'menu.accountSub', true],
+  ['iestatijumi', 'nav.iestatijumi', 'menu.settingsSub'],
+  ['atbalsts', 'nav.atbalsts', 'menu.helpSub'],
+  ['par', 'nav.par', 'menu.aboutSub']
+];
 
-export function closeProfile(focus = false) {
-  if (el('profileMenu').classList.contains('hidden')) return;
-  el('profileMenu').classList.add('hidden');
-  el('profileBtn').setAttribute('aria-expanded', 'false');
-  if (focus) el('profileBtn').focus();
-}
-
-function initProfile() {
-  el('profileBtn').addEventListener('click', () => {
-    const open = el('profileMenu').classList.toggle('hidden') === false;
-    el('profileBtn').setAttribute('aria-expanded', String(open));
-  });
-  const box = el('profileBtn').parentElement;
-  document.addEventListener('pointerdown', (e) => { if (!box.contains(e.target)) closeProfile(); });
-  box.addEventListener('focusout', (e) => { if (e.relatedTarget && !box.contains(e.relatedTarget)) closeProfile(); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeProfile(box.contains(document.activeElement)); });
-  renderProfile();
-  onAuth(renderProfile);
-  onLang(renderProfile);
+let role = 'solo';
+export function renderNav(next = role) {
+  role = next;
+  const item = ([route, key, sub, wip]) => {
+    const a = link(`#/${route}`);
+    const name = h('span', { class: 'nav-name' }); put(name, key);
+    a.append(name);
+    if (wip) { const tag = h('span', { class: 'wip' }); put(tag, 'common.wip'); a.append(tag); }
+    if (sub) { const small = h('small'); put(small, sub); a.append(small); }
+    return h('li', {}, a);
+  };
+  const group = (key, list) => { const title = h('h3'); put(title, key); return [title, h('ul', {}, ...list.map(item))]; };
+  const [key, list] = MENU[role];
+  el('navList').replaceChildren(...group(key, list), ...group('menu.groupProgram', program(role)));
+  for (const [id, k] of [['roleName', 'who.' + role], ['navRole', 'who.' + role], ['roleSub', 'menu.noAccount'], ['navRoleSub', 'menu.noAccount']]) put(el(id), k);
 }
 
 // Visas saites ar data-route iet caur go(), lai notiekošu sēriju nevar pazaudēt nejauši.
 export function initShell(go) {
   initNav();
-  initProfile();
+  renderNav();
   document.addEventListener('click', (e) => {
     const a = e.target.closest?.('a[data-route]');
     if (!a || e.button || e.ctrlKey || e.metaKey || e.shiftKey) return;
     e.preventDefault();
-    closeProfile();
     if (el('navDlg').open) el('navDlg').close();
     go(a.dataset.route);
   });

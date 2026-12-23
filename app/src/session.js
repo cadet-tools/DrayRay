@@ -159,6 +159,7 @@ export class Session {
     }
     if (!ready) return [list.every((s) => s.mode === 'manual') ? 'status.clickCorners' : 'status.searching', 'warn'];
     if (ready < of) return ['status.partReady', 'warn', { n: ready, of }];
+    if (this.setup.solo) return ['status.seesTarget', 'ok'];
     return [of === 1 ? 'status.ready' : 'status.allReady', 'ok'];
   }
 
@@ -217,7 +218,8 @@ export class Session {
     }
   }
 
-  _onShooterFinish() {
+  _onShooterFinish(shooter) {
+    this.setup.onFinish?.(shooter);
     const anyActive = this.shooters.some((s) => s.isActive);
     if (!anyActive && !this.stopAnnounced) {
       this.stopAnnounced = true;

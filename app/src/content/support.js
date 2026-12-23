@@ -16,7 +16,7 @@ export default {
     ['ul', ['Fiziskā simulatora gatavība nav apstiprināta.', 'Ir zināmas, vēl nelabotas trāpījumu reģistrācijas kļūdas: nekustīgs gaišs laukums var bloķēt šāvienus, punkta vieta var nobīdīties līdz 6 mm, liels gaišs laukums var tikt ieskaitīts kā šāviens, krāsu filtrs neietekmē galveno detektoru.', 'Rezultātu vēsture netiek saglabāta.']],
     ['h2', 'Ziņojot par problēmu'],
     ['p', 'Pieraksti programmas versiju (redzama kājenē), pārlūku, kameras un lāzera modeli un to, ko redzēji ekrānā.'],
-    ['note', 'Atbalsta saziņas kanāls vēl nav noteikts. Tas tiks pievienots pirms produkta piedāvāšanas lietotājiem.']
+    ['note', 'Atbalsts un saziņa: cadet.latvia@gmail.com']
   ],
   en: [
     ['p', 'Start with the [user guide](#/instrukcija). Common problems are below.'],
@@ -34,6 +34,6 @@ export default {
     ['ul', ['Readiness of the physical simulator is not confirmed.', 'There are known hit detection errors that are not fixed yet: a still bright area can block shots, the dot position can be off by up to 6 mm, a large bright area can be counted as a shot, and the colour filter does not affect the main detector.', 'No history of results is kept.']],
     ['h2', 'When you report a problem'],
     ['p', 'Note the app version (shown in the footer), the browser, the camera and laser models and what you saw on the screen.'],
-    ['note', 'A support contact channel has not been chosen yet. It will be added before the product is offered to users.']
+    ['note', 'Support and contact: cadet.latvia@gmail.com']
   ]
 };

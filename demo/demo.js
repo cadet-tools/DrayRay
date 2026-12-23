@@ -73,7 +73,7 @@
   function open(cam) {
     sheets ||= IDS.map(sheet);
     // Attēlā ir tik mērķu, cik dalībnieku.
-    const n = Math.min(4, Math.max(1, document.querySelectorAll('.shooter').length || setup().shooterCount || 1));
+    const n = Math.min(4, Math.max(1, Number(document.body.dataset.shooters) || setup().shooterCount || 1));
     const w = [430, 420, 380, 290][n - 1], gap = (W - n * w) / (n + 1);
     cam.place = Array.from({ length: n }, (_, i) => ({ x: gap + i * (w + gap), y: (H - w * 297 / 210) / 2, w }));
     cam.back = document.createElement('canvas');

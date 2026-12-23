@@ -6,11 +6,11 @@ Pārlūkā darbināms lāzera šaušanas treniņu simulators: kamera atrod mēr�
 
 Autors: Jānis Eglis. © 2025–2026 Jānis Eglis. Visas tiesības aizsargātas. Atvērtā pirmkoda licences nav ([autortiesības](AUTORTIESIBAS.md)); ārējās bibliotēkas un resursi saglabā to attiecīgās licences ([saraksts](docs/DRYRAY_LICENCES.md)).
 
-**Aktīvā versija: 0.19.0**, mape [`app/`](app/). Tā balstās uz D3, ko Jānis 2026-12-22 apstiprināja par pamatversiju. Izstrāde notiek tikai šajā mapē; `legacy/` ir nemainīts atsauces materiāls.
+**Aktīvā versija: 0.20.0**, mape [`app/`](app/). Tā balstās uz D3, ko Jānis 2026-12-22 apstiprināja par pamatversiju. Izstrāde notiek tikai šajā mapē; `legacy/` ir nemainīts atsauces materiāls.
 
 **Stāvoklis (2026-12-23):** apstiprināts dizains, LV/EN saskarne, kopēja navigācija, kontu saskarne (vēl bez kontu pakalpojuma), juridisko dokumentu projekti un automātiski testi. Lāzera treniņā trāpījumu reģistrācijas kļūdas K1–K6 vēl nav labotas, un **fiziskā simulatora gatavība nav apstiprināta**: testi notiek ar imitētu kameru un pārlūka emulāciju. Viss atliktais ir [neatrisināto jautājumu sarakstā](docs/DRYRAY_NEATRISINATIE.md).
 
-![Sākuma ekrāns](docs/ekranuznemumi/0.18_dators_sakums.jpg)
+![Individuālā sākumlapa](docs/ekranuznemumi/0.20_sakums_individuali.jpg)
 
 ![Četri dalībnieki](docs/ekranuznemumi/0.14_4_dalibnieki.jpg)
 
@@ -24,7 +24,7 @@ Autors: Jānis Eglis. © 2025–2026 Jānis Eglis. Visas tiesības aizsargātas.
    npm start
    ```
    Windows datorā var arī divreiz uzklikšķināt uz `app/START_WINDOWS.bat`.
-3. Atver `http://localhost:8000`, izvēlies iestatījumus šūnās un spied „Uz treniņu”. Atļauj kameru.
+3. Atver `http://localhost:8000`, atbildi, kas trenējas, spied „Trenēties” vai „Sākt nodarbību” un atļauj kameru.
 
 Pilna **lietotāja instrukcija**: [latviski](docs/LIETOTAJA_INSTRUKCIJA.md), [in English](docs/USER_GUIDE.md).
 

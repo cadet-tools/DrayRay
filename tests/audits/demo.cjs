@@ -8,6 +8,7 @@ const os = require('os');
 const path = require('path');
 const { execFileSync } = require('child_process');
 const pw = require('playwright-core');
+const L = require('./lib.cjs');
 
 const engine = process.env.DEMO_BROWSER || 'chromium';
 const shots = path.join(__dirname, 'shots');
@@ -51,6 +52,7 @@ function serve(dir) {
     await p.goto(url);
     await p.waitForSelector('#setup:not(.hidden)');
     await p.waitForSelector('#intro', { state: 'detached' }); // BOOT animācija
+    await L.enter(p);
     return p;
   }
   const clean = (p, name) => ok(`${name}: visi resursi ielādēti, nav kļūdu un citu vietņu`, !p.problems.length, p.problems);
@@ -67,16 +69,19 @@ function serve(dir) {
   };
 
   // Caur sānu izvēlni, kā to dara lietotājs.
-  const menu = async (p, route) => { await p.click('#menuBtn'); await p.click(`#navDlg a[data-route="${route}"]`); };
+  const menu = async (p, route) => {
+    if (await p.isVisible('#backHome')) await p.click('#backHome');
+    await p.click('#menuBtn'); await p.click(`#navDlg a[data-route="${route}"]`);
+  };
   // Izglītība nav izvēlnē; tā pieejama tikai ar tiešo adresi.
   const archive = async (p) => { await p.evaluate(() => { location.hash = '#/izglitiba'; }); await p.waitForSelector('#eduGoBtn:visible'); };
 
   async function training(p, name, shooters) {
-    await menu(p, 'iestatijumi');
-    await p.evaluate((n) => { document.querySelector(`#shooterChooser [data-n="${n}"]`)?.click(); }, shooters);
-    await p.evaluate(() => document.querySelector('[data-cell=shots]').click());
-    await p.evaluate(() => [...document.querySelectorAll('.detail .pane[data-pane=shots] button[data-n="3"]')][0]?.click());
-    await p.click('#launchBtn');
+    await p.evaluate((n) => {
+      document.querySelector(`#shooterChooser [data-n="${n}"]`).click();
+      document.querySelector('#setupShotPresets [data-n="3"]').click();
+    }, shooters);
+    await L.start(p);
     const count = (st) => p.locator(`.shooter[data-state=${st}]`).count();
     await p.waitForFunction((n) => document.querySelectorAll('.shooter').length === n, shooters);
     let ready = false;
@@ -126,11 +131,32 @@ function serve(dir) {
 
   async function pages(p, name) {
     for (const route of ['demo', 'instrukcija', 'par', 'atbalsts', 'privatums', 'noteikumi']) {
-      await menu(p, route);
+      if (route === 'par' || route === 'atbalsts') await menu(p, route);
+      else await p.evaluate((r) => { location.hash = `#/${r}`; }, route);
       await p.waitForSelector(`#info[data-route="${route}"]:not(.hidden)`);
       await fits(p, `${name}, lapa ${route}`);
     }
-    await menu(p, '');
+    await p.click('#backHome');
+  }
+
+  // Individuālais ceļš: drošība, starts, imitēti šāvieni, rezultāts.
+  async function solo(p, name) {
+    await p.evaluate(() => { location.hash = '#/kas'; });
+    await p.click('[data-role=solo]');
+    await fits(p, `${name}, individuālā sākumlapa`);
+    await p.click('#trainBtn');
+    await p.click('#safetyOk');
+    await p.waitForFunction(() => !document.querySelector('#soloStart').disabled, null, { timeout: 60000 });
+    await fits(p, `${name}, starts`);
+    await p.click('#soloStart');
+    let done = false;
+    try { await p.waitForFunction(() => document.querySelector('#app').dataset.view === 'result', null, { timeout: 60000 }); done = true; } catch (_) { /* rāda zemāk */ }
+    ok(`${name}: individuālā sērija ar imitētiem šāvieniem līdz rezultātam`, done && parseInt(await text(p, '#resultTotal'), 10) > 0, await text(p, '#resultTotal'));
+    await fits(p, `${name}, rezultāts`);
+    await p.screenshot({ path: `${shots}/demo-${engine}-${name}-rezultats.png` });
+    await p.click('#backBtn');
+    await p.evaluate(() => { location.hash = '#/kas'; });
+    await p.click('[data-role=instructor]');
   }
 
   async function lesson(p, name) {
@@ -162,6 +188,7 @@ function serve(dir) {
       await fits(p, `${name}, sākums`);
       await p.screenshot({ path: `${shots}/demo-${engine}-${name}-sakums.png` });
       await pages(p, name);
+      await solo(p, name);
       await training(p, name, n);
       await lesson(p, name);
       await library(p, name);
@@ -171,7 +198,7 @@ function serve(dir) {
 
     const p = await open({ width: 1366, height: 768 });
     ok('norāde latviski', /^Izstrādes demonstrācija/.test(await text(p, '.demo-bar')), await text(p, '.demo-bar'));
-    await p.click('#appbar [data-lang-set=en]');
+    await L.lang(p, 'en');
     ok('norāde un programma angliski', /^Development demo/.test(await text(p, '.demo-bar')) && await text(p, '#eduSetup [data-i18n="edu.cell.task"]') === 'Task');
     const version = fs.readFileSync(path.join(__dirname, '../../app/src/version.js'), 'utf8').match(/APP_VERSION = '([^']+)'/)[1];
     ok(`redzama šī versija: ${version}`, await text(p, '#appVersion') === `v${version}`, await text(p, '#appVersion'));

@@ -68,7 +68,7 @@ function form(fields, button, submit, done) {
 
 const notReady = () => (authProvider() ? null : t('p', 'acc.notReady', { class: 'note' }));
 const signedIn = () => [t('p', 'acc.signedInAlready'), action('nav.konts', '#/konts')];
-const needSignIn = () => [t('p', 'acc.needSignIn', { class: 'note' }), h('div', { class: 'row' }, action('nav.pieteikties', '#/pieteikties'), action('nav.registreties', '#/registreties'))];
+const needSignIn = () => [t('p', 'acc.needSignIn', { class: 'note' }), h('div', { class: 'row' }, action('nav.pieteikties', '#/pieteikties'), action('nav.registreties', '#/registreties'), action('nav.kontsPrivatums', '#/konts-privatums'), action('nav.piekluve', '#/piekluve'))];
 
 export async function signOut() {
   await authProvider()?.signOut();

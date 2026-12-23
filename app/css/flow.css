@@ -1,0 +1,251 @@
+/* 02. posma ekrāni: „Kas trenējas?”, sākumlapas, vingrinājumi, sagatavošana, drošība, starts, treniņš, rezultāts.
+   Izkārtojums pēc docs/makets; krāsas, fonti un formas nāk no app.css. */
+.wip{display:inline-block;padding:1px 8px;background:var(--warn);color:#1a1200;font:600 13px/1.4 var(--text);letter-spacing:0;text-transform:none}
+
+/* ---------- Augšējā josla ---------- */
+body[data-screen=app]{--bar-h:0px}
+body[data-screen=app] .appbar,body[data-view=who] .appbar,body[data-view=who] .foot{display:none}
+.appbar-title{margin:0 auto 0 6px;min-width:0;font-size:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.appbar-title:focus{outline:none}
+.appbar[data-mode=home] .appbar-title{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.appbar[data-mode=home] #backHome,.appbar[data-mode=page] :is(#roleLink,#menuBtn){display:none}
+.appbar[data-mode=page] .brand-full{display:none}
+.appbar[data-mode=page] .brand .brand-mark{display:block}
+.appbar-lang{display:none}
+body:is([data-screen=library],[data-screen=editor],[data-view=edu]) .appbar-lang{display:flex}
+.appbar-lang button{--edge:var(--line-2);min-width:44px}
+.appbar-lang button.on{--fill:var(--ink);--edge:var(--ink);color:var(--bg)}
+.who-link{display:flex;align-items:center;gap:8px;min-height:var(--btn-h);padding:0 10px;text-decoration:none}
+.who-link span{display:grid;line-height:1.2}
+.who-link small{color:var(--muted);font-size:13px}
+
+/* ---------- Sānu izvēlne ---------- */
+.sidenav nav{flex:1;min-height:0}
+.sidenav h3{padding:12px 20px 4px;color:var(--muted);font-size:13px}
+.sidenav a{flex-wrap:wrap;align-content:center;gap:0 12px;padding-block:6px}
+.sidenav a small{flex-basis:100%;color:var(--muted);font:400 13px/1.35 var(--text);letter-spacing:0;text-transform:none}
+.sidenav-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px max(10px,env(safe-area-inset-bottom)) 20px;border-top:1px solid var(--line)}
+.sidenav-foot p{display:grid;font-size:14px}
+.sidenav-foot small{color:var(--muted);font-size:13px}
+.sidenav-foot .lang button{--edge:var(--line-2);min-width:48px}
+.sidenav-foot .lang button.on{--fill:var(--ink);--edge:var(--ink);color:var(--bg)}
+
+/* ---------- Kas trenējas? ---------- */
+.whoscreen{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;min-height:calc(100svh - 2 * var(--pad));text-align:center}
+.whoscreen>img{width:min(520px,80vw);height:auto}
+.whoscreen h1{font-size:30px}
+.whoscreen h1:focus{outline:none}
+.who-cards{display:grid;grid-template-columns:repeat(2,minmax(0,280px));gap:16px}
+.who-cards button{--cut:14px;--edge:var(--brand);--w:2px;flex-direction:column;gap:10px;min-height:190px;padding:20px}
+.who-cards button:hover{--fill:var(--brand-dim);--edge:var(--brand)}
+.who-cards .ic{width:36px;height:36px}
+.who-cards b{font:500 24px/1.25 var(--display);text-transform:uppercase}
+.who-cards span{color:var(--muted);font-weight:500}
+.who-account{color:var(--muted)}
+.whoscreen .lang button{--edge:var(--line-2)}
+
+/* ---------- Sākumlapu šūnu gredzens (maketi 08 un 15) ---------- */
+.homewrap{place-self:center}
+.homewrap .ring{--hx:clamp(108px,min(36vw,calc((100dvh - 190px)/2.72)),640px)}
+a.hex{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;font-weight:600;line-height:1.2;isolation:isolate}
+a.hex::before,a.hex::after{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;background:var(--edge);clip-path:var(--shape)}
+a.hex::after{inset:var(--w);z-index:-1;background:var(--fill)}
+.homewrap .hex{padding:0 11%;overflow-wrap:normal;hyphens:manual}
+.homewrap .hex .ic{width:max(16px,calc(var(--hx)*.095));height:max(16px,calc(var(--hx)*.095))}
+.homewrap .hex-label{font-size:clamp(13px,calc(var(--hx)*.09),56px)}
+.homewrap .hex-value{font-size:clamp(13px,calc(var(--hx)*.063),36px)}
+.homewrap .hex--go .hex-label{font-size:clamp(15px,calc(var(--hx)*.125),76px)}
+.homewrap .wip{font-size:clamp(13px,calc(var(--hx)*.056),32px);padding:0 4px;line-height:1.15;text-align:center}
+.hex.pending{--edge:var(--warn)}
+.hex.pending .hex-value,.hex.pending .ic{color:var(--warn)}
+
+/* ---------- Kopīgs lapu rāmis ---------- */
+.pane-view.sheet:not(.hidden){display:block}
+.pane-view.sheet{width:min(100%,1270px);margin:12px auto}
+.prep{width:min(100%,1320px);margin:0 auto}
+
+/* ---------- Vingrinājumi (maketis 09) ---------- */
+.course{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;padding:16px 20px;background:var(--brand-dim);border:1px solid var(--brand);font-weight:600}
+.filters{justify-content:start;grid-auto-columns:minmax(140px,max-content);margin:16px 0}
+.ex-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px;margin:0;padding:0;list-style:none}
+.ex-cards li{display:grid}
+.ex-card{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:8px;position:relative;min-height:150px;padding:16px;text-align:left}
+button.ex-card{--cut:10px;--edge:var(--line)}
+button.ex-card:disabled{color:var(--muted)}
+div.ex-card{background:var(--surface);border:1px solid var(--line)}
+.ex-card .ex-icon .ic{width:30px;height:30px}
+.ex-card .wip{position:absolute;top:12px;right:12px}
+.ex-card b{font:500 20px/1.25 var(--display)}
+.ex-about{color:var(--muted);font-weight:400}
+.ex-card .custom-row{width:100%;margin-top:auto;flex-wrap:wrap}
+.ex-card .custom-row input{flex:1 1 72px;min-width:72px}
+button.ex-card.selected{--edge:var(--ink);--w:3px}
+div.ex-card.selected{border:3px solid var(--ink)}
+
+/* ---------- Sagatavošana (maketi 16a–16d) ---------- */
+.prep{display:grid;grid-template-columns:260px minmax(0,1fr);grid-template-rows:1fr auto;gap:16px 24px;align-content:start;padding-top:12px}
+.prep.single{grid-template-columns:minmax(0,900px);justify-content:center}
+.prep.single .prep-steps{display:none}
+.prep.single .prep-foot{display:none}
+.prep-steps{display:flex;flex-direction:column;gap:8px}
+.prep-steps button{--edge:var(--line);display:grid;grid-template-columns:auto minmax(0,1fr);justify-items:start;gap:0 14px;min-height:64px;padding:8px 14px;text-align:left}
+.prep-steps button.on{--edge:var(--brand);--fill:var(--brand-dim);color:var(--ink)}
+.step-no{grid-row:span 2;align-self:center;font:500 22px/1 var(--display)}
+.prep-steps small{color:var(--muted);font-weight:400;font-size:13px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prep-steps small.pending{color:var(--warn)}
+.prep-body{display:flex;flex-direction:column;gap:12px;min-width:0;scroll-margin-top:70px}
+.prep-body:focus{outline:none}
+.prep-body>h2{font-size:26px}
+.prep-body .pane>h3{margin-top:8px}
+.prep-foot{grid-column:1/-1;position:sticky;bottom:0;z-index:2;display:flex;justify-content:flex-end;align-items:center;gap:10px;padding:10px 0;background:var(--bg);border-top:1px solid var(--line)}
+.prep-foot p{margin-right:auto;color:var(--muted)}
+.prep-foot :is(.next,.go){align-self:auto;margin:0;min-width:200px;min-height:48px}
+.prep-foot .next{--fill:var(--ink);--edge:var(--ink);color:var(--bg)}
+.roster#assignPreview{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));padding:0;border:0;list-style:none}
+.checks{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.checks label,.safe-check{display:flex;align-items:center;gap:14px;min-height:52px;padding:10px 14px;background:var(--surface);border:1px solid var(--line);cursor:pointer}
+.checks input,.safe-check input{flex:none;width:24px;height:24px;margin:0;accent-color:var(--go);cursor:pointer}
+#safetyAgain{align-self:flex-start}
+
+/* ---------- Drošības animācija ---------- */
+.dialog.safety{width:min(620px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto}
+.safety ul{display:grid;gap:8px;margin:16px 0;padding:0;list-style:none}
+.safety li{display:flex;align-items:center;gap:16px;padding:10px 14px;background:var(--bg);border-left:4px solid var(--warn);font-size:16px;text-align:left;animation:safe-in .45s ease-out both}
+.safety li .ic{width:34px;height:34px;color:var(--warn)}
+.safety li.ir{border-left-color:var(--bad)}
+.safety li.ir .ic{color:var(--bad)}
+@keyframes safe-in{from{opacity:0;transform:translateX(-24px)}}
+@media (prefers-reduced-motion:reduce){.safety li{animation:none}}
+
+/* ---------- Iestatījumu lapa un „Izstrādē” (maketis 32) ---------- */
+.settings-page:not(.hidden){display:grid;gap:20px;max-width:720px}
+.settings-page section{display:grid;gap:8px;justify-items:start;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.settings-page .lang{justify-self:start}
+.settings-page .lang button{--edge:var(--line-2);min-width:64px}
+.settings-page .lang button.on{--fill:var(--ink);--edge:var(--ink);color:var(--bg)}
+.wip-page:not(.hidden){display:flex;align-items:center;justify-content:center;min-height:60vh}
+.wip-page>div{display:grid;gap:16px;justify-items:start;max-width:600px}
+.wip-page h2{font-size:30px}
+.wip-page p{font-size:16px}
+
+/* ============================================================
+   TRENIŅA EKRĀNS: individuālais (starts, treniņš, rezultāts) un grupas
+   ============================================================ */
+#app{grid-template:"bar" auto "status" auto "grid" minmax(0,1fr) "ctl" auto / minmax(0,1fr)}
+#app .topbar--app{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px var(--gap)}
+.apphead{display:flex;align-items:center;gap:12px;min-width:0}
+.apphead h1{font-size:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.apphead h1:focus{outline:none}
+.apphead .brand .brand-mark{display:block;height:30px}
+#app .actions{flex-wrap:wrap;justify-content:flex-end;margin-left:auto}
+.statusbar--app{grid-area:status}
+
+#soloSide,.stage-split{display:none}
+#app:is([data-view=start],[data-view=train],[data-view=result]) .global-controls{display:none}
+#app:is([data-view=start],[data-view=result]) :is(#printTargetsBtn,#muteBtn) span,
+#app:is([data-view=start],[data-view=result]) #settingsToggle span{display:none}
+#app:is([data-view=train],[data-view=result]) :is(#shooterGrid,.statusbar--app,#settingsToggle,#printTargetsBtn){display:none}
+
+/* Grupa: „Pārtraukt visiem” ir lielākā poga. */
+#app[data-view=group] #stopAllBtn{min-height:64px;font-size:19px}
+.shooter .view-target .live-target{position:absolute;inset:0;width:100%;height:100%;background:var(--bg)}
+
+/* Starts (maketis 10) */
+#app[data-view=start]{grid-template:"bar bar" auto "grid side" minmax(0,1fr) "status side" auto / minmax(0,1.1fr) minmax(280px,.9fr);column-gap:24px}
+#app[data-view=start] #soloSide{grid-area:side;display:flex;flex-direction:column;justify-content:center;gap:14px;min-height:0;overflow-y:auto}
+#app[data-view=start] #shooterGrid{--row:minmax(220px,1fr)}
+#app[data-view=start] .shooter{border-width:1px}
+#app[data-view=start] .shooter-body{grid-template:"head" auto "view" minmax(0,1fr) / minmax(0,1fr)}
+#app[data-view=start] .shooter-head{justify-content:flex-end}
+#app[data-view=start] .shooter :is(.badge,.who,.side){display:none}
+#soloSide h2{font-size:30px}
+#soloSide p{font-size:16px}
+.safe-check{font-weight:500}
+#soloStart{min-height:64px;font:600 22px/1.2 var(--display);text-transform:uppercase}
+
+/* Treniņš (11) un rezultāts (12) */
+#app[data-view=train]{grid-template:"grid" minmax(0,1fr) / minmax(0,1fr)}
+#app[data-view=train] .topbar--app{display:none}
+#app[data-view=result]{grid-template:"bar" auto "grid" minmax(0,1fr) / minmax(0,1fr)}
+#app[data-view=train] #trainView,#app[data-view=result] #resultView{grid-area:grid;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(280px,1fr);gap:clamp(16px,4vw,64px);min-height:0}
+.stage-target{container-type:size;position:relative;display:grid;place-items:center;min-width:0;min-height:0}
+.stage-target>div{width:min(100cqw,100cqh);height:min(100cqw,100cqh)}
+.dtarget{display:block;width:100%;height:100%}
+.dt-paper{fill:#f4efe3}
+.dt-black{fill:#161616}
+.dt-ring{fill:none;stroke:#77736a;stroke-width:2}
+.dt-ring.in{stroke:#c9c5ba}
+.dt-no{font:400 30px var(--text);fill:#161616;text-anchor:middle;dominant-baseline:central}
+.dt-no.in{fill:#f4efe3}
+.dt-shot circle{fill:#35c6e8;stroke:#061014;stroke-width:4}
+.dt-shot text{font:700 26px var(--text);fill:#061014;text-anchor:middle;dominant-baseline:central}
+.dt-shot.miss circle{fill:#ff8c69}
+.live-target .dt-shot circle{fill:var(--sh)}
+.live-target .dt-shot.miss circle{fill:#ff8c69}
+.stage-side{display:flex;flex-direction:column;justify-content:safe center;gap:14px;min-width:0;min-height:0;overflow-y:auto}
+.stage-side h2{font-size:28px;text-transform:none}
+.big-row{display:flex;align-items:flex-start;gap:36px}
+.big-row span,#resultLabel{display:block;color:var(--muted);font-size:16px}
+.big-row b{display:block;font:600 clamp(96px,22vh,240px)/1 var(--display);font-variant-numeric:tabular-nums}
+#trainLastBox b{font-size:clamp(44px,8vh,90px)}
+#trainChips{flex-wrap:wrap}
+#trainChips .chip{height:44px;max-width:56px;font-size:20px}
+.count{position:absolute;inset:0;display:grid;place-items:center;margin:0;background:rgba(10,13,14,.55);font:600 min(50cqh,240px)/1 var(--display)}
+.stage-actions{display:flex;flex-wrap:wrap;gap:10px}
+.stage-actions>*{flex:1 1 140px;min-height:52px;font-size:16px}
+#trainRetry{align-self:flex-start}
+.result-total{display:flex;align-items:baseline;gap:14px}
+.result-total b{font:600 clamp(72px,14vh,150px)/1 var(--display)}
+.result-total span{font:600 28px var(--display);color:var(--muted)}
+.result-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.result-table th,.result-table td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right}
+.result-table th:first-child,.result-table td:first-child{text-align:left}
+.result-table th{color:var(--muted);font-weight:500}
+
+/* Panelis blakus tikai platā ekrānā; šaurākā tas ir virs satura (app.css). */
+@media (min-width:1101px){
+  #app.with-drawer{grid-template:"bar bar" auto "status drawer" auto "grid drawer" minmax(0,1fr) "ctl drawer" auto / minmax(0,1fr) 340px}
+  #app[data-view=start].with-drawer{grid-template:"bar bar bar" auto "grid side drawer" minmax(0,1fr) "status side drawer" auto / minmax(0,1fr) minmax(250px,.7fr) 340px}
+}
+@media (min-width:901px){#app[data-view=group] .global-controls{grid-template-columns:1.2fr 1fr 2fr 1fr}}
+@media (max-width:1100px){#app.with-drawer{grid-template:"bar" auto "status" auto "grid" minmax(0,1fr) "ctl" auto / minmax(0,1fr)}}
+@media (min-width:681px) and (max-width:900px){#app[data-view=group] .global-controls{grid-template-columns:repeat(2,minmax(0,1fr)) 1.6fr minmax(0,1fr)}}
+@media (max-width:680px){
+  #app[data-view=group] .global-controls{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #app[data-view=group] #stopAllBtn{grid-column:1/-1;order:-1}
+}
+#app[data-view=group] .global-controls button{white-space:normal;line-height:1.15}
+
+/* ---------- Šauri un stāvi ekrāni ---------- */
+@media (max-width:860px){
+  .prep,.prep.single{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto}
+  .prep.single{grid-template-rows:1fr auto}
+  .prep-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+  .prep-steps button{grid-template-columns:minmax(0,1fr);justify-items:center;padding:6px 2px;text-align:center}
+  .prep-steps button b{font-size:13px;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+  .prep-steps small{display:none}
+  .step-no{grid-row:auto}
+  #app:is([data-view=start],[data-view=train],[data-view=result]){height:auto;min-height:100dvh}
+  #app[data-view=start],#app[data-view=start].with-drawer{grid-template:"bar" auto "grid" minmax(240px,42dvh) "status" auto "side" auto "drawer" auto / minmax(0,1fr)}
+  #app[data-view=start] #shooterGrid{--row:100%}
+  #app[data-view=train] #trainView,#app[data-view=result] #resultView{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto;align-content:start;gap:12px}
+  .stage-target{container-type:inline-size}
+  .stage-target>div{width:min(100cqw,56dvh);height:min(100cqw,56dvh)}
+  .stage-side{overflow:visible}
+  .count{font-size:140px}
+  .big-row b{font-size:clamp(88px,26vw,140px)}
+}
+@media (max-width:680px){
+  .who-link span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  #menuBtn span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .who-cards{grid-template-columns:minmax(0,320px)}
+  .who-cards button{min-height:130px}
+  .ex-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .prep-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .filters{grid-auto-columns:minmax(0,1fr)}
+  .prep-foot :is(.next,.go){min-width:0}
+  .apphead h1{font-size:18px}
+  .wip{padding:1px 5px}
+  .appbar-title{font-size:16px;white-space:normal;line-height:1.2}
+  .appbar #backHome{white-space:nowrap;padding:0 10px}
+}

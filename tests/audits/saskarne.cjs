@@ -29,6 +29,7 @@ async function open(b, { vp, sheets = 1, saved, lang } = {}) {
 }
 async function start(p) {
   await p.goto(`http://127.0.0.1:${port}/#/iestatijumi`);
+  await L.enter(p);
   await p.waitForFunction(() => window.cv && window.cv.Mat, null, { timeout: 40000 });
   await p.evaluate(([u, pos]) => window.__sim.load(u, pos), p.imgs);
 }
@@ -39,7 +40,7 @@ const phases = (p, re, all = true) => p.waitForFunction(([r, all]) => {
   return list.length && (all ? list.every(Boolean) : list.some(Boolean));
 }, [re, all], { timeout: 12000 });
 const count = (p, n) => p.evaluate((n) => document.querySelector(`#shooterChooser [data-n="${n}"]`).click(), n);
-const go = async (p, n) => { await count(p, n); await p.click('#launchBtn'); };
+const go = async (p, n) => { await count(p, n); await L.start(p); };
 const shot = (p, k = 0, d = 0) => p.evaluate(([k, d]) => window.__sim.shot(k, 105 + d, 148.5), [k, d]);
 const live = async (p) => { await p.click('#startAllBtn'); await phases(p, 'Šauj|Shoot', false); await p.waitForTimeout(400); };
 const noErrors = (p) => ok('nav JS kļūdu', !p.errs.length, p.errs);
@@ -47,42 +48,37 @@ const noErrors = (p) => ok('nav JS kļūdu', !p.errs.length, p.errs);
 const G = {
   async sakums(b) {
     const p = await open(b);
-    for (const [cell, title] of [['shots', 'Šāvieni'], ['mode', 'Mērķa noteikšana'], ['cameras', 'Kameras'], ['shooters', 'Dalībnieki']]) {
-      await p.click(`[data-cell="${cell}"]`);
+    for (const [name, pane] of [['shooters', 'shooters'], ['shots', 'exercise'], ['mode', 'equip'], ['cameras', 'equip']]) {
+      await L.pane(p, name);
       const vis = await p.$$eval('[data-pane]', (e) => e.filter((x) => x.checkVisibility()).map((x) => x.dataset.pane));
-      ok(`šūna „${title}” atver tikai savu paneli`, vis.join() === cell && await text(p, '#detailTitle') === title, vis);
-      ok(`šūna „${title}” ir iezīmēta`, await p.$$eval('#trainingSetup [aria-current]', (e) => e.map((x) => x.dataset.cell).join()) === cell);
+      ok(`sagatavošanā „${name}” redzams tikai savs panelis`, vis.join() === pane, vis);
     }
+    await L.pane(p, 'shots');
     const path = [];
-    while (await p.isVisible('#nextBtn')) { await p.click('#nextBtn'); path.push(await text(p, '#detailNo')); }
-    ok('„Tālāk” iziet visus soļus un beidzas pie pēdējā', path.join() === '2,3,4', path);
-    await p.click('[data-cell="shots"]'); await p.fill('#setupShotCustom', '7'); await p.press('#setupShotCustom', 'Enter');
-    await p.click('[data-cell="mode"]'); await p.click('#setupModeSeg [data-m="manual"]');
-    await p.click('[data-cell="cameras"]'); await p.click('#cameraChooser [data-n="3"]');
-    ok('šūnas rāda izvēlētās vērtības', (await texts(p, '[data-cur]')).join('|') === '2|7|Manuāli|3 · Web', await texts(p, '[data-cur]'));
+    while (await p.isVisible('#nextBtn')) { await p.click('#nextBtn'); if (await p.$eval('#safetyDlg', (e) => e.open)) await p.click('#safetyOk'); path.push(await text(p, '#prepCount')); }
+    ok('„Tālāk” iziet visus soļus un beidzas pie pēdējā', path.join() === 'Solis 2 no 4,Solis 3 no 4,Solis 4 no 4', path);
+    await L.pane(p, 'shots'); await p.fill('#setupShotCustom', '7'); await p.press('#setupShotCustom', 'Enter');
+    await L.pane(p, 'mode'); await p.click('#setupModeSeg [data-m="manual"]');
+    await p.click('#cameraChooser [data-n="3"]');
     ok('liekas kameras tiek paskaidrotas', /2 kameras/.test(await text(p, '#camCountHint')), await text(p, '#camCountHint'));
-    await p.click('[data-cell="shots"]'); await p.fill('#setupShotCustom', '0'); await p.click('#setupShotCustomBtn');
-    ok('nederīgs skaits: kļūda blakus laukam, vērtība nemainās', await p.isVisible('#setupShotError') && await text(p, '[data-cur="shots"]') === '7');
-    // Tikai ar tastatūru: no pirmās šūnas līdz treniņam.
-    await p.focus('[data-cell="shooters"]'); await p.keyboard.press('Enter');
-    ok('Enter uz šūnas pārceļ fokusu uz paneli', await p.evaluate(() => document.activeElement.id) === 'detail');
-    await p.focus('#launchBtn'); await p.keyboard.press('Enter');
-    await p.waitForSelector('#app:not(.hidden)'); ok('treniņu var atvērt ar tastatūru', true);
+    await L.pane(p, 'shots'); await p.fill('#setupShotCustom', '0'); await p.click('#setupShotCustomBtn');
+    ok('nederīgs skaits: kļūda blakus laukam, vērtība nemainās', await p.isVisible('#setupShotError') && await p.evaluate(() => JSON.parse(localStorage.getItem('dryray_settings_v1')).setup.shotCount) === 7);
     noErrors(p);
   },
 
   async dalibnieki(b) {
     const p = await open(b, { sheets: 4 });
+    await L.pane(p, 'shooters');
     await count(p, 4);
     await p.fill('#nameInputs input >> nth=0', '  Anna  '); await p.fill('#nameInputs input >> nth=1', '<img src=x onerror=alert(1)>'); await p.fill('#nameInputs input >> nth=2', 'Stop');
     ok('vārdi redzami sadalījumā', (await texts(p, '#assignPreview b')).slice(0, 3).join('|') === 'Anna|<img src=x onerror=a|Stop', await texts(p, '#assignPreview b'));
     ok('katram savs mērķis', (await texts(p, '.ai-target')).join() === 'Mērķis 1,Mērķis 2,Mērķis 3,Mērķis 4');
-    await p.click('#launchBtn'); await phases(p, '^Gatavs');
+    await L.start(p); await phases(p, '^Gatavs');
     const names = await texts(p, '.name');
     ok('vārds vai numurs katrā logā; HTML netiek izpildīts', names[0] === 'Anna' && /^<img/.test(names[1]) && names[3] === 'Dalībnieks 4' && !(await p.$('.shooter img')), names);
-    await p.click('#appbar [data-lang-set="en"]');
+    await L.lang(p, 'en');
     ok('vārdu „Stop” netulko, „Dalībnieks 4” tulko', (await texts(p, '.name')).slice(2).join() === 'Stop,Participant 4', await texts(p, '.name'));
-    await p.click('#appbar [data-lang-set="lv"]');
+    await L.lang(p, 'lv');
     ok('visiem dažādas krāsas', await p.$$eval('.shooter', (e) => new Set(e.map((x) => x.style.getPropertyValue('--sh'))).size) === 4);
     ok('4 logi: pogas sauc „visiem” un katrā logā ir savas', await text(p, '#startAllBtn') === 'Sākt visiem' && await p.isVisible('.start'));
     // Viens dalībnieks var sākt atsevišķi.
@@ -115,6 +111,7 @@ const G = {
 
   async iestatijumi(b) {
     const p = await open(b);
+    await L.pane(p, 'shooters');
     await p.fill('#nameInputs input >> nth=0', 'Anna');
     await go(p, 1); await phases(p, '^Gatavs');
     await p.click('#settingsToggle');
@@ -135,20 +132,21 @@ const G = {
     const before = await all();
     ok('vērtības panelī', before === '90,40,200,300,30,20,25|Sarkans,10|Kodi: izslēgti|Skaņa: izslēgta', before);
     await start(p);
-    ok('pēc pārlādes sākuma ekrāns sakrīt', (await texts(p, '[data-cur]')).slice(0, 2).join() === '1,10' && await p.inputValue('#nameInputs input >> nth=0') === 'Anna');
-    await p.click('#launchBtn'); await phases(p, '^Gatavs');
+    const chosen = (q) => q.evaluate(() => ['#shooterChooser', '#setupShotPresets', '#setupModeSeg', '#cameraChooser'].map((s) => { const on = document.querySelector(`${s} .on`); return on ? on.dataset.n || on.dataset.m : ''; }).join('|'));
+    ok('pēc pārlādes sagatavošana sakrīt', (await chosen(p)).startsWith('1|10|') && await p.inputValue('#nameInputs input >> nth=0') === 'Anna', await chosen(p));
+    await L.start(p); await phases(p, '^Gatavs');
     ok('pēc pārlādes viss saglabājies', await all() === before, await all());
     ok('vārds saglabājies', await text(p, '.name') === 'Anna');
     await p.click('#settingsToggle'); await p.click('#tab-camera'); await p.click('#resetPanelBtn');
     ok('noklusējums atjauno kameru, bet ne skaļumu', /^100,40,220,200,22,14,18\|Jebkura/.test(await all()), await all());
     await p.keyboard.press('Escape'); ok('Esc aizver paneli', !(await p.isVisible('#settingsPanel')));
     await p.click('#backBtn');
-    await p.click('[data-cell="cameras"]'); await p.click('#setupCamProfileSeg [data-p="ir"]'); await p.click('#launchBtn'); await phases(p, '^Gatavs');
+    await L.pane(p, 'cameras'); await p.click('#setupCamProfileSeg [data-p="ir"]'); await L.start(p); await phases(p, '^Gatavs');
     await p.click('#settingsToggle'); await p.click('#tab-camera');
     ok('IR kamerai ir kanāls un savs slieksnis', await p.isVisible('#irChannelField') && await p.inputValue('#thr') === '235', await p.inputValue('#thr'));
     // 0.13.0 saglabātie dati bez vārdiem.
     const q = await open(b, { saved: { setup: { shooterCount: 3, cameraCount: 1, shotCount: 3, detectionMode: 'auto', cameraProfile: 'webcam', deviceIds: [] }, ui: { volume: 20 }, panel: { webcam: { threshold: 190 }, ir: {} } } });
-    ok('0.13.0 iestatījumi tiek pārņemti', (await texts(q, '[data-cur]')).join('|') === '3|3|Automātiski|1 · Web' && await q.inputValue('#volume') === '20');
+    ok('0.13.0 iestatījumi tiek pārņemti', await chosen(q) === '3|3|auto|1' && await q.inputValue('#volume') === '20', await chosen(q));
     noErrors(p); noErrors(q);
   },
 
@@ -169,7 +167,7 @@ const G = {
     await p.click('#restartAllBtn'); await phases(p, '^Gatavs'); ok('pabeigtu sēriju restartē bez jautājuma', !(await p.isVisible('#confirmDlg')));
     await p.click('#backBtn'); ok('bez sērijas izvēlnē atgriežas uzreiz', await p.isVisible('#setup'));
     ok('kameras izslēgtas', await p.evaluate(() => window.__sim.streams.every((s) => s.getTracks().every((t) => t.readyState === 'ended'))));
-    await p.click('#launchBtn'); await phases(p, '^Gatavs'); await live(p); await p.click('#backBtn'); await p.click('#confirmOk');
+    await L.start(p); await phases(p, '^Gatavs'); await live(p); await p.click('#backBtn'); await p.click('#confirmOk');
     ok('apstiprināta iziešana', await p.isVisible('#setup') && !(await p.isVisible('#app')));
     noErrors(p);
   },
@@ -206,16 +204,16 @@ const G = {
     const raw = () => p.evaluate(() => [...document.querySelectorAll('[data-i18n]')].filter((e) => !e.textContent.trim()).map((e) => e.dataset.i18n));
     ok('nav tukšu tekstu (LV)', !(await raw()).length, await raw());
     const attrs = () => p.evaluate(() => [...document.querySelectorAll('[title],[aria-label],[placeholder]')].flatMap((e) => ['title', 'aria-label', 'placeholder'].map((a) => e.getAttribute(a))).filter((v) => v && /[āčēģīķļņšūž]/i.test(v)));
-    await p.click('#appbar [data-lang-set="en"]');
+    await L.lang(p, 'en');
     ok('EN: padomi un apraksti bez latviešu teksta', !(await attrs()).length, await attrs());
     ok('lapas valoda un nosaukums', await p.evaluate(() => document.documentElement.lang + '|' + document.title) === 'en|DRYRAY — laser shooting training');
     await go(p, 2); await phases(p, '^Ready'); await p.waitForTimeout(300);
     ok('EN treniņā', await text(p, '#appStatus') === 'Everyone is ready. Press “Start all”.' && !(await attrs()).length, [await text(p, '#appStatus'), await attrs()]);
     // Valodas maiņa sērijas laikā nedrīkst neko pārtraukt.
-    await live(p); await shot(p); await p.click('#appbar [data-lang-set="lv"]');
+    await live(p); await shot(p); await L.lang(p, 'lv');
     ok('maiņa sērijas laikā', (await texts(p, '.phase')).join() === 'Šauj! 1/5,Šauj! 0/5' && await text(p, '#pauseAllBtn') === 'Pauze visiem' && await text(p, '.s-avg') === '10,0', await texts(p, '.phase'));
-    await p.click('#appbar [data-lang-set="en"]'); ok('decimālzīme pēc valodas', await text(p, '.s-avg') === '10.0');
-    await start(p); ok('valoda saglabājas', await text(p, '#detailTitle') === 'Participants');
+    await L.lang(p, 'en'); ok('decimālzīme pēc valodas', await text(p, '.s-avg') === '10.0');
+    await p.reload(); ok('valoda saglabājas', await p.getAttribute('html', 'lang') === 'en');
     noErrors(p);
   },
 
@@ -253,7 +251,7 @@ const G = {
         let at = 'sākums';
         try {
         const see = async (name) => { at = name; const r = await check(p); if (!empty(r)) problems[name] = only(r); };
-        for (const c of ['shooters', 'shots', 'mode', 'cameras']) { await p.click(`[data-cell="${c}"]`); if (c === 'shooters') await count(p, 4); if (c === 'cameras') { await p.click('#cameraChooser [data-n="4"]'); await p.click('#enumBtn'); await p.waitForTimeout(150); await p.click('#cameraChooser [data-n="1"]'); } await see(`sākums/${c}`); }
+        for (const c of ['shooters', 'shots', 'mode', 'cameras']) { await L.pane(p, c); if (c === 'shooters') await count(p, 4); if (c === 'cameras') { await p.click('#cameraChooser [data-n="4"]'); await p.click('#enumBtn'); await p.waitForTimeout(150); await p.click('#cameraChooser [data-n="1"]'); } await see(`sākums/${c}`); }
         for (const n of [1, 2, 3, 4]) {
           await go(p, n); await phases(p, '^(Gatavs|Ready)'); await see(`gatavs ${n}`);
           if (n === 4 || n === 1) {

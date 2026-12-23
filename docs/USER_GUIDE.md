@@ -1,8 +1,8 @@
 # DRYRAY user guide
 
-For version 0.18.0. [Latviski](LIETOTAJA_INSTRUKCIJA.md)
+For version 0.20.0. [Latviski](LIETOTAJA_INSTRUKCIJA.md)
 
-> The start screen shows only the cells, with a common top bar and menu above. A short guide is also in the app: **Menu → User guide**.
+> On the first start the app asks who is training. A short guide is also in the app: **Menu → Help**.
 
 The main part of DRYRAY is training. The education section is kept, but it is not in the menu:
 
@@ -29,39 +29,49 @@ The main part of DRYRAY is training. The education section is kept, but it is no
 
 1. On Windows, open the `app` folder and double-click `START_WINDOWS.bat`. Elsewhere, run `npm start` in that folder.
 2. Open `http://localhost:8000` in the browser.
-3. Change the language with **LV / EN** in the top right corner.
+3. Change the language **LV / EN** on the first question, at the bottom of the menu or under **Settings**.
 
 ## 2. Print the targets
 
-1. Press the **Print targets** cell, then **Print all**.
+1. Open **Menu → Equipment**, press **Print targets**, then **Print all**.
 2. Choose A4 and **100% scale**, without fitting to the page.
 3. Each participant needs their own sheet: “Target 1” for participant 1, “Target 2” for participant 2.
 4. Attach the sheet so that it is flat. All four corner codes must be visible.
 
-## 3. Set up the training
+## 3. Choose who is training
 
-On the start screen press any cell, or **Settings** in the menu.
+![Who is training](ekranuznemumi/0.20_kas.jpg)
 
-![Start screen](ekranuznemumi/0.15_sakums_en.jpg)
+**On your own** is training for one person. **Instructor** is a group lesson for one to four participants. You can change it later with **Menu → Change mode**. No account is needed.
 
-| Cell | What you choose |
-|---|---|
-| 1 Participants | How many, and names if you like. Names stay only in this browser |
-| 2 Shots | How many shots a series has, from 1 to 100 |
-| 3 Target detection | **Automatic** by the corner codes, or **Manual** by clicking |
-| 4 Cameras | Camera type and number. **Allow and find cameras** shows the list |
+Sections marked **In development** do not work yet; the app says so when you open them.
 
-The bottom row shows which target and camera each participant has. When everything is right, press **Go to training** and allow the camera.
+## 4. Individual training
 
-## 4. Train
+![Individual home screen](ekranuznemumi/0.20_sakums_individuali.jpg)
 
-![Training screen](ekranuznemumi/0.15_trenins_en.jpg)
+1. Press **Train** to repeat the last task, or **Exercises** to choose another: Precision 3, 5 or 10, your own number (1–100) or free training without points.
+2. Watch the short safety animation and press **I understand and confirm**.
+3. Allow the camera and point it so that the whole sheet is visible. When **The camera sees the target** appears, press **Start**. If you like, press **Check the laser** first.
+4. After the countdown 3, 2, 1 there is a longer signal, and you can shoot. The screen shows a digital target and the points. **Pause** holds the series, **Stop** ends it.
+5. After the last shot you see the points, hits and times. **Again** repeats the same task, **To start** closes the training.
 
-1. Point the camera so that the whole sheet is visible. When **Ready** appears next to the name, the target has been found.
-2. If you like, press **Test** and try the laser. These shots do not count.
-3. Press **Start** or **Start all**. After the countdown 3, 2, 1 there is a longer signal, and you can shoot.
-4. Each hit fills one place in the series. The series ends by itself when all shots are fired.
-5. After the series you see the points, times and shot spread.
+![Training](ekranuznemumi/0.20_trenins.jpg)
+
+![Result](ekranuznemumi/0.20_rezultats.jpg)
+
+## 5. Group lesson
+
+On the instructor home screen press **Start a lesson**. In four steps choose:
+
+1. **Exercise:** the task and the number of shots.
+2. **Participants:** how many, and names or nicknames if you like.
+3. **Equipment:** automatic or manual target detection, camera type and number.
+4. **Safety:** after the animation confirm all four points.
+
+![Lesson preparation](ekranuznemumi/0.20_nodarbiba_en.jpg)
+
+Press **Go to training**. When every name shows **Ready**, press **Start all**. During a series each window shows the digital target. **Stop all** stops everyone at once.
 
 | Button | Key | What it does |
 |---|---|---|
@@ -69,27 +79,27 @@ The bottom row shows which target and camera each participant has. When everythi
 | Pause / Resume | P | Pauses and resumes; the pause is not counted in the time |
 | Stop | – | Ends the series and shows the result |
 | Restart | R | Clears the result for a new series |
-| Menu | Browser “Back” | Returns to the start screen |
+| To start | Browser “Back” | Returns to the home screen |
 
 If a series is still running, the app asks before it deletes the results.
 
 **Good to know**
 
 - The app window must stay visible during a series. If you hide it, the series pauses by itself.
-- There is no result history yet. To keep a result, take a screenshot before the next series.
+- The individual home screen shows the sessions and shots of this week. There is no result history yet; to keep a result, take a screenshot.
 
-## 5. Settings during training
+## 6. Settings during training
 
-![Settings](ekranuznemumi/0.15_iestatijumi_en.jpg)
+The **Settings** button at the top of the training screen:
 
-- **Series:** number of shots and code guides in the image.
+- **Series:** number of shots and code guides in the picture.
 - **Camera:** auto calibration and exposure. Run auto calibration after placing the camera; do not use the laser or stand in front of the target while it runs.
 - **Sound:** volume.
-- **Advanced:** detection thresholds. Change these only if shots are missed or false shots appear.
+- **Advanced:** detection thresholds. Change them only if shots are missed or false shots appear.
 
-Your choices are saved in this browser. **Restore camera defaults** undoes the camera and advanced changes.
+Choices are saved in this browser. **Restore camera defaults** undoes the camera and advanced changes.
 
-The slider button in a participant's window changes the target and detection method for that participant only.
+The sliders button in a camera window changes the target and detection method for that participant only. Manual detection can be turned on there in individual training too.
 
 ## Without internet
 
@@ -164,6 +174,10 @@ Known problems are in the [open issues list](DRYRAY_NEATRISINATIE.md) (in Latvia
 ## Privacy
 
 The camera image is processed only in the browser. It is not recorded or sent anywhere. Names, settings and the teacher’s questions are stored only in this browser; clear the site data to delete them. Education results are not saved.
+
+## Contact
+
+cadet.latvia@gmail.com
 
 ## Copyright
 

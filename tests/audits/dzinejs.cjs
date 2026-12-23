@@ -253,6 +253,7 @@ async function record() {
     const p = await (await L.ctx(b)).newPage();
     p.on('pageerror', (e) => console.log('KĻŪDA lapā:', e.message));
     await p.goto(`http://127.0.0.1:${port}/#/iestatijumi`);
+    await L.enter(p);
     const seeds = Number(process.env.DZINEJS_VIRKNES) || 6;
     got = await p.evaluate(`(${record.toString().replace('SEEDS', String(seeds))})()`);
   } finally { await b.close(); }
