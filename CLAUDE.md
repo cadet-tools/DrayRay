@@ -22,6 +22,11 @@ Ja dokumenti ir pretrunā: jaunākais Jāņa lēmums, tad `DRYRAY_PRODUKTS.md`, 
 - Neraksta, ka fiziskais simulators ir pārbaudīts.
 - Ārējus kontus un maksas pakalpojumus neizveido. Slepenas atslēgas repozitorijā neliek.
 
+## Vides
+
+- Jaunāko versiju pārbauda testa vidē, publiskajā nonāk tikai apvienotas, apstiprinātas versijas ([Cloudflare vides](docs/DRYRAY_CLOUDFLARE.md)). Citu CADET projektu Cloudflare iestatījumus nemaina.
+- Pēc katra posma papildina esošos dokumentus: plānu, lēmumus, arhitektūru, neatrisināto sarakstu, izmaiņu žurnālu. Jaunus dublējošus dokumentus, ZIP un atsevišķus HTML izmēģinājumus neveido.
+
 ## Pirms PR
 
 1. Pirms izmaiņām palaid `npm test` mapē `tests/audits` un pieraksti sākuma stāvokli.

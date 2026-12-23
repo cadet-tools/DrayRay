@@ -1,0 +1,42 @@
+// Izvietotās testa vides pārbaude: bez frāzes nekas nav pieejams; ar frāzi programma atveras un ir īstā (ne imitētā).
+// Lietojums: (tests/audits) TEST_PHRASE=… node ../../cloudflare/smoke.cjs <adrese> [commit]
+const path = require('path');
+const pw = require(path.join(__dirname, '../tests/audits/node_modules/playwright-core'));
+
+const site = process.argv[2].replace(/\/?$/, '/');
+const commit = (process.argv[3] || '').slice(0, 7);
+let bad = 0;
+const ok = (name, pass, info = '') => { if (!pass) bad++; console.log(`${pass ? 'OK  ' : 'KĻŪDA'} testa vide | ${name}${pass ? '' : ' | ' + JSON.stringify(info)}`); };
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+(async () => {
+  // Jaunā versija Cloudflare tīklā parādās ar dažu sekunžu nokavēšanos.
+  const b = await pw.chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--no-sandbox', '--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'] });
+  const c = await b.newContext({ viewport: { width: 1366, height: 768 } });
+  for (const p of ['', 'src/version.js', 'vendor/opencv.js', 'targets/generator']) {
+    const r = await fetch(site + p, { redirect: 'manual' });
+    ok(`bez frāzes slēgts: /${p}`, r.status === 401, r.status);
+  }
+  const wrong = await c.request.post(site + 'ieeja', { data: { phrase: 'nepareiza-fraze-123' } });
+  ok('nepareiza frāze noraidīta', wrong.status() === 403, wrong.status());
+  const right = await c.request.post(site + 'ieeja', { data: { phrase: process.env.TEST_PHRASE } });
+  ok('pareizā frāze pieņemta', right.status() === 204, right.status());
+
+  const page = await c.newPage();
+  const problems = [];
+  page.on('pageerror', (e) => problems.push(e.message));
+  page.on('response', (r) => { if (r.status() >= 400 && !r.url().endsWith('/favicon.ico')) problems.push(`${r.status()} ${r.url()}`); });
+  page.on('request', (r) => { if (/^http/.test(r.url()) && new URL(r.url()).host !== new URL(site).host) problems.push(`cita vietne ${r.url()}`); });
+  for (let i = 0; ; i++) {
+    await page.goto(site);
+    const seen = await page.getAttribute('#testBadge', 'data-commit').catch(() => null);
+    if (!commit || seen === commit || i >= 12) { ok('izvietota pareizā versija', !commit || seen === commit, { seen, commit }); break; }
+    await wait(5000);
+  }
+  await page.waitForSelector('#setup:not(.hidden)');
+  ok('programma atveras', true);
+  ok('bez imitētās demonstrācijas', !await page.$('.demo-bar'));
+  ok('nav kļūdu un citu vietņu', !problems.length, problems);
+  await b.close();
+  process.exit(bad ? 1 : 0);
+})().catch((e) => { console.log(`KĻŪDA testa vide | ${e.message}`); process.exit(1); });

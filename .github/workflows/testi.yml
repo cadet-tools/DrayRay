@@ -1,4 +1,4 @@
-# Saskarnes testi ar imitētu kameru. Neko neizvieto un nepublicē.
+# Saskarnes testi ar imitētu kameru. Tikai pēc tiem izvieto Cloudflare vides (cloudflare.yml).
 name: Saskarnes testi
 
 on:
@@ -44,4 +44,10 @@ jobs:
         with:
           name: ekranuznemumi
           path: tests/audits/shots/
-          retention-days: 7
+          retention-days: 2
+
+  cloudflare:
+    needs: testi
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    uses: ./.github/workflows/cloudflare.yml
+    secrets: inherit

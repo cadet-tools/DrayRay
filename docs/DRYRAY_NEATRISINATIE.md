@@ -55,3 +55,5 @@ Lai saskarne nemaldinātu, K5 un K6 izvēles ir cilnē „Papildu” ar piezīmi
 | L12 | Vai izglītības sadaļu (`#/izglitiba`) vēlāk izņemt pavisam? |
 | L13 | Nozares izpētes materiāli un RouteMaster, RouteCheck, E-VAM dokumentācija repozitorijā nav. Vai tos pievienot? |
 | L8 | Kura interaktīvā tāfele un pārlūks būs pirmajā izmēģinājumā? No tā atkarīgs, ko pārbaudīt vispirms |
+| L14 | Testa vide ar īstu kameru Cloudflare adresē vēl nav pārbaudīta ar fizisku kameru un lāzeru (Jānis) |
+| L15 | Repozitorija privatizēšana: Jānis, pēc [pārbaužu saraksta](DRYRAY_CLOUDFLARE.md) |

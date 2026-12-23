@@ -1,0 +1,43 @@
+# Cloudflare vides
+
+Konts: CADET Cloudflare konts, bezmaksas plāns. RouteMaster, Virtual Compass, CADET.LV, Mozello un Outland.lv iestatījumus šis repozitorijs nemaina.
+
+| Vide | Worker | Adrese | Kad atjaunojas | Kas tajā ir |
+|---|---|---|---|---|
+| Testa, privāta | `dryray-tests` | `https://dryray-tests.cadet-latvia.workers.dev` | katrs PR un `main`, pēc izturētiem testiem | īstā programma no `app/` ar īstu kameru |
+| Publiskā | `dryray` | `https://dryray.cadet-latvia.workers.dev` | tikai `main`, pēc izturētiem testiem | demonstrācija ar imitētu kameru |
+
+Testa vide ir viena: tajā ir pēdējais izvietotais PR vai `main`. Stūrī rāda versiju un commit.
+
+- **Piekļuve:** testa vidē vispirms jāievada frāze (`TEST_PHRASE`). Ierīce to atceras 30 dienas. Jauna frāze izraksta visas ierīces. Pēc 10 nepareiziem mēģinājumiem no vienas adreses ieeja apstājas uz 10 minūtēm.
+- **Dati:** katrai videi ir sava adrese, tāpēc pārlūka dati ir atsevišķi. Servera datubāzes nav.
+- **Limiti:** testa vidē katrs fails ir Worker pieprasījums (bezmaksas plānā 100 000 dienā, kopā ar pārējiem konta Workers). Publiskajā vidē statiskie faili netiek skaitīti.
+
+## GitHub Secrets
+
+Repozitorija [Settings → Secrets and variables → Actions](https://github.com/cadet-tools/DrayRay/settings/secrets/actions):
+
+| Secret | Vērtība |
+|---|---|
+| `CLOUDFLARE_API_TOKEN` | Custom token ar vienu atļauju **Account · Workers Scripts · Edit** |
+| `CLOUDFLARE_ACCOUNT_ID` | CADET konta ID |
+| `TEST_PHRASE` | testa vides frāze, vismaz 12 zīmes |
+
+Bez tiem darbplūsma neko neizvieto un beidzas bez kļūdas. Atslēgas pirmkodā un dokumentos neliek.
+
+## Pirms repozitorija privatizēšanas
+
+1. Abas vides darbojas un Jānis tās ir izmēģinājis.
+2. Programmas, README un instrukciju saites no `github.io` nomaina uz jauno publisko adresi.
+3. Izslēdz darbplūsmu „Demonstrācija”: privātā repozitorijā GitHub Pages bezmaksas plānā nedarbojas, un tā tērētu Actions minūtes (2000 mēnesī).
+4. Tikai tad Jānis maina redzamību. Pēc tam pārbauda, ka testi un izvietošana joprojām darbojas.
+
+Publiskās vietnes kodu var lejupielādēt jebkurš arī tad, ja repozitorijs ir privāts.
+
+## Lokāli
+
+```
+cd tests/audits && npm ci && cd ../..
+node cloudflare/build-test.cjs && node demo/build.cjs _site
+npx wrangler@4.177.0 dev -c cloudflare/wrangler.test.json --var TEST_PHRASE:vietēja-pārbaude
+```

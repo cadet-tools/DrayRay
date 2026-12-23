@@ -8,6 +8,8 @@ Viena tīmekļa lapa dara visu: ieslēdz kameras, atrod mērķi, reģistrē trā
 
 Versijā 0.19.0 trāpījumu noteikšana ir atdalīta [uztveršanas dzinējā](../app/src/engine/README.md). `shooter.js` vēl satur gan sērijas stāvokļus, gan zīmēšanu; tos atdala tad, kad to prasa [plāna](DRYRAY_PLANS.md) posms.
 
+**Izvietošana.** `app/` ir statiska programma bez servera. No `main` un PR to saliek divās Cloudflare Workers vidēs un (pagaidām) GitHub Pages; skat. [Cloudflare vides](DRYRAY_CLOUDFLARE.md). Vienīgais servera kods ir testa vides piekļuves pārbaude `cloudflare/worker.mjs`.
+
 ## 2. Mērķa uzbūve
 
 | Daļa | Atbildība | Pamats esošajā kodā |

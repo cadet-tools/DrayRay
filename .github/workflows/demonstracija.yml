@@ -45,12 +45,12 @@ jobs:
         with:
           path: _site
       - name: Ekrānuzņēmumi
-        if: always()
+        if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: demonstracija-vietejie
           path: tests/audits/shots/
-          retention-days: 7
+          retention-days: 2
 
   publice:
     needs: sagatavo
@@ -95,9 +95,9 @@ jobs:
           URL: ${{ needs.publice.outputs.url }}
           DEMO_BROWSER: webkit
       - name: Ekrānuzņēmumi
-        if: always()
+        if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: demonstracija-publiskie
           path: tests/audits/shots/
-          retention-days: 7
+          retention-days: 2

@@ -40,6 +40,9 @@
 | 2026-12-23 | 0.16.0 ir turpmākās izstrādes pamats; 0.17.0 ir aktivitāšu redaktors un bibliotēka | Jāņa apstiprinājums | Jānis |
 | 2026-12-23 | Aktivitātes glabā pārlūkā, pārnes ar failu; imports nekad nepārraksta | Strādā bez interneta, servera un kontiem | Izstrāde |
 | 2026-12-23 | 0.18.0: produkta platforma; izglītības spēles ārā no navigācijas; kontiem tikai saskarne un koncepcija bez imitētas pieteikšanās; publicē tikai pēc apstiprinājuma | Jāņa uzdevums | Jānis |
+| 2026-12-23 | Vietņu vide: Cloudflare Workers bezmaksas plānā (CADET konts), privāta testa vide un publiska demonstrācija; GitHub Pages paliek līdz pārbaudei ([konfigurācija](DRYRAY_CLOUDFLARE.md)) | Kā RouteMaster; repozitorijs kļūs privāts | Jānis |
+| 2026-12-23 | Testa videi piekļuves frāze Worker kodā, nevis Cloudflare Access | Tāpat kā RouteMaster; nevajag Zero Trust iestatīšanu | Izstrāde |
+| 2026-12-23 | Cloudflare izvieto „Saskarnes testi” darbplūsma pēc izturētiem testiem | Privātā repozitorijā bezmaksas plānā nav zara aizsardzības | Izstrāde |
 
 ## Neatrisinātie jautājumi
 
