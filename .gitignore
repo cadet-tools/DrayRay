@@ -25,3 +25,4 @@ tests/audits/sheet*.png
 # Arhīvu kopijas (oriģināli glabājas pie projekta īpašnieka)
 *.7z
 *.zip
+_site/
