@@ -6,13 +6,13 @@
 
 Viena tīmekļa lapa dara visu: ieslēdz kameras, atrod mērķi, reģistrē trāpījumus, skaita punktus un zīmē ekrānu. Tas der vienam datoram, un pamatversijai to nevajag mainīt.
 
-Galvenā robeža nākotnei: `shooter.js` (ap 1390 rindu) vienlaikus satur detekciju, sesijas stāvokļus un zīmēšanu. Pirms vairāku ierīču režīma šīs trīs daļas pakāpeniski jāatdala, pa vienai un ar testiem.
+Versijā 0.19.0 trāpījumu noteikšana ir atdalīta [uztveršanas dzinējā](../app/src/engine/README.md). `shooter.js` vēl satur gan sērijas stāvokļus, gan zīmēšanu; tos atdala tad, kad to prasa [plāna](DRYRAY_PLANS.md) posms.
 
 ## 2. Mērķa uzbūve
 
 | Daļa | Atbildība | Pamats esošajā kodā |
 |---|---|---|
-| Vision | Kamera, mērķis, trāpījuma notikums | `camera.js`, `laser.js`, `aruco-opencv.js`, `homography.js` |
+| Vision | Kamera, mērķis, trāpījuma notikums | `engine/`, `camera.js`, `laser.js`, `aruco-opencv.js`, `homography.js` |
 | Kodols | Sesija, dalībnieki, punkti, laiks | `session.js`, `scoring.js`, daļa no `shooter.js` |
 | Control | Vadības saskarne | `app.js`, `menu.js`, `panel.js`, `ui.js`, `i18n.js` |
 | Display | Prezentācijas skats, tikai lasīšanai | `digitalTarget.js` |

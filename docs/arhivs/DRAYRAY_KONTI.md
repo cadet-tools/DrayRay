@@ -1,5 +1,7 @@
 # Lietotāju konti: pakalpojumu salīdzinājums un integrācijas koncepcija
 
+> **Arhīvs, nav spēkā.** Spēkā ir [produkts](../DRYRAY_PRODUKTS.md) un [plāns](../DRYRAY_PLANS.md).
+
 Stāvoklis 2026-12-23, versija 0.18.0. **Pakalpojums nav izvēlēts.** Izvēle, ārēja konta izveide un maksas saistības ir Jāņa lēmums. Cenas un noteikumi mainās, tāpēc pirms izvēles tie jāpārbauda vēlreiz.
 
 ## Kas jau ir programmā
@@ -38,7 +40,7 @@ Auth0 un Clerk skaitļi ņemti no [trešās puses apkopojuma (2026-10-15)](https
 4. Publiskajā repozitorijā drīkst būt tikai publiskā klienta atslēga. Slepenās atslēgas nekad.
 5. Piekļuves tiesības pārbauda serveris (datubāzes noteikumi), nevis pārlūks.
 6. Jāpievieno: e-pasta apstiprināšana, jaunas paroles iestatīšanas lapa no e-pasta saites, konta dzēšana un datu eksports, mēģinājumu ierobežošana.
-7. Jāatjauno privātuma politika, lietošanas noteikumi un [licenču saraksts](DRAYRAY_LICENCES.md).
+7. Jāatjauno privātuma politika, lietošanas noteikumi un [licenču saraksts](../DRAYRAY_LICENCES.md).
 
 ## RouteMaster, RouteCheck un E-VAM
 

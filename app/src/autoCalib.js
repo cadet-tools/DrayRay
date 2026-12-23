@@ -156,7 +156,7 @@ export async function runAutoCalibration(session, onStatus) {
     session.setDeltaMargin(settings.deltaMargin);
 
     // 4. Atiestata fona atsauci, lai šāvēji mācās no jauna ar fiksēto ekspozīciju.
-    session.shooters.forEach((s) => { s._bgGrid = null; s._bgNoise = settings.measuredNoise; });
+    session.shooters.forEach((s) => { s.engine.resetBackground(settings.measuredNoise); });
 
     onStatus(realExp ? 'cal.done' : 'cal.doneSoft', realExp ? 'ok' : 'warn', {
       noise: settings.measuredNoise, delta: settings.deltaMargin, bg: Math.round(prof.p95)

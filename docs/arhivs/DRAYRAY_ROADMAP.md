@@ -1,5 +1,7 @@
 # DrayRay izstrādes plāns
 
+> **Arhīvs, nav spēkā.** Spēkā ir [produkts](../DRYRAY_PRODUKTS.md) un [plāns](../DRYRAY_PLANS.md).
+
 Mērķis: līdz 2027. gada janvāra vidum stabila, praktiski aprobējama pamatversija. Stabilitāte ir svarīgāka par jaunām funkcijām.
 
 ## Paveikts 2026-12-22
@@ -8,12 +10,12 @@ Mērķis: līdz 2027. gada janvāra vidum stabila, praktiski aprobējama pamatve
 - Visas versijas saglabātas GitHub.
 - Apstiprināta pamatversija: D3 (`app/`).
 - Versija 0.13.0: statusi, kameras kļūdas, sesiju vadība, pauze, iestatījumu saglabāšana, izkārtojums, LV/EN.
-- Versija 0.14.0: vienota saskarne pēc [dizaina koncepcijas](DRAYRAY_DIZAINS.md).
+- Versija 0.14.0: vienota saskarne pēc [dizaina koncepcijas](../DRAYRAY_DIZAINS.md).
 - Versija 0.15.0: stabilitāte, pieejamība, GitHub Actions testi, instrukcijas, licences, izglītības koncepcija.
-- Versija 0.16.0: režīmu izvēle, [izglītības režīms](DRAYRAY_IZGLITIBA.md) ar sešiem uzdevumiem, autortiesību un licenču uzskaite.
-- [Publiskā izstrādes demonstrācija](DRAYRAY_DEMONSTRACIJA.md) ar imitētu kameru.
+- Versija 0.16.0: režīmu izvēle, [izglītības režīms](../DRAYRAY_IZGLITIBA.md) ar sešiem uzdevumiem, autortiesību un licenču uzskaite.
+- [Publiskā izstrādes demonstrācija](../DRAYRAY_DEMONSTRACIJA.md) ar imitētu kameru.
 - Versija 0.17.0 (2026-12-23): aktivitāšu bibliotēka un redaktors skolotājam, imports un eksports.
-- Versija 0.18.0: [produkta platforma](DRAYRAY_PLATFORMA.md), kontu saskarne, juridisko dokumentu projekti.
+- Versija 0.18.0: [produkta platforma](../DRAYRAY_PLATFORMA.md), kontu saskarne, juridisko dokumentu projekti.
 
 ## 1. prioritāte: uzticama trāpījumu reģistrācija
 
@@ -32,11 +34,11 @@ Uzdevuma apraksts: [nākamais uzdevums](DRAYRAY_NAKAMAIS_UZDEVUMS.md). Katrai k�
 
 - ~~R1–R4, R6, R8 un K7–K16~~ izdarīts versijā 0.13.0.
 - ~~Fonti projektā~~ izdarīts versijā 0.14.0.
-- OpenCV.js projektā, lai automātiskā noteikšana strādā bez interneta: [izvērtēts](DRAYRAY_BEZSAISTE.md), gaida salīdzinājumu ar īstu kameru.
+- OpenCV.js projektā, lai automātiskā noteikšana strādā bez interneta: [izvērtēts](../DRAYRAY_BEZSAISTE.md), gaida salīdzinājumu ar īstu kameru.
 
 ## 3. prioritāte: fiziskā pārbaude
 
-- [Testu plāna](DRAYRAY_TEST_PLAN.md) F daļa ar īstu kameru un aprīkojumu.
+- [Testu plāna](../DRAYRAY_TEST_PLAN.md) F daļa ar īstu kameru un aprīkojumu.
 - Izglītības režīms ar īstu interaktīvo tāfeli, planšeti un telefonu (E daļa).
 - Atrasto kļūdu labošana un atkārtota pārbaude.
 - Pamatversijas atzīme GitHub.

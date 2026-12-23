@@ -9,7 +9,7 @@
 - Kontu saskarne bez kontu pakalpojuma; privātuma politikas un noteikumu projekti; instrukcija un atbalsts programmā.
 - Lāzera uztveršanas un aparatūras vadības faili nav mainīti.
 
-Sīkāk: [izmaiņu žurnāls](../CHANGELOG.md), [platforma](DRAYRAY_PLATFORMA.md), [konti](DRAYRAY_KONTI.md), [piekļuve](DRAYRAY_PIEKLUVE.md), [juridiskie materiāli](DRAYRAY_JURIDISKIE.md).
+Sīkāk: [izmaiņu žurnāls](../CHANGELOG.md), [platforma](DRAYRAY_PLATFORMA.md), [konti](arhivs/DRAYRAY_KONTI.md), [piekļuve](arhivs/DRAYRAY_PIEKLUVE.md), [juridiskie materiāli](DRAYRAY_JURIDISKIE.md).
 
 ## Testi
 

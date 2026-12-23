@@ -4,7 +4,7 @@ Viens posms ir viens PR. Katrs beidzas ar versiju, ko Jānis var izmēģināt. V
 
 | Nr. | Posms | Statuss |
 |---|---|---|
-| 01 | [Dzinēja atdalīšana](uzdevumi/01_dzinejs.md) | Nav sākts |
+| 01 | [Dzinēja atdalīšana](uzdevumi/01_dzinejs.md) | Izdarīts versijā 0.19.0, gaida apvienošanu |
 | 02 | [Lietotāja ceļš, DRYRAY nosaukums, drošības animācijas](uzdevumi/02_lietotaja_cels.md) | Nav sākts |
 | 03 | [Savienojums starp ierīcēm](uzdevumi/03_savienojums.md) | Nav sākts |
 | 04 | [Google konts un progress](uzdevumi/04_google_progress.md) | Nav sākts |
