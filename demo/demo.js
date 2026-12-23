@@ -67,7 +67,7 @@
   /* ---------- Imitētās kameras ---------- */
   const W = 1280, H = 720;
   const setup = () => { try { return JSON.parse(localStorage.getItem('dryray_settings_v1')).setup || {}; } catch (_) { return {}; } };
-  const cameras = [0, 1, 2, 3].map((no) => ({ no, id: `demo-${no + 1}`, dots: new Map(), streams: [] }));
+  const cameras = [0, 1, 2, 3].map((no) => ({ no, id: `demo-${no + 1}`, dots: new Map() }));
   let sheets = null;
 
   function open(cam) {
@@ -84,41 +84,56 @@
     b.fillStyle = '#565656';
     b.fillRect(0, 0, W, H);
     cam.place.forEach((p, i) => b.drawImage(sheets[i], p.x, p.y, p.w, p.w * 297 / 210));
-    if (!cam.canvas) {
-      cam.canvas = document.createElement('canvas');
-      cam.canvas.width = W;
-      cam.canvas.height = H;
-      cam.ctx = cam.canvas.getContext('2d');
-      // Daļa pārlūku kadrus no lapai nepievienota audekla nesūta.
-      cam.canvas.style.cssText = 'position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none';
-      cam.canvas.setAttribute('aria-hidden', 'true');
-      document.body.append(cam.canvas);
-      const draw = () => {
-        requestAnimationFrame(draw);
-        cam.streams = cam.streams.filter((s) => s.active);
-        if (!cam.streams.length) return;
-        cam.ctx.drawImage(cam.back, 0, 0);
-        for (const [k, d] of cam.dots) {
-          const p = cam.place[k];
-          if (performance.now() > d.until) { cam.dots.delete(k); continue; }
-          if (!p) continue;
-          const at = [p.x + d.x * p.w / 210, p.y + d.y * p.w / 210], r = Math.max(4, p.w / 85);
-          cam.ctx.fillStyle = '#ff3020';
-          cam.ctx.beginPath(); cam.ctx.arc(...at, r, 0, 7); cam.ctx.fill();
-          cam.ctx.fillStyle = '#fff';
-          cam.ctx.beginPath(); cam.ctx.arc(...at, r * 0.75, 0, 7); cam.ctx.fill();
-        }
-      };
-      draw();
-    }
-    const stream = cam.canvas.captureStream(30);
-    // IR profils bez manuālas ekspozīcijas punktus neieskaita (K2), tāpēc imitētā kamera to „atbalsta”.
-    const track = stream.getVideoTracks()[0];
-    track.getCapabilities = () => ({ exposureMode: ['continuous', 'manual'], exposureTime: { min: 1, max: 1000, step: 1 } });
-    track.applyConstraints = async () => {};
-    cam.streams.push(stream);
-    return stream;
+    cam.canvas ||= Object.assign(document.createElement('canvas'), { width: W, height: H });
+    // Straumes vietā vienkāršs objekts ar to, ko no tās lieto programma.
+    const track = Object.assign(new EventTarget(), {
+      kind: 'video', label: `${text()[2]} ${cam.no + 1}`,
+      stop() {},
+      getSettings: () => ({ deviceId: cam.id, width: W, height: H }),
+      // IR profils bez manuālas ekspozīcijas punktus neieskaita (K2), tāpēc imitētā kamera to „atbalsta”.
+      getCapabilities: () => ({ exposureMode: ['continuous', 'manual'], exposureTime: { min: 1, max: 1000, step: 1 } }),
+      applyConstraints: async () => {}
+    });
+    return { demo: cam, getTracks: () => [track], getVideoTracks: () => [track] };
   }
+
+  // Zīmē kadru brīdī, kad programma to nolasa. Punkts paliek vismaz trīs kadrus, lai to pamana arī lēns telefons.
+  function paint(cam) {
+    const now = performance.now();
+    if (now - (cam.painted || 0) < 10) return cam.canvas;
+    cam.painted = now;
+    const x = cam.canvas.getContext('2d');
+    x.drawImage(cam.back, 0, 0);
+    for (const [k, d] of cam.dots) {
+      const p = cam.place[k];
+      if (!p || (now > d.until && d.frames >= 3)) { cam.dots.delete(k); continue; }
+      d.frames += 1;
+      const at = [p.x + d.x * p.w / 210, p.y + d.y * p.w / 210], r = Math.max(4, p.w / 85);
+      x.fillStyle = '#ff3020';
+      x.beginPath(); x.arc(...at, r, 0, 7); x.fill();
+      x.fillStyle = '#fff';
+      x.beginPath(); x.arc(...at, r * 0.75, 0, 7); x.fill();
+    }
+    return cam.canvas;
+  }
+
+  // Programma zīmēto kadru saņem tieši. Caur captureStream un īstu video WebKit pārlūkā (iPhone, iPad)
+  // imitētie šāvieni dažās palaišanas reizēs netika pamanīti.
+  const native = Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype, 'srcObject');
+  Object.defineProperty(HTMLMediaElement.prototype, 'srcObject', {
+    configurable: true,
+    get() { return this.demoStream || native.get.call(this); },
+    set(stream) {
+      this.demoStream = stream?.demo ? stream : null;
+      if (!this.demoStream) { native.set.call(this, stream); return; }
+      for (const [key, value] of Object.entries({ readyState: 4, videoWidth: W, videoHeight: H })) Object.defineProperty(this, key, { configurable: true, value });
+      this.play = async () => {};
+    }
+  });
+  const drawImage = CanvasRenderingContext2D.prototype.drawImage;
+  CanvasRenderingContext2D.prototype.drawImage = function (source, ...rest) {
+    return drawImage.call(this, source.demoStream ? paint(source.demoStream.demo) : source, ...rest);
+  };
 
   const devices = {
     addEventListener() {}, removeEventListener() {},
@@ -145,7 +160,7 @@
       if (now < next.get(win)) return;
       next.set(win, now + 1500 + Math.random() * 1500);
       const cam = cameras.find((c) => c.id === s.deviceIds?.[Math.floor(i * cams / windows.length)]) || cameras[0];
-      cam.dots.set(Number(win.querySelector('.target-select').value), { x: 105 + normal() * 17, y: 148.5 + normal() * 17, until: now + 170 });
+      cam.dots.set(Number(win.querySelector('.target-select').value), { x: 105 + normal() * 17, y: 148.5 + normal() * 17, until: now + 170, frames: 0 });
     });
   }, 100);
 })();
