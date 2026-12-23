@@ -13,7 +13,7 @@ const NAV = {
   instructor: ['', 'nodarbiba', 'vingrinajumi', 'dalibnieki', 'rezultati', 'aprikojums', 'drosiba', ...PROGRAM]
 };
 const MENU = ['', 'kas', 'vingrinajumi', 'iestatijumi'];
-const PAGES = ['demo', 'instrukcija', 'par', 'atbalsts', 'privatums', 'noteikumi', 'pieteikties', 'registreties', 'parole', 'konts', 'konts-privatums', 'piekluve'];
+const PAGES = ['demo', 'instrukcija', 'par', 'atbalsts', 'privatums', 'noteikumi', 'pieteikties', 'konts', 'konts-privatums', 'piekluve'];
 
 async function open(b, route = '', { vp = { width: 1366, height: 768 }, motion, watch } = {}) {
   const c = await L.ctx(b, vp);
@@ -137,9 +137,9 @@ const G = {
     const p = await atHome(b);
     await viaMenu(p, 'konts'); await page(p, 'konts');
     const links = () => p.$$eval('#infoBody a[data-route]', (l) => l.map((a) => a.dataset.route).join());
-    ok('viesim konta lapā prasa pieteikties', !(await p.$('#infoBody dl')) && await links() === 'pieteikties,registreties,konts-privatums,piekluve', await links());
+    ok('bez konta: saite uz pieteikšanos', !(await p.$('#infoBody dl')) && await links() === 'pieteikties,konts-privatums,piekluve', await links());
     await p.click('#infoBody a[data-route=piekluve]'); await page(p, 'piekluve');
-    ok('viesa piekļuves statuss', /viesis/.test(await text(p, '#accessNow')) && await p.$$eval('#infoBody tbody tr', (l) => l.length) === 6);
+    ok('piekļuves statuss bez konta', /bez konta/.test(await text(p, '#accessNow')) && await p.$$eval('#infoBody tbody tr', (l) => l.length) === 6);
     await p.evaluate(() => { location.hash = '#/konts'; }); await page(p, 'konts');
 
     // Pieteikta lietotāja skatu pārbauda ar testa sniedzēju. Programmā sniedzēja nav.
@@ -150,9 +150,9 @@ const G = {
     });
     ok('pieteikts: konta iestatījumi, vārds kā teksts', (await p.$$eval('#infoBody dd', (l) => l.map((x) => x.textContent))).join() === '<b>Testa lietotājs</b>,tests@example.com' && !(await p.$('#infoBody dd b')));
     ok('pieteikts: saites uz datiem un piekļuvi', await links() === 'konts-privatums,piekluve', await links());
-    await p.click('#infoBody button');
+    await p.click('#signOut');
     await p.waitForSelector('#infoBody a[data-route=pieteikties]');
-    ok('izejot atkal ir viesa skats', !(await p.$('#infoBody dl')));
+    ok('izejot atkal nav konta datu', !(await p.$('#infoBody dl')));
 
     // Vietējo datu lejupielāde un dzēšana.
     await p.evaluate(() => { location.hash = '#/konts-privatums'; localStorage.setItem('cits_projekts', '1'); }); await page(p, 'konts-privatums');
@@ -165,39 +165,6 @@ const G = {
     await page(p, 'konts-privatums');
     ok('dzēšana noņem DRYRAY datus un neaiztiek citus', await p.evaluate(() => localStorage.getItem('dryray_library_v1') === null && localStorage.getItem('cits_projekts') === '1'));
     noErrors(p);
-  },
-
-  async formas(b) {
-    const p = await open(b, 'pieteikties');
-    const errors = () => p.$$eval('#infoBody .field-error:not(.hidden)', (l) => l.map((x) => x.id.replace(/^f-|-err$/g, '')).join());
-    const submit = () => p.click('#infoBody button[type=submit]');
-    ok('brīdinājums, ka pakalpojuma nav', /nav pieslēgts/.test(await text(p, '#infoBody .note')));
-    await submit(); ok('pieteikšanās: tukšus laukus nepieņem, fokuss uz pirmo', await errors() === 'email,password' && await active(p) === 'f-email', await errors());
-    await p.fill('#f-email', 'nav-epasts'); ok('nederīgu e-pastu nepieņem', await p.getAttribute('#f-email', 'aria-invalid') === 'true');
-    await p.fill('#f-email', 'a@b.lv'); await p.fill('#f-password', 'slepena-parole-123');
-    ok('izlabota kļūda pazūd', await errors() === '');
-    const storageBefore = await p.evaluate(() => JSON.stringify({ ...localStorage, ...sessionStorage }));
-    await p.press('#f-password', 'Enter');
-    ok('derīga ievade: godīgs paziņojums, ka nekas nav nosūtīts', /Nekas netika nosūtīts/.test(await text(p, '#infoBody .status')) );
-    ok('parole tiek notīrīta un nekur nesaglabāta, adresē tās nav', await p.inputValue('#f-password') === '' && await p.evaluate(() => JSON.stringify({ ...localStorage, ...sessionStorage })) === storageBefore && !/slepena/.test(p.url()) && !(await p.evaluate(() => document.cookie)));
-    ok('lietotājs paliek viesis', await p.evaluate(async () => (await import('/src/account/auth.js')).currentUser() === null));
-
-    await p.click('#infoBody a[data-route=registreties]'); await page(p, 'registreties');
-    await submit(); ok('reģistrācija: visi lauki obligāti', await errors() === 'name,email,newPassword,repeat,accept', await errors());
-    await p.fill('#f-name', 'Anna'); await p.fill('#f-email', 'a@b.lv'); await p.fill('#f-newPassword', 'isa'); await p.fill('#f-repeat', 'cita'); await submit();
-    ok('īsu un nesakrītošu paroli nepieņem', await errors() === 'newPassword,repeat,accept' && /12/.test(await text(p, '#f-newPassword-err')), await errors());
-    await p.fill('#f-newPassword', 'garaparole12'); await p.fill('#f-repeat', 'garaparole12'); await p.check('#f-accept'); await submit();
-    ok('derīga reģistrācija neko nenosūta', await errors() === '' && /Nekas netika nosūtīts/.test(await text(p, '#infoBody .status')));
-    await p.click('#infoBody a[data-route=pieteikties]'); await p.click('#infoBody a[data-route=parole]'); await page(p, 'parole');
-    await submit(); ok('paroles atjaunošana prasa e-pastu', await errors() === 'email');
-    await p.fill('#f-email', 'a@b.lv'); await submit(); ok('un neko nenosūta', /Nekas netika nosūtīts/.test(await text(p, '#infoBody .status')));
-
-    // Pakalpojuma kļūdu parāda saprotami (testa sniedzējs).
-    await p.evaluate(async () => { (await import('/src/account/auth.js')).setAuthProvider({ user: () => null, resetPassword: async () => { throw new Error('tīkls'); } }); });
-    await p.fill('#f-email', 'a@b.lv'); await submit();
-    ok('pakalpojuma kļūda redzama kā paziņojums', /Neizdevās/.test(await text(p, '#infoBody .status')));
-    ok('uz ārpusi neko neprasa', p.outside.every((u) => /opencv/.test(u)), p.outside);
-    p.errs = p.errs.filter((e) => !/tīkls/.test(e)); noErrors(p);
   },
 
   async kajene(b) {
@@ -258,7 +225,8 @@ const G = {
       }
       for (const r of ['vingrinajumi', 'iestatijumi', 'pamatkurss', 'dalibnieki', 'aprikojums']) { await p.evaluate((x) => { location.hash = `#/${x}`; }, r); await p.waitForTimeout(100); await check(r); }
       for (const r of PAGES) { await p.evaluate((x) => { location.hash = `#/${x}`; }, r); await page(p, r); await check(r); }
-      await p.evaluate(() => { location.hash = '#/registreties'; }); await page(p, 'registreties'); await p.click('#infoBody button[type=submit]'); await check('formas kļūdas');
+      await p.evaluate(() => { location.hash = '#/konts'; }); await page(p, 'konts'); await check('profils');
+      await p.evaluate(() => { location.hash = '#/konts-privatums'; }); await page(p, 'konts-privatums'); await check('privātums');
       noErrors(p);
     }
   },

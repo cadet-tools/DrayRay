@@ -84,3 +84,23 @@ Visi avoti (dators, telefons, elektronisks mērķis) sūta vienādu notikumu. Vi
 ## 8. Dizaina koncepcija
 
 Ieviesta versijā 0.14.0 un aprakstīta atsevišķi: [DRYRAY dizaina koncepcija](DRYRAY_DIZAINS.md). Vieta izglītības un prezentācijas režīmam ir tās 7. sadaļā.
+
+## 9. Konts, dati un licences (posma 04 pamati, 0.21.0)
+
+```text
+account/google.js → account/auth.js → saskarne („Profils un konts”)
+results.js, data/profile.js → data/model.js (dokuments, merge) → vēlāk: Google Drive
+access/entitlements.js (noteikumi; programma vēl neizmanto) → vēlāk: serveris (posms 10)
+```
+
+- **Identitāte.** Google Identity Services, lietotāju atpazīst pēc `sub`. Pārlūks ID marķiera parakstu nepārbauda, tāpēc pieslēgšanās nedod nekādas tiesības un nav drošības mehānisms. Tiesības dos serveris, kas pats pārbauda parakstu, `aud`, `iss` un termiņu.
+- **Glabāšana.** Viss ir ierīcē (`localStorage`): rezultāti `dryray_results_v1` (nemainīgi ieraksti un dzēšanas atzīmes, jaunākie 200), profils `dryray_profile_v1`, privātuma izvēles `dryray_privacy_v1`, iestatījumi `dryray_settings_v1`. Marķieri un e-pastu neglabā.
+- **Sinhronizējamais dokuments** (`data/model.js`): profils, daļa iestatījumu (vingrinājums, šāvienu skaits), individuālās sērijas un dzēšanas atzīmes. Sērijas apvieno pēc `eventId`, profilam un iestatījumiem uzvar jaunākais. Grupas rezultāti, dalībnieku vārdi, kameras un kalibrācija paliek ierīcē. Ieraksti no versijām pirms 0.21.0 nav atzīmēti kā individuāli, tāpēc tos nesinhronizē.
+- **Vēl nav:** Drive `drive.appdata` pieprasījumi, atļaujas prasīšana, stāvokļi „Sinhronizēts / Gaida internetu / Jāpieslēdzas”, iestatījumu maiņas laiki, ierīces datu piesaiste kontam, progresa un rekordu ekrāns.
+
+### Google Cloud projekts (Jāņa soļi)
+
+1. [Google Cloud konsolē](https://console.cloud.google.com/) izveido projektu `DRYRAY` un ieslēdz **Google Drive API**. Maksas norēķinus neieslēdz.
+2. „Google Auth Platform”: nosaukums DRYRAY, saziņa cadet.latvia@gmail.com, privātuma politika `https://cadet-tools.github.io/DrayRay/#/privatums`; pievieno savus testa lietotājus.
+3. Izveido **Web application** OAuth klientu ar „Authorized JavaScript origins”: `http://localhost:8000`, `https://cadet-tools.github.io`, `https://dryray-tests.cadet-latvia.workers.dev`, `https://dryray.cadet-latvia.workers.dev`.
+4. Iedod aģentam **Client ID**. Client secret nevajag; to nesūti un repozitorijā neliec.

@@ -2,6 +2,7 @@
 import { el } from '../dom.js';
 import { put } from '../i18n.js';
 import { h, link } from './dom.js';
+import { currentUser } from '../account/auth.js';
 import { PAGE_ROUTES } from './pages.js';
 import { WIP_ROUTES } from '../flow/home.js';
 
@@ -62,8 +63,9 @@ export function renderNav(next = role) {
   };
   const group = (key, list) => { const title = h('h3'); put(title, key); return [title, h('ul', {}, ...list.map(item))]; };
   const [key, list] = MENU[role];
+  const account = currentUser() ? 'menu.signedIn' : 'menu.noAccount';
   el('navList').replaceChildren(...group(key, list), ...group('menu.groupProgram', program(role)));
-  for (const [id, k] of [['roleName', 'who.' + role], ['navRole', 'who.' + role], ['roleSub', 'menu.noAccount'], ['navRoleSub', 'menu.noAccount']]) put(el(id), k);
+  for (const [id, k] of [['roleName', 'who.' + role], ['navRole', 'who.' + role], ['roleSub', account], ['navRoleSub', account]]) put(el(id), k);
 }
 
 // Visas saites ar data-route iet caur go(), lai notiekošu sēriju nevar pazaudēt nejauši.

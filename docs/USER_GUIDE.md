@@ -42,7 +42,7 @@ The main part of DRYRAY is training. The education section is kept, but it is no
 
 ![Who is training](ekranuznemumi/0.20_kas.jpg)
 
-**On your own** is training for one person. **Instructor** is a group lesson for one to four participants. You can change it later with **Menu → Change mode**. No account is needed.
+**On your own** is training for one person. **Instructor** is a group lesson for one to four participants. You can change it later with **Menu → Change mode**. No account is needed. Under **Menu → Profile and account** you can enter a nickname; in **Privacy settings** you can stop keeping results, delete them and download your data. Signing in with Google is not switched on yet.
 
 Sections marked **In development** do not work yet; the app says so when you open them.
 

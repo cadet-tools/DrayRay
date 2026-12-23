@@ -10,16 +10,17 @@ export default {
       ['Treniņa, kameras un skaņas iestatījumi, kameru identifikatori', 'Lai treniņš sāktos kā iepriekš', 'Līdz izdzēš'],
       ['Valoda', 'Saskarnes valoda', 'Līdz izdzēš'],
       ['Treniņu datumi, šāvienu punkti un laiki, ierīces nejaušs identifikators (bez vārdiem)', 'Kopsavilkums „Šonedēļ”', 'Jaunākie 200 ieraksti, līdz izdzēš'],
+      ['Profila segvārds (nav obligāts) un privātuma izvēles', 'Profils; vai glabāt rezultātus', 'Līdz izdzēš'],
       ['Skolotāja aktivitātes (arhīva izglītības sadaļa)', 'Lai tās var lietot atkārtoti', 'Līdz izdzēš']]],
-    ['p', 'Rezultāti paliek tikai šajā pārlūkā un nekur netiek nosūtīti. Sīkdatnes, analītika un reklāmas netiek lietotas.'],
+    ['p', 'Rezultāti paliek tikai šajā pārlūkā un nekur netiek nosūtīti. Rezultātu glabāšanu var izslēgt un rezultātus izdzēst sadaļā [Privātuma iestatījumi](#/konts-privatums). DRYRAY nelieto sīkdatnes, analītiku un reklāmas.'],
     ['h2', 'Savienojumi ar citām vietnēm'],
     ['ul', ['Lokāli palaista programma automātiskajai mērķa noteikšanai ielādē OpenCV.js no docs.opencv.org. Šī vietne redz pieprasījumu un IP adresi.', 'Publiskā demonstrācija glabājas GitHub Pages. OpenCV.js tur ir tajā pašā adresē. GitHub kā mitinātājs var reģistrēt apmeklētāju IP adreses.']],
     ['h2', 'Lietotāju konti'],
-    ['p', 'Kontu pakalpojums vēl nav pieslēgts. Pieteikšanās un reģistrācijas formās ierakstītais netiek nosūtīts un netiek saglabāts.'],
+    ['p', 'Pieslēgšanās ar Google vēl nav ieslēgta. Kad to ieslēgs, Google skripts ielādēsies tikai pēc pogas „Pieteikties ar Google” nospiešanas; tad Google redz pieprasījumu un var lietot savas sīkdatnes. DRYRAY saņem konta identifikatoru, vārdu un e-pastu, tur tos tikai līdz lapas aizvēršanai un savā serverī nesūta. Paroli DRYRAY nesaņem.'],
     ['h2', 'Datu dzēšana'],
     ['p', 'Visu, ko DRYRAY glabā šajā pārlūkā, var lejupielādēt un izdzēst sadaļā [Privātuma iestatījumi](#/konts-privatums). To pašu izdara, notīrot vietnes datus pārlūkā.'],
     ['h2', 'Pirms politika stājas spēkā'],
-    ['p', 'Jānosaka datu pārzinis (saziņa: cadet.latvia@gmail.com) un, ja pieslēdz kontus, izvēlētais pakalpojuma sniedzējs un datu atrašanās vieta.']
+    ['p', 'Jānosaka datu pārzinis (saziņa: cadet.latvia@gmail.com) un, ja ieslēdz Google pieslēgšanos vai sinhronizāciju, jāpapildina šis apraksts.']
   ],
   en: [
     ['note', 'Draft for review. It describes what the software actually does, but it has not been legally checked and is not a policy in force.'],
@@ -31,15 +32,16 @@ export default {
       ['Training, camera and sound settings, camera identifiers', 'So training starts as before', 'Until deleted'],
       ['Language', 'Interface language', 'Until deleted'],
       ['Session dates, shot points and times, a random device identifier (no names)', 'The “This week” summary', 'The latest 200 entries, until deleted'],
+      ['Profile nickname (optional) and privacy choices', 'Profile; whether to keep results', 'Until deleted'],
       ['Teacher activities (archived education section)', 'So they can be reused', 'Until deleted']]],
-    ['p', 'Results stay in this browser only and are not sent anywhere. No cookies, analytics or advertising are used.'],
+    ['p', 'Results stay in this browser only and are not sent anywhere. Keeping results can be switched off and results deleted in [Privacy settings](#/konts-privatums). DRYRAY uses no cookies, analytics or advertising.'],
     ['h2', 'Connections to other sites'],
     ['ul', ['When run locally, the app loads OpenCV.js from docs.opencv.org for automatic target detection. That site sees the request and the IP address.', 'The public demo is hosted on GitHub Pages. OpenCV.js is served from the same address there. GitHub as the host may log visitor IP addresses.']],
     ['h2', 'User accounts'],
-    ['p', 'No account service is connected yet. What you type in the sign-in and registration forms is neither sent nor saved.'],
+    ['p', 'Signing in with Google is not switched on yet. Once it is, the Google script loads only after you press “Sign in with Google”; Google then sees the request and may use its own cookies. DRYRAY receives the account identifier, name and email, keeps them only until the page is closed and sends them to no server of its own. DRYRAY never receives the password.'],
     ['h2', 'Deleting data'],
     ['p', 'Everything DRYRAY stores in this browser can be downloaded and deleted in [Privacy settings](#/konts-privatums). Clearing the site data in the browser does the same.'],
     ['h2', 'Before the policy takes effect'],
-    ['p', 'A data controller (contact: cadet.latvia@gmail.com) and, if accounts are connected, the chosen service provider and data location must be defined.']
+    ['p', 'A data controller (contact: cadet.latvia@gmail.com) must be defined, and this text must be extended if Google sign-in or sync is switched on.']
   ]
 };
