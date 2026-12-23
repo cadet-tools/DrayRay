@@ -7,9 +7,9 @@ Versija 0.18.0. Šie ir **projekti**, nevis juridisks atzinums. Uzņēmuma rekvi
 | Privātuma politikas projekts (LV, EN) | programmā `#/privatums`, teksts `app/src/content/privacy.js` |
 | Lietošanas noteikumu projekts (LV, EN) | programmā `#/noteikumi`, teksts `app/src/content/terms.js` |
 | Autortiesību paziņojums | [AUTORTIESIBAS.md](../AUTORTIESIBAS.md), kājene, `#/par` |
-| Ārējo bibliotēku licences | [DRAYRAY_LICENCES.md](DRAYRAY_LICENCES.md), `#/par` |
+| Ārējo bibliotēku licences | [DRYRAY_LICENCES.md](DRYRAY_LICENCES.md), `#/par` |
 
-DrayRay ir komerciāls projekts bez atvērtā pirmkoda licences.
+DRYRAY ir komerciāls projekts bez atvērtā pirmkoda licences.
 
 ## Datu glabāšana un dzēšana
 
@@ -22,7 +22,7 @@ DrayRay ir komerciāls projekts bez atvērtā pirmkoda licences.
 ## Programmatūras ierobežojumi
 
 - Fiziskā simulatora gatavība nav apstiprināta; pārbaudes notiek ar imitētu kameru.
-- Trāpījumu reģistrācijas kļūdas K1–K6 nav labotas ([saraksts](DRAYRAY_NEATRISINATIE.md)).
+- Trāpījumu reģistrācijas kļūdas K1–K6 nav labotas ([saraksts](DRYRAY_NEATRISINATIE.md)).
 - Automātiskajai mērķa noteikšanai lokālajā versijā vajag internetu (OpenCV.js).
 - Rezultātu vēstures, kontu pakalpojuma un licenču kontroles nav.
 - Skārienekrāni pārbaudīti tikai emulācijā.

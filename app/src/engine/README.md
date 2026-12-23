@@ -51,7 +51,7 @@ Lietotie iestatījumi: `cameraProfile` (`webcam` vai `ir`), `threshold`, `refrac
 
 ## Uzvedība
 
-Web kamera: viens kadrs ar punktu ir šāviens. IR: punktam jābūt gandrīz piesātinātam un jāparādās `irConfirmFrames` kadros gandrīz vienā vietā. Zināmās kļūdas K1–K6 ir saglabātas ([saraksts](../../../docs/DRAYRAY_NEATRISINATIE.md)); tās labo posmā 11.
+Web kamera: viens kadrs ar punktu ir šāviens. IR: punktam jābūt gandrīz piesātinātam un jāparādās `irConfirmFrames` kadros gandrīz vienā vietā. Zināmās kļūdas K1–K6 ir saglabātas ([saraksts](../../../docs/DRYRAY_NEATRISINATIE.md)); tās labo posmā 11.
 
 ## Pārbaude
 

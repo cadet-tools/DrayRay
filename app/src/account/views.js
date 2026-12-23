@@ -82,7 +82,7 @@ function localData() {
   put(count, 'acc.dataCount', { n: localKeys().length });
   const save = t('button', 'acc.dataExport', { type: 'button', id: 'dataExport' });
   save.addEventListener('click', () => {
-    download('drayray-mani-dati.json', JSON.stringify(Object.fromEntries(localKeys().map((k) => [k, localStorage.getItem(k)])), null, 2));
+    download('dryray-mani-dati.json', JSON.stringify(Object.fromEntries(localKeys().map((k) => [k, localStorage.getItem(k)])), null, 2));
   });
   const wipe = t('button', 'acc.dataDelete', { type: 'button', id: 'dataDelete', class: 'danger' });
   wipe.addEventListener('click', async () => {

@@ -32,7 +32,7 @@ export class LibraryView {
     el('libLevel').addEventListener('change', () => this.render());
     click('libNew', () => { if (this._room()) this.edit(null, true); });
     click('libImport', () => el('libFile').click());
-    click('libExport', () => { download(fileNameFor(`drayray-aktivitates-${new Date().toISOString().slice(0, 10)}`), this.library.exportText()); toast('lib.exported', 'ok', { n: this.library.items.length }); });
+    click('libExport', () => { download(fileNameFor(`dryray-aktivitates-${new Date().toISOString().slice(0, 10)}`), this.library.exportText()); toast('lib.exported', 'ok', { n: this.library.items.length }); });
     click('libClear', () => { el('libSearch').value = ''; el('libCategory').value = ''; el('libLevel').value = '0'; this.render(); el('libSearch').focus(); });
     el('libFile').addEventListener('change', async (e) => {
       const file = e.target.files[0];

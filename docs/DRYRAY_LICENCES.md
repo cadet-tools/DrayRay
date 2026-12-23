@@ -12,16 +12,16 @@ Stāvoklis 2026-12-22. Saraksta pilnīgumu pārbauda `tests/audits/licences.cjs`
 ## Kopsavilkums
 
 - Programmā nav nevienas bibliotēkas ar noteikumiem, kas liegtu komerciālu lietošanu.
-- **DrayRay nav atvērtā pirmkoda projekts.** Tas paredzēts kā komerciāls produkts; MIT, GPL vai cita atvērtā licence pagaidām nav izvēlēta (Jāņa lēmums 2026-12-22). `package.json` tāpēc ir `UNLICENSED`.
+- **DRYRAY nav atvērtā pirmkoda projekts.** Tas paredzēts kā komerciāls produkts; MIT, GPL vai cita atvērtā licence pagaidām nav izvēlēta (Jāņa lēmums 2026-12-22). `package.json` tāpēc ir `UNLICENSED`.
 - Repozitorijs izstrādes laikā ir publisks. To var skatīt, un GitHub noteikumi ļauj to atzarot vietnē, bet tas nedod atļauju izmantot kodu vai logotipu citos produktos.
-- **Logotipu autors ir apstiprināts:** Jānis Eglis visus DrayRay logotipus un to variācijas izstrādājis pats.
+- **Logotipu autors ir apstiprināts:** Jānis Eglis visus DRYRAY logotipus un to variācijas izstrādājis pats.
 - Vienam dizaina failam un vienam fontam licence vēl jāapstiprina (zemāk atzīmēti ar **?**). Programmā tie netiek lietoti.
 
 ## Programmā (`app/`)
 
 | Kas | Kur | Avots un autors | Licence | Kas jāievēro |
 |---|---|---|---|---|
-| OpenCV.js | Ielādē no `https://docs.opencv.org`, projektā nav | OpenCV | [Apache-2.0](https://opencv.org/license/) (no versijas 4.5.0) | Ja to iekļaus projektā, jāpievieno licences teksts un paziņojumi. [Publiskajā demonstrācijā](DRAYRAY_DEMONSTRACIJA.md) ir kopija no `@techstark/opencv-js` ar licences tekstu `vendor/opencv-LICENSE.txt` |
+| OpenCV.js | Ielādē no `https://docs.opencv.org`, projektā nav | OpenCV | [Apache-2.0](https://opencv.org/license/) (no versijas 4.5.0) | Ja to iekļaus projektā, jāpievieno licences teksts un paziņojumi. [Publiskajā demonstrācijā](DRYRAY_DEMONSTRACIJA.md) ir kopija no `@techstark/opencv-js` ar licences tekstu `vendor/opencv-LICENSE.txt` |
 | Inter: `inter-latin-wght-normal.woff2`, `inter-latin-ext-wght-normal.woff2` | `app/assets/fonts/` | The Inter Project Authors | SIL OFL 1.1, teksts failā `LICENSE-Inter.txt` | Licences fails paliek blakus fontam; fontu nedrīkst pārdot atsevišķi |
 | Oswald: `oswald-latin-wght-normal.woff2`, `oswald-latin-ext-wght-normal.woff2` | `app/assets/fonts/` | The Oswald Project Authors | SIL OFL 1.1, teksts failā `LICENSE-Oswald.txt` | Tas pats |
 | Logotips `dryray-logo.png` un zīme `dr-mark.png` | `app/assets/` | Jānis Eglis | © Jānis Eglis | Nemaina rakstību, proporcijas un elementus |
@@ -32,7 +32,7 @@ Stāvoklis 2026-12-22. Saraksta pilnīgumu pārbauda `tests/audits/licences.cjs`
 
 Sadaļā „Demonstrācija” ir saite uz publisko demonstrāciju `https://cadet-tools.github.io/DrayRay/`; programma no turienes neko neielādē.
 
-`npm` pakotņu programmai nav. OpenCV.js adrese `4.x` vienmēr rāda jaunāko 4. versiju, tāpēc lietotais laidiens var mainīties bez mūsu ziņas. Vairāk: [bezsaistes izvērtējums](DRAYRAY_BEZSAISTE.md).
+`npm` pakotņu programmai nav. OpenCV.js adrese `4.x` vienmēr rāda jaunāko 4. versiju, tāpēc lietotais laidiens var mainīties bez mūsu ziņas. Vairāk: [bezsaistes izvērtējums](DRYRAY_BEZSAISTE.md).
 
 ## Tikai testos (`tests/audits/`)
 
@@ -71,4 +71,4 @@ Tur ir projekta kods un mērķu attēli; citu autoru bibliotēku kopiju nav. P0 
 1. Sagatavot lietošanas noteikumus pircējiem (komerciālo licenci).
 2. Apstiprināt vai izņemt no lietošanas SVG Repo bultiņu un pārbaudīt Doppio One fonta licenci (L6).
 3. Ja OpenCV.js iekļauj projektā, pievienot Apache-2.0 tekstu.
-4. Pārbaudīt, vai nosaukums DrayRay un logotipa rakstība „DRYRAY” nav aizņemts kā preču zīme.
+4. Pārbaudīt, vai nosaukums DRYRAY un logotipa rakstība „DRYRAY” nav aizņemts kā preču zīme.

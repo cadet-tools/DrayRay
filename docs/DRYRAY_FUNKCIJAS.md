@@ -29,7 +29,7 @@ P3 teksta runai izmanto pārlūka `speechSynthesis`. Latviešu balss ir atkarīg
 
 ![V5](ekranuznemumi/V5_4_saveji_1366.jpg)
 
-Pārņemts versijā 0.14.0 ([dizaina koncepcija](DRAYRAY_DIZAINS.md)):
+Pārņemts versijā 0.14.0 ([dizaina koncepcija](DRYRAY_DIZAINS.md)):
 
 - Katram dalībniekam sava krāsa loga malai, ne tikai mērķa līnijām.
 - Punktu panelim rezervēta vieta; mazā ekrānā saraujas kameras attēls.

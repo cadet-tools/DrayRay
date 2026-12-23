@@ -1,6 +1,6 @@
 // Publiskās demonstrācijas pārbaude: resursi, saites, imitēts treniņš, izglītības režīms, bibliotēka un redaktors, LV/EN un ekrānu izmēri.
-// Lietojums: node demo.cjs                          saliek un pārbauda vietējo kopiju apakšmapē /DrayRay/
-//            node demo.cjs https://…/DrayRay/       pārbauda publicēto adresi
+// Lietojums: node demo.cjs                          saliek un pārbauda vietējo kopiju apakšmapē /DRYRAY/
+//            node demo.cjs https://…/DRYRAY/       pārbauda publicēto adresi
 // Pārlūks: DEMO_BROWSER=webkit (iPhone un iPad pārlūka dzinējs), citādi Chromium. Ierīces ir emulētas.
 const http = require('http');
 const fs = require('fs');
@@ -19,8 +19,8 @@ function serve(dir) {
   const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.woff2': 'font/woff2' };
   const server = http.createServer((q, a) => {
     const u = new URL(q.url, 'http://x').pathname;
-    const f = path.join(dir, u.replace(/^\/DrayRay\//, '/').replace(/\/$/, '/index.html'));
-    if (!u.startsWith('/DrayRay/') || !fs.existsSync(f)) { a.writeHead(404).end(); return; }
+    const f = path.join(dir, u.replace(/^\/DRYRAY\//, '/').replace(/\/$/, '/index.html'));
+    if (!u.startsWith('/DRYRAY/') || !fs.existsSync(f)) { a.writeHead(404).end(); return; }
     a.writeHead(200, { 'Content-Type': types[path.extname(f)] || 'application/octet-stream' });
     fs.createReadStream(f).pipe(a);
   });
@@ -33,7 +33,7 @@ function serve(dir) {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'demo-'));
     execFileSync(process.execPath, [path.join(__dirname, '../../demo/build.cjs'), dir]);
     server = await serve(dir);
-    url = `http://127.0.0.1:${server.address().port}/DrayRay/`;
+    url = `http://127.0.0.1:${server.address().port}/DRYRAY/`;
   }
   fs.mkdirSync(shots, { recursive: true });
   const b = await pw[engine].launch(engine === 'chromium' ? { executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--no-sandbox'] } : {});

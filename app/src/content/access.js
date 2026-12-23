@@ -1,4 +1,4 @@
-// Plānotie piekļuves līmeņi. Licences programmā netiek pārbaudītas; priekšlikums: docs/arhivs/DRAYRAY_PIEKLUVE.md.
+// Plānotie piekļuves līmeņi. Licences programmā netiek pārbaudītas; priekšlikums: docs/arhivs/DRYRAY_PIEKLUVE.md.
 export default {
   lv: [
     ['p', 'Pašlaik visas programmas funkcijas ir pieejamas bez konta. Licences un maksājumi netiek pārbaudīti.'],

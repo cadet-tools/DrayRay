@@ -87,7 +87,7 @@ Vai ūdens ir savienojums?; Jā; Nē
 
 Aktivitātes glabājas **tikai šajā pārlūkā**. Notīrot vietnes datus, tās pazūd, tāpēc svarīgās eksportē.
 
-- Eksportētais `.drayray.json` fails der citā datorā ar DrayRay.
+- Eksportētais `.dryray.json` fails der citā datorā ar DRYRAY.
 - `.csv` vai `.txt` fails ar jautājumu rindām kļūst par vienu aktivitāti ar faila nosaukumu. Šūnas atdala ar semikolu vai tabulatoru.
 - Tādu pašu aktivitāti importējot izlaiž, mainītu pievieno blakus. Pēc importa redzams, cik pievienots un cik izlaists.
 
@@ -126,7 +126,7 @@ Planšetē, telefonā vai tāfeles pārlūkā programmu atver no datora ar `npm 
 | `library.js` | Aktivitāšu pārbaude, glabāšana, meklēšana, imports un eksports |
 | `libraryView.js`, `editor.js` | Bibliotēkas un redaktora ekrāni |
 
-Pārbaudes ir `tests/audits/izglitiba.cjs` un `biblioteka.cjs`, skat. [testu plānu](DRAYRAY_TEST_PLAN.md).
+Pārbaudes ir `tests/audits/izglitiba.cjs` un `biblioteka.cjs`, skat. [testu plānu](DRYRAY_TEST_PLAN.md).
 
 ## Kas jāizlemj Jānim
 

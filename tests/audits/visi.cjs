@@ -85,7 +85,7 @@ const portOpen = () => new Promise((resolve) => {
   const total = `${checks} pārbaudes izturētas, ${failed} grupas ar kļūdām (no ${jobs.length}).`;
   console.log(`\n${total}`);
   if (process.env.GITHUB_STEP_SUMMARY) {
-    fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `## DrayRay saskarnes testi\n\n${total} Imitēta kamera, nevis fizisks lāzers.\n\n| Rezultāts | Grupa | Pārbaudes | Laiks, s |\n|---|---|---|---|\n${rows.map((r) => `| ${r.join(' | ')} |`).join('\n')}\n`);
+    fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `## DRYRAY saskarnes testi\n\n${total} Imitēta kamera, nevis fizisks lāzers.\n\n| Rezultāts | Grupa | Pārbaudes | Laiks, s |\n|---|---|---|---|\n${rows.map((r) => `| ${r.join(' | ')} |`).join('\n')}\n`);
   }
   process.exit(failed ? 1 : 0);
 })();

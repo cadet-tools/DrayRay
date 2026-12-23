@@ -18,11 +18,11 @@ Uz šiem jautājumiem var atbildēt tikai Jānis vai pārbaude ar īstu aprīkoj
 
 Zināms pēc Jāņa vārdiem: ELP global shutter kamera trāpījumus reģistrēja, bet parasta web kamera reģistrēja tikai sarkano lāzeru.
 
-Fiziskie testi F1–F14 ([testu plāns](DRAYRAY_TEST_PLAN.md)) **vēl nav veikti**. Arī skārienvadība un ekrāna lasītājs vēl nav pārbaudīti ar īstu telefonu, tāfeli vai lietotāju.
+Fiziskie testi F1–F14 ([testu plāns](DRYRAY_TEST_PLAN.md)) **vēl nav veikti**. Arī skārienvadība un ekrāna lasītājs vēl nav pārbaudīti ar īstu telefonu, tāfeli vai lietotāju.
 
 ## Trāpījumu reģistrācija (K1–K6)
 
-Atrastas ar imitētu kameru. Sīkāk [auditā](DRAYRAY_AUDIT.md), labo [posmā 11](uzdevumi/11_testesana.md).
+Atrastas ar imitētu kameru. Sīkāk [auditā](DRYRAY_AUDIT.md), labo [posmā 11](uzdevumi/11_testesana.md).
 
 | Nr. | Problēma | Kā tas izskatās lietotājam |
 |---|---|---|
@@ -43,14 +43,14 @@ Lai saskarne nemaldinātu, K5 un K6 izvēles ir cilnē „Papildu” ar piezīmi
 | Nr. | Jautājums |
 |---|---|
 | L1 | Vai Jāņa datora mapē ir kaut kas, kā nav arhīvā? |
-| L2 | Atbildēts: atvērtā licence pagaidām nav, visas tiesības aizsargātas. Pirms pārdošanas vajag komerciālos lietošanas noteikumus ([licences](DRAYRAY_LICENCES.md)) |
-| L3 | Atbildēts: tekstā nosaukums ir DrayRay (DR), logotipu rakstība paliek nemainīta |
-| L4 | Vai vajag balss komandas, spoguļošanu un kustīgos mērķus? ([izvērtējums](DRAYRAY_FUNKCIJAS.md)) |
-| L5 | Vai OpenCV.js iekļaut projektā, lai automātiskā noteikšana strādā bez interneta? Ieteikums: jā, pēc salīdzinājuma ar īstu kameru ([izvērtējums](DRAYRAY_BEZSAISTE.md)) |
-| L6 | Logotipu autors apstiprināts: Jānis Eglis. Atlicis: SVG Repo bultiņas un Doppio One fonta licence; programmā tos nelieto ([licences](DRAYRAY_LICENCES.md)) |
-| L7 | Izglītības režīms: vecums, ierīces, rezultātu glabāšana ([jautājumi I-1 līdz I-3](DRAYRAY_IZGLITIBA.md)). Zīmols atbildēts |
-| L9 | Kontu pakalpojums, ārēja konta izveide un maksas plāns ([salīdzinājums](arhivs/DRAYRAY_KONTI.md)). Ieteikums: Supabase ES reģionā |
-| L10 | [Piekļuves līmeņi](arhivs/DRAYRAY_PIEKLUVE.md), cenas un licences veids |
+| L2 | Atbildēts: atvērtā licence pagaidām nav, visas tiesības aizsargātas. Pirms pārdošanas vajag komerciālos lietošanas noteikumus ([licences](DRYRAY_LICENCES.md)) |
+| L3 | Atbildēts: tekstā nosaukums ir DRYRAY (DR), logotipu rakstība paliek nemainīta |
+| L4 | Vai vajag balss komandas, spoguļošanu un kustīgos mērķus? ([izvērtējums](DRYRAY_FUNKCIJAS.md)) |
+| L5 | Vai OpenCV.js iekļaut projektā, lai automātiskā noteikšana strādā bez interneta? Ieteikums: jā, pēc salīdzinājuma ar īstu kameru ([izvērtējums](DRYRAY_BEZSAISTE.md)) |
+| L6 | Logotipu autors apstiprināts: Jānis Eglis. Atlicis: SVG Repo bultiņas un Doppio One fonta licence; programmā tos nelieto ([licences](DRYRAY_LICENCES.md)) |
+| L7 | Izglītības režīms: vecums, ierīces, rezultātu glabāšana ([jautājumi I-1 līdz I-3](DRYRAY_IZGLITIBA.md)). Zīmols atbildēts |
+| L9 | Kontu pakalpojums, ārēja konta izveide un maksas plāns ([salīdzinājums](arhivs/DRYRAY_KONTI.md)). Ieteikums: Supabase ES reģionā |
+| L10 | [Piekļuves līmeņi](arhivs/DRYRAY_PIEKLUVE.md), cenas un licences veids |
 | L11 | Atbalsta saziņas adrese, datu pārzinis un rekvizīti privātuma politikai un noteikumiem; juridiskā pārbaude |
 | L12 | Vai izglītības sadaļu (`#/izglitiba`) vēlāk izņemt pavisam? |
 | L13 | Nozares izpētes materiāli un RouteMaster, RouteCheck, E-VAM dokumentācija repozitorijā nav. Vai tos pievienot? |

@@ -1,4 +1,4 @@
-# DrayRay 0.18.0: kopsavilkums, testi un atlikušie darbi
+# DRYRAY 0.18.0: kopsavilkums, testi un atlikušie darbi
 
 2026-12-23. **Demonstrācija nav publicēta**: tā mainīsies tikai pēc Jāņa apstiprinājuma (PR apvienošanas).
 
@@ -9,7 +9,7 @@
 - Kontu saskarne bez kontu pakalpojuma; privātuma politikas un noteikumu projekti; instrukcija un atbalsts programmā.
 - Lāzera uztveršanas un aparatūras vadības faili nav mainīti.
 
-Sīkāk: [izmaiņu žurnāls](../CHANGELOG.md), [platforma](DRAYRAY_PLATFORMA.md), [konti](arhivs/DRAYRAY_KONTI.md), [piekļuve](arhivs/DRAYRAY_PIEKLUVE.md), [juridiskie materiāli](DRAYRAY_JURIDISKIE.md).
+Sīkāk: [izmaiņu žurnāls](../CHANGELOG.md), [platforma](DRYRAY_PLATFORMA.md), [konti](arhivs/DRYRAY_KONTI.md), [piekļuve](arhivs/DRYRAY_PIEKLUVE.md), [juridiskie materiāli](DRYRAY_JURIDISKIE.md).
 
 ## Testi
 
@@ -40,7 +40,7 @@ Testos salabots: telefonā logotips izstūma izvēlnes pogu ārpus ekrāna; 1280
 
 ## Atlikušie darbi
 
-Jāņa lēmumi (L9–L13 [sarakstā](DRAYRAY_NEATRISINATIE.md)): kontu pakalpojums; piekļuves līmeņi un cenas; atbalsta adrese, pārzinis un juridiskā pārbaude; izglītības sadaļas liktenis; izpētes un citu projektu dokumentācija.
+Jāņa lēmumi (L9–L13 [sarakstā](DRYRAY_NEATRISINATIE.md)): kontu pakalpojums; piekļuves līmeņi un cenas; atbalsta adrese, pārzinis un juridiskā pārbaude; izglītības sadaļas liktenis; izpētes un citu projektu dokumentācija.
 
 Izstrāde:
 

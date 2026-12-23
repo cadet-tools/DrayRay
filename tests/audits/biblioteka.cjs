@@ -23,7 +23,7 @@ async function open(b, { vp = { width: 1366, height: 768 }, touch = false, lib, 
     if (sessionStorage.getItem('sakts')) return;
     sessionStorage.setItem('sakts', '1');
     localStorage.setItem('dryray_settings_v1', JSON.stringify({ ui: { appMode: 'edu' }, edu: saved }));
-    if (raw) localStorage.setItem(key, raw); else if (lib) localStorage.setItem(key, JSON.stringify({ format: 'drayray-activities', version: 1, activities: lib }));
+    if (raw) localStorage.setItem(key, raw); else if (lib) localStorage.setItem(key, JSON.stringify({ format: 'dryray-activities', version: 1, activities: lib }));
     if (l) localStorage.setItem('dryray_lang', l);
   }, [KEY, lib, saved, lang, raw]);
   const p = await c.newPage();
@@ -71,7 +71,7 @@ const G = {
         play: playItems(a), many: cleanActivity({ ...base, questions: Array(500).fill(base.questions[0]) }).questions.length, limit: LIMITS.questions,
         s1: names({ text: 'dalas' }), s2: names({ text: 'SKELES dalas' }), s3: names({ category: 'Mana novada' }), s4: names({ level: 2 }), s5: names({ text: 'koordinatas' }), s6: names({ text: 'nav tada' }),
         demoCopy: copyOf(DEMOS.find((d) => d.task === 'quiz'), 2),
-        json: lib.importText('{"format":"cits"}').error, broken: lib.importText('{"a":').error, newer: lib.importText('{"format":"drayray-activities","version":2,"activities":[]}').error, empty: lib.importText('tikai teksts').error
+        json: lib.importText('{"format":"cits"}').error, broken: lib.importText('{"a":').error, newer: lib.importText('{"format":"dryray-activities","version":2,"activities":[]}').error, empty: lib.importText('tikai teksts').error
       };
     });
     ok('jautājumu pieņem ar 2–4 dažādām atbildēm un derīgu pareizo', r.good.correct === 1 && ['badIndex', 'noIndex', 'emptyRight', 'same', 'five', 'one'].every((k) => r[k] === null), r);
@@ -222,9 +222,9 @@ const G = {
     const [d] = await Promise.all([p.waitForEvent('download'), p.click('#libExport')]);
     const all = path.join(dir, d.suggestedFilename()); await d.saveAs(all);
     const data = JSON.parse(fs.readFileSync(all, 'utf8'));
-    ok('eksportē visas', /^drayray-aktivitates-\d{4}-\d\d-\d\d\.drayray\.json$/.test(d.suggestedFilename()) && data.format === 'drayray-activities' && data.activities.length === 2, d.suggestedFilename());
+    ok('eksportē visas', /^dryray-aktivitates-\d{4}-\d\d-\d\d\.dryray\.json$/.test(d.suggestedFilename()) && data.format === 'dryray-activities' && data.activities.length === 2, d.suggestedFilename());
     const [one] = await Promise.all([p.waitForEvent('download'), onCard(p, 'Daļas', 'exportOne')]);
-    ok('eksportē vienu ar tās nosaukumu', one.suggestedFilename() === 'dalas-b-skeles-b.drayray.json', one.suggestedFilename());
+    ok('eksportē vienu ar tās nosaukumu', one.suggestedFilename() === 'dalas-b-skeles-b.dryray.json', one.suggestedFilename());
     const load = async (q, name, body) => { const f = path.join(dir, name); fs.writeFileSync(f, body); await q.evaluate(() => document.querySelector('#toasts').replaceChildren()); await q.setInputFiles('#libFile', f); await q.waitForSelector('#toasts .toast'); return toastText(q); };
     ok('to pašu failu atkārtoti neimportē', /Pievienotas aktivitātes: 0\. Jau bija: 2/.test(await load(p, 'a.json', fs.readFileSync(all))) && (await stored(p)).length === 2);
     const q = await open(b);
@@ -234,9 +234,9 @@ const G = {
     const changed = structuredClone(data); changed.activities[0].about = 'mainīts';
     await load(q, 'b.json', JSON.stringify(changed));
     ok('mainītu versiju pievieno, nevis pārraksta', (await stored(q)).length === 3 && new Set((await stored(q)).map((a) => a.id)).size === 3);
-    ok('nederīgos ierakstus saskaita', /Pievienotas aktivitātes: 1\. Jau bija: 0\. Izlaisti nederīgi ieraksti: 3\./.test(await load(q, 'c.json', JSON.stringify({ format: 'drayray-activities', version: 1, activities: [{}, null, act(9, { questions: [Q(1), { ask: 'bez atbildēm' }] })] }))), await toastText(q));
+    ok('nederīgos ierakstus saskaita', /Pievienotas aktivitātes: 1\. Jau bija: 0\. Izlaisti nederīgi ieraksti: 3\./.test(await load(q, 'c.json', JSON.stringify({ format: 'dryray-activities', version: 1, activities: [{}, null, act(9, { questions: [Q(1), { ask: 'bez atbildēm' }] })] }))), await toastText(q));
     const n = (await stored(q)).length;
-    for (const [name, body, want] of [['x.json', '{"a":1', /bojāts/], ['x.json', '[1,2]', /nav DrayRay/], ['x.json', '{"format":"drayray-activities","version":9,"activities":[]}', /jaunākā/], ['x.txt', 'sveiki', /derīga jautājuma/], ['x.csv', '', /derīga jautājuma/]]) ok(`noraida: ${want}`, want.test(await load(q, name, body)), await toastText(q));
+    for (const [name, body, want] of [['x.json', '{"a":1', /bojāts/], ['x.json', '[1,2]', /nav DRYRAY/], ['x.json', '{"format":"dryray-activities","version":9,"activities":[]}', /jaunākā/], ['x.txt', 'sveiki', /derīga jautājuma/], ['x.csv', '', /derīga jautājuma/]]) ok(`noraida: ${want}`, want.test(await load(q, name, body)), await toastText(q));
     ok('noraidīts fails neko nemaina', (await stored(q)).length === n);
     await load(q, 'Gada darbs.csv', '\uFEFFCik ir 2+2?;4;5;;\r\nKrāsa?;zaļa;zila;sarkana;\r\n');
     ok('CSV kļūst par aktivitāti ar faila nosaukumu', (await stored(q)).find((a) => a.title === 'Gada darbs')?.questions.length === 2);

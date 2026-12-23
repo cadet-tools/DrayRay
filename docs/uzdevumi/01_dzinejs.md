@@ -20,4 +20,4 @@ Atrodi ar `grep` visus, kas lieto `_bgGrid`, `_bgNoise`, `_pendingHit`, `present
 - `npm test`, `block.cjs` un `ir.cjs` rezultāti ir tādi paši kā pirms izmaiņām, arī zināmās kļūdas.
 - Sliekšņi un laiki nav mainīti.
 
-Šajā posmā arī pārvieto uz `docs/arhivs/` vecos `DRAYRAY_NAKAMAIS_UZDEVUMS`, `DRAYRAY_ROADMAP`, `DRAYRAY_KONTI`, `DRAYRAY_PIEKLUVE` un izlabo saites.
+Šajā posmā arī pārvieto uz `docs/arhivs/` vecos `DRYRAY_NAKAMAIS_UZDEVUMS`, `DRYRAY_ROADMAP`, `DRYRAY_KONTI`, `DRYRAY_PIEKLUVE` un izlabo saites.

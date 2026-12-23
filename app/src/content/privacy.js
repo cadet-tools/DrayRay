@@ -16,7 +16,7 @@ export default {
     ['h2', 'Lietotāju konti'],
     ['p', 'Kontu pakalpojums vēl nav pieslēgts. Pieteikšanās un reģistrācijas formās ierakstītais netiek nosūtīts un netiek saglabāts.'],
     ['h2', 'Datu dzēšana'],
-    ['p', 'Visu, ko DrayRay glabā šajā pārlūkā, var lejupielādēt un izdzēst sadaļā [Privātuma iestatījumi](#/konts-privatums). To pašu izdara, notīrot vietnes datus pārlūkā.'],
+    ['p', 'Visu, ko DRYRAY glabā šajā pārlūkā, var lejupielādēt un izdzēst sadaļā [Privātuma iestatījumi](#/konts-privatums). To pašu izdara, notīrot vietnes datus pārlūkā.'],
     ['h2', 'Pirms politika stājas spēkā'],
     ['p', 'Jānosaka datu pārzinis, saziņas adrese un, ja pieslēdz kontus, izvēlētais pakalpojuma sniedzējs un datu atrašanās vieta.']
   ],
@@ -36,7 +36,7 @@ export default {
     ['h2', 'User accounts'],
     ['p', 'No account service is connected yet. What you type in the sign-in and registration forms is neither sent nor saved.'],
     ['h2', 'Deleting data'],
-    ['p', 'Everything DrayRay stores in this browser can be downloaded and deleted in [Privacy settings](#/konts-privatums). Clearing the site data in the browser does the same.'],
+    ['p', 'Everything DRYRAY stores in this browser can be downloaded and deleted in [Privacy settings](#/konts-privatums). Clearing the site data in the browser does the same.'],
     ['h2', 'Before the policy takes effect'],
     ['p', 'A data controller, a contact address and, if accounts are connected, the chosen service provider and data location must be defined.']
   ]

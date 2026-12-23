@@ -1,10 +1,10 @@
-# DrayRay lietotāja instrukcija
+# DRYRAY lietotāja instrukcija
 
 Versijai 0.18.0. [In English](USER_GUIDE.md)
 
 > Sākuma ekrānā redzamas tikai šūnas, un augšā ir kopēja josla ar izvēlni. Īsa instrukcija ir arī programmā: **Izvēlne → Lietotāja instrukcija**.
 
-DrayRay galvenā daļa ir treniņš. Izglītības sadaļa ir saglabāta, bet izvēlnē tās nav:
+DRYRAY galvenā daļa ir treniņš. Izglītības sadaļa ir saglabāta, bet izvēlnē tās nav:
 
 - **Treniņš:** kamera atrod izdrukātu mērķi un lāzera punktu uz tā, programma skaita punktus. Vienlaikus var trenēties 1–4 dalībnieki.
 - **Izglītība:** seši mācību uzdevumi tāfelei, planšetei vai datoram. Vajag tikai programmu un pārlūku. Skat. [Izglītības režīms](#izglītības-režīms).
@@ -132,7 +132,7 @@ Aktivitātes glabājas tikai šajā pārlūkā. **Eksportēt** saglabā failu, k
 
 **Tastatūra:** bultiņas pārvieto krustiņu, Enter atzīmē, Backspace atsauc, Tab ved uz pogām.
 
-Rezultāti netiek saglabāti. Ja tos vajag, uzņem kopsavilkuma ekrānattēlu. Gatavos jautājumus pirms stundas pārskati. Sīkāk: [izglītības režīma apraksts](DRAYRAY_IZGLITIBA.md).
+Rezultāti netiek saglabāti. Ja tos vajag, uzņem kopsavilkuma ekrānattēlu. Gatavos jautājumus pirms stundas pārskati. Sīkāk: [izglītības režīma apraksts](DRYRAY_IZGLITIBA.md).
 
 ## Telefons un planšete
 
@@ -159,7 +159,7 @@ Treniņa saskarne der arī mazam ekrānam, taču pārlūks kameru atļauj tikai 
 | Šāvieni netiek ieskaitīti | Samazini ekspozīciju, palaid auto kalibrāciju, aptumšo telpu |
 | Parādās lieki šāvieni | Novērs atspīdumus un kustīgas gaismas, palielini spilgtuma slieksni |
 
-Zināmās nepilnības ir [neatrisināto jautājumu sarakstā](DRAYRAY_NEATRISINATIE.md).
+Zināmās nepilnības ir [neatrisināto jautājumu sarakstā](DRYRAY_NEATRISINATIE.md).
 
 ## Privātums
 

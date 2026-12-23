@@ -45,7 +45,7 @@ const violations = async (p) => {
 };
 
 const G = {
-  // Kas strādā, ja nav interneta. Atbilst docs/DRAYRAY_BEZSAISTE.md.
+  // Kas strādā, ja nav interneta. Atbilst docs/DRYRAY_BEZSAISTE.md.
   async bezsaiste(b) {
     const p = await open(b, { opencv: 'off' });
     ok('sākuma ekrāns atveras', await p.isVisible('#launchBtn'));

@@ -1,10 +1,10 @@
-# DrayRay user guide
+# DRYRAY user guide
 
 For version 0.18.0. [Latviski](LIETOTAJA_INSTRUKCIJA.md)
 
 > The start screen shows only the cells, with a common top bar and menu above. A short guide is also in the app: **Menu → User guide**.
 
-The main part of DrayRay is training. The education section is kept, but it is not in the menu:
+The main part of DRYRAY is training. The education section is kept, but it is not in the menu:
 
 - **Training:** a camera finds a printed target and the laser spot on it, and the app counts the points. One to four participants can train at the same time.
 - **Education:** six learning tasks for a whiteboard, tablet or computer. You only need the app and a browser. See [Education mode](#education-mode).
@@ -159,7 +159,7 @@ The training interface fits a small screen too, but browsers allow the camera on
 | Shots are not counted | Lower the exposure, run auto calibration, darken the room |
 | Extra shots appear | Remove reflections and moving lights, raise the brightness threshold |
 
-Known problems are in the [open issues list](DRAYRAY_NEATRISINATIE.md) (in Latvian).
+Known problems are in the [open issues list](DRYRAY_NEATRISINATIE.md) (in Latvian).
 
 ## Privacy
 

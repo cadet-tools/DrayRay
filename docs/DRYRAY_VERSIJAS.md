@@ -1,4 +1,4 @@
-# DrayRay versiju vēsture un numerācija
+# DRYRAY versiju vēsture un numerācija
 
 ## Aktīvā versija
 

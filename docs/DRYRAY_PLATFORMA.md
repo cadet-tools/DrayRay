@@ -7,7 +7,7 @@ No versijas 0.18.0.
 ```text
 ┌ Augšējā josla: logotips (uz sākumu) ─────────── LV EN · profils · Pieteikties · izvēlne ┐
 │ Ekrāns: šūnu sākums / iestatījumi / treniņš / lapa                                       │
-└ Kājene: DrayRay, versija, © Jānis Eglis, privātums, noteikumi, par rīku, atbalsts ───────┘
+└ Kājene: DRYRAY, versija, © Jānis Eglis, privātums, noteikumi, par rīku, atbalsts ───────┘
 ```
 
 - Sākumā redzams tikai sešstūru gredzens ap DR zīmi. Panelis atveras, izvēloties šūnu vai „Iestatījumi”.
@@ -19,7 +19,7 @@ No versijas 0.18.0.
 | `#/` | Sākums |
 | `#/iestatijumi` | Treniņa iestatījumi |
 | `#/demo`, `#/instrukcija`, `#/par`, `#/atbalsts`, `#/privatums`, `#/noteikumi` | Sānu izvēlnes lapas |
-| `#/pieteikties`, `#/registreties`, `#/parole`, `#/konts`, `#/konts-privatums`, `#/piekluve` | [Konts](arhivs/DRAYRAY_KONTI.md) un [piekļuve](arhivs/DRAYRAY_PIEKLUVE.md) |
+| `#/pieteikties`, `#/registreties`, `#/parole`, `#/konts`, `#/konts-privatums`, `#/piekluve` | [Konts](arhivs/DRYRAY_KONTI.md) un [piekļuve](arhivs/DRYRAY_PIEKLUVE.md) |
 | `#/izglitiba` | Izglītības sadaļa. Tai nav saites izvēlnē |
 
 ## Faili
@@ -36,7 +36,7 @@ No versijas 0.18.0.
 
 ## Izglītības sadaļa
 
-Vispārīgās matemātikas, atmiņas un jautājumu spēles nav centrālā produkta daļa. Tās izņemtas no navigācijas. Kods paliek un ir pieejams tikai ar tiešo adresi `#/izglitiba`; 0.17.0 stāvoklis ir Git vēsturē (`main` ieraksts `240e7fb`). Apraksts: [izglītības režīms](DRAYRAY_IZGLITIBA.md).
+Vispārīgās matemātikas, atmiņas un jautājumu spēles nav centrālā produkta daļa. Tās izņemtas no navigācijas. Kods paliek un ir pieejams tikai ar tiešo adresi `#/izglitiba`; 0.17.0 stāvoklis ir Git vēsturē (`main` ieraksts `240e7fb`). Apraksts: [izglītības režīms](DRYRAY_IZGLITIBA.md).
 
 ## Skārienekrāni un interaktīvās tāfeles
 

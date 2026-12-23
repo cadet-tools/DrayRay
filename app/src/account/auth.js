@@ -1,7 +1,7 @@
 // Vienīgā vieta, kur saskarne uzzina, kas ir pieteicies. Pakalpojums vēl nav izvēlēts, tāpēc
 // sniedzēja nav un visi ir viesi. Imitētas pieteikšanās nav un paroles nekur netiek glabātas.
 //
-// Integrācija (docs/arhivs/DRAYRAY_KONTI.md): izvēlētā pakalpojuma adapteris izsauc setAuthProvider ar objektu
+// Integrācija (docs/arhivs/DRYRAY_KONTI.md): izvēlētā pakalpojuma adapteris izsauc setAuthProvider ar objektu
 //   { user(): { name, email } | null, signIn(email, password), signUp(name, email, password),
 //     resetPassword(email), signOut() }   // darbības atgriež Promise; kļūdu gadījumā tas tiek noraidīts
 let provider = null;

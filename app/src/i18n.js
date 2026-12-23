@@ -10,7 +10,7 @@
 
 const TEXTS = {
   // --- Kopīgi ---
-  'app.title': ['DrayRay — lāzera šaušanas treniņi', 'DrayRay — laser shooting training'],
+  'app.title': ['DRYRAY — lāzera šaušanas treniņi', 'DRYRAY — laser shooting training'],
   'lang.label': ['Valoda', 'Language'],
   'common.education': ['Izglītība', 'Education'],
   'common.rights': ['Visas tiesības aizsargātas.', 'All rights reserved.'],
@@ -28,13 +28,13 @@ const TEXTS = {
   // --- Augšējā josla, sānu izvēlne, kājene un BOOT ---
   'boot.skip': ['Izlaist', 'Skip'],
   'nav.menu': ['Izvēlne', 'Menu'],
-  'nav.homeLogo': ['DrayRay: uz sākumu', 'DrayRay: go to start'],
+  'nav.homeLogo': ['DRYRAY: uz sākumu', 'DRYRAY: go to start'],
   'nav.profile': ['Lietotāja profils', 'User profile'],
   'nav.home': ['Sākums', 'Start'],
   'nav.demo': ['Demonstrācija', 'Demo'],
   'nav.iestatijumi': ['Iestatījumi', 'Settings'],
   'nav.instrukcija': ['Lietotāja instrukcija', 'User guide'],
-  'nav.par': ['Par DrayRay', 'About DrayRay'],
+  'nav.par': ['Par DRYRAY', 'About DRYRAY'],
   'nav.atbalsts': ['Atbalsts', 'Support'],
   'nav.privatums': ['Privātuma politika', 'Privacy policy'],
   'nav.noteikumi': ['Lietošanas noteikumi', 'Terms of use'],
@@ -318,7 +318,7 @@ const TEXTS = {
   'print.title': ['Mērķi drukāšanai', 'Print targets'],
   'print.button': ['Drukāt visus', 'Print all'],
   'print.ready': ['4 lapas. Drukā A4 formātā, 100% mērogā.', '4 pages. Print on A4 at 100% scale.'],
-  'print.sheet': ['DrayRay — MĒRĶIS {n}', 'DrayRay — TARGET {n}'],
+  'print.sheet': ['DRYRAY — MĒRĶIS {n}', 'DRYRAY — TARGET {n}'],
   'print.foot': ['Ārējais rāmis: {w} × {h} mm. Drukāt 100% mērogā (A4, bez mērogošanas).', 'Outer frame: {w} × {h} mm. Print at 100% scale (A4, no scaling).'],
 
   // --- Izglītības režīms ---
@@ -375,8 +375,8 @@ const TEXTS = {
   'lib.exported': [{ zero: 'Failā saglabātas {n} aktivitāšu.', one: 'Failā saglabāta {n} aktivitāte.', other: 'Failā saglabātas {n} aktivitātes.' }, { one: '{n} activity saved to a file.', other: '{n} activities saved to a file.' }],
   'lib.imported': ['Pievienotas aktivitātes: {added}. Jau bija: {same}. Izlaisti nederīgi ieraksti: {bad}.', 'Activities added: {added}. Already here: {same}. Invalid entries skipped: {bad}.'],
   'lib.importBroken': ['Failu nevar nolasīt. Tas ir bojāts vai nav pabeigts.', 'The file cannot be read. It is damaged or incomplete.'],
-  'lib.importForeign': ['Šis nav DrayRay aktivitāšu fails.', 'This is not a DrayRay activity file.'],
-  'lib.importNewer': ['Fails veidots jaunākā DrayRay versijā. Atjaunini programmu.', 'The file was made in a newer DrayRay version. Update the app.'],
+  'lib.importForeign': ['Šis nav DRYRAY aktivitāšu fails.', 'This is not a DRYRAY activity file.'],
+  'lib.importNewer': ['Fails veidots jaunākā DRYRAY versijā. Atjaunini programmu.', 'The file was made in a newer DRYRAY version. Update the app.'],
   'lib.importNoQuestions': ['Nav neviena derīga jautājuma. Katrā rindā: jautājums; pareizā atbilde; nepareizās atbildes (1–3).', 'There are no valid questions. In each line: question; correct answer; wrong answers (1–3).'],
   'lib.importBig': ['Fails ir pārāk liels (vairāk nekā 4 MB).', 'The file is too large (more than 4 MB).'],
   'lib.full': ['Bibliotēkā jau ir {n} aktivitātes. Eksportē un izdzēs nevajadzīgās.', 'The library already has {n} activities. Export and delete the ones you do not need.'],

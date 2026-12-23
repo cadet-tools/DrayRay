@@ -3,7 +3,7 @@ export default {
   lv: [
     ['note', 'Projekts pārskatīšanai. Tas nav juridiski pārbaudīts un vēl nav spēkā.'],
     ['h2', 'Programma un tiesības'],
-    ['p', 'DrayRay autors ir Jānis Eglis. © 2025–2026 Jānis Eglis. Visas tiesības aizsargātas. Kodu, dizainu un logotipus bez autora rakstiskas atļaujas nedrīkst izmantot citos produktos, pārpublicēt vai izplatīt. Ārējām bibliotēkām un resursiem ir savas licences.'],
+    ['p', 'DRYRAY autors ir Jānis Eglis. © 2025–2026 Jānis Eglis. Visas tiesības aizsargātas. Kodu, dizainu un logotipus bez autora rakstiskas atļaujas nedrīkst izmantot citos produktos, pārpublicēt vai izplatīt. Ārējām bibliotēkām un resursiem ir savas licences.'],
     ['h2', 'Izstrādes versija'],
     ['p', 'Programma ir izstrādes stadijā. Funkcijas var mainīties, un punktu skaitīšana ar īstu aprīkojumu vēl nav apstiprināta. Rezultātus neizmanto sacensībās vai kvalifikācijas vērtēšanā.'],
     ['h2', 'Droša lietošana'],
@@ -16,7 +16,7 @@ export default {
   en: [
     ['note', 'Draft for review. It has not been legally checked and is not yet in force.'],
     ['h2', 'The software and rights'],
-    ['p', 'The author of DrayRay is Jānis Eglis. © 2025–2026 Jānis Eglis. All rights reserved. The code, design and logos may not be used in other products, republished or distributed without the written permission of the author. Third-party libraries and assets have their own licences.'],
+    ['p', 'The author of DRYRAY is Jānis Eglis. © 2025–2026 Jānis Eglis. All rights reserved. The code, design and logos may not be used in other products, republished or distributed without the written permission of the author. Third-party libraries and assets have their own licences.'],
     ['h2', 'Development version'],
     ['p', 'The software is in development. Features may change, and scoring with real equipment is not confirmed yet. Do not use the results for competitions or qualification.'],
     ['h2', 'Safe use'],

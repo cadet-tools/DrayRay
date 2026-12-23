@@ -71,7 +71,7 @@ const G = {
     const p = await open(b); await home(p);
     ok('augšējā joslā nav režīmu pogu', !(await p.$('[data-app], #appModeSeg')));
     await p.click('#menuBtn');
-    ok('izvēlnē astoņas sadaļas paredzētajā secībā', (await p.$$eval('#navDlg a', (l) => l.map((a) => a.textContent))).join() === 'Sākums,Demonstrācija,Iestatījumi,Lietotāja instrukcija,Par DrayRay,Atbalsts,Privātuma politika,Lietošanas noteikumi');
+    ok('izvēlnē astoņas sadaļas paredzētajā secībā', (await p.$$eval('#navDlg a', (l) => l.map((a) => a.textContent))).join() === 'Sākums,Demonstrācija,Iestatījumi,Lietotāja instrukcija,Par DRYRAY,Atbalsts,Privātuma politika,Lietošanas noteikumi');
     ok('izglītības izvēlnē nav', !(await p.$('#navDlg a[data-route=izglitiba]')));
     await p.keyboard.press('Escape');
     ok('Esc aizver un atgriež fokusu', !(await p.isVisible('#navDlg')) && await active(p) === 'menuBtn', await active(p));
@@ -149,12 +149,12 @@ const G = {
     await p.evaluate(() => { location.hash = '#/konts-privatums'; localStorage.setItem('cits_projekts', '1'); }); await page(p, 'konts-privatums');
     const [file] = await Promise.all([p.waitForEvent('download'), p.click('#dataExport')]);
     const saved = JSON.parse(require('fs').readFileSync(await file.path(), 'utf8'));
-    ok('lejupielāde satur tikai DrayRay datus', Object.keys(saved).length > 0 && Object.keys(saved).every((k) => k.startsWith('dryray')), Object.keys(saved));
+    ok('lejupielāde satur tikai DRYRAY datus', Object.keys(saved).length > 0 && Object.keys(saved).every((k) => k.startsWith('dryray')), Object.keys(saved));
     await p.evaluate(() => { localStorage.setItem('dryray_library_v1', 'x'); });
     await p.click('#dataDelete'); await p.click('#confirmCancel'); ok('„Atcelt” neko nedzēš', await p.evaluate(() => localStorage.getItem('dryray_library_v1')) === 'x');
     await p.click('#dataDelete'); await Promise.all([p.waitForEvent('load'), p.click('#confirmOk')]);
     await page(p, 'konts-privatums');
-    ok('dzēšana noņem DrayRay datus un neaiztiek citus', await p.evaluate(() => localStorage.getItem('dryray_library_v1') === null && localStorage.getItem('cits_projekts') === '1'));
+    ok('dzēšana noņem DRYRAY datus un neaiztiek citus', await p.evaluate(() => localStorage.getItem('dryray_library_v1') === null && localStorage.getItem('cits_projekts') === '1'));
     noErrors(p);
   },
 
@@ -195,7 +195,7 @@ const G = {
     const p = await open(b, 'iestatijumi');
     const version = require('fs').readFileSync(`${__dirname}/../../app/src/version.js`, 'utf8').match(/APP_VERSION = '([^']+)'/)[1];
     const foot = await text(p, '#foot');
-    ok('kājenē nosaukums, versija un autors', /DrayRay/.test(foot) && foot.includes(`v${version}`) && /© 2025–2026 Jānis Eglis/.test(foot), foot);
+    ok('kājenē nosaukums, versija un autors', /DRYRAY/.test(foot) && foot.includes(`v${version}`) && /© 2025–2026 Jānis Eglis/.test(foot), foot);
     ok('četras saites', (await p.$$eval('#foot a', (l) => l.map((a) => a.textContent))).join() === 'Privātuma politika,Lietošanas noteikumi,Par rīku,Atbalsts');
     for (const r of ['privatums', 'noteikumi', 'par', 'atbalsts']) {
       await p.click(`#foot a[data-route=${r}]`); await page(p, r);

@@ -1,4 +1,4 @@
-# DrayRay dizaina koncepcija
+# DRYRAY dizaina koncepcija
 
 Ieviesta versijā 0.14.0. Šis dokuments ir pamats visiem nākamajiem ekrāniem.
 
@@ -61,7 +61,7 @@ Virsraksti un skaitļi ir Oswald, pārējais ir Inter. Abi fonti ir projektā (`
 
 ## 7. Darbības režīmi
 
-> No 0.18.0 režīmu izvēles augšējā joslā nav; pašreizējā navigācija aprakstīta [platformas dokumentā](DRAYRAY_PLATFORMA.md). Zemāk ir 0.14.0–0.17.0 koncepcija.
+> No 0.18.0 režīmu izvēles augšējā joslā nav; pašreizējā navigācija aprakstīta [platformas dokumentā](DRYRAY_PLATFORMA.md). Zemāk ir 0.14.0–0.17.0 koncepcija.
 
 ```text
 Sākuma ekrāns
@@ -83,7 +83,7 @@ Sākuma ekrāns
 
 Jānis 2026-12-22 apstiprināja zīmola identitāti:
 
-- Parastā tekstā raksta **DrayRay**, saīsinājums ir **DR**.
+- Parastā tekstā raksta **DRYRAY**, saīsinājums ir **DR**.
 - Esošos logotipus, to stilizēto rakstību, proporcijas un grafiskos elementus nemaina, arī izglītības režīmā.
 
 ## 8. Valodas
