@@ -68,7 +68,47 @@ Instruktora vidē rezultāts pēc sērijas saglabā S5–S8 funkcijas.
 
 Saglabāšana pēc pārlādes, atjaunošana uz noklusējumu, kameras kļūdu paziņojumi un „Atjaunot kameru” ir nākuši klāt. Krāsas, fonti un šūnu forma ir mainīti apstiprinātajā dizainā (0.14.0 un vēlāk); tās šeit nav uzskaitītas pa vienai.
 
-## 5. Kas jāņem vērā
+## 5. Trīs kategorijas
+
+Kategorijas piešķīris aģents pēc apstiprinātā 02. posma uzdevuma, maketiem un Jāņa 2026-12-23 prasībām. Jānis tās var mainīt. **Neviena atšķirība netiek izņemta no plāna bez Jāņa apstiprinājuma.**
+
+### A. Apzināti mainītas funkcijas
+
+Izriet no apstiprinātā dizaina, navigācijas vai maketiem.
+
+M1, M2, M3, M4, M5, M6, T1, T2, T3, T4, T6, T10, I1, I2, I3, S9 (makets 11), S11, S12 (vairāki šāvēji ir instruktora vidē), S14 (makets 11 sērijā rāda tikai treniņa vadību).
+
+### B. Nepamatoti pazudušas funkcijas
+
+Neviens apstiprināts dokuments neprasīja no tām atteikties, vai arī Jānis to tagad prasa atpakaļ.
+
+| Nr. | Kas | Kur atjaunot (priekšlikums) |
+|---|---|---|
+| S1 | Kameras skats sērijas laikā, izvēle «Kamera / Grafiskais». Makets 11 un 17 rādīja tikai grafiku, bet jaunā prasība ir pārāka | 02. posma labojumi |
+| S2 | Robeža, gredzeni, kodi, riska maska, sarkanais aplis, kustības līnijas; klāt zilgans pildījums ar orientāciju un kodu slēdzis | 02. posma labojumi |
+| S3 | Gaismas rādītājs | 02. posma labojumi |
+| S4 | „UGUNI!” uz ekrāna | 02. posma labojumi |
+| S5, S6, S7 | Individuālā rezultāta kustības līnijas, grupas izmērs, šāviena izcelšana | 02. posma labojumi |
+| S8 | Garām šāvienu uzrādīšana individuālajā rezultātā (kvadrātveida mērķis no maketa 12 paliek) | 02. posma labojumi |
+| S10 | Punktu skaitļi un saraksts lāzera pārbaudē | 02. posma labojumi |
+| S13 | Restarts sērijas laikā | 02. posma labojumi |
+| T5 | Pilnekrāns individuālajā sērijā un rezultātā | 02. posma labojumi |
+| I5 | Paneļa aizvēršana, klikšķinot ārpus tā | 02. posma labojumi |
+
+„02. posma labojumi” ir atsevišķs PR pēc 0.20.1 parauga. Plānā tāda posma nebija, tāpēc tas tur ierakstīts kā priekšlikums ([plāns](DRYRAY_PLANS.md)).
+
+### C. Funkcijas, kuru gatavība vēl jāpārbauda
+
+| Nr. | Kas | Kur pārbaudīt |
+|---|---|---|
+| T7 | Pauze (zināma kļūda K17) un restarta apstiprinājums | 11. posms |
+| T9 | Jaunie un mainītie tastatūras taustiņi ar īstu ierīci | 11. posms |
+| N1 | Iestatījumu saglabāšana un atjaunošana uz noklusējumu (jauna) | 11. posms |
+| N2 | Kameras kļūdu paziņojumi un „Atjaunot kameru” (jauna) | 11. posms |
+
+Turklāt **neviena uztveršanas funkcija šajā versijā nav pārbaudīta ar īstu kameru, mērķi un lāzeru**, arī tās A un B kategorijā un nemainītās. Tas pats attieksies uz atjaunoto kameras skatu. Fiziskās darbības un drošības pārbaudes ir obligātas pirms nodošanas reālai lietošanai.
+
+## 6. Kas jāņem vērā
 
 - Sākotnējā versijā pēc sērijas arī bija tikai zīmētais mērķis. Kameras attēls rezultātā nekad nav bijis.
 - S1 un S2 radās 0.20.0, sekojot maketiem 11 un 17 (`docs/makets/`). Jaunā prasība ([produkta 3. sadaļa](DRYRAY_PRODUKTS.md), „Treniņa attēls”) ir jaunāka un ir pārāka par šiem maketiem.
