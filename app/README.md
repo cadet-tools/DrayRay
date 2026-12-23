@@ -179,7 +179,10 @@ src/
     education.js        Izglītības režīms: izvēlne, gaita grupām pēc kārtas, kopsavilkums
     tasks.js            Sešu uzdevumu loģika: sagatavo, pārbauda, dod padomu, paskaidro (bez ekrāna)
     boards.js           Uzdevumu laukumi: pieskāriens, pele, tastatūra
-    questions.js        Gatavie jautājumi LV/EN un skolotāja jautājumu nolasīšana
+    questions.js        Gatavie jautājumi LV/EN un jautājumu rindu nolasīšana
+    library.js          Skolotāja aktivitātes: pārbaude, glabāšana, meklēšana, imports, eksports
+    libraryView.js      Bibliotēkas ekrāns
+    editor.js           Aktivitātes redaktors
 targets/
   generator.html        Mērķu ģenerators drukāšanai (OpenCV.js)
 tools/

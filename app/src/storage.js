@@ -51,14 +51,17 @@ export function cleanSaved(raw) {
       guides: typeof u.guides === 'boolean' ? u.guides : undefined,
       appMode: one(u.appMode, ['training', 'edu'])
     }),
-    // Izglītība: tikai izvēles un skolotāja jautājumi, nekad skolēnu rezultāti.
+    // Izglītība: tikai izvēles, nekad skolēnu rezultāti. Aktivitātes glabā edu/library.js.
     edu: compact({
       task: one(e.task, TASK_IDS),
       groups: int(e.groups, 1, 4),
-      rounds: one(e.rounds, [3, 5, 10]),
+      rounds: int(e.rounds, 1, 20),
       level: int(e.level, 1, 3),
-      time: one(e.time, [0, 30, 60]),
-      own: typeof e.own === 'string' ? e.own.slice(0, OWN_MAX) : undefined
+      time: e.time === 0 ? 0 : int(e.time, 5, 600),
+      activity: typeof e.activity === 'string' ? e.activity.slice(0, 64) : undefined,
+      // 0.16.0 jautājumu teksts; bibliotēkā to pārnes vienu reizi, bet pašu tekstu nedzēš.
+      own: typeof e.own === 'string' ? e.own.slice(0, OWN_MAX) : undefined,
+      ownMoved: e.ownMoved === true ? true : undefined
     }),
     // Katram kameras tipam savi sliekšņi.
     panel: { webcam: cleanPanel(p.webcam), ir: cleanPanel(p.ir) }
