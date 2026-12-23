@@ -50,6 +50,8 @@
 | 2026-12-23 | Grupas rezultātus un dalībnieku vārdus nesinhronizē | 09. posma noteikums | Izstrāde |
 | 2026-12-23 | Individuālajā treniņā var trenēties ar draugu (2–4, viena kamera); tas atver grupas skatu | Jāņa praktiskā pārbaude | Jānis, risinājums: izstrāde |
 | 2026-12-23 | Pazudušu vai pakustinātu mērķi tikai parāda; kalibrāciju nemaina | Pārrēķins maina uztveršanu un gaida lēmumu | Izstrāde |
+| 2026-12-23 | „Atskaņot šāvienus” arī grupas rezultātā; BOOT bez „Izlaist” pogas, bet pieskāriens un taustiņi to joprojām izlaiž | Jāņa prasība | Jānis |
+| 2026-12-23 | Sākuma ekrāna galvenā šūna zīmola sarkanā | Zaļā neiederējās dizainā | Jānis, krāsas izvēle: izstrāde |
 
 ## Neatrisinātie jautājumi
 

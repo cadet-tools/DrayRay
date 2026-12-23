@@ -231,12 +231,10 @@ div.ex-card.selected{border:3px solid var(--ink)}
 .dt-shot.miss circle{stroke-dasharray:8 6}
 .dt-banner{font:600 150px var(--display);fill:var(--go);stroke:#061014;stroke-width:8;paint-order:stroke;text-anchor:middle;dominant-baseline:central}
 
-/* Viena dalībnieka skats: vadības kolonna nepaplašinās līdz ar platu ekrānu, loga pogas ir uz attēla. */
-@media (min-width:861px){
-  #app:is([data-view=start],[data-view=train]) .shooter:not(:fullscreen) .shooter-body{position:relative;padding:0;gap:0;grid-template:"view" minmax(0,1fr) / minmax(0,1fr)}
-  #app:is([data-view=start],[data-view=train]) .shooter:not(:fullscreen) .shooter-head{position:absolute;top:8px;right:8px;z-index:4}
-  #app:is([data-view=start],[data-view=train]) .shooter:not(:fullscreen) .details{padding-top:56px}
-}
+/* Viena dalībnieka skats: loga pogas ir uz attēla. */
+#app:is([data-view=start],[data-view=train]) .shooter:not(:fullscreen) .shooter-body{position:relative;padding:0;gap:0;grid-template:"view" minmax(0,1fr) / minmax(0,1fr)}
+#app:is([data-view=start],[data-view=train]) .shooter:not(:fullscreen) .shooter-head{position:absolute;top:8px;right:8px;z-index:4}
+#app:is([data-view=start],[data-view=train]) .shooter:not(:fullscreen) .details{padding-top:56px}
 .together{display:grid;gap:8px;padding-top:12px;border-top:1px solid var(--line)}
 .together h3{font-size:16px}
 .cam-loading{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:12px;width:min(320px,80%);color:var(--muted);font-size:16px;text-align:center}
@@ -277,8 +275,10 @@ div.ex-card.selected{border:3px solid var(--ink)}
   .prep-steps small{display:none}
   .step-no{grid-row:auto}
   #app:is([data-view=start],[data-view=train],[data-view=result]){height:auto;min-height:100dvh}
-  #app[data-view=start],#app[data-view=start].with-drawer{grid-template:"bar" auto "grid" clamp(170px,calc(100dvh - 430px),42dvh) "status" auto "side" auto "drawer" auto / minmax(0,1fr)}
-  #app[data-view=start] #shooterGrid{--row:100%}
+  #app[data-view=start],#app[data-view=start].with-drawer{grid-template:"bar" auto "grid" auto "status" auto "side" auto "drawer" auto / minmax(0,1fr)}
+  #app[data-view=start] #shooterGrid{--row:auto;overflow:visible}
+  /* Augstumu dod pats attēls; citādi logs ir augstāks par rindu un zemāk esošais to pārklāj. */
+  #app[data-view=start] .view-target{height:clamp(200px,calc(100dvh - 430px),42dvh)}
   #app[data-view=train][data-feed=camera]{grid-template:"grid" auto "side" auto / minmax(0,1fr)}
   #app[data-view=train][data-feed=camera] #shooterGrid{--row:auto}
   #app[data-view=train] .view-target{height:clamp(220px,40dvh,420px)}
@@ -322,4 +322,35 @@ div.ex-card.selected{border:3px solid var(--ink)}
   .who-cards button{min-height:96px;gap:4px;padding:10px}
   .prep .prep-steps button{grid-template-columns:auto minmax(0,1fr);justify-items:start;gap:0 8px;min-height:44px;padding:2px 10px;text-align:left}
   .stage-actions:has(>#resultAgain){position:sticky;bottom:0;z-index:2;padding:8px 0;background:var(--bg)}
+}
+
+.shooter .shooter-controls .replay-slot{display:none}
+
+/* Telefonā galvenē ir pilnais logo un pogas, nosaukums rindā zem tiem. */
+.apphead .brand .brand-full{display:none}
+@media (max-width:680px){
+  #app .topbar--app{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 8px}
+  #app .apphead{display:contents}
+  #app .apphead .brand{grid-area:1/1;justify-self:start;min-width:0}
+  #app .apphead .brand .brand-full{display:block;height:24px;max-width:100%;object-fit:contain}
+  #app .apphead .brand .brand-mark{display:none}
+  #app .apphead h1{grid-area:2/1/auto/-1}
+  #app .actions{grid-area:1/2}
+}
+@media (max-width:360px){
+  #app .apphead .brand .brand-full{display:none}
+  #app .apphead .brand .brand-mark{display:block}
+}
+/* Telefona rezultāts: punkti un pogas redzamas bez ritināšanas, šāvienu tabula zem tām. */
+@media (max-width:680px){
+  #app[data-view=result] .stage-target>div{width:min(100cqw,30dvh);height:min(100cqw,30dvh)}
+  #resultView .stage-side{gap:8px}
+  #resultView .result-total b{font-size:56px}
+  #resultView .result-total span{font-size:22px}
+  #resultView .result-table{order:2;font-size:14px}
+  #resultView :is(.result-tools,.stage-actions){order:1}
+  #resultView .stage-actions:has(>#resultAgain){position:static;padding:0;gap:6px}
+  #resultView .stage-actions>*{flex:1 1 30%;min-height:48px;padding-inline:4px;font-size:14px}
+  #resultView .result-tools{gap:6px}
+  #resultView .result-tools button{flex:1 1 30%;min-height:44px;padding-inline:4px;font-size:13px}
 }

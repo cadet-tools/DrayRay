@@ -228,6 +228,16 @@ const G = {
     await p.click('#soloTogether [data-n="2"]');
     await p.waitForFunction(() => document.querySelectorAll('.shooter').length === 2);
     ok('individuāli var trenēties ar draugu', await view(p) === 'app:group', await view(p));
+    await p.waitForFunction(() => [...document.querySelectorAll('.phase')].some((x) => x.textContent === 'Gatavs'));
+    await p.click('#startAllBtn'); await p.waitForTimeout(3800); await shot(p);
+    await p.click('#stopAllBtn');
+    const replay = p.locator('.shooter').first().locator('.replay');
+    await replay.click();
+    await p.waitForSelector('.shooter .dt-laser', { state: 'attached' });
+    ok('grupas rezultātā atskaņo šāvienus', true);
+    await p.waitForSelector('.shooter .dt-laser', { state: 'detached' });
+    await p.waitForFunction(() => document.querySelector('.shooter .live-target').classList.contains('hidden'));
+    ok('pēc atskaņošanas atgriežas rezultāts', true);
     noErrors(p);
   },
 
@@ -288,7 +298,7 @@ const G = {
 
 (async () => {
   const b = await L.launch();
-  try { await G[grp](b); } catch (e) { bad++; console.log(`KĻŪDA ${grp} | izpilde | ${e.message.slice(0, 500)}`); }
+  try { await G[grp](b); } catch (e) { bad++; console.log(`KĻŪDA ${grp} | izpilde | ${e.stack.slice(0, 900)}`); }
   await b.close();
   process.exit(bad ? 1 : 0);
 })();

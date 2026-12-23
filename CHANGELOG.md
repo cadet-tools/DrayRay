@@ -2,6 +2,29 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
+## [0.21.3] – 2026-12-23
+
+Jāņa lūgumi un telefona pārbaudes atradumi. Uztveršana nav mainīta. Pārbaudīts ar imitētu kameru un telefona izmēra pārlūka logu, ne ar īstu telefonu.
+
+### Pievienots
+
+- „Atskaņot šāvienus” arī grupas (instruktora) rezultātā, katra šāvēja logā.
+
+### Labots telefonā
+
+- Galvenē ir pilnais logo; nosaukums ir rindā zem tā.
+- Starta skatā zemāk esošais vairs nepārklāj kameras attēlu.
+- Individuālā rezultātā punkti un pogas redzamas bez ritināšanas; šāvienu tabula ir zem tām.
+- Kameras tipa izvēli (web / global shutter) telefonā nerāda.
+
+### Mainīts
+
+- Sākuma ekrāna galvenā šūna („Trenēties”) ir zīmola sarkanā, nevis zaļā.
+
+### Noņemts
+
+- Poga „Izlaist” BOOT animācijā. Animāciju joprojām var izlaist ar pieskārienu, klikšķi vai taustiņu.
+
 ## [0.21.2] – 2026-12-23
 
 Labojumi pēc Jāņa praktiskās pārbaudes ar web kameru Logi C270 (testa vide, 0.21.1; [visi atradumi](docs/DRYRAY_SASKARNE_SALIDZINAJUMS.md), 8. sadaļa). Trāpījumu uztveršana, kalibrācija un punktu skaitīšana nav mainīta. Pārbaudīts ar imitētu kameru.

@@ -59,7 +59,6 @@
 <div id="intro" class="intro hidden">
   <img src="./assets/dryray-logo.png" alt="DRYRAY" width="1600" height="344">
   <div class="intro-line" aria-hidden="true"><i></i></div>
-  <button type="button" id="introSkip" data-i18n="boot.skip"></button>
 </div>
 
 <header id="appbar" class="appbar">
@@ -231,9 +230,11 @@
         <h3 data-i18n="mode.question"></h3>
         <div class="choices" id="setupModeSeg" role="group" data-i18n-attr="aria-label:mode.question"><button type="button" data-m="auto" data-i18n="common.auto"></button><button type="button" data-m="manual" data-i18n="common.manual"></button></div>
         <p class="hint" id="modeHint"></p>
+        <div id="camTypeBlock">
         <h3 data-i18n="cams.type"></h3>
         <div class="choices" id="setupCamProfileSeg" role="group" data-i18n-attr="aria-label:cams.type"><button type="button" data-p="webcam" data-i18n="cams.webcam"></button><button type="button" data-p="ir" data-i18n="cams.ir"></button></div>
         <p class="hint" id="camProfileHint"></p>
+        </div>
         <h3 data-i18n="cams.count"></h3>
         <div class="choices" id="cameraChooser" role="group" data-i18n-attr="aria-label:cams.count"><button type="button" data-n="1">1</button><button type="button" data-n="2">2</button><button type="button" data-n="3">3</button><button type="button" data-n="4">4</button></div>
         <p class="hint" id="camCountHint"></p>
@@ -490,7 +491,7 @@
 <div id="app" class="hidden" data-view="group">
   <div class="topbar topbar--app" role="region" aria-labelledby="appTitle">
     <div class="apphead">
-      <a class="brand" href="#/" data-route="" data-i18n-attr="aria-label:nav.homeLogo;title:nav.homeLogo"><img class="brand-mark" src="./assets/dr-mark.png" alt="DRYRAY" width="900" height="717"></a>
+      <a class="brand" href="#/" data-route="" data-i18n-attr="aria-label:nav.homeLogo;title:nav.homeLogo"><img class="brand-full" src="./assets/dryray-logo.png" alt="DRYRAY" width="1600" height="344"><img class="brand-mark" src="./assets/dr-mark.png" alt="DRYRAY" width="900" height="717"></a>
       <h1 id="appTitle" tabindex="-1"></h1>
       <div class="choices feed-choice" id="feedHead" role="group" data-i18n-attr="aria-label:feed.label"><button type="button" data-feed="camera" data-i18n="feed.camera"></button><button type="button" data-feed="graphic" data-i18n="feed.graphic"></button></div>
     </div>

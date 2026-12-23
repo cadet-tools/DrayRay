@@ -84,14 +84,13 @@ export function initShell(go) {
 // ---------- BOOT ----------
 export const BOOT_MS = 3000;
 
-// Rāda logotipu un tad atklāj jau gatavo sākuma ekrānu. Izlaižams ar pogu, klikšķi vai taustiņu.
+// Rāda logotipu un tad atklāj jau gatavo sākuma ekrānu. Izlaižams ar klikšķi (pieskārienu) vai taustiņu.
 export function playIntro(done) {
   const intro = el('intro');
   const behind = ['appbar', 'setup', 'foot'].map(el);
   behind.forEach((n) => { n.inert = true; });
   intro.style.setProperty('--boot', `${BOOT_MS}ms`);
   intro.classList.remove('hidden');
-  el('introSkip').focus({ preventScroll: true });
   let finished = false;
   const finish = () => {
     if (finished) return;

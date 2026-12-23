@@ -57,6 +57,7 @@ export class Shooter {
     this.onRetryCamera = onRetryCamera;  // „Atjaunot kameru”
     this._pausedAt = null;
     this._resultKey = '';                // kas jau uzzīmēts rezultātu skatā
+    this.replaying = false;              // vai rezultātā atskaņo šāvienus
 
     this.targetIndex = Math.max(0, TARGET_CONFIG.targets.indexOf(target));
     this._smoothH = null;       // nogludinātā homogrāfija (pret raustīšanos)
@@ -147,6 +148,7 @@ export class Shooter {
             <button class="start go solo" type="button"></button>
             <button class="pause-toggle solo hidden" type="button"></button>
             <button class="arm-toggle" type="button" data-i18n-attr="title:win.testTitle"></button>
+            <button class="replay hidden" type="button" data-i18n="win.replay" data-i18n-attr="title:solo.replay;aria-label:solo.replay"></button>
             <button class="restart solo" type="button" data-i18n="one.restart"></button>
           </div>
         </div>
@@ -158,6 +160,7 @@ export class Shooter {
     this.catalogEl = root.querySelector('.shot-catalog');
     this.catalogBody = root.querySelector('.catalog-body');
     this.catTime = root.querySelector('.cat-time');
+    this.replayBtn = root.querySelector('.replay');
     this.ctx = this.canvas.getContext('2d');
     this.nameEl = root.querySelector('.name');
     this.detailsEl = root.querySelector('.details');
@@ -235,6 +238,8 @@ export class Shooter {
     });
     this.armBtn.addEventListener('click', () => this._toggleArm());
     this.traceBtn.addEventListener('click', () => this._toggleTraces());
+    // Atskaņošanu zīmē flow/groupLive.js virs rezultāta attēla.
+    this.replayBtn.addEventListener('click', () => { this.audio.click(); this.replaying = !this.replaying; });
     this.restartBtn.addEventListener('click', () => { this.audio.click(); this._requestRestart(); });
     this.detailsBtn.addEventListener('click', () => { this.audio.click(); this._toggleDetails(); });
     this.modeBtn.addEventListener('click', () => { this.audio.click(); this.toggleMode(); });
@@ -829,6 +834,7 @@ export class Shooter {
 
   _resetSession() {
     this._countdownGen += 1;
+    this.replaying = false;
     this.shots = [];
     this.engine.reset();
     this.countLabel = null;

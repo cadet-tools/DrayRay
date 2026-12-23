@@ -33,6 +33,8 @@ Fiziskie testi F1–F14 ([testu plāns](DRYRAY_TEST_PLAN.md)) **vēl nav veikti*
 
 Jautājums Jānim: ko nozīmē „viena kamera ņem vairākus mērķus”?
 
+**Telefona loma:** vai telefonā instruktora vidi slēpt, kamēr nav [03. posma](uzdevumi/03_savienojums.md) savienojuma? Ieteikums: jā. Gaida Jāni.
+
 ## Trāpījumu reģistrācija (K1–K6)
 
 Atrastas ar imitētu kameru. Sīkāk [auditā](DRYRAY_AUDIT.md), labo [posmā 11](uzdevumi/11_testesana.md).

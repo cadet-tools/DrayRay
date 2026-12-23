@@ -22,6 +22,8 @@ Viens posms ir viens PR. Katrs beidzas ar versiju, ko Jānis var izmēģināt. V
 
 Versijā 0.21.2 tajā pašā PR salaboti saskarnes atradumi no pārbaudes ar web kameru. Uztveršanas atradumi (P4, P5, P10, P11; [neatrisinātie](DRYRAY_NEATRISINATIE.md)) pēc plāna ir 11. posmā; vai tos darīt agrāk, gaida Jāņa lēmumu.
 
+**Telefona loma (Jāņa 2026-12-23 ierosinājums):** instruktora vadība notiek datorā, telefons ir kamera vai stacija, kas sinhronizēta ar datoru. To dara [03. posmā](uzdevumi/03_savienojums.md); tagad atsevišķu telefona vidi nebūvē. Ieteikums: telefonā atstāt individuālo treniņu un pēc 03. posma stacijas ekrānu, bet instruktora vidi ar vairākiem šāvējiem telefonā nepiedāvāt.
+
 **Obligāts nosacījums:** pirms produktu nodod reālai lietošanai, jābūt veiktām fiziskās darbības un drošības pārbaudēm ar īstu aprīkojumu.
 
 Posmi 01–09 ir pirmās pārdodamās versijas saturs; 10–12 to padara pārdodamu; 13 ir vēlāk.

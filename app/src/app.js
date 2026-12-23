@@ -42,6 +42,8 @@ const state = {
   ...saved.setup,
   devices: []
 };
+// Telefonam ir tikai savas kameras: global shutter (USB) kameras izvēli tur nerāda.
+if (window.matchMedia('(pointer:coarse) and (max-width:1024px)').matches) state.cameraProfile = 'webcam';
 // „Savs skaits” bez vingrinājuma ieraksta (dati no vecākas versijas).
 if (!saved.setup.exercise) state.exercise = byShots(state.shotCount);
 let safetyWatched = false; // drošības animācija šajā lapas atvēršanā
