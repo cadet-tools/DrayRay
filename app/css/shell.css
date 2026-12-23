@@ -37,7 +37,6 @@ button.plain:hover:not(:disabled),.sidenav button:hover:not(:disabled),.appbar .
 .intro img{width:min(680px,82vw);height:auto;animation:intro-in calc(var(--boot)*.45) ease-out both}
 .intro-line{width:min(420px,60vw);height:3px;background:var(--line);overflow:hidden}
 .intro-line i{display:block;height:100%;background:var(--brand);transform-origin:left;animation:intro-fill var(--boot) linear both}
-.intro button{position:absolute;bottom:max(24px,env(safe-area-inset-bottom));right:max(24px,env(safe-area-inset-right))}
 @keyframes intro-in{from{opacity:0;transform:scale(.92)}}
 @keyframes intro-fill{from{transform:scaleX(0)}}
 @media (prefers-reduced-motion:reduce){.intro img,.intro-line i{animation:none}}
@@ -90,8 +89,6 @@ button.plain:hover:not(:disabled),.sidenav button:hover:not(:disabled),.appbar .
 /* ---------- Šauri ekrāni ---------- */
 @media (max-width:680px){
   :root{--bar-h:52px}
-  .brand .brand-full{display:none}
-  .brand .brand-mark{display:block}
   .appbar-end{gap:2px}
   .foot{justify-content:center;text-align:center}
   #infoHeading{font-size:24px}
@@ -143,4 +140,14 @@ button.plain:hover:not(:disabled),.sidenav button:hover:not(:disabled),.appbar .
   #infoBody th,.note{font-size:30px}
   #infoHeading{font-size:66px}
   .account-form{width:min(100%,960px)}
+}
+
+/* Šaurā telefonā pilnais logo neietilpst; lieto zīmi. */
+@media (max-width:340px){
+  .appbar .brand .brand-full{display:none}
+  .appbar .brand .brand-mark{display:block}
+}
+/* Telefonā kameras tipu nevar izvēlēties: ir tikai telefona kameras. */
+@media (pointer:coarse) and (max-width:1024px){
+  #camTypeBlock{display:none}
 }

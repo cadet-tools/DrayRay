@@ -25,7 +25,6 @@ const TEXTS = {
   'camera.default': ['Noklusējuma kamera', 'Default camera'],
 
   // --- Augšējā josla, sānu izvēlne, kājene un BOOT ---
-  'boot.skip': ['Izlaist', 'Skip'],
   'nav.menu': ['Izvēlne', 'Menu'],
   'nav.homeLogo': ['DRYRAY: uz sākumu', 'DRYRAY: go to start'],
   'nav.profile': ['Lietotāja profils', 'User profile'],
@@ -134,6 +133,7 @@ const TEXTS = {
   'cam.black': ['Kameras attēls ir melns. Pārbaudi objektīva aizsegu, vai kameru nelieto cita programma, un izvēlies pareizo kameru.', 'The camera image is black. Check the lens cover, make sure no other program is using the camera, and choose the right camera.'],
   'cam.blackShort': ['Melns kameras attēls', 'Black camera image'],
   'solo.another': ['Cits vingrinājums', 'Another exercise'],
+  'win.replay': ['Atskaņot', 'Replay'],
   'solo.replay': ['Atskaņot šāvienus', 'Replay shots'],
   'solo.together': ['Trenēties kopā ar draugiem', 'Train together with friends'],
   'solo.togetherHint': ['Katram savs logs un savs izdrukātais mērķis (1–4) vienas kameras skatā.', 'Each person gets a window and their own printed target (1–4) in view of one camera.'],

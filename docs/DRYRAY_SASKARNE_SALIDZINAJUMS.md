@@ -159,6 +159,18 @@ B kategorijas funkcijas (S1–S8, S10, S13, T5, I5) un izvēle «Kamera / Grafis
 
 „Viena kamera ņem vairākus mērķus” ir **uzslava**: tas strādā kā sākotnējā versijā, un tā jāsaglabā (Jānis, 2026-12-23).
 
-Versijā 0.21.3 labots P4, P5 un P10 (maina uztveršanu; Jāņa lēmums). Ar īstu kameru nav pārbaudīts.
+Versijā 0.21.4 labots P4, P5 un P10 (maina uztveršanu; Jāņa lēmums). Ar īstu kameru nav pārbaudīts.
 
 Ekrānuzņēmumā redzams arī 0 punktu šāviens kadra stūrī; vai tas ir viltus šāviens, nav apstiprināts.
+
+## 9. Jāņa telefona pārbaude (0.21.2, testa vide)
+
+2026-12-23. Jāņa telefons (iPhone, pārlūka ekrānuzņēmums). Vēl jāpārbauda ar īstu telefonu.
+
+| Nr. | Jāņa konstatējums | 0.21.3 |
+|---|---|---|
+| T1 | Galvenē nav pilnā logo | Labots |
+| T2 | Dizains nesakārtots; rezultātu pārskatam jāritina | Rezultāts kompaktāks |
+| T3 | Rāda izvēli starp web un global shutter kameru, lai gan telefonam ir savas kameras | Labots |
+| T4 | Individuālajā režīmā elementi pārklājas | Labots starta skatā |
+| T5 | Instruktora režīms ar vairākiem šāvējiem telefonā nav lietojams; vajag savienojumu ar datoru, telefons kā kamera | Nav darīts; [03. posms](uzdevumi/03_savienojums.md) |

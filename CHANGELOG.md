@@ -2,7 +2,7 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
-## [0.21.3] – 2026-12-23
+## [0.21.4] – 2026-12-23
 
 Uztveršanas labojumi pēc Jāņa lēmuma tos darīt pirms 03. posma. **Maina uztveršanas uzvedību.** Pārbaudīts tikai ar imitētu kameru.
 
@@ -15,6 +15,29 @@ Uztveršanas labojumi pēc Jāņa lēmuma tos darīt pirms 03. posma. **Maina uz
 ### Zināms
 
 - Pakustinot mērķi sērijas laikā, pati kustība var tikt ieskaitīta kā šāviens (novērots imitācijā; uztveršanas noteikumi nav mainīti). Pirms pārvietošanas spied „Pauze”.
+
+## [0.21.3] – 2026-12-23
+
+Jāņa lūgumi un telefona pārbaudes atradumi. Uztveršana nav mainīta. Pārbaudīts ar imitētu kameru un telefona izmēra pārlūka logu, ne ar īstu telefonu.
+
+### Pievienots
+
+- „Atskaņot šāvienus” arī grupas (instruktora) rezultātā, katra šāvēja logā.
+
+### Labots telefonā
+
+- Galvenē ir pilnais logo; nosaukums ir rindā zem tā.
+- Starta skatā zemāk esošais vairs nepārklāj kameras attēlu.
+- Individuālā rezultātā punkti un pogas redzamas bez ritināšanas; šāvienu tabula ir zem tām.
+- Kameras tipa izvēli (web / global shutter) telefonā nerāda.
+
+### Mainīts
+
+- Sākuma ekrāna galvenā šūna („Trenēties”) ir zīmola sarkanā, nevis zaļā.
+
+### Noņemts
+
+- Poga „Izlaist” BOOT animācijā. Animāciju joprojām var izlaist ar pieskārienu, klikšķi vai taustiņu.
 
 ## [0.21.2] – 2026-12-23
 

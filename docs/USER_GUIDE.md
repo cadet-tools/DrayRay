@@ -1,6 +1,6 @@
 # DRYRAY user guide
 
-For version 0.21.3. [Latviski](LIETOTAJA_INSTRUKCIJA.md)
+For version 0.21.4. [Latviski](LIETOTAJA_INSTRUKCIJA.md)
 
 > On the first start the app asks who is training. A short guide is also in the app: **Menu → Help**.
 
@@ -89,6 +89,8 @@ If a series is still running, the app asks before it deletes the results.
 
 - The app window must stay visible during a series. If you hide it, the series pauses by itself.
 - The individual home screen shows the sessions and shots of this week. There is no result history yet; to keep a result, take a screenshot.
+
+In the group result each shooter’s window has a **Replay** button.
 
 ## 6. Settings during training
 

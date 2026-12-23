@@ -20,7 +20,9 @@ Viens posms ir viens PR. Katrs beidzas ar versiju, ko Jānis var izmēģināt. V
 
 **02. posma labojumi (versija 0.21.1, PR gaida apvienošanu un fizisku pārbaudi; arī [Jāņa praktiskās pārbaudes atradumi](DRYRAY_SASKARNE_SALIDZINAJUMS.md), 7. sadaļa):** atjauno [salīdzinājuma](DRYRAY_SASKARNE_SALIDZINAJUMS.md) B kategorijas funkcijas (S1–S8, S10, S13, T5, I5) un izvēli «Kamera / Grafiskais» ([produkts](DRYRAY_PRODUKTS.md) 3. sadaļa). Ieteikums: pirms 03. un 04. posma, lai fiziskos izmēģinājumus var sākt ar kameras skatu. Nevienu atšķirību neizņem no plāna bez Jāņa apstiprinājuma.
 
-Versijā 0.21.2 tajā pašā PR salaboti saskarnes atradumi no pārbaudes ar web kameru. Uztveršanas atradumus P4, P5 (K4) un P10 pēc Jāņa lēmuma dara jau pirms 03. posma, atsevišķā PR (0.21.3). Pārējais 11. posma saturs nemainās ([neatrisinātie](DRYRAY_NEATRISINATIE.md)).
+Versijā 0.21.2 tajā pašā PR salaboti saskarnes atradumi no pārbaudes ar web kameru. Uztveršanas atradumus P4, P5 (K4) un P10 pēc Jāņa lēmuma dara jau pirms 03. posma, atsevišķā PR (0.21.4). Pārējais 11. posma saturs nemainās ([neatrisinātie](DRYRAY_NEATRISINATIE.md)).
+
+**Telefona loma (Jāņa 2026-12-23 ierosinājums):** instruktora vadība notiek datorā, telefons ir kamera vai stacija, kas sinhronizēta ar datoru. To dara [03. posmā](uzdevumi/03_savienojums.md); tagad atsevišķu telefona vidi nebūvē. Ieteikums: telefonā atstāt individuālo treniņu un pēc 03. posma stacijas ekrānu, bet instruktora vidi ar vairākiem šāvējiem telefonā nepiedāvāt.
 
 **Obligāts nosacījums:** pirms produktu nodod reālai lietošanai, jābūt veiktām fiziskās darbības un drošības pārbaudēm ar īstu aprīkojumu.
 

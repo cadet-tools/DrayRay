@@ -6,7 +6,7 @@
 
 | Nr. | Kas |
 |---|---|
-| K4 | Auto kalibrācijā `p95` nebija 95. procentile: labots 0.21.3, jāpārbauda ar īstu aprīkojumu |
+| K4 | Auto kalibrācijā `p95` nebija 95. procentile: labots 0.21.4, jāpārbauda ar īstu aprīkojumu |
 | K1 | Nekustīgs gaišs laukums bloķē trāpījumus |
 | K3 | Punkta vieta nobīdīta; jāņem centrs |
 | K5 | Liels gaišs laukums tiek ieskaitīts |

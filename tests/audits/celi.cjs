@@ -202,15 +202,16 @@ const G = {
     ok('pēc lāzera testa sērijā nav testa atzīmju', await text(p, '#trainTotal') === '0' && await p.evaluate(() => document.querySelector('#trainLast').textContent === '—'));
     // Mērķi sērijā pakustina: kalibrācija atjaunojas, un trāpījums jaunajā vietā ir precīzs.
     // Kustību uztveršana var noturēt par šāvienu (zināma īpašība), tāpēc pārvieto pauzē.
+    // Jaunā vieta izvēlēta tā, lai gaiša papīra mala nebloķē šāvienus (zināmā K1, bez pārvietošanas tāpat).
     await p.click('#trainPause');
-    await p.evaluate(() => { window.__sim.pos = [{ x: 620, y: 80, w: 400 }]; });
+    await p.evaluate(() => { window.__sim.pos = [{ x: 520, y: 20, w: 400 }]; });
     await p.waitForFunction(() => /kalibrācija atjaunota/.test(document.body.textContent));
     ok('sērijā pakustinātu mērķi pārkalibrē', true);
     await p.waitForTimeout(3000); await p.click('#trainPause'); await p.waitForTimeout(600);
     ok('pārvietošana pauzē nerada šāvienu', await text(p, '#trainLast') === '—', await text(p, '#trainLast'));
     await shot(p);
-    await p.waitForFunction(() => document.querySelector('#trainTotal').textContent === '10');
-    ok('trāpījums pēc kustības tiek vērtēts jaunajā vietā', true);
+    await p.waitForFunction(() => document.querySelector('#trainLast').textContent !== '—', null, { timeout: 8000 }).catch(() => {});
+    ok('trāpījums pēc kustības tiek vērtēts jaunajā vietā', await text(p, '#trainTotal') === '10', await text(p, '#trainTotal') + ' / ' + await text(p, '#trainLast'));
     await p.evaluate(() => { window.__sim.pos = [{ x: 3000, y: 20, w: 400 }]; });
     await p.waitForFunction(() => /nav redzams/.test(document.querySelector('#trainNote').textContent));
     ok('sērijā pazudušu mērķi parāda', true);
@@ -234,6 +235,16 @@ const G = {
     await p.click('#soloTogether [data-n="2"]');
     await p.waitForFunction(() => document.querySelectorAll('.shooter').length === 2);
     ok('individuāli var trenēties ar draugu', await view(p) === 'app:group', await view(p));
+    await p.waitForFunction(() => [...document.querySelectorAll('.phase')].some((x) => x.textContent === 'Gatavs'));
+    await p.click('#startAllBtn'); await p.waitForTimeout(3800); await shot(p);
+    await p.click('#stopAllBtn');
+    const replay = p.locator('.shooter').first().locator('.replay');
+    await replay.click();
+    await p.waitForSelector('.shooter .dt-laser', { state: 'attached' });
+    ok('grupas rezultātā atskaņo šāvienus', true);
+    await p.waitForSelector('.shooter .dt-laser', { state: 'detached' });
+    await p.waitForFunction(() => document.querySelector('.shooter .live-target').classList.contains('hidden'));
+    ok('pēc atskaņošanas atgriežas rezultāts', true);
     noErrors(p);
   },
 
@@ -253,6 +264,7 @@ const G = {
     });
     ok('auto kalibrācijas p95 ir gaišā papīra līmenis, ne tumšākie 5%', pct.join() === '200,200', pct.join());
     await p.click('#trainBtn'); await safety(p); await ready(p);
+    await p.waitForFunction(() => window.__exp.length > 0);
     ok('bez slīdņa kustināšanas web kameras ekspozīcija paliek fiksētā', (await p.evaluate(() => window.__exp.join())) === '250', await p.evaluate(() => window.__exp.join()));
     await p.click('#settingsToggle');
     ok('slīdnis ar maināmu ekspozīcijas laiku ir ieslēgts', !(await p.isDisabled('#exposure')));

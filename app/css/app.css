@@ -161,9 +161,10 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;background:var(--ink)
 .hex.on .hex-no,.hex.on .hex-value{color:#fff}
 .hex--quiet{--edge:var(--line-2)}
 .hex--quiet:hover:not(:disabled){--fill:var(--surface-2);--edge:var(--ink)}
-.hex--go{--fill:var(--go);--edge:var(--go);color:var(--go-ink)}
-.hex--go:hover:not(:disabled){--fill:#52d79c;--edge:#52d79c}
-.hex--go .hex-value{color:var(--go-ink)}
+/* Galvenā šūna zīmola sarkanā (Jānis: zaļā neiederējās dizainā). */
+.hex--go{--fill:var(--brand);--edge:var(--brand);color:#fff}
+.hex--go:hover:not(:disabled){--fill:#b80500;--edge:#fff}
+.hex--go .hex-value{color:#fff}
 .hex--go .hex-label{font-size:clamp(16px,calc(var(--hx)*.105),24px)}
 .hex:focus-visible{outline:none;--edge:#fff;--w:4px}
 .ring-core{position:absolute;left:50%;top:50%;width:calc(var(--hx)*.68);height:auto;transform:translate(-50%,-50%);pointer-events:none}

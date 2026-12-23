@@ -2,7 +2,7 @@
 
 ## Aktīvā versija
 
-**0.21.3**, mape `app/`. Tā ir vienīgā vieta, kur notiek izstrāde. Numuru rāda kājene.
+**0.21.4**, mape `app/`. Tā ir vienīgā vieta, kur notiek izstrāde. Numuru rāda kājene.
 
 Atjaunošanas punkti: `main` ieraksts `52cf93d` (0.19.0), `4e19616` (0.18.0), `240e7fb` (0.17.0, Jāņa apstiprināta), `fd45780` (0.16.0, Jāņa apstiprināta), `e71e888` (0.15.0, Jāņa apstiprināta), `6a39011` (0.14.0, apstiprinātais dizains), zars `atjaunosana-v0.13.0` (pirms saskarnes maiņas) un `audits-sakumstavoklis-2026-12-22` (neskarta D3).
 
@@ -37,7 +37,8 @@ Laiki ir pēc Latvijas laika, no failu saglabāšanas datumiem. Vēsturisko mapj
 | 0.21.0 | – | 2026-12-23 | `app/` | – | Konta, datu, privātuma un licencēšanas pamati (04. posma daļa) |
 | 0.21.1 | – | 2026-12-23 | `app/` | – | 02. posma labojumi: kameras skats, kameras izvēle, melns attēls, BOOT |
 | 0.21.2 | – | 2026-12-23 | `app/` | – | Jāņa praktiskās pārbaudes (web kamera) saskarnes labojumi |
-| **0.21.3** | – | 2026-12-23 | `app/` | – | Uztveršana: auto kalibrācijas fons (K4), ekspozīcijas slīdnis, pārkalibrēšana pēc kustības |
+| 0.21.3 | – | 2026-12-23 | `app/` | – | Telefona skati, grupas rezultāta animācija, sākuma šūnas krāsa |
+| **0.21.4** | – | 2026-12-23 | `app/` | – | Uztveršana: auto kalibrācijas fons (K4), ekspozīcijas slīdnis, pārkalibrēšana pēc kustības |
 
 P3 un P4 ir divi atsevišķi virzieni no vienas dienas: P4 mapē ir P2 fails (`original_treninsapp.html`, saturs identisks), nevis P3 kods. Tālākā līnija turpinās no P4.
 
