@@ -1,10 +1,7 @@
-# Publiskā izstrādes demonstrācija: https://cadet-tools.github.io/DrayRay/
-# Katras izmaiņas main zarā saliek, pārbauda un publicē no jauna, tad pārbauda publisko adresi. Kamera un šāvieni ir imitēti.
+# Publiskās demonstrācijas pārbaude PR laikā. Publicē cloudflare.yml pēc apvienošanas.
 name: Demonstrācija
 
 on:
-  push:
-    branches: [main]
   pull_request:
   workflow_dispatch:
 
@@ -13,7 +10,7 @@ permissions:
 
 concurrency:
   group: demonstracija-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   sagatavo:
@@ -40,64 +37,10 @@ jobs:
         env:
           DEMO_BROWSER: webkit
       - run: node demo/build.cjs _site
-      - if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
-        with:
-          path: _site
       - name: Ekrānuzņēmumi
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: demonstracija-vietejie
-          path: tests/audits/shots/
-          retention-days: 2
-
-  publice:
-    needs: sagatavo
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.pages.outputs.page_url }}
-    outputs:
-      url: ${{ steps.pages.outputs.page_url }}
-    steps:
-      - id: pages
-        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
-
-  parbauda:
-    name: Publiskās adreses pārbaude
-    needs: publice
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: 22
-      - run: npm ci --ignore-scripts
-        working-directory: tests/audits
-      - name: Publiskā adrese, Chromium
-        run: echo "$URL" && node tests/audits/demo.cjs "$URL"
-        env:
-          URL: ${{ needs.publice.outputs.url }}
-          CHROME: /usr/bin/google-chrome
-      - name: Publiskā adrese, WebKit
-        run: npx playwright-core install --with-deps webkit && node demo.cjs "$URL"
-        working-directory: tests/audits
-        env:
-          URL: ${{ needs.publice.outputs.url }}
-          DEMO_BROWSER: webkit
-      - name: Ekrānuzņēmumi
-        if: failure()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: demonstracija-publiskie
           path: tests/audits/shots/
           retention-days: 2

@@ -25,14 +25,14 @@ Repozitorija [Settings → Secrets and variables → Actions](https://github.com
 
 Bez tiem darbplūsma neko neizvieto un beidzas bez kļūdas. Atslēgas pirmkodā un dokumentos neliek.
 
-## Pirms repozitorija privatizēšanas
+## Privāts repozitorijs
 
-1. Abas vides darbojas un Jānis tās ir izmēģinājis.
-2. Programmas, README un instrukciju saites no `github.io` nomaina uz jauno publisko adresi.
-3. Izslēdz darbplūsmu „Demonstrācija”: privātā repozitorijā GitHub Pages bezmaksas plānā nedarbojas, un tā tērētu Actions minūtes (2000 mēnesī).
-4. Tikai tad Jānis maina redzamību. Pēc tam pārbauda, ka testi un izvietošana joprojām darbojas.
+Stāvoklis 2026-12-24: abas vides darbojas, GitHub Pages publicēšana ir izņemta. Redzamību maina tikai Jānis. Pēc maiņas pārbauda, ka testi un izvietošana darbojas (nākamais PR vai apvienošana).
 
-Publiskās vietnes kodu var lejupielādēt jebkurš arī tad, ja repozitorijs ir privāts.
+- GitHub Pages lapa izslēdzas pati. Cloudflare vides un Secrets paliek.
+- Bezmaksas plānā ir 2000 Actions minūtes mēnesī, kopā visiem konta privātajiem repozitorijiem. Viena push PR maksā ap 19 minūtēm, apvienošana ap 13. Kad minūtes beidzas, testi un izvietošana apstājas līdz nākamajam mēnesim (bez maksājumu kartes nekas netiek iekasēts).
+- Bezmaksas plānā nav zara aizsardzības: neapvienot ar sarkaniem testiem paliek noruna.
+- Publiskās vietnes kodu var lejupielādēt jebkurš arī tad, ja repozitorijs ir privāts.
 
 ## Lokāli
 

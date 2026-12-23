@@ -8,7 +8,7 @@ Viena tīmekļa lapa dara visu: ieslēdz kameras, atrod mērķi, reģistrē trā
 
 Versijā 0.19.0 trāpījumu noteikšana ir atdalīta [uztveršanas dzinējā](../app/src/engine/README.md). `shooter.js` vēl satur gan sērijas stāvokļus, gan zīmēšanu; tos atdala tad, kad to prasa [plāna](DRYRAY_PLANS.md) posms.
 
-**Izvietošana.** `app/` ir statiska programma bez servera. No `main` un PR to saliek divās Cloudflare Workers vidēs un (pagaidām) GitHub Pages; skat. [Cloudflare vides](DRYRAY_CLOUDFLARE.md). Vienīgais servera kods ir testa vides piekļuves pārbaude `cloudflare/worker.mjs`.
+**Izvietošana.** `app/` ir statiska programma bez servera. No `main` un PR to saliek divās Cloudflare Workers vidēs; skat. [Cloudflare vides](DRYRAY_CLOUDFLARE.md). Vienīgais servera kods ir testa vides piekļuves pārbaude `cloudflare/worker.mjs`.
 
 ## 2. Mērķa uzbūve
 
@@ -101,6 +101,6 @@ access/entitlements.js (noteikumi; programma vēl neizmanto) → vēlāk: server
 ### Google Cloud projekts (Jāņa soļi)
 
 1. [Google Cloud konsolē](https://console.cloud.google.com/) izveido projektu `DRYRAY` un ieslēdz **Google Drive API**. Maksas norēķinus neieslēdz.
-2. „Google Auth Platform”: nosaukums DRYRAY, saziņa cadet.latvia@gmail.com, privātuma politika `https://cadet-tools.github.io/DrayRay/#/privatums`; pievieno savus testa lietotājus.
-3. Izveido **Web application** OAuth klientu ar „Authorized JavaScript origins”: `http://localhost:8000`, `https://cadet-tools.github.io`, `https://dryray-tests.cadet-latvia.workers.dev`, `https://dryray.cadet-latvia.workers.dev`.
+2. „Google Auth Platform”: nosaukums DRYRAY, saziņa cadet.latvia@gmail.com, privātuma politika `https://dryray.cadet-latvia.workers.dev/#/privatums`; pievieno savus testa lietotājus.
+3. Izveido **Web application** OAuth klientu ar „Authorized JavaScript origins”: `http://localhost:8000`, `https://dryray-tests.cadet-latvia.workers.dev`, `https://dryray.cadet-latvia.workers.dev`.
 4. Iedod aģentam **Client ID**. Client secret nevajag; to nesūti un repozitorijā neliec.

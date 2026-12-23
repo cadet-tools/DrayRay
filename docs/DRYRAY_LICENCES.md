@@ -31,7 +31,7 @@ Stāvoklis 2026-12-22. Saraksta pilnīgumu pārbauda `tests/audits/licences.cjs`
 | Mērķu stūru kodi | `app/targets/` | Raksti no OpenCV vārdnīcas `DICT_4X4_250` | Apache-2.0 | Drukātajām lapām papildu prasību neesam atraduši |
 | Google Identity Services | Ielādē no `https://accounts.google.com` tikai pēc pogas „Pieteikties ar Google”; pašlaik izslēgts, projektā nav | Google | [Google API noteikumi](https://developers.google.com/terms) | Jāievēro Google pogas noformējums un privātuma politikā jāapraksta |
 
-Sadaļā „Demonstrācija” ir saite uz publisko demonstrāciju `https://cadet-tools.github.io/DrayRay/`; programma no turienes neko neielādē.
+Sadaļā „Demonstrācija” ir saite uz publisko demonstrāciju `https://dryray.cadet-latvia.workers.dev/`; programma no turienes neko neielādē.
 
 `npm` pakotņu programmai nav. OpenCV.js adrese `4.x` vienmēr rāda jaunāko 4. versiju, tāpēc lietotais laidiens var mainīties bez mūsu ziņas. Vairāk: [bezsaistes izvērtējums](DRYRAY_BEZSAISTE.md).
 
