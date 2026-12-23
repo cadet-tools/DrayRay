@@ -1,0 +1,75 @@
+# Sākotnējās un 0.20.1 saskarnes salīdzinājums
+
+2026-12-23. Tikai dokumentācija; programmas kods nav mainīts.
+
+**Sākotnējā versija:** D3, kāda tā bija pirms labojumiem (zars `audits-sakumstavoklis-2026-12-22`, mape `app/`).
+**Salīdzinātā versija:** 0.20.1 (`main`, commit `f8a9aee`).
+**Kā salīdzināts:** abu versiju pirmkods, un abas palaistas pārlūkā (1366×768) ar imitētu kameru. Ar īstu kameru, mērķi un lāzeru nekas nav pārbaudīts.
+
+Apzīmējumi: **paslēpta** (kodā ir, bet lietotājs attiecīgajā brīdī neredz), **izņemta** (tajā vidē vairs nav), **mainīta**, **pārcelta**. „Ind.” ir individuālā vide, „Instr.” ir instruktora vide.
+
+## 1. Svarīgākās atšķirības
+
+| Nr. | Funkcija sākotnēji | 0.20.1 | Statuss | Vide |
+|---|---|---|---|---|
+| S1 | Sērijas laikā dzīvs kameras attēls ar trāpījumiem uz mērķa | Kameras attēla vietā zīmēts mērķis. Attēls redzams tikai pirms sērijas un testā. Izvēles nav | paslēpta | Abas |
+| S2 | Sērijas laikā uz attēla: mērķa robeža un gredzeni, atrastie kodi, sarkanā riska maska, sarkans aplis pie uztvertā punkta, kustības līnijas | Nav redzami. Zīmētajā mērķī ir tikai numurēti punkti | paslēpta | Abas |
+| S3 | Gaismas rādītājs „Pīķis / Fons / stāvoklis” vienmēr redzams | Pirms sērijas tikai brīdinājumi vai atvērtas cilnes „Kamera” un „Papildu” laikā. Sērijā nav | paslēpta | Abas |
+| S4 | „UGUNI!” uz ekrāna pēc atskaites | Uzraksts neparādās (ind. to nerāda, instr. to aizsedz zīmētais mērķis). Skaņas signāls ir | paslēpta | Abas |
+| S5 | Rezultātā kustības līnijas un līnija starp trāpījumiem | Nav | izņemta | Ind. |
+| S6 | Rezultātā grupas izmērs mm | Nav | izņemta | Ind. |
+| S7 | Rezultātā, uzvedot uz šāviena sarakstā vai mērķī, tas izceļas | Nav | izņemta | Ind. |
+| S8 | Rezultātā skaidrojums „trāpījums / garām” un garām šāvienu skaits; visa mērķa lapa | Rāda tikai mērķa kvadrātu; šāviens ārpus tā tiek pielikts pie malas | mainīta | Ind. |
+| S9 | Punktu panelī „Šāvieni, Pēdējais, Kopā, Labākais” sērijas laikā | Ir punkti un pēdējais; „Labākā” nav | mainīta | Ind. |
+| S10 | Sagatavošanās šaušana („Ieroči”) ar punktiem un sarakstu panelī | „Pārbaudīt lāzeru”: punkti redzami tikai uz attēla, skaitļi un saraksts ir paslēpti | mainīta | Ind. |
+| S11 | 1–4 šāvēji, izvēle pirmajā ekrānā (noklusējums 2) | Individuāli vienmēr 1; vairāki tikai instruktora vidē | mainīta | Ind. |
+| S12 | 1–4 kameras | Individuālajā treniņā lieto tikai pirmo | mainīta | Ind. |
+| S13 | „Restartēt” jebkurā brīdī | Sērijas laikā nav; jāpārtrauc vai pēc tam „Vēlreiz” | mainīta | Ind. |
+| S14 | Treniņa laikā pieejami iestatījumi, „Mērķi”, skaņas poga | Sērijā paslēpti visi; rezultātā paslēpti iestatījumi un „Mērķi” | paslēpta | Ind. |
+
+Instruktora vidē rezultāts pēc sērijas saglabā S5–S8 funkcijas.
+
+## 2. Sākuma ekrāns un sagatavošana
+
+| Nr. | Sākotnēji | 0.20.1 | Statuss |
+|---|---|---|---|
+| M1 | Viens šūnu ekrāns ar visām izvēlēm un to vērtībām | „Kas trenējas?”, divas sākumlapas, atsevišķas lapas; instruktoram 4 soļi | mainīta |
+| M2 | „Sākt treniņu” uzreiz | Pirms uzdevuma drošības animācija un apstiprinājums | mainīta |
+| M3 | Šāvienu skaits 3, 5, 10, cits | Vingrinājumi „Precizitāte 3, 5, 10”, savs skaits 1–100, brīvais treniņš | mainīta |
+| M4 | Mērķa noteikšana, kameru skaits, kameru izvēle, kameras tips pirmajā ekrānā | Lapa „Aprīkojums” (individuāli tikai caur izvēlni) | pārcelta |
+| M5 | „Mērķi drukāšanai” pirmajā ekrānā | „Aprīkojums” un treniņa augšējā josla | pārcelta |
+| M6 | „Sadalījums”: šāvēju numuri | „Dalībnieki”: vārds, mērķis, kamera | mainīta |
+| M7 | LV/EN | Ir | saglabāta |
+
+## 3. Treniņa logs un vadība
+
+| Nr. | Sākotnēji | 0.20.1 | Statuss |
+|---|---|---|---|
+| T1 | Loga galvā kodu numuri un kameras nosaukums | Sadaļā „Mērķis un kamera” loga stūrī | pārcelta |
+| T2 | Mērķa izvēle un „Auto / Man.” loga galvā | Turpat; sērijas laikā mainīt nevar | pārcelta, mainīta |
+| T3 | Poga „Novirzes” | Turpat kā „Kustība” | pārcelta |
+| T4 | Fāzes teksts uz attēla un zīme „PABEIGTS” | Teksts loga galvā; zīmes nav. Ind. startā teksta vietā statusa rinda | mainīta |
+| T5 | Pilnekrāna poga logā | Ir pirms sērijas (ind.) un vienmēr (instr.) | mainīta ind. |
+| T6 | Punktu panelis un šāvienu rinda | Instr. papildus „Vidēji”; rindā tukšas vietas atlikušajiem | mainīta |
+| T7 | „Sākt / Stop”, „Sākt / Pārtraukt / Restartēt visiem” | Instr. ir, plus „Pauze” un apstiprinājums pirms restarta | saglabāta, papildināta |
+| T8 | Manuālā kalibrācija ar 4 klikšķiem | Ir, pirms sērijas | saglabāta |
+| T9 | Atstarpe / Enter sāk, R restartē | Ir, plus P pauzei; restarts sērijā jāapstiprina | saglabāta, papildināta |
+| T10 | „Izvēlne” aiziet uzreiz | „Uz sākumu” / „Visi vingrinājumi”; sērijā pārjautā | mainīta |
+
+## 4. Iestatījumi
+
+| Nr. | Sākotnēji | 0.20.1 | Statuss |
+|---|---|---|---|
+| I1 | Viens panelis | Cilnes „Sērija”, „Kamera”, „Skaņa”, „Papildu” | mainīta |
+| I2 | Lāzera krāsa, „Gaišā zona”, „Max. punkta izmērs” | „Papildu”, sadaļā „Rezerves” ar piezīmi (kļūdas K5, K6) | pārcelta |
+| I3 | IR kanāls un krāsa vienmēr redzami, nederīgie pelēki | Rāda tikai šim kameras tipam derīgo | mainīta |
+| I4 | Slieksnis, aizture, kontrasts, ekspozīcija, auto kalibrācija, kodi, skaļums, ArUco statuss | Ir, sadalīti pa cilnēm | saglabāta |
+| I5 | Panelis aizveras, klikšķinot ārpus tā | Aizver ar krustiņu, pogu vai Esc | mainīta |
+
+Saglabāšana pēc pārlādes, atjaunošana uz noklusējumu, kameras kļūdu paziņojumi un „Atjaunot kameru” ir nākuši klāt. Krāsas, fonti un šūnu forma ir mainīti apstiprinātajā dizainā (0.14.0 un vēlāk); tās šeit nav uzskaitītas pa vienai.
+
+## 5. Kas jāņem vērā
+
+- Sākotnējā versijā pēc sērijas arī bija tikai zīmētais mērķis. Kameras attēls rezultātā nekad nav bijis.
+- S1 un S2 radās 0.20.0, sekojot maketiem 11 un 17 (`docs/makets/`). Jaunā prasība ([produkta 3. sadaļa](DRYRAY_PRODUKTS.md), „Treniņa attēls”) ir jaunāka un ir pārāka par šiem maketiem.
+- Imitētā pārbaudē divi mērķi vienā kamerā ar mērķa platumu 370–400 pikseļi no 1280 neieskaitīja nevienu šāvienu **abās versijās**. Tas nav saskarnes maiņas radīts; iespējams, tā ir zināmā kļūda K1, bet cēlonis atsevišķi nav pārbaudīts.

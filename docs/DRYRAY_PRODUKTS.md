@@ -56,6 +56,15 @@ Vēl: **DRYRAY Studio** (savi treniņi, trases un pasākumi, arī ar draugiem), 
 
 Viss tas pats grupai, un: dalībnieki un grupas, nodarbības, trases, rezultātu tabula, PDF un CSV. Dalībniekam kontu neprasa. Pēc nodarbības viņš noskenē savu QR, redz pārskatu un, ja viņam ir konts, saglabā sev.
 
+### Treniņa attēls: kamera vai grafika
+
+Jāņa prasība, 2026-12-23, abām vidēm. Vēl nav realizēta (0.20.1 sērijas laikā rāda tikai grafiku).
+
+- Saglabā abus attēlojumus: reālās kameras skatu ar trāpījumiem un grafisko mērķi.
+- Lietotājs var izvēlēties, kuru redzēt.
+- Noklusējums ir kameras skats. Tā faktisko gatavību apstiprina fiziskajās pārbaudēs.
+- Saskarnes pārbūve neatsakās no sākotnējās funkcionalitātes. Atšķirības ir [salīdzinājumā](DRYRAY_SASKARNE_SALIDZINAJUMS.md).
+
 ## 4. Drošība
 
 - Tikai treniņu lāzera ierīces; telpā nav īstas munīcijas; uz cilvēkiem netēmē.
