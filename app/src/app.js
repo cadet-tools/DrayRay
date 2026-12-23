@@ -23,7 +23,9 @@ import { Editor } from './edu/editor.js';
 import { APP_VERSION } from './version.js';
 import { PREP_ROUTES, currentRoute, initShell, isPage, markRoute, playIntro, renderNav, urlFor } from './shell/shell.js';
 import { renderPage } from './shell/pages.js';
-import { onAuth } from './account/auth.js';
+import { authChanged, onAuth, setAuthProvider } from './account/auth.js';
+import { GOOGLE_CLIENT_ID } from './account/config.js';
+import { googleProvider } from './account/google.js';
 
 const saved = loadSaved();
 
@@ -298,7 +300,7 @@ async function launch(isSolo) {
   const common = {
     deviceIds, shotCount, detectionMode, cameraProfile,
     onFinish(shooter) {
-      if (scored && shooter.shots.length) addResult({ exercise: ex.id, participant: isSolo ? 0 : shooter.index, shots: shooter.shots });
+      if (scored && shooter.shots.length) addResult({ exercise: ex.id, participant: isSolo ? 0 : shooter.index, group: !isSolo, shots: shooter.shots });
     }
   };
   const current = new Session(isSolo
@@ -521,7 +523,14 @@ const redraw = () => {
   renderHome();
 };
 onLang(redraw);
-onAuth(redraw);
+onAuth(() => { renderNav(); redraw(); });
+// Bez klienta ID sniedzēja nav: pieteikšanās poga ir izslēgta un Google neielādē.
+if (GOOGLE_CLIENT_ID) {
+  setAuthProvider(googleProvider(GOOGLE_CLIENT_ID, {
+    onChange: authChanged,
+    onError: (error) => { console.error(error); toast('acc.failed', 'warn'); }
+  }));
+}
 el('appVersion').textContent = `v${APP_VERSION}`;
 el('boot').remove();
 // Animācija tikai, atverot sākuma adresi. Tieša saite uz sadaļu atveras uzreiz.

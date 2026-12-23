@@ -43,6 +43,8 @@
 | 2026-12-23 | Vietņu vide: Cloudflare Workers bezmaksas plānā (CADET konts), privāta testa vide un publiska demonstrācija; GitHub Pages paliek līdz pārbaudei ([konfigurācija](DRYRAY_CLOUDFLARE.md)) | Kā RouteMaster; repozitorijs kļūs privāts | Jānis |
 | 2026-12-23 | Testa videi piekļuves frāze Worker kodā, nevis Cloudflare Access | Tāpat kā RouteMaster; nevajag Zero Trust iestatīšanu | Izstrāde |
 | 2026-12-23 | Cloudflare izvieto „Saskarnes testi” darbplūsma pēc izturētiem testiem | Privātā repozitorijā bezmaksas plānā nav zara aizsardzības | Izstrāde |
+| 2026-12-23 | Pieslēgšanās tikai ar Google; e-pasta un paroles formas noņemtas | [Produkts](DRYRAY_PRODUKTS.md) 6. sadaļa un 04. posms; programma paroles nesaņem | Izstrāde, pēc produkta apraksta |
+| 2026-12-23 | Grupas rezultātus un dalībnieku vārdus nesinhronizē | 09. posma noteikums | Izstrāde |
 
 ## Neatrisinātie jautājumi
 

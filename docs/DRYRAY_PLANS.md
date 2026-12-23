@@ -7,7 +7,7 @@ Viens posms ir viens PR. Katrs beidzas ar versiju, ko Jānis var izmēģināt. V
 | 01 | [Dzinēja atdalīšana](uzdevumi/01_dzinejs.md) | Izdarīts versijā 0.19.0, apvienots |
 | 02 | [Lietotāja ceļš, DRYRAY nosaukums, drošības animācijas](uzdevumi/02_lietotaja_cels.md) | Izdarīts versijā 0.20.0, apvienots; labojumi 0.20.1 |
 | 03 | [Savienojums starp ierīcēm](uzdevumi/03_savienojums.md) | Nav sākts |
-| 04 | [Google konts un progress](uzdevumi/04_google_progress.md) | Nav sākts |
+| 04 | [Google konts un progress](uzdevumi/04_google_progress.md) | Pamati versijā 0.21.0; sinhronizācija un progress nav sākti |
 | 05 | [Vingrinājumi un dueļi](uzdevumi/05_vingrinajumi_duelji.md) | Nav sākts |
 | 06 | [Trases un taktiskie uzdevumi](uzdevumi/06_trases.md) | Nav sākts |
 | 07 | [DRYRAY Studio](uzdevumi/07_studio.md) | Nav sākts |
