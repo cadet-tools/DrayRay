@@ -1,9 +1,10 @@
-// Vienīgā vieta, kur saskarne uzzina, kas ir pieteicies. Pakalpojums vēl nav izvēlēts, tāpēc
-// sniedzēja nav un visi ir viesi. Imitētas pieteikšanās nav un paroles nekur netiek glabātas.
+// Vienīgā vieta, kur saskarne uzzina, kas ir pieteicies. Bez sniedzēja visi lieto programmu bez konta.
+// Imitētas pieteikšanās nav, un paroles programmai nav vispār.
 //
-// Integrācija (docs/arhivs/DRYRAY_KONTI.md): izvēlētā pakalpojuma adapteris izsauc setAuthProvider ar objektu
-//   { user(): { name, email } | null, signIn(email, password), signUp(name, email, password),
-//     resetPassword(email), signOut() }   // darbības atgriež Promise; kļūdu gadījumā tas tiek noraidīts
+// Sniedzējs (account/google.js) ir objekts
+//   { user(): { sub, name, email } | null, signIn(vieta): Promise, signOut(): Promise }
+// Lietotāju atpazīst pēc `sub`, nevis e-pasta. Pārlūkā zināmā identitāte NAV piekļuves pārbaude:
+// tiesības drīkst dot tikai serveris, kas pats pārbauda Google parakstu (posms 10).
 let provider = null;
 const listeners = new Set();
 

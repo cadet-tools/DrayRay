@@ -157,7 +157,7 @@ css/app.css
 css/shell.css           Augšējā josla, izvēlne, BOOT, kājene, lapas
 src/
   shell/                Adreses, navigācija, BOOT, lapu veidošana
-  account/              Konta saskarne un pieteikšanās pieslēguma vieta
+  account/              Konta saskarne un Google pieteikšanās (izslēgta bez klienta ID)
   content/              Garie teksti LV un EN
   app.js                Ieejas punkts: ekrānu maiņa, kopējās pogas, taustiņi
   menu.js               Sākuma ekrāna šūnas un soļu paneļi

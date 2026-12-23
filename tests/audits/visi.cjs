@@ -13,7 +13,7 @@ const JOBS = [
   { cmd: 'versija.cjs' },
   { cmd: 'valodas.cjs' },
   { cmd: 'licences.cjs' },
-  ...group('platforma.cjs', ['boot', 'navigacija', 'valodas', 'konti', 'formas', 'kajene', 'tastatura', 'pieejamiba', 'resursi', 'ekrani 360,390', 'ekrani 768,1024', 'ekrani 1366,1920', 'ekrani 2560,3840']),
+  ...group('platforma.cjs', ['boot', 'navigacija', 'valodas', 'konti', 'kajene', 'tastatura', 'pieejamiba', 'resursi', 'ekrani 360,390', 'ekrani 768,1024', 'ekrani 1366,1920', 'ekrani 2560,3840']),
   ...group('saskarne.cjs', ['ekrani 1920,1366', 'ekrani 1280,820', 'ekrani 768,390,320', 'ekrani 1024,844', 'ekrani 683,360',
     'sakums', 'dalibnieki', 'iestatijumi', 'dialogi', 'statusi', 'valoda', 'druka']),
   ...group('stabilitate.cjs', ['bezsaiste', 'navigacija', 'kludas', 'pieejamiba', 'mobilais', 'ilgums']),
@@ -23,6 +23,7 @@ const JOBS = [
     'ekrani 3840,1920,1366', 'ekrani 1280,1180,1024', 'ekrani 820,768,844', 'ekrani 390,360,320']),
   ...group('faze2.cjs', ['pauze', 'kamera', 'saglabat', 'valoda', 'izkartojums']),
   ...group('celi.cjs', ['individuali', 'kludas', 'instruktors', 'sakumlapas']),
+  { cmd: `konta.cjs ${PORT}` },
   // Uztveršanas etalons: tie paši kadri, tie paši notikumi.
   { cmd: `dzinejs.cjs ${PORT}` },
   // Uztveršanas pamats: imitēti punkti zināmās vietās. K1–K6 šeit netiek vērtētas.

@@ -42,7 +42,7 @@ DRYRAY galvenā daļa ir treniņš. Izglītības sadaļa ir saglabāta, bet izv�
 
 ![Kas trenējas](ekranuznemumi/0.20_kas.jpg)
 
-**Individuāli** ir treniņš vienam. **Instruktors** ir grupas nodarbība 1–4 dalībniekiem. Izvēli vēlāk maina ar **Izvēlne → Mainīt vidi**. Konts nav vajadzīgs.
+**Individuāli** ir treniņš vienam. **Instruktors** ir grupas nodarbība 1–4 dalībniekiem. Izvēli vēlāk maina ar **Izvēlne → Mainīt vidi**. Konts nav vajadzīgs. Sadaļā **Izvēlne → Profils un konts** var ierakstīt segvārdu; **Privātuma iestatījumos** var izslēgt rezultātu glabāšanu, tos izdzēst un lejupielādēt savus datus. Pieslēgšanās ar Google vēl nav ieslēgta.
 
 Sadaļas ar žetonu **Izstrādē** vēl nestrādā; atverot tās, programma to pasaka.
 

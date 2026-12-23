@@ -2,6 +2,24 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
+## [0.21.0] – 2026-12-23
+
+Konta un datu pamati (plāna 04. posma daļa). Trāpījumu uztveršana un punktu skaitīšana nav mainīta. Google pieslēgšanās pārbaudīta tikai ar imitāciju, un publicētajā programmā tā vēl ir izslēgta.
+
+### Pievienots
+
+- Sadaļā „Profils un konts” neobligāts segvārds.
+- „Privātuma iestatījumi”: izvēle glabāt vai neglabāt rezultātus un poga „Izdzēst rezultātus”.
+- Google pieslēgšanās sniedzējs, kas ieslēdzas, kad `app/src/account/config.js` ieraksta OAuth klienta ID.
+- Datu dokuments un apvienošanas noteikumi sinhronizācijai ([arhitektūra](docs/DRYRAY_ARCHITECTURE.md), 9. sadaļa).
+- Licences noteikumi kā atsevišķs modulis; programma tos vēl neizmanto.
+- Tests `konta.cjs`.
+
+### Mainīts
+
+- E-pasta un paroles pieteikšanās, reģistrācijas un paroles atjaunošanas formas noņemtas; paliek viena poga „Pieteikties ar Google”.
+- „Piekļuves statuss” atbilst produkta aprakstam (bez „viesa” piekļuves).
+
 ## [0.20.2] – 2026-12-23
 
 Infrastruktūra. Programmas uzvedība, trāpījumu uztveršana un punktu skaitīšana nav mainīta.

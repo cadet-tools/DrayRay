@@ -49,7 +49,7 @@ Lai saskarne nemaldinātu, K5 un K6 izvēles ir cilnē „Papildu” ar piezīmi
 | L5 | Vai OpenCV.js iekļaut projektā, lai automātiskā noteikšana strādā bez interneta? Ieteikums: jā, pēc salīdzinājuma ar īstu kameru ([izvērtējums](DRYRAY_BEZSAISTE.md)) |
 | L6 | Logotipu autors apstiprināts: Jānis Eglis. Atlicis: SVG Repo bultiņas un Doppio One fonta licence; programmā tos nelieto ([licences](DRYRAY_LICENCES.md)) |
 | L7 | Izglītības režīms: vecums, ierīces, rezultātu glabāšana ([jautājumi I-1 līdz I-3](DRYRAY_IZGLITIBA.md)). Zīmols atbildēts |
-| L9 | Kontu pakalpojums, ārēja konta izveide un maksas plāns ([salīdzinājums](arhivs/DRYRAY_KONTI.md)). Ieteikums: Supabase ES reģionā |
+| L9 | Atbildēts: pieslēgšanās ar Google. Vajag Jāņa izveidotu OAuth klientu ([soļi](DRYRAY_ARCHITECTURE.md), 9. sadaļa); pēc tam jāpārbauda īsta pieslēgšanās, arī iPhone Safari |
 | L10 | [Piekļuves līmeņi](arhivs/DRYRAY_PIEKLUVE.md), cenas un licences veids |
 | L11 | Atbalsta saziņas adrese, datu pārzinis un rekvizīti privātuma politikai un noteikumiem; juridiskā pārbaude |
 | L12 | Vai izglītības sadaļu (`#/izglitiba`) vēlāk izņemt pavisam? |
