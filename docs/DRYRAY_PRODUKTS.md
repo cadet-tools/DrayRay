@@ -56,8 +56,29 @@ Vēl: **DRYRAY Studio** (savi treniņi, trases un pasākumi, arī ar draugiem), 
 
 Viss tas pats grupai, un: dalībnieki un grupas, nodarbības, trases, rezultātu tabula, PDF un CSV. Dalībniekam kontu neprasa. Pēc nodarbības viņš noskenē savu QR, redz pārskatu un, ja viņam ir konts, saglabā sev.
 
+### Treniņa attēls: kamera vai grafika
+
+Jāņa prasības, 2026-12-23, abām vidēm. Vēl nav realizētas (0.20.1 sērijas laikā rāda tikai grafiku).
+
+- Saglabā abus attēlojumus: reālās kameras skatu ar trāpījumiem un grafisko mērķi.
+- Lietotāja izvēle **«Kamera / Grafiskais»** (angliski «Camera / Graphic»).
+- Noklusējums ir kameras skats. Tā faktisko gatavību apstiprina fiziskajās pārbaudēs.
+- Kameras skatā kalibrētajam taisnstūrim rāda robežu un diezgan caurspīdīgu zilganu pildījumu, lai skaidri saprotams mērķa novietojums un orientācija. Tagad pildījums ir dalībnieka krāsā (zils tikai pirmajam), un atsevišķas orientācijas zīmes nav.
+- Iestatījumos slēdzis kodu marķējumu ieslēgšanai un izslēgšanai. Tāds jau ir („Iestatījumi” → „Sērija” → „Mērķa kodu norādes”); tas jāsaglabā un jāpārbauda kopā ar jauno kameras skatu.
+- Saskarnes pārbūve neatsakās no sākotnējās funkcionalitātes. Apstiprināto jauno dizainu, navigāciju, drošības paziņojumu un oriģinālo logotipu saglabā.
+- Atšķirības no sākotnējās versijas un to kategorijas ir [salīdzinājumā](DRYRAY_SASKARNE_SALIDZINAJUMS.md). Nevienu no tām neizņem no izstrādes plāna bez Jāņa apstiprinājuma.
+
+#### Vizuālās atsauces
+
+| Kameras skats | Grafiskais skats |
+|---|---|
+| ![Kameras skats ar atrastiem kodiem un kalibrēto taisnstūri](atsauces/kameras_skats.png) | ![Grafiskais mērķis](atsauces/grafiskais_skats.png) |
+
+Abus attēlus Jānis pievienoja kā dizaina koncepcijas paraugus. Pēc krāsām un zīmējuma tie atbilst 0.20.x ekrāniem. Sākotnējā D3 versija sērijas laikā izskatījās [šādi](atsauces/sakotneja_D3_serijas_laika.png) (imitēta kamera).
+
 ## 4. Drošība
 
+- Fiziskās darbības un drošības pārbaudes ar īstu aprīkojumu ir obligāts nosacījums, pirms produktu nodod reālai lietošanai.
 - Tikai treniņu lāzera ierīces; telpā nav īstas munīcijas; uz cilvēkiem netēmē.
 - **Animācija pirms uzdevuma** abās vidēs: brilles, netēmē uz cilvēku, nav munīcijas, ierīci vērš tikai mērķa virzienā; IR lāzeram atsevišķs brīdinājums, jo staru neredz un acs pati neaizveras.
 - Īsa, beidzas ar apstiprinājumu. „Vēlreiz” tam pašam uzdevumam to neatkārto.
