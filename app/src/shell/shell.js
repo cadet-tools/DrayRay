@@ -81,13 +81,11 @@ export function initShell(go) {
 
 // ---------- BOOT ----------
 export const BOOT_MS = 3000;
-const BOOT_REDUCED_MS = 700;
 
 // Rāda logotipu un tad atklāj jau gatavo sākuma ekrānu. Izlaižams ar pogu, klikšķi vai taustiņu.
 export function playIntro(done) {
   const intro = el('intro');
   const behind = ['appbar', 'setup', 'foot'].map(el);
-  const reduced = matchMedia('(prefers-reduced-motion:reduce)').matches;
   behind.forEach((n) => { n.inert = true; });
   intro.style.setProperty('--boot', `${BOOT_MS}ms`);
   intro.classList.remove('hidden');
@@ -110,5 +108,6 @@ export function playIntro(done) {
   };
   document.addEventListener('keydown', onKey, true);
   intro.addEventListener('click', finish);
-  const timer = setTimeout(finish, reduced ? BOOT_REDUCED_MS : BOOT_MS);
+  // Samazinātas kustības režīmā logotips stāv uz vietas (shell.css), bet ekrāns ilgst tikpat.
+  const timer = setTimeout(finish, BOOT_MS);
 }

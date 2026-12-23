@@ -156,7 +156,7 @@ ok('paziņojums ir virs pilnekrāna loga', await p.evaluate(() => document.query
     await k.keyboard.press('Space'); await phase(k, '^Šauj'); ok('tastatūra: Atstarpe sāk sēriju', true);
     ok('tastatūra: „Pārtraukt” sasniedzams', await tab('#stopAllBtn')); await k.keyboard.press('Enter');
     ok('tastatūra: rezultāts redzams', /^Pabeigts/.test(await text(k, '.phase')), await text(k, '.phase'));
-    const ring = await k.evaluate(() => { document.querySelector('#backBtn').focus(); return getComputedStyle(document.activeElement).outlineStyle; }); ok('fokuss ir redzams', ring === 'solid', ring);
+    const ring = await k.evaluate(() => { document.querySelector('#backBtn').focus(); const s = getComputedStyle(document.activeElement); return `${s.outlineStyle} ${s.getPropertyValue('--w').trim()}`; }); ok('fokuss ir redzams: mala pa pogas formu', ring === 'none 3px', ring);
     const g = await k.context().newPage(); await g.goto(`http://127.0.0.1:${port}/targets/generator.html`); await g.waitForSelector('.sheet'); await check(g, 'mērķu druka');
     // Windows augstais kontrasts: pogām paliek mala.
     const f = await open(b, { ctx: { forcedColors: 'active' } }); ok('augstā kontrastā pogām ir mala', await f.$eval('#launchBtn', (e) => getComputedStyle(e).borderTopStyle) === 'solid');

@@ -26,3 +26,7 @@ Imitētajiem mērķiem ir maigāks kontrasts nekā drukātajiem, jo pie dažiem 
 Ierīces pārbaudēs ir emulētas. Vietējā pārbaude: `cd tests/audits && npm ci && node demo.cjs`.
 
 Lai publicēšanu apturētu, [Pages iestatījumos](https://github.com/cadet-tools/DrayRay/settings/pages) izvēlies „Unpublish site” vai izslēdz darbplūsmu „Demonstrācija”.
+
+## Kešatmiņa
+
+GitHub Pages ļauj pārlūkam failus paturēt 10 minūtes. Tāpēc `demo/build.cjs` katrai skriptu un stilu adresei pievieno salikuma versiju (`?v=…`), un, ja programma tomēr neielādējas, `demo.js` vienreiz ielādē lapu no jauna. Pārlūkā, kurā vēl ir 0.20.0 kopija, pirmajā reizē var vajadzēt pilno pārlādi (Ctrl+F5).

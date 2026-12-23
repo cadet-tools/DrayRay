@@ -8,6 +8,17 @@
   };
   const text = () => TEXT[document.documentElement.lang === 'en' ? 'en' : 'lv'];
 
+  // Ja programma neielādējās (piemēram, pārlūka kešatmiņā sajaukušies vecie un jaunie faili), vienreiz ielādē no jauna.
+  window.addEventListener('load', async () => {
+    try {
+      if (!document.getElementById('boot')) { sessionStorage.removeItem('dryray_retry'); return; }
+      if (sessionStorage.getItem('dryray_retry')) return;
+      sessionStorage.setItem('dryray_retry', '1');
+      await fetch(location.pathname, { cache: 'reload' });
+      location.reload();
+    } catch (_) { /* paliek paziņojums „Demonstrācija neielādējās” */ }
+  });
+
   /* ---------- Norāde katras lapas augšā ---------- */
   document.addEventListener('DOMContentLoaded', () => {
     const bar = document.createElement('aside');

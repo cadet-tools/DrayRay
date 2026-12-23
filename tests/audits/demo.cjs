@@ -180,7 +180,80 @@ function serve(dir) {
     }
   }
 
+  // Telefons ar pārlūka joslām (iPhone Safari redzamais augstums): nekas nepārklājas un vadība ir ekrānā.
+  async function phone(vp) {
+    const name = `${vp.width}×${vp.height}`;
+    const p = await open(vp, true);
+    const inside = (s) => p.$eval(s, (e) => { const q = e.getBoundingClientRect(); return q.height > 0 && q.top >= -1 && q.bottom <= innerHeight + 1; });
+    await p.evaluate(() => { location.hash = '#/kas'; });
+    ok(`${name}: lomas izvēlē redzamas abas valodas pogas`, await inside('.whoscreen [data-lang-set=en]'));
+    for (const role of ['solo', 'instructor']) {
+      await p.evaluate(() => { location.hash = '#/kas'; });
+      await p.click(`[data-role=${role}]`);
+      await p.click('#menuBtn');
+      const menu = await p.$eval('#navDlg', (e) => { const q = e.getBoundingClientRect(); return { top: q.top, gap: innerHeight - q.bottom }; });
+      ok(`${name} ${role}: izvēlne aizņem visu augstumu`, Math.abs(menu.top) < 1 && Math.abs(menu.gap) < 1, menu);
+      const routes = await p.$$eval('#navDlg a[data-route]', (l) => l.map((a) => a.getAttribute('data-route')));
+      await p.keyboard.press('Escape');
+      const failed = [];
+      let last = '';
+      for (const r of routes) {
+        await p.waitForTimeout(250);
+        if (await p.isVisible('#backHome')) await p.click('#backHome');
+        try { await p.click('#menuBtn', { timeout: 5000 }); } catch (e) { throw new Error(`izvēlne nav pieejama pēc „${last}” (${await p.evaluate(() => location.hash)})`); }
+        await p.click(`#navDlg a[data-route="${r}"]`);
+        last = r;
+        await p.waitForTimeout(150);
+        const shown = await p.evaluate(() => [...document.querySelectorAll('#setup,#info,#app,#edu,dialog[open]')].some((n) => n.getClientRects().length && n.innerText.trim().length > 10));
+        if (!shown) failed.push(r);
+        if (await p.$('#safetyDlg[open]')) await p.click('#safetyBack');
+        if (r === 'kas') await p.click(`[data-role=${role}]`);
+      }
+      ok(`${name} ${role}: visas izvēlnes saites atver saturu (${routes.length})`, !failed.length && routes.length > 5, failed);
+      await p.waitForTimeout(250);
+      if (await p.isVisible('#backHome')) await p.click('#backHome');
+    }
+    await p.evaluate(() => { location.hash = '#/kas'; });
+    await p.click('[data-role=solo]');
+    await p.evaluate(() => { location.hash = '#/vingrinajumi'; });
+    await p.waitForSelector('#exList input[type=number]');
+    const own = await p.$eval('#exList input[type=number]', (i) => { const a = i.getBoundingClientRect(), q = i.parentElement.querySelector('button').getBoundingClientRect(); return a.right <= q.left + 1 || a.bottom <= q.top + 1; });
+    ok(`${name}: sava skaita lauku neaizsedz poga`, own);
+    await p.click('#exList [data-ex=p5]');
+    await p.click('#safetyOk');
+    await p.waitForFunction(() => !document.querySelector('#soloStart').disabled, null, { timeout: 60000 });
+    await p.click('#soloStart');
+    await p.waitForFunction(() => document.querySelector('#app').dataset.view === 'train');
+    ok(`${name}: pauze un pārtraukšana ir ekrānā bez ritināšanas`, await inside('#trainPause') && await inside('#trainStop'));
+    await p.waitForFunction(() => document.querySelector('#app').dataset.view === 'result', null, { timeout: 60000 });
+    ok(`${name}: rezultātā „Vēlreiz” ir ekrānā`, await inside('#resultAgain'));
+    // Fokuss seko pogas formai: taisnstūra apvilkuma nav, mala ir redzama.
+    await p.keyboard.press('Tab');
+    await p.focus('#resultAgain');
+    const ring = await p.$eval('#resultAgain', (e) => ({ visible: e.matches(':focus-visible'), outline: getComputedStyle(e).outlineStyle, w: getComputedStyle(e).getPropertyValue('--w').trim() }));
+    ok(`${name}: tastatūras fokuss ir pogas malā`, !ring.visible || (ring.outline === 'none' && ring.w === '3px'), ring);
+    clean(p, name);
+    await p.context().close();
+  }
+
+  // Tiešā saite „Kas trenējas?” arī rāda BOOT, un pēc publicēšanas vecie faili kešā programmu nesalauž.
+  async function freshness() {
+    const c = await b.newContext({ viewport: { width: 1366, height: 768 } });
+    const p = await c.newPage();
+    await p.goto(`${url}#/kas`);
+    await p.waitForSelector('#boot', { state: 'detached' });
+    ok('BOOT redzams arī adresē #/kas', await p.isVisible('#intro'));
+    const html = await (await c.request.get(url)).text();
+    const links = [...html.matchAll(/(?:src|href)="([^":#]+\.(?:js|css)[^"]*)"/g)].map((m) => m[1]);
+    const app = await (await c.request.get(new URL('src/app.js', url).href)).text();
+    const imports = [...app.matchAll(/from '(\.[^']+)'/g)].map((m) => m[1]);
+    ok('failu adresēs ir šī salikuma versija', links.length > 3 && imports.length > 3 && [...links, ...imports].every((x) => /\?v=[0-9a-f]{10}$/.test(x)), [...links, ...imports].filter((x) => !/\?v=/.test(x)));
+    await c.close();
+  }
+
   try {
+    await freshness();
+    for (const vp of [{ width: 390, height: 664 }, { width: 375, height: 553 }]) await phone(vp);
     const SCREENS = [['dators', { width: 1440, height: 900 }, false, 2], ['plansete-gulus', { width: 1180, height: 820 }, true, 4], ['plansete', { width: 820, height: 1180 }, true, 2],
       ['telefons', { width: 390, height: 844 }, true, 1], ['mazs-telefons', { width: 360, height: 640 }, true, 1], ['telefons-gulus', { width: 844, height: 390 }, true, 1]];
     for (const [name, vp, touch, n] of SCREENS) {
