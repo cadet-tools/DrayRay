@@ -1,4 +1,4 @@
-// Publiskās demonstrācijas pārbaude: resursi, saites, imitēts treniņš, izglītības režīms, LV/EN un ekrānu izmēri.
+// Publiskās demonstrācijas pārbaude: resursi, saites, imitēts treniņš, izglītības režīms, bibliotēka un redaktors, LV/EN un ekrānu izmēri.
 // Lietojums: node demo.cjs                          saliek un pārbauda vietējo kopiju apakšmapē /DrayRay/
 //            node demo.cjs https://…/DrayRay/       pārbauda publicēto adresi
 // Pārlūks: DEMO_BROWSER=webkit (iPhone un iPad pārlūka dzinējs), citādi Chromium. Ierīces ir emulētas.
@@ -57,7 +57,7 @@ function serve(dir) {
   const fits = async (p, name) => {
     const r = await p.evaluate(() => {
       const bar = document.querySelector('.demo-bar').getBoundingClientRect();
-      const root = ['setup', 'app', 'edu'].map((id) => document.getElementById(id)).find((n) => !n.classList.contains('hidden'));
+      const root = ['setup', 'app', 'edu', 'library', 'editor'].map((id) => document.getElementById(id)).find((n) => !n.classList.contains('hidden'));
       const broken = [...document.images].filter((i) => i.complete && !i.naturalWidth && i.offsetParent).map((i) => i.src);
       const out = [...root.querySelectorAll('button,h1:not(.sr-only),h2')].filter((n) => n.offsetParent && !n.closest('.shot-strip,.edu-summary')).filter((n) => { const q = n.getBoundingClientRect(); return q.left < -1 || q.right > innerWidth + 1; }).map((n) => n.id || n.textContent.trim());
       return { wide: document.documentElement.scrollWidth - innerWidth, bar: bar.height, broken, out };
@@ -86,6 +86,35 @@ function serve(dir) {
     await p.screenshot({ path: `${shots}/demo-${engine}-${name}-trenins.png` });
     await p.click('#backBtn');
     if (!done && await p.$('dialog[open]')) await p.click('#confirmOk');
+    await p.waitForSelector('#setup:not(.hidden)');
+  }
+
+  // Skolotājs izveido aktivitāti, atrod to bibliotēkā un sāk ar to stundu.
+  async function library(p, name) {
+    await p.click('[data-app=edu]');
+    await p.click('#eduLibraryBtn');
+    await p.waitForSelector('#library:not(.hidden)');
+    await fits(p, `${name}, bibliotēka`);
+    await p.click('#libNew');
+    await p.waitForSelector('#editor:not(.hidden)');
+    await p.fill('#edTitle', 'Daļas');
+    await p.fill('.q textarea', 'Cik ir 1/2 + 1/4?');
+    const answers = p.locator('.q-answer input[type=text]');
+    await answers.nth(0).fill('1/2');
+    await answers.nth(1).fill('3/4');
+    await p.locator('.q-answer input[type=radio]').nth(1).check();
+    await fits(p, `${name}, redaktors`);
+    await p.screenshot({ path: `${shots}/demo-${engine}-${name}-redaktors.png` });
+    await p.click('#edSave');
+    await p.waitForSelector('#library:not(.hidden)');
+    await p.fill('#libSearch', 'dalas');
+    ok(`${name}: aktivitāte saglabāta un atrasta`, await p.locator('#libOwn .card').count() === 1);
+    await p.click('#libOwn [data-act=use]');
+    await p.waitForSelector('#setup:not(.hidden)');
+    await p.click('#eduGoBtn');
+    await p.waitForSelector('#edu:not(.hidden) #eduBoard > *');
+    ok(`${name}: stunda ar savu aktivitāti`, await text(p, '#eduAsk') === 'Cik ir 1/2 + 1/4?' && /^Daļas/.test(await text(p, '#eduTitle')), await text(p, '#eduAsk'));
+    await p.click('#eduBackBtn');
     await p.waitForSelector('#setup:not(.hidden)');
   }
 
@@ -119,6 +148,7 @@ function serve(dir) {
       await p.screenshot({ path: `${shots}/demo-${engine}-${name}-sakums.png` });
       await training(p, name, n);
       await lesson(p, name);
+      await library(p, name);
       clean(p, name);
       await p.context().close();
     }
@@ -127,7 +157,8 @@ function serve(dir) {
     ok('norāde latviski', /^Izstrādes demonstrācija/.test(await text(p, '.demo-bar')), await text(p, '.demo-bar'));
     await p.click('#setup [data-lang-set=en]');
     ok('norāde un programma angliski', /^Development demo/.test(await text(p, '.demo-bar')) && await text(p, '#eduSetup [data-i18n="edu.cell.task"]') === 'Task');
-    ok('redzama programmas versija', /^v\d+\.\d+\.\d+$/.test(await text(p, '#appVersion')));
+    const version = fs.readFileSync(path.join(__dirname, '../../app/src/version.js'), 'utf8').match(/APP_VERSION = '([^']+)'/)[1];
+    ok(`redzama šī versija: ${version}`, await text(p, '#appVersion') === `v${version}`, await text(p, '#appVersion'));
     const [sheet] = await Promise.all([p.context().waitForEvent('page'), p.evaluate(() => document.querySelector('#printTargetsBtnSetup').click())]);
     await sheet.waitForSelector('.sheet');
     ok('mērķu drukas lapa atveras ar norādi', await sheet.locator('.sheet').count() === 4 && /^Development demo/.test(await text(sheet, '.demo-bar')));
