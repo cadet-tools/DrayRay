@@ -56,7 +56,7 @@ Sections marked **In development** do not work yet; the app says so when you ope
 4. After the countdown 3, 2, 1 there is a longer signal, and you can shoot. The screen shows the camera picture with the target and the points; **Graphic** shows a drawn target instead. **Pause** holds the series, **Stop** ends it, **Restart** starts over.
 5. After the last shot you see the points, hits, motion lines, group size and times. **Replay shots** shows the laser path after each shot. **Again** repeats the same task, **Another exercise** opens the list, **To start** closes the training.
 
-If the app says the target is lost or has moved, show all four codes to the camera; if the target is moved during a series, hold it still and the calibration updates itself. Move it slowly: a fast movement may be counted as a shot. To train with a friend, choose **Train together with friends** on the start screen and the number of people; everyone needs their own target in the camera view.
+If the app says the target is lost or has moved, show all four codes to the camera; if you need to move the target during a series, press **Pause**, move it, hold it still until the app says the calibration is updated, then continue. Without pausing, the movement itself may be counted as a shot. To train with a friend, choose **Train together with friends** on the start screen and the number of people; everyone needs their own target in the camera view.
 
 ![Training](ekranuznemumi/0.21.1_trenins.jpg)
 

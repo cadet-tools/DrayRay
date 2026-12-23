@@ -14,7 +14,7 @@ Uztveršanas labojumi pēc Jāņa lēmuma tos darīt pirms 03. posma. **Maina uz
 
 ### Zināms
 
-- Strauji pakustinot mērķi, pati kustība var tikt ieskaitīta kā šāviens (novērots imitācijā; uztveršanas noteikumi nav mainīti).
+- Pakustinot mērķi sērijas laikā, pati kustība var tikt ieskaitīta kā šāviens (novērots imitācijā; uztveršanas noteikumi nav mainīti). Pirms pārvietošanas spied „Pauze”.
 
 ## [0.21.2] – 2026-12-23
 

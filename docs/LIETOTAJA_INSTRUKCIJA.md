@@ -56,7 +56,7 @@ Sadaļas ar žetonu **Izstrādē** vēl nestrādā; atverot tās, programma to p
 4. Pēc atskaites 3, 2, 1 atskan garāks signāls, un var šaut. Ekrānā ir kameras attēls ar mērķi un punkti; ar **Grafiskais** tā vietā redzi zīmētu mērķi. **Pauze** aptur sēriju, **Pārtraukt** to beidz, **Restartēt** sāk no jauna.
 5. Pēc pēdējā šāviena redzi punktus, trāpījumus, kustības līnijas, grupas izmēru un laikus. **Atskaņot šāvienus** parāda lāzera ceļu pēc šāviena. **Vēlreiz** atkārto to pašu uzdevumu, **Cits vingrinājums** atver sarakstu, **Uz sākumu** aizver treniņu.
 
-Ja treniņa laikā parādās, ka mērķis pazudis vai pakustējies, parādi kamerai visus četrus kodus; ja mērķi sērijas laikā pakustina, noturi to mierā, un kalibrācija atjaunosies pati. Mērķi labāk kustini lēni, jo strauja kustība var tikt ieskaitīta kā šāviens. Lai trenētos ar draugu, starta ekrānā izvēlies **Trenēties kopā ar draugiem** un dalībnieku skaitu; katram vajag savu mērķi kamerā.
+Ja treniņa laikā parādās, ka mērķis pazudis vai pakustējies, parādi kamerai visus četrus kodus; ja mērķis jāpārvieto sērijas laikā, spied **Pauze**, pārvieto, noturi mierā, līdz programma paziņo, ka kalibrācija atjaunota, un turpini. Bez pauzes pati kustība var tikt ieskaitīta kā šāviens. Lai trenētos ar draugu, starta ekrānā izvēlies **Trenēties kopā ar draugiem** un dalībnieku skaitu; katram vajag savu mērķi kamerā.
 
 ![Treniņš](ekranuznemumi/0.21.1_trenins.jpg)
 

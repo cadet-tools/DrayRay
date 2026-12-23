@@ -201,11 +201,14 @@ const G = {
     await live(p);
     ok('pēc lāzera testa sērijā nav testa atzīmju', await text(p, '#trainTotal') === '0' && await p.evaluate(() => document.querySelector('#trainLast').textContent === '—'));
     // Mērķi sērijā pakustina: kalibrācija atjaunojas, un trāpījums jaunajā vietā ir precīzs.
-    // Lēni, kā ar roku: strauju lēcienu uztveršana var noturēt par šāvienu (zināma īpašība).
-    await p.evaluate(async () => { for (let x = 422; x <= 620; x += 2) { window.__sim.pos = [{ x, y: 20, w: 400 }]; await new Promise((r) => setTimeout(r, 33)); } });
+    // Kustību uztveršana var noturēt par šāvienu (zināma īpašība), tāpēc pārvieto pauzē.
+    await p.click('#trainPause');
+    await p.evaluate(() => { window.__sim.pos = [{ x: 620, y: 80, w: 400 }]; });
     await p.waitForFunction(() => /kalibrācija atjaunota/.test(document.body.textContent));
     ok('sērijā pakustinātu mērķi pārkalibrē', true);
-    await p.waitForTimeout(600); await shot(p);
+    await p.waitForTimeout(3000); await p.click('#trainPause'); await p.waitForTimeout(600);
+    ok('pārvietošana pauzē nerada šāvienu', await text(p, '#trainLast') === '—', await text(p, '#trainLast'));
+    await shot(p);
     await p.waitForFunction(() => document.querySelector('#trainTotal').textContent === '10');
     ok('trāpījums pēc kustības tiek vērtēts jaunajā vietā', true);
     await p.evaluate(() => { window.__sim.pos = [{ x: 3000, y: 20, w: 400 }]; });

@@ -38,6 +38,8 @@ const FIRE = 'fire'; // atskaites beigas; tekstu izvēlas i18n
 const MOVE_LIMIT = 0.012;
 const MOVE_STILL = 0.006;
 const MOVE_SETTLE_MS = 800;
+// Pēc pārkalibrēšanas tik ilgi turpina precizēt: kodu nogludināšana jauno vietu sasniedz pakāpeniski.
+const MOVE_REFINE_MS = 3000;
 
 const STATE = {
   IDLE: 'idle',
@@ -91,6 +93,7 @@ export class Shooter {
     this._countdownGen = 0;
     this.targetProblem = '';     // '' | 'lost' | 'moved'
     this._problemSince = null;
+    this._refineUntil = 0;
     this._moveTo = null;        // pakustināta mērķa jaunā vieta, kamēr vēl nav pārliecības, ka tas stāv
     this.showTraces = true;
     this.countLabel = null;
@@ -443,6 +446,7 @@ export class Shooter {
       const ids = this._idList();
       const seen = this.camera.markers.filter((m) => ids.includes(m.id)).length;
       if (seen < 2) problem = 'lost';
+      else if (seen === 4 && now < this._refineUntil) this._refineMove();
       else if (seen === 4 && this.state !== STATE.IDLE && this.state !== STATE.READY) {
         // Sērijā nogludinātā kalibrācija nemainās, tāpēc salīdzina, kur mērķis ir tagad.
         // Vajag visus četrus kodus: aizsegts kods (roka) kalibrāciju neizmaina.
@@ -465,6 +469,14 @@ export class Shooter {
     if (now - this._problemSince >= 1500) this.targetProblem = problem;
   }
 
+  _refineMove() {
+    const cal = calibrationFromMarkers(this.camera.markers, this.target.ids, TARGET_CONFIG);
+    if (!cal) return;
+    this._smoothH = cal.H.slice();
+    this.H = cal.H.slice();
+    this.Hinv = invert3x3(this.H);
+  }
+
   // Lielākā mērķa stūra nobīde starp divām kalibrācijām (kamera normalizētās koordinātēs).
   _cornerShift(a, b) {
     const A = this._aspect;
@@ -482,8 +494,9 @@ export class Shooter {
     this.H = cal.H.slice();
     this.Hinv = invert3x3(this.H);
     this._moveTo = null;
-    const frame = this._engineFrame();
-    if (frame) this.engine.captureBackground(frame, this._geometry, true);
+    this._refineUntil = performance.now() + MOVE_REFINE_MS;
+    // Arī iemācīto troksni aizmirst: citādi kustība vēl dažas sekundes neļautu ieskaitīt šāvienus.
+    this.engine.resetBackground();
     toast('toast.recalibrated', 'ok', { name: this._label });
   }
 

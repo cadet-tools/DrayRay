@@ -27,7 +27,7 @@ Fiziskie testi F1–F14 ([testu plāns](DRYRAY_TEST_PLAN.md)) **vēl nav veikti*
 | Nr. | Kas | Piezīme |
 |---|---|---|
 | P11 | Lāzera ceļš pirms šāviena | Dzinējā jāglabā īsa punktu vēsture; ar impulsa lāzeru ceļa nav |
-| P12 | Strauja mērķa kustība var tikt ieskaitīta kā šāviens | Novērots imitācijā; lēna kustība to nerada |
+| P12 | Mērķa kustība sērijā var tikt ieskaitīta kā šāviens | Novērots imitācijā gan ar lēcienu, gan ar lēnu kustību. Apiet: pirms pārvietošanas „Pauze” |
 | P13 | Šāvienu animācijas nav grupas (instruktora) skatā | Plānā nav ierakstīta; dabiska vieta ir [09. posms](uzdevumi/09_instruktors.md). Gaida Jāni |
 
 ## Trāpījumu reģistrācija (K1–K6)
