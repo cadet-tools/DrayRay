@@ -25,13 +25,15 @@ Repozitorija [Settings → Secrets and variables → Actions](https://github.com
 
 Bez tiem darbplūsma neko neizvieto un beidzas bez kļūdas. Atslēgas pirmkodā un dokumentos neliek.
 
-## Privāts repozitorijs
+## Repozitorija redzamība
 
-Stāvoklis 2026-12-24: abas vides darbojas, GitHub Pages publicēšana ir izņemta. Redzamību maina tikai Jānis. Pēc maiņas pārbauda, ka testi un izvietošana darbojas (nākamais PR vai apvienošana).
+2026-12-24 Jānis nolēma: repozitorijs pagaidām paliek publisks, testu apjomu un biežumu minūšu dēļ nesamazina. Privatizēšana un pirmkoda aizsardzība ir vēlākā posmā.
 
-- GitHub Pages lapa izslēdzas pati. Cloudflare vides un Secrets paliek.
-- Bezmaksas plānā ir 2000 Actions minūtes mēnesī, kopā visiem konta privātajiem repozitorijiem. Viena push PR maksā ap 19 minūtēm, apvienošana ap 13. Kad minūtes beidzas, testi un izvietošana apstājas līdz nākamajam mēnesim (bez maksājumu kartes nekas netiek iekasēts).
-- Bezmaksas plānā nav zara aizsardzības: neapvienot ar sarkaniem testiem paliek noruna.
+Kad to darīs:
+
+- Cloudflare vides un Secrets paliek; GitHub Pages lapa izslēdzas pati.
+- Bezmaksas plānā ir 2000 Actions minūtes mēnesī, kopā visiem konta privātajiem repozitorijiem. Viena PR atjaunināšana ar visām pārbaudēm aizņem ap 19 minūtēm, apvienošana ap 24; 2026-12-23 kopā izlietoja ap 590.
+- Bezmaksas plānā nav zara aizsardzības un vides Secrets.
 - Publiskās vietnes kodu var lejupielādēt jebkurš arī tad, ja repozitorijs ir privāts.
 
 ## Lokāli

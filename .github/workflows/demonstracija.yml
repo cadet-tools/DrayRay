@@ -1,7 +1,9 @@
-# Publiskās demonstrācijas pārbaude PR laikā. Publicē cloudflare.yml pēc apvienošanas.
+# Publiskās demonstrācijas pārbaude (Chromium un WebKit). Publicē cloudflare.yml.
 name: Demonstrācija
 
 on:
+  push:
+    branches: [main]
   pull_request:
   workflow_dispatch:
 
@@ -10,7 +12,7 @@ permissions:
 
 concurrency:
   group: demonstracija-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   sagatavo:
