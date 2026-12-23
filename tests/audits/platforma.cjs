@@ -12,6 +12,14 @@ const PAGES = ['demo', 'instrukcija', 'par', 'atbalsts', 'privatums', 'noteikumi
 async function open(b, route = '', { vp = { width: 1366, height: 768 }, motion, watch } = {}) {
   const c = await L.ctx(b, vp);
   if (watch) await c.addInitScript(() => document.addEventListener('DOMContentLoaded', () => { const i = document.querySelector('#intro:not(.hidden) img'); window.__anim = i && getComputedStyle(i).animationName; }));
+  await c.addInitScript(() => {
+    let since = null;
+    new MutationObserver(() => {
+      const i = document.querySelector('#intro:not(.hidden)');
+      if (i && since === null) since = performance.now();
+      if (since !== null && window.__bootMs === undefined && !document.getElementById('intro')) window.__bootMs = Math.round(performance.now() - since);
+    }).observe(document, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] });
+  });
   const p = await c.newPage();
   if (motion) await p.emulateMedia({ reducedMotion: motion });
   p.setDefaultTimeout(8000);
@@ -33,14 +41,15 @@ const viaMenu = async (p, r) => { await p.click('#menuBtn'); await p.click(`#nav
 const page = (p, r) => p.waitForSelector(`#info[data-route="${r}"]:not(.hidden)`);
 const noErrors = (p) => ok('nav JS kļūdu', !p.errs.length, p.errs);
 const timed = async (p) => { const t = Date.now(); await home(p); return Date.now() - t; };
+const shownFor = async (p) => { await home(p); return p.evaluate(() => window.__bootMs); };
 
 const G = {
   async boot(b) {
     const p = await open(b);
     ok('BOOT rāda oriģinālo logotipu', await p.isVisible('#intro img') && /assets\/dryray-logo\.png$/.test(await p.getAttribute('#intro img', 'src')));
     ok('kamēr tas redzams, zem tā neko nevar nospiest', await p.evaluate(() => ['appbar', 'setup', 'foot'].every((id) => document.getElementById(id).inert)));
-    const ms = await timed(p);
-    ok('animācija ilgst apmēram 3 s', ms > 2000 && ms < 4500, `${ms} ms`);
+    const ms = await shownFor(p);
+    ok('animācija ilgst apmēram 3 s', ms > 2800 && ms < 4500, `${ms} ms`);
     ok('pēc tam atveras sākuma šūnas bez iestatījumu paneļa un bez izvēlnes', await p.isVisible('#launchBtn') && !(await p.isVisible('#detail')) && !(await p.isVisible('#settingsPanel')) && !(await p.isVisible('#navDlg')));
     ok('fokuss uz „Uz treniņu”', await active(p) === 'launchBtn', await active(p));
     noErrors(p);
@@ -51,7 +60,7 @@ const G = {
     // Animācijas stāvokli nolasa brīdī, kad lapa ir gatava, pirms īsais BOOT paguvis pazust.
     const r = await open(b, '', { motion: 'reduce', watch: true });
     ok('samazinātas kustības režīmā nekas nekustas', await r.evaluate(() => window.__anim) === 'none', await r.evaluate(() => window.__anim));
-    const short = await timed(r); ok('samazinātas kustības režīmā īsāka', short < 1800, `${short} ms`);
+    const short = await shownFor(r); ok('samazinātas kustības režīmā īsāka', short > 500 && short < 1800, `${short} ms`);
     const d = await open(b, 'par');
     ok('tieša saite atveras bez animācijas', !(await d.$('#intro')) && await d.isVisible('#info'));
     const x = await open(b, 'nav-tadas'); await home(x);
