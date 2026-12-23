@@ -185,6 +185,9 @@ export class SettingsPanel {
     this._setRange('thr', 'thrV', s.threshold);
     this._setRange('ref', 'refV', s.refractory);
     this._setRange('exposure', 'expV', s.cameraExposure);
+    const fixed = !!this.getSession()?.exposureFixed;
+    el('exposure').disabled = fixed;
+    put(el('exposureHint'), fixed ? 'set.exposureLocked' : 'set.exposureHint');
     this._setRange('glareArea', 'glareAreaV', (s.glareAreaLimit ?? 0.14) * 100);
     this._setRange('glareContrast', 'glareCtrV', s.glareContrastMin ?? 22);
     this._setRange('spotSize', 'spotSizeV', (s.spotSizeMax ?? 0.18) * 100);

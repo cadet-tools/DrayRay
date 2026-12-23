@@ -193,6 +193,44 @@ const G = {
     noErrors(p);
   },
 
+  // Jāņa 2026-12-23 otrā praktiskā pārbaude.
+  async atsauksmes(b) {
+    const p = await open(b, { role: 'solo' });
+    await p.click('#trainBtn'); await safety(p); await ready(p);
+    await p.click('#soloTest'); await p.waitForTimeout(600); await shot(p); await p.click('#soloTest');
+    await live(p);
+    ok('pēc lāzera testa sērijā nav testa atzīmju', await text(p, '#trainTotal') === '0' && await p.evaluate(() => document.querySelector('#trainLast').textContent === '—'));
+    await p.evaluate(() => { window.__sim.pos = [{ x: 620, y: 80, w: 400 }]; });
+    await p.waitForFunction(() => /pakustējies/.test(document.querySelector('#trainNote').textContent));
+    ok('sērijā pakustinātu mērķi parāda', true);
+    await p.evaluate(() => { window.__sim.pos = [{ x: 420, y: 20, w: 400 }]; });
+    await p.waitForFunction(() => !/pakustējies/.test(document.querySelector('#trainNote').textContent));
+    await p.evaluate(() => { window.__sim.pos = [{ x: 3000, y: 20, w: 400 }]; });
+    await p.waitForFunction(() => /nav redzams/.test(document.querySelector('#trainNote').textContent));
+    ok('sērijā pazudušu mērķi parāda', true);
+    await p.evaluate(() => { window.__sim.pos = [{ x: 420, y: 20, w: 400 }]; });
+    await p.waitForFunction(() => !/nav redzams/.test(document.querySelector('#trainNote').textContent));
+    await shot(p); await p.click('#trainStop'); await atView(p, 'app:result');
+    ok('rezultātā ir „Cits vingrinājums” un atskaņošana', await p.isVisible('#resultView a[href="#/vingrinajumi"]') && await p.isVisible('#resultReplay'));
+    await p.click('#resultReplay');
+    await p.waitForSelector('#resultTarget .dt-laser', { state: 'attached' });
+    await p.waitForSelector('#resultTarget .dt-laser', { state: 'detached' });
+    ok('atskaņošana beidzas, un trāpījumi paliek redzami', await p.$$eval('#resultTarget .dt-shot', (d) => d.every((x) => x.style.display === '')));
+    await p.click('#backBtn');
+    ok('augšējā poga no rezultāta ved uz vingrinājumiem', await view(p) === 'exercises', await view(p));
+    await p.click('#exList [data-ex=p3]'); await safety(p); await ready(p);
+    await p.evaluate(() => { window.__sim.pos = [{ x: 3000, y: 20, w: 400 }]; });
+    await p.waitForFunction(() => /nav (redzams|atrasts)/.test(document.querySelector('#appStatus').textContent));
+    await p.waitForFunction(() => document.querySelector('#soloStart').disabled);
+    ok('pazudušu mērķi parāda un „Sākt” bloķē', true);
+    await p.evaluate(() => { window.__sim.pos = [{ x: 420, y: 20, w: 400 }]; });
+    await ready(p);
+    await p.click('#soloTogether [data-n="2"]');
+    await p.waitForFunction(() => document.querySelectorAll('.shooter').length === 2);
+    ok('individuāli var trenēties ar draugu', await view(p) === 'app:group', await view(p));
+    noErrors(p);
+  },
+
   async instruktors(b) {
     const p = await open(b, { role: 'instructor' });
     await p.click('#homeInstr .hex--go');

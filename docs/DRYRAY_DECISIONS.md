@@ -48,6 +48,8 @@
 | 2026-12-23 | Melnam attēlam atgriež automātisko ekspozīciju tikai web kamerai un tikai, kad attēls ir melns un sērija nenotiek | Parastā web kameras uzvedība nemainās; melnā attēlā uztveršana tāpat nestrādā | Izstrāde |
 | 2026-12-23 | Pieslēgšanās tikai ar Google; e-pasta un paroles formas noņemtas | [Produkts](DRYRAY_PRODUKTS.md) 6. sadaļa un 04. posms; programma paroles nesaņem | Izstrāde, pēc produkta apraksta |
 | 2026-12-23 | Grupas rezultātus un dalībnieku vārdus nesinhronizē | 09. posma noteikums | Izstrāde |
+| 2026-12-23 | Individuālajā treniņā var trenēties ar draugu (2–4, viena kamera); tas atver grupas skatu | Jāņa praktiskā pārbaude | Jānis, risinājums: izstrāde |
+| 2026-12-23 | Pazudušu vai pakustinātu mērķi tikai parāda; kalibrāciju nemaina | Pārrēķins maina uztveršanu un gaida lēmumu | Izstrāde |
 
 ## Neatrisinātie jautājumi
 

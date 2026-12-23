@@ -1,6 +1,6 @@
 # DRYRAY lietotāja instrukcija
 
-Versijai 0.21.1. [In English](USER_GUIDE.md)
+Versijai 0.21.2. [In English](USER_GUIDE.md)
 
 > Pirmajā reizē programma jautā, kas trenējas. Īsa instrukcija ir arī programmā: **Izvēlne → Palīdzība**.
 
@@ -54,7 +54,9 @@ Sadaļas ar žetonu **Izstrādē** vēl nestrādā; atverot tās, programma to p
 2. Noskaties īso drošības animāciju un spied **Saprotu un apstiprinu**.
 3. Atļauj kameru un pavērs to tā, lai redzama visa lapa. Kad parādās **Kamera redz mērķi**, spied **Sākt**. Ja gribi, pirms tam spied **Pārbaudīt lāzeru**. Ja datoram ir vairākas kameras, īsto izvēlies sarakstā **Kamera**. Ja attēls ir melns, pārbaudi objektīva aizsegu un vai kameru nelieto cita programma.
 4. Pēc atskaites 3, 2, 1 atskan garāks signāls, un var šaut. Ekrānā ir kameras attēls ar mērķi un punkti; ar **Grafiskais** tā vietā redzi zīmētu mērķi. **Pauze** aptur sēriju, **Pārtraukt** to beidz, **Restartēt** sāk no jauna.
-5. Pēc pēdējā šāviena redzi punktus, trāpījumus, kustības līnijas, grupas izmēru un laikus. **Vēlreiz** atkārto to pašu uzdevumu, **Uz sākumu** aizver treniņu.
+5. Pēc pēdējā šāviena redzi punktus, trāpījumus, kustības līnijas, grupas izmēru un laikus. **Atskaņot šāvienus** parāda lāzera ceļu pēc šāviena. **Vēlreiz** atkārto to pašu uzdevumu, **Cits vingrinājums** atver sarakstu, **Uz sākumu** aizver treniņu.
+
+Ja treniņa laikā parādās, ka mērķis pazudis vai pakustējies, parādi kamerai visus četrus kodus; pēc kustības pārtrauc sēriju un sāc no jauna. Lai trenētos ar draugu, starta ekrānā izvēlies **Trenēties kopā ar draugiem** un dalībnieku skaitu; katram vajag savu mērķi kamerā.
 
 ![Treniņš](ekranuznemumi/0.21.1_trenins.jpg)
 

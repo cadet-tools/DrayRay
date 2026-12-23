@@ -231,6 +231,21 @@ div.ex-card.selected{border:3px solid var(--ink)}
 .dt-shot.miss circle{stroke-dasharray:8 6}
 .dt-banner{font:600 150px var(--display);fill:var(--go);stroke:#061014;stroke-width:8;paint-order:stroke;text-anchor:middle;dominant-baseline:central}
 
+/* Viena dalībnieka skats: vadības kolonna nepaplašinās līdz ar platu ekrānu, loga pogas ir uz attēla. */
+@media (min-width:861px){
+  #app:is([data-view=start],[data-view=train]) .shooter:not(:fullscreen) .shooter-body{position:relative;padding:0;gap:0;grid-template:"view" minmax(0,1fr) / minmax(0,1fr)}
+  #app:is([data-view=start],[data-view=train]) .shooter:not(:fullscreen) .shooter-head{position:absolute;top:8px;right:8px;z-index:4}
+  #app:is([data-view=start],[data-view=train]) .shooter:not(:fullscreen) .details{padding-top:56px}
+}
+.together{display:grid;gap:8px;padding-top:12px;border-top:1px solid var(--line)}
+.together h3{font-size:16px}
+.cam-loading{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:12px;width:min(320px,80%);color:var(--muted);font-size:16px;text-align:center}
+.cam-loading--grid{position:static;transform:none;place-self:center;justify-self:center;grid-column:1/-1}
+.cam-loading i{display:block;width:100%;height:6px;background:linear-gradient(90deg,var(--brand),var(--brand)) no-repeat var(--line);background-size:35% 100%;animation:cam-load 1.1s ease-in-out infinite alternate}
+@keyframes cam-load{from{background-position:0 0}to{background-position:100% 0}}
+@media (prefers-reduced-motion:reduce){.cam-loading i{animation:none}}
+.dt-laser{fill:rgba(255,45,45,.45);stroke:#ff2d2d;stroke-width:6}
+
 /* Panelis blakus tikai platā ekrānā; šaurākā tas ir virs satura (app.css). */
 @media (min-width:1101px){
   #app.with-drawer{grid-template:"bar bar" auto "status drawer" auto "grid drawer" minmax(0,1fr) "ctl drawer" auto / minmax(0,1fr) 340px}
@@ -244,6 +259,13 @@ div.ex-card.selected{border:3px solid var(--ink)}
   #app[data-view=group] #stopAllBtn{grid-column:1/-1;order:-1}
 }
 #app[data-view=group] .global-controls button{white-space:normal;line-height:1.15}
+
+@media (min-width:861px){
+  #app[data-view=start]:not(.with-drawer){grid-template-columns:minmax(0,1fr) minmax(300px,480px)}
+  #app[data-view=train][data-feed=camera]{grid-template-columns:minmax(0,1fr) minmax(320px,480px)}
+  #app[data-view=train][data-feed=graphic] #trainView,#app[data-view=result] #resultView{grid-template-columns:minmax(0,1fr) minmax(320px,560px)}
+}
+@media (min-width:1101px){#app[data-view=start].with-drawer{grid-template-columns:minmax(0,1fr) minmax(250px,420px) 340px}}
 
 /* ---------- Šauri un stāvi ekrāni ---------- */
 @media (max-width:860px){

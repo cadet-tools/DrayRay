@@ -2,6 +2,25 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
+## [0.21.2] – 2026-12-23
+
+Labojumi pēc Jāņa praktiskās pārbaudes ar web kameru Logi C270 (testa vide, 0.21.1; [visi atradumi](docs/DRYRAY_SASKARNE_SALIDZINAJUMS.md), 8. sadaļa). Trāpījumu uztveršana, kalibrācija un punktu skaitīšana nav mainīta. Pārbaudīts ar imitētu kameru.
+
+### Labots
+
+- Lāzera pārbaudes punkti vairs nepaliek sērijā.
+- Ja mērķis pazūd vai sērijas laikā tiek pakustināts, programma to parāda, vecās robežas vairs nezīmē kā spēkā esošas, un individuāli „Sākt” ir bloķēts, kamēr mērķis pazudis. Pati kalibrācija netiek pārrēķināta.
+- Augšējā poga „Atpakaļ” individuālajā treniņā ved uz vingrinājumiem, nevis sākumu; rezultātā ir poga „Cits vingrinājums”.
+- Viena šāvēja skata izkārtojums, arī platā ekrānā.
+- Ja web kameras ekspozīcija ir fiksēta, ekspozīcijas slīdnis ir izslēgts un paskaidrots (agrāk tas kustējās, bet neko nemainīja).
+
+### Pievienots
+
+- Šāvienu numuri pie punktiem kameras skatā.
+- Ielādes josla un animācija, kamēr kamera pieslēdzas.
+- „Trenēties kopā ar draugiem” (2–4 dalībnieki, viena kamera) no individuālā treniņa.
+- Rezultātā „Atskaņot šāvienus”: lāzera ceļš pēc šāviena un trāpījumi pa vienam. Ceļš pirms šāviena netiek ierakstīts.
+
 ## [0.21.1] – 2026-12-23
 
 02. posma labojumi: atgriež sākotnējās versijas funkcijas, kas pārbūvē bija pazudušas ([salīdzinājums](docs/DRYRAY_SASKARNE_SALIDZINAJUMS.md), B kategorija). Trāpījumu uztveršana un punktu skaitīšana nav mainīta. Pārbaudīts ar imitētu kameru, ne ar īstu kameru un lāzeru.

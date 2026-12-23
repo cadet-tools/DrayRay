@@ -30,7 +30,10 @@ export function targetSvg(config, label) {
   const at = (p) => [clamp(cx + (p.u - 0.5) * unit), clamp(cy + (p.v - targetAspect / 2) * unit)];
   const path = (list) => list.map((p) => at(p).join(',')).join(' ');
   // Rezultātā papildus: kustības līnijas, līnija starp trāpījumiem un izcelšana, uzvedot.
+  let run = 0; // atskaņošanas kārtas numurs; jauns zīmējums to pārtrauc
+  const stop = () => { run += 1; svg.querySelector('.dt-laser')?.remove(); };
   svg.setShots = (shots, { traces = false, connect = false, onHover } = {}) => {
+    stop();
     lines.replaceChildren();
     if (connect && shots.length > 1) lines.append(node('polyline', { points: path(shots), class: 'dt-connect' }));
     if (traces) shots.forEach((shot, i) => {
@@ -46,6 +49,49 @@ export function targetSvg(config, label) {
       }
       return g;
     }));
+  };
+  // Atskaņo šāvienus pa vienam: punkts parādās un iet pa ierakstīto kustību (līdz 1,2 s pēc trāpījuma).
+  svg.play = (shots, onStep) => {
+    stop();
+    const me = run;
+    const marks = [...dots.children];
+    const paths = [...lines.children];
+    [...marks, ...paths].forEach((n) => { n.style.display = 'none'; });
+    const laser = node('circle', { r: 30, class: 'dt-laser' });
+    const trail = node('polyline', { class: 'dt-trace hi' });
+    lines.append(trail);
+    svg.append(laser);
+    const finish = () => {
+      trail.remove();
+      laser.remove();
+      [...marks, ...paths].forEach((n) => { n.style.display = ''; });
+      onStep(-1);
+    };
+    const step = (i) => {
+      if (me !== run) return;
+      if (i >= shots.length) { finish(); return; }
+      const shot = shots[i];
+      const pts = shot.trace?.length ? shot.trace : [{ u: shot.u, v: shot.v, t: 0 }];
+      const length = pts[pts.length - 1].t || 0;
+      const duration = Math.max(700, Math.min(1500, length * 1000));
+      const from = performance.now();
+      trail.setAttribute('points', '');
+      onStep(i);
+      const frame = () => {
+        if (me !== run) return;
+        const k = Math.min(1, (performance.now() - from) / duration);
+        const seen = pts.filter((p) => p.t <= k * length);
+        const [x, y] = at(seen[seen.length - 1] || pts[0]);
+        laser.setAttribute('cx', x);
+        laser.setAttribute('cy', y);
+        trail.setAttribute('points', path(seen));
+        if (k < 1) { requestAnimationFrame(frame); return; }
+        marks[i].style.display = '';
+        setTimeout(() => step(i + 1), 450);
+      };
+      requestAnimationFrame(frame);
+    };
+    step(0);
   };
   svg.highlight = (i) => svg.querySelectorAll('[data-i]').forEach((n) => n.classList.toggle('hi', Number(n.dataset.i) === i));
   svg.setBanner = (text) => { if (banner.textContent !== text) banner.textContent = text; };

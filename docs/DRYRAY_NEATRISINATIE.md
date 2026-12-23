@@ -22,6 +22,17 @@ Fiziskie testi F1–F14 ([testu plāns](DRYRAY_TEST_PLAN.md)) **vēl nav veikti*
 
 **Jāņa praktiskā pārbaude testa vidē (0.21.0, 2026-12-23) nav izturēta:** mirgoja pirms BOOT, kameras video bija melns, nevarēja izvēlēties kameru. Labojumi ir 0.21.1 un jāpārbauda atkārtoti ([saraksts](DRYRAY_SASKARNE_SALIDZINAJUMS.md), 7. sadaļa). Melnā video cēlonis nav zināms: vajag kameras modeli, vai tā rāda attēlu Windows „Kamera” programmā, un vai melns attēls paliek pēc 0.21.1.
 
+**Atklāti pēc pārbaudes ar web kameru (0.21.1, 2026-12-23; [saraksts](DRYRAY_SASKARNE_SALIDZINAJUMS.md), 8. sadaļa).** Visi maina uztveršanu vai kalibrāciju, tāpēc bez Jāņa lēmuma nav mainīti. Plānā tie ietilpst [posmā 11](uzdevumi/11_testesana.md); priekšlikums ir tos darīt agrāk, atsevišķā PR pirms 03. posma.
+
+| Nr. | Kas | Ko prasa labojums | Risks |
+|---|---|---|---|
+| P5 | „Pārāk gaišs fons” pēc auto kalibrācijas (K4) | Pareiza procentile `engine/laser.js`, jaunas etalona vērtības | Mainās slieksnis abiem kameru profiliem. Līdz tam auto kalibrāciju nelietot; atverot vingrinājumu no jauna, tās rezultāts pazūd |
+| P4 | Ekspozīcijas slīdnis web kamerai | Slīdnim jāmaina fiksētā kameras ekspozīcija | Mainās web kameras uzvedība |
+| P10 | Pārkalibrēšana pēc mērķa kustības | Pārrēķins sērijas laikā, kad redzami visi četri kodi ilgāku brīdi | Roka vai lāzers var aizsegt kodu; trīce var mainīt punktus |
+| P11 | Lāzera ceļš pirms šāviena | Dzinējā jāglabā īsa punktu vēsture; vajag nepārtraukti ieslēgtu lāzeru | Ar impulsa lāzeru ceļa nav |
+
+Jautājums Jānim: ko nozīmē „viena kamera ņem vairākus mērķus”?
+
 ## Trāpījumu reģistrācija (K1–K6)
 
 Atrastas ar imitētu kameru. Sīkāk [auditā](DRYRAY_AUDIT.md), labo [posmā 11](uzdevumi/11_testesana.md).

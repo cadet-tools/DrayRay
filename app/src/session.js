@@ -68,7 +68,11 @@ export class Session {
   // Atgriež false, ja sesija aizvērta, kamēr kameras vēl ieslēdzās.
   async start() {
     // Kamēr kameras slēdzas iekšā, neredz iepriekšējā treniņa logus un nevar neko sākt.
-    el('shooterGrid').replaceChildren();
+    const loading = document.createElement('div');
+    loading.className = 'cam-loading cam-loading--grid';
+    loading.innerHTML = '<span data-i18n="cam.waiting"></span><i aria-hidden="true"></i>';
+    put(loading.firstChild, 'cam.waiting');
+    el('shooterGrid').replaceChildren(loading);
     this._updateGlobalButtons();
     await this._createCameras();
     if (this._closed) return false;
@@ -169,6 +173,8 @@ export class Session {
     const bad = this.cameras.find((c) => c.error);
     if (bad) return [bad.retrying ? 'status.reconnecting' : bad.error, bad.retrying ? '' : 'bad'];
     if (this.cameras.some((c) => c.dark)) return ['cam.black', 'bad'];
+    const problem = list.find((s) => s.targetProblem);
+    if (problem) return [problem.targetProblem === 'moved' ? 'status.targetMoved' : 'status.targetLost', 'bad'];
     if (count('isPaused')) return ['status.paused', 'warn'];
     const done = count('isDone');
     if (count('isLive')) return done ? ['status.liveDone', 'live', { n: done, of }] : ['status.live', 'live'];
@@ -302,6 +308,9 @@ export class Session {
   setDeltaMargin(v) {
     this.settings.deltaMargin = Math.max(0, Math.round(v));
   }
+
+  // Ja web kameras ekspozīciju izdevās fiksēt, programmatūras slīdnis neko nemaina (setExposureGain).
+  get exposureFixed() { return this.cameraProfile !== 'ir' && this.cameras.some((c) => c.manualLocked); }
 
   async autoCalibrateCamera(onStatus) {
     return runAutoCalibration(this, onStatus);
@@ -445,7 +454,7 @@ export class Session {
     for (const s of this.shooters) s.update();
 
     // Mērķis atrasts vai pazudis: statusu atjauno tikai tad, ja kāds stāvoklis mainījies.
-    const states = this.shooters.map((s) => s.state + s.mode + s.camera.dark).join() + opencvState();
+    const states = this.shooters.map((s) => s.state + s.mode + s.camera.dark + s.targetProblem).join() + opencvState();
     if (states !== this._shownStates) { this._shownStates = states; this.refreshStatus(); }
   }
 }

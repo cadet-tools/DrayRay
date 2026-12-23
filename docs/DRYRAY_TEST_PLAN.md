@@ -117,8 +117,9 @@ Vēl nav veikts. Lāzers nav vajadzīgs.
 | Datums | Versija | Kas pārbaudīja | Rezultāts |
 |---|---|---|---|
 | 2026-12-23 | 0.21.0, Cloudflare testa vide | Jānis, īsta kamera | Nav izturēts: mirgošana pirms BOOT, melns video, nav kameras izvēles. Trāpījumus nevarēja pārbaudīt ([J1–J3](DRYRAY_SASKARNE_SALIDZINAJUMS.md)) |
+| 2026-12-23 | 0.21.1, Cloudflare testa vide | Jānis, web kamera Logi C270, sarkans lāzers | Daļēji: kamera, sarkanā lāzera uztveršana, „Kamera / Grafiskais” un kalibrācija strādāja; atrasti P1–P11 ([saraksts](DRYRAY_SASKARNE_SALIDZINAJUMS.md), 8. sadaļa). Kopumā vēl nav izturēts |
 
-Pēc 0.21.1 jāatkārto: J1–J3, tad kameras skats sērijas laikā ar lāzeru.
+Jāatkārto ar 0.21.2: P1–P3, P6–P9, P11. Ar ELP global shutter kameru vēl nav pārbaudīts.
 
 ### Agrākā pieredze pēc Jāņa vārdiem
 

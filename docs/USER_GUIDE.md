@@ -1,6 +1,6 @@
 # DRYRAY user guide
 
-For version 0.21.1. [Latviski](LIETOTAJA_INSTRUKCIJA.md)
+For version 0.21.2. [Latviski](LIETOTAJA_INSTRUKCIJA.md)
 
 > On the first start the app asks who is training. A short guide is also in the app: **Menu → Help**.
 
@@ -54,7 +54,9 @@ Sections marked **In development** do not work yet; the app says so when you ope
 2. Watch the short safety animation and press **I understand and confirm**.
 3. Allow the camera and point it so that the whole sheet is visible. When **The camera sees the target** appears, press **Start**. If you like, press **Check the laser** first. If the computer has several cameras, pick the right one in the **Camera** list. If the picture is black, check the lens cover and that no other program is using the camera.
 4. After the countdown 3, 2, 1 there is a longer signal, and you can shoot. The screen shows the camera picture with the target and the points; **Graphic** shows a drawn target instead. **Pause** holds the series, **Stop** ends it, **Restart** starts over.
-5. After the last shot you see the points, hits, motion lines, group size and times. **Again** repeats the same task, **To start** closes the training.
+5. After the last shot you see the points, hits, motion lines, group size and times. **Replay shots** shows the laser path after each shot. **Again** repeats the same task, **Another exercise** opens the list, **To start** closes the training.
+
+If the app says the target is lost or has moved, show all four codes to the camera; after a move, stop the series and start again. To train with a friend, choose **Train together with friends** on the start screen and the number of people; everyone needs their own target in the camera view.
 
 ![Training](ekranuznemumi/0.21.1_trenins.jpg)
 

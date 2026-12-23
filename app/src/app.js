@@ -1,6 +1,6 @@
 // Ieejas punkts: saista sākuma ekrānu, treniņa sesiju, iestatījumu paneli un taustiņus.
 import { TARGET_CONFIG } from './config.js';
-import { el } from './dom.js';
+import { el, onChoice } from './dom.js';
 import { confirmAction, dialogOpen, setStatus, toast } from './ui.js';
 import { initLang, onLang, put, putRaw } from './i18n.js';
 import { audio } from './audio.js';
@@ -245,7 +245,7 @@ const solo = new SoloView({
     // Logs, ko šajā skatā paslēpj, nedrīkst palikt pilnekrānā.
     const hidden = view === 'result' || (view === 'train' && el('app').dataset.feed === 'graphic');
     if (hidden && document.fullscreenElement?.classList.contains('shooter')) document.exitFullscreen().catch(() => {});
-    put(el('backLabel'), view === 'start' ? 'solo.allExercises' : 'common.toStart');
+    put(el('backLabel'), 'solo.allExercises');
   }
 });
 watchGroup(() => session);
@@ -254,6 +254,7 @@ const renderCameraPicks = cameraPicks({
   onPick(slots, deviceId) {
     for (const slot of slots) state.deviceIds[slot] = deviceId;
     persist();
+    if (session) panel.showSettings(session.settings);
   }
 });
 initFeed({ saved, store });
@@ -278,7 +279,8 @@ async function keepAwake() {
 }
 function letSleep() { wakeLock?.release(); wakeLock = null; }
 
-async function launch(isSolo) {
+// friends: individuālajā vidē „kopā ar draugiem” — tik daudz logu pie vienas kameras, bez nodarbības soļiem.
+async function launch(isSolo, friends = 0) {
   audio.resume();
   audio.click();
   const no = ++launchNo;
@@ -289,8 +291,8 @@ async function launch(isSolo) {
     solo.open(ex, true);
     showSoloTexts();
   } else {
-    putRaw(el('appTitle'), exerciseName(ex, state.shotCount));
-    put(el('backLabel'), 'common.toStart');
+    putRaw(el('appTitle'), exerciseName(ex, friends ? shotsFor(ex, state.shotCount) : state.shotCount));
+    put(el('backLabel'), role() === 'instructor' ? 'common.toStart' : 'solo.allExercises');
   }
   focusScreen('app');
   setStatus(el('appStatus'), 'status.starting');
@@ -298,13 +300,13 @@ async function launch(isSolo) {
   if (!history.state?.training) history.pushState({ training: true }, '');
 
   // Vairākām kamerām vajag konkrētas ierīces, citādi visas vietas atvērtu vienu un to pašu.
-  if (!isSolo && state.cameraCount > 1 && !state.devices.length) await menu.findCameras();
+  if (!isSolo && !friends && state.cameraCount > 1 && !state.devices.length) await menu.findCameras();
   if (no !== launchNo) return;
   persist();
 
   const { detectionMode, cameraProfile, names, deviceIds } = state;
   const scored = ex.scored;
-  const shotCount = isSolo ? shotsFor(ex, state.shotCount) : state.shotCount;
+  const shotCount = isSolo || friends ? shotsFor(ex, state.shotCount) : state.shotCount;
   const common = {
     deviceIds, shotCount, detectionMode, cameraProfile,
     onFinish(shooter) {
@@ -313,7 +315,8 @@ async function launch(isSolo) {
   };
   const current = new Session(isSolo
     ? { ...common, solo: true, shooterCount: 1, cameraCount: 1, names: [''] }
-    : { ...common, shooterCount: state.shooterCount, cameraCount: state.cameraCount, names: names.slice() });
+    : friends ? { ...common, shooterCount: friends, cameraCount: 1, names: [] }
+      : { ...common, shooterCount: state.shooterCount, cameraCount: state.cameraCount, names: names.slice() });
   session = current;
   // Publiskā demonstrācija pēc šī zina, cik mērķu zīmēt imitētajā attēlā.
   document.body.dataset.shooters = String(current.setup.shooterCount);
@@ -335,6 +338,17 @@ el('launchBtn').addEventListener('click', async () => {
   if (launching || !menu.safetyDone) return;
   launching = true;
   try { await launch(false); } finally { launching = false; }
+});
+
+onChoice('soloTogether', 'n', async (n) => {
+  if (launching || !session?.setup.solo || session.isBusy || !el('soloSafe').checked) return;
+  launching = true;
+  try {
+    session.teardown();
+    session = null;
+    solo.close();
+    await launch(false, Number(n));
+  } finally { launching = false; }
 });
 
 // Atgriež izvēlnē. false, ja lietotājs izvēlas palikt notiekošā sērijā.
@@ -427,7 +441,7 @@ el('eduBackBtn').addEventListener('click', async () => {
 
 el('backBtn').addEventListener('click', () => {
   audio.click();
-  go(session?.setup.solo && el('app').dataset.view === 'start' ? 'vingrinajumi' : '');
+  go(role() === 'instructor' ? '' : 'vingrinajumi'); // individuāli: uz nākamo uzdevumu, nevis sākumu
 });
 
 const WORK = {

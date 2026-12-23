@@ -38,6 +38,7 @@ export class SoloView {
     on('trainRetry', (s, sh) => s.retryCamera(sh.camera));
     on('trainRestart', (s, sh) => sh._requestRestart());
     on('resultTraces', () => { this.traces = !this.traces; this.key = ''; });
+    on('resultReplay', (s, sh) => this.result.play(sh.shots, (i) => this._highlight?.(i)));
     on('resultAgain', (s, sh) => {
       // Tas pats uzdevums: drošības animāciju neatkārto.
       sh.restart();
@@ -76,11 +77,12 @@ export class SoloView {
     this._setView(view);
 
     const safe = el('soloSafe').checked;
-    const found = !!shooter.H && shooter.camera.ready;
+    const found = !!shooter.H && shooter.camera.ready && !shooter.targetProblem;
     const start = el('soloStart');
     start.disabled = !safe || !found || running;
     put(start, !safe ? 'solo.needSafety' : !found ? 'solo.needTarget' : 'one.start');
     el('soloTest').disabled = !found;
+    el('soloTogether').querySelectorAll('button').forEach((b) => { b.disabled = !safe || running; });
     put(el('soloTest'), state === 'armed' ? 'win.testOff' : 'solo.test');
 
     // Gaismas rādītājs: kameras skatā tas ir uz attēla, grafiskajā — blakus.
@@ -88,7 +90,7 @@ export class SoloView {
       ? [...shooter.lightHud.children].map((n) => n.textContent).filter(Boolean).join(' · ') : '';
     if (el('trainLight').textContent !== light) el('trainLight').textContent = light;
 
-    const key = [view, state, shots.length, shooter.prepShots.length, shooter.shotCount, shooter.countLabel, shooter.camera.error, this.traces, document.documentElement.lang].join('|');
+    const key = [view, state, shots.length, shooter.prepShots.length, shooter.shotCount, shooter.countLabel, shooter.camera.error, shooter.targetProblem, this.traces, document.documentElement.lang].join('|');
     if (key === this.key) return;
     this.key = key;
     if (view === 'start') this._renderTest(shooter);
@@ -141,8 +143,9 @@ export class SoloView {
     put(el('trainStop'), scored ? 'one.stop' : 'solo.finish');
     const error = shooter.camera.error;
     const note = el('trainNote');
-    note.className = `status ${error ? 'bad' : paused ? 'warn' : 'live'}`;
-    put(note, error || (paused ? 'status.paused' : shooter.state === 'countdown' ? 'status.countdown' : 'status.live'));
+    const problem = shooter.targetProblem && `status.target${shooter.targetProblem === 'moved' ? 'Moved' : 'Lost'}`;
+    note.className = `status ${error || problem ? 'bad' : paused ? 'warn' : 'live'}`;
+    put(note, error || problem || (paused ? 'status.paused' : shooter.state === 'countdown' ? 'status.countdown' : 'status.live'));
     el('trainRetry').classList.toggle('hidden', !error);
   }
 
@@ -156,7 +159,7 @@ export class SoloView {
     put(el('resultTime'), 'score.timeTotal', { s: num(shots.reduce((s, x) => s + (x.time || 0), 0), 2) });
     el('resultFree').classList.toggle('hidden', scored);
     el('resultPointsHead').classList.toggle('hidden', !scored);
-    const highlight = (i) => {
+    const highlight = this._highlight = (i) => {
       this.result.highlight(i);
       [...el('resultRows').children].forEach((row, n) => row.classList.toggle('hi', n === i));
     };

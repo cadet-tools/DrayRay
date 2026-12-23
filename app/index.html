@@ -510,6 +510,11 @@
     <button type="button" class="go" id="soloStart"></button>
     <button type="button" id="soloTest" data-i18n-attr="title:win.testTitle"></button>
     <div id="soloCameras" class="camera-picks"></div>
+    <div class="together">
+      <h3 data-i18n="solo.together"></h3>
+      <div class="choices" id="soloTogether" role="group" data-i18n-attr="aria-label:solo.together"><button type="button" data-n="2">2</button><button type="button" data-n="3">3</button><button type="button" data-n="4">4</button></div>
+      <p class="hint" data-i18n="solo.togetherHint"></p>
+    </div>
     <div class="choices feed-choice" id="feedSolo" role="group" data-i18n-attr="aria-label:feed.label"><button type="button" data-feed="camera" data-i18n="feed.camera"></button><button type="button" data-feed="graphic" data-i18n="feed.graphic"></button></div>
     <div id="soloTestScore" class="test-score hidden">
       <p><b id="testCount"></b> <span id="testSum"></span></p>
@@ -543,8 +548,8 @@
       <p id="resultTime"></p>
       <p id="resultGroup" class="hidden"></p>
       <p id="resultMissed" class="result-missed hidden"></p>
-      <div class="result-tools"><button type="button" id="resultTraces" aria-pressed="true"></button><button type="button" class="page-full" data-page-full><svg class="ic" aria-hidden="true"><use href="#ic-full"/></svg><span data-i18n="menu.fullscreen"></span></button></div>
-      <div class="stage-actions"><button type="button" class="go" id="resultAgain" data-i18n="solo.again"></button><a class="btn-link" href="#/" data-route="" data-i18n="common.toStart"></a></div>
+      <div class="result-tools"><button type="button" id="resultReplay" data-i18n="solo.replay"></button><button type="button" id="resultTraces" aria-pressed="true"></button><button type="button" class="page-full" data-page-full><svg class="ic" aria-hidden="true"><use href="#ic-full"/></svg><span data-i18n="menu.fullscreen"></span></button></div>
+      <div class="stage-actions"><button type="button" class="go" id="resultAgain" data-i18n="solo.again"></button><a class="btn-link" href="#/vingrinajumi" data-route="vingrinajumi" data-i18n="solo.another"></a><a class="btn-link" href="#/" data-route="" data-i18n="common.toStart"></a></div>
     </div>
   </section>
 
@@ -586,7 +591,7 @@
         <div class="field">
           <div class="field-top"><label for="exposure" data-i18n="set.exposure"></label><output for="exposure"><span id="expV">100</span>%</output></div>
           <input type="range" id="exposure" min="50" max="180" value="100" step="5">
-          <p class="hint" data-i18n="set.exposureHint"></p>
+          <p class="hint" id="exposureHint" data-i18n="set.exposureHint"></p>
         </div>
         <div class="field" id="irChannelField">
           <h3 data-i18n="set.irChannel"></h3>

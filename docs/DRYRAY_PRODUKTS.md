@@ -37,6 +37,8 @@ Viesa režīma nav. Vidi izvēlas ekrānā „Kas trenējas?”.
 | Taktiskie: šaut / nešaut, secība | Pareizos mērķus, kļūdas, laiku |
 | Trase | Visu pa vairākām vietām |
 
+Individuāli var trenēties arī ar draugu (2–4, katram savs mērķis, viena kamera).
+
 **Dueļi (2–4, katram savs mērķis)**
 
 | Duelis | Uzvar | Ja vienādi |

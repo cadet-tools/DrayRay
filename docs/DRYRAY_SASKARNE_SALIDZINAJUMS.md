@@ -127,3 +127,36 @@ Turklāt **neviena uztveršanas funkcija šajā versijā nav pārbaudīta ar īs
 Automātiskie testi lieto imitētu kameru un pierāda tikai programmas gaitu. Tie neapliecina, ka īsta kamera dod attēlu vai ka trāpījumus uztver.
 
 B kategorijas funkcijas (S1–S8, S10, S13, T5, I5) un izvēle «Kamera / Grafiskais» ir atjaunotas 0.21.1, pārbaudītas tikai ar imitētu kameru.
+
+## 8. Jāņa praktiskā pārbaude ar web kameru (0.21.1, testa vide)
+
+2026-12-23. Web kamera Logi C270, sarkans lāzers, seši ekrānuzņēmumi. Fiziskā pārbaude **vēl nav izturēta**. ELP global shutter (IR) kamera vēl nav pārbaudīta.
+
+### Kas strādāja
+
+| Konstatējums | Piezīme |
+|---|---|
+| Kamera darbojas | J2 (melns video) neatkārtojās; 0.21.0 cēlonis nav noskaidrots |
+| Sarkano lāzeru uztver | |
+| „Kamera / Grafiskais” pārslēdzas | |
+| Kalibrācija „pagaidām ok” | |
+
+### Kas nestrādāja
+
+| Nr. | Jāņa konstatējums | Cēlonis (pēc koda un ekrānuzņēmumiem) | 0.21.2 |
+|---|---|---|---|
+| P1 | Pēc lāzera pārbaudes sērijā paliek testa punkti | Sagatavošanās punktus nenotīrīja | Labots |
+| P2 | Viena šāvēja skats nesakārtots | Platā ekrānā sānu kolonna bez platuma ierobežojuma | Labots |
+| P3 | Navigācija uzreiz met uz sākumu | Augšējā poga veda uz sākumlapu | Labots |
+| P4 | Šķiet, ka automātika un kameras iestatījumi (fons u.c.) nedarbojas | Ekspozīcijas slīdnis web kamerai ar fiksētu ekspozīciju neko nedara; „Rezerves” sliekšņi neietekmē galveno detektoru (K5, K6) | Slīdnis izslēgts un paskaidrots. Vai to padarīt strādājošu, jālemj |
+| P5 | Pēc auto kalibrācijas „Pārāk gaišs fons” | K4: aprēķinā `p95` ir 5. procentile, tāpēc slieksnis un ekspozīcijas mērķis ir nepareizi | Nav labots (maina uztveršanu) |
+| P6 | Individuāli nevar trenēties ar draugu | Vairāki šāvēji bija tikai instruktora vidē (S11) | Pievienots |
+| P7 | Kamerai pieslēdzoties nav ielādes joslas | | Pievienots |
+| P8 | Dzīvajā skatā nav trāpījumu numuru | | Pievienoti |
+| P9 | Pazūdot mērķim, to nerāda un paliek viltus forma | Tiek paturēta pēdējā homogrāfija | Brīdinājums un atzīmēta vecā robeža |
+| P10 | Pēc mērķa kustības jaunu kalibrāciju neaprēķina | Atskaites un sērijas laikā kalibrācija ir iesaldēta | Tikai brīdinājums; pārrēķins maina uztveršanu |
+| P11 | Nav pilna šāviena cikla animācijas, ir tikai līnija | Ieraksta tikai trāpījumu un līdz 1,2 s pēc tā | „Atskaņot šāvienus” rezultātā; ceļš pirms šāviena prasa izmaiņas dzinējā |
+
+**Neskaidrs:** „viena kamera ņem vairākus mērķus” (uzslava vai kļūda), jājautā Jānim.
+
+Ekrānuzņēmumā redzams arī 0 punktu šāviens kadra stūrī; vai tas ir viltus šāviens, nav apstiprināts.
