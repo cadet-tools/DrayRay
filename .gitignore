@@ -26,3 +26,5 @@ tests/audits/sheet*.png
 *.7z
 *.zip
 _site/
+dist-test/
+.wrangler/

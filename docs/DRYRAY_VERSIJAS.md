@@ -2,7 +2,7 @@
 
 ## Aktīvā versija
 
-**0.20.1**, mape `app/`. Tā ir vienīgā vieta, kur notiek izstrāde. Numuru rāda kājene.
+**0.20.2**, mape `app/`. Tā ir vienīgā vieta, kur notiek izstrāde. Numuru rāda kājene.
 
 Atjaunošanas punkti: `main` ieraksts `52cf93d` (0.19.0), `4e19616` (0.18.0), `240e7fb` (0.17.0, Jāņa apstiprināta), `fd45780` (0.16.0, Jāņa apstiprināta), `e71e888` (0.15.0, Jāņa apstiprināta), `6a39011` (0.14.0, apstiprinātais dizains), zars `atjaunosana-v0.13.0` (pirms saskarnes maiņas) un `audits-sakumstavoklis-2026-12-22` (neskarta D3).
 
@@ -32,7 +32,8 @@ Laiki ir pēc Latvijas laika, no failu saglabāšanas datumiem. Vēsturisko mapj
 | 0.18.0 | – | 2026-12-23 | `app/` | – | Produkta platforma |
 | 0.19.0 | – | 2026-12-23 | `app/` | – | Uztveršanas dzinējs atsevišķi |
 | 0.20.0 | – | 2026-12-23 | `app/` | – | Jauna saskarne un nosaukums DRYRAY, skat. [izmaiņu žurnālu](../CHANGELOG.md) |
-| **0.20.1** | – | 2026-12-23 | `app/` | – | Saskarnes labojumi pēc manuālās pārbaudes, skat. [izmaiņu žurnālu](../CHANGELOG.md) |
+| 0.20.1 | – | 2026-12-23 | `app/` | – | Saskarnes labojumi pēc manuālās pārbaudes, skat. [izmaiņu žurnālu](../CHANGELOG.md) |
+| **0.20.2** | – | 2026-12-23 | `app/` | – | Cloudflare testa un publiskā vide, skat. [izmaiņu žurnālu](../CHANGELOG.md) |
 
 P3 un P4 ir divi atsevišķi virzieni no vienas dienas: P4 mapē ir P2 fails (`original_treninsapp.html`, saturs identisks), nevis P3 kods. Tālākā līnija turpinās no P4.
 

@@ -2,6 +2,18 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
+## [0.20.2] – 2026-12-23
+
+Infrastruktūra. Programmas uzvedība, trāpījumu uztveršana un punktu skaitīšana nav mainīta.
+
+### Pievienots
+
+- Cloudflare Workers vides: privāta testa vide ar piekļuves frāzi un publiskā demonstrācija ([apraksts](docs/DRYRAY_CLOUDFLARE.md)). GitHub Pages pagaidām paliek.
+
+### Mainīts
+
+- Testu ekrānuzņēmumus saglabā tikai pēc kļūdas un 2 dienas.
+
 ## [0.20.1] – 2026-12-23
 
 Saskarnes labojumi pēc Jāņa manuālās pārbaudes. Trāpījumu uztveršana un punktu skaitīšana nav mainīta. Pārbaudīts ar imitētu kameru un pārlūka emulāciju, ne ar īstu iPhone.
