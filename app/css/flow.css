@@ -156,10 +156,10 @@ div.ex-card.selected{border:3px solid var(--ink)}
 #app[data-view=start]{grid-template:"bar bar" auto "grid side" minmax(0,1fr) "status side" auto / minmax(0,1.1fr) minmax(280px,.9fr);column-gap:24px}
 #app[data-view=start] #soloSide{grid-area:side;display:flex;flex-direction:column;justify-content:center;gap:14px;min-height:0;overflow-y:auto}
 #app[data-view=start] #shooterGrid{--row:minmax(220px,1fr)}
-#app[data-view=start] .shooter{border-width:1px}
-#app[data-view=start] .shooter-body{grid-template:"head" auto "view" minmax(0,1fr) / minmax(0,1fr)}
-#app[data-view=start] .shooter-head{justify-content:flex-end}
-#app[data-view=start] .shooter :is(.badge,.who,.side){display:none}
+#app:is([data-view=start],[data-view=train]) .shooter:not(:fullscreen){border-width:1px}
+#app:is([data-view=start],[data-view=train]) .shooter:not(:fullscreen) .shooter-body{grid-template:"head" auto "view" minmax(0,1fr) / minmax(0,1fr)}
+#app:is([data-view=start],[data-view=train]) .shooter:not(:fullscreen) .shooter-head{justify-content:flex-end}
+#app:is([data-view=start],[data-view=train]) .shooter:not(:fullscreen) :is(.badge,.who,.side){display:none}
 #soloSide h2{font-size:30px}
 #soloSide p{font-size:16px}
 .safe-check{font-weight:500}
@@ -204,6 +204,29 @@ div.ex-card.selected{border:3px solid var(--ink)}
 .result-table th:first-child,.result-table td:first-child{text-align:left}
 .result-table th{color:var(--muted);font-weight:500}
 
+/* „Kamera / Grafiskais”: kameras skatā sērijas laikā attēla vietā ir dalībnieka logs ar kameru. */
+.feed-choice{flex:none;grid-auto-columns:minmax(96px,max-content);justify-content:start}
+#feedHead{display:none}
+@media (min-width:1101px){#app[data-view=group] #feedHead{display:grid}}
+#app[data-view=train][data-feed=camera]{grid-template:"grid side" minmax(0,1fr) / minmax(0,1.6fr) minmax(280px,1fr);column-gap:clamp(16px,3vw,40px)}
+#app[data-view=train][data-feed=camera] #shooterGrid{display:grid;--row:minmax(220px,1fr)}
+#app[data-view=train][data-feed=camera] #trainView{grid-area:side;grid-template-columns:minmax(0,1fr)}
+#app[data-view=train][data-feed=camera] .stage-target{display:none}
+.train-light{color:var(--muted);font-size:14px}
+.train-light:empty{display:none}
+.page-full{align-self:flex-start}
+.test-score{display:grid;gap:8px}
+.test-score ol{max-height:140px;overflow:auto;margin:0;padding:0;list-style:none;color:var(--muted);font-variant-numeric:tabular-nums}
+.result-tools{display:flex;flex-wrap:wrap;gap:10px}
+.result-missed{color:#ff8c69}
+.result-table tr.hi{background:var(--surface-2)}
+.dt-connect{fill:none;stroke:#2e9f78;stroke-width:3;opacity:.6}
+.dt-trace{fill:none;stroke:#ff8c00;stroke-width:6;stroke-linejoin:round;stroke-linecap:round}
+.dt-trace.hi{stroke:#ff2244;stroke-width:9}
+.dt-shot.hi circle{fill:#ff3b30;stroke:#fff}
+.dt-shot.miss circle{stroke-dasharray:8 6}
+.dt-banner{font:600 150px var(--display);fill:var(--go);stroke:#061014;stroke-width:8;paint-order:stroke;text-anchor:middle;dominant-baseline:central}
+
 /* Panelis blakus tikai platā ekrānā; šaurākā tas ir virs satura (app.css). */
 @media (min-width:1101px){
   #app.with-drawer{grid-template:"bar bar" auto "status drawer" auto "grid drawer" minmax(0,1fr) "ctl drawer" auto / minmax(0,1fr) 340px}
@@ -230,6 +253,11 @@ div.ex-card.selected{border:3px solid var(--ink)}
   #app:is([data-view=start],[data-view=train],[data-view=result]){height:auto;min-height:100dvh}
   #app[data-view=start],#app[data-view=start].with-drawer{grid-template:"bar" auto "grid" clamp(170px,calc(100dvh - 430px),42dvh) "status" auto "side" auto "drawer" auto / minmax(0,1fr)}
   #app[data-view=start] #shooterGrid{--row:100%}
+  #app[data-view=train][data-feed=camera]{grid-template:"grid" auto "side" auto / minmax(0,1fr)}
+  #app[data-view=train][data-feed=camera] #shooterGrid{--row:auto}
+  #app[data-view=train] .view-target{height:clamp(220px,40dvh,420px)}
+  #app[data-view=train] .stage-actions{position:sticky;bottom:0;z-index:2;padding:8px 0;background:var(--bg)}
+  #app[data-view=train] .stage-actions>*{flex:1 1 90px}
   #app[data-view=train] #trainView,#app[data-view=result] #resultView{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto;align-content:start;gap:12px}
   .stage-target{container-type:inline-size}
   .stage-target>div{width:min(100cqw,max(180px,calc(100dvh - 350px)));height:min(100cqw,max(180px,calc(100dvh - 350px)))}

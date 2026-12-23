@@ -54,6 +54,7 @@ export function cleanSaved(raw) {
       volume: num(u.volume, 0, 100),
       muted: typeof u.muted === 'boolean' ? u.muted : undefined,
       guides: typeof u.guides === 'boolean' ? u.guides : undefined,
+      feed: one(u.feed, ['camera', 'graphic']),
       appMode: one(u.appMode, ['training', 'edu'])
     }),
     // Izglītība: tikai izvēles, nekad skolēnu rezultāti. Aktivitātes glabā edu/library.js.

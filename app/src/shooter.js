@@ -977,12 +977,14 @@ export class Shooter {
     ctx.beginPath();
     quad.forEach((p, i) => (i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)));
     ctx.closePath();
-    ctx.fillStyle = this._accentRGBA(0.10);
+    // Zilgans caurspīdīgs pildījums: redzams, kur programma domā, ka mērķis atrodas.
+    ctx.fillStyle = 'rgba(40,130,255,.22)';
     ctx.fill();
     ctx.strokeStyle = this._accentRGBA(0.9);
     ctx.lineWidth = Math.max(1.5, this.canvas.width / 300);
     ctx.stroke();
     ctx.restore();
+    this._drawOrientation(ctx);
 
     // Projicētie gredzeni (apļi ap mērķa centru 0.5, A/2) — šāvēja krāsā.
     ctx.save();
@@ -998,6 +1000,34 @@ export class Shooter {
       }
       ctx.stroke();
     }
+    ctx.restore();
+  }
+
+  // Kur kalibrētajam taisnstūrim ir augša: tumšāka josla, bulta un uzraksts.
+  _drawOrientation(ctx) {
+    const A = this._aspect;
+    const shape = (points) => {
+      ctx.beginPath();
+      points.forEach(([u, v], i) => {
+        const p = this._unitToCanvas(u, v);
+        if (i) ctx.lineTo(p.x, p.y); else ctx.moveTo(p.x, p.y);
+      });
+      ctx.closePath();
+      ctx.fill();
+    };
+    ctx.save();
+    ctx.fillStyle = 'rgba(40,130,255,.45)';
+    shape([[0, 0], [1, 0], [1, A * 0.05], [0, A * 0.05]]);
+    ctx.fillStyle = 'rgba(150,200,255,.95)';
+    shape([[0.5, A * 0.065], [0.56, A * 0.115], [0.44, A * 0.115]]);
+    const p = this._unitToCanvas(0.5, A * 0.145);
+    ctx.font = `600 ${Math.max(10, this.canvas.width / 55)}px Inter, sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = 'rgba(5,20,45,.85)';
+    ctx.strokeText(t('win.top'), p.x, p.y);
+    ctx.fillText(t('win.top'), p.x, p.y);
     ctx.restore();
   }
 

@@ -2,7 +2,8 @@
 // Uztveršanu un punktus dara Session/Shooter; šeit tikai rāda to datus.
 import { TARGET_CONFIG } from '../config.js';
 import { el } from '../dom.js';
-import { num, put, putRaw } from '../i18n.js';
+import { num, put, putRaw, t } from '../i18n.js';
+import { groupStats } from '../scoring.js';
 import { audio } from '../audio.js';
 import { targetSvg } from './targetSvg.js';
 
@@ -16,6 +17,7 @@ export class SoloView {
     this.key = '';
     this.train = targetSvg(TARGET_CONFIG);
     this.result = targetSvg(TARGET_CONFIG);
+    this.traces = true;
     el('trainTarget').append(this.train);
     el('resultTarget').append(this.result);
 
@@ -34,6 +36,8 @@ export class SoloView {
       if (!sh.shots.length) sh.restart();
     });
     on('trainRetry', (s, sh) => s.retryCamera(sh.camera));
+    on('trainRestart', (s, sh) => sh._requestRestart());
+    on('resultTraces', () => { this.traces = !this.traces; this.key = ''; });
     on('resultAgain', (s, sh) => {
       // Tas pats uzdevums: drošības animāciju neatkārto.
       sh.restart();
@@ -79,11 +83,36 @@ export class SoloView {
     el('soloTest').disabled = !found;
     put(el('soloTest'), state === 'armed' ? 'win.testOff' : 'solo.test');
 
-    const key = [view, state, shots.length, shooter.shotCount, shooter.countLabel, shooter.camera.error, document.documentElement.lang].join('|');
+    // Gaismas rādītājs: kameras skatā tas ir uz attēla, grafiskajā — blakus.
+    const light = el('app').dataset.feed === 'graphic' && shooter.lightHud.classList.contains('show')
+      ? [...shooter.lightHud.children].map((n) => n.textContent).filter(Boolean).join(' · ') : '';
+    if (el('trainLight').textContent !== light) el('trainLight').textContent = light;
+
+    const key = [view, state, shots.length, shooter.prepShots.length, shooter.shotCount, shooter.countLabel, shooter.camera.error, this.traces, document.documentElement.lang].join('|');
     if (key === this.key) return;
     this.key = key;
+    if (view === 'start') this._renderTest(shooter);
     if (view === 'train') this._renderTrain(shooter, scored);
     if (view === 'result') this._renderResult(shooter, scored);
+  }
+
+  // „Pārbaudīt lāzeru”: punkti un saraksts arī kā skaitļi, ne tikai uz attēla.
+  _renderTest(shooter) {
+    const list = shooter.prepShots;
+    el('soloTestScore').classList.toggle('hidden', shooter.state !== 'armed');
+    put(el('testCount'), 'score.testShots', { n: list.length });
+    putRaw(el('testSum'), list.length ? `· ${t('score.total')}: ${list.reduce((s, x) => s + x.score, 0)}` : '');
+    el('testChips').replaceChildren(...list.slice(-10).map((shot, i, shown) => {
+      const chip = document.createElement('span');
+      chip.className = 'chip' + (shot.score ? '' : ' miss') + (i === shown.length - 1 ? ' last' : '');
+      chip.textContent = shot.score;
+      return chip;
+    }));
+    el('testRows').replaceChildren(...list.map((shot, i) => {
+      const row = document.createElement('li');
+      row.textContent = `${i + 1}. ${shot.score} · ${num(shot.time || 0, 2)} s`;
+      return row;
+    }).reverse());
   }
 
   _renderTrain(shooter, scored) {
@@ -103,9 +132,9 @@ export class SoloView {
       if (shots[i]) chip.textContent = scored ? shots[i].score : '•';
       return chip;
     }));
-    const counting = shooter.countLabel != null && shooter.countLabel !== 'fire';
+    const counting = shooter.countLabel != null;
     el('trainCount').classList.toggle('hidden', !counting);
-    el('trainCount').textContent = counting ? shooter.countLabel : '';
+    el('trainCount').textContent = !counting ? '' : shooter.countLabel === 'fire' ? t('phase.fire') : shooter.countLabel;
     const paused = shooter.state === 'paused';
     put(el('trainPause'), paused ? 'one.resume' : 'one.pause');
     el('trainPause').disabled = shooter.state === 'countdown';
@@ -127,12 +156,26 @@ export class SoloView {
     put(el('resultTime'), 'score.timeTotal', { s: num(shots.reduce((s, x) => s + (x.time || 0), 0), 2) });
     el('resultFree').classList.toggle('hidden', scored);
     el('resultPointsHead').classList.toggle('hidden', !scored);
+    const highlight = (i) => {
+      this.result.highlight(i);
+      [...el('resultRows').children].forEach((row, n) => row.classList.toggle('hi', n === i));
+    };
     el('resultRows').replaceChildren(...shots.map((shot, i) => {
       const row = document.createElement('tr');
       const cells = [`${i + 1}.`, ...(scored ? [String(shot.score)] : []), `${num(shot.time || 0, 2)} s`];
       row.append(...cells.map((c) => { const td = document.createElement('td'); td.textContent = c; return td; }));
+      row.addEventListener('pointerenter', () => highlight(i));
+      row.addEventListener('pointerleave', () => highlight(-1));
       return row;
     }));
-    this.result.setShots(shots);
+    this.result.setShots(shots, { traces: this.traces, connect: true, onHover: highlight });
+    const group = shots.length >= 2 ? groupStats(shots, TARGET_CONFIG.calibrationWidthCm) : null;
+    el('resultGroup').classList.toggle('hidden', !group);
+    if (group) put(el('resultGroup'), 'solo.group', { mm: group.mm.toFixed(0) });
+    const missed = shots.filter((s) => !s.score).length;
+    el('resultMissed').classList.toggle('hidden', !missed);
+    if (missed) putRaw(el('resultMissed'), `${t('legend.missed', { n: missed })} · ○ 0`);
+    el('resultTraces').setAttribute('aria-pressed', String(this.traces));
+    put(el('resultTraces'), 'solo.traces', { state: t(this.traces ? 'win.on' : 'win.off').toLowerCase() });
   }
 }

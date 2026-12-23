@@ -1,6 +1,8 @@
-// Grupas treniņā sērijas laikā katrā logā kameras attēla vietā rāda digitālo mērķi (maketis 17).
+// Ar izvēli „Grafiskais” grupas sērijas laikā katrā logā kameras attēla vietā rāda digitālo mērķi (maketis 17).
 import { TARGET_CONFIG } from '../config.js';
 import { targetSvg } from './targetSvg.js';
+import { el } from '../dom.js';
+import { t } from '../i18n.js';
 
 export function watchGroup(getSession) {
   const views = new WeakMap();
@@ -17,9 +19,10 @@ export function watchGroup(getSession) {
         views.set(shooter, view);
       }
       // Kameras kļūdas laikā jāredz poga „Atjaunot kameru”.
-      const live = (shooter.isLive || shooter.isPaused) && !shooter.camera.error;
+      const live = el('app').dataset.feed === 'graphic' && (shooter.isLive || shooter.isPaused) && !shooter.camera.error;
       view.svg.classList.toggle('hidden', !live);
       if (!live) { view.n = -1; continue; }
+      view.svg.setBanner(shooter.countLabel === 'fire' ? t('phase.fire') : '');
       if (view.n !== shooter.shots.length) { view.n = shooter.shots.length; view.svg.setShots(shooter.shots); }
     }
   };

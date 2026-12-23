@@ -2,6 +2,21 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
+## [0.20.3] – 2026-12-23
+
+02. posma labojumi: atgriež sākotnējās versijas funkcijas, kas pārbūvē bija pazudušas ([salīdzinājums](docs/DRYRAY_SASKARNE_SALIDZINAJUMS.md), B kategorija). Trāpījumu uztveršana un punktu skaitīšana nav mainīta. Pārbaudīts ar imitētu kameru, ne ar īstu kameru un lāzeru.
+
+### Atjaunots
+
+- Izvēle „Kamera / Grafiskais”, noklusējums ir kameras skats. Sērijas laikā atkal redz dzīvu kameras attēlu ar robežu, gredzeniem, kodiem, riska masku, uztvertā punkta apli un kustības līnijām.
+- Gaismas rādītājs vienmēr redzams; „UGUNI!” uz ekrāna.
+- Individuālajā rezultātā kustības līnijas, līnija starp trāpījumiem, grupas izmērs mm, šāviena izcelšana un garām šāvienu skaits.
+- Lāzera pārbaudē punktu skaitļi un saraksts; „Restartēt” sērijas laikā; pilnekrāns sērijā un rezultātā; iestatījumu panelis aizveras, klikšķinot ārpus tā.
+
+### Pievienots
+
+- Kalibrētajam mērķim zilgans caurspīdīgs pildījums un augšas atzīme (josla, bulta, „AUGŠA”).
+
 ## [0.20.2] – 2026-12-23
 
 Infrastruktūra. Programmas uzvedība, trāpījumu uztveršana un punktu skaitīšana nav mainīta.

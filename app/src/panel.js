@@ -31,6 +31,13 @@ export class SettingsPanel {
       this.toggle(false);
       el('settingsToggle').focus();
     });
+    // Klikšķis ārpus paneļa to aizver (kā sākotnējā versijā). Slīdņa vilkšana ārā no paneļa neskaitās.
+    let startedInside = false;
+    const inside = (e) => e.composedPath().some((n) => n === el('settingsPanel') || n === el('settingsToggle') || n.tagName === 'DIALOG' || n.id === 'toasts');
+    document.addEventListener('pointerdown', (e) => { startedInside = inside(e); });
+    document.addEventListener('click', (e) => {
+      if (this.isOpen && e.isTrusted && !inside(e) && !startedInside) this.toggle(false);
+    });
     TABS.forEach((name, i) => {
       const tab = el(`tab-${name}`);
       tab.addEventListener('click', () => { audio.click(); this.showTab(name); });

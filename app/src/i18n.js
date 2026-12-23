@@ -141,6 +141,13 @@ const TEXTS = {
   'one.resume': ['Turpināt', 'Resume'],
   'one.stop': ['Pārtraukt', 'Stop'],
   'one.restart': ['Restartēt', 'Restart'],
+  'feed.label': ['Treniņa attēls', 'Training view'],
+  'feed.camera': ['Kamera', 'Camera'],
+  'feed.graphic': ['Grafiskais', 'Graphic'],
+  'feed.hint': ['Ko rāda sērijas laikā. Trāpījumu uztveršanu tas nemaina.', 'What is shown during a series. It does not change hit detection.'],
+  'win.top': ['AUGŠA', 'TOP'],
+  'solo.group': ['Grupas izmērs: {mm} mm', 'Group size: {mm} mm'],
+  'solo.traces': ['Kustības līnijas: {state}', 'Motion lines: {state}'],
 
   // --- Kopējais statuss ---
   'status.starting': ['Ieslēdz kameras…', 'Starting cameras…'],

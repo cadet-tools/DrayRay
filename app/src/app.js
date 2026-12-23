@@ -11,6 +11,7 @@ import { addResult } from './results.js';
 import { showSafety } from './flow/safety.js';
 import { SoloView } from './flow/solo.js';
 import { watchGroup } from './flow/groupLive.js';
+import { initFeed } from './flow/feed.js';
 import { Home, WIP_ROUTES, exerciseName } from './flow/home.js';
 import { SettingsPanel } from './panel.js';
 import { loadSaved, save } from './storage.js';
@@ -238,10 +239,22 @@ const solo = new SoloView({
   onView(view) {
     el('app').dataset.view = view;
     if (view !== 'start') panel.toggle(false);
+    // Logs, ko šajā skatā paslēpj, nedrīkst palikt pilnekrānā.
+    const hidden = view === 'result' || (view === 'train' && el('app').dataset.feed === 'graphic');
+    if (hidden && document.fullscreenElement?.classList.contains('shooter')) document.exitFullscreen().catch(() => {});
     put(el('backLabel'), view === 'start' ? 'solo.allExercises' : 'common.toStart');
   }
 });
 watchGroup(() => session);
+initFeed({ saved, store });
+for (const button of document.querySelectorAll('[data-page-full]')) {
+  button.classList.toggle('hidden', !document.fullscreenEnabled);
+  button.addEventListener('click', () => { audio.click(); togglePageFull(); });
+}
+function togglePageFull() {
+  const done = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+  done?.catch(() => {});
+}
 
 // Telefona, planšetes vai tāfeles ekrāns darba laikā nedrīkst nodzist.
 async function keepAwake() {
@@ -520,8 +533,4 @@ else el('intro').remove();
 
 // ---------- Iestatījumu lapa ----------
 el('pageFullBtn').closest('section').classList.toggle('hidden', !document.fullscreenEnabled);
-el('pageFullBtn').addEventListener('click', () => {
-  audio.click();
-  const done = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
-  done?.catch(() => {});
-});
+el('pageFullBtn').addEventListener('click', () => { audio.click(); togglePageFull(); });

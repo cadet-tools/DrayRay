@@ -61,8 +61,16 @@ const G = {
     // Ceļš no starta līdz rezultātam.
     await live(p);
     ok('treniņa skats', await view(p) === 'app:train' && await text(p, '#trainShot') === 'Šāviens 1 no 3', await text(p, '#trainShot'));
+    const seen = () => p.evaluate(() => ['#shooterGrid canvas.view', '#trainTarget'].map((s) => document.querySelector(s).checkVisibility()).join());
+    ok('noklusējums: sērijā redz kameru', await seen() === 'true,false', await seen());
+    await p.click('#feedTrain [data-feed=graphic]');
+    ok('„Grafiskais” sērijā rāda zīmēto mērķi', await seen() === 'false,true', await seen());
+    ok('attēla izvēle saglabāta', await p.evaluate(() => JSON.parse(localStorage.getItem('dryray_settings_v1')).ui.feed === 'graphic'));
+    await p.click('#feedTrain [data-feed=camera]');
     await shot(p); await shot(p, 14);
     ok('punkti skaitās', await text(p, '#trainTotal') === '19', await text(p, '#trainTotal'));
+    await p.click('#trainRestart'); await p.waitForSelector('#confirmDlg[open]'); await p.click('#confirmCancel');
+    ok('„Restartēt” sērijā pārjautā un „Atcelt” saglabā', await view(p) === 'app:train' && await text(p, '#trainTotal') === '19');
     ok('punkti lieli (vismaz 120 px)', await p.$eval('#trainTotal', (e) => parseFloat(getComputedStyle(e).fontSize)) >= 120);
     await p.click('#trainPause'); await shot(p, 23);
     ok('pauzē šāvienu neskaita', await text(p, '#trainTotal') === '19' && await text(p, '#trainPause') === 'Turpināt', await text(p, '#trainTotal'));
@@ -75,6 +83,9 @@ const G = {
     await atView(p, 'app:result');
     ok('rezultāts 10+9+8', await text(p, '#resultTotal') === '27' && await text(p, '#resultOf') === 'no 30', await text(p, '#resultTotal'));
     ok('trīs rindas ar punktiem un laiku', (await p.$$('#resultRows tr')).length === 3);
+    ok('rezultātā grupas izmērs mm', /\d+ mm/.test(await text(p, '#resultGroup')), await text(p, '#resultGroup'));
+    await p.hover('#resultRows tr:nth-child(2)');
+    ok('uzvedot uz rindas, izceļ šāvienu mērķī', await p.$eval('#resultTarget .dt-shot.hi text', (e) => e.textContent === '2'));
     let data = await stored(p);
     ok('rezultāts kā dati ar eventId, deviceId un laiku', data.list.length === 1 && !!data.deviceId && !!data.list[0].eventId && !!data.list[0].deviceId && !!data.list[0].time && data.list[0].shots.length === 3, data);
     await p.click('#resultAgain');
