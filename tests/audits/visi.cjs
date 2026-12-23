@@ -18,6 +18,8 @@ const JOBS = [
   ...group('stabilitate.cjs', ['bezsaiste', 'navigacija', 'kludas', 'pieejamiba', 'mobilais', 'ilgums']),
   ...group('izglitiba.cjs', ['logika', 'rezims', 'pieskariens add,coord', 'pieskariens mean,react', 'pieskariens quiz,memory', 'tastatura', 'stunda', 'jautajumi', 'pieejamiba',
     'ekrani 3840,1920,1366', 'ekrani 1280,1180,1024', 'ekrani 820,768,844', 'ekrani 390,360,320']),
+  ...group('biblioteka.cjs', ['logika', 'redaktors', 'biblioteka', 'fails', 'drosiba', 'pieejamiba',
+    'ekrani 3840,1920,1366', 'ekrani 1280,1180,1024', 'ekrani 820,768,844', 'ekrani 390,360,320']),
   ...group('faze2.cjs', ['pauze', 'kamera', 'saglabat', 'valoda', 'izkartojums']),
   // Uztveršanas pamats: imitēti punkti zināmās vietās. K1–K6 šeit netiek vērtētas.
   { cmd: `suite.cjs app ${PORT} score`, expect: '[[10,9,8,5,0]]' }

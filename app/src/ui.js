@@ -31,11 +31,11 @@ export function toast(key, kind = '', params) {
 export const dialogOpen = () => !!document.querySelector('dialog[open]');
 
 // Jautā tikai pirms darbības, kas izdzēš notiekošas sērijas rezultātus.
-export function confirmAction({ title, text, ok }) {
+export function confirmAction({ title, text, ok, params }) {
   const dlg = el('confirmDlg');
   if (dlg.open) return Promise.resolve(false);
-  put(el('confirmTitle'), title);
-  put(el('confirmText'), text);
+  put(el('confirmTitle'), title, params);
+  put(el('confirmText'), text, params);
   put(el('confirmOk'), ok);
   dlg.returnValue = '';
   dlg.showModal();

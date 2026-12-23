@@ -1,6 +1,6 @@
 # Izglītības režīms
 
-Iebūvēts versijā 0.16.0. **Darbojas bez lāzera, kameras, drukātiem mērķiem un interneta.** Līdz šim pārbaudīts pārlūkā ar skārienekrāna emulāciju, bet vēl ne ar īstu tāfeli, planšeti vai skolēniem.
+Iebūvēts versijā 0.16.0, aktivitāšu bibliotēka un redaktors pievienoti versijā 0.17.0. **Darbojas bez lāzera, kameras, drukātiem mērķiem un interneta.** Līdz šim pārbaudīts pārlūkā ar skārienekrāna emulāciju, bet vēl ne ar īstu tāfeli, planšeti vai skolēniem.
 
 ![Izrēķini un trāpi](ekranuznemumi/0.16_izrekini_un_trapi.jpg)
 
@@ -33,7 +33,7 @@ Skolēns risina uzdevumu, pieskaroties laukumam uz tāfeles, planšetes vai dato
 
 ## Kā norit stunda
 
-![Izvēlne](ekranuznemumi/0.16_izglitiba_izvelne.jpg)
+![Izvēlne](ekranuznemumi/0.17_izglitiba_izvelne.jpg)
 
 1. Sākuma ekrānā augšā izvēlas **Izglītība**.
 2. Izvēlas **1 Uzdevums, 2 Grupas, 3 Līmenis, 4 Laiks** un spied **Sākt**.
@@ -52,16 +52,46 @@ Skolēns risina uzdevumu, pieskaroties laukumam uz tāfeles, planšetes vai dato
 
 Ja jautājumam ir tikai divas atbildes, otra mēģinājuma nav. Reakcijas laikam rāda vidējo un ātrāko mērījumu, secībai garāko pareizi atkārtoto. Reakcijas laikā ietilpst arī ekrāna aizkave, tāpēc salīdzināt var tikai rezultātus no vienas ierīces.
 
-### Savi jautājumi
+## Aktivitāšu bibliotēka
 
-Pelēkajā šūnā **Savi jautājumi** skolotājs ieraksta tekstu vai atver `.txt` vai `.csv` failu (UTF-8). Katrā rindā ir viens jautājums, pareizā atbilde vienmēr pirmā:
+No 0.17.0. To atver pelēkā šūna **Bibliotēka**.
+
+![Bibliotēka](ekranuznemumi/0.17_biblioteka.jpg)
+
+- **Manas aktivitātes** var izmantot, rediģēt, dublēt, eksportēt un dzēst.
+- **Demonstrācijas aktivitātes** ir seši iepriekš aprakstītie uzdevumi. Tos nevar mainīt, bet var dublēt un labot kopiju. „Atbilžu lauki” kopijā ir 12 gatavie jautājumi sākuma ekrānā izvēlētajā līmenī un pašreizējā valodā.
+- **Meklēšana** skatās nosaukumā, aprakstā, kategorijā, jautājumos un atbildēs. Garumzīmes nav jāraksta.
+- **Izmantot** atgriež sākuma ekrānā ar aktivitātes grūtību, laiku un uzdevumu skaitu. Tos vēl var mainīt šai stundai.
+
+### Redaktors
+
+![Redaktors](ekranuznemumi/0.17_redaktors.jpg)
+
+| Lauks | Ko var iestatīt |
+|---|---|
+| Uzdevuma veids | „Atbilžu lauki” ar saviem jautājumiem vai jebkurš no pārējiem pieciem uzdevumiem ar savu grūtību un laiku |
+| Kategorija | Septiņas gatavas vai sava |
+| Grūtības pakāpe | 1–3. Jautājumu aktivitātei tā palīdz tikai meklēt; citiem uzdevumiem nosaka saturu |
+| Laiks vienai atbildei | 5–600 s vai bez ierobežojuma |
+| Uzdevumi katrai grupai | 1–20. Ja jautājumu ir mazāk, tie atkārtojas |
+| Jautājumi | Līdz 200, katram 2–4 atbildes un neobligāts paskaidrojums |
+
+Vairākus jautājumus uzreiz ielīmē kā tekstu vai no Excel. Katrā rindā pareizā atbilde ir pirmā:
 
 ```text
 Kurā gadā dibināta Latvijas valsts?; 1918; 1920; 1991; 1905
 Vai ūdens ir savienojums?; Jā; Nē
 ```
 
-Der 2–4 atbildes. Tās programma sajauc pati. No Excel var iekopēt arī tieši. Jautājumi paliek tikai šajā pārlūkā; skolēnu vārdus tajos neraksta.
+### Imports un eksports
+
+Aktivitātes glabājas **tikai šajā pārlūkā**. Notīrot vietnes datus, tās pazūd, tāpēc svarīgās eksportē.
+
+- Eksportētais `.drayray.json` fails der citā datorā ar DrayRay.
+- `.csv` vai `.txt` fails ar jautājumu rindām kļūst par vienu aktivitāti ar faila nosaukumu. Šūnas atdala ar semikolu vai tabulatoru.
+- Tādu pašu aktivitāti importējot izlaiž, mainītu pievieno blakus. Pēc importa redzams, cik pievienots un cik izlaists.
+
+Skolēnu vārdus aktivitātēs neraksta.
 
 ## Vadība un pieejamība
 
@@ -82,6 +112,7 @@ Planšetē, telefonā vai tāfeles pārlūkā programmu atver no datora ar `npm 
 - Vienlaicīga vairāku grupu atbildēšana: ne visas tāfeles atšķir vairākus pieskārienus.
 - Rezultātu saglabāšana vai eksports.
 - Prezentācijas logs otram ekrānam.
+- Attēli jautājumos, vairākas pareizās atbildes un kopīga bibliotēka vairākiem skolotājiem.
 - Lāzers kā ievade. To pievieno tikai pēc K1–K6 labošanas un fiziskajiem testiem.
 
 ## Tehniskais risinājums
@@ -91,9 +122,11 @@ Planšetē, telefonā vai tāfeles pārlūkā programmu atver no datora ar `npm 
 | `tasks.js` | Katrs uzdevums ar vienādu saskarni: sagatavot, pārbaudīt, padoms, paskaidrot. Ekrānu nepazīst |
 | `boards.js` | Laukumi: mērķis, koordinātu tīkls, pogas, simboli |
 | `education.js` | Izvēlne, kārtas, laiks, punkti, kopsavilkums |
-| `questions.js` | Gatavie jautājumi LV/EN un savu jautājumu nolasīšana |
+| `questions.js` | Gatavie jautājumi LV/EN un jautājumu rindu nolasīšana |
+| `library.js` | Aktivitāšu pārbaude, glabāšana, meklēšana, imports un eksports |
+| `libraryView.js`, `editor.js` | Bibliotēkas un redaktora ekrāni |
 
-Pārbaudes ir `tests/audits/izglitiba.cjs`, skat. [testu plānu](DRAYRAY_TEST_PLAN.md).
+Pārbaudes ir `tests/audits/izglitiba.cjs` un `biblioteka.cjs`, skat. [testu plānu](DRAYRAY_TEST_PLAN.md).
 
 ## Kas jāizlemj Jānim
 

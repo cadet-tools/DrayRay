@@ -11,6 +11,8 @@ Mērķis: līdz 2027. gada janvāra vidum stabila, praktiski aprobējama pamatve
 - Versija 0.14.0: vienota saskarne pēc [dizaina koncepcijas](DRAYRAY_DIZAINS.md).
 - Versija 0.15.0: stabilitāte, pieejamība, GitHub Actions testi, instrukcijas, licences, izglītības koncepcija.
 - Versija 0.16.0: režīmu izvēle, [izglītības režīms](DRAYRAY_IZGLITIBA.md) ar sešiem uzdevumiem, autortiesību un licenču uzskaite.
+- [Publiskā izstrādes demonstrācija](DRAYRAY_DEMONSTRACIJA.md) ar imitētu kameru.
+- Versija 0.17.0 (2026-12-23): aktivitāšu bibliotēka un redaktors skolotājam, imports un eksports.
 
 ## 1. prioritāte: uzticama trāpījumu reģistrācija
 
