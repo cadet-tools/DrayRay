@@ -1,0 +1,209 @@
+// 02. posma lietotāja ceļi ar IMITĒTU kameru (nav fiziska lāzera tests).
+// Lietojums: node celi.cjs <ports> <grupa>, grupas: individuali kludas instruktors sakumlapas
+const L = require('./lib.cjs');
+const [port, grp] = process.argv.slice(2);
+let bad = 0;
+const ok = (name, pass, info = '') => { if (!pass) bad++; console.log(`${pass ? 'OK  ' : 'KĻŪDA'} ${grp} | ${name}${pass ? '' : ' | ' + (typeof info === 'string' ? info : JSON.stringify(info))}`); };
+const URL = `http://127.0.0.1:${port}/`;
+
+async function open(b, { vp = { width: 1366, height: 768 }, role, pre } = {}) {
+  const c = await L.ctx(b, vp);
+  if (role) await c.addInitScript((r) => { if (!localStorage.getItem('dryray_settings_v1')) localStorage.setItem('dryray_settings_v1', JSON.stringify({ role: r, setup: {} })); }, role);
+  const p = await c.newPage();
+  p.setDefaultTimeout(12000);
+  p.errs = [];
+  p.on('pageerror', (e) => p.errs.push(e.message));
+  await p.goto(URL);
+  await p.waitForSelector('#intro', { state: 'detached' });
+  if (role) await p.waitForFunction(() => window.cv && window.cv.Mat, null, { timeout: 40000 });
+  await p.evaluate((u) => window.__sim.load(u, [{ x: 420, y: 20, w: 400 }]), [L.sheets[0]]);
+  if (pre) await p.evaluate(pre);
+  return p;
+}
+const text = (p, s) => p.$eval(s, (e) => e.textContent.trim());
+const view = (p) => p.evaluate(() => (document.querySelector('#app').classList.contains('hidden') ? document.body.dataset.view : `app:${document.querySelector('#app').dataset.view}`));
+const atView = (p, v) => p.waitForFunction((x) => (document.querySelector('#app').classList.contains('hidden') ? document.body.dataset.view : `app:${document.querySelector('#app').dataset.view}`) === x, v);
+const ready = (p) => p.waitForFunction(() => !document.querySelector('#soloStart').disabled);
+const shot = (p, d = 0) => p.evaluate((dx) => window.__sim.shot(0, 105 + dx, 148.5), d);
+const safety = async (p) => { await p.waitForSelector('#safetyDlg[open]'); await p.click('#safetyOk'); };
+const confirmOpen = (p) => p.$eval('#confirmDlg', (e) => e.open);
+const live = async (p) => { await ready(p); await p.click('#soloStart'); await p.waitForFunction(() => !document.querySelector('#trainPause').disabled && !document.querySelector('#trainView').closest('.hidden') && document.querySelector('#trainCount').classList.contains('hidden')); await p.waitForTimeout(400); };
+const noErrors = (p) => ok('nav JS kļūdu', !p.errs.length, p.errs);
+const stored = (p) => p.evaluate(() => JSON.parse(localStorage.getItem('dryray_results_v1') || '{"list":[]}'));
+
+const G = {
+  async individuali(b) {
+    const p = await open(b);
+    ok('pirmajā reizē jautā „Kas trenējas?”', await view(p) === 'who', await view(p));
+    await p.click('[data-role=solo]');
+    ok('sākumlapa ir individuālā', await view(p) === 'solo', await view(p));
+    await p.waitForFunction(() => window.cv && window.cv.Mat, null, { timeout: 40000 });
+    await p.click('#homeSolo a[href="#/vingrinajumi"]');
+    ok('vingrinājumu saraksts', await view(p) === 'exercises', await view(p));
+
+    // Drošība bloķē: bez apstiprinājuma treniņš nesākas.
+    await p.click('#exList [data-ex=p3]');
+    await p.waitForSelector('#safetyDlg[open]');
+    ok('apstiprināt var tikai pēc animācijas', await p.isDisabled('#safetyOk'));
+    ok('tīmekļa kamerai IR brīdinājuma nav', !(await p.isVisible('#safetyIr')));
+    await p.click('#safetyBack');
+    ok('„Atpakaļ” drošībā neko nesāk', await view(p) === 'exercises' && await p.evaluate(() => !window.__sim.streams.length), await view(p));
+    await p.click('#exList [data-ex=p3]'); await safety(p);
+    await atView(p, 'app:start'); await ready(p);
+    ok('mērķis atrasts, „Sākt” pieejams', await text(p, '#soloStart') === 'Sākt', await text(p, '#soloStart'));
+    await p.uncheck('#soloSafe');
+    ok('bez apstiprinājuma „Sākt” bloķēts', await p.isDisabled('#soloStart'));
+    await p.evaluate(() => document.activeElement.blur());
+    await p.keyboard.press('Space'); await p.waitForTimeout(400);
+    ok('Atstarpe drošību neapiet', await view(p) === 'app:start', await view(p));
+    await p.check('#soloSafe');
+
+    // Ceļš no starta līdz rezultātam.
+    await live(p);
+    ok('treniņa skats', await view(p) === 'app:train' && await text(p, '#trainShot') === 'Šāviens 1 no 3', await text(p, '#trainShot'));
+    await shot(p); await shot(p, 14);
+    ok('punkti skaitās', await text(p, '#trainTotal') === '19', await text(p, '#trainTotal'));
+    ok('punkti lieli (vismaz 120 px)', await p.$eval('#trainTotal', (e) => parseFloat(getComputedStyle(e).fontSize)) >= 120);
+    await p.click('#trainPause'); await shot(p, 23);
+    ok('pauzē šāvienu neskaita', await text(p, '#trainTotal') === '19' && await text(p, '#trainPause') === 'Turpināt', await text(p, '#trainTotal'));
+    // Notiekošu sēriju nevar pazaudēt bez jautājuma.
+    await p.goBack(); await p.waitForSelector('#confirmDlg[open]');
+    ok('pārlūka „Atpakaļ” sērijā pārjautā', await view(p) === 'app:train', await view(p));
+    await p.click('#confirmCancel');
+    ok('„Atcelt” saglabā sēriju', await view(p) === 'app:train' && await text(p, '#trainTotal') === '19');
+    await p.click('#trainPause'); await p.waitForTimeout(500); await shot(p, 23);
+    await atView(p, 'app:result');
+    ok('rezultāts 10+9+8', await text(p, '#resultTotal') === '27' && await text(p, '#resultOf') === 'no 30', await text(p, '#resultTotal'));
+    ok('trīs rindas ar punktiem un laiku', (await p.$$('#resultRows tr')).length === 3);
+    let data = await stored(p);
+    ok('rezultāts kā dati ar eventId, deviceId un laiku', data.list.length === 1 && !!data.deviceId && !!data.list[0].eventId && !!data.list[0].deviceId && !!data.list[0].time && data.list[0].shots.length === 3, data);
+    await p.click('#resultAgain');
+    ok('„Vēlreiz” neatkārto drošības animāciju', !(await p.$eval('#safetyDlg', (e) => e.open)));
+    await atView(p, 'app:train');
+    await p.waitForFunction(() => document.querySelector('#trainCount').classList.contains('hidden'));
+    await p.click('#trainStop'); await atView(p, 'app:start');
+    ok('pārtraucot bez šāviena atgriež pie starta', (await stored(p)).list.length === 1);
+    await p.click('#backBtn');
+    ok('„Visi vingrinājumi” ved uz sarakstu', await view(p) === 'exercises', await view(p));
+    ok('kameras izslēgtas', await p.evaluate(() => window.__sim.streams.every((s) => s.getTracks().every((t) => t.readyState === 'ended'))));
+
+    // Brīvais treniņš: bez punktiem un bez saglabāšanas.
+    await p.click('#exList [data-ex=free]'); await safety(p); await live(p);
+    await shot(p); await shot(p, 14);
+    ok('brīvajā treniņā rāda trāpījumus', await text(p, '#trainTotal') === '2' && !(await p.isVisible('#trainLastBox')), await text(p, '#trainTotal'));
+    await p.click('#trainStop'); await atView(p, 'app:result');
+    ok('brīvā treniņa rezultātu nesaglabā', (await stored(p)).list.length === 1 && await p.isVisible('#resultFree'));
+    await p.click('#resultView a[href="#/"]'); await atView(p, 'solo');
+    ok('„Uz sākumu” no rezultāta', true);
+
+    // Savs skaits.
+    await p.goto(`${URL}#/vingrinajumi`);
+    await p.fill('#exList input', '7'); await p.click('#exList [data-ex=custom] button'); await safety(p); await ready(p);
+    ok('savs skaits 7', (await text(p, '#soloTitle')).startsWith('7 '), await text(p, '#soloTitle'));
+    ok('izvēle saglabāta', await p.evaluate(() => { const s = JSON.parse(localStorage.getItem('dryray_settings_v1')); return s.role === 'solo' && s.setup.exercise === 'custom' && s.setup.shotCount === 7; }));
+    noErrors(p);
+  },
+
+  async kludas(b) {
+    const p = await open(b, { role: 'solo', pre: () => { window.__sim.deny = true; } });
+    await p.click('#trainBtn'); await safety(p); await atView(p, 'app:start');
+    await p.waitForSelector('.cam-retry', { state: 'visible' });
+    ok('liegta kamera: iemesls redzams un „Sākt” bloķēts', /atļauj/i.test(await text(p, '#appStatus')) && await p.isDisabled('#soloStart'), await text(p, '#appStatus'));
+    await p.evaluate(() => { window.__sim.deny = false; });
+    await p.click('.cam-retry'); await ready(p);
+    ok('„Atjaunot kameru” strādā', true);
+    await live(p); await shot(p);
+    await p.evaluate(() => window.__sim.streams.forEach((s) => s.getTracks().forEach((t) => { t.stop(); t.dispatchEvent(new Event('ended')); })));
+    await p.waitForSelector('#trainRetry', { state: 'visible' });
+    ok('atvienota kamera: pauze ar rezultātu', await text(p, '#trainTotal') === '10' && await text(p, '#trainPause') === 'Turpināt', await text(p, '#trainNote'));
+    await p.click('#trainRetry'); await p.waitForSelector('#trainRetry', { state: 'hidden' });
+    await p.click('#trainPause'); await p.waitForTimeout(900); await shot(p, 14);
+    ok('pēc atjaunošanas sērija turpinās', await text(p, '#trainTotal') === '19', await text(p, '#trainTotal'));
+    await p.evaluate(() => { location.hash = '#/'; });
+    await p.waitForTimeout(300);
+    if (await confirmOpen(p)) await p.click('#confirmCancel');
+    noErrors(p);
+
+    // Manuālā noteikšana: četrus stūrus atzīmē starta ekrānā.
+    const m = await open(b, { role: 'solo' });
+    await m.click('#trainBtn'); await safety(m); await ready(m);
+    await m.click('.details-toggle'); await m.click('.mode-toggle'); await m.keyboard.press('Escape');
+    ok('manuālajā režīmā „Sākt” gaida stūrus', await m.isDisabled('#soloStart'));
+    const box = await m.locator('#shooterGrid canvas.view').boundingBox();
+    const k = Math.min(box.width / 1280, box.height / 720);
+    const corners = await m.evaluate(() => [[12, 12], [198, 12], [198, 285], [12, 285]].map(([x, y]) => window.__sim.mm(0, x, y)));
+    for (const c of corners) await m.mouse.click(box.x + (box.width - 1280 * k) / 2 + c.x * k, box.y + (box.height - 720 * k) / 2 + c.y * k);
+    await live(m); await shot(m);
+    ok('manuāli kalibrēts šāviens dod 10', await text(m, '#trainTotal') === '10', await text(m, '#trainTotal'));
+    noErrors(m);
+
+    // IR kamerai atsevišķs brīdinājums.
+    const i = await open(b, { role: 'solo' });
+    await i.evaluate(() => localStorage.setItem('dryray_settings_v1', JSON.stringify({ role: 'solo', setup: { cameraProfile: 'ir' } })));
+    await i.reload(); await i.waitForSelector('#intro', { state: 'detached' });
+    await i.click('#trainBtn'); await i.waitForSelector('#safetyDlg[open]');
+    ok('IR brīdinājums redzams', await i.isVisible('#safetyIr'));
+    noErrors(i);
+  },
+
+  async instruktors(b) {
+    const p = await open(b, { role: 'instructor' });
+    await p.click('#homeInstr .hex--go');
+    ok('1. solis: vingrinājums', await view(p) === 'prep' && await p.isVisible('#prepExList'), await view(p));
+    await p.click('#prepExList [data-ex=p3]');
+    await p.click('#nextBtn');
+    ok('2. solis: dalībnieki', await p.isVisible('#shooterChooser'));
+    await p.click('#nextBtn');
+    ok('3. solis: aprīkojums', await p.isVisible('#setupModeSeg'));
+    await p.goBack();
+    ok('pārlūka „Atpakaļ” ved soli atpakaļ', await p.isVisible('#shooterChooser'));
+    await p.click('#nextBtn'); await p.click('#prepBack');
+    ok('„Atpakaļ” poga ved soli atpakaļ', await p.isVisible('#shooterChooser'));
+    await p.click('#nextBtn'); await p.click('#nextBtn');
+    await p.waitForSelector('#safetyDlg[open]'); await p.click('#safetyBack');
+    await p.waitForSelector('#setupModeSeg', { state: 'visible' });
+    ok('atceļot drošību, atgriežas pie aprīkojuma', true);
+    await p.click('#nextBtn'); await safety(p);
+    ok('bez četriem apstiprinājumiem treniņš bloķēts', await p.isDisabled('#launchBtn'));
+    for (const box of await p.$$('#safetyChecks input')) await box.check();
+    await p.click('#launchBtn');
+    await p.waitForFunction(() => [...document.querySelectorAll('.shooter')].length === 2);
+    ok('grupas treniņa skats', await view(p) === 'app:group', await view(p));
+    ok('„Pārtraukt visiem” ir lielākā poga', await p.$$eval('.global-controls button', (e) => { const w = e.map((x) => [x.id, x.getBoundingClientRect().width]); return w.sort((a, c) => c[1] - a[1])[0][0] === 'stopAllBtn'; }));
+    await p.waitForFunction(() => [...document.querySelectorAll('.phase')].some((x) => x.textContent === 'Gatavs'));
+    await p.click('#startAllBtn'); await p.waitForTimeout(3800); await shot(p);
+    await p.click('#backBtn'); await p.waitForSelector('#confirmDlg[open]');
+    ok('„Uz sākumu” sērijas laikā pārjautā', true);
+    await p.click('#confirmOk'); await atView(p, 'instructor');
+    ok('sākumlapa rāda apstiprinātu drošību', /apstiprināta/.test(await text(p, '#footStatus')), await text(p, '#footStatus'));
+    noErrors(p);
+  },
+
+  // Neviena sākumlapas vai izvēlnes saite neved uz tukšu ekrānu; vecās adreses strādā.
+  async sakumlapas(b) {
+    for (const role of ['solo', 'instructor']) {
+      const p = await open(b, { role });
+      const hrefs = await p.$$eval('#setup a[href^="#/"], #navList a[href^="#/"], #roleLink', (e) => [...new Set(e.map((x) => x.getAttribute('href')))]);
+      const old = ['#/iestatijumi', '#/izglitiba', '#/instrukcija', '#/atbalsts', '#/par', '#/privatums', '#/noteikumi', '#/demo', '#/konts-privatums', '#/nav-tadas'];
+      const empty = [];
+      for (const h of [...new Set([...hrefs, ...old])]) {
+        await p.goto(URL + h);
+        await p.waitForTimeout(150);
+        if (await p.$eval('#safetyDlg', (e) => e.open)) await p.click('#safetyBack');
+        const length = await p.evaluate(() => [...document.querySelectorAll('#setup, #info, #edu, #app')].filter((n) => !n.classList.contains('hidden')).map((n) => n.innerText.trim()).join('').length);
+        if (length < 20) empty.push(h);
+      }
+      ok(`${role}: nav tukšu ekrānu (${hrefs.length} saites)`, !empty.length && hrefs.length > 5, empty);
+      await p.goto(URL);
+      ok(`${role}: sākumlapā nav iestatījumu`, !(await p.isVisible(`#home${role === 'solo' ? 'Solo' : 'Instr'} input, #home${role === 'solo' ? 'Solo' : 'Instr'} select`)));
+      noErrors(p);
+    }
+  }
+};
+
+(async () => {
+  const b = await L.launch();
+  try { await G[grp](b); } catch (e) { bad++; console.log(`KĻŪDA ${grp} | izpilde | ${e.message.slice(0, 500)}`); }
+  await b.close();
+  process.exit(bad ? 1 : 0);
+})();

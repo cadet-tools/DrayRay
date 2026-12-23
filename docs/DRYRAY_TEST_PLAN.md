@@ -1,4 +1,4 @@
-# DrayRay testu plāns
+# DRYRAY testu plāns
 
 Trīs pārbaudes, kuras nedrīkst jaukt:
 
@@ -82,7 +82,7 @@ Automātiski „OK/KĻŪDA” testi:
 | `biblioteka.cjs 8111 drosiba` | HTML aktivitātēs, pilna krātuve, bojāti dati | Izturēts |
 | `biblioteka.cjs 8111 pieejamiba` | axe abās valodās, darbs tikai ar tastatūru | Izturēts |
 | `biblioteka.cjs 8111 ekrani` | 12 izmēri no 320×568 līdz 3840×2160, abās valodās | Izturēts |
-| `demo.cjs` | [Publiskā demonstrācija](DRAYRAY_DEMONSTRACIJA.md): 6 izmēri, Chromium un WebKit; palaiž GitHub Actions | Izturēts |
+| `demo.cjs` | [Publiskā demonstrācija](DRYRAY_DEMONSTRACIJA.md): 6 izmēri, Chromium un WebKit; palaiž GitHub Actions | Izturēts |
 | `stabilitate.cjs 8111 bezsaiste` | Darbs bez interneta, manuālā noteikšana, atkārtota ielāde | Izturēts |
 | `stabilitate.cjs 8111 navigacija` | Pārlūka „Atpakaļ”, pārlādēšana, atcelta palaišana, fokuss | Izturēts |
 | `stabilitate.cjs 8111 kludas` | Paslēpts logs, pilna krātuve, nedroša adrese, neparedzēta kļūda | Izturēts |

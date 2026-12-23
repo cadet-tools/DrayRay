@@ -1,10 +1,10 @@
-# DrayRay audits
+# DRYRAY audits
 
 Datums: 2026-12-22. Avots: arhīvs „uzlabota kameru darbība IR.7z”.
 
 ## 1. Kā lasīt šo dokumentu
 
-Visi testi veikti programmatūrā, pārlūkā Chrome, ar **imitētu kameru un imitētu gaismas punktu**. Neviens rezultāts šeit nav fiziska lāzera vai īstas kameras pārbaude. Fiziskās pārbaudes aprakstītas [testu plānā](DRAYRAY_TEST_PLAN.md).
+Visi testi veikti programmatūrā, pārlūkā Chrome, ar **imitētu kameru un imitētu gaismas punktu**. Neviens rezultāts šeit nav fiziska lāzera vai īstas kameras pārbaude. Fiziskās pārbaudes aprakstītas [testu plānā](DRYRAY_TEST_PLAN.md).
 
 Oriģinālā mape `C:\Users\…\Desktop\simulators` audita laikā nebija sasniedzama, jo dators bija bezsaistē. Audits balstās tikai uz augšupielādēto arhīvu.
 
@@ -12,7 +12,7 @@ OpenCV.js oficiālā adrese testa vidē nebija sasniedzama, tāpēc testos lieto
 
 ## 2. Atrastās versijas
 
-Arhīvā ir 12 atšķirīgas versijas. Pilna attīstības secība un vienotie numuri ir [versiju vēsturē](DRAYRAY_VERSIJAS.md). Mapju un ZIP/7z dublikāti salīdzināti pēc SHA-256. Versija D1 bija tikai failā `DRYRAY_SIMULATOR.zip`.
+Arhīvā ir 12 atšķirīgas versijas. Pilna attīstības secība un vienotie numuri ir [versiju vēsturē](DRYRAY_VERSIJAS.md). Mapju un ZIP/7z dublikāti salīdzināti pēc SHA-256. Versija D1 bija tikai failā `DRYRAY_SIMULATOR.zip`.
 
 | ID | Datums | Vieta repozitorijā | Apraksts |
 |---|---|---|---|

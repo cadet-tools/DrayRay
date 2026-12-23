@@ -1,8 +1,8 @@
 {
-  "name": "drayray-audits",
+  "name": "dryray-audits",
   "private": true,
   "license": "UNLICENSED",
-  "description": "DrayRay programmatūras testi ar imitētu kameru",
+  "description": "DRYRAY programmatūras testi ar imitētu kameru",
   "scripts": {
     "test": "node visi.cjs"
   },

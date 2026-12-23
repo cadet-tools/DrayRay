@@ -16,6 +16,7 @@ async function page(b, { vp, sheets = [0], pos = [{ x: 420, y: 20, w: 400 }], pr
 }
 async function load(p, sheets = [0], pos = [{ x: 420, y: 20, w: 400 }]) {
   await p.goto(`http://127.0.0.1:${port}/#/iestatijumi`);
+  await L.enter(p);
   await p.waitForFunction(() => window.cv && window.cv.Mat, null, { timeout: 40000 });
   await p.evaluate(async ([u, pos]) => {
     const { Shooter } = await import('/src/shooter.js');
@@ -35,7 +36,7 @@ const lost = (p) => p.evaluate(() => window.__sim.streams.forEach((s) => s.getTr
 
 const G = {
   async pauze(b) {
-    const p = await page(b); await p.press('#shooterChooser [data-n="1"]'); await p.press('#launchBtn');
+    const p = await page(b); await p.press('#shooterChooser [data-n="1"]'); await L.start(p);
     await phase(p, 'Gatavs');
     ok('pirms sērijas "Pauze visiem" nav pieejama', await p.isDisabled('#pauseAllBtn'));
     await live(p); await shot(p);
@@ -59,7 +60,7 @@ const G = {
   },
   async kamera(b) {
     const p = await page(b, { pre: () => { window.__sim.deny = true; } });
-    await p.press('#shooterChooser [data-n="1"]'); await p.press('#launchBtn'); await p.waitForTimeout(900);
+    await p.press('#shooterChooser [data-n="1"]'); await L.start(p); await p.waitForTimeout(900);
     ok('liegta kamera: kļūda, nevis "Gatavs"', /atļauj/i.test(await txt(p, '#appStatus')) && !/^Gatavs/.test(await txt(p, '#appStatus')), await txt(p, '#appStatus'));
     ok('fāze bez kameras', /Nav kameras/.test(await txt(p, '.phase')), await txt(p, '.phase'));
     await p.screenshot({ path: 'shots/f2_kamera.png' });
@@ -84,7 +85,7 @@ const G = {
       const inv = await p.getAttribute('#setupShotCustom', 'aria-invalid');
       ok(`šāvienu skaits "${v}" ${want ? 'pieņemts' : 'noraidīts'}`, (inv === 'true') === !want, `aria-invalid=${inv}`);
     }
-    await p.press('#launchBtn'); await p.waitForTimeout(1500);
+    await L.start(p); await p.waitForTimeout(1500);
     const ids = await p.evaluate(() => window.__sim.opened.filter((x) => /deviceId/.test(x)).length);
     ok('2 kameras bez "Atļaut": atver konkrētas ierīces', ids >= 2, String(ids));
     await p.click('#settingsToggle');
@@ -93,7 +94,7 @@ const G = {
     const raw = await p.evaluate(() => localStorage.getItem('dryray_settings_v1')); ok('saglabāts', !!raw, raw);
     await load(p);
     ok('izvēlne pēc pārlādes', await p.evaluate(() => ['#shooterChooser', '#cameraChooser'].map((s) => document.querySelector(s + ' .on').dataset.n).join() + ',' + document.querySelector('#setupShotCustom').value) === '3,2,7');
-    await p.press('#launchBtn'); await p.waitForTimeout(1500);
+    await L.start(p); await p.waitForTimeout(1500);
     const st = await p.evaluate(() => { const s = [...window.__sh].at(-1).settings; return [s.threshold, s.shotCount, document.querySelector('#thr').value, document.querySelector('#volume').value, document.querySelector('#muteBtn').textContent.trim()].join(); });
     ok('paneļa vērtības pēc pārlādes', st === '180,7,180,35,Skaņa: izslēgta', st);
     await p.click('#settingsToggle'); await p.click('#tab-camera'); await p.click('#resetPanelBtn');
@@ -102,10 +103,10 @@ const G = {
     await load(p); ok('bojāti saglabātie dati netraucē', !p.errs.length, p.errs);
   },
   async valoda(b) {
-    const p = await page(b); await p.click('#appbar [data-lang-set="en"]'); await p.press('#enumBtn'); await p.waitForTimeout(400);
+    const p = await page(b); await L.lang(p, 'en'); await p.press('#enumBtn'); await p.waitForTimeout(400);
     const lv = () => p.evaluate(() => { const o = []; const w = document.createTreeWalker(document.body, 4); while (w.nextNode()) { const e = w.currentNode.parentElement; const t = w.currentNode.data.replace('Jānis Eglis', '').trim(); if (/[āčēģīķļņšūž]/i.test(t) && !/^(Latviešu|LV|Imitēta kamera .)$/.test(t) && !/SCRIPT|STYLE/.test(e.tagName) && e.checkVisibility()) o.push(t.slice(0, 70)); } return [...new Set(o)]; });
     ok('izvēlne EN bez latviešu teksta', !(await lv()).length, await lv());
-    await p.press('#shooterChooser [data-n="2"]'); await p.press('#launchBtn'); await phase(p, 'Ready');
+    await p.press('#shooterChooser [data-n="2"]'); await L.start(p); await phase(p, 'Ready');
     ok('gatavība EN', !(await lv()).length, await lv());
     await p.click('#settingsToggle'); await p.waitForTimeout(200); ok('iestatījumi EN', !(await lv()).length, await lv()); await p.screenshot({ path: 'shots/f2_en.png' });
     await p.click('#settingsToggle'); await p.click('#startAllBtn'); await p.waitForTimeout(500); ok('atskaite EN', !(await lv()).length, await lv());
@@ -113,14 +114,14 @@ const G = {
     await p.click('#pauseAllBtn'); await p.waitForTimeout(200); ok('pauze EN', !(await lv()).length, await lv());
     await lost(p); await p.waitForTimeout(300); ok('atvienota kamera EN', !(await lv()).length, await lv());
     await p.click('#stopAllBtn'); await p.waitForTimeout(300); ok('beigas EN', !(await lv()).length, await lv());
-    await p.click('#backBtn'); await p.click('#appbar [data-lang-set="lv"]'); await p.waitForTimeout(200);
+    await p.click('#backBtn'); await L.lang(p, 'lv'); await p.waitForTimeout(200);
     ok('atpakaļ uz LV', /Dalībnieks 1/.test(await txt(p, '#assignPreview')), await txt(p, '#assignPreview'));
     ok('nav JS kļūdu', !p.errs.length, p.errs);
   },
   async izkartojums(b) {
     for (const [w, h] of [[1920, 1080], [1366, 768], [820, 1180], [390, 844]]) {
       const p = await page(b, { vp: { width: w, height: h } });
-      await p.press('#shooterChooser [data-n="4"]'); await p.press('#launchBtn'); await p.waitForTimeout(1000);
+      await p.press('#shooterChooser [data-n="4"]'); await L.start(p); await p.waitForTimeout(1000);
       const r = await p.evaluate(() => [...document.querySelectorAll('.shooter')].map((s) => {
         const a = s.getBoundingClientRect(), q = s.querySelector('.scoreboard').getBoundingClientRect(), v = s.querySelector('.view-target').getBoundingClientRect();
         return { punkti: q.bottom <= a.bottom + 1 && q.height > 10 && (q.top >= v.bottom - 1 || q.left >= v.right - 1), skats: Math.round(v.height) };

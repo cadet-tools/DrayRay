@@ -68,7 +68,7 @@ function form(fields, button, submit, done) {
 
 const notReady = () => (authProvider() ? null : t('p', 'acc.notReady', { class: 'note' }));
 const signedIn = () => [t('p', 'acc.signedInAlready'), action('nav.konts', '#/konts')];
-const needSignIn = () => [t('p', 'acc.needSignIn', { class: 'note' }), h('div', { class: 'row' }, action('nav.pieteikties', '#/pieteikties'), action('nav.registreties', '#/registreties'))];
+const needSignIn = () => [t('p', 'acc.needSignIn', { class: 'note' }), h('div', { class: 'row' }, action('nav.pieteikties', '#/pieteikties'), action('nav.registreties', '#/registreties'), action('nav.kontsPrivatums', '#/konts-privatums'), action('nav.piekluve', '#/piekluve'))];
 
 export async function signOut() {
   await authProvider()?.signOut();
@@ -82,7 +82,7 @@ function localData() {
   put(count, 'acc.dataCount', { n: localKeys().length });
   const save = t('button', 'acc.dataExport', { type: 'button', id: 'dataExport' });
   save.addEventListener('click', () => {
-    download('drayray-mani-dati.json', JSON.stringify(Object.fromEntries(localKeys().map((k) => [k, localStorage.getItem(k)])), null, 2));
+    download('dryray-mani-dati.json', JSON.stringify(Object.fromEntries(localKeys().map((k) => [k, localStorage.getItem(k)])), null, 2));
   });
   const wipe = t('button', 'acc.dataDelete', { type: 'button', id: 'dataDelete', class: 'danger' });
   wipe.addEventListener('click', async () => {

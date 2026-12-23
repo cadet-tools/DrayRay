@@ -3,10 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title data-i18n="app.title">DrayRay</title>
+  <title data-i18n="app.title">DRYRAY</title>
   <link rel="icon" href="./assets/dr-mark.png">
   <link rel="stylesheet" href="./css/app.css">
   <link rel="stylesheet" href="./css/shell.css">
+  <link rel="stylesheet" href="./css/flow.css">
   <script>
     window.Module = {
       onRuntimeInitialized(){ window.dispatchEvent(new Event('opencv-ready')); }
@@ -27,6 +28,23 @@
   <symbol id="ic-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
   <symbol id="ic-user" viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM5 20c0-4 3-6 7-6s7 2 7 6"/></symbol>
   <symbol id="ic-login" viewBox="0 0 24 24"><path d="M13 4h6v16h-6M4 12h11M11 8l4 4-4 4"/></symbol>
+  <symbol id="ic-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+  <symbol id="ic-aim" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 2v6M12 16v6M2 12h6M16 12h6"/></symbol>
+  <symbol id="ic-dots" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 10h.5M14 11h.5M11 14h.5"/></symbol>
+  <symbol id="ic-check" viewBox="0 0 24 24"><path d="M4 13l5 5L20 7"/></symbol>
+  <symbol id="ic-clock" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M10 2h4"/></symbol>
+  <symbol id="ic-duel" viewBox="0 0 24 24"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/></symbol>
+  <symbol id="ic-bolt" viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></symbol>
+  <symbol id="ic-steps" viewBox="0 0 24 24"><path d="M5 19h4v-5h4V9h4V5h2"/></symbol>
+  <symbol id="ic-chart" viewBox="0 0 24 24"><path d="M4 4v16h16M8 14l4-4 3 3 5-6"/></symbol>
+  <symbol id="ic-people" viewBox="0 0 24 24"><path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM3 20c0-4 2.5-6 6-6s6 2 6 6M16 4a3.5 3.5 0 0 1 0 7M17 14c3 .5 4 2.500 4 6"/></symbol>
+  <symbol id="ic-camera" viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+  <symbol id="ic-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6zM12 8v5M12 16v.5"/></symbol>
+  <symbol id="ic-goggles" viewBox="0 0 24 24"><path d="M2 9h20v7h-6l-2-3h-4l-2 3H2z"/></symbol>
+  <symbol id="ic-nobody" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M6 6l12 12M12 11a2.500 2.500 0 1 0 0-5M8 18c0-3 2-4 4-4"/></symbol>
+  <symbol id="ic-ammo" viewBox="0 0 24 24"><path d="M9 21V9c0-3 1.500-5 3-6 1.500 1 3 3 3 6v12zM9 17h6M3 3l18 18"/></symbol>
+  <symbol id="ic-aimdown" viewBox="0 0 24 24"><path d="M3 12h11M10 8l4 4-4 4"/><circle cx="19" cy="12" r="3"/></symbol>
+  <symbol id="ic-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></symbol>
   <symbol id="ic-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
 </svg>
 
@@ -36,27 +54,25 @@
 
 <!-- BOOT: oriģinālais logotips, apmēram 3 s. Rāda tikai, atverot sākuma adresi. -->
 <div id="intro" class="intro hidden">
-  <img src="./assets/dryray-logo.png" alt="DrayRay" width="1600" height="344">
+  <img src="./assets/dryray-logo.png" alt="DRYRAY" width="1600" height="344">
   <div class="intro-line" aria-hidden="true"><i></i></div>
   <button type="button" id="introSkip" data-i18n="boot.skip"></button>
 </div>
 
 <header id="appbar" class="appbar">
   <a class="brand" href="#/" data-route="" data-i18n-attr="aria-label:nav.homeLogo;title:nav.homeLogo">
-    <img class="brand-full" src="./assets/dryray-logo.png" alt="DrayRay" width="1600" height="344">
-    <img class="brand-mark" src="./assets/dr-mark.png" alt="DrayRay" width="900" height="717">
+    <img class="brand-full" src="./assets/dryray-logo.png" alt="DRYRAY" width="1600" height="344">
+    <img class="brand-mark" src="./assets/dr-mark.png" alt="DRYRAY" width="900" height="717">
   </a>
+  <h1 class="appbar-title" id="pageTitle" tabindex="-1"></h1>
   <div class="appbar-end">
-    <div class="lang" role="group" data-i18n-attr="aria-label:lang.label">
+    <div class="lang appbar-lang" role="group" data-i18n-attr="aria-label:lang.label">
       <button type="button" data-lang-set="lv" lang="lv">LV</button>
       <button type="button" data-lang-set="en" lang="en">EN</button>
     </div>
-    <div class="profile">
-      <button type="button" class="icon plain" id="profileBtn" aria-expanded="false" aria-controls="profileMenu" data-i18n-attr="aria-label:nav.profile;title:nav.profile"><svg class="ic" aria-hidden="true"><use href="#ic-user"/></svg></button>
-      <div class="profile-menu hidden" id="profileMenu"></div>
-    </div>
-    <a class="btn-link" id="loginLink" href="#/pieteikties" data-route="pieteikties" data-i18n-attr="title:nav.pieteikties"><svg class="ic" aria-hidden="true"><use href="#ic-login"/></svg><span data-i18n="nav.pieteikties"></span></a>
-    <button type="button" class="icon plain" id="menuBtn" aria-haspopup="dialog" aria-controls="navDlg" data-i18n-attr="aria-label:nav.menu;title:nav.menu"><svg class="ic" aria-hidden="true"><use href="#ic-menu"/></svg></button>
+    <a class="who-link" id="roleLink" href="#/kas" data-route="kas" data-i18n-attr="title:menu.switch"><svg class="ic" aria-hidden="true"><use href="#ic-user"/></svg><span><b id="roleName"></b><small id="roleSub"></small></span></a>
+    <button type="button" id="menuBtn" aria-haspopup="dialog" aria-controls="navDlg"><svg class="ic" aria-hidden="true"><use href="#ic-menu"/></svg><span data-i18n="nav.menu"></span></button>
+    <a class="btn-link" id="backHome" href="#/" data-route="" data-i18n="common.toStart"></a>
   </div>
 </header>
 
@@ -65,69 +81,129 @@
     <h2 id="navTitle" data-i18n="nav.menu"></h2>
     <button type="button" class="icon plain" id="navClose" data-i18n-attr="aria-label:common.close;title:common.close"><svg class="ic" aria-hidden="true"><use href="#ic-close"/></svg></button>
   </div>
-  <nav data-i18n-attr="aria-label:nav.menu">
-    <ul>
-      <li><a href="#/" data-route="" data-i18n="nav.home"></a></li>
-      <li><a href="#/demo" data-route="demo" data-i18n="nav.demo"></a></li>
-      <li><a href="#/iestatijumi" data-route="iestatijumi" data-i18n="nav.iestatijumi"></a></li>
-      <li><a href="#/instrukcija" data-route="instrukcija" data-i18n="nav.instrukcija"></a></li>
-      <li><a href="#/par" data-route="par" data-i18n="nav.par"></a></li>
-      <li><a href="#/atbalsts" data-route="atbalsts" data-i18n="nav.atbalsts"></a></li>
-      <li><a href="#/privatums" data-route="privatums" data-i18n="nav.privatums"></a></li>
-      <li><a href="#/noteikumi" data-route="noteikumi" data-i18n="nav.noteikumi"></a></li>
-    </ul>
-  </nav>
+  <nav id="navList" data-i18n-attr="aria-label:nav.menu"></nav>
+  <div class="sidenav-foot">
+    <p><b id="navRole"></b><small id="navRoleSub"></small></p>
+    <div class="lang" role="group" data-i18n-attr="aria-label:lang.label">
+      <button type="button" data-lang-set="lv" lang="lv">LV</button>
+      <button type="button" data-lang-set="en" lang="en">EN</button>
+    </div>
+  </div>
 </dialog>
 
-<!-- ============ SĀKUMA EKRĀNS ============ -->
+<dialog id="safetyDlg" class="dialog safety" aria-labelledby="safetyTitle">
+  <form method="dialog">
+    <h2 id="safetyTitle" data-i18n="safety.title"></h2>
+    <ul>
+      <li><svg class="ic" aria-hidden="true"><use href="#ic-goggles"/></svg><span data-i18n="safety.goggles"></span></li>
+      <li><svg class="ic" aria-hidden="true"><use href="#ic-nobody"/></svg><span data-i18n="safety.people"></span></li>
+      <li><svg class="ic" aria-hidden="true"><use href="#ic-ammo"/></svg><span data-i18n="safety.ammo"></span></li>
+      <li><svg class="ic" aria-hidden="true"><use href="#ic-aimdown"/></svg><span data-i18n="safety.direction"></span></li>
+      <li id="safetyIr" class="ir"><svg class="ic" aria-hidden="true"><use href="#ic-eye"/></svg><span data-i18n="safety.ir"></span></li>
+    </ul>
+    <div class="dialog-actions">
+      <button id="safetyBack" value="" data-i18n="common.back"></button>
+      <button id="safetyOk" class="go" value="ok" data-i18n="safety.ok"></button>
+    </div>
+  </form>
+</dialog>
+
+<!-- ============ SĀKUMS UN SAGATAVOŠANA ============ -->
 <div id="setup" class="setup hidden">
-  <section class="sr-only" aria-labelledby="setupTitle"><h1 id="setupTitle"></h1></section>
-
-  <main class="setup-main" id="trainingSetup">
-    <nav class="ring" id="ring" data-i18n-attr="aria-label:setup.nav">
-      <button type="button" class="hex hex--ul" data-cell="shooters" aria-controls="detail">
-        <span class="hex-no">1</span>
-        <span class="hex-label" data-i18n="cell.shooters"></span>
-        <span class="hex-value" data-cur="shooters"></span>
-      </button>
-      <button type="button" class="hex hex--ur" data-cell="shots" aria-controls="detail">
-        <span class="hex-no">2</span>
-        <span class="hex-label" data-i18n="cell.shots"></span>
-        <span class="hex-value" data-cur="shots"></span>
-      </button>
-      <button type="button" class="hex hex--ll" data-cell="mode" aria-controls="detail">
-        <span class="hex-no">3</span>
-        <span class="hex-label" data-i18n="cell.mode"></span>
-        <span class="hex-value" data-cur="mode"></span>
-      </button>
-      <button type="button" class="hex hex--lr" data-cell="cameras" aria-controls="detail">
-        <span class="hex-no">4</span>
-        <span class="hex-label" data-i18n="cell.cameras"></span>
-        <span class="hex-value" data-cur="cameras"></span>
-      </button>
-      <button type="button" class="hex hex--top hex--quiet" id="printTargetsBtnSetup" data-i18n-attr="title:setup.printHint">
-        <svg class="ic" aria-hidden="true"><use href="#ic-print"/></svg>
-        <span class="hex-label" data-i18n="setup.print"></span>
-      </button>
+  <main class="pane-view whoscreen" data-view="who" aria-labelledby="whoTitle">
+    <img src="./assets/dryray-logo.png" alt="DRYRAY" width="1600" height="344">
+    <h1 id="whoTitle" tabindex="-1" data-i18n="who.title"></h1>
+    <div class="who-cards">
+      <button type="button" data-role="solo"><svg class="ic" aria-hidden="true"><use href="#ic-user"/></svg><b data-i18n="who.solo"></b><span data-i18n="who.soloSub"></span></button>
+      <button type="button" data-role="instructor"><svg class="ic" aria-hidden="true"><use href="#ic-people"/></svg><b data-i18n="who.instructor"></b><span data-i18n="who.instructorSub"></span></button>
+    </div>
+    <p class="who-account"><span data-i18n="who.account"></span> <span class="wip" data-i18n="common.wip"></span></p>
+    <div class="lang" role="group" data-i18n-attr="aria-label:lang.label">
+      <button type="button" data-lang-set="lv" lang="lv">LV</button>
+      <button type="button" data-lang-set="en" lang="en">EN</button>
+    </div>
+  </main>
+  <main class="pane-view homewrap" data-view="solo">
+  <nav class="ring" id="homeSolo" data-i18n-attr="aria-label:home.nav">
+      <a href="#/izaicinajums" data-route="izaicinajums" class="hex hex--top">
+        <svg class="ic" aria-hidden="true"><use href="#ic-bolt"/></svg>
+        <span class="hex-label" data-i18n="home.daily"></span>
+        <span class="wip" data-i18n="common.wip"></span>
+      </a>
+      <a href="#/vingrinajumi" data-route="vingrinajumi" class="hex hex--ul">
+        <svg class="ic" aria-hidden="true"><use href="#ic-target"/></svg>
+        <span class="hex-label" data-i18n="home.exercises"></span>
+        <span class="hex-value" data-i18n="home.choose"></span>
+      </a>
+      <a href="#/pamatkurss" data-route="pamatkurss" class="hex hex--ur">
+        <svg class="ic" aria-hidden="true"><use href="#ic-steps"/></svg>
+        <span class="hex-label" data-i18n="home.course"></span>
+        <span class="wip" data-i18n="common.wip"></span>
+      </a>
+      <a href="#/progress" data-route="progress" class="hex hex--ll">
+        <svg class="ic" aria-hidden="true"><use href="#ic-chart"/></svg>
+        <span class="hex-label" data-i18n="home.progress"></span>
+        <span class="wip" data-i18n="common.wip"></span>
+      </a>
+      <a href="#/duelis" data-route="duelis" class="hex hex--lr">
+        <svg class="ic" aria-hidden="true"><use href="#ic-people"/></svg>
+        <span class="hex-label" data-i18n="home.duel"></span>
+        <span class="hex-value" data-i18n="home.duelSub"></span>
+        <span class="wip" data-i18n="common.wip"></span>
+      </a>
       <img class="ring-core" src="./assets/dr-mark.png" alt="">
-      <button type="button" class="hex hex--bottom hex--go" id="launchBtn">
-        <span class="hex-label" data-i18n="setup.go"></span>
-        <span class="hex-value" data-i18n="setup.goHint"></span>
+      <button type="button" id="trainBtn" class="hex hex--bottom hex--go">
+        <span class="hex-label" data-i18n="home.train"></span>
+        <span class="hex-value" id="trainSub"></span>
       </button>
-    </nav>
+  </nav>
+  </main>
+  <main class="pane-view homewrap" data-view="instructor">
+  <nav class="ring" id="homeInstr" data-i18n-attr="aria-label:home.nav">
+      <a href="#/drosiba" data-route="drosiba" id="safetyHex" class="hex hex--top">
+        <svg class="ic" aria-hidden="true"><use href="#ic-shield"/></svg>
+        <span class="hex-label" data-i18n="home.safety"></span>
+        <span class="hex-value" id="safetySub"></span>
+      </a>
+      <a href="#/vingrinajumi" data-route="vingrinajumi" class="hex hex--ul">
+        <svg class="ic" aria-hidden="true"><use href="#ic-target"/></svg>
+        <span class="hex-label" data-i18n="home.exercises"></span>
+        <span class="hex-value" id="instrExercise"></span>
+      </a>
+      <a href="#/dalibnieki" data-route="dalibnieki" class="hex hex--ur">
+        <svg class="ic" aria-hidden="true"><use href="#ic-people"/></svg>
+        <span class="hex-label" data-i18n="home.participants"></span>
+        <span class="hex-value" id="instrPeople"></span>
+      </a>
+      <a href="#/rezultati" data-route="rezultati" class="hex hex--ll">
+        <svg class="ic" aria-hidden="true"><use href="#ic-chart"/></svg>
+        <span class="hex-label" data-i18n="home.results"></span>
+        <span class="wip" data-i18n="common.wip"></span>
+      </a>
+      <a href="#/aprikojums" data-route="aprikojums" class="hex hex--lr">
+        <svg class="ic" aria-hidden="true"><use href="#ic-camera"/></svg>
+        <span class="hex-label" data-i18n="home.equipment"></span>
+        <span class="hex-value" id="instrCams"></span>
+      </a>
+      <img class="ring-core" src="./assets/dr-mark.png" alt="">
+      <a href="#/nodarbiba" data-route="nodarbiba" class="hex hex--bottom hex--go">
+        <span class="hex-label" data-i18n="home.lesson"></span>
+        <span class="hex-value" data-i18n="home.lessonSub"></span>
+      </a>
+  </nav>
+  </main>
+  <main class="pane-view sheet" data-view="exercises">
+    <div class="course"><p><span data-i18n="home.course"></span> <span class="wip" data-i18n="common.wip"></span></p><a class="btn-link" href="#/pamatkurss" data-route="pamatkurss" data-i18n="ex.courseMore"></a></div>
+    <div class="choices filters" id="exFilter" role="group" data-i18n-attr="aria-label:ex.filter"><button type="button" data-f="all" data-i18n="ex.all"></button><button type="button" data-f="precision" data-i18n="ex.precision"></button><button type="button" data-f="speed" data-i18n="ex.speed"></button><button type="button" data-f="duo" data-i18n="ex.duo"></button></div>
+    <ul class="ex-cards" id="exList"></ul>
+  </main>
+  <main class="pane-view prep" data-view="prep" id="prep">
+    <nav class="prep-steps" id="prepSteps" data-i18n-attr="aria-label:prep.steps"></nav>
+    <section class="prep-body" id="detail" aria-labelledby="detailTitle" tabindex="-1">
+      <h2 id="detailTitle"></h2>
 
-    <section class="detail" id="detail" aria-labelledby="detailTitle" tabindex="-1">
-      <h2><span class="step" id="detailNo"></span><span id="detailTitle"></span></h2>
-
-      <div class="pane" data-pane="shooters">
-        <h3 data-i18n="shooters.count"></h3>
-        <div class="choices" id="shooterChooser" role="group" data-i18n-attr="aria-label:shooters.count"><button type="button" data-n="1">1</button><button type="button" data-n="2">2</button><button type="button" data-n="3">3</button><button type="button" data-n="4">4</button></div>
-        <h3 data-i18n="shooters.names"></h3>
-        <div class="names" id="nameInputs"></div>
-        <p class="hint" data-i18n="shooters.hint"></p>
-      </div>
-
-      <div class="pane" data-pane="shots">
+      <div class="pane" data-pane="exercise">
+        <ul class="ex-cards" id="prepExList"></ul>
         <h3 data-i18n="shots.count"></h3>
         <div class="choices" id="setupShotPresets" role="group" data-i18n-attr="aria-label:shots.count"><button type="button" data-n="3">3</button><button type="button" data-n="5">5</button><button type="button" data-n="10">10</button></div>
         <div class="custom-row">
@@ -138,13 +214,20 @@
         <p class="hint" data-i18n="shots.hint"></p>
       </div>
 
-      <div class="pane" data-pane="mode">
+      <div class="pane" data-pane="shooters">
+        <h3 data-i18n="shooters.count"></h3>
+        <div class="choices" id="shooterChooser" role="group" data-i18n-attr="aria-label:shooters.count"><button type="button" data-n="1">1</button><button type="button" data-n="2">2</button><button type="button" data-n="3">3</button><button type="button" data-n="4">4</button></div>
+        <h3 data-i18n="shooters.names"></h3>
+        <div class="names" id="nameInputs"></div>
+        <p class="hint" data-i18n="shooters.hint"></p>
+        <h3 data-i18n="setup.roster"></h3>
+        <ol id="assignPreview" class="roster"></ol>
+      </div>
+
+      <div class="pane" data-pane="equip">
         <h3 data-i18n="mode.question"></h3>
         <div class="choices" id="setupModeSeg" role="group" data-i18n-attr="aria-label:mode.question"><button type="button" data-m="auto" data-i18n="common.auto"></button><button type="button" data-m="manual" data-i18n="common.manual"></button></div>
         <p class="hint" id="modeHint"></p>
-      </div>
-
-      <div class="pane" data-pane="cameras">
         <h3 data-i18n="cams.type"></h3>
         <div class="choices" id="setupCamProfileSeg" role="group" data-i18n-attr="aria-label:cams.type"><button type="button" data-p="webcam" data-i18n="cams.webcam"></button><button type="button" data-p="ir" data-i18n="cams.ir"></button></div>
         <p class="hint" id="camProfileHint"></p>
@@ -154,12 +237,52 @@
         <div class="device-selects" id="deviceSelects"></div>
         <button id="enumBtn" type="button" data-i18n="cams.enum"></button>
         <p class="status" id="setupStatus" role="status"></p>
+        <h3 data-i18n="equip.sheets"></h3>
+        <button type="button" id="printTargetsBtnSetup" data-i18n-attr="title:setup.printHint"><svg class="ic" aria-hidden="true"><use href="#ic-print"/></svg><span data-i18n="setup.print"></span></button>
+        <p class="hint" data-i18n="equip.laser"></p>
       </div>
 
-      <button type="button" class="next" id="nextBtn"><span id="nextLabel"></span><svg class="ic" aria-hidden="true"><use href="#ic-next"/></svg></button>
+      <div class="pane" data-pane="safety">
+        <ul class="checks" id="safetyChecks">
+          <li><label><input type="checkbox"><span data-i18n="safety.check1"></span></label></li>
+          <li><label><input type="checkbox"><span data-i18n="safety.check2"></span></label></li>
+          <li><label><input type="checkbox"><span data-i18n="safety.check3"></span></label></li>
+          <li><label><input type="checkbox"><span data-i18n="safety.check4"></span></label></li>
+        </ul>
+        <p class="hint" data-i18n="safety.checksHint"></p>
+        <button type="button" id="safetyAgain" data-i18n="safety.watch"></button>
+      </div>
     </section>
+    <div class="prep-foot">
+      <p id="prepCount"></p>
+      <button type="button" id="prepBack" data-i18n="common.back"></button>
+      <button type="button" class="next" id="nextBtn"><span id="nextLabel"></span></button>
+      <button type="button" class="go" id="launchBtn" data-i18n="setup.go"></button>
+    </div>
   </main>
-
+  <main class="pane-view sheet wip-page" data-view="wip">
+    <div>
+      <p><span class="wip" data-i18n="common.wip"></span></p>
+      <h2 id="wipTitle"></h2>
+      <p id="wipText"></p>
+      <div class="row"><button type="button" class="go" id="wipTrain" data-i18n="wip.train"></button><a class="btn-link" href="#/" data-route="" data-i18n="common.toStart"></a></div>
+    </div>
+  </main>
+  <main class="pane-view sheet settings-page" data-view="settings">
+    <section><h2 data-i18n="lang.label"></h2>
+      <div class="lang" role="group" data-i18n-attr="aria-label:lang.label">
+        <button type="button" data-lang-set="lv" lang="lv">LV</button>
+        <button type="button" data-lang-set="en" lang="en">EN</button>
+      </div></section>
+    <section><h2 data-i18n="set.sound"></h2>
+      <button type="button" data-mute><svg class="ic" aria-hidden="true"><use href="#ic-sound"/></svg><span class="mute-label"></span></button>
+      <p class="hint" data-i18n="menu.volumeHint"></p></section>
+    <section><h2 data-i18n="menu.screen"></h2>
+      <button type="button" id="pageFullBtn"><svg class="ic" aria-hidden="true"><use href="#ic-full"/></svg><span data-i18n="menu.fullscreen"></span></button></section>
+    <section><h2 data-i18n="menu.data"></h2>
+      <p class="hint" data-i18n="acc.localDataHint"></p>
+      <a class="btn-link" href="#/konts-privatums" data-route="konts-privatums" data-i18n="menu.dataOpen"></a></section>
+  </main>
   <!-- Izglītības režīms: tas pats šūnu gredzens, citi soļi. Kamera nav vajadzīga. -->
   <main class="setup-main hidden" id="eduSetup">
     <nav class="ring" data-i18n-attr="aria-label:setup.nav">
@@ -233,11 +356,9 @@
     </section>
   </main>
 
-  <section class="roster" id="trainingRoster" aria-labelledby="rosterTitle">
-    <h2 id="rosterTitle" data-i18n="setup.roster"></h2>
-    <ol id="assignPreview"></ol>
-  </section>
   <aside class="hint hidden" id="eduFoot" data-i18n="edu.foot"></aside>
+</div>
+
 </div>
 
 <!-- ============ INFORMĀCIJAS UN KONTA LAPAS ============ -->
@@ -363,17 +484,52 @@
 </div>
 
 <!-- ============ TRENIŅA EKRĀNS ============ -->
-<div id="app" class="hidden">
+<div id="app" class="hidden" data-view="group">
   <div class="topbar topbar--app" role="region" aria-labelledby="appTitle">
-    <h1 class="sr-only" id="appTitle" tabindex="-1" data-i18n="bar.training"></h1>
-    <div class="statusbar"><span class="status" id="appStatus" role="status"></span><button type="button" class="hidden" id="cvRetryBtn" data-i18n="aruco.retry"></button></div>
+    <div class="apphead">
+      <a class="brand" href="#/" data-route="" data-i18n-attr="aria-label:nav.homeLogo;title:nav.homeLogo"><img class="brand-mark" src="./assets/dr-mark.png" alt="DRYRAY" width="900" height="717"></a>
+      <h1 id="appTitle" tabindex="-1"></h1>
+    </div>
     <div class="actions">
       <button id="printTargetsBtn" type="button" data-i18n-attr="title:setup.printHint"><svg class="ic" aria-hidden="true"><use href="#ic-print"/></svg><span data-i18n="bar.targets"></span></button>
       <button id="muteBtn" type="button" data-mute><svg class="ic" aria-hidden="true"><use href="#ic-sound"/></svg><span class="mute-label"></span></button>
       <button id="settingsToggle" type="button" aria-expanded="false" aria-controls="settingsPanel"><svg class="ic" aria-hidden="true"><use href="#ic-gear"/></svg><span data-i18n="bar.settings"></span></button>
-      <button id="backBtn" type="button"><svg class="ic" aria-hidden="true"><use href="#ic-back"/></svg><span data-i18n="bar.menu"></span></button>
+      <button id="backBtn" type="button"><svg class="ic" aria-hidden="true"><use href="#ic-back"/></svg><span id="backLabel"></span></button>
     </div>
   </div>
+  <div class="statusbar statusbar--app"><span class="status" id="appStatus" role="status"></span><button type="button" class="hidden" id="cvRetryBtn" data-i18n="aruco.retry"></button></div>
+
+  <section id="soloSide" class="solo-side" aria-labelledby="soloTitle">
+    <h2 id="soloTitle"></h2>
+    <p id="soloAbout"></p>
+    <label class="safe-check"><input type="checkbox" id="soloSafe"><span data-i18n="safety.confirm"></span></label>
+    <button type="button" class="go" id="soloStart"></button>
+    <button type="button" id="soloTest" data-i18n-attr="title:win.testTitle"></button>
+  </section>
+
+  <section id="trainView" class="stage-split" aria-labelledby="trainShot">
+    <div class="stage-target"><div id="trainTarget"></div><p class="count hidden" id="trainCount" aria-live="assertive"></p></div>
+    <div class="stage-side">
+      <h2 id="trainShot"></h2>
+      <div class="big-row"><div><span id="trainLabel"></span><b id="trainTotal">0</b></div><div id="trainLastBox"><span data-i18n="score.last"></span><b id="trainLast">—</b></div></div>
+      <div class="shot-strip" id="trainChips"></div>
+      <p class="status" id="trainNote" role="status"></p>
+      <button type="button" class="hidden" id="trainRetry" data-i18n="cam.retry"></button>
+      <div class="stage-actions"><button type="button" id="trainPause"></button><button type="button" class="danger" id="trainStop"></button></div>
+    </div>
+  </section>
+
+  <section id="resultView" class="stage-split" aria-labelledby="resultLabel">
+    <div class="stage-target"><div id="resultTarget"></div></div>
+    <div class="stage-side">
+      <span id="resultLabel"></span>
+      <p class="result-total"><b id="resultTotal">0</b> <span id="resultOf"></span></p>
+      <p class="hint hidden" id="resultFree" data-i18n="solo.freeNote"></p>
+      <table class="result-table"><thead><tr><th scope="col" data-i18n="score.shot"></th><th scope="col" id="resultPointsHead" data-i18n="score.points"></th><th scope="col" data-i18n="score.time"></th></tr></thead><tbody id="resultRows"></tbody></table>
+      <p id="resultTime"></p>
+      <div class="stage-actions"><button type="button" class="go" id="resultAgain" data-i18n="solo.again"></button><a class="btn-link" href="#/" data-route="" data-i18n="common.toStart"></a></div>
+    </div>
+  </section>
 
   <main id="shooterGrid"></main>
 
@@ -469,13 +625,8 @@
 </div>
 
 <footer id="foot" class="foot">
-  <p><b>DrayRay</b> <span class="app-version" id="appVersion"></span> · © 2025–2026 Jānis Eglis. <span data-i18n="common.rights"></span></p>
-  <nav data-i18n-attr="aria-label:foot.nav">
-    <a href="#/privatums" data-route="privatums" data-i18n="nav.privatums"></a>
-    <a href="#/noteikumi" data-route="noteikumi" data-i18n="nav.noteikumi"></a>
-    <a href="#/par" data-route="par" data-i18n="foot.about"></a>
-    <a href="#/atbalsts" data-route="atbalsts" data-i18n="nav.atbalsts"></a>
-  </nav>
+  <p id="footStatus"></p>
+  <p>CADET.LV · <b>DRYRAY</b> <span class="app-version" id="appVersion"></span> · © 2025–2026 Jānis Eglis</p>
 </footer>
 
 <div id="toasts" class="toasts" role="status" aria-live="polite" popover="manual"></div>

@@ -4,6 +4,9 @@
 
 import { TASK_IDS } from './edu/tasks.js';
 import { OWN_MAX } from './edu/questions.js';
+import { EXERCISES } from './exercises.js';
+
+const EXERCISE_IDS = EXERCISES.filter((x) => !x.wip).map((x) => x.id);
 
 const KEY = 'dryray_settings_v1';
 
@@ -34,7 +37,9 @@ function cleanPanel(p) {
 export function cleanSaved(raw) {
   const r = obj(raw), s = obj(r.setup), u = obj(r.ui), p = obj(r.panel), e = obj(r.edu);
   return {
+    ...compact({ role: one(r.role, ['solo', 'instructor']) }),
     setup: compact({
+      exercise: one(s.exercise, EXERCISE_IDS),
       shooterCount: int(s.shooterCount, 1, 4),
       cameraCount: int(s.cameraCount, 1, 4),
       shotCount: int(s.shotCount, 1, 100),

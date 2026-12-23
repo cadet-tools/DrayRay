@@ -7,8 +7,9 @@ import { QUESTIONS, parseOwn } from './questions.js';
 
 const KEY = 'dryray_library_v1';
 const BROKEN_KEY = 'dryray_library_v1_bojats';
-const FORMAT = 'drayray-activities';
+const FORMAT = 'dryray-activities';
 const FORMAT_VERSION = 1;
+const OLD_FORMAT = 'dray' + 'ray-activities'; // 0.19.0 un vecāku versiju eksporta faili
 
 export const LIMITS = { activities: 300, questions: 200, title: 80, about: 300, category: 40, ask: 300, answer: 120, why: 400, rounds: 20, timeMin: 5, timeMax: 600, file: 4000000 };
 export const CATEGORIES = ['math', 'science', 'language', 'social', 'tech', 'attention', 'general'];
@@ -157,7 +158,7 @@ export class Library {
     if (/^\s*[{[]/.test(body)) {
       let data;
       try { data = JSON.parse(body); } catch (_) { return { error: 'lib.importBroken' }; }
-      if (data?.format !== FORMAT || !Array.isArray(data.activities)) return { error: 'lib.importForeign' };
+      if (![FORMAT, OLD_FORMAT].includes(data?.format) || !Array.isArray(data.activities)) return { error: 'lib.importForeign' };
       if (!(data.version <= FORMAT_VERSION)) return { error: 'lib.importNewer' };
       list = data.activities;
     } else {
@@ -198,7 +199,7 @@ export class Library {
   }
 }
 
-export const fileNameFor = (name) => `${plain(name).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 50) || 'drayray'}.drayray.json`;
+export const fileNameFor = (name) => `${plain(name).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 50) || 'dryray'}.dryray.json`;
 
 export function download(name, text) {
   const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));

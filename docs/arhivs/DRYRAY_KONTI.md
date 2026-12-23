@@ -40,8 +40,8 @@ Auth0 un Clerk skaitļi ņemti no [trešās puses apkopojuma (2026-10-15)](https
 4. Publiskajā repozitorijā drīkst būt tikai publiskā klienta atslēga. Slepenās atslēgas nekad.
 5. Piekļuves tiesības pārbauda serveris (datubāzes noteikumi), nevis pārlūks.
 6. Jāpievieno: e-pasta apstiprināšana, jaunas paroles iestatīšanas lapa no e-pasta saites, konta dzēšana un datu eksports, mēģinājumu ierobežošana.
-7. Jāatjauno privātuma politika, lietošanas noteikumi un [licenču saraksts](../DRAYRAY_LICENCES.md).
+7. Jāatjauno privātuma politika, lietošanas noteikumi un [licenču saraksts](../DRYRAY_LICENCES.md).
 
 ## RouteMaster, RouteCheck un E-VAM
 
-Šo projektu dokumentācija nav ne šajā repozitorijā, ne projekta failos, tāpēc tā nav izmantota un autentifikācijas pirmkods nav kopēts. Saskarne veidota DrayRay esošajā stilā.
+Šo projektu dokumentācija nav ne šajā repozitorijā, ne projekta failos, tāpēc tā nav izmantota un autentifikācijas pirmkods nav kopēts. Saskarne veidota DRYRAY esošajā stilā.

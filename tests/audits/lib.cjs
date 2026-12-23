@@ -26,4 +26,27 @@ const sheets = [1, 2, 3, 4].map((i) => {
   return fs.existsSync(f) ? 'data:image/png;base64,' + fs.readFileSync(f).toString('base64') : '';
 });
 
-module.exports = { launch, ctx, sheets, cvp };
+// Palīgi vecajām pārbaudēm, kurām vajag tikai treniņa logus. Īsto ceļu caur „Kas trenējas?”, vedni un drošību pārbauda celi.cjs.
+// Pirmajā atvēršanā izvēlas instruktora vidi.
+async function enter(p) {
+  await p.waitForSelector('#setup, #info', { state: 'attached' });
+  if (await p.isVisible('#setup [data-role=instructor]')) await p.click('#setup [data-role=instructor]');
+}
+// Grupas treniņš ar sākuma stāvoklī izvēlētajām vērtībām: apstiprina drošību un spiež „Uz treniņu”.
+const start = (p) => p.evaluate(() => {
+  const checks = document.querySelector('#safetyChecks');
+  checks.querySelectorAll('input').forEach((x) => { x.checked = true; });
+  checks.dispatchEvent(new Event('change', { bubbles: true }));
+  document.querySelector('#launchBtn').click();
+});
+// Viena instruktora sagatavošanas lapa (tiešā adrese); vingrinājums un šāvienu skaits ir vedņa pirmajā solī.
+const PANE = { shooters: 'dalibnieki', shots: 'nodarbiba', mode: 'aprikojums', cameras: 'aprikojums' };
+const pane = async (p, name) => {
+  await p.evaluate((h) => { location.hash = h; }, `#/${PANE[name]}`);
+  // Vednī jau esot, adrese nemainās: atgriežas uz pirmo soli.
+  if (name === 'shots') await p.evaluate(() => document.querySelector('#prepSteps [data-step=exercise]')?.click());
+  await p.waitForSelector(`#prep [data-pane="${{ shooters: 'shooters', shots: 'exercise', mode: 'equip', cameras: 'equip' }[name]}"]:not(.hidden)`);
+};
+const lang = (p, l) => p.evaluate((x) => document.querySelector(`[data-lang-set="${x}"]`).click(), l);
+
+module.exports = { launch, ctx, sheets, cvp, enter, start, lang, pane };

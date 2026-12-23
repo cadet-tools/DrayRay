@@ -22,6 +22,7 @@ const JOBS = [
   ...group('biblioteka.cjs', ['logika', 'redaktors', 'biblioteka', 'fails', 'drosiba', 'pieejamiba',
     'ekrani 3840,1920,1366', 'ekrani 1280,1180,1024', 'ekrani 820,768,844', 'ekrani 390,360,320']),
   ...group('faze2.cjs', ['pauze', 'kamera', 'saglabat', 'valoda', 'izkartojums']),
+  ...group('celi.cjs', ['individuali', 'kludas', 'instruktors', 'sakumlapas']),
   // Uztveršanas etalons: tie paši kadri, tie paši notikumi.
   { cmd: `dzinejs.cjs ${PORT}` },
   // Uztveršanas pamats: imitēti punkti zināmās vietās. K1–K6 šeit netiek vērtētas.
@@ -85,7 +86,7 @@ const portOpen = () => new Promise((resolve) => {
   const total = `${checks} pārbaudes izturētas, ${failed} grupas ar kļūdām (no ${jobs.length}).`;
   console.log(`\n${total}`);
   if (process.env.GITHUB_STEP_SUMMARY) {
-    fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `## DrayRay saskarnes testi\n\n${total} Imitēta kamera, nevis fizisks lāzers.\n\n| Rezultāts | Grupa | Pārbaudes | Laiks, s |\n|---|---|---|---|\n${rows.map((r) => `| ${r.join(' | ')} |`).join('\n')}\n`);
+    fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `## DRYRAY saskarnes testi\n\n${total} Imitēta kamera, nevis fizisks lāzers.\n\n| Rezultāts | Grupa | Pārbaudes | Laiks, s |\n|---|---|---|---|\n${rows.map((r) => `| ${r.join(' | ')} |`).join('\n')}\n`);
   }
   process.exit(failed ? 1 : 0);
 })();

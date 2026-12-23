@@ -1,8 +1,8 @@
 # 11. Testēšana un dzinēja uzlabojumi
 
 ## Darbi
-1. Kontrolsaraksts Jānim: web kamera un sarkanais, speciālā kamera un IR, telefoni; attālumi un apgaismojums; 20 šāvieni katrā kombinācijā; [testu plāns](../DRAYRAY_TEST_PLAN.md) F1–F14.
-2. Kļūdas K1–K6 ([saraksts](../DRAYRAY_NEATRISINATIE.md)) un Jāņa atrastās: pa vienai, ar testu pirms un pēc, tikai `engine/` un uztveršanas failos.
+1. Kontrolsaraksts Jānim: web kamera un sarkanais, speciālā kamera un IR, telefoni; attālumi un apgaismojums; 20 šāvieni katrā kombinācijā; [testu plāns](../DRYRAY_TEST_PLAN.md) F1–F14.
+2. Kļūdas K1–K6 ([saraksts](../DRYRAY_NEATRISINATIE.md)) un Jāņa atrastās: pa vienai, ar testu pirms un pēc, tikai `engine/` un uztveršanas failos.
 
 | Nr. | Kas |
 |---|---|

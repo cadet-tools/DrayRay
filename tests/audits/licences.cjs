@@ -1,11 +1,11 @@
-// Licenču sarakstam jāatbilst projektam: katrs resurss, fonts, bibliotēka un ārējā adrese ir docs/DRAYRAY_LICENCES.md.
+// Licenču sarakstam jāatbilst projektam: katrs resurss, fonts, bibliotēka un ārējā adrese ir docs/DRYRAY_LICENCES.md.
 const fs = require('fs');
 const path = require('path');
 const root = path.join(__dirname, '../..');
 const read = (f) => fs.readFileSync(path.join(root, f), 'utf8');
 const files = (dir) => fs.readdirSync(path.join(root, dir), { withFileTypes: true })
   .flatMap((e) => (e.isDirectory() ? files(`${dir}/${e.name}`) : [`${dir}/${e.name}`]));
-const doc = read('docs/DRAYRAY_LICENCES.md');
+const doc = read('docs/DRYRAY_LICENCES.md');
 let bad = 0;
 const ok = (name, list) => { if (list.length) bad++; console.log(`${list.length ? 'KĻŪDA' : 'OK  '} licences | ${name}${list.length ? ' | ' + list.join('; ') : ''}`); };
 

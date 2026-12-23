@@ -1,10 +1,10 @@
-# DrayRay lietotāja instrukcija
+# DRYRAY lietotāja instrukcija
 
-Versijai 0.18.0. [In English](USER_GUIDE.md)
+Versijai 0.20.0. [In English](USER_GUIDE.md)
 
-> Sākuma ekrānā redzamas tikai šūnas, un augšā ir kopēja josla ar izvēlni. Īsa instrukcija ir arī programmā: **Izvēlne → Lietotāja instrukcija**.
+> Pirmajā reizē programma jautā, kas trenējas. Īsa instrukcija ir arī programmā: **Izvēlne → Palīdzība**.
 
-DrayRay galvenā daļa ir treniņš. Izglītības sadaļa ir saglabāta, bet izvēlnē tās nav:
+DRYRAY galvenā daļa ir treniņš. Izglītības sadaļa ir saglabāta, bet izvēlnē tās nav:
 
 - **Treniņš:** kamera atrod izdrukātu mērķi un lāzera punktu uz tā, programma skaita punktus. Vienlaikus var trenēties 1–4 dalībnieki.
 - **Izglītība:** seši mācību uzdevumi tāfelei, planšetei vai datoram. Vajag tikai programmu un pārlūku. Skat. [Izglītības režīms](#izglītības-režīms).
@@ -29,39 +29,47 @@ DrayRay galvenā daļa ir treniņš. Izglītības sadaļa ir saglabāta, bet izv
 
 1. Windows datorā atver mapi `app` un divreiz uzklikšķini uz `START_WINDOWS.bat`. Citur šajā mapē palaid `npm start`.
 2. Pārlūkā atver `http://localhost:8000`.
-3. Valodu maini ar **LV / EN** augšējā labajā stūrī.
+3. Valodu **LV / EN** maini sākuma jautājumā, izvēlnes apakšā vai sadaļā **Iestatījumi**.
 
 ## 2. Izdrukā mērķus
 
-1. Spied šūnu **Mērķi drukāšanai** un tad **Drukāt visus**.
+1. Atver **Izvēlne → Aprīkojums**, spied **Mērķi drukāšanai** un tad **Drukāt visus**.
 2. Izvēlies A4 un **100% mērogu**, bez pielāgošanas lapai.
 3. Katram dalībniekam vajag savu lapu: 1. dalībniekam „Mērķis 1”, otrajam „Mērķis 2”.
 4. Piestiprini lapu līdzeni. Visiem četriem stūru kodiem jābūt redzamiem.
 
-## 3. Iestati treniņu
+## 3. Izvēlies, kas trenējas
 
-Sākuma ekrānā spied jebkuru šūnu vai izvēlnē **Iestatījumi**.
+![Kas trenējas](ekranuznemumi/0.20_kas.jpg)
 
-![Sākuma ekrāns](ekranuznemumi/0.15_sakums_lv.jpg)
+**Individuāli** ir treniņš vienam. **Instruktors** ir grupas nodarbība 1–4 dalībniekiem. Izvēli vēlāk maina ar **Izvēlne → Mainīt vidi**. Konts nav vajadzīgs.
 
-| Šūna | Ko izvēlies |
-|---|---|
-| 1 Dalībnieki | Skaitu un, ja gribi, vārdus. Vārdi paliek tikai šajā pārlūkā |
-| 2 Šāvieni | Cik šāvienu ir sērijā, no 1 līdz 100 |
-| 3 Mērķa noteikšana | **Automātiski** pēc stūru kodiem vai **Manuāli** ar klikšķiem |
-| 4 Kameras | Kameras tipu un skaitu. **Atļaut un atrast kameras** parāda sarakstu |
+Sadaļas ar žetonu **Izstrādē** vēl nestrādā; atverot tās, programma to pasaka.
 
-Apakšā redzams, kuram dalībniekam ir kurš mērķis un kamera. Kad viss der, spied **Uz treniņu** un atļauj kameru.
+## 4. Individuāls treniņš
 
-## 4. Trenējies
+![Individuālā sākumlapa](ekranuznemumi/0.20_sakums_individuali.jpg)
 
-![Treniņa ekrāns](ekranuznemumi/0.15_trenins_lv.jpg)
+1. Spied **Trenēties**, lai atkārtotu pēdējo uzdevumu, vai **Vingrinājumi**, lai izvēlētos citu: Precizitāte 3, 5 vai 10, savs skaits (1–100) vai brīvais treniņš bez punktiem.
+2. Noskaties īso drošības animāciju un spied **Saprotu un apstiprinu**.
+3. Atļauj kameru un pavērs to tā, lai redzama visa lapa. Kad parādās **Kamera redz mērķi**, spied **Sākt**. Ja gribi, pirms tam spied **Pārbaudīt lāzeru**.
+4. Pēc atskaites 3, 2, 1 atskan garāks signāls, un var šaut. Ekrānā ir digitālais mērķis un punkti. **Pauze** aptur sēriju, **Pārtraukt** to beidz.
+5. Pēc pēdējā šāviena redzi punktus, trāpījumus un laikus. **Vēlreiz** atkārto to pašu uzdevumu, **Uz sākumu** aizver treniņu.
 
-1. Pavērs kameru tā, lai redzama visa lapa. Kad pie vārda parādās **Gatavs**, mērķis ir atrasts.
-2. Ja gribi, spied **Tests** un izmēģini lāzeru. Šie šāvieni punktos netiek skaitīti.
-3. Spied **Sākt** vai **Sākt visiem**. Pēc atskaites 3, 2, 1 atskan garāks signāls, un var šaut.
-4. Katrs trāpījums aizpilda vienu vietu sērijā. Sērija beidzas pati, kad izšauti visi šāvieni.
-5. Pēc sērijas redzami punkti, laiki un šāvienu izkliede.
+![Treniņš](ekranuznemumi/0.20_trenins.jpg)
+
+![Rezultāts](ekranuznemumi/0.20_rezultats.jpg)
+
+## 5. Grupas nodarbība
+
+Instruktora sākumlapā spied **Sākt nodarbību**. Četros soļos izvēlies:
+
+1. **Vingrinājums:** uzdevums un šāvienu skaits.
+2. **Dalībnieki:** skaits un, ja gribi, vārdi vai segvārdi.
+3. **Aprīkojums:** automātiska vai manuāla mērķa noteikšana, kameras tips un skaits.
+4. **Drošība:** pēc animācijas apstiprini visus četrus punktus.
+
+Spied **Uz treniņu**. Kad pie katra vārda ir **Gatavs**, spied **Sākt visiem**. Sērijas laikā katra logā redzams digitālais mērķis. **Pārtraukt visiem** aptur visus uzreiz.
 
 | Poga | Taustiņš | Ko dara |
 |---|---|---|
@@ -69,18 +77,18 @@ Apakšā redzams, kuram dalībniekam ir kurš mērķis un kamera. Kad viss der, 
 | Pauze / Turpināt | P | Aptur un turpina; pauzes laiks netiek skaitīts |
 | Pārtraukt | – | Beidz sēriju un rāda rezultātu |
 | Restartēt | R | Notīra rezultātu jaunai sērijai |
-| Izvēlne | Pārlūka „Atpakaļ” | Atgriežas sākuma ekrānā |
+| Uz sākumu | Pārlūka „Atpakaļ” | Atgriežas sākumlapā |
 
 Ja sērija vēl notiek, programma pirms rezultātu dzēšanas pārjautā.
 
 **Labi zināt**
 
 - Kamēr sērija notiek, programmas logam jābūt redzamam. Ja to paslēpj, sērija pati apstājas pauzē.
-- Rezultātu vēstures vēl nav. Ja rezultātu vajag saglabāt, uzņem ekrānattēlu pirms nākamās sērijas.
+- Individuālā sākumlapā rāda, cik treniņu un šāvienu bijis šonedēļ. Rezultātu vēstures vēl nav; ja rezultātu vajag saglabāt, uzņem ekrānattēlu.
 
-## 5. Iestatījumi treniņa laikā
+## 6. Iestatījumi treniņa laikā
 
-![Iestatījumi](ekranuznemumi/0.15_iestatijumi_lv.jpg)
+Poga **Iestatījumi** treniņa ekrāna augšā:
 
 - **Sērija:** šāvienu skaits un kodu norādes attēlā.
 - **Kamera:** auto kalibrācija un ekspozīcija. Auto kalibrāciju palaid pēc kameras novietošanas; tās laikā nelieto lāzeru un nestāvi priekšā mērķim.
@@ -89,7 +97,7 @@ Ja sērija vēl notiek, programma pirms rezultātu dzēšanas pārjautā.
 
 Izvēles saglabājas šajā pārlūkā. **Atjaunot kameras noklusējumu** atceļ kameras un papildu izmaiņas.
 
-Poga ar slīdņiem dalībnieka logā ļauj mainīt mērķi un noteikšanas veidu tikai viņam.
+Poga ar slīdņiem kameras attēla logā ļauj mainīt mērķi un noteikšanas veidu tikai tam dalībniekam. Tur manuālo noteikšanu var ieslēgt arī individuālajā treniņā.
 
 ## Bez interneta
 
@@ -132,7 +140,7 @@ Aktivitātes glabājas tikai šajā pārlūkā. **Eksportēt** saglabā failu, k
 
 **Tastatūra:** bultiņas pārvieto krustiņu, Enter atzīmē, Backspace atsauc, Tab ved uz pogām.
 
-Rezultāti netiek saglabāti. Ja tos vajag, uzņem kopsavilkuma ekrānattēlu. Gatavos jautājumus pirms stundas pārskati. Sīkāk: [izglītības režīma apraksts](DRAYRAY_IZGLITIBA.md).
+Rezultāti netiek saglabāti. Ja tos vajag, uzņem kopsavilkuma ekrānattēlu. Gatavos jautājumus pirms stundas pārskati. Sīkāk: [izglītības režīma apraksts](DRYRAY_IZGLITIBA.md).
 
 ## Telefons un planšete
 
@@ -159,11 +167,15 @@ Treniņa saskarne der arī mazam ekrānam, taču pārlūks kameru atļauj tikai 
 | Šāvieni netiek ieskaitīti | Samazini ekspozīciju, palaid auto kalibrāciju, aptumšo telpu |
 | Parādās lieki šāvieni | Novērs atspīdumus un kustīgas gaismas, palielini spilgtuma slieksni |
 
-Zināmās nepilnības ir [neatrisināto jautājumu sarakstā](DRAYRAY_NEATRISINATIE.md).
+Zināmās nepilnības ir [neatrisināto jautājumu sarakstā](DRYRAY_NEATRISINATIE.md).
 
 ## Privātums
 
-Kameras attēls tiek apstrādāts tikai pārlūkā. Tas netiek ierakstīts vai nosūtīts. Vārdi, iestatījumi un skolotāja jautājumi glabājas tikai šajā pārlūkā; tos izdzēš, notīrot vietnes datus. Izglītības rezultāti netiek saglabāti.
+Kameras attēls tiek apstrādāts tikai pārlūkā. Tas netiek ierakstīts vai nosūtīts. Vārdi, iestatījumi, treniņu punkti ar laikiem (bez vārdiem) un skolotāja jautājumi glabājas tikai šajā pārlūkā; tos izdzēš, notīrot vietnes datus. Izglītības rezultāti netiek saglabāti.
+
+## Saziņa
+
+cadet.latvia@gmail.com
 
 ## Autortiesības
 

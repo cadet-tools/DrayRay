@@ -686,7 +686,8 @@ export class Shooter {
 
   // Katram sērijas šāvienam sava vieta, lai uzreiz redz, cik vēl atlicis.
   _renderStrip(shots, slots) {
-    this.stripEl.replaceChildren(...Array.from({ length: Math.max(slots, shots.length) }, (_, i) => {
+    const size = Number.isFinite(slots) ? Math.max(slots, shots.length) : shots.length; // brīvajā treniņā skaita nav
+    this.stripEl.replaceChildren(...Array.from({ length: size }, (_, i) => {
       const chip = document.createElement('span');
       const shot = shots[i];
       chip.className = 'chip' + (shot ? (shot.score ? '' : ' miss') : ' empty') + (i === shots.length - 1 ? ' last' : '');

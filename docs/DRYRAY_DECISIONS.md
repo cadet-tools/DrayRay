@@ -1,4 +1,4 @@
-# DrayRay lēmumi
+# DRYRAY lēmumi
 
 ## Pieņemtie lēmumi
 
@@ -10,32 +10,32 @@
 | 2026-12-22 | V5 šāvēju logi ir paraugs nākotnes saskarnei | Punkti un statuss labi salasāmi | Jānis |
 | 2026-12-22 | D3 šūnu sākuma ekrāns un LV/EN paliek | Projekta prasība | Jānis |
 | 2026-12-22 | Fiziskās pārbaudes ir atsevišķs posms | Jāpiedalās projekta īpašniekam | Jānis |
-| 2026-12-22 | Vienota versiju numerācija 0.x, aktīvā mape tikai `app/` | [Versiju vēsture](DRAYRAY_VERSIJAS.md) | Jāņa prasība, shēma no izstrādes |
-| 2026-12-22 | Pauze un iestatījumu saglabāšana ieviesta; spoguļošana un balss atlikta | [Funkciju izvērtējums](DRAYRAY_FUNKCIJAS.md) | Izstrāde |
+| 2026-12-22 | Vienota versiju numerācija 0.x, aktīvā mape tikai `app/` | [Versiju vēsture](DRYRAY_VERSIJAS.md) | Jāņa prasība, shēma no izstrādes |
+| 2026-12-22 | Pauze un iestatījumu saglabāšana ieviesta; spoguļošana un balss atlikta | [Funkciju izvērtējums](DRYRAY_FUNKCIJAS.md) | Izstrāde |
 | 2026-12-22 | Auto kalibrācijas rezultāts netiek saglabāts | K4 dēļ saglabātos nepareizs slieksnis | Izstrāde |
 | 2026-12-22 | Vecās versijas paliek `legacy/` mapē nemainītas | Tajās ir funkcijas, kuru jaunākajā nav | Jāņa noteikums |
 | 2026-12-22 | Vecā Git vēsture nav apvienota | Tajā bija viens ieraksts ar P0 failu | Audits |
 | 2026-12-22 | Biroja failiem noņemts autora vārds | Repozitorijs ir publisks | Audits |
 | 2026-12-22 | Tehnoloģijas netiek mainītas | Esošais kods strādā bez būvēšanas soļa | Audits |
 | 2026-12-22 | 0.13.0 ir apstiprināts izstrādes pamats; nākamais posms ir saskarne, K1–K6 atliktas | Jāņa prasība | Jānis |
-| 2026-12-22 | Vienota [dizaina koncepcija](DRAYRAY_DIZAINS.md): D3 šūnas un forma, V5 logu skaidrība | Jāņa prasība, risinājums no izstrādes | Izstrāde |
+| 2026-12-22 | Vienota [dizaina koncepcija](DRYRAY_DIZAINS.md): D3 šūnas un forma, V5 logu skaidrība | Jāņa prasība, risinājums no izstrādes | Izstrāde |
 | 2026-12-22 | „Šāvējs” saskarnē ir „Dalībnieks”; „Tests” un „Kustība” no Jāņa maketa | Der arī izglītības režīmam | Izstrāde |
 | 2026-12-22 | Nākotnes režīmiem ir vieta dizainā, bet programmā nav pogu | Nerādīt nepabeigtas funkcijas | Jānis |
 | 2026-12-22 | 0.14.0 dizains ir turpmākās izstrādes vizuālais pamats | Jāņa apstiprinājums | Jānis |
 | 2026-12-22 | K1–K6 un aparatūras jautājumus pagaidām tikai dokumentē | Jāņa prasība | Jānis |
 | 2026-12-22 | Paslēptā logā sērija apstājas pauzē | Pārlūks tad kadrus neapstrādā | Izstrāde |
 | 2026-12-22 | OpenCV.js pagaidām paliek internetā | Bibliotēkas maiņa jāpārbauda ar īstu kameru | Izstrāde |
-| 2026-12-22 | **Zīmola identitāte apstiprināta.** Oficiālais nosaukums parastā tekstā ir DrayRay, saīsinājums DR | Jāņa lēmums | Jānis |
+| 2026-12-22 | **Zīmola identitāte apstiprināta.** Oficiālais nosaukums parastā tekstā ir DRYRAY, saīsinājums DR | Jāņa lēmums | Jānis |
 | 2026-12-22 | Esošos logotipus, to stilizēto rakstību, proporcijas un grafiskos elementus nemaina | Jāņa lēmums; tāpēc skolām nav atsevišķas zīmes bez tēmekļa | Jānis |
 | 2026-12-22 | Autors: Jānis Eglis. © 2025–2026 Jānis Eglis. Visas tiesības aizsargātas. Jānis ir visu logotipu autors | [Autortiesības](../AUTORTIESIBAS.md) | Jānis |
-| 2026-12-22 | DrayRay ir komerciāls produkts; atvērtā pirmkoda licenci pagaidām neizvēlas, repozitorijs paliek publisks | Jāņa lēmums | Jānis |
+| 2026-12-22 | DRYRAY ir komerciāls produkts; atvērtā pirmkoda licenci pagaidām neizvēlas, repozitorijs paliek publisks | Jāņa lēmums | Jānis |
 | 2026-12-22 | Izglītības režīms ir 0.16.0, pirms K1–K6 labošanas | Nav atkarīgs no aprīkojuma | Jānis |
 | 2026-12-22 | Fiziskā simulatora gatavību neapstiprina, kamēr nav aprobācijas | Testi ir ar imitētu kameru | Jānis |
 | 2026-12-22 | Izglītības režīmā OpenCV.js neielādē un kameru neprasa | Darbojas bez interneta un atļaujām | Izstrāde |
 | 2026-12-22 | Programma tīklā redzama tikai pēc atsevišķas komandas `npm run tikls` | Planšetēm un tāfelēm bez publiskas izvietošanas | Izstrāde |
 | 2026-12-22 | Grupas atbild pēc kārtas, otru pieskārienu ignorē | Ne visas tāfeles atšķir vairākus pieskārienus | Izstrāde |
 | 2026-12-22 | Skolēnu rezultātus nesaglabā, saglabā tikai izvēles un skolotāja jautājumus | Datu aizsardzība; jautājums I-3 paliek atvērts | Izstrāde |
-| 2026-12-22 | [Publiskā izstrādes demonstrācija](DRAYRAY_DEMONSTRACIJA.md) GitHub Pages, automātiski no `main` | Jāņa prasība; atceļ agrāko aizliegumu | Jānis |
+| 2026-12-22 | [Publiskā izstrādes demonstrācija](DRYRAY_DEMONSTRACIJA.md) GitHub Pages, automātiski no `main` | Jāņa prasība; atceļ agrāko aizliegumu | Jānis |
 | 2026-12-22 | Demonstrācijā kamera un šāvieni ir imitēti, `app/` nemainās | Telefonā jāstrādā bez aprīkojuma | Izstrāde |
 | 2026-12-23 | 0.16.0 ir turpmākās izstrādes pamats; 0.17.0 ir aktivitāšu redaktors un bibliotēka | Jāņa apstiprinājums | Jānis |
 | 2026-12-23 | Aktivitātes glabā pārlūkā, pārnes ar failu; imports nekad nepārraksta | Strādā bez interneta, servera un kontiem | Izstrāde |
@@ -43,4 +43,4 @@
 
 ## Neatrisinātie jautājumi
 
-Visi ir vienā vietā: [neatrisināto jautājumu saraksts](DRAYRAY_NEATRISINATIE.md).
+Visi ir vienā vietā: [neatrisināto jautājumu saraksts](DRYRAY_NEATRISINATIE.md).

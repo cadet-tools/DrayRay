@@ -25,6 +25,7 @@ async function open(b, { vp = { width: 1366, height: 768 }, sheets = 1, opencv =
   p.errs = [];
   p.on('pageerror', (e) => p.errs.push(e.message));
   await p.goto(`http://127.0.0.1:${port}/#/iestatijumi`);
+  await L.enter(p);
   if (opencv === 'ok') await p.waitForFunction(() => window.cv && window.cv.Mat, null, { timeout: 40000 });
   await p.evaluate(([u, pos]) => window.__sim.load(u, pos), [L.sheets.slice(0, sheets), sheets === 1 ? ONE : FOUR.slice(0, sheets)]);
   return p;
@@ -34,7 +35,7 @@ const focus = (p) => p.evaluate(() => document.activeElement.id);
 const visible = (p) => p.evaluate(() => (document.querySelector('#app').classList.contains('hidden') ? 'izvēlne' : 'treniņš'));
 const phase = (p, re) => p.waitForFunction((r) => { const l = [...document.querySelectorAll('.phase')]; return l.length && l.every((x) => new RegExp(r).test(x.textContent)); }, re);
 const count = (p, n) => p.evaluate((x) => document.querySelector(`#shooterChooser [data-n="${x}"]`).click(), n);
-const go = async (p, n = 1) => { await count(p, n); await p.click('#launchBtn'); };
+const go = async (p, n = 1) => { await count(p, n); await L.start(p); };
 const live = async (p) => { await phase(p, '^Gatavs'); await p.click('#startAllBtn'); await phase(p, '^Šauj'); await p.waitForTimeout(400); };
 const shot = (p, k = 0, d = 0) => p.evaluate(([k, d]) => window.__sim.shot(k, 105 + d, 148.5), [k, d]);
 const hide = (p, on) => p.evaluate((h) => { Object.defineProperty(document, 'hidden', { value: h, configurable: true }); document.dispatchEvent(new Event('visibilitychange')); }, on);
@@ -45,10 +46,10 @@ const violations = async (p) => {
 };
 
 const G = {
-  // Kas strādā, ja nav interneta. Atbilst docs/DRAYRAY_BEZSAISTE.md.
+  // Kas strādā, ja nav interneta. Atbilst docs/DRYRAY_BEZSAISTE.md.
   async bezsaiste(b) {
     const p = await open(b, { opencv: 'off' });
-    ok('sākuma ekrāns atveras', await p.isVisible('#launchBtn'));
+    ok('sākuma ekrāns atveras', await p.isVisible('#homeInstr'));
     ok('fonti nāk no projekta', await p.evaluate(async () => { await document.fonts.ready; return document.fonts.check('16px Inter') && document.fonts.check('16px Oswald'); }));
     ok('no interneta prasa tikai OpenCV.js', p.net.asked.every((u) => u === 'https://docs.opencv.org/4.x/opencv.js'), p.net.asked);
     await go(p); await phase(p, 'Nav mērķu atpazīšanas');
@@ -80,7 +81,7 @@ const G = {
     ok('fokuss pāriet uz treniņa ekrānu', await focus(p) === 'appTitle', await focus(p));
     await phase(p, '^Gatavs'); await p.goBack();
     ok('pārlūka „Atpakaļ” ved uz izvēlni', await visible(p) === 'izvēlne' && /127/.test(p.url()));
-    ok('fokuss atgriežas uz „Uz treniņu”', await focus(p) === 'launchBtn', await focus(p));
+    ok('fokuss atgriežas uz sākuma ekrānu', await focus(p) === 'pageTitle', await focus(p));
     await go(p); await live(p); await shot(p); await p.goBack();
     await p.waitForSelector('#confirmDlg[open]'); ok('„Atpakaļ” sērijas laikā pārjautā', await visible(p) === 'treniņš');
     await p.click('#confirmCancel'); ok('„Atcelt” saglabā rezultātu', await text(p, '.s-total') === '10' && /^Šauj! 1/.test(await text(p, '.phase')), await text(p, '.phase'));
@@ -96,7 +97,7 @@ const G = {
 
     // Izvēlne, kamēr vēl tiek meklētas vairākas kameras.
     const q = await open(b, { sheets: 2, after: () => { const g = navigator.mediaDevices.getUserMedia; navigator.mediaDevices.getUserMedia = async (k) => { await new Promise((r) => setTimeout(r, 900)); return g(k); }; } });
-    await count(q, 2); await q.evaluate(() => document.querySelector('#cameraChooser [data-n="2"]').click()); await q.click('#launchBtn');
+    await count(q, 2); await q.evaluate(() => document.querySelector('#cameraChooser [data-n="2"]').click()); await L.start(q);
     ok('gaidot atļauju, redzams treniņa ekrāns ar statusu', await visible(q) === 'treniņš' && await text(q, '#appStatus') === 'Ieslēdz kameras…');
     await q.click('#backBtn'); await q.waitForTimeout(2300);
     ok('atceltā palaišana neatsākas', await visible(q) === 'izvēlne' && !(await q.$$('.shooter')).length && await q.evaluate(() => window.__sim.streams.every((s) => s.getTracks().every((t) => t.readyState === 'ended'))));
@@ -122,7 +123,7 @@ ok('paziņojums ir virs pilnekrāna loga', await p.evaluate(() => document.query
     await go(s); await phase(s, '^Gatavs'); ok('bez krātuves treniņš strādā', true); noErrors(s);
 
     const h = await open(b, { after: () => { Object.defineProperty(Navigator.prototype, 'mediaDevices', { value: undefined }); } });
-    await h.click('[data-cell="cameras"]'); await h.click('#enumBtn');
+    await L.pane(h, 'cameras'); await h.click('#enumBtn');
     ok('nedrošā adresē iemesls redzams izvēlnē', /localhost/.test(await text(h, '#setupStatus')), await text(h, '#setupStatus'));
     await go(h); await phase(h, 'Nav kameras'); ok('nedrošā adresē iemesls redzams treniņā', /localhost/.test(await text(h, '#appStatus')), await text(h, '#appStatus')); noErrors(h);
   },
@@ -132,7 +133,7 @@ ok('paziņojums ir virs pilnekrāna loga', await p.evaluate(() => document.query
     const check = async (p, name) => { const v = await violations(p); ok(`axe: ${name}`, !v.length, v); };
     await Promise.all([{ width: 1366, height: 768 }, { width: 390, height: 844 }].map(async (vp) => {
       const p = await open(b, { vp }); const w = vp.width;
-      for (const c of ['shooters', 'shots', 'mode', 'cameras']) { await p.click(`[data-cell="${c}"]`); if (c === 'cameras') { await p.click('#enumBtn'); await p.waitForSelector('#deviceSelects select'); } await check(p, `${w} sākums/${c}`); }
+      for (const c of ['shooters', 'shots', 'mode', 'cameras']) { await L.pane(p, c); if (c === 'cameras') { await p.click('#enumBtn'); await p.waitForSelector('#deviceSelects select'); } await check(p, `${w} sākums/${c}`); }
       await go(p); await phase(p, '^Gatavs'); await p.click('.details-toggle'); await check(p, `${w} mērķis un kamera`); await p.keyboard.press('Escape');
       ok(`${w} Esc aizver un atgriež fokusu`, await p.evaluate(() => document.querySelector('.details').classList.contains('hidden') && document.activeElement.classList.contains('details-toggle')));
       await p.click('#settingsToggle');
@@ -141,12 +142,19 @@ ok('paziņojums ir virs pilnekrāna loga', await p.evaluate(() => document.query
       await p.click('#backBtn'); await p.waitForSelector('#confirmDlg[open]'); await check(p, `${w} dialogs`); await p.click('#confirmCancel');
       await p.click('#stopAllBtn'); await check(p, `${w} rezultāti`); noErrors(p);
     }));
-    // Viss treniņš tikai ar tastatūru (automātiskā noteikšana).
-    const k = await open(b); const tab = async (id) => { for (let i = 0; i < 40; i++) { if (await focus(k) === id) return true; await k.keyboard.press('Tab'); } return false; };
+    // Viss treniņš tikai ar tastatūru (automātiskā noteikšana): sākumlapa, četri soļi, drošība, treniņš.
+    const k = await open(b);
+    const tab = async (sel) => { for (let i = 0; i < 60; i++) { if (await k.evaluate((s) => document.activeElement.matches(s), sel)) return true; await k.keyboard.press('Tab'); } return false; };
     await count(k, 1); await k.evaluate(() => document.activeElement.blur());
-    ok('tastatūra: „Uz treniņu” sasniedzams', await tab('launchBtn')); await k.keyboard.press('Enter'); await phase(k, '^Gatavs');
+    ok('tastatūra: „Sākt nodarbību” sasniedzams', await tab('#homeInstr .hex--go')); await k.keyboard.press('Enter');
+    let steps = true;
+    for (let i = 0; i < 3; i++) { steps = await tab('#nextBtn') && steps; await k.keyboard.press('Enter'); }
+    ok('tastatūra: vedņa soļi', steps);
+    await k.waitForSelector('#safetyDlg[open] #safetyOk:not([disabled])'); ok('tastatūra: drošību var apstiprināt', await tab('#safetyOk')); await k.keyboard.press('Enter');
+    for (let i = 0; i < 4; i++) { await tab('#safetyChecks input:not(:checked)'); await k.keyboard.press('Space'); }
+    ok('tastatūra: „Uz treniņu” sasniedzams', await tab('#launchBtn')); await k.keyboard.press('Enter'); await phase(k, '^Gatavs');
     await k.keyboard.press('Space'); await phase(k, '^Šauj'); ok('tastatūra: Atstarpe sāk sēriju', true);
-    ok('tastatūra: „Pārtraukt” sasniedzams', await tab('stopAllBtn')); await k.keyboard.press('Enter');
+    ok('tastatūra: „Pārtraukt” sasniedzams', await tab('#stopAllBtn')); await k.keyboard.press('Enter');
     ok('tastatūra: rezultāts redzams', /^Pabeigts/.test(await text(k, '.phase')), await text(k, '.phase'));
     const ring = await k.evaluate(() => { document.querySelector('#backBtn').focus(); return getComputedStyle(document.activeElement).outlineStyle; }); ok('fokuss ir redzams', ring === 'solid', ring);
     const g = await k.context().newPage(); await g.goto(`http://127.0.0.1:${port}/targets/generator.html`); await g.waitForSelector('.sheet'); await check(g, 'mērķu druka');
@@ -157,11 +165,11 @@ ok('paziņojums ir virs pilnekrāna loga', await p.evaluate(() => document.query
   async mobilais(b) {
     const phone = { hasTouch: true, isMobile: true, deviceScaleFactor: 2 };
     const p = await open(b, { vp: { width: 390, height: 844 }, sheets: 2, ctx: phone });
-    await p.tap('[data-cell="shooters"]'); await p.waitForTimeout(500);
+    await L.pane(p, 'shooters'); await p.waitForTimeout(500);
     ok('ievades lauks iPhone nepietuvina lapu', await p.$eval('#nameInputs input', (e) => parseFloat(getComputedStyle(e).fontSize)) >= 16);
     ok('pogas ir vismaz 44 px', await p.$$eval('button', (e) => e.filter((x) => x.checkVisibility()).every((x) => x.getBoundingClientRect().height >= 43.5)));
     await p.evaluate(() => { const w = []; window.__wake = w; Object.defineProperty(navigator, 'wakeLock', { value: { request: async () => { w.push('ieslēgts'); return { release: async () => { w.push('izslēgts'); } }; } } }); });
-    await p.tap('#launchBtn'); await phase(p, '^Gatavs');
+    await L.start(p); await phase(p, '^Gatavs');
     ok('lieto aizmugurējo kameru', await p.evaluate(() => window.__sim.opened.some((o) => /environment/.test(o))), await p.evaluate(() => window.__sim.opened));
     ok('ekrāns treniņā nenodziest', await p.evaluate(() => window.__wake.join()) === 'ieslēgts');
     await p.tap('#startAllBtn'); await phase(p, '^Šauj'); await p.waitForTimeout(400); await shot(p, 1);

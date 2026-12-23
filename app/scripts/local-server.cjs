@@ -66,7 +66,7 @@ server.on('error', (err) => {
 });
 
 server.listen(port, shared ? '0.0.0.0' : '127.0.0.1', () => {
-  console.log(`DrayRay darbojas: http://localhost:${port}`);
+  console.log(`DRYRAY darbojas: http://localhost:${port}`);
   if (shared) {
     Object.values(os.networkInterfaces()).flat()
       .filter((a) => a.family === 'IPv4' && !a.internal)

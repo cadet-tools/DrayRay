@@ -1,6 +1,6 @@
-# DrayRay
+# DRYRAY
 
-Pārlūkā darbināms lāzera šaušanas treniņu simulators ar kameru. Kopējā navigācija, kontu saskarne un lapas: [platformas apraksts](../docs/DRAYRAY_PLATFORMA.md). Izglītības sadaļa ir arhīvā (`#/izglitiba`).
+Pārlūkā darbināms lāzera šaušanas treniņu simulators ar kameru. Kopējā navigācija, kontu saskarne un lapas: [platformas apraksts](../docs/DRYRAY_PLATFORMA.md). Izglītības sadaļa ir arhīvā (`#/izglitiba`).
 
 © 2025–2026 Jānis Eglis. Visas tiesības aizsargātas.
 
@@ -8,7 +8,7 @@ Treniņā kamera atrod drukātu mērķi pēc stūru kodiem, uztver
 lāzera punktu un skaita punktus **1–4 dalībniekiem** ar **1–4 kamerām**.
 
 Šī ir aktīvā izstrādes versija. Numurs redzams kājenē,
-izmaiņas ir failā `../CHANGELOG.md`, dizaina principi `../docs/DRAYRAY_DIZAINS.md`.
+izmaiņas ir failā `../CHANGELOG.md`, dizaina principi `../docs/DRYRAY_DIZAINS.md`.
 
 ## Galvenās iespējas (treniņš)
 

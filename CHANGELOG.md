@@ -1,6 +1,28 @@
 # Izmaiņu žurnāls
 
-Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRAYRAY_VERSIJAS.md](docs/DRAYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRAYRAY_AUDIT.md) punkti.
+Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
+
+## [0.20.0] – 2026-12-23
+
+Jauna lietotāja saskarne ar divām vidēm un nosaukums **DRYRAY** (plāna 02. posms). Trāpījumu uztveršana, sliekšņi un punktu skaitīšana nav mainīta. Pārbaudīts ar imitētu kameru un pārlūka emulāciju.
+
+### Pievienots
+
+- „Kas trenējas?”: **Individuāli** vai **Instruktors**, bez pieteikšanās.
+- Divas sākumlapas ar šūnām, sānu izvēlne katrai videi, lapa **Iestatījumi**.
+- Vingrinājumi: Precizitāte 3, 5 un 10, savs skaits un brīvais treniņš. Aprakstīti vienā failā `app/src/exercises.js`.
+- Drošības animācija pirms uzdevuma, IR kamerai ar atsevišķu brīdinājumu.
+- Individuālais ceļš: starts, treniņš ar lielu digitālo mērķi un rezultāts ar „Vēlreiz”.
+- Grupas nodarbība četros soļos; sērijā katrā logā digitālais mērķis.
+- Rezultāti kā dati ar `eventId`, `deviceId` un laiku (tikai šajā pārlūkā, bez vārdiem).
+- Tests `celi.cjs`: ceļš no starta līdz rezultātam, kameras kļūda, drošības bloķēšana un „Atpakaļ”.
+
+### Mainīts
+
+- Nosaukums visur DRYRAY; dokumentu faili `docs/DRYRAY_*`. Jauni aktivitāšu faili ir `dryray-activities`; vecos joprojām var importēt.
+- Atbalsta un saziņas adrese: cadet.latvia@gmail.com.
+- Nepabeigtās sadaļas rāda žetonu „Izstrādē” un paskaidrojumu.
+- Profila izvēlne un kājenes saites noņemtas; tās pašas lapas ir sadaļās „Profils un konts” un „Par DRYRAY”.
 
 ## [0.19.0] – 2026-12-23
 
@@ -25,10 +47,10 @@ Produkta platforma: kopēja navigācija, kontu saskarne un juridisko dokumentu p
 
 - BOOT animācija ar oriģinālo logotipu (ap 3 s), izlaižama, ar samazinātas kustības režīmu.
 - Kopēja augšējā josla (logotips, LV/EN, profils, pieteikšanās, izvēlne), sānu izvēlne un kājene.
-- Lapas: Demonstrācija, Lietotāja instrukcija, Par DrayRay, Atbalsts, Privātuma politika (projekts), Lietošanas noteikumi (projekts).
+- Lapas: Demonstrācija, Lietotāja instrukcija, Par DRYRAY, Atbalsts, Privātuma politika (projekts), Lietošanas noteikumi (projekts).
 - Kontu saskarne: pieteikšanās, reģistrācija, paroles atjaunošana, konts, privātuma iestatījumi, piekļuves statuss. Kontu pakalpojuma vēl nav.
 - Vietējo datu lejupielāde un dzēšana.
-- Dokumenti: [platforma](docs/DRAYRAY_PLATFORMA.md), [konti](docs/arhivs/DRAYRAY_KONTI.md), [piekļuve](docs/arhivs/DRAYRAY_PIEKLUVE.md), [juridiskie](docs/DRAYRAY_JURIDISKIE.md).
+- Dokumenti: [platforma](docs/DRYRAY_PLATFORMA.md), [konti](docs/arhivs/DRYRAY_KONTI.md), [piekļuve](docs/arhivs/DRYRAY_PIEKLUVE.md), [juridiskie](docs/DRYRAY_JURIDISKIE.md).
 - Testu grupas `platforma.cjs`, arī astoņos ekrāna izmēros.
 
 ### Mainīts
@@ -46,7 +68,7 @@ Skolotāja vide: aktivitāšu bibliotēka un redaktors. Treniņa funkcijas un tr
 - **Bibliotēka** izglītības režīmā: savas aktivitātes un seši esošie uzdevumi kā demonstrācijas aktivitātes. Meklēšana bez garumzīmēm, kategorijas (arī savas) un grūtības pakāpes.
 - **Redaktors:** nosaukums, apraksts, kategorija, grūtība, laiks 5–600 s vai bez tā, 1–20 uzdevumi grupai, jautājumi ar 2–4 atbildēm un paskaidrojumu. Jautājumus var pārkārtot, dublēt, dzēst un ielīmēt vairākus uzreiz.
 - Aktivitāšu dublēšana, dzēšana ar apstiprinājumu un brīdinājums par nesaglabātām izmaiņām.
-- **Imports un eksports** `.drayray.json` failā; jautājumus importē arī no `.csv` un `.txt`, tostarp Excel Windows-1257 kodējumā. Imports nekad nepārraksta esošo.
+- **Imports un eksports** `.dryray.json` failā; jautājumus importē arī no `.csv` un `.txt`, tostarp Excel Windows-1257 kodējumā. Imports nekad nepārraksta esošo.
 
 ### Mainīts
 
@@ -54,7 +76,7 @@ Skolotāja vide: aktivitāšu bibliotēka un redaktors. Treniņa funkcijas un tr
 
 ## Bez versijas – 2026-12-22
 
-- [Publiskā izstrādes demonstrācija](docs/DRAYRAY_DEMONSTRACIJA.md) GitHub Pages ar imitētu kameru un šāvieniem. To automātiski publicē no `main`. Programma `app/` nav mainīta.
+- [Publiskā izstrādes demonstrācija](docs/DRYRAY_DEMONSTRACIJA.md) GitHub Pages ar imitētu kameru un šāvieniem. To automātiski publicē no `main`. Programma `app/` nav mainīta.
 
 ## [0.16.0] – 2026-12-22
 
@@ -63,7 +85,7 @@ Izglītības režīms, kas strādā bez lāzera, kameras un interneta. Treniņa 
 ### Pievienots
 
 - Režīmu izvēle **Treniņš / Izglītība** sākuma ekrānā. Pēdējā izvēle saglabājas.
-- Seši uzdevumi, katrs trijos līmeņos: Izrēķini un trāpi, Koordinātas, Vidējais un izkliede, Reakcijas laiks, Atbilžu lauki, Secība. Sīkāk: [izglītības režīms](docs/DRAYRAY_IZGLITIBA.md).
+- Seši uzdevumi, katrs trijos līmeņos: Izrēķini un trāpi, Koordinātas, Vidējais un izkliede, Reakcijas laiks, Atbilžu lauki, Secība. Sīkāk: [izglītības režīms](docs/DRYRAY_IZGLITIBA.md).
 - 1–4 grupas pēc kārtas, 3, 5 vai 10 uzdevumi katrai, laiks izslēgts, 30 s vai 60 s.
 - Padoms, otrs mēģinājums, paskaidrojums pēc katras atbildes un kopsavilkums ar to, ko atkārtot.
 - 36 gatavi jautājumi un skolotāja jautājumi no teksta vai faila.
@@ -74,13 +96,13 @@ Izglītības režīms, kas strādā bez lāzera, kameras un interneta. Treniņa 
 
 ### Mainīts
 
-- Parastā tekstā nosaukums visur ir **DrayRay**, arī lapas virsrakstā un uz drukātajiem mērķiem. Logotipi nav mainīti.
+- Parastā tekstā nosaukums visur ir **DRYRAY**, arī lapas virsrakstā un uz drukātajiem mērķiem. Logotipi nav mainīti.
 - OpenCV.js ielādē tikai treniņam.
 - Versija sākuma ekrānā ir apakšējā rindā blakus autortiesībām.
 
 ### Zināms, nav labots
 
-- Trāpījumu reģistrācijas kļūdas K1–K6 un fiziskā aprīkojuma jautājumi: [saraksts](docs/DRAYRAY_NEATRISINATIE.md). Fiziskā simulatora gatavība nav apstiprināta.
+- Trāpījumu reģistrācijas kļūdas K1–K6 un fiziskā aprīkojuma jautājumi: [saraksts](docs/DRYRAY_NEATRISINATIE.md). Fiziskā simulatora gatavība nav apstiprināta.
 - Izglītības režīms vēl nav izmēģināts ar īstu tāfeli, planšeti, telefonu vai skolēniem.
 
 ## [0.15.0] – 2026-12-22
@@ -91,7 +113,7 @@ Stabilitāte, pieejamība un dokumentācija. Apstiprinātais 0.14.0 dizains un t
 
 - Visas saskarnes pārbaudes ar vienu komandu (`npm test` mapē `tests/audits`) un automātiski GitHub Actions.
 - Lietotāja instrukcija [latviski](docs/LIETOTAJA_INSTRUKCIJA.md) un [angliski](docs/USER_GUIDE.md).
-- [Licenču pārskats](docs/DRAYRAY_LICENCES.md), [bezsaistes izvērtējums](docs/DRAYRAY_BEZSAISTE.md) un [izglītības režīma koncepcija](docs/DRAYRAY_IZGLITIBA.md).
+- [Licenču pārskats](docs/DRYRAY_LICENCES.md), [bezsaistes izvērtējums](docs/DRYRAY_BEZSAISTE.md) un [izglītības režīma koncepcija](docs/DRYRAY_IZGLITIBA.md).
 - Ekrāns treniņa laikā nenodziest, ja pārlūks to atļauj.
 - Poga „Mēģināt vēlreiz”, ja mērķu atpazīšana neielādējas.
 
@@ -115,7 +137,7 @@ Stabilitāte, pieejamība un dokumentācija. Apstiprinātais 0.14.0 dizains un t
 
 ### Zināms, nav labots
 
-- Trāpījumu reģistrācijas kļūdas K1–K6 un fiziskā aprīkojuma jautājumi: [saraksts](docs/DRAYRAY_NEATRISINATIE.md).
+- Trāpījumu reģistrācijas kļūdas K1–K6 un fiziskā aprīkojuma jautājumi: [saraksts](docs/DRYRAY_NEATRISINATIE.md).
 
 ## [0.14.0] – 2026-12-22
 
@@ -123,13 +145,13 @@ Jauna saskarne. Pārbaudīts tikai programmatūrā ar imitētu kameru. Trāpīju
 
 ### Pievienots
 
-- Vienota [dizaina koncepcija](docs/DRAYRAY_DIZAINS.md) no D3 un V5.
+- Vienota [dizaina koncepcija](docs/DRYRAY_DIZAINS.md) no D3 un V5.
 - Dalībnieku vārdi (nav obligāti, glabājas tikai šajā pārlūkā).
 - Vidējais rezultāts, vieta katram sērijas šāvienam un kopējais laiks.
 - Apstiprinājums, pirms pazūd notiekošas sērijas rezultāti.
 - Īslaicīgi paziņojumi un kopējais statuss ar skaitu, piemēram, „Gatavi 2 no 4”.
 - Paziņojums, ja programma neielādējas.
-- [Neatrisināto jautājumu saraksts](docs/DRAYRAY_NEATRISINATIE.md).
+- [Neatrisināto jautājumu saraksts](docs/DRYRAY_NEATRISINATIE.md).
 
 ### Mainīts
 
@@ -177,7 +199,7 @@ Pārbaudīts tikai programmatūrā ar imitētu kameru. Trāpījumu detekcija nav
 
 ### Zināms, nav labots
 
-- Trāpījumu reģistrācijas kļūdas K1–K6. Skat. [neatrisināto jautājumu sarakstu](docs/DRAYRAY_NEATRISINATIE.md).
+- Trāpījumu reģistrācijas kļūdas K1–K6. Skat. [neatrisināto jautājumu sarakstu](docs/DRYRAY_NEATRISINATIE.md).
 
 ## Audits – 2026-12-22
 
@@ -186,4 +208,4 @@ Pārbaudīts tikai programmatūrā ar imitētu kameru. Trāpījumu detekcija nav
 
 ## 0.1.0–0.12.0 – 2025-11-02 līdz 2026-06-15
 
-Versijas pirms Git vēstures (P0–D3). Saraksts ir [versiju vēsturē](docs/DRAYRAY_VERSIJAS.md).
+Versijas pirms Git vēstures (P0–D3). Saraksts ir [versiju vēsturē](docs/DRYRAY_VERSIJAS.md).
