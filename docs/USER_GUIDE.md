@@ -1,6 +1,6 @@
 # DrayRay user guide
 
-For version 0.17.0. [Latviski](LIETOTAJA_INSTRUKCIJA.md)
+For version 0.16.0. [Latviski](LIETOTAJA_INSTRUKCIJA.md)
 
 DrayRay has two modes, chosen at the top of the start screen:
 
@@ -97,7 +97,7 @@ The slider button in a participant's window changes the target and detection met
 
 ## Education mode
 
-![Education menu](ekranuznemumi/0.17_izglitiba_izvelne_en.jpg)
+![Education menu](ekranuznemumi/0.16_izglitiba_izvelne_en.jpg)
 
 1. Choose **Education** at the top.
 2. In the cells, choose the task, the number of groups (1–4) and tasks, the level and the time.
@@ -116,17 +116,7 @@ The slider button in a participant's window changes the target and detection met
 | Answer fields | Choose the correct answer |
 | Sequence | Repeat the sequence of symbols you saw |
 
-### Your own activities
-
-![Editor](ekranuznemumi/0.17_redaktors_en.jpg)
-
-1. Open the grey **Library** cell and press **New activity**. You can also duplicate a demo activity.
-2. Enter a title, then choose the category, difficulty and time.
-3. Write the questions with 2–4 answers each and mark the correct one. For many at once, use **Add several at once** with `question; correct answer; wrong; wrong` in each line.
-4. Press **Save**, then **Use** on the card and **Start** on the start screen.
-
-Activities are stored only in this browser. **Export** saves a file that **Import** opens on another computer. You can also import a `.csv` or `.txt` file with question lines.
-
+**Own questions.** In the **Own questions** cell, write in each line: `question; correct answer; wrong; wrong`. A `.txt` or `.csv` file also works. The task “Answer fields” uses them.
 
 **Keyboard:** arrow keys move the crosshair, Enter marks, Backspace undoes, Tab moves to the buttons.
 

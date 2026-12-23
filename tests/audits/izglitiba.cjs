@@ -185,7 +185,7 @@ const G = {
     ok('sākumā izvēlēts treniņš', await p.isVisible('#trainingSetup') && !(await p.isVisible('#eduSetup')) && await p.getAttribute('[data-app=training]', 'aria-pressed') === 'true');
     await p.click('[data-app=edu]');
     ok('izglītība rāda savas šūnas, treniņa paslēptas', await p.isVisible('#eduGoBtn') && !(await p.isVisible('#launchBtn')) && !(await p.isVisible('#trainingRoster')));
-    for (const [c, title] of [['groups', 'Grupas'], ['level', 'Līmenis'], ['time', 'Laiks'], ['task', 'Uzdevums']]) {
+    for (const [c, title] of [['groups', 'Grupas'], ['level', 'Līmenis'], ['time', 'Laiks'], ['own', 'Savi jautājumi'], ['task', 'Uzdevums']]) {
       await p.click(`[data-edu-cell=${c}]`);
       ok(`šūna „${title}” atver tikai savu paneli`, await text(p, '#eduDetailTitle') === title && await p.$$eval('[data-edu-pane]', (e) => e.filter((x) => x.checkVisibility()).map((x) => x.dataset.eduPane).join()) === c);
     }
@@ -195,7 +195,7 @@ const G = {
     ok('uzdevumam bez laika laika izvēle ir atslēgta ar paskaidrojumu', await p.isDisabled('#eduTimeChooser [data-n="30"]') && /nav/.test(await text(p, '#eduTimeAbout')));
     await set(p, { task: 'coord', groups: 3, level: 2, time: 60, rounds: 3 });
     await p.reload(); await p.waitForSelector('#setup:not(.hidden)');
-    ok('režīms un izvēles saglabājas', await p.isVisible('#eduGoBtn') && (await p.$$eval('[data-edu-cur]', (e) => e.map((x) => x.textContent).join('|'))) === 'Koordinātas|3|2|60 s|6 aktivitātes', await p.$$eval('[data-edu-cur]', (e) => e.map((x) => x.textContent)));
+    ok('režīms un izvēles saglabājas', await p.isVisible('#eduGoBtn') && (await p.$$eval('[data-edu-cur]', (e) => e.map((x) => x.textContent).join('|'))) === 'Koordinātas|3|2|60 s|Nav pievienoti', await p.$$eval('[data-edu-cur]', (e) => e.map((x) => x.textContent)));
     p.asked.length = 0;
     await p.reload(); await start(p, {});
     ok('izglītībā nekas netiek prasīts no interneta un kameras', !p.asked.length && await p.evaluate(() => window.__cam) === 0, p.asked);
@@ -355,9 +355,12 @@ const G = {
   },
 
   async jautajumi(b) {
-    const p = await open(b, { saved: { task: 'quiz', own: 'Kāda krāsa ir zālei?; Zaļa; Sarkana\nBojāta rinda\n<img src=x onerror=window.__xss=1>; <b>jā</b>; nē; varbūt' } });
-    ok('0.16.0 jautājumi ir bibliotēkā, bojātā rinda izlaista', await text(p, '#eduChosenAbout') === '2 jautājumi' && await text(p, '[data-edu-cur=library]') === '7 aktivitātes');
-    await set(p, { rounds: 3 });
+    const p = await open(b);
+    await p.click('[data-edu-cell=own]');
+    await p.fill('#eduOwn', 'Kāda krāsa ir zālei?; Zaļa; Sarkana\nBojāta rinda\n<img src=x onerror=window.__xss=1>; <b>jā</b>; nē; varbūt');
+    ok('bojātā rinda nosaukta', /Izlaistas rindas: 2\./.test(await text(p, '#eduOwnStatus')), await text(p, '#eduOwnStatus'));
+    ok('šūna rāda skaitu', await text(p, '[data-edu-cur=own]') === '2 jautājumi');
+    await set(p, { task: 'quiz', rounds: 3 });
     ok('līmeni ar saviem jautājumiem neizvēlas', await p.isDisabled('#eduLevelChooser [data-n="1"]'));
     await p.reload(); await p.waitForSelector('#setup:not(.hidden)');
     await start(p, {});
@@ -372,15 +375,17 @@ const G = {
       await p.click('#eduMain');
     }
     ok('abi jautājumi parādīti kā teksts, nevis HTML', seen.some((s) => s.startsWith('<img')) && await p.evaluate(() => window.__xss === undefined));
-    await p.click('#eduBackBtn'); await p.click('#confirmOk'); await p.click('#eduChosenClear');
-    ok('noņemot izvēli, atgriežas gatavie jautājumi', await text(p, '[data-edu-cur=task]') === 'Atbilžu lauki' && !(await p.isDisabled('#eduLevelChooser [data-n="1"]')));
+    await p.click('#eduBackBtn'); await p.click('#confirmOk'); await p.click('[data-edu-cell=own]');
+    await p.setInputFiles('#eduOwnFile', { name: 'jautajumi.csv', mimeType: 'text/csv', buffer: Buffer.from('\uFEFFCik ir 1+1?;2;3;4\r\nCik ir 2+2?;4;5;6\r\n', 'utf8') });
+    await p.waitForFunction(() => /Gatavi 2/.test(document.querySelector('#eduOwnStatus').textContent)); ok('fails ar jautājumiem ielādēts', true);
+    await p.click('#eduOwnClearBtn'); ok('dzēšot atgriežas gatavie jautājumi', await text(p, '[data-edu-cur=own]') === 'Nav pievienoti' && await p.inputValue('#eduOwn') === '');
     noErrors(p);
   },
 
   async pieejamiba(b) {
     const p = await open(b);
     const check = async (name) => { await p.evaluate(axe); const v = await p.evaluate(async () => (await window.axe.run(document)).violations.map((x) => `${x.id}: ${x.nodes.map((n) => n.target.join(' ')).slice(0, 3)}`)); ok(`axe: ${name}`, !v.length, v); };
-    for (const c of ['task', 'groups', 'level', 'time']) { await p.click(`[data-edu-cell=${c}]`); await check(`izvēlne, ${c}`); }
+    for (const c of ['task', 'groups', 'level', 'time', 'own']) { await p.click(`[data-edu-cell=${c}]`); await check(`izvēlne, ${c}`); }
     for (const [task, level] of [['add', 2], ['coord', 3], ['mean', 3], ['react', 3], ['quiz', 1], ['memory', 3]]) {
       await start(p, { task, level, groups: 4, rounds: 3, time: 30 }); await check(`${task}, uzdevums`);
       await answer(p); await check(`${task}, atbilde`);
@@ -427,7 +432,7 @@ const G = {
         }, [screen, w, h, name]);
         if (r.length) bads.push(`${name}: ${[...new Set(r)].slice(0, 4).join(', ')}`);
       };
-      for (const c of ['task', 'groups', 'level', 'time']) { await p.click(`[data-edu-cell=${c}]`); await look(`izvēlne ${c}`, '#eduSetup'); }
+      for (const c of ['task', 'groups', 'level', 'time', 'own']) { await p.click(`[data-edu-cell=${c}]`); await look(`izvēlne ${c}`, '#eduSetup'); }
       for (const [task, level] of [['add', 3], ['coord', 3], ['mean', 1], ['mean', 3], ['react', 3], ['quiz', 3], ['memory', 3]]) {
         await start(p, { task, level, groups: 4, rounds: 3, time: 60 });
         await look(`${task}${level}`, '#edu');

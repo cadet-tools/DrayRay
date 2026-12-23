@@ -69,8 +69,7 @@ Sākuma ekrāns
 ```
 
 - **Režīmu izvēle** ir augšējās joslas vidū, telefonā otrajā rindā. Izvēle saglabājas. Rāda tikai strādājošus režīmus.
-- **Izglītība** (no 0.16.0) lieto to pašu gredzenu: uzdevums, grupas, līmenis, laiks un pelēkā šūna bibliotēkai. Zaļā šūna sāk.
-- **Bibliotēka un redaktors** (no 0.17.0) ir atsevišķi ekrāni ar to pašu augšējo joslu. Kartītēm ir viena zaļa poga „Izmantot”; redaktorā „Saglabāt” ir pielipusi apakšā. Atvērts ir viens jautājums, pārējie sakļauti.
+- **Izglītība** (no 0.16.0) lieto to pašu gredzenu: uzdevums, grupas, līmenis, laiks un pelēkā šūna saviem jautājumiem. Zaļā šūna sāk.
 - **Uzdevuma ekrāns:** laukums pa kreisi, jautājums, atbilde un grupas pa labi, trīs lielas pogas apakšā, lai uz tāfeles tās aizsniedz. Stāvā ekrānā laukums ir zem jautājuma, un pogas ir pielipušas apakšā.
 - **Krāsas nozīmē to pašu:** zaļš ir pareizi vai turpināt, sarkans ir aizliegts vai nepareizi, grupas krāsa ir dalībnieka krāsa. Katrai krāsai blakus ir zīme (✓, ✕, cipars).
 - **Izmēri:** atbilžu lauki vismaz 64 px. No 2400 px platuma teksts un pogas aug, lai tos redz no klases aizmugures.

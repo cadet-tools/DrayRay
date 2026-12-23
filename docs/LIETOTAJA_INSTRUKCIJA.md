@@ -1,6 +1,6 @@
 # DrayRay lietotāja instrukcija
 
-Versijai 0.17.0. [In English](USER_GUIDE.md)
+Versijai 0.16.0. [In English](USER_GUIDE.md)
 
 DrayRay ir divi režīmi, ko izvēlas sākuma ekrāna augšā:
 
@@ -97,7 +97,7 @@ Poga ar slīdņiem dalībnieka logā ļauj mainīt mērķi un noteikšanas veidu
 
 ## Izglītības režīms
 
-![Izglītības izvēlne](ekranuznemumi/0.17_izglitiba_izvelne.jpg)
+![Izglītības izvēlne](ekranuznemumi/0.16_izglitiba_izvelne.jpg)
 
 1. Augšā izvēlies **Izglītība**.
 2. Šūnās izvēlies uzdevumu, grupu skaitu (1–4), uzdevumu skaitu, līmeni un laiku.
@@ -116,17 +116,7 @@ Poga ar slīdņiem dalībnieka logā ļauj mainīt mērķi un noteikšanas veidu
 | Atbilžu lauki | Izvēlas pareizo atbildi |
 | Secība | Atkārto redzēto simbolu secību |
 
-### Savas aktivitātes
-
-![Redaktors](ekranuznemumi/0.17_redaktors.jpg)
-
-1. Atver pelēko šūnu **Bibliotēka** un spied **Jauna aktivitāte**. Vari arī dublēt demonstrācijas aktivitāti.
-2. Ieraksti nosaukumu, izvēlies kategoriju, grūtību un laiku.
-3. Ieraksti jautājumus, katram 2–4 atbildes, un atzīmē pareizo. Vairākus uzreiz: **Pievienot vairākus uzreiz**, katrā rindā `jautājums; pareizā atbilde; nepareizā; nepareizā`.
-4. Spied **Saglabāt**, tad kartītē **Izmantot** un sākuma ekrānā **Sākt**.
-
-Aktivitātes glabājas tikai šajā pārlūkā. **Eksportēt** saglabā failu, ko citā datorā atver ar **Importēt**. Importēt var arī `.csv` vai `.txt` ar jautājumu rindām.
-
+**Savi jautājumi.** Šūnā **Savi jautājumi** katrā rindā raksti: `jautājums; pareizā atbilde; nepareizā; nepareizā`. Der arī `.txt` vai `.csv` fails. Tos lieto uzdevums „Atbilžu lauki”.
 
 **Tastatūra:** bultiņas pārvieto krustiņu, Enter atzīmē, Backspace atsauc, Tab ved uz pogām.
 

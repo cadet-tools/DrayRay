@@ -7,22 +7,21 @@ import { confirmAction, dialogOpen } from '../ui.js';
 import { SHOOTER_COLORS } from '../shooter.js';
 import { TASKS, TASK_IDS, boardOf } from './tasks.js';
 import { makeBoard } from './boards.js';
-import { DEMOS, aboutOf, playItems } from './library.js';
+import { parseOwn, OWN_MAX } from './questions.js';
 
 const STEPS = ['task', 'groups', 'level', 'time'];
-const DEFAULTS = { task: 'add', groups: 1, rounds: 5, level: 1, time: 0, activity: '' };
+const PANES = [...STEPS, 'own'];
+const DEFAULTS = { task: 'add', groups: 1, rounds: 5, level: 1, time: 0, own: '' };
 const POINTS = { clean: 2, helped: 1 }; // ar pirmo reizi; ar padomu vai otro mēģinājumu
 
 const mean = (list) => list.reduce((a, b) => a + b, 0) / list.length;
 
 export class Education {
-  // saved: saglabātās izvēles; library: skolotāja aktivitātes; screen(name): ekrānu maiņa; awake(on): ekrāns nedziest.
-  constructor({ saved, library, store, screen, awake, random = Math.random }) {
-    Object.assign(this, { saved, library, store, screen, awake, random });
+  // saved: saglabātās izvēles; screen(name): ekrānu maiņa; awake(on): ekrāns nedziest.
+  constructor({ saved, store, screen, awake, random = Math.random }) {
+    Object.assign(this, { saved, store, screen, awake, random });
     this.set = saved.edu = { ...DEFAULTS, ...saved.edu };
     this.game = null;
-    this._moveOwn();
-    library.onChange(() => this.sync());
     this._wireSetup();
     this._wireGame();
     this.open('task');
@@ -34,42 +33,31 @@ export class Education {
   // Vai, aizejot, pazustu iesākts darbs.
   get busy() { return !!this.game && this.game.phase !== 'summary' && (this.game.turn > 0 || this.game.input.length > 0); }
 
-  // Izvēlētā skolotāja aktivitāte vai null, ja izvēlēts demonstrācijas uzdevums.
-  get activity() { return this.set.activity ? this.library.get(this.set.activity) : null; }
-
-  // 0.16.0 ierakstītie jautājumi pirmajā palaišanā kļūst par aktivitāti bibliotēkā.
-  _moveOwn() {
-    const s = this.set;
-    if (!s.own || s.ownMoved) return;
-    const id = this.library.adoptOwn(s.own);
-    if (!id) return;
-    s.ownMoved = true;
-    if (s.task === 'quiz') s.activity = id;
-  }
-
-  // Bibliotēkā izvēlētā aktivitāte ar tās grūtību, laiku un uzdevumu skaitu.
-  use(a) {
-    const s = this.set;
-    s.task = a.task;
-    s.activity = a.demo ? '' : a.id;
-    if (!a.demo) Object.assign(s, { level: a.level, time: a.time, rounds: a.rounds });
-    this.open('task');
-    this.sync();
-  }
-
   /* ---------- Sākuma šūnas ---------- */
   _wireSetup() {
     const click = (node, fn) => node.addEventListener('click', () => { audio.click(); fn(); });
     document.querySelectorAll('[data-edu-cell]').forEach((b) => click(b, () => this.open(b.dataset.eduCell, true)));
     click(el('eduNextBtn'), () => this.open(STEPS[STEPS.indexOf(this.step) + 1], true));
     const pick = (id, attr, key, cast = Number) => onChoice(id, attr, (v) => { audio.click(); this.set[key] = cast(v); this.sync(); });
-    onChoice('eduTaskChooser', 'task', (v) => { audio.click(); this.use(DEMOS.find((d) => d.task === v)); });
-    click(el('eduChosenClear'), () => { this.set.activity = ''; this.sync(); el('eduTaskChooser').querySelector('.on').focus(); });
+    pick('eduTaskChooser', 'task', 'task', String);
     pick('eduGroupChooser', 'n', 'groups');
     pick('eduRoundChooser', 'n', 'rounds');
     pick('eduLevelChooser', 'n', 'level');
     pick('eduTimeChooser', 'n', 'time');
 
+    const own = el('eduOwn');
+    own.maxLength = OWN_MAX;
+    own.value = this.set.own;
+    own.addEventListener('input', () => { this.set.own = own.value; this.sync(); });
+    click(el('eduOwnFileBtn'), () => el('eduOwnFile').click());
+    el('eduOwnFile').addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      e.target.value = '';
+      if (!file) return;
+      own.value = this.set.own = (await file.text()).replace(/^\uFEFF/, '').slice(0, OWN_MAX);
+      this.sync();
+    });
+    click(el('eduOwnClearBtn'), () => { own.value = this.set.own = ''; this.sync(); own.focus(); });
     click(el('eduGoBtn'), () => this.start());
   }
 
@@ -80,9 +68,9 @@ export class Education {
       b.classList.toggle('on', on);
       if (on) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
     });
-    for (const p of STEPS) document.querySelector(`[data-edu-pane="${p}"]`).classList.toggle('hidden', p !== step);
+    for (const p of PANES) document.querySelector(`[data-edu-pane="${p}"]`).classList.toggle('hidden', p !== step);
     const i = STEPS.indexOf(step);
-    putRaw(el('eduDetailNo'), String(i + 1));
+    putRaw(el('eduDetailNo'), i < 0 ? '' : String(i + 1));
     put(el('eduDetailTitle'), `edu.cell.${step}`);
     this._renderNext();
     if (!focus) return;
@@ -93,56 +81,42 @@ export class Education {
 
   _renderNext() {
     const next = STEPS[STEPS.indexOf(this.step) + 1];
-    el('eduNextBtn').classList.toggle('hidden', !next);
-    if (next) put(el('eduNextLabel'), 'setup.next', { name: t(`edu.cell.${next}`) });
+    const show = !!next && this.step !== 'own';
+    el('eduNextBtn').classList.toggle('hidden', !show);
+    if (show) put(el('eduNextLabel'), 'setup.next', { name: t(`edu.cell.${next}`) });
   }
 
   sync() {
-    const s = this.set, a = this.activity, task = TASKS[s.task];
-    if (!a) s.activity = ''; // izdzēsta šeit vai citā cilnē
-    const usesOwn = !!a?.questions;
+    const s = this.set, own = parseOwn(s.own), task = TASKS[s.task];
+    const usesOwn = s.task === 'quiz' && own.items.length > 0;
     const timed = task.timed !== false;
-    markChoice(el('eduTaskChooser'), 'task', a ? '' : s.task);
+    markChoice(el('eduTaskChooser'), 'task', s.task);
     markChoice(el('eduGroupChooser'), 'n', s.groups);
-    this._choice('eduRoundChooser', s.rounds, String(s.rounds));
+    markChoice(el('eduRoundChooser'), 'n', s.rounds);
     markChoice(el('eduLevelChooser'), 'n', s.level);
-    this._choice('eduTimeChooser', s.time, t('edu.sec', { n: s.time }));
+    markChoice(el('eduTimeChooser'), 'n', s.time);
     el('eduLevelChooser').querySelectorAll('button').forEach((b) => { b.disabled = usesOwn; });
     el('eduTimeChooser').querySelectorAll('button').forEach((b) => { b.disabled = !timed; });
 
-    el('eduChosen').classList.toggle('hidden', !a);
-    if (a) {
-      putRaw(el('eduChosenTitle'), a.title);
-      if (aboutOf(a)) putRaw(el('eduChosenAbout'), aboutOf(a)); else if (a.questions) put(el('eduChosenAbout'), 'lib.questions', { n: a.questions.length }); else put(el('eduChosenAbout'), `about.${a.task}`);
-    }
-    el('eduTaskAbout').classList.toggle('hidden', !!a);
     put(el('eduTaskAbout'), `about.${s.task}`);
     put(el('eduLevelAbout'), usesOwn ? 'edu.levelOwn' : `level.${s.task}${s.level}`);
     put(el('eduTimeAbout'), timed ? 'edu.timeHint' : 'edu.timeNone');
 
     const cur = (k) => document.querySelector(`[data-edu-cur="${k}"]`);
-    if (a) putRaw(cur('task'), a.title); else put(cur('task'), `task.${s.task}`);
+    put(cur('task'), `task.${s.task}`);
     putRaw(cur('groups'), String(s.groups));
-    putRaw(cur('level'), String(s.level));
+    putRaw(cur('level'), usesOwn ? '–' : String(s.level));
     if (timed && s.time) put(cur('time'), 'edu.sec', { n: s.time }); else put(cur('time'), 'edu.off');
-    put(cur('library'), 'lib.count', { n: DEMOS.length + this.library.items.length });
+    if (own.items.length) put(cur('own'), 'edu.ownCount', { n: own.items.length }); else put(cur('own'), 'edu.ownNone');
+
+    const state = el('eduOwnStatus');
+    state.className = `status ${own.badLines.length ? 'warn' : own.items.length ? 'ok' : ''}`;
+    if (own.badLines.length) put(state, 'edu.ownBad', { n: own.items.length, lines: own.badLines.slice(0, 8).join(', ') + (own.badLines.length > 8 ? '…' : '') });
+    else if (own.items.length) put(state, 'edu.ownOk', { n: own.items.length });
+    else putRaw(state, '');
+    el('eduOwnClearBtn').disabled = !s.own;
     this._renderNext();
     this.store();
-  }
-
-  // Aktivitātes laiks vai skaits, kura nav gatavajās pogās, parādās kā papildu poga.
-  _choice(id, value, label) {
-    const box = el(id);
-    box.querySelector('[data-extra]')?.remove();
-    if (!box.querySelector(`[data-n="${value}"]`)) {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.dataset.n = value;
-      b.dataset.extra = '';
-      b.textContent = label;
-      box.append(b);
-    }
-    markChoice(box, 'n', value);
   }
 
   /* ---------- Spēles gaita ---------- */
@@ -165,10 +139,10 @@ export class Education {
   }
 
   start() {
-    const s = this.set, a = this.activity;
-    const shared = { own: (a && playItems(a)) || null };
+    const s = this.set, own = parseOwn(s.own).items;
+    const shared = { own: own.length ? own : null };
     this.game = {
-      id: s.task, title: a?.title, task: TASKS[s.task], level: s.level, rounds: s.rounds,
+      id: s.task, task: TASKS[s.task], level: s.level, rounds: s.rounds,
       time: TASKS[s.task].timed === false ? 0 : s.time,
       groups: Array.from({ length: s.groups }, () => ({ points: 0, turns: [], ctx: { shared } })),
       turn: -1, input: [], phase: 'ready'
@@ -379,7 +353,7 @@ export class Education {
 
     if (summary) put(el('eduStatus'), 'edu.finished');
     else put(el('eduStatus'), 'edu.turn', { g: now + 1, n: Math.floor(g.turn / g.groups.length) + 1, of: g.rounds });
-    putRaw(el('eduTitle'), `${g.title || t(`task.${g.id}`)} · ${t('edu.levelNo', { n: g.level })}`);
+    putRaw(el('eduTitle'), g.id === 'quiz' && g.groups[0].ctx.shared.own ? t('task.quiz') : `${t(`task.${g.id}`)} · ${t('edu.levelNo', { n: g.level })}`);
     el('eduAsk').textContent = summary ? t('edu.summary') : task.ask(p);
 
     // Vērtību lauciņi ir tikai uzdevumam, kurā saskaita.

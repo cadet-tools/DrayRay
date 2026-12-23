@@ -2,21 +2,6 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRAYRAY_VERSIJAS.md](docs/DRAYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRAYRAY_AUDIT.md) punkti.
 
-## [0.17.0] – 2026-12-23
-
-Skolotāja vide: aktivitāšu bibliotēka un redaktors. Treniņa funkcijas un trāpījumu uztveršana nav mainītas. Pārbaudīts tikai pārlūkā ar ierīču emulāciju.
-
-### Pievienots
-
-- **Bibliotēka** izglītības režīmā: savas aktivitātes un seši esošie uzdevumi kā demonstrācijas aktivitātes. Meklēšana bez garumzīmēm, kategorijas (arī savas) un grūtības pakāpes.
-- **Redaktors:** nosaukums, apraksts, kategorija, grūtība, laiks 5–600 s vai bez tā, 1–20 uzdevumi grupai, jautājumi ar 2–4 atbildēm un paskaidrojumu. Jautājumus var pārkārtot, dublēt, dzēst un ielīmēt vairākus uzreiz.
-- Aktivitāšu dublēšana, dzēšana ar apstiprinājumu un brīdinājums par nesaglabātām izmaiņām.
-- **Imports un eksports** `.drayray.json` failā; jautājumus importē arī no `.csv` un `.txt`, tostarp Excel Windows-1257 kodējumā. Imports nekad nepārraksta esošo.
-
-### Mainīts
-
-- Šūnas „Savi jautājumi” vietā ir „Bibliotēka”. Versijā 0.16.0 ierakstītie jautājumi pirmajā palaišanā kļūst par aktivitāti „Mani jautājumi”.
-
 ## Bez versijas – 2026-12-22
 
 - [Publiskā izstrādes demonstrācija](docs/DRAYRAY_DEMONSTRACIJA.md) GitHub Pages ar imitētu kameru un šāvieniem. To automātiski publicē no `main`. Programma `app/` nav mainīta.

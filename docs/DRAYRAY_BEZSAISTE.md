@@ -1,6 +1,6 @@
 # Darbība bez interneta
 
-Izvērtēts 2026-12-22 versijai 0.15.0, papildināts versijai 0.17.0. Tabulas rindas pārbauda `tests/audits/stabilitate.cjs … bezsaiste` ar atslēgtu internetu un imitētu kameru.
+Izvērtēts 2026-12-22 versijai 0.15.0, papildināts versijai 0.16.0. Tabulas rindas pārbauda `tests/audits/stabilitate.cjs … bezsaiste` ar atslēgtu internetu un imitētu kameru.
 
 ## Īsā atbilde
 
@@ -13,7 +13,7 @@ Izvērtēts 2026-12-22 versijai 0.15.0, papildināts versijai 0.17.0. Tabulas ri
 | Funkcija | Bez interneta |
 |---|---|
 | Programmas atvēršana, izskats, fonti, LV/EN | Jā |
-| Izglītības režīms: visi uzdevumi, bibliotēka, redaktors, imports un eksports | Jā |
+| Izglītības režīms: visi uzdevumi, gatavie un savi jautājumi | Jā |
 | Mērķu lapu sagatavošana un druka | Jā |
 | Manuāla noteikšana, sērijas, punkti, rezultāti | Jā |
 | Iestatījumu un vārdu saglabāšana | Jā |

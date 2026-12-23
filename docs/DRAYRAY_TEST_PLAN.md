@@ -53,7 +53,7 @@ node suite.cjs D3 8111 score
 
 Automātiski „OK/KĻŪDA” testi:
 
-| Fails | Ko pārbauda | 0.17.0 |
+| Fails | Ko pārbauda | 0.16.0 |
 |---|---|---|
 | `saskarne.cjs 8111 sakums` | Šūnas, soļi, vērtības, nederīga ievade, tastatūra | Izturēts |
 | `saskarne.cjs 8111 dalibnieki` | 1 un 4 dalībnieki, vārdi, atsevišķs starts, tests, pilnekrāns | Izturēts |
@@ -72,14 +72,6 @@ Automātiski „OK/KĻŪDA” testi:
 | `izglitiba.cjs 8111 jautajumi` | Skolotāja jautājumi no teksta un faila, bojātas rindas, HTML drošība | Izturēts |
 | `izglitiba.cjs 8111 pieejamiba` | axe visiem uzdevumiem un kopsavilkumam, šaušanas valodas aizliegums | Izturēts |
 | `izglitiba.cjs 8111 ekrani` | 12 izmēri no 320×640 līdz 3840×2160, abās valodās | Izturēts |
-| `biblioteka.cjs 8111 logika` | Aktivitāšu pārbaude, meklēšana, demonstrāciju kopijas, svešu failu atpazīšana | Izturēts |
-| `biblioteka.cjs 8111 redaktors` | Izveide, kļūdu paziņojumi, labošana, nesaglabāts darbs, stunda ar savu aktivitāti | Izturēts |
-| `biblioteka.cjs 8111 biblioteka` | Meklēšana, filtri, dublēšana, dzēšana, divas cilnes, 0.16.0 jautājumu pārnešana | Izturēts |
-| `biblioteka.cjs 8111 fails` | Eksports, imports, bojāti faili, CSV, Windows-1257 | Izturēts |
-| `biblioteka.cjs 8111 drosiba` | HTML aktivitātēs, pilna krātuve, bojāti dati | Izturēts |
-| `biblioteka.cjs 8111 pieejamiba` | axe abās valodās, darbs tikai ar tastatūru | Izturēts |
-| `biblioteka.cjs 8111 ekrani` | 12 izmēri no 320×568 līdz 3840×2160, abās valodās | Izturēts |
-| `demo.cjs` | [Publiskā demonstrācija](DRAYRAY_DEMONSTRACIJA.md): 6 izmēri, Chromium un WebKit; palaiž GitHub Actions | Izturēts |
 | `stabilitate.cjs 8111 bezsaiste` | Darbs bez interneta, manuālā noteikšana, atkārtota ielāde | Izturēts |
 | `stabilitate.cjs 8111 navigacija` | Pārlūka „Atpakaļ”, pārlādēšana, atcelta palaišana, fokuss | Izturēts |
 | `stabilitate.cjs 8111 kludas` | Paslēpts logs, pilna krātuve, nedroša adrese, neparedzēta kļūda | Izturēts |
@@ -105,7 +97,6 @@ Vēl nav veikts. Lāzers nav vajadzīgs.
 | E5 | Planšete un telefons, stāvus un guļus | Nekas nav nogriezts, lapa neritinās, velkot krustiņu |
 | E6 | Reakcijas laiks vienā ierīcē, 10 mērījumi | Vērtības ticamas un savstarpēji salīdzināmas |
 | E7 | Viena stunda ar skolotāju | Skolotājs pats palaiž uzdevumu un sagatavo savus jautājumus |
-| E8 | Skolotājs planšetē izveido aktivitāti, eksportē un importē to citā datorā | Aktivitāte strādā bez papildu soļiem |
 
 ## F. Fiziskie testi
 

@@ -144,9 +144,9 @@
         <span class="hex-label" data-i18n="edu.cell.time"></span>
         <span class="hex-value" data-edu-cur="time"></span>
       </button>
-      <button type="button" class="hex hex--top hex--quiet" id="eduLibraryBtn">
-        <span class="hex-label" data-i18n="lib.title"></span>
-        <span class="hex-value" data-edu-cur="library"></span>
+      <button type="button" class="hex hex--top hex--quiet" data-edu-cell="own" aria-controls="eduDetail">
+        <span class="hex-label" data-i18n="edu.cell.own"></span>
+        <span class="hex-value" data-edu-cur="own"></span>
       </button>
       <img class="ring-core" src="./assets/dr-mark.png" alt="">
       <button type="button" class="hex hex--bottom hex--go" id="eduGoBtn">
@@ -159,13 +159,6 @@
       <h2><span class="step" id="eduDetailNo"></span><span id="eduDetailTitle"></span></h2>
 
       <div class="pane" data-edu-pane="task">
-        <div class="chosen hidden" id="eduChosen">
-          <h3 data-i18n="edu.chosen"></h3>
-          <p class="chosen-title" id="eduChosenTitle"></p>
-          <p class="hint" id="eduChosenAbout"></p>
-          <button type="button" id="eduChosenClear" data-i18n="edu.chosenClear"></button>
-        </div>
-        <h3 data-i18n="lib.demos"></h3>
         <div class="choices choices--tasks" id="eduTaskChooser" role="group" data-i18n-attr="aria-label:edu.cell.task"><button type="button" data-task="add" data-i18n="task.add"></button><button type="button" data-task="coord" data-i18n="task.coord"></button><button type="button" data-task="mean" data-i18n="task.mean"></button><button type="button" data-task="react" data-i18n="task.react"></button><button type="button" data-task="quiz" data-i18n="task.quiz"></button><button type="button" data-task="memory" data-i18n="task.memory"></button></div>
         <p class="hint" id="eduTaskAbout"></p>
       </div>
@@ -188,6 +181,18 @@
         <h3 data-i18n="edu.timeAsk"></h3>
         <div class="choices" id="eduTimeChooser" role="group" data-i18n-attr="aria-label:edu.timeAsk"><button type="button" data-n="0" data-i18n="edu.off"></button><button type="button" data-n="30">30 s</button><button type="button" data-n="60">60 s</button></div>
         <p class="hint" id="eduTimeAbout"></p>
+      </div>
+
+      <div class="pane" data-edu-pane="own">
+        <label for="eduOwn" class="hint" data-i18n="edu.ownHow"></label>
+        <textarea id="eduOwn" rows="7" spellcheck="false" aria-describedby="eduOwnStatus" data-i18n-attr="placeholder:edu.ownExample"></textarea>
+        <p class="status" id="eduOwnStatus" role="status"></p>
+        <div class="own-row">
+          <button type="button" id="eduOwnFileBtn" data-i18n="edu.ownFile"></button>
+          <button type="button" id="eduOwnClearBtn" data-i18n="edu.ownClear"></button>
+          <input type="file" id="eduOwnFile" accept=".txt,.csv,text/plain,text/csv" hidden>
+        </div>
+        <p class="hint" data-i18n="edu.ownStored"></p>
       </div>
 
       <button type="button" class="next" id="eduNextBtn"><span id="eduNextLabel"></span><svg class="ic" aria-hidden="true"><use href="#ic-next"/></svg></button>
@@ -245,92 +250,6 @@
     <button type="button" class="go" id="eduMain"></button>
   </section>
   <p class="sr-only" id="eduSay" aria-live="assertive"></p>
-</div>
-
-<!-- ============ AKTIVITĀŠU BIBLIOTĒKA ============ -->
-<div id="library" class="page hidden">
-  <header class="topbar topbar--app">
-    <img class="logo logo--mark" src="./assets/dr-mark.png" alt="DrayRay" width="900" height="717">
-    <h1 id="libHeading" class="page-title" tabindex="-1" data-i18n="lib.title"></h1>
-    <div class="actions"><button id="libBackBtn" type="button"><svg class="ic" aria-hidden="true"><use href="#ic-back"/></svg><span data-i18n="bar.menu"></span></button></div>
-    <div class="lang" role="group" data-i18n-attr="aria-label:lang.label">
-      <button type="button" data-lang-set="lv" lang="lv">LV</button>
-      <button type="button" data-lang-set="en" lang="en">EN</button>
-    </div>
-  </header>
-  <main>
-    <div class="lib-tools">
-      <button type="button" class="go" id="libNew" data-i18n="ed.new"></button>
-      <button type="button" id="libImport" data-i18n="lib.import"></button>
-      <button type="button" id="libExport" data-i18n="lib.exportAll"></button>
-      <input type="file" id="libFile" accept=".json,.csv,.txt,application/json,text/csv,text/plain" hidden>
-    </div>
-    <div class="lib-filter" role="search" data-i18n-attr="aria-label:lib.search">
-      <label class="ed-field"><span data-i18n="lib.search"></span><input type="search" id="libSearch" maxlength="100" autocomplete="off" data-i18n-attr="placeholder:lib.searchHint"></label>
-      <label class="ed-field"><span data-i18n="ed.category"></span><select id="libCategory"></select></label>
-      <label class="ed-field"><span data-i18n="ed.level"></span><select id="libLevel"></select></label>
-    </div>
-    <div class="lib-found"><p class="hint" id="libStatus" role="status"></p><button type="button" class="hidden" id="libClear" data-i18n="lib.clear"></button></div>
-    <section aria-labelledby="libOwnTitle">
-      <h2 id="libOwnTitle" data-i18n="lib.own"></h2>
-      <p class="lib-empty" id="libOwnEmpty"></p>
-      <ul class="cards" id="libOwn"></ul>
-    </section>
-    <section id="libDemoSection" aria-labelledby="libDemoTitle">
-      <h2 id="libDemoTitle" data-i18n="lib.demos"></h2>
-      <ul class="cards" id="libDemos"></ul>
-    </section>
-    <p class="hint" data-i18n="lib.stored"></p>
-  </main>
-</div>
-
-<!-- ============ AKTIVITĀTES REDAKTORS ============ -->
-<div id="editor" class="page hidden">
-  <header class="topbar topbar--app">
-    <img class="logo logo--mark" src="./assets/dr-mark.png" alt="DrayRay" width="900" height="717">
-    <h1 id="edHeading" class="page-title" tabindex="-1"></h1>
-    <div class="actions"><button id="edBackBtn" type="button"><svg class="ic" aria-hidden="true"><use href="#ic-back"/></svg><span data-i18n="lib.title"></span></button></div>
-    <div class="lang" role="group" data-i18n-attr="aria-label:lang.label">
-      <button type="button" data-lang-set="lv" lang="lv">LV</button>
-      <button type="button" data-lang-set="en" lang="en">EN</button>
-    </div>
-  </header>
-  <main>
-    <div class="ed-main">
-      <section class="ed-form" aria-labelledby="edHeading">
-        <label class="ed-field"><span data-i18n="ed.title"></span><input type="text" id="edTitle" autocomplete="off" required aria-describedby="edError"></label>
-        <label class="ed-field"><span data-i18n="ed.about"></span><textarea id="edAbout" rows="2"></textarea></label>
-        <label class="ed-field"><span data-i18n="ed.task"></span><select id="edTask"></select></label>
-        <label class="ed-field"><span data-i18n="ed.category"></span><select id="edCategory"></select></label>
-        <label class="ed-field hidden" id="edNewCategoryRow"><span data-i18n="ed.categoryName"></span><input type="text" id="edNewCategory" autocomplete="off"></label>
-        <div class="ed-field"><span data-i18n="ed.level"></span>
-          <div class="choices" id="edLevel" role="group" data-i18n-attr="aria-label:ed.level"><button type="button" data-n="1">1</button><button type="button" data-n="2">2</button><button type="button" data-n="3">3</button></div>
-          <p class="hint" id="edLevelHint"></p>
-        </div>
-        <div class="ed-pair">
-          <label class="ed-field"><span data-i18n="ed.time"></span><input type="number" id="edTime" min="5" max="600" inputmode="numeric" aria-describedby="edTimeHint edError" data-i18n-attr="placeholder:edu.off"></label>
-          <label class="ed-field"><span data-i18n="ed.rounds"></span><input type="number" id="edRounds" min="1" max="20" inputmode="numeric" aria-describedby="edError"></label>
-        </div>
-        <p class="hint" id="edTimeHint"></p>
-      </section>
-      <section class="ed-questions" id="edQuestionsBox" aria-labelledby="edQuestionsTitle">
-        <h2 id="edQuestionsTitle" data-i18n="ed.questions"></h2>
-        <p class="hint"><span id="edCount" role="status"></span>. <span data-i18n="ed.questionsHint"></span></p>
-        <ol id="edList"></ol>
-        <button type="button" id="edAdd" data-i18n="ed.add"></button>
-        <details class="ed-paste">
-          <summary data-i18n="ed.pasteTitle"></summary>
-          <label for="edPaste" class="hint" data-i18n="ed.pasteHow"></label>
-          <textarea id="edPaste" rows="5" spellcheck="false" data-i18n-attr="placeholder:ed.pasteExample"></textarea>
-          <button type="button" id="edPasteBtn" data-i18n="ed.pasteBtn"></button>
-        </details>
-      </section>
-    </div>
-    <div class="ed-foot">
-      <p class="field-error hidden" id="edError" role="alert"></p>
-      <button type="button" class="go" id="edSave" data-i18n="ed.save"></button>
-    </div>
-  </main>
 </div>
 
 <!-- ============ TRENIŅA EKRĀNS ============ -->
