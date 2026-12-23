@@ -2,6 +2,21 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRAYRAY_VERSIJAS.md](docs/DRAYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRAYRAY_AUDIT.md) punkti.
 
+## [0.19.0] – 2026-12-23
+
+Uztveršanas dzinējs atdalīts no treniņa loģikas un ekrāna. Lietotājam nekas nemainās: sliekšņi, laiki un zināmās kļūdas K1–K6 ir tādas pašas. Pārbaudīts ar imitētiem kadriem un imitētu kameru.
+
+### Pievienots
+
+- [`app/src/engine/`](app/src/engine/README.md): dzinējs saņem kadru un atdod trāpījumu, trases punktu vai neko.
+- Tests `dzinejs.cjs`: 25 fiksētas kadru virknes un ar 0.18.0 kodu ierakstīts notikumu saraksts.
+- [Produkts](docs/DRYRAY_PRODUKTS.md), [plāns](docs/DRYRAY_PLANS.md), posmu uzdevumi un maketi.
+
+### Mainīts
+
+- `shooter.js` vairs tikai patērē dzinēja notikumus; auto kalibrācija fonu atiestata ar dzinēja metodi.
+- Agrākais plāns, nākamais uzdevums, kontu un piekļuves koncepcija pārvietoti uz [arhīvu](docs/arhivs/).
+
 ## [0.18.0] – 2026-12-23
 
 Produkta platforma: kopēja navigācija, kontu saskarne un juridisko dokumentu projekti. Trāpījumu uztveršana un aparatūras vadība nav mainīta. Pārbaudīts ar imitētu kameru un pārlūka emulāciju.
@@ -13,7 +28,7 @@ Produkta platforma: kopēja navigācija, kontu saskarne un juridisko dokumentu p
 - Lapas: Demonstrācija, Lietotāja instrukcija, Par DrayRay, Atbalsts, Privātuma politika (projekts), Lietošanas noteikumi (projekts).
 - Kontu saskarne: pieteikšanās, reģistrācija, paroles atjaunošana, konts, privātuma iestatījumi, piekļuves statuss. Kontu pakalpojuma vēl nav.
 - Vietējo datu lejupielāde un dzēšana.
-- Dokumenti: [platforma](docs/DRAYRAY_PLATFORMA.md), [konti](docs/DRAYRAY_KONTI.md), [piekļuve](docs/DRAYRAY_PIEKLUVE.md), [juridiskie](docs/DRAYRAY_JURIDISKIE.md).
+- Dokumenti: [platforma](docs/DRAYRAY_PLATFORMA.md), [konti](docs/arhivs/DRAYRAY_KONTI.md), [piekļuve](docs/arhivs/DRAYRAY_PIEKLUVE.md), [juridiskie](docs/DRAYRAY_JURIDISKIE.md).
 - Testu grupas `platforma.cjs`, arī astoņos ekrāna izmēros.
 
 ### Mainīts

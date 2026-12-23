@@ -1,5 +1,7 @@
 # Piekļuves modelis (priekšlikums)
 
+> **Arhīvs, nav spēkā.** Spēkā ir [produkts](../DRYRAY_PRODUKTS.md) un [plāns](../DRYRAY_PLANS.md).
+
 Versija 0.18.0. **Nekas no tā netiek pārbaudīts programmā:** licenču kontroles un maksājumu nav.
 
 ## Līmeņi

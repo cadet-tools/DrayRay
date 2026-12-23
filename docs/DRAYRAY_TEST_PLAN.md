@@ -38,6 +38,7 @@ node suite.cjs D3 8111 score
 
 | Fails | Ko pārbauda | Stāvoklis 2026-12-22 |
 |---|---|---|
+| `dzinejs.cjs 8111` | Uztveršanas notikumi pret [etalonu](../app/src/engine/README.md) | Izpildās |
 | `suite.cjs … score` | Kalibrācija, punkti, katalogs | Izpildās |
 | `suite.cjs … bias` | Punkta vietas precizitāte | Atrod K3 |
 | `suite.cjs … noise` | Liels laukums, krāsu filtrs | Atrod K5, K6 |

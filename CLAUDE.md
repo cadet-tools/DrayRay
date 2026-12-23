@@ -1,0 +1,33 @@
+# Norādes aģentam
+
+Lasi šādā secībā: [produkts](docs/DRYRAY_PRODUKTS.md), [plāns](docs/DRYRAY_PLANS.md), kārtējā posma uzdevums mapē `docs/uzdevumi/`.
+
+Ja dokumenti ir pretrunā: jaunākais Jāņa lēmums, tad `DRYRAY_PRODUKTS.md`, tad posma uzdevums. Mapē `docs/arhivs/` esošais nav spēkā.
+
+## Nedrīkst sabojāt
+
+- Automātiskā mērķa atrašana, manuālā noteikšana, auto kalibrācija, trāpījumu uztveršana, punktu skaitīšana.
+- Abi kameru profili (web kamera un IR / global shutter). Web kameras uzvedība paliek nemainīta.
+- Apstiprinātais dizains (krāsas, fonti, šūnas) un logotipi.
+- Uztveršanas kodu nepārraksta un tās uzvedību nemaina, ja uzdevums to skaidri neprasa. Zināmās kļūdas K1–K6 labo tikai posmā 11.
+
+## Noteikumi
+
+- Izstrāde notiek `app/`. `legacy/` nemaina.
+- Dara tikai kārtējo posmu.
+- Nepabeigtas funkcijas rāda ar žetonu „Izstrādē” un nekad ar izdomātiem datiem.
+- Katrs teksts latviski un angliski.
+- Nosaukums **DRYRAY**, saīsinājums **DR**, produkts CADET.LV, saziņa cadet.latvia@gmail.com.
+- Speciāla kamera ir ieteikums, nevis prasība.
+- Neraksta, ka fiziskais simulators ir pārbaudīts.
+- Ārējus kontus un maksas pakalpojumus neizveido. Slepenas atslēgas repozitorijā neliek.
+
+## Pirms PR
+
+1. Pirms izmaiņām palaid `npm test` mapē `tests/audits` un pieraksti sākuma stāvokli.
+2. Pēc izmaiņām visi testi izturēti; `suite.cjs app 8111 score` dod 10, 9, 8, 5 un 0. Testus maina tikai tur, kur uzdevums maina uzvedību.
+3. Izej uzdevuma ceļus kā lietotājs: 1366×768 un 390×844, abās valodās. Atrasto salabo.
+4. PR aprakstā: kas mainīts, kas pārbaudīts, kas pārbaudīts tikai ar imitāciju, kas jāizdara Jānim, ekrānuzņēmumi.
+5. Atjauno versiju, `CHANGELOG.md`, instrukcijas un posma statusu plānā.
+
+PR neapvieno pats.

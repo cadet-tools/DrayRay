@@ -1,7 +1,9 @@
 import { TARGET_CONFIG } from './config.js';
 import { applyHomography, invert3x3, targetHomographyFromCorners } from './homography.js';
 import { calibrationFromMarkers, drawDetectedMarkers, opencvState } from './aruco-opencv.js';
-import { detectLaserInRegion, drawDetectionMask, measureRegionLight, buildRegionGrid, findDeltaSpot, analyzeSpotAt } from './laser.js';
+import { drawDetectionMask } from './laser.js';
+import { HitEngine } from './engine/hitEngine.js';
+import { targetRegion, unitRectInCamera } from './engine/geometry.js';
 import { scoreOf, groupStats, seriesSummary } from './scoring.js';
 import { drawDigitalTarget, drawShotTraces } from './digitalTarget.js';
 import { icon } from './dom.js';
@@ -73,12 +75,7 @@ export class Shooter {
     this.shotCount = settings.shotCount;
     this._prepStartTime = null;
     this._lastPrepRegisterTime = null;
-    this.present = false;
-    this._pendingHit = null;      // IR režīms: kandidāts, kas gaida apstiprinājumu (N kadri pēc kārtas)
-    this._bgGrid = null;          // mērķa zonas "miera" spilgtuma atsauce (fona atņemšanai)
-    this._bgNoise = 0;            // izmērītais fona trokšņa maksimums (adaptīvam slieksnim)
-    this._laserMark = null;       // pēdējā detektētā lāzera pozīcija + laiks (sarkanajam aplim)
-    this.lastShotTime = -1e9;
+    this.engine = new HitEngine(settings);
     this._liveStartTime = null;
     this._lastShotRegisterTime = null;
     this._traceT0 = null;
@@ -352,33 +349,10 @@ export class Shooter {
 
   get _aspect() { return this.settings.targetAspect || 1; }
 
-  // Mērķa plaknes stūru (unit-rect) projekcijas robežkaste kamerā (cam-norm).
-  _camBBoxOfUnitRect(ux0, uy0, ux1, uy1) {
-    const corners = [[ux0, uy0], [ux1, uy0], [ux1, uy1], [ux0, uy1]]
-      .map(([u, v]) => applyHomography(this.Hinv, u, v));
-    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
-    for (const c of corners) {
-      x0 = Math.min(x0, c.x); y0 = Math.min(y0, c.y);
-      x1 = Math.max(x1, c.x); y1 = Math.max(y1, c.y);
-    }
-    return {
-      x0: Math.max(0, x0), y0: Math.max(0, y0),
-      x1: Math.min(1, x1), y1: Math.min(1, y1)
-    };
-  }
+  // Kas dzinējam jāzina par mērķi šajā kadrā.
+  get _geometry() { return { H: this.H, Hinv: this.Hinv, aspect: this._aspect }; }
 
-  // Lāzera detektēšanas apgabals (mērķa gredzenu zona) cam-norm koordinātēs.
-  _targetBBox(pad = 1.0) {
-    if (!this.Hinv) return { x0: 0, y0: 0, x1: 1, y1: 1 };
-    const A = this._aspect;
-    const bb = this._camBBoxOfUnitRect(0, 0, 1, A);
-    const mx = (bb.x1 - bb.x0) * (pad - 1) / 2;
-    const my = (bb.y1 - bb.y0) * (pad - 1) / 2;
-    return {
-      x0: Math.max(0, bb.x0 - mx), y0: Math.max(0, bb.y0 - my),
-      x1: Math.min(1, bb.x1 + mx), y1: Math.min(1, bb.y1 + my)
-    };
-  }
+  _targetBBox(pad = 1.0) { return targetRegion(this._geometry, pad); }
 
   _onCanvasClick(e) {
     if (this.mode !== 'manual' || !this.camera.ready) return;
@@ -441,263 +415,48 @@ export class Shooter {
     if (this._calibJump > 0.001) this._calibJump *= 0.9;
 
     // Lāzera detektēšana oficiālajā šaušanā vai sagatavošanās režīmā.
-    if ((this.state === STATE.LIVE || this.state === STATE.ARMED) && this.H && this.camera.frameData) {
-      this._processLaserFrame();
-    } else {
-      this._lastLaser = null;
-      // Ārpus šaušanas: mēra gaismas līmeni mērķa zonā (diagnostikai).
-      if (this.H && this.camera.frameData) {
-        this._captureBackground();
-        this._light = measureRegionLight(
-          this.camera.frameData, this.camera.processCanvas.width,
-          this.camera.processCanvas.height, this._targetBBox(1.0), this._effectiveThreshold()
-        );
-      } else {
-        this._light = null;
-      }
-    }
+    // Ārpus šaušanas dzinējs tikai mācās fonu un mēra gaismu.
+    const frame = this._engineFrame();
+    if (frame && (this.state === STATE.LIVE || this.state === STATE.ARMED)) this._processLaserFrame(frame);
+    else this.engine.observe(frame, this._geometry);
     this._updateLightHud();
 
     this.render();
+  }
+
+  // ---------- Uztveršanas dzinējs (engine/README.md) ----------
+  // Kadrs dzinējam; null, kamēr mērķis nav noteikts vai kamerai nav attēla.
+  _engineFrame() {
+    const { frameData, processCanvas } = this.camera;
+    if (!this.H || !frameData) return null;
+    return { image: frameData, width: processCanvas.width, height: processCanvas.height, gain: this._exposureGain() };
   }
 
   _exposureGain() {
     return this.camera?.exposureGain || 1;
   }
 
-  _effectiveThreshold() {
-    const gain = this._exposureGain();
-    return Math.max(55, Math.min(250, Math.round(this.settings.threshold * gain)));
-  }
+  // Dzinēja pēdējā kadra diagnostika: rādītājiem, sarkanajam aplim un testiem.
+  get _light() { return this.engine.light; }
+  get _lastLaser() { return this.engine.lastLaser; }
+  get _laserMark() { return this.engine.laserMark; }
+  get present() { return this.engine.present; }
 
-  _detectLaser(relaxed = false) {
-    const fd = this.camera.frameData;
-    const region = this._targetBBox(1.12);
-    const w = this.camera.processCanvas.width;
-    const h = this.camera.processCanvas.height;
-    const thr = relaxed
-      ? Math.max(65, this._effectiveThreshold() - 35)
-      : this._effectiveThreshold();
-    return detectLaserInRegion(
-      fd, w, h, region, thr, this.settings.colorMode, this._laserOpts(relaxed)
-    );
-  }
-
-  _targetPt(lx, ly) {
-    const p = applyHomography(this.H, lx, ly);
-    const A = this._aspect;
-    return p.x > -0.08 && p.x < 1.08 && p.y > -0.08 && p.y < A + 0.08 ? p : null;
-  }
-
-  _processLaserFrame() {
+  _processLaserFrame(frame) {
     const now = performance.now();
     const prep = this.state === STATE.ARMED;
     const tracing = now <= this._traceWindowUntil && (
       prep ? this.prepShots.length > 0 : this.shots.length > 0
     );
-
-    // Stingrā detektēšana — šāviena reģistrācijai.
-    const delta = this._detectLaserDelta();
-    let strict = delta && delta.detected ? delta : null;
-    let diag = delta || null;
-    if (!strict) {
-      const abs = this._detectLaser(false);
-      if (abs.detected) strict = abs;
-      diag = diag || abs;
-    }
-
-    // IR režīma papildu vārti: īsts 780 nm punkts piesātinās (pīķis ~255). Apkārtējais
-    // IR (saule, kvēlspuldze) parasti nepiesātinās pie zemas ekspozīcijas, tāpēc prasām
-    // gandrīz piesātinātu pīķi — tas nogriež lielāko daļu viltus kandidātu jau pirms
-    // laika apstiprinājuma.
-    if (strict && this.settings.cameraProfile === 'ir') {
-      // Pīķa slieksnis seko "Spilgtuma slieksnis" regulatoram (mīnus neliela rezerve),
-      // lai lietotājs to var noskaņot bez atsevišķa regulatora: zemāks slieksnis =
-      // uztver vājāku/tālāku punktu, augstāks = stingrāk pret apkārtējo IR.
-      const minPeak = Math.max(150, Math.min(this.settings.irMinPeak ?? 225, this.settings.threshold - 10));
-      if ((strict.peak || 0) < minPeak) { diag = strict; strict = null; }
-    }
-
-    // Izsekošanas logā: vājāks detektors turpina trasēt pēc reģistrācijas.
-    let traceLaser = strict;
-    if (tracing && !strict?.detected) {
-      const relaxed = this._detectLaser(true);
-      if (relaxed.detected) traceLaser = relaxed;
-      diag = diag || relaxed;
-    }
-
-    this._lastLaser = strict?.detected ? strict : (traceLaser?.detected ? traceLaser : diag);
-    this._light = this._lastLaser;
-
-    if (strict?.detected) {
-      if (this.settings.cameraProfile === 'ir') {
-        this._handleStrictIr(strict, now, prep, tracing);
-      } else {
-        this._handleStrictWebcam(strict, now, prep, tracing);
-      }
-      return;
-    }
-
-    if (traceLaser?.detected && tracing) {
-      const p = this._targetPt(traceLaser.x, traceLaser.y);
-      if (p) this._appendTrace(p.x, p.y, now);
-      this.present = false;
-      return;
-    }
-
-    this.present = false;
-    // IR režīmā nokrīt apstiprinājuma skaitītājs tikai pēc reāla pārtraukuma (lai viens
-    // izlaists kadrs ātrā kamerā nesabojā secību).
-    if (this._pendingHit && now - this._pendingHit.t > (this.settings.irConfirmGapMs ?? 130)) {
-      this._pendingHit = null;
-    }
-    this._captureBackground();
+    const event = this.engine.process(frame, this._geometry, now, tracing);
+    if (event?.type === 'hit') this._registerShot(event.u, event.v, now, prep);
+    else if (event?.type === 'trace') this._appendTrace(event.u, event.v, now);
   }
 
-  // Vecā (web kameras) uzvedība — nemainīta. Viens detektēts kadrs = šāviens.
-  _handleStrictWebcam(strict, now, prep, tracing) {
-    const p = this._targetPt(strict.x, strict.y);
-    // Pieraksta pēdējo detektēto pozīciju (sarkanajam aplim), lai vari izsekot šāvienam.
-    this._laserMark = { x: strict.x, y: strict.y, t: now };
-    if (p) {
-      if (!this.present && now - this.lastShotTime > this.settings.refractory) {
-        this.lastShotTime = now;
-        this._registerShot(p.x, p.y, now, prep);
-      } else if (tracing) {
-        this._appendTrace(p.x, p.y, now);
-      }
-    }
-    this.present = true;
-  }
-
-  // Jaunā (IR / global shutter) uzvedība — punktam jāparādās VAIRĀKOS kadros pēc kārtas
-  // aptuveni vienā vietā, pirms to ieskaita par šāvienu. Tas nogriež viltus šāvienus no
-  // mirkļa IR atspīdumiem / trokšņa, neuzliekot stingrākas prasības patiesam punktam.
-  _handleStrictIr(strict, now, prep, tracing) {
-    const p = this._targetPt(strict.x, strict.y);
-    this._laserMark = { x: strict.x, y: strict.y, t: now };
-    if (!p) { this.present = true; this._pendingHit = null; return; }
-
-    // Jau "noslēgti" uz reģistrēta lāzera — tikai trasējam, neskaitām atkārtoti.
-    if (this.present) {
-      if (tracing) this._appendTrace(p.x, p.y, now);
-      return;
-    }
-
-    const need = Math.max(1, this.settings.irConfirmFrames ?? 2);
-    const rad = this.settings.irConfirmRadius ?? 0.06;
-    const gap = this.settings.irConfirmGapMs ?? 130;
-    const ph = this._pendingHit;
-    if (ph && (now - ph.t) <= gap && Math.hypot(p.x - ph.x, p.y - ph.y) <= rad) {
-      ph.frames++;
-      ph.x = ph.x * 0.5 + p.x * 0.5;   // viegli nogludina apstiprinātā punkta centru
-      ph.y = ph.y * 0.5 + p.y * 0.5;
-      ph.t = now;
-    } else {
-      this._pendingHit = { x: p.x, y: p.y, frames: 1, t: now };
-    }
-
-    if (this._pendingHit.frames >= need && now - this.lastShotTime > this.settings.refractory) {
-      this.lastShotTime = now;
-      this._registerShot(this._pendingHit.x, this._pendingHit.y, now, prep);
-      this.present = true;
-      this._pendingHit = null;
-    }
-    // Citādi: present paliek false — gaidām nākamo apstiprinājuma kadru.
-  }
-
-  _laserOpts(relaxed) {
-    const area = this.settings.glareAreaLimit ?? 0.10;
-    const contrast = this.settings.glareContrastMin ?? 30;
-    const spotSize = this.settings.spotSizeMax ?? 0.18;
-    return {
-      relaxed,
-      brightLimit: relaxed ? Math.min(0.28, area * 1.55) : area,
-      contrastMin: relaxed ? Math.max(8, contrast - 18) : contrast,
-      spotSizeMax: relaxed ? Math.min(0.48, spotSize * 1.65) : spotSize
-    };
-  }
-
-  // Vienots delta-slieksnis: to lieto GAN šāvienu detektors (_detectLaserDelta),
-  // GAN riska maska (drawDetectionMask), lai maska atbilstu īstajai detektēšanai.
-  _effectiveDeltaMin() {
-    const calibMargin = this.settings.deltaMargin ?? 0;
-    const learned = Math.round((this._bgNoise || 0) * 1.5 + 8);
-    return Math.max(16, calibMargin, learned, Math.round((this.settings.glareContrastMin ?? 22) * 0.6));
-  }
-
-  _regionGrid() {
-    const fd = this.camera.frameData;
-    const w = this.camera.processCanvas.width;
-    const h = this.camera.processCanvas.height;
-    return buildRegionGrid(fd, w, h, this._targetBBox(1.12), 40, 40, 'any');
-  }
-
-  // Saglabā/atjauno mērķa zonas "miera" spilgtuma atsauci (bez lāzera). EMA gludināšana
-  // pielāgojas lēni mainīgam apgaismojumam; izsaucam TIKAI tad, kad nav trāpījuma, lai
-  // pats punkts netiktu "iemācīts" par fonu.
-  _captureBackground(force = false) {
-    if (!this.H || !this.camera.frameData) return;
-    const cur = this._regionGrid();
-    if (force || !this._bgGrid || this._bgGrid.cols !== cur.cols || this._bgGrid.rows !== cur.rows) {
-      this._bgGrid = cur;
-      return;
-    }
-    const a = 0.12;
-    const bg = this._bgGrid.maxGrid, cm = cur.maxGrid;
-    let fmax = 0;
-    for (let i = 0; i < bg.length; i++) { const d = cm[i] - bg[i]; if (d > fmax) fmax = d; }
-    // Lēni krītošs fona trokšņa maksimums — adaptīvais slieksnis pielāgojas telpai pats.
-    this._bgNoise = Math.max((this._bgNoise || 0) * 0.985, fmax);
-    for (let i = 0; i < bg.length; i++) bg[i] += a * (cm[i] - bg[i]);
-    this._bgGrid.rx0 = cur.rx0; this._bgGrid.ry0 = cur.ry0;
-    this._bgGrid.rx1 = cur.rx1; this._bgGrid.ry1 = cur.ry1;
-    this._bgGrid.cellW = cur.cellW; this._bgGrid.cellH = cur.cellH;
-  }
-
-  // Krāsu-NEATKARĪGA detektēšana pēc IZMAIŅAS pret fonu. Lāzera punkts vienmēr PIEVIENO
-  // gaismu — der uz melna, pelēka un balta fona, arī kad punkta centrs "izdeg" baltā
-  // (kur sarkanuma tests nostrādātu nepareizi).
-  _detectLaserDelta() {
-    if (!this._bgGrid) return null;
-    const fd = this.camera.frameData;
-    const w = this.camera.processCanvas.width;
-    const h = this.camera.processCanvas.height;
-    const cur = this._regionGrid();
-    if (cur.cols !== this._bgGrid.cols || cur.rows !== this._bgGrid.rows) {
-      this._bgGrid = cur;
-      return { detected: false, x: 0, y: 0, count: 0, peak: 0, background: 0, delta: 0 };
-    }
-    const spot = findDeltaSpot(this._bgGrid, cur, w, h);
-    // Slieksnis pielāgojas izmērītajam fona troksnim un kalibrācijas rezervei —
-    // tā telpā ar mainīgu gaismu viltus šāvieni tiek nomākti bez manuālas regulēšanas.
-    const deltaMin = this._effectiveDeltaMin();
-    const absFloor = 45;
-    // Izmaiņas KONCENTRĀCIJA: vidējā delta pa visām šūnām = globāls apgaismojuma lēciens.
-    // Lāzera punkts ir lokāls pīķis krietni virs vidējā; vienmērīgu izmaiņu noraidām.
-    let sum = 0; const n = this._bgGrid.cols * this._bgGrid.rows;
-    for (let i = 0; i < n; i++) sum += Math.max(0, cur.maxGrid[i] - this._bgGrid.maxGrid[i]);
-    const meanDelta = sum / n;
-    if (!spot || spot.delta < deltaMin || (spot.delta - meanDelta) < deltaMin) {
-      return {
-        detected: false, x: 0, y: 0, count: 0,
-        peak: spot ? spot.laserPeak : 0, background: spot ? spot.bgPeak : 0,
-        delta: spot ? spot.delta : 0
-      };
-    }
-    // Precizē centroidu (faktiskais spožākais pikselis logā ap delta šūnu).
-    const ref = analyzeSpotAt(fd, w, h, spot.px, spot.py, 'any');
-    const detected = ref.peak >= absFloor;
-    return {
-      detected,
-      x: ref.x, y: ref.y,
-      count: detected ? 4 : 0,
-      peak: ref.peak,
-      background: spot.bgPeak,
-      delta: spot.delta,
-      localContrast: ref.localContrast,
-      spotFrac: ref.spotFrac
-    };
+  // Tīra fona atsauce tieši pirms šaušanas.
+  _captureBackground() {
+    const frame = this._engineFrame();
+    if (frame) this.engine.captureBackground(frame, this._geometry, true);
   }
 
   // Rāda mērķa zonas gaismas līmeni (pīķis/fons) un kāpēc šāviens var nereģistrēties.
@@ -710,7 +469,7 @@ export class Shooter {
     put(this.lhPeak, 'light.peak', { n: peak });
     put(this.lhBg, 'light.bg', { n: bg });
 
-    const thr = this._effectiveThreshold();
+    const thr = this.engine.threshold(this._exposureGain());
     const contrast = L.localContrast != null ? L.localContrast : (peak - bg);
     let state = 'light.ok', cls = 'ok';
     const glareArea = this.settings.glareAreaLimit ?? 0.10;
@@ -815,8 +574,7 @@ export class Shooter {
     this.state = STATE.PAUSED;
     this._pausedAt = performance.now();
     this.countLabel = null;
-    this.present = false;
-    this._pendingHit = null;
+    this.engine.reset();
     this._traceWindowUntil = 0;
     this.render();
     this._notify();
@@ -830,8 +588,8 @@ export class Shooter {
     if (this._liveStartTime != null) this._liveStartTime += gap;
     if (this._lastShotRegisterTime != null) this._lastShotRegisterTime += gap;
     this._pausedAt = null;
-    this.lastShotTime = now;
-    this._captureBackground(true);
+    this.engine.holdFrom(now);
+    this._captureBackground();
     this.state = STATE.LIVE;
     this.render();
     this._notify();
@@ -881,14 +639,13 @@ export class Shooter {
 
     if (this.state === STATE.ARMED) {
       this.state = STATE.READY;
-      this.present = false;
+      this.engine.release();
       this._renderScore();
     } else if (this.state === STATE.READY) {
       this.state = STATE.ARMED;
-      this.present = false;
-      this._captureBackground(true);
-      this.lastShotTime = -1e9;
-      this._pendingHit = null;
+      this.engine.reset();
+      this._captureBackground();
+      this.engine.holdFrom(-1e9);
       this._prepStartTime = performance.now();
       this._lastPrepRegisterTime = null;
       this._renderPrepScore();
@@ -1018,9 +775,9 @@ export class Shooter {
     if (this.state !== STATE.COUNTDOWN) return;
     this.countLabel = FIRE;
     this.state = STATE.LIVE;
-    this.present = false;
-    this._captureBackground(true);   // tīra fona atsauce tieši pirms šaušanas
-    this.lastShotTime = performance.now();
+    this.engine.release();
+    this._captureBackground();
+    this.engine.holdFrom(performance.now());
     this._liveStartTime = performance.now();
     this._lastShotRegisterTime = null;
     this._traceT0 = null;
@@ -1044,7 +801,7 @@ export class Shooter {
   _resetSession() {
     this._countdownGen += 1;
     this.shots = [];
-    this.present = false;
+    this.engine.reset();
     this.countLabel = null;
     this._liveStartTime = null;
     this._lastShotRegisterTime = null;
@@ -1053,7 +810,6 @@ export class Shooter {
     this._highlightShot = -1;
     this._shotHitAreas = [];
     this._pausedAt = null;
-    this._pendingHit = null;
     this._resultKey = '';
     this.shotCount = this.settings.shotCount;
     this.catalogEl.classList.add('hidden');
@@ -1072,7 +828,7 @@ export class Shooter {
     this._clearPrepShots();
     if (this.state === STATE.ARMED) {
       this.state = this.H ? STATE.READY : STATE.IDLE;
-      this.present = false;
+      this.engine.release();
       this._updateArmBtn();
       this._renderScore();
       this.render();
@@ -1104,7 +860,7 @@ export class Shooter {
     if (this.H) {
       const A = this._aspect;
       const m = 0.22;
-      src = this._camBBoxOfUnitRect(-m, -m, 1 + m, A + m);
+      src = unitRectInCamera(this.Hinv, -m, -m, 1 + m, A + m);
       dst = this._containDst(src, frameAspect, W, Hh);
       const viewA = adaptiveViewAlpha(this._calibJump || 0);
       src = this._smoothBox(this._smoothViewSrc, src, viewA);
@@ -1181,7 +937,7 @@ export class Shooter {
         width: this.camera.processCanvas.width,
         height: this.camera.processCanvas.height,
         overlayCtx: ctx,
-        deltaMin: this._effectiveDeltaMin(),
+        deltaMin: this.engine.deltaMin(),
         stride: 4,
         region: this.viewSrc,
         mapFn: (p) => this._normToCanvas(p),

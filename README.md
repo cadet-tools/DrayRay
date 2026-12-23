@@ -6,7 +6,7 @@ Pārlūkā darbināms lāzera šaušanas treniņu simulators: kamera atrod mēr�
 
 Autors: Jānis Eglis. © 2025–2026 Jānis Eglis. Visas tiesības aizsargātas. Atvērtā pirmkoda licences nav ([autortiesības](AUTORTIESIBAS.md)); ārējās bibliotēkas un resursi saglabā to attiecīgās licences ([saraksts](docs/DRAYRAY_LICENCES.md)).
 
-**Aktīvā versija: 0.18.0**, mape [`app/`](app/). Tā balstās uz D3, ko Jānis 2026-12-22 apstiprināja par pamatversiju. Izstrāde notiek tikai šajā mapē; `legacy/` ir nemainīts atsauces materiāls.
+**Aktīvā versija: 0.19.0**, mape [`app/`](app/). Tā balstās uz D3, ko Jānis 2026-12-22 apstiprināja par pamatversiju. Izstrāde notiek tikai šajā mapē; `legacy/` ir nemainīts atsauces materiāls.
 
 **Stāvoklis (2026-12-23):** apstiprināts dizains, LV/EN saskarne, kopēja navigācija, kontu saskarne (vēl bez kontu pakalpojuma), juridisko dokumentu projekti un automātiski testi. Lāzera treniņā trāpījumu reģistrācijas kļūdas K1–K6 vēl nav labotas, un **fiziskā simulatora gatavība nav apstiprināta**: testi notiek ar imitētu kameru un pārlūka emulāciju. Viss atliktais ir [neatrisināto jautājumu sarakstā](docs/DRAYRAY_NEATRISINATIE.md).
 
@@ -44,21 +44,22 @@ Automātiskajai mērķa noteikšanai vajag internetu, jo OpenCV.js tiek ielādē
 
 ## Dokumentācija
 
+- **[Produkts](docs/DRYRAY_PRODUKTS.md)** un **[plāns](docs/DRYRAY_PLANS.md)** ar posmu [uzdevumiem](docs/uzdevumi/) un [maketiem](docs/makets/README.md)
+- [Uztveršanas dzinējs](app/src/engine/README.md)
 - [Autortiesības](AUTORTIESIBAS.md) un [licences](docs/DRAYRAY_LICENCES.md)
 - [Versija 0.18.0: kopsavilkums, testi un atlikušie darbi](docs/DRAYRAY_0.18.0.md)
-- [Produkta platforma](docs/DRAYRAY_PLATFORMA.md), [konti](docs/DRAYRAY_KONTI.md), [piekļuves modelis](docs/DRAYRAY_PIEKLUVE.md), [juridiskie materiāli](docs/DRAYRAY_JURIDISKIE.md)
+- [Platforma 0.18.0](docs/DRAYRAY_PLATFORMA.md), [juridiskie materiāli](docs/DRAYRAY_JURIDISKIE.md)
 - [Izglītības režīms (arhīva sadaļa)](docs/DRAYRAY_IZGLITIBA.md)
 - [Versiju vēsture un numerācija](docs/DRAYRAY_VERSIJAS.md)
 - [Dizaina koncepcija](docs/DRAYRAY_DIZAINS.md)
 - [Neatrisinātie jautājumi](docs/DRAYRAY_NEATRISINATIE.md)
-- [Nākamais uzdevums](docs/DRAYRAY_NAKAMAIS_UZDEVUMS.md)
 - [Zudušo funkciju izvērtējums](docs/DRAYRAY_FUNKCIJAS.md)
 - [Audits](docs/DRAYRAY_AUDIT.md)
 - [Arhitektūra](docs/DRAYRAY_ARCHITECTURE.md)
-- [Izstrādes plāns](docs/DRAYRAY_ROADMAP.md)
 - [Testu plāns](docs/DRAYRAY_TEST_PLAN.md)
 - [Lēmumi un atklātie jautājumi](docs/DRAYRAY_DECISIONS.md)
 - [Izmaiņu vēsture](CHANGELOG.md)
+- [Arhīvs: agrākie plāni, nav spēkā](docs/arhivs/)
 
 ### Precizējumi auditam
 

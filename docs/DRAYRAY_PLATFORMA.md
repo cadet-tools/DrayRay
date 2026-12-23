@@ -19,7 +19,7 @@ No versijas 0.18.0.
 | `#/` | Sākums |
 | `#/iestatijumi` | Treniņa iestatījumi |
 | `#/demo`, `#/instrukcija`, `#/par`, `#/atbalsts`, `#/privatums`, `#/noteikumi` | Sānu izvēlnes lapas |
-| `#/pieteikties`, `#/registreties`, `#/parole`, `#/konts`, `#/konts-privatums`, `#/piekluve` | [Konts](DRAYRAY_KONTI.md) un [piekļuve](DRAYRAY_PIEKLUVE.md) |
+| `#/pieteikties`, `#/registreties`, `#/parole`, `#/konts`, `#/konts-privatums`, `#/piekluve` | [Konts](arhivs/DRAYRAY_KONTI.md) un [piekļuve](arhivs/DRAYRAY_PIEKLUVE.md) |
 | `#/izglitiba` | Izglītības sadaļa. Tai nav saites izvēlnē |
 
 ## Faili

@@ -165,6 +165,7 @@ src/
   ui.js                 Statuss, paziņojumi, apstiprinājuma dialogs
   session.js            Orķestrators: kameras, dalībnieki, kopējās vadības, galvenais cikls
   shooter.js            Viena dalībnieka logs, stāvokļu mašīna, renderēšana
+  engine/               Uztveršanas dzinējs: kadrs → trāpījums (skat. engine/README.md)
   camera.js             Vienas kameras kontrolieris (koplietojams)
   audio.js              Skaņas dzinējs (sintezēts) + balss komandas
   aruco-opencv.js       ArUco detektēšana + kalibrācija katram mērķim
