@@ -204,8 +204,9 @@ export function analyzeRegionStats(imageData, width, height, region, colorMode =
   if (!cnt) return { avg: 0, peak: 0, p90: 0, p95: 0, brightFrac: 0, peakR, peakG, peakB };
 
   const avg = sum / cnt;
+  // p-tā procentile: virs tās paliek (1−p) daļa pikseļu (skaita no spožākā gala).
   const pct = (p) => {
-    const need = Math.max(1, Math.ceil(cnt * p));
+    const need = Math.max(1, Math.ceil(cnt * (1 - p)));
     let seen = 0;
     for (let v = 255; v >= 0; v--) {
       seen += hist[v];

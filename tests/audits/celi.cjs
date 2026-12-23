@@ -200,17 +200,20 @@ const G = {
     await p.click('#soloTest'); await p.waitForTimeout(600); await shot(p); await p.click('#soloTest');
     await live(p);
     ok('pēc lāzera testa sērijā nav testa atzīmju', await text(p, '#trainTotal') === '0' && await p.evaluate(() => document.querySelector('#trainLast').textContent === '—'));
-    await p.evaluate(() => { window.__sim.pos = [{ x: 620, y: 80, w: 400 }]; });
-    await p.waitForFunction(() => /pakustējies/.test(document.querySelector('#trainNote').textContent));
-    ok('sērijā pakustinātu mērķi parāda', true);
-    await p.evaluate(() => { window.__sim.pos = [{ x: 420, y: 20, w: 400 }]; });
-    await p.waitForFunction(() => !/pakustējies/.test(document.querySelector('#trainNote').textContent));
+    // Mērķi sērijā pakustina: kalibrācija atjaunojas, un trāpījums jaunajā vietā ir precīzs.
+    // Lēni, kā ar roku: strauju lēcienu uztveršana var noturēt par šāvienu (zināma īpašība).
+    await p.evaluate(async () => { for (let x = 422; x <= 620; x += 2) { window.__sim.pos = [{ x, y: 20, w: 400 }]; await new Promise((r) => setTimeout(r, 33)); } });
+    await p.waitForFunction(() => /kalibrācija atjaunota/.test(document.body.textContent));
+    ok('sērijā pakustinātu mērķi pārkalibrē', true);
+    await p.waitForTimeout(600); await shot(p);
+    await p.waitForFunction(() => document.querySelector('#trainTotal').textContent === '10');
+    ok('trāpījums pēc kustības tiek vērtēts jaunajā vietā', true);
     await p.evaluate(() => { window.__sim.pos = [{ x: 3000, y: 20, w: 400 }]; });
     await p.waitForFunction(() => /nav redzams/.test(document.querySelector('#trainNote').textContent));
     ok('sērijā pazudušu mērķi parāda', true);
     await p.evaluate(() => { window.__sim.pos = [{ x: 420, y: 20, w: 400 }]; });
     await p.waitForFunction(() => !/nav redzams/.test(document.querySelector('#trainNote').textContent));
-    await shot(p); await p.click('#trainStop'); await atView(p, 'app:result');
+    await p.click('#trainStop'); await atView(p, 'app:result');
     ok('rezultātā ir „Cits vingrinājums” un atskaņošana', await p.isVisible('#resultView a[href="#/vingrinajumi"]') && await p.isVisible('#resultReplay'));
     await p.click('#resultReplay');
     await p.waitForSelector('#resultTarget .dt-laser', { state: 'attached' });
@@ -228,6 +231,31 @@ const G = {
     await p.click('#soloTogether [data-n="2"]');
     await p.waitForFunction(() => document.querySelectorAll('.shooter').length === 2);
     ok('individuāli var trenēties ar draugu', await view(p) === 'app:group', await view(p));
+    noErrors(p);
+  },
+
+  // Uztveršanas labojumi (K4, ekspozīcijas slīdnis). Kameras spējas ir imitētas.
+  async uztversana(b) {
+    const p = await open(b, { role: 'solo', pre: () => {
+      window.__exp = [];
+      MediaStreamTrack.prototype.getCapabilities = () => ({ exposureMode: ['manual', 'continuous'], exposureTime: { min: 0, max: 1000, step: 1 } });
+      MediaStreamTrack.prototype.applyConstraints = async (c) => { const t = c.advanced?.[0]?.exposureTime; if (t != null) window.__exp.push(t); };
+    } });
+    const pct = await p.evaluate(async () => {
+      const { analyzeRegionStats } = await import('./src/laser.js');
+      const img = new ImageData(100, 1);
+      for (let i = 0; i < 100; i++) img.data.fill(i < 80 ? 200 : 20, i * 4, i * 4 + 3);
+      const r = analyzeRegionStats(img, 100, 1, { x0: 0, y0: 0, x1: 1, y1: 1 }, 'any');
+      return [r.p90, r.p95];
+    });
+    ok('auto kalibrācijas p95 ir gaišā papīra līmenis, ne tumšākie 5%', pct.join() === '200,200', pct.join());
+    await p.click('#trainBtn'); await safety(p); await ready(p);
+    ok('bez slīdņa kustināšanas web kameras ekspozīcija paliek fiksētā', (await p.evaluate(() => window.__exp.join())) === '250', await p.evaluate(() => window.__exp.join()));
+    await p.click('#settingsToggle');
+    ok('slīdnis ar maināmu ekspozīcijas laiku ir ieslēgts', !(await p.isDisabled('#exposure')));
+    for (const v of [150, 100]) await p.$eval('#exposure', (e, x) => { e.value = x; e.dispatchEvent(new Event('input')); }, v);
+    await p.waitForFunction(() => window.__exp.at(-1) === 250);
+    ok('slīdnis maina īsto ekspozīciju pret fiksēto', (await p.evaluate(() => window.__exp.join())) === '250,375,250', await p.evaluate(() => window.__exp.join()));
     noErrors(p);
   },
 

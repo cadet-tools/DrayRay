@@ -78,6 +78,8 @@ export class CameraController {
     this.track = null;            // aktīvais video celiņš (īstai ekspozīcijas vadībai)
     this.manualLocked = false;    // vai izdevās fiksēt īsto ekspozīciju (nevis tikai programmatūras gain)
     this.camCaps = null;          // track.getCapabilities() rezultāts
+    this.baseExposure = null;     // fiksētā ekspozīcija (0..1 no diapazona), pret kuru darbojas slīdnis
+    this.exposureScale = 1;
     this._markerSmooth = new Map();
     this.markersFrame = 0;
     this.motionLevel = 0;
@@ -184,7 +186,11 @@ export class CameraController {
     try {
       await track.applyConstraints({ advanced: [adv] });
       this.manualLocked = !!adv.exposureMode && adv.exposureMode === 'manual';
-      if (this.manualLocked) this.exposureGain = 1;
+      if (this.manualLocked) {
+        this.exposureGain = 1;
+        this.baseExposure = adv.exposureTime != null ? exposureLevel : null;
+        this.exposureScale = 1;
+      }
       return true;
     } catch (_) {
       return false;
@@ -204,10 +210,23 @@ export class CameraController {
       await track.applyConstraints({ advanced: [{ exposureMode: 'manual', exposureTime: t }] });
       this.manualLocked = true;
       this.exposureGain = 1;
+      this.baseExposure = level;
+      this.exposureScale = 1;
       return true;
     } catch (_) {
       return false;
     }
+  }
+
+  // Web kameras ekspozīcijas slīdnis, kad ekspozīcija ir fiksēta: maina īsto ekspozīcijas laiku
+  // pret fiksēto vērtību (1 = tā pati). Ja slīdnis nav kustināts, kamerai neko nesūta.
+  async setExposureScale(scale) {
+    if (!this.manualLocked || this.baseExposure == null || scale === this.exposureScale) return false;
+    const base = this.baseExposure;
+    const done = await this.setRealExposureFraction(base * scale);
+    this.baseExposure = base;
+    if (done) this.exposureScale = scale;
+    return done;
   }
 
   get supportsRealExposure() {

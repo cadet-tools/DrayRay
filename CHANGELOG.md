@@ -2,6 +2,20 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
+## [0.21.3] – 2026-12-23
+
+Uztveršanas labojumi pēc Jāņa lēmuma tos darīt pirms 03. posma. **Maina uztveršanas uzvedību.** Pārbaudīts tikai ar imitētu kameru.
+
+### Labots
+
+- Auto kalibrācija fonu mēra pareizi (K4): `p95` tagad ir 95. procentile, nevis 5. Slieksnis ir virs papīra spilgtuma, un „Pārāk gaišs fons” pēc kalibrācijas vairs nerodas no šīs kļūdas. Dzinēja etalonā mainītas tikai divas auto kalibrācijas virknes (slieksnis 90 → 202 un vairāk ieskaitīts šāviens).
+- Web kameras ekspozīcijas slīdnis maina fiksēto ekspozīcijas laiku (100% ir fiksētā vai auto kalibrācijā atrastā vērtība). Ja slīdni nekustina, kamerai nekas nemainās.
+- Ja sērijas laikā mērķi pakustina, redzami visi četri kodi un tas jaunajā vietā nostāv 0,8 s, kalibrāciju pārrēķina un par to paziņo.
+
+### Zināms
+
+- Strauji pakustinot mērķi, pati kustība var tikt ieskaitīta kā šāviens (novērots imitācijā; uztveršanas noteikumi nav mainīti).
+
 ## [0.21.2] – 2026-12-23
 
 Labojumi pēc Jāņa praktiskās pārbaudes ar web kameru Logi C270 (testa vide, 0.21.1; [visi atradumi](docs/DRYRAY_SASKARNE_SALIDZINAJUMS.md), 8. sadaļa). Trāpījumu uztveršana, kalibrācija un punktu skaitīšana nav mainīta. Pārbaudīts ar imitētu kameru.

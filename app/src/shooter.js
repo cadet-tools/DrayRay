@@ -33,6 +33,12 @@ export const SHOOTER_COLORS = ['#35c6e8', '#a78bfa', '#f472b6', '#c6e34f'];
 
 const FIRE = 'fire'; // atskaites beigas; tekstu izvēlas i18n
 
+// Pārkalibrēšana sērijas laikā: nobīde, no kuras mērķis skaitās pakustināts; cik mierīgam
+// tam jābūt jaunajā vietā; un cik ilgi.
+const MOVE_LIMIT = 0.012;
+const MOVE_STILL = 0.006;
+const MOVE_SETTLE_MS = 800;
+
 const STATE = {
   IDLE: 'idle',
   CALIBRATING: 'calibrating',
@@ -85,6 +91,7 @@ export class Shooter {
     this._countdownGen = 0;
     this.targetProblem = '';     // '' | 'lost' | 'moved'
     this._problemSince = null;
+    this._moveTo = null;        // pakustināta mērķa jaunā vieta, kamēr vēl nav pārliecības, ka tas stāv
     this.showTraces = true;
     this.countLabel = null;
     this.viewSrc = { x0: 0, y0: 0, x1: 1, y1: 1 };
@@ -428,7 +435,8 @@ export class Shooter {
     this.render();
   }
 
-  // Vai mērķis vēl ir tur, kur to zīmējam. Tikai brīdinājumam: ne kalibrāciju, ne uztveršanu nemaina.
+  // Vai mērķis vēl ir tur, kur to zīmējam. Ja sērijas laikā tas pakustināts un jaunajā vietā
+  // nostāvējis, kalibrāciju pārrēķina; kamēr tas kustas vai nav redzams, tikai brīdina.
   _watchTarget(now = performance.now()) {
     let problem = '';
     if (this.mode === 'auto' && this.H) {
@@ -436,19 +444,47 @@ export class Shooter {
       const seen = this.camera.markers.filter((m) => ids.includes(m.id)).length;
       if (seen < 2) problem = 'lost';
       else if (seen === 4 && this.state !== STATE.IDLE && this.state !== STATE.READY) {
-        // Sērijā kalibrācija ir iesaldēta, tāpēc salīdzina, kur mērķis ir tagad.
+        // Sērijā nogludinātā kalibrācija nemainās, tāpēc salīdzina, kur mērķis ir tagad.
+        // Vajag visus četrus kodus: aizsegts kods (roka) kalibrāciju neizmaina.
         const cal = calibrationFromMarkers(this.camera.markers, this.target.ids, TARGET_CONFIG);
-        if (cal) {
-          const a = applyHomography(this.Hinv, 0.5, this._aspect / 2);
-          const b = applyHomography(cal.Hinv, 0.5, this._aspect / 2);
-          if (Math.hypot(a.x - b.x, a.y - b.y) > 0.03) problem = 'moved';
+        if (cal && this._cornerShift(this.Hinv, cal.Hinv) > MOVE_LIMIT) {
+          problem = 'moved';
+          if (!this._moveTo || this._cornerShift(this._moveTo.Hinv, cal.Hinv) > MOVE_STILL) {
+            this._moveTo = { Hinv: cal.Hinv, since: now };
+          } else if (now - this._moveTo.since >= MOVE_SETTLE_MS) {
+            this._applyMove(cal);
+            problem = '';
+          }
         }
       }
     }
+    if (problem !== 'moved') this._moveTo = null;
     // Brīdina tikai pēc 1,5 s, lai roka vai viens izlaists kadrs nemirgina.
     if (!problem) { this._problemSince = null; this.targetProblem = ''; return; }
     this._problemSince ??= now;
     if (now - this._problemSince >= 1500) this.targetProblem = problem;
+  }
+
+  // Lielākā mērķa stūra nobīde starp divām kalibrācijām (kamera normalizētās koordinātēs).
+  _cornerShift(a, b) {
+    const A = this._aspect;
+    return Math.max(...[[0, 0], [1, 0], [1, A], [0, A]].map(([u, v]) => {
+      const p = applyHomography(a, u, v), q = applyHomography(b, u, v);
+      return Math.hypot(p.x - q.x, p.y - q.y);
+    }));
+  }
+
+  // Jaunā mērķa vieta. Trāpījumi glabājas mērķa koordinātēs, tāpēc pārvietojas līdzi.
+  // Fona atsauci ņem no jauna, lai pati kustība netiktu uztverta kā šāviens.
+  _applyMove(cal) {
+    this._resetCalibSmooth();
+    this._smoothH = cal.H.slice();
+    this.H = cal.H.slice();
+    this.Hinv = invert3x3(this.H);
+    this._moveTo = null;
+    const frame = this._engineFrame();
+    if (frame) this.engine.captureBackground(frame, this._geometry, true);
+    toast('toast.recalibrated', 'ok', { name: this._label });
   }
 
   // ---------- Uztveršanas dzinējs (engine/README.md) ----------

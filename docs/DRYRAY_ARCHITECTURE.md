@@ -6,7 +6,7 @@
 
 Viena tīmekļa lapa dara visu: ieslēdz kameras, atrod mērķi, reģistrē trāpījumus, skaita punktus un zīmē ekrānu. Tas der vienam datoram, un pamatversijai to nevajag mainīt.
 
-Versijā 0.19.0 trāpījumu noteikšana ir atdalīta [uztveršanas dzinējā](../app/src/engine/README.md). Sērijas laikā redzamo (kamera vai zīmēts mērķis) izvēlas `flow/feed.js`; uztveršana no tā nav atkarīga. Kameru maina `Session.switchCamera`, un melnu attēlu pārbauda `CameraController.checkDark`. Pazudušu vai pakustinātu mērķi `Shooter._watchTarget` tikai parāda (kalibrāciju nemaina). `shooter.js` vēl satur gan sērijas stāvokļus, gan zīmēšanu; tos atdala tad, kad to prasa [plāna](DRYRAY_PLANS.md) posms.
+Versijā 0.19.0 trāpījumu noteikšana ir atdalīta [uztveršanas dzinējā](../app/src/engine/README.md). Sērijas laikā redzamo (kamera vai zīmēts mērķis) izvēlas `flow/feed.js`; uztveršana no tā nav atkarīga. Kameru maina `Session.switchCamera`, un melnu attēlu pārbauda `CameraController.checkDark`. Pazudušu vai pakustinātu mērķi `Shooter._watchTarget` parāda; sērijā pakustinātam un nostāvējušam mērķim tas kalibrāciju pārrēķina (`_applyMove`) un fona atsauci ņem no jauna. `shooter.js` vēl satur gan sērijas stāvokļus, gan zīmēšanu; tos atdala tad, kad to prasa [plāna](DRYRAY_PLANS.md) posms.
 
 **Izvietošana.** `app/` ir statiska programma bez servera. No `main` un PR to saliek divās Cloudflare Workers vidēs un (pagaidām) GitHub Pages; skat. [Cloudflare vides](DRYRAY_CLOUDFLARE.md). Vienīgais servera kods ir testa vides piekļuves pārbaude `cloudflare/worker.mjs`.
 

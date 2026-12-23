@@ -157,6 +157,8 @@ B kategorijas funkcijas (S1–S8, S10, S13, T5, I5) un izvēle «Kamera / Grafis
 | P10 | Pēc mērķa kustības jaunu kalibrāciju neaprēķina | Atskaites un sērijas laikā kalibrācija ir iesaldēta | Tikai brīdinājums; pārrēķins maina uztveršanu |
 | P11 | Nav pilna šāviena cikla animācijas, ir tikai līnija | Ieraksta tikai trāpījumu un līdz 1,2 s pēc tā | „Atskaņot šāvienus” rezultātā; ceļš pirms šāviena prasa izmaiņas dzinējā |
 
-**Neskaidrs:** „viena kamera ņem vairākus mērķus” (uzslava vai kļūda), jājautā Jānim.
+„Viena kamera ņem vairākus mērķus” ir **uzslava**: tas strādā kā sākotnējā versijā, un tā jāsaglabā (Jānis, 2026-12-23).
+
+Versijā 0.21.3 labots P4, P5 un P10 (maina uztveršanu; Jāņa lēmums). Ar īstu kameru nav pārbaudīts.
 
 Ekrānuzņēmumā redzams arī 0 punktu šāviens kadra stūrī; vai tas ir viltus šāviens, nav apstiprināts.

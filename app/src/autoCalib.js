@@ -133,6 +133,8 @@ export async function runAutoCalibration(session, onStatus) {
 
     if (realExp) {
       await tuneRealExposure(session, onStatus);
+      // Web kameras slīdņa 100% turpmāk ir tikko atrastā ekspozīcija.
+      if (session.cameraProfile !== 'ir') session.settings.cameraExposure = 100;
     } else {
       session.setCameraExposure(100); // neitrāls programmatūras gain (citādi troksnis pastiprinās)
     }

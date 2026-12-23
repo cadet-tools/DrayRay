@@ -288,7 +288,10 @@ export class Session {
       });
     } else {
       const gain = Math.max(0.5, Math.min(1.8, percent / 100));
-      this.cameras.forEach((c) => c.setExposureGain(gain));
+      this.cameras.forEach((c) => {
+        c.setExposureGain(gain);
+        c.setExposureScale?.(percent / 100);
+      });
     }
     this.shooters.forEach((s) => s.render());
   }
@@ -309,8 +312,8 @@ export class Session {
     this.settings.deltaMargin = Math.max(0, Math.round(v));
   }
 
-  // Ja web kameras ekspozīciju izdevās fiksēt, programmatūras slīdnis neko nemaina (setExposureGain).
-  get exposureFixed() { return this.cameraProfile !== 'ir' && this.cameras.some((c) => c.manualLocked); }
+  // Fiksētu ekspozīciju bez maināma ekspozīcijas laika slīdnis mainīt nevar.
+  get exposureFixed() { return this.cameraProfile !== 'ir' && this.cameras.some((c) => c.manualLocked && !c.supportsRealExposure); }
 
   async autoCalibrateCamera(onStatus) {
     return runAutoCalibration(this, onStatus);

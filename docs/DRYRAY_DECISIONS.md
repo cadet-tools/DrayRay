@@ -50,6 +50,7 @@
 | 2026-12-23 | Grupas rezultātus un dalībnieku vārdus nesinhronizē | 09. posma noteikums | Izstrāde |
 | 2026-12-23 | Individuālajā treniņā var trenēties ar draugu (2–4, viena kamera); tas atver grupas skatu | Jāņa praktiskā pārbaude | Jānis, risinājums: izstrāde |
 | 2026-12-23 | Pazudušu vai pakustinātu mērķi tikai parāda; kalibrāciju nemaina | Pārrēķins maina uztveršanu un gaida lēmumu | Izstrāde |
+| 2026-12-23 | Auto kalibrāciju (K4), ekspozīcijas slīdni un pārkalibrēšanu pēc mērķa kustības labo pirms 03. posma, atsevišķā PR; iepriekšējo rindu par kustību tas aizstāj | Traucē fiziskajām pārbaudēm | Jānis |
 
 ## Neatrisinātie jautājumi
 

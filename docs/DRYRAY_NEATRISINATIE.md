@@ -22,16 +22,13 @@ Fiziskie testi F1–F14 ([testu plāns](DRYRAY_TEST_PLAN.md)) **vēl nav veikti*
 
 **Jāņa praktiskā pārbaude testa vidē (0.21.0, 2026-12-23) nav izturēta:** mirgoja pirms BOOT, kameras video bija melns, nevarēja izvēlēties kameru. Labojumi ir 0.21.1 un jāpārbauda atkārtoti ([saraksts](DRYRAY_SASKARNE_SALIDZINAJUMS.md), 7. sadaļa). Melnā video cēlonis nav zināms: vajag kameras modeli, vai tā rāda attēlu Windows „Kamera” programmā, un vai melns attēls paliek pēc 0.21.1.
 
-**Atklāti pēc pārbaudes ar web kameru (0.21.1, 2026-12-23; [saraksts](DRYRAY_SASKARNE_SALIDZINAJUMS.md), 8. sadaļa).** Visi maina uztveršanu vai kalibrāciju, tāpēc bez Jāņa lēmuma nav mainīti. Plānā tie ietilpst [posmā 11](uzdevumi/11_testesana.md); priekšlikums ir tos darīt agrāk, atsevišķā PR pirms 03. posma.
+**Pēc pārbaudes ar web kameru (0.21.1, 2026-12-23; [saraksts](DRYRAY_SASKARNE_SALIDZINAJUMS.md), 8. sadaļa).** P4, P5 (K4) un P10 labots 0.21.3 un jāpārbauda ar īstu kameru. Atvērts:
 
-| Nr. | Kas | Ko prasa labojums | Risks |
-|---|---|---|---|
-| P5 | „Pārāk gaišs fons” pēc auto kalibrācijas (K4) | Pareiza procentile `engine/laser.js`, jaunas etalona vērtības | Mainās slieksnis abiem kameru profiliem. Līdz tam auto kalibrāciju nelietot; atverot vingrinājumu no jauna, tās rezultāts pazūd |
-| P4 | Ekspozīcijas slīdnis web kamerai | Slīdnim jāmaina fiksētā kameras ekspozīcija | Mainās web kameras uzvedība |
-| P10 | Pārkalibrēšana pēc mērķa kustības | Pārrēķins sērijas laikā, kad redzami visi četri kodi ilgāku brīdi | Roka vai lāzers var aizsegt kodu; trīce var mainīt punktus |
-| P11 | Lāzera ceļš pirms šāviena | Dzinējā jāglabā īsa punktu vēsture; vajag nepārtraukti ieslēgtu lāzeru | Ar impulsa lāzeru ceļa nav |
-
-Jautājums Jānim: ko nozīmē „viena kamera ņem vairākus mērķus”?
+| Nr. | Kas | Piezīme |
+|---|---|---|
+| P11 | Lāzera ceļš pirms šāviena | Dzinējā jāglabā īsa punktu vēsture; ar impulsa lāzeru ceļa nav |
+| P12 | Strauja mērķa kustība var tikt ieskaitīta kā šāviens | Novērots imitācijā; lēna kustība to nerada |
+| P13 | Šāvienu animācijas nav grupas (instruktora) skatā | Plānā nav ierakstīta; dabiska vieta ir [09. posms](uzdevumi/09_instruktors.md). Gaida Jāni |
 
 ## Trāpījumu reģistrācija (K1–K6)
 
@@ -42,7 +39,7 @@ Atrastas ar imitētu kameru. Sīkāk [auditā](DRYRAY_AUDIT.md), labo [posmā 11
 | K1 | Nekustīgs gaišs laukums bloķē trāpījumus | Logs rāda „Lāzers noķerts”, bet šāvieni netiek ieskaitīti |
 | K2 | IR profils bez manuālas ekspozīcijas neieskaita punktus | Brīdinājums par ekspozīciju un 0 šāvienu |
 | K3 | Punkta vieta nobīdās uz augšu un pa kreisi | Līdz 6 mm nobīde lielam punktam |
-| K4 | Auto kalibrācija lieto nepareizu fona vērtību | Slieksnis kļūst par zemu, iespējami viltus šāvieni |
+| ~~K4~~ | Auto kalibrācija lietoja nepareizu fona vērtību. **Labots 0.21.3**, jāpārbauda ar īstu kameru | – |
 | K5 | Liels gaišs laukums tiek ieskaitīts | Viltus šāviens; „Gaišā zona” un „Lielākais punkts” to nenovērš |
 | K6 | Krāsu filtrs neietekmē galveno detektoru | Ar izvēli „Sarkans” ieskaita arī zaļu punktu |
 | K17 | Lāzers mērķī pauzes laikā vai pirms sērijas tiek iemācīts kā fona troksnis (atrasts 0.19.0 pārbaudē, bija arī 0.18.0) | Pēc „Turpināt” dažas sekundes var neieskaitīt šāvienus uz gaišā papīra |
