@@ -1,6 +1,6 @@
 # DRYRAY user guide
 
-For version 0.20.0. [Latviski](LIETOTAJA_INSTRUKCIJA.md)
+For version 0.21.1. [Latviski](LIETOTAJA_INSTRUKCIJA.md)
 
 > On the first start the app asks who is training. A short guide is also in the app: **Menu → Help**.
 
@@ -52,11 +52,11 @@ Sections marked **In development** do not work yet; the app says so when you ope
 
 1. Press **Train** to repeat the last task, or **Exercises** to choose another: Precision 3, 5 or 10, your own number (1–100) or free training without points.
 2. Watch the short safety animation and press **I understand and confirm**.
-3. Allow the camera and point it so that the whole sheet is visible. When **The camera sees the target** appears, press **Start**. If you like, press **Check the laser** first.
-4. After the countdown 3, 2, 1 there is a longer signal, and you can shoot. The screen shows a digital target and the points. **Pause** holds the series, **Stop** ends it.
-5. After the last shot you see the points, hits and times. **Again** repeats the same task, **To start** closes the training.
+3. Allow the camera and point it so that the whole sheet is visible. When **The camera sees the target** appears, press **Start**. If you like, press **Check the laser** first. If the computer has several cameras, pick the right one in the **Camera** list. If the picture is black, check the lens cover and that no other program is using the camera.
+4. After the countdown 3, 2, 1 there is a longer signal, and you can shoot. The screen shows the camera picture with the target and the points; **Graphic** shows a drawn target instead. **Pause** holds the series, **Stop** ends it, **Restart** starts over.
+5. After the last shot you see the points, hits, motion lines, group size and times. **Again** repeats the same task, **To start** closes the training.
 
-![Training](ekranuznemumi/0.20_trenins.jpg)
+![Training](ekranuznemumi/0.21.1_trenins.jpg)
 
 ![Result](ekranuznemumi/0.20_rezultats.jpg)
 
@@ -71,7 +71,7 @@ On the instructor home screen press **Start a lesson**. In four steps choose:
 
 ![Lesson preparation](ekranuznemumi/0.20_nodarbiba_en.jpg)
 
-Press **Go to training**. When every name shows **Ready**, press **Start all**. During a series each window shows the digital target. **Stop all** stops everyone at once.
+Press **Go to training**. When every name shows **Ready**, press **Start all**. During a series each window shows the camera picture or, with **Graphic**, a drawn target. **Stop all** stops everyone at once.
 
 | Button | Key | What it does |
 |---|---|---|
@@ -92,8 +92,8 @@ If a series is still running, the app asks before it deletes the results.
 
 The **Settings** button at the top of the training screen:
 
-- **Series:** number of shots and code guides in the picture.
-- **Camera:** auto calibration and exposure. Run auto calibration after placing the camera; do not use the laser or stand in front of the target while it runs.
+- **Series:** number of shots, code guides and the training view (**Camera / Graphic**).
+- **Camera:** camera choice, auto calibration and exposure. Run auto calibration after placing the camera; do not use the laser or stand in front of the target while it runs.
 - **Sound:** volume.
 - **Advanced:** detection thresholds. Change them only if shots are missed or false shots appear.
 

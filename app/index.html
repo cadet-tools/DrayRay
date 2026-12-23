@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title data-i18n="app.title">DRYRAY</title>
   <link rel="icon" href="./assets/dr-mark.png">
+  <!-- Kamēr skripts nav gatavs, neko nerāda, lai pirms BOOT nemirgo nepabeigta saskarne. Ja tā arī neielādējas, pēc 8 s parādās paziņojums. -->
+  <style>html{background:#0a0d0e}body:has(>#boot)>:not(#boot){visibility:hidden}#boot{visibility:hidden;animation:boot-late 0s 8s forwards}@keyframes boot-late{to{visibility:visible}}</style>
+  <link rel="preload" as="image" href="./assets/dryray-logo.png">
   <link rel="stylesheet" href="./css/app.css">
   <link rel="stylesheet" href="./css/shell.css">
   <link rel="stylesheet" href="./css/flow.css">
@@ -506,6 +509,7 @@
     <label class="safe-check"><input type="checkbox" id="soloSafe"><span data-i18n="safety.confirm"></span></label>
     <button type="button" class="go" id="soloStart"></button>
     <button type="button" id="soloTest" data-i18n-attr="title:win.testTitle"></button>
+    <div id="soloCameras" class="camera-picks"></div>
     <div class="choices feed-choice" id="feedSolo" role="group" data-i18n-attr="aria-label:feed.label"><button type="button" data-feed="camera" data-i18n="feed.camera"></button><button type="button" data-feed="graphic" data-i18n="feed.graphic"></button></div>
     <div id="soloTestScore" class="test-score hidden">
       <p><b id="testCount"></b> <span id="testSum"></span></p>
@@ -575,6 +579,7 @@
       </section>
 
       <section role="tabpanel" id="set-camera" aria-labelledby="tab-camera">
+        <div id="setCameras" class="camera-picks"></div>
         <h3 data-i18n="set.autocalib"></h3>
         <button id="autoCalibBtn" type="button" data-i18n="set.autocalibBtn"></button>
         <p class="status" id="autoCalibStatus" role="status" data-i18n="cal.intro"></p>

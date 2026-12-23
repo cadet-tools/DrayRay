@@ -1,6 +1,6 @@
 # DRYRAY lietotāja instrukcija
 
-Versijai 0.20.1. [In English](USER_GUIDE.md)
+Versijai 0.21.1. [In English](USER_GUIDE.md)
 
 > Pirmajā reizē programma jautā, kas trenējas. Īsa instrukcija ir arī programmā: **Izvēlne → Palīdzība**.
 
@@ -52,11 +52,11 @@ Sadaļas ar žetonu **Izstrādē** vēl nestrādā; atverot tās, programma to p
 
 1. Spied **Trenēties**, lai atkārtotu pēdējo uzdevumu, vai **Vingrinājumi**, lai izvēlētos citu: Precizitāte 3, 5 vai 10, savs skaits (1–100) vai brīvais treniņš bez punktiem.
 2. Noskaties īso drošības animāciju un spied **Saprotu un apstiprinu**.
-3. Atļauj kameru un pavērs to tā, lai redzama visa lapa. Kad parādās **Kamera redz mērķi**, spied **Sākt**. Ja gribi, pirms tam spied **Pārbaudīt lāzeru**.
-4. Pēc atskaites 3, 2, 1 atskan garāks signāls, un var šaut. Ekrānā ir digitālais mērķis un punkti. **Pauze** aptur sēriju, **Pārtraukt** to beidz.
-5. Pēc pēdējā šāviena redzi punktus, trāpījumus un laikus. **Vēlreiz** atkārto to pašu uzdevumu, **Uz sākumu** aizver treniņu.
+3. Atļauj kameru un pavērs to tā, lai redzama visa lapa. Kad parādās **Kamera redz mērķi**, spied **Sākt**. Ja gribi, pirms tam spied **Pārbaudīt lāzeru**. Ja datoram ir vairākas kameras, īsto izvēlies sarakstā **Kamera**. Ja attēls ir melns, pārbaudi objektīva aizsegu un vai kameru nelieto cita programma.
+4. Pēc atskaites 3, 2, 1 atskan garāks signāls, un var šaut. Ekrānā ir kameras attēls ar mērķi un punkti; ar **Grafiskais** tā vietā redzi zīmētu mērķi. **Pauze** aptur sēriju, **Pārtraukt** to beidz, **Restartēt** sāk no jauna.
+5. Pēc pēdējā šāviena redzi punktus, trāpījumus, kustības līnijas, grupas izmēru un laikus. **Vēlreiz** atkārto to pašu uzdevumu, **Uz sākumu** aizver treniņu.
 
-![Treniņš](ekranuznemumi/0.20_trenins.jpg)
+![Treniņš](ekranuznemumi/0.21.1_trenins.jpg)
 
 ![Rezultāts](ekranuznemumi/0.20_rezultats.jpg)
 
@@ -69,7 +69,7 @@ Instruktora sākumlapā spied **Sākt nodarbību**. Četros soļos izvēlies:
 3. **Aprīkojums:** automātiska vai manuāla mērķa noteikšana, kameras tips un skaits.
 4. **Drošība:** pēc animācijas apstiprini visus četrus punktus.
 
-Spied **Uz treniņu**. Kad pie katra vārda ir **Gatavs**, spied **Sākt visiem**. Sērijas laikā katra logā redzams digitālais mērķis. **Pārtraukt visiem** aptur visus uzreiz.
+Spied **Uz treniņu**. Kad pie katra vārda ir **Gatavs**, spied **Sākt visiem**. Sērijas laikā katra logā redzams kameras attēls vai, izvēloties **Grafiskais**, zīmēts mērķis. **Pārtraukt visiem** aptur visus uzreiz.
 
 | Poga | Taustiņš | Ko dara |
 |---|---|---|
@@ -90,8 +90,8 @@ Ja sērija vēl notiek, programma pirms rezultātu dzēšanas pārjautā.
 
 Poga **Iestatījumi** treniņa ekrāna augšā:
 
-- **Sērija:** šāvienu skaits un kodu norādes attēlā.
-- **Kamera:** auto kalibrācija un ekspozīcija. Auto kalibrāciju palaid pēc kameras novietošanas; tās laikā nelieto lāzeru un nestāvi priekšā mērķim.
+- **Sērija:** šāvienu skaits, kodu norādes un treniņa attēls (**Kamera / Grafiskais**).
+- **Kamera:** kameras izvēle, auto kalibrācija un ekspozīcija. Auto kalibrāciju palaid pēc kameras novietošanas; tās laikā nelieto lāzeru un nestāvi priekšā mērķim.
 - **Skaņa:** skaļums.
 - **Papildu:** uztveršanas sliekšņi. Maini tikai tad, ja šāvieni netiek ieskaitīti vai parādās viltus šāvieni.
 

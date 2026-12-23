@@ -131,6 +131,8 @@ const TEXTS = {
   'one.resume': ['Turpināt', 'Resume'],
   'one.stop': ['Pārtraukt', 'Stop'],
   'one.restart': ['Restartēt', 'Restart'],
+  'cam.black': ['Kameras attēls ir melns. Pārbaudi objektīva aizsegu, vai kameru nelieto cita programma, un izvēlies pareizo kameru.', 'The camera image is black. Check the lens cover, make sure no other program is using the camera, and choose the right camera.'],
+  'cam.blackShort': ['Melns kameras attēls', 'Black camera image'],
   'feed.label': ['Treniņa attēls', 'Training view'],
   'feed.camera': ['Kamera', 'Camera'],
   'feed.graphic': ['Grafiskais', 'Graphic'],

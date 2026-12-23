@@ -916,6 +916,13 @@ export class Shooter {
         d.x, d.y, d.w, d.h
       );
       ctx.filter = 'none';
+      if (this.camera.dark) {
+        ctx.fillStyle = '#ff8c69';
+        ctx.font = `600 ${Math.max(12, W / 28)}px Inter, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(t('cam.blackShort'), W / 2, Hh / 2);
+      }
     } else {
       ctx.fillStyle = '#0c1011';
       ctx.fillRect(0, 0, W, Hh);
@@ -1250,6 +1257,7 @@ export class Shooter {
       if (this.camera.retrying) return ['status.reconnecting', ''];
       return this.camera.error ? ['cam.noImage', 'bad'] : ['cam.waiting', ''];
     }
+    if (this.camera.dark) return ['cam.blackShort', 'bad'];
     switch (this.state) {
       case STATE.CALIBRATING: return ['phase.corner', 'warn', { n: this.calPts.length + 1 }];
       case STATE.READY: return ['phase.ready', 'ok'];

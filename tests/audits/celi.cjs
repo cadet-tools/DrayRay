@@ -159,6 +159,40 @@ const G = {
     noErrors(i);
   },
 
+  // Jāņa 2026-12-23 praktiskās pārbaudes atradumi: mirgošana pirms BOOT, melns attēls, kameras izvēle.
+  async atradumi(b) {
+    const c = await L.ctx(b, { width: 1366, height: 768 });
+    let release;
+    const held = new Promise((r) => { release = r; });
+    await c.route(/\/src\/app\.js/, async (r) => { await held; await r.continue(); });
+    const first = await c.newPage();
+    first.goto(URL).catch(() => {});
+    await first.waitForSelector('#appbar', { state: 'attached' });
+    await first.waitForTimeout(500);
+    ok('pirms skripta ielādes neko nerāda (nav mirgošanas pirms BOOT)', await first.evaluate(() => [...document.body.children].every((n) => !n.checkVisibility({ visibilityProperty: true }))));
+    release();
+    await first.waitForSelector('#intro', { state: 'visible' });
+    await c.close();
+
+    const p = await open(b, { role: 'solo' });
+    await p.click('#trainBtn'); await safety(p); await ready(p);
+    await p.waitForSelector('#soloCameras select');
+    const names = await p.$$eval('#soloCameras option', (o) => o.map((x) => x.textContent));
+    ok('starta lapā var izvēlēties kameru', names.length === 4, names);
+    await p.selectOption('#soloCameras select', 'camB');
+    await p.waitForFunction(() => window.__sim.opened.some((k) => k.includes('camB')));
+    ok('izvēlētā kamera tiek atvērta un iepriekšējā izslēgta', await p.evaluate(() => window.__sim.streams.slice(0, -1).every((s) => s.getTracks().every((t) => t.readyState === 'ended'))));
+    await ready(p);
+    ok('izvēle saglabāta', await p.evaluate(() => JSON.parse(localStorage.getItem('dryray_settings_v1')).setup.deviceIds[0] === 'camB'));
+    await p.evaluate(() => { window.__sim.dim = 0; });
+    await p.waitForFunction(() => /melns/.test(document.querySelector('#appStatus').textContent));
+    ok('melns attēls: skaidrs paziņojums', true);
+    await p.evaluate(() => { window.__sim.dim = 1; });
+    await p.waitForFunction(() => !/melns/.test(document.querySelector('#appStatus').textContent));
+    ok('attēlam atgriežoties, paziņojums pazūd', true);
+    noErrors(p);
+  },
+
   async instruktors(b) {
     const p = await open(b, { role: 'instructor' });
     await p.click('#homeInstr .hex--go');

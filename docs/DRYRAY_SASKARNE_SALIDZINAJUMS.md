@@ -113,3 +113,17 @@ Turklāt **neviena uztveršanas funkcija šajā versijā nav pārbaudīta ar īs
 - Sākotnējā versijā pēc sērijas arī bija tikai zīmētais mērķis. Kameras attēls rezultātā nekad nav bijis.
 - S1 un S2 radās 0.20.0, sekojot maketiem 11 un 17 (`docs/makets/`). Jaunā prasība ([produkta 3. sadaļa](DRYRAY_PRODUKTS.md), „Treniņa attēls”) ir jaunāka un ir pārāka par šiem maketiem.
 - Imitētā pārbaudē divi mērķi vienā kamerā ar mērķa platumu 370–400 pikseļi no 1280 neieskaitīja nevienu šāvienu **abās versijās**. Tas nav saskarnes maiņas radīts; iespējams, tā ir zināmā kļūda K1, bet cēlonis atsevišķi nav pārbaudīts.
+
+## 7. 02. posma nepilnības pēc Jāņa praktiskās pārbaudes (0.21.0, testa vide)
+
+2026-12-23. Jānis pārbaudīja Cloudflare testa vidi ar savu datoru un kameru. **Fiziskā pārbaude nav izturēta.**
+
+| Nr. | Jāņa konstatējums | Automātiskie testi tai pašā versijā | Ko dara 0.21.1 | Vēl jāpārbauda ar īstu kameru |
+|---|---|---|---|---|
+| J1 | Pirms BOOT animācijas uz brīdi parādās cits logs vai fragments | Izturēti: pārbaudīja tikai BOOT, ne brīdi pirms tā | Kamēr skripts nav gatavs, lapu nerāda; jauns tests ar aizkavētu skriptu | Vai testa vidē vairs nemirgo |
+| J2 | Kamera atpazīta pēc nosaukuma, bet video melns | Izturēti: imitētā kamera vienmēr dod attēlu | Melnu attēlu atpazīst, parāda iemeslus un web kamerai atgriež automātisko ekspozīciju; ļauj izvēlēties citu kameru | **Cēlonis nav zināms.** Iespējas: fiksētā ekspozīcija (tā bija jau sākotnējā versijā), kameru lieto cita programma, objektīva aizsegs, izvēlēta cita (piemēram, IR) kamera |
+| J3 | Nevar izvēlēties, kuru pieslēgto kameru lietot | Izturēti: izvēle bija tikai „Aprīkojums” lapā pēc „Atrast kameras”, un individuālajā ceļā to nemeklēja | Kameras saraksts starta lapā un „Iestatījumi” → „Kamera” | Vai sarakstā ir visas pieslēgtās kameras un pārslēgšana strādā |
+
+Automātiskie testi lieto imitētu kameru un pierāda tikai programmas gaitu. Tie neapliecina, ka īsta kamera dod attēlu vai ka trāpījumus uztver.
+
+B kategorijas funkcijas (S1–S8, S10, S13, T5, I5) un izvēle «Kamera / Grafiskais» ir atjaunotas 0.21.1, pārbaudītas tikai ar imitētu kameru.

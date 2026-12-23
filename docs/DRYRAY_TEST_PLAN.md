@@ -112,7 +112,13 @@ Vēl nav veikts. Lāzers nav vajadzīgs.
 
 ## F. Fiziskie testi
 
-**Neviens no tiem vēl nav veikts** šī plāna ietvaros.
+**Neviens no tiem vēl nav izturēts** šī plāna ietvaros.
+
+| Datums | Versija | Kas pārbaudīja | Rezultāts |
+|---|---|---|---|
+| 2026-12-23 | 0.21.0, Cloudflare testa vide | Jānis, īsta kamera | Nav izturēts: mirgošana pirms BOOT, melns video, nav kameras izvēles. Trāpījumus nevarēja pārbaudīt ([J1–J3](DRYRAY_SASKARNE_SALIDZINAJUMS.md)) |
+
+Pēc 0.21.1 jāatkārto: J1–J3, tad kameras skats sērijas laikā ar lāzeru.
 
 ### Agrākā pieredze pēc Jāņa vārdiem
 

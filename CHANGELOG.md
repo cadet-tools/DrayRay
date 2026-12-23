@@ -16,6 +16,14 @@ Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](
 ### Pievienots
 
 - Kalibrētajam mērķim zilgans caurspīdīgs pildījums un augšas atzīme (josla, bulta, „AUGŠA”).
+- Kameras izvēle starta lapā un „Iestatījumi” → „Kamera”.
+- Melna kameras attēla paziņojums; web kamerai tad mēģina atgriezt automātisko ekspozīciju.
+
+### Labots (Jāņa praktiskā pārbaude testa vidē, 0.21.0)
+
+- Pirms BOOT animācijas uz brīdi parādījās nepabeigta saskarne.
+- Nevarēja izvēlēties, kuru pieslēgto kameru lietot.
+- Melns video ar atpazītu kameru: cēlonis nav apstiprināts, tāpēc labojums jāpārbauda ar to pašu kameru.
 
 ## [0.21.0] – 2026-12-23
 

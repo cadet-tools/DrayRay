@@ -58,12 +58,12 @@ Viss tas pats grupai, un: dalībnieki un grupas, nodarbības, trases, rezultātu
 
 ### Treniņa attēls: kamera vai grafika
 
-Jāņa prasības, 2026-12-23, abām vidēm. Vēl nav realizētas (0.20.1 sērijas laikā rāda tikai grafiku).
+Jāņa prasības, 2026-12-23, abām vidēm. Realizētas 0.21.1; ar īstu kameru vēl nav apstiprinātas.
 
 - Saglabā abus attēlojumus: reālās kameras skatu ar trāpījumiem un grafisko mērķi.
 - Lietotāja izvēle **«Kamera / Grafiskais»** (angliski «Camera / Graphic»).
 - Noklusējums ir kameras skats. Tā faktisko gatavību apstiprina fiziskajās pārbaudēs.
-- Kameras skatā kalibrētajam taisnstūrim rāda robežu un diezgan caurspīdīgu zilganu pildījumu, lai skaidri saprotams mērķa novietojums un orientācija. Tagad pildījums ir dalībnieka krāsā (zils tikai pirmajam), un atsevišķas orientācijas zīmes nav.
+- Kameras skatā kalibrētajam taisnstūrim rāda robežu un diezgan caurspīdīgu zilganu pildījumu, lai skaidri saprotams mērķa novietojums un orientācija. Augšu rāda tumšāka josla, bulta un uzraksts „AUGŠA”.
 - Iestatījumos slēdzis kodu marķējumu ieslēgšanai un izslēgšanai. Tāds jau ir („Iestatījumi” → „Sērija” → „Mērķa kodu norādes”); tas jāsaglabā un jāpārbauda kopā ar jauno kameras skatu.
 - Saskarnes pārbūve neatsakās no sākotnējās funkcionalitātes. Apstiprināto jauno dizainu, navigāciju, drošības paziņojumu un oriģinālo logotipu saglabā.
 - Atšķirības no sākotnējās versijas un to kategorijas ir [salīdzinājumā](DRYRAY_SASKARNE_SALIDZINAJUMS.md). Nevienu no tām neizņem no izstrādes plāna bez Jāņa apstiprinājuma.

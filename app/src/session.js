@@ -134,6 +134,30 @@ export class Session {
     }
   }
 
+  // Cita kamera tajā pašā vietā. Notiekošā sērijā nemaina; mērķi jānosaka no jauna.
+  async switchCamera(cam, deviceId) {
+    if (this._closed || this.isBusy || cam.retrying) return false;
+    const mine = this.shooters.filter((s) => s.camera === cam);
+    mine.forEach((s) => { if (s.isArmed) s.restart(); });
+    cam.retrying = true;
+    setStatus(el('appStatus'), 'status.reconnecting');
+    try {
+      const ok = await cam.start(deviceId);
+      if (this._closed) return false;
+      if (ok) {
+        await this._lockIrExposure(cam);
+        this.setCameraExposure(this.settings.cameraExposure);
+      }
+      return ok;
+    } finally {
+      cam.retrying = false;
+      if (!this._closed) {
+        mine.forEach((s) => { s._recalibrate(); s.onCameraChange(); });
+        this.refreshStatus();
+      }
+    }
+  }
+
   // Vai notiek sērija, kuras rezultātus vēl var pazaudēt.
   get isBusy() { return this.shooters.some((s) => s.isActive); }
 
@@ -144,6 +168,7 @@ export class Session {
     const count = (key) => list.filter((s) => s[key]).length;
     const bad = this.cameras.find((c) => c.error);
     if (bad) return [bad.retrying ? 'status.reconnecting' : bad.error, bad.retrying ? '' : 'bad'];
+    if (this.cameras.some((c) => c.dark)) return ['cam.black', 'bad'];
     if (count('isPaused')) return ['status.paused', 'warn'];
     const done = count('isDone');
     if (count('isLive')) return done ? ['status.liveDone', 'live', { n: done, of }] : ['status.live', 'live'];
@@ -402,6 +427,9 @@ export class Session {
     for (const cam of this.cameras) {
       if (!cam.ready) continue;
       cam.grab();
+      if (cam.checkDark() && cam.dark && !this.isBusy) {
+        cam.releaseExposure().then((done) => { if (done && !this._closed) this.setCameraExposure(this.settings.cameraExposure); });
+      }
       const needsAruco = this.shooters.some((s) => s.camera === cam && s.mode === 'auto');
       if (needsAruco) {
         const motion = cam.motionLevel || 0;
@@ -417,7 +445,7 @@ export class Session {
     for (const s of this.shooters) s.update();
 
     // Mērķis atrasts vai pazudis: statusu atjauno tikai tad, ja kāds stāvoklis mainījies.
-    const states = this.shooters.map((s) => s.state + s.mode).join() + opencvState();
+    const states = this.shooters.map((s) => s.state + s.mode + s.camera.dark).join() + opencvState();
     if (states !== this._shownStates) { this._shownStates = states; this.refreshStatus(); }
   }
 }

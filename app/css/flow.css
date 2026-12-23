@@ -212,6 +212,10 @@ div.ex-card.selected{border:3px solid var(--ink)}
 #app[data-view=train][data-feed=camera] #shooterGrid{display:grid;--row:minmax(220px,1fr)}
 #app[data-view=train][data-feed=camera] #trainView{grid-area:side;grid-template-columns:minmax(0,1fr)}
 #app[data-view=train][data-feed=camera] .stage-target{display:none}
+.camera-picks{display:grid;gap:8px}
+.camera-picks:empty{display:none}
+.camera-pick{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:10px;font-weight:500}
+.camera-pick select{width:100%;min-width:0}
 .train-light{color:var(--muted);font-size:14px}
 .train-light:empty{display:none}
 .page-full{align-self:flex-start}

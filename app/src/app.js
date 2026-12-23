@@ -12,6 +12,7 @@ import { showSafety } from './flow/safety.js';
 import { SoloView } from './flow/solo.js';
 import { watchGroup } from './flow/groupLive.js';
 import { initFeed } from './flow/feed.js';
+import { cameraPicks } from './flow/cameraPick.js';
 import { Home, WIP_ROUTES, exerciseName } from './flow/home.js';
 import { SettingsPanel } from './panel.js';
 import { loadSaved, save } from './storage.js';
@@ -248,6 +249,13 @@ const solo = new SoloView({
   }
 });
 watchGroup(() => session);
+const renderCameraPicks = cameraPicks({
+  getSession: () => session,
+  onPick(slots, deviceId) {
+    for (const slot of slots) state.deviceIds[slot] = deviceId;
+    persist();
+  }
+});
 initFeed({ saved, store });
 for (const button of document.querySelectorAll('[data-page-full]')) {
   button.classList.toggle('hidden', !document.fullscreenEnabled);
@@ -316,6 +324,7 @@ async function launch(isSolo) {
     const started = await current.start();
     if (!started || session !== current) return; // lietotājs jau atgriezies
     panel.showSettings(current.settings);
+    renderCameraPicks();
   } catch (e) {
     console.error(e);
     if (session === current) setStatus(el('appStatus'), 'status.error', 'bad', { msg: e.message || e });
@@ -334,6 +343,7 @@ async function leave() {
   launchNo += 1;
   if (session) { session.teardown(); session = null; }
   solo.close();
+  renderCameraPicks();
   letSleep();
   if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
   panel.toggle(false);
