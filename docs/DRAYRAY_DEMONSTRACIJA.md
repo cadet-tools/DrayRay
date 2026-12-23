@@ -8,9 +8,9 @@ Tā ir **izstrādes demonstrācija**, nevis gatavs produkts. To katras lapas aug
 
 | Daļa | Demonstrācijā |
 |---|---|
-| Sākuma ekrāns, navigācija, iestatījumi, LV/EN, mērķu druka | Tā pati programma, kas `app/` |
+| BOOT, sākuma ekrāns, navigācija, lapas, kontu saskarne, iestatījumi, LV/EN, mērķu druka | Tā pati programma, kas `app/` |
 | Treniņš | Īstā programma ar **imitētu kameru**. Attēlā ir zīmēti drukas mērķi, un pēc „Sākt” šāvieni rodas paši |
-| Izglītības režīms | Pilnībā, bez imitācijas |
+| Izglītības sadaļa | Izvēlnē nav; tikai ar tiešo adresi `#/izglitiba` |
 
 Īsto kameru demonstrācija neprasa. Node.js serveris, lāzers un cits aprīkojums nav vajadzīgi. Izvēles saglabājas tikai skatītāja pārlūkā. Mērķu atpazīšana (OpenCV.js, ap 10 MB) ielādējas treniņa režīmā no tās pašas adreses, tāpēc pirmā reize telefonā var ilgt dažas sekundes.
 

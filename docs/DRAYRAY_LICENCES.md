@@ -30,6 +30,8 @@ Stāvoklis 2026-12-22. Saraksta pilnīgumu pārbauda `tests/audits/licences.cjs`
 | Izglītības uzdevumi un jautājumi | `app/src/edu/` | Sastādīti šim projektam | Projekta īpašums | Faktus pirms lietošanas skolā pārskata skolotājs |
 | Mērķu stūru kodi | `app/targets/` | Raksti no OpenCV vārdnīcas `DICT_4X4_250` | Apache-2.0 | Drukātajām lapām papildu prasību neesam atraduši |
 
+Sadaļā „Demonstrācija” ir saite uz publisko demonstrāciju `https://cadet-tools.github.io/DrayRay/`; programma no turienes neko neielādē.
+
 `npm` pakotņu programmai nav. OpenCV.js adrese `4.x` vienmēr rāda jaunāko 4. versiju, tāpēc lietotais laidiens var mainīties bez mūsu ziņas. Vairāk: [bezsaistes izvērtējums](DRAYRAY_BEZSAISTE.md).
 
 ## Tikai testos (`tests/audits/`)

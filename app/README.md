@@ -1,14 +1,13 @@
 # DrayRay
 
-Divi režīmi pārlūkā: **Treniņš** ar kameru un lāzeru un **Izglītība** ar uzdevumiem bez aprīkojuma
-(aprakstīta [`../docs/DRAYRAY_IZGLITIBA.md`](../docs/DRAYRAY_IZGLITIBA.md)).
+Pārlūkā darbināms lāzera šaušanas treniņu simulators ar kameru. Kopējā navigācija, kontu saskarne un lapas: [platformas apraksts](../docs/DRAYRAY_PLATFORMA.md). Izglītības sadaļa ir arhīvā (`#/izglitiba`).
 
 © 2025–2026 Jānis Eglis. Visas tiesības aizsargātas.
 
 Treniņā kamera atrod drukātu mērķi pēc stūru kodiem, uztver
 lāzera punktu un skaita punktus **1–4 dalībniekiem** ar **1–4 kamerām**.
 
-Šī ir aktīvā izstrādes versija. Numurs redzams sākuma ekrāna apakšējā labajā stūrī,
+Šī ir aktīvā izstrādes versija. Numurs redzams kājenē,
 izmaiņas ir failā `../CHANGELOG.md`, dizaina principi `../docs/DRAYRAY_DIZAINS.md`.
 
 ## Galvenās iespējas (treniņš)
@@ -155,7 +154,11 @@ Faili tiek saglabāti mapē `targets/`. Drukā **100% mērogā, bez mērogošana
 ```text
 index.html              Iestatīšanas + treniņa ekrāns
 css/app.css
+css/shell.css           Augšējā josla, izvēlne, BOOT, kājene, lapas
 src/
+  shell/                Adreses, navigācija, BOOT, lapu veidošana
+  account/              Konta saskarne un pieteikšanās pieslēguma vieta
+  content/              Garie teksti LV un EN
   app.js                Ieejas punkts: ekrānu maiņa, kopējās pogas, taustiņi
   menu.js               Sākuma ekrāna šūnas un soļu paneļi
   panel.js              Iestatījumu panelis treniņā

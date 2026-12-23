@@ -1,0 +1,31 @@
+// Informācijas un konta lapas vienā ekrānā (#info).
+import { el } from '../dom.js';
+import { put } from '../i18n.js';
+import { blocks } from './dom.js';
+import { VIEWS } from '../account/views.js';
+import { getLang } from '../i18n.js';
+import GUIDE from '../content/guide.js';
+import SUPPORT from '../content/support.js';
+import ABOUT from '../content/about.js';
+import PRIVACY from '../content/privacy.js';
+import TERMS from '../content/terms.js';
+import DEMO from '../content/demo.js';
+
+const TEXT_PAGES = {
+  instrukcija: () => GUIDE,
+  atbalsts: () => SUPPORT,
+  par: () => ABOUT,
+  privatums: () => PRIVACY,
+  noteikumi: () => TERMS,
+  // Publiskajā demonstrācijā demo.js definē DEMO_MARKERS.
+  demo: () => ('DEMO_MARKERS' in window ? DEMO.inDemo : DEMO.app)
+};
+
+export const PAGE_ROUTES = [...Object.keys(TEXT_PAGES), ...Object.keys(VIEWS)];
+
+export function renderPage(route) {
+  put(el('infoHeading'), `nav.${route === 'konts-privatums' ? 'kontsPrivatums' : route}`);
+  const body = TEXT_PAGES[route] ? blocks(TEXT_PAGES[route]()[getLang()]) : VIEWS[route]().filter(Boolean);
+  el('infoBody').replaceChildren(...body);
+  el('info').dataset.route = route;
+}

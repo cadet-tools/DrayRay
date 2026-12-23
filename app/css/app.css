@@ -8,7 +8,9 @@
 @font-face{font-family:Inter;src:url(../assets/fonts/inter-latin-ext-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-02FF,U+1E00-1EFF}
 @font-face{font-family:Inter;src:url(../assets/fonts/inter-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
 
+/* --bar-h: kopējā augšējā josla. */
 :root{
+  --bar-h:56px;
   --bg:#0a0d0e;
   --surface:#111617;
   --surface-2:#1a2122;
@@ -130,11 +132,8 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;background:var(--ink)
 /* ============================================================
    SĀKUMA EKRĀNS
    ============================================================ */
-.modes .choices{gap:6px}
-.modes button{min-width:112px;min-height:44px}
-.about{display:flex;justify-content:space-between;gap:4px 20px;flex-wrap:wrap;color:var(--muted);font-size:13px}
-.setup{min-height:100dvh;padding:var(--pads);display:grid;grid-template-rows:auto minmax(0,1fr);grid-auto-rows:auto;gap:var(--gap)}
-.setup-main{--hx:clamp(150px,min(16vw,calc((100dvh - 280px)/2.72)),270px);
+.setup{flex:1 0 auto;width:100%;padding:var(--pads);display:grid;grid-template-rows:minmax(0,1fr);grid-auto-rows:auto;gap:var(--gap)}
+.setup-main{--hx:clamp(150px,min(16vw,calc((100dvh - 250px)/2.72)),270px);
   display:grid;grid-template-columns:auto minmax(0,560px);align-items:center;justify-content:center;gap:clamp(24px,5vw,96px)}
 
 /* Sešas vienādas šūnas ap DR zīmi, kā Jāņa maketā design/DIZAINS.pptx */
@@ -188,7 +187,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;background:var(--ink)
 .ai-sub{color:var(--muted)}
 #eduSetup .hex{padding:0 calc(var(--hx)*.13)}
 #eduWhy,.edu-summary li span span{white-space:pre-line}
-#eduFoot{flex:1 0 100%;max-width:none;padding-top:var(--gap);border-top:1px solid var(--line)}
+#eduFoot{max-width:none;padding-top:var(--gap);border-top:1px solid var(--line)}
 .choices--tasks{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}
 .choices--tasks button{min-height:52px}
 textarea{width:100%;min-height:130px;padding:10px 12px;background:var(--bg);border:1px solid var(--line-2);border-radius:0;font:inherit;color:inherit;resize:vertical}
@@ -202,7 +201,7 @@ textarea::placeholder{color:#8b9694}
 /* ============================================================
    BIBLIOTĒKA UN REDAKTORS
    ============================================================ */
-.page{min-height:100dvh;padding:var(--pads)}
+.page{flex:1 0 auto;width:100%;padding:var(--pads)}
 .page>main{display:grid;gap:20px;width:min(100%,1500px);margin:20px auto 0}
 .page-title{min-width:0;font-size:24px}
 .page-title:focus{outline:none}
@@ -254,11 +253,11 @@ textarea::placeholder{color:#8b9694}
 /* ============================================================
    TRENIŅA EKRĀNS
    ============================================================ */
-#app{height:100dvh;padding:var(--pads);display:grid;gap:var(--gap);
+#app{height:calc(100dvh - var(--bar-h));padding:var(--pads);display:grid;gap:var(--gap);
   grid-template:"bar" auto "grid" minmax(0,1fr) "ctl" auto / minmax(0,1fr)}
 #app.with-drawer{grid-template:"bar bar" auto "grid drawer" minmax(0,1fr) "ctl drawer" auto / minmax(0,1fr) 340px}
-.topbar--app{grid-area:bar;grid-template-columns:auto minmax(0,1fr) auto auto}
-.logo--mark{height:36px}
+.topbar--app{grid-area:bar;grid-template-columns:minmax(0,1fr) auto}
+.topbar--app .actions{grid-column:2;justify-self:end}
 .statusbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;min-width:0;padding-left:4px;font-size:16px}
 .statusbar button{font-size:14px}
 .statusbar .status{display:block;line-height:1.35;text-wrap:balance}
@@ -385,7 +384,7 @@ textarea::placeholder{color:#8b9694}
    IZGLĪTĪBAS UZDEVUMS
    Krāsas un formas tās pašas; vadība apakšā, lai uz tāfeles to aizsniedz.
    ============================================================ */
-#edu{height:100dvh;padding:var(--pads);display:grid;gap:var(--gap);
+#edu{height:calc(100dvh - var(--bar-h));padding:var(--pads);display:grid;gap:var(--gap);
   grid-template:"bar bar" auto "board ask" auto "board info" minmax(0,1fr) "ctl ctl" auto / minmax(0,1fr) clamp(300px,32vw,620px)}
 #edu .topbar--app{grid-area:bar}
 .edu-ask{grid-area:ask;min-width:0}
@@ -491,7 +490,6 @@ textarea::placeholder{color:#8b9694}
 @media (min-width:2400px){
   #edu{--btn-h:76px;font-size:28px}
   #edu .statusbar,#edu .actions button,#edu .lang button{font-size:28px}
-  #edu .logo--mark{height:64px}
   #edu .ic{width:34px;height:34px}
   #edu .badge{width:60px;height:60px;font-size:36px}
   .edu-title,.edu-groups h3{font-size:28px}
@@ -505,7 +503,7 @@ textarea::placeholder{color:#8b9694}
 }
 /* Stāvs ekrāns: uzdevums, laukums, tad atbilde un grupas vienā rindā. */
 @media (orientation:portrait),(max-width:680px){
-  #edu{height:auto;min-height:100dvh;grid-template:"bar" auto "ask" auto "board" auto "info" 1fr "ctl" auto / minmax(0,1fr)}
+  #edu{height:auto;min-height:calc(100dvh - var(--bar-h));grid-template:"bar" auto "ask" auto "board" auto "info" 1fr "ctl" auto / minmax(0,1fr)}
   #eduBoard{height:min(calc(100vw - 2*var(--pad)),64dvh)}
   .edu-ask h2{font-size:clamp(20px,3.6vw,40px)}
   .edu-info{overflow:visible}
@@ -513,7 +511,7 @@ textarea::placeholder{color:#8b9694}
   .edu-groups h3{text-align:left}
   .edu-group{gap:8px;padding:6px 8px}
   .edu-controls{position:sticky;bottom:0;padding-top:8px;background:var(--bg)}
-  #edu.is-summary{height:100dvh}
+  #edu.is-summary{height:calc(100dvh - var(--bar-h))}
   #edu.is-summary #eduBoard{height:auto}
 }
 @media (max-width:680px){
@@ -564,25 +562,18 @@ textarea::placeholder{color:#8b9694}
   .setup-main{--hx:min(calc((100vw - 38px)/2.5),200px)}
   .hex{padding:0 11%}
   .hex-label{letter-spacing:0}
-  .topbar:not(.topbar--app){grid-template-columns:1fr auto}
-  .topbar:not(.topbar--app) .modes{grid-row:2;grid-column:1/-1}
-  .modes button{min-width:0}
-  .logo{height:34px}
   .roster{grid-template-columns:1fr auto}
   .roster ol{grid-column:1/-1;grid-row:2;grid-template-columns:repeat(2,minmax(0,1fr))}
-  .topbar--app{grid-template-columns:auto 1fr auto}
   .q-answers{grid-template-columns:minmax(0,1fr)}
   .lib-filter{grid-template-columns:repeat(2,minmax(0,1fr))}
   .lib-filter>:first-child{grid-column:1/-1}
   .lib-tools .go{flex:1 0 100%}
   .lib-tools button{flex:1}
   .ed-foot .go{flex:1 0 100%}
-  .page-title{grid-column:1/-1;grid-row:2;font-size:22px}
-  .topbar--app .statusbar{grid-column:1/-1;grid-row:2;padding:0}
-  .actions{justify-self:end}
+  .page-title{font-size:20px}
+  .topbar--app .statusbar{padding:0;font-size:14px}
   .actions button span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .actions button{width:var(--btn-h);padding:0}
-  .lang button{min-width:40px}
   #shooterGrid,#shooterGrid[data-count]{grid-template-columns:minmax(0,1fr);grid-auto-rows:max-content}
   .shooter{container-type:inline-size}
   .shooter-body{height:auto;grid-template-rows:auto auto auto}
@@ -592,13 +583,12 @@ textarea::placeholder{color:#8b9694}
 }
 /* Ļoti šaurs ekrāns vai 400% pietuvinājums. */
 @media (max-width:350px){
-  .topbar--app .logo{display:none}
-  .topbar--app{grid-template-columns:1fr auto}
-  .topbar--app .actions{justify-self:start}
+  .topbar--app{grid-template-columns:minmax(0,1fr)}
+  .topbar--app .actions{grid-column:1;justify-self:start}
 }
 /* Zems ekrāns (telefons guļus): treniņa ekrāns ritinās. */
 @media (max-height:520px) and (min-width:681px){
-  #app{height:auto;min-height:100dvh}
+  #app{height:auto;min-height:calc(100dvh - var(--bar-h))}
   #shooterGrid,#shooterGrid[data-count]{--row:300px;overflow:visible;grid-template-columns:minmax(0,1fr)}
   .setup-main{--hx:150px}
   /* Zemā ekrānā svarīgākais ir laukums; atbilde ritinās blakus. */

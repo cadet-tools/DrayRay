@@ -48,4 +48,9 @@ Lai saskarne nemaldinātu, K5 un K6 izvēles ir cilnē „Papildu” ar piezīmi
 | L5 | Vai OpenCV.js iekļaut projektā, lai automātiskā noteikšana strādā bez interneta? Ieteikums: jā, pēc salīdzinājuma ar īstu kameru ([izvērtējums](DRAYRAY_BEZSAISTE.md)) |
 | L6 | Logotipu autors apstiprināts: Jānis Eglis. Atlicis: SVG Repo bultiņas un Doppio One fonta licence; programmā tos nelieto ([licences](DRAYRAY_LICENCES.md)) |
 | L7 | Izglītības režīms: vecums, ierīces, rezultātu glabāšana ([jautājumi I-1 līdz I-3](DRAYRAY_IZGLITIBA.md)). Zīmols atbildēts |
+| L9 | Kontu pakalpojums, ārēja konta izveide un maksas plāns ([salīdzinājums](DRAYRAY_KONTI.md)). Ieteikums: Supabase ES reģionā |
+| L10 | [Piekļuves līmeņi](DRAYRAY_PIEKLUVE.md), cenas un licences veids |
+| L11 | Atbalsta saziņas adrese, datu pārzinis un rekvizīti privātuma politikai un noteikumiem; juridiskā pārbaude |
+| L12 | Vai izglītības sadaļu (`#/izglitiba`) vēlāk izņemt pavisam? |
+| L13 | Nozares izpētes materiāli un RouteMaster, RouteCheck, E-VAM dokumentācija repozitorijā nav. Vai tos pievienot? |
 | L8 | Kura interaktīvā tāfele un pārlūks būs pirmajā izmēģinājumā? No tā atkarīgs, ko pārbaudīt vispirms |

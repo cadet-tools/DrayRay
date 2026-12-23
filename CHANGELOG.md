@@ -2,6 +2,26 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRAYRAY_VERSIJAS.md](docs/DRAYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRAYRAY_AUDIT.md) punkti.
 
+## [0.18.0] – 2026-12-23
+
+Produkta platforma: kopēja navigācija, kontu saskarne un juridisko dokumentu projekti. Trāpījumu uztveršana un aparatūras vadība nav mainīta. Pārbaudīts ar imitētu kameru un pārlūka emulāciju.
+
+### Pievienots
+
+- BOOT animācija ar oriģinālo logotipu (ap 3 s), izlaižama, ar samazinātas kustības režīmu.
+- Kopēja augšējā josla (logotips, LV/EN, profils, pieteikšanās, izvēlne), sānu izvēlne un kājene.
+- Lapas: Demonstrācija, Lietotāja instrukcija, Par DrayRay, Atbalsts, Privātuma politika (projekts), Lietošanas noteikumi (projekts).
+- Kontu saskarne: pieteikšanās, reģistrācija, paroles atjaunošana, konts, privātuma iestatījumi, piekļuves statuss. Kontu pakalpojuma vēl nav.
+- Vietējo datu lejupielāde un dzēšana.
+- Dokumenti: [platforma](docs/DRAYRAY_PLATFORMA.md), [konti](docs/DRAYRAY_KONTI.md), [piekļuve](docs/DRAYRAY_PIEKLUVE.md), [juridiskie](docs/DRAYRAY_JURIDISKIE.md).
+- Testu grupas `platforma.cjs`, arī astoņos ekrāna izmēros.
+
+### Mainīts
+
+- Sākumā redzams tikai sešstūru gredzens; iestatījumu panelis neatveras pats.
+- Izglītības sadaļa izņemta no navigācijas (tiešā adrese `#/izglitiba`), augšējās režīmu pogas noņemtas.
+- Pogām ar caurspīdīgu fonu uzvedne vairs neveido baltu laukumu.
+
 ## [0.17.0] – 2026-12-23
 
 Skolotāja vide: aktivitāšu bibliotēka un redaktors. Treniņa funkcijas un trāpījumu uztveršana nav mainītas. Pārbaudīts tikai pārlūkā ar ierīču emulāciju.

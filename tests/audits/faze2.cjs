@@ -15,7 +15,7 @@ async function page(b, { vp, sheets = [0], pos = [{ x: 420, y: 20, w: 400 }], pr
   return p;
 }
 async function load(p, sheets = [0], pos = [{ x: 420, y: 20, w: 400 }]) {
-  await p.goto(`http://127.0.0.1:${port}/`);
+  await p.goto(`http://127.0.0.1:${port}/#/iestatijumi`);
   await p.waitForFunction(() => window.cv && window.cv.Mat, null, { timeout: 40000 });
   await p.evaluate(async ([u, pos]) => {
     const { Shooter } = await import('/src/shooter.js');
@@ -102,7 +102,7 @@ const G = {
     await load(p); ok('bojāti saglabātie dati netraucē', !p.errs.length, p.errs);
   },
   async valoda(b) {
-    const p = await page(b); await p.click('#setup [data-lang-set="en"]'); await p.press('#enumBtn'); await p.waitForTimeout(400);
+    const p = await page(b); await p.click('#appbar [data-lang-set="en"]'); await p.press('#enumBtn'); await p.waitForTimeout(400);
     const lv = () => p.evaluate(() => { const o = []; const w = document.createTreeWalker(document.body, 4); while (w.nextNode()) { const e = w.currentNode.parentElement; const t = w.currentNode.data.replace('Jānis Eglis', '').trim(); if (/[āčēģīķļņšūž]/i.test(t) && !/^(Latviešu|LV|Imitēta kamera .)$/.test(t) && !/SCRIPT|STYLE/.test(e.tagName) && e.checkVisibility()) o.push(t.slice(0, 70)); } return [...new Set(o)]; });
     ok('izvēlne EN bez latviešu teksta', !(await lv()).length, await lv());
     await p.press('#shooterChooser [data-n="2"]'); await p.press('#launchBtn'); await phase(p, 'Ready');
@@ -113,7 +113,7 @@ const G = {
     await p.click('#pauseAllBtn'); await p.waitForTimeout(200); ok('pauze EN', !(await lv()).length, await lv());
     await lost(p); await p.waitForTimeout(300); ok('atvienota kamera EN', !(await lv()).length, await lv());
     await p.click('#stopAllBtn'); await p.waitForTimeout(300); ok('beigas EN', !(await lv()).length, await lv());
-    await p.click('#backBtn'); await p.click('#setup [data-lang-set="lv"]'); await p.waitForTimeout(200);
+    await p.click('#backBtn'); await p.click('#appbar [data-lang-set="lv"]'); await p.waitForTimeout(200);
     ok('atpakaļ uz LV', /Dalībnieks 1/.test(await txt(p, '#assignPreview')), await txt(p, '#assignPreview'));
     ok('nav JS kļūdu', !p.errs.length, p.errs);
   },

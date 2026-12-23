@@ -28,7 +28,7 @@ async function open(b, { vp = { width: 1366, height: 768 }, touch = false, saved
   p.errs = [];
   p.on('pageerror', (e) => p.errs.push(e.message));
   p.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) p.errs.push(m.text()); });
-  await p.goto(`http://127.0.0.1:${port}/`);
+  await p.goto(`http://127.0.0.1:${port}/#/izglitiba`);
   await p.waitForSelector('#setup:not(.hidden)');
   return p;
 }
@@ -182,9 +182,8 @@ const G = {
 
   async rezims(b) {
     const p = await open(b, { edu: false });
-    ok('sākumā izvēlēts treniņš', await p.isVisible('#trainingSetup') && !(await p.isVisible('#eduSetup')) && await p.getAttribute('[data-app=training]', 'aria-pressed') === 'true');
-    await p.click('[data-app=edu]');
-    ok('izglītība rāda savas šūnas, treniņa paslēptas', await p.isVisible('#eduGoBtn') && !(await p.isVisible('#launchBtn')) && !(await p.isVisible('#trainingRoster')));
+    ok('tiešā adrese #/izglitiba atver arhīva sadaļu', await p.isVisible('#eduGoBtn') && !(await p.isVisible('#launchBtn')) && !(await p.isVisible('#trainingRoster')));
+    ok('izvēlnē un sākuma ekrānā saites uz izglītību nav', await p.evaluate(() => !document.querySelector('a[data-route=izglitiba], a[href*=izglitiba]')));
     for (const [c, title] of [['groups', 'Grupas'], ['level', 'Līmenis'], ['time', 'Laiks'], ['task', 'Uzdevums']]) {
       await p.click(`[data-edu-cell=${c}]`);
       ok(`šūna „${title}” atver tikai savu paneli`, await text(p, '#eduDetailTitle') === title && await p.$$eval('[data-edu-pane]', (e) => e.filter((x) => x.checkVisibility()).map((x) => x.dataset.eduPane).join()) === c);
@@ -195,7 +194,7 @@ const G = {
     ok('uzdevumam bez laika laika izvēle ir atslēgta ar paskaidrojumu', await p.isDisabled('#eduTimeChooser [data-n="30"]') && /nav/.test(await text(p, '#eduTimeAbout')));
     await set(p, { task: 'coord', groups: 3, level: 2, time: 60, rounds: 3 });
     await p.reload(); await p.waitForSelector('#setup:not(.hidden)');
-    ok('režīms un izvēles saglabājas', await p.isVisible('#eduGoBtn') && (await p.$$eval('[data-edu-cur]', (e) => e.map((x) => x.textContent).join('|'))) === 'Koordinātas|3|2|60 s|6 aktivitātes', await p.$$eval('[data-edu-cur]', (e) => e.map((x) => x.textContent)));
+    ok('izvēles saglabājas', await p.isVisible('#eduGoBtn') && (await p.$$eval('[data-edu-cur]', (e) => e.map((x) => x.textContent).join('|'))) === 'Koordinātas|3|2|60 s|6 aktivitātes', await p.$$eval('[data-edu-cur]', (e) => e.map((x) => x.textContent)));
     p.asked.length = 0;
     await p.reload(); await start(p, {});
     ok('izglītībā nekas netiek prasīts no interneta un kameras', !p.asked.length && await p.evaluate(() => window.__cam) === 0, p.asked);
@@ -208,7 +207,8 @@ const G = {
     await p.click('#confirmCancel'); ok('„Atcelt” paliek uzdevumā', await p.isVisible('#edu'));
     await p.click('#eduBackBtn'); await p.click('#confirmOk'); await p.waitForSelector('#eduGoBtn:visible');
     ok('apstiprinot atgriežas izvēlnē', !(await p.isVisible('#edu')));
-    await p.click('[data-app=training]');
+    await p.click('#menuBtn'); await p.click('#navDlg a[data-route=""]'); await p.waitForSelector('#launchBtn:visible');
+    ok('no arhīva sadaļas izvēlne ved uz sākumu', !(await p.isVisible('#eduGoBtn')));
     // Vietējais serveris: parasti tikai šim datoram, ar „tikls” arī citām ierīcēm.
     const lan = Object.values(require('os').networkInterfaces()).flat().find((a) => a.family === 'IPv4' && !a.internal)?.address;
     const server = async (args, port2, use) => {
@@ -223,7 +223,7 @@ const G = {
         const c = await b.newContext({ hasTouch: true, viewport: { width: 820, height: 1180 } }), q = await c.newPage(), errs = [];
         q.on('pageerror', (e) => errs.push(e.message));
         await q.route(/docs.opencv.org/, (r) => r.abort());
-        await q.goto(`http://${lan}:8124/`); await q.tap('[data-app=edu]'); await start(q, { task: 'coord', level: 1 }); await answer(q, { touch: true });
+        await q.goto(`http://${lan}:8124/#/izglitiba`); await start(q, { task: 'coord', level: 1 }); await answer(q, { touch: true });
         return [(await verdict(q)).kind, errs.length, await get(`http://${lan}:8124/..%2f..%2fREADME.md`)].join();
       });
       ok('ar „tikls” cita ierīce atver izglītību (bez HTTPS), bet ne failus ārpus app', opened === 'ok,0,403', opened);
@@ -274,8 +274,6 @@ const G = {
 
   async tastatura(b) {
     const p = await open(b);
-    await p.focus('[data-app=training]'); await p.keyboard.press('Tab');
-    ok('režīmu var sasniegt ar Tab', await p.evaluate(() => document.activeElement.dataset.app) === 'edu');
     for (const [id, level] of [['add', 1], ['coord', 2], ['mean', 1], ['mean', 3], ['quiz', 1], ['react', 1], ['react', 3], ['memory', 1]]) {
       await set(p, { task: id, level, groups: 1, rounds: 3, time: 0 });
       await p.focus('#eduGoBtn'); await p.keyboard.press('Enter'); await p.waitForSelector('#edu:not(.hidden)');
@@ -330,7 +328,7 @@ const G = {
 
     // Laiks: pulksteni pagriež uz priekšu, nevis gaida.
     await p.clock?.install?.().catch(() => {});
-    await p.goto(`http://127.0.0.1:${port}/`); await p.waitForSelector('#setup:not(.hidden)');
+    await p.reload(); await p.waitForSelector('#setup:not(.hidden)');
     await start(p, { task: 'quiz', level: 1, groups: 1, rounds: 3, time: 30 });
     await p.clock.runFor(21000); ok('laiks iet uz leju un pēdējās 10 s ir iezīmētas', await p.$eval('#eduClock', (e) => e.classList.contains('low') && parseInt(e.textContent, 10) <= 10), await text(p, '#eduClock'));
     await p.click('#eduBackBtn').catch(() => {}); // vēl nekas nav atbildēts: atgriežas uzreiz

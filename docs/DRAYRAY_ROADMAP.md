@@ -13,6 +13,7 @@ Mērķis: līdz 2027. gada janvāra vidum stabila, praktiski aprobējama pamatve
 - Versija 0.16.0: režīmu izvēle, [izglītības režīms](DRAYRAY_IZGLITIBA.md) ar sešiem uzdevumiem, autortiesību un licenču uzskaite.
 - [Publiskā izstrādes demonstrācija](DRAYRAY_DEMONSTRACIJA.md) ar imitētu kameru.
 - Versija 0.17.0 (2026-12-23): aktivitāšu bibliotēka un redaktors skolotājam, imports un eksports.
+- Versija 0.18.0: [produkta platforma](DRAYRAY_PLATFORMA.md), kontu saskarne, juridisko dokumentu projekti.
 
 ## 1. prioritāte: uzticama trāpījumu reģistrācija
 
@@ -42,7 +43,7 @@ Uzdevuma apraksts: [nākamais uzdevums](DRAYRAY_NAKAMAIS_UZDEVUMS.md). Katrai k�
 
 ## 4. prioritāte: saskarne
 
-~~Dizaina pārbūve~~ izdarīta versijā 0.14.0. Turpmāk tikai labojumi pēc Jāņa un lietotāju atsauksmēm.
+~~Dizaina pārbūve~~ izdarīta versijā 0.14.0, navigācija 0.18.0. Turpmāk tikai labojumi pēc Jāņa un lietotāju atsauksmēm.
 
 ## Pēc pamatversijas
 

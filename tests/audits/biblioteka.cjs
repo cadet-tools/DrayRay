@@ -31,7 +31,7 @@ async function open(b, { vp = { width: 1366, height: 768 }, touch = false, lib, 
   p.asked = asked;
   p.errs = [];
   p.on('pageerror', (e) => { p.errs.push(e.message); L_ERR.push(e.stack); });
-  await p.goto(`http://127.0.0.1:${port}/`);
+  await p.goto(`http://127.0.0.1:${port}/#/izglitiba`);
   await p.waitForSelector('#setup:not(.hidden)');
   if (go) { await p.click('#eduLibraryBtn'); await p.waitForSelector('#library:not(.hidden)'); }
   return p;
@@ -122,9 +122,9 @@ const G = {
     await p.fill('#edPaste', 'Cik ir 2+2?; 4; 5\nslikta rinda\nTab\tjā\tnē');
     await p.click('#edPasteBtn');
     ok('vairāki uzreiz: derīgās pievieno, slikto atstāj', await p.locator('#edList > li').count() === 4 && await p.inputValue('#edPaste') === 'slikta rinda');
-    await p.click('#editor [data-lang-set=en]');
+    await p.click('#appbar [data-lang-set=en]');
     ok('valodas maiņa melnrakstu nepazaudē', await text(p, '#edHeading') === 'New activity' && await p.inputValue('#edTitle') === 'Daļas' && await p.inputValue('#edTime') === '45' && await p.inputValue('#edNewCategory') === 'Olimpiāde' && await p.locator('#edList > li').count() === 4);
-    await p.click('#editor [data-lang-set=lv]');
+    await p.click('#appbar [data-lang-set=lv]');
     await p.click('#edSave'); await visible(p, 'library');
     const [a] = await stored(p);
     ok('saglabāts viss ievadītais', a.title === 'Daļas' && a.time === 45 && a.rounds === 2 && a.level === 3 && a.category === 'Olimpiāde' && a.questions.length === 4 && a.questions[0].correct === 1 && a.questions[0].answers.length === 2, a);
@@ -175,8 +175,8 @@ const G = {
     await p.selectOption('#libCategory', 'math'); ok('kategorija atlasa arī demonstrācijas', (await titles(p)).length === 0 && (await titles(p, 'libDemos')).length === 3);
     ok('sava kategorija ir sarakstā', (await p.$$eval('#libCategory option', (l) => l.map((o) => o.textContent))).includes('Olimpiāde'));
     await p.selectOption('#libCategory', ''); await p.selectOption('#libLevel', '2'); ok('grūtības pakāpe', (await titles(p)).join() === 'Šķirkļi');
-    await p.click('#library [data-lang-set=en]'); ok('valodas maiņa patur filtru', await p.inputValue('#libLevel') === '2' && await text(p, '#libHeading') === 'Library' && (await titles(p)).length === 1);
-    await p.click('#library [data-lang-set=lv]'); await p.click('#libClear');
+    await p.click('#appbar [data-lang-set=en]'); ok('valodas maiņa patur filtru', await p.inputValue('#libLevel') === '2' && await text(p, '#libHeading') === 'Library' && (await titles(p)).length === 1);
+    await p.click('#appbar [data-lang-set=lv]'); await p.click('#libClear');
 
     await onCard(p, 'Šķirkļi', 'duplicate'); await visible(p, 'editor');
     ok('kopija atveras ar jaunu nosaukumu', await p.inputValue('#edTitle') === 'Šķirkļi (kopija)');
@@ -200,7 +200,7 @@ const G = {
     ok('izdzēstu aktivitāti sākuma ekrāns vairs nerāda', await text(p, '[data-edu-cur=task]') === 'Koordinātas' && !(await p.isVisible('#eduChosen')));
 
     // Divas cilnes.
-    const two = await p.context().newPage(); await two.goto(`http://127.0.0.1:${port}/`); await two.click('#eduLibraryBtn');
+    const two = await p.context().newPage(); await two.goto(`http://127.0.0.1:${port}/#/izglitiba`); await two.click('#eduLibraryBtn');
     await onCard(two, 'Upes un ezeri', 'remove'); await confirm(two);
     await p.click('#eduLibraryBtn');
     await onCard(p, 'Šķirkļi', 'edit'); await p.fill('#edAbout', 'x'); await p.click('#edSave'); await visible(p, 'library');

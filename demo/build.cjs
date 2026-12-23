@@ -41,5 +41,5 @@ edit('index.html', [
 ]);
 edit('targets/generator.html', [['</head>', `${style}\n<script src="../demo.js"></script>\n</head>`]]);
 // Norāde aizņem vienu rindu, tāpēc pilna augstuma ekrāni ir par to zemāki.
-edit('css/app.css', [['100dvh', 'calc(100dvh - var(--demo-h))']]);
+for (const css of ['css/app.css', 'css/shell.css']) edit(css, [['100dvh', 'calc(100dvh - var(--demo-h))']]);
 console.log(`Demonstrācija sagatavota: ${out}`);

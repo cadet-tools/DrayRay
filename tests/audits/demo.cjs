@@ -50,6 +50,7 @@ function serve(dir) {
     p.on('pageerror', (e) => p.problems.push(e.message));
     await p.goto(url);
     await p.waitForSelector('#setup:not(.hidden)');
+    await p.waitForSelector('#intro', { state: 'detached' }); // BOOT animācija
     return p;
   }
   const clean = (p, name) => ok(`${name}: visi resursi ielādēti, nav kļūdu un citu vietņu`, !p.problems.length, p.problems);
@@ -57,7 +58,7 @@ function serve(dir) {
   const fits = async (p, name) => {
     const r = await p.evaluate(() => {
       const bar = document.querySelector('.demo-bar').getBoundingClientRect();
-      const root = ['setup', 'app', 'edu', 'library', 'editor'].map((id) => document.getElementById(id)).find((n) => !n.classList.contains('hidden'));
+      const root = ['setup', 'info', 'app', 'edu', 'library', 'editor'].map((id) => document.getElementById(id)).find((n) => !n.classList.contains('hidden'));
       const broken = [...document.images].filter((i) => i.complete && !i.naturalWidth && i.offsetParent).map((i) => i.src);
       const out = [...root.querySelectorAll('button,h1:not(.sr-only),h2')].filter((n) => n.offsetParent && !n.closest('.shot-strip,.edu-summary')).filter((n) => { const q = n.getBoundingClientRect(); return q.left < -1 || q.right > innerWidth + 1; }).map((n) => n.id || n.textContent.trim());
       return { wide: document.documentElement.scrollWidth - innerWidth, bar: bar.height, broken, out };
@@ -65,8 +66,13 @@ function serve(dir) {
     ok(`${name}: ietilpst ekrānā, attēli redzami, norāde redzama`, r.wide <= 0 && r.bar > 20 && !r.broken.length && !r.out.length, r);
   };
 
+  // Caur sānu izvēlni, kā to dara lietotājs.
+  const menu = async (p, route) => { await p.click('#menuBtn'); await p.click(`#navDlg a[data-route="${route}"]`); };
+  // Izglītība nav izvēlnē; tā pieejama tikai ar tiešo adresi.
+  const archive = async (p) => { await p.evaluate(() => { location.hash = '#/izglitiba'; }); await p.waitForSelector('#eduGoBtn:visible'); };
+
   async function training(p, name, shooters) {
-    await p.click('[data-app=training]');
+    await menu(p, 'iestatijumi');
     await p.evaluate((n) => { document.querySelector(`#shooterChooser [data-n="${n}"]`)?.click(); }, shooters);
     await p.evaluate(() => document.querySelector('[data-cell=shots]').click());
     await p.evaluate(() => [...document.querySelectorAll('.detail .pane[data-pane=shots] button[data-n="3"]')][0]?.click());
@@ -91,7 +97,7 @@ function serve(dir) {
 
   // Skolotājs izveido aktivitāti, atrod to bibliotēkā un sāk ar to stundu.
   async function library(p, name) {
-    await p.click('[data-app=edu]');
+    await archive(p);
     await p.click('#eduLibraryBtn');
     await p.waitForSelector('#library:not(.hidden)');
     await fits(p, `${name}, bibliotēka`);
@@ -118,8 +124,17 @@ function serve(dir) {
     await p.waitForSelector('#setup:not(.hidden)');
   }
 
+  async function pages(p, name) {
+    for (const route of ['demo', 'instrukcija', 'par', 'atbalsts', 'privatums', 'noteikumi']) {
+      await menu(p, route);
+      await p.waitForSelector(`#info[data-route="${route}"]:not(.hidden)`);
+      await fits(p, `${name}, lapa ${route}`);
+    }
+    await menu(p, '');
+  }
+
   async function lesson(p, name) {
-    await p.click('[data-app=edu]');
+    await archive(p);
     await fits(p, `${name}, izglītības izvēlne`);
     for (const task of ['add', 'coord', 'mean', 'react', 'quiz', 'memory']) {
       await p.evaluate((t) => { document.querySelector('[data-edu-cell=task]').click(); document.querySelector(`[data-task=${t}]`).click(); }, task);
@@ -146,6 +161,7 @@ function serve(dir) {
       const p = await open(vp, touch);
       await fits(p, `${name}, sākums`);
       await p.screenshot({ path: `${shots}/demo-${engine}-${name}-sakums.png` });
+      await pages(p, name);
       await training(p, name, n);
       await lesson(p, name);
       await library(p, name);
@@ -155,7 +171,7 @@ function serve(dir) {
 
     const p = await open({ width: 1366, height: 768 });
     ok('norāde latviski', /^Izstrādes demonstrācija/.test(await text(p, '.demo-bar')), await text(p, '.demo-bar'));
-    await p.click('#setup [data-lang-set=en]');
+    await p.click('#appbar [data-lang-set=en]');
     ok('norāde un programma angliski', /^Development demo/.test(await text(p, '.demo-bar')) && await text(p, '#eduSetup [data-i18n="edu.cell.task"]') === 'Task');
     const version = fs.readFileSync(path.join(__dirname, '../../app/src/version.js'), 'utf8').match(/APP_VERSION = '([^']+)'/)[1];
     ok(`redzama šī versija: ${version}`, await text(p, '#appVersion') === `v${version}`, await text(p, '#appVersion'));

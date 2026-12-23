@@ -61,6 +61,8 @@ Virsraksti un skaitļi ir Oswald, pārējais ir Inter. Abi fonti ir projektā (`
 
 ## 7. Darbības režīmi
 
+> No 0.18.0 režīmu izvēles augšējā joslā nav; pašreizējā navigācija aprakstīta [platformas dokumentā](DRAYRAY_PLATFORMA.md). Zemāk ir 0.14.0–0.17.0 koncepcija.
+
 ```text
 Sākuma ekrāns
 ┌ logotips ────────── [ Treniņš | Izglītība ] ─────────────── LV EN ┐

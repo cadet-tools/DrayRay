@@ -8,7 +8,7 @@ async function open(b, { sheets = [0], pos = [{ x: 420, y: 20, w: 400 }], pre, n
   const c = await L.ctx(b, vp);
   const p = await c.newPage();
   p.errs = []; p.on('pageerror', (e) => p.errs.push(e.message));
-  await p.goto(`http://127.0.0.1:${port}/`);
+  await p.goto(`http://127.0.0.1:${port}/#/iestatijumi`);
   await p.waitForFunction(() => window.cv && window.cv.Mat, null, { timeout: 40000 });
   await p.evaluate(async ([u, pos]) => {
     const { Shooter } = await import('/src/shooter.js');

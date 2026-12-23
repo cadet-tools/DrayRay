@@ -6,6 +6,7 @@
   <title data-i18n="app.title">DrayRay</title>
   <link rel="icon" href="./assets/dr-mark.png">
   <link rel="stylesheet" href="./css/app.css">
+  <link rel="stylesheet" href="./css/shell.css">
   <script>
     window.Module = {
       onRuntimeInitialized(){ window.dispatchEvent(new Event('opencv-ready')); }
@@ -23,6 +24,9 @@
   <symbol id="ic-back" viewBox="0 0 24 24"><path d="M10 6l-6 6 6 6M4 12h16"/></symbol>
   <symbol id="ic-next" viewBox="0 0 24 24"><path d="M14 6l6 6-6 6M20 12H4"/></symbol>
   <symbol id="ic-full" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol>
+  <symbol id="ic-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="ic-user" viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM5 20c0-4 3-6 7-6s7 2 7 6"/></symbol>
+  <symbol id="ic-login" viewBox="0 0 24 24"><path d="M13 4h6v16h-6M4 12h11M11 8l4 4-4 4"/></symbol>
   <symbol id="ic-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
 </svg>
 
@@ -30,19 +34,54 @@
 <p id="boot" class="boot">Programma neielādējās. Palaid START_WINDOWS.bat un atver http://localhost:8000.<br>
 <span lang="en">The app did not load. Run START_WINDOWS.bat and open http://localhost:8000.</span></p>
 
-<!-- ============ SĀKUMA EKRĀNS ============ -->
-<div id="setup" class="setup hidden">
-  <header class="topbar">
-    <img class="logo" src="./assets/dryray-logo.png" alt="DrayRay" width="1600" height="344">
-    <div class="modes">
-      <h1 class="sr-only" id="setupTitle"></h1>
-      <div class="choices" id="appModeSeg" role="group" data-i18n-attr="aria-label:common.appMode"><button type="button" data-app="training" data-i18n="bar.training"></button><button type="button" data-app="edu" data-i18n="common.education"></button></div>
-    </div>
+<!-- BOOT: oriģinālais logotips, apmēram 3 s. Rāda tikai, atverot sākuma adresi. -->
+<div id="intro" class="intro hidden">
+  <img src="./assets/dryray-logo.png" alt="DrayRay" width="1600" height="344">
+  <div class="intro-line" aria-hidden="true"><i></i></div>
+  <button type="button" id="introSkip" data-i18n="boot.skip"></button>
+</div>
+
+<header id="appbar" class="appbar">
+  <a class="brand" href="#/" data-route="" data-i18n-attr="aria-label:nav.homeLogo;title:nav.homeLogo">
+    <img class="brand-full" src="./assets/dryray-logo.png" alt="DrayRay" width="1600" height="344">
+    <img class="brand-mark" src="./assets/dr-mark.png" alt="DrayRay" width="900" height="717">
+  </a>
+  <div class="appbar-end">
     <div class="lang" role="group" data-i18n-attr="aria-label:lang.label">
       <button type="button" data-lang-set="lv" lang="lv">LV</button>
       <button type="button" data-lang-set="en" lang="en">EN</button>
     </div>
-  </header>
+    <div class="profile">
+      <button type="button" class="icon plain" id="profileBtn" aria-expanded="false" aria-controls="profileMenu" data-i18n-attr="aria-label:nav.profile;title:nav.profile"><svg class="ic" aria-hidden="true"><use href="#ic-user"/></svg></button>
+      <div class="profile-menu hidden" id="profileMenu"></div>
+    </div>
+    <a class="btn-link" id="loginLink" href="#/pieteikties" data-route="pieteikties" data-i18n-attr="title:nav.pieteikties"><svg class="ic" aria-hidden="true"><use href="#ic-login"/></svg><span data-i18n="nav.pieteikties"></span></a>
+    <button type="button" class="icon plain" id="menuBtn" aria-haspopup="dialog" aria-controls="navDlg" data-i18n-attr="aria-label:nav.menu;title:nav.menu"><svg class="ic" aria-hidden="true"><use href="#ic-menu"/></svg></button>
+  </div>
+</header>
+
+<dialog id="navDlg" class="sidenav" aria-labelledby="navTitle">
+  <div class="sidenav-head">
+    <h2 id="navTitle" data-i18n="nav.menu"></h2>
+    <button type="button" class="icon plain" id="navClose" data-i18n-attr="aria-label:common.close;title:common.close"><svg class="ic" aria-hidden="true"><use href="#ic-close"/></svg></button>
+  </div>
+  <nav data-i18n-attr="aria-label:nav.menu">
+    <ul>
+      <li><a href="#/" data-route="" data-i18n="nav.home"></a></li>
+      <li><a href="#/demo" data-route="demo" data-i18n="nav.demo"></a></li>
+      <li><a href="#/iestatijumi" data-route="iestatijumi" data-i18n="nav.iestatijumi"></a></li>
+      <li><a href="#/instrukcija" data-route="instrukcija" data-i18n="nav.instrukcija"></a></li>
+      <li><a href="#/par" data-route="par" data-i18n="nav.par"></a></li>
+      <li><a href="#/atbalsts" data-route="atbalsts" data-i18n="nav.atbalsts"></a></li>
+      <li><a href="#/privatums" data-route="privatums" data-i18n="nav.privatums"></a></li>
+      <li><a href="#/noteikumi" data-route="noteikumi" data-i18n="nav.noteikumi"></a></li>
+    </ul>
+  </nav>
+</dialog>
+
+<!-- ============ SĀKUMA EKRĀNS ============ -->
+<div id="setup" class="setup hidden">
+  <section class="sr-only" aria-labelledby="setupTitle"><h1 id="setupTitle"></h1></section>
 
   <main class="setup-main" id="trainingSetup">
     <nav class="ring" id="ring" data-i18n-attr="aria-label:setup.nav">
@@ -198,16 +237,20 @@
     <h2 id="rosterTitle" data-i18n="setup.roster"></h2>
     <ol id="assignPreview"></ol>
   </section>
-  <footer class="about">
-    <p class="hint hidden" id="eduFoot" data-i18n="edu.foot"></p>
-    <span>© 2025–2026 Jānis Eglis. <span data-i18n="common.rights"></span></span><span class="app-version" id="appVersion"></span>
-  </footer>
+  <aside class="hint hidden" id="eduFoot" data-i18n="edu.foot"></aside>
+</div>
+
+<!-- ============ INFORMĀCIJAS UN KONTA LAPAS ============ -->
+<div id="info" class="page hidden">
+  <main id="infoMain">
+    <h1 id="infoHeading" tabindex="-1"></h1>
+    <div id="infoBody"></div>
+  </main>
 </div>
 
 <!-- ============ IZGLĪTĪBAS UZDEVUMS ============ -->
 <div id="edu" class="hidden">
-  <header class="topbar topbar--app">
-    <img class="logo logo--mark" src="./assets/dr-mark.png" alt="DrayRay" width="900" height="717">
+  <div class="topbar topbar--app" role="region" aria-labelledby="eduHeading">
     <h1 class="sr-only" id="eduHeading" tabindex="-1" data-i18n="common.education"></h1>
     <div class="statusbar"><span class="status" id="eduStatus"></span></div>
     <div class="actions">
@@ -215,11 +258,7 @@
       <button id="eduMuteBtn" type="button" data-mute><svg class="ic" aria-hidden="true"><use href="#ic-sound"/></svg><span class="mute-label"></span></button>
       <button id="eduBackBtn" type="button"><svg class="ic" aria-hidden="true"><use href="#ic-back"/></svg><span data-i18n="bar.menu"></span></button>
     </div>
-    <div class="lang" role="group" data-i18n-attr="aria-label:lang.label">
-      <button type="button" data-lang-set="lv" lang="lv">LV</button>
-      <button type="button" data-lang-set="en" lang="en">EN</button>
-    </div>
-  </header>
+  </div>
 
   <section class="edu-ask" aria-live="polite">
     <p class="edu-title" id="eduTitle"></p>
@@ -249,15 +288,10 @@
 
 <!-- ============ AKTIVITĀŠU BIBLIOTĒKA ============ -->
 <div id="library" class="page hidden">
-  <header class="topbar topbar--app">
-    <img class="logo logo--mark" src="./assets/dr-mark.png" alt="DrayRay" width="900" height="717">
+  <div class="topbar topbar--app" role="region" aria-labelledby="libHeading">
     <h1 id="libHeading" class="page-title" tabindex="-1" data-i18n="lib.title"></h1>
     <div class="actions"><button id="libBackBtn" type="button"><svg class="ic" aria-hidden="true"><use href="#ic-back"/></svg><span data-i18n="bar.menu"></span></button></div>
-    <div class="lang" role="group" data-i18n-attr="aria-label:lang.label">
-      <button type="button" data-lang-set="lv" lang="lv">LV</button>
-      <button type="button" data-lang-set="en" lang="en">EN</button>
-    </div>
-  </header>
+  </div>
   <main>
     <div class="lib-tools">
       <button type="button" class="go" id="libNew" data-i18n="ed.new"></button>
@@ -286,15 +320,10 @@
 
 <!-- ============ AKTIVITĀTES REDAKTORS ============ -->
 <div id="editor" class="page hidden">
-  <header class="topbar topbar--app">
-    <img class="logo logo--mark" src="./assets/dr-mark.png" alt="DrayRay" width="900" height="717">
+  <div class="topbar topbar--app" role="region" aria-labelledby="edBackBtn edHeading">
     <h1 id="edHeading" class="page-title" tabindex="-1"></h1>
     <div class="actions"><button id="edBackBtn" type="button"><svg class="ic" aria-hidden="true"><use href="#ic-back"/></svg><span data-i18n="lib.title"></span></button></div>
-    <div class="lang" role="group" data-i18n-attr="aria-label:lang.label">
-      <button type="button" data-lang-set="lv" lang="lv">LV</button>
-      <button type="button" data-lang-set="en" lang="en">EN</button>
-    </div>
-  </header>
+  </div>
   <main>
     <div class="ed-main">
       <section class="ed-form" aria-labelledby="edHeading">
@@ -335,8 +364,7 @@
 
 <!-- ============ TRENIŅA EKRĀNS ============ -->
 <div id="app" class="hidden">
-  <header class="topbar topbar--app">
-    <img class="logo logo--mark" src="./assets/dr-mark.png" alt="DrayRay" width="900" height="717">
+  <div class="topbar topbar--app" role="region" aria-labelledby="appTitle">
     <h1 class="sr-only" id="appTitle" tabindex="-1" data-i18n="bar.training"></h1>
     <div class="statusbar"><span class="status" id="appStatus" role="status"></span><button type="button" class="hidden" id="cvRetryBtn" data-i18n="aruco.retry"></button></div>
     <div class="actions">
@@ -345,11 +373,7 @@
       <button id="settingsToggle" type="button" aria-expanded="false" aria-controls="settingsPanel"><svg class="ic" aria-hidden="true"><use href="#ic-gear"/></svg><span data-i18n="bar.settings"></span></button>
       <button id="backBtn" type="button"><svg class="ic" aria-hidden="true"><use href="#ic-back"/></svg><span data-i18n="bar.menu"></span></button>
     </div>
-    <div class="lang" role="group" data-i18n-attr="aria-label:lang.label">
-      <button type="button" data-lang-set="lv" lang="lv">LV</button>
-      <button type="button" data-lang-set="en" lang="en">EN</button>
-    </div>
-  </header>
+  </div>
 
   <main id="shooterGrid"></main>
 
@@ -443,6 +467,16 @@
     <button id="restartAllBtn" type="button" disabled></button>
   </section>
 </div>
+
+<footer id="foot" class="foot">
+  <p><b>DrayRay</b> <span class="app-version" id="appVersion"></span> · © 2025–2026 Jānis Eglis. <span data-i18n="common.rights"></span></p>
+  <nav data-i18n-attr="aria-label:foot.nav">
+    <a href="#/privatums" data-route="privatums" data-i18n="nav.privatums"></a>
+    <a href="#/noteikumi" data-route="noteikumi" data-i18n="nav.noteikumi"></a>
+    <a href="#/par" data-route="par" data-i18n="foot.about"></a>
+    <a href="#/atbalsts" data-route="atbalsts" data-i18n="nav.atbalsts"></a>
+  </nav>
+</footer>
 
 <div id="toasts" class="toasts" role="status" aria-live="polite" popover="manual"></div>
 

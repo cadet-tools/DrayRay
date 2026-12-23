@@ -1,0 +1,29 @@
+// Lietošanas noteikumu PROJEKTS. Bez uzņēmuma rekvizītiem un garantijām, kamēr tie nav apstiprināti.
+export default {
+  lv: [
+    ['note', 'Projekts pārskatīšanai. Tas nav juridiski pārbaudīts un vēl nav spēkā.'],
+    ['h2', 'Programma un tiesības'],
+    ['p', 'DrayRay autors ir Jānis Eglis. © 2025–2026 Jānis Eglis. Visas tiesības aizsargātas. Kodu, dizainu un logotipus bez autora rakstiskas atļaujas nedrīkst izmantot citos produktos, pārpublicēt vai izplatīt. Ārējām bibliotēkām un resursiem ir savas licences.'],
+    ['h2', 'Izstrādes versija'],
+    ['p', 'Programma ir izstrādes stadijā. Funkcijas var mainīties, un punktu skaitīšana ar īstu aprīkojumu vēl nav apstiprināta. Rezultātus neizmanto sacensībās vai kvalifikācijas vērtēšanā.'],
+    ['h2', 'Droša lietošana'],
+    ['ul', ['Lietotājs atbild par to, ka lāzers ir acīm drošas klases un netiek vērsts pret cilvēkiem, dzīvniekiem vai spīdīgām virsmām.', 'Treniņā nedrīkst būt īsta munīcija.', 'Bērni trenējas tikai pieaugušā uzraudzībā.']],
+    ['h2', 'Demonstrācija'],
+    ['p', 'Publiskā demonstrācija ir pieejama bez reģistrācijas apskatei. Kamera un šāvieni tajā ir imitēti, un tā nepierāda fiziskā simulatora gatavību.'],
+    ['h2', 'Vēl nenoteikts'],
+    ['p', 'Komerciālās licences, cenas, atbildības noteikumi un piemērojamie tiesību akti tiks noteikti pirms produkta pārdošanas.']
+  ],
+  en: [
+    ['note', 'Draft for review. It has not been legally checked and is not yet in force.'],
+    ['h2', 'The software and rights'],
+    ['p', 'The author of DrayRay is Jānis Eglis. © 2025–2026 Jānis Eglis. All rights reserved. The code, design and logos may not be used in other products, republished or distributed without the written permission of the author. Third-party libraries and assets have their own licences.'],
+    ['h2', 'Development version'],
+    ['p', 'The software is in development. Features may change, and scoring with real equipment is not confirmed yet. Do not use the results for competitions or qualification.'],
+    ['h2', 'Safe use'],
+    ['ul', ['The user is responsible for using an eye-safe laser and not pointing it at people, animals or shiny surfaces.', 'There must be no live ammunition during training.', 'Children train only under adult supervision.']],
+    ['h2', 'Demo'],
+    ['p', 'The public demo can be viewed without registration. Its camera and shots are simulated, and it does not prove that the physical simulator is ready.'],
+    ['h2', 'Not defined yet'],
+    ['p', 'Commercial licences, prices, liability terms and governing law will be defined before the product is sold.']
+  ]
+};
