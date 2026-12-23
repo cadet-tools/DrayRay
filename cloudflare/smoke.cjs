@@ -10,7 +10,12 @@ const ok = (name, pass, info = '') => { if (!pass) bad++; console.log(`${pass ? 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 (async () => {
-  // Jaunā versija Cloudflare tīklā parādās ar dažu sekunžu nokavēšanos.
+  // Jauna adrese un jauna versija Cloudflare tīklā parādās ar nokavēšanos (pirmoreiz līdz dažām minūtēm), līdz tam atbild 404.
+  for (let i = 0; i < 36; i++) {
+    const status = await fetch(site, { redirect: 'manual' }).then((r) => r.status, () => 0);
+    if (status === 401) break;
+    await wait(5000);
+  }
   const b = await pw.chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--no-sandbox', '--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'] });
   const c = await b.newContext({ viewport: { width: 1366, height: 768 } });
   for (const p of ['', 'src/version.js', 'vendor/opencv.js', 'targets/generator']) {
@@ -33,8 +38,8 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     if (!commit || seen === commit || i >= 12) { ok('izvietota pareizā versija', !commit || seen === commit, { seen, commit }); break; }
     await wait(5000);
   }
-  await page.waitForSelector('#setup:not(.hidden)');
-  ok('programma atveras', true);
+  const opened = await page.waitForSelector('#setup:not(.hidden)', { timeout: 60000 }).then(() => true, () => false);
+  ok('programma atveras', opened, problems);
   ok('bez imitētās demonstrācijas', !await page.$('.demo-bar'));
   ok('nav kļūdu un citu vietņu', !problems.length, problems);
   await b.close();
