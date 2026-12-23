@@ -10,6 +10,9 @@ import { SettingsPanel } from './panel.js';
 import { loadSaved, save } from './storage.js';
 import { loadOpenCv, retryOpenCv } from './aruco-opencv.js';
 import { Education } from './edu/education.js';
+import { Library } from './edu/library.js';
+import { LibraryView } from './edu/libraryView.js';
+import { Editor } from './edu/editor.js';
 import { APP_VERSION } from './version.js';
 
 const saved = loadSaved();
@@ -66,7 +69,7 @@ const panel = new SettingsPanel({
 
 // ---------- Ekrānu maiņa ----------
 // Katram ekrānam elements, kam pēc maiņas atdod fokusu, lai tastatūra un ekrāna lasītājs nepaliek paslēptā daļā.
-const SCREENS = { setup: null, app: 'appTitle', edu: 'eduHeading' };
+const SCREENS = { setup: null, app: 'appTitle', edu: 'eduHeading', library: 'libHeading', editor: 'edHeading' };
 let screen = 'setup';
 function showScreen(name) {
   screen = name;
@@ -151,8 +154,10 @@ async function leave() {
   return true;
 }
 
+const library = new Library();
 const edu = new Education({
   saved,
+  library,
   store,
   awake: (on) => (on ? keepAwake() : letSleep()),
   screen(name) {
@@ -166,6 +171,52 @@ async function leaveEdu() {
   showScreen('setup');
   return true;
 }
+// ---------- Skolotāja vide: bibliotēka un redaktors ----------
+const libraryView = new LibraryView({
+  library,
+  level: () => saved.edu.level,
+  use(activity) {
+    edu.use(activity);
+    showScreen('setup');
+    if (history.state?.library) history.back();
+  },
+  edit(activity, isNew) {
+    editor.open(activity, isNew);
+    if (!history.state?.editor) history.pushState({ library: true, editor: true }, '');
+    showScreen('editor');
+  }
+});
+const editor = new Editor({
+  library,
+  done(id) {
+    if (edu.set.activity === id) edu.use(library.get(id));
+    editor.leave();
+    showScreen('library');
+    if (history.state?.editor) history.back();
+  }
+});
+async function leaveEditor() {
+  if (!(await editor.leave())) return false;
+  showScreen('library');
+  return true;
+}
+async function leaveLibrary() { showScreen('setup'); return true; }
+el('eduLibraryBtn').addEventListener('click', () => {
+  audio.click();
+  libraryView.render();
+  if (!history.state?.library) history.pushState({ library: true }, '');
+  showScreen('library');
+});
+el('libBackBtn').addEventListener('click', () => {
+  audio.click();
+  leaveLibrary();
+  if (history.state?.library) history.back();
+});
+el('edBackBtn').addEventListener('click', async () => {
+  audio.click();
+  if (await leaveEditor() && history.state?.editor) history.back();
+});
+
 el('eduBackBtn').addEventListener('click', async () => {
   audio.click();
   if (await leaveEdu() && history.state?.edu) history.back();
@@ -177,17 +228,23 @@ el('backBtn').addEventListener('click', async () => {
 });
 
 window.addEventListener('popstate', async () => {
-  const now = { app: { state: 'training', busy: session?.isBusy, leave }, edu: { state: 'edu', busy: edu.busy, leave: leaveEdu } }[screen];
+  const now = {
+    app: { state: 'training', busy: session?.isBusy, leave },
+    edu: { state: 'edu', busy: edu.busy, leave: leaveEdu },
+    editor: { state: 'editor', busy: editor.busy, leave: leaveEditor }, library: { state: 'library', leave: leaveLibrary } }[screen];
   if (!now || history.state?.[now.state]) return;
   // Kamēr atbilde uz jautājumu nav zināma, ekrāns paliek vēsturē.
   if (now.busy) {
-    history.pushState({ [now.state]: true }, '');
+    history.pushState({ [now.state]: true, ...(screen === 'editor' && { library: true }) }, '');
     if (await now.leave()) history.back();
-  } else now.leave();
+    return;
+  }
+  await now.leave();
+  if (screen === 'library' && !history.state?.library) leaveLibrary(); // atpakaļ uzreiz par diviem soļiem
 });
 
 // Pārlādējot vai aizverot lapu sērijas laikā, pārlūks pārjautā.
-window.addEventListener('beforeunload', (e) => { if (session?.isBusy || edu.busy) e.preventDefault(); });
+window.addEventListener('beforeunload', (e) => { if (session?.isBusy || edu.busy || editor.busy) e.preventDefault(); });
 
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) session?.onHidden(); else keepAwake();

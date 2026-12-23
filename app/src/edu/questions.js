@@ -51,9 +51,9 @@ export const OWN_MAX = 20000;
 
 // Skolotāja jautājumi: katrā rindā „jautājums; pareizā; nepareizā; [nepareizā; nepareizā]”.
 // Atdala ar semikolu vai tabulatoru, tāpēc var iekopēt arī no Excel.
-export function parseOwn(text) {
+export function parseOwn(text, max = OWN_MAX) {
   const items = [], badLines = [];
-  String(text || '').slice(0, OWN_MAX).split(/\r?\n/).forEach((line, i) => {
+  String(text || '').slice(0, max).split(/\r?\n/).forEach((line, i) => {
     if (!line.trim()) return;
     const parts = line.split(line.includes('\t') ? '\t' : ';').map((s) => s.trim());
     while (parts.length && !parts.at(-1)) parts.pop();

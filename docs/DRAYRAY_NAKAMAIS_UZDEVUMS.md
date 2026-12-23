@@ -1,6 +1,6 @@
 # Nākamais uzdevums: uzticama trāpījumu reģistrācija
 
-Mērķa versija: **0.17.0**. Sākuma punkts: `app/` 0.16.0. (Versiju 0.16.0 Jānis atvēlēja izglītības režīmam.)
+Mērķa versija: vēl nav noteikta. Sākuma punkts: `app/` 0.17.0. (Versijas 0.16.0 un 0.17.0 Jānis atvēlēja izglītības režīmam.)
 
 Jānis 2026-12-22 lika K1–K6 pagaidām tikai dokumentēt, tāpēc darbu sāk pēc viņa ziņas. Kopsavilkums ir [neatrisināto jautājumu sarakstā](DRAYRAY_NEATRISINATIE.md).
 

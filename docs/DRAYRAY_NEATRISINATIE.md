@@ -1,6 +1,6 @@
 # Neatrisinātie jautājumi
 
-Viens saraksts visam, kas atlikts vai gaida Jāni. Posmos 0.14.0–0.16.0 K1–K6 un aprīkojuma jautājumi nav risināti.
+Viens saraksts visam, kas atlikts vai gaida Jāni. Posmos 0.14.0–0.17.0 K1–K6 un aprīkojuma jautājumi nav risināti.
 
 **Fiziskā simulatora gatavība nav apstiprināta**, kamēr nav veikta aprobācija ar īstu kameru, mērķi un lāzeru. Izglītības režīms no tā nav atkarīgs, bet arī tas vēl nav izmēģināts ar īstu tāfeli vai skolēniem.
 
@@ -33,7 +33,7 @@ Atrastas ar imitētu kameru. Sīkāk [auditā](DRAYRAY_AUDIT.md), labošanas sec
 | K5 | Liels gaišs laukums tiek ieskaitīts | Viltus šāviens; „Gaišā zona” un „Lielākais punkts” to nenovērš |
 | K6 | Krāsu filtrs neietekmē galveno detektoru | Ar izvēli „Sarkans” ieskaita arī zaļu punktu |
 
-K1 atkārtojās arī 0.15.0 ekrānuzņēmumu gatavošanā: divi mērķi, katrs ap 30% no kadra platuma, un neviens no pieciem imitētajiem šāvieniem netika ieskaitīts. Tas pats skats ar nedaudz mazākiem mērķiem strādā.
+K1 atkārtojās arī 0.15.0 ekrānuzņēmumu gatavošanā: divi mērķi, katrs ap 30% no kadra platuma, un neviens no pieciem imitētajiem šāvieniem netika ieskaitīts. Tas pats skats ar nedaudz mazākiem mērķiem strādā. Publiskajā demonstrācijā K1 un K2 apiet ar maigāku imitēto attēlu un imitētu ekspozīcijas vadību; programmā tie nav laboti.
 
 Lai saskarne nemaldinātu, K5 un K6 izvēles ir cilnē „Papildu” ar piezīmi, ka tās neietekmē galveno detektoru. Kad kļūdas izlabos, piezīme (`set.backupHint`) jānoņem.
 

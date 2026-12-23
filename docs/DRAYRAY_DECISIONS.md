@@ -37,6 +37,8 @@
 | 2026-12-22 | Skolēnu rezultātus nesaglabā, saglabā tikai izvēles un skolotāja jautājumus | Datu aizsardzība; jautājums I-3 paliek atvērts | Izstrāde |
 | 2026-12-22 | [Publiskā izstrādes demonstrācija](DRAYRAY_DEMONSTRACIJA.md) GitHub Pages, automātiski no `main` | Jāņa prasība; atceļ agrāko aizliegumu | Jānis |
 | 2026-12-22 | Demonstrācijā kamera un šāvieni ir imitēti, `app/` nemainās | Telefonā jāstrādā bez aprīkojuma | Izstrāde |
+| 2026-12-23 | 0.16.0 ir turpmākās izstrādes pamats; 0.17.0 ir aktivitāšu redaktors un bibliotēka | Jāņa apstiprinājums | Jānis |
+| 2026-12-23 | Aktivitātes glabā pārlūkā, pārnes ar failu; imports nekad nepārraksta | Strādā bez interneta, servera un kontiem | Izstrāde |
 
 ## Neatrisinātie jautājumi
 

@@ -3,19 +3,21 @@
 Pārlūkā darbināma platforma ar diviem režīmiem:
 
 - **Treniņš:** kamera atrod mērķi un lāzera punktu, programma skaita punktus.
-- **Izglītība:** seši mācību uzdevumi tāfelei, planšetei vai datoram. Kamera, lāzers un internets nav vajadzīgi.
+- **Izglītība:** seši mācību uzdevumi un skolotāja paša sagatavotas aktivitātes tāfelei, planšetei vai datoram. Kamera, lāzers un internets nav vajadzīgi.
 
 **[Atvērt izstrādes demonstrāciju](https://cadet-tools.github.io/DrayRay/)** pārlūkā vai telefonā. Kamera un šāvieni tajā ir imitēti ([kā tā darbojas](docs/DRAYRAY_DEMONSTRACIJA.md)).
 
 Autors: Jānis Eglis. © 2025–2026 Jānis Eglis. Visas tiesības aizsargātas. Atvērtā pirmkoda licences nav ([autortiesības](AUTORTIESIBAS.md)); ārējās bibliotēkas un resursi saglabā to attiecīgās licences ([saraksts](docs/DRAYRAY_LICENCES.md)).
 
-**Aktīvā versija: 0.16.0**, mape [`app/`](app/). Tā balstās uz D3, ko Jānis 2026-12-22 apstiprināja par pamatversiju. Izstrāde notiek tikai šajā mapē; `legacy/` ir nemainīts atsauces materiāls.
+**Aktīvā versija: 0.17.0**, mape [`app/`](app/). Tā balstās uz D3, ko Jānis 2026-12-22 apstiprināja par pamatversiju. Izstrāde notiek tikai šajā mapē; `legacy/` ir nemainīts atsauces materiāls.
 
-**Stāvoklis (2026-12-22):** apstiprināts dizains, LV/EN saskarne, izglītības režīms un automātiski testi. Lāzera treniņā trāpījumu reģistrācijas kļūdas K1–K6 vēl nav labotas, un **fiziskā simulatora gatavība nav apstiprināta**: testi notiek ar imitētu kameru un pārlūka emulāciju. Viss atliktais ir [neatrisināto jautājumu sarakstā](docs/DRAYRAY_NEATRISINATIE.md).
+**Stāvoklis (2026-12-22):** apstiprināts dizains, LV/EN saskarne, izglītības režīms ar aktivitāšu bibliotēku un automātiski testi. Lāzera treniņā trāpījumu reģistrācijas kļūdas K1–K6 vēl nav labotas, un **fiziskā simulatora gatavība nav apstiprināta**: testi notiek ar imitētu kameru un pārlūka emulāciju. Viss atliktais ir [neatrisināto jautājumu sarakstā](docs/DRAYRAY_NEATRISINATIE.md).
 
 ![Četri dalībnieki](docs/ekranuznemumi/0.14_4_dalibnieki.jpg)
 
 ![Izglītības uzdevums](docs/ekranuznemumi/0.16_izrekini_un_trapi.jpg)
+
+![Aktivitāšu bibliotēka](docs/ekranuznemumi/0.17_biblioteka.jpg)
 
 ## Palaišana
 
