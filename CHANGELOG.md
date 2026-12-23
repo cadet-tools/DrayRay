@@ -2,6 +2,18 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
+## [0.20.1] – 2026-12-23
+
+Saskarnes labojumi pēc Jāņa manuālās pārbaudes. Trāpījumu uztveršana un punktu skaitīšana nav mainīta. Pārbaudīts ar imitētu kameru un pārlūka emulāciju, ne ar īstu iPhone.
+
+### Labots
+
+- Publiskajā demonstrācijā pēc jaunas versijas publicēšanas pārlūks varēja sajaukt vecos un jaunos failus: „Demonstrācija neielādējās” un nebija BOOT animācijas. Katra failu adrese tagad satur salikuma versiju, un neizdevusies ielāde vienreiz tiek atkārtota.
+- BOOT rādās arī adresē `#/kas` un ilgst 3 s arī samazinātas kustības režīmā (tad nekas nekustas).
+- Telefonā: izvēlne aizņem visu augstumu; zemā ekrānā treniņa vadība un „Vēlreiz” ir redzami; sava šāvienu skaita lauku neaizsedz poga; paziņojumi neaizsedz augšējo joslu; soļi un grupas pogas aizņem mazāk vietas.
+- Balto taisnstūri ap pogām aizstāj fokusa mala pa pogas formu (augsta kontrasta režīmā paliek kontūra).
+- Saites, kas izskatās kā pogas („Uz sākumu” u. c.), ir tādā pašā formā kā pogas.
+
 ## [0.20.0] – 2026-12-23
 
 Jauna lietotāja saskarne ar divām vidēm un nosaukums **DRYRAY** (plāna 02. posms). Trāpījumu uztveršana, sliekšņi un punktu skaitīšana nav mainīta. Pārbaudīts ar imitētu kameru un pārlūka emulāciju.

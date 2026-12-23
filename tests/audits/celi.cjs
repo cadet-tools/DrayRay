@@ -99,6 +99,8 @@ const G = {
     // Savs skaits.
     await p.goto(`${URL}#/vingrinajumi`);
     await p.fill('#exList input', '7'); await p.click('#exList [data-ex=custom] button'); await safety(p); await ready(p);
+    // Dialoga aizvēršanās notiek atsevišķā solī, un „Sākt” no iepriekšējās reizes jau ir aktīvs; sagaida virsrakstu.
+    await p.waitForFunction(() => document.querySelector('#soloTitle').textContent.trim().startsWith('7 ')).catch(() => {});
     ok('savs skaits 7', (await text(p, '#soloTitle')).startsWith('7 '), await text(p, '#soloTitle'));
     ok('izvēle saglabāta', await p.evaluate(() => { const s = JSON.parse(localStorage.getItem('dryray_settings_v1')); return s.role === 'solo' && s.setup.exercise === 'custom' && s.setup.shotCount === 7; }));
     noErrors(p);

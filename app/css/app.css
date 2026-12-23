@@ -56,14 +56,14 @@ button,select,input{font:inherit;color:inherit}
 .boot{max-width:520px;margin:20vh auto;padding:0 20px;font-size:16px;color:var(--muted)}
 
 /* ---------- Nošķelto stūru forma (no D3) ---------- */
-button,.detail,.dialog,.toast{
+button,.btn-link,.detail,.dialog,.toast{
   --cut:8px;--edge:var(--line-2);--fill:var(--surface);--w:1px;
   --shape:polygon(var(--cut) 0,calc(100% - var(--cut)) 0,100% var(--cut),100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,var(--cut) 100%,0 calc(100% - var(--cut)),0 var(--cut));
   position:relative;isolation:isolate;
 }
-button::before,button::after,.detail::before,.detail::after,.dialog::before,.dialog::after,.toast::before,.toast::after{
+button::before,button::after,.btn-link::before,.btn-link::after,.detail::before,.detail::after,.dialog::before,.dialog::after,.toast::before,.toast::after{
   content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;background:var(--edge);clip-path:var(--shape)}
-button::after,.detail::after,.dialog::after,.toast::after{inset:var(--w);z-index:-1;background:var(--fill)}
+button::after,.btn-link::after,.detail::after,.dialog::after,.toast::after{inset:var(--w);z-index:-1;background:var(--fill)}
 
 /* ---------- Pogas ---------- */
 button{
@@ -82,6 +82,10 @@ button.danger:not(:disabled){--edge:var(--brand);--fill:var(--brand-dim)}
 button.danger:hover:not(:disabled){--fill:var(--brand)}
 button.icon{width:var(--btn-h);padding:0;flex:none}
 :focus-visible{outline:2px solid #fff;outline-offset:2px}
+/* Pogām ir nošķelti stūri: fokusu rāda mala pa formu, nevis taisnstūris apkārt. Gaišai pogai mala ir sarkana. */
+button:focus-visible:not(:disabled),a.hex:focus-visible,a.btn-link:focus-visible{outline:none;--edge:#fff;--w:3px}
+button.on:focus-visible:not(:disabled){--edge:var(--brand)}
+@media (forced-colors:active){button:focus-visible:not(:disabled),a.hex:focus-visible,a.btn-link:focus-visible{outline:2px solid;outline-offset:2px}}
 .detail:focus{outline:none}
 
 /* ---------- Ievades ---------- */
@@ -534,7 +538,7 @@ textarea::placeholder{color:#8b9694}
 @media (prefers-reduced-motion:reduce){.toast{animation:none}}
 /* Windows augsta kontrasta režīms izslēdz fonus, tāpēc pogām vajag īstu malu. */
 @media (forced-colors:active){
-  button,.detail,.dialog,.toast{border:1px solid}
+  button,.btn-link,.detail,.dialog,.toast{border:1px solid}
   button.on,[aria-current=step]{border-width:3px}
   .badge,.status::before{forced-color-adjust:none}
   input[type=range]{appearance:auto}

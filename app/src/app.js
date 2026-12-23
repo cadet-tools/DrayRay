@@ -512,7 +512,7 @@ onAuth(redraw);
 el('appVersion').textContent = `v${APP_VERSION}`;
 el('boot').remove();
 // Animācija tikai, atverot sākuma adresi. Tieša saite uz sadaļu atveras uzreiz.
-const fromStart = currentRoute() === '';
+const fromStart = ['', 'kas'].includes(currentRoute());
 history.replaceState(history.state?.step ? history.state : null, '', location.href);
 render(!fromStart);
 if (fromStart) playIntro(() => focusScreen('setup'));

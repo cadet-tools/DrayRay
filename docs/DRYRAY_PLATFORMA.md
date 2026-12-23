@@ -12,7 +12,7 @@ No versijas 0.18.0.
 
 - Sākumā redzams tikai sešstūru gredzens ap DR zīmi. Panelis atveras, izvēloties šūnu vai „Iestatījumi”.
 - Kājene ir sākuma, iestatījumu, informācijas un bibliotēkas ekrānā. Treniņā un uzdevumā tās nav, lai viss augstums paliek darbam.
-- BOOT (ap 3 s) rāda tikai, atverot sākuma adresi. To izlaiž poga, klikšķis, Esc, Enter vai atstarpe; samazinātas kustības režīmā tas ir īsāks un nekustīgs. Repozitorijā nebija iepriekšējas BOOT animācijas, tāpēc tā veidota no jauna ar oriģinālo logotipu.
+- BOOT (ap 3 s) rāda, atverot sākuma adresi vai `#/kas`. To izlaiž poga, klikšķis, Esc, Enter vai atstarpe; samazinātas kustības režīmā tas ir nekustīgs, bet ilgst tikpat. Repozitorijā nebija iepriekšējas BOOT animācijas, tāpēc tā veidota no jauna ar oriģinālo logotipu.
 
 | Adrese | Sadaļa |
 |---|---|

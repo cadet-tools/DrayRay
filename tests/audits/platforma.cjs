@@ -69,7 +69,7 @@ const G = {
     // Animācijas stāvokli nolasa brīdī, kad lapa ir gatava, pirms īsais BOOT paguvis pazust.
     const r = await open(b, '', { motion: 'reduce', watch: true });
     ok('samazinātas kustības režīmā nekas nekustas', await r.evaluate(() => window.__anim) === 'none', await r.evaluate(() => window.__anim));
-    const short = await shownFor(r); ok('samazinātas kustības režīmā īsāka', short > 500 && short < 1800, `${short} ms`);
+    const short = await shownFor(r); ok('samazinātas kustības režīmā arī apmēram 3 s', short > 2800 && short < 4500, `${short} ms`);
     const d = await open(b, 'par');
     ok('tieša saite atveras bez animācijas', !(await d.$('#intro')) && await d.isVisible('#info'));
     const x = await open(b, 'nav-tadas'); await home(x);
@@ -238,7 +238,8 @@ const G = {
     await p.focus('#backHome'); await p.keyboard.press('Enter'); await p.focus('#menuBtn'); await p.keyboard.press('Enter'); await p.focus('#navDlg a[data-route=konts]'); await p.keyboard.press('Enter'); await page(p, 'konts');
     await p.focus('#infoBody a[data-route=pieteikties]'); await p.keyboard.press('Enter'); await page(p, 'pieteikties');
     ok('pieteikšanos var atvērt ar tastatūru', true);
-    ok('fokuss ir redzams', await p.evaluate(() => { document.querySelector('#backHome').focus(); return getComputedStyle(document.activeElement).outlineStyle; }) === 'solid');
+    const ring = await p.evaluate(() => { document.querySelector('#backHome').focus(); const s = getComputedStyle(document.activeElement); return `${s.outlineStyle} ${s.getPropertyValue('--w').trim()} ${s.getPropertyValue('--edge').trim()}`; });
+    ok('fokuss ir redzams: mala pa pogas formu, bez taisnstūra', ring === 'none 3px #fff', ring);
     noErrors(p);
   },
 
