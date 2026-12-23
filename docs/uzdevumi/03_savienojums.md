@@ -1,0 +1,17 @@
+# 03. Savienojums starp ierīcēm
+
+## Mērķis
+Dators un telefons apmainās ar notikumiem caur internetu, Wi-Fi bez interneta un pēc pārrāvuma.
+
+## Darbi
+1. `app/src/connect/`: viens slānis, caur kuru programma runā ar citām ierīcēm; zem tā maināmi transporti.
+2. Ziņa: `{"v":1,"type":"hit","eventId":"tel-3:000127","sessionId":"…","deviceId":"tel-3","targetId":"m2","t":0,"u":0.5,"vPos":0.7}`. Ierīce saglabā, sūta, gaida apstiprinājumu; dubultu neieskaita.
+3. **Internets:** QR ar īslaicīgu vienreizēju kodu; Apps Script kā starpnieks WebRTC savienojumam; ja tiešs neizdodas, retus notikumus sūta caur Apps Script (tīmekļa lietotnei ir 30 vienlaicīgu izpildījumu limits, tāpēc nepārtraukti neaptaujā).
+4. **Wi-Fi bez interneta:** dators rāda QR, telefons noskenē un rāda atbildes QR, datora kamera to nolasa. Ja tīkls bloķē, pasaka to skaidri.
+5. **Bez savienojuma:** rinda ierīcē un rezultāta QR.
+6. Lapa pēc pirmās ielādes atveras bez interneta.
+7. Telefona stacijas ekrāns: mērķa statuss, „Gatavs”, rezultāts, „Pārtraukt”.
+8. Apps Script kods un soli pa solim instrukcija repozitorijā; HTTPS adreses iespēja izstrādes testiem.
+
+## Gatavs, kad
+Testi ar divām pārlūka lapām aptver visus trīs veidus, pārrāvumu un dubultus. PR uzraksta, ko Jānim izmēģināt ar īstu telefonu.
