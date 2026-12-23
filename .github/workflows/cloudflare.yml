@@ -49,6 +49,10 @@ jobs:
       - name: Izvietošana
         if: steps.ready.outputs.yes
         run: |
+          set -o pipefail
+          # Ielīmējot Secret, tajā mēdz iekļūt atstarpe vai jauna rinda.
+          export CLOUDFLARE_ACCOUNT_ID="$(printf %s "$CLOUDFLARE_ACCOUNT_ID" | tr -d '[:space:]')" CLOUDFLARE_API_TOKEN="$(printf %s "$CLOUDFLARE_API_TOKEN" | tr -d '[:space:]')"
+          [[ "$CLOUDFLARE_ACCOUNT_ID" =~ ^[0-9a-f]{32}$ ]] || { echo "::error::CLOUDFLARE_ACCOUNT_ID jābūt 32 zīmju konta ID (0-9, a-f)."; exit 1; }
           node -e 'require("fs").writeFileSync(process.argv[1], JSON.stringify({ TEST_PHRASE: process.env.TEST_PHRASE }), { mode: 0o600 })' "$RUNNER_TEMP/secrets.json"
           npx --yes "$WRANGLER" deploy --config cloudflare/wrangler.test.json --secrets-file "$RUNNER_TEMP/secrets.json" | tee "$RUNNER_TEMP/deploy.log"
           echo "SITE=$(grep -oE 'https://dryray-tests\.[a-z0-9-]+\.workers\.dev' "$RUNNER_TEMP/deploy.log" | head -1)" >> "$GITHUB_ENV"
@@ -94,6 +98,10 @@ jobs:
       - name: Izvietošana
         if: steps.ready.outputs.yes
         run: |
+          set -o pipefail
+          # Ielīmējot Secret, tajā mēdz iekļūt atstarpe vai jauna rinda.
+          export CLOUDFLARE_ACCOUNT_ID="$(printf %s "$CLOUDFLARE_ACCOUNT_ID" | tr -d '[:space:]')" CLOUDFLARE_API_TOKEN="$(printf %s "$CLOUDFLARE_API_TOKEN" | tr -d '[:space:]')"
+          [[ "$CLOUDFLARE_ACCOUNT_ID" =~ ^[0-9a-f]{32}$ ]] || { echo "::error::CLOUDFLARE_ACCOUNT_ID jābūt 32 zīmju konta ID (0-9, a-f)."; exit 1; }
           npx --yes "$WRANGLER" deploy --config cloudflare/wrangler.public.json | tee "$RUNNER_TEMP/deploy.log"
           echo "SITE=$(grep -oE 'https://dryray\.[a-z0-9-]+\.workers\.dev' "$RUNNER_TEMP/deploy.log" | head -1)/" >> "$GITHUB_ENV"
       - name: Pārbaude tiešsaistē
