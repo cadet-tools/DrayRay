@@ -39,6 +39,7 @@
 | 2026-12-22 | Demonstrācijā kamera un šāvieni ir imitēti, `app/` nemainās | Telefonā jāstrādā bez aprīkojuma | Izstrāde |
 | 2026-12-23 | 0.16.0 ir turpmākās izstrādes pamats; 0.17.0 ir aktivitāšu redaktors un bibliotēka | Jāņa apstiprinājums | Jānis |
 | 2026-12-23 | Aktivitātes glabā pārlūkā, pārnes ar failu; imports nekad nepārraksta | Strādā bez interneta, servera un kontiem | Izstrāde |
+| 2026-12-23 | 0.18.0: produkta platforma; izglītības spēles ārā no navigācijas; kontiem tikai saskarne un koncepcija bez imitētas pieteikšanās; publicē tikai pēc apstiprinājuma | Jāņa uzdevums | Jānis |
 
 ## Neatrisinātie jautājumi
 

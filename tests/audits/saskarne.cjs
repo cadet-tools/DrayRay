@@ -28,7 +28,7 @@ async function open(b, { vp, sheets = 1, saved, lang } = {}) {
   return p;
 }
 async function start(p) {
-  await p.goto(`http://127.0.0.1:${port}/`);
+  await p.goto(`http://127.0.0.1:${port}/#/iestatijumi`);
   await p.waitForFunction(() => window.cv && window.cv.Mat, null, { timeout: 40000 });
   await p.evaluate(([u, pos]) => window.__sim.load(u, pos), p.imgs);
 }
@@ -80,9 +80,9 @@ const G = {
     await p.click('#launchBtn'); await phases(p, '^Gatavs');
     const names = await texts(p, '.name');
     ok('vārds vai numurs katrā logā; HTML netiek izpildīts', names[0] === 'Anna' && /^<img/.test(names[1]) && names[3] === 'Dalībnieks 4' && !(await p.$('.shooter img')), names);
-    await p.click('#app [data-lang-set="en"]');
+    await p.click('#appbar [data-lang-set="en"]');
     ok('vārdu „Stop” netulko, „Dalībnieks 4” tulko', (await texts(p, '.name')).slice(2).join() === 'Stop,Participant 4', await texts(p, '.name'));
-    await p.click('#app [data-lang-set="lv"]');
+    await p.click('#appbar [data-lang-set="lv"]');
     ok('visiem dažādas krāsas', await p.$$eval('.shooter', (e) => new Set(e.map((x) => x.style.getPropertyValue('--sh'))).size) === 4);
     ok('4 logi: pogas sauc „visiem” un katrā logā ir savas', await text(p, '#startAllBtn') === 'Sākt visiem' && await p.isVisible('.start'));
     // Viens dalībnieks var sākt atsevišķi.
@@ -206,15 +206,15 @@ const G = {
     const raw = () => p.evaluate(() => [...document.querySelectorAll('[data-i18n]')].filter((e) => !e.textContent.trim()).map((e) => e.dataset.i18n));
     ok('nav tukšu tekstu (LV)', !(await raw()).length, await raw());
     const attrs = () => p.evaluate(() => [...document.querySelectorAll('[title],[aria-label],[placeholder]')].flatMap((e) => ['title', 'aria-label', 'placeholder'].map((a) => e.getAttribute(a))).filter((v) => v && /[āčēģīķļņšūž]/i.test(v)));
-    await p.click('#setup [data-lang-set="en"]');
+    await p.click('#appbar [data-lang-set="en"]');
     ok('EN: padomi un apraksti bez latviešu teksta', !(await attrs()).length, await attrs());
-    ok('lapas valoda un nosaukums', await p.evaluate(() => document.documentElement.lang + '|' + document.title) === 'en|DrayRay — training and education');
+    ok('lapas valoda un nosaukums', await p.evaluate(() => document.documentElement.lang + '|' + document.title) === 'en|DrayRay — laser shooting training');
     await go(p, 2); await phases(p, '^Ready'); await p.waitForTimeout(300);
     ok('EN treniņā', await text(p, '#appStatus') === 'Everyone is ready. Press “Start all”.' && !(await attrs()).length, [await text(p, '#appStatus'), await attrs()]);
     // Valodas maiņa sērijas laikā nedrīkst neko pārtraukt.
-    await live(p); await shot(p); await p.click('#app [data-lang-set="lv"]');
+    await live(p); await shot(p); await p.click('#appbar [data-lang-set="lv"]');
     ok('maiņa sērijas laikā', (await texts(p, '.phase')).join() === 'Šauj! 1/5,Šauj! 0/5' && await text(p, '#pauseAllBtn') === 'Pauze visiem' && await text(p, '.s-avg') === '10,0', await texts(p, '.phase'));
-    await p.click('#app [data-lang-set="en"]'); ok('decimālzīme pēc valodas', await text(p, '.s-avg') === '10.0');
+    await p.click('#appbar [data-lang-set="en"]'); ok('decimālzīme pēc valodas', await text(p, '.s-avg') === '10.0');
     await start(p); ok('valoda saglabājas', await text(p, '#detailTitle') === 'Participants');
     noErrors(p);
   },

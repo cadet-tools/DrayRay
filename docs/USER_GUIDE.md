@@ -1,8 +1,10 @@
 # DrayRay user guide
 
-For version 0.17.0. [Latviski](LIETOTAJA_INSTRUKCIJA.md)
+For version 0.18.0. [Latviski](LIETOTAJA_INSTRUKCIJA.md)
 
-DrayRay has two modes, chosen at the top of the start screen:
+> The start screen shows only the cells, with a common top bar and menu above. A short guide is also in the app: **Menu → User guide**.
+
+The main part of DrayRay is training. The education section is kept, but it is not in the menu:
 
 - **Training:** a camera finds a printed target and the laser spot on it, and the app counts the points. One to four participants can train at the same time.
 - **Education:** six learning tasks for a whiteboard, tablet or computer. You only need the app and a browser. See [Education mode](#education-mode).
@@ -38,7 +40,7 @@ DrayRay has two modes, chosen at the top of the start screen:
 
 ## 3. Set up the training
 
-Choose **Training** at the top.
+On the start screen press any cell, or **Settings** in the menu.
 
 ![Start screen](ekranuznemumi/0.15_sakums_en.jpg)
 
@@ -99,7 +101,7 @@ The slider button in a participant's window changes the target and detection met
 
 ![Education menu](ekranuznemumi/0.17_izglitiba_izvelne_en.jpg)
 
-1. Choose **Education** at the top.
+1. Open `http://localhost:8000/#/izglitiba`.
 2. In the cells, choose the task, the number of groups (1–4) and tasks, the level and the time.
 3. Press **Start**. On a whiteboard, turn on **Full screen**.
 4. The top line shows which group answers. Touch the board, then press **Check**. **Undo** removes the last touch; **Hint** helps but gives fewer points.

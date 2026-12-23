@@ -1,0 +1,179 @@
+/* Kopējais apvalks: augšējā josla, sānu izvēlne, profila izvēlne, BOOT, kājene, informācijas un konta lapas.
+   Krāsas, fonti un formas nāk no app.css; jaunas krāsas šeit nav. */
+/* Kājene ir ekrāna apakšā arī tad, ja saturs ir īss; tās augstumu neviens nerēķina. */
+body{display:flex;flex-direction:column;min-height:100svh}
+body>*{flex-shrink:0}
+a{color:var(--ink)}
+.plain,.sidenav button{--edge:transparent;--fill:transparent}
+/* Caurspīdīga poga uz uzvedni nedrīkst kļūt par baltu laukumu (kopējā malas krāsa aizpildītu visu). */
+button.plain:hover:not(:disabled),.sidenav button:hover:not(:disabled),.appbar .lang button:hover:not(:disabled){--edge:var(--line-2);--fill:var(--surface-2);color:var(--ink)}
+
+/* ---------- Augšējā josla ---------- */
+.appbar{position:sticky;top:0;z-index:30;height:var(--bar-h);display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:0 max(var(--pad),env(safe-area-inset-right)) 0 max(var(--pad),env(safe-area-inset-left));background:var(--bg);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;min-height:44px;min-width:44px;flex:none}
+.brand img{display:block;width:auto}
+.brand-full{height:calc(var(--bar-h) - 18px)}
+.brand .brand-mark{display:none;height:calc(var(--bar-h) - 22px)}
+.appbar-end{display:flex;align-items:center;gap:6px}
+.appbar .lang{margin-right:6px}
+.btn-link{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:var(--btn-h);padding:0 14px;border:1px solid var(--line-2);background:var(--surface);font-weight:600;line-height:1.2;text-decoration:none;text-align:center}
+.btn-link:hover{border-color:var(--ink)}
+.text-link{display:inline-flex;align-items:center;min-height:var(--btn-h)}
+
+/* ---------- Profila izvēlne ---------- */
+.profile{position:relative}
+.profile-menu{position:absolute;right:0;top:calc(100% + 6px);width:min(260px,calc(100vw - 24px));padding:8px;background:var(--surface-2);border:1px solid var(--line-2);border-top:3px solid var(--brand);box-shadow:0 18px 40px rgba(0,0,0,.6)}
+.profile-who{padding:6px 10px 8px;color:var(--muted);overflow-wrap:anywhere}
+.profile-menu ul{margin:0;padding:0;list-style:none}
+.profile-menu li a,.profile-menu li button{display:flex;align-items:center;justify-content:flex-start;width:100%;min-height:44px;padding:0 10px;text-decoration:none;font-weight:600}
+.profile-menu li a:hover{background:var(--surface)}
+
+/* ---------- Sānu izvēlne ---------- */
+.sidenav{position:fixed;inset:0 0 0 auto;width:min(360px,88vw);height:100dvh;max-height:100dvh;margin:0;padding:0;border:0;border-left:3px solid var(--brand);background:var(--surface);color:var(--ink)}
+.sidenav[open]{display:flex;flex-direction:column}
+.sidenav::backdrop{background:rgba(0,0,0,.68)}
+.sidenav-head{display:flex;align-items:center;justify-content:space-between;padding:8px 10px 8px 20px;border-bottom:1px solid var(--line)}
+.sidenav nav{overflow:auto;padding:8px 0 max(8px,env(safe-area-inset-bottom))}
+.sidenav ul{margin:0;padding:0;list-style:none}
+.sidenav a{display:flex;align-items:center;min-height:52px;padding:0 20px;border-left:4px solid transparent;text-decoration:none;font:500 18px/1.25 var(--display);letter-spacing:.03em;text-transform:uppercase}
+.sidenav a:hover{background:var(--surface-2)}
+.sidenav a[aria-current]{border-left-color:var(--brand);background:var(--brand-dim)}
+
+/* ---------- BOOT ---------- */
+.intro{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:24px;background:var(--bg);cursor:pointer}
+.intro img{width:min(680px,82vw);height:auto;animation:intro-in calc(var(--boot)*.45) ease-out both}
+.intro-line{width:min(420px,60vw);height:3px;background:var(--line);overflow:hidden}
+.intro-line i{display:block;height:100%;background:var(--brand);transform-origin:left;animation:intro-fill var(--boot) linear both}
+.intro button{position:absolute;bottom:max(24px,env(safe-area-inset-bottom));right:max(24px,env(safe-area-inset-right))}
+@keyframes intro-in{from{opacity:0;transform:scale(.92)}}
+@keyframes intro-fill{from{transform:scaleX(0)}}
+@media (prefers-reduced-motion:reduce){.intro img,.intro-line i{animation:none}}
+
+/* ---------- Sākuma ekrāns bez atvērta paneļa: tikai šūnu gredzens ---------- */
+.setup.home #detail,.setup.home #trainingRoster{display:none}
+.setup.home .setup-main{--hx:clamp(128px,min(24vw,calc((100dvh - 180px)/2.72)),360px);grid-template-columns:auto;align-content:center;justify-content:center;justify-items:center}
+
+/* Lielā gredzenā arī burti ir lieli. */
+@media (min-width:1500px){
+  .setup.home .hex-label{font-size:calc(var(--hx)*.088)}
+  .setup.home .hex--go .hex-label{font-size:calc(var(--hx)*.105)}
+  .setup.home .hex-value,.setup.home .hex-no{font-size:calc(var(--hx)*.058)}
+  .setup.home .hex .ic{width:calc(var(--hx)*.1);height:calc(var(--hx)*.1)}
+}
+
+/* Kamēr panelis nav atvērts, neviena šūna nav „izvēlēta”. */
+.setup.home .hex.on:not(:hover){--fill:var(--surface);color:var(--ink)}
+.setup.home .hex.on .hex-no,.setup.home .hex.on .hex-value{color:var(--muted)}
+
+/* ---------- Kājene ---------- */
+.foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 24px;min-height:45px;
+  padding:0 max(var(--pad),env(safe-area-inset-right)) env(safe-area-inset-bottom) max(var(--pad),env(safe-area-inset-left));border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+.foot b{color:var(--ink)}
+.foot nav{display:flex;flex-wrap:wrap;gap:0 4px}
+.foot a{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;color:var(--muted)}
+.foot a:hover,.foot a[aria-current]{color:var(--ink)}
+
+/* ---------- Informācijas un konta lapas ---------- */
+#info>main{display:block;width:min(100%,860px);margin:8px auto 32px}
+#infoHeading{font-size:30px;margin:12px 0 16px;overflow-wrap:anywhere}
+#infoHeading:focus{outline:none}
+#infoBody{display:flex;flex-direction:column;align-items:flex-start;gap:14px;font-size:16px;line-height:1.55}
+#infoBody>*{max-width:100%}
+#infoBody h2{margin-top:14px}
+#infoBody ul,#infoBody ol{padding-left:22px}
+#infoBody li+li{margin-top:6px}
+.note{align-self:stretch;padding:12px 16px;background:var(--surface-2);border-left:4px solid var(--warn)}
+#infoBody table{width:100%;border-collapse:collapse;text-align:left}
+#infoBody th,#infoBody td{padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top;text-align:left;overflow-wrap:anywhere}
+#infoBody th{color:var(--muted);font-size:14px;font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:8px 18px}
+.account-form{display:grid;gap:14px;width:min(100%,420px)}
+.account-form button{min-height:48px}
+.field-row{display:grid;gap:6px}
+.field-row label{font-weight:600}
+.field-row input{width:100%;min-height:var(--btn-h);padding:0 12px;background:var(--bg);border:1px solid var(--line-2);border-radius:0;font:inherit;color:inherit}
+.field-row input[aria-invalid=true]{border-color:var(--bad)}
+.field-check{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:6px 12px}
+.field-check input{width:24px;height:24px;min-height:0;accent-color:var(--go)}
+.field-check label{display:flex;align-items:center;min-height:var(--btn-h);font-weight:500}
+.field-check .field-error{grid-column:1/-1}
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px}
+.facts dt{color:var(--muted)}
+.facts dd{overflow-wrap:anywhere}
+.access-now{align-self:stretch;padding:12px 16px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--go);font-weight:600}
+
+/* Uzdevuma pilnekrānā (tāfele) paliek tikai uzdevums. */
+:root:fullscreen{--bar-h:0px}
+:root:fullscreen .appbar{display:none}
+
+/* Zems dators (720–800 px): treniņa logiem vajag katru pikseli. */
+@media (max-height:800px) and (min-width:681px){
+  :root{--bar-h:48px}
+  #app{padding-block:8px;gap:8px}
+}
+
+/* ---------- Šauri ekrāni ---------- */
+@media (max-width:680px){
+  :root{--bar-h:52px}
+  .brand .brand-full{display:none}
+  .brand .brand-mark{display:block}
+  .appbar-end{gap:2px}
+  .appbar .lang{margin-right:2px;gap:0}
+  .appbar .lang button{min-width:40px;padding:0 4px}
+  #loginLink{width:var(--btn-h);padding:0;border-color:transparent;background:none}
+  #loginLink span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .foot{justify-content:center;text-align:center;padding-top:6px;font-size:13px}
+  .foot a{padding:0 6px}
+  .foot nav{display:grid;grid-template-columns:auto auto;width:100%}
+  .foot nav a{justify-content:center}
+  #infoHeading{font-size:24px}
+  #infoBody thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  #infoBody table,#infoBody tbody,#infoBody tr,#infoBody td{display:block}
+  #infoBody tr{padding:8px 0;border-bottom:1px solid var(--line)}
+  #infoBody td{padding:2px 0;border:0}
+  #infoBody td:first-child{font-weight:600}
+  #infoBody td:not(:first-child)::before{content:attr(data-label) ": ";color:var(--muted)}
+}
+
+/* ---------- Lieli ekrāni (2560 un 3840 px): teksts un vadība salasāma no attāluma ---------- */
+@media (min-width:2200px) and (min-height:1200px){
+  :root{--bar-h:80px;--btn-h:56px}
+  .appbar button,.appbar .btn-link{font-size:20px}
+  .appbar .ic{width:28px;height:28px}
+  .profile-menu{width:340px;font-size:20px}
+  .sidenav{width:480px;font-size:20px}
+  .sidenav a{min-height:68px;font-size:24px}
+  .foot{font-size:18px}
+  .setup .setup-main{--hx:clamp(270px,min(14vw,calc((100dvh - 340px)/2.72)),460px);grid-template-columns:auto minmax(0,820px)}
+  .setup.home .setup-main{--hx:min(18vw,calc((100dvh - 260px)/2.72));grid-template-columns:auto}
+  .setup .hex-label{font-size:calc(var(--hx)*.085)}
+  .setup .hex--go .hex-label{font-size:calc(var(--hx)*.1)}
+  .setup .hex-value,.setup .hex-no,.setup .detail,.setup .detail .hint,.setup .detail button,.setup .detail input,.setup .detail select,.setup .detail h3,.roster{font-size:20px}
+  .setup .detail>h2{font-size:34px}
+  #info>main{width:min(100%,1280px)}
+  #infoBody{font-size:22px}
+  #infoBody h2,.page h2{font-size:30px}
+  #infoBody th,.note{font-size:20px}
+  #infoHeading{font-size:46px}
+  .account-form{width:min(100%,640px)}
+}
+@media (min-width:3200px) and (min-height:1800px){
+  :root{--bar-h:112px;--btn-h:72px}
+  .appbar button,.appbar .btn-link{font-size:28px}
+  .appbar .ic{width:40px;height:40px}
+  .sidenav{width:680px}
+  .sidenav a{min-height:96px;font-size:34px}
+  .foot{font-size:26px}
+  .foot a{min-height:64px}
+  .setup .setup-main{grid-template-columns:auto minmax(0,1240px)}
+  .setup.home .setup-main{grid-template-columns:auto}
+  .setup .hex-value,.setup .hex-no,.setup .detail,.setup .detail .hint,.setup .detail button,.setup .detail input,.setup .detail select,.setup .detail h3,.roster{font-size:30px}
+  .setup .detail>h2{font-size:50px}
+  #info>main{width:min(100%,1900px)}
+  #infoBody{font-size:32px}
+  #infoBody h2,.page h2{font-size:44px}
+  #infoBody th,.note{font-size:30px}
+  #infoHeading{font-size:66px}
+  .account-form{width:min(100%,960px)}
+}

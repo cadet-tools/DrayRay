@@ -10,6 +10,8 @@ P daļas rezultāts nekad nav pierādījums, ka fiziskā uztveršana strādā.
 
 ## P. Programmatūras testi
 
+No 0.18.0 grupa `platforma.cjs` pārbauda BOOT, navigāciju, LV/EN, kontu saskarni, formas, kājeni, tastatūru, pieejamību, resursus un astoņus ekrāna izmērus.
+
 Vajag Node.js 22 un Google Chrome. Ja Chrome nav noklusējuma vietā, ceļu norāda mainīgajā `CHROME`.
 
 **Visas automātiskās pārbaudes ar vienu komandu:**

@@ -24,7 +24,7 @@ async function open(b, { vp = { width: 1366, height: 768 }, sheets = 1, opencv =
   p.net = net;
   p.errs = [];
   p.on('pageerror', (e) => p.errs.push(e.message));
-  await p.goto(`http://127.0.0.1:${port}/`);
+  await p.goto(`http://127.0.0.1:${port}/#/iestatijumi`);
   if (opencv === 'ok') await p.waitForFunction(() => window.cv && window.cv.Mat, null, { timeout: 40000 });
   await p.evaluate(([u, pos]) => window.__sim.load(u, pos), [L.sheets.slice(0, sheets), sheets === 1 ? ONE : FOUR.slice(0, sheets)]);
   return p;

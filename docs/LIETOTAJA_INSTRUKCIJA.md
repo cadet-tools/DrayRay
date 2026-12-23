@@ -1,8 +1,10 @@
 # DrayRay lietotāja instrukcija
 
-Versijai 0.17.0. [In English](USER_GUIDE.md)
+Versijai 0.18.0. [In English](USER_GUIDE.md)
 
-DrayRay ir divi režīmi, ko izvēlas sākuma ekrāna augšā:
+> Sākuma ekrānā redzamas tikai šūnas, un augšā ir kopēja josla ar izvēlni. Īsa instrukcija ir arī programmā: **Izvēlne → Lietotāja instrukcija**.
+
+DrayRay galvenā daļa ir treniņš. Izglītības sadaļa ir saglabāta, bet izvēlnē tās nav:
 
 - **Treniņš:** kamera atrod izdrukātu mērķi un lāzera punktu uz tā, programma skaita punktus. Vienlaikus var trenēties 1–4 dalībnieki.
 - **Izglītība:** seši mācību uzdevumi tāfelei, planšetei vai datoram. Vajag tikai programmu un pārlūku. Skat. [Izglītības režīms](#izglītības-režīms).
@@ -38,7 +40,7 @@ DrayRay ir divi režīmi, ko izvēlas sākuma ekrāna augšā:
 
 ## 3. Iestati treniņu
 
-Augšā izvēlies **Treniņš**.
+Sākuma ekrānā spied jebkuru šūnu vai izvēlnē **Iestatījumi**.
 
 ![Sākuma ekrāns](ekranuznemumi/0.15_sakums_lv.jpg)
 
@@ -99,7 +101,7 @@ Poga ar slīdņiem dalībnieka logā ļauj mainīt mērķi un noteikšanas veidu
 
 ![Izglītības izvēlne](ekranuznemumi/0.17_izglitiba_izvelne.jpg)
 
-1. Augšā izvēlies **Izglītība**.
+1. Atver `http://localhost:8000/#/izglitiba`.
 2. Šūnās izvēlies uzdevumu, grupu skaitu (1–4), uzdevumu skaitu, līmeni un laiku.
 3. Spied **Sākt**. Uz tāfeles ieslēdz **Pilnekrānu**.
 4. Augšā redzams, kura grupa atbild. Pieskaries laukumam, tad spied **Pārbaudīt**. **Atsaukt** noņem pēdējo pieskārienu, **Padoms** palīdz, bet dod mazāk punktu.

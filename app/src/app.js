@@ -1,8 +1,8 @@
 // Ieejas punkts: saista sākuma ekrānu, treniņa sesiju, iestatījumu paneli un taustiņus.
 import { TARGET_CONFIG } from './config.js';
-import { el, markChoice, onChoice } from './dom.js';
+import { el } from './dom.js';
 import { confirmAction, dialogOpen, setStatus, toast } from './ui.js';
-import { initLang, put } from './i18n.js';
+import { initLang, onLang, put } from './i18n.js';
 import { audio } from './audio.js';
 import { Session } from './session.js';
 import { Menu } from './menu.js';
@@ -14,6 +14,9 @@ import { Library } from './edu/library.js';
 import { LibraryView } from './edu/libraryView.js';
 import { Editor } from './edu/editor.js';
 import { APP_VERSION } from './version.js';
+import { currentRoute, initShell, isPage, markRoute, playIntro, urlFor } from './shell/shell.js';
+import { renderPage } from './shell/pages.js';
+import { onAuth } from './account/auth.js';
 
 const saved = loadSaved();
 
@@ -69,24 +72,37 @@ const panel = new SettingsPanel({
 
 // ---------- Ekrānu maiņa ----------
 // Katram ekrānam elements, kam pēc maiņas atdod fokusu, lai tastatūra un ekrāna lasītājs nepaliek paslēptā daļā.
-const SCREENS = { setup: null, app: 'appTitle', edu: 'eduHeading', library: 'libHeading', editor: 'edHeading' };
+const SCREENS = { setup: null, info: 'infoHeading', app: 'appTitle', edu: 'eduHeading', library: 'libHeading', editor: 'edHeading' };
+// Kājene ir tikai ekrānos, kas nav darba ekrāni: treniņā un uzdevumā vajag visu augstumu.
+const WITH_FOOT = ['setup', 'info', 'library'];
 let screen = 'setup';
-function showScreen(name) {
+function showScreen(name, focus = true) {
   screen = name;
   for (const id of Object.keys(SCREENS)) el(id).classList.toggle('hidden', id !== name);
+  el('foot').classList.toggle('hidden', !WITH_FOOT.includes(name));
   window.scrollTo(0, 0);
-  el(SCREENS[name] || (saved.ui.appMode === 'edu' ? 'eduGoBtn' : 'launchBtn')).focus({ preventScroll: true });
+  if (!focus) return;
+  // Sākumā bez atvērta paneļa fokuss ir uz pirmās šūnas, lai Enter nejauši neieslēdz kameru.
+  const start = currentRoute() === 'izglitiba' ? 'eduGoBtn' : 'launchBtn';
+  el(SCREENS[name] || start).focus({ preventScroll: true });
 }
 
-// Darbības režīms: treniņš ar kameru vai izglītība bez aprīkojuma.
-function showAppMode(mode) {
-  const edu = mode === 'edu';
-  saved.ui.appMode = mode;
-  markChoice(el('appModeSeg'), 'app', mode);
+// Sākuma ekrāns pēc adreses: '' tikai šūnas, 'iestatijumi' ar paneli, 'izglitiba' arhīva sadaļa bez saites izvēlnē.
+function showSetup(route) {
+  const edu = route === 'izglitiba';
+  el('setup').classList.toggle('home', route === '');
   for (const id of ['trainingSetup', 'trainingRoster']) el(id).classList.toggle('hidden', edu);
   for (const id of ['eduSetup', 'eduFoot']) el(id).classList.toggle('hidden', !edu);
   put(el('setupTitle'), edu ? 'edu.setupTitle' : 'setup.title');
   if (!edu) loadOpenCv();
+}
+
+// Parāda to, ko nosaka adrese. Darba ekrānus (treniņš, uzdevums, bibliotēka) adrese nemaina.
+function render(focus = true) {
+  const route = currentRoute();
+  markRoute(route);
+  if (isPage(route)) renderPage(route); else showSetup(route);
+  showScreen(isPage(route) ? 'info' : 'setup', focus);
 }
 
 // Telefona, planšetes vai tāfeles ekrāns darba laikā nedrīkst nodzist.
@@ -130,6 +146,14 @@ async function launch() {
     if (session === current) setStatus(el('appStatus'), 'status.error', 'bad', { msg: e.message || e });
   }
 }
+
+// Šūna sākuma ekrānā vispirms atver paneli (Menu pēc tam tajā ieliek fokusu).
+el('ring').addEventListener('click', (e) => {
+  if (!e.target.closest('[data-cell]') || currentRoute() !== '') return;
+  history.pushState(null, '', urlFor('iestatijumi'));
+  markRoute('iestatijumi');
+  showSetup('iestatijumi');
+}, true);
 
 el('launchBtn').addEventListener('click', async () => {
   if (launching) return;
@@ -227,20 +251,44 @@ el('backBtn').addEventListener('click', async () => {
   if (await leave() && history.state?.training) history.back();
 });
 
+const WORK = {
+  app: { state: 'training', busy: () => session?.isBusy, leave },
+  edu: { state: 'edu', busy: () => edu.busy, leave: leaveEdu },
+  editor: { state: 'editor', busy: () => editor.busy, leave: leaveEditor },
+  library: { state: 'library', busy: () => false, leave: leaveLibrary }
+};
+
+// Pāreja no izvēlnes, logotipa, kājenes vai saites tekstā. Notiekošu sēriju vispirms pārjautā.
+let moving = false;
+async function go(route) {
+  if (moving) return;
+  moving = true;
+  try {
+    const work = WORK[screen];
+    if (work && !(await work.leave())) return;
+    if (screen === 'library' || screen === 'editor') await leaveLibrary();
+    const url = urlFor(route);
+    // Darba ekrāna ierakstu aizstāj, lai „Atpakaļ” neved uz jau aizvērtu treniņu.
+    const s = history.state;
+    if (s?.training || s?.edu || s?.library || s?.editor) history.replaceState(null, '', url);
+    else if (route !== currentRoute()) history.pushState(null, '', url);
+    render();
+  } finally { moving = false; }
+}
+
 window.addEventListener('popstate', async () => {
-  const now = {
-    app: { state: 'training', busy: session?.isBusy, leave },
-    edu: { state: 'edu', busy: edu.busy, leave: leaveEdu },
-    editor: { state: 'editor', busy: editor.busy, leave: leaveEditor }, library: { state: 'library', leave: leaveLibrary } }[screen];
-  if (!now || history.state?.[now.state]) return;
+  const now = WORK[screen];
+  if (!now) { render(); return; }
+  if (history.state?.[now.state]) return;
   // Kamēr atbilde uz jautājumu nav zināma, ekrāns paliek vēsturē.
-  if (now.busy) {
+  if (now.busy()) {
     history.pushState({ [now.state]: true, ...(screen === 'editor' && { library: true }) }, '');
     if (await now.leave()) history.back();
     return;
   }
   await now.leave();
   if (screen === 'library' && !history.state?.library) leaveLibrary(); // atpakaļ uzreiz par diviem soļiem
+  if (screen === 'setup') render(false);
 });
 
 // Pārlādējot vai aizverot lapu sērijas laikā, pārlūks pārjautā.
@@ -251,7 +299,7 @@ document.addEventListener('visibilitychange', () => {
 });
 
 el('cvRetryBtn').addEventListener('click', () => { audio.click(); retryOpenCv(); });
-window.addEventListener('online', () => { if (saved.ui.appMode !== 'edu') retryOpenCv(); });
+window.addEventListener('online', () => { if (currentRoute() !== 'izglitiba') retryOpenCv(); });
 
 // Neparedzēta kļūda nedrīkst palikt tikai pārlūka konsolē.
 let lastError = -Infinity;
@@ -292,8 +340,16 @@ document.addEventListener('keydown', (e) => {
 
 // ---------- Palaišana ----------
 initLang();
-onChoice('appModeSeg', 'app', (mode) => { audio.click(); showAppMode(mode); store(); });
-showAppMode(saved.ui.appMode || 'training');
+initShell(go);
+// Lapas, kuru saturu veido skripts, pārzīmē, mainot valodu vai piekļuves stāvokli.
+const redraw = () => { if (screen === 'info') renderPage(currentRoute()); };
+onLang(redraw);
+onAuth(redraw);
 el('appVersion').textContent = `v${APP_VERSION}`;
 el('boot').remove();
-el('setup').classList.remove('hidden');
+// Animācija tikai, atverot sākuma adresi. Tieša saite uz sadaļu atveras uzreiz.
+const fromStart = currentRoute() === '';
+history.replaceState(null, '', location.href);
+render(!fromStart);
+if (fromStart) playIntro(() => el('launchBtn').focus({ preventScroll: true }));
+else el('intro').remove();
