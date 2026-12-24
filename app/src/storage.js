@@ -48,6 +48,9 @@ export function cleanSaved(raw) {
       deviceIds: Array.isArray(s.deviceIds)
         ? s.deviceIds.slice(0, 4).map((d) => (typeof d === 'string' ? d : null))
         : undefined,
+      cameraLabels: Array.isArray(s.cameraLabels)
+        ? s.cameraLabels.slice(0, 4).map((d) => (typeof d === 'string' ? d.slice(0, 120) : ''))
+        : undefined,
       names: Array.isArray(s.names) ? s.names.slice(0, 4).map(cleanName) : undefined
     }),
     ui: compact({

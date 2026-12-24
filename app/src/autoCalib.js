@@ -5,6 +5,11 @@
 
 import { analyzeRegionStats, buildRegionGrid } from './laser.js';
 
+// Virs šīm robežām mērījums nav fons, bet kustība (piemēram, telefons rokā): slieksni
+// no tā aprēķinot, lāzeru vairs neuztvertu.
+const MAX_NOISE = 70;
+const MAX_SHIFT = 0.012;
+
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -38,12 +43,16 @@ function regionGrid(cam, shooter) {
 // Izmēra fonu ~ms ilgi: per-šūnas spilgtuma diapazons (troksnis), p95, vidējais, atspīdums.
 async function measureBackgroundOnly(session, ms) {
   const byShooter = new Map();
+  const first = new Map();
+  let moved = false;
   const end = performance.now() + ms;
   while (performance.now() < end) {
     for (const s of calibratedShooters(session)) {
       const cam = s.camera;
       cam.grab();
       if (!cam.frameData) continue;
+      if (!first.has(s)) first.set(s, s.Hinv);
+      if (s._moveTo || s._cornerShift(first.get(s), s.Hinv) > MAX_SHIFT) moved = true;
       const region = s._targetBBox(1.12);
       const stats = analyzeRegionStats(cam.frameData, cam.processCanvas.width, cam.processCanvas.height, region, 'any');
       const grid = regionGrid(cam, s);
@@ -76,7 +85,7 @@ async function measureBackgroundOnly(session, ms) {
     brightFrac = Math.max(brightFrac, percentile(bag.statRows.map((r) => r.brightFrac), 0.5));
     glarePeak = Math.max(glarePeak, Math.max(...bag.statRows.map((r) => r.peak)));
   }
-  return { noiseCeil, p95, avg, brightFrac, glarePeak };
+  return { noiseCeil, p95, avg, brightFrac, glarePeak, moved };
 }
 
 // Ja kamera atbalsta īsto ekspozīciju — binārā meklēšana, lai fona p95 būtu mērenā joslā.
@@ -148,6 +157,12 @@ export async function runAutoCalibration(session, onStatus) {
       return null;
     }
 
+    if (prof.moved || prof.noiseCeil > MAX_NOISE) {
+      session.shooters.forEach((s) => s.engine.resetBackground());
+      onStatus('cal.unstable', 'bad');
+      return null;
+    }
+
     const settings = deriveFromBackground(prof);
 
     // 3. Pielieto iestatījumus.
@@ -160,7 +175,7 @@ export async function runAutoCalibration(session, onStatus) {
     // 4. Atiestata fona atsauci, lai šāvēji mācās no jauna ar fiksēto ekspozīciju.
     session.shooters.forEach((s) => { s.engine.resetBackground(settings.measuredNoise); });
 
-    onStatus(realExp ? 'cal.done' : 'cal.doneSoft', realExp ? 'ok' : 'warn', {
+    onStatus(realExp ? 'cal.done' : 'cal.doneSoft', 'ok', {
       noise: settings.measuredNoise, delta: settings.deltaMargin, bg: Math.round(prof.p95)
     });
 

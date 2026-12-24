@@ -2,6 +2,28 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
+## [0.21.5] – 2026-12-24
+
+Jāņa telefona pārbaudes (0.21.4) labojumi. **Maina uztveršanas uzvedību.** Pārbaudīts tikai ar imitētu kameru un telefona izmēra pārlūka logu.
+
+### Pievienots
+
+- Tiklīdz visas kameras redz mērķi, ekrāna vidū piedāvā gaismas kalibrāciju („Kalibrēt” vai „Neveikt kalibrēšanu”). Izvēli atceras, līdz lapu pārlādē; nākamajā treniņā izvēlēto kalibrāciju veic bez jautājuma. „Iestatījumos” var pārkalibrēt.
+
+### Mainīts
+
+- Web kameras noklusējuma lāzera krāsa ir sarkana. Saglabātā izvēle paliek.
+- Par pakustinātu mērķi paziņo uzreiz visos stāvokļos; kamēr šablons nesakrīt ar mērķi, šāvienus neieskaita. Jaunajā vietā kalibrāciju pārliek pēc 0,4 s miera (iepriekš 0,8 s).
+- Telefonā ir tikai individuālā vide. Instruktora vidi nerāda; savienošana ar datoru paredzēta 03. posmā.
+- Telefona rezultātā šāvienu tabula ir virs pogām.
+- Drošības tekstos: „pārliecinies, ka ierocis neizmanto īstu munīciju”, nevis apgalvojums par telpu.
+
+### Labots
+
+- Rezultātā un treniņā punktu iezīmē ar vienu pieskārienu; teksts neiezīmējas.
+- Auto kalibrācija nepielieto mērījumu, ja attēls kustējās (telefons rokā deva slieksni, pie kura lāzeru vairs neuztvēra), un to pasaka.
+- Ja pārlūks mainījis kameras identifikatoru, saglabāto kameru atrod pēc nosaukuma.
+
 ## [0.21.4] – 2026-12-23
 
 Uztveršanas labojumi pēc Jāņa lēmuma tos darīt pirms 03. posma. **Maina uztveršanas uzvedību.** Pārbaudīts tikai ar imitētu kameru.

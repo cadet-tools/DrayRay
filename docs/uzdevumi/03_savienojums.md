@@ -10,7 +10,7 @@ Dators un telefons apmainās ar notikumiem caur internetu, Wi-Fi bez interneta u
 4. **Wi-Fi bez interneta:** dators rāda QR, telefons noskenē un rāda atbildes QR, datora kamera to nolasa. Ja tīkls bloķē, pasaka to skaidri.
 5. **Bez savienojuma:** rinda ierīcē un rezultāta QR.
 6. Lapa pēc pirmās ielādes atveras bez interneta.
-7. Telefona stacijas ekrāns: mērķa statuss, „Gatavs”, rezultāts, „Pārtraukt”.
+7. Telefona stacijas ekrāns: mērķa statuss, „Gatavs”, rezultāts, „Pārtraukt”. Telefonā poga **„Savienot ar datoru”**: telefons kļūst par datora kameru (Jānis, 2026-12-24). Līdz tam instruktora vidi telefonā nerāda un nestrādājošu pogu nepievieno.
 8. Apps Script kods un soli pa solim instrukcija repozitorijā; HTTPS adreses iespēja izstrādes testiem.
 
 ## Gatavs, kad

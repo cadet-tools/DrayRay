@@ -121,6 +121,8 @@ Vēl nav veikts. Lāzers nav vajadzīgs.
 
 Jāatkārto ar 0.21.4: P1–P11; īpaši auto kalibrācija, ekspozīcijas slīdnis, mērķa pakustināšana sērijā un šāvienu uztveršana ar sarkano lāzeru pēc kalibrācijas. Ar ELP global shutter kameru vēl nav pārbaudīts; auto kalibrācijas labojums maina arī IR profila slieksni.
 
+Jāpārbauda ar 0.21.5 telefonā un datorā: kalibrēšanas logs un „Neveikt kalibrēšanu”; kalibrācija, telefonu noliekot nekustīgi; šāvieni ar sarkano lāzeru pēc kalibrācijas; mērķa pakustināšana treniņā (paziņojums, neieskaitīti šāvieni, atjaunošanās); rezultāta pieskāriens; saglabātās izvēles pēc lapas pārlādes.
+
 ### Agrākā pieredze pēc Jāņa vārdiem
 
 Šo 2026-12-22 pastāstīja Jānis. Tie nav šeit izmērīti rezultāti, un nav zināms, ar kuru versiju tie iegūti.
@@ -134,7 +136,7 @@ Kods min ELP OV9281 un 780 nm IR lāzeru, bet precīzs modelis un lāzers vēl j
 
 - Lietot tikai treniņa lāzeru ar zināmu, acīm drošu klasi. Nekad nevērst to pret cilvēkiem vai spoguļojošām virsmām.
 - IR stars nav redzams, tāpēc ar to rīkoties īpaši uzmanīgi un ievērot ražotāja norādes.
-- Telpā nedrīkst būt īsta munīcija.
+- Pārliecinies, ka ierocis neizmanto īstu munīciju.
 
 ### Pieraksts katram testam
 

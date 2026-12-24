@@ -24,6 +24,8 @@ Versijā 0.21.2 tajā pašā PR salaboti saskarnes atradumi no pārbaudes ar web
 
 **Telefona loma (Jāņa 2026-12-23 ierosinājums):** instruktora vadība notiek datorā, telefons ir kamera vai stacija, kas sinhronizēta ar datoru. To dara [03. posmā](uzdevumi/03_savienojums.md); tagad atsevišķu telefona vidi nebūvē. Ieteikums: telefonā atstāt individuālo treniņu un pēc 03. posma stacijas ekrānu, bet instruktora vidi ar vairākiem šāvējiem telefonā nepiedāvāt.
 
+**0.21.5 (2026-12-24):** Jāņa telefona pārbaudes labojumi ([saraksts](DRYRAY_SASKARNE_SALIDZINAJUMS.md), 10. sadaļa). Jāņa lēmums: instruktora vidi telefonā nerāda. 03. posma sarakstā iekļauta **„Savienot ar datoru”** (telefons kā kamera). Gaida pārbaudi ar īstu telefonu un datoru.
+
 **Obligāts nosacījums:** pirms produktu nodod reālai lietošanai, jābūt veiktām fiziskās darbības un drošības pārbaudēm ar īstu aprīkojumu.
 
 Posmi 01–09 ir pirmās pārdodamās versijas saturs; 10–12 to padara pārdodamu; 13 ir vēlāk.

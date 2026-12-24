@@ -151,3 +151,6 @@ button.plain:hover:not(:disabled),.sidenav button:hover:not(:disabled),.appbar .
 @media (pointer:coarse) and (max-width:1024px){
   #camTypeBlock{display:none}
 }
+
+/* Telefonā vide ir viena (individuālā), tāpēc tās maiņu nerāda. */
+html.phone #roleLink,html.phone [data-role=instructor]{display:none}

@@ -5,7 +5,7 @@ import { el } from '../dom.js';
 import { num, put, putRaw, t } from '../i18n.js';
 import { groupStats } from '../scoring.js';
 import { audio } from '../audio.js';
-import { targetSvg } from './targetSvg.js';
+import { hoverOrTap, targetSvg } from './targetSvg.js';
 
 export class SoloView {
   // getSession: aktīvā sesija; onView(view): 'start' | 'train' | 'result'.
@@ -167,8 +167,7 @@ export class SoloView {
       const row = document.createElement('tr');
       const cells = [`${i + 1}.`, ...(scored ? [String(shot.score)] : []), `${num(shot.time || 0, 2)} s`];
       row.append(...cells.map((c) => { const td = document.createElement('td'); td.textContent = c; return td; }));
-      row.addEventListener('pointerenter', () => highlight(i));
-      row.addEventListener('pointerleave', () => highlight(-1));
+      hoverOrTap(row, i, highlight);
       return row;
     }));
     this.result.setShots(shots, { traces: this.traces, connect: true, onHover: highlight });

@@ -5,7 +5,7 @@ export default {
   lv: [
     ['note', 'Treniņa režīms ir pārbaudīts ar imitētu kameru. Ar īstu kameru, mērķi un lāzeru šī versija vēl nav pārbaudīta, tāpēc punktus neizmanto sacensībās.'],
     ['h2', 'Drošība'],
-    ['ul', ['Lieto tikai treniņa lāzeru ar zināmu, acīm drošu klasi.', 'Nekad nevērs lāzeru pret cilvēkiem, dzīvniekiem, spoguļiem vai spīdīgām virsmām.', 'IR lāzera stars nav redzams, tāpēc rīkojies īpaši uzmanīgi.', 'Telpā nedrīkst būt īsta munīcija.']],
+    ['ul', ['Lieto tikai treniņa lāzeru ar zināmu, acīm drošu klasi.', 'Nekad nevērs lāzeru pret cilvēkiem, dzīvniekiem, spoguļiem vai spīdīgām virsmām.', 'IR lāzera stars nav redzams, tāpēc rīkojies īpaši uzmanīgi.', 'Pārliecinies, ka ierocis neizmanto īstu munīciju.']],
     ['h2', 'Kas vajadzīgs'],
     ['ul', ['Dators ar Chrome vai Edge.', 'Web kamera un redzams lāzers vai IR kamera un IR lāzers.', 'Printeris un A4 papīrs.', 'Internets automātiskajai mērķa noteikšanai. Bez tā strādā manuālā.']],
     ['h2', 'Individuāls treniņš'],
@@ -25,7 +25,7 @@ export default {
   en: [
     ['note', 'Training mode has been tested with a simulated camera. This version has not been tested with a real camera, target and laser, so do not use the points for competitions.'],
     ['h2', 'Safety'],
-    ['ul', ['Use only a training laser of a known, eye-safe class.', 'Never point the laser at people, animals, mirrors or shiny surfaces.', 'An IR laser beam is invisible, so take extra care.', 'There must be no live ammunition in the room.']],
+    ['ul', ['Use only a training laser of a known, eye-safe class.', 'Never point the laser at people, animals, mirrors or shiny surfaces.', 'An IR laser beam is invisible, so take extra care.', 'Make sure the weapon uses no live ammunition.']],
     ['h2', 'What you need'],
     ['ul', ['A computer with Chrome or Edge.', 'A webcam and a visible laser, or an IR camera and an IR laser.', 'A printer and A4 paper.', 'Internet for automatic target detection. Without it, manual detection works.']],
     ['h2', 'Individual training'],

@@ -81,7 +81,7 @@ Abus attēlus Jānis pievienoja kā dizaina koncepcijas paraugus. Pēc krāsām 
 ## 4. Drošība
 
 - Fiziskās darbības un drošības pārbaudes ar īstu aprīkojumu ir obligāts nosacījums, pirms produktu nodod reālai lietošanai.
-- Tikai treniņu lāzera ierīces; telpā nav īstas munīcijas; uz cilvēkiem netēmē.
+- Tikai treniņu lāzera ierīces; lietotājs pārliecinās, ka ierocis neizmanto īstu munīciju (par pašu telpu programma neko neapgalvo); uz cilvēkiem netēmē.
 - **Animācija pirms uzdevuma** abās vidēs: brilles, netēmē uz cilvēku, nav munīcijas, ierīci vērš tikai mērķa virzienā; IR lāzeram atsevišķs brīdinājums, jo staru neredz un acs pati neaizveras.
 - Īsa, beidzas ar apstiprinājumu. „Vēlreiz” tam pašam uzdevumam to neatkārto.
 

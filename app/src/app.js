@@ -15,6 +15,7 @@ import { initFeed } from './flow/feed.js';
 import { cameraPicks } from './flow/cameraPick.js';
 import { Home, WIP_ROUTES, exerciseName } from './flow/home.js';
 import { SettingsPanel } from './panel.js';
+import { calibPrompt } from './flow/calibPrompt.js';
 import { loadSaved, save } from './storage.js';
 import { loadOpenCv, retryOpenCv } from './aruco-opencv.js';
 import { Education } from './edu/education.js';
@@ -38,6 +39,7 @@ const state = {
   exercise: 'p5',
   cameraProfile: TARGET_CONFIG.defaultCameraProfile || 'webcam',
   deviceIds: [],
+  cameraLabels: [],
   names: [],
   ...saved.setup,
   devices: []
@@ -61,11 +63,12 @@ function store() {
 }
 
 function persist() {
-  const { shooterCount, cameraCount, shotCount, detectionMode, cameraProfile, deviceIds, names, exercise: ex } = state;
+  const { shooterCount, cameraCount, shotCount, detectionMode, cameraProfile, deviceIds, names, exercise: ex, cameraLabels } = state;
   saved.setup = {
     exercise: ex, shooterCount, cameraCount, shotCount, detectionMode, cameraProfile,
     deviceIds: Array.from(deviceIds, (id) => id || null),
-    names: Array.from(names, (n) => n || '')
+    names: Array.from(names, (n) => n || ''),
+    cameraLabels: Array.from(cameraLabels, (n) => n || '')
   };
   store();
 }
@@ -75,8 +78,11 @@ const menu = new Menu(state, persist, {
   onSafetyChange: () => renderHome()
 });
 const home = new Home({ state, onPick: (ex, n) => pickExercise(ex, n) });
+// Kalibrēšanas vērtības der līdz lapas pārlādēšanai; nākamajā treniņā kalibrē no jauna.
+const calibration = calibPrompt({ getSession: () => session, onDone: (s) => panel.showSettings(s.settings) });
 const panel = new SettingsPanel({
   getSession: () => session,
+  onCalibrated: (s) => calibration.calibrated(s),
   saved,
   save: store,
   // Treniņā mainīto skaitu rāda arī sākuma ekrānā, lai abi sakrīt.
@@ -130,11 +136,16 @@ function setAppbar() {
   if (screen === 'info') putRaw(el('pageTitle'), 'DRYRAY');
 }
 
-const role = () => saved.role;
+// Instruktora vide telefonā nav lietojama (mazs ekrāns, vairāki šāvēji): telefonā ir tikai
+// individuālā. Telefonu kā kameru datoram pievienos 03. posmā.
+const phone = window.matchMedia('(pointer:coarse) and (max-width:600px), (pointer:coarse) and (max-height:500px)').matches;
+document.documentElement.classList.toggle('phone', phone);
+const role = () => (phone && saved.role ? 'solo' : saved.role);
 
 function viewFor(route) {
   if (route === 'izglitiba') return 'edu';
   if (route === 'kas' || !role()) return 'who';
+  if (phone && (route === 'nodarbiba' || route === 'dalibnieki')) return 'solo';
   if (route === 'vingrinajumi') return 'exercises';
   if (route === 'nodarbiba' || route in PREP_ROUTES) return 'prep';
   if (route === 'iestatijumi') return 'settings';
@@ -253,8 +264,8 @@ const solo = new SoloView({
 watchGroup(() => session);
 const renderCameraPicks = cameraPicks({
   getSession: () => session,
-  onPick(slots, deviceId) {
-    for (const slot of slots) state.deviceIds[slot] = deviceId;
+  onPick(slots, deviceId, label) {
+    for (const slot of slots) { state.deviceIds[slot] = deviceId; state.cameraLabels[slot] = label; }
     persist();
     if (session) panel.showSettings(session.settings);
   }
@@ -306,11 +317,11 @@ async function launch(isSolo, friends = 0) {
   if (no !== launchNo) return;
   persist();
 
-  const { detectionMode, cameraProfile, names, deviceIds } = state;
+  const { detectionMode, cameraProfile, names, deviceIds, cameraLabels } = state;
   const scored = ex.scored;
   const shotCount = isSolo || friends ? shotsFor(ex, state.shotCount) : state.shotCount;
   const common = {
-    deviceIds, shotCount, detectionMode, cameraProfile,
+    deviceIds, cameraLabels, shotCount, detectionMode, cameraProfile,
     onFinish(shooter) {
       if (scored && shooter.shots.length) addResult({ exercise: ex.id, participant: isSolo ? 0 : shooter.index, group: !isSolo, shots: shooter.shots });
     }

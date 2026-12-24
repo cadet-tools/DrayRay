@@ -90,7 +90,8 @@ export const TARGET_CONFIG = {
 // (punktam jāparādās vairākos kadros pēc kārtas), augstāks pīķa/kontrasta/delta
 // slieksnis, mazāks max. punkta izmērs un cieta ekspozīcijas fiksācija.
 export const CAMERA_PROFILES = {
-  webcam: {},
+  // Web kamerai noklusējums ir sarkanais lāzers; citu krāsu izvēlas „Papildu” iestatījumos.
+  webcam: { overrides: { colorMode: 'red' } },
   ir: {
     // Iestatījumu pārrakstījumi (sapludināti session.settings).
     overrides: {

@@ -7,6 +7,18 @@ const node = (tag, attrs, text) => {
   return n;
 };
 
+// Pele iezīmē uzbraucot; pirksts — ar vienu pieskārienu, otrs pieskāriens noņem.
+let tapped = null;
+export function hoverOrTap(node, i, highlight) {
+  node.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') highlight(i); });
+  node.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') highlight(-1); });
+  node.addEventListener('click', (e) => {
+    const off = e.pointerType !== 'mouse' && tapped === i;
+    tapped = off ? null : i;
+    highlight(off ? -1 : i);
+  });
+}
+
 // Koordinātes mērķa platuma daļās, kā dzinējā: centrs (0.5, aspect/2).
 export function targetSvg(config, label) {
   const { rings, ringStep, targetAspect } = config;
@@ -44,8 +56,7 @@ export function targetSvg(config, label) {
       const g = node('g', { class: shot.score ? 'dt-shot' : 'dt-shot miss', 'data-i': i });
       g.append(node('circle', { cx: x, cy: y, r: 22 }), node('text', { x, y }, i + 1));
       if (onHover) {
-        g.addEventListener('pointerenter', () => onHover(i));
-        g.addEventListener('pointerleave', () => onHover(-1));
+        hoverOrTap(g, i, onHover);
       }
       return g;
     }));

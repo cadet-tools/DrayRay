@@ -2,7 +2,7 @@ import { TARGET_CONFIG, CAMERA_PROFILES } from './config.js';
 import { el } from './dom.js';
 import { confirmAction, setStatus, toast } from './ui.js';
 import { put } from './i18n.js';
-import { CameraController } from './camera.js';
+import { CameraController, listVideoInputs } from './camera.js';
 import { OpenCVArucoReader, opencvState } from './aruco-opencv.js';
 import { Shooter } from './shooter.js';
 import { audio } from './audio.js';
@@ -99,7 +99,13 @@ export class Session {
         cam.onChange = () => this._onCameraChange();
         byDevice.set(key, cam);
         this.cameras.push(cam); // pirms start(), lai teardown() to vienmēr var izslēgt
-        const ok = await cam.start(devId);
+        let ok = await cam.start(devId);
+        // Pārlūks (īpaši telefonā) var mainīt kameras identifikatoru: meklē to pašu pēc nosaukuma.
+        if (!ok && devId && cam.error === 'cam.missing') {
+          const label = this.setup.cameraLabels?.[slot];
+          const same = label && (await listVideoInputs()).find((d) => d.label === label && d.deviceId);
+          ok = await cam.start(same ? same.deviceId : null);
+        }
         if (ok) await this._lockIrExposure(cam);
       }
       this.cameraBySlot[slot] = cam;
@@ -324,7 +330,7 @@ export class Session {
     const o = (CAMERA_PROFILES[this.cameraProfile] || {}).overrides || {};
     const def = (key, base) => o[key] ?? base;
     Object.assign(this.settings, {
-      colorMode: def('colorMode', 'any'),
+      colorMode: def('colorMode', 'any'), // web kamerai profils dod 'red'
       threshold: def('threshold', TARGET_CONFIG.laserThreshold),
       refractory: TARGET_CONFIG.refractoryMs,
       glareAreaLimit: def('glareAreaLimit', TARGET_CONFIG.glareAreaLimit),

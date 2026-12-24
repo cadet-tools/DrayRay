@@ -104,3 +104,9 @@ access/entitlements.js (noteikumi; programma vēl neizmanto) → vēlāk: server
 2. „Google Auth Platform”: nosaukums DRYRAY, saziņa cadet.latvia@gmail.com, privātuma politika `https://cadet-tools.github.io/DrayRay/#/privatums`; pievieno savus testa lietotājus.
 3. Izveido **Web application** OAuth klientu ar „Authorized JavaScript origins”: `http://localhost:8000`, `https://cadet-tools.github.io`, `https://dryray-tests.cadet-latvia.workers.dev`, `https://dryray.cadet-latvia.workers.dev`.
 4. Iedod aģentam **Client ID**. Client secret nevajag; to nesūti un repozitorijā neliec.
+
+## Kalibrēšanas piedāvājums un mērķa kustība (0.21.5)
+
+- `flow/calibPrompt.js` rāda logu, kad katra kamera redz mērķi; izvēli atceras lapas atmiņā.
+- `autoCalib.js` mērījumu nepielieto, ja mērījuma laikā mērķis pārvietojās vai fona troksnis pārsniedz 70.
+- `shooter.js` `_watchTarget` salīdzina kodu vietu ar šablonu visos stāvokļos; `_movedNow` to vēlreiz pārbauda trāpījuma brīdī ar nenogludinātiem kodiem. Dzinējs (`engine/`) nav mainīts.

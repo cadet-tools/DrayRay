@@ -43,7 +43,7 @@ const MENU = {
 };
 const program = (role) => [
   ...(role === 'solo' ? [['aprikojums', 'home.equipment', 'menu.equipmentSub']] : []),
-  ['kas', 'menu.switch', 'menu.switchSub'],
+  ...(document.documentElement.classList.contains('phone') ? [] : [['kas', 'menu.switch', 'menu.switchSub']]),
   ['konts', 'menu.account', 'menu.accountSub', true],
   ['iestatijumi', 'nav.iestatijumi', 'menu.settingsSub'],
   ['atbalsts', 'nav.atbalsts', 'menu.helpSub'],

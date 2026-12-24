@@ -10,7 +10,8 @@ const TABS = ['series', 'camera', 'sound', 'advanced'];
 
 export class SettingsPanel {
   // getSession: aktīvā sesija vai null; saved/save: pārlūkā saglabātās izvēles.
-  constructor({ getSession, saved, save, onShotCount }) {
+  constructor({ getSession, saved, save, onShotCount, onCalibrated }) {
+    this.onCalibrated = onCalibrated;
     this.getSession = getSession;
     this.saved = saved;
     this.save = save;
@@ -173,7 +174,10 @@ export class SettingsPanel {
       btn.disabled = true;
       try {
         const result = await session.autoCalibrateCamera((key, kind, params) => setStatus(el('autoCalibStatus'), key, kind, params));
-        if (result && this.getSession() === session) this.showSettings(session.settings);
+        if (result && this.getSession() === session) {
+          this.showSettings(session.settings);
+          this.onCalibrated?.(session);
+        }
       } finally {
         btn.disabled = false;
       }

@@ -24,7 +24,7 @@ export function cameraPicks({ getSession, onPick }) {
           if (session.isBusy) { select.value = cam.deviceId; return; }
           const deviceId = select.value;
           await session.switchCamera(cam, deviceId);
-          onPick(session.cameraBySlot.flatMap((c, slot) => (c === cam ? [slot] : [])), deviceId);
+          onPick(session.cameraBySlot.flatMap((c, slot) => (c === cam ? [slot] : [])), deviceId, cam.label);
           render();
         });
         row.append(name, select);

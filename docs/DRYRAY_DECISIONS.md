@@ -53,6 +53,9 @@
 | 2026-12-23 | „Atskaņot šāvienus” arī grupas rezultātā; BOOT bez „Izlaist” pogas, bet pieskāriens un taustiņi to joprojām izlaiž | Jāņa prasība | Jānis |
 | 2026-12-23 | Sākuma ekrāna galvenā šūna zīmola sarkanā | Zaļā neiederējās dizainā | Jānis, krāsas izvēle: izstrāde |
 | 2026-12-23 | Auto kalibrāciju (K4), ekspozīcijas slīdni un pārkalibrēšanu pēc mērķa kustības labo pirms 03. posma, atsevišķā PR; iepriekšējo rindu par kustību tas aizstāj | Traucē fiziskajām pārbaudēm | Jānis |
+| 2026-12-24 | Telefonā instruktora vidi nerāda; 03. posmā „Savienot ar datoru” | Mazā ekrānā vairākus šāvējus vadīt nevar | Jānis |
+| 2026-12-24 | Kalibrāciju piedāvā uzreiz, kad redzams mērķis, ar iespēju neveikt; web kameras noklusējums ir sarkanais lāzers | Jāņa prasība | Jānis |
+| 2026-12-24 | Kamēr šablons nesakrīt ar mērķi, šāvienus neieskaita | Punkti būtu nepareizi, un kustība radīja viltus šāvienus | Izstrāde pēc Jāņa lūguma izvērtēt |
 
 ## Neatrisinātie jautājumi
 

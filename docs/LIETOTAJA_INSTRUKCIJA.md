@@ -1,6 +1,6 @@
 # DRYRAY lietotāja instrukcija
 
-Versijai 0.21.4. [In English](USER_GUIDE.md)
+Versijai 0.21.5. [In English](USER_GUIDE.md)
 
 > Pirmajā reizē programma jautā, kas trenējas. Īsa instrukcija ir arī programmā: **Izvēlne → Palīdzība**.
 
@@ -16,7 +16,8 @@ DRYRAY galvenā daļa ir treniņš. Izglītības sadaļa ir saglabāta, bet izv�
 - Lieto tikai treniņa lāzeru ar zināmu, acīm drošu klasi.
 - Nekad nevērs lāzeru pret cilvēkiem, dzīvniekiem, spoguļiem vai citām spīdīgām virsmām.
 - IR lāzera stars nav redzams, tāpēc rīkojies ar to īpaši uzmanīgi.
-- Telpā nedrīkst būt īsta munīcija.
+- Pārliecinies, ka ierocis neizmanto īstu munīciju.
+- Telefonā ir pieejama tikai individuālā vide.
 
 ## Kas vajadzīgs treniņam
 
@@ -56,7 +57,7 @@ Sadaļas ar žetonu **Izstrādē** vēl nestrādā; atverot tās, programma to p
 4. Pēc atskaites 3, 2, 1 atskan garāks signāls, un var šaut. Ekrānā ir kameras attēls ar mērķi un punkti; ar **Grafiskais** tā vietā redzi zīmētu mērķi. **Pauze** aptur sēriju, **Pārtraukt** to beidz, **Restartēt** sāk no jauna.
 5. Pēc pēdējā šāviena redzi punktus, trāpījumus, kustības līnijas, grupas izmēru un laikus. **Atskaņot šāvienus** parāda lāzera ceļu pēc šāviena. **Vēlreiz** atkārto to pašu uzdevumu, **Cits vingrinājums** atver sarakstu, **Uz sākumu** aizver treniņu.
 
-Ja treniņa laikā parādās, ka mērķis pazudis vai pakustējies, parādi kamerai visus četrus kodus; ja mērķis jāpārvieto sērijas laikā, spied **Pauze**, pārvieto, noturi mierā, līdz programma paziņo, ka kalibrācija atjaunota, un turpini. Bez pauzes pati kustība var tikt ieskaitīta kā šāviens. Lai trenētos ar draugu, starta ekrānā izvēlies **Trenēties kopā ar draugiem** un dalībnieku skaitu; katram vajag savu mērķi kamerā.
+Ja treniņa laikā parādās, ka mērķis pazudis vai pakustējies, parādi kamerai visus četrus kodus; ja mērķis jāpārvieto sērijas laikā, spied **Pauze**, pārvieto, noturi mierā, līdz programma paziņo, ka kalibrācija atjaunota, un turpini. Kamēr mērķis kustas, šāvienus neieskaita. Lai trenētos ar draugu, starta ekrānā izvēlies **Trenēties kopā ar draugiem** un dalībnieku skaitu; katram vajag savu mērķi kamerā.
 
 ![Treniņš](ekranuznemumi/0.21.1_trenins.jpg)
 
@@ -95,6 +96,7 @@ Grupas rezultātā katra šāvēja logā ir poga **Atskaņot**.
 Poga **Iestatījumi** treniņa ekrāna augšā:
 
 - **Sērija:** šāvienu skaits, kodu norādes un treniņa attēls (**Kamera / Grafiskais**).
+- **Kalibrēšana:** tiklīdz kamera redz mērķi, programma ekrāna vidū piedāvā kalibrēt gaismai. Tās laikā turi kameru un mērķi nekustīgi (telefonu noliec, netur rokā) un nešauj. Vari izvēlēties **Neveikt kalibrēšanu**.
 - **Kamera:** kameras izvēle, auto kalibrācija un ekspozīcija. Auto kalibrāciju palaid pēc kameras novietošanas; tās laikā nelieto lāzeru un nestāvi priekšā mērķim.
 - **Skaņa:** skaļums.
 - **Papildu:** uztveršanas sliekšņi. Maini tikai tad, ja šāvieni netiek ieskaitīti vai parādās viltus šāvieni.

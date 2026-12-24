@@ -24,6 +24,8 @@ Fiziskie testi F1–F14 ([testu plāns](DRYRAY_TEST_PLAN.md)) **vēl nav veikti*
 
 **Pēc pārbaudes ar web kameru (0.21.1, 2026-12-23; [saraksts](DRYRAY_SASKARNE_SALIDZINAJUMS.md), 8. sadaļa).** P4, P5 (K4) un P10 labots 0.21.4 un jāpārbauda ar īstu kameru. Atvērts:
 
+**Pēc telefona pārbaudes (0.21.4, 2026-12-24; [saraksts](DRYRAY_SASKARNE_SALIDZINAJUMS.md), 10. sadaļa).** Ar īstu telefonu jāpārbauda 0.21.5. Atklāts: telefonu turot rokā, uztveršana nav droša (vajag statīvu vai atbalstu); iPhone neļauj fiksēt ekspozīciju; sarkanais filtrs neietekmē galveno (starpības) detektoru (K6).
+
 | Nr. | Kas | Piezīme |
 |---|---|---|
 | P11 | Lāzera ceļš pirms šāviena | Dzinējā jāglabā īsa punktu vēsture; ar impulsa lāzeru ceļa nav |

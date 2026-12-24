@@ -6,8 +6,8 @@ let bad = 0;
 const ok = (name, pass, info = '') => { if (!pass) bad++; console.log(`${pass ? 'OK  ' : 'KĻŪDA'} ${grp} | ${name}${pass ? '' : ' | ' + (typeof info === 'string' ? info : JSON.stringify(info))}`); };
 const URL = `http://127.0.0.1:${port}/`;
 
-async function open(b, { vp = { width: 1366, height: 768 }, role, pre } = {}) {
-  const c = await L.ctx(b, vp);
+async function open(b, { vp = { width: 1366, height: 768 }, role, pre, device } = {}) {
+  const c = await L.ctx(b, vp, device);
   if (role) await c.addInitScript((r) => { if (!localStorage.getItem('dryray_settings_v1')) localStorage.setItem('dryray_settings_v1', JSON.stringify({ role: r, setup: {} })); }, role);
   const p = await c.newPage();
   p.setDefaultTimeout(12000);
@@ -272,6 +272,64 @@ const G = {
     await p.waitForFunction(() => window.__exp.at(-1) === 250);
     ok('slīdnis maina īsto ekspozīciju pret fiksēto', (await p.evaluate(() => window.__exp.join())) === '250,375,250', await p.evaluate(() => window.__exp.join()));
     noErrors(p);
+  },
+
+  // 0.21.5: kalibrēšanas piedāvājums, kustība, sarkanais lāzers, telefona rezultāts un vide.
+  async telefons(b) {
+    const keep = () => { window.__keepCalib = true; };
+    const status = (p) => text(p, '#calibStatus');
+    const p = await open(b, { role: 'solo', pre: keep });
+    await p.click('#trainBtn'); await safety(p);
+    await p.waitForSelector('#calibDlg[open]');
+    ok('tiklīdz mērķis redzams, piedāvā kalibrēt', await p.isVisible('#calibGo') && await p.isVisible('#calibSkip'));
+    await p.click('#calibGo');
+    await p.evaluate(() => { window.__move = setInterval(() => { window.__sim.pos = [{ x: 420 + Math.round(Math.random() * 60), y: 20, w: 400 }]; }, 150); });
+    await p.waitForFunction(() => /nav mainīta/.test(document.querySelector('#calibStatus').textContent), null, { timeout: 30000 });
+    ok('kustībā mērītu kalibrāciju nepielieto', await p.isVisible('#calibGo'), await status(p));
+    await p.evaluate(() => { clearInterval(window.__move); window.__sim.pos = [{ x: 420, y: 20, w: 400 }]; });
+    await p.waitForTimeout(2500);
+    await p.click('#calibGo');
+    await p.waitForSelector('#calibDlg', { state: 'hidden', timeout: 30000 });
+    ok('mierīgā attēlā kalibrē un logu aizver', /Kalibrēts|Gatavs/.test(await status(p)), await status(p));
+    ok('web kameras noklusējums ir sarkanais lāzers', (await p.$eval('#colorSeg .on', (e) => e.dataset.c)) === 'red');
+    await p.click('#backBtn');
+    await p.click('#setup [data-ex=p5]:visible'); await safety(p);
+    await p.waitForFunction(() => /Kalibrēts|Gatavs\./.test(document.querySelector('#calibStatus').textContent) && !document.querySelector('#calibDlg').open, null, { timeout: 30000 });
+    ok('nākamajā treniņā kalibrē bez atkārtota jautājuma', true);
+
+    await live(p);
+    await p.evaluate(() => { let x = 500; window.__move = setInterval(() => { x = x === 500 ? 560 : 500; window.__sim.pos = [{ x, y: 20, w: 400 }]; }, 250); });
+    await p.waitForFunction(() => /kustas/.test(document.querySelector('#trainNote').textContent), null, { timeout: 2000 });
+    await shot(p);
+    ok('par kustību paziņo uzreiz, un šāvienu kustībā neieskaita', /^Šāviens 1 /.test(await text(p, '#trainShot')), await text(p, '#trainShot'));
+    await p.evaluate(() => { clearInterval(window.__move); window.__sim.pos = [{ x: 520, y: 20, w: 400 }]; });
+    await p.waitForFunction(() => !/kustas/.test(document.querySelector('#trainNote').textContent), null, { timeout: 4000 });
+    await p.waitForTimeout(600); await shot(p);
+    await p.waitForFunction(() => /^Šāviens 2 /.test(document.querySelector('#trainShot').textContent));
+    ok('pēc apstāšanās šāvienus atkal ieskaita', true);
+    noErrors(p);
+
+    const m = await open(b, { vp: { width: 390, height: 844 }, role: 'instructor', device: { hasTouch: true, isMobile: true } });
+    ok('telefonā instruktora vides vietā ir individuālā', await view(m) === 'solo' && !(await m.isVisible('#roleLink')), await view(m));
+    await m.goto(URL + '#/kas'); await m.waitForTimeout(200);
+    ok('telefonā instruktora vidi nevar izvēlēties', !(await m.isVisible('[data-role=instructor]')) && await m.isVisible('[data-role=solo]'), await view(m));
+    await m.goto(URL); await m.waitForSelector('#intro', { state: 'detached' });
+    await m.waitForFunction(() => window.cv && window.cv.Mat, null, { timeout: 40000 });
+    await m.evaluate((u) => window.__sim.load(u, [{ x: 420, y: 20, w: 400 }]), [L.sheets[0]]);
+    await m.click('#trainBtn'); await safety(m); await m.waitForSelector('#calibDlg', { state: 'hidden' });
+    await live(m); await shot(m); await shot(m, 20);
+    await m.click('#trainStop'); await atView(m, 'app:result');
+    const top = (s) => m.$eval(s, (e) => e.getBoundingClientRect().top);
+    ok('telefonā šāvienu tabula ir virs pogām', await top('#resultView .result-table') < await top('#resultAgain'));
+    const hi = () => m.$$eval('#resultRows tr', (r) => r.map((x) => x.classList.contains('hi')).join());
+    await m.tap('#resultRows tr:nth-child(2)');
+    ok('viens pieskāriens rindai iezīmē punktu', await hi() === 'false,true', await hi());
+    await m.tap('#resultRows tr:nth-child(2)');
+    ok('otrs pieskāriens noņem iezīmi', await hi() === 'false,false', await hi());
+    await m.tap('#resultTarget .dt-shot[data-i="0"]');
+    ok('pieskāriens punktam mērķī iezīmē rindu', await hi() === 'true,false', await hi());
+    ok('pieskāriens neiezīmē tekstu', (await m.$eval('#resultView .result-table', (e) => getComputedStyle(e).userSelect)) === 'none');
+    noErrors(m);
   },
 
   async instruktors(b) {

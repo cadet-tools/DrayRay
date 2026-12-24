@@ -41,6 +41,7 @@ function serve(dir) {
 
   async function open(vp, touch = false, lang) {
     const c = await b.newContext({ viewport: vp, hasTouch: touch, isMobile: touch, deviceScaleFactor: touch ? 2 : 1 });
+    await c.addInitScript(L.skipCalib);
     if (lang) await c.addInitScript((l) => { if (!localStorage.getItem('dryray_lang')) localStorage.setItem('dryray_lang', l); }, lang);
     const p = await c.newPage();
     p.setDefaultTimeout(15000);
@@ -156,7 +157,8 @@ function serve(dir) {
     await p.screenshot({ path: `${shots}/demo-${engine}-${name}-rezultats.png` });
     await p.click('#backBtn');
     await p.evaluate(() => { location.hash = '#/kas'; });
-    await p.click('[data-role=instructor]');
+    // Telefonā instruktora vides nav (0.21.5).
+    await p.click(await p.isVisible('[data-role=instructor]') ? '[data-role=instructor]' : '[data-role=solo]');
   }
 
   async function lesson(p, name) {
@@ -187,7 +189,9 @@ function serve(dir) {
     const inside = (s) => p.$eval(s, (e) => { const q = e.getBoundingClientRect(); return q.height > 0 && q.top >= -1 && q.bottom <= innerHeight + 1; });
     await p.evaluate(() => { location.hash = '#/kas'; });
     ok(`${name}: lomas izvēlē redzamas abas valodas pogas`, await inside('.whoscreen [data-lang-set=en]'));
-    for (const role of ['solo', 'instructor']) {
+    await p.evaluate(() => { location.hash = '#/kas'; });
+    ok(`${name}: telefonā instruktora vidi nepiedāvā`, !(await p.isVisible('[data-role=instructor]')));
+    for (const role of ['solo']) {
       await p.evaluate(() => { location.hash = '#/kas'; });
       await p.click(`[data-role=${role}]`);
       await p.click('#menuBtn');
@@ -226,7 +230,10 @@ function serve(dir) {
     await p.waitForFunction(() => document.querySelector('#app').dataset.view === 'train');
     ok(`${name}: pauze un pārtraukšana ir ekrānā bez ritināšanas`, await inside('#trainPause') && await inside('#trainStop'));
     await p.waitForFunction(() => document.querySelector('#app').dataset.view === 'result', null, { timeout: 60000 });
-    ok(`${name}: rezultātā „Vēlreiz” ir ekrānā`, await inside('#resultAgain'));
+    // Šāvienu tabula ir virs pogām (Jāņa prasība), tāpēc īsā ekrānā līdz „Vēlreiz” var būt jāparitina.
+    ok(`${name}: rezultātā šāvienu tabula sākas ekrānā`, await inside('#resultRows tr'));
+    await p.locator('#resultAgain').scrollIntoViewIfNeeded();
+    ok(`${name}: „Vēlreiz” sasniedzams`, await inside('#resultAgain'));
     // Fokuss seko pogas formai: taisnstūra apvilkuma nav, mala ir redzama.
     await p.keyboard.press('Tab');
     await p.focus('#resultAgain');
@@ -262,7 +269,7 @@ function serve(dir) {
       await p.screenshot({ path: `${shots}/demo-${engine}-${name}-sakums.png` });
       await pages(p, name);
       await solo(p, name);
-      await training(p, name, n);
+      if (Math.min(vp.width, vp.height) > 600) await training(p, name, n);
       await lesson(p, name);
       await library(p, name);
       clean(p, name);

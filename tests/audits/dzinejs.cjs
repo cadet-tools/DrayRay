@@ -90,7 +90,8 @@ async function record() {
     timers = [];
     const rnd = random(seed);
     const session = new Session({ shooterCount: 1, cameraCount: 1, deviceIds: [], shotCount: 99, detectionMode: 'manual', cameraProfile: profile });
-    Object.assign(session.settings, over);
+    // Etalonā krāsa ir „Jebkura”, ja secība neizvēlas citu (lietotnes noklusējums ir sarkana).
+    Object.assign(session.settings, { colorMode: 'any' }, over);
     const video = document.createElement('canvas'); video.width = W; video.height = H; video.videoWidth = W; video.videoHeight = H;
     const cam = {
       ready: true, error: '', label: 'etalons', video, aspect: W / H, frameData: null, markers: [], markersFrame: 0,

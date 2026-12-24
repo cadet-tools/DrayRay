@@ -344,16 +344,20 @@ div.ex-card.selected{border:3px solid var(--ink)}
   #app .apphead .brand .brand-full{display:none}
   #app .apphead .brand .brand-mark{display:block}
 }
-/* Telefona rezultāts: punkti un pogas redzamas bez ritināšanas, šāvienu tabula zem tām. */
+/* Telefona rezultāts: punkti un šāvienu tabula uzreiz zem mērķa, pogas zem tām. */
 @media (max-width:680px){
   #app[data-view=result] .stage-target>div{width:min(100cqw,30dvh);height:min(100cqw,30dvh)}
   #resultView .stage-side{gap:8px}
   #resultView .result-total b{font-size:56px}
   #resultView .result-total span{font-size:22px}
-  #resultView .result-table{order:2;font-size:14px}
-  #resultView :is(.result-tools,.stage-actions){order:1}
+  #resultView .result-table{order:1;font-size:14px}
+  #resultView :is(.result-tools,.stage-actions){order:2}
   #resultView .stage-actions:has(>#resultAgain){position:static;padding:0;gap:6px}
   #resultView .stage-actions>*{flex:1 1 30%;min-height:48px;padding-inline:4px;font-size:14px}
   #resultView .result-tools{gap:6px}
   #resultView .result-tools button{flex:1 1 30%;min-height:44px;padding-inline:4px;font-size:13px}
 }
+
+/* Pieskāriens iezīmē punktu, nevis tekstu. */
+.result-table,.dtarget,.shooter{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.result-table tbody tr,.dtarget .dt-shot{cursor:pointer}

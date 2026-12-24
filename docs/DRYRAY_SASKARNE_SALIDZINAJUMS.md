@@ -174,3 +174,20 @@ Ekrānuzņēmumā redzams arī 0 punktu šāviens kadra stūrī; vai tas ir vilt
 | T3 | Rāda izvēli starp web un global shutter kameru, lai gan telefonam ir savas kameras | Labots |
 | T4 | Individuālajā režīmā elementi pārklājas | Labots starta skatā |
 | T5 | Instruktora režīms ar vairākiem šāvējiem telefonā nav lietojams; vajag savienojumu ar datoru, telefons kā kamera | Nav darīts; [03. posms](uzdevumi/03_savienojums.md) |
+
+## 10. Jāņa telefona pārbaude (0.21.4, testa vide)
+
+2026-12-24. Ar īstu telefonu 0.21.5 vēl nav pārbaudīts.
+
+| Nr. | Jāņa konstatējums | 0.21.5 |
+|---|---|---|
+| U1 | Mērķi pakustinot, salāgošana lēna un par kustību neziņo; tiek tverti šāvieni, kad šablons nesakrīt | Paziņo uzreiz, nesakritībā šāvienus neieskaita, salāgo pēc 0,4 s miera |
+| U2 | Rezultātā punkts jātur, lai iekrāsotos; iezīmējas teksts | Labots: viens pieskāriens |
+| U3 | Auto kalibrācija gaismai nedarbojas telefonā | Kustībā mērītu rezultātu vairs nepielieto (ekrānā troksnis bija 119, slieksnis 140). Cēlonis secināts no ekrānuzņēmuma, ar iPhone nav apstiprināts. iPhone neļauj fiksēt ekspozīciju |
+| U4 | Iestatījumi jāatceras | Izvēles glabā pārlūkā; kameru atrod arī pēc nosaukuma. Kalibrācijas vērtības glabā tikai līdz pārlādei, jo tās atkarīgas no gaismas |
+| U5 | Web kamerai noklusējumā sarkanais lāzers | Labots |
+| U6 | Telefonā rezultāti svarīgāki par pogām | Tabula virs pogām |
+| K1 | „Telpā nav īstas munīcijas” nevar apgalvot | „Pārliecinies, ka ierocis neizmanto īstu munīciju” |
+| K2 | Kalibrāciju piedāvāt uzreiz, ar iespēju neveikt | Logs ekrāna vidū |
+
+ELP global shutter kamera vēl nav pārbaudīta.

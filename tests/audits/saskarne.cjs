@@ -138,7 +138,7 @@ const G = {
     ok('pēc pārlādes viss saglabājies', await all() === before, await all());
     ok('vārds saglabājies', await text(p, '.name') === 'Anna');
     await p.click('#settingsToggle'); await p.click('#tab-camera'); await p.click('#resetPanelBtn');
-    ok('noklusējums atjauno kameru, bet ne skaļumu', /^100,40,220,200,22,14,18\|Jebkura/.test(await all()), await all());
+    ok('noklusējums atjauno kameru, bet ne skaļumu', /^100,40,220,200,22,14,18\|Sarkans/.test(await all()), await all());
     await p.keyboard.press('Escape'); ok('Esc aizver paneli', !(await p.isVisible('#settingsPanel')));
     await p.click('#backBtn');
     await L.pane(p, 'cameras'); await p.click('#setupCamProfileSeg [data-p="ir"]'); await L.start(p); await phases(p, '^Gatavs');

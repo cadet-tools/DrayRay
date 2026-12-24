@@ -658,6 +658,16 @@
 
 <div id="toasts" class="toasts" role="status" aria-live="polite" popover="manual"></div>
 
+<dialog id="calibDlg" class="dialog" aria-labelledby="calibTitle">
+  <h2 id="calibTitle" data-i18n="calib.title"></h2>
+  <p id="calibText"></p>
+  <p id="calibStatus" class="status" role="status"></p>
+  <div class="dialog-actions">
+    <button type="button" id="calibSkip" data-i18n="calib.skip"></button>
+    <button type="button" id="calibGo" class="go"></button>
+  </div>
+</dialog>
+
 <dialog id="confirmDlg" class="dialog" aria-labelledby="confirmTitle" aria-describedby="confirmText">
   <form method="dialog">
     <h2 id="confirmTitle"></h2>

@@ -10,14 +10,22 @@ const launch = () => chromium.launch({
   args: ['--no-sandbox', '--autoplay-policy=no-user-gesture-required']
 });
 
-async function ctx(browser, viewport) {
-  const c = await browser.newContext({ viewport: viewport || { width: 1440, height: 900 } });
+// Kalibrēšanas piedāvājumu pārējās pārbaudēs noraida kā lietotājs; pašu logu pārbauda grupa „telefons”.
+function skipCalib() {
+  new MutationObserver(() => {
+    if (!window.__keepCalib && document.querySelector('#calibDlg[open]')) document.querySelector('#calibSkip').click();
+  }).observe(document, { subtree: true, attributes: true, attributeFilter: ['open'] });
+}
+
+async function ctx(browser, viewport, extra = {}) {
+  const c = await browser.newContext({ viewport: viewport || { width: 1440, height: 900 }, ...extra });
   await c.route((u) => u.hostname !== '127.0.0.1', (r) => (
     /opencv.*\.js/.test(r.request().url())
       ? r.fulfill({ path: cvp, contentType: 'text/javascript' })
       : r.abort()
   ));
   await c.addInitScript({ path: path.join(__dirname, 'simcam.js') });
+  await c.addInitScript(skipCalib);
   return c;
 }
 
@@ -27,10 +35,11 @@ const sheets = [1, 2, 3, 4].map((i) => {
 });
 
 // Palīgi vecajām pārbaudēm, kurām vajag tikai treniņa logus. Īsto ceļu caur „Kas trenējas?”, vedni un drošību pārbauda celi.cjs.
-// Pirmajā atvēršanā izvēlas instruktora vidi.
+// Pirmajā atvēršanā izvēlas instruktora vidi; telefonā tās nav, tāpēc individuālo.
 async function enter(p) {
   await p.waitForSelector('#setup, #info', { state: 'attached' });
   if (await p.isVisible('#setup [data-role=instructor]')) await p.click('#setup [data-role=instructor]');
+  else if (await p.isVisible('#setup [data-role=solo]')) await p.click('#setup [data-role=solo]');
 }
 // Grupas treniņš ar sākuma stāvoklī izvēlētajām vērtībām: apstiprina drošību un spiež „Uz treniņu”.
 const start = (p) => p.evaluate(() => {
@@ -49,4 +58,4 @@ const pane = async (p, name) => {
 };
 const lang = (p, l) => p.evaluate((x) => document.querySelector(`[data-lang-set="${x}"]`).click(), l);
 
-module.exports = { launch, ctx, sheets, cvp, enter, start, lang, pane };
+module.exports = { skipCalib, launch, ctx, sheets, cvp, enter, start, lang, pane };

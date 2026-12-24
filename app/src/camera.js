@@ -404,9 +404,12 @@ export class CameraController {
     }
   }
 
-  // Palaiž ArUco detektēšanu augstākā izšķirtspējā, atjauno this.markers.
-  detectMarkers(reader) {
-    if (!this.ready) return { ready: false, markers: [], error: 'kamera nav gatava' };
+  // Marķieri tieši šajā brīdī, bez nogludināšanas (this.markers nemaina).
+  markersNow() {
+    return this._reader && this.ready ? this._detect(this._reader).markers || [] : [];
+  }
+
+  _detect(reader) {
     const vw = this.video.videoWidth;
     const vh = this.video.videoHeight;
     const aw = Math.min(this.config.arucoProcessWidth, vw);
@@ -417,7 +420,14 @@ export class CameraController {
     }
     const imageData = this._readFrame(this.arucoCtx, this.arucoCanvas);
     this.arucoCtx.putImageData(imageData, 0, 0);
-    const res = reader.detect(this.arucoCanvas, 1 / aw, 1 / ah);
+    return reader.detect(this.arucoCanvas, 1 / aw, 1 / ah);
+  }
+
+  // Palaiž ArUco detektēšanu augstākā izšķirtspējā, atjauno this.markers.
+  detectMarkers(reader) {
+    if (!this.ready) return { ready: false, markers: [], error: 'kamera nav gatava' };
+    this._reader = reader;
+    const res = this._detect(reader);
     if (res.ready) {
       const motion = this._markerMotion(res.markers);
       this.motionLevel = this.motionLevel
