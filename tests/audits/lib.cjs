@@ -43,6 +43,12 @@ async function enter(p) {
 }
 // Grupas treniņš ar sākuma stāvoklī izvēlētajām vērtībām: apstiprina drošību un spiež „Uz treniņu”.
 const start = (p) => p.evaluate(() => {
+  // Nodarbībā obligāts vārds un uzvārds: tukšos laukus aizpilda.
+  document.querySelectorAll('#nameInputs input').forEach((input, i) => {
+    if (input.value.trim().includes(' ')) return;
+    input.value = `User ${'ABCD'[i]}`;
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+  });
   const checks = document.querySelector('#safetyChecks');
   checks.querySelectorAll('input').forEach((x) => { x.checked = true; });
   checks.dispatchEvent(new Event('change', { bubbles: true }));

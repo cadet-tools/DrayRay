@@ -16,8 +16,10 @@ const one = (v, list) => (list.includes(v) ? v : undefined);
 const obj = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? v : {});
 const compact = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined));
 
-export const NAME_MAX = 20;
+export const NAME_MAX = 60;
 export const cleanName = (v) => (typeof v === 'string' ? v.replace(/\s+/g, ' ').trim().slice(0, NAME_MAX) : '');
+// Instruktora nodarbībā obligāts vārds un uzvārds: vismaz divi vārdi.
+export const isFullName = (v) => cleanName(v).split(' ').filter((w) => /\p{L}/u.test(w)).length >= 2;
 
 function cleanPanel(p) {
   const s = obj(p);

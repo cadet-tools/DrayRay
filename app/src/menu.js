@@ -7,7 +7,7 @@ import { t, put, putRaw, putAttr, onLang } from './i18n.js';
 import { cameraSupported, listVideoInputs, primePermissions } from './camera.js';
 import { audio } from './audio.js';
 import { assignCameraSlots, assignTargets, usedCameraCount } from './assign.js';
-import { cleanName, NAME_MAX } from './storage.js';
+import { cleanName, isFullName, NAME_MAX } from './storage.js';
 import { SHOOTER_COLORS } from './shooter.js';
 import { byShots, exercise } from './exercises.js';
 import { groupPanel } from './flow/groups.js';
@@ -108,6 +108,20 @@ export class Menu {
     this.sync();
   }
 
+  // Atzīmē un atgriež pirmo logu, kuram trūkst vārda un uzvārda; -1, ja netrūkst.
+  checkNames() {
+    let first = -1;
+    this.nameInputs.forEach((row, i) => {
+      const input = row.querySelector('input');
+      const missing = i < this.state.shooterCount && !isFullName(this.state.names[i]);
+      input.setAttribute('aria-invalid', String(missing));
+      if (missing && first < 0) first = i;
+    });
+    return first;
+  }
+
+  focusName(i) { this.nameInputs[i].querySelector('input').focus(); }
+
   get safetyDone() { return [...el('safetyChecks').querySelectorAll('input')].every((x) => x.checked); }
   get safetyCount() { return [...el('safetyChecks').querySelectorAll('input')].filter((x) => x.checked).length; }
   resetSafety() {
@@ -200,6 +214,7 @@ export class Menu {
       putAttr(input, 'aria-label', 'shooters.nameLabel', { n: i + 1 });
       input.addEventListener('input', () => {
         this.state.names[i] = cleanName(input.value);
+        if (input.getAttribute('aria-invalid') === 'true' && isFullName(input.value)) input.setAttribute('aria-invalid', 'false');
         this._renderRoster();
         this.onChange();
       });

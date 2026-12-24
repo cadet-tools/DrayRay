@@ -32,3 +32,46 @@ Instruktors parāda QR kodu; dalībnieks to noskenē savā telefonā, aizpilda a
 **Pirms būvē jāprecizē** (Jānis, vajadzības gadījumā jurists): glabāšanas termiņš, tiesiskais pamats, privātuma nosacījumi un vecāku piekrišana nepilngadīgajiem ([produkts](../DRYRAY_PRODUKTS.md)).
 
 **Gatavs, kad:** testā telefona lapa nosūta anketu, dalībnieks parādās panelī, bez vārda un uzvārda anketu nepieņem, datus var labot un dzēst.
+
+## Tehniskā koncepcija (saskaņošanai; realizācija nav sākta)
+
+Balstīta uz [produktu](../DRYRAY_PRODUKTS.md) 5. sadaļu un [arhitektūru](../DRYRAY_ARCHITECTURE.md) 3.–5. sadaļu. Kamēr Jānis to nav saskaņojis, 03. posmu nebūvē.
+
+### Darbu secība
+
+| Solis | Saturs | Jānim jādara |
+|---|---|---|
+| 03.a | `app/src/connect/`: ziņu formāts, pārbaude, rinda, apstiprinājumi, dubultu atmešana; tests ar divām pārlūka lapām | – |
+| 03.b | Savienošana caur internetu: QR ar vienreizēju kodu, WebRTC, starpnieka kods | Jāizvieto starpnieks (instrukcija repozitorijā) |
+| 03.c | „Savienot ar datoru”: telefons ar savu kameru uztver un sūta trāpījumus; stacijas ekrāns | Pārbaude ar īstu telefonu |
+| 03.d | Dalībnieka telefons redz tikai sava mērķa trāpījumus | Pārbaude |
+| 03.e | Dalībnieku reģistrācija ar QR (augstāk) | Vispirms lēmumi par datiem |
+| 03.f | Wi-Fi bez interneta (QR abos virzienos), lapa atveras bez interneta, rezultāta QR | Pārbaude tīklā bez interneta |
+
+Katrs solis ir atsevišķs PR ar testa vides versiju.
+
+### Datu aizsardzība
+
+- Video neiziet no ierīces; sūta tikai trāpījumus, stāvokli un anketu.
+- QR kods ir īslaicīgs un vienreizējs; vadītājs ierīci apstiprina. Ierīce redz tikai savu mērķi.
+- Saņemtās ziņas pārbauda kā nedrošus datus (tips, garums, vērtības).
+- WebRTC savienojums ir šifrēts. Ja jāsūta caur starpnieku, saturu šifrē ar atslēgu, kas ir tikai QR kodā (adreses daļā aiz `#`), un starpnieks neko neglabā ilgāk par piegādi.
+- Personas datus glabā tikai instruktora ierīcē; labošana, dzēšana un visas grupas dzēšana.
+
+### Riski
+
+- Daži tīkli neļauj tiešu savienojumu. Bezmaksas TURN servera nav; tad paliek lēnāka piegāde caur starpnieku.
+- Apps Script limits: 30 vienlaicīgi izpildījumi, tāpēc nepārtraukti neaptaujā.
+- QR ģenerēšanai un lasīšanai vajag atvērtā koda bibliotēku repozitorijā; licenci ieraksta [licencēs](../DRYRAY_LICENCES.md).
+- Uztveršana ar telefonu rokā nav droša; stacijai vajag statīvu.
+
+### Nepieciešamie lēmumi
+
+| Nr. | Jautājums | Ieteikums |
+|---|---|---|
+| L1 | Starpnieks: Google Apps Script (kā produkta aprakstā) vai Cloudflare Worker tajā pašā kontā | Apps Script, kā apstiprināts; abi ir bez maksas |
+| L2 | „Telefons kā kamera”: telefons pats uztver un sūta tikai trāpījumus, vai sūta video datoram | Tikai trāpījumus: ātrāk, un video neiziet no ierīces |
+| L3 | Dalībnieku datu glabāšanas termiņš instruktora ierīcē | Līdz dzēš; pēc 12 mēnešiem atgādinājums dzēst |
+| L4 | Tiesiskais pamats un nepilngadīgie (vecāku piekrišana) | Pirms 03.e saskaņo organizācija ar juristu |
+| L5 | Vai Wi-Fi bez interneta (03.f) vajag jau pirmajā versijā | Nē, pēc 03.a–03.e |
+

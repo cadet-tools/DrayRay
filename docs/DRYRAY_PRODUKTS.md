@@ -58,6 +58,10 @@ Vēl: **DRYRAY Studio** (savi treniņi, trases un pasākumi, arī ar draugiem), 
 
 Viss tas pats grupai, un: dalībnieki un grupas, nodarbības, trases, rezultātu tabula, PDF un CSV. Dalībniekam kontu neprasa. Pēc nodarbības viņš noskenē savu QR, redz pārskatu un, ja viņam ir konts, saglabā sev.
 
+### Vēsture un analīze (kopš 0.23.0)
+
+Abās vidēs pabeigtās sērijas ar punktiem glabā ierīcē: grafiki, filtri, šāvienu atskaņošana un kopā sākto sēriju salīdzinājums. Instruktoram arī dalībnieku grupas un salīdzinājums. Sinhronizācija starp ierīcēm ir 04. posmā.
+
 ### Treniņa attēls: kamera vai grafika
 
 Jāņa prasības, 2026-12-23, abām vidēm. Realizētas 0.21.1; ar īstu kameru vēl nav apstiprinātas.

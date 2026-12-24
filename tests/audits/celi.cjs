@@ -315,6 +315,7 @@ const G = {
     const p = await open(b, { role: 'solo' });
     await p.evaluate(() => { location.hash = '#/progress'; });
     await p.waitForSelector('.hist-empty');
+    ok('sadaļas nosaukums galvenē blakus logotipam', (await text(p, '#pageTitle')) === 'Mans progress' && await p.isVisible('#pageTitle') && await p.isVisible('#appbar .brand-full'));
     ok('tukša vēsture bez izdomātiem datiem', (await p.$$('.hist-item')).length === 0);
     await p.evaluate(() => { location.hash = '#/'; });
     await p.click('#trainBtn'); await safety(p);
@@ -380,11 +381,11 @@ const G = {
     await g.evaluate(() => { location.hash = '#/dalibnieki'; });
     await g.waitForSelector('#groupName');
     await g.fill('#groupName', '10.a');
-    await g.fill('#groupMembers', 'Anna\nBruno\nCēzars');
+    await g.fill('#groupMembers', 'Anna Ozola\nBruno Kalns\nCēzars Liepa');
     await g.click('#groupSave');
     await g.click('#groupFill');
     const inputs = () => g.$$eval('#nameInputs input', (e) => e.map((x) => x.value).join());
-    ok('grupa aizpilda logus', (await inputs()).startsWith('Anna,Bruno,Cēzars'), await inputs());
+    ok('grupa aizpilda logus', (await inputs()).startsWith('Anna Ozola,Bruno Kalns,Cēzars Liepa'), await inputs());
     await g.reload(); await g.waitForSelector('#groupSelect');
     ok('grupa saglabāta', (await g.$$eval('#groupSelect option', (e) => e.map((x) => x.textContent))).includes('10.a (3)'));
     noErrors(g);
@@ -509,6 +510,14 @@ const G = {
     ok('atceļot drošību, atgriežas pie aprīkojuma', true);
     await p.click('#nextBtn'); await safety(p);
     ok('bez četriem apstiprinājumiem treniņš bloķēts', await p.isDisabled('#launchBtn'));
+    for (const box of await p.$$('#safetyChecks input')) await box.check();
+    await p.click('#launchBtn');
+    await p.waitForSelector('#nameInputs input[aria-invalid=true]');
+    ok('bez vārda un uzvārda nodarbība nesākas', (await p.$$('.shooter')).length === 0);
+    await p.fill('#nameInputs input >> nth=0', 'Anna'); await p.fill('#nameInputs input >> nth=1', 'Bruno Kalns');
+    ok('ar vienu vārdu nepietiek', await p.getAttribute('#nameInputs input >> nth=0', 'aria-invalid') === 'true');
+    await p.fill('#nameInputs input >> nth=0', 'Anna Ozola');
+    await p.click('#nextBtn'); await p.click('#nextBtn'); await p.waitForSelector('#launchBtn:visible');
     for (const box of await p.$$('#safetyChecks input')) await box.check();
     await p.click('#launchBtn');
     await p.waitForFunction(() => [...document.querySelectorAll('.shooter')].length === 2);

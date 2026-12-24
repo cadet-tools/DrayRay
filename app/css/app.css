@@ -176,6 +176,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;background:var(--ink)
 .pane>h3:not(:first-child){margin-top:8px}
 .names{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .name-row{display:flex;align-items:center;gap:8px;min-width:0}
+.name-row input[aria-invalid=true]{border-color:var(--bad)}
 .device-selects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .device-selects:empty{display:none}
 .device-row{display:grid;gap:4px;min-width:0;color:var(--muted)}

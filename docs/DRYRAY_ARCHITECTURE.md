@@ -8,7 +8,7 @@ Viena tīmekļa lapa dara visu: ieslēdz kameras, atrod mērķi, reģistrē trā
 
 Versijā 0.19.0 trāpījumu noteikšana ir atdalīta [uztveršanas dzinējā](../app/src/engine/README.md). Sērijas laikā redzamo (kamera vai zīmēts mērķis) izvēlas `flow/feed.js`; uztveršana no tā nav atkarīga. Kameru maina `Session.switchCamera`, un melnu attēlu pārbauda `CameraController.checkDark`. Pazudušu vai pakustinātu mērķi `Shooter._watchTarget` parāda; sērijā pakustinātam un nostāvējušam mērķim tas kalibrāciju pārrēķina (`_applyMove`) un fona atsauci ņem no jauna. `shooter.js` vēl satur gan sērijas stāvokļus, gan zīmēšanu; tos atdala tad, kad to prasa [plāna](DRYRAY_PLANS.md) posms.
 
-**Izvietošana.** `app/` ir statiska programma bez servera. No `main` un PR to saliek divās Cloudflare Workers vidēs un (pagaidām) GitHub Pages; skat. [Cloudflare vides](DRYRAY_CLOUDFLARE.md). Vienīgais servera kods ir testa vides piekļuves pārbaude `cloudflare/worker.mjs`.
+**Izvietošana.** `app/` ir statiska programma bez servera. PR to saliek testa vidē, `main` publiskajā (Cloudflare Workers); skat. [Cloudflare vides](DRYRAY_CLOUDFLARE.md). Vienīgais servera kods ir testa vides piekļuves pārbaude `cloudflare/worker.mjs`.
 
 ## 2. Mērķa uzbūve
 
@@ -47,13 +47,16 @@ Visi avoti (dators, telefons, elektronisks mērķis) sūta vienādu notikumu. Vi
 
 ## 4. Savienojums
 
-| Variants | Plusi | Mīnusi |
-|---|---|---|
-| WebSocket caur vietējo serveri | Vienkāršs, viegli atkļūdot, der arī ESP32 | Vajag serveri un HTTPS vietējā tīklā |
-| WebRTC datu kanāls | Tieši starp ierīcēm, šifrēts | Vajag savienošanas starpnieku, sarežģītāka atkļūdošana |
-| Mākoņa serveris | HTTPS bez iestatīšanas, der dažādi tīkli | Atkarīgs no interneta, uzturēšanas izmaksas |
+Saskaņā ar [produktu](DRYRAY_PRODUKTS.md) 5. sadaļu (nav vēl būvēts; [03. posma koncepcija](uzdevumi/03_savienojums.md)):
 
-**Ieteikums:** sākt ar WebSocket un vienu centrālo serveri, bet notikumu formātu turēt neatkarīgu no savienojuma. Notikumi ir mazi, tāpēc WebRTC ātruma priekšrocība šeit nav izšķiroša. WebRTC atstāt gadījumam, ja vajadzēs rādīt video no telefona.
+| Situācija | Ceļš |
+|---|---|
+| Ir internets | QR, WebRTC datu kanāls; savienošanas ziņas caur starpnieku (Apps Script) |
+| Tiešs savienojums neizdodas | Šifrētas ziņas caur starpnieku |
+| Wi-Fi bez interneta | WebRTC, savienošanas dati QR abos virzienos |
+| Savienojuma nav | Rinda ierīcē, vēlāk nosūta vai pārnes ar QR |
+
+Agrākais ieteikums (WebSocket ar vietējo serveri) atmests: tam vajag servera programmu un sertifikātu vietējā tīklā. Ziņu formāts nav atkarīgs no transporta.
 
 ### Prasības, kas ietekmē izvēli
 
@@ -80,7 +83,7 @@ Visi avoti (dators, telefons, elektronisks mērķis) sūta vienādu notikumu. Vi
 - Video apstrādāt tikai ierīcē un nesaglabāt.
 - Individuālajā vidē var lietot segvārdu. Instruktora organizētā nodarbībā dalībnieka vārds un uzvārds ir obligāti ([produkts](DRYRAY_PRODUKTS.md), „Dalībnieku personas dati”; Jāņa lēmums 2026-12-24).
 - Dalībnieku datus nepublicē; piekļuve tikai nodarbības instruktoram, ar labošanu un dzēšanu. QR reģistrācijas pārsūtīšanu būvē tikai pēc tam, kad noteikts glabāšanas termiņš, tiesiskais pamats un privātuma nosacījumi (arī nepilngadīgajiem).
-- Pašlaik (0.23.0): vārdi un grupas ir tikai instruktora pārlūkā (`dryray_groups_v1`, `dryray_results_v1`), bez šifrēšanas; kas lieto šo pārlūku, tos redz. Obligātumu programma vēl nepārbauda.
+- Pašlaik (0.23.0): vārdi un grupas ir tikai instruktora pārlūkā (`dryray_groups_v1`, `dryray_results_v1`), bez šifrēšanas; kas lieto šo pārlūku, tos redz. Kopš 0.23.1 nodarbību nevar sākt un grupu saglabāt bez vārda un uzvārda (vismaz divi vārdi, līdz 60 zīmēm).
 - Pirms mākoņa režīma noteikt datu glabāšanas termiņu, dzēšanu un pārziņa pienākumus.
 
 ## 8. Dizaina koncepcija

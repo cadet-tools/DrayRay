@@ -129,12 +129,14 @@ function setAppbar() {
   const view = document.body.dataset.view;
   const isHome = screen === 'setup' && (view === 'solo' || view === 'instructor');
   el('appbar').dataset.mode = isHome ? 'home' : 'page';
-  const key = screen !== 'setup' ? null : WIP_ROUTES.includes(route) ? `wip.${route}Name` : TITLES[route];
+  const key = screen === 'info' ? `nav.${route === 'konts-privatums' ? 'kontsPrivatums' : route}`
+    : screen !== 'setup' ? null : WIP_ROUTES.includes(route) ? `wip.${route}Name` : TITLES[route];
   if (key) put(el('pageTitle'), key); else putRaw(el('pageTitle'), screen === 'setup' ? 'DRYRAY' : '');
   el('pageTitle').classList.toggle('sr-only', !key);
   // Darba ekrāniem ir savs virsraksts; tukšu neatstāj.
   el('pageTitle').hidden = screen !== 'setup' && screen !== 'info';
-  if (screen === 'info') putRaw(el('pageTitle'), 'DRYRAY');
+  // Lapas virsraksts ir galvenē, tāpat kā „Vingrinājumos”; lapā tas paliek tikai ekrāna lasītājam.
+  el('pageTitle').toggleAttribute('aria-hidden', screen === 'info');
 }
 
 // Instruktora vide telefonā nav lietojama (mazs ekrāns, vairāki šāvēji): telefonā ir tikai
@@ -353,6 +355,13 @@ async function launch(isSolo, friends = 0) {
 
 el('launchBtn').addEventListener('click', async () => {
   if (launching || !menu.safetyDone) return;
+  const missing = menu.checkNames();
+  if (missing >= 0) {
+    toast('toast.needNames', 'warn');
+    goStep('shooters');
+    menu.focusName(missing);
+    return;
+  }
   launching = true;
   try { await launch(false); } finally { launching = false; }
 });

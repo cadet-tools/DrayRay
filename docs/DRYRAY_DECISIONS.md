@@ -65,6 +65,8 @@
 | 2026-12-24 | Automātiskajā režīmā neieskaita šāvienu uz koda un brīdī, kad kodi nav redzami vai ir nobīdījušies | Telefona kamerai kustoties, kodu malas radīja viltus šāvienus | Izstrāde |
 | 2026-12-24 | Instruktora organizētās nodarbībās vārds un uzvārds ir obligāti; segvārdi tikai individuālajā vidē. Aizstāj ieteikumu skolēniem lietot segvārdu | Produkta koncepts: instruktoram jāzina, kura rezultāts ir kurš | Jānis |
 | 2026-12-24 | QR reģistrācija bez Google konta; papildu laukus konfigurē instruktors; dati nav publiski; termiņus un tiesisko pamatu precizē pirms ieviešanas. 03. posmu vēl nesāk | Personas dati, arī nepilngadīgo | Jānis |
+| 2026-12-24 | 0.23.1 apvieno un publicē abās Cloudflare vidēs; repozitorijs paliek publisks; 02. posma saskarnes labojumus noslēdz; nelielus dizaina uzlabojumus vēlāk; jaunus maksas pakalpojumus neveido | Praktiskā pārbaude: saskarne pieņemama | Jānis |
+| 2026-12-24 | 03. posmu nebūvē, kamēr nav saskaņota tā koncepcija | Jāņa prasība | Jānis |
 
 ## Neatrisinātie jautājumi
 

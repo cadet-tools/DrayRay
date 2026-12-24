@@ -2,6 +2,13 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
+## [0.23.1] – 2026-12-24
+
+### Mainīts
+
+- „Rezultātos”, „Mans progress” un pārējās lapās sadaļas nosaukums ir galvenē blakus logotipam.
+- Instruktora nodarbībā katram dalībniekam obligāts vārds un uzvārds (lauks līdz 60 zīmēm); grupā tāpat. Individuālajā vidē nekas nemainās.
+
 ## [0.23.0] – 2026-12-24
 
 Pārbaudīts ar imitētu kameru.

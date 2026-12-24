@@ -149,7 +149,10 @@ ok('paziņojums ir virs pilnekrāna loga', await p.evaluate(() => document.query
     await count(k, 1); await k.evaluate(() => document.activeElement.blur());
     ok('tastatūra: „Sākt nodarbību” sasniedzams', await tab('#homeInstr .hex--go')); await k.keyboard.press('Enter');
     let steps = true;
-    for (let i = 0; i < 3; i++) { steps = await tab('#nextBtn') && steps; await k.keyboard.press('Enter'); }
+    for (let i = 0; i < 3; i++) {
+      if (i === 1) { steps = await tab('#nameInputs input') && steps; await k.keyboard.type('Anna Ozola'); }
+      steps = await tab('#nextBtn') && steps; await k.keyboard.press('Enter');
+    }
     ok('tastatūra: vedņa soļi', steps);
     await k.waitForSelector('#safetyDlg[open] #safetyOk:not([disabled])'); ok('tastatūra: drošību var apstiprināt', await tab('#safetyOk')); await k.keyboard.press('Enter');
     for (let i = 0; i < 4; i++) { await tab('#safetyChecks input:not(:checked)'); await k.keyboard.press('Space'); }

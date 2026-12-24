@@ -12,11 +12,11 @@ Rindas ir izpildes secībā, ne numuru secībā; posmu numurus un uzdevumu failu
 | 2 | 02 [Lietotāja ceļš, DRYRAY nosaukums, drošības animācijas](uzdevumi/02_lietotaja_cels.md) | 0.20.0 un 0.20.1, apvienots |
 | 3 | Cloudflare testa un publiskā vide ([apraksts](DRYRAY_CLOUDFLARE.md)) | 0.20.2, apvienots |
 | 4 | 04 pamati: konts, dati, privātums | 0.21.0, apvienots |
-| 5 | 02 posma labojumi: kameras skats, saskarne, BOOT, kameras izvēle | 0.21.1–0.21.3, [PR 15](https://github.com/cadet-tools/DrayRay/pull/15), gaida apvienošanu |
-| 6 | Uztveršana un telefons: auto kalibrācija, mērķa kustība, sarkanais lāzers uz gaiša fona, telefona skati | 0.21.4–0.21.7, [PR 16](https://github.com/cadet-tools/DrayRay/pull/16), gaida apvienošanu un fizisku pārbaudi |
-| 7 | 04.a Sēriju vēsture ierīcē un šāvienu tabula (dalībnieku uzvarētājs, distance, „Pielāgojas…”) | 0.22.0–0.23.0 (arī grafiki, analīze, atskaņošana un instruktora grupas), PR 16; Jāņa lēmums 2026-12-24: pirms 03. posma |
+| 5 | 02 posma labojumi: kameras skats, saskarne, BOOT, kameras izvēle | 0.21.1–0.21.3, apvienots; posma saskarnes labojumi noslēgti (Jānis, 2026-12-24) |
+| 6 | Uztveršana un telefons: auto kalibrācija, mērķa kustība, sarkanais lāzers uz gaiša fona, telefona skati | 0.21.4–0.21.7, apvienots; fiziskās pārbaudes nav pabeigtas |
+| 7 | 04.a Sēriju vēsture ierīcē un šāvienu tabula (dalībnieku uzvarētājs, distance, „Pielāgojas…”) | 0.22.0–0.23.1, apvienots (arī grafiki, analīze, atskaņošana, instruktora grupas, obligāts vārds un uzvārds) |
 | 8 | Trāpījumi ap mērķi (skat. zemāk) | Nav sākts; kārtu nosaka Jānis |
-| 9 | 03 [Savienojums starp ierīcēm](uzdevumi/03_savienojums.md), arī „Savienot ar datoru”, dalībnieka telefons un QR dalībnieku anketa | Nav sākts; **nākamais** |
+| 9 | 03 [Savienojums starp ierīcēm](uzdevumi/03_savienojums.md), arī „Savienot ar datoru”, dalībnieka telefons un QR dalībnieku anketa | Nav sākts; **nākamais**, [koncepcija](uzdevumi/03_savienojums.md) gaida saskaņošanu |
 | 10 | 04 [Google konts un sinhronizācija](uzdevumi/04_google_progress.md) | Nav sākts (vajag Jāņa Google OAuth klientu) |
 | 11 | 05 [Vingrinājumi un dueļi](uzdevumi/05_vingrinajumi_duelji.md) | Nav sākts; uzvarētāja atzīme tabulā jau ir |
 | 12 | 06 [Trases un taktiskie uzdevumi](uzdevumi/06_trases.md) | Nav sākts |
@@ -30,7 +30,7 @@ Rindas ir izpildes secībā, ne numuru secībā; posmu numurus un uzdevumu failu
 
 ## Piezīmes par paveikto
 
-**02. posma labojumi (versija 0.21.1, PR gaida apvienošanu un fizisku pārbaudi; arī [Jāņa praktiskās pārbaudes atradumi](DRYRAY_SASKARNE_SALIDZINAJUMS.md), 7. sadaļa):** atjauno [salīdzinājuma](DRYRAY_SASKARNE_SALIDZINAJUMS.md) B kategorijas funkcijas (S1–S8, S10, S13, T5, I5) un izvēli «Kamera / Grafiskais» ([produkts](DRYRAY_PRODUKTS.md) 3. sadaļa). Ieteikums: pirms 03. un 04. posma, lai fiziskos izmēģinājumus var sākt ar kameras skatu. Nevienu atšķirību neizņem no plāna bez Jāņa apstiprinājuma.
+**02. posma labojumi (versija 0.21.1; arī [Jāņa praktiskās pārbaudes atradumi](DRYRAY_SASKARNE_SALIDZINAJUMS.md), 7. sadaļa):** atjauno [salīdzinājuma](DRYRAY_SASKARNE_SALIDZINAJUMS.md) B kategorijas funkcijas (S1–S8, S10, S13, T5, I5) un izvēli «Kamera / Grafiskais» ([produkts](DRYRAY_PRODUKTS.md) 3. sadaļa). Ieteikums: pirms 03. un 04. posma, lai fiziskos izmēģinājumus var sākt ar kameras skatu. Nevienu atšķirību neizņem no plāna bez Jāņa apstiprinājuma.
 
 Versijā 0.21.2 tajā pašā PR salaboti saskarnes atradumi no pārbaudes ar web kameru. Uztveršanas atradumus P4, P5 (K4) un P10 pēc Jāņa lēmuma dara jau pirms 03. posma, atsevišķā PR (0.21.4). Pārējais 11. posma saturs nemainās ([neatrisinātie](DRYRAY_NEATRISINATIE.md)).
 

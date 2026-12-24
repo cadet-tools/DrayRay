@@ -4,6 +4,25 @@ Viens saraksts visam, kas atlikts vai gaida Jāni. Posmos 0.14.0–0.17.0 K1–K
 
 **Fiziskā simulatora gatavība nav apstiprināta**, kamēr nav veikta aprobācija ar īstu kameru, mērķi un lāzeru. Izglītības režīms no tā nav atkarīgs, bet arī tas vēl nav izmēģināts ar īstu tāfeli vai skolēniem.
 
+## Stāvoklis pēc 0.23.1 (2026-12-24)
+
+Jānis datorā un telefonā saskarni atzina par pieņemamu. Tā **nav** fiziskā simulatora apstiprināšana.
+
+**Vēl neapstiprinātās fiziskās pārbaudes**
+
+- Viltus šāvienu aizsargs (0.23.0) ar telefonu rokā un uz statīva; vai nepazūd īsti šāvieni.
+- Sarkanais lāzers uz pelēkā un baltā (0.21.6).
+- Auto kalibrācija un mērķa pārkalibrēšana (0.21.4–0.21.5) ar abām kamerām.
+- ELP global shutter kamera ar IR profilu; vairāki mērķi vienā kamerā īstā telpā.
+- Testi F1–F14 ([testu plāns](DRYRAY_TEST_PLAN.md)) un izglītības režīms ar īstām ierīcēm.
+
+**Atlikušās nepilnības**
+
+- K1, K2, K3, K5, K6 (11. posms).
+- Trāpījumi tālu no mērķa netiek uztverti.
+- Vēsture ir tikai vienā ierīcē; nav eksporta un sinhronizācijas. Brīvā trenēšanās netiek saglabāta.
+- Dalībnieku vārdi pārlūkā nav šifrēti; termiņš un tiesiskais pamats nav noteikti (V6).
+
 ## Fiziskais aprīkojums
 
 Uz šiem jautājumiem var atbildēt tikai Jānis vai pārbaude ar īstu aprīkojumu.
@@ -34,7 +53,6 @@ Fiziskie testi F1–F14 ([testu plāns](DRYRAY_TEST_PLAN.md)) **vēl nav veikti*
 |---|---|---|
 | V5 | Brīvā trenēšanās bez punktiem vēsturē netiek saglabāta | Ja vajag arī to, jāpasaka |
 | V6 | Dalībnieku datu glabāšanas termiņš, tiesiskais pamats, privātuma nosacījumi un nepilngadīgo piekrišana | Jānis; jāzina pirms 03. posma reģistrācijas |
-| V7 | Programma vēl neprasa vārdu un uzvārdu nodarbībā; laukā teikts, ka der segvārds, un tas ir līdz 20 zīmēm | Jāmaina kopā ar 03./09. posmu vai agrāk, ja Jānis liek |
 | P11 | Lāzera ceļš pirms šāviena | Dzinējā jāglabā īsa punktu vēsture; ar impulsa lāzeru ceļa nav |
 | P12 | Mērķa kustība sērijā var tikt ieskaitīta kā šāviens | Novērots imitācijā gan ar lēcienu, gan ar lēnu kustību. Apiet: pirms pārvietošanas „Pauze” |
 | P13 | Šāvienu animācijas nav grupas (instruktora) skatā | Plānā nav ierakstīta; dabiska vieta ir [09. posms](uzdevumi/09_instruktors.md). Gaida Jāni |

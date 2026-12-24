@@ -1,6 +1,6 @@
 # DRYRAY user guide
 
-For version 0.23.0. [Latviski](LIETOTAJA_INSTRUKCIJA.md)
+For version 0.23.1. [Latviski](LIETOTAJA_INSTRUKCIJA.md)
 
 > On the first start the app asks who is training. A short guide is also in the app: **Menu → Help**.
 
@@ -70,7 +70,7 @@ If the app says the target is lost or has moved, show all four codes to the came
 On the instructor home screen press **Start a lesson**. In four steps choose:
 
 1. **Exercise:** the task and the number of shots.
-2. **Participants:** how many, and each one’s first and last name (required in a lesson; the app does not check this yet).
+2. **Participants:** how many, and each one’s first and last name (required; the lesson does not start without them).
 3. **Equipment:** automatic or manual target detection, camera type and number.
 4. **Safety:** after the animation confirm all four points.
 

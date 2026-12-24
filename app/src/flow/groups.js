@@ -1,7 +1,7 @@
 // Dalībnieku grupas instruktoram. Glabā tikai šajā pārlūkā; nekur nesūta un nesinhronizē.
 import { el } from '../dom.js';
 import { t } from '../i18n.js';
-import { cleanName } from '../storage.js';
+import { cleanName, isFullName } from '../storage.js';
 import { h } from '../shell/dom.js';
 
 const KEY = 'dryray_groups_v1';
@@ -47,6 +47,8 @@ export function groupPanel({ state, onNames }) {
     const save = (list) => {
       const title = cleanName(name.value);
       if (!title) { status.textContent = t('grp.needName'); return; }
+      const short = list.find((n) => !isFullName(n));
+      if (short) { status.textContent = t('grp.needFull', { name: short }); return; }
       const rest = listGroups().filter((g) => g.name !== title && g.name !== current?.name);
       state.groupName = title;
       write([...rest, { name: title, members: list }]);
