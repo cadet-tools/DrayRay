@@ -1,6 +1,6 @@
 # DRYRAY lietotāja instrukcija
 
-Versijai 0.21.5. [In English](USER_GUIDE.md)
+Versijai 0.21.6. [In English](USER_GUIDE.md)
 
 > Pirmajā reizē programma jautā, kas trenējas. Īsa instrukcija ir arī programmā: **Izvēlne → Palīdzība**.
 
@@ -96,6 +96,7 @@ Grupas rezultātā katra šāvēja logā ir poga **Atskaņot**.
 Poga **Iestatījumi** treniņa ekrāna augšā:
 
 - **Sērija:** šāvienu skaits, kodu norādes un treniņa attēls (**Kamera / Grafiskais**).
+- **Sarkanais uz gaiša fona** („Papildu”; web kamera, sarkanais lāzers): uztver punktu arī pēc sarkanuma. Izslēdz, ja parādās viltus šāvieni.
 - **Kalibrēšana:** tiklīdz kamera redz mērķi, programma ekrāna vidū piedāvā kalibrēt gaismai. Tās laikā turi kameru un mērķi nekustīgi (telefonu noliec, netur rokā) un nešauj. Vari izvēlēties **Neveikt kalibrēšanu**.
 - **Kamera:** kameras izvēle, auto kalibrācija un ekspozīcija. Auto kalibrāciju palaid pēc kameras novietošanas; tās laikā nelieto lāzeru un nestāvi priekšā mērķim.
 - **Skaņa:** skaļums.

@@ -2,6 +2,14 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
+## [0.21.6] – 2026-12-24
+
+Jāņa telefona pārbaude: uz pelēkā un baltā lāzeru uztver slikti. **Maina uztveršanu** (Jāņa piekrišana izmēģināt). Pārbaudīts tikai ar imitētu kameru.
+
+### Pievienots
+
+- Web kamerai ar sarkano lāzeru šāvienu meklē arī pēc sarkanuma pieauguma, ne tikai spožuma. Izslēdzams: „Iestatījumi” → „Papildu” → „Sarkanais uz gaiša fona”. Uz pilnīgi izbalināta balta tas nepalīdz; iespējami viltus šāvieni no maziem sarkaniem priekšmetiem, kas ienāk kadrā.
+
 ## [0.21.5] – 2026-12-24
 
 Jāņa telefona pārbaudes (0.21.4) labojumi. **Maina uztveršanas uzvedību.** Pārbaudīts tikai ar imitētu kameru un telefona izmēra pārlūka logu.

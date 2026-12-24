@@ -56,6 +56,7 @@
 | 2026-12-24 | Telefonā instruktora vidi nerāda; 03. posmā „Savienot ar datoru” | Mazā ekrānā vairākus šāvējus vadīt nevar | Jānis |
 | 2026-12-24 | Kalibrāciju piedāvā uzreiz, kad redzams mērķis, ar iespēju neveikt; web kameras noklusējums ir sarkanais lāzers | Jāņa prasība | Jānis |
 | 2026-12-24 | Kamēr šablons nesakrīt ar mērķi, šāvienus neieskaita | Punkti būtu nepareizi, un kustība radīja viltus šāvienus | Izstrāde pēc Jāņa lūguma izvērtēt |
+| 2026-12-24 | Sarkano lāzeru web kamerai meklē arī pēc sarkanuma; izslēdzams, ja neder | Uz gaiša fona spilgtumam nav rezerves; izmēģināt un vajadzības gadījumā atcelt | Jānis |
 
 ## Neatrisinātie jautājumi
 

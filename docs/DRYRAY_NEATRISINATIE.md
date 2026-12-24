@@ -26,6 +26,8 @@ Fiziskie testi F1–F14 ([testu plāns](DRYRAY_TEST_PLAN.md)) **vēl nav veikti*
 
 **Pēc telefona pārbaudes (0.21.4, 2026-12-24; [saraksts](DRYRAY_SASKARNE_SALIDZINAJUMS.md), 10. sadaļa).** Ar īstu telefonu jāpārbauda 0.21.5. Atklāts: telefonu turot rokā, uztveršana nav droša (vajag statīvu vai atbalstu); iPhone neļauj fiksēt ekspozīciju; sarkanais filtrs neietekmē galveno (starpības) detektoru (K6).
 
+**Uztveršana uz gaiša fona (0.21.6, izmēģinājums).** Cēlonis (no koda, ar telefonu nav apstiprināts): spilgtumam uz papīra maz rezerves, un iPhone neļauj fiksēt ekspozīciju; programmatūras ekspozīcijas slīdnis telefonā rezervi vēl samazina. Jāpārbauda ar īstu lāzeru: vai pelēkajā un baltajā uztver, un vai nerodas viltus šāvieni. Atcelšana: slēdzis vai `redBoost: false`.
+
 **Trāpījumi ap mērķi (2026-12-24, gaida Jāņa lēmumu par kārtu):** [plāns](DRYRAY_PLANS.md). Atklāts: blakus mērķiem lāzeri nav atšķirami, tāpēc tālu garāmšāvienu nevar droši piešķirt šāvējam.
 
 | Nr. | Kas | Piezīme |

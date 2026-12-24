@@ -123,6 +123,8 @@ Jāatkārto ar 0.21.4: P1–P11; īpaši auto kalibrācija, ekspozīcijas slīdn
 
 Jāpārbauda ar 0.21.5 telefonā un datorā: kalibrēšanas logs un „Neveikt kalibrēšanu”; kalibrācija, telefonu noliekot nekustīgi; šāvieni ar sarkano lāzeru pēc kalibrācijas; mērķa pakustināšana treniņā (paziņojums, neieskaitīti šāvieni, atjaunošanās); rezultāta pieskāriens; saglabātās izvēles pēc lapas pārlādes.
 
+Jāpārbauda ar 0.21.6: pa 5 šāvieniem melnajā, pelēkajā un baltajā ar ieslēgtu un izslēgtu „Sarkanais uz gaiša fona” (telefonā un datorā); vai roka vai sarkans priekšmets kadrā nerada šāvienu.
+
 ### Agrākā pieredze pēc Jāņa vārdiem
 
 Šo 2026-12-22 pastāstīja Jānis. Tie nav šeit izmērīti rezultāti, un nav zināms, ar kuru versiju tie iegūti.
