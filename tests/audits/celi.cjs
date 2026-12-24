@@ -278,11 +278,14 @@ const G = {
   async gulus(b) {
     const p = await open(b, { vp: { width: 844, height: 370 }, role: 'solo', device: { hasTouch: true, isMobile: true } });
     await p.evaluate((u) => window.__sim.load(u, [{ x: 160, y: 60, w: 400 }, { x: 720, y: 60, w: 400 }]), L.sheets.slice(0, 2));
+    const size = () => p.evaluate(() => ({ h: document.documentElement.scrollHeight, w: document.documentElement.scrollWidth, vh: innerHeight, vw: innerWidth, low: [...document.querySelectorAll('body *')].filter((e) => e.getBoundingClientRect().bottom > innerHeight + 1 && e.checkVisibility()).slice(0, 6).map((e) => `${e.id || e.className}:${Math.round(e.getBoundingClientRect().bottom)}`) }));
     const fits = () => p.evaluate(() => document.documentElement.scrollHeight <= innerHeight + 1 && document.documentElement.scrollWidth <= innerWidth + 1);
     await p.click('#trainBtn'); await p.waitForSelector('#safetyDlg[open]');
     ok('drošības logs ietilpst bez ritināšanas', await p.$eval('#safetyDlg', (e) => e.scrollHeight <= e.clientHeight + 1 && e.getBoundingClientRect().bottom <= innerHeight + 1));
     await safety(p); await ready(p);
-    ok('starta skats bez lapas ritināšanas', await fits());
+    // Tūlīt pēc mērķa atrašanas izkārtojums vēl var pārkārtoties; gaida, līdz nostājas.
+    const settled = await p.waitForFunction(() => document.documentElement.scrollHeight <= innerHeight + 1 && document.documentElement.scrollWidth <= innerWidth + 1, null, { timeout: 3000 }).then(() => true, () => false);
+    ok('starta skats bez lapas ritināšanas', settled, await size());
     await p.click('#soloTogether [data-n="2"]');
     await p.waitForFunction(() => document.querySelectorAll('.shooter').length === 2);
     await p.waitForFunction(() => [...document.querySelectorAll('.phase')].every((x) => x.textContent === 'Gatavs'));
