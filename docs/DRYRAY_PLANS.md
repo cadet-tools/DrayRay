@@ -16,7 +16,7 @@ Rindas ir izpildes secībā, ne numuru secībā; posmu numurus un uzdevumu failu
 | 6 | Uztveršana un telefons: auto kalibrācija, mērķa kustība, sarkanais lāzers uz gaiša fona, telefona skati | 0.21.4–0.21.7, apvienots; fiziskās pārbaudes nav pabeigtas |
 | 7 | 04.a Sēriju vēsture ierīcē un šāvienu tabula (dalībnieku uzvarētājs, distance, „Pielāgojas…”) | 0.22.0–0.23.1, apvienots (arī grafiki, analīze, atskaņošana, vadītāja grupas, obligāts vārds un uzvārds) |
 | 8 | Trāpījumi ap mērķi (skat. zemāk) | Nav sākts; kārtu nosaka Jānis |
-| 9 | 03 [Savienojums starp ierīcēm](uzdevumi/03_savienojums.md), arī „Savienot ar datoru”, dalībnieka telefons un QR dalībnieku anketa | **Sākts**: 03.a (savienojuma slānis, 0.24.0) gaida apvienošanu; L1–L5 apstiprināti 2026-12-24 ([koncepcija](uzdevumi/03_savienojums.md)) |
+| 9 | 03 [Savienojums starp ierīcēm](uzdevumi/03_savienojums.md), arī „Savienot ar datoru”, dalībnieka telefons un QR dalībnieku anketa | **Sākts**: 03.a (0.24.0) apvienots; 03.b (starpnieks un savienošana, 0.25.0) gaida apvienošanu; L1–L5 apstiprināti 2026-12-24 ([koncepcija](uzdevumi/03_savienojums.md)) |
 | 10 | 04 [Google konts un sinhronizācija](uzdevumi/04_google_progress.md) | Nav sākts (vajag Jāņa Google OAuth klientu) |
 | 11 | 05 [Vingrinājumi un dueļi](uzdevumi/05_vingrinajumi_duelji.md) | Nav sākts; uzvarētāja atzīme tabulā jau ir |
 | 12 | 06 [Trases un taktiskie uzdevumi](uzdevumi/06_trases.md) | Nav sākts |

@@ -63,6 +63,10 @@ Lieto Python pakotnes `opencv-python` un Pillow. Projektā to nav, lietotājs t�
 - **Fonts logotipa avota failā ?** `DRYRAY_FULL.svg` tekstā min fontu Doppio One. Fonts projektam nav pievienots; tā licence jāpārbauda pirms komercializācijas.
 - **SVG Repo bultiņa.** Vietnē katrai ikonai ir sava licence. [Līdzīga ikona ar to pašu nosaukumu](https://www.svgrepo.com/svg/509905/dropdown-arrow) ir ar MIT licenci, bet nav apstiprināts, ka tā ir tieši šī. Programma lieto savu bultiņu.
 
+## Starpnieks
+
+Savienošanai lieto Google Apps Script tīmekļa lietotni `https://script.google.com` ([starpnieks](../starpnieks/README.md)) un publisko STUN serveri `stun.l.google.com`.
+
 ## Vēsturiskās versijas (`legacy/`)
 
 Tur ir projekta kods un mērķu attēli; citu autoru bibliotēku kopiju nav. P0 un P4–D2 ielādē OpenCV.js no `docs.opencv.org`, bet D1 un D2 arī Inter un Oswald no Google Fonts. Mape netiek mainīta.
