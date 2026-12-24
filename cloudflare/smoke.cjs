@@ -32,13 +32,19 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   page.on('pageerror', (e) => problems.push(e.message));
   page.on('response', (r) => { if (r.status() >= 400 && !r.url().endsWith('/favicon.ico')) problems.push(`${r.status()} ${r.url()}`); });
   page.on('request', (r) => { if (/^http/.test(r.url()) && new URL(r.url()).host !== new URL(site).host) problems.push(`cita vietne ${r.url()}`); });
+  // Uzreiz pēc izvietošanas Cloudflare brīdi var atbildēt ar divu versiju failiem (testa vidē iepriekšējais ir cits PR).
+  // Tāpēc lapu ielādē vēlreiz; kļūda, kas paliek pēc minūtes, ir īsta.
+  let seen, opened;
   for (let i = 0; ; i++) {
+    problems.length = 0;
     await page.goto(site);
-    const seen = await page.getAttribute('#testBadge', 'data-commit').catch(() => null);
-    if (!commit || seen === commit || i >= 12) { ok('izvietota pareizā versija', !commit || seen === commit, { seen, commit }); break; }
-    await wait(5000);
+    seen = await page.getAttribute('#testBadge', 'data-commit').catch(() => null);
+    opened = await page.waitForSelector('#setup:not(.hidden)', { timeout: 20000 }).then(() => true, () => false);
+    if (opened && !problems.length && (!commit || seen === commit)) break;
+    if (i >= 5) break;
+    await wait(10000);
   }
-  const opened = await page.waitForSelector('#setup:not(.hidden)', { timeout: 60000 }).then(() => true, () => false);
+  ok('izvietota pareizā versija', !commit || seen === commit, { seen, commit });
   ok('programma atveras', opened, problems);
   ok('bez imitētās demonstrācijas', !await page.$('.demo-bar'));
   ok('nav kļūdu un citu vietņu', !problems.length, problems);
