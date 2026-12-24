@@ -9,6 +9,7 @@ on:
 
 permissions:
   contents: read
+  checks: read
 
 concurrency:
   group: demonstracija-${{ github.ref }}
@@ -22,23 +23,44 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 2
+      # Apvienojot PR, kura zars jau saturēja main, kods ir tieši tas pats, ko PR pārbaudīja: otrreiz to nedara.
+      # Citādi (cits koks, tiešs push, palaists ar roku) pārbauda visu.
+      - name: Vai šis pats kods jau pārbaudīts PR
+        id: tested
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pr=$(git rev-parse -q --verify 'HEAD^2') || exit 0
+          [ "$(git rev-parse 'HEAD^{tree}')" = "$(git rev-parse "$pr^{tree}")" ] || exit 0
+          passed=$(gh api "repos/$GITHUB_REPOSITORY/commits/$pr/check-runs?check_name=sagatavo" -q '[.check_runs[] | select(.conclusion == "success")] | length') || exit 0
+          if [ "$passed" -gt 0 ]; then
+            echo "yes=true" >> "$GITHUB_OUTPUT"
+            echo "::notice::Šis kods jau pārbaudīts ($pr); pārbaudes neatkārto."
+          fi
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        if: steps.tested.outputs.yes != 'true'
         with:
           node-version: 22
           cache: npm
           cache-dependency-path: tests/audits/package-lock.json
       - run: npm ci --ignore-scripts
+        if: steps.tested.outputs.yes != 'true'
         working-directory: tests/audits
       - name: Vietējā kopija, Chromium
+        if: steps.tested.outputs.yes != 'true'
         run: node tests/audits/demo.cjs
         env:
           CHROME: /usr/bin/google-chrome
       - name: Vietējā kopija, WebKit (iPhone un iPad pārlūka dzinējs)
+        if: steps.tested.outputs.yes != 'true'
         run: npx playwright-core install --with-deps webkit && node demo.cjs
         working-directory: tests/audits
         env:
           DEMO_BROWSER: webkit
       - run: node demo/build.cjs _site
+        if: steps.tested.outputs.yes != 'true'
       - name: Ekrānuzņēmumi
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

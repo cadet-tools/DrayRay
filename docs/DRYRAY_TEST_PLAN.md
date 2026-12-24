@@ -23,7 +23,7 @@ npm test                      # viss
 node visi.cjs stabilitate     # tikai viena daļa
 ```
 
-To pašu GitHub Actions („Saskarnes testi”) palaiž katram izmaiņu pieprasījumam un katrai izmaiņai `main`. Ja kaut kas neizdodas, ekrānuzņēmumi ir pie palaišanas rezultāta. Tur pārbauda arī to, ka `legacy/` faili nav mainīti.
+To pašu GitHub Actions („Saskarnes testi”) palaiž katram izmaiņu pieprasījumam un katrai izmaiņai `main`. Ja `main` apvienojuma kods ir tieši tas pats, kas PR jau izturēja (vienāds git koks), pārbaudes neatkārto; publisko adresi pārbauda vienmēr. Ja kaut kas neizdodas, ekrānuzņēmumi ir pie palaišanas rezultāta. Tur pārbauda arī to, ka `legacy/` faili nav mainīti.
 
 Atsevišķi skripti:
 

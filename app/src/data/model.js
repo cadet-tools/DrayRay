@@ -8,7 +8,6 @@
 //     deleted:  [ { id, time } ] }              // dzēšanas atzīmes, lai dzēstais neatgriežas
 export const FORMAT = 'dryray-data';
 export const VERSION = 1;
-export const RESULTS_MAX = 200;
 export const DELETED_MAX = 1000;
 export const PROFILE_NAME_MAX = 40;
 // Kameras, kalibrācija, dalībnieku vārdi un valoda paliek ierīcē.
@@ -54,7 +53,7 @@ export function merge(one, two) {
     version: VERSION,
     profile: newer(a.profile, b.profile),
     settings: newer(a.settings, b.settings),
-    results: [...results.values()].sort((x, y) => x.time - y.time || x.eventId.localeCompare(y.eventId)).slice(-RESULTS_MAX),
+    results: [...results.values()].sort((x, y) => x.time - y.time || x.eventId.localeCompare(y.eventId)),
     deleted: [...gone].map(([id, at]) => ({ id, time: at })).sort((x, y) => x.time - y.time || x.id.localeCompare(y.id)).slice(-DELETED_MAX)
   };
 }
