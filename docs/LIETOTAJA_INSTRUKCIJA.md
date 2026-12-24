@@ -87,7 +87,7 @@ Ja sērija vēl notiek, programma pirms rezultātu dzēšanas pārjautā.
 **Labi zināt**
 
 - Kamēr sērija notiek, programmas logam jābūt redzamam. Ja to paslēpj, sērija pati apstājas pauzē.
-- Individuālā sākumlapā rāda, cik treniņu un šāvienu bijis šonedēļ. Visas sērijas ar punktiem ir sadaļā **Mans progress** (vadītājam **Rezultāti**): atver sēriju, lai redzētu mērķi un katra šāviena punktus un laiku. Vēsture glabājas tikai šajā ierīcē; to var izdzēst turpat.
+- Individuālā sākumlapā rāda, cik treniņu un šāvienu bijis šonedēļ. Visas sērijas ar punktiem ir sadaļā **Mans progress** (vadītājam **Rezultāti**): atver sēriju, lai redzētu mērķi un katra šāviena punktus un laiku. Ar **Eksportēt CSV** atlasītās sērijas saglabā failā (atver ar Excel). Vēsture netiek automātiski dzēsta. Vēsture glabājas tikai šajā ierīcē; to var izdzēst turpat.
 - Vēsturē ir grafiki (rezultāts laikā, grupējums, sērijas pa dienām un diennakts laiku, punktu sadalījums), filtri un šāvienu atskaņošana.
 - Vadītājs sadaļā **Dalībnieki** var saglabāt grupas (vārdus pa rindām) un ar „Ielikt nākamos logos” mainīt šāvējus; **Rezultāti** tos salīdzina.
 - **Distance** izvēle sākuma ekrānā tikai pieraksta attālumu pie rezultāta.

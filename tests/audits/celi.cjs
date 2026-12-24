@@ -497,6 +497,32 @@ const G = {
     noErrors(m);
   },
 
+  async krajums(b) {
+    const p = await open(b, { role: 'solo' });
+    const r = await p.evaluate(async () => {
+      const m = await import('/src/results.js');
+      const shots = [{ u: 0.5, v: 0.5, score: 10, time: 1 }];
+      for (let i = 0; i < 230; i++) m.addResult({ exercise: 'p3', participant: 0, shots }, Date.now() - 1000 + i);
+      const kept = m.listResults().length;
+      const real = Storage.prototype.setItem;
+      Storage.prototype.setItem = () => { throw new DOMException('full', 'QuotaExceededError'); };
+      const full = m.addResult({ exercise: 'p3', participant: 0, shots });
+      const held = m.listResults().length;
+      Storage.prototype.setItem = real;
+      m.addResult({ exercise: 'p3', participant: 0, shots });
+      return { kept, unsaved: full.unsaved === true, held, after: JSON.parse(localStorage.getItem('dryray_results_v1')).list.length, left: m.unsavedCount() };
+    });
+    ok('glabā vairāk nekā 200 sērijas', r.kept === 230, JSON.stringify(r));
+    ok('pilnā krātuvē sērija nepazūd un to pasaka', r.unsaved && r.held === 231, JSON.stringify(r));
+    ok('kad vieta ir, nesaglabātā sērija tiek ierakstīta', r.after === 232 && r.left === 0, JSON.stringify(r));
+    await p.evaluate(() => { location.hash = '#/progress'; });
+    await p.waitForSelector('#histExport:visible');
+    const [file] = await Promise.all([p.waitForEvent('download'), p.click('#histExport')]);
+    const text = require('fs').readFileSync(await file.path(), 'utf8');
+    ok('CSV eksportā ir visas sērijas', /\.csv$/.test(file.suggestedFilename()) && text.trim().split('\r\n').length === 233, `${file.suggestedFilename()} ${text.trim().split('\r\n').length}`);
+    noErrors(p);
+  },
+
   async vaditajs(b) {
     const p = await open(b, { role: 'instructor' });
     await p.click('#homeInstr .hex--go');

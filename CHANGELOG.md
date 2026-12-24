@@ -8,6 +8,14 @@ Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](
 
 - Posma 03 otrā daļa (03.b): [starpnieka kods](starpnieks/README.md) Google Apps Script, savienošana ar vienreizēju kodu un šifrētu WebRTC savienojumu; pārbaude `tests/audits/starpnieks.cjs`. Saskarne nav mainīta. Starpnieks izvietots, adrese ierakstīta `config.js`; darbplūsma „Starpnieka pārbaude” to pārbauda no GitHub.
 
+## [0.24.1] – 2026-12-24
+
+### Mainīts
+
+- Rezultātu vēstures 200 ierakstu ierobežojums noņemts; ja pārlūka krātuve ir pilna, par to brīdina.
+- Vēsturē poga „Eksportēt CSV”.
+- GitHub pārbaudes neatkārto jau pārbaudītu, identisku kodu.
+
 ## [0.24.0] – 2026-12-24
 
 ### Pievienots
