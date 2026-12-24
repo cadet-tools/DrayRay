@@ -35,7 +35,7 @@ const sheets = [1, 2, 3, 4].map((i) => {
 });
 
 // Palīgi vecajām pārbaudēm, kurām vajag tikai treniņa logus. Īsto ceļu caur „Kas trenējas?”, vedni un drošību pārbauda celi.cjs.
-// Pirmajā atvēršanā izvēlas instruktora vidi; telefonā tās nav, tāpēc individuālo.
+// Pirmajā atvēršanā izvēlas vadītāja vidi; telefonā tās nav, tāpēc individuālo.
 async function enter(p) {
   await p.waitForSelector('#setup, #info', { state: 'attached' });
   if (await p.isVisible('#setup [data-role=instructor]')) await p.click('#setup [data-role=instructor]');
@@ -54,7 +54,7 @@ const start = (p) => p.evaluate(() => {
   checks.dispatchEvent(new Event('change', { bubbles: true }));
   document.querySelector('#launchBtn').click();
 });
-// Viena instruktora sagatavošanas lapa (tiešā adrese); vingrinājums un šāvienu skaits ir vedņa pirmajā solī.
+// Viena vadītāja sagatavošanas lapa (tiešā adrese); vingrinājums un šāvienu skaits ir vedņa pirmajā solī.
 const PANE = { shooters: 'dalibnieki', shots: 'nodarbiba', mode: 'aprikojums', cameras: 'aprikojums' };
 const pane = async (p, name) => {
   await p.evaluate((h) => { location.hash = h; }, `#/${PANE[name]}`);

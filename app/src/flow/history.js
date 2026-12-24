@@ -1,4 +1,4 @@
-// Vēsture un analīze („Mans progress” un instruktora „Rezultāti”). Rāda tikai šajā ierīcē
+// Vēsture un analīze („Mans progress” un vadītāja „Rezultāti”). Rāda tikai šajā ierīcē
 // saglabātās sērijas; visus skaitļus rēķina no tām.
 import { TARGET_CONFIG } from '../config.js';
 import { exercise } from '../exercises.js';
@@ -103,7 +103,7 @@ function analysis(list) {
   return [tiles, ...charts];
 }
 
-// Instruktoram: katra dalībnieka sērijas, labākā, vidējā un pēdējā.
+// Vadītājam: katra dalībnieka sērijas, labākā, vidējā un pēdējā.
 function people(list) {
   const by = new Map();
   for (const r of list) {

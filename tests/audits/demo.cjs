@@ -157,7 +157,7 @@ function serve(dir) {
     await p.screenshot({ path: `${shots}/demo-${engine}-${name}-rezultats.png` });
     await p.click('#backBtn');
     await p.evaluate(() => { location.hash = '#/kas'; });
-    // Telefonā instruktora vides nav (0.21.5).
+    // Telefonā vadītāja vides nav (0.21.5).
     await p.click(await p.isVisible('[data-role=instructor]') ? '[data-role=instructor]' : '[data-role=solo]');
   }
 
@@ -190,7 +190,7 @@ function serve(dir) {
     await p.evaluate(() => { location.hash = '#/kas'; });
     ok(`${name}: lomas izvēlē redzamas abas valodas pogas`, await inside('.whoscreen [data-lang-set=en]'));
     await p.evaluate(() => { location.hash = '#/kas'; });
-    ok(`${name}: telefonā instruktora vidi nepiedāvā`, !(await p.isVisible('[data-role=instructor]')));
+    ok(`${name}: telefonā vadītāja vidi nepiedāvā`, !(await p.isVisible('[data-role=instructor]')));
     for (const role of ['solo']) {
       await p.evaluate(() => { location.hash = '#/kas'; });
       await p.click(`[data-role=${role}]`);

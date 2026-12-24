@@ -16,6 +16,19 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     if (status === 401) break;
     await wait(5000);
   }
+  // Negaidītu atbildi (piemēram, 429) izraksta ar galvenēm un saturu, lai redzētu, kurš to sūta un kāpēc.
+  // Publiskā adrese rāda, vai ierobežojums skar tikai testa vidi. Pieprasījums ir bez frāzes, noslēpumu tajā nav.
+  const describe = async (url) => {
+    const r = await fetch(url, { redirect: 'manual' }).catch((e) => ({ error: e.message }));
+    if (r.error) return console.log(`INFO ${url} | ${r.error}`);
+    const head = ['server', 'cf-ray', 'retry-after', 'content-type', 'cf-mitigated'].map((h) => `${h}=${r.headers.get(h)}`).join(' ');
+    const body = (await r.text()).replace(/<(style|script)[\s\S]*?<\/\1>|<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+    console.log(`INFO ${url} | ${r.status} | ${head} | ${body.slice(0, 600)}`);
+  };
+  if (await fetch(site, { redirect: 'manual' }).then((r) => r.status !== 401, () => true)) {
+    await describe(site);
+    await describe(site.replace('dryray-tests.', 'dryray.'));
+  }
   const b = await pw.chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--no-sandbox', '--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'] });
   const c = await b.newContext({ viewport: { width: 1366, height: 768 } });
   for (const p of ['', 'src/version.js', 'vendor/opencv.js', 'targets/generator']) {

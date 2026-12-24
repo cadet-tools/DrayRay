@@ -1,5 +1,5 @@
 // 02. posma lietotāja ceļi ar IMITĒTU kameru (nav fiziska lāzera tests).
-// Lietojums: node celi.cjs <ports> <grupa>, grupas: individuali kludas instruktors sakumlapas
+// Lietojums: node celi.cjs <ports> <grupa>, grupas: individuali kludas vaditajs sakumlapas
 const L = require('./lib.cjs');
 const [port, grp] = process.argv.slice(2);
 let bad = 0;
@@ -219,9 +219,15 @@ const G = {
     await p.waitForFunction(() => !/nav redzams/.test(document.querySelector('#trainNote').textContent));
     await p.click('#trainStop'); await atView(p, 'app:result');
     ok('rezultātā ir „Cits vingrinājums” un atskaņošana', await p.isVisible('#resultView a[href="#/vingrinajumi"]') && await p.isVisible('#resultReplay'));
+    // Zīme uz punkta: ja rezultātu pārzīmē (tas pārtrauc atskaņošanu), tā pazūd.
+    await p.$eval('#resultTarget .dt-shot', (d) => { d.dataset.keep = '1'; });
     await p.click('#resultReplay');
     await p.waitForSelector('#resultTarget .dt-laser', { state: 'attached' });
+    await p.evaluate(() => { window.__sim.pos = [{ x: 3000, y: 20, w: 400 }]; });
+    await p.waitForTimeout(2500);
     await p.waitForSelector('#resultTarget .dt-laser', { state: 'detached' });
+    ok('kameras stāvoklis nepārzīmē rezultātu un nepārtrauc atskaņošanu', await p.$$eval('#resultTarget .dt-shot[data-keep]', (e) => e.length) === 1);
+    await p.evaluate(() => { window.__sim.pos = [{ x: 420, y: 20, w: 400 }]; });
     ok('atskaņošana beidzas, un trāpījumi paliek redzami', await p.$$eval('#resultTarget .dt-shot', (d) => d.every((x) => x.style.display === '')));
     await p.click('#backBtn');
     ok('augšējā poga no rezultāta ved uz vingrinājumiem', await view(p) === 'exercises', await view(p));
@@ -469,9 +475,9 @@ const G = {
     noErrors(p);
 
     const m = await open(b, { vp: { width: 390, height: 844 }, role: 'instructor', device: { hasTouch: true, isMobile: true } });
-    ok('telefonā instruktora vides vietā ir individuālā', await view(m) === 'solo' && !(await m.isVisible('#roleLink')), await view(m));
+    ok('telefonā vadītāja vides vietā ir individuālā', await view(m) === 'solo' && !(await m.isVisible('#roleLink')), await view(m));
     await m.goto(URL + '#/kas'); await m.waitForTimeout(200);
-    ok('telefonā instruktora vidi nevar izvēlēties', !(await m.isVisible('[data-role=instructor]')) && await m.isVisible('[data-role=solo]'), await view(m));
+    ok('telefonā vadītāja vidi nevar izvēlēties', !(await m.isVisible('[data-role=instructor]')) && await m.isVisible('[data-role=solo]'), await view(m));
     await m.goto(URL); await m.waitForSelector('#intro', { state: 'detached' });
     await m.waitForFunction(() => window.cv && window.cv.Mat, null, { timeout: 40000 });
     await m.evaluate((u) => window.__sim.load(u, [{ x: 420, y: 20, w: 400 }]), [L.sheets[0]]);
@@ -491,7 +497,7 @@ const G = {
     noErrors(m);
   },
 
-  async instruktors(b) {
+  async vaditajs(b) {
     const p = await open(b, { role: 'instructor' });
     await p.click('#homeInstr .hex--go');
     ok('1. solis: vingrinājums', await view(p) === 'prep' && await p.isVisible('#prepExList'), await view(p));

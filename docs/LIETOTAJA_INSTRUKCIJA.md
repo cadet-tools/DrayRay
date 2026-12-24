@@ -43,7 +43,7 @@ DRYRAY galvenā daļa ir treniņš. Izglītības sadaļa ir saglabāta, bet izv�
 
 ![Kas trenējas](ekranuznemumi/0.20_kas.jpg)
 
-**Individuāli** ir treniņš vienam. **Instruktors** ir grupas nodarbība 1–4 dalībniekiem. Izvēli vēlāk maina ar **Izvēlne → Mainīt vidi**. Konts nav vajadzīgs. Sadaļā **Izvēlne → Profils un konts** var ierakstīt segvārdu; **Privātuma iestatījumos** var izslēgt rezultātu glabāšanu, tos izdzēst un lejupielādēt savus datus. Pieslēgšanās ar Google vēl nav ieslēgta.
+**Individuāli** ir treniņš vienam. **Vadītājs** ir grupas nodarbība 1–4 dalībniekiem. Izvēli vēlāk maina ar **Izvēlne → Mainīt vidi**. Konts nav vajadzīgs. Sadaļā **Izvēlne → Profils un konts** var ierakstīt segvārdu; **Privātuma iestatījumos** var izslēgt rezultātu glabāšanu, tos izdzēst un lejupielādēt savus datus. Pieslēgšanās ar Google vēl nav ieslēgta.
 
 Sadaļas ar žetonu **Izstrādē** vēl nestrādā; atverot tās, programma to pasaka.
 
@@ -65,7 +65,7 @@ Ja treniņa laikā parādās, ka mērķis pazudis vai pakustējies, parādi kame
 
 ## 5. Grupas nodarbība
 
-Instruktora sākumlapā spied **Sākt nodarbību**. Četros soļos izvēlies:
+Vadītāja sākumlapā spied **Sākt nodarbību**. Četros soļos izvēlies:
 
 1. **Vingrinājums:** uzdevums un šāvienu skaits.
 2. **Dalībnieki:** skaits un katra vārds un uzvārds (obligāti; bez tiem nodarbība nesākas).
@@ -87,9 +87,9 @@ Ja sērija vēl notiek, programma pirms rezultātu dzēšanas pārjautā.
 **Labi zināt**
 
 - Kamēr sērija notiek, programmas logam jābūt redzamam. Ja to paslēpj, sērija pati apstājas pauzē.
-- Individuālā sākumlapā rāda, cik treniņu un šāvienu bijis šonedēļ. Visas sērijas ar punktiem ir sadaļā **Mans progress** (instruktoram **Rezultāti**): atver sēriju, lai redzētu mērķi un katra šāviena punktus un laiku. Vēsture glabājas tikai šajā ierīcē; to var izdzēst turpat.
+- Individuālā sākumlapā rāda, cik treniņu un šāvienu bijis šonedēļ. Visas sērijas ar punktiem ir sadaļā **Mans progress** (vadītājam **Rezultāti**): atver sēriju, lai redzētu mērķi un katra šāviena punktus un laiku. Vēsture glabājas tikai šajā ierīcē; to var izdzēst turpat.
 - Vēsturē ir grafiki (rezultāts laikā, grupējums, sērijas pa dienām un diennakts laiku, punktu sadalījums), filtri un šāvienu atskaņošana.
-- Instruktors sadaļā **Dalībnieki** var saglabāt grupas (vārdus pa rindām) un ar „Ielikt nākamos logos” mainīt šāvējus; **Rezultāti** tos salīdzina.
+- Vadītājs sadaļā **Dalībnieki** var saglabāt grupas (vārdus pa rindām) un ar „Ielikt nākamos logos” mainīt šāvējus; **Rezultāti** tos salīdzina.
 - **Distance** izvēle sākuma ekrānā tikai pieraksta attālumu pie rezultāta.
 - Ja trenējas vairāki, pēc sērijas redzama **Rezultātu tabula** (telefonā poga „Tabula”) ar uzvarētāju un ātrāko trāpījumu.
 
