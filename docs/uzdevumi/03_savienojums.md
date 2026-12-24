@@ -67,6 +67,8 @@ Katrs solis ir atsevišķs PR ar testa vides versiju.
 
 ### Nepieciešamie lēmumi
 
+Neviens nav apstiprināts (Jānis, 2026-12-24); ieteikumi ir tikai priekšlikumi.
+
 | Nr. | Jautājums | Ieteikums |
 |---|---|---|
 | L1 | Starpnieks: Google Apps Script (kā produkta aprakstā) vai Cloudflare Worker tajā pašā kontā | Apps Script, kā apstiprināts; abi ir bez maksas |

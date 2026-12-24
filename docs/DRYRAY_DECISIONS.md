@@ -67,6 +67,8 @@
 | 2026-12-24 | QR reģistrācija bez Google konta; papildu laukus konfigurē instruktors; dati nav publiski; termiņus un tiesisko pamatu precizē pirms ieviešanas. 03. posmu vēl nesāk | Personas dati, arī nepilngadīgo | Jānis |
 | 2026-12-24 | 0.23.1 apvieno un publicē abās Cloudflare vidēs; repozitorijs paliek publisks; 02. posma saskarnes labojumus noslēdz; nelielus dizaina uzlabojumus vēlāk; jaunus maksas pakalpojumus neveido | Praktiskā pārbaude: saskarne pieņemama | Jānis |
 | 2026-12-24 | 03. posmu nebūvē, kamēr nav saskaņota tā koncepcija | Jāņa prasība | Jānis |
+| 2026-12-24 | L1–L5 (03. posma koncepcija) **nav apstiprināti**; izvērtēs pēc pilnās atskaites; 02. posma noslēgumu tie nebloķē | Jāņa lēmums | Jānis |
+| 2026-12-24 | Testu apjomu nesamazina, jaunus mākslīgus lietošanas ierobežojumus neievieš, maksas pakalpojumus bez atļaujas neaktivizē | Jāņa lēmums | Jānis |
 
 ## Neatrisinātie jautājumi
 

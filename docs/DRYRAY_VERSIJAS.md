@@ -38,7 +38,7 @@ Laiki ir pēc Latvijas laika, no failu saglabāšanas datumiem. Vēsturisko mapj
 | 0.21.1 | – | 2026-12-23 | `app/` | – | 02. posma labojumi: kameras skats, kameras izvēle, melns attēls, BOOT |
 | 0.21.2 | – | 2026-12-23 | `app/` | – | Jāņa praktiskās pārbaudes (web kamera) saskarnes labojumi |
 | 0.21.3 | – | 2026-12-23 | `app/` | – | Telefona skati, grupas rezultāta animācija, sākuma šūnas krāsa |
-| **0.23.1** | – | 2026-12-24 | `app/` | – | Nodarbībā obligāts vārds un uzvārds, vienota galvene; publicēta stabilā versija |
+| **0.23.1** | – | 2026-12-24 | `app/` | – | Nodarbībā obligāts vārds un uzvārds, vienota galvene, rezultāta atskaņošanas labojums |
 | 0.23.0 | – | 2026-12-24 | `app/` | – | Vēstures grafiki un atskaņošana, instruktora grupas, viltus šāvienu aizsargs |
 | 0.22.0 | – | 2026-12-24 | `app/` | – | Sēriju vēsture ierīcē, dalībnieku tabula, distance, „Pielāgojas…” |
 | 0.21.7 | – | 2026-12-24 | `app/` | – | Telefons: vairāki dalībnieki vienā skatā, ekrāni guļus, iekrāsoti trāpītie gredzeni |

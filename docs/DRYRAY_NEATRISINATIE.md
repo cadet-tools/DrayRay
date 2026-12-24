@@ -18,6 +18,8 @@ Jānis datorā un telefonā saskarni atzina par pieņemamu. Tā **nav** fiziskā
 
 **Atlikušās nepilnības**
 
+- Testa vide 2026-12-24 pārsniedza Cloudflare bezmaksas plāna limitu (Error 1027). Patēriņa avots nav noskaidrots; jāapskata Cloudflare panelis. Skat. [Cloudflare vides](DRYRAY_CLOUDFLARE.md).
+
 - K1, K2, K3, K5, K6 (11. posms).
 - Trāpījumi tālu no mērķa netiek uztverti.
 - Vēsture ir tikai vienā ierīcē; nav eksporta un sinhronizācijas. Brīvā trenēšanās netiek saglabāta.
