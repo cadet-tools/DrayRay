@@ -11,6 +11,7 @@ import PRIVACY from '../content/privacy.js';
 import TERMS from '../content/terms.js';
 import DEMO from '../content/demo.js';
 import { historyView } from '../flow/history.js';
+import { connectView } from '../flow/connect.js';
 
 const TEXT_PAGES = {
   instrukcija: () => GUIDE,
@@ -22,13 +23,14 @@ const TEXT_PAGES = {
   demo: () => ('DEMO_MARKERS' in window ? DEMO.inDemo : DEMO.app)
 };
 
-const HISTORY = { progress: () => historyView(false), rezultati: () => historyView(true) };
+// Lapas, ko veido programma, nevis garais teksts.
+const APP_PAGES = { progress: () => historyView(false), rezultati: () => historyView(true), savienot: connectView };
 
-export const PAGE_ROUTES = [...Object.keys(TEXT_PAGES), ...Object.keys(VIEWS), ...Object.keys(HISTORY)];
+export const PAGE_ROUTES = [...Object.keys(TEXT_PAGES), ...Object.keys(VIEWS), ...Object.keys(APP_PAGES)];
 
 export function renderPage(route) {
   put(el('infoHeading'), `nav.${route === 'konts-privatums' ? 'kontsPrivatums' : route}`);
-  const body = TEXT_PAGES[route] ? blocks(TEXT_PAGES[route]()[getLang()]) : (HISTORY[route] || VIEWS[route])().filter(Boolean);
+  const body = TEXT_PAGES[route] ? blocks(TEXT_PAGES[route]()[getLang()]) : (APP_PAGES[route] || VIEWS[route])().filter(Boolean);
   el('infoBody').replaceChildren(...body);
   el('info').dataset.route = route;
 }

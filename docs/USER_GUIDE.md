@@ -167,6 +167,14 @@ A whiteboard connected to the computer as a screen does not need this: the norma
 
 The training interface fits a small screen too, but browsers allow the camera only at `localhost` or over HTTPS, so the computer's IP address is not enough on a phone. For now, use a computer for training.
 
+## Phone as the computer camera
+
+Still in development: the computer shows the phone camera picture, but hits from the phone are not counted yet. Until hits are counted, the menu entry is marked “In development”.
+
+1. On the computer: menu → “Connect a phone” → “Show the QR code”.
+2. On the phone, scan the code with the camera, press “Turn on the camera and connect” and allow the camera.
+3. On the computer, press “Connect”. Either device can disconnect.
+
 ## If something does not work
 
 | What you see | What to do |

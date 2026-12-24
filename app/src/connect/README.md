@@ -1,6 +1,6 @@
 # Savienojums starp ierīcēm
 
-Posma 03 pirmās daļas: ziņas, rinda, apstiprinājumi (03.a) un savienošana ar vienreizēju kodu (03.b). Programma šo slāni vēl nelieto, un saskarnē nekas nav mainījies.
+Posma 03 pirmās daļas: ziņas, rinda, apstiprinājumi (03.a) un savienošana ar vienreizēju kodu (03.b). Saskarnē to lieto [`flow/connect.js`](../flow/connect.js) (03.c): QR kods un telefona kameras tiešraide datorā. Trāpījumus no telefona vēl neskaita.
 
 | Fails | Kas tajā ir |
 |---|---|
@@ -41,7 +41,7 @@ link.send('hit', { targetId: 'm2', u: 0.5, vPos: 0.7 }); // eventId vai null (ne
 2. Telefons: noskenē un izsauc `guestPair`. Kods der vienai ierīcei un 10 minūtes.
 3. Vadītājs ierīci apstiprina (`approve`). Tad abas puses saņem `{ transport, sessionId, peer }`, ko dod `createLink`.
 
-Vēl nav: QR koda un pogas saskarnē (03.c), sūtīšanas caur starpnieku, ja tiešs savienojums neizdodas (`direct-failed`), un atkārtotas savienošanas pēc pārrāvuma bez jauna koda.
+Vēl nav: sūtīšanas caur starpnieku, ja tiešs savienojums neizdodas (`direct-failed`), un atkārtotas savienošanas pēc pārrāvuma bez jauna koda.
 
 ## Pārbaude
 

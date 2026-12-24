@@ -165,6 +165,14 @@ Tāfelei, kas pieslēgta datoram kā ekrāns, tas nav vajadzīgs: pietiek ar par
 
 Treniņa saskarne der arī mazam ekrānam, taču pārlūks kameru atļauj tikai adresē `localhost` vai ar HTTPS, tāpēc telefonā nepietiek ar datora IP adresi. Pagaidām treniņam lieto datoru.
 
+## Telefons kā datora kamera
+
+Pagaidām izstrādē: datorā redz telefona kameras attēlu, trāpījumus no telefona vēl neskaita. Kamēr trāpījumus neskaita, izvēlnē ir atzīme „Izstrādē”.
+
+1. Datorā: izvēlne → „Savienot telefonu” → „Parādīt QR kodu”.
+2. Telefonā noskenē kodu ar kameru, nospied „Ieslēgt kameru un savienot” un atļauj kameru.
+3. Datorā nospied „Pievienot”. Atvienot var abās ierīcēs.
+
 ## Ja kaut kas nestrādā
 
 | Ko redzi | Ko darīt |

@@ -63,6 +63,10 @@ Lieto Python pakotnes `opencv-python` un Pillow. Projektā to nav, lietotājs t�
 - **Fonts logotipa avota failā ?** `DRYRAY_FULL.svg` tekstā min fontu Doppio One. Fonts projektam nav pievienots; tā licence jāpārbauda pirms komercializācijas.
 - **SVG Repo bultiņa.** Vietnē katrai ikonai ir sava licence. [Līdzīga ikona ar to pašu nosaukumu](https://www.svgrepo.com/svg/509905/dropdown-arrow) ir ar MIT licenci, bet nav apstiprināts, ka tā ir tieši šī. Programma lieto savu bultiņu.
 
+## QR kodu bibliotēka
+
+`app/src/connect/vendor/qrcode.js` ir [qrcode-generator](https://www.npmjs.com/package/qrcode-generator) 2.0.4 (`dist/qrcode.mjs`), © 2009 Kazuhiko Arase, MIT licence (teksts faila sākumā). „QR Code” ir DENSO WAVE reģistrēta preču zīme.
+
 ## Starpnieks
 
 Savienošanai lieto Google Apps Script tīmekļa lietotni `https://script.google.com` ([starpnieks](../starpnieks/README.md)) un publisko STUN serveri `stun.l.google.com`.

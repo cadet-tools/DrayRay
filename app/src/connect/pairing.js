@@ -58,12 +58,12 @@ async function wait(relay, k, me, kinds, { waitMs, pollMs, signal }) {
   throw new PairingError('timeout');
 }
 
-const done = (peer, k, deviceId) => ({ transport: peer.transport, pc: peer.pc, sessionId: k.room, peer: deviceId });
+const done = (peer, k, deviceId) => ({ transport: peer.transport, pc: peer.pc, videoTrack: peer.videoTrack, onClose: peer.onClose, sessionId: k.room, peer: deviceId });
 
 // approve(deviceId): vadītājs apstiprina ierīci, pirms to pievieno.
-export async function hostPair({ relay, secret, deviceId, approve = () => true, iceServers, waitMs = WAIT_MS, pollMs = POLL_MS, openMs, signal }) {
+export async function hostPair({ relay, secret, deviceId, approve = () => true, iceServers, waitMs = WAIT_MS, pollMs = POLL_MS, openMs, signal, video = false }) {
   const k = await keys(secret);
-  const peer = createPeer({ iceServers });
+  const peer = createPeer({ iceServers, video });
   try {
     await relay.create(k.room);
     await relay.put(k.room, 'guest', await k.seal('guest', { kind: 'offer', deviceId, sdp: await peer.offer() }));
@@ -84,13 +84,13 @@ export async function hostPair({ relay, secret, deviceId, approve = () => true, 
   }
 }
 
-export async function guestPair({ relay, secret, deviceId, iceServers, waitMs = WAIT_MS, pollMs = POLL_MS, openMs, signal }) {
+export async function guestPair({ relay, secret, deviceId, iceServers, waitMs = WAIT_MS, pollMs = POLL_MS, openMs, signal, track = null }) {
   const k = await keys(secret);
   await relay.join(k.room); // izmantotu vai novecojušu kodu noraida starpnieks
   const peer = createPeer({ iceServers });
   try {
     const offer = await wait(relay, k, 'guest', ['offer'], { waitMs, pollMs, signal });
-    await relay.put(k.room, 'host', await k.seal('host', { kind: 'answer', deviceId, sdp: await peer.answer(offer.sdp) }));
+    await relay.put(k.room, 'host', await k.seal('host', { kind: 'answer', deviceId, sdp: await peer.answer(offer.sdp, track) }));
     const verdict = await wait(relay, k, 'guest', ['accept', 'reject'], { waitMs, pollMs, signal });
     if (verdict.kind === 'reject') throw new PairingError('rejected');
     if (!(await peer.opened(openMs))) throw new PairingError('direct-failed');

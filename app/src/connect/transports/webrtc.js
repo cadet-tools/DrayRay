@@ -3,13 +3,19 @@
 const GATHER_MS = 4000;
 const OPEN_MS = 20000;
 
-export function createPeer({ iceServers = [] } = {}) {
+// video: šī puse (dators) gaida otras puses kameras attēlu.
+export function createPeer({ iceServers = [], video = false } = {}) {
   const pc = new RTCPeerConnection({ iceServers });
   // Abas puses izveido to pašu kanālu pēc numura.
   const channel = pc.createDataChannel('dryray', { negotiated: true, id: 0 });
-  let receive = () => {}, onOpen = () => {};
+  const videoTrack = video ? pc.addTransceiver('video', { direction: 'recvonly' }).receiver.track : null;
+  let receive = () => {}, onOpen = () => {}, onClose = () => {}, over = false;
+  const lost = () => { if (!over) { over = true; onClose(); } };
   channel.onmessage = (e) => { if (typeof e.data === 'string') receive(e.data); };
   channel.onopen = () => onOpen();
+  channel.onclose = lost;
+  // „disconnected” mēdz atjaunoties pats, tāpēc par pazudušu uzskata tikai „failed” un „closed”.
+  pc.addEventListener('connectionstatechange', () => { if (['failed', 'closed'].includes(pc.connectionState)) lost(); });
 
   const gathered = () => new Promise((resolve) => {
     if (pc.iceGatheringState === 'complete') { resolve(); return; }
@@ -20,8 +26,16 @@ export function createPeer({ iceServers = [] } = {}) {
 
   return {
     pc,
+    videoTrack,
+    onClose: (fn) => { onClose = fn; },
     offer: async () => local(await pc.createOffer()),
-    async answer(sdp) { await pc.setRemoteDescription({ type: 'offer', sdp }); return local(await pc.createAnswer()); },
+    // track: kameras attēls, ko sūtīt, ja otra puse to gaida.
+    async answer(sdp, track) {
+      await pc.setRemoteDescription({ type: 'offer', sdp });
+      const line = track && pc.getTransceivers().find((x) => x.receiver.track.kind === 'video');
+      if (line) { await line.sender.replaceTrack(track); line.direction = 'sendonly'; }
+      return local(await pc.createAnswer());
+    },
     accept: (sdp) => pc.setRemoteDescription({ type: 'answer', sdp }),
     opened: (ms = OPEN_MS) => new Promise((resolve) => {
       if (channel.readyState === 'open') { resolve(true); return; }
@@ -32,7 +46,7 @@ export function createPeer({ iceServers = [] } = {}) {
       send: (text) => channel.send(text), // ja kanāls nav atvērts, met kļūdu; ziņa paliek rindā
       onMessage: (fn) => { receive = fn; },
       onOpen: (fn) => { onOpen = fn; },
-      close: () => { channel.close(); pc.close(); }
+      close: () => { over = true; channel.close(); pc.close(); }
     }
   };
 }

@@ -12,7 +12,7 @@ export const isPage = (route) => PAGE_ROUTES.includes(route);
 
 // Nezināma adrese atver sākumu.
 export function currentRoute() {
-  const route = location.hash.replace(/^#\/?/, '');
+  const route = location.hash.replace(/^#\/?/, '').replace(/^savienot\/.*/, 'savienot');
   return SETUP_ROUTES.includes(route) || isPage(route) ? route : '';
 }
 export const urlFor = (route) => (route ? `#/${route}` : location.pathname + location.search);
@@ -41,8 +41,10 @@ const MENU = {
   solo: ['menu.groupTraining', [['', 'nav.home'], ['vingrinajumi', 'home.exercises'], ['pamatkurss', 'home.course', '', true], ['progress', 'home.progress'], ['duelis', 'home.duel', '', true]]],
   instructor: ['menu.groupLessons', [['', 'nav.home'], ['nodarbiba', 'menu.prepare'], ['vingrinajumi', 'home.exercises'], ['dalibnieki', 'home.participants'], ['rezultati', 'home.results'], ['aprikojums', 'home.equipment'], ['drosiba', 'home.safety']]]
 };
+const onPhone = () => document.documentElement.classList.contains('phone');
 const program = (role) => [
   ...(role === 'solo' ? [['aprikojums', 'home.equipment', 'menu.equipmentSub']] : []),
+  onPhone() ? ['savienot', 'menu.connectPc', 'menu.connectPcSub', true] : ['savienot', 'menu.connectPhone', 'menu.connectPhoneSub', true],
   ...(document.documentElement.classList.contains('phone') ? [] : [['kas', 'menu.switch', 'menu.switchSub']]),
   ['konts', 'menu.account', 'menu.accountSub', true],
   ['iestatijumi', 'nav.iestatijumi', 'menu.settingsSub'],
