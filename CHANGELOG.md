@@ -6,6 +6,7 @@ Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](
 
 ### Mainīts
 
+- Labots: rezultāta atskaņošanu vairs nepārtrauc kameras stāvokļa maiņa.
 - „Rezultātos”, „Mans progress” un pārējās lapās sadaļas nosaukums ir galvenē blakus logotipam.
 - Instruktora nodarbībā katram dalībniekam obligāts vārds un uzvārds (lauks līdz 60 zīmēm); grupā tāpat. Individuālajā vidē nekas nemainās.
 

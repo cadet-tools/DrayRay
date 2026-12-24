@@ -219,9 +219,15 @@ const G = {
     await p.waitForFunction(() => !/nav redzams/.test(document.querySelector('#trainNote').textContent));
     await p.click('#trainStop'); await atView(p, 'app:result');
     ok('rezultātā ir „Cits vingrinājums” un atskaņošana', await p.isVisible('#resultView a[href="#/vingrinajumi"]') && await p.isVisible('#resultReplay'));
+    // Zīme uz punkta: ja rezultātu pārzīmē (tas pārtrauc atskaņošanu), tā pazūd.
+    await p.$eval('#resultTarget .dt-shot', (d) => { d.dataset.keep = '1'; });
     await p.click('#resultReplay');
     await p.waitForSelector('#resultTarget .dt-laser', { state: 'attached' });
+    await p.evaluate(() => { window.__sim.pos = [{ x: 3000, y: 20, w: 400 }]; });
+    await p.waitForTimeout(2500);
     await p.waitForSelector('#resultTarget .dt-laser', { state: 'detached' });
+    ok('kameras stāvoklis nepārzīmē rezultātu un nepārtrauc atskaņošanu', await p.$$eval('#resultTarget .dt-shot[data-keep]', (e) => e.length) === 1);
+    await p.evaluate(() => { window.__sim.pos = [{ x: 420, y: 20, w: 400 }]; });
     ok('atskaņošana beidzas, un trāpījumi paliek redzami', await p.$$eval('#resultTarget .dt-shot', (d) => d.every((x) => x.style.display === '')));
     await p.click('#backBtn');
     ok('augšējā poga no rezultāta ved uz vingrinājumiem', await view(p) === 'exercises', await view(p));
