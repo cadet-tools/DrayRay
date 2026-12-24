@@ -6,7 +6,7 @@ Pārlūkā darbināms lāzera šaušanas treniņu simulators: kamera atrod mēr�
 
 Autors: Jānis Eglis. © 2025–2026 Jānis Eglis. Visas tiesības aizsargātas. Atvērtā pirmkoda licences nav ([autortiesības](AUTORTIESIBAS.md)); ārējās bibliotēkas un resursi saglabā to attiecīgās licences ([saraksts](docs/DRYRAY_LICENCES.md)).
 
-**Aktīvā versija: 0.23.1**, mape [`app/`](app/). Tā balstās uz D3, ko Jānis 2026-12-22 apstiprināja par pamatversiju. Izstrāde notiek tikai šajā mapē; `legacy/` ir nemainīts atsauces materiāls.
+**Aktīvā versija: 0.24.0**, mape [`app/`](app/). Tā balstās uz D3, ko Jānis 2026-12-22 apstiprināja par pamatversiju. Izstrāde notiek tikai šajā mapē; `legacy/` ir nemainīts atsauces materiāls.
 
 **Stāvoklis (2026-12-23):** apstiprināts dizains, LV/EN saskarne, kopēja navigācija, konta un datu pamati (Google pieslēgšanās vēl nav ieslēgta), juridisko dokumentu projekti un automātiski testi. Lāzera treniņā trāpījumu reģistrācijas kļūdas K1–K6 vēl nav labotas, un **fiziskā simulatora gatavība nav apstiprināta**: testi notiek ar imitētu kameru un pārlūka emulāciju. Viss atliktais ir [neatrisināto jautājumu sarakstā](docs/DRYRAY_NEATRISINATIE.md).
 
@@ -46,6 +46,7 @@ Automātiskajai mērķa noteikšanai vajag internetu, jo OpenCV.js tiek ielādē
 
 - **[Produkts](docs/DRYRAY_PRODUKTS.md)** un **[plāns](docs/DRYRAY_PLANS.md)** ar posmu [uzdevumiem](docs/uzdevumi/) un [maketiem](docs/makets/README.md)
 - [Uztveršanas dzinējs](app/src/engine/README.md)
+- [Savienojums starp ierīcēm](app/src/connect/README.md)
 - [Autortiesības](AUTORTIESIBAS.md) un [licences](docs/DRYRAY_LICENCES.md)
 - [Versija 0.18.0: kopsavilkums, testi un atlikušie darbi](docs/DRYRAY_0.18.0.md)
 - [Platforma 0.18.0](docs/DRYRAY_PLATFORMA.md), [juridiskie materiāli](docs/DRYRAY_JURIDISKIE.md)
