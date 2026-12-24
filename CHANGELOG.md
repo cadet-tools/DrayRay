@@ -184,6 +184,7 @@ Konta un datu pamati (plāna 04. posma daļa). Trāpījumu uztveršana un punktu
 
 - E-pasta un paroles pieteikšanās, reģistrācijas un paroles atjaunošanas formas noņemtas; paliek viena poga „Pieteikties ar Google”.
 - „Piekļuves statuss” atbilst produkta aprakstam (bez „viesa” piekļuves).
+- Publiskā demonstrācija ir tikai Cloudflare adresē; GitHub Pages publicēšana izņemta, saites un privātuma teksts atjaunoti.
 
 ## [0.20.2] – 2026-12-23
 

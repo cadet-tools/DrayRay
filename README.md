@@ -2,7 +2,7 @@
 
 Pārlūkā darbināms lāzera šaušanas treniņu simulators: kamera atrod mērķi un lāzera punktu, programma skaita punktus. Vienlaikus 1–4 dalībnieki.
 
-**[Atvērt izstrādes demonstrāciju](https://cadet-tools.github.io/DrayRay/)** pārlūkā vai telefonā. Kamera un šāvieni tajā ir imitēti ([kā tā darbojas](docs/DRYRAY_DEMONSTRACIJA.md)).
+**[Atvērt izstrādes demonstrāciju](https://dryray.cadet-latvia.workers.dev/)** pārlūkā vai telefonā. Kamera un šāvieni tajā ir imitēti ([kā tā darbojas](docs/DRYRAY_DEMONSTRACIJA.md)).
 
 Autors: Jānis Eglis. © 2025–2026 Jānis Eglis. Visas tiesības aizsargātas. Atvērtā pirmkoda licences nav ([autortiesības](AUTORTIESIBAS.md)); ārējās bibliotēkas un resursi saglabā to attiecīgās licences ([saraksts](docs/DRYRAY_LICENCES.md)).
 

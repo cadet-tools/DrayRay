@@ -106,8 +106,8 @@ access/entitlements.js (noteikumi; programma vēl neizmanto) → vēlāk: server
 ### Google Cloud projekts (Jāņa soļi)
 
 1. [Google Cloud konsolē](https://console.cloud.google.com/) izveido projektu `DRYRAY` un ieslēdz **Google Drive API**. Maksas norēķinus neieslēdz.
-2. „Google Auth Platform”: nosaukums DRYRAY, saziņa cadet.latvia@gmail.com, privātuma politika `https://cadet-tools.github.io/DrayRay/#/privatums`; pievieno savus testa lietotājus.
-3. Izveido **Web application** OAuth klientu ar „Authorized JavaScript origins”: `http://localhost:8000`, `https://cadet-tools.github.io`, `https://dryray-tests.cadet-latvia.workers.dev`, `https://dryray.cadet-latvia.workers.dev`.
+2. „Google Auth Platform”: nosaukums DRYRAY, saziņa cadet.latvia@gmail.com, privātuma politika `https://dryray.cadet-latvia.workers.dev/#/privatums`; pievieno savus testa lietotājus.
+3. Izveido **Web application** OAuth klientu ar „Authorized JavaScript origins”: `http://localhost:8000`, `https://dryray-tests.cadet-latvia.workers.dev`, `https://dryray.cadet-latvia.workers.dev`.
 4. Iedod aģentam **Client ID**. Client secret nevajag; to nesūti un repozitorijā neliec.
 
 ## Kalibrēšanas piedāvājums un mērķa kustība (0.21.5)

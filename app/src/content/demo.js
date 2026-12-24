@@ -17,12 +17,12 @@ export default {
   app: {
     lv: [
       ['p', 'Publiskā izstrādes demonstrācija ir atsevišķa lapa, kur kamera un šāvieni ir imitēti. Reģistrācija un kameras atļauja nav vajadzīga.'],
-      ['p', '[Atvērt demonstrāciju](https://cadet-tools.github.io/DrayRay/)'],
+      ['p', '[Atvērt demonstrāciju](https://dryray.cadet-latvia.workers.dev/)'],
       ['note', 'Demonstrācija nepierāda, ka fiziskais simulators ir gatavs.']
     ],
     en: [
       ['p', 'The public development demo is a separate page where the camera and shots are simulated. No registration or camera permission is needed.'],
-      ['p', '[Open the demo](https://cadet-tools.github.io/DrayRay/)'],
+      ['p', '[Open the demo](https://dryray.cadet-latvia.workers.dev/)'],
       ['note', 'The demo does not prove that the physical simulator is ready.']
     ]
   }

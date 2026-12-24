@@ -1,8 +1,6 @@
 # Publiskā izstrādes demonstrācija
 
-Adrese: <https://cadet-tools.github.io/DrayRay/>
-
-Tā pati demonstrācija no `main` tiek publicēta arī <https://dryray.cadet-latvia.workers.dev> ([Cloudflare vides](DRYRAY_CLOUDFLARE.md)). GitHub Pages adresi izslēdz pirms repozitorija privatizēšanas.
+Adrese: <https://dryray.cadet-latvia.workers.dev/> ([Cloudflare vides](DRYRAY_CLOUDFLARE.md)). GitHub Pages vairs neatjaunina; vecajā `github.io` adresē paliek pēdējā tur publicētā versija.
 
 Tā ir **izstrādes demonstrācija**, nevis gatavs produkts. To katras lapas augšā rāda dzeltena josla latviski vai angliski. Demonstrācija neapstiprina fiziskā simulatora gatavību; K1–K6 un aprīkojuma jautājumi paliek [neatrisināto sarakstā](DRYRAY_NEATRISINATIE.md).
 
@@ -21,14 +19,11 @@ Imitētajiem mērķiem ir maigāks kontrasts nekā drukātajiem, jo pie dažiem 
 ## Kā tā tiek publicēta
 
 1. Izmaiņas nonāk `main` zarā.
-2. `.github/workflows/demonstracija.yml` ar `demo/build.cjs` saliek vietni no `app/` un pievieno `demo/demo.js`. Mapē `app/` nekas nemainās.
-3. `tests/audits/demo.cjs` pārbauda vietējo kopiju Chromium un WebKit pārlūkā sešos ekrāna izmēros. Ja kaut kas neizdodas, publicēšana nenotiek.
-4. GitHub Pages publicē vietni, un tā pati pārbaude atver publisko adresi.
+2. PR un `main` zarā `.github/workflows/demonstracija.yml` salikto kopiju ar `tests/audits/demo.cjs` pārbauda Chromium un WebKit pārlūkā sešos ekrāna izmēros.
+3. Pēc apvienošanas, kad „Saskarnes testi” ir izturēti, `.github/workflows/cloudflare.yml` to publicē un ar to pašu pārbaudi (Chromium) atver publisko adresi.
 
 Ierīces pārbaudēs ir emulētas. Vietējā pārbaude: `cd tests/audits && npm ci && node demo.cjs`.
 
-Lai publicēšanu apturētu, [Pages iestatījumos](https://github.com/cadet-tools/DrayRay/settings/pages) izvēlies „Unpublish site” vai izslēdz darbplūsmu „Demonstrācija”.
-
 ## Kešatmiņa
 
-GitHub Pages ļauj pārlūkam failus paturēt 10 minūtes. Tāpēc `demo/build.cjs` katrai skriptu un stilu adresei pievieno salikuma versiju (`?v=…`), un, ja programma tomēr neielādējas, `demo.js` vienreiz ielādē lapu no jauna. Pārlūkā, kurā vēl ir 0.20.0 kopija, pirmajā reizē var vajadzēt pilno pārlādi (Ctrl+F5).
+Lai pēc publicēšanas nesajauktos veci un jauni faili, `demo/build.cjs` katrai skriptu un stilu adresei pievieno salikuma versiju (`?v=…`), un, ja programma tomēr neielādējas, `demo.js` vienreiz ielādē lapu no jauna. Pārlūkā, kurā vēl ir 0.20.0 kopija, pirmajā reizē var vajadzēt pilno pārlādi (Ctrl+F5).
