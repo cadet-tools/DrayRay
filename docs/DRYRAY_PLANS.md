@@ -26,6 +26,8 @@ Versijā 0.21.2 tajā pašā PR salaboti saskarnes atradumi no pārbaudes ar web
 
 **0.21.5 (2026-12-24):** Jāņa telefona pārbaudes labojumi ([saraksts](DRYRAY_SASKARNE_SALIDZINAJUMS.md), 10. sadaļa). Jāņa lēmums: instruktora vidi telefonā nerāda. 03. posma sarakstā iekļauta **„Savienot ar datoru”** (telefons kā kamera). Gaida pārbaudi ar īstu telefonu un datoru.
 
+**Trāpījumi ap mērķi (Jāņa prasība, 2026-12-24; nav sākts):** jāredz, kur dalībnieks šauj, arī ārpus lapas. Šobrīd uztver tikai šauru joslu ap kalibrēto taisnstūri (dzinēja zona: apraksta taisnstūris ×1,12, t. i., ap 6 % katrā pusē); tālāks šāviens netiek ieskaitīts vispār. Priekšlikums: vietu rēķināt no lapas marķieriem plašākā zonā; blakus mērķiem zonu dalīt pa vidu un robežas gadījumu atzīmēt „neskaidrs”; darīt atsevišķā solī ar pārbaudi ar īstu aprīkojumu (vairāk fona nozīmē vairāk viltus šāvienu risku).
+
 **Obligāts nosacījums:** pirms produktu nodod reālai lietošanai, jābūt veiktām fiziskās darbības un drošības pārbaudēm ar īstu aprīkojumu.
 
 Posmi 01–09 ir pirmās pārdodamās versijas saturs; 10–12 to padara pārdodamu; 13 ir vēlāk.
