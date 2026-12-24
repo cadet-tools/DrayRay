@@ -4,6 +4,16 @@ const GATHER_MS = 4000;
 const OPEN_MS = 20000;
 
 // video: šī puse (dators) gaida otras puses kameras attēlu.
+// Lāzera punkts ir sīks: saglabā izšķirtspēju un atļauj lielāku datu plūsmu (vietējā tīklā tā pietiek).
+async function preferSharp(sender) {
+  try {
+    const p = sender.getParameters();
+    p.degradationPreference = 'maintain-resolution';
+    if (p.encodings?.[0]) p.encodings[0].maxBitrate = 8_000_000;
+    await sender.setParameters(p);
+  } catch (_) { /* pārlūks neļauj: paliek noklusējums */ }
+}
+
 export function createPeer({ iceServers = [], video = false } = {}) {
   const pc = new RTCPeerConnection({ iceServers });
   // Abas puses izveido to pašu kanālu pēc numura.
@@ -34,7 +44,9 @@ export function createPeer({ iceServers = [], video = false } = {}) {
       await pc.setRemoteDescription({ type: 'offer', sdp });
       const line = track && pc.getTransceivers().find((x) => x.receiver.track.kind === 'video');
       if (line) { await line.sender.replaceTrack(track); line.direction = 'sendonly'; }
-      return local(await pc.createAnswer());
+      const sdpText = await local(await pc.createAnswer());
+      if (line) await preferSharp(line.sender);
+      return sdpText;
     },
     accept: (sdp) => pc.setRemoteDescription({ type: 'answer', sdp }),
     opened: (ms = OPEN_MS) => new Promise((resolve) => {

@@ -231,7 +231,7 @@ export class Menu {
     s.devices = (await listVideoInputs()).filter((d) => d.deviceId);
     const n = s.devices.length;
     if (!cameraSupported()) setStatus(el('setupStatus'), 'cam.insecure', 'bad');
-    else if (!allowed) setStatus(el('setupStatus'), 'cams.denied', 'bad');
+    else if (!allowed && !n) setStatus(el('setupStatus'), 'cams.denied', 'bad');
     else if (!n) setStatus(el('setupStatus'), 'cams.none', 'warn');
     else setStatus(el('setupStatus'), 'cams.found', 'ok', { n });
     this.sync();

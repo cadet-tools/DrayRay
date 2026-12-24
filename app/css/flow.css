@@ -560,4 +560,5 @@ html.phone .rounds-table :is(th,td){padding:3px 5px}
 .conn-video{width:min(100%,720px);max-height:60vh;background:#000;object-fit:contain}
 .conn-url{display:block;margin-top:8px;word-break:break-all;user-select:all}
 .conn-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
-.conn button{min-height:48px;min-width:200px}
+.conn button,.conn-train{min-height:48px;min-width:200px}
+.conn-train{display:flex;align-items:center;justify-content:center;border:1px solid var(--line-2);color:var(--ink);text-decoration:none}

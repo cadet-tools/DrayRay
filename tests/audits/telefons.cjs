@@ -83,6 +83,64 @@ const PHONE = { hasTouch: true, isMobile: true };
       await pc.context().close(); await tel.context().close();
     }
 
+    // Telefons kā kamera treniņā: mērķis un šāvieni ir TELEFONA imitētajā attēlā, skaita dators.
+    {
+      const pc = await open({ width: 1366, height: 768 }, { url: `${URL}#/savienot` });
+      await step(pc, 'idle'); await pc.click('.conn button.go'); await step(pc, 'waiting');
+      const tel = await open({ width: 390, height: 844 }, { extra: PHONE, url: await pc.locator('.conn-url').textContent() });
+      await tel.evaluate((u) => window.__sim.load(u, [{ x: 420, y: 20, w: 400 }]), [L.sheets[0]]);
+      await step(tel, 'idle'); await tel.click('.conn button.go');
+      await step(pc, 'ask'); await pc.click('.conn button.go');
+      await step(pc, 'connected'); await playing(pc);
+      await pc.click('.conn-train');
+      await pc.click('[data-role=solo]');
+      await pc.waitForFunction(() => window.cv && window.cv.Mat, null, { timeout: 40000 });
+      await pc.click('#trainBtn');
+      await pc.waitForSelector('#safetyDlg[open]'); await pc.click('#safetyOk');
+      await pc.waitForFunction(() => !document.querySelector('#soloStart').disabled, null, { timeout: 40000 });
+      await pc.waitForSelector('#soloCameras select', { state: 'attached' });
+      const pick = await pc.$eval('#soloCameras select', (e) => e.options[e.selectedIndex].textContent);
+      ok('individuāli: telefons ir izvēlētā kamera un mērķis atrasts', pick === 'Telefons', pick);
+      ok('datora kameru neieslēdz', await pc.evaluate(() => window.__sim.streams.length === 0));
+      await shot(pc, 'pc-train-start');
+      await pc.click('#soloStart');
+      await pc.waitForFunction(() => !document.querySelector('#trainPause').disabled && document.querySelector('#trainCount').classList.contains('hidden'));
+      await pc.waitForTimeout(600);
+      const fire = async (dx, n) => {
+        await tel.evaluate((d) => window.__sim.shot(0, 105 + d, 148.5), dx);
+        await pc.waitForFunction((k) => document.querySelector('#trainShot').textContent.includes(`${k} no`), n).catch(() => {});
+        await pc.waitForTimeout(600);
+      };
+      await fire(0, 2); await fire(14, 3);
+      const total = await pc.$eval('#trainTotal', (e) => e.textContent);
+      ok('individuāli: telefona attēlā redzētos šāvienus saskaita', total === '19', total);
+      await shot(pc, 'pc-train');
+
+      // Vadītāja vide: tā pati kamera sagatavošanā. Atvienojot atgriežas datora kamera.
+      await pc.click('#trainStop');
+      if (await pc.locator('#confirmDlg[open]').count()) await pc.click('#confirmOk');
+      await pc.goto(`${URL}#/kas`); await pc.reload();
+      ok('pēc lapas pārlādes telefona kamera nav saglabāta', await pc.evaluate(() => !localStorage.getItem('dryray_settings_v1').includes('"phone"')));
+      await pc.context().close(); await tel.context().close();
+    }
+    {
+      const pc = await open({ width: 1366, height: 768 }, { url: `${URL}#/savienot` });
+      await step(pc, 'idle'); await pc.click('.conn button.go'); await step(pc, 'waiting');
+      const tel = await open({ width: 390, height: 844 }, { extra: PHONE, url: await pc.locator('.conn-url').textContent() });
+      await step(tel, 'idle'); await tel.click('.conn button.go');
+      await step(pc, 'ask'); await pc.click('.conn button.go'); await step(pc, 'connected');
+      await pc.click('.conn-train'); await pc.click('[data-role=instructor]');
+      await pc.evaluate(() => { location.hash = '#/aprikojums'; });
+      await pc.waitForSelector('#deviceSelects select');
+      const value = () => pc.$eval('#deviceSelects select', (e) => e.value);
+      ok('vadītājs: telefons ir 1. kamera', await value() === 'phone', await value());
+      await tel.click('.conn button.danger');
+      await pc.waitForFunction(() => document.querySelector('#deviceSelects select')?.value !== 'phone');
+      ok('vadītājs: pēc atvienošanas telefona sarakstā nav', await pc.locator('#deviceSelects option[value=phone]').count() === 0);
+      ok('treniņa ceļā nav JS kļūdu', !pc.errs.length && !tel.errs.length, [pc.errs, tel.errs]);
+      await pc.context().close(); await tel.context().close();
+    }
+
     const off = await open({ width: 390, height: 844 }, { on: false, extra: PHONE, url: `${URL}#/savienot` });
     ok('bez starpnieka: skaidrs paziņojums un nav pogas', await off.locator('.conn button').count() === 0 && (await off.locator('.conn .note').textContent()).includes('vēl nav ieslēgta'));
     // Apakšlapās izvēlnes nav; to atver no sākumlapas.

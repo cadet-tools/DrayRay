@@ -4,14 +4,27 @@ import { t } from './i18n.js';
 // Bez drošas adreses (localhost vai HTTPS) pārlūks kameru vispār nepiedāvā.
 export const cameraSupported = () => !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
 
+// Kamera, ko nedod šī datora pārlūks: savienota telefona attēls (posms 03.c). Treniņam tā ir parasta kamera.
+export const PHONE_CAMERA = 'phone';
+let phone = null; // { track, users: kameru vadības, kas to lieto }
+
+export function setPhoneCamera(track) {
+  const old = phone;
+  phone = track ? { track, users: new Set() } : null;
+  // Celiņa aizvēršana attālinātā savienojumā „ended” neizsauc, tāpēc paziņo paši.
+  old?.users.forEach((cam) => cam._onTrackEnded(cam.track));
+}
+
 export async function listVideoInputs() {
+  const extra = phone ? [{ deviceId: PHONE_CAMERA, label: t('conn.cameraName') }] : [];
   try {
     const devices = await navigator.mediaDevices.enumerateDevices();
     return devices
       .filter((d) => d.kind === 'videoinput')
-      .map((d, i) => ({ deviceId: d.deviceId, label: d.label || t('camera.n', { n: i + 1 }) }));
+      .map((d, i) => ({ deviceId: d.deviceId, label: d.label || t('camera.n', { n: i + 1 }) }))
+      .concat(extra);
   } catch (_) {
-    return [];
+    return extra;
   }
 }
 
@@ -53,6 +66,8 @@ export class CameraController {
     this.video.playsInline = true;
     this.video.muted = true;
     this.video.setAttribute('playsinline', '');
+    // Telefona attēla izmērs mainās (savienojums pielāgojas, telefonu pagriež).
+    this.video.addEventListener('resize', () => { if (this.deviceId === PHONE_CAMERA && this.running) this._sizeFrame(); });
 
     this.processCanvas = document.createElement('canvas');
     this.processCtx = this.processCanvas.getContext('2d', { willReadFrequently: true });
@@ -261,12 +276,22 @@ export class CameraController {
     try {
       this._stopStream();
       this.running = false;
-      if (!cameraSupported()) throw new Error('getUserMedia nav pieejams');
-      const stream = await navigator.mediaDevices.getUserMedia(constraints);
+      let stream;
+      if (deviceId === PHONE_CAMERA) {
+        if (!phone) throw Object.assign(new Error('telefons nav savienots'), { name: 'NotFoundError' });
+        phone.users.add(this);
+        stream = new MediaStream([phone.track.clone()]); // aptur tikai kopiju, nevis savienojumu
+      } else {
+        if (!cameraSupported()) throw new Error('getUserMedia nav pieejams');
+        stream = await navigator.mediaDevices.getUserMedia(constraints);
+      }
       if (this.disposed) { stream.getTracks().forEach((t) => t.stop()); return false; }
       this.stream = stream;
       this.video.srcObject = this.stream;
       await this.video.play();
+      // Attālinātam attēlam izmērs ir zināms tikai pēc pirmā kadra.
+      if (!this.video.videoWidth) await new Promise((r) => { this.video.addEventListener('resize', r, { once: true }); setTimeout(r, 5000); });
+      if (!this.video.videoWidth) throw new Error('no video frames');
 
       const track = this.stream.getVideoTracks()[0];
       this.label = track ? track.label : '';
@@ -278,10 +303,7 @@ export class CameraController {
       // IR režīmā ekspozīciju fiksējam ZEMU (tikai punkts spīd; fons nepiesātinās).
       await this.lockCameraControls(this.profile === 'ir' ? 0.10 : 0.25);
 
-      const vw = this.video.videoWidth;
-      const vh = this.video.videoHeight;
-      this.processCanvas.width = this.config.processWidth;
-      this.processCanvas.height = Math.round(this.config.processWidth * vh / vw);
+      this._sizeFrame();
 
       if (this.disposed) { this._stopStream(); return false; }
       this.running = true;
@@ -294,6 +316,13 @@ export class CameraController {
       this.running = false;
       return false;
     }
+  }
+
+  _sizeFrame() {
+    const { videoWidth: vw, videoHeight: vh } = this.video;
+    if (!vw || !vh) return;
+    this.processCanvas.width = this.config.processWidth;
+    this.processCanvas.height = Math.round(this.config.processWidth * vh / vw);
   }
 
   // Pārlūks ziņo, ka kamera pazudusi (atvienots vads, atņemta atļauja).

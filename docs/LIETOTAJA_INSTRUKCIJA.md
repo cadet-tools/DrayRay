@@ -167,11 +167,11 @@ Treniņa saskarne der arī mazam ekrānam, taču pārlūks kameru atļauj tikai 
 
 ## Telefons kā datora kamera
 
-Pagaidām izstrādē: datorā redz telefona kameras attēlu, trāpījumus no telefona vēl neskaita. Kamēr trāpījumus neskaita, izvēlnē ir atzīme „Izstrādē”.
+Pagaidām izstrādē (ar lāzeru nav pārbaudīts). Savienots telefons kļūst par 1. kameru individuālajā un vadītāja vidē; trāpījumus no tā attēla skaita dators. Telefonu noliec stabili (vēlams statīvā) tā, lai redz visus četrus mērķa kodus, un atstāj lapu atvērtu.
 
 1. Datorā: izvēlne → „Savienot telefonu” → „Parādīt QR kodu”.
 2. Telefonā noskenē kodu ar kameru, nospied „Ieslēgt kameru un savienot” un atļauj kameru.
-3. Datorā nospied „Pievienot”. Atvienot var abās ierīcēs.
+3. Datorā nospied „Pievienot”, tad „Uz treniņu”. Atvienot var abās ierīcēs; tad dators atgriežas pie savas kameras.
 
 ## Ja kaut kas nestrādā
 

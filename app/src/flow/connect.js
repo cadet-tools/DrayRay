@@ -2,6 +2,7 @@
 // Savienojums saglabājas, pārejot uz citām lapām. Video neieraksta. Trāpījumus no telefona vēl neskaita.
 import { h } from '../shell/dom.js';
 import { put } from '../i18n.js';
+import { setPhoneCamera } from '../camera.js';
 import { ICE_SERVERS, RELAY_URL } from '../connect/config.js';
 import { createRelay } from '../connect/relay.js';
 import { guestPair, hostPair, newSecret } from '../connect/pairing.js';
@@ -17,6 +18,15 @@ let link = null, stream = null, lock = null, abort = null, run = 0;
 let leaving = false; // pats nospieda „Atvienot”: otras puses aizvēršana nav pārtrūkums
 let changed = () => {};
 export const onConnectChange = (fn) => { changed = fn; };
+let phoneChanged = () => {};
+export const onPhoneCamera = (fn) => { phoneChanged = fn; };
+let phoneOn = false;
+function usePhone(track) {
+  if (!track && !phoneOn) return;
+  phoneOn = !!track;
+  setPhoneCamera(track);
+  phoneChanged(phoneOn);
+}
 
 const video = h('video', { class: 'conn-video', autoplay: true, playsinline: true, muted: true });
 video.muted = true;
@@ -43,6 +53,7 @@ function release() {
   stream?.getTracks().forEach((t) => t.stop()); stream = null;
   lock?.release().catch(() => {}); lock = null;
   video.srcObject = null;
+  usePhone(null);
   url = '';
 }
 
@@ -77,6 +88,7 @@ async function start() {
     if (mine !== run) { session.transport.close(); return; }
     video.srcObject = new MediaStream([session.videoTrack]);
     connected(session, id, mine);
+    usePhone(session.videoTrack);
   } catch (e) {
     if (mine === run) stop('error', e.code);
   }
@@ -89,10 +101,11 @@ async function join() {
   set('connecting');
   try {
     let camera;
-    try { camera = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: 'environment', width: { ideal: 1280 } } }); }
+    try { camera = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: 'environment', width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 60 } } }); }
     catch (_) { throw Object.assign(new Error('camera'), { code: 'camera' }); }
     if (mine !== run) { camera.getTracks().forEach((t) => t.stop()); return; }
     stream = camera;
+    camera.getVideoTracks()[0].contentHint = 'detail'; // mazs punkts ir svarīgāks par plūstošu kustību
     video.srcObject = camera;
     const id = deviceId('tel');
     abort = new AbortController();
@@ -130,6 +143,11 @@ function button(key, fn, cls = '') {
   const b = text(key, 'button', { type: 'button', class: cls });
   b.addEventListener('click', fn);
   return b;
+}
+
+function toStart() {
+  const a = text('conn.train', 'a', { class: 'conn-train', href: '#/', 'data-route': '' });
+  return a;
 }
 
 function qr(value) {
@@ -174,6 +192,9 @@ export function connectView() {
   }
   if (step === 'ask') return box(status('conn.ask'), h('div', { class: 'conn-actions' }, button('conn.approve', () => approve?.(true), 'go'), button('conn.reject', () => approve?.(false))));
   if (step === 'connecting') return box(status('conn.connecting'), cancel());
-  if (step === 'connected') return box(status('conn.connected'), picture(), button('conn.stop', disconnect, 'danger'), text('conn.note', 'p', { class: 'note' }));
+  if (step === 'connected') {
+    return box(status('conn.connected'), picture(),
+      h('div', { class: 'conn-actions' }, toStart(), button('conn.stop', disconnect, 'danger')), text('conn.note', 'p', { class: 'note' }));
+  }
   return box(failed, button(failed ? 'conn.again' : 'conn.start', start, 'go'), text('conn.note', 'p', { class: 'note' }), text('conn.privacy'));
 }

@@ -1,6 +1,6 @@
 # Savienojums starp ierīcēm
 
-Posma 03 pirmās daļas: ziņas, rinda, apstiprinājumi (03.a) un savienošana ar vienreizēju kodu (03.b). Saskarnē to lieto [`flow/connect.js`](../flow/connect.js) (03.c): QR kods un telefona kameras tiešraide datorā. Trāpījumus no telefona vēl neskaita.
+Posma 03 pirmās daļas: ziņas, rinda, apstiprinājumi (03.a) un savienošana ar vienreizēju kodu (03.b). Saskarnē to lieto [`flow/connect.js`](../flow/connect.js) (03.c): QR kods, telefona kameras tiešraide datorā un (0.27.0) telefons kā treniņa kamera (`setPhoneCamera` failā [`camera.js`](../camera.js)).
 
 | Fails | Kas tajā ir |
 |---|---|
