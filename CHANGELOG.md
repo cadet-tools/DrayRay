@@ -6,7 +6,7 @@ Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](
 
 ### Pievienots
 
-- Posma 03 otrā daļa (03.b): [starpnieka kods](starpnieks/README.md) Google Apps Script, savienošana ar vienreizēju kodu un šifrētu WebRTC savienojumu; pārbaude `tests/audits/starpnieks.cjs`. Saskarne nav mainīta; starpnieks vēl nav izvietots.
+- Posma 03 otrā daļa (03.b): [starpnieka kods](starpnieks/README.md) Google Apps Script, savienošana ar vienreizēju kodu un šifrētu WebRTC savienojumu; pārbaude `tests/audits/starpnieks.cjs`. Saskarne nav mainīta. Starpnieks izvietots, adrese ierakstīta `config.js`; darbplūsma „Starpnieka pārbaude” to pārbauda no GitHub.
 
 ## [0.24.0] – 2026-12-24
 

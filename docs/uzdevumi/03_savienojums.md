@@ -48,7 +48,7 @@ Balstīta uz [produktu](../DRYRAY_PRODUKTS.md) 5. sadaļu un [arhitektūru](../D
 | 03.e | Dalībnieku reģistrācija ar QR (augstāk) | Pārbaude |
 | 03.f | Wi-Fi bez interneta (QR abos virzienos), lapa atveras bez interneta, rezultāta QR | Pārbaude tīklā bez interneta |
 
-Stāvoklis (2026-12-24): 03.a: [`app/src/connect/`](../../app/src/connect/README.md), versija 0.24.0; 03.b (0.25.0) uzbūvēts, bet starpnieks vēl nav [izvietots](../../starpnieks/README.md) un savienojums starp divām ierīcēm nav pārbaudīts. QR kods saskarnē pārcelts uz 03.c. Pārējie soļi nav sākti.
+Stāvoklis (2026-12-24): 03.a: [`app/src/connect/`](../../app/src/connect/README.md), versija 0.24.0; 03.b (0.25.0) uzbūvēts, starpnieks [izvietots](../../starpnieks/README.md); savienojums starp divām ierīcēm nav pārbaudīts. QR kods saskarnē pārcelts uz 03.c. Pārējie soļi nav sākti.
 
 Katrs solis ir atsevišķs PR ar testa vides versiju.
 

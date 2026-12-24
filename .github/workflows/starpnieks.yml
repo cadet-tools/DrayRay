@@ -1,0 +1,32 @@
+# Izvietotā Google Apps Script starpnieka pārbaude no GitHub. Atsevišķi no testiem, jo atkarīga no ārēja pakalpojuma.
+name: Starpnieka pārbaude
+
+on:
+  pull_request:
+    paths: ['starpnieks/**', 'app/src/connect/**', 'tests/audits/starpnieks-live.cjs', '.github/workflows/starpnieks.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  starpnieks:
+    name: Īstais starpnieks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: tests/audits
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: tests/audits/package-lock.json
+      - run: npm ci --ignore-scripts
+      - run: node starpnieks-live.cjs
+        env:
+          CHROME: /usr/bin/google-chrome

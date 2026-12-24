@@ -26,6 +26,7 @@ function relayScript() {
   });
   vm.runInContext(fs.readFileSync(path.join(__dirname, '../../starpnieks/Code.gs'), 'utf8'), ctx);
   return {
+    get: () => ctx.doGet().text,
     post: (contents) => ctx.doPost({ postData: { contents } }).text,
     call: (q) => JSON.parse(ctx.doPost({ postData: { contents: JSON.stringify(q) } }).text),
     forward: (s) => { clock += s; },
@@ -36,6 +37,8 @@ function relayScript() {
 (async () => {
   const relay = relayScript();
   const room = 'a'.repeat(32);
+  const health = JSON.parse(relay.get());
+  ok('darbspējas pārbaude neizpauž neko citu', health.ok && health.service === 'dryray-starpnieks' && Object.keys(health).join() === 'ok,service,version', health);
   ok('nezināmu istabu noraida', relay.call({ a: 'take', room, to: 'host' }).error === 'gone');
   relay.call({ a: 'create', room });
   ok('to pašu istabu divreiz neizveido', relay.call({ a: 'create', room }).error === 'used');

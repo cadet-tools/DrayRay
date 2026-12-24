@@ -10,6 +10,16 @@ var MESSAGE_MAX = 20000;   // vienas šifrētas ziņas garums
 var BOX_MAX = 10;          // neizņemtas ziņas vienā pastkastē
 var BOX_CHARS = 90000;     // CacheService vērtība līdz 100 KB
 
+// Darbspējas pārbaude pārlūkā: tikai pasaka, ka kods darbojas un kura versija izvietota.
+var VERSION = 2;
+function doGet() {
+  return json_({ ok: true, service: 'dryray-starpnieks', version: VERSION });
+}
+
+function json_(data) {
+  return ContentService.createTextOutput(JSON.stringify(data)).setMimeType(ContentService.MimeType.JSON);
+}
+
 function doPost(e) {
   var reply;
   try {
@@ -22,7 +32,7 @@ function doPost(e) {
   } catch (err) {
     reply = { ok: false, error: typeof err === 'string' ? err : 'bad' };
   }
-  return ContentService.createTextOutput(JSON.stringify(reply)).setMimeType(ContentService.MimeType.JSON);
+  return json_(reply);
 }
 
 function handle_(q, cache) {
