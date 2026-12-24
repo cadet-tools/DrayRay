@@ -2,6 +2,13 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
+## [0.23.2] – 2026-12-24
+
+### Mainīts
+
+- „Instruktors” visur programmā un instrukcijās ir „Vadītājs” (angliski „Leader”).
+- Dokumentos ierakstīti apstiprinātie 03. posma lēmumi L1–L5.
+
 ## [0.23.1] – 2026-12-24
 
 ### Mainīts

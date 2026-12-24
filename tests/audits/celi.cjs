@@ -1,5 +1,5 @@
 // 02. posma lietotāja ceļi ar IMITĒTU kameru (nav fiziska lāzera tests).
-// Lietojums: node celi.cjs <ports> <grupa>, grupas: individuali kludas instruktors sakumlapas
+// Lietojums: node celi.cjs <ports> <grupa>, grupas: individuali kludas vaditajs sakumlapas
 const L = require('./lib.cjs');
 const [port, grp] = process.argv.slice(2);
 let bad = 0;
@@ -475,9 +475,9 @@ const G = {
     noErrors(p);
 
     const m = await open(b, { vp: { width: 390, height: 844 }, role: 'instructor', device: { hasTouch: true, isMobile: true } });
-    ok('telefonā instruktora vides vietā ir individuālā', await view(m) === 'solo' && !(await m.isVisible('#roleLink')), await view(m));
+    ok('telefonā vadītāja vides vietā ir individuālā', await view(m) === 'solo' && !(await m.isVisible('#roleLink')), await view(m));
     await m.goto(URL + '#/kas'); await m.waitForTimeout(200);
-    ok('telefonā instruktora vidi nevar izvēlēties', !(await m.isVisible('[data-role=instructor]')) && await m.isVisible('[data-role=solo]'), await view(m));
+    ok('telefonā vadītāja vidi nevar izvēlēties', !(await m.isVisible('[data-role=instructor]')) && await m.isVisible('[data-role=solo]'), await view(m));
     await m.goto(URL); await m.waitForSelector('#intro', { state: 'detached' });
     await m.waitForFunction(() => window.cv && window.cv.Mat, null, { timeout: 40000 });
     await m.evaluate((u) => window.__sim.load(u, [{ x: 420, y: 20, w: 400 }]), [L.sheets[0]]);
@@ -497,7 +497,7 @@ const G = {
     noErrors(m);
   },
 
-  async instruktors(b) {
+  async vaditajs(b) {
     const p = await open(b, { role: 'instructor' });
     await p.click('#homeInstr .hex--go');
     ok('1. solis: vingrinājums', await view(p) === 'prep' && await p.isVisible('#prepExList'), await view(p));

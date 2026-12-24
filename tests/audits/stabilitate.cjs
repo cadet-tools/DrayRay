@@ -167,7 +167,7 @@ ok('paziņojums ir virs pilnekrāna loga', await p.evaluate(() => document.query
   },
 
   async mobilais(b) {
-    // Skārienekrāns ar grupas treniņu: planšete, jo telefonā instruktora vides nav (0.21.5).
+    // Skārienekrāns ar grupas treniņu: planšete, jo telefonā vadītāja vides nav (0.21.5).
     const phone = { hasTouch: true, isMobile: true, deviceScaleFactor: 2 };
     const p = await open(b, { vp: { width: 820, height: 1180 }, sheets: 2, ctx: phone });
     await L.pane(p, 'shooters'); await p.waitForTimeout(500);

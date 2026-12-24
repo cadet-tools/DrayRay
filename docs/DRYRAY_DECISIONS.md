@@ -69,6 +69,9 @@
 | 2026-12-24 | 03. posmu nebūvē, kamēr nav saskaņota tā koncepcija | Jāņa prasība | Jānis |
 | 2026-12-24 | L1–L5 (03. posma koncepcija) **nav apstiprināti**; izvērtēs pēc pilnās atskaites; 02. posma noslēgumu tie nebloķē | Jāņa lēmums | Jānis |
 | 2026-12-24 | Testu apjomu nesamazina, jaunus mākslīgus lietošanas ierobežojumus neievieš, maksas pakalpojumus bez atļaujas neaktivizē | Jāņa lēmums | Jānis |
+| 2026-12-24 | **03. posma L1–L5 apstiprināti** (aizstāj iepriekšējos ierakstus par neapstiprināšanu): L1 Apps Script; L2 telefons kā kamera ar tiešraidi, video neieraksta un serverī neglabā; L3 konfigurējams termiņš, pārskatīšana, labošana, eksports, dzēšana, bez patvaļīgas automātiskas dzēšanas; L4 obligāts vārds un uzvārds, laukus nosaka vadītājs, bez Google konta, samērīga aizsardzība; L5 bezsaiste pēc tiešsaistes. Atkārtoti nesaskaņo | Jāņa lēmums | Jānis |
+| 2026-12-24 | „Instruktors” visur ir **„vadītājs”** (angliski „leader”); nozari neuzsver. Iekšējie identifikatori (`instructor`) nemainās. Agrākos ierakstos vecais nosaukums paliek | Lieto skolotāji, instruktori, karavīri un citi | Jānis; angļu vārds no izstrādes |
+| 2026-12-24 | Tehniskos un ikdienas lēmumus apstiprinātā koncepta ietvaros pieņem izstrāde; Jāni iesaista par būtisku koncepta maiņu, izmaksām, ārēja pakalpojuma konfigurēšanu vai fizisku pārbaudi | Jāņa lēmums | Jānis |
 
 ## Neatrisinātie jautājumi
 

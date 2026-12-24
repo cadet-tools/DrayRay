@@ -25,7 +25,7 @@ const cleanSettings = (s) => (s && s.values && typeof s.values === 'object' ? {
   updatedAt: time(s.updatedAt)
 } : null);
 
-// Grupas rezultāti un vecie ieraksti bez atzīmes paliek ierīcē (instruktora privātajā Drive grupu datus neglabā).
+// Grupas rezultāti un vecie ieraksti bez atzīmes paliek ierīcē (vadītāja privātajā Drive grupu datus neglabā).
 export const syncable = (r) => r.group === false;
 
 export function cleanDocument(raw) {

@@ -139,7 +139,7 @@ function setAppbar() {
   el('pageTitle').toggleAttribute('aria-hidden', screen === 'info');
 }
 
-// Instruktora vide telefonā nav lietojama (mazs ekrāns, vairāki šāvēji): telefonā ir tikai
+// Vadītāja vide telefonā nav lietojama (mazs ekrāns, vairāki šāvēji): telefonā ir tikai
 // individuālā. Telefonu kā kameru datoram pievienos 03. posmā.
 const phone = window.matchMedia('(pointer:coarse) and (max-width:600px), (pointer:coarse) and (max-height:500px)').matches;
 document.documentElement.classList.toggle('phone', phone);

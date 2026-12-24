@@ -23,7 +23,7 @@ Jānis datorā un telefonā saskarni atzina par pieņemamu. Tā **nav** fiziskā
 - K1, K2, K3, K5, K6 (11. posms).
 - Trāpījumi tālu no mērķa netiek uztverti.
 - Vēsture ir tikai vienā ierīcē; nav eksporta un sinhronizācijas. Brīvā trenēšanās netiek saglabāta.
-- Dalībnieku vārdi pārlūkā nav šifrēti; termiņš un tiesiskais pamats nav noteikti (V6).
+- Dalībnieku vārdi pārlūkā nav šifrēti; termiņa iestatījums, eksports un atbildības teksts lietošanas noteikumos vēl jāizveido (L3, L4).
 
 ## Fiziskais aprīkojums
 
@@ -54,12 +54,11 @@ Fiziskie testi F1–F14 ([testu plāns](DRYRAY_TEST_PLAN.md)) **vēl nav veikti*
 | Nr. | Kas | Piezīme |
 |---|---|---|
 | V5 | Brīvā trenēšanās bez punktiem vēsturē netiek saglabāta | Ja vajag arī to, jāpasaka |
-| V6 | Dalībnieku datu glabāšanas termiņš, tiesiskais pamats, privātuma nosacījumi un nepilngadīgo piekrišana | Jānis; jāzina pirms 03. posma reģistrācijas |
 | P11 | Lāzera ceļš pirms šāviena | Dzinējā jāglabā īsa punktu vēsture; ar impulsa lāzeru ceļa nav |
 | P12 | Mērķa kustība sērijā var tikt ieskaitīta kā šāviens | Novērots imitācijā gan ar lēcienu, gan ar lēnu kustību. Apiet: pirms pārvietošanas „Pauze” |
-| P13 | Šāvienu animācijas nav grupas (instruktora) skatā | Plānā nav ierakstīta; dabiska vieta ir [09. posms](uzdevumi/09_instruktors.md). Gaida Jāni |
+| P13 | Šāvienu animācijas nav grupas (vadītāja) skatā | Plānā nav ierakstīta; dabiska vieta ir [09. posms](uzdevumi/09_vaditajs.md). Gaida Jāni |
 
-**Telefona loma:** vai telefonā instruktora vidi slēpt, kamēr nav [03. posma](uzdevumi/03_savienojums.md) savienojuma? Ieteikums: jā. Gaida Jāni.
+**Telefona loma:** vai telefonā vadītāja vidi slēpt, kamēr nav [03. posma](uzdevumi/03_savienojums.md) savienojuma? Ieteikums: jā. Gaida Jāni.
 
 ## Trāpījumu reģistrācija (K1–K6)
 
