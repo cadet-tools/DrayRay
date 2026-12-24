@@ -2,6 +2,19 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
+## [0.21.7] – 2026-12-24
+
+Jāņa telefona pārbaude (0.21.6). Uztveršana nav mainīta. Datora skats nav mainīts, izņemot iekrāsotos gredzenus. Pārbaudīts ar telefona izmēra pārlūka logu, ne ar īstu telefonu.
+
+### Mainīts
+
+- Telefonā „kopā ar draugiem” visi mērķi ir vienā ekrānā (guļus blakus, stāvus viens zem otra) ar vienu kopēju vadību.
+- Telefons guļus: drošības logs, individuālais starts, treniņš un rezultāts pielāgojas ekrāna augstumam.
+
+### Pievienots
+
+- Rezultātā iekrāso visus mērķa gredzenus, kuros trāpīts; izvēlētā šāviena gredzenu izceļ.
+
 ## [0.21.6] – 2026-12-24
 
 Jāņa telefona pārbaude: uz pelēkā un baltā lāzeru uztver slikti. **Maina uztveršanu** (Jāņa piekrišana izmēģināt). Pārbaudīts tikai ar imitētu kameru.

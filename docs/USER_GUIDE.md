@@ -1,6 +1,6 @@
 # DRYRAY user guide
 
-For version 0.21.6. [Latviski](LIETOTAJA_INSTRUKCIJA.md)
+For version 0.21.7. [Latviski](LIETOTAJA_INSTRUKCIJA.md)
 
 > On the first start the app asks who is training. A short guide is also in the app: **Menu → Help**.
 
@@ -17,7 +17,7 @@ The main part of DRYRAY is training. The education section is kept, but it is no
 - Never point the laser at people, animals, mirrors or other shiny surfaces.
 - An IR laser beam is invisible, so handle it with extra care.
 - Make sure the weapon uses no live ammunition.
-- On a phone only the individual mode is available.
+- On a phone only the individual mode is available. When training with a friend, turn the phone sideways: the targets are side by side and one button starts both.
 - **Red on a light background** (Advanced settings; webcam with a red laser) also catches the dot by its redness, so it works on grey and white. Turn it off if false shots appear.
 - As soon as the camera sees the target, the app offers to calibrate for the light. Keep the camera and target still (put the phone down) and do not shoot, or choose **Skip calibration**. While the target is moving, shots are not counted.
 

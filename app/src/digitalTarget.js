@@ -217,6 +217,20 @@ function drawPageSheet(ctx, layout, config) {
   ctx.stroke();
 }
 
+// Iekrāso visu mērķa apli (gredzenu), kurā trāpīts; izceltā šāviena apli spēcīgāk.
+function drawHitRings(ctx, layout, config, shots, highlightIndex) {
+  const step = layout.Rpx * config.ringStep / config.outerRadius;
+  const hi = shots[highlightIndex]?.score;
+  for (const score of new Set(shots.map((s) => s.score).filter(Boolean))) {
+    const outer = step * (config.rings - score + 1);
+    ctx.beginPath();
+    ctx.arc(layout.cx, layout.cy, outer, 0, Math.PI * 2);
+    if (score < config.rings) ctx.arc(layout.cx, layout.cy, outer - step, 0, Math.PI * 2, true);
+    ctx.fillStyle = score === hi ? 'rgba(255,59,48,.55)' : 'rgba(31,155,255,.42)';
+    ctx.fill();
+  }
+}
+
 function drawShotMarker(ctx, p, shot, index, options) {
   const { dot, isHi, showOrder } = options;
   const miss = !shot.score;
@@ -275,6 +289,7 @@ export function drawDigitalTarget(ctx, canvas, shots, config, options = {}) {
   ctx.fillRect(0, 0, W, Hh);
 
   drawPageSheet(ctx, layout, config);
+  drawHitRings(ctx, layout, config, shots, highlightIndex);
 
   if (showTraces) drawShotTraces(ctx, shots, toPx, { highlightIndex });
 

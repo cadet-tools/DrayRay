@@ -191,3 +191,14 @@ Ekrānuzņēmumā redzams arī 0 punktu šāviens kadra stūrī; vai tas ir vilt
 | K2 | Kalibrāciju piedāvāt uzreiz, ar iespēju neveikt | Logs ekrāna vidū |
 
 ELP global shutter kamera vēl nav pārbaudīta.
+
+## 11. Jāņa telefona pārbaude (0.21.6, testa vide)
+
+2026-12-24. „Sarkanais uz gaiša fona” Jānis atzina par noderīgu; datora skats ir labs.
+
+| Nr. | Jāņa konstatējums | 0.21.7 |
+|---|---|---|
+| V1 | Telefonā diviem dalībniekiem katram savs logs un starts; jāritina | Viens kopīgs skats un vadība; guļus blakus |
+| V2 | Drošības logs guļus sadalīts un jāritina | Divās kolonnās, bez ritināšanas |
+| V3 | Rezultātā iekrāsot trāpīto apli (kā Mantis piemērā) | Iekrāso visus trāpītos gredzenus |
+| V4 | Vajag sēriju vēsturi un noderīgo no piemēriem | Nākamais solis ([plāns](DRYRAY_PLANS.md)) |

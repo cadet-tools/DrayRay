@@ -1,6 +1,6 @@
 # DRYRAY lietotāja instrukcija
 
-Versijai 0.21.6. [In English](USER_GUIDE.md)
+Versijai 0.21.7. [In English](USER_GUIDE.md)
 
 > Pirmajā reizē programma jautā, kas trenējas. Īsa instrukcija ir arī programmā: **Izvēlne → Palīdzība**.
 
@@ -17,7 +17,7 @@ DRYRAY galvenā daļa ir treniņš. Izglītības sadaļa ir saglabāta, bet izv�
 - Nekad nevērs lāzeru pret cilvēkiem, dzīvniekiem, spoguļiem vai citām spīdīgām virsmām.
 - IR lāzera stars nav redzams, tāpēc rīkojies ar to īpaši uzmanīgi.
 - Pārliecinies, ka ierocis neizmanto īstu munīciju.
-- Telefonā ir pieejama tikai individuālā vide.
+- Telefonā ir pieejama tikai individuālā vide. Trenējoties kopā ar draugu, pagriez telefonu guļus: mērķi ir blakus un sērija sākas abiem ar vienu pogu.
 
 ## Kas vajadzīgs treniņam
 

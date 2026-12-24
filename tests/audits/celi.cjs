@@ -274,6 +274,39 @@ const G = {
     noErrors(p);
   },
 
+  // 0.21.7: telefons guļus — nekas nav jāritina, divi dalībnieki vienā skatā, trāpītie apļi iekrāsoti.
+  async gulus(b) {
+    const p = await open(b, { vp: { width: 844, height: 370 }, role: 'solo', device: { hasTouch: true, isMobile: true } });
+    await p.evaluate((u) => window.__sim.load(u, [{ x: 160, y: 60, w: 400 }, { x: 720, y: 60, w: 400 }]), L.sheets.slice(0, 2));
+    const fits = () => p.evaluate(() => document.documentElement.scrollHeight <= innerHeight + 1 && document.documentElement.scrollWidth <= innerWidth + 1);
+    await p.click('#trainBtn'); await p.waitForSelector('#safetyDlg[open]');
+    ok('drošības logs ietilpst bez ritināšanas', await p.$eval('#safetyDlg', (e) => e.scrollHeight <= e.clientHeight + 1 && e.getBoundingClientRect().bottom <= innerHeight + 1));
+    await safety(p); await ready(p);
+    ok('starta skats bez lapas ritināšanas', await fits());
+    await p.click('#soloTogether [data-n="2"]');
+    await p.waitForFunction(() => document.querySelectorAll('.shooter').length === 2);
+    await p.waitForFunction(() => [...document.querySelectorAll('.phase')].every((x) => x.textContent === 'Gatavs'));
+    const boxes = () => p.$$eval('.shooter', (e) => e.map((x) => x.getBoundingClientRect()).map((r) => [r.left, r.top, r.right, r.bottom]));
+    const [a, c] = await boxes();
+    ok('abi mērķi blakus vienā ekrānā', await fits() && a[2] <= c[0] && a[1] === c[1] && c[3] <= 370, [a, c]);
+    ok('viena kopēja starta poga', (await p.$$eval('button', (e) => e.filter((x) => x.checkVisibility() && /^Sākt/.test(x.textContent)).map((x) => x.id))).join() === 'startAllBtn');
+    await p.click('#startAllBtn'); await p.waitForTimeout(3900);
+    for (let i = 0; i < 5; i++) { await shot(p, i * 12); await p.evaluate((d) => window.__sim.shot(1, 105 + d, 148), i * 12); }
+    await p.waitForFunction(() => [...document.querySelectorAll('.shooter')].every((x) => x.dataset.state === 'done'));
+    ok('rezultāts abiem bez ritināšanas', await fits() && (await p.$$('.shooter .replay:visible')).length === 2);
+    noErrors(p);
+
+    const s = await open(b, { role: 'solo' });
+    await s.click('#trainBtn'); await safety(s); await live(s);
+    await shot(s); await shot(s, 30); await s.click('#trainStop'); await atView(s, 'app:result');
+    const zones = () => s.$$eval('#resultTarget .dt-zone', (e) => e.map((x) => `${x.dataset.score}${x.classList.contains('hi') ? '*' : ''}`).join());
+    const first = (await zones()).split(',');
+    ok('trāpītie gredzeni iekrāsoti', first.length === 2 && first[0] === '10', first);
+    await s.click('#resultRows tr:nth-child(2)');
+    ok('izvēlētā šāviena gredzens izcelts', (await zones()) === `10,${first[1]}*`, await zones());
+    noErrors(s);
+  },
+
   // 0.21.6: sarkans punkts, kas nav spožāks par papīru (kā īsts lāzers uz izbalināta fona), tikai sarkanāks.
   async sarkanais(b) {
     const p = await open(b, { role: 'solo' });

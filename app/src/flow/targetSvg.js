@@ -34,6 +34,9 @@ export function targetSvg(config, label) {
     const r = (R(s) + R(s + 1)) / 2;
     svg.append(node('text', { x: cx, y: cy - r, class: s + 1 > 7 ? 'dt-no in' : 'dt-no' }, s));
   }
+  // Trāpītie gredzeni: zem ciparu un punktu zīmējuma.
+  const zones = node('g', {});
+  svg.querySelector('.dt-no').before(zones);
   const lines = node('g', {});
   const dots = node('g', {});
   const banner = node('text', { x: cx, y: cy, class: 'dt-banner' });
@@ -42,11 +45,17 @@ export function targetSvg(config, label) {
   const at = (p) => [clamp(cx + (p.u - 0.5) * unit), clamp(cy + (p.v - targetAspect / 2) * unit)];
   const path = (list) => list.map((p) => at(p).join(',')).join(' ');
   // Rezultātā papildus: kustības līnijas, līnija starp trāpījumiem un izcelšana, uzvedot.
+  let scores = [];
   let run = 0; // atskaņošanas kārtas numurs; jauns zīmējums to pārtrauc
   const stop = () => { run += 1; svg.querySelector('.dt-laser')?.remove(); };
   svg.setShots = (shots, { traces = false, connect = false, onHover } = {}) => {
     stop();
     lines.replaceChildren();
+    // Rezultātā (connect) iekrāso visus gredzenus, kuros trāpīts.
+    zones.replaceChildren(...(connect ? [...new Set(shots.map((s) => s.score).filter(Boolean))] : []).map((score) => (score === rings
+      ? node('circle', { cx, cy, r: R(rings), class: 'dt-zone full', 'data-score': score })
+      : node('circle', { cx, cy, r: (R(score) + R(score + 1)) / 2, 'stroke-width': R(score) - R(score + 1), class: 'dt-zone', 'data-score': score }))));
+    scores = shots.map((s) => s.score);
     if (connect && shots.length > 1) lines.append(node('polyline', { points: path(shots), class: 'dt-connect' }));
     if (traces) shots.forEach((shot, i) => {
       if (shot.trace?.length > 1) lines.append(node('polyline', { points: path(shot.trace), class: 'dt-trace', 'data-i': i }));
@@ -104,7 +113,10 @@ export function targetSvg(config, label) {
     };
     step(0);
   };
-  svg.highlight = (i) => svg.querySelectorAll('[data-i]').forEach((n) => n.classList.toggle('hi', Number(n.dataset.i) === i));
+  svg.highlight = (i) => {
+    svg.querySelectorAll('[data-i]').forEach((n) => n.classList.toggle('hi', Number(n.dataset.i) === i));
+    svg.querySelectorAll('[data-score]').forEach((n) => n.classList.toggle('hi', Number(n.dataset.score) === scores[i]));
+  };
   svg.setBanner = (text) => { if (banner.textContent !== text) banner.textContent = text; };
   return svg;
 }

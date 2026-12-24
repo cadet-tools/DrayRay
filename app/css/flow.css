@@ -361,3 +361,112 @@ div.ex-card.selected{border:3px solid var(--ink)}
 /* Pieskāriens iezīmē punktu, nevis tekstu. */
 .result-table,.dtarget,.shooter{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 .result-table tbody tr,.dtarget .dt-shot{cursor:pointer}
+
+/* ---------- Zems ekrāns (telefons guļus): drošības logs bez ritināšanas ---------- */
+@media (max-height:500px){
+  .dialog{max-height:calc(100dvh - 8px);padding:12px 16px}
+  .dialog h2{font-size:20px}
+  .dialog.safety{width:min(760px,calc(100vw - 16px))}
+  .safety ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:10px 0}
+  .safety li{gap:10px;padding:8px 10px;font-size:14px}
+  .safety li .ic{width:26px;height:26px;flex:none}
+  .dialog .dialog-actions{margin-top:8px}
+}
+
+/* ---------- Telefons: vairāki dalībnieki vienā skatā ---------- */
+.rotate-hint{display:none}
+html.phone #app[data-view=group]{height:calc(100dvh - var(--bar-h));min-height:0;overflow:hidden;gap:6px;padding:6px 8px}
+html.phone #app[data-view=group] #shooterGrid,html.phone #app[data-view=group] #shooterGrid[data-count]{
+  grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(0,1fr);overflow:hidden;gap:6px;min-height:0}
+html.phone #app[data-view=group] .shooter:not(:fullscreen){container-type:size;min-height:0}
+html.phone #app[data-view=group] .shooter:not(:fullscreen) .shooter-body{height:100%;min-height:0;padding:4px 6px;gap:4px;
+  grid-template:"head side" auto "view view" minmax(0,1fr) / auto minmax(0,1fr)}
+html.phone #app[data-view=group] .shooter:not(:fullscreen) .shooter-head{gap:6px}
+html.phone #app[data-view=group] .shooter:not(:fullscreen) .badge{width:28px;height:28px;font-size:18px}
+html.phone #app[data-view=group] .shooter:not(:fullscreen) .who .name{display:none}
+html.phone #app[data-view=group] .shooter:not(:fullscreen) .phase{font-size:12px;white-space:nowrap;max-width:96px;overflow:hidden;text-overflow:ellipsis}
+html.phone #app[data-view=group] .shooter:not(:fullscreen) :is(.details-toggle,.fullscreen-toggle,.shot-strip,.shot-catalog,.light-hud,.stat:nth-child(n+4)){display:none}
+html.phone #app[data-view=group] .shooter:not(:fullscreen) .view-target{height:auto;min-height:0}
+html.phone #app[data-view=group] .shooter:not(:fullscreen) .side{grid-area:side;display:flex;flex-direction:row;justify-content:flex-end;align-items:center;gap:8px;min-width:0;min-height:0;overflow:hidden}
+html.phone #app[data-view=group] .shooter:not(:fullscreen) .scoreboard{display:flex;flex-wrap:nowrap;align-items:flex-end;gap:10px;margin:0}
+html.phone #app[data-view=group] .shooter:not(:fullscreen) .stat{display:flex;flex-direction:column;align-items:flex-end;grid-column:auto;margin:0;padding:0}
+html.phone #app[data-view=group] .shooter:not(:fullscreen) .stat span{font-size:10px;white-space:nowrap}
+html.phone #app[data-view=group] .shooter:not(:fullscreen) .stat b{font-size:18px;line-height:1.1}
+html.phone #app[data-view=group] .shooter:not(:fullscreen) .stat--total b{font-size:28px}
+html.phone #app[data-view=group] .shooter:not(:fullscreen) .shooter-controls{margin:0;flex:none}
+html.phone #app[data-view=group] .shooter:not(:fullscreen) .shooter-controls button:not(.replay){display:none}
+html.phone #app[data-view=group] .shooter:not(:fullscreen) .shooter-controls .replay{min-height:36px;font-size:12px;padding-inline:8px}
+html.phone #app[data-view=group] .global-controls{grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:4px;width:100%}
+html.phone #app[data-view=group] .global-controls button{grid-column:auto;order:0;min-height:44px;font-size:13px;padding-inline:4px}
+html.phone #app[data-view=group] #printTargetsBtn{display:none}
+html.phone #app[data-view=group] .statusbar--app{font-size:13px;flex-wrap:nowrap}
+@media (orientation:portrait){
+  html.phone #app[data-view=group] .rotate-hint{display:block;color:var(--warn);font-size:13px}
+  html.phone #app[data-view=group] #shooterGrid[data-count="4"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (orientation:landscape){
+  html.phone #app[data-view=group] #shooterGrid[data-count="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+  html.phone #app[data-view=group] #shooterGrid[data-count="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+  html.phone #app[data-view=group] #shooterGrid[data-count="4"]{grid-template-columns:repeat(4,minmax(0,1fr))}
+  html.phone #app[data-view=group] .shooter:not(:fullscreen) .who{display:none}
+  html.phone #app[data-view=group] .shooter:not(:fullscreen) .stat:nth-child(3){display:none}
+  html.phone #app[data-view=group] .topbar--app{display:flex;flex-wrap:nowrap}
+  html.phone #app[data-view=group] .apphead{display:flex}
+  html.phone #app[data-view=group] .apphead .brand .brand-full{display:none}
+  html.phone #app[data-view=group] .apphead .brand .brand-mark{display:block}
+  html.phone #app[data-view=group] .actions button{min-height:36px}
+}
+
+/* Rezultātā iekrāsots viss gredzens, kurā trāpīts. */
+.dt-zone{fill:none;stroke:#1f9bff;stroke-opacity:.42}
+.dt-zone.full{stroke:none;fill:#1f9bff;fill-opacity:.42}
+.dt-zone.hi{stroke:#ff3b30;stroke-opacity:.55}
+.dt-zone.full.hi{stroke:none;fill:#ff3b30;fill-opacity:.55}
+
+/* ---------- Telefons guļus: individuālais treniņš bez lapas ritināšanas ---------- */
+@media (orientation:landscape) and (max-height:500px){
+  html.phone #app:is([data-view=start],[data-view=train],[data-view=result]){height:calc(100dvh - var(--bar-h));min-height:0;overflow:hidden;gap:6px;padding:6px 8px}
+  html.phone #app:is([data-view=start],[data-view=train],[data-view=result]) .actions button{min-height:36px}
+  html.phone #app[data-view=start]{grid-template:"bar bar" auto "grid side" minmax(0,1fr) "status side" auto / minmax(0,1.1fr) minmax(0,1fr);column-gap:12px}
+  html.phone #app[data-view=start].with-drawer{grid-template:"bar bar" auto "grid drawer" minmax(0,1fr) "status drawer" auto / minmax(0,1fr) minmax(0,1fr)}
+  html.phone #app[data-view=start].with-drawer #soloSide{display:none}
+  html.phone #app[data-view=start] #soloSide{justify-content:flex-start;gap:8px;overflow-y:auto}
+  html.phone #app[data-view=start] #soloSide h2{font-size:20px}
+  html.phone #app[data-view=start] #soloAbout{font-size:13px}
+  html.phone #app[data-view=start] #soloStart{min-height:52px;flex:none;order:-1}
+  html.phone #app[data-view=start] .safe-check{order:-2;flex:none}
+  html.phone #app[data-view=start] #shooterGrid{--row:minmax(0,1fr);overflow:hidden;grid-auto-rows:minmax(0,1fr)}
+  html.phone #app[data-view=start] .shooter:not(:fullscreen){container-type:size;min-height:0}
+  html.phone #app[data-view=start] .shooter:not(:fullscreen) .shooter-body{height:100%}
+  html.phone #app[data-view=start] .view-target{height:auto;min-height:0}
+  html.phone #app[data-view=train][data-feed=camera]{grid-template:"grid side" minmax(0,1fr) / minmax(0,1.1fr) minmax(0,1fr)}
+  html.phone #app[data-view=train][data-feed=camera] #shooterGrid{--row:minmax(0,1fr);grid-auto-rows:minmax(0,1fr);overflow:hidden}
+  html.phone #app[data-view=train] .shooter:not(:fullscreen) .shooter-body{height:100%}
+  html.phone #app[data-view=train] .view-target{height:auto;min-height:0}
+  html.phone #app[data-view=train][data-feed=graphic] #trainView,
+  html.phone #app[data-view=result] #resultView{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-auto-rows:minmax(0,1fr);gap:12px;align-content:stretch}
+  html.phone #app[data-view=train] #trainView{min-height:0}
+  html.phone #app:is([data-view=train],[data-view=result]) .stage-target{container-type:size}
+  html.phone #app:is([data-view=train],[data-view=result]) .stage-target>div{width:min(100cqw,100cqh);height:min(100cqw,100cqh)}
+  html.phone #app:is([data-view=train],[data-view=result]) .stage-side{overflow-y:auto;min-height:0;justify-content:flex-start;gap:8px}
+  html.phone #app[data-view=train] .count{font-size:80px}
+  html.phone #app[data-view=train] .big-row b{font-size:56px}
+  html.phone #app[data-view=result] #resultView .result-total b{font-size:40px}
+  html.phone #app[data-view=result] #resultView .result-table{order:1;font-size:13px}
+  html.phone #app[data-view=result] #resultView :is(.result-tools,.stage-actions){order:2}
+  html.phone #app[data-view=result] #resultView .stage-actions:has(>#resultAgain){position:static;padding:0}
+  html.phone #app[data-view=result] #resultView .stage-actions>*,
+  html.phone #app[data-view=result] #resultView .result-tools button{flex:1 1 30%;min-height:40px;font-size:13px;padding-inline:4px}
+  html.phone #app[data-view=train] .stage-actions{position:sticky;bottom:0;background:var(--bg)}
+}
+/* Zemā ekrānā rezultāts un pogas vienā skatā. */
+@media (orientation:landscape) and (max-height:500px){
+  html.phone [data-page-full]{display:none}
+  html.phone #app[data-view=result] #resultView .stage-side{gap:4px}
+  html.phone #app[data-view=result] #resultView #resultLabel{font-size:13px}
+  html.phone #app[data-view=result] #resultView .result-table :is(th,td){padding-block:1px}
+  html.phone #app[data-view=result] #resultView :is(p,.status){margin:0;font-size:13px}
+  html.phone #app[data-view=result] #resultView .result-total b{font-size:34px}
+  html.phone #app[data-view=result] #resultView .stage-actions>*,
+  html.phone #app[data-view=result] #resultView .result-tools button{min-height:36px}
+}
