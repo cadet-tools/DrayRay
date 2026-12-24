@@ -63,6 +63,8 @@
 | 2026-12-24 | Raundā un sērijā uzvar vairāk punktu, pie vienādiem mazāks laiks; distance punktus neietekmē | Vienkāršs un redzams noteikums; maināms | Izstrāde |
 | 2026-12-24 | Instruktora nodarbību vēsturē glabā dalībnieka vārdu un grupu, tikai šajā ierīcē; nesinhronizē | Bez vārda progresam nevar sekot | Izstrāde pēc Jāņa prasības |
 | 2026-12-24 | Automātiskajā režīmā neieskaita šāvienu uz koda un brīdī, kad kodi nav redzami vai ir nobīdījušies | Telefona kamerai kustoties, kodu malas radīja viltus šāvienus | Izstrāde |
+| 2026-12-24 | Instruktora organizētās nodarbībās vārds un uzvārds ir obligāti; segvārdi tikai individuālajā vidē. Aizstāj ieteikumu skolēniem lietot segvārdu | Produkta koncepts: instruktoram jāzina, kura rezultāts ir kurš | Jānis |
+| 2026-12-24 | QR reģistrācija bez Google konta; papildu laukus konfigurē instruktors; dati nav publiski; termiņus un tiesisko pamatu precizē pirms ieviešanas. 03. posmu vēl nesāk | Personas dati, arī nepilngadīgo | Jānis |
 
 ## Neatrisinātie jautājumi
 

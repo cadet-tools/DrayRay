@@ -107,6 +107,14 @@ Abus attēlus Jānis pievienoja kā dizaina koncepcijas paraugus. Pēc krāsām 
 - Izstrādes laikā viss ir atvērts bez maksas un bez pieslēgšanās.
 - Dalībniekiem vecuma ierobežojuma nav. Bērna kontam līdz 13 gadiem vajag vecāku piekrišanu, ja datus apstrādā uz piekrišanas pamata (Latvijas prasība; pirms pārdošanas pārbauda jurists).
 
+## Dalībnieku personas dati (Jāņa lēmums, 2026-12-24)
+
+- **Instruktora organizētās nodarbībās dalībnieka vārds un uzvārds ir obligāti.** Segvārdu var lietot tikai individuālajā vidē.
+- QR reģistrācijā (03. posms) papildu laukus (grupa, klase, kurss, organizācija) konfigurē instruktors. Dalībniekam nevajag Google kontu vai reģistrāciju sistēmā.
+- Instruktors redz reģistrētos dalībniekus, var izmantot iepriekš sagatavotas grupas, datus labot un dzēst.
+- Dalībnieku dati nedrīkst būt publiski pieejami; piekļuve ir kontrolēta.
+- **Pirms ieviešanas jāprecizē** glabāšanas termiņi, tiesiskais pamats un privātuma nosacījumi, īpaši nepilngadīgajiem.
+
 ## 7. Publicēšana
 
 Izstrādes laikā repozitorijs ir publisks. Pirms pārdošanas to padara privātu, programmu liek, piemēram, Cloudflare ar domēnu dryray.lv (pieejamība nav pārbaudīta).

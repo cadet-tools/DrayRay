@@ -17,8 +17,18 @@ Dators un telefons apmainās ar notikumiem caur internetu, Wi-Fi bez interneta u
 ## Gatavs, kad
 Testi ar divām pārlūka lapām aptver visus trīs veidus, pārrāvumu un dubultus; dalībnieka telefons redz tikai sava mērķa trāpījumus. PR uzraksta, ko Jānim izmēģināt ar īstu telefonu.
 
-## Dalībnieku anketa ar QR (Jāņa prasība, 2026-12-24)
+## Dalībnieku reģistrācija ar QR (Jāņa prasība, 2026-12-24)
 
-Instruktors parāda QR kodu; dalībnieks to noskenē savā telefonā un aizpilda anketu (vārds, uzvārds, grupa, klase, kurss u. c.). Dati uzreiz nonāk instruktora ierīcē, un nodarbību var vadīt bez ilgas rakstīšanas. Saņemtos dalībniekus pievieno [grupām](../LIETOTAJA_INSTRUKCIJA.md) (ierīcē glabātās grupas ir kopš 0.23.0).
+Instruktors parāda QR kodu; dalībnieks to noskenē savā telefonā, aizpilda anketu un pievienojas nodarbībai, lai instruktoram nav ilgi jāraksta.
 
-**Personas dati** (arī nepilngadīgo): pirms būvē jānosaka obligātie un brīvprātīgie lauki, piekrišana, glabāšanas vieta un termiņš, dzēšana; dati netiek sūtīti trešām pusēm. Privātuma politika jāpapildina.
+1. Vārds un uzvārds obligāti.
+2. Papildu laukus (grupa, klase, kurss, organizācija) ieslēdz un nosauc instruktors.
+3. Bez Google konta un bez reģistrācijas sistēmā.
+4. Reģistrētie dalībnieki parādās instruktora panelī; var izmantot arī iepriekš sagatavotas grupas (ierīcē glabātās grupas ir kopš 0.23.0).
+5. Instruktors datus var labot un dzēst; piekļuve kontrolēta: QR kods īslaicīgs, dalībnieks neredz citu datus.
+6. Dati nav publiski pieejami un netiek sūtīti trešām pusēm; starpniekā (piemēram, Apps Script) tos neglabā.
+7. Glabāšanas nosacījumus dokumentē; papildina privātuma politiku.
+
+**Pirms būvē jāprecizē** (Jānis, vajadzības gadījumā jurists): glabāšanas termiņš, tiesiskais pamats, privātuma nosacījumi un vecāku piekrišana nepilngadīgajiem ([produkts](../DRYRAY_PRODUKTS.md)).
+
+**Gatavs, kad:** testā telefona lapa nosūta anketu, dalībnieks parādās panelī, bez vārda un uzvārda anketu nepieņem, datus var labot un dzēst.

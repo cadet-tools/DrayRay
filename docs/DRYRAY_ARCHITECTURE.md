@@ -78,7 +78,9 @@ Visi avoti (dators, telefons, elektronisks mērķis) sūta vienādu notikumu. Vi
 ## 7. Datu drošība
 
 - Video apstrādāt tikai ierīcē un nesaglabāt.
-- Skolēniem pēc noklusējuma lietot segvārdu vai numuru, nevis pilnu vārdu.
+- Individuālajā vidē var lietot segvārdu. Instruktora organizētā nodarbībā dalībnieka vārds un uzvārds ir obligāti ([produkts](DRYRAY_PRODUKTS.md), „Dalībnieku personas dati”; Jāņa lēmums 2026-12-24).
+- Dalībnieku datus nepublicē; piekļuve tikai nodarbības instruktoram, ar labošanu un dzēšanu. QR reģistrācijas pārsūtīšanu būvē tikai pēc tam, kad noteikts glabāšanas termiņš, tiesiskais pamats un privātuma nosacījumi (arī nepilngadīgajiem).
+- Pašlaik (0.23.0): vārdi un grupas ir tikai instruktora pārlūkā (`dryray_groups_v1`, `dryray_results_v1`), bez šifrēšanas; kas lieto šo pārlūku, tos redz. Obligātumu programma vēl nepārbauda.
 - Pirms mākoņa režīma noteikt datu glabāšanas termiņu, dzēšanu un pārziņa pienākumus.
 
 ## 8. Dizaina koncepcija

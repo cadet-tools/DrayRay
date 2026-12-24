@@ -68,7 +68,7 @@ Ja treniņa laikā parādās, ka mērķis pazudis vai pakustējies, parādi kame
 Instruktora sākumlapā spied **Sākt nodarbību**. Četros soļos izvēlies:
 
 1. **Vingrinājums:** uzdevums un šāvienu skaits.
-2. **Dalībnieki:** skaits un, ja gribi, vārdi vai segvārdi.
+2. **Dalībnieki:** skaits un katra vārds un uzvārds (nodarbībā tie ir obligāti; programma to pagaidām nepārbauda).
 3. **Aprīkojums:** automātiska vai manuāla mērķa noteikšana, kameras tips un skaits.
 4. **Drošība:** pēc animācijas apstiprini visus četrus punktus.
 
