@@ -26,6 +26,7 @@ import { Editor } from './edu/editor.js';
 import { APP_VERSION } from './version.js';
 import { PREP_ROUTES, currentRoute, initShell, isPage, markRoute, playIntro, renderNav, urlFor } from './shell/shell.js';
 import { renderPage } from './shell/pages.js';
+import { onConnectChange, takeCode } from './flow/connect.js';
 import { authChanged, onAuth, setAuthProvider } from './account/auth.js';
 import { GOOGLE_CLIENT_ID } from './account/config.js';
 import { googleProvider } from './account/google.js';
@@ -183,6 +184,7 @@ function renderPrepCards() {
 
 // Parāda to, ko nosaka adrese. Darba ekrānus (treniņš, uzdevums, bibliotēka) adrese nemaina.
 function render(focus = true) {
+  takeCode();
   const route = currentRoute();
   markRoute(route);
   renderNav(role() || 'solo');
@@ -595,6 +597,8 @@ if (GOOGLE_CLIENT_ID) {
 el('appVersion').textContent = `v${APP_VERSION}`;
 el('boot').remove();
 // Animācija tikai, atverot sākuma adresi. Tieša saite uz sadaļu atveras uzreiz.
+onConnectChange(() => { if (screen === 'info' && currentRoute() === 'savienot') renderPage('savienot'); });
+takeCode();
 const fromStart = ['', 'kas'].includes(currentRoute());
 history.replaceState(history.state?.step ? history.state : null, '', location.href);
 render(!fromStart);
