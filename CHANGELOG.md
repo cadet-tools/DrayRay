@@ -2,6 +2,12 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
+## [0.25.0] – 2026-12-24
+
+### Pievienots
+
+- Posma 03 otrā daļa (03.b): [starpnieka kods](starpnieks/README.md) Google Apps Script, savienošana ar vienreizēju kodu un šifrētu WebRTC savienojumu; pārbaude `tests/audits/starpnieks.cjs`. Saskarne nav mainīta; starpnieks vēl nav izvietots.
+
 ## [0.24.0] – 2026-12-24
 
 ### Pievienots
