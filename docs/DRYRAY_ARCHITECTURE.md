@@ -99,7 +99,7 @@ access/entitlements.js (noteikumi; programma vēl neizmanto) → vēlāk: server
 ```
 
 - **Identitāte.** Google Identity Services, lietotāju atpazīst pēc `sub`. Pārlūks ID marķiera parakstu nepārbauda, tāpēc pieslēgšanās nedod nekādas tiesības un nav drošības mehānisms. Tiesības dos serveris, kas pats pārbauda parakstu, `aud`, `iss` un termiņu.
-- **Glabāšana.** Viss ir ierīcē (`localStorage`): rezultāti `dryray_results_v1` (nemainīgi ieraksti un dzēšanas atzīmes, jaunākie 200), profils `dryray_profile_v1`, privātuma izvēles `dryray_privacy_v1`, iestatījumi `dryray_settings_v1`. Marķieri un e-pastu neglabā.
+- **Glabāšana.** Viss ir ierīcē (`localStorage`): rezultāti `dryray_results_v1` (nemainīgi ieraksti un dzēšanas atzīmes; skaita ierobežojuma nav, pilnā krātuvē nesaglabātais paliek atmiņā un lietotāju brīdina; CSV eksports vēsturē), profils `dryray_profile_v1`, privātuma izvēles `dryray_privacy_v1`, iestatījumi `dryray_settings_v1`. Marķieri un e-pastu neglabā.
 - **Sinhronizējamais dokuments** (`data/model.js`): profils, daļa iestatījumu (vingrinājums, šāvienu skaits), individuālās sērijas un dzēšanas atzīmes. Sērijas apvieno pēc `eventId`, profilam un iestatījumiem uzvar jaunākais. Grupas rezultāti, dalībnieku vārdi, kameras un kalibrācija paliek ierīcē. Ieraksti no versijām pirms 0.21.0 nav atzīmēti kā individuāli, tāpēc tos nesinhronizē.
 - **Vēl nav:** Drive `drive.appdata` pieprasījumi, atļaujas prasīšana, stāvokļi „Sinhronizēts / Gaida internetu / Jāpieslēdzas”, iestatījumu maiņas laiki, ierīces datu piesaiste kontam, progresa un rekordu ekrāns.
 

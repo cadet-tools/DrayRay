@@ -4,7 +4,8 @@ import { TARGET_CONFIG } from '../config.js';
 import { exercise } from '../exercises.js';
 import { getLang, num, t } from '../i18n.js';
 import { loadPrivacy } from '../data/profile.js';
-import { clearResults, listResults } from '../results.js';
+import { download } from '../edu/library.js';
+import { clearResults, listResults, unsavedCount } from '../results.js';
 import { groupStats } from '../scoring.js';
 import { h, link } from '../shell/dom.js';
 import { barChart, lineChart } from './charts.js';
@@ -118,6 +119,19 @@ function people(list) {
     h('tbody', {}, ...rows)));
 }
 
+// Viena rinda katram šāvienam. Semikols un BOM, lai Excel atver ar latviešu burtiem.
+function csv(list) {
+  // Teksts, kas sākas kā formula, Excel netiek izpildīts.
+  const cell = (v) => {
+    const s = String(v ?? '');
+    const safe = /^[=+\-@\t\r]/.test(s) ? `'${s}` : s;
+    return /[";\r\n]/.test(safe) ? `"${safe.replace(/"/g, '""')}"` : safe;
+  };
+  const head = ['hist.csvTime', 'hist.exercise', 'hist.group', 'hist.person', 'hist.csvDistance', 'score.shot', 'score.points', 'score.time'].map((k) => t(k));
+  const rows = list.flatMap((r) => r.shots.map((s, i) => [when(r.time), name(r), r.groupName || '', r.group ? person(r) : '', r.distance || '', i + 1, s.score, num(s.time || 0, 2), s.u, s.v, r.eventId]));
+  return `\uFEFF${[[...head, 'u', 'v', 'ID'], ...rows].map((row) => row.map(cell).join(';')).join('\r\n')}\r\n`;
+}
+
 export function historyView(instructor = false) {
   const box = h('div', { class: 'history' });
   const filter = { ex: '', group: '', person: '' };
@@ -136,6 +150,7 @@ export function historyView(instructor = false) {
     const scope = stored.filter((r) => (instructor ? r.group : !lesson(r)));
     const parts = [h('p', { class: 'note' }, t('hist.local')), h('p', { class: 'hint' }, t('hist.unverified'))];
     if (!loadPrivacy().keepResults) parts.push(h('p', { class: 'status warn' }, t('hist.off'), ' ', link('#/konts-privatums', {}, t('nav.kontsPrivatums'))));
+    if (unsavedCount()) parts.push(h('p', { class: 'status warn' }, t('hist.unsaved', { n: unsavedCount() })));
     if (!scope.length) parts.push(h('p', { class: 'hist-empty' }, t('hist.empty')));
     else {
       const uniq = (pairs) => [...new Map(pairs).entries()];
@@ -164,7 +179,10 @@ export function historyView(instructor = false) {
         clearResults();
         draw();
       });
-      parts.push(clear);
+      const save = h('button', { type: 'button', id: 'histExport' }, t('hist.export'));
+      save.disabled = !list.length;
+      save.addEventListener('click', () => download(`dryray-rezultati-${new Date().toISOString().slice(0, 10)}.csv`, csv(list), 'text/csv;charset=utf-8'));
+      parts.push(h('div', { class: 'row' }, save, clear));
     }
     box.replaceChildren(...parts);
   };

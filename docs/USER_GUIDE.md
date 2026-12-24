@@ -91,7 +91,7 @@ If a series is still running, the app asks before it deletes the results.
 **Good to know**
 
 - The app window must stay visible during a series. If you hide it, the series pauses by itself.
-- The individual home screen shows the sessions and shots of this week. All scored series are under **My progress** (for leaders **Results**): open a series to see the target and the points and time of each shot. History is kept only on this device and can be deleted there.
+- The individual home screen shows the sessions and shots of this week. All scored series are under **My progress** (for leaders **Results**): open a series to see the target and the points and time of each shot. **Export CSV** saves the selected series to a file (opens in Excel). History is never deleted automatically. It is kept only on this device and can be deleted there.
 - History has charts (score over time, group size, series per day and time of day, points spread), filters and shot replay.
 - Leaders can save groups under **Participants** (one name per line) and rotate shooters with “Fill windows with next”; **Results** compares them.
 - The **Distance** choice on the start screen only records the distance with the result.
