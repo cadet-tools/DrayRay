@@ -34,7 +34,7 @@ Fiziskie testi F1–F14 ([testu plāns](DRYRAY_TEST_PLAN.md)) **vēl nav veikti*
 |---|---|---|
 | V5 | Brīvā trenēšanās bez punktiem vēsturē netiek saglabāta | Ja vajag arī to, jāpasaka |
 | V6 | Dalībnieku datu glabāšanas termiņš, tiesiskais pamats, privātuma nosacījumi un nepilngadīgo piekrišana | Jānis; jāzina pirms 03. posma reģistrācijas |
-| V7 | Programma vēl neprasa vārdu un uzvārdu nodarbībā; laukā teikts, ka der segvārds, un tas ir līdz 24 zīmēm | Jāmaina kopā ar 03./09. posmu vai agrāk, ja Jānis liek |
+| V7 | Programma vēl neprasa vārdu un uzvārdu nodarbībā; laukā teikts, ka der segvārds, un tas ir līdz 20 zīmēm | Jāmaina kopā ar 03./09. posmu vai agrāk, ja Jānis liek |
 | P11 | Lāzera ceļš pirms šāviena | Dzinējā jāglabā īsa punktu vēsture; ar impulsa lāzeru ceļa nav |
 | P12 | Mērķa kustība sērijā var tikt ieskaitīta kā šāviens | Novērots imitācijā gan ar lēcienu, gan ar lēnu kustību. Apiet: pirms pārvietošanas „Pauze” |
 | P13 | Šāvienu animācijas nav grupas (instruktora) skatā | Plānā nav ierakstīta; dabiska vieta ir [09. posms](uzdevumi/09_instruktors.md). Gaida Jāni |
