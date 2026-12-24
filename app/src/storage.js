@@ -42,6 +42,7 @@ export function cleanSaved(raw) {
     setup: compact({
       exercise: one(s.exercise, EXERCISE_IDS),
       distance: one(s.distance, DISTANCES),
+      groupName: cleanName(s.groupName) || undefined,
       shooterCount: int(s.shooterCount, 1, 4),
       cameraCount: int(s.cameraCount, 1, 4),
       shotCount: int(s.shotCount, 1, 100),

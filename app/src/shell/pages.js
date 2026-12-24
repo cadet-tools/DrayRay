@@ -22,7 +22,7 @@ const TEXT_PAGES = {
   demo: () => ('DEMO_MARKERS' in window ? DEMO.inDemo : DEMO.app)
 };
 
-const HISTORY = { progress: historyView, rezultati: historyView };
+const HISTORY = { progress: () => historyView(false), rezultati: () => historyView(true) };
 
 export const PAGE_ROUTES = [...Object.keys(TEXT_PAGES), ...Object.keys(VIEWS), ...Object.keys(HISTORY)];
 

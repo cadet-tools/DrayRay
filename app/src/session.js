@@ -358,6 +358,7 @@ export class Session {
   startAll() {
     if (!this.shooters.length) return; // kameras vēl ieslēdzas
     this.stopAnnounced = false;
+    if (!this.isBusy) this.setId = Date.now().toString(36);
     const ready = this.shooters.filter((s) => s.armForGroupCountdown());
     if (!ready.length) {
       if (this.isBusy) return; // treniņš jau notiek
@@ -413,6 +414,7 @@ export class Session {
 
   restartAll() {
     this.stopAnnounced = false;
+    this.setId = Date.now().toString(36);
     this.groupCountdownToken += 1;
     this.shooters.forEach((s) => s.restart());
     this.refreshStatus();

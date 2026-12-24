@@ -64,9 +64,9 @@ function store() {
 }
 
 function persist() {
-  const { shooterCount, cameraCount, shotCount, detectionMode, cameraProfile, deviceIds, names, exercise: ex, cameraLabels, distance } = state;
+  const { shooterCount, cameraCount, shotCount, detectionMode, cameraProfile, deviceIds, names, exercise: ex, cameraLabels, distance, groupName } = state;
   saved.setup = {
-    exercise: ex, distance, shooterCount, cameraCount, shotCount, detectionMode, cameraProfile,
+    exercise: ex, distance, groupName, shooterCount, cameraCount, shotCount, detectionMode, cameraProfile,
     deviceIds: Array.from(deviceIds, (id) => id || null),
     names: Array.from(names, (n) => n || ''),
     cameraLabels: Array.from(cameraLabels, (n) => n || '')
@@ -325,7 +325,9 @@ async function launch(isSolo, friends = 0) {
     deviceIds, cameraLabels, shotCount, detectionMode, cameraProfile,
     onFinish(shooter) {
       shooter.distance = state.distance || null;
-      if (scored && shooter.shots.length) addResult({ exercise: ex.id, participant: isSolo ? 0 : shooter.index, group: !isSolo, distance: shooter.distance, shots: shooter.shots });
+      if (scored && shooter.shots.length) addResult({ exercise: ex.id, participant: isSolo ? 0 : shooter.index, group: !isSolo, distance: shooter.distance, shots: shooter.shots,
+        set: isSolo ? '' : current.setId,
+        ...(isSolo || friends ? {} : { name: names[shooter.index - 1] || '', groupName: state.groupName || '' }) });
     }
   };
   const current = new Session(isSolo

@@ -116,3 +116,10 @@ access/entitlements.js (noteikumi; programma vēl neizmanto) → vēlāk: server
 - `results.js` glabā sērijas pārlūka `localStorage` (`dryray_results_v1`) bez vārdiem; jauns neobligāts lauks `distance` (metri).
 - `flow/history.js` rāda vēsturi adresēs `#/progress` un `#/rezultati`; `flow/rounds.js` rāda vairāku dalībnieku tabulu. Abi tikai lasa datus, punktus neskaita.
 - „Pielāgojas…” rāda, kamēr notiek auto kalibrācija vai mērķis tiek pārrēķināts.
+
+## Analīze un grupas (0.23.0)
+
+- Sērijai var būt `set` (kopā sāktās), `name` un `groupName` (tikai nodarbībā).
+- `flow/charts.js` zīmē grafikus; `flow/groups.js` glabā grupas (`dryray_groups_v1`). Nekas netiek sūtīts.
+- `shooter.js` `_falseHit`: šāvienu neieskaita uz koda, bez vismaz diviem redzamiem kodiem vai ja tie nobīdījušies.
+

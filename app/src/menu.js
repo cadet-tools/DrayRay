@@ -10,6 +10,7 @@ import { assignCameraSlots, assignTargets, usedCameraCount } from './assign.js';
 import { cleanName, NAME_MAX } from './storage.js';
 import { SHOOTER_COLORS } from './shooter.js';
 import { byShots, exercise } from './exercises.js';
+import { groupPanel } from './flow/groups.js';
 
 export const STEPS = ['exercise', 'shooters', 'equip', 'safety'];
 const HEADINGS = { exercise: 'prep.qExercise', shooters: 'prep.qShooters', equip: 'prep.qEquip', safety: 'prep.qSafety' };
@@ -67,6 +68,17 @@ export class Menu {
       audio.click();
       state[key] = cast(v);
       this.sync();
+    });
+    this.groups = groupPanel({
+      state,
+      onNames: (names) => {
+        names.forEach((n, i) => {
+          state.names[i] = n;
+          this.nameInputs[i].querySelector('input').value = n;
+        });
+        if (names.length) state.shooterCount = names.length;
+        this.sync();
+      }
     });
     pick('shooterChooser', 'n', 'shooterCount');
     pick('cameraChooser', 'n', 'cameraCount');
@@ -144,6 +156,7 @@ export class Menu {
   sync() {
     const s = this.state;
     markChoice(el('shooterChooser'), 'n', s.shooterCount);
+    this.groups.draw();
     markChoice(el('cameraChooser'), 'n', s.cameraCount);
     markChoice(el('setupShotPresets'), 'n', s.shotCount);
     markChoice(el('setupModeSeg'), 'm', s.detectionMode);

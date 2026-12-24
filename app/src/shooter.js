@@ -1,6 +1,6 @@
 import { TARGET_CONFIG } from './config.js';
 import { applyHomography, invert3x3, targetHomographyFromCorners } from './homography.js';
-import { calibrationFromMarkers, drawDetectedMarkers, opencvState } from './aruco-opencv.js';
+import { calibrationFromMarkers, drawDetectedMarkers, opencvState, markerModelCorners } from './aruco-opencv.js';
 import { drawDetectionMask } from './laser.js';
 import { HitEngine } from './engine/hitEngine.js';
 import { targetRegion, unitRectInCamera } from './engine/geometry.js';
@@ -544,16 +544,29 @@ export class Shooter {
       prep ? this.prepShots.length > 0 : this.shots.length > 0
     );
     const event = this.engine.process(frame, this._geometry, now, tracing);
-    if (event?.type === 'hit') { if (!this._movedNow()) this._registerShot(event.u, event.v, now, prep); }
+    if (event?.type === 'hit') { if (!this._falseHit(event.u, event.v)) this._registerShot(event.u, event.v, now, prep); }
     else if (event?.type === 'trace') this._appendTrace(event.u, event.v, now);
   }
 
-  // Kustība pati var izskatīties pēc uzliesmojuma, pirms nogludinātie kodi to parāda. Tāpēc
-  // trāpījuma brīdī pārbauda, vai mērķis tiešām ir tur, kur šablons.
-  _movedNow() {
+  // Kamerai kustoties, kodu malas izskatās pēc uzliesmojumiem. Tāpēc trāpījuma brīdī pārbauda,
+  // vai mērķis tiešām ir tur, kur šablons, un vai gaisma nav uz paša koda.
+  _falseHit(u, v) {
     if (this.mode !== 'auto' || !this.camera.markersNow) return false;
-    const cal = calibrationFromMarkers(this.camera.markersNow(), this.target.ids, TARGET_CONFIG);
-    return !!cal && this._cornerShift(this.Hinv, cal.Hinv) > MOVE_LIMIT;
+    const model = markerModelCorners(TARGET_CONFIG);
+    const squares = Object.values(model);
+    const inside = squares.some((q) => u >= q[0].u && u <= q[2].u && v >= q[0].v && v <= q[2].v);
+    if (inside) return true;
+    const ids = this.target.ids;
+    const seen = this.camera.markersNow().filter((m) => this._idList().includes(m.id));
+    if (seen.length < 2) return true;
+    const cal = calibrationFromMarkers(seen, ids, TARGET_CONFIG);
+    if (cal) return this._cornerShift(this.Hinv, cal.Hinv) > MOVE_LIMIT;
+    // Redz tikai daļu kodu: salīdzina katra redzamā koda stūri ar tā gaidīto vietu.
+    return seen.some((m) => {
+      const key = Object.keys(ids).find((k) => ids[k] === m.id);
+      const want = applyHomography(this.Hinv, model[key][0].u, model[key][0].v);
+      return Math.hypot(want.x - m.corners[0].x, want.y - m.corners[0].y) > MOVE_LIMIT * 2;
+    });
   }
 
   // Tīra fona atsauce tieši pirms šaušanas.

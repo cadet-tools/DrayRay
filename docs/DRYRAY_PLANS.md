@@ -14,9 +14,9 @@ Rindas ir izpildes secībā, ne numuru secībā; posmu numurus un uzdevumu failu
 | 4 | 04 pamati: konts, dati, privātums | 0.21.0, apvienots |
 | 5 | 02 posma labojumi: kameras skats, saskarne, BOOT, kameras izvēle | 0.21.1–0.21.3, [PR 15](https://github.com/cadet-tools/DrayRay/pull/15), gaida apvienošanu |
 | 6 | Uztveršana un telefons: auto kalibrācija, mērķa kustība, sarkanais lāzers uz gaiša fona, telefona skati | 0.21.4–0.21.7, [PR 16](https://github.com/cadet-tools/DrayRay/pull/16), gaida apvienošanu un fizisku pārbaudi |
-| 7 | 04.a Sēriju vēsture ierīcē un šāvienu tabula (dalībnieku uzvarētājs, distance, „Pielāgojas…”) | 0.22.0, PR 16; Jāņa lēmums 2026-12-24: pirms 03. posma |
+| 7 | 04.a Sēriju vēsture ierīcē un šāvienu tabula (dalībnieku uzvarētājs, distance, „Pielāgojas…”) | 0.22.0–0.23.0 (arī grafiki, analīze, atskaņošana un instruktora grupas), PR 16; Jāņa lēmums 2026-12-24: pirms 03. posma |
 | 8 | Trāpījumi ap mērķi (skat. zemāk) | Nav sākts; kārtu nosaka Jānis |
-| 9 | 03 [Savienojums starp ierīcēm](uzdevumi/03_savienojums.md), arī „Savienot ar datoru” un dalībnieka telefons | Nav sākts; **nākamais** |
+| 9 | 03 [Savienojums starp ierīcēm](uzdevumi/03_savienojums.md), arī „Savienot ar datoru”, dalībnieka telefons un QR dalībnieku anketa | Nav sākts; **nākamais** |
 | 10 | 04 [Google konts un sinhronizācija](uzdevumi/04_google_progress.md) | Nav sākts (vajag Jāņa Google OAuth klientu) |
 | 11 | 05 [Vingrinājumi un dueļi](uzdevumi/05_vingrinajumi_duelji.md) | Nav sākts; uzvarētāja atzīme tabulā jau ir |
 | 12 | 06 [Trases un taktiskie uzdevumi](uzdevumi/06_trases.md) | Nav sākts |
@@ -41,6 +41,8 @@ Versijā 0.21.2 tajā pašā PR salaboti saskarnes atradumi no pārbaudes ar web
 **0.21.6 (2026-12-24):** sarkanā lāzera uztveršana uz pelēkā un baltā; gaida Jāņa pārbaudi.
 
 **0.21.7 un 0.22.0 (2026-12-24):** telefonā vairāki dalībnieki vienā skatā, ekrāni guļus, iekrāsoti trāpītie gredzeni; dalībnieku šāvienu tabula ar uzvarētāju un ātrāko trāpījumu, numurēti garāmšāvieni, „Pielāgojas…”, distances izvēle, sēriju vēsture ierīcē („Mans progress” un „Rezultāti”). Gaida Jāņa pārbaudi ar īstu aprīkojumu.
+
+**0.23.0 (2026-12-24):** Jāņa izmēģinājuma labojumi ([saraksts](DRYRAY_SASKARNE_SALIDZINAJUMS.md), 12. sadaļa). No 09. posma agrāk izdarītas dalībnieku grupas un rezultātu analīze instruktoram.
 
 **Trāpījumi ap mērķi (Jāņa prasība, 2026-12-24; nav sākts):** jāredz, kur dalībnieks šauj, arī ārpus lapas. Šobrīd uztver tikai šauru joslu ap kalibrēto taisnstūri (dzinēja zona: apraksta taisnstūris ×1,12, t. i., ap 6 % katrā pusē); tālāks šāviens netiek ieskaitīts vispār. Priekšlikums: vietu rēķināt no lapas marķieriem plašākā zonā; blakus mērķiem zonu dalīt pa vidu un robežas gadījumu atzīmēt „neskaidrs”; darīt atsevišķā solī ar pārbaudi ar īstu aprīkojumu (vairāk fona nozīmē vairāk viltus šāvienu risku).
 

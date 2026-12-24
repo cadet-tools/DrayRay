@@ -202,3 +202,19 @@ ELP global shutter kamera vēl nav pārbaudīta.
 | V2 | Drošības logs guļus sadalīts un jāritina | Divās kolonnās, bez ritināšanas |
 | V3 | Rezultātā iekrāsot trāpīto apli (kā Mantis piemērā) | Iekrāso visus trāpītos gredzenus |
 | V4 | Vajag sēriju vēsturi un noderīgo no piemēriem | 0.22.0: vēsture ierīcē, tabula, uzvarētājs, numurēti garāmšāvieni, „Pielāgojas…”, distance |
+
+## 12. Jāņa izmēģinājums (0.22.0, testa vide)
+
+2026-12-24, dators un telefons.
+
+| Nr. | Konstatējums | 0.23.0 |
+|---|---|---|
+| H1 | Datorā ne visur pilns logo | Datorā pilns logo visās galvenēs |
+| H2 | Vēsture telefonā nepārskatāma, pazudušas kolonnas | Tabula paliek tabula |
+| H3 | Pēc dueļa nevar atvērt tabulu | Poga palika neaktīva pēc atgriešanās; salabots. Tabulā arī mērķi blakus, uzvarētie raundi, vidējais |
+| H4 | Animācijā un pie izvēlēta šāviena visi apļi uzreiz | Gredzeni parādās pa vienam; izvēlētam šāvienam tikai savs |
+| H5 | Vēsturē nav atskaņošanas, grafiku un analīzes | Pievienots, arī „Rezultāti” instruktoram ar filtriem |
+| H6 | Vajag dalībnieku grupas | Grupas „Dalībnieki” lapā |
+| H7 | Telefonā sērija ar 0 punktiem un līnijām lapas malās | Viltus šāvieni uz kodiem, kamerai kustoties; tagad tādus neieskaita. Ar īstu telefonu jāpārbauda |
+| H8 | QR anketa dalībniekiem | Ierakstīta [03. posmā](uzdevumi/03_savienojums.md) |
+

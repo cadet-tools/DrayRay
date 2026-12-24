@@ -61,6 +61,8 @@
 | 2026-12-24 | Sēriju vēsturi ierīcē dara pirms 03. posma; Google sinhronizācija vēlāk | Rezultātus vajag saglabāt jau tagad | Jānis |
 | 2026-12-24 | Ievieš tabulu pa šāvieniem, uzvarētāju un ātrāko trāpījumu, numurētus garāmšāvienus, „Pielāgojas…”, distances izvēli | Jāņa piemēri un izstrādes ieteikumi | Jānis |
 | 2026-12-24 | Raundā un sērijā uzvar vairāk punktu, pie vienādiem mazāks laiks; distance punktus neietekmē | Vienkāršs un redzams noteikums; maināms | Izstrāde |
+| 2026-12-24 | Instruktora nodarbību vēsturē glabā dalībnieka vārdu un grupu, tikai šajā ierīcē; nesinhronizē | Bez vārda progresam nevar sekot | Izstrāde pēc Jāņa prasības |
+| 2026-12-24 | Automātiskajā režīmā neieskaita šāvienu uz koda un brīdī, kad kodi nav redzami vai ir nobīdījušies | Telefona kamerai kustoties, kodu malas radīja viltus šāvienus | Izstrāde |
 
 ## Neatrisinātie jautājumi
 

@@ -350,6 +350,64 @@ const G = {
     noErrors(g);
   },
 
+  // 0.23.0: izvēlēts šāviens, tabula pēc atgriešanās, viltus šāviens uz koda, grupas un analīze.
+  async analize(b) {
+    const p = await open(b, { role: 'solo' });
+    await p.click('#trainBtn'); await safety(p); await live(p);
+    await p.evaluate(() => window.__sim.shot(0, 22, 22));
+    await p.waitForTimeout(600);
+    ok('gaisma uz koda nav šāviens', (await text(p, '#trainTotal')) === '0' && (await p.$$('#trainChips .chip:not(.empty)')).length === 0, await text(p, '#trainChips'));
+    await shot(p); await shot(p, 30); await p.click('#trainStop'); await atView(p, 'app:result');
+    await p.click('#resultRows tr:nth-child(2)');
+    const shownRings = () => p.$$eval('#resultTarget .dt-zone', (e) => e.filter((x) => getComputedStyle(x).display !== 'none').length);
+    ok('izvēlētam šāvienam tikai tā gredzens', await shownRings() === 1);
+    await p.hover('#resultTotal'); // pele nost no rindas
+    ok('bez izvēles visi trāpītie gredzeni', await shownRings() === 2, await shownRings());
+    await p.click('#resultReplay');
+    ok('atskaņojot gredzeni vēl nav redzami', await shownRings() === 0);
+    await p.waitForFunction(() => !document.querySelector('#resultTarget svg').classList.contains('playing'));
+    ok('pēc atskaņošanas visi gredzeni', await shownRings() === 2);
+    await p.click('#resultView a[data-route=progress]');
+    await p.waitForSelector('.hist-item');
+    ok('analīzes rādītāji un grafiki', (await p.$$('.hist-tile')).length >= 5 && (await p.$$('.chart svg')).length >= 4);
+    await p.click('.hist-item summary');
+    await p.click('.hist-replay');
+    ok('vēsturē ir atskaņošana', await p.$eval('.hist-item svg.dtarget', (e) => e.classList.contains('playing')));
+    noErrors(p);
+
+    const g = await open(b, { role: 'instructor' });
+    await g.evaluate((u) => window.__sim.load(u, [{ x: 160, y: 60, w: 400 }, { x: 720, y: 60, w: 400 }]), L.sheets.slice(0, 2));
+    await g.evaluate(() => { location.hash = '#/dalibnieki'; });
+    await g.waitForSelector('#groupName');
+    await g.fill('#groupName', '10.a');
+    await g.fill('#groupMembers', 'Anna\nBruno\nCēzars');
+    await g.click('#groupSave');
+    await g.click('#groupFill');
+    const inputs = () => g.$$eval('#nameInputs input', (e) => e.map((x) => x.value).join());
+    ok('grupa aizpilda logus', (await inputs()).startsWith('Anna,Bruno,Cēzars'), await inputs());
+    await g.reload(); await g.waitForSelector('#groupSelect');
+    ok('grupa saglabāta', (await g.$$eval('#groupSelect option', (e) => e.map((x) => x.textContent))).includes('10.a (3)'));
+    noErrors(g);
+
+    const d = await open(b, { role: 'solo' });
+    await d.evaluate((u) => window.__sim.load(u, [{ x: 160, y: 60, w: 400 }, { x: 720, y: 60, w: 400 }]), L.sheets.slice(0, 2));
+    for (let round = 1; round <= 2; round++) {
+      if (round === 1) { await d.click('#trainBtn'); await safety(d); } else {
+        await d.click('#backBtn');
+        await d.click('#setup [data-ex=p5]:visible'); await safety(d);
+      }
+      await ready(d);
+      await d.click('#soloTogether [data-n="2"]');
+      await d.waitForFunction(() => document.querySelectorAll('.shooter').length === 2 && [...document.querySelectorAll('.phase')].every((x) => x.textContent === 'Gatavs'));
+      await d.click('#startAllBtn'); await d.waitForTimeout(3900);
+      for (let i = 0; i < 5; i++) { await shot(d, i * 12); await d.evaluate((x) => window.__sim.shot(1, 105 + x, 148), i * 12); }
+      await d.waitForSelector('#rounds:not(.hidden) .rounds-table');
+      ok(`tabula pieejama ${round}. reizē`, await d.isEnabled('#roundsBtn') || !(await d.isVisible('#roundsBtn')));
+      ok(`tabulā abi mērķi ${round}. reizē`, (await d.$$('#roundsBody .compare-targets figure')).length === 2);
+    }
+    noErrors(d);
+  },
+
   // 0.21.6: sarkans punkts, kas nav spožāks par papīru (kā īsts lāzers uz izbalināta fona), tikai sarkanāks.
   async sarkanais(b) {
     const p = await open(b, { role: 'solo' });

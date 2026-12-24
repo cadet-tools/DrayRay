@@ -79,6 +79,7 @@ export function drawShotTraces(ctx, shots, toPx, options = {}) {
     if (!trace || !trace.length) return;
 
     const hi = i === highlightIndex;
+    ctx.globalAlpha = highlightIndex >= 0 && !hi ? 0.15 : 1;
     const miss = !shot.score;
     const col = _traceColors(hi, miss);
     const start = toPx(trace[0].u, trace[0].v);
@@ -221,7 +222,8 @@ function drawPageSheet(ctx, layout, config) {
 function drawHitRings(ctx, layout, config, shots, highlightIndex) {
   const step = layout.Rpx * config.ringStep / config.outerRadius;
   const hi = shots[highlightIndex]?.score;
-  for (const score of new Set(shots.map((s) => s.score).filter(Boolean))) {
+  const shown = highlightIndex >= 0 ? [hi] : shots.map((s) => s.score);
+  for (const score of new Set(shown.filter(Boolean))) {
     const outer = step * (config.rings - score + 1);
     ctx.beginPath();
     ctx.arc(layout.cx, layout.cy, outer, 0, Math.PI * 2);
@@ -293,7 +295,7 @@ export function drawDigitalTarget(ctx, canvas, shots, config, options = {}) {
 
   if (showTraces) drawShotTraces(ctx, shots, toPx, { highlightIndex });
 
-  if (connect && shots.length > 1) {
+  if (connect && shots.length > 1 && highlightIndex < 0) {
     ctx.strokeStyle = 'rgba(54,211,153,.55)';
     ctx.lineWidth = 1.5;
     ctx.beginPath();
@@ -309,7 +311,9 @@ export function drawDigitalTarget(ctx, canvas, shots, config, options = {}) {
   shots.forEach((shot, index) => {
     const p = toPx(shot.u, shot.v);
     const isHi = index === highlightIndex;
+    ctx.globalAlpha = highlightIndex >= 0 && !isHi ? 0.25 : 1;
     drawShotMarker(ctx, p, shot, index, { dot, isHi, showOrder });
+    ctx.globalAlpha = 1;
     positions.push({ x: p.x, y: p.y, r: (isHi ? dot * 1.6 : dot) + dot * 0.5 });
   });
 

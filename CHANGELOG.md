@@ -2,6 +2,27 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
+## [0.23.0] – 2026-12-24
+
+Pārbaudīts ar imitētu kameru.
+
+### Pievienots
+
+- Vēsturē grafiki un rādītāji, filtri, šāvienu atskaņošana un kopā sākto sēriju salīdzinājums.
+- Instruktora dalībnieku grupas un dalībnieku salīdzinājums.
+- Rezultātu tabulā mērķi blakus, uzvarētie raundi un vidējais.
+
+### Mainīts
+
+- **Uztveršana:** automātiskajā režīmā neieskaita šāvienu uz koda un brīdī, kad kodi nav redzami vai nobīdījušies.
+- Gredzeni atskaņojot parādās pa vienam; izvēlētam šāvienam rāda tikai tā gredzenu un kustību.
+- Datorā pilns logo visās galvenēs.
+
+### Labots
+
+- Poga „Tabula” palika neaktīva pēc atgriešanās izvēlnē.
+- Vēstures tabula telefonā.
+
 ## [0.22.0] – 2026-12-24
 
 Uztveršana un punktu skaitīšana nav mainīta. Pārbaudīts ar imitētu kameru.

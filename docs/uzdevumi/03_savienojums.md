@@ -16,3 +16,9 @@ Dators un telefons apmainās ar notikumiem caur internetu, Wi-Fi bez interneta u
 
 ## Gatavs, kad
 Testi ar divām pārlūka lapām aptver visus trīs veidus, pārrāvumu un dubultus; dalībnieka telefons redz tikai sava mērķa trāpījumus. PR uzraksta, ko Jānim izmēģināt ar īstu telefonu.
+
+## Dalībnieku anketa ar QR (Jāņa prasība, 2026-12-24)
+
+Instruktors parāda QR kodu; dalībnieks to noskenē savā telefonā un aizpilda anketu (vārds, uzvārds, grupa, klase, kurss u. c.). Dati uzreiz nonāk instruktora ierīcē, un nodarbību var vadīt bez ilgas rakstīšanas. Saņemtos dalībniekus pievieno [grupām](../LIETOTAJA_INSTRUKCIJA.md) (ierīcē glabātās grupas ir kopš 0.23.0).
+
+**Personas dati** (arī nepilngadīgo): pirms būvē jānosaka obligātie un brīvprātīgie lauki, piekrišana, glabāšanas vieta un termiņš, dzēšana; dati netiek sūtīti trešām pusēm. Privātuma politika jāpapildina.

@@ -47,7 +47,7 @@ export function targetSvg(config, label) {
   // Rezultātā papildus: kustības līnijas, līnija starp trāpījumiem un izcelšana, uzvedot.
   let scores = [];
   let run = 0; // atskaņošanas kārtas numurs; jauns zīmējums to pārtrauc
-  const stop = () => { run += 1; svg.querySelector('.dt-laser')?.remove(); };
+  const stop = () => { run += 1; svg.querySelector('.dt-laser')?.remove(); svg.classList.remove('playing', 'focus'); };
   svg.setShots = (shots, { traces = false, connect = false, onHover } = {}) => {
     stop();
     lines.replaceChildren();
@@ -76,7 +76,9 @@ export function targetSvg(config, label) {
     const me = run;
     const marks = [...dots.children];
     const paths = [...lines.children];
-    [...marks, ...paths].forEach((n) => { n.style.display = 'none'; });
+    const rings = [...zones.children];
+    [...marks, ...paths, ...rings].forEach((n) => { n.style.display = 'none'; });
+    svg.classList.add('playing');
     const laser = node('circle', { r: 30, class: 'dt-laser' });
     const trail = node('polyline', { class: 'dt-trace hi' });
     lines.append(trail);
@@ -84,7 +86,9 @@ export function targetSvg(config, label) {
     const finish = () => {
       trail.remove();
       laser.remove();
-      [...marks, ...paths].forEach((n) => { n.style.display = ''; });
+      [...marks, ...paths, ...rings].forEach((n) => { n.style.display = ''; });
+      svg.classList.remove('playing');
+      svg.highlight(-1);
       onStep(-1);
     };
     const step = (i) => {
@@ -96,6 +100,7 @@ export function targetSvg(config, label) {
       const duration = Math.max(700, Math.min(1500, length * 1000));
       const from = performance.now();
       trail.setAttribute('points', '');
+      svg.highlight(i);
       onStep(i);
       const frame = () => {
         if (me !== run) return;
@@ -107,6 +112,7 @@ export function targetSvg(config, label) {
         trail.setAttribute('points', path(seen));
         if (k < 1) { requestAnimationFrame(frame); return; }
         marks[i].style.display = '';
+        rings.filter((n) => Number(n.dataset.score) === shot.score).forEach((n) => { n.style.display = ''; });
         setTimeout(() => step(i + 1), 450);
       };
       requestAnimationFrame(frame);
@@ -114,6 +120,7 @@ export function targetSvg(config, label) {
     step(0);
   };
   svg.highlight = (i) => {
+    svg.classList.toggle('focus', i >= 0);
     svg.querySelectorAll('[data-i]').forEach((n) => n.classList.toggle('hi', Number(n.dataset.i) === i));
     svg.querySelectorAll('[data-score]').forEach((n) => n.classList.toggle('hi', Number(n.dataset.score) === scores[i]));
   };
