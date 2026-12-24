@@ -12,6 +12,7 @@ Testa vide ir viena: tajā ir pēdējais izvietotais PR vai `main`. Stūrī rād
 - **Piekļuve:** testa vidē vispirms jāievada frāze (`TEST_PHRASE`). Ierīce to atceras 30 dienas. Jauna frāze izraksta visas ierīces. Pēc 10 nepareiziem mēģinājumiem no vienas adreses ieeja apstājas uz 10 minūtēm.
 - **Dati:** katrai videi ir sava adrese, tāpēc pārlūka dati ir atsevišķi. Servera datubāzes nav.
 - **Limiti:** testa vidē katrs fails ir Worker pieprasījums (bezmaksas plānā 100 000 dienā, kopā ar pārējiem konta Workers). Publiskajā vidē statiskie faili netiek skaitīti.
+- **Ja limits sasniegts:** testa vide uz visām adresēm atbild `429`, lapā „Error 1027 … the owner has reached their plan limits”; publiskā vide turpina darboties. Limits atjaunojas 00:00 UTC. Tā notika 2026-12-24 (PR 18 pārbaudes žurnāls, 17:51 UTC). Kurš Worker vai kāda plūsma limitu iztērēja, redzams tikai Cloudflare panelī: Workers & Pages → pārskats → Requests un katra Worker sadaļa Metrics. `cloudflare/smoke.cjs` negaidītu atbildi izraksta žurnālā.
 
 Ja atvērti vairāki PR, testa vide rāda to, kura „Testa vide” darbs beidzies pēdējais. Kura versija tur ir, redzams lapas apakšā („TESTA VIDE · TEST · versija · commit”).
 

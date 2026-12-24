@@ -24,7 +24,7 @@ Control un Display saņem vienu un to pašu sesijas stāvokli. Tāpēc projektor
 
 ## 3. Trāpījuma notikums
 
-Visi avoti (dators, telefons, elektronisks mērķis) sūta vienādu notikumu. Video netiek sūtīts.
+Visi avoti (dators, telefons, elektronisks mērķis) sūta vienādu notikumu. Video nav daļa no notikuma; telefona kameras tiešraide ir atsevišķa WebRTC plūsma starp ierīcēm, to neieraksta.
 
 ```json
 {
@@ -80,11 +80,11 @@ Agrākais ieteikums (WebSocket ar vietējo serveri) atmests: tam vajag servera p
 
 ## 7. Datu drošība
 
-- Video apstrādāt tikai ierīcē un nesaglabāt.
-- Individuālajā vidē var lietot segvārdu. Instruktora organizētā nodarbībā dalībnieka vārds un uzvārds ir obligāti ([produkts](DRYRAY_PRODUKTS.md), „Dalībnieku personas dati”; Jāņa lēmums 2026-12-24).
-- Dalībnieku datus nepublicē; piekļuve tikai nodarbības instruktoram, ar labošanu un dzēšanu. QR reģistrācijas pārsūtīšanu būvē tikai pēc tam, kad noteikts glabāšanas termiņš, tiesiskais pamats un privātuma nosacījumi (arī nepilngadīgajiem).
-- Pašlaik (0.23.0): vārdi un grupas ir tikai instruktora pārlūkā (`dryray_groups_v1`, `dryray_results_v1`), bez šifrēšanas; kas lieto šo pārlūku, tos redz. Kopš 0.23.1 nodarbību nevar sākt un grupu saglabāt bez vārda un uzvārda (vismaz divi vārdi, līdz 60 zīmēm).
-- Pirms mākoņa režīma noteikt datu glabāšanas termiņu, dzēšanu un pārziņa pienākumus.
+- Video neierakstīt un serverī neglabāt; atpazīšana notiek kameras ierīcē, tiešraide iet tikai starp lietotāja ierīcēm.
+- Individuālajā vidē var lietot segvārdu. Vadītāja organizētā nodarbībā dalībnieka vārds un uzvārds ir obligāti ([produkts](DRYRAY_PRODUKTS.md), „Dalībnieku personas dati”; Jāņa lēmums 2026-12-24).
+- Dalībnieku datus nepublicē; piekļuve tikai nodarbības vadītājam, ar labošanu un dzēšanu. Glabāšanas termiņš konfigurējams; vajag arī pārskatīšanu un eksportu; automātiskas dzēšanas bez vadītāja iestatījuma nav.
+- Pašlaik (0.23.0): vārdi un grupas ir tikai vadītāja pārlūkā (`dryray_groups_v1`, `dryray_results_v1`), bez šifrēšanas; kas lieto šo pārlūku, tos redz. Kopš 0.23.1 nodarbību nevar sākt un grupu saglabāt bez vārda un uzvārda (vismaz divi vārdi, līdz 60 zīmēm).
+- Lietošanas noteikumos pateikt atbildības sadalījumu (vadītājs vai organizācija atbild par ievadītajiem dalībnieku datiem).
 
 ## 8. Dizaina koncepcija
 

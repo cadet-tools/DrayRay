@@ -7,7 +7,7 @@ Rāda izskatu, nevis funkciju sarakstu; to nosaka [produkts](../DRYRAY_PRODUKTS.
 | Ekrāni | Maketi |
 |---|---|
 | Individuālā vide | 08–14 |
-| Instruktora vide | 15–19 |
+| Vadītāja vide | 15–19 |
 | Profili | 20–22 |
 | Telefons | 23–26 |
 | Struktūra | 27 (bez viesa) |

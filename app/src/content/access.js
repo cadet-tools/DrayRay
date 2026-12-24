@@ -7,7 +7,7 @@ export default {
       ['Izstrādes piekļuve', 'Visas funkcijas bez konta', 'Pieejama'],
       ['3 bezmaksas izmēģinājumi', 'Treniņš vai nodarbība pēc pieslēgšanās', 'Izstrādē'],
       ['Personīgā licence', 'Individuāliem treniņiem', 'Izstrādē'],
-      ['Instruktora licence', 'Grupas nodarbībām', 'Izstrādē'],
+      ['Vadītāja licence', 'Grupas nodarbībām', 'Izstrādē'],
       ['Organizācijas vieta', 'Klubi un skolas ar oficiālajiem e-pastiem', 'Izstrādē']]]
   ],
   en: [
@@ -17,7 +17,7 @@ export default {
       ['Development access', 'All features without an account', 'Available'],
       ['3 free trials', 'A training or a lesson after signing in', 'In development'],
       ['Personal licence', 'Individual training', 'In development'],
-      ['Instructor licence', 'Group lessons', 'In development'],
+      ['Leader licence', 'Group lessons', 'In development'],
       ['Organisation seat', 'Clubs and schools with official email addresses', 'In development']]]
   ]
 };
