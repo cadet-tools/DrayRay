@@ -15,6 +15,21 @@ const ERRORS = { gone: 'conn.errCode', used: 'conn.errCode', 'bad-code': 'conn.e
 let code = null; // noskenētais noslēpums; no adreses to uzreiz izņem
 let step = 'idle', error = '', url = '', approve = null;
 let link = null, stream = null, lock = null, abort = null, run = 0;
+// Telefonā: melns ekrāns taupa bateriju (OLED). Kamera un savienojums turpina strādāt.
+const DIM_MS = 60000;
+let dim = false, dimTimer = null;
+function setDim(on) {
+  clearTimeout(dimTimer);
+  dim = on;
+  if (!on) dimTimer = setTimeout(() => { if (step === 'connected' && isGuest()) setDim(true); }, DIM_MS);
+  changed();
+}
+// Ekrāns nedrīkst pats nobloķēties: tad pārlūks kameru aptur. Pēc atgriešanās lapā slēdzene jāņem no jauna.
+function keepOn() {
+  const mine = run;
+  navigator.wakeLock?.request('screen').then((l) => { if (mine === run) lock = l; else l.release(); }).catch(() => {});
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden && stream) keepOn(); });
 let leaving = false; // pats nospieda „Atvienot”: otras puses aizvēršana nav pārtrūkums
 let changed = () => {};
 export const onConnectChange = (fn) => { changed = fn; };
@@ -47,6 +62,7 @@ export function takeCode() {
 function release() {
   run += 1;
   leaving = false;
+  clearTimeout(dimTimer); dim = false;
   abort?.abort(); abort = null;
   approve?.(false); approve = null;
   link?.close(); link = null;
@@ -99,6 +115,8 @@ async function join() {
   release();
   const mine = run;
   set('connecting');
+  // Android to atļauj; iPhone pārlūkā paliek adreses josla.
+  document.documentElement.requestFullscreen?.().catch(() => {});
   try {
     let camera;
     try { camera = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: 'environment', width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 60 } } }); }
@@ -107,6 +125,7 @@ async function join() {
     stream = camera;
     camera.getVideoTracks()[0].contentHint = 'detail'; // mazs punkts ir svarīgāks par plūstošu kustību
     video.srcObject = camera;
+    keepOn();
     const id = deviceId('tel');
     abort = new AbortController();
     const relay = createRelay(RELAY_URL);
@@ -116,9 +135,8 @@ async function join() {
       secret, deviceId: id, iceServers: ICE_SERVERS, track: camera.getVideoTracks()[0], signal: abort.signal
     });
     if (mine !== run) { session.transport.close(); return; }
-    // Lai ekrāns neizslēdzas, kamēr telefons ir kamera.
-    navigator.wakeLock?.request('screen').then((l) => { if (mine === run) lock = l; else l.release(); }).catch(() => {});
     connected(session, id, mine);
+    setDim(false);
   } catch (e) {
     if (mine !== run) return;
     if (e.code === 'camera') code = secret; // kods vēl nav izmantots
@@ -145,10 +163,8 @@ function button(key, fn, cls = '') {
   return b;
 }
 
-function toStart() {
-  const a = text('conn.train', 'a', { class: 'conn-train', href: '#/', 'data-route': '' });
-  return a;
-}
+// Tas pats ceļš kā „Uz sākumu”, lai nav otra veida pogas.
+const toStart = () => button('conn.train', () => document.getElementById('backHome').click(), 'go conn-train');
 
 function qr(value) {
   const code2 = qrcode(0, 'M');
@@ -170,31 +186,52 @@ function qr(value) {
   return svg;
 }
 
+// Savienojuma indikators: zaļš savienots, dzeltens gaida, sarkans pārtrūcis.
+function status(key, tone = 'wait') {
+  const n = h('p', { class: `conn-status ${tone}`, role: 'status' });
+  const label = h('span');
+  put(label, key);
+  n.append(h('i', { 'aria-hidden': 'true' }), label);
+  return n;
+}
+
+// Telefons kā kamera: attēls pa visu ekrānu, maz teksta.
+function phoneStage() {
+  if (step === 'connected' && dim) {
+    const black = h('button', { type: 'button', class: 'conn-dim' }, status('conn.live', 'ok'), text('conn.wake', 'small'));
+    black.addEventListener('click', () => setDim(false));
+    return black;
+  }
+  video.play().catch(() => {});
+  const live = step === 'connected';
+  return h('div', { class: 'conn-full' }, video,
+    live ? status('conn.live', 'ok') : status(step === 'waitApprove' ? 'conn.waitApprove' : 'conn.connecting'),
+    h('div', { class: 'conn-actions' },
+      live ? button('conn.save', () => setDim(true)) : null,
+      live ? button('conn.stop', disconnect, 'danger') : button('common.cancel', () => stop())));
+}
+
 export function connectView() {
   const guest = isGuest();
   const box = (...nodes) => [h('div', { class: 'conn', 'data-step': step, 'data-side': guest ? 'phone' : 'pc' }, ...nodes.filter(Boolean))];
-  if (!RELAY_URL) return box(text('conn.off', 'p', { class: 'note' }), text('conn.privacy'));
-  const status = (key) => text(key, 'p', { class: 'conn-status', role: 'status' });
-  const picture = () => { video.play().catch(() => {}); return video; };
-  const cancel = () => button('common.cancel', () => stop());
-  const failed = step === 'error' ? status(ERRORS[error] || 'conn.errNetwork') : step === 'lost' ? status('conn.lost') : null;
+  if (!RELAY_URL) return box(text('conn.off', 'p', { class: 'note' }));
+  const failed = step === 'error' ? status(ERRORS[error] || 'conn.errNetwork', 'bad') : step === 'lost' ? status('conn.lost', 'bad') : null;
 
   if (guest) {
-    if (step === 'connecting') return box(status('conn.connecting'), picture(), cancel());
-    if (step === 'waitApprove') return box(status('conn.waitApprove'), picture(), cancel());
-    if (step === 'connected') return box(status('conn.sending'), picture(), button('conn.stop', disconnect, 'danger'), text('conn.note', 'p', { class: 'note' }));
-    return box(failed, code ? button('conn.join', join, 'go') : text('conn.howPhone'), text('conn.privacy'));
+    if (['connecting', 'waitApprove', 'connected'].includes(step)) return box(phoneStage());
+    return box(failed, code ? button('conn.join', join, 'go') : text('conn.howPhone'), text('conn.privacy', 'small'));
   }
-  if (step === 'preparing') return box(status('conn.preparing'), cancel());
+  if (step === 'preparing') return box(status('conn.preparing'), button('common.cancel', () => stop()));
   if (step === 'waiting') {
     return box(status('conn.scan'), qr(url),
-      h('details', {}, text('conn.address', 'summary'), h('code', { class: 'conn-url' }, url)), cancel());
+      h('details', {}, text('conn.address', 'summary'), h('code', { class: 'conn-url' }, url)), button('common.cancel', () => stop()));
   }
   if (step === 'ask') return box(status('conn.ask'), h('div', { class: 'conn-actions' }, button('conn.approve', () => approve?.(true), 'go'), button('conn.reject', () => approve?.(false))));
-  if (step === 'connecting') return box(status('conn.connecting'), cancel());
+  if (step === 'connecting') return box(status('conn.connecting'), button('common.cancel', () => stop()));
   if (step === 'connected') {
-    return box(status('conn.connected'), picture(),
-      h('div', { class: 'conn-actions' }, toStart(), button('conn.stop', disconnect, 'danger')), text('conn.note', 'p', { class: 'note' }));
+    video.play().catch(() => {});
+    return box(status('conn.connected', 'ok'), video,
+      h('div', { class: 'conn-actions' }, toStart(), button('conn.stop', disconnect, 'danger')), text('conn.note', 'small'));
   }
-  return box(failed, button(failed ? 'conn.again' : 'conn.start', start, 'go'), text('conn.note', 'p', { class: 'note' }), text('conn.privacy'));
+  return box(failed, button(failed ? 'conn.again' : 'conn.start', start, 'go'), text('conn.privacy', 'small'));
 }

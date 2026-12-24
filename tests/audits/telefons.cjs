@@ -30,7 +30,7 @@ const PHONE = { hasTouch: true, isMobile: true };
       await L.lang(p, lang);
       return p;
     };
-    const step = (p, s) => p.waitForSelector(`.conn[data-step="${s}"]`);
+    const step = (p, s) => p.waitForSelector(`.conn[data-step="${s}"]`, { state: 'attached' });
     const shot = (p, name) => p.screenshot({ path: path.join(__dirname, 'shots', `conn-${name}.png`) });
     const fits = (p) => p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
     const playing = (p) => p.waitForFunction(() => { const v = document.querySelector('.conn-video'); return v && v.videoWidth > 0 && v.currentTime > 0.3; });
@@ -66,6 +66,16 @@ const PHONE = { hasTouch: true, isMobile: true };
       await pc.evaluate(() => { location.hash = '#/savienot'; });
       await step(pc, 'connected'); await playing(pc);
       ok(`${lang}: savienojums saglabājas, pārejot uz citu lapu`, true);
+
+      const size = await tel.$eval('.conn-full .conn-video', (v) => [v.clientWidth, v.clientHeight]);
+      ok(`${lang}: telefonā attēls pa visu ekrānu`, size.join() === '390,844', size);
+      await tel.locator('.conn-full .conn-actions button').first().click();
+      await tel.waitForSelector('.conn-dim');
+      await shot(tel, `tel-dim-${lang}`);
+      await playing(pc);
+      ok(`${lang}: melnajā režīmā dators attēlu saņem`, true);
+      await tel.click('.conn-dim');
+      await tel.waitForSelector('.conn-full');
 
       await (lang === 'lv' ? tel : pc).click('.conn button.danger');
       await step(lang === 'lv' ? pc : tel, 'lost');

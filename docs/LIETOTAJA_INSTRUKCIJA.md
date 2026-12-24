@@ -167,7 +167,7 @@ Treniņa saskarne der arī mazam ekrānam, taču pārlūks kameru atļauj tikai 
 
 ## Telefons kā datora kamera
 
-Pagaidām izstrādē (ar lāzeru nav pārbaudīts). Savienots telefons kļūst par 1. kameru individuālajā un vadītāja vidē; trāpījumus no tā attēla skaita dators. Telefonu noliec stabili (vēlams statīvā) tā, lai redz visus četrus mērķa kodus, un atstāj lapu atvērtu.
+Pagaidām izstrādē (ar lāzeru nav pārbaudīts). Savienots telefons kļūst par 1. kameru individuālajā un vadītāja vidē; trāpījumus no tā attēla skaita dators. Telefonu noliec stabili (vēlams statīvā) tā, lai redz visus četrus mērķa kodus, un atstāj lapu atvērtu. „Taupīt bateriju” (vai pēc minūtes) ekrāns kļūst melns; pieskāriens to atjauno. Telefonu nebloķē: bloķētā telefonā pārlūks kameru aptur.
 
 1. Datorā: izvēlne → „Savienot telefonu” → „Parādīt QR kodu”.
 2. Telefonā noskenē kodu ar kameru, nospied „Ieslēgt kameru un savienot” un atļauj kameru.

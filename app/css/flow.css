@@ -554,11 +554,25 @@ html.phone .rounds-table :is(th,td){padding:3px 5px}
 .group-row>*{flex:1 1 160px}
 
 /* Telefona un datora savienojums (posms 03.c) */
-.conn{display:grid;gap:16px;justify-items:center;text-align:center}
-.conn-status{font-size:1.15em}
+.conn{display:grid;gap:16px;justify-items:center;text-align:center;width:100%;box-sizing:border-box;padding:16px 12px 0}
+.conn small{color:var(--muted);font-size:14px}
+.conn-status{display:flex;align-items:center;gap:10px;margin:0;font:600 1.15em/1.3 var(--text)}
+.conn-status i{flex:none;width:12px;height:12px;border-radius:50%;background:var(--warn)}
+.conn-status.ok i{background:var(--go)}
+.conn-status.bad i{background:var(--bad)}
 .conn-qr{width:min(100%,360px);height:auto;aspect-ratio:1;background:#fff;fill:#000;shape-rendering:crispEdges}
 .conn-video{width:min(100%,720px);max-height:60vh;background:#000;object-fit:contain}
 .conn-url{display:block;margin-top:8px;word-break:break-all;user-select:all}
 .conn-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
-.conn button,.conn-train{min-height:48px;min-width:200px}
-.conn-train{display:flex;align-items:center;justify-content:center;border:1px solid var(--line-2);color:var(--ink);text-decoration:none}
+.conn button{min-height:48px;min-width:200px}
+/* Telefons kā kamera: pa visu ekrānu, attēls pēc iespējas lielāks. */
+.conn-full,.conn-dim{position:fixed;inset:0;z-index:50;background:#000}
+.conn-full .conn-video{position:absolute;inset:0;width:100%;height:100%;max-height:none}
+.conn-full .conn-status{position:absolute;top:calc(8px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);padding:6px 14px;background:rgba(10,13,14,.8);white-space:nowrap;font-size:16px}
+.conn-full .conn-actions{position:absolute;left:8px;right:8px;bottom:calc(14px + env(safe-area-inset-bottom));flex-wrap:nowrap}
+.conn-full .conn-actions button{flex:1;min-width:0;max-width:240px;background:rgba(10,13,14,.8)}
+.conn button.conn-dim{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:100%;height:100%;border:0;border-radius:0;clip-path:none;background:#000;color:#555}
+.conn-dim::before,.conn-dim::after{display:none}
+.conn-dim .conn-status{color:#555;font-size:16px}
+.conn-dim .conn-status i{opacity:.5}
+.conn button.conn-dim small{color:#444}

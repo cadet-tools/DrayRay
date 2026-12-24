@@ -169,7 +169,7 @@ The training interface fits a small screen too, but browsers allow the camera on
 
 ## Phone as the computer camera
 
-Still in development (not tested with a laser). A connected phone becomes camera 1 for both individual and leader use; the computer counts hits from its picture. Put the phone somewhere steady (ideally a tripod) so it sees all four target codes, and keep the page open.
+Still in development (not tested with a laser). A connected phone becomes camera 1 for both individual and leader use; the computer counts hits from its picture. Put the phone somewhere steady (ideally a tripod) so it sees all four target codes, and keep the page open. “Save battery” (or one idle minute) turns the screen black; a tap brings it back. Do not lock the phone: the browser stops the camera when the phone is locked.
 
 1. On the computer: menu → “Connect a phone” → “Show the QR code”.
 2. On the phone, scan the code with the camera, press “Turn on the camera and connect” and allow the camera.
