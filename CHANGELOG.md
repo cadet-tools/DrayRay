@@ -2,6 +2,14 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
+## [0.24.1] – 2026-12-24
+
+### Mainīts
+
+- Rezultātu vēstures 200 ierakstu ierobežojums noņemts; ja pārlūka krātuve ir pilna, par to brīdina.
+- Vēsturē poga „Eksportēt CSV”.
+- GitHub pārbaudes neatkārto jau pārbaudītu, identisku kodu.
+
 ## [0.24.0] – 2026-12-24
 
 ### Pievienots
