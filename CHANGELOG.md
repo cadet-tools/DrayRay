@@ -14,10 +14,18 @@ Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](
 
 - Posma 03 pirmā daļa (03.a): savienojuma slānis [`app/src/connect/`](app/src/connect/README.md) ar ziņu formātu un pārbaudi, rindu, apstiprinājumiem un dubultu atmešanu; pārbaude `tests/audits/savienojums.cjs`. Saskarne un uztveršana nav mainīta, programma slāni vēl nelieto.
 
+## [0.23.2] – 2026-12-24
+
+### Mainīts
+
+- „Instruktors” visur programmā un instrukcijās ir „Vadītājs” (angliski „Leader”).
+- Dokumentos ierakstīti apstiprinātie 03. posma lēmumi L1–L5.
+
 ## [0.23.1] – 2026-12-24
 
 ### Mainīts
 
+- Labots: rezultāta atskaņošanu vairs nepārtrauc kameras stāvokļa maiņa.
 - „Rezultātos”, „Mans progress” un pārējās lapās sadaļas nosaukums ir galvenē blakus logotipam.
 - Instruktora nodarbībā katram dalībniekam obligāts vārds un uzvārds (lauks līdz 60 zīmēm); grupā tāpat. Individuālajā vidē nekas nemainās.
 

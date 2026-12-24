@@ -6,7 +6,7 @@
 **Salīdzinātā versija:** 0.20.1 (`main`, commit `f8a9aee`).
 **Kā salīdzināts:** abu versiju pirmkods, un abas palaistas pārlūkā (1366×768) ar imitētu kameru. Ar īstu kameru, mērķi un lāzeru nekas nav pārbaudīts.
 
-Apzīmējumi: **paslēpta** (kodā ir, bet lietotājs attiecīgajā brīdī neredz), **izņemta** (tajā vidē vairs nav), **mainīta**, **pārcelta**. „Ind.” ir individuālā vide, „Instr.” ir instruktora vide.
+Apzīmējumi: **paslēpta** (kodā ir, bet lietotājs attiecīgajā brīdī neredz), **izņemta** (tajā vidē vairs nav), **mainīta**, **pārcelta**. „Ind.” ir individuālā vide, „Instr.” ir vadītāja vide.
 
 ## 1. Svarīgākās atšķirības
 
@@ -22,18 +22,18 @@ Apzīmējumi: **paslēpta** (kodā ir, bet lietotājs attiecīgajā brīdī nere
 | S8 | Rezultātā skaidrojums „trāpījums / garām” un garām šāvienu skaits; visa mērķa lapa | Rāda tikai mērķa kvadrātu; šāviens ārpus tā tiek pielikts pie malas | mainīta | Ind. |
 | S9 | Punktu panelī „Šāvieni, Pēdējais, Kopā, Labākais” sērijas laikā | Ir punkti un pēdējais; „Labākā” nav | mainīta | Ind. |
 | S10 | Sagatavošanās šaušana („Ieroči”) ar punktiem un sarakstu panelī | „Pārbaudīt lāzeru”: punkti redzami tikai uz attēla, skaitļi un saraksts ir paslēpti | mainīta | Ind. |
-| S11 | 1–4 šāvēji, izvēle pirmajā ekrānā (noklusējums 2) | Individuāli vienmēr 1; vairāki tikai instruktora vidē | mainīta | Ind. |
+| S11 | 1–4 šāvēji, izvēle pirmajā ekrānā (noklusējums 2) | Individuāli vienmēr 1; vairāki tikai vadītāja vidē | mainīta | Ind. |
 | S12 | 1–4 kameras | Individuālajā treniņā lieto tikai pirmo | mainīta | Ind. |
 | S13 | „Restartēt” jebkurā brīdī | Sērijas laikā nav; jāpārtrauc vai pēc tam „Vēlreiz” | mainīta | Ind. |
 | S14 | Treniņa laikā pieejami iestatījumi, „Mērķi”, skaņas poga | Sērijā paslēpti visi; rezultātā paslēpti iestatījumi un „Mērķi” | paslēpta | Ind. |
 
-Instruktora vidē rezultāts pēc sērijas saglabā S5–S8 funkcijas.
+Vadītāja vidē rezultāts pēc sērijas saglabā S5–S8 funkcijas.
 
 ## 2. Sākuma ekrāns un sagatavošana
 
 | Nr. | Sākotnēji | 0.20.1 | Statuss |
 |---|---|---|---|
-| M1 | Viens šūnu ekrāns ar visām izvēlēm un to vērtībām | „Kas trenējas?”, divas sākumlapas, atsevišķas lapas; instruktoram 4 soļi | mainīta |
+| M1 | Viens šūnu ekrāns ar visām izvēlēm un to vērtībām | „Kas trenējas?”, divas sākumlapas, atsevišķas lapas; vadītājam 4 soļi | mainīta |
 | M2 | „Sākt treniņu” uzreiz | Pirms uzdevuma drošības animācija un apstiprinājums | mainīta |
 | M3 | Šāvienu skaits 3, 5, 10, cits | Vingrinājumi „Precizitāte 3, 5, 10”, savs skaits 1–100, brīvais treniņš | mainīta |
 | M4 | Mērķa noteikšana, kameru skaits, kameru izvēle, kameras tips pirmajā ekrānā | Lapa „Aprīkojums” (individuāli tikai caur izvēlni) | pārcelta |
@@ -76,7 +76,7 @@ Kategorijas piešķīris aģents pēc apstiprinātā 02. posma uzdevuma, maketie
 
 Izriet no apstiprinātā dizaina, navigācijas vai maketiem.
 
-M1, M2, M3, M4, M5, M6, T1, T2, T3, T4, T6, T10, I1, I2, I3, S9 (makets 11), S11, S12 (vairāki šāvēji ir instruktora vidē), S14 (makets 11 sērijā rāda tikai treniņa vadību).
+M1, M2, M3, M4, M5, M6, T1, T2, T3, T4, T6, T10, I1, I2, I3, S9 (makets 11), S11, S12 (vairāki šāvēji ir vadītāja vidē), S14 (makets 11 sērijā rāda tikai treniņa vadību).
 
 ### B. Nepamatoti pazudušas funkcijas
 
@@ -150,7 +150,7 @@ B kategorijas funkcijas (S1–S8, S10, S13, T5, I5) un izvēle «Kamera / Grafis
 | P3 | Navigācija uzreiz met uz sākumu | Augšējā poga veda uz sākumlapu | Labots |
 | P4 | Šķiet, ka automātika un kameras iestatījumi (fons u.c.) nedarbojas | Ekspozīcijas slīdnis web kamerai ar fiksētu ekspozīciju neko nedara; „Rezerves” sliekšņi neietekmē galveno detektoru (K5, K6) | Slīdnis izslēgts un paskaidrots. Vai to padarīt strādājošu, jālemj |
 | P5 | Pēc auto kalibrācijas „Pārāk gaišs fons” | K4: aprēķinā `p95` ir 5. procentile, tāpēc slieksnis un ekspozīcijas mērķis ir nepareizi | Nav labots (maina uztveršanu) |
-| P6 | Individuāli nevar trenēties ar draugu | Vairāki šāvēji bija tikai instruktora vidē (S11) | Pievienots |
+| P6 | Individuāli nevar trenēties ar draugu | Vairāki šāvēji bija tikai vadītāja vidē (S11) | Pievienots |
 | P7 | Kamerai pieslēdzoties nav ielādes joslas | | Pievienots |
 | P8 | Dzīvajā skatā nav trāpījumu numuru | | Pievienoti |
 | P9 | Pazūdot mērķim, to nerāda un paliek viltus forma | Tiek paturēta pēdējā homogrāfija | Brīdinājums un atzīmēta vecā robeža |
@@ -173,7 +173,7 @@ Ekrānuzņēmumā redzams arī 0 punktu šāviens kadra stūrī; vai tas ir vilt
 | T2 | Dizains nesakārtots; rezultātu pārskatam jāritina | Rezultāts kompaktāks |
 | T3 | Rāda izvēli starp web un global shutter kameru, lai gan telefonam ir savas kameras | Labots |
 | T4 | Individuālajā režīmā elementi pārklājas | Labots starta skatā |
-| T5 | Instruktora režīms ar vairākiem šāvējiem telefonā nav lietojams; vajag savienojumu ar datoru, telefons kā kamera | Nav darīts; [03. posms](uzdevumi/03_savienojums.md) |
+| T5 | Vadītāja režīms ar vairākiem šāvējiem telefonā nav lietojams; vajag savienojumu ar datoru, telefons kā kamera | Nav darīts; [03. posms](uzdevumi/03_savienojums.md) |
 
 ## 10. Jāņa telefona pārbaude (0.21.4, testa vide)
 
@@ -213,7 +213,7 @@ ELP global shutter kamera vēl nav pārbaudīta.
 | H2 | Vēsture telefonā nepārskatāma, pazudušas kolonnas | Tabula paliek tabula |
 | H3 | Pēc dueļa nevar atvērt tabulu | Poga palika neaktīva pēc atgriešanās; salabots. Tabulā arī mērķi blakus, uzvarētie raundi, vidējais |
 | H4 | Animācijā un pie izvēlēta šāviena visi apļi uzreiz | Gredzeni parādās pa vienam; izvēlētam šāvienam tikai savs |
-| H5 | Vēsturē nav atskaņošanas, grafiku un analīzes | Pievienots, arī „Rezultāti” instruktoram ar filtriem |
+| H5 | Vēsturē nav atskaņošanas, grafiku un analīzes | Pievienots, arī „Rezultāti” vadītājam ar filtriem |
 | H6 | Vajag dalībnieku grupas | Grupas „Dalībnieki” lapā |
 | H7 | Telefonā sērija ar 0 punktiem un līnijām lapas malās | Viltus šāvieni uz kodiem, kamerai kustoties; tagad tādus neieskaita. Ar īstu telefonu jāpārbauda |
 | H8 | QR anketa dalībniekiem | Ierakstīta [03. posmā](uzdevumi/03_savienojums.md) |

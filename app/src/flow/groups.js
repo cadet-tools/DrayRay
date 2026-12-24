@@ -1,4 +1,4 @@
-// Dalībnieku grupas instruktoram. Glabā tikai šajā pārlūkā; nekur nesūta un nesinhronizē.
+// Dalībnieku grupas vadītājam. Glabā tikai šajā pārlūkā; nekur nesūta un nesinhronizē.
 import { el } from '../dom.js';
 import { t } from '../i18n.js';
 import { cleanName, isFullName } from '../storage.js';

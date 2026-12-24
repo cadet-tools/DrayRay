@@ -51,7 +51,7 @@ export const TARGET_CONFIG = {
   ringStep: 0.045,
   outerRadius: 0.45,
 
-  // Šāvienu skaita ātrās izvēles instruktoram.
+  // Šāvienu skaita ātrās izvēles vadītājam.
   shotPresets: [3, 5, 10],
   defaultShotCount: 5,
 

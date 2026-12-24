@@ -5,7 +5,7 @@ Cilvēks atver programmu, ar dažiem klikšķiem un drošības apstiprinājumu n
 
 ## Darbi
 1. **DRYRAY visur** (saskarne, dokumenti, failu nosaukumi, komentāri, testi). Izņēmumi: `legacy/`, `design/`, `MANIFEST.sha256`, Git vēsture, pašreizējās adreses, veco eksporta failu imports. Arī `docs/DRAYRAY_*` failus pārdēvē un izlabo visas saites. Jaunie aktivitāšu faili: `dryray-activities`, `.dryray.json`. Saglabātie dati pēc atjaunināšanas nepazūd.
-2. **„Kas trenējas?”**: Individuāli vai Instruktors, bez pieslēgšanās (žetons pie konta). Viesa nav.
+2. **„Kas trenējas?”**: Individuāli vai Vadītājs, bez pieslēgšanās (žetons pie konta). Viesa nav.
 3. **Sākumlapas** pēc maketiem 08 un 15. Iestatījumu sākumlapā nav. Nestrādājošās šūnas ar žetonu atver lapu pēc maketa 32.
 4. **Vingrinājumi** `#/vingrinajumi`: precizitāte 3, 5, 10, savs skaits (1–100), brīvais. Apraksti tos kā datus vienā failā (skat. posmu 05).
 5. **Drošības animācija** pirms uzdevuma ([produkts](../DRYRAY_PRODUKTS.md) 4. sadaļa), ar samazinātas kustības variantu.

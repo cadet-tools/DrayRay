@@ -90,7 +90,9 @@ export class SoloView {
       ? [...shooter.lightHud.children].map((n) => n.textContent).filter(Boolean).join(' · ') : '';
     if (el('trainLight').textContent !== light) el('trainLight').textContent = light;
 
-    const key = [view, state, shots.length, shooter.prepShots.length, shooter.shotCount, shooter.countLabel, shooter.camera.error, shooter.targetProblem, this.traces, document.documentElement.lang].join('|');
+    // Rezultātā kameras stāvoklis neko nemaina; pārzīmēšana pārtrauktu atskaņošanu.
+    const live = view === 'result' ? [] : [state, shooter.prepShots.length, shooter.shotCount, shooter.countLabel, shooter.camera.error, shooter.targetProblem];
+    const key = [view, shots.length, ...live, this.traces, document.documentElement.lang].join('|');
     if (key === this.key) return;
     this.key = key;
     if (view === 'start') this._renderTest(shooter);

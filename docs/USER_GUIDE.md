@@ -45,7 +45,7 @@ The main part of DRYRAY is training. The education section is kept, but it is no
 
 ![Who is training](ekranuznemumi/0.20_kas.jpg)
 
-**On your own** is training for one person. **Instructor** is a group lesson for one to four participants. You can change it later with **Menu → Change mode**. No account is needed. Under **Menu → Profile and account** you can enter a nickname; in **Privacy settings** you can stop keeping results, delete them and download your data. Signing in with Google is not switched on yet.
+**On your own** is training for one person. **Leader** is a group lesson for one to four participants. You can change it later with **Menu → Change mode**. No account is needed. Under **Menu → Profile and account** you can enter a nickname; in **Privacy settings** you can stop keeping results, delete them and download your data. Signing in with Google is not switched on yet.
 
 Sections marked **In development** do not work yet; the app says so when you open them.
 
@@ -67,7 +67,7 @@ If the app says the target is lost or has moved, show all four codes to the came
 
 ## 5. Group lesson
 
-On the instructor home screen press **Start a lesson**. In four steps choose:
+On the leader home screen press **Start a lesson**. In four steps choose:
 
 1. **Exercise:** the task and the number of shots.
 2. **Participants:** how many, and each one’s first and last name (required; the lesson does not start without them).
@@ -91,9 +91,9 @@ If a series is still running, the app asks before it deletes the results.
 **Good to know**
 
 - The app window must stay visible during a series. If you hide it, the series pauses by itself.
-- The individual home screen shows the sessions and shots of this week. All scored series are under **My progress** (for instructors **Results**): open a series to see the target and the points and time of each shot. History is kept only on this device and can be deleted there.
+- The individual home screen shows the sessions and shots of this week. All scored series are under **My progress** (for leaders **Results**): open a series to see the target and the points and time of each shot. History is kept only on this device and can be deleted there.
 - History has charts (score over time, group size, series per day and time of day, points spread), filters and shot replay.
-- Instructors can save groups under **Participants** (one name per line) and rotate shooters with “Fill windows with next”; **Results** compares them.
+- Leaders can save groups under **Participants** (one name per line) and rotate shooters with “Fill windows with next”; **Results** compares them.
 - The **Distance** choice on the start screen only records the distance with the result.
 - When several people train, a **Results table** (on a phone the “Table” button) shows after the series with the winner and the fastest hit.
 

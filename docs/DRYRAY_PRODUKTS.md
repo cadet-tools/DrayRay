@@ -1,6 +1,6 @@
 # DRYRAY: produkts
 
-2026-12-23. Maksas lāzera treniņu sistēma pārlūkā (CADET.LV), latviski un angliski. Cilvēks trenējas pats vai instruktors vada grupu, un no vairākām ierīcēm var salikt trasi.
+2026-12-23. Maksas lāzera treniņu sistēma pārlūkā (CADET.LV), latviski un angliski. Cilvēks trenējas pats vai vadītājs vada grupu, un no vairākām ierīcēm var salikt trasi.
 
 ## 1. Aprīkojums
 
@@ -54,13 +54,13 @@ Dueli var rīkot pie vienas kameras ar vairākiem mērķiem, ar vairākām kamer
 
 Vēl: **DRYRAY Studio** (savi treniņi, trases un pasākumi, arī ar draugiem), dienas izaicinājums, pamatkurss, progress un rekordi.
 
-### Instruktora
+### Vadītāja
 
 Viss tas pats grupai, un: dalībnieki un grupas, nodarbības, trases, rezultātu tabula, PDF un CSV. Dalībniekam kontu neprasa. Pēc nodarbības viņš noskenē savu QR, redz pārskatu un, ja viņam ir konts, saglabā sev.
 
 ### Vēsture un analīze (kopš 0.23.0)
 
-Abās vidēs pabeigtās sērijas ar punktiem glabā ierīcē: grafiki, filtri, šāvienu atskaņošana un kopā sākto sēriju salīdzinājums. Instruktoram arī dalībnieku grupas un salīdzinājums. Sinhronizācija starp ierīcēm ir 04. posmā.
+Abās vidēs pabeigtās sērijas ar punktiem glabā ierīcē: grafiki, filtri, šāvienu atskaņošana un kopā sākto sēriju salīdzinājums. Vadītājam arī dalībnieku grupas un salīdzinājums. Sinhronizācija starp ierīcēm ir 04. posmā.
 
 ### Treniņa attēls: kamera vai grafika
 
@@ -99,12 +99,12 @@ Abus attēlus Jānis pievienoja kā dizaina koncepcijas paraugus. Pēc krāsām 
 
 - Google Drive (`drive.appdata`): progress visās ierīcēs.
 - Apps Script: sākuma serveris (savienošana, licences, izmēģinājumi). Cits serveris, kad ar to nepietiek.
-- Video no ierīces nesūta.
+- Video neieraksta un serverī neglabā. Telefona kā kameras tiešraide iet tieši starp lietotāja ierīcēm (Jānis, 2026-12-24).
 
 ## 6. Konti un maksa
 
 - Privātie pieslēdzas ar Google; organizācijas ar oficiālajiem e-pastiem.
-- Instruktora vidi atver organizācijas vieta vai paša pirkta instruktora licence.
+- Vadītāja vidi atver organizācijas vieta vai paša pirkta vadītāja licence.
 - Viss ir maksas. **3 bezmaksas izmēģinājumi**: viens pabeigts treniņš individuāli vai viena nodarbība organizācijai. Izmēģinājumam jāpieslēdzas.
 - Pēc izmēģinājumiem vecos rezultātus var apskatīt, jaunus treniņus sākt nevar.
 - Grupas dalībnieki nemaksā.
@@ -113,11 +113,11 @@ Abus attēlus Jānis pievienoja kā dizaina koncepcijas paraugus. Pēc krāsām 
 
 ## Dalībnieku personas dati (Jāņa lēmums, 2026-12-24)
 
-- **Instruktora organizētās nodarbībās dalībnieka vārds un uzvārds ir obligāti.** Segvārdu var lietot tikai individuālajā vidē.
-- QR reģistrācijā (03. posms) papildu laukus (grupa, klase, kurss, organizācija) konfigurē instruktors. Dalībniekam nevajag Google kontu vai reģistrāciju sistēmā.
-- Instruktors redz reģistrētos dalībniekus, var izmantot iepriekš sagatavotas grupas, datus labot un dzēst.
+- **Vadītāja organizētās nodarbībās dalībnieka vārds un uzvārds ir obligāti.** Segvārdu var lietot tikai individuālajā vidē.
+- QR reģistrācijā (03. posms) papildu laukus (grupa, klase, kurss, organizācija) konfigurē vadītājs. Dalībniekam nevajag Google kontu vai reģistrāciju sistēmā.
+- Vadītājs redz reģistrētos dalībniekus, var izmantot iepriekš sagatavotas grupas, datus labot un dzēst.
 - Dalībnieku dati nedrīkst būt publiski pieejami; piekļuve ir kontrolēta.
-- **Pirms ieviešanas jāprecizē** glabāšanas termiņi, tiesiskais pamats un privātuma nosacījumi, īpaši nepilngadīgajiem.
+- **Glabāšana (2026-12-24):** termiņu konfigurē vadītājs vai organizācija; datus var pārskatīt, labot, eksportēt un dzēst; patvaļīgas automātiskas dzēšanas nav. Lieku datu neprasa. Lietošanas noteikumos skaidrs atbildības sadalījums; juridiski procesi izstrādi neaptur.
 
 ## 7. Publicēšana
 
