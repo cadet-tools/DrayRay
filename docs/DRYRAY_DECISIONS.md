@@ -43,8 +43,30 @@
 | 2026-12-23 | Vietņu vide: Cloudflare Workers bezmaksas plānā (CADET konts), privāta testa vide un publiska demonstrācija; GitHub Pages paliek līdz pārbaudei ([konfigurācija](DRYRAY_CLOUDFLARE.md)) | Kā RouteMaster; repozitorijs kļūs privāts | Jānis |
 | 2026-12-23 | Testa videi piekļuves frāze Worker kodā, nevis Cloudflare Access | Tāpat kā RouteMaster; nevajag Zero Trust iestatīšanu | Izstrāde |
 | 2026-12-23 | Cloudflare izvieto „Saskarnes testi” darbplūsma pēc izturētiem testiem | Privātā repozitorijā bezmaksas plānā nav zara aizsardzības | Izstrāde |
+| 2026-12-23 | Saglabā kameras un grafisko attēlu; noklusējums ir kameras skats. Atšķirības no sākotnējās versijas neizņem no plāna bez apstiprinājuma | Jāņa prasība | Jānis |
+| 2026-12-23 | Repozitoriju pagaidām neprivatizē; fizisko pārbaudi neuzskata par veiksmīgu | Praktiskā pārbaude testa vidē atrada nepilnības | Jānis |
+| 2026-12-23 | Melnam attēlam atgriež automātisko ekspozīciju tikai web kamerai un tikai, kad attēls ir melns un sērija nenotiek | Parastā web kameras uzvedība nemainās; melnā attēlā uztveršana tāpat nestrādā | Izstrāde |
 | 2026-12-23 | Pieslēgšanās tikai ar Google; e-pasta un paroles formas noņemtas | [Produkts](DRYRAY_PRODUKTS.md) 6. sadaļa un 04. posms; programma paroles nesaņem | Izstrāde, pēc produkta apraksta |
 | 2026-12-23 | Grupas rezultātus un dalībnieku vārdus nesinhronizē | 09. posma noteikums | Izstrāde |
+| 2026-12-23 | Individuālajā treniņā var trenēties ar draugu (2–4, viena kamera); tas atver grupas skatu | Jāņa praktiskā pārbaude | Jānis, risinājums: izstrāde |
+| 2026-12-23 | Pazudušu vai pakustinātu mērķi tikai parāda; kalibrāciju nemaina | Pārrēķins maina uztveršanu un gaida lēmumu | Izstrāde |
+| 2026-12-23 | „Atskaņot šāvienus” arī grupas rezultātā; BOOT bez „Izlaist” pogas, bet pieskāriens un taustiņi to joprojām izlaiž | Jāņa prasība | Jānis |
+| 2026-12-23 | Sākuma ekrāna galvenā šūna zīmola sarkanā | Zaļā neiederējās dizainā | Jānis, krāsas izvēle: izstrāde |
+| 2026-12-23 | Auto kalibrāciju (K4), ekspozīcijas slīdni un pārkalibrēšanu pēc mērķa kustības labo pirms 03. posma, atsevišķā PR; iepriekšējo rindu par kustību tas aizstāj | Traucē fiziskajām pārbaudēm | Jānis |
+| 2026-12-24 | Telefonā instruktora vidi nerāda; 03. posmā „Savienot ar datoru” | Mazā ekrānā vairākus šāvējus vadīt nevar | Jānis |
+| 2026-12-24 | Kalibrāciju piedāvā uzreiz, kad redzams mērķis, ar iespēju neveikt; web kameras noklusējums ir sarkanais lāzers | Jāņa prasība | Jānis |
+| 2026-12-24 | Kamēr šablons nesakrīt ar mērķi, šāvienus neieskaita | Punkti būtu nepareizi, un kustība radīja viltus šāvienus | Izstrāde pēc Jāņa lūguma izvērtēt |
+| 2026-12-24 | Sarkano lāzeru web kamerai meklē arī pēc sarkanuma; izslēdzams, ja neder | Uz gaiša fona spilgtumam nav rezerves; izmēģināt un vajadzības gadījumā atcelt | Jānis |
+| 2026-12-24 | Telefonā vairāki dalībnieki vienā skatā; datora skatu nemaina | Ritinot sēriju nevar pārredzēt | Jānis |
+| 2026-12-24 | Sēriju vēsturi ierīcē dara pirms 03. posma; Google sinhronizācija vēlāk | Rezultātus vajag saglabāt jau tagad | Jānis |
+| 2026-12-24 | Ievieš tabulu pa šāvieniem, uzvarētāju un ātrāko trāpījumu, numurētus garāmšāvienus, „Pielāgojas…”, distances izvēli | Jāņa piemēri un izstrādes ieteikumi | Jānis |
+| 2026-12-24 | Raundā un sērijā uzvar vairāk punktu, pie vienādiem mazāks laiks; distance punktus neietekmē | Vienkāršs un redzams noteikums; maināms | Izstrāde |
+| 2026-12-24 | Instruktora nodarbību vēsturē glabā dalībnieka vārdu un grupu, tikai šajā ierīcē; nesinhronizē | Bez vārda progresam nevar sekot | Izstrāde pēc Jāņa prasības |
+| 2026-12-24 | Automātiskajā režīmā neieskaita šāvienu uz koda un brīdī, kad kodi nav redzami vai ir nobīdījušies | Telefona kamerai kustoties, kodu malas radīja viltus šāvienus | Izstrāde |
+| 2026-12-24 | Instruktora organizētās nodarbībās vārds un uzvārds ir obligāti; segvārdi tikai individuālajā vidē. Aizstāj ieteikumu skolēniem lietot segvārdu | Produkta koncepts: instruktoram jāzina, kura rezultāts ir kurš | Jānis |
+| 2026-12-24 | QR reģistrācija bez Google konta; papildu laukus konfigurē instruktors; dati nav publiski; termiņus un tiesisko pamatu precizē pirms ieviešanas. 03. posmu vēl nesāk | Personas dati, arī nepilngadīgo | Jānis |
+| 2026-12-24 | 0.23.1 apvieno un publicē abās Cloudflare vidēs; repozitorijs paliek publisks; 02. posma saskarnes labojumus noslēdz; nelielus dizaina uzlabojumus vēlāk; jaunus maksas pakalpojumus neveido | Praktiskā pārbaude: saskarne pieņemama | Jānis |
+| 2026-12-24 | 03. posmu nebūvē, kamēr nav saskaņota tā koncepcija | Jāņa prasība | Jānis |
 
 ## Neatrisinātie jautājumi
 

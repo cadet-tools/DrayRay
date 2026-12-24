@@ -109,7 +109,7 @@ Apzīmējumi: **OK** darbojas un pārbaudīta ar imitāciju; **D** darbojas daļ
 
 **K3. Punkta vieta nobīdās uz augšu un pa kreisi.** Kods ņem pirmo spilgtāko pikseli, nevis punkta centru. Precīzi centrēts punkts ar rādiusu 3, 6, 10 un 14 px deva 0,4, 1,8, 3,2 un 6,0 mm vertikālu nobīdi.
 
-**K4. Auto kalibrācija lieto nepareizu fona vērtību.** `analyzeRegionStats` lauks `p95` faktiski ir 5. procentile: pārbaudes gradientam tas deva 12, nevis 242. Tāpēc slieksnis testā nokritās līdz 90, un ekspozīcijas meklēšana tiecas uz pārāk gaišu attēlu.
+**K4. Auto kalibrācija lieto nepareizu fona vērtību.** (Labots 0.21.4.) `analyzeRegionStats` lauks `p95` faktiski ir 5. procentile: pārbaudes gradientam tas deva 12, nevis 242. Tāpēc slieksnis testā nokritās līdz 90, un ekspozīcijas meklēšana tiecas uz pārāk gaišu attēlu.
 
 **K5. Liels gaišs laukums tiek ieskaitīts kā trāpījums.** 47 × 47 mm laukums deva 8 punktus. „Gaišā zona” un „Max. punkta izmērs” ietekmē tikai rezerves detektoru.
 

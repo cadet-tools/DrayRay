@@ -161,9 +161,10 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;background:var(--ink)
 .hex.on .hex-no,.hex.on .hex-value{color:#fff}
 .hex--quiet{--edge:var(--line-2)}
 .hex--quiet:hover:not(:disabled){--fill:var(--surface-2);--edge:var(--ink)}
-.hex--go{--fill:var(--go);--edge:var(--go);color:var(--go-ink)}
-.hex--go:hover:not(:disabled){--fill:#52d79c;--edge:#52d79c}
-.hex--go .hex-value{color:var(--go-ink)}
+/* Galvenā šūna zīmola sarkanā (Jānis: zaļā neiederējās dizainā). */
+.hex--go{--fill:var(--brand);--edge:var(--brand);color:#fff}
+.hex--go:hover:not(:disabled){--fill:#b80500;--edge:#fff}
+.hex--go .hex-value{color:#fff}
 .hex--go .hex-label{font-size:clamp(16px,calc(var(--hx)*.105),24px)}
 .hex:focus-visible{outline:none;--edge:#fff;--w:4px}
 .ring-core{position:absolute;left:50%;top:50%;width:calc(var(--hx)*.68);height:auto;transform:translate(-50%,-50%);pointer-events:none}
@@ -175,6 +176,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;background:var(--ink)
 .pane>h3:not(:first-child){margin-top:8px}
 .names{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .name-row{display:flex;align-items:center;gap:8px;min-width:0}
+.name-row input[aria-invalid=true]{border-color:var(--bad)}
 .device-selects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .device-selects:empty{display:none}
 .device-row{display:grid;gap:4px;min-width:0;color:var(--muted)}
@@ -296,9 +298,8 @@ textarea::placeholder{color:#8b9694}
 .view{position:absolute;inset:0;width:100%;height:100%;display:block}
 .cam-retry{position:absolute;left:50%;top:62%;transform:translateX(-50%);white-space:nowrap}
 .light-hud{position:absolute;left:0;bottom:0;display:none;flex-wrap:wrap;gap:2px 10px;max-width:100%;padding:4px 10px;background:rgba(10,13,14,.82);font-size:13px}
-.light-hud.show[data-s=warn],.light-hud.show[data-s=bad],.tuning .light-hud.show{display:flex}
-.lh-peak,.lh-bg{display:none;color:var(--muted)}
-.tuning .lh-peak,.tuning .lh-bg{display:inline}
+.light-hud.show{display:flex;z-index:1;pointer-events:none}
+.lh-peak,.lh-bg{color:var(--muted)}
 .lh-state{font-weight:600}
 .light-hud[data-s=warn] .lh-state{color:var(--warn)}
 .light-hud[data-s=bad] .lh-state{color:var(--bad)}

@@ -1,6 +1,6 @@
 import { TARGET_CONFIG } from './config.js';
 import { applyHomography, invert3x3, targetHomographyFromCorners } from './homography.js';
-import { calibrationFromMarkers, drawDetectedMarkers, opencvState } from './aruco-opencv.js';
+import { calibrationFromMarkers, drawDetectedMarkers, opencvState, markerModelCorners } from './aruco-opencv.js';
 import { drawDetectionMask } from './laser.js';
 import { HitEngine } from './engine/hitEngine.js';
 import { targetRegion, unitRectInCamera } from './engine/geometry.js';
@@ -33,6 +33,15 @@ export const SHOOTER_COLORS = ['#35c6e8', '#a78bfa', '#f472b6', '#c6e34f'];
 
 const FIRE = 'fire'; // atskaites beigas; tekstu izvēlas i18n
 
+// Pārkalibrēšana pēc kustības: nobīde, no kuras mērķis skaitās pakustināts; cik mierīgam
+// tam jābūt jaunajā vietā; un cik ilgi.
+const MOVE_LIMIT = 0.012;
+const MOVE_STILL = 0.006;
+const MOVE_SETTLE_MS = 400;
+const MOVE_WARN_MS = 250;
+// Pēc pārkalibrēšanas tik ilgi turpina precizēt: kodu nogludināšana jauno vietu sasniedz pakāpeniski.
+const MOVE_REFINE_MS = 3000;
+
 const STATE = {
   IDLE: 'idle',
   CALIBRATING: 'calibrating',
@@ -57,6 +66,7 @@ export class Shooter {
     this.onRetryCamera = onRetryCamera;  // „Atjaunot kameru”
     this._pausedAt = null;
     this._resultKey = '';                // kas jau uzzīmēts rezultātu skatā
+    this.replaying = false;              // vai rezultātā atskaņo šāvienus
 
     this.targetIndex = Math.max(0, TARGET_CONFIG.targets.indexOf(target));
     this._smoothH = null;       // nogludinātā homogrāfija (pret raustīšanos)
@@ -83,6 +93,10 @@ export class Shooter {
     this._highlightShot = -1;
     this._shotHitAreas = [];
     this._countdownGen = 0;
+    this.targetProblem = '';     // '' | 'lost' | 'moved'
+    this._problemSince = null;
+    this._refineUntil = 0;
+    this._moveTo = null;        // pakustināta mērķa jaunā vieta, kamēr vēl nav pārliecības, ka tas stāv
     this.showTraces = true;
     this.countLabel = null;
     this.viewSrc = { x0: 0, y0: 0, x1: 1, y1: 1 };
@@ -113,6 +127,8 @@ export class Shooter {
         <div class="view-target">
           <canvas class="view" role="img"></canvas>
           <button class="cam-retry hidden" type="button" data-i18n="cam.retry"></button>
+          <div class="cam-loading hidden" aria-hidden="true"><span data-i18n="cam.waiting"></span><i></i></div>
+          <div class="adjusting hidden" role="status"><span data-i18n="cam.adjusting"></span><i></i></div>
           <div class="light-hud" data-i18n-attr="title:light.title">
             <span class="lh-state"></span>
             <span class="lh-peak"></span>
@@ -144,6 +160,7 @@ export class Shooter {
             <button class="start go solo" type="button"></button>
             <button class="pause-toggle solo hidden" type="button"></button>
             <button class="arm-toggle" type="button" data-i18n-attr="title:win.testTitle"></button>
+            <button class="replay hidden" type="button" data-i18n="win.replay" data-i18n-attr="title:solo.replay;aria-label:solo.replay"></button>
             <button class="restart solo" type="button" data-i18n="one.restart"></button>
           </div>
         </div>
@@ -155,6 +172,7 @@ export class Shooter {
     this.catalogEl = root.querySelector('.shot-catalog');
     this.catalogBody = root.querySelector('.catalog-body');
     this.catTime = root.querySelector('.cat-time');
+    this.replayBtn = root.querySelector('.replay');
     this.ctx = this.canvas.getContext('2d');
     this.nameEl = root.querySelector('.name');
     this.detailsEl = root.querySelector('.details');
@@ -232,6 +250,8 @@ export class Shooter {
     });
     this.armBtn.addEventListener('click', () => this._toggleArm());
     this.traceBtn.addEventListener('click', () => this._toggleTraces());
+    // Atskaņošanu zīmē flow/groupLive.js virs rezultāta attēla.
+    this.replayBtn.addEventListener('click', () => { this.audio.click(); this.replaying = !this.replaying; });
     this.restartBtn.addEventListener('click', () => { this.audio.click(); this._requestRestart(); });
     this.detailsBtn.addEventListener('click', () => { this.audio.click(); this._toggleDetails(); });
     this.modeBtn.addEventListener('click', () => { this.audio.click(); this.toggleMode(); });
@@ -355,6 +375,8 @@ export class Shooter {
   _targetBBox(pad = 1.0) { return targetRegion(this._geometry, pad); }
 
   _onCanvasClick(e) {
+    // Pieskāriena ekrānā punktu iezīmē ar vienu pieskārienu (pele to dara jau uzbraucot).
+    if (this.mode === 'auto') this._onCanvasHover(e);
     if (this.mode !== 'manual' || !this.camera.ready) return;
     // Sērijas laikā un rezultātu skatā klikšķis nedrīkst nejauši dzēst kalibrāciju.
     if (this.isActive || this.state === STATE.DONE || this.state === STATE.ARMED) return;
@@ -396,15 +418,18 @@ export class Shooter {
         if (!this._smoothH) {
           this._smoothH = cal.H.slice();
           this._lastCalibFrame = frameId;
-        } else if (frameId !== this._lastCalibFrame) {
+        } else if (frameId !== this._lastCalibFrame && !this._moveTo) {
           this._lastCalibFrame = frameId;
           const A = this._aspect;
           const c1 = applyHomography(invert3x3(this._smoothH), 0.5, A / 2);
           const c2 = applyHomography(cal.Hinv, 0.5, A / 2);
           const jump = Math.hypot(c1.x - c2.x, c1.y - c2.y);
           this._calibJump = Math.max(jump, this._calibJump * 0.6);
-          const a = adaptiveHAlpha(jump);
-          for (let i = 0; i < 9; i++) this._smoothH[i] += a * (cal.H[i] - this._smoothH[i]);
+          // Lielāku nobīdi nepielīdzina pamazām: par to ziņo un pēc apstāšanās pārliek uzreiz.
+          if (this._cornerShift(invert3x3(this._smoothH), cal.Hinv) <= MOVE_LIMIT) {
+            const a = adaptiveHAlpha(jump);
+            for (let i = 0; i < 9; i++) this._smoothH[i] += a * (cal.H[i] - this._smoothH[i]);
+          }
         }
         this.H = this._smoothH.slice();
         this.Hinv = invert3x3(this.H);
@@ -413,15 +438,85 @@ export class Shooter {
       // Ja mērķis pazūd, READY paliek ar pēdējo H (toleranti).
     }
     if (this._calibJump > 0.001) this._calibJump *= 0.9;
+    this._watchTarget();
 
     // Lāzera detektēšana oficiālajā šaušanā vai sagatavošanās režīmā.
     // Ārpus šaušanas dzinējs tikai mācās fonu un mēra gaismu.
     const frame = this._engineFrame();
-    if (frame && (this.state === STATE.LIVE || this.state === STATE.ARMED)) this._processLaserFrame(frame);
+    // Kamēr šablons nesakrīt ar mērķi, šāvienus neieskaita: punkti būtu nepareizi.
+    if (frame && !this._moveTo && (this.state === STATE.LIVE || this.state === STATE.ARMED)) this._processLaserFrame(frame);
     else this.engine.observe(frame, this._geometry);
     this._updateLightHud();
 
     this.render();
+  }
+
+  // Vai mērķis vēl ir tur, kur to zīmējam. Ja tas pakustināts, par to ziņo, šāvienus neieskaita
+  // un, tiklīdz mērķis jaunajā vietā nostājies, kalibrāciju pārrēķina.
+  _watchTarget(now = performance.now()) {
+    let problem = '';
+    let moving = false;
+    if (this.mode === 'auto' && this.H) {
+      const ids = this._idList();
+      const seen = this.camera.markers.filter((m) => ids.includes(m.id)).length;
+      if (seen < 2) problem = 'lost';
+      else if (seen === 4) {
+        // Vajag visus četrus kodus: aizsegts kods (roka) kalibrāciju neizmaina.
+        const cal = calibrationFromMarkers(this.camera.markers, this.target.ids, TARGET_CONFIG);
+        if (cal && this._cornerShift(this.Hinv, cal.Hinv) > MOVE_LIMIT) {
+          moving = true;
+          problem = 'moved';
+          if (!this._moveTo || this._cornerShift(this._moveTo.Hinv, cal.Hinv) > MOVE_STILL) {
+            this._moveTo = { Hinv: cal.Hinv, since: now };
+          } else if (now - this._moveTo.since >= MOVE_SETTLE_MS) {
+            this._applyMove(cal);
+            moving = false;
+            problem = '';
+          }
+        } else if (now < this._refineUntil) this._refineMove();
+      } else if (this._moveTo) { moving = true; problem = 'moved'; }
+    }
+    if (!moving && this._moveTo) {
+      // Atgriezies vecajā vietā: kustībā iemācīto fonu aizmirst.
+      this._moveTo = null;
+      this.engine.resetBackground();
+    }
+    // „Pazudis” gaida ilgāk, lai roka vai viens izlaists kadrs nemirgina.
+    if (!problem) { this._problemSince = null; this.targetProblem = ''; return; }
+    this._problemSince ??= now;
+    if (now - this._problemSince >= (problem === 'moved' ? MOVE_WARN_MS : 1500)) this.targetProblem = problem;
+  }
+
+  _refineMove() {
+    const cal = calibrationFromMarkers(this.camera.markers, this.target.ids, TARGET_CONFIG);
+    if (!cal) return;
+    this._smoothH = cal.H.slice();
+    this.H = cal.H.slice();
+    this.Hinv = invert3x3(this.H);
+  }
+
+  // Lielākā mērķa stūra nobīde starp divām kalibrācijām (kamera normalizētās koordinātēs).
+  _cornerShift(a, b) {
+    const A = this._aspect;
+    return Math.max(...[[0, 0], [1, 0], [1, A], [0, A]].map(([u, v]) => {
+      const p = applyHomography(a, u, v), q = applyHomography(b, u, v);
+      return Math.hypot(p.x - q.x, p.y - q.y);
+    }));
+  }
+
+  // Jaunā mērķa vieta. Trāpījumi glabājas mērķa koordinātēs, tāpēc pārvietojas līdzi.
+  // Fona atsauci ņem no jauna, lai pati kustība netiktu uztverta kā šāviens.
+  _applyMove(cal) {
+    this._resetCalibSmooth();
+    this._smoothH = cal.H.slice();
+    this.H = cal.H.slice();
+    this.Hinv = invert3x3(this.H);
+    this._moveTo = null;
+    this._refineUntil = performance.now() + MOVE_REFINE_MS;
+    // Arī iemācīto troksni aizmirst: citādi kustība vēl dažas sekundes neļautu ieskaitīt šāvienus.
+    this.engine.resetBackground();
+    // Ārpus sērijas paziņojums tikai aizsegtu kameras attēlu.
+    if (this.state !== STATE.IDLE && this.state !== STATE.READY) toast('toast.recalibrated', 'ok', { name: this._label });
   }
 
   // ---------- Uztveršanas dzinējs (engine/README.md) ----------
@@ -449,8 +544,29 @@ export class Shooter {
       prep ? this.prepShots.length > 0 : this.shots.length > 0
     );
     const event = this.engine.process(frame, this._geometry, now, tracing);
-    if (event?.type === 'hit') this._registerShot(event.u, event.v, now, prep);
+    if (event?.type === 'hit') { if (!this._falseHit(event.u, event.v)) this._registerShot(event.u, event.v, now, prep); }
     else if (event?.type === 'trace') this._appendTrace(event.u, event.v, now);
+  }
+
+  // Kamerai kustoties, kodu malas izskatās pēc uzliesmojumiem. Tāpēc trāpījuma brīdī pārbauda,
+  // vai mērķis tiešām ir tur, kur šablons, un vai gaisma nav uz paša koda.
+  _falseHit(u, v) {
+    if (this.mode !== 'auto' || !this.camera.markersNow) return false;
+    const model = markerModelCorners(TARGET_CONFIG);
+    const squares = Object.values(model);
+    const inside = squares.some((q) => u >= q[0].u && u <= q[2].u && v >= q[0].v && v <= q[2].v);
+    if (inside) return true;
+    const ids = this.target.ids;
+    const seen = this.camera.markersNow().filter((m) => this._idList().includes(m.id));
+    if (seen.length < 2) return true;
+    const cal = calibrationFromMarkers(seen, ids, TARGET_CONFIG);
+    if (cal) return this._cornerShift(this.Hinv, cal.Hinv) > MOVE_LIMIT;
+    // Redz tikai daļu kodu: salīdzina katra redzamā koda stūri ar tā gaidīto vietu.
+    return seen.some((m) => {
+      const key = Object.keys(ids).find((k) => ids[k] === m.id);
+      const want = applyHomography(this.Hinv, model[key][0].u, model[key][0].v);
+      return Math.hypot(want.x - m.corners[0].x, want.y - m.corners[0].y) > MOVE_LIMIT * 2;
+    });
   }
 
   // Tīra fona atsauce tieši pirms šaušanas.
@@ -565,6 +681,9 @@ export class Shooter {
     this.root.dataset.state = this.camera.error ? 'error' : this.state;
     this.camRetryBtn.classList.toggle('hidden', !this.camera.error);
     this.camRetryBtn.disabled = !!this.camera.retrying;
+    this.root.querySelector('.cam-loading').classList.toggle('hidden', this.camera.ready || (!!this.camera.error && !this.camera.retrying));
+    const adjusting = this.camera.ready && (this.autoCalibrating || !!this._moveTo || performance.now() < (this._refineUntil || 0));
+    this.root.querySelector('.adjusting').classList.toggle('hidden', !adjusting);
   }
 
   // ---------- Pauze ----------
@@ -754,8 +873,8 @@ export class Shooter {
   armForGroupCountdown() {
     if (!this.camera.ready) return false;
     if (this.state === STATE.DONE) this._resetSession();
+    this._clearPrepShots(); // arī pēc „Beigt testu”: testa atzīmes sērijā neiet līdzi
     if (this.state === STATE.ARMED) {
-      this._clearPrepShots();
       this.state = STATE.READY;
       this._updateArmBtn();
     }
@@ -801,6 +920,7 @@ export class Shooter {
 
   _resetSession() {
     this._countdownGen += 1;
+    this.replaying = false;
     this.shots = [];
     this.engine.reset();
     this.countLabel = null;
@@ -916,6 +1036,13 @@ export class Shooter {
         d.x, d.y, d.w, d.h
       );
       ctx.filter = 'none';
+      if (this.camera.dark) {
+        ctx.fillStyle = '#ff8c69';
+        ctx.font = `600 ${Math.max(12, W / 28)}px Inter, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(t('cam.blackShort'), W / 2, Hh / 2);
+      }
     } else {
       ctx.fillStyle = '#0c1011';
       ctx.fillRect(0, 0, W, Hh);
@@ -923,7 +1050,7 @@ export class Shooter {
       ctx.font = `${Math.max(11, W / 26)}px Inter, sans-serif`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText(t(this.camera.error ? 'cam.noImage' : 'cam.waiting'), W / 2, Hh / 2);
+      if (this.camera.error && !this.camera.retrying) ctx.fillText(t('cam.noImage'), W / 2, Hh / 2);
     }
 
     // Detektēšanas risks maska — vienmēr, kur mērķis kalibrēts (tie paši sliekšņi kā šāvienam).
@@ -947,7 +1074,8 @@ export class Shooter {
       ctx.restore();
     }
 
-    if (this.H) this._drawTargetOverlay(ctx);
+    if (this.H && !this.targetProblem) this._drawTargetOverlay(ctx);
+    if (this.H && this.targetProblem) this._drawStaleTarget(ctx);
     if (this.mode === 'auto' && this.settings.showGuides && this.camera.markers.length) this._drawMyMarkers(ctx);
     if (this.mode === 'manual') this._drawCalPoints(ctx);
     this._drawLaser(ctx); // sarkanais aplis pēdējā detektētā šāviena vietā (paliek ~0.9 s)
@@ -977,12 +1105,14 @@ export class Shooter {
     ctx.beginPath();
     quad.forEach((p, i) => (i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)));
     ctx.closePath();
-    ctx.fillStyle = this._accentRGBA(0.10);
+    // Zilgans caurspīdīgs pildījums: redzams, kur programma domā, ka mērķis atrodas.
+    ctx.fillStyle = 'rgba(40,130,255,.22)';
     ctx.fill();
     ctx.strokeStyle = this._accentRGBA(0.9);
     ctx.lineWidth = Math.max(1.5, this.canvas.width / 300);
     ctx.stroke();
     ctx.restore();
+    this._drawOrientation(ctx);
 
     // Projicētie gredzeni (apļi ap mērķa centru 0.5, A/2) — šāvēja krāsā.
     ctx.save();
@@ -998,6 +1128,61 @@ export class Shooter {
       }
       ctx.stroke();
     }
+    ctx.restore();
+  }
+
+  // Mērķis pazudis vai pakustēts: vecā vieta tikai kā raustīta kontūra ar uzrakstu.
+  _drawStaleTarget(ctx) {
+    const A = this._aspect;
+    ctx.save();
+    ctx.beginPath();
+    [[0, 0], [1, 0], [1, A], [0, A]].forEach(([u, v], i) => {
+      const p = this._unitToCanvas(u, v);
+      if (i) ctx.lineTo(p.x, p.y); else ctx.moveTo(p.x, p.y);
+    });
+    ctx.closePath();
+    ctx.setLineDash([10, 8]);
+    ctx.lineWidth = Math.max(2, this.canvas.width / 300);
+    ctx.strokeStyle = '#ff6b35';
+    ctx.stroke();
+    ctx.font = `600 ${Math.max(13, this.canvas.width / 26)}px Inter, sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    const text = t(this.targetProblem === 'moved' ? 'phase.moved' : 'phase.lost');
+    ctx.lineWidth = 4;
+    ctx.setLineDash([]);
+    ctx.strokeStyle = 'rgba(10,13,14,.9)';
+    ctx.strokeText(text, this.canvas.width / 2, this.canvas.height / 2);
+    ctx.fillStyle = '#ff8c69';
+    ctx.fillText(text, this.canvas.width / 2, this.canvas.height / 2);
+    ctx.restore();
+  }
+
+  // Kur kalibrētajam taisnstūrim ir augša: tumšāka josla, bulta un uzraksts.
+  _drawOrientation(ctx) {
+    const A = this._aspect;
+    const shape = (points) => {
+      ctx.beginPath();
+      points.forEach(([u, v], i) => {
+        const p = this._unitToCanvas(u, v);
+        if (i) ctx.lineTo(p.x, p.y); else ctx.moveTo(p.x, p.y);
+      });
+      ctx.closePath();
+      ctx.fill();
+    };
+    ctx.save();
+    ctx.fillStyle = 'rgba(40,130,255,.45)';
+    shape([[0, 0], [1, 0], [1, A * 0.05], [0, A * 0.05]]);
+    ctx.fillStyle = 'rgba(150,200,255,.95)';
+    shape([[0.5, A * 0.065], [0.56, A * 0.115], [0.44, A * 0.115]]);
+    const p = this._unitToCanvas(0.5, A * 0.145);
+    ctx.font = `600 ${Math.max(10, this.canvas.width / 55)}px Inter, sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = 'rgba(5,20,45,.85)';
+    ctx.strokeText(t('win.top'), p.x, p.y);
+    ctx.fillText(t('win.top'), p.x, p.y);
     ctx.restore();
   }
 
@@ -1075,11 +1260,11 @@ export class Shooter {
 
   _drawPrepShots(ctx) {
     if (!this.prepShots.length) return;
-    const dot = Math.max(2.5, this.canvas.width / 150);
+    const dot = Math.max(7, this.canvas.width / 75);
     ctx.save();
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    this.prepShots.forEach((shot) => {
+    this.prepShots.forEach((shot, i) => {
       const c = this._unitToCanvas(shot.u, shot.v);
       ctx.beginPath();
       ctx.arc(c.x, c.y, dot, 0, Math.PI * 2);
@@ -1088,12 +1273,24 @@ export class Shooter {
       ctx.lineWidth = 1.5;
       ctx.strokeStyle = 'rgba(255,176,32,.95)';
       ctx.stroke();
+      this._drawShotNumber(ctx, c, i + 1, dot);
     });
     ctx.restore();
   }
 
+  _drawShotNumber(ctx, c, n, dot) {
+    ctx.font = `700 ${Math.round(dot * 1.3)}px Inter, sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = 'rgba(5,16,20,.9)';
+    ctx.strokeText(String(n), c.x, c.y);
+    ctx.fillStyle = '#fff';
+    ctx.fillText(String(n), c.x, c.y);
+  }
+
   _drawShots(ctx) {
-    const dot = Math.max(2.5, this.canvas.width / 150);
+    const dot = Math.max(7, this.canvas.width / 75);
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     this.shots.forEach((shot, i) => {
@@ -1117,6 +1314,7 @@ export class Shooter {
         ctx.strokeStyle = 'rgba(255,255,255,.85)';
         ctx.stroke();
       }
+      this._drawShotNumber(ctx, c, i + 1, dot);
     });
   }
 
@@ -1172,6 +1370,7 @@ export class Shooter {
         <span class="cat-score">${shot.score}</span>
         <span>${num(shot.time || 0, 2)} s</span>
       `;
+      row.addEventListener('click', () => this._setHighlight(i));
       row.addEventListener('mouseenter', () => this._setHighlight(i));
       row.addEventListener('mouseleave', () => this._setHighlight(-1));
       this.catalogBody.appendChild(row);
@@ -1220,6 +1419,8 @@ export class Shooter {
       if (this.camera.retrying) return ['status.reconnecting', ''];
       return this.camera.error ? ['cam.noImage', 'bad'] : ['cam.waiting', ''];
     }
+    if (this.camera.dark) return ['cam.blackShort', 'bad'];
+    if (this.targetProblem) return [this.targetProblem === 'moved' ? 'phase.moved' : 'phase.lost', 'bad'];
     switch (this.state) {
       case STATE.CALIBRATING: return ['phase.corner', 'warn', { n: this.calPts.length + 1 }];
       case STATE.READY: return ['phase.ready', 'ok'];

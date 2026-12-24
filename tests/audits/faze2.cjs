@@ -115,7 +115,7 @@ const G = {
     await lost(p); await p.waitForTimeout(300); ok('atvienota kamera EN', !(await lv()).length, await lv());
     await p.click('#stopAllBtn'); await p.waitForTimeout(300); ok('beigas EN', !(await lv()).length, await lv());
     await p.click('#backBtn'); await L.lang(p, 'lv'); await p.waitForTimeout(200);
-    ok('atpakaļ uz LV', /Dalībnieks 1/.test(await txt(p, '#assignPreview')), await txt(p, '#assignPreview'));
+    ok('atpakaļ uz LV', /User A[\s\S]*Mērķis 1/.test(await txt(p, '#assignPreview')), await txt(p, '#assignPreview'));
     ok('nav JS kļūdu', !p.errs.length, p.errs);
   },
   async izkartojums(b) {

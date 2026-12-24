@@ -56,13 +56,14 @@ const G = {
   async boot(b) {
     const p = await open(b);
     ok('BOOT rāda oriģinālo logotipu', await p.isVisible('#intro img') && /assets\/dryray-logo\.png$/.test(await p.getAttribute('#intro img', 'src')));
+    ok('BOOT nav „Izlaist” pogas', !(await p.$('#intro button')));
     ok('kamēr tas redzams, zem tā neko nevar nospiest', await p.evaluate(() => ['appbar', 'setup', 'foot'].every((id) => document.getElementById(id).inert)));
     const ms = await shownFor(p);
     ok('animācija ilgst apmēram 3 s', ms > 2800 && ms < 4500, `${ms} ms`);
     ok('pirmajā reizē pēc tam jautā „Kas trenējas?”, bez paneļiem un izvēlnes', await p.isVisible('[data-role=solo]') && await p.isVisible('[data-role=instructor]') && !(await p.isVisible('#detail')) && !(await p.isVisible('#settingsPanel')) && !(await p.isVisible('#navDlg')));
     ok('fokuss uz jautājumu', await active(p) === 'whoTitle', await active(p));
     noErrors(p);
-    for (const [how, act] of [['pogu', (q) => q.click('#introSkip')], ['Esc', (q) => q.keyboard.press('Escape')], ['Enter', (q) => q.keyboard.press('Enter')], ['klikšķi', (q) => q.mouse.click(20, 200)]]) {
+    for (const [how, act] of [['Esc', (q) => q.keyboard.press('Escape')], ['Enter', (q) => q.keyboard.press('Enter')], ['klikšķi', (q) => q.mouse.click(20, 200)]]) {
       const q = await open(b); await act(q);
       ok(`izlaižama ar ${how}`, await timed(q) < 700 && await q.isVisible('#setup') && !(await q.isVisible('#app')));
     }

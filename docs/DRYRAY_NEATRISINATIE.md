@@ -4,6 +4,25 @@ Viens saraksts visam, kas atlikts vai gaida Jāni. Posmos 0.14.0–0.17.0 K1–K
 
 **Fiziskā simulatora gatavība nav apstiprināta**, kamēr nav veikta aprobācija ar īstu kameru, mērķi un lāzeru. Izglītības režīms no tā nav atkarīgs, bet arī tas vēl nav izmēģināts ar īstu tāfeli vai skolēniem.
 
+## Stāvoklis pēc 0.23.1 (2026-12-24)
+
+Jānis datorā un telefonā saskarni atzina par pieņemamu. Tā **nav** fiziskā simulatora apstiprināšana.
+
+**Vēl neapstiprinātās fiziskās pārbaudes**
+
+- Viltus šāvienu aizsargs (0.23.0) ar telefonu rokā un uz statīva; vai nepazūd īsti šāvieni.
+- Sarkanais lāzers uz pelēkā un baltā (0.21.6).
+- Auto kalibrācija un mērķa pārkalibrēšana (0.21.4–0.21.5) ar abām kamerām.
+- ELP global shutter kamera ar IR profilu; vairāki mērķi vienā kamerā īstā telpā.
+- Testi F1–F14 ([testu plāns](DRYRAY_TEST_PLAN.md)) un izglītības režīms ar īstām ierīcēm.
+
+**Atlikušās nepilnības**
+
+- K1, K2, K3, K5, K6 (11. posms).
+- Trāpījumi tālu no mērķa netiek uztverti.
+- Vēsture ir tikai vienā ierīcē; nav eksporta un sinhronizācijas. Brīvā trenēšanās netiek saglabāta.
+- Dalībnieku vārdi pārlūkā nav šifrēti; termiņš un tiesiskais pamats nav noteikti (V6).
+
 ## Fiziskais aprīkojums
 
 Uz šiem jautājumiem var atbildēt tikai Jānis vai pārbaude ar īstu aprīkojumu.
@@ -20,6 +39,26 @@ Zināms pēc Jāņa vārdiem: ELP global shutter kamera trāpījumus reģistrēj
 
 Fiziskie testi F1–F14 ([testu plāns](DRYRAY_TEST_PLAN.md)) **vēl nav veikti**. Arī skārienvadība un ekrāna lasītājs vēl nav pārbaudīti ar īstu telefonu, tāfeli vai lietotāju.
 
+**Jāņa praktiskā pārbaude testa vidē (0.21.0, 2026-12-23) nav izturēta:** mirgoja pirms BOOT, kameras video bija melns, nevarēja izvēlēties kameru. Labojumi ir 0.21.1 un jāpārbauda atkārtoti ([saraksts](DRYRAY_SASKARNE_SALIDZINAJUMS.md), 7. sadaļa). Melnā video cēlonis nav zināms: vajag kameras modeli, vai tā rāda attēlu Windows „Kamera” programmā, un vai melns attēls paliek pēc 0.21.1.
+
+**Pēc pārbaudes ar web kameru (0.21.1, 2026-12-23; [saraksts](DRYRAY_SASKARNE_SALIDZINAJUMS.md), 8. sadaļa).** P4, P5 (K4) un P10 labots 0.21.4 un jāpārbauda ar īstu kameru. Atvērts:
+
+**Pēc telefona pārbaudes (0.21.4, 2026-12-24; [saraksts](DRYRAY_SASKARNE_SALIDZINAJUMS.md), 10. sadaļa).** Ar īstu telefonu jāpārbauda 0.21.5. Atklāts: telefonu turot rokā, uztveršana nav droša (vajag statīvu vai atbalstu); iPhone neļauj fiksēt ekspozīciju; sarkanais filtrs neietekmē galveno (starpības) detektoru (K6).
+
+**Uztveršana uz gaiša fona (0.21.6, izmēģinājums).** Cēlonis (no koda, ar telefonu nav apstiprināts): spilgtumam uz papīra maz rezerves, un iPhone neļauj fiksēt ekspozīciju; programmatūras ekspozīcijas slīdnis telefonā rezervi vēl samazina. Jāpārbauda ar īstu lāzeru: vai pelēkajā un baltajā uztver, un vai nerodas viltus šāvieni. Atcelšana: slēdzis vai `redBoost: false`.
+
+**Trāpījumi ap mērķi (2026-12-24, gaida Jāņa lēmumu par kārtu):** [plāns](DRYRAY_PLANS.md). Atklāts: blakus mērķiem lāzeri nav atšķirami, tāpēc tālu garāmšāvienu nevar droši piešķirt šāvējam.
+
+| Nr. | Kas | Piezīme |
+|---|---|---|
+| V5 | Brīvā trenēšanās bez punktiem vēsturē netiek saglabāta | Ja vajag arī to, jāpasaka |
+| V6 | Dalībnieku datu glabāšanas termiņš, tiesiskais pamats, privātuma nosacījumi un nepilngadīgo piekrišana | Jānis; jāzina pirms 03. posma reģistrācijas |
+| P11 | Lāzera ceļš pirms šāviena | Dzinējā jāglabā īsa punktu vēsture; ar impulsa lāzeru ceļa nav |
+| P12 | Mērķa kustība sērijā var tikt ieskaitīta kā šāviens | Novērots imitācijā gan ar lēcienu, gan ar lēnu kustību. Apiet: pirms pārvietošanas „Pauze” |
+| P13 | Šāvienu animācijas nav grupas (instruktora) skatā | Plānā nav ierakstīta; dabiska vieta ir [09. posms](uzdevumi/09_instruktors.md). Gaida Jāni |
+
+**Telefona loma:** vai telefonā instruktora vidi slēpt, kamēr nav [03. posma](uzdevumi/03_savienojums.md) savienojuma? Ieteikums: jā. Gaida Jāni.
+
 ## Trāpījumu reģistrācija (K1–K6)
 
 Atrastas ar imitētu kameru. Sīkāk [auditā](DRYRAY_AUDIT.md), labo [posmā 11](uzdevumi/11_testesana.md).
@@ -29,7 +68,7 @@ Atrastas ar imitētu kameru. Sīkāk [auditā](DRYRAY_AUDIT.md), labo [posmā 11
 | K1 | Nekustīgs gaišs laukums bloķē trāpījumus | Logs rāda „Lāzers noķerts”, bet šāvieni netiek ieskaitīti |
 | K2 | IR profils bez manuālas ekspozīcijas neieskaita punktus | Brīdinājums par ekspozīciju un 0 šāvienu |
 | K3 | Punkta vieta nobīdās uz augšu un pa kreisi | Līdz 6 mm nobīde lielam punktam |
-| K4 | Auto kalibrācija lieto nepareizu fona vērtību | Slieksnis kļūst par zemu, iespējami viltus šāvieni |
+| ~~K4~~ | Auto kalibrācija lietoja nepareizu fona vērtību. **Labots 0.21.4**, jāpārbauda ar īstu kameru | – |
 | K5 | Liels gaišs laukums tiek ieskaitīts | Viltus šāviens; „Gaišā zona” un „Lielākais punkts” to nenovērš |
 | K6 | Krāsu filtrs neietekmē galveno detektoru | Ar izvēli „Sarkans” ieskaita arī zaļu punktu |
 | K17 | Lāzers mērķī pauzes laikā vai pirms sērijas tiek iemācīts kā fona troksnis (atrasts 0.19.0 pārbaudē, bija arī 0.18.0) | Pēc „Turpināt” dažas sekundes var neieskaitīt šāvienus uz gaišā papīra |
@@ -55,5 +94,5 @@ Lai saskarne nemaldinātu, K5 un K6 izvēles ir cilnē „Papildu” ar piezīmi
 | L12 | Vai izglītības sadaļu (`#/izglitiba`) vēlāk izņemt pavisam? |
 | L13 | Nozares izpētes materiāli un RouteMaster, RouteCheck, E-VAM dokumentācija repozitorijā nav. Vai tos pievienot? |
 | L8 | Kura interaktīvā tāfele un pārlūks būs pirmajā izmēģinājumā? No tā atkarīgs, ko pārbaudīt vispirms |
-| L14 | Testa vide ar īstu kameru Cloudflare adresē vēl nav pārbaudīta ar fizisku kameru un lāzeru (Jānis) |
+| L14 | Testa vidē ar īstu kameru pirmā pārbaude nav izturēta (skat. augstāk); lāzeru tajā vēl nevarēja pārbaudīt. Repozitoriju pagaidām neprivatizē (Jānis, 2026-12-23) |
 | L15 | Repozitorija privatizēšana: Jānis, pēc [pārbaužu saraksta](DRYRAY_CLOUDFLARE.md) |

@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title data-i18n="app.title">DRYRAY</title>
   <link rel="icon" href="./assets/dr-mark.png">
+  <!-- Kamēr skripts nav gatavs, neko nerāda, lai pirms BOOT nemirgo nepabeigta saskarne. Ja tā arī neielādējas, pēc 8 s parādās paziņojums. -->
+  <style>html{background:#0a0d0e}body:has(>#boot)>:not(#boot){visibility:hidden}#boot{visibility:hidden;animation:boot-late 0s 8s forwards}@keyframes boot-late{to{visibility:visible}}</style>
+  <link rel="preload" as="image" href="./assets/dryray-logo.png">
   <link rel="stylesheet" href="./css/app.css">
   <link rel="stylesheet" href="./css/shell.css">
   <link rel="stylesheet" href="./css/flow.css">
@@ -56,7 +59,6 @@
 <div id="intro" class="intro hidden">
   <img src="./assets/dryray-logo.png" alt="DRYRAY" width="1600" height="344">
   <div class="intro-line" aria-hidden="true"><i></i></div>
-  <button type="button" id="introSkip" data-i18n="boot.skip"></button>
 </div>
 
 <header id="appbar" class="appbar">
@@ -143,7 +145,6 @@
       <a href="#/progress" data-route="progress" class="hex hex--ll">
         <svg class="ic" aria-hidden="true"><use href="#ic-chart"/></svg>
         <span class="hex-label" data-i18n="home.progress"></span>
-        <span class="wip" data-i18n="common.wip"></span>
       </a>
       <a href="#/duelis" data-route="duelis" class="hex hex--lr">
         <svg class="ic" aria-hidden="true"><use href="#ic-people"/></svg>
@@ -178,7 +179,6 @@
       <a href="#/rezultati" data-route="rezultati" class="hex hex--ll">
         <svg class="ic" aria-hidden="true"><use href="#ic-chart"/></svg>
         <span class="hex-label" data-i18n="home.results"></span>
-        <span class="wip" data-i18n="common.wip"></span>
       </a>
       <a href="#/aprikojums" data-route="aprikojums" class="hex hex--lr">
         <svg class="ic" aria-hidden="true"><use href="#ic-camera"/></svg>
@@ -204,6 +204,7 @@
 
       <div class="pane" data-pane="exercise">
         <ul class="ex-cards" id="prepExList"></ul>
+        <label class="field distance-field"><span data-i18n="dist.label"></span><select class="distance-select"><option value="" data-i18n="dist.none"></option></select></label>
         <h3 data-i18n="shots.count"></h3>
         <div class="choices" id="setupShotPresets" role="group" data-i18n-attr="aria-label:shots.count"><button type="button" data-n="3">3</button><button type="button" data-n="5">5</button><button type="button" data-n="10">10</button></div>
         <div class="custom-row">
@@ -220,6 +221,8 @@
         <h3 data-i18n="shooters.names"></h3>
         <div class="names" id="nameInputs"></div>
         <p class="hint" data-i18n="shooters.hint"></p>
+        <h3 data-i18n="grp.title"></h3>
+        <div id="groupBox"></div>
         <h3 data-i18n="setup.roster"></h3>
         <ol id="assignPreview" class="roster"></ol>
       </div>
@@ -228,9 +231,11 @@
         <h3 data-i18n="mode.question"></h3>
         <div class="choices" id="setupModeSeg" role="group" data-i18n-attr="aria-label:mode.question"><button type="button" data-m="auto" data-i18n="common.auto"></button><button type="button" data-m="manual" data-i18n="common.manual"></button></div>
         <p class="hint" id="modeHint"></p>
+        <div id="camTypeBlock">
         <h3 data-i18n="cams.type"></h3>
         <div class="choices" id="setupCamProfileSeg" role="group" data-i18n-attr="aria-label:cams.type"><button type="button" data-p="webcam" data-i18n="cams.webcam"></button><button type="button" data-p="ir" data-i18n="cams.ir"></button></div>
         <p class="hint" id="camProfileHint"></p>
+        </div>
         <h3 data-i18n="cams.count"></h3>
         <div class="choices" id="cameraChooser" role="group" data-i18n-attr="aria-label:cams.count"><button type="button" data-n="1">1</button><button type="button" data-n="2">2</button><button type="button" data-n="3">3</button><button type="button" data-n="4">4</button></div>
         <p class="hint" id="camCountHint"></p>
@@ -364,7 +369,7 @@
 <!-- ============ INFORMĀCIJAS UN KONTA LAPAS ============ -->
 <div id="info" class="page hidden">
   <main id="infoMain">
-    <h1 id="infoHeading" tabindex="-1"></h1>
+    <h1 id="infoHeading" class="sr-only" tabindex="-1"></h1>
     <div id="infoBody"></div>
   </main>
 </div>
@@ -487,8 +492,9 @@
 <div id="app" class="hidden" data-view="group">
   <div class="topbar topbar--app" role="region" aria-labelledby="appTitle">
     <div class="apphead">
-      <a class="brand" href="#/" data-route="" data-i18n-attr="aria-label:nav.homeLogo;title:nav.homeLogo"><img class="brand-mark" src="./assets/dr-mark.png" alt="DRYRAY" width="900" height="717"></a>
+      <a class="brand" href="#/" data-route="" data-i18n-attr="aria-label:nav.homeLogo;title:nav.homeLogo"><img class="brand-full" src="./assets/dryray-logo.png" alt="DRYRAY" width="1600" height="344"><img class="brand-mark" src="./assets/dr-mark.png" alt="DRYRAY" width="900" height="717"></a>
       <h1 id="appTitle" tabindex="-1"></h1>
+      <div class="choices feed-choice" id="feedHead" role="group" data-i18n-attr="aria-label:feed.label"><button type="button" data-feed="camera" data-i18n="feed.camera"></button><button type="button" data-feed="graphic" data-i18n="feed.graphic"></button></div>
     </div>
     <div class="actions">
       <button id="printTargetsBtn" type="button" data-i18n-attr="title:setup.printHint"><svg class="ic" aria-hidden="true"><use href="#ic-print"/></svg><span data-i18n="bar.targets"></span></button>
@@ -497,7 +503,7 @@
       <button id="backBtn" type="button"><svg class="ic" aria-hidden="true"><use href="#ic-back"/></svg><span id="backLabel"></span></button>
     </div>
   </div>
-  <div class="statusbar statusbar--app"><span class="status" id="appStatus" role="status"></span><button type="button" class="hidden" id="cvRetryBtn" data-i18n="aruco.retry"></button></div>
+  <div class="statusbar statusbar--app"><span class="status" id="appStatus" role="status"></span><span class="rotate-hint" data-i18n="win.rotate"></span><button type="button" class="hidden" id="cvRetryBtn" data-i18n="aruco.retry"></button></div>
 
   <section id="soloSide" class="solo-side" aria-labelledby="soloTitle">
     <h2 id="soloTitle"></h2>
@@ -505,17 +511,33 @@
     <label class="safe-check"><input type="checkbox" id="soloSafe"><span data-i18n="safety.confirm"></span></label>
     <button type="button" class="go" id="soloStart"></button>
     <button type="button" id="soloTest" data-i18n-attr="title:win.testTitle"></button>
+    <label class="field distance-field"><span data-i18n="dist.label"></span><select class="distance-select"><option value="" data-i18n="dist.none"></option></select></label>
+    <div id="soloCameras" class="camera-picks"></div>
+    <div class="together">
+      <h3 data-i18n="solo.together"></h3>
+      <div class="choices" id="soloTogether" role="group" data-i18n-attr="aria-label:solo.together"><button type="button" data-n="2">2</button><button type="button" data-n="3">3</button><button type="button" data-n="4">4</button></div>
+      <p class="hint" data-i18n="solo.togetherHint"></p>
+    </div>
+    <div class="choices feed-choice" id="feedSolo" role="group" data-i18n-attr="aria-label:feed.label"><button type="button" data-feed="camera" data-i18n="feed.camera"></button><button type="button" data-feed="graphic" data-i18n="feed.graphic"></button></div>
+    <div id="soloTestScore" class="test-score hidden">
+      <p><b id="testCount"></b> <span id="testSum"></span></p>
+      <div class="shot-strip" id="testChips"></div>
+      <ol id="testRows"></ol>
+    </div>
   </section>
 
   <section id="trainView" class="stage-split" aria-labelledby="trainShot">
     <div class="stage-target"><div id="trainTarget"></div><p class="count hidden" id="trainCount" aria-live="assertive"></p></div>
     <div class="stage-side">
+      <div class="choices feed-choice" id="feedTrain" role="group" data-i18n-attr="aria-label:feed.label"><button type="button" data-feed="camera" data-i18n="feed.camera"></button><button type="button" data-feed="graphic" data-i18n="feed.graphic"></button></div>
       <h2 id="trainShot"></h2>
       <div class="big-row"><div><span id="trainLabel"></span><b id="trainTotal">0</b></div><div id="trainLastBox"><span data-i18n="score.last"></span><b id="trainLast">—</b></div></div>
       <div class="shot-strip" id="trainChips"></div>
       <p class="status" id="trainNote" role="status"></p>
+      <p class="train-light" id="trainLight"></p>
       <button type="button" class="hidden" id="trainRetry" data-i18n="cam.retry"></button>
-      <div class="stage-actions"><button type="button" id="trainPause"></button><button type="button" class="danger" id="trainStop"></button></div>
+      <div class="stage-actions"><button type="button" id="trainPause"></button><button type="button" class="danger" id="trainStop"></button><button type="button" id="trainRestart" data-i18n="one.restart"></button></div>
+      <button type="button" class="page-full" data-page-full><svg class="ic" aria-hidden="true"><use href="#ic-full"/></svg><span data-i18n="menu.fullscreen"></span></button>
     </div>
   </section>
 
@@ -527,11 +549,20 @@
       <p class="hint hidden" id="resultFree" data-i18n="solo.freeNote"></p>
       <table class="result-table"><thead><tr><th scope="col" data-i18n="score.shot"></th><th scope="col" id="resultPointsHead" data-i18n="score.points"></th><th scope="col" data-i18n="score.time"></th></tr></thead><tbody id="resultRows"></tbody></table>
       <p id="resultTime"></p>
-      <div class="stage-actions"><button type="button" class="go" id="resultAgain" data-i18n="solo.again"></button><a class="btn-link" href="#/" data-route="" data-i18n="common.toStart"></a></div>
+      <p id="resultDistance" class="hidden"></p>
+      <p id="resultGroup" class="hidden"></p>
+      <p id="resultMissed" class="result-missed hidden"></p>
+      <div class="result-tools"><button type="button" id="resultReplay" data-i18n="solo.replay"></button><button type="button" id="resultTraces" aria-pressed="true"></button><button type="button" class="page-full" data-page-full><svg class="ic" aria-hidden="true"><use href="#ic-full"/></svg><span data-i18n="menu.fullscreen"></span></button></div>
+      <div class="stage-actions"><button type="button" class="go" id="resultAgain" data-i18n="solo.again"></button><a class="btn-link" href="#/vingrinajumi" data-route="vingrinajumi" data-i18n="solo.another"></a><a class="btn-link" href="#/progress" data-route="progress" data-i18n="hist.open"></a><a class="btn-link" href="#/" data-route="" data-i18n="common.toStart"></a></div>
     </div>
   </section>
 
   <main id="shooterGrid"></main>
+
+  <section id="rounds" class="rounds hidden" aria-labelledby="roundsTitle">
+    <header><h3 id="roundsTitle" data-i18n="rounds.title"></h3><button type="button" id="roundsClose" data-i18n="common.close"></button></header>
+    <div id="roundsBody"></div>
+  </section>
 
   <aside id="settingsPanel" class="drawer hidden" aria-labelledby="settingsTitle">
     <header class="drawer-head">
@@ -556,16 +587,20 @@
         <h3 data-i18n="set.guides"></h3>
         <button id="guidesBtn" type="button"></button>
         <p class="hint" data-i18n="set.guidesHint"></p>
+        <h3 data-i18n="feed.label"></h3>
+        <div class="choices feed-choice" id="feedSet" role="group" data-i18n-attr="aria-label:feed.label"><button type="button" data-feed="camera" data-i18n="feed.camera"></button><button type="button" data-feed="graphic" data-i18n="feed.graphic"></button></div>
+        <p class="hint" data-i18n="feed.hint"></p>
       </section>
 
       <section role="tabpanel" id="set-camera" aria-labelledby="tab-camera">
+        <div id="setCameras" class="camera-picks"></div>
         <h3 data-i18n="set.autocalib"></h3>
         <button id="autoCalibBtn" type="button" data-i18n="set.autocalibBtn"></button>
         <p class="status" id="autoCalibStatus" role="status" data-i18n="cal.intro"></p>
         <div class="field">
           <div class="field-top"><label for="exposure" data-i18n="set.exposure"></label><output for="exposure"><span id="expV">100</span>%</output></div>
           <input type="range" id="exposure" min="50" max="180" value="100" step="5">
-          <p class="hint" data-i18n="set.exposureHint"></p>
+          <p class="hint" id="exposureHint" data-i18n="set.exposureHint"></p>
         </div>
         <div class="field" id="irChannelField">
           <h3 data-i18n="set.irChannel"></h3>
@@ -603,6 +638,11 @@
           <h4 data-i18n="set.color"></h4>
           <div class="choices" id="colorSeg" role="group" data-i18n-attr="aria-label:set.color"><button type="button" data-c="any" data-i18n="set.any"></button><button type="button" data-c="red" data-i18n="set.red"></button><button type="button" data-c="green" data-i18n="set.green"></button></div>
         </div>
+        <div class="field" id="redBoostField">
+          <h4 data-i18n="set.redBoost"></h4>
+          <div class="choices" id="redBoostSeg" role="group" data-i18n-attr="aria-label:set.redBoost"><button type="button" data-r="on" data-i18n="win.on"></button><button type="button" data-r="off" data-i18n="win.off"></button></div>
+          <p class="hint" data-i18n="set.redBoostHint"></p>
+        </div>
         <div class="field">
           <div class="field-top"><label for="glareArea" data-i18n="set.brightZone"></label><output for="glareArea"><span id="glareAreaV">14</span>%</output></div>
           <input type="range" id="glareArea" min="5" max="30" value="14" step="1">
@@ -621,6 +661,7 @@
     <button id="pauseAllBtn" type="button" disabled></button>
     <button class="danger" id="stopAllBtn" type="button" disabled></button>
     <button id="restartAllBtn" type="button" disabled></button>
+    <button id="roundsBtn" class="hidden" type="button" data-i18n="rounds.open"></button>
   </section>
 </div>
 
@@ -630,6 +671,16 @@
 </footer>
 
 <div id="toasts" class="toasts" role="status" aria-live="polite" popover="manual"></div>
+
+<dialog id="calibDlg" class="dialog" aria-labelledby="calibTitle">
+  <h2 id="calibTitle" data-i18n="calib.title"></h2>
+  <p id="calibText"></p>
+  <p id="calibStatus" class="status" role="status"></p>
+  <div class="dialog-actions">
+    <button type="button" id="calibSkip" data-i18n="calib.skip"></button>
+    <button type="button" id="calibGo" class="go"></button>
+  </div>
+</dialog>
 
 <dialog id="confirmDlg" class="dialog" aria-labelledby="confirmTitle" aria-describedby="confirmText">
   <form method="dialog">

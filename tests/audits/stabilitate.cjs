@@ -11,6 +11,7 @@ const ONE = [{ x: 420, y: 20, w: 400 }];
 // opencv: 'ok' | 'off' (nav interneta); after: skripts pēc imitētās kameras; ctx: papildu konteksta iestatījumi.
 async function open(b, { vp = { width: 1366, height: 768 }, sheets = 1, opencv = 'ok', after, ctx = {} } = {}) {
   const c = await b.newContext({ viewport: vp, ...ctx });
+  await c.addInitScript(L.skipCalib);
   const net = { opencv, asked: [] };
   await c.route((u) => u.hostname !== '127.0.0.1', (r) => {
     net.asked.push(r.request().url());
@@ -148,7 +149,10 @@ ok('paziņojums ir virs pilnekrāna loga', await p.evaluate(() => document.query
     await count(k, 1); await k.evaluate(() => document.activeElement.blur());
     ok('tastatūra: „Sākt nodarbību” sasniedzams', await tab('#homeInstr .hex--go')); await k.keyboard.press('Enter');
     let steps = true;
-    for (let i = 0; i < 3; i++) { steps = await tab('#nextBtn') && steps; await k.keyboard.press('Enter'); }
+    for (let i = 0; i < 3; i++) {
+      if (i === 1) { steps = await tab('#nameInputs input') && steps; await k.keyboard.type('Anna Ozola'); }
+      steps = await tab('#nextBtn') && steps; await k.keyboard.press('Enter');
+    }
     ok('tastatūra: vedņa soļi', steps);
     await k.waitForSelector('#safetyDlg[open] #safetyOk:not([disabled])'); ok('tastatūra: drošību var apstiprināt', await tab('#safetyOk')); await k.keyboard.press('Enter');
     for (let i = 0; i < 4; i++) { await tab('#safetyChecks input:not(:checked)'); await k.keyboard.press('Space'); }
@@ -163,8 +167,9 @@ ok('paziņojums ir virs pilnekrāna loga', await p.evaluate(() => document.query
   },
 
   async mobilais(b) {
+    // Skārienekrāns ar grupas treniņu: planšete, jo telefonā instruktora vides nav (0.21.5).
     const phone = { hasTouch: true, isMobile: true, deviceScaleFactor: 2 };
-    const p = await open(b, { vp: { width: 390, height: 844 }, sheets: 2, ctx: phone });
+    const p = await open(b, { vp: { width: 820, height: 1180 }, sheets: 2, ctx: phone });
     await L.pane(p, 'shooters'); await p.waitForTimeout(500);
     ok('ievades lauks iPhone nepietuvina lapu', await p.$eval('#nameInputs input', (e) => parseFloat(getComputedStyle(e).fontSize)) >= 16);
     ok('pogas ir vismaz 44 px', await p.$$eval('button', (e) => e.filter((x) => x.checkVisibility()).every((x) => x.getBoundingClientRect().height >= 43.5)));
@@ -175,7 +180,7 @@ ok('paziņojums ir virs pilnekrāna loga', await p.evaluate(() => document.query
     await p.tap('#startAllBtn'); await phase(p, '^Šauj'); await p.waitForTimeout(400); await shot(p, 1);
     ok('skārienvadība: sērija un šāviens', await p.$$eval('.s-shots', (e) => e[1].textContent) === '1 / 5');
     ok('kopējās pogas vienmēr redzamas', await p.$eval('.global-controls', (e) => e.getBoundingClientRect().bottom <= innerHeight + 1));
-    await p.setViewportSize({ width: 844, height: 390 }); await p.waitForTimeout(300);
+    await p.setViewportSize({ width: 1180, height: 820 }); await p.waitForTimeout(300);
     ok('pagriežot ierīci, sērija turpinās', /^Šauj! 1/.test(await p.$$eval('.phase', (e) => e[1].textContent)) && await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await p.tap('#backBtn'); await p.tap('#confirmOk'); await p.waitForTimeout(200);
     ok('izvēlnē ekrāns drīkst nodzist', await p.evaluate(() => window.__wake.at(-1)) === 'izslēgts'); noErrors(p);

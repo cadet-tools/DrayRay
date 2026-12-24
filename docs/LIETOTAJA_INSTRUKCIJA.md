@@ -1,6 +1,6 @@
 # DRYRAY lietotāja instrukcija
 
-Versijai 0.20.1. [In English](USER_GUIDE.md)
+Versijai 0.23.1. [In English](USER_GUIDE.md)
 
 > Pirmajā reizē programma jautā, kas trenējas. Īsa instrukcija ir arī programmā: **Izvēlne → Palīdzība**.
 
@@ -16,7 +16,8 @@ DRYRAY galvenā daļa ir treniņš. Izglītības sadaļa ir saglabāta, bet izv�
 - Lieto tikai treniņa lāzeru ar zināmu, acīm drošu klasi.
 - Nekad nevērs lāzeru pret cilvēkiem, dzīvniekiem, spoguļiem vai citām spīdīgām virsmām.
 - IR lāzera stars nav redzams, tāpēc rīkojies ar to īpaši uzmanīgi.
-- Telpā nedrīkst būt īsta munīcija.
+- Pārliecinies, ka ierocis neizmanto īstu munīciju.
+- Telefonā ir pieejama tikai individuālā vide. Trenējoties kopā ar draugu, pagriez telefonu guļus: mērķi ir blakus un sērija sākas abiem ar vienu pogu.
 
 ## Kas vajadzīgs treniņam
 
@@ -52,11 +53,13 @@ Sadaļas ar žetonu **Izstrādē** vēl nestrādā; atverot tās, programma to p
 
 1. Spied **Trenēties**, lai atkārtotu pēdējo uzdevumu, vai **Vingrinājumi**, lai izvēlētos citu: Precizitāte 3, 5 vai 10, savs skaits (1–100) vai brīvais treniņš bez punktiem.
 2. Noskaties īso drošības animāciju un spied **Saprotu un apstiprinu**.
-3. Atļauj kameru un pavērs to tā, lai redzama visa lapa. Kad parādās **Kamera redz mērķi**, spied **Sākt**. Ja gribi, pirms tam spied **Pārbaudīt lāzeru**.
-4. Pēc atskaites 3, 2, 1 atskan garāks signāls, un var šaut. Ekrānā ir digitālais mērķis un punkti. **Pauze** aptur sēriju, **Pārtraukt** to beidz.
-5. Pēc pēdējā šāviena redzi punktus, trāpījumus un laikus. **Vēlreiz** atkārto to pašu uzdevumu, **Uz sākumu** aizver treniņu.
+3. Atļauj kameru un pavērs to tā, lai redzama visa lapa. Kad parādās **Kamera redz mērķi**, spied **Sākt**. Ja gribi, pirms tam spied **Pārbaudīt lāzeru**. Ja datoram ir vairākas kameras, īsto izvēlies sarakstā **Kamera**. Ja attēls ir melns, pārbaudi objektīva aizsegu un vai kameru nelieto cita programma.
+4. Pēc atskaites 3, 2, 1 atskan garāks signāls, un var šaut. Ekrānā ir kameras attēls ar mērķi un punkti; ar **Grafiskais** tā vietā redzi zīmētu mērķi. **Pauze** aptur sēriju, **Pārtraukt** to beidz, **Restartēt** sāk no jauna.
+5. Pēc pēdējā šāviena redzi punktus, trāpījumus, kustības līnijas, grupas izmēru un laikus. **Atskaņot šāvienus** parāda lāzera ceļu pēc šāviena. **Vēlreiz** atkārto to pašu uzdevumu, **Cits vingrinājums** atver sarakstu, **Uz sākumu** aizver treniņu.
 
-![Treniņš](ekranuznemumi/0.20_trenins.jpg)
+Ja treniņa laikā parādās, ka mērķis pazudis vai pakustējies, parādi kamerai visus četrus kodus; ja mērķis jāpārvieto sērijas laikā, spied **Pauze**, pārvieto, noturi mierā, līdz programma paziņo, ka kalibrācija atjaunota, un turpini. Kamēr mērķis kustas, šāvienus neieskaita. Lai trenētos ar draugu, starta ekrānā izvēlies **Trenēties kopā ar draugiem** un dalībnieku skaitu; katram vajag savu mērķi kamerā.
+
+![Treniņš](ekranuznemumi/0.21.1_trenins.jpg)
 
 ![Rezultāts](ekranuznemumi/0.20_rezultats.jpg)
 
@@ -65,11 +68,11 @@ Sadaļas ar žetonu **Izstrādē** vēl nestrādā; atverot tās, programma to p
 Instruktora sākumlapā spied **Sākt nodarbību**. Četros soļos izvēlies:
 
 1. **Vingrinājums:** uzdevums un šāvienu skaits.
-2. **Dalībnieki:** skaits un, ja gribi, vārdi vai segvārdi.
+2. **Dalībnieki:** skaits un katra vārds un uzvārds (obligāti; bez tiem nodarbība nesākas).
 3. **Aprīkojums:** automātiska vai manuāla mērķa noteikšana, kameras tips un skaits.
 4. **Drošība:** pēc animācijas apstiprini visus četrus punktus.
 
-Spied **Uz treniņu**. Kad pie katra vārda ir **Gatavs**, spied **Sākt visiem**. Sērijas laikā katra logā redzams digitālais mērķis. **Pārtraukt visiem** aptur visus uzreiz.
+Spied **Uz treniņu**. Kad pie katra vārda ir **Gatavs**, spied **Sākt visiem**. Sērijas laikā katra logā redzams kameras attēls vai, izvēloties **Grafiskais**, zīmēts mērķis. **Pārtraukt visiem** aptur visus uzreiz.
 
 | Poga | Taustiņš | Ko dara |
 |---|---|---|
@@ -84,14 +87,22 @@ Ja sērija vēl notiek, programma pirms rezultātu dzēšanas pārjautā.
 **Labi zināt**
 
 - Kamēr sērija notiek, programmas logam jābūt redzamam. Ja to paslēpj, sērija pati apstājas pauzē.
-- Individuālā sākumlapā rāda, cik treniņu un šāvienu bijis šonedēļ. Rezultātu vēstures vēl nav; ja rezultātu vajag saglabāt, uzņem ekrānattēlu.
+- Individuālā sākumlapā rāda, cik treniņu un šāvienu bijis šonedēļ. Visas sērijas ar punktiem ir sadaļā **Mans progress** (instruktoram **Rezultāti**): atver sēriju, lai redzētu mērķi un katra šāviena punktus un laiku. Vēsture glabājas tikai šajā ierīcē; to var izdzēst turpat.
+- Vēsturē ir grafiki (rezultāts laikā, grupējums, sērijas pa dienām un diennakts laiku, punktu sadalījums), filtri un šāvienu atskaņošana.
+- Instruktors sadaļā **Dalībnieki** var saglabāt grupas (vārdus pa rindām) un ar „Ielikt nākamos logos” mainīt šāvējus; **Rezultāti** tos salīdzina.
+- **Distance** izvēle sākuma ekrānā tikai pieraksta attālumu pie rezultāta.
+- Ja trenējas vairāki, pēc sērijas redzama **Rezultātu tabula** (telefonā poga „Tabula”) ar uzvarētāju un ātrāko trāpījumu.
+
+Grupas rezultātā katra šāvēja logā ir poga **Atskaņot**.
 
 ## 6. Iestatījumi treniņa laikā
 
 Poga **Iestatījumi** treniņa ekrāna augšā:
 
-- **Sērija:** šāvienu skaits un kodu norādes attēlā.
-- **Kamera:** auto kalibrācija un ekspozīcija. Auto kalibrāciju palaid pēc kameras novietošanas; tās laikā nelieto lāzeru un nestāvi priekšā mērķim.
+- **Sērija:** šāvienu skaits, kodu norādes un treniņa attēls (**Kamera / Grafiskais**).
+- **Sarkanais uz gaiša fona** („Papildu”; web kamera, sarkanais lāzers): uztver punktu arī pēc sarkanuma. Izslēdz, ja parādās viltus šāvieni.
+- **Kalibrēšana:** tiklīdz kamera redz mērķi, programma ekrāna vidū piedāvā kalibrēt gaismai. Tās laikā turi kameru un mērķi nekustīgi (telefonu noliec, netur rokā) un nešauj. Vari izvēlēties **Neveikt kalibrēšanu**.
+- **Kamera:** kameras izvēle, auto kalibrācija un ekspozīcija. Auto kalibrāciju palaid pēc kameras novietošanas; tās laikā nelieto lāzeru un nestāvi priekšā mērķim.
 - **Skaņa:** skaļums.
 - **Papildu:** uztveršanas sliekšņi. Maini tikai tad, ja šāvieni netiek ieskaitīti vai parādās viltus šāvieni.
 

@@ -113,3 +113,108 @@ Turklāt **neviena uztveršanas funkcija šajā versijā nav pārbaudīta ar īs
 - Sākotnējā versijā pēc sērijas arī bija tikai zīmētais mērķis. Kameras attēls rezultātā nekad nav bijis.
 - S1 un S2 radās 0.20.0, sekojot maketiem 11 un 17 (`docs/makets/`). Jaunā prasība ([produkta 3. sadaļa](DRYRAY_PRODUKTS.md), „Treniņa attēls”) ir jaunāka un ir pārāka par šiem maketiem.
 - Imitētā pārbaudē divi mērķi vienā kamerā ar mērķa platumu 370–400 pikseļi no 1280 neieskaitīja nevienu šāvienu **abās versijās**. Tas nav saskarnes maiņas radīts; iespējams, tā ir zināmā kļūda K1, bet cēlonis atsevišķi nav pārbaudīts.
+
+## 7. 02. posma nepilnības pēc Jāņa praktiskās pārbaudes (0.21.0, testa vide)
+
+2026-12-23. Jānis pārbaudīja Cloudflare testa vidi ar savu datoru un kameru. **Fiziskā pārbaude nav izturēta.**
+
+| Nr. | Jāņa konstatējums | Automātiskie testi tai pašā versijā | Ko dara 0.21.1 | Vēl jāpārbauda ar īstu kameru |
+|---|---|---|---|---|
+| J1 | Pirms BOOT animācijas uz brīdi parādās cits logs vai fragments | Izturēti: pārbaudīja tikai BOOT, ne brīdi pirms tā | Kamēr skripts nav gatavs, lapu nerāda; jauns tests ar aizkavētu skriptu | Vai testa vidē vairs nemirgo |
+| J2 | Kamera atpazīta pēc nosaukuma, bet video melns | Izturēti: imitētā kamera vienmēr dod attēlu | Melnu attēlu atpazīst, parāda iemeslus un web kamerai atgriež automātisko ekspozīciju; ļauj izvēlēties citu kameru | **Cēlonis nav zināms.** Iespējas: fiksētā ekspozīcija (tā bija jau sākotnējā versijā), kameru lieto cita programma, objektīva aizsegs, izvēlēta cita (piemēram, IR) kamera |
+| J3 | Nevar izvēlēties, kuru pieslēgto kameru lietot | Izturēti: izvēle bija tikai „Aprīkojums” lapā pēc „Atrast kameras”, un individuālajā ceļā to nemeklēja | Kameras saraksts starta lapā un „Iestatījumi” → „Kamera” | Vai sarakstā ir visas pieslēgtās kameras un pārslēgšana strādā |
+
+Automātiskie testi lieto imitētu kameru un pierāda tikai programmas gaitu. Tie neapliecina, ka īsta kamera dod attēlu vai ka trāpījumus uztver.
+
+B kategorijas funkcijas (S1–S8, S10, S13, T5, I5) un izvēle «Kamera / Grafiskais» ir atjaunotas 0.21.1, pārbaudītas tikai ar imitētu kameru.
+
+## 8. Jāņa praktiskā pārbaude ar web kameru (0.21.1, testa vide)
+
+2026-12-23. Web kamera Logi C270, sarkans lāzers, seši ekrānuzņēmumi. Fiziskā pārbaude **vēl nav izturēta**. ELP global shutter (IR) kamera vēl nav pārbaudīta.
+
+### Kas strādāja
+
+| Konstatējums | Piezīme |
+|---|---|
+| Kamera darbojas | J2 (melns video) neatkārtojās; 0.21.0 cēlonis nav noskaidrots |
+| Sarkano lāzeru uztver | |
+| „Kamera / Grafiskais” pārslēdzas | |
+| Kalibrācija „pagaidām ok” | |
+
+### Kas nestrādāja
+
+| Nr. | Jāņa konstatējums | Cēlonis (pēc koda un ekrānuzņēmumiem) | 0.21.2 |
+|---|---|---|---|
+| P1 | Pēc lāzera pārbaudes sērijā paliek testa punkti | Sagatavošanās punktus nenotīrīja | Labots |
+| P2 | Viena šāvēja skats nesakārtots | Platā ekrānā sānu kolonna bez platuma ierobežojuma | Labots |
+| P3 | Navigācija uzreiz met uz sākumu | Augšējā poga veda uz sākumlapu | Labots |
+| P4 | Šķiet, ka automātika un kameras iestatījumi (fons u.c.) nedarbojas | Ekspozīcijas slīdnis web kamerai ar fiksētu ekspozīciju neko nedara; „Rezerves” sliekšņi neietekmē galveno detektoru (K5, K6) | Slīdnis izslēgts un paskaidrots. Vai to padarīt strādājošu, jālemj |
+| P5 | Pēc auto kalibrācijas „Pārāk gaišs fons” | K4: aprēķinā `p95` ir 5. procentile, tāpēc slieksnis un ekspozīcijas mērķis ir nepareizi | Nav labots (maina uztveršanu) |
+| P6 | Individuāli nevar trenēties ar draugu | Vairāki šāvēji bija tikai instruktora vidē (S11) | Pievienots |
+| P7 | Kamerai pieslēdzoties nav ielādes joslas | | Pievienots |
+| P8 | Dzīvajā skatā nav trāpījumu numuru | | Pievienoti |
+| P9 | Pazūdot mērķim, to nerāda un paliek viltus forma | Tiek paturēta pēdējā homogrāfija | Brīdinājums un atzīmēta vecā robeža |
+| P10 | Pēc mērķa kustības jaunu kalibrāciju neaprēķina | Atskaites un sērijas laikā kalibrācija ir iesaldēta | Tikai brīdinājums; pārrēķins maina uztveršanu |
+| P11 | Nav pilna šāviena cikla animācijas, ir tikai līnija | Ieraksta tikai trāpījumu un līdz 1,2 s pēc tā | „Atskaņot šāvienus” rezultātā; ceļš pirms šāviena prasa izmaiņas dzinējā |
+
+„Viena kamera ņem vairākus mērķus” ir **uzslava**: tas strādā kā sākotnējā versijā, un tā jāsaglabā (Jānis, 2026-12-23).
+
+Versijā 0.21.4 labots P4, P5 un P10 (maina uztveršanu; Jāņa lēmums). Ar īstu kameru nav pārbaudīts.
+
+Ekrānuzņēmumā redzams arī 0 punktu šāviens kadra stūrī; vai tas ir viltus šāviens, nav apstiprināts.
+
+## 9. Jāņa telefona pārbaude (0.21.2, testa vide)
+
+2026-12-23. Jāņa telefons (iPhone, pārlūka ekrānuzņēmums). Vēl jāpārbauda ar īstu telefonu.
+
+| Nr. | Jāņa konstatējums | 0.21.3 |
+|---|---|---|
+| T1 | Galvenē nav pilnā logo | Labots |
+| T2 | Dizains nesakārtots; rezultātu pārskatam jāritina | Rezultāts kompaktāks |
+| T3 | Rāda izvēli starp web un global shutter kameru, lai gan telefonam ir savas kameras | Labots |
+| T4 | Individuālajā režīmā elementi pārklājas | Labots starta skatā |
+| T5 | Instruktora režīms ar vairākiem šāvējiem telefonā nav lietojams; vajag savienojumu ar datoru, telefons kā kamera | Nav darīts; [03. posms](uzdevumi/03_savienojums.md) |
+
+## 10. Jāņa telefona pārbaude (0.21.4, testa vide)
+
+2026-12-24. Ar īstu telefonu 0.21.5 vēl nav pārbaudīts.
+
+| Nr. | Jāņa konstatējums | 0.21.5 |
+|---|---|---|
+| U1 | Mērķi pakustinot, salāgošana lēna un par kustību neziņo; tiek tverti šāvieni, kad šablons nesakrīt | Paziņo uzreiz, nesakritībā šāvienus neieskaita, salāgo pēc 0,4 s miera |
+| U2 | Rezultātā punkts jātur, lai iekrāsotos; iezīmējas teksts | Labots: viens pieskāriens |
+| U3 | Auto kalibrācija gaismai nedarbojas telefonā | Kustībā mērītu rezultātu vairs nepielieto (ekrānā troksnis bija 119, slieksnis 140). Cēlonis secināts no ekrānuzņēmuma, ar iPhone nav apstiprināts. iPhone neļauj fiksēt ekspozīciju |
+| U4 | Iestatījumi jāatceras | Izvēles glabā pārlūkā; kameru atrod arī pēc nosaukuma. Kalibrācijas vērtības glabā tikai līdz pārlādei, jo tās atkarīgas no gaismas |
+| U5 | Web kamerai noklusējumā sarkanais lāzers | Labots |
+| U6 | Telefonā rezultāti svarīgāki par pogām | Tabula virs pogām |
+| K1 | „Telpā nav īstas munīcijas” nevar apgalvot | „Pārliecinies, ka ierocis neizmanto īstu munīciju” |
+| K2 | Kalibrāciju piedāvāt uzreiz, ar iespēju neveikt | Logs ekrāna vidū |
+
+ELP global shutter kamera vēl nav pārbaudīta.
+
+## 11. Jāņa telefona pārbaude (0.21.6, testa vide)
+
+2026-12-24. „Sarkanais uz gaiša fona” Jānis atzina par noderīgu; datora skats ir labs.
+
+| Nr. | Jāņa konstatējums | 0.21.7 |
+|---|---|---|
+| V1 | Telefonā diviem dalībniekiem katram savs logs un starts; jāritina | Viens kopīgs skats un vadība; guļus blakus |
+| V2 | Drošības logs guļus sadalīts un jāritina | Divās kolonnās, bez ritināšanas |
+| V3 | Rezultātā iekrāsot trāpīto apli (kā Mantis piemērā) | Iekrāso visus trāpītos gredzenus |
+| V4 | Vajag sēriju vēsturi un noderīgo no piemēriem | 0.22.0: vēsture ierīcē, tabula, uzvarētājs, numurēti garāmšāvieni, „Pielāgojas…”, distance |
+
+## 12. Jāņa izmēģinājums (0.22.0, testa vide)
+
+2026-12-24, dators un telefons.
+
+| Nr. | Konstatējums | 0.23.0 |
+|---|---|---|
+| H1 | Datorā ne visur pilns logo | Datorā pilns logo visās galvenēs |
+| H2 | Vēsture telefonā nepārskatāma, pazudušas kolonnas | Tabula paliek tabula |
+| H3 | Pēc dueļa nevar atvērt tabulu | Poga palika neaktīva pēc atgriešanās; salabots. Tabulā arī mērķi blakus, uzvarētie raundi, vidējais |
+| H4 | Animācijā un pie izvēlēta šāviena visi apļi uzreiz | Gredzeni parādās pa vienam; izvēlētam šāvienam tikai savs |
+| H5 | Vēsturē nav atskaņošanas, grafiku un analīzes | Pievienots, arī „Rezultāti” instruktoram ar filtriem |
+| H6 | Vajag dalībnieku grupas | Grupas „Dalībnieki” lapā |
+| H7 | Telefonā sērija ar 0 punktiem un līnijām lapas malās | Viltus šāvieni uz kodiem, kamerai kustoties; tagad tādus neieskaita. Ar īstu telefonu jāpārbauda |
+| H8 | QR anketa dalībniekiem | Ierakstīta [03. posmā](uzdevumi/03_savienojums.md) |
+

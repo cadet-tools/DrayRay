@@ -189,7 +189,7 @@ export function tryCreateAutoCalibration(markers, config) {
 // Katra marķiera 4 stūru MODEĻA koordinātes mērķa plaknē (vienībās 0..1 / 0..aspect).
 // ArUco atgriež stūrus secībā [TL, TR, BR, BL] marķiera paša rāmī, un visi marķieri
 // ir izdrukāti vertikāli, tāpēc šī secība atbilst plaknes stūriem.
-function markerModelCorners(layout) {
+export function markerModelCorners(layout) {
   const margin = layout.pageMarginMm;
   const mk = layout.markerSizeMm;
   const spanX = layout.markerSpanXmm; // mm uz vienību (gan X, gan Y vienāds mērogs)

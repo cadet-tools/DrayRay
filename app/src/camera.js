@@ -78,9 +78,15 @@ export class CameraController {
     this.track = null;            // aktīvais video celiņš (īstai ekspozīcijas vadībai)
     this.manualLocked = false;    // vai izdevās fiksēt īsto ekspozīciju (nevis tikai programmatūras gain)
     this.camCaps = null;          // track.getCapabilities() rezultāts
+    this.baseExposure = null;     // fiksētā ekspozīcija (0..1 no diapazona), pret kuru darbojas slīdnis
+    this.exposureScale = 1;
     this._markerSmooth = new Map();
     this.markersFrame = 0;
     this.motionLevel = 0;
+    this.dark = false;            // attēls ir melns (kamera aizsegta, aizņemta vai par īsa ekspozīcija)
+    this._darkSince = null;
+    this._released = false;       // ekspozīcija jau atgriezta uz automātisko
+    this._frameNo = 0;
   }
 
   _markerMotion(raw) {
@@ -180,7 +186,11 @@ export class CameraController {
     try {
       await track.applyConstraints({ advanced: [adv] });
       this.manualLocked = !!adv.exposureMode && adv.exposureMode === 'manual';
-      if (this.manualLocked) this.exposureGain = 1;
+      if (this.manualLocked) {
+        this.exposureGain = 1;
+        this.baseExposure = adv.exposureTime != null ? exposureLevel : null;
+        this.exposureScale = 1;
+      }
       return true;
     } catch (_) {
       return false;
@@ -200,10 +210,23 @@ export class CameraController {
       await track.applyConstraints({ advanced: [{ exposureMode: 'manual', exposureTime: t }] });
       this.manualLocked = true;
       this.exposureGain = 1;
+      this.baseExposure = level;
+      this.exposureScale = 1;
       return true;
     } catch (_) {
       return false;
     }
+  }
+
+  // Web kameras ekspozīcijas slīdnis, kad ekspozīcija ir fiksēta: maina īsto ekspozīcijas laiku
+  // pret fiksēto vērtību (1 = tā pati). Ja slīdnis nav kustināts, kamerai neko nesūta.
+  async setExposureScale(scale) {
+    if (!this.manualLocked || this.baseExposure == null || scale === this.exposureScale) return false;
+    const base = this.baseExposure;
+    const done = await this.setRealExposureFraction(base * scale);
+    this.baseExposure = base;
+    if (done) this.exposureScale = scale;
+    return done;
   }
 
   get supportsRealExposure() {
@@ -221,6 +244,13 @@ export class CameraController {
 
   async start(deviceId) {
     this.requestedDeviceId = deviceId || null;
+    this.markers = [];
+    this.frameData = null;
+    this._markerSmooth.clear();
+    this.manualLocked = false;
+    this.dark = false;
+    this._darkSince = null;
+    this._released = false;
     const constraints = {
       video: { width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 60 } }
     };
@@ -337,9 +367,49 @@ export class CameraController {
     return this.frameData;
   }
 
-  // Palaiž ArUco detektēšanu augstākā izšķirtspējā, atjauno this.markers.
-  detectMarkers(reader) {
-    if (!this.ready) return { ready: false, markers: [], error: 'kamera nav gatava' };
+  // Melna attēla pārbaude: ik 15. kadrs, retināti pikseļi. Uztveršanu tā nemaina.
+  // Atgriež true, ja stāvoklis „melns attēls” tikko mainījies.
+  checkDark(now = performance.now()) {
+    if (!this.frameData || this._frameNo++ % 15) return false;
+    const d = this.frameData.data;
+    let max = 0, sum = 0, n = 0;
+    for (let i = 0; i < d.length; i += 64) {
+      const v = Math.max(d[i], d[i + 1], d[i + 2]);
+      if (v > max) max = v;
+      sum += v; n++;
+    }
+    const black = max < 60 && sum / n < 12;
+    if (!black) this._darkSince = null; else this._darkSince ??= now;
+    const dark = black && now - this._darkSince >= 1500;
+    if (dark === this.dark) return false;
+    this.dark = dark;
+    return true;
+  }
+
+  // Ja attēls ir melns un ekspozīciju fiksējām mēs (vai cita programma), atgriež automātisko.
+  // Tikai web kamerai: IR kamerai ar filtru tumšs attēls ir normāls.
+  async releaseExposure() {
+    const modes = this.camCaps?.exposureMode;
+    if (this._released || this.profile === 'ir' || !modes?.includes('continuous')) return false;
+    this._released = true;
+    const adv = { exposureMode: 'continuous' };
+    if (this.camCaps.whiteBalanceMode?.includes('continuous')) adv.whiteBalanceMode = 'continuous';
+    try {
+      await this.track.applyConstraints({ advanced: [adv] });
+      this.manualLocked = false;
+      this._darkSince = null;
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  // Marķieri tieši šajā brīdī, bez nogludināšanas (this.markers nemaina).
+  markersNow() {
+    return this._reader && this.ready ? this._detect(this._reader).markers || [] : [];
+  }
+
+  _detect(reader) {
     const vw = this.video.videoWidth;
     const vh = this.video.videoHeight;
     const aw = Math.min(this.config.arucoProcessWidth, vw);
@@ -350,7 +420,14 @@ export class CameraController {
     }
     const imageData = this._readFrame(this.arucoCtx, this.arucoCanvas);
     this.arucoCtx.putImageData(imageData, 0, 0);
-    const res = reader.detect(this.arucoCanvas, 1 / aw, 1 / ah);
+    return reader.detect(this.arucoCanvas, 1 / aw, 1 / ah);
+  }
+
+  // Palaiž ArUco detektēšanu augstākā izšķirtspējā, atjauno this.markers.
+  detectMarkers(reader) {
+    if (!this.ready) return { ready: false, markers: [], error: 'kamera nav gatava' };
+    this._reader = reader;
+    const res = this._detect(reader);
     if (res.ready) {
       const motion = this._markerMotion(res.markers);
       this.motionLevel = this.motionLevel

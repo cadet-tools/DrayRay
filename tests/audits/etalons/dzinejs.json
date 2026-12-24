@@ -170,8 +170,10 @@
   ["hit",116,3828,0.509991,0.739825],
   ["solis",139,"done"]
 ]},
-"web: automātiskā kalibrācija": {"frames": 41, "state": "idle", "diag": 3947485725, "shots": [[7,3.652,1],[5,0.396,1]], "events": [
-  ["solis",10,"[{\"colorMode\":\"any\",\"deltaMargin\":18,\"exposure\":100,\"glareArea\":14,\"glareContrast\":15,\"maskThr\":191,\"spotSize\":18,\"threshold\":90},[\"cal.lock\",\"cal.measure\",\"cal.doneSoft\"]]"],
+"web: automātiskā kalibrācija": {"frames": 41, "state": "idle", "diag": 2928154674, "shots": [[10,3.256,1],[7,0.396,1],[5,0.396,1]], "events": [
+  ["solis",10,"[{\"colorMode\":\"any\",\"deltaMargin\":18,\"exposure\":100,\"glareArea\":14,\"glareContrast\":15,\"maskThr\":203,\"spotSize\":18,\"threshold\":202},[\"cal.lock\",\"cal.measure\",\"cal.doneSoft\"]]"],
+  ["hit",11,3421,0.50254,0.759974,"tests"],
+  ["trace",12,3454,0.50254,0.759974],
   ["hit",23,3817,0.651577,0.734746,"tests"],
   ["trace",24,3850,0.651577,0.734746],
   ["hit",35,4213,0.502499,1.002062,"tests"],
@@ -193,8 +195,9 @@
   ["hit",117,3861,0.509991,0.739825],
   ["solis",139,"done"]
 ]},
-"IR: automātiskā kalibrācija": {"frames": 41, "state": "idle", "diag": 1894531208, "shots": [[7,3.685,1],[5,0.396,1]], "events": [
-  ["solis",10,"[{\"colorMode\":\"any\",\"deltaMargin\":18,\"exposure\":100,\"glareArea\":14,\"glareContrast\":15,\"maskThr\":191,\"spotSize\":14,\"threshold\":90},[\"cal.lock\",\"cal.measure\",\"cal.doneSoft\"]]"],
+"IR: automātiskā kalibrācija": {"frames": 41, "state": "idle", "diag": 3354806356, "shots": [[10,3.289,1],[7,0.396,1],[5,0.396,1]], "events": [
+  ["solis",10,"[{\"colorMode\":\"any\",\"deltaMargin\":18,\"exposure\":100,\"glareArea\":14,\"glareContrast\":15,\"maskThr\":203,\"spotSize\":14,\"threshold\":202},[\"cal.lock\",\"cal.measure\",\"cal.doneSoft\"]]"],
+  ["hit",12,3454,0.50254,0.759974,"tests"],
   ["hit",24,3850,0.651577,0.734746,"tests"],
   ["hit",36,4246,0.502499,1.002062,"tests"]
 ]},

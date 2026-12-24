@@ -79,6 +79,7 @@ export function drawShotTraces(ctx, shots, toPx, options = {}) {
     if (!trace || !trace.length) return;
 
     const hi = i === highlightIndex;
+    ctx.globalAlpha = highlightIndex >= 0 && !hi ? 0.15 : 1;
     const miss = !shot.score;
     const col = _traceColors(hi, miss);
     const start = toPx(trace[0].u, trace[0].v);
@@ -217,6 +218,21 @@ function drawPageSheet(ctx, layout, config) {
   ctx.stroke();
 }
 
+// Iekrāso visu mērķa apli (gredzenu), kurā trāpīts; izceltā šāviena apli spēcīgāk.
+function drawHitRings(ctx, layout, config, shots, highlightIndex) {
+  const step = layout.Rpx * config.ringStep / config.outerRadius;
+  const hi = shots[highlightIndex]?.score;
+  const shown = highlightIndex >= 0 ? [hi] : shots.map((s) => s.score);
+  for (const score of new Set(shown.filter(Boolean))) {
+    const outer = step * (config.rings - score + 1);
+    ctx.beginPath();
+    ctx.arc(layout.cx, layout.cy, outer, 0, Math.PI * 2);
+    if (score < config.rings) ctx.arc(layout.cx, layout.cy, outer - step, 0, Math.PI * 2, true);
+    ctx.fillStyle = score === hi ? 'rgba(255,59,48,.55)' : 'rgba(31,155,255,.42)';
+    ctx.fill();
+  }
+}
+
 function drawShotMarker(ctx, p, shot, index, options) {
   const { dot, isHi, showOrder } = options;
   const miss = !shot.score;
@@ -253,7 +269,7 @@ function drawShotMarker(ctx, p, shot, index, options) {
     ctx.font = `bold ${Math.max(8, dot * (isHi ? 1.15 : 1))}px Inter, sans-serif`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText(miss ? '0' : String(index + 1), p.x, p.y);
+    ctx.fillText(String(index + 1), p.x, p.y);
   }
 }
 
@@ -275,10 +291,11 @@ export function drawDigitalTarget(ctx, canvas, shots, config, options = {}) {
   ctx.fillRect(0, 0, W, Hh);
 
   drawPageSheet(ctx, layout, config);
+  drawHitRings(ctx, layout, config, shots, highlightIndex);
 
   if (showTraces) drawShotTraces(ctx, shots, toPx, { highlightIndex });
 
-  if (connect && shots.length > 1) {
+  if (connect && shots.length > 1 && highlightIndex < 0) {
     ctx.strokeStyle = 'rgba(54,211,153,.55)';
     ctx.lineWidth = 1.5;
     ctx.beginPath();
@@ -294,7 +311,9 @@ export function drawDigitalTarget(ctx, canvas, shots, config, options = {}) {
   shots.forEach((shot, index) => {
     const p = toPx(shot.u, shot.v);
     const isHi = index === highlightIndex;
+    ctx.globalAlpha = highlightIndex >= 0 && !isHi ? 0.25 : 1;
     drawShotMarker(ctx, p, shot, index, { dot, isHi, showOrder });
+    ctx.globalAlpha = 1;
     positions.push({ x: p.x, y: p.y, r: (isHi ? dot * 1.6 : dot) + dot * 0.5 });
   });
 

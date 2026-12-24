@@ -7,7 +7,7 @@ import { readShotCount } from '../menu.js';
 import { weekSummary } from '../results.js';
 import { h } from '../shell/dom.js';
 
-export const WIP_ROUTES = ['izaicinajums', 'pamatkurss', 'progress', 'duelis', 'rezultati'];
+export const WIP_ROUTES = ['izaicinajums', 'pamatkurss', 'duelis'];
 
 export const exerciseName = (ex, shots) => t(`ex.${ex.id}`, { n: shots });
 

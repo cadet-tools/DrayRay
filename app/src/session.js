@@ -2,7 +2,7 @@ import { TARGET_CONFIG, CAMERA_PROFILES } from './config.js';
 import { el } from './dom.js';
 import { confirmAction, setStatus, toast } from './ui.js';
 import { put } from './i18n.js';
-import { CameraController } from './camera.js';
+import { CameraController, listVideoInputs } from './camera.js';
 import { OpenCVArucoReader, opencvState } from './aruco-opencv.js';
 import { Shooter } from './shooter.js';
 import { audio } from './audio.js';
@@ -19,6 +19,7 @@ export class Session {
     this.settings = {
       cameraProfile: this.cameraProfile,
       colorMode: 'any',
+      redBoost: true, // sarkanā lāzera uztveršana arī pēc sarkanuma (tikai web kamera)
       threshold: TARGET_CONFIG.laserThreshold,
       refractory: TARGET_CONFIG.refractoryMs,
       brightMask: false,
@@ -68,7 +69,11 @@ export class Session {
   // Atgriež false, ja sesija aizvērta, kamēr kameras vēl ieslēdzās.
   async start() {
     // Kamēr kameras slēdzas iekšā, neredz iepriekšējā treniņa logus un nevar neko sākt.
-    el('shooterGrid').replaceChildren();
+    const loading = document.createElement('div');
+    loading.className = 'cam-loading cam-loading--grid';
+    loading.innerHTML = '<span data-i18n="cam.waiting"></span><i aria-hidden="true"></i>';
+    put(loading.firstChild, 'cam.waiting');
+    el('shooterGrid').replaceChildren(loading);
     this._updateGlobalButtons();
     await this._createCameras();
     if (this._closed) return false;
@@ -95,7 +100,13 @@ export class Session {
         cam.onChange = () => this._onCameraChange();
         byDevice.set(key, cam);
         this.cameras.push(cam); // pirms start(), lai teardown() to vienmēr var izslēgt
-        const ok = await cam.start(devId);
+        let ok = await cam.start(devId);
+        // Pārlūks (īpaši telefonā) var mainīt kameras identifikatoru: meklē to pašu pēc nosaukuma.
+        if (!ok && devId && cam.error === 'cam.missing') {
+          const label = this.setup.cameraLabels?.[slot];
+          const same = label && (await listVideoInputs()).find((d) => d.label === label && d.deviceId);
+          ok = await cam.start(same ? same.deviceId : null);
+        }
         if (ok) await this._lockIrExposure(cam);
       }
       this.cameraBySlot[slot] = cam;
@@ -134,6 +145,30 @@ export class Session {
     }
   }
 
+  // Cita kamera tajā pašā vietā. Notiekošā sērijā nemaina; mērķi jānosaka no jauna.
+  async switchCamera(cam, deviceId) {
+    if (this._closed || this.isBusy || cam.retrying) return false;
+    const mine = this.shooters.filter((s) => s.camera === cam);
+    mine.forEach((s) => { if (s.isArmed) s.restart(); });
+    cam.retrying = true;
+    setStatus(el('appStatus'), 'status.reconnecting');
+    try {
+      const ok = await cam.start(deviceId);
+      if (this._closed) return false;
+      if (ok) {
+        await this._lockIrExposure(cam);
+        this.setCameraExposure(this.settings.cameraExposure);
+      }
+      return ok;
+    } finally {
+      cam.retrying = false;
+      if (!this._closed) {
+        mine.forEach((s) => { s._recalibrate(); s.onCameraChange(); });
+        this.refreshStatus();
+      }
+    }
+  }
+
   // Vai notiek sērija, kuras rezultātus vēl var pazaudēt.
   get isBusy() { return this.shooters.some((s) => s.isActive); }
 
@@ -144,6 +179,9 @@ export class Session {
     const count = (key) => list.filter((s) => s[key]).length;
     const bad = this.cameras.find((c) => c.error);
     if (bad) return [bad.retrying ? 'status.reconnecting' : bad.error, bad.retrying ? '' : 'bad'];
+    if (this.cameras.some((c) => c.dark)) return ['cam.black', 'bad'];
+    const problem = list.find((s) => s.targetProblem);
+    if (problem) return [problem.targetProblem === 'moved' ? 'status.targetMoved' : 'status.targetLost', 'bad'];
     if (count('isPaused')) return ['status.paused', 'warn'];
     const done = count('isDone');
     if (count('isLive')) return done ? ['status.liveDone', 'live', { n: done, of }] : ['status.live', 'live'];
@@ -233,6 +271,10 @@ export class Session {
     this.settings.colorMode = this.cameraProfile === 'ir' ? 'any' : c;
   }
 
+  setRedBoost(on) {
+    this.settings.redBoost = on;
+  }
+
   setIrChannel(mode) {
     this.settings.irChannel = mode;
     this.cameras.forEach((c) => c.setIrChannel(mode));
@@ -257,7 +299,10 @@ export class Session {
       });
     } else {
       const gain = Math.max(0.5, Math.min(1.8, percent / 100));
-      this.cameras.forEach((c) => c.setExposureGain(gain));
+      this.cameras.forEach((c) => {
+        c.setExposureGain(gain);
+        c.setExposureScale?.(percent / 100);
+      });
     }
     this.shooters.forEach((s) => s.render());
   }
@@ -278,8 +323,13 @@ export class Session {
     this.settings.deltaMargin = Math.max(0, Math.round(v));
   }
 
+  // Fiksētu ekspozīciju bez maināma ekspozīcijas laika slīdnis mainīt nevar.
+  get exposureFixed() { return this.cameraProfile !== 'ir' && this.cameras.some((c) => c.manualLocked && !c.supportsRealExposure); }
+
   async autoCalibrateCamera(onStatus) {
-    return runAutoCalibration(this, onStatus);
+    const mark = (on) => this.shooters.forEach((s) => { s.autoCalibrating = on; s.render(); });
+    mark(true);
+    try { return await runAutoCalibration(this, onStatus); } finally { mark(false); }
   }
 
   // Detektēšanas slīdņi atpakaļ uz izvēlētā kameras tipa noklusējumu.
@@ -287,7 +337,8 @@ export class Session {
     const o = (CAMERA_PROFILES[this.cameraProfile] || {}).overrides || {};
     const def = (key, base) => o[key] ?? base;
     Object.assign(this.settings, {
-      colorMode: def('colorMode', 'any'),
+      colorMode: def('colorMode', 'any'), // web kamerai profils dod 'red'
+      redBoost: true,
       threshold: def('threshold', TARGET_CONFIG.laserThreshold),
       refractory: TARGET_CONFIG.refractoryMs,
       glareAreaLimit: def('glareAreaLimit', TARGET_CONFIG.glareAreaLimit),
@@ -307,6 +358,7 @@ export class Session {
   startAll() {
     if (!this.shooters.length) return; // kameras vēl ieslēdzas
     this.stopAnnounced = false;
+    if (!this.isBusy) this.setId = Date.now().toString(36);
     const ready = this.shooters.filter((s) => s.armForGroupCountdown());
     if (!ready.length) {
       if (this.isBusy) return; // treniņš jau notiek
@@ -362,6 +414,7 @@ export class Session {
 
   restartAll() {
     this.stopAnnounced = false;
+    this.setId = Date.now().toString(36);
     this.groupCountdownToken += 1;
     this.shooters.forEach((s) => s.restart());
     this.refreshStatus();
@@ -402,6 +455,9 @@ export class Session {
     for (const cam of this.cameras) {
       if (!cam.ready) continue;
       cam.grab();
+      if (cam.checkDark() && cam.dark && !this.isBusy) {
+        cam.releaseExposure().then((done) => { if (done && !this._closed) this.setCameraExposure(this.settings.cameraExposure); });
+      }
       const needsAruco = this.shooters.some((s) => s.camera === cam && s.mode === 'auto');
       if (needsAruco) {
         const motion = cam.motionLevel || 0;
@@ -417,7 +473,7 @@ export class Session {
     for (const s of this.shooters) s.update();
 
     // Mērķis atrasts vai pazudis: statusu atjauno tikai tad, ja kāds stāvoklis mainījies.
-    const states = this.shooters.map((s) => s.state + s.mode).join() + opencvState();
+    const states = this.shooters.map((s) => s.state + s.mode + s.camera.dark + s.targetProblem).join() + opencvState();
     if (states !== this._shownStates) { this._shownStates = states; this.refreshStatus(); }
   }
 }

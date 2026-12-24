@@ -7,9 +7,10 @@ import { t, put, putRaw, putAttr, onLang } from './i18n.js';
 import { cameraSupported, listVideoInputs, primePermissions } from './camera.js';
 import { audio } from './audio.js';
 import { assignCameraSlots, assignTargets, usedCameraCount } from './assign.js';
-import { cleanName, NAME_MAX } from './storage.js';
+import { cleanName, isFullName, NAME_MAX } from './storage.js';
 import { SHOOTER_COLORS } from './shooter.js';
 import { byShots, exercise } from './exercises.js';
+import { groupPanel } from './flow/groups.js';
 
 export const STEPS = ['exercise', 'shooters', 'equip', 'safety'];
 const HEADINGS = { exercise: 'prep.qExercise', shooters: 'prep.qShooters', equip: 'prep.qEquip', safety: 'prep.qSafety' };
@@ -68,6 +69,17 @@ export class Menu {
       state[key] = cast(v);
       this.sync();
     });
+    this.groups = groupPanel({
+      state,
+      onNames: (names) => {
+        names.forEach((n, i) => {
+          state.names[i] = n;
+          this.nameInputs[i].querySelector('input').value = n;
+        });
+        if (names.length) state.shooterCount = names.length;
+        this.sync();
+      }
+    });
     pick('shooterChooser', 'n', 'shooterCount');
     pick('cameraChooser', 'n', 'cameraCount');
     onChoice('setupShotPresets', 'n', (v) => { audio.click(); this.setShots(Number(v)); });
@@ -95,6 +107,20 @@ export class Menu {
     this.state.exercise = byShots(n);
     this.sync();
   }
+
+  // Atzīmē un atgriež pirmo logu, kuram trūkst vārda un uzvārda; -1, ja netrūkst.
+  checkNames() {
+    let first = -1;
+    this.nameInputs.forEach((row, i) => {
+      const input = row.querySelector('input');
+      const missing = i < this.state.shooterCount && !isFullName(this.state.names[i]);
+      input.setAttribute('aria-invalid', String(missing));
+      if (missing && first < 0) first = i;
+    });
+    return first;
+  }
+
+  focusName(i) { this.nameInputs[i].querySelector('input').focus(); }
 
   get safetyDone() { return [...el('safetyChecks').querySelectorAll('input')].every((x) => x.checked); }
   get safetyCount() { return [...el('safetyChecks').querySelectorAll('input')].filter((x) => x.checked).length; }
@@ -144,6 +170,7 @@ export class Menu {
   sync() {
     const s = this.state;
     markChoice(el('shooterChooser'), 'n', s.shooterCount);
+    this.groups.draw();
     markChoice(el('cameraChooser'), 'n', s.cameraCount);
     markChoice(el('setupShotPresets'), 'n', s.shotCount);
     markChoice(el('setupModeSeg'), 'm', s.detectionMode);
@@ -187,6 +214,7 @@ export class Menu {
       putAttr(input, 'aria-label', 'shooters.nameLabel', { n: i + 1 });
       input.addEventListener('input', () => {
         this.state.names[i] = cleanName(input.value);
+        if (input.getAttribute('aria-invalid') === 'true' && isFullName(input.value)) input.setAttribute('aria-invalid', 'false');
         this._renderRoster();
         this.onChange();
       });

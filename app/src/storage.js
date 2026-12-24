@@ -4,7 +4,7 @@
 
 import { TASK_IDS } from './edu/tasks.js';
 import { OWN_MAX } from './edu/questions.js';
-import { EXERCISES } from './exercises.js';
+import { DISTANCES, EXERCISES } from './exercises.js';
 
 const EXERCISE_IDS = EXERCISES.filter((x) => !x.wip).map((x) => x.id);
 
@@ -16,13 +16,16 @@ const one = (v, list) => (list.includes(v) ? v : undefined);
 const obj = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? v : {});
 const compact = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined));
 
-export const NAME_MAX = 20;
+export const NAME_MAX = 60;
 export const cleanName = (v) => (typeof v === 'string' ? v.replace(/\s+/g, ' ').trim().slice(0, NAME_MAX) : '');
+// Instruktora nodarbībā obligāts vārds un uzvārds: vismaz divi vārdi.
+export const isFullName = (v) => cleanName(v).split(' ').filter((w) => /\p{L}/u.test(w)).length >= 2;
 
 function cleanPanel(p) {
   const s = obj(p);
   return compact({
     colorMode: one(s.colorMode, ['any', 'red', 'green']),
+    redBoost: typeof s.redBoost === 'boolean' ? s.redBoost : undefined,
     irChannel: one(s.irChannel, ['auto', 'green', 'min', 'max']),
     threshold: num(s.threshold, 100, 255),
     refractory: num(s.refractory, 80, 800),
@@ -40,6 +43,8 @@ export function cleanSaved(raw) {
     ...compact({ role: one(r.role, ['solo', 'instructor']) }),
     setup: compact({
       exercise: one(s.exercise, EXERCISE_IDS),
+      distance: one(s.distance, DISTANCES),
+      groupName: cleanName(s.groupName) || undefined,
       shooterCount: int(s.shooterCount, 1, 4),
       cameraCount: int(s.cameraCount, 1, 4),
       shotCount: int(s.shotCount, 1, 100),
@@ -48,12 +53,16 @@ export function cleanSaved(raw) {
       deviceIds: Array.isArray(s.deviceIds)
         ? s.deviceIds.slice(0, 4).map((d) => (typeof d === 'string' ? d : null))
         : undefined,
+      cameraLabels: Array.isArray(s.cameraLabels)
+        ? s.cameraLabels.slice(0, 4).map((d) => (typeof d === 'string' ? d.slice(0, 120) : ''))
+        : undefined,
       names: Array.isArray(s.names) ? s.names.slice(0, 4).map(cleanName) : undefined
     }),
     ui: compact({
       volume: num(u.volume, 0, 100),
       muted: typeof u.muted === 'boolean' ? u.muted : undefined,
       guides: typeof u.guides === 'boolean' ? u.guides : undefined,
+      feed: one(u.feed, ['camera', 'graphic']),
       appMode: one(u.appMode, ['training', 'edu'])
     }),
     // Izglītība: tikai izvēles, nekad skolēnu rezultāti. Aktivitātes glabā edu/library.js.

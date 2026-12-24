@@ -1,0 +1,173 @@
+// Vēsture un analīze („Mans progress” un instruktora „Rezultāti”). Rāda tikai šajā ierīcē
+// saglabātās sērijas; visus skaitļus rēķina no tām.
+import { TARGET_CONFIG } from '../config.js';
+import { exercise } from '../exercises.js';
+import { getLang, num, t } from '../i18n.js';
+import { loadPrivacy } from '../data/profile.js';
+import { clearResults, listResults } from '../results.js';
+import { groupStats } from '../scoring.js';
+import { h, link } from '../shell/dom.js';
+import { barChart, lineChart } from './charts.js';
+import { exerciseName } from './home.js';
+import { compareView } from './rounds.js';
+import { targetSvg } from './targetSvg.js';
+
+const PAGE = 20;
+const locale = () => (getLang() === 'lv' ? 'lv-LV' : 'en-GB');
+const when = (time) => new Date(time).toLocaleString(locale(), { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+const day = (time) => new Date(time).toLocaleDateString(locale(), { day: '2-digit', month: '2-digit' });
+const name = (r) => (exercise(r.exercise) ? exerciseName(exercise(r.exercise), r.shots.length) : r.exercise);
+const max = (r) => r.shots.length * TARGET_CONFIG.rings;
+const points = (r) => `${r.total} / ${max(r)}`;
+const percent = (r) => (r.total / max(r)) * 100;
+const average = (list) => (list.length ? list.reduce((s, x) => s + x, 0) / list.length : 0);
+const exKey = (r) => `${r.exercise}|${r.shots.length}`;
+const person = (r) => r.name || t('hist.participant', { n: r.participant });
+const lesson = (r) => !!(r.name || r.groupName);
+
+function details(r, all) {
+  const who = r.group ? person(r) : '';
+  const summary = h('summary', {}, h('span', { class: 'hist-when' }, when(r.time)), h('span', { class: 'hist-name' }, [name(r), r.groupName, who, r.distance ? `${r.distance} m` : ''].filter(Boolean).join(' · ')), h('b', {}, points(r)));
+  const node = h('details', { class: 'hist-item', 'data-id': r.eventId }, summary);
+  // Mērķi un tabulu veido tikai tad, kad sēriju atver.
+  node.addEventListener('toggle', () => {
+    if (!node.open || node.children.length > 1) return;
+    const svg = targetSvg(TARGET_CONFIG, '');
+    const rows = [];
+    const highlight = (i) => {
+      svg.highlight(i);
+      rows.forEach((row, n) => row.classList.toggle('hi', n === i));
+    };
+    let chosen = -1;
+    const pick = (i) => { chosen = chosen === i ? -1 : i; highlight(chosen); };
+    rows.push(...r.shots.map((s, i) => {
+      const row = h('tr', {}, h('td', {}, `${i + 1}.`), h('td', {}, String(s.score)), h('td', {}, `${num(s.time || 0, 2)} s`));
+      row.addEventListener('click', () => pick(i));
+      return row;
+    }));
+    svg.setShots(r.shots, { traces: true, connect: true });
+    svg.querySelectorAll('.dt-shot').forEach((dot, i) => dot.addEventListener('click', () => pick(i)));
+    const replay = h('button', { type: 'button', class: 'hist-replay' }, t('solo.replay'));
+    replay.addEventListener('click', () => { chosen = -1; svg.setShots(r.shots, { traces: true, connect: true }); svg.querySelectorAll('.dt-shot').forEach((dot, i) => dot.addEventListener('click', () => pick(i))); svg.play(r.shots, (i) => rows.forEach((row, n) => row.classList.toggle('hi', n === i))); });
+    const body = h('div', { class: 'hist-body' }, svg,
+      h('table', { class: 'result-table' }, h('thead', {}, h('tr', {}, ...['score.shot', 'score.points', 'score.time'].map((k) => h('th', { scope: 'col' }, t(k))))), h('tbody', {}, ...rows)));
+    node.append(body, h('div', { class: 'hist-actions' }, replay));
+    // Kopā sāktās sērijas (duelis, maiņa): katram dalībniekam viena, jaunākā.
+    const set = new Map();
+    for (const x of all) if (r.set && x.set === r.set) set.set(x.participant, x);
+    if (set.size > 1) {
+      const people = [...set.values()].sort((a, b) => a.participant - b.participant).map((x) => ({ name: person(x), shots: x.shots }));
+      node.append(h('h3', {}, t('hist.compare')), compareView(people, true));
+    }
+  });
+  return node;
+}
+
+// Labākais rezultāts katram vingrinājumam un šāvienu skaitam.
+function records(list) {
+  const best = new Map();
+  for (const r of list) if (!best.has(exKey(r)) || r.total > best.get(exKey(r)).total) best.set(exKey(r), r);
+  return [...best.values()];
+}
+
+const tile = (label, value, note) => h('div', { class: 'hist-tile' }, h('span', {}, label), h('b', {}, value), note ? h('small', {}, note) : null);
+
+// list: vecākās pirmās.
+function analysis(list) {
+  const shots = list.flatMap((r) => r.shots);
+  const scores = list.map(percent);
+  const best = scores.indexOf(Math.max(...scores));
+  const last = average(scores.slice(-5));
+  const before = scores.slice(-10, -5);
+  const diff = Math.round(last - average(before)) || 0;
+  const times = list.flatMap((r) => r.shots.slice(1).map((s) => s.time || 0)).filter(Boolean);
+  const tiles = h('div', { class: 'hist-tiles' },
+    tile(t('hist.tileSeries'), String(list.length)),
+    tile(t('hist.tileShots'), String(shots.length)),
+    tile(t('hist.tileBest'), `${num(scores[best], 0)} %`, `${points(list[best])} · ${when(list[best].time)}`),
+    tile(t('hist.tileAvg'), `${num(last, 0)} %`, before.length ? t('hist.trend', { d: `${diff >= 0 ? '+' : ''}${num(diff, 0)} %` }) : ''),
+    tile(t('hist.tileHits'), `${num((shots.filter((s) => s.score).length / shots.length) * 100, 0)} %`),
+    times.length ? tile(t('hist.tileTime'), `${num(average(times), 2)} s`) : null);
+
+  const recent = list.slice(-30);
+  const charts = [lineChart(t('hist.chartScore'), recent.map((r) => ({ value: percent(r), label: day(r.time), title: `${when(r.time)} · ${name(r)} · ${points(r)}` })), { max: 100, best: best - (list.length - recent.length) })];
+  const spread = list.filter((r) => r.shots.filter((s) => s.score).length >= 2)
+    .map((r) => ({ r, mm: groupStats(r.shots, TARGET_CONFIG.calibrationWidthCm).mm })).slice(-30);
+  if (spread.length > 1) charts.push(lineChart(t('hist.chartSpread'), spread.map((x) => ({ value: x.mm, label: day(x.r.time), title: `${when(x.r.time)} · ${num(x.mm, 0)} mm` }))));
+
+  const today = new Date();
+  const days = Array.from({ length: 14 }, (_, i) => new Date(today.getFullYear(), today.getMonth(), today.getDate() - 13 + i));
+  charts.push(barChart(t('hist.chartDays'), days.map((d) => ({ label: day(d), value: list.filter((r) => new Date(r.time).toDateString() === d.toDateString()).length })), { every: 3 }));
+  charts.push(barChart(t('hist.chartHours'), ['hist.night', 'hist.morning', 'hist.day', 'hist.evening'].map((k, i) => ({ label: t(k), value: list.filter((r) => Math.floor(new Date(r.time).getHours() / 6) === i).length }))));
+  charts.push(barChart(t('hist.chartPoints'), Array.from({ length: TARGET_CONFIG.rings + 1 }, (_, p) => ({ label: String(p), value: shots.filter((s) => s.score === p).length }))));
+  return [tiles, ...charts];
+}
+
+// Instruktoram: katra dalībnieka sērijas, labākā, vidējā un pēdējā.
+function people(list) {
+  const by = new Map();
+  for (const r of list) {
+    const key = `${r.groupName || ''}|${person(r)}`;
+    by.set(key, [...(by.get(key) || []), r]);
+  }
+  const rows = [...by.values()].map((own) => ({ own, avg: average(own.map(percent)) })).sort((a, b) => b.avg - a.avg)
+    .map(({ own, avg }) => h('tr', {}, h('td', {}, [person(own[0]), own[0].groupName].filter(Boolean).join(' · ')), h('td', {}, String(own.length)),
+      h('td', {}, `${num(Math.max(...own.map(percent)), 0)} %`), h('td', {}, `${num(avg, 0)} %`), h('td', {}, `${num(percent(own[own.length - 1]), 0)} %`)));
+  return h('div', { class: 'hist-scroll' }, h('table', { class: 'result-table' },
+    h('thead', {}, h('tr', {}, ...['hist.person', 'hist.tileSeries', 'hist.tileBest', 'hist.avg', 'hist.last'].map((k) => h('th', { scope: 'col' }, t(k))))),
+    h('tbody', {}, ...rows)));
+}
+
+export function historyView(instructor = false) {
+  const box = h('div', { class: 'history' });
+  const filter = { ex: '', group: '', person: '' };
+  let shown = PAGE;
+
+  const select = (key, label, options) => {
+    const node = h('select', { 'data-filter': key }, h('option', { value: '' }, t('hist.every')), ...options.map(([v, text]) => h('option', { value: v }, text)));
+    node.value = filter[key];
+    node.addEventListener('change', () => { filter[key] = node.value; if (key === 'group') filter.person = ''; shown = PAGE; draw(); });
+    return h('label', {}, t(label), node);
+  };
+
+  const draw = () => {
+    const stored = listResults();
+    // „Mans progress” neietver nodarbību dalībniekus; „Rezultāti” rāda grupu sērijas.
+    const scope = stored.filter((r) => (instructor ? r.group : !lesson(r)));
+    const parts = [h('p', { class: 'note' }, t('hist.local')), h('p', { class: 'hint' }, t('hist.unverified'))];
+    if (!loadPrivacy().keepResults) parts.push(h('p', { class: 'status warn' }, t('hist.off'), ' ', link('#/konts-privatums', {}, t('nav.kontsPrivatums'))));
+    if (!scope.length) parts.push(h('p', { class: 'hist-empty' }, t('hist.empty')));
+    else {
+      const uniq = (pairs) => [...new Map(pairs).entries()];
+      const filters = [select('ex', 'hist.exercise', uniq(scope.map((r) => [exKey(r), name(r)])))];
+      if (instructor) {
+        filters.push(select('group', 'hist.group', uniq(scope.filter((r) => r.groupName).map((r) => [r.groupName, r.groupName]))));
+        filters.push(select('person', 'hist.person', uniq(scope.filter((r) => !filter.group || r.groupName === filter.group).map((r) => [person(r), person(r)]))));
+      }
+      const list = scope.filter((r) => (!filter.ex || exKey(r) === filter.ex) && (!filter.group || r.groupName === filter.group) && (!filter.person || person(r) === filter.person));
+      parts.push(h('div', { class: 'hist-filters' }, ...filters));
+      if (list.length) {
+        parts.push(...analysis(list));
+        if (instructor) parts.push(h('h2', {}, t('hist.people')), people(list));
+        parts.push(h('h2', {}, t('hist.best')), h('ul', { class: 'hist-best' }, ...records(list).map((r) => h('li', {}, `${name(r)}${r.group ? `, ${person(r)}` : ''}: `, h('b', {}, points(r)), ` (${when(r.time)})`))));
+        const newest = [...list].reverse();
+        parts.push(h('h2', {}, t('hist.all')), h('div', { class: 'hist-list' }, ...newest.slice(0, shown).map((r) => details(r, stored))));
+        if (newest.length > shown) {
+          const more = h('button', { type: 'button', id: 'histMore' }, t('hist.more'));
+          more.addEventListener('click', () => { shown += PAGE; draw(); });
+          parts.push(more);
+        }
+      }
+      const clear = h('button', { type: 'button', class: 'danger', id: 'histClear' }, t('hist.clear'));
+      clear.addEventListener('click', () => {
+        if (!clear.dataset.sure) { clear.dataset.sure = '1'; clear.textContent = t('hist.clearSure'); return; }
+        clearResults();
+        draw();
+      });
+      parts.push(clear);
+    }
+    box.replaceChildren(...parts);
+  };
+  draw();
+  return [box];
+}

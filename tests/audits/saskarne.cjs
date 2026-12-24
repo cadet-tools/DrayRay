@@ -70,14 +70,14 @@ const G = {
     const p = await open(b, { sheets: 4 });
     await L.pane(p, 'shooters');
     await count(p, 4);
-    await p.fill('#nameInputs input >> nth=0', '  Anna  '); await p.fill('#nameInputs input >> nth=1', '<img src=x onerror=alert(1)>'); await p.fill('#nameInputs input >> nth=2', 'Stop');
-    ok('vārdi redzami sadalījumā', (await texts(p, '#assignPreview b')).slice(0, 3).join('|') === 'Anna|<img src=x onerror=a|Stop', await texts(p, '#assignPreview b'));
+    await p.fill('#nameInputs input >> nth=0', '  Anna   Ozola '); await p.fill('#nameInputs input >> nth=1', '<img src=x onerror=alert(1)>'); await p.fill('#nameInputs input >> nth=2', 'Stop Kalns');
+    ok('vārdi redzami sadalījumā', (await texts(p, '#assignPreview b')).slice(0, 3).join('|') === 'Anna Ozola|<img src=x onerror=alert(1)>|Stop Kalns', await texts(p, '#assignPreview b'));
     ok('katram savs mērķis', (await texts(p, '.ai-target')).join() === 'Mērķis 1,Mērķis 2,Mērķis 3,Mērķis 4');
     await L.start(p); await phases(p, '^Gatavs');
     const names = await texts(p, '.name');
-    ok('vārds vai numurs katrā logā; HTML netiek izpildīts', names[0] === 'Anna' && /^<img/.test(names[1]) && names[3] === 'Dalībnieks 4' && !(await p.$('.shooter img')), names);
+    ok('vārds katrā logā; HTML netiek izpildīts', names[0] === 'Anna Ozola' && /^<img/.test(names[1]) && names[3] === 'User D' && !(await p.$('.shooter img')), names);
     await L.lang(p, 'en');
-    ok('vārdu „Stop” netulko, „Dalībnieks 4” tulko', (await texts(p, '.name')).slice(2).join() === 'Stop,Participant 4', await texts(p, '.name'));
+    ok('ievadītus vārdus netulko', (await texts(p, '.name')).slice(2).join() === 'Stop Kalns,User D', await texts(p, '.name'));
     await L.lang(p, 'lv');
     ok('visiem dažādas krāsas', await p.$$eval('.shooter', (e) => new Set(e.map((x) => x.style.getPropertyValue('--sh'))).size) === 4);
     ok('4 logi: pogas sauc „visiem” un katrā logā ir savas', await text(p, '#startAllBtn') === 'Sākt visiem' && await p.isVisible('.start'));
@@ -112,7 +112,7 @@ const G = {
   async iestatijumi(b) {
     const p = await open(b);
     await L.pane(p, 'shooters');
-    await p.fill('#nameInputs input >> nth=0', 'Anna');
+    await p.fill('#nameInputs input >> nth=0', 'Anna Ozola');
     await go(p, 1); await phases(p, '^Gatavs');
     await p.click('#settingsToggle');
     for (const t of ['series', 'camera', 'sound', 'advanced']) {
@@ -133,12 +133,12 @@ const G = {
     ok('vērtības panelī', before === '90,40,200,300,30,20,25|Sarkans,10|Kodi: izslēgti|Skaņa: izslēgta', before);
     await start(p);
     const chosen = (q) => q.evaluate(() => ['#shooterChooser', '#setupShotPresets', '#setupModeSeg', '#cameraChooser'].map((s) => { const on = document.querySelector(`${s} .on`); return on ? on.dataset.n || on.dataset.m : ''; }).join('|'));
-    ok('pēc pārlādes sagatavošana sakrīt', (await chosen(p)).startsWith('1|10|') && await p.inputValue('#nameInputs input >> nth=0') === 'Anna', await chosen(p));
+    ok('pēc pārlādes sagatavošana sakrīt', (await chosen(p)).startsWith('1|10|') && await p.inputValue('#nameInputs input >> nth=0') === 'Anna Ozola', await chosen(p));
     await L.start(p); await phases(p, '^Gatavs');
     ok('pēc pārlādes viss saglabājies', await all() === before, await all());
-    ok('vārds saglabājies', await text(p, '.name') === 'Anna');
+    ok('vārds saglabājies', await text(p, '.name') === 'Anna Ozola');
     await p.click('#settingsToggle'); await p.click('#tab-camera'); await p.click('#resetPanelBtn');
-    ok('noklusējums atjauno kameru, bet ne skaļumu', /^100,40,220,200,22,14,18\|Jebkura/.test(await all()), await all());
+    ok('noklusējums atjauno kameru, bet ne skaļumu', /^100,40,220,200,22,14,18\|Sarkans/.test(await all()), await all());
     await p.keyboard.press('Escape'); ok('Esc aizver paneli', !(await p.isVisible('#settingsPanel')));
     await p.click('#backBtn');
     await L.pane(p, 'cameras'); await p.click('#setupCamProfileSeg [data-p="ir"]'); await L.start(p); await phases(p, '^Gatavs');

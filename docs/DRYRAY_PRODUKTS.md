@@ -37,6 +37,8 @@ Viesa režīma nav. Vidi izvēlas ekrānā „Kas trenējas?”.
 | Taktiskie: šaut / nešaut, secība | Pareizos mērķus, kļūdas, laiku |
 | Trase | Visu pa vairākām vietām |
 
+Individuāli var trenēties arī ar draugu (2–4, katram savs mērķis, viena kamera).
+
 **Dueļi (2–4, katram savs mērķis)**
 
 | Duelis | Uzvar | Ja vienādi |
@@ -56,14 +58,18 @@ Vēl: **DRYRAY Studio** (savi treniņi, trases un pasākumi, arī ar draugiem), 
 
 Viss tas pats grupai, un: dalībnieki un grupas, nodarbības, trases, rezultātu tabula, PDF un CSV. Dalībniekam kontu neprasa. Pēc nodarbības viņš noskenē savu QR, redz pārskatu un, ja viņam ir konts, saglabā sev.
 
+### Vēsture un analīze (kopš 0.23.0)
+
+Abās vidēs pabeigtās sērijas ar punktiem glabā ierīcē: grafiki, filtri, šāvienu atskaņošana un kopā sākto sēriju salīdzinājums. Instruktoram arī dalībnieku grupas un salīdzinājums. Sinhronizācija starp ierīcēm ir 04. posmā.
+
 ### Treniņa attēls: kamera vai grafika
 
-Jāņa prasības, 2026-12-23, abām vidēm. Vēl nav realizētas (0.20.1 sērijas laikā rāda tikai grafiku).
+Jāņa prasības, 2026-12-23, abām vidēm. Realizētas 0.21.1; ar īstu kameru vēl nav apstiprinātas.
 
 - Saglabā abus attēlojumus: reālās kameras skatu ar trāpījumiem un grafisko mērķi.
 - Lietotāja izvēle **«Kamera / Grafiskais»** (angliski «Camera / Graphic»).
 - Noklusējums ir kameras skats. Tā faktisko gatavību apstiprina fiziskajās pārbaudēs.
-- Kameras skatā kalibrētajam taisnstūrim rāda robežu un diezgan caurspīdīgu zilganu pildījumu, lai skaidri saprotams mērķa novietojums un orientācija. Tagad pildījums ir dalībnieka krāsā (zils tikai pirmajam), un atsevišķas orientācijas zīmes nav.
+- Kameras skatā kalibrētajam taisnstūrim rāda robežu un diezgan caurspīdīgu zilganu pildījumu, lai skaidri saprotams mērķa novietojums un orientācija. Augšu rāda tumšāka josla, bulta un uzraksts „AUGŠA”.
 - Iestatījumos slēdzis kodu marķējumu ieslēgšanai un izslēgšanai. Tāds jau ir („Iestatījumi” → „Sērija” → „Mērķa kodu norādes”); tas jāsaglabā un jāpārbauda kopā ar jauno kameras skatu.
 - Saskarnes pārbūve neatsakās no sākotnējās funkcionalitātes. Apstiprināto jauno dizainu, navigāciju, drošības paziņojumu un oriģinālo logotipu saglabā.
 - Atšķirības no sākotnējās versijas un to kategorijas ir [salīdzinājumā](DRYRAY_SASKARNE_SALIDZINAJUMS.md). Nevienu no tām neizņem no izstrādes plāna bez Jāņa apstiprinājuma.
@@ -79,7 +85,7 @@ Abus attēlus Jānis pievienoja kā dizaina koncepcijas paraugus. Pēc krāsām 
 ## 4. Drošība
 
 - Fiziskās darbības un drošības pārbaudes ar īstu aprīkojumu ir obligāts nosacījums, pirms produktu nodod reālai lietošanai.
-- Tikai treniņu lāzera ierīces; telpā nav īstas munīcijas; uz cilvēkiem netēmē.
+- Tikai treniņu lāzera ierīces; lietotājs pārliecinās, ka ierocis neizmanto īstu munīciju (par pašu telpu programma neko neapgalvo); uz cilvēkiem netēmē.
 - **Animācija pirms uzdevuma** abās vidēs: brilles, netēmē uz cilvēku, nav munīcijas, ierīci vērš tikai mērķa virzienā; IR lāzeram atsevišķs brīdinājums, jo staru neredz un acs pati neaizveras.
 - Īsa, beidzas ar apstiprinājumu. „Vēlreiz” tam pašam uzdevumam to neatkārto.
 
@@ -104,6 +110,14 @@ Abus attēlus Jānis pievienoja kā dizaina koncepcijas paraugus. Pēc krāsām 
 - Grupas dalībnieki nemaksā.
 - Izstrādes laikā viss ir atvērts bez maksas un bez pieslēgšanās.
 - Dalībniekiem vecuma ierobežojuma nav. Bērna kontam līdz 13 gadiem vajag vecāku piekrišanu, ja datus apstrādā uz piekrišanas pamata (Latvijas prasība; pirms pārdošanas pārbauda jurists).
+
+## Dalībnieku personas dati (Jāņa lēmums, 2026-12-24)
+
+- **Instruktora organizētās nodarbībās dalībnieka vārds un uzvārds ir obligāti.** Segvārdu var lietot tikai individuālajā vidē.
+- QR reģistrācijā (03. posms) papildu laukus (grupa, klase, kurss, organizācija) konfigurē instruktors. Dalībniekam nevajag Google kontu vai reģistrāciju sistēmā.
+- Instruktors redz reģistrētos dalībniekus, var izmantot iepriekš sagatavotas grupas, datus labot un dzēst.
+- Dalībnieku dati nedrīkst būt publiski pieejami; piekļuve ir kontrolēta.
+- **Pirms ieviešanas jāprecizē** glabāšanas termiņi, tiesiskais pamats un privātuma nosacījumi, īpaši nepilngadīgajiem.
 
 ## 7. Publicēšana
 

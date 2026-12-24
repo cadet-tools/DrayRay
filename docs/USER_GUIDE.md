@@ -1,6 +1,6 @@
 # DRYRAY user guide
 
-For version 0.20.0. [Latviski](LIETOTAJA_INSTRUKCIJA.md)
+For version 0.23.1. [Latviski](LIETOTAJA_INSTRUKCIJA.md)
 
 > On the first start the app asks who is training. A short guide is also in the app: **Menu → Help**.
 
@@ -16,7 +16,10 @@ The main part of DRYRAY is training. The education section is kept, but it is no
 - Use only a training laser of a known, eye-safe class.
 - Never point the laser at people, animals, mirrors or other shiny surfaces.
 - An IR laser beam is invisible, so handle it with extra care.
-- There must be no live ammunition in the room.
+- Make sure the weapon uses no live ammunition.
+- On a phone only the individual mode is available. When training with a friend, turn the phone sideways: the targets are side by side and one button starts both.
+- **Red on a light background** (Advanced settings; webcam with a red laser) also catches the dot by its redness, so it works on grey and white. Turn it off if false shots appear.
+- As soon as the camera sees the target, the app offers to calibrate for the light. Keep the camera and target still (put the phone down) and do not shoot, or choose **Skip calibration**. While the target is moving, shots are not counted.
 
 ## What you need for training
 
@@ -52,11 +55,13 @@ Sections marked **In development** do not work yet; the app says so when you ope
 
 1. Press **Train** to repeat the last task, or **Exercises** to choose another: Precision 3, 5 or 10, your own number (1–100) or free training without points.
 2. Watch the short safety animation and press **I understand and confirm**.
-3. Allow the camera and point it so that the whole sheet is visible. When **The camera sees the target** appears, press **Start**. If you like, press **Check the laser** first.
-4. After the countdown 3, 2, 1 there is a longer signal, and you can shoot. The screen shows a digital target and the points. **Pause** holds the series, **Stop** ends it.
-5. After the last shot you see the points, hits and times. **Again** repeats the same task, **To start** closes the training.
+3. Allow the camera and point it so that the whole sheet is visible. When **The camera sees the target** appears, press **Start**. If you like, press **Check the laser** first. If the computer has several cameras, pick the right one in the **Camera** list. If the picture is black, check the lens cover and that no other program is using the camera.
+4. After the countdown 3, 2, 1 there is a longer signal, and you can shoot. The screen shows the camera picture with the target and the points; **Graphic** shows a drawn target instead. **Pause** holds the series, **Stop** ends it, **Restart** starts over.
+5. After the last shot you see the points, hits, motion lines, group size and times. **Replay shots** shows the laser path after each shot. **Again** repeats the same task, **Another exercise** opens the list, **To start** closes the training.
 
-![Training](ekranuznemumi/0.20_trenins.jpg)
+If the app says the target is lost or has moved, show all four codes to the camera; if you need to move the target during a series, press **Pause**, move it, hold it still until the app says the calibration is updated, then continue. Without pausing, the movement itself may be counted as a shot. To train with a friend, choose **Train together with friends** on the start screen and the number of people; everyone needs their own target in the camera view.
+
+![Training](ekranuznemumi/0.21.1_trenins.jpg)
 
 ![Result](ekranuznemumi/0.20_rezultats.jpg)
 
@@ -65,13 +70,13 @@ Sections marked **In development** do not work yet; the app says so when you ope
 On the instructor home screen press **Start a lesson**. In four steps choose:
 
 1. **Exercise:** the task and the number of shots.
-2. **Participants:** how many, and names or nicknames if you like.
+2. **Participants:** how many, and each one’s first and last name (required; the lesson does not start without them).
 3. **Equipment:** automatic or manual target detection, camera type and number.
 4. **Safety:** after the animation confirm all four points.
 
 ![Lesson preparation](ekranuznemumi/0.20_nodarbiba_en.jpg)
 
-Press **Go to training**. When every name shows **Ready**, press **Start all**. During a series each window shows the digital target. **Stop all** stops everyone at once.
+Press **Go to training**. When every name shows **Ready**, press **Start all**. During a series each window shows the camera picture or, with **Graphic**, a drawn target. **Stop all** stops everyone at once.
 
 | Button | Key | What it does |
 |---|---|---|
@@ -86,14 +91,20 @@ If a series is still running, the app asks before it deletes the results.
 **Good to know**
 
 - The app window must stay visible during a series. If you hide it, the series pauses by itself.
-- The individual home screen shows the sessions and shots of this week. There is no result history yet; to keep a result, take a screenshot.
+- The individual home screen shows the sessions and shots of this week. All scored series are under **My progress** (for instructors **Results**): open a series to see the target and the points and time of each shot. History is kept only on this device and can be deleted there.
+- History has charts (score over time, group size, series per day and time of day, points spread), filters and shot replay.
+- Instructors can save groups under **Participants** (one name per line) and rotate shooters with “Fill windows with next”; **Results** compares them.
+- The **Distance** choice on the start screen only records the distance with the result.
+- When several people train, a **Results table** (on a phone the “Table” button) shows after the series with the winner and the fastest hit.
+
+In the group result each shooter’s window has a **Replay** button.
 
 ## 6. Settings during training
 
 The **Settings** button at the top of the training screen:
 
-- **Series:** number of shots and code guides in the picture.
-- **Camera:** auto calibration and exposure. Run auto calibration after placing the camera; do not use the laser or stand in front of the target while it runs.
+- **Series:** number of shots, code guides and the training view (**Camera / Graphic**).
+- **Camera:** camera choice, auto calibration and exposure. Run auto calibration after placing the camera; do not use the laser or stand in front of the target while it runs.
 - **Sound:** volume.
 - **Advanced:** detection thresholds. Change them only if shots are missed or false shots appear.
 

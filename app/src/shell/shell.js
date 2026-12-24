@@ -38,12 +38,12 @@ function initNav() {
 // ---------- Izvēlnes saturs atkarībā no vides (maketi 14 un 19) ----------
 // [adrese, nosaukuma atslēga, apraksta atslēga, „Izstrādē”]
 const MENU = {
-  solo: ['menu.groupTraining', [['', 'nav.home'], ['vingrinajumi', 'home.exercises'], ['pamatkurss', 'home.course', '', true], ['progress', 'home.progress', '', true], ['duelis', 'home.duel', '', true]]],
-  instructor: ['menu.groupLessons', [['', 'nav.home'], ['nodarbiba', 'menu.prepare'], ['vingrinajumi', 'home.exercises'], ['dalibnieki', 'home.participants'], ['rezultati', 'home.results', '', true], ['aprikojums', 'home.equipment'], ['drosiba', 'home.safety']]]
+  solo: ['menu.groupTraining', [['', 'nav.home'], ['vingrinajumi', 'home.exercises'], ['pamatkurss', 'home.course', '', true], ['progress', 'home.progress'], ['duelis', 'home.duel', '', true]]],
+  instructor: ['menu.groupLessons', [['', 'nav.home'], ['nodarbiba', 'menu.prepare'], ['vingrinajumi', 'home.exercises'], ['dalibnieki', 'home.participants'], ['rezultati', 'home.results'], ['aprikojums', 'home.equipment'], ['drosiba', 'home.safety']]]
 };
 const program = (role) => [
   ...(role === 'solo' ? [['aprikojums', 'home.equipment', 'menu.equipmentSub']] : []),
-  ['kas', 'menu.switch', 'menu.switchSub'],
+  ...(document.documentElement.classList.contains('phone') ? [] : [['kas', 'menu.switch', 'menu.switchSub']]),
   ['konts', 'menu.account', 'menu.accountSub', true],
   ['iestatijumi', 'nav.iestatijumi', 'menu.settingsSub'],
   ['atbalsts', 'nav.atbalsts', 'menu.helpSub'],
@@ -84,14 +84,13 @@ export function initShell(go) {
 // ---------- BOOT ----------
 export const BOOT_MS = 3000;
 
-// Rāda logotipu un tad atklāj jau gatavo sākuma ekrānu. Izlaižams ar pogu, klikšķi vai taustiņu.
+// Rāda logotipu un tad atklāj jau gatavo sākuma ekrānu. Izlaižams ar klikšķi (pieskārienu) vai taustiņu.
 export function playIntro(done) {
   const intro = el('intro');
   const behind = ['appbar', 'setup', 'foot'].map(el);
   behind.forEach((n) => { n.inert = true; });
   intro.style.setProperty('--boot', `${BOOT_MS}ms`);
   intro.classList.remove('hidden');
-  el('introSkip').focus({ preventScroll: true });
   let finished = false;
   const finish = () => {
     if (finished) return;

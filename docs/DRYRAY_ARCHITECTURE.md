@@ -6,9 +6,9 @@
 
 Viena tīmekļa lapa dara visu: ieslēdz kameras, atrod mērķi, reģistrē trāpījumus, skaita punktus un zīmē ekrānu. Tas der vienam datoram, un pamatversijai to nevajag mainīt.
 
-Versijā 0.19.0 trāpījumu noteikšana ir atdalīta [uztveršanas dzinējā](../app/src/engine/README.md). `shooter.js` vēl satur gan sērijas stāvokļus, gan zīmēšanu; tos atdala tad, kad to prasa [plāna](DRYRAY_PLANS.md) posms.
+Versijā 0.19.0 trāpījumu noteikšana ir atdalīta [uztveršanas dzinējā](../app/src/engine/README.md). Sērijas laikā redzamo (kamera vai zīmēts mērķis) izvēlas `flow/feed.js`; uztveršana no tā nav atkarīga. Kameru maina `Session.switchCamera`, un melnu attēlu pārbauda `CameraController.checkDark`. Pazudušu vai pakustinātu mērķi `Shooter._watchTarget` parāda; sērijā pakustinātam un nostāvējušam mērķim tas kalibrāciju pārrēķina (`_applyMove`) un fona atsauci ņem no jauna. `shooter.js` vēl satur gan sērijas stāvokļus, gan zīmēšanu; tos atdala tad, kad to prasa [plāna](DRYRAY_PLANS.md) posms.
 
-**Izvietošana.** `app/` ir statiska programma bez servera. No `main` un PR to saliek divās Cloudflare Workers vidēs; skat. [Cloudflare vides](DRYRAY_CLOUDFLARE.md). Vienīgais servera kods ir testa vides piekļuves pārbaude `cloudflare/worker.mjs`.
+**Izvietošana.** `app/` ir statiska programma bez servera. PR to saliek testa vidē, `main` publiskajā (Cloudflare Workers); skat. [Cloudflare vides](DRYRAY_CLOUDFLARE.md). Vienīgais servera kods ir testa vides piekļuves pārbaude `cloudflare/worker.mjs`.
 
 ## 2. Mērķa uzbūve
 
@@ -47,13 +47,16 @@ Visi avoti (dators, telefons, elektronisks mērķis) sūta vienādu notikumu. Vi
 
 ## 4. Savienojums
 
-| Variants | Plusi | Mīnusi |
-|---|---|---|
-| WebSocket caur vietējo serveri | Vienkāršs, viegli atkļūdot, der arī ESP32 | Vajag serveri un HTTPS vietējā tīklā |
-| WebRTC datu kanāls | Tieši starp ierīcēm, šifrēts | Vajag savienošanas starpnieku, sarežģītāka atkļūdošana |
-| Mākoņa serveris | HTTPS bez iestatīšanas, der dažādi tīkli | Atkarīgs no interneta, uzturēšanas izmaksas |
+Saskaņā ar [produktu](DRYRAY_PRODUKTS.md) 5. sadaļu (nav vēl būvēts; [03. posma koncepcija](uzdevumi/03_savienojums.md)):
 
-**Ieteikums:** sākt ar WebSocket un vienu centrālo serveri, bet notikumu formātu turēt neatkarīgu no savienojuma. Notikumi ir mazi, tāpēc WebRTC ātruma priekšrocība šeit nav izšķiroša. WebRTC atstāt gadījumam, ja vajadzēs rādīt video no telefona.
+| Situācija | Ceļš |
+|---|---|
+| Ir internets | QR, WebRTC datu kanāls; savienošanas ziņas caur starpnieku (Apps Script) |
+| Tiešs savienojums neizdodas | Šifrētas ziņas caur starpnieku |
+| Wi-Fi bez interneta | WebRTC, savienošanas dati QR abos virzienos |
+| Savienojuma nav | Rinda ierīcē, vēlāk nosūta vai pārnes ar QR |
+
+Agrākais ieteikums (WebSocket ar vietējo serveri) atmests: tam vajag servera programmu un sertifikātu vietējā tīklā. Ziņu formāts nav atkarīgs no transporta.
 
 ### Prasības, kas ietekmē izvēli
 
@@ -78,7 +81,9 @@ Visi avoti (dators, telefons, elektronisks mērķis) sūta vienādu notikumu. Vi
 ## 7. Datu drošība
 
 - Video apstrādāt tikai ierīcē un nesaglabāt.
-- Skolēniem pēc noklusējuma lietot segvārdu vai numuru, nevis pilnu vārdu.
+- Individuālajā vidē var lietot segvārdu. Instruktora organizētā nodarbībā dalībnieka vārds un uzvārds ir obligāti ([produkts](DRYRAY_PRODUKTS.md), „Dalībnieku personas dati”; Jāņa lēmums 2026-12-24).
+- Dalībnieku datus nepublicē; piekļuve tikai nodarbības instruktoram, ar labošanu un dzēšanu. QR reģistrācijas pārsūtīšanu būvē tikai pēc tam, kad noteikts glabāšanas termiņš, tiesiskais pamats un privātuma nosacījumi (arī nepilngadīgajiem).
+- Pašlaik (0.23.0): vārdi un grupas ir tikai instruktora pārlūkā (`dryray_groups_v1`, `dryray_results_v1`), bez šifrēšanas; kas lieto šo pārlūku, tos redz. Kopš 0.23.1 nodarbību nevar sākt un grupu saglabāt bez vārda un uzvārda (vismaz divi vārdi, līdz 60 zīmēm).
 - Pirms mākoņa režīma noteikt datu glabāšanas termiņu, dzēšanu un pārziņa pienākumus.
 
 ## 8. Dizaina koncepcija
@@ -104,3 +109,22 @@ access/entitlements.js (noteikumi; programma vēl neizmanto) → vēlāk: server
 2. „Google Auth Platform”: nosaukums DRYRAY, saziņa cadet.latvia@gmail.com, privātuma politika `https://dryray.cadet-latvia.workers.dev/#/privatums`; pievieno savus testa lietotājus.
 3. Izveido **Web application** OAuth klientu ar „Authorized JavaScript origins”: `http://localhost:8000`, `https://dryray-tests.cadet-latvia.workers.dev`, `https://dryray.cadet-latvia.workers.dev`.
 4. Iedod aģentam **Client ID**. Client secret nevajag; to nesūti un repozitorijā neliec.
+
+## Kalibrēšanas piedāvājums un mērķa kustība (0.21.5)
+
+- `flow/calibPrompt.js` rāda logu, kad katra kamera redz mērķi; izvēli atceras lapas atmiņā.
+- `autoCalib.js` mērījumu nepielieto, ja mērījuma laikā mērķis pārvietojās vai fona troksnis pārsniedz 70.
+- `shooter.js` `_watchTarget` salīdzina kodu vietu ar šablonu visos stāvokļos; `_movedNow` to vēlreiz pārbauda trāpījuma brīdī ar nenogludinātiem kodiem. Dzinējs (`engine/`) nav mainīts.
+
+## Vēsture un tabula (0.22.0)
+
+- `results.js` glabā sērijas pārlūka `localStorage` (`dryray_results_v1`) bez vārdiem; jauns neobligāts lauks `distance` (metri).
+- `flow/history.js` rāda vēsturi adresēs `#/progress` un `#/rezultati`; `flow/rounds.js` rāda vairāku dalībnieku tabulu. Abi tikai lasa datus, punktus neskaita.
+- „Pielāgojas…” rāda, kamēr notiek auto kalibrācija vai mērķis tiek pārrēķināts.
+
+## Analīze un grupas (0.23.0)
+
+- Sērijai var būt `set` (kopā sāktās), `name` un `groupName` (tikai nodarbībā).
+- `flow/charts.js` zīmē grafikus; `flow/groups.js` glabā grupas (`dryray_groups_v1`). Nekas netiek sūtīts.
+- `shooter.js` `_falseHit`: šāvienu neieskaita uz koda, bez vismaz diviem redzamiem kodiem vai ja tie nobīdījušies.
+

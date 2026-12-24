@@ -10,7 +10,8 @@ const TABS = ['series', 'camera', 'sound', 'advanced'];
 
 export class SettingsPanel {
   // getSession: aktīvā sesija vai null; saved/save: pārlūkā saglabātās izvēles.
-  constructor({ getSession, saved, save, onShotCount }) {
+  constructor({ getSession, saved, save, onShotCount, onCalibrated }) {
+    this.onCalibrated = onCalibrated;
     this.getSession = getSession;
     this.saved = saved;
     this.save = save;
@@ -30,6 +31,13 @@ export class SettingsPanel {
       if (e.key !== 'Escape' || !this.isOpen || document.querySelector('dialog[open]')) return;
       this.toggle(false);
       el('settingsToggle').focus();
+    });
+    // Klikšķis ārpus paneļa to aizver (kā sākotnējā versijā). Slīdņa vilkšana ārā no paneļa neskaitās.
+    let startedInside = false;
+    const inside = (e) => e.composedPath().some((n) => n === el('settingsPanel') || n === el('settingsToggle') || n.tagName === 'DIALOG' || n.id === 'toasts');
+    document.addEventListener('pointerdown', (e) => { startedInside = inside(e); });
+    document.addEventListener('click', (e) => {
+      if (this.isOpen && e.isTrusted && !inside(e) && !startedInside) this.toggle(false);
     });
     TABS.forEach((name, i) => {
       const tab = el(`tab-${name}`);
@@ -143,7 +151,15 @@ export class SettingsPanel {
     range('glareContrast', 'glareCtrV', 'glareContrast', 'setGlareContrastMin');
     range('spotSize', 'spotSizeV', 'spotSize', 'setSpotSizeMax');
 
-    onChoice('colorSeg', 'c', (c) => { audio.click(); this.getSession()?.setColorMode(c); this._savePanel('colorMode', c); });
+    onChoice('colorSeg', 'c', (c) => { audio.click(); this.getSession()?.setColorMode(c); this._savePanel('colorMode', c);
+      if (this.getSession()) this.showSettings(this.getSession().settings);
+    });
+    onChoice('redBoostSeg', 'r', (r) => {
+      audio.click();
+      this.getSession()?.setRedBoost(r === 'on');
+      this._savePanel('redBoost', r === 'on');
+      if (this.getSession()) this.showSettings(this.getSession().settings);
+    });
     onChoice('irChannelSeg', 'ch', (ch) => { audio.click(); this.getSession()?.setIrChannel(ch); this._savePanel('irChannel', ch); });
 
     // Aizmirst šī kameras tipa slīdņus un atgriež noklusējumu, neaizverot treniņu.
@@ -166,7 +182,10 @@ export class SettingsPanel {
       btn.disabled = true;
       try {
         const result = await session.autoCalibrateCamera((key, kind, params) => setStatus(el('autoCalibStatus'), key, kind, params));
-        if (result && this.getSession() === session) this.showSettings(session.settings);
+        if (result && this.getSession() === session) {
+          this.showSettings(session.settings);
+          this.onCalibrated?.(session);
+        }
       } finally {
         btn.disabled = false;
       }
@@ -178,6 +197,9 @@ export class SettingsPanel {
     this._setRange('thr', 'thrV', s.threshold);
     this._setRange('ref', 'refV', s.refractory);
     this._setRange('exposure', 'expV', s.cameraExposure);
+    const fixed = !!this.getSession()?.exposureFixed;
+    el('exposure').disabled = fixed;
+    put(el('exposureHint'), fixed ? 'set.exposureLocked' : 'set.exposureHint');
     this._setRange('glareArea', 'glareAreaV', (s.glareAreaLimit ?? 0.14) * 100);
     this._setRange('glareContrast', 'glareCtrV', s.glareContrastMin ?? 22);
     this._setRange('spotSize', 'spotSizeV', (s.spotSizeMax ?? 0.18) * 100);
@@ -186,6 +208,8 @@ export class SettingsPanel {
     // Rāda tikai to, kas šim kameras tipam der: IR sensors krāsas neatšķir.
     const ir = s.cameraProfile === 'ir';
     el('colorField').classList.toggle('hidden', ir);
+    markChoice(el('redBoostSeg'), 'r', s.redBoost ? 'on' : 'off');
+    el('redBoostField').classList.toggle('hidden', ir || s.colorMode !== 'red');
     el('irChannelField').classList.toggle('hidden', !ir);
   }
 
@@ -195,6 +219,7 @@ export class SettingsPanel {
     const s = session.settings;
     if (p.colorMode && session.cameraProfile !== 'ir') s.colorMode = p.colorMode;
     if (p.irChannel) s.irChannel = p.irChannel;
+    if (p.redBoost != null) s.redBoost = p.redBoost;
     if (p.threshold != null) s.threshold = p.threshold;
     if (p.refractory != null) s.refractory = p.refractory;
     if (p.cameraExposure != null) s.cameraExposure = p.cameraExposure;

@@ -10,3 +10,5 @@
 
 ## Gatavs, kad
 Divas pārlūka vides rāda vienādu progresu; bez interneta treniņš strādā. Ar imitētu Google pārbaudīto nosauc PR. Jānim: Google Cloud projekta instrukcija.
+
+**Izdarīts agrāk (0.22.0, Jāņa lēmums 2026-12-24):** 3. punkta vietējā glabāšana un 5. punkta vēsture un labākie rezultāti no īstiem datiem šajā ierīcē. Atlikusi pieslēgšanās, sinhronizācija, progresa līkne (makets 13) un datu lejupielāde.

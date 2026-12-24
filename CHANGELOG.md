@@ -2,6 +2,171 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
+## [0.23.1] – 2026-12-24
+
+### Mainīts
+
+- „Rezultātos”, „Mans progress” un pārējās lapās sadaļas nosaukums ir galvenē blakus logotipam.
+- Instruktora nodarbībā katram dalībniekam obligāts vārds un uzvārds (lauks līdz 60 zīmēm); grupā tāpat. Individuālajā vidē nekas nemainās.
+
+## [0.23.0] – 2026-12-24
+
+Pārbaudīts ar imitētu kameru.
+
+### Pievienots
+
+- Vēsturē grafiki un rādītāji, filtri, šāvienu atskaņošana un kopā sākto sēriju salīdzinājums.
+- Instruktora dalībnieku grupas un dalībnieku salīdzinājums.
+- Rezultātu tabulā mērķi blakus, uzvarētie raundi un vidējais.
+
+### Mainīts
+
+- **Uztveršana:** automātiskajā režīmā neieskaita šāvienu uz koda un brīdī, kad kodi nav redzami vai nobīdījušies.
+- Gredzeni atskaņojot parādās pa vienam; izvēlētam šāvienam rāda tikai tā gredzenu un kustību.
+- Datorā pilns logo visās galvenēs.
+
+### Labots
+
+- Poga „Tabula” palika neaktīva pēc atgriešanās izvēlnē.
+- Vēstures tabula telefonā.
+
+## [0.22.0] – 2026-12-24
+
+Uztveršana un punktu skaitīšana nav mainīta. Pārbaudīts ar imitētu kameru.
+
+### Pievienots
+
+- Sēriju vēsture šajā ierīcē: „Mans progress” un „Rezultāti” ar mērķi, šāvienu tabulu, labākajiem rezultātiem un dzēšanu.
+- Vairāku dalībnieku rezultātu tabula ar raunda un sērijas uzvarētāju un ātrāko trāpījumu.
+- Distances izvēle, ko saglabā pie rezultāta.
+- „Pielāgojas…” rādītājs, kamēr kamera noregulējas.
+
+### Mainīts
+
+- Garāmšāvieni uz mērķa numurēti ar savu kārtas numuru („0” vietā).
+
+## [0.21.7] – 2026-12-24
+
+Jāņa telefona pārbaude (0.21.6). Uztveršana nav mainīta. Datora skats nav mainīts, izņemot iekrāsotos gredzenus. Pārbaudīts ar telefona izmēra pārlūka logu, ne ar īstu telefonu.
+
+### Mainīts
+
+- Telefonā „kopā ar draugiem” visi mērķi ir vienā ekrānā (guļus blakus, stāvus viens zem otra) ar vienu kopēju vadību.
+- Telefons guļus: drošības logs, individuālais starts, treniņš un rezultāts pielāgojas ekrāna augstumam.
+
+### Pievienots
+
+- Rezultātā iekrāso visus mērķa gredzenus, kuros trāpīts; izvēlētā šāviena gredzenu izceļ.
+
+## [0.21.6] – 2026-12-24
+
+Jāņa telefona pārbaude: uz pelēkā un baltā lāzeru uztver slikti. **Maina uztveršanu** (Jāņa piekrišana izmēģināt). Pārbaudīts tikai ar imitētu kameru.
+
+### Pievienots
+
+- Web kamerai ar sarkano lāzeru šāvienu meklē arī pēc sarkanuma pieauguma, ne tikai spožuma. Izslēdzams: „Iestatījumi” → „Papildu” → „Sarkanais uz gaiša fona”. Uz pilnīgi izbalināta balta tas nepalīdz; iespējami viltus šāvieni no maziem sarkaniem priekšmetiem, kas ienāk kadrā.
+
+## [0.21.5] – 2026-12-24
+
+Jāņa telefona pārbaudes (0.21.4) labojumi. **Maina uztveršanas uzvedību.** Pārbaudīts tikai ar imitētu kameru un telefona izmēra pārlūka logu.
+
+### Pievienots
+
+- Tiklīdz visas kameras redz mērķi, ekrāna vidū piedāvā gaismas kalibrāciju („Kalibrēt” vai „Neveikt kalibrēšanu”). Izvēli atceras, līdz lapu pārlādē; nākamajā treniņā izvēlēto kalibrāciju veic bez jautājuma. „Iestatījumos” var pārkalibrēt.
+
+### Mainīts
+
+- Web kameras noklusējuma lāzera krāsa ir sarkana. Saglabātā izvēle paliek.
+- Par pakustinātu mērķi paziņo uzreiz visos stāvokļos; kamēr šablons nesakrīt ar mērķi, šāvienus neieskaita. Jaunajā vietā kalibrāciju pārliek pēc 0,4 s miera (iepriekš 0,8 s).
+- Telefonā ir tikai individuālā vide. Instruktora vidi nerāda; savienošana ar datoru paredzēta 03. posmā.
+- Telefona rezultātā šāvienu tabula ir virs pogām.
+- Drošības tekstos: „pārliecinies, ka ierocis neizmanto īstu munīciju”, nevis apgalvojums par telpu.
+
+### Labots
+
+- Rezultātā un treniņā punktu iezīmē ar vienu pieskārienu; teksts neiezīmējas.
+- Auto kalibrācija nepielieto mērījumu, ja attēls kustējās (telefons rokā deva slieksni, pie kura lāzeru vairs neuztvēra), un to pasaka.
+- Ja pārlūks mainījis kameras identifikatoru, saglabāto kameru atrod pēc nosaukuma.
+
+## [0.21.4] – 2026-12-23
+
+Uztveršanas labojumi pēc Jāņa lēmuma tos darīt pirms 03. posma. **Maina uztveršanas uzvedību.** Pārbaudīts tikai ar imitētu kameru.
+
+### Labots
+
+- Auto kalibrācija fonu mēra pareizi (K4): `p95` tagad ir 95. procentile, nevis 5. Slieksnis ir virs papīra spilgtuma, un „Pārāk gaišs fons” pēc kalibrācijas vairs nerodas no šīs kļūdas. Dzinēja etalonā mainītas tikai divas auto kalibrācijas virknes (slieksnis 90 → 202 un vairāk ieskaitīts šāviens).
+- Web kameras ekspozīcijas slīdnis maina fiksēto ekspozīcijas laiku (100% ir fiksētā vai auto kalibrācijā atrastā vērtība). Ja slīdni nekustina, kamerai nekas nemainās.
+- Ja sērijas laikā mērķi pakustina, redzami visi četri kodi un tas jaunajā vietā nostāv 0,8 s, kalibrāciju pārrēķina un par to paziņo.
+
+### Zināms
+
+- Pakustinot mērķi sērijas laikā, pati kustība var tikt ieskaitīta kā šāviens (novērots imitācijā; uztveršanas noteikumi nav mainīti). Pirms pārvietošanas spied „Pauze”.
+
+## [0.21.3] – 2026-12-23
+
+Jāņa lūgumi un telefona pārbaudes atradumi. Uztveršana nav mainīta. Pārbaudīts ar imitētu kameru un telefona izmēra pārlūka logu, ne ar īstu telefonu.
+
+### Pievienots
+
+- „Atskaņot šāvienus” arī grupas (instruktora) rezultātā, katra šāvēja logā.
+
+### Labots telefonā
+
+- Galvenē ir pilnais logo; nosaukums ir rindā zem tā.
+- Starta skatā zemāk esošais vairs nepārklāj kameras attēlu.
+- Individuālā rezultātā punkti un pogas redzamas bez ritināšanas; šāvienu tabula ir zem tām.
+- Kameras tipa izvēli (web / global shutter) telefonā nerāda.
+
+### Mainīts
+
+- Sākuma ekrāna galvenā šūna („Trenēties”) ir zīmola sarkanā, nevis zaļā.
+
+### Noņemts
+
+- Poga „Izlaist” BOOT animācijā. Animāciju joprojām var izlaist ar pieskārienu, klikšķi vai taustiņu.
+
+## [0.21.2] – 2026-12-23
+
+Labojumi pēc Jāņa praktiskās pārbaudes ar web kameru Logi C270 (testa vide, 0.21.1; [visi atradumi](docs/DRYRAY_SASKARNE_SALIDZINAJUMS.md), 8. sadaļa). Trāpījumu uztveršana, kalibrācija un punktu skaitīšana nav mainīta. Pārbaudīts ar imitētu kameru.
+
+### Labots
+
+- Lāzera pārbaudes punkti vairs nepaliek sērijā.
+- Ja mērķis pazūd vai sērijas laikā tiek pakustināts, programma to parāda, vecās robežas vairs nezīmē kā spēkā esošas, un individuāli „Sākt” ir bloķēts, kamēr mērķis pazudis. Pati kalibrācija netiek pārrēķināta.
+- Augšējā poga „Atpakaļ” individuālajā treniņā ved uz vingrinājumiem, nevis sākumu; rezultātā ir poga „Cits vingrinājums”.
+- Viena šāvēja skata izkārtojums, arī platā ekrānā.
+- Ja web kameras ekspozīcija ir fiksēta, ekspozīcijas slīdnis ir izslēgts un paskaidrots (agrāk tas kustējās, bet neko nemainīja).
+
+### Pievienots
+
+- Šāvienu numuri pie punktiem kameras skatā.
+- Ielādes josla un animācija, kamēr kamera pieslēdzas.
+- „Trenēties kopā ar draugiem” (2–4 dalībnieki, viena kamera) no individuālā treniņa.
+- Rezultātā „Atskaņot šāvienus”: lāzera ceļš pēc šāviena un trāpījumi pa vienam. Ceļš pirms šāviena netiek ierakstīts.
+
+## [0.21.1] – 2026-12-23
+
+02. posma labojumi: atgriež sākotnējās versijas funkcijas, kas pārbūvē bija pazudušas ([salīdzinājums](docs/DRYRAY_SASKARNE_SALIDZINAJUMS.md), B kategorija). Trāpījumu uztveršana un punktu skaitīšana nav mainīta. Pārbaudīts ar imitētu kameru, ne ar īstu kameru un lāzeru.
+
+### Atjaunots
+
+- Izvēle „Kamera / Grafiskais”, noklusējums ir kameras skats. Sērijas laikā atkal redz dzīvu kameras attēlu ar robežu, gredzeniem, kodiem, riska masku, uztvertā punkta apli un kustības līnijām.
+- Gaismas rādītājs vienmēr redzams; „UGUNI!” uz ekrāna.
+- Individuālajā rezultātā kustības līnijas, līnija starp trāpījumiem, grupas izmērs mm, šāviena izcelšana un garām šāvienu skaits.
+- Lāzera pārbaudē punktu skaitļi un saraksts; „Restartēt” sērijas laikā; pilnekrāns sērijā un rezultātā; iestatījumu panelis aizveras, klikšķinot ārpus tā.
+
+### Pievienots
+
+- Kalibrētajam mērķim zilgans caurspīdīgs pildījums un augšas atzīme (josla, bulta, „AUGŠA”).
+- Kameras izvēle starta lapā un „Iestatījumi” → „Kamera”.
+- Melna kameras attēla paziņojums; web kamerai tad mēģina atgriezt automātisko ekspozīciju.
+
+### Labots (Jāņa praktiskā pārbaude testa vidē, 0.21.0)
+
+- Pirms BOOT animācijas uz brīdi parādījās nepabeigta saskarne.
+- Nevarēja izvēlēties, kuru pieslēgto kameru lietot.
+- Melns video ar atpazītu kameru: cēlonis nav apstiprināts, tāpēc labojums jāpārbauda ar to pašu kameru.
+
 ## [0.21.0] – 2026-12-23
 
 Konta un datu pamati (plāna 04. posma daļa). Trāpījumu uztveršana un punktu skaitīšana nav mainīta. Google pieslēgšanās pārbaudīta tikai ar imitāciju, un publicētajā programmā tā vēl ir izslēgta.
