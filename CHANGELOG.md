@@ -2,6 +2,12 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
+## [0.24.0] – 2026-12-24
+
+### Pievienots
+
+- Posma 03 pirmā daļa (03.a): savienojuma slānis [`app/src/connect/`](app/src/connect/README.md) ar ziņu formātu un pārbaudi, rindu, apstiprinājumiem un dubultu atmešanu; pārbaude `tests/audits/savienojums.cjs`. Saskarne un uztveršana nav mainīta, programma slāni vēl nelieto.
+
 ## [0.23.2] – 2026-12-24
 
 ### Mainīts
