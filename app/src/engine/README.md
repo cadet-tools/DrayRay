@@ -28,6 +28,8 @@ Lietotie iestatījumi: `cameraProfile` (`webcam` vai `ir`), `threshold`, `refrac
 | `observe(frame, geometry)` | Kadrs ārpus šaušanas: mācās fonu un mēra gaismu. `frame` var būt `null` |
 | `captureBackground(frame, geometry, force)` | Atjauno fona atsauci; ar `force` ņem šo kadru par jaunu atsauci |
 | `resetBackground(noise)` | Aizmirst fonu; lieto auto kalibrācija |
+
+Web kamerai ar sarkano lāzeru (`settings.redBoost`, noklusējumā ieslēgts) pēc spilgtuma starpības un pirms absolūtā detektora meklē arī sarkanuma pieaugumu (`R − (G+B)/2`): vismaz 28 virs fona, ne vairāk kā 9 šūnās no 1600 un bez aptumšošanās. Atcelšanai: `redBoost: false`.
 | `release()` | Atļauj nākamajam punktam būt jaunam trāpījumam |
 | `reset()` | `release()` un aizmirst neapstiprināto IR punktu |
 | `holdFrom(time)` | No šī brīža skaita aizsardzības laiku `refractory` |

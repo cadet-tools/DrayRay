@@ -80,6 +80,44 @@ export function mergeRegionGrids(grids) {
   return { ...grids[0], maxGrid, avgGrid };
 }
 
+// Sarkanums: cik daudz sarkanais kanāls pārsniedz pārējos. Uz pelēka vai balta fona tas ir
+// ap nulli, tāpēc sarkanam punktam ir daudz lielāka rezerve nekā spilgtumam.
+const redness = (d, i) => d[i] - (d[i + 1] + d[i + 2]) / 2;
+
+export function buildRedGrid(imageData, width, height, region, cols, rows) {
+  const data = imageData.data;
+  const { rx0, ry0, rx1, ry1 } = regionBounds(width, height, region);
+  const cellW = Math.max(1, (rx1 - rx0) / cols);
+  const cellH = Math.max(1, (ry1 - ry0) / rows);
+  const grid = new Float32Array(cols * rows);
+  for (let y = ry0; y < ry1; y++) {
+    for (let x = rx0; x < rx1; x++) {
+      const v = redness(data, (y * width + x) * 4);
+      const idx = Math.min(rows - 1, Math.floor((y - ry0) / cellH)) * cols + Math.min(cols - 1, Math.floor((x - rx0) / cellW));
+      if (v > grid[idx]) grid[idx] = v;
+    }
+  }
+  return grid;
+}
+
+// Punkta centrs: logā ap šūnu to pikseļu vidus, kuru sarkanums ir tuvu lielākajam.
+export function redSpotCentre(imageData, width, height, px, py, radius) {
+  const data = imageData.data;
+  const x0 = Math.max(0, px - radius), x1 = Math.min(width, px + radius + 1);
+  const y0 = Math.max(0, py - radius), y1 = Math.min(height, py + radius + 1);
+  let top = 0;
+  for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) top = Math.max(top, redness(data, (y * width + x) * 4));
+  let sx = 0, sy = 0, sum = 0;
+  for (let y = y0; y < y1; y++) {
+    for (let x = x0; x < x1; x++) {
+      const v = redness(data, (y * width + x) * 4);
+      if (v < top * 0.6) continue;
+      sx += x * v; sy += y * v; sum += v;
+    }
+  }
+  return sum ? { x: sx / sum / width, y: sy / sum / height } : null;
+}
+
 export function findDeltaSpot(bgGrid, laserGrid, width, height) {
   const n = bgGrid.cols * bgGrid.rows;
   let best = -1, bestDelta = 0;

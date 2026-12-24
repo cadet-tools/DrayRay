@@ -1,5 +1,10 @@
-import { analyzeSpotAt, buildRegionGrid, detectLaserInRegion, findDeltaSpot, measureRegionLight } from '../laser.js';
+import { analyzeSpotAt, buildRegionGrid, detectLaserInRegion, findDeltaSpot, measureRegionLight, buildRedGrid, redSpotCentre } from '../laser.js';
 import { targetRegion, toTarget } from './geometry.js';
+
+// Sarkanuma pieaugums, no kura tas ir punkts, un cik šūnās no 40×40 tas drīkst būt.
+const RED_MIN = 28;
+const RED_MAX_CELLS = 9;
+const RED_NOISE_CAP = 30;
 
 // Uztveršanas dzinējs vienam mērķim: kadrs → „trāpījums: kur un kad”.
 // Nezina par treniņa stāvokļiem, punktiem, skaņu un ekrānu. Saskarne: README.md.
@@ -14,6 +19,8 @@ export class HitEngine {
     this._pendingHit = null;      // IR režīms: kandidāts, kas gaida apstiprinājumu (N kadri pēc kārtas)
     this._bgGrid = null;          // mērķa zonas "miera" spilgtuma atsauce (fona atņemšanai)
     this._bgNoise = 0;            // izmērītais fona trokšņa maksimums (adaptīvam slieksnim)
+    this._bgRed = null;           // tās pašas zonas sarkanuma atsauce
+    this._redNoise = 0;
   }
 
   // ---------- Vadība ----------
@@ -33,6 +40,14 @@ export class HitEngine {
   resetBackground(noise = 0) {
     this._bgGrid = null;
     this._bgNoise = noise;
+    this._bgRed = null;
+    this._redNoise = 0;
+  }
+
+  // Sarkanuma uztveršana: tikai web kamerai ar sarkano lāzeru, izslēdzama ar settings.redBoost.
+  get _redOn() {
+    const s = this.settings;
+    return s.redBoost === true && s.cameraProfile !== 'ir' && s.colorMode === 'red';
   }
 
   // ---------- Kadri ----------
@@ -53,6 +68,7 @@ export class HitEngine {
     const delta = this._detectDelta(frame, geometry);
     let strict = delta && delta.detected ? delta : null;
     let diag = delta || null;
+    if (!strict) strict = this._detectRed(frame, geometry);
     if (!strict) {
       const abs = this._detectAbsolute(frame, geometry, false);
       if (abs.detected) strict = abs;
@@ -190,6 +206,7 @@ export class HitEngine {
   // pielāgojas lēni mainīgam apgaismojumam; izsaucam TIKAI tad, kad nav trāpījuma, lai
   // pats punkts netiktu "iemācīts" par fonu. force: šo kadru ņem par jaunu atsauci.
   captureBackground(frame, geometry, force = false) {
+    this._captureRed(frame, geometry, force);
     const cur = this._regionGrid(frame, geometry);
     if (force || !this._bgGrid || this._bgGrid.cols !== cur.cols || this._bgGrid.rows !== cur.rows) {
       this._bgGrid = cur;
@@ -207,7 +224,50 @@ export class HitEngine {
     this._bgGrid.cellW = cur.cellW; this._bgGrid.cellH = cur.cellH;
   }
 
+  _redGrid(frame, geometry) {
+    return buildRedGrid(frame.image, frame.width, frame.height, targetRegion(geometry, 1.12), 40, 40);
+  }
+
+  _captureRed(frame, geometry, force) {
+    if (!this._redOn) { this._bgRed = null; return; }
+    const cur = this._redGrid(frame, geometry);
+    if (force || !this._bgRed) { this._bgRed = cur; return; }
+    let max = 0;
+    for (let i = 0; i < cur.length; i++) {
+      max = Math.max(max, cur[i] - this._bgRed[i]);
+      this._bgRed[i] += 0.12 * (cur[i] - this._bgRed[i]);
+    }
+    // Trokšņa vērtība ir ierobežota: garām pavadīta roka nedrīkst uz vairākām sekundēm apstādināt uztveršanu.
+    this._redNoise = Math.max(this._redNoise * 0.985, Math.min(max, RED_NOISE_CAP));
+  }
+
   // ---------- Detektori ----------
+  // Sarkans punkts uz gaiša fona, kur spilgtumam vairs nav kur augt. Lai roka vai sarkans
+  // priekšmets netiktu ieskaitīts: izmaiņai jābūt mazai (dažas šūnas) un tā nedrīkst tumšināt.
+  _detectRed(frame, geometry) {
+    if (!this._redOn || !this._bgRed || !this._bgGrid) return null;
+    const { image, width: w, height: h } = frame;
+    const light = this._regionGrid(frame, geometry);
+    if (light.cols !== this._bgGrid.cols || light.rows !== this._bgGrid.rows) return null;
+    const cur = this._redGrid(frame, geometry);
+    const min = Math.max(RED_MIN, Math.round(this._redNoise * 1.5 + 10));
+    let best = -1, delta = 0, cells = 0;
+    for (let i = 0; i < cur.length; i++) {
+      const d = cur[i] - this._bgRed[i];
+      if (d < min) continue;
+      cells++;
+      if (d > delta && light.maxGrid[i] >= this._bgGrid.maxGrid[i] - 8) { delta = d; best = i; }
+    }
+    if (best < 0 || cells > RED_MAX_CELLS) return null;
+    const px = Math.round(light.rx0 + (best % light.cols + 0.5) * light.cellW);
+    const py = Math.round(light.ry0 + (Math.floor(best / light.cols) + 0.5) * light.cellH);
+    const p = redSpotCentre(image, w, h, px, py, Math.ceil(Math.max(light.cellW, light.cellH)));
+    return p && {
+      detected: true, x: p.x, y: p.y, count: cells,
+      peak: light.maxGrid[best], background: this._bgGrid.maxGrid[best], delta
+    };
+  }
+
   _detectAbsolute(frame, geometry, relaxed) {
     const base = this.threshold(frame.gain);
     const thr = relaxed ? Math.max(65, base - 35) : base;

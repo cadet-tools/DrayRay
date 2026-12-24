@@ -151,7 +151,15 @@ export class SettingsPanel {
     range('glareContrast', 'glareCtrV', 'glareContrast', 'setGlareContrastMin');
     range('spotSize', 'spotSizeV', 'spotSize', 'setSpotSizeMax');
 
-    onChoice('colorSeg', 'c', (c) => { audio.click(); this.getSession()?.setColorMode(c); this._savePanel('colorMode', c); });
+    onChoice('colorSeg', 'c', (c) => { audio.click(); this.getSession()?.setColorMode(c); this._savePanel('colorMode', c);
+      if (this.getSession()) this.showSettings(this.getSession().settings);
+    });
+    onChoice('redBoostSeg', 'r', (r) => {
+      audio.click();
+      this.getSession()?.setRedBoost(r === 'on');
+      this._savePanel('redBoost', r === 'on');
+      if (this.getSession()) this.showSettings(this.getSession().settings);
+    });
     onChoice('irChannelSeg', 'ch', (ch) => { audio.click(); this.getSession()?.setIrChannel(ch); this._savePanel('irChannel', ch); });
 
     // Aizmirst šī kameras tipa slīdņus un atgriež noklusējumu, neaizverot treniņu.
@@ -200,6 +208,8 @@ export class SettingsPanel {
     // Rāda tikai to, kas šim kameras tipam der: IR sensors krāsas neatšķir.
     const ir = s.cameraProfile === 'ir';
     el('colorField').classList.toggle('hidden', ir);
+    markChoice(el('redBoostSeg'), 'r', s.redBoost ? 'on' : 'off');
+    el('redBoostField').classList.toggle('hidden', ir || s.colorMode !== 'red');
     el('irChannelField').classList.toggle('hidden', !ir);
   }
 
@@ -209,6 +219,7 @@ export class SettingsPanel {
     const s = session.settings;
     if (p.colorMode && session.cameraProfile !== 'ir') s.colorMode = p.colorMode;
     if (p.irChannel) s.irChannel = p.irChannel;
+    if (p.redBoost != null) s.redBoost = p.redBoost;
     if (p.threshold != null) s.threshold = p.threshold;
     if (p.refractory != null) s.refractory = p.refractory;
     if (p.cameraExposure != null) s.cameraExposure = p.cameraExposure;

@@ -271,6 +271,8 @@ const TEXTS = {
   'set.backup': ['Rezerves detektors', 'Backup detector'],
   'set.backupHint': ['Šīs izvēles pagaidām neietekmē galveno detektoru.', 'These options do not affect the main detector yet.'],
   'set.color': ['Lāzera krāsa', 'Laser color'],
+  'set.redBoost': ['Sarkanais uz gaiša fona', 'Red on a light background'],
+  'set.redBoostHint': ['Meklē arī sarkanuma pieaugumu, lai lāzeru uztvertu uz pelēkā un baltā. Izslēdz, ja parādās viltus šāvieni.', 'Also looks for a rise in redness, so the laser is caught on grey and white. Turn it off if false shots appear.'],
   'set.any': ['Jebkura', 'Any'],
   'set.red': ['Sarkans', 'Red'],
   'set.brightZone': ['Gaišā zona', 'Bright area'],

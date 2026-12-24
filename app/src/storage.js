@@ -23,6 +23,7 @@ function cleanPanel(p) {
   const s = obj(p);
   return compact({
     colorMode: one(s.colorMode, ['any', 'red', 'green']),
+    redBoost: typeof s.redBoost === 'boolean' ? s.redBoost : undefined,
     irChannel: one(s.irChannel, ['auto', 'green', 'min', 'max']),
     threshold: num(s.threshold, 100, 255),
     refractory: num(s.refractory, 80, 800),

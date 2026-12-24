@@ -19,6 +19,7 @@ export class Session {
     this.settings = {
       cameraProfile: this.cameraProfile,
       colorMode: 'any',
+      redBoost: true, // sarkanā lāzera uztveršana arī pēc sarkanuma (tikai web kamera)
       threshold: TARGET_CONFIG.laserThreshold,
       refractory: TARGET_CONFIG.refractoryMs,
       brightMask: false,
@@ -270,6 +271,10 @@ export class Session {
     this.settings.colorMode = this.cameraProfile === 'ir' ? 'any' : c;
   }
 
+  setRedBoost(on) {
+    this.settings.redBoost = on;
+  }
+
   setIrChannel(mode) {
     this.settings.irChannel = mode;
     this.cameras.forEach((c) => c.setIrChannel(mode));
@@ -331,6 +336,7 @@ export class Session {
     const def = (key, base) => o[key] ?? base;
     Object.assign(this.settings, {
       colorMode: def('colorMode', 'any'), // web kamerai profils dod 'red'
+      redBoost: true,
       threshold: def('threshold', TARGET_CONFIG.laserThreshold),
       refractory: TARGET_CONFIG.refractoryMs,
       glareAreaLimit: def('glareAreaLimit', TARGET_CONFIG.glareAreaLimit),

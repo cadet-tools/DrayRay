@@ -274,6 +274,30 @@ const G = {
     noErrors(p);
   },
 
+  // 0.21.6: sarkans punkts, kas nav spožāks par papīru (kā īsts lāzers uz izbalināta fona), tikai sarkanāks.
+  async sarkanais(b) {
+    const p = await open(b, { role: 'solo' });
+    await p.click('#trainBtn'); await safety(p); await live(p);
+    const red = (r) => p.evaluate((size) => window.__sim.shot(0, 105, 60, 130, size, '#c06060'), r);
+    const next = () => text(p, '#trainShot');
+    await red(45);
+    ok('lielu sarkanu laukumu (roka, priekšmets) neieskaita', /^Šāviens 1 /.test(await next()), await next());
+    await red(5);
+    await p.waitForFunction(() => /^Šāviens 2 /.test(document.querySelector('#trainShot').textContent));
+    ok('sarkanu punktu uz balta papīra ieskaita', true);
+    noErrors(p);
+
+    const off = await open(b, { role: 'solo' });
+    await off.click('#trainBtn'); await safety(off); await ready(off);
+    await off.click('#settingsToggle'); await off.click('#tab-advanced');
+    await off.click('#redBoostSeg [data-r=off]'); await off.click('#settingsClose');
+    await live(off);
+    await off.evaluate(() => window.__sim.shot(0, 105, 60, 130, 5, '#c06060'));
+    ok('ar izslēgtu slēdzi uztveršana ir kā iepriekš', /^Šāviens 1 /.test(await text(off, '#trainShot')), await text(off, '#trainShot'));
+    ok('slēdža izvēle saglabāta', await off.evaluate(() => JSON.parse(localStorage.getItem('dryray_settings_v1')).panel.webcam.redBoost === false));
+    noErrors(off);
+  },
+
   // 0.21.5: kalibrēšanas piedāvājums, kustība, sarkanais lāzers, telefona rezultāts un vide.
   async telefons(b) {
     const keep = () => { window.__keepCalib = true; };
