@@ -1,6 +1,6 @@
 # DRYRAY user guide
 
-For version 0.21.7. [Latviski](LIETOTAJA_INSTRUKCIJA.md)
+For version 0.22.0. [Latviski](LIETOTAJA_INSTRUKCIJA.md)
 
 > On the first start the app asks who is training. A short guide is also in the app: **Menu → Help**.
 
@@ -91,7 +91,9 @@ If a series is still running, the app asks before it deletes the results.
 **Good to know**
 
 - The app window must stay visible during a series. If you hide it, the series pauses by itself.
-- The individual home screen shows the sessions and shots of this week. There is no result history yet; to keep a result, take a screenshot.
+- The individual home screen shows the sessions and shots of this week. All scored series are under **My progress** (for instructors **Results**): open a series to see the target and the points and time of each shot. History is kept only on this device and can be deleted there.
+- The **Distance** choice on the start screen only records the distance with the result.
+- When several people train, a **Results table** (on a phone the “Table” button) shows after the series with the winner and the fastest hit.
 
 In the group result each shooter’s window has a **Replay** button.
 

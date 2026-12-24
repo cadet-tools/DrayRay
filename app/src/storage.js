@@ -4,7 +4,7 @@
 
 import { TASK_IDS } from './edu/tasks.js';
 import { OWN_MAX } from './edu/questions.js';
-import { EXERCISES } from './exercises.js';
+import { DISTANCES, EXERCISES } from './exercises.js';
 
 const EXERCISE_IDS = EXERCISES.filter((x) => !x.wip).map((x) => x.id);
 
@@ -41,6 +41,7 @@ export function cleanSaved(raw) {
     ...compact({ role: one(r.role, ['solo', 'instructor']) }),
     setup: compact({
       exercise: one(s.exercise, EXERCISE_IDS),
+      distance: one(s.distance, DISTANCES),
       shooterCount: int(s.shooterCount, 1, 4),
       cameraCount: int(s.cameraCount, 1, 4),
       shotCount: int(s.shotCount, 1, 100),

@@ -267,7 +267,7 @@ function drawShotMarker(ctx, p, shot, index, options) {
     ctx.font = `bold ${Math.max(8, dot * (isHi ? 1.15 : 1))}px Inter, sans-serif`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText(miss ? '0' : String(index + 1), p.x, p.y);
+    ctx.fillText(String(index + 1), p.x, p.y);
   }
 }
 

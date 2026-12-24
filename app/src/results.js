@@ -31,9 +31,9 @@ export function clearResults(now = Date.now()) {
   return write(data);
 }
 
-// entry: { exercise, participant, group, shots: [{ u, v, score, time }] }
+// entry: { exercise, participant, group, distance, shots: [{ u, v, score, time }] }
 // Ja rezultātu glabāšana privātuma iestatījumos ir izslēgta, neko neraksta.
-export function addResult({ exercise, participant, group = false, shots }, now = Date.now()) {
+export function addResult({ exercise, participant, group = false, distance = null, shots }, now = Date.now()) {
   const data = read();
   const record = {
     eventId: newId(),
@@ -42,6 +42,7 @@ export function addResult({ exercise, participant, group = false, shots }, now =
     exercise,
     participant,
     group,
+    ...(distance ? { distance } : {}),
     total: shots.reduce((s, x) => s + x.score, 0),
     shots: shots.map((s) => ({ u: s.u, v: s.v, score: s.score, time: s.time }))
   };

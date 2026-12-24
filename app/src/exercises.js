@@ -1,6 +1,9 @@
 // Vingrinājumi kā dati. Jaunu veidu (ātrums, signāls, dueļi) pievieno šeit, kad tas strādā (posms 05).
 // shots: šāvienu skaits sērijā; null = lietotāja ievadīts (1–100); Infinity = bez ierobežojuma.
 // wip: vēl nav izveidots, rāda ar žetonu „Izstrādē” un nevar sākt. group: filtrs sarakstā.
+// Attāluma izvēle (metros): tikai pieraksta pie rezultāta, punktus nemaina.
+export const DISTANCES = [3, 5, 7, 10, 15, 25];
+
 export const EXERCISES = [
   { id: 'p5', shots: 5, group: 'precision', icon: 'target', scored: true },
   { id: 'p10', shots: 10, group: 'precision', icon: 'target', scored: true },

@@ -307,6 +307,46 @@ const G = {
     noErrors(s);
   },
 
+  // 0.22.0: distance, vēsture ierīcē, dalībnieku tabula ar uzvarētāju.
+  async vesture(b) {
+    const p = await open(b, { role: 'solo' });
+    await p.evaluate(() => { location.hash = '#/progress'; });
+    await p.waitForSelector('.hist-empty');
+    ok('tukša vēsture bez izdomātiem datiem', (await p.$$('.hist-item')).length === 0);
+    await p.evaluate(() => { location.hash = '#/'; });
+    await p.click('#trainBtn'); await safety(p);
+    await p.selectOption('#soloSide .distance-select', '7');
+    await live(p); await shot(p); await shot(p, 30); await p.click('#trainStop'); await atView(p, 'app:result');
+    ok('rezultātā distance', (await p.textContent('#resultDistance')).includes('7 m'));
+    await p.click('#resultView a[data-route=progress]');
+    await p.waitForSelector('.hist-item');
+    ok('sērija vēsturē ar distanci', (await p.textContent('.hist-item summary')).includes('7 m'));
+    await p.click('.hist-item summary');
+    await p.waitForSelector('.hist-item .dtarget .dt-shot');
+    ok('atvērtā sērijā tabula un mērķis', (await p.$$('.hist-item tbody tr')).length === 2 && (await p.$$('.hist-item .dt-shot')).length === 2);
+    await p.reload(); await p.waitForSelector('.hist-item');
+    ok('vēsture saglabājas pēc pārlādēšanas', (await p.$$('.hist-item')).length === 1);
+    await p.click('#histClear');
+    ok('dzēšana prasa apstiprinājumu', (await p.$$('.hist-item')).length === 1);
+    await p.click('#histClear');
+    await p.waitForSelector('.hist-empty');
+    noErrors(p);
+
+    const g = await open(b, { role: 'solo' });
+    await g.evaluate((u) => window.__sim.load(u, [{ x: 160, y: 60, w: 400 }, { x: 720, y: 60, w: 400 }]), L.sheets.slice(0, 2));
+    await g.click('#trainBtn'); await safety(g); await ready(g);
+    await g.click('#soloTogether [data-n="2"]');
+    await g.waitForFunction(() => document.querySelectorAll('.shooter').length === 2 && [...document.querySelectorAll('.phase')].every((x) => x.textContent === 'Gatavs'));
+    ok('tabulas pirms sērijas nav', !(await g.isVisible('#rounds')));
+    await g.click('#startAllBtn'); await g.waitForTimeout(3900);
+    for (let i = 0; i < 5; i++) { await shot(g, i * 12); await g.evaluate((d) => window.__sim.shot(1, 105 + d, 148), i * 12); }
+    await g.waitForSelector('#rounds:not(.hidden) .rounds-table');
+    ok('tabulā katram šāvienam rinda', (await g.$$('.rounds-table tbody tr')).length === 5);
+    ok('atzīmēts uzvarētājs un ātrākais', (await g.$$('.rounds-table thead th.win')).length === 1 && (await g.$$('.rounds-table .fastest')).length >= 1);
+    await g.setViewportSize({ width: 390, height: 844 });
+    noErrors(g);
+  },
+
   // 0.21.6: sarkans punkts, kas nav spožāks par papīru (kā īsts lāzers uz izbalināta fona), tikai sarkanāks.
   async sarkanais(b) {
     const p = await open(b, { role: 'solo' });

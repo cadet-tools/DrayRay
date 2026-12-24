@@ -1,6 +1,6 @@
 # DRYRAY lietotāja instrukcija
 
-Versijai 0.21.7. [In English](USER_GUIDE.md)
+Versijai 0.22.0. [In English](USER_GUIDE.md)
 
 > Pirmajā reizē programma jautā, kas trenējas. Īsa instrukcija ir arī programmā: **Izvēlne → Palīdzība**.
 
@@ -87,7 +87,9 @@ Ja sērija vēl notiek, programma pirms rezultātu dzēšanas pārjautā.
 **Labi zināt**
 
 - Kamēr sērija notiek, programmas logam jābūt redzamam. Ja to paslēpj, sērija pati apstājas pauzē.
-- Individuālā sākumlapā rāda, cik treniņu un šāvienu bijis šonedēļ. Rezultātu vēstures vēl nav; ja rezultātu vajag saglabāt, uzņem ekrānattēlu.
+- Individuālā sākumlapā rāda, cik treniņu un šāvienu bijis šonedēļ. Visas sērijas ar punktiem ir sadaļā **Mans progress** (instruktoram **Rezultāti**): atver sēriju, lai redzētu mērķi un katra šāviena punktus un laiku. Vēsture glabājas tikai šajā ierīcē; to var izdzēst turpat.
+- **Distance** izvēle sākuma ekrānā tikai pieraksta attālumu pie rezultāta.
+- Ja trenējas vairāki, pēc sērijas redzama **Rezultātu tabula** (telefonā poga „Tabula”) ar uzvarētāju un ātrāko trāpījumu.
 
 Grupas rezultātā katra šāvēja logā ir poga **Atskaņot**.
 

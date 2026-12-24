@@ -470,3 +470,38 @@ html.phone #app[data-view=group] .statusbar--app{font-size:13px;flex-wrap:nowrap
   html.phone #app[data-view=result] #resultView .stage-actions>*,
   html.phone #app[data-view=result] #resultView .result-tools button{min-height:36px}
 }
+
+/* Attālums, „Pielāgojas…”, dalībnieku tabula un vēsture. */
+.distance-field{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.adjusting{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);display:grid;justify-items:center;gap:6px;width:min(220px,80%);padding:8px 10px;background:rgba(12,16,17,.82);color:#fff;font-size:14px;text-align:center;pointer-events:none}
+.adjusting i{display:block;width:100%;height:4px;background:linear-gradient(90deg,var(--brand),var(--brand)) no-repeat var(--line);background-size:35% 100%;animation:cam-load 1.1s ease-in-out infinite alternate}
+@media (prefers-reduced-motion:reduce){.adjusting i{animation:none}}
+#app:not([data-view=group]) .rounds,#app:not([data-view=group]) #roundsBtn{display:none}
+.rounds{max-width:900px;width:calc(100% - 24px);min-width:0;margin:12px auto}
+#roundsBody{overflow-x:auto}
+html:not(.phone) #app[data-view=group]:has(#rounds:not(.hidden)){height:auto;min-height:calc(100dvh - var(--bar-h));grid-template-rows:auto auto auto auto auto}
+@media (max-width:600px){.rounds-table{font-size:13px}.rounds-table :is(th,td){padding:4px 3px}.rounds-table td>*{display:block;margin-left:0}}
+.rounds header{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#roundsClose,#roundsBtn{display:none}
+.rounds-table td>*{margin-left:6px}
+.rounds-table .win{background:rgba(54,211,153,.2)}
+.rounds-table thead small{display:block;font-size:13px;font-weight:700}
+.rounds-table .fastest .ic{width:14px;height:14px;vertical-align:-2px;color:#ffd166}
+.rounds-table tbody th,.rounds-table tfoot th{text-align:left}
+html.phone #app[data-view=group] #roundsBtn:not(.hidden){display:inline-flex;justify-content:center;align-items:center}
+html.phone #app[data-view=group] .global-controls:has(#roundsBtn:not(.hidden)){grid-template-columns:1.4fr repeat(4,1fr)}
+html.phone .rounds{display:none}
+html.phone #app[data-view=group] .rounds.open{display:block;position:fixed;inset:0;z-index:60;margin:0;width:auto;max-width:none;padding:8px 10px;overflow:auto;background:var(--bg)}
+html.phone .rounds.open #roundsClose{display:inline-block}
+html.phone .rounds-table{font-size:13px}
+html.phone .rounds-table :is(th,td){padding:3px 5px}
+.history{display:grid;gap:10px;max-width:760px}
+.hist-item{border:1px solid var(--line);padding:8px 10px}
+.hist-item summary{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;cursor:pointer}
+.hist-item summary b{margin-left:auto}
+.hist-when{color:var(--muted)}
+.hist-list{display:grid;gap:6px}
+.hist-body{display:flex;flex-wrap:wrap;gap:14px;margin-top:8px}
+.hist-body .dtarget{width:min(280px,100%);height:auto;aspect-ratio:1}
+.hist-body .result-table{flex:1 1 200px;width:auto;align-self:start}
+.history #histClear{justify-self:start}

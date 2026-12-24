@@ -145,7 +145,6 @@
       <a href="#/progress" data-route="progress" class="hex hex--ll">
         <svg class="ic" aria-hidden="true"><use href="#ic-chart"/></svg>
         <span class="hex-label" data-i18n="home.progress"></span>
-        <span class="wip" data-i18n="common.wip"></span>
       </a>
       <a href="#/duelis" data-route="duelis" class="hex hex--lr">
         <svg class="ic" aria-hidden="true"><use href="#ic-people"/></svg>
@@ -180,7 +179,6 @@
       <a href="#/rezultati" data-route="rezultati" class="hex hex--ll">
         <svg class="ic" aria-hidden="true"><use href="#ic-chart"/></svg>
         <span class="hex-label" data-i18n="home.results"></span>
-        <span class="wip" data-i18n="common.wip"></span>
       </a>
       <a href="#/aprikojums" data-route="aprikojums" class="hex hex--lr">
         <svg class="ic" aria-hidden="true"><use href="#ic-camera"/></svg>
@@ -206,6 +204,7 @@
 
       <div class="pane" data-pane="exercise">
         <ul class="ex-cards" id="prepExList"></ul>
+        <label class="field distance-field"><span data-i18n="dist.label"></span><select class="distance-select"><option value="" data-i18n="dist.none"></option></select></label>
         <h3 data-i18n="shots.count"></h3>
         <div class="choices" id="setupShotPresets" role="group" data-i18n-attr="aria-label:shots.count"><button type="button" data-n="3">3</button><button type="button" data-n="5">5</button><button type="button" data-n="10">10</button></div>
         <div class="custom-row">
@@ -510,6 +509,7 @@
     <label class="safe-check"><input type="checkbox" id="soloSafe"><span data-i18n="safety.confirm"></span></label>
     <button type="button" class="go" id="soloStart"></button>
     <button type="button" id="soloTest" data-i18n-attr="title:win.testTitle"></button>
+    <label class="field distance-field"><span data-i18n="dist.label"></span><select class="distance-select"><option value="" data-i18n="dist.none"></option></select></label>
     <div id="soloCameras" class="camera-picks"></div>
     <div class="together">
       <h3 data-i18n="solo.together"></h3>
@@ -547,14 +547,20 @@
       <p class="hint hidden" id="resultFree" data-i18n="solo.freeNote"></p>
       <table class="result-table"><thead><tr><th scope="col" data-i18n="score.shot"></th><th scope="col" id="resultPointsHead" data-i18n="score.points"></th><th scope="col" data-i18n="score.time"></th></tr></thead><tbody id="resultRows"></tbody></table>
       <p id="resultTime"></p>
+      <p id="resultDistance" class="hidden"></p>
       <p id="resultGroup" class="hidden"></p>
       <p id="resultMissed" class="result-missed hidden"></p>
       <div class="result-tools"><button type="button" id="resultReplay" data-i18n="solo.replay"></button><button type="button" id="resultTraces" aria-pressed="true"></button><button type="button" class="page-full" data-page-full><svg class="ic" aria-hidden="true"><use href="#ic-full"/></svg><span data-i18n="menu.fullscreen"></span></button></div>
-      <div class="stage-actions"><button type="button" class="go" id="resultAgain" data-i18n="solo.again"></button><a class="btn-link" href="#/vingrinajumi" data-route="vingrinajumi" data-i18n="solo.another"></a><a class="btn-link" href="#/" data-route="" data-i18n="common.toStart"></a></div>
+      <div class="stage-actions"><button type="button" class="go" id="resultAgain" data-i18n="solo.again"></button><a class="btn-link" href="#/vingrinajumi" data-route="vingrinajumi" data-i18n="solo.another"></a><a class="btn-link" href="#/progress" data-route="progress" data-i18n="hist.open"></a><a class="btn-link" href="#/" data-route="" data-i18n="common.toStart"></a></div>
     </div>
   </section>
 
   <main id="shooterGrid"></main>
+
+  <section id="rounds" class="rounds hidden" aria-labelledby="roundsTitle">
+    <header><h3 id="roundsTitle" data-i18n="rounds.title"></h3><button type="button" id="roundsClose" data-i18n="common.close"></button></header>
+    <div id="roundsBody"></div>
+  </section>
 
   <aside id="settingsPanel" class="drawer hidden" aria-labelledby="settingsTitle">
     <header class="drawer-head">
@@ -653,6 +659,7 @@
     <button id="pauseAllBtn" type="button" disabled></button>
     <button class="danger" id="stopAllBtn" type="button" disabled></button>
     <button id="restartAllBtn" type="button" disabled></button>
+    <button id="roundsBtn" class="hidden" type="button" data-i18n="rounds.open"></button>
   </section>
 </div>
 

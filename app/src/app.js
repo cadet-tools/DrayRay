@@ -6,8 +6,9 @@ import { initLang, onLang, put, putRaw } from './i18n.js';
 import { audio } from './audio.js';
 import { Session } from './session.js';
 import { Menu, STEPS } from './menu.js';
-import { byShots, exercise, shotsFor } from './exercises.js';
+import { byShots, exercise, shotsFor, DISTANCES } from './exercises.js';
 import { addResult } from './results.js';
+import { watchRounds } from './flow/rounds.js';
 import { showSafety } from './flow/safety.js';
 import { SoloView } from './flow/solo.js';
 import { watchGroup } from './flow/groupLive.js';
@@ -63,9 +64,9 @@ function store() {
 }
 
 function persist() {
-  const { shooterCount, cameraCount, shotCount, detectionMode, cameraProfile, deviceIds, names, exercise: ex, cameraLabels } = state;
+  const { shooterCount, cameraCount, shotCount, detectionMode, cameraProfile, deviceIds, names, exercise: ex, cameraLabels, distance } = state;
   saved.setup = {
-    exercise: ex, shooterCount, cameraCount, shotCount, detectionMode, cameraProfile,
+    exercise: ex, distance, shooterCount, cameraCount, shotCount, detectionMode, cameraProfile,
     deviceIds: Array.from(deviceIds, (id) => id || null),
     names: Array.from(names, (n) => n || ''),
     cameraLabels: Array.from(cameraLabels, (n) => n || '')
@@ -323,7 +324,8 @@ async function launch(isSolo, friends = 0) {
   const common = {
     deviceIds, cameraLabels, shotCount, detectionMode, cameraProfile,
     onFinish(shooter) {
-      if (scored && shooter.shots.length) addResult({ exercise: ex.id, participant: isSolo ? 0 : shooter.index, group: !isSolo, shots: shooter.shots });
+      shooter.distance = state.distance || null;
+      if (scored && shooter.shots.length) addResult({ exercise: ex.id, participant: isSolo ? 0 : shooter.index, group: !isSolo, distance: shooter.distance, shots: shooter.shots });
     }
   };
   const current = new Session(isSolo
@@ -520,6 +522,16 @@ window.addEventListener('unhandledrejection', (e) => reportError(e.reason));
 // ---------- Kopējā vadība ----------
 const onClick = (id, fn) => el(id).addEventListener('click', () => { audio.click(); if (session) fn(session); });
 onClick('startAllBtn', (s) => s.startAll());
+watchRounds({ getSession: () => session, isScored: () => exercise(state.exercise).scored });
+document.querySelectorAll('.distance-select').forEach((select) => {
+  select.append(...DISTANCES.map((m) => new Option(`${m} m`, String(m))));
+  select.value = String(state.distance || '');
+  select.addEventListener('change', () => {
+    state.distance = Number(select.value) || null;
+    document.querySelectorAll('.distance-select').forEach((s) => { s.value = select.value; });
+    persist();
+  });
+});
 onClick('pauseAllBtn', (s) => s.togglePauseAll());
 onClick('stopAllBtn', (s) => s.stopAll());
 onClick('restartAllBtn', (s) => s.requestRestartAll());

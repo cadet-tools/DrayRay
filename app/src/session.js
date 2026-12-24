@@ -327,7 +327,9 @@ export class Session {
   get exposureFixed() { return this.cameraProfile !== 'ir' && this.cameras.some((c) => c.manualLocked && !c.supportsRealExposure); }
 
   async autoCalibrateCamera(onStatus) {
-    return runAutoCalibration(this, onStatus);
+    const mark = (on) => this.shooters.forEach((s) => { s.autoCalibrating = on; s.render(); });
+    mark(true);
+    try { return await runAutoCalibration(this, onStatus); } finally { mark(false); }
   }
 
   // Detektēšanas slīdņi atpakaļ uz izvēlētā kameras tipa noklusējumu.

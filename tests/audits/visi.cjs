@@ -22,7 +22,7 @@ const JOBS = [
   ...group('biblioteka.cjs', ['logika', 'redaktors', 'biblioteka', 'fails', 'drosiba', 'pieejamiba',
     'ekrani 3840,1920,1366', 'ekrani 1280,1180,1024', 'ekrani 820,768,844', 'ekrani 390,360,320']),
   ...group('faze2.cjs', ['pauze', 'kamera', 'saglabat', 'valoda', 'izkartojums']),
-  ...group('celi.cjs', ['individuali', 'kludas', 'atradumi', 'atsauksmes', 'uztversana', 'telefons', 'sarkanais', 'gulus', 'instruktors', 'sakumlapas']),
+  ...group('celi.cjs', ['individuali', 'kludas', 'atradumi', 'atsauksmes', 'uztversana', 'telefons', 'sarkanais', 'gulus', 'vesture', 'instruktors', 'sakumlapas']),
   { cmd: `konta.cjs ${PORT}` },
   // Uztveršanas etalons: tie paši kadri, tie paši notikumi.
   { cmd: `dzinejs.cjs ${PORT}` },

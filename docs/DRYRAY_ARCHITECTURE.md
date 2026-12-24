@@ -110,3 +110,9 @@ access/entitlements.js (noteikumi; programma vēl neizmanto) → vēlāk: server
 - `flow/calibPrompt.js` rāda logu, kad katra kamera redz mērķi; izvēli atceras lapas atmiņā.
 - `autoCalib.js` mērījumu nepielieto, ja mērījuma laikā mērķis pārvietojās vai fona troksnis pārsniedz 70.
 - `shooter.js` `_watchTarget` salīdzina kodu vietu ar šablonu visos stāvokļos; `_movedNow` to vēlreiz pārbauda trāpījuma brīdī ar nenogludinātiem kodiem. Dzinējs (`engine/`) nav mainīts.
+
+## Vēsture un tabula (0.22.0)
+
+- `results.js` glabā sērijas pārlūka `localStorage` (`dryray_results_v1`) bez vārdiem; jauns neobligāts lauks `distance` (metri).
+- `flow/history.js` rāda vēsturi adresēs `#/progress` un `#/rezultati`; `flow/rounds.js` rāda vairāku dalībnieku tabulu. Abi tikai lasa datus, punktus neskaita.
+- „Pielāgojas…” rāda, kamēr notiek auto kalibrācija vai mērķis tiek pārrēķināts.

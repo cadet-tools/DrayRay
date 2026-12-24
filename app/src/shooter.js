@@ -128,6 +128,7 @@ export class Shooter {
           <canvas class="view" role="img"></canvas>
           <button class="cam-retry hidden" type="button" data-i18n="cam.retry"></button>
           <div class="cam-loading hidden" aria-hidden="true"><span data-i18n="cam.waiting"></span><i></i></div>
+          <div class="adjusting hidden" role="status"><span data-i18n="cam.adjusting"></span><i></i></div>
           <div class="light-hud" data-i18n-attr="title:light.title">
             <span class="lh-state"></span>
             <span class="lh-peak"></span>
@@ -668,6 +669,8 @@ export class Shooter {
     this.camRetryBtn.classList.toggle('hidden', !this.camera.error);
     this.camRetryBtn.disabled = !!this.camera.retrying;
     this.root.querySelector('.cam-loading').classList.toggle('hidden', this.camera.ready || (!!this.camera.error && !this.camera.retrying));
+    const adjusting = this.camera.ready && (this.autoCalibrating || !!this._moveTo || performance.now() < (this._refineUntil || 0));
+    this.root.querySelector('.adjusting').classList.toggle('hidden', !adjusting);
   }
 
   // ---------- Pauze ----------

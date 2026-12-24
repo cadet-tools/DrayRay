@@ -157,6 +157,8 @@ export class SoloView {
     el('resultOf').classList.toggle('hidden', !scored);
     if (scored) put(el('resultOf'), 'solo.of', { n: shots.length * TARGET_CONFIG.rings });
     put(el('resultTime'), 'score.timeTotal', { s: num(shots.reduce((s, x) => s + (x.time || 0), 0), 2) });
+    el('resultDistance').classList.toggle('hidden', !shooter.distance);
+    if (shooter.distance) putRaw(el('resultDistance'), `${t('dist.label')}: ${shooter.distance} m`);
     el('resultFree').classList.toggle('hidden', scored);
     el('resultPointsHead').classList.toggle('hidden', !scored);
     const highlight = this._highlight = (i) => {
@@ -176,7 +178,7 @@ export class SoloView {
     if (group) put(el('resultGroup'), 'solo.group', { mm: group.mm.toFixed(0) });
     const missed = shots.filter((s) => !s.score).length;
     el('resultMissed').classList.toggle('hidden', !missed);
-    if (missed) putRaw(el('resultMissed'), `${t('legend.missed', { n: missed })} · ○ 0`);
+    if (missed) putRaw(el('resultMissed'), `${t('legend.missed', { n: missed })} · ○`);
     el('resultTraces').setAttribute('aria-pressed', String(this.traces));
     put(el('resultTraces'), 'solo.traces', { state: t(this.traces ? 'win.on' : 'win.off').toLowerCase() });
   }

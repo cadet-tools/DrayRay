@@ -57,6 +57,10 @@
 | 2026-12-24 | Kalibrāciju piedāvā uzreiz, kad redzams mērķis, ar iespēju neveikt; web kameras noklusējums ir sarkanais lāzers | Jāņa prasība | Jānis |
 | 2026-12-24 | Kamēr šablons nesakrīt ar mērķi, šāvienus neieskaita | Punkti būtu nepareizi, un kustība radīja viltus šāvienus | Izstrāde pēc Jāņa lūguma izvērtēt |
 | 2026-12-24 | Sarkano lāzeru web kamerai meklē arī pēc sarkanuma; izslēdzams, ja neder | Uz gaiša fona spilgtumam nav rezerves; izmēģināt un vajadzības gadījumā atcelt | Jānis |
+| 2026-12-24 | Telefonā vairāki dalībnieki vienā skatā; datora skatu nemaina | Ritinot sēriju nevar pārredzēt | Jānis |
+| 2026-12-24 | Sēriju vēsturi ierīcē dara pirms 03. posma; Google sinhronizācija vēlāk | Rezultātus vajag saglabāt jau tagad | Jānis |
+| 2026-12-24 | Ievieš tabulu pa šāvieniem, uzvarētāju un ātrāko trāpījumu, numurētus garāmšāvienus, „Pielāgojas…”, distances izvēli | Jāņa piemēri un izstrādes ieteikumi | Jānis |
+| 2026-12-24 | Raundā un sērijā uzvar vairāk punktu, pie vienādiem mazāks laiks; distance punktus neietekmē | Vienkāršs un redzams noteikums; maināms | Izstrāde |
 
 ## Neatrisinātie jautājumi
 

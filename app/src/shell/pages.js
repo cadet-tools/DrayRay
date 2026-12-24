@@ -10,6 +10,7 @@ import ABOUT from '../content/about.js';
 import PRIVACY from '../content/privacy.js';
 import TERMS from '../content/terms.js';
 import DEMO from '../content/demo.js';
+import { historyView } from '../flow/history.js';
 
 const TEXT_PAGES = {
   instrukcija: () => GUIDE,
@@ -21,11 +22,13 @@ const TEXT_PAGES = {
   demo: () => ('DEMO_MARKERS' in window ? DEMO.inDemo : DEMO.app)
 };
 
-export const PAGE_ROUTES = [...Object.keys(TEXT_PAGES), ...Object.keys(VIEWS)];
+const HISTORY = { progress: historyView, rezultati: historyView };
+
+export const PAGE_ROUTES = [...Object.keys(TEXT_PAGES), ...Object.keys(VIEWS), ...Object.keys(HISTORY)];
 
 export function renderPage(route) {
   put(el('infoHeading'), `nav.${route === 'konts-privatums' ? 'kontsPrivatums' : route}`);
-  const body = TEXT_PAGES[route] ? blocks(TEXT_PAGES[route]()[getLang()]) : VIEWS[route]().filter(Boolean);
+  const body = TEXT_PAGES[route] ? blocks(TEXT_PAGES[route]()[getLang()]) : (HISTORY[route] || VIEWS[route])().filter(Boolean);
   el('infoBody').replaceChildren(...body);
   el('info').dataset.route = route;
 }

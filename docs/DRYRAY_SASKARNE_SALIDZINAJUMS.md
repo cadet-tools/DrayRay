@@ -201,4 +201,4 @@ ELP global shutter kamera vēl nav pārbaudīta.
 | V1 | Telefonā diviem dalībniekiem katram savs logs un starts; jāritina | Viens kopīgs skats un vadība; guļus blakus |
 | V2 | Drošības logs guļus sadalīts un jāritina | Divās kolonnās, bez ritināšanas |
 | V3 | Rezultātā iekrāsot trāpīto apli (kā Mantis piemērā) | Iekrāso visus trāpītos gredzenus |
-| V4 | Vajag sēriju vēsturi un noderīgo no piemēriem | Nākamais solis ([plāns](DRYRAY_PLANS.md)) |
+| V4 | Vajag sēriju vēsturi un noderīgo no piemēriem | 0.22.0: vēsture ierīcē, tabula, uzvarētājs, numurēti garāmšāvieni, „Pielāgojas…”, distance |

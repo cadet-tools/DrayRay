@@ -2,6 +2,21 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
+## [0.22.0] – 2026-12-24
+
+Uztveršana un punktu skaitīšana nav mainīta. Pārbaudīts ar imitētu kameru.
+
+### Pievienots
+
+- Sēriju vēsture šajā ierīcē: „Mans progress” un „Rezultāti” ar mērķi, šāvienu tabulu, labākajiem rezultātiem un dzēšanu.
+- Vairāku dalībnieku rezultātu tabula ar raunda un sērijas uzvarētāju un ātrāko trāpījumu.
+- Distances izvēle, ko saglabā pie rezultāta.
+- „Pielāgojas…” rādītājs, kamēr kamera noregulējas.
+
+### Mainīts
+
+- Garāmšāvieni uz mērķa numurēti ar savu kārtas numuru („0” vietā).
+
 ## [0.21.7] – 2026-12-24
 
 Jāņa telefona pārbaude (0.21.6). Uztveršana nav mainīta. Datora skats nav mainīts, izņemot iekrāsotos gredzenus. Pārbaudīts ar telefona izmēra pārlūka logu, ne ar īstu telefonu.
