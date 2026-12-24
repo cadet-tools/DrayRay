@@ -278,6 +278,9 @@ div.ex-card.selected{border:3px solid var(--ink)}
   #app[data-view=start],#app[data-view=start].with-drawer{grid-template:"bar" auto "grid" auto "status" auto "side" auto "drawer" auto / minmax(0,1fr)}
   #app[data-view=start] #shooterGrid{--row:auto;overflow:visible}
   /* Augstumu dod pats attēls; citādi logs ir augstāks par rindu un zemāk esošais to pārklāj. */
+  /* Logs nedrīkst būt mazāks par attēlu (planšetē stāvus attēls citādi pārklāj pogu). */
+  #app[data-view=start] .shooter:not(:fullscreen){container-type:inline-size}
+  #app[data-view=start] .shooter:not(:fullscreen) .shooter-body{height:auto}
   #app[data-view=start] .view-target{height:clamp(200px,calc(100dvh - 430px),42dvh)}
   #app[data-view=train][data-feed=camera]{grid-template:"grid" auto "side" auto / minmax(0,1fr)}
   #app[data-view=train][data-feed=camera] #shooterGrid{--row:auto}
