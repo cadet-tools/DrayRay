@@ -13,6 +13,8 @@ Testa vide ir viena: tajā ir pēdējais izvietotais PR vai `main`. Stūrī rād
 - **Dati:** katrai videi ir sava adrese, tāpēc pārlūka dati ir atsevišķi. Servera datubāzes nav.
 - **Limiti:** testa vidē katrs fails ir Worker pieprasījums (bezmaksas plānā 100 000 dienā, kopā ar pārējiem konta Workers). Publiskajā vidē statiskie faili netiek skaitīti.
 
+Ja atvērti vairāki PR, testa vide rāda to, kura „Testa vide” darbs beidzies pēdējais. Kura versija tur ir, redzams lapas apakšā („TESTA VIDE · TEST · versija · commit”).
+
 ## GitHub Secrets
 
 Repozitorija [Settings → Secrets and variables → Actions](https://github.com/cadet-tools/DrayRay/settings/secrets/actions):
