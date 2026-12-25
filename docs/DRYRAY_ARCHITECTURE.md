@@ -137,3 +137,7 @@ Jāņa prasība, 2026-12-25: jaunus mērķus un vingrinājumus var pievienot vē
 - Tos pašus mērķu datus lieto drukai, punktu skaitīšanai un projektoram.
 - Ja idejai pietrūkst noteikuma vai zonas veida, to pievieno kā jaunu veidu; esošie paliek, kā bija.
 - Nepazīstamu vērtību noraida ar paziņojumu ([05. uzdevums](uzdevumi/05_vingrinajumi_duelji.md)).
+
+## Rezultātu ekrāns (0.38.0)
+
+`app/results.html` ir tukša lapa ar stiliem (`css/scoreboard.css`); to zīmē galvenais logs (`src/flow/scoreboard.js`), programmu otrreiz neielādējot. Rindu un dalībniekus tikai lasa (`queue.js`, `data/people.js`). Pabeigtās sērijas un dalībnieku numurus glabā pats (`dryray_scoreboard_v1`, `dryray_numbers_v1`); ja rezultātu glabāšana privātumā izslēgta, sērijas ir tikai atmiņā, un „Dzēst rezultātus” dzēš arī tās. Numuru telefonam sūta nodarbības ziņas laukā `no`.

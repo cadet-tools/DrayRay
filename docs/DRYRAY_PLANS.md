@@ -186,8 +186,8 @@ Jānim ir projektors un aizsargbrilles; pārbaude uz projektora vēl nav notikus
 
 | Prasība | Stāvoklis |
 |---|---|
-| Prezentācijas ekrāns (otram displejam vai projektoram): dalībnieku rezultāti un vieta grupā; lietojams sacensībās un citur, tāpēc ekrānā neraksta „Sacensības” | Maketis nosūtīts; gaida Jāņa atbildi |
-| Tajā pašā ekrānā organizācija: kurš pēc kārtas, kur jāiet, kurā vietā dalībnieks ir | Maketis nosūtīts; gaida Jāņa atbildi |
+| Prezentācijas ekrāns (otram displejam vai projektoram): dalībnieku rezultāti un vieta grupā; lietojams sacensībās un citur, tāpēc ekrānā neraksta „Sacensības” | Maketis apstiprināts; 0.38.0 zarā claude/project-thread-vyezub, testa vidē vēl nav; ar projektoru nav pārbaudīts |
+| Tajā pašā ekrānā organizācija: kurš pēc kārtas, kur jāiet, kurā vietā dalībnieks ir | Maketis apstiprināts; 0.38.0 zarā claude/project-thread-vyezub, testa vidē vēl nav; ar projektoru nav pārbaudīts |
 
 ### H. Produkts un darba kārtība
 

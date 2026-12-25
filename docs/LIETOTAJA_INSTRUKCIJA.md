@@ -183,6 +183,16 @@ Grupas treniņā dalībnieks var redzēt savu mērķi savā telefonā un nenākt
 
 Kods der vienai ierīcei. Savienojums beidzas, kad aizver treniņu vai nospiež „Atvienot”; lai savienotu vēlreiz, vajag jaunu kodu.
 
+## Rezultātu ekrāns
+
+Otrs monitors vai projektors dalībniekiem: vietas, rezultāti, kas šauj, kas nākamais un kurā pozīcijā jāiet.
+
+1. Vadītāja sagatavošanā (solis „Dalībnieki”) vai grupas treniņā spied „Ekrāns”, tad „Atvērt ekrānu jaunā logā”.
+2. Pārvelc logu uz otru ekrānu un uzklikšķini tajā, lai tas atvērtos pa visu ekrānu.
+3. Galveno logu neaizver: ekrāns rāda to, kas notiek tajā.
+
+Vietu nosaka punktu summa, vienādas summas gadījumā desmitnieku skaits. Numurs ir pieteiktajiem un ar roku pievienotajiem dalībniekiem; telefonā tas ir zem vārda. Ekrānā redzami vārdi, tāpēc pirms rādīšanas pārliecinies, ka tas dalībniekiem ir pieņemami; vārdus, rezultātus un izsaukumu var izslēgt. Jauna nodarbība sāk jaunu tabulu; bez nodarbības tā paliek līdz „Notīrīt ekrāna rezultātus”.
+
 ## Ja kaut kas nestrādā
 
 | Ko redzi | Ko darīt |

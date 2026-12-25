@@ -262,6 +262,9 @@ div.ex-card.selected{border:3px solid var(--ink)}
 #app:not([data-view=group]) #resBtn{display:none}
 @media (max-width:680px){#resBtn span{display:none}}
 #resBtnSetup{margin-bottom:12px}
+.res-box{display:grid;justify-items:center;gap:8px;text-align:center;max-height:calc(100dvh - 210px);overflow-y:auto;padding-bottom:12px}
+.res-box button{min-height:48px}
+.res-box .reg-check{justify-self:start}
 
 @media (min-width:861px){
   #app[data-view=start]:not(.with-drawer){grid-template-columns:minmax(0,1fr) minmax(300px,480px)}

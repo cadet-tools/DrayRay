@@ -185,6 +185,16 @@ In group training a participant can follow their own target on their phone inste
 
 A code works for one device. The connection ends when the training is closed or “Disconnect” is pressed; a new code is needed to connect again.
 
+## Results screen
+
+A second monitor or projector for participants: places, scores, who is shooting, who is next and which position to go to.
+
+1. In the leader setup (step “Participants”) or during group training press “Screen”, then “Open the screen in a new window”.
+2. Drag the window to the second screen and click it to go full screen.
+3. Keep the main window open: the screen shows what happens there.
+
+Places are decided by total points, then by the number of tens. Signed-up and manually added participants have a number; on their phone it is under the name. Names are visible on the screen, so make sure participants are fine with that; names, scores and the call can be switched off. A new lesson starts a new table; without a lesson it stays until “Clear the screen results”.
+
 ## If something does not work
 
 | What you see | What to do |

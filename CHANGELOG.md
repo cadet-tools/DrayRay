@@ -2,6 +2,15 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
+## [0.38.0] – 2026-12-25
+
+### Pievienots
+
+- Rezultātu ekrāns atsevišķā logā (otram monitoram vai projektoram): vietas pēc punktiem un desmitniekiem, sērijas, pozīcijas, rinda un izsaukums uz pozīciju. LV un EN.
+- Dalībnieka numurs ekrānā un telefonā.
+- Vadītājs var paslēpt vārdus, rezultātus vai izsaukumu, atsaukt pēdējo sēriju un notīrīt ekrāna rezultātus.
+- Ar projektoru un īstu lāzeru nav pārbaudīts.
+
 ## [0.37.0] – 2026-12-25
 
 Pēc Jāņa pārbaudes ar īstu telefonu (0.33.0). Numuri 0.34.0–0.36.0 aizņemti citos zaros.
