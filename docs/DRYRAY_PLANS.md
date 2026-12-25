@@ -235,3 +235,9 @@ Jānim ir projektors un aizsargbrilles; pārbaude uz projektora vēl nav notikus
 | Prasība | Stāvoklis |
 |---|---|
 | 34 aprobācijas punkti (A01–A22, B01–B12), dizaina un navigācijas papildinājumi | 0.44.0 testa vidē; [reģistrs ar stāvokļiem](uzdevumi/03_aprobacija_2026-12-25.md); gaida atkārtotu aprobāciju |
+| Statusa un aprobācijas audits (Jānis 26.12. naktī): faktiskā situācija, visi punkti ar pierādījumiem, apstāšanās iemesli, atkārtotās aprobācijas saraksts; jaunu izstrādi nesāk, neapvieno, publisko vidi nemaina | [Audita atskaite](https://claude.ai/artifact/1XFAWFZ2BCfnqZEgXrBUcL); gaida Jāņa aprobāciju |
+| Turpmāk uzreiz ziņot: darbs pabeigts, jauna versija testa vidē, darbs apturēts, tehnisks šķērslis, vajadzīgs Jāņa lēmums, sasniegts limits (tad saglabāt stāvokli un turpināšanas punktu) | Spēkā no 26.12. |
+| Papildinājums: savienojuma statuss augšā pa labi; iestatījumi izskatās kā poga; mazāk ritināšanas un izmantots viss ekrāns; vienots pogu, kartīšu, virsrakstu un paziņojumu dizains; neaktīvas un pabeigtas dalības ekrāni ar animāciju | Statuss un iestatījumu poga izpildīti; ritināšana un vienotais dizains daļēji (ne visi ekrāni pārskatīti); noslēguma ekrāni 0.44.0 |
+| Papildinājums: laika skaitītāju neatjaunot; saglabāt apmācības slēdzi, QR un rezultātu prezentācijas ekrānus, otra monitora logu, apmācības struktūru, šūnas, logotipus, fontus, krāsas, drošības informāciju un STOP | Saglabāts 0.44.0; ar maketiem punktu pa punktam nav salīdzināts |
+| Papildinājums: kopējie punkti statistikas grupā, vienoti rādītāji, nepārprotami starpstāvokļi; pārlūka „Atpakaļ” un „Uz priekšu” dalībnieka vidē | Punkti izpildīti; ekrānā „Nodarbība pabeigta” vēl redzams „Dalība: Pieteikta”; „Atpakaļ” un „Uz priekšu” pārbaudīti ar imitāciju 26.12. |
+| Saglabāt aprobācijas sākotnējos novērojumus, ekrānuzņēmumus, žurnālus un CSV | Daļēji: novērojumi reģistrā saīsināti; faili nav saņemti |
