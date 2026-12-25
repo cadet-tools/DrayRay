@@ -107,9 +107,9 @@ export function breath() {
 <rect x="196" y="24" width="66" height="102" rx="8" fill="#e10600" opacity=".14"/>
 <path fill="url(#b-fill)" d="${wave} V128 H4 Z"/>
 <path fill="none" stroke="#35c486" stroke-opacity=".25" stroke-width="10" stroke-linecap="round" d="${wave}"/>
-<path fill="none" stroke="#bdf0d8" stroke-width="3" stroke-linecap="round" d="${wave}"/>
+<path class="b-wave" fill="none" stroke="#bdf0d8" stroke-width="3" stroke-linecap="round" d="${wave}"/>
 <path stroke="#e10600" stroke-width="7" stroke-linecap="round" d="M196 110 H262" style="filter:drop-shadow(0 0 6px #e10600)"/>
-<circle cx="229" cy="110" r="18" fill="url(#a-green)"/><circle cx="229" cy="110" r="7" fill="#fff" stroke="#35c486" stroke-width="3"/>
+<g class="b-dot"><circle cx="229" cy="110" r="18" fill="url(#a-green)"/><circle cx="229" cy="110" r="7" fill="#fff" stroke="#35c486" stroke-width="3"/></g>
 ${mark(1, 100, 132)}${mark(2, 196, 132)}${mark(3, 229, 72)}${mark(4, 262, 132)}</svg>`;
 }
 

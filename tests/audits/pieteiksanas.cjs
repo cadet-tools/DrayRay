@@ -34,6 +34,19 @@ const PHONE = { hasTouch: true, isMobile: true };
     const fits = (p) => p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
     const step = (p, s) => p.waitForSelector(`.reg-form[data-step="${s}"]`);
     const screen = (p, s) => p.waitForSelector(`.reg-form[data-lesson="${s}"]`);
+    // Izej apmācību līdz pēdējam solim un apstiprina; ar nosaukumu pārbauda arī platumu katrā solī.
+    const course = async (p, name = '') => {
+      await p.waitForSelector('.study');
+      let wide = true, steps = 1;
+      for (;;) {
+        wide = wide && await fits(p);
+        const at = await p.getAttribute('.study', 'data-step');
+        await p.click('.course-next');
+        if (!await p.locator(`.study[data-step="${Number(at) + 1}"]`).waitFor({ timeout: 2000 }).then(() => true, () => false)) break;
+        steps += 1;
+      }
+      if (name) ok(`${name}: 15 soļi, katrs ietilpst platumā`, steps === 15 && wide, [steps, wide]);
+    };
     const settings = async (p) => { if (!(await p.locator('#regKeep').isVisible())) await p.click('.reg-settings summary'); };
 
     for (const [lang, phone] of [['lv', { width: 390, height: 844 }], ['en', { width: 360, height: 640 }]]) {
@@ -108,6 +121,7 @@ const PHONE = { hasTouch: true, isMobile: true };
       await shot(tel, `tel-safety-${lang}`);
       ok(`${lang}: pirms drošības izlozēt nevar`, await pc.isDisabled('#rotDraw'));
       await tel.click('.p-center button.go'); await tel2.click('.p-center button.go');
+      await course(tel, `${lang}: apmācība`); await course(tel2);
       await screen(tel, 'approved'); await screen(tel2, 'approved');
       await shot(tel, `tel-wait-turn-${lang}`);
 
@@ -154,6 +168,7 @@ const PHONE = { hasTouch: true, isMobile: true };
       await pc.locator('.reg-list li', { hasText: 'Eva' }).locator('button.go').click();
       await screen(tel5, 'safety');
       await tel5.click('.p-center button.go');
+      await course(tel5);
       await screen(tel5, 'queued');
       await pc.locator('.rot-queue li', { hasText: 'Eva' }).locator('[data-act="up"]').click();
       await screen(tel5, 'next'); await screen(two, 'queued');

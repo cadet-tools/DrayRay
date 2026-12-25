@@ -38,8 +38,8 @@ function initNav() {
 // ---------- Izvēlnes saturs atkarībā no vides (maketi 14 un 19) ----------
 // [adrese, nosaukuma atslēga, apraksta atslēga, „Izstrādē”]
 const MENU = {
-  solo: ['menu.groupTraining', [['', 'nav.home'], ['vingrinajumi', 'home.exercises'], ['pamatkurss', 'home.course', '', true], ['progress', 'home.progress'], ['duelis', 'home.duel', '', true]]],
-  instructor: ['menu.groupLessons', [['', 'nav.home'], ['nodarbiba', 'menu.prepare'], ['vingrinajumi', 'home.exercises'], ['dalibnieki', 'home.participants'], ['rezultati', 'home.results'], ['aprikojums', 'home.equipment'], ['drosiba', 'home.safety']]]
+  solo: ['menu.groupTraining', [['', 'nav.home'], ['vingrinajumi', 'home.exercises'], ['pamatkurss', 'home.course', '', true], ['progress', 'home.progress'], ['apmaciba', 'home.training'], ['duelis', 'home.duel', '', true]]],
+  instructor: ['menu.groupLessons', [['', 'nav.home'], ['nodarbiba', 'menu.prepare'], ['vingrinajumi', 'home.exercises'], ['dalibnieki', 'home.participants'], ['rezultati', 'home.results'], ['aprikojums', 'home.equipment'], ['drosiba', 'home.safety'], ['apmaciba', 'home.training']]]
 };
 const onPhone = () => document.documentElement.classList.contains('phone');
 const program = (role) => [

@@ -1,0 +1,222 @@
+// Interaktīvā apmācība pirms pozīcijas: drošības likumi, precīzas šaušanas pamati, komandas šautuvē un
+// kļūdu atpazīšana. Viens mezgls ar savu stāvokli, tāpēc ekrāna pārzīmēšana soli nepazaudē.
+import { analyseGroup } from '../analysis/group.js';
+import { TARGET_CONFIG } from '../config.js';
+import { icon } from '../dom.js';
+import { put } from '../i18n.js';
+import { h } from '../shell/dom.js';
+import * as art from './art.js';
+
+const line = (tag, key, params, attrs = {}) => { const n = h(tag, attrs); put(n, key, params); return n; };
+const drawing = (svg, cls = '') => { const n = h('div', { class: `course-art ${cls}`.trim() }); n.innerHTML = svg; return n; };
+const kicker = (key, params) => line('p', key, params, { class: 'course-kicker' });
+const title = (key) => line('h2', key);
+const card = (...nodes) => h('div', { class: 'course-card' }, ...nodes);
+const count = (i) => Array.from({ length: i }, (_, k) => k + 1);
+
+// Pogu grupa ar atbildi: pareizo iezīmē zaļu, nepareizo sarkanu.
+function choice(options, correct, note, cls = '') {
+  const result = h('p', { class: 'course-result', role: 'status' });
+  const buttons = options.map((content, i) => {
+    const b = h('button', { type: 'button', class: 'course-option', 'data-ok': i === correct ? '1' : null }, ...content);
+    b.addEventListener('click', () => {
+      buttons.forEach((x) => x.classList.remove('right', 'wrong'));
+      b.classList.add(i === correct ? 'right' : 'wrong');
+      put(result, note(i));
+    });
+    return b;
+  });
+  return [h('div', { class: `course-options ${cls}`.trim() }, ...buttons), result];
+}
+
+const law = (n, picture) => () => [kicker('course.law.of', { n }), h('p', { class: 'course-big', 'aria-hidden': 'true' }, String(n)), title(`course.law.${n}`), picture()];
+const symbol = (name) => () => drawing(icon(name), 'symbol');
+
+function quiz() {
+  return [kicker('course.quiz.kicker'), title('course.quiz.title'), ...[[1, false], [2, true], [3, false]].map(([n, may]) => card(
+    line('p', `course.quiz.${n}`),
+    ...choice([[line('span', 'course.may')], [line('span', 'course.mayNot')]], may ? 0 : 1, (i) => (i === (may ? 0 : 1) ? 'course.right' : 'course.wrong'), 'two')))];
+}
+
+function stance(name) {
+  return () => {
+    const seen = new Set();
+    const picture = drawing(art[name]());
+    const about = h('p', { class: 'course-result', role: 'status' });
+    put(about, 'course.stance.tap');
+    const items = count(7).map((n) => {
+      const b = h('button', { type: 'button', class: 'course-item' }, h('b', {}, String(n)), line('span', `course.point.${n}`));
+      b.addEventListener('click', () => show(n - 1));
+      return b;
+    });
+    function show(i) {
+      seen.add(i);
+      items.forEach((b, k) => { b.classList.toggle('seen', seen.has(k)); b.setAttribute('aria-pressed', String(k === i)); });
+      picture.querySelectorAll('[data-point]').forEach((g) => {
+        const k = Number(g.dataset.point);
+        g.classList.toggle('seen', seen.has(k));
+        g.classList.toggle('now', k === i);
+      });
+      put(about, `course.about.${i + 1}`);
+    }
+    picture.addEventListener('click', (e) => { const g = e.target.closest('[data-point]'); if (g) show(Number(g.dataset.point)); });
+    return [kicker('course.pbp', { n: 1 }), title(`course.stance.${name}`), picture, h('div', { class: 'course-grid' }, ...items), about, line('p', 'course.stance.note', {}, { class: 'hint' })];
+  };
+}
+
+function aiming() {
+  const options = [[-22, 0, 'A'], [0, 0, 'B'], [0, 20, 'C']].map(([x, y, letter]) => [drawing(art.sights(x, y), 'bare'), h('b', {}, letter)]);
+  return [kicker('course.pbp', { n: 2 }), title('course.aim.title'), ...choice(options, 1, (i) => `course.aim.${i}`, 'three'),
+    card(line('p', 'course.aim.focus'), h('p', { class: 'course-legend' }, line('span', 'course.aim.front'), line('span', 'course.aim.rear'), line('span', 'course.aim.target'))),
+    card(line('h3', 'course.eye.title'), h('ol', {}, ...count(3).map((n) => line('li', `course.eye.${n}`))))];
+}
+
+// Elpošana: punkts iet pa līkni, pauzē lēnāk; jānospiež, kad tas ir sarkanajā posmā.
+function breathing() {
+  const picture = drawing(art.breath());
+  const result = h('p', { class: 'course-result', role: 'status' });
+  const fire = line('button', 'course.breath.fire', {}, { type: 'button', class: 'course-do' });
+  const dot = picture.querySelector('.b-dot'), path = picture.querySelector('.b-wave');
+  let x = 0, last = 0, tries = 0, hits = 0, running = false;
+  const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const at = (want) => {
+    let lo = 0, hi = path.getTotalLength();
+    for (let i = 0; i < 18; i++) { const mid = (lo + hi) / 2; if (path.getPointAtLength(mid).x < want) lo = mid; else hi = mid; }
+    return path.getPointAtLength(lo);
+  };
+  const paused = () => x >= 196 && x <= 262;
+  const frame = (now) => {
+    if (!dot.isConnected) { running = false; return; }
+    x += ((now - last) / 1000) * (paused() ? 34 : 62);
+    last = now;
+    if (x > 356) x = 4;
+    const p = at(x);
+    dot.setAttribute('transform', `translate(${p.x - 229} ${p.y - 110})`);
+    requestAnimationFrame(frame);
+  };
+  const start = () => {
+    if (running || still) return;
+    running = true;
+    last = performance.now();
+    requestAnimationFrame(frame);
+  };
+  fire.addEventListener('click', () => {
+    if (!running) { start(); return; }
+    tries += 1;
+    if (paused()) hits += 1;
+    put(result, paused() ? 'course.breath.hit' : 'course.breath.miss', { n: hits, of: tries });
+  });
+  const legend = h('div', { class: 'course-grid' }, ...count(4).map((n) => h('p', { class: 'course-item' }, h('b', { class: 'ring' }, String(n)), line('span', `course.breath.${n}`))));
+  const nodes = [kicker('course.pbp', { n: 3 }), title('course.breath.title'), picture,
+    h('p', { class: 'course-legend' }, line('span', 'course.breath.easy', {}, { class: 'easy' }), line('span', 'course.breath.max', {}, { class: 'max' })),
+    legend, card(line('h3', 'course.breath.whyTitle'), line('p', 'course.breath.why'), line('p', 'course.breath.comfort', {}, { class: 'strong' })), fire, result];
+  nodes.start = start;
+  return nodes;
+}
+
+function placement() {
+  const options = ['tip', 'pad', 'deep'].map((at) => [drawing(art.finger(at), 'bare'), h('span', {}, line('b', `course.finger.${at}`), line('small', `course.finger.${at}Note`))]);
+  return [kicker('course.pbp', { n: 4 }), title('course.finger.title'), ...choice(options, 1, (i) => (i === 1 ? 'course.right' : 'course.wrong'), 'rows'), line('p', 'course.finger.lever', {}, { class: 'hint' })];
+}
+
+// Lēns nospiediens: jātur poga; vispirms brīvgājiens, tad šāviens pēc 3 sekundēm.
+function press() {
+  const bar = h('i');
+  const result = h('p', { class: 'course-result', role: 'status' });
+  const b = line('button', 'course.press.hold', {}, { type: 'button', class: 'course-do' });
+  let from = 0;
+  const frame = () => {
+    if (!from) return;
+    const part = Math.min(1, (performance.now() - from) / 3000);
+    bar.style.width = `${part * 100}%`;
+    if (part < 1) { requestAnimationFrame(frame); return; }
+    from = 0;
+    put(result, 'course.press.shot');
+  };
+  const down = () => { if (from) return; from = performance.now(); put(result, 'course.press.go'); requestAnimationFrame(frame); };
+  const up = () => { if (!from) return; from = 0; bar.style.width = '0'; put(result, 'course.press.early'); };
+  b.addEventListener('pointerdown', down);
+  b.addEventListener('keydown', (e) => { if (e.key === ' ' || e.key === 'Enter') down(); });
+  for (const type of ['pointerup', 'pointerleave', 'pointercancel', 'keyup', 'blur']) b.addEventListener(type, up);
+  b.addEventListener('contextmenu', (e) => e.preventDefault());
+  return [kicker('course.pbp', { n: 4 }), title('course.press.title'), line('p', 'course.press.text'), h('div', { class: 'course-press' }, bar),
+    h('p', { class: 'course-legend' }, line('span', 'course.press.slack'), line('span', 'course.press.fire')), b, result];
+}
+
+// Komandas un darbības šautuvē: materiāla secība un teksts.
+const COMMANDS = 14;
+function commands() {
+  const box = h('div', { class: 'course-command' });
+  const prev = line('button', 'course.cmd.prev', {}, { type: 'button' });
+  const next = line('button', 'course.cmd.next', {}, { type: 'button' });
+  let n = 1;
+  const draw = () => {
+    const nodes = [kicker('course.cmd.of', { n, of: COMMANDS }), line('p', `course.cmd.${n}`, {}, { class: n === 10 ? 'course-shout stop' : 'course-shout' })];
+    if (n === 9) nodes.push(line('p', 'course.fault.intro'), ...['a', 'b', 'c'].map((k) => card(line('h3', 'course.fault.name', { k }), line('p', `course.fault.${k}`))));
+    else if (n !== 13 && n !== 14) nodes.push(line('p', `course.cmd.do${n}`, {}, { class: 'course-todo' }));
+    if (n === 10) nodes.push(line('p', 'course.cmd.anyone', {}, { class: 'hint' }));
+    box.replaceChildren(...nodes);
+    prev.disabled = n === 1;
+    next.disabled = n === COMMANDS;
+  };
+  prev.addEventListener('click', () => { n -= 1; draw(); });
+  next.addEventListener('click', () => { n += 1; draw(); });
+  draw();
+  return [title('course.cmd.title'), box, h('div', { class: 'course-pair' }, prev, next), line('p', 'course.cmd.repeat', {}, { class: 'strong' }), line('p', 'course.cmd.info', {}, { class: 'hint' })];
+}
+
+// Kļūdu atpazīšana: pareizo atbildi nosaka tas pats algoritms, ko lieto rezultātā.
+const around = (x, y, rx, ry) => Array.from({ length: 7 }, (_, i) => ({
+  u: 0.5 + (x + rx * Math.cos(i * 0.9)) * TARGET_CONFIG.ringStep,
+  v: TARGET_CONFIG.targetAspect / 2 + (y + ry * Math.sin(i * 0.9)) * TARGET_CONFIG.ringStep
+}));
+const CASES = [[[3, 3, 1.4, 1.4], ['palm', 'jerk', 'support']], [[0, 0, 0.5, 4], ['breath', 'cant', 'focus']], [[-3, 3, 1.4, 1.4], ['shoulder', 'palm', 'follow']]];
+const plot = (shots) => {
+  const at = (s) => `cx="${100 + ((s.u - 0.5) / TARGET_CONFIG.ringStep) * 9}" cy="${100 + ((s.v - TARGET_CONFIG.targetAspect / 2) / TARGET_CONFIG.ringStep) * 9}"`;
+  return `<svg viewBox="0 0 200 200" aria-hidden="true">${[90, 68, 45, 22].map((r) => `<circle cx="100" cy="100" r="${r}" fill="${r === 22 ? '#3a484c' : 'none'}" stroke="#6b7d81" stroke-width="1.2"/>`).join('')}${shots.map((s) => `<circle ${at(s)} r="4.5" fill="#ff3b30" stroke="#fff"/>`).join('')}</svg>`;
+};
+function errors() {
+  return [kicker('course.err.kicker'), title('course.err.title'), line('p', 'course.err.text'), ...CASES.map(([shape, options]) => {
+    const shots = around(...shape);
+    const right = options.indexOf(analyseGroup(shots, TARGET_CONFIG).causes[0]);
+    return card(drawing(plot(shots), 'plot'), ...choice(options.map((c) => [line('span', `an.c.${c}`)]), right, (i) => (i === right ? `an.why.${options[i]}` : 'course.wrong')));
+  }), line('p', 'course.err.note', {}, { class: 'hint' })];
+}
+
+const done = () => [drawing(icon('check'), 'symbol ok'), title('course.done.title'), line('p', 'course.done.text')];
+
+const STEPS = [
+  law(1, () => drawing(art.carbine())), law(2, symbol('nobody')), law(3, () => drawing(art.finger('pad'))), law(4, symbol('aimdown')), quiz,
+  stance('standing'), stance('kneeling'), stance('prone'), aiming, breathing, placement, press, commands, errors, done
+];
+
+// onDone: pēdējā soļa poga. Bez tā (individuālajā profilā) tā sāk no sākuma.
+export function courseView({ onDone = null } = {}) {
+  const bar = h('div', { class: 'course-bar', 'aria-hidden': 'true' }, ...STEPS.map(() => h('i')));
+  const body = h('div', { class: 'course-body' });
+  const back = line('button', 'common.back', {}, { type: 'button', class: 'course-back' });
+  const next = h('button', { type: 'button', class: 'go course-next' });
+  const node = h('div', { class: 'study' }, bar, body, h('div', { class: 'course-nav' }, back, next));
+  let at = 0;
+  const show = (scroll = true) => {
+    const nodes = STEPS[at]();
+    node.dataset.step = String(at + 1);
+    body.replaceChildren(...nodes);
+    [...bar.children].forEach((i, k) => i.classList.toggle('on', k <= at));
+    back.disabled = at === 0;
+    const last = at === STEPS.length - 1;
+    put(next, last ? (onDone ? 'course.done.go' : 'course.done.again') : at < 4 ? 'me.understood' : 'course.next');
+    nodes.start?.();
+    if (scroll) node.scrollIntoView({ block: 'start' });
+  };
+  back.addEventListener('click', () => { at -= 1; show(); });
+  next.addEventListener('click', () => {
+    if (at < STEPS.length - 1) at += 1;
+    else if (onDone) { onDone(); return; } else at = 0;
+    show();
+  });
+  show(false);
+  // Pēc ievietošanas lapā animācija var sākties.
+  node.resume = () => { if (STEPS[at] === breathing) show(false); };
+  return node;
+}
