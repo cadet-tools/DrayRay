@@ -25,6 +25,7 @@ Stāvoklis 2026-12-22. Saraksta pilnīgumu pārbauda `tests/audits/licences.cjs`
 | Inter: `inter-latin-wght-normal.woff2`, `inter-latin-ext-wght-normal.woff2` | `app/assets/fonts/` | The Inter Project Authors | SIL OFL 1.1, teksts failā `LICENSE-Inter.txt` | Licences fails paliek blakus fontam; fontu nedrīkst pārdot atsevišķi |
 | Oswald: `oswald-latin-wght-normal.woff2`, `oswald-latin-ext-wght-normal.woff2` | `app/assets/fonts/` | The Oswald Project Authors | SIL OFL 1.1, teksts failā `LICENSE-Oswald.txt` | Tas pats |
 | Logotips `dryray-logo.png` un zīme `dr-mark.png` | `app/assets/` | Jānis Eglis | © Jānis Eglis | Nemaina rakstību, proporcijas un elementus |
+| Logotipa drukas variants `dryray-logo-print.svg` (pelēktoņos) | `app/assets/` | Jānis Eglis | © Jānis Eglis | Forma no oriģināla; tikai drukas lapām |
 | Ikonas un uzdevumu simboli | `app/index.html`, `app/src/edu/boards.js`, SVG | Zīmēti šim projektam | Projekta īpašums | – |
 | Skaņas | `app/src/audio.js` | Rada programma; audio failu nav | Projekta īpašums | – |
 | Izglītības uzdevumi un jautājumi | `app/src/edu/` | Sastādīti šim projektam | Projekta īpašums | Faktus pirms lietošanas skolā pārskata skolotājs |

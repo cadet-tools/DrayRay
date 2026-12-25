@@ -276,7 +276,7 @@ const G = {
     ok('4 lapas ar 4 kodiem katrā', await p.$$eval('.sheet', (e) => e.map((s) => s.querySelectorAll('.mwrap svg').length).join()) === '4,4,4,4');
     ok('lapa ir A4', await p.$eval('.sheet', (e) => { const r = e.getBoundingClientRect(); return Math.abs(r.width - 793.7) < 1 && Math.abs(r.height - 1122.5) < 1; }));
     await p.click('[data-lang-set="en"]');
-    ok('EN bez latviešu teksta', !/[āčēģīķļņšūž]/i.test(await p.evaluate(() => document.body.innerText)) && (await texts(p, '.sheet .title'))[1] === 'DRYRAY — TARGET 2');
+    ok('EN bez latviešu teksta', !/[āčēģīķļņšūž]/i.test(await p.evaluate(() => document.body.innerText)) && (await texts(p, '.sheet .sh-title'))[1] === 'DRYRAY — TARGET 2');
     ok('valodas maiņa lapas nedubulto', (await p.$$('.sheet')).length === 4);
     noErrors(p);
   }

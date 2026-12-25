@@ -103,3 +103,11 @@ Lai saskarne nemaldinātu, K5 un K6 izvēles ir cilnē „Papildu” ar piezīmi
 | L8 | Kura interaktīvā tāfele un pārlūks būs pirmajā izmēģinājumā? No tā atkarīgs, ko pārbaudīt vispirms |
 | L14 | Testa vidē ar īstu kameru pirmā pārbaude nav izturēta (skat. augstāk); lāzeru tajā vēl nevarēja pārbaudīt. Repozitoriju pagaidām neprivatizē (Jānis, 2026-12-23) |
 | L15 | Repozitorija privatizēšana: Jānis, pēc [pārbaužu saraksta](DRYRAY_CLOUDFLARE.md) |
+
+## Mērķu bibliotēka (0.33.0)
+
+- Siluetu, sektoru, desmit apļu un figūru zonu punktus programma vēl neskaita; dati ir `app/src/targets/catalog.js`.
+- Drukātas lapas un vadības lapa ar īstu kameru un lāzeru nav pārbaudītas.
+- Imitētā pārbaudē kods 20 (1. mērķa augšējais labais) dažos izmēros nenolasās vienā kadrā; tāpat bija ar līdzšinējo lapu.
+- `app/tools/generate_target.py` un `app/targets/*.png` rāda veco lapas izskatu.
+

@@ -372,6 +372,7 @@ async function launch(isSolo, friends = 0, task = null) {
   const shotCount = task ? Infinity : isSolo || friends ? shotsFor(ex, state.shotCount) : state.shotCount;
   const common = {
     deviceIds, cameraLabels, shotCount, detectionMode, cameraProfile,
+    onControl: (zone) => { if (session === current) controlAction(zone); },
     onFinish(shooter) {
       if (task) return; // vingrinājuma rezultātu saglabā drills/view.js
       shooter.distance = state.distance || null;
@@ -426,6 +427,34 @@ onChoice('soloTogether', 'n', async (n) => {
     await launch(false, Number(n));
   } finally { launching = false; }
 });
+
+// Šāviens pa vadības lapu: tas pats, ko dara pogas, ar tiem pašiem priekšnoteikumiem.
+function controlAction(zone) {
+  const s = session;
+  if (!s?.shooters.length) return;
+  const drillRun = drillView.run;
+  const solo1 = s.setup.solo;
+  const busy = drillRun ? drillView.busy : s.isBusy;
+  if (zone === 'clear') {
+    if (busy) { toast('control.busy', 'warn'); return; }
+    if (drillRun) drillRun.stop(); else s.restartAll();
+    toast('control.clear', 'ok');
+    return;
+  }
+  if (busy) {
+    if (drillRun) drillRun.stop();
+    else if (solo1) el('trainStop').click();
+    else s.stopAll();
+    toast('control.stop', 'warn');
+    return;
+  }
+  // Drošības apstiprinājumu individuālajā treniņā ar lāzeru apiet nevar.
+  if (solo1 && !el('soloSafe').checked) { toast('control.notReady', 'warn'); return; }
+  toast('control.start', 'ok');
+  if (drillRun) { drillRun.start(); return; }
+  if (s.shooters.every((sh) => sh.isDone)) s.shooters.forEach((sh) => sh.restart());
+  s.startAll();
+}
 
 // Atgriež izvēlnē. false, ja lietotājs izvēlas palikt notiekošā sērijā.
 async function leave() {

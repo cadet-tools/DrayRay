@@ -2,6 +2,23 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
+## [0.33.0] – 2026-12-25
+
+### Pievienots
+
+- Mērķu bibliotēka (**Izvēlne → Mērķu bibliotēka**): gredzenu mērķis, pieci silueti (tostarp ķīlnieks), desmit apļi, sektoru mērķis, figūras un cipari un vadības lapa. Visi ar DRYRAY logo, komplektā 1–4 lapas ar saviem stūra kodiem, ar ieteikumu vingrinājumam.
+- Vadības lapa: ar lāzeru sāk, aptur un notīra treniņu (`app/src/control/`). Pārbaudīta tikai ar imitētu kameru.
+- Mērķu zīmējumi un vērtēšanas zonas kā dati (`app/src/targets/`); pārbaude `tests/audits/merki.cjs`.
+
+### Mainīts
+
+- Drukas lapa: izvēlas mērķi un lapu skaitu; jauns izkārtojums ar logo. Kodi un gredzeni ir tajās pašās vietās.
+- Uz lapām logo ir pelēktoņos: web kameras režīmā sarkanu laukumu uz lapas uztver kā lāzera punktu.
+
+### Zināms
+
+- Siluetu, sektoru un figūru zonu punktus programma vēl neskaita (bibliotēkā „Izstrādē”).
+
 ## [0.32.0] – 2026-12-25
 
 0.29.0–0.31.1 ir atsevišķos 03. posma zaros, kas vēl nav apvienoti.

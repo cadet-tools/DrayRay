@@ -32,6 +32,7 @@ const JOBS = [
   ...group('drilli.cjs', ['grupesana', 'ieskaite', 'laiks', 'atrums', 'signals', 'izvele', 'seciba', 'precizitate', 'priekslaicigs', 'atrums2', 'reakcija', 'secibaduelis', 'izslegsana', 'neizskirts', 'telefons', 'vaditajs', 'valodas']),
   // Uztveršanas etalons: tie paši kadri, tie paši notikumi.
   { cmd: `dzinejs.cjs ${PORT}` },
+  ...group('merki.cjs', ['katalogs', 'druka', 'biblioteka', 'vadiba']),
   // Uztveršanas pamats: imitēti punkti zināmās vietās. K1–K6 šeit netiek vērtētas.
   { cmd: `suite.cjs app ${PORT} score`, expect: '[[10,9,8,5,0]]' }
 ];

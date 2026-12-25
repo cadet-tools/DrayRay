@@ -82,3 +82,7 @@
 ## Neatrisinātie jautājumi
 
 Visi ir vienā vietā: [neatrisināto jautājumu saraksts](DRYRAY_NEATRISINATIE.md).
+| 2026-12-25 | Uz drukas lapām logo ir pelēktoņos, bez sarkanā | Imitētā pārbaudē sarkanais logo tika uztverts kā lāzera punkts un bloķēja šāvienus | Izstrāde |
+| 2026-12-25 | Mērķu komplekts izmanto tos pašus četrus kodu komplektus visiem mērķu veidiem; vadības lapai savs (170–200) | Atpazīšana nemainās | Izstrāde |
+| 2026-12-25 | Mantis paraugs ir tikai ideja: zīmējumi, nosaukumi un zīmols ir DRYRAY pašu; PDF repozitorijā neliek | Cita uzņēmuma materiāls | Izstrāde |
+
