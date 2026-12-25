@@ -121,6 +121,7 @@ export class Shooter {
             <h2 class="name"></h2>
             <div class="phase"></div>
           </div>
+          <button class="icon phone-link" type="button" data-i18n-attr="title:conn.forShooter;aria-label:conn.forShooter">${icon('phone')}</button>
           <button class="icon details-toggle" type="button" aria-expanded="false" data-i18n-attr="title:win.details;aria-label:win.details">${icon('gear')}</button>
           <button class="icon fullscreen-toggle" type="button" data-i18n-attr="title:win.fullscreen;aria-label:win.fullscreen">${icon('full')}</button>
         </header>

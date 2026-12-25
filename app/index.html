@@ -41,6 +41,7 @@
   <symbol id="ic-steps" viewBox="0 0 24 24"><path d="M5 19h4v-5h4V9h4V5h2"/></symbol>
   <symbol id="ic-chart" viewBox="0 0 24 24"><path d="M4 4v16h16M8 14l4-4 3 3 5-6"/></symbol>
   <symbol id="ic-people" viewBox="0 0 24 24"><path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM3 20c0-4 2.5-6 6-6s6 2 6 6M16 4a3.5 3.5 0 0 1 0 7M17 14c3 .5 4 2.500 4 6"/></symbol>
+  <symbol id="ic-phone" viewBox="0 0 24 24"><path d="M7 3h10v18H7zM11 18h2"/></symbol>
   <symbol id="ic-camera" viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/></symbol>
   <symbol id="ic-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6zM12 8v5M12 16v.5"/></symbol>
   <symbol id="ic-goggles" viewBox="0 0 24 24"><path d="M2 9h20v7h-6l-2-3h-4l-2 3H2z"/></symbol>
@@ -680,6 +681,13 @@
     <button type="button" id="calibSkip" data-i18n="calib.skip"></button>
     <button type="button" id="calibGo" class="go"></button>
   </div>
+</dialog>
+
+<dialog id="boardDlg" class="dialog board-dlg" aria-labelledby="boardTitle">
+  <h2 id="boardTitle" data-i18n="conn.boardTitle"></h2>
+  <p id="boardName" class="board-who"></p>
+  <div id="boardBody" class="conn"></div>
+  <div class="dialog-actions"><button type="button" id="boardClose" data-i18n="common.close"></button></div>
 </dialog>
 
 <dialog id="confirmDlg" class="dialog" aria-labelledby="confirmTitle" aria-describedby="confirmText">

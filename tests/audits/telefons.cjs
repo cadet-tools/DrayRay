@@ -158,7 +158,7 @@ const PHONE = { hasTouch: true, isMobile: true };
     await off.click('[data-role=solo]');
     await off.click('#menuBtn');
     const item = await off.locator('#navList a[data-route="savienot"]').textContent();
-    ok('telefona izvēlnē „Savienot ar datoru” ar „Izstrādē”', item.includes('Savienot ar datoru') && item.includes('Izstrādē'), item);
+    ok('telefona izvēlnē „Savienot ar datoru” bez „Izstrādē”', item.includes('Savienot ar datoru') && !item.includes('Izstrādē'), item);
     await shot(off, 'tel-off');
   } catch (e) {
     ok('pārbaude pabeigta', false, e.message);

@@ -1,6 +1,6 @@
 # Savienojums starp ierīcēm
 
-Posma 03 pirmās daļas: ziņas, rinda, apstiprinājumi (03.a) un savienošana ar vienreizēju kodu (03.b). Saskarnē to lieto [`flow/connect.js`](../flow/connect.js) (03.c): QR kods, telefona kameras tiešraide datorā un (0.27.0) telefons kā treniņa kamera (`setPhoneCamera` failā [`camera.js`](../camera.js)).
+Posma 03 pirmās daļas: ziņas, rinda, apstiprinājumi (03.a) un savienošana ar vienreizēju kodu (03.b). Saskarnē to lieto [`flow/connect.js`](../flow/connect.js) (03.c): QR kods, telefona kameras tiešraide datorā un (0.27.0) telefons kā treniņa kamera (`setPhoneCamera` failā [`camera.js`](../camera.js)). [`flow/boards.js`](../flow/boards.js) (0.28.0) ir dalībnieka telefons: adrese `#/savienot/d/<noslēpums>`, katram dalībniekam savs savienojums.
 
 | Fails | Kas tajā ir |
 |---|---|
@@ -19,6 +19,7 @@ Posma 03 pirmās daļas: ziņas, rinda, apstiprinājumi (03.a) un savienošana a
 | Tips | Papildu lauki | Piegāde |
 |---|---|---|
 | `hit` | `targetId`, `u`, `vPos` | Līdz apstiprina |
+| `board` | `targetId`, `state`, `n`, `name`, `scored`, `count`, `total`, `shots` (līdz 60: `[u, v, punkti, laiks]`) | Vienreiz; dalībnieka telefonam |
 | `command` | `targetId`, `action`: `start`, `pause`, `resume`, `stop` | Līdz apstiprina |
 | `status` | `targetId`, `state` | Vienreiz; svarīgs tikai jaunākais |
 | `ack` | `ack` (apstiprinātais `eventId`) | Vienreiz |

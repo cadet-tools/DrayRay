@@ -3,7 +3,7 @@ export default {
   lv: [
     ['note', 'Projekts pārskatīšanai. Tas apraksta programmas faktisko darbību, bet vēl nav juridiski pārbaudīts un nav spēkā esoša politika.'],
     ['h2', 'Kas notiek ar kameras attēlu'],
-    ['p', 'Attēls tiek apstrādāts tikai pārlūkā šajā ierīcē. Programma to neieraksta un nekur nenosūta. Izņēmums: ja pats savieno telefonu ar datoru, telefona kameras attēls pa šifrētu tiešu savienojumu tiek rādīts datorā; to neieraksta un serverī neglabā.'],
+    ['p', 'Attēls tiek apstrādāts tikai pārlūkā šajā ierīcē. Programma to neieraksta un nekur nenosūta. Izņēmums: ja pats savieno telefonu ar datoru, telefona kameras attēls pa šifrētu tiešu savienojumu tiek rādīts datorā; to neieraksta un serverī neglabā. Ja vadītājs savieno dalībnieka telefonu, tas tieši saņem tikai šī dalībnieka vārdu un trāpījumus.'],
     ['h2', 'Kas tiek glabāts šajā pārlūkā'],
     ['table', [['Kas', 'Kāpēc', 'Cik ilgi'],
       ['Dalībnieku vārdi un uzvārdi, grupas', 'Lai nav jāraksta no jauna', 'Līdz izdzēš'],
@@ -25,7 +25,7 @@ export default {
   en: [
     ['note', 'Draft for review. It describes what the software actually does, but it has not been legally checked and is not a policy in force.'],
     ['h2', 'What happens to the camera picture'],
-    ['p', 'The picture is processed only in the browser on this device. The app does not record it or send it anywhere. The exception: if you connect a phone to a computer yourself, the phone camera picture is shown on the computer over an encrypted direct connection; it is not recorded or stored on a server.'],
+    ['p', 'The picture is processed only in the browser on this device. The app does not record it or send it anywhere. The exception: if you connect a phone to a computer yourself, the phone camera picture is shown on the computer over an encrypted direct connection; it is not recorded or stored on a server. If the leader connects a participant’s phone, it receives only that participant’s name and hits, directly.'],
     ['h2', 'What is stored in this browser'],
     ['table', [['What', 'Why', 'How long'],
       ['Participant first and last names, groups', 'So you need not type them again', 'Until deleted'],

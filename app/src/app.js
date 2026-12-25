@@ -28,6 +28,7 @@ import { PREP_ROUTES, currentRoute, initShell, isPage, markRoute, playIntro, ren
 import { renderPage } from './shell/pages.js';
 import { onConnectChange, onPhoneCamera, takeCode } from './flow/connect.js';
 import { PHONE_CAMERA, listVideoInputs } from './camera.js';
+import { watchBoards } from './flow/boards.js';
 import { authChanged, onAuth, setAuthProvider } from './account/auth.js';
 import { GOOGLE_CLIENT_ID } from './account/config.js';
 import { googleProvider } from './account/google.js';
@@ -553,6 +554,7 @@ window.addEventListener('unhandledrejection', (e) => reportError(e.reason));
 const onClick = (id, fn) => el(id).addEventListener('click', () => { audio.click(); if (session) fn(session); });
 onClick('startAllBtn', (s) => s.startAll());
 watchRounds({ getSession: () => session, isScored: () => exercise(state.exercise).scored });
+watchBoards({ getSession: () => session, isScored: () => exercise(state.exercise).scored });
 document.querySelectorAll('.distance-select').forEach((select) => {
   select.append(...DISTANCES.map((m) => new Option(`${m} m`, String(m))));
   select.value = String(state.distance || '');
