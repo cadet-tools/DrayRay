@@ -20,3 +20,27 @@ Nepazīstamu vērtību noraida ar paziņojumu.
 
 ## Gatavs, kad
 Katram veidam tests no starta līdz rezultātam, arī neizšķirti. Precizitātes punkti nav mainījušies.
+
+## Jāņa papildinājumi (2026-12-25)
+
+Stāvoklis: [prasību reģistrs](../DRYRAY_PLANS.md#jāņa-prasību-reģistrs). Vingrinājumi ir gan individuālajā profilā, gan (vēlāk) vadītāja nodarbībā.
+
+| Grupa | Saturs |
+|---|---|
+| Taktiskie (Jāņa galvenā interese) | Dažādi uzdevumi ar laiku un signālu, piemēram, pēc signāla trāpīt norādītajā vietā |
+| Precizitāte | Obligāti paliek |
+| Spēles | Iekļaut ieteiktās un piedāvāt vēl variantus |
+
+| Mērķis | Vingrinājums |
+|---|---|
+| Silueti ar zonām | Punkti pa zonām; 2 trāpījumi krūtīs un 1 galvā uz ātrumu |
+| Ķīlnieks | Trāpīt tikai uzbrucējam |
+| Galva | Precīzs šāviens mazā zonā |
+| Figūras ar cipariem | Šaut / nešaut, secība pēc formas, krāsas vai cipara |
+| Punkti 1–10 | Noteikts šāvienu skaits katrā punktā pēc kārtas |
+| Sektoru disks | Secība; dueļi (piemēram, 301) |
+| Vadības lapa | Sākt un apturēt ar šāvienu |
+
+**Mērķu lapas:** bibliotēka ar DRYRAY logo, komplekti pa 4, konkrēta vingrinājuma komplekta drukāšana, arī kontroles lapas. Zīmējumi ir pašu, ne citu ražotāju kopijas. Mērķu un zonu definīcijas glabā kā datus, lai tās var lietot arī projektoram.
+
+**Projektors un monitors:** animēti mērķi jaunā logā, rezultātus redz dalībnieki; pirmais veids ir duelējošais koks. Glancēts monitors: lāzera punkts var atstaroties vai nebūt redzams, tāpēc vajag pārbaudi ar īstu lāzeru; stars nedrīkst atlēkt pret cilvēkiem (lieto brilles, ekrānu noliec vai aizklāj ar matētu plēvi).
