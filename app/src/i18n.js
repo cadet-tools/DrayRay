@@ -26,7 +26,7 @@ const TEXTS = {
 
   // --- Augšējā josla, sānu izvēlne, kājene un BOOT ---
   'foot.notice': ['DRYRAY ir izstrādē un vēl nav gatavs lietošanai.', 'DRYRAY is in development and not yet ready for use.'],
-  'foot.links': ['Informācija', 'Information'],
+  'foot.dev': ['Izstrādātājs:', 'Developer:'],
   'nav.menu': ['Izvēlne', 'Menu'],
   'nav.homeLogo': ['DRYRAY: uz sākumu', 'DRYRAY: go to start'],
   'nav.profile': ['Lietotāja profils', 'User profile'],
