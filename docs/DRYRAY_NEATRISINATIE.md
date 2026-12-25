@@ -4,6 +4,8 @@ Viens saraksts visam, kas atlikts vai gaida Jāni. Posmos 0.14.0–0.17.0 K1–K
 
 **Fiziskā simulatora gatavība nav apstiprināta**, kamēr nav veikta aprobācija ar īstu kameru, mērķi un lāzeru. Izglītības režīms no tā nav atkarīgs, bet arī tas vēl nav izmēģināts ar īstu tāfeli vai skolēniem.
 
+Vēlāko darbu atvērtie punkti (2026-12-26): [aprobācijas reģistrs](uzdevumi/03_aprobacija_2026-12-25.md) un [plāna sadaļa „Zari un PR”](DRYRAY_PLANS.md#zari-un-pr). Atsevišķos zaros ir arī savi šī saraksta papildinājumi (trāpījumi ap mērķi, vingrinājumi, mērķi, projektors), kas šeit nonāks ar apvienošanu.
+
 ## Stāvoklis pēc 0.23.1 (2026-12-24)
 
 Jānis datorā un telefonā saskarni atzina par pieņemamu. Tā **nav** fiziskā simulatora apstiprināšana.

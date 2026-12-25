@@ -8,7 +8,7 @@ Autors: Jānis Eglis. © 2025–2026 Jānis Eglis. Visas tiesības aizsargātas.
 
 **Aktīvā versija: 0.44.0**, mape [`app/`](app/). Tā balstās uz D3, ko Jānis 2026-12-22 apstiprināja par pamatversiju. Izstrāde notiek tikai šajā mapē; `legacy/` ir nemainīts atsauces materiāls.
 
-**Stāvoklis (2026-12-23):** apstiprināts dizains, LV/EN saskarne, kopēja navigācija, konta un datu pamati (Google pieslēgšanās vēl nav ieslēgta), juridisko dokumentu projekti un automātiski testi. Lāzera treniņā trāpījumu reģistrācijas kļūdas K1–K6 vēl nav labotas, un **fiziskā simulatora gatavība nav apstiprināta**: testi notiek ar imitētu kameru un pārlūka emulāciju. Viss atliktais ir [neatrisināto jautājumu sarakstā](docs/DRYRAY_NEATRISINATIE.md).
+**Stāvoklis (2026-12-26):** testa vidē 0.44.0 ar nodarbībām un dalībnieku telefoniem, gaida apstiprinājumu; publiskajā 0.28.0. Kur ir katrs modulis, rāda [plāns](docs/DRYRAY_PLANS.md). Lāzera treniņā trāpījumu reģistrācijas kļūdas K1–K6 vēl nav labotas, un **fiziskā simulatora gatavība nav apstiprināta**: testi notiek ar imitētu kameru un pārlūka emulāciju. Viss atliktais ir [neatrisināto jautājumu sarakstā](docs/DRYRAY_NEATRISINATIE.md).
 
 ![Individuālā sākumlapa](docs/ekranuznemumi/0.20_sakums_individuali.jpg)
 
