@@ -119,17 +119,18 @@ function people(list) {
     h('tbody', {}, ...rows)));
 }
 
+// CSV šūna. Teksts, kas sākas kā formula, Excel netiek izpildīts.
+export const csvCell = (v) => {
+  const s = String(v ?? '');
+  const safe = /^[=+\-@\t\r]/.test(s) ? `'${s}` : s;
+  return /[";\r\n]/.test(safe) ? `"${safe.replace(/"/g, '""')}"` : safe;
+};
+
 // Viena rinda katram šāvienam. Semikols un BOM, lai Excel atver ar latviešu burtiem.
 function csv(list) {
-  // Teksts, kas sākas kā formula, Excel netiek izpildīts.
-  const cell = (v) => {
-    const s = String(v ?? '');
-    const safe = /^[=+\-@\t\r]/.test(s) ? `'${s}` : s;
-    return /[";\r\n]/.test(safe) ? `"${safe.replace(/"/g, '""')}"` : safe;
-  };
   const head = ['hist.csvTime', 'hist.exercise', 'hist.group', 'hist.person', 'hist.csvDistance', 'score.shot', 'score.points', 'score.time'].map((k) => t(k));
   const rows = list.flatMap((r) => r.shots.map((s, i) => [when(r.time), name(r), r.groupName || '', r.group ? person(r) : '', r.distance || '', i + 1, s.score, num(s.time || 0, 2), s.u, s.v, r.eventId]));
-  return `\uFEFF${[[...head, 'u', 'v', 'ID'], ...rows].map((row) => row.map(cell).join(';')).join('\r\n')}\r\n`;
+  return `\uFEFF${[[...head, 'u', 'v', 'ID'], ...rows].map((row) => row.map(csvCell).join(';')).join('\r\n')}\r\n`;
 }
 
 export function historyView(instructor = false) {

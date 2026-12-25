@@ -11,6 +11,7 @@ import { cleanName, isFullName, NAME_MAX } from './storage.js';
 import { SHOOTER_COLORS } from './shooter.js';
 import { byShots, exercise } from './exercises.js';
 import { groupPanel } from './flow/groups.js';
+import { registrationPanel } from './flow/register.js';
 
 export const STEPS = ['exercise', 'shooters', 'equip', 'safety'];
 const HEADINGS = { exercise: 'prep.qExercise', shooters: 'prep.qShooters', equip: 'prep.qEquip', safety: 'prep.qSafety' };
@@ -69,17 +70,16 @@ export class Menu {
       state[key] = cast(v);
       this.sync();
     });
-    this.groups = groupPanel({
-      state,
-      onNames: (names) => {
-        names.forEach((n, i) => {
-          state.names[i] = n;
-          this.nameInputs[i].querySelector('input').value = n;
-        });
-        if (names.length) state.shooterCount = names.length;
-        this.sync();
-      }
-    });
+    const fillNames = (names) => {
+      names.forEach((n, i) => {
+        state.names[i] = cleanName(n);
+        this.nameInputs[i].querySelector('input').value = state.names[i];
+      });
+      if (names.length) state.shooterCount = names.length;
+      this.sync();
+    };
+    this.groups = groupPanel({ state, onNames: fillNames });
+    this.registration = registrationPanel({ onNames: fillNames });
     pick('shooterChooser', 'n', 'shooterCount');
     pick('cameraChooser', 'n', 'cameraCount');
     onChoice('setupShotPresets', 'n', (v) => { audio.click(); this.setShots(Number(v)); });
@@ -171,6 +171,7 @@ export class Menu {
     const s = this.state;
     markChoice(el('shooterChooser'), 'n', s.shooterCount);
     this.groups.draw();
+    this.registration.draw();
     markChoice(el('cameraChooser'), 'n', s.cameraCount);
     markChoice(el('setupShotPresets'), 'n', s.shotCount);
     markChoice(el('setupModeSeg'), 'm', s.detectionMode);

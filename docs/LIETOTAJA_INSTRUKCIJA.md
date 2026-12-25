@@ -209,3 +209,13 @@ cadet.latvia@gmail.com
 ## Autortiesības
 
 Autors: Jānis Eglis. © 2025–2026 Jānis Eglis. Visas tiesības aizsargātas. Ārējās bibliotēkas un resursi saglabā to attiecīgās licences.
+
+## Dalībnieku pieteikšanās ar QR
+
+Vadītājam nav jāraksta vārdi pašam.
+
+1. Nodarbības solī „Dalībnieki” nospied „Parādīt QR anketu” un atstāj logu atvērtu.
+2. Dalībnieki noskenē kodu, ieraksta vārdu un uzvārdu un nospiež „Pieteikties”.
+3. Aizver logu un nospied „Ielikt nākamos logos”. Nākamajai maiņai nospied vēlreiz.
+
+Sadaļā „Anketas lauki un glabāšana” var pievienot laukus (piemēram, klasi) un noteikt glabāšanas termiņu. Sarakstu var labot, dzēst un lejupielādēt. Dati glabājas tikai vadītāja pārlūkā.

@@ -2,6 +2,13 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
+## [0.29.0] – 2026-12-25
+
+### Pievienots
+
+- Posms 03.e: nodarbības solī „Dalībnieki” poga „Parādīt QR anketu”. Dalībnieki no saviem telefoniem piesakās ar vārdu, uzvārdu un vadītāja noteiktiem laukiem (līdz 4); viens kods visai grupai. Vadītājs sarakstu labo, dzēš, lejupielādē (CSV) un ieliek vārdus logos; glabāšanas termiņš tikai atzīmē, neko automātiski nedzēš. Ar īstiem telefoniem nav pārbaudīts.
+- Lietošanas noteikumos un privātuma politikā (projektos) aprakstīta atbildība par dalībnieku datiem.
+
 ## [0.28.0] – 2026-12-25
 
 ### Pievienots

@@ -28,6 +28,7 @@ const JOBS = [
   { cmd: `starpnieks.cjs ${PORT}` },
   { cmd: `telefons.cjs ${PORT}` },
   { cmd: `dalibnieks.cjs ${PORT}` },
+  { cmd: `pieteiksanas.cjs ${PORT}` },
   // Uztveršanas etalons: tie paši kadri, tie paši notikumi.
   { cmd: `dzinejs.cjs ${PORT}` },
   // Uztveršanas pamats: imitēti punkti zināmās vietās. K1–K6 šeit netiek vērtētas.

@@ -6,6 +6,7 @@ Posma 03 pirmās daļas: ziņas, rinda, apstiprinājumi (03.a) un savienošana a
 |---|---|
 | `message.js` | Ziņu tipi un pārbaude |
 | `link.js` | Rinda, atkārtota sūtīšana, apstiprinājumi, dubultu atmešana |
+| `register.js` | Pieteikšanās ar QR: šifrēta anketa caur starpnieku, apstiprinājums telefonam |
 | `pairing.js` | Savienošana: noslēpums QR kodā, istaba starpniekā, šifrēšana, vadītāja apstiprinājums |
 | `relay.js`, `config.js` | Starpnieka klients un adrese; starpnieks: [`starpnieks/`](../../../starpnieks/README.md) |
 | `transports/` | Maināmi pārsūtīšanas veidi: `broadcast.js` (viena pārlūka logi), `webrtc.js` (tieši starp ierīcēm) |
