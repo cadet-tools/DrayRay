@@ -177,6 +177,7 @@ const shot = async (p, x, y, extra = {}) => {
   if (process.env.SHOTS) require('fs').writeFileSync(`${__dirname}/shots/projektors_logs.png`, Buffer.from(counted.split(',')[1], 'base64'));
   if (process.env.SHOTS) await p.screenshot({ path: `${__dirname}/shots/projektors_dators.png`, fullPage: true });
   await p.click('.proj button.danger');
+  await wait(p, 200);   // pogas un tabulu pārzīmē nākamajā kadrā
   ok('pārtraukšana atgriež sākuma stāvoklī', (await p.locator('.proj button.danger').isDisabled()) && (await table()) === '');
 
   await lang(p, 'en');
