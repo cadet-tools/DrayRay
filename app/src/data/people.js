@@ -21,15 +21,24 @@ export function cleanPerson(raw, fields) {
   if (!id || !letters(name) || !letters(surname)) return null;
   const given = raw.values && typeof raw.values === 'object' ? raw.values : {};
   const values = Object.fromEntries(fields.map((f) => [f, clip(Object.hasOwn(given, f) ? given[f] : '', VALUE_MAX)]));
-  return { id, name, surname, values, time: Number.isFinite(raw.time) ? raw.time : 0 };
+  return { id, name, surname, values, time: Number.isFinite(raw.time) ? raw.time : 0, ...(raw.present ? { present: true } : {}), ...(raw.approved ? { approved: true } : {}) };
 }
+
+// Vadītāja nodarbības iespējas; izslēgtas dalībnieka telefonā neveido ekrānu.
+export const OPTIONS = { register: true, presence: false, approval: false, liveView: true, results: true, duration: true, fullscreen: true, awake: true };
+export const cleanOptions = (raw) => Object.fromEntries(Object.entries(OPTIONS).map(([k, v]) => [k, typeof raw?.[k] === 'boolean' ? raw[k] : v]));
+export const PROFILE_MAX = 40;
+const cleanDays = (d) => (KEEP_DAYS.includes(d) ? d : 0);
+const cleanProfiles = (list) => (Array.isArray(list) ? list : []).map((p) => ({ name: clip(p?.name, PROFILE_MAX), options: cleanOptions(p?.options), fields: cleanFields(p?.fields), keepDays: cleanDays(p?.keepDays) })).filter((p) => p.name);
 
 export function loadPeople() {
   let data = {};
   try { data = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (_) { /* bojāts: tukšs */ }
   const list = (Array.isArray(data.list) ? data.list : []).map((p) => cleanPerson(p, Object.keys(p?.values || {}))).filter(Boolean);
-  return { fields: cleanFields(data.fields), keepDays: KEEP_DAYS.includes(data.keepDays) ? data.keepDays : 0, list };
+  return { fields: cleanFields(data.fields), keepDays: cleanDays(data.keepDays), options: cleanOptions(data.options), profiles: cleanProfiles(data.profiles), list };
 }
+
+export const fullName = (p) => cleanName(`${p.name} ${p.surname}`);
 
 export function savePeople(data) {
   try { localStorage.setItem(KEY, JSON.stringify(data)); return true; } catch (_) { return false; }
@@ -39,7 +48,8 @@ export function savePeople(data) {
 export function upsertPerson(person) {
   const data = loadPeople();
   const i = data.list.findIndex((p) => p.id === person.id);
-  if (i < 0) data.list.push(person); else data.list[i] = { ...person, time: data.list[i].time };
+  const old = data.list[i];
+  if (i < 0) data.list.push(person); else data.list[i] = { ...person, time: old.time, ...(old.present ? { present: true } : {}), ...(old.approved ? { approved: true } : {}) };
   return savePeople(data);
 }
 

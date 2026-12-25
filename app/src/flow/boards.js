@@ -45,7 +45,7 @@ const thin = (trace = []) => {
 };
 
 // Vienīgais, ko telefons saņem: šī viena dalībnieka dati.
-function boardOf(shooter) {
+export function boardOf(shooter, scored = () => true) {
   const shots = shooter.shots.slice(-BOARD_MAX);
   return {
     targetId: TARGET,
@@ -159,7 +159,7 @@ export function watchBoards({ getSession, isScored }) {
     for (const [shooter, c] of hosts) {
       if (!alive(shooter)) { drop(shooter); continue; }
       if (c.step !== 'connected') continue;
-      const board = boardOf(shooter);
+      const board = boardOf(shooter, scored);
       const next = JSON.stringify({ ...board, elapsed: 0 });
       const now = performance.now();
       if (next === c.sent && !(now - c.since < REPEAT_FOR_MS && now - c.sentAt >= REPEAT_MS)) continue;
@@ -256,15 +256,16 @@ function leave() {
 }
 
 // Laiks augšā: sērijas laikā skaita, pēc tam rāda līdz pēdējam šāvienam.
-const clock = () => {
+let ticking = null; // ekrānā redzamā sērija: { since }
+const clock = (board, since) => {
   if (!board) return 0;
-  if (board.state === 'running' && link) return (performance.now() - since) / 1000;
+  if (board.state === 'running') return (performance.now() - since) / 1000;
   if (board.state === 'paused') return board.elapsed;
   return board.shots.reduce((sum, s) => sum + s[3], 0);
 };
 setInterval(() => {
   const node = document.querySelector('.board-time');
-  if (node && board?.state === 'running') node.textContent = `${num(clock(), 1)} s`;
+  if (node && ticking) node.textContent = `${num((performance.now() - ticking.since) / 1000, 1)} s`;
 }, 100);
 
 const stat = (key, value, cls = '') => {
@@ -274,11 +275,13 @@ const stat = (key, value, cls = '') => {
 };
 
 // Tāds pats rezultātu pārskats kā vadītājam, tikai par pašu dalībnieku.
-function boardScreen() {
-  const live = step === 'connected';
+// live: savienojums ir; action un note pielāgo tas, kurš rāda (dalībnieka QR vai nodarbība).
+export function boardScreen(board, since, { live, action, note = null }) {
   const head = !live ? status('conn.lost', 'bad')
     : status(board ? STATE_TEXT[board.state] || 'conn.st.ready' : 'conn.boardWait', board?.state === 'running' ? 'ok' : 'wait');
-  const bar = h('div', { class: 'board-bar' }, head, board ? h('b', { class: 'board-time' }, `${num(clock(), 1)} s`) : null);
+  ticking = live && board?.state === 'running' ? { since } : null;
+  const seconds = board && !live && board.state === 'running' ? board.elapsed : clock(board, since);
+  const bar = h('div', { class: 'board-bar' }, head, board ? h('b', { class: 'board-time' }, `${num(seconds, 1)} s`) : null);
   const nodes = [bar];
   if (board) {
     const title = h('h1');
@@ -317,8 +320,7 @@ function boardScreen() {
     nodes.push(h('div', { class: 'board-table' }, h('table', { class: 'board-rows' },
       h('thead', {}, h('tr', {}, th('score.shot'), board.scored ? th('score.points') : null, th('score.time'), th('conn.timeAll'))), h('tbody', {}, ...rows))));
   }
-  if (!live) nodes.push(text('conn.boardHow'));
-  const action = live ? button('conn.stop', leave, 'danger') : button('common.close', () => { code = null; board = null; set('idle'); });
+  if (note) nodes.push(note);
   const view = participantShell(nodes, action);
   // Jaunākais šāviens paliek redzams.
   queueMicrotask(() => { const t = view.querySelector('.board-table'); if (t) t.scrollTop = t.scrollHeight; });
@@ -327,7 +329,11 @@ function boardScreen() {
 
 export function boardView() {
   const box = (...nodes) => [h('div', { class: 'conn', 'data-step': step, 'data-side': 'board' }, ...nodes.filter(Boolean))];
-  if (step === 'connected' || (step === 'lost' && board)) return box(boardScreen());
+  if (step === 'connected' || (step === 'lost' && board)) {
+    const live = step === 'connected';
+    return box(boardScreen(board, since, { live, note: live ? null : text('conn.boardHow'),
+      action: live ? button('conn.stop', leave, 'danger') : button('common.close', () => { code = null; board = null; set('idle'); }) }));
+  }
   if (step === 'connecting' || step === 'waitApprove') {
     return box(status(step === 'waitApprove' ? 'conn.waitApprove' : 'conn.connecting'), button('common.cancel', () => { release(); code = null; set('idle'); }));
   }

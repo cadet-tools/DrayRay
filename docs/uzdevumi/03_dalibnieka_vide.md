@@ -35,5 +35,11 @@ Pārbaudīta reģistrācija vairākās ierīcēs, saraksta atjaunošanās, oblig
 | Solis | Saturs | Stāvoklis |
 |---|---|---|
 | 1 | Dalībnieka telefons sērijas laikā | 0.30.0 |
-| 2 | Nodarbības gaita un dalībnieka ekrāni | nav sākts |
-| 3 | Vadītāja iestatījumi, profili, tukša grupa ar anketu | nav sākts |
+| 2 | Nodarbības gaita un dalībnieka ekrāni | 0.31.0; īsti telefoni nav pārbaudīti |
+| 3 | Vadītāja iestatījumi, profili, tukša grupa ar anketu | 0.31.0 |
+
+## Arhitektūra
+- Vadītāja dators (`flow/lesson.js`): viens pastāvīgs nodarbības kods; starpnieka istabu pēc 10 minūtēm izveido no jauna. Nodarbība turpinās, kamēr vadītāja lapa ir atvērta, un atsākas pēc pārlādes.
+- Telefons (`flow/participant.js`): sūta anketu ar savu savienojuma kodu; vadītāja dators pieslēdzas, un tālāk dati iet tieši (WebRTC). Ja tiešs savienojums neizdodas, pieteikums ir sarakstā, bet telefons stāvokļus nesaņem.
+- Ziņas: `lesson` (solis, vieta, iespējas, ilgums), `here` (klātbūtne), `board` (sērija).
+- Vieta ir logs, kurā ierakstīts dalībnieka vārds un uzvārds; divi dalībnieki ar vienādu vārdu dabū to pašu vietu.

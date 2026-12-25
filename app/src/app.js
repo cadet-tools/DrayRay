@@ -29,6 +29,7 @@ import { renderPage } from './shell/pages.js';
 import { onConnectChange, onPhoneCamera, takeCode } from './flow/connect.js';
 import { PHONE_CAMERA, listVideoInputs } from './camera.js';
 import { watchBoards } from './flow/boards.js';
+import { watchLesson } from './flow/lesson.js';
 import { authChanged, onAuth, setAuthProvider } from './account/auth.js';
 import { GOOGLE_CLIENT_ID } from './account/config.js';
 import { googleProvider } from './account/google.js';
@@ -555,6 +556,15 @@ const onClick = (id, fn) => el(id).addEventListener('click', () => { audio.click
 onClick('startAllBtn', (s) => s.startAll());
 watchRounds({ getSession: () => session, isScored: () => exercise(state.exercise).scored });
 watchBoards({ getSession: () => session, isScored: () => exercise(state.exercise).scored });
+// Dalībnieka vieta ir logs, kurā ir viņa vārds: treniņā no sesijas, pirms tā no sagatavošanas.
+watchLesson({
+  isScored: () => exercise(state.exercise).scored,
+  getSeats: () => {
+    const shooters = session && !session.setup.solo ? session.shooters : [];
+    const names = shooters.length ? shooters.map((s) => s.name) : state.names.slice(0, state.shooterCount).map((n) => n || '');
+    return { names, shooters, positions: names.length };
+  }
+});
 document.querySelectorAll('.distance-select').forEach((select) => {
   select.append(...DISTANCES.map((m) => new Option(`${m} m`, String(m))));
   select.value = String(state.distance || '');

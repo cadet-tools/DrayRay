@@ -9,9 +9,10 @@ const WAIT_MS = 30000;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // Vadītāja dators: istaba vienam QR kodam. take() atdod anketas, answer() apstiprina saņemšanu.
-export async function openRegistration({ relay, secret }) {
+// reuse: tas pats kods visai nodarbībai; ja istaba vēl pastāv, to lieto tālāk.
+export async function openRegistration({ relay, secret, reuse = false }) {
   const k = await keys(secret);
-  await relay.create(k.room);
+  try { await relay.create(k.room); } catch (e) { if (!(reuse && e.code === 'used')) throw e; }
   return {
     async take() {
       const found = [];
@@ -29,12 +30,12 @@ export async function openRegistration({ relay, secret }) {
 }
 
 // Telefons: nosūta anketu un gaida, līdz vadītāja dators to saglabā.
-export async function sendRegistration({ relay, secret, entry, waitMs = WAIT_MS, pollMs = POLL_MS, signal }) {
+export async function sendRegistration({ relay, secret, entry, peer, waitMs = WAIT_MS, pollMs = POLL_MS, signal }) {
   const k = await keys(secret);
   const reply = newSecret();
   const r = await keys(reply);
   await relay.create(r.room);
-  await relay.put(k.room, 'host', await k.seal('host', { kind: 'register', reply, entry }));
+  await relay.put(k.room, 'host', await k.seal('host', { kind: 'register', deviceId: entry.id, reply, entry, peer }));
   const until = Date.now() + waitMs;
   while (Date.now() < until) {
     if (signal?.aborted) throw new PairingError('aborted');

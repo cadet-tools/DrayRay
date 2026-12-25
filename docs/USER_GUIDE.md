@@ -212,12 +212,11 @@ cadet.latvia@gmail.com
 
 Author: Jānis Eglis. © 2025–2026 Jānis Eglis. All rights reserved. Third-party libraries and assets keep their own licences.
 
-## Sign-up with a QR code
+## A lesson with participant phones
 
-The leader does not have to type the names.
+1. In the “Participants” step press “Open sign-up” and show the QR code.
+2. Participants scan it, enter first and last name and press “Sign up”. The list shows who is connected.
+3. “Fill windows with next” assigns positions; each phone shows its position, and the target and results during a series.
+4. “End the lesson” closes the lesson on all phones.
 
-1. In the “Participants” step of the lesson press “Show the sign-up QR code” and keep the window open.
-2. Participants scan the code, enter first and last name and press “Sign up”.
-3. Close the window and press “Fill windows with next”. Press again for the next group.
-
-Under “Form fields and storage” you can add fields (for example, class) and set a storage period. The list can be edited, deleted and downloaded. The data is stored only in the leader’s browser.
+Keep the leader's page open during the lesson. Under “Lesson settings” you can require presence and leader approval, turn features off, add form fields, set a storage period and save a profile. You can also add participants by hand, edit, delete and download the list. Data is stored only in the leader's browser.

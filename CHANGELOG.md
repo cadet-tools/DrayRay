@@ -2,6 +2,13 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
+## [0.31.0] – 2026-12-25
+
+### Pievienots
+
+- Nodarbības gaita dalībnieka telefonā: anketa, gaidīšana, klātbūtnes apstiprinājums, vadītāja apstiprinājums, piešķirtā vieta ar animāciju, sērijas pārskats un noslēgums; nodarbības ilgums un savienojuma statuss. Telefons atceras pieteikumu un savienojas no jauna pēc pārlādes vai pārtrūkuma.
+- Vadītāja nodarbības iestatījumi (katrs posms atsevišķi), nosaukti profili, dalībnieka pievienošana ar roku, „Beigt nodarbību”. Ar īstiem telefoniem nav pārbaudīts.
+
 ## [0.30.0] – 2026-12-25
 
 ### Mainīts

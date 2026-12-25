@@ -62,9 +62,9 @@ export function fullscreenButton() {
 }
 
 // Dalībnieka telefona ekrāns: logotips un pilnekrāns augšā, saturs, darbība un kājene apakšā.
-export function participantShell(body, action = null) {
+export function participantShell(body, action = null, { fullscreen = true } = {}) {
   return h('div', { class: 'conn-board' },
-    h('header', { class: 'p-top' }, h('img', { src: './assets/dryray-logo.png', alt: 'DRYRAY' }), fullscreenButton()),
+    h('header', { class: 'p-top' }, h('img', { src: './assets/dryray-logo.png', alt: 'DRYRAY' }), fullscreen ? fullscreenButton() : null),
     h('div', { class: 'p-body' }, ...body.filter(Boolean)),
     h('footer', { class: 'p-foot' }, action, h('small', {}, 'CADET.LV · DRYRAY')));
 }

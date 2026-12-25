@@ -210,12 +210,11 @@ cadet.latvia@gmail.com
 
 Autors: Jānis Eglis. © 2025–2026 Jānis Eglis. Visas tiesības aizsargātas. Ārējās bibliotēkas un resursi saglabā to attiecīgās licences.
 
-## Dalībnieku pieteikšanās ar QR
+## Nodarbība ar dalībnieku telefoniem
 
-Vadītājam nav jāraksta vārdi pašam.
+1. Nodarbības solī „Dalībnieki” nospied „Atvērt reģistrāciju” un parādi QR kodu.
+2. Dalībnieki noskenē kodu, ieraksta vārdu un uzvārdu un nospiež „Pieteikties”. Sarakstā redzi, kurš savienots.
+3. „Ielikt nākamos logos” piešķir vietas; katra telefonā parādās viņa vieta, bet sērijas laikā mērķis un rezultāti.
+4. „Beigt nodarbību” aizver nodarbību visos telefonos.
 
-1. Nodarbības solī „Dalībnieki” nospied „Parādīt QR anketu” un atstāj logu atvērtu.
-2. Dalībnieki noskenē kodu, ieraksta vārdu un uzvārdu un nospiež „Pieteikties”.
-3. Aizver logu un nospied „Ielikt nākamos logos”. Nākamajai maiņai nospied vēlreiz.
-
-Sadaļā „Anketas lauki un glabāšana” var pievienot laukus (piemēram, klasi) un noteikt glabāšanas termiņu. Sarakstu var labot, dzēst un lejupielādēt. Dati glabājas tikai vadītāja pārlūkā.
+Vadītāja lapai nodarbības laikā jāpaliek atvērtai. Sadaļā „Nodarbības iestatījumi” var ieslēgt klātbūtnes un vadītāja apstiprinājumu, izslēgt atsevišķas iespējas, pievienot anketas laukus, noteikt glabāšanas termiņu un saglabāt profilu. Dalībnieku var pievienot arī ar roku, labot, dzēst un lejupielādēt sarakstu. Dati glabājas tikai vadītāja pārlūkā.

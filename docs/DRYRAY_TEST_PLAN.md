@@ -126,6 +126,8 @@ Jāpārbauda ar 0.29.0: pieteikšanās ar QR no vairākiem īstiem telefoniem re
 
 Jāpārbauda ar 0.30.0: dalībnieka telefonā atskaite, „UGUNI!”, laiks, pilnekrāns, ekrāns neaizmieg, telefons guļus.
 
+Jāpārbauda ar 0.31.0 ar 2 un vairāk īstiem telefoniem: pieteikšanās, klātbūtne un apstiprinājums, vieta, sērija, nodarbības beigas; telefona pārlāde un bloķēšana; mobilie dati; vadītāja lapas pārlāde.
+
 Jāatkārto ar 0.21.4: P1–P11; īpaši auto kalibrācija, ekspozīcijas slīdnis, mērķa pakustināšana sērijā un šāvienu uztveršana ar sarkano lāzeru pēc kalibrācijas. Ar ELP global shutter kameru vēl nav pārbaudīts; auto kalibrācijas labojums maina arī IR profila slieksni.
 
 Jāpārbauda ar 0.21.5 telefonā un datorā: kalibrēšanas logs un „Neveikt kalibrēšanu”; kalibrācija, telefonu noliekot nekustīgi; šāvieni ar sarkano lāzeru pēc kalibrācijas; mērķa pakustināšana treniņā (paziņojums, neieskaitīti šāvieni, atjaunošanās); rezultāta pieskāriens; saglabātās izvēles pēc lapas pārlādes.
