@@ -70,7 +70,7 @@ export class Menu {
       state[key] = cast(v);
       this.sync();
     });
-    const fillNames = (names) => {
+    const fillNames = this.fillNames = (names) => {
       names.forEach((n, i) => {
         state.names[i] = cleanName(n);
         this.nameInputs[i].querySelector('input').value = state.names[i];
@@ -112,6 +112,7 @@ export class Menu {
 
   // Atzīmē un atgriež pirmo logu, kuram trūkst vārda un uzvārda; -1, ja netrūkst.
   checkNames() {
+    this.registration.ensureDraw();
     let first = -1;
     this.nameInputs.forEach((row, i) => {
       const input = row.querySelector('input');

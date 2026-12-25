@@ -219,4 +219,6 @@ Author: Jānis Eglis. © 2025–2026 Jānis Eglis. All rights reserved. Third-pa
 3. “Fill windows with next” assigns positions; each phone shows its position, and the target and results during a series.
 4. “End the lesson” closes the lesson on all phones.
 
+When a participant is waiting, a notice with **Accept** appears on any screen. Then press **Draw places**: the app splits accepted participants into shifts and positions, fills the windows and shows each person their place on the phone. When a shift has shot, press **Next shift**.
+
 Keep the leader's page open during the lesson. Under “Lesson settings” presence and leader approval are on and can be switched off, as can other features; you can change the form fields (“Class / course” by default), set a storage period and save a profile. You can also add participants by hand, edit, delete and download the list. Data is stored only in the leader's browser.

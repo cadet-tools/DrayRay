@@ -29,7 +29,7 @@ import { renderPage } from './shell/pages.js';
 import { onConnectChange, onPhoneCamera, takeCode } from './flow/connect.js';
 import { PHONE_CAMERA, listVideoInputs } from './camera.js';
 import { watchBoards } from './flow/boards.js';
-import { watchLesson } from './flow/lesson.js';
+import { advance, currentLesson, loadDraw, shiftNames, watchLesson } from './flow/lesson.js';
 import { authChanged, onAuth, setAuthProvider } from './account/auth.js';
 import { GOOGLE_CLIENT_ID } from './account/config.js';
 import { googleProvider } from './account/google.js';
@@ -378,7 +378,7 @@ el('launchBtn').addEventListener('click', async () => {
   if (launching || !menu.safetyDone) return;
   const missing = menu.checkNames();
   if (missing >= 0) {
-    toast('toast.needNames', 'warn');
+    toast(currentLesson() ? 'rot.needPeople' : 'toast.needNames', 'warn');
     goStep('shooters');
     menu.focusName(missing);
     return;
@@ -557,6 +557,23 @@ onClick('startAllBtn', (s) => s.startAll());
 watchRounds({ getSession: () => session, isScored: () => exercise(state.exercise).scored });
 watchBoards({ getSession: () => session, isScored: () => exercise(state.exercise).scored });
 // Dalībnieka vieta ir logs, kurā ir viņa vārds: treniņā no sesijas, pirms tā no sagatavošanas.
+// Izloze: kad visi maiņā izšāvuši, turpat var pāriet uz nākamo.
+setInterval(() => {
+  const d = currentLesson() ? loadDraw() : null;
+  const done = !!d && !!session && !session.setup.solo && d.at < d.shifts.length - 1 && session.shooters.length > 0 && session.shooters.every((s) => s.isDone);
+  el('shiftBtn').classList.toggle('hidden', !done);
+}, 500);
+el('shiftBtn').addEventListener('click', () => {
+  el('shiftBtn').classList.add('hidden');
+  advance();
+  const names = shiftNames();
+  names.forEach((n, i) => { state.names[i] = n; });
+  // Cits skaits (nepilna maiņa): logus saliek no jauna sagatavošanā.
+  if (names.length !== session.shooters.length) { menu.fillNames(names); el('backBtn').click(); return; }
+  session.restartAll();
+  session.shooters.forEach((s, i) => s.rename(names[i]));
+  persist();
+});
 watchLesson({
   isScored: () => exercise(state.exercise).scored,
   getSeats: () => {

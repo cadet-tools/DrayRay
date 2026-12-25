@@ -119,10 +119,10 @@ async function join() {
       onMessage: (msg) => {
         if (mine !== run) return;
         if (msg.type === 'lesson') {
-          const same = lesson && ['step', 'position', 'positions', 'duration', 'fullscreen', 'awake'].every((k) => lesson[k] === msg[k]);
+          const same = lesson && ['step', 'position', 'positions', 'shift', 'ahead', 'duration', 'fullscreen', 'awake'].every((k) => lesson[k] === msg[k]);
           lesson = msg;
           started = Date.now() - msg.elapsed * 1000;
-          if (msg.step !== 'seated') board = null;
+          if (msg.step !== 'seated' && msg.step !== 'shot') board = null;
           wake();
           if (!same) changed();
         }
@@ -179,15 +179,19 @@ const SCREENS = {
   'approval-pending': () => [mark('shield', 'wait'), text('me.waitApproval', 'h1'), text('me.sent', 'p'), ...who()],
   approval: () => [mark('shield', 'wait'), text('me.waitApproval', 'h1'), text('me.sent', 'p'), text('me.waitLeaderChip', 'span', { class: 'reg-chip wait' }), ...who()],
   approved: () => [mark('check', 'ok'), text('me.approved', 'h1'), ...who(), text('me.active', 'span', { class: 'reg-chip ok' }), text('me.linked', 'p')],
+  queued: () => [...who(), text('me.queued', 'h1'), h('p', { class: 'p-number' }, two(lesson.shift)),
+    rows(['me.position', two(lesson.position)], ['me.ahead', String(lesson.ahead)]), text('me.getReady', 'p')],
+  shot: () => [mark('check', 'ok'), text('me.shot', 'h1'), ...who()],
   seated: () => [h('p', { class: 'p-name' }, fullName()), groupLine(), text('me.targets', 'p', { class: 'p-caption' }), cards('target', 'targets'),
-    text('me.yourPlace', 'h1'), h('p', { class: 'p-number' }, two(lesson.position)), cards('user', 'places'), text('me.places', 'p', { class: 'p-caption' })],
+    text(lesson.shift ? 'me.go' : 'me.yourPlace', 'h1'), h('p', { class: 'p-number' }, two(lesson.position)), cards('user', 'places'), text('me.places', 'p', { class: 'p-caption' })],
   finished: () => [mark('check', 'ok'), text('me.finished', 'h1'), h('p', { class: 'p-name' }, fullName()),
     rows(['me.group', me.group || extras()], ['me.taking', t('me.confirmed')]), button('me.leave', leave, 'danger p-wide')]
 };
 
 function lessonScreen() {
   const live = !!link;
-  const inSeries = lesson?.step === 'seated' && board && (board.state !== 'ready' || board.call);
+  // Pēc savas maiņas telefonā paliek paša rezultāts.
+  const inSeries = board && ((lesson?.step === 'seated' && (board.state !== 'ready' || board.call)) || (lesson?.step === 'shot' && board.shots.length));
   const line = h('div', { class: 'p-line' }, finished() ? null : status(live ? 'me.connected' : 'me.reconnect', live ? 'ok' : 'wait'),
     lesson?.duration && !finished() ? h('span', {}, text('me.duration', 'span'), h('b', { class: 'p-duration' }, clockText(Date.now() - started))) : null);
   if (inSeries) return boardScreen(board, since, { live, action: line });

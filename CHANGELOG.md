@@ -2,6 +2,14 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
+## [0.31.2] – 2026-12-25
+
+### Mainīts
+
+- Reģistrētiem dalībniekiem vadītājs vārdus neraksta: dalībniekus pieņem, un programma izlozē maiņas un pozīcijas. Telefons rāda maiņu, pozīciju, maiņas pirms sevis un „Ej uz pozīciju”; pēc savas maiņas paliek rezultāts.
+- „Nākamā maiņa” sagatavošanā un treniņa ekrānā; vēlāk pieņemtie nāk rindas galā.
+- Paziņojums vadītājam jebkurā ekrānā, kad dalībnieks gaida pieņemšanu, ar pogu „Pieņemt”. Vadītāja pieņemšana der arī bez klātbūtnes atzīmes.
+
 ## [0.31.1] – 2026-12-25
 
 ### Mainīts

@@ -7,7 +7,8 @@ import { csvCell } from './history.js';
 import { RELAY_URL } from '../connect/config.js';
 import { newSecret } from '../connect/pairing.js';
 import { FIELDS_MAX, KEEP_DAYS, LABEL_MAX, OPTIONS, PROFILE_MAX, VALUE_MAX, cleanFields, cleanPerson, expired, fullName, loadPeople, savePeople } from '../data/people.js';
-import { approve, currentLesson, endLesson, forget, isConnected, onLessonChange, openLesson } from './lesson.js';
+import { advance, approve, currentLesson, draw, eligible, endLesson, forget, isConnected, loadDraw, onLessonChange, openLesson, shiftNames, syncDraw } from './lesson.js';
+import { clearDraw } from './rotation.js';
 import { button, qr, status, text } from './connectUi.js';
 
 const OPTION_TEXT = {
@@ -85,8 +86,24 @@ const textInput = (value, max, attrs = {}) => {
 };
 const chip = (key, cls) => text(key, 'span', { class: `reg-chip ${cls}` });
 
+// Izlozes karte: kas šauj tagad, kas nākamie.
+function drawCard(d, list, size, run) {
+  const name = (id) => { const p = list.find((x) => x.id === id); return p ? fullName(p) : '—'; };
+  const lanes = (ids) => h('ol', { class: 'rot-lanes' }, ...ids.map((id, i) => h('li', {}, h('b', {}, String(i + 1).padStart(2, '0')), h('span', {}, name(id)))));
+  const done = d.at >= d.shifts.length;
+  const title = text(done ? 'rot.allDone' : 'rot.now', 'p', { class: 'rot-title' });
+  if (!done) put(title, 'rot.now', { n: d.at + 1, of: d.shifts.length });
+  const after = d.shifts[d.at + 1];
+  const next = button('rot.next', run.next, 'go');
+  next.id = 'rotNext';
+  const again = sure('rot.again', () => run.draw(size));
+  again.id = 'rotAgain';
+  return h('div', { class: 'rot-card' }, title, done ? null : lanes(d.shifts[d.at]),
+    after ? text('rot.after', 'p', { class: 'hint' }) : null, after ? lanes(after) : null,
+    h('div', { class: 'group-row' }, done ? null : next, again));
+}
+
 export function registrationPanel({ onNames, shiftSize }) {
-  let next = 0;        // no kura sākas nākamā maiņa
   let editing = null;  // labojamā ieraksta id vai 'new'
   let settingsOpen = false;
   let drawn = '';
@@ -96,7 +113,12 @@ export function registrationPanel({ onNames, shiftSize }) {
     const data = loadPeople();
     const lesson = currentLesson();
     const o = data.options;
-    const key = [document.documentElement.lang, editing, JSON.stringify(data), lesson?.started, data.list.map((p) => isConnected(p.id)).join()].join('|');
+    const rot = loadDraw();
+    const mode = !!lesson && o.register;
+    const pane = box.closest('[data-pane]');
+    pane.classList.toggle('reg-mode', mode);
+    put(pane.querySelector('h3'), mode ? 'rot.positions' : 'shooters.count');
+    const key = [document.documentElement.lang, editing, JSON.stringify(rot), shiftSize(), JSON.stringify(data), lesson?.started, data.list.map((p) => isConnected(p.id)).join()].join('|');
     if (key === drawn) return;
     drawn = key;
     const change = (fn) => { const d = loadPeople(); fn(d); savePeople(d); render(); };
@@ -125,11 +147,25 @@ export function registrationPanel({ onNames, shiftSize }) {
         const person = cleanPerson({ ...p, name: name.value, surname: surname.value, values: Object.fromEntries(extra.map(([f, i]) => [f, i.value])) }, data.fields);
         if (!person) { error.classList.remove('hidden'); return; }
         editing = null;
-        change((d) => { const i = d.list.findIndex((x) => x.id === p.id); if (i < 0) d.list.push(person); else d.list[i] = person; });
+        change((d) => { const i = d.list.findIndex((x) => x.id === p.id); if (i < 0) d.list.push({ ...person, approved: true, present: true }); else d.list[i] = { ...d.list[i], ...person }; });
+        syncDraw(); render();
       }, 'go');
       return h('li', { class: 'reg-edit' }, field('reg.name', name), field('reg.surname', surname), ...extra.map(([f, i]) => field(f, i)), error,
         h('div', { class: 'group-row' }, save, button('common.cancel', () => { editing = null; render(); })));
     };
+
+    const run = {
+      draw: (size) => { draw(size); onNames(shiftNames()); render(); },
+      next: () => { advance(); if (shiftNames().length) onNames(shiftNames()); render(); }
+    };
+    if (mode && rot) parts.push(drawCard(rot, data.list, shiftSize(), run));
+    const ready = eligible();
+    if (mode && !rot) {
+      const start = button('rot.draw', () => run.draw(shiftSize()), 'go');
+      start.id = 'rotDraw';
+      start.disabled = !ready.length;
+      parts.push(text(ready.length ? 'rot.ready' : 'rot.wait', 'p', { class: 'hint' }), start);
+    }
 
     const rows = data.list.map((p) => {
       if (editing === p.id) return editor(p);
@@ -140,7 +176,7 @@ export function registrationPanel({ onNames, shiftSize }) {
         lesson && o.presence ? chip(p.present ? 'reg.present' : 'reg.absent', p.present ? 'ok' : 'wait') : null,
         lesson && o.approval && p.approved ? chip('reg.approved', 'ok') : null
       ].filter(Boolean);
-      const needsApproval = lesson && o.approval && !p.approved && (!o.presence || p.present);
+      const needsApproval = lesson && o.approval && !p.approved;
       return h('li', {},
         h('div', { class: 'reg-who' }, h('b', {}, fullName(p)), details ? h('span', {}, details) : null, chips.length ? h('div', { class: 'reg-chips' }, ...chips) : null),
         needsApproval ? button('reg.approve', () => { approve(p.id); render(); }, 'go') : null,
@@ -150,7 +186,7 @@ export function registrationPanel({ onNames, shiftSize }) {
     if (editing === 'new') rows.push(editor({ id: newSecret().slice(0, 22), name: '', surname: '', values: {}, time: Date.now() }));
 
     const title = h('p', { class: 'reg-count' });
-    const waiting = lesson && o.approval ? data.list.filter((p) => !p.approved && (!o.presence || p.present)) : [];
+    const waiting = lesson && o.approval ? data.list.filter((p) => !p.approved) : [];
     put(title, 'reg.count', { n: data.list.length });
     if (data.list.length) parts.push(title);
     if (rows.length) parts.push(h('ul', { class: 'reg-list' }, ...rows));
@@ -165,18 +201,9 @@ export function registrationPanel({ onNames, shiftSize }) {
     add.id = 'regAdd';
     actions.push(add);
     if (data.list.length) {
-      const fill = button('grp.fill', () => {
-        const { list } = loadPeople();
-        if (next >= list.length) next = 0;
-        // Maiņā tik dalībnieku, cik vadītājs izvēlējies (pa diviem, pa četriem).
-        const shift = list.slice(next, next + shiftSize());
-        next += shift.length;
-        onNames(shift.map(fullName));
-      });
-      fill.id = 'regFill';
       const save = button('reg.export', exportCsv);
       save.id = 'regExport';
-      actions.push(fill, save);
+      actions.push(save);
       if (data.list.some((p) => expired(p, data.keepDays))) actions.push(sure('reg.deleteExpired', () => change((d) => { d.list = d.list.filter((p) => !expired(p, d.keepDays)); })));
       actions.push(sure('reg.deleteAll', () => { loadPeople().list.forEach((p) => forget(p.id)); change((d) => { d.list = []; }); }));
     }
@@ -222,8 +249,38 @@ export function registrationPanel({ onNames, shiftSize }) {
     box.replaceChildren(...parts);
   };
 
-  onLessonChange(() => { render(); drawQr(); });
+  // Paziņojums jebkurā vadītāja ekrānā (arī kameras logā), kad kāds gaida pieņemšanu.
+  const notice = h('div', { id: 'regNotice', class: 'reg-notice hidden', role: 'status' });
+  document.body.append(notice);
+  let noticed = '';
+  const notify = () => {
+    const { options, list } = loadPeople();
+    const listShown = el('regBox').offsetParent;
+    const waiting = currentLesson() && options.approval && !listShown ? list.filter((p) => !p.approved && (!options.presence || p.present || isConnected(p.id))) : [];
+    const key = [document.documentElement.lang, ...waiting.map((p) => p.id)].join();
+    if (key === noticed) return;
+    noticed = key;
+    notice.classList.toggle('hidden', !waiting.length);
+    if (!waiting.length) return;
+    const first = waiting[0];
+    const label = h('p', {}, h('b', {}, fullName(first)), text('reg.waits', 'span'));
+    const one = button('reg.approve', () => { approve(first.id); notify(); }, 'go');
+    one.id = 'noticeApprove';
+    const rest = waiting.length > 1 ? button('reg.approveAll', () => { waiting.forEach((p) => approve(p.id)); notify(); }) : null;
+    if (rest) { rest.id = 'noticeAll'; put(rest, 'reg.approveMany', { n: waiting.length }); }
+    notice.replaceChildren(label, one, ...(rest ? [rest] : []));
+  };
+  setInterval(notify, 500);
+
+  onLessonChange(() => { render(); drawQr(); notify(); });
+  setInterval(() => { if (el('regBox').offsetParent) render(); }, 1000);
   el('regClose').addEventListener('click', () => el('regDlg').close());
   el('regDlg').addEventListener('close', () => { el('regBody').replaceChildren(); });
-  return { draw: render };
+  return {
+    draw: render,
+    // Palaižot treniņu bez izlozes, to izdara pats.
+    ensureDraw() {
+      if (currentLesson() && loadPeople().options.register && !loadDraw() && eligible().length) { draw(shiftSize()); onNames(shiftNames()); }
+    }
+  };
 }

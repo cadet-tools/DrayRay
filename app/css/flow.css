@@ -720,3 +720,17 @@ html.phone #app[data-view=group] .shooter:not(:fullscreen) .phone-link{width:32p
 @media (orientation:landscape) and (max-height:600px){
   .p-caption,.p-seats.targets{display:none}
 }
+
+.reg-mode #nameInputs,.reg-mode #nameInputs+.hint,.reg-mode h3:has(+#nameInputs){display:none}
+.rot-card{display:flex;flex-direction:column;gap:10px;padding:14px;background:var(--surface-2);border-left:4px solid var(--go,#35c285)}
+.rot-card .hint{margin:0}
+.rot-title{margin:0;font-family:Oswald,sans-serif;font-size:22px;text-transform:uppercase}
+#infoBody .rot-lanes,.rot-lanes{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin:0;padding:0;list-style:none}
+.rot-lanes li{display:flex;gap:10px;align-items:center;margin:0;padding:10px;border:1px solid var(--line,#2b3236)}
+.rot-lanes b{font-size:22px}
+.reg-notice{position:fixed;z-index:60;top:calc(8px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;width:max-content;max-width:calc(100vw - 16px);box-sizing:border-box;padding:10px 14px;background:var(--surface-2);border:2px solid var(--go);box-shadow:0 6px 24px rgba(0,0,0,.6)}
+.reg-notice p{margin:0;display:flex;gap:6px;flex-wrap:wrap}
+.reg-notice.hidden{display:none}
+#shiftBtn{order:-1!important}
+.global-controls:has(#shiftBtn:not(.hidden)) #startAllBtn{display:none}
+#shiftBtn.hidden{display:none}

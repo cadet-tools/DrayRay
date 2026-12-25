@@ -17,7 +17,7 @@ const point = (x) => Array.isArray(x) && x.length === 2 && within(-0.2, 1.2)(x[0
 const trace = (x) => Array.isArray(x) && x.length <= TRACE_SENT && x.every(point);
 const shot = (x) => Array.isArray(x) && x.length === 4 && within(-0.2, 1.2)(x[0]) && within(-0.2, 3)(x[1]) && within(0, 10)(x[2]) && within(0, 1e6)(x[3]);
 
-export const LESSON_STEPS = ['waiting', 'presence', 'approval', 'approved', 'seated', 'finished'];
+export const LESSON_STEPS = ['waiting', 'presence', 'approval', 'approved', 'queued', 'seated', 'shot', 'finished'];
 
 export const STATION_STATES = ['searching', 'ready', 'running', 'paused', 'stopped', 'error'];
 
@@ -29,7 +29,7 @@ export const TYPES = {
   // Dalībnieka telefonam: tikai viņa paša vārds, numurs un trāpījumi (pēdējie BOARD_MAX; count un total ir par visiem).
   // Nodarbības gaita dalībnieka telefonam: viņa paša solis un vieta, vadītāja ieslēgtās iespējas un ilgums.
   lesson: { reliable: false, fields: {
-    targetId: isId, step: oneOf(...LESSON_STEPS), position: within(0, 99), positions: within(0, 99),
+    targetId: isId, step: oneOf(...LESSON_STEPS), position: within(0, 99), positions: within(0, 99), shift: within(0, 999), ahead: within(0, 999),
     elapsed: within(0, 1e7), duration: (v) => typeof v === 'boolean', fullscreen: (v) => typeof v === 'boolean', awake: (v) => typeof v === 'boolean'
   } },
   // Dalībnieks apstiprina, ka ir klāt.

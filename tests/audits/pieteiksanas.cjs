@@ -39,7 +39,7 @@ const PHONE = { hasTouch: true, isMobile: true };
     for (const [lang, phone] of [['lv', { width: 390, height: 844 }], ['en', { width: 360, height: 640 }]]) {
       const pc = await open({ width: 1366, height: 768 }, URL, lang, {}, 'instructor');
       await pc.waitForFunction(() => window.cv && window.cv.Mat, null, { timeout: 40000 });
-      await pc.evaluate((u) => window.__sim.load(u, [{ x: 420, y: 20, w: 400 }]), [L.sheets[0]]);
+      await pc.evaluate((u) => window.__sim.load(u, [{ x: 160, y: 60, w: 400 }, { x: 720, y: 60, w: 400 }]), L.sheets.slice(0, 2));
       await pc.click('#homeInstr .hex--go');
       await pc.click('#prepExList [data-ex=p3]');
       await pc.click('#nextBtn');
@@ -108,15 +108,26 @@ const PHONE = { hasTouch: true, isMobile: true };
       await screen(tel2, 'waiting');
       ok(`${lang}: izslēgts posms ekrānu nerada`, true);
 
-      // Vairākus apstiprina reizē.
+      // Paziņojums vadītājam citā ekrānā: pieņem turpat.
       await pc.check('#regOpt-approval');
-      await pc.locator('#regApproveAll').count().then(async (n) => { if (n) await pc.click('#regApproveAll'); });
-      await pc.uncheck('#regOpt-approval');
+      await pc.click('#nextBtn');
+      await pc.waitForSelector('#regNotice:not(.hidden)');
+      ok(`${lang}: citā ekrānā redz, ka dalībnieks gaida`, (await pc.locator('#regNotice').textContent()).includes('Bruno'));
+      await shot(pc, `pc-notice-${lang}`);
+      await pc.click('#noticeApprove');
+      await pc.waitForSelector('#regNotice.hidden', { state: 'attached' });
+      await screen(tel2, 'approved');
+      ok(`${lang}: pieņemšana no paziņojuma nonāk telefonā`, true);
+      await pc.click('#prepBack');
 
-      // Vieta: vārdus ieliek logos.
-      await pc.click('#regFill');
+      // Izloze: vārdus logos ieliek programma, roku ievades lauku nav.
+      ok(`${lang}: reģistrētiem dalībniekiem vārdi nav jāraksta`, !await pc.isVisible('#nameInputs'));
+      await pc.click('#rotDraw');
       await screen(tel, 'seated'); await screen(tel2, 'seated');
-      ok(`${lang}: katram sava vieta no divām`, await tel.locator('.p-number').textContent() === '01' && await tel2.locator('.p-number').textContent() === '02' && await tel.locator('.p-seats.places li').count() === 2 && await tel.locator('.p-seats.targets li').count() === 2 && await tel2.locator('.p-seats.places li.mine b').textContent() === '02');
+      const places = [await tel.locator('.p-number').textContent(), await tel2.locator('.p-number').textContent()];
+      ok(`${lang}: izlozētas divas dažādas pozīcijas`, [...places].sort().join() === '01,02', places);
+      const [one, two] = places[0] === '01' ? [tel, tel2] : [tel2, tel];
+      ok(`${lang}: mērķu un pozīciju rinda, sava izcelta`, await two.locator('.p-seats.places li').count() === 2 && await two.locator('.p-seats.targets li').count() === 2 && await two.locator('.p-seats.places li.mine b').textContent() === '02');
       ok(`${lang}: sava pozīcija ir animēta`, await tel.$eval('.p-seats.places li.mine', (e) => getComputedStyle(e).animationName) === 'p-pulse');
       ok(`${lang}: vieta ietilpst bez ritināšanas`, await tel.$eval('.p-body', (b) => b.scrollHeight <= b.clientHeight + 1), await tel.$eval('.p-body', (b) => [b.scrollHeight, b.clientHeight]));
       await shot(tel, `tel-seat-${lang}`);
@@ -125,13 +136,32 @@ const PHONE = { hasTouch: true, isMobile: true };
       await shot(tel, `tel-seat-land-${lang}`);
       await tel.setViewportSize(phone);
 
+      // Vēlāk pieņemts dalībnieks: nākamā maiņa.
+      const tel3 = await open(phone, link, lang, PHONE);
+      await tel3.fill('#regName', 'Cilla'); await tel3.fill('#regSurname', 'Vēja');
+      await tel3.click('.reg-form button[type=submit]');
+      await screen(tel3, 'approval');
+      await pc.locator('.reg-list li', { hasText: 'Cilla' }).locator('button.go').click();
+      await screen(tel3, 'queued');
+      ok(`${lang}: nākamās maiņas dalībnieks redz maiņu un pozīciju`, await tel3.locator('.p-number').textContent() === '02' && (await tel3.locator('.p-rows').textContent()).includes('01'));
+      ok(`${lang}: gaidīšanas ekrāns ietilpst`, await tel3.$eval('.p-body', (b) => b.scrollHeight <= b.clientHeight + 1));
+      await shot(tel3, `tel-queued-${lang}`);
+      await pc.waitForSelector('.rot-card .rot-lanes >> nth=1');
+      await shot(pc, `pc-draw-${lang}`);
+      await pc.setViewportSize({ width: 390, height: 844 });
+      ok(`${lang}: izloze ietilpst šaurā ekrānā`, await fits(pc));
+      await shot(pc, `pc-draw-narrow-${lang}`);
+      await pc.setViewportSize({ width: 1366, height: 768 });
+
       // Pārlāde: datus otrreiz neraksta, savienojums atjaunojas.
       await tel2.reload();
       await tel2.waitForSelector('#intro', { state: 'detached' });
       await screen(tel2, 'seated');
-      ok(`${lang}: pēc pārlādes turpina bez anketas`, await tel2.locator('#regName').count() === 0 && await tel2.locator('.p-number').textContent() === '02');
+      ok(`${lang}: pēc pārlādes turpina bez anketas`, await tel2.locator('#regName').count() === 0 && await tel2.locator('.p-number').textContent() === places[1]);
 
       // Sērija: dalībnieka telefonā dzīvais pārskats.
+      // Viens šāviens katram, lai maiņa ātri beidzas.
+      await pc.evaluate(() => { document.getElementById('setupShotCustom').value = '1'; document.getElementById('setupShotCustomBtn').click(); });
       await pc.click('#nextBtn'); await pc.click('#nextBtn');
       await pc.waitForSelector('#safetyDlg[open]'); await pc.click('#safetyOk');
       for (const box of await pc.$$('#safetyChecks input')) await box.check();
@@ -139,18 +169,28 @@ const PHONE = { hasTouch: true, isMobile: true };
       await pc.waitForFunction(() => document.querySelectorAll('.shooter .start:not([disabled])').length === 2, null, { timeout: 40000 });
       // Sāk tikai, kad mērķis atrasts.
       await pc.waitForFunction(() => /Gatavs|Ready/.test(document.querySelector('.shooter .phase').textContent));
-      await pc.click('.shooter >> nth=0 >> .start');
-      await tel.waitForSelector('.board-call.fire');
+      await pc.click('#startAllBtn');
+      await one.waitForSelector('.board-call.fire');
       ok(`${lang}: sērijā telefonā komanda`, true);
       await pc.waitForTimeout(1200);
       await pc.evaluate(() => window.__sim.shot(0, 105, 148.5));
-      await tel.waitForFunction(() => document.querySelectorAll('.board-rows tbody tr').length === 1);
-      ok(`${lang}: sērijā telefonā savs trāpījums; otrs paliek pie vietas`, await tel.locator('.board-head b').textContent() === '10' && await tel2.locator('.reg-form[data-lesson="seated"] .p-number').count() === 1);
-      await shot(tel, `tel-series-${lang}`);
-      await settings(pc).catch(() => {});
+      await one.waitForFunction(() => document.querySelectorAll('.board-rows tbody tr').length === 1);
+      ok(`${lang}: sērijā telefonā savs trāpījums`, await one.locator('.board-head b').textContent() === '10' && await two.locator('.board-rows tbody tr').count() === 0);
+      await shot(one, `tel-series-${lang}`);
+      await pc.waitForTimeout(400);
+      await pc.evaluate(() => window.__sim.shot(1, 105, 148.5));
+
+      // Nākamā maiņa turpat no treniņa ekrāna.
+      await pc.waitForSelector('#shiftBtn:not(.hidden)');
+      await shot(pc, `pc-next-${lang}`);
+      await pc.click('#shiftBtn');
+      await screen(tel3, 'seated'); await screen(one, 'shot'); await screen(two, 'shot');
+      ok(`${lang}: nākamajai maiņai pasaka iet uz pozīciju, pirmā ir izšāvusi`, await tel3.locator('.p-number').textContent() === '01');
+      ok(`${lang}: pēc savas maiņas telefonā paliek rezultāts`, await one.locator('.board-rows tbody tr').count() === 1);
+      await shot(tel3, `tel-go-${lang}`);
 
       // Noslēgums.
-      await pc.click('#backBtn');
+      if (await pc.isVisible('#backBtn')) await pc.click('#backBtn');
       if (await pc.locator('#confirmDlg[open]').count()) await pc.click('#confirmOk');
       await pc.evaluate(() => { location.hash = '#/dalibnieki'; });
       await pc.waitForSelector('.reg-lesson button');
@@ -162,6 +202,10 @@ const PHONE = { hasTouch: true, isMobile: true };
       await tel.click('.p-center button.danger');
       await tel.waitForFunction(() => !document.querySelector('.reg-form'));
       ok(`${lang}: „Beigt sesiju” izdzēš telefonā glabāto`, await tel.evaluate(() => localStorage.getItem('dryray_me_v1') === null));
+
+      // Trešo izņem, lai tālākie soļi paliek ar diviem.
+      const extra = pc.locator('.reg-list li', { hasText: 'Cilla' }).locator('button.danger');
+      await extra.click(); await extra.click();
 
       // Saraksts: eksports, labošana, termiņš, dzēšana, pievienošana ar roku.
       const [dl] = await Promise.all([pc.waitForEvent('download'), pc.click('#regExport')]);

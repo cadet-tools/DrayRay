@@ -48,3 +48,9 @@ Pārbaudīta reģistrācija vairākās ierīcēs, saraksta atjaunošanās, oblig
 
 - Noklusējums: lauks „Klase / kurss”, klātbūtnes un vadītāja apstiprinājums ieslēgti (kā maketos).
 - Maiņas lielums = izvēlētais šāvēju skaits. Rezultātu un vēstures ieraksti: vecākais augšā.
+
+## Precizējumi 0.31.2 (Jānis, 2026-12-25)
+
+- Ar reģistrāciju vadītājs vārdus neievada un dalībnieku skaitu neizvēlas; izvēlas tikai pozīciju skaitu. Vadītājs pieņem, programma izlozē.
+- Vadītājam jābūt paziņojumam par gaidošu dalībnieku arī kameras ekrānā.
+- Izloze: nejauša secība, maiņā tik, cik pozīciju; vēlāk pieņemtie nāk rindas galā. Kods: `app/src/flow/rotation.js`.
