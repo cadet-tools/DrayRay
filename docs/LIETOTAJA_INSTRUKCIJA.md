@@ -195,9 +195,9 @@ Vietu nosaka punktu summa, vienādas summas gadījumā desmitnieku skaits. Numur
 
 ## Apmācība un kļūdu analīze
 
-Sadaļā „Apmācība” soli pa solim atkārto drošības likumus, precīzas šaušanas pamatus, komandas šautuvē un kļūdu atpazīšanu. Dalībnieka telefonā tā atveras pēc drošības noteikumiem; pēdējā solī dalībnieks apstiprina, ka ir gatavs pozīcijai.
+Sadaļā „Apmācība” soli pa solim atkārto drošības likumus, precīzas šaušanas pamatus, komandas šautuvē un kļūdu atpazīšanu. Dalībnieka telefonā tā atveras pēc drošības noteikumiem; pēdējā solī dalībnieks apstiprina, ka ir gatavs pozīcijai. Vadītājs to var izslēgt nodarbības iestatījumos („Apmācība telefonā pirms pozīcijas”).
 
-Ja sērijā ir vismaz 3 trāpījumi, pie rezultāta redzama analīze: kas visticamāk nav kārtībā, kāpēc un kā to labot. Zem 5 trāpījumiem tā ir agrīna norāde. Trāpījumi rāda tikai iespējamos iemeslus. Kreiļiem jāizvēlas „Kreilis”.
+Ja sērijā ir vismaz 3 trāpījumi, zem rezultāta ir poga „Analizēt”. Tā parāda, kas visticamāk nav kārtībā, kāpēc un kā to labot. Zem 5 trāpījumiem tā ir agrīna norāde. Trāpījumi rāda tikai iespējamos iemeslus. Kreiļiem jāizvēlas „Kreilis”.
 
 ## Izstrādātāja režīms (testēšanai)
 

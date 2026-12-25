@@ -100,6 +100,13 @@ const PHONE = { hasTouch: true, isMobile: true };
       await pc.evaluate(() => window.__sim.shot(0, 100, 140));
       await tel.waitForFunction(() => document.querySelectorAll('.conn-board .dt-shot').length === 3 && document.querySelector('.conn-board .dt-connect'));
       await shotPng(tel, `tel-done-${lang}`);
+      // Analīze neatveras pati: zem tabulas ir poga, logs ietilpst ekrānā.
+      const fitsAll = () => tel.evaluate(() => [...document.querySelectorAll('.p-body, .an-dlg[open]')].every((e) => e.scrollWidth <= e.clientWidth + 1 && e.scrollHeight <= e.clientHeight + 2));
+      ok(`${lang}: pēc sērijas poga „Analizēt” zem tabulas, viss vienā ekrānā`, await tel.locator('.p-body > button.analyse').isVisible() && await tel.locator('.an-dlg').count() === 0 && await fitsAll());
+      await tel.click('button.analyse');
+      ok(`${lang}: analīzes logs ietilpst telefonā`, await tel.isVisible('.an-dlg[open] .an-hand') && await fitsAll());
+      await shotPng(tel, `tel-analyse-${lang}`);
+      await tel.click('.an-close');
 
       // Divi telefoni reizē: otrs redz tikai savu (tukšo) mērķi.
       await pc.click('.shooter >> nth=1 >> .phone-link');

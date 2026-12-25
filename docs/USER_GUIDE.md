@@ -197,9 +197,9 @@ Places are decided by total points, then by the number of tens. Signed-up and ma
 
 ## Training and error analysis
 
-The "Training" section reviews the safety laws, accurate shooting fundamentals, range commands and error recognition step by step. On a participant phone it opens after the safety rules; on the last step the participant confirms they are ready for the position.
+The "Training" section reviews the safety laws, accurate shooting fundamentals, range commands and error recognition step by step. On a participant phone it opens after the safety rules; on the last step the participant confirms they are ready for the position. The leader can switch it off in the lesson settings ("Training on the phone before the position").
 
-With at least 3 hits in a series, the result shows an analysis: what is most likely wrong, why and how to fix it. Under 5 hits it is an early indication. Hits only show likely causes. Left-handed shooters choose "Left-handed".
+With at least 3 hits in a series, there is an "Analyse" button below the result. It shows what is most likely wrong, why and how to fix it. Under 5 hits it is an early indication. Hits only show likely causes. Left-handed shooters choose "Left-handed".
 
 ## Developer mode (testing)
 

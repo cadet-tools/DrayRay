@@ -889,7 +889,7 @@ details[open] > .sum-btn .chev{transform:translateY(2px) rotate(225deg)}
 
 /* Kļūdu analīze: poga zem rezultāta un logs, kas ietilpst ekrānā. */
 button.analyse{flex:none;width:100%;max-width:640px;min-height:48px;align-self:center}
-.an-dlg{width:min(460px,calc(100vw - 16px));max-height:calc(100dvh - 16px);box-sizing:border-box;padding:12px;text-align:left;border:1px solid var(--line-2);border-radius:14px;background:var(--surface);color:var(--ink);overflow:auto}
+.an-dlg{font-family:var(--text);line-height:1.4;width:min(460px,calc(100vw - 16px));max-height:calc(100dvh - 16px);box-sizing:border-box;padding:12px;text-align:left;border:1px solid var(--line-2);border-radius:14px;background:var(--surface);color:var(--ink);overflow:auto}
 .an-dlg::backdrop{background:#000b}
 .an-body{display:flex;flex-direction:column;gap:6px}
 .an-body p,.an-body h2{margin:0}
@@ -897,7 +897,7 @@ button.analyse{flex:none;width:100%;max-width:640px;min-height:48px;align-self:c
 .an-label{display:block;color:var(--muted);font-size:13px}
 .an-tabs,.an-hand{display:flex;gap:6px}
 .an-dlg .an-tabs button,.an-dlg .an-hand button{flex:1;min-width:0;min-height:var(--btn-h)}
-.an-dlg [aria-pressed=true]{border-color:var(--go);background:var(--go);color:var(--go-ink)}
+.an-dlg [aria-pressed=true]{--fill:var(--go);--edge:var(--go);color:var(--go-ink)}
 .an-cause{display:grid;gap:4px;border-left:3px solid var(--go);padding-left:10px}
 .an-cause>span{color:var(--muted)}
 .an-cause em{display:block;font-style:normal;font-size:13px;color:var(--go)}
@@ -1024,6 +1024,11 @@ button.course-item{cursor:pointer}
   .p-body .board-target{flex:1 1 0;min-height:150px;width:100%;aspect-ratio:auto}
   .p-body .board-table{flex:0 1 auto;min-height:88px}
   .p-body .board-table :is(th,td){padding:3px 4px}
+  .p-body.live{padding-inline:4px;gap:4px}
+  .p-body.live .board-target{flex:0 0 auto;min-height:0;width:min(100%,640px,calc(100dvh - 230px));aspect-ratio:1}
+  .p-body.live .board-table{flex:1 1 0;min-height:0}
+  .p-body.live .board-head h1{font-size:16px}
+  .p-body.live .board-head b{font-size:26px}
 }
 /* Zems telefons: komandu solī mazāki virsraksti, lai garākā komanda ietilpst. */
 .course-command{gap:6px}
@@ -1039,3 +1044,7 @@ button.course-item{cursor:pointer}
   .course-body:has(.course-command)>h2{display:none}
 }
 @media (max-height:700px){.course-options.rows .course-art svg{max-height:88px}.course-options.rows .course-option{padding:4px 8px}}
+.shot-analysis{flex:none}
+.shot-catalog.hidden+.shot-analysis,.shot-analysis:empty{display:none}
+.shot-analysis button.analyse{min-height:40px}
+html.phone #app[data-view=group] .shooter:not(:fullscreen) .shot-analysis{display:none}

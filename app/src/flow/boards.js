@@ -336,6 +336,8 @@ export function boardScreen(board, since, { live, action, note = null, halted = 
   }
   if (note) nodes.push(note);
   const view = participantShell(nodes, action, { status: connection });
+  // Sērijas laikā galvenais ir mērķis: tas ir visa ekrāna platumā, tabula aizpilda to, kas paliek pāri.
+  view.querySelector('.p-body').classList.toggle('live', !over);
   // Viss ir vienā ekrānā: mērķis saraujas, ritinās tikai gara tabula. Sērijas laikā redzams jaunākais šāviens.
   queueMicrotask(() => { const t = view.querySelector('.board-table'); if (t && !over) t.scrollTop = t.scrollHeight; });
   return view;

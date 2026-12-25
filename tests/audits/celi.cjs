@@ -557,6 +557,15 @@ const G = {
     ok('„Pārtraukt visiem” ir lielākā poga', await p.$$eval('.global-controls button', (e) => { const w = e.map((x) => [x.id, x.getBoundingClientRect().width]); return w.sort((a, c) => c[1] - a[1])[0][0] === 'stopAllBtn'; }));
     await p.waitForFunction(() => [...document.querySelectorAll('.phase')].some((x) => x.textContent === 'Gatavs'));
     await p.click('#startAllBtn'); await p.waitForTimeout(3800); await shot(p);
+    // Beigtas sērijas logā vadītājs var atvērt kļūdu analīzi.
+    for (let i = 0; i < 5; i++) { await p.evaluate((d) => window.__sim.shot(0, 120 + d, 160), i * 4); await p.waitForTimeout(900); }
+    const analyse = p.locator('.shooter .shot-analysis button.analyse').first();
+    await analyse.click({ timeout: 10000 });
+    ok('vadītājs beigtai sērijai atver kļūdu analīzi', await p.isVisible('.an-dlg[open] .an-hand'));
+    await shot(p);
+    await p.click('.an-dlg .an-close');
+    ok('analīzi aizver un turpina', await p.locator('.an-dlg').count() === 0);
+    await p.click('#startAllBtn'); await p.waitForTimeout(3800);
     await p.click('#backBtn'); await p.waitForSelector('#confirmDlg[open]');
     ok('„Uz sākumu” sērijas laikā pārjautā', true);
     await p.click('#confirmOk'); await atView(p, 'instructor');

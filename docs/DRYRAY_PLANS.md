@@ -217,6 +217,12 @@ Jānim ir projektors un aizsargbrilles; pārbaude uz projektora vēl nav notikus
 | Analīze pašā rezultātā uzreiz pēc sērijas, dalībniekam un vadītājam | Uzbūvēts (turpat) |
 | Analīze arī apmācībā | Uzbūvēts (kļūdu atpazīšanas solis) |
 | Zīmējumi saprotami, moderni, atbilstoši materiāliem; katra pozīcija savā ekrānā; elpošanas pauzes skaidrojums | Uzbūvēts pēc apstiprinātajiem maketiem |
+| Telefonā nekas neiet ārpus rāmjiem; viss vienā ekrānā bez ritināšanas, arī kļūdu atpazīšana (Jānis 14:32) | 0.43.0; pārbaudīts 390×844 un 360×640 ar imitāciju |
+| Jautājums „Turēt pirkstu uz mēlītes, kamēr nešauj” (nedrīkst); poga „Šaut” zem elpošanas skaidrojumiem | 0.43.0 |
+| Vadītājs var ieslēgt un izslēgt apmācību pirms nodarbības | 0.43.0 (nodarbības iestatījumi) |
+| Savienojuma statuss dalībniekam augšā pa labi | 0.43.0 |
+| „Analizēt” poga zem rezultātu tabulas dalībniekam un vadītājam; analīze neatveras pati | 0.43.0 |
+| Sērijas laikā dalībniekam liels mērķis pa visu ekrānu (Jānis 14:51) | 0.43.0 |
 
 ### Izstrādātāja režīms (2026-12-25)
 

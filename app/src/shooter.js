@@ -5,6 +5,7 @@ import { drawDetectionMask } from './laser.js';
 import { HitEngine } from './engine/hitEngine.js';
 import { targetRegion, unitRectInCamera } from './engine/geometry.js';
 import { scoreOf, groupStats, seriesSummary } from './scoring.js';
+import { analysisButton } from './analysis/view.js';
 import { drawDigitalTarget, drawShotTraces } from './digitalTarget.js';
 import { icon } from './dom.js';
 import { confirmAction, toast } from './ui.js';
@@ -157,6 +158,7 @@ export class Shooter {
             <div class="catalog-body"></div>
             <div class="cat-time"></div>
           </div>
+          <div class="shot-analysis"></div>
           <div class="shooter-controls">
             <button class="start go solo" type="button"></button>
             <button class="pause-toggle solo hidden" type="button"></button>
@@ -1382,6 +1384,9 @@ export class Shooter {
       row.addEventListener('mouseleave', () => this._setHighlight(-1));
       this.catalogBody.appendChild(row);
     });
+    // Vadītājam un šāvējam: kļūdu analīze par beigtu sēriju.
+    const analyse = analysisButton(this.shots, { remember: false });
+    this.root.querySelector('.shot-analysis').replaceChildren(...(analyse ? [analyse] : []));
   }
 
   _setHighlight(idx) {

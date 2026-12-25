@@ -41,8 +41,6 @@ const PHONE = { hasTouch: true, isMobile: true };
       for (;;) {
         await p.waitForTimeout(150);
         // Ne platumā, ne augstumā nekas nedrīkst iet ārpus ekrāna.
-        const over = await p.evaluate(() => [...document.querySelectorAll('.p-body, .course-body')].map((e) => `${e.className} ${e.scrollWidth - e.clientWidth}x${e.scrollHeight - e.clientHeight} ${e.style.zoom}`).join('; '));
-        if (name && over.split('; ').some((x) => !/ 0x[012] /.test(x + ' '))) { console.log('PĀRI', name, await p.getAttribute('.study', 'data-step'), over); await p.screenshot({ path: '/tmp/scratch/over.png' }); console.log(await p.$eval('.course-body', (b) => [...b.querySelectorAll('*')].filter((e) => e.parentElement === b || e.parentElement.parentElement === b).map((e) => `${e.tagName}.${e.className}:${e.offsetHeight}`).join(' ') + ` H=${b.clientHeight}`)); }
         wide = wide && await fits(p) && await p.evaluate(() => [...document.querySelectorAll('.p-body, .course-body')].every((e) => e.scrollWidth <= e.clientWidth + 1 && e.scrollHeight <= e.clientHeight + 2));
         // Katra komanda un katra kļūme arī jāietilpst.
         if (await p.locator('.course-command').count()) {
@@ -238,6 +236,8 @@ const PHONE = { hasTouch: true, isMobile: true };
         await one.waitForFunction(() => document.querySelectorAll('.board-rows tbody tr').length === 1 && document.querySelector('.board-bar b'));
       };
       await series(1);
+      const big = await one.$eval('.board-target', (e) => [e.getBoundingClientRect().width, innerWidth, document.querySelector('.p-body').scrollHeight - document.querySelector('.p-body').clientHeight]);
+      ok(`${lang}: sērijas laikā mērķis aizņem gandrīz visu platumu un nekas nav jāritina`, big[0] >= big[1] * 0.92 && big[2] <= 2, big);
       ok(`${lang}: sērijā telefonā savs trāpījums; otram paliek „nākamais”`, await one.locator('.board-head b').textContent() === '10' && await two.locator('.reg-form[data-lesson="next"]').count() === 1);
       await shot(one, `tel-series-${lang}`);
       await pc.waitForFunction(() => document.querySelector('.shooter[data-state="done"]'));
