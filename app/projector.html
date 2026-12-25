@@ -6,15 +6,22 @@
   <title>DRYRAY</title>
   <link rel="icon" href="./assets/dr-mark.png">
   <link rel="stylesheet" href="./css/app.css">
+  <link rel="stylesheet" href="./css/shell.css">
   <style>
     html,body{margin:0;height:100%;overflow:hidden;background:#000}
     #stage{display:block;width:100vw;height:100vh;cursor:none}
     #hint{position:fixed;left:50%;bottom:8px;transform:translateX(-50%);white-space:nowrap}
     #hint:empty,#hint[hidden]{display:none}
+    .intro[hidden]{display:none}
   </style>
 </head>
 <body>
   <canvas id="stage" role="img" aria-label="DRYRAY"></canvas>
+  <!-- BOOT kā pārējā programmā: apmēram 3 s, izlaižams ar klikšķi. -->
+  <div id="intro" class="intro">
+    <img src="./assets/dryray-logo.png" alt="DRYRAY" width="1600" height="344">
+    <div class="intro-line" aria-hidden="true"><i></i></div>
+  </div>
   <button type="button" id="hint"></button>
   <script type="module" src="./src/projector/screen.js"></script>
 </body>

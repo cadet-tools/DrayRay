@@ -7,6 +7,7 @@ import { audio } from '../audio.js';
 import { h } from '../shell/dom.js';
 import { showSafety } from '../flow/safety.js';
 import { STAGE, createRound, startRound, shoot, tick, platesLeft } from './game.js';
+import { LOGO_AREA } from './scene.js';
 import { CAL_POINTS, SETTLE_MS, GOOD_CONTRAST, brightness, thresholdFor, findDisc, solveCalibration, offsets } from './calib.js';
 import { RedSpot } from './spot.js';
 import { CHANNEL } from './channel.js';
@@ -245,7 +246,7 @@ class ProjectorControl {
     const { width, height } = this.camera.processCanvas;
     this.spot.setArea(width, height, (x, y) => {
       const p = applyHomography(H, x, y);
-      return p.x > 0 && p.x < STAGE.w && p.y > 0 && p.y < STAGE.h;
+      return p.x > 0 && p.x < STAGE.w && p.y > 0 && p.y < STAGE.h && !(p.x < LOGO_AREA.w && p.y < LOGO_AREA.h);
     });
     const rises = (this.cal.found || []).map((d) => d.rise);
     this.next('noise', { noise: 0, contrast: rises.length ? Math.min(...rises) : null });

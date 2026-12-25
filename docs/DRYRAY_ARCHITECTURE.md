@@ -82,7 +82,7 @@ Agrākais ieteikums (WebSocket ar vietējo serveri) atmests: tam vajag servera p
 
 `app/src/projector/`: `game.js` (noteikumi; mērķu veidi ir dati `TYPES`), `scene.js` (zīmējums), `screen.js` (`projector.html`, tikai rāda), `control.js` (sadaļa `#/projektors`: kamera, kalibrēšana, spēle), `spot.js` (punkta meklēšana), `calib.js` (kalibrēšana: melns ekrāns, pieci apļi pa vienam; vidējais pārbauda rezultātu). Pirms tam gaišā ekrānā pieskaņo ekspozīciju (ja kamera ļauj), pēc tam spēles ainā izmēra troksni un iestata punkta jutību. Kodus un OpenCV.js šī sadaļa nelieto. Kameras vai projektora pakustināšanu pēc kalibrēšanas tā nepamana; loga izmēra maiņu pamana. Logi sazinās ar `BroadcastChannel`, tāpēc abiem jābūt vienā pārlūkā. Kameru apstrādā programmas logs.
 
-`HitEngine` šeit netiek lietots: tas mācās nekustīgu papīra mērķi, bet projicētā aina kustas. `spot.js` skatās tikai sarkanā pārsvaru pret fonu, tāpēc ainā nedrīkst būt sarkanīgu toņu (to pārbauda `tests/audits/projektors.cjs`). Zaļš lāzers un IR kamera šeit neder.
+`HitEngine` šeit netiek lietots: tas mācās nekustīgu papīra mērķi, bet projicētā aina kustas. `spot.js` skatās tikai sarkanā pārsvaru pret fonu, tāpēc ainā nedrīkst būt sarkanīgu toņu (to pārbauda `tests/audits/projektors.cjs`). Zaļš lāzers un IR kamera šeit neder. Stūra logotipā ir sarkans, tāpēc to laukumu punkta meklēšana izlaiž.
 
 ## 7. Datu drošība
 

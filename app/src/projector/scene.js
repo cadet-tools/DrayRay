@@ -6,6 +6,20 @@ import { CAL_POINTS, DISC_R } from './calib.js';
 // Plāksnes ir vidēji tumšas: uz gaišas krāsas lāzera punkts kamerā vairs neizskatās sarkans.
 export const COLORS = ['#1f7896', '#3f8a4a'];
 const LABELS = ['#5fd0ee', '#86dc8e'];   // teksts ārpus plāksnēm
+// Oriģinālais logotips: kalibrējot blāva ūdenszīme centrā, spēlē augšējā kreisajā stūrī.
+// Tajā ir sarkans, tāpēc stūra laukumu punkta meklēšana izlaiž (LOGO_AREA); ūdenszīme ir tik blāva, ka sarkana neizskatās.
+export const LOGO = { x: 30, y: 26, w: 320, h: 320 * 344 / 1600 };
+export const LOGO_AREA = { x: 0, y: 0, w: LOGO.x + LOGO.w + 20, h: LOGO.y + LOGO.h + 20 };
+const logo = typeof Image === 'undefined' ? null : Object.assign(new Image(), { src: './assets/dryray-logo.png' });
+
+function drawLogo(ctx, x, y, w, alpha = 1) {
+  if (!logo?.complete || !logo.naturalWidth) return;
+  ctx.globalAlpha = alpha;
+  ctx.drawImage(logo, x, y, w, w * 344 / 1600);
+  ctx.globalAlpha = 1;
+}
+const watermark = (ctx) => drawLogo(ctx, STAGE.w / 2 - 450, STAGE.h / 2 - 450 * 344 / 1600, 900, 0.12);
+
 const FONT = 'Oswald, "Arial Narrow", sans-serif';
 function text(ctx, s, x, y, size, color = '#dfe9e6', align = 'center') {
   ctx.font = `600 ${size}px ${FONT}`;
@@ -91,6 +105,8 @@ export function drawScene(ctx, state, labels, now) {
     banner(main, `${seconds(elapsed, labels.lang)} s   ·   ${sub}`, pairs && state.winner >= 0 ? LABELS[state.winner] : '#dfe9e6');
   }
 
+  drawLogo(ctx, LOGO.x, LOGO.y, LOGO.w);
+
   // Pēdējā punkta atzīme (gaiša, lai kamera to nenoturētu par lāzeru).
   if (state.lastHit && now - state.lastHit.at < 900) {
     ctx.strokeStyle = '#dfe9e6';
@@ -105,6 +121,7 @@ export function drawScene(ctx, state, labels, now) {
 export function drawCalibration(ctx, cal, labels) {
   ctx.fillStyle = cal.step === 'light' ? '#b4dcd2' : '#000';
   ctx.fillRect(0, 0, STAGE.w, STAGE.h);
+  watermark(ctx);
   if (cal.step === 'manual') {
     ctx.strokeStyle = '#9fffe0';
     ctx.lineWidth = 6;
@@ -129,6 +146,7 @@ export function drawCalibration(ctx, cal, labels) {
 export function drawVerify(ctx, cal, labels) {
   ctx.fillStyle = '#0d1d33';
   ctx.fillRect(0, 0, STAGE.w, STAGE.h);
+  watermark(ctx);
   CAL_POINTS.forEach((p, i) => {
     const current = cal.step === 'verify' && i === cal.shots.length;
     // Vidēji tumšs un ar tukšu vidu: uz gaišas līnijas sarkanais punkts kamerā pazustu.

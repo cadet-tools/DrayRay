@@ -64,7 +64,9 @@ const shot = async (p, x, y, extra = {}) => {
   await p.bringToFront();
   const btn = (name) => p.getByRole('button', { name, exact: true });
   const ready = () => p.waitForFunction(() => !document.querySelector('.proj [data-proj=start]').disabled, null, { timeout: 30000 }).then(() => true, () => false);
+  ok('logs sākas ar BOOT, un programma to vēl negaida', await screen.isVisible('#intro') && await p.locator('.proj [data-proj=calib]').isDisabled());
   await p.waitForFunction(() => !document.querySelector('.proj [data-proj=calib]').disabled);
+  ok('BOOT pēc brīža pazūd', !(await screen.isVisible('#intro')));
   ok('pirms kalibrēšanas spēli nevar sākt', await startOff());
 
   // Melns kameras attēls: apļus neatrod un pasaka to.
@@ -102,7 +104,8 @@ const shot = async (p, x, y, extra = {}) => {
   const POINTS = [[170, 150], [1430, 150], [1430, 750], [170, 750], [800, 450]];
   const verify = async (miss) => {
     await p.click('.proj [data-proj=calib]');
-    await p.waitForSelector('.proj [data-proj=accept]:not([hidden])', { timeout: 30000 });
+    // „Turpināt” vēl var būt redzams no iepriekšējās reizes: gaida pirmo krustu.
+    await p.waitForFunction(() => document.querySelector('.proj').innerText.includes('Šauj krustā 1 no 5'), null, { timeout: 30000 });
     await wait(p, 600);
     for (const [i, [x, y]] of POINTS.entries()) await shot(p, x + (i === 1 ? miss : 0), y);
     return p.locator('.proj').innerText();
@@ -120,7 +123,13 @@ const shot = async (p, x, y, extra = {}) => {
     const cv = document.getElementById('stage');
     const d = cv.getContext('2d').getImageData(0, 0, cv.width, cv.height).data;
     let max = -255;
-    for (let i = 0; i < d.length; i += 4) max = Math.max(max, d[i] - Math.max(d[i + 1], d[i + 2]));
+    const k = Math.min(cv.width / 1600, cv.height / 900), left = (cv.width - 1600 * k) / 2, top = (cv.height - 900 * k) / 2;
+    for (let i = 0; i < d.length; i += 4) {
+      // Logotipa stūri punkta meklēšana izlaiž.
+      const x = (i / 4 % cv.width - left) / k, y = (Math.floor(i / 4 / cv.width) - top) / k;
+      if (x < 370 && y < 115) continue;
+      max = Math.max(max, d[i] - Math.max(d[i + 1], d[i + 2]));
+    }
     return max;
   });
   ok('projicētajā ainā nav sarkanīgu toņu', red <= 20, red);
@@ -139,6 +148,7 @@ const shot = async (p, x, y, extra = {}) => {
   ok('šāviens atskaites laikā neskaitās', (await p.locator('.proj-result').innerText()) === '');
   await wait(p, 3000);
   await shot(p, 800 - 100, 450);
+  await shot(p, 200, 60);   // pa logotipu: neskaitās
   for (let row = 0; row < 6; row++) await shot(p, X[row % 2], rowY(row));
   await p.waitForSelector('.proj-result table', { timeout: 5000 }).catch(() => {});
   ok('viens šāvējs: 6 trāpījumi no 7 šāvieniem', /6\/7/.test(await table()), await table());

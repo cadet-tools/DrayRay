@@ -3,6 +3,8 @@ import { createRound, tick } from './game.js';
 import { drawScene, drawCalibration, drawVerify, fitStage } from './scene.js';
 import { CHANNEL } from './channel.js';
 
+const BOOT_MS = 3000; // tāpat kā programmas sākumā (shell/shell.js)
+
 const canvas = document.getElementById('stage');
 const hint = document.getElementById('hint');
 let state = createRound();
@@ -23,8 +25,20 @@ channel.onmessage = ({ data }) => {
 };
 // Loga izmērs: ja tas mainās, kalibrācija vairs neder.
 const hello = () => channel.postMessage({ type: 'screen', size: `${innerWidth}x${innerHeight}` });
-hello();
-setInterval(hello, 1000);
+
+// Programmai par logu paziņo tikai pēc BOOT, lai kalibrēšana nesākas zem tā.
+const intro = document.getElementById('intro');
+intro.style.setProperty('--boot', `${BOOT_MS}ms`);
+let booted = false;
+const boot = () => {
+  if (booted) return;
+  booted = true;
+  intro.hidden = true;
+  hello();
+  setInterval(hello, 1000);
+};
+intro.addEventListener('click', boot);
+setTimeout(boot, BOOT_MS);
 addEventListener('pagehide', () => channel.postMessage({ type: 'closed' }));
 
 const full = () => {
