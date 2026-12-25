@@ -140,6 +140,8 @@ Sīkāk [05. uzdevumā](uzdevumi/05_vingrinajumi_duelji.md).
 | Šie uzdevumi arī individuālajā profilā | Būvē |
 | Vingrinājumi vadītāja nodarbībā | Prasīts |
 
+| Arhitektūrā var pievienot jaunus mērķus un vingrinājumus, lai jaunas Jāņa idejas var ielikt bez konfliktiem ([prasība](DRYRAY_ARCHITECTURE.md#mērķu-un-vingrinājumu-paplašināmība)) | Prasīts; PR 29 vingrinājumi jau ir aprakstīti kā dati, mērķu katalogs top |
+
 ### E. Projektors un monitors (2026-12-25)
 
 | Prasība | Stāvoklis |

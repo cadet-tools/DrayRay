@@ -43,4 +43,6 @@ Stāvoklis: [prasību reģistrs](../DRYRAY_PLANS.md#jāņa-prasību-reģistrs). 
 
 **Mērķu lapas:** bibliotēka ar DRYRAY logo, komplekti pa 4, konkrēta vingrinājuma komplekta drukāšana, arī kontroles lapas. Zīmējumi ir pašu, ne citu ražotāju kopijas. Mērķu un zonu definīcijas glabā kā datus, lai tās var lietot arī projektoram.
 
+**Paplašināmība:** jaunus mērķus un vingrinājumus var pievienot bez pārbūves un konfliktiem ([arhitektūra](../DRYRAY_ARCHITECTURE.md#mērķu-un-vingrinājumu-paplašināmība)).
+
 **Projektors un monitors:** animēti mērķi jaunā logā, rezultātus redz dalībnieki; pirmais veids ir duelējošais koks. Glancēts monitors: lāzera punkts var atstaroties vai nebūt redzams, tāpēc vajag pārbaudi ar īstu lāzeru; stars nedrīkst atlēkt pret cilvēkiem (lieto brilles, ekrānu noliec vai aizklāj ar matētu plēvi).
