@@ -576,3 +576,26 @@ html.phone .rounds-table :is(th,td){padding:3px 5px}
 .conn-dim .conn-status{color:#555;font-size:16px}
 .conn-dim .conn-status i{opacity:.5}
 .conn button.conn-dim small{color:#444}
+
+/* Dalībnieka telefons: poga logā, dialogs datorā un tāfele telefonā. */
+#app:not([data-view=group]) .phone-link{display:none}
+.phone-link.on{color:var(--go)}
+html.phone #app[data-view=group] .shooter:not(:fullscreen) .phone-link{width:32px;height:32px;min-height:32px}
+.board-dlg{width:min(420px,calc(100vw - 32px));max-height:calc(100dvh - 32px);text-align:center}
+.board-dlg .board-who{margin:0 0 8px;font-weight:700}
+.board-dlg .conn{padding:0 0 16px}
+.board-dlg .conn p{margin:0}
+.board-dlg .conn-qr{width:min(100%,300px,48dvh)}
+.board-dlg .conn button{min-width:0}
+.board-dlg .dialog-actions{justify-content:center}
+.conn-board{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;gap:8px;box-sizing:border-box;overflow-y:auto;background:var(--bg);
+  padding:calc(10px + env(safe-area-inset-top)) 10px calc(12px + env(safe-area-inset-bottom))}
+.conn-board .conn-status{font-size:16px}
+.board-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;width:100%;max-width:640px}
+.board-head h1{margin:0;font-size:20px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.board-head b{font-size:44px;line-height:1}
+.conn-board .dtarget{flex:none;width:min(100%,640px,62dvh);height:auto;aspect-ratio:1}
+.board-shots{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:0;padding:0;list-style:none;max-width:640px}
+.board-shots li,#infoBody .board-shots li{margin:0;display:flex;align-items:baseline;gap:6px;padding:4px 10px;background:var(--surface-2)}
+.board-shots small{color:var(--muted);font-size:12px}
+.conn-board > button{flex:none;margin-top:auto;min-height:44px}

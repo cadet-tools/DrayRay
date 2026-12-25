@@ -2,6 +2,16 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
+## [0.28.0] – 2026-12-25
+
+### Pievienots
+
+- Posms 03.d: dalībnieka telefons. Grupas treniņā katra dalībnieka logā ir telefona poga; tā parāda vienreizēju QR kodu, vadītājs ierīci apstiprina, un telefonā redzams tikai šī dalībnieka mērķis, trāpījumi un punkti. Vairāki telefoni reizē. Ar īstu telefonu nav pārbaudīts.
+
+### Mainīts
+
+- Telefons kā datora kamera vairs nav atzīmēts „Izstrādē”: Jānis 0.27.0 pārbaudīja praksē ([rezultāti](docs/DRYRAY_TEST_PLAN.md)).
+
 ## [0.27.0] – 2026-12-25
 
 ### Pievienots

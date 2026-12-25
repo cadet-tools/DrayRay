@@ -44,7 +44,7 @@ const MENU = {
 const onPhone = () => document.documentElement.classList.contains('phone');
 const program = (role) => [
   ...(role === 'solo' ? [['aprikojums', 'home.equipment', 'menu.equipmentSub']] : []),
-  onPhone() ? ['savienot', 'menu.connectPc', 'menu.connectPcSub', true] : ['savienot', 'menu.connectPhone', 'menu.connectPhoneSub', true],
+  onPhone() ? ['savienot', 'menu.connectPc', 'menu.connectPcSub'] : ['savienot', 'menu.connectPhone', 'menu.connectPhoneSub'],
   ...(document.documentElement.classList.contains('phone') ? [] : [['kas', 'menu.switch', 'menu.switchSub']]),
   ['konts', 'menu.account', 'menu.accountSub', true],
   ['iestatijumi', 'nav.iestatijumi', 'menu.settingsSub'],

@@ -112,12 +112,15 @@ Vēl nav veikts. Lāzers nav vajadzīgs.
 
 ## F. Fiziskie testi
 
-**Neviens no tiem vēl nav izturēts** šī plāna ietvaros.
+**Fizisko testu saraksts kopumā vēl nav izturēts**; tabulā ir līdzšinējās praktiskās pārbaudes.
 
 | Datums | Versija | Kas pārbaudīja | Rezultāts |
 |---|---|---|---|
 | 2026-12-23 | 0.21.0, Cloudflare testa vide | Jānis, īsta kamera | Nav izturēts: mirgošana pirms BOOT, melns video, nav kameras izvēles. Trāpījumus nevarēja pārbaudīt ([J1–J3](DRYRAY_SASKARNE_SALIDZINAJUMS.md)) |
 | 2026-12-23 | 0.21.1, Cloudflare testa vide | Jānis, web kamera Logi C270, sarkans lāzers | Daļēji: kamera, sarkanā lāzera uztveršana, „Kamera / Grafiskais” un kalibrācija strādāja; atrasti P1–P11 ([saraksts](DRYRAY_SASKARNE_SALIDZINAJUMS.md), 8. sadaļa). Kopumā vēl nav izturēts |
+| 2026-12-25 | 0.27.0, testa vide, telefons kā datora kamera | Jānis, īsts telefons un lāzers | Izturēts: savienojums arī mobilajos datos, kameras attēls, lāzera uztveršana, vairāki mērķi, aptumšotā ekrāna režīms; iepriekšējo funkciju bojājumus nekonstatēja. Telefona modelis un lāzera krāsa nav pierakstīti |
+
+Jāpārbauda ar 0.28.0: dalībnieka telefons (QR no dalībnieka loga, punkti sakrīt ar datoru, divi telefoni reizē, savienojums pēc telefona ekrāna nobloķēšanas).
 
 Jāatkārto ar 0.21.4: P1–P11; īpaši auto kalibrācija, ekspozīcijas slīdnis, mērķa pakustināšana sērijā un šāvienu uztveršana ar sarkano lāzeru pēc kalibrācijas. Ar ELP global shutter kameru vēl nav pārbaudīts; auto kalibrācijas labojums maina arī IR profila slieksni.
 

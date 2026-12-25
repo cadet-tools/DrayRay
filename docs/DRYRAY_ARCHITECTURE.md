@@ -47,7 +47,7 @@ Visi avoti (dators, telefons, elektronisks mērķis) sūta vienādu notikumu. Vi
 
 ## 4. Savienojums
 
-Saskaņā ar [produktu](DRYRAY_PRODUKTS.md) 5. sadaļu ([03. posma koncepcija](uzdevumi/03_savienojums.md)). Uzbūvēts tikai ziņu un piegādes slānis [`app/src/connect/`](../app/src/connect/README.md) (0.24.0, savienošana no 0.25.0); saskarnē tas vēl nav pieslēgts, un sūtīšana caur starpnieku, ja tiešs savienojums neizdodas, nav būvēta:
+Saskaņā ar [produktu](DRYRAY_PRODUKTS.md) 5. sadaļu ([03. posma koncepcija](uzdevumi/03_savienojums.md)). Ziņu un piegādes slānis [`app/src/connect/`](../app/src/connect/README.md) (0.24.0) ir pieslēgts saskarnē: telefons kā kamera (0.27.0) un dalībnieka telefons (0.28.0). Sūtīšana caur starpnieku, ja tiešs savienojums neizdodas, nav būvēta:
 
 | Situācija | Ceļš |
 |---|---|

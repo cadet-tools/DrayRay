@@ -167,11 +167,21 @@ Treniņa saskarne der arī mazam ekrānam, taču pārlūks kameru atļauj tikai 
 
 ## Telefons kā datora kamera
 
-Pagaidām izstrādē (ar lāzeru nav pārbaudīts). Savienots telefons kļūst par 1. kameru individuālajā un vadītāja vidē; trāpījumus no tā attēla skaita dators. Telefonu noliec stabili (vēlams statīvā) tā, lai redz visus četrus mērķa kodus, un atstāj lapu atvērtu. „Taupīt bateriju” (vai pēc minūtes) ekrāns kļūst melns; pieskāriens to atjauno. Telefonu nebloķē: bloķētā telefonā pārlūks kameru aptur.
+Savienots telefons kļūst par 1. kameru individuālajā un vadītāja vidē; trāpījumus no tā attēla skaita dators. Telefonu noliec stabili (vēlams statīvā) tā, lai redz visus četrus mērķa kodus, un atstāj lapu atvērtu. „Taupīt bateriju” (vai pēc minūtes) ekrāns kļūst melns; pieskāriens to atjauno. Telefonu nebloķē: bloķētā telefonā pārlūks kameru aptur.
 
 1. Datorā: izvēlne → „Savienot telefonu” → „Parādīt QR kodu”.
 2. Telefonā noskenē kodu ar kameru, nospied „Ieslēgt kameru un savienot” un atļauj kameru.
 3. Datorā nospied „Pievienot”, tad „Uz treniņu”. Atvienot var abās ierīcēs; tad dators atgriežas pie savas kameras.
+
+## Dalībnieka telefons
+
+Grupas treniņā dalībnieks var redzēt savu mērķi savā telefonā un nenākt pie datora.
+
+1. Dalībnieka logā datorā nospied telefona pogu. Parādās QR kods.
+2. Dalībnieks noskenē kodu ar telefona kameru un nospiež „Skatīt manu mērķi”.
+3. Datorā nospied „Pievienot”. Telefonā redzami tikai šī dalībnieka trāpījumi un punkti.
+
+Kods der vienai ierīcei. Savienojums beidzas, kad aizver treniņu vai nospiež „Atvienot”; lai savienotu vēlreiz, vajag jaunu kodu.
 
 ## Ja kaut kas nestrādā
 

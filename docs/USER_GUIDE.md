@@ -169,11 +169,21 @@ The training interface fits a small screen too, but browsers allow the camera on
 
 ## Phone as the computer camera
 
-Still in development (not tested with a laser). A connected phone becomes camera 1 for both individual and leader use; the computer counts hits from its picture. Put the phone somewhere steady (ideally a tripod) so it sees all four target codes, and keep the page open. “Save battery” (or one idle minute) turns the screen black; a tap brings it back. Do not lock the phone: the browser stops the camera when the phone is locked.
+A connected phone becomes camera 1 for both individual and leader use; the computer counts hits from its picture. Put the phone somewhere steady (ideally a tripod) so it sees all four target codes, and keep the page open. “Save battery” (or one idle minute) turns the screen black; a tap brings it back. Do not lock the phone: the browser stops the camera when the phone is locked.
 
 1. On the computer: menu → “Connect a phone” → “Show the QR code”.
 2. On the phone, scan the code with the camera, press “Turn on the camera and connect” and allow the camera.
 3. On the computer, press “Connect”, then “To training”. Either device can disconnect; the computer then returns to its own camera.
+
+## Participant phone
+
+In group training a participant can follow their own target on their phone instead of walking to the computer.
+
+1. On the computer, press the phone button in the participant's window. A QR code appears.
+2. The participant scans it with the phone camera and presses “See my target”.
+3. Press “Connect” on the computer. The phone shows only this participant's hits and points.
+
+A code works for one device. The connection ends when the training is closed or “Disconnect” is pressed; a new code is needed to connect again.
 
 ## If something does not work
 

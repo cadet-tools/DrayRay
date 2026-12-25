@@ -10,6 +10,10 @@ const eventId = (v) => typeof v === 'string' && EVENT_ID.test(v);
 const within = (min, max) => (v) => typeof v === 'number' && v >= min && v <= max;
 const oneOf = (...list) => (v) => list.includes(v);
 
+// Trāpījumi tāfelē: [u, v, punkti, laiks sekundēs].
+export const BOARD_MAX = 60;
+const shot = (x) => Array.isArray(x) && x.length === 4 && within(-0.2, 1.2)(x[0]) && within(-0.2, 3)(x[1]) && within(0, 10)(x[2]) && within(0, 1e6)(x[3]);
+
 export const STATION_STATES = ['searching', 'ready', 'running', 'paused', 'stopped', 'error'];
 
 // reliable: glabā rindā un sūta, līdz saņēmējs apstiprina. Pārējām svarīgs tikai jaunākais stāvoklis.
@@ -17,6 +21,12 @@ export const TYPES = {
   // u, vPos: vieta mērķa plaknē, kā dzinēja u un v. Dzinējs pieļauj nelielu iziešanu ārpus robežas.
   hit: { reliable: true, fields: { targetId: isId, u: within(-0.2, 1.2), vPos: within(-0.2, 3) } },
   status: { reliable: false, fields: { targetId: isId, state: oneOf(...STATION_STATES) } },
+  // Dalībnieka telefonam: tikai viņa paša vārds, numurs un trāpījumi (pēdējie BOARD_MAX; count un total ir par visiem).
+  board: { reliable: false, fields: {
+    targetId: isId, state: oneOf(...STATION_STATES), n: within(1, 99), name: (v) => typeof v === 'string' && v.length <= 60,
+    scored: (v) => typeof v === 'boolean', count: within(0, 1000), total: within(0, 10000),
+    shots: (v) => Array.isArray(v) && v.length <= BOARD_MAX && v.every(shot)
+  } },
   command: { reliable: true, fields: { targetId: isId, action: oneOf('start', 'pause', 'resume', 'stop') } },
   ack: { reliable: false, fields: { ack: eventId } }
 };
