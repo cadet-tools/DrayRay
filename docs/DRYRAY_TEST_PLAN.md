@@ -122,6 +122,8 @@ Vēl nav veikts. Lāzers nav vajadzīgs.
 
 Jāpārbauda ar 0.28.0: dalībnieka telefons (QR no dalībnieka loga, punkti sakrīt ar datoru, divi telefoni reizē, savienojums pēc telefona ekrāna nobloķēšanas).
 
+Jāpārbauda ar 0.29.0: pieteikšanās ar QR no vairākiem īstiem telefoniem reizē, arī mobilajos datos; saraksta lejupielāde un atvēršana Excel.
+
 Jāatkārto ar 0.21.4: P1–P11; īpaši auto kalibrācija, ekspozīcijas slīdnis, mērķa pakustināšana sērijā un šāvienu uztveršana ar sarkano lāzeru pēc kalibrācijas. Ar ELP global shutter kameru vēl nav pārbaudīts; auto kalibrācijas labojums maina arī IR profila slieksni.
 
 Jāpārbauda ar 0.21.5 telefonā un datorā: kalibrēšanas logs un „Neveikt kalibrēšanu”; kalibrācija, telefonu noliekot nekustīgi; šāvieni ar sarkano lāzeru pēc kalibrācijas; mērķa pakustināšana treniņā (paziņojums, neieskaitīti šāvieni, atjaunošanās); rezultāta pieskāriens; saglabātās izvēles pēc lapas pārlādes.

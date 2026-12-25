@@ -599,3 +599,24 @@ html.phone #app[data-view=group] .shooter:not(:fullscreen) .phone-link{width:32p
 .board-shots li,#infoBody .board-shots li{margin:0;display:flex;align-items:baseline;gap:6px;padding:4px 10px;background:var(--surface-2)}
 .board-shots small{color:var(--muted);font-size:12px}
 .conn-board > button{flex:none;margin-top:auto;min-height:44px}
+
+/* Pieteikšanās ar QR: saraksts sadaļā „Dalībnieki” un anketa telefonā. */
+.reg-box{display:grid;gap:10px}
+.reg-box > p{margin:0}
+.reg-count{margin:0;font-weight:700}
+.reg-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.reg-list li{display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--surface-2)}
+.reg-list li.reg-edit{display:grid;align-items:stretch}
+.reg-who{display:grid;flex:1;min-width:0;overflow-wrap:anywhere}
+.reg-who span{color:var(--muted);font-size:14px}
+.reg-who .reg-old{color:var(--warn)}
+.reg-list li > button{flex:none}
+.reg-settings{display:grid;gap:8px}
+.reg-settings summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
+.reg-settings > .field{margin-bottom:8px}
+.reg-box .field,.reg-form .field{display:grid;gap:4px;text-align:left}
+.board-dlg .reg-latest{list-style:none;margin:0;padding:0;font-size:14px}
+.reg-form form{display:grid;gap:12px;width:min(100%,420px)}
+.reg-form h2{margin:0}
+.reg-form small{max-width:420px}
+.reg-me{margin:0;font-size:22px;font-weight:700}

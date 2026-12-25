@@ -9,6 +9,7 @@ import { guestPair, hostPair, newSecret } from '../connect/pairing.js';
 import { createLink } from '../connect/link.js';
 import { button, deviceId, qr, status, text } from './connectUi.js';
 import { boardView, hasBoard, onBoardChange, takeBoardCode } from './boards.js';
+import { hasRegister, onRegisterChange, registerView, takeRegisterCode } from './register.js';
 
 const CODE = /^#\/savienot\/([A-Za-z0-9_-]{43})$/;
 const ERRORS = { gone: 'conn.errCode', used: 'conn.errCode', 'bad-code': 'conn.errCode', timeout: 'conn.errTimeout', rejected: 'conn.errRejected', 'direct-failed': 'conn.errDirect', camera: 'conn.errCamera' };
@@ -33,7 +34,7 @@ function keepOn() {
 document.addEventListener('visibilitychange', () => { if (!document.hidden && stream) keepOn(); });
 let leaving = false; // pats nospieda „Atvienot”: otras puses aizvēršana nav pārtrūkums
 let changed = () => {};
-export const onConnectChange = (fn) => { changed = fn; onBoardChange(fn); };
+export const onConnectChange = (fn) => { changed = fn; onBoardChange(fn); onRegisterChange(fn); };
 let phoneChanged = () => {};
 export const onPhoneCamera = (fn) => { phoneChanged = fn; };
 let phoneOn = false;
@@ -52,7 +53,7 @@ const set = (next, problem = '') => { step = next; error = problem; changed(); }
 
 export function takeCode() {
   // Dalībnieka tāfeles QR: kamera šai lapā tad nav vajadzīga.
-  if (takeBoardCode()) { release(); code = null; step = 'idle'; return; }
+  if (takeRegisterCode() || takeBoardCode()) { release(); code = null; step = 'idle'; return; }
   const m = location.hash.match(CODE);
   if (!m) return;
   history.replaceState(history.state, '', '#/savienot');
@@ -174,6 +175,7 @@ function phoneStage() {
 }
 
 export function connectView() {
+  if (hasRegister()) return registerView();
   if (hasBoard()) return boardView();
   const guest = isGuest();
   const box = (...nodes) => [h('div', { class: 'conn', 'data-step': step, 'data-side': guest ? 'phone' : 'pc' }, ...nodes.filter(Boolean))];

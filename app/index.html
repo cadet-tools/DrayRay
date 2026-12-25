@@ -222,6 +222,8 @@
         <h3 data-i18n="shooters.names"></h3>
         <div class="names" id="nameInputs"></div>
         <p class="hint" data-i18n="shooters.hint"></p>
+        <h3 data-i18n="reg.title"></h3>
+        <div id="regBox"></div>
         <h3 data-i18n="grp.title"></h3>
         <div id="groupBox"></div>
         <h3 data-i18n="setup.roster"></h3>
@@ -688,6 +690,12 @@
   <p id="boardName" class="board-who"></p>
   <div id="boardBody" class="conn"></div>
   <div class="dialog-actions"><button type="button" id="boardClose" data-i18n="common.close"></button></div>
+</dialog>
+
+<dialog id="regDlg" class="dialog board-dlg" aria-labelledby="regTitle">
+  <h2 id="regTitle" data-i18n="reg.title"></h2>
+  <div id="regBody" class="conn"></div>
+  <div class="dialog-actions"><button type="button" id="regClose" data-i18n="common.close"></button></div>
 </dialog>
 
 <dialog id="confirmDlg" class="dialog" aria-labelledby="confirmTitle" aria-describedby="confirmText">
