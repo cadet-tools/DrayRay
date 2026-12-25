@@ -2,6 +2,8 @@
 // beidz dalībnieku logu sērijas un nolasa to šāvienus. Priekšlaicīgu šāvienu pamana tā, ka logs uztver jau
 // pirms signāla, un viss, kas reģistrēts līdz signālam, ir par agru.
 import { TARGET_CONFIG } from '../config.js';
+import { sheetById } from '../targets/catalog.js';
+import { zoneInfo } from '../targets/zoneHit.js';
 import { finished, firstWins, knockoutLoser, plan, reactionStandings, reactionWinner, result, ruleOf, winner } from './rules.js';
 
 export const DELAY = [2000, 5000]; // nejaušais signāls, ms
@@ -134,7 +136,7 @@ export class DrillRun {
       let at = 0;
       for (const x of s.shots) {
         at += x.time || 0;
-        list.push({ u: x.u, v: x.v, score: x.score, trace: x.trace, target: s.targetIndex + 1, t: at - (this.delay || 0) });
+        list.push({ ...(this.drill.sheet ? zoneInfo(sheetById(this.drill.sheet), x.u, x.v) : {}), u: x.u, v: x.v, score: x.score, trace: x.trace, target: s.targetIndex + 1, t: at - (this.delay || 0) });
       }
     }
     return list.sort((a, b) => a.t - b.t);

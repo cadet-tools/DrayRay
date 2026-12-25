@@ -21,19 +21,6 @@ Nepazīstamu vērtību noraida ar paziņojumu.
 ## Gatavs, kad
 Katram veidam tests no starta līdz rezultātam, arī neizšķirti. Precizitātes punkti nav mainījušies.
 
-## 05.b Taktika, precizitāte un spēles (Jānis, 2026-12-25)
-
-Precizitātes sērijas paliek. Uzdevumi der individuālajā profilā; vadītāja nodarbībā tos pievieno vēlāk.
-
-| Grupa | Ar tagadējo apļu mērķi (0.35.0) | Ar jaunajām mērķu lapām (nav sākts, gaida bibliotēku) |
-|---|---|---|
-| Taktiskie | Nosauktā vieta, atmiņa, laika norma, seši ātri, šāviena pulkstenis, šaut / nešaut, secība | Siluets: punkti pa zonām; 2 krūtīs un 1 galvā uz ātrumu; ķīlnieks (tikai uzbrucējs); galva: precīzs šāviens pēc signāla; figūras: šaut / nešaut un secība pēc formas, krāsas, cipara |
-| Precizitāte | Sērijas, grupēšana, ieskaite, bez kļūdas | Punkti 1–10: noteikts šāvienu skaits katrā |
-| Spēles un dueļi | 101 un 101 duelis, pulkstenis | Sektoru disks: 301, apkārt diskam; punktu secības duelis |
-
-Vadības lapa (sākt un apturēt ar šāvienu) ir mērķu bibliotēkas darbs.
-
-**Projektors (vēlāk, nebūvēt tagad).** Mērķis ir dati (zonas u/v koordinātēs), tāpēc to pašu aprakstu var zīmēt ekrānā un projicēt ([arhitektūra](../DRYRAY_ARCHITECTURE.md)).
 ## Jāņa papildinājumi (2026-12-25)
 
 Stāvoklis: [prasību reģistrs](../DRYRAY_PLANS.md#jāņa-prasību-reģistrs). Vingrinājumi ir gan individuālajā profilā, gan (vēlāk) vadītāja nodarbībā.
@@ -59,3 +46,15 @@ Stāvoklis: [prasību reģistrs](../DRYRAY_PLANS.md#jāņa-prasību-reģistrs). 
 **Paplašināmība:** jaunus mērķus un vingrinājumus var pievienot bez pārbūves un konfliktiem ([arhitektūra](../DRYRAY_ARCHITECTURE.md#mērķu-un-vingrinājumu-paplašināmība)).
 
 **Projektors un monitors:** animēti mērķi jaunā logā, rezultātus redz dalībnieki; pirmais veids ir duelējošais koks. Glancēts monitors: lāzera punkts var atstaroties vai nebūt redzams, tāpēc vajag pārbaudi ar īstu lāzeru; stars nedrīkst atlēkt pret cilvēkiem (lieto brilles, ekrānu noliec vai aizklāj ar matētu plēvi).
+
+## 05.b Uzbūvētais (0.35.0 un 0.37.0)
+
+Individuālajā profilā pie vienas kameras, pārbaudīts tikai ar imitētu kameru.
+
+| Grupa | Ar apļu mērķi | Ar zonu lapām |
+|---|---|---|
+| Precizitāte | sērijas, grupēšana, ieskaite, bez kļūdas | silueta zonas, apļi uz silueta, kvalifikācija, desmit apļi |
+| Taktiskie | nosauktā vieta, atmiņa, laika norma, seši ātri, šāviena pulkstenis, šaut / nešaut, secība | 2 krūtīs un 1 galvā, galva pēc signāla, ķīlnieks, ķīlnieka galva, atrodi un trāpi, figūru secība, nejaušie apļi |
+| Spēles un dueļi | 101, pulkstenis, 101 duelis | ap disku, 301, silueta, ķīlnieka un 301 duelis |
+
+Vēl nav: vadītāja nodarbībā, vairākas kameras, projektora animācija šiem uzdevumiem. Vadības lapa ir [mērķu bibliotēkas](../DRYRAY_ARCHITECTURE.md) daļa.

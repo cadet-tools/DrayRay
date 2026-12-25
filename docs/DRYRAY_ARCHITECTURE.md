@@ -122,9 +122,9 @@ Shēmai papildus uzdevuma laukiem ir `duel` (duelis), `rounds` (kārtu skaits) u
 |---|---|---|
 | Vingrinājumu ar esošu noteikumu | viens ieraksts `drills/catalog/<grupa>.js` | ekrānu, tekstu vārdnīcu, sarakstu |
 | Jaunu noteikumu | fails `drills/rules/<nosaukums>.js`, rinda `rules/index.js`, jauni teksti `i18n.js` | norisi, rezultāta ekrānu, shēmu |
-| Mērķa lapu | ieraksts mērķu bibliotēkas datos (`app/src/targets/catalog.js`, veido bibliotēkas darbs) ar zonām u/v koordinātēs | dzinēju |
+| Mērķa lapu | ieraksts `app/src/targets/catalog.js` ar zīmējumu un zonām u/v koordinātēs; vingrinājums to nosauc ar `sheet` | dzinēju, noteikumus |
 
-Vingrinājuma nosaukums un apraksts abās valodās ir pašā ierakstā. Dublētu `id` un nepazīstamu lauku programma noraida ielādes brīdī, un to pārbauda `drilli-logika.mjs`. `id` pēc publicēšanas nemaina, jo tas ir vēsturē. Kad mērķu lapas būs, vingrinājums norādīs vajadzīgo lapu ar lauku `sheet`, un zonas lasīs no tās; šis lauks vēl nav ieviests.
+Vingrinājuma nosaukums un apraksts abās valodās ir pašā ierakstā. Dublētu `id` un nepazīstamu lauku programma noraida ielādes brīdī, un to pārbauda `drilli-logika.mjs`. `id` pēc publicēšanas nemaina, jo tas ir vēsturē. Vingrinājums uz zonu lapas norāda `sheet` un `targets.kind: 'lapa'`; `pool` un `picks` apraksta nejaušu uzdevumu. Tad logam ir `shooter.sheet`: punktus dod zona (`targets/zoneHit.js`), un kameras skats, grafiskais mērķis, rezultāts un vēsture zīmē to pašu lapu (`targets/picture.js`). Bez `shooter.sheet` viss strādā kā līdz šim, pēc gredzeniem. Programma neatpazīst, kura lapa izdrukāta: stūra kodi visām lapām ir vienādi, tāpēc dialogs pasaka, kura jāizdrukā.
 
 `run.js` dzinēju un `shooter.js` uztveršanu nemaina: tas sāk un beidz dalībnieku logu sērijas un nolasa to šāvienus. Ar nejaušu signālu logs uztver jau pirms signāla, tāpēc viss, kas reģistrēts līdz signālam, ir priekšlaicīgs šāviens. Vairāku mērķu uzdevumā katram mērķim ir savs logs pie tās pašas kameras.
 
@@ -164,7 +164,7 @@ Jāņa prasība, 2026-12-25: jaunus mērķus un vingrinājumus var pievienot vē
 
 ## Mērķu bibliotēka un vadības lapa (0.36.0)
 
-- `app/src/targets/catalog.js`: katras lapas zīmējums un zonas vienuviet. Zonas ir dzinēja `u`, `v` koordinātēs; pirmā zona, kurā ir punkts, uzvar. `scoring`: `rings`, `zones` (vēl neskaita) vai `control`. To pašu datu formu vēlāk var zīmēt arī projektorā.
+- `app/src/targets/catalog.js`: katras lapas zīmējums un zonas vienuviet. Zonas ir dzinēja `u`, `v` koordinātēs; pirmā zona, kurā ir punkts, uzvar. `scoring`: `rings`, `zones` (skaita vingrinājumos ar `sheet`, 0.37.0) vai `control`. To pašu datu formu vēlāk var zīmēt arī projektorā.
 - `sheet.js`: lapa drukai un priekšskatījumam. Marķieri ir atsevišķs HTML slānis virs SVG.
 - `app/src/control/controlSheet.js`: ja kamera redz vadības lapu (kodi 170–200), tai strādā atsevišķs `HitEngine`; dalībnieku logu uztveršana nemainās. Pēc darbības 2,5 s pauze; kustības laikā neko neizpilda.
 - Uz drukas lapām nedrīkst būt sarkanu laukumu: `detectLaserInRegion` režīmā `red` tos pieņem par punktu, un pēc tam īstos šāvienus neieskaita.

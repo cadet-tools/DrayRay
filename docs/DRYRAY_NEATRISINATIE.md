@@ -25,6 +25,13 @@ Jānis datorā un telefonā saskarni atzina par pieņemamu. Tā **nav** fiziskā
 - Vēsture ir tikai vienā ierīcē (CSV eksports ir; importa un sinhronizācijas nav). Ietilpību ierobežo pārlūka krātuve (parasti tūkstošiem sēriju). Brīvā trenēšanās netiek saglabāta.
 - Dalībnieku vārdi pārlūkā nav šifrēti; termiņa iestatījums, eksports un atbildības teksts lietošanas noteikumos vēl jāizveido (L3, L4).
 
+## Zonu lapu vingrinājumi (0.37.0)
+
+- Ar izdrukātām lapām un īstu lāzeru nav pārbaudīts (arī mazās zonas: sektoru dubultā un trīskāršā josla).
+- Programma neatpazīst, kura lapa ir kameras skatā; uzticas lietotāja izvēlei.
+- Telefona rezultātu spogulis rāda gredzenu mērķi arī zonu lapas sērijai.
+- Vadītāja nodarbībā šie vingrinājumi vēl nav.
+
 ## Vingrinājumi un dueļi (0.32.0)
 
 - Ar īstu lāzeru nav pārbaudīts neviens jaunais veids. Dzinējs pirmās 200 ms pēc sērijas sākuma šāvienu neskaita.

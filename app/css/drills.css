@@ -1,7 +1,9 @@
 /* Vingrinājumu un dueļu ekrāns (posms 05): norises josla virs dalībnieku logiem un rezultāts. */
 #app[data-drill]{grid-template:"bar" auto "status" auto "drill" auto "grid" minmax(0,1fr) / minmax(0,1fr)}
 #app[data-drill].with-drawer{grid-template:"bar bar" auto "status drawer" auto "drill drawer" auto "grid drawer" minmax(0,1fr) / minmax(0,1fr) 340px}
-.drill-bar,.drill-result{grid-area:drill}
+.drill-bar,.drill-sheet{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin:8px 0}
+.drill-sheet p{margin:0}
+.drill-result{grid-area:drill}
 #app[data-drill-done] .drill-result{grid-area:grid;align-content:start;justify-self:center;overflow-y:auto}
 #app[data-drill] :is(.global-controls,#rounds,#settingsPanel .custom-row,#shotPresets){display:none}
 #app[data-drill] .shooter :is(.shooter-controls,.phone-link){display:none}

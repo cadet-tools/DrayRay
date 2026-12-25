@@ -12,7 +12,7 @@ const R = (id, shots, ctx) => result(drill(id), shots, { aspect: 1.414, widthCm:
 const W = (id, ...lists) => winner(drill(id), lists);
 
 ok('visi vingrinājumi atbilst shēmai', DRILLS.every((d) => !problems(d).length));
-ok('ir septiņi dueļi', DRILLS.filter((d) => d.duel).length === 7);
+ok('ir desmit dueļi', DRILLS.filter((d) => d.duel).length === 10);
 for (const [field, value] of [['rule', 'loterija'], ['start', 'kliedziens'], ['shots', 101], ['timeLimit', -1], ['targets', { count: 5, kind: 'aplis' }], ['targets', { count: 1, kind: 'kubs' }], ['pass', { minScore: 0 }], ['sequence', [1]], ['colour', 'red']]) {
   const got = problems({ ...drill('exam'), [field]: value });
   ok(`nepazīstamu vērtību noraida: ${field}=${JSON.stringify(value)}`, got.some((p) => p.field === field), got);
@@ -90,6 +90,28 @@ ok('101 duelis: neizšķirts', W('duel-countdown', cd([10]), cd([10])) === null)
 ok('pulkstenis: piecas vietas pēc kārtas', R('around', ['top', 'right', 'bottom', 'left', 'center'].map((n, i) => s(i + 1, n === 'center' ? 10 : 8, 1, ...at[n])), { order: drill('around').sequence }).done);
 ok('seši ātri un laika norma', R('six', [1, 2, 3, 4, 5, 6].map((i) => s(i))).done && counted(drill('par'), [s(1), s(3), s(5)]).length === 2);
 ok('šāviena pulkstenis: novēlots ir 0', counted(drill('shot-clock'), [s(1), s(5)])[1].score === 0);
+
+// ---------- Zonu lapas ----------
+const { sheetById } = await import('../../app/src/targets/catalog.js');
+const { zoneAt, zoneInfo, matches } = await import('../../app/src/targets/zoneHit.js');
+const uv = (x, y) => [(x - 12) / 186, (y - 12) / 186];
+const on = (id, t, x, y) => { const sh = sheetById(id), [u, v] = uv(x, y); return { t, u, v, score: zoneAt(sh, u, v)?.score || 0, target: 1, ...zoneInfo(sh, u, v) }; };
+ok('zona: ķīlnieks ir aizliegts, roka virs tā skaitās uzbrucējā', on('hostage', 1, 132, 111).noShoot && on('hostage', 1, 132, 190).zone === 'arm');
+ok('zona: „head” der galvas lodziņam, ne ķīlnieka galvai', matches(on('hostage', 1, 80, 97), 'head') && !matches(on('hostage', 1, 132, 111), 'head'));
+const dh = (pts) => R('double-head', pts.map(([x, y], i) => on('silhouette-circles', i + 1, x, y)), { order: ['chest', 'chest', 'head'] });
+ok('2 krūtīs, 1 galvā', dh([[105, 152], [110, 150], [105, 80]]).done && !dh([[105, 80], [105, 152], [105, 152]]).done);
+const host = (pts) => R('hostage', pts.map(([x, y], i) => on('hostage', i + 1, x, y)));
+ok('ķīlnieks: tīrs un ar trāpījumu ķīlniekā', host([[80, 97], [80, 97], [68, 160]]).score === 15 && host([[132, 111], [80, 97], [80, 97]]).errors === 1);
+ok('ķīlnieka duelis: tīrais uzvar lielāku punktu skaitu', W('duel-hostage', host([[132, 111], [80, 97], [80, 97]]), host([[60, 230], [60, 230], [60, 230]])) === 1);
+const dark = { color: 'dark', kind: 'circle' };
+const spots = sheetById('shapes').zones.filter((z) => z.color === 'dark' && z.kind === 'circle');
+const mid = (z, t) => ({ t, u: z.cx, v: z.cy, score: 1, target: 1, ...zoneInfo(sheetById('shapes'), z.cx, z.cy) });
+ok('atrodi un trāpi: visas nosauktās figūras', spots.length === 3 && R('find', spots.map(mid), { find: dark, total: 3 }).done);
+ok('atrodi un trāpi: tā pati divreiz neskaitās', R('find', [mid(spots[0], 1), mid(spots[0], 2)], { find: dark, total: 3 }).progress === 1);
+const p5 = plan(drill('random-dots'), 1, () => 0).order;
+ok('nejaušie apļi: pieci dažādi', p5.length === 5 && new Set(p5).size === 5, p5);
+ok('sektori: 3×20 ir 60, centrs 50', on('sectors', 1, 105, 98).score === 60 && on('sectors', 1, 105, 148.5).score === 50);
+ok('301: tieši līdz nullei', R('countdown-301', [...Array.from({ length: 5 }, (_, i) => on('sectors', i + 1, 105, 98)), on('sectors', 6, 114.3, 120)]).done);
 
 let dup = false;
 try { register([drill('exam'), drill('exam')]); } catch (_) { dup = true; }

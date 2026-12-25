@@ -6,10 +6,20 @@ import { audio } from '../audio.js';
 import { toast } from '../ui.js';
 import { addResult } from '../results.js';
 import { DrillRun } from './run.js';
+import { sheetById } from '../targets/catalog.js';
+import { zoneMax } from '../targets/zoneHit.js';
 import { ruleOf } from './rules.js';
 
 export const PASS_MARKS = [50, 60, 70, 80, 90];
-const needsOptions = (d) => d.duel || d.pass || d.targets.count > 1;
+const needsOptions = (d) => d.duel || d.pass || d.targets.count > 1 || d.sheet;
+// Ieskaites sliekšņi: 50–90 % no sērijas augstākā iespējamā rezultāta.
+const passMarks = (d) => (d.sheet ? PASS_MARKS.map((x) => Math.round((x / 100) * zoneMax(sheetById(d.sheet)) * d.shots)) : PASS_MARKS);
+// Vingrinājumam ar savu lapu: kura jāizdrukā un saite uz drukāšanu.
+function sheetNote(id, count) {
+  const sheet = sheetById(id);
+  const link = tx('a', 'lib.print', { n: count }, { class: 'btn-link', href: `targets/generator.html?t=${id}&n=${count}&print=1`, target: '_blank', rel: 'noopener' });
+  return h('div', { class: 'drill-sheet' }, tx('p', 'drill.sheetNeeded', { name: sheet.name[lang()] }), link);
+}
 const lang = () => (document.documentElement.lang === 'en' ? 'en' : 'lv');
 const label = (node, key, params) => { put(node, key, params); return node; };
 const tx = (tag, key, params, attrs = {}) => label(h(tag, attrs), key, params);
@@ -17,7 +27,7 @@ const tx = (tag, key, params, attrs = {}) => label(h(tag, attrs), key, params);
 // Izvēles pirms sākuma: { players, names, targets, minScore } vai null, ja atcelts.
 export function drillOptions(drill, saved = {}) {
   if (!needsOptions(drill)) return Promise.resolve({ players: 1, names: [], targets: drill.targets.count, minScore: null });
-  const state = { players: drill.duel ? saved.players || 2 : 1, targets: drill.targets.count > 1 ? saved.targets || drill.targets.count : 1, minScore: saved.minScore || drill.pass?.minScore || null, names: saved.names || [] };
+  const state = { players: drill.duel ? saved.players || 2 : 1, targets: drill.targets.count > 1 ? saved.targets || drill.targets.count : 1, minScore: passMarks(drill).includes(saved.minScore) && drill.pass ? saved.minScore : drill.pass?.minScore || null, names: saved.names || [] };
   const names = h('div', { class: 'drill-names' });
   const pick = (values, key, after) => {
     const box = h('div', { class: 'choices' }, ...values.map((v) => h('button', { type: 'button', 'data-v': v }, String(v))));
@@ -38,10 +48,14 @@ export function drillOptions(drill, saved = {}) {
     input.addEventListener('input', () => { state.names[i] = input.value; });
     return input;
   }));
+  const sheetBox = h('div', {});
+  const drawSheet = () => { if (drill.sheet) sheetBox.replaceChildren(sheetNote(drill.sheet, state.players)); };
   const body = [h('h2', { id: 'drillDlgTitle' }, drill.name[lang()]), h('p', {}, drill.description[lang()])];
-  if (drill.duel) { drawNames(); body.push(tx('h3', 'drill.players'), pick([2, 3, 4], 'players', drawNames), names, tx('p', 'drill.sheets', null, { class: 'hint' })); }
+  if (drill.duel) { drawNames(); body.push(tx('h3', 'drill.players'), pick([2, 3, 4], 'players', () => { drawNames(); drawSheet(); }), names);
+    if (!drill.sheet) body.push(tx('p', 'drill.sheets', null, { class: 'hint' })); }
   if (drill.targets.count > 1) body.push(tx('h3', 'drill.targets'), pick([2, 3, 4], 'targets'), tx('p', 'drill.sheets', null, { class: 'hint' }));
-  if (drill.pass) body.push(tx('h3', 'drill.passMark'), pick(PASS_MARKS, 'minScore'));
+  if (drill.pass) body.push(tx('h3', 'drill.passMark'), pick(passMarks(drill), 'minScore'));
+  if (drill.sheet) { drawSheet(); body.push(sheetBox); }
   const dlg = h('dialog', { class: 'dialog drill-dialog', 'aria-labelledby': 'drillDlgTitle' }, h('form', { method: 'dialog' }, ...body,
     h('div', { class: 'dialog-actions' }, tx('button', 'common.cancel', null, { value: '' }), tx('button', 'drill.go', null, { value: 'ok', class: 'go' }))));
   document.body.append(dlg);
@@ -57,7 +71,9 @@ export function drillOptions(drill, saved = {}) {
 const seconds = (s) => (s === null || s === undefined ? '—' : `${num(s, 2)} s`);
 // Noteikuma vērtība ekrānam: sekundes, skaitlis ar valodas decimālzīmi vai teksts.
 const shown = (x, as) => (as === 'seconds' ? seconds(x) : x && typeof x === 'object' ? num(x.num, x.digits) : String(x));
-const targetList = (list, sep) => list.map((x) => (typeof x === 'string' ? t(`drill.zone.${x}`) : t('target.n', { n: x }))).join(sep);
+const item = (x) => (typeof x !== 'string' ? t('target.n', { n: x }) : /^(dot-)?\d+$/.test(x) ? x.replace('dot-', '') : t(`drill.zone.${x}`));
+const targetList = (list, sep) => list.map(item).join(sep);
+const findText = (f) => (f.kind ? `${t(`drill.shade.${f.color}`)} ${t(`drill.shape.${f.kind}`)}` : t('drill.findNumber', { shade: t(`drill.shade.${f.color}`), n: f.number }));
 
 export class DrillView {
   constructor() {
@@ -84,6 +100,8 @@ export class DrillView {
     this.history = history;
     el('shooterGrid').before(this.bar, this.sheet);
     el('app').dataset.drill = d.id;
+    // Zonu lapas vingrinājumā logi punktus skaita un mērķi zīmē pēc lapas.
+    windows.forEach((s) => { s.sheet = d.sheet ? sheetById(d.sheet) : null; });
     this.run = new DrillRun({ drill: d, session, players, audio, onChange: () => this.render(), onDone: (s) => this._done(s) });
     this.run.players.forEach((p) => { if (!p.name) p.name = drill.duel ? t('person.n', { n: p.n }) : ''; });
     this.unnamed = players.map((p) => !p.name);
@@ -148,6 +166,7 @@ export class DrillView {
     if (drill.memory && phase === 'wait') parts.push(t('drill.order', { list: targetList(run.plan.order, ' → ') }));
     if (!run.note && phase === 'go') {
       if (drill.memory) parts.push(t('drill.recall'));
+      else if (run.plan.find) parts.push(t('drill.call', { list: findText(run.plan.find) }));
       else if (drill.rule === 'vieta') parts.push(t('drill.call', { list: targetList(run.plan.order, ' → ') }));
       else if (run.plan.order) parts.push(t('drill.order', { list: targetList(run.plan.order, ' → ') }));
       else if (run.plan.shoot) parts.push(t('drill.shoot', { list: targetList(run.plan.shoot, ', ') }));

@@ -95,6 +95,12 @@ Automātiski „OK/KĻŪDA” testi:
 
 `suite.cjs` grupas `score`, `bias`, `noise` un `ir` palaistas gan ar 0.13.0, gan 0.14.0. Punkti un nobīdes sakrīt, tātad saskarnes maiņa uztveršanu neietekmē. Kļūdas K1–K6 paliek.
 
+### Zonu lapu vingrinājumi (0.37.0), jāpārbauda praksē
+
+1. Izdrukā lapu, ko nosauc izvēles logs, A4 100% mērogā.
+2. Šauj katrā zonā un salīdzini punktus ar lapu (silueta A/C/D, ķīlnieks, sektoru dubultā un trīskāršā josla).
+3. Pārbaudi, vai uz tumšajām figūrām lāzera punktu uztver tikpat labi kā uz gaišā fona, ar abām kamerām.
+
 ### Vingrinājumi un dueļi (0.32.0)
 
 `drilli-logika.mjs` pārbauda shēmu, rezultātus un neizšķirtus; `drilli.cjs` iziet visus 14 jaunos veidus no starta līdz rezultātam ar imitētu kameru, arī telefona izmēros un abās valodās. Ar īstu aprīkojumu jāpārbauda: signāla skaļums, priekšlaicīga šāviena pamanīšana, 2–4 lapas vienas kameras skatā, reakcijas laika ticamība.

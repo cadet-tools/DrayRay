@@ -41,9 +41,9 @@ function table(people, scored) {
 }
 
 // Mērķi blakus un zem tiem tabula: to rāda pēc sērijas un vēsturē.
-export function compareView(people, scored) {
+export function compareView(people, scored, sheet = null) {
   const targets = people.map((p) => {
-    const svg = targetSvg(TARGET_CONFIG, '');
+    const svg = targetSvg(TARGET_CONFIG, '', sheet);
     svg.setShots(p.shots, { connect: scored });
     return h('figure', {}, svg, h('figcaption', {}, p.name));
   });

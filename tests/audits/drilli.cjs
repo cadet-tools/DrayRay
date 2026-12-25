@@ -8,7 +8,20 @@ const URL = `http://127.0.0.1:${port}/`;
 // Četras lapas blakus.
 const PLACES = [0, 1, 2, 3].map((i) => ({ x: 20 + i * 315, y: 60, w: 290 }));
 
-async function open(b, { sheets = 2, vp = { width: 1366, height: 768 }, lang, device } = {}) {
+// Zonu lapu attēli no īstās drukas lapas (targets/generator.html), lai kamera redz to pašu, ko drukā.
+async function printed(c, id, n) {
+  const p = await c.newPage();
+  await p.setViewportSize({ width: 1000, height: 1300 }); // šaurā logā lapa būtu samazināta
+  await p.goto(`${URL}targets/generator.html?t=${id}&n=${n}`);
+  await p.waitForSelector('.sheet image');
+  await p.addStyleTag({ content: '.bar{display:none}' }); // josla citādi aizsedz augšējos marķierus
+  await p.waitForTimeout(400);
+  const list = [];
+  for (const node of await p.$$('.sheet')) list.push(`data:image/png;base64,${(await node.screenshot()).toString('base64')}`);
+  await p.close();
+  return list;
+}
+async function open(b, { sheets = 2, art, vp = { width: 1366, height: 768 }, lang, device } = {}) {
   const c = await L.ctx(b, vp, device);
   await c.addInitScript(() => { if (!localStorage.getItem('dryray_settings_v1')) localStorage.setItem('dryray_settings_v1', JSON.stringify({ role: 'solo', setup: {} })); });
   const p = await c.newPage();
@@ -18,7 +31,9 @@ async function open(b, { sheets = 2, vp = { width: 1366, height: 768 }, lang, de
   await p.goto(URL);
   await p.waitForSelector('#intro', { state: 'detached' });
   await p.waitForFunction(() => window.cv && window.cv.Mat, null, { timeout: 40000 });
-  await p.evaluate(([u, pos]) => window.__sim.load(u, pos), [L.sheets.slice(0, sheets), PLACES.slice(0, sheets)]);
+  const images = art ? await printed(c, art, sheets) : L.sheets.slice(0, sheets);
+  await p.bringToFront();
+  await p.evaluate(([u, pos]) => window.__sim.load(u, pos), [images, PLACES.slice(0, sheets)]);
   // Signāls vienmēr pēc īsākā brīža, secība un šaujamie — zināmi.
   await p.evaluate(() => { Math.random = () => 0; });
   if (lang) await L.lang(p, lang);
@@ -47,6 +62,8 @@ const go = async (p) => { await p.click('#drillStart'); await phase(p, 'go'); aw
 // Šāviens k-tajā lapā; dx/dy mm no centra.
 const shot = (p, k, dx = 0, dy = 0) => p.evaluate(([n, x, y]) => window.__sim.shot(n, 105 + x, 148.5 + y), [k, dx, dy]);
 // Vienlaicīgi punkti divās lapās nav iespējami (viens imitētais punkts), tāpēc šauj pēc kārtas.
+// Šāviens lapas koordinātēs (mm).
+const at = (p, k, x, y) => shot(p, k, x - 105, y - 148.5);
 async function volley(p, shots) { for (const x of shots) await shot(p, ...x); }
 async function done(p) {
   await p.waitForSelector('#app[data-drill-done] #drillResult h2', { timeout: 40000 });
@@ -307,13 +324,184 @@ const G = {
     ok('precizitātes sērijas paliek pieejamas', !(await p.isDisabled('#exList [data-ex=p5]')));
     noErrors(p);
   },
+  async zonas(b) {
+    const p = await open(b, { sheets: 1, art: 'silhouette-zones' });
+    await p.evaluate(() => { location.hash = '#/vingrinajumi'; });
+    await p.click('#exList [data-ex=zones]');
+    ok('dialogs pasaka, kura lapa jāizdrukā', /Siluets ar A, C, D zonām/.test(await text(p, '.drill-sheet')) && /t=silhouette-zones&n=1/.test(await p.$eval('.drill-sheet a', (a) => a.href)), await text(p, '.drill-sheet'));
+    await p.click('.drill-dialog button[value=ok]'); await p.click('#safetyOk');
+    await p.waitForFunction(() => document.querySelector('#drillStart') && !document.querySelector('#drillStart').disabled, null, { timeout: 30000 });
+    await go(p);
+    await p.click('#feedHead [data-feed=graphic]');
+    await p.waitForSelector('.live-target:not(.hidden) polygon');
+    ok('„Grafiskais” rāda to pašu lapu', !(await p.$('.live-target:not(.hidden) .dt-ring')));
+    for (const [x, y] of [[105, 180], [68, 167], [43, 167], [105, 80], [20, 100]]) await at(p, 0, x, y);
+    await p.screenshot({ path: 'shots/zonas-rezultats-gaida.png' });
+    const r = await done(p);
+    ok('punkti pēc zonām: A 5, C 3, D 1, galvas A 5, garām 0', r.head === '14 punkti, šāvieni: 5', r);
+    ok('vēsturē zonu punkti', (await history(p))[0].shots.map((x) => x.score).join() === '5,3,1,5,0');
+    await p.screenshot({ path: 'shots/zonas-rezultats.png', fullPage: true });
+    await p.evaluate(() => { location.hash = '#/progress'; });
+    await p.click('.hist-item summary');
+    await p.waitForSelector('.hist-item svg.dtarget polygon');
+    ok('vēsture rāda lapas zīmējumu un 14 no 25', (await text(p, '.hist-item summary b')) === '14 / 25', await text(p, '.hist-item summary b'));
+    await p.locator('.hist-item').screenshot({ path: 'shots/zonas-vesture.png' });
+    noErrors(p);
+  },
+  async kvalifikacija(b) {
+    const p = await open(b, { sheets: 1, art: 'qualification' });
+    await begin(p, 'qualification', { mark: 35 }); await go(p);
+    for (let i = 0; i < 10; i++) await at(p, 0, i % 2 ? 105 : 110, i % 2 ? 180 : 80);
+    const r = await done(p);
+    ok('kvalifikācija: 50 punkti, ieskaitīts', r.head === 'Ieskaitīts (vajag 35)' && r.big === '50', r);
+    noErrors(p);
+  },
+  async apli(b) {
+    const p = await open(b, { sheets: 1, art: 'silhouette-circles' });
+    await begin(p, 'circles'); await go(p);
+    for (const [x, y] of [[105, 152], [105, 80], [70, 180], [45, 190], [105, 152]]) await at(p, 0, x, y);
+    ok('apļi uz silueta: 5+5+3+1+5', (await done(p)).head === '19 punkti, šāvieni: 5');
+    await begin(p, 'double-head'); await go(p);
+    ok('pasaka secību ar vietu nosaukumiem', (await text(p, '.drill-message')).includes('Secība: krūtis → krūtis → galva'), await text(p, '.drill-message'));
+    for (const [x, y] of [[105, 80], [105, 152], [110, 152], [105, 80]]) await at(p, 0, x, y);
+    const r = await done(p);
+    ok('2 krūtīs, 1 galvā: izpildīts, 1 kļūda', r.head === 'Uzdevums izpildīts' && r.rows[0][2] === '1', r);
+    noErrors(p);
+  },
+  async siluetuduelis(b) {
+    const p = await open(b, { art: 'silhouette-circles' });
+    await begin(p, 'duel-double', { players: 2 }); await go(p);
+    for (const [x, y] of [[105, 152], [105, 152], [105, 80]]) await at(p, 1, x, y);
+    ok('silueta duelis: uzvar, kurš izpildīja', (await done(p)).head === 'Uzvar Dalībnieks 2');
+    noErrors(p);
+  },
+  async kilnieks(b) {
+    const p = await open(b, { sheets: 1, art: 'hostage' });
+    await begin(p, 'hostage'); await go(p);
+    for (const [x, y] of [[80, 97], [132, 111], [68, 160]]) await at(p, 0, x, y);
+    const r = await done(p);
+    ok('ķīlnieks: trāpījums ķīlniekā ir rezultātā', r.head === 'Trāpīts ķīlniekā: 1' && r.rows[0][1] === '10' && r.rows[0][2] === '1', r);
+    await p.screenshot({ path: 'shots/kilnieks.png', fullPage: true });
+    await begin(p, 'hostage-head');
+    await p.click('#drillStart');
+    for (let n = 1; n <= 5; n++) {
+      await p.waitForFunction((x) => document.querySelector('.drill-message').dataset.phase === 'go' && document.querySelector('.drill-message').textContent.includes(`${x} no 5`), n);
+      await settle(p);
+      await at(p, 0, 80, 97);
+    }
+    const h = await done(p);
+    ok('ķīlnieks, galva: 5 no 5', h.rows[0].at(-1) === '5/5', h);
+    noErrors(p);
+  },
+  async kilniekaduelis(b) {
+    const p = await open(b, { art: 'hostage' });
+    await begin(p, 'duel-hostage', { players: 2 }); await go(p);
+    for (let i = 0; i < 3; i++) { await at(p, 0, i ? 80 : 132, i ? 97 : 111); await at(p, 1, 60, 230); }
+    ok('ķīlnieka duelis: uzvar, kurš netrāpīja ķīlniekā', (await done(p)).head === 'Uzvar Dalībnieks 2');
+    noErrors(p);
+  },
+  async galva(b) {
+    const p = await open(b, { sheets: 1, art: 'silhouette-zones' });
+    await begin(p, 'head-only');
+    await p.click('#drillStart');
+    for (let n = 1; n <= 5; n++) {
+      await p.waitForFunction((x) => document.querySelector('.drill-message').dataset.phase === 'go' && document.querySelector('.drill-message').textContent.includes(`${x} no 5`), n);
+      await settle(p);
+      await at(p, 0, 105, n === 5 ? 180 : 80);
+    }
+    const r = await done(p);
+    ok('galva pēc signāla: 4 no 5', r.rows[0].at(-1) === '4/5', r);
+    noErrors(p);
+  },
+  async figuras(b) {
+    const { SHEETS } = await import('../../app/src/targets/catalog.js');
+    const zones = SHEETS.find((s) => s.id === 'shapes').zones;
+    const mm = (z) => { const u = z.cx ?? (z.x !== undefined ? z.x + z.w / 2 : z.points.reduce((s, q) => s + q[0], 0) / z.points.length); const v = z.cy ?? (z.y !== undefined ? z.y + z.h / 2 : z.points.reduce((s, q) => s + q[1], 0) / z.points.length); return [12 + u * 186, 12 + v * 186]; };
+    const shade = { tumšie: 'dark', gaišie: 'light' };
+    const kind = { apļi: 'circle', kvadrāti: 'square', sešstūri: 'hexagon' };
+    const p = await open(b, { sheets: 1, art: 'shapes' });
+    await begin(p, 'find'); await go(p);
+    const task = (await text(p, '.drill-message')).split('Trāpi: ')[1];
+    const words = task.split(' ');
+    const wanted = zones.filter((z) => z.color === shade[words[0]] && (kind[words[1]] ? z.kind === kind[words[1]] : z.number === Number(words.at(-1))));
+    ok('pasaka, ko meklēt', wanted.length === 3, task);
+    for (const z of wanted) await at(p, 0, ...mm(z));
+    ok('atrodi un trāpi: izpildīts bez kļūdām', (await done(p)).head === 'Uzdevums izpildīts');
+    await begin(p, 'shape-order'); await go(p);
+    const names = { aplis: 'circle', kvadrāts: 'square', sešstūris: 'hexagon' };
+    const order = (await text(p, '.drill-message')).split('Secība: ')[1].split(' → ');
+    for (const name of order) await at(p, 0, ...mm(zones.find((z) => z.kind === names[name])));
+    ok('figūru secība izpildīta', (await done(p)).head === 'Uzdevums izpildīts', order);
+    noErrors(p);
+  },
+  async apluseciba(b) {
+    const DOTS = [[105, 74], [55, 121], [105, 121], [155, 121], [55, 168], [105, 168], [155, 168], [55, 215], [105, 215], [155, 215]];
+    const p = await open(b, { sheets: 1, art: 'dots' });
+    await begin(p, 'dots'); await go(p);
+    for (const q of DOTS) await at(p, 0, ...q);
+    ok('desmit apļi pēc kārtas', (await done(p)).head === 'Uzdevums izpildīts');
+    await begin(p, 'random-dots'); await go(p);
+    const order = (await text(p, '.drill-message')).split('Secība: ')[1].split(' → ').map(Number);
+    for (const n of order) await at(p, 0, ...DOTS[n - 1]);
+    ok('pieci nosaukti apļi', order.length === 5 && (await done(p)).head === 'Uzdevums izpildīts', order);
+    noErrors(p);
+  },
+  async sektori(b) {
+    // Cipara sektora vidus: rādiuss 30 mm (vienkāršs), 50,5 mm (trīskāršs).
+    const RING = [20, 1, 18, 4, 13, 6, 10, 15, 2, 17, 3, 19, 7, 16, 8, 11, 14, 9, 12, 5];
+    const spot = (n, r = 30) => { const a = (RING.indexOf(n) * 18 * Math.PI) / 180; return [105 + r * Math.sin(a), 148.5 - r * Math.cos(a)]; };
+    const p = await open(b, { sheets: 1, art: 'sectors' });
+    await begin(p, 'sectors'); await go(p);
+    for (const n of [1, 2, 3, 4, 5]) await at(p, 0, ...spot(n));
+    ok('ap disku: 1–5', (await done(p)).head === 'Uzdevums izpildīts');
+    await begin(p, 'countdown-301'); await go(p);
+    for (let i = 0; i < 5; i++) await at(p, 0, ...spot(20, 50.5));
+    ok('301: trīskāršais 20 ir 60', (await text(p, '.drill-board li span')) === 'Atlikuši 1', await text(p, '.drill-board li span'));
+    await at(p, 0, ...spot(1));
+    ok('301: tieši līdz nullei', (await done(p)).head === 'Laiks');
+    await p.screenshot({ path: 'shots/sektori.png', fullPage: true });
+    noErrors(p);
+  },
+  async duelis301(b) {
+    const p = await open(b, { art: 'sectors' });
+    await begin(p, 'duel-301', { players: 2 }); await go(p);
+    for (let i = 0; i < 5; i++) await at(p, 1, 105, 98);
+    await at(p, 1, 114.3, 120);
+    ok('301 duelis: uzvar, kurš pabeidz', (await done(p)).head === 'Uzvar Dalībnieks 2');
+    noErrors(p);
+  },
+  async lapas(b) {
+    for (const vp of [{ width: 390, height: 844 }, { width: 1366, height: 768 }]) {
+      for (const lang of ['lv', 'en']) {
+        const p = await open(b, { sheets: 1, art: 'hostage', vp, lang });
+        const name = `${vp.width} ${lang}`;
+        const wide = () => p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+        await p.evaluate(() => { location.hash = '#/vingrinajumi'; });
+        ok(`${name}: saraksts neiet pāri malai`, await wide() <= 0, await wide());
+        await p.click('#exList [data-ex=hostage]');
+        ok(`${name}: dialogā lapas nosaukums`, /Ķīlnieks|Hostage/.test(await text(p, '.drill-sheet p')));
+        await p.screenshot({ path: `shots/lapa-dialogs-${vp.width}-${lang}.png` });
+        await p.click('.drill-dialog button[value=ok]'); await p.click('#safetyOk');
+        await p.waitForFunction(() => document.querySelector('#drillStart') && !document.querySelector('#drillStart').disabled, null, { timeout: 30000 });
+        await go(p);
+        await at(p, 0, 80, 97);
+        await p.screenshot({ path: `shots/lapa-norise-${vp.width}-${lang}.png` });
+        for (const [x, y] of [[132, 111], [68, 160]]) await at(p, 0, x, y);
+        await done(p);
+        ok(`${name}: rezultāts neiet pāri malai`, await wide() <= 0, await wide());
+        await p.screenshot({ path: `shots/lapa-rezultats-${vp.width}-${lang}.png`, fullPage: true });
+        noErrors(p);
+        await p.context().close();
+      }
+    }
+  },
   async valodas(b) {
     for (const vp of [{ width: 1366, height: 768 }, { width: 390, height: 844 }]) {
       for (const lang of ['lv', 'en']) {
         const p = await open(b, { vp, lang });
         const name = `${vp.width} ${lang}`;
         await p.evaluate(() => { location.hash = '#/duelis'; });
-        ok(`${name}: „Duelis” rāda septiņus dueļus`, (await p.$$('#exList .ex-card')).length === 7);
+        ok(`${name}: „Duelis” rāda desmit dueļus`, (await p.$$('#exList .ex-card')).length === 10);
         const wide = () => p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
         ok(`${name}: saraksts neiet pāri malai`, await wide() <= 0, await wide());
         await p.screenshot({ path: `shots/drilli-saraksts-${vp.width}-${lang}.png` });

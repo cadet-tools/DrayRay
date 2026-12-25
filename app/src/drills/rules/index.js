@@ -19,6 +19,8 @@ import { izvele } from './izvele.js';
 import { vieta } from './vieta.js';
 import { serija } from './serija.js';
 import { atpakal } from './atpakal.js';
+import { figuras } from './figuras.js';
+import { kilnieks } from './kilnieks.js';
 import { hit } from '../zones.js';
 
 export const LAST = Number.MAX_SAFE_INTEGER;
@@ -34,5 +36,5 @@ const defaults = {
 };
 
 export const RULES = Object.fromEntries(
-  Object.entries({ punkti, atrums, jaukts, grupesana, seciba, izvele, vieta, serija, atpakal }).map(([id, rule]) => [id, { ...defaults, ...rule }])
+  Object.entries({ punkti, atrums, jaukts, grupesana, seciba, izvele, vieta, serija, atpakal, figuras, kilnieks }).map(([id, rule]) => [id, { ...defaults, ...rule }])
 );

@@ -25,7 +25,7 @@ const ok = (name, list) => { if (list.length) bad++; console.log(`${list.length 
   const used = new Set([...code.matchAll(isKey)].map((m) => m[1]));
   ok('visas lietotās atslēgas ir vārdnīcā', [...used].filter((k) => !T[k]));
   // Saliktas atslēgas: `cell.${solis}`, `${all|one}.poga`.
-  const dynamic = /^(cell|all|one|edu\.cell|task|about|level|shape|cat|lib|nav|who|ex|prep|wip|drill\.zone)\./;
+  const dynamic = /^(cell|all|one|edu\.cell|task|about|level|shape|cat|lib|nav|who|ex|prep|wip|drill\.(zone|shade|shape))\./;
   ok('vārdnīcā nav lieku atslēgu', keys.filter((k) => !used.has(k) && !dynamic.test(k)));
 
   // Teksti kodā ārpus vārdnīcas (komentāri neskaitās).

@@ -12,13 +12,18 @@ import { barChart, lineChart } from './charts.js';
 import { exerciseName } from './home.js';
 import { compareView } from './rounds.js';
 import { targetSvg } from './targetSvg.js';
+import { drill } from '../drills/catalog.js';
+import { sheetById } from '../targets/catalog.js';
+import { zoneMax } from '../targets/zoneHit.js';
 
 const PAGE = 20;
 const locale = () => (getLang() === 'lv' ? 'lv-LV' : 'en-GB');
 const when = (time) => new Date(time).toLocaleString(locale(), { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
 const day = (time) => new Date(time).toLocaleDateString(locale(), { day: '2-digit', month: '2-digit' });
 const name = (r) => (exercise(r.exercise) ? exerciseName(exercise(r.exercise), r.shots.length) : r.exercise);
-const max = (r) => r.shots.length * TARGET_CONFIG.rings;
+// Zonu lapas sērijām augstākais rezultāts un zīmējums nāk no lapas, ne no gredzeniem.
+const sheetOf = (r) => { const id = drill(r.exercise)?.sheet; return id ? sheetById(id) : null; };
+const max = (r) => r.shots.length * (sheetOf(r) ? zoneMax(sheetOf(r)) : TARGET_CONFIG.rings);
 const points = (r) => `${r.total} / ${max(r)}`;
 const percent = (r) => (r.total / max(r)) * 100;
 const average = (list) => (list.length ? list.reduce((s, x) => s + x, 0) / list.length : 0);
@@ -33,7 +38,7 @@ function details(r, all) {
   // Mērķi un tabulu veido tikai tad, kad sēriju atver.
   node.addEventListener('toggle', () => {
     if (!node.open || node.children.length > 1) return;
-    const svg = targetSvg(TARGET_CONFIG, '');
+    const svg = targetSvg(TARGET_CONFIG, '', sheetOf(r));
     const rows = [];
     const highlight = (i) => {
       svg.highlight(i);
@@ -58,7 +63,7 @@ function details(r, all) {
     for (const x of all) if (r.set && x.set === r.set) set.set(x.participant, x);
     if (set.size > 1) {
       const people = [...set.values()].sort((a, b) => a.participant - b.participant).map((x) => ({ name: person(x), shots: x.shots }));
-      node.append(h('h3', {}, t('hist.compare')), compareView(people, true));
+      node.append(h('h3', {}, t('hist.compare')), compareView(people, true, sheetOf(r)));
     }
   });
   return node;
@@ -100,7 +105,7 @@ function analysis(list) {
   const days = Array.from({ length: 14 }, (_, i) => new Date(today.getFullYear(), today.getMonth(), today.getDate() - 13 + i));
   charts.push(barChart(t('hist.chartDays'), days.map((d) => ({ label: day(d), value: list.filter((r) => new Date(r.time).toDateString() === d.toDateString()).length })), { every: 3 }));
   charts.push(barChart(t('hist.chartHours'), ['hist.night', 'hist.morning', 'hist.day', 'hist.evening'].map((k, i) => ({ label: t(k), value: list.filter((r) => Math.floor(new Date(r.time).getHours() / 6) === i).length }))));
-  charts.push(barChart(t('hist.chartPoints'), Array.from({ length: TARGET_CONFIG.rings + 1 }, (_, p) => ({ label: String(p), value: shots.filter((s) => s.score === p).length }))));
+  charts.push(barChart(t('hist.chartPoints'), Array.from({ length: TARGET_CONFIG.rings + 1 }, (_, p) => ({ label: String(p), value: list.filter((r) => !sheetOf(r)).flatMap((r) => r.shots).filter((s) => s.score === p).length }))));
   return [tiles, ...charts];
 }
 

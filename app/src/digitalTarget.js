@@ -280,7 +280,8 @@ export function drawDigitalTarget(ctx, canvas, shots, config, options = {}) {
     showTotal = false,
     title = '',
     highlightIndex = -1,
-    showTraces = true
+    showTraces = true,
+    picture = null // zonu lapas zīmējums gredzenu vietā
   } = options;
 
   const layout = targetLayout(canvas, config);
@@ -290,8 +291,15 @@ export function drawDigitalTarget(ctx, canvas, shots, config, options = {}) {
   ctx.fillStyle = '#1a1f1e';
   ctx.fillRect(0, 0, W, Hh);
 
-  drawPageSheet(ctx, layout, config);
-  drawHitRings(ctx, layout, config, shots, highlightIndex);
+  if (picture) {
+    const { ox, oy, drawW, drawH, pageOx, pageOy, pageW, pageH } = layout;
+    ctx.fillStyle = '#b8b8b8';
+    ctx.fillRect(ox, oy, drawW, drawH);
+    if (picture.complete && picture.naturalWidth) ctx.drawImage(picture, pageOx, pageOy, pageW, pageH);
+  } else {
+    drawPageSheet(ctx, layout, config);
+    drawHitRings(ctx, layout, config, shots, highlightIndex);
+  }
 
   if (showTraces) drawShotTraces(ctx, shots, toPx, { highlightIndex });
 

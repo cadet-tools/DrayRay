@@ -88,7 +88,7 @@ const G = {
       await p.evaluate(() => { location.hash = '#/merki'; }); await p.waitForSelector('.lib-card');
       ok(`${width}: mērķu kartītes`, (await p.$$('.lib-card')).length === SHEETS);
       ok(`${width}: komplekts pa 4; vadības lapa 1`, await p.$$eval('.lib-card .lib-print', (e) => e.map((a) => new URL(a.href).searchParams.get('n')).join()) === '4,4,4,4,4,4,4,4,4,1');
-      ok(`${width}: nepabeigtās zonas atzīmētas`, (await p.$$('.lib-card .wip')).length === ZONED);
+      ok(`${width}: zonu lapām ir paskaidrojums, „Izstrādē” vairs nav`, (await p.$$('.lib-card .wip')).length === 0 && (await p.$$('.lib-card .lib-note')).length === ZONED + 1);
       await p.click('.lib-copies [data-v="2"]');
       ok(`${width}: lapu skaitu var mainīt`, /n=2/.test(await p.$eval('.lib-card .lib-print', (a) => a.href)));
       await p.selectOption('#libExercise', 'speed');

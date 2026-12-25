@@ -18,8 +18,8 @@ Rindas ir izpildes secībā, ne numuru secībā; posmu numurus un uzdevumu failu
 | 8 | Trāpījumi ap mērķi (skat. zemāk) | Nav sākts; kārtu nosaka Jānis |
 | 9 | 03 [Savienojums starp ierīcēm](uzdevumi/03_savienojums.md), arī „Savienot ar datoru”, dalībnieka telefons un QR dalībnieku anketa | **Sākts**: 03.a–03.c apvienoti (0.24.0–0.27.0), telefonu kā kameru Jānis pārbaudīja praksē 2026-12-25; 03.d dalībnieka telefons (0.28.0) gaida apvienošanu un pārbaudi; 03.e un 03.f nav sākti; L1–L5 apstiprināti 2026-12-24 ([koncepcija](uzdevumi/03_savienojums.md)) |
 | 10 | 04 [Google konts un sinhronizācija](uzdevumi/04_google_progress.md) | Nav sākts (vajag Jāņa Google OAuth klientu) |
-| 11 | 05 [Vingrinājumi un dueļi](uzdevumi/05_vingrinajumi_duelji.md) | **0.32.0 gaida apvienošanu un pārbaudi**: vingrinājumi un dueļi individuālajā vidē pie vienas kameras; vadītāja nodarbībā un ar vairākām kamerām vēl nav. 0.35.0 (atsevišķs zars) pievieno [05.b](uzdevumi/05_vingrinajumi_duelji.md) daļu, kam pietiek ar apļu mērķi; siluetu un figūru uzdevumi gaida mērķu lapas |
-| — | Mērķu bibliotēka un vadības lapa (Jāņa prasība 2026-12-25) | **0.36.0 gaida apvienošanu un pārbaudi ar izdrukātām lapām**; zonu punkti vēl netiek skaitīti |
+| 11 | 05 [Vingrinājumi un dueļi](uzdevumi/05_vingrinajumi_duelji.md) | **0.32.0 gaida apvienošanu un pārbaudi**: vingrinājumi un dueļi individuālajā vidē pie vienas kameras; vadītāja nodarbībā un ar vairākām kamerām vēl nav. 0.35.0 un 0.37.0 (atsevišķs zars) pievieno [05.b](uzdevumi/05_vingrinajumi_duelji.md) taktiskos, precizitātes un spēļu uzdevumus, arī uz zonu lapām |
+| — | Mērķu bibliotēka un vadības lapa (Jāņa prasība 2026-12-25) | **0.36.0 gaida apvienošanu un pārbaudi ar izdrukātām lapām**; zonu punktus skaita vingrinājumi (0.37.0) |
 | 12 | 06 [Trases un taktiskie uzdevumi](uzdevumi/06_trases.md) | Nav sākts |
 | 13 | 07 [DRYRAY Studio](uzdevumi/07_studio.md) | Nav sākts |
 | 14 | 08 [Izaicinājumi un pamatkurss](uzdevumi/08_izaicinajumi_kurss.md) | Nav sākts |
@@ -135,13 +135,13 @@ Sīkāk [05. uzdevumā](uzdevumi/05_vingrinajumi_duelji.md).
 | Prasība | Stāvoklis |
 |---|---|
 | Individuālie veidi un seši dueļi | PR 29 |
-| Taktiskie vingrinājumi ar laiku un signālu (piemēram, pēc signāla trāpīt norādītajā vietā) | Būvē |
+| Taktiskie vingrinājumi ar laiku un signālu (piemēram, pēc signāla trāpīt norādītajā vietā) | Uzbūvēts zarā (0.35.0, 0.37.0); gaida apvienošanu un pārbaudi |
 | Precizitātes vingrinājumi obligāti paliek | PR 29 |
-| Visi ieteiktie (silueti, ķīlnieks, galva, figūras ar cipariem, punkti 1–10, sektoru disks, vadības lapa) un vēl varianti taktikai, precizitātei un spēlēm | Būvē |
+| Visi ieteiktie (silueti, ķīlnieks, galva, figūras ar cipariem, punkti 1–10, sektoru disks, vadības lapa) un vēl varianti taktikai, precizitātei un spēlēm | Uzbūvēts zarā (0.37.0), vadības lapa mērķu bibliotēkas zarā; gaida apvienošanu un pārbaudi ar izdrukātām lapām |
 | Šie uzdevumi arī individuālajā profilā | Būvē |
 | Vingrinājumi vadītāja nodarbībā | Prasīts |
 
-| Arhitektūrā var pievienot jaunus mērķus un vingrinājumus, lai jaunas Jāņa idejas var ielikt bez konfliktiem ([prasība](DRYRAY_ARCHITECTURE.md#mērķu-un-vingrinājumu-paplašināmība)) | Prasīts; PR 29 vingrinājumi jau ir aprakstīti kā dati, mērķu katalogs top |
+| Arhitektūrā var pievienot jaunus mērķus un vingrinājumus, lai jaunas Jāņa idejas var ielikt bez konfliktiem ([prasība](DRYRAY_ARCHITECTURE.md#mērķu-un-vingrinājumu-paplašināmība)) | Uzbūvēts zarā: vingrinājumi, noteikumi un mērķu lapas ir dati atsevišķos failos |
 
 ### E. Projektors un monitors (2026-12-25)
 

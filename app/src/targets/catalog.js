@@ -2,7 +2,7 @@
 // Zīmē sheet.js. Zonas ir dzinēja koordinātēs: u = (x_mm - 12) / 186, v = (y_mm - 12) / 186.
 // Zona: { id, shape: 'circle' (cx, cy, r) | 'rect' (x, y, w, h) | 'poly' (points), score, label, color, kind, number, noShoot }.
 // Pirmā zona, kurā ir punkts, uzvar.
-// scoring: 'rings' programma punktus skaita jau tagad; 'zones' zonu punktus vēl neskaita; 'control' vada treniņu.
+// scoring: 'rings' punktus skaita pēc gredzeniem; 'zones' pēc zonām vingrinājumos, kas nosauc šo lapu; 'control' vada treniņu.
 import { TARGET_CONFIG } from '../config.js';
 
 const CX = 105, CY = 148.5;

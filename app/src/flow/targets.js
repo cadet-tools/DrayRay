@@ -12,9 +12,10 @@ const SETS = TARGET_CONFIG.targets.length;
 // Izvēles paliek, kamēr programma atvērta.
 const chosen = { copies: SETS, exercise: 'p5', sheet: null };
 
-// Ieteikumā ir tikai lapas, kurām programma punktus skaita pareizi (pēc gredzeniem).
+// Vingrinājums ar savu zonu lapu iesaka to; pārējiem lapas, ko vērtē pēc gredzeniem.
 const recommended = (id) => {
   const d = drill(id);
+  if (d?.sheet) return d.sheet;
   return d && (d.rule === 'atrums' || d.rule === 'jaukts' || d.id === 'timed') ? 'silhouette-rings' : 'rings';
 };
 // Cik dažādu mērķu vingrinājumam vajag: duelī pa vienam dalībniekam (2–4).
@@ -63,7 +64,7 @@ export function targetsView() {
 
     const card = (sheet) => h('li', { class: 'lib-card', 'data-sheet': sheet.id }, preview(sheet),
       h('h3', {}, name(sheet)), h('p', {}, sheet.about[getLang()]),
-      sheet.scoring === 'zones' ? h('p', { class: 'lib-note' }, tx('span', 'common.wip', null, { class: 'wip' }), ' ', tx('span', 'lib.zonesWip')) : null,
+      sheet.scoring === 'zones' ? h('p', { class: 'lib-note' }, tx('span', 'lib.zonesNote')) : null,
       sheet.scoring === 'control' ? h('p', { class: 'lib-note' }, tx('span', 'lib.controlNote')) : null,
       printLink(sheet));
 

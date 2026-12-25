@@ -1,5 +1,5 @@
 // Taktiskie: signāls, laiks un konkrēta vieta. Siluetu uzdevumi nāk kopā ar mērķu bibliotēkas lapām. Jaunu vingrinājumu pievieno šī faila saraksta beigās.
-import { make, text } from './make.js';
+import { make, sheet, text } from './make.js';
 
 export const tactical = [
   make('choice', text('Šaut / nešaut', 'Shoot / no-shoot'), text('Trāpi tikai pareizajos mērķos', 'Hit only the right targets'),
@@ -15,5 +15,19 @@ export const tactical = [
   make('six', text('Seši ātri', 'Six fast'), text('6 trāpījumi pēc iespējas ātrāk pēc signāla', '6 hits as fast as possible after the signal'),
     { group: 'tactical', shots: 6, start: 'nejauss', rule: 'atrums', timeLimit: 30 }),
   make('shot-clock', text('Šāviena pulkstenis', 'Shot clock'), text('5 šāvieni, katram ne vairāk kā 3 sekundes', '5 shots, no more than 3 seconds each'),
-    { group: 'tactical', start: 'nejauss', shotTime: 3, timeLimit: 30 })
+    { group: 'tactical', start: 'nejauss', shotTime: 3, timeLimit: 30 }),
+  make('double-head', text('2 krūtīs, 1 galvā', '2 chest, 1 head'), text('Pēc signāla divi šāvieni krūšu aplī, tad viens galvā', 'After the signal two shots in the chest circle, then one in the head'),
+    { group: 'tactical', shots: null, start: 'nejauss', rule: 'seciba', sequence: ['chest', 'chest', 'head'], timeLimit: 15, ...sheet('silhouette-circles') }),
+  make('head-only', text('Galva pēc signāla', 'Head on signal'), text('5 kārtas pa vienam šāvienam galvā', '5 rounds, one shot to the head'),
+    { group: 'tactical', shots: 1, rounds: 5, start: 'nejauss', rule: 'vieta', sequence: ['head'], timeLimit: 5, ...sheet('silhouette-zones') }),
+  make('hostage', text('Ķīlnieks', 'Hostage'), text('3 šāvieni uzbrucējā, ķīlnieku netrāpi', '3 shots on the attacker, do not hit the hostage'),
+    { group: 'tactical', shots: 3, start: 'nejauss', rule: 'kilnieks', timeLimit: 10, ...sheet('hostage') }),
+  make('hostage-head', text('Ķīlnieks: galva', 'Hostage: head'), text('5 kārtas pa vienam šāvienam uzbrucēja galvā', '5 rounds, one shot to the attacker’s head'),
+    { group: 'tactical', shots: 1, rounds: 5, start: 'nejauss', rule: 'vieta', sequence: ['head'], timeLimit: 5, ...sheet('hostage') }),
+  make('find', text('Atrodi un trāpi', 'Find and hit'), text('Trāpi visās figūrās, ko nosauc pēc signāla', 'Hit every shape that is called after the signal'),
+    { group: 'tactical', shots: null, start: 'nejauss', rule: 'figuras', timeLimit: 30, ...sheet('shapes') }),
+  make('shape-order', text('Figūru secība', 'Shape order'), text('Trāpi figūru veidus dotajā secībā', 'Hit the kinds of shape in the given order'),
+    { group: 'tactical', shots: null, start: 'nejauss', rule: 'seciba', sequence: 'nejauss', pool: ['circle', 'square', 'hexagon'], timeLimit: 30, ...sheet('shapes') }),
+  make('random-dots', text('Nejaušie apļi', 'Random dots'), text('Pieci nosaukti apļi pēc kārtas', 'Five called dots, one after another'),
+    { group: 'tactical', shots: null, start: 'nejauss', rule: 'seciba', sequence: 'nejauss', pool: Array.from({ length: 10 }, (_, i) => `dot-${i + 1}`), picks: 5, timeLimit: 30, ...sheet('dots') })
 ];

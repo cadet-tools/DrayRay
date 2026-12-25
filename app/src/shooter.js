@@ -6,6 +6,8 @@ import { HitEngine } from './engine/hitEngine.js';
 import { targetRegion, unitRectInCamera } from './engine/geometry.js';
 import { scoreOf, groupStats, seriesSummary } from './scoring.js';
 import { drawDigitalTarget, drawShotTraces } from './digitalTarget.js';
+import { zoneAt } from './targets/zoneHit.js';
+import { sheetImage, strokeZones } from './targets/picture.js';
 import { icon } from './dom.js';
 import { confirmAction, toast } from './ui.js';
 import { num, onLang, put, putAttr, putRaw, t, translate } from './i18n.js';
@@ -616,7 +618,8 @@ export class Shooter {
   }
 
   _registerShot(u, v, now = performance.now(), prep = false) {
-    const score = scoreOf(u, v, this.settings);
+    // Vingrinājums ar zonu lapu (this.sheet) punktus ņem no zonas, citādi no gredzeniem.
+    const score = this.sheet ? zoneAt(this.sheet, u, v)?.score || 0 : scoreOf(u, v, this.settings);
     const shot = { u, v, score, time: 0, trace: [{ u, v, t: 0 }] };
     this._traceT0 = now;
     this._traceWindowUntil = now + TRACE_CAPTURE_MS;
@@ -1119,7 +1122,8 @@ export class Shooter {
     ctx.save();
     ctx.strokeStyle = this._accentRGBA(0.45);
     ctx.lineWidth = Math.max(1, this.canvas.width / 480);
-    for (let s = this.settings.rings; s >= 1; s--) {
+    if (this.sheet) strokeZones(ctx, this.sheet, (u, v) => this._unitToCanvas(u, v));
+    else for (let s = this.settings.rings; s >= 1; s--) {
       const rr = this.settings.ringStep * (this.settings.rings - s + 1);
       ctx.beginPath();
       for (let a = 0; a <= 48; a++) {
@@ -1339,7 +1343,7 @@ export class Shooter {
     this.stripEl.classList.add('hidden');
     // render() tiek saukts katrā kadrā; pārzīmē tikai tad, ja kaut kas mainījies.
     this._syncCanvasSize();
-    const key = [this.canvas.width, this.canvas.height, this.shots.length, this._highlightShot, this.showTraces, document.documentElement.lang].join('|');
+    const key = [this.canvas.width, this.canvas.height, this.shots.length, this._highlightShot, this.showTraces, document.documentElement.lang, this.sheet?.id].join('|');
     if (key === this._resultKey) return;
     if (!this._resultKey) this._renderCatalog();
     this._resultKey = key;
@@ -1347,7 +1351,9 @@ export class Shooter {
   }
 
   _drawResultTarget() {
+    const picture = this.sheet ? sheetImage(this.sheet, () => { this._resultKey = null; this.render(); }) : null;
     this._shotHitAreas = drawDigitalTarget(this.ctx, this.canvas, this.shots, this.settings, {
+      picture,
       showOrder: true,
       connect: true,
       showTotal: false,
