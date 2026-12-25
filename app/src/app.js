@@ -2,7 +2,7 @@
 import { TARGET_CONFIG } from './config.js';
 import { el, onChoice } from './dom.js';
 import { confirmAction, dialogOpen, setStatus, toast } from './ui.js';
-import { initLang, onLang, put, putRaw } from './i18n.js';
+import { initLang, onLang, put, putRaw, t } from './i18n.js';
 import { audio } from './audio.js';
 import { Session } from './session.js';
 import { Menu, STEPS } from './menu.js';
@@ -26,7 +26,8 @@ import { Editor } from './edu/editor.js';
 import { APP_VERSION } from './version.js';
 import { PREP_ROUTES, currentRoute, initShell, isPage, markRoute, playIntro, renderNav, urlFor } from './shell/shell.js';
 import { renderPage } from './shell/pages.js';
-import { onConnectChange, takeCode } from './flow/connect.js';
+import { onConnectChange, onPhoneCamera, takeCode } from './flow/connect.js';
+import { PHONE_CAMERA, listVideoInputs } from './camera.js';
 import { authChanged, onAuth, setAuthProvider } from './account/auth.js';
 import { GOOGLE_CLIENT_ID } from './account/config.js';
 import { googleProvider } from './account/google.js';
@@ -68,7 +69,8 @@ function persist() {
   const { shooterCount, cameraCount, shotCount, detectionMode, cameraProfile, deviceIds, names, exercise: ex, cameraLabels, distance, groupName } = state;
   saved.setup = {
     exercise: ex, distance, groupName, shooterCount, cameraCount, shotCount, detectionMode, cameraProfile,
-    deviceIds: Array.from(deviceIds, (id) => id || null),
+    // Telefona kamera pastāv tikai savienojuma laikā, tāpēc to nesaglabā.
+    deviceIds: Array.from(deviceIds, (id) => (id === PHONE_CAMERA ? null : id || null)),
     names: Array.from(names, (n) => n || ''),
     cameraLabels: Array.from(cameraLabels, (n) => n || '')
   };
@@ -276,6 +278,20 @@ const renderCameraPicks = cameraPicks({
   }
 });
 initFeed({ saved, store });
+// Savienots telefons kļūst par 1. kameru abās vidēs; atvienojot atgriežas iepriekšējā izvēle.
+let beforePhone = [null, ''];
+onPhoneCamera(async (on) => {
+  if (on) {
+    beforePhone = [state.deviceIds[0], state.cameraLabels[0]];
+    state.deviceIds[0] = PHONE_CAMERA;
+    state.cameraLabels[0] = t('conn.cameraName');
+  } else if (state.deviceIds[0] === PHONE_CAMERA) {
+    [state.deviceIds[0], state.cameraLabels[0]] = beforePhone;
+  }
+  state.devices = (await listVideoInputs()).filter((d) => d.deviceId);
+  menu.sync();
+  renderCameraPicks();
+});
 for (const button of document.querySelectorAll('[data-page-full]')) {
   button.classList.toggle('hidden', !document.fullscreenEnabled);
   button.addEventListener('click', () => { audio.click(); togglePageFull(); });
