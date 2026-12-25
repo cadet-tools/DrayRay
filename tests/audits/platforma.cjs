@@ -172,7 +172,7 @@ const G = {
     const p = await open(b, 'iestatijumi');
     const version = require('fs').readFileSync(`${__dirname}/../../app/src/version.js`, 'utf8').match(/APP_VERSION = '([^']+)'/)[1];
     const foot = await text(p, '#foot');
-    ok('kājenē izstrādātājs, versija un izstrādes paziņojums, bez autora vārda', /CADET\.LV/.test(foot) && foot.includes(`v${version}`) && /vēl nav gatavs lietošanai/.test(foot) && !/Eglis/.test(foot), foot);
+    ok('kājenē izstrādātājs, versija un izstrādes paziņojums, bez autora vārda', await p.getAttribute('#footDev img', 'alt') === 'CADET.LV' && foot.includes(`v${version}`) && /vēl nav gatavs lietošanai/.test(foot) && !/Eglis/.test(foot), foot);
     ok('izstrādātāja saite ir saziņas adrese', await p.getAttribute('#footDev', 'href') === 'mailto:cadet.latvia@gmail.com');
     ok('kājenes saite uz privātuma politiku', (await p.$$eval('#foot a[data-route]', (l) => l.map((a) => a.dataset.route))).join() === 'privatums');
     await p.evaluate(() => { location.hash = '#/par'; }); await page(p, 'par');

@@ -24,6 +24,7 @@ Stāvoklis 2026-12-22. Saraksta pilnīgumu pārbauda `tests/audits/licences.cjs`
 | OpenCV.js | Ielādē no `https://docs.opencv.org`, projektā nav | OpenCV | [Apache-2.0](https://opencv.org/license/) (no versijas 4.5.0) | Ja to iekļaus projektā, jāpievieno licences teksts un paziņojumi. [Publiskajā demonstrācijā](DRYRAY_DEMONSTRACIJA.md) ir kopija no `@techstark/opencv-js` ar licences tekstu `vendor/opencv-LICENSE.txt` |
 | Inter: `inter-latin-wght-normal.woff2`, `inter-latin-ext-wght-normal.woff2` | `app/assets/fonts/` | The Inter Project Authors | SIL OFL 1.1, teksts failā `LICENSE-Inter.txt` | Licences fails paliek blakus fontam; fontu nedrīkst pārdot atsevišķi |
 | Oswald: `oswald-latin-wght-normal.woff2`, `oswald-latin-ext-wght-normal.woff2` | `app/assets/fonts/` | The Oswald Project Authors | SIL OFL 1.1, teksts failā `LICENSE-Oswald.txt` | Tas pats |
+| CADET.LV logotips `cadet-lv.png` (Jāņa fails 2026-12-25, krāsas pielāgotas tumšam fonam) | `app/assets/` | CADET.LV | © CADET.LV | Kājenē pie „Izstrādātājs” |
 | Logotips `dryray-logo.png` un zīme `dr-mark.png` | `app/assets/` | Jānis Eglis | © Jānis Eglis | Nemaina rakstību, proporcijas un elementus |
 | Ikonas un uzdevumu simboli | `app/index.html`, `app/src/edu/boards.js`, SVG | Zīmēti šim projektam | Projekta īpašums | – |
 | Skaņas | `app/src/audio.js` | Rada programma; audio failu nav | Projekta īpašums | – |
