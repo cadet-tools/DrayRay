@@ -1,5 +1,6 @@
 // Vēsture un analīze („Mans progress” un vadītāja „Rezultāti”). Rāda tikai šajā ierīcē
 // saglabātās sērijas; visus skaitļus rēķina no tām.
+import { analysisView } from '../analysis/view.js';
 import { TARGET_CONFIG } from '../config.js';
 import { exercise } from '../exercises.js';
 import { getLang, num, t } from '../i18n.js';
@@ -52,7 +53,7 @@ function details(r, all) {
     replay.addEventListener('click', () => { chosen = -1; svg.setShots(r.shots, { traces: true, connect: true }); svg.querySelectorAll('.dt-shot').forEach((dot, i) => dot.addEventListener('click', () => pick(i))); svg.play(r.shots, (i) => rows.forEach((row, n) => row.classList.toggle('hi', n === i))); });
     const body = h('div', { class: 'hist-body' }, svg,
       h('table', { class: 'result-table' }, h('thead', {}, h('tr', {}, ...['score.shot', 'score.points', 'score.time'].map((k) => h('th', { scope: 'col' }, t(k))))), h('tbody', {}, ...rows)));
-    node.append(body, h('div', { class: 'hist-actions' }, replay));
+    node.append(body, h('div', { class: 'hist-actions' }, replay), analysisView(r.shots, { remember: !r.group }));
     // Kopā sāktās sērijas (duelis, maiņa): katram dalībniekam viena, jaunākā.
     const set = new Map();
     for (const x of all) if (r.set && x.set === r.set) set.set(x.participant, x);

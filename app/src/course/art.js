@@ -1,0 +1,115 @@
+// Apmācības zīmējumi: pašu veidoti SVG, bez svešiem attēliem. Teksta zīmējumos nav, lai nevajadzētu tulkot.
+const INK = 'url(#a-metal)', DARK = 'url(#a-steel)', CUT = '#0a0d0e';
+const lin = (id, stops, dir = 'x1="0" y1="0" x2="0" y2="1"') => `<linearGradient id="${id}" ${dir}>${stops.map(([o, c, a = 1]) => `<stop offset="${o}" stop-color="${c}" stop-opacity="${a}"/>`).join('')}</linearGradient>`;
+const rad = (id, stops) => `<radialGradient id="${id}">${stops.map(([o, c, a = 1]) => `<stop offset="${o}" stop-color="${c}" stop-opacity="${a}"/>`).join('')}</radialGradient>`;
+const DEFS = `<defs>${lin('a-metal', [[0, '#f6f8f7'], [0.5, '#c3ccca'], [1, '#7f8c8f']])}${lin('a-steel', [[0, '#aab5b7'], [1, '#4a585b']])}
+${lin('a-near', [[0, '#93a7ad'], [1, '#3f5056']], 'gradientUnits="userSpaceOnUse" x1="0" y1="100" x2="0" y2="350"')}${lin('a-far', [[0, '#4d6067'], [1, '#232e33']], 'gradientUnits="userSpaceOnUse" x1="0" y1="100" x2="0" y2="350"')}
+${lin('a-arm', [[0, '#c3d0d3'], [1, '#6b7d81']], 'gradientUnits="userSpaceOnUse" x1="0" y1="140" x2="0" y2="250"')}
+${rad('a-red', [[0, '#e10600', 0.55], [1, '#e10600', 0]])}${rad('a-green', [[0, '#35c486', 0.6], [1, '#35c486', 0]])}</defs>`;
+// Fona režģis un tēmēkļa loks: vienots zīmējumu rāmis.
+const grid = (w, h, x = 0, y = 0) => `<g stroke="#f3f4f0" stroke-opacity=".05">${Array.from({ length: Math.ceil(w / 28) }, (_, i) => `<path d="M${x + i * 28 + 14} ${y}v${h}"/>`).join('')}${Array.from({ length: Math.ceil(h / 28) }, (_, i) => `<path d="M${x} ${y + i * 28 + 14}h${w}"/>`).join('')}</g>`;
+
+// Karabīne no sāna, stobrs pa labi. Koordinātes 600 x 200.
+const CARBINE = `
+<path fill="${DARK}" d="M14 58 L44 54 L120 60 L150 62 L150 92 L112 96 L60 128 Q52 134 40 132 L18 128 Q12 126 12 118 Z"/>
+<path fill="${CUT}" d="M46 86 L96 80 L100 88 L52 112 Z"/>
+<rect x="148" y="66" width="42" height="20" fill="${DARK}"/>
+<path fill="${INK}" d="M186 56 L326 56 L332 62 L332 98 L292 102 L286 114 L206 114 L196 102 L186 98 Z"/>
+<path fill="${DARK}" d="M205 108 L238 108 L222 166 Q219 176 208 174 L190 170 Q182 167 186 157 Z"/>
+<path fill="none" stroke="${INK}" stroke-width="5" d="M236 112 Q240 138 262 138 L276 134 L278 114"/>
+<path fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round" d="M250 114 Q251 126 259 130"/>
+<path fill="${DARK}" d="M282 108 L320 104 Q322 146 344 180 L308 192 Q284 152 282 108 Z"/>
+<path fill="${INK}" d="M332 62 L462 62 L470 70 L470 90 L462 98 L332 98 Z"/>
+<g fill="${CUT}"><rect x="346" y="72" width="20" height="9" rx="4"/><rect x="376" y="72" width="20" height="9" rx="4"/><rect x="406" y="72" width="20" height="9" rx="4"/><rect x="436" y="72" width="20" height="9" rx="4"/></g>
+<rect x="470" y="74" width="86" height="11" fill="${DARK}"/>
+<rect x="556" y="70" width="30" height="19" rx="2" fill="${INK}"/>
+<path fill="${DARK}" d="M488 74 L497 34 L505 34 L512 74 Z"/>
+<rect x="196" y="48" width="272" height="8" fill="${DARK}"/>
+<path fill="${INK}" d="M206 48 L212 30 L232 30 L236 48 Z"/>`;
+
+export const carbine = () => `<svg viewBox="0 0 600 240" aria-hidden="true">${DEFS}${grid(600, 240)}
+<ellipse cx="300" cy="120" rx="290" ry="110" fill="url(#a-red)" opacity=".6"/>
+<g fill="none" stroke="#e10600" stroke-opacity=".55" stroke-width="1.5"><circle cx="300" cy="120" r="108" stroke-dasharray="90 80"/><circle cx="300" cy="120" r="94" stroke-opacity=".25"/></g>
+<g transform="translate(0 20)" style="filter:drop-shadow(0 10px 8px #000a)">${CARBINE}</g>
+<path stroke="#ff6257" stroke-width="2" d="M590 99.5H600" style="filter:drop-shadow(0 0 6px #e10600)"/></svg>`;
+
+const limb = (d, width, colour) => `<path d="${d}" fill="none" stroke="#0a0d0e" stroke-width="${width + 6}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${colour}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const NEAR = 'url(#a-near)', FAR = 'url(#a-far)', BODY = 'url(#a-near)';
+
+// Septiņi pozīcijas elementi (tādā secībā, kā aprakstā) zīmējuma koordinātēs.
+export const STANCE_POINTS = [[322, 150], [184, 148], [256, 170], [204, 224], [268, 236], [222, 128], [132, 258]];
+
+// Šaušana no ceļa: aizmugurējais celis zemē, atbalsta rokas elkonis pie priekšējā ceļa.
+export function kneeling(done = 0, active = -1) {
+  const marks = STANCE_POINTS.map(([x, y], i) => {
+    const on = i < done;
+    return `<g data-point="${i}"><circle cx="${x}" cy="${y}" r="24" fill="url(#a-${on ? 'green' : 'red'})"/><circle cx="${x}" cy="${y}" r="${i === active ? 15 : 12}" fill="${on ? '#35c486' : '#e10600'}" stroke="#fff" stroke-opacity=".85" stroke-width="1.5"/><text x="${x}" y="${y + 5}" font-size="14" font-family="Oswald,sans-serif" text-anchor="middle" fill="${on ? '#04140d' : '#fff'}">${i + 1}</text></g>`;
+  }).join('');
+  return `<svg viewBox="40 80 380 280" aria-hidden="true">
+${DEFS}${grid(380, 280, 40, 80)}
+<circle cx="215" cy="210" r="132" fill="none" stroke="#e10600" stroke-opacity=".35" stroke-width="1.5" stroke-dasharray="70 46"/>
+<ellipse cx="190" cy="342" rx="160" ry="11" fill="#000" opacity=".55"/><path d="M50 348H410" stroke="#e10600" stroke-opacity=".5" stroke-width="1.5"/>
+${limb('M150 258 L268 244', 36, FAR)}${limb('M268 246 L270 326', 27, FAR)}${limb('M262 336 L304 336', 18, FAR)}
+
+${limb('M148 260 L178 326', 38, NEAR)}${limb('M176 330 L92 326', 27, NEAR)}${limb('M90 320 L74 340', 17, NEAR)}
+<path stroke="#0a0d0e" stroke-width="4" fill="${BODY}" d="M168 142 Q196 130 214 156 Q222 186 196 222 L170 276 Q146 290 126 272 Q118 254 132 232 L152 176 Q156 150 168 142 Z"/>
+<circle cx="214" cy="120" r="26" fill="${NEAR}" stroke="#0a0d0e" stroke-width="3"/>
+<path fill="${FAR}" d="M186 116 Q188 90 216 90 Q242 92 243 114 Z"/>
+<g transform="translate(174 114.3) scale(.37)">${CARBINE}</g>
+${limb('M204 168 L266 230 L320 160', 21, 'url(#a-arm)')}
+<circle cx="256" cy="166" r="11" fill="${NEAR}"/>
+${limb('M186 166 L204 220 L250 170', 23, NEAR)}
+<circle cx="321" cy="152" r="11" fill="${NEAR}"/>
+${marks}</svg>`;
+}
+
+// Mēlīte: plauksta cimdā uz roktura, rādītājpirksts uz mēlītes. Sarkanais punkts ir saskares vieta.
+export function finger(at) {
+  const tip = { tip: 133, pad: 147, deep: 170 }[at];
+  const part = (d, w) => `<path d="${d}" fill="none" stroke="#0a0d0e" stroke-width="${w + 5}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#7d9096" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  return `<svg viewBox="0 0 210 160" aria-hidden="true">${DEFS}
+<path fill="url(#a-steel)" d="M22 8 H206 V26 H178 L170 40 H30 Z"/><rect x="60" y="14" width="96" height="6" rx="3" fill="#0a0d0e"/>
+<path fill="url(#a-steel)" d="M64 40 H108 L88 150 Q86 158 76 156 L48 150 Q40 147 43 138 Z"/>
+<path fill="none" stroke="url(#a-steel)" stroke-width="6" d="M102 92 Q150 106 168 40"/>
+<path fill="none" stroke="#f6f8f7" stroke-width="8" stroke-linecap="round" d="M128 40 Q122 68 134 86"/>
+${part('M40 62 Q30 100 46 128', 30)}
+${part('M50 92 L96 98', 18)}${part('M46 112 L92 118', 18)}${part('M43 131 L86 137', 17)}
+${part(`M42 62 Q70 58 100 64 L${tip} 66`, 19)}
+<path stroke="#3f5056" stroke-width="2" stroke-linecap="round" d="M${tip - 22} 58 v16 M${tip - 50} 56 v16"/>
+<circle cx="126" cy="66" r="17" fill="url(#a-red)"/><circle cx="126" cy="66" r="6" fill="#e10600" stroke="#fff" stroke-width="1.5"/></svg>`;
+}
+
+// Tēmēkļu savietošana, kā materiālā: apaļais mērķeklis, grauds ar sargiem, grauda augša centrā.
+// Ass ir grauds; mērķis un mērķeklis nedaudz izplūduši. dx, dy = grauda nobīde no pareizās vietas.
+export function sights(dx = 0, dy = 0) {
+  return `<svg viewBox="0 0 200 200" aria-hidden="true">
+<defs>${rad('s-sky', [[0, '#ffffff'], [0.75, '#cfd6d2'], [1, '#8d999b']])}${rad('s-bull', [[0, '#566870'], [1, '#222c30']])}${lin('s-post', [[0, '#ff5a4f'], [1, '#b30500']])}</defs>
+<circle cx="100" cy="100" r="96" fill="none" stroke="#e10600" stroke-opacity=".5" stroke-width="1.5" stroke-dasharray="40 35"/>
+<circle cx="100" cy="100" r="88" fill="url(#s-sky)"/>
+<g style="filter:blur(1.8px)"><circle cx="100" cy="100" r="34" fill="url(#s-bull)"/><circle cx="100" cy="100" r="50" fill="none" stroke="#8d999b" stroke-opacity=".6" stroke-width="2"/><circle cx="100" cy="100" r="86" fill="none" stroke="#10161a" stroke-width="16"/></g>
+<path stroke="#566870" stroke-width="1.6" stroke-dasharray="6 5" d="M100 16 V184 M16 100 H184"/>
+<g transform="translate(${dx} ${dy})">
+<path fill="none" stroke="#050708" stroke-width="7" stroke-linecap="round" d="M78 142 Q76 114 56 98 M122 142 Q124 114 144 98"/>
+<path fill="#050708" d="M74 138 H126 V186 H74 Z"/>
+<rect x="92" y="100" width="16" height="40" rx="2" fill="url(#s-post)" style="filter:drop-shadow(0 0 5px #e10600)"/></g></svg>`;
+}
+
+// Elpošanas līkne, kā materiālā. Uzraksti nāk no izsaucēja (abās valodās).
+export function breath({ inhale, exhale, pause, hold, trigger, shot }) {
+  const text = (x, y, s, fill = '#a9b3b0', size = 11) => `<rect x="${x - s.length * size * 0.29 - 3}" y="${y - size}" width="${s.length * size * 0.58 + 6}" height="${size + 5}" rx="4" fill="#0a0d0e" opacity=".88"/><text x="${x}" y="${y}" text-anchor="middle" font-size="${size}" font-family="Inter,sans-serif" fill="${fill}">${s}</text>`;
+  const arrow = (x, y1, y2) => `<path stroke="#a9b3b0" stroke-width="1.5" fill="none" d="M${x} ${y1} V${y2} m-4 6 l4 -6 l4 6"/>`;
+  const wave = 'M4 112 C30 112 26 30 52 30 S74 112 100 112 S122 30 148 30 S170 112 196 112 H262 C288 112 284 30 310 30 S332 112 356 112';
+  return `<svg viewBox="0 0 360 190" aria-hidden="true">${DEFS}${grid(360, 190)}
+<defs>${lin('b-fill', [[0, '#35c486', 0.35], [1, '#35c486', 0]])}${lin('b-line', [[0, '#35c486'], [0.5, '#bdf0d8'], [1, '#35c486']], 'x1="0" y1="0" x2="1" y2="0"')}</defs>
+<path fill="url(#b-fill)" d="${wave} V130 H4 Z"/>
+<rect x="196" y="20" width="66" height="96" fill="#e10600" opacity=".13"/>
+<path fill="none" stroke="#35c486" stroke-opacity=".25" stroke-width="10" stroke-linecap="round" d="${wave}"/>
+<path fill="none" stroke="url(#b-line)" stroke-width="3" stroke-linecap="round" d="${wave}"/>
+<path stroke="#e10600" stroke-width="7" stroke-linecap="round" d="M196 112 H262" style="filter:drop-shadow(0 0 6px #e10600)"/>
+${text(26, 16, inhale)}${text(76, 16, exhale)}${text(122, 16, inhale)}${text(172, 16, exhale)}${text(286, 16, inhale)}${text(334, 16, exhale)}
+${text(229, 72, trigger, '#f3f4f0', 10)}
+${arrow(100, 134, 118)}${text(100, 150, pause)}
+${arrow(196, 134, 118)}${text(182, 172, hold)}
+${arrow(262, 134, 118)}${text(272, 150, shot, '#f3f4f0')}
+<circle cx="229" cy="112" r="20" fill="url(#a-green)"/><circle cx="229" cy="112" r="7" fill="#fff" stroke="#35c486" stroke-width="3"/></svg>`;
+}

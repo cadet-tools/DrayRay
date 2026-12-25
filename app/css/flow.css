@@ -790,3 +790,17 @@ html.phone #app[data-view=group] .shooter:not(:fullscreen) .phone-link{width:32p
 @media (prefers-reduced-motion:reduce){.p-mark::after,.p-mark svg,.p-center>*,.p-center button.go,.p-center .p-number,.p-line i,.p-safety li{animation:none!important}}
 .p-seats .p-mark::after,.p-seats .p-mark svg{animation:none!important;opacity:1}
 .p-seats .p-mark::after{display:none}
+
+/* Kļūdu analīze pēc trāpījumu grupas. */
+.analysis{width:100%;max-width:640px;min-width:0;flex:none;align-self:center;margin:10px 0 0;border:1px solid var(--line);background:var(--surface);padding:0 12px;text-align:left;overflow-wrap:break-word;white-space:normal}
+.analysis>summary{cursor:pointer;padding:10px 0;min-height:var(--btn-h)}
+.analysis>summary b{display:block}
+.an-label{display:block;color:var(--muted);font-size:12px}
+.analysis>p{margin:0 0 8px}
+.an-causes{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:6px}
+.an-causes li{border-left:3px solid var(--line-2);padding-left:10px}
+.an-causes b,.an-causes span{display:block}
+.an-causes span{color:var(--muted)}
+.an-hand{display:flex;gap:6px;margin:0 0 10px}
+.an-hand button{flex:1;min-width:0;min-height:var(--btn-h)}
+.compare-targets .analysis{font-size:13px}

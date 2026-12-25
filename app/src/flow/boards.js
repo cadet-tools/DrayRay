@@ -1,5 +1,6 @@
 // Dalībnieka telefons (posms 03.d): vadītāja dators katra dalībnieka logā rāda savu QR kodu, un telefons redz tikai
 // šī dalībnieka mērķi un trāpījumus. Dati iet tieši starp ierīcēm; kameru šeit nevajag.
+import { analysisView } from '../analysis/view.js';
 import { h } from '../shell/dom.js';
 import { el } from '../dom.js';
 import { num, put, putRaw } from '../i18n.js';
@@ -289,6 +290,8 @@ export function boardScreen(board, since, { live, action, note = null }) {
     if (board.name) putRaw(title, board.name); else put(title, 'person.n', { n: board.n });
     nodes.push(h('div', { class: 'board-head' }, title, board.scored ? h('b', {}, String(board.total)) : null));
     const first = board.count - board.shots.length + 1;
+    // Pēc sērijas uzreiz: kas, visticamāk, bija nepareizi.
+    if (board.state === 'stopped' && board.scored && board.shots.length) nodes.push(analysisView(board.shots.map(([u, v]) => ({ u, v }))));
     const shots = board.shots.map(([u, v, score, time], i) => ({ u, v, score, time, trace: (board.traces[i] || []).map(([tu, tv]) => ({ u: tu, v: tv, t: 0 })) }));
     const svg = targetSvg(TARGET_CONFIG, '');
     svg.setShots(shots, { connect: board.state === 'stopped', traces: board.traces.length > 0 });
