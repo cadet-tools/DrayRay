@@ -68,3 +68,6 @@ export function participantShell(body, action = null, { fullscreen = true } = {}
     h('div', { class: 'p-body' }, ...body.filter(Boolean)),
     h('footer', { class: 'p-foot' }, action, h('small', {}, 'CADET.LV · DRYRAY')));
 }
+
+// Izvēršama sadaļa: virsraksts izskatās kā poga ar bultiņu, lai var redzēt, ka to var atvērt.
+export const summary = (key) => h('summary', { class: 'sum-btn' }, text(key, 'span'), h('i', { class: 'chev', 'aria-hidden': 'true' }));

@@ -7,7 +7,7 @@ import { ICE_SERVERS, RELAY_URL } from '../connect/config.js';
 import { createRelay } from '../connect/relay.js';
 import { guestPair, hostPair, newSecret } from '../connect/pairing.js';
 import { createLink } from '../connect/link.js';
-import { button, deviceId, fullscreenButton, qr, status, text } from './connectUi.js';
+import { button, deviceId, fullscreenButton, qr, status, text, summary } from './connectUi.js';
 import { boardView, hasBoard, onBoardChange, takeBoardCode } from './boards.js';
 import { hasParticipant, onParticipantChange, participantView, takeRegisterCode } from './participant.js';
 
@@ -189,7 +189,7 @@ export function connectView() {
   if (step === 'preparing') return box(status('conn.preparing'), button('common.cancel', () => stop()));
   if (step === 'waiting') {
     return box(status('conn.scan'), qr(url),
-      h('details', {}, text('conn.address', 'summary'), h('code', { class: 'conn-url' }, url)), button('common.cancel', () => stop()));
+      h('details', {}, summary('conn.address'), h('code', { class: 'conn-url' }, url)), button('common.cancel', () => stop()));
   }
   if (step === 'ask') return box(status('conn.ask'), h('div', { class: 'conn-actions' }, button('conn.approve', () => approve?.(true), 'go'), button('conn.reject', () => approve?.(false))));
   if (step === 'connecting') return box(status('conn.connecting'), button('common.cancel', () => stop()));

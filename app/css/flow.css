@@ -714,7 +714,13 @@ body.qr-screen{display:flex;flex-direction:column;height:100vh;height:100dvh;mar
 .reg-who .reg-old{color:var(--warn)}
 .reg-list li > button{flex:none}
 .reg-settings{display:grid;gap:8px}
-.reg-settings summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
+.reg-settings[open] > .sum-btn{margin-bottom:4px}
+summary.sum-btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:var(--btn-h);padding:0 14px;list-style:none;cursor:pointer;font-weight:600;line-height:1.2;text-align:center}
+summary.sum-btn::-webkit-details-marker{display:none}
+summary.sum-btn:hover{--edge:var(--ink)}
+summary.sum-btn:focus-visible{outline:none;--edge:#fff;--w:3px}
+.sum-btn .chev{width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+details[open] > .sum-btn .chev{transform:translateY(2px) rotate(225deg)}
 .reg-settings > .field{margin-bottom:8px}
 .reg-box .field,.reg-form .field{display:grid;gap:4px;text-align:left}
 .board-dlg .reg-latest{list-style:none;margin:0;padding:0;font-size:14px}
