@@ -34,10 +34,14 @@ DRYRAY galvenā daļa ir treniņš. Izglītības sadaļa ir saglabāta, bet izv�
 
 ## 2. Izdrukā mērķus
 
-1. Atver **Izvēlne → Aprīkojums**, spied **Mērķi drukāšanai** un tad **Drukāt visus**.
+1. Atver **Izvēlne → Mērķu bibliotēka**. Izvēlies, cik lapu komplektā (1–4), un pie vajadzīgā mērķa spied **Drukāt**. Sadaļā **Komplekts vingrinājumam** programma iesaka mērķi izvēlētajam vingrinājumam.
 2. Izvēlies A4 un **100% mērogu**, bez pielāgošanas lapai.
 3. Katram dalībniekam vajag savu lapu: 1. dalībniekam „Mērķis 1”, otrajam „Mērķis 2”.
 4. Piestiprini lapu līdzeni. Visiem četriem stūru kodiem jābūt redzamiem.
+
+Programma punktus pagaidām skaita pēc 10 gredzeniem ap lapas centru, tāpēc precīzi rezultāti ir gredzenu mērķim un siluetam ar gredzeniem. Pārējo mērķu zonas vēl neskaita.
+
+**Vadības lapa.** Izdrukā to un novieto kamerai redzamā vietā, prom no mērķiem. Šāviens pa **SĀKT / APTURĒT** sāk vai aptur sēriju, pa **NOTĪRĪT** notīra rezultātu (tikai tad, kad sērija nenotiek). Vajag automātisko mērķa atrašanu. Individuālajā treniņā drošībai jābūt apstiprinātai.
 
 ## 3. Izvēlies, kas trenējas
 

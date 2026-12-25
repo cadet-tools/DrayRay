@@ -8,6 +8,7 @@ import { Shooter } from './shooter.js';
 import { audio } from './audio.js';
 import { runAutoCalibration } from './autoCalib.js';
 import { assignCameraSlots, assignTargets, usedCameraCount } from './assign.js';
+import { ControlWatch } from './control/controlSheet.js';
 
 export class Session {
   constructor(setup) {
@@ -61,6 +62,7 @@ export class Session {
     this.shooters = [];
     this.frameCount = 0;
     this.stopAnnounced = false;
+    this.control = setup.onControl ? new ControlWatch(this.settings, { onAction: setup.onControl, onFound: () => toast('control.found', 'ok') }) : null;
     this.groupCountdownToken = 0;
     this._running = false;
     this._closed = false;
@@ -471,6 +473,7 @@ export class Session {
     }
 
     for (const s of this.shooters) s.update();
+    if (this.control) for (const cam of this.cameras) this.control.update(cam);
 
     // Mērķis atrasts vai pazudis: statusu atjauno tikai tad, ja kāds stāvoklis mainījies.
     const states = this.shooters.map((s) => s.state + s.mode + s.camera.dark + s.targetProblem).join() + opencvState();

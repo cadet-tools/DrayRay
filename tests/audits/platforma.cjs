@@ -7,7 +7,7 @@ let bad = 0;
 const ok = (name, pass, info = '') => { if (!pass) bad++; console.log(`${pass ? 'OK  ' : 'KĻŪDA'} ${grp} | ${name}${pass ? '' : ' | ' + (typeof info === 'string' ? info : JSON.stringify(info))}`); };
 const base = `http://127.0.0.1:${port}/`;
 // Sānu izvēlnes adreses katrā vidē (maketi 14 un 19).
-const PROGRAM = ['savienot', 'kas', 'konts', 'iestatijumi', 'atbalsts', 'par'];
+const PROGRAM = ['merki', 'savienot', 'kas', 'konts', 'iestatijumi', 'atbalsts', 'par'];
 const NAV = {
   solo: ['', 'vingrinajumi', 'pamatkurss', 'progress', 'duelis', 'aprikojums', ...PROGRAM],
   instructor: ['', 'nodarbiba', 'vingrinajumi', 'dalibnieki', 'rezultati', 'aprikojums', 'drosiba', ...PROGRAM]

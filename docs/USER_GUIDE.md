@@ -36,10 +36,14 @@ The main part of DRYRAY is training. The education section is kept, but it is no
 
 ## 2. Print the targets
 
-1. Open **Menu → Equipment**, press **Print targets**, then **Print all**.
+1. Open **Menu → Target library**. Choose how many sheets a set has (1–4) and press **Print** under the target you need. **Set for an exercise** suggests a target for the chosen exercise.
 2. Choose A4 and **100% scale**, without fitting to the page.
 3. Each participant needs their own sheet: “Target 1” for participant 1, “Target 2” for participant 2.
 4. Attach the sheet so that it is flat. All four corner codes must be visible.
+
+The app currently scores by the 10 rings around the centre of the sheet, so results are exact for the ring target and the silhouette with rings. The zones of the other targets are not scored yet.
+
+**Control sheet.** Print it and put it in camera view, away from the targets. A shot on **START / STOP** starts or stops a series; a shot on **CLEAR** clears the result (only while no series is running). It needs automatic target detection. In individual training, safety has to be confirmed first.
 
 ## 3. Choose who is training
 

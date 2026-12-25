@@ -19,6 +19,7 @@ Rindas ir izpildes secībā, ne numuru secībā; posmu numurus un uzdevumu failu
 | 9 | 03 [Savienojums starp ierīcēm](uzdevumi/03_savienojums.md), arī „Savienot ar datoru”, dalībnieka telefons un QR dalībnieku anketa | **Sākts**: 03.a–03.c apvienoti (0.24.0–0.27.0), telefonu kā kameru Jānis pārbaudīja praksē 2026-12-25; 03.d dalībnieka telefons (0.28.0) gaida apvienošanu un pārbaudi; 03.e un 03.f nav sākti; L1–L5 apstiprināti 2026-12-24 ([koncepcija](uzdevumi/03_savienojums.md)) |
 | 10 | 04 [Google konts un sinhronizācija](uzdevumi/04_google_progress.md) | Nav sākts (vajag Jāņa Google OAuth klientu) |
 | 11 | 05 [Vingrinājumi un dueļi](uzdevumi/05_vingrinajumi_duelji.md) | **0.32.0 gaida apvienošanu un pārbaudi**: vingrinājumi un dueļi individuālajā vidē pie vienas kameras; vadītāja nodarbībā un ar vairākām kamerām vēl nav. 0.35.0 (atsevišķs zars) pievieno [05.b](uzdevumi/05_vingrinajumi_duelji.md) daļu, kam pietiek ar apļu mērķi; siluetu un figūru uzdevumi gaida mērķu lapas |
+| — | Mērķu bibliotēka un vadības lapa (Jāņa prasība 2026-12-25) | **0.36.0 gaida apvienošanu un pārbaudi ar izdrukātām lapām**; zonu punkti vēl netiek skaitīti |
 | 12 | 06 [Trases un taktiskie uzdevumi](uzdevumi/06_trases.md) | Nav sākts |
 | 13 | 07 [DRYRAY Studio](uzdevumi/07_studio.md) | Nav sākts |
 | 14 | 08 [Izaicinājumi un pamatkurss](uzdevumi/08_izaicinajumi_kurss.md) | Nav sākts |

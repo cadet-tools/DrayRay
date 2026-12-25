@@ -1,0 +1,150 @@
+// Mērķu bibliotēka, drukas lapas un vadības lapa ar IMITĒTU kameru (nav fiziska lāzera tests).
+// Lietojums: node merki.cjs <ports> <grupa>: katalogs, druka, biblioteka, vadiba
+const L = require('./lib.cjs');
+const [port, grp] = process.argv.slice(2);
+const url = (path) => `http://127.0.0.1:${port}/${path}`;
+let bad = 0;
+const ok = (name, pass, info = '') => { if (!pass) bad++; console.log(`${pass ? 'OK  ' : 'KĻŪDA'} ${grp} | ${name}${pass ? '' : ' | ' + (typeof info === 'string' ? info : JSON.stringify(info))}`); };
+
+async function page(b, vp, lang) {
+  const c = await L.ctx(b, vp);
+  if (lang) await c.addInitScript((l) => localStorage.setItem('dryray_lang', l), lang);
+  const p = await c.newPage();
+  p.setDefaultTimeout(15000);
+  p.errs = [];
+  p.on('pageerror', (e) => p.errs.push(e.message));
+  p.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) p.errs.push(m.text()); });
+  return p;
+}
+const noErrors = (p) => ok('nav JS kļūdu', !p.errs.length, p.errs);
+const wide = (p) => p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
+const SHEETS = 10; // ar vadības lapu
+const ZONED = 7;   // lapas, kuru zonu punktus programma vēl neskaita
+
+const G = {
+  async katalogs(b) {
+    const p = await page(b);
+    await p.goto(url('targets/generator.html')); await p.waitForSelector('.sheet');
+    const info = await p.evaluate(async () => {
+      const { SHEETS } = await import('../src/targets/catalog.js');
+      const A = 273 / 186;
+      const pts = (z) => (z.shape === 'poly' ? z.points : z.shape === 'rect' ? [[z.x, z.y], [z.x + z.w, z.y + z.h]] : [[z.cx - z.r, z.cy - z.r], [z.cx + z.r, z.cy + z.r]]);
+      return {
+        ids: SHEETS.map((s) => s.id),
+        outside: SHEETS.flatMap((s) => s.zones.filter((z) => pts(z).some(([u, v]) => !(u >= 0 && u <= 1 && v >= 0 && v <= A))).map((z) => `${s.id}/${z.id}`)),
+        doubled: SHEETS.filter((s) => new Set(s.zones.map((z) => z.id)).size !== s.zones.length).map((s) => s.id),
+        unnamed: SHEETS.filter((s) => ![s.name, s.about].every((x) => x.lv && x.en)).map((s) => s.id),
+        zoned: SHEETS.filter((s) => s.scoring === 'zones').length,
+        noShoot: SHEETS.find((s) => s.id === 'hostage').zones.filter((z) => z.noShoot && z.score === 0).length
+      };
+    });
+    ok('lapu nosaukumi neatkārtojas', info.ids.length === SHEETS && new Set(info.ids).size === SHEETS, info.ids);
+    ok('visas zonas ir mērķa rāmī', !info.outside.length, info.outside);
+    ok('zonu nosaukumi lapā neatkārtojas; teksti abās valodās', !info.doubled.length && !info.unnamed.length, info);
+    ok('ķīlniekam aizliegtās zonas dod 0', info.noShoot === 2 && info.zoned === ZONED, info);
+    noErrors(p);
+  },
+
+  async druka(b) {
+    const p = await page(b);
+    await p.goto(url('targets/generator.html')); await p.waitForSelector('.sheet');
+    const sheets = await p.$$eval('#sheetPick option', (o) => o.map((x) => x.value));
+    for (const id of sheets) {
+      await p.selectOption('#sheetPick', id);
+      const codes = await p.$$eval('.sheet', (e) => e.map((s) => s.querySelectorAll('.mwrap svg').length).join());
+      ok(`${id}: komplekta lapas ar 4 kodiem`, codes === (id === 'control' ? '4' : '4,4,4,4'), codes);
+    }
+    // Uz lapām nedrīkst būt sarkanā: web kameras režīmā to uztvertu kā lāzera punktu.
+    await p.addStyleTag({ content: '.bar{display:none}' });
+    for (const id of sheets) {
+      await p.selectOption('#sheetPick', id, { force: true });
+      await p.waitForTimeout(150);
+      const png = (await (await p.$('.sheet')).screenshot()).toString('base64');
+      const red = await p.evaluate(async (data) => {
+        const im = new Image(); im.src = 'data:image/png;base64,' + data; await im.decode();
+        const c = document.createElement('canvas'); c.width = im.width; c.height = im.height;
+        const x = c.getContext('2d'); x.drawImage(im, 0, 0);
+        const d = x.getImageData(0, 0, c.width, c.height).data;
+        let n = 0;
+        for (let i = 0; i < d.length; i += 4) if (d[i] - d[i + 1] > 30 && d[i] - d[i + 2] > 30) n++;
+        return n;
+      }, png);
+      ok(`${id}: lapā nav sarkanu laukumu`, red === 0, String(red));
+    }
+    await p.goto(url('targets/generator.html?t=hostage&n=2')); await p.waitForSelector('.sheet');
+    ok('adrese izvēlas mērķi un lapu skaitu', (await p.$$('.sheet')).length === 2 && await p.$eval('#sheetPick', (e) => e.value) === 'hostage');
+    const pdf = await p.pdf({ preferCSSPageSize: true, printBackground: true });
+    const pages = (pdf.toString('latin1').match(/\/Type\s*\/Page\b/g) || []).length;
+    ok('drukā tieši 2 lappuses', pages === 2, String(pages));
+    await p.setViewportSize({ width: 390, height: 844 });
+    ok('telefonā bez horizontālas ritināšanas', await wide(p));
+    noErrors(p);
+  },
+
+  async biblioteka(b) {
+    for (const [width, height, lang] of [[1366, 768, 'lv'], [390, 844, 'en']]) {
+      const p = await page(b, { width, height }, lang);
+      await p.goto(url('#/merki')); await L.enter(p);
+      await p.evaluate(() => { location.hash = '#/merki'; }); await p.waitForSelector('.lib-card');
+      ok(`${width}: mērķu kartītes`, (await p.$$('.lib-card')).length === SHEETS);
+      ok(`${width}: komplekts pa 4; vadības lapa 1`, await p.$$eval('.lib-card .lib-print', (e) => e.map((a) => new URL(a.href).searchParams.get('n')).join()) === '4,4,4,4,4,4,4,4,4,1');
+      ok(`${width}: nepabeigtās zonas atzīmētas`, (await p.$$('.lib-card .wip')).length === ZONED);
+      await p.click('.lib-copies [data-v="2"]');
+      ok(`${width}: lapu skaitu var mainīt`, /n=2/.test(await p.$eval('.lib-card .lib-print', (a) => a.href)));
+      await p.selectOption('#libExercise', 'speed');
+      ok(`${width}: ātrumam iesaka siluetu ar gredzeniem`, /t=silhouette-rings/.test(await p.$eval('.lib-exercise .lib-print', (a) => a.href)));
+      await p.selectOption('#libSheet', 'shapes');
+      ok(`${width}: ieteikto var nomainīt`, /t=shapes/.test(await p.$eval('.lib-exercise .lib-print', (a) => a.href)));
+      await p.selectOption('#libExercise', 'sequence');
+      ok(`${width}: brīdina, ja lapu par maz`, await p.isVisible('.lib-exercise .lib-note.bad'));
+      ok(`${width}: bez horizontālas ritināšanas`, await wide(p));
+      if (lang === 'en') ok('EN bez latviešu teksta', !/[āčēģīķļņšūž]/i.test(await p.$eval('#info', (e) => e.innerText)));
+      await p.screenshot({ path: `${__dirname}/shots/merki-${width}.png` });
+      noErrors(p);
+    }
+  },
+
+  // Grupas treniņš: mērķis un vadības lapa vienā kadrā; sāk, aptur un notīra ar imitētu punktu.
+  async vadiba(b) {
+    const gen = await page(b, { width: 1000, height: 1400 });
+    await gen.goto(url('targets/generator.html?t=control')); await gen.waitForSelector('.sheet');
+    await gen.addStyleTag({ content: '.bar{display:none}' });
+    const control = 'data:image/png;base64,' + (await (await gen.$('.sheet')).screenshot()).toString('base64');
+    const p = await page(b);
+    await p.goto(url('#/iestatijumi')); await L.enter(p);
+    await p.waitForFunction(() => window.cv && window.cv.Mat, null, { timeout: 40000 });
+    await p.evaluate(([t, u]) => window.__sim.load([t, u], [{ x: 200, y: 60, w: 400 }, { x: 760, y: 120, w: 340 }]), [L.sheets[0], control]);
+    await p.evaluate(() => document.querySelector('#shooterChooser [data-n="1"]').click());
+    await L.start(p);
+    const phase = (re) => p.waitForFunction((r) => new RegExp(r).test(document.querySelector('.phase')?.textContent || ''), re, { timeout: 15000 });
+    const busy = () => p.$eval('#stopAllBtn', (e) => !e.disabled);
+    await phase('^Gatavs');
+    await p.waitForTimeout(1500);
+    const press = (mx, my) => p.evaluate(([x, y]) => window.__sim.shot(1, x, y, 200), [mx, my]);
+    await press(62, 150);
+    await phase('Šauj');
+    ok('šāviens pa „SĀKT” sāk sēriju', true);
+    await p.waitForTimeout(700);
+    await p.evaluate(() => window.__sim.shot(0, 105, 148.5));
+    await p.waitForTimeout(2800);
+    await press(148, 150);
+    ok('„NOTĪRĪT” sērijas laikā sēriju nedzēš', await busy());
+    await p.waitForTimeout(2800);
+    await press(62, 150);
+    await p.waitForFunction(() => document.querySelector('#stopAllBtn').disabled, null, { timeout: 8000 });
+    ok('šāviens pa „APTURĒT” aptur sēriju', true);
+    await p.waitForTimeout(2800);
+    await press(148, 150);
+    await phase('^Gatavs');
+    ok('šāviens pa „NOTĪRĪT” notīra', true);
+    await p.screenshot({ path: `${__dirname}/shots/merki-vadiba.png` });
+    noErrors(p);
+  }
+};
+
+(async () => {
+  const b = await L.launch();
+  try { await G[grp](b); } catch (e) { bad++; console.log(`KĻŪDA ${grp} | ${e.message}`); }
+  await b.close();
+  process.exit(bad ? 1 : 0);
+})();
