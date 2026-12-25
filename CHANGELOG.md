@@ -2,6 +2,12 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
+## [0.37.1] – 2026-12-25
+
+### Labots
+
+- Dalībnieka telefona vēsturē vairs nepazūd sērija, kurai visi šāvienu skaitļi sakrīt ar iepriekšējo.
+
 ## [0.37.0] – 2026-12-25
 
 Pēc Jāņa pārbaudes ar īstu telefonu (0.33.0). Numuri 0.34.0–0.36.0 aizņemti citos zaros.
