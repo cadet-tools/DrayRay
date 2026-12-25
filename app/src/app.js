@@ -24,7 +24,7 @@ import { Education } from './edu/education.js';
 import { Library } from './edu/library.js';
 import { LibraryView } from './edu/libraryView.js';
 import { Editor } from './edu/editor.js';
-import { COPYRIGHT, EMAIL } from './content/info.js';
+import { EMAIL, OWNER } from './content/info.js';
 import { APP_VERSION } from './version.js';
 import { PREP_ROUTES, currentRoute, initShell, isPage, markRoute, playIntro, renderNav, urlFor } from './shell/shell.js';
 import { renderPage } from './shell/pages.js';
@@ -650,9 +650,9 @@ if (GOOGLE_CLIENT_ID) {
   }));
 }
 el('appVersion').textContent = `v${APP_VERSION}`;
-el('footCopyright').textContent = COPYRIGHT;
-el('footEmail').textContent = EMAIL;
-el('footEmail').href = `mailto:${EMAIL}`;
+el('footDev').textContent = OWNER;
+el('footDev').href = `mailto:${EMAIL}`;
+el('footDev').title = EMAIL;
 el('boot').remove();
 // Animācija tikai, atverot sākuma adresi. Tieša saite uz sadaļu atveras uzreiz.
 onConnectChange(() => { if (screen === 'info' && currentRoute() === 'savienot') renderPage('savienot'); });
