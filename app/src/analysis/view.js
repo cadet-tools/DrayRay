@@ -16,43 +16,52 @@ const title = (r) => {
   return [{ tight: 'an.centred', horizontal: 'an.horizontal', vertical: 'an.vertical', normal: 'an.around' }[r.shape]];
 };
 
-// Rezultātā tā ir atvērta. remember: paša šāvēja rezultātā izvēlēto roku atceras; vadītāja skatā
-// izvēle attiecas tikai uz šo vienu bloku.
-export function analysisView(shots, { open = true, remember = true } = {}) {
-  const node = h('details', { class: 'analysis', open });
-  let own = null;
+export const closeAnalysis = () => document.querySelectorAll('.an-dlg').forEach((d) => d.close());
+
+// Logs, kas ietilpst telefona ekrānā: secinājums un viens iemesls uzreiz. remember: paša šāvēja rezultātā
+// izvēlēto roku atceras; vadītāja skatā izvēle attiecas tikai uz šo logu.
+function openAnalysis(shots, remember) {
+  closeAnalysis();
+  const body = h('div', { class: 'an-body' });
+  const close = line('button', 'an.close', {}, { type: 'button', class: 'an-close' });
+  const dlg = h('dialog', { class: 'an-dlg' }, body, close);
+  close.addEventListener('click', () => dlg.close());
+  dlg.addEventListener('close', () => dlg.remove());
+  let own = null, at = 0;
   const draw = () => {
     const side = own || hand();
     const r = analyseGroup(shots, TARGET_CONFIG, side);
-    const summary = h('summary', {}, line('span', 'an.title', {}, { class: 'an-label' }), line('b', ...title(r)));
-    const body = [];
-    if (r.state === 'few') body.push(line('p', 'an.need', { min: r.count + r.need, n: r.need }));
-    else {
-      body.push(line('p', 'an.facts', { n: r.count, off: num(r.offset, 1), spread: num(r.spread, 1) }, { class: 'hint' }));
-      if (r.early) body.push(line('p', 'an.early', {}, { class: 'hint' }));
-      for (const s of r.seen) body.push(line('p', `an.seen.${s}`, {}, { class: 'an-seen' }));
-      if (r.causes.length) {
-        body.push(line('p', 'an.likely', {}, { class: 'hint' }),
-          h('ol', { class: 'an-causes' }, ...r.causes.map((c, i) => h('li', { class: i ? null : 'top' },
-            line('b', `an.c.${c}`), line('span', `an.why.${c}`),
-            h('p', {}, line('em', 'an.advice'), line('span', `an.fix.${c}`)),
-            h('p', {}, line('em', 'an.drill'), line('span', `an.drill.${c}`))))));
-      } else body.push(line('p', r.shape === 'tight' ? 'an.good' : 'an.none'));
-      if (r.outliers) body.push(line('p', 'an.outliers', { n: r.outliers }, { class: 'hint' }));
-      const pick = (value) => {
-        const b = line('button', `an.${value}`, {}, { type: 'button', class: side === value ? 'on' : null, 'aria-pressed': String(side === value) });
-        b.addEventListener('click', () => {
-          own = value;
-          if (remember) try { localStorage.setItem(KEY, value); } catch (_) { /* paliek šajā skatā */ }
-          draw();
-          node.querySelector(`[aria-pressed="true"]`)?.focus();
-        });
-        return b;
-      };
-      body.push(h('div', { class: 'an-hand', role: 'group' }, pick('right'), pick('left')));
-    }
-    node.replaceChildren(summary, ...body);
+    at = Math.min(at, Math.max(0, r.causes.length - 1));
+    const nodes = [line('span', 'an.title', {}, { class: 'an-label' }), line('h2', ...title(r)),
+      line('p', 'an.facts', { n: r.count, off: num(r.offset, 1), spread: num(r.spread, 1) }, { class: 'hint' })];
+    if (r.early) nodes.push(line('p', 'an.early', {}, { class: 'hint' }));
+    for (const s of r.seen) nodes.push(line('p', `an.seen.${s}`, {}, { class: 'an-seen' }));
+    const pressed = (on, b, fn) => { b.setAttribute('aria-pressed', String(on)); b.addEventListener('click', () => { fn(); draw(); body.querySelector(`[data-key="${b.dataset.key}"]`)?.focus(); }); return b; };
+    if (r.causes.length) {
+      const c = r.causes[at];
+      nodes.push(line('p', 'an.likely', {}, { class: 'hint' }),
+        h('div', { class: 'an-tabs', role: 'group' }, ...r.causes.map((_, i) => pressed(i === at, h('button', { type: 'button', 'data-key': `c${i}` }, String(i + 1)), () => { at = i; }))),
+        h('div', { class: 'an-cause' }, line('b', `an.c.${c}`), line('span', `an.why.${c}`),
+          h('p', {}, line('em', 'an.advice'), line('span', `an.fix.${c}`)),
+          h('p', {}, line('em', 'an.drill'), line('span', `an.drill.${c}`))));
+    } else nodes.push(line('p', r.shape === 'tight' ? 'an.good' : 'an.none'));
+    if (r.outliers) nodes.push(line('p', 'an.outliers', { n: r.outliers }, { class: 'hint' }));
+    const pick = (value) => pressed(side === value, line('button', `an.${value}`, {}, { type: 'button', 'data-key': value }), () => {
+      own = value;
+      if (remember) try { localStorage.setItem(KEY, value); } catch (_) { /* paliek šajā logā */ }
+    });
+    nodes.push(h('div', { class: 'an-hand', role: 'group' }, pick('right'), pick('left')));
+    body.replaceChildren(...nodes);
   };
   draw();
-  return node;
+  (document.fullscreenElement || document.body).append(dlg);
+  dlg.showModal();
+}
+
+// Poga „Analizēt” zem rezultāta; null, ja trāpījumu analīzei par maz.
+export function analysisButton(shots, { remember = true } = {}) {
+  if (analyseGroup(shots, TARGET_CONFIG).state !== 'ok') return null;
+  const b = line('button', 'an.analyse', {}, { type: 'button', class: 'analyse' });
+  b.addEventListener('click', () => openAnalysis(shots.map((s) => ({ ...s })), remember));
+  return b;
 }

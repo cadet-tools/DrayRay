@@ -15,7 +15,7 @@ import { button, qr, status, text } from './connectUi.js';
 
 const OPTION_TEXT = {
   register: 'reg.optRegister', presence: 'reg.optPresence', approval: 'reg.optApproval', liveView: 'reg.optLive',
-  results: 'reg.optResults', afterSeries: 'reg.optAfterSeries', confirm: 'reg.optConfirm', fullscreen: 'reg.optFullscreen', awake: 'reg.optAwake'
+  results: 'reg.optResults', training: 'reg.optTraining', afterSeries: 'reg.optAfterSeries', confirm: 'reg.optConfirm', fullscreen: 'reg.optFullscreen', awake: 'reg.optAwake'
 };
 
 export const lessonUrl = (lesson) => `${location.origin}${location.pathname}#/savienot/p/${lesson.secret}/${formData()}`;

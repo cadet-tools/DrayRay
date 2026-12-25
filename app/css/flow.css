@@ -682,10 +682,6 @@ body.qr-screen{display:flex;flex-direction:column;height:100vh;height:100dvh;mar
 .board-table th{position:sticky;top:0;background:var(--bg);color:var(--muted);font-size:12px;font-weight:500}
 .board-table tr.hi td{background:var(--surface-2)}
 .board-table tr.miss td{color:var(--muted)}
-.p-body.over{overflow-y:auto}
-.p-body.over > *{flex-shrink:0}
-.p-body.over .board-table{flex:none;min-height:0;overflow:visible}
-.p-body.over .board-target{width:min(100%,640px,32dvh)}
 .p-foot h2{margin:0;font-size:18px;text-transform:uppercase}
 .conn .p-foot .p-wide{min-height:52px}
 .board-call.stop{font-size:17vmin;color:#ff3b30}
@@ -885,34 +881,40 @@ body.qr-screen{display:flex;flex-direction:column;height:100vh;height:100dvh;mar
 .p-code{width:100%;box-sizing:border-box;min-height:64px;text-align:center;text-transform:uppercase;font:700 30px/1 var(--text);letter-spacing:.2em}
 @media (prefers-reduced-motion:reduce){.p-center button.go{animation:none;background-image:none}.board-call.stop.brief{animation-duration:0s}}
 
-/* Kļūdu analīze pēc trāpījumu grupas. */
-.analysis{width:100%;max-width:640px;min-width:0;flex:none;align-self:center;margin:10px 0 0;border:1px solid var(--line);background:var(--surface);padding:0 12px;text-align:left;overflow-wrap:break-word;white-space:normal}
-.analysis>summary{cursor:pointer;padding:10px 0;min-height:var(--btn-h)}
-.analysis>summary b{display:block}
+/* Kļūdu analīze: poga zem rezultāta un logs, kas ietilpst ekrānā. */
+button.analyse{flex:none;width:100%;max-width:640px;min-height:48px;align-self:center}
+.an-dlg{width:min(460px,calc(100vw - 16px));max-height:calc(100dvh - 16px);box-sizing:border-box;padding:12px;text-align:left;border:1px solid var(--line-2);border-radius:14px;background:var(--surface);color:var(--ink);overflow:auto}
+.an-dlg::backdrop{background:#000b}
+.an-body{display:flex;flex-direction:column;gap:6px}
+.an-body p,.an-body h2{margin:0}
+.an-body h2{font-size:20px}
 .an-label{display:block;color:var(--muted);font-size:13px}
-.analysis>p{margin:0 0 8px}
-.an-causes{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:6px}
-.an-causes li{border-left:3px solid var(--line-2);padding-left:10px}
-.an-causes b,.an-causes span{display:block}
-.an-causes span{color:var(--muted)}
-.an-causes li.top{border-left-color:var(--go)}
-.an-causes p{margin:4px 0 0}
-.an-causes em{display:block;font-style:normal;font-size:13px;color:var(--go)}
-.an-causes p span{color:var(--ink)}
+.an-tabs,.an-hand{display:flex;gap:6px}
+.an-dlg .an-tabs button,.an-dlg .an-hand button{flex:1;min-width:0;min-height:var(--btn-h)}
+.an-dlg [aria-pressed=true]{border-color:var(--go);background:var(--go);color:var(--go-ink)}
+.an-cause{display:grid;gap:4px;border-left:3px solid var(--go);padding-left:10px}
+.an-cause>span{color:var(--muted)}
+.an-cause em{display:block;font-style:normal;font-size:13px;color:var(--go)}
 .an-seen{border-left:3px solid var(--warn);padding-left:10px}
-.an-hand{display:flex;gap:6px;margin:0 0 10px}
-.an-hand button{flex:1;min-width:0;min-height:var(--btn-h)}
-.compare-targets .analysis{font-size:13px}
+.an-dlg .an-close{width:100%;min-height:48px;margin-top:10px}
 
 /* Apmācība pirms pozīcijas. */
-.study{width:100%;max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:12px;text-align:left;box-sizing:border-box}
+.study{width:100%;max-width:520px;min-width:0;margin:0 auto;display:flex;flex-direction:column;gap:8px;text-align:left;box-sizing:border-box}
+.p-body>.study{flex:1 1 0;min-height:0}
+.study button{min-width:0}
+.conn .study button{min-width:0}
 .course-bar{display:flex;gap:3px}
 .course-bar i{flex:1;height:4px;border-radius:2px;background:var(--line)}
 .course-bar i.on{background:var(--brand);box-shadow:0 0 8px var(--brand)}
-.course-body{display:flex;flex-direction:column;gap:12px}
-.course-body>*{margin:0;animation:p-in .3s ease-out both}
+.course-body{flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:8px;overflow:hidden auto}
+.course-body>*{flex-shrink:0;margin:0;animation:course-in .3s ease-out both}
+@keyframes course-in{from{opacity:0}}
+.course-body>.course-art.fill{flex:1 1 0;min-height:110px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.course-body>.course-art.fill>svg{width:100%;height:100%;min-height:0}
+.course-body>.course-art.fill.symbol>.ic{width:auto;height:min(100%,96px);aspect-ratio:1;margin:0}
+.course-body>.course-art.plot>svg{max-width:220px}
 .course-kicker{color:var(--brand);font:600 13px var(--text);letter-spacing:.12em;text-transform:uppercase}
-.study h2{font-size:24px}
+.study h2{font-size:22px}
 .study h3{margin:0}
 .course-big{font:500 56px/1 var(--display);color:var(--brand)}
 .course-art,.course-card{border:1px solid var(--line);border-radius:14px;background:linear-gradient(165deg,var(--surface-2),var(--surface))}
@@ -961,9 +963,8 @@ button.course-item{cursor:pointer}
 .course-todo{padding:12px 14px;border-left:3px solid var(--go);background:var(--surface)}
 .course-pair,.course-nav{display:grid;grid-template-columns:1fr 2fr;gap:8px}
 .course-pair{grid-template-columns:1fr 1fr}
-.course-nav{position:sticky;bottom:0;padding:8px 0;background:var(--bg)}
-.course-nav button{min-width:0;min-height:56px}
-.study{scroll-margin-top:84px}
+.course-nav{flex:none}
+.conn .study .course-nav button,.course-nav button{min-height:52px}
 
 /* Vadītāja nodarbība un pozīcijas: vienādas kartītes, viena galvenā darbība, bīstamās klusas līdz spiedienam. */
 .les-card{display:grid;gap:10px;padding:14px;background:var(--surface-2);border-left:4px solid var(--go)}
@@ -1006,3 +1007,29 @@ button.course-item{cursor:pointer}
 .bell-foot > #bellAll{margin-right:auto}
 .bell-foot > .hidden{display:none}
 .bell-dlg #bellBody .group-row{display:flex;flex-wrap:wrap;gap:10px}
+
+.course-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.course-tabs button{min-height:var(--btn-h);padding-inline:4px}
+.study .course-tabs [aria-pressed=true]{border-color:var(--go);color:var(--go)}
+/* Dalībnieka telefons: statuss augšā pa labi; stāvus turētā telefonā rezultāts ir vienā ekrānā. */
+.p-right{display:flex;align-items:center;gap:10px;min-width:0}
+.p-top .conn-status{font-size:13px;gap:6px}
+@media (orientation:portrait){
+  .p-body .board-target{flex:1 1 0;min-height:150px;width:100%;aspect-ratio:auto}
+  .p-body .board-table{flex:0 1 auto;min-height:88px}
+  .p-body .board-table :is(th,td){padding:3px 4px}
+}
+/* Zems telefons: komandu solī mazāki virsraksti, lai garākā komanda ietilpst. */
+.course-command{gap:6px}
+@media (max-height:700px){
+  .study h2{font-size:18px}
+  .course-shout{font-size:20px;padding:2px 0}
+  .course-shout.stop{font-size:40px}
+  .course-command p,.course-command~p{font-size:13px;line-height:1.35}
+  .course-command .course-todo{padding:8px 10px}
+  .course-command .course-card{padding:8px 10px}
+  .course-command~p.hint{font-size:12px;line-height:1.25}
+  .course-body:has(.course-command){gap:4px}
+  .course-body:has(.course-command)>h2{display:none}
+}
+@media (max-height:700px){.course-options.rows .course-art svg{max-height:88px}.course-options.rows .course-option{padding:4px 8px}}

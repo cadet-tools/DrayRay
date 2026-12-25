@@ -1,6 +1,6 @@
 // Vēsture un analīze („Mans progress” un vadītāja „Rezultāti”). Rāda tikai šajā ierīcē
 // saglabātās sērijas; visus skaitļus rēķina no tām.
-import { analysisView } from '../analysis/view.js';
+import { analysisButton } from '../analysis/view.js';
 import { TARGET_CONFIG } from '../config.js';
 import { exercise } from '../exercises.js';
 import { getLang, num, t } from '../i18n.js';
@@ -64,7 +64,7 @@ function openViewer(list, start, all) {
     dlg.dataset.id = r.eventId;
     heading.replaceChildren(h('span', { class: 'hist-when' }, when(r.time)), h('span', { class: 'hist-name' }, title(r)), h('b', {}, points(r)));
     const table = h('table', { class: 'result-table' }, h('thead', {}, h('tr', {}, ...['score.shot', 'score.points', 'score.time'].map((k) => h('th', { scope: 'col' }, t(k))))), h('tbody', {}, ...rows));
-    body.replaceChildren(svg, table, analysisView(r.shots, { remember: !r.group }));
+    body.replaceChildren(...[svg, table, analysisButton(r.shots, { remember: !r.group })].filter(Boolean));
     // Kopā sāktās sērijas (duelis, maiņa): katram dalībniekam viena, jaunākā.
     const set = new Map();
     for (const x of all) if (r.set && x.set === r.set) set.set(x.participant, x);

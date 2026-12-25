@@ -9,6 +9,7 @@ import * as art from './art.js';
 
 const line = (tag, key, params, attrs = {}) => { const n = h(tag, attrs); put(n, key, params); return n; };
 const drawing = (svg, cls = '') => { const n = h('div', { class: `course-art ${cls}`.trim() }); n.innerHTML = svg; return n; };
+const fill = (svg, cls = '') => drawing(svg, `fill ${cls}`);
 const kicker = (key, params) => line('p', key, params, { class: 'course-kicker' });
 const title = (key) => line('h2', key);
 const card = (...nodes) => h('div', { class: 'course-card' }, ...nodes);
@@ -30,10 +31,10 @@ function choice(options, correct, note, cls = '') {
 }
 
 const law = (n, picture) => () => [kicker('course.law.of', { n }), h('p', { class: 'course-big', 'aria-hidden': 'true' }, String(n)), title(`course.law.${n}`), picture()];
-const symbol = (name) => () => drawing(icon(name), 'symbol');
+const symbol = (name) => () => fill(icon(name), 'symbol');
 
 function quiz() {
-  return [kicker('course.quiz.kicker'), title('course.quiz.title'), ...[[1, false], [2, true], [3, false]].map(([n, may]) => card(
+  return [kicker('course.quiz.kicker'), title('course.quiz.title'), ...[[1, false], [2, false], [3, false]].map(([n, may]) => card(
     line('p', `course.quiz.${n}`),
     ...choice([[line('span', 'course.may')], [line('span', 'course.mayNot')]], may ? 0 : 1, (i) => (i === (may ? 0 : 1) ? 'course.right' : 'course.wrong'), 'two')))];
 }
@@ -41,7 +42,7 @@ function quiz() {
 function stance(name) {
   return () => {
     const seen = new Set();
-    const picture = drawing(art[name]());
+    const picture = fill(art[name]());
     const about = h('p', { class: 'course-result', role: 'status' });
     put(about, 'course.stance.tap');
     const items = count(7).map((n) => {
@@ -67,13 +68,16 @@ function stance(name) {
 function aiming() {
   const options = [[-22, 0, 'A'], [0, 0, 'B'], [0, 20, 'C']].map(([x, y, letter]) => [drawing(art.sights(x, y), 'bare'), h('b', {}, letter)]);
   return [kicker('course.pbp', { n: 2 }), title('course.aim.title'), ...choice(options, 1, (i) => `course.aim.${i}`, 'three'),
-    card(line('p', 'course.aim.focus'), h('p', { class: 'course-legend' }, line('span', 'course.aim.front'), line('span', 'course.aim.rear'), line('span', 'course.aim.target'))),
-    card(line('h3', 'course.eye.title'), h('ol', {}, ...count(3).map((n) => line('li', `course.eye.${n}`))))];
+    card(line('p', 'course.aim.focus'), h('p', { class: 'course-legend' }, line('span', 'course.aim.front'), line('span', 'course.aim.rear'), line('span', 'course.aim.target')))];
+}
+
+function eye() {
+  return [kicker('course.pbp', { n: 2 }), title('course.eye.title'), fill(icon('eye'), 'symbol'), card(h('ol', {}, ...count(3).map((n) => line('li', `course.eye.${n}`))))];
 }
 
 // Elpošana: punkts iet pa līkni, pauzē lēnāk; jānospiež, kad tas ir sarkanajā posmā.
 function breathing() {
-  const picture = drawing(art.breath());
+  const picture = fill(art.breath());
   const result = h('p', { class: 'course-result', role: 'status' });
   const fire = line('button', 'course.breath.fire', {}, { type: 'button', class: 'course-do' });
   const dot = picture.querySelector('.b-dot'), path = picture.querySelector('.b-wave');
@@ -109,9 +113,13 @@ function breathing() {
   const legend = h('div', { class: 'course-grid' }, ...count(4).map((n) => h('p', { class: 'course-item' }, h('b', { class: 'ring' }, String(n)), line('span', `course.breath.${n}`))));
   const nodes = [kicker('course.pbp', { n: 3 }), title('course.breath.title'), picture,
     h('p', { class: 'course-legend' }, line('span', 'course.breath.easy', {}, { class: 'easy' }), line('span', 'course.breath.max', {}, { class: 'max' })),
-    legend, card(line('h3', 'course.breath.whyTitle'), line('p', 'course.breath.why'), line('p', 'course.breath.comfort', {}, { class: 'strong' })), fire, result];
+    legend, fire, result];
   nodes.start = start;
   return nodes;
+}
+
+function pause() {
+  return [kicker('course.pbp', { n: 3 }), title('course.breath.whyTitle'), fill(art.breath()), card(line('p', 'course.breath.why'), line('p', 'course.breath.comfort', {}, { class: 'strong' }))];
 }
 
 function placement() {
@@ -150,9 +158,20 @@ function commands() {
   const prev = line('button', 'course.cmd.prev', {}, { type: 'button' });
   const next = line('button', 'course.cmd.next', {}, { type: 'button' });
   let n = 1;
+  const faults = () => {
+    const text = h('p');
+    const tabs = ['a', 'b', 'c'].map((k) => {
+      const b = line('button', 'course.fault.name', { k }, { type: 'button' });
+      b.addEventListener('click', () => show(k));
+      return b;
+    });
+    const show = (k) => { tabs.forEach((b, i) => b.setAttribute('aria-pressed', String('abc'[i] === k))); put(text, `course.fault.${k}`); };
+    show('a');
+    return [h('div', { class: 'course-tabs' }, ...tabs), card(text)];
+  };
   const draw = () => {
     const nodes = [kicker('course.cmd.of', { n, of: COMMANDS }), line('p', `course.cmd.${n}`, {}, { class: n === 10 ? 'course-shout stop' : 'course-shout' })];
-    if (n === 9) nodes.push(line('p', 'course.fault.intro'), ...['a', 'b', 'c'].map((k) => card(line('h3', 'course.fault.name', { k }), line('p', `course.fault.${k}`))));
+    if (n === 9) nodes.push(line('p', 'course.fault.intro'), ...faults());
     else if (n !== 13 && n !== 14) nodes.push(line('p', `course.cmd.do${n}`, {}, { class: 'course-todo' }));
     if (n === 10) nodes.push(line('p', 'course.cmd.anyone', {}, { class: 'hint' }));
     box.replaceChildren(...nodes);
@@ -175,19 +194,20 @@ const plot = (shots) => {
   const at = (s) => `cx="${100 + ((s.u - 0.5) / TARGET_CONFIG.ringStep) * 9}" cy="${100 + ((s.v - TARGET_CONFIG.targetAspect / 2) / TARGET_CONFIG.ringStep) * 9}"`;
   return `<svg viewBox="0 0 200 200" aria-hidden="true">${[90, 68, 45, 22].map((r) => `<circle cx="100" cy="100" r="${r}" fill="${r === 22 ? '#3a484c' : 'none'}" stroke="#6b7d81" stroke-width="1.2"/>`).join('')}${shots.map((s) => `<circle ${at(s)} r="4.5" fill="#ff3b30" stroke="#fff"/>`).join('')}</svg>`;
 };
-function errors() {
-  return [kicker('course.err.kicker'), title('course.err.title'), line('p', 'course.err.text'), ...CASES.map(([shape, options]) => {
-    const shots = around(...shape);
-    const right = options.indexOf(analyseGroup(shots, TARGET_CONFIG).causes[0]);
-    return card(drawing(plot(shots), 'plot'), ...choice(options.map((c) => [line('span', `an.c.${c}`)]), right, (i) => (i === right ? `an.why.${options[i]}` : 'course.wrong')));
-  }), line('p', 'course.err.note', {}, { class: 'hint' })];
-}
+const errorCase = (k) => () => {
+  const [shape, options] = CASES[k];
+  const shots = around(...shape);
+  const right = options.indexOf(analyseGroup(shots, TARGET_CONFIG).causes[0]);
+  return [kicker('course.err.kicker', { n: k + 1 }), title('course.err.title'), fill(plot(shots), 'plot'),
+    ...choice(options.map((c) => [line('span', `an.c.${c}`)]), right, (i) => (i === right ? `an.why.${options[i]}` : 'course.wrong')),
+    line('p', 'course.err.note', {}, { class: 'hint' })];
+};
 
-const done = () => [drawing(icon('check'), 'symbol ok'), title('course.done.title'), line('p', 'course.done.text')];
+const done = () => [fill(icon('check'), 'symbol ok'), title('course.done.title'), line('p', 'course.done.text')];
 
 const STEPS = [
-  law(1, () => drawing(art.carbine())), law(2, symbol('nobody')), law(3, () => drawing(art.finger('pad'))), law(4, symbol('aimdown')), quiz,
-  stance('standing'), stance('kneeling'), stance('prone'), aiming, breathing, placement, press, commands, errors, done
+  law(1, () => fill(art.carbine())), law(2, symbol('nobody')), law(3, () => fill(art.finger('pad'))), law(4, symbol('aimdown')), quiz,
+  stance('standing'), stance('kneeling'), stance('prone'), aiming, eye, breathing, pause, placement, press, commands, errorCase(0), errorCase(1), errorCase(2), done
 ];
 
 // onDone: pēdējā soļa poga. Bez tā (individuālajā profilā) tā sāk no sākuma.
@@ -198,7 +218,16 @@ export function courseView({ onDone = null } = {}) {
   const next = h('button', { type: 'button', class: 'go course-next' });
   const node = h('div', { class: 'study' }, bar, body, h('div', { class: 'course-nav' }, back, next));
   let at = 0;
-  const show = (scroll = true) => {
+  // Solim jāietilpst ekrānā bez ritināšanas: zīmējumi saraujas paši, garāku tekstu nedaudz samazina.
+  const fit = () => {
+    if (!node.isConnected) return;
+    if (!node.closest('.p-body')) node.style.height = `${Math.max(460, window.innerHeight - node.getBoundingClientRect().top - window.scrollY - 8)}px`;
+    body.style.zoom = '';
+    for (let z = 0.97; body.scrollHeight > body.clientHeight + 1 && z >= 0.78; z -= 0.03) body.style.zoom = String(z);
+  };
+  node.addEventListener('click', () => requestAnimationFrame(fit));
+  window.addEventListener('resize', fit);
+  const show = () => {
     const nodes = STEPS[at]();
     node.dataset.step = String(at + 1);
     body.replaceChildren(...nodes);
@@ -207,7 +236,7 @@ export function courseView({ onDone = null } = {}) {
     const last = at === STEPS.length - 1;
     put(next, last ? (onDone ? 'course.done.go' : 'course.done.again') : at < 4 ? 'me.understood' : 'course.next');
     nodes.start?.();
-    if (scroll) node.scrollIntoView({ block: 'start' });
+    requestAnimationFrame(fit);
   };
   back.addEventListener('click', () => { at -= 1; show(); });
   next.addEventListener('click', () => {
@@ -215,8 +244,8 @@ export function courseView({ onDone = null } = {}) {
     else if (onDone) { onDone(); return; } else at = 0;
     show();
   });
-  show(false);
-  // Pēc ievietošanas lapā animācija var sākties.
-  node.resume = () => { if (STEPS[at] === breathing) show(false); };
+  show();
+  // Pēc ievietošanas lapā: izmēri zināmi un animācija var sākties.
+  node.resume = () => { if (STEPS[at] === breathing) show(); else requestAnimationFrame(fit); };
   return node;
 }

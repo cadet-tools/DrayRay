@@ -5,7 +5,7 @@ import { el } from '../dom.js';
 import { num, put, putRaw, t } from '../i18n.js';
 import { groupStats } from '../scoring.js';
 import { audio } from '../audio.js';
-import { analysisView } from '../analysis/view.js';
+import { analysisButton } from '../analysis/view.js';
 import { hoverOrTap, targetSvg } from './targetSvg.js';
 
 export class SoloView {
@@ -184,7 +184,7 @@ export class SoloView {
     if (missed) putRaw(el('resultMissed'), `${t('legend.missed', { n: missed })} · ○`);
     // Pārzīmē tikai jaunai sērijai, lai aizvērts bloks neatveras pats.
     const series = scored ? shots.map((x) => `${x.u},${x.v}`).join() : '';
-    if (series !== this.analysed) { this.analysed = series; el('resultAnalysis').replaceChildren(...(scored ? [analysisView(shots)] : [])); }
+    if (series !== this.analysed) { this.analysed = series; el('resultAnalysis').replaceChildren(...[scored ? analysisButton(shots) : null].filter(Boolean)); }
     el('resultTraces').setAttribute('aria-pressed', String(this.traces));
     put(el('resultTraces'), 'solo.traces', { state: t(this.traces ? 'win.on' : 'win.off').toLowerCase() });
   }

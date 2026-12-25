@@ -228,7 +228,7 @@ function again() {
 
 const SAFETY = [['goggles', 'safety.goggles'], ['nobody', 'safety.people'], ['ammo', 'safety.ammo'], ['aimdown', 'safety.direction'], ['eye', 'safety.ir']];
 
-// Pēc drošības noteikumiem interaktīvā apmācība; tās beigās dalībnieks apstiprina, ka ir gatavs.
+// Pēc drošības noteikumiem interaktīvā apmācība, ja vadītājs to nav izslēdzis; tās beigās dalībnieks apstiprina, ka ir gatavs.
 let course = null;
 function study() {
   course = courseView({ onDone: () => { course = null; tell('safety', 'approved')(); } });
@@ -247,7 +247,7 @@ const SCREENS = {
     item.innerHTML = icon(name);
     item.append(text(key, 'span'));
     return item;
-  }))), button('me.understood', study, 'go p-wide')],
+  }))), button('me.understood', lesson.course === false ? tell('safety', 'approved') : study, 'go p-wide')],
   approved: () => [mark('clock', 'wait'), text('me.waitTurn', 'h1'), ...who(), text('me.noNumber', 'p')],
   queued: () => [mark('clock', 'wait'), text('me.waitTurn', 'h1'), ...who(), lesson.moved ? text('me.moved', 'p', { class: 'reg-chip wait' }) : null, text('me.inLine', 'p', { class: 'p-caption' }), h('p', { class: 'p-number' }, `${lesson.ahead + 1}.`), rows(['me.ahead', String(lesson.ahead)]), passLine(), text('me.getReady', 'p')],
   next: () => [mark('user', 'ok'), text('me.next', 'h1'), h('p', { class: 'p-number' }, '1.'), ...who(), lesson.moved ? text('me.moved', 'p', { class: 'reg-chip wait' }) : null, passLine(), text('me.nextHint', 'p')],
@@ -277,10 +277,10 @@ function keepSeries(msg) {
 }
 
 // Noslēgumā dalībnieks redz savu vēsturi ar grafikiem un atkārtojumu.
-function historyScreen(line, again = null) {
+function historyScreen(foot, again = null, connection = null) {
   return participantShell([text('me.complete', 'h2'), again, ...historyView(false),
     h('button', { type: 'button', class: 'p-google', disabled: true }, t('me.google'), ' ', text('me.wip', 'span', { class: 'reg-chip wait' }))],
-    h('div', {}, line), { fullscreen: lesson?.fullscreen !== false });
+    foot, { fullscreen: lesson?.fullscreen !== false, status: connection });
 }
 
 function lessonScreen() {
@@ -288,25 +288,26 @@ function lessonScreen() {
   // Pēc savas maiņas telefonā paliek paša rezultāts.
   // Pozīcijā uzreiz redz savu mērķi; pēc pēdējās sērijas to redz līdz „Sapratu”.
   const inSeries = board && ['seated', 'leave'].includes(lesson?.step);
-  const line = h('div', { class: 'p-line' }, finished() ? null : status(live ? 'me.connected' : 'me.reconnect', live ? 'ok' : 'wait'));
+  // Savienojuma statuss vienmēr augšā pa labi.
+  const connection = finished() ? null : status(live ? 'me.connected' : 'me.reconnect', live ? 'ok' : 'wait');
   if (inSeries) {
-    const action = lesson.step === 'leave' ? h('div', {}, text('me.leavePlace', 'h2'), button('me.understood', tell('left', 'approved'), 'go p-wide'), line) : h('div', {}, seriesLine(), line);
-    return boardScreen(board, since, { live, action, halted });
+    const action = lesson.step === 'leave' ? h('div', {}, text('me.leavePlace', 'h2'), button('me.understood', tell('left', 'approved'), 'go p-wide')) : h('div', {}, seriesLine());
+    return boardScreen(board, since, { live, action, halted, connection });
   }
   if (lesson?.step === 'complete' || (lesson?.step === 'finished' && me.saved?.length)) {
     const again = lesson.step === 'complete' && live ? button('me.joinAgain', tell('again', 'approved'), 'go p-wide') : null;
-    return historyScreen(h('div', {}, line, lesson.step === 'finished' ? button('me.leave', leave, 'danger p-wide') : null), again);
+    return historyScreen(h('div', {}, lesson.step === 'finished' ? button('me.leave', leave, 'danger p-wide') : null), again, connection);
   }
   if (lesson?.step !== 'safety') course = null;
   if (course) {
     queueMicrotask(() => course?.resume());
-    return participantShell([course], line, { fullscreen: lesson?.fullscreen !== false });
+    return participantShell([course], null, { fullscreen: lesson?.fullscreen !== false, status: connection });
   }
   const body = SCREENS[lesson?.step || 'waiting']();
   // Kamēr tiešā savienojuma vēl nav, to rāda ar kustīgu ikonu.
   if (!live && !finished()) body.unshift(h('div', { class: 'p-sync', role: 'status' }, mark('sync', 'sync'), text('me.syncing', 'span')));
   const node = participantShell([h('div', { class: 'p-center' }, ...body.filter(Boolean))],
-    h('div', {}, line, !live && !finished() ? button('me.leave', leave) : null), { fullscreen: lesson?.fullscreen !== false });
+    !live && !finished() ? button('me.leave', leave) : null, { fullscreen: lesson?.fullscreen !== false, status: connection });
   return node;
 }
 

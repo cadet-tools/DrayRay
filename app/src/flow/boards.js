@@ -1,6 +1,6 @@
 // Dalībnieka telefons (posms 03.d): vadītāja dators katra dalībnieka logā rāda savu QR kodu, un telefons redz tikai
 // šī dalībnieka mērķi un trāpījumus. Dati iet tieši starp ierīcēm; kameru šeit nevajag.
-import { analysisView } from '../analysis/view.js';
+import { analysisButton, closeAnalysis } from '../analysis/view.js';
 import { h } from '../shell/dom.js';
 import { el } from '../dom.js';
 import { num, put, putRaw } from '../i18n.js';
@@ -278,7 +278,7 @@ const stat = (key, value, cls = '') => {
 
 // Tāds pats rezultātu pārskats kā vadītājam, tikai par pašu dalībnieku.
 // live: savienojums ir; action un note pielāgo tas, kurš rāda (dalībnieka QR vai nodarbība).
-export function boardScreen(board, since, { live, action, note = null, halted = false }) {
+export function boardScreen(board, since, { live, action, note = null, halted = false, connection = null }) {
   // Vadītājs sēriju apturējis (pauze, pārtraukta atskaite vai beigta pirms pēdējā šāviena): lielu STOP.
   const stopped = !!board && live && (halted || board.state === 'paused' || (board.state === 'stopped' && board.of > 0 && board.count < board.of));
   const head = !live ? status('conn.lost', 'bad') : stopped ? status('phase.stop', 'bad')
@@ -293,8 +293,6 @@ export function boardScreen(board, since, { live, action, note = null, halted = 
     if (board.name) putRaw(title, board.name); else put(title, 'person.n', { n: board.n });
     nodes.push(h('div', { class: 'board-head' }, title, board.scored && !board.hidden ? h('b', {}, String(board.total)) : null));
     const first = board.count - board.shots.length + 1;
-    // Pēc sērijas uzreiz: kas, visticamāk, bija nepareizi.
-    if (board.state === 'stopped' && board.scored && board.shots.length) nodes.push(analysisView(board.shots.map(([u, v]) => ({ u, v }))));
     const shots = board.shots.map(([u, v, score, time], i) => ({ u, v, score, time, trace: (board.traces[i] || []).map(([tu, tv]) => ({ u: tu, v: tv, t: 0 })) }));
     const svg = targetSvg(TARGET_CONFIG, '');
     svg.setShots(shots, { connect: board.state === 'stopped', traces: board.traces.length > 0 });
@@ -331,11 +329,14 @@ export function boardScreen(board, since, { live, action, note = null, halted = 
     const th = (key) => { const c = h('th', { scope: 'col' }); put(c, key); return c; };
     if (!board.hidden) nodes.push(h('div', { class: 'board-table' }, h('table', { class: 'board-rows' },
       h('thead', {}, h('tr', {}, th('score.shot'), board.scored ? th('score.points') : null, th('score.time'), th('conn.timeAll'))), h('tbody', {}, ...rows))));
+    // Pēc sērijas zem tabulas var atvērt kļūdu analīzi; bez tās turpina kā parasti.
+    const analyse = over && board.scored ? analysisButton(board.shots.map(([u, v]) => ({ u, v }))) : null;
+    if (analyse) nodes.push(analyse);
+    if (!over) closeAnalysis();
   }
   if (note) nodes.push(note);
-  const view = participantShell(nodes, action);
-  // Pēc sērijas visu lapu ritina, un tabula ir pilnā garumā; sērijas laikā redzams jaunākais šāviens.
-  view.querySelector('.p-body').classList.toggle('over', over);
+  const view = participantShell(nodes, action, { status: connection });
+  // Viss ir vienā ekrānā: mērķis saraujas, ritinās tikai gara tabula. Sērijas laikā redzams jaunākais šāviens.
   queueMicrotask(() => { const t = view.querySelector('.board-table'); if (t && !over) t.scrollTop = t.scrollHeight; });
   return view;
 }

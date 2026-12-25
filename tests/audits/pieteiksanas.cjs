@@ -39,13 +39,31 @@ const PHONE = { hasTouch: true, isMobile: true };
       await p.waitForSelector('.study');
       let wide = true, steps = 1;
       for (;;) {
-        wide = wide && await fits(p);
+        await p.waitForTimeout(150);
+        // Ne platumā, ne augstumā nekas nedrīkst iet ārpus ekrāna.
+        const over = await p.evaluate(() => [...document.querySelectorAll('.p-body, .course-body')].map((e) => `${e.className} ${e.scrollWidth - e.clientWidth}x${e.scrollHeight - e.clientHeight} ${e.style.zoom}`).join('; '));
+        if (name && over.split('; ').some((x) => !/ 0x[012] /.test(x + ' '))) { console.log('PĀRI', name, await p.getAttribute('.study', 'data-step'), over); await p.screenshot({ path: '/tmp/scratch/over.png' }); console.log(await p.$eval('.course-body', (b) => [...b.querySelectorAll('*')].filter((e) => e.parentElement === b || e.parentElement.parentElement === b).map((e) => `${e.tagName}.${e.className}:${e.offsetHeight}`).join(' ') + ` H=${b.clientHeight}`)); }
+        wide = wide && await fits(p) && await p.evaluate(() => [...document.querySelectorAll('.p-body, .course-body')].every((e) => e.scrollWidth <= e.clientWidth + 1 && e.scrollHeight <= e.clientHeight + 2));
+        // Katra komanda un katra kļūme arī jāietilpst.
+        if (await p.locator('.course-command').count()) {
+          const next = p.locator('.course-pair button').nth(1);
+          for (let n = 1; n <= 14; n++) {
+            for (const tab of [...await p.locator('.course-tabs button').all(), null]) {
+              if (tab) await tab.click();
+              await p.waitForTimeout(80);
+              const over = await p.$eval('.course-body', (e) => e.scrollHeight - e.clientHeight);
+              if (over > 2) { wide = false; console.log('PĀRI', name, 'komanda', n, over); }
+              if (!tab) break;
+            }
+            if (n < 14) await next.click();
+          }
+        }
         const at = await p.getAttribute('.study', 'data-step');
         await p.click('.course-next');
         if (!await p.locator(`.study[data-step="${Number(at) + 1}"]`).waitFor({ timeout: 2000 }).then(() => true, () => false)) break;
         steps += 1;
       }
-      if (name) ok(`${name}: 15 soļi, katrs ietilpst platumā`, steps === 15 && wide, [steps, wide]);
+      if (name) ok(`${name}: 19 soļi, katrs ietilpst ekrānā bez ritināšanas`, steps === 19 && wide, [steps, wide]);
     };
     const settings = async (p) => { if (!(await p.locator('#regKeep').isVisible())) await p.click('.reg-settings summary'); };
 
