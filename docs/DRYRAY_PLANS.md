@@ -108,6 +108,7 @@ Jāņa prasības vienuviet, lai nekas nepazūd. Agrākās pamatprasības (zīmol
 | Gaita pēc augstāk aprakstītā (rinda, „Esmu pozīcijā”, zvaniņš, vēsture telefonā) | PR 27 (0.33.0); ar īstiem telefoniem nav pārbaudīta |
 | Vēstures saglabāšana Google kontā | Prasīts; vēlāk (04. posms, vajag Jāņa Google klientu) |
 | Darbs bez interneta (03.f) | Būvē (atsevišķs zars) |
+| Trāpījumi ap mērķi: slēdzis „Tvert / Netvert”, tverot redz visu kameras laukumu | PR 28; ar īstu aprīkojumu nav pārbaudīts |
 
 ### B. Dalībnieka telefona dizains (2026-12-25)
 
