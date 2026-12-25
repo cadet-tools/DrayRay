@@ -137,3 +137,13 @@ access/entitlements.js (noteikumi; programma vēl neizmanto) → vēlāk: server
 - Abiem ir kopīgs „punkts vēl redzams” un aizsardzības laiks, tāpēc punkts, kas pāriet pār zonas robežu, ir viens šāviens (`shooter.js`).
 - Vairāki mērķi vienā kamerā: `zoneFor` dala kadru pa vidu starp blakus mērķiem; `nearSplit` atzīmē `shot.unsure`.
 - Trāpījumi tālāk par 0,08 no mērķa malas (`isFar`) iespējami tikai šajā režīmā; `targetSvg` un `drawDigitalTarget` tad attālina zīmējumu.
+
+## Mērķu un vingrinājumu paplašināmība
+
+Jāņa prasība, 2026-12-25: jaunus mērķus un vingrinājumus var pievienot vēlāk, un jauna ideja nedrīkst prasīt pārbūvi vai radīt konfliktus.
+
+- Mērķis (lapa, zonas, punkti) un vingrinājums (noteikumi, laiks, signāli) ir dati, nevis atsevišķs kods ekrānos.
+- Jaunu mērķi vai vingrinājumu pievieno ar ierakstu katalogā; esošos ierakstus un uztveršanu nemaina.
+- Tos pašus mērķu datus lieto drukai, punktu skaitīšanai un projektoram.
+- Ja idejai pietrūkst noteikuma vai zonas veida, to pievieno kā jaunu veidu; esošie paliek, kā bija.
+- Nepazīstamu vērtību noraida ar paziņojumu ([05. uzdevums](uzdevumi/05_vingrinajumi_duelji.md)).
