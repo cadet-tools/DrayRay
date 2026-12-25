@@ -1,6 +1,7 @@
 // Savienojuma ekrānu kopīgās daļas: teksti, pogas, stāvokļa indikators un QR kods.
 import { h } from '../shell/dom.js';
-import { put } from '../i18n.js';
+import { put, putAttr } from '../i18n.js';
+import { icon } from '../dom.js';
 import { newSecret } from '../connect/pairing.js';
 import qrcode from '../connect/vendor/qrcode.js';
 
@@ -44,4 +45,26 @@ export function status(key, tone = 'wait') {
   put(label, key);
   n.append(h('i', { 'aria-hidden': 'true' }), label);
   return n;
+}
+
+// Pilnekrāna poga. iPhone pārlūks lapai pilnekrānu nedod, tur pogas nav.
+export function fullscreenButton() {
+  if (!document.fullscreenEnabled) return null;
+  const b = h('button', { type: 'button', class: 'icon conn-fs' });
+  b.innerHTML = icon('full');
+  putAttr(b, 'aria-label', 'win.fullscreen');
+  putAttr(b, 'title', 'win.fullscreen');
+  b.addEventListener('click', () => {
+    const done = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+    done?.catch(() => {});
+  });
+  return b;
+}
+
+// Dalībnieka telefona ekrāns: logotips un pilnekrāns augšā, saturs, darbība un kājene apakšā.
+export function participantShell(body, action = null) {
+  return h('div', { class: 'conn-board' },
+    h('header', { class: 'p-top' }, h('img', { src: './assets/dryray-logo.png', alt: 'DRYRAY' }), fullscreenButton()),
+    h('div', { class: 'p-body' }, ...body.filter(Boolean)),
+    h('footer', { class: 'p-foot' }, action, h('small', {}, 'CADET.LV · DRYRAY')));
 }

@@ -1,7 +1,7 @@
 // Ziņas starp ierīcēm (posms 03). Tīras funkcijas bez pārlūka un tīkla.
 // Viss, kas atnāk no citas ierīces, ir nedroši dati: pieņem tikai zināmus tipus un laukus ar pārbaudītām vērtībām.
 export const PROTOCOL = 1;
-export const MESSAGE_MAX = 2000; // zīmes
+export const MESSAGE_MAX = 32000; // zīmes
 
 const ID = /^[A-Za-z0-9_-]{1,64}$/;
 const EVENT_ID = /^[A-Za-z0-9_-]{1,64}:\d{6,12}$/;
@@ -12,6 +12,9 @@ const oneOf = (...list) => (v) => list.includes(v);
 
 // Trāpījumi tāfelē: [u, v, punkti, laiks sekundēs].
 export const BOARD_MAX = 60;
+export const TRACE_SENT = 20; // kustības līnijas punkti vienam šāvienam
+const point = (x) => Array.isArray(x) && x.length === 2 && within(-0.2, 1.2)(x[0]) && within(-0.2, 3)(x[1]);
+const trace = (x) => Array.isArray(x) && x.length <= TRACE_SENT && x.every(point);
 const shot = (x) => Array.isArray(x) && x.length === 4 && within(-0.2, 1.2)(x[0]) && within(-0.2, 3)(x[1]) && within(0, 10)(x[2]) && within(0, 1e6)(x[3]);
 
 export const STATION_STATES = ['searching', 'ready', 'running', 'paused', 'stopped', 'error'];
@@ -24,8 +27,11 @@ export const TYPES = {
   // Dalībnieka telefonam: tikai viņa paša vārds, numurs un trāpījumi (pēdējie BOARD_MAX; count un total ir par visiem).
   board: { reliable: false, fields: {
     targetId: isId, state: oneOf(...STATION_STATES), n: within(1, 99), name: (v) => typeof v === 'string' && v.length <= 60,
-    scored: (v) => typeof v === 'boolean', count: within(0, 1000), total: within(0, 10000),
-    shots: (v) => Array.isArray(v) && v.length <= BOARD_MAX && v.every(shot)
+    scored: (v) => typeof v === 'boolean', count: within(0, 1000), total: within(0, 10000), best: within(0, 10), of: within(0, 1000),
+    // call: atskaites cipars vai „fire”; elapsed: sekundes kopš starta.
+    call: (v) => typeof v === 'string' && /^(\d{1,2}|fire)?$/.test(v), elapsed: within(0, 1e6),
+    shots: (v) => Array.isArray(v) && v.length <= BOARD_MAX && v.every(shot),
+    traces: (v) => Array.isArray(v) && v.length <= BOARD_MAX && v.every(trace)
   } },
   command: { reliable: true, fields: { targetId: isId, action: oneOf('start', 'pause', 'resume', 'stop') } },
   ack: { reliable: false, fields: { ack: eventId } }

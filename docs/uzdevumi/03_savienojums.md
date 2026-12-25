@@ -14,6 +14,8 @@ Dators un telefons apmainās ar notikumiem caur internetu, Wi-Fi bez interneta u
 8. Apps Script kods un soli pa solim instrukcija repozitorijā; HTTPS adreses iespēja izstrādes testiem.
 9. **Dalībnieka telefons** (Jānis, 2026-12-24): dalībnieks noskenē vadītāja datorā rādītu QR kodu, telefonā atveras DRYRAY lapa ar viņa mērķi, un tajā no vadītāja datora sinhronizē šī mērķa trāpījumus. Dalībniekam nav jāiet pie datora. Kods ir īslaicīgs un dod piekļuvi tikai savam mērķim, bez citu dalībnieku datiem.
 
+Paplašinātās prasības (Jānis, 2026-12-25): [dalībnieka vide](03_dalibnieka_vide.md).
+
 ## Gatavs, kad
 Testi ar divām pārlūka lapām aptver visus trīs veidus, pārrāvumu un dubultus; dalībnieka telefons redz tikai sava mērķa trāpījumus. PR uzraksta, ko Jānim izmēģināt ar īstu telefonu.
 
