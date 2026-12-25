@@ -7,6 +7,7 @@ import { guestPair, newSecret } from '../connect/pairing.js';
 import { openRegistration } from '../connect/register.js';
 import { createLink } from '../connect/link.js';
 import { boardOf } from './boards.js';
+import { numberOf } from './scoreboard.js';
 import { cleanName } from '../storage.js';
 import { addToQueue, allowPosition, clearQueue, inPosition, leavePosition, loadQueue, placeOf, refusePosition, removeFromQueue, reorder, seriesDone, skipPosition, startQueue } from './queue.js';
 import { deviceId } from './connectUi.js';
@@ -145,7 +146,7 @@ function stepOf(p) {
     else if (place.kind === 'queue') step = place.ahead ? 'queued' : 'next';
     else step = 'complete';
   }
-  return { targetId: TARGET, step, position: place?.position || 0, positions: place?.positions || 0, ahead: place?.ahead || 0, series: place?.series || 0, of: place?.of || 0, pass: place?.pass || 0, passes: place?.passes || 0, moved: !!place?.moved,
+  return { targetId: TARGET, step, no: p ? numberOf(p.id) : 0, position: place?.position || 0, positions: place?.positions || 0, ahead: place?.ahead || 0, series: place?.series || 0, of: place?.of || 0, pass: place?.pass || 0, passes: place?.passes || 0, moved: !!place?.moved,
     elapsed: Math.max(0, Math.round((Date.now() - (lesson?.started || Date.now())) / 1000)), duration: o.duration, fullscreen: o.fullscreen, awake: o.awake };
 }
 

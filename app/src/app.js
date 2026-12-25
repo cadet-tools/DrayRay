@@ -8,6 +8,7 @@ import { Session } from './session.js';
 import { Menu, STEPS } from './menu.js';
 import { byShots, exercise, shotsFor, DISTANCES } from './exercises.js';
 import { addResult } from './results.js';
+import { initScoreboard, recordSeries } from './flow/scoreboard.js';
 import { watchRounds } from './flow/rounds.js';
 import { showSafety } from './flow/safety.js';
 import { SoloView } from './flow/solo.js';
@@ -29,7 +30,7 @@ import { renderPage } from './shell/pages.js';
 import { onConnectChange, onPhoneCamera, takeCode } from './flow/connect.js';
 import { PHONE_CAMERA, listVideoInputs } from './camera.js';
 import { watchBoards } from './flow/boards.js';
-import { currentLesson, laneNames, loadQueue, queueActions, watchLesson } from './flow/lesson.js';
+import { currentLesson, laneNames, loadQueue, queueActions, watchLesson, loadLesson } from './flow/lesson.js';
 import { startNotices } from './flow/notify.js';
 import { authChanged, onAuth, setAuthProvider } from './account/auth.js';
 import { GOOGLE_CLIENT_ID } from './account/config.js';
@@ -352,6 +353,7 @@ async function launch(isSolo, friends = 0) {
         set: isSolo ? '' : current.setId,
         ...(isSolo || friends ? {} : { name: names[shooter.index - 1] || '', groupName: state.groupName || '' }) }) : null;
       if (kept?.unsaved) toast('toast.historyFull', 'warn');
+      if (scored && !isSolo && shooter.shots.length) recordSeries(shooter.index, shooter.name, shooter.shots);
     }
   };
   const current = new Session(isSolo
@@ -575,6 +577,11 @@ setInterval(() => {
   });
 }, 300);
 startNotices();
+initScoreboard(() => ({
+  shooters: session && !session.setup.solo ? session.shooters : [],
+  exercise: exerciseName(exercise(state.exercise), shotsFor(exercise(state.exercise), state.shotCount)),
+  groupName: state.groupName, distance: state.distance
+}), () => String(loadLesson()?.open ? loadLesson().started : 'free'));
 watchLesson({
   getExercise: () => exercise(state.exercise).id,
   isScored: () => exercise(state.exercise).scored,

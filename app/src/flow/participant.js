@@ -124,7 +124,7 @@ async function join() {
         if (mine !== run) return;
         if (msg.type === 'lesson') {
           const previous = lesson?.step;
-          const same = lesson && ['step', 'moved', 'position', 'positions', 'ahead', 'series', 'of', 'pass', 'passes', 'duration', 'fullscreen', 'awake'].every((k) => lesson[k] === msg[k]);
+          const same = lesson && ['step', 'no', 'moved', 'position', 'positions', 'ahead', 'series', 'of', 'pass', 'passes', 'duration', 'fullscreen', 'awake'].every((k) => lesson[k] === msg[k]);
           lesson = msg;
           // Pēc pārlādes pieteikumu no jauna nesūta.
           if (out()) { me.joined = false; keep(); }
@@ -170,7 +170,7 @@ const mark = (name, cls = '') => {
 const fullName = () => `${me.name} ${me.surname}`.trim();
 const extras = () => me.fields.map((f) => me.values[f]).filter(Boolean).join(' · ');
 const groupLine = () => (me.group ? h('p', { class: 'p-extra' }, me.group) : null);
-const who = () => [h('p', { class: 'p-name' }, fullName()), groupLine(), extras() ? h('p', { class: 'p-extra' }, extras()) : null];
+const who = () => [h('p', { class: 'p-name' }, fullName()), lesson?.no ? h('p', { class: 'p-extra' }, t('me.number', { n: two(lesson.no) })) : null, groupLine(), extras() ? h('p', { class: 'p-extra' }, extras()) : null];
 const two = (n) => String(n).padStart(2, '0');
 
 // Vietas un mērķi: savs izcelts, pārējie pelēki. Divi vai četri lauki, kā nodarbībā.
