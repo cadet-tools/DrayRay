@@ -178,11 +178,11 @@ Jānim ir projektors un aizsargbrilles; pārbaude uz projektora vēl nav notikus
 | Iestatījumus atceras pārlūkā, vēlāk kontā | Pārlūkā apvienots; kontā prasīts (04) |
 | Telefonā vadītāja vidi nerāda | Apvienots |
 
-### Sacensību ekrāns (2026-12-25)
+### Rezultātu ekrāns (2026-12-25)
 
 | Prasība | Stāvoklis |
 |---|---|
-| Prezentācijas ekrāns (otram displejam vai projektoram): dalībnieku rezultāti un vieta grupā, izmantojams sacensībās | Maketis nosūtīts; gaida Jāņa atbildi |
+| Prezentācijas ekrāns (otram displejam vai projektoram): dalībnieku rezultāti un vieta grupā; lietojams sacensībās un citur, tāpēc ekrānā neraksta „Sacensības” | Maketis nosūtīts; gaida Jāņa atbildi |
 | Tajā pašā ekrānā organizācija: kurš pēc kārtas, kur jāiet, kurā vietā dalībnieks ir | Maketis nosūtīts; gaida Jāņa atbildi |
 
 ### H. Produkts un darba kārtība
