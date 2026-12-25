@@ -1,0 +1,247 @@
+// Vingrinājuma norise: signāls, priekšlaicīgs šāviens, kārtas, beigas. Uztveršanu nemaina: tikai sāk un
+// beidz dalībnieku logu sērijas un nolasa to šāvienus. Priekšlaicīgu šāvienu pamana tā, ka logs uztver jau
+// pirms signāla, un viss, kas reģistrēts līdz signālam, ir par agru.
+import { TARGET_CONFIG } from '../config.js';
+import { finished, firstWins, knockoutLoser, plan, reactionStandings, reactionWinner, result, winner } from './rules.js';
+
+export const DELAY = [2000, 5000]; // nejaušais signāls, ms
+const PAUSE_MS = 2500;             // starp kārtām un pēc priekšlaicīga šāviena
+const IDLE_ROUNDS = 3;             // izslēgšanā tik kārtas bez neviena šāviena nozīmē neizšķirtu
+
+export class DrillRun {
+  // players: [{ name, shooters: [Shooter] }]; onChange() pēc katras izmaiņas; onDone(summary).
+  constructor({ drill, session, players, audio, onChange, onDone, random = Math.random }) {
+    Object.assign(this, { drill, session, audio, onChange, onDone, random });
+    this.players = players.map((p) => ({ ...p, out: false, result: null, shots: [], all: [] }));
+    this.targets = Math.max(...this.players.map((p) => p.shooters.length));
+    this.phase = 'ready'; // ready | count | wait | go | between | done
+    this.round = 1;
+    this.plan = {};
+    this.note = null;     // { key, params } paziņojums dalībniekiem
+    this.rounds = [];     // reakcija: laiki; izslēgšana: { shots, loser }
+    this._token = 0;
+    this._frame = requestAnimationFrame(() => this._loop());
+  }
+
+  get alive() { return this.players.map((p, i) => (p.out ? -1 : i)).filter((i) => i >= 0); }
+  get running() { return this.phase !== 'ready' && this.phase !== 'done'; }
+
+  _set(phase, note = null) { this.phase = phase; this.note = note; this.onChange(); }
+  _later(ms, fn) { const token = this._token; setTimeout(() => { if (token === this._token) fn(); }, ms); }
+
+  // Visi vingrinājuma logi redz mērķi un kamera strādā.
+  get isReady() { return this.players.every((p) => p.shooters.every((s) => s.H && s.camera.ready && !s.targetProblem)); }
+
+  start() {
+    if (this.running) return false;
+    if (this.phase === 'done') this._resetMatch();
+    if (!this.isReady) { this._set('ready', { key: 'drill.needTarget' }); return false; }
+    this.audio.resume();
+    this.warned = new Set();
+    this._arm();
+    return true;
+  }
+
+  _resetMatch() {
+    this.round = 1;
+    this.rounds = [];
+    this.players.forEach((p) => { p.out = false; p.all = []; p.result = null; p.shots = []; });
+  }
+
+  _halt() {
+    this._token += 1;
+    this.session.stopAnnounced = true; // kopējo beigu signālu starp kārtām neatskaņo
+    this.players.forEach((p) => p.shooters.forEach((s) => s.stopEarly()));
+  }
+
+  // „Apturēt”: kārtas un iznākumu neieskaita.
+  stop() {
+    this._halt();
+    this._resetMatch();
+    this._set('ready');
+  }
+
+  _fail(key) {
+    this._halt();
+    this._set('ready', { key });
+  }
+
+  _arm() {
+    this._token += 1;
+    this.session.stopAnnounced = true;
+    this.session.setId = Date.now().toString(36);
+    this.forfeit = new Set();
+    this.plan = plan(this.drill, this.targets, this.random);
+    const playing = this.alive.map((i) => this.players[i]);
+    this.players.forEach((p) => { p.shots = []; p.result = null; });
+    for (const p of playing) {
+      for (const s of p.shooters) {
+        s.stopEarly();
+        if (!s.armForGroupCountdown()) { this._fail('drill.needTarget'); return; }
+        // Ātrumā un uzdevumos skaita nav: sēriju beidz vingrinājuma noteikumi.
+        s.shotCount = this.drill.shots && this.drill.rule !== 'atrums' ? this.drill.shots : Infinity;
+      }
+    }
+    this.playing = playing.flatMap((p) => p.shooters);
+    const token = this._token;
+    if (this.drill.start === 'signals') {
+      this._set('count');
+      this.audio.countdown(this.session.settings.countdownFrom, {
+        isCancelled: () => token !== this._token,
+        onTick: (n) => this.playing.forEach((s) => s.showCountdown(n)),
+        onFire: () => { if (token === this._token) { this._open(); this._signal(false); } }
+      });
+      return;
+    }
+    this._open();
+    if (this.drill.start === 'uzreiz') { this.audio.countBeep(true); this._signal(false); return; }
+    this.playing.forEach((s) => { s.countLabel = null; s.render(); });
+    this._set('wait', { key: 'drill.wait' });
+    this._later(DELAY[0] + this.random() * (DELAY[1] - DELAY[0]), () => this._signal(true));
+  }
+
+  _open() {
+    this.playing.forEach((s) => s.goLive());
+    this.liveAt = performance.now();
+    this.signalAt = null;
+  }
+
+  _signal(announce) {
+    if (this._interrupted()) return;
+    const token = this._token;
+    if (this.phase === 'wait') this._read(); // tas, kas reģistrēts līdz šim brīdim, ir pirms signāla
+    if (token !== this._token) return;
+    this.signalAt = performance.now();
+    this.delay = announce ? (this.signalAt - this.liveAt) / 1000 : 0;
+    if (announce) {
+      this.audio.countBeep(true);
+      this.playing.forEach((s) => { if (!s.isLive) return; s.countLabel = 'fire'; s.render(); setTimeout(() => { if (s.countLabel === 'fire') { s.countLabel = null; s.render(); } }, 900); });
+    }
+    this._set('go');
+  }
+
+  // Kamera pazuda vai lapa paslēpta: kārtu sāk no jauna ar „Sākt”.
+  _interrupted() {
+    if (!this.playing.some((s) => s.isPaused || s.camera.error)) return false;
+    this._fail('drill.interrupted');
+    return true;
+  }
+
+  // Dalībnieka šāvieni šajā kārtā; loga laiki ir starplaiki, šeit — sekundes kopš signāla.
+  _shotsOf(p) {
+    const list = [];
+    for (const s of p.shooters) {
+      let at = 0;
+      for (const x of s.shots) {
+        at += x.time || 0;
+        list.push({ u: x.u, v: x.v, score: x.score, trace: x.trace, target: s.targetIndex + 1, t: at - (this.delay || 0) });
+      }
+    }
+    return list.sort((a, b) => a.t - b.t);
+  }
+
+  _read() {
+    const aspect = TARGET_CONFIG.targetAspect;
+    if (this.phase === 'wait') {
+      const early = this.alive.find((i) => !this.forfeit.has(i) && this.players[i].shooters.some((s) => s.shots.length));
+      if (early !== undefined) this._falseStart(early);
+      return;
+    }
+    if (this.phase !== 'go') return;
+    const ctx = { ...this.plan, aspect, widthCm: this.session.settings.calibrationWidthCm };
+    let changed = false;
+    for (const i of this.alive) {
+      if (this.forfeit.has(i)) continue;
+      const p = this.players[i];
+      const shots = this._shotsOf(p);
+      if (p.result && shots.length === p.shots.length) continue;
+      p.shots = shots;
+      p.result = result(this.drill, shots, ctx);
+      if (finished(this.drill, p.result)) p.shooters.forEach((s) => s.stopEarly());
+      changed = true;
+    }
+    const playing = this.alive.filter((i) => !this.forfeit.has(i)).map((i) => this.players[i]);
+    const late = this.drill.timeLimit !== null && (performance.now() - this.signalAt) / 1000 > this.drill.timeLimit;
+    const all = playing.every((p) => p.result && finished(this.drill, p.result));
+    const first = firstWins(this.drill) && playing.some((p) => p.result?.done);
+    if (late || all || first) this._endRound(ctx);
+    else if (changed) this.onChange();
+  }
+
+  // Pirmais priekšlaicīgais šāviens sāk kārtu no jauna; atkārtotu neieskaita un kārtu šis dalībnieks zaudē.
+  _falseStart(i) {
+    const name = this.players[i].name;
+    if (!this.warned.has(i)) {
+      this.warned.add(i);
+      this._halt();
+      this.audio.wrong?.();
+      this._set('between', { key: 'drill.early', params: { name } });
+      this._later(PAUSE_MS, () => this._arm());
+      return;
+    }
+    this.forfeit.add(i);
+    this.players[i].shooters.forEach((s) => s.stopEarly());
+    this.audio.wrong?.();
+    this.note = { key: 'drill.earlyAgain', params: { name } };
+    if (this.alive.every((n) => this.forfeit.has(n))) this._endRound({ ...this.plan, aspect: TARGET_CONFIG.targetAspect, widthCm: this.session.settings.calibrationWidthCm });
+    else this.onChange();
+  }
+
+  _endRound(ctx) {
+    this.playing.forEach((s) => s.stopEarly());
+    this._token += 1;
+    for (const i of this.alive) {
+      const p = this.players[i];
+      if (this.forfeit.has(i)) p.shots = [];
+      p.result = result(this.drill, p.shots, ctx);
+      p.all.push(...p.result.shots);
+    }
+    const d = this.drill;
+    if (d.knockout) return this._endKnockout();
+    if (d.rounds) {
+      this.rounds.push(this.players.map((p) => p.result.shots.find((s) => s.score > 0)?.t ?? null));
+      if (this.round < d.rounds) return this._next();
+      const standings = reactionStandings(this.rounds, this.players.length);
+      return this._finish({ standings, winner: this.players.length > 1 ? reactionWinner(standings) : null });
+    }
+    return this._finish({ winner: this.players.length > 1 ? winner(d, this.players.map((p) => p.result)) : null });
+  }
+
+  _endKnockout() {
+    const alive = this.alive;
+    const shots = {};
+    alive.forEach((i) => { shots[i] = this.players[i].result.shots[0]; });
+    const loser = knockoutLoser(alive, shots);
+    this.rounds.push({ shots: this.players.map((p, i) => (alive.includes(i) ? shots[i] || null : undefined)), loser });
+    if (loser !== null) this.players[loser].out = true;
+    if (this.alive.length === 1) return this._finish({ winner: this.alive[0] });
+    const idle = this.rounds.slice(-IDLE_ROUNDS);
+    if (idle.length === IDLE_ROUNDS && idle.every((r) => r.shots.every((s) => !s))) return this._finish({ winner: null });
+    return this._next(loser === null ? { key: 'drill.extra' } : { key: 'drill.dropped', params: { name: this.players[loser].name } });
+  }
+
+  _next(note) {
+    this.round += 1;
+    this.warned = new Set();
+    this._set('between', note || { key: 'drill.roundDone' });
+    this._later(PAUSE_MS, () => this._arm());
+  }
+
+  _finish(extra) {
+    this.summary = { drill: this.drill, plan: this.plan, rounds: this.rounds, players: this.players, ...extra };
+    this._set('done');
+    this.onDone(this.summary);
+  }
+
+  _loop() {
+    this._frame = requestAnimationFrame(() => this._loop());
+    if (this.phase !== 'wait' && this.phase !== 'go') return;
+    if (!this._interrupted()) this._read();
+  }
+
+  dispose() {
+    this._token += 1;
+    cancelAnimationFrame(this._frame);
+    this.phase = 'ready';
+  }
+}

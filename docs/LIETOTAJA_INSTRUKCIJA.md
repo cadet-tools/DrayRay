@@ -63,6 +63,15 @@ Ja treniņa laikā parādās, ka mērķis pazudis vai pakustējies, parādi kame
 
 ![Rezultāts](ekranuznemumi/0.20_rezultats.jpg)
 
+### Vingrinājumi un dueļi
+
+Sadaļā **Vingrinājumi** individuālajā vidē ir arī grupēšana, ieskaite, sērija ar laiku, ātrums, precizitāte un ātrums, uz signālu, šaut / nešaut un secība. Sadaļā **Duelis** ir seši dueļi 2–4 dalībniekiem.
+
+1. Izvēlies veidu un, ja jautā, dalībnieku vai mērķu skaitu. Katram mērķim vajag savu izdrukātu lapu, visām jābūt vienas kameras skatā.
+2. Apstiprini drošību un spied **Sākt**. Ja ir nejaušs signāls, gaidi pīkstienu.
+3. Šāviens pirms signāla kārtu sāk no jauna; atkārtotu neieskaita un kārtu šis dalībnieks zaudē.
+4. Beigās redzams rezultāts vai uzvarētājs. **Vēlreiz** sāk to pašu uzdevumu, **Apturēt** kārtu neieskaita.
+
 ## 5. Grupas nodarbība
 
 Vadītāja sākumlapā spied **Sākt nodarbību**. Četros soļos izvēlies:

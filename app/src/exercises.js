@@ -1,7 +1,15 @@
-// Vingrinājumi kā dati. Jaunu veidu (ātrums, signāls, dueļi) pievieno šeit, kad tas strādā (posms 05).
+// Vingrinājumu saraksts. Precizitātes sērijas ir šeit; pārējo veidu un dueļu dati ir drills/catalog.js.
 // shots: šāvienu skaits sērijā; null = lietotāja ievadīts (1–100); Infinity = bez ierobežojuma.
-// wip: vēl nav izveidots, rāda ar žetonu „Izstrādē” un nevar sākt. group: filtrs sarakstā.
+// drill: norisi vada drills/run.js. group: filtrs sarakstā.
 // Attāluma izvēle (metros): tikai pieraksta pie rezultāta, punktus nemaina.
+import { DRILLS } from './drills/catalog.js';
+import { textTable } from './i18n.js';
+
+const groupOf = (d) => (d.duel ? 'duo' : d.rule === 'izvele' || d.rule === 'seciba' ? 'tactical' : d.rule === 'atrums' || d.rule === 'jaukts' || d.id === 'timed' ? 'speed' : 'precision');
+const iconOf = (d) => (d.duel ? 'duel' : d.rule === 'grupesana' ? 'dots' : d.pass ? 'check' : d.rounds ? 'sound' : d.rule === 'atrums' || d.rule === 'jaukts' || d.id === 'timed' ? 'clock' : 'target');
+// Nosaukumi un apraksti nāk no vingrinājuma datiem, lai tie nebūtu divās vietās.
+for (const d of DRILLS) Object.assign(textTable(), { [`ex.${d.id}`]: [d.name.lv, d.name.en], [`ex.${d.id}About`]: [d.description.lv, d.description.en] });
+
 export const DISTANCES = [3, 5, 7, 10, 15, 25];
 
 export const EXERCISES = [
@@ -10,17 +18,14 @@ export const EXERCISES = [
   { id: 'p3', shots: 3, group: 'precision', icon: 'target', scored: true },
   { id: 'custom', shots: null, group: 'precision', icon: 'target', scored: true },
   { id: 'free', shots: Infinity, group: '', icon: 'aim', scored: false },
-  { id: 'grouping', wip: true, group: 'precision', icon: 'dots' },
-  { id: 'exam', wip: true, group: 'precision', icon: 'check' },
-  { id: 'signal', wip: true, group: 'speed', icon: 'sound' },
-  { id: 'timed', wip: true, group: 'speed', icon: 'clock' },
-  { id: 'duel', wip: true, group: 'duo', icon: 'duel' }
+  // Posma 05 vingrinājumi un dueļi: dati ir drills/catalog.js, šeit tikai kartīte sarakstam.
+  ...DRILLS.map((d) => ({ id: d.id, shots: d.shots, group: groupOf(d), icon: iconOf(d), scored: true, drill: true }))
 ];
 
-export const exercise = (id) => EXERCISES.find((e) => e.id === id && !e.wip) || EXERCISES[0];
+export const exercise = (id) => EXERCISES.find((e) => e.id === id) || EXERCISES[0];
 
 // Sērijas garums; „savs skaits” ņem lietotāja ievadīto.
 export const shotsFor = (ex, custom) => (ex.shots === null ? custom : ex.shots);
 
 // Vingrinājums, kas atbilst šāvienu skaitam (piemēram, pēc maiņas treniņa iestatījumos).
-export const byShots = (n) => EXERCISES.find((e) => e.shots === n && !e.wip)?.id || 'custom';
+export const byShots = (n) => EXERCISES.find((e) => e.shots === n && !e.drill)?.id || 'custom';

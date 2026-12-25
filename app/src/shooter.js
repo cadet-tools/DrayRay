@@ -1402,14 +1402,14 @@ export class Shooter {
   }
 
   _renderScore() {
-    putRaw(this.elShots, `${this.shots.length} / ${this.shotCount}`);
+    putRaw(this.elShots, `${this.shots.length} / ${Number.isFinite(this.shotCount) ? this.shotCount : '∞'}`);
     this._renderTotals(this.shots);
     this._renderStrip(this.shots, this.shotCount);
   }
 
   // Loga statuss: [teksta atslēga, veids, parametri]. Veids: '' | live | ok | warn | bad.
   _phaseNow() {
-    const n = this.shots.length, of = this.shotCount;
+    const n = this.shots.length, of = Number.isFinite(this.shotCount) ? this.shotCount : '∞';
     if (this.state === STATE.DONE) {
       const g = n >= 2 ? groupStats(this.shots, this.settings.calibrationWidthCm) : null;
       return g ? ['phase.doneGroup', 'ok', { mm: g.mm.toFixed(0) }] : ['phase.done', 'ok'];
