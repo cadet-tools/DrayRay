@@ -2,6 +2,9 @@
 // IMITĒTA kamera un starpnieks; ar projektoru un īstu lāzeru tas NAV pārbaudīts.
 // Lietojums: node ekrans.cjs <ports>
 const path = require('path');
+const fs = require('fs');
+const os = require('os');
+const { execFileSync } = require('child_process');
 const L = require('./lib.cjs');
 const relayScript = require('./relaysim.cjs');
 const port = process.argv[2];
@@ -10,6 +13,13 @@ const ok = (name, pass, info = '') => { if (!pass) bad++; console.log(`${pass ? 
 const URL = `http://127.0.0.1:${port}/`;
 
 (async () => {
+  // Testa vidē un demonstrācijā liek tikai uzskaitītos failus: ekrāna lapai jābūt abās būvēs.
+  for (const script of ['cloudflare/build-test.cjs', 'demo/build.cjs']) {
+    const out = fs.mkdtempSync(path.join(os.tmpdir(), 'dryray-build-'));
+    execFileSync(process.execPath, [path.join(__dirname, '../..', script), out], { stdio: 'ignore' });
+    ok(`${script}: būvē ir ekrāna lapa`, fs.existsSync(path.join(out, 'results.html')));
+    fs.rmSync(out, { recursive: true, force: true });
+  }
   const relay = relayScript();
   const b = await L.launch();
   try {
@@ -99,6 +109,13 @@ const URL = `http://127.0.0.1:${port}/`;
       await L.lang(p, lang === 'lv' ? 'en' : 'lv');
       await w.waitForFunction((t) => document.title.includes(t), lang === 'lv' ? 'Results screen' : 'Rezultātu ekrāns');
       ok(`${lang}: valoda mainās arī ekrānā`, true);
+      // Neatvērusies ekrāna lapa nedrīkst atkārtoti mest kļūdas vadītāja logā.
+      await w.close();
+      await c.route(/results\.html/, (r) => r.fulfill({ status: 404, contentType: 'text/plain', body: '' }));
+      await p.click('#resBtn'); await p.click('#resOpen');
+      await p.waitForFunction(() => /neatvērās|did not open/.test(document.getElementById('toasts').textContent));
+      await p.waitForTimeout(1500);
+      ok(`${lang}: ja ekrāna lapa neatveras, to pasaka un logu aizver`, c.pages().length === 1, c.pages().length);
       ok(`${lang}: bez kļūdām`, !errs.length, errs);
       await c.close();
     }
