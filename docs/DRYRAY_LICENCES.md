@@ -29,6 +29,7 @@ Stāvoklis 2026-12-22. Saraksta pilnīgumu pārbauda `tests/audits/licences.cjs`
 | Skaņas | `app/src/audio.js` | Rada programma; audio failu nav | Projekta īpašums | – |
 | Izglītības uzdevumi un jautājumi | `app/src/edu/` | Sastādīti šim projektam | Projekta īpašums | Faktus pirms lietošanas skolā pārskata skolotājs |
 | Mērķu stūru kodi | `app/targets/` | Raksti no OpenCV vārdnīcas `DICT_4X4_250` | Apache-2.0 | Drukātajām lapām papildu prasību neesam atraduši |
+| jsQR 1.4.0 (QR nolasīšana savienošanai bez interneta) | `app/src/connect/vendor/jsqr.js` | Cosmo Wolfe | Apache-2.0, teksts `jsqr-LICENSE.txt` | Licences teksts paliek blakus failam |
 | Google Identity Services | Ielādē no `https://accounts.google.com` tikai pēc pogas „Pieteikties ar Google”; pašlaik izslēgts, projektā nav | Google | [Google API noteikumi](https://developers.google.com/terms) | Jāievēro Google pogas noformējums un privātuma politikā jāapraksta |
 
 Sadaļā „Demonstrācija” ir saite uz publisko demonstrāciju `https://dryray.cadet-latvia.workers.dev/`; programma no turienes neko neielādē.

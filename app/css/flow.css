@@ -720,3 +720,11 @@ html.phone #app[data-view=group] .shooter:not(:fullscreen) .phone-link{width:32p
 @media (orientation:landscape) and (max-height:600px){
   .p-caption,.p-seats.targets{display:none}
 }
+
+.conn-pair{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;align-items:center}
+.conn-pair .conn-qr{width:min(100%,360px,46vh)}
+.conn-pair .conn-video{width:min(100%,360px);max-height:46vh}
+.conn-mirror{transform:scaleX(-1)}
+.conn-answer{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:16px;box-sizing:border-box}
+.conn-answer p{margin:0;font-size:20px;text-align:center}
+.conn-answer .conn-qr{width:min(100%,90vw,70vh);max-width:none}

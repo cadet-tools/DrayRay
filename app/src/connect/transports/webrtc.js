@@ -5,7 +5,7 @@ const OPEN_MS = 20000;
 
 // video: šī puse (dators) gaida otras puses kameras attēlu.
 // Lāzera punkts ir sīks: saglabā izšķirtspēju un atļauj lielāku datu plūsmu (vietējā tīklā tā pietiek).
-async function preferSharp(sender) {
+export async function preferSharp(sender) {
   try {
     const p = sender.getParameters();
     p.degradationPreference = 'maintain-resolution';

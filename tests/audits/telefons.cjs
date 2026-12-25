@@ -35,6 +35,43 @@ const PHONE = { hasTouch: true, isMobile: true };
     const fits = (p) => p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
     const playing = (p) => p.waitForFunction(() => { const v = document.querySelector('.conn-video'); return v && v.videoWidth > 0 && v.currentTime > 0.3; });
 
+    // Bez interneta: starpnieku nelieto. Datora kameru imitē audekls, kurā ieliek telefona rādīto kodu.
+    for (const lang of ['lv', 'en']) {
+      const pc = await open({ width: 1366, height: 768 }, { url: `${URL}#/savienot`, lang });
+      let asked = 0;
+      await pc.context().route('https://relay.test/**', (r) => { asked += 1; r.abort(); });
+      await pc.evaluate(() => {
+        const canvas = document.createElement('canvas');
+        canvas.width = 800; canvas.height = 800;
+        const ctx = canvas.getContext('2d');
+        const image = new Image();
+        setInterval(() => { ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, 800, 800); if (image.width) ctx.drawImage(image, 100, 100, 600, 600); }, 100);
+        window.__show = (src) => { image.src = src; };
+        navigator.mediaDevices.getUserMedia = async () => canvas.captureStream(10);
+      });
+      await step(pc, 'idle');
+      await pc.locator('.conn button', { hasText: lang === 'lv' ? 'Bez interneta' : 'No internet' }).click();
+      await step(pc, 'local');
+      const join = await pc.locator('.conn-url').textContent();
+      ok(`${lang}: bez interneta: QR kods ar piedāvājumu`, /#\/savienot\/w\/[A-Za-z0-9_-]{100,}$/.test(join) && join.length < 1400, join.length);
+      await shot(pc, `pc-local-${lang}`);
+      const tel = await open({ width: 390, height: 844 }, { extra: PHONE, url: join, lang });
+      await step(tel, 'idle');
+      await tel.click('.conn button.go');
+      await tel.waitForSelector('.conn-answer svg.conn-qr');
+      await shot(tel, `tel-local-${lang}`);
+      ok(`${lang}: bez interneta: telefons rāda atbildes kodu`, await fits(tel));
+      const png = await tel.locator('.conn-answer svg.conn-qr').screenshot();
+      await pc.evaluate((src) => window.__show(src), `data:image/png;base64,${png.toString('base64')}`);
+      await step(pc, 'connected'); await step(tel, 'connected');
+      await playing(pc);
+      ok(`${lang}: bez interneta: savienots, dators redz telefona attēlu, starpnieku nelieto`, asked === 0, asked);
+      await (lang === 'lv' ? tel : pc).click('.conn button.danger');
+      await step(pc, lang === 'lv' ? 'lost' : 'idle').catch(() => {});
+      ok(`${lang}: bez interneta: nav kļūdu`, !pc.errs.length && !tel.errs.length, [...pc.errs, ...tel.errs]);
+      await pc.context().close(); await tel.context().close();
+    }
+
     for (const [lang, vp] of [['lv', { width: 1366, height: 768 }], ['en', { width: 1366, height: 768 }]]) {
       const pc = await open(vp, { url: `${URL}#/savienot`, lang });
       await step(pc, 'idle');
