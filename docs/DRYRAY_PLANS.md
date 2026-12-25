@@ -66,7 +66,7 @@ Jāņa prasības vienuviet, lai nekas nepazūd. Agrākās pamatprasības (zīmol
 
 ### A. Nodarbības gaita ar dalībnieku telefoniem (2026-12-25)
 
-Šī ir noteicošā versija, ja agrāks apraksts atšķiras. Pamatprasības un maketi: [03. uzdevums](uzdevumi/03_savienojums.md), dalībnieka vides apraksts nāk ar PR 26 un 27 (`docs/uzdevumi/03_dalibnieka_vide.md`).
+Šī ir noteicošā versija, ja agrāks apraksts atšķiras. Pamatprasības un maketi: [03. uzdevums](uzdevumi/03_savienojums.md), dalībnieka vides apraksts (`docs/uzdevumi/03_dalibnieka_vide.md`) un nodarbības gaitas apraksts (`docs/uzdevumi/03_nodarbibas_gaita.md`) nāk ar PR 26 un 27. Versiju numuri reģistrā ir zaru numuri līdz apvienošanai.
 
 **Vadītāja priekšdarbi:** izveido grupu; nosaka pozīciju skaitu, piegājienus, sērijas un šāvienus sērijā (lai programma zina, kā skaitīt), citus iestatījumus pēc vajadzības. Sagatavo vietu un parāda QR anketu.
 
@@ -105,7 +105,7 @@ Jāņa prasības vienuviet, lai nekas nepazūd. Agrākās pamatprasības (zīmol
 | QR anketa un dalībnieku saraksts (03.e) | PR 25; Jānis: vispirms pārbaudīs |
 | Dalībnieka pārskats, sērijas laiks, pelēks mērķis pirms starta, „UGUNI”, pirmais šāviens tabulā augšā, pilnekrāns, ekrāns neaizmieg (arī telefonam-kamerai) | PR 26 |
 | Nodarbības stāvokļi, vadītāja iestatījumi un profili, izloze | PR 27. Jānis izmēģināja 0.31.1: gaita **neatbilda** prasītajam |
-| Gaita pēc augstāk aprakstītā (rinda, „Esmu pozīcijā”, zvaniņš, vēsture telefonā) | Būvē |
+| Gaita pēc augstāk aprakstītā (rinda, „Esmu pozīcijā”, zvaniņš, vēsture telefonā) | PR 27 (0.33.0); ar īstiem telefoniem nav pārbaudīta |
 | Vēstures saglabāšana Google kontā | Prasīts; vēlāk (04. posms, vajag Jāņa Google klientu) |
 | Darbs bez interneta (03.f) | Būvē (atsevišķs zars) |
 
@@ -113,8 +113,8 @@ Jāņa prasības vienuviet, lai nekas nepazūd. Agrākās pamatprasības (zīmol
 
 | Prasība | Stāvoklis |
 |---|---|
-| Visur pilns logo un BOOT sākumā; logo vietā virsrakstus neliek | Būvē |
-| Animācijas un ikonas (savienošanās, sinhronizēšana, gaidīšana u. c.), interaktīvs un moderns, bet rīka kopējo dizainu nemaina | Būvē |
+| Visur pilns logo un BOOT sākumā; logo vietā virsrakstus neliek | PR 27 |
+| Animācijas un ikonas (savienošanās, sinhronizēšana, gaidīšana u. c.), interaktīvs un moderns, bet rīka kopējo dizainu nemaina | PR 27 |
 | Galvenais redzams bez ritināšanas, stāvus un guļus | PR 26 un 27 |
 
 ### C. Mērķi un mērķu bibliotēka (2026-12-25)
