@@ -32,6 +32,15 @@ Pēc Jāņa pārbaudes ar īstu telefonu (0.33.0). Numuri 0.34.0–0.36.0 aizņe
 - Pēc sērijas rezultātu lapa ritinās un mērķis ir mazāks; vēstures mērķis ir vidū, pogas vienā režģī.
 - Pārbaudīts tikai ar imitētu kameru, starpnieku un telefoniem.
 
+## [0.33.1] – 2026-12-25
+
+### Mainīts
+
+- Kājene: CADET.LV · DRYRAY, versija, saziņa, saites uz informācijas lapām un viens paziņojums, ka rīks ir izstrādē. Autora vārda programmā vairs nav.
+- „Par DRYRAY” blokos; privātuma politika atbilstoši tam, ko programma glabā un sūta (arī QR pieteikšanās, dalībnieka telefons, starpnieks); palīdzība, noteikumi, piekļuve un demonstrācija bez izstrādes tekstiem.
+- Īpašnieks, gadi un e-pasts vienuviet (`app/src/content/info.js`); CLAUDE.md noteikums informāciju atjaunot līdz ar izmaiņām.
+- Uztveršana nav mainīta.
+
 ## [0.33.0] – 2026-12-25
 
 ### Mainīts
