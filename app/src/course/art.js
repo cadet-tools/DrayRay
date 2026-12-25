@@ -94,22 +94,57 @@ export function sights(dx = 0, dy = 0) {
 <rect x="92" y="100" width="16" height="40" rx="2" fill="url(#s-post)" style="filter:drop-shadow(0 0 5px #e10600)"/></g></svg>`;
 }
 
-// Elpošanas līkne, kā materiālā. Uzraksti nāk no izsaucēja (abās valodās).
-export function breath({ inhale, exhale, pause, hold, trigger, shot }) {
-  const text = (x, y, s, fill = '#a9b3b0', size = 11) => `<rect x="${x - s.length * size * 0.29 - 3}" y="${y - size}" width="${s.length * size * 0.58 + 6}" height="${size + 5}" rx="4" fill="#0a0d0e" opacity=".88"/><text x="${x}" y="${y}" text-anchor="middle" font-size="${size}" font-family="Inter,sans-serif" fill="${fill}">${s}</text>`;
-  const arrow = (x, y1, y2) => `<path stroke="#a9b3b0" stroke-width="1.5" fill="none" d="M${x} ${y1} V${y2} m-4 6 l4 -6 l4 6"/>`;
-  const wave = 'M4 112 C30 112 26 30 52 30 S74 112 100 112 S122 30 148 30 S170 112 196 112 H262 C288 112 284 30 310 30 S332 112 356 112';
-  return `<svg viewBox="0 0 360 190" aria-hidden="true">${DEFS}${grid(360, 190)}
-<defs>${lin('b-fill', [[0, '#35c486', 0.35], [1, '#35c486', 0]])}${lin('b-line', [[0, '#35c486'], [0.5, '#bdf0d8'], [1, '#35c486']], 'x1="0" y1="0" x2="1" y2="0"')}</defs>
-<path fill="url(#b-fill)" d="${wave} V130 H4 Z"/>
-<rect x="196" y="20" width="66" height="96" fill="#e10600" opacity=".13"/>
+// Elpošanas līkne: ierasta, ērta elpošana un fonā (raustīti) maksimālā ieelpa un izelpa.
+// Pauze ir ērtas, nevis maksimālas izelpas līmenī. Skaidrojumi ir sarakstā zem zīmējuma.
+export function breath() {
+  const wave = 'M4 110 C30 110 26 58 52 58 S74 110 100 110 S122 58 148 58 S170 110 196 110 H262 C288 110 284 58 310 58 S332 110 356 110';
+  const full = 'M4 150 C30 150 26 16 52 16 S74 150 100 150 S122 16 148 16 S170 150 196 150 H262 C288 150 284 16 310 16 S332 150 356 150';
+  const mark = (n, x, y) => `<circle cx="${x}" cy="${y}" r="10" fill="#0a0d0e" stroke="#f3f4f0" stroke-width="1.5"/><text x="${x}" y="${y + 4}" text-anchor="middle" font-size="12" font-family="Oswald,sans-serif" fill="#f3f4f0">${n}</text>`;
+  return `<svg viewBox="0 0 360 168" aria-hidden="true">${DEFS}${grid(360, 168)}
+<defs>${lin('b-fill', [[0, '#35c486', 0.3], [1, '#35c486', 0]])}</defs>
+<path stroke="#a9b3b0" stroke-opacity=".35" stroke-dasharray="2 5" d="M0 16H360M0 150H360"/>
+<path fill="none" stroke="#ffb020" stroke-opacity=".6" stroke-width="2" stroke-dasharray="6 6" d="${full}"/>
+<rect x="196" y="24" width="66" height="102" rx="8" fill="#e10600" opacity=".14"/>
+<path fill="url(#b-fill)" d="${wave} V128 H4 Z"/>
 <path fill="none" stroke="#35c486" stroke-opacity=".25" stroke-width="10" stroke-linecap="round" d="${wave}"/>
-<path fill="none" stroke="url(#b-line)" stroke-width="3" stroke-linecap="round" d="${wave}"/>
-<path stroke="#e10600" stroke-width="7" stroke-linecap="round" d="M196 112 H262" style="filter:drop-shadow(0 0 6px #e10600)"/>
-${text(26, 16, inhale)}${text(76, 16, exhale)}${text(122, 16, inhale)}${text(172, 16, exhale)}${text(286, 16, inhale)}${text(334, 16, exhale)}
-${text(229, 72, trigger, '#f3f4f0', 10)}
-${arrow(100, 134, 118)}${text(100, 150, pause)}
-${arrow(196, 134, 118)}${text(182, 172, hold)}
-${arrow(262, 134, 118)}${text(272, 150, shot, '#f3f4f0')}
-<circle cx="229" cy="112" r="20" fill="url(#a-green)"/><circle cx="229" cy="112" r="7" fill="#fff" stroke="#35c486" stroke-width="3"/></svg>`;
+<path fill="none" stroke="#bdf0d8" stroke-width="3" stroke-linecap="round" d="${wave}"/>
+<path stroke="#e10600" stroke-width="7" stroke-linecap="round" d="M196 110 H262" style="filter:drop-shadow(0 0 6px #e10600)"/>
+<circle cx="229" cy="110" r="18" fill="url(#a-green)"/><circle cx="229" cy="110" r="7" fill="#fff" stroke="#35c486" stroke-width="3"/>
+${mark(1, 100, 132)}${mark(2, 196, 132)}${mark(3, 229, 72)}${mark(4, 262, 132)}</svg>`;
 }
+
+// Stāvus un guļus: tie paši septiņi elementi un tā pati karabīne.
+const POSES = {
+  standing: {
+    points: [[342, 148], [204, 142], [277, 164], [222, 207], [277, 212], [243, 131], [190, 228]],
+    far: [['M192 224 L228 278 L250 328', 28], ['M250 334 L286 334', 18]],
+    near: [['M182 224 L166 280 L150 328', 30], ['M148 334 L184 334', 18], ['M190 220 L206 152', 52]],
+    head: [234, 114, 24], rifle: 'translate(196 113) scale(.36)',
+    arms: [['M214 156 L276 212 L338 150', 'url(#a-arm)'], ['M206 154 L222 207 L272 166', NEAR]]
+  },
+  prone: {
+    points: [[366, 278], [256, 274], [316, 292], [282, 332], [340, 332], [291, 260], [160, 316]],
+    far: [['M160 314 L106 322 L58 318', 24]],
+    near: [['M150 322 L96 332 L48 334', 24], ['M160 318 L250 284', 46]],
+    head: [278, 254, 22], rifle: 'translate(256.6 251.7) scale(.27)',
+    arms: [['M254 282 L340 332 L366 280', 'url(#a-arm)'], ['M248 284 L282 332 L314 290', NEAR]]
+  }
+};
+const marksOf = (points, done, active) => points.map(([x, y], i) => {
+  const on = i < done;
+  return `<g data-point="${i}"><circle cx="${x}" cy="${y}" r="21" fill="url(#a-${on ? 'green' : 'red'})"/><circle cx="${x}" cy="${y}" r="${i === active ? 14 : 11}" fill="${on ? '#35c486' : '#e10600'}" stroke="#fff" stroke-opacity=".85" stroke-width="1.5"/><text x="${x}" y="${y + 5}" font-size="13" font-family="Oswald,sans-serif" text-anchor="middle" fill="${on ? '#04140d' : '#fff'}">${i + 1}</text></g>`;
+}).join('');
+
+function figure(pose, done, active) {
+  const [hx, hy, r] = pose.head;
+  return `<svg viewBox="40 80 380 280" aria-hidden="true">${DEFS}${grid(380, 280, 40, 80)}
+<ellipse cx="210" cy="344" rx="175" ry="10" fill="#000" opacity=".55"/><path d="M50 348H410" stroke="#e10600" stroke-opacity=".5" stroke-width="1.5"/>
+${pose.far.map(([d, w]) => limb(d, w, FAR)).join('')}${pose.near.map(([d, w]) => limb(d, w, NEAR)).join('')}
+<circle cx="${hx}" cy="${hy}" r="${r}" fill="${NEAR}" stroke="#0a0d0e" stroke-width="3"/>
+<path fill="url(#a-far)" d="M${hx - r - 2} ${hy - 4} Q${hx - r} ${hy - r - 6} ${hx} ${hy - r - 4} Q${hx + r} ${hy - r - 4} ${hx + r + 3} ${hy - 6} Z"/>
+<g transform="${pose.rifle}">${CARBINE}</g>
+${pose.arms.map(([d, colour]) => limb(d, 20, colour)).join('')}
+${marksOf(pose.points, done, active)}</svg>`;
+}
+export const standing = (done = 0, active = -1) => figure(POSES.standing, done, active);
+export const prone = (done = 0, active = -1) => figure(POSES.prone, done, active);
