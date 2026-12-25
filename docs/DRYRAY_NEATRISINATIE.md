@@ -25,6 +25,10 @@ Jānis datorā un telefonā saskarni atzina par pieņemamu. Tā **nav** fiziskā
 - Vēsture ir tikai vienā ierīcē (CSV eksports ir; importa un sinhronizācijas nav). Ietilpību ierobežo pārlūka krātuve (parasti tūkstošiem sēriju). Brīvā trenēšanās netiek saglabāta.
 - Dalībnieku vārdi pārlūkā nav šifrēti; termiņa iestatījums, eksports un atbildības teksts lietošanas noteikumos vēl jāizveido (L3, L4).
 
+## Projektora mērķis (0.34.0)
+
+Ar īstu aprīkojumu nav pārbaudīts. Jānoskaidro: vai sarkanais punkts ir redzams projicētā un monitora attēlā; vai DLP projektora krāsu mirgošana netraucē; cik lielai jābūt telpas gaismai. Vēl nav: rezultātu saglabāšana vēsturē, rezultāti dalībnieka telefonā, citi mērķu veidi.
+
 ## Fiziskais aprīkojums
 
 Uz šiem jautājumiem var atbildēt tikai Jānis vai pārbaude ar īstu aprīkojumu.

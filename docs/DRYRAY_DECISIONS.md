@@ -75,6 +75,8 @@
 | 2026-12-24 | Cloudflare kontam ir maksas plāns | Jāņa lēmums | Jānis |
 | 2026-12-24 | Rezultātu vēsturei nav skaita ierobežojuma un automātiskas dzēšanas; CSV eksports; pilnu krātuvi pasaka lietotājam | L3; bez klusas vēstures zaudēšanas | Izstrāde |
 | 2026-12-24 | Identisku kodu (vienāds git koks) pēc apvienošanas otrreiz nepārbauda; pārbaužu apjoms nemainās | Jāņa lēmums par dublēšanu | Izstrāde |
+| 2026-12-25 | Pirmais projektora mērķis ir duelis ar pagriežamām plāksnēm atsevišķā logā; jāparedz arī glancēts monitors | Jāņa uzdevums | Jānis |
+| 2026-12-25 | Projektora mērķim ir savs sarkanuma detektors; divatā šāvējs tiek noteikts pēc ekrāna puses | Aina kustas; kamera divus lāzerus neatšķir | Izstrāde |
 
 ## Neatrisinātie jautājumi
 

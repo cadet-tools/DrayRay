@@ -12,6 +12,7 @@ import TERMS from '../content/terms.js';
 import DEMO from '../content/demo.js';
 import { historyView } from '../flow/history.js';
 import { connectView } from '../flow/connect.js';
+import { projectorView } from '../projector/control.js';
 
 const TEXT_PAGES = {
   instrukcija: () => GUIDE,
@@ -24,7 +25,7 @@ const TEXT_PAGES = {
 };
 
 // Lapas, ko veido programma, nevis garais teksts.
-const APP_PAGES = { progress: () => historyView(false), rezultati: () => historyView(true), savienot: connectView };
+const APP_PAGES = { progress: () => historyView(false), rezultati: () => historyView(true), savienot: connectView, projektors: projectorView };
 
 export const PAGE_ROUTES = [...Object.keys(TEXT_PAGES), ...Object.keys(VIEWS), ...Object.keys(APP_PAGES)];
 

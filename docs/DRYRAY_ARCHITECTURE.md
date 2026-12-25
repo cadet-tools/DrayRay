@@ -78,6 +78,12 @@ Agrākais ieteikums (WebSocket ar vietējo serveri) atmests: tam vajag servera p
 - **Tāfeles pārlūks:** tas pats Display skats, pievienots ar QR kodu.
 - **Arduino vai ESP32:** mērķis sūta to pašu `hit` notikumu. Ja tas zina tikai zonu, nevis vietu, notikumā ir `zone` lauks `u` un `vPos` vietā.
 
+### Projektora mērķis (0.34.0)
+
+`app/src/projector/`: `game.js` (noteikumi; mērķu veidi ir dati `TYPES`), `scene.js` (zīmējums), `screen.js` (`projector.html`, tikai rāda), `control.js` (sadaļa `#/projektors`: kamera, kalibrēšana, spēle), `spot.js` (punkta meklēšana). Logi sazinās ar `BroadcastChannel`, tāpēc abiem jābūt vienā pārlūkā. Kameru apstrādā programmas logs.
+
+`HitEngine` šeit netiek lietots: tas mācās nekustīgu papīra mērķi, bet projicētā aina kustas. `spot.js` skatās tikai sarkanā pārsvaru pret fonu, tāpēc ainā nedrīkst būt sarkanīgu toņu (to pārbauda `tests/audits/projektors.cjs`). Zaļš lāzers un IR kamera šeit neder.
+
 ## 7. Datu drošība
 
 - Video neierakstīt un serverī neglabāt; atpazīšana notiek kameras ierīcē, tiešraide iet tikai starp lietotāja ierīcēm.

@@ -183,6 +183,16 @@ Grupas treniņā dalībnieks var redzēt savu mērķi savā telefonā un nenākt
 
 Kods der vienai ierīcei. Savienojums beidzas, kad aizver treniņu vai nospiež „Atvienot”; lai savienotu vēlreiz, vajag jaunu kodu.
 
+## Projektora mērķis (izstrādē)
+
+Plāksnes uz sienas vai monitorā, ko trāpot tās pagriežas. Vajag sarkanu lāzeru un krāsu kameru.
+
+1. Izvēlnē atver „Projektora mērķis” un nospied „Atvērt projektora logu”. Ievelc logu projektora vai monitora ekrānā un ar dubultklikšķi ieslēdz pilnu ekrānu.
+2. Pavērs kameru pret attēlu, lai redzami visi četri stūra kodi. Ja tos neatrod, „Atzīmēt stūrus ar roku”.
+3. Izvēlies 1 vai 2 šāvējus un „Sākt”. Divatā A šauj kreisās puses plāksnes, B labās; trāpītā pārlec pretiniekam. Uzvar tas, kura puse paliek tukša, vai pēc 60 sekundēm tas, kam plākšņu mazāk.
+
+Programmas logam jāpaliek redzamam. **Glancēts ekrāns atstaro staru kā spogulis:** novieto to tā, lai stars neatlec pret cilvēkiem.
+
 ## Ja kaut kas nestrādā
 
 | Ko redzi | Ko darīt |

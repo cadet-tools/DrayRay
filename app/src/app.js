@@ -26,6 +26,7 @@ import { Editor } from './edu/editor.js';
 import { APP_VERSION } from './version.js';
 import { PREP_ROUTES, currentRoute, initShell, isPage, markRoute, playIntro, renderNav, urlFor } from './shell/shell.js';
 import { renderPage } from './shell/pages.js';
+import { closeProjector } from './projector/control.js';
 import { onConnectChange, onPhoneCamera, takeCode } from './flow/connect.js';
 import { PHONE_CAMERA, listVideoInputs } from './camera.js';
 import { watchBoards } from './flow/boards.js';
@@ -193,6 +194,7 @@ function render(focus = true) {
   renderNav(role() || 'solo');
   markRoute(route);
   const page = isPage(route);
+  if (route !== 'projektors') closeProjector();
   if (page) { document.body.dataset.view = 'page'; renderPage(route); } else showSetup(route);
   showScreen(page ? 'info' : 'setup', focus);
   renderHome();

@@ -1,0 +1,14 @@
+/* Sadaļa „Projektora mērķis”. */
+.proj{display:grid;gap:18px;width:100%}
+#info[data-route=projektors] #infoBody>.proj{width:100%}
+.proj section{display:grid;gap:10px;padding-top:14px;border-top:1px solid var(--line)}
+.proj h2{margin:0!important}
+.proj-row{display:flex;flex-wrap:wrap;gap:8px}
+.proj-row>button{--edge:var(--line-2)}
+.proj-row>button.go{--edge:var(--go)}
+.proj-row>input{flex:1 1 180px;width:auto}
+.proj-row>[hidden],.proj-field[hidden]{display:none}
+.proj-field{display:grid;gap:4px;max-width:420px}
+.proj-preview{width:100%;max-width:640px;height:auto;background:#000;cursor:crosshair}
+.proj-result{display:grid;gap:8px}
+.proj-result:empty{display:none}

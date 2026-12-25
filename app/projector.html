@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="lv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DRYRAY</title>
+  <link rel="icon" href="./assets/dr-mark.png">
+  <link rel="stylesheet" href="./css/app.css">
+  <style>
+    html,body{margin:0;height:100%;overflow:hidden;background:#000}
+    #stage{display:block;width:100vw;height:100vh;cursor:none}
+    #hint{position:fixed;left:50%;bottom:8px;transform:translateX(-50%);white-space:nowrap}
+    #hint:empty,#hint[hidden]{display:none}
+  </style>
+</head>
+<body>
+  <canvas id="stage" role="img" aria-label="DRYRAY"></canvas>
+  <button type="button" id="hint"></button>
+  <script type="module" src="./src/projector/screen.js"></script>
+</body>
+</html>

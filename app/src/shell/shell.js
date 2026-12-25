@@ -46,6 +46,7 @@ const program = (role) => [
   ...(role === 'solo' ? [['aprikojums', 'home.equipment', 'menu.equipmentSub']] : []),
   onPhone() ? ['savienot', 'menu.connectPc', 'menu.connectPcSub'] : ['savienot', 'menu.connectPhone', 'menu.connectPhoneSub'],
   ...(document.documentElement.classList.contains('phone') ? [] : [['kas', 'menu.switch', 'menu.switchSub']]),
+  ...(onPhone() ? [] : [['projektors', 'nav.projektors', 'menu.projectorSub', true]]),
   ['konts', 'menu.account', 'menu.accountSub', true],
   ['iestatijumi', 'nav.iestatijumi', 'menu.settingsSub'],
   ['atbalsts', 'nav.atbalsts', 'menu.helpSub'],

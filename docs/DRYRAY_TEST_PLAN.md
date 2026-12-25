@@ -95,6 +95,10 @@ Automātiski „OK/KĻŪDA” testi:
 
 `suite.cjs` grupas `score`, `bias`, `noise` un `ir` palaistas gan ar 0.13.0, gan 0.14.0. Punkti un nobīdes sakrīt, tātad saskarnes maiņa uztveršanu neietekmē. Kļūdas K1–K6 paliek.
 
+### Projektora mērķis (0.34.0)
+
+`projektors.cjs`: imitētā kamera filmē pašu projektora logu; kalibrēšana, atskaite, viens un divi šāvēji, zaļš punkts, LV/EN, 390 px. Jāpārbauda ar īstu aprīkojumu: (1) logu ievelc projektorā, pilns ekrāns; (2) visi četri kodi atrasti; (3) 10 šāvieni pa plāksnēm no 5 m, saskaita ieskaitītos; (4) 2 minūtes bez šaušanas, neviena viltus šāviena; (5) tas pats matētā un glancētā monitorā, staru nevirzot pret cilvēkiem.
+
 ## E. Izglītības režīms ar īstām ierīcēm
 
 Vēl nav veikts. Lāzers nav vajadzīgs.

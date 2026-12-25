@@ -1,0 +1,140 @@
+// Projicētā aina. Tajā apzināti NAV sarkanīgu toņu (sarkanais kanāls nepārsniedz zaļo vai zilo):
+// kamera sarkano lāzera punktu atrod pēc sarkanuma. Arī balto lielos laukumos nelieto.
+import { STAGE, PLATE_R, SWING_MS, TYPES, plateX, plateY, platesLeft } from './game.js';
+
+// Plāksnes ir vidēji tumšas: uz gaišas krāsas lāzera punkts kamerā vairs neizskatās sarkans.
+export const COLORS = ['#1f7896', '#3f8a4a'];
+const LABELS = ['#5fd0ee', '#86dc8e'];   // teksts ārpus plāksnēm
+export const MARK = 132;   // stūra koda mala
+const QUIET = 18;          // balta apmale ap kodu
+export const MARKS = [
+  { id: 10, file: 'aruco_dict_4x4_50_id10_TL.png', x: QUIET, y: QUIET },
+  { id: 20, file: 'aruco_dict_4x4_50_id20_TR.png', x: STAGE.w - QUIET - MARK, y: QUIET },
+  { id: 30, file: 'aruco_dict_4x4_50_id30_BR.png', x: STAGE.w - QUIET - MARK, y: STAGE.h - QUIET - MARK },
+  { id: 40, file: 'aruco_dict_4x4_50_id40_BL.png', x: QUIET, y: STAGE.h - QUIET - MARK }
+];
+export const MARK_BLOCKS = MARKS.map((m) => ({ x: m.x - QUIET, y: m.y - QUIET, w: MARK + 2 * QUIET, h: MARK + 2 * QUIET }));
+
+export function loadMarks(base = './targets/') {
+  return MARKS.map((m) => { const img = new Image(); img.src = base + m.file; return img; });
+}
+
+const FONT = 'Oswald, "Arial Narrow", sans-serif';
+function text(ctx, s, x, y, size, color = '#dfe9e6', align = 'center') {
+  ctx.font = `600 ${size}px ${FONT}`;
+  ctx.textAlign = align;
+  ctx.textBaseline = 'middle';
+  ctx.fillStyle = color;
+  ctx.fillText(s, x, y);
+}
+
+function plate(ctx, x, y, color, squeeze = 1) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(Math.max(0.08, squeeze), 1);
+  for (const [r, fill] of [[1, color], [0.72, '#16242b'], [0.48, color], [0.24, '#16242b']]) {
+    ctx.beginPath();
+    ctx.arc(0, 0, PLATE_R * r, 0, Math.PI * 2);
+    ctx.fillStyle = fill;
+    ctx.fill();
+  }
+  ctx.restore();
+}
+
+const seconds = (ms, lang) => (Math.max(0, ms) / 1000).toLocaleString(lang, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+
+// labels: { names: [..], go, left, ready, winner, draw, time, hits, title, lang }
+export function drawScene(ctx, state, labels, marks, now) {
+  const { w, h } = STAGE;
+  const sky = ctx.createLinearGradient(0, 0, 0, h);
+  sky.addColorStop(0, '#0d1d33');
+  sky.addColorStop(0.75, '#1d4256');
+  sky.addColorStop(1, '#1d4256');
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 0, w, h);
+  ctx.fillStyle = '#17332a';
+  ctx.fillRect(0, h - 70, w, 70);
+
+  // Stabs
+  ctx.fillStyle = '#3d4a52';
+  ctx.fillRect(w / 2 - 17, 110, 34, h - 160);
+
+  const pairs = state.players === 2;
+  for (const p of state.plates) {
+    const k = Math.min(1, (now - p.swingAt) / SWING_MS);
+    const side = k < 0.5 ? p.from : p.side;
+    let x = plateX(side), squeeze = 1;
+    if (k < 1) {
+      if (pairs) x = plateX(p.from) + (plateX(p.side) - plateX(p.from)) * k;
+      squeeze = Math.abs(Math.cos(k * Math.PI));
+    }
+    const down = p.down && k >= 1;
+    const color = down ? '#3d4a52' : pairs ? COLORS[side] : COLORS[0];
+    ctx.fillStyle = '#3d4a52';
+    ctx.fillRect(Math.min(x, w / 2), plateY(p.row) - 6, Math.abs(x - w / 2), 12);
+    plate(ctx, x, plateY(p.row), color, down ? 0.18 : squeeze);
+  }
+
+  const sides = pairs ? [0, 1] : [0];
+  for (const i of sides) {
+    const x = i ? w - 250 : 250;
+    text(ctx, labels.names[i], x, 320, 52, LABELS[i]);
+    text(ctx, String(platesLeft(state, i)), x, 440, 150, '#dfe9e6');
+    text(ctx, labels.left, x, 535, 32, '#9fb6b2');
+    text(ctx, `${labels.hits}: ${state.stats[i].hits}/${state.stats[i].shots}`, x, 600, 32, '#9fb6b2');
+  }
+
+  const running = state.phase === 'live' || state.phase === 'done';
+  const elapsed = running ? (state.phase === 'done' ? state.endAt : now) - state.startAt : 0;
+  const limit = TYPES[state.type].limitMs;
+  text(ctx, `${seconds(Math.min(elapsed, limit), labels.lang)} s`, w / 2, 62, 66);
+
+  const banner = (main, sub, color) => {
+    ctx.fillStyle = 'rgba(6,14,20,.92)';
+    ctx.fillRect(w / 2 - 430, h / 2 - 120, 860, 240);
+    text(ctx, main, w / 2, h / 2 - (sub ? 34 : 0), 92, color);
+    if (sub) text(ctx, sub, w / 2, h / 2 + 62, 38, '#9fb6b2');
+  };
+  if (state.phase === 'countdown') banner(String(Math.max(1, Math.ceil((state.startAt - now) / 1000))), '', '#dfe9e6');
+  if (state.phase === 'live' && now - state.startAt < 700) text(ctx, labels.go, w / 2 + 320, 62, 66, '#5ee0a0');
+  if (state.phase === 'done') {
+    const main = !pairs ? (platesLeft(state, 0) ? labels.timeUp : labels.cleared)
+      : state.winner < 0 ? labels.draw : `${labels.winner}: ${labels.names[state.winner]}`;
+    const sub = sides.map((i) => `${labels.names[i]}: ${state.stats[i].hits}/${state.stats[i].shots}`).join('   ·   ');
+    banner(main, `${seconds(elapsed, labels.lang)} s   ·   ${sub}`, pairs && state.winner >= 0 ? LABELS[state.winner] : '#dfe9e6');
+  }
+
+  // Pēdējā punkta atzīme (gaiša, lai kamera to nenoturētu par lāzeru).
+  if (state.lastHit && now - state.lastHit.at < 900) {
+    ctx.strokeStyle = '#dfe9e6';
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.arc(state.lastHit.x, state.lastHit.y, 22, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+
+  for (const block of MARK_BLOCKS) { ctx.fillStyle = '#fff'; ctx.fillRect(block.x, block.y, block.w, block.h); }
+  MARKS.forEach((m, i) => {
+    if (!marks[i].complete) return;
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(marks[i], m.x, m.y, MARK, MARK);
+    ctx.imageSmoothingEnabled = true;
+  });
+}
+
+// Skatuve ievietota logā ar saglabātām proporcijām.
+export function fitStage(canvas) {
+  const dpr = window.devicePixelRatio || 1;
+  const cw = canvas.clientWidth, ch = canvas.clientHeight;
+  if (canvas.width !== Math.round(cw * dpr) || canvas.height !== Math.round(ch * dpr)) {
+    canvas.width = Math.round(cw * dpr);
+    canvas.height = Math.round(ch * dpr);
+  }
+  const ctx = canvas.getContext('2d');
+  const scale = Math.min(canvas.width / STAGE.w, canvas.height / STAGE.h);
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.fillStyle = '#000';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.setTransform(scale, 0, 0, scale, (canvas.width - STAGE.w * scale) / 2, (canvas.height - STAGE.h * scale) / 2);
+  return ctx;
+}

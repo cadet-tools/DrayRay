@@ -30,6 +30,8 @@ Rindas ir izpildes secībā, ne numuru secībā; posmu numurus un uzdevumu failu
 
 ## Piezīmes par paveikto
 
+- **Projektora mērķis, 0.34.0 (2026-12-25, Jāņa uzdevums ārpus posmu secības):** duelis ar pagriežamām plāksnēm projektoram vai monitoram. Pārbaudīts tikai ar imitētu kameru; gaida apvienošanu un pārbaudi ar īstu projektoru.
+
 **02. posma labojumi (versija 0.21.1; arī [Jāņa praktiskās pārbaudes atradumi](DRYRAY_SASKARNE_SALIDZINAJUMS.md), 7. sadaļa):** atjauno [salīdzinājuma](DRYRAY_SASKARNE_SALIDZINAJUMS.md) B kategorijas funkcijas (S1–S8, S10, S13, T5, I5) un izvēli «Kamera / Grafiskais» ([produkts](DRYRAY_PRODUKTS.md) 3. sadaļa). Ieteikums: pirms 03. un 04. posma, lai fiziskos izmēģinājumus var sākt ar kameras skatu. Nevienu atšķirību neizņem no plāna bez Jāņa apstiprinājuma.
 
 Versijā 0.21.2 tajā pašā PR salaboti saskarnes atradumi no pārbaudes ar web kameru. Uztveršanas atradumus P4, P5 (K4) un P10 pēc Jāņa lēmuma dara jau pirms 03. posma, atsevišķā PR (0.21.4). Pārējais 11. posma saturs nemainās ([neatrisinātie](DRYRAY_NEATRISINATIE.md)).
