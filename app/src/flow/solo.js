@@ -116,7 +116,7 @@ export class SoloView {
       const row = document.createElement('li');
       row.textContent = `${i + 1}. ${shot.score} · ${num(shot.time || 0, 2)} s`;
       return row;
-    }).reverse());
+    }));
   }
 
   _renderTrain(shooter, scored) {

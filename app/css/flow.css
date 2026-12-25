@@ -515,13 +515,13 @@ html.phone .rounds-table :is(th,td){padding:3px 5px}
   html:not(.phone) .apphead .brand .brand-full{display:block;height:30px}
   html:not(.phone) .apphead .brand .brand-mark{display:none}
 }
-#infoBody .history table{display:table;width:100%}
-#infoBody .history thead{display:table-header-group;position:static;width:auto;height:auto;overflow:visible;clip-path:none}
-#infoBody .history tbody{display:table-row-group}
-#infoBody .history tfoot{display:table-footer-group}
-#infoBody .history tr{display:table-row;padding:0;border:0}
-#infoBody .history :is(td,th){display:table-cell;padding:5px 6px;border-bottom:1px solid var(--line)}
-#infoBody .history td::before{content:none}
+#infoBody :is(.history,.board-table) table{display:table;width:100%}
+#infoBody :is(.history,.board-table) thead{display:table-header-group;position:static;width:auto;height:auto;overflow:visible;clip-path:none}
+#infoBody :is(.history,.board-table) tbody{display:table-row-group}
+#infoBody :is(.history,.board-table) tfoot{display:table-footer-group}
+#infoBody :is(.history,.board-table) tr{display:table-row;padding:0;border:0}
+#infoBody :is(.history,.board-table) :is(td,th){display:table-cell;padding:5px 6px;border-bottom:1px solid var(--line)}
+#infoBody :is(.history,.board-table) td::before{content:none}
 .history{min-width:0;width:100%}
 .hist-scroll{overflow-x:auto;min-width:0}
 .hist-filters{display:flex;flex-wrap:wrap;gap:8px}
@@ -588,17 +588,45 @@ html.phone #app[data-view=group] .shooter:not(:fullscreen) .phone-link{width:32p
 .board-dlg .conn-qr{width:min(100%,300px,48dvh)}
 .board-dlg .conn button{min-width:0}
 .board-dlg .dialog-actions{justify-content:center}
-.conn-board{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;gap:8px;box-sizing:border-box;overflow-y:auto;background:var(--bg);
-  padding:calc(10px + env(safe-area-inset-top)) 10px calc(12px + env(safe-area-inset-bottom))}
+.conn-board{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;box-sizing:border-box;background:var(--bg);
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.p-top{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 12px;border-bottom:1px solid var(--line)}
+.p-top img{height:30px;width:auto}
+.conn .p-top .conn-fs{min-width:44px;min-height:44px;width:44px}
+.p-body{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;gap:6px;padding:6px 10px;overflow-y:auto}
+.p-foot{flex:none;display:grid;justify-items:center;gap:2px;padding:6px 10px;border-top:1px solid var(--line)}
+.conn .p-foot button{min-height:44px}
+.p-foot small{color:var(--muted);font-size:12px}
+.board-bar,.board-head{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;max-width:640px}
 .conn-board .conn-status{font-size:16px}
-.board-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;width:100%;max-width:640px}
+.board-time{font:600 20px/1 var(--text);font-variant-numeric:tabular-nums}
 .board-head h1{margin:0;font-size:20px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.board-head b{font-size:44px;line-height:1}
-.conn-board .dtarget{flex:none;width:min(100%,640px,62dvh);height:auto;aspect-ratio:1}
-.board-shots{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:0;padding:0;list-style:none;max-width:640px}
-.board-shots li,#infoBody .board-shots li{margin:0;display:flex;align-items:baseline;gap:6px;padding:4px 10px;background:var(--surface-2)}
-.board-shots small{color:var(--muted);font-size:12px}
-.conn-board > button{flex:none;margin-top:auto;min-height:44px}
+.board-head b{font-size:40px;line-height:1}
+.board-target{position:relative;flex:none;width:min(100%,640px,42dvh);aspect-ratio:1}
+.board-target .dtarget{width:100%;height:100%}
+.dtarget.inactive{filter:grayscale(1);opacity:.35}
+.board-call{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 22vmin/1 var(--head,var(--text));color:#fff;text-shadow:0 2px 12px #000;pointer-events:none}
+.board-call.fire{font-size:15vmin;color:var(--go)}
+.board-stats{display:flex;justify-content:space-between;gap:10px;width:100%;max-width:640px}
+.board-stats .stat{display:flex;flex-direction:column;align-items:center;margin:0;padding:0}
+.board-stats .stat span{color:var(--muted);font-size:12px}
+.board-stats .stat b{font-size:20px}
+.board-table{flex:1 0 88px;min-height:88px;overflow-y:auto;width:100%;max-width:640px}
+.board-table table{width:100%;border-collapse:collapse;text-align:center;font-variant-numeric:tabular-nums}
+.board-table :is(th,td){padding:6px 4px;border-bottom:1px solid var(--line)}
+.board-table tbody tr{cursor:pointer}
+.board-table th{position:sticky;top:0;background:var(--bg);color:var(--muted);font-size:12px;font-weight:500}
+.board-table tr.hi td{background:var(--surface-2)}
+.board-table tr.miss td{color:var(--muted)}
+.conn-full .conn-fs{position:absolute;top:calc(8px + env(safe-area-inset-top));right:8px;min-width:44px;width:44px;min-height:44px;background:rgba(10,13,14,.8)}
+.conn-full .conn-status{left:12px;transform:none}
+@media (orientation:landscape) and (max-height:600px){
+  .p-body{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto auto minmax(0,1fr);column-gap:14px;align-items:start;overflow:hidden}
+  .board-target{grid-column:1;grid-row:1 / -1;width:min(46vw,calc(100dvh - 130px));align-self:center}
+  .p-body > :not(.board-target){grid-column:2}
+  .board-table{align-self:stretch;min-height:0}
+  .p-foot{grid-auto-flow:column;justify-content:space-between;align-items:center}
+}
 
 /* Pieteikšanās ar QR: saraksts sadaļā „Dalībnieki” un anketa telefonā. */
 .reg-box{display:grid;gap:10px}
@@ -620,3 +648,7 @@ html.phone #app[data-view=group] .shooter:not(:fullscreen) .phone-link{width:32p
 .reg-form h2{margin:0}
 .reg-form small{max-width:420px}
 .reg-me{margin:0;font-size:22px;font-weight:700}
+/* Tāfeles tabulai telefonā jāpaliek tabulai. */
+#infoBody .board-table :is(th,td),#infoBody .board-table td:first-child{text-align:center;font-weight:inherit;padding:6px 4px}
+#infoBody .board-table th{font-size:12px}
+#infoBody .board-table table{text-align:center}

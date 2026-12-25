@@ -2,6 +2,14 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
+## [0.30.0] – 2026-12-25
+
+### Mainīts
+
+- Dalībnieka telefons rāda to pašu pārskatu, ko vadītājs: laiku kopš starta, atskaiti un komandu „UGUNI!”, pelēku mērķi pirms starta, statistiku, šāvienu tabulu (pirmais augšā) un pēc sērijas līnijas mērķī. Stāvus un guļus.
+- Pilnekrāna poga dalībnieka un telefona-kameras ekrānā; pievienojoties pilnekrānu ieslēdz (kur pārlūks to ļauj).
+- Individuālā lāzera testa sarakstā pirmais šāviens augšā.
+
 ## [0.29.0] – 2026-12-25
 
 ### Pievienots

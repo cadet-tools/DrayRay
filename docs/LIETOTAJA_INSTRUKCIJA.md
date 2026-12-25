@@ -179,7 +179,7 @@ Grupas treniņā dalībnieks var redzēt savu mērķi savā telefonā un nenākt
 
 1. Dalībnieka logā datorā nospied telefona pogu. Parādās QR kods.
 2. Dalībnieks noskenē kodu ar telefona kameru un nospiež „Skatīt manu mērķi”.
-3. Datorā nospied „Pievienot”. Telefonā redzami tikai šī dalībnieka trāpījumi un punkti.
+3. Datorā nospied „Pievienot”. Telefonā redzami tikai šī dalībnieka dati: laiks, komanda „UGUNI!”, mērķis, punkti un šāvienu tabula. Poga augšā ieslēdz pilnekrānu (iPhone pārlūks to neļauj).
 
 Kods der vienai ierīcei. Savienojums beidzas, kad aizver treniņu vai nospiež „Atvienot”; lai savienotu vēlreiz, vajag jaunu kodu.
 

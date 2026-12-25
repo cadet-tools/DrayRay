@@ -8,9 +8,9 @@ import { ICE_SERVERS, RELAY_URL } from '../connect/config.js';
 import { createRelay } from '../connect/relay.js';
 import { guestPair, hostPair, newSecret } from '../connect/pairing.js';
 import { createLink } from '../connect/link.js';
-import { BOARD_MAX } from '../connect/message.js';
+import { BOARD_MAX, TRACE_SENT } from '../connect/message.js';
 import { targetSvg } from './targetSvg.js';
-import { button, deviceId, qr, status, text } from './connectUi.js';
+import { button, deviceId, fullscreenButton, participantShell, qr, status, text } from './connectUi.js';
 
 const CODE = /^#\/savienot\/d\/([A-Za-z0-9_-]{43})$/;
 const ERRORS = { gone: 'conn.errCode', used: 'conn.errCode', 'bad-code': 'conn.errCode', timeout: 'conn.errTimeout', rejected: 'conn.errRejected', 'direct-failed': 'conn.errDirect' };
@@ -30,8 +30,23 @@ const nameOf = (shooter) => shooter.root.querySelector('.name').textContent;
 const stateOf = (s) => (s.isLive ? 'running' : s.isPaused ? 'paused' : s.state === 'done' ? 'stopped' : 'ready');
 const round = (v, k) => Math.round(v * k) / k;
 
+// Laiks kopš starta; pauzē tas stāv.
+const elapsedOf = (s) => {
+  if (!s.isLive && !s.isPaused) return 0;
+  const now = s.isPaused && s._pausedAt ? s._pausedAt : performance.now();
+  return Math.max(0, round((now - (s._liveStartTime || now)) / 1000, 10));
+};
+// Kustības līniju retina, lai ziņa paliek maza; pēdējo punktu patur.
+const thin = (trace = []) => {
+  const step = Math.max(1, Math.ceil(trace.length / TRACE_SENT));
+  const kept = trace.filter((_, i) => i % step === 0).slice(0, TRACE_SENT);
+  if (trace.length && kept.length) kept[kept.length - 1] = trace[trace.length - 1];
+  return kept.map((p) => [round(p.u, 1000), round(p.v, 1000)]);
+};
+
 // Vienīgais, ko telefons saņem: šī viena dalībnieka dati.
 function boardOf(shooter) {
+  const shots = shooter.shots.slice(-BOARD_MAX);
   return {
     targetId: TARGET,
     state: stateOf(shooter),
@@ -40,7 +55,13 @@ function boardOf(shooter) {
     scored: !!scored(),
     count: shooter.shots.length,
     total: shooter.shots.reduce((sum, x) => sum + x.score, 0),
-    shots: shooter.shots.slice(-BOARD_MAX).map((x) => [round(x.u, 1000), round(x.v, 1000), x.score, round(x.time || 0, 100)])
+    best: shooter.shots.reduce((max, x) => Math.max(max, x.score), 0),
+    of: Number.isFinite(shooter.shotCount) ? shooter.shotCount : 0,
+    call: shooter.countLabel == null ? '' : String(shooter.countLabel),
+    elapsed: elapsedOf(shooter),
+    shots: shots.map((x) => [round(x.u, 1000), round(x.v, 1000), x.score, round(x.time || 0, 100)]),
+    // Līnijas tāpat kā vadītāja ekrānā: rezultātā, ja tās ir ieslēgtas.
+    traces: shooter.state === 'done' && shooter.showTraces ? shots.map((x) => thin(x.trace)) : []
   };
 }
 
@@ -139,7 +160,7 @@ export function watchBoards({ getSession, isScored }) {
       if (!alive(shooter)) { drop(shooter); continue; }
       if (c.step !== 'connected') continue;
       const board = boardOf(shooter);
-      const next = JSON.stringify(board);
+      const next = JSON.stringify({ ...board, elapsed: 0 });
       const now = performance.now();
       if (next === c.sent && !(now - c.since < REPEAT_FOR_MS && now - c.sentAt >= REPEAT_MS)) continue;
       c.sent = next;
@@ -153,6 +174,7 @@ export function watchBoards({ getSession, isScored }) {
 // ---------- Dalībnieka telefons ----------
 let code = null, step = 'idle', error = '', board = null;
 let link = null, abort = null, lock = null, run = 0;
+let since = 0; // kad sākās sērija pēc šī telefona pulksteņa
 let leaving = false; // pats nospieda „Atvienot”: otras puses aizvēršana nav pārtrūkums
 let changed = () => {};
 export const onBoardChange = (fn) => { changed = fn; };
@@ -189,6 +211,8 @@ async function join() {
   release();
   const mine = run;
   set('connecting');
+  // Android to atļauj; iPhone pārlūkā paliek adreses josla.
+  document.documentElement.requestFullscreen?.().catch(() => {});
   try {
     const id = deviceId('tel');
     abort = new AbortController();
@@ -203,8 +227,10 @@ async function join() {
         if (mine !== run) return;
         if (msg.type === 'board') {
           // Tas pats stāvoklis atkārtoti: ekrānu nepārzīmē.
-          const same = board && JSON.stringify({ ...msg, eventId: 0, t: 0 }) === JSON.stringify({ ...board, eventId: 0, t: 0 });
+          const key = (m) => JSON.stringify({ ...m, eventId: 0, t: 0, elapsed: 0 });
+          const same = board && key(msg) === key(board);
           board = msg;
+          since = performance.now() - msg.elapsed * 1000;
           if (!same) changed();
         }
         if (msg.type === 'status' && msg.state === 'stopped') { release(); set('lost'); }
@@ -229,22 +255,74 @@ function leave() {
   }, FLUSH_MS);
 }
 
-// Mērķis, punkti un pēdējie šāvieni. Pēc pārtraukuma pēdējais stāvoklis paliek redzams.
+// Laiks augšā: sērijas laikā skaita, pēc tam rāda līdz pēdējam šāvienam.
+const clock = () => {
+  if (!board) return 0;
+  if (board.state === 'running' && link) return (performance.now() - since) / 1000;
+  if (board.state === 'paused') return board.elapsed;
+  return board.shots.reduce((sum, s) => sum + s[3], 0);
+};
+setInterval(() => {
+  const node = document.querySelector('.board-time');
+  if (node && board?.state === 'running') node.textContent = `${num(clock(), 1)} s`;
+}, 100);
+
+const stat = (key, value, cls = '') => {
+  const label = h('span');
+  put(label, key);
+  return h('div', { class: `stat ${cls}`.trim() }, label, h('b', {}, value));
+};
+
+// Tāds pats rezultātu pārskats kā vadītājam, tikai par pašu dalībnieku.
 function boardScreen() {
-  const nodes = [step === 'connected' ? status(board ? STATE_TEXT[board.state] || 'conn.st.ready' : 'conn.boardWait', board?.state === 'running' ? 'ok' : 'wait') : status('conn.lost', 'bad')];
+  const live = step === 'connected';
+  const head = !live ? status('conn.lost', 'bad')
+    : status(board ? STATE_TEXT[board.state] || 'conn.st.ready' : 'conn.boardWait', board?.state === 'running' ? 'ok' : 'wait');
+  const bar = h('div', { class: 'board-bar' }, head, board ? h('b', { class: 'board-time' }, `${num(clock(), 1)} s`) : null);
+  const nodes = [bar];
   if (board) {
     const title = h('h1');
     if (board.name) putRaw(title, board.name); else put(title, 'person.n', { n: board.n });
     nodes.push(h('div', { class: 'board-head' }, title, board.scored ? h('b', {}, String(board.total)) : null));
-    const shots = board.shots.map(([u, v, score, time]) => ({ u, v, score, time }));
+    const first = board.count - board.shots.length + 1;
+    const shots = board.shots.map(([u, v, score, time], i) => ({ u, v, score, time, trace: (board.traces[i] || []).map(([tu, tv]) => ({ u: tu, v: tv, t: 0 })) }));
     const svg = targetSvg(TARGET_CONFIG, '');
-    svg.setShots(shots);
-    const first = board.count - shots.length + 1;
-    nodes.push(svg, h('ol', { class: 'board-shots' }, ...shots.map((s, i) => h('li', {}, h('small', {}, `${first + i}.`), board.scored ? h('b', {}, String(s.score)) : null, h('small', {}, `${num(s.time, 2)} s`))).reverse()));
+    svg.setShots(shots, { connect: board.state === 'stopped', traces: board.traces.length > 0 });
+    // Pirms starta mērķis ir pelēks; atskaite un komanda ir uz mērķa.
+    const idle = live && board.state === 'ready';
+    svg.classList.toggle('inactive', idle);
+    const call = h('div', { class: board.call === 'fire' ? 'board-call fire' : 'board-call', role: 'status' });
+    if (board.call === 'fire') put(call, 'phase.fire'); else putRaw(call, board.call);
+    nodes.push(h('div', { class: 'board-target' }, svg, board.call ? call : null));
+    const last = shots[shots.length - 1];
+    nodes.push(h('div', { class: 'board-stats' },
+      stat('score.shots', board.of ? `${board.count} / ${board.of}` : String(board.count)),
+      stat('score.last', last ? String(board.scored ? last.score : num(last.time, 2)) : '—'),
+      board.scored ? stat('score.best', board.count ? String(board.best) : '—') : null,
+      board.scored ? stat('score.avg', board.count ? num(board.total / board.count, 1) : '—') : null));
+    // Pirmais šāviens augšā, pēdējais apakšā.
+    let sum = 0;
+    const rows = shots.map((s, i) => {
+      sum += s.time;
+      const row = h('tr', { class: s.score || !board.scored ? null : 'miss' }, h('td', {}, String(first + i)), board.scored ? h('td', {}, String(s.score)) : null, h('td', {}, `${num(s.time, 2)} s`), h('td', {}, `${num(sum, 2)} s`));
+      row.addEventListener('click', () => {
+        const on = !row.classList.contains('hi');
+        row.parentNode.querySelectorAll('tr').forEach((r) => r.classList.remove('hi'));
+        row.classList.toggle('hi', on);
+        svg.highlight(on ? i : -1);
+      });
+      return row;
+    });
+    const th = (key) => { const c = h('th', { scope: 'col' }); put(c, key); return c; };
+    nodes.push(h('div', { class: 'board-table' }, h('table', { class: 'board-rows' },
+      h('thead', {}, h('tr', {}, th('score.shot'), board.scored ? th('score.points') : null, th('score.time'), th('conn.timeAll'))), h('tbody', {}, ...rows))));
   }
-  if (step === 'lost') nodes.push(text('conn.boardHow'));
-  nodes.push(step === 'connected' ? button('conn.stop', leave, 'danger') : button('common.close', () => { code = null; board = null; set('idle'); }));
-  return h('div', { class: 'conn-board' }, ...nodes);
+  if (!live) nodes.push(text('conn.boardHow'));
+  const action = live ? button('conn.stop', leave, 'danger') : button('common.close', () => { code = null; board = null; set('idle'); });
+  const view = participantShell(nodes, action);
+  // Jaunākais šāviens paliek redzams.
+  queueMicrotask(() => { const t = view.querySelector('.board-table'); if (t) t.scrollTop = t.scrollHeight; });
+  return view;
 }
 
 export function boardView() {

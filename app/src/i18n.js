@@ -704,6 +704,7 @@ const TEXTS = {
   'reg.again': ['Labot un nosūtīt vēlreiz', 'Edit and send again'],
   'reg.failed': ['Nav apstiprinājuma. Pārbaudi, vai vadītāja datorā QR logs ir atvērts, un mēģini vēlreiz.', 'No confirmation. Check that the QR window is open on the leader’s computer and try again.'],
   'reg.privacy': ['Datus saņem un glabā tikai nodarbības vadītāja datorā. Labot vai dzēst tos vari lūgt vadītājam.', 'Only the lesson leader’s computer receives and keeps the data. Ask the leader to correct or delete it.'],
+  'conn.timeAll': ['Kopā', 'Elapsed'],
   'conn.train': ['Uz treniņu', 'To training'],
   'conn.privacy': ['Video netiek ierakstīts.', 'The video is not recorded.'],
   'conn.start': ['Parādīt QR kodu', 'Show the QR code'],

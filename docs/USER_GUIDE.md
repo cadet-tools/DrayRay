@@ -181,7 +181,7 @@ In group training a participant can follow their own target on their phone inste
 
 1. On the computer, press the phone button in the participant's window. A QR code appears.
 2. The participant scans it with the phone camera and presses “See my target”.
-3. Press “Connect” on the computer. The phone shows only this participant's hits and points.
+3. Press “Connect” on the computer. The phone shows only this participant's data: time, the “FIRE!” command, target, points and the shot table. The button at the top turns on full screen (not available in the iPhone browser).
 
 A code works for one device. The connection ends when the training is closed or “Disconnect” is pressed; a new code is needed to connect again.
 

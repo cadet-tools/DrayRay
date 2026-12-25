@@ -7,7 +7,7 @@ import { ICE_SERVERS, RELAY_URL } from '../connect/config.js';
 import { createRelay } from '../connect/relay.js';
 import { guestPair, hostPair, newSecret } from '../connect/pairing.js';
 import { createLink } from '../connect/link.js';
-import { button, deviceId, qr, status, text } from './connectUi.js';
+import { button, deviceId, fullscreenButton, qr, status, text } from './connectUi.js';
 import { boardView, hasBoard, onBoardChange, takeBoardCode } from './boards.js';
 import { hasRegister, onRegisterChange, registerView, takeRegisterCode } from './register.js';
 
@@ -167,7 +167,7 @@ function phoneStage() {
   }
   video.play().catch(() => {});
   const live = step === 'connected';
-  return h('div', { class: 'conn-full' }, video,
+  return h('div', { class: 'conn-full' }, video, fullscreenButton(),
     live ? status('conn.live', 'ok') : status(step === 'waitApprove' ? 'conn.waitApprove' : 'conn.connecting'),
     h('div', { class: 'conn-actions' },
       live ? button('conn.save', () => setDim(true)) : null,
