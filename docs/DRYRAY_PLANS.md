@@ -113,6 +113,7 @@ Jāņa prasības vienuviet, lai nekas nepazūd. Agrākās pamatprasības (zīmol
 | Vadītāja pozīciju ekrāna dizains (Jānis: „dizains atkal nav kārtībā”) | Uzbūvēts (0.40.0), attēli nosūtīti, testa vidē vēl nav |
 | Nodarbības laika skaitītāju izņemt | 0.41.0 |
 | Paziņojumu loga pogas datorā vienā rindā | 0.41.0 |
+| Izvēršamas sadaļas izskatās kā pogas | 0.41.2 |
 | Vēstures saglabāšana Google kontā | Prasīts; vēlāk (04. posms, vajag Jāņa Google klientu) |
 | Darbs bez interneta (03.f) | Būvē (atsevišķs zars) |
 
