@@ -56,4 +56,5 @@ for (const f of files.filter((n) => /\.(js|html)$/.test(n) && !n.includes(`${pat
     : s.replace(/((?:src|href)=")((?:\.{1,2}\/)?[^":#?]+\.(?:js|css))(")/g, `$1$2?v=${v}$3`);
   if (next !== s) fs.writeFileSync(f, next);
 }
+require('../cloudflare/offline.cjs')(out);
 console.log(`Demonstrācija sagatavota: ${out}`);

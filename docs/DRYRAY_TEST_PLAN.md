@@ -171,3 +171,5 @@ Datums, versija (commit), kamera, pārlūks, attālums, apgaismojums, lāzera ti
 | F14 | Projektors un planšete | Atver uz abiem | Punkti salasāmi |
 
 F5–F7 robežvērtības jānosaka pēc pirmajiem mērījumiem kopā ar projekta īpašnieku.
+
+**0.32.0, bez interneta (nav pārbaudīts ar īstu ierīci):** atver testa vidi, pagaidi minūti, ieslēdz lidmašīnas režīmu, pārlādē lapu, veic treniņu ar kameru.

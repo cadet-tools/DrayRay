@@ -2,6 +2,12 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
+## [0.32.0] – 2026-12-25
+
+### Pievienots
+
+- Publiskā un testa vide pēc pirmās ielādes atveras arī bez interneta (03.f sākums). Pārbaudīts ar imitāciju; ar īstām ierīcēm nav.
+
 ## [0.31.1] – 2026-12-25
 
 ### Mainīts

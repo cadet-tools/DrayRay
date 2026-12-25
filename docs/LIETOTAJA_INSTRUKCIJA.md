@@ -11,6 +11,8 @@ DRYRAY galvenā daļa ir treniņš. Izglītības sadaļa ir saglabāta, bet izv�
 
 > Treniņa režīms ir pārbaudīts ar imitētu kameru, bet vēl nav pārbaudīts ar īstu aprīkojumu. Punktus pagaidām neizmanto sacensībām.
 
+**Bez interneta:** atver programmu vienreiz ar internetu un pagaidi apmēram minūti. Pēc tam tā šajā pārlūkā atveras arī bez interneta. Telefonu pievienošanai internets joprojām vajadzīgs.
+
 ## Drošība
 
 - Lieto tikai treniņa lāzeru ar zināmu, acīm drošu klasi.

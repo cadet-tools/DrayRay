@@ -11,6 +11,8 @@ The main part of DRYRAY is training. The education section is kept, but it is no
 
 > Training mode has been tested with a simulated camera, but not yet with real equipment. Do not use the points for competitions yet.
 
+**Offline:** open the app once while online and wait about a minute. After that it opens in this browser without internet. Connecting phones still needs internet.
+
 ## Safety
 
 - Use only a training laser of a known, eye-safe class.

@@ -25,4 +25,5 @@ edit('src/aruco-opencv.js', 'https://docs.opencv.org/4.x/opencv.js', './vendor/o
 const version = fs.readFileSync(path.join(root, 'app/src/version.js'), 'utf8').match(/APP_VERSION = '([^']+)'/)[1];
 const commit = (process.env.GITHUB_SHA || 'local').slice(0, 7);
 edit('index.html', '</body>', `<div id="testBadge" data-commit="${commit}" style="position:fixed;left:4px;bottom:2px;z-index:99;pointer-events:none;font:10px/1 Arial,sans-serif;color:#ffb020;opacity:.8">TESTA VIDE · TEST · ${version} · ${commit}</div>\n</body>`);
+require('./offline.cjs')(out);
 console.log(`Testa vide sagatavota: ${out} (${version}, ${commit})`);

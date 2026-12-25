@@ -61,6 +61,9 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   ok('programma atveras', opened, problems);
   ok('bez imitētās demonstrācijas', !await page.$('.demo-bar'));
   ok('nav kļūdu un citu vietņu', !problems.length, problems);
+  // Bez interneta: visi faili saglabāti (sw.js instalējas tikai tad, ja ielādējās katrs).
+  const offline = await page.evaluate(() => Promise.race([navigator.serviceWorker.ready.then(() => true), new Promise((r) => setTimeout(() => r(false), 90000))]));
+  ok('lapa saglabāta darbam bez interneta', offline);
   await b.close();
   process.exit(bad ? 1 : 0);
 })().catch((e) => { console.log(`KĻŪDA testa vide | ${e.message}`); process.exit(1); });

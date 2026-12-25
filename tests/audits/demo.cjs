@@ -290,6 +290,28 @@ function serve(dir) {
     ok('valoda saglabājas', /^Development demo/.test(await text(p, '.demo-bar')));
     clean(p, 'valodas un druka');
   } catch (e) { ok('pārbaude pabeigta', false, e.message); }
+  // Bez interneta (03.f): pēc pirmās ielādes lapa atveras arī tad, kad serveris vairs neatbild.
+  if (server && engine === 'chromium') {
+    const c = await b.newContext({ viewport: { width: 1366, height: 768 } });
+    await c.addInitScript(L.skipCalib);
+    const p = await c.newPage();
+    const errors = [];
+    p.on('pageerror', (e) => errors.push(e.message));
+    await p.goto(url);
+    await p.evaluate(() => navigator.serviceWorker.ready);
+    server.closeAllConnections();
+    await new Promise((r) => server.close(r));
+    server = null;
+    await p.reload();
+    await p.waitForSelector('#setup:not(.hidden)');
+    await p.waitForSelector('#intro', { state: 'detached' });
+    await L.enter(p);
+    await training(p, 'bez interneta', 1);
+    await p.goto(url + 'targets/generator.html');
+    ok('bez interneta: atveras arī mērķu druka', await p.locator('body *').count() > 3);
+    ok('bez interneta: nav kļūdu', !errors.length, errors);
+    await c.close();
+  }
   await b.close();
   server?.close();
   process.exit(bad ? 1 : 0);

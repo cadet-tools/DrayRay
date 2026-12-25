@@ -2,6 +2,8 @@
 
 Šis dokuments izvērtē nākotni. No 2.–6. sadaļas izstrādāti tikai izglītības uzdevumi bez lāzera (0.16.0).
 
+**Darbs bez interneta (0.32.0):** saliekot publisko vai testa vidi, [`cloudflare/offline.cjs`](../cloudflare/offline.cjs) pievieno `sw.js` ar visu failu sarakstu. Kamēr ir tīkls, faili nāk no tīkla; kešatmiņa (viena vesela versija) ir rezerve. `app/` to nesatur.
+
 ## 1. Tagad
 
 Viena tīmekļa lapa dara visu: ieslēdz kameras, atrod mērķi, reģistrē trāpījumus, skaita punktus un zīmē ekrānu. Tas der vienam datoram, un pamatversijai to nevajag mainīt.
