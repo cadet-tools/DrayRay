@@ -88,7 +88,7 @@ function enter(secret, data) {
   } catch (_) { /* bojāta adrese: tikai vārds un uzvārds */ }
   const old = me || stored();
   const same = old?.secret === secret && !old.ended;
-  me = { secret, fields, group, id: old?.id || newSecret().slice(0, 22), name: old?.name || '', surname: old?.surname || '', values: old?.values || {}, saved: old?.saved, joined: same && !!old.joined, again: same && !!old.completed };
+  me = { secret, fields, group, id: old?.id || newSecret().slice(0, 22), name: old?.name || '', surname: old?.surname || '', values: old?.values || {}, saved: old?.saved, last: old?.last, joined: same && !!old.joined, again: same && !!old.completed };
   lesson = null; board = null; halted = false;
   step = me.joined ? 'joined' : 'idle';
   if (me.joined) join();
@@ -266,10 +266,13 @@ const SCREENS = {
 };
 
 // Pabeigtu sēriju saglabā šīs ierīces vēsturē (tās pašas „Rezultāti” kā individuālajā vidē). Vienu reizi.
+// Divām sērijām var sakrist visi skaitļi, tāpēc salīdzina tikai ar tikko saglabāto un to aizmirst, kad sākas jauna.
 function keepSeries(msg) {
-  if (msg.state !== 'stopped' || !msg.shots.length || !msg.scored || !msg.ex) return;
+  if (msg.state !== 'stopped') { if (me.last) { delete me.last; keep(); } return; }
+  if (!msg.shots.length || !msg.scored || !msg.ex) return;
   const id = JSON.stringify(msg.shots);
-  if (me.saved?.includes(id)) return;
+  if (me.last === id) return;
+  me.last = id;
   me.saved = [...(me.saved || []), id].slice(-100);
   keep();
   addResult({ exercise: msg.ex, participant: 0, event: me.secret.slice(0, 12), eventName: me.group, shots: msg.shots.map(([u, v, score, time]) => ({ u, v, score, time })) });
