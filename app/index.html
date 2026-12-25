@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="./css/app.css">
   <link rel="stylesheet" href="./css/shell.css">
   <link rel="stylesheet" href="./css/flow.css">
+  <link rel="stylesheet" href="./css/drills.css">
   <script>
     window.Module = {
       onRuntimeInitialized(){ window.dispatchEvent(new Event('opencv-ready')); }
@@ -151,7 +152,6 @@
         <svg class="ic" aria-hidden="true"><use href="#ic-people"/></svg>
         <span class="hex-label" data-i18n="home.duel"></span>
         <span class="hex-value" data-i18n="home.duelSub"></span>
-        <span class="wip" data-i18n="common.wip"></span>
       </a>
       <img class="ring-core" src="./assets/dr-mark.png" alt="">
       <button type="button" id="trainBtn" class="hex hex--bottom hex--go">
@@ -195,7 +195,7 @@
   </main>
   <main class="pane-view sheet" data-view="exercises">
     <div class="course"><p><span data-i18n="home.course"></span> <span class="wip" data-i18n="common.wip"></span></p><a class="btn-link" href="#/pamatkurss" data-route="pamatkurss" data-i18n="ex.courseMore"></a></div>
-    <div class="choices filters" id="exFilter" role="group" data-i18n-attr="aria-label:ex.filter"><button type="button" data-f="all" data-i18n="ex.all"></button><button type="button" data-f="precision" data-i18n="ex.precision"></button><button type="button" data-f="speed" data-i18n="ex.speed"></button><button type="button" data-f="duo" data-i18n="ex.duo"></button></div>
+    <div class="choices filters" id="exFilter" role="group" data-i18n-attr="aria-label:ex.filter"><button type="button" data-f="all" data-i18n="ex.all"></button><button type="button" data-f="precision" data-i18n="ex.precision"></button><button type="button" data-f="speed" data-i18n="ex.speed"></button><button type="button" data-f="tactical" data-i18n="ex.tactical"></button><button type="button" data-f="duo" data-i18n="ex.duo"></button></div>
     <ul class="ex-cards" id="exList"></ul>
   </main>
   <main class="pane-view prep" data-view="prep" id="prep">

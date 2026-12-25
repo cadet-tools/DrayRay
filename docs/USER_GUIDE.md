@@ -65,6 +65,15 @@ If the app says the target is lost or has moved, show all four codes to the came
 
 ![Result](ekranuznemumi/0.20_rezultats.jpg)
 
+### Exercises and duels
+
+Under **Exercises** in the individual environment there are also grouping, test series, timed series, speed, precision and speed, on signal, shoot / no-shoot and sequence. Under **Duel** there are six duels for 2–4 players.
+
+1. Choose a type and, if asked, the number of players or targets. Each target needs its own printed sheet, all in view of one camera.
+2. Confirm safety and press **Start**. With a random signal, wait for the beep.
+3. A shot before the signal restarts the round; a second early shot does not count and that player loses the round.
+4. The result or the winner is shown at the end. **Again** repeats the task, **Stop** discards the round.
+
 ## 5. Group lesson
 
 On the leader home screen press **Start a lesson**. In four steps choose:

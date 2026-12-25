@@ -95,6 +95,10 @@ Automātiski „OK/KĻŪDA” testi:
 
 `suite.cjs` grupas `score`, `bias`, `noise` un `ir` palaistas gan ar 0.13.0, gan 0.14.0. Punkti un nobīdes sakrīt, tātad saskarnes maiņa uztveršanu neietekmē. Kļūdas K1–K6 paliek.
 
+### Vingrinājumi un dueļi (0.32.0)
+
+`drilli-logika.mjs` pārbauda shēmu, rezultātus un neizšķirtus; `drilli.cjs` iziet visus 14 jaunos veidus no starta līdz rezultātam ar imitētu kameru, arī telefona izmēros un abās valodās. Ar īstu aprīkojumu jāpārbauda: signāla skaļums, priekšlaicīga šāviena pamanīšana, 2–4 lapas vienas kameras skatā, reakcijas laika ticamība.
+
 ## E. Izglītības režīms ar īstām ierīcēm
 
 Vēl nav veikts. Lāzers nav vajadzīgs.

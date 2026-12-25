@@ -110,6 +110,14 @@ access/entitlements.js (noteikumi; programma vēl neizmanto) → vēlāk: server
 3. Izveido **Web application** OAuth klientu ar „Authorized JavaScript origins”: `http://localhost:8000`, `https://dryray-tests.cadet-latvia.workers.dev`, `https://dryray.cadet-latvia.workers.dev`.
 4. Iedod aģentam **Client ID**. Client secret nevajag; to nesūti un repozitorijā neliec.
 
+## Vingrinājumi un dueļi (0.32.0)
+
+`app/src/drills/`: `catalog.js` (vingrinājumi kā dati), `schema.js` (lauki un vērtības; nepazīstamu noraida), `rules.js` (rezultāts un uzvarētājs, bez DOM), `run.js` (signāls, kārtas, priekšlaicīgs šāviens), `view.js` (dialogs, josla, rezultāts).
+
+Shēmai papildus uzdevuma laukiem ir `duel` (duelis), `rounds` (kārtu skaits) un `knockout` (izslēgšana). Jaunu veidu ar esošu noteikumu pievieno tikai katalogā.
+
+`run.js` dzinēju un `shooter.js` uztveršanu nemaina: tas sāk un beidz dalībnieku logu sērijas un nolasa to šāvienus. Ar nejaušu signālu logs uztver jau pirms signāla, tāpēc viss, kas reģistrēts līdz signālam, ir priekšlaicīgs šāviens. Vairāku mērķu uzdevumā katram mērķim ir savs logs pie tās pašas kameras.
+
 ## Kalibrēšanas piedāvājums un mērķa kustība (0.21.5)
 
 - `flow/calibPrompt.js` rāda logu, kad katra kamera redz mērķi; izvēli atceras lapas atmiņā.

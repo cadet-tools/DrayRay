@@ -75,6 +75,9 @@
 | 2026-12-24 | Cloudflare kontam ir maksas plāns | Jāņa lēmums | Jānis |
 | 2026-12-24 | Rezultātu vēsturei nav skaita ierobežojuma un automātiskas dzēšanas; CSV eksports; pilnu krātuvi pasaka lietotājam | L3; bez klusas vēstures zaudēšanas | Izstrāde |
 | 2026-12-24 | Identisku kodu (vienāds git koks) pēc apvienošanas otrreiz nepārbauda; pārbaužu apjoms nemainās | Jāņa lēmums par dublēšanu | Izstrāde |
+| 2026-12-25 | Priekšlaicīgs šāviens: pirmais sāk kārtu no jauna; atkārtotu tā paša dalībnieka neieskaita, un kārtu viņš zaudē | 05. posma uzdevuma teksts pieļauj arī citu lasījumu; maināms | Izstrāde |
+| 2026-12-25 | Dueļos signāls ir nejaušs (2–5 s); secības duelī secība ir sava mērķa četrās zonās | Katram dalībniekam ir viens mērķis, mērķu ir tikai četri | Izstrāde |
+| 2026-12-25 | Ieskaites noklusējuma slieksnis 70 no 100 (var izvēlēties 50–90); sērija ar laiku 5 šāvieni 15 s | Uzdevumā skaitļi nav doti; maināmi katalogā | Izstrāde |
 | 2026-12-25 | Neatkarīgus darbus dara paralēli atsevišķos zaros; testa vidē versijas pa vienai; 03. posms pirmais; repozitorija privatizēšana atlikta; maksas pakalpojumus bez piekrišanas neslēdz | Jāņa lēmums | Jānis |
 | 2026-12-25 | Nodarbības rinda: programma izlozē; „UGUNI” vienlaikus, iespējams arī manuāls starts; piegājienus uzreiz vai ar atgriešanos rindā un apstiprinājumu pozīcijā nosaka vadītājs; neieradušos pārceļ vai izslēdz ar skaidrojumu | Jāņa atbildes | Jānis |
 | 2026-12-25 | Dalībnieka vēsturi tagad glabā ierīcē, Google kontā vēlāk (04. posms) | Vajag Jāņa Google klientu | Jānis |

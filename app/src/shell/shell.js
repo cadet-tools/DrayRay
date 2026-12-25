@@ -7,7 +7,7 @@ import { PAGE_ROUTES } from './pages.js';
 import { WIP_ROUTES } from '../flow/home.js';
 
 export const PREP_ROUTES = { dalibnieki: 'shooters', aprikojums: 'equip', drosiba: 'safety' };
-const SETUP_ROUTES = ['', 'kas', 'vingrinajumi', 'nodarbiba', ...Object.keys(PREP_ROUTES), 'iestatijumi', 'izglitiba', ...WIP_ROUTES];
+const SETUP_ROUTES = ['', 'kas', 'vingrinajumi', 'duelis', 'nodarbiba', ...Object.keys(PREP_ROUTES), 'iestatijumi', 'izglitiba', ...WIP_ROUTES];
 export const isPage = (route) => PAGE_ROUTES.includes(route);
 
 // Nezināma adrese atver sākumu.
@@ -38,7 +38,7 @@ function initNav() {
 // ---------- Izvēlnes saturs atkarībā no vides (maketi 14 un 19) ----------
 // [adrese, nosaukuma atslēga, apraksta atslēga, „Izstrādē”]
 const MENU = {
-  solo: ['menu.groupTraining', [['', 'nav.home'], ['vingrinajumi', 'home.exercises'], ['pamatkurss', 'home.course', '', true], ['progress', 'home.progress'], ['duelis', 'home.duel', '', true]]],
+  solo: ['menu.groupTraining', [['', 'nav.home'], ['vingrinajumi', 'home.exercises'], ['pamatkurss', 'home.course', '', true], ['progress', 'home.progress'], ['duelis', 'home.duel']]],
   instructor: ['menu.groupLessons', [['', 'nav.home'], ['nodarbiba', 'menu.prepare'], ['vingrinajumi', 'home.exercises'], ['dalibnieki', 'home.participants'], ['rezultati', 'home.results'], ['aprikojums', 'home.equipment'], ['drosiba', 'home.safety']]]
 };
 const onPhone = () => document.documentElement.classList.contains('phone');

@@ -1,0 +1,53 @@
+/* Vingrinājumu un dueļu ekrāns (posms 05): norises josla virs dalībnieku logiem un rezultāts. */
+#app[data-drill]{grid-template:"bar" auto "status" auto "drill" auto "grid" minmax(0,1fr) / minmax(0,1fr)}
+#app[data-drill].with-drawer{grid-template:"bar bar" auto "status drawer" auto "drill drawer" auto "grid drawer" minmax(0,1fr) / minmax(0,1fr) 340px}
+.drill-bar,.drill-result{grid-area:drill}
+#app[data-drill-done] .drill-result{grid-area:grid;align-content:start;justify-self:center;overflow-y:auto}
+#app[data-drill] :is(.global-controls,#rounds,#settingsPanel .custom-row,#shotPresets){display:none}
+#app[data-drill] .shooter :is(.shooter-controls,.phone-link){display:none}
+
+.drill-bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:center;width:min(100%,1240px);margin:0 auto;padding:10px 14px;background:var(--surface);border:1px solid var(--line)}
+.drill-about{grid-column:1/-1;margin:0;color:var(--muted)}
+.drill-message{margin:0;font:500 24px/1.25 var(--display)}
+.drill-message[data-phase=wait]{color:var(--warn,var(--ink))}
+.drill-board{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.drill-board li{display:flex;gap:10px;align-items:baseline;padding:6px 12px;border-left:4px solid var(--sh);background:var(--surface-2);font-variant-numeric:tabular-nums}
+.drill-board li.out{opacity:.55}
+.drill-actions{grid-column:2;grid-row:2;display:flex;gap:10px}
+.drill-actions button{min-width:120px;min-height:48px;font-size:16px}
+
+.drill-result{display:none}
+#app[data-drill-done] .drill-result{display:grid;gap:14px;width:min(100%,900px);margin:0 auto;padding:14px 0}
+#app[data-drill-done] :is(#shooterGrid,.drill-bar){display:none}
+.drill-result h2{margin:0;font:500 32px/1.2 var(--display)}
+.drill-big{margin:0;font:600 clamp(56px,14vw,112px)/1 var(--display);font-variant-numeric:tabular-nums}
+
+.drill-dialog h3{margin:14px 0 8px}
+.drill-names{display:grid;gap:8px;margin-top:8px}
+.drill-names input{width:100%}
+.drill-dialog{max-height:calc(100dvh - 24px);overflow:auto}
+
+@media (max-width:680px){
+  .drill-bar{grid-template-columns:minmax(0,1fr);padding:8px 10px}
+  .drill-about{display:none}
+  .drill-message{font-size:19px}
+  .drill-actions{grid-column:1;grid-row:auto}
+  .drill-actions button{flex:1}
+  .drill-result h2{font-size:26px}
+}
+/* Kopējā statusa rinda runā par grupas sēriju pogām; vingrinājumā rāda tikai kļūdas. */
+#app[data-drill] .statusbar--app:not(:has(.bad)){display:none}
+#app[data-drill]{align-content:start}
+@media (max-width:480px){
+  #exFilter{display:flex;flex-wrap:wrap}
+  #exFilter button{flex:1 0 auto}
+}
+/* Telefons guļus: josla zemāka, lai mērķiem paliek vairāk vietas. */
+@media (max-height:500px){
+  .drill-bar{padding:4px 10px;gap:2px 12px}
+  .drill-about{display:none}
+  .drill-message{font-size:18px}
+  .drill-actions{grid-row:1}
+  .drill-actions button{min-height:44px}
+  .drill-board li{padding:2px 10px}
+}
