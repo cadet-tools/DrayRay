@@ -128,6 +128,16 @@ access/entitlements.js (noteikumi; programma vēl neizmanto) → vēlāk: server
 - `flow/charts.js` zīmē grafikus; `flow/groups.js` glabā grupas (`dryray_groups_v1`). Nekas netiek sūtīts.
 - `shooter.js` `_falseHit`: šāvienu neieskaita uz koda, bez vismaz diviem redzamiem kodiem vai ja tie nobīdījušies.
 
+
+## Trāpījumi ap mērķi (0.32.0)
+
+`settings.captureAround` (slēdzis „Tvert ap mērķi”, saglabā `ui.around`; pēc noklusējuma izslēgts).
+
+- Mērķa zonā strādā nemainītais `HitEngine`. Ārpus tās `engine/aroundEngine.js`: viss kadrs 6 px šūnās, tikai izmaiņa pret fonu, ne lielāka par 9 šūnām; web kamerai ar sarkano lāzeru tikai sarkanuma pieaugums; absolūtā spilgtuma meklētāja nav, fona trokšņa vērtība ierobežota.
+- Abiem ir kopīgs „punkts vēl redzams” un aizsardzības laiks, tāpēc punkts, kas pāriet pār zonas robežu, ir viens šāviens (`shooter.js`).
+- Vairāki mērķi vienā kamerā: `zoneFor` dala kadru pa vidu starp blakus mērķiem; `nearSplit` atzīmē `shot.unsure`.
+- Trāpījumi tālāk par 0,08 no mērķa malas (`isFar`) iespējami tikai šajā režīmā; `targetSvg` un `drawDigitalTarget` tad attālina zīmējumu.
+
 ## Mērķu un vingrinājumu paplašināmība
 
 Jāņa prasība, 2026-12-25: jaunus mērķus un vingrinājumus var pievienot vēlāk, un jauna ideja nedrīkst prasīt pārbūvi vai radīt konfliktus.

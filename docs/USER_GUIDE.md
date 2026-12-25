@@ -103,7 +103,8 @@ In the group result each shooter’s window has a **Replay** button.
 
 The **Settings** button at the top of the training screen:
 
-- **Series:** number of shots, code guides and the training view (**Camera / Graphic**).
+- **Series:** number of shots, code guides, **Capture around the target** and the training view (**Camera / Graphic**).
+- **Capture around the target (Capture / Do not capture):** when on, misses around the sheet are recorded too (0 points) and you see everything the camera sees. The same switch is on the training start screen. Movement or flickering light in the room can cause false shots. With several targets in one camera, the area between them is split in the middle; a "?" next to a shot means it landed near that border.
 - **Camera:** camera choice, auto calibration and exposure. Run auto calibration after placing the camera; do not use the laser or stand in front of the target while it runs.
 - **Sound:** volume.
 - **Advanced:** detection thresholds. Change them only if shots are missed or false shots appear.

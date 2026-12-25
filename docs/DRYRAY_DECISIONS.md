@@ -79,6 +79,8 @@
 | 2026-12-25 | Nodarbības rinda: programma izlozē; „UGUNI” vienlaikus, iespējams arī manuāls starts; piegājienus uzreiz vai ar atgriešanos rindā un apstiprinājumu pozīcijā nosaka vadītājs; neieradušos pārceļ vai izslēdz ar skaidrojumu | Jāņa atbildes | Jānis |
 | 2026-12-25 | Dalībnieka vēsturi tagad glabā ierīcē, Google kontā vēlāk (04. posms) | Vajag Jāņa Google klientu | Jānis |
 | 2026-12-25 | Mērķus zīmē pašu (ne citu ražotāju kopijas), komplektos pa 4 ar DRYRAY logo | Autortiesības; Jāņa prasība | Jānis (komplekti, logo), izstrāde (savi zīmējumi) |
+| 2026-12-25 | Trāpījumu uztveršanai ap mērķi ir slēdzis „tvert / netvert”; tverot rāda visu kameras redzamo laukumu | Jāņa prasība | Jānis |
+| 2026-12-25 | Slēdzis pēc noklusējuma izslēgts; mērķa zonā uztveršana nemainās, ārpus tās atsevišķa, stingrāka uztveršana | Strādājošās kombinācijas nedrīkst kļūt sliktākas | Izstrāde |
 
 ## Neatrisinātie jautājumi
 

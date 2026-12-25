@@ -62,6 +62,7 @@ export function cleanSaved(raw) {
       volume: num(u.volume, 0, 100),
       muted: typeof u.muted === 'boolean' ? u.muted : undefined,
       guides: typeof u.guides === 'boolean' ? u.guides : undefined,
+      around: typeof u.around === 'boolean' ? u.around : undefined,
       feed: one(u.feed, ['camera', 'graphic']),
       appMode: one(u.appMode, ['training', 'edu'])
     }),

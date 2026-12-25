@@ -2,7 +2,7 @@
 
 ## Aktīvā versija
 
-**0.24.1**, mape `app/`. Tā ir vienīgā vieta, kur notiek izstrāde. Numuru rāda kājene.
+**0.32.0**, mape `app/`. Tā ir vienīgā vieta, kur notiek izstrāde. Numuru rāda kājene.
 
 Atjaunošanas punkti: `main` ieraksts `52cf93d` (0.19.0), `4e19616` (0.18.0), `240e7fb` (0.17.0, Jāņa apstiprināta), `fd45780` (0.16.0, Jāņa apstiprināta), `e71e888` (0.15.0, Jāņa apstiprināta), `6a39011` (0.14.0, apstiprinātais dizains), zars `atjaunosana-v0.13.0` (pirms saskarnes maiņas) un `audits-sakumstavoklis-2026-12-22` (neskarta D3).
 
@@ -78,6 +78,8 @@ Precizējumi:
 - **IR profils (780 nm, ELP OV9281) parādās jau V3**, nevis V5. V5 pievieno IR kanāla izvēli.
 - **D2 un D3 atšķiras ne tikai ar `shooter.js`**, bet arī ar `app.css` un `index.html`; tur ir pats izvēlnes labojums.
 - **V2 pabeigšanas laiks nav pilnīgi skaidrs.** CSS un HTML pēdējoreiz saglabāti 10. jūnijā 12:58, lai gan ceturtā saruna minēta ap 16:33. `laser.js` datums 11. jūnijā 00:01 ir vēlāks par V5, bet saturs ir tas pats.
+
+**0.32.0 (2026-12-25):** trāpījumi ap mērķi (slēdzis „Tvert ap mērķi”). Atsevišķā zarā paralēli 03. posma 0.29.0–0.31.1.
 
 ## Numerācijas kārtība
 

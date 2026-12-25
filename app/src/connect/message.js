@@ -12,7 +12,7 @@ const oneOf = (...list) => (v) => list.includes(v);
 
 // Trāpījumi tāfelē: [u, v, punkti, laiks sekundēs].
 export const BOARD_MAX = 60;
-const shot = (x) => Array.isArray(x) && x.length === 4 && within(-0.2, 1.2)(x[0]) && within(-0.2, 3)(x[1]) && within(0, 10)(x[2]) && within(0, 1e6)(x[3]);
+const shot = (x) => Array.isArray(x) && x.length === 4 && within(-10, 10)(x[0]) && within(-10, 12)(x[1]) && within(0, 10)(x[2]) && within(0, 1e6)(x[3]);
 
 export const STATION_STATES = ['searching', 'ready', 'running', 'paused', 'stopped', 'error'];
 

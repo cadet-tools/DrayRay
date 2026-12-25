@@ -95,6 +95,8 @@ Automātiski „OK/KĻŪDA” testi:
 
 `suite.cjs` grupas `score`, `bias`, `noise` un `ir` palaistas gan ar 0.13.0, gan 0.14.0. Punkti un nobīdes sakrīt, tātad saskarnes maiņa uztveršanu neietekmē. Kļūdas K1–K6 paliek.
 
+**Trāpījumi ap mērķi (0.32.0), jāpārbauda ar īstu aprīkojumu:** ar „Tvert” 20 šāvieni uz lapas un 20 garām (pa visām pusēm, arī uz tumšas un gaišas sienas); 2 minūtes bez šaušanas, kamēr istabā pārvietojas cilvēki (viltus šāvienu nedrīkst būt); divi mērķi vienā kamerā; ar „Netvert” viss kā iepriekš. Līdz šim tikai imitēta kamera (`apkart.cjs`).
+
 ## E. Izglītības režīms ar īstām ierīcēm
 
 Vēl nav veikts. Lāzers nav vajadzīgs.
