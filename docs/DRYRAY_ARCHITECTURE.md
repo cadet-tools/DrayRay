@@ -152,3 +152,12 @@ Lai vēlāk mērķus rādītu ar projektoru: mērķa zīmējumu veido no tiem pa
 - `flow/charts.js` zīmē grafikus; `flow/groups.js` glabā grupas (`dryray_groups_v1`). Nekas netiek sūtīts.
 - `shooter.js` `_falseHit`: šāvienu neieskaita uz koda, bez vismaz diviem redzamiem kodiem vai ja tie nobīdījušies.
 
+## Mērķu un vingrinājumu paplašināmība
+
+Jāņa prasība, 2026-12-25: jaunus mērķus un vingrinājumus var pievienot vēlāk, un jauna ideja nedrīkst prasīt pārbūvi vai radīt konfliktus.
+
+- Mērķis (lapa, zonas, punkti) un vingrinājums (noteikumi, laiks, signāli) ir dati, nevis atsevišķs kods ekrānos.
+- Jaunu mērķi vai vingrinājumu pievieno ar ierakstu katalogā; esošos ierakstus un uztveršanu nemaina.
+- Tos pašus mērķu datus lieto drukai, punktu skaitīšanai un projektoram.
+- Ja idejai pietrūkst noteikuma vai zonas veida, to pievieno kā jaunu veidu; esošie paliek, kā bija.
+- Nepazīstamu vērtību noraida ar paziņojumu ([05. uzdevums](uzdevumi/05_vingrinajumi_duelji.md)).
