@@ -72,6 +72,8 @@ Under **Exercises** in the individual environment there are also grouping, test 
 1. Choose a type and, if asked, the number of players or targets. Each target needs its own printed sheet, all in view of one camera.
 2. Confirm safety and press **Start**. With a random signal, wait for the beep.
 3. A shot before the signal restarts the round; a second early shot does not count and that player loses the round.
+There are also called spot (after the signal, hit the part that is named), memory, par time, six fast, shot clock, no mistakes, around the clock and 101 (take points off to exactly zero).
+
 4. The result or the winner is shown at the end. **Again** repeats the task, **Stop** discards the round.
 
 ## 5. Group lesson

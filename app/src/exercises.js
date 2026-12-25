@@ -5,7 +5,6 @@
 import { DRILLS } from './drills/catalog.js';
 import { textTable } from './i18n.js';
 
-const groupOf = (d) => (d.duel ? 'duo' : d.rule === 'izvele' || d.rule === 'seciba' ? 'tactical' : d.rule === 'atrums' || d.rule === 'jaukts' || d.id === 'timed' ? 'speed' : 'precision');
 const iconOf = (d) => (d.duel ? 'duel' : d.rule === 'grupesana' ? 'dots' : d.pass ? 'check' : d.rounds ? 'sound' : d.rule === 'atrums' || d.rule === 'jaukts' || d.id === 'timed' ? 'clock' : 'target');
 // Nosaukumi un apraksti nāk no vingrinājuma datiem, lai tie nebūtu divās vietās.
 for (const d of DRILLS) Object.assign(textTable(), { [`ex.${d.id}`]: [d.name.lv, d.name.en], [`ex.${d.id}About`]: [d.description.lv, d.description.en] });
@@ -19,7 +18,7 @@ export const EXERCISES = [
   { id: 'custom', shots: null, group: 'precision', icon: 'target', scored: true },
   { id: 'free', shots: Infinity, group: '', icon: 'aim', scored: false },
   // Posma 05 vingrinājumi un dueļi: dati ir drills/catalog.js, šeit tikai kartīte sarakstam.
-  ...DRILLS.map((d) => ({ id: d.id, shots: d.shots, group: groupOf(d), icon: iconOf(d), scored: true, drill: true }))
+  ...DRILLS.map((d) => ({ id: d.id, shots: d.shots, group: d.group, icon: iconOf(d), scored: true, drill: true }))
 ];
 
 export const exercise = (id) => EXERCISES.find((e) => e.id === id) || EXERCISES[0];

@@ -32,7 +32,7 @@ const ok = (name, list) => { if (list.length) bad++; console.log(`${list.length 
   const stray = [];
   for (const f of files) {
     if (f === 'src/edu/questions.js') continue; // abu valodu jautājumus pārbauda izglitiba.cjs
-    if (f === 'src/drills/catalog.js') continue; // abas valodas prasa vingrinājuma shēma (drilli-logika)
+    if (f.startsWith('src/drills/catalog/')) continue; // abas valodas prasa vingrinājuma shēma (drilli-logika)
     if (f.startsWith('src/content/')) continue; // garie teksti: abu valodu uzbūvi salīdzina zemāk
     const body = read(f).replace('Jānis Eglis', '').replace(/<!--[\s\S]*?-->|\/\*[\s\S]*?\*\/|^\s*\/\/.*$|\s\/\/ .*$/gm, '').replace(/<p id="boot"[\s\S]*?<\/p>/, '');
     body.split('\n').forEach((line) => { if (/[āčēģīķļņšūž]/i.test(line)) stray.push(`${f}: ${line.trim().slice(0, 60)}`); });

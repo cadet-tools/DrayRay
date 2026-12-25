@@ -2,6 +2,19 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
+## [0.35.0] – 2026-12-25
+
+0.33.0 ir mērķu bibliotēkas zars, 0.34.0 projektora mērķa zars.
+
+### Pievienots
+
+- Taktiskie: nosauktā vieta, atmiņa, laika norma, seši ātri, šāviena pulkstenis. Precizitāte: bez kļūdas. Spēles: pulkstenis, 101 un 101 duelis. Filtrs „Spēles”.
+- Pārbaudīts ar imitētu kameru; ar īstu lāzeru nav.
+
+### Mainīts
+
+- Vingrinājumi un noteikumi sadalīti atsevišķos failos, lai jaunus var pievienot bez konfliktiem.
+
 ## [0.32.0] – 2026-12-25
 
 0.29.0–0.31.1 ir atsevišķos 03. posma zaros, kas vēl nav apvienoti.

@@ -2,7 +2,7 @@
 // beidz dalībnieku logu sērijas un nolasa to šāvienus. Priekšlaicīgu šāvienu pamana tā, ka logs uztver jau
 // pirms signāla, un viss, kas reģistrēts līdz signālam, ir par agru.
 import { TARGET_CONFIG } from '../config.js';
-import { finished, firstWins, knockoutLoser, plan, reactionStandings, reactionWinner, result, winner } from './rules.js';
+import { finished, firstWins, knockoutLoser, plan, reactionStandings, reactionWinner, result, ruleOf, winner } from './rules.js';
 
 export const DELAY = [2000, 5000]; // nejaušais signāls, ms
 const PAUSE_MS = 2500;             // starp kārtām un pēc priekšlaicīga šāviena
@@ -199,7 +199,7 @@ export class DrillRun {
     const d = this.drill;
     if (d.knockout) return this._endKnockout();
     if (d.rounds) {
-      this.rounds.push(this.players.map((p) => p.result.shots.find((s) => s.score > 0)?.t ?? null));
+      this.rounds.push(this.players.map((p) => ruleOf(d).roundTime(p.result)));
       if (this.round < d.rounds) return this._next();
       const standings = reactionStandings(this.rounds, this.players.length);
       return this._finish({ standings, winner: this.players.length > 1 ? reactionWinner(standings) : null });

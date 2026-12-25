@@ -6,6 +6,7 @@ import { audio } from '../audio.js';
 import { toast } from '../ui.js';
 import { addResult } from '../results.js';
 import { DrillRun } from './run.js';
+import { ruleOf } from './rules.js';
 
 export const PASS_MARKS = [50, 60, 70, 80, 90];
 const needsOptions = (d) => d.duel || d.pass || d.targets.count > 1;
@@ -54,6 +55,8 @@ export function drillOptions(drill, saved = {}) {
 }
 
 const seconds = (s) => (s === null || s === undefined ? '—' : `${num(s, 2)} s`);
+// Noteikuma vērtība ekrānam: sekundes, skaitlis ar valodas decimālzīmi vai teksts.
+const shown = (x, as) => (as === 'seconds' ? seconds(x) : x && typeof x === 'object' ? num(x.num, x.digits) : String(x));
 const targetList = (list, sep) => list.map((x) => (typeof x === 'string' ? t(`drill.zone.${x}`) : t('target.n', { n: x }))).join(sep);
 
 export class DrillView {
@@ -122,13 +125,11 @@ export class DrillView {
     if (this.run.forfeit?.has(i)) return t('drill.forfeit');
     if (drill.rounds) {
       const won = this.run.rounds.filter((round) => { const best = Math.min(...round.map((x) => x ?? Infinity)); return round[i] === best && best !== Infinity && round.filter((x) => x === best).length === 1; }).length;
-      const last = r?.shots.find((s) => s.score > 0);
-      return `${drill.duel ? `${t('drill.won', { n: won })} · ` : ''}${seconds(last?.t)}`;
+      return `${drill.duel ? `${t('drill.won', { n: won })} · ` : ''}${seconds(r && ruleOf(drill).roundTime(r))}`;
     }
     if (!r) return '—';
-    if (drill.rule === 'seciba' || drill.rule === 'izvele') return t('drill.progress', { n: r.progress, of: (this.run.plan.order || this.run.plan.shoot).length, e: r.errors });
-    if (drill.rule === 'atrums') return t('drill.hits', { n: r.hits, of: drill.shots });
-    return t('drill.points', { n: r.score, of: r.shots.length });
+    const [key, params] = ruleOf(drill).status(r, drill, this.run.plan);
+    return t(key, params);
   }
 
   render() {
@@ -143,8 +144,12 @@ export class DrillView {
     if (drill.knockout) parts.push(t('drill.round', { n: run.round }));
     if (run.note) parts.push(t(run.note.key, run.note.params));
     else if (phase === 'count') parts.push(t('drill.count'));
-    else if (phase === 'go') {
-      if (run.plan.order) parts.push(t('drill.order', { list: targetList(run.plan.order, ' → ') }));
+    // Atmiņas uzdevumā secību rāda tikai līdz signālam.
+    if (drill.memory && phase === 'wait') parts.push(t('drill.order', { list: targetList(run.plan.order, ' → ') }));
+    if (!run.note && phase === 'go') {
+      if (drill.memory) parts.push(t('drill.recall'));
+      else if (drill.rule === 'vieta') parts.push(t('drill.call', { list: targetList(run.plan.order, ' → ') }));
+      else if (run.plan.order) parts.push(t('drill.order', { list: targetList(run.plan.order, ' → ') }));
       else if (run.plan.shoot) parts.push(t('drill.shoot', { list: targetList(run.plan.shoot, ', ') }));
       else parts.push(t('phase.fire'));
     } else if (phase === 'ready') parts.push(t(run.isReady ? 'drill.ready' : 'drill.needTarget'));
@@ -180,23 +185,18 @@ export class DrillView {
     let head, big = null;
     if (duel) head = winner === null ? t('drill.draw') : t('drill.winner', { name: players[winner].name });
     else if (drill.rounds) { head = t('drill.meanTime'); big = seconds(standings[0].mean); }
-    else if (drill.rule === 'grupesana') { head = t('drill.groupSize'); big = one.mm === null ? '—' : `${num(one.mm, 0)} mm`; }
-    else if (drill.pass) { head = t(one.passed ? 'drill.passed' : 'drill.failed', { n: drill.pass.minScore }); big = String(one.score); }
-    else if (drill.rule === 'atrums') { head = t(one.done ? 'drill.time' : 'drill.notDone'); big = one.done ? seconds(one.time) : `${one.hits}/${drill.shots}`; }
-    else if (drill.rule === 'jaukts') { head = t('drill.rate'); big = num(one.rate, 2); }
-    else if (drill.rule === 'seciba') { head = t(one.done ? 'drill.done' : 'drill.notDone'); big = one.done ? seconds(one.time) : null; }
-    else if (drill.rule === 'izvele') { head = t(one.done && !one.errors ? 'drill.done' : one.done ? 'drill.doneErrors' : 'drill.notDone'); big = one.done ? seconds(one.time) : null; }
-    else { head = t('drill.points', { n: one.score, of: one.shots.length }); }
+    else {
+      const line = ruleOf(drill).headline(one, drill);
+      head = t(line.head, line.params);
+      if ('seconds' in line) big = seconds(line.seconds);
+      else if (line.big !== undefined) big = shown(line.big);
+    }
 
     // Kolonnas pēc noteikuma: [virsraksts, vērtība].
     let cols;
     if (drill.rounds) cols = [...(duel ? [['drill.colWon', (p, i) => standings[i].won]] : []), ['drill.colMean', (p, i) => seconds(standings[i].mean)], ['drill.colHits', (p, i) => `${standings[i].hits}/${rounds.length}`]];
     else if (drill.knockout) cols = [['drill.colPlace', (p, i) => { const at = rounds.findIndex((r) => r.loser === i); return at < 0 ? (winner === i ? 1 : '—') : players.length - rounds.slice(0, at).filter((r) => r.loser !== null).length; }]];
-    else {
-      cols = [['score.points', (p) => p.result.score], ['drill.colHits', (p) => p.result.hits], ['score.time', (p) => seconds(p.result.time)]];
-      if (drill.rule === 'jaukts') cols.push(['drill.colRate', (p) => num(p.result.rate, 2)]);
-      if (drill.rule === 'seciba' || drill.rule === 'izvele') cols = [['drill.colDone', (p) => `${p.result.progress}`], ['drill.colErrors', (p) => p.result.errors], ['score.time', (p) => seconds(p.result.time)]];
-    }
+    else cols = ruleOf(drill).columns.map(([k, get, as]) => [k, (p) => shown(get(p.result), as)]);
     const table = h('table', { class: 'result-table' },
       h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, t(duel ? 'drill.colName' : 'drill.colWho')), ...cols.map(([k]) => h('th', { scope: 'col' }, t(k))))),
       h('tbody', {}, ...players.map((p, i) => h('tr', { class: winner === i ? 'hi' : null }, h('th', { scope: 'row' }, p.name || t('drill.you')), ...cols.map(([, get]) => h('td', {}, String(get(p, i))))))));

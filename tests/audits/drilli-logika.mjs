@@ -1,7 +1,8 @@
 // Vingrinājumu un dueļu noteikumi (posms 05) bez pārlūka: shēma, rezultāts, uzvarētājs, neizšķirts.
 // Lietojums: node drilli-logika.mjs
 import { problems } from '../../app/src/drills/schema.js';
-import { DRILLS, drill } from '../../app/src/drills/catalog.js';
+import { DRILLS, drill, register } from '../../app/src/drills/catalog.js';
+import { RULES } from '../../app/src/drills/rules/index.js';
 import { counted, finished, groupSize, knockoutLoser, plan, reactionStandings, reactionWinner, result, winner, zoneOf } from '../../app/src/drills/rules.js';
 
 let bad = 0;
@@ -11,7 +12,7 @@ const R = (id, shots, ctx) => result(drill(id), shots, { aspect: 1.414, widthCm:
 const W = (id, ...lists) => winner(drill(id), lists);
 
 ok('visi vingrinājumi atbilst shēmai', DRILLS.every((d) => !problems(d).length));
-ok('ir seši dueļi', DRILLS.filter((d) => d.duel).length === 6);
+ok('ir septiņi dueļi', DRILLS.filter((d) => d.duel).length === 7);
 for (const [field, value] of [['rule', 'loterija'], ['start', 'kliedziens'], ['shots', 101], ['timeLimit', -1], ['targets', { count: 5, kind: 'aplis' }], ['targets', { count: 1, kind: 'kubs' }], ['pass', { minScore: 0 }], ['sequence', [1]], ['colour', 'red']]) {
   const got = problems({ ...drill('exam'), [field]: value });
   ok(`nepazīstamu vērtību noraida: ${field}=${JSON.stringify(value)}`, got.some((p) => p.field === field), got);
@@ -73,5 +74,26 @@ ok('izslēgšana: bez šāviena ir vājākais', knockoutLoser([0, 1], { 0: s(1, 
 ok('izslēgšana: vienādi ir papildu kārta', knockoutLoser([0, 1], { 0: s(1, 8), 1: s(1, 8) }) === null);
 ok('izslēgšana: vienādi punkti, lēnākais izkrīt', knockoutLoser([0, 1], { 0: s(2, 8), 1: s(1, 8) }) === 0);
 ok('kārtas beigas', finished(drill('duel-knockout'), R('duel-knockout', [s(1)])));
+
+const at = { ...zone, center: [0.5, 0.707] };
+const call = (name, score = 8, want = 'left') => R('call', [s(1, score, 1, ...at[name])], { order: [want] });
+ok('nosauktā vieta: trāpīts', call('left').done && call('left').time === 1);
+ok('nosauktā vieta: cita vieta ir kļūda', !call('top').done && call('top').errors === 1);
+ok('nosauktā vieta: centrs prasa vismaz 9', call('center', 9, 'center').done && !call('center', 8, 'center').done);
+const st = (scores) => R('streak', scores.map((x, i) => s(i + 1, x)));
+ok('bez kļūdas: sērija līdz pirmajam vājam', st([9, 8, 7, 10]).progress === 2 && st([9, 8, 7]).done && !st([9, 9]).done);
+const cd = (scores) => R('countdown', scores.map((x, i) => s(i + 1, x)));
+ok('101: tieši līdz nullei', cd([...Array(10).fill(10), 1]).done);
+ok('101: šāviens zem nulles neskaitās', cd([...Array(10).fill(10), 5]).left === 1 && !cd([...Array(10).fill(10), 5]).done);
+ok('101 duelis: kurš pabeidz', W('duel-countdown', cd(Array(5).fill(10)), cd([...Array(10).fill(10), 1])) === 1);
+ok('101 duelis: neizšķirts', W('duel-countdown', cd([10]), cd([10])) === null);
+ok('pulkstenis: piecas vietas pēc kārtas', R('around', ['top', 'right', 'bottom', 'left', 'center'].map((n, i) => s(i + 1, n === 'center' ? 10 : 8, 1, ...at[n])), { order: drill('around').sequence }).done);
+ok('seši ātri un laika norma', R('six', [1, 2, 3, 4, 5, 6].map((i) => s(i))).done && counted(drill('par'), [s(1), s(3), s(5)]).length === 2);
+ok('šāviena pulkstenis: novēlots ir 0', counted(drill('shot-clock'), [s(1), s(5)])[1].score === 0);
+
+let dup = false;
+try { register([drill('exam'), drill('exam')]); } catch (_) { dup = true; }
+ok('divus vingrinājumus ar vienu id noraida', dup);
+ok('katram vingrinājumam ir reģistrēts noteikums ar aprēķinu', DRILLS.every((d) => typeof RULES[d.rule]?.evaluate === 'function' && typeof RULES[d.rule]?.key === 'function'));
 
 process.exit(bad ? 1 : 0);

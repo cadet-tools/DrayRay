@@ -112,11 +112,27 @@ access/entitlements.js (noteikumi; programma vēl neizmanto) → vēlāk: server
 
 ## Vingrinājumi un dueļi (0.32.0)
 
-`app/src/drills/`: `catalog.js` (vingrinājumi kā dati), `schema.js` (lauki un vērtības; nepazīstamu noraida), `rules.js` (rezultāts un uzvarētājs, bez DOM), `run.js` (signāls, kārtas, priekšlaicīgs šāviens), `view.js` (dialogs, josla, rezultāts).
+`app/src/drills/`: `catalog/` (vingrinājumi kā dati, fails uz grupu; `catalog.js` tos savāc), `schema.js` (lauki un vērtības; nepazīstamu noraida), `rules/` (fails uz noteikumu, reģistrs `rules/index.js`), `rules.js` (kopīgie limiti un uzvarētājs, bez DOM), `zones.js` (mērķa vietas), `run.js` (signāls, kārtas, priekšlaicīgs šāviens), `view.js` (dialogs, josla, rezultāts).
 
-Shēmai papildus uzdevuma laukiem ir `duel` (duelis), `rounds` (kārtu skaits) un `knockout` (izslēgšana). Jaunu veidu ar esošu noteikumu pievieno tikai katalogā.
+Shēmai papildus uzdevuma laukiem ir `duel` (duelis), `rounds` (kārtu skaits) un `knockout` (izslēgšana). 
+
+### Kā pievienot jaunu, neko citu nesabojājot (Jānis, 2026-12-25)
+
+| Ko pievieno | Kur | Ko vairs nevajag mainīt |
+|---|---|---|
+| Vingrinājumu ar esošu noteikumu | viens ieraksts `drills/catalog/<grupa>.js` | ekrānu, tekstu vārdnīcu, sarakstu |
+| Jaunu noteikumu | fails `drills/rules/<nosaukums>.js`, rinda `rules/index.js`, jauni teksti `i18n.js` | norisi, rezultāta ekrānu, shēmu |
+| Mērķa lapu | ieraksts mērķu bibliotēkas datos (`app/src/targets/catalog.js`, veido bibliotēkas darbs) ar zonām u/v koordinātēs | dzinēju |
+
+Vingrinājuma nosaukums un apraksts abās valodās ir pašā ierakstā. Dublētu `id` un nepazīstamu lauku programma noraida ielādes brīdī, un to pārbauda `drilli-logika.mjs`. `id` pēc publicēšanas nemaina, jo tas ir vēsturē. Kad mērķu lapas būs, vingrinājums norādīs vajadzīgo lapu ar lauku `sheet`, un zonas lasīs no tās; šis lauks vēl nav ieviests.
 
 `run.js` dzinēju un `shooter.js` uztveršanu nemaina: tas sāk un beidz dalībnieku logu sērijas un nolasa to šāvienus. Ar nejaušu signālu logs uztver jau pirms signāla, tāpēc viss, kas reģistrēts līdz signālam, ir priekšlaicīgs šāviens. Vairāku mērķu uzdevumā katram mērķim ir savs logs pie tās pašas kameras.
+
+Noteikumi `vieta`, `serija` un `atpakal` (0.34.0) un lauki `group`, `goal`, `minRing`, `memory` paplašina to pašu shēmu.
+
+### Projicēti un kustīgi mērķi (iecere, nav būvēts)
+
+Lai vēlāk mērķus rādītu ar projektoru: mērķa zīmējumu veido no tiem pašiem datiem, kas punktus; projicētajā attēlā ir tie paši četri ArUco kodi, tāpēc dzinējs un u/v koordinātes nemainās. Kustīgai animācijai zonas vieta būs funkcija no laika kopš signāla, un noteikumi to vērtēs šāviena brīdī `t`, kas šāvienam jau ir. Jāpārbauda atsevišķi: projektora gaisma var traucēt lāzera uztveršanu.
 
 ## Kalibrēšanas piedāvājums un mērķa kustība (0.21.5)
 

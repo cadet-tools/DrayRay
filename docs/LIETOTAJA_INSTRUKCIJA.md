@@ -70,6 +70,8 @@ Sadaļā **Vingrinājumi** individuālajā vidē ir arī grupēšana, ieskaite, 
 1. Izvēlies veidu un, ja jautā, dalībnieku vai mērķu skaitu. Katram mērķim vajag savu izdrukātu lapu, visām jābūt vienas kameras skatā.
 2. Apstiprini drošību un spied **Sākt**. Ja ir nejaušs signāls, gaidi pīkstienu.
 3. Šāviens pirms signāla kārtu sāk no jauna; atkārtotu neieskaita un kārtu šis dalībnieks zaudē.
+Vēl ir nosauktā vieta (pēc signāla trāpi tur, kur pateikts), atmiņa, laika norma, seši ātri, šāviena pulkstenis, bez kļūdas, pulkstenis un 101 (atņem punktus tieši līdz nullei).
+
 4. Beigās redzams rezultāts vai uzvarētājs. **Vēlreiz** sāk to pašu uzdevumu, **Apturēt** kārtu neieskaita.
 
 ## 5. Grupas nodarbība

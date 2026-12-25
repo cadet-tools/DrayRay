@@ -240,6 +240,64 @@ const G = {
       await p.context().close();
     }
   },
+  async vieta(b) {
+    const p = await open(b, { sheets: 1 });
+    const spots = { augša: [0, -40], 'labā puse': [40, 0], apakša: [0, 40], 'kreisā puse': [-40, 0], centrs: [0, 0] };
+    await begin(p, 'call');
+    await p.click('#drillStart');
+    for (let n = 1; n <= 5; n++) {
+      await p.waitForFunction((x) => document.querySelector('.drill-message').dataset.phase === 'go' && document.querySelector('.drill-message').textContent.includes(`${x} no 5`), n);
+      await settle(p);
+      const want = (await text(p, '.drill-message')).split('Trāpi: ')[1];
+      await shot(p, 0, ...spots[want]);
+    }
+    const r = await done(p);
+    ok('nosauktā vieta: 5 no 5', r.rows[0].at(-1) === '5/5', r);
+    await begin(p, 'around'); await go(p);
+    for (const name of ['augša', 'labā puse', 'apakša', 'kreisā puse', 'centrs']) await shot(p, 0, ...spots[name]);
+    ok('pulkstenis izpildīts', (await done(p)).head === 'Uzdevums izpildīts');
+    await begin(p, 'memory');
+    await p.click('#drillStart'); await phase(p, 'wait');
+    const order = (await text(p, '.drill-message')).split('Secība: ')[1].split(' → ');
+    await phase(p, 'go'); await settle(p);
+    ok('atmiņa: secība pēc signāla nav redzama', !(await text(p, '.drill-message')).includes('→'), await text(p, '.drill-message'));
+    for (const name of order) await shot(p, 0, ...spots[name]);
+    ok('atmiņa izpildīta', (await done(p)).head === 'Uzdevums izpildīts');
+    noErrors(p);
+  },
+  async laiksignals(b) {
+    const p = await open(b, { sheets: 1 });
+    for (const [id, shots, want] of [['par', 3, /^30 punkti/], ['six', 6, /^Laiks$/], ['shot-clock', 5, /^50 punkti/]]) {
+      await begin(p, id); await go(p);
+      for (let i = 0; i < shots; i++) await shot(p, 0);
+      const r = await done(p);
+      ok(`${id} no starta līdz rezultātam`, want.test(r.head), r);
+    }
+    noErrors(p);
+  },
+  async serija(b) {
+    const p = await open(b, { sheets: 1 });
+    await begin(p, 'streak'); await go(p);
+    await volley(p, [[0], [0], [0, 60]]);
+    const r = await done(p);
+    ok('bez kļūdas: 2 pēc kārtas', r.head === 'Šāvieni bez kļūdas' && r.big === '2', r);
+    await begin(p, 'countdown'); await go(p);
+    for (let i = 0; i < 10; i++) await shot(p, 0);
+    ok('101: rāda atlikumu', (await text(p, '.drill-board li span')) === 'Atlikuši 1');
+    await shot(p, 0, 80);
+    const c = await done(p);
+    ok('101: tieši līdz nullei', c.head === 'Laiks', c);
+    noErrors(p);
+  },
+  async duelis101(b) {
+    const p = await open(b);
+    await begin(p, 'duel-countdown', { players: 2 }); await go(p);
+    for (let i = 0; i < 10; i++) await shot(p, 1);
+    await shot(p, 1, 80);
+    const r = await done(p);
+    ok('101 duelis: uzvar, kurš pabeidz', r.head === 'Uzvar Dalībnieks 2' && r.rows[1][1] === '0', r);
+    noErrors(p);
+  },
   async vaditajs(b) {
     const p = await open(b);
     await p.evaluate(() => { const d = JSON.parse(localStorage.getItem('dryray_settings_v1')); localStorage.setItem('dryray_settings_v1', JSON.stringify({ ...d, role: 'instructor' })); });
@@ -255,7 +313,7 @@ const G = {
         const p = await open(b, { vp, lang });
         const name = `${vp.width} ${lang}`;
         await p.evaluate(() => { location.hash = '#/duelis'; });
-        ok(`${name}: „Duelis” rāda sešus dueļus`, (await p.$$('#exList .ex-card')).length === 6);
+        ok(`${name}: „Duelis” rāda septiņus dueļus`, (await p.$$('#exList .ex-card')).length === 7);
         const wide = () => p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
         ok(`${name}: saraksts neiet pāri malai`, await wide() <= 0, await wide());
         await p.screenshot({ path: `shots/drilli-saraksts-${vp.width}-${lang}.png` });

@@ -29,7 +29,7 @@ const JOBS = [
   { cmd: `telefons.cjs ${PORT}` },
   { cmd: `dalibnieks.cjs ${PORT}` },
   { cmd: 'drilli-logika.mjs' },
-  ...group('drilli.cjs', ['grupesana', 'ieskaite', 'laiks', 'atrums', 'signals', 'izvele', 'seciba', 'precizitate', 'priekslaicigs', 'atrums2', 'reakcija', 'secibaduelis', 'izslegsana', 'neizskirts', 'telefons', 'vaditajs', 'valodas']),
+  ...group('drilli.cjs', ['grupesana', 'ieskaite', 'laiks', 'atrums', 'signals', 'izvele', 'seciba', 'precizitate', 'priekslaicigs', 'atrums2', 'reakcija', 'secibaduelis', 'izslegsana', 'neizskirts', 'vieta', 'laiksignals', 'serija', 'duelis101', 'telefons', 'vaditajs', 'valodas']),
   // Uztveršanas etalons: tie paši kadri, tie paši notikumi.
   { cmd: `dzinejs.cjs ${PORT}` },
   // Uztveršanas pamats: imitēti punkti zināmās vietās. K1–K6 šeit netiek vērtētas.

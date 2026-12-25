@@ -38,7 +38,7 @@
 /* Kopējā statusa rinda runā par grupas sēriju pogām; vingrinājumā rāda tikai kļūdas. */
 #app[data-drill] .statusbar--app:not(:has(.bad)){display:none}
 #app[data-drill]{align-content:start}
-@media (max-width:480px){
+@media (max-width:900px){
   #exFilter{display:flex;flex-wrap:wrap}
   #exFilter button{flex:1 0 auto}
 }
