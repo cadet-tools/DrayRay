@@ -11,7 +11,7 @@ import { approve, currentLesson, draw, eligible, endLesson, forget, isConnected,
 import { MAX_SERIES } from './queue.js';
 import { confirmAction } from '../ui.js';
 import { showCode } from '../connect/shortcode.js';
-import { button, qr, status, text } from './connectUi.js';
+import { button, qr, status, text, summary } from './connectUi.js';
 
 const OPTION_TEXT = {
   register: 'reg.optRegister', presence: 'reg.optPresence', approval: 'reg.optApproval', liveView: 'reg.optLive',
@@ -78,7 +78,7 @@ function drawQr() {
     const wide = button('reg.newWindow', openScreen);
     wide.id = 'regWindow';
     count = h('p', { class: 'reg-count', role: 'status' });
-    body.replaceChildren(status('reg.scan'), qr(body.dataset.url), short, wide, h('details', {}, text('conn.address', 'summary'), h('code', { class: 'conn-url' }, body.dataset.url)),
+    body.replaceChildren(status('reg.scan'), qr(body.dataset.url), short, wide, h('details', {}, summary('conn.address'), h('code', { class: 'conn-url' }, body.dataset.url)),
       copyButton(body.dataset.url), count, h('ul', { class: 'reg-latest' }), text('reg.keepOpen', 'small'));
   }
   put(count, 'reg.count', { n: list.length });
@@ -334,7 +334,7 @@ export function registrationPanel({ onNames, shiftSize }) {
     });
     saveProfile.id = 'regProfileSave';
 
-    const settings = h('details', { class: 'reg-settings', open: settingsOpen }, text('reg.settings', 'summary'),
+    const settings = h('details', { class: 'reg-settings', open: settingsOpen }, summary('reg.settings'),
       data.profiles.length ? field('reg.profile', profile) : null,
       h('div', { class: 'reg-checks' }, ...checks),
       field('reg.fields', fields), field('reg.keep', keep), text('reg.keepHint', 'p', { class: 'hint' }),

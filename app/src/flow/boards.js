@@ -11,7 +11,7 @@ import { guestPair, hostPair, newSecret } from '../connect/pairing.js';
 import { createLink } from '../connect/link.js';
 import { BOARD_MAX, TRACE_SENT } from '../connect/message.js';
 import { targetSvg } from './targetSvg.js';
-import { button, deviceId, fullscreenButton, participantShell, qr, status, text } from './connectUi.js';
+import { button, deviceId, fullscreenButton, participantShell, qr, status, text, summary } from './connectUi.js';
 
 const CODE = /^#\/savienot\/d\/([A-Za-z0-9_-]{43})$/;
 const ERRORS = { gone: 'conn.errCode', used: 'conn.errCode', 'bad-code': 'conn.errCode', timeout: 'conn.errTimeout', rejected: 'conn.errRejected', 'direct-failed': 'conn.errDirect' };
@@ -89,7 +89,7 @@ function renderDialog() {
   const step = c?.step || 'idle';
   const body = [];
   if (step === 'preparing') body.push(status('conn.preparing'));
-  else if (step === 'waiting') body.push(status('conn.boardScan'), qr(c.url), h('details', {}, text('conn.address', 'summary'), h('code', { class: 'conn-url' }, c.url)));
+  else if (step === 'waiting') body.push(status('conn.boardScan'), qr(c.url), h('details', {}, summary('conn.address'), h('code', { class: 'conn-url' }, c.url)));
   else if (step === 'ask') body.push(status('conn.boardAsk'), h('div', { class: 'conn-actions' }, button('conn.approve', () => c.approve?.(true), 'go'), button('conn.reject', () => c.approve?.(false))));
   else if (step === 'connecting') body.push(status('conn.connecting'));
   else if (step === 'connected') body.push(status('conn.connected', 'ok'), text('conn.boardOk'), button('conn.stop', () => drop(shown), 'danger'));

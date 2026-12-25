@@ -1003,6 +1003,7 @@ const TEXTS = {
   'res.title': ['Rezultātu ekrāns', 'Results screen'],
   'res.open': ['Atvērt ekrānu jaunā logā', 'Open the screen in a new window'],
   'res.hint': ['Pārvelc logu uz otru ekrānu vai projektoru un uzklikšķini tajā, lai atvērtu pa visu ekrānu.', 'Drag the window to the second screen or projector and click it to go full screen.'],
+  'res.failed': ['Rezultātu ekrāns neatvērās. Pārbaudi savienojumu, pārlādē lapu un mēģini vēlreiz.', 'The results screen did not open. Check the connection, reload the page and try again.'],
   'res.blocked': ['Pārlūks neļāva atvērt logu. Atļauj uznirstošos logus un mēģini vēlreiz.', 'The browser blocked the window. Allow pop-ups and try again.'],
   'res.optNames': ['Rādīt vārdus', 'Show names'],
   'res.optResults': ['Rādīt rezultātus un vietas', 'Show results and places'],

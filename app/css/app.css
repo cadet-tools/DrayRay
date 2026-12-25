@@ -56,14 +56,14 @@ button,select,input{font:inherit;color:inherit}
 .boot{max-width:520px;margin:20vh auto;padding:0 20px;font-size:16px;color:var(--muted)}
 
 /* ---------- Nošķelto stūru forma (no D3) ---------- */
-button,.btn-link,.detail,.dialog,.toast{
+button,summary.sum-btn,.btn-link,.detail,.dialog,.toast{
   --cut:8px;--edge:var(--line-2);--fill:var(--surface);--w:1px;
   --shape:polygon(var(--cut) 0,calc(100% - var(--cut)) 0,100% var(--cut),100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,var(--cut) 100%,0 calc(100% - var(--cut)),0 var(--cut));
   position:relative;isolation:isolate;
 }
-button::before,button::after,.btn-link::before,.btn-link::after,.detail::before,.detail::after,.dialog::before,.dialog::after,.toast::before,.toast::after{
+button::before,button::after,summary.sum-btn::before,summary.sum-btn::after,.btn-link::before,.btn-link::after,.detail::before,.detail::after,.dialog::before,.dialog::after,.toast::before,.toast::after{
   content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;background:var(--edge);clip-path:var(--shape)}
-button::after,.btn-link::after,.detail::after,.dialog::after,.toast::after{inset:var(--w);z-index:-1;background:var(--fill)}
+button::after,summary.sum-btn::after,.btn-link::after,.detail::after,.dialog::after,.toast::after{inset:var(--w);z-index:-1;background:var(--fill)}
 
 /* ---------- Pogas ---------- */
 button{

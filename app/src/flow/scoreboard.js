@@ -7,6 +7,7 @@ import { cleanName } from '../storage.js';
 import { loadPrivacy } from '../data/profile.js';
 import { fullName, loadPeople } from '../data/people.js';
 import { loadQueue } from './queue.js';
+import { toast } from '../ui.js';
 
 export const SERIES_KEY = 'dryray_scoreboard_v1';
 const NUMBERS_KEY = 'dryray_numbers_v1';
@@ -215,12 +216,25 @@ function draw() {
   doc.body.replaceChildren(head, main, foot);
 }
 
+// null, kamēr logs ielādējas. Ja lapa neatveras, logu aizver un to pasaka vienu reizi.
+function screenBody() {
+  try {
+    const doc = win.document;
+    if (doc.readyState !== 'complete' || win.location.href === 'about:blank') return null;
+    if (doc.body && 'screen' in doc.body.dataset) return doc.body;
+  } catch (_) { /* pārlūka kļūdas lapa ir „cita vietne” */ }
+  clearInterval(timer);
+  win.close();
+  win = null;
+  toast('res.failed', 'bad');
+  return null;
+}
+
 function tick() {
   if (!win || win.closed) { clearInterval(timer); win = null; return; }
   watchCalls(false);
-  // Kamēr logs ielādējas, tajā vēl nav ko zīmēt.
-  const body = win.document.readyState === 'complete' ? win.document.body : null;
-  if (!body || !('screen' in body.dataset)) return;
+  const body = screenBody();
+  if (!body) return;
   if (!body.onclick) {
     drawn = '';
     body.onclick = () => { win.document.documentElement.requestFullscreen?.().catch(() => {}); };
