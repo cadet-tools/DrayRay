@@ -106,6 +106,10 @@ Jāņa prasības vienuviet, lai nekas nepazūd. Agrākās pamatprasības (zīmol
 | Dalībnieka pārskats, sērijas laiks, pelēks mērķis pirms starta, „UGUNI”, pirmais šāviens tabulā augšā, pilnekrāns, ekrāns neaizmieg (arī telefonam-kamerai) | PR 26 |
 | Nodarbības stāvokļi, vadītāja iestatījumi un profili, izloze | PR 27. Jānis izmēģināja 0.31.1: gaita **neatbilda** prasītajam |
 | Gaita pēc augstāk aprakstītā (rinda, „Esmu pozīcijā”, zvaniņš, vēsture telefonā) | PR 27 (0.33.0); ar īstiem telefoniem nav pārbaudīta |
+| Jāņa pārbaude ar īstu telefonu (0.33.0): apaļi apļi, cita pogas animācija, izvietojums, drošības logs ar ikonām, mazāk atļauju, vēsture pa nodarbībām un atsevišķā skatā, skaņas, rezultāts pēc sērijas, atkārtota dalība un jauns QR jaunai grupai, STOP | PR 27 (0.37.0); ar telefonu vēl nav pārbaudīts |
+| Īsais kods, ja telefona kamera nestrādā | PR 27 (0.37.0) |
+| Anketas QR jaunā logā ar logotipu otram ekrānam | PR 27 (0.37.0); maketu Jānis apstiprināja 2026-12-25 |
+| Šaušanas kļūdu analīze rezultātā pēc sērijas dalībniekam un vadītājam, arī apmācībā | Būvē (cits zars) |
 | Vēstures saglabāšana Google kontā | Prasīts; vēlāk (04. posms, vajag Jāņa Google klientu) |
 | Darbs bez interneta (03.f) | Būvē (atsevišķs zars) |
 
