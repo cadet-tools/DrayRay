@@ -25,6 +25,7 @@ Ja dokumenti ir pretrunā: jaunākais Jāņa lēmums, tad `DRYRAY_PRODUKTS.md`, 
 - Katrs jauns ekrāns uzreiz ir sakārtots, vienots ar pārējiem un pārbaudīts telefonā un datorā.
 - Testa vide ir viena un atjaunojas ar katru PR: pirms PR atvēršanas vai papildināšanas saskaņo, vai tur netiek pārbaudīta cita versija.
 - Ārējus kontus un maksas pakalpojumus neizveido. Slepenas atslēgas repozitorijā neliek.
+- Lietojuma limits nedrīkst pazaudēt darbu: darbu bieži saglabā (commit un push savā zarā; `[skip ci]`, ja testa vidi nedrīkst atjaunot) un pieraksta, kas izdarīts un kas vēl jādara. Ja limits beidzas, saglabā visu nepabeigto un turpina no šī pieraksta, līdzko limits atjaunojas.
 
 ## Vides
 

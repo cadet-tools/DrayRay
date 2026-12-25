@@ -192,3 +192,24 @@ Jānim ir projektors un aizsargbrilles; pārbaude uz projektora vēl nav notikus
 - Dokumentāciju atjauno pēc katra posma, lai darbu var pārņemt cits; dublējošus dokumentus neveido.
 - Apvieno tikai pēc Jāņa vārda un zaļām pārbaudēm.
 - Imitētu testu nedrīkst saukt par fiziskas lāzera uztveršanas pārbaudi.
+- Ja beidzas lietojuma limits, viss tiek saglabāts, un darbs turpinās, līdzko limits atjaunojas. Kā to dara: [norādes aģentam](../CLAUDE.md#noteikumi).
+
+### I. 25.12. jaunākās prasības
+
+Stāvoklis **2026-12-25, ap 09:20**. „Zarā” nozīmē: kods ir GitHub zarā bez PR, testa vidē tā nav. Kameras un lāzera daļas pārbaudītas tikai ar imitāciju.
+
+| Prasība | Stāvoklis |
+|---|---|
+| Kājene bez Jāņa vārda un ar visu, kas praksē pieņemts; „Par DRYRAY” blokos un ar saturam atbilstošiem tekstiem | Zarā (0.33.1) |
+| Liekās izstrādes informācijas vietā apraksts, kā tas reāli būs, un viens paziņojums, ka rīks ir izstrādē un vēl nav lietojams | Zarā (0.33.1) |
+| Saziņas e-pasts cadet.latvia@gmail.com; sakārtota privātuma politika un pārējās informācijas vietas; tās periodiski atjauno atbilstoši faktiem | Zarā (0.33.1); juridiskais datu pārzinis un autortiesību īpašnieks vēl nav nosaukts |
+| Projektora mērķis jaunā logā; kalibrācija bez stūru kodiem ar sākuma ekrānu; ekrāna nolasīšana un kontrasta pielāgošana automātiski | Zarā (0.34.0), tikai sarkanais lāzers |
+| Lāzera šāvienu pārbaude stūros un centrā, kas parāda nobīdi un ļauj turpināt vai atkārtot | Zarā (0.34.0) |
+| Logotips uz projektora (kalibrējot centrā, aktivitātes laikā stūrī) un BOOT | Zarā (0.34.0) |
+| Rezultātu ekrāns prezentēšanai: rezultāti, vieta grupā, kurš iet nākamais un kur; nosaukums „Rezultātu ekrāns”, ne „Sacensības” | Būvē |
+| Pirms pozīcijas interaktīvs atkārtojums (ne dokumenti): precīzas šaušanas pamati, komandas un darbības, 4 drošības likumi | Būvē |
+| Šaušanas kļūdu analīze: nosaka ticamāko kļūdu, sīki izskaidro un iesaka; sērijas analīze dalībniekam un vadītājam | Būvē |
+| Apskates komandas tieši avota formulējumā un secībā, bez interpretācijas | Būvē |
+| Telefona dalībnieka pārbaudes labojumi (0.33.0 tests), īsais kods blakus QR, anketas QR jaunā logā | PR 27 (0.37.0), gaida atkārtotu pārbaudi |
+| Drukājamu mērķu bibliotēka (9 komplekti un kontroles lapa; logo pelēks, jo sarkano kamera uztver kā lāzeru) | Zarā (0.36.0); druka un īsts lāzers nav pārbaudīti |
+| Jauni vingrinājumi uz mērķu zonām | Zarā (0.37.0) |
