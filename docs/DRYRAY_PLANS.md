@@ -217,3 +217,8 @@ Jānim ir projektors un aizsargbrilles; pārbaude uz projektora vēl nav notikus
 | Analīze arī apmācībā | Uzbūvēts (kļūdu atpazīšanas solis) |
 | Zīmējumi saprotami, moderni, atbilstoši materiāliem; katra pozīcija savā ekrānā; elpošanas pauzes skaidrojums | Uzbūvēts pēc apstiprinātajiem maketiem |
 
+### Izstrādātāja režīms (2026-12-25)
+
+| Prasība | Stāvoklis |
+|---|---|
+| Jaunā logā atverams izstrādātāja režīms funkcionalitātes testiem ar darbību sarakstu (kas spiests, kas atvēries u. c.), pēc RouteMaster parauga (RouteMaster tikai lasīts) | 0.42.0 zarā `claude/project-thread-t0q3hg`; testa vidē vēl nav; pārbaudīts ar imitētu kameru |

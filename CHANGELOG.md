@@ -2,6 +2,14 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
+## [0.42.0] – 2026-12-25
+
+### Pievienots
+
+- Izstrādātāja režīms testēšanai: iestatījumos „Atvērt izstrādātāja logu” (arī Ctrl+Shift+D). Jaunā logā darbību žurnāls (kas spiests, kas atvēries, paziņojumi, stāvokļi, kamera, kļūdas), ierīce, krātuve, rādīšanas palīgi un ekrāna izmēri. LV un EN.
+- Žurnāls paliek tikai pārlūkā; ievadīto tekstu neraksta, dalībnieku vārdus aizklāj.
+- Pārbaudīts tikai ar imitētu kameru.
+
 ## [0.41.0] – 2026-12-25
 
 ### Labots
