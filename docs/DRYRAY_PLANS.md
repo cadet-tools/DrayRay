@@ -182,6 +182,13 @@ Jānim ir projektors un aizsargbrilles; pārbaude uz projektora vēl nav notikus
 | Iestatījumus atceras pārlūkā, vēlāk kontā | Pārlūkā apvienots; kontā prasīts (04) |
 | Telefonā vadītāja vidi nerāda | Apvienots |
 
+### Rezultātu ekrāns (2026-12-25)
+
+| Prasība | Stāvoklis |
+|---|---|
+| Prezentācijas ekrāns (otram displejam vai projektoram): dalībnieku rezultāti un vieta grupā; lietojams sacensībās un citur, tāpēc ekrānā neraksta „Sacensības” | Maketis apstiprināts; 0.38.0 zarā claude/project-thread-vyezub, testa vidē vēl nav; ar projektoru nav pārbaudīts |
+| Tajā pašā ekrānā organizācija: kurš pēc kārtas, kur jāiet, kurā vietā dalībnieks ir | Maketis apstiprināts; 0.38.0 zarā claude/project-thread-vyezub, testa vidē vēl nav; ar projektoru nav pārbaudīts |
+
 ### H. Produkts un darba kārtība
 
 - „Vadītājs” (angliski „Leader”), nevis „instruktors”; bez fokusa uz vienu nozari (skolotāji, instruktori, karavīri u. c.).
@@ -201,7 +208,7 @@ Jānim ir projektors un aizsargbrilles; pārbaude uz projektora vēl nav notikus
 
 | Prasība | Stāvoklis |
 |---|---|
-| Pirms pozīcijas dalībniekam interaktīvs saturs (ne dokumenti): 4 drošības likumi, precīzas šaušanas pamatprincipi, komandas un darbības šautuvē; tas pats individuālajā profilā | Uzbūvēts zarā `claude/project-thread-b34ioo` (maketi apstiprināti); testa vidē vēl nav |
+| Pirms pozīcijas dalībniekam interaktīvs saturs (ne dokumenti): 4 drošības likumi, precīzas šaušanas pamatprincipi, komandas un darbības šautuvē; tas pats individuālajā profilā | 0.39.0 zarā `claude/project-thread-b34ioo` (maketi apstiprināti); testa vidē vēl nav |
 | Kļūdu analīzes algoritms pēc trāpījumu grupas, sākot no 3 trāpījumiem, ar skaidrojumu un ieteikumu | Uzbūvēts (turpat); pārbaudīts ar imitētu kameru |
 | Analīze pašā rezultātā uzreiz pēc sērijas, dalībniekam un vadītājam | Uzbūvēts (turpat) |
 | Analīze arī apmācībā | Uzbūvēts (kļūdu atpazīšanas solis) |

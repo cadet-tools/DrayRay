@@ -21,6 +21,7 @@
 
 <!-- Ikonas (viena līnijas biezuma, krāsa no teksta) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ic-screen" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M3 4h18v12H3zM8 21h8M12 16v5"/></symbol>
   <symbol id="ic-gear" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></symbol>
   <symbol id="ic-sound" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></symbol>
   <symbol id="ic-mute" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5zM16 9.5l5 5M21 9.5l-5 5"/></symbol>
@@ -124,6 +125,7 @@
     </div>
     <p class="who-code"><a href="#/kods" data-i18n="who.code"></a></p>
     <p class="who-account"><span data-i18n="who.account"></span> <span class="wip" data-i18n="common.wip"></span></p>
+    <p class="foot-notice" data-i18n="foot.notice"></p>
     <div class="lang" role="group" data-i18n-attr="aria-label:lang.label">
       <button type="button" data-lang-set="lv" lang="lv">LV</button>
       <button type="button" data-lang-set="en" lang="en">EN</button>
@@ -227,6 +229,8 @@
         <p class="hint" data-i18n="shooters.hint"></p>
         <h3 data-i18n="reg.title"></h3>
         <div id="regBox"></div>
+        <h3 data-i18n="res.title"></h3>
+        <button type="button" id="resBtnSetup" data-i18n="res.open"></button>
         <h3 data-i18n="grp.title"></h3>
         <div id="groupBox"></div>
         <h3 data-i18n="setup.roster"></h3>
@@ -505,6 +509,7 @@
     <div class="actions">
       <button id="printTargetsBtn" type="button" data-i18n-attr="title:setup.printHint"><svg class="ic" aria-hidden="true"><use href="#ic-print"/></svg><span data-i18n="bar.targets"></span></button>
       <button id="muteBtn" type="button" data-mute><svg class="ic" aria-hidden="true"><use href="#ic-sound"/></svg><span class="mute-label"></span></button>
+      <button id="resBtn" type="button" data-i18n-attr="title:res.title;aria-label:res.title"><svg class="ic" aria-hidden="true"><use href="#ic-screen"/></svg><span data-i18n="res.short"></span></button>
       <button id="settingsToggle" type="button" aria-expanded="false" aria-controls="settingsPanel"><svg class="ic" aria-hidden="true"><use href="#ic-gear"/></svg><span data-i18n="bar.settings"></span></button>
       <button id="backBtn" type="button"><svg class="ic" aria-hidden="true"><use href="#ic-back"/></svg><span id="backLabel"></span></button>
     </div>
@@ -674,7 +679,14 @@
 
 <footer id="foot" class="foot">
   <p id="footStatus"></p>
-  <p>CADET.LV · <b>DRYRAY</b> <span class="app-version" id="appVersion"></span> · © 2025–2026 Jānis Eglis</p>
+  <p class="foot-notice" data-i18n="foot.notice"></p>
+  <nav class="foot-links" data-i18n-attr="aria-label:foot.links">
+    <a href="#/par" data-route="par" data-i18n="nav.par"></a>
+    <a href="#/atbalsts" data-route="atbalsts" data-i18n="nav.atbalsts"></a>
+    <a href="#/privatums" data-route="privatums" data-i18n="nav.privatums"></a>
+    <a href="#/noteikumi" data-route="noteikumi" data-i18n="nav.noteikumi"></a>
+  </nav>
+  <p class="foot-owner"><span id="footCopyright"></span> <span class="app-version" id="appVersion"></span> <span class="foot-sep" aria-hidden="true">·</span> <a id="footEmail"></a></p>
 </footer>
 
 <div id="toasts" class="toasts" role="status" aria-live="polite" popover="manual"></div>
@@ -700,6 +712,20 @@
   <h2 id="regTitle" data-i18n="reg.title"></h2>
   <div id="regBody" class="conn"></div>
   <div class="dialog-actions"><button type="button" id="regClose" data-i18n="common.close"></button></div>
+</dialog>
+
+<dialog id="resDlg" class="dialog board-dlg" aria-labelledby="resTitle">
+  <h2 id="resTitle" data-i18n="res.title"></h2>
+  <div class="res-box">
+    <p data-i18n="res.hint"></p>
+    <button type="button" id="resOpen" class="go" data-i18n="res.open"></button>
+    <p id="resBlocked" class="field-error hidden" role="alert" data-i18n="res.blocked"></p>
+    <label class="reg-check"><input type="checkbox" data-opt="names"><span data-i18n="res.optNames"></span></label>
+    <label class="reg-check"><input type="checkbox" data-opt="results"><span data-i18n="res.optResults"></span></label>
+    <label class="reg-check"><input type="checkbox" data-opt="call"><span data-i18n="res.optCall"></span></label>
+    <div class="group-row"><button type="button" id="resUndo" data-i18n="res.undo"></button><button type="button" id="resClear" class="danger"></button></div>
+  </div>
+  <div class="dialog-actions"><button type="button" id="resClose" data-i18n="common.close"></button></div>
 </dialog>
 
 <dialog id="confirmDlg" class="dialog" aria-labelledby="confirmTitle" aria-describedby="confirmText">

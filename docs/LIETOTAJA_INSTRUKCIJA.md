@@ -183,6 +183,22 @@ Grupas treniņā dalībnieks var redzēt savu mērķi savā telefonā un nenākt
 
 Kods der vienai ierīcei. Savienojums beidzas, kad aizver treniņu vai nospiež „Atvienot”; lai savienotu vēlreiz, vajag jaunu kodu.
 
+## Rezultātu ekrāns
+
+Otrs monitors vai projektors dalībniekiem: vietas, rezultāti, kas šauj, kas nākamais un kurā pozīcijā jāiet.
+
+1. Vadītāja sagatavošanā (solis „Dalībnieki”) vai grupas treniņā spied „Ekrāns”, tad „Atvērt ekrānu jaunā logā”.
+2. Pārvelc logu uz otru ekrānu un uzklikšķini tajā, lai tas atvērtos pa visu ekrānu.
+3. Galveno logu neaizver: ekrāns rāda to, kas notiek tajā.
+
+Vietu nosaka punktu summa, vienādas summas gadījumā desmitnieku skaits. Numurs ir pieteiktajiem un ar roku pievienotajiem dalībniekiem; telefonā tas ir zem vārda. Ekrānā redzami vārdi, tāpēc pirms rādīšanas pārliecinies, ka tas dalībniekiem ir pieņemami; vārdus, rezultātus un izsaukumu var izslēgt. Jauna nodarbība sāk jaunu tabulu; bez nodarbības tā paliek līdz „Notīrīt ekrāna rezultātus”.
+
+## Apmācība un kļūdu analīze
+
+Sadaļā „Apmācība” soli pa solim atkārto drošības likumus, precīzas šaušanas pamatus, komandas šautuvē un kļūdu atpazīšanu. Dalībnieka telefonā tā atveras pēc drošības noteikumiem; pēdējā solī dalībnieks apstiprina, ka ir gatavs pozīcijai.
+
+Ja sērijā ir vismaz 3 trāpījumi, pie rezultāta redzama analīze: kas visticamāk nav kārtībā, kāpēc un kā to labot. Zem 5 trāpījumiem tā ir agrīna norāde. Trāpījumi rāda tikai iespējamos iemeslus. Kreiļiem jāizvēlas „Kreilis”.
+
 ## Ja kaut kas nestrādā
 
 | Ko redzi | Ko darīt |

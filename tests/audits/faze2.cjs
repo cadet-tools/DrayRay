@@ -104,7 +104,7 @@ const G = {
   },
   async valoda(b) {
     const p = await page(b); await L.lang(p, 'en'); await p.press('#enumBtn'); await p.waitForTimeout(400);
-    const lv = () => p.evaluate(() => { const o = []; const w = document.createTreeWalker(document.body, 4); while (w.nextNode()) { const e = w.currentNode.parentElement; const t = w.currentNode.data.replace('Jānis Eglis', '').trim(); if (/[āčēģīķļņšūž]/i.test(t) && !/^(Latviešu|LV|Imitēta kamera .)$/.test(t) && !/SCRIPT|STYLE/.test(e.tagName) && e.checkVisibility()) o.push(t.slice(0, 70)); } return [...new Set(o)]; });
+    const lv = () => p.evaluate(() => { const o = []; const w = document.createTreeWalker(document.body, 4); while (w.nextNode()) { const e = w.currentNode.parentElement; const t = w.currentNode.data.trim(); if (/[āčēģīķļņšūž]/i.test(t) && !/^(Latviešu|LV|Imitēta kamera .)$/.test(t) && !/SCRIPT|STYLE/.test(e.tagName) && e.checkVisibility()) o.push(t.slice(0, 70)); } return [...new Set(o)]; });
     ok('izvēlne EN bez latviešu teksta', !(await lv()).length, await lv());
     await p.press('#shooterChooser [data-n="2"]'); await L.start(p); await phase(p, 'Ready');
     ok('gatavība EN', !(await lv()).length, await lv());

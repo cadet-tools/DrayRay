@@ -29,6 +29,8 @@ export function blocks(list) {
     if (type === 'h2' || type === 'p') return h(type, {}, ...inline(data));
     if (type === 'note') return h('p', { class: 'note' }, ...inline(data));
     if (type === 'ul' || type === 'ol') return h(type, {}, ...data.map((x) => h('li', {}, ...inline(x))));
+    // Bloki kartītēs: [virsraksts, [bloki]].
+    if (type === 'cards') return h('div', { class: 'info-cards' }, ...data.map(([title, body]) => h('section', {}, h('h2', {}, title), ...blocks(body))));
     const [head, ...rows] = data;
     // Šaurā ekrānā rindas kļūst par blokiem; data-label saglabā kolonnas nosaukumu.
     return h('table', {},

@@ -2,6 +2,23 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
+## [0.39.0] – 2026-12-25
+
+### Pievienots
+
+- Interaktīva apmācība pirms pozīcijas: 4 drošības likumi ar ātru pārbaudi, stabila pozīcija (stāvus, no ceļa, guļus), tēmēšana un dominējošā acs, elpošana, mēlītes nospiediens, komandas un darbības šautuvē, ieroča kļūmes, kļūdu atpazīšana. Dalībniekam tā atveras telefonā pēc drošības noteikumiem; individuālajā un vadītāja izvēlnē sadaļa „Apmācība”. LV un EN.
+- Trāpījumu grupas analīze no 3 trāpījumiem: visticamākie iemesli, skaidrojums, ieteikums un vingrinājums. Rādās rezultātā dalībniekam un vadītājam.
+- Pārbaudīts tikai ar imitētu kameru.
+
+## [0.38.0] – 2026-12-25
+
+### Pievienots
+
+- Rezultātu ekrāns atsevišķā logā (otram monitoram vai projektoram): vietas pēc punktiem un desmitniekiem, sērijas, pozīcijas, rinda un izsaukums uz pozīciju. LV un EN.
+- Dalībnieka numurs ekrānā un telefonā.
+- Vadītājs var paslēpt vārdus, rezultātus vai izsaukumu, atsaukt pēdējo sēriju un notīrīt ekrāna rezultātus.
+- Ar projektoru un īstu lāzeru nav pārbaudīts.
+
 ## [0.37.1] – 2026-12-25
 
 ### Labots
@@ -28,6 +45,15 @@ Pēc Jāņa pārbaudes ar īstu telefonu (0.33.0). Numuri 0.34.0–0.36.0 aizņe
 - Telefonā drošības noteikumi ar tām pašām ikonām kā vadītājam, apaļi animācijas apļi, pogām gaismas josla ēnas vietā, galvenā poga apakšā.
 - Pēc sērijas rezultātu lapa ritinās un mērķis ir mazāks; vēstures mērķis ir vidū, pogas vienā režģī.
 - Pārbaudīts tikai ar imitētu kameru, starpnieku un telefoniem.
+
+## [0.33.1] – 2026-12-25
+
+### Mainīts
+
+- Kājene: CADET.LV · DRYRAY, versija, saziņa, saites uz informācijas lapām un viens paziņojums, ka rīks ir izstrādē. Autora vārda programmā vairs nav.
+- „Par DRYRAY” blokos; privātuma politika atbilstoši tam, ko programma glabā un sūta (arī QR pieteikšanās, dalībnieka telefons, starpnieks); palīdzība, noteikumi, piekļuve un demonstrācija bez izstrādes tekstiem.
+- Īpašnieks, gadi un e-pasts vienuviet (`app/src/content/info.js`); CLAUDE.md noteikums informāciju atjaunot līdz ar izmaiņām.
+- Uztveršana nav mainīta.
 
 ## [0.33.0] – 2026-12-25
 

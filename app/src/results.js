@@ -44,6 +44,7 @@ export function clearResults(now = Date.now()) {
   data.deleted = [...data.deleted, ...data.list.map((r) => ({ id: r.eventId, time: now }))].slice(-DELETED_MAX);
   data.list = [];
   pending = [];
+  try { localStorage.removeItem('dryray_scoreboard_v1'); } catch (_) { /* privātais režīms */ } // flow/scoreboard.js
   return write(data);
 }
 
