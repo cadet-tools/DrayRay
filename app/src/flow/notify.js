@@ -29,7 +29,11 @@ export function startNotices() {
   putAttr(bell, 'aria-label', 'note.title');
   putAttr(bell, 'title', 'note.title');
   const body = h('div', { id: 'bellBody' });
-  const dlg = h('dialog', { id: 'bellDlg', class: 'dialog bell-dlg' }, text('note.title', 'h2'), body, button('common.close', () => dlg.close()));
+  // Apakšā viena pogu rinda: viss saraksts un aizvēršana.
+  const more = button('note.all', () => { all = true; tick(true); });
+  more.id = 'bellAll';
+  const close = button('common.close', () => dlg.close(), 'bell-close');
+  const dlg = h('dialog', { id: 'bellDlg', class: 'dialog bell-dlg' }, text('note.title', 'h2'), body, h('div', { class: 'bell-foot' }, more, close));
   document.body.append(dlg);
 
   let all = false, drawn = '';
@@ -53,12 +57,11 @@ export function startNotices() {
     return h('li', { 'data-kind': it.kind }, box, h('div', { class: 'reg-who' }, who, label), h('div', { class: 'rot-acts' }, yes, no));
   };
   const render = (items) => {
+    more.classList.toggle('hidden', all || !items.length);
     if (!items.length) { body.replaceChildren(text('note.none', 'p', { class: 'hint' })); return; }
     const nodes = [];
     if (!all) {
-      const more = button('note.all', () => { all = true; tick(true); });
-      more.id = 'bellAll';
-      nodes.push(h('ul', { class: 'bell-list' }, ...items.slice(0, 3).map(item)), more);
+      nodes.push(h('ul', { class: 'bell-list' }, ...items.slice(0, 3).map(item)));
     } else {
       const chosen = items.filter((it) => picked.has(`${it.kind}:${it.id}`));
       const every = h('input', { type: 'checkbox', id: 'bellEvery' });

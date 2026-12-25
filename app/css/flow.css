@@ -729,7 +729,6 @@ body.qr-screen{display:flex;flex-direction:column;height:100vh;height:100dvh;mar
 
 /* Nodarbības gaita dalībnieka telefonā un statusi vadītāja sarakstā. */
 .reg-lesson{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
-.reg-duration{margin-left:10px;font-variant-numeric:tabular-nums}
 .reg-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
 .reg-chip{display:inline-block;padding:2px 10px;font-size:13px;background:var(--bg)}
 .reg-chip.ok{color:var(--go)}
@@ -761,7 +760,6 @@ body.qr-screen{display:flex;flex-direction:column;height:100vh;height:100dvh;mar
 @media (prefers-reduced-motion:reduce){.p-seats li.mine{animation:none}}
 .p-line{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 18px;font-size:14px}
 .p-line .conn-status{font-size:14px}
-.p-line b{font-variant-numeric:tabular-nums}
 .p-foot > div{display:grid;justify-items:center;gap:6px}
 .reg-form form{margin:0 auto}
 @media (orientation:landscape) and (max-height:600px){
@@ -972,8 +970,7 @@ button.course-item{cursor:pointer}
 .les-card .hint{margin:0}
 .les-status{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-weight:700}
 .les-status i{width:10px;height:10px;border-radius:50%;background:var(--go)}
-.les-status .reg-duration{margin:0 0 0 auto;color:var(--muted);font-weight:500;font-variant-numeric:tabular-nums}
-.les-actions{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+.les-status .les-actions{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 .les-actions > #regOpen{min-width:220px}
 .les-actions .reg-lesson{margin-left:auto}
 .reg-box button.quiet:not(.danger):not(:disabled){color:var(--bad)}
@@ -1005,3 +1002,7 @@ button.course-item{cursor:pointer}
   #infoBody .rot-queue li,.rot-queue li{flex-wrap:wrap}
 }
 @media (max-width:520px){#infoBody .rot-lanes li[data-stage=free],.rot-lanes li[data-stage=free]{min-height:64px}}
+.bell-foot{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;margin-top:12px}
+.bell-foot > #bellAll{margin-right:auto}
+.bell-foot > .hidden{display:none}
+.bell-dlg #bellBody .group-row{display:flex;flex-wrap:wrap;gap:10px}

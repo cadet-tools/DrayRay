@@ -30,7 +30,7 @@ export const TYPES = {
   // Nodarbības gaita dalībnieka telefonam: viņa paša solis un vieta, vadītāja ieslēgtās iespējas un ilgums.
   lesson: { reliable: false, fields: {
     targetId: isId, step: oneOf(...LESSON_STEPS), no: within(0, 9999), position: within(0, 99), positions: within(0, 99), ahead: within(0, 999), series: within(0, 99), of: within(0, 99), pass: within(0, 99), passes: within(0, 99), moved: (v) => typeof v === 'boolean',
-    elapsed: within(0, 1e7), duration: (v) => typeof v === 'boolean', fullscreen: (v) => typeof v === 'boolean', awake: (v) => typeof v === 'boolean'
+    fullscreen: (v) => typeof v === 'boolean', awake: (v) => typeof v === 'boolean'
   } },
   // Dalībnieka darbība: esmu klāt, izlasīju drošības noteikumus, esmu pozīcijā, atstāju pozīciju.
   here: { reliable: true, fields: { targetId: isId, what: oneOf('presence', 'safety', 'position', 'left', 'again') } },

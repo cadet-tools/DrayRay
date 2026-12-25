@@ -34,7 +34,7 @@ const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(me)); } catc
 
 let me = stored();                 // { secret, fields, id, name, surname, values, joined }
 let step = me?.joined ? 'joined' : 'idle';
-let lesson = null, board = null, since = 0, started = 0;
+let lesson = null, board = null, since = 0;
 let link = null, abort = null, retry = null, lock = null, run = 0;
 let halted = false;                // vadītājs pārtrauca atskaiti
 let codeState = { busy: false, error: '', value: '', failed: 0, until: 0 };
@@ -143,11 +143,10 @@ async function join() {
         if (mine !== run) return;
         if (msg.type === 'lesson') {
           const previous = lesson?.step;
-          const same = lesson && ['step', 'no', 'moved', 'position', 'positions', 'ahead', 'series', 'of', 'pass', 'passes', 'duration', 'fullscreen', 'awake'].every((k) => lesson[k] === msg[k]);
+          const same = lesson && ['step', 'no', 'moved', 'position', 'positions', 'ahead', 'series', 'of', 'pass', 'passes', 'fullscreen', 'awake'].every((k) => lesson[k] === msg[k]);
           lesson = msg;
           // Pēc pārlādes pieteikumu no jauna nesūta.
           if (out()) { me.joined = false; keep(); }
-          started = Date.now() - msg.elapsed * 1000;
           if (!['seated', 'leave'].includes(msg.step)) { board = null; halted = false; }
           if (['next', 'goto'].includes(msg.step) && msg.step !== previous) signalCall();
           if (msg.step === 'complete' && previous !== 'complete') signalDone();
@@ -191,16 +190,6 @@ function signals(before, now) {
   if (aborted || (now.state === 'paused' && before.state === 'running') || (ended && early)) signalStop();
   else if (ended) signalDone();
 }
-
-const clockText = (ms) => {
-  const s = Math.max(0, Math.floor(ms / 1000));
-  const two = (n) => String(n).padStart(2, '0');
-  return s < 3600 ? `${Math.floor(s / 60)}:${two(s % 60)}` : `${Math.floor(s / 3600)} h ${two(Math.floor(s / 60) % 60)} min`;
-};
-setInterval(() => {
-  const node = document.querySelector('.p-duration');
-  if (node && started) node.textContent = clockText(Date.now() - started);
-}, 500);
 
 const mark = (name, cls = '') => {
   const n = h('div', { class: `p-mark ${cls}`.trim(), 'aria-hidden': 'true' });
@@ -299,8 +288,7 @@ function lessonScreen() {
   // Pēc savas maiņas telefonā paliek paša rezultāts.
   // Pozīcijā uzreiz redz savu mērķi; pēc pēdējās sērijas to redz līdz „Sapratu”.
   const inSeries = board && ['seated', 'leave'].includes(lesson?.step);
-  const line = h('div', { class: 'p-line' }, finished() ? null : status(live ? 'me.connected' : 'me.reconnect', live ? 'ok' : 'wait'),
-    lesson?.duration && !finished() ? h('span', {}, text('me.duration', 'span'), h('b', { class: 'p-duration' }, clockText(Date.now() - started))) : null);
+  const line = h('div', { class: 'p-line' }, finished() ? null : status(live ? 'me.connected' : 'me.reconnect', live ? 'ok' : 'wait'));
   if (inSeries) {
     const action = lesson.step === 'leave' ? h('div', {}, text('me.leavePlace', 'h2'), button('me.understood', tell('left', 'approved'), 'go p-wide'), line) : h('div', {}, seriesLine(), line);
     return boardScreen(board, since, { live, action, halted });

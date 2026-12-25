@@ -162,7 +162,7 @@ function stepOf(p) {
     else step = 'complete';
   }
   return { targetId: TARGET, step, no: p ? numberOf(p.id) : 0, position: place?.position || 0, positions: place?.positions || 0, ahead: place?.ahead || 0, series: place?.series || 0, of: place?.of || 0, pass: place?.pass || 0, passes: place?.passes || 0, moved: !!place?.moved,
-    elapsed: Math.max(0, Math.round((Date.now() - (lesson?.started || Date.now())) / 1000)), duration: o.duration, fullscreen: o.fullscreen, awake: o.awake };
+    fullscreen: o.fullscreen, awake: o.awake };
 }
 
 function fromPhone(id, what) {
