@@ -20,6 +20,10 @@ Ja dokumenti ir pretrunā: jaunākais Jāņa lēmums, tad `DRYRAY_PRODUKTS.md`, 
 - Nosaukums **DRYRAY**, saīsinājums **DR**, produkts CADET.LV, saziņa cadet.latvia@gmail.com.
 - Speciāla kamera ir ieteikums, nevis prasība.
 - Neraksta, ka fiziskais simulators ir pārbaudīts.
+- Jāņa prasības pieraksta [prasību reģistrā](docs/DRYRAY_PLANS.md#jāņa-prasību-reģistrs) tajā pašā darbā, kurā tās saņemtas.
+- Vadības lomu sauc „vadītājs” („Leader”), ne „instruktors”.
+- Katrs jauns ekrāns uzreiz ir sakārtots, vienots ar pārējiem un pārbaudīts telefonā un datorā.
+- Testa vide ir viena un atjaunojas ar katru PR: pirms PR atvēršanas vai papildināšanas saskaņo, vai tur netiek pārbaudīta cita versija.
 - Ārējus kontus un maksas pakalpojumus neizveido. Slepenas atslēgas repozitorijā neliek.
 
 ## Vides
