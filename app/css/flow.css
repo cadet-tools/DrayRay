@@ -180,7 +180,7 @@ div.ex-card.selected{border:3px solid var(--ink)}
 .dt-no{font:400 30px var(--text);fill:#161616;text-anchor:middle;dominant-baseline:central}
 .dt-no.in{fill:#f4efe3}
 .dt-shot circle{fill:#35c6e8;stroke:#061014;stroke-width:4}
-.dt-shot text{font:700 26px var(--text);fill:#061014;text-anchor:middle;dominant-baseline:central}
+.dt-shot text{font:700 calc(26px * var(--zoom, 1)) var(--text);fill:#061014;text-anchor:middle;dominant-baseline:central}
 .dt-shot.miss circle{fill:#ff8c69}
 .live-target .dt-shot circle{fill:var(--sh)}
 .live-target .dt-shot.miss circle{fill:#ff8c69}
@@ -235,8 +235,8 @@ div.ex-card.selected{border:3px solid var(--ink)}
 #app:is([data-view=start],[data-view=train]) .shooter:not(:fullscreen) .shooter-body{position:relative;padding:0;gap:0;grid-template:"view" minmax(0,1fr) / minmax(0,1fr)}
 #app:is([data-view=start],[data-view=train]) .shooter:not(:fullscreen) .shooter-head{position:absolute;top:8px;right:8px;z-index:4}
 #app:is([data-view=start],[data-view=train]) .shooter:not(:fullscreen) .details{padding-top:56px}
-.together{display:grid;gap:8px;padding-top:12px;border-top:1px solid var(--line)}
-.together h3{font-size:16px}
+.together,.around{display:grid;gap:8px;padding-top:12px;border-top:1px solid var(--line)}
+.together h3,.around h3{font-size:16px}
 .cam-loading{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:12px;width:min(320px,80%);color:var(--muted);font-size:16px;text-align:center}
 .cam-loading--grid{position:static;transform:none;place-self:center;justify-self:center;grid-column:1/-1}
 .cam-loading i{display:block;width:100%;height:6px;background:linear-gradient(90deg,var(--brand),var(--brand)) no-repeat var(--line);background-size:35% 100%;animation:cam-load 1.1s ease-in-out infinite alternate}

@@ -99,7 +99,8 @@ Grupas rezultātā katra šāvēja logā ir poga **Atskaņot**.
 
 Poga **Iestatījumi** treniņa ekrāna augšā:
 
-- **Sērija:** šāvienu skaits, kodu norādes un treniņa attēls (**Kamera / Grafiskais**).
+- **Sērija:** šāvienu skaits, kodu norādes, **Tvert ap mērķi** un treniņa attēls (**Kamera / Grafiskais**).
+- **Tvert ap mērķi (Tvert / Netvert):** ieslēgts, ieskaita arī garāmšāvienus ap lapu (0 punktu) un rāda visu, ko redz kamera. Tas pats slēdzis ir treniņa sākumā. Ja istabā kustība vai mirgo gaismas, var rasties viltus šāvieni. Ja vienā kamerā ir vairāki mērķi, laukumu starp tiem dala pa vidu; „?” pie šāviena nozīmē, ka tas trāpīja pie robežas.
 - **Sarkanais uz gaiša fona** („Papildu”; web kamera, sarkanais lāzers): uztver punktu arī pēc sarkanuma. Izslēdz, ja parādās viltus šāvieni.
 - **Kalibrēšana:** tiklīdz kamera redz mērķi, programma ekrāna vidū piedāvā kalibrēt gaismai. Tās laikā turi kameru un mērķi nekustīgi (telefonu noliec, netur rokā) un nešauj. Vari izvēlēties **Neveikt kalibrēšanu**.
 - **Kamera:** kameras izvēle, auto kalibrācija un ekspozīcija. Auto kalibrāciju palaid pēc kameras novietošanas; tās laikā nelieto lāzeru un nestāvi priekšā mērķim.

@@ -24,6 +24,7 @@ export class Session {
       refractory: TARGET_CONFIG.refractoryMs,
       brightMask: false,
       maskThreshold: TARGET_CONFIG.brightMaskThreshold,
+      captureAround: false, // ieskaitīt arī trāpījumus ap mērķi un rādīt visu kameras attēlu
       showGuides: true, // ArUco kodu cipari un dzeltenā robeža ap marķieriem
       detectionMode: setup.detectionMode,
       shotCount: setup.shotCount,
@@ -249,7 +250,8 @@ export class Session {
         audio,
         onFinish: (sh) => this._onShooterFinish(sh),
         onState: () => this.refreshStatus(),
-        onRetryCamera: (cam) => this.retryCamera(cam)
+        onRetryCamera: (cam) => this.retryCamera(cam),
+        neighbours: () => this.shooters
       });
       this.shooters.push(shooter);
       grid.appendChild(shooter.root);
@@ -284,6 +286,11 @@ export class Session {
   setRefractory(v) { this.settings.refractory = v; }
   setMaskThreshold(v) { this.settings.maskThreshold = v; }
   setBrightMask(on) { this.settings.brightMask = on; }
+  setCaptureAround(on) {
+    this.settings.captureAround = on;
+    // Ārējā zona fonu mācās no jauna, citādi vecs attēls izskatītos pēc šāviena.
+    this.shooters.forEach((s) => { s.around.reset(); s.around.resetBackground(); s.render(); });
+  }
   setShowGuides(on) { this.settings.showGuides = on; this.shooters.forEach((s) => s.render()); }
 
   setCameraExposure(percent) {

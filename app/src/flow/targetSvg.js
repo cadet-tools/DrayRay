@@ -1,4 +1,6 @@
 // Digitālais mērķis ar numurētiem trāpījumiem (maketi 11, 12, 17). Tikai zīmē datus; punktus neskaita.
+import { isFar } from '../scoring.js';
+
 const NS = 'http://www.w3.org/2000/svg';
 const node = (tag, attrs, text) => {
   const n = document.createElementNS(NS, tag);
@@ -41,8 +43,16 @@ export function targetSvg(config, label) {
   const dots = node('g', {});
   const banner = node('text', { x: cx, y: cy, class: 'dt-banner' });
   svg.append(lines, dots, banner);
-  const clamp = (v) => Math.max(20, Math.min(980, v));
-  const at = (p) => [clamp(cx + (p.u - 0.5) * unit), clamp(cy + (p.v - targetAspect / 2) * unit)];
+  const raw = (p) => [cx + (p.u - 0.5) * unit, cy + (p.v - targetAspect / 2) * unit];
+  // Redzamā laukuma puse; 500 ir tieši lapa. Tālus trāpījumus parāda, attālinot visu mērķi.
+  let half = 500;
+  const clamp = (v) => Math.max(520 - half, Math.min(480 + half, v));
+  const at = (p) => raw(p).map(clamp);
+  const fit = (shots) => {
+    half = Math.max(500, ...shots.filter((s) => isFar(s, targetAspect)).flatMap(raw).map((v) => Math.abs(v - 500) + 60));
+    svg.setAttribute('viewBox', `${500 - half} ${500 - half} ${2 * half} ${2 * half}`);
+    svg.style.setProperty('--zoom', half / 500);
+  };
   const path = (list) => list.map((p) => at(p).join(',')).join(' ');
   // Rezultātā papildus: kustības līnijas, līnija starp trāpījumiem un izcelšana, uzvedot.
   let scores = [];
@@ -50,6 +60,7 @@ export function targetSvg(config, label) {
   const stop = () => { run += 1; svg.querySelector('.dt-laser')?.remove(); svg.classList.remove('playing', 'focus'); };
   svg.setShots = (shots, { traces = false, connect = false, onHover } = {}) => {
     stop();
+    fit(shots);
     lines.replaceChildren();
     // Rezultātā (connect) iekrāso visus gredzenus, kuros trāpīts.
     zones.replaceChildren(...(connect ? [...new Set(shots.map((s) => s.score).filter(Boolean))] : []).map((score) => (score === rings
@@ -63,7 +74,7 @@ export function targetSvg(config, label) {
     dots.replaceChildren(...shots.map((shot, i) => {
       const [x, y] = at(shot);
       const g = node('g', { class: shot.score ? 'dt-shot' : 'dt-shot miss', 'data-i': i });
-      g.append(node('circle', { cx: x, cy: y, r: 22 }), node('text', { x, y }, i + 1));
+      g.append(node('circle', { cx: x, cy: y, r: 22 * half / 500 }), node('text', { x, y }, i + 1));
       if (onHover) {
         hoverOrTap(g, i, onHover);
       }

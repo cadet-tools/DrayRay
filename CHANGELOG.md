@@ -2,6 +2,20 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
+## [0.32.0] – 2026-12-25
+
+0.29.0–0.31.1 ir atsevišķos 03. posma PR.
+
+### Pievienots
+
+- Slēdzis **„Tvert ap mērķi” (Tvert / Netvert)** treniņa sākumā un iestatījumos (Sērija). Ieslēgts: ieskaita garāmšāvienus visā kameras redzamajā laukumā (0 punktu), kameras skats rāda visu kadru, digitālais mērķis attālinās, lai tālus trāpījumus redzētu. Pēc noklusējuma izslēgts.
+- Vairāki mērķi vienā kamerā: ārējo laukumu dala pa vidu; trāpījumu pie dalījuma līnijas atzīmē ar „?”.
+- Pārbaude `tests/audits/apkart.cjs`.
+
+### Mainīts
+
+- Uztveršana mērķa zonā nemainās. Ārpus tās strādā atsevišķa uztveršana, kas skaita tikai nelielu jaunu punktu (web kamerai ar sarkano lāzeru tikai sarkanu). Ar īstu lāzeru un kameru nav pārbaudīts.
+
 ## [0.28.0] – 2026-12-25
 
 ### Pievienots

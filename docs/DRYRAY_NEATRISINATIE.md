@@ -49,7 +49,7 @@ Fiziskie testi F1–F14 ([testu plāns](DRYRAY_TEST_PLAN.md)) **vēl nav veikti*
 
 **Uztveršana uz gaiša fona (0.21.6, izmēģinājums).** Cēlonis (no koda, ar telefonu nav apstiprināts): spilgtumam uz papīra maz rezerves, un iPhone neļauj fiksēt ekspozīciju; programmatūras ekspozīcijas slīdnis telefonā rezervi vēl samazina. Jāpārbauda ar īstu lāzeru: vai pelēkajā un baltajā uztver, un vai nerodas viltus šāvieni. Atcelšana: slēdzis vai `redBoost: false`.
 
-**Trāpījumi ap mērķi (2026-12-24, gaida Jāņa lēmumu par kārtu):** [plāns](DRYRAY_PLANS.md). Atklāts: blakus mērķiem lāzeri nav atšķirami, tāpēc tālu garāmšāvienu nevar droši piešķirt šāvējam.
+**Trāpījumi ap mērķi (0.32.0, [plāns](DRYRAY_PLANS.md)).** Ar īstu lāzeru un kameru nav pārbaudīts. Zināmie ierobežojumi: web kamerai sarkanā režīmā ārpus mērķa jāredz sarkanums (punkts, kas kamerā izskatās tīri balts, tur netiek ieskaitīts); liela kustība vai mirgojošas gaismas var dot viltus šāvienus vai paaugstināt slieksni; neizmantots mērķis vai cita šāvēja mērķis, kas vēl nav noteikts, savu pusi nedala.
 
 | Nr. | Kas | Piezīme |
 |---|---|---|
