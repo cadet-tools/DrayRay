@@ -6,7 +6,7 @@ Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](
 
 ### Pievienots
 
-- „Projektora mērķis” (Izstrādē): duelis ar pagriežamām plāksnēm 1 vai 2 šāvējiem atsevišķā logā projektoram vai monitoram. Kamera attēlu atrod pēc četriem stūra kodiem (vai ar roku atzīmētiem stūriem) un skaita sarkanā lāzera punktus. Papīra mērķu uztveršana nav mainīta. Pārbaudīts tikai ar imitētu kameru.
+- „Projektora mērķis” (Izstrādē): duelis ar pagriežamām plāksnēm 1 vai 2 šāvējiem atsevišķā logā projektoram vai monitoram. Kalibrēšana bez kodiem: sākuma ekrāns parāda piecus apļus, ko kamera atrod pati; rezerves ceļš ir četri krusti, ko atzīmē ar roku. Ekspozīciju un punkta jutību iestata pati; pēc tam piecu šāvienu lāzera pārbaude parāda nobīdi. Skaita sarkanā lāzera punktus. Papīra mērķu uztveršana nav mainīta. Pārbaudīts tikai ar imitētu kameru.
 
 ## [0.28.0] – 2026-12-25
 

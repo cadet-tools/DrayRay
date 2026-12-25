@@ -77,6 +77,7 @@
 | 2026-12-24 | Identisku kodu (vienāds git koks) pēc apvienošanas otrreiz nepārbauda; pārbaužu apjoms nemainās | Jāņa lēmums par dublēšanu | Izstrāde |
 | 2026-12-25 | Pirmais projektora mērķis ir duelis ar pagriežamām plāksnēm atsevišķā logā; jāparedz arī glancēts monitors | Jāņa uzdevums | Jānis |
 | 2026-12-25 | Projektora mērķim ir savs sarkanuma detektors; divatā šāvējs tiek noteikts pēc ekrāna puses | Aina kustas; kamera divus lāzerus neatšķir | Izstrāde |
+| 2026-12-25 | Projektoru kalibrē ar sākuma ekrānu, bez stūra kodiem | Jāņa prasība | Jānis |
 
 ## Neatrisinātie jautājumi
 

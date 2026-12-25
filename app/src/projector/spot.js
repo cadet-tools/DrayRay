@@ -24,6 +24,21 @@ export class RedSpot {
     this.base = null;
   }
 
+  // Kalibrēšanā, kad neviens nešauj: lielākais sarkanuma pieaugums pret iepriekšējiem kadriem.
+  measure(image) {
+    const { data } = image, first = !this.base;
+    if (first) this.base = new Float32Array(image.width * image.height);
+    let max = 0;
+    for (let i = 0, p = 0; i < this.base.length; i++, p += 4) {
+      if (!this.mask[i]) continue;
+      const red = Math.max(0, data[p] - Math.max(data[p + 1], data[p + 2]));
+      if (first) { this.base[i] = red; continue; }
+      max = Math.max(max, red - this.base[i]);
+      this.base[i] += 0.2 * (red - this.base[i]);
+    }
+    return max;
+  }
+
   // Atgriež JAUNOS punktus šajā kadrā: [{ x, y }] kadra koordinātēs 0..1.
   process(image, now) {
     const { width: w, height: h, data } = image;

@@ -1,24 +1,11 @@
 // Projicētā aina. Tajā apzināti NAV sarkanīgu toņu (sarkanais kanāls nepārsniedz zaļo vai zilo):
 // kamera sarkano lāzera punktu atrod pēc sarkanuma. Arī balto lielos laukumos nelieto.
 import { STAGE, PLATE_R, SWING_MS, TYPES, plateX, plateY, platesLeft } from './game.js';
+import { CAL_POINTS, DISC_R } from './calib.js';
 
 // Plāksnes ir vidēji tumšas: uz gaišas krāsas lāzera punkts kamerā vairs neizskatās sarkans.
 export const COLORS = ['#1f7896', '#3f8a4a'];
 const LABELS = ['#5fd0ee', '#86dc8e'];   // teksts ārpus plāksnēm
-export const MARK = 132;   // stūra koda mala
-const QUIET = 18;          // balta apmale ap kodu
-export const MARKS = [
-  { id: 10, file: 'aruco_dict_4x4_50_id10_TL.png', x: QUIET, y: QUIET },
-  { id: 20, file: 'aruco_dict_4x4_50_id20_TR.png', x: STAGE.w - QUIET - MARK, y: QUIET },
-  { id: 30, file: 'aruco_dict_4x4_50_id30_BR.png', x: STAGE.w - QUIET - MARK, y: STAGE.h - QUIET - MARK },
-  { id: 40, file: 'aruco_dict_4x4_50_id40_BL.png', x: QUIET, y: STAGE.h - QUIET - MARK }
-];
-export const MARK_BLOCKS = MARKS.map((m) => ({ x: m.x - QUIET, y: m.y - QUIET, w: MARK + 2 * QUIET, h: MARK + 2 * QUIET }));
-
-export function loadMarks(base = './targets/') {
-  return MARKS.map((m) => { const img = new Image(); img.src = base + m.file; return img; });
-}
-
 const FONT = 'Oswald, "Arial Narrow", sans-serif';
 function text(ctx, s, x, y, size, color = '#dfe9e6', align = 'center') {
   ctx.font = `600 ${size}px ${FONT}`;
@@ -44,7 +31,7 @@ function plate(ctx, x, y, color, squeeze = 1) {
 const seconds = (ms, lang) => (Math.max(0, ms) / 1000).toLocaleString(lang, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
 // labels: { names: [..], go, left, ready, winner, draw, time, hits, title, lang }
-export function drawScene(ctx, state, labels, marks, now) {
+export function drawScene(ctx, state, labels, now) {
   const { w, h } = STAGE;
   const sky = ctx.createLinearGradient(0, 0, 0, h);
   sky.addColorStop(0, '#0d1d33');
@@ -112,14 +99,57 @@ export function drawScene(ctx, state, labels, marks, now) {
     ctx.arc(state.lastHit.x, state.lastHit.y, 22, 0, Math.PI * 2);
     ctx.stroke();
   }
+}
 
-  for (const block of MARK_BLOCKS) { ctx.fillStyle = '#fff'; ctx.fillRect(block.x, block.y, block.w, block.h); }
-  MARKS.forEach((m, i) => {
-    if (!marks[i].complete) return;
-    ctx.imageSmoothingEnabled = false;
-    ctx.drawImage(marks[i], m.x, m.y, MARK, MARK);
-    ctx.imageSmoothingEnabled = true;
+// Kalibrēšanas ekrāns. cal.step: 'light' (ekspozīcijai), 'disc' (cal.point; -1 = melns), 'manual' (numurēti krusti).
+export function drawCalibration(ctx, cal, labels) {
+  ctx.fillStyle = cal.step === 'light' ? '#b4dcd2' : '#000';
+  ctx.fillRect(0, 0, STAGE.w, STAGE.h);
+  if (cal.step === 'manual') {
+    ctx.strokeStyle = '#9fffe0';
+    ctx.lineWidth = 6;
+    CAL_POINTS.slice(0, 4).forEach((p, i) => {
+      ctx.beginPath();
+      ctx.moveTo(p.x - 60, p.y); ctx.lineTo(p.x + 60, p.y);
+      ctx.moveTo(p.x, p.y - 60); ctx.lineTo(p.x, p.y + 60);
+      ctx.stroke();
+      text(ctx, String(i + 1), p.x + 44, p.y - 44, 56, '#9fffe0');
+    });
+    text(ctx, labels.calibManual, STAGE.w / 2, STAGE.h / 2, 46);
+  } else if (cal.step === 'disc' && cal.point >= 0) {
+    const p = CAL_POINTS[cal.point];
+    ctx.fillStyle = '#9fffe0';
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, DISC_R, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+
+// Lāzera pārbaude: šauj krustos 1–5; aplītis rāda, kur programma šāvienu redzēja.
+export function drawVerify(ctx, cal, labels) {
+  ctx.fillStyle = '#0d1d33';
+  ctx.fillRect(0, 0, STAGE.w, STAGE.h);
+  CAL_POINTS.forEach((p, i) => {
+    const current = cal.step === 'verify' && i === cal.shots.length;
+    // Vidēji tumšs un ar tukšu vidu: uz gaišas līnijas sarkanais punkts kamerā pazustu.
+    const color = current ? '#2f9c86' : '#3d5662';
+    ctx.strokeStyle = color;
+    ctx.lineWidth = current ? 8 : 4;
+    ctx.beginPath();
+    for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) { ctx.moveTo(p.x + 26 * dx, p.y + 26 * dy); ctx.lineTo(p.x + 62 * dx, p.y + 62 * dy); }
+    ctx.stroke();
+    if (current) { ctx.beginPath(); ctx.arc(p.x, p.y, 70, 0, Math.PI * 2); ctx.stroke(); }
+    text(ctx, String(i + 1), p.x + 62, p.y - 58, 44, color);
+    const s = cal.shots[i];
+    if (!s) return;
+    ctx.strokeStyle = '#dfe9e6';
+    ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(s.x, s.y); ctx.stroke();
+    ctx.beginPath(); ctx.arc(s.x, s.y, 18, 0, Math.PI * 2); ctx.stroke();
   });
+  const [main, sub] = cal.step === 'verify' ? labels.verify : labels.review;
+  text(ctx, main, STAGE.w / 2, 250, 56);
+  text(ctx, sub, STAGE.w / 2, 320, 34, '#9fb6b2');
 }
 
 // Skatuve ievietota logā ar saglabātām proporcijām.

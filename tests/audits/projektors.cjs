@@ -22,6 +22,7 @@ function fakeCamera() {
       const s = Math.min(stage.width / 1600, stage.height / 900);
       x.drawImage(stage, (stage.width - 1600 * s) / 2, (stage.height - 900 * s) / 2, 1600 * s, 900 * s, box.x, box.y, box.w, box.h);
     }
+    if (window.__blind) { x.fillStyle = '#000'; x.fillRect(0, 0, 1280, 720); }
     // Lāzera gaisma pieskaitās attēlam, nevis to aizsedz.
     x.save(); x.globalCompositeOperation = 'lighter';
     for (const d of window.__dots) {
@@ -54,15 +55,66 @@ const shot = async (p, x, y, extra = {}) => {
   await p.click('#menuBtn');
   await p.click('#navDlg a[data-route=projektors]');
   await p.waitForSelector('.proj');
-  const startOff = () => p.locator('.proj button.go').nth(1).isDisabled();
+  const startOff = () => p.locator('.proj [data-proj=start]').isDisabled();
   ok('bez projektora loga spēli nevar sākt', await startOff());
 
-  const [screen] = await Promise.all([p.waitForEvent('popup'), p.click('.proj button.go >> nth=0')]);
+  const [screen] = await Promise.all([p.waitForEvent('popup'), p.click('.proj [data-proj=open]')]);
   screen.on('pageerror', (e) => errors.push(e.message));
   await screen.setViewportSize({ width: 1280, height: 720 });
   await p.bringToFront();
-  const calibrated = await p.waitForFunction(() => document.querySelector('.proj-preview') && !document.querySelectorAll('.proj button.go')[1].disabled, null, { timeout: 40000 }).then(() => true, () => false);
-  ok('kalibrējas pēc četriem projicētajiem kodiem', calibrated, await p.locator('.proj').innerText());
+  const btn = (name) => p.getByRole('button', { name, exact: true });
+  const ready = () => p.waitForFunction(() => !document.querySelector('.proj [data-proj=start]').disabled, null, { timeout: 30000 }).then(() => true, () => false);
+  await p.waitForFunction(() => !document.querySelector('.proj [data-proj=calib]').disabled);
+  ok('pirms kalibrēšanas spēli nevar sākt', await startOff());
+
+  // Melns kameras attēls: apļus neatrod un pasaka to.
+  await p.evaluate(() => { window.__blind = true; });
+  await btn('Kalibrēt').click();
+  const failed = await p.waitForSelector('.proj .status.bad', { timeout: 10000 }).then(() => true, () => false);
+  ok('ja apļus neredz, kalibrēšana neizdodas', failed && await startOff());
+  await p.evaluate(() => { window.__blind = false; });
+
+  const skip = async () => {
+    await p.waitForSelector('.proj [data-proj=accept]:not([hidden])', { timeout: 30000 });
+    await p.click('.proj [data-proj=accept]');
+    return ready();
+  };
+  await p.click('.proj [data-proj=calib]');
+  ok('kalibrējas ar sākuma ekrānu bez kodiem', await skip(), await p.locator('.proj').innerText());
+
+  // Loga izmēra maiņa atceļ kalibrāciju.
+  await screen.setViewportSize({ width: 1024, height: 700 });
+  await p.waitForFunction(() => document.querySelector('.proj [data-proj=start]').disabled, null, { timeout: 5000 }).catch(() => {});
+  ok('pēc loga izmēra maiņas jākalibrē no jauna', await startOff());
+
+  // Ar roku: krusti 1–4 kameras attēlā.
+  await btn('Atzīmēt stūrus ar roku').click();
+  await wait(p, 1200);
+  const view = await p.locator('.proj-preview').boundingBox();
+  const at = await p.evaluate(() => {
+    const st = window.__popup.document.getElementById('stage');
+    const k = Math.min(st.width / 1600, st.height / 900);
+    return [[170, 150], [1430, 150], [1430, 750], [170, 750]].map(([x, y]) => [(100 + x * 1080 / 1600) / 1280, (60 + y * 607.5 / 900) / 720, k]);
+  });
+  for (const [x, y] of at) await p.locator('.proj-preview').click({ position: { x: x * view.width, y: y * view.height } });
+  ok('stūru atzīmēšana ar roku strādā', await skip(), await p.locator('.proj').innerText());
+  // Lāzera pārbaude: vispirms precīzi, tad ar nobīdi vienā stūrī.
+  const POINTS = [[170, 150], [1430, 150], [1430, 750], [170, 750], [800, 450]];
+  const verify = async (miss) => {
+    await p.click('.proj [data-proj=calib]');
+    await p.waitForSelector('.proj [data-proj=accept]:not([hidden])', { timeout: 30000 });
+    await wait(p, 600);
+    for (const [i, [x, y]] of POINTS.entries()) await shot(p, x + (i === 1 ? miss : 0), y);
+    return p.locator('.proj').innerText();
+  };
+  let report = await verify(0);
+  ok('pārbaude: nobīdes nav', /Nobīdes praktiski nav/.test(report), report);
+  ok('kalibrēšana pati iestata jutību un to pasaka', /jutība iestatīta automātiski/.test(report), report);
+  ok('pārbaudes laikā spēli nevar sākt', await startOff());
+  report = await verify(90);
+  ok('pārbaude: nobīdi parāda', /Ir nobīde/.test(report), report);
+  await p.click('.proj [data-proj=accept]');
+  ok('ar nobīdi var turpināt', await ready());
 
   const red = await screen.evaluate(() => {
     const cv = document.getElementById('stage');
@@ -74,7 +126,7 @@ const shot = async (p, x, y, extra = {}) => {
   ok('projicētajā ainā nav sarkanīgu toņu', red <= 20, red);
 
   const start = async () => {
-    await p.click('.proj button.go >> nth=1');
+    await p.click('.proj [data-proj=start]');
     if (await p.isVisible('#safetyDlg[open]')) { await p.waitForSelector('#safetyOk:not([disabled])'); await p.click('#safetyOk'); }
   };
   const table = () => p.locator('.proj-result').innerText();
@@ -119,7 +171,8 @@ const shot = async (p, x, y, extra = {}) => {
 
   await lang(p, 'en');
   await wait(p, 300);
-  ok('angļu valoda sadaļā un logā', /Picture found|Ready/.test(await p.locator('.proj').innerText()) && (await screen.title()).includes('Projector target'), await screen.title());
+  const english = await p.locator('.proj').innerText();
+  ok('angļu valoda sadaļā un logā', /Calibrated|Ready/.test(english) && (await screen.title()).includes('Projector target'), english);
   await p.setViewportSize({ width: 390, height: 844 });
   await wait(p, 300);
   ok('390 px platumā nav horizontālas ritināšanas', await p.evaluate(() => document.documentElement.scrollWidth <= 390));

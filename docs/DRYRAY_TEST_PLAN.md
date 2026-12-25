@@ -97,7 +97,7 @@ Automātiski „OK/KĻŪDA” testi:
 
 ### Projektora mērķis (0.34.0)
 
-`projektors.cjs`: imitētā kamera filmē pašu projektora logu; kalibrēšana, atskaite, viens un divi šāvēji, zaļš punkts, LV/EN, 390 px. Jāpārbauda ar īstu aprīkojumu: (1) logu ievelc projektorā, pilns ekrāns; (2) visi četri kodi atrasti; (3) 10 šāvieni pa plāksnēm no 5 m, saskaita ieskaitītos; (4) 2 minūtes bez šaušanas, neviena viltus šāviena; (5) tas pats matētā un glancētā monitorā, staru nevirzot pret cilvēkiem.
+`projektors.cjs`: imitētā kamera filmē pašu projektora logu; kalibrēšana ar apļiem un ar roku, atskaite, viens un divi šāvēji, zaļš punkts, LV/EN, 390 px. Jāpārbauda ar īstu aprīkojumu: (1) logu ievelc projektorā, pilns ekrāns; (2) „Kalibrēt” izdodas gaišā un tumšā telpā; (3) 10 šāvieni pa plāksnēm no 5 m, saskaita ieskaitītos; (4) 2 minūtes bez šaušanas, neviena viltus šāviena; (5) tas pats matētā un glancētā monitorā, staru nevirzot pret cilvēkiem.
 
 ## E. Izglītības režīms ar īstām ierīcēm
 

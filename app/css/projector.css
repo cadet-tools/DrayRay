@@ -7,7 +7,7 @@
 .proj-row>button{--edge:var(--line-2)}
 .proj-row>button.go{--edge:var(--go)}
 .proj-row>input{flex:1 1 180px;width:auto}
-.proj-row>[hidden],.proj-field[hidden]{display:none}
+.proj-row>[hidden],.proj-row>button[hidden],.proj-field[hidden]{display:none}
 .proj-field{display:grid;gap:4px;max-width:420px}
 .proj-preview{width:100%;max-width:640px;height:auto;background:#000;cursor:crosshair}
 .proj-result{display:grid;gap:8px}

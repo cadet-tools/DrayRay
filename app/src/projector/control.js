@@ -1,28 +1,25 @@
-// Sadaļa „Projektora mērķis”: kamera, kalibrēšana pēc projicētajiem stūra kodiem, spēles vadība un rezultāti.
+// Sadaļa „Projektora mērķis”: kamera, kalibrēšana ar sākuma ekrānu, spēles vadība un rezultāti.
 import { TARGET_CONFIG } from '../config.js';
 import { CameraController, listVideoInputs, primePermissions } from '../camera.js';
-import { loadOpenCv, opencvState, OpenCVArucoReader } from '../aruco-opencv.js';
-import { solveHomography, solveHomographyLS, applyHomography, invert3x3 } from '../homography.js';
+import { solveHomography, applyHomography, invert3x3 } from '../homography.js';
 import { getLang, put, putAttr, t } from '../i18n.js';
 import { audio } from '../audio.js';
 import { h } from '../shell/dom.js';
 import { showSafety } from '../flow/safety.js';
 import { STAGE, createRound, startRound, shoot, tick, platesLeft } from './game.js';
-import { MARK, MARKS, MARK_BLOCKS } from './scene.js';
+import { CAL_POINTS, SETTLE_MS, GOOD_CONTRAST, brightness, thresholdFor, findDisc, solveCalibration, offsets } from './calib.js';
 import { RedSpot } from './spot.js';
 import { CHANNEL } from './channel.js';
 
 const CONFIG = { ...TARGET_CONFIG, processWidth: 640 };
-const corners = (x, y, size) => [{ x, y }, { x: x + size, y }, { x: x + size, y: y + size }, { x, y: y + size }];
-const CENTRES = MARKS.map((m) => ({ x: m.x + MARK / 2, y: m.y + MARK / 2 }));
+const CORNERS = [{ x: 0, y: 0 }, { x: STAGE.w, y: 0 }, { x: STAGE.w, y: STAGE.h }, { x: 0, y: STAGE.h }];
 
-// Stāvoklis dzīvo, kamēr sadaļa atvērta; aizejot kameru izslēdz.
+// Stāvoklis dzīvo, kamēr sadaļa atvērta (arī mainot valodu); aizejot kameru izslēdz.
 let view = null;
 export function closeProjector() { view?.close(); view = null; }
 
 export function projectorView() {
-  closeProjector();
-  view = new ProjectorControl();
+  view ||= new ProjectorControl();
   return [view.root];
 }
 
@@ -33,22 +30,27 @@ class ProjectorControl {
     this.state = createRound('tree', 1);
     this.names = ['', ''];
     this.camera = null;
-    this.reader = new OpenCVArucoReader(CONFIG);
     this.spot = new RedSpot();
     this.H = null;          // kadrs (0..1) -> skatuve
-    this.manual = null;     // ar roku atzīmētie stūri
+    this.cal = null;        // notiekošā kalibrēšana: { point, at, black, found } vai { manual, clicks }
+    this.failed = false;
+    this.report = null;     // ko kalibrēšana iestatīja: { contrast, exposure }
+    this.screenSize = '';
     this.screenAt = -1e12;
     this.win = null;
-    this.frame = 0;
-    this.found = 0;
     this.closed = false;
     this.channel = new BroadcastChannel(CHANNEL);
     this.channel.onmessage = ({ data }) => {
-      if (data.type === 'screen') { this.screenAt = performance.now(); this.send(); }
+      if (data.type === 'screen') {
+        // Pilnekrāns vai cits loga izmērs pārvieto attēlu: jākalibrē no jauna.
+        if (this.screenSize && data.size !== this.screenSize) this.uncalibrate();
+        this.screenSize = data.size;
+        this.screenAt = performance.now();
+        this.send();
+      }
       if (data.type === 'closed') this.screenAt = -1e12;
     };
     this.build();
-    loadOpenCv();
     this.startCamera();
     const loop = () => {
       if (this.closed) return;
@@ -65,6 +67,7 @@ class ProjectorControl {
       return b;
     };
     this.openBtn = button('proj.open', () => this.openWindow(), 'go');
+    this.openBtn.dataset.proj = 'open';
     this.screenStatus = h('p', { class: 'status', role: 'status' });
     this.select = h('select', { 'data-proj': 'camera' });
     this.select.addEventListener('change', () => this.startCamera(this.select.value));
@@ -72,13 +75,20 @@ class ProjectorControl {
     putAttr(this.preview, 'aria-label', 'proj.preview');
     this.preview.addEventListener('click', (e) => this.mark(e));
     this.camStatus = h('p', { class: 'status', role: 'status' });
-    this.manualBtn = button('proj.manual', () => { this.manual = this.manual ? null : []; this.H = null; this.spot.reset(); });
+    this.calibBtn = button('proj.calibrate', () => this.begin({ step: 'light', point: -1, at: performance.now(), found: [], level: 0.25, tries: 0 }), 'go');
+    this.calibBtn.dataset.proj = 'calib';
+    this.reportStatus = h('p', { class: 'status' });
+    this.acceptBtn = button('proj.continue', () => this.accept(), 'go');
+    this.acceptBtn.dataset.proj = 'accept';
+    this.offsetStatus = h('p', { class: 'status', role: 'status' });
+    this.manualBtn = button('proj.manual', () => (this.cal?.step === 'manual' ? this.uncalibrate() : this.begin({ step: 'manual', point: -1, clicks: [], rises: [] })));
 
     const range = (key, min, max, value, fn) => {
       const input = h('input', { type: 'range', min, max, value });
       const fill = () => input.style.setProperty('--fill', `${(input.value - min) / (max - min) * 100}%`);
       fill();
       input.addEventListener('input', () => { fill(); fn(Number(input.value)); });
+      input.fill = fill;
       return h('label', { class: 'proj-field' }, tx('span', key), input);
     };
     this.exposure = range('proj.exposure', 0, 100, 25, (v) => this.camera?.setRealExposureFraction(v / 100));
@@ -106,6 +116,7 @@ class ProjectorControl {
     });
     this.nameInputs[1].hidden = true;
     this.startBtn = button('proj.start', () => this.start(), 'go');
+    this.startBtn.dataset.proj = 'start';
     this.stopBtn = button('proj.stop', () => { this.state = createRound('tree', this.state.players); this.changed(); }, 'danger');
     this.roundStatus = h('p', { class: 'status', role: 'status' });
     this.result = h('div', { class: 'proj-result' });
@@ -115,8 +126,8 @@ class ProjectorControl {
       tx('p', 'proj.about'),
       section('proj.step1', tx('p', 'proj.step1Text', { class: 'hint' }), h('div', { class: 'proj-row' }, this.openBtn), this.screenStatus),
       section('proj.step2', tx('p', 'proj.step2Text', { class: 'hint' }),
-        h('label', { class: 'proj-field' }, tx('span', 'win.camera'), this.select), this.preview, this.camStatus,
-        h('div', { class: 'proj-row' }, this.manualBtn), this.sensitivity, this.exposure),
+        h('label', { class: 'proj-field' }, tx('span', 'win.camera'), this.select), this.preview, this.camStatus, this.reportStatus, this.offsetStatus,
+        h('div', { class: 'proj-row' }, this.calibBtn, this.acceptBtn, this.manualBtn), this.sensitivity, this.exposure),
       section('proj.step3', tx('p', 'proj.step3Text', { class: 'hint' }),
         h('div', { class: 'proj-row' }, ...players), h('div', { class: 'proj-row' }, ...this.nameInputs),
         h('div', { class: 'proj-row' }, this.startBtn, this.stopBtn), this.roundStatus, this.result),
@@ -135,8 +146,7 @@ class ProjectorControl {
     const turn = (this.turn = (this.turn || 0) + 1);
     this.camera?.stop();
     this.camera = null;
-    this.H = null;
-    this.spot.reset();
+    this.uncalibrate();
     let devices = await listVideoInputs();
     if (!devices.some((d) => d.deviceId)) { await primePermissions(); devices = await listVideoInputs(); }
     if (this.closed || turn !== this.turn) return;
@@ -150,42 +160,131 @@ class ProjectorControl {
     this.exposure.hidden = !camera.supportsRealExposure;
   }
 
-  // Ar roku: stūra kodu viduspunkti kameras attēlā secībā augšā pa kreisi, pa labi, apakšā pa labi, pa kreisi.
+  uncalibrate() {
+    this.H = null;
+    this.cal = null;
+    this.failed = false;
+    this.report = null;
+    this.offset = null;
+    this.spot.reset();
+    this.changed();
+  }
+
+  begin(cal) {
+    this.uncalibrate();
+    this.state = createRound('tree', this.state.players);
+    this.cal = cal;
+    this.changed();
+  }
+
+  // Ar roku: ekrānā redzamo krustu 1–4 vietas kameras attēlā.
   mark(e) {
-    if (!this.manual || this.manual.length >= 4) return;
+    if (this.cal?.step !== 'manual' || this.cal.clicks.length >= 4) return;
     const box = this.preview.getBoundingClientRect();
-    this.manual.push({ x: (e.clientX - box.left) / box.width, y: (e.clientY - box.top) / box.height });
-    if (this.manual.length < 4) return;
-    try { this.calibrate(solveHomography(this.manual, CENTRES)); } catch (_) { this.manual = []; }
+    const clicks = this.cal.clicks;
+    clicks.push({ x: (e.clientX - box.left) / box.width, y: (e.clientY - box.top) / box.height });
+    if (clicks.length < 4) return;
+    try { this.calibrate(solveHomography(clicks, CAL_POINTS.slice(0, 4))); } catch (_) { this.cal.clicks = []; }
   }
 
+  next(step, extra) {
+    Object.assign(this.cal, { step, at: performance.now() }, extra);
+    this.changed();
+  }
+
+  // Pats: ekspozīcija pie gaiša ekrāna, melns ekrāns un pieci apļi, tad troksnis spēles ainā.
+  // Katram solim pagaida, līdz kamera parāda jauno attēlu.
+  advance(image) {
+    const cal = this.cal, now = performance.now();
+    if (cal.step === 'noise') {
+      // Pirmo pussekundi izlaiž: projektors vēl pārslēdz attēlu.
+      if (now - cal.at > SETTLE_MS) cal.noise = Math.max(cal.noise, this.spot.measure(image));
+      if (now - cal.at > SETTLE_MS + 1000) this.finish();
+      return;
+    }
+    if (now - cal.at < SETTLE_MS || cal.busy) return;
+    if (cal.step === 'light') return this.expose(image);
+    if (cal.point < 0) cal.black = image;
+    else {
+      const disc = findDisc(cal.black, image);
+      if (!disc) return this.fail();
+      cal.found.push(disc);
+    }
+    if (cal.point + 1 < CAL_POINTS.length) return this.next('disc', { point: cal.point + 1 });
+    const H = solveCalibration(cal.found);
+    if (H) this.calibrate(H); else this.fail();
+  }
+
+  // Ja kamera ļauj mainīt ekspozīciju, gaišo ekrānu notur starp pelēku un nepārgaismotu.
+  async expose(image) {
+    const cal = this.cal, camera = this.camera;
+    const value = brightness(image);
+    const change = value > 235 ? 0.6 : value < 140 ? 1.6 : 1;
+    if (!camera.supportsRealExposure || change === 1 || cal.tries >= 6) return this.next('disc');
+    cal.busy = true;
+    cal.tries += 1;
+    cal.level = Math.max(0.005, Math.min(1, cal.level * change));
+    const done = await camera.setRealExposureFraction(cal.level);
+    if (this.cal !== cal) return;
+    cal.busy = false;
+    if (!done) return this.next('disc');
+    cal.exposed = true;
+    this.exposure.querySelector('input').value = Math.round(cal.level * 100);
+    this.exposure.querySelector('input').fill();
+    cal.at = performance.now();
+  }
+
+  fail() {
+    this.uncalibrate();
+    this.failed = true;
+  }
+
+  // Ģeometrija zināma: atliek izmērīt troksni.
   calibrate(H) {
-    const Hinv = invert3x3(H);
-    // Fonu mācās no jauna tikai tad, ja skatuve kadrā tiešām pārvietojusies.
-    const at = [{ x: 0, y: 0 }, { x: STAGE.w, y: STAGE.h }].map((p) => applyHomography(Hinv, p.x, p.y));
-    const moved = !this.at || at.some((p, i) => Math.hypot(p.x - this.at[i].x, p.y - this.at[i].y) > 0.01);
     this.H = H;
-    const size = `${this.camera.processCanvas.width}x${this.camera.processCanvas.height}`;
-    if (!moved && this.spot.mask && size === this.size) return;
-    this.at = at;
-    this.size = size;
-    this.spot.setArea(this.camera.processCanvas.width, this.camera.processCanvas.height, (x, y) => {
+    const { width, height } = this.camera.processCanvas;
+    this.spot.setArea(width, height, (x, y) => {
       const p = applyHomography(H, x, y);
-      return p.x > 0 && p.x < STAGE.w && p.y > 0 && p.y < STAGE.h
-        && !MARK_BLOCKS.some((b) => p.x >= b.x && p.x <= b.x + b.w && p.y >= b.y && p.y <= b.y + b.h);
+      return p.x > 0 && p.x < STAGE.w && p.y > 0 && p.y < STAGE.h;
     });
+    const rises = (this.cal.found || []).map((d) => d.rise);
+    this.next('noise', { noise: 0, contrast: rises.length ? Math.min(...rises) : null });
   }
 
-  findMarks() {
-    const res = this.camera.detectMarkers(this.reader);
-    if (!res.ready) return;
-    const byId = new Map(res.markers.map((m) => [m.id, m]));
-    this.found = MARKS.filter((m) => byId.has(m.id)).length;
-    if (this.found < 4) return;
-    const src = [], dst = [];
-    for (const m of MARKS) { src.push(...byId.get(m.id).corners); dst.push(...corners(m.x, m.y, MARK)); }
-    this.manual = null;
-    this.calibrate(solveHomographyLS(src, dst));
+  finish() {
+    const { noise, contrast, exposed } = this.cal;
+    this.spot.threshold = thresholdFor(noise);
+    const slider = this.sensitivity.querySelector('input');
+    slider.value = 110 - this.spot.threshold;
+    slider.fill();
+    this.report = { contrast, exposed: !!exposed };
+    this.next('verify', { shots: [] });
+  }
+
+  // Lāzera pārbaude: katrs jaunais punkts ir šāviens pašreizējā krustā.
+  verify(image) {
+    const spot = this.spot.process(image, performance.now())[0];
+    if (!spot) return;
+    const cal = this.cal;
+    cal.shots.push(applyHomography(this.H, spot.x, spot.y));
+    audio.shot();
+    if (cal.shots.length === CAL_POINTS.length) cal.step = 'review';
+    this.changed();
+  }
+
+  // „Turpināt” (arī izlaižot pārbaudi).
+  accept() {
+    this.offset = this.cal.step === 'review' ? offsets(this.cal.shots) : null;
+    this.cal = null;
+    this.changed();
+  }
+
+  // Ko rādīt par pārbaudi: atslēgas un skaitļi.
+  verdict() {
+    const o = this.cal?.step === 'review' ? offsets(this.cal.shots) : this.cal ? null : this.offset;
+    if (!o) return null;
+    const num = (v) => v.toLocaleString(getLang(), { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    return { key: o.near ? 'proj.offsetNone' : 'proj.offsetSome', kind: o.near ? 'ok' : 'warn', params: { avg: num(o.avg), max: num(o.max) } };
   }
 
   get screenOpen() { return performance.now() - this.screenAt < 2500; }
@@ -208,11 +307,19 @@ class ProjectorControl {
       lang: getLang(), title: t('nav.projektors'), fullscreen: t('proj.fullscreen'),
       names: [0, 1].map((i) => this.names[i] || (this.state.players === 1 ? t('proj.shooter') : t(i ? 'proj.shooterB' : 'proj.shooterA'))),
       go: t('proj.go'), left: t('proj.left'), hits: t('proj.hits'), winner: t('proj.winner'), draw: t('proj.draw'),
-      timeUp: t('proj.timeUp'), cleared: t('proj.cleared')
+      timeUp: t('proj.timeUp'), cleared: t('proj.cleared'), calibManual: t('proj.calibManual'),
+      verify: [t('proj.verify', { n: Math.min(5, (this.cal?.shots?.length || 0) + 1) }), t('proj.verifySub')],
+      review: this.review()
     };
   }
 
-  send() { this.channel.postMessage({ type: 'state', state: this.state, labels: this.labels() }); }
+  review() {
+    if (this.cal?.step !== 'review') return ['', ''];
+    const v = this.verdict();
+    return [t(v.key, v.params), t('proj.reviewSub')];
+  }
+
+  send() { this.channel.postMessage({ type: 'state', state: this.state, labels: this.labels(), cal: this.cal && { step: this.cal.step, point: this.cal.point, shots: this.cal.shots } }); }
   changed() { this.send(); this.key = ''; }
 
   step() {
@@ -224,10 +331,11 @@ class ProjectorControl {
     if (camera?.ready) {
       const image = camera.grab();
       // Projektoru bieži tur tumšā telpā; pārāk tumšu fiksēto ekspozīciju atgriež uz automātisko.
-      if (camera.checkDark() && camera.dark) camera.releaseExposure();
-      // Spēles laikā kodus meklē retāk, lai kadrus netērētu.
-      if (opencvState() === 'ready' && this.frame++ % (this.state.phase === 'live' ? 45 : 10) === 0) this.findMarks();
-      if (this.H && image) {
+      // Kalibrēšanā ekrāns ir melns ar nolūku.
+      if (!this.cal && camera.checkDark() && camera.dark) camera.releaseExposure();
+      if (image && this.cal?.step === 'verify') this.verify(image);
+      else if (image && this.cal && !['manual', 'review'].includes(this.cal.step)) this.advance(image);
+      else if (image && this.H && !this.cal) {
         for (const spot of this.spot.process(image, performance.now())) {
           const p = applyHomography(this.H, spot.x, spot.y);
           if (shoot(this.state, p.x, p.y, now) === 'hit') audio.shot();
@@ -253,11 +361,11 @@ class ProjectorControl {
     if (this.H) {
       const Hinv = invert3x3(this.H);
       ctx.beginPath();
-      corners(0, 0, 1).forEach((c, i) => ctx[i ? 'lineTo' : 'moveTo'](...at(applyHomography(Hinv, c.x * STAGE.w, c.y * STAGE.h))));
+      CORNERS.forEach((c, i) => ctx[i ? 'lineTo' : 'moveTo'](...at(applyHomography(Hinv, c.x, c.y))));
       ctx.closePath();
       ctx.stroke();
     }
-    for (const p of this.manual || []) { ctx.beginPath(); ctx.arc(...at(p), 6, 0, Math.PI * 2); ctx.stroke(); }
+    for (const p of this.cal?.clicks || []) { ctx.beginPath(); ctx.arc(...at(p), 6, 0, Math.PI * 2); ctx.stroke(); }
     for (const p of this.spot.visible) { ctx.beginPath(); ctx.arc(...at(p), 10, 0, Math.PI * 2); ctx.stroke(); }
   }
 
@@ -275,16 +383,29 @@ class ProjectorControl {
     const camera = this.camera;
     if (!camera) set(this.camStatus, 'warn', 'cam.waiting');
     else if (!camera.ready) set(this.camStatus, 'bad', camera.error || 'cam.waiting');
-    else if (this.manual) set(this.camStatus, 'warn', 'proj.mark', { n: Math.min(4, this.manual.length + 1) });
+    else if (this.cal?.step === 'manual') set(this.camStatus, 'warn', 'proj.mark', { n: Math.min(4, this.cal.clicks.length + 1) });
+    else if (this.cal?.step === 'verify') set(this.camStatus, 'live', 'proj.verify', { n: this.cal.shots.length + 1 });
+    else if (this.cal?.step === 'review') set(this.camStatus, 'ok', 'proj.reviewSub');
+    else if (this.cal) set(this.camStatus, 'live', 'proj.calibrating');
     else if (this.H) set(this.camStatus, 'ok', 'proj.calibrated');
-    else if (opencvState() === 'failed') set(this.camStatus, 'bad', 'proj.noOpenCv');
-    else if (opencvState() !== 'ready') set(this.camStatus, 'warn', 'proj.loading');
-    else set(this.camStatus, 'warn', 'proj.searching', { n: this.found });
-    put(this.manualBtn, this.manual ? 'common.cancel' : 'proj.manual');
+    else if (this.failed) set(this.camStatus, 'bad', 'proj.failed');
+    else set(this.camStatus, 'warn', 'proj.needCalib');
+    const r = this.report;
+    set(this.reportStatus, r && r.contrast !== null && r.contrast < GOOD_CONTRAST ? 'warn' : 'ok',
+      !r ? '' : r.contrast === null ? (r.exposed ? 'proj.autoExposure' : 'proj.autoDot') : r.contrast < GOOD_CONTRAST ? 'proj.weakContrast' : r.exposed ? 'proj.autoExposure' : 'proj.autoDot');
+    const step = this.cal?.step;
+    this.acceptBtn.hidden = step !== 'verify' && step !== 'review';
+    put(this.acceptBtn, step === 'verify' ? 'proj.skip' : 'proj.continue');
+    const v = this.verdict();
+    set(this.offsetStatus, v?.kind || 'ok', v?.key || '', v?.params);
+    put(this.calibBtn, step === 'verify' || step === 'review' || this.H ? 'proj.again' : 'proj.calibrate');
+    put(this.manualBtn, step === 'manual' ? 'common.cancel' : 'proj.manual');
+    this.calibBtn.disabled = !open || !camera?.ready || (!!this.cal && step !== 'verify' && step !== 'review') || this.state.phase === 'countdown' || this.state.phase === 'live';
+    this.manualBtn.disabled = this.cal?.step !== 'manual' && this.calibBtn.disabled;
 
     const { phase } = this.state;
     const running = phase === 'countdown' || phase === 'live';
-    const ready = open && !!this.H && !!camera?.ready;
+    const ready = open && !!this.H && !this.cal && !!camera?.ready;
     this.startBtn.disabled = !ready || running;
     this.stopBtn.disabled = phase === 'idle';
     set(this.roundStatus, running ? 'live' : ready ? 'ok' : 'warn',
@@ -313,7 +434,7 @@ class ProjectorControl {
 
   close() {
     this.closed = true;
-    this.channel.postMessage({ type: 'state', state: createRound(), labels: this.labels() });
+    this.channel.postMessage({ type: 'state', state: createRound(), labels: this.labels(), cal: null });
     this.channel.close();
     this.camera?.stop();
   }

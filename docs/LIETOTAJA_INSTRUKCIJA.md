@@ -188,7 +188,7 @@ Kods der vienai ierīcei. Savienojums beidzas, kad aizver treniņu vai nospiež 
 Plāksnes uz sienas vai monitorā, ko trāpot tās pagriežas. Vajag sarkanu lāzeru un krāsu kameru.
 
 1. Izvēlnē atver „Projektora mērķis” un nospied „Atvērt projektora logu”. Ievelc logu projektora vai monitora ekrānā un ar dubultklikšķi ieslēdz pilnu ekrānu.
-2. Pavērs kameru pret attēlu, lai redzami visi četri stūra kodi. Ja tos neatrod, „Atzīmēt stūrus ar roku”.
+2. Pavērs kameru tā, lai tā redz visu attēlu, un nospied „Kalibrēt”: tālāk viss notiek pats (gaišs ekrāns, pieci apļi melnā, spēles aina), un programma iestata ekspozīciju un punkta jutību. Pēc tam šauj piecos krustos: aplītim jāparādās tur, kur redzi sarkano punktu. Programma parāda nobīdi, un vari „Turpināt” vai „Kalibrēt vēlreiz”. Ja neizdodas, „Atzīmēt stūrus ar roku”. Ja kameru vai projektoru pakustina, kalibrē vēlreiz.
 3. Izvēlies 1 vai 2 šāvējus un „Sākt”. Divatā A šauj kreisās puses plāksnes, B labās; trāpītā pārlec pretiniekam. Uzvar tas, kura puse paliek tukša, vai pēc 60 sekundēm tas, kam plākšņu mazāk.
 
 Programmas logam jāpaliek redzamam. **Glancēts ekrāns atstaro staru kā spogulis:** novieto to tā, lai stars neatlec pret cilvēkiem.
