@@ -201,9 +201,9 @@ Jānim ir projektors un aizsargbrilles; pārbaude uz projektora vēl nav notikus
 
 | Prasība | Stāvoklis |
 |---|---|
-| Pirms pozīcijas dalībniekam interaktīvs saturs (ne dokumenti): 4 drošības likumi, precīzas šaušanas pamatprincipi, komandas un darbības šautuvē; tas pats individuālajā profilā | Būvē (maketi nosūtīti) |
-| Kļūdu analīzes algoritms pēc trāpījumu grupas | Būvē (zarā `claude/project-thread-b34ioo`) |
-| Analīze pašā rezultātā uzreiz pēc sērijas, dalībniekam un vadītājam | Būvē (turpat) |
-| Analīze arī apmācībā | Prasīts |
-| Zīmējumi saprotami, moderni, atbilstoši materiāliem | Būvē |
+| Pirms pozīcijas dalībniekam interaktīvs saturs (ne dokumenti): 4 drošības likumi, precīzas šaušanas pamatprincipi, komandas un darbības šautuvē; tas pats individuālajā profilā | Uzbūvēts zarā `claude/project-thread-b34ioo` (maketi apstiprināti); testa vidē vēl nav |
+| Kļūdu analīzes algoritms pēc trāpījumu grupas, sākot no 3 trāpījumiem, ar skaidrojumu un ieteikumu | Uzbūvēts (turpat); pārbaudīts ar imitētu kameru |
+| Analīze pašā rezultātā uzreiz pēc sērijas, dalībniekam un vadītājam | Uzbūvēts (turpat) |
+| Analīze arī apmācībā | Uzbūvēts (kļūdu atpazīšanas solis) |
+| Zīmējumi saprotami, moderni, atbilstoši materiāliem; katra pozīcija savā ekrānā; elpošanas pauzes skaidrojums | Uzbūvēts pēc apstiprinātajiem maketiem |
 
