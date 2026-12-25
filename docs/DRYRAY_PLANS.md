@@ -192,3 +192,14 @@ Jānim ir projektors un aizsargbrilles; pārbaude uz projektora vēl nav notikus
 - Dokumentāciju atjauno pēc katra posma, lai darbu var pārņemt cits; dublējošus dokumentus neveido.
 - Apvieno tikai pēc Jāņa vārda un zaļām pārbaudēm.
 - Imitētu testu nedrīkst saukt par fiziskas lāzera uztveršanas pārbaudi.
+
+### Apmācība pirms pozīcijas un kļūdu analīze (2026-12-25)
+
+| Prasība | Stāvoklis |
+|---|---|
+| Pirms pozīcijas dalībniekam interaktīvs saturs (ne dokumenti): 4 drošības likumi, precīzas šaušanas pamatprincipi, komandas un darbības šautuvē; tas pats individuālajā profilā | Būvē (maketi nosūtīti) |
+| Kļūdu analīzes algoritms pēc trāpījumu grupas | Būvē (zarā `claude/project-thread-b34ioo`) |
+| Analīze pašā rezultātā uzreiz pēc sērijas, dalībniekam un vadītājam | Būvē (turpat) |
+| Analīze arī apmācībā | Prasīts |
+| Zīmējumi saprotami, moderni, atbilstoši materiāliem | Būvē |
+
