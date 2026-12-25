@@ -49,9 +49,10 @@ export function clearResults(now = Date.now()) {
 }
 
 // set: kopā sāktās sērijas; name un groupName tikai nodarbībā (paliek ierīcē).
-// entry: { exercise, participant, group, distance, set, name, groupName, shots: [{ u, v, score, time }] }
+// event, eventName: nodarbība, kurā sērija šauta (dalībnieka telefonā), lai vēsturi var dalīt pa nodarbībām.
+// entry: { exercise, participant, group, distance, set, name, groupName, event, eventName, shots: [{ u, v, score, time }] }
 // Ja rezultātu glabāšana privātuma iestatījumos ir izslēgta, neko neraksta.
-export function addResult({ exercise, participant, group = false, distance = null, set = '', name = '', groupName = '', shots }, now = Date.now()) {
+export function addResult({ exercise, participant, group = false, distance = null, set = '', name = '', groupName = '', event = '', eventName = '', shots }, now = Date.now()) {
   const data = read();
   const record = {
     eventId: newId(),
@@ -64,6 +65,8 @@ export function addResult({ exercise, participant, group = false, distance = nul
     ...(set ? { set } : {}),
     ...(name ? { name } : {}),
     ...(groupName ? { groupName } : {}),
+    ...(event ? { event } : {}),
+    ...(eventName ? { eventName } : {}),
     total: shots.reduce((s, x) => s + x.score, 0),
     shots: shots.map((s) => ({ u: s.u, v: s.v, score: s.score, time: s.time }))
   };

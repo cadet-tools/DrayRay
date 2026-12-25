@@ -7,17 +7,18 @@ import { csvCell } from './history.js';
 import { RELAY_URL } from '../connect/config.js';
 import { newSecret } from '../connect/pairing.js';
 import { FIELDS_MAX, KEEP_DAYS, LABEL_MAX, OPTIONS, PROFILE_MAX, VALUE_MAX, cleanFields, cleanPerson, expired, fullName, loadPeople, savePeople } from '../data/people.js';
-import { approve, currentLesson, draw, eligible, endLesson, forget, isConnected, laneNames, loadQueue, onLessonChange, openLesson, queueActions, reject, syncQueue } from './lesson.js';
+import { approve, currentLesson, draw, eligible, endLesson, forget, isConnected, laneNames, loadQueue, onLessonChange, newLesson, openLesson, formData, queueActions, reject, syncQueue } from './lesson.js';
 import { MAX_SERIES } from './queue.js';
+import { confirmAction } from '../ui.js';
+import { showCode } from '../connect/shortcode.js';
 import { button, qr, status, text } from './connectUi.js';
 
 const OPTION_TEXT = {
   register: 'reg.optRegister', presence: 'reg.optPresence', approval: 'reg.optApproval', liveView: 'reg.optLive',
-  results: 'reg.optResults', confirm: 'reg.optConfirm', duration: 'reg.optDuration', fullscreen: 'reg.optFullscreen', awake: 'reg.optAwake'
+  results: 'reg.optResults', afterSeries: 'reg.optAfterSeries', confirm: 'reg.optConfirm', duration: 'reg.optDuration', fullscreen: 'reg.optFullscreen', awake: 'reg.optAwake'
 };
 
-const b64 = (s) => btoa(String.fromCharCode(...new TextEncoder().encode(s))).replaceAll('+', '-').replaceAll('/', '_').replace(/=+$/, '');
-export const lessonUrl = (lesson) => `${location.origin}${location.pathname}#/savienot/p/${lesson.secret}/${b64(JSON.stringify({ f: loadPeople().fields, g: loadPeople().group }))}`;
+export const lessonUrl = (lesson) => `${location.origin}${location.pathname}#/savienot/p/${lesson.secret}/${formData()}`;
 
 const clockText = (ms) => {
   const s = Math.max(0, Math.floor(ms / 1000));
@@ -29,15 +30,65 @@ setInterval(() => {
   if (lesson && node) node.textContent = clockText(Date.now() - lesson.started);
 }, 500);
 
+// Īsais kods ar adresi, ko ieraksta ar roku, ja telefona kamera nestrādā.
+const shortCode = (lesson) => h('div', { class: 'reg-code' }, text('reg.codeHow', 'span'),
+  h('span', { class: 'reg-code-url' }, `${location.host}${location.pathname.replace(/index\.html$/, '')}#/kods`), h('b', {}, showCode(lesson.code)));
+
+// Tas pats QR un kods atsevišķā logā, ko pārvelk uz otru ekrānu vai projektoru. Logu zīmē šī lapa,
+// tāpēc tajā neielādē otru programmas kopiju.
+let screenWin = null;
+function fillScreen() {
+  if (!screenWin || screenWin.closed) { screenWin = null; return; }
+  const lesson = currentLesson(), body = screenWin.document.body;
+  const key = lesson ? `${lessonUrl(lesson)}|${lesson.code}|${document.documentElement.lang}` : `off|${document.documentElement.lang}`;
+  if (body.dataset.key === key) return;
+  body.dataset.key = key;
+  body.replaceChildren(...screenView(lesson));
+}
+// Logo augšā, QR pa kreisi, soļi un īsais kods pa labi, kājene apakšā: tas pats dizains, kas programmā.
+function screenView(lesson) {
+  const top = h('header', { class: 'qs-top' }, h('img', { src: new URL('./assets/dryray-logo.png', location.href).href, alt: 'DRYRAY' }));
+  const foot = h('footer', { class: 'qs-foot' }, 'CADET.LV · DRYRAY');
+  if (!lesson) return [top, h('main', { class: 'qs-main off' }, text('reg.closed', 'h1')), foot];
+  const { group } = loadPeople();
+  const step = (no, key) => h('li', {}, h('b', {}, no), text(key, 'span'));
+  return [top, h('main', { class: 'qs-main' },
+    h('div', { class: 'qs-qr' }, qr(lessonUrl(lesson))),
+    h('div', { class: 'qs-info' }, text('reg.screenTitle', 'h1'), group ? h('p', { class: 'qs-group' }, group) : '',
+      h('ol', { class: 'qs-steps' }, step('1', 'reg.screenStep1'), step('2', 'reg.screenStep2'), step('3', 'reg.screenStep3')),
+      shortCode(lesson))), foot];
+}
+function openScreen() {
+  screenWin = window.open('', 'dryray-qr', 'popup,width=760,height=900');
+  if (!screenWin) return;
+  const doc = screenWin.document;
+  doc.title = 'DRYRAY QR';
+  // Stilus ieliek kā tekstu: tie strādā uzreiz un arī bez interneta. Fontu adreses paliek attiecībā pret stila failu.
+  const css = [...document.styleSheets].map((sheet) => [...sheet.cssRules].map((r) => r.cssText).join('\n')
+    .replace(/url\("([^")]+)"\)/g, (m, u) => `url("${new URL(u, sheet.href || location.href).href}")`)).join('\n');
+  const style = doc.createElement('style');
+  style.textContent = css;
+  doc.head.replaceChildren(style);
+  doc.body.className = 'qr-screen';
+  delete doc.body.dataset.key;
+  fillScreen();
+  screenWin.focus();
+}
+setInterval(fillScreen, 1000);
+
 function drawQr() {
   const lesson = currentLesson(), body = el('regBody');
   if (!el('regDlg').open || !lesson) return;
   const { list } = loadPeople();
   let count = body.querySelector('.reg-count');
-  if (body.dataset.url !== lessonUrl(lesson)) {
+  if (body.dataset.url !== lessonUrl(lesson) || body.dataset.code !== lesson.code) {
     body.dataset.url = lessonUrl(lesson);
+    body.dataset.code = lesson.code;
+    const short = shortCode(lesson);
+    const wide = button('reg.newWindow', openScreen);
+    wide.id = 'regWindow';
     count = h('p', { class: 'reg-count', role: 'status' });
-    body.replaceChildren(status('reg.scan'), qr(body.dataset.url), h('details', {}, text('conn.address', 'summary'), h('code', { class: 'conn-url' }, body.dataset.url)),
+    body.replaceChildren(status('reg.scan'), qr(body.dataset.url), short, wide, h('details', {}, text('conn.address', 'summary'), h('code', { class: 'conn-url' }, body.dataset.url)),
       copyButton(body.dataset.url), count, h('ul', { class: 'reg-latest' }), text('reg.keepOpen', 'small'));
   }
   put(count, 'reg.count', { n: list.length });
@@ -151,8 +202,18 @@ export function registrationPanel({ onNames, shiftSize }) {
     const parts = [text('reg.hint', 'p', { class: 'hint' })];
     if (o.register) {
       const group = textInput(data.group, LABEL_MAX, { id: 'regGroup' });
-      group.addEventListener('change', () => change((d) => { d.group = group.value.trim(); }));
+      group.addEventListener('change', async () => {
+        const value = group.value.trim();
+        if (value === loadPeople().group) return;
+        // Notiekošu rindu vai savienotus telefonus bez apstiprinājuma nepārtrauc.
+        const busy = currentLesson() && (loadQueue() || loadPeople().list.some((p) => isConnected(p.id)));
+        if (busy && !(await confirmAction({ title: 'reg.groupTitle', text: 'reg.groupText', ok: 'reg.groupOk' }))) { drawn = ''; render(); return; }
+        change((d) => { d.group = value; });
+        newLesson();
+        render();
+      });
       parts.push(field('reg.group', group));
+      if (lesson) parts.push(text('reg.groupHint', 'p', { class: 'hint' }));
       const open = button(lesson ? 'reg.showQr' : 'reg.open', showQr, 'go');
       open.id = 'regOpen';
       parts.push(open);
@@ -208,12 +269,13 @@ export function registrationPanel({ onNames, shiftSize }) {
       const chips = [
         expired(p, data.keepDays) ? chip('reg.expired', 'reg-old') : null,
         lesson && isConnected(p.id) ? chip('reg.online', 'ok') : null,
-        lesson && o.presence ? chip(p.present ? 'reg.present' : 'reg.absent', p.present ? 'ok' : 'wait') : null,
+        lesson && o.presence && !p.past ? chip(p.present ? 'reg.present' : 'reg.absent', p.present ? 'ok' : 'wait') : null,
         lesson && o.approval && p.approved ? chip('reg.approved', 'ok') : null,
-        lesson && !p.manual ? chip(p.safe ? 'reg.safe' : 'reg.unsafe', p.safe ? 'ok' : 'wait') : null,
-        p.manual ? chip('reg.manual', '') : null
+        lesson && !p.manual && !p.past ? chip(p.safe ? 'reg.safe' : 'reg.unsafe', p.safe ? 'ok' : 'wait') : null,
+        p.manual ? chip('reg.manual', '') : null,
+        lesson && p.past ? chip('reg.past', '') : null
       ].filter(Boolean);
-      const needsApproval = lesson && o.approval && !p.approved;
+      const needsApproval = lesson && o.approval && !p.approved && !p.past;
       return h('li', {},
         h('div', { class: 'reg-who' }, h('b', {}, fullName(p)), details ? h('span', {}, details) : null, chips.length ? h('div', { class: 'reg-chips' }, ...chips) : null),
         needsApproval ? button('reg.approve', () => { approve(p.id); render(); }, 'go') : null,
@@ -224,7 +286,7 @@ export function registrationPanel({ onNames, shiftSize }) {
     if (editing === 'new') rows.push(editor({ id: newSecret().slice(0, 22), name: '', surname: '', values: {}, time: Date.now() }));
 
     const title = h('p', { class: 'reg-count' });
-    const waiting = lesson && o.approval ? data.list.filter((p) => !p.approved) : [];
+    const waiting = lesson && o.approval ? data.list.filter((p) => !p.approved && !p.past) : [];
     put(title, 'reg.count', { n: data.list.length });
     if (data.list.length) parts.push(title);
     if (rows.length) parts.push(h('ul', { class: 'reg-list' }, ...rows));
@@ -287,7 +349,7 @@ export function registrationPanel({ onNames, shiftSize }) {
     box.replaceChildren(...parts);
   };
 
-  onLessonChange(() => { render(); drawQr(); });
+  onLessonChange(() => { render(); drawQr(); fillScreen(); });
   setInterval(() => { if (el('regBox').offsetParent) render(); }, 1000);
   el('regClose').addEventListener('click', () => el('regDlg').close());
   el('regDlg').addEventListener('close', () => { el('regBody').replaceChildren(); });

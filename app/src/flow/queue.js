@@ -89,6 +89,13 @@ export const removeFromQueue = (id, noPhone) => change((q) => {
   if (i >= 0) q.lanes[i] = null;
 }, noPhone);
 
+// Piedalās vēlreiz: visu izpildījušais nostājas rindas galā.
+export const rejoinQueue = (id, noPhone) => change((q) => {
+  if (!(q.done[id] >= q.passes) || laneOf(q, id) >= 0 || q.queue.includes(id)) return;
+  q.done[id] = 0;
+  q.queue.push(id);
+}, noPhone);
+
 // Kur dalībnieks ir: pozīcijā, rindā vai visu izpildījis.
 export function placeOf(id) {
   const q = loadQueue();

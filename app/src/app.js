@@ -653,7 +653,7 @@ el('boot').remove();
 // Animācija tikai, atverot sākuma adresi. Tieša saite uz sadaļu atveras uzreiz.
 onConnectChange(() => { if (screen === 'info' && currentRoute() === 'savienot') renderPage('savienot'); });
 // Dalībnieks, kas noskenējis nodarbības QR, arī redz sākuma animāciju.
-const joining = location.hash.startsWith('#/savienot/p/');
+const joining = location.hash.startsWith('#/savienot/p/') || location.hash === '#/kods';
 takeCode();
 const fromStart = ['', 'kas'].includes(currentRoute());
 history.replaceState(history.state?.step ? history.state : null, '', location.href);

@@ -33,10 +33,11 @@ export const TYPES = {
     elapsed: within(0, 1e7), duration: (v) => typeof v === 'boolean', fullscreen: (v) => typeof v === 'boolean', awake: (v) => typeof v === 'boolean'
   } },
   // Dalībnieka darbība: esmu klāt, izlasīju drošības noteikumus, esmu pozīcijā, atstāju pozīciju.
-  here: { reliable: true, fields: { targetId: isId, what: oneOf('presence', 'safety', 'position', 'left') } },
+  here: { reliable: true, fields: { targetId: isId, what: oneOf('presence', 'safety', 'position', 'left', 'again') } },
   board: { reliable: false, fields: {
     targetId: isId, state: oneOf(...STATION_STATES), n: within(1, 99), ex: (v) => typeof v === 'string' && v.length <= 20, name: (v) => typeof v === 'string' && v.length <= 60,
-    scored: (v) => typeof v === 'boolean', count: within(0, 1000), total: within(0, 10000), best: within(0, 10), of: within(0, 1000),
+    // hidden: vadītājs rezultātu rāda tikai pēc sērijas.
+    hidden: (v) => v === undefined || typeof v === 'boolean', scored: (v) => typeof v === 'boolean', count: within(0, 1000), total: within(0, 10000), best: within(0, 10), of: within(0, 1000),
     // call: atskaites cipars vai „fire”; elapsed: sekundes kopš starta.
     call: (v) => typeof v === 'string' && /^(\d{1,2}|fire)?$/.test(v), elapsed: within(0, 1e6),
     shots: (v) => Array.isArray(v) && v.length <= BOARD_MAX && v.every(shot),
