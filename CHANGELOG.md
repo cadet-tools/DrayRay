@@ -2,6 +2,15 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
+## [0.33.1] – 2026-12-25
+
+### Mainīts
+
+- Kājene: CADET.LV · DRYRAY, versija, saziņa, saites uz informācijas lapām un viens paziņojums, ka rīks ir izstrādē. Autora vārda programmā vairs nav.
+- „Par DRYRAY” blokos; privātuma politika atbilstoši tam, ko programma glabā un sūta (arī QR pieteikšanās, dalībnieka telefons, starpnieks); palīdzība, noteikumi, piekļuve un demonstrācija bez izstrādes tekstiem.
+- Īpašnieks, gadi un e-pasts vienuviet (`app/src/content/info.js`); CLAUDE.md noteikums informāciju atjaunot līdz ar izmaiņām.
+- Uztveršana nav mainīta.
+
 ## [0.33.0] – 2026-12-25
 
 ### Mainīts

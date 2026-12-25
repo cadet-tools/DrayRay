@@ -172,9 +172,8 @@ const G = {
     const p = await open(b, 'iestatijumi');
     const version = require('fs').readFileSync(`${__dirname}/../../app/src/version.js`, 'utf8').match(/APP_VERSION = '([^']+)'/)[1];
     const foot = await text(p, '#foot');
-    ok('kājenē nosaukums, versija un autors', /DRYRAY/.test(foot) && foot.includes(`v${version}`) && /© 2025–2026 Jānis Eglis/.test(foot), foot);
-    // Kājenē vairs nav saišu; tās ir sadaļā „Par DRYRAY”.
-    ok('kājenē nav saišu', !(await p.$('#foot a')));
+    ok('kājenē īpašnieks, versija, saziņa un izstrādes paziņojums, bez autora vārda', /© 2025–2026 CADET\.LV · DRYRAY/.test(foot) && foot.includes(`v${version}`) && foot.includes('cadet.latvia@gmail.com') && /vēl nav gatavs lietošanai/.test(foot) && !/Eglis/.test(foot), foot);
+    ok('kājenes saites uz informācijas lapām', (await p.$$eval('#foot a[data-route]', (l) => l.map((a) => a.dataset.route))).join() === 'par,atbalsts,privatums,noteikumi');
     await p.evaluate(() => { location.hash = '#/par'; }); await page(p, 'par');
     for (const r of ['privatums', 'noteikumi', 'instrukcija', 'demo']) {
       await p.click(`#infoBody a[href="#/${r}"]`); await page(p, r);

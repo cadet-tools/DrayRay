@@ -75,6 +75,7 @@
 | 2026-12-24 | Cloudflare kontam ir maksas plāns | Jāņa lēmums | Jānis |
 | 2026-12-24 | Rezultātu vēsturei nav skaita ierobežojuma un automātiskas dzēšanas; CSV eksports; pilnu krātuvi pasaka lietotājam | L3; bez klusas vēstures zaudēšanas | Izstrāde |
 | 2026-12-24 | Identisku kodu (vienāds git koks) pēc apvienošanas otrreiz nepārbauda; pārbaužu apjoms nemainās | Jāņa lēmums par dublēšanu | Izstrāde |
+| 2026-12-25 | Programmā nerāda autora vārdu (CADET.LV · DRYRAY, cadet.latvia@gmail.com); par izstrādi ir viens paziņojums; informācijas lapas atjauno līdz ar faktiem | Jāņa prasība | Jānis |
 
 ## Neatrisinātie jautājumi
 

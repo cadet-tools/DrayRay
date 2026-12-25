@@ -25,6 +25,8 @@ const TEXTS = {
   'camera.default': ['Noklusējuma kamera', 'Default camera'],
 
   // --- Augšējā josla, sānu izvēlne, kājene un BOOT ---
+  'foot.notice': ['DRYRAY ir izstrādē un vēl nav gatavs lietošanai.', 'DRYRAY is in development and not yet ready for use.'],
+  'foot.links': ['Informācija', 'Information'],
   'nav.menu': ['Izvēlne', 'Menu'],
   'nav.homeLogo': ['DRYRAY: uz sākumu', 'DRYRAY: go to start'],
   'nav.profile': ['Lietotāja profils', 'User profile'],
@@ -276,8 +278,8 @@ const TEXTS = {
   'nav.progress': ['Mans progress', 'My progress'],
   'nav.rezultati': ['Rezultāti', 'Results'],
   'hist.open': ['Vēsture', 'History'],
-  'hist.local': ['Sērijas glabājas tikai šajā ierīcē un pārlūkā; dalībnieka vārds tikai nodarbībās, kur to ievadīja. Sinhronizācija ar Google kontu vēl nav ieviesta.', 'Series are kept only in this browser on this device; a participant name only for lessons where it was entered. Sync with a Google account is not built yet.'],
-  'hist.unverified': ['Uztveršana vēl nav pārbaudīta ar aprīkojumu. Brīvā trenēšanās bez punktiem netiek saglabāta.', 'Detection has not yet been verified with equipment. Free practice without points is not saved.'],
+  'hist.local': ['Sērijas glabājas tikai šajā ierīcē un pārlūkā; dalībnieka vārds tikai nodarbībās, kur to ievadīja.', 'Series are kept only in this browser on this device; a participant name only for lessons where it was entered.'],
+  'hist.unverified': ['Brīvā trenēšanās bez punktiem netiek saglabāta.', 'Free practice without points is not saved.'],
   'hist.off': ['Rezultātu saglabāšana ir izslēgta.', 'Saving results is turned off.'],
   'hist.empty': ['Vēl nav nevienas saglabātas sērijas. Pabeidz treniņu, un tas parādīsies šeit.', 'No saved series yet. Finish a training series and it will appear here.'],
   'hist.best': ['Labākie rezultāti', 'Best results'],
