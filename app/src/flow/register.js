@@ -15,21 +15,10 @@ import { button, qr, status, text } from './connectUi.js';
 
 const OPTION_TEXT = {
   register: 'reg.optRegister', presence: 'reg.optPresence', approval: 'reg.optApproval', liveView: 'reg.optLive',
-  results: 'reg.optResults', afterSeries: 'reg.optAfterSeries', confirm: 'reg.optConfirm', duration: 'reg.optDuration', fullscreen: 'reg.optFullscreen', awake: 'reg.optAwake'
+  results: 'reg.optResults', afterSeries: 'reg.optAfterSeries', confirm: 'reg.optConfirm', fullscreen: 'reg.optFullscreen', awake: 'reg.optAwake'
 };
 
 export const lessonUrl = (lesson) => `${location.origin}${location.pathname}#/savienot/p/${lesson.secret}/${formData()}`;
-
-// Līdz stundai minūtes un sekundes; ilgāk stundas un minūtes, lai nerodas „237:39”.
-const clockText = (ms) => {
-  const s = Math.max(0, Math.floor(ms / 1000)), two = (n) => String(n).padStart(2, '0');
-  return s < 3600 ? `${Math.floor(s / 60)}:${two(s % 60)}` : `${Math.floor(s / 3600)} h ${two(Math.floor(s / 60) % 60)} min`;
-};
-setInterval(() => {
-  const lesson = currentLesson();
-  const node = document.querySelector('.reg-duration');
-  if (lesson && node) node.textContent = clockText(Date.now() - lesson.started);
-}, 500);
 
 // Īsais kods ar adresi, ko ieraksta ar roku, ja telefona kamera nestrādā.
 const shortCode = (lesson) => h('div', { class: 'reg-code' }, text('reg.codeHow', 'span'),
@@ -207,8 +196,7 @@ export function registrationPanel({ onNames, shiftSize }) {
     // Nodarbības kartīte: stāvoklis, grupa un abas darbības vienuviet.
     const card = [];
     if (lesson) {
-      card.push(h('div', { class: 'les-status' }, h('i', { 'aria-hidden': 'true' }), text('reg.running', 'span'),
-        o.duration ? h('b', { class: 'reg-duration' }, clockText(Date.now() - lesson.started)) : null));
+      card.push(h('div', { class: 'les-status' }, h('i', { 'aria-hidden': 'true' }), text('reg.running', 'span')));
     }
     const actions_ = [];
     if (o.register) {

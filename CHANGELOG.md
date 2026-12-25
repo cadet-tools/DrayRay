@@ -2,11 +2,21 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
-## [0.40.1] – 2026-12-25
+## [0.41.1] – 2026-12-25
 
 ### Labots
 
 - Rezultātu ekrāns testa vidē un demonstrācijā rādīja „404”: lapa `results.html` netika likta būvē. Ja lapa neatveras, logs aizveras ar paziņojumu, nevis atkārtoti rāda „Negaidīta kļūda”.
+
+## [0.41.0] – 2026-12-25
+
+### Labots
+
+- Paziņojumu logā „Atvērt visu sarakstu” un „Aizvērt” datorā ir vienā rindā.
+
+### Izņemts
+
+- Nodarbības laika skaitītājs vadītāja ekrānā un dalībnieku telefonos, arī tā iestatījums (Jāņa lēmums: nekas no tā nebija atkarīgs).
 
 ## [0.40.0] – 2026-12-25
 

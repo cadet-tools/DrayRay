@@ -26,7 +26,7 @@ export function cleanPerson(raw, fields) {
 }
 
 // Vadītāja nodarbības iespējas; izslēgtas dalībnieka telefonā neveido ekrānu.
-export const OPTIONS = { register: true, presence: false, approval: true, confirm: false, liveView: true, afterSeries: true, results: true, duration: true, fullscreen: true, awake: true };
+export const OPTIONS = { register: true, presence: false, approval: true, confirm: false, liveView: true, afterSeries: true, results: true, fullscreen: true, awake: true };
 export const cleanOptions = (raw) => Object.fromEntries(Object.entries(OPTIONS).map(([k, v]) => [k, typeof raw?.[k] === 'boolean' ? raw[k] : v]));
 export const PROFILE_MAX = 40;
 const OPTIONS_V = 2;
