@@ -219,6 +219,12 @@ Author: Jānis Eglis. © 2025–2026 Jānis Eglis. All rights reserved. Third-pa
 3. “Fill windows with next” assigns positions; each phone shows its position, and the target and results during a series.
 4. “End the lesson” closes the lesson on all phones.
 
-**Lesson flow:** pick the exercise (shots per series) in step 1; in step 2 pick positions, series and turns and show the QR code. Admit participants from the list or the bell. They read the safety rules on their phones. Press **Draw and call**: phones show the place in line, “You are next” and the position to go to. When they press “I am in position”, press **Allow** (can be switched off). Start with **Start all** or each window separately. After the last series the phone says “Leave the position” and the next person is called. **Skip** or **Remove** a no-show; reorder the queue with the arrows. For a participant without a phone use **Add a participant**, then **Free the position**.
+**Lesson flow:** pick the exercise (shots per series) in step 1; in step 2 pick positions, series and turns and show the QR code. Admit participants from the list or the bell. They read the safety rules on their phones. Press **Draw and call**: phones show the place in line, “You are next” and the position to go to. If “allow in position” is switched on in the settings, press **Allow** after “I am in position”. Start with **Start all** or each window separately. After the last series the phone says “Leave the position” and the next person is called. **Skip** or **Remove** a no-show; reorder the queue with the arrows. For a participant without a phone use **Add a participant**, then **Free the position**.
 
 Keep the leader's page open during the lesson. Under “Lesson settings” presence and leader approval are on and can be switched off, as can other features; you can change the form fields (“Class / course” by default), set a storage period and save a profile. You can also add participants by hand, edit, delete and download the list. Data is stored only in the leader's browser.
+
+- **Camera does not work:** under the QR code there is the address `…/#/kods` and a 6-character code. The participant opens the address and types the code (it lasts about 10 minutes; the screen always shows the valid one).
+- **Second screen:** “Open in a new window” opens the QR code in its own window that can be moved to a monitor or projector.
+- **Another group:** changing the group name starts a new lesson with a new code. Someone who has finished can press “Take part again”.
+- **Results on the phone:** with “sees hits only after the series” on, only the shot count shows during a series. Tap a series in the history to open it.
+- Phone sounds start after the first tap; iPhone silent mode may mute them.

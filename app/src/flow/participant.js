@@ -13,6 +13,8 @@ import { createLink } from '../connect/link.js';
 import { VALUE_MAX, cleanFields, cleanPerson } from '../data/people.js';
 import { boardScreen } from './boards.js';
 import { button, participantShell, status, text } from './connectUi.js';
+import { askByCode, cleanCode } from '../connect/shortcode.js';
+import { armSounds, signalCall, signalCount, signalDone, signalFire, signalStop } from './sounds.js';
 
 const CODE = /^#\/savienot\/p\/([A-Za-z0-9_-]{43})\/([A-Za-z0-9_-]{0,400})$/;
 const KEY = 'dryray_me_v1';
@@ -33,9 +35,11 @@ let me = stored();                 // { secret, fields, id, name, surname, value
 let step = me?.joined ? 'joined' : 'idle';
 let lesson = null, board = null, since = 0, started = 0;
 let link = null, abort = null, retry = null, lock = null, run = 0;
+let halted = false;                // vadītājs pārtrauca atskaiti
+let codeState = { busy: false, error: '', value: '', failed: 0, until: 0 };
 let changed = () => {};
 export const onParticipantChange = (fn) => { changed = fn; };
-export const hasParticipant = () => me !== null;
+export const hasParticipant = () => me !== null || step === 'code';
 const set = (next) => { step = next; changed(); };
 const finished = () => lesson?.step === 'finished';
 const out = () => ['rejected', 'excluded'].includes(lesson?.step);
@@ -56,24 +60,38 @@ function release() {
   link?.close(); link = null;
 }
 
+// Nodarbības QR kods vai adrese īsā koda ierakstīšanai.
 export function takeRegisterCode() {
+  if (location.hash === '#/kods') {
+    history.replaceState(history.state, '', '#/savienot');
+    armSounds();
+    step = 'code';
+    codeState = { ...codeState, busy: false, error: '' };
+    return true;
+  }
   const m = location.hash.match(CODE);
   if (!m) return false;
   history.replaceState(history.state, '', '#/savienot');
+  enter(m[1], m[2]);
+  return true;
+}
+
+// Cita nodarbība vai beigta nodarbība sākas ar anketu (vārds jau ierakstīts). Ja dalībnieks visu izpildījis
+// un noskenē kodu vēlreiz, viņš nostājas rindas galā.
+function enter(secret, data) {
   release();
   let fields = [], group = '';
   try {
-    const form = JSON.parse(unb64(m[2]));
+    const form = JSON.parse(unb64(data));
     fields = cleanFields(Array.isArray(form) ? form : form.f);
     group = typeof form.g === 'string' ? form.g.slice(0, VALUE_MAX) : '';
   } catch (_) { /* bojāta adrese: tikai vārds un uzvārds */ }
   const old = me || stored();
-  const same = old?.secret === m[1];
-  me = { secret: m[1], fields, group, id: same ? old.id : newSecret().slice(0, 22), name: old?.name || '', surname: old?.surname || '', values: old?.values || {}, joined: same && !!old.joined };
-  lesson = null; board = null;
+  const same = old?.secret === secret && !old.ended;
+  me = { secret, fields, group, id: old?.id || newSecret().slice(0, 22), name: old?.name || '', surname: old?.surname || '', values: old?.values || {}, saved: old?.saved, joined: same && !!old.joined, again: same && !!old.completed };
+  lesson = null; board = null; halted = false;
   step = me.joined ? 'joined' : 'idle';
   if (me.joined) join();
-  return true;
 }
 
 function leave() {
@@ -129,14 +147,21 @@ async function join() {
           // Pēc pārlādes pieteikumu no jauna nesūta.
           if (out()) { me.joined = false; keep(); }
           started = Date.now() - msg.elapsed * 1000;
-          if (!['seated', 'leave'].includes(msg.step)) board = null;
-          if (['next', 'goto'].includes(msg.step) && msg.step !== previous) navigator.vibrate?.(300);
+          if (!['seated', 'leave'].includes(msg.step)) { board = null; halted = false; }
+          if (['next', 'goto'].includes(msg.step) && msg.step !== previous) signalCall();
+          if (msg.step === 'complete' && previous !== 'complete') signalDone();
+          if (msg.step === 'complete') me.completed = true; else if (!['finished', 'waiting'].includes(msg.step)) me.completed = false;
+          if (msg.step === 'complete' && me.again) { link.send('here', { targetId: TARGET, what: 'again' }); me.completed = false; }
+          me.again = false;
+          if (msg.step === 'finished') me.ended = true;
+          keep();
           wake();
           if (!same) changed();
         }
         if (msg.type === 'board') {
           const key = (m) => JSON.stringify({ ...m, eventId: 0, t: 0, elapsed: 0 });
           const same = board && key(msg) === key(board);
+          signals(board, msg);
           board = msg;
           keepSeries(msg);
           since = performance.now() - msg.elapsed * 1000;
@@ -151,6 +176,19 @@ async function join() {
     if (first) { set(['gone', 'used'].includes(e.code) ? 'gone' : 'failed'); return; }
     lost(mine);
   }
+}
+
+// Skaņas pēc tā, kas mainījies: atskaite, „Uguni”, apturēšana, sērijas beigas.
+function signals(before, now) {
+  if (now.call && now.call !== before?.call) (now.call === 'fire' ? signalFire : signalCount)();
+  if (now.state === 'running' || now.call) halted = false;
+  if (!before) return;
+  const aborted = /^\d+$/.test(before.call) && !now.call && now.state === 'ready';
+  if (aborted) halted = true;
+  const ended = now.state === 'stopped' && ['running', 'paused'].includes(before.state);
+  const early = now.of > 0 && now.count < now.of;
+  if (aborted || (now.state === 'paused' && before.state === 'running') || (ended && early)) signalStop();
+  else if (ended) signalDone();
 }
 
 const clockText = (ms) => {
@@ -197,14 +235,21 @@ function again() {
   set('idle');
 }
 
+const SAFETY = [['goggles', 'safety.goggles'], ['nobody', 'safety.people'], ['ammo', 'safety.ammo'], ['aimdown', 'safety.direction'], ['eye', 'safety.ir']];
+
 const SCREENS = {
   waiting: () => [mark('check', 'ok'), h('h1', {}, fullName()), text('me.registered', 'span', { class: 'reg-chip ok' }), groupLine(), extras() ? h('p', { class: 'p-extra big' }, extras()) : null,
     h('div', { class: 'p-box' }, mark('clock', 'wait'), text('me.waitLeader', 'b'), text('me.noNumber', 'p'))],
   presence: () => [...who(), mark('user'), text('me.presence', 'h1'), text('me.presenceHint', 'p'), button('me.confirm', tell('presence', 'approval-pending'), 'go p-wide')],
   'approval-pending': () => [mark('shield', 'wait'), text('me.waitApproval', 'h1'), text('me.sent', 'p'), ...who()],
   approval: () => [mark('shield', 'wait'), text('me.waitApproval', 'h1'), text('me.sent', 'p'), text('me.waitLeaderChip', 'span', { class: 'reg-chip wait' }), ...who()],
-  safety: () => [text('safety.title', 'h1'), h('ul', { class: 'p-safety' }, ...['safety.goggles', 'safety.people', 'safety.ammo', 'safety.direction', 'safety.ir'].map((k) => text(k, 'li'))),
-    button('me.understood', tell('safety', 'approved'), 'go p-wide')],
+  // Tas pats drošības logs ar ikonām un animāciju, ko redz vadītājs.
+  safety: () => [h('div', { class: 'safety p-safety' }, text('safety.title', 'h1'), h('ul', {}, ...SAFETY.map(([name, key]) => {
+    const item = h('li', { class: name === 'eye' ? 'ir' : null });
+    item.innerHTML = icon(name);
+    item.append(text(key, 'span'));
+    return item;
+  }))), button('me.understood', tell('safety', 'approved'), 'go p-wide')],
   approved: () => [mark('clock', 'wait'), text('me.waitTurn', 'h1'), ...who(), text('me.noNumber', 'p')],
   queued: () => [mark('clock', 'wait'), text('me.waitTurn', 'h1'), ...who(), lesson.moved ? text('me.moved', 'p', { class: 'reg-chip wait' }) : null, text('me.inLine', 'p', { class: 'p-caption' }), h('p', { class: 'p-number' }, `${lesson.ahead + 1}.`), rows(['me.ahead', String(lesson.ahead)]), passLine(), text('me.getReady', 'p')],
   next: () => [mark('user', 'ok'), text('me.next', 'h1'), h('p', { class: 'p-number' }, '1.'), ...who(), lesson.moved ? text('me.moved', 'p', { class: 'reg-chip wait' }) : null, passLine(), text('me.nextHint', 'p')],
@@ -227,12 +272,12 @@ function keepSeries(msg) {
   if (me.saved?.includes(id)) return;
   me.saved = [...(me.saved || []), id].slice(-100);
   keep();
-  addResult({ exercise: msg.ex, participant: 0, shots: msg.shots.map(([u, v, score, time]) => ({ u, v, score, time })) });
+  addResult({ exercise: msg.ex, participant: 0, event: me.secret.slice(0, 12), eventName: me.group, shots: msg.shots.map(([u, v, score, time]) => ({ u, v, score, time })) });
 }
 
 // Noslēgumā dalībnieks redz savu vēsturi ar grafikiem un atkārtojumu.
-function historyScreen(line) {
-  return participantShell([text('me.complete', 'h2'), ...historyView(false),
+function historyScreen(line, again = null) {
+  return participantShell([text('me.complete', 'h2'), again, ...historyView(false),
     h('button', { type: 'button', class: 'p-google', disabled: true }, t('me.google'), ' ', text('me.wip', 'span', { class: 'reg-chip wait' }))],
     h('div', {}, line), { fullscreen: lesson?.fullscreen !== false });
 }
@@ -246,9 +291,12 @@ function lessonScreen() {
     lesson?.duration && !finished() ? h('span', {}, text('me.duration', 'span'), h('b', { class: 'p-duration' }, clockText(Date.now() - started))) : null);
   if (inSeries) {
     const action = lesson.step === 'leave' ? h('div', {}, text('me.leavePlace', 'h2'), button('me.understood', tell('left', 'approved'), 'go p-wide'), line) : h('div', {}, seriesLine(), line);
-    return boardScreen(board, since, { live, action });
+    return boardScreen(board, since, { live, action, halted });
   }
-  if (lesson?.step === 'complete' || (lesson?.step === 'finished' && me.saved?.length)) return historyScreen(h('div', {}, line, lesson.step === 'finished' ? button('me.leave', leave, 'danger p-wide') : null));
+  if (lesson?.step === 'complete' || (lesson?.step === 'finished' && me.saved?.length)) {
+    const again = lesson.step === 'complete' && live ? button('me.joinAgain', tell('again', 'approved'), 'go p-wide') : null;
+    return historyScreen(h('div', {}, line, lesson.step === 'finished' ? button('me.leave', leave, 'danger p-wide') : null), again);
+  }
   const body = SCREENS[lesson?.step || 'waiting']();
   // Kamēr tiešā savienojuma vēl nav, to rāda ar kustīgu ikonu.
   if (!live && !finished()) body.unshift(h('div', { class: 'p-sync', role: 'status' }, mark('sync', 'sync'), text('me.syncing', 'span')));
@@ -284,12 +332,50 @@ function formScreen() {
   return participantShell([step === 'failed' ? status('reg.failed', 'bad') : null, text('reg.formTitle', 'h2'), groupLine(), form, text('reg.privacy', 'small')]);
 }
 
+// Īsais kods, ja kamera nevar noskenēt QR. Pēc vairākām kļūdām jāpagaida.
+async function useCode(value) {
+  codeState.value = value;
+  const code = cleanCode(value);
+  const fail = (error) => { codeState = { ...codeState, busy: false, error }; changed(); };
+  if (Date.now() < codeState.until) return fail('me.codeWait');
+  if (!code) return fail('me.codeBad');
+  codeState = { ...codeState, busy: true, error: '' };
+  changed();
+  try {
+    const found = await askByCode({ relay: createRelay(RELAY_URL), code });
+    if (step !== 'code') return;
+    codeState = { busy: false, error: '', value: '', failed: 0, until: 0 };
+    enter(found.secret, found.form);
+    changed();
+  } catch (e) {
+    codeState.failed += 1;
+    if (codeState.failed % 5 === 0) codeState.until = Date.now() + 30000;
+    fail(['gone', 'timeout', 'bad-code'].includes(e.code) ? 'me.codeBad' : 'conn.errNetwork');
+  }
+}
+
+function codeScreen() {
+  const input = h('input', { type: 'text', id: 'joinCode', class: 'p-code', maxlength: 9, autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false' });
+  input.value = codeState.value;
+  input.addEventListener('input', () => { codeState.value = input.value; });
+  const label = h('label', { for: 'joinCode' });
+  put(label, 'me.codeLabel');
+  const send = text('me.codeJoin', 'button', { type: 'submit', class: 'go p-wide', disabled: codeState.busy });
+  const form = h('form', { novalidate: true }, label, input, codeState.error ? text(codeState.error, 'p', { class: 'field-error', role: 'alert' }) : null,
+    codeState.busy ? status('me.connecting') : null, send);
+  form.addEventListener('submit', (e) => { e.preventDefault(); useCode(input.value); });
+  const close = () => { if (!me) { step = 'idle'; location.hash = '#/kas'; return; } step = me?.joined ? 'joined' : 'idle'; if (me && step === 'joined' && !link) join(); changed(); };
+  return participantShell([h('div', { class: 'p-center' }, mark('phone'), text('me.codeTitle', 'h1'), text('me.codeHint', 'p'), form, button('common.close', close, 'p-wide'))]);
+}
+
 let resumed = false;
 export function participantView() {
   const box = (node) => [h('div', { class: 'conn reg-form', 'data-step': step, 'data-lesson': lesson?.step || '', 'data-side': 'participant' }, node)];
   // Pēc lapas pārlādes savienojumu atjauno pats.
   if (step === 'joined' && !resumed && !link && !abort) { resumed = true; queueMicrotask(join); }
   resumed = true;
+  armSounds();
+  if (step === 'code') return box(codeScreen());
   if (step === 'sending') return box(participantShell([h('div', { class: 'p-center' }, mark('sync', 'sync'), text('me.connecting', 'h1'), status('reg.sending'))]));
   if (step === 'gone') return box(participantShell([status('conn.errCode', 'bad'), text('conn.boardHow')], button('common.close', leave)));
   if (step === 'joined') return box(lessonScreen());

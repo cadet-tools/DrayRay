@@ -43,6 +43,7 @@ body:is([data-screen=library],[data-screen=editor],[data-view=edu]) .appbar-lang
 .who-cards b{font:500 24px/1.25 var(--display);text-transform:uppercase}
 .who-cards span{color:var(--muted);font-weight:500}
 .who-account{color:var(--muted)}
+.who-code a{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;color:var(--ink)}
 .whoscreen .lang button{--edge:var(--line-2)}
 
 /* ---------- Sākumlapu šūnu gredzens (maketi 08 un 15) ---------- */
@@ -496,14 +497,42 @@ html.phone .rounds.open #roundsClose{display:inline-block}
 html.phone .rounds-table{font-size:13px}
 html.phone .rounds-table :is(th,td){padding:3px 5px}
 .history{display:grid;gap:10px;max-width:760px}
-.hist-item{border:1px solid var(--line);padding:8px 10px}
-.hist-item summary{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;cursor:pointer}
-.hist-item summary b{margin-left:auto}
+.hist-events{display:grid;gap:10px}
+.hist-event{border:1px solid var(--line)}
+.hist-event summary{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;min-height:44px;padding:10px 12px;background:var(--surface-2);border-left:4px solid var(--go);cursor:pointer}
+.hist-event summary b{font-size:17px}
+.hist-event summary small{margin-left:auto;color:var(--muted)}
+.hist-event .hist-list{padding:8px}
+.hist-list .hist-item{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:4px 12px;align-items:baseline;width:100%;text-align:left;font-weight:500}
+.hist-item b{margin-left:auto}
 .hist-when{color:var(--muted)}
 .hist-list{display:grid;gap:6px}
-.hist-body{display:flex;flex-wrap:wrap;gap:14px;margin-top:8px}
-.hist-body .dtarget{width:min(280px,100%);height:auto;aspect-ratio:1}
-.hist-body .result-table{flex:1 1 200px;width:auto;align-self:start}
+.hist-buttons{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.history #histMore{width:100%;margin-top:10px}
+.hist-view{box-sizing:border-box;width:min(900px,100vw);max-width:100vw;height:100dvh;max-height:100dvh;margin:auto;padding:calc(10px + env(safe-area-inset-top)) 12px calc(10px + env(safe-area-inset-bottom));border:0;background:var(--bg);color:var(--ink)}
+.hist-view[open]{display:flex;flex-direction:column;gap:10px}
+.hist-view::backdrop{background:rgba(0,0,0,.85)}
+.hist-bar{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+.hist-head{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;min-width:0}
+.hist-head b{font-size:28px}
+.hist-head .hist-name{flex-basis:100%;order:-1;font-weight:700}
+.hist-view .hist-close{flex:none;width:44px;min-width:44px;min-height:44px;font-size:20px}
+.hist-body{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;align-items:center;gap:12px}
+.hist-body > .dtarget{flex:none;width:min(100%,46dvh,520px);height:auto;aspect-ratio:1}
+.hist-body .result-table{flex:none;width:min(100%,520px);text-align:center}
+.hist-body .result-table :is(th,td){text-align:center}
+.hist-compare{width:100%}
+.hist-nav{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;width:min(100%,520px);margin:0 auto}
+.hist-nav .hist-replay{grid-column:1 / -1}
+.hist-nav button{min-height:48px}
+.hist-where{color:var(--muted);font-variant-numeric:tabular-nums}
+@media (orientation:landscape) and (max-height:600px){
+  .hist-body{flex-direction:row;align-items:flex-start;justify-content:center;overflow:hidden}
+  .hist-body > .dtarget{width:auto;height:100%}
+  .hist-body .result-table{width:auto;align-self:flex-start}
+  .hist-nav{grid-template-columns:auto 1fr auto 1fr;width:100%}
+  .hist-nav .hist-replay{grid-column:auto}
+}
 .history #histClear{justify-self:start}
 
 /* 0.23.0: izvēlēts šāviens, datora logo, vēsture telefonā, analīze, grupas. */
@@ -586,6 +615,34 @@ html.phone #app[data-view=group] .shooter:not(:fullscreen) .phone-link{width:32p
 .board-dlg .conn{padding:0 0 16px}
 .board-dlg .conn p{margin:0}
 .board-dlg .conn-qr{width:min(100%,300px,48dvh)}
+#regDlg .conn{display:grid;justify-items:center;gap:8px;max-height:calc(100dvh - 210px);overflow-y:auto}
+#regDlg .conn > *{max-width:100%}
+#regDlg .conn-qr{width:min(100%,280px,34dvh)}
+body.qr-screen{display:flex;flex-direction:column;height:100vh;height:100dvh;margin:0;overflow:auto;background:var(--bg);color:var(--ink)}
+.qs-top,.qs-foot{flex:none;display:flex;justify-content:center;align-items:center;padding:1.6vh 3vw}
+.qs-top{border-bottom:1px solid var(--line)}
+.qs-top img{height:clamp(36px,9vh,110px);width:auto;max-width:90vw;object-fit:contain}
+.qs-foot{border-top:1px solid var(--line);color:var(--muted);font-size:clamp(12px,2vh,18px)}
+.qs-main{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:5vw;padding:2vh 4vw}
+.qs-qr{flex:none;padding:14px;background:var(--surface-2);border:2px solid var(--brand);clip-path:polygon(22px 0,100% 0,100% calc(100% - 22px),calc(100% - 22px) 100%,0 100%,0 22px)}
+.qs-qr .conn-qr{display:block;width:min(64vh,46vw);height:auto;background:#fff}
+.qs-info{display:grid;gap:2.2vh;min-width:0;max-width:560px}
+.qs-info h1,.qs-main.off h1{margin:0;font:600 clamp(24px,6vh,64px)/1.1 var(--display);text-transform:uppercase}
+.qs-group{margin:0;color:var(--go);font-size:clamp(18px,3.4vh,34px);font-weight:700}
+.qs-steps{display:grid;gap:1.4vh;margin:0;padding:0;list-style:none}
+.qs-steps li{display:flex;align-items:center;gap:14px;padding:1.2vh 14px;background:var(--surface-2);border-left:4px solid var(--brand);font-size:clamp(15px,2.5vh,26px)}
+.qs-steps b{font:600 clamp(20px,3.4vh,36px)/1 var(--display);color:var(--brand)}
+.qr-screen .reg-code{justify-items:start;gap:.6vh;padding:1.6vh 18px;border-left:4px solid var(--go);text-align:left;font-size:clamp(13px,2vh,20px)}
+.qr-screen .reg-code-url{font-size:clamp(14px,2.2vh,22px)}
+.qr-screen .reg-code b{font-size:clamp(34px,7.5vh,80px)}
+@media (orientation:portrait){
+  .qs-main{flex-direction:column;justify-content:flex-start;gap:2vh;flex:none}
+  .qs-qr .conn-qr{width:min(76vw,36vh)}
+  .qs-info h1{font-size:clamp(24px,4vh,48px)}
+  .qs-steps li{padding-block:.8vh;font-size:clamp(14px,1.9vh,22px)}
+  .qr-screen .reg-code b{font-size:clamp(34px,5.5vh,72px)}
+  .qs-info{width:min(100%,560px)}
+}
 .board-dlg .conn button{min-width:0}
 .board-dlg .dialog-actions{justify-content:center}
 .conn-board{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;box-sizing:border-box;background:var(--bg);
@@ -602,7 +659,7 @@ html.phone #app[data-view=group] .shooter:not(:fullscreen) .phone-link{width:32p
 .board-time{font:600 20px/1 var(--text);font-variant-numeric:tabular-nums}
 .board-head h1{margin:0;font-size:20px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .board-head b{font-size:40px;line-height:1}
-.board-target{position:relative;flex:none;width:min(100%,640px,42dvh);aspect-ratio:1}
+.board-target{position:relative;flex:none;width:min(100%,640px,36dvh);aspect-ratio:1}
 .board-target .dtarget{width:100%;height:100%}
 .dtarget.inactive{filter:grayscale(1);opacity:.35}
 .board-call{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 22vmin/1 var(--head,var(--text));color:#fff;text-shadow:0 2px 12px #000;pointer-events:none}
@@ -618,6 +675,16 @@ html.phone #app[data-view=group] .shooter:not(:fullscreen) .phone-link{width:32p
 .board-table th{position:sticky;top:0;background:var(--bg);color:var(--muted);font-size:12px;font-weight:500}
 .board-table tr.hi td{background:var(--surface-2)}
 .board-table tr.miss td{color:var(--muted)}
+.p-body.over{overflow-y:auto}
+.p-body.over > *{flex-shrink:0}
+.p-body.over .board-table{flex:none;min-height:0;overflow:visible}
+.p-body.over .board-target{width:min(100%,640px,32dvh)}
+.p-foot h2{margin:0;font-size:18px;text-transform:uppercase}
+.conn .p-foot .p-wide{min-height:52px}
+.board-call.stop{font-size:17vmin;color:#ff3b30}
+.board-call.stop.brief{animation:p-fade .4s ease-in 2.6s forwards}
+@keyframes p-fade{to{opacity:0;visibility:hidden}}
+.board-wait{position:absolute;left:8px;right:8px;bottom:8px;margin:0;padding:8px 10px;background:rgba(10,13,14,.88);color:#fff;text-align:center;font-size:14px;pointer-events:none}
 .conn-full .conn-fs{position:absolute;top:calc(8px + env(safe-area-inset-top));right:8px;min-width:44px;width:44px;min-height:44px;background:rgba(10,13,14,.8)}
 .conn-full .conn-status{left:12px;transform:none}
 @media (orientation:landscape) and (max-height:600px){
@@ -754,16 +821,18 @@ html.phone #app[data-view=group] .shooter:not(:fullscreen) .phone-link{width:32p
 
 /* Dalībnieka telefona kustības: esošās krāsas un formas, tikai dzīvākas. */
 .p-top img{height:36px}
-.p-mark{position:relative}
-.p-mark::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid currentColor;opacity:0;pointer-events:none}
+.p-mark{position:relative;flex:none;display:grid;place-items:center;width:76px;height:76px;margin:8px}
+.p-mark::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid currentColor;opacity:0;pointer-events:none}
 .p-mark.ok::after{animation:p-ripple .9s ease-out .15s 2}
 .p-mark.wait::after,.p-mark:not(.ok):not(.sync)::after{animation:p-ripple 1.8s ease-out infinite}
 .p-mark.ok svg{stroke-dasharray:60;animation:p-draw .7s ease-out both}
 .p-mark.wait svg{animation:p-breathe 1.8s ease-in-out infinite}
-.p-mark.sync::after{inset:-8px;opacity:1;border-color:var(--line);border-top-color:var(--go);animation:p-spin .9s linear infinite}
+.p-mark.sync::after{opacity:1;border-color:var(--line);border-top-color:var(--go);animation:p-spin .9s linear infinite}
 .p-mark.sync svg{animation:p-spin 1.6s linear infinite}
 .p-sync{display:flex;align-items:center;gap:18px;padding:8px 12px}
-.p-sync .p-mark{transform:scale(.6);margin:-8px}
+.p-sync .p-mark{width:44px;height:44px;margin:0}
+.p-sync .p-mark .ic{width:24px;height:24px}
+.p-seats li .p-mark{width:36px;height:36px;margin:0}
 .p-center>*{animation:p-in .35s ease-out both}
 .p-center>*:nth-child(2){animation-delay:.05s}
 .p-center>*:nth-child(3){animation-delay:.1s}
@@ -772,7 +841,7 @@ html.phone #app[data-view=group] .shooter:not(:fullscreen) .phone-link{width:32p
 .p-center .p-number{animation:p-pop .5s cubic-bezier(.2,1.6,.4,1) both}
 .p-center button.go,.reg-form button.go{transition:transform .12s ease,filter .12s ease}
 .p-center button.go:active,.reg-form button.go:active{transform:scale(.97);filter:brightness(1.15)}
-.p-center button.go{animation:p-in .35s ease-out .2s both,p-glow 2s ease-in-out .8s infinite}
+.p-center button.go{animation:p-in .35s ease-out .2s both,p-sheen 2.8s ease-in-out .8s infinite;background-image:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.45) 50%,transparent 58%);background-size:250% 100%;background-repeat:no-repeat}
 .p-line .conn-status.ok i,.p-line .conn-status.wait i{animation:p-blink 1.4s ease-in-out infinite}
 .p-safety li{animation:p-in .35s ease-out both}
 .p-safety li:nth-child(2){animation-delay:.12s}
@@ -785,8 +854,28 @@ html.phone #app[data-view=group] .shooter:not(:fullscreen) .phone-link{width:32p
 @keyframes p-breathe{50%{transform:scale(1.14)}}
 @keyframes p-in{from{opacity:0;transform:translateY(10px)}}
 @keyframes p-pop{from{opacity:0;transform:scale(.5)}}
-@keyframes p-glow{50%{box-shadow:0 0 0 6px rgba(53,196,134,.25);filter:brightness(1.12)}}
+@keyframes p-sheen{0%{background-position:150% 0}55%,100%{background-position:-60% 0}}
 @keyframes p-blink{50%{opacity:.35}}
 @media (prefers-reduced-motion:reduce){.p-mark::after,.p-mark svg,.p-center>*,.p-center button.go,.p-center .p-number,.p-line i,.p-safety li{animation:none!important}}
 .p-seats .p-mark::after,.p-seats .p-mark svg{animation:none!important;opacity:1}
 .p-seats .p-mark::after{display:none}
+
+/* Izvietojums: saturs vidū, galvenā darbība apakšā pie īkšķa. */
+.p-center{justify-content:flex-start;padding-bottom:4px;box-sizing:border-box}
+.p-center > :first-child{margin-top:auto}
+.p-center > :last-child{margin-bottom:auto}
+.p-center > .p-wide:last-child{margin:auto 0 0}
+.p-center > :first-child:has(~ .p-wide:last-child){margin-top:auto}
+.p-body:has(.p-center) .p-center{flex:1 0 auto;min-height:0}
+/* Drošības noteikumi telefonā: tas pats logs ar ikonām kā vadītājam. */
+.safety.p-safety{display:grid;width:100%;max-width:460px;gap:0;padding:0;text-align:center}
+.safety.p-safety ul{margin:14px 0 0}
+.safety.p-safety li .ic{flex:none}
+/* Īsais kods. */
+.reg-code{display:grid;justify-items:center;gap:2px;margin:0;padding:10px;background:var(--surface-2);text-align:center;font-size:14px}
+.reg-code b{font:700 34px/1.2 var(--text);letter-spacing:.14em}
+.reg-code-url{overflow-wrap:anywhere;color:var(--go)}
+.conn form label[for=joinCode]{display:block;color:var(--muted)}
+.p-center form{display:grid;gap:10px;justify-items:center;width:100%;max-width:420px}
+.p-code{width:100%;box-sizing:border-box;min-height:64px;text-align:center;text-transform:uppercase;font:700 30px/1 var(--text);letter-spacing:.2em}
+@media (prefers-reduced-motion:reduce){.p-center button.go{animation:none;background-image:none}.board-call.stop.brief{animation-duration:0s}}

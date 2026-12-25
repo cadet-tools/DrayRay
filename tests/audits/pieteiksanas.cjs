@@ -45,7 +45,9 @@ const PHONE = { hasTouch: true, isMobile: true };
       await pc.click('#nextBtn');
       await pc.waitForSelector('#regOpen');
       await settings(pc);
-      ok(`${lang}: anketā klases lauks bez iestatīšanas; apstiprinājums un atļauja pozīcijā ieslēgti`, await pc.inputValue('#regFields') === (lang === 'lv' ? 'Klase / kurss' : 'Class / course') && !await pc.isChecked('#regOpt-presence') && await pc.isChecked('#regOpt-approval') && await pc.isChecked('#regOpt-confirm'));
+      ok(`${lang}: anketā klases lauks bez iestatīšanas; apstiprinājums ieslēgts, atļauja pozīcijā izslēgta, rezultāts pēc sērijas`, await pc.inputValue('#regFields') === (lang === 'lv' ? 'Klase / kurss' : 'Class / course') && !await pc.isChecked('#regOpt-presence') && await pc.isChecked('#regOpt-approval') && !await pc.isChecked('#regOpt-confirm') && await pc.isChecked('#regOpt-afterSeries'));
+      // Atļaujas ceļu pārbauda ar ieslēgtu iestatījumu.
+      await pc.check('#regOpt-confirm');
       await pc.fill('#regFields', 'Klase'); await pc.press('#regFields', 'Tab');
       await pc.fill('#regGroup', 'VAM 10.A'); await pc.press('#regGroup', 'Tab');
       await pc.click('#regOpen');
@@ -54,6 +56,11 @@ const PHONE = { hasTouch: true, isMobile: true };
       ok(`${lang}: QR kods ar anketas adresi`, /#\/savienot\/p\/[A-Za-z0-9_-]{43}\/[A-Za-z0-9_-]+$/.test(link), link);
       ok(`${lang}: logs ietilpst ekrānā`, await pc.$eval('#regDlg', (d) => { const r = d.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; }));
       await shot(pc, `pc-qr-${lang}`);
+      const [win] = await Promise.all([pc.context().waitForEvent('page'), pc.click('#regWindow')]);
+      await win.waitForSelector('.conn-qr');
+      ok(`${lang}: QR un īso kodu var atvērt atsevišķā logā`, (await win.locator('.reg-code b').textContent()).length === 7);
+      await win.setViewportSize({ width: 1366, height: 768 });
+      await win.close();
 
       // Divi telefoni noskenē vienu un to pašu kodu.
       const tel = await open(phone, link, lang, PHONE);
@@ -222,14 +229,75 @@ const PHONE = { hasTouch: true, isMobile: true };
       ok(`${lang}: vēsture ietilpst platumā`, await fits(one));
       await shot(one, `tel-history-${lang}`);
 
-      // Noslēgums.
+      // Skats: viena sērija uz visu ekrānu ar iepriekšējo, nākamo un krustiņu.
+      await one.locator('.history .hist-item').first().click();
+      await one.waitForSelector('.hist-view[open] .dtarget .dt-shot');
+      const centred = await one.$eval('.hist-view .dtarget', (e) => { const r = e.getBoundingClientRect(); return Math.abs(r.left - (innerWidth - r.right)); });
+      ok(`${lang}: atsevišķā skatā mērķis vidū`, centred <= 2, centred);
+      await shot(one, `tel-view-${lang}`);
+      await one.click('.hist-next');
+      ok(`${lang}: nākamais un iepriekšējais`, (await one.locator('.hist-where').textContent()) === '2 / 2' && await one.isDisabled('.hist-next') && !await one.isDisabled('.hist-prev'));
+      await one.click('.hist-close');
+      ok(`${lang}: krustiņš aizver skatu`, await one.locator('.hist-view').count() === 0);
+
+      // Vadītājs aptur sēriju: dalībnieks redz STOP.
+      await two.click('.p-center button.go');
+      await screen(two, 'inpos');
+      await pc.locator('.rot-lanes, .bell-count').first().waitFor({ state: 'attached' });
+      await pc.click('#bellBtn');
+      await pc.locator('.bell-list li[data-kind="position"] [data-act="allow"]').click();
+      await pc.locator('#bellDlg > button').click();
+      await screen(two, 'seated');
+      await pc.waitForFunction(() => document.querySelector('#startAllBtn:not([disabled])'), null, { timeout: 40000 });
+      await pc.click('#startAllBtn');
+      await two.waitForSelector('.board-call.fire');
+      await pc.click('#stopAllBtn');
+      await two.waitForSelector('.board-call.stop');
+      ok(`${lang}: kad vadītājs aptur, dalībnieks redz STOP`, (await two.locator('.board-bar .conn-status').textContent()).includes('STOP'));
+      await shot(two, `tel-stop-${lang}`);
+
+      // Visu izpildījušais piedalās vēlreiz.
+      await one.locator('.conn-board button.p-wide', { hasText: lang === 'lv' ? 'Piedalīties vēlreiz' : 'Take part again' }).click();
+      await one.waitForFunction(() => ['queued', 'next', 'goto'].includes(document.querySelector('.reg-form')?.dataset.lesson));
+      ok(`${lang}: pēc pabeigšanas var piedalīties vēlreiz`, true);
+
+      // Cita grupa: jauns QR, īsais kods, tas pats telefons piesakās no jauna.
       await pc.click('#backBtn');
       if (await pc.locator('#confirmDlg[open]').count()) await pc.click('#confirmOk');
       await pc.evaluate(() => { location.hash = '#/dalibnieki'; });
+      await pc.waitForSelector('#regGroup');
+      await pc.fill('#regGroup', 'VAM 11.B'); await pc.press('#regGroup', 'Tab');
+      await pc.waitForSelector('#confirmDlg[open]'); await pc.click('#confirmOk');
+      await screen(tel, 'finished');
+      await pc.click('#regOpen');
+      await pc.waitForSelector('#regBody .reg-code b');
+      const link2 = await pc.locator('#regBody .conn-url').textContent();
+      ok(`${lang}: cita grupa dod jaunu QR kodu`, link2.split('/p/')[1].slice(0, 43) !== link.split('/p/')[1].slice(0, 43));
+      const code = (await pc.locator('#regBody .reg-code b').textContent()).replace(' ', '');
+      await shot(pc, `pc-code-${lang}`);
+      await pc.click('#regClose');
+
+      await one.evaluate(() => { location.hash = '#/kods'; });
+      await one.waitForSelector('#joinCode');
+      await one.fill('#joinCode', code === 'AAAAAA' ? 'BBBBBB' : 'AAAAAA');
+      await one.click('.p-center button[type=submit]');
+      await one.waitForSelector('.p-center .field-error', { timeout: 40000 });
+      ok(`${lang}: nepareizs kods netiek pieņemts`, true);
+      await shot(one, `tel-code-${lang}`);
+      await one.fill('#joinCode', code.toLowerCase());
+      await one.click('.p-center button[type=submit]');
+      await one.waitForSelector('#regName', { timeout: 40000 });
+      ok(`${lang}: ar īso kodu atveras anketa ar jauno grupu un jau ierakstītu vārdu`, (await one.locator('.p-body').textContent()).includes('VAM 11.B') && await one.inputValue('#regName') !== '');
+      await one.click('.reg-form button[type=submit]');
+      await screen(one, 'approval');
+      ok(`${lang}: tas pats dalībnieks piesakās jaunajā nodarbībā`, true);
+      await pc.locator('.reg-list li', { has: pc.locator('button.reject') }).locator('button.go').first().click();
+
+      // Noslēgums.
       await pc.waitForSelector('.reg-lesson button');
       await pc.click('.reg-lesson button'); await pc.click('.reg-lesson button');
-      await screen(tel, 'finished'); await screen(tel2, 'finished');
-      ok(`${lang}: nodarbības beigas redz abi`, true);
+      await screen(one, 'finished');
+      ok(`${lang}: nodarbības beigas redz dalībnieki`, true);
       await shot(two, `tel-finished-${lang}`);
       await tel.locator('.conn-board button.p-wide.danger').click();
       await tel.waitForFunction(() => !document.querySelector('.reg-form'));

@@ -11,7 +11,7 @@ export function waitingItems() {
   const { options, list } = loadPeople();
   const by = new Map(list.map((p) => [p.id, p]));
   const items = [];
-  if (options.approval) for (const p of list.filter((x) => !x.approved)) items.push({ kind: 'join', id: p.id, key: 'note.join', yes: 'reg.approve', allow: () => approve(p.id), refuse: () => reject(p.id) });
+  if (options.approval) for (const p of list.filter((x) => !x.approved && !x.past)) items.push({ kind: 'join', id: p.id, key: 'note.join', yes: 'reg.approve', allow: () => approve(p.id), refuse: () => reject(p.id) });
   (loadQueue()?.lanes || []).forEach((l, i) => {
     const p = l && by.get(l.id);
     if (!p) return;
