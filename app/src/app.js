@@ -650,7 +650,7 @@ if (GOOGLE_CLIENT_ID) {
   }));
 }
 el('appVersion').textContent = `v${APP_VERSION}`;
-el('footDev').textContent = OWNER;
+el('footDev').firstElementChild.alt = OWNER;
 el('footDev').href = `mailto:${EMAIL}`;
 el('footDev').title = EMAIL;
 el('boot').remove();

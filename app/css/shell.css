@@ -47,6 +47,8 @@ button.plain:hover:not(:disabled),.sidenav button:hover:not(:disabled),.appbar .
 .foot b{color:var(--ink)}
 .foot a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;color:inherit}
 .foot a:hover{color:var(--ink)}
+.foot-dev{display:flex;align-items:center;gap:8px}
+.foot-dev img{display:block;width:auto;height:1.15em}
 .foot-end{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:0 20px;margin-left:auto}
 /* Nedēļas kopsavilkums ir „Mans progress”; kājenē paliek tikai drošības stāvoklis. */
 .foot #footStatus:not(.ok,.warn){display:none}
