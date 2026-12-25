@@ -2,6 +2,27 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
+## [0.37.0] – 2026-12-25
+
+Pēc Jāņa pārbaudes ar īstu telefonu (0.33.0). Numuri 0.34.0–0.36.0 aizņemti citos zaros.
+
+### Pievienots
+
+- Īsais 6 zīmju kods (`#/kods`), ja telefona kamera nevar noskenēt QR. Kods mainās apmēram ik pēc 9 minūtēm; starpnieka kods (`Code.gs`) nav jāmaina.
+- QR un īsais kods atsevišķā logā („Atvērt jaunā logā”) otram ekrānam vai projektoram, pēc Jāņa apstiprināta maketa.
+- Dalībnieka telefonā skaņas signāli (aicinājums, atskaite, „Uguni”, apturēšana, noslēgums) un STOP, kad vadītājs aptur.
+- Iestatījums „Dalībnieks trāpījumus redz tikai pēc sērijas” (noklusējumā ieslēgts).
+- Poga „Piedalīties vēlreiz” tam, kurš visu izpildījis.
+- Sērija atveras atsevišķā skatā ar „Iepriekšējais”, „Nākamais” un krustiņu; vēsture sadalīta pa nodarbībām un dienām.
+
+### Mainīts
+
+- Mainot grupu, sākas jauna nodarbība ar jaunu QR; tas pats telefons drīkst pieteikties no jauna. Iepriekšējās nodarbības dalībnieki sarakstā atzīmēti un neprasa uzņemšanu.
+- Atļauja katrai pozīcijai („Atļaut”) noklusējumā izslēgta. Vadītājam jāuzņem, jāizlozē un jāsāk.
+- Telefonā drošības noteikumi ar tām pašām ikonām kā vadītājam, apaļi animācijas apļi, pogām gaismas josla ēnas vietā, galvenā poga apakšā.
+- Pēc sērijas rezultātu lapa ritinās un mērķis ir mazāks; vēstures mērķis ir vidū, pogas vienā režģī.
+- Pārbaudīts tikai ar imitētu kameru, starpnieku un telefoniem.
+
 ## [0.33.0] – 2026-12-25
 
 ### Mainīts

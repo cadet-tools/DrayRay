@@ -5,10 +5,11 @@ import { ICE_SERVERS, RELAY_URL } from '../connect/config.js';
 import { createRelay } from '../connect/relay.js';
 import { guestPair, newSecret } from '../connect/pairing.js';
 import { openRegistration } from '../connect/register.js';
+import { CODE_TTL_MS, cleanCode, newCode, openCodeRoom } from '../connect/shortcode.js';
 import { createLink } from '../connect/link.js';
 import { boardOf } from './boards.js';
 import { cleanName } from '../storage.js';
-import { addToQueue, allowPosition, clearQueue, inPosition, leavePosition, loadQueue, placeOf, refusePosition, removeFromQueue, reorder, seriesDone, skipPosition, startQueue } from './queue.js';
+import { addToQueue, allowPosition, clearQueue, inPosition, leavePosition, loadQueue, placeOf, refusePosition, rejoinQueue, removeFromQueue, reorder, seriesDone, skipPosition, startQueue } from './queue.js';
 import { deviceId } from './connectUi.js';
 
 const KEY = 'dryray_lesson_v1';
@@ -19,7 +20,7 @@ const TARGET = 'm1';
 export function loadLesson() {
   try {
     const l = JSON.parse(localStorage.getItem(KEY) || 'null');
-    return l && typeof l.secret === 'string' && /^[A-Za-z0-9_-]{43}$/.test(l.secret) ? { secret: l.secret, started: Number(l.started) || Date.now(), open: !!l.open } : null;
+    return l && typeof l.secret === 'string' && /^[A-Za-z0-9_-]{43}$/.test(l.secret) ? { secret: l.secret, started: Number(l.started) || Date.now(), open: !!l.open, code: cleanCode(l.code), codeAt: Number(l.codeAt) || 0 } : null;
   } catch (_) { return null; }
 }
 const saveLesson = (l) => { try { localStorage.setItem(KEY, JSON.stringify(l)); } catch (_) { /* krātuve pilna: nodarbība paliek atmiņā */ } };
@@ -36,17 +37,31 @@ export const isConnected = (id) => links.has(id);
 
 export function openLesson() {
   if (!lesson?.open) {
-    lesson = { secret: newSecret(), started: Date.now(), open: true };
+    lesson = { secret: newSecret(), started: Date.now(), open: true, code: newCode(), codeAt: Date.now() };
     saveLesson(lesson);
     // Jauna nodarbība: klātbūtne un apstiprinājumi jāsāk no jauna.
     const data = loadPeople();
-    data.list.forEach((p) => { delete p.present; delete p.approved; delete p.safe; });
+    // Ar QR pieteiktie paliek sarakstā kā „iepriekšējā nodarbība”, līdz piesakās no jauna.
+    data.list.forEach((p) => { delete p.present; delete p.approved; delete p.safe; if (!p.manual) p.past = true; });
     savePeople(data);
     clearQueue();
     listen(lesson);
   }
   changed();
   return lesson;
+}
+
+// Anketas lauki un grupa, ko telefons saņem kopā ar QR kodu vai īso kodu.
+export const formData = () => {
+  const { fields, group } = loadPeople();
+  return btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify({ f: fields, g: group })))).replaceAll('+', '-').replaceAll('/', '_').replace(/=+$/, '');
+};
+
+// Cita grupa ir cita nodarbība: jauns QR un īsais kods, un tie paši dalībnieki drīkst pieteikties no jauna.
+export function newLesson() {
+  if (!lesson?.open) return;
+  endLesson();
+  openLesson();
 }
 
 export function endLesson() {
@@ -108,7 +123,7 @@ function disconnect(id) {
 // Rindā drīkst: pieņemtie (ja pieņemšana ieslēgta), kas izlasījuši drošības noteikumus. Bez telefona drošību instruē vadītājs.
 export function eligible() {
   const { options, list } = loadPeople();
-  return list.filter((p) => (!options.approval || p.approved) && (p.safe || p.manual));
+  return list.filter((p) => !p.past && (!options.approval || p.approved) && (p.safe || p.manual));
 }
 export function draw(size) {
   const { series, passes, stay } = loadPeople();
@@ -154,6 +169,7 @@ function fromPhone(id, what) {
   if (what === 'safety') { mark(id, { safe: true }); syncQueue(); }
   if (what === 'position') inPosition(id, loadPeople().options.confirm, noPhone);
   if (what === 'left' && placeOf(id)?.stage === 'leave') leavePosition(id, noPhone);
+  if (what === 'again') rejoinQueue(id, noPhone);
   changed();
 }
 
@@ -171,9 +187,34 @@ async function connect(secret, who) {
   changed();
 }
 
+// Īso kodu maina, pirms starpnieka istaba noveco; iepriekšējo vēl klausās, kamēr tā pastāv.
+async function codeRooms(rooms) {
+  if (!lesson.code || Date.now() - lesson.codeAt > CODE_TTL_MS) {
+    lesson = { ...lesson, code: newCode(), codeAt: Date.now() };
+    saveLesson(lesson);
+    changed();
+  }
+  if (rooms[0]?.code !== lesson.code) {
+    const room = await openCodeRoom({ relay: createRelay(RELAY_URL), code: lesson.code });
+    rooms.splice(0, rooms.length, room, ...rooms.slice(0, 1));
+  }
+  for (const room of [...rooms]) {
+    try {
+      for (const request of await room.take()) {
+        if (!lesson?.open || !loadPeople().options.register) return;
+        await room.answer(request.reply, { secret: lesson.secret, form: formData() });
+      }
+    } catch (e) {
+      if (e.code !== 'gone') throw e;
+      rooms.splice(rooms.indexOf(room), 1);
+    }
+  }
+}
+
 async function listen(mine) {
   if (!RELAY_URL) return;
-  let room = null;
+  let room = null, turn = 0;
+  const rooms = [];
   while (lesson === mine || (lesson?.secret === mine.secret && lesson.open)) {
     try {
       // Starpnieks istabu tur 10 minūtes; pēc tam to izveido no jauna ar to pašu kodu.
@@ -191,6 +232,8 @@ async function listen(mine) {
     } catch (e) {
       if (e.code === 'gone') room = null;
     }
+    // Ne katrā reizē, lai starpnieku neaptaujātu divreiz biežāk.
+    if (turn++ % 2 === 0 && lesson?.open) await codeRooms(rooms).catch(() => {});
     await new Promise((r) => setTimeout(r, POLL_MS));
   }
 }
@@ -225,7 +268,9 @@ export function watchLesson({ getSeats, isScored, getExercise }) {
       const at = ['seated', 'leave'].includes(step.step) && data.options.liveView ? shooters[step.position - 1] : null;
       const shooter = at && at.name === cleanName(fullName(p)) ? at : null;
       if (!shooter) { c.sent.board = ''; continue; }
-      const board = boardOf(shooter, scored, getExercise());
+      let board = boardOf(shooter, scored, getExercise());
+      // Vadītāja izvēle: sērijas laikā telefons redz tikai šāvienu skaitu, lai dalībnieks neskatās ekrānā.
+      if (data.options.afterSeries && board.state !== 'stopped') board = { ...board, hidden: true, total: 0, best: 0, shots: [], traces: [] };
       // Rezultāti izslēgti: telefons redz tikai stāvokli, laiku un komandu.
       push(c, 'board', data.options.results ? board : { ...board, scored: false, count: 0, total: 0, best: 0, of: 0, shots: [], traces: [] });
     }

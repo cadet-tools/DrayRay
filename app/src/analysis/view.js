@@ -1,6 +1,6 @@
 // Analīzes bloks rezultātā un vēsturē. Rāda grupas raksturu un iespējamos iemeslus.
 import { TARGET_CONFIG } from '../config.js';
-import { put } from '../i18n.js';
+import { num, put } from '../i18n.js';
 import { h } from '../shell/dom.js';
 import { analyseGroup } from './group.js';
 
@@ -28,9 +28,15 @@ export function analysisView(shots, { open = true, remember = true } = {}) {
     const body = [];
     if (r.state === 'few') body.push(line('p', 'an.need', { min: r.count + r.need, n: r.need }));
     else {
+      body.push(line('p', 'an.facts', { n: r.count, off: num(r.offset, 1), spread: num(r.spread, 1) }, { class: 'hint' }));
+      if (r.early) body.push(line('p', 'an.early', {}, { class: 'hint' }));
+      for (const s of r.seen) body.push(line('p', `an.seen.${s}`, {}, { class: 'an-seen' }));
       if (r.causes.length) {
         body.push(line('p', 'an.likely', {}, { class: 'hint' }),
-          h('ul', { class: 'an-causes' }, ...r.causes.map((c) => h('li', {}, line('b', `an.c.${c}`), line('span', `an.fix.${c}`)))));
+          h('ol', { class: 'an-causes' }, ...r.causes.map((c, i) => h('li', { class: i ? null : 'top' },
+            line('b', `an.c.${c}`), line('span', `an.why.${c}`),
+            h('p', {}, line('em', 'an.advice'), line('span', `an.fix.${c}`)),
+            h('p', {}, line('em', 'an.drill'), line('span', `an.drill.${c}`))))));
       } else body.push(line('p', r.shape === 'tight' ? 'an.good' : 'an.none'));
       if (r.outliers) body.push(line('p', 'an.outliers', { n: r.outliers }, { class: 'hint' }));
       const pick = (value) => {

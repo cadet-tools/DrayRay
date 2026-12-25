@@ -278,17 +278,20 @@ const stat = (key, value, cls = '') => {
 
 // Tāds pats rezultātu pārskats kā vadītājam, tikai par pašu dalībnieku.
 // live: savienojums ir; action un note pielāgo tas, kurš rāda (dalībnieka QR vai nodarbība).
-export function boardScreen(board, since, { live, action, note = null }) {
-  const head = !live ? status('conn.lost', 'bad')
+export function boardScreen(board, since, { live, action, note = null, halted = false }) {
+  // Vadītājs sēriju apturējis (pauze, pārtraukta atskaite vai beigta pirms pēdējā šāviena): lielu STOP.
+  const stopped = !!board && live && (halted || board.state === 'paused' || (board.state === 'stopped' && board.of > 0 && board.count < board.of));
+  const head = !live ? status('conn.lost', 'bad') : stopped ? status('phase.stop', 'bad')
     : status(board ? STATE_TEXT[board.state] || 'conn.st.ready' : 'conn.boardWait', board?.state === 'running' ? 'ok' : 'wait');
   ticking = live && board?.state === 'running' ? { since } : null;
   const seconds = board && !live && board.state === 'running' ? board.elapsed : clock(board, since);
+  const over = board?.state === 'stopped';
   const bar = h('div', { class: 'board-bar' }, head, board ? h('b', { class: 'board-time' }, `${num(seconds, 1)} s`) : null);
   const nodes = [bar];
   if (board) {
     const title = h('h1');
     if (board.name) putRaw(title, board.name); else put(title, 'person.n', { n: board.n });
-    nodes.push(h('div', { class: 'board-head' }, title, board.scored ? h('b', {}, String(board.total)) : null));
+    nodes.push(h('div', { class: 'board-head' }, title, board.scored && !board.hidden ? h('b', {}, String(board.total)) : null));
     const first = board.count - board.shots.length + 1;
     // Pēc sērijas uzreiz: kas, visticamāk, bija nepareizi.
     if (board.state === 'stopped' && board.scored && board.shots.length) nodes.push(analysisView(board.shots.map(([u, v]) => ({ u, v }))));
@@ -300,9 +303,14 @@ export function boardScreen(board, since, { live, action, note = null }) {
     svg.classList.toggle('inactive', idle);
     const call = h('div', { class: board.call === 'fire' ? 'board-call fire' : 'board-call', role: 'status' });
     if (board.call === 'fire') put(call, 'phase.fire'); else putRaw(call, board.call);
-    nodes.push(h('div', { class: 'board-target' }, svg, board.call ? call : null));
+    // STOP uz mērķa: pauzē paliek, pēc beigtas sērijas pazūd, lai var apskatīt rezultātu.
+    if (stopped) { put(call, 'phase.stop'); call.className = over ? 'board-call stop brief' : 'board-call stop'; }
+    const wait = board.hidden ? h('p', { class: 'board-wait' }) : null;
+    if (wait) put(wait, 'me.afterSeries');
+    nodes.push(h('div', { class: 'board-target' }, svg, stopped || board.call ? call : null, stopped ? null : wait));
     const last = shots[shots.length - 1];
-    nodes.push(h('div', { class: 'board-stats' },
+    if (board.hidden) nodes.push(h('div', { class: 'board-stats' }, stat('score.shots', board.of ? `${board.count} / ${board.of}` : String(board.count))));
+    else nodes.push(h('div', { class: 'board-stats' },
       stat('score.shots', board.of ? `${board.count} / ${board.of}` : String(board.count)),
       stat('score.last', last ? String(board.scored ? last.score : num(last.time, 2)) : '—'),
       board.scored ? stat('score.best', board.count ? String(board.best) : '—') : null,
@@ -321,13 +329,14 @@ export function boardScreen(board, since, { live, action, note = null }) {
       return row;
     });
     const th = (key) => { const c = h('th', { scope: 'col' }); put(c, key); return c; };
-    nodes.push(h('div', { class: 'board-table' }, h('table', { class: 'board-rows' },
+    if (!board.hidden) nodes.push(h('div', { class: 'board-table' }, h('table', { class: 'board-rows' },
       h('thead', {}, h('tr', {}, th('score.shot'), board.scored ? th('score.points') : null, th('score.time'), th('conn.timeAll'))), h('tbody', {}, ...rows))));
   }
   if (note) nodes.push(note);
   const view = participantShell(nodes, action);
-  // Jaunākais šāviens paliek redzams.
-  queueMicrotask(() => { const t = view.querySelector('.board-table'); if (t) t.scrollTop = t.scrollHeight; });
+  // Pēc sērijas visu lapu ritina, un tabula ir pilnā garumā; sērijas laikā redzams jaunākais šāviens.
+  view.querySelector('.p-body').classList.toggle('over', over);
+  queueMicrotask(() => { const t = view.querySelector('.board-table'); if (t && !over) t.scrollTop = t.scrollHeight; });
   return view;
 }
 
