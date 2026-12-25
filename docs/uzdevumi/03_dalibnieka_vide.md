@@ -43,3 +43,8 @@ Pārbaudīta reģistrācija vairākās ierīcēs, saraksta atjaunošanās, oblig
 - Telefons (`flow/participant.js`): sūta anketu ar savu savienojuma kodu; vadītāja dators pieslēdzas, un tālāk dati iet tieši (WebRTC). Ja tiešs savienojums neizdodas, pieteikums ir sarakstā, bet telefons stāvokļus nesaņem.
 - Ziņas: `lesson` (solis, vieta, iespējas, ilgums), `here` (klātbūtne), `board` (sērija).
 - Vieta ir logs, kurā ierakstīts dalībnieka vārds un uzvārds; divi dalībnieki ar vienādu vārdu dabū to pašu vietu.
+
+## Precizējumi 0.31.1
+
+- Noklusējums: lauks „Klase / kurss”, klātbūtnes un vadītāja apstiprinājums ieslēgti (kā maketos).
+- Maiņas lielums = izvēlētais šāvēju skaits. Rezultātu un vēstures ieraksti: vecākais augšā.

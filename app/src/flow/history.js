@@ -167,7 +167,8 @@ export function historyView(instructor = false) {
         if (instructor) parts.push(h('h2', {}, t('hist.people')), people(list));
         parts.push(h('h2', {}, t('hist.best')), h('ul', { class: 'hist-best' }, ...records(list).map((r) => h('li', {}, `${name(r)}${r.group ? `, ${person(r)}` : ''}: `, h('b', {}, points(r)), ` (${when(r.time)})`))));
         const newest = [...list].reverse();
-        parts.push(h('h2', {}, t('hist.all')), h('div', { class: 'hist-list' }, ...newest.slice(0, shown).map((r) => details(r, stored))));
+        // Hronoloģiski: vecākais augšā, jaunākais apakšā. „Rādīt vēl” pievieno vecākos.
+        parts.push(h('h2', {}, t('hist.all')), h('div', { class: 'hist-list' }, ...newest.slice(0, shown).reverse().map((r) => details(r, stored))));
         if (newest.length > shown) {
           const more = h('button', { type: 'button', id: 'histMore' }, t('hist.more'));
           more.addEventListener('click', () => { shown += PAGE; draw(); });

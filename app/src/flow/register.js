@@ -10,14 +10,13 @@ import { FIELDS_MAX, KEEP_DAYS, LABEL_MAX, OPTIONS, PROFILE_MAX, VALUE_MAX, clea
 import { approve, currentLesson, endLesson, forget, isConnected, onLessonChange, openLesson } from './lesson.js';
 import { button, qr, status, text } from './connectUi.js';
 
-const POSITIONS = 4;
 const OPTION_TEXT = {
   register: 'reg.optRegister', presence: 'reg.optPresence', approval: 'reg.optApproval', liveView: 'reg.optLive',
   results: 'reg.optResults', duration: 'reg.optDuration', fullscreen: 'reg.optFullscreen', awake: 'reg.optAwake'
 };
 
 const b64 = (s) => btoa(String.fromCharCode(...new TextEncoder().encode(s))).replaceAll('+', '-').replaceAll('/', '_').replace(/=+$/, '');
-export const lessonUrl = (lesson) => `${location.origin}${location.pathname}#/savienot/p/${lesson.secret}/${b64(JSON.stringify(loadPeople().fields))}`;
+export const lessonUrl = (lesson) => `${location.origin}${location.pathname}#/savienot/p/${lesson.secret}/${b64(JSON.stringify({ f: loadPeople().fields, g: loadPeople().group }))}`;
 
 const clockText = (ms) => {
   const s = Math.max(0, Math.floor(ms / 1000));
@@ -38,10 +37,16 @@ function drawQr() {
     body.dataset.url = lessonUrl(lesson);
     count = h('p', { class: 'reg-count', role: 'status' });
     body.replaceChildren(status('reg.scan'), qr(body.dataset.url), h('details', {}, text('conn.address', 'summary'), h('code', { class: 'conn-url' }, body.dataset.url)),
-      count, h('ul', { class: 'reg-latest' }), text('reg.keepOpen', 'small'));
+      copyButton(body.dataset.url), count, h('ul', { class: 'reg-latest' }), text('reg.keepOpen', 'small'));
   }
   put(count, 'reg.count', { n: list.length });
   body.querySelector('.reg-latest').replaceChildren(...list.slice(-4).reverse().map((p) => h('li', {}, fullName(p))));
+}
+
+// Tā pati adrese, kas QR kodā, lai to var nosūtīt kā saiti.
+function copyButton(url) {
+  const b = button('reg.copy', () => navigator.clipboard?.writeText(url).then(() => put(b, 'reg.copied')).catch(() => {}));
+  return b;
 }
 
 function showQr() {
@@ -80,7 +85,7 @@ const textInput = (value, max, attrs = {}) => {
 };
 const chip = (key, cls) => text(key, 'span', { class: `reg-chip ${cls}` });
 
-export function registrationPanel({ onNames }) {
+export function registrationPanel({ onNames, shiftSize }) {
   let next = 0;        // no kura sākas nākamā maiņa
   let editing = null;  // labojamā ieraksta id vai 'new'
   let settingsOpen = false;
@@ -98,6 +103,9 @@ export function registrationPanel({ onNames }) {
 
     const parts = [text('reg.hint', 'p', { class: 'hint' })];
     if (o.register) {
+      const group = textInput(data.group, LABEL_MAX, { id: 'regGroup' });
+      group.addEventListener('change', () => change((d) => { d.group = group.value.trim(); }));
+      parts.push(field('reg.group', group));
       const open = button(lesson ? 'reg.showQr' : 'reg.open', showQr, 'go');
       open.id = 'regOpen';
       parts.push(open);
@@ -142,11 +150,17 @@ export function registrationPanel({ onNames }) {
     if (editing === 'new') rows.push(editor({ id: newSecret().slice(0, 22), name: '', surname: '', values: {}, time: Date.now() }));
 
     const title = h('p', { class: 'reg-count' });
+    const waiting = lesson && o.approval ? data.list.filter((p) => !p.approved && (!o.presence || p.present)) : [];
     put(title, 'reg.count', { n: data.list.length });
     if (data.list.length) parts.push(title);
     if (rows.length) parts.push(h('ul', { class: 'reg-list' }, ...rows));
 
     const actions = [];
+    if (waiting.length > 1) {
+      const all = button('reg.approveAll', () => { waiting.forEach((p) => approve(p.id)); render(); }, 'go');
+      all.id = 'regApproveAll';
+      actions.push(all);
+    }
     const add = button('reg.add', () => { editing = 'new'; render(); });
     add.id = 'regAdd';
     actions.push(add);
@@ -154,7 +168,8 @@ export function registrationPanel({ onNames }) {
       const fill = button('grp.fill', () => {
         const { list } = loadPeople();
         if (next >= list.length) next = 0;
-        const shift = list.slice(next, next + POSITIONS);
+        // Maiņā tik dalībnieku, cik vadītājs izvēlējies (pa diviem, pa četriem).
+        const shift = list.slice(next, next + shiftSize());
         next += shift.length;
         onNames(shift.map(fullName));
       });
@@ -175,7 +190,7 @@ export function registrationPanel({ onNames }) {
       return h('label', { class: 'reg-check' }, input, text(OPTION_TEXT[k], 'span'));
     });
     const fields = textInput(data.fields.join(', '), (LABEL_MAX + 2) * FIELDS_MAX, { id: 'regFields' });
-    fields.addEventListener('change', () => change((d) => { d.fields = cleanFields(fields.value.split(',')); }));
+    fields.addEventListener('change', () => change((d) => { d.fields = cleanFields(fields.value.split(',')); d.fieldsSet = true; }));
     const keep = h('select', { id: 'regKeep' }, ...KEEP_DAYS.map((n) => h('option', { value: n }, n ? t('reg.days', { n: num(n, 0) }) : t('reg.keepAlways'))));
     keep.value = String(data.keepDays);
     keep.addEventListener('change', () => change((d) => { d.keepDays = Number(keep.value); }));
@@ -185,7 +200,7 @@ export function registrationPanel({ onNames }) {
     profile.value = current?.name || '';
     profile.addEventListener('change', () => change((d) => {
       const p = d.profiles.find((x) => x.name === profile.value);
-      if (p) Object.assign(d, { options: { ...p.options }, fields: [...p.fields], keepDays: p.keepDays });
+      if (p) Object.assign(d, { options: { ...p.options }, fields: [...p.fields], fieldsSet: true, keepDays: p.keepDays });
     }));
     const profileName = textInput(current?.name || '', PROFILE_MAX, { id: 'regProfileName' });
     const saveProfile = button('reg.profileSave', () => {

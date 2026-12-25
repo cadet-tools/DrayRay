@@ -2,6 +2,15 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
+## [0.31.1] – 2026-12-25
+
+### Mainīts
+
+- Anketā bez iestatīšanas ir lauks „Klase / kurss”; vadītājs to var mainīt vai izņemt un pierakstīt grupas nosaukumu, ko dalībnieks redz anketā.
+- Klātbūtnes un vadītāja apstiprinājums ir ieslēgti (var izslēgt); visus gaidošos var apstiprināt reizē.
+- Maiņā ir tik dalībnieku, cik šāvēju izvēlēts; dalībnieka telefonā mērķu un pozīciju rinda, noslēgumā grupa un dalība.
+- QR logā saiti var nokopēt. Treniņu vēsture kārtota no vecākā augšā līdz jaunākajam apakšā.
+
 ## [0.31.0] – 2026-12-25
 
 ### Pievienots

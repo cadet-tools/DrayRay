@@ -217,4 +217,4 @@ Autors: Jānis Eglis. © 2025–2026 Jānis Eglis. Visas tiesības aizsargātas.
 3. „Ielikt nākamos logos” piešķir vietas; katra telefonā parādās viņa vieta, bet sērijas laikā mērķis un rezultāti.
 4. „Beigt nodarbību” aizver nodarbību visos telefonos.
 
-Vadītāja lapai nodarbības laikā jāpaliek atvērtai. Sadaļā „Nodarbības iestatījumi” var ieslēgt klātbūtnes un vadītāja apstiprinājumu, izslēgt atsevišķas iespējas, pievienot anketas laukus, noteikt glabāšanas termiņu un saglabāt profilu. Dalībnieku var pievienot arī ar roku, labot, dzēst un lejupielādēt sarakstu. Dati glabājas tikai vadītāja pārlūkā.
+Vadītāja lapai nodarbības laikā jāpaliek atvērtai. Sadaļā „Nodarbības iestatījumi” var izslēgt klātbūtnes un vadītāja apstiprinājumu (tie ir ieslēgti) un citas iespējas, mainīt anketas laukus (sākumā „Klase / kurss”), pievienot anketas laukus, noteikt glabāšanas termiņu un saglabāt profilu. Dalībnieku var pievienot arī ar roku, labot, dzēst un lejupielādēt sarakstu. Dati glabājas tikai vadītāja pārlūkā.

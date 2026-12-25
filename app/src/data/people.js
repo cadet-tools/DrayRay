@@ -1,6 +1,7 @@
 // Ar QR pieteikušies dalībnieki (posms 03.e, lēmumi L3 un L4). Glabā tikai vadītāja pārlūkā.
 // Neko nedzēš pati: beidzoties vadītāja noteiktajam termiņam, ierakstu tikai atzīmē.
 import { cleanName } from '../storage.js';
+import { t } from '../i18n.js';
 
 const KEY = 'dryray_people_v1';
 export const FIELDS_MAX = 4;
@@ -25,7 +26,7 @@ export function cleanPerson(raw, fields) {
 }
 
 // Vadītāja nodarbības iespējas; izslēgtas dalībnieka telefonā neveido ekrānu.
-export const OPTIONS = { register: true, presence: false, approval: false, liveView: true, results: true, duration: true, fullscreen: true, awake: true };
+export const OPTIONS = { register: true, presence: true, approval: true, liveView: true, results: true, duration: true, fullscreen: true, awake: true };
 export const cleanOptions = (raw) => Object.fromEntries(Object.entries(OPTIONS).map(([k, v]) => [k, typeof raw?.[k] === 'boolean' ? raw[k] : v]));
 export const PROFILE_MAX = 40;
 const cleanDays = (d) => (KEEP_DAYS.includes(d) ? d : 0);
@@ -35,7 +36,9 @@ export function loadPeople() {
   let data = {};
   try { data = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (_) { /* bojāts: tukšs */ }
   const list = (Array.isArray(data.list) ? data.list : []).map((p) => cleanPerson(p, Object.keys(p?.values || {}))).filter(Boolean);
-  return { fields: cleanFields(data.fields), keepDays: cleanDays(data.keepDays), options: cleanOptions(data.options), profiles: cleanProfiles(data.profiles), list };
+  // Kamēr vadītājs laukus nav mainījis, anketā ir klase vai kurss.
+  const fields = data.fieldsSet || data.fields?.length ? cleanFields(data.fields) : [t('reg.defaultField')];
+  return { fields, fieldsSet: !!data.fieldsSet, group: clip(data.group, LABEL_MAX), keepDays: cleanDays(data.keepDays), options: cleanOptions(data.options), profiles: cleanProfiles(data.profiles), list };
 }
 
 export const fullName = (p) => cleanName(`${p.name} ${p.surname}`);

@@ -58,11 +58,15 @@ export function takeRegisterCode() {
   if (!m) return false;
   history.replaceState(history.state, '', '#/savienot');
   release();
-  let fields = [];
-  try { fields = cleanFields(JSON.parse(unb64(m[2]))); } catch (_) { /* bojāta adrese: tikai vārds un uzvārds */ }
+  let fields = [], group = '';
+  try {
+    const form = JSON.parse(unb64(m[2]));
+    fields = cleanFields(Array.isArray(form) ? form : form.f);
+    group = typeof form.g === 'string' ? form.g.slice(0, VALUE_MAX) : '';
+  } catch (_) { /* bojāta adrese: tikai vārds un uzvārds */ }
   const old = me || stored();
   const same = old?.secret === m[1];
-  me = { secret: m[1], fields, id: same ? old.id : newSecret().slice(0, 22), name: old?.name || '', surname: old?.surname || '', values: old?.values || {}, joined: same && !!old.joined };
+  me = { secret: m[1], fields, group, id: same ? old.id : newSecret().slice(0, 22), name: old?.name || '', surname: old?.surname || '', values: old?.values || {}, joined: same && !!old.joined };
   lesson = null; board = null;
   step = me.joined ? 'joined' : 'idle';
   if (me.joined) join();
@@ -156,29 +160,29 @@ const mark = (name, cls = '') => {
 };
 const fullName = () => `${me.name} ${me.surname}`.trim();
 const extras = () => me.fields.map((f) => me.values[f]).filter(Boolean).join(' · ');
-const who = () => [h('p', { class: 'p-name' }, fullName()), extras() ? h('p', { class: 'p-extra' }, extras()) : null];
+const groupLine = () => (me.group ? h('p', { class: 'p-extra' }, me.group) : null);
+const who = () => [h('p', { class: 'p-name' }, fullName()), groupLine(), extras() ? h('p', { class: 'p-extra' }, extras()) : null];
 const two = (n) => String(n).padStart(2, '0');
 
-// Vietas: sava izcelta, pārējās pelēkas. Divi vai četri lauki, kā nodarbībā.
-function seats() {
+// Vietas un mērķi: savs izcelts, pārējie pelēki. Divi vai četri lauki, kā nodarbībā.
+function cards(name, cls) {
   const count = Math.max(lesson.positions, lesson.position);
-  return h('ol', { class: 'p-seats', 'data-count': count }, ...Array.from({ length: count }, (_, i) => {
-    const mine = i + 1 === lesson.position;
-    const card = h('li', { class: mine ? 'mine' : null }, mark('user'), h('b', {}, two(i + 1)), text(mine ? 'me.yourPlace' : 'me.place', 'span'));
-    return card;
-  }));
+  return h('ol', { class: `p-seats ${cls}`, 'data-count': count }, ...Array.from({ length: count }, (_, i) => h('li', { class: i + 1 === lesson.position ? 'mine' : null }, mark(name), h('b', {}, two(i + 1)))));
 }
+const rows = (...pairs) => h('dl', { class: 'p-rows' }, ...pairs.flatMap(([key, value]) => (value ? [text(key, 'dt'), h('dd', {}, value)] : [])));
 
 const SCREENS = {
-  waiting: () => [mark('check', 'ok'), h('h1', {}, fullName()), text('me.registered', 'span', { class: 'reg-chip ok' }), extras() ? h('p', { class: 'p-extra big' }, extras()) : null,
+  waiting: () => [mark('check', 'ok'), h('h1', {}, fullName()), text('me.registered', 'span', { class: 'reg-chip ok' }), groupLine(), extras() ? h('p', { class: 'p-extra big' }, extras()) : null,
     h('div', { class: 'p-box' }, mark('clock', 'wait'), text('me.waitLeader', 'b'), text('me.inLesson', 'p'))],
   presence: () => [...who(), mark('user'), text('me.presence', 'h1'), text('me.presenceHint', 'p'),
     button('me.confirm', () => { link?.send('here', { targetId: TARGET }); lesson = { ...lesson, step: 'approval-pending' }; changed(); }, 'go p-wide')],
   'approval-pending': () => [mark('shield', 'wait'), text('me.waitApproval', 'h1'), text('me.sent', 'p'), ...who()],
   approval: () => [mark('shield', 'wait'), text('me.waitApproval', 'h1'), text('me.sent', 'p'), text('me.waitLeaderChip', 'span', { class: 'reg-chip wait' }), ...who()],
   approved: () => [mark('check', 'ok'), text('me.approved', 'h1'), ...who(), text('me.active', 'span', { class: 'reg-chip ok' }), text('me.linked', 'p')],
-  seated: () => [...who(), text('me.yourPlace', 'h1'), h('p', { class: 'p-number' }, two(lesson.position)), seats()],
-  finished: () => [mark('check', 'ok'), text('me.finished', 'h1'), ...who(), button('me.leave', leave, 'danger p-wide')]
+  seated: () => [h('p', { class: 'p-name' }, fullName()), groupLine(), text('me.targets', 'p', { class: 'p-caption' }), cards('target', 'targets'),
+    text('me.yourPlace', 'h1'), h('p', { class: 'p-number' }, two(lesson.position)), cards('user', 'places'), text('me.places', 'p', { class: 'p-caption' })],
+  finished: () => [mark('check', 'ok'), text('me.finished', 'h1'), h('p', { class: 'p-name' }, fullName()),
+    rows(['me.group', me.group || extras()], ['me.taking', t('me.confirmed')]), button('me.leave', leave, 'danger p-wide')]
 };
 
 function lessonScreen() {
@@ -217,7 +221,7 @@ function formScreen() {
     document.documentElement.requestFullscreen?.().catch(() => {});
     join();
   });
-  return participantShell([step === 'failed' ? status('reg.failed', 'bad') : null, text('reg.formTitle', 'h2'), form, text('reg.privacy', 'small')]);
+  return participantShell([step === 'failed' ? status('reg.failed', 'bad') : null, text('reg.formTitle', 'h2'), groupLine(), form, text('reg.privacy', 'small')]);
 }
 
 let resumed = false;
