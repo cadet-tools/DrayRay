@@ -20,9 +20,10 @@ const OPTION_TEXT = {
 
 export const lessonUrl = (lesson) => `${location.origin}${location.pathname}#/savienot/p/${lesson.secret}/${formData()}`;
 
+// Līdz stundai minūtes un sekundes; ilgāk stundas un minūtes, lai nerodas „237:39”.
 const clockText = (ms) => {
-  const s = Math.max(0, Math.floor(ms / 1000));
-  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+  const s = Math.max(0, Math.floor(ms / 1000)), two = (n) => String(n).padStart(2, '0');
+  return s < 3600 ? `${Math.floor(s / 60)}:${two(s % 60)}` : `${Math.floor(s / 3600)} h ${two(Math.floor(s / 60) % 60)} min`;
 };
 setInterval(() => {
   const lesson = currentLesson();
@@ -116,12 +117,12 @@ function exportCsv() {
   download(`dryray-dalibnieki-${new Date().toISOString().slice(0, 10)}.csv`, `\uFEFF${rows.map((r) => r.map(csvCell).join(';')).join('\r\n')}\r\n`, 'text/csv;charset=utf-8');
 }
 
-// Poga, kas pirms neatgriezeniskas darbības prasa otru spiedienu.
-function sure(key, fn) {
+// Poga, kas pirms neatgriezeniskas darbības prasa otru spiedienu. „quiet” sarkana kļūst tikai tad.
+function sure(key, fn, cls = 'danger') {
   const b = button(key, () => {
-    if (!b.dataset.sure) { b.dataset.sure = '1'; put(b, 'grp.deleteSure'); return; }
+    if (!b.dataset.sure) { b.dataset.sure = '1'; b.classList.add('danger'); put(b, 'grp.deleteSure'); return; }
     fn();
-  }, 'danger');
+  }, cls);
   return b;
 }
 
@@ -144,7 +145,7 @@ const small = (key, id, fn, cls) => { const b = button(key, fn, cls); b.dataset.
 function queueCard(q, list, again) {
   const person = (id) => list.find((p) => p.id === id);
   const name = (id) => { const p = person(id); return p ? fullName(p) : '—'; };
-  const exclude = (id) => { const b = sure('reg.exclude', () => reject(id, 'excluded')); b.dataset.act = 'exclude'; return b; };
+  const exclude = (id) => { const b = sure('reg.exclude', () => reject(id, 'excluded'), 'quiet'); b.dataset.act = 'exclude'; return b; };
   // Rindā: secību maina ar bultām.
   const arrow = (id, by, sign, key, off) => {
     const b = h('button', { type: 'button', class: 'icon', 'data-act': by < 0 ? 'up' : 'down', disabled: off }, sign);
@@ -154,29 +155,32 @@ function queueCard(q, list, again) {
     return b;
   };
   const lanes = q.lanes.map((lane, i) => {
-    const no = h('b', {}, String(i + 1).padStart(2, '0'));
-    if (!lane) return h('li', { 'data-stage': 'free' }, no, h('div', { class: 'reg-who' }, text('queue.free', 'span')));
+    const no = h('b', { class: 'lane-no' }, String(i + 1).padStart(2, '0'));
+    if (!lane) return h('li', { 'data-stage': 'free' }, h('div', { class: 'lane-head' }, no, text('queue.free', 'span', { class: 'lane-free' })));
     const [key, tone] = STAGE[lane.stage];
-    const series = q.series > 1 ? text('reg.series', 'span', { class: 'reg-chip' }) : null;
+    const series = q.series > 1 ? text('reg.series', 'span', { class: 'lane-series' }) : null;
     if (series) put(series, 'reg.series', { n: lane.series, of: q.series });
     const manual = person(lane.id)?.manual;
     const acts = [];
     if (lane.stage === 'waiting') acts.push(small('reg.allow', 'allow', () => queueActions.allow(lane.id), 'go'));
-    if (lane.stage === 'called') acts.push(small('reg.inPlace', 'allow', () => queueActions.allow(lane.id)));
+    if (lane.stage === 'called') acts.push(small('reg.inPlace', 'allow', () => queueActions.allow(lane.id), 'go'));
     if (lane.stage === 'leave') acts.push(small('reg.free', 'leave', () => queueActions.leave(lane.id), 'go'));
     if (lane.stage === 'ready' && manual) acts.push(small('reg.free', 'leave', () => queueActions.leave(lane.id)));
     if (lane.stage === 'called' || lane.stage === 'waiting') acts.push(small('reg.skip', 'skip', () => queueActions.skip(lane.id)), exclude(lane.id));
-    return h('li', { 'data-stage': lane.stage }, no,
-      h('div', { class: 'reg-who' }, h('b', {}, name(lane.id)), h('div', { class: 'reg-chips' }, chip(key, tone), series)), h('div', { class: 'rot-acts' }, ...acts));
+    return h('li', { 'data-stage': lane.stage },
+      h('div', { class: 'lane-head' }, no, h('b', { class: 'lane-name' }, name(lane.id))),
+      h('div', { class: 'lane-state' }, chip(key, tone), series),
+      acts.length ? h('div', { class: 'lane-acts' }, ...acts) : null);
   });
   const done = !q.queue.length && q.lanes.every((l) => !l);
-  const redraw = sure('rot.again', again);
+  const redraw = sure('rot.again', again, 'quiet');
   redraw.id = 'rotAgain';
-  return h('div', { class: 'rot-card' }, text(done ? 'rot.allDone' : 'rot.positionsNow', 'p', { class: 'rot-title' }), h('ol', { class: 'rot-lanes' }, ...lanes),
-    q.queue.length ? text('rot.queue', 'p', { class: 'hint' }) : null,
+  return h('div', { class: 'rot-card' },
+    h('div', { class: 'rot-head' }, text(done ? 'rot.allDone' : 'rot.positionsNow', 'p', { class: 'rot-title' }), redraw),
+    h('ol', { class: 'rot-lanes' }, ...lanes),
+    q.queue.length ? text('rot.queue', 'p', { class: 'rot-sub' }) : null,
     q.queue.length ? h('ol', { class: 'rot-queue' }, ...q.queue.map((id, i) => h('li', {}, h('b', {}, `${i + 1}.`), h('span', {}, name(id)),
-      h('div', { class: 'rot-acts' }, arrow(id, -1, '↑', 'rot.up', i === 0), arrow(id, 1, '↓', 'rot.down', i === q.queue.length - 1), exclude(id))))) : null,
-    h('div', { class: 'group-row' }, redraw));
+      h('div', { class: 'rot-acts' }, arrow(id, -1, '↑', 'rot.up', i === 0), arrow(id, 1, '↓', 'rot.down', i === q.queue.length - 1), exclude(id))))) : null);
 }
 
 export function registrationPanel({ onNames, shiftSize }) {
@@ -200,6 +204,13 @@ export function registrationPanel({ onNames, shiftSize }) {
     const change = (fn) => { const d = loadPeople(); fn(d); savePeople(d); render(); };
 
     const parts = [text('reg.hint', 'p', { class: 'hint' })];
+    // Nodarbības kartīte: stāvoklis, grupa un abas darbības vienuviet.
+    const card = [];
+    if (lesson) {
+      card.push(h('div', { class: 'les-status' }, h('i', { 'aria-hidden': 'true' }), text('reg.running', 'span'),
+        o.duration ? h('b', { class: 'reg-duration' }, clockText(Date.now() - lesson.started)) : null));
+    }
+    const actions_ = [];
     if (o.register) {
       const group = textInput(data.group, LABEL_MAX, { id: 'regGroup' });
       group.addEventListener('change', async () => {
@@ -212,17 +223,15 @@ export function registrationPanel({ onNames, shiftSize }) {
         newLesson();
         render();
       });
-      parts.push(field('reg.group', group));
-      if (lesson) parts.push(text('reg.groupHint', 'p', { class: 'hint' }));
+      card.push(field('reg.group', group));
       const open = button(lesson ? 'reg.showQr' : 'reg.open', showQr, 'go');
       open.id = 'regOpen';
-      parts.push(open);
+      actions_.push(open);
     }
-    if (lesson) {
-      const label = text('reg.running', 'span');
-      parts.push(h('div', { class: 'reg-lesson' }, h('p', { class: 'reg-count' }, label, o.duration ? h('b', { class: 'reg-duration' }, clockText(Date.now() - lesson.started)) : null),
-        sure('reg.end', () => { endLesson(); render(); })));
-    }
+    if (lesson) actions_.push(h('div', { class: 'reg-lesson' }, sure('reg.end', () => { endLesson(); render(); }, 'quiet')));
+    if (actions_.length) card.push(h('div', { class: 'les-actions' }, ...actions_));
+    if (lesson && o.register) card.push(text('reg.groupHint', 'p', { class: 'hint' }));
+    if (card.length) parts.push(h('div', { class: 'les-card' }, ...card));
 
     // Labošana un pievienošana ar roku.
     const editor = (p) => {

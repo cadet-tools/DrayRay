@@ -886,3 +886,42 @@ body.qr-screen{display:flex;flex-direction:column;height:100vh;height:100dvh;mar
 .p-center form{display:grid;gap:10px;justify-items:center;width:100%;max-width:420px}
 .p-code{width:100%;box-sizing:border-box;min-height:64px;text-align:center;text-transform:uppercase;font:700 30px/1 var(--text);letter-spacing:.2em}
 @media (prefers-reduced-motion:reduce){.p-center button.go{animation:none;background-image:none}.board-call.stop.brief{animation-duration:0s}}
+
+/* Vadītāja nodarbība un pozīcijas: vienādas kartītes, viena galvenā darbība, bīstamās klusas līdz spiedienam. */
+.les-card{display:grid;gap:10px;padding:14px;background:var(--surface-2);border-left:4px solid var(--go)}
+.les-card .hint{margin:0}
+.les-status{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-weight:700}
+.les-status i{width:10px;height:10px;border-radius:50%;background:var(--go)}
+.les-status .reg-duration{margin:0 0 0 auto;color:var(--muted);font-weight:500;font-variant-numeric:tabular-nums}
+.les-actions{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+.les-actions > #regOpen{min-width:220px}
+.les-actions .reg-lesson{margin-left:auto}
+.reg-box button.quiet:not(.danger):not(:disabled){color:var(--bad)}
+.reg-box button#rotAgain.quiet:not(.danger){color:var(--ink)}
+.rot-card{gap:12px}
+.rot-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.rot-head button{min-height:40px}
+.rot-sub{margin:4px 0 0;color:var(--muted);text-transform:uppercase;font-size:13px}
+#infoBody .rot-lanes,.rot-lanes{grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))!important;align-items:stretch}
+#infoBody .rot-lanes li,.rot-lanes li{display:flex;flex-direction:column;align-items:stretch;gap:10px;margin:0;padding:12px;background:var(--bg);border:1px solid var(--line);border-top:3px solid var(--warn)}
+#infoBody .rot-lanes li[data-stage=ready],.rot-lanes li[data-stage=ready]{border-color:var(--line);border-top-color:var(--go)}
+#infoBody .rot-lanes li[data-stage=free],.rot-lanes li[data-stage=free]{border:1px dashed var(--line);justify-content:center;min-height:132px}
+.lane-head{display:flex;align-items:center;gap:12px;min-width:0}
+.rot-lanes .lane-no{font:600 30px/1 var(--display);min-width:2ch}
+.lane-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:18px}
+.rot-lanes .lane-name{font-size:18px}
+.lane-free{color:var(--muted)}
+.lane-state{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px}
+.lane-state .reg-chip{background:var(--surface-2)}
+.lane-series{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+.lane-acts{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;margin-top:auto}
+.lane-acts button{min-width:0;min-height:44px;padding-inline:6px;font-size:14px}
+#infoBody .rot-queue li,.rot-queue li{flex-wrap:nowrap;padding:6px 6px 6px 12px;background:var(--bg)}
+.rot-queue li > span{flex:1;min-width:0;overflow-wrap:anywhere}
+.rot-queue .rot-acts{flex-wrap:nowrap}
+@media (max-width:520px){
+  .les-actions > *,.les-actions .reg-lesson button{width:100%}
+  .les-actions .reg-lesson{margin:0}
+  #infoBody .rot-queue li,.rot-queue li{flex-wrap:wrap}
+}
+@media (max-width:520px){#infoBody .rot-lanes li[data-stage=free],.rot-lanes li[data-stage=free]{min-height:64px}}

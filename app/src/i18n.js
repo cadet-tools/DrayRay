@@ -730,7 +730,7 @@ const TEXTS = {
   'reg.inPlace': ['Ir pozīcijā', 'Is in position'],
   'reg.free': ['Atbrīvot pozīciju', 'Free the position'],
   'reg.skip': ['Izlaist', 'Skip'],
-  'reg.exclude': ['Izslēgt', 'Remove from the lesson'],
+  'reg.exclude': ['Izslēgt', 'Remove'],
   'reg.turnMode': ['Vairāki piegājieni', 'Several turns'],
   'reg.turnQueue': ['Pēc katra atgriežas rindā', 'Back to the queue after each'],
   'reg.turnStay': ['Šauj uzreiz, neatstājot pozīciju', 'All at once, without leaving'],
