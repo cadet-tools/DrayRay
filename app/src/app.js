@@ -8,6 +8,7 @@ import { Session } from './session.js';
 import { Menu, STEPS } from './menu.js';
 import { byShots, exercise, shotsFor, DISTANCES } from './exercises.js';
 import { addResult } from './results.js';
+import { initScoreboard, recordSeries } from './flow/scoreboard.js';
 import { watchRounds } from './flow/rounds.js';
 import { showSafety } from './flow/safety.js';
 import { SoloView } from './flow/solo.js';
@@ -23,12 +24,15 @@ import { Education } from './edu/education.js';
 import { Library } from './edu/library.js';
 import { LibraryView } from './edu/libraryView.js';
 import { Editor } from './edu/editor.js';
+import { EMAIL, OWNER } from './content/info.js';
 import { APP_VERSION } from './version.js';
 import { PREP_ROUTES, currentRoute, initShell, isPage, markRoute, playIntro, renderNav, urlFor } from './shell/shell.js';
 import { renderPage } from './shell/pages.js';
 import { onConnectChange, onPhoneCamera, takeCode } from './flow/connect.js';
 import { PHONE_CAMERA, listVideoInputs } from './camera.js';
 import { watchBoards } from './flow/boards.js';
+import { currentLesson, laneNames, loadQueue, queueActions, watchLesson, loadLesson } from './flow/lesson.js';
+import { startNotices } from './flow/notify.js';
 import { authChanged, onAuth, setAuthProvider } from './account/auth.js';
 import { GOOGLE_CLIENT_ID } from './account/config.js';
 import { googleProvider } from './account/google.js';
@@ -350,6 +354,7 @@ async function launch(isSolo, friends = 0) {
         set: isSolo ? '' : current.setId,
         ...(isSolo || friends ? {} : { name: names[shooter.index - 1] || '', groupName: state.groupName || '' }) }) : null;
       if (kept?.unsaved) toast('toast.historyFull', 'warn');
+      if (scored && !isSolo && shooter.shots.length) recordSeries(shooter.index, shooter.name, shooter.shots);
     }
   };
   const current = new Session(isSolo
@@ -377,7 +382,7 @@ el('launchBtn').addEventListener('click', async () => {
   if (launching || !menu.safetyDone) return;
   const missing = menu.checkNames();
   if (missing >= 0) {
-    toast('toast.needNames', 'warn');
+    toast(currentLesson() ? 'rot.needPeople' : 'toast.needNames', 'warn');
     goStep('shooters');
     menu.focusName(missing);
     return;
@@ -555,6 +560,38 @@ const onClick = (id, fn) => el(id).addEventListener('click', () => { audio.click
 onClick('startAllBtn', (s) => s.startAll());
 watchRounds({ getSession: () => session, isScored: () => exercise(state.exercise).scored });
 watchBoards({ getSession: () => session, isScored: () => exercise(state.exercise).scored });
+// Dalībnieka vieta ir logs, kurā ir viņa vārds: treniņā no sesijas, pirms tā no sagatavošanas.
+// Pozīciju rinda: logos tie, kas tagad ir pozīcijās, un pabeigtās sērijas tiek saskaitītas.
+const counted = new WeakSet();
+setInterval(() => {
+  const queue = currentLesson() ? loadQueue() : null;
+  if (!queue) return;
+  const names = laneNames();
+  names.forEach((n, i) => { state.names[i] = n; });
+  if (!session || session.setup.solo) return;
+  session.shooters.forEach((s, i) => {
+    const lane = queue.lanes[i];
+    const want = names[i] || '';
+    if (s.name !== want && !s.isActive) { s.restart(); s.rename(want); }
+    if (!s.isDone) counted.delete(s);
+    else if (!counted.has(s) && lane?.stage === 'ready' && s.name === want) { counted.add(s); queueActions.seriesDone(lane.id); }
+  });
+}, 300);
+startNotices();
+initScoreboard(() => ({
+  shooters: session && !session.setup.solo ? session.shooters : [],
+  exercise: exerciseName(exercise(state.exercise), shotsFor(exercise(state.exercise), state.shotCount)),
+  groupName: state.groupName, distance: state.distance
+}), () => String(loadLesson()?.open ? loadLesson().started : 'free'));
+watchLesson({
+  getExercise: () => exercise(state.exercise).id,
+  isScored: () => exercise(state.exercise).scored,
+  getSeats: () => {
+    const shooters = session && !session.setup.solo ? session.shooters : [];
+    const names = shooters.length ? shooters.map((s) => s.name) : state.names.slice(0, state.shooterCount).map((n) => n || '');
+    return { names, shooters, positions: names.length };
+  }
+});
 document.querySelectorAll('.distance-select').forEach((select) => {
   select.append(...DISTANCES.map((m) => new Option(`${m} m`, String(m))));
   select.value = String(state.distance || '');
@@ -613,14 +650,19 @@ if (GOOGLE_CLIENT_ID) {
   }));
 }
 el('appVersion').textContent = `v${APP_VERSION}`;
+el('footDev').textContent = OWNER;
+el('footDev').href = `mailto:${EMAIL}`;
+el('footDev').title = EMAIL;
 el('boot').remove();
 // Animācija tikai, atverot sākuma adresi. Tieša saite uz sadaļu atveras uzreiz.
 onConnectChange(() => { if (screen === 'info' && currentRoute() === 'savienot') renderPage('savienot'); });
+// Dalībnieks, kas noskenējis nodarbības QR, arī redz sākuma animāciju.
+const joining = location.hash.startsWith('#/savienot/p/') || location.hash === '#/kods';
 takeCode();
 const fromStart = ['', 'kas'].includes(currentRoute());
 history.replaceState(history.state?.step ? history.state : null, '', location.href);
 render(!fromStart);
-if (fromStart) playIntro(() => focusScreen('setup'));
+if (fromStart || joining) playIntro(() => { if (fromStart) focusScreen('setup'); });
 else el('intro').remove();
 
 // ---------- Iestatījumu lapa ----------

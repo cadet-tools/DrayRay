@@ -20,7 +20,9 @@ Posma 03 pirmās daļas: ziņas, rinda, apstiprinājumi (03.a) un savienošana a
 | Tips | Papildu lauki | Piegāde |
 |---|---|---|
 | `hit` | `targetId`, `u`, `vPos` | Līdz apstiprina |
-| `board` | `targetId`, `state`, `n`, `name`, `scored`, `count`, `total`, `best`, `of`, `call`, `elapsed`, `shots` (līdz 60: `[u, v, punkti, laiks]`), `traces` | Vienreiz; dalībnieka telefonam |
+| `board` | `targetId`, `state`, `ex`, `n`, `name`, `scored`, `count`, `total`, `best`, `of`, `call`, `elapsed`, `shots` (līdz 60: `[u, v, punkti, laiks]`), `traces` | Vienreiz; dalībnieka telefonam |
+| `lesson` | `targetId`, `step`, `position`, `positions`, `ahead`, `series`, `of`, `pass`, `passes`, `moved`, `elapsed`, `duration`, `fullscreen`, `awake` | Vienreiz; nodarbības dalībniekam |
+| `here` | `targetId`, `what`: `presence`, `safety`, `position`, `left` | Līdz apstiprina |
 | `command` | `targetId`, `action`: `start`, `pause`, `resume`, `stop` | Līdz apstiprina |
 | `status` | `targetId`, `state` | Vienreiz; svarīgs tikai jaunākais |
 | `ack` | `ack` (apstiprinātais `eventId`) | Vienreiz |

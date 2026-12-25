@@ -330,10 +330,10 @@ const G = {
     ok('rezultātā distance', (await p.textContent('#resultDistance')).includes('7 m'));
     await p.click('#resultView a[data-route=progress]');
     await p.waitForSelector('.hist-item');
-    ok('sērija vēsturē ar distanci', (await p.textContent('.hist-item summary')).includes('7 m'));
-    await p.click('.hist-item summary');
-    await p.waitForSelector('.hist-item .dtarget .dt-shot');
-    ok('atvērtā sērijā tabula un mērķis', (await p.$$('.hist-item tbody tr')).length === 2 && (await p.$$('.hist-item .dt-shot')).length === 2);
+    ok('sērija vēsturē ar distanci', (await p.textContent('.hist-item')).includes('7 m'));
+    await p.click('.hist-item');
+    await p.waitForSelector('.hist-view .dtarget .dt-shot');
+    ok('atvērtā sērijā tabula un mērķis', (await p.$$('.hist-view tbody tr')).length === 2 && (await p.$$('.hist-view .dt-shot')).length === 2);
     await p.reload(); await p.waitForSelector('.hist-item');
     ok('vēsture saglabājas pēc pārlādēšanas', (await p.$$('.hist-item')).length === 1);
     await p.click('#histClear');
@@ -377,9 +377,9 @@ const G = {
     await p.click('#resultView a[data-route=progress]');
     await p.waitForSelector('.hist-item');
     ok('analīzes rādītāji un grafiki', (await p.$$('.hist-tile')).length >= 5 && (await p.$$('.chart svg')).length >= 4);
-    await p.click('.hist-item summary');
+    await p.click('.hist-item');
     await p.click('.hist-replay');
-    ok('vēsturē ir atskaņošana', await p.$eval('.hist-item svg.dtarget', (e) => e.classList.contains('playing')));
+    ok('vēsturē ir atskaņošana', await p.$eval('.hist-view svg.dtarget', (e) => e.classList.contains('playing')));
     noErrors(p);
 
     const g = await open(b, { role: 'instructor' });

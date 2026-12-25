@@ -183,6 +183,16 @@ Grupas treniņā dalībnieks var redzēt savu mērķi savā telefonā un nenākt
 
 Kods der vienai ierīcei. Savienojums beidzas, kad aizver treniņu vai nospiež „Atvienot”; lai savienotu vēlreiz, vajag jaunu kodu.
 
+## Rezultātu ekrāns
+
+Otrs monitors vai projektors dalībniekiem: vietas, rezultāti, kas šauj, kas nākamais un kurā pozīcijā jāiet.
+
+1. Vadītāja sagatavošanā (solis „Dalībnieki”) vai grupas treniņā spied „Ekrāns”, tad „Atvērt ekrānu jaunā logā”.
+2. Pārvelc logu uz otru ekrānu un uzklikšķini tajā, lai tas atvērtos pa visu ekrānu.
+3. Galveno logu neaizver: ekrāns rāda to, kas notiek tajā.
+
+Vietu nosaka punktu summa, vienādas summas gadījumā desmitnieku skaits. Numurs ir pieteiktajiem un ar roku pievienotajiem dalībniekiem; telefonā tas ir zem vārda. Ekrānā redzami vārdi, tāpēc pirms rādīšanas pārliecinies, ka tas dalībniekiem ir pieņemami; vārdus, rezultātus un izsaukumu var izslēgt. Jauna nodarbība sāk jaunu tabulu; bez nodarbības tā paliek līdz „Notīrīt ekrāna rezultātus”.
+
 ## Ja kaut kas nestrādā
 
 | Ko redzi | Ko darīt |
@@ -210,12 +220,19 @@ cadet.latvia@gmail.com
 
 Autors: Jānis Eglis. © 2025–2026 Jānis Eglis. Visas tiesības aizsargātas. Ārējās bibliotēkas un resursi saglabā to attiecīgās licences.
 
-## Dalībnieku pieteikšanās ar QR
+## Nodarbība ar dalībnieku telefoniem
 
-Vadītājam nav jāraksta vārdi pašam.
+1. Nodarbības solī „Dalībnieki” nospied „Atvērt reģistrāciju” un parādi QR kodu.
+2. Dalībnieki noskenē kodu, ieraksta vārdu un uzvārdu un nospiež „Pieteikties”. Sarakstā redzi, kurš savienots.
+3. „Ielikt nākamos logos” piešķir vietas; katra telefonā parādās viņa vieta, bet sērijas laikā mērķis un rezultāti.
+4. „Beigt nodarbību” aizver nodarbību visos telefonos.
 
-1. Nodarbības solī „Dalībnieki” nospied „Parādīt QR anketu” un atstāj logu atvērtu.
-2. Dalībnieki noskenē kodu, ieraksta vārdu un uzvārdu un nospiež „Pieteikties”.
-3. Aizver logu un nospied „Ielikt nākamos logos”. Nākamajai maiņai nospied vēlreiz.
+**Nodarbības gaita:** 1. solī izvēlies vingrinājumu (šāvienu skaitu sērijā). 2. solī izvēlies pozīciju skaitu, sērijas un piegājienus un parādi QR. Dalībnieku uzņem no saraksta vai zvaniņa labajā augšā. Dalībnieks telefonā izlasa drošības noteikumus. Spied **Izlozēt un aicināt**: telefonā parādās, kurš rindā, „Tu esi nākamais” un uz kuru pozīciju iet. Ja iestatījumos ieslēgta atļauja pozīcijā, pēc „Esmu pozīcijā” spied **Atļaut**. Sāc ar **Sākt visiem** vai katru logu atsevišķi. Pēc pēdējās sērijas telefonā ir „Atstāj pozīciju”, un pēc „Sapratu” tiek aicināts nākamais. Neatnākušu **Izlaid** vai **Izslēdz**; rindu pārkārto ar bultām. Dalībniekam bez telefona spied **Pievienot dalībnieku**, un pēc viņa sērijām **Atbrīvot pozīciju**.
 
-Sadaļā „Anketas lauki un glabāšana” var pievienot laukus (piemēram, klasi) un noteikt glabāšanas termiņu. Sarakstu var labot, dzēst un lejupielādēt. Dati glabājas tikai vadītāja pārlūkā.
+Vadītāja lapai nodarbības laikā jāpaliek atvērtai. Sadaļā „Nodarbības iestatījumi” var izslēgt klātbūtnes un vadītāja apstiprinājumu (tie ir ieslēgti) un citas iespējas, mainīt anketas laukus (sākumā „Klase / kurss”), pievienot anketas laukus, noteikt glabāšanas termiņu un saglabāt profilu. Dalībnieku var pievienot arī ar roku, labot, dzēst un lejupielādēt sarakstu. Dati glabājas tikai vadītāja pārlūkā.
+
+- **Kamera nestrādā:** zem QR koda ir adrese `…/#/kods` un 6 zīmju kods. Dalībnieks atver adresi un ieraksta kodu (tas der apmēram 10 minūtes; ekrānā vienmēr ir derīgais).
+- **Otrs ekrāns:** „Atvērt jaunā logā” atver QR un kodu atsevišķā logā, ko var pārvilkt uz monitoru vai projektoru.
+- **Cita grupa:** mainot grupas nosaukumu, sākas jauna nodarbība ar jaunu kodu. Kas visu izpildījis, var spiest „Piedalīties vēlreiz”.
+- **Rezultāti telefonā:** ja ieslēgts „trāpījumus redz tikai pēc sērijas”, sērijas laikā redzams tikai šāvienu skaits. Vēsturē sēriju atver ar pieskārienu.
+- Telefona skaņas sāk darboties pēc pirmā pieskāriena; iPhone klusais režīms tās var apklusināt.

@@ -185,6 +185,16 @@ In group training a participant can follow their own target on their phone inste
 
 A code works for one device. The connection ends when the training is closed or “Disconnect” is pressed; a new code is needed to connect again.
 
+## Results screen
+
+A second monitor or projector for participants: places, scores, who is shooting, who is next and which position to go to.
+
+1. In the leader setup (step “Participants”) or during group training press “Screen”, then “Open the screen in a new window”.
+2. Drag the window to the second screen and click it to go full screen.
+3. Keep the main window open: the screen shows what happens there.
+
+Places are decided by total points, then by the number of tens. Signed-up and manually added participants have a number; on their phone it is under the name. Names are visible on the screen, so make sure participants are fine with that; names, scores and the call can be switched off. A new lesson starts a new table; without a lesson it stays until “Clear the screen results”.
+
 ## If something does not work
 
 | What you see | What to do |
@@ -212,12 +222,19 @@ cadet.latvia@gmail.com
 
 Author: Jānis Eglis. © 2025–2026 Jānis Eglis. All rights reserved. Third-party libraries and assets keep their own licences.
 
-## Sign-up with a QR code
+## A lesson with participant phones
 
-The leader does not have to type the names.
+1. In the “Participants” step press “Open sign-up” and show the QR code.
+2. Participants scan it, enter first and last name and press “Sign up”. The list shows who is connected.
+3. “Fill windows with next” assigns positions; each phone shows its position, and the target and results during a series.
+4. “End the lesson” closes the lesson on all phones.
 
-1. In the “Participants” step of the lesson press “Show the sign-up QR code” and keep the window open.
-2. Participants scan the code, enter first and last name and press “Sign up”.
-3. Close the window and press “Fill windows with next”. Press again for the next group.
+**Lesson flow:** pick the exercise (shots per series) in step 1; in step 2 pick positions, series and turns and show the QR code. Admit participants from the list or the bell. They read the safety rules on their phones. Press **Draw and call**: phones show the place in line, “You are next” and the position to go to. If “allow in position” is switched on in the settings, press **Allow** after “I am in position”. Start with **Start all** or each window separately. After the last series the phone says “Leave the position” and the next person is called. **Skip** or **Remove** a no-show; reorder the queue with the arrows. For a participant without a phone use **Add a participant**, then **Free the position**.
 
-Under “Form fields and storage” you can add fields (for example, class) and set a storage period. The list can be edited, deleted and downloaded. The data is stored only in the leader’s browser.
+Keep the leader's page open during the lesson. Under “Lesson settings” presence and leader approval are on and can be switched off, as can other features; you can change the form fields (“Class / course” by default), set a storage period and save a profile. You can also add participants by hand, edit, delete and download the list. Data is stored only in the leader's browser.
+
+- **Camera does not work:** under the QR code there is the address `…/#/kods` and a 6-character code. The participant opens the address and types the code (it lasts about 10 minutes; the screen always shows the valid one).
+- **Second screen:** “Open in a new window” opens the QR code in its own window that can be moved to a monitor or projector.
+- **Another group:** changing the group name starts a new lesson with a new code. Someone who has finished can press “Take part again”.
+- **Results on the phone:** with “sees hits only after the series” on, only the shot count shows during a series. Tap a series in the history to open it.
+- Phone sounds start after the first tap; iPhone silent mode may mute them.

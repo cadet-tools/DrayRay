@@ -35,5 +35,22 @@ Pārbaudīta reģistrācija vairākās ierīcēs, saraksta atjaunošanās, oblig
 | Solis | Saturs | Stāvoklis |
 |---|---|---|
 | 1 | Dalībnieka telefons sērijas laikā | 0.30.0 |
-| 2 | Nodarbības gaita un dalībnieka ekrāni | nav sākts |
-| 3 | Vadītāja iestatījumi, profili, tukša grupa ar anketu | nav sākts |
+| 2 | Nodarbības gaita un dalībnieka ekrāni | 0.31.0; īsti telefoni nav pārbaudīti |
+| 3 | Vadītāja iestatījumi, profili, tukša grupa ar anketu | 0.31.0 |
+
+## Arhitektūra
+- Vadītāja dators (`flow/lesson.js`): viens pastāvīgs nodarbības kods; starpnieka istabu pēc 10 minūtēm izveido no jauna. Nodarbība turpinās, kamēr vadītāja lapa ir atvērta, un atsākas pēc pārlādes.
+- Telefons (`flow/participant.js`): sūta anketu ar savu savienojuma kodu; vadītāja dators pieslēdzas, un tālāk dati iet tieši (WebRTC). Ja tiešs savienojums neizdodas, pieteikums ir sarakstā, bet telefons stāvokļus nesaņem.
+- Ziņas: `lesson` (solis, vieta, iespējas, ilgums), `here` (klātbūtne), `board` (sērija).
+- Vieta ir logs, kurā ierakstīts dalībnieka vārds un uzvārds; divi dalībnieki ar vienādu vārdu dabū to pašu vietu.
+
+## Precizējumi 0.31.1
+
+- Noklusējums: lauks „Klase / kurss”, klātbūtnes un vadītāja apstiprinājums ieslēgti (kā maketos).
+- Maiņas lielums = izvēlētais šāvēju skaits. Rezultātu un vēstures ieraksti: vecākais augšā.
+
+## Precizējumi 0.31.2 (Jānis, 2026-12-25)
+
+- Ar reģistrāciju vadītājs vārdus neievada un dalībnieku skaitu neizvēlas; izvēlas tikai pozīciju skaitu. Vadītājs pieņem, programma izlozē.
+- Vadītājam jābūt paziņojumam par gaidošu dalībnieku arī kameras ekrānā.
+- Izloze: nejauša secība, maiņā tik, cik pozīciju; vēlāk pieņemtie nāk rindas galā. Kods: `app/src/flow/rotation.js`.

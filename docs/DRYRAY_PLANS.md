@@ -16,7 +16,7 @@ Rindas ir izpildes secībā, ne numuru secībā; posmu numurus un uzdevumu failu
 | 6 | Uztveršana un telefons: auto kalibrācija, mērķa kustība, sarkanais lāzers uz gaiša fona, telefona skati | 0.21.4–0.21.7, apvienots; fiziskās pārbaudes nav pabeigtas |
 | 7 | 04.a Sēriju vēsture ierīcē un šāvienu tabula (dalībnieku uzvarētājs, distance, „Pielāgojas…”) | 0.22.0–0.23.1, apvienots (arī grafiki, analīze, atskaņošana, vadītāja grupas, obligāts vārds un uzvārds) |
 | 8 | Trāpījumi ap mērķi (skat. zemāk) | Nav sākts; kārtu nosaka Jānis |
-| 9 | 03 [Savienojums starp ierīcēm](uzdevumi/03_savienojums.md), arī „Savienot ar datoru”, dalībnieka telefons un QR dalībnieku anketa | **Sākts**: 03.a–03.c apvienoti (0.24.0–0.27.0), telefonu kā kameru Jānis pārbaudīja praksē 2026-12-25; 03.d dalībnieka telefons (0.28.0) gaida apvienošanu un pārbaudi; 03.e pieteikšanās ar QR (0.29.0) gaida apvienošanu un pārbaudi; 03.f nav sākts; [dalībnieka vide](uzdevumi/03_dalibnieka_vide.md) (Jānis 2026-12-25): 1. solis 0.30.0, 2.–3. solis top; L1–L5 apstiprināti 2026-12-24 ([koncepcija](uzdevumi/03_savienojums.md)) |
+| 9 | 03 [Savienojums starp ierīcēm](uzdevumi/03_savienojums.md), arī „Savienot ar datoru”, dalībnieka telefons un QR dalībnieku anketa | **Sākts**: 03.a–03.c apvienoti (0.24.0–0.27.0), telefonu kā kameru Jānis pārbaudīja praksē 2026-12-25; 03.d dalībnieka telefons (0.28.0) gaida apvienošanu un pārbaudi; 03.e pieteikšanās ar QR (0.29.0) gaida apvienošanu un pārbaudi; 03.f nav sākts; [dalībnieka vide](uzdevumi/03_dalibnieka_vide.md) (Jānis 2026-12-25): 1.–3. solis 0.30.0–0.31.0, praktiskā pārbaude gaida; [nodarbības gaita](uzdevumi/03_nodarbibas_gaita.md) 0.33.0, pārbaude gaida; L1–L5 apstiprināti 2026-12-24 ([koncepcija](uzdevumi/03_savienojums.md)) |
 | 10 | 04 [Google konts un sinhronizācija](uzdevumi/04_google_progress.md) | Nav sākts (vajag Jāņa Google OAuth klientu) |
 | 11 | 05 [Vingrinājumi un dueļi](uzdevumi/05_vingrinajumi_duelji.md) | Nav sākts; uzvarētāja atzīme tabulā jau ir |
 | 12 | 06 [Trases un taktiskie uzdevumi](uzdevumi/06_trases.md) | Nav sākts |
@@ -51,3 +51,156 @@ Versijā 0.21.2 tajā pašā PR salaboti saskarnes atradumi no pārbaudes ar web
 Posmi 01–09 ir pirmās pārdodamās versijas saturs; 10–12 to padara pārdodamu; 13 ir vēlāk.
 
 **Pieņemtais risks:** īstā aprīkojuma pārbaude ir posmā 11. Ja telefons vai kamera uztvers slikti, trasēm un ātruma dueļiem var vajadzēt papildu darbu.
+
+## Jāņa prasību reģistrs
+
+Jāņa prasības vienuviet, lai nekas nepazūd. Agrākās pamatprasības (zīmols, konti, licences, trases, Studio, drošība) ir [produktā](DRYRAY_PRODUKTS.md), [lēmumos](DRYRAY_DECISIONS.md) un posmu uzdevumos. Stāvoklis **2026-12-25, ap 07:50**. Jaunu prasību pieraksta šeit, un stāvokli maina, kad mainās.
+
+| Apzīmējums | Nozīme |
+|---|---|
+| Prasīts | pierakstīts, nav būvēts |
+| Būvē | darbs sākts, vēl nav PR |
+| PR n | uzbūvēts, nav apvienots; pārbaudīts tikai ar imitētu kameru |
+| Apvienots | ir `main`; ja nav teikts citādi, ar īstu aprīkojumu nav pārbaudīts |
+| Jānis pārbaudīja | praktiska pārbaude ar īstu ierīci; imitācija par tādu neskaitās |
+
+### A. Nodarbības gaita ar dalībnieku telefoniem (2026-12-25)
+
+Šī ir noteicošā versija, ja agrāks apraksts atšķiras. Pamatprasības un maketi: [03. uzdevums](uzdevumi/03_savienojums.md), dalībnieka vides apraksts (`docs/uzdevumi/03_dalibnieka_vide.md`) un nodarbības gaitas apraksts (`docs/uzdevumi/03_nodarbibas_gaita.md`) nāk ar PR 26 un 27. Versiju numuri reģistrā ir zaru numuri līdz apvienošanai.
+
+**Vadītāja priekšdarbi:** izveido grupu; nosaka pozīciju skaitu, piegājienus, sērijas un šāvienus sērijā (lai programma zina, kā skaitīt), citus iestatījumus pēc vajadzības. Sagatavo vietu un parāda QR anketu.
+
+**Gaita:**
+
+1. Dalībnieks noskenē QR, aizpilda anketu un tiek reģistrēts; vadītājam veidojas saraksts.
+2. Dalībnieks iepazīstas ar drošības noteikumiem un spiež „Sapratu”.
+3. Telefons rāda, ka jāgaida sava kārta, un kurš pēc kārtas viņš ir.
+4. Kad kārta tuvojas, paziņo („Tu esi nākamais”); kad pienāk, parāda pozīciju, uz kuru iet.
+5. Pozīcijā dalībnieks spiež „Esmu pozīcijā”; telefonā atveras šīs pozīcijas mērķis bez atkārtotas QR skenēšanas.
+6. Vadītājs atļauj koplietot. Šo apstiprinājumu var ieslēgt un izslēgt.
+7. Vadītājs sāk treniņu; telefonā taimeris līdz sākumam un komanda „UGUNI”. „UGUNI” ir vienlaikus visām pozīcijām; paliek arī manuāls starts katrā logā atsevišķi.
+8. Dalībnieks telefonā redz savus rezultātus un trāpījumus tāpat kā vadītājs.
+9. Kad vadītāja noteiktā sesija beigusies, telefons rāda „Atstāj pozīciju”; pēc „Sapratu” šajā pozīcijā sākas nākamā izlozētā dalībnieka cikls.
+10. Kad dalībnieks pabeidz visu vingrinājumu kopumu, telefonā redz savu vēsturi ar animācijām, rezultātiem un grafikiem kā individuālajā vidē, un var saglabāt ierīcē vai Google kontā. Vēsture sakrājas no visām apmeklētajām nodarbībām.
+
+**Rinda un vadītāja vadība:**
+
+- Vietas izlozē programma; vadītājam dalībnieki nav jāsauc un vārdi nav jāraksta.
+- Piegājienus uzreiz vai ar atgriešanos rindā: izvēlas vadītājs.
+- Neieradušos vadītājs var pārcelt uz rindas beigām („novirzīts uz rindas beigām”) vai izslēgt („nav dalības nodarbībā”); dalībnieks redz skaidrojumu.
+- Vēlāk atnākušo vai izslēgto var pievienot kā jaunu dalībnieku rindas beigās.
+- Vadītājs jebkurā brīdī redz rindas secību un var to pārkārtot.
+- Dalībnieku bez telefona vadītājs jebkurā brīdī pievieno ar roku.
+- Vadītāja logos dalībnieki mainās atbilstoši reālajai situācijai.
+- Vadītājs uzņem dalībnieku (nevis dalībnieks gaida vadītāju).
+
+**Paziņojumi:** labajā pusē zvaniņa ikona; atverot redz ziņojumu ar pogām apstiprināt, noraidīt, atvērt visu sarakstu. Sarakstā var atzīmēt atsevišķus vai visus un apstiprināt vai noraidīt. Vadītājam jāuzzina arī tad, ja atvērts kameras skats.
+
+**Stāvoklis:**
+
+| Kas | Stāvoklis |
+|---|---|
+| Telefons kā datora kamera, arī mobilajos datos; vairāki mērķi; melnais taupīšanas ekrāns | Apvienots (0.27.0); **Jānis pārbaudīja** 2026-12-25 |
+| Dalībnieka telefons ar savu mērķi (03.d) | Apvienots (0.28.0); visa 03.d pārbaude nav pierakstīta |
+| QR anketa un dalībnieku saraksts (03.e) | PR 25; Jānis: vispirms pārbaudīs |
+| Dalībnieka pārskats, sērijas laiks, pelēks mērķis pirms starta, „UGUNI”, pirmais šāviens tabulā augšā, pilnekrāns, ekrāns neaizmieg (arī telefonam-kamerai) | PR 26 |
+| Nodarbības stāvokļi, vadītāja iestatījumi un profili, izloze | PR 27. Jānis izmēģināja 0.31.1: gaita **neatbilda** prasītajam |
+| Gaita pēc augstāk aprakstītā (rinda, „Esmu pozīcijā”, zvaniņš, vēsture telefonā) | PR 27 (0.33.0); ar īstiem telefoniem nav pārbaudīta |
+| Jāņa pārbaude ar īstu telefonu (0.33.0): apaļi apļi, cita pogas animācija, izvietojums, drošības logs ar ikonām, mazāk atļauju, vēsture pa nodarbībām un atsevišķā skatā, skaņas, rezultāts pēc sērijas, atkārtota dalība un jauns QR jaunai grupai, STOP | PR 27 (0.37.0); ar telefonu vēl nav pārbaudīts |
+| Īsais kods, ja telefona kamera nestrādā | PR 27 (0.37.0) |
+| Anketas QR jaunā logā ar logotipu otram ekrānam | PR 27 (0.37.0); maketu Jānis apstiprināja 2026-12-25 |
+| Šaušanas kļūdu analīze rezultātā pēc sērijas dalībniekam un vadītājam, arī apmācībā | Būvē (cits zars) |
+| Vadītāja pozīciju ekrāna dizains (Jānis: „dizains atkal nav kārtībā”) | Uzbūvēts (0.40.0), attēli nosūtīti, testa vidē vēl nav |
+| Vēstures saglabāšana Google kontā | Prasīts; vēlāk (04. posms, vajag Jāņa Google klientu) |
+| Darbs bez interneta (03.f) | Būvē (atsevišķs zars) |
+
+### B. Dalībnieka telefona dizains (2026-12-25)
+
+| Prasība | Stāvoklis |
+|---|---|
+| Visur pilns logo un BOOT sākumā; logo vietā virsrakstus neliek | PR 27 |
+| Animācijas un ikonas (savienošanās, sinhronizēšana, gaidīšana u. c.), interaktīvs un moderns, bet rīka kopējo dizainu nemaina | PR 27 |
+| Galvenais redzams bez ritināšanas, stāvus un guļus | PR 26 un 27 |
+
+### C. Mērķi un mērķu bibliotēka (2026-12-25)
+
+| Prasība | Stāvoklis |
+|---|---|
+| Jauni mērķi dažādiem vingrinājumiem: silueti un citi, pēc Jāņa parauga idejas (savs zīmējums, ne kopija) | Būvē; makets nosūtīts |
+| Katrs mērķis komplektā pa 4, ar DRYRAY logo | Būvē; makets nosūtīts |
+| Bibliotēka ar iespēju izdrukāt konkrēta vingrinājuma mērķu komplektu | Būvē |
+| Kontroles lapas drukāšanai | Būvē |
+| Pirms tam parādīt maketu (vispirms precizitātes mērķi) | Izpildīts, gaida Jāņa atsauksmi |
+
+### D. Vingrinājumi, dueļi un spēles
+
+Sīkāk [05. uzdevumā](uzdevumi/05_vingrinajumi_duelji.md).
+
+| Prasība | Stāvoklis |
+|---|---|
+| Individuālie veidi un seši dueļi | PR 29 |
+| Taktiskie vingrinājumi ar laiku un signālu (piemēram, pēc signāla trāpīt norādītajā vietā) | Būvē |
+| Precizitātes vingrinājumi obligāti paliek | PR 29 |
+| Visi ieteiktie (silueti, ķīlnieks, galva, figūras ar cipariem, punkti 1–10, sektoru disks, vadības lapa) un vēl varianti taktikai, precizitātei un spēlēm | Būvē |
+| Šie uzdevumi arī individuālajā profilā | Būvē |
+| Vingrinājumi vadītāja nodarbībā | Prasīts |
+
+| Arhitektūrā var pievienot jaunus mērķus un vingrinājumus, lai jaunas Jāņa idejas var ielikt bez konfliktiem ([prasība](DRYRAY_ARCHITECTURE.md#mērķu-un-vingrinājumu-paplašināmība)) | Prasīts; PR 29 vingrinājumi jau ir aprakstīti kā dati, mērķu katalogs top |
+
+### E. Projektors un monitors (2026-12-25)
+
+| Prasība | Stāvoklis |
+|---|---|
+| Mērķi un vingrinājumi ar digitālu animāciju uz projektora | Būvē pirmo (duelējošais koks) |
+| Mērķis atveras jaunā logā; rezultātus rāda dalībniekiem | Būvē |
+| Ja iespējams, arī uz glancēta monitora ekrāna | Būvē; jāpārbauda ar īstu lāzeru (atspīdumi) |
+| Vēlāk citi projektora veidi (idejas: spēles ar krītošiem un kustīgiem mērķiem, ātruma, izsekošanas un pārejas vingrinājumi, virtuāla šautuve ar posmu tabulu) | Prasīts |
+
+Jānim ir projektors un aizsargbrilles; pārbaude uz projektora vēl nav notikusi.
+
+### F. Uztveršana un kameras
+
+| Prasība | Stāvoklis |
+|---|---|
+| Viena kamera ņem vairākus mērķus (saglabāt) | Apvienots; Jānis pārbaudīja |
+| „Kamera / Grafiskais”, noklusējums kamera | Apvienots; Jānis pārbaudīja ar web kameru (0.21.1) |
+| Zilgans caurspīdīgs kalibrētā taisnstūra pildījums ar orientāciju; slēdzis kodu marķējumiem | Apvienots |
+| Kalibrāciju piedāvāt uzreiz, ar iespēju neveikt; sarkanais lāzers web kamerai pēc noklusējuma | Apvienots |
+| Pēc mērķa kustības paziņot un pārkalibrēt | Apvienots; ar īstu telefonu nav apstiprināts |
+| Sarkanais lāzers uz pelēkā un baltā, izslēdzams | Apvienots; Jānis atzina par noderīgu |
+| Šaut garām mērķim: slēdzis „Tvert / Netvert”, un tverot rāda visu kameras laukumu | PR 28 |
+| Pilna šāviena cikla animācija (ceļš līdz šāvienam) | Prasīts (P11); ir tikai šāvienu atskaņošana |
+| Šāvienu animācija un analīze arī vadītāja grupas skatā | Prasīts (P13); vēsturē atskaņošana ir |
+| ELP global shutter kamera ar IR lāzeru | Ar pašreizējo programmu nav pārbaudīta |
+
+### G. Rezultāti, vēsture, telefons individuālajā vidē
+
+| Prasība | Stāvoklis |
+|---|---|
+| Vēsture ar grafikiem, datumiem, labākajiem rezultātiem, atskaņošanu un analīzi; tāpat vadītājam; dalībnieku grupas | Apvienots |
+| Bez skaita ierobežojuma un bez klusas dzēšanas; eksports | Apvienots |
+| Iekrāsots trāpītais gredzens; tabula pēc dueļa; telefonā visi dalībnieki vienā skatā; rezultāti augstāk par pogām | Apvienots |
+| Iestatījumus atceras pārlūkā, vēlāk kontā | Pārlūkā apvienots; kontā prasīts (04) |
+| Telefonā vadītāja vidi nerāda | Apvienots |
+
+### Rezultātu ekrāns (2026-12-25)
+
+| Prasība | Stāvoklis |
+|---|---|
+| Prezentācijas ekrāns (otram displejam vai projektoram): dalībnieku rezultāti un vieta grupā; lietojams sacensībās un citur, tāpēc ekrānā neraksta „Sacensības” | Maketis apstiprināts; 0.38.0 zarā claude/project-thread-vyezub, testa vidē vēl nav; ar projektoru nav pārbaudīts |
+| Tajā pašā ekrānā organizācija: kurš pēc kārtas, kur jāiet, kurā vietā dalībnieks ir | Maketis apstiprināts; 0.38.0 zarā claude/project-thread-vyezub, testa vidē vēl nav; ar projektoru nav pārbaudīts |
+
+### H. Produkts un darba kārtība
+
+- „Vadītājs” (angliski „Leader”), nevis „instruktors”; bez fokusa uz vienu nozari (skolotāji, instruktori, karavīri u. c.).
+- Katru jaunu ekrānu uzreiz sakārto: vienots ar pārējo saskarni, bez nejaušiem tekstiem, pārbaudīts telefonā (mērķis pēc iespējas liels) un datorā.
+- Apstiprinātos logotipus, krāsas, fontus un formas nemaina. Saglabā visu, kas strādā, un vēsturiskās versijas. Pazudušas funkcijas neizņem no plāna bez Jāņa apstiprinājuma.
+- Darbs pēc apstiprinātā plāna; neatkarīgus darbus dara paralēli atsevišķos zaros; testa vidē versijas liek pa vienai. 03. posms šobrīd ir pirmais.
+- Atbildi vai pārbaudi gaidot, neatkarīgos darbus neaptur.
+- Jāni iesaista tikai par būtisku koncepta maiņu, papildu izmaksām, ārēja pakalpojuma konfigurēšanu vai fizisku pārbaudi.
+- Jaunus maksas pakalpojumus neslēdz bez piekrišanas. Cloudflare kontam ir maksas plāns. Citu CADET projektu iestatījumus nemaina.
+- Repozitorijs pagaidām paliek publisks; privatizēšana vēlāk.
+- Testu apjomu nesamazina un mākslīgus lietotāju ierobežojumus neievieš.
+- Dokumentāciju atjauno pēc katra posma, lai darbu var pārņemt cits; dublējošus dokumentus neveido.
+- Apvieno tikai pēc Jāņa vārda un zaļām pārbaudēm.
+- Imitētu testu nedrīkst saukt par fiziskas lāzera uztveršanas pārbaudi.

@@ -2,6 +2,92 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
+## [0.40.0] – 2026-12-25
+
+### Mainīts
+
+- Vadītāja nodarbības un pozīciju ekrāns pārveidots: viena nodarbības kartīte, vienādas pozīciju kartītes, parasta izmēra pogas; „Izslēgt”, „Beigt nodarbību” un „Izlozēt no jauna” kļūst sarkanas tikai pirms apstiprinājuma.
+- Nodarbības laiks virs stundas rādās kā „3 h 57 min”.
+
+## [0.38.0] – 2026-12-25
+
+### Pievienots
+
+- Rezultātu ekrāns atsevišķā logā (otram monitoram vai projektoram): vietas pēc punktiem un desmitniekiem, sērijas, pozīcijas, rinda un izsaukums uz pozīciju. LV un EN.
+- Dalībnieka numurs ekrānā un telefonā.
+- Vadītājs var paslēpt vārdus, rezultātus vai izsaukumu, atsaukt pēdējo sēriju un notīrīt ekrāna rezultātus.
+- Ar projektoru un īstu lāzeru nav pārbaudīts.
+
+## [0.37.1] – 2026-12-25
+
+### Labots
+
+- Dalībnieka telefona vēsturē vairs nepazūd sērija, kurai visi šāvienu skaitļi sakrīt ar iepriekšējo.
+
+## [0.37.0] – 2026-12-25
+
+Pēc Jāņa pārbaudes ar īstu telefonu (0.33.0). Numuri 0.34.0–0.36.0 aizņemti citos zaros.
+
+### Pievienots
+
+- Īsais 6 zīmju kods (`#/kods`), ja telefona kamera nevar noskenēt QR. Kods mainās apmēram ik pēc 9 minūtēm; starpnieka kods (`Code.gs`) nav jāmaina.
+- QR un īsais kods atsevišķā logā („Atvērt jaunā logā”) otram ekrānam vai projektoram, pēc Jāņa apstiprināta maketa.
+- Dalībnieka telefonā skaņas signāli (aicinājums, atskaite, „Uguni”, apturēšana, noslēgums) un STOP, kad vadītājs aptur.
+- Iestatījums „Dalībnieks trāpījumus redz tikai pēc sērijas” (noklusējumā ieslēgts).
+- Poga „Piedalīties vēlreiz” tam, kurš visu izpildījis.
+- Sērija atveras atsevišķā skatā ar „Iepriekšējais”, „Nākamais” un krustiņu; vēsture sadalīta pa nodarbībām un dienām.
+
+### Mainīts
+
+- Mainot grupu, sākas jauna nodarbība ar jaunu QR; tas pats telefons drīkst pieteikties no jauna. Iepriekšējās nodarbības dalībnieki sarakstā atzīmēti un neprasa uzņemšanu.
+- Atļauja katrai pozīcijai („Atļaut”) noklusējumā izslēgta. Vadītājam jāuzņem, jāizlozē un jāsāk.
+- Telefonā drošības noteikumi ar tām pašām ikonām kā vadītājam, apaļi animācijas apļi, pogām gaismas josla ēnas vietā, galvenā poga apakšā.
+- Pēc sērijas rezultātu lapa ritinās un mērķis ir mazāks; vēstures mērķis ir vidū, pogas vienā režģī.
+- Pārbaudīts tikai ar imitētu kameru, starpnieku un telefoniem.
+
+## [0.33.1] – 2026-12-25
+
+### Mainīts
+
+- Kājene ir viena tieva josla: pa kreisi izstrādātājs CADET.LV (saite uz e-pastu), pa labi DRYRAY ar versiju, viens paziņojums, ka rīks ir izstrādē, un privātuma politika; telefonā divas rindas. Autora vārda programmā vairs nav.
+- „Par DRYRAY” blokos; privātuma politika atbilstoši tam, ko programma glabā un sūta (arī QR pieteikšanās, dalībnieka telefons, starpnieks); palīdzība, noteikumi, piekļuve un demonstrācija bez izstrādes tekstiem.
+- Īpašnieks, gadi un e-pasts vienuviet (`app/src/content/info.js`); CLAUDE.md noteikums informāciju atjaunot līdz ar izmaiņām.
+- Uztveršana nav mainīta.
+
+## [0.33.0] – 2026-12-25
+
+### Mainīts
+
+- Nodarbības gaita pārbūvēta pēc [Jāņa apraksta](docs/uzdevumi/03_nodarbibas_gaita.md): vadītājs uzņem dalībnieku, telefonā drošības noteikumi, pozīciju rinda (nākamais, ej uz pozīciju, esmu pozīcijā, atstāj pozīciju), atļauja pozīcijā (ieslēdzama), piegājieni un sērijas, „Izlaist” un „Izslēgt”, rindas pārkārtošana. Aizstāj 0.31.2 maiņas.
+- Vadītāja zvaniņš ar paziņojumiem un sarakstu (uzņemt vai noraidīt atsevišķus vai visus).
+- Dalībnieka vēsture telefonā ar grafikiem un CSV; Google konts „Izstrādē”.
+- Dalībnieka telefonā sākuma animācija, kustīgas ikonas un pārejas.
+- Ar īstiem telefoniem nav pārbaudīts.
+
+## [0.31.2] – 2026-12-25
+
+### Mainīts
+
+- Reģistrētiem dalībniekiem vadītājs vārdus neraksta: dalībniekus pieņem, un programma izlozē maiņas un pozīcijas. Telefons rāda maiņu, pozīciju, maiņas pirms sevis un „Ej uz pozīciju”; pēc savas maiņas paliek rezultāts.
+- „Nākamā maiņa” sagatavošanā un treniņa ekrānā; vēlāk pieņemtie nāk rindas galā.
+- Paziņojums vadītājam jebkurā ekrānā, kad dalībnieks gaida pieņemšanu, ar pogu „Pieņemt”. Vadītāja pieņemšana der arī bez klātbūtnes atzīmes.
+
+## [0.31.1] – 2026-12-25
+
+### Mainīts
+
+- Anketā bez iestatīšanas ir lauks „Klase / kurss”; vadītājs to var mainīt vai izņemt un pierakstīt grupas nosaukumu, ko dalībnieks redz anketā.
+- Klātbūtnes un vadītāja apstiprinājums ir ieslēgti (var izslēgt); visus gaidošos var apstiprināt reizē.
+- Maiņā ir tik dalībnieku, cik šāvēju izvēlēts; dalībnieka telefonā mērķu un pozīciju rinda, noslēgumā grupa un dalība.
+- QR logā saiti var nokopēt. Treniņu vēsture kārtota no vecākā augšā līdz jaunākajam apakšā.
+
+## [0.31.0] – 2026-12-25
+
+### Pievienots
+
+- Nodarbības gaita dalībnieka telefonā: anketa, gaidīšana, klātbūtnes apstiprinājums, vadītāja apstiprinājums, piešķirtā vieta ar animāciju, sērijas pārskats un noslēgums; nodarbības ilgums un savienojuma statuss. Telefons atceras pieteikumu un savienojas no jauna pēc pārlādes vai pārtrūkuma.
+- Vadītāja nodarbības iestatījumi (katrs posms atsevišķi), nosaukti profili, dalībnieka pievienošana ar roku, „Beigt nodarbību”. Ar īstiem telefoniem nav pārbaudīts.
+
 ## [0.30.0] – 2026-12-25
 
 ### Mainīts

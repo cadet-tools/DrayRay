@@ -229,6 +229,12 @@ export class Shooter {
   }
 
   // Vārds paziņojumiem: dalībnieka ierakstītais vai „Dalībnieks 2”.
+  // Nākamā maiņa tajā pašā logā.
+  rename(name) {
+    this.name = name;
+    if (name) putRaw(this.nameEl, name); else put(this.nameEl, 'queue.free');
+  }
+
   get _label() { return this.name || t('person.n', { n: this.index }); }
 
   _labelView() { putAttr(this.canvas, 'aria-label', 'win.view', { name: this._label }); }

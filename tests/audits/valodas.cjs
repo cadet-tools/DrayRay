@@ -21,7 +21,7 @@ const ok = (name, list) => { if (list.length) bad++; console.log(`${list.length 
 
   const files = ['index.html', 'targets/generator.html', ...fs.readdirSync(path.join(app, 'src'), { recursive: true }).filter((f) => f.endsWith('.js') && f !== 'i18n.js').map((f) => `src/${f}`)];
   const code = files.map(read).join('\n');
-  const isKey = /['":`]((?:app|lang|common|person|target|camera|setup|cell|shooters|shots|mode|cams|bar|all|one|status|cam|phase|win|score|legend|light|set|cal|aruco|toast|dlg|print|edu|task|about|level|shape|lib|cat|ed|nav|foot|boot|acc|who|menu|home|ex|prep|equip|safety|solo|wip|feed|calib|dist|hist|rounds|grp|conn|reg)\.[a-zA-Z0-9.]+)(?=['";`])/g;
+  const isKey = /['":`]((?:app|lang|common|person|target|camera|setup|cell|shooters|shots|mode|cams|bar|all|one|status|cam|phase|win|score|legend|light|set|cal|aruco|toast|dlg|print|edu|task|about|level|shape|lib|cat|ed|nav|foot|boot|acc|who|menu|home|ex|prep|equip|safety|solo|wip|feed|calib|dist|hist|rounds|grp|conn|reg|me|rot|queue|note|res)\.[a-zA-Z0-9.]+)(?=['";`])/g;
   const used = new Set([...code.matchAll(isKey)].map((m) => m[1]));
   ok('visas lietotās atslēgas ir vārdnīcā', [...used].filter((k) => !T[k]));
   // Saliktas atslēgas: `cell.${solis}`, `${all|one}.poga`.
@@ -33,15 +33,17 @@ const ok = (name, list) => { if (list.length) bad++; console.log(`${list.length 
   for (const f of files) {
     if (f === 'src/edu/questions.js') continue; // abu valodu jautājumus pārbauda izglitiba.cjs
     if (f.startsWith('src/content/')) continue; // garie teksti: abu valodu uzbūvi salīdzina zemāk
-    const body = read(f).replace('Jānis Eglis', '').replace(/<!--[\s\S]*?-->|\/\*[\s\S]*?\*\/|^\s*\/\/.*$|\s\/\/ .*$/gm, '').replace(/<p id="boot"[\s\S]*?<\/p>/, '');
+    const body = read(f).replace(/<!--[\s\S]*?-->|\/\*[\s\S]*?\*\/|^\s*\/\/.*$|\s\/\/ .*$/gm, '').replace(/<p id="boot"[\s\S]*?<\/p>/, '');
     body.split('\n').forEach((line) => { if (/[āčēģīķļņšūž]/i.test(line)) stray.push(`${f}: ${line.trim().slice(0, 60)}`); });
   }
   ok('nav tekstu ārpus vārdnīcas', stray);
   // Garajiem tekstiem abās valodās vienāda uzbūve: tie paši bloki, punktu un rindu skaits, tās pašas saites.
   const shape = (list) => JSON.stringify(list.map(([type, data]) => [type, Array.isArray(data) ? data.length : 1, (JSON.stringify(data).match(/\]\(([^)]+)\)/g) || []).join()]));
   const uneven = [];
-  for (const f of fs.readdirSync(path.join(app, 'src/content'))) {
-    const mod = (await import('data:text/javascript;base64,' + Buffer.from(read(`src/content/${f}`)).toString('base64'))).default;
+  const url = (code) => 'data:text/javascript;base64,' + Buffer.from(code).toString('base64');
+  const info = url(read('src/content/info.js'));
+  for (const f of fs.readdirSync(path.join(app, 'src/content')).filter((n) => n !== 'info.js')) {
+    const mod = (await import(url(read(`src/content/${f}`).replace("'./info.js'", `'${info}'`)))).default;
     for (const [name, pair] of Object.entries(mod.lv ? { '': mod } : mod)) {
       if (shape(pair.lv) !== shape(pair.en)) uneven.push(`${f} ${name}`.trim());
       if (/[āčēģīķļņšūž]/i.test(JSON.stringify(pair.en).replace(/Jānis/g, ''))) uneven.push(`${f}: latviešu burti angļu tekstā`);

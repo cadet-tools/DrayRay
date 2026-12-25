@@ -70,7 +70,7 @@ export class Menu {
       state[key] = cast(v);
       this.sync();
     });
-    const fillNames = (names) => {
+    const fillNames = this.fillNames = (names) => {
       names.forEach((n, i) => {
         state.names[i] = cleanName(n);
         this.nameInputs[i].querySelector('input').value = state.names[i];
@@ -79,8 +79,10 @@ export class Menu {
       this.sync();
     };
     this.groups = groupPanel({ state, onNames: fillNames });
-    this.registration = registrationPanel({ onNames: fillNames });
-    pick('shooterChooser', 'n', 'shooterCount');
+    this.registration = registrationPanel({ onNames: fillNames, shiftSize: () => this.shiftSize });
+    // Maiņas lielums ir vadītāja izvēle; nepilna pēdējā maiņa to nemaina.
+    this.shiftSize = state.shooterCount;
+    onChoice('shooterChooser', 'n', (v) => { audio.click(); state.shooterCount = Number(v); this.shiftSize = state.shooterCount; this.sync(); });
     pick('cameraChooser', 'n', 'cameraCount');
     onChoice('setupShotPresets', 'n', (v) => { audio.click(); this.setShots(Number(v)); });
     pick('setupModeSeg', 'm', 'detectionMode', String);
@@ -110,6 +112,9 @@ export class Menu {
 
   // Atzīmē un atgriež pirmo logu, kuram trūkst vārda un uzvārda; -1, ja netrūkst.
   checkNames() {
+    this.registration.ensureDraw();
+    // Ar rindu vārdus dod pozīcijas; brīva pozīcija nav kļūda.
+    if (this.registration.queued()) return -1;
     let first = -1;
     this.nameInputs.forEach((row, i) => {
       const input = row.querySelector('input');

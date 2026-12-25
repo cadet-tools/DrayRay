@@ -75,6 +75,11 @@
 | 2026-12-24 | Cloudflare kontam ir maksas plāns | Jāņa lēmums | Jānis |
 | 2026-12-24 | Rezultātu vēsturei nav skaita ierobežojuma un automātiskas dzēšanas; CSV eksports; pilnu krātuvi pasaka lietotājam | L3; bez klusas vēstures zaudēšanas | Izstrāde |
 | 2026-12-24 | Identisku kodu (vienāds git koks) pēc apvienošanas otrreiz nepārbauda; pārbaužu apjoms nemainās | Jāņa lēmums par dublēšanu | Izstrāde |
+| 2026-12-25 | Neatkarīgus darbus dara paralēli atsevišķos zaros; testa vidē versijas pa vienai; 03. posms pirmais; repozitorija privatizēšana atlikta; maksas pakalpojumus bez piekrišanas neslēdz | Jāņa lēmums | Jānis |
+| 2026-12-25 | Nodarbības rinda: programma izlozē; „UGUNI” vienlaikus, iespējams arī manuāls starts; piegājienus uzreiz vai ar atgriešanos rindā un apstiprinājumu pozīcijā nosaka vadītājs; neieradušos pārceļ vai izslēdz ar skaidrojumu | Jāņa atbildes | Jānis |
+| 2026-12-25 | Dalībnieka vēsturi tagad glabā ierīcē, Google kontā vēlāk (04. posms) | Vajag Jāņa Google klientu | Jānis |
+| 2026-12-25 | Mērķus zīmē pašu (ne citu ražotāju kopijas), komplektos pa 4 ar DRYRAY logo | Autortiesības; Jāņa prasība | Jānis (komplekti, logo), izstrāde (savi zīmējumi) |
+| 2026-12-25 | Programmā nerāda autora vārdu (CADET.LV · DRYRAY, cadet.latvia@gmail.com); par izstrādi ir viens paziņojums; informācijas lapas atjauno līdz ar faktiem | Jāņa prasība | Jānis |
 
 ## Neatrisinātie jautājumi
 
