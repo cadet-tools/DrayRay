@@ -2,11 +2,32 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
+## [0.43.0] – 2026-12-25
+
+### Mainīts
+
+- Dalībnieka telefonā apmācības soļi ietilpst vienā ekrānā bez ritināšanas; pogas vairs neiziet ārpus rāmjiem.
+- Savienojuma statuss ir augšā pa labi.
+- Kļūdu analīze neatveras pati: zem rezultāta ir poga „Analizēt” (dalībniekam un vadītājam), analīze atveras logā.
+- Sērijas laikā telefonā mērķis aizņem visu ekrānu.
+- Vadītājs nodarbības iestatījumos var izslēgt apmācību telefonā.
+- Jautājumā par mēlīti: „Turēt pirkstu uz mēlītes, kamēr nešauj” (nedrīkst). Poga „Šaut” ir zem elpošanas skaidrojumiem.
+- Pārbaudīts tikai ar imitētu kameru.
+
+## [0.42.0] – 2026-12-25
+
+### Pievienots
+
+- Izstrādātāja režīms testēšanai: iestatījumos „Atvērt izstrādātāja logu” (arī Ctrl+Shift+D). Jaunā logā darbību žurnāls (kas spiests, kas atvēries, paziņojumi, stāvokļi, kamera, kļūdas), ierīce, krātuve, rādīšanas palīgi un ekrāna izmēri. LV un EN.
+- Žurnāls paliek tikai pārlūkā; ievadīto tekstu neraksta, dalībnieku vārdus aizklāj.
+- Pārbaudīts tikai ar imitētu kameru.
+
 ## [0.41.2] – 2026-12-25
 
 ### Labots
 
 - „Nodarbības iestatījumi” un „Parādīt adresi” izskatās kā pogas ar bultiņu, lai var redzēt, ka tos var atvērt.
+
 ## [0.41.1] – 2026-12-25
 
 ### Labots

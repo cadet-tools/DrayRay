@@ -18,7 +18,7 @@ const edit = (file, pairs) => {
 
 fs.rmSync(out, { recursive: true, force: true });
 // Tikai tas, ko atver pārlūks; palaišanas skripti un Node.js serveris demonstrācijai nav vajadzīgi.
-for (const item of ['index.html', 'results.html', 'css', 'src', 'assets', 'targets']) fs.cpSync(path.join(root, 'app', item), path.join(out, item), { recursive: true });
+for (const item of ['index.html', 'results.html', 'dev.html', 'css', 'src', 'assets', 'targets']) fs.cpSync(path.join(root, 'app', item), path.join(out, item), { recursive: true });
 fs.copyFileSync(path.join(root, 'AUTORTIESIBAS.md'), path.join(out, 'AUTORTIESIBAS.md'));
 
 // Mērķu atpazīšana no šīs pašas adreses, lai demonstrācija nav atkarīga no citas vietnes.

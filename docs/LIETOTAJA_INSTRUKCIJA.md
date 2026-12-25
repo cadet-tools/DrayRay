@@ -199,6 +199,10 @@ Sadaļā „Apmācība” soli pa solim atkārto drošības likumus, precīzas �
 
 Ja sērijā ir vismaz 3 trāpījumi, pie rezultāta redzama analīze: kas visticamāk nav kārtībā, kāpēc un kā to labot. Zem 5 trāpījumiem tā ir agrīna norāde. Trāpījumi rāda tikai iespējamos iemeslus. Kreiļiem jāizvēlas „Kreilis”.
 
+## Izstrādātāja režīms (testēšanai)
+
+**Iestatījumi → Atvērt izstrādātāja logu** (vai Ctrl+Shift+D) atver jaunu logu. **Žurnālā** redzams, kas spiests, kas atvēries, paziņojumi, stāvokļi, kamera un kļūdas; ar **Lejupielādēt žurnālu** vai **Kopēt tekstu** to var pievienot kļūdas aprakstam. **Ierīce**, **Krātuve** un **Rādīšana** palīdz pārbaudīt datoru vai telefonu: elementu robežas, pieskārieni, ekrāna izmērs. Dati paliek šajā pārlūkā; ievadīto tekstu neraksta, dalībnieku vārdus aizklāj. Režīmu izslēdz cilnē **Lietotne**.
+
 ## Ja kaut kas nestrādā
 
 | Ko redzi | Ko darīt |

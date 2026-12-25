@@ -201,6 +201,10 @@ The "Training" section reviews the safety laws, accurate shooting fundamentals, 
 
 With at least 3 hits in a series, the result shows an analysis: what is most likely wrong, why and how to fix it. Under 5 hits it is an early indication. Hits only show likely causes. Left-handed shooters choose "Left-handed".
 
+## Developer mode (testing)
+
+**Settings → Open the developer window** (or Ctrl+Shift+D) opens a new window. Its **Log** lists what was pressed, what opened, notices, statuses, the camera and errors; **Download the log** or **Copy text** to attach it to a bug report. **Device**, **Storage** and **Display** help check a computer or phone: element bounds, taps, screen size. Data stays in this browser; typed text is not recorded and participant names are masked. Turn the mode off in the **App** tab.
+
 ## If something does not work
 
 | What you see | What to do |

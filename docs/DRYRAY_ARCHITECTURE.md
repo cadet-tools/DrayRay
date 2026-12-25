@@ -145,3 +145,7 @@ Jāņa prasība, 2026-12-25: jaunus mērķus un vingrinājumus var pievienot vē
 ## Apmācība un grupas analīze (0.39.0)
 
 `app/src/analysis/group.js` ir tīra funkcija: no trāpījumu koordinātēm (un laikiem, ja ir) nosaka grupas formu, virzienu un iespējamos iemeslus. `view.js` to rāda rezultātā. Punktu skaitīšanu un uztveršanu tā neietekmē. `app/src/course/` ir apmācības soļi (`course.js`) un pašu zīmējumi (`art.js`). Dalībnieka telefonā apmācības beigās sūta to pašu drošības apstiprinājumu kā agrāk; protokols nav mainīts.
+
+## Izstrādātāja režīms (0.42.0)
+
+`src/dev/log.js` ielādējas pirms `app.js` un, tikai ieslēgtā režīmā, vēro lapu (klikšķi, dialogi, ekrāni, paziņojumi, jauni logi, kamera, kļūdas); programmas un uztveršanas uzvedību nemaina. `dev.html` + `src/dev/panel.js` lasa žurnālu no pārlūka krātuves (`dryray_devlog_v1`, līdz 1500 ierakstiem). Nekas netiek sūtīts.

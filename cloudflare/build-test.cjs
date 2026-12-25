@@ -14,7 +14,7 @@ const edit = (file, from, to) => {
 };
 
 fs.rmSync(out, { recursive: true, force: true });
-for (const item of ['index.html', 'results.html', 'css', 'src', 'assets', 'targets']) fs.cpSync(path.join(root, 'app', item), path.join(out, item), { recursive: true });
+for (const item of ['index.html', 'results.html', 'dev.html', 'css', 'src', 'assets', 'targets']) fs.cpSync(path.join(root, 'app', item), path.join(out, item), { recursive: true });
 fs.copyFileSync(path.join(root, 'AUTORTIESIBAS.md'), path.join(out, 'AUTORTIESIBAS.md'));
 fs.mkdirSync(path.join(out, 'vendor'));
 fs.copyFileSync(path.join(cv, 'dist/opencv.js'), path.join(out, 'vendor/opencv.js'));
