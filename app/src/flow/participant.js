@@ -143,7 +143,7 @@ async function join() {
         if (mine !== run) return;
         if (msg.type === 'lesson') {
           const previous = lesson?.step;
-          const same = lesson && ['step', 'no', 'moved', 'position', 'positions', 'ahead', 'series', 'of', 'pass', 'passes', 'duration', 'fullscreen', 'awake'].every((k) => lesson[k] === msg[k]);
+          const same = lesson && ['planned', 'step', 'no', 'moved', 'position', 'positions', 'ahead', 'series', 'of', 'pass', 'passes', 'duration', 'fullscreen', 'awake'].every((k) => lesson[k] === msg[k]);
           lesson = msg;
           // Pēc pārlādes pieteikumu no jauna nesūta.
           if (out()) { me.joined = false; keep(); }
@@ -197,9 +197,14 @@ const clockText = (ms) => {
   const two = (n) => String(n).padStart(2, '0');
   return s < 3600 ? `${Math.floor(s / 60)}:${two(s % 60)}` : `${Math.floor(s / 3600)} h ${two(Math.floor(s / 60) % 60)} min`;
 };
+// Vadītāja iestatītam laikam telefons rāda atlikušo.
+const lessonTime = () => {
+  const passed = Date.now() - started;
+  return lesson?.planned ? clockText(Math.max(0, lesson.planned * 60000 - passed + 999)) : clockText(passed);
+};
 setInterval(() => {
   const node = document.querySelector('.p-duration');
-  if (node && started) node.textContent = clockText(Date.now() - started);
+  if (node && started) node.textContent = lessonTime();
 }, 500);
 
 const mark = (name, cls = '') => {
@@ -300,7 +305,7 @@ function lessonScreen() {
   // Pozīcijā uzreiz redz savu mērķi; pēc pēdējās sērijas to redz līdz „Sapratu”.
   const inSeries = board && ['seated', 'leave'].includes(lesson?.step);
   const line = h('div', { class: 'p-line' }, finished() ? null : status(live ? 'me.connected' : 'me.reconnect', live ? 'ok' : 'wait'),
-    lesson?.duration && !finished() ? h('span', {}, text('me.duration', 'span'), h('b', { class: 'p-duration' }, clockText(Date.now() - started))) : null);
+    lesson?.duration && !finished() ? h('span', {}, text(lesson.planned ? 'me.timeLeft' : 'me.duration', 'span'), h('b', { class: 'p-duration' }, lessonTime())) : null);
   if (inSeries) {
     const action = lesson.step === 'leave' ? h('div', {}, text('me.leavePlace', 'h2'), button('me.understood', tell('left', 'approved'), 'go p-wide'), line) : h('div', {}, seriesLine(), line);
     return boardScreen(board, since, { live, action, halted });

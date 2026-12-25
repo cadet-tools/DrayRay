@@ -111,6 +111,7 @@ Jāņa prasības vienuviet, lai nekas nepazūd. Agrākās pamatprasības (zīmol
 | Anketas QR jaunā logā ar logotipu otram ekrānam | PR 27 (0.37.0); maketu Jānis apstiprināja 2026-12-25 |
 | Šaušanas kļūdu analīze rezultātā pēc sērijas dalībniekam un vadītājam, arī apmācībā | Būvē (cits zars) |
 | Vadītāja pozīciju ekrāna dizains (Jānis: „dizains atkal nav kārtībā”) | Uzbūvēts (0.40.0), attēli nosūtīti, testa vidē vēl nav |
+| Vadītājs var iestatīt savu nodarbības laiku | 0.41.0 |
 | Vēstures saglabāšana Google kontā | Prasīts; vēlāk (04. posms, vajag Jāņa Google klientu) |
 | Darbs bez interneta (03.f) | Būvē (atsevišķs zars) |
 

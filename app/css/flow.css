@@ -1005,3 +1005,8 @@ button.course-item{cursor:pointer}
   #infoBody .rot-queue li,.rot-queue li{flex-wrap:wrap}
 }
 @media (max-width:520px){#infoBody .rot-lanes li[data-stage=free],.rot-lanes li[data-stage=free]{min-height:64px}}
+
+.les-time{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px}
+.les-time .field{margin:0;flex:0 1 220px}
+.les-time input{width:100%;box-sizing:border-box;min-height:var(--btn-h,44px)}
+@media (max-width:520px){.les-time > *{flex:1 1 100%}}

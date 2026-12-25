@@ -255,6 +255,17 @@ const PHONE = { hasTouch: true, isMobile: true };
       await one.click('.hist-close');
       ok(`${lang}: krustiņš aizver skatu`, await one.locator('.hist-view').count() === 0);
 
+      // Savs nodarbības laiks: datorā un telefonā atlikušais.
+      await pc.evaluate(() => { location.hash = '#/dalibnieki'; });
+      await pc.fill('#regMinutes', '45'); await pc.click('#regTimeSet');
+      await pc.waitForFunction(() => /4[45]:\d\d/.test(document.querySelector('.reg-duration').textContent));
+      await two.waitForFunction(() => /^4[45]:/.test(document.querySelector('.p-duration')?.textContent || ''));
+      ok(`${lang}: vadītāja iestatītais laiks skaitās atpakaļ datorā un telefonā`, true);
+      await shot(pc, `pc-time-${lang}`);
+      await pc.click('#regTimeOff');
+      await two.waitForFunction(() => !/^4[45]:/.test(document.querySelector('.p-duration')?.textContent || ''));
+      await pc.goBack();
+
       // Vadītājs aptur sēriju: dalībnieks redz STOP.
       await two.click('.p-center button.go');
       await screen(two, 'inpos');

@@ -18,10 +18,13 @@ const POLL_MS = 2500;
 const REPEAT_MS = 1000, REPEAT_FOR_MS = 5000;
 const TARGET = 'm1';
 
+export const MINUTES_MAX = 600;
+const minutes = (v) => (Number.isInteger(v) && v > 0 && v <= MINUTES_MAX ? v : 0);
+
 export function loadLesson() {
   try {
     const l = JSON.parse(localStorage.getItem(KEY) || 'null');
-    return l && typeof l.secret === 'string' && /^[A-Za-z0-9_-]{43}$/.test(l.secret) ? { secret: l.secret, started: Number(l.started) || Date.now(), open: !!l.open, code: cleanCode(l.code), codeAt: Number(l.codeAt) || 0 } : null;
+    return l && typeof l.secret === 'string' && /^[A-Za-z0-9_-]{43}$/.test(l.secret) ? { secret: l.secret, started: Number(l.started) || Date.now(), open: !!l.open, planned: minutes(l.planned), clockFrom: Number(l.clockFrom) || 0, code: cleanCode(l.code), codeAt: Number(l.codeAt) || 0 } : null;
   } catch (_) { return null; }
 }
 const saveLesson = (l) => { try { localStorage.setItem(KEY, JSON.stringify(l)); } catch (_) { /* krātuve pilna: nodarbība paliek atmiņā */ } };
@@ -34,6 +37,18 @@ let scored = () => true;
 
 export const onLessonChange = (fn) => { changed = fn; };
 export const currentLesson = () => (lesson?.open ? lesson : null);
+// No kura brīža skaita laiku: nodarbības sākuma vai vadītāja iestatītā.
+export const clockStart = (l = lesson) => l?.clockFrom || l?.started || Date.now();
+
+// Vadītāja savs laiks minūtēs: skaita atpakaļ no šī brīža. 0 — rāda, cik ilgi nodarbība notiek.
+export function setClock(value) {
+  if (!lesson?.open) return;
+  const planned = minutes(value);
+  lesson = { ...lesson, planned, clockFrom: planned ? Date.now() : 0 };
+  saveLesson(lesson);
+  for (const c of links.values()) c.sent.lesson = '';
+  changed();
+}
 export const isConnected = (id) => links.has(id);
 
 export function openLesson() {
@@ -162,7 +177,7 @@ function stepOf(p) {
     else step = 'complete';
   }
   return { targetId: TARGET, step, no: p ? numberOf(p.id) : 0, position: place?.position || 0, positions: place?.positions || 0, ahead: place?.ahead || 0, series: place?.series || 0, of: place?.of || 0, pass: place?.pass || 0, passes: place?.passes || 0, moved: !!place?.moved,
-    elapsed: Math.max(0, Math.round((Date.now() - (lesson?.started || Date.now())) / 1000)), duration: o.duration, fullscreen: o.fullscreen, awake: o.awake };
+    elapsed: Math.max(0, Math.round((Date.now() - clockStart()) / 1000)), planned: lesson?.planned || 0, duration: o.duration, fullscreen: o.fullscreen, awake: o.awake };
 }
 
 function fromPhone(id, what) {

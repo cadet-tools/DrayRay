@@ -244,3 +244,4 @@ Keep the leader's page open during the lesson. Under “Lesson settings” prese
 - **Another group:** changing the group name starts a new lesson with a new code. Someone who has finished can press “Take part again”.
 - **Results on the phone:** with “sees hits only after the series” on, only the shot count shows during a series. Tap a series in the history to open it.
 - Phone sounds start after the first tap; iPhone silent mode may mute them.
+- **Own time:** type the minutes in the lesson card and press “Set time”; the time left shows on phones too. “No time limit” restores the normal count.

@@ -7,7 +7,7 @@ import { csvCell } from './history.js';
 import { RELAY_URL } from '../connect/config.js';
 import { newSecret } from '../connect/pairing.js';
 import { FIELDS_MAX, KEEP_DAYS, LABEL_MAX, OPTIONS, PROFILE_MAX, VALUE_MAX, cleanFields, cleanPerson, expired, fullName, loadPeople, savePeople } from '../data/people.js';
-import { approve, currentLesson, draw, eligible, endLesson, forget, isConnected, laneNames, loadQueue, onLessonChange, newLesson, openLesson, formData, queueActions, reject, syncQueue } from './lesson.js';
+import { approve, currentLesson, draw, eligible, endLesson, forget, isConnected, laneNames, loadQueue, onLessonChange, newLesson, openLesson, MINUTES_MAX, clockStart, setClock, formData, queueActions, reject, syncQueue } from './lesson.js';
 import { MAX_SERIES } from './queue.js';
 import { confirmAction } from '../ui.js';
 import { showCode } from '../connect/shortcode.js';
@@ -25,10 +25,17 @@ const clockText = (ms) => {
   const s = Math.max(0, Math.floor(ms / 1000)), two = (n) => String(n).padStart(2, '0');
   return s < 3600 ? `${Math.floor(s / 60)}:${two(s % 60)}` : `${Math.floor(s / 3600)} h ${two(Math.floor(s / 60) % 60)} min`;
 };
+// Iestatītam laikam rāda atlikušo, citādi pagājušo.
+const lessonTime = (lesson) => {
+  const passed = Date.now() - clockStart(lesson);
+  if (!lesson.planned) return clockText(passed);
+  const left = lesson.planned * 60000 - passed;
+  return left > 0 ? t('reg.timeLeft', { time: clockText(left + 999) }) : t('reg.timeUp');
+};
 setInterval(() => {
   const lesson = currentLesson();
   const node = document.querySelector('.reg-duration');
-  if (lesson && node) node.textContent = clockText(Date.now() - lesson.started);
+  if (lesson && node) node.textContent = lessonTime(lesson);
 }, 500);
 
 // Īsais kods ar adresi, ko ieraksta ar roku, ja telefona kamera nestrādā.
@@ -186,6 +193,7 @@ function queueCard(q, list, again) {
 export function registrationPanel({ onNames, shiftSize }) {
   let editing = null;  // labojamā ieraksta id vai 'new'
   let settingsOpen = false;
+  let minutesDraft = null; // ierakstītais, vēl neiestatītais laiks
   let drawn = '';
 
   const render = () => {
@@ -198,7 +206,7 @@ export function registrationPanel({ onNames, shiftSize }) {
     const pane = box.closest('[data-pane]');
     pane.classList.toggle('reg-mode', mode);
     put(pane.querySelector('h3'), mode ? 'rot.positions' : 'shooters.count');
-    const key = [document.documentElement.lang, editing, JSON.stringify(rot), shiftSize(), JSON.stringify(data), lesson?.started, data.list.map((p) => isConnected(p.id)).join()].join('|');
+    const key = [document.documentElement.lang, editing, JSON.stringify(rot), shiftSize(), JSON.stringify(data), lesson?.started, lesson?.planned, lesson?.clockFrom, data.list.map((p) => isConnected(p.id)).join()].join('|');
     if (key === drawn) return;
     drawn = key;
     const change = (fn) => { const d = loadPeople(); fn(d); savePeople(d); render(); };
@@ -208,7 +216,23 @@ export function registrationPanel({ onNames, shiftSize }) {
     const card = [];
     if (lesson) {
       card.push(h('div', { class: 'les-status' }, h('i', { 'aria-hidden': 'true' }), text('reg.running', 'span'),
-        o.duration ? h('b', { class: 'reg-duration' }, clockText(Date.now() - lesson.started)) : null));
+        o.duration ? h('b', { class: 'reg-duration' }, lessonTime(lesson)) : null));
+      if (o.duration) {
+        const own = h('input', { type: 'number', id: 'regMinutes', min: 1, max: MINUTES_MAX, inputmode: 'numeric' });
+        own.value = minutesDraft ?? (lesson.planned || '');
+        own.addEventListener('input', () => { minutesDraft = own.value; });
+        const set = button('reg.timeSet', () => {
+          const value = Math.round(Number(own.value));
+          if (!(value >= 1 && value <= MINUTES_MAX)) { own.focus(); return; }
+          minutesDraft = null;
+          setClock(value);
+        });
+        set.id = 'regTimeSet';
+        own.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); set.click(); } });
+        const off = lesson.planned ? button('reg.timeOff', () => { minutesDraft = null; setClock(0); }) : null;
+        if (off) off.id = 'regTimeOff';
+        card.push(h('div', { class: 'les-time' }, field('reg.timeOwn', own), set, off));
+      }
     }
     const actions_ = [];
     if (o.register) {

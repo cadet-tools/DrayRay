@@ -2,6 +2,12 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
+## [0.41.0] – 2026-12-25
+
+### Pievienots
+
+- Vadītājs var iestatīt savu nodarbības laiku minūtēs: datorā un telefonos rāda atlikušo laiku. „Bez laika” atgriež pagājušā laika skaitīšanu. Laikam beidzoties, nodarbība pati nebeidzas.
+
 ## [0.40.0] – 2026-12-25
 
 ### Mainīts

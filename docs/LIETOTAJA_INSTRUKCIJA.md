@@ -242,3 +242,4 @@ Vadītāja lapai nodarbības laikā jāpaliek atvērtai. Sadaļā „Nodarbības
 - **Cita grupa:** mainot grupas nosaukumu, sākas jauna nodarbība ar jaunu kodu. Kas visu izpildījis, var spiest „Piedalīties vēlreiz”.
 - **Rezultāti telefonā:** ja ieslēgts „trāpījumus redz tikai pēc sērijas”, sērijas laikā redzams tikai šāvienu skaits. Vēsturē sēriju atver ar pieskārienu.
 - Telefona skaņas sāk darboties pēc pirmā pieskāriena; iPhone klusais režīms tās var apklusināt.
+- **Savs laiks:** nodarbības kartītē ieraksti minūtes un spied „Iestatīt laiku”; rādās atlikušais laiks arī telefonos. „Bez laika” atgriež parasto skaitīšanu.
