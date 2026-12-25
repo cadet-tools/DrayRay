@@ -33,9 +33,11 @@ const OPTIONS_V = 2;
 const cleanDays = (d) => (KEEP_DAYS.includes(d) ? d : 0);
 const cleanProfiles = (list) => (Array.isArray(list) ? list : []).map((p) => ({ name: clip(p?.name, PROFILE_MAX), options: cleanOptions(p?.options), fields: cleanFields(p?.fields), keepDays: cleanDays(p?.keepDays) })).filter((p) => p.name);
 
+// Šajā nodarbībā noraidītie un izslēgtie: viņu telefoni paši no jauna nepiesakās.
+const cleanRemoved = (list) => (Array.isArray(list) ? list : []).filter((r) => typeof r?.id === 'string' && ['rejected', 'excluded'].includes(r.step));
 // Sēriju un piegājienu skaits: 1–10.
 // Nodarbības atzīmes: klāt, pieņemts, izlasījis drošību, pievienots ar roku (bez telefona), no iepriekšējās nodarbības.
-const flags = (x) => Object.fromEntries(['present', 'approved', 'safe', 'manual', 'past'].filter((k) => x[k]).map((k) => [k, true]));
+const flags = (x) => Object.fromEntries(['present', 'approved', 'safe', 'manual', 'past', 'left'].filter((k) => x[k]).map((k) => [k, true]));
 export const count = (v) => (Number.isInteger(v) && v >= 1 && v <= 10 ? v : 1);
 
 export function loadPeople() {
@@ -46,7 +48,7 @@ export function loadPeople() {
   const fields = data.fieldsSet || data.fields?.length ? cleanFields(data.fields) : [t('reg.defaultField')];
   // 0.34: atļauja katrai pozīcijai vairs nav ieslēgta pēc noklusējuma; vecais saglabātais iestatījums to nepatur.
   const options = cleanOptions(data.optionsV === OPTIONS_V ? data.options : { ...data.options, confirm: OPTIONS.confirm });
-  return { optionsV: OPTIONS_V, fields, series: count(data.series), passes: count(data.passes), stay: !!data.stay, fieldsSet: !!data.fieldsSet, group: clip(data.group, LABEL_MAX), keepDays: cleanDays(data.keepDays), options, profiles: cleanProfiles(data.profiles), list };
+  return { optionsV: OPTIONS_V, fields, series: count(data.series), passes: count(data.passes), stay: !!data.stay, fieldsSet: !!data.fieldsSet, group: clip(data.group, LABEL_MAX), keepDays: cleanDays(data.keepDays), options, profiles: cleanProfiles(data.profiles), removed: cleanRemoved(data.removed), list };
 }
 
 export const fullName = (p) => cleanName(`${p.name} ${p.surname}`);
@@ -60,7 +62,7 @@ export function upsertPerson(person) {
   const data = loadPeople();
   const i = data.list.findIndex((p) => p.id === person.id);
   const old = data.list[i];
-  if (i < 0) data.list.push(person); else { const { past, ...kept } = flags(old); data.list[i] = { ...person, time: old.time, ...kept }; }
+  if (i < 0) data.list.push(person); else { const { past, left, ...kept } = flags(old); data.list[i] = { ...person, time: old.time, ...kept }; }
   return savePeople(data);
 }
 

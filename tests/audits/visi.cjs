@@ -32,6 +32,7 @@ const JOBS = [
   // Divas valodas ar pilnu nodarbības gaitu un sērijām: ap 4 min.
   { cmd: `pieteiksanas.cjs ${PORT}`, limit: 420000 },
   { cmd: `ekrans.cjs ${PORT}` },
+  { cmd: `aprobacija.cjs ${PORT}`, limit: 420000 },
   // Uztveršanas etalons: tie paši kadri, tie paši notikumi.
   { cmd: `dzinejs.cjs ${PORT}` },
   // Uztveršanas pamats: imitēti punkti zināmās vietās. K1–K6 šeit netiek vērtētas.

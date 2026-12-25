@@ -85,7 +85,7 @@ const PHONE = { hasTouch: true, isMobile: true };
         await pc.waitForTimeout(600);
       }
       const total = await pc.locator('.shooter >> nth=0 >> .s-total').textContent();
-      ok(`${lang}: telefonā tie paši punkti, kas datorā`, total === '19' && await tel.locator('.board-head b').textContent() === total, total);
+      ok(`${lang}: telefonā tie paši punkti, kas datorā`, total === '19' && await tel.locator('.board-stats .stat--total b').textContent() === '19 / 30', [total, await tel.locator('.board-stats .stat--total b').textContent()]);
       ok(`${lang}: telefonā nav cita dalībnieka datu`, !(await tel.locator('body').textContent()).includes('Bruno'));
       ok(`${lang}: platums ietilpst`, await fits(pc) && await fits(tel));
       const rows = await tel.$$eval('.board-table tbody tr', (l) => l.map((r) => r.firstElementChild.textContent));
@@ -125,11 +125,11 @@ const PHONE = { hasTouch: true, isMobile: true };
       ok(`${lang}: telefons atvienojas, datorā to redz`, true);
 
       // Treniņa beigas pārtrauc savienojumu; telefonā pēdējais rezultāts paliek.
-      const final = await tel.locator('.board-head b').textContent();
+      const final = await tel.locator('.board-stats .stat--total b').textContent();
       await pc.click('#backBtn');
       if (await pc.locator('#confirmDlg[open]').count()) await pc.click('#confirmOk');
       await step(tel, 'lost');
-      ok(`${lang}: pēc treniņa aizvēršanas telefons paliek ar rezultātu`, await tel.locator('.board-head b').textContent() === final);
+      ok(`${lang}: pēc treniņa aizvēršanas telefons paliek ar rezultātu`, await tel.locator('.board-stats .stat--total b').textContent() === final);
       await shotPng(tel, `tel-lost-${lang}`);
       ok(`${lang}: nav JS kļūdu`, !pc.errs.length && !tel.errs.length && !tel2.errs.length, [pc.errs, tel.errs, tel2.errs]);
       await pc.context().close(); await tel.context().close(); await tel2.context().close();

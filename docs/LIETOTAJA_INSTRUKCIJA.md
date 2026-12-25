@@ -183,6 +183,12 @@ Grupas treniņā dalībnieks var redzēt savu mērķi savā telefonā un nenākt
 
 Kods der vienai ierīcei. Savienojums beidzas, kad aizver treniņu vai nospiež „Atvienot”; lai savienotu vēlreiz, vajag jaunu kodu.
 
+## Nodarbība: dalības beigas un savienojums
+
+- „Beigt dalību” telefona apakšā izņem dalībnieku no rindas. Pieteikuma datus telefonā dzēš, rezultātu vēsture paliek; vadītāja sarakstā ieraksts ir ar atzīmi „Beidza dalību”.
+- „Nodarbība šobrīd nav aktīva”: vadītāja dators neatbild. „Nav savienojuma”: jāpārbauda tīkls. Telefons turpina mēģināt pats.
+- Sākot jaunu nodarbību, iepriekšējie dalībnieki ir sadaļā „Iepriekšējo nodarbību ieraksti”.
+
 ## Rezultātu ekrāns
 
 Otrs monitors vai projektors dalībniekiem: vietas, rezultāti, kas šauj, kas nākamais un kurā pozīcijā jāiet.

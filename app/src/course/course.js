@@ -24,10 +24,11 @@ function choice(options, correct, note, cls = '') {
       buttons.forEach((x) => x.classList.remove('right', 'wrong'));
       b.classList.add(i === correct ? 'right' : 'wrong');
       put(result, note(i));
+      if (i === correct) { b.parentElement.dataset.done = '1'; b.dispatchEvent(new CustomEvent('course-done', { bubbles: true })); }
     });
     return b;
   });
-  return [h('div', { class: `course-options ${cls}`.trim() }, ...buttons), result];
+  return [h('div', { class: `course-options ${cls}`.trim(), 'data-need': '1' }, ...buttons), result];
 }
 
 const law = (n, picture) => () => [kicker('course.law.of', { n }), h('p', { class: 'course-big', 'aria-hidden': 'true' }, String(n)), title(`course.law.${n}`), picture()];
@@ -43,6 +44,7 @@ function stance(name) {
   return () => {
     const seen = new Set();
     const picture = fill(art[name]());
+    picture.dataset.need = '1';
     const about = h('p', { class: 'course-result', role: 'status' });
     put(about, 'course.stance.tap');
     const items = count(7).map((n) => {
@@ -52,6 +54,7 @@ function stance(name) {
     });
     function show(i) {
       seen.add(i);
+      if (seen.size === items.length) { picture.dataset.done = '1'; picture.dispatchEvent(new CustomEvent('course-done', { bubbles: true })); }
       items.forEach((b, k) => { b.classList.toggle('seen', seen.has(k)); b.setAttribute('aria-pressed', String(k === i)); });
       picture.querySelectorAll('[data-point]').forEach((g) => {
         const k = Number(g.dataset.point);
@@ -131,7 +134,7 @@ function placement() {
 function press() {
   const bar = h('i');
   const result = h('p', { class: 'course-result', role: 'status' });
-  const b = line('button', 'course.press.hold', {}, { type: 'button', class: 'course-do' });
+  const b = line('button', 'course.press.hold', {}, { type: 'button', class: 'course-do', 'data-need': '1' });
   let from = 0;
   const frame = () => {
     if (!from) return;
@@ -140,6 +143,8 @@ function press() {
     if (part < 1) { requestAnimationFrame(frame); return; }
     from = 0;
     put(result, 'course.press.shot');
+    b.dataset.done = '1';
+    b.dispatchEvent(new CustomEvent('course-done', { bubbles: true }));
   };
   const down = () => { if (from) return; from = performance.now(); put(result, 'course.press.go'); requestAnimationFrame(frame); };
   const up = () => { if (!from) return; from = 0; bar.style.width = '0'; put(result, 'course.press.early'); };
@@ -158,6 +163,7 @@ function commands() {
   const prev = line('button', 'course.cmd.prev', {}, { type: 'button' });
   const next = line('button', 'course.cmd.next', {}, { type: 'button' });
   let n = 1;
+  box.dataset.need = '1';
   const faults = () => {
     const text = h('p');
     const tabs = ['a', 'b', 'c'].map((k) => {
@@ -175,6 +181,7 @@ function commands() {
     else if (n !== 13 && n !== 14) nodes.push(line('p', `course.cmd.do${n}`, {}, { class: 'course-todo' }));
     if (n === 10) nodes.push(line('p', 'course.cmd.anyone', {}, { class: 'hint' }));
     box.replaceChildren(...nodes);
+    if (n === COMMANDS) { box.dataset.done = '1'; queueMicrotask(() => box.dispatchEvent(new CustomEvent('course-done', { bubbles: true }))); }
     prev.disabled = n === 1;
     next.disabled = n === COMMANDS;
   };
@@ -211,13 +218,23 @@ const STEPS = [
 ];
 
 // onDone: pēdējā soļa poga. Bez tā (individuālajā profilā) tā sāk no sākuma.
-export function courseView({ onDone = null } = {}) {
+export function courseView({ onDone = null, start = 0, onStep = null } = {}) {
   const bar = h('div', { class: 'course-bar', 'aria-hidden': 'true' }, ...STEPS.map(() => h('i')));
   const body = h('div', { class: 'course-body' });
   const back = line('button', 'common.back', {}, { type: 'button', class: 'course-back' });
   const next = h('button', { type: 'button', class: 'go course-next' });
   const node = h('div', { class: 'study' }, bar, body, h('div', { class: 'course-nav' }, back, next));
-  let at = 0;
+  let at = Math.min(Math.max(0, start | 0), STEPS.length - 1);
+  let reached = at;                    // tālākais solis: izietos drīkst pāršķirstīt
+  // Obligātā apmācībā (ir onDone) „Tālāk” atveras, kad soļa uzdevumi izpildīti.
+  const check = () => {
+    const open = onDone && at >= reached && !!body.querySelector('[data-need]:not([data-done])');
+    next.disabled = open;
+    // Skaidrojums pogā pašā, lai solim nevajag papildu rindu.
+    const last = at === STEPS.length - 1;
+    put(next, open ? 'course.todo' : last ? (onDone ? 'course.done.go' : 'course.done.again') : at < 4 ? 'me.understood' : 'course.next');
+  };
+  node.addEventListener('course-done', check);
   // Solim jāietilpst ekrānā bez ritināšanas: zīmējumi saraujas paši, garāku tekstu nedaudz samazina.
   const fit = () => {
     if (!node.isConnected) return;
@@ -231,10 +248,11 @@ export function courseView({ onDone = null } = {}) {
     const nodes = STEPS[at]();
     node.dataset.step = String(at + 1);
     body.replaceChildren(...nodes);
+    reached = Math.max(reached, at);
+    onStep?.(reached);
     [...bar.children].forEach((i, k) => i.classList.toggle('on', k <= at));
     back.disabled = at === 0;
-    const last = at === STEPS.length - 1;
-    put(next, last ? (onDone ? 'course.done.go' : 'course.done.again') : at < 4 ? 'me.understood' : 'course.next');
+    check();
     nodes.start?.();
     requestAnimationFrame(fit);
   };

@@ -232,6 +232,12 @@ cadet.latvia@gmail.com
 
 Author: Jānis Eglis. © 2025–2026 Jānis Eglis. All rights reserved. Third-party libraries and assets keep their own licences.
 
+## Leaving a lesson and connection states
+
+- “Leave the lesson” at the bottom of the phone removes the participant from the queue. Sign-up details are deleted from the phone, result history stays; the leader’s list shows “Left the lesson”.
+- “The lesson is not active now”: the leader’s computer is not answering. “No connection”: check the network. The phone keeps trying.
+- In a new lesson, earlier participants are listed under “Entries from earlier lessons”.
+
 ## A lesson with participant phones
 
 1. In the “Participants” step press “Open sign-up” and show the QR code.

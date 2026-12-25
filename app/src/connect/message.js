@@ -35,7 +35,7 @@ export const TYPES = {
     course: (v) => v === undefined || typeof v === 'boolean'
   } },
   // Dalībnieka darbība: esmu klāt, izlasīju drošības noteikumus, esmu pozīcijā, atstāju pozīciju.
-  here: { reliable: true, fields: { targetId: isId, what: oneOf('presence', 'safety', 'position', 'left', 'again') } },
+  here: { reliable: true, fields: { targetId: isId, what: oneOf('presence', 'safety', 'position', 'left', 'again', 'quit') } },
   board: { reliable: false, fields: {
     targetId: isId, state: oneOf(...STATION_STATES), n: within(1, 99), ex: (v) => typeof v === 'string' && v.length <= 20, name: (v) => typeof v === 'string' && v.length <= 60,
     // hidden: vadītājs rezultātu rāda tikai pēc sērijas.

@@ -9,7 +9,7 @@ export const CODE_LENGTH = 6;
 export const CODE_TTL_MS = 9 * 60 * 1000; // starpnieks istabu tur 10 minūtes
 const ROUNDS = 200000;
 const POLL_MS = 2000;
-const WAIT_MS = 30000;
+const WAIT_MS = 20000;
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 

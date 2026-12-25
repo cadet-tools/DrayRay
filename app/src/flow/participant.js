@@ -24,6 +24,16 @@ const TARGET = 'm1';
 
 const unb64 = (s) => new TextDecoder().decode(Uint8Array.from(atob(s.replaceAll('-', '+').replaceAll('_', '/')), (c) => c.charCodeAt(0)));
 
+// Pēc dalības pabeigšanas paliek tikai tas, kas jāparāda noslēguma ekrānā (arī pēc pārlādes).
+const DONE = 'dryray_done_v1', CODE_SCREEN = 'dryray_code_v1';
+const session = (key, value) => {
+  try {
+    if (value === undefined) return JSON.parse(sessionStorage.getItem(key) || 'null');
+    if (value === null) sessionStorage.removeItem(key); else sessionStorage.setItem(key, JSON.stringify(value));
+  } catch (_) { /* privātais režīms */ }
+  return value;
+};
+
 const stored = () => {
   try {
     const m = JSON.parse(localStorage.getItem(KEY) || 'null');
@@ -33,14 +43,18 @@ const stored = () => {
 const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(me)); } catch (_) { /* paliek atmiņā */ } };
 
 let me = stored();                 // { secret, fields, id, name, surname, values, joined }
-let step = me?.joined ? 'joined' : 'idle';
+let ended = me ? null : session(DONE);   // { name, told } pēc „Beigt dalību”
+let step = me?.joined ? 'joined' : me ? 'idle' : ended ? 'done' : session(CODE_SCREEN) ? 'code' : 'idle';
+let trouble = null;                // 'inactive' | 'network': kāpēc nav savienojuma
 let lesson = null, board = null, since = 0;
 let link = null, abort = null, retry = null, lock = null, run = 0;
 let halted = false;                // vadītājs pārtrauca atskaiti
 let codeState = { busy: false, error: '', value: '', failed: 0, until: 0 };
 let changed = () => {};
 export const onParticipantChange = (fn) => { changed = fn; };
-export const hasParticipant = () => me !== null || step === 'code';
+export const hasParticipant = () => me !== null || ['code', 'done'].includes(step);
+// Kamēr dalība nav pabeigta, „Atpakaļ” un citas adreses neaizved prom no dalībnieka ekrāna.
+export const participantActive = () => !!me?.joined && !me.ended;
 const set = (next) => { step = next; changed(); };
 const finished = () => lesson?.step === 'finished';
 const out = () => ['rejected', 'excluded'].includes(lesson?.step);
@@ -68,6 +82,7 @@ export function takeRegisterCode() {
     armSounds();
     step = 'code';
     codeState = { ...codeState, busy: false, error: '' };
+    session(CODE_SCREEN, true);
     return true;
   }
   const m = location.hash.match(CODE);
@@ -90,28 +105,70 @@ function enter(secret, data) {
   const old = me || stored();
   const same = old?.secret === secret && !old.ended;
   me = { secret, fields, group, id: old?.id || newSecret().slice(0, 22), name: old?.name || '', surname: old?.surname || '', values: old?.values || {}, saved: old?.saved, last: old?.last, joined: same && !!old.joined, again: same && !!old.completed };
-  lesson = null; board = null; halted = false;
+  lesson = null; board = null; halted = false; trouble = null; ended = null; course = null;
+  session(DONE, null); session(CODE_SCREEN, null);
   step = me.joined ? 'joined' : 'idle';
+  keep();                        // arī neaizpildīta anketa pēc pārlādes paliek
   if (me.joined) join();
 }
 
-function leave() {
+function forgetMe() {
   release();
   try { localStorage.removeItem(KEY); } catch (_) { /* nav ko dzēst */ }
-  me = null; lesson = null; board = null;
+  me = null; lesson = null; board = null; trouble = null; course = null;
+}
+
+// „Beigt dalību”: vadītājam to pasaka, telefonā dzēš pieteikumu (rezultātu vēsture paliek).
+function leave() {
+  const gone = me;
+  const told = !gone.joined || !!gone.ended;
+  link?.send('here', { targetId: TARGET, what: 'quit' });
+  ended = { name: `${gone.name} ${gone.surname}`.trim(), told: told ? 'none' : 'sending' };
+  const mine = ended;
+  forgetMe();
+  session(DONE, { ...mine, told: told ? 'none' : 'failed' });
+  wake();
+  set('done');
+  if (told) return;
+  // Caur starpnieku ar apstiprinājumu: tas strādā arī tad, ja tiešā savienojuma nav.
+  const report = async () => {
+    try { await sendRegistration({ relay: createRelay(RELAY_URL), secret: gone.secret, entry: { id: gone.id, quit: true }, peer: null }); mine.told = 'yes'; } catch (e) { mine.told = e.code === 'gone' ? 'none' : 'failed'; }
+    if (ended !== mine) return;
+    session(DONE, mine);
+    changed();
+  };
+  report();
+}
+
+// Anketu atceļ pirms nosūtīšanas vai aizver noslēguma ekrānu.
+function close() {
+  forgetMe();
+  ended = null; session(DONE, null); session(CODE_SCREEN, null);
   step = 'idle';
   wake();
+  location.hash = '#/kas';
   changed();
 }
 
-function lost(mine) {
+function toCode() {
+  forgetMe();
+  ended = null; session(DONE, null); session(CODE_SCREEN, true);
+  codeState = { ...codeState, busy: false, error: '', value: '' };
+  set('code');
+}
+
+function lost(mine, why = null) {
   if (mine !== run) return;
   link?.close(); link = null;
   // Noraidīts vai izslēgts telefons pats no jauna nepiesakās.
   if (finished() || out()) return;
+  trouble = why;
   changed();
-  retry = setTimeout(join, RETRY_MS);
+  // Neaktīvu nodarbību aptaujā retāk, pārrautu savienojumu atjauno ātri.
+  retry = setTimeout(join, why === 'inactive' ? RETRY_MS * 3 : RETRY_MS);
 }
+
+const reason = (e) => (!navigator.onLine || ['network', 'direct-failed'].includes(e.code) ? 'network' : ['gone', 'timeout'].includes(e.code) ? 'inactive' : 'network');
 
 // Nosūta pieteikumu un izveido tiešu savienojumu ar vadītāja datoru.
 async function join() {
@@ -130,8 +187,10 @@ async function join() {
     pairing.catch(() => {});
     await Promise.race([ready, pairing]);
     const entry = { id: current.id, name: current.name, surname: current.surname, values: current.values };
-    await sendRegistration({ relay, secret: current.secret, entry, peer: secret, signal: abort.signal });
+    const answer = await sendRegistration({ relay, secret: current.secret, entry, peer: secret, signal: abort.signal });
     if (mine !== run) return;
+    if (answer !== 'saved') { release(); lesson = { ...stepOf(answer) }; current.joined = false; trouble = null; keep(); set('joined'); return; }
+    trouble = null;
     current.joined = true;
     keep();
     set('joined');
@@ -143,8 +202,9 @@ async function join() {
         if (mine !== run) return;
         if (msg.type === 'lesson') {
           const previous = lesson?.step;
-          const same = lesson && ['step', 'no', 'moved', 'position', 'positions', 'ahead', 'series', 'of', 'pass', 'passes', 'fullscreen', 'awake'].every((k) => lesson[k] === msg[k]);
+          const same = !trouble && lesson && ['step', 'no', 'moved', 'position', 'positions', 'ahead', 'series', 'of', 'pass', 'passes', 'fullscreen', 'awake'].every((k) => lesson[k] === msg[k]);
           lesson = msg;
+          trouble = null;
           // Pēc pārlādes pieteikumu no jauna nesūta.
           if (out()) { me.joined = false; keep(); }
           if (!['seated', 'leave'].includes(msg.step)) { board = null; halted = false; }
@@ -174,9 +234,11 @@ async function join() {
   } catch (e) {
     if (mine !== run) return;
     if (first) { set(['gone', 'used'].includes(e.code) ? 'gone' : 'failed'); return; }
-    lost(mine);
+    lost(mine, reason(e));
   }
 }
+
+const stepOf = (name) => ({ step: name, positions: 0, position: 0, no: 0, ahead: 0, series: 0, of: 0, pass: 0, passes: 0 });
 
 // Skaņas pēc tā, kas mainījies: atskaite, „Uguni”, apturēšana, sērijas beigas.
 function signals(before, now) {
@@ -231,7 +293,11 @@ const SAFETY = [['goggles', 'safety.goggles'], ['nobody', 'safety.people'], ['am
 // Pēc drošības noteikumiem interaktīvā apmācība, ja vadītājs to nav izslēdzis; tās beigās dalībnieks apstiprina, ka ir gatavs.
 let course = null;
 function study() {
-  course = courseView({ onDone: () => { course = null; tell('safety', 'approved')(); } });
+  course = courseView({
+    start: me.course || 0,
+    onStep: (at) => { me.course = at; keep(); },
+    onDone: () => { course = null; delete me.course; keep(); tell('safety', 'approved')(); }
+  });
   changed();
 }
 
@@ -257,11 +323,29 @@ const SCREENS = {
   seated: () => [h('p', { class: 'p-name' }, fullName()), ...places(), text('me.yourPlace', 'h1'), h('p', { class: 'p-number' }, pos()), seriesLine(), passLine()],
   leave: () => [mark('check', 'ok'), text('me.leavePlace', 'h1'), h('p', { class: 'p-number' }, pos()), ...who(), button('me.understood', tell('left', 'approved'), 'go p-wide')],
   excluded: () => [mark('shield', 'wait'), text('me.excluded', 'h1'), text('me.excludedHint', 'p'), ...who(), button('me.again', again, 'go p-wide')],
-  complete: () => [mark('check', 'ok'), text('me.complete', 'h1'), ...who()],
-  rejected: () => [mark('shield', 'wait'), text('me.rejected', 'h1'), ...who(), button('common.close', leave, 'p-wide')],
-  finished: () => [mark('check', 'ok'), text('me.finished', 'h1'), h('p', { class: 'p-name' }, fullName()),
-    rows(['me.group', me.group || extras()], ['me.taking', t('me.confirmed')]), button('me.leave', leave, 'danger p-wide')]
+  complete: () => [mark('check', 'ok'), text('me.complete', 'h1'), text('me.stillOn', 'span', { class: 'reg-chip wait' }), ...who()],
+  rejected: () => [mark('shield', 'wait'), text('me.rejected', 'h1'), ...who(), button('common.close', close, 'p-wide')],
+  finished: () => [mark('check', 'ok pop'), text('me.finished', 'h1'), h('p', { class: 'p-name' }, fullName()),
+    rows(['me.group', me.group || extras()], ['me.taking', t('me.confirmed')]), button('me.newLesson', toCode, 'go p-wide'), button('common.close', close, 'p-wide')]
 };
+
+// „Beigt dalību” ar apstiprinājumu. Logs ir ārpus ekrāna satura, tāpēc pārzīmēšana to neaizver.
+function askQuit() {
+  const dlg = h('dialog', { class: 'dialog p-dlg' }, text('me.quitTitle', 'h2'), text('me.quitText'));
+  const done = () => { dlg.close(); dlg.remove(); };
+  dlg.append(h('div', { class: 'dialog-actions' }, button('common.cancel', done), button('me.quit', () => { done(); if (me) leave(); }, 'danger')));
+  dlg.addEventListener('cancel', done);
+  document.body.append(dlg);
+  dlg.showModal();
+}
+const quitButton = () => button('me.quit', askQuit, 'quiet p-quit');
+
+// Nodarbība neatbild vai nav tīkla: to nejauc ar datu sinhronizāciju.
+function troubleScreen(kind, ...actions) {
+  const inactive = kind === 'inactive';
+  return [h('div', { class: 'p-state', role: 'status' }, mark(inactive ? 'clock' : 'sync', inactive ? 'wait breathe' : 'sync'),
+    text(inactive ? 'me.inactive' : 'me.offline', 'h1'), text(inactive ? 'me.inactiveHint' : 'me.offlineHint')), ...actions];
+}
 
 // Pabeigtu sēriju saglabā šīs ierīces vēsturē (tās pašas „Rezultāti” kā individuālajā vidē). Vienu reizi.
 // Divām sērijām var sakrist visi skaitļi, tāpēc salīdzina tikai ar tikko saglabāto un to aizmirst, kad sākas jauna.
@@ -273,49 +357,63 @@ function keepSeries(msg) {
   me.last = id;
   me.saved = [...(me.saved || []), id].slice(-100);
   keep();
-  addResult({ exercise: msg.ex, participant: 0, event: me.secret.slice(0, 12), eventName: me.group, shots: msg.shots.map(([u, v, score, time]) => ({ u, v, score, time })) });
+  addResult({ exercise: msg.ex, participant: 0, event: me.secret.slice(0, 12), eventName: me.group, self: fullName(), shots: msg.shots.map(([u, v, score, time]) => ({ u, v, score, time })) });
 }
 
 // Noslēgumā dalībnieks redz savu vēsturi ar grafikiem un atkārtojumu.
 function historyScreen(foot, again = null, connection = null) {
-  return participantShell([text('me.complete', 'h2'), again, ...historyView(false),
+  const over = lesson.step === 'finished';
+  return participantShell([text(over ? 'me.finished' : 'me.complete', 'h2'), over ? null : text('me.stillOn', 'span', { class: 'reg-chip wait' }), again, ...historyView(false),
     h('button', { type: 'button', class: 'p-google', disabled: true }, t('me.google'), ' ', text('me.wip', 'span', { class: 'reg-chip wait' }))],
     foot, { fullscreen: lesson?.fullscreen !== false, status: connection });
 }
 
 function lessonScreen() {
   const live = !!link;
+  const over = finished() || out();
   // Pēc savas maiņas telefonā paliek paša rezultāts.
   // Pozīcijā uzreiz redz savu mērķi; pēc pēdējās sērijas to redz līdz „Sapratu”.
   const inSeries = board && ['seated', 'leave'].includes(lesson?.step);
   // Savienojuma statuss vienmēr augšā pa labi.
-  const connection = finished() ? null : status(live ? 'me.connected' : 'me.reconnect', live ? 'ok' : 'wait');
-  if (inSeries) {
-    const action = lesson.step === 'leave' ? h('div', {}, text('me.leavePlace', 'h2'), button('me.understood', tell('left', 'approved'), 'go p-wide')) : h('div', {}, seriesLine());
-    return boardScreen(board, since, { live, action, halted, connection });
+  const connection = over ? null : live ? status('me.connected', 'ok')
+    : trouble === 'inactive' ? status('me.stInactive', 'wait') : trouble === 'network' ? status('me.stOffline', 'bad') : status('me.reconnect', 'wait');
+  if (inSeries && !(trouble === 'inactive' && !live)) {
+    const action = lesson.step === 'leave' ? h('div', {}, text('me.leavePlace', 'h2'), button('me.understood', tell('left', 'approved'), 'go p-wide')) : null;
+    return boardScreen(board, since, { live, action, note: lesson.step === 'leave' ? null : seriesLine(), halted, connection });
   }
   if (lesson?.step === 'complete' || (lesson?.step === 'finished' && me.saved?.length)) {
     const again = lesson.step === 'complete' && live ? button('me.joinAgain', tell('again', 'approved'), 'go p-wide') : null;
-    return historyScreen(h('div', {}, lesson.step === 'finished' ? button('me.leave', leave, 'danger p-wide') : null), again, connection);
+    const foot = lesson.step === 'finished' ? h('div', {}, button('me.newLesson', toCode, 'go p-wide'), button('common.close', close, 'p-wide')) : quitButton();
+    return historyScreen(foot, again, connection);
   }
   if (lesson?.step !== 'safety') course = null;
-  if (course) {
+  if (course && live) {
     queueMicrotask(() => course?.resume());
-    return participantShell([course], null, { fullscreen: lesson?.fullscreen !== false, status: connection });
+    return participantShell([course], quitButton(), { fullscreen: lesson?.fullscreen !== false, status: connection });
   }
-  const body = SCREENS[lesson?.step || 'waiting']();
-  // Kamēr tiešā savienojuma vēl nav, to rāda ar kustīgu ikonu.
-  if (!live && !finished()) body.unshift(h('div', { class: 'p-sync', role: 'status' }, mark('sync', 'sync'), text('me.syncing', 'span')));
-  const node = participantShell([h('div', { class: 'p-center' }, ...body.filter(Boolean))],
-    !live && !finished() ? button('me.leave', leave) : null, { fullscreen: lesson?.fullscreen !== false, status: connection });
-  return node;
+  let body;
+  if (!live && !over && trouble) body = troubleScreen(trouble, button('me.retry', () => join(), 'go p-wide'));
+  else {
+    body = SCREENS[lesson?.step || 'waiting']();
+    // Kamēr tiešā savienojuma vēl nav, to rāda ar kustīgu ikonu.
+    if (!live && !over) body.unshift(h('div', { class: 'p-sync', role: 'status' }, mark('sync', 'sync'), text('me.syncing', 'span')));
+  }
+  return participantShell([h('div', { class: 'p-center' }, ...body.filter(Boolean))],
+    over ? null : quitButton(), { fullscreen: lesson?.fullscreen !== false, status: connection });
+}
+
+// Noslēgts: dalība pabeigta paša izvēlēta. Ierīču savienošana šeit nav vajadzīga.
+function doneScreen() {
+  const told = { yes: 'me.doneTold', sending: 'me.doneSending', failed: 'me.doneFailed' }[ended?.told];
+  return participantShell([h('div', { class: 'p-center' }, mark('check', 'ok pop'), text('me.done', 'h1'), ended?.name ? h('p', { class: 'p-name' }, ended.name) : null,
+    told ? text(told) : null, text('me.doneData', 'p', { class: 'p-extra' }), button('me.newLesson', toCode, 'go p-wide'), button('common.close', close, 'p-wide'))]);
 }
 
 function formScreen() {
   const input = (label, key, value, onInput, attrs = {}) => {
     const i = h('input', { type: 'text', maxlength: VALUE_MAX, autocomplete: 'off', ...attrs });
     i.value = value;
-    i.addEventListener('input', () => onInput(i.value));
+    i.addEventListener('input', () => { onInput(i.value); keep(); });
     const caption = h('span');
     if (key) put(caption, key); else caption.textContent = label;
     return h('label', { class: 'field' }, caption, i);
@@ -325,7 +423,7 @@ function formScreen() {
     input('', 'reg.name', me.name, (v) => { me.name = v; }, { id: 'regName', autocomplete: 'given-name' }),
     input('', 'reg.surname', me.surname, (v) => { me.surname = v; }, { id: 'regSurname', autocomplete: 'family-name' }),
     ...me.fields.map((f) => input(f, '', me.values[f] || '', (v) => { me.values[f] = v; })),
-    error, text('reg.send', 'button', { type: 'submit', class: 'go' }));
+    error, text('reg.send', 'button', { type: 'submit', class: 'go' }), button('common.cancel', close));
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const person = cleanPerson({ ...me, time: 0 }, me.fields);
@@ -351,12 +449,13 @@ async function useCode(value) {
     const found = await askByCode({ relay: createRelay(RELAY_URL), code });
     if (step !== 'code') return;
     codeState = { busy: false, error: '', value: '', failed: 0, until: 0 };
+    session(CODE_SCREEN, null);
     enter(found.secret, found.form);
     changed();
   } catch (e) {
     codeState.failed += 1;
     if (codeState.failed % 5 === 0) codeState.until = Date.now() + 30000;
-    fail(['gone', 'timeout', 'bad-code'].includes(e.code) ? 'me.codeBad' : 'conn.errNetwork');
+    fail(['gone', 'bad-code'].includes(e.code) ? 'me.codeBad' : e.code === 'timeout' ? 'me.codeNoAnswer' : 'conn.errNetwork');
   }
 }
 
@@ -370,20 +469,28 @@ function codeScreen() {
   const form = h('form', { novalidate: true }, label, input, codeState.error ? text(codeState.error, 'p', { class: 'field-error', role: 'alert' }) : null,
     codeState.busy ? status('me.connecting') : null, send);
   form.addEventListener('submit', (e) => { e.preventDefault(); useCode(input.value); });
-  const close = () => { if (!me) { step = 'idle'; location.hash = '#/kas'; return; } step = me?.joined ? 'joined' : 'idle'; if (me && step === 'joined' && !link) join(); changed(); };
-  return participantShell([h('div', { class: 'p-center' }, mark('phone'), text('me.codeTitle', 'h1'), text('me.codeHint', 'p'), form, button('common.close', close, 'p-wide'))]);
+  const back = () => {
+    session(CODE_SCREEN, null);
+    if (!me) { step = 'idle'; location.hash = '#/kas'; return; }
+    step = me.joined ? 'joined' : 'idle';
+    if (step === 'joined' && !link) join();
+    changed();
+  };
+  return participantShell([h('div', { class: 'p-center' }, mark('phone'), text('me.codeTitle', 'h1'), text('me.codeHint', 'p'), form, button('common.close', back, 'p-wide'))]);
 }
 
 let resumed = false;
 export function participantView() {
   const box = (node) => [h('div', { class: 'conn reg-form', 'data-step': step, 'data-lesson': lesson?.step || '', 'data-side': 'participant' }, node)];
-  // Pēc lapas pārlādes savienojumu atjauno pats.
-  if (step === 'joined' && !resumed && !link && !abort) { resumed = true; queueMicrotask(join); }
+  // Pēc lapas pārlādes savienojumu atjauno pats. Beigtu nodarbību no jauna nemeklē.
+  if (step === 'joined' && me.ended && !lesson) lesson = stepOf('finished');
+  if (step === 'joined' && !resumed && !link && !abort && !finished() && !out()) { resumed = true; queueMicrotask(join); }
   resumed = true;
   armSounds();
   if (step === 'code') return box(codeScreen());
+  if (step === 'done') return box(doneScreen());
   if (step === 'sending') return box(participantShell([h('div', { class: 'p-center' }, mark('sync', 'sync'), text('me.connecting', 'h1'), status('reg.sending'))]));
-  if (step === 'gone') return box(participantShell([status('conn.errCode', 'bad'), text('conn.boardHow')], button('common.close', leave)));
+  if (step === 'gone') return box(participantShell([h('div', { class: 'p-center' }, ...troubleScreen('inactive', button('me.newLesson', toCode, 'go p-wide'), button('common.close', close, 'p-wide')))]));
   if (step === 'joined') return box(lessonScreen());
   return box(formScreen());
 }

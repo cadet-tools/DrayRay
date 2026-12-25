@@ -229,3 +229,9 @@ Jānim ir projektors un aizsargbrilles; pārbaude uz projektora vēl nav notikus
 | Prasība | Stāvoklis |
 |---|---|
 | Jaunā logā atverams izstrādātāja režīms funkcionalitātes testiem ar darbību sarakstu (kas spiests, kas atvēries u. c.), pēc RouteMaster parauga (RouteMaster tikai lasīts) | 0.42.0 zarā `claude/project-thread-t0q3hg`; testa vidē vēl nav; pārbaudīts ar imitētu kameru |
+
+### 03. posma aprobācija (2026-12-25)
+
+| Prasība | Stāvoklis |
+|---|---|
+| 34 aprobācijas punkti (A01–A22, B01–B12), dizaina un navigācijas papildinājumi | 0.44.0 testa vidē; [reģistrs ar stāvokļiem](uzdevumi/03_aprobacija_2026-12-25.md); gaida atkārtotu aprobāciju |

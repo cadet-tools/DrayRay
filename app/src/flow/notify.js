@@ -2,7 +2,8 @@
 import { h } from '../shell/dom.js';
 import { put, putAttr, putRaw } from '../i18n.js';
 import { fullName, loadPeople } from '../data/people.js';
-import { approve, currentLesson, loadQueue, queueActions, reject } from './lesson.js';
+import { approve, currentLesson, loadQueue, onPresence, queueActions, reject } from './lesson.js';
+import { icon } from '../dom.js';
 import { button, text } from './connectUi.js';
 
 // Kas gaida vadītāju: { id, key (teksts), allow, refuse }
@@ -21,7 +22,27 @@ export function waitingItems() {
   return items.map((item) => ({ ...item, name: fullName(by.get(item.id)) }));
 }
 
+// Kāds pievienojies vai aizgājis: īss paziņojums ar animētu ikonu, pats pazūd pēc 5 s; nekas nav jāapstiprina.
+const PRESENCE_MS = 5000;
+function showPresence(kind, name) {
+  let area = document.querySelector('.presence');
+  if (!area) { area = h('div', { class: 'presence', role: 'status', 'aria-live': 'polite', popover: 'manual' }); document.body.append(area); }
+  const mark = h('i', { 'aria-hidden': 'true' });
+  mark.innerHTML = icon('user');
+  const who = h('b');
+  putRaw(who, name);
+  const what = h('span');
+  put(what, kind === 'joined' ? 'note.joined' : 'note.left');
+  const node = h('div', { class: `presence-item ${kind}` }, mark, h('div', {}, who, what));
+  area.append(node);
+  // Virsējā slānī, lai redzams arī virs atvērta loga.
+  if (area.showPopover) { if (area.matches(':popover-open')) area.hidePopover(); area.showPopover(); }
+  while (area.children.length > 3) area.firstChild.remove();
+  setTimeout(() => { node.remove(); if (!area.children.length && area.matches?.(':popover-open')) area.hidePopover(); }, PRESENCE_MS);
+}
+
 export function startNotices() {
+  onPresence(showPresence);
   const badge = h('b', { class: 'bell-count' });
   const bell = h('button', { type: 'button', id: 'bellBtn', class: 'icon bell hidden' });
   bell.innerHTML = '<svg class="ic" aria-hidden="true"><use href="#ic-bell"/></svg>';

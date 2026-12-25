@@ -2,6 +2,25 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
+## [0.44.0] – 2026-12-25
+
+03. posma aprobācijas labojumi ([reģistrs](docs/uzdevumi/03_aprobacija_2026-12-25.md)). Pārbaudīts tikai ar imitētu kameru un starpnieku.
+
+### Pievienots
+
+- Dalībniekam „Beigt dalību” ar apstiprinājumu, noslēguma ekrāns un privātuma politika.
+- Atsevišķi stāvokļi „Nodarbība šobrīd nav aktīva” un „Nav savienojuma”.
+- Vadītājam paziņojums, kad dalībnieks pievienojas vai aiziet.
+- Rezultātu ekrānā pirms rezultātiem pieteikušies dalībnieki.
+
+### Labots
+
+- Iepriekšējo nodarbību dalībnieki vairs netiek skaitīti jaunajā nodarbībā; dzēsts vai noraidīts telefons pats neatgriežas.
+- Pēc pārlādes anketa paliek anketa; beigtas nodarbības kodu noraida uzreiz.
+- Obligātās apmācības soļus nevar izlaist.
+- QR logs četros blokos; vēstures kartītes, pogas un telefona galvene šaurā ekrānā.
+- Punkti ar maksimumu („19 / 30”); dalībnieka CSV ar grupu un vārdu.
+
 ## [0.43.0] – 2026-12-25
 
 ### Mainīts

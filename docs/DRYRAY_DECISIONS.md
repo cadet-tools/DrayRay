@@ -80,6 +80,7 @@
 | 2026-12-25 | Dalībnieka vēsturi tagad glabā ierīcē, Google kontā vēlāk (04. posms) | Vajag Jāņa Google klientu | Jānis |
 | 2026-12-25 | Mērķus zīmē pašu (ne citu ražotāju kopijas), komplektos pa 4 ar DRYRAY logo | Autortiesības; Jāņa prasība | Jānis (komplekti, logo), izstrāde (savi zīmējumi) |
 | 2026-12-25 | Programmā nerāda autora vārdu (CADET.LV · DRYRAY, cadet.latvia@gmail.com); par izstrādi ir viens paziņojums; informācijas lapas atjauno līdz ar faktiem | Jāņa prasība | Jānis |
+| 2026-12-25 | 03. posma aprobācijas labojumi (0.44.0) tikai testa vidē; apvienošana un publiskā vide tikai pēc Jāņa atsevišķa apstiprinājuma | Atkārtota aprobācija | Jānis |
 
 ## Neatrisinātie jautājumi
 

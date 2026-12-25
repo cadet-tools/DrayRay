@@ -1,6 +1,8 @@
 // Savienojuma ekrānu kopīgās daļas: teksti, pogas, stāvokļa indikators un QR kods.
-import { h } from '../shell/dom.js';
-import { put, putAttr } from '../i18n.js';
+import { blocks, h } from '../shell/dom.js';
+import { getLang, put, putAttr } from '../i18n.js';
+import PRIVACY from '../content/privacy.js';
+import { APP_VERSION } from '../version.js';
 import { icon } from '../dom.js';
 import { newSecret } from '../connect/pairing.js';
 import qrcode from '../connect/vendor/qrcode.js';
@@ -61,12 +63,24 @@ export function fullscreenButton() {
   return b;
 }
 
+// Privātuma politika dalībniekam: logs virs viņa ekrāna, lai nezaudē anketu vai nodarbību.
+function showPrivacy() {
+  const close = () => { dlg.close(); dlg.remove(); };
+  const body = h('div', { class: 'p-privacy' }, ...blocks(PRIVACY[getLang()]));
+  // Saites uz programmas lapām aizvestu prom no nodarbības.
+  body.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) { e.preventDefault(); e.stopPropagation(); } });
+  const dlg = h('dialog', { class: 'dialog p-dlg' }, text('nav.privatums', 'h2'), body, h('div', { class: 'dialog-actions' }, button('common.close', close)));
+  dlg.addEventListener('cancel', close);
+  document.body.append(dlg);
+  dlg.showModal();
+}
+
 // Dalībnieka telefona ekrāns: logotips un pilnekrāns augšā, saturs, darbība un kājene apakšā.
 export function participantShell(body, action = null, { fullscreen = true, status = null } = {}) {
   return h('div', { class: 'conn-board' },
     h('header', { class: 'p-top' }, h('img', { src: './assets/dryray-logo.png', alt: 'DRYRAY' }), h('div', { class: 'p-right' }, status, fullscreen ? fullscreenButton() : null)),
     h('div', { class: 'p-body' }, ...body.filter(Boolean)),
-    h('footer', { class: 'p-foot' }, action, h('small', {}, 'CADET.LV · DRYRAY')));
+    h('footer', { class: 'p-foot' }, action, h('div', { class: 'p-legal' }, h('small', {}, `CADET.LV · DRYRAY v${APP_VERSION}`), button('nav.privatums', showPrivacy, 'p-privacy-link'))));
 }
 
 // Izvēršama sadaļa: virsraksts izskatās kā poga ar bultiņu, lai var redzēt, ka to var atvērt.

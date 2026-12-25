@@ -4,7 +4,8 @@
 
 /* ---------- Augšējā josla ---------- */
 body[data-screen=app]{--bar-h:0px}
-body[data-screen=app] .appbar,body[data-view=who] .appbar,body[data-view=who] .foot{display:none}
+body[data-screen=app] .appbar,body[data-view=who] .appbar{display:none}
+body[data-view=who] .whoscreen .foot-notice{display:none}
 .appbar-title{margin:0 auto 0 6px;min-width:0;font-size:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .appbar-title:focus{outline:none}
 .appbar[data-mode=home] .appbar-title{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -1048,3 +1049,89 @@ button.course-item{cursor:pointer}
 .shot-catalog.hidden+.shot-analysis,.shot-analysis:empty{display:none}
 .shot-analysis button.analyse{min-height:40px}
 html.phone #app[data-view=group] .shooter:not(:fullscreen) .shot-analysis{display:none}
+
+/* ---------- 03. posma aprobācija (0.44.0) ---------- */
+/* Dalībnieka stāvokļi: neaktīva nodarbība, nav tīkla, dalība pabeigta. */
+.p-state{display:grid;justify-items:center;gap:10px;width:100%}
+.p-mark.pop{animation:p-pop .5s cubic-bezier(.2,1.6,.4,1) both}
+.p-mark.breathe{animation:p-breathe 2.4s ease-in-out infinite}
+@keyframes p-pop{from{opacity:0;transform:scale(.3)}}
+@keyframes p-breathe{50%{opacity:.35;transform:scale(.88)}}
+@media (prefers-reduced-motion:reduce){.p-mark.pop,.p-mark.breathe{animation:none}}
+.conn .p-wide + .p-wide{min-height:48px;font-size:16px}
+.conn .p-foot .p-quit{min-height:44px;width:100%;max-width:420px}
+.p-foot > div{width:100%}
+.p-legal{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 12px}
+.conn .p-legal .p-privacy-link{--edge:var(--line);min-height:32px;min-width:0;padding:0 12px;font-size:12px;color:var(--muted)}
+.dialog.p-dlg{width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);z-index:60}
+.p-dlg[open]{display:flex;flex-direction:column;gap:12px}
+.p-dlg h2,.p-dlg p{margin:0}
+.p-privacy{min-height:0;overflow-y:auto;display:grid;gap:10px;text-align:left}
+.p-privacy :is(h2,p,ul){margin:0;font-size:14px}
+.p-privacy h2{font-size:17px}
+.p-privacy table{width:100%;border-collapse:collapse;font-size:13px}
+.p-privacy :is(th,td){padding:5px 6px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left;overflow-wrap:anywhere}
+.p-privacy ul{padding-left:20px}
+.study .course-nav button:disabled{opacity:.6}
+
+/* Vadītājam: kas pievienojies vai aizgājis. */
+.presence{position:fixed;inset:auto max(12px,env(safe-area-inset-right)) max(56px,env(safe-area-inset-bottom)) auto;margin:0;padding:0;border:0;background:none;color:var(--ink);overflow:visible;z-index:50;display:grid;gap:8px;justify-items:end;width:max-content;max-width:min(360px,calc(100vw - 24px))}
+.presence:not(:popover-open):empty{display:none}
+.presence-item{display:flex;align-items:center;gap:12px;padding:10px 16px;background:var(--surface-2);border-left:4px solid var(--go);box-shadow:0 6px 24px rgba(0,0,0,.45);animation:presence-in .35s ease-out both,presence-out .5s ease-in 4.5s forwards;pointer-events:none}
+.presence-item.left{border-left-color:var(--warn)}
+.presence-item div{display:grid;min-width:0;overflow-wrap:anywhere}
+.presence-item span{color:var(--muted);font-size:14px}
+.presence-item i .ic{width:30px;height:30px;color:var(--go);animation:p-pop .6s cubic-bezier(.2,1.6,.4,1) .1s both}
+.presence-item.left i .ic{color:var(--warn);animation:presence-leave 1s ease-in 3.6s forwards}
+@keyframes presence-in{from{opacity:0;transform:translateX(30px)}}
+@keyframes presence-out{to{opacity:0;transform:translateX(30px)}}
+@keyframes presence-leave{to{opacity:0;transform:translateX(18px) scale(.5)}}
+@media (prefers-reduced-motion:reduce){.presence-item,.presence-item i .ic,.presence-item.left i .ic{animation:none}}
+.reg-earlier > ul{margin-top:8px}
+
+/* QR pieteikšanās logs: četri bloki, datorā 2×2 bez ritināšanas. */
+#regDlg{width:min(920px,calc(100vw - 24px));max-height:calc(100dvh - 16px);padding:16px}
+#regDlg .conn{grid-template-columns:minmax(0,1fr);grid-auto-rows:max-content;justify-items:stretch;gap:10px;padding:0 0 10px;max-height:calc(100dvh - 150px);overflow-y:auto}
+.qr-block{display:grid;align-content:start;justify-items:center;gap:8px;min-width:0;padding:12px;background:var(--bg);border:1px solid var(--line)}
+.qr-block :is(p,small){margin:0}
+.qr-acts > button{width:100%;max-width:320px}
+.qr-block .reg-latest{width:100%;max-height:min(22dvh,220px);overflow-y:auto}
+.reg-latest li{padding:3px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+@media (min-width:720px){
+  #regDlg .conn{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  #regDlg .conn-qr{width:min(100%,260px,38dvh)}
+}
+@media (max-width:719px){#regDlg .conn-qr{width:min(100%,260px,36dvh)}}
+/* Ātrā pārbaude: atbildēts solis arī mazā telefonā paliek vienā ekrānā. */
+.course-body:has(.course-options.two) .course-card{padding:8px 12px;gap:4px}
+.course-body:has(.course-options.two) .course-result{min-height:0;font-size:14px}
+.course-body:has(.course-options.two) .course-result:empty{display:none}
+/* Šaurā telefonā galvenē logo saraujas, lai statuss un pilnekrāna poga paliek ekrānā. */
+.p-top img{min-width:0;flex:0 1 auto;object-fit:contain;object-position:left}
+.p-top .p-right{flex:none;min-width:0}
+@media (max-width:360px){.p-top{gap:6px;padding-inline:8px}.p-top img{height:22px}.conn-board .p-top .conn-status{font-size:13px;gap:6px}}
+/* Guļus: darbība pa kreisi, kājenes paraksts un privātums pa labi, nepārklājoties. */
+@media (orientation:landscape) and (max-height:600px){
+  .p-foot{grid-auto-flow:row}
+  .p-foot > div:not(.p-legal){grid-auto-flow:column;justify-content:center;align-items:center}
+  .conn .p-foot .p-wide,.conn .p-foot .p-quit{min-height:40px;width:auto;min-width:200px}
+  .conn .p-legal .p-privacy-link{min-height:28px}
+}
+/* A01/A11: nodarbības kartītes pogas vienā rindā ar atstarpi, vienāda augstuma. */
+.les-actions{display:flex;flex-wrap:wrap;align-items:stretch;justify-content:space-between;gap:10px}
+.les-actions button{min-height:48px}
+.les-actions .reg-lesson button{height:100%}
+/* A12: vēstures kartītes. Teksts centrēts ar iekšējām atkāpēm, punkti pa labi; abas pogas vienāda izmēra. */
+.hist-event .hist-list{gap:8px;padding:10px}
+.hist-list .hist-item{align-items:center;align-content:center;min-height:52px;padding:10px 14px;gap:4px 12px;line-height:1.35}
+.hist-item .hist-name{flex:1 1 200px;min-width:0;overflow-wrap:anywhere}
+.history #histClear{justify-self:stretch}
+.hist-buttons button{min-height:48px}
+#regDlg h2{margin-bottom:12px}
+/* A02: viena pozīcija ir centrā, nevis pusē platuma. */
+.p-seats[data-count="1"]{grid-template-columns:minmax(0,220px);justify-content:center}
+/* Kājenes paraksts un privātuma saite vienā rindā, lai saturam paliek vairāk vietas. */
+.p-legal{gap:0 8px;flex-wrap:nowrap}
+.p-legal small{white-space:nowrap}
+.conn .p-legal .p-privacy-link{--edge:transparent;--fill:transparent;padding:0 4px;text-decoration:underline;white-space:nowrap}
+.p-foot{padding-block:4px}

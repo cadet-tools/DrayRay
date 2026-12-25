@@ -291,7 +291,7 @@ export function boardScreen(board, since, { live, action, note = null, halted = 
   if (board) {
     const title = h('h1');
     if (board.name) putRaw(title, board.name); else put(title, 'person.n', { n: board.n });
-    nodes.push(h('div', { class: 'board-head' }, title, board.scored && !board.hidden ? h('b', {}, String(board.total)) : null));
+    nodes.push(h('div', { class: 'board-head' }, title));
     const first = board.count - board.shots.length + 1;
     const shots = board.shots.map(([u, v, score, time], i) => ({ u, v, score, time, trace: (board.traces[i] || []).map(([tu, tv]) => ({ u: tu, v: tv, t: 0 })) }));
     const svg = targetSvg(TARGET_CONFIG, '');
@@ -309,6 +309,7 @@ export function boardScreen(board, since, { live, action, note = null, halted = 
     const last = shots[shots.length - 1];
     if (board.hidden) nodes.push(h('div', { class: 'board-stats' }, stat('score.shots', board.of ? `${board.count} / ${board.of}` : String(board.count))));
     else nodes.push(h('div', { class: 'board-stats' },
+      board.scored ? stat('score.total', `${board.total} / ${(board.of || board.count) * TARGET_CONFIG.rings}`, 'stat--total') : null,
       stat('score.shots', board.of ? `${board.count} / ${board.of}` : String(board.count)),
       stat('score.last', last ? String(board.scored ? last.score : num(last.time, 2)) : '—'),
       board.scored ? stat('score.best', board.count ? String(board.best) : '—') : null,

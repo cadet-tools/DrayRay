@@ -57,6 +57,7 @@ const URL = `http://127.0.0.1:${port}/`;
       const shot = (name) => w.waitForTimeout(400).then(() => w.screenshot({ path: path.join(__dirname, 'shots', `ekrans-${name}-${lang}.png`) }));
       await w.waitForSelector('.rs-empty');
       ok(`${lang}: pirms sērijām rāda, ka rezultātu vēl nav`, true);
+      ok(`${lang}: pirms sērijām redzami pieteikušies`, await w.locator('.rs-signed li').count() === 4 && (await w.locator('.rs-signed').textContent()).includes('Anna Bērziņa'));
       ok(`${lang}: ekrāna logā ir stili un logotips`, await w.evaluate(() => document.styleSheets.length === 2 && getComputedStyle(document.body).display === 'flex' && document.querySelector('.rs-logo').naturalWidth > 0));
 
       await p.click('#rotDraw');

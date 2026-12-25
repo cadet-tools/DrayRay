@@ -184,7 +184,7 @@ export const csvCell = (v) => {
 // Viena rinda katram šāvienam. Semikols un BOM, lai Excel atver ar latviešu burtiem.
 function csv(list) {
   const head = ['hist.csvTime', 'hist.exercise', 'hist.group', 'hist.person', 'hist.csvDistance', 'score.shot', 'score.points', 'score.time'].map((k) => t(k));
-  const rows = list.flatMap((r) => r.shots.map((s, i) => [when(r.time), name(r), r.groupName || '', r.group ? person(r) : '', r.distance || '', i + 1, s.score, num(s.time || 0, 2), s.u, s.v, r.eventId]));
+  const rows = list.flatMap((r) => r.shots.map((s, i) => [when(r.time), name(r), r.groupName || r.eventName || '', r.group ? person(r) : r.self || '', r.distance || '', i + 1, s.score, num(s.time || 0, 2), s.u, s.v, r.eventId]));
   return `\uFEFF${[[...head, 'u', 'v', 'ID'], ...rows].map((row) => row.map(csvCell).join(';')).join('\r\n')}\r\n`;
 }
 

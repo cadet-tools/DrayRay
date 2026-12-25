@@ -29,6 +29,7 @@ import { APP_VERSION } from './version.js';
 import { PREP_ROUTES, currentRoute, initShell, isPage, markRoute, playIntro, renderNav, urlFor } from './shell/shell.js';
 import { renderPage } from './shell/pages.js';
 import { onConnectChange, onPhoneCamera, takeCode } from './flow/connect.js';
+import { participantActive } from './flow/participant.js';
 import { PHONE_CAMERA, listVideoInputs } from './camera.js';
 import { watchBoards } from './flow/boards.js';
 import { currentLesson, laneNames, loadQueue, queueActions, watchLesson, loadLesson } from './flow/lesson.js';
@@ -192,6 +193,8 @@ function renderPrepCards() {
 // Parāda to, ko nosaka adrese. Darba ekrānus (treniņš, uzdevums, bibliotēka) adrese nemaina.
 function render(focus = true) {
   takeCode();
+  // Kamēr dalība nodarbībā nav pabeigta, „Atpakaļ” un sākuma adrese paliek dalībnieka ekrānā.
+  if (participantActive() && !['savienot', 'privatums'].includes(currentRoute())) history.replaceState(history.state, '', urlFor('savienot'));
   const route = currentRoute();
   markRoute(route);
   renderNav(role() || 'solo');

@@ -807,6 +807,9 @@ export class Shooter {
     const sum = seriesSummary(shots);
     const n = shots.length;
     this.elTotal.textContent = sum.total;
+    // Punkti kontekstā: „12 / 50”, tāpat kā dalībniekam un vēsturē.
+    const of = Math.max(Number.isFinite(this.shotCount) ? this.shotCount : 0, n);
+    if (of) this.elTotal.dataset.max = ` / ${of * TARGET_CONFIG.rings}`; else delete this.elTotal.dataset.max;
     this.elLast.textContent = n ? shots[n - 1].score : '—';
     this.elBest.textContent = n ? sum.best : '—';
     this.elAvg.textContent = n ? num(sum.average, 1) : '—';

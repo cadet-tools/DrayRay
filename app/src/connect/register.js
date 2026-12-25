@@ -22,9 +22,10 @@ export async function openRegistration({ relay, secret, reuse = false }) {
       }
       return found;
     },
-    async answer(replySecret) {
+    // kind: 'saved' vai 'rejected' / 'excluded', ja šo telefonu vadītājs nodarbībā vairs neielaiž.
+    async answer(replySecret, kind = 'saved') {
       const r = await keys(replySecret);
-      await relay.put(r.room, 'guest', await r.seal('guest', { kind: 'saved' }));
+      await relay.put(r.room, 'guest', await r.seal('guest', { kind }));
     }
   };
 }
@@ -42,7 +43,8 @@ export async function sendRegistration({ relay, secret, entry, peer, waitMs = WA
     let messages = [];
     try { messages = await relay.take(r.room, 'guest'); } catch (e) { if (e.code !== 'network') throw e; }
     for (const text of messages) {
-      if ((await r.open('guest', text))?.kind === 'saved') { relay.close(r.room).catch(() => {}); return; }
+      const kind = (await r.open('guest', text))?.kind;
+      if (['saved', 'rejected', 'excluded'].includes(kind)) { relay.close(r.room).catch(() => {}); return kind; }
     }
     await sleep(pollMs);
   }

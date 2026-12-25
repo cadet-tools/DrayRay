@@ -129,6 +129,8 @@ function view() {
     planned: q ? q.series * q.passes : 0,
     rows,
     lanes: positions(q, label),
+    // Pirms pirmajiem rezultātiem rāda, kas ir pieteikušies.
+    people: data.list.filter((p) => !p.past && !p.left).map((p) => label(p.id, 0, nameOf(p))),
     next: q ? q.queue.map((id) => label(id, 0)) : []
   };
 }
@@ -198,7 +200,10 @@ function draw() {
         d('td', 'rs-s rs-tens', String(r.tens)), d('td', 'rs-sum', String(r.total))))));
       const pages = Math.ceil(v.rows.length / ROWS);
       panels.push(d('section', 'rs-results', d('h2', '', t('res.results') + (pages > 1 ? ` · ${page + 1}/${pages}` : '')),
-        v.rows.length ? table : d('p', 'rs-empty', t('res.empty'))));
+        v.rows.length ? table : d('p', 'rs-empty', t('res.empty')),
+        !v.rows.length && v.people.length ? d('h3', 'rs-signed-title', t('res.signed', { n: v.people.length })) : null,
+        !v.rows.length && v.people.length ? d('ul', 'rs-signed', ...v.people.slice(0, 40).map((x) => d('li', '', who(x)))) : null,
+        !v.rows.length && v.people.length > 40 ? d('p', 'rs-more', t('res.more', { n: v.people.length - 40 })) : null));
     }
     if (v.lanes.length || v.next.length) {
       const lanes = v.lanes.map((l) => d('div', `rs-lane ${l.free ? 'free' : ''}`, d('div', 'rs-pos', d('small', '', t('res.position')), d('b', '', String(l.position))),

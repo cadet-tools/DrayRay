@@ -35,13 +35,23 @@ const PHONE = { hasTouch: true, isMobile: true };
     const step = (p, s) => p.waitForSelector(`.reg-form[data-step="${s}"]`);
     const screen = (p, s) => p.waitForSelector(`.reg-form[data-lesson="${s}"]`);
     // Izej apmācību līdz pēdējam solim un apstiprina; ar nosaukumu pārbauda arī platumu katrā solī.
+    // Soļa uzdevums: pareizās atbildes, visi stājas punkti, viens pilns nospiediens, visas komandas.
+    const solve = async (p) => {
+      for (const b of await p.locator('.course-option[data-ok="1"]').all()) await b.click();
+      for (const b of await p.locator('button.course-item').all()) await b.click();
+      if (await p.locator('.course-do[data-need]').count()) {
+        await p.dispatchEvent('.course-do[data-need]', 'pointerdown');
+        await p.waitForSelector('.course-do[data-done]', { timeout: 8000 });
+      }
+    };
     const course = async (p, name = '') => {
       await p.waitForSelector('.study');
-      let wide = true, steps = 1;
+      let wide = true, steps = 1, skipped = false;
       for (;;) {
         await p.waitForTimeout(150);
         // Ne platumā, ne augstumā nekas nedrīkst iet ārpus ekrāna.
         wide = wide && await fits(p) && await p.evaluate(() => [...document.querySelectorAll('.p-body, .course-body')].every((e) => e.scrollWidth <= e.clientWidth + 1 && e.scrollHeight <= e.clientHeight + 2));
+        const bad_ = await p.evaluate(() => [...document.querySelectorAll('.p-body, .course-body')].filter((e) => e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 2).map((e) => [e.className, e.scrollWidth - e.clientWidth, e.scrollHeight - e.clientHeight, e.style.zoom, document.querySelector('.study').dataset.step])); if (bad_.length && name) console.log('PĀRI', name, JSON.stringify(bad_));
         // Katra komanda un katra kļūme arī jāietilpst.
         if (await p.locator('.course-command').count()) {
           const next = p.locator('.course-pair button').nth(1);
@@ -55,6 +65,10 @@ const PHONE = { hasTouch: true, isMobile: true };
             }
             if (n < 14) await next.click();
           }
+        }
+        if (await p.locator('.study [data-need]:not([data-done])').count()) {
+          if (name && !skipped) { skipped = true; ok(`${name}: obligātu soli nevar izlaist`, await p.isDisabled('.course-next')); }
+          await solve(p);
         }
         const at = await p.getAttribute('.study', 'data-step');
         await p.click('.course-next');
@@ -238,7 +252,7 @@ const PHONE = { hasTouch: true, isMobile: true };
       await series(1);
       const big = await one.$eval('.board-target', (e) => [e.getBoundingClientRect().width, innerWidth, document.querySelector('.p-body').scrollHeight - document.querySelector('.p-body').clientHeight]);
       ok(`${lang}: sērijas laikā mērķis aizņem gandrīz visu platumu un nekas nav jāritina`, big[0] >= big[1] * 0.92 && big[2] <= 2, big);
-      ok(`${lang}: sērijā telefonā savs trāpījums; otram paliek „nākamais”`, await one.locator('.board-head b').textContent() === '10' && await two.locator('.reg-form[data-lesson="next"]').count() === 1);
+      ok(`${lang}: sērijā telefonā savs trāpījums; otram paliek „nākamais”`, (await one.locator('.board-stats .stat--total b').textContent()).startsWith('10 / ') && await two.locator('.reg-form[data-lesson="next"]').count() === 1);
       await shot(one, `tel-series-${lang}`);
       await pc.waitForFunction(() => document.querySelector('.shooter[data-state="done"]'));
       await pc.waitForTimeout(800);
@@ -258,6 +272,10 @@ const PHONE = { hasTouch: true, isMobile: true };
       ok(`${lang}: pozīcija atbrīvota, nākamais aicināts`, true);
       ok(`${lang}: logā nākamā dalībnieka vārds`, await pc.waitForFunction((n) => document.querySelector('.shooter .name').textContent.startsWith(n), firstIsAnna ? 'Bruno' : 'Anna').then(() => true));
       ok(`${lang}: dalībnieks redz savu vēsturi ar grafikiem`, await one.locator('.history .hist-item').count() === 2 && await one.locator('.history svg').count() > 0, await one.evaluate(() => [document.querySelectorAll('.history .hist-item').length, localStorage.getItem('dryray_results_v1'), localStorage.getItem('dryray_me_v1')]));
+      // A22: dalībnieka eksportā ir grupa un paša vārds.
+      const [own] = await Promise.all([one.waitForEvent('download'), one.click('#histExport')]);
+      const rows_ = fs.readFileSync(await own.path(), 'utf8');
+      ok(`${lang}: dalībnieka CSV ar grupu un vārdu`, rows_.includes('VAM 10.A') && rows_.includes(firstIsAnna ? 'Anna Ozola' : 'Bruno'), rows_.slice(0, 300));
       ok(`${lang}: Google saglabāšana atzīmēta „Izstrādē”`, await one.isDisabled('.p-google'));
       ok(`${lang}: vēsture ietilpst platumā`, await fits(one));
       await shot(one, `tel-history-${lang}`);
@@ -332,14 +350,17 @@ const PHONE = { hasTouch: true, isMobile: true };
       await screen(one, 'finished');
       ok(`${lang}: nodarbības beigas redz dalībnieki`, true);
       await shot(two, `tel-finished-${lang}`);
-      await tel.locator('.conn-board button.p-wide.danger').click();
-      await tel.waitForFunction(() => !document.querySelector('.reg-form'));
-      ok(`${lang}: „Beigt sesiju” izdzēš telefonā glabāto`, await tel.evaluate(() => localStorage.getItem('dryray_me_v1') === null));
+      await tel.locator('.conn-board button.p-wide:not(.go)').click();
+      await tel.waitForSelector('.whoscreen', { state: 'visible' });
+      ok(`${lang}: aizverot beigtu nodarbību, telefonā glabāto pieteikumu izdzēš`, await tel.evaluate(() => localStorage.getItem('dryray_me_v1') === null));
 
       // Saraksts: eksports, labošana, termiņš, dzēšana, pievienošana ar roku.
       const [dl] = await Promise.all([pc.waitForEvent('download'), pc.click('#regExport')]);
       const csv = fs.readFileSync(await dl.path(), 'utf8');
       ok(`${lang}: CSV ar laukiem, formulas neizpildās`, csv.includes('Klase') && csv.includes('Anna;Ozola;9.b') && csv.includes("'=Kalns"), csv);
+      // Kas nav pieteicies jaunajā nodarbībā, ir atsevišķi un netiek skaitīts.
+      ok(`${lang}: iepriekšējās nodarbības dalībnieks ir atsevišķā sadaļā`, await pc.locator('.reg-earlier .reg-list li').count() === 1);
+      await pc.click('.reg-earlier summary');
       const anna = pc.locator('.reg-list li', { hasText: 'Anna' });
       await anna.locator('button:not(.danger):not(.go)').click();
       await pc.locator('.reg-edit input').nth(1).fill('');
@@ -351,7 +372,7 @@ const PHONE = { hasTouch: true, isMobile: true };
       await pc.click('#regAdd');
       await pc.locator('.reg-edit input').nth(0).fill('Cēzars'); await pc.locator('.reg-edit input').nth(1).fill('Krūms');
       await pc.locator('.reg-edit button.go').click();
-      ok(`${lang}: pievieno ar roku`, await pc.locator('.reg-list li').count() === 3, await pc.locator('.reg-list').textContent());
+      ok(`${lang}: pievieno ar roku`, await pc.locator('.reg-list li').count() === 3, await pc.locator('.reg-box').textContent());
       await pc.evaluate(() => { const d = JSON.parse(localStorage.getItem('dryray_people_v1')); d.list[0].time -= 40 * 86400000; localStorage.setItem('dryray_people_v1', JSON.stringify(d)); });
       await settings(pc);
       await pc.selectOption('#regKeep', '30');
@@ -369,13 +390,13 @@ const PHONE = { hasTouch: true, isMobile: true };
       await late.fill('#regName', 'Dace'); await late.fill('#regSurname', 'Vilks'); await late.locator('.reg-form input').nth(2).fill('9.a');
       await late.evaluate(() => { const real = Date.now; let skew = 0; Date.now = () => real() + (skew += 4000); });
       await late.click('.reg-form button[type=submit]');
-      await step(late, 'failed');
+      await step(late, 'gone');
       ok(`${lang}: bez notiekošas nodarbības nesaka, ka pieteikts`, true);
       await shot(late, `tel-failed-${lang}`);
       await pc.context().close(); await tel.context().close(); await tel2.context().close(); await late.context().close();
     }
   } catch (e) {
-    ok('pārbaude pabeigta', false, e.message);
+    ok('pārbaude pabeigta', false, e.message + String(e.stack).split('\n').filter((l) => l.includes('pieteiksanas.cjs:')).join(' '));
   } finally {
     await b.close();
     process.exit(bad ? 1 : 0);

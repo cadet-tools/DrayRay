@@ -7,6 +7,8 @@ import { csvCell } from './history.js';
 import { RELAY_URL } from '../connect/config.js';
 import { newSecret } from '../connect/pairing.js';
 import { FIELDS_MAX, KEEP_DAYS, LABEL_MAX, OPTIONS, PROFILE_MAX, VALUE_MAX, cleanFields, cleanPerson, expired, fullName, loadPeople, savePeople } from '../data/people.js';
+import { numberOf } from './scoreboard.js';
+import { placeOf } from './queue.js';
 import { approve, currentLesson, draw, eligible, endLesson, forget, isConnected, laneNames, loadQueue, onLessonChange, newLesson, openLesson, formData, queueActions, reject, syncQueue } from './lesson.js';
 import { MAX_SERIES } from './queue.js';
 import { confirmAction } from '../ui.js';
@@ -69,7 +71,7 @@ setInterval(fillScreen, 1000);
 function drawQr() {
   const lesson = currentLesson(), body = el('regBody');
   if (!el('regDlg').open || !lesson) return;
-  const { list } = loadPeople();
+  const list = loadPeople().list.filter((p) => !p.past && !p.left);
   let count = body.querySelector('.reg-count');
   if (body.dataset.url !== lessonUrl(lesson) || body.dataset.code !== lesson.code) {
     body.dataset.url = lessonUrl(lesson);
@@ -78,11 +80,15 @@ function drawQr() {
     const wide = button('reg.newWindow', openScreen);
     wide.id = 'regWindow';
     count = h('p', { class: 'reg-count', role: 'status' });
-    body.replaceChildren(status('reg.scan'), qr(body.dataset.url), short, wide, h('details', {}, summary('conn.address'), h('code', { class: 'conn-url' }, body.dataset.url)),
-      copyButton(body.dataset.url), count, h('ul', { class: 'reg-latest' }), text('reg.keepOpen', 'small'));
+    // Četri bloki: QR ar norādi, kods un adrese, darbības, pieteikušies.
+    body.replaceChildren(
+      h('section', { class: 'qr-block qr-main' }, status('reg.scan'), qr(body.dataset.url)),
+      h('section', { class: 'qr-block' }, short, h('details', {}, summary('conn.address'), h('code', { class: 'conn-url' }, body.dataset.url))),
+      h('section', { class: 'qr-block qr-acts' }, copyButton(body.dataset.url), wide, text('reg.keepOpen', 'small')),
+      h('section', { class: 'qr-block' }, count, h('ul', { class: 'reg-latest' })));
   }
   put(count, 'reg.count', { n: list.length });
-  body.querySelector('.reg-latest').replaceChildren(...list.slice(-4).reverse().map((p) => h('li', {}, fullName(p))));
+  body.querySelector('.reg-latest').replaceChildren(...[...list].reverse().map((p) => h('li', {}, fullName(p))));
 }
 
 // Tā pati adrese, kas QR kodā, lai to var nosūtīt kā saiti.
@@ -174,7 +180,7 @@ function queueCard(q, list, again) {
 
 export function registrationPanel({ onNames, shiftSize }) {
   let editing = null;  // labojamā ieraksta id vai 'new'
-  let settingsOpen = false;
+  let settingsOpen = false, earlierOpen = false;
   let drawn = '';
 
   const render = () => {
@@ -260,33 +266,43 @@ export function registrationPanel({ onNames, shiftSize }) {
       }
     }
 
-    const rows = data.list.map((p) => {
+    const current_ = data.list.filter((p) => !p.past), earlier = data.list.filter((p) => p.past);
+    const row = (p) => {
       if (editing === p.id) return editor(p);
       const details = data.fields.map((f) => p.values[f]).filter(Boolean).join(' · ');
       const chips = [
         expired(p, data.keepDays) ? chip('reg.expired', 'reg-old') : null,
         lesson && isConnected(p.id) ? chip('reg.online', 'ok') : null,
-        lesson && o.presence && !p.past ? chip(p.present ? 'reg.present' : 'reg.absent', p.present ? 'ok' : 'wait') : null,
-        lesson && o.approval && p.approved ? chip('reg.approved', 'ok') : null,
-        lesson && !p.manual && !p.past ? chip(p.safe ? 'reg.safe' : 'reg.unsafe', p.safe ? 'ok' : 'wait') : null,
+        lesson && o.presence && !p.past && !p.left ? chip(p.present ? 'reg.present' : 'reg.absent', p.present ? 'ok' : 'wait') : null,
+        lesson && o.approval && p.approved && !p.left ? chip('reg.approved', 'ok') : null,
+        lesson && !p.manual && !p.past && !p.left ? chip(p.safe ? 'reg.safe' : 'reg.unsafe', p.safe ? 'ok' : 'wait') : null,
+        p.left ? chip('reg.left', 'wait') : null,
+        lesson && !p.past && !p.left && placeOf(p.id)?.kind === 'complete' ? chip('reg.done', 'ok') : null,
         p.manual ? chip('reg.manual', '') : null,
         lesson && p.past ? chip('reg.past', '') : null
       ].filter(Boolean);
-      const needsApproval = lesson && o.approval && !p.approved && !p.past;
+      const needsApproval = lesson && o.approval && !p.approved && !p.past && !p.left;
       return h('li', {},
         h('div', { class: 'reg-who' }, h('b', {}, fullName(p)), details ? h('span', {}, details) : null, chips.length ? h('div', { class: 'reg-chips' }, ...chips) : null),
         needsApproval ? button('reg.approve', () => { approve(p.id); render(); }, 'go') : null,
         needsApproval ? button('reg.reject', () => { reject(p.id); render(); }, 'danger reject') : null,
         button('reg.edit', () => { editing = p.id; render(); }),
         sure('reg.delete', () => { forget(p.id); change((d) => { d.list = d.list.filter((x) => x.id !== p.id); }); }));
-    });
+    };
+    const rows = current_.map(row);
     if (editing === 'new') rows.push(editor({ id: newSecret().slice(0, 22), name: '', surname: '', values: {}, time: Date.now() }));
 
     const title = h('p', { class: 'reg-count' });
-    const waiting = lesson && o.approval ? data.list.filter((p) => !p.approved && !p.past) : [];
-    put(title, 'reg.count', { n: data.list.length });
-    if (data.list.length) parts.push(title);
+    const waiting = lesson && o.approval ? current_.filter((p) => !p.approved && !p.left) : [];
+    put(title, 'reg.count', { n: current_.filter((p) => !p.left).length });
+    if (current_.length) parts.push(title);
     if (rows.length) parts.push(h('ul', { class: 'reg-list' }, ...rows));
+    if (earlier.length) {
+      const sum = h('summary', { class: 'sum-btn' }, h('span', {}, t('reg.earlier', { n: earlier.length })), h('i', { class: 'chev', 'aria-hidden': 'true' }));
+      const old = h('details', { class: 'reg-earlier', open: earlierOpen }, sum, h('ul', { class: 'reg-list' }, ...earlier.map(row)));
+      old.addEventListener('toggle', () => { earlierOpen = old.open; });
+      parts.push(old);
+    }
 
     const actions = [];
     if (waiting.length > 1) {

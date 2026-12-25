@@ -79,3 +79,7 @@ body.results-screen{font-size:min(1vw,1.78vh);height:100vh;overflow:hidden;displ
   .rs-box{height:13em}
   .rs-box b{font-size:8em}
 }
+/* Pirms pirmajiem rezultātiem: pieteikušies dalībnieki. */
+.rs-signed-title{margin:1em 0 .5em;font-size:1.3em;color:var(--muted)}
+.rs-signed{display:grid;grid-template-columns:repeat(auto-fill,minmax(14em,1fr));gap:.5em;margin:0;padding:0;list-style:none;overflow:hidden}
+.rs-signed li{padding:.5em .8em;background:var(--surface);font-size:1.3em;font-weight:600;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
