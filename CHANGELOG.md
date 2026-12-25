@@ -7,6 +7,11 @@ Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](
 ### Labots
 
 - „Nodarbības iestatījumi” un „Parādīt adresi” izskatās kā pogas ar bultiņu, lai var redzēt, ka tos var atvērt.
+## [0.41.1] – 2026-12-25
+
+### Labots
+
+- Rezultātu ekrāns testa vidē un demonstrācijā rādīja „404”: lapa `results.html` netika likta būvē. Ja lapa neatveras, logs aizveras ar paziņojumu, nevis atkārtoti rāda „Negaidīta kļūda”.
 
 ## [0.41.0] – 2026-12-25
 
@@ -17,11 +22,6 @@ Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](
 ### Izņemts
 
 - Nodarbības laika skaitītājs vadītāja ekrānā un dalībnieku telefonos, arī tā iestatījums (Jāņa lēmums: nekas no tā nebija atkarīgs).
-## [0.40.1] – 2026-12-25
-
-### Labots
-
-- Rezultātu ekrāns testa vidē un demonstrācijā rādīja „404”: lapa `results.html` netika likta būvē. Ja lapa neatveras, logs aizveras ar paziņojumu, nevis atkārtoti rāda „Negaidīta kļūda”.
 
 ## [0.40.0] – 2026-12-25
 
