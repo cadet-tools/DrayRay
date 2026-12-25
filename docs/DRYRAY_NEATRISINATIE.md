@@ -104,7 +104,7 @@ Lai saskarne nemaldinātu, K5 un K6 izvēles ir cilnē „Papildu” ar piezīmi
 | L14 | Testa vidē ar īstu kameru pirmā pārbaude nav izturēta (skat. augstāk); lāzeru tajā vēl nevarēja pārbaudīt. Repozitoriju pagaidām neprivatizē (Jānis, 2026-12-23) |
 | L15 | Repozitorija privatizēšana: Jānis, pēc [pārbaužu saraksta](DRYRAY_CLOUDFLARE.md) |
 
-## Mērķu bibliotēka (0.33.0)
+## Mērķu bibliotēka (0.36.0)
 
 - Siluetu, sektoru, desmit apļu un figūru zonu punktus programma vēl neskaita; dati ir `app/src/targets/catalog.js`.
 - Drukātas lapas un vadības lapa ar īstu kameru un lāzeru nav pārbaudītas.

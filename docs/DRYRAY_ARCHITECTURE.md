@@ -136,7 +136,7 @@ Shēmai papildus uzdevuma laukiem ir `duel` (duelis), `rounds` (kārtu skaits) u
 - `flow/charts.js` zīmē grafikus; `flow/groups.js` glabā grupas (`dryray_groups_v1`). Nekas netiek sūtīts.
 - `shooter.js` `_falseHit`: šāvienu neieskaita uz koda, bez vismaz diviem redzamiem kodiem vai ja tie nobīdījušies.
 
-## Mērķu bibliotēka un vadības lapa (0.33.0)
+## Mērķu bibliotēka un vadības lapa (0.36.0)
 
 - `app/src/targets/catalog.js`: katras lapas zīmējums un zonas vienuviet. Zonas ir dzinēja `u`, `v` koordinātēs; pirmā zona, kurā ir punkts, uzvar. `scoring`: `rings`, `zones` (vēl neskaita) vai `control`. To pašu datu formu vēlāk var zīmēt arī projektorā.
 - `sheet.js`: lapa drukai un priekšskatījumam. Marķieri ir atsevišķs HTML slānis virs SVG.

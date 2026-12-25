@@ -2,7 +2,9 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
-## [0.33.0] – 2026-12-25
+## [0.36.0] – 2026-12-25
+
+0.33.0–0.35.0 ir citos zaros, kas vēl nav apvienoti.
 
 ### Pievienots
 

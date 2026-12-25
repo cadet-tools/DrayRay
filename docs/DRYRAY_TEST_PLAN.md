@@ -99,7 +99,7 @@ Automātiski „OK/KĻŪDA” testi:
 
 `drilli-logika.mjs` pārbauda shēmu, rezultātus un neizšķirtus; `drilli.cjs` iziet visus 14 jaunos veidus no starta līdz rezultātam ar imitētu kameru, arī telefona izmēros un abās valodās. Ar īstu aprīkojumu jāpārbauda: signāla skaļums, priekšlaicīga šāviena pamanīšana, 2–4 lapas vienas kameras skatā, reakcijas laika ticamība.
 
-### Mērķu bibliotēka (0.33.0)
+### Mērķu bibliotēka (0.36.0)
 
 `merki.cjs` (imitēta kamera): zonas rāmī, komplekti ar kodiem, lapās nav sarkana, bibliotēka 1366 un 390 px abās valodās, vadības lapa sāk, aptur un notīra. Jāpārbauda praksē: izdrukātas lapas 100% mērogā, vadības lapa ar lāzeru.
 
