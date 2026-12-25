@@ -29,7 +29,8 @@ import { renderPage } from './shell/pages.js';
 import { onConnectChange, onPhoneCamera, takeCode } from './flow/connect.js';
 import { PHONE_CAMERA, listVideoInputs } from './camera.js';
 import { watchBoards } from './flow/boards.js';
-import { advance, currentLesson, loadDraw, shiftNames, watchLesson } from './flow/lesson.js';
+import { currentLesson, laneNames, loadQueue, queueActions, watchLesson } from './flow/lesson.js';
+import { startNotices } from './flow/notify.js';
 import { authChanged, onAuth, setAuthProvider } from './account/auth.js';
 import { GOOGLE_CLIENT_ID } from './account/config.js';
 import { googleProvider } from './account/google.js';
@@ -557,24 +558,25 @@ onClick('startAllBtn', (s) => s.startAll());
 watchRounds({ getSession: () => session, isScored: () => exercise(state.exercise).scored });
 watchBoards({ getSession: () => session, isScored: () => exercise(state.exercise).scored });
 // Dalībnieka vieta ir logs, kurā ir viņa vārds: treniņā no sesijas, pirms tā no sagatavošanas.
-// Izloze: kad visi maiņā izšāvuši, turpat var pāriet uz nākamo.
+// Pozīciju rinda: logos tie, kas tagad ir pozīcijās, un pabeigtās sērijas tiek saskaitītas.
+const counted = new WeakSet();
 setInterval(() => {
-  const d = currentLesson() ? loadDraw() : null;
-  const done = !!d && !!session && !session.setup.solo && d.at < d.shifts.length - 1 && session.shooters.length > 0 && session.shooters.every((s) => s.isDone);
-  el('shiftBtn').classList.toggle('hidden', !done);
-}, 500);
-el('shiftBtn').addEventListener('click', () => {
-  el('shiftBtn').classList.add('hidden');
-  advance();
-  const names = shiftNames();
+  const queue = currentLesson() ? loadQueue() : null;
+  if (!queue) return;
+  const names = laneNames();
   names.forEach((n, i) => { state.names[i] = n; });
-  // Cits skaits (nepilna maiņa): logus saliek no jauna sagatavošanā.
-  if (names.length !== session.shooters.length) { menu.fillNames(names); el('backBtn').click(); return; }
-  session.restartAll();
-  session.shooters.forEach((s, i) => s.rename(names[i]));
-  persist();
-});
+  if (!session || session.setup.solo) return;
+  session.shooters.forEach((s, i) => {
+    const lane = queue.lanes[i];
+    const want = names[i] || '';
+    if (s.name !== want && !s.isActive) { s.restart(); s.rename(want); }
+    if (!s.isDone) counted.delete(s);
+    else if (!counted.has(s) && lane?.stage === 'ready' && s.name === want) { counted.add(s); queueActions.seriesDone(lane.id); }
+  });
+}, 300);
+startNotices();
 watchLesson({
+  getExercise: () => exercise(state.exercise).id,
   isScored: () => exercise(state.exercise).scored,
   getSeats: () => {
     const shooters = session && !session.setup.solo ? session.shooters : [];
@@ -643,11 +645,13 @@ el('appVersion').textContent = `v${APP_VERSION}`;
 el('boot').remove();
 // Animācija tikai, atverot sākuma adresi. Tieša saite uz sadaļu atveras uzreiz.
 onConnectChange(() => { if (screen === 'info' && currentRoute() === 'savienot') renderPage('savienot'); });
+// Dalībnieks, kas noskenējis nodarbības QR, arī redz sākuma animāciju.
+const joining = location.hash.startsWith('#/savienot/p/');
 takeCode();
 const fromStart = ['', 'kas'].includes(currentRoute());
 history.replaceState(history.state?.step ? history.state : null, '', location.href);
 render(!fromStart);
-if (fromStart) playIntro(() => focusScreen('setup'));
+if (fromStart || joining) playIntro(() => { if (fromStart) focusScreen('setup'); });
 else el('intro').remove();
 
 // ---------- Iestatījumu lapa ----------

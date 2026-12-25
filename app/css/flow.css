@@ -728,9 +728,65 @@ html.phone #app[data-view=group] .shooter:not(:fullscreen) .phone-link{width:32p
 #infoBody .rot-lanes,.rot-lanes{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin:0;padding:0;list-style:none}
 .rot-lanes li{display:flex;gap:10px;align-items:center;margin:0;padding:10px;border:1px solid var(--line,#2b3236)}
 .rot-lanes b{font-size:22px}
-.reg-notice{position:fixed;z-index:60;top:calc(8px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;width:max-content;max-width:calc(100vw - 16px);box-sizing:border-box;padding:10px 14px;background:var(--surface-2);border:2px solid var(--go);box-shadow:0 6px 24px rgba(0,0,0,.6)}
-.reg-notice p{margin:0;display:flex;gap:6px;flex-wrap:wrap}
-.reg-notice.hidden{display:none}
-#shiftBtn{order:-1!important}
-.global-controls:has(#shiftBtn:not(.hidden)) #startAllBtn{display:none}
 #shiftBtn.hidden{display:none}
+.rot-setup{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rot-lanes{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))!important}
+.rot-lanes li{flex-wrap:wrap}
+.rot-lanes li[data-stage=ready]{border-color:var(--go)}
+.rot-acts{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
+.rot-acts button{min-height:40px}
+#infoBody .rot-queue,.rot-queue{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0;padding-left:20px}
+.rot-queue li{margin:0}
+.bell{position:relative}
+.bell.hidden{display:none}
+.bell.new{border-color:var(--go);animation:p-pulse 1.4s ease-in-out infinite}
+.bell-count{position:absolute;top:-6px;right:-6px;min-width:20px;padding:0 5px;border-radius:10px;background:#e10600;color:#fff;font:700 13px/20px Inter,sans-serif}
+.bell-count:empty{display:none}
+.bell-dlg{width:min(560px,calc(100vw - 16px));margin-right:8px;margin-top:8px}
+.bell-list{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:8px;max-height:60vh;overflow:auto}
+.bell-list li{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px;background:var(--surface-2)}
+.p-safety{margin:0;padding-left:20px;text-align:left;display:grid;gap:8px;max-width:420px}
+.conn-board .history{width:100%;text-align:left}
+.p-google{width:100%;max-width:420px}
+#infoBody .rot-queue,.rot-queue{display:grid;gap:6px;padding:0;list-style:none}
+.rot-queue li{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.rot-queue .icon{min-width:40px;min-height:40px}
+
+/* Dalībnieka telefona kustības: esošās krāsas un formas, tikai dzīvākas. */
+.p-top img{height:36px}
+.p-mark{position:relative}
+.p-mark::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid currentColor;opacity:0;pointer-events:none}
+.p-mark.ok::after{animation:p-ripple .9s ease-out .15s 2}
+.p-mark.wait::after,.p-mark:not(.ok):not(.sync)::after{animation:p-ripple 1.8s ease-out infinite}
+.p-mark.ok svg{stroke-dasharray:60;animation:p-draw .7s ease-out both}
+.p-mark.wait svg{animation:p-breathe 1.8s ease-in-out infinite}
+.p-mark.sync::after{inset:-8px;opacity:1;border-color:var(--line);border-top-color:var(--go);animation:p-spin .9s linear infinite}
+.p-mark.sync svg{animation:p-spin 1.6s linear infinite}
+.p-sync{display:flex;align-items:center;gap:18px;padding:8px 12px}
+.p-sync .p-mark{transform:scale(.6);margin:-8px}
+.p-center>*{animation:p-in .35s ease-out both}
+.p-center>*:nth-child(2){animation-delay:.05s}
+.p-center>*:nth-child(3){animation-delay:.1s}
+.p-center>*:nth-child(4){animation-delay:.15s}
+.p-center>*:nth-child(n+5){animation-delay:.2s}
+.p-center .p-number{animation:p-pop .5s cubic-bezier(.2,1.6,.4,1) both}
+.p-center button.go,.reg-form button.go{transition:transform .12s ease,filter .12s ease}
+.p-center button.go:active,.reg-form button.go:active{transform:scale(.97);filter:brightness(1.15)}
+.p-center button.go{animation:p-in .35s ease-out .2s both,p-glow 2s ease-in-out .8s infinite}
+.p-line .conn-status.ok i,.p-line .conn-status.wait i{animation:p-blink 1.4s ease-in-out infinite}
+.p-safety li{animation:p-in .35s ease-out both}
+.p-safety li:nth-child(2){animation-delay:.12s}
+.p-safety li:nth-child(3){animation-delay:.24s}
+.p-safety li:nth-child(4){animation-delay:.36s}
+.p-safety li:nth-child(5){animation-delay:.48s}
+@keyframes p-ripple{0%{transform:scale(.85);opacity:.8}100%{transform:scale(1.5);opacity:0}}
+@keyframes p-spin{to{transform:rotate(360deg)}}
+@keyframes p-draw{from{stroke-dashoffset:60}to{stroke-dashoffset:0}}
+@keyframes p-breathe{50%{transform:scale(1.14)}}
+@keyframes p-in{from{opacity:0;transform:translateY(10px)}}
+@keyframes p-pop{from{opacity:0;transform:scale(.5)}}
+@keyframes p-glow{50%{box-shadow:0 0 0 6px rgba(53,196,134,.25);filter:brightness(1.12)}}
+@keyframes p-blink{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.p-mark::after,.p-mark svg,.p-center>*,.p-center button.go,.p-center .p-number,.p-line i,.p-safety li{animation:none!important}}
+.p-seats .p-mark::after,.p-seats .p-mark svg{animation:none!important;opacity:1}
+.p-seats .p-mark::after{display:none}

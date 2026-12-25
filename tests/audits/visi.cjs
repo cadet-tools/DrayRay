@@ -28,20 +28,21 @@ const JOBS = [
   { cmd: `starpnieks.cjs ${PORT}` },
   { cmd: `telefons.cjs ${PORT}` },
   { cmd: `dalibnieks.cjs ${PORT}` },
-  { cmd: `pieteiksanas.cjs ${PORT}` },
+  // Divas valodas ar pilnu nodarbības gaitu un sērijām: ap 4 min.
+  { cmd: `pieteiksanas.cjs ${PORT}`, limit: 420000 },
   // Uztveršanas etalons: tie paši kadri, tie paši notikumi.
   { cmd: `dzinejs.cjs ${PORT}` },
   // Uztveršanas pamats: imitēti punkti zināmās vietās. K1–K6 šeit netiek vērtētas.
   { cmd: `suite.cjs app ${PORT} score`, expect: '[[10,9,8,5,0]]' }
 ];
 
-const run = (cmd) => new Promise((resolve) => {
+const run = (cmd, limit = LIMIT_MS) => new Promise((resolve) => {
   const started = Date.now();
   const child = spawn(process.execPath, cmd.split(' '), { cwd: __dirname });
   let out = '';
   child.stdout.on('data', (d) => { out += d; });
   child.stderr.on('data', (d) => { out += d; });
-  const timer = setTimeout(() => { out += `\nKĻŪDA pārsniegts ${LIMIT_MS / 1000} s laiks`; child.kill('SIGKILL'); }, LIMIT_MS);
+  const timer = setTimeout(() => { out += `\nKĻŪDA pārsniegts ${limit / 1000} s laiks`; child.kill('SIGKILL'); }, limit);
   child.on('close', (code) => { clearTimeout(timer); resolve({ code, out, s: Math.round((Date.now() - started) / 1000) }); });
 });
 
@@ -72,7 +73,7 @@ const portOpen = () => new Promise((resolve) => {
     const queue = jobs.slice();
     const worker = async () => {
       for (let job; (job = queue.shift());) {
-        const r = await run(job.cmd);
+        const r = await run(job.cmd, job.limit);
         const okCount = (r.out.match(/^OK/gm) || []).length;
         const pass = !r.code && !/^KĻŪDA/m.test(r.out) && (job.expect ? r.out.includes(job.expect) : okCount > 0);
         checks += job.expect && pass ? 1 : okCount;

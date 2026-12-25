@@ -2,6 +2,16 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
+## [0.33.0] – 2026-12-25
+
+### Mainīts
+
+- Nodarbības gaita pārbūvēta pēc [Jāņa apraksta](docs/uzdevumi/03_nodarbibas_gaita.md): vadītājs uzņem dalībnieku, telefonā drošības noteikumi, pozīciju rinda (nākamais, ej uz pozīciju, esmu pozīcijā, atstāj pozīciju), atļauja pozīcijā (ieslēdzama), piegājieni un sērijas, „Izlaist” un „Izslēgt”, rindas pārkārtošana. Aizstāj 0.31.2 maiņas.
+- Vadītāja zvaniņš ar paziņojumiem un sarakstu (uzņemt vai noraidīt atsevišķus vai visus).
+- Dalībnieka vēsture telefonā ar grafikiem un CSV; Google konts „Izstrādē”.
+- Dalībnieka telefonā sākuma animācija, kustīgas ikonas un pārejas.
+- Ar īstiem telefoniem nav pārbaudīts.
+
 ## [0.31.2] – 2026-12-25
 
 ### Mainīts

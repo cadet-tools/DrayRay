@@ -232,7 +232,7 @@ export class Shooter {
   // Nākamā maiņa tajā pašā logā.
   rename(name) {
     this.name = name;
-    if (name) putRaw(this.nameEl, name); else put(this.nameEl, 'person.n', { n: this.index });
+    if (name) putRaw(this.nameEl, name); else put(this.nameEl, 'queue.free');
   }
 
   get _label() { return this.name || t('person.n', { n: this.index }); }

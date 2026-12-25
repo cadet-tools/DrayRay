@@ -45,11 +45,12 @@ const thin = (trace = []) => {
 };
 
 // Vienīgais, ko telefons saņem: šī viena dalībnieka dati.
-export function boardOf(shooter, scored = () => true) {
+export function boardOf(shooter, scored = () => true, ex = '') {
   const shots = shooter.shots.slice(-BOARD_MAX);
   return {
     targetId: TARGET,
     state: stateOf(shooter),
+    ex,
     n: shooter.index,
     name: (shooter.name || '').slice(0, 60),
     scored: !!scored(),

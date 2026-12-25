@@ -17,7 +17,7 @@ const point = (x) => Array.isArray(x) && x.length === 2 && within(-0.2, 1.2)(x[0
 const trace = (x) => Array.isArray(x) && x.length <= TRACE_SENT && x.every(point);
 const shot = (x) => Array.isArray(x) && x.length === 4 && within(-0.2, 1.2)(x[0]) && within(-0.2, 3)(x[1]) && within(0, 10)(x[2]) && within(0, 1e6)(x[3]);
 
-export const LESSON_STEPS = ['waiting', 'presence', 'approval', 'approved', 'queued', 'seated', 'shot', 'finished'];
+export const LESSON_STEPS = ['waiting', 'presence', 'approval', 'safety', 'approved', 'queued', 'next', 'goto', 'inpos', 'seated', 'leave', 'complete', 'rejected', 'excluded', 'finished'];
 
 export const STATION_STATES = ['searching', 'ready', 'running', 'paused', 'stopped', 'error'];
 
@@ -29,13 +29,13 @@ export const TYPES = {
   // Dalībnieka telefonam: tikai viņa paša vārds, numurs un trāpījumi (pēdējie BOARD_MAX; count un total ir par visiem).
   // Nodarbības gaita dalībnieka telefonam: viņa paša solis un vieta, vadītāja ieslēgtās iespējas un ilgums.
   lesson: { reliable: false, fields: {
-    targetId: isId, step: oneOf(...LESSON_STEPS), position: within(0, 99), positions: within(0, 99), shift: within(0, 999), ahead: within(0, 999),
+    targetId: isId, step: oneOf(...LESSON_STEPS), position: within(0, 99), positions: within(0, 99), ahead: within(0, 999), series: within(0, 99), of: within(0, 99), pass: within(0, 99), passes: within(0, 99), moved: (v) => typeof v === 'boolean',
     elapsed: within(0, 1e7), duration: (v) => typeof v === 'boolean', fullscreen: (v) => typeof v === 'boolean', awake: (v) => typeof v === 'boolean'
   } },
-  // Dalībnieks apstiprina, ka ir klāt.
-  here: { reliable: true, fields: { targetId: isId } },
+  // Dalībnieka darbība: esmu klāt, izlasīju drošības noteikumus, esmu pozīcijā, atstāju pozīciju.
+  here: { reliable: true, fields: { targetId: isId, what: oneOf('presence', 'safety', 'position', 'left') } },
   board: { reliable: false, fields: {
-    targetId: isId, state: oneOf(...STATION_STATES), n: within(1, 99), name: (v) => typeof v === 'string' && v.length <= 60,
+    targetId: isId, state: oneOf(...STATION_STATES), n: within(1, 99), ex: (v) => typeof v === 'string' && v.length <= 20, name: (v) => typeof v === 'string' && v.length <= 60,
     scored: (v) => typeof v === 'boolean', count: within(0, 1000), total: within(0, 10000), best: within(0, 10), of: within(0, 1000),
     // call: atskaites cipars vai „fire”; elapsed: sekundes kopš starta.
     call: (v) => typeof v === 'string' && /^(\d{1,2}|fire)?$/.test(v), elapsed: within(0, 1e6),

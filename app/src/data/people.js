@@ -22,15 +22,20 @@ export function cleanPerson(raw, fields) {
   if (!id || !letters(name) || !letters(surname)) return null;
   const given = raw.values && typeof raw.values === 'object' ? raw.values : {};
   const values = Object.fromEntries(fields.map((f) => [f, clip(Object.hasOwn(given, f) ? given[f] : '', VALUE_MAX)]));
-  return { id, name, surname, values, time: Number.isFinite(raw.time) ? raw.time : 0, ...(raw.present ? { present: true } : {}), ...(raw.approved ? { approved: true } : {}) };
+  return { id, name, surname, values, time: Number.isFinite(raw.time) ? raw.time : 0, ...flags(raw) };
 }
 
 // Vadītāja nodarbības iespējas; izslēgtas dalībnieka telefonā neveido ekrānu.
-export const OPTIONS = { register: true, presence: true, approval: true, liveView: true, results: true, duration: true, fullscreen: true, awake: true };
+export const OPTIONS = { register: true, presence: false, approval: true, confirm: true, liveView: true, results: true, duration: true, fullscreen: true, awake: true };
 export const cleanOptions = (raw) => Object.fromEntries(Object.entries(OPTIONS).map(([k, v]) => [k, typeof raw?.[k] === 'boolean' ? raw[k] : v]));
 export const PROFILE_MAX = 40;
 const cleanDays = (d) => (KEEP_DAYS.includes(d) ? d : 0);
 const cleanProfiles = (list) => (Array.isArray(list) ? list : []).map((p) => ({ name: clip(p?.name, PROFILE_MAX), options: cleanOptions(p?.options), fields: cleanFields(p?.fields), keepDays: cleanDays(p?.keepDays) })).filter((p) => p.name);
+
+// Sēriju un piegājienu skaits: 1–10.
+// Nodarbības atzīmes: klāt, pieņemts, izlasījis drošību, pievienots ar roku (bez telefona).
+const flags = (x) => Object.fromEntries(['present', 'approved', 'safe', 'manual'].filter((k) => x[k]).map((k) => [k, true]));
+export const count = (v) => (Number.isInteger(v) && v >= 1 && v <= 10 ? v : 1);
 
 export function loadPeople() {
   let data = {};
@@ -38,7 +43,7 @@ export function loadPeople() {
   const list = (Array.isArray(data.list) ? data.list : []).map((p) => cleanPerson(p, Object.keys(p?.values || {}))).filter(Boolean);
   // Kamēr vadītājs laukus nav mainījis, anketā ir klase vai kurss.
   const fields = data.fieldsSet || data.fields?.length ? cleanFields(data.fields) : [t('reg.defaultField')];
-  return { fields, fieldsSet: !!data.fieldsSet, group: clip(data.group, LABEL_MAX), keepDays: cleanDays(data.keepDays), options: cleanOptions(data.options), profiles: cleanProfiles(data.profiles), list };
+  return { fields, series: count(data.series), passes: count(data.passes), stay: !!data.stay, fieldsSet: !!data.fieldsSet, group: clip(data.group, LABEL_MAX), keepDays: cleanDays(data.keepDays), options: cleanOptions(data.options), profiles: cleanProfiles(data.profiles), list };
 }
 
 export const fullName = (p) => cleanName(`${p.name} ${p.surname}`);
@@ -52,7 +57,7 @@ export function upsertPerson(person) {
   const data = loadPeople();
   const i = data.list.findIndex((p) => p.id === person.id);
   const old = data.list[i];
-  if (i < 0) data.list.push(person); else data.list[i] = { ...person, time: old.time, ...(old.present ? { present: true } : {}), ...(old.approved ? { approved: true } : {}) };
+  if (i < 0) data.list.push(person); else data.list[i] = { ...person, time: old.time, ...flags(old) };
   return savePeople(data);
 }
 

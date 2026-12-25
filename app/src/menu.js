@@ -113,6 +113,8 @@ export class Menu {
   // Atzīmē un atgriež pirmo logu, kuram trūkst vārda un uzvārda; -1, ja netrūkst.
   checkNames() {
     this.registration.ensureDraw();
+    // Ar rindu vārdus dod pozīcijas; brīva pozīcija nav kļūda.
+    if (this.registration.queued()) return -1;
     let first = -1;
     this.nameInputs.forEach((row, i) => {
       const input = row.querySelector('input');

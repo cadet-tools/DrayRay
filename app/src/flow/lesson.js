@@ -8,7 +8,7 @@ import { openRegistration } from '../connect/register.js';
 import { createLink } from '../connect/link.js';
 import { boardOf } from './boards.js';
 import { cleanName } from '../storage.js';
-import { addToDraw, clearDraw, loadDraw, makeDraw, nextShift, placeOf, removeFromDraw } from './rotation.js';
+import { addToQueue, allowPosition, clearQueue, inPosition, leavePosition, loadQueue, placeOf, refusePosition, removeFromQueue, reorder, seriesDone, skipPosition, startQueue } from './queue.js';
 import { deviceId } from './connectUi.js';
 
 const KEY = 'dryray_lesson_v1';
@@ -40,9 +40,9 @@ export function openLesson() {
     saveLesson(lesson);
     // Jauna nodarbība: klātbūtne un apstiprinājumi jāsāk no jauna.
     const data = loadPeople();
-    data.list.forEach((p) => { delete p.present; delete p.approved; });
+    data.list.forEach((p) => { delete p.present; delete p.approved; delete p.safe; });
     savePeople(data);
-    clearDraw();
+    clearQueue();
     listen(lesson);
   }
   changed();
@@ -53,7 +53,7 @@ export function endLesson() {
   if (!lesson?.open) return;
   lesson = { ...lesson, open: false };
   saveLesson(lesson);
-  clearDraw();
+  clearQueue();
   for (const [id, c] of links) {
     c.link.send('lesson', { ...stepOf(null), step: 'finished' });
     setTimeout(() => c.link.close(), 500);
@@ -62,80 +62,112 @@ export function endLesson() {
   changed();
 }
 
-export function approve(id) {
+const person = (id) => loadPeople().list.find((p) => p.id === id);
+const noPhone = (id) => !!person(id)?.manual;
+function mark(id, flags) {
   const data = loadPeople();
-  const person = data.list.find((p) => p.id === id);
-  if (!person) return;
-  // Vadītāja pieņemšana ir svarīgāka par klātbūtnes atzīmi telefonā.
-  person.approved = true;
-  person.present = true;
+  const p = data.list.find((x) => x.id === id);
+  if (!p) return false;
+  Object.assign(p, flags);
   savePeople(data);
-  syncDraw();
+  return true;
+}
+
+// Vadītāja pieņemšana ir svarīgāka par klātbūtnes atzīmi telefonā.
+export function approve(id) {
+  if (!mark(id, { approved: true, present: true })) return;
+  syncQueue();
   changed();
 }
 
-// Izlozē piedalās pieņemtie; ja apstiprinājums izslēgts, visi saraksta dalībnieki.
-export function eligible() {
-  const { options, list } = loadPeople();
-  return list.filter((p) => !options.approval || p.approved);
-}
-export function draw(size) { makeDraw(eligible().map((p) => p.id), size); changed(); }
-export function syncDraw() { addToDraw(eligible().map((p) => p.id)); }
-export function advance() { nextShift(); changed(); }
-export { loadDraw };
-// Vārdi logiem pašreizējā maiņā, pozīciju secībā. Tukša vieta paliek '' (dalībnieks dzēsts).
-export function shiftNames() {
-  const d = loadDraw();
-  const { list } = loadPeople();
-  return (d?.shifts[d.at] || []).map((id) => { const p = list.find((x) => x.id === id); return p ? cleanName(fullName(p)) : ''; });
+// Noraidīts vai izslēgts: telefonam to pasaka ar skaidrojumu, un ierakstu dzēš.
+export function reject(id, step = 'rejected') {
+  const c = links.get(id);
+  if (c) {
+    c.link.send('lesson', { ...stepOf(null), step });
+    links.delete(id);
+    setTimeout(() => c.link.close(), 500);
+  }
+  removeFromQueue(id, noPhone);
+  const data = loadPeople();
+  data.list = data.list.filter((p) => p.id !== id);
+  savePeople(data);
+  changed();
 }
 
 export function forget(id) {
-  removeFromDraw(id);
+  removeFromQueue(id, noPhone);
   disconnect(id);
+  changed();
 }
 function disconnect(id) {
   links.get(id)?.link.close();
   links.delete(id);
 }
 
-// Dalībnieka solis. Vietu dod logs, kurā ierakstīts viņa vārds un uzvārds.
-function stepOf(person) {
-  const data = loadPeople();
-  const o = data.options;
-  const { names, positions } = seats();
-  const place = person ? placeOf(person.id) : null;
-  let position = place ? place.position : (person && !loadDraw() ? names.indexOf(cleanName(fullName(person))) + 1 : 0);
-  let step = 'waiting';
-  if (person) {
-    if (o.presence && !person.present) step = 'presence';
-    else if (o.approval && !person.approved) step = 'approval';
-    else if (place) step = place.shift === place.at ? 'seated' : place.shift > place.at ? 'queued' : 'shot';
-    else if (position) step = 'seated';
-    else if (o.presence || o.approval) step = 'approved';
-  }
-  return { targetId: TARGET, step, position, positions: place ? place.size : positions, shift: place ? place.shift + 1 : 0, ahead: place ? Math.max(0, place.shift - place.at) : 0, elapsed: Math.max(0, Math.round((Date.now() - (lesson?.started || Date.now())) / 1000)), duration: o.duration, fullscreen: o.fullscreen, awake: o.awake };
+// Rindā drīkst: pieņemtie (ja pieņemšana ieslēgta), kas izlasījuši drošības noteikumus. Bez telefona drošību instruē vadītājs.
+export function eligible() {
+  const { options, list } = loadPeople();
+  return list.filter((p) => (!options.approval || p.approved) && (p.safe || p.manual));
+}
+export function draw(size) {
+  const { series, passes, stay } = loadPeople();
+  startQueue(eligible().map((p) => p.id), size, { series, passes, stay }, noPhone);
+  changed();
+}
+export function syncQueue() { addToQueue(eligible().map((p) => p.id), noPhone); }
+export const queueActions = {
+  allow: (id) => { allowPosition(id, noPhone); changed(); },
+  refuse: (id) => { refusePosition(id, noPhone); changed(); },
+  seriesDone: (id) => { seriesDone(id, noPhone); changed(); },
+  leave: (id) => { leavePosition(id, noPhone); changed(); },
+  skip: (id) => { skipPosition(id, noPhone); changed(); },
+  move: (id, by) => { reorder(id, by, noPhone); changed(); }
+};
+export { loadQueue };
+// Vārdi logiem pozīciju secībā; brīva pozīcija ir ''.
+export function laneNames() {
+  return (loadQueue()?.lanes || []).map((l) => (l && person(l.id) ? cleanName(fullName(person(l.id))) : ''));
 }
 
-async function connect(secret, person) {
+// Dalībnieka solis (docs/uzdevumi/03_nodarbibas_gaita.md). null: nodarbība beigta vai pieteikums noraidīts.
+const LANE_STEP = { called: 'goto', waiting: 'inpos', ready: 'seated', leave: 'leave' };
+function stepOf(p) {
+  const o = loadPeople().options;
+  const place = p ? placeOf(p.id) : null;
+  let step = 'waiting';
+  if (p) {
+    if (o.presence && !p.present) step = 'presence';
+    else if (o.approval && !p.approved) step = 'approval';
+    else if (!p.safe && !p.manual) step = 'safety';
+    else if (!place) step = 'approved';
+    else if (place.kind === 'lane') step = LANE_STEP[place.stage];
+    else if (place.kind === 'queue') step = place.ahead ? 'queued' : 'next';
+    else step = 'complete';
+  }
+  return { targetId: TARGET, step, position: place?.position || 0, positions: place?.positions || 0, ahead: place?.ahead || 0, series: place?.series || 0, of: place?.of || 0, pass: place?.pass || 0, passes: place?.passes || 0, moved: !!place?.moved,
+    elapsed: Math.max(0, Math.round((Date.now() - (lesson?.started || Date.now())) / 1000)), duration: o.duration, fullscreen: o.fullscreen, awake: o.awake };
+}
+
+function fromPhone(id, what) {
+  if (what === 'presence') mark(id, { present: true });
+  if (what === 'safety') { mark(id, { safe: true }); syncQueue(); }
+  if (what === 'position') inPosition(id, loadPeople().options.confirm, noPhone);
+  if (what === 'left' && placeOf(id)?.stage === 'leave') leavePosition(id, noPhone);
+  changed();
+}
+
+async function connect(secret, who) {
   const relay = createRelay(RELAY_URL);
   const id = deviceId('dators');
   const found = await guestPair({ relay, secret, deviceId: id, iceServers: ICE_SERVERS, waitMs: 60000 });
   if (!lesson?.open) { found.transport.close(); return; }
-  disconnect(person);
+  disconnect(who);
   const c = { link: null, since: performance.now(), sent: {}, sentAt: {} };
   c.link = createLink({ sessionId: found.sessionId, deviceId: id, peer: found.peer, transport: found.transport,
-    onMessage: (msg) => {
-      if (msg.type !== 'here') return;
-      const data = loadPeople();
-      const p = data.list.find((x) => x.id === person);
-      if (!p) return;
-      p.present = true;
-      savePeople(data);
-      changed();
-    } });
-  links.set(person, c);
-  found.onClose(() => { if (links.get(person) === c) { c.link.close(); links.delete(person); changed(); } });
+    onMessage: (msg) => { if (msg.type === 'here') fromPhone(who, msg.what); } });
+  links.set(who, c);
+  found.onClose(() => { if (links.get(who) === c) { c.link.close(); links.delete(who); changed(); } });
   changed();
 }
 
@@ -152,7 +184,7 @@ async function listen(mine) {
         const person = cleanPerson({ ...data.entry, time: Date.now() }, fields);
         if (!person || !loadPeople().options.register || !upsertPerson(person)) continue;
         await room.answer(data.reply);
-        syncDraw();
+        syncQueue();
         changed();
         if (typeof data.peer === 'string') connect(data.peer, person.id).catch(() => {});
       }
@@ -173,7 +205,7 @@ function push(c, type, message) {
   c.link.send(type, message);
 }
 
-export function watchLesson({ getSeats, isScored }) {
+export function watchLesson({ getSeats, isScored, getExercise }) {
   seats = getSeats;
   scored = isScored;
   if (lesson?.open) listen(lesson);
@@ -185,15 +217,15 @@ export function watchLesson({ getSeats, isScored }) {
     const data = loadPeople();
     const { shooters } = seats();
     for (const [id, c] of links) {
-      const person = data.list.find((p) => p.id === id);
-      if (!person) { forget(id); continue; }
-      const step = stepOf(person);
+      const p = data.list.find((x) => x.id === id);
+      if (!p) { disconnect(id); continue; }
+      const step = stepOf(p);
       push(c, 'lesson', step);
-      // Kamēr logos vēl ir iepriekšējā maiņa, tās datus jaunajai nerāda.
-      const at = step.step === 'seated' && data.options.liveView ? shooters[step.position - 1] : null;
-      const shooter = at && at.name === cleanName(fullName(person)) ? at : null;
+      // Logā vēl var būt iepriekšējais dalībnieks: tā datus jaunajam nerāda.
+      const at = ['seated', 'leave'].includes(step.step) && data.options.liveView ? shooters[step.position - 1] : null;
+      const shooter = at && at.name === cleanName(fullName(p)) ? at : null;
       if (!shooter) { c.sent.board = ''; continue; }
-      const board = boardOf(shooter, scored);
+      const board = boardOf(shooter, scored, getExercise());
       // Rezultāti izslēgti: telefons redz tikai stāvokli, laiku un komandu.
       push(c, 'board', data.options.results ? board : { ...board, scored: false, count: 0, total: 0, best: 0, of: 0, shots: [], traces: [] });
     }

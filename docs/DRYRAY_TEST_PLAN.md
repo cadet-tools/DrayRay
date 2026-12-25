@@ -171,3 +171,5 @@ Datums, versija (commit), kamera, pārlūks, attālums, apgaismojums, lāzera ti
 | F14 | Projektors un planšete | Atver uz abiem | Punkti salasāmi |
 
 F5–F7 robežvērtības jānosaka pēc pirmajiem mērījumiem kopā ar projekta īpašnieku.
+
+**0.33.0, nodarbība (nav pārbaudīts ar īstiem telefoniem):** 1 pozīcija, 2 telefoni, 2 sērijas: uzņemšana no zvaniņa, drošības noteikumi, izloze, „Tu esi nākamais”, „Esmu pozīcijā”, atļauja, „Sākt visiem”, „Atstāj pozīciju”, nākamais, „Izlaist”, „Izslēgt”, vēsture telefonā.
