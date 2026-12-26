@@ -1,5 +1,21 @@
 # DRYRAY ekrānu un skatu saraksts (0.45.0)
 
+### Codex sākuma inventarizācija · 83667622
+
+Pārbaudes apjoms ir visas zemāk norādītās rindas un to varianti. Atsevišķi uzskaita arī
+BOOT pāreju uz sākumu, aizvērtu un atvērtu izvēlni, izstrādātāja režīma izslēgto stāvokli,
+vadītāja anketas variantu bez QR un ekrānu ar samazinātu pieejamo augstumu.
+Skata atrašanās sarakstā pati par sevi nenozīmē, ka tas pārbaudīts.
+
+| Sākuma atradums | Kā pārbaudīt |
+|---|---|
+| S05–S10. 860 px režīma četru kolonnu režģi un 680 px divas kolonnas pārraksta vēlāks trīs kolonnu noteikums. Numuru un nosaukumu līdzinājums definēts vairākās vietās. | 768 px un šaurs datora logs, abas valodas |
+| S08. Zem anketas kreisās kartītes paliek tukšums, kamēr labajā pusē profila iestatījumi jāmeklē ritinot. | 1366×768, arī ar izslēgtu QR |
+| S10–S11. Reģistrācijas un manuālās pievienošanas pogām atšķiras platums un augstums. Garš vārds sadalījumā aizstāts ar daudzpunkti. | Pievienot izdomātu dalībnieku, pārbaudīt arī S07 |
+| S14. Vienāda līmeņa darbību pogu malas nesakrīt. W05 aizvēršana šaurā galvenē viena pati pārlec nākamajā rindā. | 390×844 |
+| G06–G07. Paziņojumu un vispārīgā apstiprinājuma loga saturs var iziet ārpus zema loga. | Samazināt augstumu un pārbaudīt pēdējās darbības pieejamību |
+| X03. 320 px vairākās rindās sadalītu saišu ārējie taisnstūri krustojas. | Pārbaudīt katras teksta rindas robežas, pirms secināt, ka pārklājas teksts |
+
 Kontrolsaraksts saskarnes auditam. Sastādīts no koda (`app/index.html`, `app/src/`), nevis izejot katru skatu; ja atrodi skatu, kura šeit nav, pieraksti.
 
 **Katru rindu pārbauda:** LV un EN; 320, 360, 375, 390, 430, 768, 1024, 1366, 1920 px; telefonā stāvus un guļus. Telefons šeit nozīmē skārienierīci līdz 600 px platumā vai 500 px augstumā (`html.phone`): tur nav vadītāja vides un „Kas trenējas?”.
