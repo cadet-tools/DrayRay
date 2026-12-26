@@ -1,5 +1,14 @@
 # DRYRAY arhitektūra
 
+## Saskarnes uzturēšana
+
+Stilu pamatā ir [dizaina sistēma](DRYRAY_DIZAINS.md). Mainīgie un vadīklas ir
+`app/css/app.css`, navigācija un dokumentu lapas ir `shell.css`, nodarbības un
+dalībnieka skati ir `flow.css`. Atsevišķie logi papildina kopīgo pamatu ar
+`scoreboard.css` un `dev.css`. Audits nemaina moduļu saskarnes, aprēķinus,
+glabāšanu, ierīču vadību vai starpnieku. [Pārbaudes](DRYRAY_TEST_PLAN.md#vizuālā-regresija)
+darbojas lokāli, ārpus programmas komplekta.
+
 Šis dokuments izvērtē nākotni. No 2.–6. sadaļas izstrādāti tikai izglītības uzdevumi bez lāzera (0.16.0).
 
 ## 1. Tagad

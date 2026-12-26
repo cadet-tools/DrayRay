@@ -2,6 +2,10 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
+## [0.46.0] – 2026-12-26
+
+Dizaina kandidāts Jāņa pārbaudei darba zarā. Vienādoti vadīklu izmēri, anketas, kartīšu atstarpes un soļu virsraksti. Īsos logos uzlabota rezultātu un izglītības uzdevumu redzamība. Pievienotas vizuālās pārbaudes abās valodās un attēli salīdzināšanai. Programmas loģika saglabāta. Izvietošana gaida atļauju.
+
 ## [0.45.0] – 2026-12-26
 
 03. posma atkārtotās aprobācijas labojumi (29 punkti, [reģistrs](docs/uzdevumi/03_aprobacija_2026-12-26.md)). Pārbaudīts tikai ar imitētu kameru un starpnieku.

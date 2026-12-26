@@ -1,11 +1,13 @@
 // node vizualais.cjs [atsauces-mape] — atsauces nekad nepārraksta.
 const fs = require('node:fs');
 const path = require('node:path');
-const { spawn } = require('node:child_process');
+const { spawn, execFileSync } = require('node:child_process');
 const L = require('./lib.cjs');
 fs.mkdirSync(path.join(__dirname,'shots'),{recursive:true});
 const out = fs.mkdtempSync(path.join(__dirname, 'shots/visual-'));
 const ref = process.argv[2];
+const build=path.join(out,'test-build');
+execFileSync(process.execPath,[path.resolve(__dirname,'../../cloudflare/build-test.cjs'),build]);
 const sizes = [[390,844],[1366,768],[320,568],[360,640],[375,667],[430,932],[768,1024],[1024,768],[1920,1080],[844,390],[390,340]];
 const routes = 'home vingrinajumi iestatijumi aprikojums progress apmaciba pamatkurss duelis izaicinajums pieteikties konts konts-privatums piekluve instrukcija atbalsts par privatums noteikumi demo savienot izglitiba kods'.split(' ');
 const server = spawn(process.execPath, [path.resolve(__dirname,'../../app/scripts/local-server.cjs'),'8127']);
@@ -50,11 +52,33 @@ async function run() {
         for (const selector of required[name] || []) {
           if (!await p.locator(selector+':visible').count()) fail(file,'nav redzams',selector);
         }
-        const errors = await p.evaluate(async () => {
+        const errors = await p.evaluate(async (view) => {
           await document.fonts.ready;
           await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
           const errors = [];
           const visible = e => e.getClientRects().length && getComputedStyle(e).visibility==='visible';
+          if (view==='keyboard') {
+            const form=document.querySelector('#joinCode')?.form;
+            const body=form?.closest('.p-body')?.getBoundingClientRect();
+            if (!body || form.getBoundingClientRect().bottom>body.bottom+1 ||
+                form.getBoundingClientRect().top<body.top-1) errors.push('koda lauks vai poga aizsegta');
+          }
+          if (['exercise','shooters','equip','form','safety','list'].includes(view)) {
+            const steps=[...document.querySelectorAll('#prepSteps button')].filter(visible);
+            if (steps.length!==6) errors.push('nav sešu soļu');
+            for (const step of steps) {
+              const label=step.querySelector('b').getBoundingClientRect();
+              const number=step.querySelector('.step-no').getBoundingClientRect();
+              const style=getComputedStyle(step), rect=step.getBoundingClientRect();
+              const start=rect.left+parseFloat(style.paddingLeft)+parseFloat(style.gridTemplateColumns)+parseFloat(style.columnGap);
+              const end=rect.right-parseFloat(style.paddingRight);
+              if (number.right>label.left+1 || Math.abs((label.left+label.right-start-end)/2)>2) errors.push('soļa līdzinājums '+step.dataset.step);
+            }
+          }
+          const footer=document.querySelector('#foot');
+          if (footer && visible(footer)) {
+            if (footer.children.length!==4 || footer.scrollWidth>footer.clientWidth+1) errors.push('kājene');
+          }
           const root = document.querySelector('dialog[open]') || document;
           const items = [...root.querySelectorAll('button,a,input,select,textarea,summary')].filter(visible);
           if ((!items.length && !document.querySelector('#boot,.results-screen')) || !document.body.innerText.trim()) errors.push('tukšs');
@@ -71,7 +95,7 @@ async function run() {
             }
           }
           return errors;
-        });
+        },name);
         if (errors.length) fail(file,errors.join(', '));
         if (![390,1366].includes(width) && !['home','list','iestatijumi','kods','form','vingrinajumi'].includes(name)) return;
         const png = await p.screenshot({path:path.join(out,file),animations:'disabled'});
@@ -165,6 +189,25 @@ async function run() {
         await snap('dev'+i);
       }
       if (detailed) {
+        await p.route(base+'test-build.html', r=>r.fulfill({path:path.join(build,'index.html'),contentType:'text/html'}));
+        await p.route(base+'vendor/opencv.js', r=>r.fulfill({path:path.join(build,'vendor/opencv.js'),contentType:'text/javascript'}));
+        await p.goto(base+'test-build.html#/iestatijumi');
+        await p.waitForSelector('#testBadge');
+        await p.waitForSelector('#intro',{state:'hidden'});
+        const badge=await p.locator('#testBadge').boundingBox();
+        if (!badge || Math.abs(badge.x+badge.width/2-width/2)>1 || badge.y>1 || badge.height>16) fail(key,'testa zīme');
+        await p.screenshot({path:path.join(out,key+'-testBadge.png'),animations:'disabled'});
+        if (width===1366) {
+          await p.goto(base+'targets/generator.html');
+          await p.emulateMedia({media:'print'});
+          await p.waitForSelector('.sheet');
+          const sheets=await p.locator('.sheet').all();
+          if (sheets.length!==4) fail(key,'drukas lapu skaits',sheets.length);
+          for (const [i,sheet] of sheets.entries()) {
+            await sheet.screenshot({path:path.join(out,key+'-print'+(i+1)+'.png')});
+          }
+          await p.emulateMedia({media:'screen'});
+        }
         await p.route('**/src/app.js*', r=>r.abort());
         await p.goto(base);
         await p.waitForSelector('#boot');
