@@ -38,5 +38,6 @@ Ja dokumenti ir pretrunā: jaunākais Jāņa lēmums, tad `DRYRAY_PRODUKTS.md`, 
 3. Izej uzdevuma ceļus kā lietotājs: 1366×768 un 390×844, abās valodās. Atrasto salabo.
 4. PR aprakstā: kas mainīts, kas pārbaudīts, kas pārbaudīts tikai ar imitāciju, kas jāizdara Jānim, ekrānuzņēmumi.
 5. Atjauno versiju, `CHANGELOG.md`, instrukcijas un posma statusu plānā.
+6. Ja mainās uzvedība, dati (kas glabājas vai tiek nosūtīts), ārējie pakalpojumi, piekļuve, īpašnieks vai saziņa, tajā pašā PR atjauno informāciju programmā `app/src/content/`: „Par DRYRAY”, palīdzību, privātuma politiku, noteikumus, piekļuvi. Īpašnieks, gadi un e-pasts: tikai `content/info.js`. PR aprakstā raksta, kas atjaunots vai ka nekas nav jāmaina. Kājenē ir tikai CADET.LV logotips, DRYRAY, versija un privātuma politika vienā rindā (Jāņa lēmums 26.12.2026.).
 
 PR neapvieno pats.

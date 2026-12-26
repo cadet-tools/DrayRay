@@ -1,0 +1,85 @@
+/* Rezultātu ekrāns atsevišķā logā. Krāsas un fonti no app.css. Izmēri aug ar logu: 1em = 19,2 px pie 1920×1080. */
+body.results-screen{font-size:min(1vw,1.78vh);height:100vh;overflow:hidden;display:flex;flex-direction:column;cursor:default}
+.results-screen h1,.results-screen h2,.results-screen p,.results-screen ol{margin:0;padding:0;list-style:none}
+.results-screen header{flex:none;display:flex;align-items:center;gap:2em;padding:1em 2.5em;border-bottom:3px solid var(--brand)}
+.rs-logo{height:4.5em;width:auto}
+.rs-title{flex:1;min-width:0}
+.rs-title h1{font:600 2.4em/1.15 var(--display);text-transform:uppercase;overflow-wrap:anywhere}
+.rs-title p{font-size:1.35em;color:var(--muted)}
+.rs-clock{font:500 3.1em var(--display)}
+.results-screen footer{flex:none;padding:.7em 2.5em;border-top:1px solid var(--line);color:var(--muted);font-size:1.05em}
+.results-screen main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:2em;padding:1em 2.5em 0;overflow:hidden}
+.results-screen main.rs-two{grid-template-columns:minmax(0,1fr) 36em}
+.results-screen h2{font:500 1.7em var(--display);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:.2em 0 .4em}
+.rs-results table{width:100%;border-collapse:collapse}
+.rs-results th{white-space:nowrap;font-size:1.1em;color:var(--muted);text-align:right;padding:0 .8em .4em;border-bottom:2px solid var(--line-2)}
+.rs-results th.l,.rs-results td.l,.rs-results td.rs-place{text-align:left}
+.rs-results td{height:3.5rem;padding:0 .5em;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.rs-results td.l{width:100%;max-width:0;overflow:hidden;text-overflow:ellipsis}
+.rs-results td.l .rs-who{font-size:1.75em;font-weight:600}
+.rs-results td.rs-s{font-size:1.75em;color:var(--muted);min-width:2.6em}
+.rs-results td.rs-place{font:600 2.2em var(--display)}
+.rs-results td.rs-sum{font:600 2.4em var(--display);min-width:2.8em}
+.rs-results tr.top td{background:var(--surface)}
+.rs-results tr.top td.rs-place{color:var(--warn)}
+.rs-results tbody tr:first-child td.rs-place{box-shadow:inset .15em 0 var(--brand)}
+.rs-empty{font-size:1.7em;color:var(--muted);padding:1em 0}
+.rs-who{display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle}
+.rs-no{display:inline-block;min-width:2.1em;margin-right:.6em;padding:0 .2em;text-align:center;font-family:var(--display);font-weight:600;background:var(--surface-2);border:2px solid var(--line-2)}
+.rs-places{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.rs-lane{display:grid;grid-template-columns:6.2em minmax(0,1fr);background:var(--surface);border:2px solid var(--line);margin-bottom:.45em;min-height:5.1em;flex:none}
+.rs-pos{display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--brand)}
+.rs-pos small{font-size:.8em;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.rs-pos b{font:600 2.8em/1 var(--display)}
+.rs-lane.free .rs-pos{background:var(--surface-2)}
+.rs-state{display:flex;flex-direction:column;justify-content:center;gap:.1em;padding:0 1.1em;min-width:0}
+.rs-state .rs-who{font-size:1.8em;font-weight:600}
+.rs-st{font:600 1.4em var(--display);text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.rs-st.ok{color:var(--go)}
+.rs-st.wait{color:var(--warn)}
+.rs-next li{display:flex;align-items:center;justify-content:space-between;gap:1em;padding:0 .9em;min-height:2.85em;border-bottom:1px solid var(--line)}
+.rs-next .rs-who{font-size:1.6em;min-width:0}
+.rs-next em{flex:none;font-style:normal;color:var(--muted);font-size:1.2em}
+.rs-next li.one{background:var(--go);color:var(--go-ink);min-height:4.2em}
+.rs-next li.one .rs-who{font-size:1.9em;font-weight:700}
+.rs-next li.one .rs-no{background:var(--go-ink);color:var(--go);border-color:var(--go-ink)}
+.rs-next li.one em{color:inherit;font:600 1.3em var(--display);text-transform:uppercase}
+.rs-more{font-size:1.2em;color:var(--muted);padding:.4em 1em}
+.results-screen main.rs-calls{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2em;text-align:center}
+.rs-calls h2{font-size:3em;color:var(--go);letter-spacing:.12em}
+.rs-cards{display:flex;flex-wrap:wrap;justify-content:center;gap:2em;width:100%}
+.rs-name{font:700 7.8em/1.1 var(--display);text-transform:uppercase;overflow-wrap:anywhere}
+.rs-boxes{display:flex;justify-content:center;gap:2em;margin-top:1em}
+.rs-box{width:27em;max-width:44vw;height:18.5em;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--surface);border:3px solid var(--line-2)}
+.rs-box small{font-size:1.7em;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.rs-box b{font:700 12.5em/1.15 var(--display)}
+.rs-box.red{background:var(--brand);border-color:var(--brand)}
+.rs-box.red small{color:var(--ink)}
+.rs-then{font-size:1.9em;color:var(--muted)}
+.rs-calls.many .rs-card{flex:1;min-width:0;max-width:44em}
+.rs-calls.many .rs-name{font-size:3.4em}
+.rs-calls.many .rs-box{width:auto;flex:1;height:11em}
+.rs-calls.many .rs-box b{font-size:6em}
+.rs-calls.many .rs-box small{font-size:1.2em}
+.rs-calls.many .rs-boxes{gap:.6em;padding:0 .4em}
+/* Šaurs vai augsts logs (telefons): viena kolonna, ritināma. */
+@media (orientation:portrait){
+  body.results-screen{font-size:12px;height:auto;min-height:100vh;overflow:auto}
+  .results-screen header{gap:1em;padding:1em;flex-wrap:wrap}
+  .rs-logo{height:3em}
+  .rs-title{flex-basis:100%;order:3}
+  .rs-clock{margin-left:auto}
+  .results-screen main,.results-screen main.rs-two{grid-template-columns:minmax(0,1fr);padding:1em;overflow:visible}
+  .rs-tens{display:none}
+  .rs-results th,.rs-results td{padding-left:.25em;padding-right:.25em}
+  .rs-results td.l .rs-who{font-size:1.4em}
+  .rs-results td.rs-s,.rs-results td.rs-place{font-size:1.4em}
+  .rs-name{font-size:4em}
+  .rs-calls.many .rs-card{flex-basis:100%}
+  .rs-box{height:13em}
+  .rs-box b{font-size:8em}
+}
+/* Pirms pirmajiem rezultātiem: pieteikušies dalībnieki. */
+.rs-signed-title{margin:1em 0 .5em;font-size:1.3em;color:var(--muted)}
+.rs-signed{display:grid;grid-template-columns:repeat(auto-fill,minmax(14em,1fr));gap:.5em;margin:0;padding:0;list-style:none;overflow:hidden}
+.rs-signed li{padding:.5em .8em;background:var(--surface);font-size:1.3em;font-weight:600;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}

@@ -1,5 +1,6 @@
 // Vairāku dalībnieku sērijas tabula: katra šāviena punkti un laiks, raunda un sērijas uzvarētājs,
 // ātrākais trāpījums. Tikai rāda jau saskaitītos datus.
+import { analysisButton } from '../analysis/view.js';
 import { el, icon } from '../dom.js';
 import { num, t } from '../i18n.js';
 import { TARGET_CONFIG } from '../config.js';
@@ -45,7 +46,8 @@ export function compareView(people, scored) {
   const targets = people.map((p) => {
     const svg = targetSvg(TARGET_CONFIG, '');
     svg.setShots(p.shots, { connect: scored });
-    return h('figure', {}, svg, h('figcaption', {}, p.name));
+    svg.zoomable();
+    return h('figure', {}, svg, h('figcaption', {}, p.name), scored ? analysisButton(p.shots, { remember: false }) : null);
   });
   return h('div', {}, h('div', { class: 'compare-targets' }, ...targets), h('div', { class: 'hist-scroll' }, table(people, scored)));
 }

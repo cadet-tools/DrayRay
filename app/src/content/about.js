@@ -1,30 +1,37 @@
+// „Par DRYRAY”: produkts blokos pēc docs/DRYRAY_PRODUKTS.md. Kājenē ir tikai CADET.LV, DRYRAY, versija un privātuma politika.
+import { OWNER, EMAIL, COPYRIGHT } from './info.js';
+
 export default {
   lv: [
-    ['p', 'DRYRAY (DR) ir pārlūkā darbināms lāzera šaušanas treniņu simulators. Kamera atrod drukātu mērķi un lāzera punktu uz tā, programma skaita punktus. Vienlaikus var trenēties 1–4 dalībnieki.'],
-    ['h2', 'Stāvoklis'],
-    ['note', 'Šī ir izstrādes versija. Programmatūra ir pārbaudīta ar imitētu kameru; fiziskā simulatora gatavība nav apstiprināta.'],
-    ['h2', 'Saziņa un dokumenti'],
-    ['p', 'Produkts: CADET.LV. Saziņa: cadet.latvia@gmail.com'],
-    ['p', '[Lietotāja instrukcija](#/instrukcija) · [Demonstrācija](#/demo) · [Privātuma politika](#/privatums) · [Lietošanas noteikumi](#/noteikumi)'],
-    ['h2', 'Autortiesības'],
-    ['p', 'Autors: Jānis Eglis. © 2025–2026 Jānis Eglis. Visas tiesības aizsargātas. DRYRAY ir komerciāls projekts bez atvērtā pirmkoda licences.'],
-    ['h2', 'Ārējās bibliotēkas un resursi'],
-    ['table', [['Kas', 'Licence', 'Kur lieto'],
+    ['p', 'DRYRAY (DR) ir lāzera šaušanas treniņu sistēma pārlūkā. Šauj ar treniņu lāzeru pa mērķi: kamera atrod trāpījumu, programma skaita punktus un parāda rezultātu.'],
+    ['cards', [
+      ['Individuālais treniņš', [['p', 'Vingrinājumi precizitātei, ātrumam un reakcijai. Var trenēties vienatnē vai ar draugiem un sacensties dueļos.']]],
+      ['Grupu nodarbības', [['p', 'Dalībnieki piesakās ar QR kodu. Vadītājs sagatavo nodarbību, seko dalībnieku trāpījumiem un saglabā rezultātus. Telefonā dalībnieks redz savu mērķi.']]],
+      ['Aprīkojums', [['p', 'Dators, web kamera, sarkanais treniņu lāzers un drukāts mērķis. Ieteicama global shutter kamera ar IR lāzeru. Telefonu var lietot kā kameru.']]],
+      ['Drošība', [['ul', ['Tikai acīm drošs treniņu lāzers.', 'Netēmē uz cilvēkiem, dzīvniekiem vai spīdīgām virsmām.', 'Ierocī nav īstas munīcijas.', 'Bērni trenējas pieaugušā uzraudzībā.']]]],
+      ['Privātums', [['p', 'Video neieraksta un serverī neglabā. Rezultāti paliek tavā ierīcē. [Privātuma politika](#/privatums)']]],
+      ['Palīdzība un saziņa', [['p', '[Lietotāja instrukcija](#/instrukcija) · [Palīdzība](#/atbalsts) · [Demonstrācija](#/demo) · [Lietošanas noteikumi](#/noteikumi)'], ['p', `${OWNER} · ${EMAIL}`]]]
+    ]],
+    ['h2', 'Autortiesības un licences'],
+    ['p', `${COPYRIGHT}. Visas tiesības aizsargātas.`],
+    ['table', [['Ārējais resurss', 'Licence', 'Kur lieto'],
       ['OpenCV.js (OpenCV)', 'Apache-2.0', 'Mērķa stūru kodu atpazīšana'],
       ['Inter (The Inter Project Authors)', 'SIL OFL 1.1', 'Teksta fonts'],
       ['Oswald (The Oswald Project Authors)', 'SIL OFL 1.1', 'Virsrakstu fonts']]]
   ],
   en: [
-    ['p', 'DRYRAY (DR) is a laser shooting training simulator that runs in the browser. A camera finds a printed target and the laser dot on it, and the app counts the points. One to four participants can train at the same time.'],
-    ['h2', 'Status'],
-    ['note', 'This is a development version. The software has been tested with a simulated camera; readiness of the physical simulator is not confirmed.'],
-    ['h2', 'Contact and documents'],
-    ['p', 'Product: CADET.LV. Contact: cadet.latvia@gmail.com'],
-    ['p', '[User guide](#/instrukcija) · [Demo](#/demo) · [Privacy policy](#/privatums) · [Terms of use](#/noteikumi)'],
-    ['h2', 'Copyright'],
-    ['p', 'Author: Jānis Eglis. © 2025–2026 Jānis Eglis. All rights reserved. DRYRAY is a commercial project with no open-source licence.'],
-    ['h2', 'Third-party libraries and assets'],
-    ['table', [['What', 'Licence', 'Used for'],
+    ['p', 'DRYRAY (DR) is a laser shooting training system in the browser. Shoot a training laser at a target: the camera finds the hit, the app counts the points and shows the result.'],
+    ['cards', [
+      ['Individual training', [['p', 'Exercises for precision, speed and reaction. Train alone or with friends and compete in duels.']]],
+      ['Group lessons', [['p', 'Participants sign up with a QR code. The leader prepares a lesson, follows the hits of the participants and saves the results. On a phone a participant sees their own target.']]],
+      ['Equipment', [['p', 'A computer, a webcam, a red training laser and a printed target. A global shutter camera with an IR laser is recommended. A phone can be used as a camera.']]],
+      ['Safety', [['ul', ['Only an eye-safe training laser.', 'Never aim at people, animals or shiny surfaces.', 'No live ammunition in the weapon.', 'Children train under adult supervision.']]]],
+      ['Privacy', [['p', 'Video is not recorded or stored on a server. Results stay on your device. [Privacy policy](#/privatums)']]],
+      ['Help and contact', [['p', '[User guide](#/instrukcija) · [Help](#/atbalsts) · [Demo](#/demo) · [Terms of use](#/noteikumi)'], ['p', `${OWNER} · ${EMAIL}`]]]
+    ]],
+    ['h2', 'Copyright and licences'],
+    ['p', `${COPYRIGHT}. All rights reserved.`],
+    ['table', [['Third-party asset', 'Licence', 'Used for'],
       ['OpenCV.js (OpenCV)', 'Apache-2.0', 'Recognising the target corner codes'],
       ['Inter (The Inter Project Authors)', 'SIL OFL 1.1', 'Text font'],
       ['Oswald (The Oswald Project Authors)', 'SIL OFL 1.1', 'Heading font']]]

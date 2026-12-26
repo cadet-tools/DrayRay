@@ -5,18 +5,26 @@ import { t } from './i18n.js';
 export const cameraSupported = () => !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
 
 // Kamera, ko nedod šī datora pārlūks: savienota telefona attēls (posms 03.c). Treniņam tā ir parasta kamera.
+// Telefonu var būt vairāki: pirmā ierīces id ir „phone”, nākamie „phone-2”, „phone-3”…
 export const PHONE_CAMERA = 'phone';
-let phone = null; // { track, users: kameru vadības, kas to lieto }
+export const isPhoneCamera = (id) => typeof id === 'string' && /^phone(-\d+)?$/.test(id);
+const phones = new Map(); // id → { track, label, users: kameru vadības, kas to lieto }
 
-export function setPhoneCamera(track) {
-  const old = phone;
-  phone = track ? { track, users: new Set() } : null;
+export function setPhoneCamera(id, track, label = '') {
+  const old = phones.get(id);
+  if (track) phones.set(id, { track, label, users: new Set() }); else phones.delete(id);
   // Celiņa aizvēršana attālinātā savienojumā „ended” neizsauc, tāpēc paziņo paši.
   old?.users.forEach((cam) => cam._onTrackEnded(cam.track));
 }
+export function namePhoneCamera(id, label) {
+  const phone = phones.get(id);
+  if (!phone) return;
+  phone.label = label;
+  phone.users.forEach((cam) => { cam.label = label; cam.onChange?.(cam); });
+}
 
 export async function listVideoInputs() {
-  const extra = phone ? [{ deviceId: PHONE_CAMERA, label: t('conn.cameraName') }] : [];
+  const extra = [...phones].map(([deviceId, p]) => ({ deviceId, label: p.label || t('conn.cameraName') }));
   try {
     const devices = await navigator.mediaDevices.enumerateDevices();
     return devices
@@ -67,7 +75,7 @@ export class CameraController {
     this.video.muted = true;
     this.video.setAttribute('playsinline', '');
     // Telefona attēla izmērs mainās (savienojums pielāgojas, telefonu pagriež).
-    this.video.addEventListener('resize', () => { if (this.deviceId === PHONE_CAMERA && this.running) this._sizeFrame(); });
+    this.video.addEventListener('resize', () => { if (isPhoneCamera(this.deviceId) && this.running) this._sizeFrame(); });
 
     this.processCanvas = document.createElement('canvas');
     this.processCtx = this.processCanvas.getContext('2d', { willReadFrequently: true });
@@ -277,7 +285,8 @@ export class CameraController {
       this._stopStream();
       this.running = false;
       let stream;
-      if (deviceId === PHONE_CAMERA) {
+      const phone = isPhoneCamera(deviceId) ? phones.get(deviceId) : null;
+      if (isPhoneCamera(deviceId)) {
         if (!phone) throw Object.assign(new Error('telefons nav savienots'), { name: 'NotFoundError' });
         phone.users.add(this);
         stream = new MediaStream([phone.track.clone()]); // aptur tikai kopiju, nevis savienojumu
@@ -294,7 +303,7 @@ export class CameraController {
       if (!this.video.videoWidth) throw new Error('no video frames');
 
       const track = this.stream.getVideoTracks()[0];
-      this.label = track ? track.label : '';
+      this.label = phone ? phone.label || t('conn.cameraName') : track ? track.label : '';
       this.track = track || null;
       if (track) track.addEventListener('ended', () => this._onTrackEnded(track));
       this.deviceId = deviceId || (track && track.getSettings ? track.getSettings().deviceId : null);

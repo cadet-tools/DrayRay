@@ -1,14 +1,16 @@
 // „Savienot ar datoru” (posms 03.c): dators rāda QR kodu, telefons to noskenē un sūta savu kameras attēlu.
+// Datoram var pievienot vairākus telefonus, katru ar savu nosaukumu.
 // Savienojums saglabājas, pārejot uz citām lapām. Video neieraksta. Trāpījumus no telefona vēl neskaita.
 import { h } from '../shell/dom.js';
-import { put } from '../i18n.js';
-import { setPhoneCamera } from '../camera.js';
+import { put, putAttr, t } from '../i18n.js';
+import { PHONE_CAMERA, namePhoneCamera, setPhoneCamera } from '../camera.js';
 import { ICE_SERVERS, RELAY_URL } from '../connect/config.js';
 import { createRelay } from '../connect/relay.js';
 import { guestPair, hostPair, newSecret } from '../connect/pairing.js';
 import { createLink } from '../connect/link.js';
-import { button, deviceId, qr, status, text } from './connectUi.js';
+import { button, deviceId, fullscreenButton, qr, status, text, summary } from './connectUi.js';
 import { boardView, hasBoard, onBoardChange, takeBoardCode } from './boards.js';
+import { hasParticipant, onParticipantChange, participantView, takeRegisterCode } from './participant.js';
 
 const CODE = /^#\/savienot\/([A-Za-z0-9_-]{43})$/;
 const ERRORS = { gone: 'conn.errCode', used: 'conn.errCode', 'bad-code': 'conn.errCode', timeout: 'conn.errTimeout', rejected: 'conn.errRejected', 'direct-failed': 'conn.errDirect', camera: 'conn.errCamera' };
@@ -32,16 +34,72 @@ function keepOn() {
 }
 document.addEventListener('visibilitychange', () => { if (!document.hidden && stream) keepOn(); });
 let leaving = false; // pats nospieda „Atvienot”: otras puses aizvēršana nav pārtrūkums
-let changed = () => {};
-export const onConnectChange = (fn) => { changed = fn; onBoardChange(fn); };
+let main = () => {};
+const watchers = new Set(); // atvērti logi, kas rāda to pašu savienojumu
+const changed = () => { main(); watchers.forEach((fn) => fn()); };
+export const onConnectChange = (fn) => { main = fn; onBoardChange(fn); onParticipantChange(fn); };
 let phoneChanged = () => {};
 export const onPhoneCamera = (fn) => { phoneChanged = fn; };
-let phoneOn = false;
-function usePhone(track) {
-  if (!track && !phoneOn) return;
-  phoneOn = !!track;
-  setPhoneCamera(track);
-  phoneChanged(phoneOn);
+
+// Datorā: savienotie telefoni. id ir kameras ierīces id („phone”, „phone-2”…).
+const phones = new Map(); // id → { id, peer, number, model, name, link, video }
+const NAMES_KEY = 'dryray_phones_v1';
+const savedNames = () => { try { return JSON.parse(localStorage.getItem(NAMES_KEY) || '{}'); } catch (_) { return {}; } };
+const labelOf = (p) => p.name || `${p.model || t('conn.cameraName')} ${p.number}`;
+function rename(p, name) {
+  p.name = name.trim().slice(0, 30);
+  const names = savedNames();
+  if (p.name) names[p.peer] = p.name; else delete names[p.peer];
+  try { localStorage.setItem(NAMES_KEY, JSON.stringify(Object.fromEntries(Object.entries(names).slice(-30)))); } catch (_) { /* krātuve pilna */ }
+  namePhoneCamera(p.id, labelOf(p));
+  phoneChanged(p.id, null, labelOf(p));
+  changed();
+}
+function removePhone(p, problem) {
+  if (phones.get(p.id) !== p) return;
+  phones.delete(p.id);
+  p.link.close();
+  p.video.srcObject = null;
+  setPhoneCamera(p.id, null);
+  phoneChanged(p.id, false);
+  if (step === 'idle' || step === 'lost') set(problem);
+  else changed();
+}
+function addPhone(session, id) {
+  let number = 1;
+  while (phones.has(number === 1 ? PHONE_CAMERA : `${PHONE_CAMERA}-${number}`)) number += 1;
+  const p = { id: number === 1 ? PHONE_CAMERA : `${PHONE_CAMERA}-${number}`, peer: session.peer, number, model: '', name: savedNames()[session.peer] || '' };
+  p.video = h('video', { class: 'conn-video', autoplay: true, playsinline: true, muted: true });
+  p.video.muted = true;
+  p.video.srcObject = new MediaStream([session.videoTrack]);
+  p.link = createLink({ sessionId: session.sessionId, deviceId: id, peer: session.peer, transport: session.transport,
+    onMessage: (msg) => {
+      if (msg.type === 'status' && msg.state === 'stopped') removePhone(p, p.leaving ? 'idle' : 'lost');
+      if (msg.type === 'hello' && msg.model !== p.model) {
+        p.model = msg.model;
+        namePhoneCamera(p.id, labelOf(p));
+        phoneChanged(p.id, null, labelOf(p));
+        changed();
+      }
+    } });
+  session.onClose(() => removePhone(p, p.leaving ? 'idle' : 'lost'));
+  phones.set(p.id, p);
+  setPhoneCamera(p.id, session.videoTrack, labelOf(p));
+  set('idle');
+  phoneChanged(p.id, true, labelOf(p));
+}
+
+// Telefona modelis noklusējuma nosaukumam; iPhone precīzu modeli pārlūkam neatklāj.
+async function modelName() {
+  try {
+    const found = await navigator.userAgentData?.getHighEntropyValues(['model']);
+    if (found?.model) return found.model.slice(0, 40);
+  } catch (_) { /* pārlūks neatklāj */ }
+  const ua = navigator.userAgent;
+  if (/iPhone/.test(ua)) return 'iPhone';
+  if (/iPad/.test(ua)) return 'iPad';
+  const model = ua.match(/Android [^;)]+; ([^;)]+)/)?.[1];
+  return model && model !== 'K' ? model.replace(/ Build.*/, '').slice(0, 40) : /Android/.test(ua) ? 'Android' : '';
 }
 
 const video = h('video', { class: 'conn-video', autoplay: true, playsinline: true, muted: true });
@@ -52,7 +110,7 @@ const set = (next, problem = '') => { step = next; error = problem; changed(); }
 
 export function takeCode() {
   // Dalībnieka tāfeles QR: kamera šai lapā tad nav vajadzīga.
-  if (takeBoardCode()) { release(); code = null; step = 'idle'; return; }
+  if (takeRegisterCode() || takeBoardCode()) { release(); code = null; step = 'idle'; return; }
   const m = location.hash.match(CODE);
   if (!m) return;
   history.replaceState(history.state, '', '#/savienot');
@@ -71,7 +129,6 @@ function release() {
   stream?.getTracks().forEach((t) => t.stop()); stream = null;
   lock?.release().catch(() => {}); lock = null;
   video.srcObject = null;
-  usePhone(null);
   url = '';
 }
 
@@ -85,6 +142,7 @@ function connected(session, id, mine) {
     onMessage: (msg) => { if (mine === run && msg.type === 'status' && msg.state === 'stopped') stop('lost'); } });
   session.onClose(() => { if (mine === run) stop(leaving ? 'idle' : 'lost'); });
   set('connected');
+  modelName().then((model) => { if (mine === run) link?.send('hello', { targetId: 'm1', model }); });
 }
 
 async function start() {
@@ -104,9 +162,8 @@ async function start() {
     });
     const session = await pairing;
     if (mine !== run) { session.transport.close(); return; }
-    video.srcObject = new MediaStream([session.videoTrack]);
-    connected(session, id, mine);
-    usePhone(session.videoTrack);
+    abort = null; url = '';
+    addPhone(session, id);
   } catch (e) {
     if (mine === run) stop('error', e.code);
   }
@@ -166,7 +223,7 @@ function phoneStage() {
   }
   video.play().catch(() => {});
   const live = step === 'connected';
-  return h('div', { class: 'conn-full' }, video,
+  return h('div', { class: 'conn-full' }, video, fullscreenButton(),
     live ? status('conn.live', 'ok') : status(step === 'waitApprove' ? 'conn.waitApprove' : 'conn.connecting'),
     h('div', { class: 'conn-actions' },
       live ? button('conn.save', () => setDim(true)) : null,
@@ -174,9 +231,11 @@ function phoneStage() {
 }
 
 export function connectView() {
+  if (hasParticipant()) return participantView();
   if (hasBoard()) return boardView();
   const guest = isGuest();
-  const box = (...nodes) => [h('div', { class: 'conn', 'data-step': step, 'data-side': guest ? 'phone' : 'pc' }, ...nodes.filter(Boolean))];
+  const shown = !guest && phones.size && ['idle', 'lost'].includes(step) ? 'connected' : step;
+  const box = (...nodes) => [h('div', { class: 'conn', 'data-step': shown, 'data-side': guest ? 'phone' : 'pc' }, ...nodes.filter(Boolean))];
   if (!RELAY_URL) return box(text('conn.off', 'p', { class: 'note' }));
   const failed = step === 'error' ? status(ERRORS[error] || 'conn.errNetwork', 'bad') : step === 'lost' ? status('conn.lost', 'bad') : null;
 
@@ -184,17 +243,58 @@ export function connectView() {
     if (['connecting', 'waitApprove', 'connected'].includes(step)) return box(phoneStage());
     return box(failed, code ? button('conn.join', join, 'go') : text('conn.howPhone'), text('conn.privacy', 'small'));
   }
-  if (step === 'preparing') return box(status('conn.preparing'), button('common.cancel', () => stop()));
+  return box(...computerNodes(failed, true));
+}
+
+// Datora puse: savienotie telefoni ar nosaukumiem un jauna pievienošana.
+function computerNodes(failed, page) {
+  if (step === 'preparing') return [status('conn.preparing'), button('common.cancel', () => stop())];
   if (step === 'waiting') {
-    return box(status('conn.scan'), qr(url),
-      h('details', {}, text('conn.address', 'summary'), h('code', { class: 'conn-url' }, url)), button('common.cancel', () => stop()));
+    return [status('conn.scan'), qr(url),
+      h('details', {}, summary('conn.address'), h('code', { class: 'conn-url' }, url)), button('common.cancel', () => stop())];
   }
-  if (step === 'ask') return box(status('conn.ask'), h('div', { class: 'conn-actions' }, button('conn.approve', () => approve?.(true), 'go'), button('conn.reject', () => approve?.(false))));
-  if (step === 'connecting') return box(status('conn.connecting'), button('common.cancel', () => stop()));
-  if (step === 'connected') {
-    video.play().catch(() => {});
-    return box(status('conn.connected', 'ok'), video,
-      h('div', { class: 'conn-actions' }, toStart(), button('conn.stop', disconnect, 'danger')), text('conn.note', 'small'));
-  }
-  return box(failed, button(failed ? 'conn.again' : 'conn.start', start, 'go'), text('conn.privacy', 'small'));
+  if (step === 'ask') return [status('conn.ask'), h('div', { class: 'conn-actions' }, button('conn.approve', () => approve?.(true), 'go'), button('conn.reject', () => approve?.(false)))];
+  if (step === 'connecting') return [status('conn.connecting'), button('common.cancel', () => stop())];
+  if (!phones.size) return [failed, button(failed ? 'conn.again' : 'conn.start', start, 'go'), text('conn.privacy', 'small')];
+  const list = [...phones.values()].map((p) => {
+    p.video.play().catch(() => {});
+    const input = h('input', { type: 'text', maxlength: 30, class: 'conn-name', autocomplete: 'off' });
+    input.value = p.name;
+    input.placeholder = labelOf({ ...p, name: '' });
+    putAttr(input, 'aria-label', 'conn.nameLabel');
+    input.addEventListener('change', () => rename(p, input.value));
+    return h('li', {}, p.video, h('label', { class: 'field' }, text('conn.nameLabel', 'span'), input),
+      button('conn.stop', () => {
+        p.leaving = true; // otras puses aizvēršana pēc tam nav pārtrūkums
+        p.link.send('status', { targetId: 'm1', state: 'stopped' });
+        // Ziņai jāpaspēj aiziet, pirms kanālu aizver.
+        setTimeout(() => removePhone(p, 'idle'), 150);
+      }, 'danger'));
+  });
+  const add = button('conn.more', start);
+  add.classList.add('conn-more');
+  return [failed, status('conn.connected', 'ok'), h('ul', { class: 'conn-phones' }, ...list),
+    h('div', { class: 'conn-actions' }, page ? toStart() : null, add), text('conn.note', 'small')].filter(Boolean);
+}
+
+// Treniņa ekrānā: tas pats logā, neizejot no mērķiem.
+export function openPhoneDialog() {
+  if (!RELAY_URL || document.querySelector('dialog.phone-dlg')) return;
+  const body = h('div', { class: 'conn', 'data-side': 'pc' });
+  const draw = () => {
+    body.dataset.step = step === 'idle' && phones.size ? 'connected' : step;
+    body.replaceChildren(...computerNodes(step === 'error' ? status(ERRORS[error] || 'conn.errNetwork', 'bad') : step === 'lost' ? status('conn.lost', 'bad') : null, false).filter(Boolean));
+  };
+  const close = () => {
+    watchers.delete(draw);
+    // Nepabeigtu savienošanu atceļ; savienotie telefoni paliek.
+    if (['preparing', 'waiting', 'ask', 'connecting'].includes(step)) stop();
+    dlg.close(); dlg.remove();
+  };
+  const dlg = h('dialog', { class: 'dialog phone-dlg' }, text('conn.addCamera', 'h2'), body, h('div', { class: 'dialog-actions' }, button('common.close', close)));
+  dlg.addEventListener('cancel', close);
+  (document.fullscreenElement || document.body).append(dlg);
+  watchers.add(draw);
+  dlg.showModal();
+  if (!phones.size && ['idle', 'lost', 'error'].includes(step)) start(); else draw();
 }

@@ -1,5 +1,6 @@
 // Vēsture un analīze („Mans progress” un vadītāja „Rezultāti”). Rāda tikai šajā ierīcē
 // saglabātās sērijas; visus skaitļus rēķina no tām.
+import { analysisButton } from '../analysis/view.js';
 import { TARGET_CONFIG } from '../config.js';
 import { exercise } from '../exercises.js';
 import { getLang, num, t } from '../i18n.js';
@@ -26,42 +27,96 @@ const exKey = (r) => `${r.exercise}|${r.shots.length}`;
 const person = (r) => r.name || t('hist.participant', { n: r.participant });
 const lesson = (r) => !!(r.name || r.groupName);
 
-function details(r, all) {
-  const who = r.group ? person(r) : '';
-  const summary = h('summary', {}, h('span', { class: 'hist-when' }, when(r.time)), h('span', { class: 'hist-name' }, [name(r), r.groupName, who, r.distance ? `${r.distance} m` : ''].filter(Boolean).join(' · ')), h('b', {}, points(r)));
-  const node = h('details', { class: 'hist-item', 'data-id': r.eventId }, summary);
-  // Mērķi un tabulu veido tikai tad, kad sēriju atver.
-  node.addEventListener('toggle', () => {
-    if (!node.open || node.children.length > 1) return;
-    const svg = targetSvg(TARGET_CONFIG, '');
+const title = (r) => [name(r), r.groupName, r.group ? person(r) : '', r.distance ? `${r.distance} m` : ''].filter(Boolean).join(' · ');
+
+// Viena sērija atsevišķā skatā: mērķis vidū, tabula, atskaņošana, iepriekšējā, nākamā un krustiņš.
+function openViewer(list, start, all) {
+  document.querySelector('.hist-view')?.remove();
+  let at = start;
+  const close = h('button', { type: 'button', class: 'icon hist-close', 'aria-label': t('common.close'), title: t('common.close') }, '✕');
+  const heading = h('div', { class: 'hist-head' });
+  const body = h('div', { class: 'hist-body' });
+  const prev = h('button', { type: 'button', class: 'hist-prev' }, t('hist.prev'));
+  const next = h('button', { type: 'button', class: 'hist-next' }, t('hist.next'));
+  const where = h('span', { class: 'hist-where' });
+  const replay = h('button', { type: 'button', class: 'hist-replay' }, t('solo.replay'));
+  const dlg = h('dialog', { class: 'hist-view' }, h('div', { class: 'hist-bar' }, heading, close), body, h('div', { class: 'hist-nav' }, replay, prev, where, next));
+  let play = null;
+
+  const show = () => {
+    const r = list[at];
+    const svg = targetSvg(TARGET_CONFIG, '').zoomable();
     const rows = [];
-    const highlight = (i) => {
-      svg.highlight(i);
-      rows.forEach((row, n) => row.classList.toggle('hi', n === i));
-    };
     let chosen = -1;
-    const pick = (i) => { chosen = chosen === i ? -1 : i; highlight(chosen); };
+    const highlight = (i) => rows.forEach((row, n) => row.classList.toggle('hi', n === i));
+    const pick = (i) => { chosen = chosen === i ? -1 : i; svg.highlight(chosen); highlight(chosen); };
+    const shots = () => {
+      svg.setShots(r.shots, { traces: true, connect: true });
+      svg.querySelectorAll('.dt-shot').forEach((dot, i) => dot.addEventListener('click', () => pick(i)));
+    };
     rows.push(...r.shots.map((s, i) => {
       const row = h('tr', {}, h('td', {}, `${i + 1}.`), h('td', {}, String(s.score)), h('td', {}, `${num(s.time || 0, 2)} s`));
       row.addEventListener('click', () => pick(i));
       return row;
     }));
-    svg.setShots(r.shots, { traces: true, connect: true });
-    svg.querySelectorAll('.dt-shot').forEach((dot, i) => dot.addEventListener('click', () => pick(i)));
-    const replay = h('button', { type: 'button', class: 'hist-replay' }, t('solo.replay'));
-    replay.addEventListener('click', () => { chosen = -1; svg.setShots(r.shots, { traces: true, connect: true }); svg.querySelectorAll('.dt-shot').forEach((dot, i) => dot.addEventListener('click', () => pick(i))); svg.play(r.shots, (i) => rows.forEach((row, n) => row.classList.toggle('hi', n === i))); });
-    const body = h('div', { class: 'hist-body' }, svg,
-      h('table', { class: 'result-table' }, h('thead', {}, h('tr', {}, ...['score.shot', 'score.points', 'score.time'].map((k) => h('th', { scope: 'col' }, t(k))))), h('tbody', {}, ...rows)));
-    node.append(body, h('div', { class: 'hist-actions' }, replay));
+    shots();
+    play = () => { chosen = -1; shots(); svg.play(r.shots, highlight); };
+    dlg.dataset.id = r.eventId;
+    heading.replaceChildren(h('span', { class: 'hist-when' }, when(r.time)), h('span', { class: 'hist-name' }, title(r)), h('b', {}, points(r)));
+    const table = h('table', { class: 'result-table' }, h('thead', {}, h('tr', {}, ...['score.shot', 'score.points', 'score.time'].map((k) => h('th', { scope: 'col' }, t(k))))), h('tbody', {}, ...rows));
+    body.replaceChildren(...[svg, table, analysisButton(r.shots, { remember: !r.group })].filter(Boolean));
     // Kopā sāktās sērijas (duelis, maiņa): katram dalībniekam viena, jaunākā.
     const set = new Map();
     for (const x of all) if (r.set && x.set === r.set) set.set(x.participant, x);
     if (set.size > 1) {
       const people = [...set.values()].sort((a, b) => a.participant - b.participant).map((x) => ({ name: person(x), shots: x.shots }));
-      node.append(h('h3', {}, t('hist.compare')), compareView(people, true));
+      body.append(h('div', { class: 'hist-compare' }, h('h3', {}, t('hist.compare')), compareView(people, true)));
     }
-  });
+    where.textContent = `${at + 1} / ${list.length}`;
+    prev.disabled = at === 0;
+    next.disabled = at === list.length - 1;
+    body.scrollTop = 0;
+  };
+  const go = (by) => { const to = at + by; if (to >= 0 && to < list.length) { at = to; show(); } };
+  const done = () => { window.removeEventListener('hashchange', done); dlg.close(); dlg.remove(); };
+  prev.addEventListener('click', () => go(-1));
+  next.addEventListener('click', () => go(1));
+  replay.addEventListener('click', () => play());
+  close.addEventListener('click', done);
+  dlg.addEventListener('cancel', done);
+  dlg.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') go(-1); if (e.key === 'ArrowRight') go(1); });
+  window.addEventListener('hashchange', done);
+  document.body.append(dlg);
+  show();
+  dlg.showModal();
+}
+
+function item(r, open) {
+  const node = h('button', { type: 'button', class: 'hist-item', 'data-id': r.eventId },
+    h('span', { class: 'hist-when' }, when(r.time)), h('span', { class: 'hist-name' }, title(r)), h('b', {}, points(r)));
+  node.addEventListener('click', open);
   return node;
+}
+
+// Notikums: viena nodarbība (vai diena, ja sērija nav šauta nodarbībā).
+const eventKey = (r) => [new Date(r.time).toDateString(), r.event || '', r.groupName || ''].join('|');
+const dayText = (time) => new Date(time).toLocaleDateString(locale(), { day: 'numeric', month: 'long', year: 'numeric' });
+
+// list: vecākās pirmās. Jaunākais notikums atvērts; pārējos atver ar pieskārienu.
+function events(list, all, openKeys) {
+  const groups = new Map();
+  for (const r of list) groups.set(eventKey(r), [...(groups.get(eventKey(r)) || []), r]);
+  const keys = [...groups.keys()];
+  return keys.map((key, n) => {
+    const own = groups.get(key);
+    const lessonName = own[0].eventName || own[0].groupName;
+    const head = h('summary', {}, h('b', {}, dayText(own[0].time)), h('span', {}, own[0].event || own[0].groupName ? [t('hist.lesson'), lessonName].filter(Boolean).join(' · ') : t('hist.training')),
+      h('small', {}, t('hist.eventSum', { n: own.length, avg: num(average(own.map(percent)), 0) })));
+    const node = h('details', { class: 'hist-event' }, head, h('div', { class: 'hist-list' }, ...own.map((r) => item(r, () => openViewer(list, list.indexOf(r), all)))));
+    node.open = openKeys.has(key) ? openKeys.get(key) : n === keys.length - 1;
+    node.addEventListener('toggle', () => openKeys.set(key, node.open));
+    return node;
+  });
 }
 
 // Labākais rezultāts katram vingrinājumam un šāvienu skaitam.
@@ -119,22 +174,24 @@ function people(list) {
     h('tbody', {}, ...rows)));
 }
 
+// CSV šūna. Teksts, kas sākas kā formula, Excel netiek izpildīts.
+export const csvCell = (v) => {
+  const s = String(v ?? '');
+  const safe = /^[=+\-@\t\r]/.test(s) ? `'${s}` : s;
+  return /[";\r\n]/.test(safe) ? `"${safe.replace(/"/g, '""')}"` : safe;
+};
+
 // Viena rinda katram šāvienam. Semikols un BOM, lai Excel atver ar latviešu burtiem.
 function csv(list) {
-  // Teksts, kas sākas kā formula, Excel netiek izpildīts.
-  const cell = (v) => {
-    const s = String(v ?? '');
-    const safe = /^[=+\-@\t\r]/.test(s) ? `'${s}` : s;
-    return /[";\r\n]/.test(safe) ? `"${safe.replace(/"/g, '""')}"` : safe;
-  };
   const head = ['hist.csvTime', 'hist.exercise', 'hist.group', 'hist.person', 'hist.csvDistance', 'score.shot', 'score.points', 'score.time'].map((k) => t(k));
-  const rows = list.flatMap((r) => r.shots.map((s, i) => [when(r.time), name(r), r.groupName || '', r.group ? person(r) : '', r.distance || '', i + 1, s.score, num(s.time || 0, 2), s.u, s.v, r.eventId]));
-  return `\uFEFF${[[...head, 'u', 'v', 'ID'], ...rows].map((row) => row.map(cell).join(';')).join('\r\n')}\r\n`;
+  const rows = list.flatMap((r) => r.shots.map((s, i) => [when(r.time), name(r), r.groupName || r.eventName || '', r.group ? person(r) : r.self || '', r.distance || '', i + 1, s.score, num(s.time || 0, 2), s.u, s.v, r.eventId]));
+  return `\uFEFF${[[...head, 'u', 'v', 'ID'], ...rows].map((row) => row.map(csvCell).join(';')).join('\r\n')}\r\n`;
 }
 
 export function historyView(instructor = false) {
   const box = h('div', { class: 'history' });
   const filter = { ex: '', group: '', person: '' };
+  const openKeys = new Map();
   let shown = PAGE;
 
   const select = (key, label, options) => {
@@ -166,7 +223,8 @@ export function historyView(instructor = false) {
         if (instructor) parts.push(h('h2', {}, t('hist.people')), people(list));
         parts.push(h('h2', {}, t('hist.best')), h('ul', { class: 'hist-best' }, ...records(list).map((r) => h('li', {}, `${name(r)}${r.group ? `, ${person(r)}` : ''}: `, h('b', {}, points(r)), ` (${when(r.time)})`))));
         const newest = [...list].reverse();
-        parts.push(h('h2', {}, t('hist.all')), h('div', { class: 'hist-list' }, ...newest.slice(0, shown).map((r) => details(r, stored))));
+        // Hronoloģiski: vecākais augšā, jaunākais apakšā. „Rādīt vēl” pievieno vecākos.
+        parts.push(h('h2', {}, t('hist.all')), h('div', { class: 'hist-events' }, ...events(newest.slice(0, shown).reverse(), stored, openKeys)));
         if (newest.length > shown) {
           const more = h('button', { type: 'button', id: 'histMore' }, t('hist.more'));
           more.addEventListener('click', () => { shown += PAGE; draw(); });
@@ -182,7 +240,7 @@ export function historyView(instructor = false) {
       const save = h('button', { type: 'button', id: 'histExport' }, t('hist.export'));
       save.disabled = !list.length;
       save.addEventListener('click', () => download(`dryray-rezultati-${new Date().toISOString().slice(0, 10)}.csv`, csv(list), 'text/csv;charset=utf-8'));
-      parts.push(h('div', { class: 'row' }, save, clear));
+      parts.push(h('div', { class: 'hist-buttons' }, save, clear));
     }
     box.replaceChildren(...parts);
   };

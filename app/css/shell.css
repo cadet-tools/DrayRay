@@ -41,11 +41,15 @@ button.plain:hover:not(:disabled),.sidenav button:hover:not(:disabled),.appbar .
 @keyframes intro-fill{from{transform:scaleX(0)}}
 @media (prefers-reduced-motion:reduce){.intro img,.intro-line i{animation:none}}
 
-/* ---------- Kājene ---------- */
-.foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 24px;min-height:45px;
-  padding:6px max(var(--pad),env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(var(--pad),env(safe-area-inset-left));border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+/* ---------- Kājene: CADET.LV, DRYRAY, versija, privātums — vienmēr viena rinda ---------- */
+.foot{display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;gap:0 12px;min-height:45px;white-space:nowrap;
+  padding:0 max(var(--pad),env(safe-area-inset-right)) env(safe-area-inset-bottom) max(var(--pad),env(safe-area-inset-left));border-top:1px solid var(--line);color:var(--muted);font-size:13px}
 .foot b{color:var(--ink)}
-#footStatus{font-size:14px}
+.foot a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;color:inherit}
+.foot a:hover{color:var(--ink)}
+.foot #footDev img{display:block;width:auto;height:14px}
+@media (max-width:360px){.foot{gap:0 8px;font-size:13px}.foot #footDev img{height:12px}}
+html.phone .foot{min-height:44px}
 
 /* ---------- Informācijas un konta lapas ---------- */
 #info>main{display:block;width:min(100%,860px);margin:8px auto 32px}
@@ -74,6 +78,10 @@ button.plain:hover:not(:disabled),.sidenav button:hover:not(:disabled),.appbar .
 .facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px}
 .facts dt{color:var(--muted)}
 .facts dd{overflow-wrap:anywhere}
+.info-cards{align-self:stretch;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.info-cards section{display:flex;flex-direction:column;gap:8px;padding:16px;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--brand)}
+#infoBody .info-cards h2{margin:0;font-size:1.25em}
+.info-cards ul{margin:0}
 .access-now{align-self:stretch;padding:12px 16px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--go);font-weight:600}
 
 /* Uzdevuma pilnekrānā (tāfele) paliek tikai uzdevums. */
@@ -90,7 +98,6 @@ button.plain:hover:not(:disabled),.sidenav button:hover:not(:disabled),.appbar .
 @media (max-width:680px){
   :root{--bar-h:52px}
   .appbar-end{gap:2px}
-  .foot{justify-content:center;text-align:center}
   #infoHeading{font-size:24px}
   #infoBody thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   #infoBody table,#infoBody tbody,#infoBody tr,#infoBody td{display:block}
@@ -111,7 +118,7 @@ button.plain:hover:not(:disabled),.sidenav button:hover:not(:disabled),.appbar .
   .appbar-title{font-size:34px}
   .sidenav{width:480px;font-size:20px}
   .sidenav a{min-height:68px;font-size:24px}
-  .foot,#footStatus{font-size:18px}
+  .foot{font-size:18px}
   .setup .pane-view:not(.homewrap){font-size:20px}
   .setup .pane-view:not(.homewrap) :is(button,input,select,h3,.hint,small){font-size:20px}
   .setup .pane-view:not(.homewrap) h2{font-size:34px}
@@ -130,7 +137,7 @@ button.plain:hover:not(:disabled),.sidenav button:hover:not(:disabled),.appbar .
   .appbar-title{font-size:50px}
   .sidenav{width:680px}
   .sidenav a{min-height:96px;font-size:34px}
-  .foot,#footStatus{font-size:26px}
+  .foot{font-size:26px}
   .setup .pane-view:not(.homewrap),.setup .pane-view:not(.homewrap) :is(button,input,select,h3,.hint,small){font-size:30px}
   .setup .pane-view:not(.homewrap) h2{font-size:50px}
   .setup .pane-view.sheet,.setup .prep{width:min(100%,2900px)}

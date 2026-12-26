@@ -1,4 +1,5 @@
-// Sagatavošana: nodarbības 4 soļi (maketi 16a–16d) un tās pašas izvēles kā atsevišķas lapas
+// Sagatavošana: nodarbība pa īsiem posmiem (vingrinājums, pozīcijas, aprīkojums, anketa, drošība, dalībnieki)
+// un tās pašas izvēles kā atsevišķas lapas
 // „Dalībnieki”, „Aprīkojums” un „Drošība”.
 import { TARGET_CONFIG } from './config.js';
 import { el, markChoice, onChoice } from './dom.js';
@@ -11,9 +12,11 @@ import { cleanName, isFullName, NAME_MAX } from './storage.js';
 import { SHOOTER_COLORS } from './shooter.js';
 import { byShots, exercise } from './exercises.js';
 import { groupPanel } from './flow/groups.js';
+import { registrationPanel } from './flow/register.js';
+import { loadPeople } from './data/people.js';
 
-export const STEPS = ['exercise', 'shooters', 'equip', 'safety'];
-const HEADINGS = { exercise: 'prep.qExercise', shooters: 'prep.qShooters', equip: 'prep.qEquip', safety: 'prep.qSafety' };
+export const STEPS = ['exercise', 'shooters', 'equip', 'form', 'safety', 'list'];
+const HEADINGS = { exercise: 'prep.qExercise', shooters: 'prep.qShooters', equip: 'prep.qEquip', form: 'prep.qForm', safety: 'prep.qSafety', list: 'prep.qList' };
 
 // Šāvienu skaits no lauka: 1–100 vai null, ja ievade nav derīga.
 export function readShotCount(input, errorNode) {
@@ -62,6 +65,11 @@ export class Menu {
       const b = e.target.closest('button[data-step]');
       if (b) { audio.click(); onStep(b.dataset.step); }
     });
+    // Kopsavilkuma rinda un saites uz posmu (pēdējā posmā un lapā „Dalībnieki”).
+    el('prep').addEventListener('click', (e) => {
+      const b = e.target.closest('button[data-goto]');
+      if (b) { audio.click(); onStep(b.dataset.goto); }
+    });
     el('safetyChecks').addEventListener('change', () => { this.sync(); this.onSafetyChange(); });
 
     const pick = (id, attr, key, cast = Number) => onChoice(id, attr, (v) => {
@@ -69,19 +77,23 @@ export class Menu {
       state[key] = cast(v);
       this.sync();
     });
-    this.groups = groupPanel({
-      state,
-      onNames: (names) => {
-        names.forEach((n, i) => {
-          state.names[i] = n;
-          this.nameInputs[i].querySelector('input').value = n;
-        });
-        if (names.length) state.shooterCount = names.length;
-        this.sync();
-      }
-    });
-    pick('shooterChooser', 'n', 'shooterCount');
+    const fillNames = this.fillNames = (names) => {
+      names.forEach((n, i) => {
+        state.names[i] = cleanName(n);
+        this.nameInputs[i].querySelector('input').value = state.names[i];
+      });
+      if (names.length) state.shooterCount = names.length;
+      this.sync();
+    };
+    this.groups = groupPanel({ state, onNames: fillNames });
+    this.registration = registrationPanel({ onNames: fillNames, shiftSize: () => this.shiftSize, onChange: () => this._renderSteps() });
+    // Maiņas lielums ir vadītāja izvēle; nepilna pēdējā maiņa to nemaina.
+    this.shiftSize = state.shooterCount;
+    onChoice('shooterChooser', 'n', (v) => { audio.click(); state.shooterCount = Number(v); this.shiftSize = state.shooterCount; this.sync(); });
     pick('cameraChooser', 'n', 'cameraCount');
+    // Jauna noteikšanas vai pozīciju izvēle atceļ logos agrāk mainīto.
+    el('setupModeSeg').addEventListener('click', () => { state.windowModes = []; this.onChange(); });
+    for (const id of ['shooterChooser', 'cameraChooser']) el(id).addEventListener('click', () => { state.windowTargets = []; state.windowCameras = []; this.onChange(); });
     onChoice('setupShotPresets', 'n', (v) => { audio.click(); this.setShots(Number(v)); });
     pick('setupModeSeg', 'm', 'detectionMode', String);
     pick('setupCamProfileSeg', 'p', 'cameraProfile', String);
@@ -108,20 +120,6 @@ export class Menu {
     this.sync();
   }
 
-  // Atzīmē un atgriež pirmo logu, kuram trūkst vārda un uzvārda; -1, ja netrūkst.
-  checkNames() {
-    let first = -1;
-    this.nameInputs.forEach((row, i) => {
-      const input = row.querySelector('input');
-      const missing = i < this.state.shooterCount && !isFullName(this.state.names[i]);
-      input.setAttribute('aria-invalid', String(missing));
-      if (missing && first < 0) first = i;
-    });
-    return first;
-  }
-
-  focusName(i) { this.nameInputs[i].querySelector('input').focus(); }
-
   get safetyDone() { return [...el('safetyChecks').querySelectorAll('input')].every((x) => x.checked); }
   get safetyCount() { return [...el('safetyChecks').querySelectorAll('input')].filter((x) => x.checked).length; }
   resetSafety() {
@@ -139,14 +137,22 @@ export class Menu {
     this.sync();
   }
 
-  _renderSteps() {
+  _summaries() {
     const s = this.state;
-    const sub = {
+    const data = loadPeople();
+    const present = data.list.filter((p) => !p.past && !p.left).length;
+    return {
       exercise: this._exerciseName(),
-      shooters: t('prep.people', { n: s.shooterCount }),
+      shooters: t('prep.lanes', { n: s.shooterCount }),
       equip: `${s.cameraCount} · ${t(s.cameraProfile === 'ir' ? 'cams.irShort' : 'cams.webShort')}`,
-      safety: t('prep.confirmed', { n: this.safetyCount, of: 4 })
+      form: data.options.register ? data.group || t('prep.noGroup') : t('prep.noForm'),
+      safety: t('prep.confirmed', { n: this.safetyCount, of: 4 }),
+      list: t('prep.people', { n: data.options.register ? present : s.names.slice(0, s.shooterCount).filter(Boolean).length })
     };
+  }
+
+  _renderSteps() {
+    const sub = this._summaries();
     el('prepSteps').replaceChildren(...STEPS.map((step, i) => {
       const b = document.createElement('button');
       b.type = 'button';
@@ -158,6 +164,19 @@ export class Menu {
       if (step === 'safety' && !this.safetyDone) small.className = 'pending';
       b.append(no, name, small);
       return b;
+    }));
+    // Pēdējā posmā viss izvēlētais vienuviet, lai neko nepalaiž garām; katra rinda ved uz savu posmu.
+    el('prepSummary').replaceChildren(...STEPS.slice(0, -1).map((step) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.dataset.goto = step;
+      const name = document.createElement('span'); name.textContent = t(`prep.${step}`);
+      const value = document.createElement('b'); value.textContent = sub[step];
+      if (step === 'safety' && !this.safetyDone) value.className = 'pending';
+      b.append(name, value);
+      const li = document.createElement('li');
+      li.append(b);
+      return li;
     }));
   }
 
@@ -171,6 +190,7 @@ export class Menu {
     const s = this.state;
     markChoice(el('shooterChooser'), 'n', s.shooterCount);
     this.groups.draw();
+    this.registration.draw();
     markChoice(el('cameraChooser'), 'n', s.cameraCount);
     markChoice(el('setupShotPresets'), 'n', s.shotCount);
     markChoice(el('setupModeSeg'), 'm', s.detectionMode);
@@ -216,6 +236,7 @@ export class Menu {
         this.state.names[i] = cleanName(input.value);
         if (input.getAttribute('aria-invalid') === 'true' && isFullName(input.value)) input.setAttribute('aria-invalid', 'false');
         this._renderRoster();
+        this._renderSteps();
         this.onChange();
       });
       input.addEventListener('blur', () => { input.value = this.state.names[i] || ''; });
@@ -260,6 +281,7 @@ export class Menu {
       sel.addEventListener('change', () => {
         audio.click();
         s.deviceIds[i] = sel.value;
+        s.windowCameras = []; // jaunā izvēle ir svarīgāka par logos agrāk izvēlēto
         this._renderRoster();
         this.onChange();
       });

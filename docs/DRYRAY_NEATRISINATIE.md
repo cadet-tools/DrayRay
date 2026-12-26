@@ -4,6 +4,8 @@ Viens saraksts visam, kas atlikts vai gaida Jāni. Posmos 0.14.0–0.17.0 K1–K
 
 **Fiziskā simulatora gatavība nav apstiprināta**, kamēr nav veikta aprobācija ar īstu kameru, mērķi un lāzeru. Izglītības režīms no tā nav atkarīgs, bet arī tas vēl nav izmēģināts ar īstu tāfeli vai skolēniem.
 
+Vēlāko darbu atvērtie punkti (2026-12-26): [aprobācijas reģistrs](uzdevumi/03_aprobacija_2026-12-25.md) un [plāna sadaļa „Zari un PR”](DRYRAY_PLANS.md#zari-un-pr). Atsevišķos zaros ir arī savi šī saraksta papildinājumi (trāpījumi ap mērķi, vingrinājumi, mērķi, projektors), kas šeit nonāks ar apvienošanu.
+
 ## Stāvoklis pēc 0.23.1 (2026-12-24)
 
 Jānis datorā un telefonā saskarni atzina par pieņemamu. Tā **nav** fiziskā simulatora apstiprināšana.
@@ -91,9 +93,10 @@ Lai saskarne nemaldinātu, K5 un K6 izvēles ir cilnē „Papildu” ar piezīmi
 | L7 | Izglītības režīms: vecums, ierīces, rezultātu glabāšana ([jautājumi I-1 līdz I-3](DRYRAY_IZGLITIBA.md)). Zīmols atbildēts |
 | L9 | Atbildēts: pieslēgšanās ar Google. Vajag Jāņa izveidotu OAuth klientu ([soļi](DRYRAY_ARCHITECTURE.md), 9. sadaļa); pēc tam jāpārbauda īsta pieslēgšanās, arī iPhone Safari |
 | L10 | [Piekļuves līmeņi](arhivs/DRYRAY_PIEKLUVE.md), cenas un licences veids |
-| L11 | Atbalsta saziņas adrese, datu pārzinis un rekvizīti privātuma politikai un noteikumiem; juridiskā pārbaude |
+| L11 | Saziņa: cadet.latvia@gmail.com. Vēl vajag: juridiskā persona (datu pārzinis un autortiesību īpašnieks), rekvizīti, juridiskā pārbaude |
 | L12 | Vai izglītības sadaļu (`#/izglitiba`) vēlāk izņemt pavisam? |
 | L13 | Nozares izpētes materiāli un RouteMaster, RouteCheck, E-VAM dokumentācija repozitorijā nav. Vai tos pievienot? |
 | L8 | Kura interaktīvā tāfele un pārlūks būs pirmajā izmēģinājumā? No tā atkarīgs, ko pārbaudīt vispirms |
 | L14 | Testa vidē ar īstu kameru pirmā pārbaude nav izturēta (skat. augstāk); lāzeru tajā vēl nevarēja pārbaudīt. Repozitoriju pagaidām neprivatizē (Jānis, 2026-12-23) |
 | L15 | Repozitorija privatizēšana: Jānis, pēc [pārbaužu saraksta](DRYRAY_CLOUDFLARE.md) |
+| L16 | Grupas analīzes sliekšņi un iemeslu secība (0.39.0) izvēlēti bez īstiem šaušanas datiem; jāpārbauda praksē ar vadītāju |

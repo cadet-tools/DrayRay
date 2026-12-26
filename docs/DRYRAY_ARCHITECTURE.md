@@ -119,6 +119,7 @@ access/entitlements.js (noteikumi; programma vēl neizmanto) → vēlāk: server
 ## Vēsture un tabula (0.22.0)
 
 - `results.js` glabā sērijas pārlūka `localStorage` (`dryray_results_v1`) bez vārdiem; jauns neobligāts lauks `distance` (metri).
+- `flow/lanes.js` nosaka, vai pozīcijā drīkst sākt sēriju (brīva, izsaukts, gaida, atvienojies), un rāda to mērķa logā; sēriju aptur, ja dalībnieks pazūd. Vairāki telefoni kā kameras: `flow/connect.js` (savienojumi un nosaukumi) un `camera.js` (kameru saraksts).
 - `flow/history.js` rāda vēsturi adresēs `#/progress` un `#/rezultati`; `flow/rounds.js` rāda vairāku dalībnieku tabulu. Abi tikai lasa datus, punktus neskaita.
 - „Pielāgojas…” rāda, kamēr notiek auto kalibrācija vai mērķis tiek pārrēķināts.
 
@@ -137,3 +138,15 @@ Jāņa prasība, 2026-12-25: jaunus mērķus un vingrinājumus var pievienot vē
 - Tos pašus mērķu datus lieto drukai, punktu skaitīšanai un projektoram.
 - Ja idejai pietrūkst noteikuma vai zonas veida, to pievieno kā jaunu veidu; esošie paliek, kā bija.
 - Nepazīstamu vērtību noraida ar paziņojumu ([05. uzdevums](uzdevumi/05_vingrinajumi_duelji.md)).
+
+## Rezultātu ekrāns (0.38.0)
+
+`app/results.html` ir tukša lapa ar stiliem (`css/scoreboard.css`); to zīmē galvenais logs (`src/flow/scoreboard.js`), programmu otrreiz neielādējot. Rindu un dalībniekus tikai lasa (`queue.js`, `data/people.js`). Pabeigtās sērijas un dalībnieku numurus glabā pats (`dryray_scoreboard_v1`, `dryray_numbers_v1`); ja rezultātu glabāšana privātumā izslēgta, sērijas ir tikai atmiņā, un „Dzēst rezultātus” dzēš arī tās. Numuru telefonam sūta nodarbības ziņas laukā `no`.
+
+## Apmācība un grupas analīze (0.39.0)
+
+`app/src/analysis/group.js` ir tīra funkcija: no trāpījumu koordinātēm (un laikiem, ja ir) nosaka grupas formu, virzienu un iespējamos iemeslus. `view.js` to rāda rezultātā. Punktu skaitīšanu un uztveršanu tā neietekmē. `app/src/course/` ir apmācības soļi (`course.js`) un pašu zīmējumi (`art.js`). Dalībnieka telefonā apmācības beigās sūta to pašu drošības apstiprinājumu kā agrāk; protokols nav mainīts.
+
+## Izstrādātāja režīms (0.42.0)
+
+`src/dev/log.js` ielādējas pirms `app.js` un, tikai ieslēgtā režīmā, vēro lapu (klikšķi, dialogi, ekrāni, paziņojumi, jauni logi, kamera, kļūdas); programmas un uztveršanas uzvedību nemaina. `dev.html` + `src/dev/panel.js` lasa žurnālu no pārlūka krātuves (`dryray_devlog_v1`, līdz 1500 ierakstiem). Nekas netiek sūtīts.

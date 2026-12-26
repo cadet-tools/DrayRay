@@ -16,7 +16,7 @@ const utf8 = (s) => new TextEncoder().encode(s);
 
 export const newSecret = () => b64(crypto.getRandomValues(new Uint8Array(32)));
 
-async function keys(secret) {
+export async function keys(secret) {
   if (!/^[A-Za-z0-9_-]{43}$/.test(secret)) throw new PairingError('bad-code');
   const raw = unb64(secret);
   const digest = async (label) => new Uint8Array(await crypto.subtle.digest('SHA-256', new Uint8Array([...utf8(label), ...raw])));

@@ -56,7 +56,7 @@ const G = {
     await L.pane(p, 'shots');
     const path = [];
     while (await p.isVisible('#nextBtn')) { await p.click('#nextBtn'); if (await p.$eval('#safetyDlg', (e) => e.open)) await p.click('#safetyOk'); path.push(await text(p, '#prepCount')); }
-    ok('„Tālāk” iziet visus soļus un beidzas pie pēdējā', path.join() === 'Solis 2 no 4,Solis 3 no 4,Solis 4 no 4', path);
+    ok('„Tālāk” iziet visus soļus un beidzas pie pēdējā', path.join() === 'Solis 2 no 6,Solis 3 no 6,Solis 4 no 6,Solis 5 no 6,Solis 6 no 6', path);
     await L.pane(p, 'shots'); await p.fill('#setupShotCustom', '7'); await p.press('#setupShotCustom', 'Enter');
     await L.pane(p, 'mode'); await p.click('#setupModeSeg [data-m="manual"]');
     await p.click('#cameraChooser [data-n="3"]');
@@ -68,7 +68,7 @@ const G = {
 
   async dalibnieki(b) {
     const p = await open(b, { sheets: 4 });
-    await L.pane(p, 'shooters');
+    await L.pane(p, 'names');
     await count(p, 4);
     await p.fill('#nameInputs input >> nth=0', '  Anna   Ozola '); await p.fill('#nameInputs input >> nth=1', '<img src=x onerror=alert(1)>'); await p.fill('#nameInputs input >> nth=2', 'Stop Kalns');
     ok('vārdi redzami sadalījumā', (await texts(p, '#assignPreview b')).slice(0, 3).join('|') === 'Anna Ozola|<img src=x onerror=alert(1)>|Stop Kalns', await texts(p, '#assignPreview b'));
@@ -87,7 +87,7 @@ const G = {
     ok('atsevišķs starts neietekmē citus', ph[1] === 'Šauj! 1/5' && ph[0] === 'Gatavs' && ph[2] === 'Gatavs', ph);
     ok('punkti, vidējais un šāvienu vietas', await p.$$eval('.shooter', (e) => { const s = e[1]; return ['.s-total', '.s-shots', '.s-last', '.s-best', '.s-avg'].map((q) => s.querySelector(q).textContent).join('|') + '|' + s.querySelectorAll('.chip').length + '|' + s.querySelectorAll('.chip.empty').length; }) === '10|1 / 5|10|10|10,0|5|4');
     ok('sērijā mērķi mainīt nevar', await p.$$eval('.target-select', (e) => e.map((x) => x.disabled).join()) === 'false,true,false,false');
-    await p.click('.start >> nth=1'); await phases(p, 'Pabeigts', false);
+    await p.click('.start >> nth=1'); await p.click('.finish-toggle >> nth=1'); await phases(p, 'Pabeigts', false);
     ok('beigās redzams šāvienu saraksts ar laiku', /Kopējais laiks: \d+,\d\d s/.test(await p.$$eval('.shot-catalog', (e) => e[1].innerText)));
     // Mērķa un kameras detaļas.
     await p.click('.details-toggle >> nth=0');
@@ -111,7 +111,7 @@ const G = {
 
   async iestatijumi(b) {
     const p = await open(b);
-    await L.pane(p, 'shooters');
+    await L.pane(p, 'names');
     await p.fill('#nameInputs input >> nth=0', 'Anna Ozola');
     await go(p, 1); await phases(p, '^Gatavs');
     await p.click('#settingsToggle');
@@ -162,8 +162,8 @@ const G = {
     await p.click('#restartAllBtn'); await p.click('#confirmCancel'); ok('restarts atcelts, rezultāts paliek', await text(p, '.phase') === 'Šauj! 1/5');
     await p.keyboard.press('r'); ok('arī taustiņš R prasa apstiprinājumu', await p.isVisible('#confirmDlg'));
     await p.click('#confirmOk'); await phases(p, '^Gatavs'); ok('apstiprināts restarts sāk no nulles', await text(p, '.s-shots') === '0 / 5');
-    await live(p); await shot(p); await p.click('#stopAllBtn'); await phases(p, 'Pabeigts');
-    ok('pārtraucot rezultāts paliek un tiek paziņots', await text(p, '.s-total') === '10' && /pārtraukta/.test(await text(p, '#toasts')));
+    await live(p); await shot(p); await L.stop(p, '#stopAllBtn'); await phases(p, 'Pabeigts');
+    ok('pārtraucot rezultāts paliek un tiek paziņots', await text(p, '.s-total') === '10' && /apturēta/.test(await text(p, '#toasts')));
     await p.click('#restartAllBtn'); await phases(p, '^Gatavs'); ok('pabeigtu sēriju restartē bez jautājuma', !(await p.isVisible('#confirmDlg')));
     await p.click('#backBtn'); ok('bez sērijas izvēlnē atgriežas uzreiz', await p.isVisible('#setup'));
     ok('kameras izslēgtas', await p.evaluate(() => window.__sim.streams.every((s) => s.getTracks().every((t) => t.readyState === 'ended'))));
@@ -180,7 +180,7 @@ const G = {
     ok('bez sērijas „Pauze” un „Pārtraukt” nav pieejamas', await p.isDisabled('#pauseAllBtn') && await p.isDisabled('#stopAllBtn'));
     await p.click('#startAllBtn'); ok('daļējs starts tiek paskaidrots', /Sāk 2 no 3/.test(await text(p, '#toasts')), await text(p, '#toasts'));
     await phases(p, 'Šauj', false); ok('trešais nesāk', (await texts(p, '.phase'))[2] === 'Mērķis nav atrasts');
-    await p.click('.start >> nth=0'); await p.waitForTimeout(200);
+    await p.click('.start >> nth=0'); await p.click('.finish-toggle >> nth=0'); await p.waitForTimeout(200);
     ok('statuss skaita pabeigušos', /Pabeiguši 1 no 3/.test(await text(p, '#appStatus')), await text(p, '#appStatus'));
     await p.context().close();
     const q = await open(b); await q.evaluate(() => window.__sim.load([], [])); await go(q, 1); await q.waitForTimeout(900);
@@ -192,7 +192,7 @@ const G = {
     await z.evaluate(() => { const g = navigator.mediaDevices.getUserMedia; navigator.mediaDevices.getUserMedia = async (k) => { await new Promise((r) => setTimeout(r, 1500)); return g(k); }; });
     await go(z, 2); await z.waitForTimeout(300);
     ok('kamēr kamera slēdzas, nav veco logu', !(await z.$$('.shooter')).length && await text(z, '#appStatus') === 'Ieslēdz kameras…', await text(z, '#appStatus'));
-    ok('kamēr kamera slēdzas, vadība nav pieejama', await z.$$eval('.global-controls button', (e) => e.every((x) => x.disabled)));
+    ok('kamēr kamera slēdzas, vadība nav pieejama', await z.$$eval('.global-controls button', (e) => e.every((x) => x.disabled)), await z.$$eval('.global-controls button', (e) => e.map((x) => [x.id, x.disabled, x.className])));
     await z.keyboard.press('Space'); ok('taustiņš tad neko nesāk', !(await text(z, '#toasts')));
     await phases(z, '^Gatavs'); await live(z); ok('pēc ieslēgšanas treniņš sākas', (await texts(z, '.phase')).every((x) => /^Šauj/.test(x)));
     noErrors(z);
@@ -256,7 +256,7 @@ const G = {
           await go(p, n); await phases(p, '^(Gatavs|Ready)'); await see(`gatavs ${n}`);
           if (n === 4 || n === 1) {
             await p.click('#startAllBtn'); await phases(p, 'Šauj|Shoot'); await p.waitForTimeout(400); await shot(p, 0); await see(`sērija ${n}`);
-            await p.click('#stopAllBtn'); await p.waitForTimeout(150); await see(`beigas ${n}`);
+            await L.stop(p, '#stopAllBtn'); await p.waitForTimeout(150); await see(`beigas ${n}`);
           }
           if (n === 4) for (const t of ['series', 'camera', 'sound', 'advanced']) { if (!(await p.isVisible('#settingsPanel'))) await p.click('#settingsToggle'); await p.click(`#tab-${t}`); await see(`iestatījumi/${t}`); }
           if (n === 4) await p.click('#settingsClose');

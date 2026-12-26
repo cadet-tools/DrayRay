@@ -56,14 +56,14 @@ button,select,input{font:inherit;color:inherit}
 .boot{max-width:520px;margin:20vh auto;padding:0 20px;font-size:16px;color:var(--muted)}
 
 /* ---------- Nošķelto stūru forma (no D3) ---------- */
-button,.btn-link,.detail,.dialog,.toast{
+button,summary.sum-btn,.btn-link,.detail,.dialog,.toast{
   --cut:8px;--edge:var(--line-2);--fill:var(--surface);--w:1px;
   --shape:polygon(var(--cut) 0,calc(100% - var(--cut)) 0,100% var(--cut),100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,var(--cut) 100%,0 calc(100% - var(--cut)),0 var(--cut));
   position:relative;isolation:isolate;
 }
-button::before,button::after,.btn-link::before,.btn-link::after,.detail::before,.detail::after,.dialog::before,.dialog::after,.toast::before,.toast::after{
+button::before,button::after,summary.sum-btn::before,summary.sum-btn::after,.btn-link::before,.btn-link::after,.detail::before,.detail::after,.dialog::before,.dialog::after,.toast::before,.toast::after{
   content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;background:var(--edge);clip-path:var(--shape)}
-button::after,.btn-link::after,.detail::after,.dialog::after,.toast::after{inset:var(--w);z-index:-1;background:var(--fill)}
+button::after,summary.sum-btn::after,.btn-link::after,.detail::after,.dialog::after,.toast::after{inset:var(--w);z-index:-1;background:var(--fill)}
 
 /* ---------- Pogas ---------- */
 button{
@@ -315,6 +315,7 @@ textarea::placeholder{color:#8b9694}
 .stat span{display:block;color:var(--muted);font-size:13px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .stat b{display:block;font:500 20px/1.25 var(--display);white-space:nowrap;font-variant-numeric:tabular-nums}
 .stat--total b{font-size:34px;font-weight:600;line-height:1.1}
+.s-total[data-max]::after{content:attr(data-max);color:var(--muted);font-size:max(13px,.45em);font-weight:500}
 .shot-strip{flex:none;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
 .chip{flex:1 0 26px;max-width:44px;height:26px;display:grid;place-items:center;background:var(--surface-2);font:500 15px/1 var(--display)}
 .chip.empty{background:none;border:1px solid var(--line)}

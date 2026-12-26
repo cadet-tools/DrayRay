@@ -55,13 +55,20 @@ const start = (p) => p.evaluate(() => {
   document.querySelector('#launchBtn').click();
 });
 // Viena vadītāja sagatavošanas lapa (tiešā adrese); vingrinājums un šāvienu skaits ir vedņa pirmajā solī.
-const PANE = { shooters: 'dalibnieki', shots: 'nodarbiba', mode: 'aprikojums', cameras: 'aprikojums' };
+const PANE = { shooters: 'nodarbiba', names: 'dalibnieki', shots: 'nodarbiba', mode: 'aprikojums', cameras: 'aprikojums' };
 const pane = async (p, name) => {
   await p.evaluate((h) => { location.hash = h; }, `#/${PANE[name]}`);
   // Vednī jau esot, adrese nemainās: atgriežas uz pirmo soli.
-  if (name === 'shots') await p.evaluate(() => document.querySelector('#prepSteps [data-step=exercise]')?.click());
-  await p.waitForSelector(`#prep [data-pane="${{ shooters: 'shooters', shots: 'exercise', mode: 'equip', cameras: 'equip' }[name]}"]:not(.hidden)`);
+  const step = { shooters: 'shooters', shots: 'exercise' }[name];
+  if (step) await p.evaluate((s) => document.querySelector(`#prepSteps [data-step=${s}]`)?.click(), step);
+  await p.waitForSelector(`#prep [data-pane="${{ shooters: 'shooters', names: 'list', shots: 'exercise', mode: 'equip', cameras: 'equip' }[name]}"]:not(.hidden)`);
 };
 const lang = (p, l) => p.evaluate((x) => document.querySelector(`[data-lang-set="${x}"]`).click(), l);
 
-module.exports = { skipCalib, launch, ctx, sheets, cvp, enter, start, lang, pane };
+// „Pārtraukt” sēriju aptur (to var turpināt); otrs spiediens pabeidz.
+const stop = async (p, id) => {
+  await p.click(id);
+  if (await p.evaluate(() => !!document.querySelector('.finish-toggle:not(.hidden)'))) await p.click(id);
+};
+
+module.exports = { stop, skipCalib, launch, ctx, sheets, cvp, enter, start, lang, pane };
