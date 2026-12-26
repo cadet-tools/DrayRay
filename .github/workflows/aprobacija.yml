@@ -1,0 +1,40 @@
+name: DRYRAY 0.46.1 izolētās pārbaudes
+on:
+  push:
+    branches: [codex/v0461-testi]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: tests/audits
+    env:
+      CHROME: /usr/bin/google-chrome
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts
+      - name: Aprobācijas skati
+        run: node dizaina-aprobacija.cjs
+      - name: Vizuālā matrica
+        if: success() || failure()
+        run: node vizualais.cjs
+      - name: Regresijas pārbaudes
+        if: success() || failure()
+        run: npm test
+      - name: Ekrānuzņēmumi
+        if: success() || failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: dizains
+          path: |
+            tests/audits/shots/aprobacija-*/*.png
+            tests/audits/shots/visual-*/*.png
+          retention-days: 2

@@ -1,5 +1,6 @@
 // Dalībnieka telefons nodarbībā: anketa, gaidīšana, klātbūtne, apstiprinājums, vieta, sērija un noslēgums.
 // Telefons atceras savu pieteikumu, tāpēc pēc pārlādes vai pārtrūkuma dati nav jāraksta vēlreiz.
+import { scannerPreviewButton } from './scanner.js';
 import { courseView } from '../course/course.js';
 import { historyView } from './history.js';
 import { addResult } from '../results.js';
@@ -346,7 +347,7 @@ const SCREENS = {
   complete: () => [mark('check', 'ok'), text('me.complete', 'h1'), text('me.stillOn', 'span', { class: 'reg-chip wait' }), ...who()],
   rejected: () => [mark('shield', 'wait'), text('me.rejected', 'h1'), ...who(), button('common.close', close, 'p-wide')],
   finished: () => [mark('check', 'ok pop'), text('me.finished', 'h1'), h('p', { class: 'p-name' }, fullName()),
-    rows(['me.group', me.group || extras()], ['me.taking', t('me.confirmed')]), button('me.newLesson', toCode, 'go p-wide'), button('common.close', close, 'p-wide')]
+    rows(['me.group', me.group || extras()], ['me.taking', t('me.confirmed')]), button('me.newLesson', toCode, 'go p-wide'), scannerPreviewButton(), button('common.close', close, 'p-wide')]
 };
 
 // „Beigt dalību” ar apstiprinājumu. Logs ir ārpus ekrāna satura, tāpēc pārzīmēšana to neaizver.
@@ -412,7 +413,7 @@ function lessonScreen() {
   }
   if (lesson?.step === 'complete' || (lesson?.step === 'finished' && me.saved?.length)) {
     const again = lesson.step === 'complete' && live ? button('me.joinAgain', tell('again', 'approved'), 'go p-wide') : null;
-    const foot = lesson.step === 'finished' ? h('div', {}, button('me.newLesson', toCode, 'go p-wide'), button('common.close', close, 'p-wide')) : null;
+    const foot = lesson.step === 'finished' ? h('div', {}, button('me.newLesson', toCode, 'go p-wide'), scannerPreviewButton(), button('common.close', close, 'p-wide')) : null;
     return historyScreen(foot, again, connection);
   }
   if (lesson?.step !== 'safety') course = null;
@@ -438,7 +439,7 @@ function lessonScreen() {
 function doneScreen() {
   const told = { yes: 'me.doneTold', sending: 'me.doneSending', failed: 'me.doneFailed' }[ended?.told];
   return participantShell([h('div', { class: 'p-center' }, mark('check', 'ok pop'), text('me.done', 'h1'), ended?.name ? h('p', { class: 'p-name' }, ended.name) : null,
-    told ? text(told) : null, text('me.doneData', 'p', { class: 'p-extra' }), button('me.newLesson', toCode, 'go p-wide'), button('common.close', close, 'p-wide'))]);
+    told ? text(told) : null, text('me.doneData', 'p', { class: 'p-extra' }), button('me.newLesson', toCode, 'go p-wide'), scannerPreviewButton(), button('common.close', close, 'p-wide'))]);
 }
 
 function formScreen() {
@@ -508,7 +509,7 @@ function codeScreen() {
     if (step === 'joined' && !link) join();
     changed();
   };
-  return participantShell([h('div', { class: 'p-center' }, mark('phone'), text('me.codeTitle', 'h1'), text('me.codeHint', 'p'), form, button('common.close', back, 'p-wide'))]);
+  return participantShell([h('div', { class: 'p-center' }, mark('phone'), text('me.codeTitle', 'h1'), text('me.codeHint', 'p'), form, scannerPreviewButton(), button('common.close', back, 'p-wide'))]);
 }
 
 let resumed = false;
@@ -522,7 +523,7 @@ export function participantView() {
   if (step === 'code') return box(codeScreen());
   if (step === 'done') return box(doneScreen());
   if (step === 'sending') return box(participantShell([h('div', { class: 'p-center' }, mark('sync', 'sync'), text('me.connecting', 'h1'), status('reg.sending'))]));
-  if (step === 'gone') return box(participantShell([h('div', { class: 'p-center' }, ...troubleScreen('inactive', button('me.newLesson', toCode, 'go p-wide'), button('common.close', close, 'p-wide')))]));
+  if (step === 'gone') return box(participantShell([h('div', { class: 'p-center' }, ...troubleScreen('inactive', button('me.newLesson', toCode, 'go p-wide'), scannerPreviewButton(), button('common.close', close, 'p-wide')))]));
   if (step === 'joined') return box(lessonScreen());
   return box(formScreen());
 }

@@ -139,7 +139,8 @@ export class Shooter {
             <span class="lh-peak"></span>
             <span class="lh-bg"></span>
           </div>
-          <div class="details hidden">
+          <dialog class="details hidden" data-i18n-attr="aria-label:win.details">
+            <div class="details-head"><strong data-i18n="win.details"></strong><button class="details-close icon" type="button" data-i18n-attr="aria-label:common.close">${icon('close')}</button></div>
             <label class="field"><span data-i18n="win.target"></span><select class="target-select"></select></label>
             <label class="field camera-field"><span data-i18n="win.camera"></span><select class="camera-select"></select></label>
             <button class="phone-add" type="button" data-i18n="conn.addCamera"></button>
@@ -147,7 +148,7 @@ export class Shooter {
             <div class="field"><span data-i18n="win.motion"></span><button class="trace-toggle" type="button"></button></div>
             <dl><dt data-i18n="win.camera"></dt><dd class="cam-name"></dd><dt data-i18n="win.codes"></dt><dd class="codes"></dd></dl>
             <p class="hint locked-note hidden" data-i18n="win.locked"></p>
-          </div>
+          </dialog>
         </div>
         <div class="side">
           <div class="scoreboard">
@@ -250,6 +251,18 @@ export class Shooter {
 
   _toggleDetails(open = this.detailsEl.classList.contains('hidden')) {
     this.detailsEl.classList.toggle('hidden', !open);
+    const panel = this.detailsEl;
+    const notice = this.root.querySelector('.lane-note');
+    if (open) {
+      // Paziņojumu saglabā dokumenta plūsmā virs iestatījumiem.
+      panel.querySelector('.details-head').after(notice);
+      if (document.documentElement.classList.contains('phone')) panel.showModal();
+      else panel.show();
+      panel.scrollTop = 0;
+    } else {
+      panel.close();
+      this.canvas.after(notice);
+    }
     this.detailsBtn.classList.toggle('on', open);
     this.detailsBtn.setAttribute('aria-expanded', String(open));
     this._fillCameras();
@@ -271,6 +284,14 @@ export class Shooter {
     // Atskaņošanu zīmē flow/groupLive.js virs rezultāta attēla.
     this.replayBtn.addEventListener('click', () => { this.audio.click(); this.replaying = !this.replaying; });
     this.restartBtn.addEventListener('click', () => { this.audio.click(); this._requestRestart(); });
+    this.detailsEl.querySelector('.details-close').addEventListener('click', () => {
+      this._toggleDetails(false);
+      this.detailsBtn.focus();
+    });
+    this.detailsEl.addEventListener('cancel', (event) => {
+      event.preventDefault();
+      this._toggleDetails(false);
+    });
     this.detailsBtn.addEventListener('click', () => { this.audio.click(); this._toggleDetails(); });
     this.modeBtn.addEventListener('click', () => { this.audio.click(); this.toggleMode(); this.onWindowChoice?.('mode', this.mode); });
     // Aizver „Mērķis un kamera” ar Esc un atgriež fokusu pogai.

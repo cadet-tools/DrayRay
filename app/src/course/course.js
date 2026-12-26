@@ -31,7 +31,7 @@ function choice(options, correct, note, cls = '') {
   return [h('div', { class: `course-options ${cls}`.trim(), 'data-need': '1' }, ...buttons), result];
 }
 
-const law = (n, picture) => () => [kicker('course.law.of', { n }), h('p', { class: 'course-big', 'aria-hidden': 'true' }, String(n)), title(`course.law.${n}`), picture()];
+const law = (n, picture) => () => [kicker('course.law.of', { n }), h('div', { class: 'course-law' }, h('span', { class: 'course-big', 'aria-hidden': 'true' }, String(n)), title(`course.law.${n}`)), picture()];
 const symbol = (name) => () => fill(icon(name), 'symbol');
 
 function quiz() {
@@ -229,6 +229,7 @@ function commands() {
     else if (n !== 13 && n !== 14) nodes.push(line('p', `course.cmd.do${n}`, {}, { class: 'course-todo' }));
     if (n === 10) nodes.push(line('p', 'course.cmd.anyone', {}, { class: 'hint' }));
     box.replaceChildren(...nodes);
+    box.closest('.course-body')?.scrollTo(0, 0);
     if (n === COMMANDS) { box.dataset.done = '1'; queueMicrotask(() => box.dispatchEvent(new CustomEvent('course-done', { bubbles: true }))); }
     prev.disabled = n === 1;
     next.disabled = n === COMMANDS;
@@ -286,7 +287,7 @@ export function courseView({ onDone = null, start = 0, onStep = null } = {}) {
   // Solim jāietilpst ekrānā bez ritināšanas: zīmējumi saraujas paši, garāku tekstu nedaudz samazina.
   const fit = () => {
     if (!node.isConnected) return;
-    if (!node.closest('.p-body')) node.style.height = `${Math.max(460, window.innerHeight - node.getBoundingClientRect().top - window.scrollY - 8)}px`;
+    if (!node.closest('.p-body')) node.style.height = `${Math.max(250, window.innerHeight - node.getBoundingClientRect().top - window.scrollY - 8)}px`;
     body.style.zoom = '';
     for (let z = 0.97; body.scrollHeight > body.clientHeight + 1 && z >= 0.78; z -= 0.03) body.style.zoom = String(z);
   };
@@ -302,7 +303,12 @@ export function courseView({ onDone = null, start = 0, onStep = null } = {}) {
     back.disabled = at === 0;
     check();
     nodes.start?.();
-    requestAnimationFrame(fit);
+    body.scrollTop = 0;
+    requestAnimationFrame(() => {
+      fit();
+      body.scrollTop = 0;
+      if (node.isConnected) node.scrollIntoView({ block: 'start', behavior: 'instant' });
+    });
   };
   back.addEventListener('click', () => { at -= 1; show(); });
   next.addEventListener('click', () => {
