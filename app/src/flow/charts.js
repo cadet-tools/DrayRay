@@ -21,10 +21,15 @@ function frame(title, max) {
   }
   const note = h('p', { class: 'chart-note' }, t('hist.tap'));
   // Trāpījuma laukums ir platāks par pašu zīmi.
+  const cursor = node('line', { class: 'chart-cursor', y1: TOP, y2: H - BOTTOM, 'aria-hidden': 'true' });
   const hit = (x, width, text) => {
     const r = node('rect', { x, y: TOP, width, height: H - TOP - BOTTOM, class: 'hit' });
     r.append(node('title', {}, text));
-    const show = () => { note.textContent = text; };
+    const show = () => {
+      note.textContent = text;
+      for (const attr of ['x1', 'x2']) cursor.setAttribute(attr, x + width / 2);
+      svg.append(cursor);
+    };
     r.addEventListener('click', show);
     r.addEventListener('pointerenter', show);
     svg.append(r);

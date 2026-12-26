@@ -66,17 +66,20 @@ ${marks}</svg>`;
 // Mēlīte: plauksta cimdā uz roktura, rādītājpirksts uz mēlītes. Sarkanais punkts ir saskares vieta.
 export function finger(at) {
   const tip = { tip: 133, pad: 147, deep: 170 }[at];
-  const part = (d, w) => `<path d="${d}" fill="none" stroke="#0a0d0e" stroke-width="${w + 5}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#7d9096" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
   return `<svg viewBox="0 0 210 160" aria-hidden="true">${DEFS}
-<path fill="url(#a-steel)" d="M22 8 H206 V26 H178 L170 40 H30 Z"/><rect x="60" y="14" width="96" height="6" rx="3" fill="#0a0d0e"/>
-<path fill="url(#a-steel)" d="M64 40 H108 L88 150 Q86 158 76 156 L48 150 Q40 147 43 138 Z"/>
-<path fill="none" stroke="url(#a-steel)" stroke-width="6" d="M102 92 Q150 106 168 40"/>
-<path fill="none" stroke="#f6f8f7" stroke-width="8" stroke-linecap="round" d="M128 40 Q122 68 134 86"/>
-${part('M40 62 Q30 100 46 128', 30)}
-${part('M50 92 L96 98', 18)}${part('M46 112 L92 118', 18)}${part('M43 131 L86 137', 17)}
-${part(`M42 62 Q70 58 100 64 L${tip} 66`, 19)}
-<path stroke="#3f5056" stroke-width="2" stroke-linecap="round" d="M${tip - 22} 58 v16 M${tip - 50} 56 v16"/>
-<circle cx="126" cy="66" r="17" fill="url(#a-red)"/><circle cx="126" cy="66" r="6" fill="#e10600" stroke="#fff" stroke-width="1.5"/></svg>`;
+<path fill="url(#a-steel)" d="M12 9H202V29H188L180 39H21Z"/>
+<rect x="58" y="16" width="106" height="5" rx="2.5" fill="#162022"/>
+<path fill="#435257" d="M55 39H102L85 154L36 145Z"/>
+<path fill="none" stroke="#859698" stroke-width="6" d="M95 97H142Q177 97 180 38"/>
+<path fill="none" stroke="#f3f4f0" stroke-width="7" stroke-linecap="round" d="M128 40Q122 65 134 82"/>
+<g stroke="#402e29" stroke-linejoin="round" stroke-width="1.7">
+  <path fill="#c38f71" d="M3 83Q16 66 29 59Q43 48 62 52L91 56L80 139Q64 149 42 143L22 135L3 132"/>
+  <path fill="#e1ae8d" d="M35 80Q49 77 63 82L99 87C111 89 108 105 97 105L86 104C101 106 101 122 90 124L81 123C94 127 89 143 77 142L45 137Q34 134 38 122Q30 113 37 102Q26 93 35 80Z"/>
+  <path fill="none" stroke="#976349" d="M37 102Q47 98 86 104M38 122Q48 118 81 123"/>
+  <path fill="#edbc9c" d="M17 76C31 51 46 48 67 52L96 56L${tip-11} 55C${tip+4} 55 ${tip+4} 76 ${tip-10} 77L91 78Q77 76 64 77Q43 77 31 91"/>
+  <path fill="none" stroke="#b57f61" stroke-width="1.5" d="M64 54Q59 59 61 63M${tip-31} 57q-3 5 -1 9M65 85l-1 7M62 105l-1 7M58 124l-1 6"/>
+</g>
+<circle cx="126" cy="66" r="11" fill="url(#a-red)"/><circle cx="126" cy="66" r="5" fill="#e10600" stroke="#fff" stroke-width="1.5"/></svg>`;
 }
 
 // Tēmēkļu savietošana, kā materiālā: apaļais mērķeklis, grauds ar sargiem, grauda augša centrā.
@@ -145,14 +148,14 @@ export function trigger() {
   const blade = 'M232 30 C246 74 244 126 262 168 L276 172 C284 172 286 166 282 160 C266 124 266 74 268 30 Z';
   const ghost = (dx, label) => `<path class="trg-ghost ${label}" transform="skewX(0)" d="M232 30 C${246 - dx * 0.35} 74 ${244 - dx * 0.75} 126 ${262 - dx} 168 L${276 - dx} 172 C${284 - dx} 172 ${286 - dx} 166 ${282 - dx} 160 C${266 - dx * 0.75} 124 ${266 - dx * 0.3} 74 268 30 Z" fill="none" stroke="#93a7ad" stroke-width="2" stroke-dasharray="6 5"/>`;
   const x0 = 270, x1 = x0 - TRIGGER_SWING.slack, x2 = x0 - TRIGGER_SWING.shot;
-  return `<svg viewBox="0 0 360 236" aria-hidden="true">${DEFS}
-<path d="M40 30 H320 V6 H40 Z" fill="url(#a-steel)"/>
-<path d="M326 30 C332 140 300 204 220 204 C130 204 76 176 72 30" fill="none" stroke="#c98d12" stroke-width="20" stroke-linecap="round"/>
-<path d="M326 30 C332 140 300 204 220 204 C130 204 76 176 72 30" fill="none" stroke="#ffc53d" stroke-width="9" stroke-linecap="round"/>
+  return `<svg viewBox="32 0 406 268" aria-hidden="true">${DEFS}
+<path d="M46 30 H427 V6 H46 Z" fill="url(#a-steel)"/>
+<path d="M421 30 V143 Q421 213 353 213 H164 Q65 213 65 112 V30" fill="none" stroke="#46575b" stroke-width="13" stroke-linecap="round"/>
+<path d="M421 30 V143 Q421 213 353 213 H164 Q65 213 65 112 V30" fill="none" stroke="#aab9bc" stroke-width="4" stroke-linecap="round"/>
 ${ghost(TRIGGER_SWING.slack, 'one')}${ghost(TRIGGER_SWING.shot, 'two')}
 <path class="trg-blade" d="${blade}" fill="url(#a-metal)" stroke="#0a0d0e" stroke-width="3"/>
-<g stroke="#e10600" stroke-width="7" stroke-linecap="round" fill="none"><path d="M${x0 - 3} 184 H${x1 + 3}"/><path d="M${x1 - 5} 184 H${x2 + 3}"/></g>
-<g font-family="Oswald,sans-serif" font-size="20" fill="#f3f4f0" text-anchor="middle"><text class="trg-no one" x="${(x0 + x1) / 2}" y="232">1</text><text class="trg-no two" x="${(x1 + x2) / 2}" y="232">2</text></g>
+<g stroke="#35c486" stroke-width="4" stroke-linecap="round" fill="none"><path d="M${x0 - 3} 184 H${x1 + 3}"/><path d="M${x1 - 5} 184 H${x2 + 3}"/></g>
+<g font-family="Oswald,sans-serif" font-size="20" fill="#f3f4f0" text-anchor="middle"><text class="trg-no one" x="${(x0 + x1) / 2}" y="251">1</text><text class="trg-no two" x="${(x1 + x2) / 2}" y="251">2</text></g>
 <circle class="trg-flash" cx="${x2}" cy="120" r="34" fill="url(#a-red)"/></svg>`;
 }
 

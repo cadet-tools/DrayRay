@@ -2,6 +2,10 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
+## [0.46.1] – 2026-12-26
+
+V0.46.0 praktiskās aprobācijas dizaina labojumi. Kameras iestatījumi telefonā atveras dialogā, pozīcijas aizpilda rindu, mērķu priekšskatījums pielāgojas logam. Pārskatīta izvēlne, apmācība, grafika izvēles līnija un manuālā dalībnieka anketa. Sākumā zem valodas ir „Pievienoties nodarbībai”. QR skenera priekšskatījums atzīmēts „Izstrādē”, kameru neieslēdz. Visu punktu statuss [reģistrā](docs/DRYRAY_PLANS.md#jāņa-prasību-reģistrs).
+
 ## [0.46.0] – 2026-12-26
 
 Dizaina kandidāts Jāņa pārbaudei darba zarā. Vienādoti vadīklu izmēri, anketas, kartīšu atstarpes un soļu virsraksti. Īsos logos uzlabota rezultātu un izglītības uzdevumu redzamība. Pievienotas vizuālās pārbaudes abās valodās un attēli salīdzināšanai. Programmas loģika saglabāta. Izvietošana gaida atļauju.
