@@ -52,6 +52,7 @@
   <symbol id="ic-ammo" viewBox="0 0 24 24"><path d="M9 21V9c0-3 1.500-5 3-6 1.500 1 3 3 3 6v12zM9 17h6M3 3l18 18"/></symbol>
   <symbol id="ic-aimdown" viewBox="0 0 24 24"><path d="M3 12h11M10 8l4 4-4 4"/><circle cx="19" cy="12" r="3"/></symbol>
   <symbol id="ic-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="ic-exit" viewBox="0 0 24 24"><path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h9"/></symbol>
   <symbol id="ic-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
 </svg>
 
@@ -164,6 +165,14 @@
         <span class="hex-value" id="trainSub"></span>
       </button>
   </nav>
+    <!-- Telefonā šeit ir tas, kas datorā ir ekrānā „Kas trenējas?”. -->
+  <div class="phone-extra">
+    <p class="who-code"><a href="#/kods" data-i18n="who.code"></a></p>
+    <div class="lang" role="group" data-i18n-attr="aria-label:lang.label">
+      <button type="button" data-lang-set="lv" lang="lv">LV</button>
+      <button type="button" data-lang-set="en" lang="en">EN</button>
+    </div>
+  </div>
   </main>
   <main class="pane-view homewrap" data-view="instructor">
   <nav class="ring" id="homeInstr" data-i18n-attr="aria-label:home.nav">
@@ -222,19 +231,9 @@
       </div>
 
       <div class="pane" data-pane="shooters">
-        <h3 data-i18n="shooters.count"></h3>
-        <div class="choices" id="shooterChooser" role="group" data-i18n-attr="aria-label:shooters.count"><button type="button" data-n="1">1</button><button type="button" data-n="2">2</button><button type="button" data-n="3">3</button><button type="button" data-n="4">4</button></div>
-        <h3 data-i18n="shooters.names"></h3>
-        <div class="names" id="nameInputs"></div>
-        <p class="hint" data-i18n="shooters.hint"></p>
-        <h3 data-i18n="reg.title"></h3>
-        <div id="regBox"></div>
-        <h3 data-i18n="res.title"></h3>
-        <button type="button" id="resBtnSetup" data-i18n="res.open"></button>
-        <h3 data-i18n="grp.title"></h3>
-        <div id="groupBox"></div>
-        <h3 data-i18n="setup.roster"></h3>
-        <ol id="assignPreview" class="roster"></ol>
+        <h3 data-i18n="prep.laneCount"></h3>
+        <div class="choices" id="shooterChooser" role="group" data-i18n-attr="aria-label:prep.laneCount"><button type="button" data-n="1">1</button><button type="button" data-n="2">2</button><button type="button" data-n="3">3</button><button type="button" data-n="4">4</button></div>
+        <div id="regTurns" class="reg-box"></div>
       </div>
 
       <div class="pane" data-pane="equip">
@@ -255,6 +254,12 @@
         <h3 data-i18n="equip.sheets"></h3>
         <button type="button" id="printTargetsBtnSetup" data-i18n-attr="title:setup.printHint"><svg class="ic" aria-hidden="true"><use href="#ic-print"/></svg><span data-i18n="setup.print"></span></button>
         <p class="hint" data-i18n="equip.laser"></p>
+        <h3 data-i18n="setup.roster"></h3>
+        <ol id="assignPreview" class="roster"></ol>
+      </div>
+
+      <div class="pane" data-pane="form">
+        <div id="regForm" class="reg-box"></div>
       </div>
 
       <div class="pane" data-pane="safety">
@@ -266,6 +271,20 @@
         </ul>
         <p class="hint" data-i18n="safety.checksHint"></p>
         <button type="button" id="safetyAgain" data-i18n="safety.watch"></button>
+      </div>
+
+      <div class="pane" data-pane="list">
+        <ul id="prepSummary" class="prep-summary"></ul>
+        <div class="prep-links"><button type="button" data-goto="form" data-i18n="prep.toForm"></button><button type="button" data-goto="shooters" data-i18n="prep.toLanes"></button></div>
+        <h3 data-i18n="reg.title"></h3>
+        <div id="regBox"></div>
+        <h3 data-i18n="shooters.names"></h3>
+        <div class="names" id="nameInputs"></div>
+        <p class="hint" data-i18n="shooters.hint"></p>
+        <h3 data-i18n="grp.title"></h3>
+        <div id="groupBox"></div>
+        <h3 data-i18n="res.title"></h3>
+        <button type="button" id="resBtnSetup" data-i18n="res.open"></button>
       </div>
     </section>
     <div class="prep-foot">
@@ -512,8 +531,9 @@
     <div class="actions">
       <button id="printTargetsBtn" type="button" data-i18n-attr="title:setup.printHint"><svg class="ic" aria-hidden="true"><use href="#ic-print"/></svg><span data-i18n="bar.targets"></span></button>
       <button id="muteBtn" type="button" data-mute><svg class="ic" aria-hidden="true"><use href="#ic-sound"/></svg><span class="mute-label"></span></button>
+      <button id="phoneCamBtn" type="button" data-i18n-attr="title:conn.addCamera"><svg class="ic" aria-hidden="true"><use href="#ic-phone"/></svg><span data-i18n="conn.camShort"></span></button>
       <button id="resBtn" type="button" data-i18n-attr="title:res.title;aria-label:res.title"><svg class="ic" aria-hidden="true"><use href="#ic-screen"/></svg><span data-i18n="res.short"></span></button>
-      <button id="settingsToggle" type="button" aria-expanded="false" aria-controls="settingsPanel"><svg class="ic" aria-hidden="true"><use href="#ic-gear"/></svg><span data-i18n="bar.settings"></span></button>
+      <button id="settingsToggle" type="button" aria-expanded="false" aria-controls="settingsPanel" data-i18n-attr="title:bar.settings"><svg class="ic" aria-hidden="true"><use href="#ic-gear"/></svg><span data-i18n="bar.settings"></span></button>
       <button id="backBtn" type="button"><svg class="ic" aria-hidden="true"><use href="#ic-back"/></svg><span id="backLabel"></span></button>
     </div>
   </div>
@@ -681,13 +701,10 @@
 </div>
 
 <footer id="foot" class="foot">
-  <p class="foot-dev"><span data-i18n="foot.dev"></span> <a id="footDev"><img src="./assets/cadet-lv.png" alt="" width="338" height="80"></a></p>
-  <div class="foot-end">
-    <p id="footStatus"></p>
-    <p class="foot-app"><b>DRYRAY</b> <span class="app-version" id="appVersion"></span></p>
-    <p class="foot-notice" data-i18n="foot.notice"></p>
-    <a class="foot-link" href="#/privatums" data-route="privatums" data-i18n="nav.privatums"></a>
-  </div>
+  <a id="footDev"><img src="./assets/cadet-lv.png" alt="" width="338" height="80"></a>
+  <b>DRYRAY</b>
+  <span class="app-version" id="appVersion"></span>
+  <a class="foot-link" href="#/privatums" data-route="privatums" data-i18n="nav.privatums"></a>
 </footer>
 
 <div id="toasts" class="toasts" role="status" aria-live="polite" popover="manual"></div>

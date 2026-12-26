@@ -3,7 +3,7 @@
 import { analyseGroup } from '../analysis/group.js';
 import { TARGET_CONFIG } from '../config.js';
 import { icon } from '../dom.js';
-import { put } from '../i18n.js';
+import { put, putAttr } from '../i18n.js';
 import { h } from '../shell/dom.js';
 import * as art from './art.js';
 
@@ -74,13 +74,45 @@ function aiming() {
     card(line('p', 'course.aim.focus'), h('p', { class: 'course-legend' }, line('span', 'course.aim.front'), line('span', 'course.aim.rear'), line('span', 'course.aim.target')))];
 }
 
+// Dominējošās acs pārbaude kā animācija: abas acis, aizver kreiso, aizver labo. Piemērā dominē labā acs.
+const EYE_PHASES = ['both', 'left', 'right'];
 function eye() {
-  return [kicker('course.pbp', { n: 2 }), title('course.eye.title'), fill(icon('eye'), 'symbol'), card(h('ol', {}, ...count(3).map((n) => line('li', `course.eye.${n}`))))];
+  const view = fill(art.eyeView(), 'eye-view');
+  const top = drawing(art.eyeTop(), 'eye-top');
+  const scene = h('div', { class: 'eye-scene', 'data-closed': 'both', 'data-need': '1' }, view, top);
+  const note = h('p', { class: 'course-result', role: 'status' });
+  const seen = new Set();
+  let timer = 0, auto = true;
+  const set = (closed) => {
+    scene.dataset.closed = closed;
+    put(note, `course.eye.see.${closed}`);
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.eye === closed)));
+  };
+  const buttons = EYE_PHASES.map((k) => {
+    const b = line('button', `course.eye.btn.${k}`, {}, { type: 'button', 'data-eye': k });
+    b.addEventListener('click', () => {
+      auto = false;
+      clearInterval(timer);
+      set(k);
+      if (k !== 'both') seen.add(k);
+      if (seen.size === 2) { scene.dataset.done = '1'; scene.dispatchEvent(new CustomEvent('course-done', { bubbles: true })); }
+    });
+    return b;
+  });
+  set('both');
+  const nodes = [kicker('course.pbp', { n: 2 }), title('course.eye.title'), line('p', 'course.eye.how'), scene,
+    h('div', { class: 'eye-buttons', role: 'group' }, ...buttons), note, line('p', 'course.eye.rule', {}, { class: 'strong' })];
+  nodes.start = () => {
+    if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+    let i = 0;
+    timer = setInterval(() => { if (!scene.isConnected || !auto) { clearInterval(timer); return; } i = (i + 1) % EYE_PHASES.length; set(EYE_PHASES[i]); }, 2200);
+  };
+  return nodes;
 }
 
 // Elpošana: punkts iet pa līkni, pauzē lēnāk; jānospiež, kad tas ir sarkanajā posmā.
 function breathing() {
-  const picture = fill(art.breath());
+  const picture = fill(art.breath(), 'breath');
   const result = h('p', { class: 'course-result', role: 'status' });
   const fire = line('button', 'course.breath.fire', {}, { type: 'button', class: 'course-do' });
   const dot = picture.querySelector('.b-dot'), path = picture.querySelector('.b-wave');
@@ -98,7 +130,7 @@ function breathing() {
     last = now;
     if (x > 356) x = 4;
     const p = at(x);
-    dot.setAttribute('transform', `translate(${p.x - 229} ${p.y - 110})`);
+    dot.setAttribute('transform', `translate(${p.x - 229} ${p.y - art.BREATH_PAUSE_Y})`);
     requestAnimationFrame(frame);
   };
   const start = () => {
@@ -122,7 +154,7 @@ function breathing() {
 }
 
 function pause() {
-  return [kicker('course.pbp', { n: 3 }), title('course.breath.whyTitle'), fill(art.breath()), card(line('p', 'course.breath.why'), line('p', 'course.breath.comfort', {}, { class: 'strong' }))];
+  return [kicker('course.pbp', { n: 3 }), title('course.breath.whyTitle'), fill(art.breath(), 'breath'), card(line('p', 'course.breath.why'), line('p', 'course.breath.comfort', {}, { class: 'strong' }))];
 }
 
 function placement() {
@@ -130,30 +162,46 @@ function placement() {
   return [kicker('course.pbp', { n: 4 }), title('course.finger.title'), ...choice(options, 1, (i) => (i === 1 ? 'course.right' : 'course.wrong'), 'rows'), line('p', 'course.finger.lever', {}, { class: 'hint' })];
 }
 
-// Lēns nospiediens: jātur poga; vispirms brīvgājiens, tad šāviens pēc 3 sekundēm.
+// Mēlīte, ko var kustināt: vispirms izspiež brīvgājienu (1), tad lēni spiež šāviena fāzi (2), līdz šāviens.
+// Kustina ar pirkstu uz zīmējuma vai ar slīdni. Atlaista mēlīte atgriežas sākumā.
+const BREAK = 100, WALL = 35, SLOW_MS = 700;
 function press() {
-  const bar = h('i');
+  const picture = fill(art.trigger(), 'trg');
+  const blade = picture.querySelector('.trg-blade');
+  const range = h('input', { type: 'range', min: '0', max: String(BREAK), value: '0', class: 'trg-range', 'data-need': '1' });
+  putAttr(range, 'aria-label', 'course.press.slider');
   const result = h('p', { class: 'course-result', role: 'status' });
-  const b = line('button', 'course.press.hold', {}, { type: 'button', class: 'course-do', 'data-need': '1' });
-  let from = 0;
-  const frame = () => {
-    if (!from) return;
-    const part = Math.min(1, (performance.now() - from) / 3000);
-    bar.style.width = `${part * 100}%`;
-    if (part < 1) { requestAnimationFrame(frame); return; }
-    from = 0;
-    put(result, 'course.press.shot');
-    b.dataset.done = '1';
-    b.dispatchEvent(new CustomEvent('course-done', { bubbles: true }));
+  const area = h('div', { class: 'trg-area' }, picture);
+  let wallAt = 0, spent = false;
+  const phase = (name) => { if (area.dataset.phase === name) return; area.dataset.phase = name; put(result, `course.press.${name}`); };
+  const move = (value) => {
+    const v = Math.max(0, Math.min(BREAK, value));
+    if (spent && v > 0) return;
+    range.value = String(v);
+    const { slack, shot } = art.TRIGGER_SWING;
+    const dx = v <= WALL ? (v / WALL) * slack : slack + ((v - WALL) / (BREAK - WALL)) * (shot - slack);
+    // Augšgals paliek uz ass, apakšgals pārvietojas.
+    blade.setAttribute('transform', `translate(250 30) skewX(${Math.atan(dx / 142) * 180 / Math.PI}) translate(-250 -30)`);
+    if (v === 0) { wallAt = 0; spent = false; phase('idle'); return; }
+    if (v < WALL) { wallAt = 0; phase('slack'); return; }
+    if (!wallAt) wallAt = performance.now();
+    if (v < BREAK) { phase('wall'); return; }
+    spent = true;
+    if (performance.now() - wallAt < SLOW_MS) { phase('jerk'); return; }
+    phase('shot');
+    range.dataset.done = '1';
+    range.dispatchEvent(new CustomEvent('course-done', { bubbles: true }));
   };
-  const down = () => { if (from) return; from = performance.now(); put(result, 'course.press.go'); requestAnimationFrame(frame); };
-  const up = () => { if (!from) return; from = 0; bar.style.width = '0'; put(result, 'course.press.early'); };
-  b.addEventListener('pointerdown', down);
-  b.addEventListener('keydown', (e) => { if (e.key === ' ' || e.key === 'Enter') down(); });
-  for (const type of ['pointerup', 'pointerleave', 'pointercancel', 'keyup', 'blur']) b.addEventListener(type, up);
-  b.addEventListener('contextmenu', (e) => e.preventDefault());
-  return [kicker('course.pbp', { n: 4 }), title('course.press.title'), line('p', 'course.press.text'), h('div', { class: 'course-press' }, bar),
-    h('p', { class: 'course-legend' }, line('span', 'course.press.slack'), line('span', 'course.press.fire')), b, result];
+  const release = () => { spent = false; const keep = area.dataset.phase; move(0); if (['shot', 'jerk'].includes(keep)) { area.dataset.phase = keep; put(result, `course.press.${keep}`); } };
+  range.addEventListener('input', () => move(Number(range.value)));
+  range.addEventListener('change', release);
+  let from = null;
+  area.addEventListener('pointerdown', (e) => { from = { x: e.clientX, v: Number(range.value) }; area.setPointerCapture(e.pointerId); spent = false; });
+  area.addEventListener('pointermove', (e) => { if (from) move(from.v + ((from.x - e.clientX) / (area.clientWidth * 0.5)) * BREAK); });
+  for (const type of ['pointerup', 'pointercancel']) area.addEventListener(type, () => { if (from) { from = null; release(); } });
+  phase('idle');
+  return [kicker('course.pbp', { n: 4 }), title('course.press.title'), line('p', 'course.press.text'), area, range,
+    h('p', { class: 'course-legend trg-legend' }, line('span', 'course.press.slack'), line('span', 'course.press.fire')), result];
 }
 
 // Komandas un darbības šautuvē: materiāla secība un teksts.

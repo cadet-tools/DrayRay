@@ -107,3 +107,14 @@ export function placeOf(id) {
   if (ahead >= 0) return { ...base, kind: 'queue', position: 0, series: 0, ahead };
   return q.done[id] >= q.passes ? { ...base, kind: 'complete', position: 0, series: 0, ahead: 0, pass: q.passes } : null;
 }
+
+// Vadītājs brīvā pozīcijā ieliek dalībnieku ar roku: viņš uzreiz ir pozīcijā.
+export function placeManual(id, i, size, { series, passes, stay }, noPhone) {
+  if (!loadQueue()) save({ size, series: stay ? series * passes : series, passes: stay ? 1 : passes, queue: [], lanes: Array(size).fill(null), done: {}, moved: {} });
+  change((q) => {
+    while (q.lanes.length <= i) q.lanes.push(null);
+    q.size = q.lanes.length;
+    if (!q.lanes[i]) q.lanes[i] = { id, stage: 'ready', series: 0 };
+    else q.queue.unshift(id);
+  }, noPhone);
+}

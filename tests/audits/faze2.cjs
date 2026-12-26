@@ -53,7 +53,7 @@ const G = {
     const t = await p.evaluate(() => { const s = [...window.__sh].at(-1).shots; return s.map((q) => q.t ?? q.time ?? q.at ?? q.split); });
     ok('šāvienu laiki (pauze ~2,4 s jāizslēdz)', true, t);
     await p.keyboard.press('p'); ok('taustiņš P ieslēdz pauzi', /^Pauze/.test(await txt(p, '.phase')));
-    await p.click('#stopAllBtn'); await p.waitForTimeout(300);
+    await L.stop(p, '#stopAllBtn'); await p.waitForTimeout(300);
     ok('stop no pauzes pabeidz sēriju', !/Pauze/.test(await txt(p, '.phase')), await txt(p, '.phase'));
     await p.click('#restartAllBtn'); await phase(p, 'Gatavs'); ok('restarts atgriež gatavību', true);
     ok('nav JS kļūdu', !p.errs.length, p.errs);
@@ -113,7 +113,7 @@ const G = {
     await phase(p, 'Shoot'); await p.waitForTimeout(350); await shot(p); await p.waitForTimeout(200); ok('sērija EN', !(await lv()).length, await lv());
     await p.click('#pauseAllBtn'); await p.waitForTimeout(200); ok('pauze EN', !(await lv()).length, await lv());
     await lost(p); await p.waitForTimeout(300); ok('atvienota kamera EN', !(await lv()).length, await lv());
-    await p.click('#stopAllBtn'); await p.waitForTimeout(300); ok('beigas EN', !(await lv()).length, await lv());
+    await L.stop(p, '#stopAllBtn'); await p.waitForTimeout(300); ok('beigas EN', !(await lv()).length, await lv());
     await p.click('#backBtn'); await L.lang(p, 'lv'); await p.waitForTimeout(200);
     ok('atpakaļ uz LV', /User A[\s\S]*Mērķis 1/.test(await txt(p, '#assignPreview')), await txt(p, '#assignPreview'));
     ok('nav JS kļūdu', !p.errs.length, p.errs);

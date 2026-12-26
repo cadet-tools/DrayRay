@@ -1,4 +1,4 @@
-// „Par DRYRAY”: produkts blokos pēc docs/DRYRAY_PRODUKTS.md. Par izstrādi paziņo tikai kājene.
+// „Par DRYRAY”: produkts blokos pēc docs/DRYRAY_PRODUKTS.md. Kājenē ir tikai CADET.LV, DRYRAY, versija un privātuma politika.
 import { OWNER, EMAIL, COPYRIGHT } from './info.js';
 
 export default {

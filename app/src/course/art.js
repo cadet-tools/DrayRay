@@ -96,21 +96,64 @@ export function sights(dx = 0, dy = 0) {
 
 // Elpošanas līkne: ierasta, ērta elpošana un fonā (raustīti) maksimālā ieelpa un izelpa.
 // Pauze ir ērtas, nevis maksimālas izelpas līmenī. Skaidrojumi ir sarakstā zem zīmējuma.
+const BREATH_K = 1.55;
+export const BREATH_PAUSE_Y = Math.round(110 * BREATH_K);
 export function breath() {
-  const wave = 'M4 110 C30 110 26 58 52 58 S74 110 100 110 S122 58 148 58 S170 110 196 110 H262 C288 110 284 58 310 58 S332 110 356 110';
-  const full = 'M4 150 C30 150 26 16 52 16 S74 150 100 150 S122 16 148 16 S170 150 196 150 H262 C288 150 284 16 310 16 S332 150 356 150';
-  const mark = (n, x, y) => `<circle cx="${x}" cy="${y}" r="10" fill="#0a0d0e" stroke="#f3f4f0" stroke-width="1.5"/><text x="${x}" y="${y + 4}" text-anchor="middle" font-size="12" font-family="Oswald,sans-serif" fill="#f3f4f0">${n}</text>`;
-  return `<svg viewBox="0 0 360 168" aria-hidden="true">${DEFS}${grid(360, 168)}
+  const Y = (v) => Math.round(v * BREATH_K);
+  const scale = (d) => d.replace(/([MCSH])([^MCSH]*)/g, (m, c, rest) => (c === 'H' ? m : c + rest.trim().split(/\s+/).map((n, i) => (i % 2 ? Y(Number(n)) : n)).join(' ') + ' '));
+  const wave = scale('M4 110 C30 110 26 58 52 58 S74 110 100 110 S122 58 148 58 S170 110 196 110 H262 C288 110 284 58 310 58 S332 110 356 110');
+  const full = scale('M4 150 C30 150 26 16 52 16 S74 150 100 150 S122 16 148 16 S170 150 196 150 H262 C288 150 284 16 310 16 S332 150 356 150');
+  const mark = (n, x, y) => `<circle cx="${x}" cy="${Y(y)}" r="13" fill="#0a0d0e" stroke="#f3f4f0" stroke-width="1.5"/><text x="${x}" y="${Y(y) + 5}" text-anchor="middle" font-size="15" font-family="Oswald,sans-serif" fill="#f3f4f0">${n}</text>`;
+  return `<svg viewBox="0 0 360 ${Y(168)}" aria-hidden="true">${DEFS}${grid(360, Y(168))}
 <defs>${lin('b-fill', [[0, '#35c486', 0.3], [1, '#35c486', 0]])}</defs>
-<path stroke="#a9b3b0" stroke-opacity=".35" stroke-dasharray="2 5" d="M0 16H360M0 150H360"/>
-<path fill="none" stroke="#ffb020" stroke-opacity=".6" stroke-width="2" stroke-dasharray="6 6" d="${full}"/>
-<rect x="196" y="24" width="66" height="102" rx="8" fill="#e10600" opacity=".14"/>
-<path fill="url(#b-fill)" d="${wave} V128 H4 Z"/>
-<path fill="none" stroke="#35c486" stroke-opacity=".25" stroke-width="10" stroke-linecap="round" d="${wave}"/>
-<path class="b-wave" fill="none" stroke="#bdf0d8" stroke-width="3" stroke-linecap="round" d="${wave}"/>
-<path stroke="#e10600" stroke-width="7" stroke-linecap="round" d="M196 110 H262" style="filter:drop-shadow(0 0 6px #e10600)"/>
-<g class="b-dot"><circle cx="229" cy="110" r="18" fill="url(#a-green)"/><circle cx="229" cy="110" r="7" fill="#fff" stroke="#35c486" stroke-width="3"/></g>
-${mark(1, 100, 132)}${mark(2, 196, 132)}${mark(3, 229, 72)}${mark(4, 262, 132)}</svg>`;
+<path stroke="#a9b3b0" stroke-opacity=".35" stroke-dasharray="2 5" d="M0 ${Y(16)}H360M0 ${Y(150)}H360"/>
+<path fill="none" stroke="#ffb020" stroke-opacity=".6" stroke-width="2.5" stroke-dasharray="6 6" d="${full}"/>
+<rect x="196" y="${Y(24)}" width="66" height="${Y(102)}" rx="8" fill="#e10600" opacity=".14"/>
+<path fill="url(#b-fill)" d="${wave} V${Y(128)} H4 Z"/>
+<path fill="none" stroke="#35c486" stroke-opacity=".25" stroke-width="12" stroke-linecap="round" d="${wave}"/>
+<path class="b-wave" fill="none" stroke="#bdf0d8" stroke-width="4" stroke-linecap="round" d="${wave}"/>
+<path stroke="#e10600" stroke-width="9" stroke-linecap="round" d="M196 ${Y(110)} H262" style="filter:drop-shadow(0 0 6px #e10600)"/>
+<g class="b-dot"><circle cx="229" cy="${Y(110)}" r="20" fill="url(#a-green)"/><circle cx="229" cy="${Y(110)}" r="8" fill="#fff" stroke="#35c486" stroke-width="3"/></g>
+${mark(1, 100, 134)}${mark(2, 196, 134)}${mark(3, 229, 72)}${mark(4, 262, 134)}</svg>`;
+}
+
+// Dominējošā acs: skats ar izstieptām rokām. Rokas veido trijstūri, tālumā priekšmets (mērķis).
+export function eyeView() {
+  const hand = (side) => `<g transform="${side < 0 ? '' : 'translate(360 0) scale(-1 1)'}">
+<path fill="url(#a-near)" stroke="#0a0d0e" stroke-width="3" stroke-linejoin="round" d="M40 222 C52 182 70 158 100 140 L168 66 Q178 56 186 64 Q190 72 182 82 L140 136 L188 168 Q196 176 188 184 Q180 190 170 184 L130 166 C118 182 112 202 108 222 Z"/>
+<path fill="none" stroke="#0a0d0e" stroke-opacity=".6" stroke-width="2" d="M112 146 q14 8 22 22 M96 158 q16 8 24 24"/></g>`;
+  return `<svg viewBox="0 0 360 220" aria-hidden="true">${DEFS}${grid(360, 220)}
+<g class="eye-object"><circle cx="180" cy="118" r="26" fill="#f3f4f0"/><circle cx="180" cy="118" r="17" fill="#e10600"/><circle cx="180" cy="118" r="8" fill="#f3f4f0"/><circle cx="180" cy="118" r="3" fill="#e10600"/></g>
+${hand(-1)}${hand(1)}
+<path class="eye-arrow" d="M168 30 H120 m0 0 l12 -9 m-12 9 l12 9" fill="none" stroke="#ffb020" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+}
+
+// Tas pats no augšas: skata līnija caur trijstūri iet no dominējošās acs.
+export function eyeTop() {
+  return `<svg viewBox="0 0 360 84" aria-hidden="true">${DEFS}
+<g class="eye-l"><circle cx="34" cy="22" r="11" fill="#f3f4f0"/><circle cx="38" cy="22" r="5" fill="#1f9bff"/></g>
+<g class="eye-r"><circle cx="34" cy="62" r="11" fill="#f3f4f0"/><circle cx="38" cy="62" r="5" fill="#1f9bff"/></g>
+<path class="ray-l" d="M48 22 L322 42" stroke="#ffb020" stroke-width="2" stroke-dasharray="6 5" fill="none"/>
+<path class="ray-r" d="M48 62 L322 42" stroke="#35c486" stroke-width="3" fill="none"/>
+<path d="M186 26 V44 M186 58 V74" stroke="#93a7ad" stroke-width="7" stroke-linecap="round"/>
+<circle cx="326" cy="42" r="13" fill="#f3f4f0"/><circle cx="326" cy="42" r="6" fill="#e10600"/></svg>`;
+}
+
+// Mēlīte sprūda lokā: 0 miera stāvoklis, 1 brīvgājiena beigas, 2 šāviens. Atzīmes zem tās rāda abas fāzes.
+export const TRIGGER_SWING = { slack: 40, shot: 112 }; // cik mēlītes gals pārvietojas (zīmējuma vienības)
+export function trigger() {
+  const blade = 'M232 30 C246 74 244 126 262 168 L276 172 C284 172 286 166 282 160 C266 124 266 74 268 30 Z';
+  const ghost = (dx, label) => `<path class="trg-ghost ${label}" transform="skewX(0)" d="M232 30 C${246 - dx * 0.35} 74 ${244 - dx * 0.75} 126 ${262 - dx} 168 L${276 - dx} 172 C${284 - dx} 172 ${286 - dx} 166 ${282 - dx} 160 C${266 - dx * 0.75} 124 ${266 - dx * 0.3} 74 268 30 Z" fill="none" stroke="#93a7ad" stroke-width="2" stroke-dasharray="6 5"/>`;
+  const x0 = 270, x1 = x0 - TRIGGER_SWING.slack, x2 = x0 - TRIGGER_SWING.shot;
+  return `<svg viewBox="0 0 360 236" aria-hidden="true">${DEFS}
+<path d="M40 30 H320 V6 H40 Z" fill="url(#a-steel)"/>
+<path d="M326 30 C332 140 300 204 220 204 C130 204 76 176 72 30" fill="none" stroke="#c98d12" stroke-width="20" stroke-linecap="round"/>
+<path d="M326 30 C332 140 300 204 220 204 C130 204 76 176 72 30" fill="none" stroke="#ffc53d" stroke-width="9" stroke-linecap="round"/>
+${ghost(TRIGGER_SWING.slack, 'one')}${ghost(TRIGGER_SWING.shot, 'two')}
+<path class="trg-blade" d="${blade}" fill="url(#a-metal)" stroke="#0a0d0e" stroke-width="3"/>
+<g stroke="#e10600" stroke-width="7" stroke-linecap="round" fill="none"><path d="M${x0 - 3} 184 H${x1 + 3}"/><path d="M${x1 - 5} 184 H${x2 + 3}"/></g>
+<g font-family="Oswald,sans-serif" font-size="20" fill="#f3f4f0" text-anchor="middle"><text class="trg-no one" x="${(x0 + x1) / 2}" y="232">1</text><text class="trg-no two" x="${(x1 + x2) / 2}" y="232">2</text></g>
+<circle class="trg-flash" cx="${x2}" cy="120" r="34" fill="url(#a-red)"/></svg>`;
 }
 
 // Stāvus un guļus: tie paši septiņi elementi un tā pati karabīne.

@@ -12,7 +12,8 @@ export function waitingItems() {
   const { options, list } = loadPeople();
   const by = new Map(list.map((p) => [p.id, p]));
   const items = [];
-  if (options.approval) for (const p of list.filter((x) => !x.approved && !x.past)) items.push({ kind: 'join', id: p.id, key: 'note.join', yes: 'reg.approve', allow: () => approve(p.id), refuse: () => reject(p.id) });
+  if (options.approval) for (const p of list.filter((x) => !x.approved && !x.past && !x.again)) items.push({ kind: 'join', id: p.id, key: 'note.join', yes: 'reg.approve', allow: () => approve(p.id), refuse: () => reject(p.id) });
+  for (const p of list.filter((x) => x.again && !x.past && !x.left)) items.push({ kind: 'again', id: p.id, key: 'note.again', yes: 'reg.approve', allow: () => approve(p.id), refuse: () => reject(p.id) });
   (loadQueue()?.lanes || []).forEach((l, i) => {
     const p = l && by.get(l.id);
     if (!p) return;
@@ -32,8 +33,8 @@ function showPresence(kind, name) {
   const who = h('b');
   putRaw(who, name);
   const what = h('span');
-  put(what, kind === 'joined' ? 'note.joined' : 'note.left');
-  const node = h('div', { class: `presence-item ${kind}` }, mark, h('div', {}, who, what));
+  put(what, { joined: 'note.joined', left: 'note.left', lost: 'note.lost' }[kind]);
+  const node = h('div', { class: `presence-item ${kind === 'lost' ? 'left' : kind}` }, mark, h('div', {}, who, what));
   area.append(node);
   // Virsējā slānī, lai redzams arī virs atvērta loga.
   if (area.showPopover) { if (area.matches(':popover-open')) area.hidePopover(); area.showPopover(); }

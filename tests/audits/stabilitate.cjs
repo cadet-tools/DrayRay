@@ -66,7 +66,7 @@ const G = {
     for (const c of corners) await p.mouse.click(box.x + (box.width - 1280 * k) / 2 + c.x * k, box.y + (box.height - 720 * k) / 2 + c.y * k);
     await live(p); for (const d of [0, 14, 23]) await shot(p, 0, d);
     ok('manuāli kalibrēts treniņš ieskaita 10, 9, 8', await p.$$eval('.chip:not(.empty)', (e) => e.map((x) => x.textContent).join()) === '10,9,8', await p.$$eval('.chip', (e) => e.map((x) => x.textContent).join()));
-    await p.click('#stopAllBtn');
+    await L.stop(p, '#stopAllBtn');
 
     // Internets atgriezies.
     await p.click('.details-toggle'); await p.click('.mode-toggle'); await p.keyboard.press('Escape');
@@ -109,7 +109,7 @@ const G = {
     const p = await open(b); await go(p); await live(p); await shot(p);
     await hide(p, true); ok('paslēpta cilne aptur sēriju', /^Pauze 1/.test(await text(p, '.phase')) && /nebija redzams/.test(await text(p, '#toasts')), await text(p, '.phase'));
     await hide(p, false); await p.click('#pauseAllBtn'); ok('sērija turpinās ar rezultātu', /^Šauj! 1/.test(await text(p, '.phase')));
-    await p.click('#stopAllBtn'); await p.click('#startAllBtn'); await p.waitForTimeout(300); await hide(p, true); await hide(p, false); await p.waitForTimeout(3600);
+    await L.stop(p, '#stopAllBtn'); await p.click('#startAllBtn'); await p.waitForTimeout(300); await hide(p, true); await hide(p, false); await p.waitForTimeout(3600);
     ok('paslēpta cilne atceļ atskaiti', await text(p, '.phase') === 'Gatavs', await text(p, '.phase'));
     await p.evaluate(() => { setTimeout(() => { throw new Error('pārbaude'); }); }); await p.waitForTimeout(100);
     ok('neparedzēta kļūda redzama ekrānā', /Negaidīta kļūda: pārbaude/.test(await text(p, '#toasts')), await text(p, '#toasts'));
@@ -141,7 +141,7 @@ ok('paziņojums ir virs pilnekrāna loga', await p.evaluate(() => document.query
       for (const t of ['series', 'camera', 'sound', 'advanced']) { await p.click(`#tab-${t}`); await check(p, `${w} iestatījumi/${t}`); }
       await p.click('#settingsClose'); await live(p); await shot(p); await check(p, `${w} sērija`);
       await p.click('#backBtn'); await p.waitForSelector('#confirmDlg[open]'); await check(p, `${w} dialogs`); await p.click('#confirmCancel');
-      await p.click('#stopAllBtn'); await check(p, `${w} rezultāti`); noErrors(p);
+      await L.stop(p, '#stopAllBtn'); await check(p, `${w} rezultāti`); noErrors(p);
     }));
     // Viss treniņš tikai ar tastatūru (automātiskā noteikšana): sākumlapa, četri soļi, drošība, treniņš.
     const k = await open(b);
@@ -149,16 +149,14 @@ ok('paziņojums ir virs pilnekrāna loga', await p.evaluate(() => document.query
     await count(k, 1); await k.evaluate(() => document.activeElement.blur());
     ok('tastatūra: „Sākt nodarbību” sasniedzams', await tab('#homeInstr .hex--go')); await k.keyboard.press('Enter');
     let steps = true;
-    for (let i = 0; i < 3; i++) {
-      if (i === 1) { steps = await tab('#nameInputs input') && steps; await k.keyboard.type('Anna Ozola'); }
-      steps = await tab('#nextBtn') && steps; await k.keyboard.press('Enter');
-    }
+    for (let i = 0; i < 4; i++) { steps = await tab('#nextBtn') && steps; await k.keyboard.press('Enter'); }
     ok('tastatūra: vedņa soļi', steps);
     await k.waitForSelector('#safetyDlg[open] #safetyOk:not([disabled])'); ok('tastatūra: drošību var apstiprināt', await tab('#safetyOk')); await k.keyboard.press('Enter');
     for (let i = 0; i < 4; i++) { await tab('#safetyChecks input:not(:checked)'); await k.keyboard.press('Space'); }
+    await tab('#nextBtn'); await k.keyboard.press('Enter');
     ok('tastatūra: „Uz treniņu” sasniedzams', await tab('#launchBtn')); await k.keyboard.press('Enter'); await phase(k, '^Gatavs');
     await k.keyboard.press('Space'); await phase(k, '^Šauj'); ok('tastatūra: Atstarpe sāk sēriju', true);
-    ok('tastatūra: „Pārtraukt” sasniedzams', await tab('#stopAllBtn')); await k.keyboard.press('Enter');
+    ok('tastatūra: „Pārtraukt” sasniedzams', await tab('#stopAllBtn')); await k.keyboard.press('Enter'); await k.keyboard.press('Enter');
     ok('tastatūra: rezultāts redzams', /^Pabeigts/.test(await text(k, '.phase')), await text(k, '.phase'));
     const ring = await k.evaluate(() => { document.querySelector('#backBtn').focus(); const s = getComputedStyle(document.activeElement); return `${s.outlineStyle} ${s.getPropertyValue('--w').trim()}`; }); ok('fokuss ir redzams: mala pa pogas formu', ring === 'none 3px', ring);
     const g = await k.context().newPage(); await g.goto(`http://127.0.0.1:${port}/targets/generator.html`); await g.waitForSelector('.sheet'); await check(g, 'mērķu druka');
@@ -170,7 +168,7 @@ ok('paziņojums ir virs pilnekrāna loga', await p.evaluate(() => document.query
     // Skārienekrāns ar grupas treniņu: planšete, jo telefonā vadītāja vides nav (0.21.5).
     const phone = { hasTouch: true, isMobile: true, deviceScaleFactor: 2 };
     const p = await open(b, { vp: { width: 820, height: 1180 }, sheets: 2, ctx: phone });
-    await L.pane(p, 'shooters'); await p.waitForTimeout(500);
+    await L.pane(p, 'names'); await p.waitForTimeout(500);
     ok('ievades lauks iPhone nepietuvina lapu', await p.$eval('#nameInputs input', (e) => parseFloat(getComputedStyle(e).fontSize)) >= 16);
     ok('pogas ir vismaz 44 px', await p.$$eval('button', (e) => e.filter((x) => x.checkVisibility()).every((x) => x.getBoundingClientRect().height >= 43.5)));
     await p.evaluate(() => { const w = []; window.__wake = w; Object.defineProperty(navigator, 'wakeLock', { value: { request: async () => { w.push('ieslēgts'); return { release: async () => { w.push('izslēgts'); } }; } } }); });
@@ -192,7 +190,7 @@ ok('paziņojums ir virs pilnekrāna loga', await p.evaluate(() => document.query
     const p = await open(b, { sheets: 4 }); let nodes = 0;
     for (let i = 0; i < 12; i++) {
       await go(p, 4); await phase(p, '^Gatavs'); await p.click('#settingsToggle'); await p.click('#settingsClose');
-      await p.click('#startAllBtn'); await p.waitForTimeout(150); await p.click('#stopAllBtn'); await p.click('#restartAllBtn');
+      await p.click('#startAllBtn'); await p.waitForTimeout(150); await L.stop(p, '#stopAllBtn'); await p.click('#restartAllBtn');
       await p.click('#backBtn'); await p.waitForTimeout(60);
       if (i === 1) nodes = await p.evaluate(() => document.querySelectorAll('*').length);
     }

@@ -10,7 +10,7 @@ import { createLink } from '../connect/link.js';
 import { boardOf } from './boards.js';
 import { numberOf } from './scoreboard.js';
 import { cleanName } from '../storage.js';
-import { addToQueue, allowPosition, clearQueue, inPosition, leavePosition, loadQueue, placeOf, refusePosition, rejoinQueue, removeFromQueue, reorder, seriesDone, skipPosition, startQueue } from './queue.js';
+import { addToQueue, allowPosition, clearQueue, inPosition, leavePosition, loadQueue, placeOf, refusePosition, rejoinQueue, placeManual, removeFromQueue, reorder, seriesDone, skipPosition, startQueue } from './queue.js';
 import { deviceId } from './connectUi.js';
 
 const KEY = 'dryray_lesson_v1';
@@ -27,7 +27,10 @@ export function loadLesson() {
 const saveLesson = (l) => { try { localStorage.setItem(KEY, JSON.stringify(l)); } catch (_) { /* krātuve pilna: nodarbība paliek atmiņā */ } };
 
 let lesson = loadLesson();
-const links = new Map(); // dalībnieka id → { link, sentAt, sent, since }
+const links = new Map(); // dalībnieka id → { link, sentAt, sent, since, seen }
+// Telefoni, kas šajā nodarbībā bijuši savienoti: tikai tiem pazudis savienojums ir ziņojams.
+const everLinked = new Set();
+const PING_MS = 3000, SILENT_MS = 12000;
 let changed = () => {};
 let presence = () => {};    // dalībnieks pievienojies vai aizgājis (vadītāja paziņojums)
 export const onPresence = (fn) => { presence = fn; };
@@ -38,6 +41,13 @@ let scored = () => true;
 export const onLessonChange = (fn) => { changed = fn; };
 export const currentLesson = () => (lesson?.open ? lesson : null);
 export const isConnected = (id) => links.has(id);
+// Telefons bija savienots un tagad klusē vai savienojums aizvērts.
+export function isGone(id) {
+  if (!everLinked.has(id)) return false;
+  const c = links.get(id);
+  return !c || performance.now() - c.seen > SILENT_MS;
+}
+const lost = new Set();
 
 export function openLesson() {
   if (!lesson?.open) {
@@ -48,7 +58,10 @@ export function openLesson() {
     // Ar QR pieteiktie paliek sarakstā kā „iepriekšējā nodarbība”, līdz piesakās no jauna.
     data.list.forEach((p) => { delete p.present; delete p.approved; delete p.safe; delete p.left; if (!p.manual) p.past = true; });
     data.removed = [];
+    data.list.forEach((p) => { delete p.again; });
     savePeople(data);
+    everLinked.clear();
+    lost.clear();
     clearQueue();
     listen(lesson);
   }
@@ -74,6 +87,8 @@ export function endLesson() {
   lesson = { ...lesson, open: false };
   saveLesson(lesson);
   clearQueue();
+  everLinked.clear();
+  lost.clear();
   for (const [id, c] of links) {
     c.link.send('lesson', { ...stepOf(null), step: 'finished' });
     setTimeout(() => c.link.close(), 500);
@@ -106,13 +121,17 @@ function mark(id, flags) {
 
 // Vadītāja pieņemšana ir svarīgāka par klātbūtnes atzīmi telefonā.
 export function approve(id) {
-  if (!mark(id, { approved: true, present: true })) return;
+  const again = person(id)?.again;
+  if (!mark(id, { approved: true, present: true, again: false })) return;
+  if (again) rejoinQueue(id, noPhone);
   syncQueue();
   changed();
 }
 
 // Noraidīts vai izslēgts: telefonam to pasaka ar skaidrojumu, un ierakstu dzēš.
 export function reject(id, step = 'rejected') {
+  // Atteikta tikai atkārtotā dalība: ieraksts un rezultāti paliek.
+  if (step === 'rejected' && person(id)?.again) { mark(id, { again: false }); changed(); return; }
   const c = links.get(id);
   if (c) {
     c.link.send('lesson', { ...stepOf(null), step });
@@ -140,7 +159,9 @@ function quit(id) {
   const p = person(id);
   if (!p || p.left) return;
   removeFromQueue(id, noPhone);
-  mark(id, { left: true });
+  mark(id, { left: true, again: false });
+  everLinked.delete(id);
+  lost.delete(id);
   const c = links.get(id);
   links.delete(id);
   if (c) setTimeout(() => c.link.close(), 500);
@@ -148,6 +169,8 @@ function quit(id) {
   changed();
 }
 function disconnect(id) {
+  everLinked.delete(id);
+  lost.delete(id);
   links.get(id)?.link.close();
   links.delete(id);
 }
@@ -163,6 +186,18 @@ export function draw(size) {
   changed();
 }
 export function syncQueue() { addToQueue(eligible().map((p) => p.id), noPhone); }
+// Brīvā pozīcijā vadītājs pievieno dalībnieku bez telefona. false, ja nav vārda un uzvārda.
+export function addManual(entry, lane, size) {
+  const data = loadPeople();
+  const clean = cleanPerson({ id: newSecret().slice(0, 22), values: {}, ...entry, time: Date.now() }, data.fields);
+  if (!clean) return false;
+  data.list.push({ ...clean, approved: true, present: true, manual: true });
+  savePeople(data);
+  const { series, passes, stay } = data;
+  placeManual(clean.id, lane, size, { series, passes, stay }, noPhone);
+  changed();
+  return true;
+}
 export const queueActions = {
   allow: (id) => { allowPosition(id, noPhone); changed(); },
   refuse: (id) => { refusePosition(id, noPhone); changed(); },
@@ -191,7 +226,7 @@ function stepOf(p) {
   let step = 'waiting';
   if (p) {
     if (o.presence && !p.present) step = 'presence';
-    else if (o.approval && !p.approved) step = 'approval';
+    else if (p.again || (o.approval && !p.approved)) step = 'approval';
     else if (!p.safe && !p.manual) step = 'safety';
     else if (!place) step = 'approved';
     else if (place.kind === 'lane') step = LANE_STEP[place.stage];
@@ -207,7 +242,8 @@ function fromPhone(id, what) {
   if (what === 'safety') { mark(id, { safe: true }); syncQueue(); }
   if (what === 'position') inPosition(id, loadPeople().options.confirm, noPhone);
   if (what === 'left' && placeOf(id)?.stage === 'leave') leavePosition(id, noPhone);
-  if (what === 'again') rejoinQueue(id, noPhone);
+  // Atkārtota dalība tikai ar vadītāja atļauju.
+  if (what === 'again' && placeOf(id)?.kind === 'complete') mark(id, { again: true });
   if (what === 'quit') quit(id);
   changed();
 }
@@ -225,10 +261,11 @@ async function connect(secret, who, mine) {
     return;
   }
   disconnect(who);
-  const c = { link: null, since: performance.now(), sent: {}, sentAt: {} };
+  const c = { link: null, since: performance.now(), seen: performance.now(), sent: {}, sentAt: {} };
   c.link = createLink({ sessionId: found.sessionId, deviceId: id, peer: found.peer, transport: found.transport,
-    onMessage: (msg) => { if (msg.type === 'here') fromPhone(who, msg.what); } });
+    onMessage: (msg) => { c.seen = performance.now(); if (msg.type === 'here') fromPhone(who, msg.what); } });
   links.set(who, c);
+  everLinked.add(who);
   found.onClose(() => { if (links.get(who) === c) { c.link.close(); links.delete(who); changed(); } });
   changed();
 }
@@ -276,6 +313,8 @@ async function listen(mine) {
         const person = cleanPerson({ ...data.entry, time: Date.now() }, stored.fields);
         const old = person && stored.list.find((p) => p.id === person.id);
         if (!person || !stored.options.register || !upsertPerson(person)) continue;
+        // Kas pats beidza dalību un piesakās no jauna, jāpieņem vēlreiz.
+        if (old?.left && stored.options.approval) mark(person.id, { approved: false });
         await room.answer(data.reply);
         if (!old || old.past || old.left) presence('joined', fullName(person));
         syncQueue();
@@ -301,32 +340,57 @@ function push(c, type, message) {
   c.link.send(type, message);
 }
 
+// target: vai vadītāja dators šobrīd redz dalībnieka mērķi. 'off': mērķa skats nav atvērts vai lapa paslēpta.
+function targetState(shooter) {
+  if (!shooter || document.hidden || !shooter.camera.ready) return 'off';
+  if (shooter.targetProblem) return shooter.targetProblem;
+  return shooter.H ? 'ok' : 'lost';
+}
+
 export function watchLesson({ getSeats, isScored, getExercise }) {
   seats = getSeats;
   scored = isScored;
   if (lesson?.open) listen(lesson);
-  let last = 0;
-  const loop = () => {
-    requestAnimationFrame(loop);
-    if (!links.size || performance.now() - last < 100) return;
-    last = performance.now();
+  const sync = () => {
+    if (!links.size) return;
     const data = loadPeople();
     const { shooters } = seats();
     for (const [id, c] of links) {
       const p = data.list.find((x) => x.id === id);
       if (!p || p.past) { disconnect(id); continue; }
       const step = stepOf(p);
-      push(c, 'lesson', step);
+      const lane = step.position ? shooters[step.position - 1] : null;
+      push(c, 'lesson', { ...step, target: step.position ? targetState(lane) : 'none' });
       // Logā vēl var būt iepriekšējais dalībnieks: tā datus jaunajam nerāda.
-      const at = ['seated', 'leave'].includes(step.step) && data.options.liveView ? shooters[step.position - 1] : null;
+      const at = ['seated', 'leave'].includes(step.step) ? lane : null;
       const shooter = at && at.name === shownName(p) ? at : null;
       if (!shooter) { c.sent.board = ''; continue; }
       let board = boardOf(shooter, scored, getExercise());
       // Vadītāja izvēle: sērijas laikā telefons redz tikai šāvienu skaitu, lai dalībnieks neskatās ekrānā.
       if (data.options.afterSeries && board.state !== 'stopped') board = { ...board, hidden: true, total: 0, best: 0, shots: [], traces: [] };
-      // Rezultāti izslēgti: telefons redz tikai stāvokli, laiku un komandu.
-      push(c, 'board', data.options.results ? board : { ...board, scored: false, count: 0, total: 0, best: 0, of: 0, shots: [], traces: [] });
+      // Rezultāti vai tiešraide izslēgta: telefons redz tikai stāvokli, laiku un komandu.
+      const full = data.options.results && data.options.liveView;
+      push(c, 'board', full ? board : { ...board, scored: false, count: 0, total: 0, best: 0, of: 0, shots: [], traces: [] });
     }
   };
+  let last = 0;
+  const loop = () => {
+    requestAnimationFrame(loop);
+    if (performance.now() - last < 100) return;
+    last = performance.now();
+    sync();
+  };
   requestAnimationFrame(loop);
+  // Paslēptā lapā kadri neiet: stāvokli telefonam nosūta uzreiz.
+  document.addEventListener('visibilitychange', () => setTimeout(sync, 0));
+  // Abas puses regulāri atgādina, ka ir dzīvas; klusumu uzskata par pārtrūkušu savienojumu.
+  setInterval(() => {
+    for (const [, c] of links) c.link.send('ping', { targetId: TARGET });
+    for (const id of everLinked) {
+      const p = person(id);
+      if (!p || p.past || p.left) continue;
+      if (isGone(id)) { if (!lost.has(id)) { lost.add(id); presence('lost', fullName(p)); changed(); } }
+      else if (lost.delete(id)) { presence('joined', fullName(p)); changed(); }
+    }
+  }, PING_MS);
 }

@@ -119,6 +119,7 @@ access/entitlements.js (noteikumi; programma vēl neizmanto) → vēlāk: server
 ## Vēsture un tabula (0.22.0)
 
 - `results.js` glabā sērijas pārlūka `localStorage` (`dryray_results_v1`) bez vārdiem; jauns neobligāts lauks `distance` (metri).
+- `flow/lanes.js` nosaka, vai pozīcijā drīkst sākt sēriju (brīva, izsaukts, gaida, atvienojies), un rāda to mērķa logā; sēriju aptur, ja dalībnieks pazūd. Vairāki telefoni kā kameras: `flow/connect.js` (savienojumi un nosaukumi) un `camera.js` (kameru saraksts).
 - `flow/history.js` rāda vēsturi adresēs `#/progress` un `#/rezultati`; `flow/rounds.js` rāda vairāku dalībnieku tabulu. Abi tikai lasa datus, punktus neskaita.
 - „Pielāgojas…” rāda, kamēr notiek auto kalibrācija vai mērķis tiek pārrēķināts.
 

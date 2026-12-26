@@ -21,6 +21,7 @@ export default {
     ['h2', 'Kas tiek nosūtīts un kam'],
     ['ul', [
       '**Pieteikšanās ar QR:** vārds, uzvārds un vadītāja prasītie lauki šifrēti caur starpnieku nonāk vadītāja datorā. Atslēga ir tikai QR kodā vai saitē.',
+      '**Telefons kā kamera:** telefons datoram pasaka savu modeļa nosaukumu (ja pārlūks to dod), lai kameru varētu atšķirt. Datorā šajā pārlūkā glabājas kameru nosaukumi.',
       '**Savienotās ierīces:** pēc savienošanas telefons un dators apmainās tieši. Dalībnieka telefons saņem tikai savu nodarbības gaitu un savus trāpījumus. Ierīces redz viena otras tīkla adresi.',
       '**Starpnieks (Google Apps Script):** redz tikai šifrētas ziņas, neraksta tās diskā vai tabulās un dzēš pēc saņemšanas; neizņemtas ziņas izzūd ne vēlāk kā pēc 6 stundām.',
       '**Citas vietnes:** Cloudflare mitina DRYRAY, Google STUN serveris palīdz ierīcēm savienoties, un, programmu palaižot lokāli, OpenCV.js ielādē no docs.opencv.org. Šīs vietnes redz pieprasījumu un IP adresi.']],
@@ -50,6 +51,7 @@ export default {
     ['h2', 'What is sent and to whom'],
     ['ul', [
       '**QR sign-up:** first and last name and the fields the leader asks for travel encrypted through a relay to the leader’s computer. The key is only in the QR code or link.',
+      '**Phone as a camera:** the phone tells the computer its model name (if the browser provides it) so that cameras can be told apart. Camera names are stored in the computer’s browser.',
       '**Connected devices:** once connected, phone and computer exchange data directly. A participant phone receives only its own lesson progress and hits. The devices can see each other’s network address.',
       '**Relay (Google Apps Script):** sees only encrypted messages, writes them to no disk or table and removes them on delivery; undelivered messages expire after 6 hours at most.',
       '**Other sites:** Cloudflare hosts DRYRAY, a Google STUN server helps devices connect, and a locally run app loads OpenCV.js from docs.opencv.org. These sites see the request and the IP address.']],

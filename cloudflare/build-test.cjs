@@ -21,8 +21,8 @@ fs.copyFileSync(path.join(cv, 'dist/opencv.js'), path.join(out, 'vendor/opencv.j
 fs.copyFileSync(path.join(cv, 'LICENSE'), path.join(out, 'vendor/opencv-LICENSE.txt'));
 edit('src/aruco-opencv.js', 'https://docs.opencv.org/4.x/opencv.js', './vendor/opencv.js');
 
-// Maza zīme stūrī, lai testa vidi nesajauc ar publisko. Izkārtojumu tā nemaina.
+// Maza zīme augšā centrā, lai testa vidi nesajauc ar publisko. Tā neko neaizsedz un klikšķus netver.
 const version = fs.readFileSync(path.join(root, 'app/src/version.js'), 'utf8').match(/APP_VERSION = '([^']+)'/)[1];
 const commit = (process.env.GITHUB_SHA || 'local').slice(0, 7);
-edit('index.html', '</body>', `<div id="testBadge" data-commit="${commit}" style="position:fixed;left:4px;bottom:2px;z-index:99;pointer-events:none;font:10px/1 Arial,sans-serif;color:#ffb020;opacity:.8">TESTA VIDE · TEST · ${version} · ${commit}</div>\n</body>`);
+for (const page of ['index.html', 'results.html']) edit(page, '</body>', `<div id="testBadge" data-commit="${commit}" style="position:fixed;left:50%;transform:translateX(-50%);top:env(safe-area-inset-top,0px);z-index:99;pointer-events:none;white-space:nowrap;font:600 9px/13px Arial,sans-serif;color:#0a0d0e;background:#ffb020;border-radius:0 0 7px 7px;padding:0 8px">TESTA VIDE · ${version}</div>\n</body>`);
 console.log(`Testa vide sagatavota: ${out} (${version}, ${commit})`);

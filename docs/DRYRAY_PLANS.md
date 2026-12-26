@@ -4,7 +4,7 @@ Viens posms ir viens PR. Katrs beidzas ar versiju, ko Jānis var izmēģināt. V
 
 ## Secība un statuss
 
-Faktiskais stāvoklis **2026-12-26**. Testa vidē ir 0.44.0 (PR 32, nav apvienots), publiskajā 0.28.0. Moduļi, atkarības un versiju konflikti: [projekta pārskats](https://claude.ai/artifact/UKGR287Nb3p3vFCK5z5N6g); zari šeit: [Zari un PR](#zari-un-pr).
+Faktiskais stāvoklis **2026-12-26**. Testa vidē ir 0.45.0 (PR 32, nav apvienots), publiskajā 0.28.0. Moduļi, atkarības un versiju konflikti: [projekta pārskats](https://claude.ai/artifact/UKGR287Nb3p3vFCK5z5N6g); zari šeit: [Zari un PR](#zari-un-pr).
 
 Rindas ir izpildes secībā, ne numuru secībā; posmu numurus un uzdevumu failus nepārdēvē.
 
@@ -63,7 +63,7 @@ Jāņa prasības vienuviet, lai nekas nepazūd. Agrākās pamatprasības (zīmol
 | Prasīts | pierakstīts, nav būvēts |
 | Būvē | darbs sākts, vēl nav PR |
 | PR n | uzbūvēts, nav apvienots; pārbaudīts tikai ar imitētu kameru |
-| Testa vidē | ir 0.44.0 (PR 32), nav apvienots; publiskajā nav |
+| Testa vidē | ir 0.45.0 (PR 32), nav apvienots; publiskajā nav |
 | Uzbūvēts zarā | ir GitHub zarā bez PR; nav testa vidē |
 | Apvienots | ir `main`; ja nav teikts citādi, ar īstu aprīkojumu nav pārbaudīts |
 | Jānis pārbaudīja | praktiska pārbaude ar īstu ierīci; imitācija par tādu neskaitās |
@@ -106,7 +106,7 @@ Jāņa prasības vienuviet, lai nekas nepazūd. Agrākās pamatprasības (zīmol
 |---|---|
 | Telefons kā datora kamera, arī mobilajos datos; vairāki mērķi; melnais taupīšanas ekrāns | Apvienots (0.27.0); **Jānis pārbaudīja** 2026-12-25 |
 | Dalībnieka telefons ar savu mērķi (03.d) | Apvienots (0.28.0), arī publiskajā vidē; visa 03.d pārbaude nav pierakstīta |
-| QR anketa un dalībnieku saraksts (03.e) | PR 25, saturs PR 32; testa vidē (0.44.0) |
+| QR anketa un dalībnieku saraksts (03.e) | PR 25, saturs PR 32; testa vidē (0.45.0) |
 | Dalībnieka pārskats, sērijas laiks, pelēks mērķis pirms starta, „UGUNI”, pirmais šāviens tabulā augšā, pilnekrāns, ekrāns neaizmieg (arī telefonam-kamerai) | PR 26, saturs PR 32; testa vidē |
 | Nodarbības stāvokļi, vadītāja iestatījumi un profili, izloze | PR 27, saturs PR 32. Jānis izmēģināja 0.31.1: gaita **neatbilda** prasītajam; pārbūvēts |
 | Gaita pēc augstāk aprakstītā (rinda, „Esmu pozīcijā”, zvaniņš, vēsture telefonā) | PR 32; testa vidē, gaida aprobāciju |
@@ -250,13 +250,23 @@ Jānim ir projektors un aizsargbrilles; pārbaude uz projektora vēl nav notikus
 | Papildinājums: kopējie punkti statistikas grupā, vienoti rādītāji, nepārprotami starpstāvokļi; pārlūka „Atpakaļ” un „Uz priekšu” dalībnieka vidē | Punkti izpildīti; ekrānā „Nodarbība pabeigta” vēl redzams „Dalība: Pieteikta”; „Atpakaļ” un „Uz priekšu” pārbaudīti ar imitāciju 26.12. |
 | Saglabāt aprobācijas sākotnējos novērojumus, ekrānuzņēmumus, žurnālus un CSV | Daļēji: novērojumi reģistrā saīsināti; faili nav saņemti |
 
+### 03. posma atkārtotā aprobācija (2026-12-26): 0.44.0 nav izturēta
+
+| Prasība | Stāvoklis |
+|---|---|
+| 29 punktu saraksts (galvenais) un GPT papildinājums (tikai papildina; salīdzināt abus, atgriezt izlaisto) | 0.45.0 testa vidē; [reģistrs ar stāvokļiem](uzdevumi/03_aprobacija_2026-12-26.md); gaida aprobāciju |
+| Vadītāja un dalībnieka mijiedarbības loģiku izskatīt kā vienu plūsmu | 0.45.0 |
+| Vadītāja panelis līdz nodarbībai viegli saprotams, sadalīts posmos bez gariem sarakstiem; iestatījumus saglabā, neko nenoņem | 0.45.0, seši soļi |
+| Skices (mēlīte, dominējošā acs) ir tikai paraugi, programmā kā attēlus neiekļauj; vienots, interaktīvs dizains | 0.45.0 |
+| Pirms nodošanas testā veikt pilnu visu ekrānu vizuālo pārbaudi (spēkā arī turpmāk) | 0.45.0 |
+
 ## Zari un PR
 
 Stāvoklis 2026-12-26. Zaru nosaukumi sākas ar `claude/project-thread-`. Zarus nedzēš.
 
 | Zars | Versija | PR | Saturs | Pret 0.44.0 |
 |---|---|---|---|---|
-| `pu8wpf` | 0.44.0 | 32 | 03. posms līdz aprobācijas labojumiem | testa vide |
+| `pu8wpf` | 0.45.0 | 32 | 03. posms līdz atkārtotās aprobācijas labojumiem | testa vide |
 | `mwjxn4-03e`, `-030`, `-031` | 0.29.0–0.40.0 | 25, 26, 27 | QR anketa, dalībnieka vide, nodarbības gaita | ietverts |
 | `tgba6a`, `vyezub`, `mwjxn4-042`, `t0q3hg`, `b34ioo` | 0.33.1–0.43.0 | – | kājene, rezultātu ekrāns, pogas, izstrādātāja režīms, apmācība | ietverts |
 | `2h2h62` | 0.28.0 | 31 | limita noteikums, reģistra I sadaļa | nav |

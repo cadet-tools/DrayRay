@@ -65,6 +65,8 @@ export class Shooter {
     this.onFinish = onFinish;
     this.onState = onState;              // sesija atjauno kopējo statusu
     this.onRetryCamera = onRetryCamera;  // „Atjaunot kameru”
+    this.blockedBy = () => null;         // nodarbībā: kāpēc šai pozīcijai sēriju sākt nedrīkst
+    this.halted = false;                 // „Pārtraukt”: sēriju var turpināt vai pabeigt
     this._pausedAt = null;
     this._resultKey = '';                // kas jau uzzīmēts rezultātu skatā
     this.replaying = false;              // vai rezultātā atskaņo šāvienus
@@ -128,6 +130,7 @@ export class Shooter {
         </header>
         <div class="view-target">
           <canvas class="view" role="img"></canvas>
+          <div class="lane-note hidden" role="status"></div>
           <button class="cam-retry hidden" type="button" data-i18n="cam.retry"></button>
           <div class="cam-loading hidden" aria-hidden="true"><span data-i18n="cam.waiting"></span><i></i></div>
           <div class="adjusting hidden" role="status"><span data-i18n="cam.adjusting"></span><i></i></div>
@@ -138,6 +141,8 @@ export class Shooter {
           </div>
           <div class="details hidden">
             <label class="field"><span data-i18n="win.target"></span><select class="target-select"></select></label>
+            <label class="field camera-field"><span data-i18n="win.camera"></span><select class="camera-select"></select></label>
+            <button class="phone-add" type="button" data-i18n="conn.addCamera"></button>
             <div class="field"><span data-i18n="win.detection"></span><button class="mode-toggle" type="button"></button></div>
             <div class="field"><span data-i18n="win.motion"></span><button class="trace-toggle" type="button"></button></div>
             <dl><dt data-i18n="win.camera"></dt><dd class="cam-name"></dd><dt data-i18n="win.codes"></dt><dd class="codes"></dd></dl>
@@ -162,6 +167,7 @@ export class Shooter {
           <div class="shooter-controls">
             <button class="start go solo" type="button"></button>
             <button class="pause-toggle solo hidden" type="button"></button>
+            <button class="finish-toggle solo hidden" type="button" data-i18n="win.finish"></button>
             <button class="arm-toggle" type="button" data-i18n-attr="title:win.testTitle"></button>
             <button class="replay hidden" type="button" data-i18n="win.replay" data-i18n-attr="title:solo.replay;aria-label:solo.replay"></button>
             <button class="restart solo" type="button" data-i18n="one.restart"></button>
@@ -192,6 +198,7 @@ export class Shooter {
     this.pauseBtn = root.querySelector('.pause-toggle');
     this.camRetryBtn = root.querySelector('.cam-retry');
     this.armBtn = root.querySelector('.arm-toggle');
+    this.finishBtn = root.querySelector('.finish-toggle');
     this.traceBtn = root.querySelector('.trace-toggle');
     this.restartBtn = root.querySelector('.restart');
     this.stripEl = root.querySelector('.shot-strip');
@@ -245,6 +252,7 @@ export class Shooter {
     this.detailsEl.classList.toggle('hidden', !open);
     this.detailsBtn.classList.toggle('on', open);
     this.detailsBtn.setAttribute('aria-expanded', String(open));
+    this._fillCameras();
   }
 
   _bind() {
@@ -258,12 +266,13 @@ export class Shooter {
       if (this.onRetryCamera) this.onRetryCamera(this.camera);
     });
     this.armBtn.addEventListener('click', () => this._toggleArm());
+    this.finishBtn.addEventListener('click', () => { this.audio.click(); this.finishHalted(); });
     this.traceBtn.addEventListener('click', () => this._toggleTraces());
     // Atskaņošanu zīmē flow/groupLive.js virs rezultāta attēla.
     this.replayBtn.addEventListener('click', () => { this.audio.click(); this.replaying = !this.replaying; });
     this.restartBtn.addEventListener('click', () => { this.audio.click(); this._requestRestart(); });
     this.detailsBtn.addEventListener('click', () => { this.audio.click(); this._toggleDetails(); });
-    this.modeBtn.addEventListener('click', () => { this.audio.click(); this.toggleMode(); });
+    this.modeBtn.addEventListener('click', () => { this.audio.click(); this.toggleMode(); this.onWindowChoice?.('mode', this.mode); });
     // Aizver „Mērķis un kamera” ar Esc un atgriež fokusu pogai.
     this.root.addEventListener('keydown', (e) => {
       if (e.key !== 'Escape' || this.detailsEl.classList.contains('hidden')) return;
@@ -274,9 +283,18 @@ export class Shooter {
     // iPhone pārlūks pilnekrānu elementam neatbalsta, tāpēc pogu tur nerāda.
     this.fullscreenBtn.classList.toggle('hidden', !document.fullscreenEnabled);
     this.fullscreenBtn.addEventListener('click', () => { this.audio.click(); this.toggleFullscreen(); });
+    this.cameraSelect = this.root.querySelector('.camera-select');
+    this.cameraSelect.addEventListener('change', async () => {
+      this.audio.click();
+      await this.cameraChoice?.pick(this.cameraSelect.value);
+      this._fillCameras();
+    });
+    this.root.querySelector('.phone-add').addEventListener('click', () => { this.audio.click(); this.cameraChoice?.addPhone?.(); });
+    navigator.mediaDevices?.addEventListener?.('devicechange', this._onDevices = () => this._fillCameras());
     this.targetSelect.addEventListener('change', () => {
       this.audio.click();
       this.changeTarget(Number(this.targetSelect.value));
+      this.onWindowChoice?.('target', this.targetIndex);
     });
     this.canvas.addEventListener('click', (e) => { this._toggleDetails(false); this._onCanvasClick(e); });
     // Skaitļi un nosaukumi, ko raksta programma, jāatjauno arī pēc valodas maiņas.
@@ -292,6 +310,21 @@ export class Shooter {
     } else {
       if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
     }
+  }
+
+  // Kameru saraksts „Iestatījumos”: tāpat kā mērķi, kameru var mainīt katrā logā.
+  async _fillCameras() {
+    if (this.detailsEl.classList.contains('hidden') || !this.cameraChoice) return;
+    const devices = await this.cameraChoice.list();
+    this.cameraSelect.replaceChildren(...devices.map((d) => new Option(d.label, d.deviceId)));
+    this.cameraSelect.value = this.camera.running ? this.camera.deviceId : '';
+    // Izvēles saraksts jau nosauc kameru: otru rindu ar to pašu nosaukumu nerāda.
+    const named = this.cameraSelect.selectedIndex >= 0;
+    const info = this.root.querySelector('.cam-name');
+    info.classList.toggle('hidden', named);
+    info.previousElementSibling.classList.toggle('hidden', named);
+    this.cameraSelect.disabled = this.isActive;
+    this.root.querySelector('.phone-add').classList.toggle('hidden', !this.cameraChoice.addPhone);
   }
 
   changeTarget(idx) {
@@ -674,10 +707,12 @@ export class Shooter {
   }
 
   _updateStartBtn() {
-    const active = this.isActive;
+    const active = this.isActive && !this.halted;
     put(this.startBtn, active ? 'win.stop' : 'win.start');
     this.startBtn.classList.toggle('go', !active);
     this.startBtn.classList.toggle('danger', active);
+    this.startBtn.disabled = !active && !this.halted && !!this.blockedBy();
+    this.finishBtn.classList.toggle('hidden', !this.halted);
     // Sērijas laikā testa vietā ir pauze; mērķi un noteikšanu tad mainīt nevar.
     const pausable = this.isLive || this.isPaused;
     this.pauseBtn.classList.toggle('hidden', !pausable);
@@ -685,6 +720,7 @@ export class Shooter {
     this.armBtn.disabled = this.state !== STATE.READY && this.state !== STATE.ARMED;
     put(this.pauseBtn, this.isPaused ? 'one.resume' : 'one.pause');
     this.targetSelect.disabled = active;
+    if (this.cameraSelect) this.cameraSelect.disabled = active;
     this.modeBtn.disabled = active;
     this.root.querySelector('.locked-note').classList.toggle('hidden', !active);
     this.root.dataset.state = this.camera.error ? 'error' : this.state;
@@ -710,6 +746,7 @@ export class Shooter {
 
   resume() {
     if (this.state !== STATE.PAUSED) return;
+    if (this.blockedBy()) { toast('toast.blocked', 'warn', { name: this._label }); return; }
     if (!this.camera.ready) { toast('toast.cameraFirst', 'warn', { name: this._label }); return; }
     const now = performance.now();
     const gap = now - (this._pausedAt || now);
@@ -718,9 +755,24 @@ export class Shooter {
     this._pausedAt = null;
     this.engine.holdFrom(now);
     this._captureBackground();
+    this.halted = false;
     this.state = STATE.LIVE;
     this.render();
     this._notify();
+  }
+
+  // Sēriju aptur, bet nepabeidz: „Turpināt” šauj tālāk, „Pabeigt” saglabā rezultātu.
+  halt() {
+    if (this.state === STATE.LIVE) this.pause();
+    if (this.state !== STATE.PAUSED) return;
+    this.halted = true;
+    this.render();
+    this._notify();
+  }
+
+  finishHalted() {
+    if (!this.halted) return;
+    this._finish();
   }
 
   // Kamera pazuda: sēriju aptur pauzē, lai rezultāti nepazūd; atskaiti atceļ.
@@ -735,6 +787,7 @@ export class Shooter {
   }
 
   dispose() {
+    navigator.mediaDevices?.removeEventListener?.('devicechange', this._onDevices);
     this._countdownGen += 1;
     this.state = STATE.IDLE;
     this._offLang();
@@ -838,13 +891,17 @@ export class Shooter {
       this._notify();
       return;
     }
-    if (this.isLive || this.isPaused) this._finish();
+    if (this.halted) this.finishHalted();
+    else if (this.isLive || this.isPaused) this.halt();
   }
 
   startSolo() {
     if (!this.camera.ready) { toast('toast.cameraFirst', 'warn', { name: this._label }); return; }
     if (!this.H) { toast('toast.notCalibrated', 'warn', { name: this._label }); return; }
+    // Pēc „Pārtraukt” „Sākt” saglabā apturēto sēriju un sāk jaunu.
+    if (this.halted) this.finishHalted();
     if (this.isActive) return;
+    if (this.blockedBy()) { toast('toast.blocked', 'warn', { name: this._label }); return; }
     if (this.state === STATE.DONE) {
       this._resetSession();
       this.render();
@@ -883,7 +940,8 @@ export class Shooter {
 
   // Sagatavošana kopējai (sinhronai) atskaitei — sesija vada audio.
   armForGroupCountdown() {
-    if (!this.camera.ready) return false;
+    if (this.halted) this.finishHalted();
+    if (!this.camera.ready || this.blockedBy()) return false;
     if (this.state === STATE.DONE) this._resetSession();
     this._clearPrepShots(); // arī pēc „Beigt testu”: testa atzīmes sērijā neiet līdzi
     if (this.state === STATE.ARMED) {
@@ -920,6 +978,7 @@ export class Shooter {
   }
 
   _finish() {
+    this.halted = false;
     this.state = STATE.DONE;
     this.countLabel = null;
     this._pausedAt = null;
@@ -931,6 +990,7 @@ export class Shooter {
   }
 
   _resetSession() {
+    this.halted = false;
     this._countdownGen += 1;
     this.replaying = false;
     this.shots = [];
@@ -1438,7 +1498,7 @@ export class Shooter {
     if (this.targetProblem) return [this.targetProblem === 'moved' ? 'phase.moved' : 'phase.lost', 'bad'];
     switch (this.state) {
       case STATE.CALIBRATING: return ['phase.corner', 'warn', { n: this.calPts.length + 1 }];
-      case STATE.READY: return ['phase.ready', 'ok'];
+      case STATE.READY: return this.blockedBy() ? ['phase.waitPerson', 'warn'] : ['phase.ready', 'ok'];
       case STATE.ARMED: return ['phase.test', '', { n: this.prepShots.length }];
       case STATE.COUNTDOWN: return ['phase.countdown', 'live'];
       case STATE.LIVE: return ['phase.live', 'live', { n, of }];

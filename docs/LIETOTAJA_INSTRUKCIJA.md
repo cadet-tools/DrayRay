@@ -65,14 +65,20 @@ Ja treniņa laikā parādās, ka mērķis pazudis vai pakustējies, parādi kame
 
 ## 5. Grupas nodarbība
 
-Vadītāja sākumlapā spied **Sākt nodarbību**. Četros soļos izvēlies:
+Vadītāja sākumlapā spied **Sākt nodarbību**. Priekšā ir seši īsi soļi:
 
 1. **Vingrinājums:** uzdevums un šāvienu skaits.
-2. **Dalībnieki:** skaits un katra vārds un uzvārds (obligāti; bez tiem nodarbība nesākas).
-3. **Aprīkojums:** automātiska vai manuāla mērķa noteikšana, kameras tips un skaits.
-4. **Drošība:** pēc animācijas apstiprini visus četrus punktus.
+2. **Dalībnieki:** pozīciju skaits, sērijas, piegājieni un rindas kārtība.
+3. **Aprīkojums:** automātiska vai manuāla mērķa noteikšana, kameras tips un skaits, mērķu un kameru sadalījums.
+4. **Anketa:** grupa, papildu lauki ar nosaukumiem, pieteikšanās telefonā un datu glabāšana.
+5. **Drošība:** pēc animācijas apstiprini visus četrus punktus.
+6. **Kopsavilkums:** izvēlētais vienuviet, QR reģistrācija, rinda un vārdi pozīcijām bez telefoniem.
 
-Spied **Uz treniņu**. Kad pie katra vārda ir **Gatavs**, spied **Sākt visiem**. Sērijas laikā katra logā redzams kameras attēls vai, izvēloties **Grafiskais**, zīmēts mērķis. **Pārtraukt visiem** aptur visus uzreiz.
+Vadītāja un individuālā treniņa iestatījumi saglabājas atsevišķi. Nodarbību var sākt arī bez dalībniekiem un pievienot tos vēlāk (ar QR kodu vai ar roku).
+
+Spied **Uz treniņu**. Sēriju var sākt, kad pozīcijā ir apstiprināts dalībnieks; kameru un mērķi pārbauda ar **Tests**. Sērijas laikā katra logā redzams kameras attēls vai, izvēloties **Grafiskais**, zīmēts mērķis. **Pārtraukt visiem** aptur sēriju, pēc tam var **Turpināt** vai **Pabeigt**. Ja dalībnieks atvienojas vai aiziet, sērija apstājas un vadītājs to redz mērķa logā. Ja dalībniekam jāatkārto vingrinājums, to apstiprina vadītājs. Nodarbību beidz ar ikonu augšā pa labi.
+
+**Telefoni kā kameras:** poga **+ Telefons** rāda QR kodu. Var pievienot vairākus telefonus, katru nosaukt un mērķa loga iestatījumos izvēlēties kameru. Ar daudziem telefoniem vienlaikus tas vēl nav pārbaudīts.
 
 | Poga | Taustiņš | Ko dara |
 |---|---|---|

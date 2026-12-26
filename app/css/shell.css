@@ -41,33 +41,15 @@ button.plain:hover:not(:disabled),.sidenav button:hover:not(:disabled),.appbar .
 @keyframes intro-fill{from{transform:scaleX(0)}}
 @media (prefers-reduced-motion:reduce){.intro img,.intro-line i{animation:none}}
 
-/* ---------- Kājene ---------- */
-.foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 24px;min-height:45px;
+/* ---------- Kājene: CADET.LV, DRYRAY, versija, privātums — vienmēr viena rinda ---------- */
+.foot{display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;gap:0 12px;min-height:45px;white-space:nowrap;
   padding:0 max(var(--pad),env(safe-area-inset-right)) env(safe-area-inset-bottom) max(var(--pad),env(safe-area-inset-left));border-top:1px solid var(--line);color:var(--muted);font-size:13px}
 .foot b{color:var(--ink)}
 .foot a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;color:inherit}
 .foot a:hover{color:var(--ink)}
-.foot-dev{display:flex;align-items:center;gap:8px}
-.foot-dev img{display:block;width:auto;height:1.15em}
-.foot-end{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:0 20px;margin-left:auto}
-/* Nedēļas kopsavilkums ir „Mans progress”; kājenē paliek tikai drošības stāvoklis. */
-.foot #footStatus:not(.ok,.warn){display:none}
-.foot-notice::before{content:"";display:inline-block;width:6px;height:6px;margin-right:6px;background:var(--warn)}
-
-/* Telefonā divas rindas: paziņojums un CADET.LV, versija, privātums. */
-@media (max-width:680px){
-  .foot{justify-content:center;gap:0 10px;min-height:0;padding-block:4px env(safe-area-inset-bottom);line-height:1.3;text-align:center}
-  .foot-end{display:contents}
-  .foot .foot-notice{order:-1;flex-basis:100%}
-  .foot #footStatus{order:-2;flex-basis:100%}
-  .foot-dev span{display:none}
-}
-/* Tas pats telefonā guļus. */
-html.phone .foot{justify-content:center;gap:0 10px;min-height:0;padding-block:4px env(safe-area-inset-bottom);line-height:1.3;text-align:center}
-html.phone .foot-end{display:contents}
-html.phone .foot .foot-notice{order:-1;flex-basis:100%}
-html.phone .foot #footStatus{order:-2;flex-basis:100%}
-html.phone .foot-dev span{display:none}
+.foot #footDev img{display:block;width:auto;height:14px}
+@media (max-width:360px){.foot{gap:0 8px;font-size:13px}.foot #footDev img{height:12px}}
+html.phone .foot{min-height:44px}
 
 /* ---------- Informācijas un konta lapas ---------- */
 #info>main{display:block;width:min(100%,860px);margin:8px auto 32px}

@@ -45,7 +45,7 @@ function openViewer(list, start, all) {
 
   const show = () => {
     const r = list[at];
-    const svg = targetSvg(TARGET_CONFIG, '');
+    const svg = targetSvg(TARGET_CONFIG, '').zoomable();
     const rows = [];
     let chosen = -1;
     const highlight = (i) => rows.forEach((row, n) => row.classList.toggle('hi', n === i));

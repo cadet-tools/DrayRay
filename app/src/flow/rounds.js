@@ -46,6 +46,7 @@ export function compareView(people, scored) {
   const targets = people.map((p) => {
     const svg = targetSvg(TARGET_CONFIG, '');
     svg.setShots(p.shots, { connect: scored });
+    svg.zoomable();
     return h('figure', {}, svg, h('figcaption', {}, p.name), scored ? analysisButton(p.shots, { remember: false }) : null);
   });
   return h('div', {}, h('div', { class: 'compare-targets' }, ...targets), h('div', { class: 'hist-scroll' }, table(people, scored)));

@@ -17,7 +17,7 @@ export class SoloView {
     this.view = '';
     this.key = '';
     this.train = targetSvg(TARGET_CONFIG);
-    this.result = targetSvg(TARGET_CONFIG);
+    this.result = targetSvg(TARGET_CONFIG).zoomable();
     this.traces = true;
     el('trainTarget').append(this.train);
     el('resultTarget').append(this.result);
@@ -33,6 +33,8 @@ export class SoloView {
     on('trainPause', (s) => s.togglePauseAll());
     on('trainStop', (s, sh) => {
       s.stopAll();
+      // Brīvajā treniņā poga saucas „Pabeigt”, tāpēc pauzes starpsoļa nav.
+      if (this.exercise && !this.exercise.scored && sh.halted) s.stopAll();
       // Bez neviena šāviena nav ko rādīt: atpakaļ pie kameras attēla.
       if (!sh.shots.length) sh.restart();
     });
@@ -143,7 +145,7 @@ export class SoloView {
     const paused = shooter.state === 'paused';
     put(el('trainPause'), paused ? 'one.resume' : 'one.pause');
     el('trainPause').disabled = shooter.state === 'countdown';
-    put(el('trainStop'), scored ? 'one.stop' : 'solo.finish');
+    put(el('trainStop'), shooter.halted ? 'win.finish' : scored ? 'one.stop' : 'solo.finish');
     const error = shooter.camera.error;
     const note = el('trainNote');
     const problem = shooter.targetProblem && `status.target${shooter.targetProblem === 'moved' ? 'Moved' : 'Lost'}`;

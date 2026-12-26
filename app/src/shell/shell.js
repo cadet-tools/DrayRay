@@ -6,7 +6,7 @@ import { currentUser } from '../account/auth.js';
 import { PAGE_ROUTES } from './pages.js';
 import { WIP_ROUTES } from '../flow/home.js';
 
-export const PREP_ROUTES = { dalibnieki: 'shooters', aprikojums: 'equip', drosiba: 'safety' };
+export const PREP_ROUTES = { dalibnieki: 'list', aprikojums: 'equip', drosiba: 'safety' };
 const SETUP_ROUTES = ['', 'kas', 'vingrinajumi', 'nodarbiba', ...Object.keys(PREP_ROUTES), 'iestatijumi', 'izglitiba', ...WIP_ROUTES];
 export const isPage = (route) => PAGE_ROUTES.includes(route);
 

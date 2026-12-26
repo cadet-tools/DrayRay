@@ -95,6 +95,6 @@ export function analyseGroup(shots, { ringStep, targetAspect }, hand = 'right') 
   if (off && shape !== 'scattered') causes.push('sights');
   return {
     state: 'ok', count: all.length, early: all.length < SURE_SHOTS, outliers: all.length - pts.length,
-    shape, sector, offset: Math.hypot(c.x, c.y), spread, causes: [...new Set(causes)], seen
+    shape, sector, offset: Math.hypot(c.x, c.y), spread, centre: c, causes: [...new Set(causes)], seen
   };
 }

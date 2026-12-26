@@ -3,6 +3,23 @@ import { TARGET_CONFIG } from '../config.js';
 import { num, put } from '../i18n.js';
 import { h } from '../shell/dom.js';
 import { analyseGroup } from './group.js';
+import { targetSvg } from '../flow/targetSvg.js';
+
+// Pierādījums: tie paši trāpījumi mērķī, grupas vidus, izkliedes aplis un nobīde no centra.
+function evidence(shots, r) {
+  const svg = targetSvg(TARGET_CONFIG, '');
+  svg.setShots(shots);
+  const { ringStep, targetAspect } = TARGET_CONFIG;
+  const x = 500 + r.centre.x * ringStep * 1000, y = 500 + r.centre.y * ringStep * 1000;
+  const mark = (tag, attrs) => { const n = document.createElementNS('http://www.w3.org/2000/svg', tag); for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v); return n; };
+  svg.append(mark('circle', { cx: x, cy: y, r: Math.max(24, r.spread * ringStep * 1000), class: 'an-spread' }),
+    mark('line', { x1: 500, y1: 500, x2: x, y2: y, class: 'an-off' }),
+    mark('path', { d: `M${x - 22} ${y}H${x + 22}M${x} ${y - 22}V${y + 22}`, class: 'an-mid' }));
+  svg.zoomable?.();
+  const legend = h('p', { class: 'an-legend' }, line('span', 'an.legend.shots', {}, { class: 'shots' }), line('span', 'an.legend.mid', {}, { class: 'mid' }),
+    line('span', 'an.legend.spread', {}, { class: 'spread' }), line('span', 'an.legend.off', {}, { class: 'off' }));
+  return h('figure', { class: 'an-target' }, svg, legend);
+}
 
 const KEY = 'dryray_hand';
 const hand = () => { try { return localStorage.getItem(KEY) === 'left' ? 'left' : 'right'; } catch (_) { return 'right'; } };
@@ -35,6 +52,7 @@ function openAnalysis(shots, remember) {
     const nodes = [line('span', 'an.title', {}, { class: 'an-label' }), line('h2', ...title(r)),
       line('p', 'an.facts', { n: r.count, off: num(r.offset, 1), spread: num(r.spread, 1) }, { class: 'hint' })];
     if (r.early) nodes.push(line('p', 'an.early', {}, { class: 'hint' }));
+    nodes.push(evidence(shots, r));
     for (const s of r.seen) nodes.push(line('p', `an.seen.${s}`, {}, { class: 'an-seen' }));
     const pressed = (on, b, fn) => { b.setAttribute('aria-pressed', String(on)); b.addEventListener('click', () => { fn(); draw(); body.querySelector(`[data-key="${b.dataset.key}"]`)?.focus(); }); return b; };
     if (r.causes.length) {

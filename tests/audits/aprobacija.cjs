@@ -87,9 +87,11 @@ const audit = (p) => p.evaluate(() => {
     for (const [lang, vp] of [['lv', { width: 390, height: 844 }], ['en', { width: 360, height: 640 }]]) {
       stage = `${lang} sākums`;
       const pc = await open({ width: 1366, height: 768 }, URL, lang, {}, 'instructor');
-      await pc.evaluate(() => { location.hash = '#/dalibnieki'; });
+      await pc.evaluate(() => { location.hash = '#/nodarbiba'; });
+      await pc.click('#prepSteps [data-step=form]');
       await pc.waitForSelector('#regGroup');
       await pc.fill('#regGroup', 'VAM 10.A'); await pc.press('#regGroup', 'Tab');
+      await pc.click('#prepSteps [data-step=list]');
       await pc.click('#regOpen');
       await pc.waitForSelector('#regBody .conn-qr');
       const link = await pc.locator('#regBody .conn-url').textContent();
@@ -173,9 +175,11 @@ const audit = (p) => p.evaluate(() => {
 
       // A14: jaunā nodarbībā vecie dalībnieki nav sarakstā un nav saskaitīti.
       stage = `${lang} jauna nodarbība`;
+      await pc.click('#prepSteps [data-step=form]');
       await pc.waitForSelector('#regGroup');
       await pc.fill('#regGroup', 'VAM 11.B'); await pc.press('#regGroup', 'Tab');
       await pc.locator('#confirmDlg[open] #confirmOk').click({ timeout: 5000 }).catch(() => {});
+      await pc.click('#prepSteps [data-step=list]');
       await pc.waitForSelector('.reg-earlier');
       ok(`${lang}: jaunā nodarbībā iepriekšējie ir atsevišķi`, await pc.locator('.reg-box > .reg-list li').count() === 0 && await pc.locator('.reg-earlier li').count() >= 1);
       await lesson(tel2, 'finished');

@@ -67,16 +67,22 @@ If the app says the target is lost or has moved, show all four codes to the came
 
 ## 5. Group lesson
 
-On the leader home screen press **Start a lesson**. In four steps choose:
+On the leader home screen press **Start a lesson**. There are six short steps:
 
 1. **Exercise:** the task and the number of shots.
-2. **Participants:** how many, and each one’s first and last name (required; the lesson does not start without them).
-3. **Equipment:** automatic or manual target detection, camera type and number.
-4. **Safety:** after the animation confirm all four points.
+2. **Participants:** number of positions, series, rounds and queue order.
+3. **Equipment:** automatic or manual target detection, camera type and number, assignment of targets and cameras.
+4. **Form:** group, extra named fields, sign-up on phones and data retention.
+5. **Safety:** after the animation confirm all four points.
+6. **Summary:** your choices in one place, QR sign-up, the queue and names for positions without phones.
+
+Leader and individual training settings are kept separately. A lesson can be started without participants; add them later (QR code or by hand).
 
 ![Lesson preparation](ekranuznemumi/0.20_nodarbiba_en.jpg)
 
-Press **Go to training**. When every name shows **Ready**, press **Start all**. During a series each window shows the camera picture or, with **Graphic**, a drawn target. **Stop all** stops everyone at once.
+Press **Go to training**. A series can be started when the position has a confirmed participant; use **Test** to check the camera and the target. During a series each window shows the camera picture or, with **Graphic**, a drawn target. **Stop all** stops the series, then you can **Resume** or **Finish**. If a participant disconnects or leaves, the series stops and the leader sees it in the target window. A repeated exercise needs the leader’s permission. End the lesson with the icon at the top right.
+
+**Phones as cameras:** the **+ Phone** button shows a QR code. You can add several phones, name each one and pick the camera in a target window’s settings. Many phones at once have not been tested yet.
 
 | Button | Key | What it does |
 |---|---|---|

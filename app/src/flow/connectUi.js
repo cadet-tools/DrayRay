@@ -75,12 +75,13 @@ function showPrivacy() {
   dlg.showModal();
 }
 
-// Dalībnieka telefona ekrāns: logotips un pilnekrāns augšā, saturs, darbība un kājene apakšā.
-export function participantShell(body, action = null, { fullscreen = true, status = null } = {}) {
+// Dalībnieka telefona ekrāns: logotips, darbības ikona un pilnekrāns augšā, saturs, darbība un viena kājenes rinda apakšā.
+export function participantShell(body, action = null, { fullscreen = true, status = null, quit = null } = {}) {
   return h('div', { class: 'conn-board' },
-    h('header', { class: 'p-top' }, h('img', { src: './assets/dryray-logo.png', alt: 'DRYRAY' }), h('div', { class: 'p-right' }, status, fullscreen ? fullscreenButton() : null)),
+    h('header', { class: 'p-top' }, h('img', { src: './assets/dryray-logo.png', alt: 'DRYRAY' }), h('div', { class: 'p-right' }, status, fullscreen ? fullscreenButton() : null, quit)),
     h('div', { class: 'p-body' }, ...body.filter(Boolean)),
-    h('footer', { class: 'p-foot' }, action, h('div', { class: 'p-legal' }, h('small', {}, `CADET.LV · DRYRAY v${APP_VERSION}`), button('nav.privatums', showPrivacy, 'p-privacy-link'))));
+    action ? h('div', { class: 'p-foot' }, action) : null,
+    h('footer', { class: 'p-legal' }, h('img', { src: './assets/cadet-lv.png', alt: 'CADET.LV' }), h('b', {}, 'DRYRAY'), h('small', {}, `v${APP_VERSION}`), button('nav.privatums', showPrivacy, 'p-privacy-link')));
 }
 
 // Izvēršama sadaļa: virsraksts izskatās kā poga ar bultiņu, lai var redzēt, ka to var atvērt.

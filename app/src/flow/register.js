@@ -9,7 +9,7 @@ import { newSecret } from '../connect/pairing.js';
 import { FIELDS_MAX, KEEP_DAYS, LABEL_MAX, OPTIONS, PROFILE_MAX, VALUE_MAX, cleanFields, cleanPerson, expired, fullName, loadPeople, savePeople } from '../data/people.js';
 import { numberOf } from './scoreboard.js';
 import { placeOf } from './queue.js';
-import { approve, currentLesson, draw, eligible, endLesson, forget, isConnected, laneNames, loadQueue, onLessonChange, newLesson, openLesson, formData, queueActions, reject, syncQueue } from './lesson.js';
+import { approve, currentLesson, draw, eligible, endLesson, forget, isConnected, isGone, laneNames, loadQueue, onLessonChange, newLesson, openLesson, formData, queueActions, reject, syncQueue } from './lesson.js';
 import { MAX_SERIES } from './queue.js';
 import { confirmAction } from '../ui.js';
 import { showCode } from '../connect/shortcode.js';
@@ -19,6 +19,8 @@ const OPTION_TEXT = {
   register: 'reg.optRegister', presence: 'reg.optPresence', approval: 'reg.optApproval', liveView: 'reg.optLive',
   results: 'reg.optResults', training: 'reg.optTraining', afterSeries: 'reg.optAfterSeries', confirm: 'reg.optConfirm', fullscreen: 'reg.optFullscreen', awake: 'reg.optAwake'
 };
+// Visi iestatījumi sadalīti divās grupās; neviens nav noņemts.
+const GROUPS = { join: ['register', 'presence', 'approval', 'confirm'], phone: ['training', 'liveView', 'results', 'afterSeries', 'fullscreen', 'awake'] };
 
 export const lessonUrl = (lesson) => `${location.origin}${location.pathname}#/savienot/p/${lesson.secret}/${formData()}`;
 
@@ -105,6 +107,12 @@ function showQr() {
   openLesson();
   drawQr();
 }
+// Treniņa loga telefona poga nodarbībā: tas pats pieteikšanās QR, nevis ierīču savienošana.
+export function showLessonQr() {
+  if (!currentLesson() || !loadPeople().options.register || !RELAY_URL) return false;
+  showQr();
+  return true;
+}
 
 function exportCsv() {
   const { fields, list } = loadPeople();
@@ -178,10 +186,39 @@ function queueCard(q, list, again) {
       h('div', { class: 'rot-acts' }, arrow(id, -1, '↑', 'rot.up', i === 0), arrow(id, 1, '↓', 'rot.down', i === q.queue.length - 1), exclude(id))))) : null);
 }
 
-export function registrationPanel({ onNames, shiftSize }) {
+export function registrationPanel({ onNames, shiftSize, onChange = () => {} }) {
   let editing = null;  // labojamā ieraksta id vai 'new'
-  let settingsOpen = false, earlierOpen = false;
+  let earlierOpen = false;
   let drawn = '';
+
+  let adding = false;   // atvērta tukša jauna lauka rinda
+  const extraFields = (fields) => {
+    const set = (list) => {
+      const d = loadPeople();
+      d.fields = cleanFields(list);
+      d.fieldsSet = true;
+      savePeople(d);
+      drawn = '';
+      render();
+    };
+    const row = (name, i) => {
+      const input = textInput(name, LABEL_MAX, { class: 'reg-field-name' });
+      putAttr(input, 'aria-label', 'reg.fieldName', { n: i + 1 });
+      putAttr(input, 'placeholder', 'reg.fieldName', { n: i + 1 });
+      input.addEventListener('change', () => { adding = false; set(Object.assign([...fields], { [i]: input.value })); });
+      const remove = h('button', { type: 'button', class: 'icon reg-field-del' }, '×');
+      putAttr(remove, 'aria-label', 'reg.fieldRemove');
+      putAttr(remove, 'title', 'reg.fieldRemove');
+      remove.addEventListener('click', () => { if (i >= fields.length) { adding = false; drawn = ''; render(); return; } set(fields.filter((_, k) => k !== i)); });
+      return h('li', {}, input, remove);
+    };
+    const rows = [...fields, ...(adding && fields.length < FIELDS_MAX ? [''] : [])].map(row);
+    const add = button('reg.fieldAdd', () => { adding = true; drawn = ''; render(); box().querySelector('.reg-fields li:last-child input')?.focus(); });
+    add.id = 'regFieldAdd';
+    add.disabled = adding || fields.length >= FIELDS_MAX;
+    return h('div', { class: 'reg-fields' }, text('reg.fieldsTitle', 'b'), text('reg.fieldsHint', 'p', { class: 'hint' }), h('ul', {}, ...rows), add);
+  };
+  const box = () => el('regBox');
 
   const render = () => {
     const box = el('regBox');
@@ -190,15 +227,17 @@ export function registrationPanel({ onNames, shiftSize }) {
     const o = data.options;
     const rot = loadQueue();
     const mode = !!lesson && o.register;
+    const formBox = el('regForm'), turnBox = el('regTurns');
     const pane = box.closest('[data-pane]');
     pane.classList.toggle('reg-mode', mode);
-    put(pane.querySelector('h3'), mode ? 'rot.positions' : 'shooters.count');
-    const key = [document.documentElement.lang, editing, JSON.stringify(rot), shiftSize(), JSON.stringify(data), lesson?.started, data.list.map((p) => isConnected(p.id)).join()].join('|');
+    const key = [document.documentElement.lang, editing, JSON.stringify(rot), shiftSize(), JSON.stringify(data), lesson?.started, data.list.map((p) => `${isConnected(p.id)}${isGone(p.id)}`).join()].join('|');
     if (key === drawn) return;
     drawn = key;
+    queueMicrotask(onChange);
     const change = (fn) => { const d = loadPeople(); fn(d); savePeople(d); render(); };
 
-    const parts = [text('reg.hint', 'p', { class: 'hint' })];
+    const parts = o.register ? [text('reg.hint', 'p', { class: 'hint' })] : [text('reg.off', 'p', { class: 'hint' })];
+    const formParts = [];
     // Nodarbības kartīte: stāvoklis, grupa un abas darbības vienuviet.
     const card = [];
     if (lesson) {
@@ -217,14 +256,14 @@ export function registrationPanel({ onNames, shiftSize }) {
         newLesson();
         render();
       });
-      card.push(field('reg.group', group));
+      formParts.push(h('div', { class: 'les-card' }, field('reg.group', group), text('reg.groupHint', 'p', { class: 'hint' }), extraFields(data.fields)));
+      if (data.group) card.push(h('p', { class: 'les-group' }, data.group));
       const open = button(lesson ? 'reg.showQr' : 'reg.open', showQr, 'go');
       open.id = 'regOpen';
       actions_.push(open);
     }
     if (lesson) actions_.push(h('div', { class: 'reg-lesson' }, sure('reg.end', () => { endLesson(); render(); }, 'quiet')));
     if (actions_.length) card.push(h('div', { class: 'les-actions' }, ...actions_));
-    if (lesson && o.register) card.push(text('reg.groupHint', 'p', { class: 'hint' }));
     if (card.length) parts.push(h('div', { class: 'les-card' }, ...card));
 
     // Labošana un pievienošana ar roku.
@@ -246,24 +285,26 @@ export function registrationPanel({ onNames, shiftSize }) {
     const start = () => { draw(shiftSize()); onNames(laneNames()); render(); };
     if (mode && rot) parts.push(queueCard(rot, data.list, start));
     const ready = eligible();
-    if (mode) {
-      // Cik šāvienu sērijā nosaka vingrinājums (1. solis); šeit sērijas un piegājienus.
+    // Cik šāvienu sērijā nosaka vingrinājums (1. posms); šeit sērijas un piegājienus.
+    const turns = [];
+    if (o.register) {
       const number = (key, id, label) => {
-        const i = h('input', { type: 'number', id, min: 1, max: MAX_SERIES, inputmode: 'numeric' });
+        const i = h('input', { type: 'number', id, min: 1, max: MAX_SERIES, inputmode: 'numeric', disabled: !!rot });
         i.value = data[key];
         i.addEventListener('change', () => change((d) => { d[key] = Math.min(MAX_SERIES, Math.max(1, Math.round(Number(i.value)) || 1)); }));
         return field(label, i);
       };
-      if (!rot) {
-        const stay = h('select', { id: 'regStay' }, h('option', { value: '' }, t('reg.turnQueue')), h('option', { value: '1' }, t('reg.turnStay')));
-        stay.value = data.stay ? '1' : '';
-        stay.addEventListener('change', () => change((d) => { d.stay = stay.value === '1'; }));
-        const draws = button('rot.draw', start, 'go');
-        draws.id = 'rotDraw';
-        draws.disabled = !ready.length;
-        parts.push(h('div', { class: 'rot-setup' }, number('series', 'regSeries', 'reg.seriesCount'), number('passes', 'regPasses', 'reg.passCount'), field('reg.turnMode', stay)),
-          text(ready.length ? 'rot.ready' : 'rot.wait', 'p', { class: 'hint' }), draws);
-      }
+      const stay = h('select', { id: 'regStay', disabled: !!rot }, h('option', { value: '' }, t('reg.turnQueue')), h('option', { value: '1' }, t('reg.turnStay')));
+      stay.value = data.stay ? '1' : '';
+      stay.addEventListener('change', () => change((d) => { d.stay = stay.value === '1'; }));
+      turns.push(h('div', { class: 'rot-setup' }, number('series', 'regSeries', 'reg.seriesCount'), number('passes', 'regPasses', 'reg.passCount'), field('reg.turnMode', stay)));
+      if (rot) turns.push(text('reg.turnsLocked', 'p', { class: 'hint' }));
+    }
+    if (mode && !rot) {
+      const draws = button('rot.draw', start, 'go');
+      draws.id = 'rotDraw';
+      draws.disabled = !ready.length;
+      parts.push(text(ready.length ? 'rot.ready' : 'rot.wait', 'p', { class: 'hint' }), draws);
     }
 
     const current_ = data.list.filter((p) => !p.past), earlier = data.list.filter((p) => p.past);
@@ -272,16 +313,17 @@ export function registrationPanel({ onNames, shiftSize }) {
       const details = data.fields.map((f) => p.values[f]).filter(Boolean).join(' · ');
       const chips = [
         expired(p, data.keepDays) ? chip('reg.expired', 'reg-old') : null,
-        lesson && isConnected(p.id) ? chip('reg.online', 'ok') : null,
+        lesson && !p.past && !p.left && isGone(p.id) ? chip('reg.gone', 'wait') : lesson && isConnected(p.id) ? chip('reg.online', 'ok') : null,
         lesson && o.presence && !p.past && !p.left ? chip(p.present ? 'reg.present' : 'reg.absent', p.present ? 'ok' : 'wait') : null,
         lesson && o.approval && p.approved && !p.left ? chip('reg.approved', 'ok') : null,
+        lesson && p.again && !p.left ? chip('reg.again', 'wait') : null,
         lesson && !p.manual && !p.past && !p.left ? chip(p.safe ? 'reg.safe' : 'reg.unsafe', p.safe ? 'ok' : 'wait') : null,
         p.left ? chip('reg.left', 'wait') : null,
         lesson && !p.past && !p.left && placeOf(p.id)?.kind === 'complete' ? chip('reg.done', 'ok') : null,
         p.manual ? chip('reg.manual', '') : null,
         lesson && p.past ? chip('reg.past', '') : null
       ].filter(Boolean);
-      const needsApproval = lesson && o.approval && !p.approved && !p.past && !p.left;
+      const needsApproval = lesson && (p.again || (o.approval && !p.approved)) && !p.past && !p.left;
       return h('li', {},
         h('div', { class: 'reg-who' }, h('b', {}, fullName(p)), details ? h('span', {}, details) : null, chips.length ? h('div', { class: 'reg-chips' }, ...chips) : null),
         needsApproval ? button('reg.approve', () => { approve(p.id); render(); }, 'go') : null,
@@ -293,7 +335,7 @@ export function registrationPanel({ onNames, shiftSize }) {
     if (editing === 'new') rows.push(editor({ id: newSecret().slice(0, 22), name: '', surname: '', values: {}, time: Date.now() }));
 
     const title = h('p', { class: 'reg-count' });
-    const waiting = lesson && o.approval ? current_.filter((p) => !p.approved && !p.left) : [];
+    const waiting = lesson ? current_.filter((p) => !p.left && (p.again || (o.approval && !p.approved))) : [];
     put(title, 'reg.count', { n: current_.filter((p) => !p.left).length });
     if (current_.length) parts.push(title);
     if (rows.length) parts.push(h('ul', { class: 'reg-list' }, ...rows));
@@ -322,15 +364,14 @@ export function registrationPanel({ onNames, shiftSize }) {
     }
     parts.push(h('div', { class: 'group-row' }, ...actions));
 
-    // Iestatījumi un nosauktie profili.
-    const checks = Object.keys(OPTIONS).map((k) => {
+    // Iestatījumi un nosauktie profili: atsevišķā posmā „Anketa”, sakārtoti pa grupām.
+    const check = (k) => {
       const input = h('input', { type: 'checkbox', id: `regOpt-${k}` });
       input.checked = o[k];
       input.addEventListener('change', () => change((d) => { d.options[k] = input.checked; }));
       return h('label', { class: 'reg-check' }, input, text(OPTION_TEXT[k], 'span'));
-    });
-    const fields = textInput(data.fields.join(', '), (LABEL_MAX + 2) * FIELDS_MAX, { id: 'regFields' });
-    fields.addEventListener('change', () => change((d) => { d.fields = cleanFields(fields.value.split(',')); d.fieldsSet = true; }));
+    };
+    const group_ = (key, ...nodes) => h('section', { class: 'reg-group' }, text(key, 'h3'), ...nodes);
     const keep = h('select', { id: 'regKeep' }, ...KEEP_DAYS.map((n) => h('option', { value: n }, n ? t('reg.days', { n: num(n, 0) }) : t('reg.keepAlways'))));
     keep.value = String(data.keepDays);
     keep.addEventListener('change', () => change((d) => { d.keepDays = Number(keep.value); }));
@@ -350,20 +391,21 @@ export function registrationPanel({ onNames, shiftSize }) {
     });
     saveProfile.id = 'regProfileSave';
 
-    const settings = h('details', { class: 'reg-settings', open: settingsOpen }, summary('reg.settings'),
-      data.profiles.length ? field('reg.profile', profile) : null,
-      h('div', { class: 'reg-checks' }, ...checks),
-      field('reg.fields', fields), field('reg.keep', keep), text('reg.keepHint', 'p', { class: 'hint' }),
-      field('reg.profileName', profileName),
-      h('div', { class: 'group-row' }, saveProfile, current ? sure('reg.profileDelete', () => change((d) => { d.profiles = d.profiles.filter((p) => p.name !== current.name); })) : null));
-    settings.addEventListener('toggle', () => { settingsOpen = settings.open; });
-    parts.push(settings);
+    formParts.push(h('div', { class: 'reg-settings' },
+      group_('reg.grpJoin', ...GROUPS.join.map(check)),
+      group_('reg.grpPhone', ...GROUPS.phone.map(check)),
+      o.register ? null : h('section', { class: 'reg-group' }, extraFields(data.fields)),
+      group_('reg.grpKeep', field('reg.keep', keep), text('reg.keepHint', 'p', { class: 'hint' }),
+        data.profiles.length ? field('reg.profile', profile) : null, field('reg.profileName', profileName),
+        h('div', { class: 'group-row' }, saveProfile, current ? sure('reg.profileDelete', () => change((d) => { d.profiles = d.profiles.filter((p) => p.name !== current.name); })) : null))));
     box.className = 'reg-box';
     box.replaceChildren(...parts);
+    turnBox.replaceChildren(...turns);
+    formBox.replaceChildren(...formParts);
   };
 
   onLessonChange(() => { render(); drawQr(); fillScreen(); });
-  setInterval(() => { if (el('regBox').offsetParent) render(); }, 1000);
+  setInterval(() => { if (['regBox', 'regForm', 'regTurns'].some((id) => el(id).offsetParent)) render(); }, 1000);
   el('regClose').addEventListener('click', () => el('regDlg').close());
   el('regDlg').addEventListener('close', () => { el('regBody').replaceChildren(); });
   return {

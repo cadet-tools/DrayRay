@@ -110,7 +110,7 @@ const PHONE = { hasTouch: true, isMobile: true };
       await pc.waitForFunction(() => !document.querySelector('#soloStart').disabled, null, { timeout: 40000 });
       await pc.waitForSelector('#soloCameras select', { state: 'attached' });
       const pick = await pc.$eval('#soloCameras select', (e) => e.options[e.selectedIndex].textContent);
-      ok('individuāli: telefons ir izvēlētā kamera un mērķis atrasts', pick === 'Telefons', pick);
+      ok('individuāli: telefons ir izvēlētā kamera un mērķis atrasts', pick === 'Telefons 1', pick);
       ok('datora kameru neieslēdz', await pc.evaluate(() => window.__sim.streams.length === 0));
       await shot(pc, 'pc-train-start');
       await pc.click('#soloStart');
@@ -127,7 +127,7 @@ const PHONE = { hasTouch: true, isMobile: true };
       await shot(pc, 'pc-train');
 
       // Vadītāja vide: tā pati kamera sagatavošanā. Atvienojot atgriežas datora kamera.
-      await pc.click('#trainStop');
+      await L.stop(pc, '#trainStop');
       if (await pc.locator('#confirmDlg[open]').count()) await pc.click('#confirmOk');
       await pc.goto(`${URL}#/kas`); await pc.reload();
       ok('pēc lapas pārlādes telefona kamera nav saglabāta', await pc.evaluate(() => !localStorage.getItem('dryray_settings_v1').includes('"phone"')));
@@ -155,7 +155,6 @@ const PHONE = { hasTouch: true, isMobile: true };
     ok('bez starpnieka: skaidrs paziņojums un nav pogas', await off.locator('.conn button').count() === 0 && (await off.locator('.conn .note').textContent()).includes('vēl nav ieslēgta'));
     // Apakšlapās izvēlnes nav; to atver no sākumlapas.
     await off.evaluate(() => { location.hash = '#/'; });
-    await off.click('[data-role=solo]');
     await off.click('#menuBtn');
     const item = await off.locator('#navList a[data-route="savienot"]').textContent();
     ok('telefona izvēlnē „Savienot ar datoru” bez „Izstrādē”', item.includes('Savienot ar datoru') && !item.includes('Izstrādē'), item);

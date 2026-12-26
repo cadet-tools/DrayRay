@@ -1059,10 +1059,7 @@ html.phone #app[data-view=group] .shooter:not(:fullscreen) .shot-analysis{displa
 @keyframes p-breathe{50%{opacity:.35;transform:scale(.88)}}
 @media (prefers-reduced-motion:reduce){.p-mark.pop,.p-mark.breathe{animation:none}}
 .conn .p-wide + .p-wide{min-height:48px;font-size:16px}
-.conn .p-foot .p-quit{min-height:44px;width:100%;max-width:420px}
 .p-foot > div{width:100%}
-.p-legal{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 12px}
-.conn .p-legal .p-privacy-link{--edge:var(--line);min-height:32px;min-width:0;padding:0 12px;font-size:12px;color:var(--muted)}
 .dialog.p-dlg{width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);z-index:60}
 .p-dlg[open]{display:flex;flex-direction:column;gap:12px}
 .p-dlg h2,.p-dlg p{margin:0}
@@ -1113,9 +1110,8 @@ html.phone #app[data-view=group] .shooter:not(:fullscreen) .shot-analysis{displa
 /* Guļus: darbība pa kreisi, kājenes paraksts un privātums pa labi, nepārklājoties. */
 @media (orientation:landscape) and (max-height:600px){
   .p-foot{grid-auto-flow:row}
-  .p-foot > div:not(.p-legal){grid-auto-flow:column;justify-content:center;align-items:center}
-  .conn .p-foot .p-wide,.conn .p-foot .p-quit{min-height:40px;width:auto;min-width:200px}
-  .conn .p-legal .p-privacy-link{min-height:28px}
+  .p-foot > div{grid-auto-flow:column;justify-content:center;align-items:center}
+  .conn .p-foot .p-wide{min-height:40px;width:auto;min-width:200px}
 }
 /* A01/A11: nodarbības kartītes pogas vienā rindā ar atstarpi, vienāda augstuma. */
 .les-actions{display:flex;flex-wrap:wrap;align-items:stretch;justify-content:space-between;gap:10px}
@@ -1131,7 +1127,130 @@ html.phone #app[data-view=group] .shooter:not(:fullscreen) .shot-analysis{displa
 /* A02: viena pozīcija ir centrā, nevis pusē platuma. */
 .p-seats[data-count="1"]{grid-template-columns:minmax(0,220px);justify-content:center}
 /* Kājenes paraksts un privātuma saite vienā rindā, lai saturam paliek vairāk vietas. */
-.p-legal{gap:0 8px;flex-wrap:nowrap}
-.p-legal small{white-space:nowrap}
-.conn .p-legal .p-privacy-link{--edge:transparent;--fill:transparent;padding:0 4px;text-decoration:underline;white-space:nowrap}
 .p-foot{padding-block:4px}
+
+/* ---------- 0.45.0: aprobācija 26.12. ---------- */
+/* Dalībnieka kājene: viena rinda ar četriem elementiem. */
+.p-legal{flex:none;display:flex;flex-wrap:nowrap;justify-content:center;align-items:center;gap:0 10px;min-height:36px;padding:0 8px env(safe-area-inset-bottom);border-top:1px solid var(--line);white-space:nowrap;color:var(--muted);font-size:12px}
+.p-legal img{display:block;height:12px;width:auto}
+.p-legal b{color:var(--ink)}
+.p-legal small{font-size:12px;color:var(--muted)}
+.conn .p-legal .p-privacy-link{--edge:transparent;--fill:transparent;min-height:36px;min-width:0;width:auto;margin:0;padding:0 4px;font-size:12px;text-decoration:underline;color:var(--muted);white-space:nowrap}
+/* Dalības beigšana: ikona galvenē. */
+.conn .p-top .p-quit{display:grid;place-items:center;flex:none;width:44px;min-width:44px;min-height:44px;margin:0;padding:0;--edge:var(--line)}
+/* Uz mērķa: brīva pozīcija, gaidīšana, atvienošanās. Testa pogai un šāvienu atzīmēm josla netraucē. */
+.lane-note{position:absolute;left:8px;right:8px;top:8px;z-index:4;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 12px;padding:8px 12px;border:1px solid var(--warn);border-radius:10px;background:rgba(10,13,14,.92);text-align:center}
+.lane-note b{font-size:16px}
+.lane-note span{color:var(--muted)}
+.lane-note button{min-height:40px;margin:0}
+.lane-note.free{border-color:var(--line-2,var(--line))}
+.lane-note.in{border-color:var(--go)}
+.lane-note.in b{color:var(--go)}
+.lane-note.gone{top:8px;bottom:8px;flex-direction:column;border-color:#ff3b30}
+.lane-note.gone b{color:#ff6b5e;font-size:22px}
+.target-lost{position:absolute;left:8px;right:8px;top:50%;transform:translateY(-50%);z-index:3;margin:0;padding:10px 12px;border:1px solid #ff3b30;border-radius:10px;background:rgba(10,13,14,.94);color:#ff8c69;font-weight:600;text-align:center}
+.target-lost.inline{position:static;transform:none;width:100%;max-width:420px;box-sizing:border-box}
+.board-bar > p:not(.conn-status){margin:0;color:var(--muted);font-weight:600}
+/* Mērķis pa visu ekrānu. */
+.dtarget.zoomable{cursor:zoom-in}
+.zoom-dlg{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:8px;box-sizing:border-box;border:0;background:var(--bg);color:var(--ink)}
+.zoom-dlg[open]{display:flex;flex-direction:column;gap:8px}
+.zoom-area{flex:1;min-height:0;overflow:auto;display:grid;place-items:center;overscroll-behavior:contain}
+.zoom-area .dtarget{width:min(100%,calc(100dvh - 90px));height:auto;aspect-ratio:1;cursor:zoom-in}
+.zoom-area.in{place-items:start}
+.zoom-area.in .dtarget{width:250%;max-width:none;cursor:zoom-out}
+.zoom-bar{display:flex;justify-content:center;gap:8px}
+.zoom-bar button{flex:1;max-width:220px;min-height:var(--btn-h,44px);margin:0}
+/* Analīzes pierādījums. */
+.an-target{margin:0;display:grid;justify-items:center;gap:4px}
+.an-target .dtarget{width:min(100%,34dvh,320px);height:auto;aspect-ratio:1}
+.an-spread{fill:rgba(255,176,32,.16);stroke:#ffb020;stroke-width:6}
+.an-off{stroke:#e10600;stroke-width:8;stroke-dasharray:18 12}
+.an-mid{stroke:#e10600;stroke-width:9;fill:none}
+.an-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 12px;margin:0;font-size:12px;color:var(--muted)}
+.an-legend span::before{content:"";display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:50%;background:#1f9bff}
+.an-legend .mid::before{background:#e10600;border-radius:0;height:3px;vertical-align:middle}
+.an-legend .spread::before{background:transparent;border:2px solid #ffb020;width:8px;height:8px}
+.an-legend .off::before{background:none;border-top:3px dashed #e10600;border-radius:0;height:0;width:14px;vertical-align:middle}
+.an-dlg{overflow-y:auto}
+/* Anketas lauki. */
+.reg-fields{display:grid;gap:6px;text-align:left}
+.reg-fields p{margin:0}
+.reg-fields ul{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.reg-fields li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}
+.reg-fields input{width:100%;box-sizing:border-box;min-height:var(--btn-h,44px)}
+.reg-fields .reg-field-del{width:44px;min-height:var(--btn-h,44px);margin:0;font-size:22px}
+.reg-fields > button{justify-self:start;margin:0}
+/* Numurētās pogas: numurs vienmēr kreisajā malā, teksts centrēts atlikušajā vietā. */
+.course-item b{align-self:center}
+.course-item > span{flex:1;min-width:0;text-align:center}
+.prep-steps button{grid-template-columns:28px minmax(0,1fr);justify-items:center;text-align:center}
+.prep-steps .step-no{justify-self:start}
+@media (max-width:760px),(max-height:560px){
+  .prep .prep-steps button{grid-template-columns:18px minmax(0,1fr);justify-items:center;gap:0 4px;text-align:center}
+  .prep .prep-steps button .step-no{grid-row:1;justify-self:start}
+}
+.phone-extra{display:none}
+html.phone .phone-extra{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 16px;grid-column:1/-1}
+html.phone .phone-extra p{margin:0}
+html.phone #roleLink{display:none}
+/* Elpošana: grafiks lielāks. */
+.study .course-art.breath{flex:1 1 auto;min-height:150px}
+.study .course-art.breath svg{max-height:100%}
+.study .course-art.breath svg{width:100%;height:100%}
+/* Dominējošā acs. */
+.eye-scene{display:flex;flex-direction:column;gap:4px;width:100%;max-width:460px;margin:0 auto}
+.eye-scene svg{display:block;width:100%;height:auto;max-height:30dvh}
+.eye-scene .eye-top svg{max-height:10dvh}
+.eye-scene :is(.eye-object,.eye-arrow,.eye-l,.eye-r,.ray-l,.ray-r){transition:transform .5s ease,opacity .3s}
+.eye-scene .eye-arrow{opacity:0}
+.eye-scene[data-closed=right] .eye-object{transform:translateX(-74px)}
+.eye-scene[data-closed=right] .eye-arrow{opacity:1}
+.eye-scene[data-closed=left] :is(.eye-l,.ray-l),.eye-scene[data-closed=right] :is(.eye-r,.ray-r){opacity:.12}
+.eye-buttons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.eye-buttons button{min-width:0;min-height:var(--btn-h,44px);margin:0;padding-inline:4px;font-size:14px}
+.eye-buttons [aria-pressed=true]{--edge:var(--go);color:var(--go)}
+/* Mēlīte. */
+.trg-area{touch-action:none;cursor:grab;width:100%;max-width:460px;margin:0 auto;border:1px solid var(--line);border-radius:12px}
+.trg-area .course-art svg{display:block;width:100%;height:auto;max-height:32dvh}
+.trg-area .trg-flash{opacity:0}
+.trg-area[data-phase=shot] .trg-flash{opacity:1}
+.trg-area[data-phase=shot]{border-color:var(--go)}
+.trg-area[data-phase=jerk]{border-color:#ff3b30}
+.trg-area[data-phase=slack] .trg-no.one,.trg-area[data-phase=wall] .trg-no.two,.trg-area[data-phase=shot] .trg-no.two{fill:#35c486;font-size:28px}
+.trg-range{width:100%;max-width:460px;min-height:44px;margin:0 auto;accent-color:var(--brand)}
+/* Sagatavošana pa posmiem. */
+.prep-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:6px;margin:0;padding:0;list-style:none}
+.prep-summary button{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;margin:0;min-height:44px;text-align:left}
+.prep-summary button span{color:var(--muted);font-weight:400}
+.prep-summary button b{text-align:right;min-width:0;overflow-wrap:anywhere}
+.prep-summary .pending{color:var(--warn)}
+.prep-links{display:flex;flex-wrap:wrap;gap:8px}
+.prep-links button{margin:0;min-height:44px}
+.prep:not(.single) .prep-links,.prep.single .prep-summary{display:none}
+.reg-group{display:grid;gap:8px;padding:12px;background:var(--surface-2);border-radius:8px}
+.reg-group h3{margin:0}
+.reg-settings{display:grid;gap:10px}
+.les-group{margin:0;font-weight:700}
+.reg-box:empty{display:none}
+@media (max-width:900px){.prep .prep-steps,.prep-steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* Vairāki telefoni kā kameras. */
+.conn-phones{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;width:100%;margin:0;padding:0;list-style:none}
+.conn-phones li{display:grid;gap:8px;justify-items:stretch;padding:10px;background:var(--surface-2);border-radius:8px;text-align:left}
+.conn-phones .conn-video{width:100%;max-height:34vh}
+.phone-dlg{width:min(96vw,760px);max-height:92dvh;overflow:auto}
+.phone-dlg .conn-qr{width:min(100%,46dvh)}
+.details .phone-add{width:100%}
+#app:not([data-view=group]) #phoneCamBtn{display:none}
+@media (max-width:1440px){#app[data-view=group] #phoneCamBtn span{display:none}}
+html.phone #phoneCamBtn{display:none}
+@media (min-width:681px) and (max-width:900px){#app[data-view=group] #settingsToggle span{display:none}}
+@media (max-height:700px){.eye-scene svg{max-height:22dvh}.eye-scene .eye-top svg{max-height:8dvh}.eye-scene+.eye-buttons button{min-height:44px}}
+.conn .hist-buttons button{min-width:0}
+.zoom-dlg,.zoom-dlg button{font-family:var(--text)}
+.details dd{min-width:0;overflow-wrap:anywhere}
+/* Paziņojumi nedrīkst aizsegt galvenes pogas; plašā ekrānā anketa ir divās kolonnās, lai nav gara saraksta. */
+.toasts{top:calc(env(safe-area-inset-top,0px) + 62px)}
+@media (min-width:1100px){#regForm.reg-box{grid-template-columns:1fr 1fr;align-items:start;max-width:none}}
+/* Pirksta vieta uz mēlītes: platā ekrānā visi trīs varianti blakus, lai nekas nav aiz apakšējām pogām. */
+@media (min-width:900px){.course-options.rows{grid-template-columns:repeat(3,1fr)}.course-options.rows .course-option{flex-direction:column;justify-content:flex-start;text-align:center}.course-options.rows .course-art{width:100%}}

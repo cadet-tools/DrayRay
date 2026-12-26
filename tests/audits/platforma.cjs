@@ -98,7 +98,7 @@ const G = {
     await viaMenu(p, 'atbalsts'); await page(p, 'atbalsts');
     await p.goBack(); await p.waitForSelector('#homeInstr:visible'); ok('pārlūka „Atpakaļ” ved uz iepriekšējo ekrānu', await route(p) === '', await route(p));
     await p.click('#homeInstr a[href="#/dalibnieki"]');
-    ok('šūna atver tikai savu lapu', await route(p) === '#/dalibnieki' && await p.isVisible('#shooterChooser') && !(await p.isVisible('#prepSteps')));
+    ok('šūna atver tikai savu lapu', await route(p) === '#/dalibnieki' && await p.isVisible('#regBox') && !(await p.isVisible('#prepSteps')));
     await p.click('.brand'); await p.waitForSelector('#homeInstr:visible');
     ok('logotips ved uz sākumu', await route(p) === '' && !(await p.isVisible('#detail')));
 
@@ -172,7 +172,7 @@ const G = {
     const p = await open(b, 'iestatijumi');
     const version = require('fs').readFileSync(`${__dirname}/../../app/src/version.js`, 'utf8').match(/APP_VERSION = '([^']+)'/)[1];
     const foot = await text(p, '#foot');
-    ok('kājenē izstrādātājs, versija un izstrādes paziņojums, bez autora vārda', await p.getAttribute('#footDev img', 'alt') === 'CADET.LV' && foot.includes(`v${version}`) && /vēl nav gatavs lietošanai/.test(foot) && !/Eglis/.test(foot), foot);
+    ok('kājenē tikai CADET.LV, DRYRAY, versija un privātuma politika', await p.getAttribute('#footDev img', 'alt') === 'CADET.LV' && foot.replace(/\s+/g, ' ').trim() === `DRYRAY v${version} Privātuma politika` && !/Eglis/.test(foot), foot);
     ok('izstrādātāja saite ir saziņas adrese', await p.getAttribute('#footDev', 'href') === 'mailto:cadet.latvia@gmail.com');
     ok('kājenes saite uz privātuma politiku', (await p.$$eval('#foot a[data-route]', (l) => l.map((a) => a.dataset.route))).join() === 'privatums');
     await p.evaluate(() => { location.hash = '#/par'; }); await page(p, 'par');

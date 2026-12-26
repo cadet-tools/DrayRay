@@ -2,6 +2,28 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
+## [0.45.0] – 2026-12-26
+
+03. posma atkārtotās aprobācijas labojumi (29 punkti, [reģistrs](docs/uzdevumi/03_aprobacija_2026-12-26.md)). Pārbaudīts tikai ar imitētu kameru un starpnieku.
+
+### Pievienots
+
+- Vadītāja sagatavošana sešos soļos ar kopsavilkumu; anketas papildu lauki ar nosaukumiem.
+- Nodarbības sākšana bez dalībniekiem un dalībnieka pievienošana ar roku; atkārtošanai vajag vadītāja atļauju.
+- Vairāki telefoni kā kameras ar nosaukumiem; kameras izvēle katram mērķa logam.
+- „Turpināt” un „Pabeigt” pēc sērijas apturēšanas; mērķa palielināšana ar pieskārienu; mērķa attēls analīzē.
+- Interaktīvi dominējošās acs un mēlītes nospiešanas soļi; lielāks elpošanas grafiks.
+
+### Mainīts
+
+- Vadītāja un individuālā treniņa iestatījumi saglabājas atsevišķi.
+- Kājene vienā rindā bez paziņojuma par izstrādi; nodarbību beidz ar ikonu galvenē.
+- Testa vides uzraksts ir neliels paziņojums augšā centrā.
+
+### Labots
+
+- Bez apstiprināta dalībnieka pozīcijā sēriju nevar sākt; atvienošanos un zaudētu mērķi redz dalībnieks un vadītājs, sērija apstājas.
+
 ## [0.44.0] – 2026-12-25
 
 03. posma aprobācijas labojumi ([reģistrs](docs/uzdevumi/03_aprobacija_2026-12-25.md)). Pārbaudīts tikai ar imitētu kameru un starpnieku.

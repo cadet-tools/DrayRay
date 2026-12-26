@@ -32,8 +32,14 @@ export const TYPES = {
     targetId: isId, step: oneOf(...LESSON_STEPS), no: within(0, 9999), position: within(0, 99), positions: within(0, 99), ahead: within(0, 999), series: within(0, 99), of: within(0, 99), pass: within(0, 99), passes: within(0, 99), moved: (v) => typeof v === 'boolean',
     fullscreen: (v) => typeof v === 'boolean', awake: (v) => typeof v === 'boolean',
     // Vai telefonā pirms pozīcijas rāda apmācību.
-    course: (v) => v === undefined || typeof v === 'boolean'
+    course: (v) => v === undefined || typeof v === 'boolean',
+    // Vai vadītāja dators redz dalībnieka mērķi: redz, pazudis, pakustināts, skats aizvērts, nav pozīcijas.
+    target: (v) => v === undefined || ['ok', 'lost', 'moved', 'off', 'none'].includes(v)
   } },
+  // Abas puses ik pa brīdim atgādina, ka savienojums ir dzīvs.
+  ping: { reliable: false, fields: { targetId: isId } },
+  // Telefons, kas kļūst par kameru, pasaka savu modeli (noklusējuma nosaukumam).
+  hello: { reliable: true, fields: { targetId: isId, model: (v) => typeof v === 'string' && v.length <= 40 } },
   // Dalībnieka darbība: esmu klāt, izlasīju drošības noteikumus, esmu pozīcijā, atstāju pozīciju.
   here: { reliable: true, fields: { targetId: isId, what: oneOf('presence', 'safety', 'position', 'left', 'again', 'quit') } },
   board: { reliable: false, fields: {

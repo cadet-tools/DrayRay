@@ -37,7 +37,7 @@ const cleanProfiles = (list) => (Array.isArray(list) ? list : []).map((p) => ({ 
 const cleanRemoved = (list) => (Array.isArray(list) ? list : []).filter((r) => typeof r?.id === 'string' && ['rejected', 'excluded'].includes(r.step));
 // Sēriju un piegājienu skaits: 1–10.
 // Nodarbības atzīmes: klāt, pieņemts, izlasījis drošību, pievienots ar roku (bez telefona), no iepriekšējās nodarbības.
-const flags = (x) => Object.fromEntries(['present', 'approved', 'safe', 'manual', 'past', 'left'].filter((k) => x[k]).map((k) => [k, true]));
+const flags = (x) => Object.fromEntries(['present', 'approved', 'safe', 'manual', 'past', 'left', 'again'].filter((k) => x[k]).map((k) => [k, true]));
 export const count = (v) => (Number.isInteger(v) && v >= 1 && v <= 10 ? v : 1);
 
 export function loadPeople() {
@@ -62,7 +62,7 @@ export function upsertPerson(person) {
   const data = loadPeople();
   const i = data.list.findIndex((p) => p.id === person.id);
   const old = data.list[i];
-  if (i < 0) data.list.push(person); else { const { past, left, ...kept } = flags(old); data.list[i] = { ...person, time: old.time, ...kept }; }
+  if (i < 0) data.list.push(person); else { const { past, left, again, ...kept } = flags(old); data.list[i] = { ...person, time: old.time, ...kept }; }
   return savePeople(data);
 }
 

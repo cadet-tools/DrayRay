@@ -41,8 +41,9 @@ const URL = `http://127.0.0.1:${port}/`;
       await p.click('#prepExList [data-ex=p3]');
       await p.evaluate(() => { document.getElementById('setupShotCustom').value = '1'; document.getElementById('setupShotCustomBtn').click(); });
       await p.click('#nextBtn');
-      await p.waitForSelector('#regOpen');
       await p.click('#shooterChooser [data-n="2"]');
+      await p.click('#prepSteps [data-step=list]');
+      await p.waitForSelector('#regOpen');
       await p.click('#regOpen'); await p.click('#regClose');
       for (const [name, surname] of [['Anna', 'Bērziņa'], ['Kārlis', 'Ozols'], ['Elza', 'Kalniņa'], ['Roberts', 'Liepa']]) {
         await p.click('#regAdd');
@@ -67,9 +68,10 @@ const URL = `http://127.0.0.1:${port}/`;
       await w.waitForSelector('.rs-lane', { timeout: 20000 });
       ok(`${lang}: tablo rāda 2 pozīcijas un 2 rindā`, await w.locator('.rs-lane').count() === 2 && await w.locator('.rs-next li').count() === 2);
 
-      await p.click('#nextBtn'); await p.click('#nextBtn');
+      await p.click('#prepSteps [data-step=safety]');
       await p.waitForSelector('#safetyDlg[open]'); await p.click('#safetyOk');
       for (const box of await p.$$('#safetyChecks input')) await box.check();
+      await p.click('#nextBtn');
       await p.click('#launchBtn');
       await p.waitForSelector('#startAllBtn:not([disabled])', { timeout: 40000 });
       await p.waitForFunction(() => [...document.querySelectorAll('.shooter .phase')].every((e) => /Gatavs|Ready/.test(e.textContent)));
