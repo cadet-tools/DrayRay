@@ -1,4 +1,4 @@
-# DRYRAY ekrānu un skatu saraksts (0.45.0)
+# DRYRAY ekrānu un skatu saraksts (0.45.0 un 0.46.0 dizaina audits)
 
 ### Codex sākuma inventarizācija · 83667622
 
@@ -21,6 +21,25 @@ Kontrolsaraksts saskarnes auditam. Sastādīts no koda (`app/index.html`, `app/s
 **Katru rindu pārbauda:** LV un EN; 320, 360, 375, 390, 430, 768, 1024, 1366, 1920 px; telefonā stāvus un guļus. Telefons šeit nozīmē skārienierīci līdz 600 px platumā vai 500 px augstumā (`html.phone`): tur nav vadītāja vides un „Kas trenējas?”.
 
 **Kā tikt pie skata:** `npm start` mapē `app/` un `http://localhost:8000`; bez kameras – demonstrācijas būve (`node demo/build.cjs _site`, imitēta kamera). Dalībnieka, vadītāja un telefona plūsmas ar imitētu starpnieku rāda testi `dalibnieks.cjs`, `pieteiksanas.cjs`, `aprobacija.cjs`, `telefons.cjs`, `savienojums.cjs` (`tests/audits/`).
+
+### Audita pārklājums
+
+| Grupa | Pārbaudītie piemēri | Atkārtošana |
+|---|---|---|
+| G01–G07 | BOOT, neielādēta lietotne, abas galvenes, izvēlnes, kājene, paziņojumi un apstiprināšana | vizualais, platforma, saskarne |
+| G08 | Zīme pārbaudīta lokālā testa būvē abās valodās. Izvietotās testa vides zīmes redzamība jāpārbauda pēc atļaujas | cloudflare/build-test.cjs |
+| S01–S15 | Lomas, šūnas, vingrinājumi, visi seši soļi, saraksts bez datiem un ar garu vārdu, kļūdaina anketa, aprīkojums, drošība, iestatījumi un izstrādes lapas | vizualais, celi, saskarne |
+| T01–T17 | Drošība, kalibrācija, starts, kamera un grafika, dalībnieku logi, pauze, rezultāts, vēsture, analīze, paziņojumi un beigšana | saskarne, telefons, celi, faze2, pieteiksanas, aprobacija |
+| W01–W06 | QR, prezentācija, izsaukums, tablo, izstrādātāja cilnes izslēgtā un ieslēgtā režīmā, četras drukas lapas | ekrans, pieteiksanas, vizualais |
+| P01–P14, C01–C03 | Kods, reģistrācija, privātums, gaidīšana, apstiprināšana, pozīcijas, mērķis, STOP, rezultāti, iziešana, neaktīva nodarbība, ierīču pāri un saiknes zudums | dalibnieks, pieteiksanas, aprobacija, savienojums, telefons |
+| Apmācība | 18 soļi un noslēgums. Iekļautas arī interaktīvās atbildes | vizualais, aprobacija |
+| R01–R03, K01–K03, X01–X07 | Vēsture, grafiki, atkārtošana, konts, privātums, palīdzība, informatīvās lapas un savienošana | vizualais, konta, celi, platforma |
+| E01–E04 | Šūnas, visas sešas uzdevumu saimes, bibliotēka, redaktors | izglitiba, biblioteka |
+
+Tabula norāda, kur atrast pārbaudes. Ne katram pārejas stāvoklim ir atsevišķs
+attēls visos izmēros. Piemēram, kameras kļūdu, pieslēgšanās un gaidīšanas plūsmas
+izspēlē ar imitāciju noteiktos izmēros. Nav praktiski apstiprināta īsta telefona
+tastatūra, fiziskas ierīces, drukāšana uz papīra vai reāls otrais monitors.
 
 ## 1. Kopējie elementi
 

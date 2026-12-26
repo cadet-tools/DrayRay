@@ -1,8 +1,8 @@
 # DRYRAY dizaina koncepcija
 
-**Spēkā esošais dokuments** saskarnes darbam, arī Codex auditam. Atjaunots 2026-12-26 (0.45.0). Skatu saraksts: [DRYRAY_EKRANI.md](DRYRAY_EKRANI.md). Zemāk „0. Pašreizējais stāvoklis” ir noteicošais; 1.–8. sadaļa ir pamatkoncepcija no 0.14.0.
+**Spēkā esošais dokuments** saskarnes darbam, arī Codex auditam. Atjaunots 2026-12-26. 0.46.0 ir dizaina kandidāts uz 0.45.0 pamata. Apstiprinājums vēl jāsaņem. Skatu saraksts: [DRYRAY_EKRANI.md](DRYRAY_EKRANI.md). Zemāk „0. Pašreizējais stāvoklis” ir noteicošais; 1.–8. sadaļa ir pamatkoncepcija no 0.14.0.
 
-## 0. Pašreizējais stāvoklis (0.45.0)
+## 0. Pašreizējais stāvoklis (0.45.0 un 0.46.0 kandidāts)
 
 ### 0.1. Apstiprinātā koncepcija
 

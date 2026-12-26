@@ -2,7 +2,7 @@
 
 Nodošana no Claude uz Codex **pilnam saskarnes un dizaina auditam un sakārtošanai**. Noteikumi visiem: [AGENTS.md](../AGENTS.md).
 
-## 1. Precīzais stāvoklis
+## 1. Precīzais stāvoklis pirms audita (rezultāts 7. sadaļā)
 
 | Kas | Vērtība |
 |---|---|
@@ -79,7 +79,28 @@ Vēlāk: 03.f, posmi 04–13 ([plāns](DRYRAY_PLANS.md)).
 
 ## 7. Codex rezultāts
 
-_Aizpilda Codex:_ zars, commit, versija, kas mainīts, kas pārbaudīts, kas atlicis. **Jāņa apstiprinātais commit:** _vēl nav_.
+**0.46.0 · `codex/dizaina-audits`**. Programmas gala ieraksts [ba4b715106fe8f47c5087d9bed1282b630b7839f](https://github.com/cadet-tools/DrayRay/commit/ba4b715106fe8f47c5087d9bed1282b630b7839f). Nākamie ieraksti pievieno tikai attēlus un dokumentāciju. Pamats ir 0.45.0 nodošanas zars `83667622`. PR nav atvērts. Kopīgā testa vide, PR #32 un publiskā vide nav mainīti.
+
+### Ko apskatīt
+
+- [Skatu saraksts, sākuma atradumi un pārklājums](DRYRAY_EKRANI.md), [kopīgie stili un lietošana](DRYRAY_DIZAINS.md), [atkārtošana](DRYRAY_TEST_PLAN.md#vizuālā-regresija).
+- [Pirms](ekranuznemumi/audits/pirms), [starpposma attēli un plūsmu kopsavilkumi](ekranuznemumi/audits/kandidats), [0.46.0 atlase](ekranuznemumi/audits/v0.46.0). Salīdzini vienādus failu nosaukumus. Dinamiskie skati ar imitācijas datiem ir JPG pārskatos. Attēli vēl nav apstiprināti etaloni.
+- `app/css/` failos `app.css`, `dev.css`, `flow.css`, `scoreboard.css`, `shell.css` apvienoti vadīklu un atstarpju stili, sakārtoti soļu numuri, anketas, galvenes, kājenes, filtri un īso logu rezultāti. Pēc atbildes izglītības uzdevumā punktus vairs neaizsedz pogu josla. Citi programmas labojumi ir tikai numurs failos `app/src/version.js`, `app/package.json` un `app/package-lock.json`. Dati, savienojums, uztveršana, teksti un nodarbības gaita saglabāti. Satura un privātuma izmaiņas nebija vajadzīgas.
+- `tests/audits/` pievienots `vizualais.cjs`, pielāgoti `lib.cjs`, `visi.cjs` un `valodas.cjs` Windows un ierobežotas atmiņas datoram. Atjaunināti AGENTS.md, README, izmaiņu žurnāls, abas instrukcijas, arhitektūra, lēmumi, dizains, ekrāni, plāns, neatrisinātie jautājumi, testu plāns, versijas un šī nodošana. Pilno sarakstu darba zarā dod `git diff --name-only 83667622 HEAD`.
+
+### Vietējie rezultāti
+
+- Windows, Chrome, Node 26.13.1. Pirms izmaiņām paralēlais tests apstājās atmiņas trūkuma dēļ. Secīgi 1160 pārbaudes izturētas, 28 no 85 grupām kļūdas. Daļā imitēto kameras testu atrasti tikai trīs marķieri. Diagnostikai lietots `AUDIT_CPU=1` un `AUDIT_SERIAL=1`. Sākotnējā demonstrācijā 375×553 bija nogriezta rezultātu rinda.
+- Pēc galvenajiem CSS labojumiem `npm test` izturētas 1526 pārbaudes, 78 no 85 grupām. Septiņas grupas pārsniedza laiku un visas izturēja atkārtojumu ar tiem pašiem limitiem. Punkti 10, 9, 8, 5, 0. Demonstrācijā 183 pārbaudes izturētas, arī īsā logā. Pēc pēdējā izglītības skata CSS labojuma atkārtotas 13 saistītās grupas, 184 pārbaudes izturētas. Pēc versijas maiņas izpildītas versijas un vizuālās pārbaudes. Pilna funkcionālā kopa vienā reizē bez kļūdām nav apstiprināta.
+- 0.46.0 vizuālajā izpildē 382 attēli, 11 logu izmēri katrā valodā. Izkārtojuma automātiskās pārbaudes izturētas. Pārbaudīta arī vietējās testa būves zīme, drukas skats un samazināts redzamais laukums. Ne katra pāreja ir apskatīta visos izmēros.
+- [Attēlu ieraksts 6ae57feb89899f23eb620bb9931b8de849871efb](https://github.com/cadet-tools/DrayRay/commit/6ae57feb89899f23eb620bb9931b8de849871efb) saglabā 85 PNG. Precīzi salīdzina 77, atsevišķi apskata divus sākuma pārejas, divus testa zīmes un četrus drukas attēlus. Pirmajā atkārtojumā 76/77. Dalībnieku numuru malās atšķīrās 10 pikseļi. Atkārtoti iegūti abi varianti, elementi nav pārvietoti. Pēdējās pilnās izpildes atlasītie PNG pret pirmo 0.46.0 kopu sakrita 77/77, pret otro 76/77. Precīzais tests šo atšķirību turpina uzrādīt. Skatīt testu plānu.
+- [Atlikušais](DRYRAY_NEATRISINATIE.md) ietver B06, B09 un P10 pretrunīgos dalības statusus D5. Saglabāti abu aprobāciju reģistri. Visas 247 vēsturisko failu kontrolsummas ārpus app sakrīt. Reāla kamera, telefona ekrāntastatūra, otrais monitors, pārlūka mērogošana un izdruka uz papīra vēl jāpārbauda. Kameras, dalībnieki un starpnieks imitēti. Jaunākie privātie Claude maketi nebija pieejami.
+
+### Nākamais solis
+
+Ar Jāņa atļauju atvērt PR tikai testa videi un salīdzināt izvietoto versiju un commit ar darba zaru. Pēc praktiskas apskates reģistrēt Jāņa lēmumu, tikai tad fiksēt dizaina etalonu un atjaunošanas punktu. Agrāku zaru konfliktus reģistrēt un risināt, saglabājot apstiprināto izskatu un funkcijas.
+
+ **Jāņa apstiprinātais commit:** _vēl nav_.
 
 ## 8. Kur turpina Claude
 

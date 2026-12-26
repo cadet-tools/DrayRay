@@ -2,6 +2,8 @@
 
 For version 0.23.1. [Latviski](LIETOTAJA_INSTRUKCIJA.md)
 
+**0.46.0 design preview.** In a short window, scroll the content above the bottom action bar. In a narrow window, the Leader’s registration form settings stack vertically.
+
 > On the first start the app asks who is training. A short guide is also in the app: **Menu → Help**.
 
 The main part of DRYRAY is training. The education section is kept, but it is not in the menu:

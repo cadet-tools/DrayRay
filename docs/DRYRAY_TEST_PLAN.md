@@ -195,10 +195,13 @@ Pēdējais atdarina mazāku redzamo laukumu. VISUAL_DETAIL=1 pārbauda tikai 390
 Pārbauda obligātos elementus, tukšus skatus, JS kļūdas, horizontālās robežas un viena vecāka vadīklu krustojumus pa teksta rindām.
 Šūnu nošķelto stūru tukšās zonas neuzskata par pārklāšanos. Fiksētās joslas, izvēlnes, animācijas, daudzrindu tabulas un dažādu konteineru pārklāšanos papildus vērtē vizuāli.
 
-Salīdzinājumam norādi atsauču mapi kā pirmo argumentu, piemēram, node vizualais.cjs ../../docs/ekranuznemumi/audits/kandidats.
+Salīdzinājumam norādi atsauču mapi kā pirmo argumentu, piemēram, node vizualais.cjs ../../docs/ekranuznemumi/audits/v0.46.0.
+Mapē kandidats glabājas starpposma attēli pirms versijas maiņas. Abas kopas gaida apstiprinājumu.
+Papildus vizuāli pārbaudi drukas priekšskatījumu, lokāli ģenerētās testa vides zīmi un koda ievadi samazinātā logā.
 Attēlu salīdzināšana ir precīza PNG baitu pārbaude atlasītajiem LV datora un telefona, EN planšetes un mazā telefona skatiem.
 Dinamiskos BOOT, apmācības soļus un izstrādātāja cilnes pārskata manuāli. Izmanto to pašu Chrome versiju, OS un fontus.
 Izmeklē katru atšķirību, salīdzinot jauno attēlu ar atsauci blakus. Pievērs uzmanību valodai, versijas tekstam, izvietojumam un vadīklu skaitam.
+0.46.0 pārbaudē konstatēti divi Chrome malu nogludināšanas varianti failā `1366-768-lv-dalibnieki.png`. Abus saglabā salīdzināšanai mapēs `v0.46.0` un `kandidats`. Atšķīrās tieši 10 pikseļi divu numuru zīmju malās (x 261–262 un 715–716, y 450–453). Ja tests ziņo par atšķirību, pārbaudi visu failu pret abiem variantiem. Citas atšķirības izmeklē atsevišķi. Tests vienmēr salīdzina ar norādīto mapi, bez pielaides.
 Ja trūkst atsauces, tests ziņo par kļūdu. Attēlus nepārraksta. Apstiprināto mapi nosaka tikai pēc Jāņa lēmuma.
 
 Dzīvas nodarbības attēlus ģenerē arī aprobacija.cjs, pieteiksanas.cjs, dalibnieks.cjs, savienojums.cjs un ekrans.cjs.
