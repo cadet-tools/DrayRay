@@ -2,7 +2,7 @@
 
 ## Aktīvā versija
 
-**0.46.1** praktiskās aprobācijas labojumi darba zarā `codex/dizaina-audits`. Testa vidē **0.46.0** (PR #33, būve `c580cb9`). PR #32 un #33 nav apvienoti. Atjaunošanas zars `atjaunosana-v0.45.0` saglabāts (`759bc00`). Zarā `main` un publiskajā vidē ir **0.28.0**. Izstrāde notiek mapē `app/`; numuru rāda kājene. Versijas pēc 0.24.1 aprakstītas [izmaiņu žurnālā](../CHANGELOG.md), atsevišķu zaru numuri un to konflikti [plāna sadaļā „Zari un PR”](DRYRAY_PLANS.md#zari-un-pr).
+**0.46.1** praktiskās aprobācijas labojumi darba zarā `codex/dizaina-audits`. PR #33 paredzēts tikai 0.46.1 testa izvietošanai. Iepriekšējā testa būve `c580cb9` atjaunojama no `atjaunosana-v0.46.0` (`27f38f2`). PR #32 un #33 nav apvienoti. Atjaunošanas zars `atjaunosana-v0.45.0` saglabāts (`759bc00`). Zarā `main` un publiskajā vidē ir **0.28.0**. Izstrāde notiek mapē `app/`; numuru rāda kājene. Versijas pēc 0.24.1 aprakstītas [izmaiņu žurnālā](../CHANGELOG.md), atsevišķu zaru numuri un to konflikti [plāna sadaļā „Zari un PR”](DRYRAY_PLANS.md#zari-un-pr).
 
 Atjaunošanas punkti: `main` ieraksts `52cf93d` (0.19.0), `4e19616` (0.18.0), `240e7fb` (0.17.0, Jāņa apstiprināta), `fd45780` (0.16.0, Jāņa apstiprināta), `e71e888` (0.15.0, Jāņa apstiprināta), `6a39011` (0.14.0, apstiprinātais dizains), zars `atjaunosana-v0.13.0` (pirms saskarnes maiņas) un `audits-sakumstavoklis-2026-12-22` (neskarta D3).
 

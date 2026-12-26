@@ -174,6 +174,28 @@ F5–F7 robežvērtības jānosaka pēc pirmajiem mērījumiem kopā ar projekta
 
 **0.33.0, nodarbība (nav pārbaudīts ar īstiem telefoniem):** 1 pozīcija, 2 telefoni, 2 sērijas: uzņemšana no zvaniņa, drošības noteikumi, izloze, „Tu esi nākamais”, „Esmu pozīcijā”, atļauja, „Sākt visiem”, „Atstāj pozīciju”, nākamais, „Izlaist”, „Izslēgt”, vēsture telefonā.
 
+## V0.46.1 aprobācija
+
+[Testa vide](https://dryray-tests.cadet-latvia.workers.dev) · [Prasību reģistrs](DRYRAY_PLANS.md#jāņa-prasību-reģistrs)
+
+Pārbaudi dzelteno atzīmi „TESTA VIDE · 0.46.1”. Atkārto LV un EN, datorā un telefonā. Ja kas traucē, pieraksti D numuru, ierīci un darbību, pievieno ekrānuzņēmumu.
+
+- [ ] **D03 · Vadītājs → kameras skats.** Brīvā un aizņemtā pozīcijā atver iestatījumus. Paziņojumam jāatstāj redzams pirmais lauks un pogas arī pilnekrānā.
+- [ ] **D04 · Sākums → izvēlne.** Telefonā nospied aizvēršanas pogu. Krustiņam jāpaliek redzamam uz tumša fona, nospiežot jāparādās sarkanai malai.
+- [ ] **D05 · Apmācība → drošība.** Pāršķir visus četrus likumus. Numuram jābūt blakus virsrakstam, arī garais ceturtais teksts jāredz pilnībā.
+- [ ] **D06 · Apmācība → ilustrācijas.** Apskati roku, skavu un pirksta attēlus. Pārbaudi proporcijas un to, vai atzīmes neaizsedz detaļas.
+- [ ] **D07 · Apmācība → komandas.** Pāršķir visas 14 komandas abos virzienos. Salīdzini pirmo ar 13. un 14. Bez paskaidrojuma pogām joprojām jābūt ērti sasniedzamām.
+- [ ] **D10 · Apmācība → garš solis.** Ritini līdz apakšai, spied „Tālāk”, tad „Atpakaļ”. Katram solim jāsākas ar redzamu virsrakstu. Izmēģini arī horizontāli.
+- [ ] **D11 · Apmācība → interaktīvā pamācība.** Pārvieto slīdni. Pārbaudi rāmi, leģendu un statusa tekstu abās fāzēs. Kustības virziena kļūda paliek atvērta.
+- [ ] **D12 · Telefonā → Trenēties → kameras iestatījumi.** Atver dialogu, ritini līdz pēdējai izvēlei un aizver. Visiem laukiem jābūt sasniedzamiem, izvēlēm jāsaglabājas.
+- [ ] **D13 · Mērķi drukāšanai.** Telefonā bez tālummaiņas apskati visas četras lapas un to stūrus. Datorā pārbaudi A4 drukas priekšskatījumu un izdruku 100% mērogā.
+- [ ] **D14 · Mans progress.** Ar esošiem datiem izvēlies dažādus līnijas punktus un stabiņus. Vertikālajai līnijai jāpārvietojas līdzi izvēlētajai vērtībai.
+- [ ] **D15 · Sākums.** Zem LV/EN atrodi „Pievienoties nodarbībai”. Atver to un pārliecinies, ka īso kodu joprojām var ievadīt.
+- [ ] **D16 · Pievienošanās → QR.** Atver un aizver pilnekrāna maketu. Skaties, vai ēna seko sarkanajai līnijai abos virzienos. „Izstrādē” makets kameru neieslēdz.
+- [ ] **D18 · Vadītājs → Dalībnieki → Pozīcijas.** Apskati 1–4 pozīcijas, maini loga platumu. Kartītēm jāaizpilda rinda, četrām vidējā platumā jāveido 2 × 2 režģis.
+- [ ] **D24 · Dalībnieks → dalības beigas.** Pārbaudi, ka līdzās īsā koda iespējai ir QR poga. Atver to un salīdzini ar D16.
+- [ ] **D25 · Vadītājs → Pievienot dalībnieku → Dalībnieks bez telefona.** Fokusē uzvārdu, pārbaudi kļūdas tekstu un abas pogas arī ar atvērtu ekrāntastatūru. Lauki un pogas nedrīkst pārklāties.
+
 ## Vizuālā regresija
 
 ### Praktiskās aprobācijas pārbaude 0.46.1

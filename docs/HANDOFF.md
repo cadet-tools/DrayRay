@@ -81,7 +81,7 @@ Vēlāk: 03.f, posmi 04–13 ([plāns](DRYRAY_PLANS.md)).
 
 ### Praktiskās aprobācijas labojumi · 0.46.1
 
-Darba zars `codex/dizaina-audits`. Vietējais programmas un testa ieraksts `4a8ed27ddd5281438bfbec0ad20efb8085d6c3cd`. Pamats ir izvietotās V0.46.0 darba zara ieraksts `27f38f2c5c2ae69ed265c6dedd2553eda4da5076` un atbilstošā PR #33 testa būve `c580cb9`. [PR #33](https://github.com/cadet-tools/DrayRay/pull/33) ir melnraksts pret nodošanas zaru. 0.46.1 vēl nav izvietota.
+Darba zars `codex/dizaina-audits`. Vietējais programmas un testa ieraksts `4a8ed27ddd5281438bfbec0ad20efb8085d6c3cd`. Pamats ir izvietotās V0.46.0 darba zara ieraksts `27f38f2c5c2ae69ed265c6dedd2553eda4da5076` un atbilstošā PR #33 testa būve `c580cb9`. [PR #33](https://github.com/cadet-tools/DrayRay/pull/33) ir melnraksts pret nodošanas zaru. Jānis atļāvis izvietot 0.46.1 tikai testa vidē ar PR #33. Atjaunošanas zars `atjaunosana-v0.46.0` saglabāts pie `27f38f2`. Izvietojumu pārbauda pēc [PR #33 pārbaudēm](https://github.com/cadet-tools/DrayRay/pull/33/checks) un testa vides versijas. Nākamais solis ir [15 punktu aprobācija](DRYRAY_TEST_PLAN.md#v0461-aprobācija). Šis darba sadalījums ir spēkā tikai šajā posmā. Turpmāk aģentu izvēlas Jānis.
 
 [15 punktu statuss](DRYRAY_PLANS.md#jāņa-prasību-reģistrs) · [ekrāni](DRYRAY_EKRANI.md) · [vizuālās pārbaudes](DRYRAY_TEST_PLAN.md#vizuālā-regresija) · [neatrisinātais](DRYRAY_NEATRISINATIE.md).
 
