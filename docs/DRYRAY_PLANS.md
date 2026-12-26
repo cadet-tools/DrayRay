@@ -4,7 +4,7 @@ Viens posms ir viens PR. Katrs beidzas ar versiju, ko Jānis var izmēģināt. V
 
 ## Secība un statuss
 
-Faktiskais stāvoklis **2026-12-26**. Testa vidē ir 0.45.0 (PR 32, nav apvienots), publiskajā 0.28.0. **Programmas izstrāde apturēta: Codex veic dizaina auditu** ([nodošana](HANDOFF.md)). Moduļi, atkarības un versiju konflikti: [projekta pārskats](https://claude.ai/artifact/UKGR287Nb3p3vFCK5z5N6g); zari šeit: [Zari un PR](#zari-un-pr).
+Faktiskais stāvoklis **2026-12-26**. Testa vidē ir 0.46.1 (PR 33, nav apvienots), publiskajā 0.28.0. **Programmas izstrāde apturēta: V0.46.1 aprobācija pārtraukta, pamācībā konstatēti dizaina defekti; gaida Jāņa norādes** ([nodošana](HANDOFF.md)). Moduļi, atkarības un versiju konflikti: [projekta pārskats](https://claude.ai/artifact/UKGR287Nb3p3vFCK5z5N6g); zari šeit: [Zari un PR](#zari-un-pr).
 
 Rindas ir izpildes secībā, ne numuru secībā; posmu numurus un uzdevumu failus nepārdēvē.
 
@@ -55,6 +55,12 @@ Posmi 01–09 ir pirmās pārdodamās versijas saturs; 10–12 to padara pārdod
 **Pieņemtais risks:** īstā aprīkojuma pārbaude ir posmā 11. Ja telefons vai kamera uztvers slikti, trasēm un ātruma dueļiem var vajadzēt papildu darbu.
 
 ## Jāņa prasību reģistrs
+
+### V0.46.0 aprobācija — atvērtā funkcionālā daļa (14 F punkti)
+
+Pilns saraksts ar Jāņa sākotnējiem formulējumiem un atvērtajiem statusiem: [14 Claude funkcionālie uzdevumi](DRYRAY_NEATRISINATIE.md#v0460-aprobācija--14-claude-funkcionālie-uzdevumi). F01, F02, F08, F09, F11, F15, F16, F17, F19, F20, F21, F22, F23, F24. Četri punkti (F11, F15, F16, F24) pārklājas ar D punktiem, bet funkcionālā daļa nav pabeigta. 15 D + 14 F − 4 kopīgie = 25 sākotnējie punkti.
+
+**V0.46.1 praktiskā aprobācija pārtraukta (Jāņa ziņa 26.12.2026.)** — pamācībā ir dizaina defekti. Konkrētie jaunie novērojumi vēl jāsaņem. Codex dizains nav apstiprināts; Claude izstrāde nav atsākta. Jānis pats nosaka nākamo aģentu un darba uzdevumus.
 
 ### V0.46.0 praktiskā aprobācija · V0.46.1 labojumi
 

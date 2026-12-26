@@ -2,6 +2,10 @@
 
 Nodošana no Claude uz Codex **pilnam saskarnes un dizaina auditam un sakārtošanai**. Noteikumi visiem: [AGENTS.md](../AGENTS.md).
 
+## Aktuālais statuss — V0.46.1
+
+Testa vidē izvietota V0.46.1 (būve `613c416`; darba zara dokumentācijas pamats `75e9969`, PR #33 melnraksts). Jānis 26.12.2026. paziņoja: „aprobāciju neturpinu jo jau pamācībā ir dizaina defekti”. **Aprobācija apturēta; dizains nav apstiprināts.** Konkrētie jaunie defekti vēl jāsaņem. Claude izstrādi neatsāk bez Jāņa lēmuma. Pilns [14 funkcionālo uzdevumu saraksts ar sākotnējiem formulējumiem](DRYRAY_NEATRISINATIE.md#v0460-aprobācija--14-claude-funkcionālie-uzdevumi); saglabāti arī visi 15 D, 34 un 29 iepriekšējie punkti. Sadalījums Codex/Claude ir tikai šim posmam. Turpmāk aģentu un kārtību izvēlas Jānis. Šajā ierakstā mainīta tikai dokumentācija, ne programma, versija, izpildes kārtība vai vide.
+
 ## 1. Precīzais stāvoklis pirms audita (rezultāts 7. sadaļā)
 
 | Kas | Vērtība |
