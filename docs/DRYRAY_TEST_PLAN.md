@@ -176,6 +176,14 @@ F5–F7 robežvērtības jānosaka pēc pirmajiem mērījumiem kopā ar projekta
 
 ## Vizuālā regresija
 
+### Praktiskās aprobācijas pārbaude 0.46.1
+
+Pēc sagatavošanas mapē `tests/audits` papildus palaid `node dizaina-aprobacija.cjs`. Darbojas lokāli portā 8137. LV un EN logi 390×844, 1366×768, 320×568 un 844×390. Ja jāatkārto viena kombinācija, `DESIGN_CASE` filtrē pēc platuma un valodas, piemēram, `^390-lv$`. Pilnajai izpildei filtru noņem.
+
+Pārbaude saglabā attēlus jaunā `shots/aprobacija-*` mapē. Apskati komandas, pirksta attēlus, skenera abas kustības fāzes, kameras dialogu, grafiku, izvēlni, īso kodu, dalības noslēgumu, pozīcijas un manuālo anketu. Pozīcijām, dialogam, grafikiem un noslēgumam lieto izolētus programmas komponentus ar imitācijas datiem. Testa pārlūks pievieno tikai lokālus eksportus. Pārbaudi arī reālo plūsmu ar `npm test`. Drukas emulācijā pārbauda četras A4 lapas. Lietotāja ekrānuzņēmumus repozitorijā nepievieno.
+
+### Pilnā matrica
+
 No tests/audits pēc npm ci un CHROME iestatīšanas palaid šīs komandas secīgi.
 
 ```sh
@@ -195,7 +203,7 @@ Pēdējais atdarina mazāku redzamo laukumu. VISUAL_DETAIL=1 pārbauda tikai 390
 Pārbauda obligātos elementus, tukšus skatus, JS kļūdas, horizontālās robežas un viena vecāka vadīklu krustojumus pa teksta rindām.
 Šūnu nošķelto stūru tukšās zonas neuzskata par pārklāšanos. Fiksētās joslas, izvēlnes, animācijas, daudzrindu tabulas un dažādu konteineru pārklāšanos papildus vērtē vizuāli.
 
-Salīdzinājumam norādi atsauču mapi kā pirmo argumentu, piemēram, node vizualais.cjs ../../docs/ekranuznemumi/audits/v0.46.0.
+Salīdzinājumam norādi atsauču mapi kā pirmo argumentu, piemēram, `node vizualais.cjs ../../docs/ekranuznemumi/audits/v0.46.1` (99 kandidāta attēli, vēl gaida aprobāciju).
 Mapē kandidats glabājas starpposma attēli pirms versijas maiņas. Abas kopas gaida apstiprinājumu.
 Papildus vizuāli pārbaudi drukas priekšskatījumu, lokāli ģenerētās testa vides zīmi un koda ievadi samazinātā logā.
 Attēlu salīdzināšana ir precīza PNG baitu pārbaude atlasītajiem LV datora un telefona, EN planšetes un mazā telefona skatiem.

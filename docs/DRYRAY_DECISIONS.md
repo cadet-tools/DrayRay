@@ -88,6 +88,10 @@
 
 Visi ir vienā vietā: [neatrisināto jautājumu saraksts](DRYRAY_NEATRISINATIE.md).
 
+## 2026-12-26: V0.46.0 praktiskā aprobācija
+
+Jānis uzdeva labot 15 dizaina punktus. Pievienošanās ar kodu paliek pieejama, QR priekšskatījums ir „Izstrādē”. Apmācības saturs, animācijas loģika un savienojums šajā posmā netiek pārveidoti. Šis darba dalījums attiecas tikai uz pašreizējo aprobāciju. Izvietošanai vajag atsevišķu piekrišanu.
+
 ## 2026-12-26: dizaina audits pie Codex
 
 Jānis nolēma: Codex veic pilnu saskarnes un dizaina auditu un sakārtošanu bez jaunas funkcionalitātes. Claude tikmēr programmu nemaina un turpina no Jāņa apstiprinātā commit ([nodošana](HANDOFF.md)). Noteikumi abiem ir vienā failā `AGENTS.md`.

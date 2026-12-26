@@ -1,4 +1,4 @@
-# DRYRAY ekrānu un skatu saraksts (0.45.0 un 0.46.0 dizaina audits)
+# DRYRAY ekrānu un skatu saraksts (0.45.0 un 0.46.0 dizaina audits, 0.46.1 aprobācija)
 
 ### Codex sākuma inventarizācija · 83667622
 
@@ -21,6 +21,20 @@ Kontrolsaraksts saskarnes auditam. Sastādīts no koda (`app/index.html`, `app/s
 **Katru rindu pārbauda:** LV un EN; 320, 360, 375, 390, 430, 768, 1024, 1366, 1920 px; telefonā stāvus un guļus. Telefons šeit nozīmē skārienierīci līdz 600 px platumā vai 500 px augstumā (`html.phone`): tur nav vadītāja vides un „Kas trenējas?”.
 
 **Kā tikt pie skata:** `npm start` mapē `app/` un `http://localhost:8000`; bez kameras – demonstrācijas būve (`node demo/build.cjs _site`, imitēta kamera). Dalībnieka, vadītāja un telefona plūsmas ar imitētu starpnieku rāda testi `dalibnieks.cjs`, `pieteiksanas.cjs`, `aprobacija.cjs`, `telefons.cjs`, `savienojums.cjs` (`tests/audits/`).
+
+### V0.46.1 apskatāmie ekrāni
+
+| Skats | Aprobācijas punkti |
+|---|---|
+| Sākums, valoda un atvērta izvēlne | D04, D15 |
+| Pievienošanās ar kodu, QR priekšskatījums un dalības noslēgums | D15, D16, D24 |
+| Vadītāja pozīciju kartītes un manuālā dalībnieka dialogs | D18, D25 |
+| Kameras logs un paziņojums, iestatījumi telefonā un datorā | D03, D12 |
+| Drošības likumi, ilustrācijas, interaktīvais skats, 14 komandas | D05, D06, D07, D10, D11 |
+| Drukāšanas lapa un A4 priekšskatījums | D13 |
+| Progress un grafiku vērtības izvēle | D14 |
+
+[Statusi un atlikušais](DRYRAY_PLANS.md#jāņa-prasību-reģistrs). Sākotnējais saraksts zemāk saglabāts.
 
 ### Audita pārklājums
 

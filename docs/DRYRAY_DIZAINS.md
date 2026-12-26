@@ -1,8 +1,8 @@
 # DRYRAY dizaina koncepcija
 
-**Spēkā esošais dokuments** saskarnes darbam, arī Codex auditam. Atjaunots 2026-12-26. 0.46.0 ir dizaina kandidāts uz 0.45.0 pamata. Apstiprinājums vēl jāsaņem. Skatu saraksts: [DRYRAY_EKRANI.md](DRYRAY_EKRANI.md). Zemāk „0. Pašreizējais stāvoklis” ir noteicošais; 1.–8. sadaļa ir pamatkoncepcija no 0.14.0.
+**Spēkā esošais dokuments** saskarnes darbam, arī Codex auditam. Atjaunots 2026-12-26. 0.46.1 ir 0.46.0 praktiskās aprobācijas kandidāts. Apstiprinājums vēl jāsaņem. Skatu saraksts: [DRYRAY_EKRANI.md](DRYRAY_EKRANI.md). Zemāk „0. Pašreizējais stāvoklis” ir noteicošais; 1.–8. sadaļa ir pamatkoncepcija no 0.14.0.
 
-## 0. Pašreizējais stāvoklis (0.45.0 un 0.46.0 kandidāts)
+## 0. Pašreizējais stāvoklis (0.45.0–0.46.1)
 
 ### 0.1. Apstiprinātā koncepcija
 
@@ -72,6 +72,15 @@ Ja loga augstums samazinās, saglabā ritināšanu un pārbaudi pēdējo pogu ar
 Izmaiņu ievieto komponenta pamatnoteikumā, izņēmumu pie attiecīgā izmēra.
 Skata ārējo izkārtojumu definē `shell.css`, plūsmu grupas `flow.css`, izstrādātāja logu `dev.css`.
 Pievieno jaunajam skatam ceļu un obligātos elementus vizuālajā testā.
+
+### 0.6. Aprobācijas papildinājumi · 0.46.1
+
+- Pozīcijas paziņojumu un kameras iestatījumus rāda secīgi. Vienus un tos pašus vadības elementus telefonā ietver modāls dialogs ar redzamu aizvēršanu. Manuālajai anketai lieto vienas kolonnas režģi ar 16 px atstarpi starp grupām un 6 px starp nosaukumu un lauku.
+- Vadītāja pozīcijām izmanto `.rot-card` un `.rot-lanes`. Brīvas režģa kolonnas neaiztur vietu. Ja ir četras pozīcijas un pieejami 488–983 px, lieto 2 × 2 režģi.
+- Apmācības likuma numurs un virsraksts ir vienā `.course-law` rindā. Komandu saturs aizpilda pieejamo laukumu. Īsā horizontālā logā skaidrojums un navigācija sadalīti divās kolonnās. Pāreja uz nākamo soli atjauno sākuma pozīciju.
+- `scannerPreviewButton()` izmanto īsā koda un pabeigtas dalības skatos. Pamats ir RouteMaster pilnekrāna ietvars, galvene, centrālais laukums un līnijas 2,2 sekunžu gājiens. DRYRAY līnija ir sarkana, ēna izdziest pagriezienos. Samazinātas kustības režīmā līnija nekustas. Līdz skenēšanas integrācijai saglabā „Izstrādē” abās valodās.
+- Grafikā vienlaikus ir tikai viena izvēles līnija. Tā neuztver klikšķus un norāda to pašu punktu vai stabiņu, kuram atjauno paskaidrojumu.
+- Drukāšanas lapas mērogošana notiek tikai ekrānam. A4 izmērus, marķierus un drukas ģeometriju saglabā.
 
 ## 1. Kas ņemts no kurienes
 

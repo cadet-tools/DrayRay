@@ -1,5 +1,11 @@
 # Neatrisinātie jautājumi
 
+## V0.46.0 praktiskā aprobācija
+
+- D11. Pievienotajos 15. un 16. attēlos mēlītes forma izstiepjas, pārvietojas pretēji zīmētajām kontūrām un šķērso skavu. `course.js` pašreiz lieto `skewX`. Slīdņa virziens un kustības attēlojums jāsalīdzina ar apstiprināto mācību saturu. 0.46.1 ir mainīts zīmējums un izkārtojums. Kustības loģiku, virzienu un reakcijas nosacījumus pārņem Claude tikai pēc Jāņa atļaujas.
+- D15, D16, D24. QR priekšskatījums nedekodē kodus, neprasa kameru un nepievieno dalībnieku. Integrāciju veic atsevišķi.
+- Atsevišķi funkcionālie novērojumi no piemēriem jāizvērtē ārpus dizaina darba. Vienāda mērķa piešķiršana vairākām kamerām, savienojuma atjaunošana, dalībnieka statuss pirms vietas apstiprināšanas, izlozes ierobežojumi un paziņojuma aizvēršana nav pārveidoti. B06 un B09 statuss saglabāts.
+
 Viens saraksts visam, kas atlikts vai gaida Jāni. Posmos 0.14.0–0.17.0 K1–K6 un aprīkojuma jautājumi nav risināti.
 
 **Fiziskā simulatora gatavība nav apstiprināta**, kamēr nav veikta aprobācija ar īstu kameru, mērķi un lāzeru. Izglītības režīms no tā nav atkarīgs, bet arī tas vēl nav izmēģināts ar īstu tāfeli vai skolēniem.

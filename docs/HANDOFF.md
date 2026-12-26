@@ -79,7 +79,21 @@ Vēlāk: 03.f, posmi 04–13 ([plāns](DRYRAY_PLANS.md)).
 
 ## 7. Codex rezultāts
 
-**0.46.0 · `codex/dizaina-audits`**. Programmas gala ieraksts [ba4b715106fe8f47c5087d9bed1282b630b7839f](https://github.com/cadet-tools/DrayRay/commit/ba4b715106fe8f47c5087d9bed1282b630b7839f). Nākamie ieraksti pievieno tikai attēlus un dokumentāciju. Pamats ir 0.45.0 nodošanas zars `83667622`. PR nav atvērts. Kopīgā testa vide, PR #32 un publiskā vide nav mainīti.
+### Praktiskās aprobācijas labojumi · 0.46.1
+
+Darba zars `codex/dizaina-audits`. Vietējais programmas un testa ieraksts `4a8ed27ddd5281438bfbec0ad20efb8085d6c3cd`. Pamats ir izvietotās V0.46.0 darba zara ieraksts `27f38f2c5c2ae69ed265c6dedd2553eda4da5076` un atbilstošā PR #33 testa būve `c580cb9`. [PR #33](https://github.com/cadet-tools/DrayRay/pull/33) ir melnraksts pret nodošanas zaru. 0.46.1 vēl nav izvietota.
+
+[15 punktu statuss](DRYRAY_PLANS.md#jāņa-prasību-reģistrs) · [ekrāni](DRYRAY_EKRANI.md) · [vizuālās pārbaudes](DRYRAY_TEST_PLAN.md#vizuālā-regresija) · [neatrisinātais](DRYRAY_NEATRISINATIE.md).
+
+Izmaiņas ir failos `app/css/flow.css`, `index.html`, `src/shooter.js`, `src/course/{course,art}.js`, `src/flow/{charts,participant,scanner}.js`, `src/i18n.js`, `targets/generator.html`, versijas failos un `tests/audits/dizaina-aprobacija.cjs`. Kameru izvēle, mērījumi, rezultāti, savienojums, reģistrācija, apmācības teksti un secība saglabāti. QR makets neapstrādā attēlus un datus, privātuma tekstu izmaiņas nav vajadzīgas.
+
+Vietējā V0.46.0 sākuma izpildē 1432 izturētas pārbaudes, 7 no 85 grupām ar kļūdām. V0.46.1 versijas un tulkojumu pārbaudes izturētas. Vizuālajā matricā 382 attēli 11 logu izmēros abās valodās, visas četras drukas lapas precīzi sakrita ar V0.46.0. Windows resursu trūkuma dēļ lokālā pilnā regresija apturēta. Papildu pārbaudei izveidots `codex/v0461-testi` ar tikai šim zaram paredzētu darbplūsmu. To nepārnest darba zarā.
+
+[Mākoņa pārbaudē](https://github.com/cadet-tools/DrayRay/actions/runs/51993604030) ierakstam `c6a1d469212b32410d7632ac81b6e79e1bef677c` izturētas 1578 pārbaudes visās 85 grupās, vizuālā matrica un 8 aprobācijas kombinācijas (390×844, 1366×768, 320×568, 844×390 latviski un angliski). No `4a8ed27` atšķiras tikai pārbaudes darbplūsma. [99 kandidāta attēli](ekranuznemumi/audits/v0.46.1/) gaida Jāņa aprobāciju. Izmantota ierīču imitācija. Fiziskās ierīces un izdruka nav pārbaudītas.
+
+### V0.46.0 sākotnējais audits
+
+**0.46.0 · `codex/dizaina-audits`**. Programmas gala ieraksts [ba4b715106fe8f47c5087d9bed1282b630b7839f](https://github.com/cadet-tools/DrayRay/commit/ba4b715106fe8f47c5087d9bed1282b630b7839f). Nākamie ieraksti pievieno tikai attēlus un dokumentāciju. Pamats ir 0.45.0 nodošanas zars `83667622`. Pēc Jāņa atļaujas V0.46.0 izvietota tikai [testa vidē](https://dryray-tests.cadet-latvia.workers.dev) ar PR #33. GitHub izpildē 1578 pārbaudes izturētas, tiešsaistē pārbaudīts `c580cb9`. PR #32 un publiskā vide nav mainīti.
 
 ### Ko apskatīt
 
@@ -98,11 +112,13 @@ Vēlāk: 03.f, posmi 04–13 ([plāns](DRYRAY_PLANS.md)).
 
 ### Nākamais solis
 
-Ar Jāņa atļauju atvērt PR tikai testa videi un salīdzināt izvietoto versiju un commit ar darba zaru. Pēc praktiskas apskates reģistrēt Jāņa lēmumu, tikai tad fiksēt dizaina etalonu un atjaunošanas punktu. Agrāku zaru konfliktus reģistrēt un risināt, saglabājot apstiprināto izskatu un funkcijas.
+Tikai ar jaunu Jāņa atļauju papildināt PR #33 un atjaunināt testa vidi un salīdzināt izvietoto versiju un commit ar darba zaru. Pēc praktiskas apskates reģistrēt Jāņa lēmumu, tikai tad fiksēt dizaina etalonu un atjaunošanas punktu. Agrāku zaru konfliktus reģistrēt un risināt, saglabājot apstiprināto izskatu un funkcijas.
 
  **Jāņa apstiprinātais commit:** _vēl nav_.
 
 ## 8. Kur turpina Claude
+
+Šajā aprobācijā Claude izstrāde vēl nav atsākta. D11 animācija un D15/D16/D24 skenēšanas integrācija gaida Jāņa lēmumu. Mākoņa pārbaudes zaru izstrādei neizmanto.
 
 **Turpināšanas punkts:** jaunākais commit, ko Jānis apstiprinājis pēc Codex darba (7. sadaļa). Ne `759bc00` un ne vecie zari. Visus Codex dizaina labojumus saglabā un ievēro atjaunoto [dizaina dokumentu](DRYRAY_DIZAINS.md). Līdz apstiprinājumam Claude programmu nemaina.
 
