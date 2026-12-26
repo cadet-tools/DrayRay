@@ -56,6 +56,8 @@ Posmi 01–09 ir pirmās pārdodamās versijas saturs; 10–12 to padara pārdod
 
 ## Jāņa prasību reģistrs
 
+**26.12.2026 · Codex dizaina audits, procesā.** No V0.45.0 nodošanas zara pārskatīt visus [skatus](DRYRAY_EKRANI.md), sakārtot tikai izkārtojumu, nostiprināt [kopīgo stilu lietošanu](DRYRAY_DIZAINS.md) un pirms izvietošanas veikt [vizuālās un funkcionālās pārbaudes](DRYRAY_TEST_PLAN.md). Saglabāt 25.12. un 26.12. reģistru numerāciju, tekstus un statusus. B06, B09 un praktiskā aprobācija paliek atvērti. Atļauts publicēt darba zarā `codex/dizaina-audits`. PR un vienīgās testa vides atjaunošanu Jānis apstiprina atsevišķi. Atjaunošanas punktu veidot tikai pēc dizaina apstiprināšanas.
+
 Jāņa prasības vienuviet, lai nekas nepazūd. Agrākās pamatprasības (zīmols, konti, licences, trases, Studio, drošība) ir [produktā](DRYRAY_PRODUKTS.md), [lēmumos](DRYRAY_DECISIONS.md) un posmu uzdevumos. Stāvokļi pārbaudīti **2026-12-26**. Jaunu prasību pieraksta šeit, un stāvokli maina, kad mainās.
 
 | Apzīmējums | Nozīme |

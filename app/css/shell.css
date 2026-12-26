@@ -9,7 +9,7 @@ a{color:var(--ink)}
 button.plain:hover:not(:disabled),.sidenav button:hover:not(:disabled),.appbar .lang button:hover:not(:disabled){--edge:var(--line-2);--fill:var(--surface-2);color:var(--ink)}
 
 /* ---------- Augšējā josla ---------- */
-.appbar{position:sticky;top:0;z-index:30;height:calc(var(--bar-h) + env(safe-area-inset-top,0px));display:flex;align-items:center;justify-content:space-between;gap:8px;
+.appbar{position:sticky;top:0;z-index:30;min-height:calc(var(--bar-h) + env(safe-area-inset-top,0px));display:flex;align-items:center;justify-content:space-between;gap:8px;
   padding:env(safe-area-inset-top,0px) max(var(--pad),env(safe-area-inset-right)) 0 max(var(--pad),env(safe-area-inset-left));background:var(--bg);border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;min-height:44px;min-width:44px;flex:none}
 .brand img{display:block;width:auto}
@@ -17,7 +17,7 @@ button.plain:hover:not(:disabled),.sidenav button:hover:not(:disabled),.appbar .
 .brand .brand-mark{display:none;height:calc(var(--bar-h) - 22px)}
 .appbar-end{display:flex;align-items:center;gap:6px}
 .appbar .lang{margin-right:6px}
-.btn-link{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:var(--btn-h);padding:0 14px;border:0;font-weight:600;line-height:1.2;text-decoration:none;text-align:center}
+.btn-link{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);min-height:var(--btn-h);padding:4px var(--control-pad);overflow-wrap:anywhere;border:0;font-weight:600;line-height:1.2;text-decoration:none;text-align:center}
 .btn-link:hover{--edge:var(--ink)}
 .text-link{display:inline-flex;align-items:center;min-height:var(--btn-h)}
 
@@ -42,13 +42,13 @@ button.plain:hover:not(:disabled),.sidenav button:hover:not(:disabled),.appbar .
 @media (prefers-reduced-motion:reduce){.intro img,.intro-line i{animation:none}}
 
 /* ---------- Kājene: CADET.LV, DRYRAY, versija, privātums — vienmēr viena rinda ---------- */
-.foot{display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;gap:0 12px;min-height:45px;white-space:nowrap;
+.foot{display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;gap:0 var(--gap);min-height:45px;white-space:nowrap;
   padding:0 max(var(--pad),env(safe-area-inset-right)) env(safe-area-inset-bottom) max(var(--pad),env(safe-area-inset-left));border-top:1px solid var(--line);color:var(--muted);font-size:13px}
 .foot b{color:var(--ink)}
 .foot a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;color:inherit}
 .foot a:hover{color:var(--ink)}
 .foot #footDev img{display:block;width:auto;height:14px}
-@media (max-width:360px){.foot{gap:0 8px;font-size:13px}.foot #footDev img{height:12px}}
+@media (max-width:360px){.foot{gap:0 clamp(4px,2vw,8px);font-size:13px}.foot #footDev img{height:12px}}
 html.phone .foot{min-height:44px}
 
 /* ---------- Informācijas un konta lapas ---------- */
@@ -56,7 +56,11 @@ html.phone .foot{min-height:44px}
 #infoHeading{font-size:30px;margin:12px 0 16px;overflow-wrap:anywhere}
 #infoHeading:focus{outline:none}
 #infoBody{display:flex;flex-direction:column;align-items:flex-start;gap:14px;font-size:16px;line-height:1.55}
-#infoBody>*{max-width:100%}
+#infoBody>*{max-width:100%;min-width:0}
+#infoBody>p,#infoBody>ul,#infoBody>ol,.info-cards section{overflow-wrap:anywhere}
+#infoBody>p>a{display:inline-block;max-width:100%;vertical-align:baseline}
+#infoBody>p>a:focus-visible{outline-offset:1px}
+#infoBody>table{font-variant-numeric:tabular-nums}
 #infoBody h2{margin-top:14px}
 #infoBody ul,#infoBody ol{padding-left:22px}
 #infoBody li+li{margin-top:6px}
@@ -79,7 +83,7 @@ html.phone .foot{min-height:44px}
 .facts dt{color:var(--muted)}
 .facts dd{overflow-wrap:anywhere}
 .info-cards{align-self:stretch;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
-.info-cards section{display:flex;flex-direction:column;gap:8px;padding:16px;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--brand)}
+.info-cards section{display:flex;flex-direction:column;gap:var(--space-2);min-width:0;padding:var(--panel-pad);background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--brand)}
 #infoBody .info-cards h2{margin:0;font-size:1.25em}
 .info-cards ul{margin:0}
 .access-now{align-self:stretch;padding:12px 16px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--go);font-weight:600}

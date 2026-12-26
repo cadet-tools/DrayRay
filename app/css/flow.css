@@ -6,7 +6,7 @@
 body[data-screen=app]{--bar-h:0px}
 body[data-screen=app] .appbar,body[data-view=who] .appbar{display:none}
 body[data-view=who] .whoscreen .foot-notice{display:none}
-.appbar-title{margin:0 auto 0 6px;min-width:0;font-size:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.appbar-title{margin:0 auto 0 6px;min-width:0;font-size:22px;overflow-wrap:anywhere;line-height:1.2}
 .appbar-title:focus{outline:none}
 .appbar[data-mode=home] .appbar-title{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .appbar[data-mode=home] #backHome,.appbar[data-mode=page] :is(#roleLink,#menuBtn){display:none}
@@ -92,18 +92,23 @@ div.ex-card.selected{border:3px solid var(--ink)}
 .prep.single .prep-steps{display:none}
 .prep.single .prep-foot{display:none}
 .prep-steps{display:flex;flex-direction:column;gap:8px}
-.prep-steps button{--edge:var(--line);display:grid;grid-template-columns:auto minmax(0,1fr);justify-items:start;gap:0 14px;min-height:64px;padding:8px 14px;text-align:left}
+.prep-steps button{--edge:var(--line);display:grid;grid-template-columns:28px minmax(0,1fr);justify-items:center;gap:0 var(--gap);min-height:64px;padding:8px var(--control-pad);text-align:center}
+.prep-steps .step-no{justify-self:start}
+.prep-steps button b{min-width:0;overflow-wrap:anywhere}
 .prep-steps button.on{--edge:var(--brand);--fill:var(--brand-dim);color:var(--ink)}
 .step-no{grid-row:span 2;align-self:center;font:500 22px/1 var(--display)}
-.prep-steps small{color:var(--muted);font-weight:400;font-size:13px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prep-steps small{color:var(--muted);font-weight:400;font-size:13px;max-width:100%;overflow-wrap:anywhere}
 .prep-steps small.pending{color:var(--warn)}
 .prep-body{display:flex;flex-direction:column;gap:12px;min-width:0;scroll-margin-top:70px}
 .prep-body:focus{outline:none}
-.prep-body>h2{font-size:26px}
+.prep-body>h2{font-size:var(--title-size)}
 .prep-body .pane>h3{margin-top:8px}
 .prep-foot{grid-column:1/-1;position:sticky;bottom:0;z-index:2;display:flex;justify-content:flex-end;align-items:center;gap:10px;padding:10px 0;background:var(--bg);border-top:1px solid var(--line)}
 .prep-foot p{margin-right:auto;color:var(--muted)}
-.prep-foot :is(.next,.go){align-self:auto;margin:0;min-width:200px;min-height:48px}
+.prep-foot :is(#prepBack,.next,.go){align-self:auto;margin:0;min-height:var(--action-h)}
+.prep-foot :is(.next,.go){min-width:200px}
+.prep :is(button,input,select){scroll-margin-block:calc(var(--bar-h) + 12px) 84px}
+@media(max-height:440px){.prep-foot{position:static}}
 .prep-foot .next{--fill:var(--ink);--edge:var(--ink);color:var(--bg)}
 .roster#assignPreview{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));padding:0;border:0;list-style:none}
 .checks{display:grid;gap:8px;margin:0;padding:0;list-style:none}
@@ -122,8 +127,17 @@ div.ex-card.selected{border:3px solid var(--ink)}
 @media (prefers-reduced-motion:reduce){.safety li{animation:none}}
 
 /* ---------- Iestatījumu lapa un „Izstrādē” (maketis 32) ---------- */
-.settings-page:not(.hidden){display:grid;gap:20px;max-width:720px}
-.settings-page section{display:grid;gap:8px;justify-items:start;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.settings-page:not(.hidden){display:grid;gap:var(--space-4);width:min(100%,720px);margin-inline:auto}
+.settings-page section>:is(button,.btn-link,.lang){width:100%}
+.settings-page .lang button{flex:1}
+.settings-page section>button{min-height:var(--btn-h);padding-block:6px}
+.settings-page section>button .ic{flex:none}
+@media(min-width:760px){
+  .settings-page section{grid-template-columns:minmax(0,1fr) 260px;align-items:center;column-gap:var(--space-6)}
+  .settings-page section>:is(button,.btn-link,.lang){grid-column:2;grid-row:1 / span 2}
+  .settings-page section>:is(h2,h3,p){grid-column:1}
+}
+.settings-page section{display:grid;row-gap:var(--space-2);justify-items:start;padding-bottom:var(--space-4);border-bottom:1px solid var(--line)}
 .settings-page .lang{justify-self:start}
 .settings-page .lang button{--edge:var(--line-2);min-width:64px}
 .settings-page .lang button.on{--fill:var(--ink);--edge:var(--ink);color:var(--bg)}
@@ -278,9 +292,9 @@ div.ex-card.selected{border:3px solid var(--ink)}
 @media (max-width:860px){
   .prep,.prep.single{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto}
   .prep.single{grid-template-rows:1fr auto}
-  .prep-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
-  .prep-steps button{grid-template-columns:minmax(0,1fr);justify-items:center;padding:6px 2px;text-align:center}
-  .prep-steps button b{font-size:13px;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+  .prep-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-2)}
+  .prep-steps button{grid-template-columns:18px minmax(0,1fr);min-height:var(--action-h);padding:6px 10px;gap:var(--space-1)}
+  .prep-steps button b{font-size:13px}
   .prep-steps small{display:none}
   .step-no{grid-row:auto}
   #app:is([data-view=start],[data-view=train],[data-view=result]){height:auto;min-height:100dvh}
@@ -318,6 +332,10 @@ div.ex-card.selected{border:3px solid var(--ink)}
   .appbar-title{font-size:16px;white-space:normal;line-height:1.2}
   .appbar #backHome{white-space:nowrap;padding:0 10px}
 }
+@media(max-width:420px){
+  .filters{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-2);margin-block:var(--gap)}
+  .filters button{min-height:44px;overflow-wrap:normal}
+}
 /* Telefonā paziņojums ir zem augšējās joslas, lai neaizsedz tās pogas. */
 @media (max-width:680px){.toasts{top:calc(env(safe-area-inset-top,0px) + 62px)}}
 @media (min-width:375px) and (max-width:680px){
@@ -332,7 +350,7 @@ div.ex-card.selected{border:3px solid var(--ink)}
   .whoscreen{gap:12px}
   .whoscreen>img{width:min(520px,62vw)}
   .who-cards button{min-height:96px;gap:4px;padding:10px}
-  .prep .prep-steps button{grid-template-columns:auto minmax(0,1fr);justify-items:start;gap:0 8px;min-height:44px;padding:2px 10px;text-align:left}
+  .prep-steps button{min-height:44px;padding:4px 10px}
   .stage-actions:has(>#resultAgain){position:sticky;bottom:0;z-index:2;padding:8px 0;background:var(--bg)}
 }
 
@@ -356,7 +374,14 @@ div.ex-card.selected{border:3px solid var(--ink)}
 /* Telefona rezultāts: punkti un šāvienu tabula uzreiz zem mērķa, pogas zem tām. */
 @media (max-width:680px){
   #app[data-view=result] .stage-target>div{width:min(100cqw,30dvh);height:min(100cqw,30dvh)}
-  #resultView .stage-side{gap:8px}
+  #resultView .stage-side{gap:var(--space-2)}
+  @media(max-height:620px) and (orientation:portrait){
+    #app[data-view=result] #resultView{gap:var(--space-1)}
+    #resultView .stage-side{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--space-1) var(--space-2)}
+    #resultView .stage-side>:not(#resultLabel,.result-total){grid-column:1/-1}
+    #resultView .stage-side .result-total b{font-size:40px}
+    #resultView .result-table :is(th,td){padding-block:3px}
+  }
   #resultView .result-total b{font-size:56px}
   #resultView .result-total span{font-size:22px}
   #resultView .result-table{order:1;font-size:14px}
@@ -515,7 +540,7 @@ html.phone .rounds-table :is(th,td){padding:3px 5px}
 .hist-item b{margin-left:auto}
 .hist-when{color:var(--muted)}
 .hist-list{display:grid;gap:6px}
-.hist-buttons{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.hist-buttons{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:var(--space-2);margin-top:var(--gap)}
 .history #histMore{width:100%;margin-top:10px}
 .hist-view{box-sizing:border-box;width:min(900px,100vw);max-width:100vw;height:100dvh;max-height:100dvh;margin:auto;padding:calc(10px + env(safe-area-inset-top)) 12px calc(10px + env(safe-area-inset-bottom));border:0;background:var(--bg);color:var(--ink)}
 .hist-view[open]{display:flex;flex-direction:column;gap:10px}
@@ -564,7 +589,7 @@ html.phone .rounds-table :is(th,td){padding:3px 5px}
 .hist-filters{display:flex;flex-wrap:wrap;gap:8px}
 .hist-filters label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted);flex:1 1 180px}
 .hist-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
-.hist-tile{border:1px solid var(--line);padding:8px 10px}
+.hist-tile{min-width:0;overflow-wrap:anywhere;border:1px solid var(--line);padding:var(--space-2) var(--gap);background:var(--surface)}
 .hist-tile span{display:block;font-size:13px;color:var(--muted)}
 .hist-tile b{font-size:24px}
 .hist-tile small{display:block;font-size:13px;color:var(--muted)}
@@ -593,7 +618,7 @@ html.phone .rounds-table :is(th,td){padding:3px 5px}
 /* Telefona un datora savienojums (posms 03.c) */
 .conn{display:grid;gap:16px;justify-items:center;text-align:center;width:100%;box-sizing:border-box;padding:16px 12px 0}
 .conn small{color:var(--muted);font-size:14px}
-.conn-status{display:flex;align-items:center;gap:10px;margin:0;font:600 1.15em/1.3 var(--text)}
+.conn-status{display:flex;align-items:center;min-width:0;gap:var(--space-2);overflow-wrap:anywhere;margin:0;font:600 1.15em/1.3 var(--text)}
 .conn-status i{flex:none;width:12px;height:12px;border-radius:50%;background:var(--warn)}
 .conn-status.ok i{background:var(--go)}
 .conn-status.bad i{background:var(--bad)}
@@ -665,7 +690,7 @@ body.qr-screen{display:flex;flex-direction:column;height:100vh;height:100dvh;mar
 .board-bar,.board-head{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;max-width:640px}
 .conn-board .conn-status{font-size:16px}
 .board-time{font:600 20px/1 var(--text);font-variant-numeric:tabular-nums}
-.board-head h1{margin:0;font-size:20px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.board-head h1{margin:0;min-width:0;font-size:20px;line-height:1.2;overflow-wrap:anywhere}
 .board-head b{font-size:40px;line-height:1}
 .board-target{position:relative;flex:none;width:min(100%,640px,36dvh);aspect-ratio:1}
 .board-target .dtarget{width:100%;height:100%}
@@ -710,7 +735,7 @@ body.qr-screen{display:flex;flex-direction:column;height:100vh;height:100dvh;mar
 .reg-who span{color:var(--muted);font-size:14px}
 .reg-who .reg-old{color:var(--warn)}
 .reg-list li > button{flex:none}
-.reg-settings{display:grid;gap:8px}
+.reg-settings{display:grid;gap:var(--gap);min-width:0}
 .reg-settings[open] > .sum-btn{margin-bottom:4px}
 summary.sum-btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:var(--btn-h);padding:0 14px;list-style:none;cursor:pointer;font-weight:600;line-height:1.2;text-align:center}
 summary.sum-btn::-webkit-details-marker{display:none}
@@ -721,9 +746,9 @@ details[open] > .sum-btn .chev{transform:translateY(2px) rotate(225deg)}
 .reg-settings > .field{margin-bottom:8px}
 .reg-box .field,.reg-form .field{display:grid;gap:4px;text-align:left}
 .board-dlg .reg-latest{list-style:none;margin:0;padding:0;font-size:14px}
-.reg-form form{display:grid;gap:12px;width:min(100%,420px)}
+.reg-form form{display:grid;gap:var(--gap);width:min(100%,420px);margin:0 auto}
 .reg-form h2{margin:0}
-.reg-form small{max-width:420px}
+.reg-form small{max-width:min(100%,420px);font-size:13px}
 .reg-me{margin:0;font-size:22px;font-weight:700}
 /* Tāfeles tabulai telefonā jāpaliek tabulai. */
 #infoBody .board-table :is(th,td),#infoBody .board-table td:first-child{text-align:center;font-weight:inherit;padding:6px 4px}
@@ -738,8 +763,8 @@ details[open] > .sum-btn .chev{transform:translateY(2px) rotate(225deg)}
 .reg-chip.wait,.reg-chip.reg-old{color:var(--warn)}
 .reg-list li{flex-wrap:wrap}
 .reg-checks{display:grid;gap:4px;margin-bottom:8px}
-.reg-check{display:flex;align-items:center;gap:10px;min-height:40px}
-.reg-check input{width:22px;height:22px;accent-color:var(--go)}
+.reg-check{display:flex;align-items:center;gap:10px;min-height:var(--btn-h);overflow-wrap:anywhere}
+.reg-check input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--go)}
 .p-center{display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:10px;width:100%;max-width:640px;min-height:100%;text-align:center}
 .p-center h1{margin:0;font-size:clamp(24px,8vw,38px);line-height:1.15;text-transform:uppercase}
 .p-center p{margin:0}
@@ -764,7 +789,6 @@ details[open] > .sum-btn .chev{transform:translateY(2px) rotate(225deg)}
 .p-line{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 18px;font-size:14px}
 .p-line .conn-status{font-size:14px}
 .p-foot > div{display:grid;justify-items:center;gap:6px}
-.reg-form form{margin:0 auto}
 @media (orientation:landscape) and (max-height:600px){
   .p-body:has(.p-center),.p-body:has(form){display:flex;flex-direction:column;overflow-y:auto}
   .p-seats[data-count="4"]{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -886,6 +910,15 @@ details[open] > .sum-btn .chev{transform:translateY(2px) rotate(225deg)}
 .conn form label[for=joinCode]{display:block;color:var(--muted)}
 .p-center form{display:grid;gap:10px;justify-items:center;width:100%;max-width:420px}
 .p-code{width:100%;box-sizing:border-box;min-height:64px;text-align:center;text-transform:uppercase;font:700 30px/1 var(--text);letter-spacing:.2em}
+@media(max-height:500px){
+  .p-body .p-center:has(#joinCode){display:grid;grid-template-columns:32px minmax(0,1fr);align-content:start;align-items:center;gap:6px;max-width:420px}
+  .p-center:has(#joinCode) .p-mark{width:32px;height:32px;margin:0}
+  .p-center:has(#joinCode) h1{font-size:20px;padding-right:24px}
+  .p-center:has(#joinCode)>:is(p,form,button){grid-column:1/-1;margin:0}
+  .p-center:has(#joinCode) form{gap:6px}
+  .conn .p-center:has(#joinCode) .p-wide{min-height:44px}
+  #joinCode{scroll-margin-block:40px 56px}
+}
 @media (prefers-reduced-motion:reduce){.p-center button.go{animation:none;background-image:none}.board-call.stop.brief{animation-duration:0s}}
 
 /* Kļūdu analīze: poga zem rezultāta un logs, kas ietilpst ekrānā. */
@@ -931,11 +964,11 @@ button.analyse{flex:none;width:100%;max-width:640px;min-height:48px;align-self:c
 .course-art.ok .ic{color:var(--go)}
 .course-art.bare{border:0;background:none;padding:0}
 .course-art.plot svg{max-width:220px;margin:0 auto}
-.course-card{padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.course-card{padding:var(--gap) var(--control-pad);display:flex;flex-direction:column;gap:var(--space-2)}
 .course-card p,.course-card ol{margin:0}
 .course-card ol{padding-left:18px}
 .study .strong{font-weight:600;color:var(--go)}
-.course-options{display:grid;gap:8px}
+.course-options{display:grid;gap:var(--space-2)}
 .course-options.two{grid-template-columns:1fr 1fr}
 .course-options.three{grid-template-columns:repeat(3,1fr)}
 .course-option{min-width:0;min-height:var(--btn-h);height:auto;padding:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);cursor:pointer;clip-path:none;white-space:normal}
@@ -946,7 +979,7 @@ button.analyse{flex:none;width:100%;max-width:640px;min-height:48px;align-self:c
 .course-option.right{border:2px solid var(--go);box-shadow:0 0 18px #35c48640}
 .course-option.wrong{border:2px solid var(--bad)}
 .course-result{min-height:1.4em;font-weight:600}
-.course-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.course-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
 .course-item{display:flex;align-items:center;gap:8px;min-width:0;min-height:var(--btn-h);height:auto;margin:0;padding:6px 8px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);text-align:left;font-size:13px;line-height:1.25;clip-path:none;white-space:normal}
 button.course-item{cursor:pointer}
 .course-item b{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--brand);color:#fff;font-size:13px}
@@ -968,18 +1001,20 @@ button.course-item{cursor:pointer}
 .course-shout{font:500 30px/1.2 var(--display);text-transform:uppercase;text-align:center;padding:10px 0}
 .course-shout.stop{font-size:64px;color:var(--bad)}
 .course-todo{padding:12px 14px;border-left:3px solid var(--go);background:var(--surface)}
-.course-pair,.course-nav{display:grid;grid-template-columns:1fr 2fr;gap:8px}
+.course-pair,.course-nav{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:var(--space-2)}
 .course-pair{grid-template-columns:1fr 1fr}
 .course-nav{flex:none}
 .conn .study .course-nav button,.course-nav button{min-height:52px}
 
 /* Vadītāja nodarbība un pozīcijas: vienādas kartītes, viena galvenā darbība, bīstamās klusas līdz spiedienam. */
-.les-card{display:grid;gap:10px;padding:14px;background:var(--surface-2);border-left:4px solid var(--go)}
+.les-card{display:grid;gap:var(--space-2);padding:var(--panel-pad);background:var(--surface-2);border-left:4px solid var(--go)}
 .les-card .hint{margin:0}
 .les-status{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-weight:700}
 .les-status i{width:10px;height:10px;border-radius:50%;background:var(--go)}
 .les-status .les-actions{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
-.les-actions > #regOpen{min-width:220px}
+.les-actions > #regOpen{flex:1 1 220px;min-width:0}
+#regBox > button,.prep-links button{min-height:var(--action-h)}
+.prep-links button{flex:1 1 200px}
 .les-actions .reg-lesson{margin-left:auto}
 .reg-box button.quiet:not(.danger):not(:disabled){color:var(--bad)}
 .reg-box button#rotAgain.quiet:not(.danger){color:var(--ink)}
@@ -994,7 +1029,7 @@ button.course-item{cursor:pointer}
 .lane-head{display:flex;align-items:center;gap:12px;min-width:0}
 .rot-lanes .lane-no{font:600 30px/1 var(--display);min-width:2ch}
 .lane-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:18px}
-.rot-lanes .lane-name{font-size:18px}
+.rot-lanes .lane-name{font-size:18px;white-space:normal;overflow-wrap:anywhere}
 .lane-free{color:var(--muted)}
 .lane-state{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px}
 .lane-state .reg-chip{background:var(--surface-2)}
@@ -1061,7 +1096,7 @@ html.phone #app[data-view=group] .shooter:not(:fullscreen) .shot-analysis{displa
 .conn .p-wide + .p-wide{min-height:48px;font-size:16px}
 .p-foot > div{width:100%}
 .dialog.p-dlg{width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);z-index:60}
-.p-dlg[open]{display:flex;flex-direction:column;gap:12px}
+.p-dlg[open]{display:flex;flex-direction:column;gap:var(--gap)}
 .p-dlg h2,.p-dlg p{margin:0}
 .p-privacy{min-height:0;overflow-y:auto;display:grid;gap:10px;text-align:left}
 .p-privacy :is(h2,p,ul){margin:0;font-size:14px}
@@ -1105,7 +1140,7 @@ html.phone #app[data-view=group] .shooter:not(:fullscreen) .shot-analysis{displa
 .course-body:has(.course-options.two) .course-result:empty{display:none}
 /* Šaurā telefonā galvenē logo saraujas, lai statuss un pilnekrāna poga paliek ekrānā. */
 .p-top img{min-width:0;flex:0 1 auto;object-fit:contain;object-position:left}
-.p-top .p-right{flex:none;min-width:0}
+.p-top .p-right{flex:0 1 auto;min-width:0;gap:var(--space-2)}
 @media (max-width:360px){.p-top{gap:6px;padding-inline:8px}.p-top img{height:22px}.conn-board .p-top .conn-status{font-size:13px;gap:6px}}
 /* Guļus: darbība pa kreisi, kājenes paraksts un privātums pa labi, nepārklājoties. */
 @media (orientation:landscape) and (max-height:600px){
@@ -1184,12 +1219,6 @@ html.phone #app[data-view=group] .shooter:not(:fullscreen) .shot-analysis{displa
 /* Numurētās pogas: numurs vienmēr kreisajā malā, teksts centrēts atlikušajā vietā. */
 .course-item b{align-self:center}
 .course-item > span{flex:1;min-width:0;text-align:center}
-.prep-steps button{grid-template-columns:28px minmax(0,1fr);justify-items:center;text-align:center}
-.prep-steps .step-no{justify-self:start}
-@media (max-width:760px),(max-height:560px){
-  .prep .prep-steps button{grid-template-columns:18px minmax(0,1fr);justify-items:center;gap:0 4px;text-align:center}
-  .prep .prep-steps button .step-no{grid-row:1;justify-self:start}
-}
 .phone-extra{display:none}
 html.phone .phone-extra{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 16px;grid-column:1/-1}
 html.phone .phone-extra p{margin:0}
@@ -1226,14 +1255,12 @@ html.phone #roleLink{display:none}
 .prep-summary button b{text-align:right;min-width:0;overflow-wrap:anywhere}
 .prep-summary .pending{color:var(--warn)}
 .prep-links{display:flex;flex-wrap:wrap;gap:8px}
-.prep-links button{margin:0;min-height:44px}
+.prep-links button{margin:0}
 .prep:not(.single) .prep-links,.prep.single .prep-summary{display:none}
-.reg-group{display:grid;gap:8px;padding:12px;background:var(--surface-2);border-radius:8px}
+.reg-group{display:grid;gap:var(--space-2);padding:var(--panel-pad);background:var(--surface-2)}
 .reg-group h3{margin:0}
-.reg-settings{display:grid;gap:10px}
 .les-group{margin:0;font-weight:700}
 .reg-box:empty{display:none}
-@media (max-width:900px){.prep .prep-steps,.prep-steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
 /* Vairāki telefoni kā kameras. */
 .conn-phones{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;width:100%;margin:0;padding:0;list-style:none}
 .conn-phones li{display:grid;gap:8px;justify-items:stretch;padding:10px;background:var(--surface-2);border-radius:8px;text-align:left}
@@ -1251,6 +1278,26 @@ html.phone #phoneCamBtn{display:none}
 .details dd{min-width:0;overflow-wrap:anywhere}
 /* Paziņojumi nedrīkst aizsegt galvenes pogas; plašā ekrānā anketa ir divās kolonnās, lai nav gara saraksta. */
 .toasts{top:calc(env(safe-area-inset-top,0px) + 62px)}
-@media (min-width:1100px){#regForm.reg-box{grid-template-columns:1fr 1fr;align-items:start;max-width:none}}
+/* Anketas grupas saglabā DOM secību arī bez QR. */
+@media(min-width:1100px){
+  #regForm.reg-box{grid-template-columns:repeat(2,minmax(0,1fr));max-width:none;gap:var(--gap)}
+  #regForm>.reg-settings{display:contents}
+  #regForm :is(.reg-group,.les-card){align-content:start}
+}
+.reg-group,.les-card,.reg-form .field,.reg-box .field{min-width:0;overflow-wrap:anywhere}
+.reg-group select,.reg-form input,.reg-box input:not([type=checkbox]){max-width:100%}
+.reg-list .reg-who{flex-basis:min(100%,180px)}
+.hist-head,.hist-name,.p-center,.reg-me,.p-center form{min-width:0;overflow-wrap:anywhere}
+.hist-tile,.prep-summary,.board-table,.reg-count,.p-number{font-variant-numeric:tabular-nums}
+@media(max-width:480px){
+  .reg-edit .group-row>*{flex-basis:100%}
+  .hist-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ex-card{padding:12px}
+  .ex-card .wip{position:static;align-self:flex-start;max-width:100%}
+  .ex-card b{font-size:18px;overflow-wrap:anywhere}
+  .prep-foot{gap:6px;flex-wrap:wrap}
+  .prep-foot p{flex-basis:100%}
+  .prep-foot :is(.next,.go){flex:1}
+}
 /* Pirksta vieta uz mēlītes: platā ekrānā visi trīs varianti blakus, lai nekas nav aiz apakšējām pogām. */
 @media (min-width:900px){.course-options.rows{grid-template-columns:repeat(3,1fr)}.course-options.rows .course-option{flex-direction:column;justify-content:flex-start;text-align:center}.course-options.rows .course-art{width:100%}}

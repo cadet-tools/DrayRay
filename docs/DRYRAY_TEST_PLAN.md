@@ -173,3 +173,33 @@ Datums, versija (commit), kamera, pārlūks, attālums, apgaismojums, lāzera ti
 F5–F7 robežvērtības jānosaka pēc pirmajiem mērījumiem kopā ar projekta īpašnieku.
 
 **0.33.0, nodarbība (nav pārbaudīts ar īstiem telefoniem):** 1 pozīcija, 2 telefoni, 2 sērijas: uzņemšana no zvaniņa, drošības noteikumi, izloze, „Tu esi nākamais”, „Esmu pozīcijā”, atļauja, „Sākt visiem”, „Atstāj pozīciju”, nākamais, „Izlaist”, „Izslēgt”, vēsture telefonā.
+
+## Vizuālā regresija
+
+No tests/audits pēc npm ci un CHROME iestatīšanas palaid šīs komandas secīgi.
+
+```sh
+npm test
+node demo.cjs
+node vizualais.cjs
+```
+
+Ja datoram nepietiek atmiņas trim pārlūkiem, iestati AUDIT_SERIAL=1. Tas maina tikai paralēlo grupu skaitu.
+AUDIT_CPU=1 ir diagnostikas režīms ar izslēgtu GPU testa pārlūkā (lib.cjs).
+Termiņi un pārbaudes paliek spēkā. Windows valodas pārbaude ceļam pirms salīdzinājuma lieto slīpsvītras arī apakšmapēs.
+
+Vizuālais tests palaiž vietējo serveri portā 8127 un izveido jaunu shots/visual-* mapi.
+Pārbauda LV un EN 320, 360, 375, 390, 430, 768, 1024, 1366 un 1920 px, arī 844×390 un 390×340.
+Pēdējais atdarina mazāku redzamo laukumu. VISUAL_DETAIL=1 pārbauda tikai 390×844 un 1366×768.
+Šajos izmēros papildus iziet 19 apmācības skatus, datorā arī nederīgu anketu un garu izdomātu vārdu.
+Pārbauda obligātos elementus, tukšus skatus, JS kļūdas, horizontālās robežas un viena vecāka vadīklu krustojumus pa teksta rindām.
+Šūnu nošķelto stūru tukšās zonas neuzskata par pārklāšanos. Fiksētās joslas, izvēlnes, animācijas, daudzrindu tabulas un dažādu konteineru pārklāšanos papildus vērtē vizuāli.
+
+Salīdzinājumam norādi atsauču mapi kā pirmo argumentu, piemēram, node vizualais.cjs ../../docs/ekranuznemumi/audits/kandidats.
+Attēlu salīdzināšana ir precīza PNG baitu pārbaude atlasītajiem LV datora un telefona, EN planšetes un mazā telefona skatiem.
+Dinamiskos BOOT, apmācības soļus un izstrādātāja cilnes pārskata manuāli. Izmanto to pašu Chrome versiju, OS un fontus.
+Izmeklē katru atšķirību, salīdzinot jauno attēlu ar atsauci blakus. Pievērs uzmanību valodai, versijas tekstam, izvietojumam un vadīklu skaitam.
+Ja trūkst atsauces, tests ziņo par kļūdu. Attēlus nepārraksta. Apstiprināto mapi nosaka tikai pēc Jāņa lēmuma.
+
+Dzīvas nodarbības attēlus ģenerē arī aprobacija.cjs, pieteiksanas.cjs, dalibnieks.cjs, savienojums.cjs un ekrans.cjs.
+Tie jāapskata atsevišķi, jo laiki, QR un sesijas dati mainās. Īstu ierīču, fiziskas kameras un tastatūras pārbaudes reģistrē atsevišķi.

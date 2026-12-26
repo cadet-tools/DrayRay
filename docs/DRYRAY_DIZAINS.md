@@ -49,6 +49,30 @@ Jāņa apstiprinātie vēlāko ekrānu maketi un jaunākie ekrānuzņēmumi nav 
 
 Skices (mēlīte, dominējošā acs) ir tikai paraugi: programmā un repozitorijā tās neliek.
 
+### 0.5. Kopīgo stilu lietošana · audita kandidāts, gaida aprobāciju
+
+Pirms jauna skata atrodi analogu [ekrānu reģistrā](DRYRAY_EKRANI.md).
+Skatam ar standarta galveni izmanto esošo `.appbar` un `.appbar-title`.
+Galvenes minimālo augstumu nosaka `--bar-h`, garš virsraksts drīkst aplūzt.
+Kājeni veido esošais `#foot.foot`, tās saturu sk. 0.3. Jaunā skatā to nekopē.
+
+| Vajadzība | Esošais risinājums |
+|---|---|
+| Virsma | `app/css/app.css` nosaka 3. sadaļas paleti. Lapas fons `--bg`, kartītei `--surface`, izceltai grupai `--surface-2`, atdalīšanai `--line`. Tekstam `--ink` un `--muted`. |
+| Ritms | 4 px `--space-1` etiķetei un laukam, 8 px `--space-2` saistītiem elementiem, 12 px `--gap` grupām, 16 px `--space-4` sadaļām, 24 px `--space-6` kolonnām. Ārējās malas `--pad` vai `--pads` drošajam laukumam, kartītēs `--panel-pad` (12–16 px). |
+| Teksts | Virsrakstiem h1/h2 un `--display`, sagatavošanas h2 izmanto `--title-size` (22–26 px). Pamattekstam `--text`, paskaidrojumam `.hint`. Skaitļu kolonnās lieto tabulārus ciparus. |
+| Darbības | Izmanto button vai navigācijai `.btn-link`. Abi lieto kopīgo stūru formu, `--control-pad` un `--btn-h` (40 px, skārienam 44 px). Galvenajai darbību rindai `--action-h` (48 px). Ikona `svg.ic` paliek 20×20 px. Sākšanai `.go`, bīstamai darbībai `.danger`, izvēlētai `.on`. Esošo disabled, aria un fokusa loģiku saglabā. |
+| Kartītes un lauki | Vispārīgai kartītei `.card`, informācijas grupai `.info-cards > section`, anketā `.reg-group`. Etiķete `label.field` aptver nosaukumu un ievadi. Kļūdai izmanto esošo aria-invalid un `.field-error`. Ļauj laukam sarukt, garu vārdu aplauz ar overflow-wrap. |
+| Numurēti soļi | `.prep-steps button` satur `.step-no`, b un small. Numurs pa kreisi, nosaukums centrā otrajā kolonnā. Līdz 860 px trīs kolonnas, līdz 680 px divas. Apmācības pogai atbilst `.course-item`. |
+| Tabulas | Informācijas tabula ir `#infoBody`, rezultātiem `.result-table`, plašākai vēsturei `.hist-scroll`. Saglabā th, mērvienības, secību un mobilās etiķetes. Rezultātu otrā ekrāna proporcijas ir `scoreboard.css`. |
+| Dialogi un statuss | Izmanto `dialog.dialog` ar virsrakstu un `.dialog-actions`. Garu saturu ritina logā. Īslaicīgiem ziņojumiem `#toasts .toast`, savienojumam `.conn-status`, dalībniekam `.reg-chip` ar tekstu. Krāsu nozīmes sk. 3. sadaļā. |
+
+Jaunā režģī lieto `minmax(0,1fr)`, elastīgam bērnam `min-width:0`.
+Ja loga augstums samazinās, saglabā ritināšanu un pārbaudi pēdējo pogu ar Tab.
+Izmaiņu ievieto komponenta pamatnoteikumā, izņēmumu pie attiecīgā izmēra.
+Skata ārējo izkārtojumu definē `shell.css`, plūsmu grupas `flow.css`, izstrādātāja logu `dev.css`.
+Pievieno jaunajam skatam ceļu un obligātos elementus vizuālajā testā.
+
 ## 1. Kas ņemts no kurienes
 
 | No D3 un Jāņa maketa `design/DIZAINS.pptx` | No V5 | Kas mainīts |

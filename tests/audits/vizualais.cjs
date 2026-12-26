@@ -11,27 +11,53 @@ const routes = 'home vingrinajumi iestatijumi aprikojums progress apmaciba pamat
 const server = spawn(process.execPath, [path.resolve(__dirname,'../../app/scripts/local-server.cjs'),'8127']);
 const base = 'http://127.0.0.1:8127/';
 const fail = (...args) => { console.error(...args); process.exitCode = 1; };
+const required = {
+  home:['#menuBtn','#foot','#footDev img'], leader:['#menuBtn','#roleLink'],
+  menu:['#navDlg[open]','nav a'], kas:['[data-role=solo]','[data-role=instructor]'],
+  iestatijumi:['#pageFullBtn','#devOpen','.settings-page .lang'],
+  kods:['#joinCode'], apmaciba:['.course-next','.course-back'],
+  dalibnieki:['#regAdd'], filled:['.reg-who'], invalid:['.reg-edit .field-error'],
+  form:['#regForm','#regProfileSave'], list:['#prepSummary','#regAdd','#launchBtn'],
+  safety:['#safetyChecks'], safetyDlg:['#safetyOk','#safetyBack']
+};
+// Tā pati soļu izpilde kā aprobacija.cjs. Saturu un pārejas pārvalda lietotne.
+const solve = async (p) => {
+  if (await p.locator('.eye-scene:not([data-done])').count()) for (const k of ['left', 'right']) await p.click(`.eye-buttons [data-eye=${k}]`);
+  if (await p.locator('.trg-range').count()) {
+    const move = (v) => p.$eval('.trg-range', (e, x) => { e.value = x; e.dispatchEvent(new Event('input', { bubbles: true })); }, v);
+    await move('60'); await p.waitForTimeout(900); await move('100');
+    await p.waitForSelector('.trg-range[data-done]');
+  }
+  for (const b of await p.locator('.course-option[data-ok="1"]').all()) await b.click();
+  for (const b of await p.locator('button.course-item').all()) await b.click();
+};
 async function run() {
   console.log(out);
   const b = await L.launch();
   try {
-    for (const [width,height] of sizes) for (const lang of ['lv','en']) {
+    const matrix = process.env.VISUAL_DETAIL==='1' ? sizes.slice(0,2) : sizes;
+    for (const [width,height] of matrix) for (const lang of ['lv','en']) {
       const phone = width <= 600 || height <= 500;
       const c = await L.ctx(b, {width,height}, {hasTouch:width<=1024, reducedMotion:'reduce'});
       const p = await c.newPage();
       p.setDefaultTimeout(10000);
       const key = [width,height,lang].join('-');
+      const detailed = ['390-844','1366-768'].includes(width+'-'+height);
       p.on('pageerror', e => fail(key,e.message));
       await p.addInitScript(l => localStorage.setItem('dryray_lang',l),lang);
       async function snap(name) {
         const file = key+'-'+name+'.png';
+        for (const selector of required[name] || []) {
+          if (!await p.locator(selector+':visible').count()) fail(file,'nav redzams',selector);
+        }
         const errors = await p.evaluate(async () => {
           await document.fonts.ready;
           await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
           const errors = [];
           const visible = e => e.getClientRects().length && getComputedStyle(e).visibility==='visible';
-          const items = [...document.querySelectorAll('button,a,input,select,textarea,summary')].filter(visible);
-          if (!items.length || !document.body.innerText.trim()) errors.push('tukšs');
+          const root = document.querySelector('dialog[open]') || document;
+          const items = [...root.querySelectorAll('button,a,input,select,textarea,summary')].filter(visible);
+          if ((!items.length && !document.querySelector('#boot,.results-screen')) || !document.body.innerText.trim()) errors.push('tukšs');
           if (document.documentElement.scrollWidth>innerWidth+1) errors.push('platums');
           for (const [i,e] of items.entries()) {
             const a=e.getBoundingClientRect(), id=e.id||e.textContent.trim().slice(0,22);
@@ -49,7 +75,7 @@ async function run() {
         if (errors.length) fail(file,errors.join(', '));
         if (![390,1366].includes(width) && !['home','list','iestatijumi','kods','form','vingrinajumi'].includes(name)) return;
         const png = await p.screenshot({path:path.join(out,file),animations:'disabled'});
-        if (ref && /^(390-844|1366-768)-lv-|^(320-568|768-1024)-en-/.test(file)) {
+        if (ref && !/-(boot|course\d+|dev\d+)\.png$/.test(file) && /^(390-844|1366-768)-lv-|^(320-568|768-1024)-en-/.test(file)) {
           const source=path.join(ref,file);
           if (!fs.existsSync(source) || !png.equals(fs.readFileSync(source))) fail(file,'atšķirība vai trūkst atsauces');
         }
@@ -76,7 +102,18 @@ async function run() {
         }
       }
       if (!phone) {
-        for (const n of ['dalibnieki','drosiba','rezultati','nodarbiba']) await visit(n);
+        await visit('dalibnieki');
+        if (detailed) {
+          await p.click('#regAdd');
+          await p.locator('.reg-edit button.go').click();
+          await snap('invalid');
+          await p.fill('.reg-first','Testa');
+          await p.fill('.reg-last','IzdomātsPārbaudesUzvārdsBezAtstarpēm');
+          await p.locator('.reg-edit button.go').click();
+          await p.waitForSelector('.reg-who');
+          await snap('filled');
+        }
+        for (const n of ['drosiba','rezultati','nodarbiba']) await visit(n);
         for (const s of ['exercise','shooters','equip','form','safety','list']) {
           await p.click('#prepSteps [data-step='+s+']');
           await p.waitForSelector('#prepSteps [data-step='+s+'].on');
@@ -87,16 +124,51 @@ async function run() {
       }
       for (const n of routes) {
         await visit(n);
+        if (n==='apmaciba' && detailed) {
+          for (let step=1;step<=19;step++) {
+            await p.waitForSelector('.study[data-step="'+step+'"]');
+            await p.waitForTimeout(170);
+            await snap('course'+String(step).padStart(2,'0'));
+            if (step===19) break;
+            if (await p.locator('.study [data-need]:not([data-done])').count()) await solve(p);
+            await p.click('.course-next');
+          }
+        }
         if (n==='home') {
           await p.click('#menuBtn');
           await snap('menu');
           await p.keyboard.press('Escape');
         }
+        if (n==='iestatijumi' && detailed) {
+          // Efektīvais CSS laukums pie 200% palielinājuma datora logā.
+          if (width===1366) {
+            await p.setViewportSize({width:683,height:384});
+            await snap('zoom');
+            await p.setViewportSize({width,height});
+          }
+        }
+        if (n==='kods' && width===390 && height===844) {
+          await p.focus('#joinCode');
+          await p.setViewportSize({width,height:340});
+          await p.locator('#joinCode').scrollIntoViewIfNeeded();
+          await snap('keyboard');
+          await p.setViewportSize({width,height});
+        }
       }
       await p.goto(base+'dev.html');
+      await p.waitForSelector('#dvMain button.go');
+      await snap('devOff');
+      await p.click('#dvMain button.go');
+      await p.waitForSelector('.dv-log');
       for (const [i,tab] of (await p.locator('.dv-tabs button').all()).entries()) {
         await tab.click();
         await snap('dev'+i);
+      }
+      if (detailed) {
+        await p.route('**/src/app.js*', r=>r.abort());
+        await p.goto(base);
+        await p.waitForSelector('#boot');
+        await snap('loadError');
       }
       await c.close();
       console.log(key);

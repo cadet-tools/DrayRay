@@ -7,7 +7,8 @@ const cvp = process.env.CVP || path.join(__dirname, 'node_modules/@techstark/ope
 
 const launch = () => chromium.launch({
   executablePath: process.env.CHROME || '/usr/bin/google-chrome',
-  args: ['--no-sandbox', '--autoplay-policy=no-user-gesture-required']
+  args: ['--no-sandbox', '--autoplay-policy=no-user-gesture-required',
+    ...(process.env.AUDIT_CPU === '1' ? ['--disable-gpu'] : [])]
 });
 
 // Kalibrēšanas piedāvājumu pārējās pārbaudēs noraida kā lietotājs; pašu logu pārbauda grupa „telefons”.
