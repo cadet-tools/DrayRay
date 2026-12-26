@@ -8,6 +8,8 @@ Autors: Jānis Eglis. © 2025–2026 Jānis Eglis. Visas tiesības aizsargātas.
 
 **Aktīvā versija: 0.45.0**, mape [`app/`](app/). Tā balstās uz D3, ko Jānis 2026-12-22 apstiprināja par pamatversiju. Izstrāde notiek tikai šajā mapē; `legacy/` ir nemainīts atsauces materiāls.
 
+**Darba nodošana:** [docs/HANDOFF.md](docs/HANDOFF.md). Noteikumi aģentiem: [AGENTS.md](AGENTS.md).
+
 **Stāvoklis (2026-12-26):** testa vidē 0.45.0 ar nodarbībām un dalībnieku telefoniem, gaida atkārtotu aprobāciju; publiskajā 0.28.0. Kur ir katrs modulis, rāda [plāns](docs/DRYRAY_PLANS.md). Lāzera treniņā trāpījumu reģistrācijas kļūdas K1–K6 vēl nav labotas, un **fiziskā simulatora gatavība nav apstiprināta**: testi notiek ar imitētu kameru un pārlūka emulāciju. Viss atliktais ir [neatrisināto jautājumu sarakstā](docs/DRYRAY_NEATRISINATIE.md).
 
 ![Individuālā sākumlapa](docs/ekranuznemumi/0.20_sakums_individuali.jpg)
@@ -52,7 +54,7 @@ Automātiskajai mērķa noteikšanai vajag internetu, jo OpenCV.js tiek ielādē
 - [Platforma 0.18.0](docs/DRYRAY_PLATFORMA.md), [juridiskie materiāli](docs/DRYRAY_JURIDISKIE.md)
 - [Izglītības režīms (arhīva sadaļa)](docs/DRYRAY_IZGLITIBA.md)
 - [Versiju vēsture un numerācija](docs/DRYRAY_VERSIJAS.md)
-- [Dizaina koncepcija](docs/DRYRAY_DIZAINS.md)
+- [Dizaina koncepcija](docs/DRYRAY_DIZAINS.md) un [ekrānu saraksts](docs/DRYRAY_EKRANI.md)
 - [Neatrisinātie jautājumi](docs/DRYRAY_NEATRISINATIE.md)
 - [Zudušo funkciju izvērtējums](docs/DRYRAY_FUNKCIJAS.md)
 - [Audits](docs/DRYRAY_AUDIT.md)

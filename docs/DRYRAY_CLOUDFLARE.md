@@ -7,14 +7,32 @@ Konts: CADET Cloudflare konts, maksas plāns Workers Paid (Jānis, 2026-12-24). 
 | Testa, privāta | `dryray-tests` | `https://dryray-tests.cadet-latvia.workers.dev` | katrs PR un `main`, pēc izturētiem testiem | īstā programma no `app/` ar īstu kameru |
 | Publiskā | `dryray` | `https://dryray.cadet-latvia.workers.dev` | tikai `main`, pēc izturētiem testiem | demonstrācija ar imitētu kameru |
 
-Testa vide ir viena: tajā ir pēdējais izvietotais PR vai `main`. Stūrī rāda versiju un commit.
+Testa vide ir viena: tajā ir pēdējais izvietotais PR vai `main`. Augšā centrā maza zīme „TESTA VIDE · versija” (commit ir zīmes atribūtā).
 
 - **Piekļuve:** testa vidē vispirms jāievada frāze (`TEST_PHRASE`). Ierīce to atceras 30 dienas. Jauna frāze izraksta visas ierīces. Pēc 10 nepareiziem mēģinājumiem no vienas adreses ieeja apstājas uz 10 minūtēm.
 - **Dati:** katrai videi ir sava adrese, tāpēc pārlūka dati ir atsevišķi. Servera datubāzes nav.
 - **Limiti:** [Workers Paid](https://developers.cloudflare.com/workers/platform/pricing/) dienas limita nav; mēnesī iekļauti 10 milj. Worker pieprasījumu (kopā visiem konta Workers), virs tā 0,30 USD par miljonu. Testa vidē katrs fails ir Worker pieprasījums; publiskās vides statiskie faili ir bez maksas.
 - **Ja testa vide atbild `429`:** `cloudflare/smoke.cjs` atbildi izraksta žurnālā. 2026-12-24, vēl bezmaksas plānā, tā bija „Error 1027” (sasniegts dienas limits); patēriņa avots redzams panelī: Workers & Pages → Requests.
 
-Ja atvērti vairāki PR, testa vide rāda to, kura „Testa vide” darbs beidzies pēdējais. Kura versija tur ir, redzams lapas apakšā („TESTA VIDE · TEST · versija · commit”).
+Ja atvērti vairāki PR, testa vide rāda to, kura „Testa vide” darbs beidzies pēdējais. Kura versija tur ir, rāda zīme augšā centrā.
+
+## Kas un kad publicē
+
+| Darbība | Testa vide | Publiskā vide |
+|---|---|---|
+| Push zarā bez PR | – | – |
+| PR atvēršana vai papildināšana | **pārraksta** (pēc testiem) | – |
+| „Saskarnes testi” palaisti ar roku (workflow_dispatch) citā zarā | **pārraksta** | – |
+| PR apvienošana vai push uz `main` | pārraksta | **publicē** |
+| Ieraksts ar `[skip ci]` | – | – |
+
+**Publiskās vides aizsardzība ir tikai darba kārtība, nevis tehniska bloķēšana** (pārbaudīts 2026-12-26: `main` nav aizsargāts, GitHub rulesets nav). Tāpēc:
+
+- uz `main` nekas nenonāk un PR neapvieno bez Jāņa vārdiem tieši par to;
+- ja apvieno bez publicēšanas, apvienošanas ziņā liek `[skip ci]`;
+- `.github/workflows/` nemaina bez Jāņa atļaujas.
+
+Ja Jānis grib tehnisku aizsardzību, viņš var GitHub iestatījumos ieslēgt `main` zara aizsardzību (publiskam repozitorijam bez maksas).
 
 ## GitHub Secrets
 

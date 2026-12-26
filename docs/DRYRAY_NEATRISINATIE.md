@@ -6,6 +6,13 @@ Viens saraksts visam, kas atlikts vai gaida Jāni. Posmos 0.14.0–0.17.0 K1–K
 
 Vēlāko darbu atvērtie punkti (2026-12-26): [aprobācijas reģistrs](uzdevumi/03_aprobacija_2026-12-25.md) un [plāna sadaļa „Zari un PR”](DRYRAY_PLANS.md#zari-un-pr). Atsevišķos zaros ir arī savi šī saraksta papildinājumi (trāpījumi ap mērķi, vingrinājumi, mērķi, projektors), kas šeit nonāks ar apvienošanu.
 
+## Atvērtais pēc 0.45.0 (2026-12-26)
+
+- **B06** kļūdaina trāpījuma pārvaldība: nav labots, vajag Jāņa aprakstu.
+- **B09** atskaņošana dalībniekam un vadītājam atšķiras: nav labots, vajag piemēru.
+- 29 un pārējie 34 punkti gaida Jāņa aprobāciju ar īstām ierīcēm ([reģistrs](uzdevumi/03_aprobacija_2026-12-26.md)).
+- Zināmās dizaina problēmas D1–D7: [dizaina dokuments](DRYRAY_DIZAINS.md).
+
 ## Stāvoklis pēc 0.23.1 (2026-12-24)
 
 Jānis datorā un telefonā saskarni atzina par pieņemamu. Tā **nav** fiziskā simulatora apstiprināšana.

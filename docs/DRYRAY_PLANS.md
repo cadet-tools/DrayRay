@@ -4,7 +4,7 @@ Viens posms ir viens PR. Katrs beidzas ar versiju, ko Jānis var izmēģināt. V
 
 ## Secība un statuss
 
-Faktiskais stāvoklis **2026-12-26**. Testa vidē ir 0.45.0 (PR 32, nav apvienots), publiskajā 0.28.0. Moduļi, atkarības un versiju konflikti: [projekta pārskats](https://claude.ai/artifact/UKGR287Nb3p3vFCK5z5N6g); zari šeit: [Zari un PR](#zari-un-pr).
+Faktiskais stāvoklis **2026-12-26**. Testa vidē ir 0.45.0 (PR 32, nav apvienots), publiskajā 0.28.0. **Programmas izstrāde apturēta: Codex veic dizaina auditu** ([nodošana](HANDOFF.md)). Moduļi, atkarības un versiju konflikti: [projekta pārskats](https://claude.ai/artifact/UKGR287Nb3p3vFCK5z5N6g); zari šeit: [Zari un PR](#zari-un-pr).
 
 Rindas ir izpildes secībā, ne numuru secībā; posmu numurus un uzdevumu failus nepārdēvē.
 
@@ -237,6 +237,15 @@ Jānim ir projektors un aizsargbrilles; pārbaude uz projektora vēl nav notikus
 |---|---|
 | Jaunā logā atverams izstrādātāja režīms funkcionalitātes testiem ar darbību sarakstu (kas spiests, kas atvēries u. c.), pēc RouteMaster parauga (RouteMaster tikai lasīts) | Testa vidē (PR 32); pārbaudīts ar imitētu kameru |
 
+### Nodošana Codex (2026-12-26)
+
+| Prasība | Stāvoklis |
+|---|---|
+| Codex veic pilnu saskarnes un dizaina auditu un sakārtošanu; jaunu funkcionalitāti neizstrādā | [Nodošana](HANDOFF.md) sagatavota; Codex vēl nav sācis |
+| Pēc nodošanas Claude programmu nemaina, līdz Jānis apstiprina Codex rezultātu; tad turpina no apstiprinātā commit, saglabājot Codex dizaina labojumus | Spēkā |
+| PR 32 neapvienot, publisko vidi nemainīt, neko nedzēst | Spēkā |
+| `AGENTS.md` ar vienādām prasībām Claude un Codex; [ekrānu saraksts](DRYRAY_EKRANI.md); [dizaina dokuments](DRYRAY_DIZAINS.md) | Izpildīts |
+
 ### 03. posma aprobācija (2026-12-25)
 
 | Prasība | Stāvoklis |
@@ -277,6 +286,8 @@ Stāvoklis 2026-12-26. Zaru nosaukumi sākas ar `claude/project-thread-`. Zarus 
 | `rw393s` | 0.34.0 | – | projektora mērķis un kalibrācija | nav |
 | `mwjxn4-03f` | 0.32.0 | – | 03.f darbs bez interneta, nepabeigts | nav |
 | `mwjxn4-041` | 0.41.0 | – | savs nodarbības laiks, nepabeigts, atcelts | nav |
-| `cjo14q` | 0.44.0 | – | tikai dokumentācija (audits, inventarizācija) | dokumenti |
+| `cjo14q` | 0.44.0 | – | tikai dokumentācija (audits, inventarizācija); ietverts `pu8wpf` | dokumenti |
+| `ti74ua` | 0.45.0 | – | `pu8wpf` + nodošanas dokumentācija | dokumenti |
+| `atjaunosana-v0.45.0` (bez priedēkļa) | 0.45.0 | – | atjaunošanas punkts | testa vide |
 
 Katrs zars ārpus 0.44.0, ko apvieno, saņem nākamo brīvo versijas numuru virs 0.44.0: numuri 0.32.0, 0.33.0, 0.37.0 un 0.41.0 zaros atkārtojas. PR apvienošana ar `main` publicē arī publisko vidi, ja apvienošanas ierakstā nav `[skip ci]`.

@@ -1,0 +1,57 @@
+# DRYRAY norādes aģentiem (Claude, Codex un citiem)
+
+Šis ir vienīgais projekta noteikumu fails. `CLAUDE.md` tikai atsaucas uz to, lai visi aģenti ievēro vienas prasības.
+
+Pašreizējais stāvoklis, zari un kurš drīkst ko darīt: **[docs/HANDOFF.md](docs/HANDOFF.md)**. Izlasi to pirms jebkuras izmaiņas.
+
+## Pašreizējā fāze (2026-12-26): dizaina audits
+
+- Codex veic pilnu esošās lietotāja saskarnes un dizaina auditu un sakārtošanu. **Jaunu funkcionalitāti neizstrādā.** Uzvedību, datu formātus, uztveršanu, savienojumu un nodarbības gaitu nemaina.
+- Claude programmu nemaina, kamēr Jānis nav apstiprinājis Codex rezultātu.
+- Pamats: [dizaina dokuments](docs/DRYRAY_DIZAINS.md) un [ekrānu saraksts](docs/DRYRAY_EKRANI.md).
+- PR #32 neapvieno. Publisko vidi nemaina. Zarus, vēsturiskās versijas, prasības un funkcijas nedzēš.
+- PR atvēršana vai papildināšana pārraksta testa vidi: pirms tam vajag Jāņa piekrišanu.
+
+## Dokumenti
+
+Lasi šādā secībā: [produkts](docs/DRYRAY_PRODUKTS.md), [plāns](docs/DRYRAY_PLANS.md), kārtējā posma uzdevums mapē `docs/uzdevumi/`.
+
+Ja dokumenti ir pretrunā: jaunākais Jāņa lēmums, tad `DRYRAY_PRODUKTS.md`, tad posma uzdevums. Mapē `docs/arhivs/` esošais nav spēkā.
+
+## Nedrīkst sabojāt
+
+- Automātiskā mērķa atrašana, manuālā noteikšana, auto kalibrācija, trāpījumu uztveršana, punktu skaitīšana.
+- Abi kameru profili (web kamera un IR / global shutter). Web kameras uzvedība paliek nemainīta.
+- Apstiprinātais dizains (krāsas, fonti, šūnas) un logotipi.
+- Uztveršanas kodu nepārraksta un tās uzvedību nemaina, ja uzdevums to skaidri neprasa. Zināmās kļūdas K1–K6 labo tikai posmā 11.
+
+## Noteikumi
+
+- Izstrāde notiek `app/`. `legacy/` nemaina.
+- Dara tikai kārtējo posmu.
+- Nepabeigtas funkcijas rāda ar žetonu „Izstrādē” un nekad ar izdomātiem datiem.
+- Katrs teksts latviski un angliski.
+- Nosaukums **DRYRAY**, saīsinājums **DR**, produkts CADET.LV, saziņa cadet.latvia@gmail.com.
+- Speciāla kamera ir ieteikums, nevis prasība.
+- Neraksta, ka fiziskais simulators ir pārbaudīts.
+- Jāņa prasības pieraksta [prasību reģistrā](docs/DRYRAY_PLANS.md#jāņa-prasību-reģistrs) tajā pašā darbā, kurā tās saņemtas.
+- Vadības lomu sauc „vadītājs” („Leader”), ne „instruktors”.
+- Katrs jauns ekrāns uzreiz ir sakārtots, vienots ar pārējiem un pārbaudīts telefonā un datorā.
+- Testa vide ir viena un atjaunojas ar katru PR: pirms PR atvēršanas vai papildināšanas saskaņo, vai tur netiek pārbaudīta cita versija.
+- Ārējus kontus un maksas pakalpojumus neizveido. Slepenas atslēgas repozitorijā neliek.
+
+## Vides
+
+- Jaunāko versiju pārbauda testa vidē, publiskajā nonāk tikai apvienotas, apstiprinātas versijas ([Cloudflare vides](docs/DRYRAY_CLOUDFLARE.md)). Citu CADET projektu Cloudflare iestatījumus nemaina.
+- Pēc katra posma papildina esošos dokumentus: plānu, lēmumus, arhitektūru, neatrisināto sarakstu, izmaiņu žurnālu. Jaunus dublējošus dokumentus, ZIP un atsevišķus HTML izmēģinājumus neveido.
+
+## Pirms PR
+
+1. Pirms izmaiņām palaid `npm test` mapē `tests/audits` un pieraksti sākuma stāvokli.
+2. Pēc izmaiņām visi testi izturēti; `suite.cjs app 8111 score` dod 10, 9, 8, 5 un 0. Testus maina tikai tur, kur uzdevums maina uzvedību.
+3. Izej uzdevuma ceļus kā lietotājs: 1366×768 un 390×844, abās valodās. Atrasto salabo.
+4. PR aprakstā: kas mainīts, kas pārbaudīts, kas pārbaudīts tikai ar imitāciju, kas jāizdara Jānim, ekrānuzņēmumi.
+5. Atjauno versiju, `CHANGELOG.md`, instrukcijas un posma statusu plānā.
+6. Ja mainās uzvedība, dati (kas glabājas vai tiek nosūtīts), ārējie pakalpojumi, piekļuve, īpašnieks vai saziņa, tajā pašā PR atjauno informāciju programmā `app/src/content/`: „Par DRYRAY”, palīdzību, privātuma politiku, noteikumus, piekļuvi. Īpašnieks, gadi un e-pasts: tikai `content/info.js`. PR aprakstā raksta, kas atjaunots vai ka nekas nav jāmaina. Kājenē ir tikai CADET.LV logotips, DRYRAY, versija un privātuma politika vienā rindā (Jāņa lēmums 26.12.2026.).
+
+PR neapvieno pats. `[skip ci]` ieraksta ziņā aptur arī vides atjaunošanu.

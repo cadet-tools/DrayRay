@@ -1,0 +1,131 @@
+# DRYRAY ekrānu un skatu saraksts (0.45.0)
+
+Kontrolsaraksts saskarnes auditam. Sastādīts no koda (`app/index.html`, `app/src/`), nevis izejot katru skatu; ja atrodi skatu, kura šeit nav, pieraksti.
+
+**Katru rindu pārbauda:** LV un EN; 320, 360, 375, 390, 430, 768, 1024, 1366, 1920 px; telefonā stāvus un guļus. Telefons šeit nozīmē skārienierīci līdz 600 px platumā vai 500 px augstumā (`html.phone`): tur nav vadītāja vides un „Kas trenējas?”.
+
+**Kā tikt pie skata:** `npm start` mapē `app/` un `http://localhost:8000`; bez kameras – demonstrācijas būve (`node demo/build.cjs _site`, imitēta kamera). Dalībnieka, vadītāja un telefona plūsmas ar imitētu starpnieku rāda testi `dalibnieks.cjs`, `pieteiksanas.cjs`, `aprobacija.cjs`, `telefons.cjs`, `savienojums.cjs` (`tests/audits/`).
+
+## 1. Kopējie elementi
+
+| ID | Elements | Kur kodā |
+|---|---|---|
+| G01 | BOOT animācija (tikai sākuma adresē) | `#intro`, `shell/shell.js` |
+| G02 | „Programma neielādējās” | `#boot` |
+| G03 | Galvene: sākumlapas un iekšlapas variants | `#appbar` |
+| G04 | Sānu izvēlne: individuālā, vadītāja, telefona | `#navDlg`, `shell/shell.js` |
+| G05 | Kājene (CADET.LV logo, DRYRAY, versija, privātums; viena rinda) | `#foot` |
+| G06 | Paziņojumi (toast) | `#toasts`, `ui.js` |
+| G07 | Apstiprinājuma logs | `#confirmDlg` |
+| G08 | Testa vides zīme augšā centrā (tikai testa vidē) | `cloudflare/build-test.cjs` |
+
+## 2. Sākums un sagatavošana (dators, planšete)
+
+| ID | Skats | Adrese vai ceļš |
+|---|---|---|
+| S01 | „Kas trenējas?” | `#/kas`, pirmā atvēršana |
+| S02 | Individuālā sākumlapa (šūnas); telefonā ar koda saiti un valodu | `#/` |
+| S03 | Vadītāja sākumlapa (šūnas) | `#/` vadītāja vidē |
+| S04 | Vingrinājumi un filtri (individuāli un vadītājam) | `#/vingrinajumi` |
+| S05 | Nodarbība, 1. posms: Vingrinājums | `#/nodarbiba` |
+| S06 | 2. posms: Pozīcijas | turpat |
+| S07 | 3. posms: Aprīkojums | turpat |
+| S08 | 4. posms: Anketa (arī papildlauki) | turpat |
+| S09 | 5. posms: Drošība | turpat |
+| S10 | 6. posms: Dalībnieki, kopsavilkums, grupas, rezultātu ekrāna poga | turpat |
+| S11 | Dalībnieki (atsevišķa lapa): tukša, ar sarakstu, gaidošie, vecie | `#/dalibnieki` |
+| S12 | Aprīkojums: auto un manuāli, web un IR, 1–4 kameras, nav atļaujas, nav kameras | `#/aprikojums` |
+| S13 | Drošība (apstiprinājumi) | `#/drosiba` |
+| S14 | Iestatījumi | `#/iestatijumi` |
+| S15 | Lapas „Izstrādē” | `#/izaicinajums`, `#/pamatkurss`, `#/duelis` |
+
+## 3. Treniņš
+
+| ID | Skats | Piezīme |
+|---|---|---|
+| T01 | Drošības logs ar animāciju (arī IR variants) | `flow/safety.js` |
+| T02 | Kalibrācijas piedāvājums un gaita | `#calibDlg` |
+| T03 | Viens dalībnieks: starts | skati „Kamera” un „Grafiskais” |
+| T04 | Viens dalībnieks: testa režīms ar punktiem | |
+| T05 | Sērija: atskaite, „Šauj”, pauze, kameras kļūda | liels mērķis |
+| T06 | Rezultāts: tabula, analīzes poga, atskaņošana, trasējums, grupa, garāmšāvieni | |
+| T07 | 2, 3 un 4 dalībnieku logi: gatavs, sērija, pabeigts, kļūda, pilnekrāns | `#shooterGrid` |
+| T08 | Loga josla vadītāja nodarbībā: brīva, aicināts, gaida atļauju, pozīcijā, jāatstāj, atvienojies, pazudis mērķis | `flow/lanes.js` |
+| T09 | Manuāla dalībnieka pievienošana pozīcijā | `.lane-dlg` |
+| T10 | Raundu tabula ar uzvarētāju | `#rounds` |
+| T11 | Iestatījumu panelis: Sērija, Kamera, Skaņa, Papildu | `#settingsPanel` |
+| T12 | Telefona kameras pievienošana no treniņa | `.phone-dlg` |
+| T13 | Kameras (dalībnieka ekrāna) pievienošana | `#boardDlg` |
+| T14 | Mērķa palielinājums | `flow/targetSvg.js` |
+| T15 | Analīze ar pierādījumiem uz mērķa | `analysis/view.js` |
+| T16 | Zvaniņš un paziņojumu saraksts; dalībnieka pievienošanās un iziešanas paziņojums | `flow/notify.js` |
+| T17 | Nodarbības beigšana (ikona galvenē un apstiprinājums) | |
+
+## 4. Atsevišķi logi
+
+| ID | Skats | Stāvokļi |
+|---|---|---|
+| W01 | QR pieteikšanās logs | atvērts, slēgts, saraksts |
+| W02 | QR logs otram ekrānam | atvērta un slēgta reģistrācija |
+| W03 | Rezultātu ekrāna iestatījumu logs | `#resDlg`, bloķēts uznirstošais logs |
+| W04 | Rezultātu prezentācijas ekrāns (`results.html`) | pirms rezultātiem, tabula, vairākas lapas, pozīcijas un rinda, izsaukums (viens, vairāki) |
+| W05 | Izstrādātāja režīms (`dev.html`) | cilnes: žurnāls, ierīce, krātuve, displejs, programma |
+| W06 | Drukas lapas (mērķi) | drukas priekšskatījums, `app/targets/` |
+
+## 5. Dalībnieka telefons (`flow/participant.js`)
+
+| ID | Skats (soļa nosaukums kodā) |
+|---|---|
+| P01 | Īsā koda ievade (`#/kods`): tukša, nepareizs, gaida, nav tīkla |
+| P02 | Anketa (ar papildlaukiem, kļūda, neizdevās nosūtīt), privātuma logs |
+| P03 | Sūta; `waiting` reģistrēts; `presence`; `approval-pending`, `approval` |
+| P04 | `safety` drošības noteikumi |
+| P05 | Apmācība (18 soļi un noslēgums, skat. 7. sadaļu) |
+| P06 | `approved`, `queued` (arī pārcelts), `next` |
+| P07 | `goto`, `inpos`, `seated` |
+| P08 | Sērijas tablo: gatavs, atskaite, notiek, pauze, pabeigta; savs liels mērķis |
+| P09 | `leave` „Atstāj pozīciju” |
+| P10 | `complete` (ar vēsturi, „Vēlreiz”), `finished` (ar un bez vēstures) |
+| P11 | `excluded`, `rejected` |
+| P12 | Dalība pabeigta pašam (`done`), „Beigt dalību” apstiprinājums |
+| P13 | Nodarbība nav aktīva, nav savienojuma, sinhronizē, beigusies (`gone`) |
+| P14 | Pazudis mērķis un nav savienojuma ar mērķi (pār mērķi) |
+
+Augšā pa labi savienojuma statuss visos skatos, kur dalība aktīva.
+
+## 6. Ierīču savienošana (`flow/connect.js`, `flow/boards.js`)
+
+| ID | Skats |
+|---|---|
+| C01 | Datorā: sākt, gatavo, QR, apstiprinājums, savieno, savienoti telefoni ar nosaukumiem, kļūda, pārtrūcis, nav starpnieka |
+| C02 | Telefonā kā kamera: instrukcija, pievienoties, gaida, tiešraide, melnais taupīšanas ekrāns |
+| C03 | Telefonā kā mērķa ekrāns: pievienoties, gaida, tablo, pārtrūcis |
+
+## 7. Apmācība (`course/course.js`, `#/apmaciba`, arī P05)
+
+Soļi pēc kārtas: četri drošības likumi (1–4), tests, pozīcijas stāvus, no ceļa, guļus, tēmēšana, dominējošā acs, elpošana, pauze, satvēriens, mēlīte, komandas, trīs kļūdu atpazīšanas gadījumi, noslēgums. Pārbauda arī nepabeigtu un pabeigtu soļa stāvokli un 360×640.
+
+## 8. Rezultāti, vēsture, konts, teksti
+
+| ID | Skats | Adrese |
+|---|---|---|
+| R01 | „Mans progress”: tukšs, ar datiem, filtri, grafiki | `#/progress` |
+| R02 | Vadītāja rezultāti: dalībnieki, labākie, visi | `#/rezultati` |
+| R03 | Sērijas skatītājs, salīdzinājums, atskaņošana, dzēšanas apstiprinājums | `flow/history.js` |
+| K01 | Pieteikties, konts, profils | `#/pieteikties`, `#/konts` |
+| K02 | Privātuma iestatījumi (dati, dzēšana) | `#/konts-privatums` |
+| K03 | Piekļuves līmeņi | `#/piekluve` |
+| X01–X07 | Instrukcija, atbalsts, par rīku, privātuma politika, noteikumi, demonstrācija, savienošana | `#/instrukcija`, `#/atbalsts`, `#/par`, `#/privatums`, `#/noteikumi`, `#/demo`, `#/savienot` |
+
+## 9. Izglītības sadaļa (nav galvenajā navigācijā, paliek strādājoša)
+
+| ID | Skats | Adrese |
+|---|---|---|
+| E01 | Izglītības šūnas un soļu panelis | `#/izglitiba` |
+| E02 | Uzdevumu ekrāni: saskaitīšana, koordinātas, vidējais, reakcija, tests, atmiņa | |
+| E03 | Aktivitāšu bibliotēka | `#library` |
+| E04 | Redaktors | `#editor` |
+
+## Ārpus šīs versijas
+
+Šie skati ir tikai neapvienotos zaros un 0.45.0 nav: vingrinājumi un dueļi, mērķu bibliotēka, trāpījumi ap mērķi, projektora mērķis, darbs bez interneta. Tos šajā auditā nesakārto ([zaru tabula](DRYRAY_PLANS.md#zari-un-pr)).

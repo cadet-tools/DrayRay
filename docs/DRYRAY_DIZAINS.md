@@ -1,9 +1,53 @@
 # DRYRAY dizaina koncepcija
 
-Ieviesta versijā 0.14.0. Šis dokuments ir pamats visiem nākamajiem ekrāniem.
+**Spēkā esošais dokuments** saskarnes darbam, arī Codex auditam. Atjaunots 2026-12-26 (0.45.0). Skatu saraksts: [DRYRAY_EKRANI.md](DRYRAY_EKRANI.md). Zemāk „0. Pašreizējais stāvoklis” ir noteicošais; 1.–8. sadaļa ir pamatkoncepcija no 0.14.0.
 
-![Sākuma ekrāns](ekranuznemumi/0.14_sakums.jpg)
-![Četri dalībnieki](ekranuznemumi/0.14_4_dalibnieki.jpg)
+## 0. Pašreizējais stāvoklis (0.45.0)
+
+### 0.1. Apstiprinātā koncepcija
+
+Tumša, mierīga vadības vide: sākuma ekrānā sešu šūnu gredzens ap DR zīmi, nošķelti stūri, Oswald virsraksti, Inter teksts, sarkans zīmolam un bīstamām darbībām, zaļš tikai „sākt” un „gatavs”. Jānis apstiprināja 0.14.0 dizainu kā pamatu (2026-12-22), 0.20.0 virzienu (2026-12-23), un vēlāk QR un rezultātu prezentācijas ekrānu dizainu.
+
+### 0.2. Saglabājamie elementi (nemaina bez Jāņa piekrišanas)
+
+- Logotipi un zīmes: DRYRAY, DR, CADET.LV; proporcijas un rakstība.
+- Krāsas (3. sadaļa, mainīgie `app/css/app.css`), fonti Oswald un Inter.
+- Sākuma ekrāna šūnu dizains.
+- BOOT animācija un drošības logs ar ikonām un animāciju.
+- Drošības informācija un STOP paziņojumu redzamība.
+- QR prezentācijas un rezultātu prezentācijas ekrāni; atsevišķs logs otram monitoram.
+- Apmācības sadaļu struktūra; vadītāja slēdzis apmācībai.
+- Visi iestatījumi un funkcijas: pārkārtot drīkst, noņemt nedrīkst.
+- Nodarbības kopējā laika skaitītāju neatjaunot.
+
+### 0.3. Saskarnes struktūra
+
+- **Divas vides:** individuālā un vadītāja. Telefonā tikai individuālā un dalībnieka vide; „Kas trenējas?” telefonā nerāda.
+- **Galvene:** sākumlapā logotips, vide un izvēlne; iekšlapā DR zīme, nosaukums un „Uz sākumu”.
+- **Kājene:** CADET.LV logo, DRYRAY, versija, privātuma politika. Viena rinda, nekā cita. Treniņa un uzdevuma pilnekrāna skatos kājenes nav.
+- **Dalībnieka telefons:** savienojuma statuss augšā pa labi; dalības beigšana ir ikona augšējā joslā ar apstiprinājumu; „Sērija X no X” augšā pie laika; galvenais redzams bez ritināšanas; mērķis pēc iespējas liels.
+- **Vadītāja sagatavošana:** seši īsi posmi (Vingrinājums, Pozīcijas, Aprīkojums, Anketa, Drošība, Dalībnieki).
+- **Pogas:** viss, ko var spiest, izskatās kā poga; numurētā pogā numurs pa kreisi, teksts centrēts atlikušajā vietā.
+- **Testa vides zīme:** maza, augšā centrā.
+- **Nosaukumi:** „vadītājs” / „Leader”, nevis „instruktors”.
+
+### 0.4. Zināmās dizaina problēmas un riski
+
+Visi 0.45.0 labojumi pārbaudīti tikai ar imitāciju un **Jānis tos vēl nav aprobējis**.
+
+| Nr. | Kas | Avots |
+|---|---|---|
+| D1 | Atkārtojas tās pašas problēmas: nevienādas pogas, atkāpes, pārklāšanās; labots pa vienam ekrānam, nevis sistēmiski | Jānis 25.12. un 26.12.; A01, A11, 26.12. 14. punkts |
+| D2 | Ne visi ekrāni pārskatīti ritināšanai un ekrāna platības izmantojumam, īpaši telefonā un guļus | 25.12. papildinājums |
+| D3 | Vienots pogu, kartīšu, virsrakstu un paziņojumu dizains tikai daļējs (CSS sadalīts `app.css`, `shell.css`, `flow.css`, ar versiju papildinājumiem faila beigās) | plāna reģistrs; kods |
+| D4 | Maketi ne visur atbilst rezultātam; punktu pa punktam nav salīdzināti | Jānis 25.12. |
+| D5 | Ekrānā „Nodarbība pabeigta” 0.44.0 bija redzams „Dalība: Pieteikta”; jāpārbauda 0.45.0 | 26.12. audits |
+| D6 | Mācību animācijas (dominējošā acs, mēlīte, elpošana) Jānis vēl nav novērtējis | 26.12. 6.–8. punkts |
+| D7 | Šis dokuments un `docs/ekranuznemumi/` līdz 0.18.0 rāda vecāku izskatu; jaunāki maketi ir `docs/makets/` un Jāņa apstiprinātie (skat. zemāk) | |
+
+Jāņa apstiprinātie vēlāko ekrānu maketi un jaunākie ekrānuzņēmumi nav repozitorijā; tie ir Claude projekta mapē (`maketi/`, `dryray-0.45.0/`). Ja Codex tos vajag, Jānim tie jāpievieno.
+
+Skices (mēlīte, dominējošā acs) ir tikai paraugi: programmā un repozitorijā tās neliek.
 
 ## 1. Kas ņemts no kurienes
 
