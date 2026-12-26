@@ -143,7 +143,8 @@ function serve(dir) {
   // Individuālais ceļš: drošība, starts, imitēti šāvieni, rezultāts.
   async function solo(p, name) {
     await p.evaluate(() => { location.hash = '#/kas'; });
-    await p.click('[data-role=solo]');
+    // Telefonā „Kas trenējas?” nav: #/kas atver individuālo sākumu.
+    if (await p.isVisible('[data-role=solo]')) await p.click('[data-role=solo]');
     await fits(p, `${name}, individuālā sākumlapa`);
     await p.click('#trainBtn');
     await p.click('#safetyOk');
@@ -158,7 +159,7 @@ function serve(dir) {
     await p.click('#backBtn');
     await p.evaluate(() => { location.hash = '#/kas'; });
     // Telefonā vadītāja vides nav (0.21.5).
-    await p.click(await p.isVisible('[data-role=instructor]') ? '[data-role=instructor]' : '[data-role=solo]');
+    if (await p.isVisible('[data-role=instructor]')) await p.click('[data-role=instructor]');
   }
 
   async function lesson(p, name) {
@@ -187,13 +188,13 @@ function serve(dir) {
     const name = `${vp.width}×${vp.height}`;
     const p = await open(vp, true);
     const inside = (s) => p.$eval(s, (e) => { const q = e.getBoundingClientRect(); return q.height > 0 && q.top >= -1 && q.bottom <= innerHeight + 1; });
+    // Telefonā jautājuma „Kas trenējas?” nav: arī adrese #/kas atver individuālo sākumu.
     await p.evaluate(() => { location.hash = '#/kas'; });
-    ok(`${name}: lomas izvēlē redzamas abas valodas pogas`, await inside('.whoscreen [data-lang-set=en]'));
-    await p.evaluate(() => { location.hash = '#/kas'; });
+    await p.waitForSelector('[data-lang-set=en]:visible');
+    ok(`${name}: telefonā nejautā, kas trenējas`, !(await p.isVisible('.whoscreen')));
+    ok(`${name}: sākumā redzamas abas valodas pogas`, await inside('[data-lang-set=en]:visible') && await inside('[data-lang-set=lv]:visible'));
     ok(`${name}: telefonā vadītāja vidi nepiedāvā`, !(await p.isVisible('[data-role=instructor]')));
     for (const role of ['solo']) {
-      await p.evaluate(() => { location.hash = '#/kas'; });
-      await p.click(`[data-role=${role}]`);
       await p.click('#menuBtn');
       const menu = await p.$eval('#navDlg', (e) => { const q = e.getBoundingClientRect(); return { top: q.top, gap: innerHeight - q.bottom }; });
       ok(`${name} ${role}: izvēlne aizņem visu augstumu`, Math.abs(menu.top) < 1 && Math.abs(menu.gap) < 1, menu);
@@ -211,14 +212,11 @@ function serve(dir) {
         const shown = await p.evaluate(() => [...document.querySelectorAll('#setup,#info,#app,#edu,dialog[open]')].some((n) => n.getClientRects().length && n.innerText.trim().length > 10));
         if (!shown) failed.push(r);
         if (await p.$('#safetyDlg[open]')) await p.click('#safetyBack');
-        if (r === 'kas') await p.click(`[data-role=${role}]`);
       }
       ok(`${name} ${role}: visas izvēlnes saites atver saturu (${routes.length})`, !failed.length && routes.length > 5, failed);
       await p.waitForTimeout(250);
       if (await p.isVisible('#backHome')) await p.click('#backHome');
     }
-    await p.evaluate(() => { location.hash = '#/kas'; });
-    await p.click('[data-role=solo]');
     await p.evaluate(() => { location.hash = '#/vingrinajumi'; });
     await p.waitForSelector('#exList input[type=number]');
     const own = await p.$eval('#exList input[type=number]', (i) => { const a = i.getBoundingClientRect(), q = i.parentElement.querySelector('button').getBoundingClientRect(); return a.right <= q.left + 1 || a.bottom <= q.top + 1; });
