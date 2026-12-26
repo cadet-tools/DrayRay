@@ -1,5 +1,108 @@
 # Neatrisinātie jautājumi
 
+## V0.46.0 aprobācija — 14 Claude funkcionālie uzdevumi
+
+Jāņa 26.12.2026. novērojumi V0.46.0 testa vidē, divās ziņās ar ekrānuzņēmumiem. Šis ir pilnais atsevišķais funkcionālais saraksts, kas papildina 15 dizaina punktus D03–D25 [prasību reģistrā](DRYRAY_PLANS.md#jāņa-prasību-reģistrs). F numuri ir no kopīgā 25 punktu saraksta, nevis jauna numerācija. F11, F15, F16 un F24 ir kopīgi ar dizaina daļu; vizuāls labojums nenoslēdz funkcionālo uzdevumu. Visi 14 punkti paliek **atvērti**, līdz Jānis apstiprina izpildi. Zem katra punkta ir sākotnējā ziņa vārds vārdā, ieskaitot rakstības kļūdas. Saīsinātais virsraksts neaizstāj oriģinālo prasību.
+
+**V0.46.1 aprobācija pārtraukta, nav apstiprināta.** Jāņa jaunākā ziņa: „aprobāciju neturpinu jo jau pamācībā ir dizaina defekti”. Konkrēto jauno defektu saraksts vēl nav saņemts. Iepriekšējo 15 dizaina punktu statusu nemaina uz apstiprinātu. Claude izstrāde vēl nav atsākta. Šis darba sadalījums ir tikai pašreizējam posmam; nākamos uzdevumus un aģentus izvēlas Jānis.
+
+### F01 — Sēriju un piegājienu iestatījumi
+
+> nevar mainīt sērijas un piegājienus pie pozīcijas sadalas
+
+Atvērts. Dokumentētais iepriekšējais izlozes ierobežojums nav uzskatāms par Jāņa apstiprinātu risinājumu. Saistīts ar vadītāja iestatījumu saglabāšanu un V0.44.0 atkārtotajiem novērojumiem.
+
+### F02 — Kameru mērķu dublēšanās (telefons un dators)
+
+> telefona kamera un datora kamera abas uzvver vienu mērķi un tas jāmaina manuāli jābūt automātiskai pārbaudei kurš mērķis paņemts un to neņem cita kamera
+
+Atvērts. Saistīts ar F19, F20 un F23; atsevišķi saglabā novērotos gadījumus, nevis aizvieto tos ar vienu saīsinātu punktu.
+
+### F08 — Komandas „Pie mērķiem!” trūkstošais skaidrojums
+
+> pie mērķiem komandai vispār nav skaidrojums tur jābūt skaidrojumam (doties pie saviem mērķiem norādītajā kārtībā piemēram gar labo malu pie mērķiem visi dalībnieki iet gar šautuves malu līdz mērķa līnijai, taisni pie mērķiem dalībnieks iet taisni pa šautuvi sava mērķa virzienā)
+
+Atvērts. D07 izmainīts tikai izkārtojums, komandai nepieciešamais saturs nav pabeigts.
+
+### F09 — Sagatavošanās / izejas līnijas komandas skaidrojums
+
+> komandai uz sagatavošanās līniju solos marš arī nav skaidrojuma tur jābūt ka dalībnieks no starta līnijas dodas uz sagatavošanās līniju dublējot komandu. sagatavošanās līniju sauc arī par izejas līniju tātad vajag sagatavošanās / izejas līnija.
+
+Atvērts. Saistīts ar D07. Saglabāts arī Jāņa prasītais nosaukums.
+
+### F11 — Interaktīvās pamācības kustības problēma
+
+> mēlītes nospiediena interaktīvā dala ir loti slikta tur nav veidots vienota dizaina risinājums bet paņemta skices dizains pie tam viņa darbojas pilnīgi nepareizi jo pēlīte stiepjas nevis kustas normāli un vispār uz otru pusi obligāti pārstrādāt!
+
+Atvērts. V0.46.1 mainījis vizuālo daļu, ne kustības loģiku. Saistītās sākotnējās prasības: B03 un [V0.44.0 8. punkts (ar oriģinālo formulējumu)](uzdevumi/03_aprobacija_2026-12-26.md#sākotnējie-formulējumi-vārds-vārdā). D06, D10 un D11 dizains vēl nav apstiprināts.
+
+### F15 — Pievienošanās nodarbībai
+
+> sākumekrānā jāsakārto man ir kods un valodas pogu izvietojums šobrīd viņi ir vienā rindā bet vajag atdalīt un nolikt man ir kods zem valodas izveles man ir kods jāmaina uz pievienoties nodarbībai un jāiestrādā ne tikai īsā koda lauks bet arī qr skenēšana 
+
+Atvērts funkcionālajā daļā. Saistīts ar D15 un F16. Īsais kods ir esoša funkcija; V0.46.1 QR priekšskatījums vēl neskenē.
+
+### F16 — Vienotais QR skeneris visā rīkā
+
+> qr skenēšanas logu ar animāciju ņemt no routemaster tur ir labs pilnekrāna dizains skenerim ar animētu līniju šim projektam gribu to pašu un lai animētā līnija ir sarkana un ar tādu kā plūstošu sekojošu ēnu kas līnijai iet līdzi ja līnija iet uz augšu tad ēna ir lejā un seko līnijai ja līnija iet uz leju tad ēna ir augšā un seko līnijai šādu skeneri vajag visā rīkā kā rutemaster
+
+Atvērts funkcionālajā daļā. D16 ir tikai makets; saglabā prasības tvērumu „visā rīkā”, ne tikai sākuma un noslēguma skatā. Vizuālā daļa gaida aprobāciju.
+
+### F17 — Savienojuma atjaunošana datorā un telefonā
+
+> poga atjaunot savienojumu nedarbojas un tāda nav telefonam
+
+Atvērts, atkārtots novērojums (saistīts ar A15). Atsevišķi saglabā abus gadījumus: esošā poga nedarbojas un telefonā tās nav.
+
+### F19 — Viena kamera, vairāki dalībnieki
+
+> kad lieto vienu kameru arī nav automātiska mērķa paņemšana katram dalībniekam savs
+
+Atvērts. Atsevišķs gadījums no F02, neuzskatīt par jau pārbaudītu.
+
+### F20 — Dublēta mērķa un rezultātu datu problēma
+
+>  rodas gadījumi ka katram dalībniekam ir viens un tas pats mērķis vajag ieviest drošības pārbaudes lai tā nenotiktu pie nevienas lietotāja darbības un automātiski to novērstu ja tas parādas kameras skatā 
+
+Atvērts. Jāņa ekrānuzņēmumi parāda vienādus rezultātus diviem dalībniekiem. Tā ir arī rezultātu datu integritātes problēma. Saistīts ar F02, F19, F23 un B12.
+
+### F21 — Paziņojumu logs
+
+> paziņojuma logs neaizveras ja uzspiež ārpus tā vajag lai aizveras
+
+Atvērts. D03 sakārto pārklāšanos, bet neaizstāj šo uzvedības prasību.
+
+### F22 — Dalībnieka statuss pirms pozīcijas apstiprināšanas
+
+> dalībnieks nav ieņēmis pozīciju un viņam jau nāk ziņojumi par mrķi viņš vēl nevar būt piesaistīts pozīcijai kamēr neapstiprina ar esmu pozīcijā
+
+Atvērts. Šī jaunākā prasība precizē V0.44.0 10., 18. un 27. punktu: iepriekšējais apraksts par paziņojumiem ceļā uz pozīciju nav automātiski uzskatāms par apstiprinātu.
+
+### F23 — Manuālās izvēles konflikts
+
+> pieliku arī attēlu kas tieši un nepārprotami parāda ka mērķis viens abiem dalībniekiem ieviest arī manuālas pārslēkšanas drošību ka aizņemts mērķis nav pieejams citam šāvējam
+
+Atvērts. Saglabāts kā atsevišķs manuālās izvēles gadījums, saistīts ar F02, F19 un F20.
+
+### F24 — QR skeneris pēc dalības beigām
+
+> kad dalība pabeigta arī jābūt pogai uz qr skeneri nevis tikai īsias kods
+
+Atvērts funkcionālajā daļā. D24 pievienots priekšskatījums, ne darbojošs skeneris; saistīts ar F15 un F16.
+
+### Nodošanas un aprobācijas nosacījumi
+
+- Oriģinālie 34 un 29 punktu reģistri paliek nemainīti, ieskaitot atkārtotās prasības, B06 un B09, un to sākotnējos statusus.
+- F01–F24 augstāk uzskaitītie 14 punkti nav uzskatāmi par realizētiem tikai tāpēc, ka dokumentēti. Saglabā arī Codex D punktus, kuri vēl jāaprobē.
+- V0.44.0 1. punkts nenosaka četru papildlauku limitu; esošo dokumentēto limitu neuzskatīt par Jāņa lēmumu. V0.44.0 24. punktā prasīts neierobežots telefonu skaits ar nosaukumiem; praktiskās ierīču iespējas un pakalpojumu robežas nošķirt no mākslīga programmas limita.
+- Nekādu jaunu programmas izmaiņu, izvietošanas vai PR apvienošanas šajā dokumentācijas papildinājumā. Nākamo darba posmu nosaka Jānis pēc aprobācijas. Dokumentu ieraksts pats par sevi nav atļauja sākt izstrādi.
+
+## V0.46.0 praktiskā aprobācija
+
+- D11. Pievienotajos 15. un 16. attēlos mēlītes forma izstiepjas, pārvietojas pretēji zīmētajām kontūrām un šķērso skavu. `course.js` pašreiz lieto `skewX`. Slīdņa virziens un kustības attēlojums jāsalīdzina ar apstiprināto mācību saturu. 0.46.1 ir mainīts zīmējums un izkārtojums. Kustības loģiku, virzienu un reakcijas nosacījumus pārņem Claude tikai pēc Jāņa atļaujas.
+- D15, D16, D24. QR priekšskatījums nedekodē kodus, neprasa kameru un nepievieno dalībnieku. Integrāciju veic atsevišķi.
+- Atsevišķi funkcionālie novērojumi no piemēriem jāizvērtē ārpus dizaina darba. Vienāda mērķa piešķiršana vairākām kamerām, savienojuma atjaunošana, dalībnieka statuss pirms vietas apstiprināšanas, izlozes ierobežojumi un paziņojuma aizvēršana nav pārveidoti. B06 un B09 statuss saglabāts.
+
 Viens saraksts visam, kas atlikts vai gaida Jāni. Posmos 0.14.0–0.17.0 K1–K6 un aprīkojuma jautājumi nav risināti.
 
 **Fiziskā simulatora gatavība nav apstiprināta**, kamēr nav veikta aprobācija ar īstu kameru, mērķi un lāzeru. Izglītības režīms no tā nav atkarīgs, bet arī tas vēl nav izmēģināts ar īstu tāfeli vai skolēniem.
@@ -107,3 +210,9 @@ Lai saskarne nemaldinātu, K5 un K6 izvēles ir cilnē „Papildu” ar piezīmi
 | L14 | Testa vidē ar īstu kameru pirmā pārbaude nav izturēta (skat. augstāk); lāzeru tajā vēl nevarēja pārbaudīt. Repozitoriju pagaidām neprivatizē (Jānis, 2026-12-23) |
 | L15 | Repozitorija privatizēšana: Jānis, pēc [pārbaužu saraksta](DRYRAY_CLOUDFLARE.md) |
 | L16 | Grupas analīzes sliekšņi un iemeslu secība (0.39.0) izvēlēti bez īstiem šaušanas datiem; jāpārbauda praksē ar vadītāju |
+
+## 26.12.2026 · V0.45.0 dizaina audits
+
+- D5 atkārtoti redzams. P10 pēc nodarbības pabeigšanas līdzās “Nodarbība pabeigta” paliek “Dalība — Pieteikta”. [Imitētas nodarbības attēli](ekranuznemumi/audits/kandidats/dalibnieks.jpg). Jāpārbauda statusa nozīme, to nedrīkst maskēt ar CSS. Loģika un teksts nav mainīti.
+- Sākuma komplektā ar Windows Chrome imitētā kamera atsevišķos scenārijos atrada trīs no četriem kodiem. Ar AUDIT_CPU=1 punktu tests izturēts. Tas neapstiprina fiziskās kameras darbību.
+- B06 un B09 paliek atlikti. Neviena 25.12. vai 26.12. prasība ar vizuālu labojumu nav apstiprināta.

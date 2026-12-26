@@ -9,6 +9,8 @@ Pašreizējais stāvoklis, zari un kurš drīkst ko darīt: **[docs/HANDOFF.md](
 - Codex veic pilnu esošās lietotāja saskarnes un dizaina auditu un sakārtošanu. **Jaunu funkcionalitāti neizstrādā.** Uzvedību, datu formātus, uztveršanu, savienojumu un nodarbības gaitu nemaina.
 - Claude programmu nemaina, kamēr Jānis nav apstiprinājis Codex rezultātu.
 - Pamats: [dizaina dokuments](docs/DRYRAY_DIZAINS.md) un [ekrānu saraksts](docs/DRYRAY_EKRANI.md).
+- Jaunam skatam izmanto kopīgos komponentus un dizaina mainīgos. Bez Jāņa atļaujas nemaina apstiprināto izskatu, zīmola elementus vai atsauces. Saglabā arī blakus skatu izkārtojumu.
+- Pirms izvietošanas papildus funkcionālajiem testiem izpilda [vizuālās pārbaudes](docs/DRYRAY_TEST_PLAN.md#vizuālā-regresija). Apskata izmaiņas abās valodās, arī īsā logā. Atšķirību izmeklē, atsauces automātiski nepārraksta. Kandidāts kļūst par etalonu tikai pēc Jāņa aprobācijas.
 - PR #32 neapvieno. Publisko vidi nemaina. Zarus, vēsturiskās versijas, prasības un funkcijas nedzēš.
 - PR atvēršana vai papildināšana pārraksta testa vidi: pirms tam vajag Jāņa piekrišanu.
 

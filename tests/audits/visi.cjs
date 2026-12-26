@@ -86,7 +86,8 @@ const portOpen = () => new Promise((resolve) => {
         if (!pass) console.log(r.out.split('\n').filter((l) => !/^OK/.test(l)).join('\n'));
       }
     };
-    await Promise.all(Array.from({ length: Math.max(1, Math.min(3, os.cpus().length - 1)) }, worker));
+    const workers = process.env.AUDIT_SERIAL === '1' ? 1 : Math.max(1, Math.min(3, os.cpus().length - 1));
+    await Promise.all(Array.from({ length: workers }, worker));
   } catch (e) {
     failed++;
     console.log(e.message);

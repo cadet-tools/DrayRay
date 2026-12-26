@@ -173,3 +173,66 @@ Datums, versija (commit), kamera, pārlūks, attālums, apgaismojums, lāzera ti
 F5–F7 robežvērtības jānosaka pēc pirmajiem mērījumiem kopā ar projekta īpašnieku.
 
 **0.33.0, nodarbība (nav pārbaudīts ar īstiem telefoniem):** 1 pozīcija, 2 telefoni, 2 sērijas: uzņemšana no zvaniņa, drošības noteikumi, izloze, „Tu esi nākamais”, „Esmu pozīcijā”, atļauja, „Sākt visiem”, „Atstāj pozīciju”, nākamais, „Izlaist”, „Izslēgt”, vēsture telefonā.
+
+## V0.46.1 aprobācija
+
+[Testa vide](https://dryray-tests.cadet-latvia.workers.dev) · [Prasību reģistrs](DRYRAY_PLANS.md#jāņa-prasību-reģistrs)
+
+Pārbaudi dzelteno atzīmi „TESTA VIDE · 0.46.1”. Atkārto LV un EN, datorā un telefonā. Ja kas traucē, pieraksti D numuru, ierīci un darbību, pievieno ekrānuzņēmumu.
+
+- [ ] **D03 · Vadītājs → kameras skats.** Brīvā un aizņemtā pozīcijā atver iestatījumus. Paziņojumam jāatstāj redzams pirmais lauks un pogas arī pilnekrānā.
+- [ ] **D04 · Sākums → izvēlne.** Telefonā nospied aizvēršanas pogu. Krustiņam jāpaliek redzamam uz tumša fona, nospiežot jāparādās sarkanai malai.
+- [ ] **D05 · Apmācība → drošība.** Pāršķir visus četrus likumus. Numuram jābūt blakus virsrakstam, arī garais ceturtais teksts jāredz pilnībā.
+- [ ] **D06 · Apmācība → ilustrācijas.** Apskati roku, skavu un pirksta attēlus. Pārbaudi proporcijas un to, vai atzīmes neaizsedz detaļas.
+- [ ] **D07 · Apmācība → komandas.** Pāršķir visas 14 komandas abos virzienos. Salīdzini pirmo ar 13. un 14. Bez paskaidrojuma pogām joprojām jābūt ērti sasniedzamām.
+- [ ] **D10 · Apmācība → garš solis.** Ritini līdz apakšai, spied „Tālāk”, tad „Atpakaļ”. Katram solim jāsākas ar redzamu virsrakstu. Izmēģini arī horizontāli.
+- [ ] **D11 · Apmācība → interaktīvā pamācība.** Pārvieto slīdni. Pārbaudi rāmi, leģendu un statusa tekstu abās fāzēs. Kustības virziena kļūda paliek atvērta.
+- [ ] **D12 · Telefonā → Trenēties → kameras iestatījumi.** Atver dialogu, ritini līdz pēdējai izvēlei un aizver. Visiem laukiem jābūt sasniedzamiem, izvēlēm jāsaglabājas.
+- [ ] **D13 · Mērķi drukāšanai.** Telefonā bez tālummaiņas apskati visas četras lapas un to stūrus. Datorā pārbaudi A4 drukas priekšskatījumu un izdruku 100% mērogā.
+- [ ] **D14 · Mans progress.** Ar esošiem datiem izvēlies dažādus līnijas punktus un stabiņus. Vertikālajai līnijai jāpārvietojas līdzi izvēlētajai vērtībai.
+- [ ] **D15 · Sākums.** Zem LV/EN atrodi „Pievienoties nodarbībai”. Atver to un pārliecinies, ka īso kodu joprojām var ievadīt.
+- [ ] **D16 · Pievienošanās → QR.** Atver un aizver pilnekrāna maketu. Skaties, vai ēna seko sarkanajai līnijai abos virzienos. „Izstrādē” makets kameru neieslēdz.
+- [ ] **D18 · Vadītājs → Dalībnieki → Pozīcijas.** Apskati 1–4 pozīcijas, maini loga platumu. Kartītēm jāaizpilda rinda, četrām vidējā platumā jāveido 2 × 2 režģis.
+- [ ] **D24 · Dalībnieks → dalības beigas.** Pārbaudi, ka līdzās īsā koda iespējai ir QR poga. Atver to un salīdzini ar D16.
+- [ ] **D25 · Vadītājs → Pievienot dalībnieku → Dalībnieks bez telefona.** Fokusē uzvārdu, pārbaudi kļūdas tekstu un abas pogas arī ar atvērtu ekrāntastatūru. Lauki un pogas nedrīkst pārklāties.
+
+## Vizuālā regresija
+
+### Praktiskās aprobācijas pārbaude 0.46.1
+
+Pēc sagatavošanas mapē `tests/audits` papildus palaid `node dizaina-aprobacija.cjs`. Darbojas lokāli portā 8137. LV un EN logi 390×844, 1366×768, 320×568 un 844×390. Ja jāatkārto viena kombinācija, `DESIGN_CASE` filtrē pēc platuma un valodas, piemēram, `^390-lv$`. Pilnajai izpildei filtru noņem.
+
+Pārbaude saglabā attēlus jaunā `shots/aprobacija-*` mapē. Apskati komandas, pirksta attēlus, skenera abas kustības fāzes, kameras dialogu, grafiku, izvēlni, īso kodu, dalības noslēgumu, pozīcijas un manuālo anketu. Pozīcijām, dialogam, grafikiem un noslēgumam lieto izolētus programmas komponentus ar imitācijas datiem. Testa pārlūks pievieno tikai lokālus eksportus. Pārbaudi arī reālo plūsmu ar `npm test`. Drukas emulācijā pārbauda četras A4 lapas. Lietotāja ekrānuzņēmumus repozitorijā nepievieno.
+
+### Pilnā matrica
+
+No tests/audits pēc npm ci un CHROME iestatīšanas palaid šīs komandas secīgi.
+
+```sh
+npm test
+node demo.cjs
+node vizualais.cjs
+```
+
+Ja datoram nepietiek atmiņas trim pārlūkiem, iestati AUDIT_SERIAL=1. Tas maina tikai paralēlo grupu skaitu.
+AUDIT_CPU=1 ir diagnostikas režīms ar izslēgtu GPU testa pārlūkā (lib.cjs).
+Termiņi un pārbaudes paliek spēkā. Windows valodas pārbaude ceļam pirms salīdzinājuma lieto slīpsvītras arī apakšmapēs.
+
+Vizuālais tests palaiž vietējo serveri portā 8127 un izveido jaunu shots/visual-* mapi.
+Pārbauda LV un EN 320, 360, 375, 390, 430, 768, 1024, 1366 un 1920 px, arī 844×390 un 390×340.
+Pēdējais atdarina mazāku redzamo laukumu. VISUAL_DETAIL=1 pārbauda tikai 390×844 un 1366×768.
+Šajos izmēros papildus iziet 19 apmācības skatus, datorā arī nederīgu anketu un garu izdomātu vārdu.
+Pārbauda obligātos elementus, tukšus skatus, JS kļūdas, horizontālās robežas un viena vecāka vadīklu krustojumus pa teksta rindām.
+Šūnu nošķelto stūru tukšās zonas neuzskata par pārklāšanos. Fiksētās joslas, izvēlnes, animācijas, daudzrindu tabulas un dažādu konteineru pārklāšanos papildus vērtē vizuāli.
+
+Salīdzinājumam norādi atsauču mapi kā pirmo argumentu, piemēram, `node vizualais.cjs ../../docs/ekranuznemumi/audits/v0.46.1` (99 kandidāta attēli, vēl gaida aprobāciju).
+Mapē kandidats glabājas starpposma attēli pirms versijas maiņas. Abas kopas gaida apstiprinājumu.
+Papildus vizuāli pārbaudi drukas priekšskatījumu, lokāli ģenerētās testa vides zīmi un koda ievadi samazinātā logā.
+Attēlu salīdzināšana ir precīza PNG baitu pārbaude atlasītajiem LV datora un telefona, EN planšetes un mazā telefona skatiem.
+Dinamiskos BOOT, apmācības soļus un izstrādātāja cilnes pārskata manuāli. Izmanto to pašu Chrome versiju, OS un fontus.
+Izmeklē katru atšķirību, salīdzinot jauno attēlu ar atsauci blakus. Pievērs uzmanību valodai, versijas tekstam, izvietojumam un vadīklu skaitam.
+0.46.0 pārbaudē konstatēti divi Chrome malu nogludināšanas varianti failā `1366-768-lv-dalibnieki.png`. Abus saglabā salīdzināšanai mapēs `v0.46.0` un `kandidats`. Atšķīrās tieši 10 pikseļi divu numuru zīmju malās (x 261–262 un 715–716, y 450–453). Ja tests ziņo par atšķirību, pārbaudi visu failu pret abiem variantiem. Citas atšķirības izmeklē atsevišķi. Tests vienmēr salīdzina ar norādīto mapi, bez pielaides.
+Ja trūkst atsauces, tests ziņo par kļūdu. Attēlus nepārraksta. Apstiprināto mapi nosaka tikai pēc Jāņa lēmuma.
+
+Dzīvas nodarbības attēlus ģenerē arī aprobacija.cjs, pieteiksanas.cjs, dalibnieks.cjs, savienojums.cjs un ekrans.cjs.
+Tie jāapskata atsevišķi, jo laiki, QR un sesijas dati mainās. Īstu ierīču, fiziskas kameras un tastatūras pārbaudes reģistrē atsevišķi.

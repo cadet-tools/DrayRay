@@ -2,6 +2,10 @@
 
 Versijai 0.23.1. [In English](USER_GUIDE.md)
 
+**0.46.1 apskate.** Telefonā izvēlies „Pievienoties nodarbībai” zem valodas pogām un ievadi kodu. Poga „Skenēt QR kodu” ar žetonu „Izstrādē” atver tikai dizaina priekšskatījumu. Kamera netiek ieslēgta. Kameras loga iestatījumus aizver ar krustiņu.
+
+**0.46.0 dizaina kandidāts.** Ja logs ir zems, ritini saturu virs apakšējās pogu joslas. Vadītāja anketas iestatījumi šaurā logā izkārtojas cits zem cita.
+
 > Pirmajā reizē programma jautā, kas trenējas. Īsa instrukcija ir arī programmā: **Izvēlne → Palīdzība**.
 
 DRYRAY galvenā daļa ir treniņš. Izglītības sadaļa ir saglabāta, bet izvēlnē tās nav:

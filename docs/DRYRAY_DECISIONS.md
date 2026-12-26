@@ -4,6 +4,7 @@
 
 | Datums | Lēmums | Pamatojums | Kas pieņēma |
 |---|---|---|---|
+| 2026-12-26 | Audita izmaiņas, ekrānuzņēmumus un atjaunināto AGENTS.md atļauts publicēt tikai codex/dizaina-audits zarā. | Viena kopēja testa vide. PR, izvietošana un dizaina aprobācija ir atsevišķi lēmumi. | Jānis |
 | 2026-12-22 | Repozitorijs pagaidām ir publisks | Private tiks izvērtēts pirms komercializācijas | Jānis |
 | 2026-12-22 | GitHub Pages un publiska izvietošana netiek ieslēgta (**atcelts**, skat. tabulas beigas) | Projekta pamatnoteikums | Jānis |
 | 2026-12-22 | D3 ir turpmākās izstrādes pamatversija | Pilnīgākais funkciju kopums, detekcija kā V5 | Jānis |
@@ -86,6 +87,10 @@
 ## Neatrisinātie jautājumi
 
 Visi ir vienā vietā: [neatrisināto jautājumu saraksts](DRYRAY_NEATRISINATIE.md).
+
+## 2026-12-26: V0.46.0 praktiskā aprobācija
+
+Jānis uzdeva labot 15 dizaina punktus. Pievienošanās ar kodu paliek pieejama, QR priekšskatījums ir „Izstrādē”. Apmācības saturs, animācijas loģika un savienojums šajā posmā netiek pārveidoti. Šis darba dalījums attiecas tikai uz pašreizējo aprobāciju. Izvietošanai vajag atsevišķu piekrišanu.
 
 ## 2026-12-26: dizaina audits pie Codex
 

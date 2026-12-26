@@ -1,0 +1,178 @@
+// V0.46.0 praktiskā aprobācija. Vietējās komponentu pārbaudes, bez ārējiem savienojumiem.
+const L = require('./lib.cjs');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const { spawn } = require('node:child_process');
+const root = path.resolve(__dirname, process.env.DESIGN_ROOT || '../../app');
+const server = spawn(process.execPath, [path.join(root, 'scripts/local-server.cjs'), '8137']);
+const base = 'http://127.0.0.1:8137/';
+fs.mkdirSync(path.join(__dirname, 'shots'), {recursive:true});
+const out = fs.mkdtempSync(path.join(__dirname, 'shots/aprobacija-'));
+console.log(out);
+async function check(browser, width, height, lang) {
+  const c = await L.ctx(browser,{width,height},{hasTouch:width<600||height<=500,reducedMotion:'reduce'});
+  const p = await c.newPage();
+  const key = [width,height,lang].join('-');
+  const errors = [];
+  p.on('pageerror', e=>errors.push(e.message));
+  p.setDefaultTimeout(15000);
+  p.setDefaultNavigationTimeout(45000);
+  await p.addInitScript(l=>localStorage.setItem('dryray_lang',l),lang);
+  // Izolēti attēlo reālos komponentus ar imitētiem datiem. Lietotnes failus nemaina.
+  for (const [file,fn] of [['register','queueCard'],['lanes','askManual'],['participant','doneScreen']]) {
+    await p.route('**/src/flow/'+file+'.js*', r=>r.fulfill({
+      contentType:'text/javascript',body:fs.readFileSync(path.join(root,'src/flow/'+file+'.js'),'utf8')+'\nexport { '+fn+' };'
+    }));
+  }
+  async function shot(name) {
+    await p.evaluate(()=>document.fonts.ready);
+    await p.screenshot({path:path.join(out,key+'-'+name+'.png'),animations:'disabled'});
+    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),key+' '+name+' platums');
+    assert.deepEqual(errors,[]);
+  }
+  try {
+    await p.goto(base+'#/kas');
+    await p.waitForSelector('#intro',{state:'hidden'});
+    if (await p.isVisible('[data-role=solo]')) await p.click('[data-role=solo]');
+    await p.waitForSelector('#menuBtn');
+    await shot('home');
+    if(width<600) assert(await p.evaluate(()=>document.querySelector('.phone-extra .lang').getBoundingClientRect().bottom<=document.querySelector('.phone-extra a').getBoundingClientRect().top));
+    await p.click('#menuBtn');
+    await shot('menu');
+    assert(await p.locator('#navClose').evaluate(n=>getComputedStyle(n).color!==getComputedStyle(n,'::after').backgroundColor));
+    await p.click('#navClose');
+    await p.evaluate(()=>location.hash='#/kods');
+    await p.waitForSelector('#joinCode');
+    await shot('code');
+    await p.click('.qr-preview-button');
+    await p.waitForSelector('.qr-preview[open]');
+    await shot('qr');
+    assert.equal(await p.locator('.qr-preview video').count(),0);
+    await p.emulateMedia({reducedMotion:'no-preference'});
+    assert(await p.locator('.qr-beam').evaluate(n=>{
+      const anim=n.getAnimations({subtree:true});
+      const at=t=>{
+        for(const a of anim){a.pause();a.currentTime=t;}
+        return [n.getBoundingClientRect().y,...['::before','::after'].map(pseudo=>+getComputedStyle(n,pseudo).opacity)];
+      };
+      const down=at(1100),low=at(1800),up=at(3300);
+      return low[0]>down[0] && low[0]>up[0] && down[1]>down[2] && up[1]<up[2];
+    }),'D16');
+    await shot('qr-up');
+    await p.emulateMedia({reducedMotion:'reduce'});
+    await p.keyboard.press('Escape');
+    await p.evaluate(()=>location.hash='#/apmaciba');
+    await p.waitForSelector('.course-law');
+    await shot('law');
+    assert(await p.evaluate(()=>{const a=document.querySelector('.course-big').getBoundingClientRect(),b=document.querySelector('.course-law h2').getBoundingClientRect();return a.right<=b.left && a.top<b.bottom && b.top<a.bottom;}));
+    for (let i=1;i<=14;i++) {
+      if(i===12) await p.evaluate(()=>{document.querySelector('.course-body').scrollTop=200;window.scrollTo(0,200)});
+      await p.click('.course-next');
+      await p.waitForSelector('.study[data-step="'+(i+1)+'"]');
+      if(i>=12) {
+        await p.waitForTimeout(380);
+        await shot('course'+(i+1));
+        if(i===13){
+          await p.locator('.trg-range').evaluate(n=>{n.value='68';n.dispatchEvent(new Event('input',{bubbles:true}));});
+          await shot('interactive');
+          assert(await p.locator('.trg-blade').evaluate(n=>n.getBoundingClientRect().right<=n.ownerSVGElement.getBoundingClientRect().right));
+        }
+        assert(await p.evaluate(()=>document.querySelector('.course-body').scrollTop===0 && document.querySelector('.course-body h2').getBoundingClientRect().top>=document.querySelector('.appbar').getBoundingClientRect().bottom-1),key+' D10 '+i);
+      }
+    }
+    for (let i=1;i<=14;i++) {
+      if(i>1) await p.locator('.course-pair button').last().click();
+      await p.waitForTimeout(100);
+      assert(await p.locator('.course-shout').evaluate(n=>n.scrollWidth<=n.clientWidth+1));
+      await shot('command'+i);
+    }
+    await p.evaluate(async()=>{
+      const {lineChart,barChart}=await import('/src/flow/charts.js');
+      const data=[2,5,3].map((value,i)=>({label:String(i),title:String(value),value}));
+      const fixture=document.createElement('section');
+      fixture.className='design-fixture';
+      fixture.style.cssText='width:100%;max-width:520px;margin:auto;padding-bottom:70px';
+      document.querySelector('.study').replaceWith(fixture);
+      fixture.replaceChildren(lineChart('A',data),barChart('B',data));
+    });
+    for(const chart of await p.locator('.design-fixture .chart').all()){
+      await chart.evaluate(n=>n.scrollIntoView({block:'center'}));
+      await chart.locator('.hit').nth(1).click();
+      assert(await chart.evaluate(n=>{
+        const hit=n.querySelectorAll('.hit')[1], l=n.querySelector('.chart-cursor');
+        return l && +l.getAttribute('x1')===+hit.getAttribute('x')+(+hit.getAttribute('width'))/2 && n.querySelector('.chart-note').textContent==='5';
+      }));
+    }
+    await shot('chart');
+    for(let n=1;n<=4;n++) {
+      await p.evaluate(async count=>{
+        const {queueCard}=await import('/src/flow/register.js');
+        const lanes=Array(count).fill(null);
+        lanes[0]={id:'test',stage:'ready',series:1};
+        const box=document.querySelector('.design-fixture');
+        box.style.maxWidth='1080px';
+        box.replaceChildren(queueCard({lanes,series:3,queue:[]},[{id:'test',name:'Demo',surname:'Test'}],()=>{}));
+      },n);
+      await shot('positions'+n);
+      assert(await p.locator('.rot-lanes').evaluate(el=>{
+        const rect=el.getBoundingClientRect(),cards=Array.from(el.children,c=>c.getBoundingClientRect());
+        return cards.every(r=>r.left>=rect.left-1&&r.right<=rect.right+1) && Math.abs(Math.max(...cards.map(r=>r.right))-rect.right)<2;
+      }),key+' D18 '+n);
+    }
+    await p.evaluate(async()=>{(await import('/src/flow/lanes.js')).askManual(0,1)});
+    await p.fill('#laneSurname','Test');
+    await shot('manual');
+    assert(await p.evaluate(()=>document.querySelector('#laneSurname').getBoundingClientRect().bottom+8<=document.querySelector('.lane-dlg .dialog-actions').getBoundingClientRect().top));
+    await p.keyboard.press('Escape');
+    await p.evaluate(async()=>{
+      const {doneScreen}=await import('/src/flow/participant.js');
+      const wrap=document.createElement('div');
+      wrap.className='conn reg-form';
+      wrap.append(doneScreen());
+      document.querySelector('.design-fixture').replaceWith(wrap);
+    });
+    await shot('finished');
+    await p.click('.qr-preview-button');
+    await p.click('.qr-preview button');
+    await p.goto(base+'targets/generator.html');
+    await p.waitForSelector('.sheet');
+    await p.waitForTimeout(300);
+    await shot('paper');
+    assert(await p.evaluate(()=>[...document.querySelectorAll('.sheet')].every(n=>n.getBoundingClientRect().left>=0&&n.getBoundingClientRect().right<=innerWidth)));
+    await p.emulateMedia({media:'print'});
+    assert(await p.evaluate(()=>document.querySelectorAll('.sheet').length===4&&[...document.querySelectorAll('.sheet')].every(n=>Math.abs(n.getBoundingClientRect().width-210*96/25.4)<1)));
+    await p.emulateMedia({media:'screen'});
+    await p.goto(base);
+    await p.waitForSelector('#intro',{state:'hidden'});
+    await p.click('#trainBtn');
+    await p.click('#safetyOk');
+    await p.waitForSelector('.details-toggle');
+    await p.evaluate(()=>{
+      const note=document.querySelector('.lane-note');
+      note.className='lane-note in';
+      note.textContent='Demo Test';
+    });
+    await p.locator('.details-toggle').first().click();
+    await p.waitForTimeout(300);
+    await shot('camera');
+    assert(await p.locator('.details[open]').evaluate(el=>{
+      const a=el.querySelector('.lane-note').getBoundingClientRect(),b=el.querySelector('.field').getBoundingClientRect();
+      return a.height>0 && a.bottom<=b.top && el.scrollWidth<=el.clientWidth+1 && el.matches(':modal')===document.documentElement.classList.contains('phone');
+    }),key+' D03/D12');
+    await p.keyboard.press('Escape');
+    assert(await p.locator('.details-toggle').first().evaluate(n=>document.activeElement===n));
+    assert.equal(await p.locator('.details[open]').count(),0);
+    assert.deepEqual(errors,[]);
+    console.log('OK',key);
+  } finally {await c.close();}
+}
+(async()=>{
+  const browser=await L.launch();
+  try {
+    for(const [w,h] of [[390,844],[1366,768],[320,568],[844,390]]) for(const lang of ['lv','en']) {
+      if(process.env.DESIGN_CASE && !new RegExp(process.env.DESIGN_CASE).test(w+'-'+lang)) continue;
+      await check(browser,w,h,lang).catch(e=>{console.error(w,lang,e);process.exitCode=1;});
+    }
+  } finally {await browser.close();}
+})().catch(e=>{console.error(e);process.exitCode=1;}).finally(()=>server.kill());

@@ -26,7 +26,16 @@
   --bad:#ff6257;
   --display:Oswald,"Arial Narrow",sans-serif;
   --text:Inter,"Segoe UI",Arial,sans-serif;
+  --space-1:4px;
+  --space-2:8px;
   --gap:12px;
+  --space-4:16px;
+  --space-6:24px;
+  --action-h:48px;
+  --title-size:clamp(22px,2vw,26px);
+  --control-pad:14px;
+  --panel-pad:clamp(12px,1.6vw,16px);
+  --focus:#fff;
   --pad:clamp(10px,1.2vw,20px);
   /* Telefona izgriezums un apakšējā josla. */
   --pads:max(var(--pad),env(safe-area-inset-top)) max(var(--pad),env(safe-area-inset-right)) max(var(--pad),env(safe-area-inset-bottom)) max(var(--pad),env(safe-area-inset-left));
@@ -68,11 +77,11 @@ button::after,summary.sum-btn::after,.btn-link::after,.detail::after,.dialog::af
 /* ---------- Pogas ---------- */
 button{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  min-height:var(--btn-h);min-width:0;padding:0 14px;border:0;background:none;cursor:pointer;
+  min-height:var(--btn-h);min-width:0;padding:0 var(--control-pad);border:0;background:none;cursor:pointer;overflow-wrap:anywhere;
   font-weight:600;line-height:1.2;text-align:center;touch-action:manipulation;
 }
 button:hover:not(:disabled){--edge:var(--ink)}
-button:active:not(:disabled){--fill:var(--surface-2)}
+button:active:not(:disabled){filter:brightness(.88)}
 button:disabled{cursor:not-allowed;color:#77827f;--edge:var(--line)}
 button.on{--fill:var(--ink);--edge:var(--ink);color:var(--bg)}
 button.go{--fill:var(--go);--edge:var(--go);color:var(--go-ink)}
@@ -81,10 +90,10 @@ button.go:disabled{--fill:var(--surface);--edge:var(--line);color:#77827f}
 button.danger:not(:disabled){--edge:var(--brand);--fill:var(--brand-dim)}
 button.danger:hover:not(:disabled){--fill:var(--brand)}
 button.icon{width:var(--btn-h);padding:0;flex:none}
-:focus-visible{outline:2px solid #fff;outline-offset:2px}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 /* Pogām ir nošķelti stūri: fokusu rāda mala pa formu, nevis taisnstūris apkārt. Gaišai pogai mala ir sarkana. */
 button:focus-visible:not(:disabled),a.hex:focus-visible,a.btn-link:focus-visible{outline:none;--edge:#fff;--w:3px}
-button.on:focus-visible:not(:disabled){--edge:var(--brand)}
+button.on:focus-visible:not(:disabled){--edge:var(--brand);outline:2px solid var(--focus);outline-offset:1px}
 @media (forced-colors:active){button:focus-visible:not(:disabled),a.hex:focus-visible,a.btn-link:focus-visible{outline:2px solid;outline-offset:2px}}
 .detail:focus{outline:none}
 
@@ -188,7 +197,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;background:var(--ink)
 .roster ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;list-style:none}
 .assign-item{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:10px;align-items:center}
 .assign-item .badge{grid-row:span 2}
-.assign-item b,.ai-sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.assign-item b,.ai-sub{min-width:0;overflow-wrap:anywhere}
 .assign-item b{font-weight:600}
 .ai-sub{color:var(--muted)}
 #eduSetup .hex{padding:0 calc(var(--hx)*.13)}
@@ -218,7 +227,7 @@ textarea::placeholder{color:#8b9694}
 .lib-empty{padding:18px;border:1px dashed var(--line-2);color:var(--muted);font-size:16px}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:var(--gap);margin:12px 0 0;padding:0;list-style:none}
 .cards:empty{display:none}
-.card{display:flex;flex-direction:column;gap:8px;min-width:0;padding:16px;background:var(--surface);border:1px solid var(--line)}
+.card{display:flex;flex-direction:column;gap:var(--space-2);min-width:0;padding:var(--panel-pad);background:var(--surface);border:1px solid var(--line)}
 .card h3{font-size:18px;overflow-wrap:anywhere}
 .card-about{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;overflow-wrap:anywhere}
 .card-facts{color:var(--muted);overflow-wrap:anywhere}
@@ -516,23 +525,32 @@ textarea::placeholder{color:#8b9694}
   .edu-groups ol{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}
   .edu-groups h3{text-align:left}
   .edu-group{gap:8px;padding:6px 8px}
-  .edu-controls{position:sticky;bottom:0;padding-top:8px;background:var(--bg)}
+  .edu-controls{position:sticky;bottom:0;padding-top:var(--space-2);background:var(--bg)}
+  #edu :is(button,.edu-groups,.edu-info){scroll-margin-block:calc(var(--bar-h) + 8px) 96px}
   #edu.is-summary{height:calc(100dvh - var(--bar-h))}
   #edu.is-summary #eduBoard{height:auto}
 }
 @media (max-width:680px){
+  /* Atbildes skaidrojumam un grupu punktiem atstāj vietu virs darbību rindas. */
+  #edu:has(#eduBoxes:not(:empty)) .edu-info{gap:var(--space-2)}
+  #edu:has(#eduBoxes:not(:empty)) .edu-boxes .box{height:48px}
+  #edu:not(.is-summary):has(#eduBoxes:not(:empty)):has(#eduVerdict:not(:empty)) #eduBoard{
+    height:clamp(210px,calc(100dvh - 548px),min(calc(100vw - 2*var(--pad)),64dvh))
+  }
   .edu-gname{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .edu-controls button{padding-inline:6px}
 }
 
 /* ---------- Paziņojumi un dialogs ---------- */
 .toasts{position:fixed;inset:max(12px,env(safe-area-inset-top)) auto auto 50%;margin:0;padding:0;border:0;background:none;color:inherit;overflow:visible;z-index:50;transform:translateX(-50%);display:grid;justify-items:center;gap:8px;width:min(560px,calc(100vw - 24px));pointer-events:none}
-.toast{--fill:var(--surface-2);--edge:var(--line-2);padding:12px 18px;color:var(--ink)!important;animation:toast-in .16s ease-out}
+.toast{min-width:0;max-width:100%;overflow-wrap:anywhere;--fill:var(--surface-2);--edge:var(--line-2);padding:12px 18px;color:var(--ink)!important;animation:toast-in .16s ease-out}
 .toast.ok{--edge:var(--go)}
 .toast.warn{--edge:var(--warn)}
 .toast.bad{--edge:var(--bad)}
 @keyframes toast-in{from{opacity:0;transform:translateY(-8px)}}
-.dialog{--cut:16px;--fill:var(--surface-2);width:min(440px,calc(100vw - 32px));padding:24px;border:0;background:none;color:var(--ink);overflow:visible}
+.dialog{--cut:16px;--fill:var(--surface-2);width:min(440px,calc(100vw - 32px));padding:clamp(16px,4vw,var(--space-6));border:0;background:none;color:var(--ink);max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain;overflow-wrap:anywhere}
+.dialog-actions>button{max-width:100%;min-height:var(--btn-h)}
+@media(max-width:480px){.dialog-actions>button{flex:1 1 124px;padding:6px 10px}}
 .dialog[open]{position:fixed}
 .dialog::backdrop{background:rgba(0,0,0,.68)}
 .dialog p{margin:10px 0 22px;font-size:16px}

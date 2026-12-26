@@ -2,6 +2,10 @@
 
 For version 0.23.1. [Latviski](LIETOTAJA_INSTRUKCIJA.md)
 
+**0.46.1 preview.** On a phone, choose “Join a lesson” below the language buttons and enter the code. “Scan QR code” is marked “In development” and opens a preview only. It does not activate the camera. Use the close button to dismiss the camera settings dialog.
+
+**0.46.0 design preview.** In a short window, scroll the content above the bottom action bar. In a narrow window, the Leader’s registration form settings stack vertically.
+
 > On the first start the app asks who is training. A short guide is also in the app: **Menu → Help**.
 
 The main part of DRYRAY is training. The education section is kept, but it is not in the menu:

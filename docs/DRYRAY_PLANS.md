@@ -4,7 +4,7 @@ Viens posms ir viens PR. Katrs beidzas ar versiju, ko Jānis var izmēģināt. V
 
 ## Secība un statuss
 
-Faktiskais stāvoklis **2026-12-26**. Testa vidē ir 0.45.0 (PR 32, nav apvienots), publiskajā 0.28.0. **Programmas izstrāde apturēta: Codex veic dizaina auditu** ([nodošana](HANDOFF.md)). Moduļi, atkarības un versiju konflikti: [projekta pārskats](https://claude.ai/artifact/UKGR287Nb3p3vFCK5z5N6g); zari šeit: [Zari un PR](#zari-un-pr).
+Faktiskais stāvoklis **2026-12-26**. Testa vidē ir 0.46.1 (PR 33, nav apvienots), publiskajā 0.28.0. **Programmas izstrāde apturēta: V0.46.1 aprobācija pārtraukta, pamācībā konstatēti dizaina defekti; gaida Jāņa norādes** ([nodošana](HANDOFF.md)). Moduļi, atkarības un versiju konflikti: [projekta pārskats](https://claude.ai/artifact/UKGR287Nb3p3vFCK5z5N6g); zari šeit: [Zari un PR](#zari-un-pr).
 
 Rindas ir izpildes secībā, ne numuru secībā; posmu numurus un uzdevumu failus nepārdēvē.
 
@@ -55,6 +55,40 @@ Posmi 01–09 ir pirmās pārdodamās versijas saturs; 10–12 to padara pārdod
 **Pieņemtais risks:** īstā aprīkojuma pārbaude ir posmā 11. Ja telefons vai kamera uztvers slikti, trasēm un ātruma dueļiem var vajadzēt papildu darbu.
 
 ## Jāņa prasību reģistrs
+
+### V0.46.0 aprobācija — atvērtā funkcionālā daļa (14 F punkti)
+
+Pilns saraksts ar Jāņa sākotnējiem formulējumiem un atvērtajiem statusiem: [14 Claude funkcionālie uzdevumi](DRYRAY_NEATRISINATIE.md#v0460-aprobācija--14-claude-funkcionālie-uzdevumi). F01, F02, F08, F09, F11, F15, F16, F17, F19, F20, F21, F22, F23, F24. Četri punkti (F11, F15, F16, F24) pārklājas ar D punktiem, bet funkcionālā daļa nav pabeigta. 15 D + 14 F − 4 kopīgie = 25 sākotnējie punkti.
+
+**V0.46.1 praktiskā aprobācija pārtraukta (Jāņa ziņa 26.12.2026.)** — pamācībā ir dizaina defekti. Konkrētie jaunie novērojumi vēl jāsaņem. Codex dizains nav apstiprināts; Claude izstrāde nav atsākta. Jānis pats nosaka nākamo aģentu un darba uzdevumus.
+
+### V0.46.0 praktiskā aprobācija · V0.46.1 labojumi
+
+Vietējais kandidāts. D numuri pieder šai aprobācijai. Atsevišķi saglabāti [25.12. 34 punkti](uzdevumi/03_aprobacija_2026-12-25.md) un [26.12. 29 punkti](uzdevumi/03_aprobacija_2026-12-26.md). B06 un B09 paliek atvērti. Pieņemšanu veic Jānis pēc praktiskas apskates.
+
+| Punkts | Prasība un vietējais rezultāts | Atlikušais |
+|---|---|---|
+| D03 | Pozīcijas paziņojumu iestatījumu atvēršanas laikā rāda virs laukiem atsevišķā rindā. Viena loga skatā tam atvēlēta vieta zem pogām. | Pārbaudīt ar dzīvu nodarbību. |
+| D04 | Izvēlnē aizvēršanas krustiņš ir gaišs uz tumšas pogas, nospiežot redzama sarkanā mala. | Apskatīt arī iPhone. |
+| D05 | Četru drošības likumu numurs un virsraksts ir blakus. | Aprobācija. |
+| D06 | Pārzīmēta roka un precizētas ilustrāciju proporcijas, skavas un atzīmju atstarpes. | Apstiprināt ilustrāciju. |
+| D07 | Visām 14 komandām kopīgs elastīgs laukums, lielāks teksts, grupēta navigācija. Secība un teksti saglabāti. | 13. un 14. komandas saturu šajā darbā nepapildina. |
+| D10 | Mainot soli, atgriežas satura sākumā. Īsiem logiem pielāgots augstums. | Pārbaudīt Safari ar mainīgu joslas augstumu. |
+| D11 | Saskaņots zīmējuma rāmis, leģenda, slīdnis un statusa novietojums. | Kustības loģika paliek Claude. |
+| D12 | Telefonā kameras vadīklas ir modālā logā ar aizvēršanas pogu un iepriekšējām izvēlēm. | Īstas kameras pārbaude. |
+| D13 | Drukas galvene un priekšskatījums pielāgojas logam. Ekrāna mērogs neietekmē A4 druku. | Papīra izdrukas pārbaude. |
+| D14 | Izvēlētās vērtības vietu iezīmē vertikāla līnija abos grafiku tipos. | Datu apstrāde saglabāta. |
+| D15 | Zem valodas izvēles ir „Pievienoties nodarbībai” un angļu ekvivalents. Koda skatam pievienots QR priekšskatījums. | Koda ievade paliek funkcionāla. |
+| D16 | Vienots pilnekrāna skenera makets ar sarkanu kustīgu līniju un ēnu aiz tās. RouteMaster izmantots tikai atsaucei. | „Izstrādē”. Nav skenēšanas, kameras vai savienojuma integrācijas. |
+| D18 | Vadītāja pozīciju režģī kartītes aizņem pieejamo platumu. Četrām pozīcijām vidējā platumā divas rindas pa divām. | Izkārtojums pārbaudīts ar 1–4 pozīcijām imitācijā. |
+| D24 | Pēc dalības beigām blakus īsā koda iespējai pieejama tā pati QR priekšskatījuma poga. | Integrācija paliek Claude. |
+| D25 | Dialogam „Dalībnieks bez telefona” atdalīti lauki, kļūdas teksts un pogas. | Pārbaudīt ar ekrāntastatūru. |
+
+Darbu sadalījums ir spēkā tikai šai aprobācijai. Jānis turpmāk izvēlas aģentu katram uzdevumam. PR #33 papildināšana un testa vides nomaiņa gaida jaunu atļauju. Claude izstrāde apturēta līdz Jāņa apstiprinājumam.
+
+### Iepriekšējais audits
+
+**26.12.2026 · Codex dizaina audits, 0.46.0 sagatavota vietējai apskatei.** [Nodošana un pārbaudes](HANDOFF.md#7-codex-rezultāts). No V0.45.0 nodošanas zara pārskatīt visus [skatus](DRYRAY_EKRANI.md), sakārtot tikai izkārtojumu, nostiprināt [kopīgo stilu lietošanu](DRYRAY_DIZAINS.md) un pirms izvietošanas veikt [vizuālās un funkcionālās pārbaudes](DRYRAY_TEST_PLAN.md). Saglabāt 25.12. un 26.12. reģistru numerāciju, tekstus un statusus. B06, B09 un praktiskā aprobācija paliek atvērti. Atļauts publicēt darba zarā `codex/dizaina-audits`. PR un vienīgās testa vides atjaunošanu Jānis apstiprina atsevišķi. Atjaunošanas punktu veidot tikai pēc dizaina apstiprināšanas.
 
 Jāņa prasības vienuviet, lai nekas nepazūd. Agrākās pamatprasības (zīmols, konti, licences, trases, Studio, drošība) ir [produktā](DRYRAY_PRODUKTS.md), [lēmumos](DRYRAY_DECISIONS.md) un posmu uzdevumos. Stāvokļi pārbaudīti **2026-12-26**. Jaunu prasību pieraksta šeit, un stāvokli maina, kad mainās.
 

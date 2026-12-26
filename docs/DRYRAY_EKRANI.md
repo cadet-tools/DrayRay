@@ -1,10 +1,59 @@
-# DRYRAY ekrānu un skatu saraksts (0.45.0)
+# DRYRAY ekrānu un skatu saraksts (0.45.0 un 0.46.0 dizaina audits, 0.46.1 aprobācija)
+
+### Codex sākuma inventarizācija · 83667622
+
+Pārbaudes apjoms ir visas zemāk norādītās rindas un to varianti. Atsevišķi uzskaita arī
+BOOT pāreju uz sākumu, aizvērtu un atvērtu izvēlni, izstrādātāja režīma izslēgto stāvokli,
+vadītāja anketas variantu bez QR un ekrānu ar samazinātu pieejamo augstumu.
+Skata atrašanās sarakstā pati par sevi nenozīmē, ka tas pārbaudīts.
+
+| Sākuma atradums | Kā pārbaudīt |
+|---|---|
+| S05–S10. 860 px režīma četru kolonnu režģi un 680 px divas kolonnas pārraksta vēlāks trīs kolonnu noteikums. Numuru un nosaukumu līdzinājums definēts vairākās vietās. | 768 px un šaurs datora logs, abas valodas |
+| S08. Zem anketas kreisās kartītes paliek tukšums, kamēr labajā pusē profila iestatījumi jāmeklē ritinot. | 1366×768, arī ar izslēgtu QR |
+| S10–S11. Reģistrācijas un manuālās pievienošanas pogām atšķiras platums un augstums. Garš vārds sadalījumā aizstāts ar daudzpunkti. | Pievienot izdomātu dalībnieku, pārbaudīt arī S07 |
+| S14. Vienāda līmeņa darbību pogu malas nesakrīt. W05 aizvēršana šaurā galvenē viena pati pārlec nākamajā rindā. | 390×844 |
+| G06–G07. Paziņojumu un vispārīgā apstiprinājuma loga saturs var iziet ārpus zema loga. | Samazināt augstumu un pārbaudīt pēdējās darbības pieejamību |
+| X03. 320 px vairākās rindās sadalītu saišu ārējie taisnstūri krustojas. | Pārbaudīt katras teksta rindas robežas, pirms secināt, ka pārklājas teksts |
 
 Kontrolsaraksts saskarnes auditam. Sastādīts no koda (`app/index.html`, `app/src/`), nevis izejot katru skatu; ja atrodi skatu, kura šeit nav, pieraksti.
 
 **Katru rindu pārbauda:** LV un EN; 320, 360, 375, 390, 430, 768, 1024, 1366, 1920 px; telefonā stāvus un guļus. Telefons šeit nozīmē skārienierīci līdz 600 px platumā vai 500 px augstumā (`html.phone`): tur nav vadītāja vides un „Kas trenējas?”.
 
 **Kā tikt pie skata:** `npm start` mapē `app/` un `http://localhost:8000`; bez kameras – demonstrācijas būve (`node demo/build.cjs _site`, imitēta kamera). Dalībnieka, vadītāja un telefona plūsmas ar imitētu starpnieku rāda testi `dalibnieks.cjs`, `pieteiksanas.cjs`, `aprobacija.cjs`, `telefons.cjs`, `savienojums.cjs` (`tests/audits/`).
+
+### V0.46.1 apskatāmie ekrāni
+
+| Skats | Aprobācijas punkti |
+|---|---|
+| Sākums, valoda un atvērta izvēlne | D04, D15 |
+| Pievienošanās ar kodu, QR priekšskatījums un dalības noslēgums | D15, D16, D24 |
+| Vadītāja pozīciju kartītes un manuālā dalībnieka dialogs | D18, D25 |
+| Kameras logs un paziņojums, iestatījumi telefonā un datorā | D03, D12 |
+| Drošības likumi, ilustrācijas, interaktīvais skats, 14 komandas | D05, D06, D07, D10, D11 |
+| Drukāšanas lapa un A4 priekšskatījums | D13 |
+| Progress un grafiku vērtības izvēle | D14 |
+
+[Statusi un atlikušais](DRYRAY_PLANS.md#jāņa-prasību-reģistrs). Sākotnējais saraksts zemāk saglabāts.
+
+### Audita pārklājums
+
+| Grupa | Pārbaudītie piemēri | Atkārtošana |
+|---|---|---|
+| G01–G07 | BOOT, neielādēta lietotne, abas galvenes, izvēlnes, kājene, paziņojumi un apstiprināšana | vizualais, platforma, saskarne |
+| G08 | Zīme pārbaudīta lokālā testa būvē abās valodās. Izvietotās testa vides zīmes redzamība jāpārbauda pēc atļaujas | cloudflare/build-test.cjs |
+| S01–S15 | Lomas, šūnas, vingrinājumi, visi seši soļi, saraksts bez datiem un ar garu vārdu, kļūdaina anketa, aprīkojums, drošība, iestatījumi un izstrādes lapas | vizualais, celi, saskarne |
+| T01–T17 | Drošība, kalibrācija, starts, kamera un grafika, dalībnieku logi, pauze, rezultāts, vēsture, analīze, paziņojumi un beigšana | saskarne, telefons, celi, faze2, pieteiksanas, aprobacija |
+| W01–W06 | QR, prezentācija, izsaukums, tablo, izstrādātāja cilnes izslēgtā un ieslēgtā režīmā, četras drukas lapas | ekrans, pieteiksanas, vizualais |
+| P01–P14, C01–C03 | Kods, reģistrācija, privātums, gaidīšana, apstiprināšana, pozīcijas, mērķis, STOP, rezultāti, iziešana, neaktīva nodarbība, ierīču pāri un saiknes zudums | dalibnieks, pieteiksanas, aprobacija, savienojums, telefons |
+| Apmācība | 18 soļi un noslēgums. Iekļautas arī interaktīvās atbildes | vizualais, aprobacija |
+| R01–R03, K01–K03, X01–X07 | Vēsture, grafiki, atkārtošana, konts, privātums, palīdzība, informatīvās lapas un savienošana | vizualais, konta, celi, platforma |
+| E01–E04 | Šūnas, visas sešas uzdevumu saimes, bibliotēka, redaktors | izglitiba, biblioteka |
+
+Tabula norāda, kur atrast pārbaudes. Ne katram pārejas stāvoklim ir atsevišķs
+attēls visos izmēros. Piemēram, kameras kļūdu, pieslēgšanās un gaidīšanas plūsmas
+izspēlē ar imitāciju noteiktos izmēros. Nav praktiski apstiprināta īsta telefona
+tastatūra, fiziskas ierīces, drukāšana uz papīra vai reāls otrais monitors.
 
 ## 1. Kopējie elementi
 

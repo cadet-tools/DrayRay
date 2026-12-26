@@ -1,8 +1,8 @@
 # DRYRAY dizaina koncepcija
 
-**Spēkā esošais dokuments** saskarnes darbam, arī Codex auditam. Atjaunots 2026-12-26 (0.45.0). Skatu saraksts: [DRYRAY_EKRANI.md](DRYRAY_EKRANI.md). Zemāk „0. Pašreizējais stāvoklis” ir noteicošais; 1.–8. sadaļa ir pamatkoncepcija no 0.14.0.
+**Spēkā esošais dokuments** saskarnes darbam, arī Codex auditam. Atjaunots 2026-12-26. 0.46.1 ir 0.46.0 praktiskās aprobācijas kandidāts. Apstiprinājums vēl jāsaņem. Skatu saraksts: [DRYRAY_EKRANI.md](DRYRAY_EKRANI.md). Zemāk „0. Pašreizējais stāvoklis” ir noteicošais; 1.–8. sadaļa ir pamatkoncepcija no 0.14.0.
 
-## 0. Pašreizējais stāvoklis (0.45.0)
+## 0. Pašreizējais stāvoklis (0.45.0–0.46.1)
 
 ### 0.1. Apstiprinātā koncepcija
 
@@ -48,6 +48,39 @@ Visi 0.45.0 labojumi pārbaudīti tikai ar imitāciju un **Jānis tos vēl nav a
 Jāņa apstiprinātie vēlāko ekrānu maketi un jaunākie ekrānuzņēmumi nav repozitorijā; tie ir Claude projekta mapē (`maketi/`, `dryray-0.45.0/`). Ja Codex tos vajag, Jānim tie jāpievieno.
 
 Skices (mēlīte, dominējošā acs) ir tikai paraugi: programmā un repozitorijā tās neliek.
+
+### 0.5. Kopīgo stilu lietošana · audita kandidāts, gaida aprobāciju
+
+Pirms jauna skata atrodi analogu [ekrānu reģistrā](DRYRAY_EKRANI.md).
+Skatam ar standarta galveni izmanto esošo `.appbar` un `.appbar-title`.
+Galvenes minimālo augstumu nosaka `--bar-h`, garš virsraksts drīkst aplūzt.
+Kājeni veido esošais `#foot.foot`, tās saturu sk. 0.3. Jaunā skatā to nekopē.
+
+| Vajadzība | Esošais risinājums |
+|---|---|
+| Virsma | `app/css/app.css` nosaka 3. sadaļas paleti. Lapas fons `--bg`, kartītei `--surface`, izceltai grupai `--surface-2`, atdalīšanai `--line`. Tekstam `--ink` un `--muted`. |
+| Ritms | 4 px `--space-1` etiķetei un laukam, 8 px `--space-2` saistītiem elementiem, 12 px `--gap` grupām, 16 px `--space-4` sadaļām, 24 px `--space-6` kolonnām. Ārējās malas `--pad` vai `--pads` drošajam laukumam, kartītēs `--panel-pad` (12–16 px). |
+| Teksts | Virsrakstiem h1/h2 un `--display`, sagatavošanas h2 izmanto `--title-size` (22–26 px). Pamattekstam `--text`, paskaidrojumam `.hint`. Skaitļu kolonnās lieto tabulārus ciparus. |
+| Darbības | Izmanto button vai navigācijai `.btn-link`. Abi lieto kopīgo stūru formu, `--control-pad` un `--btn-h` (40 px, skārienam 44 px). Galvenajai darbību rindai `--action-h` (48 px). Ikona `svg.ic` paliek 20×20 px. Sākšanai `.go`, bīstamai darbībai `.danger`, izvēlētai `.on`. Esošo disabled, aria un fokusa loģiku saglabā. |
+| Kartītes un lauki | Vispārīgai kartītei `.card`, informācijas grupai `.info-cards > section`, anketā `.reg-group`. Etiķete `label.field` aptver nosaukumu un ievadi. Kļūdai izmanto esošo aria-invalid un `.field-error`. Ļauj laukam sarukt, garu vārdu aplauz ar overflow-wrap. |
+| Numurēti soļi | `.prep-steps button` satur `.step-no`, b un small. Numurs pa kreisi, nosaukums centrā otrajā kolonnā. Līdz 860 px trīs kolonnas, līdz 680 px divas. Apmācības pogai atbilst `.course-item`. |
+| Tabulas | Informācijas tabula ir `#infoBody`, rezultātiem `.result-table`, plašākai vēsturei `.hist-scroll`. Saglabā th, mērvienības, secību un mobilās etiķetes. Rezultātu otrā ekrāna proporcijas ir `scoreboard.css`. |
+| Dialogi un statuss | Izmanto `dialog.dialog` ar virsrakstu un `.dialog-actions`. Garu saturu ritina logā. Īslaicīgiem ziņojumiem `#toasts .toast`, savienojumam `.conn-status`, dalībniekam `.reg-chip` ar tekstu. Krāsu nozīmes sk. 3. sadaļā. |
+
+Jaunā režģī lieto `minmax(0,1fr)`, elastīgam bērnam `min-width:0`.
+Ja loga augstums samazinās, saglabā ritināšanu un pārbaudi pēdējo pogu ar Tab.
+Izmaiņu ievieto komponenta pamatnoteikumā, izņēmumu pie attiecīgā izmēra.
+Skata ārējo izkārtojumu definē `shell.css`, plūsmu grupas `flow.css`, izstrādātāja logu `dev.css`.
+Pievieno jaunajam skatam ceļu un obligātos elementus vizuālajā testā.
+
+### 0.6. Aprobācijas papildinājumi · 0.46.1
+
+- Pozīcijas paziņojumu un kameras iestatījumus rāda secīgi. Vienus un tos pašus vadības elementus telefonā ietver modāls dialogs ar redzamu aizvēršanu. Manuālajai anketai lieto vienas kolonnas režģi ar 16 px atstarpi starp grupām un 6 px starp nosaukumu un lauku.
+- Vadītāja pozīcijām izmanto `.rot-card` un `.rot-lanes`. Brīvas režģa kolonnas neaiztur vietu. Ja ir četras pozīcijas un pieejami 488–983 px, lieto 2 × 2 režģi.
+- Apmācības likuma numurs un virsraksts ir vienā `.course-law` rindā. Komandu saturs aizpilda pieejamo laukumu. Īsā horizontālā logā skaidrojums un navigācija sadalīti divās kolonnās. Pāreja uz nākamo soli atjauno sākuma pozīciju.
+- `scannerPreviewButton()` izmanto īsā koda un pabeigtas dalības skatos. Pamats ir RouteMaster pilnekrāna ietvars, galvene, centrālais laukums un līnijas 2,2 sekunžu gājiens. DRYRAY līnija ir sarkana, ēna izdziest pagriezienos. Samazinātas kustības režīmā līnija nekustas. Līdz skenēšanas integrācijai saglabā „Izstrādē” abās valodās.
+- Grafikā vienlaikus ir tikai viena izvēles līnija. Tā neuztver klikšķus un norāda to pašu punktu vai stabiņu, kuram atjauno paskaidrojumu.
+- Drukāšanas lapas mērogošana notiek tikai ekrānam. A4 izmērus, marķierus un drukas ģeometriju saglabā.
 
 ## 1. Kas ņemts no kurienes
 
