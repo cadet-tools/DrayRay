@@ -1,10 +1,14 @@
 # Plāns
 
+## V0.46.2 · Apmācība
+
+Jāņa prasības M01–M10 un iepriekšējie 15 punkti ir [praktiskās pārbaudes sarakstā](DRYRAY_TEST_PLAN.md#v0462-aprobācija). 30 attēli, 17 soļi, LV un EN. Tikai testa vide. Gaida praktisko aprobāciju.
+
 Viens posms ir viens PR. Katrs beidzas ar versiju, ko Jānis var izmēģināt. Versijas numuru aģents palielina pēc kārtas, sākot ar 0.19.0.
 
 ## Secība un statuss
 
-Faktiskais stāvoklis **2026-12-26**. Testa vidē ir 0.46.1 (PR 33, nav apvienots), publiskajā 0.28.0. **Programmas izstrāde apturēta: V0.46.1 aprobācija pārtraukta, pamācībā konstatēti dizaina defekti; gaida Jāņa norādes** ([nodošana](HANDOFF.md)). Moduļi, atkarības un versiju konflikti: [projekta pārskats](https://claude.ai/artifact/UKGR287Nb3p3vFCK5z5N6g); zari šeit: [Zari un PR](#zari-un-pr).
+Pirms V0.46.2 uzdevuma **2026-12-26**. Testa vidē ir 0.46.1 (PR 33, nav apvienots), publiskajā 0.28.0. **Programmas izstrāde apturēta: V0.46.1 aprobācija pārtraukta, pamācībā konstatēti dizaina defekti; gaida Jāņa norādes** ([nodošana](HANDOFF.md)). Moduļi, atkarības un versiju konflikti: [projekta pārskats](https://claude.ai/artifact/UKGR287Nb3p3vFCK5z5N6g); zari šeit: [Zari un PR](#zari-un-pr).
 
 Rindas ir izpildes secībā, ne numuru secībā; posmu numurus un uzdevumu failus nepārdēvē.
 

@@ -1,5 +1,9 @@
 # DRYRAY dizaina koncepcija
 
+## V0.46.2 · Apmācība
+
+Attēls atver pilnekrāna skatu ar × un 2× palielinājumu. Atbildes poga ir atdalīta no attēla. Portreta režīmā A un B ir blakus un C zem tām centrā, pirksta kartītēm poga ir pilnā attēla augstumā. Attēli saglabā proporcijas un pilnu kadru. Numuri un divu posmu gaismas piesaistītas attēla laukumam. Acu attēlu oriģinālie angļu uzraksti saglabāti ar lokalizētu parakstu. Samazinātas kustības režīmā ķeksītis ir statisks.
+
 **Spēkā esošais dokuments** saskarnes darbam, arī Codex auditam. Atjaunots 2026-12-26. 0.46.1 ir 0.46.0 praktiskās aprobācijas kandidāts. Apstiprinājums vēl jāsaņem. Skatu saraksts: [DRYRAY_EKRANI.md](DRYRAY_EKRANI.md). Zemāk „0. Pašreizējais stāvoklis” ir noteicošais; 1.–8. sadaļa ir pamatkoncepcija no 0.14.0.
 
 ## 0. Pašreizējais stāvoklis (0.45.0–0.46.1)

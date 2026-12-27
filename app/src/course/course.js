@@ -1,7 +1,5 @@
 // Interaktīvā apmācība pirms pozīcijas: drošības likumi, precīzas šaušanas pamati, komandas šautuvē un
 // kļūdu atpazīšana. Viens mezgls ar savu stāvokli, tāpēc ekrāna pārzīmēšana soli nepazaudē.
-import { analyseGroup } from '../analysis/group.js';
-import { TARGET_CONFIG } from '../config.js';
 import { icon } from '../dom.js';
 import { put, putAttr } from '../i18n.js';
 import { h } from '../shell/dom.js';
@@ -19,20 +17,57 @@ const count = (i) => Array.from({ length: i }, (_, k) => k + 1);
 function choice(options, correct, note, cls = '') {
   const result = h('p', { class: 'course-result', role: 'status' });
   const buttons = options.map((content, i) => {
+    const image = content[0].matches('img') ? content.shift() : null;
     const b = h('button', { type: 'button', class: 'course-option', 'data-ok': i === correct ? '1' : null }, ...content);
     b.addEventListener('click', () => {
-      buttons.forEach((x) => x.classList.remove('right', 'wrong'));
+      buttons.forEach((x) => (x.querySelector('.course-option') || x).classList.remove('right', 'wrong'));
       b.classList.add(i === correct ? 'right' : 'wrong');
       put(result, note(i));
-      if (i === correct) { b.parentElement.dataset.done = '1'; b.dispatchEvent(new CustomEvent('course-done', { bubbles: true })); }
+      if (i === correct) { b.closest('.course-options').dataset.done = '1'; b.dispatchEvent(new CustomEvent('course-done', { bubbles: true })); }
     });
-    return b;
+    return image ? h('div', { class: 'lesson-choice' }, image, b) : b;
   });
   return [h('div', { class: `course-options ${cls}`.trim(), 'data-need': '1' }, ...buttons), result];
 }
 
 const law = (n, picture) => () => [kicker('course.law.of', { n }), h('div', { class: 'course-law' }, h('span', { class: 'course-big', 'aria-hidden': 'true' }, String(n)), title(`course.law.${n}`)), picture()];
-const symbol = (name) => () => fill(icon(name), 'symbol');
+const photo = (name, key) => {
+  const img = h('img', { class: 'lesson-photo', src: './assets/course/' + name + '.png', alt: '' });
+  if (key) putAttr(img, 'alt', key);
+  img.tabIndex = 0;
+  img.setAttribute('role', 'button');
+  putAttr(img, 'aria-label', 'course.enlarge');
+  img.onclick = () => {
+    const close = h('button', { type: 'button', autofocus: true }, '×');
+    putAttr(close, 'aria-label', 'common.close');
+    const full = h('img', { src: img.src, alt: img.alt });
+    const dialog = h('dialog', { class: 'lesson-zoom' }, close, h('div', {}, full));
+    putAttr(dialog, 'aria-label', 'course.enlarge');
+    full.onclick = () => full.classList.toggle('native-size');
+    close.onclick = () => dialog.close();
+    dialog.onclose = () => { dialog.remove(); img.focus({ preventScroll: true }); };
+    (img.closest('dialog') || document.fullscreenElement || document.body).append(dialog);
+    dialog.showModal();
+  };
+  img.onkeydown = event => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      img.click();
+    }
+  };
+  return img;
+};
+
+// Keep markers relative to the actual image, including when its height limits the width.
+const points = {
+  standing: [[71,31],[46,19],[56,30],[46,43],[61,43],[55,14],[46,89]],
+  kneeling: [[69,39],[42,26],[54,41],[43,55],[62,47],[54,21],[46,91]],
+  prone: [[79,72],[56,63],[69,73],[58,85],[73,89],[66,57],[35,76]]
+};
+function frame(name) {
+  const inner = h('div', { class: 'lesson-frame' }, photo(name));
+  return h('div', { class: 'lesson-stage' }, inner);
+}
 
 function quiz() {
   return [kicker('course.quiz.kicker'), title('course.quiz.title'), ...[[1, false], [2, false], [3, false]].map(([n, may]) => card(
@@ -43,7 +78,13 @@ function quiz() {
 function stance(name) {
   return () => {
     const seen = new Set();
-    const picture = fill(art[name]());
+    const picture = frame(name);
+    points[name].forEach(([x, y], i) => {
+      const pin = h('button', { type: 'button', class: 'lesson-pin', 'data-point': i,
+        style: 'left:' + x + '%;top:' + y + '%' }, String(i + 1));
+      putAttr(pin, 'aria-label', `course.point.${i + 1}`);
+      picture.firstChild.append(pin);
+    });
     picture.dataset.need = '1';
     const about = h('p', { class: 'course-result', role: 'status' });
     put(about, 'course.stance.tap');
@@ -69,45 +110,37 @@ function stance(name) {
 }
 
 function aiming() {
-  const options = [[-22, 0, 'A'], [0, 0, 'B'], [0, 20, 'C']].map(([x, y, letter]) => [drawing(art.sights(x, y), 'bare'), h('b', {}, letter)]);
-  return [kicker('course.pbp', { n: 2 }), title('course.aim.title'), ...choice(options, 1, (i) => `course.aim.${i}`, 'three'),
-    card(line('p', 'course.aim.focus'), h('p', { class: 'course-legend' }, line('span', 'course.aim.front'), line('span', 'course.aim.rear'), line('span', 'course.aim.target')))];
+  const options = ['A', 'B', 'C'].map(letter => [photo(letter), h('b', {}, letter)]);
+  return [kicker('course.pbp', { n: 2 }), title('course.aim.title'),
+    ...choice(options, 1, i => `course.aim.${i}`, 'three')];
 }
 
-// Dominējošās acs pārbaude kā animācija: abas acis, aizver kreiso, aizver labo. Piemērā dominē labā acs.
-const EYE_PHASES = ['both', 'left', 'right'];
+function slides(total, render, cls) {
+  let index = 1;
+  const panel = h('div', { class: 'lesson-slides ' + cls, 'data-need': '1' });
+  const prev = line('button', 'course.cmd.prev', {}, { type: 'button' });
+  const next = line('button', 'course.slide.next', {}, { type: 'button' });
+  const status = h('span', { role: 'status' });
+  function update() {
+    panel.replaceChildren(...render(index));
+    status.textContent = index + ' / ' + total;
+    prev.disabled = index === 1;
+    next.disabled = index === total;
+    if (next.disabled) {
+      panel.dataset.done = '1';
+      panel.dispatchEvent(new CustomEvent('course-done', { bubbles: true }));
+    }
+  }
+  prev.onclick = () => { index--; update(); };
+  next.onclick = () => { index++; update(); };
+  update();
+  return [panel, h('div', { class: 'course-pair slide-nav' }, prev, status, next)];
+}
+
 function eye() {
-  const view = fill(art.eyeView(), 'eye-view');
-  const top = drawing(art.eyeTop(), 'eye-top');
-  const scene = h('div', { class: 'eye-scene', 'data-closed': 'both', 'data-need': '1' }, view, top);
-  const note = h('p', { class: 'course-result', role: 'status' });
-  const seen = new Set();
-  let timer = 0, auto = true;
-  const set = (closed) => {
-    scene.dataset.closed = closed;
-    put(note, `course.eye.see.${closed}`);
-    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.eye === closed)));
-  };
-  const buttons = EYE_PHASES.map((k) => {
-    const b = line('button', `course.eye.btn.${k}`, {}, { type: 'button', 'data-eye': k });
-    b.addEventListener('click', () => {
-      auto = false;
-      clearInterval(timer);
-      set(k);
-      if (k !== 'both') seen.add(k);
-      if (seen.size === 2) { scene.dataset.done = '1'; scene.dispatchEvent(new CustomEvent('course-done', { bubbles: true })); }
-    });
-    return b;
-  });
-  set('both');
-  const nodes = [kicker('course.pbp', { n: 2 }), title('course.eye.title'), line('p', 'course.eye.how'), scene,
-    h('div', { class: 'eye-buttons', role: 'group' }, ...buttons), note, line('p', 'course.eye.rule', {}, { class: 'strong' })];
-  nodes.start = () => {
-    if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
-    let i = 0;
-    timer = setInterval(() => { if (!scene.isConnected || !auto) { clearInterval(timer); return; } i = (i + 1) % EYE_PHASES.length; set(EYE_PHASES[i]); }, 2200);
-  };
-  return nodes;
+  return [kicker('course.pbp', { n: 2 }), title('course.eye.title'), line('p', 'course.eye.how'),
+    ...slides(3, i => [line('strong', `course.slide.${i}`), photo('eye' + i), photo('top' + i)], 'eye-cards'),
+    line('p', 'course.eye.rule', {}, { class: 'strong' })];
 }
 
 // Elpošana: punkts iet pa līkni, pauzē lēnāk; jānospiež, kad tas ir sarkanajā posmā.
@@ -158,7 +191,7 @@ function pause() {
 }
 
 function placement() {
-  const options = ['tip', 'pad', 'deep'].map((at) => [drawing(art.finger(at), 'bare'), h('span', {}, line('b', `course.finger.${at}`), line('small', `course.finger.${at}Note`))]);
+  const options = ['tip', 'pad', 'deep'].map((at) => [photo(at), h('span', {}, line('b', `course.finger.${at}`), line('small', `course.finger.${at}Note`))]);
   return [kicker('course.pbp', { n: 4 }), title('course.finger.title'), ...choice(options, 1, (i) => (i === 1 ? 'course.right' : 'course.wrong'), 'rows'), line('p', 'course.finger.lever', {}, { class: 'hint' })];
 }
 
@@ -166,22 +199,23 @@ function placement() {
 // Kustina ar pirkstu uz zīmējuma vai ar slīdni. Atlaista mēlīte atgriežas sākumā.
 const BREAK = 100, WALL = 35, SLOW_MS = 700;
 function press() {
-  const picture = fill(art.trigger(), 'trg');
-  const blade = picture.querySelector('.trg-blade');
+  const picture = frame('press');
+  for (const stage of ['one', 'two']) picture.firstChild.append(h('i', { class: 'phase-ring ' + stage }));
   const range = h('input', { type: 'range', min: '0', max: String(BREAK), value: '0', class: 'trg-range', 'data-need': '1' });
   putAttr(range, 'aria-label', 'course.press.slider');
-  const result = h('p', { class: 'course-result', role: 'status' });
+  const result = h('div', { class: 'course-result', role: 'status' });
   const area = h('div', { class: 'trg-area' }, picture);
   let wallAt = 0, spent = false;
-  const phase = (name) => { if (area.dataset.phase === name) return; area.dataset.phase = name; put(result, `course.press.${name}`); };
+  const phase = (name) => {
+    if (area.dataset.phase === name) return;
+    area.dataset.phase = name;
+    result.replaceChildren();
+    if (name !== 'idle') result.append(line('span', `course.press.${name}`));
+  };
   const move = (value) => {
     const v = Math.max(0, Math.min(BREAK, value));
     if (spent && v > 0) return;
     range.value = String(v);
-    const { slack, shot } = art.TRIGGER_SWING;
-    const dx = v <= WALL ? (v / WALL) * slack : slack + ((v - WALL) / (BREAK - WALL)) * (shot - slack);
-    // Augšgals paliek uz ass, apakšgals pārvietojas.
-    blade.setAttribute('transform', `translate(250 30) skewX(${Math.atan(dx / 142) * 180 / Math.PI}) translate(-250 -30)`);
     if (v === 0) { wallAt = 0; spent = false; phase('idle'); return; }
     if (v < WALL) { wallAt = 0; phase('slack'); return; }
     if (!wallAt) wallAt = performance.now();
@@ -195,9 +229,12 @@ function press() {
   const release = () => { spent = false; const keep = area.dataset.phase; move(0); if (['shot', 'jerk'].includes(keep)) { area.dataset.phase = keep; put(result, `course.press.${keep}`); } };
   range.addEventListener('input', () => move(Number(range.value)));
   range.addEventListener('change', release);
-  let from = null;
-  area.addEventListener('pointerdown', (e) => { from = { x: e.clientX, v: Number(range.value) }; area.setPointerCapture(e.pointerId); spent = false; });
-  area.addEventListener('pointermove', (e) => { if (from) move(from.v + ((from.x - e.clientX) / (area.clientWidth * 0.5)) * BREAK); });
+  let from = null, dragged = false;
+  area.addEventListener('click', e => {
+    if (dragged && e.detail) e.stopPropagation();
+  }, true);
+  area.addEventListener('pointerdown', (e) => { dragged = false; from = { x: e.clientX, v: Number(range.value) }; e.target.setPointerCapture(e.pointerId); spent = false; });
+  area.addEventListener('pointermove', (e) => { if (from && Math.abs(e.clientX - from.x) > 4) dragged = true; if (from && dragged) move(from.v + ((e.clientX - from.x) / (area.clientWidth * 0.5)) * BREAK); });
   for (const type of ['pointerup', 'pointercancel']) area.addEventListener(type, () => { if (from) { from = null; release(); } });
   phase('idle');
   return [kicker('course.pbp', { n: 4 }), title('course.press.title'), line('p', 'course.press.text'), area, range,
@@ -240,30 +277,17 @@ function commands() {
   return [title('course.cmd.title'), box, h('div', { class: 'course-pair' }, prev, next), line('p', 'course.cmd.repeat', {}, { class: 'strong' }), line('p', 'course.cmd.info', {}, { class: 'hint' })];
 }
 
-// Kļūdu atpazīšana: pareizo atbildi nosaka tas pats algoritms, ko lieto rezultātā.
-const around = (x, y, rx, ry) => Array.from({ length: 7 }, (_, i) => ({
-  u: 0.5 + (x + rx * Math.cos(i * 0.9)) * TARGET_CONFIG.ringStep,
-  v: TARGET_CONFIG.targetAspect / 2 + (y + ry * Math.sin(i * 0.9)) * TARGET_CONFIG.ringStep
-}));
-const CASES = [[[3, 3, 1.4, 1.4], ['palm', 'jerk', 'support']], [[0, 0, 0.5, 4], ['breath', 'cant', 'focus']], [[-3, 3, 1.4, 1.4], ['shoulder', 'palm', 'follow']]];
-const plot = (shots) => {
-  const at = (s) => `cx="${100 + ((s.u - 0.5) / TARGET_CONFIG.ringStep) * 9}" cy="${100 + ((s.v - TARGET_CONFIG.targetAspect / 2) / TARGET_CONFIG.ringStep) * 9}"`;
-  return `<svg viewBox="0 0 200 200" aria-hidden="true">${[90, 68, 45, 22].map((r) => `<circle cx="100" cy="100" r="${r}" fill="${r === 22 ? '#3a484c' : 'none'}" stroke="#6b7d81" stroke-width="1.2"/>`).join('')}${shots.map((s) => `<circle ${at(s)} r="4.5" fill="#ff3b30" stroke="#fff"/>`).join('')}</svg>`;
-};
-const errorCase = (k) => () => {
-  const [shape, options] = CASES[k];
-  const shots = around(...shape);
-  const right = options.indexOf(analyseGroup(shots, TARGET_CONFIG).causes[0]);
-  return [kicker('course.err.kicker', { n: k + 1 }), title('course.err.title'), fill(plot(shots), 'plot'),
-    ...choice(options.map((c) => [line('span', `an.c.${c}`)]), right, (i) => (i === right ? `an.why.${options[i]}` : 'course.wrong')),
-    line('p', 'course.err.note', {}, { class: 'hint' })];
-};
+function errors() {
+  return [title('course.err.title'), ...slides(10, i => [
+    photo('error' + i), line('p', `course.example.${i}`, {}, { role: 'status' })
+  ], 'error-cards'), line('p', 'course.err.note', {}, { class: 'hint' })];
+}
 
 const done = () => [fill(icon('check'), 'symbol ok'), title('course.done.title'), line('p', 'course.done.text')];
 
 const STEPS = [
-  law(1, () => fill(art.carbine())), law(2, symbol('nobody')), law(3, () => fill(art.finger('pad'))), law(4, symbol('aimdown')), quiz,
-  stance('standing'), stance('kneeling'), stance('prone'), aiming, eye, breathing, pause, placement, press, commands, errorCase(0), errorCase(1), errorCase(2), done
+  ...count(4).map(n => law(n, () => photo('law' + n))), quiz,
+  stance('standing'), stance('kneeling'), stance('prone'), aiming, eye, breathing, pause, placement, press, commands, errors, done
 ];
 
 // onDone: pēdējā soļa poga. Bez tā (individuālajā profilā) tā sāk no sākuma.
@@ -291,6 +315,7 @@ export function courseView({ onDone = null, start = 0, onStep = null } = {}) {
     body.style.zoom = '';
     for (let z = 0.97; body.scrollHeight > body.clientHeight + 1 && z >= 0.78; z -= 0.03) body.style.zoom = String(z);
   };
+  node.addEventListener('load', () => requestAnimationFrame(fit), true);
   node.addEventListener('click', () => requestAnimationFrame(fit));
   window.addEventListener('resize', fit);
   const show = () => {

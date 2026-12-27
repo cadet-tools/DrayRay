@@ -5,7 +5,7 @@ import { button, text } from './connectUi.js';
 export function scannerPreviewButton() {
   const open = () => {
     const dlg = h('dialog', { class: 'qr-preview', 'aria-labelledby': 'scanTitle' },
-      h('header', {}, text('me.scanQr', 'h2', { id: 'scanTitle' }), button('common.close', () => dlg.close())),
+      h('header', {}, h('img', { src: './assets/dryray-logo.png', alt: 'DRYRAY', id: 'scanTitle' }), button('common.close', () => dlg.close())),
       h('div', { class: 'qr-stage', 'aria-hidden': 'true' },
         h('div', { class: 'qr-frame' }, h('i', { class: 'qr-beam' }))),
       text('common.wip', 'strong', { class: 'wip' }));

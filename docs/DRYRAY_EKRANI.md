@@ -1,4 +1,8 @@
-# DRYRAY ekrānu un skatu saraksts (0.45.0 un 0.46.0 dizaina audits, 0.46.1 aprobācija)
+# DRYRAY ekrānu un skatu saraksts (0.45.0 un 0.46.0 dizaina audits, 0.46.1 aprobācija, 0.46.2 apmācība)
+
+## V0.46.2 · Apmācība
+
+Apmācības 1.–4. solī drošība, 5. tests, 6.–8. pozīcijas, 9. fokuss, 10. acis, 11.–12. elpošana, 13. pirksts, 14. slīdnis, 15. komandas, 16. galerija, 17. noslēgums. QR galvenē pilnais logo.
 
 ### Codex sākuma inventarizācija · 83667622
 

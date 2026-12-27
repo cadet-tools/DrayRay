@@ -1,5 +1,22 @@
 # DRYRAY user guide
 
+## V0.46.2 verification
+
+Open [the test site](https://dryray-tests.cadet-latvia.workers.dev), check version 0.46.2 and select Training. Repeat in English and Latvian on desktop and phone, including landscape. Check image edges, DR marks and control visibility. Tap an image for full screen, tap again for 2× zoom, pan and close with ×. Select answers using the letter or label. On portrait phones, C is centred below A and B.
+
+- [ ] M01. Compare all four safety rules with their numbers, headings and images.
+- [ ] M02. Try all seven markers and matching list buttons in each of the three positions. Rotate the phone and check alignment.
+- [ ] M03. Check the principles heading and select A, C and B. A and C give distinct explanations. Only B is correct. No answer is shown initially.
+- [ ] M04. Browse both ways through both eyes, right eye and left eye. The caption and lower diagram must match each card.
+- [ ] M05. After breathing, select each of the three finger cards and check the image, label and feedback. On portrait phones the answer button must match the image height.
+- [ ] M06. Check the new heading and text. Move the slider and verify that blue 1 and orange 2 light up in sequence without distorting the image.
+- [ ] M07. Browse all 14 commands. Check the top-left counter and centred command.
+- [ ] M08. Browse all ten examples, check captions 3 and 6 in full and go back one card. There are no quiz answers here.
+- [ ] M09. Check the large animated tick and its static reduced-motion state. Complete the participant course after viewing all cards.
+- [ ] M10. From Home and after participation ends, open the QR preview. Verify the full logo, close button and absence of a heading. Scanning is pending.
+
+Repeat the previous checks. D03 notifications must clear settings, D04 the menu close icon stays visible, D05 rule numbers sit beside titles, D06 see M01/M05, D07 see M07, D10 each step starts at the top, D11 see M06, D12 phone camera settings are reachable, D13 check full print previews and A4 at 100%, D14 check chart markers, D15 join below language selection, D16 preview animation and M10, D18 layouts for 1–4 positions, D24 QR after completion and M10, D25 manual entry with keyboard open. Report the ID, device, language and screenshot.
+
 For version 0.23.1. [Latviski](LIETOTAJA_INSTRUKCIJA.md)
 
 **0.46.1 preview.** On a phone, choose “Join a lesson” below the language buttons and enter the code. “Scan QR code” is marked “In development” and opens a preview only. It does not activate the camera. Use the close button to dismiss the camera settings dialog.

@@ -174,11 +174,47 @@ F5–F7 robežvērtības jānosaka pēc pirmajiem mērījumiem kopā ar projekta
 
 **0.33.0, nodarbība (nav pārbaudīts ar īstiem telefoniem):** 1 pozīcija, 2 telefoni, 2 sērijas: uzņemšana no zvaniņa, drošības noteikumi, izloze, „Tu esi nākamais”, „Esmu pozīcijā”, atļauja, „Sākt visiem”, „Atstāj pozīciju”, nākamais, „Izlaist”, „Izslēgt”, vēsture telefonā.
 
+## V0.46.2 aprobācija
+
+[34 ekrānuzņēmumi](ekranuznemumi/audits/v0.46.2/) · [30 mācību attēli](../app/assets/course/) · [14 atvērtie funkcionālie uzdevumi](DRYRAY_NEATRISINATIE.md#v0460-aprobācija--14-claude-funkcionālie-uzdevumi)
+
+Atver [testa vidi](https://dryray-tests.cadet-latvia.workers.dev) un pārbaudi atzīmi „TESTA VIDE · 0.46.2”. Izvēlnē atver „Apmācība”. Atkārto LV un EN datorā un telefonā, arī horizontāli. Visur pārbaudi pilnas attēlu malas, DR zīmogus un pogu pieejamību. Pieskaries attēlam, lai atvērtu to pa visu ekrānu. Pieskaries vēlreiz, lai divkāršotu mērogu. Pārbīdi attēlu un aizver ar ×. Atbildi izvēlies ar burtu vai nosaukumu. Telefonā portretā A un B ir augšā, C centrā zem tiem.
+
+- [ ] M01. Pāršķir visus četrus drošības likumus. Salīdzini numuru, virsrakstu un atbilstošo attēlu.
+- [ ] M02. Katrā no trim pozīcijām pārbaudi 7 mazos numurus un atbilstošās saraksta pogas. Pagriežot telefonu, numuriem jāpaliek savās vietās.
+- [ ] M03. Pārbaudi sadaļas nosaukumu „Precīzas šaušanas pamatprincipi”. Izvēlies A, C un B. A un C jāparāda atšķirīgi kļūdu skaidrojumi, B jāatzīmē kā pareizā atbilde. Pirms izvēles atbilde nav redzama.
+- [ ] M04. Pāršķir acu kartītes turp un atpakaļ. Secība ir abas acis, labā, kreisā. Apakšējai shēmai un parakstam jāmainās reizē ar kartīti.
+- [ ] M05. Pēc elpošanas soļiem izvēlies visas trīs pirksta kartītes. Pārbaudi attēlu, nosaukumu un atbildes atzīmi. Telefonā pogai jāaizņem viss attēla augstums.
+- [ ] M06. Pārbaudi jauno nosaukumu un tekstu. Velc slīdni cauri abiem posmiem. Pirmajā jāizceļas zilajam 1, otrajā oranžajam 2. Attēls nedrīkst deformēties.
+- [ ] M07. Pāršķir 14 komandas. Skaitītājs ir augšā pa kreisi, komandas centrā.
+- [ ] M08. Atver kļūdu galeriju. Pāršķir visus 10 attēlus, īpaši pārbaudi 3. un 6. paraksta beigas. Atgriezies iepriekšējā kartītē. Atbilžu pogu nav.
+- [ ] M09. Pēdējā solī pārbaudi lielā ķeksīša parādīšanos. Ar samazinātu kustību tas ir statisks. Dalībnieka režīmā pārbaudi arī kursa pabeigšanu pēc visu kartīšu apskates.
+- [ ] M10. No sākuma un pēc dalības beigām atver QR priekšskatījumu. Galvenē jābūt pilnam DRYRAY logo un aizvēršanas pogai. Skenera pieslēgšana vēl ir izstrādē.
+
+Turpini ar [iepriekšējiem 15 punktiem](#v0461-aprobācija). D06 ilustrācijas pārbaudi pēc M01 un M05, D11 aizstāj M06, D16 un D24 papildina M10. Pie katras neatbilstības norādi numuru, ierīci, valodu un ekrānuzņēmumu.
+
+### English verification
+
+Open [the test site](https://dryray-tests.cadet-latvia.workers.dev), check version 0.46.2 and select Training. Repeat in English and Latvian on desktop and phone, including landscape. Check image edges, DR marks and control visibility. Tap an image for full screen, tap again for 2× zoom, pan and close with ×. Select answers using the letter or label. On portrait phones, C is centred below A and B.
+
+- [ ] M01. Compare all four safety rules with their numbers, headings and images.
+- [ ] M02. Try all seven markers and matching list buttons in each of the three positions. Rotate the phone and check alignment.
+- [ ] M03. Check the principles heading and select A, C and B. A and C give distinct explanations. Only B is correct. No answer is shown initially.
+- [ ] M04. Browse both ways through both eyes, right eye and left eye. The caption and lower diagram must match each card.
+- [ ] M05. After breathing, select each of the three finger cards and check the image, label and feedback. On portrait phones the answer button must match the image height.
+- [ ] M06. Check the new heading and text. Move the slider and verify that blue 1 and orange 2 light up in sequence without distorting the image.
+- [ ] M07. Browse all 14 commands. Check the top-left counter and centred command.
+- [ ] M08. Browse all ten examples, check captions 3 and 6 in full and go back one card. There are no quiz answers here.
+- [ ] M09. Check the large animated tick and its static reduced-motion state. Complete the participant course after viewing all cards.
+- [ ] M10. From Home and after participation ends, open the QR preview. Verify the full logo, close button and absence of a heading. Scanning is pending.
+
+Repeat the previous checks. D03 notifications must clear settings, D04 the menu close icon stays visible, D05 rule numbers sit beside titles, D06 see M01/M05, D07 see M07, D10 each step starts at the top, D11 see M06, D12 phone camera settings are reachable, D13 check full print previews and A4 at 100%, D14 check chart markers, D15 join below language selection, D16 preview animation and M10, D18 layouts for 1–4 positions, D24 QR after completion and M10, D25 manual entry with keyboard open. Report the ID, device, language and screenshot.
+
 ## V0.46.1 aprobācija
 
 [Testa vide](https://dryray-tests.cadet-latvia.workers.dev) · [Prasību reģistrs](DRYRAY_PLANS.md#jāņa-prasību-reģistrs)
 
-Pārbaudi dzelteno atzīmi „TESTA VIDE · 0.46.1”. Atkārto LV un EN, datorā un telefonā. Ja kas traucē, pieraksti D numuru, ierīci un darbību, pievieno ekrānuzņēmumu.
+V0.46.2 pārbaudē izmanto aktuālo versijas atzīmi un M01–M10 precizējumus. Atkārto LV un EN, datorā un telefonā. Ja kas traucē, pieraksti D numuru, ierīci un darbību, pievieno ekrānuzņēmumu.
 
 - [ ] **D03 · Vadītājs → kameras skats.** Brīvā un aizņemtā pozīcijā atver iestatījumus. Paziņojumam jāatstāj redzams pirmais lauks un pogas arī pilnekrānā.
 - [ ] **D04 · Sākums → izvēlne.** Telefonā nospied aizvēršanas pogu. Krustiņam jāpaliek redzamam uz tumša fona, nospiežot jāparādās sarkanai malai.
@@ -221,7 +257,7 @@ Termiņi un pārbaudes paliek spēkā. Windows valodas pārbaude ceļam pirms sa
 Vizuālais tests palaiž vietējo serveri portā 8127 un izveido jaunu shots/visual-* mapi.
 Pārbauda LV un EN 320, 360, 375, 390, 430, 768, 1024, 1366 un 1920 px, arī 844×390 un 390×340.
 Pēdējais atdarina mazāku redzamo laukumu. VISUAL_DETAIL=1 pārbauda tikai 390×844 un 1366×768.
-Šajos izmēros papildus iziet 19 apmācības skatus, datorā arī nederīgu anketu un garu izdomātu vārdu.
+Šajos izmēros papildus iziet 17 apmācības skatus, datorā arī nederīgu anketu un garu izdomātu vārdu.
 Pārbauda obligātos elementus, tukšus skatus, JS kļūdas, horizontālās robežas un viena vecāka vadīklu krustojumus pa teksta rindām.
 Šūnu nošķelto stūru tukšās zonas neuzskata par pārklāšanos. Fiksētās joslas, izvēlnes, animācijas, daudzrindu tabulas un dažādu konteineru pārklāšanos papildus vērtē vizuāli.
 

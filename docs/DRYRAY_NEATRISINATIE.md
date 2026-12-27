@@ -1,5 +1,9 @@
 # Neatrisinātie jautājumi
 
+## V0.46.2 · Apmācība
+
+D11 vecā SVG kustība aizstāta ar divu posmu izgaismojumu. Vecās deformācijas labojums vairs nav vajadzīgs. Pārbaudīt M06. D15/D16/D24 integrācija, B06, B09 un pārējie atliktie darbi saglabāti.
+
 ## V0.46.0 aprobācija — 14 Claude funkcionālie uzdevumi
 
 Jāņa 26.12.2026. novērojumi V0.46.0 testa vidē, divās ziņās ar ekrānuzņēmumiem. Šis ir pilnais atsevišķais funkcionālais saraksts, kas papildina 15 dizaina punktus D03–D25 [prasību reģistrā](DRYRAY_PLANS.md#jāņa-prasību-reģistrs). F numuri ir no kopīgā 25 punktu saraksta, nevis jauna numerācija. F11, F15, F16 un F24 ir kopīgi ar dizaina daļu; vizuāls labojums nenoslēdz funkcionālo uzdevumu. Visi 14 punkti paliek **atvērti**, līdz Jānis apstiprina izpildi. Zem katra punkta ir sākotnējā ziņa vārds vārdā, ieskaitot rakstības kļūdas. Saīsinātais virsraksts neaizstāj oriģinālo prasību.

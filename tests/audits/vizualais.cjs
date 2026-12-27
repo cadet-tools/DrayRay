@@ -24,7 +24,14 @@ const required = {
 };
 // Tā pati soļu izpilde kā aprobacija.cjs. Saturu un pārejas pārvalda lietotne.
 const solve = async (p) => {
-  if (await p.locator('.eye-scene:not([data-done])').count()) for (const k of ['left', 'right']) await p.click(`.eye-buttons [data-eye=${k}]`);
+  if (await p.locator('.lesson-slides').count()) {
+      const next = p.locator('.slide-nav button').last();
+      while (await next.isEnabled()) {
+        await p.locator('.lesson-slides img').evaluateAll(imgs => Promise.all(imgs.map(img => img.decode())));
+        await next.click();
+      }
+      await p.locator('.lesson-slides img').evaluateAll(imgs => Promise.all(imgs.map(img => img.decode())));
+    }
   if (await p.locator('.trg-range').count()) {
     const move = (v) => p.$eval('.trg-range', (e, x) => { e.value = x; e.dispatchEvent(new Event('input', { bubbles: true })); }, v);
     await move('60'); await p.waitForTimeout(900); await move('100');
@@ -149,11 +156,12 @@ async function run() {
       for (const n of routes) {
         await visit(n);
         if (n==='apmaciba' && detailed) {
-          for (let step=1;step<=19;step++) {
+          for (let step=1;step<=17;step++) {
             await p.waitForSelector('.study[data-step="'+step+'"]');
             await p.waitForTimeout(170);
+            await p.locator('.lesson-photo').evaluateAll(imgs=>Promise.all(imgs.map(img=>img.decode())));
             await snap('course'+String(step).padStart(2,'0'));
-            if (step===19) break;
+            if (step===17) break;
             if (await p.locator('.study [data-need]:not([data-done])').count()) await solve(p);
             await p.click('.course-next');
           }

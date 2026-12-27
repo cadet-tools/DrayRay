@@ -1,5 +1,9 @@
 # DRYRAY arhitektūra
 
+## V0.46.2 · Apmācība
+
+courseView izmanto lokālos app/assets/course PNG. Attēli ielādējas attiecīgajā solī. Acu un kļūdu galerijām kopīgs pārslēgšanas komponents. Dalībniekam jāapskata pēdējā kartīte. Iepriekšējo 19 soļu vietā 17. Trāpījumu analīzes modulis nav mainīts.
+
 ## Saskarnes uzturēšana
 
 0.46.1 kameras iestatījumu dialogs paliek konkrētā `Shooter` logā. Atvēršanas laikā pārvieto esošo `.lane-note` mezglu, saglabājot tā notikumus. `flow/scanner.js` veido tikai QR priekšskatījumu, un `flow/participant.js` to izmanto kopā ar esošo īsā koda ievadi. Nav jaunu atļauju, pieprasījumu vai saglabātu datu. `flow/charts.js` izvēles līniju zīmē no tās pašas SVG zonas, kura maina paskaidrojumu.

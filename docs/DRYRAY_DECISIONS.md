@@ -1,5 +1,9 @@
 # DRYRAY lēmumi
 
+## V0.46.2 · Apmācība
+
+Divas acu attēlu virknes pārslēdz kopā. Trīs kļūdu jautājumu vietā viena galerija. Trešā un sestā piemēra tekstam izmantoti Jāņa precizējumi. QR priekšskatījumam pilnais logo.
+
 ## Pieņemtie lēmumi
 
 | Datums | Lēmums | Pamatojums | Kas pieņēma |

@@ -27,6 +27,8 @@ async function check(browser, width, height, lang) {
   }
   async function shot(name) {
     await p.evaluate(()=>document.fonts.ready);
+    await p.locator('.lesson-photo').evaluateAll(imgs=>Promise.all(imgs.map(img=>img.decode())));
+    await p.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
     await p.screenshot({path:path.join(out,key+'-'+name+'.png'),animations:'disabled'});
     assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),key+' '+name+' platums');
     assert.deepEqual(errors,[]);
@@ -70,13 +72,47 @@ async function check(browser, width, height, lang) {
       if(i===12) await p.evaluate(()=>{document.querySelector('.course-body').scrollTop=200;window.scrollTo(0,200)});
       await p.click('.course-next');
       await p.waitForSelector('.study[data-step="'+(i+1)+'"]');
+      if ([1,2,3,5,6,7,8,9].includes(i)) {
+        await p.locator('.lesson-photo').evaluateAll(imgs=>Promise.all(imgs.map(img=>img.decode())));
+        await shot('lesson'+(i+1));
+        if ([1,5,8,9].includes(i)) {
+          const image = p.locator('.lesson-photo').first();
+          await image.click({position:{x:10,y:10}});
+          await p.locator('.lesson-zoom img').evaluate(img=>img.decode());
+          assert.equal(await p.locator('.lesson-zoom img').getAttribute('src'),await image.evaluate(img=>img.src));
+          await shot('zoom'+i);
+          await p.click('.lesson-zoom img');
+          assert(await p.locator('.lesson-zoom img').evaluate(img=>img.clientWidth>=1.9*img.parentElement.clientWidth));
+          assert(await p.locator('.lesson-zoom button').isVisible());
+          await p.click('.lesson-zoom button');
+          await p.waitForSelector('.lesson-zoom',{state:'detached'});
+        }
+        if(i===8 && width<600) assert(await p.locator('.three img').evaluateAll(imgs=>{
+          const [a,b,c]=imgs.map(n=>n.getBoundingClientRect());
+          return a.width>innerWidth*.36 && a.top===b.top && c.top>=a.bottom && Math.abs(c.left+c.width/2-innerWidth/2)<4;
+        }));
+        if(i===8) for(const j of [0,2,1]){
+          await p.locator('.course-option').nth(j).click();
+          await p.waitForSelector('.course-result[data-i18n="course.aim.'+j+'"]');
+          await shot('focus'+j);
+        }
+        if(i===9) for(let j=2;j<=3;j++){
+          await p.locator('.slide-nav button').last().click();
+          await p.waitForSelector('.eye-cards img[src$="eye'+j+'.png"]');
+          await shot('eye'+j);
+        }
+      }
       if(i>=12) {
         await p.waitForTimeout(380);
         await shot('course'+(i+1));
+        if(i===12 && width<600) assert(await p.locator('.rows .lesson-choice').evaluateAll(cards=>cards.length===3 && cards.every(card=>{
+          const a=card.querySelector('img').getBoundingClientRect(),b=card.querySelector('button').getBoundingClientRect();
+          return Math.abs(a.top-b.top)<2 && Math.abs(a.bottom-b.bottom)<2;
+        })));
         if(i===13){
           await p.locator('.trg-range').evaluate(n=>{n.value='68';n.dispatchEvent(new Event('input',{bubbles:true}));});
           await shot('interactive');
-          assert(await p.locator('.trg-blade').evaluate(n=>n.getBoundingClientRect().right<=n.ownerSVGElement.getBoundingClientRect().right));
+          assert(await p.locator('.trg-area[data-phase=wall] .phase-ring.two').evaluate(n=>getComputedStyle(n).opacity==='1'));
         }
         assert(await p.evaluate(()=>document.querySelector('.course-body').scrollTop===0 && document.querySelector('.course-body h2').getBoundingClientRect().top>=document.querySelector('.appbar').getBoundingClientRect().bottom-1),key+' D10 '+i);
       }
@@ -87,6 +123,17 @@ async function check(browser, width, height, lang) {
       assert(await p.locator('.course-shout').evaluate(n=>n.scrollWidth<=n.clientWidth+1));
       await shot('command'+i);
     }
+    await p.click('.course-next');
+    for(let i=1;i<=10;i++){
+      await p.locator('.error-cards img').evaluate(img=>img.decode());
+      assert((await p.locator('.error-cards img').getAttribute('src')).endsWith('error'+i+'.png'));
+      if(i===1||i===10) await shot('error'+i);
+      if(i<10) await p.locator('.slide-nav button').last().click();
+    }
+    await p.locator('.slide-nav button').first().click();
+    await p.waitForSelector('.error-cards img[src$="error9.png"]');
+    await p.click('.course-next');
+    await shot('done');
     await p.evaluate(async()=>{
       const {lineChart,barChart}=await import('/src/flow/charts.js');
       const data=[2,5,3].map((value,i)=>({label:String(i),title:String(value),value}));

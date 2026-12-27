@@ -1,8 +1,14 @@
 # DRYRAY darba nodošana (2026-12-26)
 
+## V0.46.2 · Apmācība
+
+[34 ekrānuzņēmumi](ekranuznemumi/audits/v0.46.2/) · [30 mācību attēli](../app/assets/course/) · [14 atvērtie funkcionālie uzdevumi](DRYRAY_NEATRISINATIE.md#v0460-aprobācija--14-claude-funkcionālie-uzdevumi)
+
+PR #33, zars codex/dizaina-audits. V0.46.1 atjaunojama pie 75e996911c74d46914e69b96267463760f233d6f. Tikai testa vide. [Kopīgā aprobācija LV un EN](DRYRAY_TEST_PLAN.md#v0462-aprobācija) aptver M01–M10 un iepriekšējos 15 punktus. D11 vecā animācija aizstāta pēc Jāņa norādes. [Atliktie darbi](DRYRAY_NEATRISINATIE.md) saglabāti. Pēc testa izvietošanas gaidīt Jāņa lēmumu. Aģentu sadalījums ir tikai šim posmam.
+
 Nodošana no Claude uz Codex **pilnam saskarnes un dizaina auditam un sakārtošanai**. Noteikumi visiem: [AGENTS.md](../AGENTS.md).
 
-## Aktuālais statuss — V0.46.1
+## Iepriekšējais statuss — V0.46.1
 
 Testa vidē izvietota V0.46.1 (būve `613c416`; darba zara dokumentācijas pamats `75e9969`, PR #33 melnraksts). Jānis 26.12.2026. paziņoja: „aprobāciju neturpinu jo jau pamācībā ir dizaina defekti”. **Aprobācija apturēta; dizains nav apstiprināts.** Konkrētie jaunie defekti vēl jāsaņem. Claude izstrādi neatsāk bez Jāņa lēmuma. Pilns [14 funkcionālo uzdevumu saraksts ar sākotnējiem formulējumiem](DRYRAY_NEATRISINATIE.md#v0460-aprobācija--14-claude-funkcionālie-uzdevumi); saglabāti arī visi 15 D, 34 un 29 iepriekšējie punkti. Sadalījums Codex/Claude ir tikai šim posmam. Turpmāk aģentu un kārtību izvēlas Jānis. Šajā ierakstā mainīta tikai dokumentācija, ne programma, versija, izpildes kārtība vai vide.
 
@@ -122,7 +128,7 @@ Tikai ar jaunu Jāņa atļauju papildināt PR #33 un atjaunināt testa vidi un s
 
 ## 8. Kur turpina Claude
 
-Šajā aprobācijā Claude izstrāde vēl nav atsākta. D11 animācija un D15/D16/D24 skenēšanas integrācija gaida Jāņa lēmumu. Mākoņa pārbaudes zaru izstrādei neizmanto.
+Šajā aprobācijā Claude izstrāde vēl nav atsākta. D11 tagad pārbauda ar M06. F11 saglabāts izvērtēšanai. D15/D16/D24 integrācija gaida Jāņa lēmumu. Mākoņa pārbaudes zaru izstrādei neizmanto.
 
 **Turpināšanas punkts:** jaunākais commit, ko Jānis apstiprinājis pēc Codex darba (7. sadaļa). Ne `759bc00` un ne vecie zari. Visus Codex dizaina labojumus saglabā un ievēro atjaunoto [dizaina dokumentu](DRYRAY_DIZAINS.md). Līdz apstiprinājumam Claude programmu nemaina.
 

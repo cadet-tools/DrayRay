@@ -37,7 +37,14 @@ const PHONE = { hasTouch: true, isMobile: true };
     // Izej apmācību līdz pēdējam solim un apstiprina; ar nosaukumu pārbauda arī platumu katrā solī.
     // Soļa uzdevums: pareizās atbildes, visi stājas punkti, viens pilns nospiediens, visas komandas.
     const solve = async (p) => {
-      if (await p.locator('.eye-scene:not([data-done])').count()) for (const k of ['left', 'right']) await p.click(`.eye-buttons [data-eye=${k}]`);
+      if (await p.locator('.lesson-slides').count()) {
+      const next = p.locator('.slide-nav button').last();
+      while (await next.isEnabled()) {
+        await p.locator('.lesson-slides img').evaluateAll(imgs => Promise.all(imgs.map(img => img.decode())));
+        await next.click();
+      }
+      await p.locator('.lesson-slides img').evaluateAll(imgs => Promise.all(imgs.map(img => img.decode())));
+    }
       if (await p.locator('.trg-range').count()) {
         const move = (v) => p.$eval('.trg-range', (e, x) => { e.value = x; e.dispatchEvent(new Event('input', { bubbles: true })); }, v);
         await move('60'); await p.waitForTimeout(900); await move('100');
@@ -77,7 +84,7 @@ const PHONE = { hasTouch: true, isMobile: true };
         if (!await p.locator(`.study[data-step="${Number(at) + 1}"]`).waitFor({ timeout: 2000 }).then(() => true, () => false)) break;
         steps += 1;
       }
-      if (name) ok(`${name}: 19 soļi, katrs ietilpst ekrānā bez ritināšanas`, steps === 19 && wide, [steps, wide]);
+      if (name) ok(`${name}: 17 soļi, katrs ietilpst ekrānā bez ritināšanas`, steps === 17 && wide, [steps, wide]);
     };
     const step_ = (p, s) => p.click(`#prepSteps [data-step=${s}]`);
     const settings = (p) => step_(p, 'form');
