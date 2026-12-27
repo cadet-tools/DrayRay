@@ -150,4 +150,4 @@ Claude projekta iekšējie dokumenti (tikai Jāņa claude.ai kontā, Codex tos n
 
 ## 9. Claude turpinājums (27.12.2026., 0.47.0)
 
-Zars `claude/project-thread-r9jpnf` no `ae790f5` (V0.46.3; atjaunošanas zars `atjaunosana-v0.46.3`). Codex dizains saglabāts. Izdarīts: F01, F02, F08, F09, F11, F15–F17, F19–F24, elpošanas poga. Nav izvietots, PR nav atvērts; testa vidi un PR #33 maina tikai ar Jāņa atļauju. Nākamo darbu izvēlas Jānis no [tabulas](https://claude.ai/artifact/8D3Vu9kaVmHsVWoQUGjbKd).
+Zars `claude/project-thread-r9jpnf` no `ae790f5` (V0.46.3; atjaunošanas zars `atjaunosana-v0.46.3`). Codex dizains saglabāts. Izdarīts: F01, F02, F08, F09, F11, F15–F17, F19–F24, elpošanas poga. Jānis 27.12. atļāva izvietot testa vidē ar PR #33 (zars `codex/dizaina-audits` pārcelts uz priekšu). PR neapvieno. Nākamo darbu izvēlas Jānis no [tabulas](https://claude.ai/artifact/8D3Vu9kaVmHsVWoQUGjbKd).

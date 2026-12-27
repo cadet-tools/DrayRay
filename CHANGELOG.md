@@ -4,7 +4,7 @@ Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](
 
 ## [0.47.0] – 2026-12-27
 
-Claude funkcionālie labojumi pēc Codex dizaina. Darba zarā, nav izvietots. Pārbaudīts tikai ar imitētu kameru un starpnieku.
+Claude funkcionālie labojumi pēc Codex dizaina. Testa vidē (PR #33, Jāņa atļauja 27.12.2026.). Neapvienots, publiskā vide nemainīta. Pārbaudīts tikai ar imitētu kameru un starpnieku.
 
 - QR skeneris nolasa DRYRAY kodus (pievienošanās, telefona kamera, dalībnieka tāfele, savienojuma atjaunošana).
 - Mēlītes slīdnis: norāvienu neieskaita, atlaiž tikai līdz 2. fāzei, vajag divus šāvienus pēc kārtas. Elpošanas diagrammā „Šaut” vienreiz ciklā, ārpus pauzes sarkans.

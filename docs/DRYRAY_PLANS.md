@@ -66,7 +66,7 @@ Posmi 01–09 ir pirmās pārdodamās versijas saturs; 10–12 to padara pārdod
 
 ### 27.12.2026. · Claude darbs pēc Codex (0.47.0)
 
-Zars `claude/project-thread-r9jpnf`, nav izvietots. Jāņa lēmumi un apstiprinājumi:
+Zars `claude/project-thread-r9jpnf`; Jānis 27.12. atļāva izvietot testa vidē ar PR #33. Jāņa lēmumi un apstiprinājumi:
 
 | Jāņa prasība (saīsināti) | Stāvoklis |
 |---|---|

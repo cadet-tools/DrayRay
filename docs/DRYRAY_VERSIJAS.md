@@ -6,7 +6,7 @@
 
 ## 0.47.0
 
-**0.47.0** QR skeneris, apmācības interaktivitāte un Claude funkcionālie punkti darba zarā `claude/project-thread-r9jpnf`. Nav izvietots.
+**0.47.0** QR skeneris, apmācības interaktivitāte un Claude funkcionālie punkti testa vidē (PR #33) no zara `codex/dizaina-audits`. Publiskā vide nemainīta.
 
 ## 0.46.2
 
