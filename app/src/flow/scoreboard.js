@@ -54,6 +54,15 @@ export function recordSeries(position, name, shots) {
   saveSeries([...seriesList(), { key: lessonKey(), who, name, position, scores: shots.map((s) => s.score) }]);
 }
 
+// Labota sērija: aizstāj pēdējo šīs pozīcijas ierakstu ar tiem pašiem punktiem.
+export function replaceSeries(position, before, shots) {
+  const list = seriesList();
+  const scores = JSON.stringify(before.map((s) => s.score));
+  const at = list.findLastIndex((s) => s.position === position && JSON.stringify(s.scores) === scores);
+  if (at < 0) return;
+  list[at] = { ...list[at], scores: shots.map((s) => s.score) };
+  saveSeries(list);
+}
 export const undoSeries = () => saveSeries(seriesList().slice(0, -1));
 export const clearSeries = () => saveSeries([]);
 

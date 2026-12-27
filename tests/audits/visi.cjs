@@ -33,6 +33,7 @@ const JOBS = [
   { cmd: `pieteiksanas.cjs ${PORT}`, limit: 420000 },
   { cmd: `ekrans.cjs ${PORT}` },
   { cmd: `merki.cjs ${PORT}` },
+  { cmd: `labojumi.cjs ${PORT}` },
   { cmd: `skeneris.cjs ${PORT}` },
   { cmd: `apmaciba.cjs ${PORT}`, limit: 420000 },
   { cmd: `aprobacija.cjs ${PORT}`, limit: 420000 },

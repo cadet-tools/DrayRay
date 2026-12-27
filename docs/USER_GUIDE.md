@@ -134,7 +134,9 @@ If a series is still running, the app asks before it deletes the results.
 - The **Distance** choice on the start screen only records the distance with the result.
 - When several people train, a **Results table** (on a phone the “Table” button) shows after the series with the winner and the fastest hit.
 
-In the group result each shooter’s window has a **Replay** button.
+In the group result each shooter’s window has a **Replay** button. On a participant phone **Replay shots** shows the same movement after a series.
+
+If a shot was registered by mistake, the leader presses **Correct shots** at the top of the target window and **Do not count** next to the shot; **Restore** brings it back. During a series a shot left out can be fired again.
 
 ## 6. Settings during training
 

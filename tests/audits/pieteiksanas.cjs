@@ -300,6 +300,20 @@ const PHONE = { hasTouch: true, isMobile: true };
       await screen(one, 'leave');
       ok(`${lang}: pēc abām sērijām „Atstāj pozīciju”`, await one.locator('.conn-board button.p-wide', { hasText: lang === 'lv' ? 'Sapratu' : 'I understand' }).count() === 1);
       await shot(one, `tel-leave-${lang}`);
+      // B09: telefonā pēc sērijas tā pati atskaņošana; B06: vadītāja neieskaitīts šāviens pazūd arī telefonā un vēsturē.
+      await one.click('.board-replay');
+      await one.waitForSelector('.board-target .dtarget.playing');
+      ok(`${lang}: dalībnieks sēriju var atskaņot ar kustību`, await one.evaluate(() => JSON.parse(localStorage.getItem('dryray_results_v1')).list.every((r) => r.shots.every((s) => s.trace?.length))));
+      const saved = () => one.evaluate(() => JSON.parse(localStorage.getItem('dryray_results_v1')).list.length);
+      await pc.click('.shooter .shot-edit');
+      await pc.locator('.shot-dlg .shot-drop').first().click();
+      await one.waitForFunction(() => document.querySelectorAll('.board-rows tbody tr').length === 0);
+      ok(`${lang}: neieskaitīts šāviens pazūd telefonā, punktos un vēsturē`, await saved() === 1 && (await pc.locator('.shooter .s-total').textContent()) === '0', [await saved()]);
+      await pc.locator('.shot-dlg .shot-back').click();
+      await pc.locator('.shot-dlg .dialog-actions button').click();
+      await one.waitForFunction(() => document.querySelectorAll('.board-rows tbody tr').length === 1);
+      await one.waitForFunction(() => JSON.parse(localStorage.getItem('dryray_results_v1')).list.length === 2);
+      ok(`${lang}: atjaunotu šāvienu atkal ieskaita`, (await pc.locator('.shooter .s-total').textContent()) === '10');
 
       // Pārlāde: datus otrreiz neraksta, savienojums atjaunojas.
       await two.reload();

@@ -3,7 +3,7 @@
 import { scannerButton } from './scanner.js';
 import { courseView } from '../course/course.js';
 import { historyView } from './history.js';
-import { addResult } from '../results.js';
+import { addResult, replaceResult, setPaths } from '../results.js';
 import { h } from '../shell/dom.js';
 import { put, putAttr, t } from '../i18n.js';
 import { icon } from '../dom.js';
@@ -384,15 +384,20 @@ function troubleScreen(kind, ...actions) {
 
 // Pabeigtu sēriju saglabā šīs ierīces vēsturē (tās pašas „Rezultāti” kā individuālajā vidē). Vienu reizi.
 // Divām sērijām var sakrist visi skaitļi, tāpēc salīdzina tikai ar tikko saglabāto un to aizmirst, kad sākas jauna.
+const seriesShots = (msg) => msg.shots.map(([u, v, score, time], i) => ({ u, v, score, time,
+  trace: (msg.traces[i] || []).map(([tu, tv, t]) => ({ u: tu, v: tv, t: t || 0 })) }));
 function keepSeries(msg) {
-  if (msg.state !== 'stopped') { if (me.last) { delete me.last; keep(); } return; }
-  if (!msg.shots.length || !msg.scored || !msg.ex) return;
+  if (msg.state !== 'stopped') { if (me.last) { delete me.last; delete me.record; keep(); } return; }
+  if (!msg.scored || !msg.ex || (!msg.shots.length && !me.record)) return;
   const id = JSON.stringify(msg.shots);
-  if (me.last === id) return;
+  if (me.last === id) { if (me.record) setPaths(me.record, seriesShots(msg)); return; }
+  // Tā pati beigtā sērija ar citiem šāvieniem: vadītājs to labojis, ierakstu aizstāj.
+  const fixed = me.last && me.record;
   me.last = id;
   me.saved = [...(me.saved || []), id].slice(-100);
+  me.record = fixed ? replaceResult(me.record, seriesShots(msg))
+    : addResult({ exercise: msg.ex, participant: 0, event: me.secret.slice(0, 12), eventName: me.group, self: fullName(), paths: true, shots: seriesShots(msg) }).eventId;
   keep();
-  addResult({ exercise: msg.ex, participant: 0, event: me.secret.slice(0, 12), eventName: me.group, self: fullName(), shots: msg.shots.map(([u, v, score, time]) => ({ u, v, score, time })) });
 }
 
 // Noslēgumā dalībnieks redz savu vēsturi ar grafikiem un atkārtojumu.

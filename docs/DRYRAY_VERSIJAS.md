@@ -2,7 +2,11 @@
 
 ## Aktīvā versija
 
-**0.46.3** attēlu palielinājums un kļūdu galerija testa videi.
+**0.48.0** (zarā). Testa vidē: 0.47.0.
+
+## 0.48.0
+
+**0.48.0** Jāņa piezīmes pēc 0.47.0: telefonu logs, B06, B09. Zarā `claude/project-thread-r9jpnf`, testa vidē vēl nav.
 
 ## 0.47.0
 

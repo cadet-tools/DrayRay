@@ -56,7 +56,7 @@ const STATE = {
 };
 
 export class Shooter {
-  constructor({ index, name, camera, target, settings, audio, onFinish, onState, onRetryCamera }) {
+  constructor({ index, name, camera, target, settings, audio, onFinish, onState, onRetryCamera, onCorrect }) {
     this.index = index;
     this.name = name;              // dalībnieka vārds vai ''
     this.camera = camera;
@@ -64,6 +64,8 @@ export class Shooter {
     this.settings = settings;      // koplietots iestatījumu objekts
     this.audio = audio;
     this.onFinish = onFinish;
+    this.onCorrect = onCorrect;
+    this.removed = [];                  // vadītāja neieskaitītie šāvieni (B06)
     this.onState = onState;              // sesija atjauno kopējo statusu
     this.onRetryCamera = onRetryCamera;  // „Atjaunot kameru”
     this.blockedBy = () => null;         // nodarbībā: kāpēc šai pozīcijai sēriju sākt nedrīkst
@@ -125,6 +127,7 @@ export class Shooter {
             <h2 class="name"></h2>
             <div class="phase"></div>
           </div>
+          <button class="icon shot-edit hidden" type="button" data-i18n-attr="title:win.fix;aria-label:win.fix">${icon('undo')}</button>
           <button class="icon phone-link" type="button" data-i18n-attr="title:conn.forShooter;aria-label:conn.forShooter">${icon('phone')}</button>
           <button class="icon details-toggle" type="button" aria-expanded="false" data-i18n-attr="title:win.details;aria-label:win.details">${icon('gear')}</button>
           <button class="icon fullscreen-toggle" type="button" data-i18n-attr="title:win.fullscreen;aria-label:win.fullscreen">${icon('full')}</button>
@@ -184,6 +187,7 @@ export class Shooter {
     this.catalogBody = root.querySelector('.catalog-body');
     this.catTime = root.querySelector('.cat-time');
     this.replayBtn = root.querySelector('.replay');
+    this.editBtn = root.querySelector('.shot-edit');
     this.ctx = this.canvas.getContext('2d');
     this.nameEl = root.querySelector('.name');
     this.detailsEl = root.querySelector('.details');
@@ -283,6 +287,7 @@ export class Shooter {
     this.finishBtn.addEventListener('click', () => { this.audio.click(); this.finishHalted(); });
     this.traceBtn.addEventListener('click', () => this._toggleTraces());
     // Atskaņošanu zīmē flow/groupLive.js virs rezultāta attēla.
+    this.editBtn.addEventListener('click', () => { this.audio.click(); this.openShotEditor(); });
     this.replayBtn.addEventListener('click', () => { this.audio.click(); this.replaying = !this.replaying; });
     this.restartBtn.addEventListener('click', () => { this.audio.click(); this._requestRestart(); });
     this.detailsEl.querySelector('.details-close').addEventListener('click', () => {
@@ -719,6 +724,98 @@ export class Shooter {
     if (this.shots.length >= this.shotCount) this._finish();
   }
 
+  // Kļūdaini reģistrēts šāviens: vadītājs to neieskaita. Kamēr sērija notiek, tā vietā var šaut vēlreiz.
+  // Noņemtā šāviena laiks pāriet uz nākamo, lai sērijas kopējais laiks nemainās.
+  excludeShot(i) {
+    if (!(this.isLive || this.isPaused || this.state === STATE.DONE) || !this.shots[i]) return;
+    const before = this.shots.slice();
+    const [shot] = this.shots.splice(i, 1);
+    const next = this.shots[i];
+    if (next) this.shots[i] = { ...next, time: next.time + shot.time };
+    else if (this.state !== STATE.DONE) {
+      if (this._lastShotRegisterTime != null) this._lastShotRegisterTime -= shot.time * 1000;
+      this._traceWindowUntil = 0;
+    }
+    this.removed.push({ shot, at: i });
+    this._corrected(before);
+  }
+
+  // Atjauno noņemtu šāvienu (pēc noklusējuma pēdējo), ja sērijā tam vēl ir vieta.
+  restoreShot(k = this.removed.length - 1) {
+    if (!(this.isLive || this.isPaused || this.state === STATE.DONE) || !this.removed[k] || this.shots.length >= this.shotCount) return;
+    const before = this.shots.slice();
+    const [{ shot, at }] = this.removed.splice(k, 1);
+    const i = Math.min(at, this.shots.length);
+    const next = this.shots[i];
+    if (next) this.shots[i] = { ...next, time: Math.max(0, next.time - shot.time) };
+    else if (this.state !== STATE.DONE && this._lastShotRegisterTime != null) this._lastShotRegisterTime += shot.time * 1000;
+    this.shots.splice(i, 0, shot);
+    this._corrected(before);
+    if (this.state !== STATE.DONE && this.shots.length >= this.shotCount) this._finish();
+  }
+
+  _corrected(before) {
+    this._highlightShot = -1;
+    this._resultKey = '';
+    this._renderScore();
+    this.render();
+    if (this.state === STATE.DONE) this.onCorrect?.(this, before);
+    this._notify();
+  }
+
+  _renderFix() {
+    const open = this.isLive || this.isPaused || this.state === STATE.DONE;
+    this.editBtn.classList.toggle('hidden', !open || !(this.shots.length || this.removed.length));
+    this._drawShotEditor?.();
+  }
+
+  // Šāvienu logs: tabulā vietu neaizņem un katra darbība ir pilna izmēra poga.
+  openShotEditor() {
+    if (this._drawShotEditor) return;
+    const list = document.createElement('ul');
+    const title = document.createElement('h2');
+    put(title, 'win.fix');
+    const close = document.createElement('button');
+    close.type = 'button';
+    put(close, 'common.close');
+    const actions = document.createElement('div');
+    actions.className = 'dialog-actions';
+    actions.append(close);
+    const dlg = document.createElement('dialog');
+    dlg.className = 'dialog shot-dlg';
+    dlg.append(title, list, actions);
+    let shown = '';
+    const row = (label, shot, key, act, off) => {
+      const li = document.createElement('li');
+      const info = document.createElement('span');
+      put(info, label.key, { n: label.n, score: shot.score, s: num(shot.time || 0, 2) });
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = key === 'win.fixDrop' ? 'shot-drop' : 'shot-back';
+      put(b, key);
+      b.disabled = !!off;
+      b.addEventListener('click', () => { this.audio.click(); act(); });
+      li.append(info, b);
+      return li;
+    };
+    this._drawShotEditor = () => {
+      // Pārzīmē tikai pēc izmaiņām, lai poga nepazūd zem pirksta.
+      const key = JSON.stringify([this.state, this.shots.map((x) => [x.score, x.time]), this.removed.map((r) => [r.shot.score, r.at])]);
+      if (key === shown) return;
+      shown = key;
+      const open = this.isLive || this.isPaused || this.state === STATE.DONE;
+      list.replaceChildren(
+        ...this.shots.map((shot, i) => row({ key: 'win.fixShot', n: i + 1 }, shot, 'win.fixDrop', () => this.excludeShot(i), !open)),
+        ...this.removed.map((r, k) => row({ key: 'win.fixRemoved', n: r.at + 1 }, r.shot, 'win.fixBack', () => this.restoreShot(k), !open || this.shots.length >= this.shotCount)));
+    };
+    const done = () => { this._drawShotEditor = null; dlg.remove(); };
+    close.addEventListener('click', () => dlg.close());
+    dlg.addEventListener('close', done);
+    this._drawShotEditor();
+    (document.fullscreenElement || document.body).append(dlg);
+    dlg.showModal();
+  }
+
   _appendTrace(u, v, now = performance.now()) {
     const list = this.state === STATE.ARMED ? this.prepShots : this.shots;
     if ((this.state !== STATE.LIVE && this.state !== STATE.ARMED) || !list.length) return;
@@ -742,6 +839,7 @@ export class Shooter {
 
   _updateStartBtn() {
     const active = this.isActive && !this.halted;
+    this._renderFix();
     put(this.startBtn, active ? 'win.stop' : 'win.start');
     this.startBtn.classList.toggle('go', !active);
     this.startBtn.classList.toggle('danger', active);
@@ -1030,6 +1128,7 @@ export class Shooter {
     this._countdownGen += 1;
     this.replaying = false;
     this.shots = [];
+    this.removed = [];
     this.engine.reset();
     this.countLabel = null;
     this._liveStartTime = null;

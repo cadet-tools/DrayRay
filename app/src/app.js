@@ -7,8 +7,8 @@ import { audio } from './audio.js';
 import { Session } from './session.js';
 import { Menu, STEPS } from './menu.js';
 import { byShots, exercise, shotsFor, DISTANCES } from './exercises.js';
-import { addResult } from './results.js';
-import { initScoreboard, recordSeries } from './flow/scoreboard.js';
+import { addResult, replaceResult } from './results.js';
+import { initScoreboard, recordSeries, replaceSeries } from './flow/scoreboard.js';
 import { watchRounds } from './flow/rounds.js';
 import { showSafety } from './flow/safety.js';
 import { SoloView } from './flow/solo.js';
@@ -398,8 +398,14 @@ async function launch(isSolo, friends = 0) {
         set: isSolo ? '' : current.setId,
         // Logā var jau būt nākamais dalībnieks (names): rezultāts pieder tam, kas šāva.
         ...(isSolo || friends ? {} : { name: shooter.name || '', groupName: state.groupName || '' }) }) : null;
+      shooter.resultId = kept?.eventId || null;
       if (kept?.unsaved) toast('toast.historyFull', 'warn');
       if (scored && !isSolo && shooter.shots.length) recordSeries(shooter.index, shooter.name, shooter.shots);
+    },
+    // Vadītājs labojis beigtu sēriju: tāpat jālabo vēsture un rezultātu ekrāns.
+    onCorrect(shooter, before) {
+      if (shooter.resultId) shooter.resultId = replaceResult(shooter.resultId, shooter.shots);
+      if (scored && !isSolo) replaceSeries(shooter.index, before, shooter.shots);
     }
   };
   const current = new Session(isSolo

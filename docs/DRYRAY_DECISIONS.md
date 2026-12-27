@@ -104,6 +104,13 @@ Jānis uzdeva labot 15 dizaina punktus. Pievienošanās ar kodu paliek pieejama,
 
 Jānis nolēma: Codex veic pilnu saskarnes un dizaina auditu un sakārtošanu bez jaunas funkcionalitātes. Claude tikmēr programmu nemaina un turpina no Jāņa apstiprinātā commit ([nodošana](HANDOFF.md)). Noteikumi abiem ir vienā failā `AGENTS.md`.
 
+## 27.12.2026: neieskaitīts šāviens un atskaņošana (0.48.0)
+
+- Kļūdainu trāpījumu labo tikai vadītājs grupas logā. To neieskaita, nevis pārraksta punktus, un līdz jaunas sērijas sākumam var atjaunot.
+- Sērijas laikā neieskaitīta šāviena vietā var šaut vēlreiz, jo kļūdaina uztveršana dalībniekam nedrīkst atņemt šāvienu. Jānis to vēl var mainīt.
+- Labotu pabeigtu sēriju vēsturē aizstāj: veco atzīmē kā dzēstu un pievieno jaunu ar to pašu laiku.
+- Dalībnieka telefonā glabā arī kustības līnijas, lai atskaņošana būtu tāda pati kā vadītājam.
+
 ## 27.12.2026: mērķi, skeneris un mēlīte (0.47.0)
 
 - Mērķa numurs ir unikāls visā treniņā, nevis katrai kamerai atsevišķi.

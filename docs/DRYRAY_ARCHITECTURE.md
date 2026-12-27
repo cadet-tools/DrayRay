@@ -170,6 +170,10 @@ Jāņa prasība, 2026-12-25: jaunus mērķus un vingrinājumus var pievienot vē
 
 `src/dev/log.js` ielādējas pirms `app.js` un, tikai ieslēgtā režīmā, vēro lapu (klikšķi, dialogi, ekrāni, paziņojumi, jauni logi, kamera, kļūdas); programmas un uztveršanas uzvedību nemaina. `dev.html` + `src/dev/panel.js` lasa žurnālu no pārlūka krātuves (`dryray_devlog_v1`, līdz 1500 ierakstiem). Nekas netiek sūtīts.
 
+## Neieskaitīts šāviens un atskaņošana (0.48.0)
+
+`shooter.excludeShot()` un `restoreShot()` maina sēriju un caur `onCorrect` atjauno vēsturi (`results.replaceResult`) un kopvērtējumu (`scoreboard.replaceSeries`). Telefons to uzzina ar parasto `board` ziņu; kustības punkti tajā ir `[u, v, t]`, lauks `lines` nosaka, vai rādīt līnijas. Uztveršanas kods nav mainīts.
+
 ## QR skeneris un mērķu piešķiršana (0.47.0)
 
 `flow/scanner.js` atver kameru tikai skenera logā, dekodē ar `connect/vendor/jsqr.js` un pieņem tikai šīs adreses maršrutus `#/savienot…`. `assign.js` un `session.js` piešķir mērķa numuru, kas unikāls visām kamerām; automātiskajā režīmā nekalibrēts logs paņem redzamu brīvu mērķi.

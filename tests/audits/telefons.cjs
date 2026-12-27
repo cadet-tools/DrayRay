@@ -135,6 +135,12 @@ const PHONE = { hasTouch: true, isMobile: true };
       await retry.click();
       await pc.waitForSelector('dialog.phone-dlg[open]');
       ok('dators: „Atjaunot savienojumu” treniņa logā atver telefona savienošanu', true);
+      // Jāņa 27.12. piezīme: šaurā un zemā logā saturs neiet ārā no loga kastes; ritinās tikai telefonu saraksts.
+      const size = pc.viewportSize();
+      await pc.setViewportSize({ width: 700, height: 520 });
+      const box = await pc.$eval('dialog.phone-dlg', (d) => { const r = d.getBoundingClientRect(), c = d.querySelector('.dialog-actions button').getBoundingClientRect(); return [d.scrollHeight - d.clientHeight, c.bottom <= r.bottom + 1 && c.bottom <= innerHeight, d.querySelector('.conn').scrollWidth - d.querySelector('.conn').clientWidth]; });
+      ok('telefonu logā zemā ekrānā „Aizvērt” paliek kastē', box[0] <= 1 && box[1] && box[2] <= 1, box);
+      await pc.setViewportSize(size);
       await pc.locator('dialog.phone-dlg').evaluate((d) => d.close());
 
       // Vadītāja vide: tā pati kamera sagatavošanā. Atvienojot atgriežas datora kamera.

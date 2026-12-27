@@ -340,6 +340,13 @@ textarea::placeholder{color:#8b9694}
 .catalog-row.miss .cat-score{color:var(--bad)}
 .catalog-row.hi{background:var(--surface-2)}
 .cat-time{padding:4px 8px 0;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+/* Šāvienu labošanas logs: ritinās tikai saraksts, virsraksts un „Aizvērt” paliek kastē. */
+.shot-dlg{width:min(94vw,460px);max-height:90dvh}
+.dialog.shot-dlg[open]{display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.shot-dlg>h2,.shot-dlg>.dialog-actions{flex:none;margin:0}
+.shot-dlg>ul{flex:1 1 auto;min-height:0;overflow-y:auto;margin:0;padding:0;list-style:none}
+.shot-dlg li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+.shot-dlg li button{flex:none;min-width:130px;min-height:44px}
 .shooter-controls{display:flex;gap:8px}
 .shooter-controls button{flex:1 1 0;padding-inline:6px;white-space:nowrap}
 /* Vienam dalībniekam vadība ir tikai apakšā; pilnekrānā tā atgriežas logā. */

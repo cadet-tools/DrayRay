@@ -52,7 +52,7 @@ export function clearResults(now = Date.now()) {
 // event, eventName: nodarbība, kurā sērija šauta (dalībnieka telefonā), lai vēsturi var dalīt pa nodarbībām.
 // entry: { exercise, participant, group, distance, set, name, groupName, event, eventName, shots: [{ u, v, score, time }] }
 // Ja rezultātu glabāšana privātuma iestatījumos ir izslēgta, neko neraksta.
-export function addResult({ exercise, participant, group = false, distance = null, set = '', name = '', groupName = '', event = '', eventName = '', self = '', shots }, now = Date.now()) {
+export function addResult({ exercise, participant, group = false, distance = null, set = '', name = '', groupName = '', event = '', eventName = '', self = '', shots, paths = false }, now = Date.now()) {
   const data = read();
   const record = {
     eventId: newId(),
@@ -69,7 +69,8 @@ export function addResult({ exercise, participant, group = false, distance = nul
     ...(eventName ? { eventName } : {}),
     ...(self ? { self } : {}),
     total: shots.reduce((s, x) => s + x.score, 0),
-    shots: shots.map((s) => ({ u: s.u, v: s.v, score: s.score, time: s.time }))
+    // paths: dalībnieka telefons patur arī retinātās kustības līnijas, lai atskaņošana ir tāda kā vadītājam.
+    shots: shots.map((s) => ({ u: s.u, v: s.v, score: s.score, time: s.time, ...(paths && s.trace?.length ? { trace: s.trace } : {}) }))
   };
   if (!loadPrivacy().keepResults) return record;
   data.list = [...data.list, record];
@@ -83,4 +84,34 @@ export function weekSummary(now = new Date()) {
   const monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - ((now.getDay() + 6) % 7)).getTime();
   const week = listResults().filter((r) => r.time >= monday);
   return { sessions: week.length, shots: week.reduce((s, r) => s + (r.shots?.length || 0), 0) };
+}
+
+// Labota sērija (B06): veco atzīmē kā dzēstu un pievieno jaunu ar tiem pašiem datiem un laiku, lai sinhronizācija
+// nesajauc. Bez šāvieniem paliek tikai dzēšanas atzīme. Atdod jaunā ieraksta eventId vai null.
+export function replaceResult(eventId, shots, now = Date.now()) {
+  const data = read();
+  const old = data.list.find((r) => r.eventId === eventId);
+  if (!old) return null;
+  data.deleted = [...data.deleted, { id: eventId, time: now }].slice(-DELETED_MAX);
+  data.list = data.list.filter((r) => r.eventId !== eventId);
+  pending = pending.filter((r) => r.eventId !== eventId);
+  const paths = old.shots.some((s) => s.trace);
+  const record = shots.length ? {
+    ...old,
+    eventId: newId(),
+    total: shots.reduce((s, x) => s + x.score, 0),
+    shots: shots.map((s) => ({ u: s.u, v: s.v, score: s.score, time: s.time, ...(paths && s.trace?.length ? { trace: s.trace } : {}) }))
+  } : null;
+  if (record) data.list.push(record);
+  if (!write(data) && record) pending.push(record);
+  return record?.eventId || null;
+}
+
+// Tās pašas sērijas kustības līnijas pienāk pēc pēdējā šāviena: papildina jau saglabāto.
+export function setPaths(eventId, shots) {
+  const data = read();
+  const record = data.list.find((r) => r.eventId === eventId);
+  if (!record || record.shots.length !== shots.length) return;
+  record.shots = record.shots.map((s, i) => (shots[i].trace?.length ? { ...s, trace: shots[i].trace } : s));
+  write(data);
 }

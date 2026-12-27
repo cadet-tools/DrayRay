@@ -1,8 +1,12 @@
 # Neatrisinātie jautājumi
 
+## V0.48.0 · B06 un B09 (2026-12-27)
+
+B06 un B09 ir izdarīti zarā, pārbaudīti tikai ar imitāciju un **gaida Jāņa aprobāciju**. Jānis vēl var mainīt, vai sērijas laikā neieskaitīta šāviena vietā drīkst šaut vēlreiz (tagad drīkst). Individuālā treniņa skatā neieskaitīšanas pogas nav. Zemāk esošie vecākie ieraksti par B06 un B09 ir vēsturiski. QR skeneri un savienojumus Jānis ar īstām ierīcēm apstiprināja 0.47.0 testa vidē.
+
 ## V0.47.0 · Claude funkcionālie punkti (2026-12-27)
 
-F01, F02, F08, F09, F11, F15, F16, F17, F19–F24 un elpošanas poga „Šaut” ir izdarīti zarā `claude/project-thread-r9jpnf` un pārbaudīti tikai ar imitāciju. **Gaida Jāņa aprobāciju** testa vidē (PR #33). Zemāk F punktu teksti ir sākotnējie. B06 un B09 paliek atvērti. Zināms mazs trūkums jau kopš 0.46.3: pēc mēlītes uzdevuma izpildes rezultāta rinda 320 px platā un 844×390 ekrānā iziet dažus pikseļus ārpus.
+F01, F02, F08, F09, F11, F15, F16, F17, F19–F24 un elpošanas poga „Šaut” ir izdarīti zarā `claude/project-thread-r9jpnf` un pārbaudīti tikai ar imitāciju. **Gaida Jāņa aprobāciju** testa vidē (PR #33). Zemāk F punktu teksti ir sākotnējie. Zināms mazs trūkums jau kopš 0.46.3: pēc mēlītes uzdevuma izpildes rezultāta rinda 320 px platā un 844×390 ekrānā iziet dažus pikseļus ārpus.
 
 ## V0.46.3 aprobācija
 

@@ -298,6 +298,7 @@ export class Session {
         settings: this.settings, // koplietots objekts globālajai sinhronizācijai
         audio,
         onFinish: (sh) => this._onShooterFinish(sh),
+        onCorrect: (sh, before) => this.setup.onCorrect?.(sh, before),
         onState: () => this.refreshStatus(),
         onRetryCamera: (cam) => this.retryCamera(cam)
       });

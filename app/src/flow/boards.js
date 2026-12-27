@@ -43,7 +43,7 @@ const thin = (trace = []) => {
   const step = Math.max(1, Math.ceil(trace.length / TRACE_SENT));
   const kept = trace.filter((_, i) => i % step === 0).slice(0, TRACE_SENT);
   if (trace.length && kept.length) kept[kept.length - 1] = trace[trace.length - 1];
-  return kept.map((p) => [round(p.u, 1000), round(p.v, 1000)]);
+  return kept.map((p) => [round(p.u, 1000), round(p.v, 1000), round(Math.min(60, Math.max(0, p.t || 0)), 100)]);
 };
 
 // Vienīgais, ko telefons saņem: šī viena dalībnieka dati.
@@ -63,8 +63,9 @@ export function boardOf(shooter, scored = () => true, ex = '') {
     call: shooter.countLabel == null ? '' : String(shooter.countLabel),
     elapsed: elapsedOf(shooter),
     shots: shots.map((x) => [round(x.u, 1000), round(x.v, 1000), x.score, round(x.time || 0, 100)]),
-    // Līnijas tāpat kā vadītāja ekrānā: rezultātā, ja tās ir ieslēgtas.
-    traces: shooter.state === 'done' && shooter.showTraces ? shots.map((x) => thin(x.trace)) : []
+    // Rezultātā kustība vajadzīga atskaņošanai; nekustīgas līnijas rāda tikai, ja tās ieslēgtas vadītāja ekrānā.
+    traces: shooter.state === 'done' ? shots.map((x) => thin(x.trace)) : [],
+    lines: !!shooter.showTraces
   };
 }
 
@@ -295,9 +296,9 @@ export function boardScreen(board, since, { live, action, note = null, sub = nul
     if (board.name) putRaw(title, board.name); else put(title, 'person.n', { n: board.n });
     nodes.push(h('div', { class: 'board-head' }, title));
     const first = board.count - board.shots.length + 1;
-    const shots = board.shots.map(([u, v, score, time], i) => ({ u, v, score, time, trace: (board.traces[i] || []).map(([tu, tv]) => ({ u: tu, v: tv, t: 0 })) }));
+    const shots = board.shots.map(([u, v, score, time], i) => ({ u, v, score, time, trace: (board.traces[i] || []).map(([tu, tv, t]) => ({ u: tu, v: tv, t: t || 0 })) }));
     const svg = targetSvg(TARGET_CONFIG, '');
-    svg.setShots(shots, { connect: board.state === 'stopped', traces: board.traces.length > 0 });
+    svg.setShots(shots, { connect: board.state === 'stopped', traces: board.lines !== false && board.traces.length > 0 });
     // Pirms starta mērķis ir pelēks; atskaite un komanda ir uz mērķa.
     const idle = live && board.state === 'ready';
     svg.classList.toggle('inactive', idle);
@@ -335,6 +336,14 @@ export function boardScreen(board, since, { live, action, note = null, sub = nul
     const th = (key) => { const c = h('th', { scope: 'col' }); put(c, key); return c; };
     if (!board.hidden) nodes.push(h('div', { class: 'board-table' }, h('table', { class: 'board-rows' },
       h('thead', {}, h('tr', {}, th('score.shot'), board.scored ? th('score.points') : null, th('score.time'), th('conn.timeAll'))), h('tbody', {}, ...rows))));
+    // Tā pati atskaņošana, kas vadītājam: punkts iet pa ierakstīto kustību.
+    if (over && !board.hidden && shots.length) {
+      const again = h('button', { type: 'button', class: 'board-replay' });
+      put(again, 'solo.replay');
+      const rowsNow = () => [...again.parentNode.querySelectorAll('.board-rows tbody tr')];
+      again.addEventListener('click', () => svg.play(shots, (i) => rowsNow().forEach((r, n) => r.classList.toggle('hi', n === i))));
+      nodes.push(again);
+    }
     // Pēc sērijas zem tabulas var atvērt kļūdu analīzi; bez tās turpina kā parasti.
     const analyse = over && board.scored ? analysisButton(board.shots.map(([u, v]) => ({ u, v }))) : null;
     if (analyse) nodes.push(analyse);

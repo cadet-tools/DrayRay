@@ -64,6 +64,15 @@ Posmi 01–09 ir pirmās pārdodamās versijas saturs; 10–12 to padara pārdod
 
 ## Jāņa prasību reģistrs
 
+### 27.12.2026. (vakarā) · piezīmes pēc 0.47.0 pārbaudes (0.48.0)
+
+| Jāņa prasība (saīsināti) | Stāvoklis |
+|---|---|
+| QR skeneris un savienojumi | Jānis apstiprināja ar īstām ierīcēm testa vidē (0.47.0) |
+| „Jālabo, ka iet ārā no kastes, kad pievieno vairāk telefonu šaurākā ekrānā” | 0.48.0 zarā, gaida aprobāciju |
+| B06, kļūdaini reģistrēta trāpījuma pārvaldība | 0.48.0 zarā, gaida aprobāciju. Claude izvēlējās: vadītājs neieskaita un var atjaunot; sērijas laikā var šaut vēlreiz |
+| B09, atskaņošanas atšķirības dalībniekam un vadītājam | 0.48.0 zarā, gaida aprobāciju. Claude saprata: šāvienu kustības atskaņošana (ne skaņa) |
+
 ### 27.12.2026. · Claude darbs pēc Codex (0.47.0)
 
 Zars `claude/project-thread-r9jpnf`; Jānis 27.12. atļāva izvietot testa vidē ar PR #33. Jāņa lēmumi un apstiprinājumi:

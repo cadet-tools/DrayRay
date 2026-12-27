@@ -2,6 +2,14 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
+## [0.48.0] – 2026-12-27
+
+Jāņa piezīmes pēc 0.47.0 pārbaudes. Pārbaudīts tikai ar imitētu kameru un starpnieku. Testa vidē vēl nav.
+
+- Telefona kameru logs: ar vairākiem telefoniem šaurā vai zemā logā saturs vairs neiet ārā no kastes. Ritinās telefonu saraksts.
+- B06: mērķa loga poga „Labot šāvienus” vadītājam ļauj neieskaitīt kļūdaini reģistrētu šāvienu un to atjaunot. Sērijas laikā neieskaitītā vietā var šaut vēlreiz. Vēsture, kopvērtējums un dalībnieka telefons atjaunojas.
+- B09: dalībnieka telefonā pēc sērijas ir „Atskaņot šāvienus” ar to pašu kustību kā vadītājam, un kustības līnijas saglabājas dalībnieka vēsturē.
+
 ## [0.47.0] – 2026-12-27
 
 Claude funkcionālie labojumi pēc Codex dizaina. Testa vidē (PR #33, Jāņa atļauja 27.12.2026.). Neapvienots, publiskā vide nemainīta. Pārbaudīts tikai ar imitētu kameru un starpnieku.

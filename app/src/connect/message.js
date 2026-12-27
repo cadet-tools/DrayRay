@@ -14,7 +14,9 @@ const oneOf = (...list) => (v) => list.includes(v);
 export const BOARD_MAX = 60;
 export const TRACE_SENT = 20; // kustības līnijas punkti vienam šāvienam
 const point = (x) => Array.isArray(x) && x.length === 2 && within(-0.2, 1.2)(x[0]) && within(-0.2, 3)(x[1]);
-const trace = (x) => Array.isArray(x) && x.length <= TRACE_SENT && x.every(point);
+// Kustības līnijas punkts: [u, v, sekundes kopš trāpījuma]; laiks vajadzīgs tādai pašai atskaņošanai kā vadītāja ekrānā.
+const step = (x) => Array.isArray(x) && (x.length === 2 || (x.length === 3 && within(0, 60)(x[2]))) && point(x.slice(0, 2));
+const trace = (x) => Array.isArray(x) && x.length <= TRACE_SENT && x.every(step);
 const shot = (x) => Array.isArray(x) && x.length === 4 && within(-0.2, 1.2)(x[0]) && within(-0.2, 3)(x[1]) && within(0, 10)(x[2]) && within(0, 1e6)(x[3]);
 
 export const LESSON_STEPS = ['waiting', 'presence', 'approval', 'safety', 'approved', 'queued', 'next', 'goto', 'inpos', 'seated', 'leave', 'complete', 'rejected', 'excluded', 'finished'];
@@ -49,7 +51,9 @@ export const TYPES = {
     // call: atskaites cipars vai „fire”; elapsed: sekundes kopš starta.
     call: (v) => typeof v === 'string' && /^(\d{1,2}|fire)?$/.test(v), elapsed: within(0, 1e6),
     shots: (v) => Array.isArray(v) && v.length <= BOARD_MAX && v.every(shot),
-    traces: (v) => Array.isArray(v) && v.length <= BOARD_MAX && v.every(trace)
+    traces: (v) => Array.isArray(v) && v.length <= BOARD_MAX && v.every(trace),
+    // lines: vai vadītājs rāda kustības līnijas arī nekustīgā mērķī.
+    lines: (v) => v === undefined || typeof v === 'boolean'
   } },
   command: { reliable: true, fields: { targetId: isId, action: oneOf('start', 'pause', 'resume', 'stop') } },
   ack: { reliable: false, fields: { ack: eventId } }
