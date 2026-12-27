@@ -103,3 +103,9 @@ Jānis uzdeva labot 15 dizaina punktus. Pievienošanās ar kodu paliek pieejama,
 ## 2026-12-26: dizaina audits pie Codex
 
 Jānis nolēma: Codex veic pilnu saskarnes un dizaina auditu un sakārtošanu bez jaunas funkcionalitātes. Claude tikmēr programmu nemaina un turpina no Jāņa apstiprinātā commit ([nodošana](HANDOFF.md)). Noteikumi abiem ir vienā failā `AGENTS.md`.
+
+## 27.12.2026: mērķi, skeneris un mēlīte (0.47.0)
+
+- Mērķa numurs ir unikāls visā treniņā, nevis katrai kamerai atsevišķi.
+- QR lasītājs ir jsQR (iekļauts programmā), jo iPhone pārlūkā nav iebūvēta lasītāja. Pieņem tikai šīs pašas adreses DRYRAY kodus.
+- Mēlītes uzdevumam vajag divus labus šāvienus pēc kārtas, atlaižot tikai līdz 2. fāzes sākumam.

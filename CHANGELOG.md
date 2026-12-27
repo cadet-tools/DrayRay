@@ -2,6 +2,17 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
+## [0.47.0] – 2026-12-27
+
+Claude funkcionālie labojumi pēc Codex dizaina. Darba zarā, nav izvietots. Pārbaudīts tikai ar imitētu kameru un starpnieku.
+
+- QR skeneris nolasa DRYRAY kodus (pievienošanās, telefona kamera, dalībnieka tāfele, savienojuma atjaunošana).
+- Mēlītes slīdnis: norāvienu neieskaita, atlaiž tikai līdz 2. fāzei, vajag divus šāvienus pēc kārtas. Elpošanas diagrammā „Šaut” vienreiz ciklā, ārpus pauzes sarkans.
+- Katram šāvējam savs mērķis arī ar vairākām kamerām; aizņemtu izvēlēties nevar.
+- Poga „Atjaunot savienojumu” datorā un telefonā.
+- Sērijas un piegājienus var mainīt pēc izlozes; paziņojumu logs aizveras ārpus tā; par mērķi ziņo tikai pozīcijā.
+- Komandu 3 un 14 nosaukums un komandu 3, 13 un 14 skaidrojumi; pabeigta dalība rāda „Pabeigta”.
+
 ## [0.46.3] – 2026-12-26
 
 Apmācībā palielinājums un panoramēšana notiek attēla logā. Pēc aizvēršanas atjaunojas kursa izkārtojums. Desmit kļūdu attēliem vienāds laukums ar parakstu virs apakšējās malas.

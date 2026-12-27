@@ -4,6 +4,10 @@
 
 **0.46.3** attēlu palielinājums un kļūdu galerija testa videi.
 
+## 0.47.0
+
+**0.47.0** QR skeneris, apmācības interaktivitāte un Claude funkcionālie punkti darba zarā `claude/project-thread-r9jpnf`. Nav izvietots.
+
 ## 0.46.2
 
 **0.46.2** apmācības pārstrāde un QR galvene. Tikai PR #33 testa vide.

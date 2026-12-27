@@ -81,6 +81,8 @@ const PHONE = { hasTouch: true, isMobile: true };
       await step(lang === 'lv' ? pc : tel, 'lost');
       await step(lang === 'lv' ? tel : pc, 'idle');
       ok(`${lang}: atvienojot otra puse to uzzina`, true);
+      // F17: pēc pārtraukuma telefonā ir sava atjaunošanas poga (atver QR skeneri).
+      if (lang === 'en') ok('en: telefonā ir „Atjaunot savienojumu”', await tel.locator('.qr-preview-button', { hasText: 'Restore the connection' }).count() === 1);
       ok(`${lang}: telefona kamera atbrīvota`, await tel.evaluate(() => window.__sim.streams.every((s) => s.getTracks().every((t) => t.readyState === 'ended'))));
       ok(`${lang}: nav JS kļūdu`, !pc.errs.length && !tel.errs.length, [pc.errs, tel.errs]);
 
@@ -125,6 +127,15 @@ const PHONE = { hasTouch: true, isMobile: true };
       const total = await pc.$eval('#trainTotal', (e) => e.textContent);
       ok('individuāli: telefona attēlā redzētos šāvienus saskaita', total === '19', total);
       await shot(pc, 'pc-train');
+      // F17: telefons atvienojas treniņa laikā; loga poga datorā atver jaunu savienošanu.
+      await tel.locator('.conn button.danger').click();
+      const retry = pc.getByRole('button', { name: 'Atjaunot savienojumu' }).first();
+      await retry.waitFor();
+      await shot(pc, 'pc-train-lost');
+      await retry.click();
+      await pc.waitForSelector('dialog.phone-dlg[open]');
+      ok('dators: „Atjaunot savienojumu” treniņa logā atver telefona savienošanu', true);
+      await pc.locator('dialog.phone-dlg').evaluate((d) => d.close());
 
       // Vadītāja vide: tā pati kamera sagatavošanā. Atvienojot atgriežas datora kamera.
       await L.stop(pc, '#trainStop');

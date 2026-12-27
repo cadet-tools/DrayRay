@@ -64,6 +64,23 @@ Posmi 01–09 ir pirmās pārdodamās versijas saturs; 10–12 to padara pārdod
 
 ## Jāņa prasību reģistrs
 
+### 27.12.2026. · Claude darbs pēc Codex (0.47.0)
+
+Zars `claude/project-thread-r9jpnf`, nav izvietots. Jāņa lēmumi un apstiprinājumi:
+
+| Jāņa prasība (saīsināti) | Stāvoklis |
+|---|---|
+| Iedarbināt QR lasītāju | Zarā, gaida aprobāciju |
+| Mēlītes slīdnis: lēni un vienmērīgi, šāviena posmā neatlaižot līdz galam, ar paziņojumu; dizains nemainās | Zarā, gaida aprobāciju |
+| Elpošanas „Šaut”: nepareizā vietā sarkans ar paziņojumu, viens spiediens ciklā | Zarā, gaida aprobāciju |
+| F01–F24 funkcionālie punkti | Zarā, gaida aprobāciju |
+| Codex apmācības sadaļa | Jānis apstiprināja |
+| 03.d dalībnieka telefons: „Codex sakārtoja dizainu un funkcija arī darbojas” | Jānis apstiprināja šo daļu |
+| 03.e: „anketa ir aizpildāma un sūta vadītājam” | Jānis apstiprināja tikai anketu, ne visu 03.e |
+| Tabula ar visu izdarīto un palaisto garām; plāns tikai zināšanai; neko jaunu no tā nesākt bez Jāņa lēmuma | [Tabula](https://claude.ai/artifact/8D3Vu9kaVmHsVWoQUGjbKd) |
+| Ceļveža sadaļu sakļaušanas poga | Jānis atsauca („to neņem vērā”) |
+
+
 ### V0.46.0 aprobācija — atvērtā funkcionālā daļa (14 F punkti)
 
 Pilns saraksts ar Jāņa sākotnējiem formulējumiem un atvērtajiem statusiem: [14 Claude funkcionālie uzdevumi](DRYRAY_NEATRISINATIE.md#v0460-aprobācija--14-claude-funkcionālie-uzdevumi). F01, F02, F08, F09, F11, F15, F16, F17, F19, F20, F21, F22, F23, F24. Četri punkti (F11, F15, F16, F24) pārklājas ar D punktiem, bet funkcionālā daļa nav pabeigta. 15 D + 14 F − 4 kopīgie = 25 sākotnējie punkti.

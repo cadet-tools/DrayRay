@@ -103,7 +103,11 @@ Vadītāja sākumlapā spied **Sākt nodarbību**. Priekšā ir seši īsi soļi
 
 Vadītāja un individuālā treniņa iestatījumi saglabājas atsevišķi. Nodarbību var sākt arī bez dalībniekiem un pievienot tos vēlāk (ar QR kodu vai ar roku).
 
-Spied **Uz treniņu**. Sēriju var sākt, kad pozīcijā ir apstiprināts dalībnieks; kameru un mērķi pārbauda ar **Tests**. Sērijas laikā katra logā redzams kameras attēls vai, izvēloties **Grafiskais**, zīmēts mērķis. **Pārtraukt visiem** aptur sēriju, pēc tam var **Turpināt** vai **Pabeigt**. Ja dalībnieks atvienojas vai aiziet, sērija apstājas un vadītājs to redz mērķa logā. Ja dalībniekam jāatkārto vingrinājums, to apstiprina vadītājs. Nodarbību beidz ar ikonu augšā pa labi.
+Spied **Uz treniņu**. Sēriju var sākt, kad pozīcijā ir apstiprināts dalībnieks; kameru un mērķi pārbauda ar **Tests**. Sērijas laikā katra logā redzams kameras attēls vai, izvēloties **Grafiskais**, zīmēts mērķis. **Pārtraukt visiem** aptur sēriju, pēc tam var **Turpināt** vai **Pabeigt**. Ja dalībnieks atvienojas vai aiziet, sērija apstājas un vadītājs to redz mērķa logā. Ja dalībniekam jāatkārto vingrinājums, to apstiprina vadītājs. Nodarbību beidz ar pogu **Beigt nodarbību** dalībnieku sagatavošanas lapā pie reģistrācijas. Sērijas un piegājienus var mainīt arī pēc izlozes.
+
+**QR skeneris un savienojums:** telefonā **Skenēt QR kodu** ieslēdz kameru, kamēr skenera logs ir atvērts. Ja savienojums pārtrūkst, spied **Atjaunot savienojumu**.
+
+**Mērķi:** katram šāvējam ir savs mērķa numurs, arī ar vairākām kamerām.
 
 **Telefoni kā kameras:** poga **+ Telefons** rāda QR kodu. Var pievienot vairākus telefonus, katru nosaukt un mērķa loga iestatījumos izvēlēties kameru. Ar daudziem telefoniem vienlaikus tas vēl nav pārbaudīts.
 

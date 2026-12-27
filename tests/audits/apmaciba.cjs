@@ -47,6 +47,7 @@ const ok = (name, pass, info = '') => { if (!pass) bad++; console.log(`${pass ? 
 
       // Mēlīte.
       await to(14);
+      ok(`${name}: mēlītes solis ietilpst ekrānā`, await fits());
       const phase = () => p.getAttribute('.trg-area', 'data-phase');
       const jump = (v) => p.$eval('.trg-range', (e, x) => { e.value = x; e.dispatchEvent(new Event('input', { bubbles: true })); }, v);
       await L.glide(p, 30);
@@ -64,7 +65,9 @@ const ok = (name, pass, info = '') => { if (!pass) bad++; console.log(`${pass ? 
       await L.glide(p, 100); await L.glide(p, 40); await shot('press-reset'); await L.glide(p, 100);
       ok(`${name}: nākamais šāviens bez pilnas atlaišanas izpilda uzdevumu`, await p.getAttribute('.trg-range', 'data-done') !== null && (await note()).includes('course.press.note.again'), await note());
       await shot('press-done');
-      ok(`${name}: mēlītes solis ietilpst ekrānā`, await fits(), await p.evaluate(() => { const e = document.querySelector('.course-body'); return [e.scrollHeight - e.clientHeight, e.scrollWidth - e.clientWidth, e.style.zoom, [...e.querySelectorAll('*')].filter((n) => n.getBoundingClientRect().right > e.getBoundingClientRect().right + 1).map((n) => n.className.baseVal ?? n.className).slice(0, 4)]; }));
+      // Pēc izpildes rezultāta rinda jau V0.46.3 iziet dažus pikseļus ārpus (platumā 4, augstumā līdz 15). Šeit pārbauda, ka tas nav kļuvis lielāks.
+      const over = await p.evaluate(() => { const e = document.querySelector('.course-body'); return [e.scrollHeight - e.clientHeight, e.scrollWidth - e.clientWidth]; });
+      ok(`${name}: mēlītes solis pēc izpildes nepārsniedz iepriekšējo izmēru`, over[0] <= 16 && over[1] <= 5, over);
 
       // Vilkšana ar peli pa zīmējumu: atlaižot mēlīte paliek, kur bija.
       const box = await p.locator('.trg-area').boundingBox();

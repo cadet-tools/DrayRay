@@ -147,3 +147,7 @@ Pēc tam, secībā:
 5. 04. posms (Google konts; vajag Jāņa OAuth klientu) un tālāk pēc [plāna](DRYRAY_PLANS.md).
 
 Claude projekta iekšējie dokumenti (tikai Jāņa claude.ai kontā, Codex tos neredz): [0.45.0 atskaite](https://claude.ai/artifact/PDoEAthTVD27smxHN2hbE6), [stāvokļa audits](https://claude.ai/artifact/1XFAWFZ2BCfnqZEgXrBUcL), [inventarizācija](https://claude.ai/artifact/UKGR287Nb3p3vFCK5z5N6g). Būtiskais no tiem ir šajā repozitorijā.
+
+## 9. Claude turpinājums (27.12.2026., 0.47.0)
+
+Zars `claude/project-thread-r9jpnf` no `ae790f5` (V0.46.3; atjaunošanas zars `atjaunosana-v0.46.3`). Codex dizains saglabāts. Izdarīts: F01, F02, F08, F09, F11, F15–F17, F19–F24, elpošanas poga. Nav izvietots, PR nav atvērts; testa vidi un PR #33 maina tikai ar Jāņa atļauju. Nākamo darbu izvēlas Jānis no [tabulas](https://claude.ai/artifact/8D3Vu9kaVmHsVWoQUGjbKd).

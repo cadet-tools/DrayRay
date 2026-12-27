@@ -68,6 +68,10 @@ Lieto Python pakotnes `opencv-python` un Pillow. Projektā to nav, lietotājs t�
 
 `app/src/connect/vendor/qrcode.js` ir [qrcode-generator](https://www.npmjs.com/package/qrcode-generator) 2.0.4 (`dist/qrcode.mjs`), © 2009 Kazuhiko Arase, MIT licence (teksts faila sākumā). „QR Code” ir DENSO WAVE reģistrēta preču zīme.
 
+## QR koda lasītāja bibliotēka
+
+`app/src/connect/vendor/jsqr.js` ir [jsQR](https://www.npmjs.com/package/jsqr) 1.4.0 (`dist/jsQR.js`, ietīts kā ES modulis), © Cosmo Wolfe, Apache-2.0 licence (teksts `jsQR-LICENSE.txt`). Vajadzīga, jo iPhone pārlūkā nav iebūvēta QR lasītāja. Attēlu apstrādā tikai ierīcē.
+
 ## Starpnieks
 
 Savienošanai lieto Google Apps Script tīmekļa lietotni `https://script.google.com` ([starpnieks](../starpnieks/README.md)) un publisko STUN serveri `stun.l.google.com`.

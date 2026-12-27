@@ -152,6 +152,7 @@ export class SoloView {
     note.className = `status ${error || problem ? 'bad' : paused ? 'warn' : 'live'}`;
     put(note, error || problem || (paused ? 'status.paused' : shooter.state === 'countdown' ? 'status.countdown' : 'status.live'));
     el('trainRetry').classList.toggle('hidden', !error);
+    put(el('trainRetry'), error === 'cam.lostPhone' ? 'conn.restore' : 'cam.retry');
   }
 
   _renderResult(shooter, scored) {

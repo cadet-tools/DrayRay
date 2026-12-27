@@ -342,7 +342,7 @@ export class CameraController {
     this.markers = [];
     this._markerSmooth.clear();
     this.manualLocked = false;
-    this.error = 'cam.lost';
+    this.error = isPhoneCamera(this.requestedDeviceId) ? 'cam.lostPhone' : 'cam.lost';
     if (this.onChange) this.onChange(this);
   }
 

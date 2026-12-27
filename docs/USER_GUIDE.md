@@ -107,7 +107,11 @@ Leader and individual training settings are kept separately. A lesson can be sta
 
 ![Lesson preparation](ekranuznemumi/0.20_nodarbiba_en.jpg)
 
-Press **Go to training**. A series can be started when the position has a confirmed participant; use **Test** to check the camera and the target. During a series each window shows the camera picture or, with **Graphic**, a drawn target. **Stop all** stops the series, then you can **Resume** or **Finish**. If a participant disconnects or leaves, the series stops and the leader sees it in the target window. A repeated exercise needs the leader’s permission. End the lesson with the icon at the top right.
+Press **Go to training**. A series can be started when the position has a confirmed participant; use **Test** to check the camera and the target. During a series each window shows the camera picture or, with **Graphic**, a drawn target. **Stop all** stops the series, then you can **Resume** or **Finish**. If a participant disconnects or leaves, the series stops and the leader sees it in the target window. A repeated exercise needs the leader’s permission. End the lesson with **End the lesson** on the participant preparation page, next to registration. Series and attempts can still be changed after the draw.
+
+**QR scanner and connection:** on a phone **Scan QR code** switches the camera on only while the scanner window is open. If the connection drops, press **Restore the connection**.
+
+**Targets:** every shooter has a target number of their own, also with several cameras.
 
 **Phones as cameras:** the **+ Phone** button shows a QR code. You can add several phones, name each one and pick the camera in a target window’s settings. Many phones at once have not been tested yet.
 
