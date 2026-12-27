@@ -294,7 +294,7 @@ export class Menu {
   _renderRoster() {
     const s = this.state;
     const slots = assignCameraSlots(s.shooterCount, s.cameraCount);
-    const targets = assignTargets(slots.map((x) => s.deviceIds[x] || `slot-${x}`), TARGET_CONFIG.targets.length);
+    const targets = assignTargets(s.shooterCount, TARGET_CONFIG.targets.length, s.windowTargets);
     el('assignPreview').replaceChildren(...slots.map((slot, i) => {
       const item = document.createElement('li');
       item.className = 'assign-item';

@@ -50,7 +50,7 @@ async function check(browser, width, height, lang) {
     await p.click('.qr-preview-button');
     await p.waitForSelector('.qr-preview[open]');
     await shot('qr');
-    assert.equal(await p.locator('.qr-preview video').count(),0);
+    assert.equal(await p.locator('.qr-preview video').count(),1);
     await p.emulateMedia({reducedMotion:'no-preference'});
     assert(await p.locator('.qr-beam').evaluate(n=>{
       const anim=n.getAnimations({subtree:true});
@@ -134,7 +134,7 @@ async function check(browser, width, height, lang) {
           await p.waitForTimeout(200);
           assert.deepEqual(await layout(),before,key+' close zoom');
           await shot('restored');
-          await p.locator('.trg-range').evaluate(n=>{n.value='68';n.dispatchEvent(new Event('input',{bubbles:true}));});
+          await L.glide(p,68);
           await shot('interactive');
           assert(await p.locator('.trg-area[data-phase=wall] .phase-ring.two').evaluate(n=>getComputedStyle(n).opacity==='1'));
         }

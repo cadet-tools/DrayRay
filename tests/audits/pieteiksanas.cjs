@@ -46,9 +46,7 @@ const PHONE = { hasTouch: true, isMobile: true };
       await p.locator('.lesson-slides img').evaluateAll(imgs => Promise.all(imgs.map(img => img.decode())));
     }
       if (await p.locator('.trg-range').count()) {
-        const move = (v) => p.$eval('.trg-range', (e, x) => { e.value = x; e.dispatchEvent(new Event('input', { bubbles: true })); }, v);
-        await move('60'); await p.waitForTimeout(900); await move('100');
-        await p.waitForSelector('.trg-range[data-done]');
+        await L.squeeze(p);
       }
       for (const b of await p.locator('.course-option[data-ok="1"]').all()) await b.click();
       for (const b of await p.locator('button.course-item').all()) await b.click();

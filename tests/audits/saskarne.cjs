@@ -93,8 +93,8 @@ const G = {
     await p.click('.details-toggle >> nth=0');
     ok('detaļas rāda kameru un kodus', /10 \/ 20 \/ 30 \/ 40/.test(await p.$eval('.details', (e) => e.innerText)));
     await p.click('.trace-toggle >> nth=0'); ok('kustības līnijas var izslēgt', await text(p, '.trace-toggle') === 'Izslēgtas');
-    await p.selectOption('.target-select >> nth=0', '2'); await p.waitForTimeout(600);
-    ok('mērķa maiņa darbojas', /90 \/ 100/.test(await text(p, '.codes')), await text(p, '.codes'));
+    // Četri logi, četri mērķi: citu šāvēju mērķus izvēlēties nevar.
+    ok('aizņemts mērķis nav pieejams citam šāvējam', await p.$eval('.target-select', (e) => [...e.options].map((o) => o.disabled).join()) === 'false,true,true,true');
     await p.context().close();
 
     const q = await open(b); await go(q, 1); await phases(q, '^Gatavs');
@@ -105,6 +105,10 @@ const G = {
     await q.click('.arm-toggle'); await q.waitForTimeout(300); await shot(q);
     ok('tests skaita atsevišķi un to pasaka', await text(q, '.phase') === 'Tests · 1 šāviens' && /netiek skaitīti/.test(await text(q, '#appStatus')), [await text(q, '.phase'), await text(q, '#appStatus')]);
     await q.click('.arm-toggle');
+    await q.click('.details-toggle >> nth=0');
+    await q.selectOption('.target-select >> nth=0', '2'); await q.waitForTimeout(600);
+    ok('mērķa maiņa uz brīvu mērķi darbojas', /90 \/ 100/.test(await text(q, '.codes')), await text(q, '.codes'));
+    await q.selectOption('.target-select >> nth=0', '0'); await q.click('.details-toggle >> nth=0'); await phases(q, '^Gatavs');
     ok('pēc testa rezultāts ir tukšs', await text(q, '.s-shots') === '0 / 5' && await text(q, '.s-total') === '0');
     noErrors(q);
   },

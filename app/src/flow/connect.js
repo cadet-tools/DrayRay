@@ -10,7 +10,8 @@ import { guestPair, hostPair, newSecret } from '../connect/pairing.js';
 import { createLink } from '../connect/link.js';
 import { button, deviceId, fullscreenButton, qr, status, text, summary } from './connectUi.js';
 import { boardView, hasBoard, onBoardChange, takeBoardCode } from './boards.js';
-import { hasParticipant, onParticipantChange, participantView, takeRegisterCode } from './participant.js';
+import { scannerButton } from './scanner.js';
+import { hasParticipant, leaveCodeScreens, onParticipantChange, participantView, takeRegisterCode } from './participant.js';
 
 const CODE = /^#\/savienot\/([A-Za-z0-9_-]{43})$/;
 const ERRORS = { gone: 'conn.errCode', used: 'conn.errCode', 'bad-code': 'conn.errCode', timeout: 'conn.errTimeout', rejected: 'conn.errRejected', 'direct-failed': 'conn.errDirect', camera: 'conn.errCamera' };
@@ -110,10 +111,12 @@ const set = (next, problem = '') => { step = next; error = problem; changed(); }
 
 export function takeCode() {
   // Dalībnieka tāfeles QR: kamera šai lapā tad nav vajadzīga.
-  if (takeRegisterCode() || takeBoardCode()) { release(); code = null; step = 'idle'; return; }
+  if (takeRegisterCode()) { release(); code = null; step = 'idle'; return; }
+  if (takeBoardCode()) { leaveCodeScreens(); release(); code = null; step = 'idle'; return; }
   const m = location.hash.match(CODE);
   if (!m) return;
   history.replaceState(history.state, '', '#/savienot');
+  leaveCodeScreens();
   release();
   [, code] = m;
   step = 'idle'; error = '';
@@ -241,7 +244,7 @@ export function connectView() {
 
   if (guest) {
     if (['connecting', 'waitApprove', 'connected'].includes(step)) return box(phoneStage());
-    return box(failed, code ? button('conn.join', join, 'go') : text('conn.howPhone'), text('conn.privacy', 'small'));
+    return box(failed, code ? button('conn.join', join, 'go') : text('conn.howPhone'), code ? null : scannerButton(), text('conn.privacy', 'small'));
   }
   return box(...computerNodes(failed, true));
 }

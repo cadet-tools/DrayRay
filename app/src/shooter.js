@@ -348,9 +348,15 @@ export class Shooter {
     this.root.querySelector('.phone-add').classList.toggle('hidden', !this.cameraChoice.addPhone);
   }
 
+  // Vadītāja izvēle. Aizņemtu mērķi nepaņem.
   changeTarget(idx) {
-    if (this.isActive) { this.targetSelect.value = String(this.targetIndex); return; }
+    if (this.isActive || this.targetOwner?.(idx)) { this.targetSelect.value = String(this.targetIndex); return; }
+    this.setTarget(idx);
+  }
+
+  setTarget(idx) {
     this.targetIndex = idx;
+    this.targetSelect.value = String(idx);
     this.target = TARGET_CONFIG.targets[idx];
     this._recalibrate();
     this._updateSub();
@@ -458,6 +464,12 @@ export class Shooter {
         this.H = targetHomographyFromCorners(this.calPts, this._aspect);
         this.Hinv = invert3x3(this.H);
         this.state = STATE.READY;
+        // Divi logi nedrīkst skaitīt trāpījumus no viena laukuma.
+        if (this.sharesArea?.()) {
+          this.H = null; this.Hinv = null; this.calPts = [];
+          this.state = STATE.IDLE;
+          toast('toast.targetTaken', 'warn');
+        }
       } catch (_) {
         this.calPts = [];
         this.state = STATE.IDLE;

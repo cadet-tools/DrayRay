@@ -3,6 +3,7 @@
 import { icon } from '../dom.js';
 import { put, putAttr } from '../i18n.js';
 import { h } from '../shell/dom.js';
+import { toast } from '../ui.js';
 import * as art from './art.js';
 
 const line = (tag, key, params, attrs = {}) => { const n = h(tag, attrs); put(n, key, params); return n; };
@@ -12,6 +13,12 @@ const kicker = (key, params) => line('p', key, params, { class: 'course-kicker' 
 const title = (key) => line('h2', key);
 const card = (...nodes) => h('div', { class: 'course-card' }, ...nodes);
 const count = (i) => Array.from({ length: i }, (_, k) => k + 1);
+
+// Vingrinājuma paziņojums: redzams tikai jaunākais, lai tie nekrājas virs zīmējuma.
+function notify(key, kind) {
+  document.querySelectorAll('#toasts .toast[data-key^="course."]').forEach((n) => n.remove());
+  toast(key, kind);
+}
 
 // Pogu grupa ar atbildi: pareizo iezīmē zaļu, nepareizo sarkanu.
 function choice(options, correct, note, cls = '') {
@@ -179,46 +186,57 @@ function eye() {
     line('p', 'course.eye.rule', {}, { class: 'strong' })];
 }
 
-// Elpošana: punkts iet pa līkni, pauzē lēnāk; jānospiež, kad tas ir sarkanajā posmā.
+// Elpošana: punkts iet pa līkni, pauzē lēnāk. „Šaut” drīkst nospiest vienreiz katrā ciklā (ciklu nosaka
+// bumbiņa); ārpus pauzes diagramma uz mirkli kļūst sarkana. Katru reizi paziņojums ar skaidrojumu.
+const PAUSE_FROM = 196, PAUSE_TO = 262, FLASH_MS = 1200;
 function breathing() {
   const picture = fill(art.breath(), 'breath');
   const result = h('p', { class: 'course-result', role: 'status' });
   const fire = line('button', 'course.breath.fire', {}, { type: 'button', class: 'course-do' });
   const dot = picture.querySelector('.b-dot'), path = picture.querySelector('.b-wave');
-  let x = 0, last = 0, tries = 0, hits = 0, running = false;
+  let x = 0, last = 0, tries = 0, hits = 0, running = false, flash = 0;
   const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
   const at = (want) => {
     let lo = 0, hi = path.getTotalLength();
     for (let i = 0; i < 18; i++) { const mid = (lo + hi) / 2; if (path.getPointAtLength(mid).x < want) lo = mid; else hi = mid; }
     return path.getPointAtLength(lo);
   };
-  const paused = () => x >= 196 && x <= 262;
+  const paused = () => x >= PAUSE_FROM && x <= PAUSE_TO;
   const frame = (now) => {
     if (!dot.isConnected) { running = false; return; }
-    x += ((now - last) / 1000) * (paused() ? 34 : 62);
+    x += (Math.max(0, now - last) / 1000) * (paused() ? 34 : 62);
     last = now;
-    if (x > 356) x = 4;
+    if (x > 356) { x = 4; fire.disabled = false; picture.classList.remove('hit'); }
     const p = at(x);
     dot.setAttribute('transform', `translate(${p.x - 229} ${p.y - art.BREATH_PAUSE_Y})`);
+    picture.dataset.zone = paused() ? 'pause' : x < PAUSE_FROM ? 'early' : 'late';
     requestAnimationFrame(frame);
   };
-  const start = () => {
-    if (running || still) return;
+  // Ar samazinātu kustību bumbiņa nesāk pati, bet sāk pēc paša nospiediena.
+  const start = (asked = false) => {
+    if (running || (still && !asked)) return;
     running = true;
     last = performance.now();
     requestAnimationFrame(frame);
   };
   fire.addEventListener('click', () => {
-    if (!running) { start(); return; }
+    if (!running) { start(true); return; }
+    const ok = paused(), zone = ok ? 'hit' : x < PAUSE_FROM ? 'early' : 'late';
     tries += 1;
-    if (paused()) hits += 1;
-    put(result, paused() ? 'course.breath.hit' : 'course.breath.miss', { n: hits, of: tries });
+    if (ok) hits += 1;
+    fire.disabled = true;
+    clearTimeout(flash);
+    picture.classList.remove('hit', 'miss');
+    picture.classList.add(ok ? 'hit' : 'miss');
+    if (!ok) flash = setTimeout(() => picture.classList.remove('miss'), FLASH_MS);
+    put(result, ok ? 'course.breath.hit' : 'course.breath.miss', { n: hits, of: tries });
+    notify(`course.breath.note.${zone}`, ok ? 'ok' : 'bad');
   });
   const legend = h('div', { class: 'course-grid' }, ...count(4).map((n) => h('p', { class: 'course-item' }, h('b', { class: 'ring' }, String(n)), line('span', `course.breath.${n}`))));
   const nodes = [kicker('course.pbp', { n: 3 }), title('course.breath.title'), picture,
     h('p', { class: 'course-legend' }, line('span', 'course.breath.easy', {}, { class: 'easy' }), line('span', 'course.breath.max', {}, { class: 'max' })),
     legend, fire, result];
-  nodes.start = start;
+  nodes.start = () => start();
   return nodes;
 }
 
@@ -231,47 +249,82 @@ function placement() {
   return [kicker('course.pbp', { n: 4 }), title('course.finger.title'), ...choice(options, 1, (i) => (i === 1 ? 'course.right' : 'course.wrong'), 'rows'), line('p', 'course.finger.lever', {}, { class: 'hint' })];
 }
 
-// Mēlīte, ko var kustināt: vispirms izspiež brīvgājienu (1), tad lēni spiež šāviena fāzi (2), līdz šāviens.
-// Kustina ar pirkstu uz zīmējuma vai ar slīdni. Atlaista mēlīte atgriežas sākumā.
-const BREAK = 100, WALL = 35, SLOW_MS = 700;
+// Mēlīte, ko var kustināt: izspiež brīvgājienu (1), tad lēni un vienmērīgi spiež šāviena fāzi (2), līdz šāviens.
+// Pēc šāviena atlaiž tikai līdz 2. fāzes sākumam un spiež vēlreiz; uzdevums izpildīts, kad tā izdarīts nākamais
+// šāviens. Mēlīte pati neatgriežas: lietotājs to kustina ar pirkstu uz zīmējuma vai ar slīdni.
+const BREAK = 100, WALL = 35;
+const RESET = WALL + 10;   // līdz šejienei atlaiž, lai varētu spiest nākamo šāvienu
+const LOOSE = WALL - 5;    // zem šī: atlaists līdz galam
+const PRESS_MS = 900;      // ātrāk par šo no 2. fāzes sākuma līdz šāvienam ir rāviens
+const SPAN_MS = 150, JUMP = 22, HASTY = 12; // kustība 2. fāzē pēdējās 150 ms: rāviens / brīdinājums
 function press() {
   const picture = frame('press');
+  picture.querySelector('img').draggable = false; // citādi peles vilkšana sāk attēla pārvilkšanu
   for (const stage of ['one', 'two']) picture.firstChild.append(h('i', { class: 'phase-ring ' + stage }));
   const range = h('input', { type: 'range', min: '0', max: String(BREAK), value: '0', class: 'trg-range', 'data-need': '1' });
   putAttr(range, 'aria-label', 'course.press.slider');
   const result = h('div', { class: 'course-result', role: 'status' });
   const area = h('div', { class: 'trg-area' }, picture);
-  let wallAt = 0, spent = false;
+  let value = 0, wallAt = 0, spent = false, streak = 0, moves = [];
   const phase = (name) => {
     if (area.dataset.phase === name) return;
     area.dataset.phase = name;
     result.replaceChildren();
     if (name !== 'idle') result.append(line('span', `course.press.${name}`));
   };
-  const move = (value) => {
-    const v = Math.max(0, Math.min(BREAK, value));
-    if (spent && v > 0) return;
+  // Cik mēlīte pēdējās SPAN_MS pavirzījusies pa 2. fāzi (brīvgājienu drīkst izspiest ātri).
+  const speed = (now, from, to) => {
+    moves = moves.filter((m) => now - m.at <= SPAN_MS);
+    moves.push({ at: now, by: Math.max(0, to - Math.max(from, WALL)) });
+    return moves.reduce((sum, m) => sum + m.by, 0);
+  };
+  const move = (to) => {
+    const v = Math.max(0, Math.min(BREAK, to)), from = value, now = performance.now();
+    if (v === from) return;
+    value = v;
     range.value = String(v);
-    if (v === 0) { wallAt = 0; spent = false; phase('idle'); return; }
+    if (v < LOOSE) {
+      if (streak && from >= LOOSE) { streak = 0; notify('course.press.note.far', 'warn'); }
+      spent = false; wallAt = 0; moves = [];
+      phase(v === 0 ? 'idle' : 'slack');
+      return;
+    }
+    if (spent) {
+      if (v <= RESET && v < from) {
+        spent = false; wallAt = 0; moves = [];
+        phase('reset');
+        if (streak) notify('course.press.note.reset', 'ok');
+      }
+      return;
+    }
     if (v < WALL) { wallAt = 0; phase('slack'); return; }
-    if (!wallAt) wallAt = performance.now();
-    if (v < BREAK) { phase('wall'); return; }
+    // Atpakaļ 2. fāzē nav spiediens: laiku sāk skaitīt no nākamās kustības uz priekšu.
+    if (v < from) { wallAt = 0; moves = []; if (area.dataset.phase !== 'reset') phase('wall'); return; }
+    if (!wallAt) wallAt = now;
+    const fast = speed(now, from, v);
+    if (fast > JUMP || (v === BREAK && now - wallAt < PRESS_MS)) {
+      spent = true; streak = 0;
+      phase('jerk');
+      notify('course.press.note.jerk', 'bad');
+      return;
+    }
+    if (v < BREAK) { phase(fast > HASTY ? 'hasty' : 'wall'); return; }
     spent = true;
-    if (performance.now() - wallAt < SLOW_MS) { phase('jerk'); return; }
+    streak += 1;
     phase('shot');
+    notify(streak === 1 ? 'course.press.note.shot' : 'course.press.note.again', 'ok');
+    if (streak < 2) return;
     range.dataset.done = '1';
     range.dispatchEvent(new CustomEvent('course-done', { bubbles: true }));
   };
-  const release = () => { spent = false; const keep = area.dataset.phase; move(0); if (['shot', 'jerk'].includes(keep)) { area.dataset.phase = keep; put(result, `course.press.${keep}`); } };
   range.addEventListener('input', () => move(Number(range.value)));
-  range.addEventListener('change', release);
   let from = null, dragged = false;
   area.addEventListener('click', e => {
     if (dragged && e.detail) e.stopPropagation();
   }, true);
-  area.addEventListener('pointerdown', (e) => { dragged = false; from = { x: e.clientX, v: Number(range.value) }; e.target.setPointerCapture(e.pointerId); spent = false; });
+  area.addEventListener('pointerdown', (e) => { dragged = false; from = { x: e.clientX, v: value }; e.target.setPointerCapture(e.pointerId); });
   area.addEventListener('pointermove', (e) => { if (from && Math.abs(e.clientX - from.x) > 4) dragged = true; if (from && dragged) move(from.v + ((e.clientX - from.x) / (area.clientWidth * 0.5)) * BREAK); });
-  for (const type of ['pointerup', 'pointercancel']) area.addEventListener(type, () => { if (from) { from = null; release(); } });
+  for (const type of ['pointerup', 'pointercancel']) area.addEventListener(type, () => { from = null; });
   phase('idle');
   return [kicker('course.pbp', { n: 4 }), title('course.press.title'), line('p', 'course.press.text'), area, range,
     h('p', { class: 'course-legend trg-legend' }, line('span', 'course.press.slack'), line('span', 'course.press.fire')), result];

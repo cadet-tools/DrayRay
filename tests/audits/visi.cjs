@@ -32,6 +32,9 @@ const JOBS = [
   // Divas valodas ar pilnu nodarbības gaitu un sērijām: ap 4 min.
   { cmd: `pieteiksanas.cjs ${PORT}`, limit: 420000 },
   { cmd: `ekrans.cjs ${PORT}` },
+  { cmd: `merki.cjs ${PORT}` },
+  { cmd: `skeneris.cjs ${PORT}` },
+  { cmd: `apmaciba.cjs ${PORT}`, limit: 420000 },
   { cmd: `aprobacija.cjs ${PORT}`, limit: 420000 },
   // Uztveršanas etalons: tie paši kadri, tie paši notikumi.
   { cmd: `dzinejs.cjs ${PORT}` },

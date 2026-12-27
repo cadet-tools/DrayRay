@@ -7,7 +7,10 @@ import { OpenCVArucoReader, opencvState } from './aruco-opencv.js';
 import { Shooter } from './shooter.js';
 import { audio } from './audio.js';
 import { runAutoCalibration } from './autoCalib.js';
+import { applyHomography } from './homography.js';
 import { assignCameraSlots, assignTargets, usedCameraCount } from './assign.js';
+
+const CLAIM_MS = 1500; // cik ilgi gaida savu mērķi, pirms paņem citu brīvu
 
 export class Session {
   constructor(setup) {
@@ -138,11 +141,7 @@ export class Session {
       }
     }
     shooter.camera = cam;
-    // Vienā kamerā diviem logiem nedrīkst būt viens mērķis.
-    const taken = new Set(this.shooters.filter((s) => s !== shooter && s.camera === cam).map((s) => s.targetIndex));
-    const free = TARGET_CONFIG.targets.findIndex((_, i) => !taken.has(i));
-    if (taken.has(shooter.targetIndex) && free >= 0) { shooter.targetSelect.value = String(free); shooter.changeTarget(free); }
-    else shooter._recalibrate();
+    shooter._recalibrate();
     shooter._updateSub();
     if (!this.shooters.some((s) => s.camera === old)) {
       old.stop();
@@ -276,13 +275,12 @@ export class Session {
 
     const slots = assignCameraSlots(this.setup.shooterCount, this.setup.cameraCount);
     const cams = slots.map((slot) => this.cameraBySlot[slot]);
-    const targets = assignTargets(cams, TARGET_CONFIG.targets.length);
+    const targets = assignTargets(this.setup.shooterCount, TARGET_CONFIG.targets.length, this.setup.windowTargets);
 
     for (let i = 0; i < this.setup.shooterCount; i++) {
       const camera = cams[i];
-      // Drošais risinājums: katram šāvējam uz vienas kameras savs UNIKĀLS mērķis
-      // (Mērķis 1/2/3/4). Lietotājs katram logam var mainīt mērķi.
-      const target = TARGET_CONFIG.targets[this.setup.windowTargets?.[i] ?? targets[i]];
+      // Katram šāvējam savs mērķis visā treniņā, arī ar vairākām kamerām. Vadītājs var mainīt uz brīvu.
+      const target = TARGET_CONFIG.targets[targets[i]];
 
       const shooter = new Shooter({
         index: i + 1,
@@ -296,7 +294,9 @@ export class Session {
         onRetryCamera: (cam) => this.retryCamera(cam)
       });
       if (this.setup.blockedBy) shooter.blockedBy = () => this.setup.blockedBy(shooter);
-      shooter.onWindowChoice = (key, value) => this.setup.onWindow?.(i, key, value);
+      shooter.onWindowChoice = (key, value) => { this.setup.onWindow?.(i, key, value); this._markTargets(); };
+      shooter.targetOwner = (index) => this.shooters.find((s) => s !== shooter && s.targetIndex === index) || null;
+      shooter.sharesArea = () => this._sharesArea(shooter);
       const mode = this.setup.windowModes?.[i];
       if (mode && mode !== shooter.mode) shooter.toggleMode();
       shooter.cameraChoice = {
@@ -310,6 +310,56 @@ export class Session {
       };
       this.shooters.push(shooter);
       grid.appendChild(shooter.root);
+    }
+    this._markTargets();
+  }
+
+  // Aizņemtu mērķi citā logā izvēlēties nevar.
+  _markTargets() {
+    for (const s of this.shooters) {
+      [...s.targetSelect.options].forEach((o) => {
+        const taken = !!s.targetOwner(Number(o.value));
+        o.disabled = taken;
+        put(o, taken ? 'target.taken' : 'target.n', { n: Number(o.value) + 1 });
+      });
+      s.targetSelect.value = String(s.targetIndex);
+    }
+  }
+
+  // Manuālā noteikšana: vai šī loga laukums tajā pašā kamerā pārklāj cita loga mērķi.
+  _sharesArea(shooter) {
+    const corners = (s) => [[0, 0], [1, 0], [1, s._aspect], [0, s._aspect]].map(([u, v]) => applyHomography(s.Hinv, u, v));
+    const middle = (s) => applyHomography(s.Hinv, 0.5, s._aspect / 2);
+    const inside = (p, q) => q.reduce((odd, a, i) => {
+      const b = q[(i + 1) % q.length];
+      return (a.y > p.y) !== (b.y > p.y) && p.x < ((b.x - a.x) * (p.y - a.y)) / (b.y - a.y) + a.x ? !odd : odd;
+    }, false);
+    return this.shooters.some((s) => s !== shooter && s.Hinv && s.camera.deviceId === shooter.camera.deviceId &&
+      (inside(middle(shooter), corners(s)) || inside(middle(s), corners(shooter))));
+  }
+
+  // Automātiska mērķa paņemšana: ja loga mērķis kamerā nav redzams, bet ir redzams cits, ko neviens nelieto,
+  // logs to paņem. Ja redzamais pieder logam, kura kamera to neredz, abi mērķus samaina. Jau noteiktu
+  // (kalibrētu) mērķi neaiztiek.
+  _claimTargets(now = performance.now()) {
+    const ids = (i) => Object.values(TARGET_CONFIG.targets[i].ids);
+    const sees = (s, i, need) => s.camera.ready && ids(i).filter((id) => s.camera.markers.some((m) => m.id === id)).length >= need;
+    const free = (s) => s.mode === 'auto' && !s.H && !s.isActive && s.camera.ready;
+    for (const s of this.shooters) {
+      if (!free(s) || sees(s, s.targetIndex, 2)) { s.searchSince = null; continue; }
+      s.searchSince ??= now;
+      if (now - s.searchSince < CLAIM_MS) continue;
+      const next = TARGET_CONFIG.targets.findIndex((_, i) => {
+        if (i === s.targetIndex || !sees(s, i, 4)) return false;
+        const owner = s.targetOwner(i);
+        return !owner || (free(owner) && !sees(owner, i, 2));
+      });
+      if (next < 0) continue;
+      const owner = s.targetOwner(next);
+      if (owner) owner.setTarget(s.targetIndex);
+      s.setTarget(next);
+      s.searchSince = null;
+      this._markTargets();
     }
   }
 
@@ -528,6 +578,7 @@ export class Session {
       }
     }
 
+    this._claimTargets();
     for (const s of this.shooters) s.update();
 
     // Mērķis atrasts vai pazudis: statusu atjauno tikai tad, ja kāds stāvoklis mainījies.

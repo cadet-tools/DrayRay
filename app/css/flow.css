@@ -1251,6 +1251,7 @@ html.phone #roleLink{display:none}
 .trg-area[data-phase=shot] .trg-flash{opacity:1}
 .trg-area[data-phase=shot]{border-color:var(--go)}
 .trg-area[data-phase=jerk]{border-color:#ff3b30}
+.trg-area[data-phase=hasty]{border-color:var(--warn)}
 .trg-area[data-phase=slack] .trg-no.one,.trg-area[data-phase=wall] .trg-no.two,.trg-area[data-phase=shot] .trg-no.two{fill:#35c486;font-size:28px}
 .trg-range{width:100%;max-width:460px;min-height:44px;margin:0 auto;accent-color:var(--brand)}
 /* Sagatavošana pa posmiem. */
@@ -1333,8 +1334,21 @@ html.phone .phone-extra{flex-flow:column;gap:4px;padding-top:10px}
 .qr-preview-button{gap:10px;flex-wrap:wrap}
 .qr-preview[open]{position:fixed;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:12px;width:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:max(12px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));background:var(--bg);color:var(--ink);border:0}
 .qr-preview header{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.qr-preview .wip{justify-self:center}
-.qr-stage{display:grid;place-items:center;container-type:size;background:radial-gradient(ellipse,var(--surface-2),#070909 72%);overflow:hidden}
+.qr-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.qr-foot{display:grid;justify-items:center;gap:8px;text-align:center}
+.qr-foot :is(p,small){margin:0;max-width:520px}
+.qr-note{min-height:2.8em;display:grid;align-items:center;font-weight:600}
+.qr-preview.bad .qr-note{color:var(--bad)}
+.qr-preview.bad .qr-beam{display:none}
+.qr-foot small{color:var(--muted)}
+.qr-retry[hidden]{display:none}
+/* Zems, plats ekrāns: kamera pa kreisi, paskaidrojums pa labi. */
+@media(max-height:500px) and (orientation:landscape){
+  .qr-preview[open]{grid-template:auto minmax(0,1fr) / minmax(0,3fr) minmax(0,2fr)}
+  .qr-preview header{grid-column:1 / -1}
+  .qr-preview .qr-foot{align-content:center}
+}
+.qr-stage{position:relative;display:grid;place-items:center;container-type:size;background:radial-gradient(ellipse,var(--surface-2),#070909 72%);overflow:hidden}
 .qr-frame{position:relative;width:min(88cqw,90cqh,460px);aspect-ratio:1;border:1px solid var(--line-2);border-radius:16px;overflow:hidden;box-shadow:0 0 0 100vmax #0006}
 .qr-frame::after{content:"";position:absolute;inset:0;border:3px solid var(--ink);border-radius:inherit;mask:linear-gradient(90deg,#000 14%,transparent 14% 86%,#000 86%),linear-gradient(#000 14%,transparent 14% 86%,#000 86%);mask-composite:intersect}
 .qr-beam{position:absolute;inset:8% 5% auto;height:3px;background:#ff362f;box-shadow:0 0 10px var(--brand);animation:qr-sweep 4.4s ease-in-out infinite}
@@ -1382,7 +1396,6 @@ html.phone .phone-extra{flex-flow:column;gap:4px;padding-top:10px}
   .details:modal{gap:8px;padding:12px}
   .details:modal .field{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}
 }
-.qr-preview-button .wip{color:var(--bg);background:var(--warn)}
 .conn .qr-preview-button{width:min(100%,420px);min-height:48px}
 @media(min-width:800px){.study:has(.course-command){max-width:880px}}
 @media(max-height:500px){.study .trg-area{min-height:124px}}
@@ -1435,7 +1448,7 @@ html.phone .phone-extra{flex-flow:column;gap:4px;padding-top:10px}
 .phase-ring{pointer-events:none;position:absolute;width:4.7%;aspect-ratio:1;border:2px solid currentColor;border-radius:50%;box-shadow:0 0 12px 4px currentColor;transform:translate(-50%,-50%);opacity:0}
 .phase-ring.one{left:48%;top:50.8%;color:#57e4ff}
 .phase-ring.two{left:55.5%;top:55%;color:#ff8266}
-[data-phase=slack] .one,[data-phase=wall] .two,[data-phase=shot] .two,[data-phase=jerk] .two{opacity:1}
+[data-phase=slack] .one,[data-phase=wall] .two,[data-phase=shot] .two,[data-phase=jerk] .two,[data-phase=hasty] .two,[data-phase=reset] .two{opacity:1}
 .study .trg-area ~ .course-result:empty{display:none}
 .study .course-art.symbol.ok .ic{width:min(52vmin,240px);height:auto;aspect-ratio:1;max-height:100%}
 @media(prefers-reduced-motion:no-preference){
@@ -1470,3 +1483,7 @@ dialog.lesson-zoom[open]{box-sizing:border-box;position:fixed;inset:0;margin:0;w
   .study .three .course-option{min-height:40px;padding:4px}
   .study .three + .course-result{font-size:clamp(14px,3.8vw,17px);line-height:1.32}
 }
+
+/* Elpošanas diagramma pēc „Šaut”: ārpus pauzes uz mirkli sarkana, pauzē zaļa mala. */
+.study .course-art.breath.miss{background:#5c0f0c;box-shadow:inset 0 0 0 3px var(--bad)}
+.study .course-art.breath.hit{box-shadow:inset 0 0 0 3px var(--go)}

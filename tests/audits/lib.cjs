@@ -72,4 +72,19 @@ const stop = async (p, id) => {
   if (await p.evaluate(() => !!document.querySelector('.finish-toggle:not(.hidden)'))) await p.click(id);
 };
 
-module.exports = { stop, skipCalib, launch, ctx, sheets, cvp, enter, start, lang, pane };
+// Apmācības mēlīte: vienmērīga kustība līdz vērtībai (pa 5 vienībām), nevis lēciens, ko vingrinājums skaita par rāvienu.
+async function glide(p, to) {
+  let v = Number(await p.$eval('.trg-range', (e) => e.value));
+  while (v !== to) {
+    v = v < to ? Math.min(to, v + 5) : Math.max(to, v - 5);
+    await p.$eval('.trg-range', (e, x) => { e.value = x; e.dispatchEvent(new Event('input', { bubbles: true })); }, v);
+    await p.waitForTimeout(90);
+  }
+}
+// Izpildīts uzdevums: šāviens, atlaišana līdz 2. fāzes sākumam un nākamais šāviens.
+async function squeeze(p) {
+  await glide(p, 0); await glide(p, 100); await glide(p, 40); await glide(p, 100);
+  await p.waitForSelector('.trg-range[data-done]');
+}
+
+module.exports = { glide, squeeze, stop, skipCalib, launch, ctx, sheets, cvp, enter, start, lang, pane };
