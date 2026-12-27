@@ -202,6 +202,21 @@ const PHONE = { hasTouch: true, isMobile: true };
       const [one, two] = firstIsAnna ? [tel, tel2] : [tel2, tel];
       await screen(one, 'goto'); await screen(two, 'next');
       ok(`${lang}: vienam jāiet uz pozīciju 01, otrs ir nākamais`, await one.locator('.p-number').textContent() === '01');
+      ok(`${lang}: pirms „Esmu pozīcijā” dalībniekam paziņojumu par mērķi nav`, await one.locator('.target-lost').count() === 0);
+      // Sēriju un piegājienu skaitu var mainīt arī pēc izlozes; secība saglabājas.
+      const before = await pc.evaluate(() => JSON.parse(localStorage.getItem('dryray_queue_v1')));
+      await step_(pc, 'shooters');
+      ok(`${lang}: sērijas un piegājienus pēc izlozes var mainīt`, await pc.isEnabled('#regSeries') && await pc.isEnabled('#regPasses') && await pc.isEnabled('#regStay'));
+      await pc.fill('#regSeries', '3'); await pc.press('#regSeries', 'Tab');
+      const after = await pc.evaluate(() => JSON.parse(localStorage.getItem('dryray_queue_v1')));
+      ok(`${lang}: maiņa stājas spēkā, secība nemainās`, after.series === 3 && JSON.stringify([after.queue, after.lanes.map((l) => l?.id)]) === JSON.stringify([before.queue, before.lanes.map((l) => l?.id)]), [before, after]);
+      await pc.fill('#regSeries', '2'); await pc.press('#regSeries', 'Tab');
+      await step_(pc, 'list');
+      // Paziņojumu logs aizveras, nospiežot ārpus tā.
+      await pc.click('#bellBtn'); await pc.click('#bellDlg h2');
+      ok(`${lang}: spiediens logā to neaizver`, await pc.$eval('#bellDlg', (d) => d.open));
+      await pc.mouse.click(5, 700);
+      ok(`${lang}: paziņojumu logs aizveras, nospiežot ārpus tā`, !await pc.$eval('#bellDlg', (d) => d.open));
       ok(`${lang}: aicinājums ietilpst bez ritināšanas`, await one.$eval('.p-body', (e) => e.scrollHeight <= e.clientHeight + 1), await one.$eval('.p-body', (e) => [e.scrollHeight, e.clientHeight]));
       await shot(one, `tel-goto-${lang}`); await shot(two, `tel-next-${lang}`);
       await one.setViewportSize({ width: phone.height, height: phone.width });

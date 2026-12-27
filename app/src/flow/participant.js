@@ -412,8 +412,11 @@ function lessonScreen() {
   // Savienojuma statuss vienmēr augšā pa labi.
   const connection = over ? null : live && !silent ? status('me.connected', 'ok') : live ? status('me.stOffline', 'bad')
     : trouble === 'inactive' ? status('me.stInactive', 'wait') : trouble === 'network' ? status('me.stOffline', 'bad') : status('me.reconnect', 'wait');
+  // Savienojumu var atjaunot ar roku, kad vien tas nav pilnīgs.
+  const restore = !over && (!live || silent) ? button('conn.restore', () => join(), 'p-wide p-restore') : null;
   if (inSeries && !(trouble === 'inactive' && !live)) {
-    const action = lesson.step === 'leave' ? h('div', {}, text('me.leavePlace', 'h2'), button('me.understood', tell('left', 'approved'), 'go p-wide')) : null;
+    const leaving = lesson.step === 'leave' ? [text('me.leavePlace', 'h2'), button('me.understood', tell('left', 'approved'), 'go p-wide')] : [];
+    const action = leaving.length || restore ? h('div', {}, ...leaving, ...(restore ? [restore] : [])) : null;
     const problem = targetProblem();
     if (!problem) offAt = null; else offAt ??= board.state === 'running' ? (performance.now() - since) / 1000 : board.elapsed;
     return boardScreen(board, since, { live, action, sub: lesson.step === 'leave' ? null : seriesLine(), lost: problem ? [problem, offAt] : null, halted, connection, quit: quitButton() });
@@ -429,14 +432,15 @@ function lessonScreen() {
     return participantShell([course], null, { fullscreen: lesson?.fullscreen !== false, status: connection, quit: quitButton() });
   }
   let body;
-  if (!live && !over && trouble) body = troubleScreen(trouble, button('me.retry', () => join(), 'go p-wide'));
+  if (!live && !over && trouble) body = troubleScreen(trouble, button('conn.restore', () => join(), 'go p-wide p-restore'));
   else {
     body = SCREENS[lesson?.step || 'waiting']();
     // Kamēr tiešā savienojuma vēl nav, to rāda ar kustīgu ikonu.
     if (!live && !over) body.unshift(h('div', { class: 'p-sync', role: 'status' }, mark('sync', 'sync'), text('me.syncing', 'span')));
+    if (restore) body.push(restore);
   }
-  // Pozīcijā un ceļā uz to: paziņojums, vai mērķis tiek tverts.
-  const problem = live && ['goto', 'inpos', 'seated'].includes(lesson?.step) ? targetProblem() : null;
+  // Pozīcijā (pēc „Esmu pozīcijā”): paziņojums, vai mērķis tiek tverts.
+  const problem = live && ['inpos', 'seated'].includes(lesson?.step) ? targetProblem() : null;
   if (problem) body.unshift(text(problem, 'p', { class: 'target-lost inline', role: 'alert' }));
   return participantShell([h('div', { class: 'p-center' }, ...body.filter(Boolean))],
     null, { fullscreen: lesson?.fullscreen !== false, status: connection, quit: over ? null : quitButton() });

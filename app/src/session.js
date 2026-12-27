@@ -2,7 +2,7 @@ import { TARGET_CONFIG, CAMERA_PROFILES } from './config.js';
 import { el } from './dom.js';
 import { confirmAction, setStatus, toast } from './ui.js';
 import { put } from './i18n.js';
-import { CameraController, listVideoInputs } from './camera.js';
+import { CameraController, isPhoneCamera, listVideoInputs } from './camera.js';
 import { OpenCVArucoReader, opencvState } from './aruco-opencv.js';
 import { Shooter } from './shooter.js';
 import { audio } from './audio.js';
@@ -169,6 +169,9 @@ export class Session {
   // Atkārtoti ieslēdz pazudušu vai liegtu kameru, saglabājot šāvējus un rezultātus.
   async retryCamera(cam) {
     if (this._closed || cam.running || cam.retrying) return;
+    // Telefona kamera bez savienojuma pati neatgriezīsies: parāda jauno QR.
+    const id = cam.requestedDeviceId;
+    if (isPhoneCamera(id) && !(await listVideoInputs()).some((d) => d.deviceId === id)) { this.setup.openPhone?.(); return; }
     cam.retrying = true;
     setStatus(el('appStatus'), 'status.reconnecting');
     try {
@@ -182,6 +185,11 @@ export class Session {
       cam.retrying = false;
       this._onCameraChange();
     }
+  }
+
+  // Telefons savienots no jauna: logi, kas gaidīja tā kameru, to ieslēdz paši.
+  phoneBack(id) {
+    this.cameras.filter((c) => c.requestedDeviceId === id && !c.running).forEach((c) => this.retryCamera(c));
   }
 
   // Cita kamera tajā pašā vietā. Notiekošā sērijā nemaina; mērķi jānosaka no jauna.

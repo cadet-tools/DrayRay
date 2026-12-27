@@ -1,3 +1,4 @@
+import { isPhoneCamera } from './camera.js';
 import { TARGET_CONFIG } from './config.js';
 import { applyHomography, invert3x3, targetHomographyFromCorners } from './homography.js';
 import { calibrationFromMarkers, drawDetectedMarkers, opencvState, markerModelCorners } from './aruco-opencv.js';
@@ -758,6 +759,8 @@ export class Shooter {
     this.root.querySelector('.locked-note').classList.toggle('hidden', !active);
     this.root.dataset.state = this.camera.error ? 'error' : this.state;
     this.camRetryBtn.classList.toggle('hidden', !this.camera.error);
+    // Atvienotam telefonam poga atver jauno savienošanas QR.
+    put(this.camRetryBtn, isPhoneCamera(this.camera.requestedDeviceId) ? 'conn.restore' : 'cam.retry');
     this.camRetryBtn.disabled = !!this.camera.retrying;
     this.root.querySelector('.cam-loading').classList.toggle('hidden', this.camera.ready || (!!this.camera.error && !this.camera.retrying));
     const adjusting = this.camera.ready && (this.autoCalibrating || !!this._moveTo || performance.now() < (this._refineUntil || 0));

@@ -10,7 +10,7 @@ import { createLink } from '../connect/link.js';
 import { boardOf } from './boards.js';
 import { numberOf } from './scoreboard.js';
 import { cleanName } from '../storage.js';
-import { addToQueue, allowPosition, clearQueue, inPosition, leavePosition, loadQueue, placeOf, refusePosition, rejoinQueue, placeManual, removeFromQueue, reorder, seriesDone, skipPosition, startQueue } from './queue.js';
+import { addToQueue, allowPosition, clearQueue, inPosition, leavePosition, loadQueue, placeOf, refusePosition, rejoinQueue, placeManual, removeFromQueue, reorder, retune, seriesDone, skipPosition, startQueue } from './queue.js';
 import { deviceId } from './connectUi.js';
 
 const KEY = 'dryray_lesson_v1';
@@ -183,6 +183,11 @@ export function eligible() {
 export function draw(size) {
   const { series, passes, stay } = loadPeople();
   startQueue(eligible().map((p) => p.id), size, { series, passes, stay }, noPhone);
+  changed();
+}
+export function retuneQueue() {
+  const { series, passes, stay } = loadPeople();
+  retune({ series, passes, stay }, eligible().map((p) => p.id), noPhone);
   changed();
 }
 export function syncQueue() { addToQueue(eligible().map((p) => p.id), noPhone); }
@@ -360,7 +365,8 @@ export function watchLesson({ getSeats, isScored, getExercise }) {
       if (!p || p.past) { disconnect(id); continue; }
       const step = stepOf(p);
       const lane = step.position ? shooters[step.position - 1] : null;
-      push(c, 'lesson', { ...step, target: step.position ? targetState(lane) : 'none' });
+      // Par mērķi dalībnieks uzzina tikai pēc „Esmu pozīcijā”.
+      push(c, 'lesson', { ...step, target: step.position && step.step !== 'goto' ? targetState(lane) : 'none' });
       // Logā vēl var būt iepriekšējais dalībnieks: tā datus jaunajam nerāda.
       const at = ['seated', 'leave'].includes(step.step) ? lane : null;
       const shooter = at && at.name === shownName(p) ? at : null;

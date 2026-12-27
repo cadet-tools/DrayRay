@@ -9,7 +9,7 @@ import { newSecret } from '../connect/pairing.js';
 import { FIELDS_MAX, KEEP_DAYS, LABEL_MAX, OPTIONS, PROFILE_MAX, VALUE_MAX, cleanFields, cleanPerson, expired, fullName, loadPeople, savePeople } from '../data/people.js';
 import { numberOf } from './scoreboard.js';
 import { placeOf } from './queue.js';
-import { approve, currentLesson, draw, eligible, endLesson, forget, isConnected, isGone, laneNames, loadQueue, onLessonChange, newLesson, openLesson, formData, queueActions, reject, syncQueue } from './lesson.js';
+import { approve, currentLesson, draw, eligible, endLesson, forget, isConnected, isGone, laneNames, loadQueue, retuneQueue, onLessonChange, newLesson, openLesson, formData, queueActions, reject, syncQueue } from './lesson.js';
 import { MAX_SERIES } from './queue.js';
 import { confirmAction } from '../ui.js';
 import { showCode } from '../connect/shortcode.js';
@@ -289,16 +289,16 @@ export function registrationPanel({ onNames, shiftSize, onChange = () => {} }) {
     const turns = [];
     if (o.register) {
       const number = (key, id, label) => {
-        const i = h('input', { type: 'number', id, min: 1, max: MAX_SERIES, inputmode: 'numeric', disabled: !!rot });
+        const i = h('input', { type: 'number', id, min: 1, max: MAX_SERIES, inputmode: 'numeric' });
         i.value = data[key];
-        i.addEventListener('change', () => change((d) => { d[key] = Math.min(MAX_SERIES, Math.max(1, Math.round(Number(i.value)) || 1)); }));
+        i.addEventListener('change', () => { change((d) => { d[key] = Math.min(MAX_SERIES, Math.max(1, Math.round(Number(i.value)) || 1)); }); retuneQueue(); render(); });
         return field(label, i);
       };
-      const stay = h('select', { id: 'regStay', disabled: !!rot }, h('option', { value: '' }, t('reg.turnQueue')), h('option', { value: '1' }, t('reg.turnStay')));
+      const stay = h('select', { id: 'regStay' }, h('option', { value: '' }, t('reg.turnQueue')), h('option', { value: '1' }, t('reg.turnStay')));
       stay.value = data.stay ? '1' : '';
-      stay.addEventListener('change', () => change((d) => { d.stay = stay.value === '1'; }));
+      stay.addEventListener('change', () => { change((d) => { d.stay = stay.value === '1'; }); retuneQueue(); render(); });
       turns.push(h('div', { class: 'rot-setup' }, number('series', 'regSeries', 'reg.seriesCount'), number('passes', 'regPasses', 'reg.passCount'), field('reg.turnMode', stay)));
-      if (rot) turns.push(text('reg.turnsLocked', 'p', { class: 'hint' }));
+      if (rot) turns.push(text('reg.turnsLive', 'p', { class: 'hint' }));
     }
     if (mode && !rot) {
       const draws = button('rot.draw', start, 'go');

@@ -334,6 +334,7 @@ onPhoneCamera(async (id, on, label) => {
   state.devices = (await listVideoInputs()).filter((d) => d.deviceId);
   menu.sync();
   renderCameraPicks();
+  if (on) session?.phoneBack(id);
 });
 el('phoneCamBtn').classList.toggle('hidden', !RELAY_URL);
 el('phoneCamBtn').addEventListener('click', () => { audio.click(); openPhoneDialog(); });

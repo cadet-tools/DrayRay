@@ -57,6 +57,11 @@ export function startNotices() {
   const close = button('common.close', () => dlg.close(), 'bell-close');
   const dlg = h('dialog', { id: 'bellDlg', class: 'dialog bell-dlg' }, text('note.title', 'h2'), body, h('div', { class: 'bell-foot' }, more, close));
   document.body.append(dlg);
+  // Spiediens ārpus loga to aizver (paša loga malā spiežot, ne).
+  dlg.addEventListener('pointerdown', (e) => {
+    const r = dlg.getBoundingClientRect();
+    if (e.target === dlg && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) dlg.addEventListener('click', () => dlg.close(), { once: true });
+  });
 
   let all = false, drawn = '';
   const picked = new Set();

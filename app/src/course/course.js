@@ -352,7 +352,7 @@ function commands() {
   const draw = () => {
     const nodes = [kicker('course.cmd.of', { n, of: COMMANDS }), line('p', `course.cmd.${n}`, {}, { class: n === 10 ? 'course-shout stop' : 'course-shout' })];
     if (n === 9) nodes.push(line('p', 'course.fault.intro'), ...faults());
-    else if (n !== 13 && n !== 14) nodes.push(line('p', `course.cmd.do${n}`, {}, { class: 'course-todo' }));
+    else nodes.push(line('p', `course.cmd.do${n}`, {}, { class: 'course-todo' }));
     if (n === 10) nodes.push(line('p', 'course.cmd.anyone', {}, { class: 'hint' }));
     box.replaceChildren(...nodes);
     box.closest('.course-body')?.scrollTo(0, 0);

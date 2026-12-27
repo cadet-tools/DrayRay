@@ -244,7 +244,7 @@ export function connectView() {
 
   if (guest) {
     if (['connecting', 'waitApprove', 'connected'].includes(step)) return box(phoneStage());
-    return box(failed, code ? button('conn.join', join, 'go') : text('conn.howPhone'), code ? null : scannerButton(), text('conn.privacy', 'small'));
+    return box(failed, code ? button('conn.join', join, 'go') : text(failed ? 'conn.restoreHow' : 'conn.howPhone'), code ? null : scannerButton(failed ? 'conn.restore' : 'me.scanQr'), text('conn.privacy', 'small'));
   }
   return box(...computerNodes(failed, true));
 }

@@ -11,6 +11,7 @@ import { guestPair, hostPair, newSecret } from '../connect/pairing.js';
 import { createLink } from '../connect/link.js';
 import { BOARD_MAX, TRACE_SENT } from '../connect/message.js';
 import { targetSvg } from './targetSvg.js';
+import { scannerButton } from './scanner.js';
 import { button, deviceId, fullscreenButton, participantShell, qr, status, text, summary } from './connectUi.js';
 
 const CODE = /^#\/savienot\/d\/([A-Za-z0-9_-]{43})$/;
@@ -353,11 +354,11 @@ export function boardView() {
   if (step === 'connected' || (step === 'lost' && board)) {
     const live = step === 'connected';
     return box(boardScreen(board, since, { live, note: live ? null : text('conn.boardHow'),
-      action: live ? button('conn.stop', leave, 'danger') : button('common.close', () => { code = null; board = null; set('idle'); }) }));
+      action: live ? button('conn.stop', leave, 'danger') : h('div', { class: 'conn-actions' }, scannerButton('conn.restore'), button('common.close', () => { code = null; board = null; set('idle'); })) }));
   }
   if (step === 'connecting' || step === 'waitApprove') {
     return box(status(step === 'waitApprove' ? 'conn.waitApprove' : 'conn.connecting'), button('common.cancel', () => { release(); code = null; set('idle'); }));
   }
   const failed = step === 'error' ? status(ERRORS[error] || 'conn.errNetwork', 'bad') : step === 'lost' ? status('conn.lost', 'bad') : null;
-  return box(failed, failed ? text('conn.boardHow') : button('conn.boardJoin', join, 'go'), text('conn.boardPrivacy', 'small'));
+  return box(failed, failed ? text('conn.boardHow') : button('conn.boardJoin', join, 'go'), failed ? scannerButton('conn.restore') : null, text('conn.boardPrivacy', 'small'));
 }

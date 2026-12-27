@@ -48,6 +48,22 @@ export const addToQueue = (ids, noPhone) => change((q) => {
 const laneOf = (q, id) => q.lanes.findIndex((l) => l?.id === id);
 const move = (id, from, to, noPhone) => change((q) => { const l = q.lanes[laneOf(q, id)]; if (l && from.includes(l.stage)) l.stage = to; }, noPhone);
 
+// Vadītājs maina sērijas vai piegājienus, kad rinda jau izveidota: secība un jau izdarītais saglabājas.
+export const retune = ({ series, passes, stay }, ids, noPhone) => change((q) => {
+  q.series = stay ? series * passes : series;
+  q.passes = stay ? 1 : passes;
+  // Pozīcijā, kur prasītās sērijas jau izšautas, dalībnieks pozīciju atstāj; ja pievienotas, turpina.
+  for (const l of q.lanes) {
+    if (!l) continue;
+    if (l.stage === 'ready' && l.series >= q.series) l.stage = 'leave';
+    else if (l.stage === 'leave' && l.series < q.series) l.stage = 'ready';
+  }
+  // Pievienoti piegājieni: kas jau bija beidzis, nostājas rindā no jauna.
+  const busy = new Set([...q.queue, ...q.lanes.filter(Boolean).map((l) => l.id)]);
+  q.queue.push(...ids.filter((id) => !busy.has(id) && q.done[id] > 0 && q.done[id] < q.passes));
+  q.queue = q.queue.filter((id) => !(q.done[id] >= q.passes));
+}, noPhone);
+
 export const inPosition = (id, needsApproval, noPhone) => move(id, ['called'], needsApproval ? 'waiting' : 'ready', noPhone);
 export const allowPosition = (id, noPhone) => move(id, ['called', 'waiting'], 'ready', noPhone);
 export const refusePosition = (id, noPhone) => move(id, ['waiting'], 'called', noPhone);

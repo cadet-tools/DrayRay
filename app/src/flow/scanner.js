@@ -105,8 +105,8 @@ function openScanner() {
   start();
 }
 
-export function scannerButton() {
-  const b = h('button', { type: 'button', class: 'qr-preview-button', 'aria-haspopup': 'dialog' }, text('me.scanQr', 'span'));
+export function scannerButton(key = 'me.scanQr') {
+  const b = h('button', { type: 'button', class: 'qr-preview-button', 'aria-haspopup': 'dialog' }, text(key, 'span'));
   b.addEventListener('click', openScanner);
   return b;
 }
