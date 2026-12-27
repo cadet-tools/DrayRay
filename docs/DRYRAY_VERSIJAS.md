@@ -2,6 +2,10 @@
 
 ## Aktīvā versija
 
+**0.46.3** attēlu palielinājums un kļūdu galerija testa videi.
+
+## 0.46.2
+
 **0.46.2** apmācības pārstrāde un QR galvene. Tikai PR #33 testa vide.
 
 ## Iepriekšējā versija

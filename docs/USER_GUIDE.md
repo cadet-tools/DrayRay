@@ -1,8 +1,14 @@
 # DRYRAY user guide
 
+## V0.46.3 verification
+
+M11. Open the trigger image. Tap to zoom, pinch out and pan. Close with ×. Both edges of the header and the slider must be visible and the navigation must stay in place. Repeat after rotating the phone.
+
+M12. Browse all ten examples, especially 1, 3, 5 and 6. Check that the image area stays the same size and the caption remains readable below the outer ring. Repeat in both languages.
+
 ## V0.46.2 verification
 
-Open [the test site](https://dryray-tests.cadet-latvia.workers.dev), check version 0.46.2 and select Training. Repeat in English and Latvian on desktop and phone, including landscape. Check image edges, DR marks and control visibility. Tap an image for full screen, tap again for 2× zoom, pan and close with ×. Select answers using the letter or label. On portrait phones, C is centred below A and B.
+Open [the test site](https://dryray-tests.cadet-latvia.workers.dev), check version 0.46.3 and select Training. Repeat in English and Latvian on desktop and phone, including landscape. Check image edges, DR marks and control visibility. Tap an image for full screen, tap again for 2× zoom, pan and close with ×. Select answers using the letter or label. On portrait phones, C is centred below A and B.
 
 - [ ] M01. Compare all four safety rules with their numbers, headings and images.
 - [ ] M02. Try all seven markers and matching list buttons in each of the three positions. Rotate the phone and check alignment.

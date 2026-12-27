@@ -1,5 +1,9 @@
 # Plāns
 
+## V0.46.3 aprobācija
+
+M11 un M12. Novērst lapas nobīdi pēc palielinājuma aizvēršanas un saglabāt vienāda izmēra kļūdu attēlus, neaizsedzot riņķus. [Pārbaudes](DRYRAY_TEST_PLAN.md#v0463-aprobācija).
+
 ## V0.46.2 · Apmācība
 
 Jāņa prasības M01–M10 un iepriekšējie 15 punkti ir [praktiskās pārbaudes sarakstā](DRYRAY_TEST_PLAN.md#v0462-aprobācija). 30 attēli, 17 soļi, LV un EN. Tikai testa vide. Gaida praktisko aprobāciju.

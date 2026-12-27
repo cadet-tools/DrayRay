@@ -43,9 +43,45 @@ const photo = (name, key) => {
     const full = h('img', { src: img.src, alt: img.alt });
     const dialog = h('dialog', { class: 'lesson-zoom' }, close, h('div', {}, full));
     putAttr(dialog, 'aria-label', 'course.enlarge');
-    full.onclick = () => full.classList.toggle('native-size');
+    const pane = full.parentElement;
+    const body = img.closest('.course-body');
+    const pageY = window.scrollY, contentY = body.scrollTop;
+    // Keep pinch gestures inside the viewer, without changing browser zoom on the course.
+    let pinch = null;
+    const distance = ([a, b]) => Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+    const scaleTo = value => {
+      const zoom = Math.min(3, Math.max(1, value));
+      const x = (pane.scrollLeft + pane.clientWidth / 2) / full.clientWidth;
+      const y = (pane.scrollTop + pane.clientHeight / 2) / full.clientHeight;
+      full.style.width = full.style.height = zoom * 100 + '%';
+      full.classList.toggle('native-size', zoom > 1);
+      pane.scrollLeft = x * full.clientWidth - pane.clientWidth / 2;
+      pane.scrollTop = y * full.clientHeight - pane.clientHeight / 2;
+    };
+    full.onclick = () => scaleTo(full.classList.contains('native-size') ? 1 : 2);
+    pane.addEventListener('touchstart', event => {
+      if (event.touches.length !== 2) return;
+      event.preventDefault();
+      pinch = full.clientWidth / pane.clientWidth / Math.max(1, distance(event.touches));
+    }, { passive: false });
+    pane.addEventListener('touchmove', event => {
+      if (pinch === null || event.touches.length !== 2) return;
+      event.preventDefault();
+      scaleTo(distance(event.touches) * pinch);
+    }, { passive: false });
+    pane.ontouchend = pane.ontouchcancel = () => { pinch = null; };
     close.onclick = () => dialog.close();
-    dialog.onclose = () => { dialog.remove(); img.focus({ preventScroll: true }); };
+    dialog.onclose = () => {
+      dialog.remove();
+      if (!img.isConnected) return;
+      img.focus({ preventScroll: true });
+      requestAnimationFrame(() => {
+        if (!img.isConnected) return;
+        window.scrollTo({ left: 0, top: pageY, behavior: 'instant' });
+        body.dispatchEvent(new Event('lesson-resize', { bubbles: true }));
+        body.scrollTop = contentY;
+      });
+    };
     (img.closest('dialog') || document.fullscreenElement || document.body).append(dialog);
     dialog.showModal();
   };
@@ -278,8 +314,13 @@ function commands() {
 }
 
 function errors() {
-  return [title('course.err.title'), ...slides(10, i => [
-    photo('error' + i), line('p', `course.example.${i}`, {}, { role: 'status' })
+  // Stack captions in one grid cell so the longest translation sets a stable height.
+  const captions = count(10).map(i => line('p', `course.example.${i}`));
+  return [title('course.err.title'), ...slides(captions.length, i => [
+    photo('error' + i), ...captions.map((caption, index) => {
+      caption.style.visibility = index === i - 1 ? 'visible' : 'hidden';
+      return caption;
+    })
   ], 'error-cards'), line('p', 'course.err.note', {}, { class: 'hint' })];
 }
 
@@ -310,11 +351,12 @@ export function courseView({ onDone = null, start = 0, onStep = null } = {}) {
   node.addEventListener('course-done', check);
   // Solim jāietilpst ekrānā bez ritināšanas: zīmējumi saraujas paši, garāku tekstu nedaudz samazina.
   const fit = () => {
-    if (!node.isConnected) return;
+    if (!node.isConnected || document.querySelector('.lesson-zoom[open]')) return;
     if (!node.closest('.p-body')) node.style.height = `${Math.max(250, window.innerHeight - node.getBoundingClientRect().top - window.scrollY - 8)}px`;
     body.style.zoom = '';
     for (let z = 0.97; body.scrollHeight > body.clientHeight + 1 && z >= 0.78; z -= 0.03) body.style.zoom = String(z);
   };
+  node.addEventListener('lesson-resize', fit);
   node.addEventListener('load', () => requestAnimationFrame(fit), true);
   node.addEventListener('click', () => requestAnimationFrame(fit));
   window.addEventListener('resize', fit);

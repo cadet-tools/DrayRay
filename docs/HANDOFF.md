@@ -1,5 +1,11 @@
 # DRYRAY darba nodošana (2026-12-26)
 
+## V0.46.3 aprobācija
+
+[10 ekrānuzņēmumi](ekranuznemumi/audits/v0.46.3/). Chrome imitācijā pārbaudīti 390×844, 320×568, 844×390 un 1366×768 abās valodās. Attēlu laukums nemainās, oriģinālos riņķu diametri atšķiras.
+
+PR #33 tikai testa vidē. [M11 un M12 pārbaudes](DRYRAY_TEST_PLAN.md#v0463-aprobācija) jāatkārto iPhone. Iepriekšējā versija 74de2f6. Visi 14 funkcionālie uzdevumi paliek atvērti.
+
 ## V0.46.2 · Apmācība
 
 [34 ekrānuzņēmumi](ekranuznemumi/audits/v0.46.2/) · [30 mācību attēli](../app/assets/course/) · [14 atvērtie funkcionālie uzdevumi](DRYRAY_NEATRISINATIE.md#v0460-aprobācija--14-claude-funkcionālie-uzdevumi)

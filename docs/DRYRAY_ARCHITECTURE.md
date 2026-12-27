@@ -1,5 +1,9 @@
 # DRYRAY arhitektūra
 
+## V0.46.3 aprobācija
+
+Attēla dialogs apstrādā divu pirkstu žestu lokāli. Pēc aizvēršanas atjauno ritinājumu un pārrēķina kursa izmēru. Paraksti aizņem kopīgu režģa šūnu.
+
 ## V0.46.2 · Apmācība
 
 courseView izmanto lokālos app/assets/course PNG. Attēli ielādējas attiecīgajā solī. Acu un kļūdu galerijām kopīgs pārslēgšanas komponents. Dalībniekam jāapskata pēdējā kartīte. Iepriekšējo 19 soļu vietā 17. Trāpījumu analīzes modulis nav mainīts.

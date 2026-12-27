@@ -1,5 +1,9 @@
 # Neatrisinātie jautājumi
 
+## V0.46.3 aprobācija
+
+Pārbaudīt M11 reālā iPhone pārlūkā ar divu pirkstu žestu. M12 pārbaudīt abās valodās.
+
 ## V0.46.2 · Apmācība
 
 D11 vecā SVG kustība aizstāta ar divu posmu izgaismojumu. Vecās deformācijas labojums vairs nav vajadzīgs. Pārbaudīt M06. D15/D16/D24 integrācija, B06, B09 un pārējie atliktie darbi saglabāti.

@@ -1,8 +1,14 @@
 # DRYRAY lietotāja instrukcija
 
+## V0.46.3 aprobācija
+
+M11. Atver mēlītes attēlu. Pieskaries vēlreiz, izplet divus pirkstus un pārbīdi attēlu. Aizver ar ×. Pārbaudi, ka ir redzamas abas galvenes malas un slīdnis, pogas paliek savā vietā. Atkārto pēc telefona pagriešanas.
+
+M12. Pāršķir visus desmit kļūdu piemērus, īpaši 1., 3., 5. un 6. kartīti. Attēla laukumam jāpaliek vienādam, parakstam jābūt salasāmam zem ārējā riņķa. Pārbaudi abās valodās.
+
 ## V0.46.2 · Apmācība
 
-Atver [testa vidi](https://dryray-tests.cadet-latvia.workers.dev) un pārbaudi atzīmi „TESTA VIDE · 0.46.2”. Izvēlnē atver „Apmācība”. Atkārto LV un EN datorā un telefonā, arī horizontāli. Visur pārbaudi pilnas attēlu malas, DR zīmogus un pogu pieejamību. Pieskaries attēlam, lai atvērtu to pa visu ekrānu. Pieskaries vēlreiz, lai divkāršotu mērogu. Pārbīdi attēlu un aizver ar ×. Atbildi izvēlies ar burtu vai nosaukumu. Telefonā portretā A un B ir augšā, C centrā zem tiem.
+Atver [testa vidi](https://dryray-tests.cadet-latvia.workers.dev) un pārbaudi atzīmi „TESTA VIDE · 0.46.3”. Izvēlnē atver „Apmācība”. Atkārto LV un EN datorā un telefonā, arī horizontāli. Visur pārbaudi pilnas attēlu malas, DR zīmogus un pogu pieejamību. Pieskaries attēlam, lai atvērtu to pa visu ekrānu. Pieskaries vēlreiz, lai divkāršotu mērogu. Pārbīdi attēlu un aizver ar ×. Atbildi izvēlies ar burtu vai nosaukumu. Telefonā portretā A un B ir augšā, C centrā zem tiem.
 
 - [ ] M01. Pāršķir visus četrus drošības likumus. Salīdzini numuru, virsrakstu un atbilstošo attēlu.
 - [ ] M02. Katrā no trim pozīcijām pārbaudi 7 mazos numurus un atbilstošās saraksta pogas. Pagriežot telefonu, numuriem jāpaliek savās vietās.

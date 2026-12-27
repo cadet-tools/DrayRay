@@ -1,5 +1,9 @@
 # DRYRAY dizaina koncepcija
 
+## V0.46.3 aprobācija
+
+Kļūdu galerijas paraksta vietu nosaka garākais teksts. Paraksts pārklāj tikai attēla apakšējo fonu. Attēlu proporcijas saglabātas.
+
 ## V0.46.2 · Apmācība
 
 Attēls atver pilnekrāna skatu ar × un 2× palielinājumu. Atbildes poga ir atdalīta no attēla. Portreta režīmā A un B ir blakus un C zem tām centrā, pirksta kartītēm poga ir pilnā attēla augstumā. Attēli saglabā proporcijas un pilnu kadru. Numuri un divu posmu gaismas piesaistītas attēla laukumam. Acu attēlu oriģinālie angļu uzraksti saglabāti ar lokalizētu parakstu. Samazinātas kustības režīmā ķeksītis ir statisks.

@@ -1,5 +1,17 @@
 # DRYRAY testu plāns
 
+## V0.46.3 aprobācija
+
+M11. Atver mēlītes attēlu. Pieskaries vēlreiz, izplet divus pirkstus un pārbīdi attēlu. Aizver ar ×. Pārbaudi, ka ir redzamas abas galvenes malas un slīdnis, pogas paliek savā vietā. Atkārto pēc telefona pagriešanas.
+
+M12. Pāršķir visus desmit kļūdu piemērus, īpaši 1., 3., 5. un 6. kartīti. Attēla laukumam jāpaliek vienādam, parakstam jābūt salasāmam zem ārējā riņķa. Pārbaudi abās valodās.
+
+M11. Open the trigger image. Tap to zoom, pinch out and pan. Close with ×. Both edges of the header and the slider must be visible and the navigation must stay in place. Repeat after rotating the phone.
+
+M12. Browse all ten examples, especially 1, 3, 5 and 6. Check that the image area stays the same size and the caption remains readable below the outer ring. Repeat in both languages.
+
+[Turpini M01–M10 un iepriekšējās pārbaudes](#v0462-aprobācija).
+
 Trīs pārbaudes, kuras nedrīkst jaukt:
 
 - **P daļa:** programmatūras testi ar imitētu kameru un punktu.
@@ -178,7 +190,7 @@ F5–F7 robežvērtības jānosaka pēc pirmajiem mērījumiem kopā ar projekta
 
 [34 ekrānuzņēmumi](ekranuznemumi/audits/v0.46.2/) · [30 mācību attēli](../app/assets/course/) · [14 atvērtie funkcionālie uzdevumi](DRYRAY_NEATRISINATIE.md#v0460-aprobācija--14-claude-funkcionālie-uzdevumi)
 
-Atver [testa vidi](https://dryray-tests.cadet-latvia.workers.dev) un pārbaudi atzīmi „TESTA VIDE · 0.46.2”. Izvēlnē atver „Apmācība”. Atkārto LV un EN datorā un telefonā, arī horizontāli. Visur pārbaudi pilnas attēlu malas, DR zīmogus un pogu pieejamību. Pieskaries attēlam, lai atvērtu to pa visu ekrānu. Pieskaries vēlreiz, lai divkāršotu mērogu. Pārbīdi attēlu un aizver ar ×. Atbildi izvēlies ar burtu vai nosaukumu. Telefonā portretā A un B ir augšā, C centrā zem tiem.
+Atver [testa vidi](https://dryray-tests.cadet-latvia.workers.dev) un pārbaudi atzīmi „TESTA VIDE · 0.46.3”. Izvēlnē atver „Apmācība”. Atkārto LV un EN datorā un telefonā, arī horizontāli. Visur pārbaudi pilnas attēlu malas, DR zīmogus un pogu pieejamību. Pieskaries attēlam, lai atvērtu to pa visu ekrānu. Pieskaries vēlreiz, lai divkāršotu mērogu. Pārbīdi attēlu un aizver ar ×. Atbildi izvēlies ar burtu vai nosaukumu. Telefonā portretā A un B ir augšā, C centrā zem tiem.
 
 - [ ] M01. Pāršķir visus četrus drošības likumus. Salīdzini numuru, virsrakstu un atbilstošo attēlu.
 - [ ] M02. Katrā no trim pozīcijām pārbaudi 7 mazos numurus un atbilstošās saraksta pogas. Pagriežot telefonu, numuriem jāpaliek savās vietās.
@@ -195,7 +207,7 @@ Turpini ar [iepriekšējiem 15 punktiem](#v0461-aprobācija). D06 ilustrācijas 
 
 ### English verification
 
-Open [the test site](https://dryray-tests.cadet-latvia.workers.dev), check version 0.46.2 and select Training. Repeat in English and Latvian on desktop and phone, including landscape. Check image edges, DR marks and control visibility. Tap an image for full screen, tap again for 2× zoom, pan and close with ×. Select answers using the letter or label. On portrait phones, C is centred below A and B.
+Open [the test site](https://dryray-tests.cadet-latvia.workers.dev), check version 0.46.3 and select Training. Repeat in English and Latvian on desktop and phone, including landscape. Check image edges, DR marks and control visibility. Tap an image for full screen, tap again for 2× zoom, pan and close with ×. Select answers using the letter or label. On portrait phones, C is centred below A and B.
 
 - [ ] M01. Compare all four safety rules with their numbers, headings and images.
 - [ ] M02. Try all seven markers and matching list buttons in each of the three positions. Rotate the phone and check alignment.

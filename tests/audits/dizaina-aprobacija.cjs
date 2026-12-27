@@ -110,6 +110,30 @@ async function check(browser, width, height, lang) {
           return Math.abs(a.top-b.top)<2 && Math.abs(a.bottom-b.bottom)<2;
         })));
         if(i===13){
+          const layout = () => p.evaluate(()=>[scrollX,scrollY,...['.study','.course-nav','.trg-area'].flatMap(sel=>{
+            const r=document.querySelector(sel).getBoundingClientRect();
+            return [r.left,r.top,r.width,r.height].map(Math.round);
+          })]);
+          const before=await layout();
+          await p.click('.trg-area img');
+          await p.click('.lesson-zoom img');
+          await p.locator('.lesson-zoom>div').evaluate(n=>{
+            const gesture=(type, distance)=>{
+              const e=new Event(type,{cancelable:true,bubbles:true});
+              e.touches=[{clientX:0,clientY:0},{clientX:distance,clientY:0}];
+              n.dispatchEvent(e);
+              if(!e.defaultPrevented) throw Error(type);
+            };
+            gesture('touchstart',100);
+            gesture('touchmove',125);
+            n.dispatchEvent(new Event('touchend'));
+            if (n.querySelector('img').clientWidth < n.clientWidth*2.4) throw Error('pinch');
+            n.scrollTo(120,100);
+          });
+          await p.click('.lesson-zoom button');
+          await p.waitForTimeout(200);
+          assert.deepEqual(await layout(),before,key+' close zoom');
+          await shot('restored');
           await p.locator('.trg-range').evaluate(n=>{n.value='68';n.dispatchEvent(new Event('input',{bubbles:true}));});
           await shot('interactive');
           assert(await p.locator('.trg-area[data-phase=wall] .phase-ring.two').evaluate(n=>getComputedStyle(n).opacity==='1'));
@@ -124,10 +148,20 @@ async function check(browser, width, height, lang) {
       await shot('command'+i);
     }
     await p.click('.course-next');
+    let targetSize;
     for(let i=1;i<=10;i++){
       await p.locator('.error-cards img').evaluate(img=>img.decode());
       assert((await p.locator('.error-cards img').getAttribute('src')).endsWith('error'+i+'.png'));
-      if(i===1||i===10) await shot('error'+i);
+      await p.waitForTimeout(120);
+      const metrics=await p.locator('.error-cards').evaluate(panel=>{
+        const img=panel.querySelector('img').getBoundingClientRect();
+        const text=[...panel.querySelectorAll('p')].find(el=>getComputedStyle(el).visibility==='visible').getBoundingClientRect();
+        const size=Math.min(img.width,img.height);
+        return {size,bottom:img.bottom,clear:text.top>=img.bottom-size*.17, fits:text.bottom<=panel.getBoundingClientRect().bottom+2};
+      });
+      targetSize ||= metrics.size;
+      assert(metrics.clear && metrics.fits && Math.abs(metrics.size-targetSize)<1,key+' '+i+' '+JSON.stringify(metrics));
+      if([1,3,5,6,10].includes(i)) await shot('error'+i);
       if(i<10) await p.locator('.slide-nav button').last().click();
     }
     await p.locator('.slide-nav button').first().click();

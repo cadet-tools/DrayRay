@@ -1,5 +1,9 @@
 # DRYRAY lēmumi
 
+## V0.46.3 aprobācija
+
+M11 un M12 attiecas uz apmācību. Lapas palielināšana ārpus attēla dialoga nav ierobežota.
+
 ## V0.46.2 · Apmācība
 
 Divas acu attēlu virknes pārslēdz kopā. Trīs kļūdu jautājumu vietā viena galerija. Trešā un sestā piemēra tekstam izmantoti Jāņa precizējumi. QR priekšskatījumam pilnais logo.
