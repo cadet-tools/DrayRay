@@ -64,6 +64,21 @@ Posmi 01–09 ir pirmās pārdodamās versijas saturs; 10–12 to padara pārdod
 
 ## Jāņa prasību reģistrs
 
+### 27.12.2026. (naktī) · tālākā secība pēc 0.48.0
+
+Jāņa plāns, **vēl neizpildāms** (tagad neko neapvieno un nepublicē):
+
+1. Pēc veiksmīgas 0.48.0 aprobācijas to publicēt publiskajā vidē un stabilizēt kā jaunāko versiju. Pirms tam izveidot atjaunošanas punktu no `main` (tagad `d6b5bc4`, publiski 0.28.0).
+2. Pēc tam atsevišķos zarus pārnest uz testa vidi pa vienam:
+
+| Zars (bez `claude/project-thread-`) | Ko satur no Jāņa saraksta | Piezīme |
+|---|---|---|
+| `my8vgu` (PR 28) | trāpījumi ap mērķi | |
+| `b66q7r-taktiskie` | vingrinājumi, dueļi, mērķu bibliotēka | jau satur `b66q7r` (PR 29) un `daaeic`; tos atsevišķi neapvieno |
+| `rw393s` | projektora režīms (pirmā versija) | |
+
+Zaru secību Jānis vēl nav noteicis. `mwjxn4-03f` (darbs bez interneta, nepabeigts) sarakstā nav. Visi trīs zari ir vecāki par Codex dizainu, tāpēc pārnešanā tas jāsaglabā.
+
 ### 27.12.2026. (vakarā) · piezīmes pēc 0.47.0 pārbaudes (0.48.0)
 
 | Jāņa prasība (saīsināti) | Stāvoklis |

@@ -153,3 +153,5 @@ Claude projekta iekšējie dokumenti (tikai Jāņa claude.ai kontā, Codex tos n
 Zars `claude/project-thread-r9jpnf` no `ae790f5` (V0.46.3; atjaunošanas zars `atjaunosana-v0.46.3`). Codex dizains saglabāts. Izdarīts: F01, F02, F08, F09, F11, F15–F17, F19–F24, elpošanas poga. Jānis 27.12. atļāva izvietot testa vidē ar PR #33 (zars `codex/dizaina-audits` pārcelts uz priekšu). PR neapvieno. Nākamo darbu izvēlas Jānis no [tabulas](https://claude.ai/artifact/8D3Vu9kaVmHsVWoQUGjbKd).
 
 0.48.0 (telefonu logs, B06, B09) ir tikai zarā `claude/project-thread-r9jpnf`; testa vidē to liek pēc jaunas Jāņa atļaujas.
+
+Jāņa tālākais plāns (publicēšana pēc 0.48.0 aprobācijas, tad zari pa vienam): [prasību reģistrs](DRYRAY_PLANS.md#jāņa-prasību-reģistrs).
