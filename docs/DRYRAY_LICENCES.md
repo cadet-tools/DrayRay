@@ -82,3 +82,38 @@ Tur ir projekta kods un mērķu attēli; citu autoru bibliotēku kopiju nav. P0 
 2. Apstiprināt vai izņemt no lietošanas SVG Repo bultiņu un pārbaudīt Doppio One fonta licenci (L6).
 3. Ja OpenCV.js iekļauj projektā, pievienot Apache-2.0 tekstu.
 4. Pārbaudīt, vai nosaukums DRYRAY un logotipa rakstība „DRYRAY” nav aizņemts kā preču zīme.
+
+## V0.46.2 apmācības materiāli
+
+Jāņa iesniegtie DRYRAY PNG faili mapē `app/assets/course/`. Attēli saglabāti pilnā kadrā ar oriģinālajām zīmēm. Kļūdu piemēri no KVADRĀTA.7z.
+
+- `A.png`
+- `B.png`
+- `C.png`
+- `deep.png`
+- `error1.png`
+- `error10.png`
+- `error2.png`
+- `error3.png`
+- `error4.png`
+- `error5.png`
+- `error6.png`
+- `error7.png`
+- `error8.png`
+- `error9.png`
+- `eye1.png`
+- `eye2.png`
+- `eye3.png`
+- `kneeling.png`
+- `law1.png`
+- `law2.png`
+- `law3.png`
+- `law4.png`
+- `pad.png`
+- `press.png`
+- `prone.png`
+- `standing.png`
+- `tip.png`
+- `top1.png`
+- `top2.png`
+- `top3.png`

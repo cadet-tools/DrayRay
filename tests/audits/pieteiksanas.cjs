@@ -347,6 +347,8 @@ const PHONE = { hasTouch: true, isMobile: true };
       // Cita grupa: jauns QR, īsais kods, tas pats telefons piesakās no jauna.
       await pc.click('#backBtn');
       if (await pc.locator('#confirmDlg[open]').count()) await pc.click('#confirmOk');
+      // Wait until the asynchronous return from training finishes before opening the participant page.
+      await pc.waitForSelector('#homeInstr .hex--go');
       await pc.evaluate(() => { location.hash = '#/dalibnieki'; });
       await pc.click('.prep-links [data-goto=form]');
       await pc.fill('#regGroup', 'VAM 11.B'); await pc.press('#regGroup', 'Tab');
