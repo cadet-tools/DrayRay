@@ -72,7 +72,7 @@ Posmi 01–09 ir pirmās pārdodamās versijas saturs; 10–12 to padara pārdod
 |---|---|
 | „Pietuvināt kameras skatu logos”: tuvinājums un loga lielums vienā pārvietojamā lodziņā, ar „Atcelt”, ritenīti un vilkšanu | 0.53.0 |
 | „Vajag skaidrojumus tādus kā Dropbox, lai var saprast, kas ko dara” | 0.58.0: „?” pie izvēlēm visā rīkā; testa vidē vēl nav |
-| Vienai personai vairākas kameras taktiskiem manevriem, vadītāja un individuālajā režīmā, ar dažādiem mērķiem no bibliotēkas un vingrinājumiem | Dara atsevišķs darbs |
+| Vienai personai vairākas kameras taktiskiem manevriem, vadītāja un individuālajā režīmā, ar dažādiem mērķiem no bibliotēkas un vingrinājumiem | Individuāli 0.62.0, vadītājam 0.64.0 (pārbaudīts ar imitāciju); vingrinājumi pār vairākām kamerām vēl nav |
 | Kameras attēla spoguļošana („ieviest”) | 0.55.1; pārbaudīts ar imitāciju |
 | Tuvināšanā „nemainīt loga izmēru, mainīt skatu”, pārvietošana ar peli | 0.61.0; pārbaudīts ar imitāciju |
 | Kad blakus mērķi vairs neredz, tveršanas lauks pēc 10 s atskaites paņem visu, un tāpat atpakaļ; atskaite un skaidrojums lauka vidū tikai šajā situācijā; logā slēdzis un laiks | Nākamajā versijā |

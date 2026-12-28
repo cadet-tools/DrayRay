@@ -2319,7 +2319,7 @@ export class Shooter {
       row.className = 'catalog-row' + (i === this._highlightShot ? ' hi' : '') + (!shot.score ? ' miss' : '');
       row.dataset.idx = String(i);
       row.innerHTML = `
-        <span>${i + 1}${shot.unsure ? ' ?' : ''}</span>
+        <span>${i + 1}${shot.unsure ? ' ?' : ''}${shot.target && this.posts.length ? `<small class="cat-target">${t('target.n', { n: shot.target })}</small>` : ''}</span>
         <span class="cat-score">${shot.score}</span>
         <span>${num(shot.time || 0, 2)} s</span>
       `;
