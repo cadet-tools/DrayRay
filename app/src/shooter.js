@@ -13,6 +13,7 @@ import { analysisButton } from './analysis/view.js';
 import { drawDigitalTarget, drawShotTraces } from './digitalTarget.js';
 import { icon } from './dom.js';
 import { confirmAction, toast } from './ui.js';
+import { NO_ZOOM, cleanZoom, zoomedDst, zoomAt, panBy, openZoomBox, zoomBoxFor } from './zoom.js';
 import { num, onLang, put, putAttr, putRaw, t, translate } from './i18n.js';
 
 const TRACE_MIN_DIST = 0.0006;
@@ -116,6 +117,7 @@ export class Shooter {
     this.countLabel = null;
     this.viewSrc = { x0: 0, y0: 0, x1: 1, y1: 1 };
     this.viewDst = { x: 0, y: 0, w: 1, h: 1 };
+    this.zoom = { ...NO_ZOOM };
 
     this._buildDom();
     this._bind();
@@ -144,6 +146,7 @@ export class Shooter {
         </header>
         <div class="view-target">
           <canvas class="view" role="img"></canvas>
+          <button class="icon zoom-toggle" type="button" data-i18n-attr="title:zoom.title;aria-label:zoom.title">${icon('zoom')}</button>
           <div class="lane-note hidden" role="status"></div>
           <button class="cam-retry hidden" type="button" data-i18n="cam.retry"></button>
           <div class="cam-loading hidden" aria-hidden="true"><span data-i18n="cam.waiting"></span><i></i></div>
@@ -363,6 +366,7 @@ export class Shooter {
     this.root.querySelector('.mask-add').addEventListener('click', () => { this.audio.click(); this.addMask(); this._toggleDetails(false); });
     this.root.querySelector('.mask-clear').addEventListener('click', () => { this.audio.click(); this._setMasks([]); });
     this._bindZoneDrag();
+    this._bindZoom();
     this.canvas.addEventListener('click', (e) => {
       if (this._dragged) { this._dragged = false; return; } // velkot robežu, neiezīmē mērķa stūri
       this._toggleDetails(false);
@@ -876,7 +880,7 @@ export class Shooter {
   }
 
   addMask() {
-    const d = this.viewDst, n = this.masks?.length || 0;
+    const d = this._visible(), n = this.masks?.length || 0;
     if (!this.H || !this.camera.ready || this.isActive || n >= MASKS_MAX) return;
     // Jauns laukums, ko neredz un neievēro, nevienam neder: slēdzi ieslēdz.
     if (!this.masksOn) { this.masksOwn = true; this.onWindowChoice?.('masksOn', true); }
@@ -908,7 +912,7 @@ export class Shooter {
 
   // Punkts kadrā -> vieta uz audekla; rokturi vienmēr paliek redzamajā attēlā.
   _handle(p) {
-    const d = this.viewDst, q = this._normToCanvas(p);
+    const d = this._visible(), q = this._normToCanvas(p);
     return { x: Math.min(d.x + d.w, Math.max(d.x, q.x)), y: Math.min(d.y + d.h, Math.max(d.y, q.y)) };
   }
 
@@ -1337,6 +1341,7 @@ export class Shooter {
   }
 
   dispose() {
+    zoomBoxFor(this.root)?.close(true);
     navigator.mediaDevices?.removeEventListener?.('devicechange', this._onDevices);
     this._countdownGen += 1;
     this.state = STATE.IDLE;
@@ -1619,7 +1624,67 @@ export class Shooter {
       this._smoothViewDst = null;
     }
     this.viewSrc = src;
-    this.viewDst = dst;
+    this.viewDst = zoomedDst(dst, this.zoom, W, Hh);
+  }
+
+  setZoom(zoom) {
+    this.zoom = cleanZoom(zoom) || { ...NO_ZOOM };
+    this.zoomBtn.classList.toggle('on', this.zoom.z > 1 || this.zoom.fill || this.zoom.size > 1);
+    this.render();
+    this.onZoom?.(this);
+  }
+
+  // Lietotāja maiņa: parāda un saglabā.
+  _changeZoom(zoom) {
+    this.setZoom(zoom);
+    this.onWindowChoice?.('zoom', this.zoom);
+    zoomBoxFor(this.root)?.sync();
+  }
+
+  _bindZoom() {
+    this.zoomBtn = this.root.querySelector('.zoom-toggle');
+    this.zoomBtn.addEventListener('click', () => {
+      this.audio.click();
+      this._toggleDetails(false);
+      openZoomBox({ near: this.root, name: this._label, sizable: !!this.neighbours && this.neighbours().length > 1, get: () => this.zoom, set: (v) => this._changeZoom(v), onClose: () => this.zoomBtn.focus() });
+    });
+    const cv = this.canvas;
+    cv.addEventListener('wheel', (e) => {
+      if (!this.camera.ready) return;
+      e.preventDefault();
+      const p = this._eventPoint(e);
+      this._changeZoom(zoomAt(this.zoom, this.viewDst, this.zoom.z * (e.deltaY < 0 ? 1.15 : 1 / 1.15), p.x, p.y, cv.width, cv.height));
+    }, { passive: false });
+    // Pārbīde ar peli vai pirkstu, ja nekas cits netiek vilkts.
+    const movable = () => this.viewDst.w > cv.width + 1 || this.viewDst.h > cv.height + 1;
+    let from = null;
+    cv.addEventListener('pointerdown', (e) => {
+      if (e.button || this._grabAt(e) || !movable()) return;
+      from = { ...this._eventPoint(e), moved: false };
+      cv.setPointerCapture(e.pointerId);
+    });
+    cv.addEventListener('pointermove', (e) => {
+      if (!from) return;
+      const p = this._eventPoint(e);
+      // Neliela roka trīce ir klikšķis (mērķa stūra iezīmēšana), nevis pārbīde.
+      if (!from.moved && Math.hypot(p.x - from.x, p.y - from.y) < 5 * p.scale) return;
+      this._dragged = true;
+      this.setZoom(panBy(this.zoom, this.viewDst, p.x - from.x, p.y - from.y, cv.width, cv.height));
+      from = { ...p, moved: true };
+    });
+    const end = () => {
+      if (from?.moved) this.onWindowChoice?.('zoom', this.zoom);
+      from = null;
+    };
+    cv.addEventListener('pointerup', end);
+    cv.addEventListener('pointercancel', end);
+    cv.addEventListener('touchstart', (e) => { if (movable()) e.preventDefault(); }, { passive: false });
+  }
+
+  // Attēla daļa, kas redzama uz audekla.
+  _visible() {
+    const d = this.viewDst, x = Math.max(0, d.x), y = Math.max(0, d.y);
+    return { x, y, w: Math.min(this.canvas.width, d.x + d.w) - x, h: Math.min(this.canvas.height, d.y + d.h) - y };
   }
 
   _containDst(src, frameAspect, W, Hh) {
@@ -1789,7 +1854,7 @@ export class Shooter {
   _drawHandles(ctx) {
     if (!this._editable) return;
     const scale = this.canvas.width / (this.canvas.clientWidth || this.canvas.width), r = 9 * scale;
-    const d = this.viewDst, keep = (v, lo, hi) => Math.min(hi - r - 2 * scale, Math.max(lo + r + 2 * scale, v));
+    const d = this._visible(), keep = (v, lo, hi) => Math.min(hi - r - 2 * scale, Math.max(lo + r + 2 * scale, v));
     const dot = (at, fill) => {
       // Pie attēla malas rokturi pavelk uz iekšu, lai tas redzams vesels.
       const p = { x: keep(at.x, d.x, d.x + d.w), y: keep(at.y, d.y, d.y + d.h) };

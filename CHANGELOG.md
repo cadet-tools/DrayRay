@@ -2,6 +2,11 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
+## [0.53.0] – 2026-12-28
+
+- Katrā logā tuvināšanas poga: kameras tuvinājums, attēls pa visu logu un loga lielums pārvietojamā lodziņā; „Atcelt” atjauno iepriekšējo.
+- Logā var tuvināt ar peles ritenīti un pārbīdīt velkot. Trāpījumu uztveršana nemainās.
+
 ## [0.52.0] – 2026-12-28
 
 Nav publicēta. Pārbaudīts tikai ar imitētu kameru.

@@ -2,6 +2,7 @@
 // Auto kalibrācijas rezultātus un mērķa ģeometriju NESAGLABĀ: tie atkarīgi no telpas
 // un kameras novietojuma, tāpēc katrā treniņā jānosaka no jauna.
 
+import { cleanZoom } from './zoom.js';
 import { MASKS_MAX } from './engine/zones.js';
 import { TASK_IDS } from './edu/tasks.js';
 import { OWN_MAX } from './edu/questions.js';
@@ -40,6 +41,7 @@ function cleanAreas(s) {
     windowMasksOn: cleanList(s.windowMasksOn, flag),
     windowZones: cleanList(s.windowZones, (v) => cleanShape(v)),
     windowPerTarget: cleanList(s.windowPerTarget, flag),
+    windowZoom: cleanList(s.windowZoom, cleanZoom),
     windowExtra: cleanList(s.windowExtra, (v) => (Array.isArray(v) ? v.slice(0, 3).filter((x) => int(x, 0, 3) !== undefined) : undefined)),
     windowMasks: cleanList(s.windowMasks, (v) => (Array.isArray(v) ? v.slice(0, MASKS_MAX).map(cleanShape).filter(Boolean) : undefined))
   });
