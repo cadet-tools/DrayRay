@@ -11,7 +11,7 @@ Lapa ir projekta vadības centrs: paralēlie darbi, rinda uz testa vidi, aprobā
 | Kas | Vērtība |
 |---|---|
 | `main` un publiskā vide | 0.49.3: 0.49.2 funkcijas ar īstu kameru (Jānis 28.12.) |
-| Testa vide | 0.61.0, zars `claude/project-thread-r9jpnf`, [PR 34](https://github.com/cadet-tools/DrayRay/pull/34), nav apvienots, gaida Jāņa aprobāciju |
+| Testa vide | 0.61.1, zars `claude/project-thread-r9jpnf`, [PR 34](https://github.com/cadet-tools/DrayRay/pull/34), nav apvienots, gaida Jāņa aprobāciju |
 | Kas tajā apvienots | tveršana ap mērķi un izslēgtie laukumi, tuvināšana, spoguļošana, lāzera krāsa, „?” skaidrojumi, vairākas kameras, vingrinājumi un mērķu bibliotēka, Studio, projektora mērķis |
 | Pārbaudīts tikai ar imitāciju | viss jaunais; vairākas īstas kameras, projektors un izdrukātas lapas nav pārbaudītas |
 | Nākamajā versijā | tveršanas lauks pēc 10 s atskaites paņem visu, kad blakus mērķi vairs neredz, un atpakaļ; slēdzis un laiks logā |

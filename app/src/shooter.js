@@ -146,12 +146,12 @@ export class Shooter {
           <button class="icon shot-edit hidden" type="button" data-i18n-attr="title:win.fix;aria-label:win.fix">${icon('undo')}</button>
           <button class="icon phone-link" type="button" data-i18n-attr="title:conn.forShooter;aria-label:conn.forShooter">${icon('phone')}</button>
           <button class="icon view-toggle" type="button">${icon('camera')}</button>
+          <button class="icon zoom-toggle" type="button" data-i18n-attr="title:zoom.title;aria-label:zoom.title">${icon('zoom')}</button>
           <button class="icon details-toggle" type="button" aria-expanded="false" data-i18n-attr="title:win.details;aria-label:win.details">${icon('gear')}</button>
           <button class="icon fullscreen-toggle" type="button" data-i18n-attr="title:win.fullscreen;aria-label:win.fullscreen">${icon('full')}</button>
         </header>
         <div class="view-target">
           <canvas class="view" role="img"></canvas>
-          <button class="icon zoom-toggle" type="button" data-i18n-attr="title:zoom.title;aria-label:zoom.title">${icon('zoom')}</button>
           <div class="lane-note hidden" role="status"></div>
           <button class="cam-retry hidden" type="button" data-i18n="cam.retry"></button>
           <div class="cam-loading hidden" aria-hidden="true"><span data-i18n="cam.waiting"></span><i></i></div>
