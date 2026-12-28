@@ -4,6 +4,8 @@
 
 Pašreizējais stāvoklis, zari un kurš drīkst ko darīt: **[docs/HANDOFF.md](docs/HANDOFF.md)**. Izlasi to pirms jebkuras izmaiņas.
 
+**Viss, kas notiek ar DRYRAY: [PROGRESS.md](https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-v2vjrk/progress/PROGRESS.md)** (teksta versija).
+
 **Kas šobrīd notiek ar DRYRAY** (plāns pa posmiem, progress, idejas, gaidāmie lēmumi), mašīnlasāmi: [progress/data.json](https://raw.githubusercontent.com/cadet-tools/DrayRay/claude/project-thread-v2vjrk/progress/data.json). Lasīšanas un atjaunošanas kārtība: [progress/README.md](https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-v2vjrk/progress/README.md). Cilvēkam to rāda testa vides lapa `#/izstrades-progress-un-plans`. Kamēr lapa nav `main`, abi faili ir zarā `claude/project-thread-v2vjrk`.
 
 ## Pašreizējā fāze (2026-12-28): publicēts 0.49.2, zarus liek iekšā pa vienam
@@ -45,6 +47,8 @@ Ja dokumenti ir pretrunā: jaunākais Jāņa lēmums, tad `DRYRAY_PRODUKTS.md`, 
 - Lietojuma limits nedrīkst pazaudēt darbu: darbu bieži saglabā (commit un push savā zarā; `[skip ci]`, ja testa vidi nedrīkst atjaunot) un pieraksta, kas izdarīts un kas vēl jādara. Ja limits beidzas, saglabā visu nepabeigto un turpina no šī pieraksta, līdzko limits atjaunojas.
 
 ## Pēc katra notikuma (obligāti, Jāņa prasība 28.12.2026.)
+
+Viss, kas notiek ar DRYRAY: [PROGRESS.md](https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-v2vjrk/progress/PROGRESS.md).
 
 Notikums ir jauna prasība vai ideja, statusa maiņa, jauna versija testa vai publiskajā vidē, apvienošana, apturēts darbs vai jautājums Jānim.
 
