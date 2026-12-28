@@ -1,13 +1,38 @@
-# Progresa un plāna lapa
+# Progresa un projekta vadības lapa
 
-Jāņa prasība (28.12.2026.): viena lapa ārpus rīka, kur redzams viss plāns pa posmiem, progress, visas idejas, kas noticis un kas gaida viņu. Atjaunojama ar katru ideju.
+Jāņa prasība (28.12.2026.): viens projekta vadības centrs Jānim un aģentiem: plāns pa posmiem, prasības un idejas, Claude un Codex paralēlie darbi, versijas, testa vides rinda, pārbaudes, aprobācija, kļūdas, gaidāmie lēmumi, publiskā versija, atjaunošanas punkti un vēsture.
 
-- Adrese: testa vides `#/izstrades-progress-un-plans` (atver `progress/`). Publiskajā vidē lapas nav.
-- AI aģentiem: lasi [PROGRESS.md](PROGRESS.md) (teksts) vai `data.json`; testa vides lapu aiz frāzes nevajag atvērt. `node progress/check.cjs` pēc katras datu maiņas pārraksta `PROGRESS.md`, un tas jāsaglabā tajā pašā commit.
-- Saturs: tikai `data.json`. Lapa to lasa no GitHub zara `claude/project-thread-v2vjrk`, tāpēc **datu atjaunošanai nevajag ne PR, ne izvietošanu**: pietiek ar push uz šo zaru (kešs līdz 5 min). Repozitorijs ir publisks, tāpēc tur neraksta neko privātu.
-- Kas raksta: pavediens „Izveidot izstrādes progresa un plāna lapu”. Citi pavedieni par katru jaunu ideju, statusa maiņu, jaunu versiju testa vai publiskajā vidē un jautājumu Jānim nosūta tam vienu īsu ziņu (ko, kurš posms, statuss).
-- Ideju liek sākotnējā plāna posmā (01–13); ja neder nekur, sadaļā „K”. Punktus nedzēš; atceltam liek `later` ar piezīmi.
-- Vienmēr nošķir: uzbūvēts, testēts (imitācija), publicēts, Jāņa praktiski apstiprināts (Jāņa prasība). `ok` liek tikai pēc Jāņa praktiska apstiprinājuma, ne par plāna apstiprinājumu; ja `ok` punkts ir arī publicēts, pievieno `"p": 1`.
-- `decide` ir Jāņa gaidāmie lēmumi, `ask` — kas viņam jāpārbauda.
-- Statusi: `ask`, `doing`, `test`, `built`, `ok` (tikai Jāņa apstiprināts), `pub`, `todo`, `later`. Maina arī `updated`, pēc tam `node progress/check.cjs`.
+- Adrese: testa vides `/progress/` (arī `#/izstrades-progress-un-plans`). Publiskajā vidē lapas nav.
+- AI aģentiem: lasi [PROGRESS.md](PROGRESS.md) vai `data.json`; testa vides lapu aiz frāzes nevajag atvērt.
+- **Datu avots ir tikai `data.json`.** Lapa to lasa no GitHub zara `claude/project-thread-v2vjrk`, tāpēc datu atjaunošanai nevajag ne PR, ne izvietošanu: pietiek ar push uz šo zaru (kešs līdz 5 min). Repozitorijs ir publisks: neko privātu tur neraksta.
+- Lapa tikai rāda. Tā neko neizvieto, neatjauno un nemaina statusus; pārlūka kodā nav un nedrīkst būt GitHub atslēgu. Aprobācijas rezultātus ieraksta aģents pēc Jāņa vārdiem.
+- Kas raksta: pavediens „Izveidot izstrādes progresa un plāna lapu”. Citi aģenti par katru notikumu nosūta tam īsu ziņu: ko, kurš posms un versija, statuss, zars, PR.
+
+## Atjaunošana
+
+1. `git pull` (vienmēr no jaunākā, lai nepārrakstītu cita darbu).
+2. Labo `data.json`, maini `updated`.
+3. `node progress/check.cjs`: pārbauda datus, papildina statusu vēsturi, atvasina vecos laukus (`s`, `p`, `decide`, `queue`; tos ar roku neraksta) un pārraksta `PROGRESS.md`. Ja ir kļūda, neko nesaglabā.
+4. `node progress/test.cjs`, ja mainīts lapas kods.
+5. `data.json` un `PROGRESS.md` vienā commit.
+
+## Dati
+
+| Lauks | Saturs |
+|---|---|
+| `phases[].items[]` | prasības un idejas: `id` (nemainās), `t`, `st`, `facts`, `na`, `agent`, `ver`, `d`, `n` |
+| `deploy[]` | rinda uz testa vidi: `state` = `ready`, `checks`, `permission`, `merge`, `deploying`, `failed`; pēc izvietošanas `done: true` (neizdzēš) |
+| `work[]` | paralēlie darbi; `status` kā prasībām, `items` = saistīto prasību id; ja apstājies limita dēļ, `resume` |
+| `approvals[]` | pa testa versijai: `checks[].result` = `none`, `ok`, `fail`, `again`, `na` |
+| `bugs[]` | `orig` ir Jāņa sākotnējais formulējums (nemaina); skaidrojumu liek `interpretation`; atkārtošanos pievieno `history` |
+| `decisions[]` | `answer` tukšs = gaida; atbildētos neizdzēš; `later` = apzināti atlikts |
+| `releases[]`, `restore[]`, `log[]` | versiju vēsture, atjaunošanas punkti, notikumi |
+
+## Noteikumi
+
+- Ideju liek sākotnējā plāna posmā (01–13); ja neder nekur, sadaļā „K”. Neko nedzēš: atceltam `cancelled`, atliktam `later` ar piezīmi.
+- Statusi (`st`) ir `calc.js`. Pieci fakti (`built`, `auto`, `test`, `ok`, `pub`) ir neatkarīgi: katru liek tikai, ja ir konkrēts pierādījums. Nezināms nav izpildīts. `na` = neattiecas (piemēram, dokumentācijai nav programmas testa).
+- `ok` fakts tikai pēc Jāņa praktiska apstiprinājuma, ne par plāna apstiprinājumu.
+- Versiju, kas vēl nav izvietota, nerāda kā pieejamu (`versions.test`, `versions.public`).
+- Progress ir prasību skaits (bez atliktām, atceltām un neattiecināmām), ne darba stundas.
 - Būve: `cloudflare/build-test.cjs` kopē mapi `progress/`. Zaram, ko liek testa vidē, šīm rindām jābūt, citādi lapa pazūd.

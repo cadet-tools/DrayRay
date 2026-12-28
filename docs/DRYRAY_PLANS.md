@@ -493,3 +493,12 @@ Stāvoklis **2026-12-28**. „Zarā” nozīmē: kods ir GitHub zarā, publiskaj
 | Publisko vidi darbināt pa īstam, ne demonstrācijas režīmā | 0.49.3: publiskajā vidē īstā programma ar kameru; pārbaudīta ar viltus kameru pārlūkā, ne ar aprīkojumu |
 | Praktiskā sistēmas un drošības pārbaude ar reālu aprīkojumu jau notiek, izņemot global shutter kameru un IR lāzeru | Notiek (Jānis); global shutter kamera ar IR lāzeru vēl nav pārbaudīta |
 
+### 28.12.2026. · progresa lapa kā projekta vadības centrs
+
+| Jāņa prasība (saīsināti) | Stāvoklis |
+|---|---|
+| Viens vadības centrs Jānim un aģentiem: kopsavilkums, rinda uz testa vidi, paralēlie darbi, statusi, aprobācija, kļūdas, versiju vēsture, atjaunošanas punkti, lēmumi, datu svaigums, filtri | Uzbūvēts (`progress/`), pārbaudīts ar `progress/test.cjs` un pārlūkā; Jānis vēl nav apstiprinājis |
+| Uzbūvēts, automātiski pārbaudīts, testa vidē, aprobēts un publicēts ir neatkarīgi fakti; progresu rēķina pēc prasību skaita, neskaitot atliktās un atceltās | Uzbūvēts |
+| Neko nezaudēt: esošās prasības, idejas un vēsture; pirms izmaiņām atjaunošanas punkts | Zars `atjaunosana-progresa-lapa-v1`; `check.cjs` neļauj dzēst ierakstus |
+| Aprobācijas atzīmēšana lapā tikai ar drošu glabāšanu, bez GitHub atslēgām klienta kodā | Nav ieviesta; rezultātus ieraksta aģents |
+| Progresa lapai īstais logo, izkārtojums pa visu ekrānu, teksti nepārklājas | Uzbūvēts, pārbaudīts pārlūkā 320–2560 px; Jānis vēl nav apstiprinājis |

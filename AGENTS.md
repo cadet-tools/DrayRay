@@ -54,7 +54,7 @@ Viss, kas notiek ar DRYRAY: [PROGRESS.md](https://github.com/cadet-tools/DrayRay
 Notikums ir jauna prasība vai ideja, statusa maiņa, jauna versija testa vai publiskajā vidē, apvienošana, apturēts darbs vai jautājums Jānim.
 
 1. Atjauno dokumentāciju: [plāns un prasību reģistrs](docs/DRYRAY_PLANS.md), [nodošana](docs/HANDOFF.md) un citi dokumenti, kurus notikums skar.
-2. Uzturi progresa un plāna lapu. Līdz lapa ir `main`, tās dati un kārtība ir zarā `claude/project-thread-v2vjrk` (`progress/README.md`); citi pavedieni ziņo lapas pavedienam.
+2. Uzturi progresa un plāna lapu. Līdz lapa ir `main`, tās dati un kārtība ir zarā `claude/project-thread-v2vjrk` (`progress/README.md`); citi pavedieni ziņo lapas pavedienam. Ziņā: ko, posms, versija, statuss, izstrādātājs (Claude, Codex vai cits), zars, PR; atsevišķi, kas uzbūvēts, automātiski pārbaudīts, testa vidē, Jāņa aprobēts un publicēts. `data.json` pirms labošanas paņem jaunāko un saglabā tikai caur `node progress/check.cjs`; cita aģenta ierakstus nedzēš.
 3. Kad jaunākā dokumentācija ir gatava, uzreiz ziņo Jānim.
 4. Par katru jaunu versiju uzreiz ziņo Jānim: versija, kur tā ir un kas tajā ir.
 
