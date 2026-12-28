@@ -2,6 +2,10 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
+## [0.55.0] – 2026-12-28
+
+- Telefona kamerai datorā redz saņemto kadru skaitu; ja to ir par maz, parādās brīdinājums, jo īss zibsnis var pazust.
+
 ## [0.54.0] – 2026-12-28
 
 - Katram dalībniekam loga iestatījumos sava lāzera krāsa; noklusējumā tā, kas iestatījumos. Ar dažādām krāsām katram savi izslēgtie laukumi. IR kamerai izvēles nav.

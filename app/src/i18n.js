@@ -405,6 +405,11 @@ const TEXTS = {
   'legend.missed': ['Garām: {n}', 'Missed: {n}'],
 
   // --- Gaismas rādītājs ---
+  'conn.fps': ['Saņem {n} kadrus sekundē', 'Receiving {n} frames per second'],
+  'conn.fpsLow': ['Maz kadru: {n} sekundē', 'Too few frames: {n} per second'],
+  'cam.fpsLow': ['Maz kadru no telefona: {n} sekundē', 'Too few frames from the phone: {n} per second'],
+  'cam.fpsHint': ['Īss zibsnis var pazust.', 'A short flash may be lost.'],
+  'conn.fpsHint': ['Īss lāzera zibsnis var netikt pamanīts. Pievirzi telefonu maršrutētājam, aizver citas lietotnes un ļauj tam atdzist.', 'A short laser flash may be missed. Move the phone closer to the router, close other apps and let it cool down.'],
   'light.title': ['Gaisma mērķa zonā', 'Light in the target area'],
   'light.peak': ['Pīķis {n}', 'Peak {n}'],
   'light.bg': ['Fons {n}', 'Background {n}'],
