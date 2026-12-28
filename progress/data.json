@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T17:51:22Z",
+ "updated": "2026-12-28T17:53:29Z",
  "versions": {
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
@@ -2272,6 +2272,29 @@
       ]
      ],
      "s": "doing"
+    },
+    {
+     "id": "K-13",
+     "t": "Katrai jaunai testa versijai aprobācijas tabula un saite uz to progresa lapā (dara visi aģenti)",
+     "d": "12-28",
+     "st": "built",
+     "facts": {
+      "built": true
+     },
+     "na": [
+      "auto",
+      "test",
+      "ok"
+     ],
+     "agent": "Claude",
+     "n": "Sākot ar 0.61.0; ierakstīts norādēs aģentiem",
+     "history": [
+      [
+       "2026-12-28T17:53:29Z",
+       "built"
+      ]
+     ],
+     "s": "built"
     }
    ]
   }
@@ -2849,7 +2872,8 @@
      "todo": "Atver lapu telefonā un datorā",
      "expect": "Logo, izkārtojums un teksti ir kārtībā"
     }
-   ]
+   ],
+   "table": "https://claude.ai/artifact/KJtmr57whX532Jo83xP3J7"
   },
   {
    "id": "A1",
@@ -2873,6 +2897,10 @@
    "decision": "",
    "bugs": [],
    "links": [
+    [
+     "Aprobācijas tabula (dokuments)",
+     "https://claude.ai/artifact/KJtmr57whX532Jo83xP3J7"
+    ],
     [
      "Testa vide",
      "https://dryray-tests.cadet-latvia.workers.dev"
@@ -2927,7 +2955,8 @@
      "result": "none",
      "note": ""
     }
-   ]
+   ],
+   "table": "https://claude.ai/artifact/KJtmr57whX532Jo83xP3J7"
   }
  ],
  "bugs": [
@@ -3436,7 +3465,8 @@
    "checks": "GitHub pilnais komplekts izturēts (imitēta kamera)",
    "env": "Testa vidē",
    "approbation": "Nav pārbaudīts",
-   "published": false
+   "published": false,
+   "table": "https://claude.ai/artifact/KJtmr57whX532Jo83xP3J7"
   },
   {
    "v": "0.60.0",
@@ -3520,7 +3550,8 @@
    "checks": "Izturētas pirms izvietošanas",
    "env": "Testa vidē (kā daļa no 0.55.0)",
    "approbation": "Daļēji: ap mērķi un izslēgtie laukumi darbojas",
-   "published": false
+   "published": false,
+   "table": "https://claude.ai/artifact/KJtmr57whX532Jo83xP3J7"
   },
   {
    "v": "0.54.0",

@@ -9,6 +9,14 @@ Jāņa prasība (28.12.2026.): viens projekta vadības centrs Jānim un aģentie
 - **Aprobācija lapā:** rezultātu, komentāru, attēlus un lēmumu saglabā testa vides serveris (`cloudflare/aprobacija.mjs`, aiz piekļuves frāzes) repozitorijā `APROBACIJA_REPO` mapē `aprobacija/`. Vajag GitHub secret `APROBACIJA_GITHUB_TOKEN` (tikai šim repozitorijam, Contents: read and write). Bez tā lapā rakstīts, ka atzīmēšana nav pieslēgta. Pārbaude: `node cloudflare/aprobacija.test.mjs`. Kad Jānis raksta „aprobācija pabeigta”, aģents nolasa `aprobacija/<versija>.json` un attēlus un atjauno `data.json`.
 - Kas raksta: pavediens „Izveidot izstrādes progresa un plāna lapu”. Citi aģenti par katru notikumu nosūta tam īsu ziņu: ko, kurš posms un versija, statuss, zars, PR.
 
+## Aprobācijas tabula
+
+Obligāti katrai jaunai testa versijai (Jāņa prasība 28.12.2026.), dara tas aģents, kas versiju ieliek testa vidē:
+
+1. Izveido Claude dokumentu „DRYRAY <versija>: aprobācija” pēc [0.61.0 parauga](https://claude.ai/artifact/KJtmr57whX532Jo83xP3J7): pārbaudes, rezultāta izvēle, komentāri un attēli, gala lēmums.
+2. Saiti ieraksti `data.json`: `approvals[]` ieraksta `table` un `releases[]` ieraksta `table`. Bez tās `check.cjs` neļauj saglabāt.
+3. Ja nevari veidot dokumentu (piemēram, Codex), paprasi lapas pavedienam.
+
 ## Atjaunošana
 
 1. `git pull` (vienmēr no jaunākā, lai nepārrakstītu cita darbu).

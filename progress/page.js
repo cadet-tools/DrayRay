@@ -104,7 +104,7 @@ function sections() {
   if (key !== approvedKey) { approvedKey = key; fill('approve', approvals.map((a) => {
     const done = a.checks.filter((c) => c.result !== 'none' && c.result !== 'again').length;
     const reqs = allItems(data).filter((i) => a.items.includes(i.id));
-    return card(esc(`Versija ${a.ver}`), [['Izvietota', when(a.deployed)], ['Jaunie labojumi', esc(a.fixes)], ['Atkārtoti pārbaudītās kļūdas', esc(a.retests)], ['Kā pārbaudīt', esc(a.how)], ['Pārbaudes', `${done} pabeigtas, ${a.checks.length - done} atlikušas`], ['Tavs apstiprinājums', esc(a.decision || 'vēl nav')], ['Atrastās kļūdas', esc(a.bugs.join(', ') || 'nav pierakstītas')], ['Saites', a.links.map(([t, u]) => link(u, t)).join(' · ')]],
+    return card(esc(`Versija ${a.ver}`), [['Izvietota', when(a.deployed)], ['Jaunie labojumi', esc(a.fixes)], ['Atkārtoti pārbaudītās kļūdas', esc(a.retests)], ['Kā pārbaudīt', esc(a.how)], ['Pārbaudes', `${done} pabeigtas, ${a.checks.length - done} atlikušas`], ['Tavs apstiprinājums', esc(a.decision || 'vēl nav')], ['Atrastās kļūdas', esc(a.bugs.join(', ') || 'nav pierakstītas')], ['Aprobācijas tabula', link(a.table, 'Atvērt un aizpildīt')], ['Saites', a.links.filter(([, u]) => u !== a.table).map(([t, u]) => link(u, t)).join(' · ')]],
       `<ul class="items">${a.checks.map((c) => `<li><span class="st"><span class="dot" style="--c:var(${{ ok: '--ok', fail: '--ask', again: '--test' }[c.result] || '--todo'})"></span>${RESULT[c.result]}</span><div>${esc(c.t)} <small>${esc(c.note)}</small></div></li>`).join('')}</ul>
       <details><summary class="plain">Iekļautās prasības (${reqs.length})</summary><ul>${reqs.map((i) => `<li>${esc(i.t)}</li>`).join('')}</ul></details>
       <div class="mark" data-ver="${esc(a.ver)}"></div>`);
@@ -114,7 +114,7 @@ function sections() {
   fill('bugs', bugs.map((b) => card(esc(`${b.id} · ${b.title}`), [['Stāvoklis', label(b.st)], [esc(b.source), `«${esc(b.orig)}»`], ['Skaidrojums', esc(b.interpretation)], ['Konstatēta', `${when(b.found)} · ${esc(b.foundIn)}`], ['Prioritāte', esc(b.prio)], ['Atbild', esc(b.agent)], ['Labota versijā', esc(b.fixedIn)], ['Aprobācija', esc(b.approbation)], ['Vēsture', esc((b.history || []).join('; '))], ['Dokuments', link(b.link, 'Atvērt')]])));
 
   const releases = (data.releases || []).filter((r) => match(r, { agent: r.agent, ver: r.v }));
-  fill('releases', releases.map((r) => card(esc(`${r.v} · ${when(r.date)}`), [['Kopsavilkums', esc(r.summary)], ['Izstrādāja', esc(r.agent)], ['GitHub', [r.commit ? link(`${GH}/commit/${r.commit}`, `commit ${r.commit}`) : '', link(r.pr, 'PR')].filter(Boolean).join(' · ')], ['Pārbaudes', esc(r.checks)], ['Vide', esc(r.env)], ['Aprobācija', esc(r.approbation)], ['Publicēšana', r.published ? 'Publicēta' : 'Nav publicēta']])));
+  fill('releases', releases.map((r) => card(esc(`${r.v} · ${when(r.date)}`), [['Kopsavilkums', esc(r.summary)], ['Izstrādāja', esc(r.agent)], ['GitHub', [r.commit ? link(`${GH}/commit/${r.commit}`, `commit ${r.commit}`) : '', link(r.pr, 'PR')].filter(Boolean).join(' · ')], ['Pārbaudes', esc(r.checks)], ['Vide', esc(r.env)], ['Aprobācija', esc(r.approbation)], ['Aprobācijas tabula', link(r.table, 'Atvērt')], ['Publicēšana', r.published ? 'Publicēta' : 'Nav publicēta']])));
   $('log').innerHTML = (data.log || []).filter((l) => match(l, {})).map(([d, t]) => `<li><b>${day(d)}</b> ${esc(t)}</li>`).join('');
 
   const restore = (data.restore || []).filter((r) => match(r, { ver: r.ver }));

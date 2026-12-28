@@ -1,16 +1,16 @@
 # DRYRAY progress un plāns
 
-Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-28T17:51:22Z.
+Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-28T17:53:29Z.
 
 Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.61.0 (viss gaidošais vienā; gaida tavu pārbaudi). Izvietošanā: nekas.
 
 ## Progress pēc prasību skaita
 
-- Uzbūvēts: 66/103 (64%), kods vai darbs ir gatavs
+- Uzbūvēts: 67/104 (64%), kods vai darbs ir gatavs
 - Automātiski pārbaudīts: 58/95 (61%), ar imitētu kameru
 - Testa vidē: 51/89 (57%), ir vai ir bijis testa vidē
 - Praktiski aprobēts: 8/95 (8%), Jānis, ar īstām ierīcēm
-- Publicēts: 38/103 (37%), publiskajā vidē vai galvenajā versijā
+- Publicēts: 38/104 (37%), publiskajā vidē vai galvenajā versijā
 
 Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. Tas nav darba stundu vai termiņa mērs.
 
@@ -68,6 +68,7 @@ Pašlaik nekas.
 - Atkārtotās pārbaudes: Zonas rokturi un rāmis, laukumi testa režīmā, „?” pārklāšanās. 0.55.0 neizpildītās pārbaudes arī pārbaudi šeit.
 - Kā pārbaudīt: Atver testa vidi un ej cauri sarakstam ar īstu kameru un lāzeru.
 - Jāņa gala apstiprinājums: nav
+- Aprobācijas tabula: https://claude.ai/artifact/KJtmr57whX532Jo83xP3J7
 - Kameras skata spoguļošana · Nav pārbaudīts
 - Tuvināšana ar «nemainīt loga izmēru» · Nav pārbaudīts
 - Zonas rokturi un laukumi testa režīmā · Nav pārbaudīts
@@ -85,6 +86,7 @@ Pašlaik nekas.
 - Atkārtotās pārbaudes: Trāpījumi ap mērķi un izslēgtie laukumi pārbaudīti (visticamāk 0.51.0)
 - Kā pārbaudīt: Atver testa vidi, kalibrē mērķi un ej cauri sarakstam ar īstu kameru un lāzeru.
 - Jāņa gala apstiprinājums: nav
+- Aprobācijas tabula: https://claude.ai/artifact/KJtmr57whX532Jo83xP3J7
 - Trāpījumus uztver arī ap mērķi · Pārbaudīts — darbojas · 28.12.
 - Izslēgtajos laukumos trāpījumus neskaita · Pārbaudīts — darbojas · 28.12.
 - Zonas stūrus var vilkt brīvā formā · Nav pārbaudīts
@@ -291,6 +293,7 @@ Pašlaik nekas.
 - K-10 [Plānots] Balss komandas: programma izsauc komandas balsī · Claude · 12-28 · Tu izlēmi ieviest · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - K-11 [Gaida Jāņa aprobāciju] Progresa lapas dizains: īstais logo, visa ekrāna platums, teksts nepārklājas · Claude · 12-28 · Testa vidē 0.61.0; pārbaudīts tikai ar imitāciju · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
 - K-12 [Izstrādē] Aprobāciju atzīmēt lapā ar komentāriem un attēliem, glabāt GitHub · Claude · 12-28 · Gaida tavu izvēli par repozitoriju un piekļuves atslēgu · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- K-13 [Uzbūvēts] Katrai jaunai testa versijai aprobācijas tabula un saite uz to progresa lapā (dara visi aģenti) · Claude · 12-28 · Sākot ar 0.61.0; ierakstīts norādēs aģentiem · Uzbūvēts: jā; Automātiski pārbaudīts: neattiecas; Testa vidē: neattiecas; Praktiski aprobēts: neattiecas; Publicēts: nē
 
 ## Versiju vēsture
 

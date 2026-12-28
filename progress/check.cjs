@@ -27,6 +27,9 @@ function validate(data, previous) {
     if ((i.st === 'pub' || i.st === 'stable') && !(i.facts || {}).pub) bad.push(`${i.id}: «publicēts» bez publicēšanas fakta`);
   }
   const ids = new Set(items.map((i) => i.id));
+  // Katrai testa versijai kopš 0.61.0 vajag aprobācijas tabulu (Jāņa prasība 28.12.2026.).
+  const test = (data.versions || {}).test || '';
+  if (test.localeCompare('0.61.0', undefined, { numeric: true }) >= 0 && !data.approvals.some((a) => a.ver === test && /^https:\/\//.test(a.table || ''))) bad.push(`testa versijai ${test} nav aprobācijas tabulas saites (approvals[].table)`);
   for (const a of data.approvals) {
     for (const x of a.items) if (!ids.has(x)) bad.push(`${a.id}: nav punkta ${x}`);
     for (const c of a.checks) if (!RESULT[c.result]) bad.push(`${a.id}: nezināms rezultāts ${c.result}`);
@@ -77,7 +80,7 @@ function markdown(data) {
     ...list('Izvietotie no rindas', data.deploy.filter((q) => q.done).map((q) => join(q.ver, q.name, q.summary))),
     ...list('Paralēlie darbi', data.work.map((w) => join(w.id, w.name, w.goal, `posms ${w.phase}`, w.agent, `zars ${w.branch}`, w.pr, `versija ${w.ver}`, `sākts ${w.started}`, `pēdējā darbība ${w.last}`, ST[w.status][0], w.blockers, w.resume && `jāturpina no: ${w.resume}`))),
     ...list('Gaida Jāņa pārbaudi', data.ask),
-    ...data.approvals.flatMap((a) => list(`Aprobācija ${a.ver} (izvietota ${a.deployed})`, [`Iekļauts: ${a.fixes}`, `Atkārtotās pārbaudes: ${a.retests}`, `Kā pārbaudīt: ${a.how}`, `Jāņa gala apstiprinājums: ${a.decision || 'nav'}`, ...a.checks.map((c) => join(c.t, RESULT[c.result], c.note)), `Prasības: ${a.items.join(', ')}`])),
+    ...data.approvals.flatMap((a) => list(`Aprobācija ${a.ver} (izvietota ${a.deployed})`, [`Iekļauts: ${a.fixes}`, `Atkārtotās pārbaudes: ${a.retests}`, `Kā pārbaudīt: ${a.how}`, `Jāņa gala apstiprinājums: ${a.decision || 'nav'}`, `Aprobācijas tabula: ${a.table || 'nav'}`, ...a.checks.map((c) => join(c.t, RESULT[c.result], c.note)), `Prasības: ${a.items.join(', ')}`])),
     ...list('Kļūdas', data.bugs.map((b) => join(b.id, b.title, `«${b.orig}» (${b.source})`, `konstatēta ${b.found} ${b.foundIn}`, `prioritāte ${b.prio}`, b.agent, ST[b.st][0], b.fixedIn && `labota ${b.fixedIn}`, `aprobācija: ${b.approbation}`, b.link))),
     ...list('Tagad notiek', data.now), ...list('Nākamais', data.next),
     ...data.phases.flatMap((p) => list(`${p.k} · ${p.title}`, p.items.map((i) => join(`${i.id} [${ST[i.st][0]}] ${i.t}`, i.agent, i.ver, i.d, i.n, facts(i))))),

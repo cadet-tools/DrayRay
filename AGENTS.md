@@ -57,6 +57,7 @@ Notikums ir jauna prasība vai ideja, statusa maiņa, jauna versija testa vai pu
 2. Uzturi progresa un plāna lapu. Līdz lapa ir `main`, tās dati un kārtība ir zarā `claude/project-thread-v2vjrk` (`progress/README.md`); citi pavedieni ziņo lapas pavedienam. Ziņā: ko, posms, versija, statuss, izstrādātājs (Claude, Codex vai cits), zars, PR; atsevišķi, kas uzbūvēts, automātiski pārbaudīts, testa vidē, Jāņa aprobēts un publicēts. `data.json` pirms labošanas paņem jaunāko un saglabā tikai caur `node progress/check.cjs`; cita aģenta ierakstus nedzēš.
 3. Kad jaunākā dokumentācija ir gatava, uzreiz ziņo Jānim.
 4. Par katru jaunu versiju uzreiz ziņo Jānim: versija, kur tā ir un kas tajā ir.
+5. Katrai jaunai testa versijai (sākot ar 0.61.0) izveido aprobācijas tabulu un ieliec saiti uz to progresa lapā (`approvals[].table` un `releases[].table`). Obligāti visiem aģentiem; kārtība: [progress/README.md](progress/README.md#aprobācijas-tabula).
 
 ## Vides
 
