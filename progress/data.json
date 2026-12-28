@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T13:13:23Z",
+ "updated": "2026-12-28T13:27:26Z",
  "versions": {
   "public": "0.49.2",
   "publicNote": "demonstrācija ar imitētu kameru",
@@ -8,18 +8,18 @@
  },
  "now": [
   "Trāpījumu tveršana: tuvināšana logā un sava lāzera krāsa katram (pilnā pārbaude).",
-  "Vairāku kameru plāns gaida tavu atbildi.",
+  "Studio pirmā daļa (mērķu sagatavošana) un vairākas kameras: plāns apstiprināts, darbs jāsāk.",
   "Šī lapa."
  ],
  "ask": [
   "Pārbaudi 0.52.0 testa vidē (trāpījumi ap mērķi, zonas, vairāki mērķi) un pasaki, vai der.",
-  "Apstiprini vairāku kameru plānu vai pasaki, ko mainīt (mērķu skaits, kameru veidi).",
   "Fiziskie testi ar īstu kameru un lāzeru, kad vari; arī projektors.",
   "Kad būs laiks: Google OAuth klients (04. posms), publiskā versija ar īstu kameru, licences un juridiskā puse.",
   "Dokumentācijas PR 31: apvienot (testa vidi nemaina), kad vari."
  ],
  "next": [
   "Tuvināšana un lāzera krāsas testa vidē (ar tavu atļauju)",
+  "Studio: mērķu sagatavošanas rīks (līdz 12 mērķiem) paralēli pārējam",
   "Telefona kadru rādītājs, trāpījumu glabāšana telefonā, «?» skaidrojumi",
   "Vingrinājumi, dueļi un mērķu bibliotēka jaunajā dizainā",
   "Projektora mērķis",
@@ -399,20 +399,36 @@
    "goal": "Vairākas stacijas un kameras, mērķi aiz stūra.",
    "items": [
     {
-     "s": "ask",
-     "t": "Vairākas kameras vienai personai: plāns gatavs, gaida tavu apstiprinājumu",
+     "s": "ok",
+     "t": "Vairāku kameru plāns apstiprināts",
      "d": "12-28",
-     "n": "Jāizlemj arī mērķu skaits (ieteikums 12) un kameru veidi"
+     "n": "28.12."
     },
     {
      "s": "todo",
      "t": "Vairākas kameras individuālajā un vadītāja režīmā, vingrinājumi pa kamerām",
-     "d": "12-28"
+     "d": "12-28",
+     "n": "Telefoni un USB kameras"
     },
     {
      "s": "todo",
      "t": "Trases ar stacijām, laiks starp tām, «šaut / nešaut» un secība",
      "d": "12-23"
+    },
+    {
+     "s": "todo",
+     "t": "Vairākām kamerām der gan telefoni, gan USB kameras",
+     "d": "12-28"
+    },
+    {
+     "s": "todo",
+     "t": "IP kameras (ieplānot, vēlāk)",
+     "d": "12-28"
+    },
+    {
+     "s": "todo",
+     "t": "Līdz 12 mērķiem katrai personai, ar atšķirīgiem stūru kodiem",
+     "d": "12-28"
     }
    ],
    "link": "https://github.com/cadet-tools/drayray/blob/claude/project-thread-r9jpnf/docs/uzdevumi/06_trases.md"
@@ -426,6 +442,16 @@
      "s": "todo",
      "t": "Veidot, izmēģināt, saglabāt, eksportēt un importēt savus uzdevumus",
      "d": "12-23"
+    },
+    {
+     "s": "todo",
+     "t": "Studio sāk būvēt jau tagad, paralēli pārējam",
+     "d": "12-28"
+    },
+    {
+     "s": "todo",
+     "t": "Pirmais Studio rīks: izvēlies mērķi un skaitu, sagatavo drukāšanai ar dažādiem stūru kodiem (nevis vienkārši «drukāt visu»)",
+     "d": "12-28"
     }
    ],
    "link": "https://github.com/cadet-tools/drayray/blob/claude/project-thread-r9jpnf/docs/uzdevumi/07_studio.md"
@@ -619,7 +645,7 @@
  "log": [
   [
    "12-28",
-   "0.50.0–0.52.0 testa vidē: trāpījumi ap mērķi, zonas, vairāki mērķi. Jauna ideja: vairākas kameras."
+   "0.50.0–0.52.0 testa vidē: trāpījumi ap mērķi, zonas, vairāki mērķi. Apstiprināts vairāku kameru plāns; Studio sāk būvēt paralēli."
   ],
   [
    "12-28",
