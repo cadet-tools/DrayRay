@@ -431,7 +431,7 @@ const TEXTS = {
   'set.aroundOn': ['Tvert', 'Capture'],
   'set.aroundOff': ['Netvert', 'Do not capture'],
   'win.laser': ['Lāzera krāsa', 'Laser colour'],
-  'win.laserDefault': ['Kā iestatījumos: {name}', 'As in settings: {name}'],
+  'win.laserDefault': ['{name} (kopīgā)', '{name} (shared)'],
   'zoom.title': ['Skata tuvināšana', 'View zoom'],
   'zoom.image': ['Kameras tuvinājums', 'Camera zoom'],
   'zoom.fill': ['Attēls pa visu logu', 'Fill the whole window'],
