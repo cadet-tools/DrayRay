@@ -394,7 +394,7 @@ Jānim ir projektors un aizsargbrilles; pārbaude uz projektora vēl nav notikus
 
 ## Zari un PR
 
-Stāvoklis 2026-12-28, ap 15:35. Zaru nosaukumi sākas ar `claude/project-thread-`. Zarus nedzēš.
+Stāvoklis 2026-12-28, ap 15:45. Zaru nosaukumi sākas ar `claude/project-thread-`. Zarus nedzēš.
 
 **Vēl nav `main`:**
 
@@ -410,7 +410,7 @@ Stāvoklis 2026-12-28, ap 15:35. Zaru nosaukumi sākas ar `claude/project-thread
 | `mwjxn4-041` | 0.41.0 | – | savs nodarbības laiks | atcelts, neņem |
 | `v2vjrk` | – | – | progresa un plāna lapa Jānim (`progress/`) | būvē; testa vidē vēl nav |
 
-PR 34 atvērts kā melnraksts. Zaros vēl top, bet testa vidē nav: tuvināšana logos, sava lāzera krāsa katram dalībniekam, telefona kadru rādītājs.
+PR 34 atvērts kā melnraksts. 0.55.0 (tuvināšana logā, sava lāzera krāsa, telefona kadru rādītājs) ir gatava zarā, bet testa vidē vēl nav; gaida Jāņa „jā”.
 
 **Jau `main` (0.49.2):** `pu8wpf` (PR 32), `codex/dizaina-audits` (PR 33) un tajos ietvertie `mwjxn4-03e`, `-030`, `-031`, `tgba6a`, `vyezub`, `mwjxn4-042`, `t0q3hg`, `b34ioo`, `cjo14q`, `ti74ua`. PR 26 un 27 ir aizvērti, to saturs ir iekšā.
 
@@ -463,3 +463,4 @@ Stāvoklis **2026-12-28**. „Zarā” nozīmē: kods ir GitHub zarā, publiskaj
 |---|---|
 | Pēc katra notikuma uzturēt dokumentāciju un progresa lapu (obligāti) | Ierakstīts [norādēs aģentiem](../AGENTS.md); spēkā |
 | Ziņot, kad jaunākā dokumentācija ir gatava, un kad gatava jauna versija, ar to, kas tajā ir | Ierakstīts norādēs; spēkā |
+| Progresa lapai jābūt lasāmai AI, un dokumentos jābūt norādei, lai visi aģenti zina, kas notiek ar DRYRAY | Norāde uz datiem ierakstīta [norādēs aģentiem](../AGENTS.md) un [nodošanā](HANDOFF.md) |
