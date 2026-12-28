@@ -2,6 +2,10 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
+## [0.61.1] – 2026-12-28
+
+- Lupas (tuvināšanas) poga pārcelta no kameras attēla uz loga pogu rindu blakus kamerai un iestatījumiem.
+
 ## [0.61.0] – 2026-12-28
 
 Testa vides apkopojums pēc Jāņa prasības; nav publicēts. Vienā versijā apvienots 0.55.1–0.60.0, arī projektora mērķis (0.59.0).
