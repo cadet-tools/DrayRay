@@ -1,15 +1,15 @@
 # DRYRAY progress un plāns
 
-Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-28T22:36:00Z.
+Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-28T23:00:00Z.
 
 Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.62.0 (vairākas kameras; gaida tavu pārbaudi). Izvietošanā: nekas.
 
 ## Progress pēc prasību skaita
 
-- Uzbūvēts: 73/109 (67%), kods vai darbs ir gatavs
-- Automātiski pārbaudīts: 64/100 (64%), ar imitētu kameru
+- Uzbūvēts: 74/110 (67%), kods vai darbs ir gatavs
+- Automātiski pārbaudīts: 65/101 (64%), ar imitētu kameru
 - Testa vidē: 52/93 (56%), ir vai ir bijis testa vidē
-- Praktiski aprobēts: 9/100 (9%), Jānis, ar īstām ierīcēm
+- Praktiski aprobēts: 9/101 (9%), Jānis, ar īstām ierīcēm
 - Publicēts: 30/100 (30%), programma izvietota publiskajā vidē
 
 Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. Tas nav darba stundu vai termiņa mērs.
@@ -65,7 +65,6 @@ Pašlaik nekas.
 
 - 0.62.0 ir testa vidē: aprobācijā pie versijas 0.62.0 atzīmē 9 punktus
 - DRYRAY CONTROL aprobācija ir gatava lietošanai: atver Aprobācija, pie versijas 0.61.1 atzīmē rezultātus un spied „Saglabāt”
-- Pārbaudi 0.61.1 testa vidē (saraksts sadaļā «Aprobācija») un pasaki, kas der un kas ne.
 - Fiziskie testi: notiek; vēl jāpārbauda ar global shutter kameru un IR lāzeru (arī projektors).
 
 ## Aprobācija 0.62.0 (izvietota 2026-12-28T19:07:35Z)
@@ -171,7 +170,7 @@ Pašlaik nekas.
 ## Tagad notiek
 
 - Progresa lapa pārcelta uz DRYRAY CONTROL: https://dryray-control.cadet-latvia.workers.dev
-- 0.61.1 ir testa vidē un gaida tavu pārbaudi. Nākamajā versijā: 10 s atskaite tveršanas laukumam.
+- 0.62.0 ir testa vidē un gaida tavu pārbaudi.
 
 ## Nākamais
 
@@ -343,6 +342,7 @@ Pašlaik nekas.
 - K-13 [Uzbūvēts] Katrai jaunai testa versijai aprobācijas tabula un saite uz to progresa lapā (dara visi aģenti) · Claude · 12-28 · Sākot ar 0.61.0; ierakstīts norādēs aģentiem · Uzbūvēts: jā; Automātiski pārbaudīts: neattiecas; Testa vidē: neattiecas; Praktiski aprobēts: neattiecas; Publicēts: nē
 - K-14 [Uzbūvēts] DRYRAY CONTROL: privāts vadības sākuma ekrāns ar astoņām sadaļām, atsevišķa izvietošana · Claude · 12-28 · Tava prasība 28.12.; pārbaudīts pārlūkā, vēl neesi apstiprinājis · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - K-15 [Gaida Jāņa aprobāciju] DRYRAY CONTROL nepilnību novēršana C01–C11: privātā glabātuve, sinhronizācija, uzskaite katrai versijai, punktu identifikatori, datu aizsardzība, paneļa versija, vecās adreses, testu uzskaite, publicēšanas statuss · Claude · CONTROL 1.1.0 · 2026-12-28 · Izvietots DRYRAY CONTROL 1.1.0; pilns aprobācijas cikls īstajā panelī ar testa datiem izturēts. Gaida tavu praktisko pārbaudi · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: neattiecas; Praktiski aprobēts: nē; Publicēts: neattiecas
+- K-16 [Gaida Jāņa aprobāciju] DRYRAY CONTROL: tumšā, gaišā un sistēmas tēma, palielināms teksts un pieejamības iestatījumi visās sadaļās · Claude · CONTROL 1.2.0 · 2026-12-29 · Tavs uzdevums 29.12. naktī. Publisko un testa rīku neaiztikt · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: neattiecas; Praktiski aprobēts: nē; Publicēts: neattiecas
 
 ## Versiju vēsture
 
@@ -437,6 +437,7 @@ Pašlaik nekas.
 
 ## Kas noticis
 
+- 2026-12-29: DRYRAY CONTROL 1.2.0: „Skats un lasāmība” (tēmas, teksta izmērs, kontrasts, atstarpes)
 - 2026-12-29: Vecās progresa lapas adreses no nākamās testa versijas vedīs uz DRYRAY CONTROL (kods zarā v2vjrk, vēl nav izvietots)
 - 2026-12-28: 0.62.0 (vairākas kameras) ielikta testa vidē; pievienota tās aprobācijas uzskaite ar 9 punktiem
 - 2026-12-28: DRYRAY CONTROL 1.1.0 izvietots; aprobācijas glabātuve pieslēgta un pārbaudīta ar testa datiem

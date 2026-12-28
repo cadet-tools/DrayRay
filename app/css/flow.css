@@ -1607,3 +1607,24 @@ dialog.lesson-zoom[open]{box-sizing:border-box;position:fixed;inset:0;margin:0;w
 @container (max-width:430px){.shooter:not(:fullscreen) .shooter-head button.icon{width:36px;min-width:36px}}
 @media (min-width:901px){@container (max-width:500px){html:not(.phone) .shooter:not(:fullscreen) .shooter-head .who{flex:1 1 calc(100% - 68px)}}}
 @media (max-width:900px){@container (max-width:430px){.shooter:not(:fullscreen) .shooter-head .who{flex-basis:40px}}}
+
+/* Vadītāja dalībnieka logs ar vairākām kamerām (flow/windowCams.js): galvenā kamera augšā, papildu zem tās. */
+.view-target.has-cams>canvas.view{height:62%}
+.win-tiles{position:absolute;left:0;right:0;bottom:0;height:38%;display:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:2px}
+.view-target.has-cams>.win-tiles{display:grid}
+.view-target>.win-tiles.big{height:100%;z-index:6}
+.win-tile{position:relative;min-width:0;min-height:0;padding:0;overflow:hidden;background:#000;border:1px solid var(--line);clip-path:none}
+.win-tile canvas{position:absolute;inset:0;width:100%;height:100%}
+.win-tile .cam-label{text-align:left;font-weight:600}
+.win-tile::before,.win-tile::after{display:none}
+.win-cam-add{position:absolute;right:8px;bottom:8px;z-index:2;min-height:36px;padding:4px 10px;font-size:13px;background:rgba(10,13,14,.85)}
+.view-target.has-cams>.win-cam-add{bottom:calc(38% + 8px)}
+.view-target.has-cams>.light-hud{bottom:calc(38% + 4px)}
+/* Grafiskajā attēlā trāpījumi no visām kamerām ir uz digitālā mērķa. */
+#app[data-feed=graphic] .view-target>:is(.win-tiles,.win-cam-add){display:none}
+.catalog-row .cat-target{display:block;color:var(--muted);font-size:12px}
+.win-posts{display:grid;gap:8px}
+.win-posts ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.win-posts ul:empty{display:none}
+.win-posts .post select{grid-column:1/-1}
+.win-posts .hint{margin:0}

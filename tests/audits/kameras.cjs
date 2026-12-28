@@ -6,6 +6,58 @@ let failed = 0;
 const check = (name, ok, extra = '') => { if (!ok) failed += 1; console.log(`${ok ? 'OK' : 'KĻŪDA'} ${name}${extra ? `: ${extra}` : ''}`); };
 const POS = { x: 440, y: 90, w: 380 };
 
+// Vadītāja nodarbība: kameras pievieno dalībnieka logā; šāvieni no visām krājas viņa sērijā.
+async function lesson(b) {
+  const c = await L.ctx(b, { width: 1366, height: 900 });
+  const p = await c.newPage();
+  const errs = []; p.on('pageerror', (e) => errs.push(e.message));
+  const open = async () => {
+    await p.goto(`http://127.0.0.1:${port}/`);
+    await p.waitForSelector('#intro', { state: 'detached' });
+    await L.enter(p);
+    await L.pane(p, 'shooters');
+    await L.start(p);
+    await p.waitForSelector('.details-toggle', { state: 'visible', timeout: 30000 });
+    await p.waitForFunction(() => window.cv && window.cv.Mat, null, { timeout: 40000 });
+    await p.evaluate(async (sheets) => {
+      const { Shooter } = await import('/src/shooter.js');
+      const up = Shooter.prototype.update;
+      Shooter.prototype.update = function () { if (this.index === 1) window.__one = this; return up.call(this); };
+      for (const [i, id] of [[0, 'camA'], [2, 'camB'], [3, 'camC'], [1, 'camD']]) await window.__sim.view(id, sheets[i], { x: 420, y: 90, w: 380 });
+    }, L.sheets);
+  };
+  const win = p.locator('.shooter').nth(0);
+  const posts = () => p.evaluate(() => window.__one.posts.map((x) => [x.index, x.camera.deviceId, !!x.H]));
+  await open();
+  await win.locator('.details-toggle').click();
+  await win.locator('.camera-select').selectOption({ label: 'Imitēta kamera A' });
+  await win.locator('.details-close').click();
+  for (let n = 1; n <= 2; n++) {
+    await win.locator('.win-cam-add').click();
+    await p.waitForFunction((k) => window.__one.posts.length === k && window.__one.targetsFound, n, { timeout: 20000 });
+  }
+  check('nodarbība: divas papildu kameras dalībnieka logā', (await posts()).map((x) => x[1]).join() === 'camB,camC' && await win.locator('.win-tile').count() === 2, JSON.stringify(await posts()));
+  await win.locator('.win-tile').first().click();
+  check('nodarbība: kameru var parādīt pa visu logu', await win.locator('.win-tile:visible').count() === 1);
+  await win.locator('.win-tile:visible').click();
+  await win.locator('button.start').click();
+  await p.waitForFunction(() => window.__one.state === 'live', null, { timeout: 15000 });
+  await p.waitForTimeout(600);
+  for (const cam of ['camB', 'camC', 'camA']) { await p.evaluate((i) => window.__sim.views[i].shot(105, 148.5), cam); await p.waitForTimeout(400); }
+  const shots = await p.evaluate(() => window.__one.shots.map((q) => [q.score, q.target]));
+  check('nodarbība: šāvieni no visām kamerām vienā sērijā', JSON.stringify(shots) === '[[10,3],[10,4],[10,1]]', JSON.stringify(shots));
+  await p.screenshot({ path: `${__dirname}/shots/kameras_nodarbiba.png` });
+  await open();
+  await p.waitForFunction(() => window.__one?.posts.length === 2, null, { timeout: 30000 }).catch(() => {});
+  check('nodarbība: papildu kameras saglabājas', (await posts()).length === 2, JSON.stringify(await posts()));
+  await p.locator('.shooter').nth(0).locator('.details-toggle').click();
+  await p.locator('.shooter').nth(0).locator('.win-posts .post button').first().click();
+  await p.waitForFunction(() => window.__one.posts.length === 1, null, { timeout: 10000 }).catch(() => {});
+  check('nodarbība: kameru var noņemt', (await posts()).length === 1, JSON.stringify(await posts()));
+  check('nodarbība: bez JS kļūdām', !errs.length, errs.join());
+  await c.close();
+}
+
 (async () => {
   require('fs').mkdirSync(`${__dirname}/shots`, { recursive: true });
   const b = await L.launch();
@@ -193,6 +245,7 @@ const POS = { x: 440, y: 90, w: 380 };
       check(`${lang}: bez JS kļūdām`, !errs.length, errs.join());
       await c.close();
     }
+    await lesson(b);
   } finally { await b.close(); }
   process.exitCode = failed ? 1 : 0;
 })();

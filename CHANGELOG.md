@@ -2,10 +2,19 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
-## [0.63.0] – 2026-12-28
+## [0.65.0] – 2026-12-28
 
 - Ja vienā kamerā ir vairāki dalībnieki un blakus mērķi vairs neredz, pēc 10 sekunžu atskaites tveršanas lauks paņem arī tā daļu; kad mērķi atkal redz, pēc atskaites sadalījums atgriežas. Atskaite un skaidrojums ir lauka vidū.
 - Katra loga iestatījumos: „Ja blakus mērķi neredz” (paplašināt vai nemainīt) un atskaites sekundes (3–60).
+
+## [0.64.0] – 2026-12-28
+
+Pārbaudīts tikai ar imitētām kamerām.
+
+- Vadītāja nodarbībā katram dalībniekam var pievienot vēl kameras, katrai savu mērķi: dalībnieka loga iestatījumos („Mērķis un kamera”, „Vēl kameras”) vai ar pogu „+ Pievienot kameru” logā. Šāvieni no visām krājas viņa sērijā; tabulā redz, kurā mērķī trāpīts.
+- Papildu kameru attēli ir dalībnieka logā zem galvenās; pieskaroties attēlu parāda visā logā. Nākamajā reizē kameras pievienojas pašas.
+- Ar 4 dalībniekiem papildu mērķi sākas no 5. (lapas sagatavo Studio). Rokturu starp kamerām dalībnieka logā nav; tveršana ap mērķi un izslēgtie laukumi uz papildu kamerām neattiecas.
+- Versija 0.63.0 atstāta tveršanas lauka atskaitei.
 
 ## [0.62.1] – 2026-12-28
 

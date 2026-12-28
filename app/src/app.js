@@ -19,6 +19,7 @@ import { initFeed } from './flow/feed.js';
 import { initSideWidth } from './flow/sideWidth.js';
 import { cameraPicks } from './flow/cameraPick.js';
 import { postPicks } from './flow/posts.js';
+import { windowCams } from './flow/windowCams.js';
 import { Home, WIP_ROUTES, exerciseName } from './flow/home.js';
 import { SettingsPanel } from './panel.js';
 import { calibPrompt } from './flow/calibPrompt.js';
@@ -102,7 +103,7 @@ function persist() {
   saved.setup = {
     exercise: solo_ ? kept.exercise : ex, distance: solo_ ? kept.distance : distance, shotCount: solo_ ? kept.shotCount : shotCount,
     windowTargets: state.windowTargets, windowModes: state.windowModes,
-    windowAround: state.windowAround, windowRelease: state.windowRelease, windowView: state.windowView, windowZones: state.windowZones, windowMasks: state.windowMasks, windowMasksOn: state.windowMasksOn, windowExtra: state.windowExtra, windowPerTarget: state.windowPerTarget, windowZoom: state.windowZoom, windowLaser: state.windowLaser,
+    windowAround: state.windowAround, windowRelease: state.windowRelease, windowView: state.windowView, windowZones: state.windowZones, windowMasks: state.windowMasks, windowMasksOn: state.windowMasksOn, windowExtra: state.windowExtra, windowPerTarget: state.windowPerTarget, windowZoom: state.windowZoom, windowLaser: state.windowLaser, windowPosts: state.windowPosts,
     groupName, shooterCount, cameraCount, detectionMode, cameraProfile,
     // Telefona kamera pastāv tikai savienojuma laikā, tāpēc to nesaglabā.
     deviceIds: Array.from(deviceIds, (id) => (isPhoneCamera(id) ? null : id || null)),
@@ -349,6 +350,10 @@ const renderPosts = postPicks({
   getSession: () => session,
   onChange(list) { ((saved.solo ||= {}).windowPosts ||= [])[0] = list; store(); }
 });
+const lessonCams = windowCams({
+  getSession: () => session,
+  onChange(i, list) { (state.windowPosts ||= [])[i] = list; persist(); }
+});
 const renderCameraPicks = cameraPicks({
   getSession: () => session,
   onPick(slots, deviceId, label) {
@@ -462,7 +467,7 @@ async function launch(isSolo, friends = 0, task = null) {
     : friends ? { ...common, shooterCount: friends, cameraCount: 1, names: [] }
       : { ...common, shooterCount: state.shooterCount, cameraCount: state.cameraCount, names: names.slice(), blockedBy: (s) => laneBlock(s.index - 1),
         windowCameras: (state.windowCameras || []).slice(), windowTargets: state.windowTargets, windowModes: state.windowModes,
-        windowAround: state.windowAround, windowRelease: state.windowRelease, windowView: state.windowView, windowZones: state.windowZones, windowMasks: state.windowMasks, windowMasksOn: state.windowMasksOn, windowExtra: state.windowExtra, windowPerTarget: state.windowPerTarget, windowZoom: state.windowZoom,
+        windowAround: state.windowAround, windowRelease: state.windowRelease, windowView: state.windowView, windowZones: state.windowZones, windowMasks: state.windowMasks, windowMasksOn: state.windowMasksOn, windowExtra: state.windowExtra, windowPerTarget: state.windowPerTarget, windowZoom: state.windowZoom, windowPosts: state.windowPosts,
         // Loga mērķa, noteikšanas un kameras izvēli saglabā nākamajai reizei.
         onWindow: (i, key, value) => { const list = { target: 'windowTargets', mode: 'windowModes', ...AREA_LISTS }[key]; (state[list] ||= [])[i] = value; persist(); },
         onCameraPick: (i, id) => { (state.windowCameras ||= [])[i] = id; persist(); } });
@@ -477,6 +482,8 @@ async function launch(isSolo, friends = 0, task = null) {
     if (!started || session !== current) return; // lietotājs jau atgriezies
     panel.showSettings(current.settings);
     if (isSolo) await renderPosts.restore(current.setup.windowPosts?.[0]);
+    await lessonCams.restore(current.setup.windowPosts);
+    if (session !== current) return;
     renderCameraPicks();
     renderPosts();
     if (task) drillView.open({ ...task, session: current, history: { distance: () => state.distance || null } });
