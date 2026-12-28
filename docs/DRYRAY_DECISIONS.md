@@ -96,6 +96,9 @@ Divas acu attēlu virknes pārslēdz kopā. Trīs kļūdu jautājumu vietā vien
 | 2026-12-25 | 03. posma aprobācijas labojumi (0.44.0) tikai testa vidē; apvienošana un publiskā vide tikai pēc Jāņa atsevišķa apstiprinājuma | Atkārtota aprobācija | Jānis |
 | 2026-12-25 | Trāpījumu uztveršanai ap mērķi ir slēdzis „tvert / netvert”; tverot rāda visu kameras redzamo laukumu | Jāņa prasība | Jānis |
 | 2026-12-25 | Slēdzis pēc noklusējuma izslēgts; mērķa zonā uztveršana nemainās, ārpus tās atsevišķa, stingrāka uztveršana | Strādājošās kombinācijas nedrīkst kļūt sliktākas | Izstrāde |
+| 2026-12-25 | Pirmais projektora mērķis ir duelis ar pagriežamām plāksnēm atsevišķā logā; jāparedz arī glancēts monitors | Jāņa uzdevums | Jānis |
+| 2026-12-25 | Projektora mērķim ir savs sarkanuma detektors; divatā šāvējs tiek noteikts pēc ekrāna puses | Aina kustas; kamera divus lāzerus neatšķir | Izstrāde |
+| 2026-12-25 | Projektoru kalibrē ar sākuma ekrānu, bez stūra kodiem | Jāņa prasība | Jānis |
 
 ## Neatrisinātie jautājumi
 

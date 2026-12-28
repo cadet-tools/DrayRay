@@ -36,6 +36,14 @@ Testa vidē vēl nav. Pārbaudīts tikai ar imitētu kameru.
 
 - Tuvināšanas lodziņā „Spoguļattēls”: apgriež kameras skatu pa kreisi un pa labi. Trāpījumu uztveršana nemainās.
 
+## [0.59.0] – 2026-12-28
+
+Nav publicēta. Pārbaudīts tikai ar imitētu kameru.
+
+### Pievienots
+
+- „Projektora mērķis” (Izstrādē): duelis ar pagriežamām plāksnēm 1 vai 2 šāvējiem atsevišķā logā projektoram vai monitoram. Kalibrēšana bez kodiem: sākuma ekrāns parāda piecus apļus, ko kamera atrod pati; rezerves ceļš ir četri krusti, ko atzīmē ar roku. Ekspozīciju un punkta jutību iestata pati; pēc tam piecu šāvienu lāzera pārbaude parāda nobīdi. Projektora logā ir BOOT un logotips (kalibrējot ūdenszīme, spēlē stūrī). Skaita sarkanā lāzera punktus. Papīra mērķu uztveršana nav mainīta. Pārbaudīts tikai ar imitētu kameru.
+
 ## [0.55.0] – 2026-12-28
 
 Nav publicēta. Pārbaudīts tikai ar imitētu kameru.

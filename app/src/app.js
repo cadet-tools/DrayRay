@@ -35,6 +35,7 @@ import { onConnectChange, onPhoneCamera, openPhoneDialog, takeCode } from './flo
 import { participantActive } from './flow/participant.js';
 import { isPhoneCamera, listVideoInputs } from './camera.js';
 import { RELAY_URL } from './connect/config.js';
+import { closeProjector } from './projector/control.js';
 import { watchBoards } from './flow/boards.js';
 import { showLessonQr } from './flow/register.js';
 import { currentLesson, laneNames, loadQueue, queueActions, watchLesson, loadLesson } from './flow/lesson.js';
@@ -247,6 +248,7 @@ function render(focus = true) {
   renderNav(role() || 'solo');
   markRoute(route);
   const page = isPage(route);
+  if (route !== 'projektors') closeProjector();
   if (page) { document.body.dataset.view = 'page'; renderPage(route); } else showSetup(route);
   showScreen(page ? 'info' : 'setup', focus);
   renderHome();

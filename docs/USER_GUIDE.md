@@ -262,6 +262,16 @@ With at least 3 hits in a series, there is an "Analyse" button below the result.
 
 **Settings → Open the developer window** (or Ctrl+Shift+D) opens a new window. Its **Log** lists what was pressed, what opened, notices, statuses, the camera and errors; **Download the log** or **Copy text** to attach it to a bug report. **Device**, **Storage** and **Display** help check a computer or phone: element bounds, taps, screen size. Data stays in this browser; typed text is not recorded and participant names are masked. Turn the mode off in the **App** tab.
 
+## Projector target (in development)
+
+Plates on a wall or monitor that swing when hit. You need a red laser and a colour camera.
+
+1. Open “Projector target” in the menu and press “Open the projector window”. Drag it to the projector or monitor and double-click for full screen.
+2. Point the camera so that it sees the whole picture and press “Calibrate”: the rest is automatic (a light screen, five discs on black, then the game) and the app sets exposure and dot sensitivity. Then shoot at five crosses: the ring must appear where you see the red dot. The app shows the offset, and you can “Continue” or “Calibrate again”. If that fails, use “Mark the corners by hand”. Calibrate again if the camera or projector is moved.
+3. Choose 1 or 2 shooters and press “Start”. With two, A shoots the left plates and B the right ones; a hit plate moves to the opponent. The winner is whoever empties their side, or has fewer plates after 60 seconds.
+
+Keep the program window visible. **A glossy screen reflects the beam like a mirror:** place it so the beam cannot bounce towards people.
+
 ## If something does not work
 
 | What you see | What to do |

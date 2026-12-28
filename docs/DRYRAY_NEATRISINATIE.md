@@ -171,6 +171,9 @@ Jānis datorā un telefonā saskarni atzina par pieņemamu. Tā **nav** fiziskā
 - Ar īstu lāzeru nav pārbaudīts neviens jaunais veids. Dzinējs pirmās 200 ms pēc sērijas sākuma šāvienu neskaita.
 - Vadītāja nodarbībā, ar vairākām kamerām un ar dalībnieku telefoniem vingrinājumi un dueļi vēl nestrādā.
 - Ieskaites slieksnis, laika limiti un priekšlaicīga šāviena noteikums ir izstrādes izvēles ([lēmumi](DRYRAY_DECISIONS.md)); gaida Jāņa vērtējumu praksē.
+## Projektora mērķis (0.34.0)
+
+Ar īstu aprīkojumu nav pārbaudīts. Jānoskaidro: vai sarkanais punkts ir redzams projicētā un monitora attēlā; vai DLP projektora krāsu mirgošana netraucē; cik lielai jābūt telpas gaismai. Vēl nav: rezultātu saglabāšana vēsturē, rezultāti dalībnieka telefonā, citi mērķu veidi.
 
 ## Fiziskais aprīkojums
 

@@ -16,7 +16,7 @@ const edit = (file, from, to) => {
 };
 
 fs.rmSync(out, { recursive: true, force: true });
-for (const item of ['index.html', 'results.html', 'dev.html', 'css', 'src', 'assets', 'targets']) fs.cpSync(path.join(root, 'app', item), path.join(out, item), { recursive: true });
+for (const item of ['index.html', 'projector.html', 'results.html', 'dev.html', 'css', 'src', 'assets', 'targets']) fs.cpSync(path.join(root, 'app', item), path.join(out, item), { recursive: true });
 fs.copyFileSync(path.join(root, 'AUTORTIESIBAS.md'), path.join(out, 'AUTORTIESIBAS.md'));
 // Jāņa progresa un plāna lapa (progress/README.md): tikai testa vidē, atsevišķa no programmas.
 fs.cpSync(path.join(root, 'progress'), path.join(out, 'progress'), { recursive: true });

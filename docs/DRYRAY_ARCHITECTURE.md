@@ -97,6 +97,12 @@ Agrākais ieteikums (WebSocket ar vietējo serveri) atmests: tam vajag servera p
 - **Tāfeles pārlūks:** tas pats Display skats, pievienots ar QR kodu.
 - **Arduino vai ESP32:** mērķis sūta to pašu `hit` notikumu. Ja tas zina tikai zonu, nevis vietu, notikumā ir `zone` lauks `u` un `vPos` vietā.
 
+### Projektora mērķis (0.34.0)
+
+`app/src/projector/`: `game.js` (noteikumi; mērķu veidi ir dati `TYPES`), `scene.js` (zīmējums), `screen.js` (`projector.html`, tikai rāda), `control.js` (sadaļa `#/projektors`: kamera, kalibrēšana, spēle), `spot.js` (punkta meklēšana), `calib.js` (kalibrēšana: melns ekrāns, pieci apļi pa vienam; vidējais pārbauda rezultātu). Pirms tam gaišā ekrānā pieskaņo ekspozīciju (ja kamera ļauj), pēc tam spēles ainā izmēra troksni un iestata punkta jutību. Kodus un OpenCV.js šī sadaļa nelieto. Kameras vai projektora pakustināšanu pēc kalibrēšanas tā nepamana; loga izmēra maiņu pamana. Logi sazinās ar `BroadcastChannel`, tāpēc abiem jābūt vienā pārlūkā. Kameru apstrādā programmas logs.
+
+`HitEngine` šeit netiek lietots: tas mācās nekustīgu papīra mērķi, bet projicētā aina kustas. `spot.js` skatās tikai sarkanā pārsvaru pret fonu, tāpēc ainā nedrīkst būt sarkanīgu toņu (to pārbauda `tests/audits/projektors.cjs`). Zaļš lāzers un IR kamera šeit neder. Stūra logotipā ir sarkans, tāpēc to laukumu punkta meklēšana izlaiž.
+
 ## 7. Datu drošība
 
 - Video neierakstīt un serverī neglabāt; atpazīšana notiek kameras ierīcē, tiešraide iet tikai starp lietotāja ierīcēm.

@@ -59,6 +59,13 @@ attēls visos izmēros. Piemēram, kameras kļūdu, pieslēgšanās un gaidīša
 izspēlē ar imitāciju noteiktos izmēros. Nav praktiski apstiprināta īsta telefona
 tastatūra, fiziskas ierīces, drukāšana uz papīra vai reāls otrais monitors.
 
+## Projektora mērķis (0.59.0)
+
+| ID | Skats | Adrese vai ceļš |
+|---|---|---|
+| PR1 | Sagatavošana: logs, kalibrēšana, spēle, rezultātu tabula | `#/projektors` (tikai datorā izvēlnē) |
+| PR2 | Projektora logs: BOOT, kalibrēšanas ekrāni, lāzera pārbaude, spēle, uzvarētājs | `projector.html` |
+
 ## 1. Kopējie elementi
 
 | ID | Elements | Kur kodā |

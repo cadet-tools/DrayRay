@@ -40,6 +40,8 @@ Rindas ir izpildes secībā, ne numuru secībā; posmu numurus un uzdevumu failu
 
 ## Piezīmes par paveikto
 
+- **Projektora mērķis, 0.34.0 (2026-12-25, Jāņa uzdevums ārpus posmu secības):** duelis ar pagriežamām plāksnēm projektoram vai monitoram. Pārbaudīts tikai ar imitētu kameru; gaida apvienošanu un pārbaudi ar īstu projektoru.
+
 **02. posma labojumi (versija 0.21.1; arī [Jāņa praktiskās pārbaudes atradumi](DRYRAY_SASKARNE_SALIDZINAJUMS.md), 7. sadaļa):** atjauno [salīdzinājuma](DRYRAY_SASKARNE_SALIDZINAJUMS.md) B kategorijas funkcijas (S1–S8, S10, S13, T5, I5) un izvēli «Kamera / Grafiskais» ([produkts](DRYRAY_PRODUKTS.md) 3. sadaļa). Ieteikums: pirms 03. un 04. posma, lai fiziskos izmēģinājumus var sākt ar kameras skatu. Nevienu atšķirību neizņem no plāna bez Jāņa apstiprinājuma.
 
 Versijā 0.21.2 tajā pašā PR salaboti saskarnes atradumi no pārbaudes ar web kameru. Uztveršanas atradumus P4, P5 (K4) un P10 pēc Jāņa lēmuma dara jau pirms 03. posma, atsevišķā PR (0.21.4). Pārējais 11. posma saturs nemainās ([neatrisinātie](DRYRAY_NEATRISINATIE.md)).
@@ -299,7 +301,7 @@ Sīkāk [05. uzdevumā](uzdevumi/05_vingrinajumi_duelji.md).
 
 | Prasība | Stāvoklis |
 |---|---|
-| Mērķi un vingrinājumi ar digitālu animāciju uz projektora | Pirmais (duelējošais koks) uzbūvēts zarā `rw393s` (0.34.0), bez PR |
+| Mērķi un vingrinājumi ar digitālu animāciju uz projektora | Pirmais (duelējošais koks) uzbūvēts zarā `rw393s` un pārnests uz jaunāko dizainu (0.59.0), bez PR |
 | Mērķis atveras jaunā logā; rezultātus rāda dalībniekiem | Uzbūvēts zarā `rw393s`; vēsturē un telefonā rezultātus nesaglabā |
 | Ja iespējams, arī uz glancēta monitora ekrāna | Zars `rw393s`; jāpārbauda ar īstu lāzeru (atspīdumi) |
 | Kalibrācija bez stūra kodiem ar sākuma ekrānu, automātiska jutība un kontrasts | Uzbūvēta zarā `rw393s`; nav pārbaudīta ar projektoru |
@@ -424,7 +426,7 @@ Stāvoklis 2026-12-28, ap 15:45. Zaru nosaukumi sākas ar `claude/project-thread
 | `b66q7r-taktiskie` | 0.37.0 | – | PR 29, mērķu bibliotēka, zonu vingrinājumi | nākamais pārnešanai |
 | `b66q7r` | 0.32.0 | 29 | vingrinājumi un dueļi | ietverts `b66q7r-taktiskie` |
 | `daaeic` | 0.36.0 | – | mērķu bibliotēka | ietverts `b66q7r-taktiskie` |
-| `rw393s` | 0.34.0 | – | projektora mērķis un kalibrācija | pēc bibliotēkas un vingrinājumiem |
+| `rw393s` | 0.59.0 | 34 | projektora mērķis un kalibrācija | 0.61.0, testa vidē |
 | `mwjxn4-03f` | 0.32.0 | – | 03.f darbs bez interneta, nepabeigts | pēc pārējiem zariem |
 | `mwjxn4-041` | 0.41.0 | – | savs nodarbības laiks | atcelts, neņem |
 | `v2vjrk` | – | – | progresa un plāna lapa Jānim (`progress/`) | būvē; testa vidē vēl nav |
