@@ -2,19 +2,9 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
-## [0.58.0] – 2026-12-28
+## [0.61.0] – 2026-12-28
 
-- Pie izvēlēm visā programmā „?” ar īsu skaidrojumu (datorā arī uzvirzot peli). Garās paskaidrojuma rindas, ko tas aizstāj, ekrānā vairs nestāv. Uztveršana un punkti nemainās. Versiju numuri 0.56–0.57 rezervēti paralēliem darbiem.
-
-
-## [0.57.0] – 2026-12-28
-
-Testa vidē vēl nav. Pārbaudīts tikai ar imitētu kameru.
-
-- Vingrinājumi, dueļi, mērķu bibliotēka un vadības lapa (zari 0.32.0–0.37.0, skat. zemāk) pārnesti uz 0.55.0 dizainu un trāpījumu tveršanu.
-## [0.55.1] – 2026-12-28
-
-- Tuvināšanas lodziņā „Spoguļattēls”: apgriež kameras skatu pa kreisi un pa labi. Trāpījumu uztveršana nemainās.
+Testa vides apkopojums pēc Jāņa prasības; nav publicēts. Vienā versijā apvienots 0.55.1–0.58.0 un 0.60.0.
 
 ## [0.60.0] – 2026-12-28
 
@@ -24,9 +14,23 @@ Nav publicēta un nav testa vidē. Pārbaudīts tikai ar imitētu kameru; nevien
 - Katrai lapai savs stūru kodu komplekts, līdz 48; lielākā drukā numuri pēc 48. sākas no 1. 1.–4. komplekts nemainās. Programma kamerā joprojām atpazīst 1.–4.
 - Punktus pēc zonām programma vēl neskaita; tas lapā atzīmēts „Izstrādē”.
 
+## [0.58.0] – 2026-12-28
+
+- Pie izvēlēm visā programmā „?” ar īsu skaidrojumu (datorā arī uzvirzot peli). Garās paskaidrojuma rindas, ko tas aizstāj, ekrānā vairs nestāv. Uztveršana un punkti nemainās. Versiju numuri 0.56–0.57 rezervēti paralēliem darbiem.
+
+## [0.57.0] – 2026-12-28
+
+Testa vidē vēl nav. Pārbaudīts tikai ar imitētu kameru.
+
+- Vingrinājumi, dueļi, mērķu bibliotēka un vadības lapa (zari 0.32.0–0.37.0, skat. zemāk) pārnesti uz 0.55.0 dizainu un trāpījumu tveršanu.
+
 ## [0.56.0] – 2026-12-28
 
 - Individuālajā treniņā vienam dalībniekam var pievienot vēl kameras (USB vai telefons), katrai savu mērķi, piemēram, aiz stūra. Šāvieni no visām krājas vienā sērijā ar vienu laiku; rezultātā redz, kurā mērķī trāpīts. Vienai personai līdz 12 mērķiem (5.–12. lapas druku nodrošina Studio). Pagaidām bez tveršanas ap mērķi un izslēgtajiem laukumiem papildu kamerās.
+
+## [0.55.1] – 2026-12-28
+
+- Tuvināšanas lodziņā „Spoguļattēls”: apgriež kameras skatu pa kreisi un pa labi. Trāpījumu uztveršana nemainās.
 
 ## [0.55.0] – 2026-12-28
 
