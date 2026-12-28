@@ -36,6 +36,7 @@ Ja dokumenti ir pretrunā: jaunākais Jāņa lēmums, tad `DRYRAY_PRODUKTS.md`, 
 - Speciāla kamera ir ieteikums, nevis prasība.
 - Neraksta, ka fiziskais simulators ir pārbaudīts.
 - Jāņa prasības pieraksta [prasību reģistrā](docs/DRYRAY_PLANS.md#jāņa-prasību-reģistrs) tajā pašā darbā, kurā tās saņemtas.
+- Par katru jaunu ideju, statusa maiņu, jaunu versiju testa vai publiskajā vidē un jautājumu Jānim atjauno arī [progresa lapu](progress/README.md).
 - Vadības lomu sauc „vadītājs” („Leader”), ne „instruktors”.
 - Katrs jauns ekrāns uzreiz ir sakārtots, vienots ar pārējiem un pārbaudīts telefonā un datorā.
 - Testa vide ir viena un atjaunojas ar katru PR: pirms PR atvēršanas vai papildināšanas saskaņo, vai tur netiek pārbaudīta cita versija.
