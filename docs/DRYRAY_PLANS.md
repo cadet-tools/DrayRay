@@ -247,7 +247,7 @@ Jāņa prasības vienuviet, lai nekas nepazūd. Agrākās pamatprasības (zīmol
 | 28.12.: vairāki izslēgti laukumi, pārveidojami, sarkani ar diagonālām svītrām; slēdzis katrā logā un kopējais | 0.51.0; pārbaudīts ar imitāciju |
 | 28.12.: katrā logā poga „pietuvināt mērķi / pilns skats”; sākumā pelēka, ar jautājumu „ieslēgt / turpināt bez / atcelt”; izslēgtie laukumi spēkā abos skatos | 0.51.0; pārbaudīts ar imitāciju |
 | 28.12.: tveršana (slēdži, zona, izslēgtie laukumi, skats) arī individuālajā treniņā | 0.51.0–0.52.0; pārbaudīts ar imitāciju |
-| 28.12.: abās platformās ķeksis „vienai personai vairāki mērķi” un izmantojamo mērķu atlase | 0.52.0; pārbaudīts ar imitāciju. Viena sērija visiem mērķiem (gaida Jāņa izvēli) |
+| 28.12.: abās platformās ķeksis „vienai personai vairāki mērķi” un izmantojamo mērķu atlase | 0.52.0; pārbaudīts ar imitāciju. Sēriju izvēlas: viena visiem vai katrā mērķī |
 | 28.12.: telefona kadru skaita rādītājs un īsa trāpījumu glabāšana telefonā | rādītājs sagatavots atsevišķā zarā; glabāšana vēl nav sākta |
 
 ### B. Dalībnieka telefona dizains (2026-12-25)
