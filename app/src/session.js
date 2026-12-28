@@ -96,6 +96,9 @@ export class Session {
       if (this.setup.windowExtra?.[i]?.length) s.setExtras(this.setup.windowExtra[i]);
       if (this.setup.solo) s.addMultiBox(el('soloMulti'));
       s.masksOwn = this.setup.windowMasksOn?.[i] ?? null;
+      s.onZoom = () => this._sizeWindows();
+      if (this.setup.windowLaser?.[i]) s.setLaser(this.setup.windowLaser[i]);
+      if (this.setup.windowZoom?.[i]) s.setZoom(this.setup.windowZoom[i]);
       s.refreshAround();
     });
     this._running = true;
@@ -291,9 +294,32 @@ export class Session {
     el('startAllBtn').disabled = this.shooters.every((s) => (s.isActive && !s.halted) || (!s.isActive && !!s.blockedBy()));
   }
 
+  // „Loga lielums”: rindai un kolonnai, kurā logs atrodas, dod lielāku daļu no režģa.
+  _sizeWindows() {
+    const grid = el('shooterGrid');
+    const sizes = this.shooters.map((s) => s.zoom.size);
+    const key = sizes.join();
+    if (key === this._sizes) return;
+    this._sizes = key;
+    grid.style.gridTemplateColumns = grid.style.gridTemplateRows = grid.style.gridAutoRows = '';
+    if (sizes.every((v) => v === 1)) return;
+    const style = getComputedStyle(grid);
+    const cols = style.gridTemplateColumns.split(' ').length;
+    const rows = Math.ceil(sizes.length / cols);
+    const weight = (test) => Math.max(1, ...sizes.filter((_, i) => test(i)));
+    if (cols > 1) grid.style.gridTemplateColumns = Array.from({ length: cols }, (_, c) => `minmax(0,${weight((i) => i % cols === c)}fr)`).join(' ');
+    if (rows > 1) {
+      // Vienā kolonnā ar ritināšanu logs kļūst augstāks, nevis atņem vietu citiem.
+      const base = parseFloat(style.gridTemplateRows) || 320;
+      grid.style.gridTemplateRows = Array.from({ length: rows }, (_, r) => `${Math.round(base * weight((i) => Math.floor(i / cols) === r))}px`).join(' ');
+    }
+  }
+
   _createShooters() {
     const grid = el('shooterGrid');
     grid.innerHTML = '';
+    grid.style.gridTemplateColumns = grid.style.gridTemplateRows = '';
+    this._sizes = '';
     grid.dataset.count = String(this.setup.shooterCount);
     el('app').dataset.count = String(this.setup.shooterCount);
 

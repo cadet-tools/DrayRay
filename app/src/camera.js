@@ -9,9 +9,14 @@ export const cameraSupported = () => !!(navigator.mediaDevices && navigator.medi
 export const PHONE_CAMERA = 'phone';
 export const isPhoneCamera = (id) => typeof id === 'string' && /^phone(-\d+)?$/.test(id);
 const phones = new Map(); // id → { track, label, users: kameru vadības, kas to lieto }
+// Datora saņemtie kadri sekundē no katra telefona; null vai nav: vēl nav izmērīts.
+const phoneRates = new Map();
+export const setPhoneFps = (id, fps) => { if (fps === null) phoneRates.delete(id); else phoneRates.set(id, fps); };
+export const phoneFps = (id) => phoneRates.get(id) ?? null;
 
 export function setPhoneCamera(id, track, label = '') {
   const old = phones.get(id);
+  phoneRates.delete(id);
   if (track) phones.set(id, { track, label, users: new Set() }); else phones.delete(id);
   // Celiņa aizvēršana attālinātā savienojumā „ended” neizsauc, tāpēc paziņo paši.
   old?.users.forEach((cam) => cam._onTrackEnded(cam.track));

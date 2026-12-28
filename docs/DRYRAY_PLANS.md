@@ -68,6 +68,11 @@ Posmi 01–09 ir pirmās pārdodamās versijas saturs; 10–12 to padara pārdod
 
 | Jāņa prasība (saīsināti) | Stāvoklis |
 |---|---|
+| „Pietuvināt kameras skatu logos”: tuvinājums un loga lielums vienā pārvietojamā lodziņā, ar „Atcelt”, ritenīti un vilkšanu | 0.53.0 |
+| „Vajag skaidrojumus tādus kā Dropbox, lai var saprast, kas ko dara” | Dara atsevišķs darbs |
+| Vienai personai vairākas kameras taktiskiem manevriem, vadītāja un individuālajā režīmā, ar dažādiem mērķiem no bibliotēkas un vingrinājumiem | Dara atsevišķs darbs |
+| Nākotnē: atšķirīgu viļņu lāzeri, lai atšķirtu šāvējus; tad arī savs netveršanas lauks katram | Nākotnē, tagad netiek darīts |
+| Katram dalībniekam sava lāzera krāsa (noklusējums no iestatījumiem) un tad savs netveršanas lauks; pamats tā, lai var pievienot IR filtrus un citas kameras | 0.54.0 krāsu kamerai; monohromā IR kamera krāsu neredz; jāpārbauda ar īstiem lāzeriem |
 | „Publicējam un sāksim zarus likt iekšā” | 0.49.2 publicēta; zarus liek testa vidē pa vienam, katrs gaida aprobāciju |
 
 ### 28.12.2026. · pārbaužu apjoms
@@ -189,7 +194,7 @@ Jāņa prasības vienuviet, lai nekas nepazūd. Agrākās pamatprasības (zīmol
 | Apvienots | ir `main`; ja nav teikts citādi, ar īstu aprīkojumu nav pārbaudīts |
 | Jānis pārbaudīja | praktiska pārbaude ar īstu ierīci; imitācija par tādu neskaitās |
 
-**28.12.2026. · Studio sākts paralēli.** Mērķus nevis vienkārši drukā visus, bet sagatavo pēc vajadzības: izvēlas mērķi un daudzumu, katrai lapai savi stūru kodi; katru mērķi līdz 12 gabaliem. Jābūt arī pogai, kas drukā visu bibliotēku ar izvēlētu daudzumu. Studio pieeja no rīka ir atsevišķa un redzama. **Būve** (0.55.0: drukas rīks; 5.–48. komplekta uztveršana vēl nav).
+**28.12.2026. · Studio sākts paralēli.** Mērķus nevis vienkārši drukā visus, bet sagatavo pēc vajadzības: izvēlas mērķi un daudzumu, katrai lapai savi stūru kodi; katru mērķi līdz 12 gabaliem. Jābūt arī pogai, kas drukā visu bibliotēku ar izvēlētu daudzumu. Studio pieeja no rīka ir atsevišķa un redzama. **Būve** (0.60.0: drukas rīks; 5.–48. komplekta uztveršana vēl nav).
 
 **28.12.2026. · Kameras.** Vajag gan telefonus, gan USB kameras, un jāplāno IP kameras nākotnē. **Prasīts.**
 
