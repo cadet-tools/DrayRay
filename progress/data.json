@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T13:33:46Z",
+ "updated": "2026-12-28T13:34:23Z",
  "versions": {
   "public": "0.49.2",
   "publicNote": "demonstrācija ar imitētu kameru",
@@ -658,6 +658,16 @@
      "t": "Jaunās prasības (kameras, 12 mērķi, Studio) prasību reģistrā",
      "d": "12-28",
      "n": "PR 35, galvenajā versijā"
+    },
+    {
+     "s": "doing",
+     "t": "Progresa lapu atjaunot pēc katra notikuma: obligāta prasība dokumentos",
+     "d": "12-28"
+    },
+    {
+     "s": "doing",
+     "t": "Ziņot, kad gatava jaunākā dokumentācija un kad gatava jauna versija, ar to, kas tajā ir",
+     "d": "12-28"
     }
    ]
   }
