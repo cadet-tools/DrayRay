@@ -1,16 +1,16 @@
 # DRYRAY progress un plāns
 
-Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-28T14:52:09Z.
+Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-28T15:49:57Z.
 
 Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.55.0 (īsta kamera, gaida tavu pārbaudi). Izvietošanā: nekas.
 
 ## Progress pēc prasību skaita
 
-- Uzbūvēts: 65/101 (64%), kods vai darbs ir gatavs
-- Automātiski pārbaudīts: 56/93 (60%), ar imitētu kameru
-- Testa vidē: 35/87 (40%), ir vai ir bijis testa vidē
-- Praktiski aprobēts: 8/93 (9%), Jānis, ar īstām ierīcēm
-- Publicēts: 38/101 (38%), publiskajā vidē vai galvenajā versijā
+- Uzbūvēts: 65/102 (64%), kods vai darbs ir gatavs
+- Automātiski pārbaudīts: 56/94 (60%), ar imitētu kameru
+- Testa vidē: 35/88 (40%), ir vai ir bijis testa vidē
+- Praktiski aprobēts: 8/94 (9%), Jānis, ar īstām ierīcēm
+- Publicēts: 38/102 (37%), publiskajā vidē vai galvenajā versijā
 
 Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. Tas nav darba stundu vai termiņa mērs.
 
@@ -31,13 +31,13 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 
 ## Gaida uz testa vidi
 
-- 0.61.0 · Apvienotā testa versija · Gaida pārbaudes · 0.55.1, 0.56.0, 0.57.0, 0.58.0, 0.60.0 un, ja paspēj, 0.59.0 vienā versijā · Claude · zars claude/project-thread-r9jpnf · https://github.com/cadet-tools/DrayRay/pull/34 · pārbaudes: ātrās pārbaudes notiek; pēc tām pilnā · kārta 1 · atkarīgs no D2–D7 · Atļauja ir; gaida pārbaužu pabeigšanu · mainīts 2026-12-28T14:21:37+00:00
-- 0.55.1 · Spoguļattēls kameras skatā · Gaida pārbaudes · Kameras attēlu var apgriezt pa kreisi un pa labi · Claude · zars claude/project-thread-r9jpnf · pārbaudes: iekļauts 0.61.0 · kārta 1 · atkarīgs no – · Iekļauts apvienotajā versijā · mainīts 2026-12-28T14:21:37+00:00
-- 0.56.0 · Līdz 12 mērķiem vienai personai · Gaida pārbaudes · Vairākas kameras un līdz 12 mērķiem individuālajā režīmā · Claude · zars claude/project-thread-7yngji · pārbaudes: pilnais komplekts pirms pēdējās maiņas, pēc tam atlasītas grupas · kārta 1 · atkarīgs no D7 (mērķu kodi) · Iekļauts apvienotajā versijā · mainīts 2026-12-28T14:29:31+00:00
-- 0.57.0 · Vingrinājumi, dueļi, mērķu bibliotēka · Gaida pārbaudes · Jaunajā dizainā · Claude · zars claude/project-thread-b66q7r-taktiskie · https://github.com/cadet-tools/DrayRay/pull/29 · pārbaudes: 2119 izturētas, 4 grupas laboja un atkārtoja · kārta 1 · atkarīgs no – · Iekļauts apvienotajā versijā · mainīts 2026-12-28T14:21:31+00:00
-- 0.58.0 · «?» skaidrojumi pie izvēlēm · Gaida pārbaudes · Īsi paskaidrojumi visā rīkā · Claude · zars claude/project-thread-x3bogc · pārbaudes: izturētas savā zarā · kārta 1 · atkarīgs no – · Iekļauts apvienotajā versijā · mainīts 2026-12-28T14:23:26+00:00
-- 0.59.0 · Projektora mērķis · Gaida citu apvienošanu · Duelējošais koks jaunā logā · Claude · zars claude/project-thread-rw393s · pārbaudes: pilnais komplekts izturēts (1890); skats telefonā un datorā nav apskatīts · kārta 2 · atkarīgs no D1 · Gaida apvienošanu 0.61.0 · mainīts 2026-12-28T14:43:03Z
-- 0.60.0 · Studio mērķu sagatavošanas rīks · Gaida pārbaudes · Mērķi un daudzums, bibliotēkas druka, 48 stūru kodi · Claude · zars claude/project-thread-pm6k14 · pārbaudes: izturētas; pēc pēdējās apvienošanas tikai atlasītas grupas · kārta 1 · atkarīgs no – · Iekļauts apvienotajā versijā · mainīts 2026-12-28T14:27:02+00:00
+- 0.61.0 · Apvienotā testa versija · Gaida pārbaudes · 0.55.1, 0.56.0, 0.57.0, 0.58.0, 0.60.0 un, ja paspēj, 0.59.0 vienā versijā · Claude · zars claude/project-thread-r9jpnf · https://github.com/cadet-tools/DrayRay/pull/34 · pārbaudes: pilnā pārbaude atkārtota ar 40 min limitu (līdz 20 min 123 grupas bez kļūdām); notiek · kārta 1 · atkarīgs no – · Gaida GitHub pārbaudi · mainīts 2026-12-28T15:49:57Z
+- 0.55.1 · Spoguļattēls kameras skatā · Gaida pārbaudes · Kameras attēlu var apgriezt pa kreisi un pa labi · Claude · zars claude/project-thread-r9jpnf · pārbaudes: iekļauts 0.61.0 · kārta 1 · atkarīgs no – · Iekļauts apvienotajā 0.61.0, gaida tās pārbaudi · mainīts 2026-12-28T15:49:57Z
+- 0.56.0 · Līdz 12 mērķiem vienai personai · Gaida pārbaudes · Vairākas kameras un līdz 12 mērķiem individuālajā režīmā · Claude · zars claude/project-thread-7yngji · pārbaudes: pilnais komplekts pirms pēdējās maiņas, pēc tam atlasītas grupas · kārta 1 · atkarīgs no D7 (mērķu kodi) · Iekļauts apvienotajā 0.61.0, gaida tās pārbaudi · mainīts 2026-12-28T15:49:57Z
+- 0.57.0 · Vingrinājumi, dueļi, mērķu bibliotēka · Gaida pārbaudes · Jaunajā dizainā · Claude · zars claude/project-thread-b66q7r-taktiskie · https://github.com/cadet-tools/DrayRay/pull/29 · pārbaudes: 2119 izturētas, 4 grupas laboja un atkārtoja · kārta 1 · atkarīgs no – · Iekļauts apvienotajā 0.61.0, gaida tās pārbaudi · mainīts 2026-12-28T15:49:57Z
+- 0.58.0 · «?» skaidrojumi pie izvēlēm · Gaida pārbaudes · Īsi paskaidrojumi visā rīkā · Claude · zars claude/project-thread-x3bogc · pārbaudes: izturētas savā zarā · kārta 1 · atkarīgs no – · Iekļauts apvienotajā 0.61.0, gaida tās pārbaudi · mainīts 2026-12-28T15:49:57Z
+- 0.59.0 · Projektora mērķis · Gaida citu apvienošanu · Duelējošais koks jaunā logā · Claude · zars claude/project-thread-rw393s · pārbaudes: pilnais komplekts izturēts (1890); skats telefonā un datorā nav apskatīts · kārta 2 · atkarīgs no D1 · Iekļauts apvienotajā 0.61.0, gaida tās pārbaudi · mainīts 2026-12-28T15:49:57Z
+- 0.60.0 · Studio mērķu sagatavošanas rīks · Gaida pārbaudes · Mērķi un daudzums, bibliotēkas druka, 48 stūru kodi · Claude · zars claude/project-thread-pm6k14 · pārbaudes: izturētas; pēc pēdējās apvienošanas tikai atlasītas grupas · kārta 1 · atkarīgs no – · Iekļauts apvienotajā 0.61.0, gaida tās pārbaudi · mainīts 2026-12-28T15:49:57Z
 
 ## Izvietotie no rindas
 
@@ -107,8 +107,7 @@ Pašlaik nekas.
 
 ## Tagad notiek
 
-- Visas sešas gaidošās versijas apvieno vienā un liek testa vidē (tu atļāvi).
-- Šīs lapas dizaina labošana: īstais logo, visa ekrāna platums, teksta izkārtojums telefonā.
+- 0.61.0 (viss gaidošais, arī projektors un šīs lapas jaunais dizains) iziet pilno pārbaudi pirms testa vides.
 
 ## Nākamais
 
@@ -163,6 +162,7 @@ Pašlaik nekas.
 - T-12 [Gaida Jāņa aprobāciju] Telefona kadru skaita rādītājs un brīdinājums · Claude · 0.55.0 · 12-28 · 0.55.0 testa vidē, gaida tavu pārbaudi · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
 - T-13 [Plānots] Telefons īsi glabā trāpījumus, līdz dators apstiprina · Claude · 12-28 · Atrasts: ar maz kadriem īsi uzliesmojumi nepienāk (25 no 30 pazuda) · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - T-14 [Plānots] Tuvināšanas lodziņā izvēle «nemainīt loga izmēru, mainīt skatu» · Claude · 12-28 · 0.61.0, ja paspēj droši, citādi nākamajā versijā · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- T-15 [Plānots] 10 sekunžu atskaite tveršanas laukumam · Claude · 12-28 · Plānots nākamajā versijā pēc 0.61.0 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 
 ## 03 · Savienojums, dalībnieku telefoni un nodarbības gaita
 
