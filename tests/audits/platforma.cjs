@@ -176,7 +176,7 @@ const G = {
     ok('izstrādātāja saite ir saziņas adrese', await p.getAttribute('#footDev', 'href') === 'mailto:cadet.latvia@gmail.com');
     ok('kājenes saite uz privātuma politiku', (await p.$$eval('#foot a[data-route]', (l) => l.map((a) => a.dataset.route))).join() === 'privatums');
     await p.evaluate(() => { location.hash = '#/par'; }); await page(p, 'par');
-    for (const r of ['privatums', 'noteikumi', 'instrukcija', 'demo']) {
+    for (const r of ['privatums', 'noteikumi', 'instrukcija']) {
       await p.click(`#infoBody a[href="#/${r}"]`); await page(p, r);
       ok(`„Par DRYRAY” saite „${r}” atver lapu ar saturu`, (await text(p, '#infoBody')).length > 200 && await p.isVisible('#foot') && await active(p) === 'infoHeading', await active(p));
       await p.goBack(); await page(p, 'par');

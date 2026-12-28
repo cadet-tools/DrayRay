@@ -487,14 +487,16 @@ export class Shooter {
   // Tas ļauj "contain" režīmā parādīt visu mērķi (ar marķieriem) bez nogriešanas.
   _normToCanvas(p) {
     const s = this.viewSrc, d = this.viewDst;
-    const u = (p.x - s.x0) / (s.x1 - s.x0);
+    let u = (p.x - s.x0) / (s.x1 - s.x0);
+    if (this.zoom.mirror) u = 1 - u;
     const v = (p.y - s.y0) / (s.y1 - s.y0);
     return { x: d.x + u * d.w, y: d.y + v * d.h };
   }
 
   _canvasToNorm(cx, cy) {
     const s = this.viewSrc, d = this.viewDst;
-    const u = (cx - d.x) / d.w;
+    let u = (cx - d.x) / d.w;
+    if (this.zoom.mirror) u = 1 - u;
     const v = (cy - d.y) / d.h;
     return { x: s.x0 + u * (s.x1 - s.x0), y: s.y0 + v * (s.y1 - s.y0) };
   }
@@ -629,6 +631,8 @@ export class Shooter {
 
     if (this.calPts.length === 4) {
       try {
+        // Spoguļattēlā redzamais kreisais stūris ir lapas labais; kārtību apmaina atpakaļ.
+        if (this.zoom.mirror) { const [a, b, c, e4] = this.calPts; this.calPts = [b, a, e4, c]; }
         this.H = targetHomographyFromCorners(this.calPts, this._aspect);
         this.Hinv = invert3x3(this.H);
         this.state = STATE.READY;
@@ -1681,7 +1685,7 @@ export class Shooter {
 
   setZoom(zoom) {
     this.zoom = cleanZoom(zoom) || { ...NO_ZOOM };
-    this.zoomBtn.classList.toggle('on', this.zoom.z > 1 || this.zoom.fill || this.zoom.size > 1);
+    this.zoomBtn.classList.toggle('on', this.zoom.z > 1 || this.zoom.fill || this.zoom.mirror || this.zoom.size > 1);
     this.render();
     this.onZoom?.(this);
   }
@@ -1771,11 +1775,15 @@ export class Shooter {
       const s = this.viewSrc, d = this.viewDst;
       const g = this._exposureGain();
       ctx.filter = Math.abs(g - 1) > 0.02 ? `brightness(${g})` : 'none';
+      // Spoguļattēlā apgriež tikai kameras kadru; uzraksti un atzīmes paliek lasāmas.
+      ctx.save();
+      if (this.zoom.mirror) { ctx.translate(2 * d.x + d.w, 0); ctx.scale(-1, 1); }
       ctx.drawImage(
         this.camera.video,
         s.x0 * vw, s.y0 * vh, (s.x1 - s.x0) * vw, (s.y1 - s.y0) * vh,
         d.x, d.y, d.w, d.h
       );
+      ctx.restore();
       ctx.filter = 'none';
       if (this.camera.dark) {
         ctx.fillStyle = '#ff8c69';

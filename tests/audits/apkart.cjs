@@ -312,6 +312,16 @@ const view = (p) => p.evaluate(() => [...window.__sh][0].viewSrc);
     await live(p);
     await shot(p, 105, 148.5);
     check('tuvinātā logā trāpījumu skaita kā parasti', (await shots(p))[0][0]?.score === 10, JSON.stringify(await shots(p)));
+    const mirrorAt = () => p.evaluate(() => { const [a] = [...window.__sh].sort((x, y) => x.index - y.index); return { x: a._normToCanvas({ x: 0.3, y: 0.5 }).x, back: a._canvasToNorm(a._normToCanvas({ x: 0.3, y: 0.5 }).x, 10).x, mid: a.viewDst.x + a.viewDst.w / 2 }; });
+    const plain = await mirrorAt();
+    await p.click(`${first} .zoom-toggle`);
+    await p.click('.zoom-box .zoom-mirror');
+    await p.waitForTimeout(300);
+    const flipped = await mirrorAt();
+    check('spoguļattēls apgriež skatu, koordinātas paliek pareizas', Math.abs((flipped.x - flipped.mid) + (plain.x - plain.mid)) < 1 && Math.abs(flipped.back - 0.3) < 0.001, JSON.stringify([plain, flipped]));
+    await p.screenshot({ path: 'shots/apkart_spogulis.png' });
+    await p.click('.zoom-box .zoom-done');
+    await p.evaluate(() => window.__sh.forEach((s) => s._requestRestart?.()));
     check('bez JS kļūdām (tuvinājums)', !p.errs.length, p.errs.join());
 
     p = await open(b, { two: true });

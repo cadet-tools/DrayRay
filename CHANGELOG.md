@@ -10,6 +10,10 @@ Nav publicēta un nav testa vidē. Pārbaudīts tikai ar imitētu kameru; nevien
 - Katrai lapai savs stūru kodu komplekts, līdz 48; lielākā drukā numuri pēc 48. sākas no 1. 1.–4. komplekts nemainās. Programma kamerā joprojām atpazīst 1.–4.
 - Punktus pēc zonām programma vēl neskaita; tas lapā atzīmēts „Izstrādē”.
 
+## [0.55.1] – 2026-12-28
+
+- Tuvināšanas lodziņā „Spoguļattēls”: apgriež kameras skatu pa kreisi un pa labi. Trāpījumu uztveršana nemainās.
+
 ## [0.55.0] – 2026-12-28
 
 Nav publicēta. Pārbaudīts tikai ar imitētu kameru.
@@ -46,6 +50,13 @@ Nav publicēta. Pārbaudīts tikai ar imitētu kameru.
 Testa vidē, gaida Jāņa aprobāciju; nav publicēta. Pārbaudīts tikai ar imitētu kameru.
 
 - Zars „trāpījumi ap mērķi” (sākotnēji 0.32.0, skat. zemāk) pievienots 0.49.2: slēdzis „Tvert ap mērķi”, pēc noklusējuma izslēgts.
+
+## [0.49.3] – 2026-12-28
+
+Publiskā vide darbojas ar īstu kameru (Jāņa lēmums 28.12.2026.). Funkcijas tās pašas, kas 0.49.2.
+
+- Publiskajā adresē imitētās demonstrācijas vietā ir īstā programma.
+- Noteikumi, piekļuve un lapa „Demonstrācija” atbilst īstai kamerai; „Par DRYRAY” saite uz demonstrāciju noņemta.
 
 ## [0.49.2] – 2026-12-28
 
