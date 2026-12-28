@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T17:53:29Z",
+ "updated": "2026-12-28T17:57:04Z",
  "versions": {
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
@@ -1463,6 +1463,46 @@
        "approval"
       ]
      ]
+    },
+    {
+     "id": "06-07",
+     "t": "Poga, kas izvēlēto kameru izliek lielajā logā; lielais laukums sadalās pa kamerām un vienā logā var redzēt abus mērķus",
+     "d": "12-28",
+     "st": "queued",
+     "ver": "0.62.0",
+     "agent": "Claude",
+     "facts": {
+      "built": true,
+      "auto": true
+     },
+     "n": "Automātiski pārbaudītas saistītās grupas, ne pilnais komplekts; testa vidē nav",
+     "history": [
+      [
+       "2026-12-28T17:57:04Z",
+       "queued"
+      ]
+     ],
+     "s": "built"
+    },
+    {
+     "id": "06-08",
+     "t": "Maināms paneļu platums ar rokturi (kā RouteMaster)",
+     "d": "12-28",
+     "st": "queued",
+     "ver": "0.62.0",
+     "agent": "Claude",
+     "facts": {
+      "built": true,
+      "auto": true
+     },
+     "n": "Automātiski pārbaudītas saistītās grupas, ne pilnais komplekts; testa vidē nav",
+     "history": [
+      [
+       "2026-12-28T17:57:04Z",
+       "queued"
+      ]
+     ],
+     "s": "built"
     }
    ],
    "link": "https://github.com/cadet-tools/drayray/blob/claude/project-thread-r9jpnf/docs/uzdevumi/06_trases.md"
@@ -2302,6 +2342,10 @@
  "log": [
   [
    "12-28",
+   "0.62.0 uzbūvēts zarā: kameras lielajā logā un maināms paneļu platums. Testa vidē vēl nav."
+  ],
+  [
+   "12-28",
    "0.61.0 testa vidē: apvienots viss gaidošais (0.55.1–0.60.0) un jaunā progresa lapa. Pārbaudīts tikai ar imitāciju, vēl neesi apstiprinājis, nav publicēts."
   ],
   [
@@ -2353,7 +2397,9 @@
   "Atlikts: Cenas, licences veids, juridiskā persona un rekvizīti",
   "Kur GitHub glabāt aprobācijas komentārus un attēlus?"
  ],
- "queue": [],
+ "queue": [
+  "0.62.0 Kameras lielajā logā un paneļu platums: gaida pārbaudes"
+ ],
  "deploy": [
   {
    "id": "D1",
@@ -2466,6 +2512,22 @@
    "state": "ready",
    "changed": "2026-12-28T16:27:05Z",
    "done": true
+  },
+  {
+   "id": "D8",
+   "ver": "0.62.0",
+   "name": "Kameras lielajā logā un paneļu platums",
+   "summary": "Lielais laukums sadalās pa kamerām, vienu var parādīt pa visu; maināms sānu paneļa platums; salabota vecās kameras rinda",
+   "agent": "Claude",
+   "branch": "claude/project-thread-7yngji",
+   "pr": "",
+   "checks": "saistītās grupas ar imitētām kamerām; pilnais komplekts nav palaists",
+   "order": 1,
+   "depends": "0.61.0",
+   "why": "Vēl nav likts testa vidē",
+   "state": "checks",
+   "changed": "2026-12-28T17:57:04Z",
+   "done": false
   }
  ],
  "work": [
@@ -2648,6 +2710,25 @@
    "blockers": "",
    "resume": "",
    "items": []
+  },
+  {
+   "id": "W11",
+   "name": "Kameru skats lielajā logā un paneļu platums",
+   "goal": "Redzēt kameru aiz stūra uz galvenās virsmas",
+   "phase": "06",
+   "agent": "Claude",
+   "branch": "claude/project-thread-7yngji",
+   "pr": "",
+   "ver": "0.62.0",
+   "started": "2026-12-28",
+   "last": "2026-12-28T17:56:48+00:00",
+   "status": "queued",
+   "blockers": "Nav testa vidē; pilnais komplekts nav palaists",
+   "resume": "",
+   "items": [
+    "06-07",
+    "06-08"
+   ]
   }
  ],
  "decisions": [
@@ -3455,6 +3536,18 @@
   }
  ],
  "releases": [
+  {
+   "v": "0.62.0",
+   "date": "2026-12-28",
+   "summary": "Lielais laukums sadalās pa kamerām, maināms sānu paneļa platums, salabota vecās kameras rinda",
+   "agent": "Claude",
+   "commit": "920aa13",
+   "pr": "",
+   "checks": "Saistītās grupas (imitēta kamera), ne pilnais komplekts",
+   "env": "Zarā, nav testa vidē",
+   "approbation": "Nav pierakstīta",
+   "published": false
+  },
   {
    "v": "0.61.0",
    "date": "2026-12-28",
