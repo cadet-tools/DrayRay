@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T13:50:06Z",
+ "updated": "2026-12-28T13:53:22Z",
  "versions": {
   "public": "0.49.2",
   "publicNote": "demonstrācija ar imitētu kameru",
@@ -58,10 +58,10 @@
      "d": "12-23"
     },
     {
-     "s": "later",
-     "t": "Spoguļošana (apgriezts kameras attēls)",
+     "s": "todo",
+     "t": "Spoguļošana: kameras attēls apgriezts pa kreisi un pa labi",
      "d": "12-22",
-     "n": "Izvērtēta un atlikta"
+     "n": "Tu izlēmi ieviest"
     },
     {
      "s": "later",
@@ -741,7 +741,6 @@
   ]
  ],
  "decide": [
-  "Nav steidzami: vai vajag spoguļošanu (apgriezt kameras attēlu)?",
   "Vēlāk (10. un 12. posms): cenas, licences veids, juridiskā persona un rekvizīti (tu izlēmi atlikt)."
  ]
 }
