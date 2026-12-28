@@ -1,6 +1,6 @@
 # DRYRAY progress un plāns
 
-Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-28T13:43:47Z.
+Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-28T13:44:04Z.
 
 Publiskā vide: 0.49.2 (demonstrācija ar imitētu kameru). Testa vide: 0.52.0 (īsta kamera, gaida tavu pārbaudi).
 
@@ -177,6 +177,7 @@ Publiskā vide: 0.49.2 (demonstrācija ar imitētu kameru). Testa vide: 0.52.0 (
 - [publicēts, nav praktiski apstiprināts] Jaunās prasības (kameras, 12 mērķi, Studio) prasību reģistrā (12-28) · PR 35, galvenajā versijā
 - [publicēts, nav praktiski apstiprināts] Progresa lapu atjaunot pēc katra notikuma: obligāta prasība dokumentos (12-28) · PR 36, galvenajā versijā
 - [top tagad] Ziņot, kad gatava jaunākā dokumentācija un kad gatava jauna versija, ar to, kas tajā ir (12-28)
+- [publicēts, nav praktiski apstiprināts] Progress lasāms arī AI (PROGRESS.md un data.json), saite dokumentos (12-28) · PR 37, galvenajā versijā
 
 ## Kas noticis
 

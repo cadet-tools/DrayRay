@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T13:43:47Z",
+ "updated": "2026-12-28T13:44:04Z",
  "versions": {
   "public": "0.49.2",
   "publicNote": "demonstrācija ar imitētu kameru",
@@ -675,6 +675,12 @@
      "s": "doing",
      "t": "Ziņot, kad gatava jaunākā dokumentācija un kad gatava jauna versija, ar to, kas tajā ir",
      "d": "12-28"
+    },
+    {
+     "s": "pub",
+     "t": "Progress lasāms arī AI (PROGRESS.md un data.json), saite dokumentos",
+     "d": "12-28",
+     "n": "PR 37, galvenajā versijā"
     }
    ]
   }
