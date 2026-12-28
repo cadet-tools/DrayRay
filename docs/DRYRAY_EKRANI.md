@@ -59,7 +59,7 @@ attēls visos izmēros. Piemēram, kameras kļūdu, pieslēgšanās un gaidīša
 izspēlē ar imitāciju noteiktos izmēros. Nav praktiski apstiprināta īsta telefona
 tastatūra, fiziskas ierīces, drukāšana uz papīra vai reāls otrais monitors.
 
-## Projektora mērķis (0.55.0)
+## Projektora mērķis (0.59.0)
 
 | ID | Skats | Adrese vai ceļš |
 |---|---|---|

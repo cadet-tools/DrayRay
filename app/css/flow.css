@@ -1517,3 +1517,10 @@ dialog.lesson-zoom[open]{box-sizing:border-box;position:fixed;inset:0;margin:0;w
 .multi-targets button,.multi-count button{min-width:0;min-height:44px}
 .multi-count{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .multi-box .hint,.around .multi-hint{margin:0}
+
+/* Telefons sūta par maz kadru (connect/fps.js): treniņā brīdinājums virs gaismas rādītāja, savienojumā rinda zem attēla. */
+.fps-warn{position:absolute;left:8px;right:8px;bottom:36px;z-index:2;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:2px 8px;padding:6px 10px;border:1px solid var(--warn);border-radius:10px;background:rgba(10,13,14,.92);color:#fff;font-size:13px;text-align:center;pointer-events:none}
+.fps-warn strong{color:var(--warn);font-size:14px}
+.conn .conn-fps{margin:0;color:var(--muted);font-size:14px}
+.conn .conn-fps small{display:block;color:#fff;font-weight:400}
+.conn .conn-fps.low{padding:6px 10px;border:1px solid var(--warn);border-radius:8px;color:var(--warn);font-weight:600}

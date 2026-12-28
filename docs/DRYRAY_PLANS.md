@@ -70,6 +70,11 @@ Posmi 01–09 ir pirmās pārdodamās versijas saturs; 10–12 to padara pārdod
 
 | Jāņa prasība (saīsināti) | Stāvoklis |
 |---|---|
+| „Pietuvināt kameras skatu logos”: tuvinājums un loga lielums vienā pārvietojamā lodziņā, ar „Atcelt”, ritenīti un vilkšanu | 0.53.0 |
+| „Vajag skaidrojumus tādus kā Dropbox, lai var saprast, kas ko dara” | Dara atsevišķs darbs |
+| Vienai personai vairākas kameras taktiskiem manevriem, vadītāja un individuālajā režīmā, ar dažādiem mērķiem no bibliotēkas un vingrinājumiem | Dara atsevišķs darbs |
+| Nākotnē: atšķirīgu viļņu lāzeri, lai atšķirtu šāvējus; tad arī savs netveršanas lauks katram | Nākotnē, tagad netiek darīts |
+| Katram dalībniekam sava lāzera krāsa (noklusējums no iestatījumiem) un tad savs netveršanas lauks; pamats tā, lai var pievienot IR filtrus un citas kameras | 0.54.0 krāsu kamerai; monohromā IR kamera krāsu neredz; jāpārbauda ar īstiem lāzeriem |
 | „Publicējam un sāksim zarus likt iekšā” | 0.49.2 publicēta; zarus liek testa vidē pa vienam, katrs gaida aprobāciju |
 
 ### 28.12.2026. · pārbaužu apjoms
@@ -289,7 +294,7 @@ Sīkāk [05. uzdevumā](uzdevumi/05_vingrinajumi_duelji.md).
 
 | Prasība | Stāvoklis |
 |---|---|
-| Mērķi un vingrinājumi ar digitālu animāciju uz projektora | Pirmais (duelējošais koks) uzbūvēts zarā `rw393s` un pārnests uz 0.52.0 dizainu (0.55.0), bez PR |
+| Mērķi un vingrinājumi ar digitālu animāciju uz projektora | Pirmais (duelējošais koks) uzbūvēts zarā `rw393s` un pārnests uz jaunāko dizainu (0.59.0), bez PR |
 | Mērķis atveras jaunā logā; rezultātus rāda dalībniekiem | Uzbūvēts zarā `rw393s`; vēsturē un telefonā rezultātus nesaglabā |
 | Ja iespējams, arī uz glancēta monitora ekrāna | Zars `rw393s`; jāpārbauda ar īstu lāzeru (atspīdumi) |
 | Kalibrācija bez stūra kodiem ar sākuma ekrānu, automātiska jutība un kontrasts | Uzbūvēta zarā `rw393s`; nav pārbaudīta ar projektoru |
@@ -414,7 +419,7 @@ Stāvoklis 2026-12-26. Zaru nosaukumi sākas ar `claude/project-thread-`. Zarus 
 | `b66q7r` | 0.32.0 | 29 | vingrinājumi un dueļi | nav; aizstāj `b66q7r-taktiskie` |
 | `daaeic` | 0.36.0 | – | mērķu bibliotēka | nav; ietverts `b66q7r-taktiskie` |
 | `b66q7r-taktiskie` | 0.37.0 | – | PR 29, mērķu bibliotēka, zonu vingrinājumi | nav |
-| `rw393s` | 0.55.0 | – | projektora mērķis un kalibrācija, pārnests uz 0.52.0 pamata | nav |
+| `rw393s` | 0.59.0 | – | projektora mērķis un kalibrācija, pamats r9jpnf 0.55.0 (97b2c55) | nav |
 | `mwjxn4-03f` | 0.32.0 | – | 03.f darbs bez interneta, nepabeigts | nav |
 | `mwjxn4-041` | 0.41.0 | – | savs nodarbības laiks, nepabeigts, atcelts | nav |
 | `cjo14q` | 0.44.0 | – | tikai dokumentācija (audits, inventarizācija); ietverts `pu8wpf` | dokumenti |
