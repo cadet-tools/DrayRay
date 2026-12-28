@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-28T13:41:42Z",
+ "updated": "2026-12-28T14:11:33Z",
  "versions": {
   "public": "0.49.2",
   "publicNote": "demonstrācija ar imitētu kameru",
-  "test": "0.52.0",
+  "test": "0.55.0",
   "testNote": "īsta kamera, gaida tavu pārbaudi"
  },
  "now": [
-  "Paralēli notiek: «?» skaidrojumi, vingrinājumu un mērķu bibliotēkas pārnešana, projektors, Studio, vairākas kameras.",
-  "Šīs lapas ielikšana testa vidē."
+  "Paralēli notiek: vingrinājumu un mērķu bibliotēkas pārnešana, projektors, Studio, vairākas kameras."
  ],
  "ask": [
-  "Pārbaudi 0.52.0 testa vidē (trāpījumi ap mērķi, zonas, vairāki mērķi) un pasaki, vai der.",
-  "Fiziskie testi ar īstu kameru un lāzeru, kad vari; arī projektors."
+  "Pārbaudi 0.55.0 testa vidē (trāpījumi ap mērķi, zonas, vairāki mērķi, tuvināšana, lāzera krāsa, telefona kadru rādītājs) un pasaki, vai der.",
+  "Fiziskie testi: notiek; vēl jāpārbauda ar global shutter kameru un IR lāzeru (arī projektors)."
  ],
  "next": [
+  "Publiskā vide ar īstu kameru (tavs lēmums 28.12.)",
   "Katra gatavā daļa testa vidē pa vienai, ar tavu pārbaudi",
   "Trāpījumu glabāšana telefonā, līdz dators apstiprina",
   "Darbs bez interneta"
@@ -57,10 +57,16 @@
      "d": "12-23"
     },
     {
-     "s": "later",
-     "t": "Balss komandas un spoguļošana",
+     "s": "built",
+     "t": "Spoguļošana: kameras attēls apgriezts pa kreisi un pa labi",
      "d": "12-22",
-     "n": "Izvērtētas un atliktas"
+     "n": "0.55.1 gatava; testa vidē ar tavu atļauju"
+    },
+    {
+     "s": "later",
+     "t": "Izglītības režīms netiek turpināts, paliek arhīvā",
+     "d": "12-28",
+     "n": "Tavs lēmums"
     }
    ],
    "link": "https://github.com/cadet-tools/drayray/blob/claude/project-thread-r9jpnf/docs/DRYRAY_AUDIT.md"
@@ -132,10 +138,10 @@
      "d": "12-28"
     },
     {
-     "s": "ask",
-     "t": "Publiskā vide ir demonstrācija ar imitētu kameru. Vai vajag publisku versiju ar īstu kameru?",
+     "s": "todo",
+     "t": "Publiskā vide darbojas pa īstam, ar īstu kameru (nevis demonstrācija)",
      "d": "12-28",
-     "n": "Gaida tavu lēmumu"
+     "n": "Tu izlēmi 28.12.; vēl nav izdarīts"
     }
    ],
    "link": "https://github.com/cadet-tools/drayray/blob/claude/project-thread-r9jpnf/docs/DRYRAY_CLOUDFLARE.md"
@@ -193,22 +199,22 @@
      "d": "12-28"
     },
     {
-     "s": "built",
+     "s": "test",
      "t": "Tuvināšana mērķa logā (0.55.0)",
      "d": "12-28",
-     "n": "0.55.0 gatava; testa vidē ar tavu «jā»"
+     "n": "0.55.0 testa vidē, gaida tavu pārbaudi"
     },
     {
-     "s": "built",
+     "s": "test",
      "t": "Katram dalībniekam sava lāzera krāsa un savs netveršanas lauks; vēlāk IR filtri un citas kameras",
      "d": "12-28",
-     "n": "0.55.0 gatava; testa vidē ar tavu «jā»"
+     "n": "0.55.0 testa vidē, gaida tavu pārbaudi"
     },
     {
-     "s": "built",
+     "s": "test",
      "t": "Telefona kadru skaita rādītājs un brīdinājums",
      "d": "12-28",
-     "n": "0.55.0 gatava; testa vidē ar tavu «jā»"
+     "n": "0.55.0 testa vidē, gaida tavu pārbaudi"
     },
     {
      "s": "todo",
@@ -320,9 +326,10 @@
      "d": "12-24"
     },
     {
-     "s": "ask",
-     "t": "Google OAuth klients (tev jāizveido)",
-     "d": "12-23"
+     "s": "todo",
+     "t": "Google pieslēgšanās klients tavā kontā",
+     "d": "12-23",
+     "n": "Tu izveidosi pēc visām pašreizējām izmaiņām, kad būs gatavs"
     },
     {
      "s": "todo",
@@ -429,9 +436,10 @@
      "d": "12-28"
     },
     {
-     "s": "todo",
+     "s": "built",
      "t": "Līdz 12 mērķiem katrai personai, ar atšķirīgiem stūru kodiem",
-     "d": "12-28"
+     "d": "12-28",
+     "n": "0.60.0 zarā; testa vidē ar tavu atļauju"
     }
    ],
    "link": "https://github.com/cadet-tools/drayray/blob/claude/project-thread-r9jpnf/docs/uzdevumi/06_trases.md"
@@ -447,30 +455,43 @@
      "d": "12-23"
     },
     {
-     "s": "doing",
+     "s": "built",
      "t": "Studio sāk būvēt jau tagad, paralēli pārējam",
      "d": "12-28",
-     "n": "Sākts paralēli 28.12."
+     "n": "0.60.0 zarā; testa vidē ar tavu atļauju"
     },
     {
-     "s": "doing",
+     "s": "built",
      "t": "Pirmais Studio rīks: izvēlies mērķi un skaitu, sagatavo drukāšanai ar dažādiem stūru kodiem (nevis vienkārši «drukāt visu»)",
      "d": "12-28",
-     "n": "Sākts paralēli 28.12."
+     "n": "0.60.0 zarā; testa vidē ar tavu atļauju; izdruka uz papīra nav pārbaudīta"
     },
     {
-     "s": "todo",
+     "s": "built",
      "t": "Studio ir sava ieeja rīkā",
-     "d": "12-28"
+     "d": "12-28",
+     "n": "0.60.0 zarā; testa vidē ar tavu atļauju"
     },
     {
-     "s": "todo",
+     "s": "built",
      "t": "Poga «drukāt visu bibliotēku»",
+     "d": "12-28",
+     "n": "0.60.0 zarā; testa vidē ar tavu atļauju"
+    },
+    {
+     "s": "built",
+     "t": "Drukājot visu komplektu, var izvēlēties, cik mērķus ar atšķirīgiem kodiem drukāt (ne obligāti 12 no katra)",
+     "d": "12-28",
+     "n": "0.60.0 zarā; testa vidē ar tavu atļauju"
+    },
+    {
+     "s": "todo",
+     "t": "Uztveršana 5.–48. stūru kodu komplektam",
      "d": "12-28"
     },
     {
      "s": "todo",
-     "t": "Drukājot visu komplektu, var izvēlēties, cik mērķus ar atšķirīgiem kodiem drukāt (ne obligāti 12 no katra)",
+     "t": "Punkti pēc mērķa zonām",
      "d": "12-28"
     }
    ],
@@ -534,9 +555,10 @@
      "d": "12-23"
     },
     {
-     "s": "ask",
+     "s": "later",
      "t": "Cenas un licences veids (tavs lēmums)",
-     "d": "12-23"
+     "d": "12-23",
+     "n": "Vēlāk; izstrādē tagad nav būtiski"
     }
    ],
    "link": "https://github.com/cadet-tools/drayray/blob/claude/project-thread-r9jpnf/docs/uzdevumi/10_licences.md"
@@ -547,9 +569,10 @@
    "goal": "Obligāti pirms reālas lietošanas.",
    "items": [
     {
-     "s": "ask",
-     "t": "Fiziskās darbības un drošības pārbaudes ar īstu kameru un lāzeru (kopā ar tevi)",
-     "d": "12-22"
+     "s": "doing",
+     "t": "Praktiskā sistēmas un drošības pārbaude ar īstu aprīkojumu",
+     "d": "12-22",
+     "n": "Tu jau pārbaudi (28.12.); vēl nav global shutter kameras un IR lāzera"
     },
     {
      "s": "built",
@@ -600,9 +623,10 @@
      "d": "12-23"
     },
     {
-     "s": "ask",
+     "s": "later",
      "t": "Juridiskā persona, rekvizīti un juridiskā pārbaude",
-     "d": "12-23"
+     "d": "12-23",
+     "n": "Vēlāk"
     },
     {
      "s": "todo",
@@ -631,10 +655,10 @@
    "goal": "Attiecas uz visiem posmiem.",
    "items": [
     {
-     "s": "doing",
+     "s": "built",
      "t": "Īsi «?» skaidrojumi pie izvēlēm visā rīkā (kā Dropbox)",
      "d": "12-28",
-     "n": "Sākts paralēli 28.12."
+     "n": "0.58.0 zarā; testa vidē ar tavu atļauju"
     },
     {
      "s": "pub",
@@ -675,6 +699,18 @@
      "s": "doing",
      "t": "Ziņot, kad gatava jaunākā dokumentācija un kad gatava jauna versija, ar to, kas tajā ir",
      "d": "12-28"
+    },
+    {
+     "s": "pub",
+     "t": "Progress lasāms arī AI (PROGRESS.md un data.json), saite dokumentos",
+     "d": "12-28",
+     "n": "PR 37, galvenajā versijā"
+    },
+    {
+     "s": "todo",
+     "t": "Balss komandas: programma izsauc komandas balsī",
+     "d": "12-28",
+     "n": "Tu izlēmi ieviest"
     }
    ]
   }
@@ -682,7 +718,7 @@
  "log": [
   [
    "12-28",
-   "0.50.0–0.52.0 testa vidē: trāpījumi ap mērķi, zonas, vairāki mērķi. Apstiprināts vairāku kameru plāns; Studio sāk būvēt paralēli. Darbi sākti paralēli."
+   "0.50.0–0.52.0 testa vidē: trāpījumi ap mērķi, zonas, vairāki mērķi. Apstiprināts vairāku kameru plāns; Studio sāk būvēt paralēli. Darbi sākti paralēli. Izlemts: publiskajai videi jādarbojas ar īstu kameru. Izglītības sadaļu neturpina; licences un juridiskā puse vēlāk. 0.55.0 un šī lapa testa vidē."
   ],
   [
    "12-28",
@@ -718,10 +754,8 @@
   ]
  ],
  "decide": [
-  "Vai likt testa vidē 0.55.0 (tuvināšana logā, sava lāzera krāsa, telefona kadru rādītājs)?",
-  "Vai vajag publisku versiju ar īstu kameru? Tagad publiski ir demonstrācija ar imitētu kameru.",
-  "Vēlāk (04. posms): Google pieslēgšanās klienta izveide tavā kontā.",
-  "Vēlāk (10. un 12. posms): cenas, licences veids, juridiskā persona un rekvizīti.",
-  "Vēlāk: vai vajag balss komandas un spoguļošanu; vai izglītības sadaļu izņemt pavisam."
+  "Vai likt testa vidē 0.55.1 (spoguļattēls kameras skatā) kopā ar 0.58.0 («?» skaidrojumi pie izvēlēm)?",
+  "Vai likt testa vidē 0.60.0 (Studio mērķu sagatavošanas rīks)?",
+  "Vēlāk (10. un 12. posms): cenas, licences veids, juridiskā persona un rekvizīti (tu izlēmi atlikt)."
  ]
 }
