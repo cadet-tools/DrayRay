@@ -75,6 +75,7 @@ Posmi 01–09 ir pirmās pārdodamās versijas saturs; 10–12 to padara pārdod
 | Vienai personai vairākas kameras taktiskiem manevriem, vadītāja un individuālajā režīmā, ar dažādiem mērķiem no bibliotēkas un vingrinājumiem | Dara atsevišķs darbs |
 | Kameras attēla spoguļošana („ieviest”) | 0.55.1; pārbaudīts ar imitāciju |
 | Tuvināšanā „nemainīt loga izmēru, mainīt skatu”, pārvietošana ar peli | 0.61.0; pārbaudīts ar imitāciju |
+| Kad blakus mērķi vairs neredz, tveršanas lauks pēc 10 s atskaites paņem visu, un tāpat atpakaļ; atskaite un skaidrojums lauka vidū tikai šajā situācijā; logā slēdzis un laiks | Nākamajā versijā |
 | Nākotnē: atšķirīgu viļņu lāzeri, lai atšķirtu šāvējus; tad arī savs netveršanas lauks katram | Nākotnē, tagad netiek darīts |
 | Katram dalībniekam sava lāzera krāsa (noklusējums no iestatījumiem) un tad savs netveršanas lauks; pamats tā, lai var pievienot IR filtrus un citas kameras | 0.54.0 krāsu kamerai; monohromā IR kamera krāsu neredz; jāpārbauda ar īstiem lāzeriem |
 | „Publicējam un sāksim zarus likt iekšā” | 0.49.2 publicēta; zarus liek testa vidē pa vienam, katrs gaida aprobāciju |
@@ -431,7 +432,7 @@ Stāvoklis 2026-12-28, ap 15:45. Zaru nosaukumi sākas ar `claude/project-thread
 | `mwjxn4-041` | 0.41.0 | – | savs nodarbības laiks | atcelts, neņem |
 | `v2vjrk` | – | – | progresa un plāna lapa Jānim (`progress/`) | būvē; testa vidē vēl nav |
 
-PR 34 atvērts kā melnraksts. 0.55.0 (tuvināšana logā, sava lāzera krāsa, telefona kadru rādītājs) ir gatava zarā, bet testa vidē vēl nav; gaida Jāņa „jā”.
+PR 34 atvērts kā melnraksts. Testa vidē 0.61.0 (28.12.), gaida Jāņa aprobāciju.
 
 **Jau `main` (0.49.2):** `pu8wpf` (PR 32), `codex/dizaina-audits` (PR 33) un tajos ietvertie `mwjxn4-03e`, `-030`, `-031`, `tgba6a`, `vyezub`, `mwjxn4-042`, `t0q3hg`, `b34ioo`, `cjo14q`, `ti74ua`. PR 26 un 27 ir aizvērti, to saturs ir iekšā.
 

@@ -6,17 +6,16 @@
 
 Lapa ir projekta vadības centrs: paralēlie darbi, rinda uz testa vidi, aprobācija, kļūdu reģistrs, versiju vēsture, atjaunošanas punkti un gaidāmie lēmumi. Pirms darba pārņemšanas tur redzams, kurš aģents ko dara un kurā zarā; apstājoties (arī limita dēļ) pieraksta, no kuras vietas turpināt.
 
-**Stāvoklis 28.12.2026., ap 15:45** (šī sadaļa ir noteicošā; viss zem tās ir vēsture):
+**Stāvoklis 28.12.2026., ap 17:30** (šī sadaļa ir noteicošā; viss zem tās ir vēsture):
 
 | Kas | Vērtība |
 |---|---|
 | `main` un publiskā vide | 0.49.3: 0.49.2 funkcijas ar īstu kameru (Jānis 28.12.) |
-| Testa vide | 0.52.0, zars `claude/project-thread-r9jpnf`, [PR 34](https://github.com/cadet-tools/DrayRay/pull/34), nav apvienots, gaida Jāņa aprobāciju |
-| Gatavs, testa vidē vēl nav | 0.55.0 (tuvināšana logā, sava lāzera krāsa, telefona kadru rādītājs); gaida Jāņa „jā” |
-| Codex audits | pabeigts; agrākā koda iesaldēšana Claude vairs nav spēkā; Codex dizainu saglabā |
-| Nākamie zari | `b66q7r-taktiskie`, tad `rw393s`, pa vienam pēc aprobācijas |
-| Pēc tam | darbs bez interneta (`mwjxn4-03f`); vairākas kameras vienai personai (vispirms plāns Jānim) |
-| Paralēli | Studio: mērķu sagatavošanas rīks (līdz 12 mērķiem, dažādi stūru kodi); progresa un plāna lapa (zars `claude/project-thread-v2vjrk`, `progress/`) |
+| Testa vide | 0.61.0, zars `claude/project-thread-r9jpnf`, [PR 34](https://github.com/cadet-tools/DrayRay/pull/34), nav apvienots, gaida Jāņa aprobāciju |
+| Kas tajā apvienots | tveršana ap mērķi un izslēgtie laukumi, tuvināšana, spoguļošana, lāzera krāsa, „?” skaidrojumi, vairākas kameras, vingrinājumi un mērķu bibliotēka, Studio, projektora mērķis |
+| Pārbaudīts tikai ar imitāciju | viss jaunais; vairākas īstas kameras, projektors un izdrukātas lapas nav pārbaudītas |
+| Nākamajā versijā | tveršanas lauks pēc 10 s atskaites paņem visu, kad blakus mērķi vairs neredz, un atpakaļ; slēdzis un laiks logā |
+| Vēlāk | trāpījumu īsa saglabāšana telefonā; darbs bez interneta (`mwjxn4-03f`) |
 | Atjaunošanas punkti | `atjaunosana-v0.28.0`, `atjaunosana-v0.49.2` |
 
 Visi zari un PR: [plāns](DRYRAY_PLANS.md#zari-un-pr). Noteikumi: [AGENTS.md](../AGENTS.md).
