@@ -79,7 +79,8 @@ async function cycle(browser, page) {
   await page.keyboard.press('Enter');
   await page.waitForSelector('#home a.go', { timeout: 30000 });
   must(await page.locator('#home a.go').count() === 8, 'sākuma ekrānā nav astoņu pogu');
-  must((await page.locator('#home .build').textContent()).includes('būve'), 'nav redzama paneļa versija');
+  await page.waitForFunction(() => document.querySelector('#home .build').textContent.includes('būve'), null, { timeout: 30000 }).catch(() => must(false, 'nav redzama paneļa versija'));
+  console.log(await page.locator('#home .build').textContent());
   for (const size of [{ width: 1366, height: 900 }, { width: 390, height: 844 }]) {
     await page.setViewportSize(size);
     for (const view of ['progress', 'darbi', 'aprobacija', 'defekti', 'versijas', 'lemumi', 'parbaudes', 'atjaunosana']) {
