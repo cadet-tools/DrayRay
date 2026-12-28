@@ -7,5 +7,6 @@ Jāņa prasība (28.12.2026.): viena lapa ārpus rīka, kur redzams viss plāns 
 - Kas raksta: pavediens „Izveidot izstrādes progresa un plāna lapu”. Citi pavedieni par katru jaunu ideju, statusa maiņu, jaunu versiju testa vai publiskajā vidē un jautājumu Jānim nosūta tam vienu īsu ziņu (ko, kurš posms, statuss).
 - Ideju liek sākotnējā plāna posmā (01–13); ja neder nekur, sadaļā „K”. Punktus nedzēš; atceltam liek `later` ar piezīmi.
 - Vienmēr nošķir: uzbūvēts, testēts (imitācija), publicēts, Jāņa praktiski apstiprināts (Jāņa prasība). `ok` liek tikai pēc Jāņa praktiska apstiprinājuma, ne par plāna apstiprinājumu; ja `ok` punkts ir arī publicēts, pievieno `"p": 1`.
+- `decide` ir Jāņa gaidāmie lēmumi, `ask` — kas viņam jāpārbauda.
 - Statusi: `ask`, `doing`, `test`, `built`, `ok` (tikai Jāņa apstiprināts), `pub`, `todo`, `later`. Maina arī `updated`, pēc tam `node progress/check.cjs`.
 - Būve: `cloudflare/build-test.cjs` kopē mapi `progress/`. Zaram, ko liek testa vidē, šīm rindām jābūt, citādi lapa pazūd.
