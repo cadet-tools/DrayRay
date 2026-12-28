@@ -8,7 +8,7 @@
 
 | Kas | Vērtība |
 |---|---|
-| `main` un publiskā vide | 0.49.2 (imitēta kamera) |
+| `main` un publiskā vide | 0.49.3: 0.49.2 funkcijas ar īstu kameru (Jānis 28.12.) |
 | Testa vide | 0.52.0, zars `claude/project-thread-r9jpnf`, [PR 34](https://github.com/cadet-tools/DrayRay/pull/34), nav apvienots, gaida Jāņa aprobāciju |
 | Gatavs, testa vidē vēl nav | 0.55.0 (tuvināšana logā, sava lāzera krāsa, telefona kadru rādītājs); gaida Jāņa „jā” |
 | Codex audits | pabeigts; agrākā koda iesaldēšana Claude vairs nav spēkā; Codex dizainu saglabā |

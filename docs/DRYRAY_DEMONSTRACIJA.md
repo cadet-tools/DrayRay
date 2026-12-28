@@ -1,6 +1,6 @@
-# Publiskā izstrādes demonstrācija
+# Demonstrācija ar imitētu kameru
 
-Adrese: <https://dryray.cadet-latvia.workers.dev/> ([Cloudflare vides](DRYRAY_CLOUDFLARE.md)). GitHub Pages vairs neatjaunina; vecajā `github.io` adresē paliek pēdējā tur publicētā versija.
+Kopš 0.49.3 (Jāņa lēmums 28.12.2026.) to **vairs nepublicē**: publiskajā adresē darbojas īstā programma ar īstu kameru ([Cloudflare vides](DRYRAY_CLOUDFLARE.md)). `demo/build.cjs` paliek automātiskajām pārbaudēm un vietējai apskatei. Vecajā `github.io` adresē paliek pēdējā tur publicētā versija.
 
 Tā ir **izstrādes demonstrācija**, nevis gatavs produkts. To katras lapas augšā rāda dzeltena josla latviski vai angliski. Demonstrācija neapstiprina fiziskā simulatora gatavību; K1–K6 un aprīkojuma jautājumi paliek [neatrisināto sarakstā](DRYRAY_NEATRISINATIE.md).
 
@@ -16,13 +16,9 @@ Tā ir **izstrādes demonstrācija**, nevis gatavs produkts. To katras lapas aug
 
 Imitētajiem mērķiem ir maigāks kontrasts nekā drukātajiem, jo pie dažiem izmēriem pilns kontrasts izraisa K1 un šāvienus neieskaita. Imitētā kamera arī „atbalsta” manuālu ekspozīciju, citādi IR profils punktus neieskaita (K2). Tāpēc demonstrācijas rezultāti neko nepasaka par īstu kameru un lāzeru.
 
-## Kā tā tiek publicēta
+## Kā to pārbauda
 
-1. Izmaiņas nonāk `main` zarā.
-2. PR un `main` zarā `.github/workflows/demonstracija.yml` salikto kopiju ar `tests/audits/demo.cjs` pārbauda Chromium un WebKit pārlūkā sešos ekrāna izmēros.
-3. Pēc apvienošanas, kad „Saskarnes testi” ir izturēti, `.github/workflows/cloudflare.yml` to publicē un ar to pašu pārbaudi (Chromium) atver publisko adresi.
-
-Ierīces pārbaudēs ir emulētas. Vietējā pārbaude: `cd tests/audits && npm ci && node demo.cjs`.
+PR un `main` zarā `.github/workflows/demonstracija.yml` salikto kopiju ar `tests/audits/demo.cjs` pārbauda Chromium un WebKit pārlūkā sešos ekrāna izmēros. Ierīces pārbaudēs ir emulētas. Vietējā pārbaude: `cd tests/audits && npm ci && node demo.cjs`.
 
 ## Kešatmiņa
 
