@@ -2,11 +2,20 @@
 
 Jāņa prasība (28.12.2026.): viens projekta vadības centrs Jānim un aģentiem: plāns pa posmiem, prasības un idejas, Claude un Codex paralēlie darbi, versijas, testa vides rinda, pārbaudes, aprobācija, kļūdas, gaidāmie lēmumi, publiskā versija, atjaunošanas punkti un vēsture.
 
-- Adrese: testa vides `/progress/` (arī `#/izstrades-progress-un-plans`). Publiskajā vidē lapas nav.
+- Galvenā adrese: DRYRAY CONTROL ([control/README.md](../control/README.md)). Vecās testa vides adreses (`/progress/` un `#/izstrades-progress-un-plans`) no nākamās testa vides izvietošanas ved uz paneli. Publiskajā vidē lapas nav.
 - AI aģentiem: lasi [PROGRESS.md](PROGRESS.md) vai `data.json`; testa vides lapu aiz frāzes nevajag atvērt.
 - **Datu avots ir tikai `data.json`.** Lapa to lasa no GitHub zara `claude/project-thread-v2vjrk`, tāpēc datu atjaunošanai nevajag ne PR, ne izvietošanu: pietiek ar push uz šo zaru (kešs līdz 5 min). Repozitorijs ir publisks: neko privātu tur neraksta.
-- Lapa tikai rāda. Tā neko neizvieto, neatjauno un nemaina statusus; pārlūka kodā nav un nedrīkst būt GitHub atslēgu. Aprobācijas rezultātus ieraksta aģents pēc Jāņa vārdiem.
+- Lapa neko neizvieto un nemaina statusus; pārlūka kodā nav un nedrīkst būt GitHub atslēgu.
+- **Aprobācija lapā:** rezultātu, komentāru, attēlus un lēmumu saglabā paneļa serveris (`control/aprobacija.mjs`, aiz piekļuves frāzes) repozitorijā `APROBACIJA_REPO` mapē `aprobacija/`. Vajag GitHub secret `APROBACIJA_GITHUB_TOKEN` (tikai šim repozitorijam, Contents: read and write). Bez tā lapā rakstīts, ka atzīmēšana nav pieslēgta. Pārbaude: `node control/test.mjs`. Kad Jānis raksta „aprobācija pabeigta”, aģents nolasa `aprobacija/<versija>.json` un attēlus un atjauno `data.json`.
 - Kas raksta: pavediens „Izveidot izstrādes progresa un plāna lapu”. Citi aģenti par katru notikumu nosūta tam īsu ziņu: ko, kurš posms un versija, statuss, zars, PR.
+
+## Aprobācijas tabula
+
+Obligāti katrai jaunai testa versijai (Jāņa prasība 28.12.2026.), dara tas aģents, kas versiju ieliek testa vidē:
+
+1. Izveido Claude dokumentu „DRYRAY <versija>: aprobācija” pēc [0.61.0 parauga](https://claude.ai/artifact/KJtmr57whX532Jo83xP3J7): pārbaudes, rezultāta izvēle, komentāri un attēli, gala lēmums.
+2. Saiti ieraksti `data.json`: `approvals[]` ieraksta `table` un `releases[]` ieraksta `table`. Bez tās `check.cjs` neļauj saglabāt.
+3. Ja nevari veidot dokumentu (piemēram, Codex), paprasi lapas pavedienam.
 
 ## Atjaunošana
 
@@ -23,15 +32,23 @@ Jāņa prasība (28.12.2026.): viens projekta vadības centrs Jānim un aģentie
 | `phases[].items[]` | prasības un idejas: `id` (nemainās), `t`, `st`, `facts`, `na`, `agent`, `ver`, `d`, `n` |
 | `deploy[]` | rinda uz testa vidi: `state` = `ready`, `checks`, `permission`, `merge`, `deploying`, `failed`; pēc izvietošanas `done: true` (neizdzēš) |
 | `work[]` | paralēlie darbi; `status` kā prasībām, `items` = saistīto prasību id; ja apstājies limita dēļ, `resume` |
-| `approvals[]` | pa testa versijai: `checks[].result` = `none`, `ok`, `fail`, `again`, `na` |
+| `approvals[]` | pa testa versijai: `checks[].id` (nemainīgs: tas pats punkts citā versijā patur to pašu id, jaunam nākamais `AP-nn`), `result` = `none`, `ok`, `fail`, `unclear`, `again`, `na`, `seen`; `tableNote`, ja dokuments kopīgs ar citu versiju |
 | `bugs[]` | `orig` ir Jāņa sākotnējais formulējums (nemaina); skaidrojumu liek `interpretation`; atkārtošanos pievieno `history` |
+| `releases[].tests[]` | `type`, `status` = `passed`, `failed`, `running`, `unknown`, `date`, `url`, `passed`, `failed`; tikai dokumentēti rezultāti |
+| `lineage` | raksta `check.cjs`; ar roku nemaina |
 | `decisions[]` | `answer` tukšs = gaida; atbildētos neizdzēš; `later` = apzināti atlikts |
 | `releases[]`, `restore[]`, `log[]` | versiju vēsture, atjaunošanas punkti, notikumi |
+
+## Paralēli aģenti
+
+`check.cjs` pats paņem GitHub jaunāko `data.json`. Ja tava kopija ir vecāka, abu izmaiņas apvieno pa ierakstiem un laukiem (`progress/merge.js`); ja abi mainījuši vienu lauku, tas ir konflikts un nekas netiek saglabāts. Git konflikta gadījumā `data.json` ar roku nelabo: palaid `node progress/check.cjs`.
 
 ## Noteikumi
 
 - Ideju liek sākotnējā plāna posmā (01–13); ja neder nekur, sadaļā „K”. Neko nedzēš: atceltam `cancelled`, atliktam `later` ar piezīmi.
 - Statusi (`st`) ir `calc.js`. Pieci fakti (`built`, `auto`, `test`, `ok`, `pub`) ir neatkarīgi: katru liek tikai, ja ir konkrēts pierādījums. Nezināms nav izpildīts. `na` = neattiecas (piemēram, dokumentācijai nav programmas testa).
+- `pub` un statuss `pub` tikai tad, ja programma izvietota publiskajā vidē. Dokumentācija vai pirmkods, kas tikai apvienots `main`, ir statuss `merged` ar `main: true`.
+- Precizējot prasības tekstu, sākotnējo `check.cjs` saglabā laukā `orig`.
 - `ok` fakts tikai pēc Jāņa praktiska apstiprinājuma, ne par plāna apstiprinājumu.
 - Versiju, kas vēl nav izvietota, nerāda kā pieejamu (`versions.test`, `versions.public`).
 - Progress ir prasību skaits (bez atliktām, atceltām un neattiecināmām), ne darba stundas.
