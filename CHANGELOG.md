@@ -18,6 +18,10 @@ Nav publicēta un nav testa vidē. Pārbaudīts tikai ar imitētu kameru; nevien
 - Katrai lapai savs stūru kodu komplekts, līdz 48; lielākā drukā numuri pēc 48. sākas no 1. 1.–4. komplekts nemainās. Programma kamerā joprojām atpazīst 1.–4.
 - Punktus pēc zonām programma vēl neskaita; tas lapā atzīmēts „Izstrādē”.
 
+## [0.56.0] – 2026-12-28
+
+- Individuālajā treniņā vienam dalībniekam var pievienot vēl kameras (USB vai telefons), katrai savu mērķi, piemēram, aiz stūra. Šāvieni no visām krājas vienā sērijā ar vienu laiku; rezultātā redz, kurā mērķī trāpīts. Vienai personai līdz 12 mērķiem (5.–12. lapas druku nodrošina Studio). Pagaidām bez tveršanas ap mērķi un izslēgtajiem laukumiem papildu kamerās.
+
 ## [0.55.0] – 2026-12-28
 
 Nav publicēta. Pārbaudīts tikai ar imitētu kameru.

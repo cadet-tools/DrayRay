@@ -277,6 +277,15 @@ const TEXTS = {
   'target.taken': ['Mērķis {n} (aizņemts)', 'Target {n} (taken)'],
   'toast.targetTaken': ['Šis laukums jau ir citam šāvējam. Iezīmē savu mērķi.', 'This area already belongs to another shooter. Mark your own target.'],
   'camera.n': ['Kamera {n}', 'Camera {n}'],
+  'solo.postsTitle': ['Vēl kameras', 'More cameras'],
+  'solo.postsAdd': ['Pievienot kameru ar mērķi', 'Add a camera with a target'],
+  'solo.postsRemove': ['Noņemt', 'Remove'],
+  'solo.postsTarget': ['Mērķis', 'Target'],
+  'solo.postsFound': ['Mērķis atrasts', 'Target found'],
+  'solo.postsSearching': ['Meklē mērķi {n}', 'Looking for target {n}'],
+  'solo.postsHint': ['Katra kamera skatās uz savu mērķi, piemēram, aiz stūra. Šāvieni no visām krājas vienā sērijā.', 'Each camera watches its own target, for example round a corner. Shots from all of them count in one series.'],
+  'solo.postsNeedCamera': ['Lai pievienotu, pieslēdz vēl vienu USB kameru vai telefonu.', 'To add one, connect another USB camera or a phone.'],
+  'solo.postsNeedAuto': ['Darbojas ar automātisko mērķa noteikšanu.', 'Works with automatic target detection.'],
   'camera.default': ['Noklusējuma kamera', 'Default camera'],
 
   // --- Augšējā josla, sānu izvēlne, kājene un BOOT ---
