@@ -1,6 +1,6 @@
 # DRYRAY progress un plāns
 
-Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-28T13:46:02Z.
+Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-28T13:49:17Z.
 
 Publiskā vide: 0.49.2 (demonstrācija ar imitētu kameru). Testa vide: 0.52.0 (īsta kamera, gaida tavu pārbaudi).
 
@@ -8,9 +8,8 @@ Publiskā vide: 0.49.2 (demonstrācija ar imitētu kameru). Testa vide: 0.52.0 (
 
 ## Gaida Jāņa lēmumu
 
-- Vēlāk (04. posms): Google pieslēgšanās klienta izveide tavā kontā.
-- Vēlāk (10. un 12. posms): cenas, licences veids, juridiskā persona un rekvizīti.
-- Vēlāk: vai vajag balss komandas un spoguļošanu; vai izglītības sadaļu izņemt pavisam.
+- Nav steidzami: vai vajag balss komandas (programma izsauc komandas balsī) un spoguļošanu (apgriezt kameras attēlu)?
+- Vēlāk (10. un 12. posms): cenas, licences veids, juridiskā persona un rekvizīti (tu izlēmi atlikt).
 
 ## Gaida Jāņa pārbaudi
 
@@ -38,6 +37,7 @@ Publiskā vide: 0.49.2 (demonstrācija ar imitētu kameru). Testa vide: 0.52.0 (
 - [publicēts, nav praktiski apstiprināts] Izglītības režīms un aktivitāšu redaktors (0.16.0–0.17.0) (12-23) · Vēlāk izņemts no galvenās navigācijas, saglabāts vēsturē
 - [publicēts, nav praktiski apstiprināts] Produkta platforma (0.18.0) (12-23)
 - [atlikts] Balss komandas un spoguļošana (12-22) · Izvērtētas un atliktas
+- [atlikts] Izglītības režīms netiek turpināts, paliek arhīvā (12-28) · Tavs lēmums
 
 ## 01 · Dzinēja atdalīšana
 
@@ -95,7 +95,7 @@ Publiskā vide: 0.49.2 (demonstrācija ar imitētu kameru). Testa vide: 0.52.0 (
 
 - [publicēts, nav praktiski apstiprināts] Konta, datu un privātuma pamati (0.21.0) (12-23)
 - [publicēts, nav praktiski apstiprināts] Sēriju vēsture ierīcē, grafiki, analīze, grupas, CSV eksports, bez limita (0.22.0–0.24.1) (12-24)
-- [gaida Jāni] Google OAuth klients (tev jāizveido) (12-23)
+- [vēl jādara] Google pieslēgšanās klients tavā kontā (12-23) · Tu izveidosi pēc visām pašreizējām izmaiņām, kad būs gatavs
 - [vēl jādara] Pieslēgšanās ar Google un sinhronizācija ar Drive (12-23)
 - [vēl jādara] Progresa līkne, datu lejupielāde un dzēšana (12-23)
 - [vēl jādara] Vēsturi saglabāt Google kontā (arī dalībniekam) (12-25)
@@ -144,7 +144,7 @@ Publiskā vide: 0.49.2 (demonstrācija ar imitētu kameru). Testa vide: 0.52.0 (
 ## 10 · Licences un maksa
 
 - [vēl jādara] Licenču serveris, izmēģinājumi, organizāciju vietas, kodi (12-23)
-- [gaida Jāni] Cenas un licences veids (tavs lēmums) (12-23)
+- [atlikts] Cenas un licences veids (tavs lēmums) (12-23) · Vēlāk; izstrādē tagad nav būtiski
 
 ## 11 · Testēšana ar īstu aprīkojumu un dzinēja kļūdas
 
@@ -160,7 +160,7 @@ Publiskā vide: 0.49.2 (demonstrācija ar imitētu kameru). Testa vide: 0.52.0 (
 ## 12 · Publicēšana un pārdošana
 
 - [vēl jādara] Privāts repozitorijs un domēns dryray.lv (pieejamība jāpārbauda) (12-23)
-- [gaida Jāni] Juridiskā persona, rekvizīti un juridiskā pārbaude (12-23)
+- [atlikts] Juridiskā persona, rekvizīti un juridiskā pārbaude (12-23) · Vēlāk
 - [vēl jādara] Sākumlapa, privātuma politika, pārdošanas noteikumi (12-23)
 
 ## 13 · Sensoru mērķi
@@ -181,7 +181,7 @@ Publiskā vide: 0.49.2 (demonstrācija ar imitētu kameru). Testa vide: 0.52.0 (
 
 ## Kas noticis
 
-- 12-28: 0.50.0–0.52.0 testa vidē: trāpījumi ap mērķi, zonas, vairāki mērķi. Apstiprināts vairāku kameru plāns; Studio sāk būvēt paralēli. Darbi sākti paralēli. Izlemts: publiskajai videi jādarbojas ar īstu kameru.
+- 12-28: 0.50.0–0.52.0 testa vidē: trāpījumi ap mērķi, zonas, vairāki mērķi. Apstiprināts vairāku kameru plāns; Studio sāk būvēt paralēli. Darbi sākti paralēli. Izlemts: publiskajai videi jādarbojas ar īstu kameru. Izglītības sadaļu neturpina; licences un juridiskā puse vēlāk.
 - 12-28: 0.49.2 publicēta publiskajā vidē. Zarus sāk likt testa vidē pa vienam.
 - 12-28: 0.49.0–0.49.2: «Turpināt», milimetri, brīdinājuma poga. Ātrais ceļš sīkiem labojumiem.
 - 12-27: Codex dizains pabeigts; 0.47.0–0.48.0: QR skeneris (tu apstiprināji ar īstām ierīcēm), interaktīvā apmācība.
