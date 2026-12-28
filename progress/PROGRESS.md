@@ -1,6 +1,6 @@
 # DRYRAY progress un plāns
 
-Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-28T18:21:12Z.
+Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-28T18:22:17Z.
 
 Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.61.1 (0.61.0 un tuvināšanas pogas pārcelšana; gaida tavu pārbaudi). Izvietošanā: nekas.
 
@@ -70,6 +70,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 - Kā pārbaudīt: Atver testa vidi un ej cauri sarakstam ar īstu kameru un lāzeru.
 - Jāņa gala apstiprinājums: nav
 - Aprobācijas tabula: https://claude.ai/artifact/KJtmr57whX532Jo83xP3J7
+- Trāpījumu tveršana ar īstu lāzeri un mērķi · Pārbaudīts — darbojas · Tavs vārds 28.12. 20:20: «tas tiek tverts». Versiju nenosauci; testa vidē tad bija 0.61.1.
 - Kameras skata spoguļošana · Nav pārbaudīts
 - Tuvināšana ar «nemainīt loga izmēru»; poga loga augšējā rindā · Nav pārbaudīts
 - Zonas rokturi un laukumi testa režīmā · Nav pārbaudīts
@@ -282,7 +283,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 
 ## 11 · Testēšana ar īstu aprīkojumu un dzinēja kļūdas
 
-- 11-01 [Izstrādē] Praktiskā sistēmas un drošības pārbaude ar īstu aprīkojumu · Claude · 12-22 · Tu jau pārbaudi (28.12.); vēl nav global shutter kameras un IR lāzera · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- 11-01 [Izstrādē] Praktiskā sistēmas un drošības pārbaude ar īstu aprīkojumu · Claude · 12-22 · 28.12. ar īstu lāzeri un mērķi trāpījumi tiek tverti; pārējais vēl nav apstiprināts, arī global shutter kamera un IR lāzers · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - 11-02 [Uzbūvēts] K4: auto kalibrācijas fona vērtība izlabota, jāpārbauda ar aprīkojumu · Claude · 12-23 · Uzbūvēts: jā; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - 11-03 [Plānots] K1: nekustīgs gaišs laukums bloķē trāpījumus · Claude · 12-22 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - 11-04 [Plānots] K2: IR profils bez manuālas ekspozīcijas neieskaita · Claude · 12-22 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
@@ -410,6 +411,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 
 ## Kas noticis
 
+- 12-28: Tu praktiski pārbaudīji ar īstu lāzeri un mērķi: trāpījumi tiek tverti. Tas neattiecas uz citām funkcijām.
 - 12-28: Uzbūvēts DRYRAY CONTROL sākuma ekrāns un atsevišķa paneļa izvietošana. Aprobācijas glabāšana gaida privāto repozitoriju.
 - 12-28: 0.61.1 testa vidē: tuvināšanas poga loga augšējā pogu rindā. Vēl neesi apstiprinājis, nav publicēts.
 - 12-28: 0.62.0 uzbūvēts zarā: kameras lielajā logā un maināms paneļu platums. Testa vidē vēl nav.

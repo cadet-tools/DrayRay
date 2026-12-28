@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T18:21:12Z",
+ "updated": "2026-12-28T18:22:17Z",
  "versions": {
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
@@ -1866,7 +1866,7 @@
      "s": "doing",
      "t": "Praktiskā sistēmas un drošības pārbaude ar īstu aprīkojumu",
      "d": "12-22",
-     "n": "Tu jau pārbaudi (28.12.); vēl nav global shutter kameras un IR lāzera",
+     "n": "28.12. ar īstu lāzeri un mērķi trāpījumi tiek tverti; pārējais vēl nav apstiprināts, arī global shutter kamera un IR lāzers",
      "id": "11-01",
      "st": "doing",
      "facts": {},
@@ -2387,6 +2387,10 @@
   }
  ],
  "log": [
+  [
+   "12-28",
+   "Tu praktiski pārbaudīji ar īstu lāzeri un mērķi: trāpījumi tiek tverti. Tas neattiecas uz citām funkcijām."
+  ],
   [
    "12-28",
    "Uzbūvēts DRYRAY CONTROL sākuma ekrāns un atsevišķa paneļa izvietošana. Aprobācijas glabāšana gaida privāto repozitoriju."
@@ -2945,6 +2949,13 @@
     ]
    ],
    "checks": [
+    {
+     "t": "Trāpījumu tveršana ar īstu lāzeri un mērķi",
+     "result": "ok",
+     "note": "Tavs vārds 28.12. 20:20: «tas tiek tverts». Versiju nenosauci; testa vidē tad bija 0.61.1.",
+     "todo": "Šauj ar īstu lāzeri mērķī",
+     "expect": "Trāpījumus uztver"
+    },
     {
      "t": "Kameras skata spoguļošana",
      "result": "none",
