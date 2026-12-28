@@ -79,6 +79,15 @@ Jāņa plāns, **vēl neizpildāms** (tagad neko neapvieno un nepublicē):
 
 Zaru secību Jānis vēl nav noteicis. `mwjxn4-03f` (darbs bez interneta, nepabeigts) sarakstā nav. Visi trīs zari ir vecāki par Codex dizainu, tāpēc pārnešanā tas jāsaglabā.
 
+Jānis 28.12. apstiprināja, ka mērķu bibliotēka pārnesama kopā ar pārējiem. Tā ir `b66q7r-taktiskie` (`daaeic` tur ietverts pilnībā). Ārpus 0.48.0 un Jāņa saraksta vēl ir:
+
+| Zars | Saturs | Vai ņemt (Claude vērtējums) |
+|---|---|---|
+| `mwjxn4-03f` | darbs bez interneta, savienošana ar QR abos virzienos; nepabeigts | vēlāk, ja vajag darbu bez interneta; jāpabeidz |
+| `mwjxn4-041` | savs nodarbības laika skaitītājs, nepabeigts | nē: laika skaitītāju Jānis lika noņemt |
+| `codex/v0461-testi` | Codex 0.46.1 izolēta pārbaužu kopija | nē: aizstāta ar 0.46.3 |
+| `2h2h62` (PR 31) | tikai dokumenti: limita noteikums un 25.12. prasības | pārskatīt un pārņemt tekstu, ja trūkst |
+
 ### 27.12.2026. (vakarā) · piezīmes pēc 0.47.0 pārbaudes (0.48.0)
 
 | Jāņa prasība (saīsināti) | Stāvoklis |
