@@ -30,7 +30,7 @@ Rindas ir izpildes secībā, ne numuru secībā; posmu numurus un uzdevumu failu
 | 10 | 04 [Google konts un sinhronizācija](uzdevumi/04_google_progress.md) | Nav sākts (vajag Jāņa Google OAuth klientu) |
 | 11 | 05 [Vingrinājumi un dueļi](uzdevumi/05_vingrinajumi_duelji.md) | Uzbūvēts zarā (0.37.0, bez PR; agrākā daļa PR 29); nav testa vidē; nākamais pēc trāpījumiem ap mērķi |
 | 12 | 06 [Trases un taktiskie uzdevumi](uzdevumi/06_trases.md) | Nav sākts |
-| 13 | 07 [DRYRAY Studio](uzdevumi/07_studio.md) | Nav sākts |
+| 13 | 07 [DRYRAY Studio](uzdevumi/07_studio.md) | Jānis 28.12.: sākt būvēt paralēli; pirmais rīks ir mērķu sagatavošana (skat. reģistru) |
 | 14 | 08 [Izaicinājumi un pamatkurss](uzdevumi/08_izaicinajumi_kurss.md) | Nav sākts |
 | 15 | 09 [Vadītāja vide](uzdevumi/09_vaditajs.md) | Nav sākts |
 | 16 | 10 [Licences un maksa](uzdevumi/10_licences.md) | Nav sākts |
@@ -443,3 +443,13 @@ Stāvoklis **2026-12-28**. „Zarā” nozīmē: kods ir GitHub zarā, publiskaj
 |---|---|
 | „Sakārto dokumentāciju” | Plāns, zari, nodošana un noteikumi atjaunoti 28.12.; lietotāja instrukcijas vēl nav pārrakstītas |
 | Progresa un plāna lapa testa vidē: visi posmi, progress, izdarītais un darāmais; katru jaunu ideju ieliek pareizajā posmā | Būvē; oficiālais avots ir šis plāns, lapa to pārskata |
+
+### 28.12.2026. · vairākas kameras un Studio
+
+| Jāņa prasība (saīsināti) | Stāvoklis |
+|---|---|
+| Vairākas kameras vienai personai, gan vadītāja, gan individuālajā režīmā (piemēram, mērķis aiz stūra) | Plāns sagatavots; nav būvēts |
+| Mērķu skaitu papildināt līdz 12 katram | Prasīts; tagad ir 4 atšķirīgi lapu kodi |
+| Kameras: gan telefoni, gan USB kameras; nākotnē plānot IP kameras | Prasīts |
+| Studio mērķu sagatavošanas rīks: izvēlas mērķi un skaitu, un sagatavo lapas ar dažādiem stūru kodiem, nevis drukā visu | Prasīts |
+| Studio sākt būvēt paralēli | Prasīts; nav sākts |
