@@ -13,6 +13,7 @@ import DEMO from '../content/demo.js';
 import { courseView } from '../course/course.js';
 import { historyView } from '../flow/history.js';
 import { connectView } from '../flow/connect.js';
+import { studioView } from '../studio/view.js';
 
 const TEXT_PAGES = {
   instrukcija: () => GUIDE,
@@ -28,7 +29,7 @@ const TEXT_PAGES = {
 // Valodas maiņa lapu pārzīmē; apmācība paliek tajā pašā solī.
 let course = null;
 const coursePage = () => { course ||= courseView(); queueMicrotask(() => course.resume()); return [course]; };
-const APP_PAGES = { apmaciba: coursePage, progress: () => historyView(false), rezultati: () => historyView(true), savienot: connectView };
+const APP_PAGES = { apmaciba: coursePage, progress: () => historyView(false), rezultati: () => historyView(true), savienot: connectView, studio: studioView };
 
 export const PAGE_ROUTES = [...Object.keys(TEXT_PAGES), ...Object.keys(VIEWS), ...Object.keys(APP_PAGES)];
 

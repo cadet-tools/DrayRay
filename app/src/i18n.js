@@ -9,6 +9,35 @@
 // Daudzskaitlis: { zero, one, other } pēc parametra n (latviešu „0 šāvienu, 1 šāviens, 2 šāvieni”).
 
 const TEXTS = {
+  // --- DRYRAY Studio ---
+  'bar.studio': ['Studio', 'Studio'],
+  'nav.studio': ['DRYRAY Studio', 'DRYRAY Studio'],
+  'menu.groupStudio': ['Studio', 'Studio'],
+  'menu.targets': ['Mērķu sagatavošana', 'Target preparation'],
+  'menu.targetsSub': ['Izvēlies mērķi un daudzumu, izdrukā', 'Pick a target and a quantity, print'],
+  'studio.targets': ['Mērķu sagatavošana', 'Target preparation'],
+  'studio.target': ['Mērķis', 'Target'],
+  'studio.count': ['Daudzums', 'Quantity'],
+  'studio.less': ['Par vienu mazāk', 'One fewer'],
+  'studio.more': ['Par vienu vairāk', 'One more'],
+  'studio.remove': ['Noņemt', 'Remove'],
+  'studio.add': ['Pievienot citu mērķi', 'Add another target'],
+  'studio.from': ['Sākt no numura', 'Start from number'],
+  'studio.sum': [{ zero: '{n} lapu · mērķi Nr. {a}–{b}', one: '{n} lapa · mērķis Nr. {a}', other: '{n} lapas · mērķi Nr. {a}–{b}' }, { one: '{n} page · target no. {a}', other: '{n} pages · targets no. {a}–{b}' }],
+  'studio.print': ['Sagatavot drukai', 'Prepare for printing'],
+  'studio.hint': ['Katram mērķim ir savi stūru kodi. Ja drukā papildus, sāc no nākamā brīvā numura, lai kodi neatkārtotos. A4, 100% mērogs.', 'Every target has its own corner codes. When printing more, start from the next free number so codes do not repeat. A4, 100% scale.'],
+  'studio.over': ['Programma šobrīd kamerā atpazīst mērķus Nr. 1–4. Pārējos var izdrukāt, bet ar tiem vēl nevar trenēties.', 'The app currently recognises targets no. 1–4 in the camera. The others can be printed but not yet used for training.'],
+  'studio.zones': ['Punktus pēc zonām programma vēl neskaita; tagad tā skaita pēc gredzeniem no lapas vidus.', 'The app does not score by zones yet; for now it scores by rings from the middle of the sheet.'],
+  'studio.sheets': [{ zero: '{n} lapu', one: '{n} lapa', other: '{n} lapas' }, { one: '{n} page', other: '{n} pages' }],
+  'studio.library': ['Visa bibliotēka', 'Whole library'],
+  'studio.copies': ['No katra mērķa', 'Of each target'],
+  'studio.printAll': ['Drukāt visu bibliotēku', 'Print the whole library'],
+  'studio.repeats': ['Atšķirīgu kodu komplektu ir 48, tāpēc pēc 48. numura tie atkārtojas. Lapas ar vienādu numuru neliec vienā kameras attēlā.', 'There are 48 different code sets, so numbers start again after 48. Do not put sheets with the same number in one camera view.'],
+  'studio.preview': ['Priekšskatījums', 'Preview'],
+  'studio.soon': ['Drīzumā Studio', 'Coming to Studio'],
+  'studio.drills': ['Savi treniņi', 'Your own drills'],
+  'studio.courses': ['Trases', 'Courses'],
+  'studio.events': ['Pasākumi', 'Events'],
   // --- Izstrādātāja režīms ---
   'dm.title': ['Izstrādātāja režīms', 'Developer mode'],
   'dm.windowTitle': ['DRYRAY — izstrādātāja režīms', 'DRYRAY — developer mode'],
@@ -881,7 +910,8 @@ const TEXTS = {
   // --- Mērķu druka ---
   'print.title': ['Mērķi drukāšanai', 'Print targets'],
   'print.button': ['Drukāt visus', 'Print all'],
-  'print.ready': ['4 lapas. Drukā A4 formātā, 100% mērogā.', '4 pages. Print on A4 at 100% scale.'],
+  'print.ready': [{ zero: '{n} lapu. Drukā A4 formātā, 100% mērogā.', one: '{n} lapa. Drukā A4 formātā, 100% mērogā.', other: '{n} lapas. Drukā A4 formātā, 100% mērogā.' }, { one: '{n} page. Print on A4 at 100% scale.', other: '{n} pages. Print on A4 at 100% scale.' }],
+  'print.controlHint': ['Novieto kamerai redzamā vietā blakus mērķiem. Šāviens pa lauku izpilda darbību.', 'Put it in camera view next to the targets. A shot on a panel runs the action.'],
   'print.sheet': ['DRYRAY — MĒRĶIS {n}', 'DRYRAY — TARGET {n}'],
   'print.foot': ['Ārējais rāmis: {w} × {h} mm. Drukāt 100% mērogā (A4, bez mērogošanas).', 'Outer frame: {w} × {h} mm. Print at 100% scale (A4, no scaling).'],
 

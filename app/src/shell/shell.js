@@ -66,7 +66,7 @@ export function renderNav(next = role) {
   const group = (key, list) => { const title = h('h3'); put(title, key); return [title, h('ul', {}, ...list.map(item))]; };
   const [key, list] = MENU[role];
   const account = currentUser() ? 'menu.signedIn' : 'menu.noAccount';
-  el('navList').replaceChildren(...group(key, list), ...group('menu.groupProgram', program(role)));
+  el('navList').replaceChildren(...group(key, list), ...group('menu.groupStudio', [['studio', 'menu.targets', 'menu.targetsSub']]), ...group('menu.groupProgram', program(role)));
   for (const [id, k] of [['roleName', 'who.' + role], ['navRole', 'who.' + role], ['roleSub', account], ['navRoleSub', account]]) put(el(id), k);
 }
 
