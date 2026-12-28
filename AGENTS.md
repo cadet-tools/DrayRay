@@ -42,6 +42,15 @@ Ja dokumenti ir pretrunā: jaunākais Jāņa lēmums, tad `DRYRAY_PRODUKTS.md`, 
 - Ārējus kontus un maksas pakalpojumus neizveido. Slepenas atslēgas repozitorijā neliek.
 - Lietojuma limits nedrīkst pazaudēt darbu: darbu bieži saglabā (commit un push savā zarā; `[skip ci]`, ja testa vidi nedrīkst atjaunot) un pieraksta, kas izdarīts un kas vēl jādara. Ja limits beidzas, saglabā visu nepabeigto un turpina no šī pieraksta, līdzko limits atjaunojas.
 
+## Pēc katra notikuma (obligāti, Jāņa prasība 28.12.2026.)
+
+Notikums ir jauna prasība vai ideja, statusa maiņa, jauna versija testa vai publiskajā vidē, apvienošana, apturēts darbs vai jautājums Jānim.
+
+1. Atjauno dokumentāciju: [plāns un prasību reģistrs](docs/DRYRAY_PLANS.md), [nodošana](docs/HANDOFF.md) un citi dokumenti, kurus notikums skar.
+2. Uzturi progresa un plāna lapu. Līdz lapa ir `main`, tās dati un kārtība ir zarā `claude/project-thread-v2vjrk` (`progress/README.md`); citi pavedieni ziņo lapas pavedienam.
+3. Kad jaunākā dokumentācija ir gatava, uzreiz ziņo Jānim.
+4. Par katru jaunu versiju uzreiz ziņo Jānim: versija, kur tā ir un kas tajā ir.
+
 ## Vides
 
 - Jaunāko versiju pārbauda testa vidē, publiskajā nonāk tikai apvienotas, apstiprinātas versijas ([Cloudflare vides](docs/DRYRAY_CLOUDFLARE.md)). Citu CADET projektu Cloudflare iestatījumus nemaina.
