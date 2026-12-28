@@ -9,6 +9,7 @@ Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](
 - Starp kameru logiem ir rokturi to platuma un augstuma maiņai; dubultklikšķis atjauno vienādus.
 - Sānu paneļa platumu var mainīt ar rokturi (dators); dubultklikšķis atjauno.
 - Labots: ja papildu kameru izvēlējās par loga kameru, sānu panelī palika tās vecā rinda ar melnu priekšskatu.
+- Labots (no 0.61.1): šaurā logā ar 4 dalībniekiem loga pogas pārgāja divās rindās un mērķa attēls kļuva sīks.
 
 ## [0.61.1] – 2026-12-28
 
