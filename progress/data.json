@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T13:27:26Z",
+ "updated": "2026-12-28T13:29:21Z",
  "versions": {
   "public": "0.49.2",
   "publicNote": "demonstrācija ar imitētu kameru",
@@ -452,6 +452,11 @@
      "s": "todo",
      "t": "Pirmais Studio rīks: izvēlies mērķi un skaitu, sagatavo drukāšanai ar dažādiem stūru kodiem (nevis vienkārši «drukāt visu»)",
      "d": "12-28"
+    },
+    {
+     "s": "todo",
+     "t": "Studio ir sava ieeja rīkā",
+     "d": "12-28"
     }
    ],
    "link": "https://github.com/cadet-tools/drayray/blob/claude/project-thread-r9jpnf/docs/uzdevumi/07_studio.md"
@@ -638,6 +643,11 @@
      "t": "Ja beidzas lietojuma limits, darbu saglabā un turpina, kad limits atjaunojas",
      "d": "12-25",
      "n": "Noteikums aģentiem; PR 31"
+    },
+    {
+     "s": "doing",
+     "t": "Dokumentācijas atjaunošana ar jaunākajiem lēmumiem",
+     "d": "12-28"
     }
    ]
   }
