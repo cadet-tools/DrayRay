@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T13:29:35Z",
+ "updated": "2026-12-28T13:33:46Z",
  "versions": {
   "public": "0.49.2",
   "publicNote": "demonstrācija ar imitētu kameru",
@@ -14,8 +14,7 @@
  "ask": [
   "Pārbaudi 0.52.0 testa vidē (trāpījumi ap mērķi, zonas, vairāki mērķi) un pasaki, vai der.",
   "Fiziskie testi ar īstu kameru un lāzeru, kad vari; arī projektors.",
-  "Kad būs laiks: Google OAuth klients (04. posms), publiskā versija ar īstu kameru, licences un juridiskā puse.",
-  "Dokumentācijas PR 35: uzraksti «apvieno» (testa vidi nemaina)."
+  "Kad būs laiks: Google OAuth klients (04. posms), publiskā versija ar īstu kameru, licences un juridiskā puse."
  ],
  "next": [
   "Tuvināšana un lāzera krāsas testa vidē (ar tavu atļauju)",
@@ -457,6 +456,16 @@
      "s": "todo",
      "t": "Studio ir sava ieeja rīkā",
      "d": "12-28"
+    },
+    {
+     "s": "todo",
+     "t": "Poga «drukāt visu bibliotēku»",
+     "d": "12-28"
+    },
+    {
+     "s": "todo",
+     "t": "Drukājot visu komplektu, var izvēlēties, cik mērķus ar atšķirīgiem kodiem drukāt (ne obligāti 12 no katra)",
+     "d": "12-28"
     }
    ],
    "link": "https://github.com/cadet-tools/drayray/blob/claude/project-thread-r9jpnf/docs/uzdevumi/07_studio.md"
@@ -645,9 +654,10 @@
      "n": "Noteikums aģentiem, galvenajā versijā"
     },
     {
-     "s": "ask",
-     "t": "Jaunās prasības (kameras, 12 mērķi, Studio) prasību reģistrā: PR 35 gaida «apvieno»",
-     "d": "12-28"
+     "s": "pub",
+     "t": "Jaunās prasības (kameras, 12 mērķi, Studio) prasību reģistrā",
+     "d": "12-28",
+     "n": "PR 35, galvenajā versijā"
     }
    ]
   }
