@@ -1,8 +1,8 @@
 # DRYRAY progress un plāns
 
-Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-28T14:05:13Z.
+Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-28T14:08:01Z.
 
-Publiskā vide: 0.49.2 (demonstrācija ar imitētu kameru). Testa vide: 0.52.0 (īsta kamera, gaida tavu pārbaudi).
+Publiskā vide: 0.49.2 (demonstrācija ar imitētu kameru). Testa vide: 0.55.0 (īsta kamera, gaida tavu pārbaudi).
 
 «Testēts» nozīmē automātiski ar imitētu kameru. Praktiski apstiprināts ir tikai tas, kur tā rakstīts.
 
@@ -13,13 +13,12 @@ Publiskā vide: 0.49.2 (demonstrācija ar imitētu kameru). Testa vide: 0.52.0 (
 
 ## Gaida Jāņa pārbaudi
 
-- Pārbaudi 0.52.0 testa vidē (trāpījumi ap mērķi, zonas, vairāki mērķi) un pasaki, vai der.
+- Pārbaudi 0.55.0 testa vidē (trāpījumi ap mērķi, zonas, vairāki mērķi, tuvināšana, lāzera krāsa, telefona kadru rādītājs) un pasaki, vai der.
 - Fiziskie testi: notiek; vēl jāpārbauda ar global shutter kameru un IR lāzeru (arī projektors).
 
 ## Tagad notiek
 
 - Paralēli notiek: «?» skaidrojumi, vingrinājumu un mērķu bibliotēkas pārnešana, projektors, Studio, vairākas kameras.
-- 0.55.0 un šī lapa tiek liktas testa vidē (tu atļāvi).
 
 ## Nākamais
 
@@ -69,9 +68,9 @@ Publiskā vide: 0.49.2 (demonstrācija ar imitētu kameru). Testa vide: 0.52.0 (
 - [testa vidē] Poga «pietuvināt mērķi / pilns skats» (0.51.0) (12-28)
 - [testa vidē] Tveršanas iespējas arī individuālajā treniņā (0.51.0–0.52.0) (12-28)
 - [testa vidē] Vienai personai vairāki mērķi vienas kameras attēlā; sērija kopīga vai katrā mērķī (0.52.0) (12-28)
-- [uzbūvēts, nav testa vidē] Tuvināšana mērķa logā (0.55.0) (12-28) · Atļauts likt testa vidē; notiek izvietošana
-- [uzbūvēts, nav testa vidē] Katram dalībniekam sava lāzera krāsa un savs netveršanas lauks; vēlāk IR filtri un citas kameras (12-28) · Atļauts likt testa vidē; notiek izvietošana
-- [uzbūvēts, nav testa vidē] Telefona kadru skaita rādītājs un brīdinājums (12-28) · Atļauts likt testa vidē; notiek izvietošana
+- [testa vidē] Tuvināšana mērķa logā (0.55.0) (12-28) · 0.55.0 testa vidē, gaida tavu pārbaudi
+- [testa vidē] Katram dalībniekam sava lāzera krāsa un savs netveršanas lauks; vēlāk IR filtri un citas kameras (12-28) · 0.55.0 testa vidē, gaida tavu pārbaudi
+- [testa vidē] Telefona kadru skaita rādītājs un brīdinājums (12-28) · 0.55.0 testa vidē, gaida tavu pārbaudi
 - [vēl jādara] Telefons īsi glabā trāpījumus, līdz dators apstiprina (12-28) · Atrasts: ar maz kadriem īsi uzliesmojumi nepienāk (25 no 30 pazuda)
 
 ## 03 · Savienojums, dalībnieku telefoni un nodarbības gaita
@@ -184,7 +183,7 @@ Publiskā vide: 0.49.2 (demonstrācija ar imitētu kameru). Testa vide: 0.52.0 (
 
 ## Kas noticis
 
-- 12-28: 0.50.0–0.52.0 testa vidē: trāpījumi ap mērķi, zonas, vairāki mērķi. Apstiprināts vairāku kameru plāns; Studio sāk būvēt paralēli. Darbi sākti paralēli. Izlemts: publiskajai videi jādarbojas ar īstu kameru. Izglītības sadaļu neturpina; licences un juridiskā puse vēlāk.
+- 12-28: 0.50.0–0.52.0 testa vidē: trāpījumi ap mērķi, zonas, vairāki mērķi. Apstiprināts vairāku kameru plāns; Studio sāk būvēt paralēli. Darbi sākti paralēli. Izlemts: publiskajai videi jādarbojas ar īstu kameru. Izglītības sadaļu neturpina; licences un juridiskā puse vēlāk. 0.55.0 un šī lapa testa vidē.
 - 12-28: 0.49.2 publicēta publiskajā vidē. Zarus sāk likt testa vidē pa vienam.
 - 12-28: 0.49.0–0.49.2: «Turpināt», milimetri, brīdinājuma poga. Ātrais ceļš sīkiem labojumiem.
 - 12-27: Codex dizains pabeigts; 0.47.0–0.48.0: QR skeneris (tu apstiprināji ar īstām ierīcēm), interaktīvā apmācība.
