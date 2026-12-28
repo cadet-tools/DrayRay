@@ -82,6 +82,14 @@ Jāņa prasības, 2026-12-23, abām vidēm. Realizētas 0.21.1; ar īstu kameru 
 
 Abus attēlus Jānis pievienoja kā dizaina koncepcijas paraugus. Pēc krāsām un zīmējuma tie atbilst 0.20.x ekrāniem. Sākotnējā D3 versija sērijas laikā izskatījās [šādi](atsauces/sakotneja_D3_serijas_laika.png) (imitēta kamera).
 
+### Mērķi, spēles un projektors (Jānis, 2026-12-25)
+
+- Vingrinājumi trīs grupās: taktiskie (laiks, signāls), precizitāte un spēles; individuālajā un vadītāja vidē.
+- Mērķu bibliotēka: drukājami DRYRAY mērķu komplekti pa 4 ar logo, arī kontroles lapas.
+- Projektora mērķi ar animāciju jaunā logā; ja iespējams, arī monitora ekrānā. Ar īstu lāzeru nav pārbaudīts.
+
+Sīkāk [05. uzdevumā](uzdevumi/05_vingrinajumi_duelji.md), stāvoklis [prasību reģistrā](DRYRAY_PLANS.md#jāņa-prasību-reģistrs).
+
 ## 4. Drošība
 
 - Fiziskās darbības un drošības pārbaudes ar īstu aprīkojumu ir obligāts nosacījums, pirms produktu nodod reālai lietošanai.

@@ -41,6 +41,11 @@ intro.addEventListener('click', boot);
 setTimeout(boot, BOOT_MS);
 addEventListener('pagehide', () => channel.postMessage({ type: 'closed' }));
 
+// Ekrāns spēles laikā nedrīkst nodzist.
+const keepAwake = () => { if (!document.hidden) navigator.wakeLock?.request('screen').catch(() => {}); };
+keepAwake();
+document.addEventListener('visibilitychange', keepAwake);
+
 const full = () => {
   if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
   else document.documentElement.requestFullscreen().catch(() => {});

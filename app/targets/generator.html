@@ -35,6 +35,23 @@
   .mlbl{position:absolute;font-family:Arial;font-size:2.8mm;color:#555;text-align:center;width:43mm}
   .brand{position:absolute;display:flex;align-items:center;justify-content:center;overflow:hidden}
   .brand img{max-width:100%;max-height:100%;object-fit:contain}
+  @media screen {
+    .bar{display:grid;grid-template-columns:1fr auto auto;gap:8px 16px;padding:12px max(16px,calc((100% - 794px)/2))}
+    .bar h1{font-size:clamp(18px,3vw,24px)}
+    .bar .status{grid-column:1/-1;grid-row:2;overflow-wrap:anywhere}
+    .bar .status:empty{display:none}
+    .bar button{min-height:44px;min-width:44px;border-radius:6px}
+    .bar .lang{background:#20292b;border-radius:6px}
+    .sheets{padding:12px;gap:16px}
+    .sheet{zoom:var(--paper-scale,1)}
+  }
+  @media screen and (max-width:620px){
+    .bar{grid-template-columns:1fr auto;padding:10px 12px}
+    .bar h1{grid-column:1/-1}
+    .bar .status{grid-row:3}
+    #printBtn{width:100%}
+  }
+  @media screen and (max-height:480px){.bar{position:static}}
   @media print{
     body{background:#fff}
     .bar{display:none}
@@ -54,6 +71,11 @@
 <main class="sheets" id="sheets"></main>
 
 <script type="module">
+// Tikai priekšskatījums. A4 fiziskie izmēri drukā nemainās.
+new ResizeObserver(([entry]) => {
+  entry.target.style.setProperty('--paper-scale', Math.min(1, entry.contentRect.width / (210 * 96 / 25.4)));
+}).observe(document.getElementById('sheets'));
+
 import { t, put, onLang, initLang } from '../src/i18n.js';
 
 /* ===========================================================================

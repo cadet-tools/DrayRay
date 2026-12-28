@@ -81,6 +81,8 @@ const PHONE = { hasTouch: true, isMobile: true };
       await step(lang === 'lv' ? pc : tel, 'lost');
       await step(lang === 'lv' ? tel : pc, 'idle');
       ok(`${lang}: atvienojot otra puse to uzzina`, true);
+      // F17: pēc pārtraukuma telefonā ir sava atjaunošanas poga (atver QR skeneri).
+      if (lang === 'en') ok('en: telefonā ir „Atjaunot savienojumu”', await tel.locator('.qr-preview-button', { hasText: 'Restore the connection' }).count() === 1);
       ok(`${lang}: telefona kamera atbrīvota`, await tel.evaluate(() => window.__sim.streams.every((s) => s.getTracks().every((t) => t.readyState === 'ended'))));
       ok(`${lang}: nav JS kļūdu`, !pc.errs.length && !tel.errs.length, [pc.errs, tel.errs]);
 
@@ -110,7 +112,7 @@ const PHONE = { hasTouch: true, isMobile: true };
       await pc.waitForFunction(() => !document.querySelector('#soloStart').disabled, null, { timeout: 40000 });
       await pc.waitForSelector('#soloCameras select', { state: 'attached' });
       const pick = await pc.$eval('#soloCameras select', (e) => e.options[e.selectedIndex].textContent);
-      ok('individuāli: telefons ir izvēlētā kamera un mērķis atrasts', pick === 'Telefons', pick);
+      ok('individuāli: telefons ir izvēlētā kamera un mērķis atrasts', pick === 'Telefons 1', pick);
       ok('datora kameru neieslēdz', await pc.evaluate(() => window.__sim.streams.length === 0));
       await shot(pc, 'pc-train-start');
       await pc.click('#soloStart');
@@ -125,9 +127,24 @@ const PHONE = { hasTouch: true, isMobile: true };
       const total = await pc.$eval('#trainTotal', (e) => e.textContent);
       ok('individuāli: telefona attēlā redzētos šāvienus saskaita', total === '19', total);
       await shot(pc, 'pc-train');
+      // F17: telefons atvienojas treniņa laikā; loga poga datorā atver jaunu savienošanu.
+      await tel.locator('.conn button.danger').click();
+      const retry = pc.getByRole('button', { name: 'Atjaunot savienojumu' }).first();
+      await retry.waitFor();
+      await shot(pc, 'pc-train-lost');
+      await retry.click();
+      await pc.waitForSelector('dialog.phone-dlg[open]');
+      ok('dators: „Atjaunot savienojumu” treniņa logā atver telefona savienošanu', true);
+      // Jāņa 27.12. piezīme: šaurā un zemā logā saturs neiet ārā no loga kastes; ritinās tikai telefonu saraksts.
+      const size = pc.viewportSize();
+      await pc.setViewportSize({ width: 700, height: 520 });
+      const box = await pc.$eval('dialog.phone-dlg', (d) => { const r = d.getBoundingClientRect(), c = d.querySelector('.dialog-actions button').getBoundingClientRect(); return [d.scrollHeight - d.clientHeight, c.bottom <= r.bottom + 1 && c.bottom <= innerHeight, d.querySelector('.conn').scrollWidth - d.querySelector('.conn').clientWidth]; });
+      ok('telefonu logā zemā ekrānā „Aizvērt” paliek kastē', box[0] <= 1 && box[1] && box[2] <= 1, box);
+      await pc.setViewportSize(size);
+      await pc.locator('dialog.phone-dlg').evaluate((d) => d.close());
 
       // Vadītāja vide: tā pati kamera sagatavošanā. Atvienojot atgriežas datora kamera.
-      await pc.click('#trainStop');
+      await L.stop(pc, '#trainStop');
       if (await pc.locator('#confirmDlg[open]').count()) await pc.click('#confirmOk');
       await pc.goto(`${URL}#/kas`); await pc.reload();
       ok('pēc lapas pārlādes telefona kamera nav saglabāta', await pc.evaluate(() => !localStorage.getItem('dryray_settings_v1').includes('"phone"')));
@@ -155,7 +172,6 @@ const PHONE = { hasTouch: true, isMobile: true };
     ok('bez starpnieka: skaidrs paziņojums un nav pogas', await off.locator('.conn button').count() === 0 && (await off.locator('.conn .note').textContent()).includes('vēl nav ieslēgta'));
     // Apakšlapās izvēlnes nav; to atver no sākumlapas.
     await off.evaluate(() => { location.hash = '#/'; });
-    await off.click('[data-role=solo]');
     await off.click('#menuBtn');
     const item = await off.locator('#navList a[data-route="savienot"]').textContent();
     ok('telefona izvēlnē „Savienot ar datoru” bez „Izstrādē”', item.includes('Savienot ar datoru') && !item.includes('Izstrādē'), item);

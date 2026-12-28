@@ -13,6 +13,7 @@ const JOBS = [
   { cmd: 'versija.cjs' },
   { cmd: 'valodas.cjs' },
   { cmd: 'licences.cjs' },
+  { cmd: 'grupa.cjs' },
   ...group('platforma.cjs', ['boot', 'navigacija', 'valodas', 'konti', 'kajene', 'tastatura', 'pieejamiba', 'resursi', 'ekrani 360,390', 'ekrani 768,1024', 'ekrani 1366,1920', 'ekrani 2560,3840']),
   ...group('saskarne.cjs', ['ekrani 1920,1366', 'ekrani 1280,820', 'ekrani 768,390,320', 'ekrani 1024,844', 'ekrani 683,360',
     'sakums', 'dalibnieki', 'iestatijumi', 'dialogi', 'statusi', 'valoda', 'druka']),
@@ -28,6 +29,15 @@ const JOBS = [
   { cmd: `starpnieks.cjs ${PORT}` },
   { cmd: `telefons.cjs ${PORT}` },
   { cmd: `dalibnieks.cjs ${PORT}` },
+  // Divas valodas ar pilnu nodarbības gaitu un sērijām: ap 4 min.
+  { cmd: `pieteiksanas.cjs ${PORT}`, limit: 420000 },
+  { cmd: `ekrans.cjs ${PORT}` },
+  { cmd: `merki.cjs ${PORT}` },
+  { cmd: `labojumi.cjs ${PORT}` },
+  { cmd: `skeneris.cjs ${PORT}` },
+  { cmd: `apmaciba.cjs ${PORT}`, limit: 420000 },
+  { cmd: `aprobacija.cjs ${PORT}`, limit: 420000 },
+  { cmd: `apkart.cjs ${PORT}` },
   { cmd: `projektors.cjs ${PORT}` },
   // Uztveršanas etalons: tie paši kadri, tie paši notikumi.
   { cmd: `dzinejs.cjs ${PORT}` },
@@ -35,13 +45,13 @@ const JOBS = [
   { cmd: `suite.cjs app ${PORT} score`, expect: '[[10,9,8,5,0]]' }
 ];
 
-const run = (cmd) => new Promise((resolve) => {
+const run = (cmd, limit = LIMIT_MS) => new Promise((resolve) => {
   const started = Date.now();
   const child = spawn(process.execPath, cmd.split(' '), { cwd: __dirname });
   let out = '';
   child.stdout.on('data', (d) => { out += d; });
   child.stderr.on('data', (d) => { out += d; });
-  const timer = setTimeout(() => { out += `\nKĻŪDA pārsniegts ${LIMIT_MS / 1000} s laiks`; child.kill('SIGKILL'); }, LIMIT_MS);
+  const timer = setTimeout(() => { out += `\nKĻŪDA pārsniegts ${limit / 1000} s laiks`; child.kill('SIGKILL'); }, limit);
   child.on('close', (code) => { clearTimeout(timer); resolve({ code, out, s: Math.round((Date.now() - started) / 1000) }); });
 });
 
@@ -72,7 +82,7 @@ const portOpen = () => new Promise((resolve) => {
     const queue = jobs.slice();
     const worker = async () => {
       for (let job; (job = queue.shift());) {
-        const r = await run(job.cmd);
+        const r = await run(job.cmd, job.limit);
         const okCount = (r.out.match(/^OK/gm) || []).length;
         const pass = !r.code && !/^KĻŪDA/m.test(r.out) && (job.expect ? r.out.includes(job.expect) : okCount > 0);
         checks += job.expect && pass ? 1 : okCount;
@@ -82,7 +92,8 @@ const portOpen = () => new Promise((resolve) => {
         if (!pass) console.log(r.out.split('\n').filter((l) => !/^OK/.test(l)).join('\n'));
       }
     };
-    await Promise.all(Array.from({ length: Math.max(1, Math.min(3, os.cpus().length - 1)) }, worker));
+    const workers = process.env.AUDIT_SERIAL === '1' ? 1 : Math.max(1, Math.min(3, os.cpus().length - 1));
+    await Promise.all(Array.from({ length: workers }, worker));
   } catch (e) {
     failed++;
     console.log(e.message);

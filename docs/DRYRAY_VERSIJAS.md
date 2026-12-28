@@ -2,7 +2,47 @@
 
 ## Aktīvā versija
 
-**0.24.1**, mape `app/`. Tā ir vienīgā vieta, kur notiek izstrāde. Numuru rāda kājene.
+**0.52.0** (zarā). Testa vidē: 0.51.0. Publiskajā vidē un `main`: 0.49.2.
+
+## 0.52.0
+
+**0.52.0** Vairāki mērķi vienai personai; individuālā treniņa izslēgtie laukumi un izvēļu saglabāšana.
+
+## 0.51.0
+
+**0.51.0** Tveršanas zona ar brīvi velkamiem stūriem, izslēgtie laukumi, loga slēdži un skata poga.
+
+## 0.50.0
+
+**0.50.0** Zars „trāpījumi ap mērķi” (slēdzis „Tvert ap mērķi”) uz 0.49.2 pamata.
+
+## 0.49.2
+
+**0.49.2** Brīdinājuma poga pie neaktīvas „Uz treniņu”. Publicēta 28.12.2026.
+
+## 0.49.1
+
+**0.49.1** Zem neaktīvas pogas „Uz treniņu” redzams iemesls. Testa vidē (PR #33).
+
+## 0.49.0
+
+**0.49.0** Jāņa piezīmes pēc 0.48.0: „Turpināt” pozīcijā, pogas telefonā, milimetri analīzē. Testa vidē (PR #33) kopš 28.12.
+
+## 0.48.0
+
+**0.48.0** Jāņa piezīmes pēc 0.47.0: telefonu logs, B06, B09. Zarā `claude/project-thread-r9jpnf`, testa vidē vēl nav.
+
+## 0.47.0
+
+**0.47.0** QR skeneris, apmācības interaktivitāte un Claude funkcionālie punkti testa vidē (PR #33) no zara `codex/dizaina-audits`. Publiskā vide nemainīta.
+
+## 0.46.2
+
+**0.46.2** apmācības pārstrāde un QR galvene. Tikai PR #33 testa vide.
+
+## Iepriekšējā versija
+
+**0.46.1** praktiskās aprobācijas labojumi darba zarā `codex/dizaina-audits`. PR #33 paredzēts tikai 0.46.1 testa izvietošanai. Iepriekšējā testa būve `c580cb9` atjaunojama no `atjaunosana-v0.46.0` (`27f38f2`). PR #32 un #33 nav apvienoti. Atjaunošanas zars `atjaunosana-v0.45.0` saglabāts (`759bc00`). Zarā `main` un publiskajā vidē ir **0.28.0**. Izstrāde notiek mapē `app/`; numuru rāda kājene. Versijas pēc 0.24.1 aprakstītas [izmaiņu žurnālā](../CHANGELOG.md), atsevišķu zaru numuri un to konflikti [plāna sadaļā „Zari un PR”](DRYRAY_PLANS.md#zari-un-pr).
 
 Atjaunošanas punkti: `main` ieraksts `52cf93d` (0.19.0), `4e19616` (0.18.0), `240e7fb` (0.17.0, Jāņa apstiprināta), `fd45780` (0.16.0, Jāņa apstiprināta), `e71e888` (0.15.0, Jāņa apstiprināta), `6a39011` (0.14.0, apstiprinātais dizains), zars `atjaunosana-v0.13.0` (pirms saskarnes maiņas) un `audits-sakumstavoklis-2026-12-22` (neskarta D3).
 
@@ -78,6 +118,8 @@ Precizējumi:
 - **IR profils (780 nm, ELP OV9281) parādās jau V3**, nevis V5. V5 pievieno IR kanāla izvēli.
 - **D2 un D3 atšķiras ne tikai ar `shooter.js`**, bet arī ar `app.css` un `index.html`; tur ir pats izvēlnes labojums.
 - **V2 pabeigšanas laiks nav pilnīgi skaidrs.** CSS un HTML pēdējoreiz saglabāti 10. jūnijā 12:58, lai gan ceturtā saruna minēta ap 16:33. `laser.js` datums 11. jūnijā 00:01 ir vēlāks par V5, bet saturs ir tas pats.
+
+**0.32.0 (2026-12-25):** trāpījumi ap mērķi (slēdzis „Tvert ap mērķi”). Atsevišķā zarā paralēli 03. posma 0.29.0–0.31.1.
 
 ## Numerācijas kārtība
 

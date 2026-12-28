@@ -1,0 +1,715 @@
+{
+ "updated": "2026-12-28T13:35:51Z",
+ "versions": {
+  "public": "0.49.2",
+  "publicNote": "demonstrācija ar imitētu kameru",
+  "test": "0.52.0",
+  "testNote": "īsta kamera, gaida tavu pārbaudi"
+ },
+ "now": [
+  "Paralēli notiek: tveršana (tuvināšana, lāzera krāsas), «?» skaidrojumi, vingrinājumu un mērķu bibliotēkas pārnešana, projektors, Studio, vairākas kameras.",
+  "Šīs lapas ielikšana testa vidē."
+ ],
+ "ask": [
+  "Pārbaudi 0.52.0 testa vidē (trāpījumi ap mērķi, zonas, vairāki mērķi) un pasaki, vai der.",
+  "Fiziskie testi ar īstu kameru un lāzeru, kad vari; arī projektors.",
+  "Kad būs laiks: Google OAuth klients (04. posms), publiskā versija ar īstu kameru, licences un juridiskā puse."
+ ],
+ "next": [
+  "Katra gatavā daļa testa vidē pa vienai, ar tavu pārbaudi",
+  "Telefona kadru rādītājs un trāpījumu glabāšana telefonā",
+  "Darbs bez interneta"
+ ],
+ "phases": [
+  {
+   "k": "00",
+   "title": "Pārņemšana un pamats",
+   "goal": "Pārņemt iesākto simulatoru, neko nepazaudējot.",
+   "items": [
+    {
+     "s": "pub",
+     "t": "Visu veco versiju inventarizācija, audits un saglabāšana GitHub",
+     "d": "12-22"
+    },
+    {
+     "s": "pub",
+     "t": "Pamatversija D3 sakārtota (0.13.0); pauze un iestatījumu saglabāšana atjaunota",
+     "d": "12-22"
+    },
+    {
+     "s": "pub",
+     "t": "Jaunā saskarne ar šūnām, LV un EN (0.14.0)",
+     "d": "12-22"
+    },
+    {
+     "s": "pub",
+     "t": "Stabilitāte, automātiskie testi, instrukcijas, licenču uzskaite (0.15.0)",
+     "d": "12-23"
+    },
+    {
+     "s": "pub",
+     "t": "Izglītības režīms un aktivitāšu redaktors (0.16.0–0.17.0)",
+     "d": "12-23",
+     "n": "Vēlāk izņemts no galvenās navigācijas, saglabāts vēsturē"
+    },
+    {
+     "s": "pub",
+     "t": "Produkta platforma (0.18.0)",
+     "d": "12-23"
+    },
+    {
+     "s": "later",
+     "t": "Balss komandas un spoguļošana",
+     "d": "12-22",
+     "n": "Izvērtētas un atliktas"
+    }
+   ],
+   "link": "https://github.com/cadet-tools/drayray/blob/claude/project-thread-r9jpnf/docs/DRYRAY_AUDIT.md"
+  },
+  {
+   "k": "01",
+   "title": "Dzinēja atdalīšana",
+   "goal": "Uztveršana ir atsevišķa daļa, ko var uzlabot, nepārbūvējot pārējo.",
+   "items": [
+    {
+     "s": "pub",
+     "t": "Uztveršanas dzinējs atdalīts, uzvedība nemainīta (0.19.0)",
+     "d": "12-23"
+    }
+   ],
+   "link": "https://github.com/cadet-tools/drayray/blob/claude/project-thread-r9jpnf/docs/uzdevumi/01_dzinejs.md"
+  },
+  {
+   "k": "02",
+   "title": "Lietotāja ceļš, DRYRAY nosaukums, drošība",
+   "goal": "No sākuma līdz rezultātam ar dažiem klikšķiem un drošības apstiprinājumu.",
+   "items": [
+    {
+     "s": "pub",
+     "t": "Jaunā saskarne, DRYRAY nosaukums, drošības animācijas (0.20.0–0.20.1)",
+     "d": "12-23"
+    },
+    {
+     "s": "pub",
+     "t": "Kameras skats treniņā, izvēle «Kamera / Grafiskais», BOOT, telefona labojumi (0.21.1–0.21.3)",
+     "d": "12-23"
+    },
+    {
+     "s": "pub",
+     "t": "Jauna kājene, informācija par rīku, privātuma politika",
+     "d": "12-25"
+    },
+    {
+     "s": "pub",
+     "t": "Codex dizaina audits un sakārtošana (0.46.x)",
+     "d": "12-27"
+    },
+    {
+     "s": "todo",
+     "t": "Pilna šāviena cikla animācija (ceļš līdz šāvienam)",
+     "d": "12-23"
+    },
+    {
+     "s": "todo",
+     "t": "Šāvienu animācija un analīze vadītāja grupas skatā",
+     "d": "12-23"
+    }
+   ],
+   "link": "https://github.com/cadet-tools/drayray/blob/claude/project-thread-r9jpnf/docs/uzdevumi/02_lietotaja_cels.md"
+  },
+  {
+   "k": "CF",
+   "title": "Testa un publiskā vide",
+   "goal": "Jauna versija automātiski nonāk testa vidē, publiskā tikai pēc tava vārda.",
+   "items": [
+    {
+     "s": "pub",
+     "t": "Cloudflare testa vide ar frāzi un publiskā vide (0.20.2)",
+     "d": "12-23"
+    },
+    {
+     "s": "pub",
+     "t": "Ātrais ceļš sīkiem labojumiem testa vidē",
+     "d": "12-28"
+    },
+    {
+     "s": "ask",
+     "t": "Publiskā vide ir demonstrācija ar imitētu kameru. Vai vajag publisku versiju ar īstu kameru?",
+     "d": "12-28"
+    }
+   ],
+   "link": "https://github.com/cadet-tools/drayray/blob/claude/project-thread-r9jpnf/docs/DRYRAY_CLOUDFLARE.md"
+  },
+  {
+   "k": "T",
+   "title": "Uztveršana un tveršana",
+   "goal": "Droši uztvert trāpījumus, arī ap mērķi. Uzlabojumi, kas radušies izmēģinājumos.",
+   "items": [
+    {
+     "s": "pub",
+     "t": "Auto kalibrācija, mērķa kustības paziņojums, sarkanais lāzers uz gaiša fona (0.21.4–0.21.6)",
+     "d": "12-24",
+     "n": "Jāpārbauda ar īstu aprīkojumu"
+    },
+    {
+     "s": "ok",
+     "t": "Viena kamera ņem vairākus mērķus",
+     "d": "12-25"
+    },
+    {
+     "s": "test",
+     "t": "Tvert trāpījumus ap mērķi, slēdzis «Tvert / Netvert» (0.50.0)",
+     "d": "12-24"
+    },
+    {
+     "s": "test",
+     "t": "Tveršanas slēdzis katra dalībnieka logā, kopējais paliek (0.51.0)",
+     "d": "12-28"
+    },
+    {
+     "s": "test",
+     "t": "Zonas stūrus velk brīvā formā (0.51.0)",
+     "d": "12-28"
+    },
+    {
+     "s": "test",
+     "t": "Vairāki izslēgti laukumi, kuros trāpījumus neskaita (0.51.0)",
+     "d": "12-28"
+    },
+    {
+     "s": "test",
+     "t": "Poga «pietuvināt mērķi / pilns skats» (0.51.0)",
+     "d": "12-28"
+    },
+    {
+     "s": "test",
+     "t": "Tveršanas iespējas arī individuālajā treniņā (0.51.0–0.52.0)",
+     "d": "12-28"
+    },
+    {
+     "s": "test",
+     "t": "Vienai personai vairāki mērķi vienas kameras attēlā; sērija kopīga vai katrā mērķī (0.52.0)",
+     "d": "12-28"
+    },
+    {
+     "s": "doing",
+     "t": "Tuvināšana mērķa logā (0.53.0)",
+     "d": "12-28",
+     "n": "Uzbūvēta, notiek pilnā pārbaude; testā tikai ar tavu atļauju"
+    },
+    {
+     "s": "doing",
+     "t": "Katram dalībniekam sava lāzera krāsa un savs netveršanas lauks; vēlāk IR filtri un citas kameras",
+     "d": "12-28",
+     "n": "Uzbūvēts, notiek pilnā pārbaude"
+    },
+    {
+     "s": "doing",
+     "t": "Telefona kadru skaita rādītājs un brīdinājums",
+     "d": "12-28",
+     "n": "Sagatavots atsevišķā zarā"
+    },
+    {
+     "s": "todo",
+     "t": "Telefons īsi glabā trāpījumus, līdz dators apstiprina",
+     "d": "12-28",
+     "n": "Atrasts: ar maz kadriem īsi uzliesmojumi nepienāk (25 no 30 pazuda)"
+    }
+   ]
+  },
+  {
+   "k": "03",
+   "title": "Savienojums, dalībnieku telefoni un nodarbības gaita",
+   "goal": "Vadītājs datorā, telefons kā kamera vai dalībnieka ekrāns.",
+   "items": [
+    {
+     "s": "ok",
+     "t": "Telefons kā datora kamera, arī mobilajos datos; vairāki telefoni (0.27.0)",
+     "d": "12-24"
+    },
+    {
+     "s": "pub",
+     "t": "Dalībnieka telefons ar savu mērķi (0.28.0)",
+     "d": "12-24"
+    },
+    {
+     "s": "ok",
+     "t": "QR skeneris un savienojumi ar īstām ierīcēm (0.47.0)",
+     "d": "12-27"
+    },
+    {
+     "s": "ok",
+     "t": "Pieteikšanās anketa sūta datus vadītājam",
+     "d": "12-27",
+     "n": "Apstiprināta tikai anketa"
+    },
+    {
+     "s": "pub",
+     "t": "Nodarbības gaita: rinda, izloze, «Esmu pozīcijā», «UGUNI», paziņojumu zvaniņš, vēsture telefonā",
+     "d": "12-25",
+     "n": "Publicēta; visa gaita ar īstām ierīcēm nav apstiprināta"
+    },
+    {
+     "s": "pub",
+     "t": "34 aprobācijas punkti (25.12.) un 29 punkti (26.12.)",
+     "d": "12-26",
+     "n": "Izlaboti un publicēti; atsevišķi katru neesi apstiprinājis"
+    },
+    {
+     "s": "pub",
+     "t": "Apmācība pirms pozīcijas un kļūdu analīze",
+     "d": "12-25"
+    },
+    {
+     "s": "pub",
+     "t": "14 funkcionālie punkti F01–F24 no V0.46.0 (0.47.0)",
+     "d": "12-26"
+    },
+    {
+     "s": "pub",
+     "t": "Kļūdaina trāpījuma neieskaitīšana (B06) un atskaņošana dalībniekam (B09)",
+     "d": "12-27"
+    },
+    {
+     "s": "pub",
+     "t": "«Turpināt» pozīcijā, pogas vienā rindā, milimetri analīzē (0.49.0)",
+     "d": "12-28"
+    },
+    {
+     "s": "pub",
+     "t": "Iemesls pie neaktīvas pogas «Uz treniņu» (0.49.1–0.49.2)",
+     "d": "12-28"
+    },
+    {
+     "s": "pub",
+     "t": "Rezultātu un rindas ekrāns otram displejam vai projektoram",
+     "d": "12-25",
+     "n": "Ar projektoru nav pārbaudīts"
+    },
+    {
+     "s": "pub",
+     "t": "Izstrādātāja režīms ar darbību žurnālu",
+     "d": "12-25"
+    },
+    {
+     "s": "later",
+     "t": "Darbs bez interneta (03.f), QR abos virzienos",
+     "d": "12-28",
+     "n": "Nepabeigts atsevišķā zarā; pēc pārējiem zariem"
+    }
+   ],
+   "link": "https://github.com/cadet-tools/drayray/blob/claude/project-thread-r9jpnf/docs/uzdevumi/03_savienojums.md"
+  },
+  {
+   "k": "04",
+   "title": "Google konts un sinhronizācija",
+   "goal": "Progress visās ierīcēs.",
+   "items": [
+    {
+     "s": "pub",
+     "t": "Konta, datu un privātuma pamati (0.21.0)",
+     "d": "12-23"
+    },
+    {
+     "s": "pub",
+     "t": "Sēriju vēsture ierīcē, grafiki, analīze, grupas, CSV eksports, bez limita (0.22.0–0.24.1)",
+     "d": "12-24"
+    },
+    {
+     "s": "ask",
+     "t": "Google OAuth klients (tev jāizveido)",
+     "d": "12-23"
+    },
+    {
+     "s": "todo",
+     "t": "Pieslēgšanās ar Google un sinhronizācija ar Drive",
+     "d": "12-23"
+    },
+    {
+     "s": "todo",
+     "t": "Progresa līkne, datu lejupielāde un dzēšana",
+     "d": "12-23"
+    },
+    {
+     "s": "todo",
+     "t": "Vēsturi saglabāt Google kontā (arī dalībniekam)",
+     "d": "12-25"
+    }
+   ],
+   "link": "https://github.com/cadet-tools/drayray/blob/claude/project-thread-r9jpnf/docs/uzdevumi/04_google_progress.md"
+  },
+  {
+   "k": "05",
+   "title": "Vingrinājumi, dueļi, mērķi, projektors",
+   "goal": "Spēles, taktiskie un precizitātes uzdevumi, drukājami mērķi un animēti mērķi.",
+   "items": [
+    {
+     "s": "doing",
+     "t": "Individuālie veidi un seši dueļi",
+     "d": "12-25",
+     "n": "Pārnešana jaunajā dizainā, paralēli"
+    },
+    {
+     "s": "doing",
+     "t": "Taktiskie vingrinājumi ar laiku un signālu",
+     "d": "12-25",
+     "n": "Pārnešana jaunajā dizainā, paralēli"
+    },
+    {
+     "s": "doing",
+     "t": "Jauni mērķi: silueti, ķīlnieks, galva, figūras ar cipariem, punkti 1–10, sektoru disks, vadības lapa",
+     "d": "12-25",
+     "n": "Pārnešana jaunajā dizainā, paralēli"
+    },
+    {
+     "s": "doing",
+     "t": "Mērķu bibliotēka, komplekti pa 4 ar logo, drukāšana pēc vingrinājuma",
+     "d": "12-25",
+     "n": "Pārnešana jaunajā dizainā, paralēli"
+    },
+    {
+     "s": "doing",
+     "t": "Vingrinājumi arī individuālajā profilā",
+     "d": "12-25",
+     "n": "Pārnešana jaunajā dizainā, paralēli"
+    },
+    {
+     "s": "todo",
+     "t": "Vingrinājumi vadītāja nodarbībā",
+     "d": "12-25"
+    },
+    {
+     "s": "doing",
+     "t": "Projektora mērķis (duelējošais koks) jaunā logā, kalibrācija bez stūra kodiem",
+     "d": "12-25",
+     "n": "Pārnešana jaunajā dizainā, paralēli"
+    },
+    {
+     "s": "todo",
+     "t": "Citas projektora spēles: krītoši un kustīgi mērķi, ātrums, izsekošana, virtuāla šautuve",
+     "d": "12-25"
+    }
+   ],
+   "link": "https://github.com/cadet-tools/drayray/blob/claude/project-thread-r9jpnf/docs/uzdevumi/05_vingrinajumi_duelji.md"
+  },
+  {
+   "k": "06",
+   "title": "Trases un taktiskie uzdevumi",
+   "goal": "Vairākas stacijas un kameras, mērķi aiz stūra.",
+   "items": [
+    {
+     "s": "ok",
+     "t": "Vairāku kameru plāns apstiprināts",
+     "d": "12-28",
+     "n": "28.12."
+    },
+    {
+     "s": "doing",
+     "t": "Vairākas kameras individuālajā un vadītāja režīmā, vingrinājumi pa kamerām",
+     "d": "12-28",
+     "n": "Telefoni un USB kameras; paralēli"
+    },
+    {
+     "s": "todo",
+     "t": "Trases ar stacijām, laiks starp tām, «šaut / nešaut» un secība",
+     "d": "12-23"
+    },
+    {
+     "s": "todo",
+     "t": "Vairākām kamerām der gan telefoni, gan USB kameras",
+     "d": "12-28"
+    },
+    {
+     "s": "todo",
+     "t": "IP kameras (ieplānot, vēlāk)",
+     "d": "12-28"
+    },
+    {
+     "s": "todo",
+     "t": "Līdz 12 mērķiem katrai personai, ar atšķirīgiem stūru kodiem",
+     "d": "12-28"
+    }
+   ],
+   "link": "https://github.com/cadet-tools/drayray/blob/claude/project-thread-r9jpnf/docs/uzdevumi/06_trases.md"
+  },
+  {
+   "k": "07",
+   "title": "DRYRAY Studio",
+   "goal": "Savi treniņi, trases un pasākumi.",
+   "items": [
+    {
+     "s": "todo",
+     "t": "Veidot, izmēģināt, saglabāt, eksportēt un importēt savus uzdevumus",
+     "d": "12-23"
+    },
+    {
+     "s": "doing",
+     "t": "Studio sāk būvēt jau tagad, paralēli pārējam",
+     "d": "12-28",
+     "n": "Sākts paralēli 28.12."
+    },
+    {
+     "s": "doing",
+     "t": "Pirmais Studio rīks: izvēlies mērķi un skaitu, sagatavo drukāšanai ar dažādiem stūru kodiem (nevis vienkārši «drukāt visu»)",
+     "d": "12-28",
+     "n": "Sākts paralēli 28.12."
+    },
+    {
+     "s": "todo",
+     "t": "Studio ir sava ieeja rīkā",
+     "d": "12-28"
+    },
+    {
+     "s": "todo",
+     "t": "Poga «drukāt visu bibliotēku»",
+     "d": "12-28"
+    },
+    {
+     "s": "todo",
+     "t": "Drukājot visu komplektu, var izvēlēties, cik mērķus ar atšķirīgiem kodiem drukāt (ne obligāti 12 no katra)",
+     "d": "12-28"
+    }
+   ],
+   "link": "https://github.com/cadet-tools/drayray/blob/claude/project-thread-r9jpnf/docs/uzdevumi/07_studio.md"
+  },
+  {
+   "k": "08",
+   "title": "Izaicinājumi un pamatkurss",
+   "goal": "Dienas izaicinājums un 8 nodarbību kurss.",
+   "items": [
+    {
+     "s": "todo",
+     "t": "Dienas izaicinājums",
+     "d": "12-23"
+    },
+    {
+     "s": "todo",
+     "t": "Pamatkurss: drošība, stāja, satvēriens, tēmēšana, elpošana, mēlīte, sērija, ieskaite",
+     "d": "12-23",
+     "n": "Daļa apmācības satura jau ir 03. posmā"
+    }
+   ],
+   "link": "https://github.com/cadet-tools/drayray/blob/claude/project-thread-r9jpnf/docs/uzdevumi/08_izaicinajumi_kurss.md"
+  },
+  {
+   "k": "09",
+   "title": "Vadītāja vide",
+   "goal": "Grupas, nodarbības, vairākas ierīces un pārskati.",
+   "items": [
+    {
+     "s": "pub",
+     "t": "Dalībnieku grupas un salīdzinājums (daļa izdarīta agrāk)",
+     "d": "12-24"
+    },
+    {
+     "s": "todo",
+     "t": "Nodarbība ar visiem uzdevumu veidiem, dueļiem un trasēm",
+     "d": "12-23"
+    },
+    {
+     "s": "todo",
+     "t": "Rezultātu tabula PDF un CSV",
+     "d": "12-23"
+    },
+    {
+     "s": "todo",
+     "t": "Dalībnieka QR uz savu pārskatu ar «Saglabāt sev»",
+     "d": "12-23"
+    }
+   ],
+   "link": "https://github.com/cadet-tools/drayray/blob/claude/project-thread-r9jpnf/docs/uzdevumi/09_vaditajs.md"
+  },
+  {
+   "k": "10",
+   "title": "Licences un maksa",
+   "goal": "3 bezmaksas izmēģinājumi, tad licence.",
+   "items": [
+    {
+     "s": "todo",
+     "t": "Licenču serveris, izmēģinājumi, organizāciju vietas, kodi",
+     "d": "12-23"
+    },
+    {
+     "s": "ask",
+     "t": "Cenas un licences veids (tavs lēmums)",
+     "d": "12-23"
+    }
+   ],
+   "link": "https://github.com/cadet-tools/drayray/blob/claude/project-thread-r9jpnf/docs/uzdevumi/10_licences.md"
+  },
+  {
+   "k": "11",
+   "title": "Testēšana ar īstu aprīkojumu un dzinēja kļūdas",
+   "goal": "Obligāti pirms reālas lietošanas.",
+   "items": [
+    {
+     "s": "ask",
+     "t": "Fiziskās darbības un drošības pārbaudes ar īstu kameru un lāzeru (kopā ar tevi)",
+     "d": "12-22"
+    },
+    {
+     "s": "built",
+     "t": "K4: auto kalibrācijas fona vērtība izlabota, jāpārbauda ar aprīkojumu",
+     "d": "12-23"
+    },
+    {
+     "s": "todo",
+     "t": "K1: nekustīgs gaišs laukums bloķē trāpījumus",
+     "d": "12-22"
+    },
+    {
+     "s": "todo",
+     "t": "K2: IR profils bez manuālas ekspozīcijas neieskaita",
+     "d": "12-22"
+    },
+    {
+     "s": "todo",
+     "t": "K3: trāpījuma vieta nobīdīta",
+     "d": "12-22"
+    },
+    {
+     "s": "todo",
+     "t": "K5: liels gaišs laukums tiek ieskaitīts",
+     "d": "12-22"
+    },
+    {
+     "s": "todo",
+     "t": "K6: krāsu filtrs neietekmē galveno detektoru",
+     "d": "12-22"
+    },
+    {
+     "s": "todo",
+     "t": "K17: lāzers pauzes laikā tiek iemācīts kā troksnis",
+     "d": "12-23"
+    }
+   ],
+   "link": "https://github.com/cadet-tools/drayray/blob/claude/project-thread-r9jpnf/docs/DRYRAY_NEATRISINATIE.md"
+  },
+  {
+   "k": "12",
+   "title": "Publicēšana un pārdošana",
+   "goal": "Privāts kods, domēns, noteikumi.",
+   "items": [
+    {
+     "s": "todo",
+     "t": "Privāts repozitorijs un domēns dryray.lv (pieejamība jāpārbauda)",
+     "d": "12-23"
+    },
+    {
+     "s": "ask",
+     "t": "Juridiskā persona, rekvizīti un juridiskā pārbaude",
+     "d": "12-23"
+    },
+    {
+     "s": "todo",
+     "t": "Sākumlapa, privātuma politika, pārdošanas noteikumi",
+     "d": "12-23"
+    }
+   ],
+   "link": "https://github.com/cadet-tools/drayray/blob/claude/project-thread-r9jpnf/docs/uzdevumi/12_publicesana.md"
+  },
+  {
+   "k": "13",
+   "title": "Sensoru mērķi",
+   "goal": "Arduino un citi elektroniski mērķi.",
+   "items": [
+    {
+     "s": "todo",
+     "t": "Arduino mērķis caur USB, skice un shēma",
+     "d": "12-23"
+    }
+   ],
+   "link": "https://github.com/cadet-tools/drayray/blob/claude/project-thread-r9jpnf/docs/uzdevumi/13_sensori.md"
+  },
+  {
+   "k": "K",
+   "title": "Caurviju prasības",
+   "goal": "Attiecas uz visiem posmiem.",
+   "items": [
+    {
+     "s": "doing",
+     "t": "Īsi «?» skaidrojumi pie izvēlēm visā rīkā (kā Dropbox)",
+     "d": "12-28",
+     "n": "Sākts paralēli 28.12."
+    },
+    {
+     "s": "pub",
+     "t": "Vienots dizains, pārbaude telefonā un datorā pirms nodošanas tev",
+     "d": "12-26",
+     "n": "Spēkā katrai versijai"
+    },
+    {
+     "s": "test",
+     "t": "Šī progresa un plāna lapa, atjaunota ar katru ideju",
+     "d": "12-28"
+    },
+    {
+     "s": "pub",
+     "t": "Dokumentācijas sakārtošana: posmu tabula, zari un nodošana atbilst šodienas stāvoklim",
+     "d": "12-28",
+     "n": "PR 31, galvenajā versijā"
+    },
+    {
+     "s": "pub",
+     "t": "Ja beidzas lietojuma limits, darbu saglabā un turpina, kad limits atjaunojas",
+     "d": "12-25",
+     "n": "Noteikums aģentiem, galvenajā versijā"
+    },
+    {
+     "s": "pub",
+     "t": "Jaunās prasības (kameras, 12 mērķi, Studio) prasību reģistrā",
+     "d": "12-28",
+     "n": "PR 35, galvenajā versijā"
+    },
+    {
+     "s": "doing",
+     "t": "Progresa lapu atjaunot pēc katra notikuma: obligāta prasība dokumentos",
+     "d": "12-28"
+    },
+    {
+     "s": "doing",
+     "t": "Ziņot, kad gatava jaunākā dokumentācija un kad gatava jauna versija, ar to, kas tajā ir",
+     "d": "12-28"
+    }
+   ]
+  }
+ ],
+ "log": [
+  [
+   "12-28",
+   "0.50.0–0.52.0 testa vidē: trāpījumi ap mērķi, zonas, vairāki mērķi. Apstiprināts vairāku kameru plāns; Studio sāk būvēt paralēli. Darbi sākti paralēli."
+  ],
+  [
+   "12-28",
+   "0.49.2 publicēta publiskajā vidē. Zarus sāk likt testa vidē pa vienam."
+  ],
+  [
+   "12-28",
+   "0.49.0–0.49.2: «Turpināt», milimetri, brīdinājuma poga. Ātrais ceļš sīkiem labojumiem."
+  ],
+  [
+   "12-27",
+   "Codex dizains pabeigts; 0.47.0–0.48.0: QR skeneris (tu apstiprināji ar īstām ierīcēm), interaktīvā apmācība."
+  ],
+  [
+   "12-26",
+   "0.45.0 aprobācijas labojumi; pilns darbu audits; saskarne nodota Codex dizaina auditam."
+  ],
+  [
+   "12-25",
+   "Nodarbības gaita ar telefoniem, apmācība, rezultātu ekrāns; zaros vingrinājumi, mērķu bibliotēka, projektors."
+  ],
+  [
+   "12-24",
+   "Savienojums starp ierīcēm, telefons kā kamera, vēsture un analīze (0.22.0–0.28.0)."
+  ],
+  [
+   "12-23",
+   "0.18.0–0.21.x: platforma, atsevišķs dzinējs, jaunā DRYRAY saskarne, Cloudflare vides, posmu plāns 01–13."
+  ],
+  [
+   "12-22",
+   "Projekts pārņemts: audits, versija 0.13.0–0.17.0."
+  ]
+ ]
+}

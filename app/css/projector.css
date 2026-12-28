@@ -1,14 +1,16 @@
-/* Sadaļa „Projektora mērķis”. */
-.proj{display:grid;gap:18px;width:100%}
+/* Sadaļa „Projektora mērķis”: soļi kā kartītes, mērogs un atstarpes no app.css. */
+.proj{display:grid;gap:var(--gap);width:100%;min-width:0}
 #info[data-route=projektors] #infoBody>.proj{width:100%}
-.proj section{display:grid;gap:10px;padding-top:14px;border-top:1px solid var(--line)}
-.proj h2{margin:0!important}
-.proj-row{display:flex;flex-wrap:wrap;gap:8px}
+#info[data-route=projektors] #infoBody .proj p{max-width:none}
+.proj section{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-2);min-width:0;padding:var(--panel-pad);background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--brand)}
+#infoBody .proj h2{margin:0;font-size:var(--title-size)}
+.proj-row{display:flex;flex-wrap:wrap;gap:var(--space-2)}
 .proj-row>button{--edge:var(--line-2)}
 .proj-row>button.go{--edge:var(--go)}
+.proj-row>button.go:disabled{--edge:var(--line)}
 .proj-row>input{flex:1 1 180px;width:auto}
 .proj-row>[hidden],.proj-row>button[hidden],.proj-field[hidden]{display:none}
-.proj-field{display:grid;gap:4px;max-width:420px}
-.proj-preview{width:100%;max-width:640px;height:auto;background:#000;cursor:crosshair}
-.proj-result{display:grid;gap:8px}
+.proj-field{display:grid;gap:var(--space-1);max-width:420px}
+.proj-preview{width:100%;max-width:640px;height:auto;background:var(--bg);border:1px solid var(--line);cursor:crosshair}
+.proj-result{display:grid;gap:var(--space-2);min-width:0;overflow-x:auto}
 .proj-result:empty{display:none}
