@@ -31,6 +31,18 @@ function cleanShape(v) {
   return points.some((p) => p.x === undefined || p.y === undefined) ? undefined : points;
 }
 
+// Katra mērķa loga tveršana, skats, zonas forma un izslēgtie laukumi.
+function cleanAreas(s) {
+  const flag = (v) => (typeof v === 'boolean' ? v : undefined);
+  return compact({
+    windowAround: cleanList(s.windowAround, flag),
+    windowView: cleanList(s.windowView, flag),
+    windowMasksOn: cleanList(s.windowMasksOn, flag),
+    windowZones: cleanList(s.windowZones, (v) => cleanShape(v)),
+    windowMasks: cleanList(s.windowMasks, (v) => (Array.isArray(v) ? v.slice(0, MASKS_MAX).map(cleanShape).filter(Boolean) : undefined))
+  });
+}
+
 function cleanPanel(p) {
   const s = obj(p);
   return compact({
@@ -71,11 +83,7 @@ export function cleanSaved(raw) {
       windowCameras: Array.isArray(s.windowCameras) ? s.windowCameras.slice(0, 4).map((d) => (typeof d === 'string' ? d : null)) : undefined,
       windowTargets: cleanList(s.windowTargets, (v) => int(v, 0, 3)),
       windowModes: cleanList(s.windowModes, (v) => one(v, ['auto', 'manual'])),
-      windowAround: cleanList(s.windowAround, (v) => (typeof v === 'boolean' ? v : undefined)),
-      windowView: cleanList(s.windowView, (v) => (typeof v === 'boolean' ? v : undefined)),
-      windowMasksOn: cleanList(s.windowMasksOn, (v) => (typeof v === 'boolean' ? v : undefined)),
-      windowZones: cleanList(s.windowZones, (v) => cleanShape(v)),
-      windowMasks: cleanList(s.windowMasks, (v) => (Array.isArray(v) ? v.slice(0, MASKS_MAX).map(cleanShape).filter(Boolean) : undefined))
+      ...cleanAreas(s)
     }),
     // Individuālā treniņa izvēles glabā atsevišķi no vadītāja nodarbības.
     solo: compact({
@@ -83,7 +91,8 @@ export function cleanSaved(raw) {
       shotCount: int(obj(r.solo).shotCount, 1, 100),
       distance: one(obj(r.solo).distance, DISTANCES),
       target: int(obj(r.solo).target, 0, 3),
-      mode: one(obj(r.solo).mode, ['auto', 'manual'])
+      mode: one(obj(r.solo).mode, ['auto', 'manual']),
+      ...cleanAreas(obj(r.solo))
     }),
     ui: compact({
       volume: num(u.volume, 0, 100),

@@ -86,6 +86,9 @@ function useRole(next) {
   state.distance = from?.distance || undefined;
 }
 
+const AREA_LISTS = { around: 'windowAround', view: 'windowView', zone: 'windowZones', masks: 'windowMasks', masksOn: 'windowMasksOn' };
+const soloAreas = () => Object.fromEntries(Object.values(AREA_LISTS).map((list) => [list, saved.solo?.[list]]));
+
 function persist() {
   const solo_ = ownRole === 'solo';
   const kept = saved.setup || {};
@@ -115,8 +118,8 @@ const calibration = calibPrompt({ getSession: () => session, onDone: (s) => pane
 const panel = new SettingsPanel({
   getSession: () => session,
   onCalibrated: (s) => calibration.calibrated(s),
-  onAroundAll: () => { state.windowAround = []; persist(); },
-  onMasksAll: () => { state.windowMasksOn = []; persist(); },
+  onAroundAll: () => { state.windowAround = []; if (saved.solo) saved.solo.windowAround = []; persist(); },
+  onMasksAll: () => { state.windowMasksOn = []; if (saved.solo) saved.solo.windowMasksOn = []; persist(); },
   saved,
   save: store,
   // Treniņā mainīto skaitu rāda arī sākuma ekrānā, lai abi sakrīt.
@@ -412,13 +415,15 @@ async function launch(isSolo, friends = 0) {
     }
   };
   const current = new Session(isSolo
-    ? { ...common, solo: true, shooterCount: 1, cameraCount: 1, names: [''] }
+    // Individuālajam treniņam loga tveršanas izvēles glabā atsevišķi no nodarbības.
+    ? { ...common, solo: true, shooterCount: 1, cameraCount: 1, names: [''], ...soloAreas(),
+        onWindow: (i, key, value) => { const list = AREA_LISTS[key]; if (!list) return; ((saved.solo ||= {})[list] ||= [])[i] = value; store(); } }
     : friends ? { ...common, shooterCount: friends, cameraCount: 1, names: [] }
       : { ...common, shooterCount: state.shooterCount, cameraCount: state.cameraCount, names: names.slice(), blockedBy: (s) => laneBlock(s.index - 1),
         windowCameras: (state.windowCameras || []).slice(), windowTargets: state.windowTargets, windowModes: state.windowModes,
         windowAround: state.windowAround, windowView: state.windowView, windowZones: state.windowZones, windowMasks: state.windowMasks, windowMasksOn: state.windowMasksOn,
         // Loga mērķa, noteikšanas un kameras izvēli saglabā nākamajai reizei.
-        onWindow: (i, key, value) => { const list = { target: 'windowTargets', mode: 'windowModes', around: 'windowAround', view: 'windowView', zone: 'windowZones', masks: 'windowMasks', masksOn: 'windowMasksOn' }[key]; (state[list] ||= [])[i] = value; persist(); },
+        onWindow: (i, key, value) => { const list = { target: 'windowTargets', mode: 'windowModes', ...AREA_LISTS }[key]; (state[list] ||= [])[i] = value; persist(); },
         onCameraPick: (i, id) => { (state.windowCameras ||= [])[i] = id; persist(); } });
   session = current;
   // Publiskā demonstrācija pēc šī zina, cik mērķu zīmēt imitētajā attēlā.

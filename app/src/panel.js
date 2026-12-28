@@ -121,16 +121,18 @@ export class SettingsPanel {
     }));
 
     // Izslēgtie laukumi: kopējais slēdzis; katra dalībnieka logā ir savs.
-    const showMasks = (on) => markChoice(el('masksSet'), 'masks', on ? 'on' : 'off');
+    const maskSwitches = ['masksSet', 'masksSolo'];
+    const showMasks = (on) => maskSwitches.forEach((id) => markChoice(el(id), 'masks', on ? 'on' : 'off'));
     showMasks(this.saved.ui.masks ?? true);
-    onChoice('masksSet', 'masks', (value) => {
+    maskSwitches.forEach((id) => onChoice(id, 'masks', (value) => {
       audio.click();
       const on = value === 'on';
       showMasks(on);
       this._saveUi('masks', on);
       this.onMasksAll?.();
       this.getSession()?.setMasks(on);
-    });
+    }));
+    el('soloMaskAdd').addEventListener('click', () => { audio.click(); this.getSession()?.shooters[0]?.addMask(); });
   }
 
   showShotCount(n) {

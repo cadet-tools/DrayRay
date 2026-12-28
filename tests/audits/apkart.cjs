@@ -204,6 +204,34 @@ const view = (p) => p.evaluate(() => [...window.__sh][0].viewSrc);
     check('kopējais slēdzis attiecas uz visiem', (await win(0)).on === false && (await win(1)).on === false);
     check('bez JS kļūdām (robežas)', !p.errs.length, p.errs.join());
 
+    // Individuālais treniņš: tās pašas iespējas, un tās saglabājas.
+    {
+      await last?.close();
+      const c = last = await L.ctx(b);
+      const q = await c.newPage();
+      q.errs = []; q.on('pageerror', (e) => q.errs.push(e.message));
+      const enter = async () => {
+        await q.goto(`http://127.0.0.1:${port}/#/`); await q.waitForSelector('#intro', { state: 'detached' });
+        await q.evaluate(async (u) => window.__sim.load(u, [{ x: 440, y: 90, w: 380 }]), [L.sheets[0]]);
+        if (await q.isVisible('[data-role=solo]')) await q.click('[data-role=solo]');
+        await q.waitForFunction(() => window.cv && window.cv.Mat, null, { timeout: 40000 });
+        await q.click('#trainBtn'); await q.waitForSelector('#safetyDlg[open]'); await q.click('#safetyOk');
+        await q.waitForFunction(() => !document.querySelector('#soloStart').disabled, null, { timeout: 40000 });
+        await q.waitForTimeout(600);
+      };
+      const state = () => q.evaluate(() => ({ around: document.querySelector('.shooter .around-toggle').getAttribute('aria-pressed'), masks: Object.values(localStorage).join().includes('windowMasks') }));
+      await enter();
+      await q.evaluate(() => document.querySelector('.shooter .around-toggle').click());
+      await q.click('#soloMaskAdd');
+      await q.waitForTimeout(300);
+      check('individuāli: laukumu var pievienot no sānu paneļa', (await state()).masks);
+      await q.screenshot({ path: 'shots/apkart_individuali.png' });
+      await q.reload(); await enter();
+      check('individuāli: slēdzis saglabājas', (await state()).around === 'true', JSON.stringify(await state()));
+      check('individuāli: izslēgtais laukums saglabājas', await q.evaluate(() => !document.querySelector('.shooter .mask-clear').classList.contains('hidden')));
+      check('bez JS kļūdām (individuāli)', !q.errs.length, q.errs.join());
+    }
+
     p = await open(b, { around: true, prof: 'ir' });
     // Zināmā kļūda K2: bez manuālas ekspozīcijas IR punktus neieskaita ar noklusējuma 80 %.
     await p.evaluate(() => { const e = document.querySelector('#exposure'); e.value = 100; e.dispatchEvent(new Event('input')); });
