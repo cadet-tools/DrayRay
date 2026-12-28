@@ -6,7 +6,7 @@ import { calibrationFromMarkers, drawDetectedMarkers, opencvState, markerModelCo
 import { drawDetectionMask } from './laser.js';
 import { HitEngine } from './engine/hitEngine.js';
 import { AroundEngine } from './engine/aroundEngine.js';
-import { ExtraTarget } from './engine/extraTarget.js';
+import { ExtraTarget, PERSON_TARGETS } from './engine/extraTarget.js';
 import { MASKS_MAX, blank, corners, inside, maskSpans, within } from './engine/zones.js';
 import { AROUND_MARGIN, nearSplit, targetRegion, unitRectInCamera, zoneFor } from './engine/geometry.js';
 import { scoreOf, groupStats, seriesSummary } from './scoring.js';
@@ -542,7 +542,7 @@ export class Shooter {
   setExtras(list) {
     if (this.isActive) return;
     const posts = this.extras.filter((x) => x.camera);
-    const want = (list || []).filter((i) => i !== this.targetIndex && TARGET_CONFIG.targets[i] && !this.targetOwner?.(i) && !posts.some((x) => x.index === i));
+    const want = (list || []).filter((i) => i !== this.targetIndex && i >= 0 && i < PERSON_TARGETS && !this.targetOwner?.(i) && !posts.some((x) => x.index === i));
     this.extras = [...want.map((i) => this._sameCamera.find((x) => x.index === i) || new ExtraTarget(i, this.settings)), ...posts];
     if (this._sameCamera.length) this.multiShown = true;
     this._resetEngines();
@@ -555,7 +555,7 @@ export class Shooter {
   // Mērķis ar savu kameru (camera: CameraController; null — noņemt).
   setPost(index, camera) {
     if (this.isActive) return false;
-    if (camera && (index === this.targetIndex || !TARGET_CONFIG.targets[index] || this.targetOwner?.(index))) return false;
+    if (camera && (index === this.targetIndex || !(index >= 0 && index < PERSON_TARGETS) || this.targetOwner?.(index))) return false;
     this.extras = this.extras.filter((x) => x.index !== index);
     if (camera) this.extras.push(new ExtraTarget(index, this.settings, camera));
     this._resetEngines();
@@ -572,7 +572,7 @@ export class Shooter {
   // Ķeksis „vairāki mērķi” un mērķu atlase: loga iestatījumos, individuālajā treniņā arī sānu panelī.
   addMultiBox(box) {
     box.innerHTML = `<label class="safe-check multi-check"><input type="checkbox"><span data-i18n="win.multi"></span></label>
-      <div class="choices multi-targets" role="group" data-i18n-attr="aria-label:win.multiPick">${TARGET_CONFIG.targets.map((_, i) => `<button type="button" data-t="${i}">${i + 1}</button>`).join('')}</div>
+      <div class="choices multi-targets" role="group" data-i18n-attr="aria-label:win.multiPick">${Array.from({ length: PERSON_TARGETS }, (_, i) => `<button type="button" data-t="${i}">${i + 1}</button>`).join('')}</div>
       <div class="choices multi-count" role="group" data-i18n-attr="aria-label:win.multiCount"><button type="button" data-per="0" data-i18n="win.multiShared"></button><button type="button" data-per="1" data-i18n="win.multiEach"></button></div>
       <p class="hint multi-hint" data-i18n="win.multiHint"></p>`;
     translate(box);
@@ -1352,7 +1352,7 @@ export class Shooter {
     this.modeBtn.disabled = active;
     this.aroundBtn.disabled = active;
     this.masksBtn.disabled = active;
-    const multi = [active, this.isActive, this.mode, this.targetIndex, this.multiShown, this.perTarget, this.extras.map((x) => x.index), TARGET_CONFIG.targets.map((_, i) => !!this.targetOwner?.(i))].join();
+    const multi = [active, this.isActive, this.mode, this.targetIndex, this.multiShown, this.perTarget, this.extras.map((x) => x.index), Array.from({ length: PERSON_TARGETS }, (_, i) => !!this.targetOwner?.(i))].join();
     if (this._multiState !== multi) { this._multiState = multi; this._labelMulti(); this.viewBtn.classList.toggle('hidden', !!this._sameCamera.length); }
     this._labelViewToggle();
     this._labelAround();

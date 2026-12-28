@@ -44,10 +44,10 @@ function cleanAreas(s) {
     windowPerTarget: cleanList(s.windowPerTarget, flag),
     windowZoom: cleanList(s.windowZoom, cleanZoom),
     windowLaser: cleanList(s.windowLaser, cleanLaser),
-    windowExtra: cleanList(s.windowExtra, (v) => (Array.isArray(v) ? v.slice(0, 3).filter((x) => int(x, 0, 3) !== undefined) : undefined)),
+    windowExtra: cleanList(s.windowExtra, (v) => (Array.isArray(v) ? v.slice(0, 11).filter((x) => int(x, 0, 11) !== undefined) : undefined)),
     // Papildu kameras: mērķis, ierīces identifikators un nosaukums (flow/posts.js).
-    windowPosts: cleanList(s.windowPosts, (v) => (Array.isArray(v) ? v.slice(0, 3)
-      .filter((x) => x && int(x.target, 0, 3) !== undefined && typeof x.deviceId === 'string' && x.deviceId.length <= 200)
+    windowPosts: cleanList(s.windowPosts, (v) => (Array.isArray(v) ? v.slice(0, 11)
+      .filter((x) => x && int(x.target, 0, 11) !== undefined && typeof x.deviceId === 'string' && x.deviceId.length <= 200)
       .map((x) => ({ target: x.target, deviceId: x.deviceId, label: typeof x.label === 'string' ? x.label.slice(0, 120) : '' })) : undefined)),
     windowMasks: cleanList(s.windowMasks, (v) => (Array.isArray(v) ? v.slice(0, MASKS_MAX).map(cleanShape).filter(Boolean) : undefined))
   });

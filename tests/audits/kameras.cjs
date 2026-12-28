@@ -82,9 +82,45 @@ const POS = { x: 440, y: 90, w: 380 };
       await p.click('#trainStop'); await p.waitForTimeout(300);
       if ((await state()).state === 'paused') await p.click('#trainStop');
       await p.waitForSelector('#postAdd', { state: 'visible' });
+      // 5. mērķis (jaunie stūru kodi): lapu uzzīmē no OpenCV vārdnīcas, kodi ņemti no targets/codes.js.
+      await p.evaluate(async (pos) => {
+        const { targetSet } = await import('/src/targets/codes.js');
+        const cv = window.cv, ids = targetSet(5), dict = cv.getPredefinedDictionary(cv.DICT_4X4_250);
+        const sheet = document.createElement('canvas'); sheet.width = 1050; sheet.height = 1485;
+        const g = sheet.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, 1050, 1485); g.imageSmoothingEnabled = false;
+        const at = { topLeft: [12, 12], topRight: [163, 12], bottomRight: [163, 250], bottomLeft: [12, 250] };
+        for (const [corner, id] of Object.entries(ids)) {
+          const mat = new cv.Mat(), m = document.createElement('canvas');
+          if (dict.generateImageMarker) dict.generateImageMarker(id, 60, mat, 1); else dict.drawMarker(id, 60, mat, 1);
+          cv.imshow(m, mat); mat.delete();
+          g.drawImage(m, at[corner][0] * 5, at[corner][1] * 5, 175, 175);
+        }
+        await window.__sim.view('camD', sheet.toDataURL(), pos);
+      }, POS);
+      await p.click('#postAdd');
+      await p.waitForFunction(() => window.__one.posts.length === 3, null, { timeout: 15000 });
+      await p.locator('#postList .post').last().locator('select').nth(1).selectOption('4');
+      await p.waitForFunction(() => window.__one.posts.some((x) => x.index === 4 && x.H), null, { timeout: 15000 }).catch(() => {});
+      check(`${lang}: 5. mērķis ar jaunajiem kodiem atrasts`, (await state()).posts.some(([i, h]) => i === 4 && h), JSON.stringify(await state()));
+      await p.check('#soloSafe');
+      await p.click('#soloStart');
+      await p.waitForFunction(() => window.__one.state === 'live', null, { timeout: 15000 });
+      await p.waitForTimeout(500);
+      await p.evaluate(() => window.__sim.views.camD.shot(105, 148.5));
+      check(`${lang}: trāpījums 5. mērķī`, (await state()).shots.some((q) => q.target === 5 && q.score === 10), JSON.stringify(await state()));
+      await p.click('#trainStop'); await p.waitForTimeout(300);
+      if ((await state()).state === 'paused') await p.click('#trainStop');
+      await p.waitForTimeout(800);
+      if (await p.isVisible('#resultView')) await p.click('#resultAgain').then(() => p.click('#trainStop')).catch(() => {});
+      await p.waitForTimeout(800);
+      await p.reload(); await open();
+      await p.waitForFunction(() => window.__one?.posts.length === 3, null, { timeout: 30000 }).catch(() => {});
+      check(`${lang}: 5. mērķa kamera saglabāta`, await p.evaluate(() => JSON.parse(localStorage.getItem('dryray_settings_v1')).solo.windowPosts[0].some((x) => x.target === 4)));
+      await p.waitForSelector('#postAdd', { state: 'visible' });
+      const before = await state();
       await p.locator('#postList .post button').first().click();
       await p.waitForTimeout(800);
-      check(`${lang}: kameru var noņemt, un tā izslēdzas`, (await state()).posts.length === 1 && (await state()).cams.length === 2, JSON.stringify(await state()));
+      check(`${lang}: kameru var noņemt, un tā izslēdzas`, (await state()).posts.length === before.posts.length - 1 && (await state()).cams.length === before.cams.length - 1, JSON.stringify(await state()));
       check(`${lang}: bez JS kļūdām`, !errs.length, errs.join());
       await c.close();
     }
