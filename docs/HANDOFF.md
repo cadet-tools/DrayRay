@@ -1,6 +1,17 @@
 # DRYRAY darba nodošana (2026-12-26)
 
-**Stāvoklis 28.12.2026.:** publiskajā vidē un `main` ir 0.49.2 (atjaunošanas zari `atjaunosana-v0.28.0` un `atjaunosana-v0.49.2`). Tālāk zarus liek testa vidē pa vienam ([AGENTS.md](../AGENTS.md)). Zemāk esošās sadaļas ir vēsture; kur tās atšķiras, spēkā ir šī rindkopa.
+**Stāvoklis 28.12.2026., ap 15:15** (šī sadaļa ir noteicošā; viss zem tās ir vēsture):
+
+| Kas | Vērtība |
+|---|---|
+| `main` un publiskā vide | 0.49.2 (imitēta kamera) |
+| Testa vide | 0.52.0, zars `claude/project-thread-r9jpnf`, [PR 34](https://github.com/cadet-tools/DrayRay/pull/34), nav apvienots, gaida Jāņa aprobāciju |
+| Codex audits | pabeigts; agrākā koda iesaldēšana Claude vairs nav spēkā; Codex dizainu saglabā |
+| Nākamie zari | `b66q7r-taktiskie`, tad `rw393s`, pa vienam pēc aprobācijas |
+| Pēc tam | darbs bez interneta (`mwjxn4-03f`); vairākas kameras vienai personai (vispirms plāns Jānim) |
+| Atjaunošanas punkti | `atjaunosana-v0.28.0`, `atjaunosana-v0.49.2` |
+
+Visi zari un PR: [plāns](DRYRAY_PLANS.md#zari-un-pr). Noteikumi: [AGENTS.md](../AGENTS.md).
 
 ## V0.46.3 aprobācija
 
