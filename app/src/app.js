@@ -15,6 +15,7 @@ import { SoloView } from './flow/solo.js';
 import { watchGroup } from './flow/groupLive.js';
 import { initFeed } from './flow/feed.js';
 import { cameraPicks } from './flow/cameraPick.js';
+import { postPicks } from './flow/posts.js';
 import { Home, WIP_ROUTES, exerciseName } from './flow/home.js';
 import { SettingsPanel } from './panel.js';
 import { calibPrompt } from './flow/calibPrompt.js';
@@ -86,7 +87,7 @@ function useRole(next) {
   state.distance = from?.distance || undefined;
 }
 
-const AREA_LISTS = { around: 'windowAround', view: 'windowView', zone: 'windowZones', masks: 'windowMasks', masksOn: 'windowMasksOn', extra: 'windowExtra', perTarget: 'windowPerTarget' };
+const AREA_LISTS = { around: 'windowAround', view: 'windowView', zone: 'windowZones', masks: 'windowMasks', masksOn: 'windowMasksOn', extra: 'windowExtra', perTarget: 'windowPerTarget', posts: 'windowPosts' };
 const soloAreas = () => Object.fromEntries(Object.values(AREA_LISTS).map((list) => [list, saved.solo?.[list]]));
 
 function persist() {
@@ -315,6 +316,10 @@ const solo = new SoloView({
   }
 });
 watchGroup(() => session);
+const renderPosts = postPicks({
+  getSession: () => session,
+  onChange(list) { ((saved.solo ||= {}).windowPosts ||= [])[0] = list; store(); }
+});
 const renderCameraPicks = cameraPicks({
   getSession: () => session,
   onPick(slots, deviceId, label) {
@@ -340,6 +345,7 @@ onPhoneCamera(async (id, on, label) => {
   state.devices = (await listVideoInputs()).filter((d) => d.deviceId);
   menu.sync();
   renderCameraPicks();
+  renderPosts();
   if (on) session?.phoneBack(id);
 });
 el('phoneCamBtn').classList.toggle('hidden', !RELAY_URL);
@@ -435,7 +441,9 @@ async function launch(isSolo, friends = 0) {
     const started = await current.start();
     if (!started || session !== current) return; // lietotājs jau atgriezies
     panel.showSettings(current.settings);
+    if (isSolo) await renderPosts.restore(current.setup.windowPosts?.[0]);
     renderCameraPicks();
+    renderPosts();
   } catch (e) {
     console.error(e);
     if (session === current) setStatus(el('appStatus'), 'status.error', 'bad', { msg: e.message || e });

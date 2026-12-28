@@ -1,0 +1,79 @@
+// Vairākas kameras vienai personai (individuālais treniņš) ar IMITĒTĀM kamerām, katrai savs attēls.
+// Tā ir programmatūras pārbaude, nevis īstu kameru vai lāzera tests. Lietojums: node kameras.cjs 8111
+const L = require('./lib.cjs');
+const port = process.argv[2] || 8111;
+let failed = 0;
+const check = (name, ok, extra = '') => { if (!ok) failed += 1; console.log(`${ok ? 'OK' : 'KĻŪDA'} ${name}${extra ? `: ${extra}` : ''}`); };
+const POS = { x: 440, y: 90, w: 380 };
+
+(async () => {
+  require('fs').mkdirSync(`${__dirname}/shots`, { recursive: true });
+  const b = await L.launch();
+  try {
+    for (const [vp, lang] of [[{ width: 1366, height: 768 }, 'lv'], [{ width: 390, height: 844 }, 'en']]) {
+      const c = await L.ctx(b, vp, vp.width < 500 ? { isMobile: true, hasTouch: true } : {});
+      const p = await c.newPage();
+      const errs = []; p.on('pageerror', (e) => errs.push(e.message));
+      const sim = async () => {
+        await p.waitForFunction(() => window.cv && window.cv.Mat, null, { timeout: 40000 });
+        await p.evaluate(async ([sheets, pos]) => {
+          const { Shooter } = await import('/src/shooter.js');
+          const up = Shooter.prototype.update;
+          Shooter.prototype.update = function () { window.__one = this; return up.call(this); };
+          await window.__sim.view('camA', sheets[0], pos);
+          await window.__sim.view('camB', sheets[1], pos);
+          await window.__sim.view('camC', sheets[2], pos);
+        }, [L.sheets, POS]);
+      };
+      const open = async () => {
+        await p.goto(`http://127.0.0.1:${port}/`);
+        await p.waitForSelector('#intro', { state: 'detached' });
+        await p.evaluate((l) => document.querySelector(`[data-lang-set="${l}"]`)?.click(), lang);
+        if (await p.isVisible('[data-role=solo]')) await p.click('[data-role=solo]');
+        await sim();
+        await p.evaluate(() => { location.hash = '#/vingrinajumi'; });
+        await p.click('#exList [data-ex=p3]');
+        await p.waitForSelector('#safetyDlg[open]'); await p.click('#safetyOk', { timeout: 30000 });
+      };
+      await open();
+      await p.waitForSelector('#postAdd', { state: 'visible', timeout: 20000 });
+      await p.check('#soloSafe');
+      const state = () => p.evaluate(() => { const s = window.__one; return { cams: s.cameras.map((x) => x.deviceId), posts: s.posts.map((x) => [x.index, !!x.H]), found: s.targetsFound, state: s.state, shots: s.shots.map((q) => ({ score: q.score, target: q.target })) }; });
+      await p.click('#postAdd');
+      await p.waitForFunction(() => window.__one.posts.length === 1 && window.__one.targetsFound, null, { timeout: 20000 });
+      await p.click('#postAdd');
+      await p.waitForFunction(() => window.__one.posts.length === 2 && window.__one.targetsFound, null, { timeout: 20000 });
+      check(`${lang}: divas papildu kameras, visi mērķi atrasti`, (await state()).cams.join() === 'camA,camB,camC', JSON.stringify(await state()));
+      await p.waitForTimeout(500);
+      await p.screenshot({ path: `${__dirname}/shots/kameras_start_${vp.width}.png`, fullPage: true });
+      check(`${lang}: nav horizontālas ritjoslas`, await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+
+      await p.click('#soloStart');
+      await p.waitForFunction(() => window.__one.state === 'live', null, { timeout: 15000 });
+      await p.waitForTimeout(500);
+      const shot = (id) => p.evaluate((i) => window.__sim.views[i].shot(105, 148.5), id);
+      await shot('camB');
+      await shot('camC');
+      check(`${lang}: šāvieni no abām papildu kamerām vienā sērijā`, JSON.stringify((await state()).shots) === JSON.stringify([{ score: 10, target: 2 }, { score: 10, target: 3 }]), JSON.stringify(await state()));
+      await p.screenshot({ path: `${__dirname}/shots/kameras_trenins_${vp.width}.png` });
+      await shot('camA');
+      await p.waitForFunction(() => window.__one.state === 'done', null, { timeout: 5000 }).catch(() => {});
+      const end = await state();
+      check(`${lang}: trešais šāviens (loga kamera) beidz sēriju`, end.state === 'done' && end.shots[2]?.target === 1 && end.shots[2].score === 10, JSON.stringify(end));
+      await shot('camB');
+      check(`${lang}: pēc sērijas vairs neskaita`, (await state()).shots.length === 3);
+      await p.waitForTimeout(500);
+      await p.screenshot({ path: `${__dirname}/shots/kameras_rezultats_${vp.width}.png`, fullPage: true });
+
+      await p.reload(); await open();
+      await p.waitForFunction(() => window.__one?.posts.length === 2 && window.__one.targetsFound, null, { timeout: 30000 }).catch(() => {});
+      check(`${lang}: papildu kameras saglabājas`, (await state()).posts.length === 2, JSON.stringify(await state()));
+      await p.locator('#postList .post button').first().click();
+      await p.waitForTimeout(800);
+      check(`${lang}: kameru var noņemt, un tā izslēdzas`, (await state()).posts.length === 1 && (await state()).cams.length === 2, JSON.stringify(await state()));
+      check(`${lang}: bez JS kļūdām`, !errs.length, errs.join());
+      await c.close();
+    }
+  } finally { await b.close(); }
+  process.exitCode = failed ? 1 : 0;
+})();

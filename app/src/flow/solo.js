@@ -38,7 +38,7 @@ export class SoloView {
       // Bez neviena šāviena nav ko rādīt: atpakaļ pie kameras attēla.
       if (!sh.shots.length) sh.restart();
     });
-    on('trainRetry', (s, sh) => s.retryCamera(sh.camera));
+    on('trainRetry', (s, sh) => s.retryCamera(sh.cameras.find((c) => c.error) || sh.camera));
     on('trainRestart', (s, sh) => sh._requestRestart());
     on('resultTraces', () => { this.traces = !this.traces; this.key = ''; });
     on('resultReplay', (s, sh) => this.result.play(sh.shots, (i) => this._highlight?.(i)));
@@ -80,7 +80,7 @@ export class SoloView {
     this._setView(view);
 
     const safe = el('soloSafe').checked;
-    const found = !!shooter.H && shooter.camera.ready && !shooter.targetProblem;
+    const found = shooter.targetsFound;
     const start = el('soloStart');
     start.disabled = !safe || !found || running;
     put(start, !safe ? 'solo.needSafety' : !found ? 'solo.needTarget' : 'one.start');
@@ -94,7 +94,7 @@ export class SoloView {
     if (el('trainLight').textContent !== light) el('trainLight').textContent = light;
 
     // Rezultātā kameras stāvoklis neko nemaina; pārzīmēšana pārtrauktu atskaņošanu.
-    const live = view === 'result' ? [] : [state, shooter.prepShots.length, shooter.shotCount, shooter.countLabel, shooter.camera.error, shooter.targetProblem];
+    const live = view === 'result' ? [] : [state, shooter.prepShots.length, shooter.shotCount, shooter.countLabel, shooter.cameras.map((c) => c.error).join(), shooter.targetProblem];
     const key = [view, shots.length, ...live, this.traces, document.documentElement.lang].join('|');
     if (key === this.key) return;
     this.key = key;
@@ -146,7 +146,7 @@ export class SoloView {
     put(el('trainPause'), paused ? 'one.resume' : 'one.pause');
     el('trainPause').disabled = shooter.state === 'countdown';
     put(el('trainStop'), shooter.halted ? 'win.finish' : scored ? 'one.stop' : 'solo.finish');
-    const error = shooter.camera.error;
+    const error = shooter.cameras.find((c) => c.error)?.error;
     const note = el('trainNote');
     const problem = shooter.targetProblem && `status.target${shooter.targetProblem === 'moved' ? 'Moved' : 'Lost'}`;
     note.className = `status ${error || problem ? 'bad' : paused ? 'warn' : 'live'}`;
@@ -171,9 +171,11 @@ export class SoloView {
       this.result.highlight(i);
       [...el('resultRows').children].forEach((row, n) => row.classList.toggle('hi', n === i));
     };
+    const many = shots.some((s) => s.target);
+    el('resultTargetHead').classList.toggle('hidden', !many);
     el('resultRows').replaceChildren(...shots.map((shot, i) => {
       const row = document.createElement('tr');
-      const cells = [`${i + 1}.`, ...(scored ? [String(shot.score)] : []), `${num(shot.time || 0, 2)} s`];
+      const cells = [`${i + 1}.`, ...(many ? [String(shot.target)] : []), ...(scored ? [String(shot.score)] : []), `${num(shot.time || 0, 2)} s`];
       row.append(...cells.map((c) => { const td = document.createElement('td'); td.textContent = c; return td; }));
       hoverOrTap(row, i, highlight);
       return row;

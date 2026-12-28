@@ -6,8 +6,10 @@ import { calibrationFromMarkers } from '../aruco-opencv.js';
 import { HitEngine } from './hitEngine.js';
 
 export class ExtraTarget {
-  constructor(index, settings) {
+  // camera: sava kamera (mērķis aiz stūra, citā telpā); null — tā pati, kas dalībnieka logā.
+  constructor(index, settings, camera = null) {
     this.index = index;
+    this.camera = camera;
     this.engine = new HitEngine(settings);
     this.H = null;
     this.Hinv = null;
