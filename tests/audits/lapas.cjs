@@ -55,7 +55,9 @@ const G = {
       ok(`${id}: komplekta lapas ar 4 kodiem`, codes === (id === 'control' ? '4' : '4,4,4,4'), codes);
     }
     // Uz lapām nedrīkst būt sarkanā: web kameras režīmā to uztvertu kā lāzera punktu.
-    await p.addStyleTag({ content: '.bar{display:none}' });
+    // Ekrāna subpikseļu gludināšana (CI Chrome) burtu malās dod krāsainas svītras, kuru drukā nav:
+    // atsevišķs slānis liek gludināt pelēktoņos.
+    await p.addStyleTag({ content: '.bar{display:none}.sheet{will-change:transform}' });
     for (const id of sheets) {
       await p.selectOption('#sheetPick', id, { force: true });
       await p.waitForTimeout(150);
