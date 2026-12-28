@@ -7,7 +7,7 @@ Pašreizējais stāvoklis, zari un kurš drīkst ko darīt: **[docs/HANDOFF.md](
 ## Pašreizējā fāze (2026-12-28): publicēts 0.49.2, zarus liek iekšā pa vienam
 
 - Codex dizaina audits ir pabeigts; Codex veikto dizainu nesabojā. Pamats: [dizaina dokuments](docs/DRYRAY_DIZAINS.md) un [ekrānu saraksts](docs/DRYRAY_EKRANI.md).
-- Zarus testa vidē liek **pa vienam**: trāpījumi ap mērķi, tad vingrinājumi, dueļi un mērķu bibliotēka, tad projektors. Nākamo sāk tikai pēc Jāņa aprobācijas.
+- Zarus testa vidē liek **pa vienam**: trāpījumi ap mērķi (tagad testa vidē, PR 34), tad vingrinājumi, dueļi un mērķu bibliotēka, tad projektors. Nākamo sāk tikai pēc Jāņa aprobācijas.
 - Publiskajā vidē neko neliek bez Jāņa vārda. Zarus, vēsturiskās versijas, prasības un funkcijas nedzēš.
 - Jaunam skatam izmanto kopīgos komponentus un dizaina mainīgos. Bez Jāņa atļaujas nemaina apstiprināto izskatu, zīmola elementus vai atsauces.
 - Pirms izvietošanas izpilda [vizuālās pārbaudes](docs/DRYRAY_TEST_PLAN.md#vizuālā-regresija). Atsauces automātiski nepārraksta.
@@ -40,6 +40,16 @@ Ja dokumenti ir pretrunā: jaunākais Jāņa lēmums, tad `DRYRAY_PRODUKTS.md`, 
 - Katrs jauns ekrāns uzreiz ir sakārtots, vienots ar pārējiem un pārbaudīts telefonā un datorā.
 - Testa vide ir viena un atjaunojas ar katru PR: pirms PR atvēršanas vai papildināšanas saskaņo, vai tur netiek pārbaudīta cita versija.
 - Ārējus kontus un maksas pakalpojumus neizveido. Slepenas atslēgas repozitorijā neliek.
+- Lietojuma limits nedrīkst pazaudēt darbu: darbu bieži saglabā (commit un push savā zarā; `[skip ci]`, ja testa vidi nedrīkst atjaunot) un pieraksta, kas izdarīts un kas vēl jādara. Ja limits beidzas, saglabā visu nepabeigto un turpina no šī pieraksta, līdzko limits atjaunojas.
+
+## Pēc katra notikuma (obligāti, Jāņa prasība 28.12.2026.)
+
+Notikums ir jauna prasība vai ideja, statusa maiņa, jauna versija testa vai publiskajā vidē, apvienošana, apturēts darbs vai jautājums Jānim.
+
+1. Atjauno dokumentāciju: [plāns un prasību reģistrs](docs/DRYRAY_PLANS.md), [nodošana](docs/HANDOFF.md) un citi dokumenti, kurus notikums skar.
+2. Uzturi progresa un plāna lapu. Līdz lapa ir `main`, tās dati un kārtība ir zarā `claude/project-thread-v2vjrk` (`progress/README.md`); citi pavedieni ziņo lapas pavedienam.
+3. Kad jaunākā dokumentācija ir gatava, uzreiz ziņo Jānim.
+4. Par katru jaunu versiju uzreiz ziņo Jānim: versija, kur tā ir un kas tajā ir.
 
 ## Vides
 
