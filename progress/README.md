@@ -2,11 +2,11 @@
 
 Jāņa prasība (28.12.2026.): viens projekta vadības centrs Jānim un aģentiem: plāns pa posmiem, prasības un idejas, Claude un Codex paralēlie darbi, versijas, testa vides rinda, pārbaudes, aprobācija, kļūdas, gaidāmie lēmumi, publiskā versija, atjaunošanas punkti un vēsture.
 
-- Adrese: testa vides `/progress/` (arī `#/izstrades-progress-un-plans`). Publiskajā vidē lapas nav.
+- Galvenā adrese: DRYRAY CONTROL ([control/README.md](../control/README.md)). Kopija: testa vides `/progress/` (arī `#/izstrades-progress-un-plans`). Publiskajā vidē lapas nav.
 - AI aģentiem: lasi [PROGRESS.md](PROGRESS.md) vai `data.json`; testa vides lapu aiz frāzes nevajag atvērt.
 - **Datu avots ir tikai `data.json`.** Lapa to lasa no GitHub zara `claude/project-thread-v2vjrk`, tāpēc datu atjaunošanai nevajag ne PR, ne izvietošanu: pietiek ar push uz šo zaru (kešs līdz 5 min). Repozitorijs ir publisks: neko privātu tur neraksta.
 - Lapa neko neizvieto un nemaina statusus; pārlūka kodā nav un nedrīkst būt GitHub atslēgu.
-- **Aprobācija lapā:** rezultātu, komentāru, attēlus un lēmumu saglabā testa vides serveris (`cloudflare/aprobacija.mjs`, aiz piekļuves frāzes) repozitorijā `APROBACIJA_REPO` mapē `aprobacija/`. Vajag GitHub secret `APROBACIJA_GITHUB_TOKEN` (tikai šim repozitorijam, Contents: read and write). Bez tā lapā rakstīts, ka atzīmēšana nav pieslēgta. Pārbaude: `node cloudflare/aprobacija.test.mjs`. Kad Jānis raksta „aprobācija pabeigta”, aģents nolasa `aprobacija/<versija>.json` un attēlus un atjauno `data.json`.
+- **Aprobācija lapā:** rezultātu, komentāru, attēlus un lēmumu saglabā paneļa serveris (`control/aprobacija.mjs`, aiz piekļuves frāzes) repozitorijā `APROBACIJA_REPO` mapē `aprobacija/`. Vajag GitHub secret `APROBACIJA_GITHUB_TOKEN` (tikai šim repozitorijam, Contents: read and write). Bez tā lapā rakstīts, ka atzīmēšana nav pieslēgta. Pārbaude: `node control/test.mjs`. Kad Jānis raksta „aprobācija pabeigta”, aģents nolasa `aprobacija/<versija>.json` un attēlus un atjauno `data.json`.
 - Kas raksta: pavediens „Izveidot izstrādes progresa un plāna lapu”. Citi aģenti par katru notikumu nosūta tam īsu ziņu: ko, kurš posms un versija, statuss, zars, PR.
 
 ## Aprobācijas tabula

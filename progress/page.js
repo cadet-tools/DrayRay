@@ -117,6 +117,15 @@ function sections() {
   fill('releases', releases.map((r) => card(esc(`${r.v} · ${when(r.date)}`), [['Kopsavilkums', esc(r.summary)], ['Izstrādāja', esc(r.agent)], ['GitHub', [r.commit ? link(`${GH}/commit/${r.commit}`, `commit ${r.commit}`) : '', link(r.pr, 'PR')].filter(Boolean).join(' · ')], ['Pārbaudes', esc(r.checks)], ['Vide', esc(r.env)], ['Aprobācija', esc(r.approbation)], ['Aprobācijas tabula', link(r.table, 'Atvērt')], ['Publicēšana', r.published ? 'Publicēta' : 'Nav publicēta']])));
   $('log').innerHTML = (data.log || []).filter((l) => match(l, {})).map(([d, t]) => `<li><b>${day(d)}</b> ${esc(t)}</li>`).join('');
 
+  // Pārbaužu rezultāti no tā paša datu avota: automātiskās un Jāņa praktiskās, katrai versijai.
+  const tested = (data.releases || []).filter((r) => r.checks && !/^Nav pierakstīts/.test(r.checks) && match(r, { agent: r.agent, ver: r.v }));
+  fill('tests', tested.map((r) => {
+    const a = (data.approvals || []).find((x) => x.ver === r.v);
+    const n = (k) => a.checks.filter((c) => c.result === k).length;
+    return card(esc(`${r.v} · ${when(r.date)}`), [['Automātiskās pārbaudes', esc(r.checks)], ['Praktiskā aprobācija', esc(r.approbation)],
+      ['Praktiskie punkti', a ? `darbojas ${n('ok')}, nedarbojas ${n('fail')}, atkārtoti ${n('again')}, nav pārbaudīts ${n('none')}` : ''], ['Aprobācijas tabula', link(r.table, 'Atvērt')]]);
+  }));
+
   const restore = (data.restore || []).filter((r) => match(r, { ver: r.ver }));
   fill('restore', restore.map((r) => card(esc(`${r.ver} · ${when(r.date)}`), [['Zars vai tags', link(r.url, r.ref)], ['Commit', link(`${GH}/commit/${r.commit}`, r.commit)], ['Kāpēc izveidots', esc(r.why)], ['Apstiprināts', esc(r.approved)]])));
 
@@ -173,16 +182,23 @@ $('views').onclick = (e) => {
 };
 $('plan').addEventListener('toggle', (e) => { const k = e.target.dataset.k; if (k && !query && !Object.values(filter).some(Boolean)) e.target.open ? open.add(k) : open.delete(k); }, true);
 $('q').oninput = (e) => { query = e.target.value.trim().toLowerCase(); if (data) { sections(); plan(); } };
-// Saite uz sadaļu to arī atver.
-function show(hash) {
-  const s = $(`${hash.slice(1)}-sec`);
-  if (s) { s.open = true; s.scrollIntoView(); }
-  return !!s;
+// Sākuma ekrāns un sadaļas. Adrese aiz # nosaka, ko rāda; vecās saites uz bloku atver tā sadaļu.
+const VIEWS = { progress: ['Izstrādes progress', 'state', 'plan'], darbi: ['Paralēlie darbi', 'work', 'queue'], aprobacija: ['Aprobācija', 'approve'], defekti: ['Defektu reģistrs', 'bugs'],
+  versijas: ['Versiju pārvaldība', 'releases', 'queue'], lemumi: ['Lēmumi', 'decisions'], parbaudes: ['Pārbaužu rezultāti', 'tests'], atjaunosana: ['Atjaunošanas punkti', 'restore'] };
+const SECTIONS = [...new Set(Object.values(VIEWS).flatMap((v) => v.slice(1)))];
+function route() {
+  const hash = location.hash.slice(1);
+  const name = VIEWS[hash] ? hash : Object.keys(VIEWS).find((k) => VIEWS[k].indexOf(hash) > 0);
+  $('home').hidden = !!name;
+  $('app').hidden = !name;
+  if (!name) return;
+  const [title, ...shown] = VIEWS[name];
+  $('title').textContent = title;
+  for (const id of SECTIONS) { const s = $(`${id}-sec`); s.hidden = !shown.includes(id); s.open = shown.includes(id); }
+  window.scrollTo(0, 0);
 }
-document.addEventListener('click', (e) => {
-  const a = e.target.closest('a[href^="#"]');
-  if (a && show(a.getAttribute('href'))) { e.preventDefault(); history.replaceState(null, '', a.getAttribute('href')); }
-});
+window.addEventListener('hashchange', route);
+route();
 
 // Vispirms līdzi izvietotā kopija, tad GitHub, ja tur ir jaunāka.
 async function load(url, from) {
@@ -203,7 +219,7 @@ async function refresh() {
   status();
 }
 $('reload').onclick = refresh;
-load('data.json', 'copy').then(refresh).then(() => show(location.hash));
+load('data.json', 'copy').then(refresh);
 setInterval(refresh, 5 * 60e3);
 
 // Atzīmēšana: rezultāts, komentārs un attēli pie katras pārbaudes. Glabā testa vides serveris GitHub repozitorijā.

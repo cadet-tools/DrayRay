@@ -504,3 +504,12 @@ Stāvoklis **2026-12-28**. „Zarā” nozīmē: kods ir GitHub zarā, publiskaj
 | Aprobācijas atzīmēšana lapā tikai ar drošu glabāšanu, bez GitHub atslēgām klienta kodā | Uzbūvēta (saglabāšana caur testa vides serveri GitHub), pārbaudīta ar GitHub imitāciju; gaida Jāņa izvēli par repozitoriju un atslēgu |
 | Progresa lapai īstais logo, izkārtojums pa visu ekrānu, teksti nepārklājas | Uzbūvēts, pārbaudīts pārlūkā 320–2560 px; Jānis vēl nav apstiprinājis |
 | Katrai testa versijai aprobācijas tabula un saite progresa lapā; tā dara visi aģenti | Ieviesta ar 0.61.0; ierakstīta AGENTS.md un progress/README.md |
+
+### 28.12.2026. · DRYRAY CONTROL
+
+| Jāņa prasība (saīsināti) | Stāvoklis |
+|---|---|
+| Privāts vadības sākuma ekrāns pēc maketa: astoņas sadaļas, atgriešanās, saites uz testa un publisko vidi | Uzbūvēts (`progress/`, `control/`), pārbaudīts pārlūkā; Jānis vēl nav apstiprinājis |
+| Viens datu avots, visa lapas funkcionalitāte un vēsture saglabāta; pamatprogramma nemainīta | Ievērots |
+| Aprobācijas materiāli atsevišķā privātā repozitorijā | Kods gatavs; gaida repozitoriju un atslēgu |
+| Paneļa izvietošana atsevišķi no programmas; tikai paneļa pārbaudes, pilno regresiju nelaist | `.github/workflows/control.yml` |

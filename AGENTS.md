@@ -4,6 +4,8 @@
 
 Pašreizējais stāvoklis, zari un kurš drīkst ko darīt: **[docs/HANDOFF.md](docs/HANDOFF.md)**. Izlasi to pirms jebkuras izmaiņas.
 
+**Projekta vadības panelis DRYRAY CONTROL:** [control/README.md](control/README.md) (atsevišķa izvietošana, viens datu avots `progress/data.json`).
+
 **Viss, kas notiek ar DRYRAY: [PROGRESS.md](https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-v2vjrk/progress/PROGRESS.md)** (teksta versija).
 
 **Kas šobrīd notiek ar DRYRAY** (plāns pa posmiem, progress, idejas, gaidāmie lēmumi), mašīnlasāmi: [progress/data.json](https://raw.githubusercontent.com/cadet-tools/DrayRay/claude/project-thread-v2vjrk/progress/data.json). Lasīšanas un atjaunošanas kārtība: [progress/README.md](https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-v2vjrk/progress/README.md). Cilvēkam to rāda testa vides lapa `#/izstrades-progress-un-plans`. Kamēr lapa nav `main`, abi faili ir zarā `claude/project-thread-v2vjrk`.

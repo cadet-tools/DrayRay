@@ -1,23 +1,22 @@
 # DRYRAY progress un plāns
 
-Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-28T18:18:58Z.
+Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-28T18:21:12Z.
 
 Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.61.1 (0.61.0 un tuvināšanas pogas pārcelšana; gaida tavu pārbaudi). Izvietošanā: nekas.
 
 ## Progress pēc prasību skaita
 
-- Uzbūvēts: 70/107 (65%), kods vai darbs ir gatavs
-- Automātiski pārbaudīts: 61/98 (62%), ar imitētu kameru
-- Testa vidē: 52/92 (57%), ir vai ir bijis testa vidē
-- Praktiski aprobēts: 8/98 (8%), Jānis, ar īstām ierīcēm
-- Publicēts: 38/107 (36%), publiskajā vidē vai galvenajā versijā
+- Uzbūvēts: 72/108 (67%), kods vai darbs ir gatavs
+- Automātiski pārbaudīts: 63/99 (64%), ar imitētu kameru
+- Testa vidē: 52/93 (56%), ir vai ir bijis testa vidē
+- Praktiski aprobēts: 8/99 (8%), Jānis, ar īstām ierīcēm
+- Publicēts: 38/108 (35%), publiskajā vidē vai galvenajā versijā
 
 Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. Tas nav darba stundu vai termiņa mērs.
 
 ## Gaida Jāņa lēmumu
 
 - L1 · Cenas, licences veids, juridiskā persona un rekvizīti · prioritāte zema · nebloķē · apzināti atlikts · Vajag pirms pārdošanas (10. un 12. posms) · Pašreizējos darbus neietekmē
-- L10 · Kur GitHub glabāt aprobācijas komentārus un attēlus? · prioritāte augsta · BLOĶĒ darbu · Repozitorijs DrayRay ir publisks · Aprobācija lapā
 
 ## Lēmumu vēsture
 
@@ -29,6 +28,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 - L7 · 2026-12-28 · Izglītības sadaļa · atbilde: Neturpinām, paliek arhīvā
 - L8 · 2026-12-28 · Vai likt 0.55.0 testa vidē? · atbilde: Liec iekšā 0.55.0
 - L9 · 2026-12-28 · Vai likt testa vidē visas gaidošās versijas? · atbilde: Liec visas
+- L10 · 2026-12-28 · Kur GitHub glabāt aprobācijas komentārus un attēlus? · atbilde: Atsevišķā privātā repozitorijā
 
 ## Gaida uz testa vidi
 
@@ -314,8 +314,9 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 - K-09 [Publicēts] Progress lasāms arī AI (PROGRESS.md un data.json), saite dokumentos · Claude · 12-28 · PR 37, galvenajā versijā · Uzbūvēts: jā; Automātiski pārbaudīts: neattiecas; Testa vidē: neattiecas; Praktiski aprobēts: neattiecas; Publicēts: jā
 - K-10 [Plānots] Balss komandas: programma izsauc komandas balsī · Claude · 12-28 · Tu izlēmi ieviest · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - K-11 [Gaida Jāņa aprobāciju] Progresa lapas dizains: īstais logo, visa ekrāna platums, teksts nepārklājas · Claude · 12-28 · Testa vidē 0.61.0; pārbaudīts tikai ar imitāciju · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
-- K-12 [Izstrādē] Aprobāciju atzīmēt lapā ar komentāriem un attēliem, glabāt GitHub · Claude · 12-28 · Gaida tavu izvēli par repozitoriju un piekļuves atslēgu · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- K-12 [Uzbūvēts] Aprobāciju atzīmēt lapā ar komentāriem un attēliem, glabāt GitHub · Claude · 12-28 · Uzbūvēts panelī; gaida privāto repozitoriju un atslēgu no tevis · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - K-13 [Uzbūvēts] Katrai jaunai testa versijai aprobācijas tabula un saite uz to progresa lapā (dara visi aģenti) · Claude · 12-28 · Sākot ar 0.61.0; ierakstīts norādēs aģentiem · Uzbūvēts: jā; Automātiski pārbaudīts: neattiecas; Testa vidē: neattiecas; Praktiski aprobēts: neattiecas; Publicēts: nē
+- K-14 [Uzbūvēts] DRYRAY CONTROL: privāts vadības sākuma ekrāns ar astoņām sadaļām, atsevišķa izvietošana · Claude · 12-28 · Tava prasība 28.12.; pārbaudīts pārlūkā, vēl neesi apstiprinājis · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 
 ## Versiju vēsture
 
@@ -397,6 +398,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 
 ## Atjaunošanas punkti
 
+- lapa v2 · 2026-12-28 · atjaunosana-progresa-lapa-v2 · 0bc0d00 · Progresa lapa pirms DRYRAY CONTROL · apstiprināts: – · https://github.com/cadet-tools/DrayRay/tree/atjaunosana-progresa-lapa-v2
 - 0.49.2 · 2026-12-28 · atjaunosana-v0.49.2 · 200630f · Publicētā versija · apstiprināts: Tu atļāvi publicēt · https://github.com/cadet-tools/DrayRay/tree/atjaunosana-v0.49.2
 - lapa v1 · 2026-12-28 · atjaunosana-progresa-lapa-v1 · 45b9f28 · Progresa lapa pirms šīs papildināšanas · apstiprināts: – · https://github.com/cadet-tools/DrayRay/tree/atjaunosana-progresa-lapa-v1
 - 0.46.3 · 2026-12-27 · atjaunosana-v0.46.3 · ae790f5 · Codex dizaina gala stāvoklis · apstiprināts: Apmācības sadaļa apstiprināta · https://github.com/cadet-tools/DrayRay/tree/atjaunosana-v0.46.3
@@ -408,6 +410,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 
 ## Kas noticis
 
+- 12-28: Uzbūvēts DRYRAY CONTROL sākuma ekrāns un atsevišķa paneļa izvietošana. Aprobācijas glabāšana gaida privāto repozitoriju.
 - 12-28: 0.61.1 testa vidē: tuvināšanas poga loga augšējā pogu rindā. Vēl neesi apstiprinājis, nav publicēts.
 - 12-28: 0.62.0 uzbūvēts zarā: kameras lielajā logā un maināms paneļu platums. Testa vidē vēl nav.
 - 12-28: 0.61.0 testa vidē: apvienots viss gaidošais (0.55.1–0.60.0) un jaunā progresa lapa. Pārbaudīts tikai ar imitāciju, vēl neesi apstiprinājis, nav publicēts.

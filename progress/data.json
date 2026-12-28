@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T18:18:58Z",
+ "updated": "2026-12-28T18:21:12Z",
  "versions": {
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
@@ -2322,17 +2322,24 @@
      "id": "K-12",
      "t": "Aprobāciju atzīmēt lapā ar komentāriem un attēliem, glabāt GitHub",
      "d": "12-28",
-     "st": "doing",
-     "facts": {},
+     "st": "built",
+     "facts": {
+      "built": true,
+      "auto": true
+     },
      "agent": "Claude",
-     "n": "Gaida tavu izvēli par repozitoriju un piekļuves atslēgu",
+     "n": "Uzbūvēts panelī; gaida privāto repozitoriju un atslēgu no tevis",
      "history": [
       [
        "2026-12-28T17:51:22Z",
        "doing"
+      ],
+      [
+       "2026-12-28T18:21:12Z",
+       "built"
       ]
      ],
-     "s": "doing"
+     "s": "built"
     },
     {
      "id": "K-13",
@@ -2356,11 +2363,34 @@
       ]
      ],
      "s": "built"
+    },
+    {
+     "id": "K-14",
+     "t": "DRYRAY CONTROL: privāts vadības sākuma ekrāns ar astoņām sadaļām, atsevišķa izvietošana",
+     "d": "12-28",
+     "st": "built",
+     "facts": {
+      "built": true,
+      "auto": true
+     },
+     "agent": "Claude",
+     "n": "Tava prasība 28.12.; pārbaudīts pārlūkā, vēl neesi apstiprinājis",
+     "history": [
+      [
+       "2026-12-28T18:21:12Z",
+       "built"
+      ]
+     ],
+     "s": "built"
     }
    ]
   }
  ],
  "log": [
+  [
+   "12-28",
+   "Uzbūvēts DRYRAY CONTROL sākuma ekrāns un atsevišķa paneļa izvietošana. Aprobācijas glabāšana gaida privāto repozitoriju."
+  ],
   [
    "12-28",
    "0.61.1 testa vidē: tuvināšanas poga loga augšējā pogu rindā. Vēl neesi apstiprinājis, nav publicēts."
@@ -2419,8 +2449,7 @@
   ]
  ],
  "decide": [
-  "Atlikts: Cenas, licences veids, juridiskā persona un rekvizīti",
-  "Kur GitHub glabāt aprobācijas komentārus un attēlus?"
+  "Atlikts: Cenas, licences veids, juridiskā persona un rekvizīti"
  ],
  "queue": [
   "0.62.0 Kameras lielajā logā un paneļu platums: gaida pārbaudes"
@@ -2862,10 +2891,10 @@
    "why": "Repozitorijs DrayRay ir publisks",
    "prio": "augsta",
    "impact": "Aprobācija lapā",
-   "blocking": true,
+   "blocking": false,
    "later": false,
-   "answer": "",
-   "date": ""
+   "answer": "Atsevišķā privātā repozitorijā",
+   "date": "2026-12-28"
   }
  ],
  "approvals": [
@@ -3600,6 +3629,15 @@
   }
  ],
  "restore": [
+  {
+   "ver": "lapa v2",
+   "date": "2026-12-28",
+   "ref": "atjaunosana-progresa-lapa-v2",
+   "commit": "0bc0d00",
+   "why": "Progresa lapa pirms DRYRAY CONTROL",
+   "approved": "–",
+   "url": "https://github.com/cadet-tools/DrayRay/tree/atjaunosana-progresa-lapa-v2"
+  },
   {
    "ver": "0.49.2",
    "date": "2026-12-28",
