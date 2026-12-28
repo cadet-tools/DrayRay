@@ -1,8 +1,8 @@
 # DRYRAY progress un plāns
 
-Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-28T19:00:30Z.
+Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-28T19:12:00Z.
 
-Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.61.1 (0.61.0 un tuvināšanas pogas pārcelšana; gaida tavu pārbaudi). Izvietošanā: nekas.
+Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.62.0 (vairākas kameras; gaida tavu pārbaudi). Izvietošanā: nekas.
 
 ## Progress pēc prasību skaita
 
@@ -33,7 +33,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 
 ## Gaida uz testa vidi
 
-- 0.62.0 · Kameras lielajā logā un paneļu platums · Izvietošana neizdevās · Lielais laukums sadalās pa kamerām, vienu var parādīt pa visu; maināms sānu paneļa platums; salabota vecās kameras rinda · Claude · zars claude/project-thread-7yngji · https://github.com/cadet-tools/DrayRay/pull/39 · pārbaudes: Pilnais komplekts: 2250 izturētas, 1 grupa ar kļūdām (pārklāšanās 768 px ekrānā) · kārta 1 · atkarīgs no 0.61.1 · Jāizlabo pārbaudes kļūda · mainīts 2026-12-28T18:46:00Z
+Pašlaik nekas.
 
 ## Izvietotie no rindas
 
@@ -44,6 +44,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 - 0.58.0 · «?» skaidrojumi pie izvēlēm · Īsi paskaidrojumi visā rīkā
 - 0.59.0 · Projektora mērķis · Duelējošais koks jaunā logā
 - 0.60.0 · Studio mērķu sagatavošanas rīks · Mērķi un daudzums, bibliotēkas druka, 48 stūru kodi
+- 0.62.0 · Kameras lielajā logā un paneļu platums · Lielais laukums sadalās pa kamerām, vienu var parādīt pa visu; maināms sānu paneļa platums; salabota vecās kameras rinda
 
 ## Paralēlie darbi
 
@@ -51,7 +52,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 - W1 · Tveršana un apvienotā testa versija · Trāpījumi ap mērķi, tuvināšana, lāzera krāsas; visu gaidošo apvienot · posms T · Claude · zars claude/project-thread-r9jpnf · https://github.com/cadet-tools/DrayRay/pull/34 · versija 0.61.0 · sākts 2026-12-27 · pēdējā darbība 2026-12-28T16:27:05Z · Gaida Jāņa aprobāciju · Gaida tavu pārbaudi
 - W2 · Progresa un plāna lapa · Viens pārskats Jānim un aģentiem · posms K · Claude · zars claude/project-thread-v2vjrk · versija – · sākts 2026-12-28 · pēdējā darbība 2026-12-28T16:27:05Z · Gaida Jāņa aprobāciju
 - W3 · Publiskā vide ar īstu kameru · Publiski darbojas īstā programma · posms CF · Claude · zars claude/project-thread-fc50hr · https://github.com/cadet-tools/DrayRay/pull/38 · versija 0.49.3 · sākts 2026-12-28 · pēdējā darbība 2026-12-28T14:16:32+00:00 · Publicēts
-- W4 · Vairākas kameras vienai personai · Mērķi aiz stūra; līdz 12 mērķiem · posms 06 · Claude · zars claude/project-thread-7yngji · versija 0.56.0 · sākts 2026-12-28 · pēdējā darbība 2026-12-28T16:27:05Z · Gaida Jāņa aprobāciju · Gaida tavu pārbaudi
+- W4 · Vairākas kameras vienai personai · Mērķi aiz stūra; līdz 12 mērķiem · posms 06 · Claude · zars claude/project-thread-7yngji · https://github.com/cadet-tools/DrayRay/pull/39 · versija 0.62.0 · sākts 2026-12-28 · pēdējā darbība 2026-12-28T19:12:00Z · Gaida Jāņa aprobāciju · Gaida tavu pārbaudi
 - W5 · Studio mērķu rīks · Sagatavot un drukāt mērķus pēc vajadzības · posms 07 · Claude · zars claude/project-thread-pm6k14 · versija 0.60.0 · sākts 2026-12-28 · pēdējā darbība 2026-12-28T16:27:05Z · Gaida Jāņa aprobāciju · Gaida tavu pārbaudi
 - W6 · Vingrinājumi, dueļi un bibliotēka · Pārnest jaunajā dizainā · posms 05 · Claude · zars claude/project-thread-b66q7r-taktiskie · versija 0.57.0 · sākts 2026-12-25 · pēdējā darbība 2026-12-28T16:27:05Z · Gaida Jāņa aprobāciju · Gaida tavu pārbaudi
 - W7 · «?» skaidrojumi · Īsi paskaidrojumi pie izvēlēm · posms K · Claude · zars claude/project-thread-x3bogc · versija 0.58.0 · sākts 2026-12-28 · pēdējā darbība 2026-12-28T16:27:05Z · Gaida Jāņa aprobāciju · Gaida tavu pārbaudi
@@ -62,9 +63,28 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 
 ## Gaida Jāņa pārbaudi
 
+- 0.62.0 ir testa vidē: aprobācijā pie versijas 0.62.0 atzīmē 9 punktus
 - DRYRAY CONTROL aprobācija ir gatava lietošanai: atver Aprobācija, pie versijas 0.61.1 atzīmē rezultātus un spied „Saglabāt”
 - Pārbaudi 0.61.1 testa vidē (saraksts sadaļā «Aprobācija») un pasaki, kas der un kas ne.
 - Fiziskie testi: notiek; vēl jāpārbauda ar global shutter kameru un IR lāzeru (arī projektors).
+
+## Aprobācija 0.62.0 (izvietota 2026-12-28T19:07:35Z)
+
+- Iekļauts: Vairākas kameras vienai personai: lielā laukuma dalīšana, rokturi, „Pievienot kameru”, sānu paneļa platums
+- Atkārtotās pārbaudes: 0.61.1 nepārbaudītos punktus vari pārbaudīt šajā versijā; to rezultātus atzīmē pie 0.61.1
+- Kā pārbaudīt: Atver testa vidi, pārliecinies par versiju 0.62.0; katrai kamerai vajag savu ierīci. Individuālais treniņš. Pārbaudīts tikai ar imitētām kamerām.
+- Jāņa gala apstiprinājums: nav
+- Aprobācijas tabula: https://claude.ai/artifact/Le3824nbNCdSjh5PQDkwrB
+- Otras kameras pievienošana ar „+ Pievienot kameru” un citu mērķi · Nav pārbaudīts
+- Kamera aiz stūra: viena sērija uz abiem mērķiem, trāpījumi pie pareizā mērķa · Nav pārbaudīts
+- Lielais laukums sadalās pa kamerām; „Uz lielo laukumu” un „Rādīt visas” · Nav pārbaudīts
+- Rokturi starp logiem datorā; dubultklikšķis atjauno vienādus · Nav pārbaudīts
+- Sānu paneļa platuma maiņa ar rokturi datorā · Nav pārbaudīts
+- Cik logu var salikt ar savām kamerām un telefoniem (robeža 12) · Nav pārbaudīts
+- „Noņemt” un kameras maiņa nepalaiž liekas vai melnas rindas · Nav pārbaudīts
+- Telefona skatā logi viens zem otra, pogas netraucē · Nav pārbaudīts
+- Viena kamera strādā kā 0.61.1 (tveršana, punkti, tuvināšana) · Nav pārbaudīts
+- Prasības: 06-06
 
 ## Aprobācija 0.61.1 (izvietota 2026-12-28T18:00:00Z)
 
@@ -253,7 +273,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 - 06-03 [Plānots] Trases ar stacijām, laiks starp tām, «šaut / nešaut» un secība · Claude · 12-23 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - 06-04 [Plānots] Vairākām kamerām der gan telefoni, gan USB kameras · Claude · 12-28 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - 06-05 [Plānots] IP kameras (ieplānot, vēlāk) · Claude · 12-28 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
-- 06-06 [Gaida Jāņa aprobāciju] Līdz 12 mērķiem katrai personai, ar atšķirīgiem stūru kodiem · Claude · 0.56.0 · 12-28 · Testa vidē 0.61.0; pārbaudīts tikai ar imitāciju · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
+- 06-06 [Gaida Jāņa aprobāciju] Līdz 12 mērķiem katrai personai, ar atšķirīgiem stūru kodiem · Claude · 0.62.0 · 12-28 · Testa vidē 0.61.0; pārbaudīts tikai ar imitāciju · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
 - 06-07 [Gaida uz testa vidi] Poga, kas izvēlēto kameru izliek lielajā logā; lielais laukums sadalās pa kamerām un vienā logā var redzēt abus mērķus · Claude · 0.62.0 · 12-28 · Automātiski pārbaudītas saistītās grupas, ne pilnais komplekts; testa vidē nav · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - 06-08 [Gaida uz testa vidi] Maināms paneļu platums ar rokturi (kā RouteMaster) · Claude · 0.62.0 · 12-28 · Automātiski pārbaudītas saistītās grupas, ne pilnais komplekts; testa vidē nav · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 
@@ -326,9 +346,9 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 
 ## Versiju vēsture
 
-- 0.61.1 · 2026-12-28 · Tuvināšanas poga pārcelta no kameras attēla vidus uz loga augšējo pogu rindu · Claude · commit ef42eec · https://github.com/cadet-tools/DrayRay/pull/34 · pārbaudes: Automātiski ar imitāciju · Testa vidē · aprobācija: Nav pārbaudīts · nav publicēta
-- 0.62.0 · 2026-12-28 · Papildu kameras līdz 12, lielā laukuma dalīšana ar rokturiem, „Pievienot kameru”, sānu paneļa platums · Claude · commit 1daddb2 · https://github.com/cadet-tools/DrayRay/pull/39 · pārbaudes: Pilnais komplekts neizturēts: 1 grupa ar kļūdām (ekrāns 768 px) · Zarā, nav testa vidē · aprobācija: Nav pierakstīta · nav publicēta
-- 0.61.0 · 2026-12-28 · Apvienots 0.55.1–0.60.0: tveršana, spoguļošana, „?”, vairākas kameras, vingrinājumi un bibliotēka, Studio, projektora mērķis, progresa lapa · Claude · commit 1330c8a · https://github.com/cadet-tools/DrayRay/pull/34 · pārbaudes: GitHub pilnais komplekts izturēts (imitēta kamera) · Testa vidē · aprobācija: Nav pārbaudīts · nav publicēta
+- 0.62.0 · 2026-12-28 · Papildu kameras līdz 12, lielā laukuma dalīšana ar rokturiem, „Pievienot kameru”, sānu paneļa platums · Claude · commit dbf9261 · https://github.com/cadet-tools/DrayRay/pull/39 · pārbaudes: GitHub pilnais komplekts izturēts (imitētas kameras) · Testa vidē · aprobācija: Nav pārbaudīts · nav publicēta
+- 0.61.1 · 2026-12-28 · Tuvināšanas poga pārcelta no kameras attēla vidus uz loga augšējo pogu rindu · Claude · commit ef42eec · https://github.com/cadet-tools/DrayRay/pull/34 · pārbaudes: Automātiski ar imitāciju · Testa vidē iekļauta 0.62.0 · aprobācija: Nav pārbaudīts · nav publicēta
+- 0.61.0 · 2026-12-28 · Apvienots 0.55.1–0.60.0: tveršana, spoguļošana, „?”, vairākas kameras, vingrinājumi un bibliotēka, Studio, projektora mērķis, progresa lapa · Claude · commit 1330c8a · https://github.com/cadet-tools/DrayRay/pull/34 · pārbaudes: GitHub pilnais komplekts izturēts (imitēta kamera) · Testa vidē iekļauta 0.62.0 · aprobācija: Nav pārbaudīts · nav publicēta
 - 0.60.0 · 2026-12-28 · DRYRAY Studio (poga augšējā joslā un izvēlnē): mērķu sagatavošana. Izvēlas mērķi (9 lapas) un daudzumu, vairākus mērķus vienā drukā, sākuma numuru; priekšskatījums un druka. Viena mērķa līdz 12 gabaliem; poga „Drukāt visu bibliotēku” ar izvēli, cik no katra. · Claude · commit f0d7d24 · pārbaudes: Nav pierakstīts atsevišķi · Testa vidē (kā daļa no 0.61.0) · aprobācija: Nav pierakstīta · nav publicēta
 - 0.59.0 · 2026-12-28 · Projektora mērķis, apvienots ar 0.55.0 · Claude · commit 65233e7 · pārbaudes: Pilnais komplekts izturēts (imitēta kamera) · Testa vidē (kā daļa no 0.61.0) · aprobācija: Nav pierakstīta · nav publicēta
 - 0.58.0 · 2026-12-28 · Pie izvēlēm visā programmā „?” ar īsu skaidrojumu (datorā arī uzvirzot peli). Garās paskaidrojuma rindas, ko tas aizstāj, ekrānā vairs nestāv. Uztveršana un punkti nemainās. Versiju numuri 0.56–0.57 rezervēti paralēliem darbiem. · Claude · commit 9a72dba · pārbaudes: Nav pierakstīts atsevišķi · Testa vidē (kā daļa no 0.61.0) · aprobācija: Nav pierakstīta · nav publicēta
@@ -417,6 +437,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 
 ## Kas noticis
 
+- 2026-12-28: 0.62.0 (vairākas kameras) ielikta testa vidē; pievienota tās aprobācijas uzskaite ar 9 punktiem
 - 2026-12-28: DRYRAY CONTROL 1.1.0 izvietots; aprobācijas glabātuve pieslēgta un pārbaudīta ar testa datiem
 - 12-28: Tu praktiski pārbaudīji projektora mērķi: logs, kalibrācija un trāpījumi provizoriski darbojas; iespējami uzlabojumi.
 - 12-28: Tu praktiski pārbaudīji ar īstu lāzeri un mērķi: trāpījumi tiek tverti. Tas neattiecas uz citām funkcijām.

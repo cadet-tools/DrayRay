@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-28T19:00:30Z",
+ "updated": "2026-12-28T19:12:00Z",
  "versions": {
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
   "publicUrl": "https://dryray.cadet-latvia.workers.dev",
-  "test": "0.61.1",
-  "testNote": "0.61.0 un tuvināšanas pogas pārcelšana; gaida tavu pārbaudi",
+  "test": "0.62.0",
+  "testNote": "vairākas kameras; gaida tavu pārbaudi",
   "testUrl": "https://dryray-tests.cadet-latvia.workers.dev",
   "deploying": []
  },
@@ -14,6 +14,7 @@
   "0.61.1 ir testa vidē un gaida tavu pārbaudi. Nākamajā versijā: 10 s atskaite tveršanas laukumam."
  ],
  "ask": [
+  "0.62.0 ir testa vidē: aprobācijā pie versijas 0.62.0 atzīmē 9 punktus",
   "DRYRAY CONTROL aprobācija ir gatava lietošanai: atver Aprobācija, pie versijas 0.61.1 atzīmē rezultātus un spied „Saglabāt”",
   "Pārbaudi 0.61.1 testa vidē (saraksts sadaļā «Aprobācija») un pasaki, kas der un kas ne.",
   "Fiziskie testi: notiek; vēl jāpārbauda ar global shutter kameru un IR lāzeru (arī projektors)."
@@ -1492,7 +1493,7 @@
       "test": true
      },
      "agent": "Claude",
-     "ver": "0.56.0",
+     "ver": "0.62.0",
      "history": [
       [
        "2026-12-28T14:40:44Z",
@@ -2466,6 +2467,10 @@
  "log": [
   [
    "2026-12-28",
+   "0.62.0 (vairākas kameras) ielikta testa vidē; pievienota tās aprobācijas uzskaite ar 9 punktiem"
+  ],
+  [
+   "2026-12-28",
    "DRYRAY CONTROL 1.1.0 izvietots; aprobācijas glabātuve pieslēgta un pārbaudīta ar testa datiem"
   ],
   [
@@ -2541,9 +2546,7 @@
   "Atlikts: Cenas, licences veids, juridiskā persona un rekvizīti",
   "Vai ar nākamo testa versiju veco progresa lapas adresi pāradresēt uz DRYRAY CONTROL?"
  ],
- "queue": [
-  "0.62.0 Kameras lielajā logā un paneļu platums: izvietošana neizdevās"
- ],
+ "queue": [],
  "deploy": [
   {
    "id": "D1",
@@ -2665,13 +2668,13 @@
    "agent": "Claude",
    "branch": "claude/project-thread-7yngji",
    "pr": "https://github.com/cadet-tools/DrayRay/pull/39",
-   "checks": "Pilnais komplekts: 2250 izturētas, 1 grupa ar kļūdām (pārklāšanās 768 px ekrānā)",
+   "checks": "Pilnais komplekts izturēts 2252/0 (imitācija); tiešsaistes pārbaude izdevās",
    "order": 1,
    "depends": "0.61.1",
-   "why": "Jāizlabo pārbaudes kļūda",
-   "state": "failed",
-   "changed": "2026-12-28T18:46:00Z",
-   "done": false
+   "why": "Izvietots 28.12. 21:07",
+   "state": "ready",
+   "changed": "2026-12-28T19:07:35Z",
+   "done": true
   }
  ],
  "work": [
@@ -2750,10 +2753,10 @@
    "phase": "06",
    "agent": "Claude",
    "branch": "claude/project-thread-7yngji",
-   "pr": "",
-   "ver": "0.56.0",
+   "pr": "https://github.com/cadet-tools/DrayRay/pull/39",
+   "ver": "0.62.0",
    "started": "2026-12-28",
-   "last": "2026-12-28T16:27:05Z",
+   "last": "2026-12-28T19:12:00Z",
    "status": "approval",
    "blockers": "Gaida tavu pārbaudi",
    "resume": "",
@@ -3017,6 +3020,90 @@
   }
  ],
  "approvals": [
+  {
+   "id": "A4",
+   "ver": "0.62.0",
+   "deployed": "2026-12-28T19:07:35Z",
+   "items": [
+    "06-06"
+   ],
+   "fixes": "Vairākas kameras vienai personai: lielā laukuma dalīšana, rokturi, „Pievienot kameru”, sānu paneļa platums",
+   "retests": "0.61.1 nepārbaudītos punktus vari pārbaudīt šajā versijā; to rezultātus atzīmē pie 0.61.1",
+   "how": "Atver testa vidi, pārliecinies par versiju 0.62.0; katrai kamerai vajag savu ierīci. Individuālais treniņš. Pārbaudīts tikai ar imitētām kamerām.",
+   "decision": "",
+   "bugs": [],
+   "links": [
+    [
+     "DRYRAY CONTROL",
+     "https://dryray-control.cadet-latvia.workers.dev"
+    ],
+    [
+     "Testa vide",
+     "https://dryray-tests.cadet-latvia.workers.dev"
+    ],
+    [
+     "PR 39",
+     "https://github.com/cadet-tools/DrayRay/pull/39"
+    ]
+   ],
+   "checks": [
+    {
+     "id": "AP-17",
+     "t": "Otras kameras pievienošana ar „+ Pievienot kameru” un citu mērķi",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-18",
+     "t": "Kamera aiz stūra: viena sērija uz abiem mērķiem, trāpījumi pie pareizā mērķa",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-19",
+     "t": "Lielais laukums sadalās pa kamerām; „Uz lielo laukumu” un „Rādīt visas”",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-20",
+     "t": "Rokturi starp logiem datorā; dubultklikšķis atjauno vienādus",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-21",
+     "t": "Sānu paneļa platuma maiņa ar rokturi datorā",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-12",
+     "t": "Cik logu var salikt ar savām kamerām un telefoniem (robeža 12)",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-22",
+     "t": "„Noņemt” un kameras maiņa nepalaiž liekas vai melnas rindas",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-23",
+     "t": "Telefona skatā logi viens zem otra, pogas netraucē",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-24",
+     "t": "Viena kamera strādā kā 0.61.1 (tveršana, punkti, tuvināšana)",
+     "result": "none",
+     "note": ""
+    }
+   ],
+   "table": "https://claude.ai/artifact/Le3824nbNCdSjh5PQDkwrB"
+  },
   {
    "id": "A3",
    "ver": "0.61.1",
@@ -3872,6 +3959,37 @@
  ],
  "releases": [
   {
+   "v": "0.62.0",
+   "date": "2026-12-28",
+   "summary": "Papildu kameras līdz 12, lielā laukuma dalīšana ar rokturiem, „Pievienot kameru”, sānu paneļa platums",
+   "agent": "Claude",
+   "commit": "dbf9261",
+   "pr": "https://github.com/cadet-tools/DrayRay/pull/39",
+   "checks": "GitHub pilnais komplekts izturēts (imitētas kameras)",
+   "env": "Testa vidē",
+   "approbation": "Nav pārbaudīts",
+   "published": false,
+   "table": "https://claude.ai/artifact/Le3824nbNCdSjh5PQDkwrB",
+   "tests": [
+    {
+     "type": "Pilnais komplekts, imitēta kamera",
+     "status": "passed",
+     "date": "2026-12-28T19:06:38Z",
+     "url": "https://github.com/cadet-tools/DrayRay/actions/runs/52360728931",
+     "passed": 2252,
+     "failed": 0
+    },
+    {
+     "type": "Pilnais komplekts, imitēta kamera (iepriekšējais commit 1daddb2)",
+     "status": "failed",
+     "date": "2026-12-28T18:39:18Z",
+     "url": "https://github.com/cadet-tools/DrayRay/actions/runs/52356457245",
+     "passed": 2250,
+     "failed": 1
+    }
+   ]
+  },
+  {
    "v": "0.61.1",
    "date": "2026-12-28",
    "summary": "Tuvināšanas poga pārcelta no kameras attēla vidus uz loga augšējo pogu rindu",
@@ -3879,7 +3997,7 @@
    "commit": "ef42eec",
    "pr": "https://github.com/cadet-tools/DrayRay/pull/34",
    "checks": "Automātiski ar imitāciju",
-   "env": "Testa vidē",
+   "env": "Testa vidē iekļauta 0.62.0",
    "approbation": "Nav pārbaudīts",
    "published": false,
    "table": "https://claude.ai/artifact/KJtmr57whX532Jo83xP3J7",
@@ -3893,29 +4011,6 @@
    ]
   },
   {
-   "v": "0.62.0",
-   "date": "2026-12-28",
-   "summary": "Papildu kameras līdz 12, lielā laukuma dalīšana ar rokturiem, „Pievienot kameru”, sānu paneļa platums",
-   "agent": "Claude",
-   "commit": "1daddb2",
-   "pr": "https://github.com/cadet-tools/DrayRay/pull/39",
-   "checks": "Pilnais komplekts neizturēts: 1 grupa ar kļūdām (ekrāns 768 px)",
-   "env": "Zarā, nav testa vidē",
-   "approbation": "Nav pierakstīta",
-   "published": false,
-   "table": "https://claude.ai/artifact/Le3824nbNCdSjh5PQDkwrB",
-   "tests": [
-    {
-     "type": "Pilnais komplekts, imitēta kamera",
-     "status": "failed",
-     "date": "2026-12-28T18:39:18Z",
-     "url": "https://github.com/cadet-tools/DrayRay/actions/runs/52356457245",
-     "passed": 2250,
-     "failed": 1
-    }
-   ]
-  },
-  {
    "v": "0.61.0",
    "date": "2026-12-28",
    "summary": "Apvienots 0.55.1–0.60.0: tveršana, spoguļošana, „?”, vairākas kameras, vingrinājumi un bibliotēka, Studio, projektora mērķis, progresa lapa",
@@ -3923,7 +4018,7 @@
    "commit": "1330c8a",
    "pr": "https://github.com/cadet-tools/DrayRay/pull/34",
    "checks": "GitHub pilnais komplekts izturēts (imitēta kamera)",
-   "env": "Testa vidē",
+   "env": "Testa vidē iekļauta 0.62.0",
    "approbation": "Nav pārbaudīts",
    "published": false,
    "table": "https://claude.ai/artifact/KJtmr57whX532Jo83xP3J7",
@@ -4857,6 +4952,7 @@
  "lineage": [
   "2026-12-28T18:55:00Z#c7dea6",
   "2026-12-28T19:00:00Z#a5050e",
-  "2026-12-28T19:00:30Z#ab7efb"
+  "2026-12-28T19:00:30Z#ab7efb",
+  "2026-12-28T19:12:00Z#1e6550"
  ]
 }
