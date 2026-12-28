@@ -16,6 +16,7 @@ import { showSafety } from './flow/safety.js';
 import { SoloView } from './flow/solo.js';
 import { watchGroup } from './flow/groupLive.js';
 import { initFeed } from './flow/feed.js';
+import { initSideWidth } from './flow/sideWidth.js';
 import { cameraPicks } from './flow/cameraPick.js';
 import { postPicks } from './flow/posts.js';
 import { Home, WIP_ROUTES, exerciseName } from './flow/home.js';
@@ -355,9 +356,11 @@ const renderCameraPicks = cameraPicks({
     state.windowCameras = [];
     persist();
     if (session) panel.showSettings(session.settings);
+    renderPosts();
   }
 });
 initFeed({ saved, store });
+initSideWidth();
 // Pirmais savienotais telefons kļūst par 1. kameru abās vidēs; atvienojot atgriežas iepriekšējā izvēle.
 // Nākamie telefoni parādās kameru sarakstos, un vadītājs tos izvēlas pats. on === null: mainīts nosaukums.
 const beforePhone = new Map();

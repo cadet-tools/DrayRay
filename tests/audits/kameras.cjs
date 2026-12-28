@@ -82,6 +82,39 @@ const POS = { x: 440, y: 90, w: 380 };
       await p.click('#trainStop'); await p.waitForTimeout(300);
       if ((await state()).state === 'paused') await p.click('#trainStop');
       await p.waitForSelector('#postAdd', { state: 'visible' });
+      // Lielais laukums: tik daļās, cik kameru; vienu var parādīt pa visu.
+      const tiles = () => p.evaluate(() => [...document.querySelectorAll('#shooterGrid > *')].filter((e) => e.offsetParent).map((e) => [e.classList[0], Math.round(e.getBoundingClientRect().width), Math.round(e.getBoundingClientRect().height)]));
+      check(`${lang}: trīs kameras, trīs daļas lielajā laukumā`, (await tiles()).length === 3, JSON.stringify(await tiles()));
+      await p.screenshot({ path: `${__dirname}/shots/kameras_dalas_${vp.width}.png` });
+      const whole = await p.$eval('#shooterGrid', (e) => e.clientWidth);
+      await p.locator('#shooterGrid .cam-tile .cam-focus').first().click();
+      let shown = await tiles();
+      check(`${lang}: viena kamera pa visu laukumu`, shown.length === 1 && shown[0][0] === 'cam-tile' && shown[0][1] >= whole - 4, JSON.stringify(shown));
+      await p.screenshot({ path: `${__dirname}/shots/kameras_liela_${vp.width}.png` });
+      await p.locator('#shooterGrid .cam-tile:not(.tile-off) .cam-focus').click();
+      check(`${lang}: „Rādīt visas” atjauno`, (await tiles()).length === 3);
+      await p.locator('#shooterGrid .shooter .cam-focus').click();
+      shown = await tiles();
+      check(`${lang}: loga kamera pa visu laukumu`, shown.length === 1 && shown[0][0] === 'shooter', JSON.stringify(shown));
+      await p.locator('#shooterGrid .shooter .cam-focus').click();
+      await p.locator('#postList .post-big').last().click();
+      check(`${lang}: poga sānu panelī rāda to kameru`, (await tiles()).length === 1);
+      await p.locator('#shooterGrid .cam-tile:not(.tile-off) .cam-focus').click();
+      // Paneļa platums.
+      if (vp.width > 900) {
+        const side = () => p.$eval('#soloSide', (e) => Math.round(e.getBoundingClientRect().width));
+        const from = await side(), box = await p.locator('#sideDivider').boundingBox();
+        await p.mouse.move(box.x + box.width / 2, box.y + box.height / 2); await p.mouse.down();
+        await p.mouse.move(box.x - 150, box.y + box.height / 2, { steps: 5 }); await p.mouse.up();
+        const wide = await side();
+        check('rokturis paplašina sānu paneli', wide > from + 100, `${from} -> ${wide}`);
+        await p.screenshot({ path: `${__dirname}/shots/kameras_platums.png` });
+        check('platums saglabājas', await p.evaluate(() => Number(localStorage.getItem('dryray_side_width')) > 0));
+        await p.focus('#sideDivider'); await p.keyboard.press('ArrowRight');
+        check('bultiņa sašaurina', await side() < wide);
+        await p.dblclick('#sideDivider');
+        check('dubultklikšķis atjauno platumu', Math.abs((await side()) - from) <= 2, `${from} -> ${await side()}`);
+      } else check(`${lang}: telefonā roktura nav`, !(await p.isVisible('#sideDivider')));
       // 5. mērķis (jaunie stūru kodi): lapu uzzīmē no OpenCV vārdnīcas, kodi ņemti no targets/codes.js.
       await p.evaluate(async (pos) => {
         const { targetSet } = await import('/src/targets/codes.js');
@@ -117,6 +150,11 @@ const POS = { x: 440, y: 90, w: 380 };
       await p.waitForFunction(() => window.__one?.posts.length === 3, null, { timeout: 30000 }).catch(() => {});
       check(`${lang}: 5. mērķa kamera saglabāta`, await p.evaluate(() => JSON.parse(localStorage.getItem('dryray_settings_v1')).solo.windowPosts[0].some((x) => x.target === 4)));
       await p.waitForSelector('#postAdd', { state: 'visible' });
+      const used = await p.$eval('#postList .post select', (e) => e.value);
+      const rowsBefore = await p.locator('#postList .post').count();
+      await p.selectOption('#soloCameras select', used);
+      await p.waitForTimeout(1500);
+      check(`${lang}: par loga kameru izvēlēta papildu kamera pazūd no saraksta`, await p.locator('#postList .post').count() === rowsBefore - 1 && await p.evaluate((u) => ![...document.querySelectorAll('#postList .post select:first-child')].some((e) => e.value === u), used), JSON.stringify(await state()));
       const before = await state();
       await p.locator('#postList .post button').first().click();
       await p.waitForTimeout(800);

@@ -7,11 +7,13 @@ import { put, t } from '../i18n.js';
 import { audio } from '../audio.js';
 import { listVideoInputs } from '../camera.js';
 import { applyHomography } from '../homography.js';
+import { camGrid } from './camGrid.js';
 
 const h = (tag, cls) => Object.assign(document.createElement(tag), cls ? { className: cls } : {});
 
 export function postPicks({ getSession, onChange }) {
   let rows = [], devices = [], drawn = 0, queue = Promise.resolve();
+  const grid = camGrid();
   const shooterOf = (session) => (session?.setup.solo ? session.shooters[0] : null);
   // Saglabā tikai to, ko var atjaunot: mērķi, ierīci un tās nosaukumu (identifikators telefonā mainās).
   const save = (shooter) => onChange(shooter.posts.map((x) => ({ target: x.index, deviceId: x.camera.requestedDeviceId, label: x.camera.label || '' })));
@@ -51,10 +53,14 @@ export function postPicks({ getSession, onChange }) {
     remove.type = 'button';
     put(remove, 'solo.postsRemove');
     remove.addEventListener('click', () => { audio.click(); const index = post.index; act((s, sh) => s.removePost(sh, index)); });
+    const big = h('button', 'post-big');
+    big.type = 'button';
+    put(big, 'solo.camsBig');
+    big.addEventListener('click', () => { audio.click(); grid.show(post); });
     const view = h('canvas', 'post-view');
     view.width = 320; view.height = 180;
     const state = h('p', 'status');
-    item.append(camera, target, view, state, remove);
+    item.append(camera, target, view, state, remove, big);
     return { item, view, state, post, found: null };
   }
 
@@ -65,6 +71,7 @@ export function postPicks({ getSession, onChange }) {
     const shooter = shooterOf(session);
     rows = shooter ? shooter.posts.map((post) => row(session, shooter, post)) : [];
     el('postList').replaceChildren(...rows.map((r) => r.item));
+    grid.update(shooter);
     if (!shooter) return;
     const auto = shooter.mode === 'auto';
     el('postAdd').disabled = !auto || !freeDevices(session).length || !freeTargets(shooter).length;
@@ -76,6 +83,15 @@ export function postPicks({ getSession, onChange }) {
   function draw() {
     const shooter = shooterOf(getSession());
     drawn = shooter && rows.length ? requestAnimationFrame(draw) : 0;
+    // Kameru var noņemt arī sesija (piemēram, to izvēlas par loga kameru): tad saraksts jāzīmē no jauna.
+    if (shooter && (shooter.posts.length !== rows.length || rows.some((r) => !shooter.extras.includes(r.post) || !r.post.camera))) {
+      rows = [];
+      cancelAnimationFrame(drawn);
+      drawn = 0;
+      save(shooter);
+      render();
+      return;
+    }
     if (!shooter || el('soloSide').offsetParent === null) return;
     for (const r of rows) {
       const { video } = r.post.camera;

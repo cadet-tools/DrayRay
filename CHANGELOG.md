@@ -2,6 +2,12 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
+## [0.62.0] – 2026-12-28
+
+- Individuālajā treniņā ar vairākām kamerām lielais laukums sadalās tik daļās, cik kameru; katru var parādīt pa visu laukumu un atgriezties pie visām.
+- Sānu paneļa platumu var mainīt ar rokturi (dators); dubultklikšķis atjauno.
+- Labots: ja papildu kameru izvēlējās par loga kameru, sānu panelī palika tās vecā rinda ar melnu priekšskatu.
+
 ## [0.61.0] – 2026-12-28
 
 Testa vides apkopojums pēc Jāņa prasības; nav publicēts. Vienā versijā apvienots 0.55.1–0.60.0, arī projektora mērķis (0.59.0).

@@ -1,0 +1,129 @@
+// Lielais laukums ar vairākām kamerām: tik daļās, cik kameru, vai viena pa visu laukumu.
+// 1. daļa ir dalībnieka logs; pārējās tikai rāda kameru, tās mērķi un trāpījumus. Uztveršanu neaiztiek.
+import { TARGET_CONFIG } from '../config.js';
+import { el } from '../dom.js';
+import { put, t } from '../i18n.js';
+import { audio } from '../audio.js';
+import { applyHomography } from '../homography.js';
+
+const h = (tag, cls) => Object.assign(document.createElement(tag), cls ? { className: cls } : {});
+
+export function camGrid() {
+  let shooter = null, tiles = [], mainButton = null, drawn = 0;
+  let focus = null; // null = visas; 'main' vai papildu kameras mērķis (ExtraTarget)
+
+  function toggle(key) {
+    audio.click();
+    focus = focus === key ? null : key;
+    layout();
+  }
+
+  function button(key) {
+    const b = h('button', 'cam-focus');
+    b.type = 'button';
+    b.addEventListener('click', () => toggle(key));
+    return b;
+  }
+
+  function layout() {
+    const grid = el('shooterGrid');
+    if (focus !== null && focus !== 'main' && !tiles.some((x) => x.post === focus)) focus = null;
+    const shown = !tiles.length ? 0 : focus === null ? tiles.length + 1 : 1;
+    if (shown) grid.dataset.tiles = String(Math.min(shown, 12)); else delete grid.dataset.tiles;
+    shooter?.root.classList.toggle('tile-off', focus !== null && focus !== 'main');
+    for (const x of tiles) x.node.classList.toggle('tile-off', focus !== null && focus !== x.post);
+    for (const [b, key] of [[mainButton, 'main'], ...tiles.map((x) => [x.button, x.post])]) {
+      if (!b) continue;
+      put(b, focus === key ? 'solo.camsAll' : 'solo.camsBig');
+      b.setAttribute('aria-pressed', String(focus === key));
+    }
+  }
+
+  function tile(post) {
+    const node = h('section', 'cam-tile');
+    node.style.setProperty('--sh', shooter.color);
+    const view = h('canvas');
+    const label = h('p', 'cam-label');
+    const b = button(post);
+    node.append(view, label, b);
+    return { post, node, view, label, button: b, text: '' };
+  }
+
+  // Sauc pēc katras kameru maiņas; next = null, kad treniņa nav.
+  function update(next) {
+    const posts = next?.posts || [];
+    if (next !== shooter) focus = null;
+    shooter = next || null;
+    tiles.forEach((x) => x.node.remove());
+    mainButton?.remove();
+    mainButton = null;
+    tiles = posts.map(tile);
+    if (tiles.length) {
+      mainButton = button('main');
+      shooter.root.append(mainButton);
+      el('shooterGrid').append(...tiles.map((x) => x.node));
+      if (!drawn) drawn = requestAnimationFrame(draw);
+    }
+    layout();
+  }
+
+  // Lielais laukums ar šo kameru (poga sānu panelī).
+  function show(post) {
+    focus = post;
+    layout();
+    el('shooterGrid').scrollIntoView({ block: 'nearest' });
+  }
+
+  function dot(ctx, p, text, fill, r) {
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+    ctx.fillStyle = fill;
+    ctx.fill();
+    ctx.fillStyle = '#fff';
+    ctx.fillText(text, p.x, p.y);
+  }
+
+  function draw() {
+    drawn = tiles.length && tiles[0].node.isConnected ? requestAnimationFrame(draw) : 0;
+    for (const x of tiles) {
+      const { view, post } = x;
+      if (!view.clientWidth) continue;
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const W = Math.round(view.clientWidth * dpr), H = Math.round(view.clientHeight * dpr);
+      if (view.width !== W || view.height !== H) { view.width = W; view.height = H; }
+      const ctx = view.getContext('2d');
+      ctx.clearRect(0, 0, W, H);
+      const { camera, Hinv } = post;
+      const vw = camera.video.videoWidth, vh = camera.video.videoHeight;
+      // Viss kameras kadrs, bez apgriešanas: redz arī, cik tālu mērķis ir no malas.
+      if (camera.ready && vw && vh) {
+        const k = Math.min(W / vw, H / vh), w = vw * k, hh = vh * k, left = (W - w) / 2, top = (H - hh) / 2;
+        ctx.drawImage(camera.video, left, top, w, hh);
+        if (Hinv) {
+          const at = (u, v) => { const p = applyHomography(Hinv, u, v); return { x: left + p.x * w, y: top + p.y * hh }; };
+          const A = TARGET_CONFIG.targetAspect;
+          ctx.beginPath();
+          [[0, 0], [1, 0], [1, A], [0, A]].forEach(([u, v], i) => {
+            const p = at(u, v);
+            if (i) ctx.lineTo(p.x, p.y); else ctx.moveTo(p.x, p.y);
+          });
+          ctx.closePath();
+          ctx.lineWidth = 2 * dpr;
+          ctx.strokeStyle = shooter.color;
+          ctx.stroke();
+          const r = 9 * dpr;
+          ctx.font = `700 ${Math.round(11 * dpr)}px Inter, sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          shooter.prepShots.forEach((s, i) => { if (s.target === post.index + 1) dot(ctx, at(s.u, s.v), String(i + 1), 'rgba(255,176,32,.85)', r); });
+          shooter.shots.forEach((s, i) => { if (s.target === post.index + 1) dot(ctx, at(s.u, s.v), String(i + 1), s.score ? 'rgba(31,155,255,.92)' : 'rgba(255,107,53,.92)', r); });
+        }
+      }
+      const state = camera.error || (Hinv ? 'solo.postsFound' : 'solo.postsSearching');
+      const text = `${t('target.n', { n: post.index + 1 })} · ${t(state, { n: post.index + 1 })}`;
+      if (text !== x.text) { x.text = text; x.label.textContent = text; }
+    }
+  }
+
+  return { update, show };
+}
