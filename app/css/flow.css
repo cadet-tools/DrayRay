@@ -1575,6 +1575,8 @@ dialog.lesson-zoom[open]{box-sizing:border-box;position:fixed;inset:0;margin:0;w
 #app:not([data-view=start]) .cam-add{display:none}
 /* Daudz logu: pogas mazākas, lai neaizsedz attēlu. */
 #shooterGrid:is([data-tiles="5"],[data-tiles="6"],[data-tiles="7"],[data-tiles="8"],[data-tiles="9"],[data-tiles="10"],[data-tiles="11"],[data-tiles="12"]) :is(.cam-focus,.cam-add){font-size:12px;min-height:32px;padding:4px 8px}
+/* Mazā logā galvenes pogas ir augšā pa labi, kameru pogas zem tām, lai nepārklātos. */
+@media (min-width:901px){#shooterGrid:is([data-tiles="5"],[data-tiles="6"],[data-tiles="7"],[data-tiles="8"],[data-tiles="9"],[data-tiles="10"],[data-tiles="11"],[data-tiles="12"]) .shooter .cam-actions{top:54px}}
 #shooterGrid .shooter{position:relative}
 .post .post-big{grid-column:1/-1}
 @media (orientation:portrait){#shooterGrid[data-tiles]{grid-template-columns:minmax(0,1fr)}}
