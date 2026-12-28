@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T13:34:23Z",
+ "updated": "2026-12-28T13:35:51Z",
  "versions": {
   "public": "0.49.2",
   "publicNote": "demonstrācija ar imitētu kameru",
@@ -7,9 +7,8 @@
   "testNote": "īsta kamera, gaida tavu pārbaudi"
  },
  "now": [
-  "Trāpījumu tveršana: tuvināšana logā un sava lāzera krāsa katram (pilnā pārbaude).",
-  "Studio pirmā daļa (mērķu sagatavošana) un vairākas kameras: plāns apstiprināts, darbs jāsāk.",
-  "Šī lapa."
+  "Paralēli notiek: tveršana (tuvināšana, lāzera krāsas), «?» skaidrojumi, vingrinājumu un mērķu bibliotēkas pārnešana, projektors, Studio, vairākas kameras.",
+  "Šīs lapas ielikšana testa vidē."
  ],
  "ask": [
   "Pārbaudi 0.52.0 testa vidē (trāpījumi ap mērķi, zonas, vairāki mērķi) un pasaki, vai der.",
@@ -17,11 +16,8 @@
   "Kad būs laiks: Google OAuth klients (04. posms), publiskā versija ar īstu kameru, licences un juridiskā puse."
  ],
  "next": [
-  "Tuvināšana un lāzera krāsas testa vidē (ar tavu atļauju)",
-  "Studio: mērķu sagatavošanas rīks (līdz 12 mērķiem) paralēli pārējam",
-  "Telefona kadru rādītājs, trāpījumu glabāšana telefonā, «?» skaidrojumi",
-  "Vingrinājumi, dueļi un mērķu bibliotēka jaunajā dizainā",
-  "Projektora mērķis",
+  "Katra gatavā daļa testa vidē pa vienai, ar tavu pārbaudi",
+  "Telefona kadru rādītājs un trāpījumu glabāšana telefonā",
   "Darbs bez interneta"
  ],
  "phases": [
@@ -348,30 +344,34 @@
    "goal": "Spēles, taktiskie un precizitātes uzdevumi, drukājami mērķi un animēti mērķi.",
    "items": [
     {
-     "s": "built",
+     "s": "doing",
      "t": "Individuālie veidi un seši dueļi",
      "d": "12-25",
-     "n": "Zarā, vēl jāpārnes jaunajā dizainā; nākamais pēc trāpījumiem ap mērķi"
+     "n": "Pārnešana jaunajā dizainā, paralēli"
     },
     {
-     "s": "built",
+     "s": "doing",
      "t": "Taktiskie vingrinājumi ar laiku un signālu",
-     "d": "12-25"
+     "d": "12-25",
+     "n": "Pārnešana jaunajā dizainā, paralēli"
     },
     {
-     "s": "built",
+     "s": "doing",
      "t": "Jauni mērķi: silueti, ķīlnieks, galva, figūras ar cipariem, punkti 1–10, sektoru disks, vadības lapa",
-     "d": "12-25"
+     "d": "12-25",
+     "n": "Pārnešana jaunajā dizainā, paralēli"
     },
     {
-     "s": "built",
+     "s": "doing",
      "t": "Mērķu bibliotēka, komplekti pa 4 ar logo, drukāšana pēc vingrinājuma",
-     "d": "12-25"
+     "d": "12-25",
+     "n": "Pārnešana jaunajā dizainā, paralēli"
     },
     {
-     "s": "built",
+     "s": "doing",
      "t": "Vingrinājumi arī individuālajā profilā",
-     "d": "12-25"
+     "d": "12-25",
+     "n": "Pārnešana jaunajā dizainā, paralēli"
     },
     {
      "s": "todo",
@@ -379,10 +379,10 @@
      "d": "12-25"
     },
     {
-     "s": "built",
+     "s": "doing",
      "t": "Projektora mērķis (duelējošais koks) jaunā logā, kalibrācija bez stūra kodiem",
      "d": "12-25",
-     "n": "Zarā; ar īstu projektoru nav pārbaudīts; pārnes pēc bibliotēkas"
+     "n": "Pārnešana jaunajā dizainā, paralēli"
     },
     {
      "s": "todo",
@@ -404,10 +404,10 @@
      "n": "28.12."
     },
     {
-     "s": "todo",
+     "s": "doing",
      "t": "Vairākas kameras individuālajā un vadītāja režīmā, vingrinājumi pa kamerām",
      "d": "12-28",
-     "n": "Telefoni un USB kameras"
+     "n": "Telefoni un USB kameras; paralēli"
     },
     {
      "s": "todo",
@@ -443,14 +443,16 @@
      "d": "12-23"
     },
     {
-     "s": "todo",
+     "s": "doing",
      "t": "Studio sāk būvēt jau tagad, paralēli pārējam",
-     "d": "12-28"
+     "d": "12-28",
+     "n": "Sākts paralēli 28.12."
     },
     {
-     "s": "todo",
+     "s": "doing",
      "t": "Pirmais Studio rīks: izvēlies mērķi un skaitu, sagatavo drukāšanai ar dažādiem stūru kodiem (nevis vienkārši «drukāt visu»)",
-     "d": "12-28"
+     "d": "12-28",
+     "n": "Sākts paralēli 28.12."
     },
     {
      "s": "todo",
@@ -625,10 +627,10 @@
    "goal": "Attiecas uz visiem posmiem.",
    "items": [
     {
-     "s": "todo",
+     "s": "doing",
      "t": "Īsi «?» skaidrojumi pie izvēlēm visā rīkā (kā Dropbox)",
      "d": "12-28",
-     "n": "Rindā pēc tuvināšanas un krāsām"
+     "n": "Sākts paralēli 28.12."
     },
     {
      "s": "pub",
@@ -675,7 +677,7 @@
  "log": [
   [
    "12-28",
-   "0.50.0–0.52.0 testa vidē: trāpījumi ap mērķi, zonas, vairāki mērķi. Apstiprināts vairāku kameru plāns; Studio sāk būvēt paralēli."
+   "0.50.0–0.52.0 testa vidē: trāpījumi ap mērķi, zonas, vairāki mērķi. Apstiprināts vairāku kameru plāns; Studio sāk būvēt paralēli. Darbi sākti paralēli."
   ],
   [
    "12-28",
