@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T18:22:17Z",
+ "updated": "2026-12-28T18:23:33Z",
  "versions": {
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
@@ -1336,16 +1336,17 @@
      ]
     },
     {
-     "s": "test",
+     "s": "ok",
      "t": "Projektora mērķis (duelējošais koks) jaunā logā, kalibrācija bez stūra kodiem",
      "d": "12-25",
-     "n": "Testa vidē 0.61.0; pārbaudīts tikai ar imitāciju",
+     "n": "Provizoriski darbojas (tava pārbaude 28.12.); iespējami vēlāki uzlabojumi",
      "id": "05-07",
-     "st": "approval",
+     "st": "ok",
      "facts": {
       "built": true,
       "auto": true,
-      "test": true
+      "test": true,
+      "ok": true
      },
      "agent": "Claude",
      "ver": "0.59.0",
@@ -1357,6 +1358,10 @@
       [
        "2026-12-28T16:27:05Z",
        "approval"
+      ],
+      [
+       "2026-12-28T18:23:33Z",
+       "ok"
       ]
      ]
     },
@@ -2389,6 +2394,10 @@
  "log": [
   [
    "12-28",
+   "Tu praktiski pārbaudīji projektora mērķi: logs, kalibrācija un trāpījumi provizoriski darbojas; iespējami uzlabojumi."
+  ],
+  [
+   "12-28",
    "Tu praktiski pārbaudīji ar īstu lāzeri un mērķi: trāpījumi tiek tverti. Tas neattiecas uz citām funkcijām."
   ],
   [
@@ -2730,8 +2739,8 @@
    "ver": "0.59.0",
    "started": "2026-12-25",
    "last": "2026-12-28T16:27:05Z",
-   "status": "approval",
-   "blockers": "Gaida tavu pārbaudi",
+   "status": "ok",
+   "blockers": "Iespējami vēlāki uzlabojumi",
    "resume": "",
    "items": [
     "05-07"
@@ -3007,8 +3016,8 @@
     },
     {
      "t": "Projektora mērķis ar īstu projektoru",
-     "result": "none",
-     "note": "",
+     "result": "ok",
+     "note": "Provizoriski. Tavi vārdi 28.12.: «projektora logs un kalibrācija strādā pirmšķietami un trāpijumus arī ķer iespējams vajadzēs uzlabot kautko bet vispārināti darbojas»",
      "todo": "Atver «Projektora mērķis», kalibrē un izšauj piecus šāvienus",
      "expect": "Kalibrācija izdodas, punkti sakrīt ar trāpījumu"
     },
