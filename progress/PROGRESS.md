@@ -1,16 +1,16 @@
 # DRYRAY progress un plāns
 
-Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-28T17:57:04Z.
+Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-28T18:10:32Z.
 
-Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.61.0 (viss gaidošais vienā; gaida tavu pārbaudi). Izvietošanā: nekas.
+Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.61.1 (0.61.0 un tuvināšanas pogas pārcelšana; gaida tavu pārbaudi). Izvietošanā: nekas.
 
 ## Progress pēc prasību skaita
 
-- Uzbūvēts: 69/106 (65%), kods vai darbs ir gatavs
-- Automātiski pārbaudīts: 60/97 (62%), ar imitētu kameru
-- Testa vidē: 51/91 (56%), ir vai ir bijis testa vidē
-- Praktiski aprobēts: 8/97 (8%), Jānis, ar īstām ierīcēm
-- Publicēts: 38/106 (36%), publiskajā vidē vai galvenajā versijā
+- Uzbūvēts: 70/107 (65%), kods vai darbs ir gatavs
+- Automātiski pārbaudīts: 61/98 (62%), ar imitētu kameru
+- Testa vidē: 52/92 (57%), ir vai ir bijis testa vidē
+- Praktiski aprobēts: 8/98 (8%), Jānis, ar īstām ierīcēm
+- Publicēts: 38/107 (36%), publiskajā vidē vai galvenajā versijā
 
 Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. Tas nav darba stundu vai termiņa mērs.
 
@@ -60,8 +60,26 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 
 ## Gaida Jāņa pārbaudi
 
-- Pārbaudi 0.61.0 testa vidē (saraksts sadaļā «Aprobācija») un pasaki, kas der un kas ne.
+- Pārbaudi 0.61.1 testa vidē (saraksts sadaļā «Aprobācija») un pasaki, kas der un kas ne.
 - Fiziskie testi: notiek; vēl jāpārbauda ar global shutter kameru un IR lāzeru (arī projektors).
+
+## Aprobācija 0.61.1 (izvietota 2026-12-28T18:00:00Z)
+
+- Iekļauts: Tuvināšanas poga pārcelta uz loga augšējo pogu rindu; pārējais kā 0.61.0
+- Atkārtotās pārbaudes: 0.61.0 pārbaudes veic šajā versijā
+- Kā pārbaudīt: Atver testa vidi un ej cauri sarakstam ar īstu kameru un lāzeru.
+- Jāņa gala apstiprinājums: nav
+- Aprobācijas tabula: https://claude.ai/artifact/KJtmr57whX532Jo83xP3J7
+- Kameras skata spoguļošana · Nav pārbaudīts
+- Tuvināšana ar «nemainīt loga izmēru»; poga loga augšējā rindā · Nav pārbaudīts
+- Zonas rokturi un laukumi testa režīmā · Nav pārbaudīts
+- «?» skaidrojumi · Nav pārbaudīts
+- Vairākas kameras vienai personai, līdz 12 mērķiem · Nav pārbaudīts
+- Vingrinājumi, dueļi un mērķu bibliotēka · Nav pārbaudīts
+- Studio: mērķu sagatavošana un druka uz papīra · Nav pārbaudīts
+- Projektora mērķis ar īstu projektoru · Nav pārbaudīts
+- Progresa lapa telefonā un datorā · Nav pārbaudīts
+- Prasības: 00-07, 05-01, 05-02, 05-03, 05-04, 05-05, 05-07, 06-06, 07-02, 07-03, 07-04, 07-05, 07-06, K-01, K-11, T-14, T-16
 
 ## Aprobācija 0.61.0 (izvietota 2026-12-28T16:26:00Z)
 
@@ -128,7 +146,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 
 ## Tagad notiek
 
-- 0.61.0 ir testa vidē un gaida tavu pārbaudi. Nākamajā versijā: 10 s atskaite tveršanas laukumam.
+- 0.61.1 ir testa vidē un gaida tavu pārbaudi. Nākamajā versijā: 10 s atskaite tveršanas laukumam.
 
 ## Nākamais
 
@@ -184,6 +202,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 - T-13 [Plānots] Telefons īsi glabā trāpījumus, līdz dators apstiprina · Claude · 12-28 · Atrasts: ar maz kadriem īsi uzliesmojumi nepienāk (25 no 30 pazuda) · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - T-14 [Gaida Jāņa aprobāciju] Tuvināšanas lodziņā izvēle «nemainīt loga izmēru, mainīt skatu» · Claude · 12-28 · Testa vidē 0.61.0; pārbaudīts tikai ar imitāciju · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
 - T-15 [Plānots] 10 sekunžu atskaite tveršanas laukumam · Claude · 12-28 · Plānots nākamajā versijā pēc 0.61.0 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- T-16 [Gaida Jāņa aprobāciju] Tuvināšanas poga loga augšējā pogu rindā, nevis kameras attēla vidū · Claude · 0.61.1 · 12-28 · Testa vidē 0.61.1; pārbaudīts tikai ar imitāciju · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
 
 ## 03 · Savienojums, dalībnieku telefoni un nodarbības gaita
 
@@ -300,6 +319,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 
 ## Versiju vēsture
 
+- 0.61.1 · 2026-12-28 · Tuvināšanas poga pārcelta no kameras attēla vidus uz loga augšējo pogu rindu · Claude · commit ef42eec · https://github.com/cadet-tools/DrayRay/pull/34 · pārbaudes: Automātiski ar imitāciju · Testa vidē · aprobācija: Nav pārbaudīts · nav publicēta
 - 0.62.0 · 2026-12-28 · Lielais laukums sadalās pa kamerām, maināms sānu paneļa platums, salabota vecās kameras rinda · Claude · commit 920aa13 · pārbaudes: Saistītās grupas (imitēta kamera), ne pilnais komplekts · Zarā, nav testa vidē · aprobācija: Nav pierakstīta · nav publicēta
 - 0.61.0 · 2026-12-28 · Apvienots 0.55.1–0.60.0: tveršana, spoguļošana, „?”, vairākas kameras, vingrinājumi un bibliotēka, Studio, projektora mērķis, progresa lapa · Claude · commit 1330c8a · https://github.com/cadet-tools/DrayRay/pull/34 · pārbaudes: GitHub pilnais komplekts izturēts (imitēta kamera) · Testa vidē · aprobācija: Nav pārbaudīts · nav publicēta
 - 0.60.0 · 2026-12-28 · DRYRAY Studio (poga augšējā joslā un izvēlnē): mērķu sagatavošana. Izvēlas mērķi (9 lapas) un daudzumu, vairākus mērķus vienā drukā, sākuma numuru; priekšskatījums un druka. Viena mērķa līdz 12 gabaliem; poga „Drukāt visu bibliotēku” ar izvēli, cik no katra. · Claude · commit f0d7d24 · pārbaudes: Nav pierakstīts atsevišķi · Testa vidē (kā daļa no 0.61.0) · aprobācija: Nav pierakstīta · nav publicēta
@@ -388,6 +408,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 
 ## Kas noticis
 
+- 12-28: 0.61.1 testa vidē: tuvināšanas poga loga augšējā pogu rindā. Vēl neesi apstiprinājis, nav publicēts.
 - 12-28: 0.62.0 uzbūvēts zarā: kameras lielajā logā un maināms paneļu platums. Testa vidē vēl nav.
 - 12-28: 0.61.0 testa vidē: apvienots viss gaidošais (0.55.1–0.60.0) un jaunā progresa lapa. Pārbaudīts tikai ar imitāciju, vēl neesi apstiprinājis, nav publicēts.
 - 12-28: Progresa lapa papildināta par projekta vadības centru; visas 103 agrākās prasības saglabātas. Testa vidē nonāks ar 0.61.0.
