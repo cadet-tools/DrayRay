@@ -1,6 +1,6 @@
 # DRYRAY progress un plāns
 
-Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-28T14:08:01Z.
+Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-28T14:10:20Z.
 
 Publiskā vide: 0.49.2 (demonstrācija ar imitētu kameru). Testa vide: 0.55.0 (īsta kamera, gaida tavu pārbaudi).
 
@@ -8,6 +8,7 @@ Publiskā vide: 0.49.2 (demonstrācija ar imitētu kameru). Testa vide: 0.55.0 (
 
 ## Gaida Jāņa lēmumu
 
+- Vai likt testa vidē 0.58.0 («?» skaidrojumi pie izvēlēm)?
 - Vai likt testa vidē 0.60.0 (Studio mērķu sagatavošanas rīks)?
 - Vēlāk (10. un 12. posms): cenas, licences veids, juridiskā persona un rekvizīti (tu izlēmi atlikt).
 
@@ -18,7 +19,7 @@ Publiskā vide: 0.49.2 (demonstrācija ar imitētu kameru). Testa vide: 0.55.0 (
 
 ## Tagad notiek
 
-- Paralēli notiek: «?» skaidrojumi, vingrinājumu un mērķu bibliotēkas pārnešana, projektors, Studio, vairākas kameras.
+- Paralēli notiek: vingrinājumu un mērķu bibliotēkas pārnešana, projektors, Studio, vairākas kameras.
 
 ## Nākamais
 
@@ -170,7 +171,7 @@ Publiskā vide: 0.49.2 (demonstrācija ar imitētu kameru). Testa vide: 0.55.0 (
 
 ## K · Caurviju prasības
 
-- [top tagad] Īsi «?» skaidrojumi pie izvēlēm visā rīkā (kā Dropbox) (12-28) · Sākts paralēli 28.12.
+- [uzbūvēts, nav testa vidē] Īsi «?» skaidrojumi pie izvēlēm visā rīkā (kā Dropbox) (12-28) · 0.58.0 zarā; testa vidē ar tavu atļauju
 - [publicēts, nav praktiski apstiprināts] Vienots dizains, pārbaude telefonā un datorā pirms nodošanas tev (12-26) · Spēkā katrai versijai
 - [testa vidē] Šī progresa un plāna lapa, atjaunota ar katru ideju (12-28)
 - [publicēts, nav praktiski apstiprināts] Dokumentācijas sakārtošana: posmu tabula, zari un nodošana atbilst šodienas stāvoklim (12-28) · PR 31, galvenajā versijā
