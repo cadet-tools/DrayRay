@@ -175,7 +175,7 @@ div.ex-card.selected{border:3px solid var(--ink)}
 
 /* Starts (maketis 10) */
 #app[data-view=start]{grid-template:"bar bar" auto "grid side" minmax(0,1fr) "status side" auto / minmax(0,1.1fr) minmax(280px,.9fr);column-gap:24px}
-#app[data-view=start] #soloSide{grid-area:side;display:flex;flex-direction:column;justify-content:center;gap:14px;min-height:0;overflow-y:auto}
+#app[data-view=start] #soloSide{grid-area:side;display:flex;flex-direction:column;justify-content:safe center;gap:14px;min-height:0;overflow-y:auto}
 #app[data-view=start] #shooterGrid{--row:minmax(220px,1fr)}
 #app:is([data-view=start],[data-view=train]) .shooter:not(:fullscreen){border-width:1px}
 #app:is([data-view=start],[data-view=train]) .shooter:not(:fullscreen) .shooter-body{grid-template:"head" auto "view" minmax(0,1fr) / minmax(0,1fr)}
@@ -1510,3 +1510,10 @@ dialog.lesson-zoom[open]{box-sizing:border-box;position:fixed;inset:0;margin:0;w
   .shooter-head{gap:4px}
   .shooter:not(:fullscreen) .shooter-head button.icon{width:36px;min-width:36px}
 }
+
+/* Vairāki mērķi vienai personai: ķeksis un mērķu numuri. */
+.multi-box{display:grid;gap:8px}
+.multi-targets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.multi-targets button,.multi-count button{min-width:0;min-height:44px}
+.multi-count{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.multi-box .hint,.around .multi-hint{margin:0}

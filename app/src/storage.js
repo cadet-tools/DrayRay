@@ -39,6 +39,8 @@ function cleanAreas(s) {
     windowView: cleanList(s.windowView, flag),
     windowMasksOn: cleanList(s.windowMasksOn, flag),
     windowZones: cleanList(s.windowZones, (v) => cleanShape(v)),
+    windowPerTarget: cleanList(s.windowPerTarget, flag),
+    windowExtra: cleanList(s.windowExtra, (v) => (Array.isArray(v) ? v.slice(0, 3).filter((x) => int(x, 0, 3) !== undefined) : undefined)),
     windowMasks: cleanList(s.windowMasks, (v) => (Array.isArray(v) ? v.slice(0, MASKS_MAX).map(cleanShape).filter(Boolean) : undefined))
   });
 }

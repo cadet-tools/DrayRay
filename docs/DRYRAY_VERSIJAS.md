@@ -2,7 +2,11 @@
 
 ## Aktīvā versija
 
-**0.51.0** (zarā). Publiskajā vidē un `main`: 0.49.2.
+**0.52.0** (zarā). Testa vidē: 0.51.0. Publiskajā vidē un `main`: 0.49.2.
+
+## 0.52.0
+
+**0.52.0** Vairāki mērķi vienai personai; individuālā treniņa izslēgtie laukumi un izvēļu saglabāšana.
 
 ## 0.51.0
 

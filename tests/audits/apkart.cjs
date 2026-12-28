@@ -232,6 +232,51 @@ const view = (p) => p.evaluate(() => [...window.__sh][0].viewSrc);
       check('bez JS kļūdām (individuāli)', !q.errs.length, q.errs.join());
     }
 
+    // Viena persona, divi mērķi vienā kamerā.
+    p = await open(b);
+    await p.evaluate(async (u) => window.__sim.load(u, [{ x: 150, y: 120, w: 280 }, { x: 850, y: 120, w: 280 }]), L.sheets.slice(0, 2));
+    await p.waitForTimeout(800);
+    await p.evaluate(() => { document.querySelector('.shooter .multi-check input').click(); document.querySelector('.shooter .multi-box [data-t="1"]').click(); });
+    await p.waitForTimeout(1200);
+    const one = () => p.evaluate(() => { const s = [...window.__sh][0]; return { extras: s.extras.map((x) => [x.index, !!x.H]), shots: s.shots.map((q) => ({ score: q.score, target: q.target, u: +q.u.toFixed(1) })), full: s.fullView }; });
+    check('ķeksis un izvēle: otrs mērķis noteikts, skats pilns', JSON.stringify((await one()).extras) === '[[1,true]]' && (await one()).full, JSON.stringify(await one()));
+    await live(p);
+    await shot(p, 105, 148.5, RED, 0);
+    await shot(p, 105, 148.5, RED, 1);
+    let got = (await one()).shots;
+    check('abos mērķos centrs ir 10, ar mērķa numuru', got.length === 2 && got.every((q) => q.score === 10) && got[0].target === 1 && got[1].target === 2, JSON.stringify(got));
+    await p.screenshot({ path: 'shots/apkart_vairaki.png' });
+    await p.evaluate(() => document.querySelector('#stopAllBtn')?.click());
+    await p.waitForTimeout(600);
+    await p.evaluate(() => { document.querySelector('#aroundSet [data-around=on]').click(); });
+    await p.evaluate(() => document.querySelector('#restartAllBtn')?.click());
+    await p.waitForTimeout(400);
+    if (await p.$('#confirmDlg[open]')) await p.click('#confirmOk');
+    await p.waitForTimeout(1200);
+    await live(p);
+    await shot(p, 105, 148.5, RED, 1);
+    await shot(p, 330, 150, RED, 0);
+    got = (await one()).shots;
+    check('ar tveršanu: otrā mērķī viens šāviens (ne divi), starp mērķiem garām', got.length === 2 && got[0].score === 10 && got[0].target === 2 && !got[1].score, JSON.stringify(got));
+    // Sērija katrā mērķī: 2 mērķi × 1 šāviens; otrs šāviens tajā pašā mērķī vairs neskaitās.
+    await p.evaluate(() => document.querySelector('#stopAllBtn')?.click());
+    await p.waitForTimeout(600);
+    await p.evaluate(() => document.querySelector('#restartAllBtn')?.click());
+    await p.waitForTimeout(400);
+    if (await p.$('#confirmDlg[open]')) await p.click('#confirmOk');
+    await p.waitForFunction(() => ![...window.__sh][0].isActive);
+    await p.evaluate(() => { document.querySelector('.shooter .multi-box [data-per="1"]').click(); [...window.__sh][0].shotCount = 1; });
+    await p.waitForTimeout(1200);
+    check('sērija katrā mērķī: kopējais garums ir reiz mērķu skaits', await p.evaluate(() => [...window.__sh][0].shotCount) === 2, await p.evaluate(() => { const s = [...window.__sh][0]; return JSON.stringify([s.shotCount, s.perTarget, s._perSeries, s.extras.length, s.state, document.querySelectorAll('.shooter').length, window.__sh.size]); }));
+    await live(p);
+    await shot(p, 105, 148.5, RED, 0);
+    await shot(p, 140, 148.5, RED, 0);
+    check('pilnā mērķī vairs neskaita', (await one()).shots.length === 1, JSON.stringify((await one()).shots));
+    await shot(p, 105, 148.5, RED, 1);
+    await p.waitForTimeout(400);
+    check('sērija beidzas, kad pilni visi mērķi', await p.evaluate(() => [...window.__sh][0].state === 'done') && (await one()).shots.length === 2, JSON.stringify((await one()).shots));
+    check('bez JS kļūdām (vairāki mērķi)', !p.errs.length, p.errs.join());
+
     p = await open(b, { around: true, prof: 'ir' });
     // Zināmā kļūda K2: bez manuālas ekspozīcijas IR punktus neieskaita ar noklusējuma 80 %.
     await p.evaluate(() => { const e = document.querySelector('#exposure'); e.value = 100; e.dispatchEvent(new Event('input')); });

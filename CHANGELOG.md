@@ -2,6 +2,13 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
+## [0.52.0] – 2026-12-28
+
+Nav publicēta. Pārbaudīts tikai ar imitētu kameru.
+
+- Ķeksis „Vienai personai vairāki mērķi” mērķa loga iestatījumos un individuālā treniņa sānu panelī; atlasa lapas 1–4, ko lietot. Tām jābūt vienas kameras attēlā, noteikšana automātiska. Sērijas šāvienus skaita kopā, katram šāvienam paliek mērķa numurs.
+- Individuālajā treniņā izslēgto laukumu slēdzis un poga sānu panelī; tur tveršanas, skata, zonas un laukumu izvēles saglabājas.
+
 ## [0.51.0] – 2026-12-28
 
 Nav publicēta. Pārbaudīts tikai ar imitētu kameru.

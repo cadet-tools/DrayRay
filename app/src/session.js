@@ -92,6 +92,9 @@ export class Session {
       s.viewOwn = this.setup.windowView?.[i] ?? null;
       s.zoneLimit = this.setup.windowZones?.[i] ?? null;
       s.masks = this.setup.windowMasks?.[i] ?? [];
+      s.perTarget = this.setup.windowPerTarget?.[i] === true;
+      if (this.setup.windowExtra?.[i]?.length) s.setExtras(this.setup.windowExtra[i]);
+      if (this.setup.solo) s.addMultiBox(el('soloMulti'));
       s.masksOwn = this.setup.windowMasksOn?.[i] ?? null;
       s.refreshAround();
     });
@@ -318,7 +321,7 @@ export class Session {
       });
       if (this.setup.blockedBy) shooter.blockedBy = () => this.setup.blockedBy(shooter);
       shooter.onWindowChoice = (key, value) => { this.setup.onWindow?.(i, key, value); this._markTargets(); };
-      shooter.targetOwner = (index) => this.shooters.find((s) => s !== shooter && s.targetIndex === index) || null;
+      shooter.targetOwner = (index) => this.shooters.find((s) => s !== shooter && s.holds(index)) || null;
       shooter.sharesArea = () => this._sharesArea(shooter);
       const mode = this.setup.windowModes?.[i];
       if (mode && mode !== shooter.mode) shooter.toggleMode();
@@ -375,7 +378,7 @@ export class Session {
       const next = TARGET_CONFIG.targets.findIndex((_, i) => {
         if (i === s.targetIndex || !sees(s, i, 4)) return false;
         const owner = s.targetOwner(i);
-        return !owner || (free(owner) && !sees(owner, i, 2));
+        return !s.extras.some((x) => x.index === i) && (!owner || (owner.targetIndex === i && free(owner) && !sees(owner, i, 2)));
       });
       if (next < 0) continue;
       const owner = s.targetOwner(next);

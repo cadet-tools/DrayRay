@@ -31,7 +31,9 @@ export class AroundEngine extends HitEngine {
     const inner = targetRegion(geometry, 1.12), zone = geometry.zone || FULL;
     return (x >= inner.x0 && x <= inner.x1 && y >= inner.y0 && y <= inner.y1)
       || x < zone.x0 || x > zone.x1 || y < zone.y0 || y > zone.y1
-      || (!!geometry.shape && !inside(geometry.shape, x, y));
+      || (!!geometry.shape && !inside(geometry.shape, x, y))
+      // Tās pašas personas pārējie mērķi: tur strādā to HitEngine.
+      || !!geometry.holes?.some((r) => x >= r.x0 && x <= r.x1 && y >= r.y0 && y <= r.y1);
   }
 
   _regionGrid(frame, geometry) {

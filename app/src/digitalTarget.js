@@ -86,15 +86,15 @@ export function drawShotTraces(ctx, shots, toPx, options = {}) {
     ctx.globalAlpha = highlightIndex >= 0 && !hi ? 0.15 : 1;
     const miss = !shot.score;
     const col = _traceColors(hi, miss);
-    const start = toPx(trace[0].u, trace[0].v);
-    const end = toPx(trace[trace.length - 1].u, trace[trace.length - 1].v);
+    const start = toPx(trace[0].u, trace[0].v, shot);
+    const end = toPx(trace[trace.length - 1].u, trace[trace.length - 1].v, shot);
 
     if (trace.length >= 2) {
       ctx.strokeStyle = col.glow;
       ctx.lineWidth = hi ? 9 : 7;
       ctx.beginPath();
       trace.forEach((pt, j) => {
-        const p = toPx(pt.u, pt.v);
+        const p = toPx(pt.u, pt.v, shot);
         if (j) ctx.lineTo(p.x, p.y);
         else ctx.moveTo(p.x, p.y);
       });
@@ -104,7 +104,7 @@ export function drawShotTraces(ctx, shots, toPx, options = {}) {
       ctx.lineWidth = hi ? 4 : 3;
       ctx.beginPath();
       trace.forEach((pt, j) => {
-        const p = toPx(pt.u, pt.v);
+        const p = toPx(pt.u, pt.v, shot);
         if (j) ctx.lineTo(p.x, p.y);
         else ctx.moveTo(p.x, p.y);
       });
