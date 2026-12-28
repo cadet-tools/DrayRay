@@ -742,8 +742,12 @@ export class Shooter {
     this.render();
   }
 
+  // Sauc katrā kadrā, tāpēc DOM raksta tikai tad, kad kas tiešām mainījies.
   _labelAround() {
     const on = this.captureAround;
+    const state = [on, this.masksOn, !!this.zoneLimit, this.masks?.length || 0, !this.H || !this.camera.ready || this.isActive].join();
+    if (this._aroundShown === state) return;
+    this._aroundShown = state;
     put(this.aroundBtn, on ? 'set.aroundOn' : 'set.aroundOff');
     this.aroundBtn.classList.toggle('on', on);
     this.aroundBtn.setAttribute('aria-pressed', String(on));
@@ -1601,8 +1605,10 @@ export class Shooter {
 
   // Vairāki mērķi vienā kamerā: pārējo šāvēju daļa ir aptumšota.
   _drawZone(ctx) {
+    const zone = this._zone();
+    // Visa kadra zonu bez maiņas iespējas nav ko zīmēt; šaušanas laikā kadru tas netērē.
+    if (!zone || (!this.zoneLimit && zone.x0 <= 0 && zone.y0 <= 0 && zone.x1 >= 1 && zone.y1 >= 1)) return;
     const shape = this._shape();
-    if (!shape) return;
     const d = this.viewDst;
     ctx.save();
     ctx.beginPath();

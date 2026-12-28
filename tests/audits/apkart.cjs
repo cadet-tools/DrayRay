@@ -5,8 +5,11 @@ const port = process.argv[2] || 8111;
 const check = (name, ok, extra = '') => console.log(`${ok ? 'OK' : 'KĻŪDA'} ${name}${extra ? `: ${extra}` : ''}`);
 const RED = '#ff2a2a';
 
+let last = null;
 async function open(b, { around, prof, two, vp } = {}) {
-  const c = await L.ctx(b, vp);
+  // Iepriekšējo lapu aizver: tās kameras cikls lēnā datorā atņemtu kadrus nākamajai pārbaudei.
+  await last?.close();
+  const c = last = await L.ctx(b, vp);
   const p = await c.newPage();
   p.errs = []; p.on('pageerror', (e) => p.errs.push(e.message));
   await p.goto(`http://127.0.0.1:${port}/#/iestatijumi`);
