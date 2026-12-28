@@ -425,7 +425,7 @@ html.phone #app[data-view=group] .shooter:not(:fullscreen) .shooter-head{gap:6px
 html.phone #app[data-view=group] .shooter:not(:fullscreen) .badge{width:28px;height:28px;font-size:18px}
 html.phone #app[data-view=group] .shooter:not(:fullscreen) .who .name{display:none}
 html.phone #app[data-view=group] .shooter:not(:fullscreen) .phase{font-size:12px;white-space:nowrap;max-width:96px;overflow:hidden;text-overflow:ellipsis}
-html.phone #app[data-view=group] .shooter:not(:fullscreen) :is(.details-toggle,.fullscreen-toggle,.shot-strip,.shot-catalog,.shot-edit,.light-hud,.stat:nth-child(n+4)){display:none}
+html.phone #app[data-view=group] .shooter:not(:fullscreen) :is(.details-toggle,.view-toggle,.fullscreen-toggle,.shot-strip,.shot-catalog,.shot-edit,.light-hud,.stat:nth-child(n+4)){display:none}
 html.phone #app[data-view=group] .shooter:not(:fullscreen) .view-target{height:auto;min-height:0}
 html.phone #app[data-view=group] .shooter:not(:fullscreen) .side{grid-area:side;display:flex;flex-direction:row;justify-content:flex-end;align-items:center;gap:8px;min-width:0;min-height:0;overflow:hidden}
 html.phone #app[data-view=group] .shooter:not(:fullscreen) .scoreboard{display:flex;flex-wrap:nowrap;align-items:flex-end;gap:10px;margin:0}
@@ -1501,3 +1501,12 @@ dialog.lesson-zoom[open]{box-sizing:border-box;position:fixed;inset:0;margin:0;w
 /* Elpošanas diagramma pēc „Šaut”: ārpus pauzes uz mirkli sarkana, pauzē zaļa mala. */
 .study .course-art.breath.miss{background:#5c0f0c;box-shadow:inset 0 0 0 3px var(--bad)}
 .study .course-art.breath.hit{box-shadow:inset 0 0 0 3px var(--go)}
+
+/* Skata poga bez „Tvert ap mērķi”: pelēka, bet nospiežama (paskaidro, kas jāieslēdz). */
+.shooter .view-toggle.inactive{color:#77827f;--edge:var(--line);opacity:.75}
+
+/* 320 px platumā loga galvenē ietilpst arī skata poga. */
+@media (max-width:360px){
+  .shooter-head{gap:4px}
+  .shooter:not(:fullscreen) .shooter-head button.icon{width:36px;min-width:36px}
+}

@@ -2,6 +2,7 @@
 // Auto kalibrācijas rezultātus un mērķa ģeometriju NESAGLABĀ: tie atkarīgi no telpas
 // un kameras novietojuma, tāpēc katrā treniņā jānosaka no jauna.
 
+import { MASKS_MAX } from './engine/zones.js';
 import { TASK_IDS } from './edu/tasks.js';
 import { OWN_MAX } from './edu/questions.js';
 import { DISTANCES, EXERCISES } from './exercises.js';
@@ -22,6 +23,13 @@ export const cleanName = (v) => (typeof v === 'string' ? v.replace(/\s+/g, ' ').
 export const isFullName = (v) => cleanName(v).split(' ').filter((w) => /\p{L}/u.test(w)).length >= 2;
 
 const cleanList = (list, check) => (Array.isArray(list) ? list.slice(0, 4).map((v) => check(v) ?? null) : undefined);
+
+// Laukums kadrā: četri stūri kadra daļās.
+function cleanShape(v) {
+  if (!Array.isArray(v) || v.length !== 4) return undefined;
+  const points = v.map((p) => ({ x: num(obj(p).x, 0, 1), y: num(obj(p).y, 0, 1) }));
+  return points.some((p) => p.x === undefined || p.y === undefined) ? undefined : points;
+}
 
 function cleanPanel(p) {
   const s = obj(p);
@@ -62,7 +70,12 @@ export function cleanSaved(raw) {
       // Katra loga kamera, mērķis un noteikšana.
       windowCameras: Array.isArray(s.windowCameras) ? s.windowCameras.slice(0, 4).map((d) => (typeof d === 'string' ? d : null)) : undefined,
       windowTargets: cleanList(s.windowTargets, (v) => int(v, 0, 3)),
-      windowModes: cleanList(s.windowModes, (v) => one(v, ['auto', 'manual']))
+      windowModes: cleanList(s.windowModes, (v) => one(v, ['auto', 'manual'])),
+      windowAround: cleanList(s.windowAround, (v) => (typeof v === 'boolean' ? v : undefined)),
+      windowView: cleanList(s.windowView, (v) => (typeof v === 'boolean' ? v : undefined)),
+      windowMasksOn: cleanList(s.windowMasksOn, (v) => (typeof v === 'boolean' ? v : undefined)),
+      windowZones: cleanList(s.windowZones, (v) => cleanShape(v)),
+      windowMasks: cleanList(s.windowMasks, (v) => (Array.isArray(v) ? v.slice(0, MASKS_MAX).map(cleanShape).filter(Boolean) : undefined))
     }),
     // Individuālā treniņa izvēles glabā atsevišķi no vadītāja nodarbības.
     solo: compact({
@@ -77,6 +90,7 @@ export function cleanSaved(raw) {
       muted: typeof u.muted === 'boolean' ? u.muted : undefined,
       guides: typeof u.guides === 'boolean' ? u.guides : undefined,
       around: typeof u.around === 'boolean' ? u.around : undefined,
+      masks: typeof u.masks === 'boolean' ? u.masks : undefined,
       feed: one(u.feed, ['camera', 'graphic']),
       appMode: one(u.appMode, ['training', 'edu'])
     }),

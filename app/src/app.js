@@ -94,6 +94,7 @@ function persist() {
   saved.setup = {
     exercise: solo_ ? kept.exercise : ex, distance: solo_ ? kept.distance : distance, shotCount: solo_ ? kept.shotCount : shotCount,
     windowTargets: state.windowTargets, windowModes: state.windowModes,
+    windowAround: state.windowAround, windowView: state.windowView, windowZones: state.windowZones, windowMasks: state.windowMasks, windowMasksOn: state.windowMasksOn,
     groupName, shooterCount, cameraCount, detectionMode, cameraProfile,
     // Telefona kamera pastāv tikai savienojuma laikā, tāpēc to nesaglabā.
     deviceIds: Array.from(deviceIds, (id) => (isPhoneCamera(id) ? null : id || null)),
@@ -114,6 +115,8 @@ const calibration = calibPrompt({ getSession: () => session, onDone: (s) => pane
 const panel = new SettingsPanel({
   getSession: () => session,
   onCalibrated: (s) => calibration.calibrated(s),
+  onAroundAll: () => { state.windowAround = []; persist(); },
+  onMasksAll: () => { state.windowMasksOn = []; persist(); },
   saved,
   save: store,
   // Treniņā mainīto skaitu rāda arī sākuma ekrānā, lai abi sakrīt.
@@ -413,8 +416,9 @@ async function launch(isSolo, friends = 0) {
     : friends ? { ...common, shooterCount: friends, cameraCount: 1, names: [] }
       : { ...common, shooterCount: state.shooterCount, cameraCount: state.cameraCount, names: names.slice(), blockedBy: (s) => laneBlock(s.index - 1),
         windowCameras: (state.windowCameras || []).slice(), windowTargets: state.windowTargets, windowModes: state.windowModes,
+        windowAround: state.windowAround, windowView: state.windowView, windowZones: state.windowZones, windowMasks: state.windowMasks, windowMasksOn: state.windowMasksOn,
         // Loga mērķa, noteikšanas un kameras izvēli saglabā nākamajai reizei.
-        onWindow: (i, key, value) => { const list = key === 'target' ? 'windowTargets' : 'windowModes'; (state[list] ||= [])[i] = value; persist(); },
+        onWindow: (i, key, value) => { const list = { target: 'windowTargets', mode: 'windowModes', around: 'windowAround', view: 'windowView', zone: 'windowZones', masks: 'windowMasks', masksOn: 'windowMasksOn' }[key]; (state[list] ||= [])[i] = value; persist(); },
         onCameraPick: (i, id) => { (state.windowCameras ||= [])[i] = id; persist(); } });
   session = current;
   // Publiskā demonstrācija pēc šī zina, cik mērķu zīmēt imitētajā attēlā.

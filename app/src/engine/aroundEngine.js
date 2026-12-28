@@ -5,6 +5,7 @@
 import { buildRegionGrid, buildRedGrid } from '../laser.js';
 import { HitEngine } from './hitEngine.js';
 import { targetRegion } from './geometry.js';
+import { inside } from './zones.js';
 
 const CELL_PX = 6;       // režģa šūna kameras pikseļos
 const MAX_CELLS = 9;     // lielāka izmaiņa nav lāzera punkts
@@ -29,7 +30,8 @@ export class AroundEngine extends HitEngine {
     const x = (i % cols + 0.5) / cols, y = (Math.floor(i / cols) + 0.5) / rows;
     const inner = targetRegion(geometry, 1.12), zone = geometry.zone || FULL;
     return (x >= inner.x0 && x <= inner.x1 && y >= inner.y0 && y <= inner.y1)
-      || x < zone.x0 || x > zone.x1 || y < zone.y0 || y > zone.y1;
+      || x < zone.x0 || x > zone.x1 || y < zone.y0 || y > zone.y1
+      || (!!geometry.shape && !inside(geometry.shape, x, y));
   }
 
   _regionGrid(frame, geometry) {

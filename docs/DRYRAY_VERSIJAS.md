@@ -2,7 +2,11 @@
 
 ## Aktīvā versija
 
-**0.50.0** (testa vidē). Publiskajā vidē un `main`: 0.49.2.
+**0.51.0** (zarā). Publiskajā vidē un `main`: 0.49.2.
+
+## 0.51.0
+
+**0.51.0** Tveršanas zona ar brīvi velkamiem stūriem, izslēgtie laukumi, loga slēdži un skata poga.
 
 ## 0.50.0
 

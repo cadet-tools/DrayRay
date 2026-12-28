@@ -242,6 +242,11 @@ Jāņa prasības vienuviet, lai nekas nepazūd. Agrākās pamatprasības (zīmol
 | Vēstures saglabāšana Google kontā | Prasīts; vēlāk (04. posms, vajag Jāņa Google klientu) |
 | Darbs bez interneta (03.f) | Nepabeigts, apturēts (zars `mwjxn4-03f`) |
 | Trāpījumi ap mērķi: slēdzis „Tvert / Netvert”, tverot redz visu kameras laukumu | 0.50.0 testa vidē; ar īstu aprīkojumu nav pārbaudīts |
+| 28.12.: tveršanas slēdzis arī katra dalībnieka loga iestatījumos; kopējais paliek | 0.51.0; pārbaudīts ar imitāciju |
+| 28.12.: zonas robežas velk aiz stūru rokturīšiem, brīvā formā | 0.51.0; pārbaudīts ar imitāciju |
+| 28.12.: vairāki izslēgti laukumi, pārveidojami, sarkani ar diagonālām svītrām; slēdzis katrā logā un kopējais | 0.51.0; pārbaudīts ar imitāciju |
+| 28.12.: katrā logā poga „pietuvināt mērķi / pilns skats”; sākumā pelēka, ar jautājumu „ieslēgt / turpināt bez / atcelt”; izslēgtie laukumi spēkā abos skatos | 0.51.0; pārbaudīts ar imitāciju |
+| 28.12.: telefona kadru skaita rādītājs un īsa trāpījumu glabāšana telefonā | rādītājs sagatavots atsevišķā zarā; glabāšana vēl nav sākta |
 
 ### B. Dalībnieka telefona dizains (2026-12-25)
 

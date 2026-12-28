@@ -2,6 +2,15 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
+## [0.51.0] – 2026-12-28
+
+Nav publicēta. Pārbaudīts tikai ar imitētu kameru.
+
+- „Tvert ap mērķi” slēdzis arī katra mērķa loga iestatījumos; kopējais paliek un, pārslēdzot, attiecas uz visiem.
+- Tveršanas zonu veido četri brīvi velkami stūri; tā nepārsniedz dalībnieka kadra daļu, un mērķis tajā paliek vienmēr.
+- Izslēgtie laukumi (līdz 6 logā): sarkani svītroti, velkami aiz stūriem vai vidus; tajos trāpījumus neskaita, arī uz mērķa. Slēdzis katrā logā un kopējais.
+- Mērķa loga augšā poga pietuvinātam mērķim vai pilnam kameras skatam; uztveršanu tā nemaina. Bez tveršanas tā sākumā ir pelēka un piedāvā ieslēgt, turpināt bez funkcijas vai atcelt.
+
 ## [0.50.0] – 2026-12-28
 
 Testa vidē, gaida Jāņa aprobāciju; nav publicēta. Pārbaudīts tikai ar imitētu kameru.

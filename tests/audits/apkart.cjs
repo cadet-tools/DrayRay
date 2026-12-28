@@ -95,6 +95,112 @@ const view = (p) => p.evaluate(() => [...window.__sh][0].viewSrc);
     check('pie dalījuma līnijas: viens šāvējs, atzīmēts neskaidrs', edge[0].length === 2 && edge[1].length === 2 && edge[0][1].unsure, JSON.stringify(edge));
     await p.screenshot({ path: 'shots/apkart_divi.png' });
 
+    // Katra dalībnieka paša slēdzis, brīvas formas zona un izslēgti laukumi (kopējais slēdzis izslēgts).
+    p = await open(b, { two: true });
+    const win = (i) => p.evaluate((i) => { const s = [...window.__sh].sort((a, b) => a.index - b.index)[i]; return { on: s.captureAround, rect: s._zone(), shape: s._shape(), masks: s.masks || [] }; }, i);
+    const toggle = (i) => p.evaluate((i) => document.querySelectorAll('.shooter .around-toggle')[i].click(), i);
+    const viewBtn = (i) => p.evaluate((i) => { const b = document.querySelectorAll('.shooter .view-toggle')[i]; return { inactive: b.classList.contains('inactive'), disabled: b.disabled }; }, i);
+    check('bez tveršanas skata poga ir pelēka, bet nospiežama', (await viewBtn(0)).inactive && !(await viewBtn(0)).disabled);
+    await p.locator('.shooter .view-toggle').first().click();
+    await p.waitForSelector('#confirmDlg[open]');
+    await p.screenshot({ path: 'shots/apkart_skats_jautajums.png' });
+    await p.click('#confirmCancel');
+    check('pelēkā poga paskaidro; „Atcelt” neko nemaina', (await win(0)).on === false);
+    await p.locator('.shooter .view-toggle').first().click();
+    await p.click('#confirmOk');
+    await p.waitForTimeout(300);
+    check('„Ieslēgt” ieslēdz tveršanu šim dalībniekam un poga aktivizējas', (await win(0)).on === true && (await win(1)).on === false && !(await viewBtn(0)).inactive);
+    await toggle(0);
+    await p.waitForTimeout(300);
+    check('izslēdzot tveršanu, poga atkal pelēka', (await viewBtn(0)).inactive);
+    const srcW = () => p.evaluate(() => { const v = [...window.__sh].sort((a, b) => a.index - b.index)[0].viewSrc; return v.x1 - v.x0; });
+    await p.locator('.shooter .view-toggle').first().click();
+    await p.click('#confirmAlt');
+    await p.waitForTimeout(700);
+    check('„Turpināt bez funkcijas”: pilns skats bez tveršanas', (await win(0)).on === false && (await srcW()) === 1 && !(await viewBtn(0)).inactive, String(await srcW()));
+    await p.locator('.shooter .view-toggle').first().click();
+    await p.waitForTimeout(700);
+    check('skatu var mainīt arī bez funkcijas', (await srcW()) < 0.8 && !(await p.$('#confirmDlg[open]')), String(await srcW()));
+    await toggle(0);
+    check('loga slēdzis ieslēdz tikai savam dalībniekam', (await win(0)).on === true && (await win(1)).on === false);
+    await toggle(1);
+    await p.waitForTimeout(500);
+    // Velk i. loga rokturi (vai vietu) no kadra punkta `from` uz `to`; punkti kadra daļās.
+    const drag = async (i, from, to) => {
+      const at = await p.evaluate(([i, from, to]) => {
+        const s = [...window.__sh].sort((a, b) => a.index - b.index)[i];
+        s.canvas.scrollIntoView({ block: 'center' });
+        const r = s.canvas.getBoundingClientRect(), k = r.width / s.canvas.width;
+        const page = (q) => ({ x: r.left + q.x * k, y: r.top + q.y * k });
+        const d = s.viewDst, size = 4 / k;
+        const c = s._handle(from);
+        const within = { x: Math.min(d.x + d.w - size, Math.max(d.x + size, c.x)), y: Math.min(d.y + d.h - size, Math.max(d.y + size, c.y)) };
+        return { from: page(within), to: page(s._normToCanvas(to)) };
+      }, [i, from, to]);
+      await p.mouse.move(at.from.x, at.from.y); await p.mouse.down();
+      await p.mouse.move(at.to.x, at.to.y, { steps: 6 }); await p.mouse.up();
+      await p.waitForTimeout(400);
+    };
+    const at2 = (q, x, y) => Math.abs(q.x - x) < 0.03 && Math.abs(q.y - y) < 0.03;
+    await drag(0, (await win(0)).shape[0], { x: 0.05, y: 0.08 });
+    await drag(0, (await win(0)).shape[3], { x: 0.12, y: 0.7 });
+    let z = await win(0);
+    check('katrs zonas stūris velkams atsevišķi', at2(z.shape[0], 0.05, 0.08) && at2(z.shape[3], 0.12, 0.7) && at2(z.shape[1], z.rect.x1, 0), JSON.stringify(z.shape));
+    await drag(0, z.shape[2], { x: 0.95, y: 0.95 });
+    check('pāri blakus dalībnieka daļai izvilkt nevar', (await win(0)).shape.every((q) => q.x <= z.rect.x1 + 1e-6) && (await win(1)).rect.x0 >= z.rect.x1 - 1e-6, JSON.stringify(await win(0)));
+    await p.screenshot({ path: 'shots/apkart_forma.png' });
+    // Kadrs 1280×720. Punkts (60, 650) ir ārpus noslīpinātās malas, bet taisnstūrī.
+    const dot = (x, y) => p.evaluate(async ([x, y, c]) => { const S = window.__sim; S.dot = { x, y, r: 5, c }; await new Promise((r) => setTimeout(r, 160)); S.dot = null; await new Promise((r) => setTimeout(r, 400)); }, [x, y, RED]);
+    // Izslēgts laukums ap mērķa centru: poga loga iestatījumos, tad pārbīde un stūri.
+    await p.evaluate(() => document.querySelector('.shooter .mask-add').click());
+    await p.waitForTimeout(300);
+    let m = (await win(0)).masks[0];
+    check('izslēgtu laukumu var pievienot', !!m && m.length === 4, JSON.stringify(m));
+    const centre = await p.evaluate(() => { const S = window.__sim, c = S.mm(0, 105, 148.5); return { x: c.x / 1280, y: c.y / 720 }; });
+    const mid = { x: (m[0].x + m[2].x) / 2, y: (m[0].y + m[2].y) / 2 };
+    // Aiz vidus ir dzēšanas krustiņš, tāpēc pārbīdi sāk blakus tam.
+    const off = { x: (m[1].x - m[0].x) * 0.3, y: 0 };
+    await drag(0, { x: mid.x + off.x, y: mid.y }, { x: centre.x + off.x, y: centre.y });
+    m = (await win(0)).masks[0];
+    check('laukumu var pārbīdīt', at2({ x: (m[0].x + m[2].x) / 2, y: (m[0].y + m[2].y) / 2 }, centre.x, centre.y), JSON.stringify([m, centre]));
+    await drag(0, m[2], { x: m[2].x + 0.02, y: m[2].y + 0.05 });
+    check('laukuma stūri velkas atsevišķi', (await win(0)).masks[0][2].y > m[2].y + 0.02 && Math.abs((await win(0)).masks[0][0].y - m[0].y) < 1e-6);
+    await p.screenshot({ path: 'shots/apkart_izslegts.png' });
+    // Skata poga maina tikai rādīto; uztveršana ap mērķi paliek.
+    const src = () => p.evaluate(() => { const s = [...window.__sh].sort((a, b) => a.index - b.index)[0]; return s.viewSrc; });
+    const zoom = () => p.evaluate(() => document.querySelector('.shooter .view-toggle').click());
+    await zoom(); await p.waitForTimeout(700);
+    let v = await src();
+    check('skata poga pietuvina mērķi', v.x1 - v.x0 < 0.6 && (await win(0)).on === true, JSON.stringify(v));
+    await p.screenshot({ path: 'shots/apkart_tuvumā.png' });
+    // Izslēgtā laukuma slēdzis: logā un kopējais.
+    const excl = () => p.evaluate(() => [...window.__sh].sort((a, b) => a.index - b.index).map((s) => s.masksOn));
+    await p.evaluate(() => document.querySelector('.shooter .masks-toggle').click());
+    check('loga slēdzis izslēdz savus izslēgtos laukumus', (await excl())[0] === false && (await excl())[1] === true);
+    await p.evaluate(() => document.querySelector('#masksSet [data-masks=on]').click());
+    check('kopējais izslēgto laukumu slēdzis attiecas uz visiem', (await excl()).every(Boolean));
+    await live(p);
+    await dot(60, 650);
+    check('ārpus novilktās formas neskaita', (await shots(p))[0].length === 0, JSON.stringify(await shots(p)));
+    await shot(p, 105, 148.5);
+    check('izslēgtā laukumā uz mērķa neskaita', (await shots(p))[0].length === 0, JSON.stringify(await shots(p)));
+    await shot(p, 105, 60);
+    await shot(p, -30, 150);
+    check('pārējā mērķī un zonā skaita, arī pietuvinātā skatā', (await shots(p))[0].length === 2, JSON.stringify(await shots(p)));
+    await zoom(); await p.waitForTimeout(700);
+    v = await src();
+    check('skata poga atgriež pilnu skatu', v.x0 === 0 && v.x1 === 1, JSON.stringify(v));
+    check('sērijas laikā laukumus nevelk un nepievieno', await p.evaluate(() => !([...window.__sh][0]._editable) && document.querySelector('.shooter .mask-add').disabled));
+    await p.evaluate(() => document.querySelector('#stopAllBtn')?.click());
+    await p.waitForTimeout(500);
+    const saved = await p.evaluate(() => Object.values(localStorage).some((v) => v.includes('windowZones') && v.includes('windowMasks') && v.includes('windowAround')));
+    check('slēdzis, forma un laukumi tiek saglabāti', saved);
+    await p.evaluate(() => document.querySelector('.shooter .mask-clear').click());
+    check('laukumus var dzēst', (await win(0)).masks.length === 0);
+    await p.evaluate(() => document.querySelector('#aroundSet [data-around=off]').click());
+    check('kopējais slēdzis attiecas uz visiem', (await win(0)).on === false && (await win(1)).on === false);
+    check('bez JS kļūdām (robežas)', !p.errs.length, p.errs.join());
+
     p = await open(b, { around: true, prof: 'ir' });
     // Zināmā kļūda K2: bez manuālas ekspozīcijas IR punktus neieskaita ar noklusējuma 80 %.
     await p.evaluate(() => { const e = document.querySelector('#exposure'); e.value = 100; e.dispatchEvent(new Event('input')); });
@@ -105,4 +211,4 @@ const view = (p) => p.evaluate(() => [...window.__sh][0].viewSrc);
     s = (await shots(p))[0];
     check('IR: garām un centrā', s.length === 2 && !s[0].score && s[1].score === 10, JSON.stringify(s));
   } finally { await b.close(); }
-})().catch((e) => { console.log('KĻŪDA', e.message); process.exit(1); });
+})().catch((e) => { console.log("KĻŪDA", e.stack); process.exit(1); });

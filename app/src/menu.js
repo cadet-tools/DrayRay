@@ -93,7 +93,7 @@ export class Menu {
     pick('cameraChooser', 'n', 'cameraCount');
     // Jauna noteikšanas vai pozīciju izvēle atceļ logos agrāk mainīto.
     el('setupModeSeg').addEventListener('click', () => { state.windowModes = []; this.onChange(); });
-    for (const id of ['shooterChooser', 'cameraChooser']) el(id).addEventListener('click', () => { state.windowTargets = []; state.windowCameras = []; this.onChange(); });
+    for (const id of ['shooterChooser', 'cameraChooser']) el(id).addEventListener('click', () => { state.windowTargets = []; state.windowCameras = []; state.windowAround = []; state.windowView = []; state.windowZones = []; state.windowMasks = []; state.windowMasksOn = []; this.onChange(); });
     onChoice('setupShotPresets', 'n', (v) => { audio.click(); this.setShots(Number(v)); });
     pick('setupModeSeg', 'm', 'detectionMode', String);
     pick('setupCamProfileSeg', 'p', 'cameraProfile', String);

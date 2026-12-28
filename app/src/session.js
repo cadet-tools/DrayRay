@@ -28,6 +28,7 @@ export class Session {
       brightMask: false,
       maskThreshold: TARGET_CONFIG.brightMaskThreshold,
       captureAround: false, // ieskaitīt arī trāpījumus ap mērķi un rādīt visu kameras attēlu
+      masks: true, // ievērot izslēgtos laukumus, kur trāpījumus neskaita
       showGuides: true, // ArUco kodu cipari un dzeltenā robeža ap marķieriem
       detectionMode: setup.detectionMode,
       shotCount: setup.shotCount,
@@ -86,6 +87,14 @@ export class Session {
     // Logos agrāk izvēlētās kameras, ja tās joprojām ir pievienotas.
     const known = new Set((await listVideoInputs()).map((d) => d.deviceId));
     for (const [i, id] of (this.setup.windowCameras || []).entries()) if (id && known.has(id) && this.shooters[i]) await this.setShooterCamera(this.shooters[i], id);
+    this.shooters.forEach((s, i) => {
+      s.aroundOwn = this.setup.windowAround?.[i] ?? null;
+      s.viewOwn = this.setup.windowView?.[i] ?? null;
+      s.zoneLimit = this.setup.windowZones?.[i] ?? null;
+      s.masks = this.setup.windowMasks?.[i] ?? [];
+      s.masksOwn = this.setup.windowMasksOn?.[i] ?? null;
+      s.refreshAround();
+    });
     this._running = true;
     requestAnimationFrame(() => this._loop());
     this._updateOcvStatus();
@@ -141,6 +150,9 @@ export class Session {
         this.setCameraExposure(this.settings.cameraExposure);
       }
     }
+    // Robežas ir iezīmētas vecās kameras attēlā.
+    if (shooter.camera !== cam && shooter.zoneLimit) shooter._setZoneLimit(null);
+    if (shooter.camera !== cam && shooter.masks?.length) shooter._setMasks([]);
     shooter.camera = cam;
     shooter._recalibrate();
     shooter._updateSub();
@@ -404,8 +416,13 @@ export class Session {
   setBrightMask(on) { this.settings.brightMask = on; }
   setCaptureAround(on) {
     this.settings.captureAround = on;
-    // Ārējā zona fonu mācās no jauna, citādi vecs attēls izskatītos pēc šāviena.
-    this.shooters.forEach((s) => { s.around.reset(); s.around.resetBackground(); s.render(); });
+    // Kopējais slēdzis attiecas uz visiem: dalībnieku atsevišķās izvēles atceļ.
+    this.shooters.forEach((s) => { s.aroundOwn = null; s.onWindowChoice?.('around', null); s._resetView(); s.refreshAround(); });
+  }
+  setMasks(on) {
+    this.settings.masks = on;
+    this.shooters.forEach((s) => { s.masksOwn = null; s.onWindowChoice?.('masksOn', null); });
+    this.shooters.forEach((s) => s.refreshMasks());
   }
   setShowGuides(on) { this.settings.showGuides = on; this.shooters.forEach((s) => s.render()); }
 

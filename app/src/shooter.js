@@ -5,6 +5,7 @@ import { calibrationFromMarkers, drawDetectedMarkers, opencvState, markerModelCo
 import { drawDetectionMask } from './laser.js';
 import { HitEngine } from './engine/hitEngine.js';
 import { AroundEngine } from './engine/aroundEngine.js';
+import { MASKS_MAX, blank, corners, inside, maskSpans, within } from './engine/zones.js';
 import { AROUND_MARGIN, nearSplit, targetRegion, unitRectInCamera, zoneFor } from './engine/geometry.js';
 import { scoreOf, groupStats, seriesSummary } from './scoring.js';
 import { analysisButton } from './analysis/view.js';
@@ -132,6 +133,7 @@ export class Shooter {
           </div>
           <button class="icon shot-edit hidden" type="button" data-i18n-attr="title:win.fix;aria-label:win.fix">${icon('undo')}</button>
           <button class="icon phone-link" type="button" data-i18n-attr="title:conn.forShooter;aria-label:conn.forShooter">${icon('phone')}</button>
+          <button class="icon view-toggle" type="button">${icon('camera')}</button>
           <button class="icon details-toggle" type="button" aria-expanded="false" data-i18n-attr="title:win.details;aria-label:win.details">${icon('gear')}</button>
           <button class="icon fullscreen-toggle" type="button" data-i18n-attr="title:win.fullscreen;aria-label:win.fullscreen">${icon('full')}</button>
         </header>
@@ -153,6 +155,13 @@ export class Shooter {
             <button class="phone-add" type="button" data-i18n="conn.addCamera"></button>
             <div class="field"><span data-i18n="win.detection"></span><button class="mode-toggle" type="button"></button></div>
             <div class="field"><span data-i18n="win.motion"></span><button class="trace-toggle" type="button"></button></div>
+            <div class="field"><span data-i18n="set.around"></span><button class="around-toggle" type="button"></button></div>
+            <p class="hint zone-note hidden" data-i18n="win.zoneHint"></p>
+            <button class="zone-reset hidden" type="button" data-i18n="win.zoneReset"></button>
+            <div class="field"><span data-i18n="set.masks"></span><button class="masks-toggle" type="button"></button></div>
+            <button class="mask-add" type="button" data-i18n="win.maskAdd"></button>
+            <p class="hint" data-i18n="win.maskHint"></p>
+            <button class="mask-clear hidden" type="button" data-i18n="win.maskClear"></button>
             <dl><dt data-i18n="win.camera"></dt><dd class="cam-name"></dd><dt data-i18n="win.codes"></dt><dd class="codes"></dd></dl>
             <p class="hint locked-note hidden" data-i18n="win.locked"></p>
           </dialog>
@@ -195,12 +204,15 @@ export class Shooter {
     this.nameEl = root.querySelector('.name');
     this.detailsEl = root.querySelector('.details');
     this.detailsBtn = root.querySelector('.details-toggle');
+    this.viewBtn = root.querySelector('.view-toggle');
     this.phaseEl = root.querySelector('.phase');
     this.lightHud = root.querySelector('.light-hud');
     this.lhPeak = root.querySelector('.lh-peak');
     this.lhBg = root.querySelector('.lh-bg');
     this.lhState = root.querySelector('.lh-state');
     this.modeBtn = root.querySelector('.mode-toggle');
+    this.aroundBtn = root.querySelector('.around-toggle');
+    this.masksBtn = root.querySelector('.masks-toggle');
     this.fullscreenBtn = root.querySelector('.fullscreen-toggle');
     this.targetSelect = root.querySelector('.target-select');
     this.startBtn = root.querySelector('.start');
@@ -302,6 +314,7 @@ export class Shooter {
       this._toggleDetails(false);
     });
     this.detailsBtn.addEventListener('click', () => { this.audio.click(); this._toggleDetails(); });
+    this.viewBtn.addEventListener('click', () => this._onViewClick());
     this.modeBtn.addEventListener('click', () => { this.audio.click(); this.toggleMode(); this.onWindowChoice?.('mode', this.mode); });
     // Aizver „Mērķis un kamera” ar Esc un atgriež fokusu pogai.
     this.root.addEventListener('keydown', (e) => {
@@ -326,7 +339,28 @@ export class Shooter {
       this.changeTarget(Number(this.targetSelect.value));
       this.onWindowChoice?.('target', this.targetIndex);
     });
-    this.canvas.addEventListener('click', (e) => { this._toggleDetails(false); this._onCanvasClick(e); });
+    this.aroundBtn.addEventListener('click', () => {
+      this.audio.click();
+      this.aroundOwn = !this.captureAround;
+      this._resetView();
+      this.refreshAround();
+      this.onWindowChoice?.('around', this.aroundOwn);
+    });
+    this.masksBtn.addEventListener('click', () => {
+      this.audio.click();
+      this.masksOwn = !this.masksOn;
+      this.refreshMasks();
+      this.onWindowChoice?.('masksOn', this.masksOwn);
+    });
+    this.root.querySelector('.zone-reset').addEventListener('click', () => { this.audio.click(); this._setZoneLimit(null); });
+    this.root.querySelector('.mask-add').addEventListener('click', () => { this.audio.click(); this.addMask(); this._toggleDetails(false); });
+    this.root.querySelector('.mask-clear').addEventListener('click', () => { this.audio.click(); this._setMasks([]); });
+    this._bindZoneDrag();
+    this.canvas.addEventListener('click', (e) => {
+      if (this._dragged) { this._dragged = false; return; } // velkot robežu, neiezīmē mērķa stūri
+      this._toggleDetails(false);
+      this._onCanvasClick(e);
+    });
     // Skaitļi un nosaukumi, ko raksta programma, jāatjauno arī pēc valodas maiņas.
     this._offLang = onLang(() => { this._labelView(); this._refreshScore(); this.render(); });
     this.canvas.addEventListener('mousemove', (e) => this._onCanvasHover(e));
@@ -450,7 +484,7 @@ export class Shooter {
   // Kas dzinējam jāzina par mērķi šajā kadrā.
   get _geometry() {
     const geometry = { H: this.H, Hinv: this.Hinv, aspect: this._aspect };
-    return this.settings.captureAround ? { ...geometry, margin: AROUND_MARGIN, zone: this._zone() } : geometry;
+    return this.captureAround ? { ...geometry, margin: AROUND_MARGIN, zone: this._zone(), shape: this._shape() } : geometry;
   }
 
   // Šī dalībnieka daļa no kadra, ja tajā pašā kamerā ir vēl citi noteikti mērķi.
@@ -541,7 +575,7 @@ export class Shooter {
     if (frame && !this._moveTo && (this.state === STATE.LIVE || this.state === STATE.ARMED)) this._processLaserFrame(frame);
     else {
       this.engine.observe(frame, this._geometry);
-      if (frame && this.settings.captureAround) this.around.captureBackground(frame, this._geometry);
+      if (frame && this.captureAround) this.around.captureBackground(frame, this._geometry);
     }
     this._updateLightHud();
 
@@ -621,7 +655,14 @@ export class Shooter {
   _engineFrame() {
     const { frameData, processCanvas } = this.camera;
     if (!this.H || !frameData) return null;
-    return { image: frameData, width: processCanvas.width, height: processCanvas.height, gain: this._exposureGain() };
+    let image = frameData;
+    const masks = this._cameraMasks();
+    if (masks.length) {
+      const key = `${processCanvas.width}x${processCanvas.height}:${JSON.stringify(masks)}`;
+      if (this._spansKey !== key) { this._spansKey = key; this._spans = maskSpans(masks, processCanvas.width, processCanvas.height); }
+      image = this._masked = blank(frameData, this._spans, this._masked);
+    }
+    return { image, width: processCanvas.width, height: processCanvas.height, gain: this._exposureGain() };
   }
 
   _exposureGain() {
@@ -632,16 +673,217 @@ export class Shooter {
   get _light() { return this.engine.light; }
   get _lastLaser() { return this.engine.lastLaser; }
   get _laserMark() {
-    const a = this.engine.laserMark, b = this.settings.captureAround ? this.around.laserMark : null;
+    const a = this.engine.laserMark, b = this.captureAround ? this.around.laserMark : null;
     return b && !(a?.t >= b.t) ? b : a;
   }
-  get present() { return this.engine.present || (!!this.settings.captureAround && this.around.present); }
+  get present() { return this.engine.present || (!!this.captureAround && this.around.present); }
 
   // Abi dzinēji dzīvo vienā ritmā: mērķa zonas un tās, kas skata pārējo kadru.
   _release() { this.engine.release(); this.around.release(); }
   _resetEngines() { this.engine.reset(); this.around.reset(); }
   _holdFrom(time) { this.engine.holdFrom(time); this.around.holdFrom(time); }
   _resetBackground() { this.engine.resetBackground(); this.around.resetBackground(); }
+
+  // „Tvert ap mērķi” šim dalībniekam: paša izvēle loga iestatījumos, citādi kopējais slēdzis.
+  get captureAround() { return this.aroundOwn ?? this.settings.captureAround; }
+
+  // Izslēgtie laukumi šim dalībniekam: paša slēdzis, citādi kopējais. Pēc noklusējuma ieslēgti.
+  get masksOn() { return this.masksOwn ?? this.settings.masks ?? true; }
+
+  // Dzinēji fonu mācās no jauna: citādi tikko atklātais laukums izskatītos pēc šāviena.
+  refreshMasks() {
+    (this.neighbours?.() || [this]).filter((s) => s.camera === this.camera).forEach((s) => { s._resetEngines(); s._resetBackground(); s.render(); });
+    this._labelAround();
+  }
+
+  // Skats ir tikai tas, ko rāda: trāpījumus ārpus mērķa un izslēgtos laukumus tas nemaina.
+  // Bez „Tvert ap mērķi” poga sākumā ir pelēka un paskaidro, kas tas ir; var ieslēgt vai turpināt bez.
+  get fullView() { return this.viewOwn ?? this.captureAround; }
+
+  // Mainot tveršanu, skats atgriežas pie noklusējuma.
+  _resetView() {
+    if (this.viewOwn == null) return;
+    this.viewOwn = null;
+    this.onWindowChoice?.('view', null);
+  }
+
+  _labelViewToggle() {
+    const full = this.fullView, off = !this.captureAround && this.viewOwn == null;
+    const state = off ? 'off' : full ? 'full' : 'zoom';
+    if (this._viewShown === state) return;
+    this._viewShown = state;
+    this.viewBtn.querySelector('use').setAttribute('href', full || off ? '#ic-aim' : '#ic-camera');
+    const key = off || full ? 'win.zoomTarget' : 'win.fullView';
+    putAttr(this.viewBtn, 'title', key);
+    putAttr(this.viewBtn, 'aria-label', key);
+    this.viewBtn.classList.toggle('inactive', off);
+    this.viewBtn.setAttribute('aria-pressed', String(!off && !full));
+  }
+
+  async _onViewClick() {
+    this.audio.click();
+    if (!this.captureAround && this.viewOwn == null) {
+      const answer = await confirmAction({ title: 'win.offTitle', text: 'win.offText', ok: 'win.offOk', alt: 'win.offSkip', okClass: 'go' });
+      if (!answer) return;
+      // Sērijas laikā uztveršanu nemaina; skatu drīkst.
+      if (answer === true && this.isActive) { toast('win.locked', 'warn'); return; }
+      if (answer === true) { this.aroundOwn = true; this.refreshAround(); this.onWindowChoice?.('around', true); }
+      this.viewOwn = true;
+    } else this.viewOwn = !this.fullView;
+    this._smoothViewSrc = null; this._smoothViewDst = null;
+    this.render();
+    this.onWindowChoice?.('view', this.viewOwn);
+  }
+
+  // Ārējā zona fonu mācās no jauna, citādi vecs attēls izskatītos pēc šāviena.
+  refreshAround() {
+    this.around.reset(); this.around.resetBackground();
+    this._labelAround();
+    this.render();
+  }
+
+  _labelAround() {
+    const on = this.captureAround;
+    put(this.aroundBtn, on ? 'set.aroundOn' : 'set.aroundOff');
+    this.aroundBtn.classList.toggle('on', on);
+    this.aroundBtn.setAttribute('aria-pressed', String(on));
+    this.root.querySelector('.zone-note').classList.toggle('hidden', !on);
+    this.root.querySelector('.zone-reset').classList.toggle('hidden', !on || !this.zoneLimit);
+    const excl = this.masksOn;
+    put(this.masksBtn, excl ? 'win.maskOn' : 'win.maskOff');
+    this.masksBtn.classList.toggle('on', excl);
+    this.masksBtn.setAttribute('aria-pressed', String(excl));
+    this.root.querySelector('.mask-add').disabled = !this.H || !this.camera.ready || this.isActive || (this.masks?.length || 0) >= MASKS_MAX;
+    this.root.querySelector('.mask-clear').classList.toggle('hidden', !this.masks?.length);
+  }
+
+  _setZoneLimit(limit) {
+    this.zoneLimit = limit;
+    this.refreshAround();
+    this.onWindowChoice?.('zone', limit);
+  }
+
+  _setMasks(masks) {
+    this.masks = masks;
+    this.refreshMasks();
+    this.onWindowChoice?.('masks', masks);
+  }
+
+  addMask() {
+    const d = this.viewDst, n = this.masks?.length || 0;
+    if (!this.H || !this.camera.ready || this.isActive || n >= MASKS_MAX) return;
+    // Jauns laukums, ko neredz un neievēro, nevienam neder: slēdzi ieslēdz.
+    if (!this.masksOn) { this.masksOwn = true; this.onWindowChoice?.('masksOn', true); }
+    // Jauns laukums parādās redzamā attēla vidū, no turienes to aizvelk, kur vajag.
+    const mid = this._canvasToNorm(d.x + d.w * (0.5 + 0.04 * n), d.y + d.h * (0.5 + 0.04 * n));
+    const end = this._canvasToNorm(d.x + d.w * (0.7 + 0.04 * n), d.y + d.h * (0.66 + 0.04 * n));
+    const w = (end.x - mid.x) / 2, h = (end.y - mid.y) / 2, clamp = (v) => Math.min(1, Math.max(0, v));
+    this._setMasks([...(this.masks || []), corners({ x0: clamp(mid.x - w), y0: clamp(mid.y - h), x1: clamp(mid.x + w), y1: clamp(mid.y + h) })]);
+  }
+
+  // Izslēgtais laukums pieder kamerai: atspīdumu nedrīkst skaitīt neviens dalībnieks, kas to lieto.
+  _cameraMasks() {
+    return (this.neighbours?.() || [this]).filter((s) => s.camera === this.camera && s.masksOn).flatMap((s) => s.masks || []);
+  }
+
+  // Zonas forma: dalībnieka novilktie četri stūri viņa kadra daļā.
+  _shape() {
+    const zone = this._zone();
+    return zone && within(this.zoneLimit || corners(zone), zone);
+  }
+
+  // Laukumus velk tikai tad, kad nešauj: sērijas laikā tie nedrīkst mainīties.
+  get _editable() { return !!this.H && this.camera.ready && !this.isActive && this.state !== STATE.ARMED && this.state !== STATE.CALIBRATING; }
+
+  _eventPoint(e) {
+    const rect = this.canvas.getBoundingClientRect();
+    return { x: (e.clientX - rect.left) * this.canvas.width / rect.width, y: (e.clientY - rect.top) * this.canvas.height / rect.height, scale: this.canvas.width / rect.width };
+  }
+
+  // Punkts kadrā -> vieta uz audekla; rokturi vienmēr paliek redzamajā attēlā.
+  _handle(p) {
+    const d = this.viewDst, q = this._normToCanvas(p);
+    return { x: Math.min(d.x + d.w, Math.max(d.x, q.x)), y: Math.min(d.y + d.h, Math.max(d.y, q.y)) };
+  }
+
+  // Kas ir zem kursora: stūris, laukuma dzēšanas poga vai pats izslēgtais laukums (to var pārbīdīt).
+  _grabAt(e) {
+    if (!this._editable) return null;
+    const p = this._eventPoint(e), reach = 24 * p.scale;
+    const dist = (q) => Math.hypot(q.x - p.x, q.y - p.y);
+    const found = [];
+    const own = this.masksOn ? this.masks || [] : [];
+    own.forEach((m, mask) => {
+      found.push({ kind: 'delete', mask, d: dist(this._deleteAt(m, p.scale)) });
+      m.forEach((c, i) => found.push({ kind: 'mask', mask, i, d: dist(this._handle(c)) }));
+    });
+    if (this.captureAround && this.fullView) (this._shape() || []).forEach((c, i) => found.push({ kind: 'zone', i, d: dist(this._handle(c)) }));
+    // Krustiņš ir mazs mērķis laukuma vidū, lai mazu laukumu var satvert un pārbīdīt blakus tam.
+    const near = found.filter((f) => f.d <= (f.kind === 'delete' ? reach / 2 : reach)).sort((a, b) => a.d - b.d)[0];
+    if (near) return near;
+    const at = this._canvasToNorm(p.x, p.y);
+    const mask = own.findIndex((m) => inside(m, at.x, at.y));
+    return mask < 0 ? null : { kind: 'move', mask, from: at };
+  }
+
+  // Dzēšanas poga ir laukuma vidū, lai tā nesakrīt ar stūru rokturiem.
+  _deleteAt(mask) {
+    return this._handle({ x: mask.reduce((a, p) => a + p.x, 0) / mask.length, y: mask.reduce((a, p) => a + p.y, 0) / mask.length });
+  }
+
+  _bindZoneDrag() {
+    const cv = this.canvas;
+    cv.addEventListener('pointerdown', (e) => {
+      this._dragged = false;
+      const grab = this._grabAt(e);
+      if (!grab) return;
+      e.preventDefault();
+      if (grab.kind === 'delete') {
+        this._dragged = true; // nākamais „click” nav mērķa stūra iezīmēšana
+        this._setMasks(this.masks.filter((_, k) => k !== grab.mask));
+        return;
+      }
+      cv.setPointerCapture(e.pointerId);
+      this._drag = grab;
+    });
+    cv.addEventListener('pointermove', (e) => {
+      const drag = this._drag;
+      if (!drag) {
+        const g = this._grabAt(e);
+        cv.style.cursor = !g ? '' : g.kind === 'delete' ? 'pointer' : g.kind === 'move' ? 'move' : 'grab';
+        return;
+      }
+      const p = this._eventPoint(e), at = this._canvasToNorm(p.x, p.y);
+      const clamp = (v) => Math.min(1, Math.max(0, v));
+      const to = { x: clamp(at.x), y: clamp(at.y) };
+      if (drag.kind === 'zone') this.zoneLimit = within(this._shape().map((c, i) => (i === drag.i ? to : c)), this._zone());
+      else {
+        const mask = this.masks[drag.mask];
+        let next;
+        if (drag.kind === 'mask') next = mask.map((c, i) => (i === drag.i ? to : c));
+        else {
+          // Pārbīde: laukuma forma nemainās, arī pie kadra malas.
+          const dx = Math.min(1 - Math.max(...mask.map((c) => c.x)), Math.max(-Math.min(...mask.map((c) => c.x)), at.x - drag.from.x));
+          const dy = Math.min(1 - Math.max(...mask.map((c) => c.y)), Math.max(-Math.min(...mask.map((c) => c.y)), at.y - drag.from.y));
+          next = mask.map((c) => ({ x: clamp(c.x + dx), y: clamp(c.y + dy) }));
+          drag.from = at;
+        }
+        this.masks = this.masks.map((m, k) => (k === drag.mask ? next : m));
+      }
+      this._dragged = true;
+      this.render();
+    });
+    const end = () => {
+      const drag = this._drag;
+      this._drag = null;
+      if (!drag || !this._dragged) return;
+      if (drag.kind === 'zone') this._setZoneLimit(this.zoneLimit); else this._setMasks(this.masks);
+    };
+    cv.addEventListener('pointerup', end);
+    cv.addEventListener('pointercancel', end);
+    // Skārienekrānā, velkot laukumu, lapa neritinās.
+    cv.addEventListener('touchstart', (e) => { if (this._grabAt(e.touches[0])) e.preventDefault(); }, { passive: false });
+  }
 
   _processLaserFrame(frame) {
     const now = performance.now();
@@ -651,7 +893,7 @@ export class Shooter {
     );
     const geometry = this._geometry;
     let event;
-    if (!this.settings.captureAround) event = this.engine.process(frame, geometry, now, tracing);
+    if (!this.captureAround) event = this.engine.process(frame, geometry, now, tracing);
     else {
       // Viens punkts, kas pāriet no mērķa zonas ārā vai atpakaļ, nav jauns šāviens.
       this.engine.present = this.around.present = this.present;
@@ -698,7 +940,7 @@ export class Shooter {
     const frame = this._engineFrame();
     if (!frame) return;
     this.engine.captureBackground(frame, this._geometry, true);
-    if (this.settings.captureAround) this.around.captureBackground(frame, this._geometry, true);
+    if (this.captureAround) this.around.captureBackground(frame, this._geometry, true);
   }
 
   // Rāda mērķa zonas gaismas līmeni (pīķis/fons) un kāpēc šāviens var nereģistrēties.
@@ -900,6 +1142,10 @@ export class Shooter {
     this.targetSelect.disabled = active;
     if (this.cameraSelect) this.cameraSelect.disabled = active;
     this.modeBtn.disabled = active;
+    this.aroundBtn.disabled = active;
+    this.masksBtn.disabled = active;
+    this._labelViewToggle();
+    this._labelAround();
     this.root.querySelector('.locked-note').classList.toggle('hidden', !active);
     this.root.dataset.state = this.camera.error ? 'error' : this.state;
     this.camRetryBtn.classList.toggle('hidden', !this.camera.error);
@@ -1232,7 +1478,7 @@ export class Shooter {
     const frameAspect = this.camera.aspect;
     let src, dst;
     // Ar „tvert ap mērķi” rāda visu, ko kamera redz.
-    if (this.H && !this.settings.captureAround) {
+    if (this.H && !this.fullView) {
       const A = this._aspect;
       const m = 0.22;
       src = unitRectInCamera(this.Hinv, -m, -m, 1 + m, A + m);
@@ -1328,7 +1574,7 @@ export class Shooter {
       ctx.restore();
     }
 
-    if (this.H && this.settings.captureAround) this._drawZone(ctx);
+    if (this.H && this.captureAround) this._drawZone(ctx);
     if (this.H && !this.targetProblem) this._drawTargetOverlay(ctx);
     if (this.H && this.targetProblem) this._drawStaleTarget(ctx);
     if (this.mode === 'auto' && this.settings.showGuides && this.camera.markers.length) this._drawMyMarkers(ctx);
@@ -1339,6 +1585,8 @@ export class Shooter {
       this._drawPrepShots(ctx);
       this._drawShots(ctx);
     }
+    if (this.H) this._drawMasks(ctx);
+    this._drawHandles(ctx);
     if (this.countLabel != null) this._drawCountdown(ctx);
 
     this._updatePhaseText();
@@ -1353,19 +1601,90 @@ export class Shooter {
 
   // Vairāki mērķi vienā kamerā: pārējo šāvēju daļa ir aptumšota.
   _drawZone(ctx) {
-    const zone = this._zone();
-    if (!zone || (zone.x0 <= 0 && zone.y0 <= 0 && zone.x1 >= 1 && zone.y1 >= 1)) return;
-    const a = this._normToCanvas({ x: zone.x0, y: zone.y0 }), b = this._normToCanvas({ x: zone.x1, y: zone.y1 });
+    const shape = this._shape();
+    if (!shape) return;
     const d = this.viewDst;
     ctx.save();
+    ctx.beginPath();
+    ctx.rect(d.x, d.y, d.w, d.h);
+    ctx.clip();
     ctx.fillStyle = 'rgba(0,0,0,.45)';
     ctx.beginPath();
     ctx.rect(d.x, d.y, d.w, d.h);
-    ctx.rect(a.x, a.y, b.x - a.x, b.y - a.y);
+    this._path(ctx, shape);
     ctx.fill('evenodd');
-    ctx.strokeStyle = this._accentRGBA(0.8);
+    ctx.strokeStyle = this._accentRGBA(0.9);
+    ctx.lineWidth = 2;
     ctx.setLineDash([6, 6]);
-    ctx.strokeRect(a.x, a.y, b.x - a.x, b.y - a.y);
+    ctx.beginPath();
+    this._path(ctx, shape);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  _path(ctx, points) {
+    points.forEach((p, i) => { const q = this._normToCanvas(p); if (i) ctx.lineTo(q.x, q.y); else ctx.moveTo(q.x, q.y); });
+    ctx.closePath();
+  }
+
+  // Izslēgtie laukumi: svītroti un vienmēr redzami, lai trāpījums tajos nepazustu nemanīts.
+  _drawMasks(ctx) {
+    const masks = this._cameraMasks();
+    if (!masks.length) return;
+    const d = this.viewDst, scale = this.canvas.width / (this.canvas.clientWidth || this.canvas.width);
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(d.x, d.y, d.w, d.h);
+    ctx.clip();
+    for (const mask of masks) {
+      ctx.save();
+      ctx.beginPath();
+      this._path(ctx, mask);
+      ctx.fillStyle = 'rgba(200,28,28,.45)';
+      ctx.fill();
+      ctx.clip();
+      ctx.strokeStyle = 'rgba(255,70,70,.95)';
+      ctx.lineWidth = 2 * scale;
+      ctx.beginPath();
+      for (let x = d.x - d.h; x < d.x + d.w; x += 12 * scale) { ctx.moveTo(x, d.y + d.h); ctx.lineTo(x + d.h, d.y); }
+      ctx.stroke();
+      ctx.restore();
+      ctx.strokeStyle = '#ff5a5a';
+      ctx.lineWidth = 2 * scale;
+      ctx.beginPath();
+      this._path(ctx, mask);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  // Rokturi: apļi laukumu stūros un dzēšanas krustiņš izslēgtā laukuma vidū.
+  _drawHandles(ctx) {
+    if (!this._editable) return;
+    const scale = this.canvas.width / (this.canvas.clientWidth || this.canvas.width), r = 9 * scale;
+    const d = this.viewDst, keep = (v, lo, hi) => Math.min(hi - r - 2 * scale, Math.max(lo + r + 2 * scale, v));
+    const dot = (at, fill) => {
+      // Pie attēla malas rokturi pavelk uz iekšu, lai tas redzams vesels.
+      const p = { x: keep(at.x, d.x, d.x + d.w), y: keep(at.y, d.y, d.y + d.h) };
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+      ctx.fillStyle = fill;
+      ctx.fill();
+      ctx.strokeStyle = '#fff';
+      ctx.lineWidth = 2.5 * scale;
+      ctx.stroke();
+    };
+    ctx.save();
+    if (this.captureAround && this.fullView) (this._shape() || []).forEach((c) => dot(this._handle(c), this._accentRGBA(1)));
+    for (const mask of this.masksOn ? this.masks || [] : []) {
+      mask.forEach((c) => dot(this._handle(c), '#c21f1f'));
+      const at = this._deleteAt(mask), k = r * 0.4;
+      dot(at, '#0a0d0e');
+      ctx.beginPath();
+      ctx.moveTo(at.x - k, at.y - k); ctx.lineTo(at.x + k, at.y + k);
+      ctx.moveTo(at.x + k, at.y - k); ctx.lineTo(at.x - k, at.y + k);
+      ctx.stroke();
+    }
     ctx.restore();
   }
 
