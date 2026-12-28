@@ -1,6 +1,6 @@
 # DRYRAY progress un plāns
 
-Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-28T19:12:00Z.
+Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-28T22:36:00Z.
 
 Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.62.0 (vairākas kameras; gaida tavu pārbaudi). Izvietošanā: nekas.
 
@@ -17,7 +17,6 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 ## Gaida Jāņa lēmumu
 
 - L1 · Cenas, licences veids, juridiskā persona un rekvizīti · prioritāte zema · nebloķē · apzināti atlikts · Vajag pirms pārdošanas (10. un 12. posms) · Pašreizējos darbus neietekmē
-- L11 · Vai ar nākamo testa versiju veco progresa lapas adresi pāradresēt uz DRYRAY CONTROL? · prioritāte zema · nebloķē · Pāradresēšana ir testa programmas pusē, tāpēc stājas spēkā tikai ar testa vides izvietošanu · Līdz tam vecā adrese rāda to pašu datu avotu
 
 ## Lēmumu vēsture
 
@@ -30,6 +29,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 - L8 · 2026-12-28 · Vai likt 0.55.0 testa vidē? · atbilde: Liec iekšā 0.55.0
 - L9 · 2026-12-28 · Vai likt testa vidē visas gaidošās versijas? · atbilde: Liec visas
 - L10 · 2026-12-28 · Kur GitHub glabāt aprobācijas komentārus un attēlus? · atbilde: Atsevišķā privātā repozitorijā
+- L11 · 2026-12-29 · Vai ar nākamo testa versiju veco progresa lapas adresi pāradresēt uz DRYRAY CONTROL? · atbilde: Jā, ar nākamo testa versiju
 
 ## Gaida uz testa vidi
 
@@ -437,6 +437,7 @@ Pašlaik nekas.
 
 ## Kas noticis
 
+- 2026-12-29: Vecās progresa lapas adreses no nākamās testa versijas vedīs uz DRYRAY CONTROL (kods zarā v2vjrk, vēl nav izvietots)
 - 2026-12-28: 0.62.0 (vairākas kameras) ielikta testa vidē; pievienota tās aprobācijas uzskaite ar 9 punktiem
 - 2026-12-28: DRYRAY CONTROL 1.1.0 izvietots; aprobācijas glabātuve pieslēgta un pārbaudīta ar testa datiem
 - 12-28: Tu praktiski pārbaudīji projektora mērķi: logs, kalibrācija un trāpījumi provizoriski darbojas; iespējami uzlabojumi.

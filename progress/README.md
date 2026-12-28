@@ -2,7 +2,7 @@
 
 Jāņa prasība (28.12.2026.): viens projekta vadības centrs Jānim un aģentiem: plāns pa posmiem, prasības un idejas, Claude un Codex paralēlie darbi, versijas, testa vides rinda, pārbaudes, aprobācija, kļūdas, gaidāmie lēmumi, publiskā versija, atjaunošanas punkti un vēsture.
 
-- Galvenā adrese: DRYRAY CONTROL ([control/README.md](../control/README.md)). Kopija: testa vides `/progress/` (arī `#/izstrades-progress-un-plans`). Publiskajā vidē lapas nav.
+- Galvenā adrese: DRYRAY CONTROL ([control/README.md](../control/README.md)). Vecās testa vides adreses (`/progress/` un `#/izstrades-progress-un-plans`) no nākamās testa vides izvietošanas ved uz paneli. Publiskajā vidē lapas nav.
 - AI aģentiem: lasi [PROGRESS.md](PROGRESS.md) vai `data.json`; testa vides lapu aiz frāzes nevajag atvērt.
 - **Datu avots ir tikai `data.json`.** Lapa to lasa no GitHub zara `claude/project-thread-v2vjrk`, tāpēc datu atjaunošanai nevajag ne PR, ne izvietošanu: pietiek ar push uz šo zaru (kešs līdz 5 min). Repozitorijs ir publisks: neko privātu tur neraksta.
 - Lapa neko neizvieto un nemaina statusus; pārlūka kodā nav un nedrīkst būt GitHub atslēgu.

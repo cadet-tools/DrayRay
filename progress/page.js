@@ -1,5 +1,7 @@
 // Progresa lapa. Saturs ir data.json; jaunāko lasa no GitHub, lai atjaunošanai nevajag jaunu izvietošanu.
 // Lapa neko nemaina un neko neizvieto: tā tikai rāda datus. Statusi un aprēķini ir calc.js.
+// Testa vides kopija (/progress/) ved uz DRYRAY CONTROL; panelim cita adrese, tāpēc cilpa neveidojas.
+if (location.hostname.startsWith('dryray-tests.')) location.replace(`https://dryray-control.cadet-latvia.workers.dev/${location.hash}`);
 const LIVE = 'https://raw.githubusercontent.com/cadet-tools/drayray/claude/project-thread-v2vjrk/progress/data.json';
 const GH = 'https://github.com/cadet-tools/DrayRay';
 const DEPLOY = { ready: 'Gatavs izvietošanai', checks: 'Gaida pārbaudes', permission: 'Gaida tavu atļauju', merge: 'Gaida citu apvienošanu', deploying: 'Notiek izvietošana', failed: 'Izvietošana neizdevās' };
