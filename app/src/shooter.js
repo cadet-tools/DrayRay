@@ -13,6 +13,7 @@ import { analysisButton } from './analysis/view.js';
 import { drawDigitalTarget, drawShotTraces } from './digitalTarget.js';
 import { icon } from './dom.js';
 import { confirmAction, toast } from './ui.js';
+import { LASER_KINDS, isOtherColour, laserSettings, seesSameLaser } from './laserKind.js';
 import { NO_ZOOM, cleanZoom, zoomedDst, zoomAt, panBy, openZoomBox, zoomBoxFor } from './zoom.js';
 import { num, onLang, put, putAttr, putRaw, t, translate } from './i18n.js';
 
@@ -65,7 +66,8 @@ export class Shooter {
     this.name = name;              // dalībnieka vārds vai ''
     this.camera = camera;
     this.target = target;          // { ids }
-    this.settings = settings;      // koplietots iestatījumu objekts
+    this.laserOwn = null;          // sava lāzera krāsa; null = kā iestatījumos
+    this.settings = laserSettings(settings, () => this.laserOwn); // kopīgie iestatījumi ar savu lāzeru
     this.audio = audio;
     this.onFinish = onFinish;
     this.onCorrect = onCorrect;
@@ -97,8 +99,8 @@ export class Shooter {
     this.shotCount = settings.shotCount;
     this._prepStartTime = null;
     this._lastPrepRegisterTime = null;
-    this.engine = new HitEngine(settings);
-    this.around = new AroundEngine(settings); // strādā tikai ar settings.captureAround
+    this.engine = new HitEngine(this.settings);
+    this.around = new AroundEngine(this.settings); // strādā tikai ar settings.captureAround
     this.extras = [];       // papildu mērķi šai personai (engine/extraTarget.js)
     this.multiShown = false;
     this._multiBoxes = [];
@@ -162,6 +164,7 @@ export class Shooter {
             <label class="field camera-field"><span data-i18n="win.camera"></span><select class="camera-select"></select></label>
             <button class="phone-add" type="button" data-i18n="conn.addCamera"></button>
             <div class="multi-box"></div>
+            <label class="field laser-field"><span data-i18n="win.laser"></span><select class="laser-select"></select></label>
             <div class="field"><span data-i18n="win.detection"></span><button class="mode-toggle" type="button"></button></div>
             <div class="field"><span data-i18n="win.motion"></span><button class="trace-toggle" type="button"></button></div>
             <div class="field"><span data-i18n="set.around"></span><button class="around-toggle" type="button"></button></div>
@@ -367,6 +370,12 @@ export class Shooter {
     this.root.querySelector('.mask-clear').addEventListener('click', () => { this.audio.click(); this._setMasks([]); });
     this._bindZoneDrag();
     this._bindZoom();
+    this.laserSelect = this.root.querySelector('.laser-select');
+    this.laserSelect.addEventListener('change', () => {
+      this.audio.click();
+      this.setLaser(this.laserSelect.value || null);
+      this.onWindowChoice?.('laser', this.laserOwn);
+    });
     this.canvas.addEventListener('click', (e) => {
       if (this._dragged) { this._dragged = false; return; } // velkot robežu, neiezīmē mērķa stūri
       this._toggleDetails(false);
@@ -850,6 +859,7 @@ export class Shooter {
 
   // Sauc katrā kadrā, tāpēc DOM raksta tikai tad, kad kas tiešām mainījies.
   _labelAround() {
+    this._labelLaser();
     const on = this.captureAround;
     const state = [on, this.isActive, this.masksOn, !!this.zoneLimit, this.masks?.length || 0, !this.H || !this.camera.ready || this.isActive].join();
     if (this._aroundShown === state) return;
@@ -891,9 +901,9 @@ export class Shooter {
     this._setMasks([...(this.masks || []), corners({ x0: clamp(mid.x - w), y0: clamp(mid.y - h), x1: clamp(mid.x + w), y1: clamp(mid.y + h) })]);
   }
 
-  // Izslēgtais laukums pieder kamerai: atspīdumu nedrīkst skaitīt neviens dalībnieks, kas to lieto.
+  // Izslēgtais laukums pieder kamerai un lāzera krāsai: atspīdumu nedrīkst skaitīt neviens dalībnieks, kas to lieto.
   _cameraMasks() {
-    return (this.neighbours?.() || [this]).filter((s) => s.camera === this.camera && s.masksOn).flatMap((s) => s.masks || []);
+    return (this.neighbours?.() || [this]).filter((s) => s.camera === this.camera && s.masksOn && seesSameLaser(s.settings.colorMode, this.settings.colorMode)).flatMap((s) => s.masks || []);
   }
 
   // Zonas forma: dalībnieka novilktie četri stūri viņa kadra daļā.
@@ -1028,6 +1038,7 @@ export class Shooter {
       }
     }
     if (event?.type === 'hit') {
+      if (this._otherLaser(frame, event, on?.Hinv || geometry.Hinv)) return;
       if (on ? this._falseHit(event.u, event.v, on.Hinv, on.ids) : this._falseHit(event.u, event.v)) return;
       const at = !on && geometry.zone && applyHomography(geometry.Hinv, event.u, event.v);
       const target = this.extras.length ? (on ? on.index : this.targetIndex) + 1 : undefined;
@@ -1625,6 +1636,34 @@ export class Shooter {
     }
     this.viewSrc = src;
     this.viewDst = zoomedDst(dst, this.zoom, W, Hh);
+  }
+
+  setLaser(kind) {
+    this.laserOwn = LASER_KINDS.includes(kind) ? kind : null;
+    this._labelLaser();
+    // Izslēgtie laukumi, kas attiecas uz kuru dalībnieku, atkarīgi no krāsām.
+    (this.neighbours?.() || [this]).forEach((s) => s.refreshMasks());
+  }
+
+  // Saraksts ar „Kā iestatījumos (Sarkans)” un savām krāsām.
+  _labelLaser() {
+    const field = this.root.querySelector('.laser-field');
+    const names = { any: 'set.any', red: 'set.red', green: 'set.green' };
+    const base = Object.getPrototypeOf(this.settings).colorMode;
+    const key = [base, this.laserOwn, this.isActive, t(names[base] || 'set.any')].join();
+    field.classList.toggle('hidden', this.settings.cameraProfile === 'ir');
+    if (key === this._laserKey) return;
+    this._laserKey = key;
+    this.laserSelect.replaceChildren(new Option(t('win.laserDefault', { name: t(names[base] || 'set.any') }), ''), ...LASER_KINDS.map((k) => new Option(t(names[k]), k)));
+    this.laserSelect.value = this.laserOwn || '';
+    this.laserSelect.disabled = this.isActive;
+  }
+
+  // Krāsu šķiro tikai tad, ja kāds šajā kamerā ir izvēlējies savu lāzeru; citādi viss kā līdz šim.
+  _otherLaser(frame, event, Hinv) {
+    if (!(this.neighbours?.() || [this]).some((s) => s.camera === this.camera && s.laserOwn && s.laserOwn !== 'any')) return false;
+    const at = applyHomography(Hinv, event.u, event.v);
+    return isOtherColour(frame.image, frame.width, frame.height, at.x, at.y, this.settings.colorMode);
   }
 
   setZoom(zoom) {

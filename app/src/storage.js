@@ -3,6 +3,7 @@
 // un kameras novietojuma, tāpēc katrā treniņā jānosaka no jauna.
 
 import { cleanZoom } from './zoom.js';
+import { cleanLaser } from './laserKind.js';
 import { MASKS_MAX } from './engine/zones.js';
 import { TASK_IDS } from './edu/tasks.js';
 import { OWN_MAX } from './edu/questions.js';
@@ -42,6 +43,7 @@ function cleanAreas(s) {
     windowZones: cleanList(s.windowZones, (v) => cleanShape(v)),
     windowPerTarget: cleanList(s.windowPerTarget, flag),
     windowZoom: cleanList(s.windowZoom, cleanZoom),
+    windowLaser: cleanList(s.windowLaser, cleanLaser),
     windowExtra: cleanList(s.windowExtra, (v) => (Array.isArray(v) ? v.slice(0, 3).filter((x) => int(x, 0, 3) !== undefined) : undefined)),
     windowMasks: cleanList(s.windowMasks, (v) => (Array.isArray(v) ? v.slice(0, MASKS_MAX).map(cleanShape).filter(Boolean) : undefined))
   });

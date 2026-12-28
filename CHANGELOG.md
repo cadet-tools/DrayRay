@@ -2,6 +2,10 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
+## [0.54.0] – 2026-12-28
+
+- Katram dalībniekam loga iestatījumos sava lāzera krāsa; noklusējumā tā, kas iestatījumos. Ar dažādām krāsām katram savi izslēgtie laukumi. IR kamerai izvēles nav.
+
 ## [0.53.0] – 2026-12-28
 
 - Katrā logā tuvināšanas poga: kameras tuvinājums, attēls pa visu logu un loga lielums pārvietojamā lodziņā; „Atcelt” atjauno iepriekšējo.

@@ -97,6 +97,7 @@ export class Session {
       if (this.setup.solo) s.addMultiBox(el('soloMulti'));
       s.masksOwn = this.setup.windowMasksOn?.[i] ?? null;
       s.onZoom = () => this._sizeWindows();
+      if (this.setup.windowLaser?.[i]) s.setLaser(this.setup.windowLaser[i]);
       if (this.setup.windowZoom?.[i]) s.setZoom(this.setup.windowZoom[i]);
       s.refreshAround();
     });

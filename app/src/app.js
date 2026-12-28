@@ -86,7 +86,7 @@ function useRole(next) {
   state.distance = from?.distance || undefined;
 }
 
-const AREA_LISTS = { around: 'windowAround', view: 'windowView', zone: 'windowZones', masks: 'windowMasks', masksOn: 'windowMasksOn', extra: 'windowExtra', perTarget: 'windowPerTarget', zoom: 'windowZoom' };
+const AREA_LISTS = { around: 'windowAround', view: 'windowView', zone: 'windowZones', masks: 'windowMasks', masksOn: 'windowMasksOn', extra: 'windowExtra', perTarget: 'windowPerTarget', zoom: 'windowZoom', laser: 'windowLaser' };
 const soloAreas = () => Object.fromEntries(Object.values(AREA_LISTS).map((list) => [list, saved.solo?.[list]]));
 
 function persist() {
@@ -97,7 +97,7 @@ function persist() {
   saved.setup = {
     exercise: solo_ ? kept.exercise : ex, distance: solo_ ? kept.distance : distance, shotCount: solo_ ? kept.shotCount : shotCount,
     windowTargets: state.windowTargets, windowModes: state.windowModes,
-    windowAround: state.windowAround, windowView: state.windowView, windowZones: state.windowZones, windowMasks: state.windowMasks, windowMasksOn: state.windowMasksOn, windowExtra: state.windowExtra, windowPerTarget: state.windowPerTarget, windowZoom: state.windowZoom,
+    windowAround: state.windowAround, windowView: state.windowView, windowZones: state.windowZones, windowMasks: state.windowMasks, windowMasksOn: state.windowMasksOn, windowExtra: state.windowExtra, windowPerTarget: state.windowPerTarget, windowZoom: state.windowZoom, windowLaser: state.windowLaser,
     groupName, shooterCount, cameraCount, detectionMode, cameraProfile,
     // Telefona kamera pastāv tikai savienojuma laikā, tāpēc to nesaglabā.
     deviceIds: Array.from(deviceIds, (id) => (isPhoneCamera(id) ? null : id || null)),

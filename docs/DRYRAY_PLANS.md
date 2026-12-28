@@ -70,7 +70,7 @@ Posmi 01–09 ir pirmās pārdodamās versijas saturs; 10–12 to padara pārdod
 |---|---|
 | „Pietuvināt kameras skatu logos”: tuvinājums un loga lielums vienā pārvietojamā lodziņā, ar „Atcelt”, ritenīti un vilkšanu | 0.53.0 |
 | Nākotnē: atšķirīgu viļņu lāzeri, lai atšķirtu šāvējus; tad arī savs netveršanas lauks katram | Nākotnē, tagad netiek darīts |
-| Katram dalībniekam norāda lāzera krāsu (sarkans, zaļš), atšķir šāvējus un dod savu netveršanas lauku; ar krāsu IR kameru | Ideja, gaida Jāņa lēmumu par laiku. Krāsu kamera: sarkanu un zaļu filtrs jau prot, trūkst iestatījuma katram dalībniekam. Monohromā IR kamera krāsu neredz. Jāpārbauda ar īstiem lāzeriem |
+| Katram dalībniekam sava lāzera krāsa (noklusējums no iestatījumiem) un tad savs netveršanas lauks; pamats tā, lai var pievienot IR filtrus un citas kameras | 0.54.0 krāsu kamerai; monohromā IR kamera krāsu neredz; jāpārbauda ar īstiem lāzeriem |
 | „Publicējam un sāksim zarus likt iekšā” | 0.49.2 publicēta; zarus liek testa vidē pa vienam, katrs gaida aprobāciju |
 
 ### 28.12.2026. · pārbaužu apjoms

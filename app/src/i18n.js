@@ -430,6 +430,8 @@ const TEXTS = {
   'set.around': ['Tvert ap mērķi', 'Capture around the target'],
   'set.aroundOn': ['Tvert', 'Capture'],
   'set.aroundOff': ['Netvert', 'Do not capture'],
+  'win.laser': ['Lāzera krāsa', 'Laser colour'],
+  'win.laserDefault': ['Kā iestatījumos: {name}', 'As in settings: {name}'],
   'zoom.title': ['Skata tuvināšana', 'View zoom'],
   'zoom.image': ['Kameras tuvinājums', 'Camera zoom'],
   'zoom.fill': ['Attēls pa visu logu', 'Fill the whole window'],

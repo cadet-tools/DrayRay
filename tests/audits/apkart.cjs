@@ -314,7 +314,30 @@ const view = (p) => p.evaluate(() => [...window.__sh][0].viewSrc);
     check('tuvinātā logā trāpījumu skaita kā parasti', (await shots(p))[0][0]?.score === 10, JSON.stringify(await shots(p)));
     check('bez JS kļūdām (tuvinājums)', !p.errs.length, p.errs.join());
 
+    p = await open(b, { two: true });
+    const lasers = () => p.evaluate(() => [...window.__sh].sort((a, c) => a.index - c.index).map((s) => ({ c: s.settings.colorMode, masks: s._cameraMasks().length })));
+    await p.evaluate(() => { const [a] = [...window.__sh].sort((x, y) => x.index - y.index); a.addMask(); });
+    let lz = await lasers();
+    check('viena krāsa visiem: izslēgtais laukums kopējs', lz[0].masks === 1 && lz[1].masks === 1, JSON.stringify(lz));
+    await p.evaluate(() => { const s = [...window.__sh].sort((a, c) => a.index - c.index)[1].laserSelect; s.value = 'green'; s.dispatchEvent(new Event('change')); });
+    lz = await lasers();
+    check('sava krāsa: otrajam zaļš, pirmā laukums viņu neietekmē', lz[0].c === 'red' && lz[1].c === 'green' && lz[0].masks === 1 && lz[1].masks === 0, JSON.stringify(lz));
+    // Laukums ir pirmā mērķa vidū; pirms šaušanas to noņem.
+    await p.evaluate(() => { const [a] = [...window.__sh].sort((x, y) => x.index - y.index); a._setMasks([]); });
+    await p.evaluate(() => window.__sh.forEach((s) => { s.shotCount = 99; }));
+    await live(p);
+    await shot(p, 105, 148.5, RED, 1);
+    await shot(p, 105, 148.5, '#30ff30', 0);
+    s = await shots(p);
+    check('svešas krāsas punktu neskaita', s[0].length === 0 && s[1].length === 0, JSON.stringify(s));
+    await shot(p, 105, 148.5, RED, 0);
+    await shot(p, 105, 148.5, '#30ff30', 1);
+    s = await shots(p);
+    check('katram skaita savas krāsas punktu', s[0].length === 1 && s[1].length === 1, JSON.stringify(s));
+    check('bez JS kļūdām (krāsas)', !p.errs.length, p.errs.join());
+
     p = await open(b, { around: true, prof: 'ir' });
+    check('IR kamerai krāsas izvēles nav', await p.$eval('.shooter .laser-field', (e) => e.classList.contains('hidden')));
     // Zināmā kļūda K2: bez manuālas ekspozīcijas IR punktus neieskaita ar noklusējuma 80 %.
     await p.evaluate(() => { const e = document.querySelector('#exposure'); e.value = 100; e.dispatchEvent(new Event('input')); });
     await p.waitForTimeout(500);
