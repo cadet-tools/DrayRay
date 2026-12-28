@@ -394,7 +394,7 @@ Jānim ir projektors un aizsargbrilles; pārbaude uz projektora vēl nav notikus
 
 ## Zari un PR
 
-Stāvoklis 2026-12-28, ap 15:15. Zaru nosaukumi sākas ar `claude/project-thread-`. Zarus nedzēš.
+Stāvoklis 2026-12-28, ap 15:30. Zaru nosaukumi sākas ar `claude/project-thread-`. Zarus nedzēš.
 
 **Vēl nav `main`:**
 
@@ -408,6 +408,7 @@ Stāvoklis 2026-12-28, ap 15:15. Zaru nosaukumi sākas ar `claude/project-thread
 | `rw393s` | 0.34.0 | – | projektora mērķis un kalibrācija | pēc bibliotēkas un vingrinājumiem |
 | `mwjxn4-03f` | 0.32.0 | – | 03.f darbs bez interneta, nepabeigts | pēc pārējiem zariem |
 | `mwjxn4-041` | 0.41.0 | – | savs nodarbības laiks | atcelts, neņem |
+| `v2vjrk` | – | – | progresa un plāna lapa Jānim (`progress/`) | būvē; testa vidē vēl nav |
 
 PR 34 atvērts kā melnraksts. Zaros vēl top, bet testa vidē nav: tuvināšana logos, sava lāzera krāsa katram dalībniekam, telefona kadru rādītājs.
 
@@ -448,8 +449,9 @@ Stāvoklis **2026-12-28**. „Zarā” nozīmē: kods ir GitHub zarā, publiskaj
 
 | Jāņa prasība (saīsināti) | Stāvoklis |
 |---|---|
-| Vairākas kameras vienai personai, gan vadītāja, gan individuālajā režīmā (piemēram, mērķis aiz stūra) | Plāns sagatavots; nav būvēts |
+| Vairākas kameras vienai personai, gan vadītāja, gan individuālajā režīmā (piemēram, mērķis aiz stūra) | Plāns sagatavots, Jānis atbildēja uz tā jautājumiem; nav būvēts |
 | Mērķu skaitu papildināt līdz 12 katram | Prasīts; tagad ir 4 atšķirīgi lapu kodi |
 | Kameras: gan telefoni, gan USB kameras; nākotnē plānot IP kameras | Prasīts |
 | Studio mērķu sagatavošanas rīks: izvēlas mērķi un skaitu, un sagatavo lapas ar dažādiem stūru kodiem, nevis drukā visu | Prasīts |
-| Studio sākt būvēt paralēli | Prasīts; nav sākts |
+| Studio sākt būvēt paralēli | Darbs uzdots atsevišķi; vēl nav zarā |
+| Atjaunot dokumentāciju un sagatavot progresa un plāna lapu; jaunajām prasībām jābūt arī lapā | Dokumentācija atjaunota 28.12.; lapa būvē |

@@ -1,6 +1,6 @@
 # DRYRAY darba nodošana (2026-12-26)
 
-**Stāvoklis 28.12.2026., ap 15:15** (šī sadaļa ir noteicošā; viss zem tās ir vēsture):
+**Stāvoklis 28.12.2026., ap 15:30** (šī sadaļa ir noteicošā; viss zem tās ir vēsture):
 
 | Kas | Vērtība |
 |---|---|
@@ -9,6 +9,7 @@
 | Codex audits | pabeigts; agrākā koda iesaldēšana Claude vairs nav spēkā; Codex dizainu saglabā |
 | Nākamie zari | `b66q7r-taktiskie`, tad `rw393s`, pa vienam pēc aprobācijas |
 | Pēc tam | darbs bez interneta (`mwjxn4-03f`); vairākas kameras vienai personai (vispirms plāns Jānim) |
+| Paralēli | Studio: mērķu sagatavošanas rīks (līdz 12 mērķiem, dažādi stūru kodi); progresa un plāna lapa (zars `claude/project-thread-v2vjrk`, `progress/`) |
 | Atjaunošanas punkti | `atjaunosana-v0.28.0`, `atjaunosana-v0.49.2` |
 
 Visi zari un PR: [plāns](DRYRAY_PLANS.md#zari-un-pr). Noteikumi: [AGENTS.md](../AGENTS.md).
