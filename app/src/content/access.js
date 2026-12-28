@@ -1,23 +1,23 @@
 // Piekļuve pēc docs/DRYRAY_PRODUKTS.md 6. sadaļas. Licences programmā vēl netiek pārbaudītas; cenas nav noteiktas.
 export default {
   lv: [
-    ['p', 'Izstrādes laikā visas programmas funkcijas ir atvērtas bez maksas un bez pieslēgšanās. Licences un maksājumi netiek pārbaudīti.'],
-    ['table', [['Piekļuve', 'Kam paredzēta', 'Stāvoklis'],
-      ['Publiska demonstrācija', 'Apskatei ar imitētu kameru', 'Pieejama'],
-      ['Izstrādes piekļuve', 'Visas funkcijas bez konta', 'Pieejama'],
-      ['3 bezmaksas izmēģinājumi', 'Treniņš vai nodarbība pēc pieslēgšanās', 'Izstrādē'],
-      ['Personīgā licence', 'Individuāliem treniņiem', 'Izstrādē'],
-      ['Vadītāja licence', 'Grupas nodarbībām', 'Izstrādē'],
-      ['Organizācijas vieta', 'Klubi un skolas ar oficiālajiem e-pastiem', 'Izstrādē']]]
+    ['p', 'DRYRAY ir maksas programma ar trim bezmaksas izmēģinājumiem. Cenas vēl nav noteiktas.'],
+    ['table', [['Piekļuve', 'Kam paredzēta'],
+      ['Publiska demonstrācija', 'Apskatei ar imitētu kameru, bez reģistrācijas'],
+      ['3 bezmaksas izmēģinājumi', 'Treniņš vai nodarbība pēc pieslēgšanās'],
+      ['Personīgā licence', 'Individuāliem treniņiem'],
+      ['Vadītāja licence', 'Grupas nodarbībām'],
+      ['Organizācijas vieta', 'Klubi un skolas ar oficiālajiem e-pastiem'],
+      ['Grupas dalībnieks', 'Piedalās vadītāja nodarbībā bez maksas']]]
   ],
   en: [
-    ['p', 'During development all features are open, free of charge and without signing in. Licences and payments are not checked.'],
-    ['table', [['Access', 'Meant for', 'Status'],
-      ['Public demo', 'A look with a simulated camera', 'Available'],
-      ['Development access', 'All features without an account', 'Available'],
-      ['3 free trials', 'A training or a lesson after signing in', 'In development'],
-      ['Personal licence', 'Individual training', 'In development'],
-      ['Leader licence', 'Group lessons', 'In development'],
-      ['Organisation seat', 'Clubs and schools with official email addresses', 'In development']]]
+    ['p', 'DRYRAY is paid software with three free trials. Prices are not set yet.'],
+    ['table', [['Access', 'Meant for'],
+      ['Public demo', 'A look with a simulated camera, without registration'],
+      ['3 free trials', 'A training or a lesson after signing in'],
+      ['Personal licence', 'Individual training'],
+      ['Leader licence', 'Group lessons'],
+      ['Organisation seat', 'Clubs and schools with official email addresses'],
+      ['Group participant', "Takes part in a leader's lesson free of charge"]]]
   ]
 };

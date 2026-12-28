@@ -27,8 +27,33 @@ export function targetRegion({ Hinv, aspect }, pad = 1.0) {
   };
 }
 
+// Cik tālu aiz mērķa malas (mērķa platumos) punktu vēl ieskaita. Ar „tvert ap mērķi” geometry.margin ir liels.
+export const EDGE_MARGIN = 0.08;
+export const AROUND_MARGIN = 8;
+
 // Kameras punkts mērķa koordinātēs; null, ja tas ir tālu ārpus mērķa.
-export function toTarget({ H, aspect }, x, y) {
+export function toTarget({ H, aspect, margin = EDGE_MARGIN }, x, y) {
   const p = applyHomography(H, x, y);
-  return p.x > -0.08 && p.x < 1.08 && p.y > -0.08 && p.y < aspect + 0.08 ? p : null;
+  return p.x > -margin && p.x < 1 + margin && p.y > -margin && p.y < aspect + margin ? p : null;
+}
+
+// Kadra daļa, kas pieder vienam mērķim, ja vienā kamerā ir vairāki: starp blakus mērķiem dala pa vidu.
+export function zoneFor(own, others) {
+  const zone = { x0: 0, y0: 0, x1: 1, y1: 1 };
+  const mid = (a, b) => (a + b) / 2;
+  for (const o of others) {
+    const dx = mid(o.x0, o.x1) - mid(own.x0, own.x1);
+    const dy = mid(o.y0, o.y1) - mid(own.y0, own.y1);
+    // Atstarpe pa katru asi mērķa izmēros: dala pa to asi, kurā mērķi ir tālāk viens no otra.
+    if (Math.abs(dx) / (own.x1 - own.x0) >= Math.abs(dy) / (own.y1 - own.y0)) {
+      if (dx > 0) zone.x1 = Math.min(zone.x1, mid(own.x1, o.x0)); else zone.x0 = Math.max(zone.x0, mid(own.x0, o.x1));
+    } else if (dy > 0) zone.y1 = Math.min(zone.y1, mid(own.y1, o.y0)); else zone.y0 = Math.max(zone.y0, mid(own.y0, o.y1));
+  }
+  return zone;
+}
+
+// Vai punkts ir tik tuvu dalījuma līnijai, ka nav skaidrs, kura šāvēja tas ir.
+export function nearSplit(zone, x, y, tolerance = 0.03) {
+  return (zone.x0 > 0 && x - zone.x0 < tolerance) || (zone.x1 < 1 && zone.x1 - x < tolerance)
+    || (zone.y0 > 0 && y - zone.y0 < tolerance) || (zone.y1 < 1 && zone.y1 - y < tolerance);
 }

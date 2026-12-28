@@ -6,9 +6,11 @@ Pārlūkā darbināms lāzera šaušanas treniņu simulators: kamera atrod mēr�
 
 Autors: Jānis Eglis. © 2025–2026 Jānis Eglis. Visas tiesības aizsargātas. Atvērtā pirmkoda licences nav ([autortiesības](AUTORTIESIBAS.md)); ārējās bibliotēkas un resursi saglabā to attiecīgās licences ([saraksts](docs/DRYRAY_LICENCES.md)).
 
-**Aktīvā versija: 0.37.0**, mape [`app/`](app/). Tā balstās uz D3, ko Jānis 2026-12-22 apstiprināja par pamatversiju. Izstrāde notiek tikai šajā mapē; `legacy/` ir nemainīts atsauces materiāls.
+**Aktīvā versija: 0.53.0 (vingrinājumi, dueļi un mērķu bibliotēka)**, mape [`app/`](app/). Tā balstās uz D3, ko Jānis 2026-12-22 apstiprināja par pamatversiju. Izstrāde notiek tikai šajā mapē; `legacy/` ir nemainīts atsauces materiāls.
 
-**Stāvoklis (2026-12-23):** apstiprināts dizains, LV/EN saskarne, kopēja navigācija, konta un datu pamati (Google pieslēgšanās vēl nav ieslēgta), juridisko dokumentu projekti un automātiski testi. Lāzera treniņā trāpījumu reģistrācijas kļūdas K1–K6 vēl nav labotas, un **fiziskā simulatora gatavība nav apstiprināta**: testi notiek ar imitētu kameru un pārlūka emulāciju. Viss atliktais ir [neatrisināto jautājumu sarakstā](docs/DRYRAY_NEATRISINATIE.md).
+**Darba nodošana:** [docs/HANDOFF.md](docs/HANDOFF.md). Noteikumi aģentiem: [AGENTS.md](AGENTS.md).
+
+**Stāvoklis (2026-12-26):** [apmācības un dizaina aprobācija](docs/DRYRAY_TEST_PLAN.md#v0463-aprobācija) tikai testa vidē (PR #33); publiskajā 0.49.2 (kopš 28.12.2026.). Kur ir katrs modulis, rāda [plāns](docs/DRYRAY_PLANS.md). Lāzera treniņā trāpījumu reģistrācijas kļūdas K1–K6 vēl nav labotas, un **fiziskā simulatora gatavība nav apstiprināta**: testi notiek ar imitētu kameru un pārlūka emulāciju. Viss atliktais ir [neatrisināto jautājumu sarakstā](docs/DRYRAY_NEATRISINATIE.md).
 
 ![Individuālā sākumlapa](docs/ekranuznemumi/0.20_sakums_individuali.jpg)
 
@@ -52,7 +54,7 @@ Automātiskajai mērķa noteikšanai vajag internetu, jo OpenCV.js tiek ielādē
 - [Platforma 0.18.0](docs/DRYRAY_PLATFORMA.md), [juridiskie materiāli](docs/DRYRAY_JURIDISKIE.md)
 - [Izglītības režīms (arhīva sadaļa)](docs/DRYRAY_IZGLITIBA.md)
 - [Versiju vēsture un numerācija](docs/DRYRAY_VERSIJAS.md)
-- [Dizaina koncepcija](docs/DRYRAY_DIZAINS.md)
+- [Dizaina koncepcija](docs/DRYRAY_DIZAINS.md) un [ekrānu saraksts](docs/DRYRAY_EKRANI.md)
 - [Neatrisinātie jautājumi](docs/DRYRAY_NEATRISINATIE.md)
 - [Zudušo funkciju izvērtējums](docs/DRYRAY_FUNKCIJAS.md)
 - [Audits](docs/DRYRAY_AUDIT.md)

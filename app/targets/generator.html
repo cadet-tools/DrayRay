@@ -29,12 +29,32 @@
     box-shadow:0 0 0 1px #0002, 0 10px 30px #0003;overflow:hidden;
     -webkit-print-color-adjust:exact;print-color-adjust:exact}
   .sheet>svg{display:block}
-  .bar select{font:600 14px/1 Inter,"Segoe UI",Arial,sans-serif;min-height:44px;padding:0 10px;background:#111617;color:var(--ink);border:1px solid var(--line);max-width:100%}
+  .bar select{font:600 14px/1 Inter,"Segoe UI",Arial,sans-serif;min-height:44px;padding:0 10px;background:#111617;color:var(--ink);border:1px solid var(--line);border-radius:6px;max-width:100%}
   .bar label{display:flex;gap:8px;align-items:center;font-size:14px;color:#a9b3b0}
-  @media screen and (max-width:820px){
-    .sheet{width:calc(100vw - 24px);height:calc((100vw - 24px) * 297 / 210)}
-    .sheets{padding:12px}
+  .sheet .title{position:absolute;left:0;right:0;top:4mm;text-align:center;font-family:Arial;font-size:4.4mm;font-weight:700}
+  .sheet .ids{position:absolute;left:0;right:0;top:9.5mm;text-align:center;font-family:Arial;font-size:2.8mm;color:#444}
+  .sheet .foot{position:absolute;left:0;right:0;bottom:3mm;text-align:center;font-family:Arial;font-size:2.6mm;color:#555}
+  .mwrap{position:absolute;background:#fff}
+  .mlbl{position:absolute;font-family:Arial;font-size:2.8mm;color:#555;text-align:center;width:43mm}
+  .brand{position:absolute;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .brand img{max-width:100%;max-height:100%;object-fit:contain}
+  @media screen {
+    .bar{display:grid;grid-template-columns:1fr auto auto;gap:8px 16px;padding:12px max(16px,calc((100% - 794px)/2))}
+    .bar h1{font-size:clamp(18px,3vw,24px)}
+    .bar .status{grid-column:1/-1;grid-row:2;overflow-wrap:anywhere}
+    .bar .status:empty{display:none}
+    .bar button{min-height:44px;min-width:44px;border-radius:6px}
+    .bar .lang{background:#20292b;border-radius:6px}
+    .sheets{padding:12px;gap:16px}
+    .sheet{zoom:var(--paper-scale,1)}
   }
+  @media screen and (max-width:620px){
+    .bar{grid-template-columns:1fr auto;padding:10px 12px}
+    .bar h1{grid-column:1/-1}
+    .bar .status{grid-row:3}
+    #printBtn{width:100%}
+  }
+  @media screen and (max-height:480px){.bar{position:static}}
   @media print{
     body{background:#fff}
     .bar{display:none}
@@ -57,6 +77,11 @@
 <main class="sheets" id="sheets"></main>
 
 <script type="module">
+// Tikai priekšskatījums. A4 fiziskie izmēri drukā nemainās.
+new ResizeObserver(([entry]) => {
+  entry.target.style.setProperty('--paper-scale', Math.min(1, entry.contentRect.width / (210 * 96 / 25.4)));
+}).observe(document.getElementById('sheets'));
+
 // Drukas lapa. Zīmējumi un zonas: ../src/targets/. Adresē: ?t=<mērķis>&n=<lapu skaits 1–4>&print=1.
 import { t, put, onLang, initLang, getLang } from '../src/i18n.js';
 import { SHEETS, sheetById } from '../src/targets/catalog.js';

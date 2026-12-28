@@ -1,5 +1,24 @@
 # DRYRAY arhitektūra
 
+## V0.46.3 aprobācija
+
+Attēla dialogs apstrādā divu pirkstu žestu lokāli. Pēc aizvēršanas atjauno ritinājumu un pārrēķina kursa izmēru. Paraksti aizņem kopīgu režģa šūnu.
+
+## V0.46.2 · Apmācība
+
+courseView izmanto lokālos app/assets/course PNG. Attēli ielādējas attiecīgajā solī. Acu un kļūdu galerijām kopīgs pārslēgšanas komponents. Dalībniekam jāapskata pēdējā kartīte. Iepriekšējo 19 soļu vietā 17. Trāpījumu analīzes modulis nav mainīts.
+
+## Saskarnes uzturēšana
+
+0.46.1 kameras iestatījumu dialogs paliek konkrētā `Shooter` logā. Atvēršanas laikā pārvieto esošo `.lane-note` mezglu, saglabājot tā notikumus. `flow/scanner.js` veido tikai QR priekšskatījumu, un `flow/participant.js` to izmanto kopā ar esošo īsā koda ievadi. Nav jaunu atļauju, pieprasījumu vai saglabātu datu. `flow/charts.js` izvēles līniju zīmē no tās pašas SVG zonas, kura maina paskaidrojumu.
+
+Stilu pamatā ir [dizaina sistēma](DRYRAY_DIZAINS.md). Mainīgie un vadīklas ir
+`app/css/app.css`, navigācija un dokumentu lapas ir `shell.css`, nodarbības un
+dalībnieka skati ir `flow.css`. Atsevišķie logi papildina kopīgo pamatu ar
+`scoreboard.css` un `dev.css`. Audits nemaina moduļu saskarnes, aprēķinus,
+glabāšanu, ierīču vadību vai starpnieku. [Pārbaudes](DRYRAY_TEST_PLAN.md#vizuālā-regresija)
+darbojas lokāli, ārpus programmas komplekta.
+
 Šis dokuments izvērtē nākotni. No 2.–6. sadaļas izstrādāti tikai izglītības uzdevumi bez lāzera (0.16.0).
 
 ## 1. Tagad
@@ -143,6 +162,7 @@ Lai vēlāk mērķus rādītu ar projektoru: mērķa zīmējumu veido no tiem pa
 ## Vēsture un tabula (0.22.0)
 
 - `results.js` glabā sērijas pārlūka `localStorage` (`dryray_results_v1`) bez vārdiem; jauns neobligāts lauks `distance` (metri).
+- `flow/lanes.js` nosaka, vai pozīcijā drīkst sākt sēriju (brīva, izsaukts, gaida, atvienojies), un rāda to mērķa logā; sēriju aptur, ja dalībnieks pazūd. Vairāki telefoni kā kameras: `flow/connect.js` (savienojumi un nosaukumi) un `camera.js` (kameru saraksts).
 - `flow/history.js` rāda vēsturi adresēs `#/progress` un `#/rezultati`; `flow/rounds.js` rāda vairāku dalībnieku tabulu. Abi tikai lasa datus, punktus neskaita.
 - „Pielāgojas…” rāda, kamēr notiek auto kalibrācija vai mērķis tiek pārrēķināts.
 
@@ -151,6 +171,16 @@ Lai vēlāk mērķus rādītu ar projektoru: mērķa zīmējumu veido no tiem pa
 - Sērijai var būt `set` (kopā sāktās), `name` un `groupName` (tikai nodarbībā).
 - `flow/charts.js` zīmē grafikus; `flow/groups.js` glabā grupas (`dryray_groups_v1`). Nekas netiek sūtīts.
 - `shooter.js` `_falseHit`: šāvienu neieskaita uz koda, bez vismaz diviem redzamiem kodiem vai ja tie nobīdījušies.
+
+
+## Trāpījumi ap mērķi (0.32.0)
+
+`settings.captureAround` (slēdzis „Tvert ap mērķi”, saglabā `ui.around`; pēc noklusējuma izslēgts).
+
+- Mērķa zonā strādā nemainītais `HitEngine`. Ārpus tās `engine/aroundEngine.js`: viss kadrs 6 px šūnās, tikai izmaiņa pret fonu, ne lielāka par 9 šūnām; web kamerai ar sarkano lāzeru tikai sarkanuma pieaugums; absolūtā spilgtuma meklētāja nav, fona trokšņa vērtība ierobežota.
+- Abiem ir kopīgs „punkts vēl redzams” un aizsardzības laiks, tāpēc punkts, kas pāriet pār zonas robežu, ir viens šāviens (`shooter.js`).
+- Vairāki mērķi vienā kamerā: `zoneFor` dala kadru pa vidu starp blakus mērķiem; `nearSplit` atzīmē `shot.unsure`.
+- Trāpījumi tālāk par 0,08 no mērķa malas (`isFar`) iespējami tikai šajā režīmā; `targetSvg` un `drawDigitalTarget` tad attālina zīmējumu.
 
 ## Mērķu un vingrinājumu paplašināmība
 
@@ -162,6 +192,25 @@ Jāņa prasība, 2026-12-25: jaunus mērķus un vingrinājumus var pievienot vē
 - Ja idejai pietrūkst noteikuma vai zonas veida, to pievieno kā jaunu veidu; esošie paliek, kā bija.
 - Nepazīstamu vērtību noraida ar paziņojumu ([05. uzdevums](uzdevumi/05_vingrinajumi_duelji.md)).
 
+## Rezultātu ekrāns (0.38.0)
+
+`app/results.html` ir tukša lapa ar stiliem (`css/scoreboard.css`); to zīmē galvenais logs (`src/flow/scoreboard.js`), programmu otrreiz neielādējot. Rindu un dalībniekus tikai lasa (`queue.js`, `data/people.js`). Pabeigtās sērijas un dalībnieku numurus glabā pats (`dryray_scoreboard_v1`, `dryray_numbers_v1`); ja rezultātu glabāšana privātumā izslēgta, sērijas ir tikai atmiņā, un „Dzēst rezultātus” dzēš arī tās. Numuru telefonam sūta nodarbības ziņas laukā `no`.
+
+## Apmācība un grupas analīze (0.39.0)
+
+`app/src/analysis/group.js` ir tīra funkcija: no trāpījumu koordinātēm (un laikiem, ja ir) nosaka grupas formu, virzienu un iespējamos iemeslus. `view.js` to rāda rezultātā. Punktu skaitīšanu un uztveršanu tā neietekmē. `app/src/course/` ir apmācības soļi (`course.js`) un pašu zīmējumi (`art.js`). Dalībnieka telefonā apmācības beigās sūta to pašu drošības apstiprinājumu kā agrāk; protokols nav mainīts.
+
+## Izstrādātāja režīms (0.42.0)
+
+`src/dev/log.js` ielādējas pirms `app.js` un, tikai ieslēgtā režīmā, vēro lapu (klikšķi, dialogi, ekrāni, paziņojumi, jauni logi, kamera, kļūdas); programmas un uztveršanas uzvedību nemaina. `dev.html` + `src/dev/panel.js` lasa žurnālu no pārlūka krātuves (`dryray_devlog_v1`, līdz 1500 ierakstiem). Nekas netiek sūtīts.
+
+## Neieskaitīts šāviens un atskaņošana (0.48.0)
+
+`shooter.excludeShot()` un `restoreShot()` maina sēriju un caur `onCorrect` atjauno vēsturi (`results.replaceResult`) un kopvērtējumu (`scoreboard.replaceSeries`). Telefons to uzzina ar parasto `board` ziņu; kustības punkti tajā ir `[u, v, t]`, lauks `lines` nosaka, vai rādīt līnijas. Uztveršanas kods nav mainīts.
+
+## QR skeneris un mērķu piešķiršana (0.47.0)
+
+`flow/scanner.js` atver kameru tikai skenera logā, dekodē ar `connect/vendor/jsqr.js` un pieņem tikai šīs adreses maršrutus `#/savienot…`. `assign.js` un `session.js` piešķir mērķa numuru, kas unikāls visām kamerām; automātiskajā režīmā nekalibrēts logs paņem redzamu brīvu mērķi.
 ## Mērķu bibliotēka un vadības lapa (0.36.0)
 
 - `app/src/targets/catalog.js`: katras lapas zīmējums un zonas vienuviet. Zonas ir dzinēja `u`, `v` koordinātēs; pirmā zona, kurā ir punkts, uzvar. `scoring`: `rings`, `zones` (skaita vingrinājumos ar `sheet`, 0.37.0) vai `control`. To pašu datu formu vēlāk var zīmēt arī projektorā.

@@ -1,6 +1,33 @@
 # DRYRAY lietotāja instrukcija
 
+## V0.46.3 aprobācija
+
+M11. Atver mēlītes attēlu. Pieskaries vēlreiz, izplet divus pirkstus un pārbīdi attēlu. Aizver ar ×. Pārbaudi, ka ir redzamas abas galvenes malas un slīdnis, pogas paliek savā vietā. Atkārto pēc telefona pagriešanas.
+
+M12. Pāršķir visus desmit kļūdu piemērus, īpaši 1., 3., 5. un 6. kartīti. Attēla laukumam jāpaliek vienādam, parakstam jābūt salasāmam zem ārējā riņķa. Pārbaudi abās valodās.
+
+## V0.46.2 · Apmācība
+
+Atver [testa vidi](https://dryray-tests.cadet-latvia.workers.dev) un pārbaudi atzīmi „TESTA VIDE · 0.46.3”. Izvēlnē atver „Apmācība”. Atkārto LV un EN datorā un telefonā, arī horizontāli. Visur pārbaudi pilnas attēlu malas, DR zīmogus un pogu pieejamību. Pieskaries attēlam, lai atvērtu to pa visu ekrānu. Pieskaries vēlreiz, lai divkāršotu mērogu. Pārbīdi attēlu un aizver ar ×. Atbildi izvēlies ar burtu vai nosaukumu. Telefonā portretā A un B ir augšā, C centrā zem tiem.
+
+- [ ] M01. Pāršķir visus četrus drošības likumus. Salīdzini numuru, virsrakstu un atbilstošo attēlu.
+- [ ] M02. Katrā no trim pozīcijām pārbaudi 7 mazos numurus un atbilstošās saraksta pogas. Pagriežot telefonu, numuriem jāpaliek savās vietās.
+- [ ] M03. Pārbaudi sadaļas nosaukumu „Precīzas šaušanas pamatprincipi”. Izvēlies A, C un B. A un C jāparāda atšķirīgi kļūdu skaidrojumi, B jāatzīmē kā pareizā atbilde. Pirms izvēles atbilde nav redzama.
+- [ ] M04. Pāršķir acu kartītes turp un atpakaļ. Secība ir abas acis, labā, kreisā. Apakšējai shēmai un parakstam jāmainās reizē ar kartīti.
+- [ ] M05. Pēc elpošanas soļiem izvēlies visas trīs pirksta kartītes. Pārbaudi attēlu, nosaukumu un atbildes atzīmi. Telefonā pogai jāaizņem viss attēla augstums.
+- [ ] M06. Pārbaudi jauno nosaukumu un tekstu. Velc slīdni cauri abiem posmiem. Pirmajā jāizceļas zilajam 1, otrajā oranžajam 2. Attēls nedrīkst deformēties.
+- [ ] M07. Pāršķir 14 komandas. Skaitītājs ir augšā pa kreisi, komandas centrā.
+- [ ] M08. Atver kļūdu galeriju. Pāršķir visus 10 attēlus, īpaši pārbaudi 3. un 6. paraksta beigas. Atgriezies iepriekšējā kartītē. Atbilžu pogu nav.
+- [ ] M09. Pēdējā solī pārbaudi lielā ķeksīša parādīšanos. Ar samazinātu kustību tas ir statisks. Dalībnieka režīmā pārbaudi arī kursa pabeigšanu pēc visu kartīšu apskates.
+- [ ] M10. No sākuma un pēc dalības beigām atver QR priekšskatījumu. Galvenē jābūt pilnam DRYRAY logo un aizvēršanas pogai. Skenera pieslēgšana vēl ir izstrādē.
+
+Turpini ar [iepriekšējiem 15 punktiem](#v0461-aprobācija). D06 ilustrācijas pārbaudi pēc M01 un M05, D11 aizstāj M06, D16 un D24 papildina M10. Pie katras neatbilstības norādi numuru, ierīci, valodu un ekrānuzņēmumu.
+
 Versijai 0.23.1. [In English](USER_GUIDE.md)
+
+**0.46.1 apskate.** Telefonā izvēlies „Pievienoties nodarbībai” zem valodas pogām un ievadi kodu. Poga „Skenēt QR kodu” ar žetonu „Izstrādē” atver tikai dizaina priekšskatījumu. Kamera netiek ieslēgta. Kameras loga iestatījumus aizver ar krustiņu.
+
+**0.46.0 dizaina kandidāts.** Ja logs ir zems, ritini saturu virs apakšējās pogu joslas. Vadītāja anketas iestatījumi šaurā logā izkārtojas cits zem cita.
 
 > Pirmajā reizē programma jautā, kas trenējas. Īsa instrukcija ir arī programmā: **Izvēlne → Palīdzība**.
 
@@ -80,14 +107,24 @@ Vēl ir nosauktā vieta (pēc signāla trāpi tur, kur pateikts), atmiņa, laika
 
 ## 5. Grupas nodarbība
 
-Vadītāja sākumlapā spied **Sākt nodarbību**. Četros soļos izvēlies:
+Vadītāja sākumlapā spied **Sākt nodarbību**. Priekšā ir seši īsi soļi:
 
 1. **Vingrinājums:** uzdevums un šāvienu skaits.
-2. **Dalībnieki:** skaits un katra vārds un uzvārds (obligāti; bez tiem nodarbība nesākas).
-3. **Aprīkojums:** automātiska vai manuāla mērķa noteikšana, kameras tips un skaits.
-4. **Drošība:** pēc animācijas apstiprini visus četrus punktus.
+2. **Dalībnieki:** pozīciju skaits, sērijas, piegājieni un rindas kārtība.
+3. **Aprīkojums:** automātiska vai manuāla mērķa noteikšana, kameras tips un skaits, mērķu un kameru sadalījums.
+4. **Anketa:** grupa, papildu lauki ar nosaukumiem, pieteikšanās telefonā un datu glabāšana.
+5. **Drošība:** pēc animācijas apstiprini visus četrus punktus.
+6. **Kopsavilkums:** izvēlētais vienuviet, QR reģistrācija, rinda un vārdi pozīcijām bez telefoniem.
 
-Spied **Uz treniņu**. Kad pie katra vārda ir **Gatavs**, spied **Sākt visiem**. Sērijas laikā katra logā redzams kameras attēls vai, izvēloties **Grafiskais**, zīmēts mērķis. **Pārtraukt visiem** aptur visus uzreiz.
+Vadītāja un individuālā treniņa iestatījumi saglabājas atsevišķi. Nodarbību var sākt arī bez dalībniekiem un pievienot tos vēlāk (ar QR kodu vai ar roku).
+
+Spied **Uz treniņu**. Sēriju var sākt, kad pozīcijā ir apstiprināts dalībnieks; kameru un mērķi pārbauda ar **Tests**. Sērijas laikā katra logā redzams kameras attēls vai, izvēloties **Grafiskais**, zīmēts mērķis. **Pārtraukt visiem** aptur sēriju, pēc tam var **Turpināt** vai **Pabeigt**. Ja dalībnieks atvienojas vai aiziet, sērija apstājas un vadītājs to redz mērķa logā. Ja dalībniekam jāatkārto vingrinājums, to apstiprina vadītājs. Nodarbību beidz ar pogu **Beigt nodarbību** dalībnieku sagatavošanas lapā pie reģistrācijas. Sērijas un piegājienus var mainīt arī pēc izlozes.
+
+**QR skeneris un savienojums:** telefonā **Skenēt QR kodu** ieslēdz kameru, kamēr skenera logs ir atvērts. Ja savienojums pārtrūkst, spied **Atjaunot savienojumu**.
+
+**Mērķi:** katram šāvējam ir savs mērķa numurs, arī ar vairākām kamerām.
+
+**Telefoni kā kameras:** poga **+ Telefons** rāda QR kodu. Var pievienot vairākus telefonus, katru nosaukt un mērķa loga iestatījumos izvēlēties kameru. Ar daudziem telefoniem vienlaikus tas vēl nav pārbaudīts.
 
 | Poga | Taustiņš | Ko dara |
 |---|---|---|
@@ -108,13 +145,18 @@ Ja sērija vēl notiek, programma pirms rezultātu dzēšanas pārjautā.
 - **Distance** izvēle sākuma ekrānā tikai pieraksta attālumu pie rezultāta.
 - Ja trenējas vairāki, pēc sērijas redzama **Rezultātu tabula** (telefonā poga „Tabula”) ar uzvarētāju un ātrāko trāpījumu.
 
-Grupas rezultātā katra šāvēja logā ir poga **Atskaņot**.
+Grupas rezultātā katra šāvēja logā ir poga **Atskaņot**. Dalībnieka telefonā pēc sērijas ir **Atskaņot šāvienus** ar to pašu kustību.
+
+Kad dalībnieks atstāj pozīciju, vadītājs ar pogu **Turpināt** var atļaut vēl sērijas vai piegājienus. Analīzē attālumi ir gredzenos un milimetros.
+
+Ja šāviens reģistrēts kļūdaini, vadītājs mērķa loga augšā spiež **Labot šāvienus** un pie šāviena **Neieskaitīt**; **Atjaunot** to atgriež. Sērijas laikā neieskaitītā vietā var šaut vēlreiz.
 
 ## 6. Iestatījumi treniņa laikā
 
 Poga **Iestatījumi** treniņa ekrāna augšā:
 
-- **Sērija:** šāvienu skaits, kodu norādes un treniņa attēls (**Kamera / Grafiskais**).
+- **Sērija:** šāvienu skaits, kodu norādes, **Tvert ap mērķi** un treniņa attēls (**Kamera / Grafiskais**).
+- **Tvert ap mērķi (Tvert / Netvert):** ieslēgts, ieskaita arī garāmšāvienus ap lapu (0 punktu) un rāda visu, ko redz kamera. Tas pats slēdzis ir treniņa sākumā. Ja istabā kustība vai mirgo gaismas, var rasties viltus šāvieni. Ja vienā kamerā ir vairāki mērķi, laukumu starp tiem dala pa vidu; „?” pie šāviena nozīmē, ka tas trāpīja pie robežas.
 - **Sarkanais uz gaiša fona** („Papildu”; web kamera, sarkanais lāzers): uztver punktu arī pēc sarkanuma. Izslēdz, ja parādās viltus šāvieni.
 - **Kalibrēšana:** tiklīdz kamera redz mērķi, programma ekrāna vidū piedāvā kalibrēt gaismai. Tās laikā turi kameru un mērķi nekustīgi (telefonu noliec, netur rokā) un nešauj. Vari izvēlēties **Neveikt kalibrēšanu**.
 - **Kamera:** kameras izvēle, auto kalibrācija un ekspozīcija. Auto kalibrāciju palaid pēc kameras novietošanas; tās laikā nelieto lāzeru un nestāvi priekšā mērķim.
@@ -194,9 +236,35 @@ Grupas treniņā dalībnieks var redzēt savu mērķi savā telefonā un nenākt
 
 1. Dalībnieka logā datorā nospied telefona pogu. Parādās QR kods.
 2. Dalībnieks noskenē kodu ar telefona kameru un nospiež „Skatīt manu mērķi”.
-3. Datorā nospied „Pievienot”. Telefonā redzami tikai šī dalībnieka trāpījumi un punkti.
+3. Datorā nospied „Pievienot”. Telefonā redzami tikai šī dalībnieka dati: laiks, komanda „UGUNI!”, mērķis, punkti un šāvienu tabula. Poga augšā ieslēdz pilnekrānu (iPhone pārlūks to neļauj).
 
 Kods der vienai ierīcei. Savienojums beidzas, kad aizver treniņu vai nospiež „Atvienot”; lai savienotu vēlreiz, vajag jaunu kodu.
+
+## Nodarbība: dalības beigas un savienojums
+
+- „Beigt dalību” telefona apakšā izņem dalībnieku no rindas. Pieteikuma datus telefonā dzēš, rezultātu vēsture paliek; vadītāja sarakstā ieraksts ir ar atzīmi „Beidza dalību”.
+- „Nodarbība šobrīd nav aktīva”: vadītāja dators neatbild. „Nav savienojuma”: jāpārbauda tīkls. Telefons turpina mēģināt pats.
+- Sākot jaunu nodarbību, iepriekšējie dalībnieki ir sadaļā „Iepriekšējo nodarbību ieraksti”.
+
+## Rezultātu ekrāns
+
+Otrs monitors vai projektors dalībniekiem: vietas, rezultāti, kas šauj, kas nākamais un kurā pozīcijā jāiet.
+
+1. Vadītāja sagatavošanā (solis „Dalībnieki”) vai grupas treniņā spied „Ekrāns”, tad „Atvērt ekrānu jaunā logā”.
+2. Pārvelc logu uz otru ekrānu un uzklikšķini tajā, lai tas atvērtos pa visu ekrānu.
+3. Galveno logu neaizver: ekrāns rāda to, kas notiek tajā.
+
+Vietu nosaka punktu summa, vienādas summas gadījumā desmitnieku skaits. Numurs ir pieteiktajiem un ar roku pievienotajiem dalībniekiem; telefonā tas ir zem vārda. Ekrānā redzami vārdi, tāpēc pirms rādīšanas pārliecinies, ka tas dalībniekiem ir pieņemami; vārdus, rezultātus un izsaukumu var izslēgt. Jauna nodarbība sāk jaunu tabulu; bez nodarbības tā paliek līdz „Notīrīt ekrāna rezultātus”.
+
+## Apmācība un kļūdu analīze
+
+Sadaļā „Apmācība” soli pa solim atkārto drošības likumus, precīzas šaušanas pamatus, komandas šautuvē un kļūdu atpazīšanu. Dalībnieka telefonā tā atveras pēc drošības noteikumiem; pēdējā solī dalībnieks apstiprina, ka ir gatavs pozīcijai. Vadītājs to var izslēgt nodarbības iestatījumos („Apmācība telefonā pirms pozīcijas”).
+
+Ja sērijā ir vismaz 3 trāpījumi, zem rezultāta ir poga „Analizēt”. Tā parāda, kas visticamāk nav kārtībā, kāpēc un kā to labot. Zem 5 trāpījumiem tā ir agrīna norāde. Trāpījumi rāda tikai iespējamos iemeslus. Kreiļiem jāizvēlas „Kreilis”.
+
+## Izstrādātāja režīms (testēšanai)
+
+**Iestatījumi → Atvērt izstrādātāja logu** (vai Ctrl+Shift+D) atver jaunu logu. **Žurnālā** redzams, kas spiests, kas atvēries, paziņojumi, stāvokļi, kamera un kļūdas; ar **Lejupielādēt žurnālu** vai **Kopēt tekstu** to var pievienot kļūdas aprakstam. **Ierīce**, **Krātuve** un **Rādīšana** palīdz pārbaudīt datoru vai telefonu: elementu robežas, pieskārieni, ekrāna izmērs. Dati paliek šajā pārlūkā; ievadīto tekstu neraksta, dalībnieku vārdus aizklāj. Režīmu izslēdz cilnē **Lietotne**.
 
 ## Ja kaut kas nestrādā
 
@@ -224,3 +292,20 @@ cadet.latvia@gmail.com
 ## Autortiesības
 
 Autors: Jānis Eglis. © 2025–2026 Jānis Eglis. Visas tiesības aizsargātas. Ārējās bibliotēkas un resursi saglabā to attiecīgās licences.
+
+## Nodarbība ar dalībnieku telefoniem
+
+1. Nodarbības solī „Dalībnieki” nospied „Atvērt reģistrāciju” un parādi QR kodu.
+2. Dalībnieki noskenē kodu, ieraksta vārdu un uzvārdu un nospiež „Pieteikties”. Sarakstā redzi, kurš savienots.
+3. „Ielikt nākamos logos” piešķir vietas; katra telefonā parādās viņa vieta, bet sērijas laikā mērķis un rezultāti.
+4. „Beigt nodarbību” aizver nodarbību visos telefonos.
+
+**Nodarbības gaita:** 1. solī izvēlies vingrinājumu (šāvienu skaitu sērijā). 2. solī izvēlies pozīciju skaitu, sērijas un piegājienus un parādi QR. Dalībnieku uzņem no saraksta vai zvaniņa labajā augšā. Dalībnieks telefonā izlasa drošības noteikumus. Spied **Izlozēt un aicināt**: telefonā parādās, kurš rindā, „Tu esi nākamais” un uz kuru pozīciju iet. Ja iestatījumos ieslēgta atļauja pozīcijā, pēc „Esmu pozīcijā” spied **Atļaut**. Sāc ar **Sākt visiem** vai katru logu atsevišķi. Pēc pēdējās sērijas telefonā ir „Atstāj pozīciju”, un pēc „Sapratu” tiek aicināts nākamais. Neatnākušu **Izlaid** vai **Izslēdz**; rindu pārkārto ar bultām. Dalībniekam bez telefona spied **Pievienot dalībnieku**, un pēc viņa sērijām **Atbrīvot pozīciju**.
+
+Vadītāja lapai nodarbības laikā jāpaliek atvērtai. Sadaļā „Nodarbības iestatījumi” var izslēgt klātbūtnes un vadītāja apstiprinājumu (tie ir ieslēgti) un citas iespējas, mainīt anketas laukus (sākumā „Klase / kurss”), pievienot anketas laukus, noteikt glabāšanas termiņu un saglabāt profilu. Dalībnieku var pievienot arī ar roku, labot, dzēst un lejupielādēt sarakstu. Dati glabājas tikai vadītāja pārlūkā.
+
+- **Kamera nestrādā:** zem QR koda ir adrese `…/#/kods` un 6 zīmju kods. Dalībnieks atver adresi un ieraksta kodu (tas der apmēram 10 minūtes; ekrānā vienmēr ir derīgais).
+- **Otrs ekrāns:** „Atvērt jaunā logā” atver QR un kodu atsevišķā logā, ko var pārvilkt uz monitoru vai projektoru.
+- **Cita grupa:** mainot grupas nosaukumu, sākas jauna nodarbība ar jaunu kodu. Kas visu izpildījis, var spiest „Piedalīties vēlreiz”.
+- **Rezultāti telefonā:** ja ieslēgts „trāpījumus redz tikai pēc sērijas”, sērijas laikā redzams tikai šāvienu skaits. Vēsturē sēriju atver ar pieskārienu.
+- Telefona skaņas sāk darboties pēc pirmā pieskāriena; iPhone klusais režīms tās var apklusināt.

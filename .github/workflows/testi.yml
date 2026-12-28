@@ -1,4 +1,6 @@
 # Saskarnes testi ar imitētu kameru. Tikai pēc tiem izvieto Cloudflare vides (cloudflare.yml).
+# Sīks labojums (PR pēdējā commit ziņā „[sikums]”; noteikumi AGENTS.md): pilnā komplekta vietā īsa pārbaude un tikai testa vide.
+# Push uz main (publiskā vide) vienmēr pārbauda visu.
 name: Saskarnes testi
 
 on:
@@ -16,7 +18,50 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  apjoms:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      atra: ${{ steps.zina.outputs.atra }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: github.event_name == 'pull_request'
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Vai PR pēdējais commit ir sīks labojums
+        id: zina
+        if: github.event_name == 'pull_request'
+        run: |
+          if git log -1 --format=%B 'HEAD^2' | grep -qF '[sikums]'; then
+            echo "atra=true" >> "$GITHUB_OUTPUT"
+            echo "::notice::Sīks labojums: pilnais pārbaužu komplekts netiek palaists."
+          fi
+
+  # Cits nosaukums, lai to nekad neieskaita kā izturētu „testi”.
+  atra:
+    name: Ātrā pārbaude
+    needs: apjoms
+    if: needs.apjoms.outputs.atra == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - name: Vēsturiskie faili nav mainīti
+        run: grep -v ' [ *]\?app/' MANIFEST.sha256 | sha256sum -c --quiet
+      - name: Programmas kods nolasāms, abas valodas pilnas
+        run: |
+          find app/src -name '*.js' -print0 | xargs -0 -n1 node --check
+          node tests/audits/valodas.cjs
+
   testi:
+    needs: apjoms
+    if: needs.apjoms.outputs.atra != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     defaults:
@@ -67,7 +112,9 @@ jobs:
           retention-days: 2
 
   cloudflare:
-    needs: testi
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    needs: [testi, atra]
+    if: >-
+      !cancelled() && (needs.testi.result == 'success' || needs.atra.result == 'success') &&
+      (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
     uses: ./.github/workflows/cloudflare.yml
     secrets: inherit

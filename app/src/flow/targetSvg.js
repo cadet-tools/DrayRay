@@ -1,4 +1,6 @@
 // Digitālais mērķis ar numurētiem trāpījumiem (maketi 11, 12, 17). Tikai zīmē datus; punktus neskaita.
+import { put } from '../i18n.js';
+import { isFar } from '../scoring.js';
 import { artMarkup } from '../targets/picture.js';
 
 const NS = 'http://www.w3.org/2000/svg';
@@ -27,7 +29,7 @@ export function targetSvg(config, label, sheet = null) {
   const { rings, ringStep, targetAspect } = config;
   const cx = 500, cy = 500, unit = 1000; // 1 = mērķa platums
   const R = (s) => ringStep * (rings - s + 1) * unit;
-  const svg = node('svg', { viewBox: sheet ? '0 -30 1000 1060' : '0 0 1000 1000', class: 'dtarget' });
+  const svg = node('svg', { viewBox: sheet ? '-30 -30 1060 1060' : '0 0 1000 1000', class: 'dtarget' });
   // Bez nosaukuma attēls atkārto punktus, kas ir tekstā blakus.
   if (label) { svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', label); } else svg.setAttribute('aria-hidden', 'true');
   const zones = node('g', {});
@@ -52,15 +54,28 @@ export function targetSvg(config, label, sheet = null) {
   const dots = node('g', {});
   const banner = node('text', { x: cx, y: cy, class: 'dt-banner' });
   svg.append(lines, dots, banner);
-  const clamp = (v) => Math.max(sheet ? -10 : 20, Math.min(sheet ? 1010 : 980, v));
-  const at = (p) => [clamp(cx + (p.u - 0.5) * unit), clamp(cy + (p.v - targetAspect / 2) * unit)];
+  const raw = (p) => [cx + (p.u - 0.5) * unit, cy + (p.v - targetAspect / 2) * unit];
+  // Redzamā laukuma puse; 500 ir tieši lapa. Tālus trāpījumus parāda, attālinot visu mērķi.
+  // Zonu lapas zīmējums ir nedaudz augstāks par mērķa kvadrātu.
+  const base = sheet ? 530 : 500;
+  let half = base;
+  const clamp = (v) => Math.max(520 - half, Math.min(480 + half, v));
+  const at = (p) => raw(p).map(clamp);
+  const fit = (shots) => {
+    half = Math.max(base, ...shots.filter((s) => isFar(s, targetAspect)).flatMap(raw).map((v) => Math.abs(v - 500) + 60));
+    svg.setAttribute('viewBox', `${500 - half} ${500 - half} ${2 * half} ${2 * half}`);
+    svg.style.setProperty('--zoom', half / 500);
+  };
   const path = (list) => list.map((p) => at(p).join(',')).join(' ');
   // Rezultātā papildus: kustības līnijas, līnija starp trāpījumiem un izcelšana, uzvedot.
   let scores = [];
   let run = 0; // atskaņošanas kārtas numurs; jauns zīmējums to pārtrauc
   const stop = () => { run += 1; svg.querySelector('.dt-laser')?.remove(); svg.classList.remove('playing', 'focus'); };
+  let shown = { shots: [], options: {} };
   svg.setShots = (shots, { traces = false, connect = false, onHover } = {}) => {
     stop();
+    shown = { shots, options: { traces, connect } };
+    fit(shots);
     lines.replaceChildren();
     // Rezultātā (connect) iekrāso visus gredzenus, kuros trāpīts.
     zones.replaceChildren(...(connect && !sheet ? [...new Set(shots.map((s) => s.score).filter(Boolean))] : []).map((score) => (score === rings
@@ -74,7 +89,7 @@ export function targetSvg(config, label, sheet = null) {
     dots.replaceChildren(...shots.map((shot, i) => {
       const [x, y] = at(shot);
       const g = node('g', { class: shot.score ? 'dt-shot' : 'dt-shot miss', 'data-i': i });
-      g.append(node('circle', { cx: x, cy: y, r: 22 }), node('text', { x, y }, i + 1));
+      g.append(node('circle', { cx: x, cy: y, r: 22 * half / 500 }), node('text', { x, y }, i + 1));
       if (onHover) {
         hoverOrTap(g, i, onHover);
       }
@@ -136,5 +151,47 @@ export function targetSvg(config, label, sheet = null) {
     svg.querySelectorAll('[data-score]').forEach((n) => n.classList.toggle('hi', Number(n.dataset.score) === scores[i]));
   };
   svg.setBanner = (text) => { if (banner.textContent !== text) banner.textContent = text; };
+  // Pieskāriens mērķim to atver pa visu ekrānu; tur vēl var pietuvināt un pārbīdīt.
+  svg.zoomable = () => {
+    svg.classList.add('zoomable');
+    svg.addEventListener('click', (e) => { if (!(e.target.closest?.('.dt-shot'))) openZoom(config, shown, sheet); });
+    return svg;
+  };
   return svg;
+}
+
+export function openZoom(config, { shots, options = {} }, sheet = null) {
+  document.querySelectorAll('.zoom-dlg').forEach((d) => d.close());
+  const big = targetSvg(config, '', sheet);
+  big.setShots(shots, options);
+  const area = document.createElement('div');
+  area.className = 'zoom-area';
+  area.append(big);
+  const make = (key, fn) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    put(b, key);
+    b.addEventListener('click', fn);
+    return b;
+  };
+  const dlg = document.createElement('dialog');
+  dlg.className = 'zoom-dlg';
+  // Pietuvina ap pieskārienu; vēl viens pieskāriens atgriež visu mērķi.
+  const zoom = (at = null) => {
+    const on = !area.classList.contains('in');
+    const box = area.getBoundingClientRect();
+    const fx = at ? (at.clientX - box.left) / box.width : 0.5, fy = at ? (at.clientY - box.top) / box.height : 0.5;
+    area.classList.toggle('in', on);
+    put(toggle, on ? 'zoom.out' : 'zoom.in');
+    if (on) { area.scrollLeft = fx * area.scrollWidth - box.width / 2; area.scrollTop = fy * area.scrollHeight - box.height / 2; }
+  };
+  const toggle = make('zoom.in', () => zoom());
+  big.addEventListener('click', zoom);
+  const bar = document.createElement('div');
+  bar.className = 'zoom-bar';
+  bar.append(toggle, make('common.close', () => dlg.close()));
+  dlg.append(area, bar);
+  dlg.addEventListener('close', () => dlg.remove());
+  (document.fullscreenElement || document.body).append(dlg);
+  dlg.showModal();
 }

@@ -2,6 +2,7 @@
 // Auto kalibrācijas rezultātus un mērķa ģeometriju NESAGLABĀ: tie atkarīgi no telpas
 // un kameras novietojuma, tāpēc katrā treniņā jānosaka no jauna.
 
+import { MASKS_MAX } from './engine/zones.js';
 import { TASK_IDS } from './edu/tasks.js';
 import { OWN_MAX } from './edu/questions.js';
 import { DISTANCES, EXERCISES } from './exercises.js';
@@ -20,6 +21,29 @@ export const NAME_MAX = 60;
 export const cleanName = (v) => (typeof v === 'string' ? v.replace(/\s+/g, ' ').trim().slice(0, NAME_MAX) : '');
 // Vadītāja nodarbībā obligāts vārds un uzvārds: vismaz divi vārdi.
 export const isFullName = (v) => cleanName(v).split(' ').filter((w) => /\p{L}/u.test(w)).length >= 2;
+
+const cleanList = (list, check) => (Array.isArray(list) ? list.slice(0, 4).map((v) => check(v) ?? null) : undefined);
+
+// Laukums kadrā: četri stūri kadra daļās.
+function cleanShape(v) {
+  if (!Array.isArray(v) || v.length !== 4) return undefined;
+  const points = v.map((p) => ({ x: num(obj(p).x, 0, 1), y: num(obj(p).y, 0, 1) }));
+  return points.some((p) => p.x === undefined || p.y === undefined) ? undefined : points;
+}
+
+// Katra mērķa loga tveršana, skats, zonas forma un izslēgtie laukumi.
+function cleanAreas(s) {
+  const flag = (v) => (typeof v === 'boolean' ? v : undefined);
+  return compact({
+    windowAround: cleanList(s.windowAround, flag),
+    windowView: cleanList(s.windowView, flag),
+    windowMasksOn: cleanList(s.windowMasksOn, flag),
+    windowZones: cleanList(s.windowZones, (v) => cleanShape(v)),
+    windowPerTarget: cleanList(s.windowPerTarget, flag),
+    windowExtra: cleanList(s.windowExtra, (v) => (Array.isArray(v) ? v.slice(0, 3).filter((x) => int(x, 0, 3) !== undefined) : undefined)),
+    windowMasks: cleanList(s.windowMasks, (v) => (Array.isArray(v) ? v.slice(0, MASKS_MAX).map(cleanShape).filter(Boolean) : undefined))
+  });
+}
 
 function cleanPanel(p) {
   const s = obj(p);
@@ -56,12 +80,28 @@ export function cleanSaved(raw) {
       cameraLabels: Array.isArray(s.cameraLabels)
         ? s.cameraLabels.slice(0, 4).map((d) => (typeof d === 'string' ? d.slice(0, 120) : ''))
         : undefined,
-      names: Array.isArray(s.names) ? s.names.slice(0, 4).map(cleanName) : undefined
+      names: Array.isArray(s.names) ? s.names.slice(0, 4).map(cleanName) : undefined,
+      // Katra loga kamera, mērķis un noteikšana.
+      windowCameras: Array.isArray(s.windowCameras) ? s.windowCameras.slice(0, 4).map((d) => (typeof d === 'string' ? d : null)) : undefined,
+      windowTargets: cleanList(s.windowTargets, (v) => int(v, 0, 3)),
+      windowModes: cleanList(s.windowModes, (v) => one(v, ['auto', 'manual'])),
+      ...cleanAreas(s)
+    }),
+    // Individuālā treniņa izvēles glabā atsevišķi no vadītāja nodarbības.
+    solo: compact({
+      exercise: one(obj(r.solo).exercise, EXERCISE_IDS),
+      shotCount: int(obj(r.solo).shotCount, 1, 100),
+      distance: one(obj(r.solo).distance, DISTANCES),
+      target: int(obj(r.solo).target, 0, 3),
+      mode: one(obj(r.solo).mode, ['auto', 'manual']),
+      ...cleanAreas(obj(r.solo))
     }),
     ui: compact({
       volume: num(u.volume, 0, 100),
       muted: typeof u.muted === 'boolean' ? u.muted : undefined,
       guides: typeof u.guides === 'boolean' ? u.guides : undefined,
+      around: typeof u.around === 'boolean' ? u.around : undefined,
+      masks: typeof u.masks === 'boolean' ? u.masks : undefined,
       feed: one(u.feed, ['camera', 'graphic']),
       appMode: one(u.appMode, ['training', 'edu'])
     }),

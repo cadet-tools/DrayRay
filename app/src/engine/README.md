@@ -5,7 +5,8 @@ Kadrs → „trāpījums: kur un kad”. Viens `HitEngine` katram dalībniekam u
 | Fails | Kas tajā ir |
 |---|---|
 | `hitEngine.js` | Trāpījumu noteikšana, sliekšņi, fona atsauce |
-| `geometry.js` | Mērķa zona kamerā un kameras punkts mērķa koordinātēs |
+| `geometry.js` | Mērķa zona kamerā, kameras punkts mērķa koordinātēs, kadra dalīšana starp mērķiem |
+| `aroundEngine.js` | Trāpījumi ārpus mērķa zonas, kad ieslēgts „Tvert ap mērķi” |
 
 Pikseļu funkcijas paliek `../laser.js`, homogrāfija `../homography.js`.
 
@@ -39,7 +40,7 @@ Web kamerai ar sarkano lāzeru (`settings.redBoost`, noklusējumā ieslēgts) p�
 
 `{ type: 'hit' | 'trace', u, v }`. Laiks ir `now`, ko izsaucējs iedeva.
 
-- `u`, `v` ir mērķa koordinātēs: `u` no 0 līdz 1 pa platumu, `v` no 0 līdz `aspect` pa augstumu; centrs ir `0.5`, `aspect / 2`. Punkts drīkst būt līdz 0,08 ārpus robežas.
+- `u`, `v` ir mērķa koordinātēs: `u` no 0 līdz 1 pa platumu, `v` no 0 līdz `aspect` pa augstumu; centrs ir `0.5`, `aspect / 2`. Punkts drīkst būt līdz 0,08 ārpus robežas; ar `geometry.margin` (režīms „Tvert ap mērķi”) arī daudz tālāk.
 - `hit`: jauns šāviens. `trace`: tas pats punkts kustas.
 
 ## Diagnostika

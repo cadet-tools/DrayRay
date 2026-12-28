@@ -1,150 +1,93 @@
-// Mērķu bibliotēka, drukas lapas un vadības lapa ar IMITĒTU kameru (nav fiziska lāzera tests).
-// Lietojums: node merki.cjs <ports> <grupa>: katalogs, druka, biblioteka, vadiba
+// Mērķu piešķiršana (F02, F19, F20, F23): viens mērķis nekad nepienākas diviem šāvējiem. IMITĒTA kamera;
+// ar īstām kamerām un telefonu tas NAV pārbaudīts. Lietojums: node merki.cjs <ports>
+const fs = require('fs');
+const path = require('path');
 const L = require('./lib.cjs');
-const [port, grp] = process.argv.slice(2);
-const url = (path) => `http://127.0.0.1:${port}/${path}`;
+const port = process.argv[2];
 let bad = 0;
-const ok = (name, pass, info = '') => { if (!pass) bad++; console.log(`${pass ? 'OK  ' : 'KĻŪDA'} ${grp} | ${name}${pass ? '' : ' | ' + (typeof info === 'string' ? info : JSON.stringify(info))}`); };
-
-async function page(b, vp, lang) {
-  const c = await L.ctx(b, vp);
-  if (lang) await c.addInitScript((l) => localStorage.setItem('dryray_lang', l), lang);
-  const p = await c.newPage();
-  p.setDefaultTimeout(15000);
-  p.errs = [];
-  p.on('pageerror', (e) => p.errs.push(e.message));
-  p.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) p.errs.push(m.text()); });
-  return p;
-}
-const noErrors = (p) => ok('nav JS kļūdu', !p.errs.length, p.errs);
-const wide = (p) => p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
-const SHEETS = 10; // ar vadības lapu
-const ZONED = 7;   // lapas, kuru zonu punktus programma vēl neskaita
-
-const G = {
-  async katalogs(b) {
-    const p = await page(b);
-    await p.goto(url('targets/generator.html')); await p.waitForSelector('.sheet');
-    const info = await p.evaluate(async () => {
-      const { SHEETS } = await import('../src/targets/catalog.js');
-      const A = 273 / 186;
-      const pts = (z) => (z.shape === 'poly' ? z.points : z.shape === 'rect' ? [[z.x, z.y], [z.x + z.w, z.y + z.h]] : [[z.cx - z.r, z.cy - z.r], [z.cx + z.r, z.cy + z.r]]);
-      return {
-        ids: SHEETS.map((s) => s.id),
-        outside: SHEETS.flatMap((s) => s.zones.filter((z) => pts(z).some(([u, v]) => !(u >= 0 && u <= 1 && v >= 0 && v <= A))).map((z) => `${s.id}/${z.id}`)),
-        doubled: SHEETS.filter((s) => new Set(s.zones.map((z) => z.id)).size !== s.zones.length).map((s) => s.id),
-        unnamed: SHEETS.filter((s) => ![s.name, s.about].every((x) => x.lv && x.en)).map((s) => s.id),
-        zoned: SHEETS.filter((s) => s.scoring === 'zones').length,
-        noShoot: SHEETS.find((s) => s.id === 'hostage').zones.filter((z) => z.noShoot && z.score === 0).length
-      };
-    });
-    ok('lapu nosaukumi neatkārtojas', info.ids.length === SHEETS && new Set(info.ids).size === SHEETS, info.ids);
-    ok('visas zonas ir mērķa rāmī', !info.outside.length, info.outside);
-    ok('zonu nosaukumi lapā neatkārtojas; teksti abās valodās', !info.doubled.length && !info.unnamed.length, info);
-    ok('ķīlniekam aizliegtās zonas dod 0', info.noShoot === 2 && info.zoned === ZONED, info);
-    noErrors(p);
-  },
-
-  async druka(b) {
-    const p = await page(b);
-    await p.goto(url('targets/generator.html')); await p.waitForSelector('.sheet');
-    const sheets = await p.$$eval('#sheetPick option', (o) => o.map((x) => x.value));
-    for (const id of sheets) {
-      await p.selectOption('#sheetPick', id);
-      const codes = await p.$$eval('.sheet', (e) => e.map((s) => s.querySelectorAll('.mwrap svg').length).join());
-      ok(`${id}: komplekta lapas ar 4 kodiem`, codes === (id === 'control' ? '4' : '4,4,4,4'), codes);
-    }
-    // Uz lapām nedrīkst būt sarkanā: web kameras režīmā to uztvertu kā lāzera punktu.
-    await p.addStyleTag({ content: '.bar{display:none}' });
-    for (const id of sheets) {
-      await p.selectOption('#sheetPick', id, { force: true });
-      await p.waitForTimeout(150);
-      const png = (await (await p.$('.sheet')).screenshot()).toString('base64');
-      const red = await p.evaluate(async (data) => {
-        const im = new Image(); im.src = 'data:image/png;base64,' + data; await im.decode();
-        const c = document.createElement('canvas'); c.width = im.width; c.height = im.height;
-        const x = c.getContext('2d'); x.drawImage(im, 0, 0);
-        const d = x.getImageData(0, 0, c.width, c.height).data;
-        let n = 0;
-        for (let i = 0; i < d.length; i += 4) if (d[i] - d[i + 1] > 30 && d[i] - d[i + 2] > 30) n++;
-        return n;
-      }, png);
-      ok(`${id}: lapā nav sarkanu laukumu`, red === 0, String(red));
-    }
-    await p.goto(url('targets/generator.html?t=hostage&n=2')); await p.waitForSelector('.sheet');
-    ok('adrese izvēlas mērķi un lapu skaitu', (await p.$$('.sheet')).length === 2 && await p.$eval('#sheetPick', (e) => e.value) === 'hostage');
-    const pdf = await p.pdf({ preferCSSPageSize: true, printBackground: true });
-    const pages = (pdf.toString('latin1').match(/\/Type\s*\/Page\b/g) || []).length;
-    ok('drukā tieši 2 lappuses', pages === 2, String(pages));
-    await p.setViewportSize({ width: 390, height: 844 });
-    ok('telefonā bez horizontālas ritināšanas', await wide(p));
-    noErrors(p);
-  },
-
-  async biblioteka(b) {
-    for (const [width, height, lang] of [[1366, 768, 'lv'], [390, 844, 'en']]) {
-      const p = await page(b, { width, height }, lang);
-      await p.goto(url('#/merki')); await L.enter(p);
-      await p.evaluate(() => { location.hash = '#/merki'; }); await p.waitForSelector('.lib-card');
-      ok(`${width}: mērķu kartītes`, (await p.$$('.lib-card')).length === SHEETS);
-      ok(`${width}: komplekts pa 4; vadības lapa 1`, await p.$$eval('.lib-card .lib-print', (e) => e.map((a) => new URL(a.href).searchParams.get('n')).join()) === '4,4,4,4,4,4,4,4,4,1');
-      ok(`${width}: zonu lapām ir paskaidrojums, „Izstrādē” vairs nav`, (await p.$$('.lib-card .wip')).length === 0 && (await p.$$('.lib-card .lib-note')).length === ZONED + 1);
-      await p.click('.lib-copies [data-v="2"]');
-      ok(`${width}: lapu skaitu var mainīt`, /n=2/.test(await p.$eval('.lib-card .lib-print', (a) => a.href)));
-      await p.selectOption('#libExercise', 'speed');
-      ok(`${width}: ātrumam iesaka siluetu ar gredzeniem`, /t=silhouette-rings/.test(await p.$eval('.lib-exercise .lib-print', (a) => a.href)));
-      await p.selectOption('#libSheet', 'shapes');
-      ok(`${width}: ieteikto var nomainīt`, /t=shapes/.test(await p.$eval('.lib-exercise .lib-print', (a) => a.href)));
-      await p.selectOption('#libExercise', 'sequence');
-      ok(`${width}: brīdina, ja lapu par maz`, await p.isVisible('.lib-exercise .lib-note.bad'));
-      ok(`${width}: bez horizontālas ritināšanas`, await wide(p));
-      if (lang === 'en') ok('EN bez latviešu teksta', !/[āčēģīķļņšūž]/i.test(await p.$eval('#info', (e) => e.innerText)));
-      await p.screenshot({ path: `${__dirname}/shots/merki-${width}.png` });
-      noErrors(p);
-    }
-  },
-
-  // Grupas treniņš: mērķis un vadības lapa vienā kadrā; sāk, aptur un notīra ar imitētu punktu.
-  async vadiba(b) {
-    const gen = await page(b, { width: 1000, height: 1400 });
-    await gen.goto(url('targets/generator.html?t=control')); await gen.waitForSelector('.sheet');
-    await gen.addStyleTag({ content: '.bar{display:none}' });
-    const control = 'data:image/png;base64,' + (await (await gen.$('.sheet')).screenshot()).toString('base64');
-    const p = await page(b);
-    await p.goto(url('#/iestatijumi')); await L.enter(p);
-    await p.waitForFunction(() => window.cv && window.cv.Mat, null, { timeout: 40000 });
-    await p.evaluate(([t, u]) => window.__sim.load([t, u], [{ x: 200, y: 60, w: 400 }, { x: 760, y: 120, w: 340 }]), [L.sheets[0], control]);
-    await p.evaluate(() => document.querySelector('#shooterChooser [data-n="1"]').click());
-    await L.start(p);
-    const phase = (re) => p.waitForFunction((r) => new RegExp(r).test(document.querySelector('.phase')?.textContent || ''), re, { timeout: 15000 });
-    const busy = () => p.$eval('#stopAllBtn', (e) => !e.disabled);
-    await phase('^Gatavs');
-    await p.waitForTimeout(1500);
-    const press = (mx, my) => p.evaluate(([x, y]) => window.__sim.shot(1, x, y, 200), [mx, my]);
-    await press(62, 150);
-    await phase('Šauj');
-    ok('šāviens pa „SĀKT” sāk sēriju', true);
-    await p.waitForTimeout(700);
-    await p.evaluate(() => window.__sim.shot(0, 105, 148.5));
-    await p.waitForTimeout(2800);
-    await press(148, 150);
-    ok('„NOTĪRĪT” sērijas laikā sēriju nedzēš', await busy());
-    await p.waitForTimeout(2800);
-    await press(62, 150);
-    await p.waitForFunction(() => document.querySelector('#stopAllBtn').disabled, null, { timeout: 8000 });
-    ok('šāviens pa „APTURĒT” aptur sēriju', true);
-    await p.waitForTimeout(2800);
-    await press(148, 150);
-    await phase('^Gatavs');
-    ok('šāviens pa „NOTĪRĪT” notīra', true);
-    await p.screenshot({ path: `${__dirname}/shots/merki-vadiba.png` });
-    noErrors(p);
-  }
-};
+const ok = (name, pass, info = '') => { if (!pass) bad++; console.log(`${pass ? 'OK  ' : 'KĻŪDA'} merki | ${name}${pass ? '' : ' | ' + JSON.stringify(info)}`); };
+const TWO = [{ x: 160, y: 60, w: 400 }, { x: 720, y: 60, w: 400 }];
+const CODES = ['10 / 20', '50 / 60', '90 / 100', '130 / 140'];
 
 (async () => {
   const b = await L.launch();
-  try { await G[grp](b); } catch (e) { bad++; console.log(`KĻŪDA ${grp} | ${e.message}`); }
-  await b.close();
-  process.exit(bad ? 1 : 0);
+  fs.mkdirSync(path.join(__dirname, 'shots'), { recursive: true });
+  try {
+    // sheets: kuras lapas redz kamera; visas imitētās kameras redz vienu un to pašu.
+    const open = async ({ sheets, shooters = 2, cameras = 1, vp = { width: 1366, height: 768 }, mode = 'auto', lang = 'lv' }) => {
+      const c = await L.ctx(b, vp);
+      await c.addInitScript((l) => localStorage.setItem('dryray_lang', l), lang);
+      const p = await c.newPage();
+      p.setDefaultTimeout(20000);
+      p.errs = [];
+      p.on('pageerror', (e) => p.errs.push(e.message));
+      await p.goto(`http://127.0.0.1:${port}/#/iestatijumi`);
+      await L.enter(p);
+      await p.waitForFunction(() => window.cv && window.cv.Mat, null, { timeout: 40000 });
+      await p.evaluate(([u, pos]) => window.__sim.load(u, pos), [sheets.map((i) => L.sheets[i]), TWO.slice(0, sheets.length)]);
+      await L.pane(p, 'mode'); await p.click(`#setupModeSeg [data-m="${mode}"]`);
+      await p.evaluate(([n, m]) => {
+        document.querySelector(`#shooterChooser [data-n="${n}"]`).click();
+        document.querySelector(`#cameraChooser [data-n="${m}"]`).click();
+      }, [shooters, cameras]);
+      await L.start(p);
+      await p.waitForSelector('.shooter >> nth=1');
+      return p;
+    };
+    const codes = (p) => p.$$eval('.shooter .codes', (e) => e.map((x) => x.textContent.slice(0, x.textContent.indexOf(' / ', x.textContent.indexOf(' / ') + 1))));
+    const phases = (p) => p.$$eval('.phase', (e) => e.map((x) => x.textContent));
+    const chosen = (p) => p.$$eval('.target-select', (e) => e.map((x) => x.value));
+    const shot = (p, name) => p.screenshot({ path: path.join(__dirname, 'shots', `target-${name}.png`) });
+
+    // Viena kamera, lapas 3 un 4: logi paši paņem redzamos mērķus, katrs savu.
+    let p = await open({ sheets: [2, 3] });
+    await p.waitForTimeout(5000);
+    ok('logi paši paņem kamerā redzamos mērķus, katrs savu', (await codes(p)).sort().join('|') === [CODES[2], CODES[3]].sort().join('|') && (await phases(p)).every((x) => /^Gatavs/.test(x)), [await codes(p), await phases(p)]);
+    await shot(p, 'claim');
+    ok('nav neparedzētu kļūdu', !p.errs.length, p.errs);
+    await p.context().close();
+
+    // Divas kameras redz vienu lapu: mērķi nedrīkst dabūt abi.
+    for (const sheet of [0, 1]) {
+      p = await open({ sheets: [sheet], cameras: 2 });
+      await p.waitForTimeout(5000);
+      const c = await codes(p), ph = await phases(p);
+      ok(`divas kameras, viena lapa ${sheet + 1}: mērķis ir tikai vienam`, new Set(c).size === 2 && ph.filter((x) => /^Gatavs/.test(x)).length === 1 && c[ph.findIndex((x) => /^Gatavs/.test(x))] === CODES[sheet], [c, ph]);
+      await p.click('#startAllBtn');
+      await p.waitForFunction(() => [...document.querySelectorAll('.phase')].some((x) => /Šauj/.test(x.textContent)));
+      await p.waitForTimeout(600);
+      await p.evaluate(() => window.__sim.shot(0, 105, 148.5));
+      await p.waitForTimeout(600);
+      const counts = await p.$$eval('.s-shots', (e) => e.map((x) => Number(x.textContent.split('/')[0])));
+      ok(`divas kameras, viena lapa ${sheet + 1}: šāviens ieskaitīts vienam`, counts[0] + counts[1] === 1, counts);
+      await shot(p, `two-cameras-${sheet + 1}`);
+      await p.context().close();
+    }
+
+    // Manuāla izvēle: aizņemts mērķis citam nav pieejams; vienu laukumu nevar iezīmēt divreiz.
+    for (const [lang, vp] of [['lv', { width: 1366, height: 768 }], ['en', { width: 390, height: 844 }]]) {
+      p = await open({ sheets: [0, 1], mode: 'manual', lang, vp: { width: 1366, height: 768 } });
+      await p.setViewportSize(vp);
+      const taken = await p.$$eval('.target-select', (e) => e.map((s) => [...s.options].filter((o) => o.disabled).map((o) => o.value)));
+      ok(`${lang}: aizņemts mērķis sarakstā nav pieejams`, JSON.stringify(taken) === '[["1"],["0"]]', taken);
+      const mark = async (i) => {
+        const canvas = p.locator('.shooter canvas.view, .shooter canvas').nth(i);
+        await canvas.scrollIntoViewIfNeeded();
+        const r = await canvas.boundingBox();
+        for (const [x, y] of [[0.15, 0.2], [0.4, 0.2], [0.4, 0.8], [0.15, 0.8]]) await p.mouse.click(r.x + r.width * x, r.y + r.height * y);
+      };
+      await mark(0); await mark(1);
+      const ph = await phases(p);
+      const warned = await p.evaluate(() => !!document.querySelector('#toasts .toast[data-key="toast.targetTaken"]'));
+      ok(`${lang}: vienu laukumu divi šāvēji iezīmēt nevar`, warned && ph.filter((x) => /^(Gatavs|Ready)/.test(x)).length === 1, [ph, warned]);
+      await shot(p, `manual-${lang}`);
+      ok(`${lang}: nav neparedzētu kļūdu`, !p.errs.length, p.errs);
+      await p.context().close();
+    }
+  } catch (e) {
+    ok('pārbaude apstājās', false, e.message);
+  } finally {
+    await b.close();
+    process.exit(bad ? 1 : 0);
+  }
 })();

@@ -24,6 +24,7 @@ Stāvoklis 2026-12-22. Saraksta pilnīgumu pārbauda `tests/audits/licences.cjs`
 | OpenCV.js | Ielādē no `https://docs.opencv.org`, projektā nav | OpenCV | [Apache-2.0](https://opencv.org/license/) (no versijas 4.5.0) | Ja to iekļaus projektā, jāpievieno licences teksts un paziņojumi. [Publiskajā demonstrācijā](DRYRAY_DEMONSTRACIJA.md) ir kopija no `@techstark/opencv-js` ar licences tekstu `vendor/opencv-LICENSE.txt` |
 | Inter: `inter-latin-wght-normal.woff2`, `inter-latin-ext-wght-normal.woff2` | `app/assets/fonts/` | The Inter Project Authors | SIL OFL 1.1, teksts failā `LICENSE-Inter.txt` | Licences fails paliek blakus fontam; fontu nedrīkst pārdot atsevišķi |
 | Oswald: `oswald-latin-wght-normal.woff2`, `oswald-latin-ext-wght-normal.woff2` | `app/assets/fonts/` | The Oswald Project Authors | SIL OFL 1.1, teksts failā `LICENSE-Oswald.txt` | Tas pats |
+| CADET.LV logotips `cadet-lv.png` (Jāņa fails 2026-12-25, krāsas pielāgotas tumšam fonam) | `app/assets/` | CADET.LV | © CADET.LV | Kājenē pie „Izstrādātājs” |
 | Logotips `dryray-logo.png` un zīme `dr-mark.png` | `app/assets/` | Jānis Eglis | © Jānis Eglis | Nemaina rakstību, proporcijas un elementus |
 | Logotipa drukas variants `dryray-logo-print.svg` (pelēktoņos) | `app/assets/` | Jānis Eglis | © Jānis Eglis | Forma no oriģināla; tikai drukas lapām |
 | Ikonas un uzdevumu simboli | `app/index.html`, `app/src/edu/boards.js`, SVG | Zīmēti šim projektam | Projekta īpašums | – |
@@ -68,6 +69,10 @@ Lieto Python pakotnes `opencv-python` un Pillow. Projektā to nav, lietotājs t�
 
 `app/src/connect/vendor/qrcode.js` ir [qrcode-generator](https://www.npmjs.com/package/qrcode-generator) 2.0.4 (`dist/qrcode.mjs`), © 2009 Kazuhiko Arase, MIT licence (teksts faila sākumā). „QR Code” ir DENSO WAVE reģistrēta preču zīme.
 
+## QR koda lasītāja bibliotēka
+
+`app/src/connect/vendor/jsqr.js` ir [jsQR](https://www.npmjs.com/package/jsqr) 1.4.0 (`dist/jsQR.js`, ietīts kā ES modulis), © Cosmo Wolfe, Apache-2.0 licence (teksts `jsQR-LICENSE.txt`). Vajadzīga, jo iPhone pārlūkā nav iebūvēta QR lasītāja. Attēlu apstrādā tikai ierīcē.
+
 ## Starpnieks
 
 Savienošanai lieto Google Apps Script tīmekļa lietotni `https://script.google.com` ([starpnieks](../starpnieks/README.md)) un publisko STUN serveri `stun.l.google.com`.
@@ -82,3 +87,38 @@ Tur ir projekta kods un mērķu attēli; citu autoru bibliotēku kopiju nav. P0 
 2. Apstiprināt vai izņemt no lietošanas SVG Repo bultiņu un pārbaudīt Doppio One fonta licenci (L6).
 3. Ja OpenCV.js iekļauj projektā, pievienot Apache-2.0 tekstu.
 4. Pārbaudīt, vai nosaukums DRYRAY un logotipa rakstība „DRYRAY” nav aizņemts kā preču zīme.
+
+## V0.46.2 apmācības materiāli
+
+Jāņa iesniegtie DRYRAY PNG faili mapē `app/assets/course/`. Attēli saglabāti pilnā kadrā ar oriģinālajām zīmēm. Kļūdu piemēri no KVADRĀTA.7z.
+
+- `A.png`
+- `B.png`
+- `C.png`
+- `deep.png`
+- `error1.png`
+- `error10.png`
+- `error2.png`
+- `error3.png`
+- `error4.png`
+- `error5.png`
+- `error6.png`
+- `error7.png`
+- `error8.png`
+- `error9.png`
+- `eye1.png`
+- `eye2.png`
+- `eye3.png`
+- `kneeling.png`
+- `law1.png`
+- `law2.png`
+- `law3.png`
+- `law4.png`
+- `pad.png`
+- `press.png`
+- `prone.png`
+- `standing.png`
+- `tip.png`
+- `top1.png`
+- `top2.png`
+- `top3.png`
