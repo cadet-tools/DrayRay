@@ -64,6 +64,12 @@ Posmi 01–09 ir pirmās pārdodamās versijas saturs; 10–12 to padara pārdod
 
 ## Jāņa prasību reģistrs
 
+### 28.12.2026. · publicēšana un zari
+
+| Jāņa prasība (saīsināti) | Stāvoklis |
+|---|---|
+| „Publicējam un sāksim zarus likt iekšā” | 0.49.2 publicēta; zarus liek testa vidē pa vienam, katrs gaida aprobāciju |
+
 ### 28.12.2026. · pārbaužu apjoms
 
 | Jāņa prasība (saīsināti) | Stāvoklis |

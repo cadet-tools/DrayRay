@@ -2,11 +2,11 @@
 
 ## Aktīvā versija
 
-**0.49.2** (zarā). Testa vidē: 0.49.1.
+**0.49.2**, publicēta 28.12.2026. (`main`, publiskā un testa vide). Iepriekšējā publiskā: 0.28.0 (`atjaunosana-v0.28.0`).
 
 ## 0.49.2
 
-**0.49.2** Brīdinājuma poga pie neaktīvas „Uz treniņu”. Zarā `claude/project-thread-r9jpnf`, testa vidē vēl nav.
+**0.49.2** Brīdinājuma poga pie neaktīvas „Uz treniņu”. Publicēta 28.12.2026.
 
 ## 0.49.1
 

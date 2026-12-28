@@ -4,7 +4,7 @@ Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](
 
 ## [0.49.2] – 2026-12-28
 
-Pārbaudīts tikai ar imitētu kameru un starpnieku. Testa vidē vēl nav.
+Publicēta publiskajā vidē 28.12.2026. (kopā ar 0.29.0–0.49.1). Pārbaudīts tikai ar imitētu kameru un starpnieku.
 
 - Iemesls pie neaktīvas „Uz treniņu” tagad ir dzeltena brīdinājuma poga vienā rindā ar pogām; tā ved uz posmu „Drošība”. 0.49.1 pelēko tekstu nevarēja pamanīt.
 

@@ -4,14 +4,13 @@
 
 Pašreizējais stāvoklis, zari un kurš drīkst ko darīt: **[docs/HANDOFF.md](docs/HANDOFF.md)**. Izlasi to pirms jebkuras izmaiņas.
 
-## Pašreizējā fāze (2026-12-26): dizaina audits
+## Pašreizējā fāze (2026-12-28): publicēts 0.49.2, zarus liek iekšā pa vienam
 
-- Codex veic pilnu esošās lietotāja saskarnes un dizaina auditu un sakārtošanu. **Jaunu funkcionalitāti neizstrādā.** Uzvedību, datu formātus, uztveršanu, savienojumu un nodarbības gaitu nemaina.
-- Claude programmu nemaina, kamēr Jānis nav apstiprinājis Codex rezultātu.
-- Pamats: [dizaina dokuments](docs/DRYRAY_DIZAINS.md) un [ekrānu saraksts](docs/DRYRAY_EKRANI.md).
-- Jaunam skatam izmanto kopīgos komponentus un dizaina mainīgos. Bez Jāņa atļaujas nemaina apstiprināto izskatu, zīmola elementus vai atsauces. Saglabā arī blakus skatu izkārtojumu.
-- Pirms izvietošanas papildus funkcionālajiem testiem izpilda [vizuālās pārbaudes](docs/DRYRAY_TEST_PLAN.md#vizuālā-regresija). Apskata izmaiņas abās valodās, arī īsā logā. Atšķirību izmeklē, atsauces automātiski nepārraksta. Kandidāts kļūst par etalonu tikai pēc Jāņa aprobācijas.
-- PR #32 neapvieno. Publisko vidi nemaina. Zarus, vēsturiskās versijas, prasības un funkcijas nedzēš.
+- Codex dizaina audits ir pabeigts; Codex veikto dizainu nesabojā. Pamats: [dizaina dokuments](docs/DRYRAY_DIZAINS.md) un [ekrānu saraksts](docs/DRYRAY_EKRANI.md).
+- Zarus testa vidē liek **pa vienam**: trāpījumi ap mērķi, tad vingrinājumi, dueļi un mērķu bibliotēka, tad projektors. Nākamo sāk tikai pēc Jāņa aprobācijas.
+- Publiskajā vidē neko neliek bez Jāņa vārda. Zarus, vēsturiskās versijas, prasības un funkcijas nedzēš.
+- Jaunam skatam izmanto kopīgos komponentus un dizaina mainīgos. Bez Jāņa atļaujas nemaina apstiprināto izskatu, zīmola elementus vai atsauces.
+- Pirms izvietošanas izpilda [vizuālās pārbaudes](docs/DRYRAY_TEST_PLAN.md#vizuālā-regresija). Atsauces automātiski nepārraksta.
 - PR atvēršana vai papildināšana pārraksta testa vidi: pirms tam vajag Jāņa piekrišanu.
 
 ## Dokumenti
