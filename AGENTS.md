@@ -7,7 +7,7 @@ Pašreizējais stāvoklis, zari un kurš drīkst ko darīt: **[docs/HANDOFF.md](
 ## Pašreizējā fāze (2026-12-28): publicēts 0.49.2, zarus liek iekšā pa vienam
 
 - Codex dizaina audits ir pabeigts; Codex veikto dizainu nesabojā. Pamats: [dizaina dokuments](docs/DRYRAY_DIZAINS.md) un [ekrānu saraksts](docs/DRYRAY_EKRANI.md).
-- Zarus testa vidē liek **pa vienam**: trāpījumi ap mērķi, tad vingrinājumi, dueļi un mērķu bibliotēka, tad projektors. Nākamo sāk tikai pēc Jāņa aprobācijas.
+- Zarus testa vidē liek **pa vienam**: trāpījumi ap mērķi (tagad testa vidē, PR 34), tad vingrinājumi, dueļi un mērķu bibliotēka, tad projektors. Nākamo sāk tikai pēc Jāņa aprobācijas.
 - Publiskajā vidē neko neliek bez Jāņa vārda. Zarus, vēsturiskās versijas, prasības un funkcijas nedzēš.
 - Jaunam skatam izmanto kopīgos komponentus un dizaina mainīgos. Bez Jāņa atļaujas nemaina apstiprināto izskatu, zīmola elementus vai atsauces.
 - Pirms izvietošanas izpilda [vizuālās pārbaudes](docs/DRYRAY_TEST_PLAN.md#vizuālā-regresija). Atsauces automātiski nepārraksta.

@@ -10,7 +10,7 @@ Autors: Jānis Eglis. © 2025–2026 Jānis Eglis. Visas tiesības aizsargātas.
 
 **Darba nodošana:** [docs/HANDOFF.md](docs/HANDOFF.md). Noteikumi aģentiem: [AGENTS.md](AGENTS.md).
 
-**Stāvoklis (2026-12-26):** [apmācības un dizaina aprobācija](docs/DRYRAY_TEST_PLAN.md#v0463-aprobācija) tikai testa vidē (PR #33); publiskajā 0.49.2 (kopš 28.12.2026.). Kur ir katrs modulis, rāda [plāns](docs/DRYRAY_PLANS.md). Lāzera treniņā trāpījumu reģistrācijas kļūdas K1–K6 vēl nav labotas, un **fiziskā simulatora gatavība nav apstiprināta**: testi notiek ar imitētu kameru un pārlūka emulāciju. Viss atliktais ir [neatrisināto jautājumu sarakstā](docs/DRYRAY_NEATRISINATIE.md).
+**Stāvoklis (2026-12-28):** publiskajā vidē ir 0.49.2 (imitēta kamera); testa vidē aprobāciju gaida 0.52.0. Kur ir katrs modulis, rāda [plāns](docs/DRYRAY_PLANS.md#zari-un-pr). Lāzera treniņā trāpījumu reģistrācijas kļūdas K1–K6 vēl nav labotas, un **fiziskā simulatora gatavība nav apstiprināta**: testi notiek ar imitētu kameru un pārlūka emulāciju. Viss atliktais ir [neatrisināto jautājumu sarakstā](docs/DRYRAY_NEATRISINATIE.md).
 
 ![Individuālā sākumlapa](docs/ekranuznemumi/0.20_sakums_individuali.jpg)
 

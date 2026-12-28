@@ -1,5 +1,7 @@
 # Neatrisinātie jautājumi
 
+**Stāvoklis 28.12.2026.:** 0.47.0–0.49.2 ir publicēts (0.49.2). Zemāk esošās atzīmes „zarā”, „testa vidē” un „gaida aprobāciju” par šīm versijām ir vēsturiskas. Publicēšana nav fiziska pārbaude.
+
 ## V0.49.0 · piezīmes pēc 0.48.0 (2026-12-28)
 
 „Turpināt”, pogu rinda telefonā un milimetri ir zarā, pārbaudīti tikai ar imitāciju un gaida Jāņa aprobāciju. Milimetri ir precīzi tikai lapai, kas drukāta 100% mērogā.
