@@ -1,4 +1,5 @@
-import { isPhoneCamera } from './camera.js';
+import { FPS_LOW } from './connect/fps.js';
+import { isPhoneCamera, phoneFps } from './camera.js';
 import { TARGET_CONFIG } from './config.js';
 import { applyHomography, invert3x3, targetHomographyFromCorners } from './homography.js';
 import { calibrationFromMarkers, drawDetectedMarkers, opencvState, markerModelCorners } from './aruco-opencv.js';
@@ -13,6 +14,8 @@ import { analysisButton } from './analysis/view.js';
 import { drawDigitalTarget, drawShotTraces } from './digitalTarget.js';
 import { icon } from './dom.js';
 import { confirmAction, toast } from './ui.js';
+import { LASER_KINDS, isOtherColour, laserSettings, seesSameLaser } from './laserKind.js';
+import { NO_ZOOM, cleanZoom, zoomedDst, zoomAt, panBy, openZoomBox, zoomBoxFor } from './zoom.js';
 import { num, onLang, put, putAttr, putRaw, t, translate } from './i18n.js';
 
 const TRACE_MIN_DIST = 0.0006;
@@ -64,7 +67,8 @@ export class Shooter {
     this.name = name;              // dalībnieka vārds vai ''
     this.camera = camera;
     this.target = target;          // { ids }
-    this.settings = settings;      // koplietots iestatījumu objekts
+    this.laserOwn = null;          // sava lāzera krāsa; null = kā iestatījumos
+    this.settings = laserSettings(settings, () => this.laserOwn); // kopīgie iestatījumi ar savu lāzeru
     this.audio = audio;
     this.onFinish = onFinish;
     this.onCorrect = onCorrect;
@@ -96,8 +100,8 @@ export class Shooter {
     this.shotCount = settings.shotCount;
     this._prepStartTime = null;
     this._lastPrepRegisterTime = null;
-    this.engine = new HitEngine(settings);
-    this.around = new AroundEngine(settings); // strādā tikai ar settings.captureAround
+    this.engine = new HitEngine(this.settings);
+    this.around = new AroundEngine(this.settings); // strādā tikai ar settings.captureAround
     this.extras = [];       // papildu mērķi šai personai (engine/extraTarget.js)
     this.multiShown = false;
     this._multiBoxes = [];
@@ -116,6 +120,7 @@ export class Shooter {
     this.countLabel = null;
     this.viewSrc = { x0: 0, y0: 0, x1: 1, y1: 1 };
     this.viewDst = { x: 0, y: 0, w: 1, h: 1 };
+    this.zoom = { ...NO_ZOOM };
 
     this._buildDom();
     this._bind();
@@ -144,10 +149,12 @@ export class Shooter {
         </header>
         <div class="view-target">
           <canvas class="view" role="img"></canvas>
+          <button class="icon zoom-toggle" type="button" data-i18n-attr="title:zoom.title;aria-label:zoom.title">${icon('zoom')}</button>
           <div class="lane-note hidden" role="status"></div>
           <button class="cam-retry hidden" type="button" data-i18n="cam.retry"></button>
           <div class="cam-loading hidden" aria-hidden="true"><span data-i18n="cam.waiting"></span><i></i></div>
           <div class="adjusting hidden" role="status"><span data-i18n="cam.adjusting"></span><i></i></div>
+          <div class="fps-warn hidden" role="status"><strong></strong><span data-i18n="cam.fpsHint"></span></div>
           <div class="light-hud" data-i18n-attr="title:light.title">
             <span class="lh-state"></span>
             <span class="lh-peak"></span>
@@ -159,6 +166,7 @@ export class Shooter {
             <label class="field camera-field"><span data-i18n="win.camera"></span><select class="camera-select"></select></label>
             <button class="phone-add" type="button" data-i18n="conn.addCamera"></button>
             <div class="multi-box"></div>
+            <label class="field laser-field"><span data-i18n="win.laser"></span><select class="laser-select"></select></label>
             <div class="field"><span data-i18n="win.detection"></span><button class="mode-toggle" type="button"></button></div>
             <div class="field"><span data-i18n="win.motion"></span><button class="trace-toggle" type="button"></button></div>
             <div class="field"><span data-i18n="set.around"></span><button class="around-toggle" type="button"></button></div>
@@ -213,6 +221,7 @@ export class Shooter {
     this.viewBtn = root.querySelector('.view-toggle');
     this.phaseEl = root.querySelector('.phase');
     this.lightHud = root.querySelector('.light-hud');
+    this.fpsWarn = root.querySelector('.fps-warn');
     this.lhPeak = root.querySelector('.lh-peak');
     this.lhBg = root.querySelector('.lh-bg');
     this.lhState = root.querySelector('.lh-state');
@@ -363,6 +372,13 @@ export class Shooter {
     this.root.querySelector('.mask-add').addEventListener('click', () => { this.audio.click(); this.addMask(); this._toggleDetails(false); });
     this.root.querySelector('.mask-clear').addEventListener('click', () => { this.audio.click(); this._setMasks([]); });
     this._bindZoneDrag();
+    this._bindZoom();
+    this.laserSelect = this.root.querySelector('.laser-select');
+    this.laserSelect.addEventListener('change', () => {
+      this.audio.click();
+      this.setLaser(this.laserSelect.value || null);
+      this.onWindowChoice?.('laser', this.laserOwn);
+    });
     this.canvas.addEventListener('click', (e) => {
       if (this._dragged) { this._dragged = false; return; } // velkot robežu, neiezīmē mērķa stūri
       this._toggleDetails(false);
@@ -471,14 +487,16 @@ export class Shooter {
   // Tas ļauj "contain" režīmā parādīt visu mērķi (ar marķieriem) bez nogriešanas.
   _normToCanvas(p) {
     const s = this.viewSrc, d = this.viewDst;
-    const u = (p.x - s.x0) / (s.x1 - s.x0);
+    let u = (p.x - s.x0) / (s.x1 - s.x0);
+    if (this.zoom.mirror) u = 1 - u;
     const v = (p.y - s.y0) / (s.y1 - s.y0);
     return { x: d.x + u * d.w, y: d.y + v * d.h };
   }
 
   _canvasToNorm(cx, cy) {
     const s = this.viewSrc, d = this.viewDst;
-    const u = (cx - d.x) / d.w;
+    let u = (cx - d.x) / d.w;
+    if (this.zoom.mirror) u = 1 - u;
     const v = (cy - d.y) / d.h;
     return { x: s.x0 + u * (s.x1 - s.x0), y: s.y0 + v * (s.y1 - s.y0) };
   }
@@ -613,6 +631,8 @@ export class Shooter {
 
     if (this.calPts.length === 4) {
       try {
+        // Spoguļattēlā redzamais kreisais stūris ir lapas labais; kārtību apmaina atpakaļ.
+        if (this.zoom.mirror) { const [a, b, c, e4] = this.calPts; this.calPts = [b, a, e4, c]; }
         this.H = targetHomographyFromCorners(this.calPts, this._aspect);
         this.Hinv = invert3x3(this.H);
         this.state = STATE.READY;
@@ -679,6 +699,7 @@ export class Shooter {
       if (frame && this.captureAround) this.around.captureBackground(frame, this._geometry);
     }
     this._updateLightHud();
+    this._updateFpsWarning();
 
     this.render();
   }
@@ -846,6 +867,7 @@ export class Shooter {
 
   // Sauc katrā kadrā, tāpēc DOM raksta tikai tad, kad kas tiešām mainījies.
   _labelAround() {
+    this._labelLaser();
     const on = this.captureAround;
     const state = [on, this.isActive, this.masksOn, !!this.zoneLimit, this.masks?.length || 0, !this.H || !this.camera.ready || this.isActive].join();
     if (this._aroundShown === state) return;
@@ -876,7 +898,7 @@ export class Shooter {
   }
 
   addMask() {
-    const d = this.viewDst, n = this.masks?.length || 0;
+    const d = this._visible(), n = this.masks?.length || 0;
     if (!this.H || !this.camera.ready || this.isActive || n >= MASKS_MAX) return;
     // Jauns laukums, ko neredz un neievēro, nevienam neder: slēdzi ieslēdz.
     if (!this.masksOn) { this.masksOwn = true; this.onWindowChoice?.('masksOn', true); }
@@ -887,9 +909,9 @@ export class Shooter {
     this._setMasks([...(this.masks || []), corners({ x0: clamp(mid.x - w), y0: clamp(mid.y - h), x1: clamp(mid.x + w), y1: clamp(mid.y + h) })]);
   }
 
-  // Izslēgtais laukums pieder kamerai: atspīdumu nedrīkst skaitīt neviens dalībnieks, kas to lieto.
+  // Izslēgtais laukums pieder kamerai un lāzera krāsai: atspīdumu nedrīkst skaitīt neviens dalībnieks, kas to lieto.
   _cameraMasks() {
-    return (this.neighbours?.() || [this]).filter((s) => s.camera === this.camera && s.masksOn).flatMap((s) => s.masks || []);
+    return (this.neighbours?.() || [this]).filter((s) => s.camera === this.camera && s.masksOn && seesSameLaser(s.settings.colorMode, this.settings.colorMode)).flatMap((s) => s.masks || []);
   }
 
   // Zonas forma: dalībnieka novilktie četri stūri viņa kadra daļā.
@@ -908,7 +930,7 @@ export class Shooter {
 
   // Punkts kadrā -> vieta uz audekla; rokturi vienmēr paliek redzamajā attēlā.
   _handle(p) {
-    const d = this.viewDst, q = this._normToCanvas(p);
+    const d = this._visible(), q = this._normToCanvas(p);
     return { x: Math.min(d.x + d.w, Math.max(d.x, q.x)), y: Math.min(d.y + d.h, Math.max(d.y, q.y)) };
   }
 
@@ -1024,6 +1046,7 @@ export class Shooter {
       }
     }
     if (event?.type === 'hit') {
+      if (this._otherLaser(frame, event, on?.Hinv || geometry.Hinv)) return;
       if (on ? this._falseHit(event.u, event.v, on.Hinv, on.ids) : this._falseHit(event.u, event.v)) return;
       const at = !on && geometry.zone && applyHomography(geometry.Hinv, event.u, event.v);
       const target = this.extras.length ? (on ? on.index : this.targetIndex) + 1 : undefined;
@@ -1059,6 +1082,15 @@ export class Shooter {
     if (!frame) return;
     this.engine.captureBackground(frame, this._geometry, true);
     if (this.captureAround) this.around.captureBackground(frame, this._geometry, true);
+  }
+
+  // Telefons sūta par maz kadru: īss lāzera zibsnis var neatnākt līdz datoram.
+  _updateFpsWarning() {
+    const id = this.camera.deviceId;
+    const fps = this.camera.ready && isPhoneCamera(id) ? phoneFps(id) : null;
+    const low = fps !== null && fps < FPS_LOW;
+    this.fpsWarn.classList.toggle('hidden', !low);
+    if (low) put(this.fpsWarn.firstElementChild, 'cam.fpsLow', { n: fps });
   }
 
   // Rāda mērķa zonas gaismas līmeni (pīķis/fons) un kāpēc šāviens var nereģistrēties.
@@ -1337,6 +1369,7 @@ export class Shooter {
   }
 
   dispose() {
+    zoomBoxFor(this.root)?.close(true);
     navigator.mediaDevices?.removeEventListener?.('devicechange', this._onDevices);
     this._countdownGen += 1;
     this.state = STATE.IDLE;
@@ -1619,7 +1652,95 @@ export class Shooter {
       this._smoothViewDst = null;
     }
     this.viewSrc = src;
-    this.viewDst = dst;
+    this.viewDst = zoomedDst(dst, this.zoom, W, Hh);
+  }
+
+  setLaser(kind) {
+    this.laserOwn = LASER_KINDS.includes(kind) ? kind : null;
+    this._labelLaser();
+    // Izslēgtie laukumi, kas attiecas uz kuru dalībnieku, atkarīgi no krāsām.
+    (this.neighbours?.() || [this]).forEach((s) => s.refreshMasks());
+  }
+
+  // Saraksts ar „Kā iestatījumos (Sarkans)” un savām krāsām.
+  _labelLaser() {
+    const field = this.root.querySelector('.laser-field');
+    const names = { any: 'set.any', red: 'set.red', green: 'set.green' };
+    const base = Object.getPrototypeOf(this.settings).colorMode;
+    const key = [base, this.laserOwn, this.isActive, t(names[base] || 'set.any')].join();
+    field.classList.toggle('hidden', this.settings.cameraProfile === 'ir');
+    if (key === this._laserKey) return;
+    this._laserKey = key;
+    this.laserSelect.replaceChildren(new Option(t('win.laserDefault', { name: t(names[base] || 'set.any') }), ''), ...LASER_KINDS.map((k) => new Option(t(names[k]), k)));
+    this.laserSelect.value = this.laserOwn || '';
+    this.laserSelect.disabled = this.isActive;
+  }
+
+  // Krāsu šķiro tikai tad, ja kāds šajā kamerā ir izvēlējies savu lāzeru; citādi viss kā līdz šim.
+  _otherLaser(frame, event, Hinv) {
+    if (!(this.neighbours?.() || [this]).some((s) => s.camera === this.camera && s.laserOwn && s.laserOwn !== 'any')) return false;
+    const at = applyHomography(Hinv, event.u, event.v);
+    return isOtherColour(frame.image, frame.width, frame.height, at.x, at.y, this.settings.colorMode);
+  }
+
+  setZoom(zoom) {
+    this.zoom = cleanZoom(zoom) || { ...NO_ZOOM };
+    this.zoomBtn.classList.toggle('on', this.zoom.z > 1 || this.zoom.fill || this.zoom.mirror || this.zoom.size > 1);
+    this.render();
+    this.onZoom?.(this);
+  }
+
+  // Lietotāja maiņa: parāda un saglabā.
+  _changeZoom(zoom) {
+    this.setZoom(zoom);
+    this.onWindowChoice?.('zoom', this.zoom);
+    zoomBoxFor(this.root)?.sync();
+  }
+
+  _bindZoom() {
+    this.zoomBtn = this.root.querySelector('.zoom-toggle');
+    this.zoomBtn.addEventListener('click', () => {
+      this.audio.click();
+      this._toggleDetails(false);
+      openZoomBox({ near: this.root, name: this._label, sizable: !!this.neighbours && this.neighbours().length > 1, get: () => this.zoom, set: (v) => this._changeZoom(v), onClose: () => this.zoomBtn.focus() });
+    });
+    const cv = this.canvas;
+    cv.addEventListener('wheel', (e) => {
+      if (!this.camera.ready) return;
+      e.preventDefault();
+      const p = this._eventPoint(e);
+      this._changeZoom(zoomAt(this.zoom, this.viewDst, this.zoom.z * (e.deltaY < 0 ? 1.15 : 1 / 1.15), p.x, p.y, cv.width, cv.height));
+    }, { passive: false });
+    // Pārbīde ar peli vai pirkstu, ja nekas cits netiek vilkts.
+    const movable = () => this.viewDst.w > cv.width + 1 || this.viewDst.h > cv.height + 1;
+    let from = null;
+    cv.addEventListener('pointerdown', (e) => {
+      if (e.button || this._grabAt(e) || !movable()) return;
+      from = { ...this._eventPoint(e), moved: false };
+      cv.setPointerCapture(e.pointerId);
+    });
+    cv.addEventListener('pointermove', (e) => {
+      if (!from) return;
+      const p = this._eventPoint(e);
+      // Neliela roka trīce ir klikšķis (mērķa stūra iezīmēšana), nevis pārbīde.
+      if (!from.moved && Math.hypot(p.x - from.x, p.y - from.y) < 5 * p.scale) return;
+      this._dragged = true;
+      this.setZoom(panBy(this.zoom, this.viewDst, p.x - from.x, p.y - from.y, cv.width, cv.height));
+      from = { ...p, moved: true };
+    });
+    const end = () => {
+      if (from?.moved) this.onWindowChoice?.('zoom', this.zoom);
+      from = null;
+    };
+    cv.addEventListener('pointerup', end);
+    cv.addEventListener('pointercancel', end);
+    cv.addEventListener('touchstart', (e) => { if (movable()) e.preventDefault(); }, { passive: false });
+  }
+
+  // Attēla daļa, kas redzama uz audekla.
+  _visible() {
+    const d = this.viewDst, x = Math.max(0, d.x), y = Math.max(0, d.y);
+    return { x, y, w: Math.min(this.canvas.width, d.x + d.w) - x, h: Math.min(this.canvas.height, d.y + d.h) - y };
   }
 
   _containDst(src, frameAspect, W, Hh) {
@@ -1654,11 +1775,15 @@ export class Shooter {
       const s = this.viewSrc, d = this.viewDst;
       const g = this._exposureGain();
       ctx.filter = Math.abs(g - 1) > 0.02 ? `brightness(${g})` : 'none';
+      // Spoguļattēlā apgriež tikai kameras kadru; uzraksti un atzīmes paliek lasāmas.
+      ctx.save();
+      if (this.zoom.mirror) { ctx.translate(2 * d.x + d.w, 0); ctx.scale(-1, 1); }
       ctx.drawImage(
         this.camera.video,
         s.x0 * vw, s.y0 * vh, (s.x1 - s.x0) * vw, (s.y1 - s.y0) * vh,
         d.x, d.y, d.w, d.h
       );
+      ctx.restore();
       ctx.filter = 'none';
       if (this.camera.dark) {
         ctx.fillStyle = '#ff8c69';
@@ -1789,7 +1914,7 @@ export class Shooter {
   _drawHandles(ctx) {
     if (!this._editable) return;
     const scale = this.canvas.width / (this.canvas.clientWidth || this.canvas.width), r = 9 * scale;
-    const d = this.viewDst, keep = (v, lo, hi) => Math.min(hi - r - 2 * scale, Math.max(lo + r + 2 * scale, v));
+    const d = this._visible(), keep = (v, lo, hi) => Math.min(hi - r - 2 * scale, Math.max(lo + r + 2 * scale, v));
     const dot = (at, fill) => {
       // Pie attēla malas rokturi pavelk uz iekšu, lai tas redzams vesels.
       const p = { x: keep(at.x, d.x, d.x + d.w), y: keep(at.y, d.y, d.y + d.h) };

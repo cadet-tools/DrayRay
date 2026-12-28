@@ -2,15 +2,15 @@
 
 Pārlūkā darbināms lāzera šaušanas treniņu simulators: kamera atrod mērķi un lāzera punktu, programma skaita punktus. Vienlaikus 1–4 dalībnieki.
 
-**[Atvērt izstrādes demonstrāciju](https://dryray.cadet-latvia.workers.dev/)** pārlūkā vai telefonā. Kamera un šāvieni tajā ir imitēti ([kā tā darbojas](docs/DRYRAY_DEMONSTRACIJA.md)).
+**[Atvērt DRYRAY](https://dryray.cadet-latvia.workers.dev/)** pārlūkā vai telefonā. Publiskā izstrādes versija strādā ar īstu kameru; treniņam vajag treniņu lāzeru un drukātu mērķi.
 
 Autors: Jānis Eglis. © 2025–2026 Jānis Eglis. Visas tiesības aizsargātas. Atvērtā pirmkoda licences nav ([autortiesības](AUTORTIESIBAS.md)); ārējās bibliotēkas un resursi saglabā to attiecīgās licences ([saraksts](docs/DRYRAY_LICENCES.md)).
 
-**Aktīvā versija: 0.52.0 (vairāki mērķi vienai personai; tveršanas zona un izslēgtie laukumi)**, mape [`app/`](app/). Tā balstās uz D3, ko Jānis 2026-12-22 apstiprināja par pamatversiju. Izstrāde notiek tikai šajā mapē; `legacy/` ir nemainīts atsauces materiāls.
+**Aktīvā versija: 0.55.1 (tuvināšana logā, sava lāzera krāsa, telefona kadru rādītājs)**, mape [`app/`](app/). Tā balstās uz D3, ko Jānis 2026-12-22 apstiprināja par pamatversiju. Izstrāde notiek tikai šajā mapē; `legacy/` ir nemainīts atsauces materiāls.
 
 **Darba nodošana:** [docs/HANDOFF.md](docs/HANDOFF.md). Noteikumi aģentiem: [AGENTS.md](AGENTS.md).
 
-**Stāvoklis (2026-12-26):** [apmācības un dizaina aprobācija](docs/DRYRAY_TEST_PLAN.md#v0463-aprobācija) tikai testa vidē (PR #33); publiskajā 0.49.2 (kopš 28.12.2026.). Kur ir katrs modulis, rāda [plāns](docs/DRYRAY_PLANS.md). Lāzera treniņā trāpījumu reģistrācijas kļūdas K1–K6 vēl nav labotas, un **fiziskā simulatora gatavība nav apstiprināta**: testi notiek ar imitētu kameru un pārlūka emulāciju. Viss atliktais ir [neatrisināto jautājumu sarakstā](docs/DRYRAY_NEATRISINATIE.md).
+**Stāvoklis (2026-12-28):** publiskajā vidē ir 0.49.3 (īsta kamera); testa vidē aprobāciju gaida 0.52.0. Kur ir katrs modulis, rāda [plāns](docs/DRYRAY_PLANS.md#zari-un-pr). Lāzera treniņā trāpījumu reģistrācijas kļūdas K1–K6 vēl nav labotas, un **fiziskā simulatora gatavība nav apstiprināta**: testi notiek ar imitētu kameru un pārlūka emulāciju. Viss atliktais ir [neatrisināto jautājumu sarakstā](docs/DRYRAY_NEATRISINATIE.md).
 
 ![Individuālā sākumlapa](docs/ekranuznemumi/0.20_sakums_individuali.jpg)
 
@@ -37,7 +37,7 @@ Automātiskajai mērķa noteikšanai vajag internetu, jo OpenCV.js tiek ielādē
 | Mape | Saturs |
 |---|---|
 | `app/` | Aktīvā izstrādes versija |
-| `demo/` | Publiskās demonstrācijas salikšana un imitētā kamera |
+| `demo/` | Imitētās kameras salikums pārbaudēm |
 | `legacy/` | Vēsturiskās versijas P0–D2, nemainītas |
 | `design/` | Logotipi un dizaina maketi |
 | `tests/audits/` | Testi ar imitētu kameru |

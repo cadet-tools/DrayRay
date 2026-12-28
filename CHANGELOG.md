@@ -2,6 +2,23 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
+## [0.55.1] – 2026-12-28
+
+- Tuvināšanas lodziņā „Spoguļattēls”: apgriež kameras skatu pa kreisi un pa labi. Trāpījumu uztveršana nemainās.
+
+## [0.55.0] – 2026-12-28
+
+- Telefona kamerai datorā redz saņemto kadru skaitu; ja to ir par maz, parādās brīdinājums, jo īss zibsnis var pazust.
+
+## [0.54.0] – 2026-12-28
+
+- Katram dalībniekam loga iestatījumos sava lāzera krāsa; noklusējumā tā, kas iestatījumos. Ar dažādām krāsām katram savi izslēgtie laukumi. IR kamerai izvēles nav.
+
+## [0.53.0] – 2026-12-28
+
+- Katrā logā tuvināšanas poga: kameras tuvinājums, attēls pa visu logu un loga lielums pārvietojamā lodziņā; „Atcelt” atjauno iepriekšējo.
+- Logā var tuvināt ar peles ritenīti un pārbīdīt velkot. Trāpījumu uztveršana nemainās.
+
 ## [0.52.0] – 2026-12-28
 
 Nav publicēta. Pārbaudīts tikai ar imitētu kameru.
@@ -23,6 +40,13 @@ Nav publicēta. Pārbaudīts tikai ar imitētu kameru.
 Testa vidē, gaida Jāņa aprobāciju; nav publicēta. Pārbaudīts tikai ar imitētu kameru.
 
 - Zars „trāpījumi ap mērķi” (sākotnēji 0.32.0, skat. zemāk) pievienots 0.49.2: slēdzis „Tvert ap mērķi”, pēc noklusējuma izslēgts.
+
+## [0.49.3] – 2026-12-28
+
+Publiskā vide darbojas ar īstu kameru (Jāņa lēmums 28.12.2026.). Funkcijas tās pašas, kas 0.49.2.
+
+- Publiskajā adresē imitētās demonstrācijas vietā ir īstā programma.
+- Noteikumi, piekļuve un lapa „Demonstrācija” atbilst īstai kamerai; „Par DRYRAY” saite uz demonstrāciju noņemta.
 
 ## [0.49.2] – 2026-12-28
 

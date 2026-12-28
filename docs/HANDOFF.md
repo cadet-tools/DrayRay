@@ -1,6 +1,23 @@
 # DRYRAY darba nodošana (2026-12-26)
 
-**Stāvoklis 28.12.2026.:** publiskajā vidē un `main` ir 0.49.2 (atjaunošanas zari `atjaunosana-v0.28.0` un `atjaunosana-v0.49.2`). Tālāk zarus liek testa vidē pa vienam ([AGENTS.md](../AGENTS.md)). Zemāk esošās sadaļas ir vēsture; kur tās atšķiras, spēkā ir šī rindkopa.
+**Viss, kas notiek ar DRYRAY: [PROGRESS.md](https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-v2vjrk/progress/PROGRESS.md)** (teksta versija).
+
+**Kas šobrīd notiek ar DRYRAY** (plāns pa posmiem, progress, idejas, gaidāmie lēmumi), mašīnlasāmi: [progress/data.json](https://raw.githubusercontent.com/cadet-tools/DrayRay/claude/project-thread-v2vjrk/progress/data.json). Lasīšanas un atjaunošanas kārtība: [progress/README.md](https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-v2vjrk/progress/README.md). Cilvēkam to rāda testa vides lapa `#/izstrades-progress-un-plans`. Kamēr lapa nav `main`, abi faili ir zarā `claude/project-thread-v2vjrk`.
+
+**Stāvoklis 28.12.2026., ap 15:45** (šī sadaļa ir noteicošā; viss zem tās ir vēsture):
+
+| Kas | Vērtība |
+|---|---|
+| `main` un publiskā vide | 0.49.3: 0.49.2 funkcijas ar īstu kameru (Jānis 28.12.) |
+| Testa vide | 0.52.0, zars `claude/project-thread-r9jpnf`, [PR 34](https://github.com/cadet-tools/DrayRay/pull/34), nav apvienots, gaida Jāņa aprobāciju |
+| Gatavs, testa vidē vēl nav | 0.55.0 (tuvināšana logā, sava lāzera krāsa, telefona kadru rādītājs); gaida Jāņa „jā” |
+| Codex audits | pabeigts; agrākā koda iesaldēšana Claude vairs nav spēkā; Codex dizainu saglabā |
+| Nākamie zari | `b66q7r-taktiskie`, tad `rw393s`, pa vienam pēc aprobācijas |
+| Pēc tam | darbs bez interneta (`mwjxn4-03f`); vairākas kameras vienai personai (vispirms plāns Jānim) |
+| Paralēli | Studio: mērķu sagatavošanas rīks (līdz 12 mērķiem, dažādi stūru kodi); progresa un plāna lapa (zars `claude/project-thread-v2vjrk`, `progress/`) |
+| Atjaunošanas punkti | `atjaunosana-v0.28.0`, `atjaunosana-v0.49.2` |
+
+Visi zari un PR: [plāns](DRYRAY_PLANS.md#zari-un-pr). Noteikumi: [AGENTS.md](../AGENTS.md).
 
 ## V0.46.3 aprobācija
 
