@@ -104,6 +104,18 @@ export class SettingsPanel {
       this._saveUi('guides', on);
       this.getSession()?.setShowGuides(on);
     });
+
+    // „Tvert ap mērķi”: tas pats slēdzis iestatījumos un treniņa sākumā.
+    const switches = ['aroundSet', 'aroundSolo'];
+    const showAround = (on) => switches.forEach((id) => markChoice(el(id), 'around', on ? 'on' : 'off'));
+    showAround(this.saved.ui.around ?? false);
+    switches.forEach((id) => onChoice(id, 'around', (value) => {
+      audio.click();
+      const on = value === 'on';
+      showAround(on);
+      this._saveUi('around', on);
+      this.getSession()?.setCaptureAround(on);
+    }));
   }
 
   showShotCount(n) {
@@ -227,6 +239,7 @@ export class SettingsPanel {
     if (p.glareContrast != null) s.glareContrastMin = p.glareContrast;
     if (p.spotSize != null) s.spotSizeMax = p.spotSize / 100;
     s.showGuides = this.saved.ui.guides ?? true;
+    s.captureAround = this.saved.ui.around ?? false;
     setStatus(el('autoCalibStatus'), 'cal.intro');
   }
 

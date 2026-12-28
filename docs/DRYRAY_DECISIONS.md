@@ -91,6 +91,8 @@ Divas acu attēlu virknes pārslēdz kopā. Trīs kļūdu jautājumu vietā vien
 | 2026-12-25 | Programmā nerāda autora vārdu (CADET.LV · DRYRAY, cadet.latvia@gmail.com); par izstrādi ir viens paziņojums; informācijas lapas atjauno līdz ar faktiem | Jāņa prasība | Jānis |
 | 2026-12-26 | 0.44.0 aprobācija nav izturēta. Labojumi 0.45.0 tikai testa vidē; PR 32 neapvieno bez atsevišķa apstiprinājuma. Laika skaitītāju neatjauno. |
 | 2026-12-25 | 03. posma aprobācijas labojumi (0.44.0) tikai testa vidē; apvienošana un publiskā vide tikai pēc Jāņa atsevišķa apstiprinājuma | Atkārtota aprobācija | Jānis |
+| 2026-12-25 | Trāpījumu uztveršanai ap mērķi ir slēdzis „tvert / netvert”; tverot rāda visu kameras redzamo laukumu | Jāņa prasība | Jānis |
+| 2026-12-25 | Slēdzis pēc noklusējuma izslēgts; mērķa zonā uztveršana nemainās, ārpus tās atsevišķa, stingrāka uztveršana | Strādājošās kombinācijas nedrīkst kļūt sliktākas | Izstrāde |
 
 ## Neatrisinātie jautājumi
 

@@ -25,7 +25,7 @@ Rindas ir izpildes secībā, ne numuru secībā; posmu numurus un uzdevumu failu
 | 5 | 02 posma labojumi: kameras skats, saskarne, BOOT, kameras izvēle | 0.21.1–0.21.3, apvienots; posma saskarnes labojumi noslēgti (Jānis, 2026-12-24) |
 | 6 | Uztveršana un telefons: auto kalibrācija, mērķa kustība, sarkanais lāzers uz gaiša fona, telefona skati | 0.21.4–0.21.7, apvienots; fiziskās pārbaudes nav pabeigtas |
 | 7 | 04.a Sēriju vēsture ierīcē un šāvienu tabula (dalībnieku uzvarētājs, distance, „Pielāgojas…”) | 0.22.0–0.23.1, apvienots (arī grafiki, analīze, atskaņošana, vadītāja grupas, obligāts vārds un uzvārds) |
-| 8 | Trāpījumi ap mērķi (skat. zemāk) | Uzbūvēts (PR 28, 0.32.0); nav apvienots un nav testa vidē |
+| 8 | Trāpījumi ap mērķi (skat. zemāk) | 0.50.0: testa vidē, gaida Jāņa aprobāciju (PR 28 saturs); nav publicēts |
 | 9 | 03 [Savienojums starp ierīcēm](uzdevumi/03_savienojums.md), arī „Savienot ar datoru”, dalībnieka telefons un QR dalībnieku anketa | **Gaida Jāņa aprobāciju**: 03.a–03.d apvienoti (0.24.0–0.28.0); 03.e, [dalībnieka vide](uzdevumi/03_dalibnieka_vide.md), [nodarbības gaita](uzdevumi/03_nodarbibas_gaita.md), rezultātu ekrāns, apmācība un [aprobācijas labojumi](uzdevumi/03_aprobacija_2026-12-25.md) ir 0.44.0 (PR 32, testa vidē); 03.f (darbs bez interneta) nepabeigts atsevišķā zarā |
 | 10 | 04 [Google konts un sinhronizācija](uzdevumi/04_google_progress.md) | Nav sākts (vajag Jāņa Google OAuth klientu) |
 | 11 | 05 [Vingrinājumi un dueļi](uzdevumi/05_vingrinajumi_duelji.md) | Uzbūvēts zarā (0.37.0, bez PR; agrākā daļa PR 29); nav apvienots un nav testa vidē |
@@ -54,7 +54,7 @@ Versijā 0.21.2 tajā pašā PR salaboti saskarnes atradumi no pārbaudes ar web
 
 **0.23.0 (2026-12-24):** Jāņa izmēģinājuma labojumi ([saraksts](DRYRAY_SASKARNE_SALIDZINAJUMS.md), 12. sadaļa). No 09. posma agrāk izdarītas dalībnieku grupas un rezultātu analīze vadītājam.
 
-**Trāpījumi ap mērķi (Jāņa prasība, 2026-12-24; nav sākts):** jāredz, kur dalībnieks šauj, arī ārpus lapas. Šobrīd uztver tikai šauru joslu ap kalibrēto taisnstūri (dzinēja zona: apraksta taisnstūris ×1,12, t. i., ap 6 % katrā pusē); tālāks šāviens netiek ieskaitīts vispār. Priekšlikums: vietu rēķināt no lapas marķieriem plašākā zonā; blakus mērķiem zonu dalīt pa vidu un robežas gadījumu atzīmēt „neskaidrs”; darīt atsevišķā solī ar pārbaudi ar īstu aprīkojumu (vairāk fona nozīmē vairāk viltus šāvienu risku).
+**Trāpījumi ap mērķi (Jāņa prasība, 2026-12-24 un 2026-12-25; 0.32.0):** jāredz, kur dalībnieks šauj, arī ārpus lapas; slēdzis „tvert / netvert”, un tverot rāda visu kameras redzamo laukumu. Izdarīts ([uzbūve](DRYRAY_ARCHITECTURE.md), pēdējā sadaļa). Pārbaudīts tikai ar imitētu kameru; vairāk fona nozīmē vairāk viltus šāvienu risku.
 
 **Obligāts nosacījums:** pirms produktu nodod reālai lietošanai, jābūt veiktām fiziskās darbības un drošības pārbaudēm ar īstu aprīkojumu.
 
@@ -241,6 +241,7 @@ Jāņa prasības vienuviet, lai nekas nepazūd. Agrākās pamatprasības (zīmol
 | Izvēršamas sadaļas izskatās kā pogas | Testa vidē (PR 32) |
 | Vēstures saglabāšana Google kontā | Prasīts; vēlāk (04. posms, vajag Jāņa Google klientu) |
 | Darbs bez interneta (03.f) | Nepabeigts, apturēts (zars `mwjxn4-03f`) |
+| Trāpījumi ap mērķi: slēdzis „Tvert / Netvert”, tverot redz visu kameras laukumu | 0.50.0 testa vidē; ar īstu aprīkojumu nav pārbaudīts |
 
 ### B. Dalībnieka telefona dizains (2026-12-25)
 

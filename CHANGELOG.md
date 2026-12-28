@@ -2,6 +2,12 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
+## [0.50.0] – 2026-12-28
+
+Testa vidē, gaida Jāņa aprobāciju; nav publicēta. Pārbaudīts tikai ar imitētu kameru.
+
+- Zars „trāpījumi ap mērķi” (sākotnēji 0.32.0, skat. zemāk) pievienots 0.49.2: slēdzis „Tvert ap mērķi”, pēc noklusējuma izslēgts.
+
 ## [0.49.2] – 2026-12-28
 
 Publicēta publiskajā vidē 28.12.2026. (kopā ar 0.29.0–0.49.1). Pārbaudīts tikai ar imitētu kameru un starpnieku.
@@ -248,6 +254,19 @@ Pēc Jāņa pārbaudes ar īstu telefonu (0.33.0). Numuri 0.34.0–0.36.0 aizņe
 
 - Posms 03.e: nodarbības solī „Dalībnieki” poga „Parādīt QR anketu”. Dalībnieki no saviem telefoniem piesakās ar vārdu, uzvārdu un vadītāja noteiktiem laukiem (līdz 4); viens kods visai grupai. Vadītājs sarakstu labo, dzēš, lejupielādē (CSV) un ieliek vārdus logos; glabāšanas termiņš tikai atzīmē, neko automātiski nedzēš. Ar īstiem telefoniem nav pārbaudīts.
 - Lietošanas noteikumos un privātuma politikā (projektos) aprakstīta atbildība par dalībnieku datiem.
+## [0.32.0] – 2026-12-25
+
+0.29.0–0.31.1 ir atsevišķos 03. posma PR.
+
+### Pievienots
+
+- Slēdzis **„Tvert ap mērķi” (Tvert / Netvert)** treniņa sākumā un iestatījumos (Sērija). Ieslēgts: ieskaita garāmšāvienus visā kameras redzamajā laukumā (0 punktu), kameras skats rāda visu kadru, digitālais mērķis attālinās, lai tālus trāpījumus redzētu. Pēc noklusējuma izslēgts.
+- Vairāki mērķi vienā kamerā: ārējo laukumu dala pa vidu; trāpījumu pie dalījuma līnijas atzīmē ar „?”.
+- Pārbaude `tests/audits/apkart.cjs`.
+
+### Mainīts
+
+- Uztveršana mērķa zonā nemainās. Ārpus tās strādā atsevišķa uztveršana, kas skaita tikai nelielu jaunu punktu (web kamerai ar sarkano lāzeru tikai sarkanu). Ar īstu lāzeru un kameru nav pārbaudīts.
 
 ## [0.28.0] – 2026-12-25
 
