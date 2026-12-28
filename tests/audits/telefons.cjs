@@ -11,6 +11,12 @@ const URL = `http://127.0.0.1:${port}/`;
 const PHONE = { hasTouch: true, isMobile: true };
 
 (async () => {
+  const { fpsMeter } = await import(require('url').pathToFileURL(path.join(__dirname, '../../app/src/connect/fps.js')));
+  const m = fpsMeter();
+  ok('kadru skaitītājs: pirmajā sekundē neko neapgalvo', m(0, 0) === null && m(30, 1000) === null);
+  ok('kadru skaitītājs: vienmērīga plūsma', m(60, 2000) === 30 && m(90, 3000) === 30);
+  ok('kadru skaitītājs: kritumu parāda dažās sekundēs', (m(95, 4000), m(100, 5000), m(105, 6000)) === 5);
+  ok('kadru skaitītājs: jauns savienojums sāk no jauna', m(3, 7000) === null);
   const relay = relayScript();
   const b = await L.launch();
   try {
@@ -104,6 +110,9 @@ const PHONE = { hasTouch: true, isMobile: true };
       await step(tel, 'idle'); await tel.click('.conn button.go');
       await step(pc, 'ask'); await pc.click('.conn button.go');
       await step(pc, 'connected'); await playing(pc);
+      const rateLine = await pc.locator('.conn-fps:not(.hidden)').textContent({ timeout: 15000 }).catch(() => '');
+      ok('savienojuma skatā redzams saņemto kadru skaits', /(Saņem \d+ kadrus|Maz kadru: \d+) sekundē/.test(rateLine), rateLine);
+      await shot(pc, 'pc-connected-fps');
       await pc.click('.conn-train');
       await pc.click('[data-role=solo]');
       await pc.waitForFunction(() => window.cv && window.cv.Mat, null, { timeout: 40000 });
@@ -127,6 +136,19 @@ const PHONE = { hasTouch: true, isMobile: true };
       const total = await pc.$eval('#trainTotal', (e) => e.textContent);
       ok('individuāli: telefona attēlā redzētos šāvienus saskaita', total === '19', total);
       await shot(pc, 'pc-train');
+      // Telefons sūta par maz kadru: dators brīdina; kad kadri atgriežas, brīdinājums pazūd.
+      const rate = (n) => tel.evaluate((f) => window.__sim.streams[0].getVideoTracks()[0].applyConstraints({ frameRate: f }), n);
+      await rate(5);
+      const warn = pc.locator('.shooter .fps-warn:not(.hidden)').first();
+      const warned = await warn.waitFor({ timeout: 15000 }).then(() => warn.textContent(), () => '');
+      ok('maz kadru: treniņa logā ir brīdinājums ar kadru skaitu', /Maz kadru no telefona: \d+ sekundē/.test(warned), warned);
+      await shot(pc, 'pc-train-fps');
+      await pc.setViewportSize({ width: 1024, height: 700 });
+      await pc.waitForTimeout(400);
+      await shot(pc, 'pc-train-fps-1024');
+      await pc.setViewportSize({ width: 1366, height: 768 });
+      await rate(60);
+      ok('kadri atgriežas: brīdinājums pazūd', await pc.waitForFunction(() => !document.querySelector('.shooter .fps-warn:not(.hidden)'), null, { timeout: 15000 }).then(() => true, () => false));
       // F17: telefons atvienojas treniņa laikā; loga poga datorā atver jaunu savienošanu.
       await tel.locator('.conn button.danger').click();
       const retry = pc.getByRole('button', { name: 'Atjaunot savienojumu' }).first();

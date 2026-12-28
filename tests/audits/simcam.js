@@ -53,8 +53,12 @@
   md.getUserMedia = async (k) => {
     S.opened.push(JSON.stringify(k));
     if (S.deny) throw new DOMException('Permission denied', 'NotAllowedError');
-    const own = S.views[k?.video?.deviceId?.exact];
-    const st = (own ? own.canvas : c).captureStream(60); S.streams.push(st); return st;
+    // Bez prasītas ierīces atveras pirmā sarakstā; ar atsevišķiem attēliem tās identifikators ir zināms.
+    const id = k?.video?.deviceId?.exact || `cam${S.devs[0]}`;
+    const own = S.views[id];
+    const st = (own ? own.canvas : c).captureStream(60); S.streams.push(st);
+    if (own) st.getVideoTracks().forEach((t) => { const settings = t.getSettings.bind(t); t.getSettings = () => ({ ...settings(), deviceId: id }); });
+    return st;
   };
   md.enumerateDevices = async () => S.devs.map((d) => ({
     kind: 'videoinput', deviceId: 'cam' + d, label: 'Imitēta kamera ' + d
