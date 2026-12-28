@@ -1,6 +1,6 @@
 # DRYRAY progress un plāns
 
-Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-28T13:53:22Z.
+Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-28T14:05:13Z.
 
 Publiskā vide: 0.49.2 (demonstrācija ar imitētu kameru). Testa vide: 0.52.0 (īsta kamera, gaida tavu pārbaudi).
 
@@ -8,6 +8,7 @@ Publiskā vide: 0.49.2 (demonstrācija ar imitētu kameru). Testa vide: 0.52.0 (
 
 ## Gaida Jāņa lēmumu
 
+- Vai likt testa vidē 0.60.0 (Studio mērķu sagatavošanas rīks)?
 - Vēlāk (10. un 12. posms): cenas, licences veids, juridiskā persona un rekvizīti (tu izlēmi atlikt).
 
 ## Gaida Jāņa pārbaudi
@@ -117,16 +118,18 @@ Publiskā vide: 0.49.2 (demonstrācija ar imitētu kameru). Testa vide: 0.52.0 (
 - [vēl jādara] Trases ar stacijām, laiks starp tām, «šaut / nešaut» un secība (12-23)
 - [vēl jādara] Vairākām kamerām der gan telefoni, gan USB kameras (12-28)
 - [vēl jādara] IP kameras (ieplānot, vēlāk) (12-28)
-- [vēl jādara] Līdz 12 mērķiem katrai personai, ar atšķirīgiem stūru kodiem (12-28)
+- [uzbūvēts, nav testa vidē] Līdz 12 mērķiem katrai personai, ar atšķirīgiem stūru kodiem (12-28) · 0.60.0 zarā; testa vidē ar tavu atļauju
 
 ## 07 · DRYRAY Studio
 
 - [vēl jādara] Veidot, izmēģināt, saglabāt, eksportēt un importēt savus uzdevumus (12-23)
-- [top tagad] Studio sāk būvēt jau tagad, paralēli pārējam (12-28) · Sākts paralēli 28.12.
-- [top tagad] Pirmais Studio rīks: izvēlies mērķi un skaitu, sagatavo drukāšanai ar dažādiem stūru kodiem (nevis vienkārši «drukāt visu») (12-28) · Sākts paralēli 28.12.
-- [vēl jādara] Studio ir sava ieeja rīkā (12-28)
-- [vēl jādara] Poga «drukāt visu bibliotēku» (12-28)
-- [vēl jādara] Drukājot visu komplektu, var izvēlēties, cik mērķus ar atšķirīgiem kodiem drukāt (ne obligāti 12 no katra) (12-28)
+- [uzbūvēts, nav testa vidē] Studio sāk būvēt jau tagad, paralēli pārējam (12-28) · 0.60.0 zarā; testa vidē ar tavu atļauju
+- [uzbūvēts, nav testa vidē] Pirmais Studio rīks: izvēlies mērķi un skaitu, sagatavo drukāšanai ar dažādiem stūru kodiem (nevis vienkārši «drukāt visu») (12-28) · 0.60.0 zarā; testa vidē ar tavu atļauju; izdruka uz papīra nav pārbaudīta
+- [uzbūvēts, nav testa vidē] Studio ir sava ieeja rīkā (12-28) · 0.60.0 zarā; testa vidē ar tavu atļauju
+- [uzbūvēts, nav testa vidē] Poga «drukāt visu bibliotēku» (12-28) · 0.60.0 zarā; testa vidē ar tavu atļauju
+- [uzbūvēts, nav testa vidē] Drukājot visu komplektu, var izvēlēties, cik mērķus ar atšķirīgiem kodiem drukāt (ne obligāti 12 no katra) (12-28) · 0.60.0 zarā; testa vidē ar tavu atļauju
+- [vēl jādara] Uztveršana 5.–48. stūru kodu komplektam (12-28)
+- [vēl jādara] Punkti pēc mērķa zonām (12-28)
 
 ## 08 · Izaicinājumi un pamatkurss
 
