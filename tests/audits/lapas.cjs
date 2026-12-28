@@ -132,7 +132,7 @@ const G = {
     await p.waitForTimeout(2800);
     await press(62, 150);
     // Kopš 0.53.0 tāpat kā poga: pirmais aptur, otrs pabeidz apturēto.
-    await p.waitForFunction(() => window.getComputedStyle && /Pabeigt|Finish/.test(document.querySelector('#stopAllBtn').textContent), null, { timeout: 8000 });
+    await phase('Pauze');
     ok('šāviens pa „APTURĒT” aptur sēriju', true);
     await p.waitForTimeout(2800);
     await press(62, 150);
