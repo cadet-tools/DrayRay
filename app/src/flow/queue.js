@@ -7,13 +7,16 @@ const STAGES = ['called', 'waiting', 'ready', 'leave'];
 export function loadQueue() {
   try {
     const q = JSON.parse(localStorage.getItem(KEY) || 'null');
-    if (q) q.moved ||= {};
+    if (q) { q.moved ||= {}; q.more ||= {}; }
     return q && q.size >= 1 && q.size <= 4 && Array.isArray(q.queue) && Array.isArray(q.lanes) && q.lanes.every((l) => !l || STAGES.includes(l.stage)) ? q : null;
   } catch (_) { return null; }
 }
 const save = (q) => { try { if (q) localStorage.setItem(KEY, JSON.stringify(q)); else localStorage.removeItem(KEY); } catch (_) { /* krātuve pilna */ } };
 export const clearQueue = () => save(null);
 
+// Vadītājs dalībniekam var atļaut vēl sērijas pozīcijā (lane.of) un vēl piegājienus (q.more[id]).
+const passesOf = (q, id) => q.passes + (q.more?.[id] || 0);
+const seriesOf = (q, lane) => lane.of || q.series;
 const random = (n) => crypto.getRandomValues(new Uint32Array(1))[0] % n;
 // noPhone: dalībniekam bez telefona nav, kas nospiež „Esmu pozīcijā”.
 function fill(q, noPhone) {
@@ -42,7 +45,7 @@ export function startQueue(ids, size, { series, passes, stay }, noPhone) {
 // Vēlāk pieņemtie nostājas rindas galā.
 export const addToQueue = (ids, noPhone) => change((q) => {
   const known = new Set([...q.queue, ...q.lanes.filter(Boolean).map((l) => l.id)]);
-  q.queue.push(...ids.filter((id) => !known.has(id) && !(q.done[id] >= q.passes)));
+  q.queue.push(...ids.filter((id) => !known.has(id) && !(q.done[id] >= passesOf(q, id))));
 }, noPhone);
 
 const laneOf = (q, id) => q.lanes.findIndex((l) => l?.id === id);
@@ -55,13 +58,13 @@ export const retune = ({ series, passes, stay }, ids, noPhone) => change((q) => 
   // Pozīcijā, kur prasītās sērijas jau izšautas, dalībnieks pozīciju atstāj; ja pievienotas, turpina.
   for (const l of q.lanes) {
     if (!l) continue;
-    if (l.stage === 'ready' && l.series >= q.series) l.stage = 'leave';
-    else if (l.stage === 'leave' && l.series < q.series) l.stage = 'ready';
+    if (l.stage === 'ready' && l.series >= seriesOf(q, l)) l.stage = 'leave';
+    else if (l.stage === 'leave' && l.series < seriesOf(q, l)) l.stage = 'ready';
   }
   // Pievienoti piegājieni: kas jau bija beidzis, nostājas rindā no jauna.
   const busy = new Set([...q.queue, ...q.lanes.filter(Boolean).map((l) => l.id)]);
-  q.queue.push(...ids.filter((id) => !busy.has(id) && q.done[id] > 0 && q.done[id] < q.passes));
-  q.queue = q.queue.filter((id) => !(q.done[id] >= q.passes));
+  q.queue.push(...ids.filter((id) => !busy.has(id) && q.done[id] > 0 && q.done[id] < passesOf(q, id)));
+  q.queue = q.queue.filter((id) => !(q.done[id] >= passesOf(q, id)));
 }, noPhone);
 
 export const inPosition = (id, needsApproval, noPhone) => move(id, ['called'], needsApproval ? 'waiting' : 'ready', noPhone);
@@ -72,7 +75,15 @@ export const seriesDone = (id, noPhone) => change((q) => {
   const l = q.lanes[laneOf(q, id)];
   if (l?.stage !== 'ready') return;
   l.series += 1;
-  if (l.series >= q.series) l.stage = 'leave';
+  if (l.series >= seriesOf(q, l)) l.stage = 'leave';
+}, noPhone);
+
+// „Turpināt”: dalībnieks paliek pozīcijā vēl uz n sērijām; vēl piegājienus šauj, atkal stājoties rindā.
+export const extendPosition = (id, { series = 0, passes = 0 }, noPhone) => change((q) => {
+  const l = q.lanes[laneOf(q, id)];
+  if (!l || !['ready', 'leave'].includes(l.stage)) return;
+  if (passes) (q.more ||= {})[id] = (q.more[id] || 0) + passes;
+  if (series) { l.of = Math.max(l.series, l.stage === 'ready' ? seriesOf(q, l) : l.series) + series; l.stage = 'ready'; }
 }, noPhone);
 
 // Pozīcija atbrīvota pēc piegājiena: ja piegājieni vēl ir, dalībnieks nostājas rindas galā.
@@ -81,7 +92,7 @@ export const leavePosition = (id, noPhone) => change((q) => {
   if (i < 0) return;
   q.lanes[i] = null;
   q.done[id] = (q.done[id] || 0) + 1;
-  if (q.done[id] < q.passes) q.queue.push(id);
+  if (q.done[id] < passesOf(q, id)) q.queue.push(id);
 }, noPhone);
 
 // Neatnāca: pārceļ uz rindas galu.
@@ -107,8 +118,9 @@ export const removeFromQueue = (id, noPhone) => change((q) => {
 
 // Piedalās vēlreiz: visu izpildījušais nostājas rindas galā.
 export const rejoinQueue = (id, noPhone) => change((q) => {
-  if (!(q.done[id] >= q.passes) || laneOf(q, id) >= 0 || q.queue.includes(id)) return;
+  if (!(q.done[id] >= passesOf(q, id)) || laneOf(q, id) >= 0 || q.queue.includes(id)) return;
   q.done[id] = 0;
+  delete q.more?.[id];
   q.queue.push(id);
 }, noPhone);
 
@@ -116,12 +128,12 @@ export const rejoinQueue = (id, noPhone) => change((q) => {
 export function placeOf(id) {
   const q = loadQueue();
   if (!q) return null;
-  const base = { moved: !!q.moved[id], positions: q.size, of: q.series, passes: q.passes, pass: (q.done[id] || 0) + 1 };
+  const base = { moved: !!q.moved[id], positions: q.size, of: q.series, passes: passesOf(q, id), pass: (q.done[id] || 0) + 1 };
   const i = laneOf(q, id);
-  if (i >= 0) return { ...base, kind: 'lane', position: i + 1, stage: q.lanes[i].stage, series: q.lanes[i].series, ahead: 0 };
+  if (i >= 0) return { ...base, kind: 'lane', position: i + 1, stage: q.lanes[i].stage, series: q.lanes[i].series, of: seriesOf(q, q.lanes[i]), ahead: 0 };
   const ahead = q.queue.indexOf(id);
   if (ahead >= 0) return { ...base, kind: 'queue', position: 0, series: 0, ahead };
-  return q.done[id] >= q.passes ? { ...base, kind: 'complete', position: 0, series: 0, ahead: 0, pass: q.passes } : null;
+  return q.done[id] >= passesOf(q, id) ? { ...base, kind: 'complete', position: 0, series: 0, ahead: 0, pass: passesOf(q, id) } : null;
 }
 
 // Vadītājs brīvā pozīcijā ieliek dalībnieku ar roku: viņš uzreiz ir pozīcijā.

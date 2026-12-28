@@ -2,6 +2,14 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
+## [0.49.0] – 2026-12-28
+
+Jāņa piezīmes pēc 0.48.0 aprobācijas. Pārbaudīts tikai ar imitētu kameru un starpnieku. Testa vidē vēl nav.
+
+- Poga „Turpināt”: kad dalībnieks atstāj pozīciju, vadītājs var atļaut vēl sērijas tajā pašā pozīcijā vai vēl piegājienus rindas galā.
+- Dalībnieka telefonā „Atskaņot šāvienus” un „Analizēt” ir vienā rindā; pārējās pogas zem tām pilnā platumā.
+- Kļūdu analīzē nobīde un izkliede ir arī milimetros (mērķa lapai 100% mērogā).
+
 ## [0.48.0] – 2026-12-27
 
 Jāņa piezīmes pēc 0.47.0 pārbaudes. Pārbaudīts tikai ar imitētu kameru un starpnieku. Testa vidē vēl nav.

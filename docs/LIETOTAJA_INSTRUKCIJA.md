@@ -132,6 +132,8 @@ Ja sērija vēl notiek, programma pirms rezultātu dzēšanas pārjautā.
 
 Grupas rezultātā katra šāvēja logā ir poga **Atskaņot**. Dalībnieka telefonā pēc sērijas ir **Atskaņot šāvienus** ar to pašu kustību.
 
+Kad dalībnieks atstāj pozīciju, vadītājs ar pogu **Turpināt** var atļaut vēl sērijas vai piegājienus. Analīzē attālumi ir gredzenos un milimetros.
+
 Ja šāviens reģistrēts kļūdaini, vadītājs mērķa loga augšā spiež **Labot šāvienus** un pie šāviena **Neieskaitīt**; **Atjaunot** to atgriež. Sērijas laikā neieskaitītā vietā var šaut vēlreiz.
 
 ## 6. Iestatījumi treniņa laikā

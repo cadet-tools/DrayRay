@@ -11,6 +11,23 @@ const app = path.join(__dirname, '../../app/src');
   ok('tāfeles ziņa patur kustības punkta laiku', sent?.traces[0][1][2] === 0.4 && sent.lines === false, sent);
   ok('nederīgu laiku nepieņem', board([[[0.5, 0.7, -1]]]) === null);
 
+  // Pozīciju rinda: „Turpināt” dod vēl sērijas tikai šim dalībniekam un vēl piegājienus rindas galā.
+  const mem = new Map();
+  globalThis.localStorage = { getItem: (key) => mem.get(key) ?? null, setItem: (key, v) => mem.set(key, String(v)), removeItem: (key) => mem.delete(key) };
+  const Q = await import('data:text/javascript;base64,' + fs.readFileSync(path.join(app, 'flow/queue.js')).toString('base64'));
+  const no = () => false;
+  Q.startQueue(['a'], 1, { series: 1, passes: 1, stay: false }, no);
+  Q.allowPosition('a', no); Q.seriesDone('a', no);
+  Q.extendPosition('a', { series: 2, passes: 1 }, no);
+  let at = Q.placeOf('a');
+  ok('„Turpināt” atgriež pozīcijā ar vēl 2 sērijām', at.stage === 'ready' && at.of === 3 && at.passes === 2, at);
+  Q.seriesDone('a', no); Q.seriesDone('a', no);
+  ok('pēc papildu sērijām atstāj pozīciju', Q.placeOf('a').stage === 'leave', Q.placeOf('a'));
+  Q.leavePosition('a', no);
+  at = Q.placeOf('a');
+  ok('papildu piegājienam nostājas pozīcijā no jauna ar parasto sēriju skaitu', at.kind === 'lane' && at.of === 1 && at.pass === 2, at);
+  Q.allowPosition('a', no); Q.seriesDone('a', no); Q.leavePosition('a', no);
+  ok('pēc papildu piegājiena dalība pabeigta', Q.placeOf('a').kind === 'complete', Q.placeOf('a'));
   const port = process.argv[2];
   const L = require('./lib.cjs');
   const b = await L.launch();
@@ -70,6 +87,12 @@ const app = path.join(__dirname, '../../app/src');
       await p.screenshot({ path: path.join(__dirname, 'shots', `fix-done-${lang}.png`) });
       await back();
       ok(`${lang}: atjaunošana beigtā sērijā atgriež punktus un vēsturi`, await total() === 50 && JSON.stringify(await stored()) === '[50]', [await total(), await stored()]);
+      await p.click('.shooter .shot-analysis .analyse');
+      await p.waitForSelector('.an-dlg[open]');
+      const facts = await p.$eval('.an-dlg', (d) => d.textContent);
+      ok(`${lang}: analīzē gredzeni un milimetri`, /\(\d+\s?mm\)/.test(facts) && /8[.,]4\s?mm/.test(facts), facts.slice(0, 300));
+      await p.screenshot({ path: path.join(__dirname, 'shots', `fix-analysis-${lang}.png`) });
+      await p.click('.an-close');
       ok(`${lang}: nav neparedzētu kļūdu`, !errs.length, errs);
       await c.close();
     }

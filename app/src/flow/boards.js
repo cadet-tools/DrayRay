@@ -337,16 +337,19 @@ export function boardScreen(board, since, { live, action, note = null, sub = nul
     if (!board.hidden) nodes.push(h('div', { class: 'board-table' }, h('table', { class: 'board-rows' },
       h('thead', {}, h('tr', {}, th('score.shot'), board.scored ? th('score.points') : null, th('score.time'), th('conn.timeAll'))), h('tbody', {}, ...rows))));
     // Tā pati atskaņošana, kas vadītājam: punkts iet pa ierakstīto kustību.
+    const review = [];
     if (over && !board.hidden && shots.length) {
       const again = h('button', { type: 'button', class: 'board-replay' });
       put(again, 'solo.replay');
-      const rowsNow = () => [...again.parentNode.querySelectorAll('.board-rows tbody tr')];
+      const rowsNow = () => [...again.closest('.p-body').querySelectorAll('.board-rows tbody tr')];
       again.addEventListener('click', () => svg.play(shots, (i) => rowsNow().forEach((r, n) => r.classList.toggle('hi', n === i))));
-      nodes.push(again);
+      review.push(again);
     }
     // Pēc sērijas zem tabulas var atvērt kļūdu analīzi; bez tās turpina kā parasti.
     const analyse = over && board.scored ? analysisButton(board.shots.map(([u, v]) => ({ u, v }))) : null;
-    if (analyse) nodes.push(analyse);
+    if (analyse) review.push(analyse);
+    // Atskaņošana un analīze vienā rindā; pārējās pogas (atjaunot, „Sapratu”) paliek zem tām pilnā platumā.
+    if (review.length) nodes.push(h('div', { class: 'board-review' }, ...review));
     if (!over) closeAnalysis();
   }
   if (note) nodes.push(note);

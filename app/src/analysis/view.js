@@ -49,8 +49,11 @@ function openAnalysis(shots, remember) {
     const side = own || hand();
     const r = analyseGroup(shots, TARGET_CONFIG, side);
     at = Math.min(at, Math.max(0, r.causes.length - 1));
+    // Viena gredzena platums uz lapas, kas drukāta 100% mērogā.
+    const ringMm = TARGET_CONFIG.ringStep * TARGET_CONFIG.markerSpanXmm;
     const nodes = [line('span', 'an.title', {}, { class: 'an-label' }), line('h2', ...title(r)),
-      line('p', 'an.facts', { n: r.count, off: num(r.offset, 1), spread: num(r.spread, 1) }, { class: 'hint' })];
+      line('p', 'an.facts', { n: r.count, off: num(r.offset, 1), spread: num(r.spread, 1), offMm: num(r.offset * ringMm, 0), spreadMm: num(r.spread * ringMm, 0) }, { class: 'hint' }),
+      line('p', 'an.mmNote', { mm: num(ringMm, 1) }, { class: 'hint' })];
     if (r.early) nodes.push(line('p', 'an.early', {}, { class: 'hint' }));
     nodes.push(evidence(shots, r));
     for (const s of r.seen) nodes.push(line('p', `an.seen.${s}`, {}, { class: 'an-seen' }));

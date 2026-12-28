@@ -928,6 +928,9 @@ details[open] > .sum-btn .chev{transform:translateY(2px) rotate(225deg)}
 
 /* Kļūdu analīze: poga zem rezultāta un logs, kas ietilpst ekrānā. */
 button.analyse{flex:none;width:100%;max-width:640px;min-height:48px;align-self:center}
+.board-review{display:flex;gap:8px;flex:none;width:100%;max-width:640px;align-self:center}
+.board-review>button{flex:1 1 0;min-width:0;min-height:48px;width:auto;margin:0;padding-inline:8px}
+.conn .board-review>button{min-width:0}
 .an-dlg{font-family:var(--text);line-height:1.4;width:min(460px,calc(100vw - 16px));max-height:calc(100dvh - 16px);box-sizing:border-box;padding:12px;text-align:left;border:1px solid var(--line-2);border-radius:14px;background:var(--surface);color:var(--ink);overflow:auto}
 .an-dlg::backdrop{background:#000b}
 .an-body{display:flex;flex-direction:column;gap:6px}

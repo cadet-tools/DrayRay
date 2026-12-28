@@ -300,6 +300,21 @@ const PHONE = { hasTouch: true, isMobile: true };
       await screen(one, 'leave');
       ok(`${lang}: pēc abām sērijām „Atstāj pozīciju”`, await one.locator('.conn-board button.p-wide', { hasText: lang === 'lv' ? 'Sapratu' : 'I understand' }).count() === 1);
       await shot(one, `tel-leave-${lang}`);
+      // „Turpināt”: vadītājs atļauj vēl sēriju; dalībnieks paliek pozīcijā.
+      await pc.locator('.shooter .lane-note button', { hasText: lang === 'lv' ? 'Turpināt' : 'Continue' }).click();
+      await pc.waitForSelector('.lane-dlg[open] #moreSeries');
+      await shot(pc, `pc-continue-${lang}`);
+      await pc.fill('#moreSeries', '0');
+      await pc.click('.lane-dlg button[type=submit]');
+      ok(`${lang}: bez sērijas un piegājiena turpināt nevar`, await pc.locator('.lane-dlg .field-error').isVisible());
+      await pc.fill('#moreSeries', '1');
+      await pc.click('.lane-dlg button[type=submit]');
+      await screen(one, 'seated');
+      await series(3);
+      await screen(one, 'leave');
+      ok(`${lang}: pēc „Turpināt” dalībnieks izšauj vēl sēriju un tad atstāj pozīciju`, true);
+      const rowBox = await one.$$eval('.board-review > button', (e) => e.map((b) => { const r = b.getBoundingClientRect(); return [Math.round(r.top), Math.round(r.width)]; }));
+      ok(`${lang}: „Atskaņot šāvienus” un „Analizēt” (ja ir) vienā rindā`, rowBox.length >= 1 && rowBox.every((r) => r[0] === rowBox[0][0]), rowBox);
       // B09: telefonā pēc sērijas tā pati atskaņošana; B06: vadītāja neieskaitīts šāviens pazūd arī telefonā un vēsturē.
       await one.click('.board-replay');
       await one.waitForSelector('.board-target .dtarget.playing');
@@ -308,11 +323,11 @@ const PHONE = { hasTouch: true, isMobile: true };
       await pc.click('.shooter .shot-edit');
       await pc.locator('.shot-dlg .shot-drop').first().click();
       await one.waitForFunction(() => document.querySelectorAll('.board-rows tbody tr').length === 0);
-      ok(`${lang}: neieskaitīts šāviens pazūd telefonā, punktos un vēsturē`, await saved() === 1 && (await pc.locator('.shooter .s-total').textContent()) === '0', [await saved()]);
+      ok(`${lang}: neieskaitīts šāviens pazūd telefonā, punktos un vēsturē`, await saved() === 2 && (await pc.locator('.shooter .s-total').textContent()) === '0', [await saved()]);
       await pc.locator('.shot-dlg .shot-back').click();
       await pc.locator('.shot-dlg .dialog-actions button').click();
       await one.waitForFunction(() => document.querySelectorAll('.board-rows tbody tr').length === 1);
-      await one.waitForFunction(() => JSON.parse(localStorage.getItem('dryray_results_v1')).list.length === 2);
+      await one.waitForFunction(() => JSON.parse(localStorage.getItem('dryray_results_v1')).list.length === 3);
       ok(`${lang}: atjaunotu šāvienu atkal ieskaita`, (await pc.locator('.shooter .s-total').textContent()) === '10');
 
       // Pārlāde: datus otrreiz neraksta, savienojums atjaunojas.
@@ -325,7 +340,7 @@ const PHONE = { hasTouch: true, isMobile: true };
       await screen(one, 'complete'); await screen(two, 'goto');
       ok(`${lang}: pozīcija atbrīvota, nākamais aicināts`, true);
       ok(`${lang}: logā nākamā dalībnieka vārds`, await pc.waitForFunction((n) => document.querySelector('.shooter .name').textContent.startsWith(n), firstIsAnna ? 'Bruno' : 'Anna').then(() => true));
-      ok(`${lang}: dalībnieks redz savu vēsturi ar grafikiem`, await one.locator('.history .hist-item').count() === 2 && await one.locator('.history svg').count() > 0, await one.evaluate(() => [document.querySelectorAll('.history .hist-item').length, localStorage.getItem('dryray_results_v1'), localStorage.getItem('dryray_me_v1')]));
+      ok(`${lang}: dalībnieks redz savu vēsturi ar grafikiem`, await one.locator('.history .hist-item').count() === 3 && await one.locator('.history svg').count() > 0, await one.evaluate(() => [document.querySelectorAll('.history .hist-item').length, localStorage.getItem('dryray_results_v1'), localStorage.getItem('dryray_me_v1')]));
       // A22: dalībnieka eksportā ir grupa un paša vārds.
       const [own] = await Promise.all([one.waitForEvent('download'), one.click('#histExport')]);
       const rows_ = fs.readFileSync(await own.path(), 'utf8');
@@ -341,7 +356,7 @@ const PHONE = { hasTouch: true, isMobile: true };
       ok(`${lang}: atsevišķā skatā mērķis vidū`, centred <= 2, centred);
       await shot(one, `tel-view-${lang}`);
       await one.click('.hist-next');
-      ok(`${lang}: nākamais un iepriekšējais`, (await one.locator('.hist-where').textContent()) === '2 / 2' && await one.isDisabled('.hist-next') && !await one.isDisabled('.hist-prev'));
+      ok(`${lang}: nākamais un iepriekšējais`, (await one.locator('.hist-where').textContent()) === '2 / 3' && !await one.isDisabled('.hist-next') && !await one.isDisabled('.hist-prev'));
       await one.click('.hist-close');
       ok(`${lang}: krustiņš aizver skatu`, await one.locator('.hist-view').count() === 0);
 

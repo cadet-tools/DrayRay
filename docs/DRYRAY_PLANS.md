@@ -64,6 +64,15 @@ Posmi 01–09 ir pirmās pārdodamās versijas saturs; 10–12 to padara pārdod
 
 ## Jāņa prasību reģistrs
 
+### 28.12.2026. · piezīmes pēc 0.48.0 pārbaudes (0.49.0)
+
+| Jāņa prasība (saīsināti) | Stāvoklis |
+|---|---|
+| Poga „Turpināt”: vadītājs atļauj dalībniekam turpināt pozīcijā un norāda, cik vēl sērijas un piegājienus | 0.49.0 zarā, gaida aprobāciju |
+| „Atskaņošanas poga un analizēt” vienā rindā; citas (piemēram, atjaunot savienojumu) pilnā platumā zem tām | 0.49.0 zarā, gaida aprobāciju. Claude saprata: dalībnieka telefonā; vadītāja logs nav mainīts |
+| Analīzē bez gredzeniem arī milimetri | 0.49.0 zarā, gaida aprobāciju |
+| Paziņojums „Nav savienojuma ar mērķi” uz pabeigtas sērijas | Jānis: „ar to viss labi”, nemaina |
+
 ### 27.12.2026. (naktī) · tālākā secība pēc 0.48.0
 
 Jāņa plāns, **vēl neizpildāms** (tagad neko neapvieno un nepublicē):

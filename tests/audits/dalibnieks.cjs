@@ -103,7 +103,7 @@ const PHONE = { hasTouch: true, isMobile: true };
       await shotPng(tel, `tel-done-${lang}`);
       // Analīze neatveras pati: zem tabulas ir poga, logs ietilpst ekrānā.
       const fitsAll = () => tel.evaluate(() => [...document.querySelectorAll('.p-body, .an-dlg[open]')].every((e) => e.scrollWidth <= e.clientWidth + 1 && e.scrollHeight <= e.clientHeight + 2));
-      ok(`${lang}: pēc sērijas poga „Analizēt” zem tabulas, viss vienā ekrānā`, await tel.locator('.p-body > button.analyse').isVisible() && await tel.locator('.an-dlg').count() === 0 && await fitsAll());
+      ok(`${lang}: pēc sērijas poga „Analizēt” zem tabulas, viss vienā ekrānā`, await tel.locator('.board-review > button.analyse').isVisible() && await tel.locator('.an-dlg').count() === 0 && await fitsAll());
       await tel.click('button.analyse');
       ok(`${lang}: analīzes logs ietilpst telefonā`, await tel.isVisible('.an-dlg[open] .an-hand') && await fitsAll());
       await shotPng(tel, `tel-analyse-${lang}`);

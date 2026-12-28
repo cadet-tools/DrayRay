@@ -4,6 +4,7 @@ import { put, putRaw } from '../i18n.js';
 import { toast } from '../ui.js';
 import { loadPeople } from '../data/people.js';
 import { addManual, currentLesson, eligible, isGone, laneNames, loadQueue, queueActions } from './lesson.js';
+import { MAX_SERIES } from './queue.js';
 import { button, text } from './connectUi.js';
 
 // null: sēriju drīkst sākt. Testa poga darbojas vienmēr.
@@ -39,6 +40,36 @@ function askManual(index, size) {
   name.focus();
 }
 
+// „Turpināt”: vadītājs norāda, cik sērijas un piegājienus dalībnieks turpina.
+export function askContinue(id, name) {
+  const count = (key, field, value) => {
+    const input = h('input', { type: 'number', id: field, min: 0, max: MAX_SERIES, inputmode: 'numeric' });
+    input.value = String(value);
+    return [h('label', { class: 'field' }, text(key, 'span'), input), input];
+  };
+  const [seriesRow, series] = count('lane.moreSeries', 'moreSeries', 1);
+  const [passesRow, passes] = count('lane.morePasses', 'morePasses', 0);
+  const error = text('lane.moreNone', 'p', { class: 'field-error hidden', role: 'alert' });
+  const close = () => { dlg.close(); dlg.remove(); };
+  const who = h('p', { class: 'p-extra' });
+  putRaw(who, name);
+  const form = h('form', { novalidate: true }, text('lane.moreTitle', 'h2'), who, seriesRow, passesRow, error,
+    h('div', { class: 'dialog-actions' }, button('common.cancel', close), text('lane.more', 'button', { type: 'submit', class: 'go' })));
+  const dlg = h('dialog', { class: 'dialog p-dlg lane-dlg' }, form);
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const n = (input) => Math.max(0, Math.min(MAX_SERIES, Math.floor(Number(input.value) || 0)));
+    const more = { series: n(series), passes: n(passes) };
+    if (!more.series && !more.passes) { error.classList.remove('hidden'); return; }
+    queueActions.more(id, more);
+    close();
+  });
+  dlg.addEventListener('cancel', close);
+  (document.fullscreenElement || document.body).append(dlg);
+  dlg.showModal();
+  series.focus();
+}
+
 const NOTE = { called: 'lane.called', waiting: 'lane.waiting', leave: 'lane.leave', gone: 'lane.gone', free: 'queue.free' };
 
 // Josla uz mērķa: brīva, aicināts, gaida atļauju, pozīcijā, atstāj pozīciju vai atvienojies.
@@ -59,7 +90,7 @@ function draw(shooter, block, name, size) {
     if (name && block.kind !== 'free') { const who = h('span'); putRaw(who, name); parts.push(who); }
     if (block.kind === 'free') parts.push(button('lane.add', () => askManual(shooter.index - 1, size)));
     if (block.kind === 'waiting' || block.kind === 'called') parts.push(button(block.kind === 'waiting' ? 'reg.allow' : 'reg.inPlace', () => queueActions.allow(block.lane.id), 'go'));
-    if (block.kind === 'leave') parts.push(button('reg.free', () => queueActions.leave(block.lane.id), 'go'));
+    if (block.kind === 'leave') parts.push(button('lane.more', () => askContinue(block.lane.id, name)), button('reg.free', () => queueActions.leave(block.lane.id), 'go'));
     // Atvienojies: vadītājs var negaidīt un aicināt nākamo (atvienotais nostājas rindas beigās).
     if (block.kind === 'gone') parts.push(button('reg.skip', () => queueActions.skip(block.lane.id)));
   }

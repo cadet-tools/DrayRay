@@ -136,6 +136,8 @@ If a series is still running, the app asks before it deletes the results.
 
 In the group result each shooter’s window has a **Replay** button. On a participant phone **Replay shots** shows the same movement after a series.
 
+When a participant is leaving the position, the leader can allow more series or turns with **Continue**. The analysis shows distances in rings and millimetres.
+
 If a shot was registered by mistake, the leader presses **Correct shots** at the top of the target window and **Do not count** next to the shot; **Restore** brings it back. During a series a shot left out can be fired again.
 
 ## 6. Settings during training

@@ -2,7 +2,11 @@
 
 ## Aktīvā versija
 
-**0.48.0** (zarā). Testa vidē: 0.47.0.
+**0.49.0** (zarā). Testa vidē: 0.48.0.
+
+## 0.49.0
+
+**0.49.0** Jāņa piezīmes pēc 0.48.0: „Turpināt” pozīcijā, pogas telefonā, milimetri analīzē. Zarā `claude/project-thread-r9jpnf`, testa vidē vēl nav.
 
 ## 0.48.0
 

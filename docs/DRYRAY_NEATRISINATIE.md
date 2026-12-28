@@ -1,5 +1,9 @@
 # Neatrisinātie jautājumi
 
+## V0.49.0 · piezīmes pēc 0.48.0 (2026-12-28)
+
+„Turpināt”, pogu rinda telefonā un milimetri ir zarā, pārbaudīti tikai ar imitāciju un gaida Jāņa aprobāciju. Milimetri ir precīzi tikai lapai, kas drukāta 100% mērogā.
+
 ## V0.48.0 · B06 un B09 (2026-12-27)
 
 B06 un B09 ir izdarīti zarā, pārbaudīti tikai ar imitāciju un **gaida Jāņa aprobāciju**. Jānis vēl var mainīt, vai sērijas laikā neieskaitīta šāviena vietā drīkst šaut vēlreiz (tagad drīkst). Individuālā treniņa skatā neieskaitīšanas pogas nav. Zemāk esošie vecākie ieraksti par B06 un B09 ir vēsturiski. QR skeneri un savienojumus Jānis ar īstām ierīcēm apstiprināja 0.47.0 testa vidē.

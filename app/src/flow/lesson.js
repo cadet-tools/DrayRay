@@ -10,7 +10,7 @@ import { createLink } from '../connect/link.js';
 import { boardOf } from './boards.js';
 import { numberOf } from './scoreboard.js';
 import { cleanName } from '../storage.js';
-import { addToQueue, allowPosition, clearQueue, inPosition, leavePosition, loadQueue, placeOf, refusePosition, rejoinQueue, placeManual, removeFromQueue, reorder, retune, seriesDone, skipPosition, startQueue } from './queue.js';
+import { addToQueue, allowPosition, clearQueue, extendPosition, inPosition, leavePosition, loadQueue, placeOf, refusePosition, rejoinQueue, placeManual, removeFromQueue, reorder, retune, seriesDone, skipPosition, startQueue } from './queue.js';
 import { deviceId } from './connectUi.js';
 
 const KEY = 'dryray_lesson_v1';
@@ -209,6 +209,7 @@ export const queueActions = {
   seriesDone: (id) => { seriesDone(id, noPhone); changed(); },
   leave: (id) => { leavePosition(id, noPhone); changed(); },
   skip: (id) => { skipPosition(id, noPhone); changed(); },
+  more: (id, n) => { extendPosition(id, n, noPhone); changed(); },
   move: (id, by) => { reorder(id, by, noPhone); changed(); }
 };
 export { loadQueue };
