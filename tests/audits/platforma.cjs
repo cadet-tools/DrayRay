@@ -9,8 +9,8 @@ const base = `http://127.0.0.1:${port}/`;
 // Sānu izvēlnes adreses katrā vidē (maketi 14 un 19).
 const PROGRAM = ['savienot', 'kas', 'konts', 'iestatijumi', 'atbalsts', 'par'];
 const NAV = {
-  solo: ['', 'vingrinajumi', 'pamatkurss', 'progress', 'duelis', 'aprikojums', ...PROGRAM],
-  instructor: ['', 'nodarbiba', 'vingrinajumi', 'dalibnieki', 'rezultati', 'aprikojums', 'drosiba', ...PROGRAM]
+  solo: ['', 'vingrinajumi', 'pamatkurss', 'progress', 'apmaciba', 'duelis', 'aprikojums', ...PROGRAM],
+  instructor: ['', 'nodarbiba', 'vingrinajumi', 'dalibnieki', 'rezultati', 'aprikojums', 'drosiba', 'apmaciba', ...PROGRAM]
 };
 const MENU = ['', 'kas', 'vingrinajumi', 'iestatijumi'];
 const PAGES = ['demo', 'instrukcija', 'par', 'atbalsts', 'privatums', 'noteikumi', 'pieteikties', 'konts', 'konts-privatums', 'piekluve'];
@@ -98,7 +98,7 @@ const G = {
     await viaMenu(p, 'atbalsts'); await page(p, 'atbalsts');
     await p.goBack(); await p.waitForSelector('#homeInstr:visible'); ok('pārlūka „Atpakaļ” ved uz iepriekšējo ekrānu', await route(p) === '', await route(p));
     await p.click('#homeInstr a[href="#/dalibnieki"]');
-    ok('šūna atver tikai savu lapu', await route(p) === '#/dalibnieki' && await p.isVisible('#shooterChooser') && !(await p.isVisible('#prepSteps')));
+    ok('šūna atver tikai savu lapu', await route(p) === '#/dalibnieki' && await p.isVisible('#regBox') && !(await p.isVisible('#prepSteps')));
     await p.click('.brand'); await p.waitForSelector('#homeInstr:visible');
     ok('logotips ved uz sākumu', await route(p) === '' && !(await p.isVisible('#detail')));
 
@@ -172,9 +172,9 @@ const G = {
     const p = await open(b, 'iestatijumi');
     const version = require('fs').readFileSync(`${__dirname}/../../app/src/version.js`, 'utf8').match(/APP_VERSION = '([^']+)'/)[1];
     const foot = await text(p, '#foot');
-    ok('kājenē nosaukums, versija un autors', /DRYRAY/.test(foot) && foot.includes(`v${version}`) && /© 2025–2026 Jānis Eglis/.test(foot), foot);
-    // Kājenē vairs nav saišu; tās ir sadaļā „Par DRYRAY”.
-    ok('kājenē nav saišu', !(await p.$('#foot a')));
+    ok('kājenē tikai CADET.LV, DRYRAY, versija un privātuma politika', await p.getAttribute('#footDev img', 'alt') === 'CADET.LV' && foot.replace(/\s+/g, ' ').trim() === `DRYRAY v${version} Privātuma politika` && !/Eglis/.test(foot), foot);
+    ok('izstrādātāja saite ir saziņas adrese', await p.getAttribute('#footDev', 'href') === 'mailto:cadet.latvia@gmail.com');
+    ok('kājenes saite uz privātuma politiku', (await p.$$eval('#foot a[data-route]', (l) => l.map((a) => a.dataset.route))).join() === 'privatums');
     await p.evaluate(() => { location.hash = '#/par'; }); await page(p, 'par');
     for (const r of ['privatums', 'noteikumi', 'instrukcija', 'demo']) {
       await p.click(`#infoBody a[href="#/${r}"]`); await page(p, r);

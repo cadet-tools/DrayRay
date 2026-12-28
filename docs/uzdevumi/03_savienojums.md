@@ -14,6 +14,8 @@ Dators un telefons apmainās ar notikumiem caur internetu, Wi-Fi bez interneta u
 8. Apps Script kods un soli pa solim instrukcija repozitorijā; HTTPS adreses iespēja izstrādes testiem.
 9. **Dalībnieka telefons** (Jānis, 2026-12-24): dalībnieks noskenē vadītāja datorā rādītu QR kodu, telefonā atveras DRYRAY lapa ar viņa mērķi, un tajā no vadītāja datora sinhronizē šī mērķa trāpījumus. Dalībniekam nav jāiet pie datora. Kods ir īslaicīgs un dod piekļuvi tikai savam mērķim, bez citu dalībnieku datiem.
 
+Paplašinātās prasības (Jānis, 2026-12-25): [dalībnieka vide](03_dalibnieka_vide.md).
+
 ## Gatavs, kad
 Testi ar divām pārlūka lapām aptver visus trīs veidus, pārrāvumu un dubultus; dalībnieka telefons redz tikai sava mērķa trāpījumus. PR uzraksta, ko Jānim izmēģināt ar īstu telefonu.
 
@@ -48,7 +50,7 @@ Balstīta uz [produktu](../DRYRAY_PRODUKTS.md) 5. sadaļu un [arhitektūru](../D
 | 03.e | Dalībnieku reģistrācija ar QR (augstāk) | Pārbaude |
 | 03.f | Wi-Fi bez interneta (QR abos virzienos), lapa atveras bez interneta, rezultāta QR | Pārbaude tīklā bez interneta |
 
-Stāvoklis (2026-12-25): 03.a: [`app/src/connect/`](../../app/src/connect/README.md) (0.24.0). 03.b: savienošana ar vienreizēju kodu (0.25.0), starpnieks [izvietots](../../starpnieks/README.md). 03.c: telefons ir kamera datora treniņā (0.26.0–0.27.0); uztveršana notiek datorā no tiešraides, nevis telefonā, kā bija plānots. Jānis to 0.27.0 pārbaudīja praksē ([rezultāti](../DRYRAY_TEST_PLAN.md)). 03.d: dalībnieka telefons (0.28.0), poga dalībnieka logā; dators telefonam sūta tikai šī dalībnieka datus (`board` ziņa); īsta telefona pārbaude gaida. Vēl nav: telefona stacijas poga „Gatavs”, piegāde caur starpnieku, ja tiešs savienojums neizdodas, atkārtota savienošana bez jauna koda, 03.e, 03.f.
+Stāvoklis (2026-12-25): 03.a: [`app/src/connect/`](../../app/src/connect/README.md) (0.24.0). 03.b: savienošana ar vienreizēju kodu (0.25.0), starpnieks [izvietots](../../starpnieks/README.md). 03.c: telefons ir kamera datora treniņā (0.26.0–0.27.0); uztveršana notiek datorā no tiešraides, nevis telefonā, kā bija plānots. Jānis to 0.27.0 pārbaudīja praksē ([rezultāti](../DRYRAY_TEST_PLAN.md)). 03.d: dalībnieka telefons (0.28.0), poga dalībnieka logā; dators telefonam sūta tikai šī dalībnieka datus (`board` ziņa); īsta telefona pārbaude gaida. 03.e: pieteikšanās ar QR (0.29.0): viens kods visai grupai, šifrēta anketa caur starpnieku (`connect/register.js`), saraksts vadītāja pārlūkā (`data/people.js`); īstu telefonu pārbaude gaida. Vēl nav: telefona stacijas poga „Gatavs”, piegāde caur starpnieku, ja tiešs savienojums neizdodas, atkārtota savienošana bez jauna koda, 03.f.
 
 Katrs solis ir atsevišķs PR ar testa vides versiju.
 

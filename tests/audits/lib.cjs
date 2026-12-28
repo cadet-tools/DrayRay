@@ -7,7 +7,8 @@ const cvp = process.env.CVP || path.join(__dirname, 'node_modules/@techstark/ope
 
 const launch = () => chromium.launch({
   executablePath: process.env.CHROME || '/usr/bin/google-chrome',
-  args: ['--no-sandbox', '--autoplay-policy=no-user-gesture-required']
+  args: ['--no-sandbox', '--autoplay-policy=no-user-gesture-required',
+    ...(process.env.AUDIT_CPU === '1' ? ['--disable-gpu'] : [])]
 });
 
 // Kalibrēšanas piedāvājumu pārējās pārbaudēs noraida kā lietotājs; pašu logu pārbauda grupa „telefons”.
@@ -55,13 +56,35 @@ const start = (p) => p.evaluate(() => {
   document.querySelector('#launchBtn').click();
 });
 // Viena vadītāja sagatavošanas lapa (tiešā adrese); vingrinājums un šāvienu skaits ir vedņa pirmajā solī.
-const PANE = { shooters: 'dalibnieki', shots: 'nodarbiba', mode: 'aprikojums', cameras: 'aprikojums' };
+const PANE = { shooters: 'nodarbiba', names: 'dalibnieki', shots: 'nodarbiba', mode: 'aprikojums', cameras: 'aprikojums' };
 const pane = async (p, name) => {
   await p.evaluate((h) => { location.hash = h; }, `#/${PANE[name]}`);
   // Vednī jau esot, adrese nemainās: atgriežas uz pirmo soli.
-  if (name === 'shots') await p.evaluate(() => document.querySelector('#prepSteps [data-step=exercise]')?.click());
-  await p.waitForSelector(`#prep [data-pane="${{ shooters: 'shooters', shots: 'exercise', mode: 'equip', cameras: 'equip' }[name]}"]:not(.hidden)`);
+  const step = { shooters: 'shooters', shots: 'exercise' }[name];
+  if (step) await p.evaluate((s) => document.querySelector(`#prepSteps [data-step=${s}]`)?.click(), step);
+  await p.waitForSelector(`#prep [data-pane="${{ shooters: 'shooters', names: 'list', shots: 'exercise', mode: 'equip', cameras: 'equip' }[name]}"]:not(.hidden)`);
 };
 const lang = (p, l) => p.evaluate((x) => document.querySelector(`[data-lang-set="${x}"]`).click(), l);
 
-module.exports = { skipCalib, launch, ctx, sheets, cvp, enter, start, lang, pane };
+// „Pārtraukt” sēriju aptur (to var turpināt); otrs spiediens pabeidz.
+const stop = async (p, id) => {
+  await p.click(id);
+  if (await p.evaluate(() => !!document.querySelector('.finish-toggle:not(.hidden)'))) await p.click(id);
+};
+
+// Apmācības mēlīte: vienmērīga kustība līdz vērtībai (pa 5 vienībām), nevis lēciens, ko vingrinājums skaita par rāvienu.
+async function glide(p, to) {
+  let v = Number(await p.$eval('.trg-range', (e) => e.value));
+  while (v !== to) {
+    v = v < to ? Math.min(to, v + 5) : Math.max(to, v - 5);
+    await p.$eval('.trg-range', (e, x) => { e.value = x; e.dispatchEvent(new Event('input', { bubbles: true })); }, v);
+    await p.waitForTimeout(90);
+  }
+}
+// Izpildīts uzdevums: šāviens, atlaišana līdz 2. fāzes sākumam un nākamais šāviens.
+async function squeeze(p) {
+  await glide(p, 0); await glide(p, 100); await glide(p, 40); await glide(p, 100);
+  await p.waitForSelector('.trg-range[data-done]');
+}
+
+module.exports = { glide, squeeze, stop, skipCalib, launch, ctx, sheets, cvp, enter, start, lang, pane };
