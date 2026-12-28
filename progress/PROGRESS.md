@@ -1,6 +1,6 @@
 # DRYRAY progress un plāns
 
-Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-28T14:10:20Z.
+Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-28T14:11:33Z.
 
 Publiskā vide: 0.49.2 (demonstrācija ar imitētu kameru). Testa vide: 0.55.0 (īsta kamera, gaida tavu pārbaudi).
 
@@ -8,7 +8,7 @@ Publiskā vide: 0.49.2 (demonstrācija ar imitētu kameru). Testa vide: 0.55.0 (
 
 ## Gaida Jāņa lēmumu
 
-- Vai likt testa vidē 0.58.0 («?» skaidrojumi pie izvēlēm)?
+- Vai likt testa vidē 0.55.1 (spoguļattēls kameras skatā) kopā ar 0.58.0 («?» skaidrojumi pie izvēlēm)?
 - Vai likt testa vidē 0.60.0 (Studio mērķu sagatavošanas rīks)?
 - Vēlāk (10. un 12. posms): cenas, licences veids, juridiskā persona un rekvizīti (tu izlēmi atlikt).
 
@@ -36,7 +36,7 @@ Publiskā vide: 0.49.2 (demonstrācija ar imitētu kameru). Testa vide: 0.55.0 (
 - [publicēts, nav praktiski apstiprināts] Stabilitāte, automātiskie testi, instrukcijas, licenču uzskaite (0.15.0) (12-23)
 - [publicēts, nav praktiski apstiprināts] Izglītības režīms un aktivitāšu redaktors (0.16.0–0.17.0) (12-23) · Vēlāk izņemts no galvenās navigācijas, saglabāts vēsturē
 - [publicēts, nav praktiski apstiprināts] Produkta platforma (0.18.0) (12-23)
-- [vēl jādara] Spoguļošana: kameras attēls apgriezts pa kreisi un pa labi (12-22) · Tu izlēmi ieviest
+- [uzbūvēts, nav testa vidē] Spoguļošana: kameras attēls apgriezts pa kreisi un pa labi (12-22) · 0.55.1 gatava; testa vidē ar tavu atļauju
 - [atlikts] Izglītības režīms netiek turpināts, paliek arhīvā (12-28) · Tavs lēmums
 
 ## 01 · Dzinēja atdalīšana
