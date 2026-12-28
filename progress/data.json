@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T14:43:22Z",
+ "updated": "2026-12-28T14:52:09Z",
  "versions": {
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
@@ -11,7 +11,7 @@
  },
  "now": [
   "Visas sešas gaidošās versijas apvieno vienā un liek testa vidē (tu atļāvi).",
-  "Publiskā vide ar īstu kameru (0.49.3) tiek publicēta."
+  "Šīs lapas dizaina labošana: īstais logo, visa ekrāna platums, teksta izkārtojums telefonā."
  ],
  "ask": [
   "Pārbaudi 0.55.0 testa vidē (trāpījumi ap mērķi, zonas, vairāki mērķi, tuvināšana, lāzera krāsa, telefona kadru rādītājs) un pasaki, vai der.",
@@ -2139,6 +2139,24 @@
        "planned"
       ]
      ]
+    },
+    {
+     "id": "K-11",
+     "t": "Progresa lapas dizains: īstais logo, visa ekrāna platums, teksts nepārklājas",
+     "d": "12-28",
+     "st": "built",
+     "facts": {
+      "built": true
+     },
+     "agent": "Claude",
+     "n": "Tava prasība 28.12.; vēl nav testa vidē",
+     "history": [
+      [
+       "2026-12-28T14:52:09Z",
+       "built"
+      ]
+     ],
+     "s": "built"
     }
    ]
   }

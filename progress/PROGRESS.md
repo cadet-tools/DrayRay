@@ -1,16 +1,16 @@
 # DRYRAY progress un plāns
 
-Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-28T14:43:22Z.
+Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-28T14:52:09Z.
 
 Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.55.0 (īsta kamera, gaida tavu pārbaudi). Izvietošanā: nekas.
 
 ## Progress pēc prasību skaita
 
-- Uzbūvēts: 64/100 (64%), kods vai darbs ir gatavs
-- Automātiski pārbaudīts: 56/92 (61%), ar imitētu kameru
-- Testa vidē: 35/86 (41%), ir vai ir bijis testa vidē
-- Praktiski aprobēts: 8/92 (9%), Jānis, ar īstām ierīcēm
-- Publicēts: 38/100 (38%), publiskajā vidē vai galvenajā versijā
+- Uzbūvēts: 65/101 (64%), kods vai darbs ir gatavs
+- Automātiski pārbaudīts: 56/93 (60%), ar imitētu kameru
+- Testa vidē: 35/87 (40%), ir vai ir bijis testa vidē
+- Praktiski aprobēts: 8/93 (9%), Jānis, ar īstām ierīcēm
+- Publicēts: 38/101 (38%), publiskajā vidē vai galvenajā versijā
 
 Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. Tas nav darba stundu vai termiņa mērs.
 
@@ -108,7 +108,7 @@ Pašlaik nekas.
 ## Tagad notiek
 
 - Visas sešas gaidošās versijas apvieno vienā un liek testa vidē (tu atļāvi).
-- Publiskā vide ar īstu kameru (0.49.3) tiek publicēta.
+- Šīs lapas dizaina labošana: īstais logo, visa ekrāna platums, teksta izkārtojums telefonā.
 
 ## Nākamais
 
@@ -271,6 +271,7 @@ Pašlaik nekas.
 - K-08 [Izstrādē] Ziņot, kad gatava jaunākā dokumentācija un kad gatava jauna versija, ar to, kas tajā ir · Claude · 12-28 · Uzbūvēts: nē; Automātiski pārbaudīts: neattiecas; Testa vidē: neattiecas; Praktiski aprobēts: neattiecas; Publicēts: nē
 - K-09 [Publicēts] Progress lasāms arī AI (PROGRESS.md un data.json), saite dokumentos · Claude · 12-28 · PR 37, galvenajā versijā · Uzbūvēts: jā; Automātiski pārbaudīts: neattiecas; Testa vidē: neattiecas; Praktiski aprobēts: neattiecas; Publicēts: jā
 - K-10 [Plānots] Balss komandas: programma izsauc komandas balsī · Claude · 12-28 · Tu izlēmi ieviest · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- K-11 [Uzbūvēts] Progresa lapas dizains: īstais logo, visa ekrāna platums, teksts nepārklājas · Claude · 12-28 · Tava prasība 28.12.; vēl nav testa vidē · Uzbūvēts: jā; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 
 ## Versiju vēsture
 
