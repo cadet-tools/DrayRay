@@ -4,7 +4,7 @@ Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](
 
 ## [0.61.0] – 2026-12-28
 
-Testa vides apkopojums pēc Jāņa prasības; nav publicēts. Vienā versijā apvienots 0.55.1–0.58.0 un 0.60.0.
+Testa vides apkopojums pēc Jāņa prasības; nav publicēts. Vienā versijā apvienots 0.55.1–0.60.0, arī projektora mērķis (0.59.0).
 
 - Tuvināšanas lodziņā „Nemainīt loga izmēru, mainīt skatu”: „Loga lielums” tad palielina skatu logā, un to pārbīda ar peli.
 - Izslēgtos laukumus un tveršanas zonu var mainīt un noņemt arī testa režīmā.
@@ -17,6 +17,14 @@ Nav publicēta un nav testa vidē. Pārbaudīts tikai ar imitētu kameru; nevien
 - DRYRAY Studio (poga augšējā joslā un izvēlnē): mērķu sagatavošana. Izvēlas mērķi (9 lapas) un daudzumu, vairākus mērķus vienā drukā, sākuma numuru; priekšskatījums un druka. Viena mērķa līdz 12 gabaliem; poga „Drukāt visu bibliotēku” ar izvēli, cik no katra.
 - Katrai lapai savs stūru kodu komplekts, līdz 48; lielākā drukā numuri pēc 48. sākas no 1. 1.–4. komplekts nemainās. Programma kamerā joprojām atpazīst 1.–4.
 - Punktus pēc zonām programma vēl neskaita; tas lapā atzīmēts „Izstrādē”.
+
+## [0.59.0] – 2026-12-28
+
+Nav publicēta. Pārbaudīts tikai ar imitētu kameru.
+
+### Pievienots
+
+- „Projektora mērķis” (Izstrādē): duelis ar pagriežamām plāksnēm 1 vai 2 šāvējiem atsevišķā logā projektoram vai monitoram. Kalibrēšana bez kodiem: sākuma ekrāns parāda piecus apļus, ko kamera atrod pati; rezerves ceļš ir četri krusti, ko atzīmē ar roku. Ekspozīciju un punkta jutību iestata pati; pēc tam piecu šāvienu lāzera pārbaude parāda nobīdi. Projektora logā ir BOOT un logotips (kalibrējot ūdenszīme, spēlē stūrī). Skaita sarkanā lāzera punktus. Papīra mērķu uztveršana nav mainīta. Pārbaudīts tikai ar imitētu kameru.
 
 ## [0.58.0] – 2026-12-28
 
@@ -35,14 +43,6 @@ Testa vidē vēl nav. Pārbaudīts tikai ar imitētu kameru.
 ## [0.55.1] – 2026-12-28
 
 - Tuvināšanas lodziņā „Spoguļattēls”: apgriež kameras skatu pa kreisi un pa labi. Trāpījumu uztveršana nemainās.
-
-## [0.59.0] – 2026-12-28
-
-Nav publicēta. Pārbaudīts tikai ar imitētu kameru.
-
-### Pievienots
-
-- „Projektora mērķis” (Izstrādē): duelis ar pagriežamām plāksnēm 1 vai 2 šāvējiem atsevišķā logā projektoram vai monitoram. Kalibrēšana bez kodiem: sākuma ekrāns parāda piecus apļus, ko kamera atrod pati; rezerves ceļš ir četri krusti, ko atzīmē ar roku. Ekspozīciju un punkta jutību iestata pati; pēc tam piecu šāvienu lāzera pārbaude parāda nobīdi. Projektora logā ir BOOT un logotips (kalibrējot ūdenszīme, spēlē stūrī). Skaita sarkanā lāzera punktus. Papīra mērķu uztveršana nav mainīta. Pārbaudīts tikai ar imitētu kameru.
 
 ## [0.55.0] – 2026-12-28
 
@@ -277,77 +277,6 @@ Pēc Jāņa pārbaudes ar īstu telefonu (0.33.0). Numuri 0.34.0–0.36.0 aizņe
 - Pēc sērijas rezultātu lapa ritinās un mērķis ir mazāks; vēstures mērķis ir vidū, pogas vienā režģī.
 - Pārbaudīts tikai ar imitētu kameru, starpnieku un telefoniem.
 
-## [0.33.1] – 2026-12-25
-
-### Mainīts
-
-- Kājene ir viena tieva josla: pa kreisi izstrādātājs CADET.LV (saite uz e-pastu), pa labi DRYRAY ar versiju, viens paziņojums, ka rīks ir izstrādē, un privātuma politika; telefonā divas rindas. Autora vārda programmā vairs nav.
-- „Par DRYRAY” blokos; privātuma politika atbilstoši tam, ko programma glabā un sūta (arī QR pieteikšanās, dalībnieka telefons, starpnieks); palīdzība, noteikumi, piekļuve un demonstrācija bez izstrādes tekstiem.
-- Īpašnieks, gadi un e-pasts vienuviet (`app/src/content/info.js`); CLAUDE.md noteikums informāciju atjaunot līdz ar izmaiņām.
-- Uztveršana nav mainīta.
-
-## [0.33.0] – 2026-12-25
-
-### Mainīts
-
-- Nodarbības gaita pārbūvēta pēc [Jāņa apraksta](docs/uzdevumi/03_nodarbibas_gaita.md): vadītājs uzņem dalībnieku, telefonā drošības noteikumi, pozīciju rinda (nākamais, ej uz pozīciju, esmu pozīcijā, atstāj pozīciju), atļauja pozīcijā (ieslēdzama), piegājieni un sērijas, „Izlaist” un „Izslēgt”, rindas pārkārtošana. Aizstāj 0.31.2 maiņas.
-- Vadītāja zvaniņš ar paziņojumiem un sarakstu (uzņemt vai noraidīt atsevišķus vai visus).
-- Dalībnieka vēsture telefonā ar grafikiem un CSV; Google konts „Izstrādē”.
-- Dalībnieka telefonā sākuma animācija, kustīgas ikonas un pārejas.
-- Ar īstiem telefoniem nav pārbaudīts.
-
-## [0.31.2] – 2026-12-25
-
-### Mainīts
-
-- Reģistrētiem dalībniekiem vadītājs vārdus neraksta: dalībniekus pieņem, un programma izlozē maiņas un pozīcijas. Telefons rāda maiņu, pozīciju, maiņas pirms sevis un „Ej uz pozīciju”; pēc savas maiņas paliek rezultāts.
-- „Nākamā maiņa” sagatavošanā un treniņa ekrānā; vēlāk pieņemtie nāk rindas galā.
-- Paziņojums vadītājam jebkurā ekrānā, kad dalībnieks gaida pieņemšanu, ar pogu „Pieņemt”. Vadītāja pieņemšana der arī bez klātbūtnes atzīmes.
-
-## [0.31.1] – 2026-12-25
-
-### Mainīts
-
-- Anketā bez iestatīšanas ir lauks „Klase / kurss”; vadītājs to var mainīt vai izņemt un pierakstīt grupas nosaukumu, ko dalībnieks redz anketā.
-- Klātbūtnes un vadītāja apstiprinājums ir ieslēgti (var izslēgt); visus gaidošos var apstiprināt reizē.
-- Maiņā ir tik dalībnieku, cik šāvēju izvēlēts; dalībnieka telefonā mērķu un pozīciju rinda, noslēgumā grupa un dalība.
-- QR logā saiti var nokopēt. Treniņu vēsture kārtota no vecākā augšā līdz jaunākajam apakšā.
-
-## [0.31.0] – 2026-12-25
-
-### Pievienots
-
-- Nodarbības gaita dalībnieka telefonā: anketa, gaidīšana, klātbūtnes apstiprinājums, vadītāja apstiprinājums, piešķirtā vieta ar animāciju, sērijas pārskats un noslēgums; nodarbības ilgums un savienojuma statuss. Telefons atceras pieteikumu un savienojas no jauna pēc pārlādes vai pārtrūkuma.
-- Vadītāja nodarbības iestatījumi (katrs posms atsevišķi), nosaukti profili, dalībnieka pievienošana ar roku, „Beigt nodarbību”. Ar īstiem telefoniem nav pārbaudīts.
-
-## [0.30.0] – 2026-12-25
-
-### Mainīts
-
-- Dalībnieka telefons rāda to pašu pārskatu, ko vadītājs: laiku kopš starta, atskaiti un komandu „UGUNI!”, pelēku mērķi pirms starta, statistiku, šāvienu tabulu (pirmais augšā) un pēc sērijas līnijas mērķī. Stāvus un guļus.
-- Pilnekrāna poga dalībnieka un telefona-kameras ekrānā; pievienojoties pilnekrānu ieslēdz (kur pārlūks to ļauj).
-- Individuālā lāzera testa sarakstā pirmais šāviens augšā.
-
-## [0.29.0] – 2026-12-25
-
-### Pievienots
-
-- Posms 03.e: nodarbības solī „Dalībnieki” poga „Parādīt QR anketu”. Dalībnieki no saviem telefoniem piesakās ar vārdu, uzvārdu un vadītāja noteiktiem laukiem (līdz 4); viens kods visai grupai. Vadītājs sarakstu labo, dzēš, lejupielādē (CSV) un ieliek vārdus logos; glabāšanas termiņš tikai atzīmē, neko automātiski nedzēš. Ar īstiem telefoniem nav pārbaudīts.
-- Lietošanas noteikumos un privātuma politikā (projektos) aprakstīta atbildība par dalībnieku datiem.
-## [0.32.0] – 2026-12-25
-
-0.29.0–0.31.1 ir atsevišķos 03. posma PR.
-
-### Pievienots
-
-- Slēdzis **„Tvert ap mērķi” (Tvert / Netvert)** treniņa sākumā un iestatījumos (Sērija). Ieslēgts: ieskaita garāmšāvienus visā kameras redzamajā laukumā (0 punktu), kameras skats rāda visu kadru, digitālais mērķis attālinās, lai tālus trāpījumus redzētu. Pēc noklusējuma izslēgts.
-- Vairāki mērķi vienā kamerā: ārējo laukumu dala pa vidu; trāpījumu pie dalījuma līnijas atzīmē ar „?”.
-- Pārbaude `tests/audits/apkart.cjs`.
-
-### Mainīts
-
-- Uztveršana mērķa zonā nemainās. Ārpus tās strādā atsevišķa uztveršana, kas skaita tikai nelielu jaunu punktu (web kamerai ar sarkano lāzeru tikai sarkanu). Ar īstu lāzeru un kameru nav pārbaudīts.
-
 ## [0.37.0] – 2026-12-25
 
 ### Pievienots
@@ -388,6 +317,38 @@ Pēc Jāņa pārbaudes ar īstu telefonu (0.33.0). Numuri 0.34.0–0.36.0 aizņe
 
 - Vingrinājumi un noteikumi sadalīti atsevišķos failos, lai jaunus var pievienot bez konfliktiem.
 
+## [0.33.1] – 2026-12-25
+
+### Mainīts
+
+- Kājene ir viena tieva josla: pa kreisi izstrādātājs CADET.LV (saite uz e-pastu), pa labi DRYRAY ar versiju, viens paziņojums, ka rīks ir izstrādē, un privātuma politika; telefonā divas rindas. Autora vārda programmā vairs nav.
+- „Par DRYRAY” blokos; privātuma politika atbilstoši tam, ko programma glabā un sūta (arī QR pieteikšanās, dalībnieka telefons, starpnieks); palīdzība, noteikumi, piekļuve un demonstrācija bez izstrādes tekstiem.
+- Īpašnieks, gadi un e-pasts vienuviet (`app/src/content/info.js`); CLAUDE.md noteikums informāciju atjaunot līdz ar izmaiņām.
+- Uztveršana nav mainīta.
+
+## [0.33.0] – 2026-12-25
+
+### Mainīts
+
+- Nodarbības gaita pārbūvēta pēc [Jāņa apraksta](docs/uzdevumi/03_nodarbibas_gaita.md): vadītājs uzņem dalībnieku, telefonā drošības noteikumi, pozīciju rinda (nākamais, ej uz pozīciju, esmu pozīcijā, atstāj pozīciju), atļauja pozīcijā (ieslēdzama), piegājieni un sērijas, „Izlaist” un „Izslēgt”, rindas pārkārtošana. Aizstāj 0.31.2 maiņas.
+- Vadītāja zvaniņš ar paziņojumiem un sarakstu (uzņemt vai noraidīt atsevišķus vai visus).
+- Dalībnieka vēsture telefonā ar grafikiem un CSV; Google konts „Izstrādē”.
+- Dalībnieka telefonā sākuma animācija, kustīgas ikonas un pārejas.
+- Ar īstiem telefoniem nav pārbaudīts.
+
+## [0.32.0] – 2026-12-25
+
+0.29.0–0.31.1 ir atsevišķos 03. posma PR.
+
+### Pievienots
+
+- Slēdzis **„Tvert ap mērķi” (Tvert / Netvert)** treniņa sākumā un iestatījumos (Sērija). Ieslēgts: ieskaita garāmšāvienus visā kameras redzamajā laukumā (0 punktu), kameras skats rāda visu kadru, digitālais mērķis attālinās, lai tālus trāpījumus redzētu. Pēc noklusējuma izslēgts.
+- Vairāki mērķi vienā kamerā: ārējo laukumu dala pa vidu; trāpījumu pie dalījuma līnijas atzīmē ar „?”.
+- Pārbaude `tests/audits/apkart.cjs`.
+
+### Mainīts
+
+- Uztveršana mērķa zonā nemainās. Ārpus tās strādā atsevišķa uztveršana, kas skaita tikai nelielu jaunu punktu (web kamerai ar sarkano lāzeru tikai sarkanu). Ar īstu lāzeru un kameru nav pārbaudīts.
 
 ## [0.32.0] – 2026-12-25
 
@@ -404,6 +365,45 @@ Pēc Jāņa pārbaudes ar īstu telefonu (0.33.0). Numuri 0.34.0–0.36.0 aizņe
 
 - Dalībnieka logā neierobežotu šāvienu skaitu rāda ar „∞”, nevis „Infinity”.
 - Precizitātes sērijas, punktu skaitīšana un uztveršana nav mainītas. Vadītāja nodarbībā jaunie veidi vēl ir „Izstrādē”. Ar īstu lāzeru nekas nav pārbaudīts.
+
+## [0.31.2] – 2026-12-25
+
+### Mainīts
+
+- Reģistrētiem dalībniekiem vadītājs vārdus neraksta: dalībniekus pieņem, un programma izlozē maiņas un pozīcijas. Telefons rāda maiņu, pozīciju, maiņas pirms sevis un „Ej uz pozīciju”; pēc savas maiņas paliek rezultāts.
+- „Nākamā maiņa” sagatavošanā un treniņa ekrānā; vēlāk pieņemtie nāk rindas galā.
+- Paziņojums vadītājam jebkurā ekrānā, kad dalībnieks gaida pieņemšanu, ar pogu „Pieņemt”. Vadītāja pieņemšana der arī bez klātbūtnes atzīmes.
+
+## [0.31.1] – 2026-12-25
+
+### Mainīts
+
+- Anketā bez iestatīšanas ir lauks „Klase / kurss”; vadītājs to var mainīt vai izņemt un pierakstīt grupas nosaukumu, ko dalībnieks redz anketā.
+- Klātbūtnes un vadītāja apstiprinājums ir ieslēgti (var izslēgt); visus gaidošos var apstiprināt reizē.
+- Maiņā ir tik dalībnieku, cik šāvēju izvēlēts; dalībnieka telefonā mērķu un pozīciju rinda, noslēgumā grupa un dalība.
+- QR logā saiti var nokopēt. Treniņu vēsture kārtota no vecākā augšā līdz jaunākajam apakšā.
+
+## [0.31.0] – 2026-12-25
+
+### Pievienots
+
+- Nodarbības gaita dalībnieka telefonā: anketa, gaidīšana, klātbūtnes apstiprinājums, vadītāja apstiprinājums, piešķirtā vieta ar animāciju, sērijas pārskats un noslēgums; nodarbības ilgums un savienojuma statuss. Telefons atceras pieteikumu un savienojas no jauna pēc pārlādes vai pārtrūkuma.
+- Vadītāja nodarbības iestatījumi (katrs posms atsevišķi), nosaukti profili, dalībnieka pievienošana ar roku, „Beigt nodarbību”. Ar īstiem telefoniem nav pārbaudīts.
+
+## [0.30.0] – 2026-12-25
+
+### Mainīts
+
+- Dalībnieka telefons rāda to pašu pārskatu, ko vadītājs: laiku kopš starta, atskaiti un komandu „UGUNI!”, pelēku mērķi pirms starta, statistiku, šāvienu tabulu (pirmais augšā) un pēc sērijas līnijas mērķī. Stāvus un guļus.
+- Pilnekrāna poga dalībnieka un telefona-kameras ekrānā; pievienojoties pilnekrānu ieslēdz (kur pārlūks to ļauj).
+- Individuālā lāzera testa sarakstā pirmais šāviens augšā.
+
+## [0.29.0] – 2026-12-25
+
+### Pievienots
+
+- Posms 03.e: nodarbības solī „Dalībnieki” poga „Parādīt QR anketu”. Dalībnieki no saviem telefoniem piesakās ar vārdu, uzvārdu un vadītāja noteiktiem laukiem (līdz 4); viens kods visai grupai. Vadītājs sarakstu labo, dzēš, lejupielādē (CSV) un ieliek vārdus logos; glabāšanas termiņš tikai atzīmē, neko automātiski nedzēš. Ar īstiem telefoniem nav pārbaudīts.
+- Lietošanas noteikumos un privātuma politikā (projektos) aprakstīta atbildība par dalībnieku datiem.
 
 ## [0.28.0] – 2026-12-25
 
