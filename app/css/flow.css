@@ -103,8 +103,9 @@ div.ex-card.selected{border:3px solid var(--ink)}
 .prep-body:focus{outline:none}
 .prep-body>h2{font-size:var(--title-size)}
 .prep-body .pane>h3{margin-top:8px}
-.prep-foot{grid-column:1/-1;position:sticky;bottom:0;z-index:2;display:flex;justify-content:flex-end;align-items:center;gap:10px;padding:10px 0;background:var(--bg);border-top:1px solid var(--line)}
+.prep-foot{grid-column:1/-1;position:sticky;bottom:0;z-index:2;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:10px;padding:10px 0;background:var(--bg);border-top:1px solid var(--line)}
 .prep-foot p{margin-right:auto;color:var(--muted)}
+.prep-foot .launch-why{flex-basis:100%;margin:0;text-align:right}
 .prep-foot :is(#prepBack,.next,.go){align-self:auto;margin:0;min-height:var(--action-h)}
 .prep-foot :is(.next,.go){min-width:200px}
 .prep :is(button,input,select){scroll-margin-block:calc(var(--bar-h) + 12px) 84px}

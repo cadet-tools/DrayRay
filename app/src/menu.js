@@ -216,6 +216,9 @@ export class Menu {
     if (next) put(el('nextLabel'), 'setup.next', { name: t(`prep.${next}`) });
     el('launchBtn').classList.toggle('hidden', !this.wizard || !!next);
     el('launchBtn').disabled = !this.safetyDone;
+    // Neaktīvai pogai zem tās pasaka, kas vēl jāizdara.
+    el('launchWhy').classList.toggle('hidden', !this.wizard || !!next || this.safetyDone);
+    put(el('launchWhy'), 'setup.goNeedSafety', { n: this.safetyCount, of: 4 });
 
     this._renderDevices();
     this._renderRoster();

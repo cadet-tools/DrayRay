@@ -96,6 +96,58 @@ const app = path.join(__dirname, '../../app/src');
       ok(`${lang}: nav neparedzētu kļūdu`, !errs.length, errs);
       await c.close();
     }
+    // Vadītājs atver treniņu bez neviena dalībnieka (bez nodarbības un nodarbības laikā), lai noliktu vietas un kalibrētu.
+    const relay = require('./relaysim.cjs');
+    for (const [lang, width, height, lesson] of [['lv', 1366, 768, false], ['lv', 1366, 768, true], ['en', 844, 390, true]]) {
+      const tag = `${lang} ${width}×${height}${lesson ? ', nodarbība' : ''}`;
+      const server = relay();
+      const c = await L.ctx(b, { width, height });
+      await c.addInitScript((l) => { localStorage.setItem('dryray_lang', l); localStorage.setItem('dryray_settings_v1', JSON.stringify({ role: 'instructor', setup: {} })); }, lang);
+      await c.route(/\/src\/connect\/config\.js/, (r) => r.fulfill({ contentType: 'text/javascript', body: "export const RELAY_URL = 'https://relay.test/exec';\nexport const ICE_SERVERS = [];" }));
+      await c.route('https://relay.test/**', (r) => r.fulfill({ body: server.post(r.request().postData()), contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' } }));
+      const p = await c.newPage();
+      p.setDefaultTimeout(20000);
+      const errs = [];
+      p.on('pageerror', (e) => errs.push(e.message));
+      await p.goto(`http://127.0.0.1:${port}/#/nodarbiba`);
+      await p.waitForSelector('#intro', { state: 'detached' });
+      await p.waitForFunction(() => window.cv && window.cv.Mat, null, { timeout: 40000 });
+      await p.evaluate((u) => window.__sim.load(u, [{ x: 160, y: 60, w: 400 }, { x: 720, y: 60, w: 400 }]), L.sheets.slice(0, 2));
+      const step = async (name) => {
+        await p.click(`#prepSteps [data-step=${name}]`);
+        if (name === 'safety') await p.evaluate(() => document.querySelector('#safetyDlg[open]')?.close());
+      };
+      const tick = (n) => p.evaluate((k) => { const list = document.querySelector('#safetyChecks'); list.querySelectorAll('input').forEach((x, i) => { x.checked = i < k; }); list.dispatchEvent(new Event('change', { bubbles: true })); }, n);
+      await step('list');
+      if (lesson) {
+        await p.locator('#regBox button.go').first().click();
+        await p.waitForSelector('.reg-lesson', { state: 'attached' });
+        await p.evaluate(() => document.querySelectorAll('dialog[open]').forEach((d) => d.close()));
+      }
+      const why = async () => ({ off: await p.isDisabled('#launchBtn'), seen: await p.isVisible('#launchWhy'), text: await p.textContent('#launchWhy') });
+      let at = await why();
+      ok(`${tag}: neaktīvai „Uz treniņu” zem tās ir iemesls`, at.off && at.seen && /0 (no|of) 4/.test(at.text), at);
+      const below = await p.evaluate(() => { const a = document.querySelector('#launchBtn').getBoundingClientRect(), w = document.querySelector('#launchWhy').getBoundingClientRect(); return w.top >= a.bottom - 1 && w.left >= 0 && w.right <= innerWidth + 1; });
+      ok(`${tag}: iemesls ir zem pogas un ietilpst platumā`, below);
+      await p.screenshot({ path: path.join(__dirname, 'shots', `why-${lang}-${width}${lesson ? '-lesson' : ''}.png`) });
+      await step('safety'); await tick(3); await step('list');
+      at = await why();
+      ok(`${tag}: skaits seko atzīmēm`, at.off && /3 (no|of) 4/.test(at.text), at);
+      await step('safety'); await tick(4); await step('list');
+      at = await why();
+      ok(`${tag}: pēc apstiprināšanas poga aktīva un iemesla nav`, !at.off && !at.seen, at);
+      await p.click('#launchBtn');
+      await p.waitForFunction(() => document.querySelectorAll('.shooter[data-state="ready"]').length === 2, null, { timeout: 40000 });
+      ok(`${tag}: bez dalībniekiem atveras treniņš un atrod abus mērķus`, true);
+      if (lesson) {
+        await p.waitForSelector('.lane-note.free');
+        const test = await p.$$eval('.shooter', (l) => l.map((s) => [...s.querySelectorAll('button')].filter((x) => /^(Tests|Test)$/.test(x.textContent.trim())).map((x) => x.disabled)));
+        ok(`${tag}: brīvā pozīcijā sēriju sākt nevar, testa šāviens strādā`, await p.isDisabled('#startAllBtn') && test.length === 2 && test.every((x) => x.length === 1 && !x[0]), test);
+        await p.screenshot({ path: path.join(__dirname, 'shots', `why-train-${lang}-${width}.png`) });
+      }
+      ok(`${tag}: nav neparedzētu kļūdu`, !errs.length, errs);
+      await c.close();
+    }
   } catch (e) {
     ok('pārbaude apstājās', false, e.message);
   } finally {
