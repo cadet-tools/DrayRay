@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T14:40:44Z",
+ "updated": "2026-12-28T14:43:03Z",
  "versions": {
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
@@ -705,6 +705,22 @@
        "planned"
       ]
      ]
+    },
+    {
+     "id": "T-14",
+     "t": "Tuvināšanas lodziņā izvēle «nemainīt loga izmēru, mainīt skatu»",
+     "d": "12-28",
+     "st": "planned",
+     "facts": {},
+     "agent": "Claude",
+     "n": "0.61.0, ja paspēj droši, citādi nākamajā versijā",
+     "history": [
+      [
+       "2026-12-28T14:43:03Z",
+       "planned"
+      ]
+     ],
+     "s": "todo"
     }
    ]
   },
@@ -1249,11 +1265,12 @@
      "s": "built",
      "t": "Projektora mērķis (duelējošais koks) jaunā logā, kalibrācija bez stūra kodiem",
      "d": "12-25",
-     "n": "0.59.0; gaida uz testa vidi (tu atļāvi); ar īstu projektoru nav pārbaudīts",
+     "n": "Pilnais komplekts izturēts (1890), tikai imitēta kamera; ar īstu projektoru nav pārbaudīts",
      "id": "05-07",
      "st": "queued",
      "facts": {
-      "built": true
+      "built": true,
+      "auto": true
      },
      "agent": "Claude",
      "ver": "0.59.0",
@@ -2265,12 +2282,12 @@
    "agent": "Claude",
    "branch": "claude/project-thread-rw393s",
    "pr": "",
-   "checks": "nav pierakstīts",
+   "checks": "pilnais komplekts izturēts (1890); skats telefonā un datorā nav apskatīts",
    "order": 2,
    "depends": "D1",
-   "why": "Gaida apvienošanu; ja nepaspēj, nāks ar nākamo versiju",
+   "why": "Gaida apvienošanu 0.61.0",
    "state": "merge",
-   "changed": "2026-12-28T13:39:46+00:00",
+   "changed": "2026-12-28T14:43:03Z",
    "done": false
   },
   {
@@ -2431,7 +2448,7 @@
    "pr": "",
    "ver": "0.59.0",
    "started": "2026-12-25",
-   "last": "2026-12-28T13:39:46+00:00",
+   "last": "2026-12-28T14:43:03Z",
    "status": "queued",
    "blockers": "Ar īstu projektoru nav pārbaudīts",
    "resume": "",
@@ -3166,9 +3183,9 @@
    "date": "2026-12-28",
    "summary": "Projektora mērķis, apvienots ar 0.55.0",
    "agent": "Claude",
-   "commit": "10c0afe",
+   "commit": "65233e7",
    "pr": "",
-   "checks": "Nav pierakstīts",
+   "checks": "Pilnais komplekts izturēts (imitēta kamera)",
    "env": "Zarā, nav testa vidē",
    "approbation": "Nav pierakstīta",
    "published": false
