@@ -21,6 +21,8 @@ export const cleanName = (v) => (typeof v === 'string' ? v.replace(/\s+/g, ' ').
 // Vadītāja nodarbībā obligāts vārds un uzvārds: vismaz divi vārdi.
 export const isFullName = (v) => cleanName(v).split(' ').filter((w) => /\p{L}/u.test(w)).length >= 2;
 
+const cleanList = (list, check) => (Array.isArray(list) ? list.slice(0, 4).map((v) => check(v) ?? null) : undefined);
+
 function cleanPanel(p) {
   const s = obj(p);
   return compact({
@@ -56,7 +58,19 @@ export function cleanSaved(raw) {
       cameraLabels: Array.isArray(s.cameraLabels)
         ? s.cameraLabels.slice(0, 4).map((d) => (typeof d === 'string' ? d.slice(0, 120) : ''))
         : undefined,
-      names: Array.isArray(s.names) ? s.names.slice(0, 4).map(cleanName) : undefined
+      names: Array.isArray(s.names) ? s.names.slice(0, 4).map(cleanName) : undefined,
+      // Katra loga kamera, mērķis un noteikšana.
+      windowCameras: Array.isArray(s.windowCameras) ? s.windowCameras.slice(0, 4).map((d) => (typeof d === 'string' ? d : null)) : undefined,
+      windowTargets: cleanList(s.windowTargets, (v) => int(v, 0, 3)),
+      windowModes: cleanList(s.windowModes, (v) => one(v, ['auto', 'manual']))
+    }),
+    // Individuālā treniņa izvēles glabā atsevišķi no vadītāja nodarbības.
+    solo: compact({
+      exercise: one(obj(r.solo).exercise, EXERCISE_IDS),
+      shotCount: int(obj(r.solo).shotCount, 1, 100),
+      distance: one(obj(r.solo).distance, DISTANCES),
+      target: int(obj(r.solo).target, 0, 3),
+      mode: one(obj(r.solo).mode, ['auto', 'manual'])
     }),
     ui: compact({
       volume: num(u.volume, 0, 100),

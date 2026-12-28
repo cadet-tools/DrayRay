@@ -4,7 +4,6 @@ import { put, putRaw, t } from '../i18n.js';
 import { audio } from '../audio.js';
 import { EXERCISES, exercise } from '../exercises.js';
 import { readShotCount } from '../menu.js';
-import { weekSummary } from '../results.js';
 import { h } from '../shell/dom.js';
 
 export const WIP_ROUTES = ['izaicinajums', 'pamatkurss', 'duelis'];
@@ -19,7 +18,7 @@ export class Home {
     onChoice('exFilter', 'f', (f) => { audio.click(); this.filter = f; this.renderExercises(); });
   }
 
-  render({ safetyDone, role }) {
+  render({ safetyDone }) {
     const s = this.state;
     const ex = exercise(s.exercise);
     putRaw(el('trainSub'), exerciseName(ex, s.shotCount));
@@ -28,20 +27,6 @@ export class Home {
     el('safetyHex').classList.toggle('pending', !safetyDone);
     put(el('instrPeople'), 'home.positions', { n: s.shooterCount });
     putRaw(el('instrCams'), `${t('home.cameras', { n: s.cameraCount })} · ${t(s.cameraProfile === 'ir' ? 'cams.irShort' : 'cams.webShort')}`);
-    this.renderStatus(role, safetyDone);
-  }
-
-  renderStatus(role, safetyDone) {
-    const node = el('footStatus');
-    node.className = 'status';
-    node.textContent = '';
-    if (role === 'instructor') {
-      node.classList.add(safetyDone ? 'ok' : 'warn');
-      node.textContent = t(safetyDone ? 'home.safetyOk' : 'home.safetyNo');
-    } else if (role === 'solo') {
-      const week = weekSummary();
-      if (week.sessions) node.textContent = `${t('home.week')}: ${t('home.sessions', { n: week.sessions })}, ${t('home.shots', { n: week.shots })}`;
-    }
   }
 
   // Vingrinājumu kartītes; lieto gan sadaļā „Vingrinājumi”, gan nodarbības 1. solī.

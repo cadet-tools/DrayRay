@@ -10,6 +10,7 @@ import ABOUT from '../content/about.js';
 import PRIVACY from '../content/privacy.js';
 import TERMS from '../content/terms.js';
 import DEMO from '../content/demo.js';
+import { courseView } from '../course/course.js';
 import { historyView } from '../flow/history.js';
 import { connectView } from '../flow/connect.js';
 
@@ -24,7 +25,10 @@ const TEXT_PAGES = {
 };
 
 // Lapas, ko veido programma, nevis garais teksts.
-const APP_PAGES = { progress: () => historyView(false), rezultati: () => historyView(true), savienot: connectView };
+// Valodas maiņa lapu pārzīmē; apmācība paliek tajā pašā solī.
+let course = null;
+const coursePage = () => { course ||= courseView(); queueMicrotask(() => course.resume()); return [course]; };
+const APP_PAGES = { apmaciba: coursePage, progress: () => historyView(false), rezultati: () => historyView(true), savienot: connectView };
 
 export const PAGE_ROUTES = [...Object.keys(TEXT_PAGES), ...Object.keys(VIEWS), ...Object.keys(APP_PAGES)];
 

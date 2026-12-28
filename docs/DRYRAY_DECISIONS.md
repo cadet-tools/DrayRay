@@ -1,9 +1,18 @@
 # DRYRAY lēmumi
 
+## V0.46.3 aprobācija
+
+M11 un M12 attiecas uz apmācību. Lapas palielināšana ārpus attēla dialoga nav ierobežota.
+
+## V0.46.2 · Apmācība
+
+Divas acu attēlu virknes pārslēdz kopā. Trīs kļūdu jautājumu vietā viena galerija. Trešā un sestā piemēra tekstam izmantoti Jāņa precizējumi. QR priekšskatījumam pilnais logo.
+
 ## Pieņemtie lēmumi
 
 | Datums | Lēmums | Pamatojums | Kas pieņēma |
 |---|---|---|---|
+| 2026-12-26 | Audita izmaiņas, ekrānuzņēmumus un atjaunināto AGENTS.md atļauts publicēt tikai codex/dizaina-audits zarā. | Viena kopēja testa vide. PR, izvietošana un dizaina aprobācija ir atsevišķi lēmumi. | Jānis |
 | 2026-12-22 | Repozitorijs pagaidām ir publisks | Private tiks izvērtēts pirms komercializācijas | Jānis |
 | 2026-12-22 | GitHub Pages un publiska izvietošana netiek ieslēgta (**atcelts**, skat. tabulas beigas) | Projekta pamatnoteikums | Jānis |
 | 2026-12-22 | D3 ir turpmākās izstrādes pamatversija | Pilnīgākais funkciju kopums, detekcija kā V5 | Jānis |
@@ -79,7 +88,31 @@
 | 2026-12-25 | Nodarbības rinda: programma izlozē; „UGUNI” vienlaikus, iespējams arī manuāls starts; piegājienus uzreiz vai ar atgriešanos rindā un apstiprinājumu pozīcijā nosaka vadītājs; neieradušos pārceļ vai izslēdz ar skaidrojumu | Jāņa atbildes | Jānis |
 | 2026-12-25 | Dalībnieka vēsturi tagad glabā ierīcē, Google kontā vēlāk (04. posms) | Vajag Jāņa Google klientu | Jānis |
 | 2026-12-25 | Mērķus zīmē pašu (ne citu ražotāju kopijas), komplektos pa 4 ar DRYRAY logo | Autortiesības; Jāņa prasība | Jānis (komplekti, logo), izstrāde (savi zīmējumi) |
+| 2026-12-25 | Programmā nerāda autora vārdu (CADET.LV · DRYRAY, cadet.latvia@gmail.com); par izstrādi ir viens paziņojums; informācijas lapas atjauno līdz ar faktiem | Jāņa prasība | Jānis |
+| 2026-12-26 | 0.44.0 aprobācija nav izturēta. Labojumi 0.45.0 tikai testa vidē; PR 32 neapvieno bez atsevišķa apstiprinājuma. Laika skaitītāju neatjauno. |
+| 2026-12-25 | 03. posma aprobācijas labojumi (0.44.0) tikai testa vidē; apvienošana un publiskā vide tikai pēc Jāņa atsevišķa apstiprinājuma | Atkārtota aprobācija | Jānis |
 
 ## Neatrisinātie jautājumi
 
 Visi ir vienā vietā: [neatrisināto jautājumu saraksts](DRYRAY_NEATRISINATIE.md).
+
+## 2026-12-26: V0.46.0 praktiskā aprobācija
+
+Jānis uzdeva labot 15 dizaina punktus. Pievienošanās ar kodu paliek pieejama, QR priekšskatījums ir „Izstrādē”. Apmācības saturs, animācijas loģika un savienojums šajā posmā netiek pārveidoti. Šis darba dalījums attiecas tikai uz pašreizējo aprobāciju. Izvietošanai vajag atsevišķu piekrišanu.
+
+## 2026-12-26: dizaina audits pie Codex
+
+Jānis nolēma: Codex veic pilnu saskarnes un dizaina auditu un sakārtošanu bez jaunas funkcionalitātes. Claude tikmēr programmu nemaina un turpina no Jāņa apstiprinātā commit ([nodošana](HANDOFF.md)). Noteikumi abiem ir vienā failā `AGENTS.md`.
+
+## 27.12.2026: neieskaitīts šāviens un atskaņošana (0.48.0)
+
+- Kļūdainu trāpījumu labo tikai vadītājs grupas logā. To neieskaita, nevis pārraksta punktus, un līdz jaunas sērijas sākumam var atjaunot.
+- Sērijas laikā neieskaitīta šāviena vietā var šaut vēlreiz, jo kļūdaina uztveršana dalībniekam nedrīkst atņemt šāvienu. Jānis to vēl var mainīt.
+- Labotu pabeigtu sēriju vēsturē aizstāj: veco atzīmē kā dzēstu un pievieno jaunu ar to pašu laiku.
+- Dalībnieka telefonā glabā arī kustības līnijas, lai atskaņošana būtu tāda pati kā vadītājam.
+
+## 27.12.2026: mērķi, skeneris un mēlīte (0.47.0)
+
+- Mērķa numurs ir unikāls visā treniņā, nevis katrai kamerai atsevišķi.
+- QR lasītājs ir jsQR (iekļauts programmā), jo iPhone pārlūkā nav iebūvēta lasītāja. Pieņem tikai šīs pašas adreses DRYRAY kodus.
+- Mēlītes uzdevumam vajag divus labus šāvienus pēc kārtas, atlaižot tikai līdz 2. fāzes sākumam.

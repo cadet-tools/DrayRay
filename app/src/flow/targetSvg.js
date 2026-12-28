@@ -1,4 +1,6 @@
 // Digitālais mērķis ar numurētiem trāpījumiem (maketi 11, 12, 17). Tikai zīmē datus; punktus neskaita.
+import { put } from '../i18n.js';
+
 const NS = 'http://www.w3.org/2000/svg';
 const node = (tag, attrs, text) => {
   const n = document.createElementNS(NS, tag);
@@ -48,8 +50,10 @@ export function targetSvg(config, label) {
   let scores = [];
   let run = 0; // atskaņošanas kārtas numurs; jauns zīmējums to pārtrauc
   const stop = () => { run += 1; svg.querySelector('.dt-laser')?.remove(); svg.classList.remove('playing', 'focus'); };
+  let shown = { shots: [], options: {} };
   svg.setShots = (shots, { traces = false, connect = false, onHover } = {}) => {
     stop();
+    shown = { shots, options: { traces, connect } };
     lines.replaceChildren();
     // Rezultātā (connect) iekrāso visus gredzenus, kuros trāpīts.
     zones.replaceChildren(...(connect ? [...new Set(shots.map((s) => s.score).filter(Boolean))] : []).map((score) => (score === rings
@@ -125,5 +129,47 @@ export function targetSvg(config, label) {
     svg.querySelectorAll('[data-score]').forEach((n) => n.classList.toggle('hi', Number(n.dataset.score) === scores[i]));
   };
   svg.setBanner = (text) => { if (banner.textContent !== text) banner.textContent = text; };
+  // Pieskāriens mērķim to atver pa visu ekrānu; tur vēl var pietuvināt un pārbīdīt.
+  svg.zoomable = () => {
+    svg.classList.add('zoomable');
+    svg.addEventListener('click', (e) => { if (!(e.target.closest?.('.dt-shot'))) openZoom(config, shown); });
+    return svg;
+  };
   return svg;
+}
+
+export function openZoom(config, { shots, options = {} }) {
+  document.querySelectorAll('.zoom-dlg').forEach((d) => d.close());
+  const big = targetSvg(config, '');
+  big.setShots(shots, options);
+  const area = document.createElement('div');
+  area.className = 'zoom-area';
+  area.append(big);
+  const make = (key, fn) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    put(b, key);
+    b.addEventListener('click', fn);
+    return b;
+  };
+  const dlg = document.createElement('dialog');
+  dlg.className = 'zoom-dlg';
+  // Pietuvina ap pieskārienu; vēl viens pieskāriens atgriež visu mērķi.
+  const zoom = (at = null) => {
+    const on = !area.classList.contains('in');
+    const box = area.getBoundingClientRect();
+    const fx = at ? (at.clientX - box.left) / box.width : 0.5, fy = at ? (at.clientY - box.top) / box.height : 0.5;
+    area.classList.toggle('in', on);
+    put(toggle, on ? 'zoom.out' : 'zoom.in');
+    if (on) { area.scrollLeft = fx * area.scrollWidth - box.width / 2; area.scrollTop = fy * area.scrollHeight - box.height / 2; }
+  };
+  const toggle = make('zoom.in', () => zoom());
+  big.addEventListener('click', zoom);
+  const bar = document.createElement('div');
+  bar.className = 'zoom-bar';
+  bar.append(toggle, make('common.close', () => dlg.close()));
+  dlg.append(area, bar);
+  dlg.addEventListener('close', () => dlg.remove());
+  (document.fullscreenElement || document.body).append(dlg);
+  dlg.showModal();
 }
