@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T13:39:42Z",
+ "updated": "2026-12-28T13:40:48Z",
  "versions": {
   "public": "0.49.2",
   "publicNote": "demonstrācija ar imitētu kameru",
@@ -155,7 +155,8 @@
     {
      "s": "ok",
      "t": "Viena kamera ņem vairākus mērķus",
-     "d": "12-25"
+     "d": "12-25",
+     "p": 1
     },
     {
      "s": "test",
@@ -226,7 +227,8 @@
     {
      "s": "ok",
      "t": "Telefons kā datora kamera, arī mobilajos datos; vairāki telefoni (0.27.0)",
-     "d": "12-24"
+     "d": "12-24",
+     "p": 1
     },
     {
      "s": "pub",
@@ -236,13 +238,15 @@
     {
      "s": "ok",
      "t": "QR skeneris un savienojumi ar īstām ierīcēm (0.47.0)",
-     "d": "12-27"
+     "d": "12-27",
+     "p": 1
     },
     {
      "s": "ok",
      "t": "Pieteikšanās anketa sūta datus vadītājam",
      "d": "12-27",
-     "n": "Apstiprināta tikai anketa"
+     "n": "Apstiprināta tikai anketa",
+     "p": 1
     },
     {
      "s": "pub",
@@ -399,8 +403,8 @@
    "goal": "Vairākas stacijas un kameras, mērķi aiz stūra.",
    "items": [
     {
-     "s": "ok",
-     "t": "Vairāku kameru plāns apstiprināts",
+     "s": "todo",
+     "t": "Vairākas kameras: plāns apstiprināts, vēl nav uzbūvēts",
      "d": "12-28",
      "n": "28.12."
     },
