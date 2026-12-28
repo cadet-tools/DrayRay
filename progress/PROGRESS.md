@@ -1,6 +1,6 @@
 # DRYRAY progress un plāns
 
-Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-28T14:11:33Z.
+Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-28T14:26:49Z.
 
 Publiskā vide: 0.49.2 (demonstrācija ar imitētu kameru). Testa vide: 0.55.0 (īsta kamera, gaida tavu pārbaudi).
 
@@ -8,9 +8,16 @@ Publiskā vide: 0.49.2 (demonstrācija ar imitētu kameru). Testa vide: 0.55.0 (
 
 ## Gaida Jāņa lēmumu
 
-- Vai likt testa vidē 0.55.1 (spoguļattēls kameras skatā) kopā ar 0.58.0 («?» skaidrojumi pie izvēlēm)?
-- Vai likt testa vidē 0.60.0 (Studio mērķu sagatavošanas rīks)?
 - Vēlāk (10. un 12. posms): cenas, licences veids, juridiskā persona un rekvizīti (tu izlēmi atlikt).
+
+## Gaida uz testa vidi
+
+- 0.55.1 · Spoguļattēls kameras skatā
+- 0.56.0 · Līdz 12 mērķiem vienai personai
+- 0.57.0 · Vingrinājumi, dueļi un mērķu bibliotēka jaunajā dizainā
+- 0.58.0 · «?» skaidrojumi pie izvēlēm
+- 0.59.0 · Projektora mērķis
+- 0.60.0 · Studio mērķu sagatavošanas rīks
 
 ## Gaida Jāņa pārbaudi
 
@@ -19,13 +26,14 @@ Publiskā vide: 0.49.2 (demonstrācija ar imitētu kameru). Testa vide: 0.55.0 (
 
 ## Tagad notiek
 
-- Paralēli notiek: vingrinājumu un mērķu bibliotēkas pārnešana, projektors, Studio, vairākas kameras.
+- Visas sešas gaidošās versijas apvieno vienā un liek testa vidē (tu atļāvi).
+- Publiskā vide ar īstu kameru (0.49.3) tiek publicēta.
 
 ## Nākamais
 
-- Publiskā vide ar īstu kameru (tavs lēmums 28.12.)
-- Katra gatavā daļa testa vidē pa vienai, ar tavu pārbaudi
+- Tava pārbaude testa vidē
 - Trāpījumu glabāšana telefonā, līdz dators apstiprina
+- Vairākas kameras vienai personai
 - Darbs bez interneta
 
 ## 00 · Pārņemšana un pamats
@@ -36,7 +44,7 @@ Publiskā vide: 0.49.2 (demonstrācija ar imitētu kameru). Testa vide: 0.55.0 (
 - [publicēts, nav praktiski apstiprināts] Stabilitāte, automātiskie testi, instrukcijas, licenču uzskaite (0.15.0) (12-23)
 - [publicēts, nav praktiski apstiprināts] Izglītības režīms un aktivitāšu redaktors (0.16.0–0.17.0) (12-23) · Vēlāk izņemts no galvenās navigācijas, saglabāts vēsturē
 - [publicēts, nav praktiski apstiprināts] Produkta platforma (0.18.0) (12-23)
-- [uzbūvēts, nav testa vidē] Spoguļošana: kameras attēls apgriezts pa kreisi un pa labi (12-22) · 0.55.1 gatava; testa vidē ar tavu atļauju
+- [uzbūvēts, nav testa vidē] Spoguļošana: kameras attēls apgriezts pa kreisi un pa labi (12-22) · Gaida uz testa vidi (tu atļāvi)
 - [atlikts] Izglītības režīms netiek turpināts, paliek arhīvā (12-28) · Tavs lēmums
 
 ## 01 · Dzinēja atdalīšana
@@ -56,7 +64,7 @@ Publiskā vide: 0.49.2 (demonstrācija ar imitētu kameru). Testa vide: 0.55.0 (
 
 - [publicēts, nav praktiski apstiprināts] Cloudflare testa vide ar frāzi un publiskā vide (0.20.2) (12-23)
 - [publicēts, nav praktiski apstiprināts] Ātrais ceļš sīkiem labojumiem testa vidē (12-28)
-- [vēl jādara] Publiskā vide darbojas pa īstam, ar īstu kameru (nevis demonstrācija) (12-28) · Tu izlēmi 28.12.; vēl nav izdarīts
+- [top tagad] Publiskā vide darbojas pa īstam, ar īstu kameru (nevis demonstrācija) (12-28) · 0.49.3 tiek publicēta
 
 ## T · Uztveršana un tveršana
 
@@ -102,13 +110,13 @@ Publiskā vide: 0.49.2 (demonstrācija ar imitētu kameru). Testa vide: 0.55.0 (
 
 ## 05 · Vingrinājumi, dueļi, mērķi, projektors
 
-- [top tagad] Individuālie veidi un seši dueļi (12-25) · Pārnešana jaunajā dizainā, paralēli
-- [top tagad] Taktiskie vingrinājumi ar laiku un signālu (12-25) · Pārnešana jaunajā dizainā, paralēli
-- [top tagad] Jauni mērķi: silueti, ķīlnieks, galva, figūras ar cipariem, punkti 1–10, sektoru disks, vadības lapa (12-25) · Pārnešana jaunajā dizainā, paralēli
-- [top tagad] Mērķu bibliotēka, komplekti pa 4 ar logo, drukāšana pēc vingrinājuma (12-25) · Pārnešana jaunajā dizainā, paralēli
-- [top tagad] Vingrinājumi arī individuālajā profilā (12-25) · Pārnešana jaunajā dizainā, paralēli
+- [uzbūvēts, nav testa vidē] Individuālie veidi un seši dueļi (12-25) · 0.57.0; gaida uz testa vidi (tu atļāvi)
+- [uzbūvēts, nav testa vidē] Taktiskie vingrinājumi ar laiku un signālu (12-25) · 0.57.0; gaida uz testa vidi (tu atļāvi)
+- [uzbūvēts, nav testa vidē] Jauni mērķi: silueti, ķīlnieks, galva, figūras ar cipariem, punkti 1–10, sektoru disks, vadības lapa (12-25) · 0.57.0; gaida uz testa vidi (tu atļāvi)
+- [uzbūvēts, nav testa vidē] Mērķu bibliotēka, komplekti pa 4 ar logo, drukāšana pēc vingrinājuma (12-25) · 0.57.0; gaida uz testa vidi (tu atļāvi)
+- [uzbūvēts, nav testa vidē] Vingrinājumi arī individuālajā profilā (12-25) · 0.57.0; gaida uz testa vidi (tu atļāvi)
 - [vēl jādara] Vingrinājumi vadītāja nodarbībā (12-25)
-- [top tagad] Projektora mērķis (duelējošais koks) jaunā logā, kalibrācija bez stūra kodiem (12-25) · Pārnešana jaunajā dizainā, paralēli
+- [uzbūvēts, nav testa vidē] Projektora mērķis (duelējošais koks) jaunā logā, kalibrācija bez stūra kodiem (12-25) · 0.59.0; gaida uz testa vidi (tu atļāvi); ar īstu projektoru nav pārbaudīts
 - [vēl jādara] Citas projektora spēles: krītoši un kustīgi mērķi, ātrums, izsekošana, virtuāla šautuve (12-25)
 
 ## 06 · Trases un taktiskie uzdevumi
@@ -118,16 +126,16 @@ Publiskā vide: 0.49.2 (demonstrācija ar imitētu kameru). Testa vide: 0.55.0 (
 - [vēl jādara] Trases ar stacijām, laiks starp tām, «šaut / nešaut» un secība (12-23)
 - [vēl jādara] Vairākām kamerām der gan telefoni, gan USB kameras (12-28)
 - [vēl jādara] IP kameras (ieplānot, vēlāk) (12-28)
-- [uzbūvēts, nav testa vidē] Līdz 12 mērķiem katrai personai, ar atšķirīgiem stūru kodiem (12-28) · 0.60.0 zarā; testa vidē ar tavu atļauju
+- [uzbūvēts, nav testa vidē] Līdz 12 mērķiem katrai personai, ar atšķirīgiem stūru kodiem (12-28) · 0.56.0; gaida uz testa vidi (tu atļāvi)
 
 ## 07 · DRYRAY Studio
 
 - [vēl jādara] Veidot, izmēģināt, saglabāt, eksportēt un importēt savus uzdevumus (12-23)
-- [uzbūvēts, nav testa vidē] Studio sāk būvēt jau tagad, paralēli pārējam (12-28) · 0.60.0 zarā; testa vidē ar tavu atļauju
-- [uzbūvēts, nav testa vidē] Pirmais Studio rīks: izvēlies mērķi un skaitu, sagatavo drukāšanai ar dažādiem stūru kodiem (nevis vienkārši «drukāt visu») (12-28) · 0.60.0 zarā; testa vidē ar tavu atļauju; izdruka uz papīra nav pārbaudīta
-- [uzbūvēts, nav testa vidē] Studio ir sava ieeja rīkā (12-28) · 0.60.0 zarā; testa vidē ar tavu atļauju
-- [uzbūvēts, nav testa vidē] Poga «drukāt visu bibliotēku» (12-28) · 0.60.0 zarā; testa vidē ar tavu atļauju
-- [uzbūvēts, nav testa vidē] Drukājot visu komplektu, var izvēlēties, cik mērķus ar atšķirīgiem kodiem drukāt (ne obligāti 12 no katra) (12-28) · 0.60.0 zarā; testa vidē ar tavu atļauju
+- [uzbūvēts, nav testa vidē] Studio sāk būvēt jau tagad, paralēli pārējam (12-28) · 0.60.0 zarā; gaida uz testa vidi (tu atļāvi)
+- [uzbūvēts, nav testa vidē] Pirmais Studio rīks: izvēlies mērķi un skaitu, sagatavo drukāšanai ar dažādiem stūru kodiem (nevis vienkārši «drukāt visu») (12-28) · 0.60.0 zarā; gaida uz testa vidi (tu atļāvi); izdruka uz papīra nav pārbaudīta
+- [uzbūvēts, nav testa vidē] Studio ir sava ieeja rīkā (12-28) · 0.60.0 zarā; gaida uz testa vidi (tu atļāvi)
+- [uzbūvēts, nav testa vidē] Poga «drukāt visu bibliotēku» (12-28) · 0.60.0 zarā; gaida uz testa vidi (tu atļāvi)
+- [uzbūvēts, nav testa vidē] Drukājot visu komplektu, var izvēlēties, cik mērķus ar atšķirīgiem kodiem drukāt (ne obligāti 12 no katra) (12-28) · 0.60.0 zarā; gaida uz testa vidi (tu atļāvi)
 - [vēl jādara] Uztveršana 5.–48. stūru kodu komplektam (12-28)
 - [vēl jādara] Punkti pēc mērķa zonām (12-28)
 
@@ -171,7 +179,7 @@ Publiskā vide: 0.49.2 (demonstrācija ar imitētu kameru). Testa vide: 0.55.0 (
 
 ## K · Caurviju prasības
 
-- [uzbūvēts, nav testa vidē] Īsi «?» skaidrojumi pie izvēlēm visā rīkā (kā Dropbox) (12-28) · 0.58.0 zarā; testa vidē ar tavu atļauju
+- [uzbūvēts, nav testa vidē] Īsi «?» skaidrojumi pie izvēlēm visā rīkā (kā Dropbox) (12-28) · 0.58.0; gaida uz testa vidi (tu atļāvi)
 - [publicēts, nav praktiski apstiprināts] Vienots dizains, pārbaude telefonā un datorā pirms nodošanas tev (12-26) · Spēkā katrai versijai
 - [testa vidē] Šī progresa un plāna lapa, atjaunota ar katru ideju (12-28)
 - [publicēts, nav praktiski apstiprināts] Dokumentācijas sakārtošana: posmu tabula, zari un nodošana atbilst šodienas stāvoklim (12-28) · PR 31, galvenajā versijā
@@ -184,7 +192,7 @@ Publiskā vide: 0.49.2 (demonstrācija ar imitētu kameru). Testa vide: 0.55.0 (
 
 ## Kas noticis
 
-- 12-28: 0.50.0–0.52.0 testa vidē: trāpījumi ap mērķi, zonas, vairāki mērķi. Apstiprināts vairāku kameru plāns; Studio sāk būvēt paralēli. Darbi sākti paralēli. Izlemts: publiskajai videi jādarbojas ar īstu kameru. Izglītības sadaļu neturpina; licences un juridiskā puse vēlāk. 0.55.0 un šī lapa testa vidē.
+- 12-28: 0.50.0–0.52.0 testa vidē: trāpījumi ap mērķi, zonas, vairāki mērķi. Apstiprināts vairāku kameru plāns; Studio sāk būvēt paralēli. Darbi sākti paralēli. Izlemts: publiskajai videi jādarbojas ar īstu kameru. Izglītības sadaļu neturpina; licences un juridiskā puse vēlāk. 0.55.0 un šī lapa testa vidē. Tu atļāvi likt testa vidē visas gatavās versijas (0.55.1–0.60.0).
 - 12-28: 0.49.2 publicēta publiskajā vidē. Zarus sāk likt testa vidē pa vienam.
 - 12-28: 0.49.0–0.49.2: «Turpināt», milimetri, brīdinājuma poga. Ātrais ceļš sīkiem labojumiem.
 - 12-27: Codex dizains pabeigts; 0.47.0–0.48.0: QR skeneris (tu apstiprināji ar īstām ierīcēm), interaktīvā apmācība.

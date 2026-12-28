@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T14:11:33Z",
+ "updated": "2026-12-28T14:26:49Z",
  "versions": {
   "public": "0.49.2",
   "publicNote": "demonstrācija ar imitētu kameru",
@@ -7,16 +7,17 @@
   "testNote": "īsta kamera, gaida tavu pārbaudi"
  },
  "now": [
-  "Paralēli notiek: vingrinājumu un mērķu bibliotēkas pārnešana, projektors, Studio, vairākas kameras."
+  "Visas sešas gaidošās versijas apvieno vienā un liek testa vidē (tu atļāvi).",
+  "Publiskā vide ar īstu kameru (0.49.3) tiek publicēta."
  ],
  "ask": [
   "Pārbaudi 0.55.0 testa vidē (trāpījumi ap mērķi, zonas, vairāki mērķi, tuvināšana, lāzera krāsa, telefona kadru rādītājs) un pasaki, vai der.",
   "Fiziskie testi: notiek; vēl jāpārbauda ar global shutter kameru un IR lāzeru (arī projektors)."
  ],
  "next": [
-  "Publiskā vide ar īstu kameru (tavs lēmums 28.12.)",
-  "Katra gatavā daļa testa vidē pa vienai, ar tavu pārbaudi",
+  "Tava pārbaude testa vidē",
   "Trāpījumu glabāšana telefonā, līdz dators apstiprina",
+  "Vairākas kameras vienai personai",
   "Darbs bez interneta"
  ],
  "phases": [
@@ -60,7 +61,7 @@
      "s": "built",
      "t": "Spoguļošana: kameras attēls apgriezts pa kreisi un pa labi",
      "d": "12-22",
-     "n": "0.55.1 gatava; testa vidē ar tavu atļauju"
+     "n": "Gaida uz testa vidi (tu atļāvi)"
     },
     {
      "s": "later",
@@ -138,10 +139,10 @@
      "d": "12-28"
     },
     {
-     "s": "todo",
+     "s": "doing",
      "t": "Publiskā vide darbojas pa īstam, ar īstu kameru (nevis demonstrācija)",
      "d": "12-28",
-     "n": "Tu izlēmi 28.12.; vēl nav izdarīts"
+     "n": "0.49.3 tiek publicēta"
     }
    ],
    "link": "https://github.com/cadet-tools/drayray/blob/claude/project-thread-r9jpnf/docs/DRYRAY_CLOUDFLARE.md"
@@ -355,34 +356,34 @@
    "goal": "Spēles, taktiskie un precizitātes uzdevumi, drukājami mērķi un animēti mērķi.",
    "items": [
     {
-     "s": "doing",
+     "s": "built",
      "t": "Individuālie veidi un seši dueļi",
      "d": "12-25",
-     "n": "Pārnešana jaunajā dizainā, paralēli"
+     "n": "0.57.0; gaida uz testa vidi (tu atļāvi)"
     },
     {
-     "s": "doing",
+     "s": "built",
      "t": "Taktiskie vingrinājumi ar laiku un signālu",
      "d": "12-25",
-     "n": "Pārnešana jaunajā dizainā, paralēli"
+     "n": "0.57.0; gaida uz testa vidi (tu atļāvi)"
     },
     {
-     "s": "doing",
+     "s": "built",
      "t": "Jauni mērķi: silueti, ķīlnieks, galva, figūras ar cipariem, punkti 1–10, sektoru disks, vadības lapa",
      "d": "12-25",
-     "n": "Pārnešana jaunajā dizainā, paralēli"
+     "n": "0.57.0; gaida uz testa vidi (tu atļāvi)"
     },
     {
-     "s": "doing",
+     "s": "built",
      "t": "Mērķu bibliotēka, komplekti pa 4 ar logo, drukāšana pēc vingrinājuma",
      "d": "12-25",
-     "n": "Pārnešana jaunajā dizainā, paralēli"
+     "n": "0.57.0; gaida uz testa vidi (tu atļāvi)"
     },
     {
-     "s": "doing",
+     "s": "built",
      "t": "Vingrinājumi arī individuālajā profilā",
      "d": "12-25",
-     "n": "Pārnešana jaunajā dizainā, paralēli"
+     "n": "0.57.0; gaida uz testa vidi (tu atļāvi)"
     },
     {
      "s": "todo",
@@ -390,10 +391,10 @@
      "d": "12-25"
     },
     {
-     "s": "doing",
+     "s": "built",
      "t": "Projektora mērķis (duelējošais koks) jaunā logā, kalibrācija bez stūra kodiem",
      "d": "12-25",
-     "n": "Pārnešana jaunajā dizainā, paralēli"
+     "n": "0.59.0; gaida uz testa vidi (tu atļāvi); ar īstu projektoru nav pārbaudīts"
     },
     {
      "s": "todo",
@@ -439,7 +440,7 @@
      "s": "built",
      "t": "Līdz 12 mērķiem katrai personai, ar atšķirīgiem stūru kodiem",
      "d": "12-28",
-     "n": "0.60.0 zarā; testa vidē ar tavu atļauju"
+     "n": "0.56.0; gaida uz testa vidi (tu atļāvi)"
     }
    ],
    "link": "https://github.com/cadet-tools/drayray/blob/claude/project-thread-r9jpnf/docs/uzdevumi/06_trases.md"
@@ -458,31 +459,31 @@
      "s": "built",
      "t": "Studio sāk būvēt jau tagad, paralēli pārējam",
      "d": "12-28",
-     "n": "0.60.0 zarā; testa vidē ar tavu atļauju"
+     "n": "0.60.0 zarā; gaida uz testa vidi (tu atļāvi)"
     },
     {
      "s": "built",
      "t": "Pirmais Studio rīks: izvēlies mērķi un skaitu, sagatavo drukāšanai ar dažādiem stūru kodiem (nevis vienkārši «drukāt visu»)",
      "d": "12-28",
-     "n": "0.60.0 zarā; testa vidē ar tavu atļauju; izdruka uz papīra nav pārbaudīta"
+     "n": "0.60.0 zarā; gaida uz testa vidi (tu atļāvi); izdruka uz papīra nav pārbaudīta"
     },
     {
      "s": "built",
      "t": "Studio ir sava ieeja rīkā",
      "d": "12-28",
-     "n": "0.60.0 zarā; testa vidē ar tavu atļauju"
+     "n": "0.60.0 zarā; gaida uz testa vidi (tu atļāvi)"
     },
     {
      "s": "built",
      "t": "Poga «drukāt visu bibliotēku»",
      "d": "12-28",
-     "n": "0.60.0 zarā; testa vidē ar tavu atļauju"
+     "n": "0.60.0 zarā; gaida uz testa vidi (tu atļāvi)"
     },
     {
      "s": "built",
      "t": "Drukājot visu komplektu, var izvēlēties, cik mērķus ar atšķirīgiem kodiem drukāt (ne obligāti 12 no katra)",
      "d": "12-28",
-     "n": "0.60.0 zarā; testa vidē ar tavu atļauju"
+     "n": "0.60.0 zarā; gaida uz testa vidi (tu atļāvi)"
     },
     {
      "s": "todo",
@@ -658,7 +659,7 @@
      "s": "built",
      "t": "Īsi «?» skaidrojumi pie izvēlēm visā rīkā (kā Dropbox)",
      "d": "12-28",
-     "n": "0.58.0 zarā; testa vidē ar tavu atļauju"
+     "n": "0.58.0; gaida uz testa vidi (tu atļāvi)"
     },
     {
      "s": "pub",
@@ -718,7 +719,7 @@
  "log": [
   [
    "12-28",
-   "0.50.0–0.52.0 testa vidē: trāpījumi ap mērķi, zonas, vairāki mērķi. Apstiprināts vairāku kameru plāns; Studio sāk būvēt paralēli. Darbi sākti paralēli. Izlemts: publiskajai videi jādarbojas ar īstu kameru. Izglītības sadaļu neturpina; licences un juridiskā puse vēlāk. 0.55.0 un šī lapa testa vidē."
+   "0.50.0–0.52.0 testa vidē: trāpījumi ap mērķi, zonas, vairāki mērķi. Apstiprināts vairāku kameru plāns; Studio sāk būvēt paralēli. Darbi sākti paralēli. Izlemts: publiskajai videi jādarbojas ar īstu kameru. Izglītības sadaļu neturpina; licences un juridiskā puse vēlāk. 0.55.0 un šī lapa testa vidē. Tu atļāvi likt testa vidē visas gatavās versijas (0.55.1–0.60.0)."
   ],
   [
    "12-28",
@@ -754,8 +755,14 @@
   ]
  ],
  "decide": [
-  "Vai likt testa vidē 0.55.1 (spoguļattēls kameras skatā) kopā ar 0.58.0 («?» skaidrojumi pie izvēlēm)?",
-  "Vai likt testa vidē 0.60.0 (Studio mērķu sagatavošanas rīks)?",
   "Vēlāk (10. un 12. posms): cenas, licences veids, juridiskā persona un rekvizīti (tu izlēmi atlikt)."
+ ],
+ "queue": [
+  "0.55.1 · Spoguļattēls kameras skatā",
+  "0.56.0 · Līdz 12 mērķiem vienai personai",
+  "0.57.0 · Vingrinājumi, dueļi un mērķu bibliotēka jaunajā dizainā",
+  "0.58.0 · «?» skaidrojumi pie izvēlēm",
+  "0.59.0 · Projektora mērķis",
+  "0.60.0 · Studio mērķu sagatavošanas rīks"
  ]
 }

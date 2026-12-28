@@ -61,7 +61,7 @@ function render() {
     ['Publiskā vide', v.public, v.publicNote], ['Testa vide', v.test, v.testNote],
     ['Idejas un darbi', items.length, `${count('ok')} apstiprināti · ${count('pub')} publicēti · ${count('test') + count('built') + count('doing')} ceļā · ${count('todo')} vēl jādara`]
   ].map(([a, b, c]) => `<div class="tile"><small>${a}</small><b>${esc(b)}</b><small>${esc(c)}</small></div>`).join('');
-  for (const k of ['decide', 'ask', 'now', 'next']) $(k).innerHTML = (data[k] || []).map((t) => `<li>${esc(t)}</li>`).join('');
+  for (const k of ['decide', 'queue', 'ask', 'now', 'next']) $(k).innerHTML = (data[k] || []).map((t) => `<li>${esc(t)}</li>`).join('') || '<li class="mut">Pašlaik nekas.</li>';
   $('filters').innerHTML = [['', 'Visi', items.length], ...Object.keys(ST).map((s) => [s, ST[s][0], count(s)])]
     .map(([s, name, n]) => `<button data-f="${s}" aria-pressed="${s === filter}">${s ? `<span class="dot" style="--c:var(${ST[s][1]})"></span>` : ''}${name} ${n}</button>`).join('');
   $('log').innerHTML = data.log.map(([d, t]) => `<li><b>${day(d)}</b> ${esc(t)}</li>`).join('');
