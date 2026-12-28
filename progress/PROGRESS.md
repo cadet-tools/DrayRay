@@ -1,22 +1,23 @@
 # DRYRAY progress un plāns
 
-Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-28T16:27:05Z.
+Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-28T17:51:22Z.
 
 Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.61.0 (viss gaidošais vienā; gaida tavu pārbaudi). Izvietošanā: nekas.
 
 ## Progress pēc prasību skaita
 
-- Uzbūvēts: 66/102 (65%), kods vai darbs ir gatavs
-- Automātiski pārbaudīts: 58/94 (62%), ar imitētu kameru
-- Testa vidē: 51/88 (58%), ir vai ir bijis testa vidē
-- Praktiski aprobēts: 8/94 (9%), Jānis, ar īstām ierīcēm
-- Publicēts: 38/102 (37%), publiskajā vidē vai galvenajā versijā
+- Uzbūvēts: 66/103 (64%), kods vai darbs ir gatavs
+- Automātiski pārbaudīts: 58/95 (61%), ar imitētu kameru
+- Testa vidē: 51/89 (57%), ir vai ir bijis testa vidē
+- Praktiski aprobēts: 8/95 (8%), Jānis, ar īstām ierīcēm
+- Publicēts: 38/103 (37%), publiskajā vidē vai galvenajā versijā
 
 Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. Tas nav darba stundu vai termiņa mērs.
 
 ## Gaida Jāņa lēmumu
 
 - L1 · Cenas, licences veids, juridiskā persona un rekvizīti · prioritāte zema · nebloķē · apzināti atlikts · Vajag pirms pārdošanas (10. un 12. posms) · Pašreizējos darbus neietekmē
+- L10 · Kur GitHub glabāt aprobācijas komentārus un attēlus? · prioritāte augsta · BLOĶĒ darbu · Repozitorijs DrayRay ir publisks · Aprobācija lapā
 
 ## Lēmumu vēsture
 
@@ -289,6 +290,7 @@ Pašlaik nekas.
 - K-09 [Publicēts] Progress lasāms arī AI (PROGRESS.md un data.json), saite dokumentos · Claude · 12-28 · PR 37, galvenajā versijā · Uzbūvēts: jā; Automātiski pārbaudīts: neattiecas; Testa vidē: neattiecas; Praktiski aprobēts: neattiecas; Publicēts: jā
 - K-10 [Plānots] Balss komandas: programma izsauc komandas balsī · Claude · 12-28 · Tu izlēmi ieviest · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - K-11 [Gaida Jāņa aprobāciju] Progresa lapas dizains: īstais logo, visa ekrāna platums, teksts nepārklājas · Claude · 12-28 · Testa vidē 0.61.0; pārbaudīts tikai ar imitāciju · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
+- K-12 [Izstrādē] Aprobāciju atzīmēt lapā ar komentāriem un attēliem, glabāt GitHub · Claude · 12-28 · Gaida tavu izvēli par repozitoriju un piekļuves atslēgu · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 
 ## Versiju vēsture
 

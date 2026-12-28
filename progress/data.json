@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T16:27:05Z",
+ "updated": "2026-12-28T17:51:22Z",
  "versions": {
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
@@ -2256,6 +2256,22 @@
       ]
      ],
      "s": "test"
+    },
+    {
+     "id": "K-12",
+     "t": "Aprobāciju atzīmēt lapā ar komentāriem un attēliem, glabāt GitHub",
+     "d": "12-28",
+     "st": "doing",
+     "facts": {},
+     "agent": "Claude",
+     "n": "Gaida tavu izvēli par repozitoriju un piekļuves atslēgu",
+     "history": [
+      [
+       "2026-12-28T17:51:22Z",
+       "doing"
+      ]
+     ],
+     "s": "doing"
     }
    ]
   }
@@ -2311,7 +2327,8 @@
   ]
  ],
  "decide": [
-  "Atlikts: Cenas, licences veids, juridiskā persona un rekvizīti"
+  "Atlikts: Cenas, licences veids, juridiskā persona un rekvizīti",
+  "Kur GitHub glabāt aprobācijas komentārus un attēlus?"
  ],
  "queue": [],
  "deploy": [
@@ -2709,6 +2726,17 @@
    "later": false,
    "answer": "Liec visas",
    "date": "2026-12-28"
+  },
+  {
+   "id": "L10",
+   "q": "Kur GitHub glabāt aprobācijas komentārus un attēlus?",
+   "why": "Repozitorijs DrayRay ir publisks",
+   "prio": "augsta",
+   "impact": "Aprobācija lapā",
+   "blocking": true,
+   "later": false,
+   "answer": "",
+   "date": ""
   }
  ],
  "approvals": [
@@ -2741,6 +2769,10 @@
    "bugs": [],
    "links": [
     [
+     "Aprobācijas tabula (dokuments)",
+     "https://claude.ai/artifact/KJtmr57whX532Jo83xP3J7"
+    ],
+    [
      "Testa vide",
      "https://dryray-tests.cadet-latvia.workers.dev"
     ],
@@ -2757,47 +2789,65 @@
     {
      "t": "Kameras skata spoguļošana",
      "result": "none",
-     "note": ""
+     "note": "",
+     "todo": "Tuvināšanas lodziņā ieslēdz «Spoguļattēls»",
+     "expect": "Kameras skats apgriežas, trāpījumi paliek pareizās vietās"
     },
     {
      "t": "Tuvināšana ar «nemainīt loga izmēru»",
      "result": "none",
-     "note": ""
+     "note": "",
+     "todo": "Atver tuvināšanas pogu, ieslēdz «Nemainīt loga izmēru, mainīt skatu»",
+     "expect": "Skats palielinās logā un to var pārbīdīt ar peli"
     },
     {
      "t": "Zonas rokturi un laukumi testa režīmā",
      "result": "none",
-     "note": ""
+     "note": "",
+     "todo": "Pavelc zonas stūrus un sarkanos laukumus, arī testa režīmā",
+     "expect": "Viss velkas brīvi; laukumos trāpījumus neskaita"
     },
     {
      "t": "«?» skaidrojumi",
      "result": "none",
-     "note": ""
+     "note": "",
+     "todo": "Atver dažus «?» telefonā un datorā",
+     "expect": "Teksts saprotams un neko neaizsedz"
     },
     {
      "t": "Vairākas kameras vienai personai, līdz 12 mērķiem",
      "result": "none",
-     "note": ""
+     "note": "",
+     "todo": "Pievieno otru kameru (USB vai telefonu) ar savu mērķi",
+     "expect": "Šāvieni no abām krājas vienā sērijā"
     },
     {
      "t": "Vingrinājumi, dueļi un mērķu bibliotēka",
      "result": "none",
-     "note": ""
+     "note": "",
+     "todo": "Izej vienu dueli un vienu taktisko vingrinājumu, atver bibliotēku",
+     "expect": "Signāli, laiks, punkti un mērķi ir pareizi"
     },
     {
      "t": "Studio: mērķu sagatavošana un druka uz papīra",
      "result": "none",
-     "note": ""
+     "note": "",
+     "todo": "Izvēlies mērķi un 2 gabalus, izdrukā 100 % mērogā",
+     "expect": "Lapām ir atšķirīgi kodi un kamera tos atpazīst"
     },
     {
      "t": "Projektora mērķis ar īstu projektoru",
      "result": "none",
-     "note": ""
+     "note": "",
+     "todo": "Atver «Projektora mērķis», kalibrē un izšauj piecus šāvienus",
+     "expect": "Kalibrācija izdodas, punkti sakrīt ar trāpījumu"
     },
     {
      "t": "Progresa lapa telefonā un datorā",
      "result": "none",
-     "note": ""
+     "note": "",
+     "todo": "Atver lapu telefonā un datorā",
+     "expect": "Logo, izkārtojums un teksti ir kārtībā"
     }
    ]
   },

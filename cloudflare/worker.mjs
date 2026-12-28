@@ -1,5 +1,6 @@
 // Privātā testa vide (docs/DRYRAY_CLOUDFLARE.md): pirms katra faila vajag piekļuves frāzi.
 import { loginPage } from './login.mjs';
+import { aprobacija } from './aprobacija.mjs';
 
 const COOKIE = 'dryray_test', DAYS = 30, TRIES = 10, WINDOW = 10 * 60e3, encoder = new TextEncoder();
 const headers = (extra = {}) => ({ 'cache-control': 'no-store', 'x-robots-tag': 'noindex, nofollow', 'referrer-policy': 'same-origin', ...extra });
@@ -63,6 +64,7 @@ export default {
                 ? new Response(loginPage, { status: 401, headers: headers({ 'content-type': 'text/html; charset=utf-8' }) })
                 : new Response('Vajag piekļuves frāzi / Access phrase required', { status: 401, headers: headers() });
         }
+        if (url.pathname.startsWith('/aprobacija/')) return aprobacija(request, env, url);
         const found = await env.ASSETS.fetch(request);
         const response = new Response(found.body, found);
         response.headers.set('cache-control', 'private, no-cache');

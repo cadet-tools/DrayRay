@@ -6,7 +6,7 @@ const cp = require('child_process');
 const { ST, FACTS, count, allItems } = require('./calc.js');
 
 const DEPLOY = { ready: 'Gatavs izvietošanai', checks: 'Gaida pārbaudes', permission: 'Gaida Jāņa atļauju', merge: 'Gaida citu apvienošanu', deploying: 'Notiek izvietošana', failed: 'Izvietošana neizdevās' };
-const RESULT = { none: 'Nav pārbaudīts', ok: 'Pārbaudīts — darbojas', fail: 'Pārbaudīts — nedarbojas', again: 'Jāpārbauda atkārtoti', na: 'Nav attiecināms' };
+const RESULT = { none: 'Nav pārbaudīts', ok: 'Pārbaudīts — darbojas', fail: 'Pārbaudīts — nedarbojas', unclear: 'Neskaidri definēts uzdevums', again: 'Jāpārbauda atkārtoti', na: 'Nav attiecināms' };
 const LISTS = { decisions: 'id', approvals: 'id', bugs: 'id', deploy: 'id', work: 'id', releases: 'v', restore: 'ref' };
 const gh = 'https://github.com/cadet-tools/DrayRay';
 

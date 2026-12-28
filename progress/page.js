@@ -3,7 +3,7 @@
 const LIVE = 'https://raw.githubusercontent.com/cadet-tools/drayray/claude/project-thread-v2vjrk/progress/data.json';
 const GH = 'https://github.com/cadet-tools/DrayRay';
 const DEPLOY = { ready: 'Gatavs izvietošanai', checks: 'Gaida pārbaudes', permission: 'Gaida tavu atļauju', merge: 'Gaida citu apvienošanu', deploying: 'Notiek izvietošana', failed: 'Izvietošana neizdevās' };
-const RESULT = { none: 'Nav pārbaudīts', ok: 'Pārbaudīts — darbojas', fail: 'Pārbaudīts — nedarbojas', again: 'Jāpārbauda atkārtoti', na: 'Nav attiecināms' };
+const RESULT = { none: 'Nav pārbaudīts', ok: 'Pārbaudīts — darbojas', fail: 'Pārbaudīts — nedarbojas', unclear: 'Neskaidri definēts uzdevums', again: 'Jāpārbauda atkārtoti', na: 'Nav attiecināms' };
 const OLD = { ask: 'waiting', doing: 'doing', test: 'approval', built: 'built', ok: 'ok', pub: 'pub', todo: 'planned', later: 'later' };
 
 const $ = (id) => document.getElementById(id);
@@ -13,7 +13,7 @@ const when = (d) => !d ? '' : d.length <= 10 ? d.split('-').reverse().join('.') 
 const link = (url, text) => /^https:\/\//.test(url || '') ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(text)}</a>` : '';
 const branch = (b) => b && b !== '–' ? link(`${GH}/tree/${b}`, b) : '';
 
-let data, source = '', loadedAt, failed = false, view = 'phase';
+let approvedKey, data, source = '', loadedAt, failed = false, view = 'phase';
 const filter = { st: '', agent: '', ver: '', phase: '', prio: '' };
 let query = '';
 const open = new Set();
@@ -99,13 +99,16 @@ function sections() {
   }));
 
   const approvals = (data.approvals || []).filter((a) => match(a, { ver: a.ver }));
-  fill('approve', approvals.map((a) => {
+  // Ievadīto komentāru nedrīkst pazaudēt: formas pārzīmē tikai, ja mainās pašas aprobācijas vai filtrs.
+  const key = JSON.stringify(approvals);
+  if (key !== approvedKey) { approvedKey = key; fill('approve', approvals.map((a) => {
     const done = a.checks.filter((c) => c.result !== 'none' && c.result !== 'again').length;
     const reqs = allItems(data).filter((i) => a.items.includes(i.id));
     return card(esc(`Versija ${a.ver}`), [['Izvietota', when(a.deployed)], ['Jaunie labojumi', esc(a.fixes)], ['Atkārtoti pārbaudītās kļūdas', esc(a.retests)], ['Kā pārbaudīt', esc(a.how)], ['Pārbaudes', `${done} pabeigtas, ${a.checks.length - done} atlikušas`], ['Tavs apstiprinājums', esc(a.decision || 'vēl nav')], ['Atrastās kļūdas', esc(a.bugs.join(', ') || 'nav pierakstītas')], ['Saites', a.links.map(([t, u]) => link(u, t)).join(' · ')]],
       `<ul class="items">${a.checks.map((c) => `<li><span class="st"><span class="dot" style="--c:var(${{ ok: '--ok', fail: '--ask', again: '--test' }[c.result] || '--todo'})"></span>${RESULT[c.result]}</span><div>${esc(c.t)} <small>${esc(c.note)}</small></div></li>`).join('')}</ul>
-      <details><summary class="plain">Iekļautās prasības (${reqs.length})</summary><ul>${reqs.map((i) => `<li>${esc(i.t)}</li>`).join('')}</ul></details>`);
-  }));
+      <details><summary class="plain">Iekļautās prasības (${reqs.length})</summary><ul>${reqs.map((i) => `<li>${esc(i.t)}</li>`).join('')}</ul></details>
+      <div class="mark" data-ver="${esc(a.ver)}"></div>`);
+  })); approvals.forEach((a) => marking(a)); }
 
   const bugs = (data.bugs || []).filter((b) => match(b, { agent: b.agent, ver: b.foundIn, st: b.st, prio: b.prio }));
   fill('bugs', bugs.map((b) => card(esc(`${b.id} · ${b.title}`), [['Stāvoklis', label(b.st)], [esc(b.source), `«${esc(b.orig)}»`], ['Skaidrojums', esc(b.interpretation)], ['Konstatēta', `${when(b.found)} · ${esc(b.foundIn)}`], ['Prioritāte', esc(b.prio)], ['Atbild', esc(b.agent)], ['Labota versijā', esc(b.fixedIn)], ['Aprobācija', esc(b.approbation)], ['Vēsture', esc((b.history || []).join('; '))], ['Dokuments', link(b.link, 'Atvērt')]])));
@@ -202,3 +205,64 @@ async function refresh() {
 $('reload').onclick = refresh;
 load('data.json', 'copy').then(refresh).then(() => show(location.hash));
 setInterval(refresh, 5 * 60e3);
+
+// Atzīmēšana: rezultāts, komentārs un attēli pie katras pārbaudes. Glabā testa vides serveris GitHub repozitorijā.
+const SAVE = '../aprobacija/dati';
+const drafts = {};
+// Attēlu samazina un pārveido par JPEG, lai nesūtītu lielus failus un failā nepaliktu slēpti dati.
+async function shrink(file) {
+  const image = await createImageBitmap(file);
+  const k = Math.min(1, 1600 / Math.max(image.width, image.height));
+  const canvas = Object.assign(document.createElement('canvas'), { width: Math.round(image.width * k), height: Math.round(image.height * k) });
+  canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height);
+  return canvas.toDataURL('image/jpeg', 0.82).split(',')[1];
+}
+async function api(body, ver) {
+  const r = await fetch(body ? SAVE : `${SAVE}?ver=${ver}`, body ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) } : { cache: 'no-store' });
+  if (!r.ok) throw new Error(r.status);
+  return r.json();
+}
+async function marking(a) {
+  const box = document.querySelector(`.mark[data-ver="${a.ver}"]`);
+  if (!box) return;
+  let doc;
+  try { doc = await api(null, a.ver); } catch { box.innerHTML = '<p class="mut">Atzīmēšana lapā šeit nav pieslēgta.</p>'; return; }
+  const rows = [...a.checks.map((c) => c.t), 'Citas piezīmes'];
+  const pictures = (files = []) => files.map((f) => `<a href="../aprobacija/attels?ver=${a.ver}&f=${esc(f)}" target="_blank"><img src="../aprobacija/attels?ver=${a.ver}&f=${esc(f)}" alt="Pievienots attēls" loading="lazy"></a>`).join('');
+  box.innerHTML = `<h4>Atzīmē aprobāciju</h4>${rows.map((t, n) => {
+    const was = doc.checks[t] || {}, draft = drafts[a.ver + t] || {};
+    const result = draft.result ?? was.result ?? 'none';
+    const c = a.checks[n] || {};
+    return `<form data-n="${n}"><p><b>${n + 1}. ${esc(t)}</b></p>${c.todo ? `<p><small>Ko izdarīt:</small> ${esc(c.todo)}</p>` : ''}${c.expect ? `<p><small>Kam jābūt:</small> ${esc(c.expect)}</p>` : ''}
+      <select name="result" aria-label="Rezultāts">${Object.entries(RESULT).map(([k, name]) => `<option value="${k}"${k === result ? ' selected' : ''}>${name}</option>`).join('')}</select>
+      <textarea name="comment" rows="2" maxlength="4000" placeholder="Komentārs. Attēlu var arī ielīmēt šeit.">${esc(draft.comment ?? was.comment ?? '')}</textarea>
+      <div class="shots">${pictures(was.images)}</div>
+      <input type="file" name="files" accept="image/*" multiple aria-label="Pievienot attēlus">
+      <button>Saglabāt</button> <span class="mut said" role="status">${was.at ? `Saglabāts ${when(was.at)}` : ''}</span></form>`;
+  }).join('')}
+  <p><label>Lēmums: <select class="decision"><option value="">Vēl nav</option><option value="approved"${doc.decision === 'approved' ? ' selected' : ''}>Apstiprinu</option><option value="fix"${doc.decision === 'fix' ? ' selected' : ''}>Vispirms jāizlabo</option></select></label></p>
+  <p><button class="done">${doc.done ? 'Atsākt aprobāciju' : 'Aprobācija pabeigta'}</button> <span class="mut said" role="status">${doc.done ? `Pabeigta ${when(doc.done)}. Tagad vari uzrakstīt Claude: «aprobācija pabeigta».` : ''}</span></p>`;
+  box.querySelectorAll('form').forEach((form) => {
+    const t = rows[form.dataset.n], said = form.querySelector('.said'), pasted = [];
+    form.oninput = () => { drafts[a.ver + t] = { result: form.result.value, comment: form.comment.value }; said.textContent = 'Vēl nav saglabāts'; };
+    form.comment.onpaste = (e) => { const images = [...e.clipboardData.files].filter((f) => f.type.startsWith('image/')); if (images.length) { pasted.push(...images); said.textContent = `Ielīmēti attēli: ${pasted.length}. Spied «Saglabāt».`; e.preventDefault(); } };
+    form.onsubmit = async (e) => {
+      e.preventDefault();
+      const button = form.querySelector('button');
+      button.disabled = true; said.textContent = 'Saglabā…';
+      try {
+        const images = await Promise.all([...form.files.files, ...pasted].slice(0, 6).map(shrink));
+        const saved = (await api({ ver: a.ver, check: { id: t, result: form.result.value, comment: form.comment.value, images } })).checks[t];
+        delete drafts[a.ver + t]; pasted.length = 0; form.files.value = '';
+        form.querySelector('.shots').innerHTML = pictures(saved.images);
+        said.textContent = `Saglabāts ${when(saved.at)}`;
+      } catch { said.textContent = 'Neizdevās saglabāt. Ievadītais paliek šeit; mēģini vēlreiz.'; }
+      button.disabled = false;
+    };
+  });
+  box.querySelector('.done').onclick = async (e) => {
+    const said = e.target.nextElementSibling;
+    if (Object.keys(drafts).some((k) => k.startsWith(a.ver))) { said.textContent = 'Vispirms saglabā iesāktās rindas.'; return; }
+    try { await api({ ver: a.ver, done: !doc.done, note: '', decision: box.querySelector('.decision').value }); await marking(a); } catch { said.textContent = 'Neizdevās saglabāt. Mēģini vēlreiz.'; }
+  };
+}

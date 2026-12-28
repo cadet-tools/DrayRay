@@ -501,5 +501,5 @@ Stāvoklis **2026-12-28**. „Zarā” nozīmē: kods ir GitHub zarā, publiskaj
 | Viens vadības centrs Jānim un aģentiem: kopsavilkums, rinda uz testa vidi, paralēlie darbi, statusi, aprobācija, kļūdas, versiju vēsture, atjaunošanas punkti, lēmumi, datu svaigums, filtri | Uzbūvēts (`progress/`), pārbaudīts ar `progress/test.cjs` un pārlūkā; Jānis vēl nav apstiprinājis |
 | Uzbūvēts, automātiski pārbaudīts, testa vidē, aprobēts un publicēts ir neatkarīgi fakti; progresu rēķina pēc prasību skaita, neskaitot atliktās un atceltās | Uzbūvēts |
 | Neko nezaudēt: esošās prasības, idejas un vēsture; pirms izmaiņām atjaunošanas punkts | Zars `atjaunosana-progresa-lapa-v1`; `check.cjs` neļauj dzēst ierakstus |
-| Aprobācijas atzīmēšana lapā tikai ar drošu glabāšanu, bez GitHub atslēgām klienta kodā | Nav ieviesta; rezultātus ieraksta aģents |
+| Aprobācijas atzīmēšana lapā tikai ar drošu glabāšanu, bez GitHub atslēgām klienta kodā | Uzbūvēta (saglabāšana caur testa vides serveri GitHub), pārbaudīta ar GitHub imitāciju; gaida Jāņa izvēli par repozitoriju un atslēgu |
 | Progresa lapai īstais logo, izkārtojums pa visu ekrānu, teksti nepārklājas | Uzbūvēts, pārbaudīts pārlūkā 320–2560 px; Jānis vēl nav apstiprinājis |

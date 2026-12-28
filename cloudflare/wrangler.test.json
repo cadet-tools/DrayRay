@@ -4,6 +4,7 @@
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
   "preview_urls": false,
+  "vars": { "APROBACIJA_REPO": "cadet-tools/dryray-aprobacija" },
   "assets": { "directory": "../dist-test", "binding": "ASSETS", "run_worker_first": true },
   "durable_objects": { "bindings": [{ "name": "GATE", "class_name": "LoginGate" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["LoginGate"] }]
