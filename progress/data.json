@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T18:10:32Z",
+ "updated": "2026-12-28T18:18:58Z",
  "versions": {
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
@@ -2545,13 +2545,13 @@
    "summary": "Lielais laukums sadalās pa kamerām, vienu var parādīt pa visu; maināms sānu paneļa platums; salabota vecās kameras rinda",
    "agent": "Claude",
    "branch": "claude/project-thread-7yngji",
-   "pr": "",
-   "checks": "saistītās grupas ar imitētām kamerām; pilnais komplekts nav palaists",
+   "pr": "https://github.com/cadet-tools/DrayRay/pull/39",
+   "checks": "pilnais komplekts notiek GitHub; saistītās grupas ar imitētām kamerām izturētas",
    "order": 1,
-   "depends": "0.61.0",
-   "why": "Vēl nav likts testa vidē",
+   "depends": "0.61.1",
+   "why": "Gaida pilno pārbaudi",
    "state": "checks",
-   "changed": "2026-12-28T17:57:04Z",
+   "changed": "2026-12-28T18:18:58Z",
    "done": false
   }
  ],
@@ -2743,12 +2743,12 @@
    "phase": "06",
    "agent": "Claude",
    "branch": "claude/project-thread-7yngji",
-   "pr": "",
+   "pr": "https://github.com/cadet-tools/DrayRay/pull/39",
    "ver": "0.62.0",
    "started": "2026-12-28",
-   "last": "2026-12-28T17:56:48+00:00",
-   "status": "queued",
-   "blockers": "Nav testa vidē; pilnais komplekts nav palaists",
+   "last": "2026-12-28T18:18:11+00:00",
+   "status": "testing",
+   "blockers": "Pilnais komplekts notiek; testa vidē nav",
    "resume": "",
    "items": [
     "06-07",
@@ -3690,14 +3690,15 @@
   {
    "v": "0.62.0",
    "date": "2026-12-28",
-   "summary": "Lielais laukums sadalās pa kamerām, maināms sānu paneļa platums, salabota vecās kameras rinda",
+   "summary": "Papildu kameras līdz 12, lielā laukuma dalīšana ar rokturiem, „Pievienot kameru”, sānu paneļa platums",
    "agent": "Claude",
-   "commit": "920aa13",
-   "pr": "",
-   "checks": "Saistītās grupas (imitēta kamera), ne pilnais komplekts",
+   "commit": "1daddb2",
+   "pr": "https://github.com/cadet-tools/DrayRay/pull/39",
+   "checks": "Pilnais komplekts notiek (imitēta kamera)",
    "env": "Zarā, nav testa vidē",
    "approbation": "Nav pierakstīta",
-   "published": false
+   "published": false,
+   "table": "https://claude.ai/artifact/Le3824nbNCdSjh5PQDkwrB"
   },
   {
    "v": "0.61.0",
