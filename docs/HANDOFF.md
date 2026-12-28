@@ -1,6 +1,6 @@
 # DRYRAY darba nodošana (2026-12-26)
 
-**Stāvoklis 28.12.2026., ap 15:30** (šī sadaļa ir noteicošā; viss zem tās ir vēsture):
+**Stāvoklis 28.12.2026., ap 15:35** (šī sadaļa ir noteicošā; viss zem tās ir vēsture):
 
 | Kas | Vērtība |
 |---|---|
