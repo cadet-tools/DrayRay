@@ -1,16 +1,16 @@
 # DRYRAY progress un plāns
 
-Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-28T19:00:00Z.
+Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-28T19:00:30Z.
 
 Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.61.1 (0.61.0 un tuvināšanas pogas pārcelšana; gaida tavu pārbaudi). Izvietošanā: nekas.
 
 ## Progress pēc prasību skaita
 
-- Uzbūvēts: 72/109 (66%), kods vai darbs ir gatavs
-- Automātiski pārbaudīts: 63/100 (63%), ar imitētu kameru
-- Testa vidē: 52/94 (55%), ir vai ir bijis testa vidē
+- Uzbūvēts: 73/109 (67%), kods vai darbs ir gatavs
+- Automātiski pārbaudīts: 64/100 (64%), ar imitētu kameru
+- Testa vidē: 52/93 (56%), ir vai ir bijis testa vidē
 - Praktiski aprobēts: 9/100 (9%), Jānis, ar īstām ierīcēm
-- Publicēts: 30/101 (30%), programma izvietota publiskajā vidē
+- Publicēts: 30/100 (30%), programma izvietota publiskajā vidē
 
 Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. Tas nav darba stundu vai termiņa mērs.
 
@@ -33,7 +33,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 
 ## Gaida uz testa vidi
 
-- 0.62.0 · Kameras lielajā logā un paneļu platums · Gaida pārbaudes · Lielais laukums sadalās pa kamerām, vienu var parādīt pa visu; maināms sānu paneļa platums; salabota vecās kameras rinda · Claude · zars claude/project-thread-7yngji · https://github.com/cadet-tools/DrayRay/pull/39 · pārbaudes: pilnais komplekts notiek GitHub; saistītās grupas ar imitētām kamerām izturētas · kārta 1 · atkarīgs no 0.61.1 · Gaida pilno pārbaudi · mainīts 2026-12-28T18:18:58Z
+- 0.62.0 · Kameras lielajā logā un paneļu platums · Izvietošana neizdevās · Lielais laukums sadalās pa kamerām, vienu var parādīt pa visu; maināms sānu paneļa platums; salabota vecās kameras rinda · Claude · zars claude/project-thread-7yngji · https://github.com/cadet-tools/DrayRay/pull/39 · pārbaudes: Pilnais komplekts: 2250 izturētas, 1 grupa ar kļūdām (pārklāšanās 768 px ekrānā) · kārta 1 · atkarīgs no 0.61.1 · Jāizlabo pārbaudes kļūda · mainīts 2026-12-28T18:46:00Z
 
 ## Izvietotie no rindas
 
@@ -47,7 +47,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 
 ## Paralēlie darbi
 
-- W12 · DRYRAY CONTROL C01–C11 · Novērst atlikušās paneļa nepilnības · posms K · Claude · zars claude/project-thread-v2vjrk · versija CONTROL 1.1.0 · sākts 2026-12-28 · pēdējā darbība 2026-12-28T18:55:00Z · Izstrādē
+- W12 · DRYRAY CONTROL C01–C11 · Novērst atlikušās paneļa nepilnības · posms K · Claude · zars claude/project-thread-v2vjrk · versija CONTROL 1.1.0 · sākts 2026-12-28 · pēdējā darbība 2026-12-28T18:46:00Z · Gaida Jāņa aprobāciju · Gaida tavu pārbaudi
 - W1 · Tveršana un apvienotā testa versija · Trāpījumi ap mērķi, tuvināšana, lāzera krāsas; visu gaidošo apvienot · posms T · Claude · zars claude/project-thread-r9jpnf · https://github.com/cadet-tools/DrayRay/pull/34 · versija 0.61.0 · sākts 2026-12-27 · pēdējā darbība 2026-12-28T16:27:05Z · Gaida Jāņa aprobāciju · Gaida tavu pārbaudi
 - W2 · Progresa un plāna lapa · Viens pārskats Jānim un aģentiem · posms K · Claude · zars claude/project-thread-v2vjrk · versija – · sākts 2026-12-28 · pēdējā darbība 2026-12-28T16:27:05Z · Gaida Jāņa aprobāciju
 - W3 · Publiskā vide ar īstu kameru · Publiski darbojas īstā programma · posms CF · Claude · zars claude/project-thread-fc50hr · https://github.com/cadet-tools/DrayRay/pull/38 · versija 0.49.3 · sākts 2026-12-28 · pēdējā darbība 2026-12-28T14:16:32+00:00 · Publicēts
@@ -62,6 +62,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 
 ## Gaida Jāņa pārbaudi
 
+- DRYRAY CONTROL aprobācija ir gatava lietošanai: atver Aprobācija, pie versijas 0.61.1 atzīmē rezultātus un spied „Saglabāt”
 - Pārbaudi 0.61.1 testa vidē (saraksts sadaļā «Aprobācija») un pasaki, kas der un kas ne.
 - Fiziskie testi: notiek; vēl jāpārbauda ar global shutter kameru un IR lāzeru (arī projektors).
 
@@ -321,12 +322,12 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 - K-12 [Uzbūvēts] Aprobāciju atzīmēt lapā ar komentāriem un attēliem, glabāt GitHub · Claude · 12-28 · Uzbūvēts panelī; gaida privāto repozitoriju un atslēgu no tevis · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - K-13 [Uzbūvēts] Katrai jaunai testa versijai aprobācijas tabula un saite uz to progresa lapā (dara visi aģenti) · Claude · 12-28 · Sākot ar 0.61.0; ierakstīts norādēs aģentiem · Uzbūvēts: jā; Automātiski pārbaudīts: neattiecas; Testa vidē: neattiecas; Praktiski aprobēts: neattiecas; Publicēts: nē
 - K-14 [Uzbūvēts] DRYRAY CONTROL: privāts vadības sākuma ekrāns ar astoņām sadaļām, atsevišķa izvietošana · Claude · 12-28 · Tava prasība 28.12.; pārbaudīts pārlūkā, vēl neesi apstiprinājis · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
-- K-15 [Izstrādē] DRYRAY CONTROL nepilnību novēršana C01–C11: privātā glabātuve, sinhronizācija, uzskaite katrai versijai, punktu identifikatori, datu aizsardzība, paneļa versija, vecās adreses, testu uzskaite, publicēšanas statuss · Claude · CONTROL 1.1.0 · 2026-12-28 · Tavs uzdevums 28.12. 20:30 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- K-15 [Gaida Jāņa aprobāciju] DRYRAY CONTROL nepilnību novēršana C01–C11: privātā glabātuve, sinhronizācija, uzskaite katrai versijai, punktu identifikatori, datu aizsardzība, paneļa versija, vecās adreses, testu uzskaite, publicēšanas statuss · Claude · CONTROL 1.1.0 · 2026-12-28 · Izvietots DRYRAY CONTROL 1.1.0; pilns aprobācijas cikls īstajā panelī ar testa datiem izturēts. Gaida tavu praktisko pārbaudi · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: neattiecas; Praktiski aprobēts: nē; Publicēts: neattiecas
 
 ## Versiju vēsture
 
 - 0.61.1 · 2026-12-28 · Tuvināšanas poga pārcelta no kameras attēla vidus uz loga augšējo pogu rindu · Claude · commit ef42eec · https://github.com/cadet-tools/DrayRay/pull/34 · pārbaudes: Automātiski ar imitāciju · Testa vidē · aprobācija: Nav pārbaudīts · nav publicēta
-- 0.62.0 · 2026-12-28 · Papildu kameras līdz 12, lielā laukuma dalīšana ar rokturiem, „Pievienot kameru”, sānu paneļa platums · Claude · commit 1daddb2 · https://github.com/cadet-tools/DrayRay/pull/39 · pārbaudes: Pilnais komplekts notiek (imitēta kamera) · Zarā, nav testa vidē · aprobācija: Nav pierakstīta · nav publicēta
+- 0.62.0 · 2026-12-28 · Papildu kameras līdz 12, lielā laukuma dalīšana ar rokturiem, „Pievienot kameru”, sānu paneļa platums · Claude · commit 1daddb2 · https://github.com/cadet-tools/DrayRay/pull/39 · pārbaudes: Pilnais komplekts neizturēts: 1 grupa ar kļūdām (ekrāns 768 px) · Zarā, nav testa vidē · aprobācija: Nav pierakstīta · nav publicēta
 - 0.61.0 · 2026-12-28 · Apvienots 0.55.1–0.60.0: tveršana, spoguļošana, „?”, vairākas kameras, vingrinājumi un bibliotēka, Studio, projektora mērķis, progresa lapa · Claude · commit 1330c8a · https://github.com/cadet-tools/DrayRay/pull/34 · pārbaudes: GitHub pilnais komplekts izturēts (imitēta kamera) · Testa vidē · aprobācija: Nav pārbaudīts · nav publicēta
 - 0.60.0 · 2026-12-28 · DRYRAY Studio (poga augšējā joslā un izvēlnē): mērķu sagatavošana. Izvēlas mērķi (9 lapas) un daudzumu, vairākus mērķus vienā drukā, sākuma numuru; priekšskatījums un druka. Viena mērķa līdz 12 gabaliem; poga „Drukāt visu bibliotēku” ar izvēli, cik no katra. · Claude · commit f0d7d24 · pārbaudes: Nav pierakstīts atsevišķi · Testa vidē (kā daļa no 0.61.0) · aprobācija: Nav pierakstīta · nav publicēta
 - 0.59.0 · 2026-12-28 · Projektora mērķis, apvienots ar 0.55.0 · Claude · commit 65233e7 · pārbaudes: Pilnais komplekts izturēts (imitēta kamera) · Testa vidē (kā daļa no 0.61.0) · aprobācija: Nav pierakstīta · nav publicēta
@@ -416,6 +417,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 
 ## Kas noticis
 
+- 2026-12-28: DRYRAY CONTROL 1.1.0 izvietots; aprobācijas glabātuve pieslēgta un pārbaudīta ar testa datiem
 - 12-28: Tu praktiski pārbaudīji projektora mērķi: logs, kalibrācija un trāpījumi provizoriski darbojas; iespējami uzlabojumi.
 - 12-28: Tu praktiski pārbaudīji ar īstu lāzeri un mērķi: trāpījumi tiek tverti. Tas neattiecas uz citām funkcijām.
 - 12-28: Uzbūvēts DRYRAY CONTROL sākuma ekrāns un atsevišķa paneļa izvietošana. Aprobācijas glabāšana gaida privāto repozitoriju.

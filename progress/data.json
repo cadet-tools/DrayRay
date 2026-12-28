@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T19:00:00Z",
+ "updated": "2026-12-28T19:00:30Z",
  "versions": {
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
@@ -14,6 +14,7 @@
   "0.61.1 ir testa vidē un gaida tavu pārbaudi. Nākamajā versijā: 10 s atskaite tveršanas laukumam."
  ],
  "ask": [
+  "DRYRAY CONTROL aprobācija ir gatava lietošanai: atver Aprobācija, pie versijas 0.61.1 atzīmē rezultātus un spied „Saglabāt”",
   "Pārbaudi 0.61.1 testa vidē (saraksts sadaļā «Aprobācija») un pasaki, kas der un kas ne.",
   "Fiziskie testi: notiek; vēl jāpārbauda ar global shutter kameru un IR lāzeru (arī projektors)."
  ],
@@ -2435,24 +2436,38 @@
      "id": "K-15",
      "t": "DRYRAY CONTROL nepilnību novēršana C01–C11: privātā glabātuve, sinhronizācija, uzskaite katrai versijai, punktu identifikatori, datu aizsardzība, paneļa versija, vecās adreses, testu uzskaite, publicēšanas statuss",
      "d": "2026-12-28",
-     "st": "doing",
-     "facts": {},
-     "na": [],
+     "st": "approval",
+     "facts": {
+      "built": true,
+      "auto": true
+     },
+     "na": [
+      "pub",
+      "test"
+     ],
      "agent": "Claude",
      "ver": "CONTROL 1.1.0",
-     "n": "Tavs uzdevums 28.12. 20:30",
+     "n": "Izvietots DRYRAY CONTROL 1.1.0; pilns aprobācijas cikls īstajā panelī ar testa datiem izturēts. Gaida tavu praktisko pārbaudi",
      "history": [
       [
        "2026-12-28T18:55:00Z",
        "doing"
+      ],
+      [
+       "2026-12-28T19:00:30Z",
+       "approval"
       ]
      ],
-     "s": "doing"
+     "s": "test"
     }
    ]
   }
  ],
  "log": [
+  [
+   "2026-12-28",
+   "DRYRAY CONTROL 1.1.0 izvietots; aprobācijas glabātuve pieslēgta un pārbaudīta ar testa datiem"
+  ],
   [
    "12-28",
    "Tu praktiski pārbaudīji projektora mērķi: logs, kalibrācija un trāpījumi provizoriski darbojas; iespējami uzlabojumi."
@@ -2527,7 +2542,7 @@
   "Vai ar nākamo testa versiju veco progresa lapas adresi pāradresēt uz DRYRAY CONTROL?"
  ],
  "queue": [
-  "0.62.0 Kameras lielajā logā un paneļu platums: gaida pārbaudes"
+  "0.62.0 Kameras lielajā logā un paneļu platums: izvietošana neizdevās"
  ],
  "deploy": [
   {
@@ -2650,12 +2665,12 @@
    "agent": "Claude",
    "branch": "claude/project-thread-7yngji",
    "pr": "https://github.com/cadet-tools/DrayRay/pull/39",
-   "checks": "pilnais komplekts notiek GitHub; saistītās grupas ar imitētām kamerām izturētas",
+   "checks": "Pilnais komplekts: 2250 izturētas, 1 grupa ar kļūdām (pārklāšanās 768 px ekrānā)",
    "order": 1,
    "depends": "0.61.1",
-   "why": "Gaida pilno pārbaudi",
-   "state": "checks",
-   "changed": "2026-12-28T18:18:58Z",
+   "why": "Jāizlabo pārbaudes kļūda",
+   "state": "failed",
+   "changed": "2026-12-28T18:46:00Z",
    "done": false
   }
  ],
@@ -2670,9 +2685,9 @@
    "pr": "",
    "ver": "CONTROL 1.1.0",
    "started": "2026-12-28",
-   "last": "2026-12-28T18:55:00Z",
-   "status": "doing",
-   "blockers": "",
+   "last": "2026-12-28T18:46:00Z",
+   "status": "approval",
+   "blockers": "Gaida tavu pārbaudi",
    "resume": "",
    "items": [
     "K-15"
@@ -3884,7 +3899,7 @@
    "agent": "Claude",
    "commit": "1daddb2",
    "pr": "https://github.com/cadet-tools/DrayRay/pull/39",
-   "checks": "Pilnais komplekts notiek (imitēta kamera)",
+   "checks": "Pilnais komplekts neizturēts: 1 grupa ar kļūdām (ekrāns 768 px)",
    "env": "Zarā, nav testa vidē",
    "approbation": "Nav pierakstīta",
    "published": false,
@@ -3892,9 +3907,11 @@
    "tests": [
     {
      "type": "Pilnais komplekts, imitēta kamera",
-     "status": "running",
-     "date": "2026-12-28T18:18:18Z",
-     "url": "https://github.com/cadet-tools/DrayRay/actions/runs/52356457245"
+     "status": "failed",
+     "date": "2026-12-28T18:39:18Z",
+     "url": "https://github.com/cadet-tools/DrayRay/actions/runs/52356457245",
+     "passed": 2250,
+     "failed": 1
     }
    ]
   },
@@ -4839,6 +4856,7 @@
  ],
  "lineage": [
   "2026-12-28T18:55:00Z#c7dea6",
-  "2026-12-28T19:00:00Z#a5050e"
+  "2026-12-28T19:00:00Z#a5050e",
+  "2026-12-28T19:00:30Z#ab7efb"
  ]
 }

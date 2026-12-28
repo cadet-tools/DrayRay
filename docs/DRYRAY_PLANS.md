@@ -513,3 +513,6 @@ Stāvoklis **2026-12-28**. „Zarā” nozīmē: kods ir GitHub zarā, publiskaj
 | Viens datu avots, visa lapas funkcionalitāte un vēsture saglabāta; pamatprogramma nemainīta | Ievērots |
 | Aprobācijas materiāli atsevišķā privātā repozitorijā | Kods gatavs; gaida repozitoriju un atslēgu |
 | Paneļa izvietošana atsevišķi no programmas; tikai paneļa pārbaudes, pilno regresiju nelaist | `.github/workflows/control.yml` |
+
+- 28.12. 20:30 un 20:38: novērst atlikušās nepilnības C01–C11 un pieslēgt privāto aprobācijas glabātuvi. Izpildīts versijā CONTROL 1.1.0 (būve ff2413b): glabātuve pārbaudīta īstajā panelī ar testa versiju 0.0.0; punktu id `AP-nn`; atzīmes redzamas kopsavilkumos; nesaglabātā ievade un paralēlie ieraksti aizsargāti; paneļa versija; testu saraksts; „apvienots main” atdalīts no „publicēts”. Gaida: tava praktiskā pārbaude, lēmums par vecās adreses pāradresēšanu, Codex piekļuve privātajam repozitorijam.
+
