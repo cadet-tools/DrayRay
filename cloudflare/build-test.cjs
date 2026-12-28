@@ -1,9 +1,11 @@
-// Saliek privāto testa vidi: īstā programma no app/ ar īstu kameru, mērķu atpazīšana no tās pašas adreses.
-// Lietojums: (tests/audits) npm ci, tad  node cloudflare/build-test.cjs [mape], noklusējums dist-test
+// Saliek Cloudflare vidi: īstā programma no app/ ar īstu kameru, mērķu atpazīšana no tās pašas adreses.
+// Lietojums: (tests/audits) npm ci, tad  node cloudflare/build-test.cjs [mape], noklusējums dist-test (testa vide ar zīmi)
+// vai  node cloudflare/build-test.cjs _site --publiska  (publiskā vide, bez testa zīmes)
 const fs = require('fs');
 const path = require('path');
 const root = path.join(__dirname, '..');
 const out = path.resolve(process.argv[2] || path.join(root, 'dist-test'));
+const publiska = process.argv.includes('--publiska');
 const cv = path.join(root, 'tests/audits/node_modules/@techstark/opencv-js');
 
 const edit = (file, from, to) => {
@@ -24,5 +26,5 @@ edit('src/aruco-opencv.js', 'https://docs.opencv.org/4.x/opencv.js', './vendor/o
 // Maza zīme augšā centrā, lai testa vidi nesajauc ar publisko. Tā neko neaizsedz un klikšķus netver.
 const version = fs.readFileSync(path.join(root, 'app/src/version.js'), 'utf8').match(/APP_VERSION = '([^']+)'/)[1];
 const commit = (process.env.GITHUB_SHA || 'local').slice(0, 7);
-for (const page of ['index.html', 'results.html']) edit(page, '</body>', `<div id="testBadge" data-commit="${commit}" style="position:fixed;left:50%;transform:translateX(-50%);top:env(safe-area-inset-top,0px);z-index:99;pointer-events:none;white-space:nowrap;font:600 9px/13px Arial,sans-serif;color:#0a0d0e;background:#ffb020;border-radius:0 0 7px 7px;padding:0 8px">TESTA VIDE · ${version}</div>\n</body>`);
-console.log(`Testa vide sagatavota: ${out} (${version}, ${commit})`);
+for (const page of publiska ? [] : ['index.html', 'results.html']) edit(page, '</body>', `<div id="testBadge" data-commit="${commit}" style="position:fixed;left:50%;transform:translateX(-50%);top:env(safe-area-inset-top,0px);z-index:99;pointer-events:none;white-space:nowrap;font:600 9px/13px Arial,sans-serif;color:#0a0d0e;background:#ffb020;border-radius:0 0 7px 7px;padding:0 8px">TESTA VIDE · ${version}</div>\n</body>`);
+console.log(`${publiska ? 'Publiskā' : 'Testa'} vide sagatavota: ${out} (${version}, ${commit})`);

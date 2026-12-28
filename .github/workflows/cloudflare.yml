@@ -1,5 +1,6 @@
 # Cloudflare Workers vides (docs/DRYRAY_CLOUDFLARE.md). Palaiž „Saskarnes testi” pēc izturētiem testiem.
-# PR atjauno privāto testa vidi; main atjauno testa vidi un publisko demonstrāciju.
+# PR atjauno privāto testa vidi; main atjauno testa vidi un publisko vidi (īstā programma ar īstu kameru).
+# Ja main commit ziņā ir „[tikai publiska]”, testa vidi neaiztiek (tur var būt jaunāka, vēl aprobējama versija).
 name: Cloudflare
 
 on:
@@ -15,6 +16,7 @@ env:
 jobs:
   testa:
     name: Testa vide
+    if: ${{ !contains(github.event.head_commit.message, '[tikai publiska]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 12
     concurrency:
@@ -65,7 +67,7 @@ jobs:
           CHROME: /usr/bin/google-chrome
 
   publiska:
-    name: Publiskā demonstrācija
+    name: Publiskā vide
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -94,7 +96,7 @@ jobs:
           node-version: 22
       - name: Būve
         if: steps.ready.outputs.yes
-        run: npm ci --ignore-scripts --prefix tests/audits && node demo/build.cjs _site
+        run: npm ci --ignore-scripts --prefix tests/audits && node cloudflare/build-test.cjs _site --publiska
       - name: Izvietošana
         if: steps.ready.outputs.yes
         run: |
@@ -107,8 +109,8 @@ jobs:
       - name: Pārbaude tiešsaistē
         if: steps.ready.outputs.yes
         run: |
-          echo "Publiskā demonstrācija: $SITE" >> "$GITHUB_STEP_SUMMARY"
+          echo "Publiskā vide: $SITE" >> "$GITHUB_STEP_SUMMARY"
           sleep 20
-          node tests/audits/demo.cjs "$SITE"
+          node cloudflare/smoke-public.cjs "$SITE"
         env:
           CHROME: /usr/bin/google-chrome
