@@ -12,7 +12,7 @@ import { AROUND_MARGIN, nearSplit, targetRegion, unitRectInCamera, zoneFor } fro
 import { scoreOf, groupStats, seriesSummary } from './scoring.js';
 import { analysisButton } from './analysis/view.js';
 import { drawDigitalTarget, drawShotTraces } from './digitalTarget.js';
-import { zoneAt } from './targets/zoneHit.js';
+import { zoneAt, zoneMax } from './targets/zoneHit.js';
 import { sheetImage, strokeZones } from './targets/picture.js';
 import { icon } from './dom.js';
 import { confirmAction, toast } from './ui.js';
@@ -1444,7 +1444,7 @@ export class Shooter {
     this.elTotal.textContent = sum.total;
     // Punkti kontekstā: „12 / 50”, tāpat kā dalībniekam un vēsturē.
     const of = Math.max(Number.isFinite(this.shotCount) ? this.shotCount : 0, n);
-    if (of) this.elTotal.dataset.max = ` / ${of * TARGET_CONFIG.rings}`; else delete this.elTotal.dataset.max;
+    if (of) this.elTotal.dataset.max = ` / ${of * (this.sheet ? zoneMax(this.sheet) : TARGET_CONFIG.rings)}`; else delete this.elTotal.dataset.max;
     this.elLast.textContent = n ? shots[n - 1].score : '—';
     this.elBest.textContent = n ? sum.best : '—';
     this.elAvg.textContent = n ? num(sum.average, 1) : '—';

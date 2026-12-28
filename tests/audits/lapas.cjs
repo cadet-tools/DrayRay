@@ -77,6 +77,7 @@ const G = {
     const pages = (pdf.toString('latin1').match(/\/Type\s*\/Page\b/g) || []).length;
     ok('drukā tieši 2 lappuses', pages === 2, String(pages));
     await p.setViewportSize({ width: 390, height: 844 });
+    await p.waitForTimeout(300); // lapas mērogu pielāgo pēc loga maiņas
     ok('telefonā bez horizontālas ritināšanas', await wide(p));
     noErrors(p);
   },

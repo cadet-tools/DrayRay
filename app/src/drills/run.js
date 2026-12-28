@@ -10,6 +10,11 @@ export const DELAY = [2000, 5000]; // nejaušais signāls, ms
 const PAUSE_MS = 2500;             // starp kārtām un pēc priekšlaicīga šāviena
 const IDLE_ROUNDS = 3;             // izslēgšanā tik kārtas bez neviena šāviena nozīmē neizšķirtu
 
+// Loga „Pārtraukt” (stopEarly) kopš 0.53.0 sēriju tikai aptur; vingrinājumam to vajag uzreiz pabeigt.
+const end = (s) => { s.stopEarly(); if (s.halted) s.finishHalted(); };
+// Vairāku kameru logam (0.56.0) gatavību pasaka pats logs.
+const ready = (s) => s.targetsFound ?? (s.H && s.camera.ready && !s.targetProblem);
+
 export class DrillRun {
   // players: [{ name, shooters: [Shooter] }]; onChange() pēc katras izmaiņas; onDone(summary).
   constructor({ drill, session, players, audio, onChange, onDone, random = Math.random }) {
@@ -32,7 +37,7 @@ export class DrillRun {
   _later(ms, fn) { const token = this._token; setTimeout(() => { if (token === this._token) fn(); }, ms); }
 
   // Visi vingrinājuma logi redz mērķi un kamera strādā.
-  get isReady() { return this.players.every((p) => p.shooters.every((s) => s.H && s.camera.ready && !s.targetProblem)); }
+  get isReady() { return this.players.every((p) => p.shooters.every(ready)); }
 
   start() {
     if (this.running) return false;
@@ -53,7 +58,7 @@ export class DrillRun {
   _halt() {
     this._token += 1;
     this.session.stopAnnounced = true; // kopējo beigu signālu starp kārtām neatskaņo
-    this.players.forEach((p) => p.shooters.forEach((s) => s.stopEarly()));
+    this.players.forEach((p) => p.shooters.forEach((s) => end(s)));
   }
 
   // „Apturēt”: kārtas un iznākumu neieskaita.
@@ -78,7 +83,7 @@ export class DrillRun {
     this.players.forEach((p) => { p.shots = []; p.result = null; });
     for (const p of playing) {
       for (const s of p.shooters) {
-        s.stopEarly();
+        end(s);
         if (!s.armForGroupCountdown()) { this._fail('drill.needTarget'); return; }
         // Ātrumā un uzdevumos skaita nav: sēriju beidz vingrinājuma noteikumi.
         s.shotCount = this.drill.shots && this.drill.rule !== 'atrums' ? this.drill.shots : Infinity;
@@ -159,7 +164,7 @@ export class DrillRun {
       if (p.result && shots.length === p.shots.length) continue;
       p.shots = shots;
       p.result = result(this.drill, shots, ctx);
-      if (finished(this.drill, p.result)) p.shooters.forEach((s) => s.stopEarly());
+      if (finished(this.drill, p.result)) p.shooters.forEach((s) => end(s));
       changed = true;
     }
     const playing = this.alive.filter((i) => !this.forfeit.has(i)).map((i) => this.players[i]);
@@ -182,7 +187,7 @@ export class DrillRun {
       return;
     }
     this.forfeit.add(i);
-    this.players[i].shooters.forEach((s) => s.stopEarly());
+    this.players[i].shooters.forEach((s) => end(s));
     this.audio.wrong?.();
     this.note = { key: 'drill.earlyAgain', params: { name } };
     if (this.alive.every((n) => this.forfeit.has(n))) this._endRound({ ...this.plan, aspect: TARGET_CONFIG.targetAspect, widthCm: this.session.settings.calibrationWidthCm });
@@ -190,7 +195,7 @@ export class DrillRun {
   }
 
   _endRound(ctx) {
-    this.playing.forEach((s) => s.stopEarly());
+    this.playing.forEach((s) => end(s));
     this._token += 1;
     for (const i of this.alive) {
       const p = this.players[i];
