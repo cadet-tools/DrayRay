@@ -91,6 +91,30 @@ async function cycle(browser, page) {
       await page.waitForSelector('#home:visible');
     }
   }
+  // Skats: tēma, lielākais teksts, kontrasts un atstarpes darbojas, saglabājas un lapa neiziet ārpus ekrāna.
+  await page.click('#skats > summary');
+  for (const [name, value] of [['theme', 'light'], ['size', '150'], ['contrast', 'high'], ['space', 'wide']]) await page.selectOption(`#skats select[name=${name}]`, value);
+  await page.reload();
+  await page.waitForSelector('#home a.go');
+  must(await page.evaluate(() => { const r = document.documentElement; return r.dataset.theme === 'light' && r.style.fontSize === '150%' && r.dataset.contrast === 'high' && r.dataset.space === 'wide'; }), 'skata iestatījumi nesaglabājas');
+  for (const width of [390, 320, 1366]) {
+    await page.setViewportSize({ width, height: 844 });
+    for (const view of ['', 'progress', 'darbi', 'aprobacija', 'defekti', 'versijas', 'lemumi', 'parbaudes', 'atjaunosana']) {
+      await page.goto(site + '/#' + view);
+      await page.waitForTimeout(500);
+      const over = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+      must(over <= 1, `${view || 'sākums'} ${width} ar lielu tekstu: platāka par ${over} px`);
+    }
+  }
+  await page.goto(site + '/');
+  await page.click('#skats > summary');
+  await page.click('#skats button');
+  await page.selectOption('#skats select[name=theme]', 'system');
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.waitForFunction(() => document.documentElement.dataset.theme === 'light');
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.waitForFunction(() => document.documentElement.dataset.theme === 'dark');
+
   const storage = await page.evaluate(async () => (await fetch('aprobacija/dati?ver=0.0.0', { cache: 'no-store' })).status);
   must(storage === 200 || (storage === 503 && !process.env.APROBACIJA_TOKEN), 'aprobācijas glabātuve atbild ' + storage);
   if (storage === 200) await cycle(browser, page);
