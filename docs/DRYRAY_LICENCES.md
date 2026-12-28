@@ -26,10 +26,11 @@ Stāvoklis 2026-12-22. Saraksta pilnīgumu pārbauda `tests/audits/licences.cjs`
 | Oswald: `oswald-latin-wght-normal.woff2`, `oswald-latin-ext-wght-normal.woff2` | `app/assets/fonts/` | The Oswald Project Authors | SIL OFL 1.1, teksts failā `LICENSE-Oswald.txt` | Tas pats |
 | CADET.LV logotips `cadet-lv.png` (Jāņa fails 2026-12-25, krāsas pielāgotas tumšam fonam) | `app/assets/` | CADET.LV | © CADET.LV | Kājenē pie „Izstrādātājs” |
 | Logotips `dryray-logo.png` un zīme `dr-mark.png` | `app/assets/` | Jānis Eglis | © Jānis Eglis | Nemaina rakstību, proporcijas un elementus |
+| Drukas lapu logotips `dryray-logo-print.svg` (pelēktoņu) | `app/assets/` | No DRYRAY logotipa | © Jānis Eglis | Drukas lapās nedrīkst būt sarkanu laukumu |
 | Ikonas un uzdevumu simboli | `app/index.html`, `app/src/edu/boards.js`, SVG | Zīmēti šim projektam | Projekta īpašums | – |
 | Skaņas | `app/src/audio.js` | Rada programma; audio failu nav | Projekta īpašums | – |
 | Izglītības uzdevumi un jautājumi | `app/src/edu/` | Sastādīti šim projektam | Projekta īpašums | Faktus pirms lietošanas skolā pārskata skolotājs |
-| Mērķu stūru kodi | `app/targets/` | Raksti no OpenCV vārdnīcas `DICT_4X4_250` | Apache-2.0 | Drukātajām lapām papildu prasību neesam atraduši |
+| Mērķu stūru kodi | `app/src/targets/markers.js`, `app/targets/` | Raksti no OpenCV vārdnīcas `DICT_4X4_250` | Apache-2.0 | Drukātajām lapām papildu prasību neesam atraduši |
 | Google Identity Services | Ielādē no `https://accounts.google.com` tikai pēc pogas „Pieteikties ar Google”; pašlaik izslēgts, projektā nav | Google | [Google API noteikumi](https://developers.google.com/terms) | Jāievēro Google pogas noformējums un privātuma politikā jāapraksta |
 
 Sadaļā „Demonstrācija” ir saite uz publisko demonstrāciju `https://dryray.cadet-latvia.workers.dev/`; programma no turienes neko neielādē.

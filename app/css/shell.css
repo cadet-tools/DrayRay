@@ -165,3 +165,37 @@ html.phone .foot{min-height:44px}
 
 /* Telefonā vide ir viena (individuālā), tāpēc tās maiņu nerāda. */
 html.phone #roleLink,html.phone [data-role=instructor]{display:none}
+
+/* ---------- DRYRAY Studio ---------- */
+#studioLink{display:none}
+.appbar[data-mode=home] #studioLink{display:inline-flex}
+#info[data-route=studio]>main{width:min(100% - 24px,860px)}
+.studio{align-self:stretch;display:flex;flex-direction:column;gap:var(--space-4,24px)}
+#infoBody .studio h2{margin:0 0 12px}
+.studio .note{margin:0}
+.studio-panel{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:var(--panel-pad);background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--brand)}
+#infoBody .studio ul{list-style:none;padding:0;margin:0}
+#infoBody .studio li{margin:0}
+#infoBody .studio-rows{align-self:stretch;display:flex;flex-direction:column;gap:8px}
+#infoBody .studio-rows li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px}
+.studio select,.studio input{min-height:var(--btn-h);min-width:0;padding:0 10px;background:var(--bg);border:1px solid var(--line-2);border-radius:0;font:inherit;color:inherit}
+.studio-count{display:flex;gap:4px}
+.studio-count input{width:4em;text-align:center;appearance:textfield;-moz-appearance:textfield}
+.studio-count input::-webkit-inner-spin-button{display:none}
+.studio-count button,.studio-drop{min-width:var(--btn-h)}
+.studio-from label{flex:none}
+.studio-from{display:flex;align-items:center;gap:12px;font-weight:600}
+.studio-from input{width:5em}
+.studio-sum{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
+#infoBody .studio-panel>.note{align-self:stretch}
+#infoBody .studio-preview{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.studio-preview li{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--muted);overflow-wrap:anywhere}
+.studio-sheet{position:relative;aspect-ratio:210/297;overflow:hidden;background:#c0c0c0}
+.studio-sheet>svg{display:block}
+#infoBody .studio-soon{display:flex;flex-wrap:wrap;gap:8px}
+.studio-soon li{display:flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--line)}
+@media (max-width:520px){
+  #infoBody .studio-rows li{grid-template-columns:minmax(0,1fr) auto}
+  .studio-rows select{grid-column:1/-1}
+  .studio-panel>.go,.studio-panel>[data-key=printAll]{align-self:stretch}
+}

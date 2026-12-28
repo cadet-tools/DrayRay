@@ -196,6 +196,10 @@ Jāņa prasības vienuviet, lai nekas nepazūd. Agrākās pamatprasības (zīmol
 | Apvienots | ir `main`; ja nav teikts citādi, ar īstu aprīkojumu nav pārbaudīts |
 | Jānis pārbaudīja | praktiska pārbaude ar īstu ierīci; imitācija par tādu neskaitās |
 
+**28.12.2026. · Studio sākts paralēli.** Mērķus nevis vienkārši drukā visus, bet sagatavo pēc vajadzības: izvēlas mērķi un daudzumu, katrai lapai savi stūru kodi; katru mērķi līdz 12 gabaliem. Jābūt arī pogai, kas drukā visu bibliotēku ar izvēlētu daudzumu. Studio pieeja no rīka ir atsevišķa un redzama. **Būve** (0.60.0: drukas rīks; 5.–48. komplekta uztveršana vēl nav).
+
+**28.12.2026. · Kameras.** Vajag gan telefonus, gan USB kameras, un jāplāno IP kameras nākotnē. **Prasīts.**
+
 ### A. Nodarbības gaita ar dalībnieku telefoniem (2026-12-25)
 
 Šī ir noteicošā versija, ja agrāks apraksts atšķiras. Pamatprasības un maketi: [03. uzdevums](uzdevumi/03_savienojums.md), dalībnieka vides apraksts (`docs/uzdevumi/03_dalibnieka_vide.md`) un nodarbības gaitas apraksts (`docs/uzdevumi/03_nodarbibas_gaita.md`) ir publicēti kopā ar 0.49.2. Versiju numuri reģistrā ir zaru numuri.

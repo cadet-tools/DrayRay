@@ -9,8 +9,8 @@ const base = `http://127.0.0.1:${port}/`;
 // Sānu izvēlnes adreses katrā vidē (maketi 14 un 19).
 const PROGRAM = ['savienot', 'kas', 'konts', 'iestatijumi', 'atbalsts', 'par'];
 const NAV = {
-  solo: ['', 'vingrinajumi', 'pamatkurss', 'progress', 'apmaciba', 'duelis', 'aprikojums', ...PROGRAM],
-  instructor: ['', 'nodarbiba', 'vingrinajumi', 'dalibnieki', 'rezultati', 'aprikojums', 'drosiba', 'apmaciba', ...PROGRAM]
+  solo: ['', 'vingrinajumi', 'pamatkurss', 'progress', 'apmaciba', 'duelis', 'studio', 'aprikojums', ...PROGRAM],
+  instructor: ['', 'nodarbiba', 'vingrinajumi', 'dalibnieki', 'rezultati', 'aprikojums', 'drosiba', 'apmaciba', 'studio', ...PROGRAM]
 };
 const MENU = ['', 'kas', 'vingrinajumi', 'iestatijumi'];
 const PAGES = ['demo', 'instrukcija', 'par', 'atbalsts', 'privatums', 'noteikumi', 'pieteikties', 'konts', 'konts-privatums', 'piekluve'];
@@ -196,8 +196,8 @@ const G = {
     const p = await atHome(b);
     await p.focus('.brand');
     const seen = ['brand'];
-    for (let i = 0; i < 3; i++) { await p.keyboard.press('Tab'); seen.push(await p.evaluate(() => { const e = document.activeElement; return e.id || e.dataset.route; })); }
-    ok('Tab secība augšējā joslā un sākumlapā', seen.join() === 'brand,roleLink,menuBtn,safetyHex', seen);
+    for (let i = 0; i < 4; i++) { await p.keyboard.press('Tab'); seen.push(await p.evaluate(() => { const e = document.activeElement; return e.id || e.dataset.route; })); }
+    ok('Tab secība augšējā joslā un sākumlapā', seen.join() === 'brand,roleLink,studioLink,menuBtn,safetyHex', seen);
     await p.focus('#menuBtn'); await p.keyboard.press('Enter');
     for (let i = 0; i < 16; i++) await p.keyboard.press('Tab');
     ok('atvērta izvēlne neizlaiž fokusu aiz sevis', await p.evaluate(() => document.getElementById('navDlg').contains(document.activeElement) || document.activeElement === document.body));
