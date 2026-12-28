@@ -98,6 +98,41 @@ const view = (p) => p.evaluate(() => [...window.__sh][0].viewSrc);
     check('pie dalījuma līnijas: viens šāvējs, atzīmēts neskaidrs', edge[0].length === 2 && edge[1].length === 2 && edge[0][1].unsure, JSON.stringify(edge));
     await p.screenshot({ path: 'shots/apkart_divi.png' });
 
+    // Blakus mērķi vairs neredz: pēc atskaites tā laukums pāriet pirmajam, un tāpat atpakaļ.
+    p = await open(b, { around: true, two: true });
+    const zoneNow = () => p.evaluate(() => {
+      const [a, c] = [...window.__sh].sort((x, y) => x.index - y.index);
+      return { wait: a._zoneWait && { left: a._zoneWait.left, gone: a._zoneWait.gone }, x1: a._zone().x1, other: c._away };
+    });
+    await p.evaluate(() => { const input = document.querySelector('.shooter .release-sec'); input.value = '3'; input.dispatchEvent(new Event('change')); });
+    check('logā var iestatīt atskaites laiku', await p.evaluate(() => [...window.__sh].sort((x, y) => x.index - y.index)[0].releaseSet.sec === 3));
+    await p.click('.shooter .details-toggle');
+    await p.$eval('.shooter .release-box', (e) => e.scrollIntoView({ block: 'center' }));
+    check('loga iestatījumos ir atskaites slēdzis un laiks', await p.isVisible('.shooter .release-toggle') && await p.isVisible('.shooter .release-sec'));
+    await p.screenshot({ path: 'shots/apkart_atskaite_iestatijumi.png' });
+    await p.click('.shooter .details-close');
+    await live(p);
+    const split = await zoneNow();
+    await p.evaluate(() => { window.__hidden = window.__sim.imgs.pop(); });
+    await p.waitForTimeout(1500);
+    const counting = await zoneNow();
+    await p.screenshot({ path: 'shots/apkart_atskaite.png' });
+    check('blakus mērķi neredz: atskaite, lauks vēl dalīts', !split.wait && split.x1 < 0.7 && counting.wait?.gone === false && counting.x1 < 0.7, JSON.stringify([split, counting]));
+    await p.waitForTimeout(3500);
+    const wide2 = await zoneNow();
+    check('pēc atskaites lauks paņem visu', !wide2.wait && wide2.x1 === 1 && wide2.other, JSON.stringify(wide2));
+    await shot(p, 300, 150, RED, 0);
+    await shot(p, 450, 150, RED, 0);
+    const taken = await shots(p);
+    check('pārņemtajā daļā trāpījumu skaita tikai pirmajam', taken[0].length >= 1 && taken[1].length === 0, JSON.stringify(taken));
+    await p.evaluate(() => { window.__sim.imgs.push(window.__hidden); });
+    await p.waitForTimeout(1500);
+    const back = await zoneNow();
+    await p.waitForTimeout(3500);
+    const again = await zoneNow();
+    check('mērķi atkal redz: atskaite un sadalījums atgriežas', back.wait?.gone === true && back.x1 === 1 && !again.wait && again.x1 < 0.7 && !again.other, JSON.stringify([back, again]));
+    check('bez JS kļūdām (atskaite)', !p.errs.length, p.errs.join());
+
     // Katra dalībnieka paša slēdzis, brīvas formas zona un izslēgti laukumi (kopējais slēdzis izslēgts).
     p = await open(b, { two: true });
     const win = (i) => p.evaluate((i) => { const s = [...window.__sh].sort((a, b) => a.index - b.index)[i]; return { on: s.captureAround, rect: s._zone(), shape: s._shape(), masks: s.masks || [] }; }, i);

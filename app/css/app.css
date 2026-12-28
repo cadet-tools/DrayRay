@@ -641,3 +641,4 @@ textarea::placeholder{color:#8b9694}
   .edu-groups h3{text-align:left}
   .edu-gname{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 }
+.release-box{display:grid;gap:10px}

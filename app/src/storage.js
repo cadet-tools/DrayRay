@@ -38,6 +38,7 @@ function cleanAreas(s) {
   const flag = (v) => (typeof v === 'boolean' ? v : undefined);
   return compact({
     windowAround: cleanList(s.windowAround, flag),
+    windowRelease: cleanList(s.windowRelease, (v) => (v && typeof v.on === 'boolean' && int(v.sec, 3, 60) !== undefined ? { on: v.on, sec: v.sec } : undefined)),
     windowView: cleanList(s.windowView, flag),
     windowMasksOn: cleanList(s.windowMasksOn, flag),
     windowZones: cleanList(s.windowZones, (v) => cleanShape(v)),
