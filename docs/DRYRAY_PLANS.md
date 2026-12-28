@@ -453,6 +453,7 @@ Stāvoklis **2026-12-28**. „Zarā” nozīmē: kods ir GitHub zarā, publiskaj
 | Mērķu skaitu papildināt līdz 12 katram | Prasīts; tagad ir 4 atšķirīgi lapu kodi |
 | Kameras: gan telefoni, gan USB kameras; nākotnē plānot IP kameras | Prasīts |
 | Studio mērķu sagatavošanas rīks: izvēlas mērķi un skaitu, un sagatavo lapas ar dažādiem stūru kodiem, nevis drukā visu | Prasīts |
+| Studio: poga drukāt visu bibliotēku; arī visam komplektam var izvēlēties, cik mērķus ar atšķirīgiem kodiem drukāt (ne obligāti 12 no katra) | Prasīts |
 | Studio sākt būvēt paralēli | Darbs uzdots atsevišķi; vēl nav zarā |
 | Atjaunot dokumentāciju un sagatavot progresa un plāna lapu; jaunajām prasībām jābūt arī lapā | Dokumentācija atjaunota 28.12.; lapa būvē |
 
