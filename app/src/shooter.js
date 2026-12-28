@@ -1,4 +1,5 @@
-import { isPhoneCamera } from './camera.js';
+import { FPS_LOW } from './connect/fps.js';
+import { isPhoneCamera, phoneFps } from './camera.js';
 import { TARGET_CONFIG } from './config.js';
 import { applyHomography, invert3x3, targetHomographyFromCorners } from './homography.js';
 import { calibrationFromMarkers, drawDetectedMarkers, opencvState, markerModelCorners } from './aruco-opencv.js';
@@ -141,6 +142,7 @@ export class Shooter {
           <button class="cam-retry hidden" type="button" data-i18n="cam.retry"></button>
           <div class="cam-loading hidden" aria-hidden="true"><span data-i18n="cam.waiting"></span><i></i></div>
           <div class="adjusting hidden" role="status"><span data-i18n="cam.adjusting"></span><i></i></div>
+          <div class="fps-warn hidden" role="status"><strong></strong><span data-i18n="cam.fpsHint"></span></div>
           <div class="light-hud" data-i18n-attr="title:light.title">
             <span class="lh-state"></span>
             <span class="lh-peak"></span>
@@ -197,6 +199,7 @@ export class Shooter {
     this.detailsBtn = root.querySelector('.details-toggle');
     this.phaseEl = root.querySelector('.phase');
     this.lightHud = root.querySelector('.light-hud');
+    this.fpsWarn = root.querySelector('.fps-warn');
     this.lhPeak = root.querySelector('.lh-peak');
     this.lhBg = root.querySelector('.lh-bg');
     this.lhState = root.querySelector('.lh-state');
@@ -544,6 +547,7 @@ export class Shooter {
       if (frame && this.settings.captureAround) this.around.captureBackground(frame, this._geometry);
     }
     this._updateLightHud();
+    this._updateFpsWarning();
 
     this.render();
   }
@@ -699,6 +703,15 @@ export class Shooter {
     if (!frame) return;
     this.engine.captureBackground(frame, this._geometry, true);
     if (this.settings.captureAround) this.around.captureBackground(frame, this._geometry, true);
+  }
+
+  // Telefons sūta par maz kadru: īss lāzera zibsnis var neatnākt līdz datoram.
+  _updateFpsWarning() {
+    const id = this.camera.deviceId;
+    const fps = this.camera.ready && isPhoneCamera(id) ? phoneFps(id) : null;
+    const low = fps !== null && fps < FPS_LOW;
+    this.fpsWarn.classList.toggle('hidden', !low);
+    if (low) put(this.fpsWarn.firstElementChild, 'cam.fpsLow', { n: fps });
   }
 
   // Rāda mērķa zonas gaismas līmeni (pīķis/fons) un kāpēc šāviens var nereģistrēties.
