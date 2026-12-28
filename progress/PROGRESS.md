@@ -1,6 +1,6 @@
 # DRYRAY progress un plāns
 
-Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-28T13:44:04Z.
+Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-28T13:46:02Z.
 
 Publiskā vide: 0.49.2 (demonstrācija ar imitētu kameru). Testa vide: 0.52.0 (īsta kamera, gaida tavu pārbaudi).
 
@@ -8,7 +8,6 @@ Publiskā vide: 0.49.2 (demonstrācija ar imitētu kameru). Testa vide: 0.52.0 (
 
 ## Gaida Jāņa lēmumu
 
-- Vai vajag publisku versiju ar īstu kameru? Tagad publiski ir demonstrācija ar imitētu kameru.
 - Vēlāk (04. posms): Google pieslēgšanās klienta izveide tavā kontā.
 - Vēlāk (10. un 12. posms): cenas, licences veids, juridiskā persona un rekvizīti.
 - Vēlāk: vai vajag balss komandas un spoguļošanu; vai izglītības sadaļu izņemt pavisam.
@@ -16,7 +15,7 @@ Publiskā vide: 0.49.2 (demonstrācija ar imitētu kameru). Testa vide: 0.52.0 (
 ## Gaida Jāņa pārbaudi
 
 - Pārbaudi 0.52.0 testa vidē (trāpījumi ap mērķi, zonas, vairāki mērķi) un pasaki, vai der.
-- Fiziskie testi ar īstu kameru un lāzeru, kad vari; arī projektors.
+- Fiziskie testi: notiek; vēl jāpārbauda ar global shutter kameru un IR lāzeru (arī projektors).
 
 ## Tagad notiek
 
@@ -25,6 +24,7 @@ Publiskā vide: 0.49.2 (demonstrācija ar imitētu kameru). Testa vide: 0.52.0 (
 
 ## Nākamais
 
+- Publiskā vide ar īstu kameru (tavs lēmums 28.12.)
 - Katra gatavā daļa testa vidē pa vienai, ar tavu pārbaudi
 - Trāpījumu glabāšana telefonā, līdz dators apstiprina
 - Darbs bez interneta
@@ -56,7 +56,7 @@ Publiskā vide: 0.49.2 (demonstrācija ar imitētu kameru). Testa vide: 0.52.0 (
 
 - [publicēts, nav praktiski apstiprināts] Cloudflare testa vide ar frāzi un publiskā vide (0.20.2) (12-23)
 - [publicēts, nav praktiski apstiprināts] Ātrais ceļš sīkiem labojumiem testa vidē (12-28)
-- [gaida Jāni] Publiskā vide ir demonstrācija ar imitētu kameru. Vai vajag publisku versiju ar īstu kameru? (12-28) · Gaida tavu lēmumu
+- [vēl jādara] Publiskā vide darbojas pa īstam, ar īstu kameru (nevis demonstrācija) (12-28) · Tu izlēmi 28.12.; vēl nav izdarīts
 
 ## T · Uztveršana un tveršana
 
@@ -148,7 +148,7 @@ Publiskā vide: 0.49.2 (demonstrācija ar imitētu kameru). Testa vide: 0.52.0 (
 
 ## 11 · Testēšana ar īstu aprīkojumu un dzinēja kļūdas
 
-- [gaida Jāni] Fiziskās darbības un drošības pārbaudes ar īstu kameru un lāzeru (kopā ar tevi) (12-22)
+- [top tagad] Praktiskā sistēmas un drošības pārbaude ar īstu aprīkojumu (12-22) · Tu jau pārbaudi (28.12.); vēl nav global shutter kameras un IR lāzera
 - [uzbūvēts, nav testa vidē] K4: auto kalibrācijas fona vērtība izlabota, jāpārbauda ar aprīkojumu (12-23)
 - [vēl jādara] K1: nekustīgs gaišs laukums bloķē trāpījumus (12-22)
 - [vēl jādara] K2: IR profils bez manuālas ekspozīcijas neieskaita (12-22)
@@ -181,7 +181,7 @@ Publiskā vide: 0.49.2 (demonstrācija ar imitētu kameru). Testa vide: 0.52.0 (
 
 ## Kas noticis
 
-- 12-28: 0.50.0–0.52.0 testa vidē: trāpījumi ap mērķi, zonas, vairāki mērķi. Apstiprināts vairāku kameru plāns; Studio sāk būvēt paralēli. Darbi sākti paralēli.
+- 12-28: 0.50.0–0.52.0 testa vidē: trāpījumi ap mērķi, zonas, vairāki mērķi. Apstiprināts vairāku kameru plāns; Studio sāk būvēt paralēli. Darbi sākti paralēli. Izlemts: publiskajai videi jādarbojas ar īstu kameru.
 - 12-28: 0.49.2 publicēta publiskajā vidē. Zarus sāk likt testa vidē pa vienam.
 - 12-28: 0.49.0–0.49.2: «Turpināt», milimetri, brīdinājuma poga. Ātrais ceļš sīkiem labojumiem.
 - 12-27: Codex dizains pabeigts; 0.47.0–0.48.0: QR skeneris (tu apstiprināji ar īstām ierīcēm), interaktīvā apmācība.
