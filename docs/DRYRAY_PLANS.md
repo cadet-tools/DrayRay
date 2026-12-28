@@ -71,6 +71,7 @@ Posmi 01–09 ir pirmās pārdodamās versijas saturs; 10–12 to padara pārdod
 | „Pietuvināt kameras skatu logos”: tuvinājums un loga lielums vienā pārvietojamā lodziņā, ar „Atcelt”, ritenīti un vilkšanu | 0.53.0 |
 | „Vajag skaidrojumus tādus kā Dropbox, lai var saprast, kas ko dara” | Dara atsevišķs darbs |
 | Vienai personai vairākas kameras taktiskiem manevriem, vadītāja un individuālajā režīmā, ar dažādiem mērķiem no bibliotēkas un vingrinājumiem | Dara atsevišķs darbs |
+| Kameras attēla spoguļošana („ieviest”) | 0.55.1; pārbaudīts ar imitāciju |
 | Nākotnē: atšķirīgu viļņu lāzeri, lai atšķirtu šāvējus; tad arī savs netveršanas lauks katram | Nākotnē, tagad netiek darīts |
 | Katram dalībniekam sava lāzera krāsa (noklusējums no iestatījumiem) un tad savs netveršanas lauks; pamats tā, lai var pievienot IR filtrus un citas kameras | 0.54.0 krāsu kamerai; monohromā IR kamera krāsu neredz; jāpārbauda ar īstiem lāzeriem |
 | „Publicējam un sāksim zarus likt iekšā” | 0.49.2 publicēta; zarus liek testa vidē pa vienam, katrs gaida aprobāciju |
@@ -254,7 +255,7 @@ Jāņa prasības vienuviet, lai nekas nepazūd. Agrākās pamatprasības (zīmol
 | 28.12.: katrā logā poga „pietuvināt mērķi / pilns skats”; sākumā pelēka, ar jautājumu „ieslēgt / turpināt bez / atcelt”; izslēgtie laukumi spēkā abos skatos | 0.51.0; pārbaudīts ar imitāciju |
 | 28.12.: tveršana (slēdži, zona, izslēgtie laukumi, skats) arī individuālajā treniņā | 0.51.0–0.52.0; pārbaudīts ar imitāciju |
 | 28.12.: abās platformās ķeksis „vienai personai vairāki mērķi” un izmantojamo mērķu atlase | 0.52.0; pārbaudīts ar imitāciju. Sēriju izvēlas: viena visiem vai katrā mērķī |
-| 28.12.: telefona kadru skaita rādītājs un īsa trāpījumu glabāšana telefonā | rādītājs sagatavots atsevišķā zarā; glabāšana vēl nav sākta |
+| 28.12.: telefona kadru skaita rādītājs un īsa trāpījumu glabāšana telefonā | rādītājs 0.55.0, pārbaudīts ar imitāciju; glabāšana vēl nav sākta |
 
 ### B. Dalībnieka telefona dizains (2026-12-25)
 
@@ -407,7 +408,7 @@ Jānim ir projektors un aizsargbrilles; pārbaude uz projektora vēl nav notikus
 
 ## Zari un PR
 
-Stāvoklis 2026-12-28, ap 15:35. Zaru nosaukumi sākas ar `claude/project-thread-`. Zarus nedzēš.
+Stāvoklis 2026-12-28, ap 15:45. Zaru nosaukumi sākas ar `claude/project-thread-`. Zarus nedzēš.
 
 **Vēl nav `main`:**
 
@@ -423,7 +424,7 @@ Stāvoklis 2026-12-28, ap 15:35. Zaru nosaukumi sākas ar `claude/project-thread
 | `mwjxn4-041` | 0.41.0 | – | savs nodarbības laiks | atcelts, neņem |
 | `v2vjrk` | – | – | progresa un plāna lapa Jānim (`progress/`) | būvē; testa vidē vēl nav |
 
-PR 34 atvērts kā melnraksts. Zaros vēl top, bet testa vidē nav: tuvināšana logos, sava lāzera krāsa katram dalībniekam, telefona kadru rādītājs.
+PR 34 atvērts kā melnraksts. 0.55.0 (tuvināšana logā, sava lāzera krāsa, telefona kadru rādītājs) ir gatava zarā, bet testa vidē vēl nav; gaida Jāņa „jā”.
 
 **Jau `main` (0.49.2):** `pu8wpf` (PR 32), `codex/dizaina-audits` (PR 33) un tajos ietvertie `mwjxn4-03e`, `-030`, `-031`, `tgba6a`, `vyezub`, `mwjxn4-042`, `t0q3hg`, `b34ioo`, `cjo14q`, `ti74ua`. PR 26 un 27 ir aizvērti, to saturs ir iekšā.
 
@@ -476,3 +477,4 @@ Stāvoklis **2026-12-28**. „Zarā” nozīmē: kods ir GitHub zarā, publiskaj
 |---|---|
 | Pēc katra notikuma uzturēt dokumentāciju un progresa lapu (obligāti) | Ierakstīts [norādēs aģentiem](../AGENTS.md); spēkā |
 | Ziņot, kad jaunākā dokumentācija ir gatava, un kad gatava jauna versija, ar to, kas tajā ir | Ierakstīts norādēs; spēkā |
+| Progresa lapai jābūt lasāmai AI, un dokumentos jābūt norādei, lai visi aģenti zina, kas notiek ar DRYRAY | Norāde uz datiem ierakstīta [norādēs aģentiem](../AGENTS.md) un [nodošanā](HANDOFF.md) |

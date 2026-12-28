@@ -4,13 +4,13 @@ import { put, putAttr, translate } from './i18n.js';
 
 export const ZOOM_MAX = 6;
 export const SIZE_MAX = 3;
-export const NO_ZOOM = Object.freeze({ z: 1, x: 0.5, y: 0.5, fill: false, size: 1 });
+export const NO_ZOOM = Object.freeze({ z: 1, x: 0.5, y: 0.5, fill: false, size: 1, mirror: false });
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 
 export function cleanZoom(v) {
   if (!v || typeof v !== 'object') return undefined;
   const n = (x, lo, hi, d) => (Number.isFinite(x) ? clamp(x, lo, hi) : d);
-  return { z: n(v.z, 1, ZOOM_MAX, 1), x: n(v.x, 0, 1, 0.5), y: n(v.y, 0, 1, 0.5), fill: v.fill === true, size: n(v.size, 1, SIZE_MAX, 1) };
+  return { z: n(v.z, 1, ZOOM_MAX, 1), x: n(v.x, 0, 1, 0.5), y: n(v.y, 0, 1, 0.5), fill: v.fill === true, mirror: v.mirror === true, size: n(v.size, 1, SIZE_MAX, 1) };
 }
 
 // Attēla taisnstūris uz audekla pēc tuvinājuma. Attēls nekad neatstāj tukšu malu, ko var aizpildīt.
@@ -51,6 +51,7 @@ export function openZoomBox({ near, name, get, set, sizable, onClose }) {
   box.innerHTML = `<div class="zoom-head"><strong data-i18n="zoom.title"></strong><span class="zoom-who"></span></div>
     ${step('z', 'zoom.image')}
     <label class="zoom-row"><span data-i18n="zoom.fill"></span><input type="checkbox" class="zoom-fill"></label>
+    <label class="zoom-row"><span data-i18n="zoom.mirror"></span><input type="checkbox" class="zoom-mirror"></label>
     ${sizable ? step('size', 'zoom.size') : ''}
     <p class="hint" data-i18n="zoom.hint"></p>
     <div class="dialog-actions"><button type="button" class="zoom-cancel" data-i18n="common.cancel"></button><button type="button" class="zoom-done go" data-i18n="zoom.done"></button></div>`;
@@ -58,9 +59,11 @@ export function openZoomBox({ near, name, get, set, sizable, onClose }) {
   translate(box);
   putAttr(box, 'aria-label', 'zoom.title');
   const fill = box.querySelector('.zoom-fill');
+  const mirror = box.querySelector('.zoom-mirror');
   const sync = () => {
     const v = get();
     fill.checked = v.fill;
+    mirror.checked = v.mirror;
     for (const [key, max, step_] of [['z', ZOOM_MAX, 0.25], ['size', SIZE_MAX, 0.25]]) {
       const row = box.querySelector(`[data-row="${key}"]`);
       if (!row) continue;
@@ -72,6 +75,7 @@ export function openZoomBox({ near, name, get, set, sizable, onClose }) {
       more.onclick = () => { set({ ...get(), [key]: clamp(get()[key] + step_, 1, max) }); sync(); };
     }
   };
+  mirror.addEventListener('change', () => set({ ...get(), mirror: mirror.checked }));
   fill.addEventListener('change', () => set({ ...get(), fill: fill.checked }));
   const close = (keep) => {
     if (!keep) set(before);
