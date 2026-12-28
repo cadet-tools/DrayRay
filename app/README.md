@@ -118,6 +118,8 @@ kanāls: …“). Pēc kanāla maiņas vēlams vēlreiz palaist Auto kalibrācij
 
 ## Drukājamie mērķi
 
+Visas drukas lapas ir **Mērķu bibliotēkā** (`#/merki`); zīmējumi un zonas: `src/targets/`. Vadības lapas kodi: 170, 180, 190, 200.
+
 Katram šāvējam vajag savu mērķi ar atšķirīgiem ArUco ID:
 
 | Mērķis | TL | TR | BR | BL |
@@ -137,8 +139,8 @@ starp kreisā un labā marķiera centru sagatavotajā A4 mērķī ir `15.1 cm`.
 ### Kā izveidot mērķus
 
 **Pārlūkā (bez Python):** ar serveri atver `http://localhost:8000/targets/generator.html`,
-spied „Drukāt visus“ — tiek izdrukātas 4 lapas (pa vienai katram šāvējam).
-Marķieri tiek ģenerēti ar to pašu OpenCV.js vārdnīcu, ko izmanto detektēšana.
+izvēlies mērķi un lapu skaitu, spied „Drukāt visus“.
+Marķieru raksti (`src/targets/markers.js`) atbilst tai pašai OpenCV vārdnīcai, ko izmanto detektēšana.
 
 **Ar Python (augstas kvalitātes SVG):**
 

@@ -9,7 +9,7 @@ const ref = process.argv[2];
 const build=path.join(out,'test-build');
 execFileSync(process.execPath,[path.resolve(__dirname,'../../cloudflare/build-test.cjs'),build]);
 const sizes = [[390,844],[1366,768],[320,568],[360,640],[375,667],[430,932],[768,1024],[1024,768],[1920,1080],[844,390],[390,340]];
-const routes = 'home vingrinajumi iestatijumi aprikojums progress apmaciba pamatkurss duelis izaicinajums pieteikties konts konts-privatums piekluve instrukcija atbalsts par privatums noteikumi demo savienot izglitiba kods'.split(' ');
+const routes = 'home projektors vingrinajumi iestatijumi aprikojums progress apmaciba pamatkurss duelis izaicinajums pieteikties konts konts-privatums piekluve instrukcija atbalsts par privatums noteikumi demo savienot izglitiba kods'.split(' ');
 const server = spawn(process.execPath, [path.resolve(__dirname,'../../app/scripts/local-server.cjs'),'8127']);
 const base = 'http://127.0.0.1:8127/';
 const fail = (...args) => { console.error(...args); process.exitCode = 1; };

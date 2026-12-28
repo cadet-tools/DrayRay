@@ -11,6 +11,9 @@
   <link rel="stylesheet" href="./css/app.css">
   <link rel="stylesheet" href="./css/shell.css">
   <link rel="stylesheet" href="./css/flow.css">
+  <link rel="stylesheet" href="./css/help.css">
+  <link rel="stylesheet" href="./css/drills.css">
+  <link rel="stylesheet" href="./css/projector.css">
   <script>
     window.Module = {
       onRuntimeInitialized(){ window.dispatchEvent(new Event('opencv-ready')); }
@@ -79,6 +82,7 @@
       <button type="button" data-lang-set="en" lang="en">EN</button>
     </div>
     <a class="who-link" id="roleLink" href="#/kas" data-route="kas" data-i18n-attr="title:menu.switch"><svg class="ic" aria-hidden="true"><use href="#ic-user"/></svg><span><b id="roleName"></b><small id="roleSub"></small></span></a>
+    <a class="btn-link" id="studioLink" href="#/studio" data-route="studio" data-i18n="bar.studio"></a>
     <button type="button" id="menuBtn" aria-haspopup="dialog" aria-controls="navDlg"><svg class="ic" aria-hidden="true"><use href="#ic-menu"/></svg><span data-i18n="nav.menu"></span></button>
     <a class="btn-link" id="backHome" href="#/" data-route="" data-i18n="common.toStart"></a>
   </div>
@@ -158,7 +162,6 @@
         <svg class="ic" aria-hidden="true"><use href="#ic-people"/></svg>
         <span class="hex-label" data-i18n="home.duel"></span>
         <span class="hex-value" data-i18n="home.duelSub"></span>
-        <span class="wip" data-i18n="common.wip"></span>
       </a>
       <img class="ring-core" src="./assets/dr-mark.png" alt="">
       <button type="button" id="trainBtn" class="hex hex--bottom hex--go">
@@ -210,7 +213,7 @@
   </main>
   <main class="pane-view sheet" data-view="exercises">
     <div class="course"><p><span data-i18n="home.course"></span> <span class="wip" data-i18n="common.wip"></span></p><a class="btn-link" href="#/pamatkurss" data-route="pamatkurss" data-i18n="ex.courseMore"></a></div>
-    <div class="choices filters" id="exFilter" role="group" data-i18n-attr="aria-label:ex.filter"><button type="button" data-f="all" data-i18n="ex.all"></button><button type="button" data-f="precision" data-i18n="ex.precision"></button><button type="button" data-f="speed" data-i18n="ex.speed"></button><button type="button" data-f="duo" data-i18n="ex.duo"></button></div>
+    <div class="choices filters" id="exFilter" role="group" data-i18n-attr="aria-label:ex.filter"><button type="button" data-f="all" data-i18n="ex.all"></button><button type="button" data-f="precision" data-i18n="ex.precision"></button><button type="button" data-f="speed" data-i18n="ex.speed"></button><button type="button" data-f="tactical" data-i18n="ex.tactical"></button><button type="button" data-f="games" data-i18n="ex.games"></button><button type="button" data-f="duo" data-i18n="ex.duo"></button></div>
     <ul class="ex-cards" id="exList"></ul>
   </main>
   <main class="pane-view prep" data-view="prep" id="prep">
@@ -550,6 +553,12 @@
     <label class="field distance-field"><span data-i18n="dist.label"></span><select class="distance-select"><option value="" data-i18n="dist.none"></option></select></label>
     <div id="soloCameras" class="camera-picks"></div>
     <div id="soloMulti" class="around"></div>
+    <div class="around posts">
+      <h3 data-i18n="solo.postsTitle"></h3>
+      <ul id="postList"></ul>
+      <button type="button" id="postAdd" data-i18n="solo.postsAdd"></button>
+      <p class="hint" id="postHint"></p>
+    </div>
     <div class="around">
       <h3 data-i18n="set.around"></h3>
       <div class="choices" id="aroundSolo" role="group" data-i18n-attr="aria-label:set.around"><button type="button" data-around="on" data-i18n="set.aroundOn"></button><button type="button" data-around="off" data-i18n="set.aroundOff"></button></div>
@@ -595,7 +604,7 @@
       <span id="resultLabel"></span>
       <p class="result-total"><b id="resultTotal">0</b> <span id="resultOf"></span></p>
       <p class="hint hidden" id="resultFree" data-i18n="solo.freeNote"></p>
-      <table class="result-table"><thead><tr><th scope="col" data-i18n="score.shot"></th><th scope="col" id="resultPointsHead" data-i18n="score.points"></th><th scope="col" data-i18n="score.time"></th></tr></thead><tbody id="resultRows"></tbody></table>
+      <table class="result-table"><thead><tr><th scope="col" data-i18n="score.shot"></th><th scope="col" id="resultTargetHead" class="hidden" data-i18n="solo.postsTarget"></th><th scope="col" id="resultPointsHead" data-i18n="score.points"></th><th scope="col" data-i18n="score.time"></th></tr></thead><tbody id="resultRows"></tbody></table>
       <div id="resultAnalysis"></div>
       <p id="resultTime"></p>
       <p id="resultDistance" class="hidden"></p>
@@ -780,5 +789,6 @@
 
 <script type="module" src="./src/dev/log.js"></script>
 <script type="module" src="./src/app.js"></script>
+<script type="module" src="./src/help/help.js"></script>
 </body>
 </html>

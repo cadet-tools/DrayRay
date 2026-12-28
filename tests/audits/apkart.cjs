@@ -321,7 +321,26 @@ const view = (p) => p.evaluate(() => [...window.__sh][0].viewSrc);
     check('spoguļattēls apgriež skatu, koordinātas paliek pareizas', Math.abs((flipped.x - flipped.mid) + (plain.x - plain.mid)) < 1 && Math.abs(flipped.back - 0.3) < 0.001, JSON.stringify([plain, flipped]));
     await p.screenshot({ path: 'shots/apkart_spogulis.png' });
     await p.click('.zoom-box .zoom-done');
-    await p.evaluate(() => window.__sh.forEach((s) => s._requestRestart?.()));
+    await p.click(`${first} .zoom-toggle`);
+    await p.click('.zoom-box [data-row=size] [data-step="1"]');
+    await p.click('.zoom-box [data-row=size] [data-step="1"]');
+    const wide = (await view2())[0];
+    await p.click('.zoom-box .zoom-keep');
+    await p.waitForTimeout(300);
+    const kept = await view2();
+    check('„nemainīt loga izmēru”: logs paliek, skats palielinās', wide.win > kept[0].win * 1.2 && Math.abs(kept[0].win - kept[1].win) <= 2 && kept[0].w > wide.w * 0.9 && kept[0].w > kept[0].cw * 1.05, JSON.stringify([wide, kept]));
+    await p.click('.zoom-box .zoom-done');
+    const box2 = await (await p.$(`${first} canvas.view`)).boundingBox();
+    await p.mouse.move(box2.x + box2.width / 2, box2.y + box2.height / 2); await p.mouse.down(); await p.mouse.move(box2.x + box2.width / 2 - 70, box2.y + box2.height / 2, { steps: 4 }); await p.mouse.up();
+    await p.waitForTimeout(300);
+    check('palielināto skatu pārbīda ar peli', (await view2())[0].x < kept[0].x - 10, JSON.stringify([kept[0], (await view2())[0]]));
+    const testMode = await p.evaluate(() => {
+      const [a] = [...window.__sh].sort((x, y) => x.index - y.index);
+      return a.state;
+    });
+    await p.evaluate(() => { const [a] = [...window.__sh].sort((x, y) => x.index - y.index); if (a.state !== 'ready') a.state = 'ready'; a._toggleArm(); a.addMask(); });
+    check('testa režīmā laukumu var mainīt un noņemt', await p.evaluate(() => { const [a] = [...window.__sh].sort((x, y) => x.index - y.index); return a.state === 'armed' && a._editable && a.masks.length === 1; }), testMode);
+    await p.evaluate(() => { const [a] = [...window.__sh].sort((x, y) => x.index - y.index); a._setMasks([]); a._toggleArm(); });
     check('bez JS kļūdām (tuvinājums)', !p.errs.length, p.errs.join());
 
     p = await open(b, { two: true });

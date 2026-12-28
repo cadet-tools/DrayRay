@@ -108,6 +108,23 @@ Automātiski „OK/KĻŪDA” testi:
 `suite.cjs` grupas `score`, `bias`, `noise` un `ir` palaistas gan ar 0.13.0, gan 0.14.0. Punkti un nobīdes sakrīt, tātad saskarnes maiņa uztveršanu neietekmē. Kļūdas K1–K6 paliek.
 
 **Trāpījumi ap mērķi (0.32.0), jāpārbauda ar īstu aprīkojumu:** ar „Tvert” 20 šāvieni uz lapas un 20 garām (pa visām pusēm, arī uz tumšas un gaišas sienas); 2 minūtes bez šaušanas, kamēr istabā pārvietojas cilvēki (viltus šāvienu nedrīkst būt); divi mērķi vienā kamerā; ar „Netvert” viss kā iepriekš. Līdz šim tikai imitēta kamera (`apkart.cjs`).
+### Zonu lapu vingrinājumi (0.37.0), jāpārbauda praksē
+
+1. Izdrukā lapu, ko nosauc izvēles logs, A4 100% mērogā.
+2. Šauj katrā zonā un salīdzini punktus ar lapu (silueta A/C/D, ķīlnieks, sektoru dubultā un trīskāršā josla).
+3. Pārbaudi, vai uz tumšajām figūrām lāzera punktu uztver tikpat labi kā uz gaišā fona, ar abām kamerām.
+
+### Vingrinājumi un dueļi (0.32.0)
+
+`drilli-logika.mjs` pārbauda shēmu, rezultātus un neizšķirtus; `drilli.cjs` iziet visus 14 jaunos veidus no starta līdz rezultātam ar imitētu kameru, arī telefona izmēros un abās valodās. Ar īstu aprīkojumu jāpārbauda: signāla skaļums, priekšlaicīga šāviena pamanīšana, 2–4 lapas vienas kameras skatā, reakcijas laika ticamība.
+
+### Mērķu bibliotēka (0.36.0)
+
+`lapas.cjs` (imitēta kamera): zonas rāmī, komplekti ar kodiem, lapās nav sarkana, bibliotēka 1366 un 390 px abās valodās, vadības lapa sāk, aptur un notīra. Jāpārbauda praksē: izdrukātas lapas 100% mērogā, vadības lapa ar lāzeru.
+
+### Projektora mērķis (0.34.0)
+
+`projektors.cjs`: imitētā kamera filmē pašu projektora logu; kalibrēšana ar apļiem un ar roku, atskaite, viens un divi šāvēji, zaļš punkts, LV/EN, 390 px. Jāpārbauda ar īstu aprīkojumu: (1) logu ievelc projektorā, pilns ekrāns; (2) „Kalibrēt” izdodas gaišā un tumšā telpā; (3) 10 šāvieni pa plāksnēm no 5 m, saskaita ieskaitītos; (4) 2 minūtes bez šaušanas, neviena viltus šāviena; (5) tas pats matētā un glancētā monitorā, staru nevirzot pret cilvēkiem.
 
 ## E. Izglītības režīms ar īstām ierīcēm
 

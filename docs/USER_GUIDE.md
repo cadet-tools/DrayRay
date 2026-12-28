@@ -63,10 +63,14 @@ The main part of DRYRAY is training. The education section is kept, but it is no
 
 ## 2. Print the targets
 
-1. Open **Menu → Equipment**, press **Print targets**, then **Print all**.
+1. Open **Menu → Target library**. Choose how many sheets a set has (1–4) and press **Print** under the target you need. **Set for an exercise** suggests a target for the chosen exercise.
 2. Choose A4 and **100% scale**, without fitting to the page.
 3. Each participant needs their own sheet: “Target 1” for participant 1, “Target 2” for participant 2.
 4. Attach the sheet so that it is flat. All four corner codes must be visible.
+
+The app currently scores by the 10 rings around the centre of the sheet, so results are exact for the ring target and the silhouette with rings. The zones of the other targets are not scored yet.
+
+**Control sheet.** Print it and put it in camera view, away from the targets. A shot on **START / STOP** starts or stops a series; a shot on **CLEAR** clears the result (only while no series is running). It needs automatic target detection. In individual training, safety has to be confirmed first.
 
 ## 3. Choose who is training
 
@@ -91,6 +95,17 @@ If the app says the target is lost or has moved, show all four codes to the came
 ![Training](ekranuznemumi/0.21.1_trenins.jpg)
 
 ![Result](ekranuznemumi/0.20_rezultats.jpg)
+
+### Exercises and duels
+
+Under **Exercises** in the individual environment there are also grouping, test series, timed series, speed, precision and speed, on signal, shoot / no-shoot and sequence. Under **Duel** there are six duels for 2–4 players.
+
+1. Choose a type and, if asked, the number of players or targets. Each target needs its own printed sheet, all in view of one camera.
+2. Confirm safety and press **Start**. With a random signal, wait for the beep.
+3. A shot before the signal restarts the round; a second early shot does not count and that player loses the round.
+There are also called spot (after the signal, hit the part that is named), memory, par time, six fast, shot clock, no mistakes, around the clock and 101 (take points off to exactly zero).
+
+4. The result or the winner is shown at the end. **Again** repeats the task, **Stop** discards the round.
 
 ## 5. Group lesson
 
@@ -246,6 +261,16 @@ With at least 3 hits in a series, there is an "Analyse" button below the result.
 ## Developer mode (testing)
 
 **Settings → Open the developer window** (or Ctrl+Shift+D) opens a new window. Its **Log** lists what was pressed, what opened, notices, statuses, the camera and errors; **Download the log** or **Copy text** to attach it to a bug report. **Device**, **Storage** and **Display** help check a computer or phone: element bounds, taps, screen size. Data stays in this browser; typed text is not recorded and participant names are masked. Turn the mode off in the **App** tab.
+
+## Projector target (in development)
+
+Plates on a wall or monitor that swing when hit. You need a red laser and a colour camera.
+
+1. Open “Projector target” in the menu and press “Open the projector window”. Drag it to the projector or monitor and double-click for full screen.
+2. Point the camera so that it sees the whole picture and press “Calibrate”: the rest is automatic (a light screen, five discs on black, then the game) and the app sets exposure and dot sensitivity. Then shoot at five crosses: the ring must appear where you see the red dot. The app shows the offset, and you can “Continue” or “Calibrate again”. If that fails, use “Mark the corners by hand”. Calibrate again if the camera or projector is moved.
+3. Choose 1 or 2 shooters and press “Start”. With two, A shoots the left plates and B the right ones; a hit plate moves to the opponent. The winner is whoever empties their side, or has fewer plates after 60 seconds.
+
+Keep the program window visible. **A glossy screen reflects the beam like a mirror:** place it so the beam cannot bounce towards people.
 
 ## If something does not work
 

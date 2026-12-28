@@ -33,13 +33,20 @@ const JOBS = [
   { cmd: `pieteiksanas.cjs ${PORT}`, limit: 420000 },
   { cmd: `ekrans.cjs ${PORT}` },
   { cmd: `merki.cjs ${PORT}` },
+  { cmd: `studio.cjs ${PORT}` },
+  { cmd: `kameras.cjs ${PORT}` },
   { cmd: `labojumi.cjs ${PORT}` },
   { cmd: `skeneris.cjs ${PORT}` },
   { cmd: `apmaciba.cjs ${PORT}`, limit: 420000 },
   { cmd: `aprobacija.cjs ${PORT}`, limit: 420000 },
   { cmd: `apkart.cjs ${PORT}` },
+  { cmd: `paligs.cjs ${PORT}` },
+  { cmd: 'drilli-logika.mjs' },
+  ...group('drilli.cjs', ['grupesana', 'ieskaite', 'laiks', 'atrums', 'signals', 'izvele', 'seciba', 'precizitate', 'priekslaicigs', 'atrums2', 'reakcija', 'secibaduelis', 'izslegsana', 'neizskirts', 'vieta', 'laiksignals', 'serija', 'duelis101', 'zonas', 'kvalifikacija', 'apli', 'siluetuduelis', 'kilnieks', 'kilniekaduelis', 'galva', 'figuras', 'apluseciba', 'sektori', 'duelis301', 'lapas', 'telefons', 'vaditajs', 'valodas']),
+  { cmd: `projektors.cjs ${PORT}` },
   // Uztveršanas etalons: tie paši kadri, tie paši notikumi.
   { cmd: `dzinejs.cjs ${PORT}` },
+  ...group('lapas.cjs', ['katalogs', 'druka', 'biblioteka', 'vadiba']),
   // Uztveršanas pamats: imitēti punkti zināmās vietās. K1–K6 šeit netiek vērtētas.
   { cmd: `suite.cjs app ${PORT} score`, expect: '[[10,9,8,5,0]]' }
 ];

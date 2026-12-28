@@ -6,12 +6,14 @@ import { calibrationFromMarkers, drawDetectedMarkers, opencvState, markerModelCo
 import { drawDetectionMask } from './laser.js';
 import { HitEngine } from './engine/hitEngine.js';
 import { AroundEngine } from './engine/aroundEngine.js';
-import { ExtraTarget } from './engine/extraTarget.js';
+import { ExtraTarget, PERSON_TARGETS } from './engine/extraTarget.js';
 import { MASKS_MAX, blank, corners, inside, maskSpans, within } from './engine/zones.js';
 import { AROUND_MARGIN, nearSplit, targetRegion, unitRectInCamera, zoneFor } from './engine/geometry.js';
 import { scoreOf, groupStats, seriesSummary } from './scoring.js';
 import { analysisButton } from './analysis/view.js';
 import { drawDigitalTarget, drawShotTraces } from './digitalTarget.js';
+import { zoneAt, zoneMax } from './targets/zoneHit.js';
+import { sheetImage, strokeZones } from './targets/picture.js';
 import { icon } from './dom.js';
 import { confirmAction, toast } from './ui.js';
 import { LASER_KINDS, isOtherColour, laserSettings, seesSameLaser } from './laserKind.js';
@@ -501,6 +503,11 @@ export class Shooter {
     return { x: s.x0 + u * (s.x1 - s.x0), y: s.y0 + v * (s.y1 - s.y0) };
   }
 
+  // Vai šāviens redzams loga kameras attēlā (citas kameras trāpījumi tur nav zīmējami).
+  _shownHere(shot) { return !this.extras.some((x) => x.camera && x.index === shot.target - 1); }
+
+  _tracesHere(shots) { return shots.map((s) => (this._shownHere(s) ? s : { ...s, trace: [] })); }
+
   _unitToCanvas(u, v, shot) {
     const extra = shot?.target && this.extras.find((x) => x.index === shot.target - 1);
     const cam = applyHomography(extra?.Hinv || this.Hinv, u, v);
@@ -513,7 +520,7 @@ export class Shooter {
   get _geometry() {
     const geometry = { H: this.H, Hinv: this.Hinv, aspect: this._aspect };
     if (!this.captureAround) return geometry;
-    const holes = this.extras.filter((x) => x.Hinv).map((x) => targetRegion({ Hinv: x.Hinv, aspect: this._aspect }, 1.12));
+    const holes = this._sameCamera.filter((x) => x.Hinv).map((x) => targetRegion({ Hinv: x.Hinv, aspect: this._aspect }, 1.12));
     return { ...geometry, margin: AROUND_MARGIN, zone: this._zone(), shape: this._shape(), holes };
   }
 
@@ -527,7 +534,7 @@ export class Shooter {
   _targetBBox(pad = 1.0) { return targetRegion({ Hinv: this.Hinv, aspect: this._aspect }, pad); }
 
   // Visu šīs personas noteikto mērķu vietas kadrā.
-  _boxes() { return [this._targetBBox(1), ...this.extras.filter((x) => x.Hinv).map((x) => targetRegion({ Hinv: x.Hinv, aspect: this._aspect }, 1))]; }
+  _boxes() { return [this._targetBBox(1), ...this._sameCamera.filter((x) => x.Hinv).map((x) => targetRegion({ Hinv: x.Hinv, aspect: this._aspect }, 1))]; }
 
   // Sērijas garums kopā. Ar „sērija katrā mērķī” tas ir šāvienu skaits reiz mērķu skaits.
   get shotCount() { return this._perSeries * (this.perTarget ? this.extras.length + 1 : 1); }
@@ -538,9 +545,10 @@ export class Shooter {
   // Papildu mērķi: tikai auto noteikšanā, un tikai tie, ko neviens cits nelieto.
   setExtras(list) {
     if (this.isActive) return;
-    const want = (list || []).filter((i) => i !== this.targetIndex && TARGET_CONFIG.targets[i] && !this.targetOwner?.(i));
-    this.extras = want.map((i) => this.extras.find((x) => x.index === i) || new ExtraTarget(i, this.settings));
-    if (this.extras.length) this.multiShown = true;
+    const posts = this.extras.filter((x) => x.camera);
+    const want = (list || []).filter((i) => i !== this.targetIndex && i >= 0 && i < PERSON_TARGETS && !this.targetOwner?.(i) && !posts.some((x) => x.index === i));
+    this.extras = [...want.map((i) => this._sameCamera.find((x) => x.index === i) || new ExtraTarget(i, this.settings)), ...posts];
+    if (this._sameCamera.length) this.multiShown = true;
     this._resetEngines();
     this._resetBackground();
     if (this.state !== STATE.DONE) this._renderScore();
@@ -548,10 +556,27 @@ export class Shooter {
     this.render();
   }
 
+  // Mērķis ar savu kameru (camera: CameraController; null — noņemt).
+  setPost(index, camera) {
+    if (this.isActive) return false;
+    if (camera && (index === this.targetIndex || !(index >= 0 && index < PERSON_TARGETS) || this.targetOwner?.(index))) return false;
+    this.extras = this.extras.filter((x) => x.index !== index);
+    if (camera) this.extras.push(new ExtraTarget(index, this.settings, camera));
+    this._resetEngines();
+    this._resetBackground();
+    if (this.state !== STATE.DONE) this._renderScore();
+    this._labelMulti();
+    this.render();
+    this._notify();
+    return true;
+  }
+
+  get posts() { return this.extras.filter((x) => x.camera); }
+
   // Ķeksis „vairāki mērķi” un mērķu atlase: loga iestatījumos, individuālajā treniņā arī sānu panelī.
   addMultiBox(box) {
     box.innerHTML = `<label class="safe-check multi-check"><input type="checkbox"><span data-i18n="win.multi"></span></label>
-      <div class="choices multi-targets" role="group" data-i18n-attr="aria-label:win.multiPick">${TARGET_CONFIG.targets.map((_, i) => `<button type="button" data-t="${i}">${i + 1}</button>`).join('')}</div>
+      <div class="choices multi-targets" role="group" data-i18n-attr="aria-label:win.multiPick">${Array.from({ length: PERSON_TARGETS }, (_, i) => `<button type="button" data-t="${i}">${i + 1}</button>`).join('')}</div>
       <div class="choices multi-count" role="group" data-i18n-attr="aria-label:win.multiCount"><button type="button" data-per="0" data-i18n="win.multiShared"></button><button type="button" data-per="1" data-i18n="win.multiEach"></button></div>
       <p class="hint multi-hint" data-i18n="win.multiHint"></p>`;
     translate(box);
@@ -562,7 +587,7 @@ export class Shooter {
     });
     box.querySelectorAll('[data-t]').forEach((b) => b.addEventListener('click', () => {
       this.audio.click();
-      const i = Number(b.dataset.t), have = this.extras.map((x) => x.index);
+      const i = Number(b.dataset.t), have = this._sameCamera.map((x) => x.index);
       this._chooseExtras(have.includes(i) ? have.filter((k) => k !== i) : [...have, i]);
     }));
     box.querySelectorAll('[data-per]').forEach((b) => b.addEventListener('click', () => {
@@ -584,7 +609,7 @@ export class Shooter {
 
   _chooseExtras(list) {
     this.setExtras(list);
-    this.onWindowChoice?.('extra', this.extras.map((x) => x.index));
+    this.onWindowChoice?.('extra', this._sameCamera.map((x) => x.index));
   }
 
   _labelMulti() {
@@ -608,7 +633,7 @@ export class Shooter {
         b.setAttribute('aria-pressed', String(on));
         const label = `${t('target.n', { n: i + 1 })}`;
         b.setAttribute('aria-label', label);
-        b.disabled = off || i === this.targetIndex || (!on && !!this.targetOwner?.(i));
+        b.disabled = off || i === this.targetIndex || (!on && !!this.targetOwner?.(i)) || this.posts.some((x) => x.index === i);
       });
     }
   }
@@ -684,7 +709,7 @@ export class Shooter {
       }
       // Ja mērķis pazūd, READY paliek ar pēdējo H (toleranti).
     }
-    if (this.mode === 'auto' && (this.state === STATE.IDLE || this.state === STATE.READY)) this.extras.forEach((x) => x.calibrate(this.camera.markers));
+    if (this.mode === 'auto' && (this.state === STATE.IDLE || this.state === STATE.READY)) this.extras.forEach((x) => { const cam = this._cameraOf(x); if (cam.ready) x.calibrate(cam.markers); });
     if (this._calibJump > 0.001) this._calibJump *= 0.9;
     this._watchTarget();
 
@@ -692,12 +717,14 @@ export class Shooter {
     // Ārpus šaušanas dzinējs tikai mācās fonu un mēra gaismu.
     const frame = this._engineFrame();
     // Kamēr šablons nesakrīt ar mērķi, šāvienus neieskaita: punkti būtu nepareizi.
-    if (frame && !this._moveTo && (this.state === STATE.LIVE || this.state === STATE.ARMED)) this._processLaserFrame(frame);
+    const firing = this.state === STATE.LIVE || this.state === STATE.ARMED;
+    if (frame && !this._moveTo && firing) this._processLaserFrame(frame);
     else {
       this.engine.observe(frame, this._geometry);
-      this.extras.forEach((x) => x.engine.observe(x.H ? frame : null, { H: x.H, Hinv: x.Hinv, aspect: this._aspect }));
+      this.extras.forEach((x) => (x.camera && firing) || x.engine.observe(x.H ? (x.camera ? this._frameOf(x.camera) : frame) : null, { H: x.H, Hinv: x.Hinv, aspect: this._aspect }));
       if (frame && this.captureAround) this.around.captureBackground(frame, this._geometry);
     }
+    if (firing) this._processOtherCameras();
     this._updateLightHud();
     this._updateFpsWarning();
 
@@ -798,7 +825,8 @@ export class Shooter {
     const a = this.engine.laserMark, b = this.captureAround ? this.around.laserMark : null;
     return b && !(a?.t >= b.t) ? b : a;
   }
-  get present() { return this.engine.present || (!!this.captureAround && this.around.present) || this.extras.some((x) => x.engine.present); }
+  get present() { return this._presentHere || this.extras.some((x) => x.camera && x.engine.present); }
+  get _presentHere() { return this.engine.present || (!!this.captureAround && this.around.present) || this._sameCamera.some((x) => x.engine.present); }
 
   // Abi dzinēji dzīvo vienā ritmā: mērķa zonas un tās, kas skata pārējo kadru.
   _release() { this.engine.release(); this.around.release(); this.extras.forEach((x) => x.engine.release()); }
@@ -814,14 +842,14 @@ export class Shooter {
 
   // Dzinēji fonu mācās no jauna: citādi tikko atklātais laukums izskatītos pēc šāviena.
   refreshMasks() {
-    (this.neighbours?.() || [this]).filter((s) => s.camera === this.camera).forEach((s) => { s._resetEngines(); s._resetBackground(); s.render(); });
+    (this.neighbours?.() || [this]).filter((s) => s.camera === this.camera).forEach((s) => { s._resetEngines(); s._resetBackground(); s._relearn(); s.render(); });
     this._labelAround();
   }
 
   // Skats ir tikai tas, ko rāda: trāpījumus ārpus mērķa un izslēgtos laukumus tas nemaina.
   // Bez „Tvert ap mērķi” poga sākumā ir pelēka un paskaidro, kas tas ir; var ieslēgt vai turpināt bez.
   // Ar vairākiem mērķiem rāda visu kadru: pietuvinājums paslēptu pārējos.
-  get fullView() { return this.extras.length ? true : this.viewOwn ?? this.captureAround; }
+  get fullView() { return this._sameCamera.length ? true : this.viewOwn ?? this.captureAround; }
 
   // Mainot tveršanu, skats atgriežas pie noklusējuma.
   _resetView() {
@@ -859,8 +887,14 @@ export class Shooter {
   }
 
   // Ārējā zona fonu mācās no jauna, citādi vecs attēls izskatītos pēc šāviena.
+  // Testa režīmā dzinējs fonu pats no jauna nemācās, tāpēc pēc laukuma maiņas to uzņem uzreiz.
+  _relearn() {
+    if (this.state === STATE.ARMED) this._captureBackground();
+  }
+
   refreshAround() {
     this.around.reset(); this.around.resetBackground();
+    this._relearn();
     this._labelAround();
     this.render();
   }
@@ -921,7 +955,8 @@ export class Shooter {
   }
 
   // Laukumus velk tikai tad, kad nešauj: sērijas laikā tie nedrīkst mainīties.
-  get _editable() { return !!this.H && this.camera.ready && !this.isActive && this.state !== STATE.ARMED && this.state !== STATE.CALIBRATING; }
+  // Arī testa režīmā: tieši tad redz, kur laukumu vajag mainīt.
+  get _editable() { return !!this.H && this.camera.ready && !this.isActive && this.state !== STATE.CALIBRATING; }
 
   _eventPoint(e) {
     const rect = this.canvas.getBoundingClientRect();
@@ -1021,14 +1056,14 @@ export class Shooter {
     );
     const geometry = this._geometry;
     let event = null, on = null; // on: papildu mērķis, kurā trāpīts
-    if (!this.captureAround && !this.extras.length) event = this.engine.process(frame, geometry, now, tracing);
+    if (!this.captureAround && !this._sameCamera.length) event = this.engine.process(frame, geometry, now, tracing);
     else {
       // Viens punkts, kas pāriet no viena apgabala citā (mērķis, cits mērķis, apkārtne), nav jauns šāviens.
-      const before = this.present;
+      const before = this._presentHere;
       this.engine.present = before;
       event = this.engine.process(frame, geometry, now, tracing);
       let seen = !!this.engine.lastLaser?.detected;
-      for (const x of this.extras) {
+      for (const x of this._sameCamera) {
         if (seen || !x.H) { x.engine.present = false; continue; }
         x.engine.present = before;
         const found = x.engine.process(frame, { H: x.H, Hinv: x.Hinv, aspect: this._aspect }, now, tracing);
@@ -1042,7 +1077,7 @@ export class Shooter {
       }
       if (event?.type === 'hit') {
         const source = on?.engine || (this.engine.lastLaser?.detected ? this.engine : null);
-        [this.engine, ...this.extras.map((x) => x.engine)].forEach((e) => { if (e !== source) e.holdFrom(now); });
+        [this.engine, ...this._sameCamera.map((x) => x.engine)].forEach((e) => { if (e !== source) e.holdFrom(now); });
       }
     }
     if (event?.type === 'hit') {
@@ -1056,15 +1091,47 @@ export class Shooter {
     else if (event?.type === 'trace' && (this._traceTarget ?? null) === (on ? on.index + 1 : this.extras.length ? this.targetIndex + 1 : null)) this._appendTrace(event.u, event.v, now);
   }
 
+  // Mērķi ar savu kameru: katrai kamerai savs kadrs un savs „punkts vēl deg”. Šāvieni krājas tajā pašā sērijā.
+  _processOtherCameras() {
+    const now = performance.now();
+    const prep = this.state === STATE.ARMED;
+    for (const x of this.extras) {
+      if (!x.camera) continue;
+      const frame = x.H ? this._frameOf(x.camera) : null;
+      if (!frame) { x.engine.present = false; continue; }
+      const tracing = now <= this._traceWindowUntil && this._traceTarget === x.index + 1;
+      const event = x.engine.process(frame, { H: x.H, Hinv: x.Hinv, aspect: this._aspect }, now, tracing);
+      if (event?.type === 'hit') {
+        if (!this._falseHit(event.u, event.v, x.Hinv, x.ids, x.camera) && !this._otherLaser(frame, event, x.Hinv, x.camera)) this._registerShot(event.u, event.v, now, prep, false, x.index + 1);
+      } else if (event?.type === 'trace' && tracing) this._appendTrace(event.u, event.v, now);
+      // Pēdējais šāviens beidz sēriju: pārējās kameras vairs neskaita.
+      if (this.state !== STATE.LIVE && this.state !== STATE.ARMED) return;
+    }
+  }
+
+  get _camerasReady() { return this.cameras.every((c) => c.ready); }
+  _cameraOf(x) { return x.camera || this.camera; }
+  get _sameCamera() { return this.extras.filter((x) => !x.camera); }
+  // Visas šīs personas kameras.
+  get cameras() { return [...new Set([this.camera, ...this.extras.map((x) => this._cameraOf(x))])]; }
+  // Visi mērķi atrasti un visas kameras strādā.
+  get targetsFound() { return !!this.H && this.cameras.every((c) => c.ready) && this.extras.every((x) => !x.camera || !!x.H) && !this.targetProblem; }
+
+  _frameOf(camera) {
+    const { frameData, processCanvas } = camera;
+    if (!frameData || !camera.ready) return null;
+    return { image: frameData, width: processCanvas.width, height: processCanvas.height, gain: camera.exposureGain || 1 };
+  }
+
   // Kamerai kustoties, kodu malas izskatās pēc uzliesmojumiem. Tāpēc trāpījuma brīdī pārbauda,
   // vai mērķis tiešām ir tur, kur šablons, un vai gaisma nav uz paša koda.
-  _falseHit(u, v, Hinv = this.Hinv, ids = this.target.ids) {
-    if (this.mode !== 'auto' || !this.camera.markersNow) return false;
+  _falseHit(u, v, Hinv = this.Hinv, ids = this.target.ids, camera = this.camera) {
+    if (this.mode !== 'auto' || !camera.markersNow) return false;
     const model = markerModelCorners(TARGET_CONFIG);
     const squares = Object.values(model);
     const inside = squares.some((q) => u >= q[0].u && u <= q[2].u && v >= q[0].v && v <= q[2].v);
     if (inside) return true;
-        const seen = this.camera.markersNow().filter((m) => Object.values(ids).includes(m.id));
+        const seen = camera.markersNow().filter((m) => Object.values(ids).includes(m.id));
     if (seen.length < 2) return true;
     const cal = calibrationFromMarkers(seen, ids, TARGET_CONFIG);
     if (cal) return this._cornerShift(Hinv, cal.Hinv) > MOVE_LIMIT;
@@ -1135,7 +1202,8 @@ export class Shooter {
   _registerShot(u, v, now = performance.now(), prep = false, unsure = false, target = undefined) {
     // Sērija katrā mērķī: pilnā mērķī vairs neskaita.
     if (!prep && target && this.perTarget && this.shots.filter((s) => s.target === target).length >= this._perSeries) return;
-    const score = scoreOf(u, v, this.settings);
+    // Vingrinājums ar zonu lapu (this.sheet) punktus ņem no zonas, citādi no gredzeniem.
+    const score = this.sheet ? zoneAt(this.sheet, u, v)?.score || 0 : scoreOf(u, v, this.settings);
     const shot = { u, v, score, time: 0, trace: [{ u, v, t: 0 }] };
     if (unsure) shot.unsure = true; // pie zonu robežas: varēja būt blakus šāvēja
     if (target) shot.target = target; // kurā no personas mērķiem trāpīts
@@ -1298,8 +1366,8 @@ export class Shooter {
     this.modeBtn.disabled = active;
     this.aroundBtn.disabled = active;
     this.masksBtn.disabled = active;
-    const multi = [active, this.isActive, this.mode, this.targetIndex, this.multiShown, this.perTarget, this.extras.map((x) => x.index), TARGET_CONFIG.targets.map((_, i) => !!this.targetOwner?.(i))].join();
-    if (this._multiState !== multi) { this._multiState = multi; this._labelMulti(); this.viewBtn.classList.toggle('hidden', !!this.extras.length); }
+    const multi = [active, this.isActive, this.mode, this.targetIndex, this.multiShown, this.perTarget, this.extras.map((x) => x.index), Array.from({ length: PERSON_TARGETS }, (_, i) => !!this.targetOwner?.(i))].join();
+    if (this._multiState !== multi) { this._multiState = multi; this._labelMulti(); this.viewBtn.classList.toggle('hidden', !!this._sameCamera.length); }
     this._labelViewToggle();
     this._labelAround();
     this.root.querySelector('.locked-note').classList.toggle('hidden', !active);
@@ -1329,7 +1397,7 @@ export class Shooter {
   resume() {
     if (this.state !== STATE.PAUSED) return;
     if (this.blockedBy()) { toast('toast.blocked', 'warn', { name: this._label }); return; }
-    if (!this.camera.ready) { toast('toast.cameraFirst', 'warn', { name: this._label }); return; }
+    if (!this._camerasReady) { toast('toast.cameraFirst', 'warn', { name: this._label }); return; }
     const now = performance.now();
     const gap = now - (this._pausedAt || now);
     if (this._liveStartTime != null) this._liveStartTime += gap;
@@ -1359,7 +1427,7 @@ export class Shooter {
 
   // Kamera pazuda: sēriju aptur pauzē, lai rezultāti nepazūd; atskaiti atceļ.
   onCameraChange() {
-    if (this.camera.error) {
+    if (this.cameras.some((c) => c.error)) {
       if (this.state === STATE.LIVE) this.pause();
       else if (this.state === STATE.COUNTDOWN) this.stopEarly();
       else if (this.state === STATE.ARMED) this._toggleArm();
@@ -1399,7 +1467,7 @@ export class Shooter {
     this.audio.click();
     if (!this.H) { toast('toast.notCalibrated', 'warn', { name: this._label }); return; }
     if (this.isActive || this.state === STATE.DONE) return;
-    if (this.state !== STATE.ARMED && !this.camera.ready) return;
+    if (this.state !== STATE.ARMED && !this._camerasReady) return;
 
     if (this.state === STATE.ARMED) {
       this.state = STATE.READY;
@@ -1445,7 +1513,7 @@ export class Shooter {
     this.elTotal.textContent = sum.total;
     // Punkti kontekstā: „12 / 50”, tāpat kā dalībniekam un vēsturē.
     const of = Math.max(Number.isFinite(this.shotCount) ? this.shotCount : 0, n);
-    if (of) this.elTotal.dataset.max = ` / ${of * TARGET_CONFIG.rings}`; else delete this.elTotal.dataset.max;
+    if (of) this.elTotal.dataset.max = ` / ${of * (this.sheet ? zoneMax(this.sheet) : TARGET_CONFIG.rings)}`; else delete this.elTotal.dataset.max;
     this.elLast.textContent = n ? shots[n - 1].score : '—';
     this.elBest.textContent = n ? sum.best : '—';
     this.elAvg.textContent = n ? num(sum.average, 1) : '—';
@@ -1479,7 +1547,7 @@ export class Shooter {
   }
 
   startSolo() {
-    if (!this.camera.ready) { toast('toast.cameraFirst', 'warn', { name: this._label }); return; }
+    if (!this._camerasReady) { toast('toast.cameraFirst', 'warn', { name: this._label }); return; }
     if (!this.H) { toast('toast.notCalibrated', 'warn', { name: this._label }); return; }
     // Pēc „Pārtraukt” „Sākt” saglabā apturēto sēriju un sāk jaunu.
     if (this.halted) this.finishHalted();
@@ -1524,7 +1592,7 @@ export class Shooter {
   // Sagatavošana kopējai (sinhronai) atskaitei — sesija vada audio.
   armForGroupCountdown() {
     if (this.halted) this.finishHalted();
-    if (!this.camera.ready || this.blockedBy()) return false;
+    if (!this._camerasReady || this.blockedBy()) return false;
     if (this.state === STATE.DONE) this._resetSession();
     this._clearPrepShots(); // arī pēc „Beigt testu”: testa atzīmes sērijā neiet līdzi
     if (this.state === STATE.ARMED) {
@@ -1677,8 +1745,8 @@ export class Shooter {
   }
 
   // Krāsu šķiro tikai tad, ja kāds šajā kamerā ir izvēlējies savu lāzeru; citādi viss kā līdz šim.
-  _otherLaser(frame, event, Hinv) {
-    if (!(this.neighbours?.() || [this]).some((s) => s.camera === this.camera && s.laserOwn && s.laserOwn !== 'any')) return false;
+  _otherLaser(frame, event, Hinv, camera = this.camera) {
+    if (!(this.neighbours?.() || [this]).some((s) => s.cameras.includes(camera) && s.laserOwn && s.laserOwn !== 'any')) return false;
     const at = applyHomography(Hinv, event.u, event.v);
     return isOtherColour(frame.image, frame.width, frame.height, at.x, at.y, this.settings.colorMode);
   }
@@ -1740,7 +1808,10 @@ export class Shooter {
   // Attēla daļa, kas redzama uz audekla.
   _visible() {
     const d = this.viewDst, x = Math.max(0, d.x), y = Math.max(0, d.y);
-    return { x, y, w: Math.min(this.canvas.width, d.x + d.w) - x, h: Math.min(this.canvas.height, d.y + d.h) - y };
+    // Apakšā ir gaismas josla; rokturiem jāpaliek virs tās.
+    const bar = this.root.querySelector('.light-hud.show')?.offsetHeight || 0;
+    const bottom = this.canvas.height - bar * (this.canvas.width / (this.canvas.clientWidth || this.canvas.width));
+    return { x, y, w: Math.min(this.canvas.width, d.x + d.w) - x, h: Math.min(bottom, d.y + d.h) - y };
   }
 
   _containDst(src, frameAspect, W, Hh) {
@@ -1852,8 +1923,19 @@ export class Shooter {
   // Vairāki mērķi vienā kamerā: pārējo šāvēju daļa ir aptumšota.
   _drawZone(ctx) {
     const zone = this._zone();
-    // Visa kadra zonu bez maiņas iespējas nav ko zīmēt; šaušanas laikā kadru tas netērē.
-    if (!zone || (!this.zoneLimit && zone.x0 <= 0 && zone.y0 <= 0 && zone.x1 >= 1 && zone.y1 >= 1)) return;
+    if (!zone) return;
+    if (!this.zoneLimit && zone.x0 <= 0 && zone.y0 <= 0 && zone.x1 >= 1 && zone.y1 >= 1) {
+      // Viss kadrs: rāmis parāda, ka tver ap mērķi. Šaušanas laikā kadru tas netērē.
+      if (!this._editable || !this.fullView) return;
+      const v = this._visible(), k = 3 * (this.canvas.width / (this.canvas.clientWidth || this.canvas.width));
+      ctx.save();
+      ctx.strokeStyle = this._accentRGBA(0.9);
+      ctx.lineWidth = 2;
+      ctx.setLineDash([6, 6]);
+      ctx.strokeRect(v.x + k, v.y + k, v.w - 2 * k, v.h - 2 * k);
+      ctx.restore();
+      return;
+    }
     const shape = this._shape();
     const d = this.viewDst;
     ctx.save();
@@ -1943,7 +2025,7 @@ export class Shooter {
   // Papildu mērķi: rāmis un numurs.
   _drawExtraTargets(ctx) {
     const A = this._aspect, scale = this.canvas.width / (this.canvas.clientWidth || this.canvas.width);
-    for (const x of this.extras) {
+    for (const x of this._sameCamera) {
       if (!x.Hinv) continue;
       const quad = [[0, 0], [1, 0], [1, A], [0, A]].map(([u, v]) => this._normToCanvas(applyHomography(x.Hinv, u, v)));
       ctx.save();
@@ -1984,7 +2066,8 @@ export class Shooter {
     ctx.save();
     ctx.strokeStyle = this._accentRGBA(0.45);
     ctx.lineWidth = Math.max(1, this.canvas.width / 480);
-    for (let s = this.settings.rings; s >= 1; s--) {
+    if (this.sheet) strokeZones(ctx, this.sheet, (u, v) => this._unitToCanvas(u, v));
+    else for (let s = this.settings.rings; s >= 1; s--) {
       const rr = this.settings.ringStep * (this.settings.rings - s + 1);
       ctx.beginPath();
       for (let a = 0; a <= 48; a++) {
@@ -2114,10 +2197,10 @@ export class Shooter {
     const toPx = (u, v, shot) => this._unitToCanvas(u, v, shot);
     const live = this.state === STATE.LIVE || this.state === STATE.ARMED;
     if (this.prepShots.length) {
-      drawShotTraces(ctx, this.prepShots, toPx, { highlightIndex: -1, onlyLast: live });
+      drawShotTraces(ctx, this._tracesHere(this.prepShots), toPx, { highlightIndex: -1, onlyLast: live });
     }
     if (this.shots.length) {
-      drawShotTraces(ctx, this.shots, toPx, {
+      drawShotTraces(ctx, this._tracesHere(this.shots), toPx, {
         highlightIndex: this._highlightShot,
         onlyLast: live
       });
@@ -2131,6 +2214,7 @@ export class Shooter {
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     this.prepShots.forEach((shot, i) => {
+      if (!this._shownHere(shot)) return;
       const c = this._unitToCanvas(shot.u, shot.v, shot);
       ctx.beginPath();
       ctx.arc(c.x, c.y, dot, 0, Math.PI * 2);
@@ -2160,6 +2244,7 @@ export class Shooter {
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     this.shots.forEach((shot, i) => {
+      if (!this._shownHere(shot)) return;
       const c = this._unitToCanvas(shot.u, shot.v, shot);
       const miss = !shot.score;
       const r = miss ? dot * 1.2 : dot;
@@ -2204,7 +2289,7 @@ export class Shooter {
     this.stripEl.classList.add('hidden');
     // render() tiek saukts katrā kadrā; pārzīmē tikai tad, ja kaut kas mainījies.
     this._syncCanvasSize();
-    const key = [this.canvas.width, this.canvas.height, this.shots.length, this._highlightShot, this.showTraces, document.documentElement.lang].join('|');
+    const key = [this.canvas.width, this.canvas.height, this.shots.length, this._highlightShot, this.showTraces, document.documentElement.lang, this.sheet?.id].join('|');
     if (key === this._resultKey) return;
     if (!this._resultKey) this._renderCatalog();
     this._resultKey = key;
@@ -2212,7 +2297,9 @@ export class Shooter {
   }
 
   _drawResultTarget() {
+    const picture = this.sheet ? sheetImage(this.sheet, () => { this._resultKey = null; this.render(); }) : null;
     this._shotHitAreas = drawDigitalTarget(this.ctx, this.canvas, this.shots, this.settings, {
+      picture,
       showOrder: true,
       connect: true,
       showTotal: false,
@@ -2270,14 +2357,14 @@ export class Shooter {
   }
 
   _renderScore() {
-    putRaw(this.elShots, `${this.shots.length} / ${this.shotCount}`);
+    putRaw(this.elShots, `${this.shots.length} / ${Number.isFinite(this.shotCount) ? this.shotCount : '∞'}`);
     this._renderTotals(this.shots);
     this._renderStrip(this.shots, this.shotCount);
   }
 
   // Loga statuss: [teksta atslēga, veids, parametri]. Veids: '' | live | ok | warn | bad.
   _phaseNow() {
-    const n = this.shots.length, of = this.shotCount;
+    const n = this.shots.length, of = Number.isFinite(this.shotCount) ? this.shotCount : '∞';
     if (this.state === STATE.DONE) {
       const g = n >= 2 ? groupStats(this.shots, this.settings.calibrationWidthCm) : null;
       return g ? ['phase.doneGroup', 'ok', { mm: g.mm.toFixed(0) }] : ['phase.done', 'ok'];
