@@ -1,19 +1,19 @@
 {
- "updated": "2026-12-28T15:49:57Z",
+ "updated": "2026-12-28T16:27:05Z",
  "versions": {
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
   "publicUrl": "https://dryray.cadet-latvia.workers.dev",
-  "test": "0.55.0",
-  "testNote": "īsta kamera, gaida tavu pārbaudi",
+  "test": "0.61.0",
+  "testNote": "viss gaidošais vienā; gaida tavu pārbaudi",
   "testUrl": "https://dryray-tests.cadet-latvia.workers.dev",
   "deploying": []
  },
  "now": [
-  "0.61.0 (viss gaidošais, arī projektors un šīs lapas jaunais dizains) iziet pilno pārbaudi pirms testa vides."
+  "0.61.0 ir testa vidē un gaida tavu pārbaudi. Nākamajā versijā: 10 s atskaite tveršanas laukumam."
  ],
  "ask": [
-  "Pārbaudi 0.55.0 testa vidē (trāpījumi ap mērķi, zonas, vairāki mērķi, tuvināšana, lāzera krāsa, telefona kadru rādītājs) un pasaki, vai der.",
+  "Pārbaudi 0.61.0 testa vidē (saraksts sadaļā «Aprobācija») un pasaki, kas der un kas ne.",
   "Fiziskie testi: notiek; vēl jāpārbauda ar global shutter kameru un IR lāzeru (arī projektors)."
  ],
  "next": [
@@ -168,15 +168,16 @@
      ]
     },
     {
-     "s": "built",
+     "s": "test",
      "t": "Spoguļošana: kameras attēls apgriezts pa kreisi un pa labi",
      "d": "12-22",
-     "n": "Gaida uz testa vidi (tu atļāvi)",
+     "n": "Testa vidē 0.61.0; pārbaudīts tikai ar imitāciju",
      "id": "00-07",
-     "st": "queued",
+     "st": "approval",
      "facts": {
       "built": true,
-      "auto": true
+      "auto": true,
+      "test": true
      },
      "agent": "Claude",
      "ver": "0.55.1",
@@ -184,6 +185,10 @@
       [
        "2026-12-28T14:40:44Z",
        "queued"
+      ],
+      [
+       "2026-12-28T16:27:05Z",
+       "approval"
       ]
      ]
     },
@@ -709,17 +714,25 @@
      "id": "T-14",
      "t": "Tuvināšanas lodziņā izvēle «nemainīt loga izmēru, mainīt skatu»",
      "d": "12-28",
-     "st": "planned",
-     "facts": {},
+     "st": "approval",
+     "facts": {
+      "built": true,
+      "auto": true,
+      "test": true
+     },
      "agent": "Claude",
-     "n": "0.61.0, ja paspēj droši, citādi nākamajā versijā",
+     "n": "Testa vidē 0.61.0; pārbaudīts tikai ar imitāciju",
      "history": [
       [
        "2026-12-28T14:43:03Z",
        "planned"
+      ],
+      [
+       "2026-12-28T16:27:05Z",
+       "approval"
       ]
      ],
-     "s": "todo"
+     "s": "test"
     },
     {
      "id": "T-15",
@@ -1162,15 +1175,16 @@
    "goal": "Spēles, taktiskie un precizitātes uzdevumi, drukājami mērķi un animēti mērķi.",
    "items": [
     {
-     "s": "built",
+     "s": "test",
      "t": "Individuālie veidi un seši dueļi",
      "d": "12-25",
-     "n": "0.57.0; gaida uz testa vidi (tu atļāvi)",
+     "n": "Testa vidē 0.61.0; pārbaudīts tikai ar imitāciju",
      "id": "05-01",
-     "st": "queued",
+     "st": "approval",
      "facts": {
       "built": true,
-      "auto": true
+      "auto": true,
+      "test": true
      },
      "agent": "Claude",
      "ver": "0.57.0",
@@ -1178,19 +1192,24 @@
       [
        "2026-12-28T14:40:44Z",
        "queued"
+      ],
+      [
+       "2026-12-28T16:27:05Z",
+       "approval"
       ]
      ]
     },
     {
-     "s": "built",
+     "s": "test",
      "t": "Taktiskie vingrinājumi ar laiku un signālu",
      "d": "12-25",
-     "n": "0.57.0; gaida uz testa vidi (tu atļāvi)",
+     "n": "Testa vidē 0.61.0; pārbaudīts tikai ar imitāciju",
      "id": "05-02",
-     "st": "queued",
+     "st": "approval",
      "facts": {
       "built": true,
-      "auto": true
+      "auto": true,
+      "test": true
      },
      "agent": "Claude",
      "ver": "0.57.0",
@@ -1198,19 +1217,24 @@
       [
        "2026-12-28T14:40:44Z",
        "queued"
+      ],
+      [
+       "2026-12-28T16:27:05Z",
+       "approval"
       ]
      ]
     },
     {
-     "s": "built",
+     "s": "test",
      "t": "Jauni mērķi: silueti, ķīlnieks, galva, figūras ar cipariem, punkti 1–10, sektoru disks, vadības lapa",
      "d": "12-25",
-     "n": "0.57.0; gaida uz testa vidi (tu atļāvi)",
+     "n": "Testa vidē 0.61.0; pārbaudīts tikai ar imitāciju",
      "id": "05-03",
-     "st": "queued",
+     "st": "approval",
      "facts": {
       "built": true,
-      "auto": true
+      "auto": true,
+      "test": true
      },
      "agent": "Claude",
      "ver": "0.57.0",
@@ -1218,19 +1242,24 @@
       [
        "2026-12-28T14:40:44Z",
        "queued"
+      ],
+      [
+       "2026-12-28T16:27:05Z",
+       "approval"
       ]
      ]
     },
     {
-     "s": "built",
+     "s": "test",
      "t": "Mērķu bibliotēka, komplekti pa 4 ar logo, drukāšana pēc vingrinājuma",
      "d": "12-25",
-     "n": "0.57.0; gaida uz testa vidi (tu atļāvi)",
+     "n": "Testa vidē 0.61.0; pārbaudīts tikai ar imitāciju",
      "id": "05-04",
-     "st": "queued",
+     "st": "approval",
      "facts": {
       "built": true,
-      "auto": true
+      "auto": true,
+      "test": true
      },
      "agent": "Claude",
      "ver": "0.57.0",
@@ -1238,19 +1267,24 @@
       [
        "2026-12-28T14:40:44Z",
        "queued"
+      ],
+      [
+       "2026-12-28T16:27:05Z",
+       "approval"
       ]
      ]
     },
     {
-     "s": "built",
+     "s": "test",
      "t": "Vingrinājumi arī individuālajā profilā",
      "d": "12-25",
-     "n": "0.57.0; gaida uz testa vidi (tu atļāvi)",
+     "n": "Testa vidē 0.61.0; pārbaudīts tikai ar imitāciju",
      "id": "05-05",
-     "st": "queued",
+     "st": "approval",
      "facts": {
       "built": true,
-      "auto": true
+      "auto": true,
+      "test": true
      },
      "agent": "Claude",
      "ver": "0.57.0",
@@ -1258,6 +1292,10 @@
       [
        "2026-12-28T14:40:44Z",
        "queued"
+      ],
+      [
+       "2026-12-28T16:27:05Z",
+       "approval"
       ]
      ]
     },
@@ -1277,15 +1315,16 @@
      ]
     },
     {
-     "s": "built",
+     "s": "test",
      "t": "Projektora mērķis (duelējošais koks) jaunā logā, kalibrācija bez stūra kodiem",
      "d": "12-25",
-     "n": "Pilnais komplekts izturēts (1890), tikai imitēta kamera; ar īstu projektoru nav pārbaudīts",
+     "n": "Testa vidē 0.61.0; pārbaudīts tikai ar imitāciju",
      "id": "05-07",
-     "st": "queued",
+     "st": "approval",
      "facts": {
       "built": true,
-      "auto": true
+      "auto": true,
+      "test": true
      },
      "agent": "Claude",
      "ver": "0.59.0",
@@ -1293,6 +1332,10 @@
       [
        "2026-12-28T14:40:44Z",
        "queued"
+      ],
+      [
+       "2026-12-28T16:27:05Z",
+       "approval"
       ]
      ]
     },
@@ -1397,15 +1440,16 @@
      ]
     },
     {
-     "s": "built",
+     "s": "test",
      "t": "Līdz 12 mērķiem katrai personai, ar atšķirīgiem stūru kodiem",
      "d": "12-28",
-     "n": "0.56.0; gaida uz testa vidi (tu atļāvi)",
+     "n": "Testa vidē 0.61.0; pārbaudīts tikai ar imitāciju",
      "id": "06-06",
-     "st": "queued",
+     "st": "approval",
      "facts": {
       "built": true,
-      "auto": true
+      "auto": true,
+      "test": true
      },
      "agent": "Claude",
      "ver": "0.56.0",
@@ -1413,6 +1457,10 @@
       [
        "2026-12-28T14:40:44Z",
        "queued"
+      ],
+      [
+       "2026-12-28T16:27:05Z",
+       "approval"
       ]
      ]
     }
@@ -1440,15 +1488,16 @@
      ]
     },
     {
-     "s": "built",
+     "s": "test",
      "t": "Studio sāk būvēt jau tagad, paralēli pārējam",
      "d": "12-28",
-     "n": "0.60.0 zarā; gaida uz testa vidi (tu atļāvi)",
+     "n": "Testa vidē 0.61.0; pārbaudīts tikai ar imitāciju, uz papīra nē",
      "id": "07-02",
-     "st": "queued",
+     "st": "approval",
      "facts": {
       "built": true,
-      "auto": true
+      "auto": true,
+      "test": true
      },
      "agent": "Claude",
      "ver": "0.60.0",
@@ -1456,19 +1505,24 @@
       [
        "2026-12-28T14:40:44Z",
        "queued"
+      ],
+      [
+       "2026-12-28T16:27:05Z",
+       "approval"
       ]
      ]
     },
     {
-     "s": "built",
+     "s": "test",
      "t": "Pirmais Studio rīks: izvēlies mērķi un skaitu, sagatavo drukāšanai ar dažādiem stūru kodiem (nevis vienkārši «drukāt visu»)",
      "d": "12-28",
-     "n": "0.60.0 zarā; gaida uz testa vidi (tu atļāvi); izdruka uz papīra nav pārbaudīta",
+     "n": "Testa vidē 0.61.0; pārbaudīts tikai ar imitāciju, uz papīra nē",
      "id": "07-03",
-     "st": "queued",
+     "st": "approval",
      "facts": {
       "built": true,
-      "auto": true
+      "auto": true,
+      "test": true
      },
      "agent": "Claude",
      "ver": "0.60.0",
@@ -1476,19 +1530,24 @@
       [
        "2026-12-28T14:40:44Z",
        "queued"
+      ],
+      [
+       "2026-12-28T16:27:05Z",
+       "approval"
       ]
      ]
     },
     {
-     "s": "built",
+     "s": "test",
      "t": "Studio ir sava ieeja rīkā",
      "d": "12-28",
-     "n": "0.60.0 zarā; gaida uz testa vidi (tu atļāvi)",
+     "n": "Testa vidē 0.61.0; pārbaudīts tikai ar imitāciju, uz papīra nē",
      "id": "07-04",
-     "st": "queued",
+     "st": "approval",
      "facts": {
       "built": true,
-      "auto": true
+      "auto": true,
+      "test": true
      },
      "agent": "Claude",
      "ver": "0.60.0",
@@ -1496,19 +1555,24 @@
       [
        "2026-12-28T14:40:44Z",
        "queued"
+      ],
+      [
+       "2026-12-28T16:27:05Z",
+       "approval"
       ]
      ]
     },
     {
-     "s": "built",
+     "s": "test",
      "t": "Poga «drukāt visu bibliotēku»",
      "d": "12-28",
-     "n": "0.60.0 zarā; gaida uz testa vidi (tu atļāvi)",
+     "n": "Testa vidē 0.61.0; pārbaudīts tikai ar imitāciju, uz papīra nē",
      "id": "07-05",
-     "st": "queued",
+     "st": "approval",
      "facts": {
       "built": true,
-      "auto": true
+      "auto": true,
+      "test": true
      },
      "agent": "Claude",
      "ver": "0.60.0",
@@ -1516,19 +1580,24 @@
       [
        "2026-12-28T14:40:44Z",
        "queued"
+      ],
+      [
+       "2026-12-28T16:27:05Z",
+       "approval"
       ]
      ]
     },
     {
-     "s": "built",
+     "s": "test",
      "t": "Drukājot visu komplektu, var izvēlēties, cik mērķus ar atšķirīgiem kodiem drukāt (ne obligāti 12 no katra)",
      "d": "12-28",
-     "n": "0.60.0 zarā; gaida uz testa vidi (tu atļāvi)",
+     "n": "Testa vidē 0.61.0; pārbaudīts tikai ar imitāciju, uz papīra nē",
      "id": "07-06",
-     "st": "queued",
+     "st": "approval",
      "facts": {
       "built": true,
-      "auto": true
+      "auto": true,
+      "test": true
      },
      "agent": "Claude",
      "ver": "0.60.0",
@@ -1536,6 +1605,10 @@
       [
        "2026-12-28T14:40:44Z",
        "queued"
+      ],
+      [
+       "2026-12-28T16:27:05Z",
+       "approval"
       ]
      ]
     },
@@ -1937,15 +2010,16 @@
    "goal": "Attiecas uz visiem posmiem.",
    "items": [
     {
-     "s": "built",
+     "s": "test",
      "t": "Īsi «?» skaidrojumi pie izvēlēm visā rīkā (kā Dropbox)",
      "d": "12-28",
-     "n": "0.58.0; gaida uz testa vidi (tu atļāvi)",
+     "n": "Testa vidē 0.61.0; pārbaudīts tikai ar imitāciju",
      "id": "K-01",
-     "st": "queued",
+     "st": "approval",
      "facts": {
       "built": true,
-      "auto": true
+      "auto": true,
+      "test": true
      },
      "agent": "Claude",
      "ver": "0.58.0",
@@ -1953,6 +2027,10 @@
       [
        "2026-12-28T14:40:44Z",
        "queued"
+      ],
+      [
+       "2026-12-28T16:27:05Z",
+       "approval"
       ]
      ]
     },
@@ -2159,24 +2237,34 @@
      "id": "K-11",
      "t": "Progresa lapas dizains: īstais logo, visa ekrāna platums, teksts nepārklājas",
      "d": "12-28",
-     "st": "built",
+     "st": "approval",
      "facts": {
-      "built": true
+      "built": true,
+      "auto": true,
+      "test": true
      },
      "agent": "Claude",
-     "n": "Tava prasība 28.12.; vēl nav testa vidē",
+     "n": "Testa vidē 0.61.0; pārbaudīts tikai ar imitāciju",
      "history": [
       [
        "2026-12-28T14:52:09Z",
        "built"
+      ],
+      [
+       "2026-12-28T16:27:05Z",
+       "approval"
       ]
      ],
-     "s": "built"
+     "s": "test"
     }
    ]
   }
  ],
  "log": [
+  [
+   "12-28",
+   "0.61.0 testa vidē: apvienots viss gaidošais (0.55.1–0.60.0) un jaunā progresa lapa. Pārbaudīts tikai ar imitāciju, vēl neesi apstiprinājis, nav publicēts."
+  ],
   [
    "12-28",
    "Progresa lapa papildināta par projekta vadības centru; visas 103 agrākās prasības saglabātas. Testa vidē nonāks ar 0.61.0."
@@ -2225,15 +2313,7 @@
  "decide": [
   "Atlikts: Cenas, licences veids, juridiskā persona un rekvizīti"
  ],
- "queue": [
-  "0.61.0 Apvienotā testa versija: gaida pārbaudes",
-  "0.55.1 Spoguļattēls kameras skatā: gaida pārbaudes",
-  "0.56.0 Līdz 12 mērķiem vienai personai: gaida pārbaudes",
-  "0.57.0 Vingrinājumi, dueļi, mērķu bibliotēka: gaida pārbaudes",
-  "0.58.0 «?» skaidrojumi pie izvēlēm: gaida pārbaudes",
-  "0.59.0 Projektora mērķis: gaida citu apvienošanu",
-  "0.60.0 Studio mērķu sagatavošanas rīks: gaida pārbaudes"
- ],
+ "queue": [],
  "deploy": [
   {
    "id": "D1",
@@ -2243,13 +2323,13 @@
    "agent": "Claude",
    "branch": "claude/project-thread-r9jpnf",
    "pr": "https://github.com/cadet-tools/DrayRay/pull/34",
-   "checks": "pilnā pārbaude atkārtota ar 40 min limitu (līdz 20 min 123 grupas bez kļūdām); notiek",
+   "checks": "GitHub pilnais komplekts izturēts (imitācija)",
    "order": 1,
    "depends": "–",
-   "why": "Gaida GitHub pārbaudi",
-   "state": "checks",
-   "changed": "2026-12-28T15:49:57Z",
-   "done": false
+   "why": "Izvietots ar 0.61.0 (28.12. 18:26)",
+   "state": "ready",
+   "changed": "2026-12-28T16:27:05Z",
+   "done": true
   },
   {
    "id": "D2",
@@ -2259,13 +2339,13 @@
    "agent": "Claude",
    "branch": "claude/project-thread-r9jpnf",
    "pr": "",
-   "checks": "iekļauts 0.61.0",
+   "checks": "GitHub pilnais komplekts izturēts (imitācija)",
    "order": 1,
    "depends": "–",
-   "why": "Iekļauts apvienotajā 0.61.0, gaida tās pārbaudi",
-   "state": "checks",
-   "changed": "2026-12-28T15:49:57Z",
-   "done": false
+   "why": "Izvietots ar 0.61.0 (28.12. 18:26)",
+   "state": "ready",
+   "changed": "2026-12-28T16:27:05Z",
+   "done": true
   },
   {
    "id": "D3",
@@ -2275,13 +2355,13 @@
    "agent": "Claude",
    "branch": "claude/project-thread-7yngji",
    "pr": "",
-   "checks": "pilnais komplekts pirms pēdējās maiņas, pēc tam atlasītas grupas",
+   "checks": "GitHub pilnais komplekts izturēts (imitācija)",
    "order": 1,
    "depends": "D7 (mērķu kodi)",
-   "why": "Iekļauts apvienotajā 0.61.0, gaida tās pārbaudi",
-   "state": "checks",
-   "changed": "2026-12-28T15:49:57Z",
-   "done": false
+   "why": "Izvietots ar 0.61.0 (28.12. 18:26)",
+   "state": "ready",
+   "changed": "2026-12-28T16:27:05Z",
+   "done": true
   },
   {
    "id": "D4",
@@ -2291,13 +2371,13 @@
    "agent": "Claude",
    "branch": "claude/project-thread-b66q7r-taktiskie",
    "pr": "https://github.com/cadet-tools/DrayRay/pull/29",
-   "checks": "2119 izturētas, 4 grupas laboja un atkārtoja",
+   "checks": "GitHub pilnais komplekts izturēts (imitācija)",
    "order": 1,
    "depends": "–",
-   "why": "Iekļauts apvienotajā 0.61.0, gaida tās pārbaudi",
-   "state": "checks",
-   "changed": "2026-12-28T15:49:57Z",
-   "done": false
+   "why": "Izvietots ar 0.61.0 (28.12. 18:26)",
+   "state": "ready",
+   "changed": "2026-12-28T16:27:05Z",
+   "done": true
   },
   {
    "id": "D5",
@@ -2307,13 +2387,13 @@
    "agent": "Claude",
    "branch": "claude/project-thread-x3bogc",
    "pr": "",
-   "checks": "izturētas savā zarā",
+   "checks": "GitHub pilnais komplekts izturēts (imitācija)",
    "order": 1,
    "depends": "–",
-   "why": "Iekļauts apvienotajā 0.61.0, gaida tās pārbaudi",
-   "state": "checks",
-   "changed": "2026-12-28T15:49:57Z",
-   "done": false
+   "why": "Izvietots ar 0.61.0 (28.12. 18:26)",
+   "state": "ready",
+   "changed": "2026-12-28T16:27:05Z",
+   "done": true
   },
   {
    "id": "D6",
@@ -2323,13 +2403,13 @@
    "agent": "Claude",
    "branch": "claude/project-thread-rw393s",
    "pr": "",
-   "checks": "pilnais komplekts izturēts (1890); skats telefonā un datorā nav apskatīts",
+   "checks": "GitHub pilnais komplekts izturēts (imitācija)",
    "order": 2,
    "depends": "D1",
-   "why": "Iekļauts apvienotajā 0.61.0, gaida tās pārbaudi",
-   "state": "merge",
-   "changed": "2026-12-28T15:49:57Z",
-   "done": false
+   "why": "Izvietots ar 0.61.0 (28.12. 18:26)",
+   "state": "ready",
+   "changed": "2026-12-28T16:27:05Z",
+   "done": true
   },
   {
    "id": "D7",
@@ -2339,13 +2419,13 @@
    "agent": "Claude",
    "branch": "claude/project-thread-pm6k14",
    "pr": "",
-   "checks": "izturētas; pēc pēdējās apvienošanas tikai atlasītas grupas",
+   "checks": "GitHub pilnais komplekts izturēts (imitācija)",
    "order": 1,
    "depends": "–",
-   "why": "Iekļauts apvienotajā 0.61.0, gaida tās pārbaudi",
-   "state": "checks",
-   "changed": "2026-12-28T15:49:57Z",
-   "done": false
+   "why": "Izvietots ar 0.61.0 (28.12. 18:26)",
+   "state": "ready",
+   "changed": "2026-12-28T16:27:05Z",
+   "done": true
   }
  ],
  "work": [
@@ -2359,9 +2439,9 @@
    "pr": "https://github.com/cadet-tools/DrayRay/pull/34",
    "ver": "0.61.0",
    "started": "2026-12-27",
-   "last": "2026-12-28T14:21:37+00:00",
-   "status": "testing",
-   "blockers": "Gaida pilno pārbaudi",
+   "last": "2026-12-28T16:27:05Z",
+   "status": "approval",
+   "blockers": "Gaida tavu pārbaudi",
    "resume": "",
    "items": []
   },
@@ -2375,8 +2455,8 @@
    "pr": "",
    "ver": "–",
    "started": "2026-12-28",
-   "last": "2026-12-28T14:26:51+00:00",
-   "status": "doing",
+   "last": "2026-12-28T16:27:05Z",
+   "status": "approval",
    "blockers": "",
    "resume": "",
    "items": []
@@ -2409,9 +2489,9 @@
    "pr": "",
    "ver": "0.56.0",
    "started": "2026-12-28",
-   "last": "2026-12-28T14:29:31+00:00",
-   "status": "queued",
-   "blockers": "Nav pārbaudīts ar īstām kamerām",
+   "last": "2026-12-28T16:27:05Z",
+   "status": "approval",
+   "blockers": "Gaida tavu pārbaudi",
    "resume": "",
    "items": [
     "06-06"
@@ -2427,9 +2507,9 @@
    "pr": "",
    "ver": "0.60.0",
    "started": "2026-12-28",
-   "last": "2026-12-28T14:27:02+00:00",
-   "status": "queued",
-   "blockers": "Druka uz papīra nav pārbaudīta; kamera atpazīst 1.–4. komplektu",
+   "last": "2026-12-28T16:27:05Z",
+   "status": "approval",
+   "blockers": "Gaida tavu pārbaudi",
    "resume": "",
    "items": [
     "07-02",
@@ -2449,9 +2529,9 @@
    "pr": "",
    "ver": "0.57.0",
    "started": "2026-12-25",
-   "last": "2026-12-28T14:21:31+00:00",
-   "status": "queued",
-   "blockers": "Vadītāja nodarbībā vingrinājumu vēl nav",
+   "last": "2026-12-28T16:27:05Z",
+   "status": "approval",
+   "blockers": "Gaida tavu pārbaudi",
    "resume": "",
    "items": [
     "05-01",
@@ -2471,9 +2551,9 @@
    "pr": "",
    "ver": "0.58.0",
    "started": "2026-12-28",
-   "last": "2026-12-28T14:23:26+00:00",
-   "status": "queued",
-   "blockers": "",
+   "last": "2026-12-28T16:27:05Z",
+   "status": "approval",
+   "blockers": "Gaida tavu pārbaudi",
    "resume": "",
    "items": [
     "K-01"
@@ -2489,9 +2569,9 @@
    "pr": "",
    "ver": "0.59.0",
    "started": "2026-12-25",
-   "last": "2026-12-28T14:43:03Z",
-   "status": "queued",
-   "blockers": "Ar īstu projektoru nav pārbaudīts",
+   "last": "2026-12-28T16:27:05Z",
+   "status": "approval",
+   "blockers": "Gaida tavu pārbaudi",
    "resume": "",
    "items": [
     "05-07"
@@ -2632,6 +2712,95 @@
   }
  ],
  "approvals": [
+  {
+   "id": "A2",
+   "ver": "0.61.0",
+   "deployed": "2026-12-28T16:26:00Z",
+   "items": [
+    "00-07",
+    "05-01",
+    "05-02",
+    "05-03",
+    "05-04",
+    "05-05",
+    "05-07",
+    "06-06",
+    "07-02",
+    "07-03",
+    "07-04",
+    "07-05",
+    "07-06",
+    "K-01",
+    "K-11",
+    "T-14"
+   ],
+   "fixes": "Spoguļošana, „?”, vairākas kameras, vingrinājumi un mērķu bibliotēka, Studio, projektora mērķis, tuvināšanas izvēle, progresa lapas dizains",
+   "retests": "Zonas rokturi un rāmis, laukumi testa režīmā, „?” pārklāšanās. 0.55.0 neizpildītās pārbaudes arī pārbaudi šeit.",
+   "how": "Atver testa vidi un ej cauri sarakstam ar īstu kameru un lāzeru.",
+   "decision": "",
+   "bugs": [],
+   "links": [
+    [
+     "Testa vide",
+     "https://dryray-tests.cadet-latvia.workers.dev"
+    ],
+    [
+     "PR 34",
+     "https://github.com/cadet-tools/DrayRay/pull/34"
+    ],
+    [
+     "Progresa lapa",
+     "https://dryray-tests.cadet-latvia.workers.dev/progress/"
+    ]
+   ],
+   "checks": [
+    {
+     "t": "Kameras skata spoguļošana",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "t": "Tuvināšana ar «nemainīt loga izmēru»",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "t": "Zonas rokturi un laukumi testa režīmā",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "t": "«?» skaidrojumi",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "t": "Vairākas kameras vienai personai, līdz 12 mērķiem",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "t": "Vingrinājumi, dueļi un mērķu bibliotēka",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "t": "Studio: mērķu sagatavošana un druka uz papīra",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "t": "Projektora mērķis ar īstu projektoru",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "t": "Progresa lapa telefonā un datorā",
+     "result": "none",
+     "note": ""
+    }
+   ]
+  },
   {
    "id": "A1",
    "ver": "0.55.0",
@@ -3208,6 +3377,18 @@
  ],
  "releases": [
   {
+   "v": "0.61.0",
+   "date": "2026-12-28",
+   "summary": "Apvienots 0.55.1–0.60.0: tveršana, spoguļošana, „?”, vairākas kameras, vingrinājumi un bibliotēka, Studio, projektora mērķis, progresa lapa",
+   "agent": "Claude",
+   "commit": "1330c8a",
+   "pr": "https://github.com/cadet-tools/DrayRay/pull/34",
+   "checks": "GitHub pilnais komplekts izturēts (imitēta kamera)",
+   "env": "Testa vidē",
+   "approbation": "Nav pārbaudīts",
+   "published": false
+  },
+  {
    "v": "0.60.0",
    "date": "2026-12-28",
    "summary": "DRYRAY Studio (poga augšējā joslā un izvēlnē): mērķu sagatavošana. Izvēlas mērķi (9 lapas) un daudzumu, vairākus mērķus vienā drukā, sākuma numuru; priekšskatījums un druka. Viena mērķa līdz 12 gabaliem; poga „Drukāt visu bibliotēku” ar izvēli, cik no katra.",
@@ -3215,7 +3396,7 @@
    "commit": "f0d7d24",
    "pr": "",
    "checks": "Nav pierakstīts atsevišķi",
-   "env": "Zarā, nav testa vidē",
+   "env": "Testa vidē (kā daļa no 0.61.0)",
    "approbation": "Nav pierakstīta",
    "published": false
   },
@@ -3227,7 +3408,7 @@
    "commit": "65233e7",
    "pr": "",
    "checks": "Pilnais komplekts izturēts (imitēta kamera)",
-   "env": "Zarā, nav testa vidē",
+   "env": "Testa vidē (kā daļa no 0.61.0)",
    "approbation": "Nav pierakstīta",
    "published": false
   },
@@ -3239,7 +3420,7 @@
    "commit": "9a72dba",
    "pr": "",
    "checks": "Nav pierakstīts atsevišķi",
-   "env": "Zarā, nav testa vidē",
+   "env": "Testa vidē (kā daļa no 0.61.0)",
    "approbation": "Nav pierakstīta",
    "published": false
   },
@@ -3251,7 +3432,7 @@
    "commit": "102f33a",
    "pr": "",
    "checks": "Nav pierakstīts atsevišķi",
-   "env": "Zarā, nav testa vidē",
+   "env": "Testa vidē (kā daļa no 0.61.0)",
    "approbation": "Nav pierakstīta",
    "published": false
   },
@@ -3263,7 +3444,7 @@
    "commit": "a531c81",
    "pr": "",
    "checks": "Nav pierakstīts atsevišķi",
-   "env": "Zarā, nav testa vidē",
+   "env": "Testa vidē (kā daļa no 0.61.0)",
    "approbation": "Nav pierakstīta",
    "published": false
   },
@@ -3275,7 +3456,7 @@
    "commit": "d27424a",
    "pr": "",
    "checks": "Nav pierakstīts atsevišķi",
-   "env": "Zarā, nav testa vidē",
+   "env": "Testa vidē (kā daļa no 0.61.0)",
    "approbation": "Nav pierakstīta",
    "published": false
   },
