@@ -1808,7 +1808,10 @@ export class Shooter {
   // Attēla daļa, kas redzama uz audekla.
   _visible() {
     const d = this.viewDst, x = Math.max(0, d.x), y = Math.max(0, d.y);
-    return { x, y, w: Math.min(this.canvas.width, d.x + d.w) - x, h: Math.min(this.canvas.height, d.y + d.h) - y };
+    // Apakšā ir gaismas josla; rokturiem jāpaliek virs tās.
+    const bar = this.root.querySelector('.light-hud.show')?.offsetHeight || 0;
+    const bottom = this.canvas.height - bar * (this.canvas.width / (this.canvas.clientWidth || this.canvas.width));
+    return { x, y, w: Math.min(this.canvas.width, d.x + d.w) - x, h: Math.min(bottom, d.y + d.h) - y };
   }
 
   _containDst(src, frameAspect, W, Hh) {
@@ -1920,8 +1923,19 @@ export class Shooter {
   // Vairāki mērķi vienā kamerā: pārējo šāvēju daļa ir aptumšota.
   _drawZone(ctx) {
     const zone = this._zone();
-    // Visa kadra zonu bez maiņas iespējas nav ko zīmēt; šaušanas laikā kadru tas netērē.
-    if (!zone || (!this.zoneLimit && zone.x0 <= 0 && zone.y0 <= 0 && zone.x1 >= 1 && zone.y1 >= 1)) return;
+    if (!zone) return;
+    if (!this.zoneLimit && zone.x0 <= 0 && zone.y0 <= 0 && zone.x1 >= 1 && zone.y1 >= 1) {
+      // Viss kadrs: rāmis parāda, ka tver ap mērķi. Šaušanas laikā kadru tas netērē.
+      if (!this._editable || !this.fullView) return;
+      const v = this._visible(), k = 3 * (this.canvas.width / (this.canvas.clientWidth || this.canvas.width));
+      ctx.save();
+      ctx.strokeStyle = this._accentRGBA(0.9);
+      ctx.lineWidth = 2;
+      ctx.setLineDash([6, 6]);
+      ctx.strokeRect(v.x + k, v.y + k, v.w - 2 * k, v.h - 2 * k);
+      ctx.restore();
+      return;
+    }
     const shape = this._shape();
     const d = this.viewDst;
     ctx.save();

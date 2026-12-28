@@ -8,6 +8,7 @@ Testa vides apkopojums pēc Jāņa prasības; nav publicēts. Vienā versijā ap
 
 - Tuvināšanas lodziņā „Nemainīt loga izmēru, mainīt skatu”: „Loga lielums” tad palielina skatu logā, un to pārbīda ar peli.
 - Izslēgtos laukumus un tveršanas zonu var mainīt un noņemt arī testa režīmā.
+- Lupas poga vairs neaizsedz zonas stūra rokturi; tveršanas laukam rāmis redzams arī vienam dalībniekam.
 
 ## [0.60.0] – 2026-12-28
 
