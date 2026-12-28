@@ -1,6 +1,6 @@
 # DRYRAY progress un plāns
 
-Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-28T13:41:42Z.
+Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-28T13:43:47Z.
 
 Publiskā vide: 0.49.2 (demonstrācija ar imitētu kameru). Testa vide: 0.52.0 (īsta kamera, gaida tavu pārbaudi).
 
@@ -8,7 +8,6 @@ Publiskā vide: 0.49.2 (demonstrācija ar imitētu kameru). Testa vide: 0.52.0 (
 
 ## Gaida Jāņa lēmumu
 
-- Vai likt testa vidē 0.55.0 (tuvināšana logā, sava lāzera krāsa, telefona kadru rādītājs)?
 - Vai vajag publisku versiju ar īstu kameru? Tagad publiski ir demonstrācija ar imitētu kameru.
 - Vēlāk (04. posms): Google pieslēgšanās klienta izveide tavā kontā.
 - Vēlāk (10. un 12. posms): cenas, licences veids, juridiskā persona un rekvizīti.
@@ -22,7 +21,7 @@ Publiskā vide: 0.49.2 (demonstrācija ar imitētu kameru). Testa vide: 0.52.0 (
 ## Tagad notiek
 
 - Paralēli notiek: «?» skaidrojumi, vingrinājumu un mērķu bibliotēkas pārnešana, projektors, Studio, vairākas kameras.
-- Šīs lapas ielikšana testa vidē.
+- 0.55.0 un šī lapa tiek liktas testa vidē (tu atļāvi).
 
 ## Nākamais
 
@@ -70,9 +69,9 @@ Publiskā vide: 0.49.2 (demonstrācija ar imitētu kameru). Testa vide: 0.52.0 (
 - [testa vidē] Poga «pietuvināt mērķi / pilns skats» (0.51.0) (12-28)
 - [testa vidē] Tveršanas iespējas arī individuālajā treniņā (0.51.0–0.52.0) (12-28)
 - [testa vidē] Vienai personai vairāki mērķi vienas kameras attēlā; sērija kopīga vai katrā mērķī (0.52.0) (12-28)
-- [uzbūvēts, nav testa vidē] Tuvināšana mērķa logā (0.55.0) (12-28) · 0.55.0 gatava; testa vidē ar tavu «jā»
-- [uzbūvēts, nav testa vidē] Katram dalībniekam sava lāzera krāsa un savs netveršanas lauks; vēlāk IR filtri un citas kameras (12-28) · 0.55.0 gatava; testa vidē ar tavu «jā»
-- [uzbūvēts, nav testa vidē] Telefona kadru skaita rādītājs un brīdinājums (12-28) · 0.55.0 gatava; testa vidē ar tavu «jā»
+- [uzbūvēts, nav testa vidē] Tuvināšana mērķa logā (0.55.0) (12-28) · Atļauts likt testa vidē; notiek izvietošana
+- [uzbūvēts, nav testa vidē] Katram dalībniekam sava lāzera krāsa un savs netveršanas lauks; vēlāk IR filtri un citas kameras (12-28) · Atļauts likt testa vidē; notiek izvietošana
+- [uzbūvēts, nav testa vidē] Telefona kadru skaita rādītājs un brīdinājums (12-28) · Atļauts likt testa vidē; notiek izvietošana
 - [vēl jādara] Telefons īsi glabā trāpījumus, līdz dators apstiprina (12-28) · Atrasts: ar maz kadriem īsi uzliesmojumi nepienāk (25 no 30 pazuda)
 
 ## 03 · Savienojums, dalībnieku telefoni un nodarbības gaita
