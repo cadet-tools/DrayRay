@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="lv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>DRYRAY · izstrādes progress un plāns</title>
+<style>
+:root{color-scheme:dark;--bg:#0a0d0e;--s:#111617;--s2:#1a2122;--l:#2c3638;--ink:#f3f4f0;--mut:#a9b3b0;--brand:#e10600;
+--ok:#35c486;--pub:#2e9e73;--test:#ffb020;--built:#b48cff;--doing:#4ea8ff;--ask:#ff6257;--todo:#56646a;--later:#3a4447}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,"Segoe UI",Arial,sans-serif;overflow-wrap:anywhere}
+main{max-width:1100px;margin:0 auto;padding:16px}
+h1,h2,h3{font-family:Oswald,"Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:.02em;margin:0;line-height:1.15}
+h1{font-size:clamp(24px,5vw,34px);border-left:6px solid var(--brand);padding-left:12px}
+h2{font-size:20px;margin:28px 0 10px}
+p{margin:6px 0}small,.mut{color:var(--mut)}a{color:var(--ink)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
+.tile,.box,details.ph{background:var(--s);border:1px solid var(--l);border-radius:12px}
+.tile{padding:12px 14px}.tile b{display:block;font:600 30px/1.2 Oswald,"Arial Narrow",sans-serif}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px}
+.box{padding:12px 14px}.box h2{margin:0 0 8px;font-size:17px}.box ul,.box ol{margin:0;padding-left:20px}.box li{margin:5px 0}
+.box.ask{border-color:var(--ask)}
+.tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}
+button,input{font:inherit;color:inherit;background:var(--s2);border:1px solid var(--l);border-radius:9px;padding:7px 11px;min-height:38px}
+button{cursor:pointer}button[aria-pressed=true]{border-color:var(--ink);background:#2c3638}
+input{flex:1 1 180px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:var(--c)}
+details.ph{margin-bottom:8px}
+summary{cursor:pointer;padding:12px 14px;list-style:none;display:grid;grid-template-columns:48px 1fr auto;gap:4px 10px;align-items:center}
+summary::-webkit-details-marker{display:none}
+.num{font:600 20px Oswald,"Arial Narrow",sans-serif;color:var(--brand);grid-row:span 2}
+.pct{font:600 20px Oswald,"Arial Narrow",sans-serif;grid-row:span 2;text-align:right}
+.pct::after{content:" ▾";color:var(--mut);font-size:14px}details[open] .pct::after{content:" ▴"}
+.bar{display:flex;height:8px;border-radius:6px;overflow:hidden;background:var(--s2)}.bar i{background:var(--c)}
+ul.items{list-style:none;margin:0;padding:0 14px 12px}
+ul.items li{display:grid;grid-template-columns:150px 1fr;gap:4px 12px;padding:9px 0;border-top:1px solid var(--l)}
+.st{font-size:13px;font-weight:600;white-space:nowrap}
+@media(max-width:560px){ul.items li{grid-template-columns:1fr}summary{grid-template-columns:36px 1fr auto}}
+#log li{margin:6px 0}
+footer{margin:28px 0 10px;color:var(--mut);font-size:13px}
+</style>
+</head>
+<body>
+<main>
+<h1>DRYRAY · izstrādes progress un plāns</h1>
+<p class="mut" id="when"></p>
+<div class="tiles" id="tiles"></div>
+<div class="cols" style="margin-top:10px">
+<section class="box ask"><h2>Gaida no tevis</h2><ul id="ask"></ul></section>
+<section class="box"><h2>Tagad notiek</h2><ul id="now"></ul></section>
+<section class="box"><h2>Nākamais pēc kārtas</h2><ol id="next"></ol></section>
+</div>
+<h2>Plāns un visas idejas</h2>
+<div class="tools" id="views"><button data-v="phase" aria-pressed="true">Pa posmiem</button><button data-v="date" aria-pressed="false">Pa datumiem</button><button id="all">Atvērt / aizvērt visu</button><input id="q" type="search" placeholder="Meklēt ideju…" aria-label="Meklēt"></div>
+<div class="tools" id="filters"></div>
+<div id="plan"></div>
+<h2>Kas noticis</h2>
+<section class="box"><ul id="log"></ul></section>
+<footer id="foot"></footer>
+</main>
+<script src="page.js"></script>
+</body>
+</html>
