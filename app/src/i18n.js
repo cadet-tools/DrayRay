@@ -539,6 +539,7 @@ const TEXTS = {
   'zoom.image': ['Kameras tuvinājums', 'Camera zoom'],
   'zoom.fill': ['Attēls pa visu logu', 'Fill the whole window'],
   'zoom.mirror': ['Spoguļattēls', 'Mirror the picture'],
+  'zoom.keep': ['Nemainīt loga izmēru, mainīt skatu', 'Keep the window size, change the view'],
   'zoom.size': ['Loga lielums', 'Window size'],
   'zoom.hint': ['Peles ritenītis tuvina, velkot attēlu var pārbīdīt. Trāpījumu uztveršanu tas nemaina.', 'The mouse wheel zooms and dragging moves the picture. Hit detection is not affected.'],
   'zoom.done': ['Gatavs', 'Done'],

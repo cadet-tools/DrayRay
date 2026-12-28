@@ -6,6 +6,9 @@ Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](
 
 Testa vides apkopojums pēc Jāņa prasības; nav publicēts. Vienā versijā apvienots 0.55.1–0.58.0 un 0.60.0.
 
+- Tuvināšanas lodziņā „Nemainīt loga izmēru, mainīt skatu”: „Loga lielums” tad palielina skatu logā, un to pārbīda ar peli.
+- Izslēgtos laukumus un tveršanas zonu var mainīt un noņemt arī testa režīmā.
+
 ## [0.60.0] – 2026-12-28
 
 Nav publicēta un nav testa vidē. Pārbaudīts tikai ar imitētu kameru; neviena lapa nav izdrukāta uz papīra.

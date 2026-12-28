@@ -340,7 +340,7 @@ export class Session {
   // „Loga lielums”: rindai un kolonnai, kurā logs atrodas, dod lielāku daļu no režģa.
   _sizeWindows() {
     const grid = el('shooterGrid');
-    const sizes = this.shooters.map((s) => s.zoom.size);
+    const sizes = this.shooters.map((s) => (s.zoom.keep ? 1 : s.zoom.size));
     const key = sizes.join();
     if (key === this._sizes) return;
     this._sizes = key;

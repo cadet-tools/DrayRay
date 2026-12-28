@@ -842,7 +842,7 @@ export class Shooter {
 
   // Dzinēji fonu mācās no jauna: citādi tikko atklātais laukums izskatītos pēc šāviena.
   refreshMasks() {
-    (this.neighbours?.() || [this]).filter((s) => s.camera === this.camera).forEach((s) => { s._resetEngines(); s._resetBackground(); s.render(); });
+    (this.neighbours?.() || [this]).filter((s) => s.camera === this.camera).forEach((s) => { s._resetEngines(); s._resetBackground(); s._relearn(); s.render(); });
     this._labelAround();
   }
 
@@ -887,8 +887,14 @@ export class Shooter {
   }
 
   // Ārējā zona fonu mācās no jauna, citādi vecs attēls izskatītos pēc šāviena.
+  // Testa režīmā dzinējs fonu pats no jauna nemācās, tāpēc pēc laukuma maiņas to uzņem uzreiz.
+  _relearn() {
+    if (this.state === STATE.ARMED) this._captureBackground();
+  }
+
   refreshAround() {
     this.around.reset(); this.around.resetBackground();
+    this._relearn();
     this._labelAround();
     this.render();
   }
@@ -949,7 +955,8 @@ export class Shooter {
   }
 
   // Laukumus velk tikai tad, kad nešauj: sērijas laikā tie nedrīkst mainīties.
-  get _editable() { return !!this.H && this.camera.ready && !this.isActive && this.state !== STATE.ARMED && this.state !== STATE.CALIBRATING; }
+  // Arī testa režīmā: tieši tad redz, kur laukumu vajag mainīt.
+  get _editable() { return !!this.H && this.camera.ready && !this.isActive && this.state !== STATE.CALIBRATING; }
 
   _eventPoint(e) {
     const rect = this.canvas.getBoundingClientRect();
