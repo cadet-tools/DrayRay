@@ -508,5 +508,9 @@ Stāvoklis **2026-12-28**. „Zarā” nozīmē: kods ir GitHub zarā, publiskaj
 
 | Prasība | Statuss |
 |---|---|
-| Uz lielā laukuma var izlikt citu kameru; laukums sadalās tik daļās, cik kameru; viens logs var rādīt abus izvēlētos mērķus | Uzbūvēts 0.62.0 (individuālais režīms), pārbaudīts ar imitētām kamerām; nav testa vidē |
-| Rokturis paneļa platuma maiņai, kā RouteMaster | Uzbūvēts 0.62.0 (individuālais treniņš datorā); nav testa vidē |
+| Uz lielā laukuma var izlikt citu kameru; laukums sadalās tik daļās, cik kameru; viens logs var rādīt abus izvēlētos mērķus | Uzbūvēts 0.62.0 (individuālais režīms), pārbaudīts ar imitētām kamerām; tiek likts testa vidē, Jānis vēl nav aprobējis |
+| Rokturis paneļa platuma maiņai, kā RouteMaster | Uzbūvēts 0.62.0 (individuālais treniņš datorā); tiek likts testa vidē |
+| Mainīt izmērus logiem arī starp tiem | Uzbūvēts 0.62.0 (rokturi starp kameru logiem datorā), pārbaudīts ar imitāciju |
+| „Pievienot kameru” arī uz lielā laukuma | Uzbūvēts 0.62.0, pārbaudīts ar imitāciju |
+| Vismaz 10 logus var salikt | Uzbūvēts 0.62.0 (līdz 12 logiem, katram sava kamera); daudzas īstas kameras reizē nav pārbaudītas |
+| Laist 0.62.0 testa vidē | Jāņa apstiprināts 28.12.2026. |
