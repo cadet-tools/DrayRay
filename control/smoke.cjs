@@ -1,9 +1,75 @@
-// Pārbauda izvietoto paneli: bez frāzes neko nerāda, ar frāzi atveras sākuma ekrāns un sadaļas.
+// Pārbauda izvietoto paneli: bez frāzes neko nerāda; ar frāzi atveras visas sadaļas datorā un telefonā; ja glabātuve
+// ir pieslēgta, izdara pilnu saglabāšanas un nolasīšanas ciklu ar testa datiem (versija 0.0.0, ne īstajām).
+const fs = require('fs');
+const path = require('path');
 const { chromium } = require('playwright');
 const site = process.argv[2];
+const must = (ok, what) => { if (!ok) throw new Error(what); };
+// Pilns cikls caur īsto saskarni un īsto serveri. Testa versiju 0.0.0 pievieno tikai pārlūkā; īstos rezultātus neaiztiek.
+async function cycle(browser, page) {
+  const data = JSON.parse(fs.readFileSync(path.join(__dirname, '../progress/data.json'), 'utf8'));
+  data.updated = '2999-01-01T00:00:00Z';
+  data.approvals.unshift({ id: 'A0', ver: '0.0.0', deployed: '', items: [], fixes: '', retests: '', how: 'Automātiskā pārbaude', decision: '', bugs: [], links: [], table: '', checks: [{ id: 'AP-00', t: 'Paneļa automātiskā pārbaude', result: 'none', note: '' }] });
+  data.releases.unshift({ v: '0.0.0', date: '2999-01-01', summary: 'Testa dati', agent: 'CI', checks: '', env: '', approbation: 'Nav pārbaudīts', published: false });
+  await page.context().route((url) => url.pathname.endsWith('/data.json'), (route) => route.fulfill({ json: data }));
+  const pass = (text) => console.log('  izturēts: ' + text);
+  const form = page.locator('form[data-key="0.0.0|AP-00"]'), card = page.locator('#approve .card').first();
+  const said = (start) => page.waitForFunction((t) => document.querySelector('form[data-key="0.0.0|AP-00"] .said').textContent.startsWith(t), start, { timeout: 60000 });
+  const open = async (view) => { await page.goto(site + '/#' + view); await page.reload(); };
+  const done = (label) => page.waitForFunction((t) => document.querySelector('#approve .card .done')?.textContent === t, label, { timeout: 60000 });
+
+  await open('aprobacija');
+  await form.waitFor({ timeout: 60000 });
+  if (await card.locator('.done').textContent() === 'Atsākt aprobāciju') { await card.locator('.done').click(); await done('Aprobācija pabeigta'); }
+  const comment = 'Testa komentārs ' + new Date().toISOString();
+  const png = Buffer.from((await page.evaluate(() => { const c = Object.assign(document.createElement('canvas'), { width: 40, height: 30 }); const x = c.getContext('2d'); x.fillStyle = '#e10600'; x.fillRect(0, 0, 40, 30); return c.toDataURL(); })).split(',')[1], 'base64');
+  await form.locator('select').selectOption('fail');
+  await form.locator('textarea').fill(comment);
+  await form.locator('input[type=file]').setInputFiles({ name: 'ekranuznemums.png', mimeType: 'image/png', buffer: png });
+  await form.locator('img[alt="Vēl nesaglabāts attēls"]').waitFor();
+  await card.locator('.done').click();
+  must((await card.locator('.done + .said').textContent()).includes('Vispirms saglabā'), 'pabeidz ar nesaglabātām izmaiņām');
+  pass('ar nesaglabātām izmaiņām aprobāciju pabeigt nevar');
+  await form.locator('button:not([type])').click();
+  await said('Saglabāts');
+  pass('rezultāts, komentārs un attēls saglabāts');
+
+  await open('aprobacija');
+  await form.waitFor({ timeout: 60000 });
+  must(await form.locator('textarea').inputValue() === comment && await form.locator('select').inputValue() === 'fail', 'pēc pārlādes dati atšķiras');
+  const href = await form.locator('.shots a').last().getAttribute('href');
+  const opened = await page.context().request.get(new URL(href, site + '/x/').href);
+  must(opened.ok() && opened.headers()['content-type'] === 'image/jpeg' && (await opened.body()).length > 100, 'attēls neatveras');
+  pass('pēc pārlādes dati un ekrānuzņēmums atveras');
+
+  await card.locator('.decision').selectOption('fix');
+  await card.locator('.done').click(); await done('Atsākt aprobāciju');
+  await open('parbaudes');
+  await page.waitForFunction(() => { const t = document.querySelector('#tests .card')?.textContent || ''; return t.includes('nedarbojas: 1') && t.includes('pabeigtu'); }, null, { timeout: 60000 });
+  await open('versijas');
+  await page.waitForFunction(() => (document.querySelector('#releases .card')?.textContent || '').includes('nedarbojas: 1'), null, { timeout: 60000 });
+  pass('pabeigta aprobācija un rezultāts redzams pārbaužu un versiju kopsavilkumā');
+  await open('aprobacija');
+  await done('Atsākt aprobāciju');
+  await card.locator('.done').click(); await done('Aprobācija pabeigta');
+  pass('aprobāciju var atsākt');
+
+  // Aizsardzība: bez frāzes, no citas vietnes un no novecojuša stāvokļa neko nevar.
+  const body = { ver: '0.0.0', check: { id: 'AP-00', base: '', result: 'ok', comment: 'novecojis' } };
+  for (const url of ['/aprobacija/dati?ver=0.0.0', '/' + href.replace('../', '')]) must((await fetch(site + url)).status === 401, 'bez frāzes atveras ' + url);
+  must((await fetch(site + '/aprobacija/dati', { method: 'POST', headers: { 'content-type': 'application/json', origin: site }, body: JSON.stringify(body) })).status === 401, 'bez frāzes var rakstīt');
+  const post = (origin) => page.context().request.post(site + '/aprobacija/dati', { headers: { origin }, data: body });
+  must((await post('https://example.com')).status() === 403, 'var rakstīt no citas vietnes');
+  must((await post(site)).status() === 409, 'novecojis stāvoklis pārraksta jaunāku');
+  const kept = (await (await page.context().request.get(site + '/aprobacija/dati?ver=0.0.0')).json()).checks['AP-00'];
+  must(kept.comment === comment && kept.result === 'fail', 'aizsardzības pārbaudes mainīja datus');
+  pass('bez frāzes 401, no citas vietnes 403, novecojis ieraksts 409, dati nemainīti');
+}
+
 (async () => {
   const closed = await fetch(site + '/data.json');
-  if (closed.status !== 401) throw new Error('bez frāzes jābūt 401, ir ' + closed.status);
+  must(closed.status === 401, 'bez frāzes jābūt 401, ir ' + closed.status);
+  must((await fetch(site + '/aprobacija/dati?ver=0.0.0')).status === 401, 'aprobācija atvērta bez frāzes');
   const browser = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {});
   const page = await browser.newPage();
   const errors = [];
@@ -12,12 +78,23 @@ const site = process.argv[2];
   await page.fill('input', process.env.TEST_PHRASE.trim());
   await page.keyboard.press('Enter');
   await page.waitForSelector('#home a.go', { timeout: 30000 });
-  if (await page.locator('#home a.go').count() !== 8) throw new Error('sākuma ekrānā nav astoņu pogu');
-  await page.click('a.go[href="#aprobacija"]');
-  await page.waitForSelector('#approve-sec:visible');
-  await page.click('#back');
-  await page.waitForSelector('#home:visible');
-  if (errors.length) throw new Error(errors.join('; '));
+  must(await page.locator('#home a.go').count() === 8, 'sākuma ekrānā nav astoņu pogu');
+  must((await page.locator('#home .build').textContent()).includes('būve'), 'nav redzama paneļa versija');
+  for (const size of [{ width: 1366, height: 900 }, { width: 390, height: 844 }]) {
+    await page.setViewportSize(size);
+    for (const view of ['progress', 'darbi', 'aprobacija', 'defekti', 'versijas', 'lemumi', 'parbaudes', 'atjaunosana']) {
+      await page.click(`a.go[href="#${view}"]`);
+      await page.waitForSelector('#app:visible details.sec:visible');
+      must(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `${view} ${size.width}: lapa platāka par ekrānu`);
+      await page.click('#back');
+      await page.waitForSelector('#home:visible');
+    }
+  }
+  const storage = await page.evaluate(async () => (await fetch('aprobacija/dati?ver=0.0.0', { cache: 'no-store' })).status);
+  must(storage === 200 || (storage === 503 && !process.env.APROBACIJA_TOKEN), 'aprobācijas glabātuve atbild ' + storage);
+  if (storage === 200) await cycle(browser, page);
+  must(!errors.length, errors.join('; '));
   await browser.close();
   console.log('Panelis pārbaudīts: ' + site);
+  console.log(storage === 200 ? 'Aprobācijas glabātuve: pilns cikls ar testa versiju 0.0.0 izturēts.' : 'Aprobācijas glabātuve NAV pieslēgta: trūkst GitHub secret APROBACIJA_GITHUB_TOKEN.');
 })().catch((e) => { console.error(e.message); process.exit(1); });

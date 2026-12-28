@@ -1,4 +1,4 @@
-// Aprobācijas saglabāšanas pārbaude ar GitHub imitāciju: node cloudflare/aprobacija.test.mjs
+// Aprobācijas saglabāšanas pārbaude ar GitHub imitāciju: node control/test.mjs
 import assert from 'node:assert';
 import worker from './worker.mjs';
 
@@ -40,10 +40,22 @@ assert.strictEqual((await call(`/aprobacija/attels?ver=0.61.0&f=${saved.images[0
 // Sadursmē nekas nepazūd; cita rinda un gala atzīme saglabā iepriekšējo.
 conflicts = 1;
 await call('/aprobacija/dati', { ver: '0.61.0', check: { id: 'Studio', result: 'ok', comment: '' } });
-doc = await (await call('/aprobacija/dati', { ver: '0.61.0', done: true, note: 'viss' })).json();
+doc = await (await call('/aprobacija/dati', { ver: '0.61.0', done: true, note: 'viss', seen: '9999' })).json();
 assert.deepStrictEqual(Object.keys(doc.checks), ['Zonas rokturi ā', 'Studio']);
 assert(doc.done);
 assert.deepStrictEqual(await (await call('/aprobacija/dati?ver=0.61.0')).json(), doc);
+// Tas pats punkts no divām ierīcēm: otrais nepārraksta nemanot; pēc apskates saglabā, un iepriekšējais paliek vēsturē.
+const row = (base, comment) => ({ ver: '0.61.0', check: { id: 'Studio', title: 'Studio mērķi', base, result: 'fail', comment } });
+const stale = await call('/aprobacija/dati', row('', 'vecs skats'));
+assert.strictEqual(stale.status, 409);
+const { current } = await stale.json();
+assert.strictEqual(current.result, 'ok');
+doc = await (await call('/aprobacija/dati', row(current.at, 'jaunais'))).json();
+assert.strictEqual(doc.checks.Studio.comment, 'jaunais');
+assert.strictEqual(doc.checks.Studio.history[0].result, 'ok');
+assert.strictEqual(doc.checks.Studio.title, 'Studio mērķi');
+// Pabeigt nevar, ja ir kas jauns, ko lietotājs nav redzējis.
+assert.strictEqual((await call('/aprobacija/dati', { ver: '0.61.0', done: true, seen: '' })).status, 409);
 env.APROBACIJA_TOKEN = '';
 assert.strictEqual((await call('/aprobacija/dati?ver=0.61.0')).status, 503);
 console.log('Aprobācijas saglabāšana: izturēts');

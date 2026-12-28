@@ -4,6 +4,7 @@ const fs = require('fs');
 const path = require('path');
 const cp = require('child_process');
 const { ST, FACTS, count, allItems } = require('./calc.js');
+const { merge3 } = require('./merge.js');
 
 const DEPLOY = { ready: 'Gatavs izvietošanai', checks: 'Gaida pārbaudes', permission: 'Gaida Jāņa atļauju', merge: 'Gaida citu apvienošanu', deploying: 'Notiek izvietošana', failed: 'Izvietošana neizdevās' };
 const RESULT = { none: 'Nav pārbaudīts', ok: 'Pārbaudīts — darbojas', fail: 'Pārbaudīts — nedarbojas', unclear: 'Neskaidri definēts uzdevums', again: 'Jāpārbauda atkārtoti', na: 'Nav attiecināms' };
@@ -33,6 +34,9 @@ function validate(data, previous) {
   for (const a of data.approvals) {
     for (const x of a.items) if (!ids.has(x)) bad.push(`${a.id}: nav punkta ${x}`);
     for (const c of a.checks) if (!RESULT[c.result]) bad.push(`${a.id}: nezināms rezultāts ${c.result}`);
+    dupes(a.checks.map((c) => c.id), `${a.id} pārbaudes punkti`);
+    // Viena dokumenta saite vairākām versijām ir tikai ar paskaidrojumu (tableNote).
+    if (a.table && !a.tableNote && data.approvals.some((x) => x !== a && x.table === a.table && x.ver.localeCompare(a.ver, undefined, { numeric: true }) < 0)) bad.push(`${a.id}: tabulas saite jau ir citai versijai; vajag tableNote`);
     for (const x of a.bugs) if (!data.bugs.some((b) => b.id === x)) bad.push(`${a.id}: nav kļūdas ${x}`);
   }
   for (const w of data.work) for (const x of w.items || []) if (!ids.has(x)) bad.push(`${w.id}: nav punkta ${x}`);
@@ -46,12 +50,21 @@ function validate(data, previous) {
     lost(old.map((i) => i.id || i.t), items.map((i) => (old[0] && old[0].id ? i.id : i.t)), 'punkts');
     for (const [k, id] of Object.entries(LISTS)) lost((previous[k] || []).map((x) => x[id]), data[k].map((x) => x[id]), k);
     if ((previous.log || []).length > data.log.length) bad.push('pazuduši ieraksti sadaļā «Kas noticis»');
+    for (const a of previous.approvals || []) { const now = data.approvals.find((x) => x.id === a.id); if (now) lost(a.checks.map((c) => c.id || c.t), now.checks.map((c) => (a.checks[0].id ? c.id : c.t)), `${a.id} pārbaudes punkts`); }
+    for (const b of previous.bugs || []) { const now = data.bugs.find((x) => x.id === b.id); if (now && now.orig !== b.orig) bad.push(`${b.id}: sākotnējo formulējumu (orig) nemaina`); }
+    for (const i of old) { const now = items.find((x) => x.id === i.id); if (now && (now.history || []).length < (i.history || []).length) bad.push(`${i.id}: pazudusi statusu vēsture`); }
   }
   return bad;
 }
 
 // Statusu vēsture un lauki, ko lasa agrāk izvietota lapas versija.
-function derive(data) {
+// Prasības sākotnējais formulējums paliek arī pēc precizēšanas.
+function derive(data, previous) {
+  const before = new Map((previous ? allItems(previous) : []).map((i) => [i.id, i]));
+  for (const i of data.phases.flatMap((p) => p.items)) {
+    const old = before.get(i.id);
+    if (old && old.t !== i.t && !i.orig) i.orig = old.orig || old.t;
+  }
   for (const i of data.phases.flatMap((p) => p.items)) {
     i.history = i.history || [];
     if (!i.history.length || i.history[i.history.length - 1][1] !== i.st) i.history.push([data.updated, i.st]);
@@ -93,14 +106,41 @@ function markdown(data) {
 module.exports = { validate, derive, markdown, DEPLOY, RESULT };
 if (require.main === module) {
   const file = path.join(__dirname, 'data.json');
-  const data = JSON.parse(fs.readFileSync(file, 'utf8'));
-  const read = (ref) => { try { return JSON.parse(cp.execSync(`git show ${ref}:progress/data.json`, { cwd: __dirname, stdio: ['ignore', 'pipe', 'ignore'] })); } catch { return null; } };
-  const bad = [...new Set([...validate(data, read('HEAD')), ...validate(data, read('origin/claude/project-thread-v2vjrk'))])];
-  if (!bad.length) {
-    derive(data);
-    fs.writeFileSync(file, JSON.stringify(data, null, 1) + '\n');
-    fs.writeFileSync(path.join(__dirname, 'PROGRESS.md'), markdown(data));
+  const git = (args) => { try { return cp.execSync(`git ${args}`, { cwd: __dirname, stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 1e8 }).toString(); } catch { return ''; } };
+  const parse = (t) => { try { return JSON.parse(t); } catch { return null; } };
+  const read = (ref) => parse(git(`show ${ref}:progress/data.json`));
+  const stop = (lines) => { console.log(lines.join('\n')); process.exit(1); };
+  const raw = fs.readFileSync(file, 'utf8');
+  let data = parse(raw);
+  const together = (base, ours, theirs) => {
+    const m = merge3(base, ours, theirs);
+    if (m.conflicts.length) stop(['Konflikts ar cita aģenta izmaiņām, nekas nav saglabāts:', ...m.conflicts]);
+    console.log('Apvienots ar cita aģenta izmaiņām.');
+    return m.data;
+  };
+  // Git konflikta marķieri: apvieno no trim git versijām.
+  if (!data) {
+    const [base, ours, theirs] = [1, 2, 3].map((n) => parse(git(`show :${n}:progress/data.json`)));
+    if (!base || !ours || !theirs) stop(['data.json nav nolasāms']);
+    data = together(base, ours, theirs);
   }
-  console.log(bad.length ? bad.join('\n') : 'data.json kārtībā, PROGRESS.md atjaunots');
-  process.exit(bad.length ? 1 : 0);
+  git('fetch -q origin claude/project-thread-v2vjrk');
+  const latest = read('origin/claude/project-thread-v2vjrk'), head = read('HEAD');
+  // lineage: kuras saglabātās versijas šī kopija ietver. Ja kādas trūkst, kopija ir novecojusi un jāapvieno.
+  for (const other of [head, latest]) {
+    const stamp = other && (other.lineage || []).slice(-1)[0];
+    if (!stamp || (data.lineage || []).includes(stamp)) continue;
+    const common = [...(data.lineage || [])].reverse().find((s) => other.lineage.includes(s));
+    const base = common && git('log --all --format=%H -- data.json').split('\n').filter(Boolean).map(read).find((d) => d && (d.lineage || []).slice(-1)[0] === common);
+    if (!base) stop(['data.json ir novecojusi kopija: paņem jaunāko (git pull) un atkārto savas izmaiņas']);
+    data = together(base, data, other);
+  }
+  const bad = [...new Set([...validate(data, head), ...validate(data, latest)])];
+  if (bad.length) stop(bad);
+  derive(data, head);
+  const content = (d) => JSON.stringify({ ...d, lineage: undefined });
+  if (!head || content(head) !== content(data) || !data.lineage) data.lineage = [...(data.lineage || []), `${data.updated}#${require('crypto').randomBytes(3).toString('hex')}`].slice(-300);
+  fs.writeFileSync(file, JSON.stringify(data, null, 1) + '\n');
+  fs.writeFileSync(path.join(__dirname, 'PROGRESS.md'), markdown(data));
+  console.log('data.json kārtībā, PROGRESS.md atjaunots');
 }

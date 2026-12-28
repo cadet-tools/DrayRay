@@ -32,15 +32,23 @@ Obligāti katrai jaunai testa versijai (Jāņa prasība 28.12.2026.), dara tas a
 | `phases[].items[]` | prasības un idejas: `id` (nemainās), `t`, `st`, `facts`, `na`, `agent`, `ver`, `d`, `n` |
 | `deploy[]` | rinda uz testa vidi: `state` = `ready`, `checks`, `permission`, `merge`, `deploying`, `failed`; pēc izvietošanas `done: true` (neizdzēš) |
 | `work[]` | paralēlie darbi; `status` kā prasībām, `items` = saistīto prasību id; ja apstājies limita dēļ, `resume` |
-| `approvals[]` | pa testa versijai: `checks[].result` = `none`, `ok`, `fail`, `again`, `na` |
+| `approvals[]` | pa testa versijai: `checks[].id` (nemainīgs: tas pats punkts citā versijā patur to pašu id, jaunam nākamais `AP-nn`), `result` = `none`, `ok`, `fail`, `unclear`, `again`, `na`, `seen`; `tableNote`, ja dokuments kopīgs ar citu versiju |
 | `bugs[]` | `orig` ir Jāņa sākotnējais formulējums (nemaina); skaidrojumu liek `interpretation`; atkārtošanos pievieno `history` |
+| `releases[].tests[]` | `type`, `status` = `passed`, `failed`, `running`, `unknown`, `date`, `url`, `passed`, `failed`; tikai dokumentēti rezultāti |
+| `lineage` | raksta `check.cjs`; ar roku nemaina |
 | `decisions[]` | `answer` tukšs = gaida; atbildētos neizdzēš; `later` = apzināti atlikts |
 | `releases[]`, `restore[]`, `log[]` | versiju vēsture, atjaunošanas punkti, notikumi |
+
+## Paralēli aģenti
+
+`check.cjs` pats paņem GitHub jaunāko `data.json`. Ja tava kopija ir vecāka, abu izmaiņas apvieno pa ierakstiem un laukiem (`progress/merge.js`); ja abi mainījuši vienu lauku, tas ir konflikts un nekas netiek saglabāts. Git konflikta gadījumā `data.json` ar roku nelabo: palaid `node progress/check.cjs`.
 
 ## Noteikumi
 
 - Ideju liek sākotnējā plāna posmā (01–13); ja neder nekur, sadaļā „K”. Neko nedzēš: atceltam `cancelled`, atliktam `later` ar piezīmi.
 - Statusi (`st`) ir `calc.js`. Pieci fakti (`built`, `auto`, `test`, `ok`, `pub`) ir neatkarīgi: katru liek tikai, ja ir konkrēts pierādījums. Nezināms nav izpildīts. `na` = neattiecas (piemēram, dokumentācijai nav programmas testa).
+- `pub` un statuss `pub` tikai tad, ja programma izvietota publiskajā vidē. Dokumentācija vai pirmkods, kas tikai apvienots `main`, ir statuss `merged` ar `main: true`.
+- Precizējot prasības tekstu, sākotnējo `check.cjs` saglabā laukā `orig`.
 - `ok` fakts tikai pēc Jāņa praktiska apstiprinājuma, ne par plāna apstiprinājumu.
 - Versiju, kas vēl nav izvietota, nerāda kā pieejamu (`versions.test`, `versions.public`).
 - Progress ir prasību skaits (bez atliktām, atceltām un neattiecināmām), ne darba stundas.

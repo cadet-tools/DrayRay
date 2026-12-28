@@ -6,13 +6,13 @@ const ST = {
   passed: ['Automātiskās pārbaudes izturētas', '--built', 'built'], queued: ['Gaida uz testa vidi', '--built', 'built'],
   deploying: ['Notiek izvietošana', '--doing', 'doing'], test: ['Testa vidē', '--test', 'test'], approval: ['Gaida Jāņa aprobāciju', '--test', 'test'],
   failed: ['Aprobācijā konstatētas kļūdas', '--ask', 'ask'], ok: ['Jānis apstiprināja', '--ok', 'ok'], pubwait: ['Gaida publicēšanu', '--ok', 'ok'],
-  pub: ['Publicēts', '--pub', 'pub'], stable: ['Stabilizēts', '--pub', 'pub'], blocked: ['Bloķēts', '--ask', 'ask'],
+  merged: ['Apvienots galvenajā zarā', '--pub', 'pub'], pub: ['Publicēts', '--pub', 'pub'], stable: ['Stabilizēts', '--pub', 'pub'], blocked: ['Bloķēts', '--ask', 'ask'],
   paused: ['Apturēts', '--later', 'later'], later: ['Atlikts', '--later', 'later'], cancelled: ['Atcelts', '--later', 'later']
 };
 // Pieci neatkarīgi fakti: [atslēga, nosaukums, paskaidrojums]. Neko nesecina no statusa vai cita fakta.
 const FACTS = [
   ['built', 'Uzbūvēts', 'kods vai darbs ir gatavs'], ['auto', 'Automātiski pārbaudīts', 'ar imitētu kameru'],
-  ['test', 'Testa vidē', 'ir vai ir bijis testa vidē'], ['ok', 'Praktiski aprobēts', 'Jānis, ar īstām ierīcēm'], ['pub', 'Publicēts', 'publiskajā vidē vai galvenajā versijā']
+  ['test', 'Testa vidē', 'ir vai ir bijis testa vidē'], ['ok', 'Praktiski aprobēts', 'Jānis, ar īstām ierīcēm'], ['pub', 'Publicēts', 'programma izvietota publiskajā vidē']
 ];
 const INACTIVE = ['later', 'cancelled'];
 const allItems = (data) => data.phases.flatMap((p) => p.items.map((i) => ({ ...i, phase: p.k, phaseTitle: p.title })));

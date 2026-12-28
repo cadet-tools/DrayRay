@@ -1,22 +1,23 @@
 # DRYRAY progress un plāns
 
-Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-28T18:23:33Z.
+Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-28T19:00:00Z.
 
 Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.61.1 (0.61.0 un tuvināšanas pogas pārcelšana; gaida tavu pārbaudi). Izvietošanā: nekas.
 
 ## Progress pēc prasību skaita
 
-- Uzbūvēts: 72/108 (67%), kods vai darbs ir gatavs
-- Automātiski pārbaudīts: 63/99 (64%), ar imitētu kameru
-- Testa vidē: 52/93 (56%), ir vai ir bijis testa vidē
-- Praktiski aprobēts: 9/99 (9%), Jānis, ar īstām ierīcēm
-- Publicēts: 38/108 (35%), publiskajā vidē vai galvenajā versijā
+- Uzbūvēts: 72/109 (66%), kods vai darbs ir gatavs
+- Automātiski pārbaudīts: 63/100 (63%), ar imitētu kameru
+- Testa vidē: 52/94 (55%), ir vai ir bijis testa vidē
+- Praktiski aprobēts: 9/100 (9%), Jānis, ar īstām ierīcēm
+- Publicēts: 30/101 (30%), programma izvietota publiskajā vidē
 
 Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. Tas nav darba stundu vai termiņa mērs.
 
 ## Gaida Jāņa lēmumu
 
 - L1 · Cenas, licences veids, juridiskā persona un rekvizīti · prioritāte zema · nebloķē · apzināti atlikts · Vajag pirms pārdošanas (10. un 12. posms) · Pašreizējos darbus neietekmē
+- L11 · Vai ar nākamo testa versiju veco progresa lapas adresi pāradresēt uz DRYRAY CONTROL? · prioritāte zema · nebloķē · Pāradresēšana ir testa programmas pusē, tāpēc stājas spēkā tikai ar testa vides izvietošanu · Līdz tam vecā adrese rāda to pašu datu avotu
 
 ## Lēmumu vēsture
 
@@ -46,6 +47,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 
 ## Paralēlie darbi
 
+- W12 · DRYRAY CONTROL C01–C11 · Novērst atlikušās paneļa nepilnības · posms K · Claude · zars claude/project-thread-v2vjrk · versija CONTROL 1.1.0 · sākts 2026-12-28 · pēdējā darbība 2026-12-28T18:55:00Z · Izstrādē
 - W1 · Tveršana un apvienotā testa versija · Trāpījumi ap mērķi, tuvināšana, lāzera krāsas; visu gaidošo apvienot · posms T · Claude · zars claude/project-thread-r9jpnf · https://github.com/cadet-tools/DrayRay/pull/34 · versija 0.61.0 · sākts 2026-12-27 · pēdējā darbība 2026-12-28T16:27:05Z · Gaida Jāņa aprobāciju · Gaida tavu pārbaudi
 - W2 · Progresa un plāna lapa · Viens pārskats Jānim un aģentiem · posms K · Claude · zars claude/project-thread-v2vjrk · versija – · sākts 2026-12-28 · pēdējā darbība 2026-12-28T16:27:05Z · Gaida Jāņa aprobāciju
 - W3 · Publiskā vide ar īstu kameru · Publiski darbojas īstā programma · posms CF · Claude · zars claude/project-thread-fc50hr · https://github.com/cadet-tools/DrayRay/pull/38 · versija 0.49.3 · sākts 2026-12-28 · pēdējā darbība 2026-12-28T14:16:32+00:00 · Publicēts
@@ -106,7 +108,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 - Atkārtotās pārbaudes: Trāpījumi ap mērķi un izslēgtie laukumi pārbaudīti (visticamāk 0.51.0)
 - Kā pārbaudīt: Atver testa vidi, kalibrē mērķi un ej cauri sarakstam ar īstu kameru un lāzeru.
 - Jāņa gala apstiprinājums: nav
-- Aprobācijas tabula: https://claude.ai/artifact/KJtmr57whX532Jo83xP3J7
+- Aprobācijas tabula: nav
 - Trāpījumus uztver arī ap mērķi · Pārbaudīts — darbojas · 28.12.
 - Izslēgtajos laukumos trāpījumus neskaita · Pārbaudīts — darbojas · 28.12.
 - Zonas stūrus var vilkt brīvā formā · Nav pārbaudīts
@@ -147,6 +149,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 
 ## Tagad notiek
 
+- Progresa lapa pārcelta uz DRYRAY CONTROL: https://dryray-control.cadet-latvia.workers.dev
 - 0.61.1 ir testa vidē un gaida tavu pārbaudi. Nākamajā versijā: 10 s atskaite tveršanas laukumam.
 
 ## Nākamais
@@ -158,7 +161,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 
 ## 00 · Pārņemšana un pamats
 
-- 00-01 [Publicēts] Visu veco versiju inventarizācija, audits un saglabāšana GitHub · Claude · 12-22 · Uzbūvēts: jā; Automātiski pārbaudīts: neattiecas; Testa vidē: neattiecas; Praktiski aprobēts: neattiecas; Publicēts: jā
+- 00-01 [Apvienots galvenajā zarā] Visu veco versiju inventarizācija, audits un saglabāšana GitHub · Claude · 12-22 · Uzbūvēts: jā; Automātiski pārbaudīts: neattiecas; Testa vidē: neattiecas; Praktiski aprobēts: neattiecas; Publicēts: neattiecas
 - 00-02 [Publicēts] Pamatversija D3 sakārtota (0.13.0); pauze un iestatījumu saglabāšana atjaunota · Claude · 0.13.0 · 12-22 · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: neattiecas; Praktiski aprobēts: nē; Publicēts: jā
 - 00-03 [Publicēts] Jaunā saskarne ar šūnām, LV un EN (0.14.0) · Claude · 0.14.0 · 12-22 · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: neattiecas; Praktiski aprobēts: nē; Publicēts: jā
 - 00-04 [Publicēts] Stabilitāte, automātiskie testi, instrukcijas, licenču uzskaite (0.15.0) · Claude · 0.15.0 · 12-23 · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: neattiecas; Praktiski aprobēts: nē; Publicēts: jā
@@ -183,7 +186,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 ## CF · Testa un publiskā vide
 
 - CF-01 [Publicēts] Cloudflare testa vide ar frāzi un publiskā vide (0.20.2) · Claude · 0.20.2 · 12-23 · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: jā
-- CF-02 [Publicēts] Ātrais ceļš sīkiem labojumiem testa vidē · Claude · 12-28 · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: jā
+- CF-02 [Apvienots galvenajā zarā] Ātrais ceļš sīkiem labojumiem testa vidē · Claude · 12-28 · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: neattiecas
 - CF-03 [Publicēts] Publiskā vide darbojas pa īstam, ar īstu kameru (nevis demonstrācija) · Claude · 0.49.3 · 12-28 · Publicēta 0.49.3 ar īstu kameru; praktiski vēl neesi apstiprinājis · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: jā
 
 ## T · Uztveršana un tveršana
@@ -305,19 +308,20 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 ## K · Caurviju prasības
 
 - K-01 [Gaida Jāņa aprobāciju] Īsi «?» skaidrojumi pie izvēlēm visā rīkā (kā Dropbox) · Claude · 0.58.0 · 12-28 · Testa vidē 0.61.0; pārbaudīts tikai ar imitāciju · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
-- K-02 [Publicēts] Vienots dizains, pārbaude telefonā un datorā pirms nodošanas tev · Claude · 12-26 · Spēkā katrai versijai · Uzbūvēts: jā; Automātiski pārbaudīts: neattiecas; Testa vidē: neattiecas; Praktiski aprobēts: neattiecas; Publicēts: jā
+- K-02 [Apvienots galvenajā zarā] Vienots dizains, pārbaude telefonā un datorā pirms nodošanas tev · Claude · 12-26 · Spēkā katrai versijai · Uzbūvēts: jā; Automātiski pārbaudīts: neattiecas; Testa vidē: neattiecas; Praktiski aprobēts: neattiecas; Publicēts: neattiecas
 - K-03 [Gaida Jāņa aprobāciju] Šī progresa un plāna lapa, atjaunota ar katru ideju · Claude · 12-28 · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
-- K-04 [Publicēts] Dokumentācijas sakārtošana: posmu tabula, zari un nodošana atbilst šodienas stāvoklim · Claude · 12-28 · PR 31, galvenajā versijā · Uzbūvēts: jā; Automātiski pārbaudīts: neattiecas; Testa vidē: neattiecas; Praktiski aprobēts: neattiecas; Publicēts: jā
-- K-05 [Publicēts] Ja beidzas lietojuma limits, darbu saglabā un turpina, kad limits atjaunojas · Claude · 12-25 · Noteikums aģentiem, galvenajā versijā · Uzbūvēts: jā; Automātiski pārbaudīts: neattiecas; Testa vidē: neattiecas; Praktiski aprobēts: neattiecas; Publicēts: jā
-- K-06 [Publicēts] Jaunās prasības (kameras, 12 mērķi, Studio) prasību reģistrā · Claude · 12-28 · PR 35, galvenajā versijā · Uzbūvēts: jā; Automātiski pārbaudīts: neattiecas; Testa vidē: neattiecas; Praktiski aprobēts: neattiecas; Publicēts: jā
-- K-07 [Publicēts] Progresa lapu atjaunot pēc katra notikuma: obligāta prasība dokumentos · Claude · 12-28 · PR 36, galvenajā versijā · Uzbūvēts: jā; Automātiski pārbaudīts: neattiecas; Testa vidē: neattiecas; Praktiski aprobēts: neattiecas; Publicēts: jā
+- K-04 [Apvienots galvenajā zarā] Dokumentācijas sakārtošana: posmu tabula, zari un nodošana atbilst šodienas stāvoklim · Claude · 12-28 · PR 31, galvenajā versijā · Uzbūvēts: jā; Automātiski pārbaudīts: neattiecas; Testa vidē: neattiecas; Praktiski aprobēts: neattiecas; Publicēts: neattiecas
+- K-05 [Apvienots galvenajā zarā] Ja beidzas lietojuma limits, darbu saglabā un turpina, kad limits atjaunojas · Claude · 12-25 · Noteikums aģentiem, galvenajā versijā · Uzbūvēts: jā; Automātiski pārbaudīts: neattiecas; Testa vidē: neattiecas; Praktiski aprobēts: neattiecas; Publicēts: neattiecas
+- K-06 [Apvienots galvenajā zarā] Jaunās prasības (kameras, 12 mērķi, Studio) prasību reģistrā · Claude · 12-28 · PR 35, galvenajā versijā · Uzbūvēts: jā; Automātiski pārbaudīts: neattiecas; Testa vidē: neattiecas; Praktiski aprobēts: neattiecas; Publicēts: neattiecas
+- K-07 [Apvienots galvenajā zarā] Progresa lapu atjaunot pēc katra notikuma: obligāta prasība dokumentos · Claude · 12-28 · PR 36, galvenajā versijā · Uzbūvēts: jā; Automātiski pārbaudīts: neattiecas; Testa vidē: neattiecas; Praktiski aprobēts: neattiecas; Publicēts: neattiecas
 - K-08 [Izstrādē] Ziņot, kad gatava jaunākā dokumentācija un kad gatava jauna versija, ar to, kas tajā ir · Claude · 12-28 · Uzbūvēts: nē; Automātiski pārbaudīts: neattiecas; Testa vidē: neattiecas; Praktiski aprobēts: neattiecas; Publicēts: nē
-- K-09 [Publicēts] Progress lasāms arī AI (PROGRESS.md un data.json), saite dokumentos · Claude · 12-28 · PR 37, galvenajā versijā · Uzbūvēts: jā; Automātiski pārbaudīts: neattiecas; Testa vidē: neattiecas; Praktiski aprobēts: neattiecas; Publicēts: jā
+- K-09 [Apvienots galvenajā zarā] Progress lasāms arī AI (PROGRESS.md un data.json), saite dokumentos · Claude · 12-28 · PR 37, galvenajā versijā · Uzbūvēts: jā; Automātiski pārbaudīts: neattiecas; Testa vidē: neattiecas; Praktiski aprobēts: neattiecas; Publicēts: neattiecas
 - K-10 [Plānots] Balss komandas: programma izsauc komandas balsī · Claude · 12-28 · Tu izlēmi ieviest · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - K-11 [Gaida Jāņa aprobāciju] Progresa lapas dizains: īstais logo, visa ekrāna platums, teksts nepārklājas · Claude · 12-28 · Testa vidē 0.61.0; pārbaudīts tikai ar imitāciju · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
 - K-12 [Uzbūvēts] Aprobāciju atzīmēt lapā ar komentāriem un attēliem, glabāt GitHub · Claude · 12-28 · Uzbūvēts panelī; gaida privāto repozitoriju un atslēgu no tevis · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - K-13 [Uzbūvēts] Katrai jaunai testa versijai aprobācijas tabula un saite uz to progresa lapā (dara visi aģenti) · Claude · 12-28 · Sākot ar 0.61.0; ierakstīts norādēs aģentiem · Uzbūvēts: jā; Automātiski pārbaudīts: neattiecas; Testa vidē: neattiecas; Praktiski aprobēts: neattiecas; Publicēts: nē
 - K-14 [Uzbūvēts] DRYRAY CONTROL: privāts vadības sākuma ekrāns ar astoņām sadaļām, atsevišķa izvietošana · Claude · 12-28 · Tava prasība 28.12.; pārbaudīts pārlūkā, vēl neesi apstiprinājis · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- K-15 [Izstrādē] DRYRAY CONTROL nepilnību novēršana C01–C11: privātā glabātuve, sinhronizācija, uzskaite katrai versijai, punktu identifikatori, datu aizsardzība, paneļa versija, vecās adreses, testu uzskaite, publicēšanas statuss · Claude · CONTROL 1.1.0 · 2026-12-28 · Tavs uzdevums 28.12. 20:30 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 
 ## Versiju vēsture
 
@@ -399,6 +403,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 
 ## Atjaunošanas punkti
 
+- CONTROL 1.0.0 · 2026-12-28 · atjaunosana-control-v1.0.0 · 1cdba6f · DRYRAY CONTROL pirms C01–C11 · apstiprināts: – · https://github.com/cadet-tools/DrayRay/tree/atjaunosana-control-v1.0.0
 - lapa v2 · 2026-12-28 · atjaunosana-progresa-lapa-v2 · 0bc0d00 · Progresa lapa pirms DRYRAY CONTROL · apstiprināts: – · https://github.com/cadet-tools/DrayRay/tree/atjaunosana-progresa-lapa-v2
 - 0.49.2 · 2026-12-28 · atjaunosana-v0.49.2 · 200630f · Publicētā versija · apstiprināts: Tu atļāvi publicēt · https://github.com/cadet-tools/DrayRay/tree/atjaunosana-v0.49.2
 - lapa v1 · 2026-12-28 · atjaunosana-progresa-lapa-v1 · 45b9f28 · Progresa lapa pirms šīs papildināšanas · apstiprināts: – · https://github.com/cadet-tools/DrayRay/tree/atjaunosana-progresa-lapa-v1

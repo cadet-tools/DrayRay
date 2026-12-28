@@ -28,3 +28,4 @@ tests/audits/sheet*.png
 _site/
 dist-test/
 .wrangler/
+progress/build.json

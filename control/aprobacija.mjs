@@ -34,6 +34,12 @@ async function change(env, ver, message, apply) {
     throw new Error('conflict');
 }
 
+class Conflict extends Error {
+    constructor(current) { super('conflict'); this.current = current; }
+}
+// Saglabāt drīkst tikai to, ko lietotājs ir redzējis: `base` ir redzētā ieraksta laiks. Citādi jāparāda jaunākais.
+const unseen = (doc, id, base) => { const old = doc.checks[id]; if (old && old.at !== base) throw new Conflict(old); };
+
 async function save(env, body) {
     const { ver, check, done, note } = body;
     if (!isVer(ver)) return json({ error: 'bad' }, 400);
@@ -41,13 +47,18 @@ async function save(env, body) {
     if (!check) {
         const decision = body.decision ?? '';
         if (typeof done !== 'boolean' || String(note ?? '').length > MAX_TEXT || !['', 'approved', 'fix'].includes(decision)) return json({ error: 'bad' }, 400);
-        return json(await change(env, ver, `Aprobācija ${ver}: ${done ? 'pabeigta' : 'turpinās'}`, (doc) => { doc.done = done ? at : ''; doc.note = String(note ?? ''); doc.decision = done ? decision : ''; }));
+        return json(await change(env, ver, `Aprobācija ${ver}: ${done ? 'pabeigta' : 'turpinās'}`, (doc) => {
+            const newer = Object.values(doc.checks).find((c) => c.at > String(body.seen ?? ''));
+            if (done && newer) throw new Conflict(newer);
+            doc.done = done ? at : ''; doc.note = String(note ?? ''); doc.decision = done ? decision : '';
+        }));
     }
-    const id = String(check.id ?? ''), comment = String(check.comment ?? ''), images = check.images ?? [], remove = check.remove ?? [];
-    if (!id || id.length > 200 || id === '__proto__' || !RESULTS.includes(check.result) || comment.length > MAX_TEXT
+    const id = String(check.id ?? ''), comment = String(check.comment ?? ''), title = String(check.title ?? ''), base = String(check.base ?? ''), images = check.images ?? [], remove = check.remove ?? [];
+    if (!id || id.length > 200 || id === '__proto__' || !RESULTS.includes(check.result) || comment.length > MAX_TEXT || title.length > 300
         || !Array.isArray(images) || images.length > MAX_IMAGES || !Array.isArray(remove)) return json({ error: 'bad' }, 400);
     // Tikai JPEG (lapa attēlu pati pārveido un samazina).
     if (images.some((d) => typeof d !== 'string' || d.length > MAX_IMAGE * 1.4 || !/^\/9j\/[A-Za-z0-9+/]+=*$/.test(d))) return json({ error: 'image' }, 400);
+    unseen((await read(env, ver)).doc, id, base);
     const files = [];
     for (const data of images) {
         const name = `${Date.now()}-${[...crypto.getRandomValues(new Uint8Array(4))].map((b) => b.toString(16).padStart(2, '0')).join('')}.jpg`;
@@ -56,8 +67,10 @@ async function save(env, body) {
         files.push(name);
     }
     return json(await change(env, ver, `Aprobācija ${ver}: ${id}`, (doc) => {
-        const before = doc.checks[id]?.images ?? [];
-        doc.checks[id] = { result: check.result, comment, images: [...before.filter((f) => !remove.includes(f)), ...files], at };
+        unseen(doc, id, base);
+        const { history = [], ...old } = doc.checks[id] ?? {};
+        doc.checks[id] = { result: check.result, comment, title, images: [...(old.images ?? []).filter((f) => !remove.includes(f)), ...files], at,
+            history: old.at ? [...history, old] : history };
     }));
 }
 
@@ -80,6 +93,7 @@ export async function aprobacija(request, env, url) {
         const body = await request.json().catch(() => null);
         return body ? await save(env, body) : json({ error: 'bad' }, 400);
     } catch (e) {
-        return json({ error: e.message === 'conflict' ? 'conflict' : 'github' }, 502);
+        if (e.message === 'conflict') return json({ error: 'conflict', current: e.current }, 409);
+        return json({ error: 'github' }, 502);
     }
 }

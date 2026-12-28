@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T18:23:33Z",
+ "updated": "2026-12-28T19:00:00Z",
  "versions": {
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
@@ -10,6 +10,7 @@
   "deploying": []
  },
  "now": [
+  "Progresa lapa pārcelta uz DRYRAY CONTROL: https://dryray-control.cadet-latvia.workers.dev",
   "0.61.1 ir testa vidē un gaida tavu pārbaudi. Nākamajā versijā: 10 s atskaite tveršanas laukumam."
  ],
  "ask": [
@@ -33,23 +34,28 @@
      "t": "Visu veco versiju inventarizācija, audits un saglabāšana GitHub",
      "d": "12-22",
      "id": "00-01",
-     "st": "pub",
+     "st": "merged",
      "facts": {
-      "built": true,
-      "pub": true
+      "built": true
      },
      "na": [
       "auto",
-      "test",
-      "ok"
+      "ok",
+      "pub",
+      "test"
      ],
      "agent": "Claude",
      "history": [
       [
        "2026-12-28T14:40:44Z",
        "pub"
+      ],
+      [
+       "2026-12-28T18:55:00Z",
+       "merged"
       ]
-     ]
+     ],
+     "main": true
     },
     {
      "s": "pub",
@@ -399,19 +405,26 @@
      "t": "Ātrais ceļš sīkiem labojumiem testa vidē",
      "d": "12-28",
      "id": "CF-02",
-     "st": "pub",
+     "st": "merged",
      "facts": {
       "built": true,
       "auto": true,
-      "test": true,
-      "pub": true
+      "test": true
      },
      "agent": "Claude",
      "history": [
       [
        "2026-12-28T14:40:44Z",
        "pub"
+      ],
+      [
+       "2026-12-28T18:55:00Z",
+       "merged"
       ]
+     ],
+     "main": true,
+     "na": [
+      "pub"
      ]
     },
     {
@@ -2106,23 +2119,28 @@
      "d": "12-26",
      "n": "Spēkā katrai versijai",
      "id": "K-02",
-     "st": "pub",
+     "st": "merged",
      "facts": {
-      "built": true,
-      "pub": true
+      "built": true
      },
      "na": [
       "auto",
-      "test",
-      "ok"
+      "ok",
+      "pub",
+      "test"
      ],
      "agent": "Claude",
      "history": [
       [
        "2026-12-28T14:40:44Z",
        "pub"
+      ],
+      [
+       "2026-12-28T18:55:00Z",
+       "merged"
       ]
-     ]
+     ],
+     "main": true
     },
     {
      "s": "test",
@@ -2149,23 +2167,28 @@
      "d": "12-28",
      "n": "PR 31, galvenajā versijā",
      "id": "K-04",
-     "st": "pub",
+     "st": "merged",
      "facts": {
-      "built": true,
-      "pub": true
+      "built": true
      },
      "na": [
       "auto",
-      "test",
-      "ok"
+      "ok",
+      "pub",
+      "test"
      ],
      "agent": "Claude",
      "history": [
       [
        "2026-12-28T14:40:44Z",
        "pub"
+      ],
+      [
+       "2026-12-28T18:55:00Z",
+       "merged"
       ]
-     ]
+     ],
+     "main": true
     },
     {
      "s": "pub",
@@ -2173,23 +2196,28 @@
      "d": "12-25",
      "n": "Noteikums aģentiem, galvenajā versijā",
      "id": "K-05",
-     "st": "pub",
+     "st": "merged",
      "facts": {
-      "built": true,
-      "pub": true
+      "built": true
      },
      "na": [
       "auto",
-      "test",
-      "ok"
+      "ok",
+      "pub",
+      "test"
      ],
      "agent": "Claude",
      "history": [
       [
        "2026-12-28T14:40:44Z",
        "pub"
+      ],
+      [
+       "2026-12-28T18:55:00Z",
+       "merged"
       ]
-     ]
+     ],
+     "main": true
     },
     {
      "s": "pub",
@@ -2197,23 +2225,28 @@
      "d": "12-28",
      "n": "PR 35, galvenajā versijā",
      "id": "K-06",
-     "st": "pub",
+     "st": "merged",
      "facts": {
-      "built": true,
-      "pub": true
+      "built": true
      },
      "na": [
       "auto",
-      "test",
-      "ok"
+      "ok",
+      "pub",
+      "test"
      ],
      "agent": "Claude",
      "history": [
       [
        "2026-12-28T14:40:44Z",
        "pub"
+      ],
+      [
+       "2026-12-28T18:55:00Z",
+       "merged"
       ]
-     ]
+     ],
+     "main": true
     },
     {
      "s": "pub",
@@ -2221,23 +2254,28 @@
      "d": "12-28",
      "n": "PR 36, galvenajā versijā",
      "id": "K-07",
-     "st": "pub",
+     "st": "merged",
      "facts": {
-      "built": true,
-      "pub": true
+      "built": true
      },
      "na": [
       "auto",
-      "test",
-      "ok"
+      "ok",
+      "pub",
+      "test"
      ],
      "agent": "Claude",
      "history": [
       [
        "2026-12-28T14:40:44Z",
        "pub"
+      ],
+      [
+       "2026-12-28T18:55:00Z",
+       "merged"
       ]
-     ]
+     ],
+     "main": true
     },
     {
      "s": "doing",
@@ -2265,23 +2303,28 @@
      "d": "12-28",
      "n": "PR 37, galvenajā versijā",
      "id": "K-09",
-     "st": "pub",
+     "st": "merged",
      "facts": {
-      "built": true,
-      "pub": true
+      "built": true
      },
      "na": [
       "auto",
-      "test",
-      "ok"
+      "ok",
+      "pub",
+      "test"
      ],
      "agent": "Claude",
      "history": [
       [
        "2026-12-28T14:40:44Z",
        "pub"
+      ],
+      [
+       "2026-12-28T18:55:00Z",
+       "merged"
       ]
-     ]
+     ],
+     "main": true
     },
     {
      "s": "todo",
@@ -2387,6 +2430,24 @@
       ]
      ],
      "s": "built"
+    },
+    {
+     "id": "K-15",
+     "t": "DRYRAY CONTROL nepilnību novēršana C01–C11: privātā glabātuve, sinhronizācija, uzskaite katrai versijai, punktu identifikatori, datu aizsardzība, paneļa versija, vecās adreses, testu uzskaite, publicēšanas statuss",
+     "d": "2026-12-28",
+     "st": "doing",
+     "facts": {},
+     "na": [],
+     "agent": "Claude",
+     "ver": "CONTROL 1.1.0",
+     "n": "Tavs uzdevums 28.12. 20:30",
+     "history": [
+      [
+       "2026-12-28T18:55:00Z",
+       "doing"
+      ]
+     ],
+     "s": "doing"
     }
    ]
   }
@@ -2462,7 +2523,8 @@
   ]
  ],
  "decide": [
-  "Atlikts: Cenas, licences veids, juridiskā persona un rekvizīti"
+  "Atlikts: Cenas, licences veids, juridiskā persona un rekvizīti",
+  "Vai ar nākamo testa versiju veco progresa lapas adresi pāradresēt uz DRYRAY CONTROL?"
  ],
  "queue": [
   "0.62.0 Kameras lielajā logā un paneļu platums: gaida pārbaudes"
@@ -2598,6 +2660,24 @@
   }
  ],
  "work": [
+  {
+   "id": "W12",
+   "name": "DRYRAY CONTROL C01–C11",
+   "goal": "Novērst atlikušās paneļa nepilnības",
+   "phase": "K",
+   "agent": "Claude",
+   "branch": "claude/project-thread-v2vjrk",
+   "pr": "",
+   "ver": "CONTROL 1.1.0",
+   "started": "2026-12-28",
+   "last": "2026-12-28T18:55:00Z",
+   "status": "doing",
+   "blockers": "",
+   "resume": "",
+   "items": [
+    "K-15"
+   ]
+  },
   {
    "id": "W1",
    "name": "Tveršana un apvienotā testa versija",
@@ -2908,6 +2988,17 @@
    "later": false,
    "answer": "Atsevišķā privātā repozitorijā",
    "date": "2026-12-28"
+  },
+  {
+   "id": "L11",
+   "q": "Vai ar nākamo testa versiju veco progresa lapas adresi pāradresēt uz DRYRAY CONTROL?",
+   "why": "Pāradresēšana ir testa programmas pusē, tāpēc stājas spēkā tikai ar testa vides izvietošanu",
+   "prio": "zema",
+   "impact": "Līdz tam vecā adrese rāda to pašu datu avotu",
+   "blocking": false,
+   "later": false,
+   "answer": "",
+   "date": ""
   }
  ],
  "approvals": [
@@ -2953,12 +3044,13 @@
      "https://github.com/cadet-tools/DrayRay/pull/34"
     ],
     [
-     "Progresa lapa",
-     "https://dryray-tests.cadet-latvia.workers.dev/progress/"
+     "DRYRAY CONTROL",
+     "https://dryray-control.cadet-latvia.workers.dev"
     ]
    ],
    "checks": [
     {
+     "id": "AP-16",
      "t": "Trāpījumu tveršana ar īstu lāzeri un mērķi",
      "result": "ok",
      "note": "Tavs vārds 28.12. 20:20: «tas tiek tverts». Versiju nenosauci; testa vidē tad bija 0.61.1.",
@@ -2966,6 +3058,7 @@
      "expect": "Trāpījumus uztver"
     },
     {
+     "id": "AP-09",
      "t": "Kameras skata spoguļošana",
      "result": "none",
      "note": "",
@@ -2973,6 +3066,7 @@
      "expect": "Kameras skats apgriežas, trāpījumi paliek pareizās vietās"
     },
     {
+     "id": "AP-06",
      "t": "Tuvināšana ar «nemainīt loga izmēru»; poga loga augšējā rindā",
      "result": "none",
      "note": "",
@@ -2980,6 +3074,7 @@
      "expect": "Skats palielinās logā un to var pārbīdīt ar peli"
     },
     {
+     "id": "AP-03",
      "t": "Zonas rokturi un laukumi testa režīmā",
      "result": "none",
      "note": "",
@@ -2987,6 +3082,7 @@
      "expect": "Viss velkas brīvi; laukumos trāpījumus neskaita"
     },
     {
+     "id": "AP-10",
      "t": "«?» skaidrojumi",
      "result": "none",
      "note": "",
@@ -2994,6 +3090,7 @@
      "expect": "Teksts saprotams un neko neaizsedz"
     },
     {
+     "id": "AP-11",
      "t": "Vairākas kameras vienai personai, līdz 12 mērķiem",
      "result": "none",
      "note": "",
@@ -3001,6 +3098,7 @@
      "expect": "Šāvieni no abām krājas vienā sērijā"
     },
     {
+     "id": "AP-12",
      "t": "Vingrinājumi, dueļi un mērķu bibliotēka",
      "result": "none",
      "note": "",
@@ -3008,6 +3106,7 @@
      "expect": "Signāli, laiks, punkti un mērķi ir pareizi"
     },
     {
+     "id": "AP-13",
      "t": "Studio: mērķu sagatavošana un druka uz papīra",
      "result": "none",
      "note": "",
@@ -3015,6 +3114,7 @@
      "expect": "Lapām ir atšķirīgi kodi un kamera tos atpazīst"
     },
     {
+     "id": "AP-14",
      "t": "Projektora mērķis ar īstu projektoru",
      "result": "ok",
      "note": "Provizoriski. Tavi vārdi 28.12.: «projektora logs un kalibrācija strādā pirmšķietami un trāpijumus arī ķer iespējams vajadzēs uzlabot kautko bet vispārināti darbojas»",
@@ -3022,6 +3122,7 @@
      "expect": "Kalibrācija izdodas, punkti sakrīt ar trāpījumu"
     },
     {
+     "id": "AP-15",
      "t": "Progresa lapa telefonā un datorā",
      "result": "none",
      "note": "",
@@ -3029,7 +3130,8 @@
      "expect": "Logo, izkārtojums un teksti ir kārtībā"
     }
    ],
-   "table": "https://claude.ai/artifact/KJtmr57whX532Jo83xP3J7"
+   "table": "https://claude.ai/artifact/KJtmr57whX532Jo83xP3J7",
+   "tableNote": "Dokuments ir kopīgs ar 0.61.0; šīs versijas atzīmes paneļa uzskaitē ir atsevišķas."
   },
   {
    "id": "A2",
@@ -3072,12 +3174,13 @@
      "https://github.com/cadet-tools/DrayRay/pull/34"
     ],
     [
-     "Progresa lapa",
-     "https://dryray-tests.cadet-latvia.workers.dev/progress/"
+     "DRYRAY CONTROL",
+     "https://dryray-control.cadet-latvia.workers.dev"
     ]
    ],
    "checks": [
     {
+     "id": "AP-09",
      "t": "Kameras skata spoguļošana",
      "result": "none",
      "note": "",
@@ -3085,6 +3188,7 @@
      "expect": "Kameras skats apgriežas, trāpījumi paliek pareizās vietās"
     },
     {
+     "id": "AP-06",
      "t": "Tuvināšana ar «nemainīt loga izmēru»",
      "result": "none",
      "note": "",
@@ -3092,6 +3196,7 @@
      "expect": "Skats palielinās logā un to var pārbīdīt ar peli"
     },
     {
+     "id": "AP-03",
      "t": "Zonas rokturi un laukumi testa režīmā",
      "result": "none",
      "note": "",
@@ -3099,6 +3204,7 @@
      "expect": "Viss velkas brīvi; laukumos trāpījumus neskaita"
     },
     {
+     "id": "AP-10",
      "t": "«?» skaidrojumi",
      "result": "none",
      "note": "",
@@ -3106,6 +3212,7 @@
      "expect": "Teksts saprotams un neko neaizsedz"
     },
     {
+     "id": "AP-11",
      "t": "Vairākas kameras vienai personai, līdz 12 mērķiem",
      "result": "none",
      "note": "",
@@ -3113,6 +3220,7 @@
      "expect": "Šāvieni no abām krājas vienā sērijā"
     },
     {
+     "id": "AP-12",
      "t": "Vingrinājumi, dueļi un mērķu bibliotēka",
      "result": "none",
      "note": "",
@@ -3120,6 +3228,7 @@
      "expect": "Signāli, laiks, punkti un mērķi ir pareizi"
     },
     {
+     "id": "AP-13",
      "t": "Studio: mērķu sagatavošana un druka uz papīra",
      "result": "none",
      "note": "",
@@ -3127,6 +3236,7 @@
      "expect": "Lapām ir atšķirīgi kodi un kamera tos atpazīst"
     },
     {
+     "id": "AP-14",
      "t": "Projektora mērķis ar īstu projektoru",
      "result": "none",
      "note": "",
@@ -3134,6 +3244,7 @@
      "expect": "Kalibrācija izdodas, punkti sakrīt ar trāpījumu"
     },
     {
+     "id": "AP-15",
      "t": "Progresa lapa telefonā un datorā",
      "result": "none",
      "note": "",
@@ -3166,10 +3277,6 @@
    "bugs": [],
    "links": [
     [
-     "Aprobācijas tabula (dokuments)",
-     "https://claude.ai/artifact/KJtmr57whX532Jo83xP3J7"
-    ],
-    [
      "Testa vide",
      "https://dryray-tests.cadet-latvia.workers.dev"
     ],
@@ -3184,47 +3291,55 @@
    ],
    "checks": [
     {
+     "id": "AP-01",
      "t": "Trāpījumus uztver arī ap mērķi",
      "result": "ok",
      "note": "28.12."
     },
     {
+     "id": "AP-02",
      "t": "Izslēgtajos laukumos trāpījumus neskaita",
      "result": "ok",
      "note": "28.12."
     },
     {
+     "id": "AP-03",
      "t": "Zonas stūrus var vilkt brīvā formā",
      "result": "none",
      "note": ""
     },
     {
+     "id": "AP-04",
      "t": "Poga «pietuvināt mērķi / pilns skats»",
      "result": "none",
      "note": ""
     },
     {
+     "id": "AP-05",
      "t": "Vienai personai vairāki mērķi",
      "result": "none",
      "note": ""
     },
     {
+     "id": "AP-06",
      "t": "Tuvināšanas logs",
      "result": "none",
      "note": ""
     },
     {
+     "id": "AP-07",
      "t": "Katram sava lāzera krāsa",
      "result": "none",
      "note": ""
     },
     {
+     "id": "AP-08",
      "t": "Telefona kadru skaita rādītājs un brīdinājums",
      "result": "none",
      "note": ""
     }
    ],
-   "table": "https://claude.ai/artifact/KJtmr57whX532Jo83xP3J7"
+   "table": ""
   }
  ],
  "bugs": [
@@ -3650,6 +3765,15 @@
  ],
  "restore": [
   {
+   "ver": "CONTROL 1.0.0",
+   "date": "2026-12-28",
+   "ref": "atjaunosana-control-v1.0.0",
+   "commit": "1cdba6f",
+   "why": "DRYRAY CONTROL pirms C01–C11",
+   "approved": "–",
+   "url": "https://github.com/cadet-tools/DrayRay/tree/atjaunosana-control-v1.0.0"
+  },
+  {
    "ver": "lapa v2",
    "date": "2026-12-28",
    "ref": "atjaunosana-progresa-lapa-v2",
@@ -3743,7 +3867,15 @@
    "env": "Testa vidē",
    "approbation": "Nav pārbaudīts",
    "published": false,
-   "table": "https://claude.ai/artifact/KJtmr57whX532Jo83xP3J7"
+   "table": "https://claude.ai/artifact/KJtmr57whX532Jo83xP3J7",
+   "tests": [
+    {
+     "type": "Īsā pārbaude [sikums], bez pilnā komplekta",
+     "status": "passed",
+     "date": "2026-12-28T18:08:10Z",
+     "url": "https://github.com/cadet-tools/DrayRay/actions/runs/52354440477"
+    }
+   ]
   },
   {
    "v": "0.62.0",
@@ -3756,7 +3888,15 @@
    "env": "Zarā, nav testa vidē",
    "approbation": "Nav pierakstīta",
    "published": false,
-   "table": "https://claude.ai/artifact/Le3824nbNCdSjh5PQDkwrB"
+   "table": "https://claude.ai/artifact/Le3824nbNCdSjh5PQDkwrB",
+   "tests": [
+    {
+     "type": "Pilnais komplekts, imitēta kamera",
+     "status": "running",
+     "date": "2026-12-28T18:18:18Z",
+     "url": "https://github.com/cadet-tools/DrayRay/actions/runs/52356457245"
+    }
+   ]
   },
   {
    "v": "0.61.0",
@@ -3769,7 +3909,17 @@
    "env": "Testa vidē",
    "approbation": "Nav pārbaudīts",
    "published": false,
-   "table": "https://claude.ai/artifact/KJtmr57whX532Jo83xP3J7"
+   "table": "https://claude.ai/artifact/KJtmr57whX532Jo83xP3J7",
+   "tests": [
+    {
+     "type": "Pilnais komplekts, imitēta kamera",
+     "status": "passed",
+     "date": "2026-12-28T16:26:25Z",
+     "url": "https://github.com/cadet-tools/DrayRay/actions/runs/52332593196",
+     "passed": 2227,
+     "failed": 0
+    }
+   ]
   },
   {
    "v": "0.60.0",
@@ -3854,7 +4004,17 @@
    "env": "Testa vidē (kā daļa no 0.55.0)",
    "approbation": "Daļēji: ap mērķi un izslēgtie laukumi darbojas",
    "published": false,
-   "table": "https://claude.ai/artifact/KJtmr57whX532Jo83xP3J7"
+   "table": "",
+   "tests": [
+    {
+     "type": "Pilnais komplekts, imitēta kamera",
+     "status": "passed",
+     "date": "2026-12-28T14:06:07Z",
+     "url": "https://github.com/cadet-tools/DrayRay/actions/runs/52308544218",
+     "passed": 1865,
+     "failed": 0
+    }
+   ]
   },
   {
    "v": "0.54.0",
@@ -3890,7 +4050,17 @@
    "checks": "Izturētas pirms izvietošanas",
    "env": "Testa vidē (kā daļa no 0.55.0)",
    "approbation": "Daļēji: ap mērķi un izslēgtie laukumi darbojas",
-   "published": false
+   "published": false,
+   "tests": [
+    {
+     "type": "Pilnais komplekts, imitēta kamera",
+     "status": "passed",
+     "date": "2026-12-28T12:33:44Z",
+     "url": "https://github.com/cadet-tools/DrayRay/actions/runs/52292943368",
+     "passed": 1845,
+     "failed": 0
+    }
+   ]
   },
   {
    "v": "0.51.0",
@@ -3902,7 +4072,17 @@
    "checks": "Iekļautas 0.52.0 vai 0.55.0 pārbaudē",
    "env": "Testa vidē (kā daļa no 0.55.0)",
    "approbation": "Daļēji: ap mērķi un izslēgtie laukumi darbojas",
-   "published": false
+   "published": false,
+   "tests": [
+    {
+     "type": "Pilnais komplekts, imitēta kamera",
+     "status": "passed",
+     "date": "2026-12-28T05:02:23Z",
+     "url": "https://github.com/cadet-tools/DrayRay/actions/runs/52226368148",
+     "passed": 1834,
+     "failed": 0
+    }
+   ]
   },
   {
    "v": "0.50.0",
@@ -3926,7 +4106,17 @@
    "checks": "Publiskā pārbaude izturēta (imitēta kamera)",
    "env": "Publiskā vide",
    "approbation": "Nav pierakstīta",
-   "published": true
+   "published": true,
+   "tests": [
+    {
+     "type": "Pilnais komplekts, imitēta kamera",
+     "status": "passed",
+     "date": "2026-12-28T14:37:01Z",
+     "url": "https://github.com/cadet-tools/DrayRay/actions/runs/52313381752",
+     "passed": 1795,
+     "failed": 0
+    }
+   ]
   },
   {
    "v": "0.49.2",
@@ -3938,7 +4128,17 @@
    "checks": "Nav pierakstīts atsevišķi",
    "env": "Iekļauta publiskajā 0.49.3",
    "approbation": "Nav pierakstīta",
-   "published": true
+   "published": true,
+   "tests": [
+    {
+     "type": "Pilnais komplekts, imitēta kamera",
+     "status": "passed",
+     "date": "2026-12-28T03:30:57Z",
+     "url": "https://github.com/cadet-tools/DrayRay/actions/runs/52215476743",
+     "passed": 1810,
+     "failed": 0
+    }
+   ]
   },
   {
    "v": "0.49.1",
@@ -4636,5 +4836,9 @@
    "approbation": "Nav pierakstīta",
    "published": true
   }
+ ],
+ "lineage": [
+  "2026-12-28T18:55:00Z#c7dea6",
+  "2026-12-28T19:00:00Z#a5050e"
  ]
 }

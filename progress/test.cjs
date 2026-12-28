@@ -29,4 +29,27 @@ assert(Array.isArray(changed.decide) && Array.isArray(changed.queue));
 // PROGRESS.md satur visu, ko rāda lapa.
 const md = markdown(data);
 for (const x of [...allItems(data).map((i) => i.t), ...data.bugs.map((b) => b.orig), ...data.work.map((w) => w.name), ...data.releases.map((r) => r.v), ...data.restore.map((r) => r.ref), ...data.decisions.map((d) => d.q)]) assert(md.includes(x), 'PROGRESS.md trūkst: ' + x);
+// Divi aģenti paralēli: abu izmaiņas paliek; viena un tā paša lauka atšķirīga maiņa ir konflikts.
+const { merge3 } = require('./merge.js');
+const a = copy(), b = copy();
+a.phases[0].items[0].n = 'A piezīme'; a.log.unshift(['2027-01-01', 'A notikums']); a.now.push('A dara');
+b.phases[0].items[0].agent = 'Codex'; b.phases[0].items[1].n = 'B piezīme'; b.log.unshift(['2027-01-01', 'B notikums']);
+b.approvals[0].checks[0].note = 'B pārbaude';
+const both = merge3(data, a, b);
+assert.deepStrictEqual(both.conflicts, []);
+const [first, second] = both.data.phases[0].items;
+assert.deepStrictEqual([first.n, first.agent, second.n, both.data.approvals[0].checks[0].note], ['A piezīme', 'Codex', 'B piezīme', 'B pārbaude']);
+assert.deepStrictEqual(both.data.log.slice(0, 2).map((l) => l[1]).sort(), ['A notikums', 'B notikums']);
+assert(both.data.now.includes('A dara'));
+assert.deepStrictEqual(validate(both.data, a), []);
+assert.deepStrictEqual(validate(both.data, b), []);
+const clash = copy(); clash.phases[0].items[0].n = 'cita piezīme';
+assert.strictEqual(merge3(data, a, clash).conflicts.length, 1);
+// Sākotnējie formulējumi un punktu identifikatori nepazūd.
+const reworded = copy(); const before = reworded.phases[0].items[0].t; reworded.phases[0].items[0].t = before + ' (precizēts)'; derive(reworded, data);
+assert.strictEqual(reworded.phases[0].items[0].orig, before);
+const bug = copy(); bug.bugs[0].orig = 'cits';
+assert(validate(bug, data).some((x) => x.includes('orig')));
+const noid = copy(); noid.approvals[0].checks.pop();
+assert(validate(noid, data).some((x) => x.includes('pārbaudes punkts')));
 console.log('Lapas pārbaudes izturētas');
