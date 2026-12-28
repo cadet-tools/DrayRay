@@ -503,3 +503,10 @@ Stāvoklis **2026-12-28**. „Zarā” nozīmē: kods ir GitHub zarā, publiskaj
 | Neko nezaudēt: esošās prasības, idejas un vēsture; pirms izmaiņām atjaunošanas punkts | Zars `atjaunosana-progresa-lapa-v1`; `check.cjs` neļauj dzēst ierakstus |
 | Aprobācijas atzīmēšana lapā tikai ar drošu glabāšanu, bez GitHub atslēgām klienta kodā | Nav ieviesta; rezultātus ieraksta aģents |
 | Progresa lapai īstais logo, izkārtojums pa visu ekrānu, teksti nepārklājas | Uzbūvēts, pārbaudīts pārlūkā 320–2560 px; Jānis vēl nav apstiprinājis |
+
+### 28.12.2026. · vairāku kameru skats
+
+| Prasība | Statuss |
+|---|---|
+| Uz lielā laukuma var izlikt citu kameru; laukums sadalās tik daļās, cik kameru; viens logs var rādīt abus izvēlētos mērķus | Uzbūvēts 0.62.0 (individuālais režīms), pārbaudīts ar imitētām kamerām; nav testa vidē |
+| Rokturis paneļa platuma maiņai, kā RouteMaster | Uzbūvēts 0.62.0 (individuālais treniņš datorā); nav testa vidē |
