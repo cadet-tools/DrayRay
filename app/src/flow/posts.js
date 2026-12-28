@@ -42,13 +42,13 @@ export function postPicks({ getSession, onChange }) {
       act(async (s, sh) => { if (s.removePost(sh, index)) await s.addPost(sh, index, id); });
     });
     const target = h('select');
-    target.setAttribute('aria-label', t('posts.target'));
+    target.setAttribute('aria-label', t('solo.postsTarget'));
     [post.index, ...freeTargets(shooter)].sort((a, b) => a - b).forEach((i) => target.add(new Option(t('target.n', { n: i + 1 }), i)));
     target.value = String(post.index);
     target.addEventListener('change', () => { audio.click(); const from = post.index, to = Number(target.value); act((s, sh) => s.retargetPost(sh, from, to)); });
     const remove = h('button');
     remove.type = 'button';
-    put(remove, 'posts.remove');
+    put(remove, 'solo.postsRemove');
     remove.addEventListener('click', () => { audio.click(); const index = post.index; act((s, sh) => s.removePost(sh, index)); });
     const view = h('canvas', 'post-view');
     view.width = 320; view.height = 180;
@@ -67,7 +67,7 @@ export function postPicks({ getSession, onChange }) {
     if (!shooter) return;
     const auto = shooter.mode === 'auto';
     el('postAdd').disabled = !auto || !freeDevices(session).length || !freeTargets(shooter).length;
-    put(el('postHint'), !auto ? 'posts.needAuto' : !freeDevices(session).length && !rows.length ? 'posts.needCamera' : 'posts.hint');
+    put(el('postHint'), !auto ? 'solo.postsNeedAuto' : !freeDevices(session).length && !rows.length ? 'solo.postsNeedCamera' : 'solo.postsHint');
     if (rows.length && !drawn) drawn = requestAnimationFrame(draw);
   }
 
@@ -96,7 +96,7 @@ export function postPicks({ getSession, onChange }) {
         ctx.strokeStyle = shooter.color;
         ctx.stroke();
       }
-      const found = r.post.camera.error || (Hinv ? 'posts.found' : 'posts.searching');
+      const found = r.post.camera.error || (Hinv ? 'solo.postsFound' : 'solo.postsSearching');
       if (found !== r.found) {
         r.found = found;
         put(r.state, found, { n: r.post.index + 1 });
