@@ -9,3 +9,5 @@ button.tip-btn:focus-visible:not(:disabled){outline:2px solid var(--focus);outli
 p.hint:is([data-i18n="shots.hint"],[data-i18n="set.guidesHint"],[data-i18n="set.aroundHint"],[data-i18n="set.masksHint"],[data-i18n="win.maskHint"],[data-i18n="feed.hint"],[data-i18n="solo.togetherHint"],[data-i18n="win.multiHint"],[data-i18n="set.irChannelHint"],[data-i18n="set.thresholdHint"],[data-i18n="set.redBoostHint"],[data-i18n="zoom.hint"]){display:none}
 /* Šaurā kolonnā „?” paliek blakus nosaukumam, nevis pārlec jaunā rindā. */
 :is(span,label,b):has(>.tip-btn){display:inline-flex;align-items:center;align-self:center}
+/* Pogai tieši zem virsraksta „?” pieskāriena laukums to neaizsedz. */
+h3:has(>.tip-btn)+button{margin-top:12px}
