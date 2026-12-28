@@ -2,11 +2,15 @@
 
 ## Aktīvā versija
 
-**0.49.1** (zarā). Testa vidē: 0.49.0.
+**0.49.2** (zarā). Testa vidē: 0.49.1.
+
+## 0.49.2
+
+**0.49.2** Brīdinājuma poga pie neaktīvas „Uz treniņu”. Zarā `claude/project-thread-r9jpnf`, testa vidē vēl nav.
 
 ## 0.49.1
 
-**0.49.1** Zem neaktīvas pogas „Uz treniņu” redzams iemesls. Zarā `claude/project-thread-r9jpnf`, testa vidē vēl nav.
+**0.49.1** Zem neaktīvas pogas „Uz treniņu” redzams iemesls. Testa vidē (PR #33).
 
 ## 0.49.0
 

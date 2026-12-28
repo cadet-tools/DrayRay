@@ -249,7 +249,7 @@ const TEXTS = {
   'setup.next': ['Tālāk: {name}', 'Next: {name}'],
   'setup.roster': ['Sadalījums', 'Assignment'],
   'setup.go': ['Uz treniņu', 'Go to training'],
-  'setup.goNeedSafety': ['Vispirms posmā „Drošība” jāapstiprina visi punkti ({n} no {of}).', 'First confirm all points in the “Safety” step ({n} of {of}).'],
+  'setup.goNeedSafety': ['Vispirms apstiprini drošību: {n} no {of}', 'Confirm safety first: {n} of {of}'],
   'setup.print': ['Mērķi drukāšanai', 'Print targets'],
   'setup.printHint': ['Atver jaunā cilnē', 'Opens in a new tab'],
   'cell.shooters': ['Dalībnieki', 'Participants'],

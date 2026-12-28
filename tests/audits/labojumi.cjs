@@ -126,11 +126,14 @@ const app = path.join(__dirname, '../../app/src');
       }
       const why = async () => ({ off: await p.isDisabled('#launchBtn'), seen: await p.isVisible('#launchWhy'), text: await p.textContent('#launchWhy') });
       let at = await why();
-      ok(`${tag}: neaktīvai „Uz treniņu” zem tās ir iemesls`, at.off && at.seen && /0 (no|of) 4/.test(at.text), at);
-      const below = await p.evaluate(() => { const a = document.querySelector('#launchBtn').getBoundingClientRect(), w = document.querySelector('#launchWhy').getBoundingClientRect(); return w.top >= a.bottom - 1 && w.left >= 0 && w.right <= innerWidth + 1; });
-      ok(`${tag}: iemesls ir zem pogas un ietilpst platumā`, below);
+      ok(`${tag}: neaktīvai „Uz treniņu” blakus ir iemesls`, at.off && at.seen && /0 (no|of) 4/.test(at.text), at);
+      const placed = await p.evaluate(() => { const why = document.querySelector('#launchWhy'), w = why.getBoundingClientRect(), a = document.querySelector('#launchBtn').getBoundingClientRect(); return why.tagName === 'BUTTON' && w.height >= 40 && w.left >= 0 && a.right <= innerWidth + 1 && Math.abs(w.top - a.top) < 2; });
+      ok(`${tag}: iemesls ir brīdinājuma poga vienā rindā ar „Uz treniņu”`, placed);
       await p.screenshot({ path: path.join(__dirname, 'shots', `why-${lang}-${width}${lesson ? '-lesson' : ''}.png`) });
-      await step('safety'); await tick(3); await step('list');
+      await p.click('#launchWhy');
+      ok(`${tag}: brīdinājuma poga ved uz drošības posmu`, await p.isVisible('#safetyChecks'));
+      await p.evaluate(() => document.querySelector('#safetyDlg[open]')?.close());
+      await tick(3); await step('list');
       at = await why();
       ok(`${tag}: skaits seko atzīmēm`, at.off && /3 (no|of) 4/.test(at.text), at);
       await step('safety'); await tick(4); await step('list');

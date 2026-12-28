@@ -69,7 +69,8 @@ Posmi 01–09 ir pirmās pārdodamās versijas saturs; 10–12 to padara pārdod
 | Jāņa prasība (saīsināti) | Stāvoklis |
 |---|---|
 | Vadītājam jātiek treniņā bez dalībniekiem, lai noliktu vietas un kalibrētu | Darbojas jau 0.49.0: bloķēja neatzīmētie drošības punkti. Jānis pārbaudīja: „izskatās darbojas” |
-| Zem neaktīvas pogas parādīt iemeslu („pieliec”) | 0.49.1 zarā; testa vidē tikai ar Jāņa atļauju |
+| Zem neaktīvas pogas parādīt iemeslu („pieliec”) | 0.49.1 testa vidē |
+| „Sakārto dizainu, to tekstu pat nevar pamanīt” | 0.49.2 zarā: dzeltena brīdinājuma poga; testa vidē tikai ar Jāņa atļauju |
 
 ### 28.12.2026. · piezīmes pēc 0.48.0 pārbaudes (0.49.0)
 

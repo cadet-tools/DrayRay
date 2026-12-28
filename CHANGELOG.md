@@ -2,9 +2,15 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
-## [0.49.1] – 2026-12-28
+## [0.49.2] – 2026-12-28
 
 Pārbaudīts tikai ar imitētu kameru un starpnieku. Testa vidē vēl nav.
+
+- Iemesls pie neaktīvas „Uz treniņu” tagad ir dzeltena brīdinājuma poga vienā rindā ar pogām; tā ved uz posmu „Drošība”. 0.49.1 pelēko tekstu nevarēja pamanīt.
+
+## [0.49.1] – 2026-12-28
+
+Testa vidē.
 
 - Kad poga „Uz treniņu” ir neaktīva, zem tās redzams iemesls: posmā „Drošība” apstiprināto punktu skaits. Bloķēšanas nosacījumi nav mainīti; treniņu var atvērt arī bez dalībniekiem.
 
