@@ -12,7 +12,7 @@ Viens posms ir viens PR. Katrs beidzas ar versiju, ko Jānis var izmēģināt. V
 
 ## Secība un statuss
 
-**Stāvoklis 2026-12-28, ap 15:15.** Publiskajā vidē un `main` ir **0.49.2** (imitēta kamera). Testa vidē ir **0.52.0** (PR 34, nav apvienots; gaida Jāņa aprobāciju): trāpījumi ap mērķi, tveršanas zona, izslēgtie laukumi, vairāki mērķi vienai personai. Tālāk zarus liek testa vidē pa vienam ([nodošana](HANDOFF.md), [Zari un PR](#zari-un-pr)).
+**Stāvoklis 2026-12-28, ap 15:15.** Publiskajā vidē un `main` ir **0.49.3** (0.49.2 funkcijas, īsta kamera). Testa vidē ir **0.52.0** (PR 34, nav apvienots; gaida Jāņa aprobāciju): trāpījumi ap mērķi, tveršanas zona, izslēgtie laukumi, vairāki mērķi vienai personai. Tālāk zarus liek testa vidē pa vienam ([nodošana](HANDOFF.md), [Zari un PR](#zari-un-pr)).
 
 Rindas ir izpildes secībā, ne numuru secībā; posmu numurus un uzdevumu failus nepārdēvē.
 
@@ -478,3 +478,11 @@ Stāvoklis **2026-12-28**. „Zarā” nozīmē: kods ir GitHub zarā, publiskaj
 | Pēc katra notikuma uzturēt dokumentāciju un progresa lapu (obligāti) | Ierakstīts [norādēs aģentiem](../AGENTS.md); spēkā |
 | Ziņot, kad jaunākā dokumentācija ir gatava, un kad gatava jauna versija, ar to, kas tajā ir | Ierakstīts norādēs; spēkā |
 | Progresa lapai jābūt lasāmai AI, un dokumentos jābūt norādei, lai visi aģenti zina, kas notiek ar DRYRAY | Norāde uz datiem ierakstīta [norādēs aģentiem](../AGENTS.md) un [nodošanā](HANDOFF.md) |
+
+### 28.12.2026. · publiskā vide ar īstu kameru
+
+| Jāņa prasība vai atbilde (saīsināti) | Stāvoklis |
+|---|---|
+| Publisko vidi darbināt pa īstam, ne demonstrācijas režīmā | 0.49.3: publiskajā vidē īstā programma ar kameru; pārbaudīta ar viltus kameru pārlūkā, ne ar aprīkojumu |
+| Praktiskā sistēmas un drošības pārbaude ar reālu aprīkojumu jau notiek, izņemot global shutter kameru un IR lāzeru | Notiek (Jānis); global shutter kamera ar IR lāzeru vēl nav pārbaudīta |
+

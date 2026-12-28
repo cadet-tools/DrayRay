@@ -5,7 +5,7 @@ Konts: CADET Cloudflare konts, maksas plāns Workers Paid (Jānis, 2026-12-24). 
 | Vide | Worker | Adrese | Kad atjaunojas | Kas tajā ir |
 |---|---|---|---|---|
 | Testa, privāta | `dryray-tests` | `https://dryray-tests.cadet-latvia.workers.dev` | katrs PR un `main`, pēc izturētiem testiem (PR ar `[sikums]`: pēc īsās pārbaudes, [AGENTS.md](../AGENTS.md)) | īstā programma no `app/` ar īstu kameru |
-| Publiskā | `dryray` | `https://dryray.cadet-latvia.workers.dev` | tikai `main`, pēc izturētiem testiem | demonstrācija ar imitētu kameru |
+| Publiskā | `dryray` | `https://dryray.cadet-latvia.workers.dev` | tikai `main`, pēc izturētiem testiem | īstā programma no `app/` ar īstu kameru, bez frāzes un testa zīmes |
 
 Testa vide ir viena: tajā ir pēdējais izvietotais PR vai `main`. Augšā centrā maza zīme „TESTA VIDE · versija” (commit ir zīmes atribūtā).
 
@@ -24,6 +24,7 @@ Ja atvērti vairāki PR, testa vide rāda to, kura „Testa vide” darbs beidzi
 | PR atvēršana vai papildināšana | **pārraksta** (pēc testiem) | – |
 | „Saskarnes testi” palaisti ar roku (workflow_dispatch) citā zarā | **pārraksta** | – |
 | PR apvienošana vai push uz `main` | pārraksta | **publicē** |
+| `main` commit ziņā `[tikai publiska]` | – | **publicē** |
 | Ieraksts ar `[skip ci]` | – | – |
 
 **Publiskās vides aizsardzība ir tikai darba kārtība, nevis tehniska bloķēšana** (pārbaudīts 2026-12-26: `main` nav aizsargāts, GitHub rulesets nav). Tāpēc:
@@ -61,6 +62,6 @@ Kad to darīs:
 
 ```
 cd tests/audits && npm ci && cd ../..
-node cloudflare/build-test.cjs && node demo/build.cjs _site
+node cloudflare/build-test.cjs && node cloudflare/build-test.cjs _site --publiska
 npx wrangler@4.177.0 dev -c cloudflare/wrangler.test.json --var TEST_PHRASE:vietēja-pārbaude
 ```

@@ -3,7 +3,7 @@ export default {
   lv: [
     ['p', 'DRYRAY ir maksas programma ar trim bezmaksas izmēģinājumiem. Cenas vēl nav noteiktas.'],
     ['table', [['Piekļuve', 'Kam paredzēta'],
-      ['Publiska demonstrācija', 'Apskatei ar imitētu kameru, bez reģistrācijas'],
+      ['Publiskā izstrādes versija', 'Ar īstu kameru; šobrīd bez reģistrācijas un maksas, kamēr licences nav ieviestas'],
       ['3 bezmaksas izmēģinājumi', 'Treniņš vai nodarbība pēc pieslēgšanās'],
       ['Personīgā licence', 'Individuāliem treniņiem'],
       ['Vadītāja licence', 'Grupas nodarbībām'],
@@ -13,7 +13,7 @@ export default {
   en: [
     ['p', 'DRYRAY is paid software with three free trials. Prices are not set yet.'],
     ['table', [['Access', 'Meant for'],
-      ['Public demo', 'A look with a simulated camera, without registration'],
+      ['Public development version', 'With a real camera; for now without registration or payment, until licences are introduced'],
       ['3 free trials', 'A training or a lesson after signing in'],
       ['Personal licence', 'Individual training'],
       ['Leader licence', 'Group lessons'],

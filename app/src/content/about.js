@@ -10,7 +10,7 @@ export default {
       ['Aprīkojums', [['p', 'Dators, web kamera, sarkanais treniņu lāzers un drukāts mērķis. Ieteicama global shutter kamera ar IR lāzeru. Telefonu var lietot kā kameru.']]],
       ['Drošība', [['ul', ['Tikai acīm drošs treniņu lāzers.', 'Netēmē uz cilvēkiem, dzīvniekiem vai spīdīgām virsmām.', 'Ierocī nav īstas munīcijas.', 'Bērni trenējas pieaugušā uzraudzībā.']]]],
       ['Privātums', [['p', 'Video neieraksta un serverī neglabā. Rezultāti paliek tavā ierīcē. [Privātuma politika](#/privatums)']]],
-      ['Palīdzība un saziņa', [['p', '[Lietotāja instrukcija](#/instrukcija) · [Palīdzība](#/atbalsts) · [Demonstrācija](#/demo) · [Lietošanas noteikumi](#/noteikumi)'], ['p', `${OWNER} · ${EMAIL}`]]]
+      ['Palīdzība un saziņa', [['p', '[Lietotāja instrukcija](#/instrukcija) · [Palīdzība](#/atbalsts) · [Lietošanas noteikumi](#/noteikumi)'], ['p', `${OWNER} · ${EMAIL}`]]]
     ]],
     ['h2', 'Autortiesības un licences'],
     ['p', `${COPYRIGHT}. Visas tiesības aizsargātas.`],
@@ -27,7 +27,7 @@ export default {
       ['Equipment', [['p', 'A computer, a webcam, a red training laser and a printed target. A global shutter camera with an IR laser is recommended. A phone can be used as a camera.']]],
       ['Safety', [['ul', ['Only an eye-safe training laser.', 'Never aim at people, animals or shiny surfaces.', 'No live ammunition in the weapon.', 'Children train under adult supervision.']]]],
       ['Privacy', [['p', 'Video is not recorded or stored on a server. Results stay on your device. [Privacy policy](#/privatums)']]],
-      ['Help and contact', [['p', '[User guide](#/instrukcija) · [Help](#/atbalsts) · [Demo](#/demo) · [Terms of use](#/noteikumi)'], ['p', `${OWNER} · ${EMAIL}`]]]
+      ['Help and contact', [['p', '[User guide](#/instrukcija) · [Help](#/atbalsts) · [Terms of use](#/noteikumi)'], ['p', `${OWNER} · ${EMAIL}`]]]
     ]],
     ['h2', 'Copyright and licences'],
     ['p', `${COPYRIGHT}. All rights reserved.`],

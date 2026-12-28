@@ -1,4 +1,4 @@
-// Sadaļa „Demonstrācija”. inDemo: publiskajā demonstrācijā; app: vietēji palaistā programmā.
+// Sadaļa „Demonstrācija” (vecās saites). inDemo: imitētās kameras salikumā (demo/build.cjs, testiem); app: īstajā programmā.
 export default {
   inDemo: {
     lv: [
@@ -14,14 +14,14 @@ export default {
   },
   app: {
     lv: [
-      ['p', 'Publiskā demonstrācija ir atsevišķa lapa, kur kamera un šāvieni ir imitēti. Reģistrācija un kameras atļauja nav vajadzīga.'],
-      ['p', 'Tajā var apskatīt sākuma ekrānu, izmēģināt treniņu un redzēt rezultātu.'],
-      ['p', '[Atvērt demonstrāciju](https://dryray.cadet-latvia.workers.dev/)']
+      ['p', 'Atsevišķa demonstrācija ar imitētu kameru publiskajā adresē vairs nav. Tur darbojas īstā programma: treniņam vajag kameru, treniņu lāzeru un drukātu mērķi.'],
+      ['p', 'Atverot treniņu, pārlūks prasīs atļauju lietot kameru. Attēlu apstrādā ierīcē un neieraksta.'],
+      ['p', '[Uz sākuma ekrānu](#/) · [Lietotāja instrukcija](#/instrukcija)']
     ],
     en: [
-      ['p', 'The public demo is a separate page where the camera and shots are simulated. No registration or camera permission is needed.'],
-      ['p', 'You can look at the start screen, try a training and see the result there.'],
-      ['p', '[Open the demo](https://dryray.cadet-latvia.workers.dev/)']
+      ['p', 'There is no longer a separate demo with a simulated camera at the public address. The real program runs there: training needs a camera, a training laser and a printed target.'],
+      ['p', 'When you open a training, the browser asks for permission to use the camera. The picture is processed on the device and is not recorded.'],
+      ['p', '[To the start screen](#/) · [User guide](#/instrukcija)']
     ]
   }
 };
