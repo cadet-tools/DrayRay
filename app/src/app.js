@@ -540,6 +540,7 @@ async function leave() {
   if (session) { session.teardown(); session = null; }
   solo.close();
   renderCameraPicks();
+  renderPosts();
   letSleep();
   if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
   panel.toggle(false);

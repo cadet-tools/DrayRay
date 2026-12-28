@@ -5,6 +5,8 @@ Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](
 ## [0.62.0] – 2026-12-28
 
 - Individuālajā treniņā ar vairākām kamerām lielais laukums sadalās tik daļās, cik kameru; katru var parādīt pa visu laukumu un atgriezties pie visām.
+- Uz lielā laukuma poga „+ Pievienot kameru”; logu var būt līdz 12 (katram vajag savu kameru).
+- Starp kameru logiem ir rokturi to platuma un augstuma maiņai; dubultklikšķis atjauno vienādus.
 - Sānu paneļa platumu var mainīt ar rokturi (dators); dubultklikšķis atjauno.
 - Labots: ja papildu kameru izvēlējās par loga kameru, sānu panelī palika tās vecā rinda ar melnu priekšskatu.
 

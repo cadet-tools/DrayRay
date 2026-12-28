@@ -8,12 +8,13 @@ import { audio } from '../audio.js';
 import { listVideoInputs } from '../camera.js';
 import { applyHomography } from '../homography.js';
 import { camGrid } from './camGrid.js';
+import { toast } from '../ui.js';
 
 const h = (tag, cls) => Object.assign(document.createElement(tag), cls ? { className: cls } : {});
 
 export function postPicks({ getSession, onChange }) {
   let rows = [], devices = [], drawn = 0, queue = Promise.resolve();
-  const grid = camGrid();
+  const grid = camGrid({ onAdd: () => add() });
   const shooterOf = (session) => (session?.setup.solo ? session.shooters[0] : null);
   // Saglabā tikai to, ko var atjaunot: mērķi, ierīci un tās nosaukumu (identifikators telefonā mainās).
   const save = (shooter) => onChange(shooter.posts.map((x) => ({ target: x.index, deviceId: x.camera.requestedDeviceId, label: x.camera.label || '' })));
@@ -122,13 +123,17 @@ export function postPicks({ getSession, onChange }) {
     }
   }
 
-  el('postAdd').addEventListener('click', () => {
-    audio.click();
+  // Brīva kamera un mērķis: pievieno. Brīvas kameras nav: piedāvā savienot telefonu.
+  function add() {
     act(async (session, shooter) => {
       const [device] = freeDevices(session), [index] = freeTargets(shooter);
-      if (device && index !== undefined) await session.addPost(shooter, index, device.deviceId);
+      if (shooter.mode !== 'auto') toast('solo.postsNeedAuto', 'warn');
+      else if (device && index !== undefined) await session.addPost(shooter, index, device.deviceId);
+      else if (!device && session.setup.openPhone) session.setup.openPhone();
+      else toast('solo.postsNeedCamera', 'warn');
     });
-  });
+  }
+  el('postAdd').addEventListener('click', () => { audio.click(); add(); });
   navigator.mediaDevices?.addEventListener?.('devicechange', () => render());
 
   // Iepriekšējā treniņa kameras, ja tās joprojām ir pievienotas.

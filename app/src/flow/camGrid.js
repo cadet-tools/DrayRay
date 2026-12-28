@@ -5,12 +5,15 @@ import { el } from '../dom.js';
 import { put, t } from '../i18n.js';
 import { audio } from '../audio.js';
 import { applyHomography } from '../homography.js';
+import { gridHandles } from './gridHandles.js';
 
 const h = (tag, cls) => Object.assign(document.createElement(tag), cls ? { className: cls } : {});
 
-export function camGrid() {
-  let shooter = null, tiles = [], mainButton = null, drawn = 0;
+// onAdd: poga „Pievienot kameru” uz lielā laukuma.
+export function camGrid({ onAdd }) {
+  let shooter = null, tiles = [], mainButton = null, actions = null, drawn = 0;
   let focus = null; // null = visas; 'main' vai papildu kameras mērķis (ExtraTarget)
+  const handles = gridHandles();
 
   function toggle(key) {
     audio.click();
@@ -37,6 +40,7 @@ export function camGrid() {
       put(b, focus === key ? 'solo.camsAll' : 'solo.camsBig');
       b.setAttribute('aria-pressed', String(focus === key));
     }
+    handles.update(shown);
   }
 
   function tile(post) {
@@ -55,12 +59,21 @@ export function camGrid() {
     if (next !== shooter) focus = null;
     shooter = next || null;
     tiles.forEach((x) => x.node.remove());
-    mainButton?.remove();
-    mainButton = null;
+    actions?.remove();
+    actions = mainButton = null;
     tiles = posts.map(tile);
+    if (shooter) {
+      const add = h('button', 'cam-add');
+      add.type = 'button';
+      put(add, 'solo.camsAdd');
+      add.addEventListener('click', () => { audio.click(); onAdd(); });
+      actions = h('div', 'cam-actions');
+      actions.append(add);
+      shooter.root.append(actions);
+    }
     if (tiles.length) {
       mainButton = button('main');
-      shooter.root.append(mainButton);
+      actions.prepend(mainButton);
       el('shooterGrid').append(...tiles.map((x) => x.node));
       if (!drawn) drawn = requestAnimationFrame(draw);
     }
@@ -85,6 +98,7 @@ export function camGrid() {
 
   function draw() {
     drawn = tiles.length && tiles[0].node.isConnected ? requestAnimationFrame(draw) : 0;
+    handles.place();
     for (const x of tiles) {
       const { view, post } = x;
       if (!view.clientWidth) continue;

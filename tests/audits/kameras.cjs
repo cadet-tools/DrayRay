@@ -39,7 +39,7 @@ const POS = { x: 440, y: 90, w: 380 };
       await p.waitForSelector('#postAdd', { state: 'visible', timeout: 20000 });
       await p.check('#soloSafe');
       const state = () => p.evaluate(() => { const s = window.__one; return { cams: s.cameras.map((x) => x.deviceId), posts: s.posts.map((x) => [x.index, !!x.H]), found: s.targetsFound, state: s.state, shots: s.shots.map((q) => ({ score: q.score, target: q.target })) }; });
-      await p.click('#postAdd');
+      await p.click('#shooterGrid .cam-add');
       await p.waitForFunction(() => window.__one.posts.length === 1 && window.__one.targetsFound, null, { timeout: 20000 });
       await p.click('#postAdd');
       await p.waitForFunction(() => window.__one.posts.length === 2 && window.__one.targetsFound, null, { timeout: 20000 });
@@ -83,7 +83,7 @@ const POS = { x: 440, y: 90, w: 380 };
       if ((await state()).state === 'paused') await p.click('#trainStop');
       await p.waitForSelector('#postAdd', { state: 'visible' });
       // Lielais laukums: tik daļās, cik kameru; vienu var parādīt pa visu.
-      const tiles = () => p.evaluate(() => [...document.querySelectorAll('#shooterGrid > *')].filter((e) => e.offsetParent).map((e) => [e.classList[0], Math.round(e.getBoundingClientRect().width), Math.round(e.getBoundingClientRect().height)]));
+      const tiles = () => p.evaluate(() => [...document.querySelectorAll('#shooterGrid > :is(.shooter,.cam-tile)')].filter((e) => e.offsetParent).map((e) => [e.classList[0], Math.round(e.getBoundingClientRect().width), Math.round(e.getBoundingClientRect().height)]));
       check(`${lang}: trīs kameras, trīs daļas lielajā laukumā`, (await tiles()).length === 3, JSON.stringify(await tiles()));
       await p.screenshot({ path: `${__dirname}/shots/kameras_dalas_${vp.width}.png` });
       const whole = await p.$eval('#shooterGrid', (e) => e.clientWidth);
@@ -100,6 +100,25 @@ const POS = { x: 440, y: 90, w: 380 };
       await p.locator('#postList .post-big').last().click();
       check(`${lang}: poga sānu panelī rāda to kameru`, (await tiles()).length === 1);
       await p.locator('#shooterGrid .cam-tile:not(.tile-off) .cam-focus').click();
+      // Rokturi starp kameru logiem.
+      if (vp.width > 900) {
+        const sizes = () => p.$$eval('#shooterGrid > :is(.shooter,.cam-tile)', (list) => list.map((e) => [Math.round(e.getBoundingClientRect().width), Math.round(e.getBoundingClientRect().height)]));
+        const drag = async (sel, dx, dy) => { const box = await p.locator(sel).boundingBox(); const x = box.x + box.width / 2, y = box.y + box.height / 4; await p.mouse.move(x, y); await p.mouse.down(); await p.mouse.move(x + dx, y + dy, { steps: 5 }); await p.mouse.up(); };
+        const even = await sizes();
+        await drag('.cam-handle--x', 100, 0);
+        let now = await sizes();
+        check('rokturis maina logu platumu', now[0][0] > even[0][0] + 60 && now[1][0] < even[1][0] - 60, JSON.stringify([even, now]));
+        await drag('.cam-handle--y', 0, -80);
+        now = await sizes();
+        check('rokturis maina logu augstumu', now[0][1] < even[0][1] - 40 && now[2][1] > even[2][1] + 40, JSON.stringify([even, now]));
+        await p.screenshot({ path: `${__dirname}/shots/kameras_izmeri.png` });
+        await p.locator('#shooterGrid .cam-tile .cam-focus').first().click();
+        check('viena kamera: rokturu nav un tā ir pa visu', await p.locator('.cam-handle').count() === 0 && (await tiles())[0][1] >= whole - 4, JSON.stringify(await tiles()));
+        await p.locator('#shooterGrid .cam-tile:not(.tile-off) .cam-focus').click();
+        check('pēc atgriešanās izmēri saglabāti', JSON.stringify(await sizes()) === JSON.stringify(now), JSON.stringify([now, await sizes()]));
+        await p.dblclick('.cam-handle--x', { position: { x: 10, y: 40 } }); await p.dblclick('.cam-handle--y', { position: { x: 40, y: 10 } });
+        check('dubultklikšķis atjauno vienādus', JSON.stringify(await sizes()) === JSON.stringify(even), JSON.stringify([even, await sizes()]));
+      } else check(`${lang}: telefonā rokturu starp kamerām nav`, await p.locator('.cam-handle').count() === 0);
       // Paneļa platums.
       if (vp.width > 900) {
         const side = () => p.$eval('#soloSide', (e) => Math.round(e.getBoundingClientRect().width));
@@ -159,6 +178,18 @@ const POS = { x: 440, y: 90, w: 380 };
       await p.locator('#postList .post button').first().click();
       await p.waitForTimeout(800);
       check(`${lang}: kameru var noņemt, un tā izslēdzas`, (await state()).posts.length === before.posts.length - 1 && (await state()).cams.length === before.cams.length - 1, JSON.stringify(await state()));
+      // Daudz logu: 12 imitētas kameras, pievieno no lielā laukuma līdz 11 logiem.
+      await p.evaluate(() => { window.__sim.devs = 'ABCDEFGHIJKL'.split(''); navigator.mediaDevices.dispatchEvent(new Event('devicechange')); });
+      await p.waitForTimeout(800);
+      for (let n = await p.evaluate(() => window.__one.posts.length); n < 10; n++) {
+        await p.click('#shooterGrid .cam-add');
+        await p.waitForFunction((k) => window.__one.posts.length === k, n + 1, { timeout: 20000 });
+        await p.waitForTimeout(250);
+      }
+      await p.waitForTimeout(1200);
+      const many = await tiles();
+      check(`${lang}: 11 logi lielajā laukumā, visi redzami`, many.length === 11 && many.every(([, w, hh]) => w >= 150 && hh >= 120), JSON.stringify(many));
+      await p.screenshot({ path: `${__dirname}/shots/kameras_daudz_${vp.width}.png` });
       check(`${lang}: bez JS kļūdām`, !errs.length, errs.join());
       await c.close();
     }

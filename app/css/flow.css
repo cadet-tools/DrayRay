@@ -1570,6 +1570,11 @@ dialog.lesson-zoom[open]{box-sizing:border-box;position:fixed;inset:0;margin:0;w
 .cam-tile canvas{position:absolute;inset:0;width:100%;height:100%}
 .cam-label{position:absolute;left:8px;bottom:8px;right:8px;margin:0;font-size:13px;color:#fff;text-shadow:0 0 4px #000,0 0 4px #000;pointer-events:none}
 .cam-focus{position:absolute;top:8px;left:8px;z-index:8;background:rgba(10,13,14,.85);min-height:44px}
+.cam-actions{position:absolute;top:8px;left:8px;z-index:8;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.cam-actions button{position:relative;top:auto;left:auto;background:rgba(10,13,14,.85);min-height:44px}
+#app:not([data-view=start]) .cam-add{display:none}
+/* Daudz logu: pogas mazākas, lai neaizsedz attēlu. */
+#shooterGrid:is([data-tiles="5"],[data-tiles="6"],[data-tiles="7"],[data-tiles="8"],[data-tiles="9"],[data-tiles="10"],[data-tiles="11"],[data-tiles="12"]) :is(.cam-focus,.cam-add){font-size:12px;min-height:32px;padding:4px 8px}
 #shooterGrid .shooter{position:relative}
 .post .post-big{grid-column:1/-1}
 @media (orientation:portrait){#shooterGrid[data-tiles]{grid-template-columns:minmax(0,1fr)}}
@@ -1583,3 +1588,13 @@ dialog.lesson-zoom[open]{box-sizing:border-box;position:fixed;inset:0;margin:0;w
 }
 #sideDivider::before{content:'';width:12px;height:68px;border-radius:12px;border:1px solid var(--line);background:linear-gradient(var(--muted),var(--muted)) center / 2px 24px no-repeat var(--surface)}
 #sideDivider:is(:hover,:focus-visible,.is-dragged)::before{height:96px;border-color:var(--go)}
+
+/* Rokturi starp kameru logiem (flow/gridHandles.js). */
+#shooterGrid[data-tiles]{position:relative}
+.cam-handle{position:absolute;z-index:9;display:grid;place-items:center;touch-action:none}
+.cam-handle--x{top:0;width:20px;margin-left:-10px;cursor:col-resize}
+.cam-handle--y{left:0;height:20px;margin-top:-10px;cursor:row-resize}
+.cam-handle::before{content:'';border-radius:10px;border:1px solid var(--line);background:var(--surface)}
+.cam-handle--x::before{width:10px;height:56px}
+.cam-handle--y::before{width:56px;height:10px}
+.cam-handle:is(:hover,:focus-visible,.is-dragged)::before{border-color:var(--go);background:var(--go)}
