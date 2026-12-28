@@ -131,8 +131,13 @@ const G = {
     ok('„NOTĪRĪT” sērijas laikā sēriju nedzēš', await busy());
     await p.waitForTimeout(2800);
     await press(62, 150);
-    await p.waitForFunction(() => document.querySelector('#stopAllBtn').disabled, null, { timeout: 8000 });
+    // Kopš 0.53.0 tāpat kā poga: pirmais aptur, otrs pabeidz apturēto.
+    await p.waitForFunction(() => window.getComputedStyle && /Pabeigt|Finish/.test(document.querySelector('#stopAllBtn').textContent), null, { timeout: 8000 });
     ok('šāviens pa „APTURĒT” aptur sēriju', true);
+    await p.waitForTimeout(2800);
+    await press(62, 150);
+    await p.waitForFunction(() => document.querySelector('#stopAllBtn').disabled, null, { timeout: 8000 });
+    ok('otrs šāviens pabeidz apturēto', true);
     await p.waitForTimeout(2800);
     await press(148, 150);
     await phase('^Gatavs');

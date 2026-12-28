@@ -342,10 +342,10 @@ const G = {
     ok('vēsturē zonu punkti', (await history(p))[0].shots.map((x) => x.score).join() === '5,3,1,5,0');
     await p.screenshot({ path: 'shots/zonas-rezultats.png', fullPage: true });
     await p.evaluate(() => { location.hash = '#/progress'; });
-    await p.click('.hist-item summary');
-    await p.waitForSelector('.hist-item svg.dtarget polygon');
-    ok('vēsture rāda lapas zīmējumu un 14 no 25', (await text(p, '.hist-item summary b')) === '14 / 25', await text(p, '.hist-item summary b'));
-    await p.locator('.hist-item').screenshot({ path: 'shots/zonas-vesture.png' });
+    await p.click('.hist-item');
+    await p.waitForSelector('.hist-view svg.dtarget polygon');
+    ok('vēsture rāda lapas zīmējumu un 14 no 25', (await text(p, '.hist-head b')) === '14 / 25', await text(p, '.hist-head b'));
+    await p.locator('.hist-view').screenshot({ path: 'shots/zonas-vesture.png' });
     noErrors(p);
   },
   async kvalifikacija(b) {
