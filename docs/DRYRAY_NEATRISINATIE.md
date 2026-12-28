@@ -159,6 +159,19 @@ Jānis datorā un telefonā saskarni atzina par pieņemamu. Tā **nav** fiziskā
 - Vēsture ir tikai vienā ierīcē (CSV eksports ir; importa un sinhronizācijas nav). Ietilpību ierobežo pārlūka krātuve (parasti tūkstošiem sēriju). Brīvā trenēšanās netiek saglabāta.
 - Dalībnieku vārdi pārlūkā nav šifrēti; termiņa iestatījums, eksports un atbildības teksts lietošanas noteikumos vēl jāizveido (L3, L4).
 
+## Zonu lapu vingrinājumi (0.37.0)
+
+- Ar izdrukātām lapām un īstu lāzeru nav pārbaudīts (arī mazās zonas: sektoru dubultā un trīskāršā josla).
+- Programma neatpazīst, kura lapa ir kameras skatā; uzticas lietotāja izvēlei.
+- Telefona rezultātu spogulis rāda gredzenu mērķi arī zonu lapas sērijai.
+- Vadītāja nodarbībā šie vingrinājumi vēl nav.
+
+## Vingrinājumi un dueļi (0.32.0)
+
+- Ar īstu lāzeru nav pārbaudīts neviens jaunais veids. Dzinējs pirmās 200 ms pēc sērijas sākuma šāvienu neskaita.
+- Vadītāja nodarbībā, ar vairākām kamerām un ar dalībnieku telefoniem vingrinājumi un dueļi vēl nestrādā.
+- Ieskaites slieksnis, laika limiti un priekšlaicīga šāviena noteikums ir izstrādes izvēles ([lēmumi](DRYRAY_DECISIONS.md)); gaida Jāņa vērtējumu praksē.
+
 ## Fiziskais aprīkojums
 
 Uz šiem jautājumiem var atbildēt tikai Jānis vai pārbaude ar īstu aprīkojumu.
@@ -238,3 +251,11 @@ Lai saskarne nemaldinātu, K5 un K6 izvēles ir cilnē „Papildu” ar piezīmi
 - D5 atkārtoti redzams. P10 pēc nodarbības pabeigšanas līdzās “Nodarbība pabeigta” paliek “Dalība — Pieteikta”. [Imitētas nodarbības attēli](ekranuznemumi/audits/kandidats/dalibnieks.jpg). Jāpārbauda statusa nozīme, to nedrīkst maskēt ar CSS. Loģika un teksts nav mainīti.
 - Sākuma komplektā ar Windows Chrome imitētā kamera atsevišķos scenārijos atrada trīs no četriem kodiem. Ar AUDIT_CPU=1 punktu tests izturēts. Tas neapstiprina fiziskās kameras darbību.
 - B06 un B09 paliek atlikti. Neviena 25.12. vai 26.12. prasība ar vizuālu labojumu nav apstiprināta.
+
+## Mērķu bibliotēka (0.36.0)
+
+- Siluetu, sektoru, desmit apļu un figūru zonu punktus programma vēl neskaita; dati ir `app/src/targets/catalog.js`.
+- Drukātas lapas un vadības lapa ar īstu kameru un lāzeru nav pārbaudītas.
+- Imitētā pārbaudē kods 20 (1. mērķa augšējais labais) dažos izmēros nenolasās vienā kadrā; tāpat bija ar līdzšinējo lapu.
+- `app/tools/generate_target.py` un `app/targets/*.png` rāda veco lapas izskatu.
+

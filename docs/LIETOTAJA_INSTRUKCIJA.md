@@ -61,10 +61,14 @@ DRYRAY galvenā daļa ir treniņš. Izglītības sadaļa ir saglabāta, bet izv�
 
 ## 2. Izdrukā mērķus
 
-1. Atver **Izvēlne → Aprīkojums**, spied **Mērķi drukāšanai** un tad **Drukāt visus**.
+1. Atver **Izvēlne → Mērķu bibliotēka**. Izvēlies, cik lapu komplektā (1–4), un pie vajadzīgā mērķa spied **Drukāt**. Sadaļā **Komplekts vingrinājumam** programma iesaka mērķi izvēlētajam vingrinājumam.
 2. Izvēlies A4 un **100% mērogu**, bez pielāgošanas lapai.
 3. Katram dalībniekam vajag savu lapu: 1. dalībniekam „Mērķis 1”, otrajam „Mērķis 2”.
 4. Piestiprini lapu līdzeni. Visiem četriem stūru kodiem jābūt redzamiem.
+
+Programma punktus pagaidām skaita pēc 10 gredzeniem ap lapas centru, tāpēc precīzi rezultāti ir gredzenu mērķim un siluetam ar gredzeniem. Pārējo mērķu zonas vēl neskaita.
+
+**Vadības lapa.** Izdrukā to un novieto kamerai redzamā vietā, prom no mērķiem. Šāviens pa **SĀKT / APTURĒT** sāk vai aptur sēriju, pa **NOTĪRĪT** notīra rezultātu (tikai tad, kad sērija nenotiek). Vajag automātisko mērķa atrašanu. Individuālajā treniņā drošībai jābūt apstiprinātai.
 
 ## 3. Izvēlies, kas trenējas
 
@@ -89,6 +93,17 @@ Ja treniņa laikā parādās, ka mērķis pazudis vai pakustējies, parādi kame
 ![Treniņš](ekranuznemumi/0.21.1_trenins.jpg)
 
 ![Rezultāts](ekranuznemumi/0.20_rezultats.jpg)
+
+### Vingrinājumi un dueļi
+
+Sadaļā **Vingrinājumi** individuālajā vidē ir arī grupēšana, ieskaite, sērija ar laiku, ātrums, precizitāte un ātrums, uz signālu, šaut / nešaut un secība. Sadaļā **Duelis** ir seši dueļi 2–4 dalībniekiem.
+
+1. Izvēlies veidu un, ja jautā, dalībnieku vai mērķu skaitu. Katram mērķim vajag savu izdrukātu lapu, visām jābūt vienas kameras skatā.
+2. Apstiprini drošību un spied **Sākt**. Ja ir nejaušs signāls, gaidi pīkstienu.
+3. Šāviens pirms signāla kārtu sāk no jauna; atkārtotu neieskaita un kārtu šis dalībnieks zaudē.
+Vēl ir nosauktā vieta (pēc signāla trāpi tur, kur pateikts), atmiņa, laika norma, seši ātri, šāviena pulkstenis, bez kļūdas, pulkstenis un 101 (atņem punktus tieši līdz nullei).
+
+4. Beigās redzams rezultāts vai uzvarētājs. **Vēlreiz** sāk to pašu uzdevumu, **Apturēt** kārtu neieskaita.
 
 ## 5. Grupas nodarbība
 

@@ -6,6 +6,12 @@ Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](
 
 - Pie izvēlēm visā programmā „?” ar īsu skaidrojumu (datorā arī uzvirzot peli). Garās paskaidrojuma rindas, ko tas aizstāj, ekrānā vairs nestāv. Uztveršana un punkti nemainās. Versiju numuri 0.56–0.57 rezervēti paralēliem darbiem.
 
+
+## [0.57.0] – 2026-12-28
+
+Testa vidē vēl nav. Pārbaudīts tikai ar imitētu kameru.
+
+- Vingrinājumi, dueļi, mērķu bibliotēka un vadības lapa (zari 0.32.0–0.37.0, skat. zemāk) pārnesti uz 0.55.0 dizainu un trāpījumu tveršanu.
 ## [0.55.1] – 2026-12-28
 
 - Tuvināšanas lodziņā „Spoguļattēls”: apgriež kameras skatu pa kreisi un pa labi. Trāpījumu uztveršana nemainās.
@@ -325,6 +331,63 @@ Pēc Jāņa pārbaudes ar īstu telefonu (0.33.0). Numuri 0.34.0–0.36.0 aizņe
 ### Mainīts
 
 - Uztveršana mērķa zonā nemainās. Ārpus tās strādā atsevišķa uztveršana, kas skaita tikai nelielu jaunu punktu (web kamerai ar sarkano lāzeru tikai sarkanu). Ar īstu lāzeru un kameru nav pārbaudīts.
+
+## [0.37.0] – 2026-12-25
+
+### Pievienots
+
+- Vingrinājumi uz zonu lapām: silueta zonas, apļi uz silueta, kvalifikācija, desmit apļi, 2 krūtīs un 1 galvā, galva pēc signāla, ķīlnieks, ķīlnieka galva, atrodi un trāpi, figūru secība, nejaušie apļi, ap disku, 301 un trīs dueļi. Izvēles logs pasaka, kura lapa jāizdrukā.
+- Punktus dod lapas zonas; kameras skats, grafiskais mērķis, rezultāts un vēsture rāda to pašu lapu.
+- Pārbaudīts ar imitētu kameru un drukas lapu attēliem; ar izdrukātām lapām un īstu lāzeru nav.
+
+### Zināms
+
+- Telefonā, kas spoguļo datora rezultātu, zonu lapas vietā vēl redzams gredzenu mērķis (punkti ir pareizi).
+
+## [0.36.0] – 2026-12-25
+
+### Pievienots
+
+- Mērķu bibliotēka (**Izvēlne → Mērķu bibliotēka**): gredzenu mērķis, pieci silueti (tostarp ķīlnieks), desmit apļi, sektoru mērķis, figūras un cipari un vadības lapa. Visi ar DRYRAY logo, komplektā 1–4 lapas ar saviem stūra kodiem, ar ieteikumu vingrinājumam.
+- Vadības lapa: ar lāzeru sāk, aptur un notīra treniņu (`app/src/control/`). Pārbaudīta tikai ar imitētu kameru.
+- Mērķu zīmējumi un vērtēšanas zonas kā dati (`app/src/targets/`); pārbaude `tests/audits/lapas.cjs`.
+
+### Mainīts
+
+- Drukas lapa: izvēlas mērķi un lapu skaitu; jauns izkārtojums ar logo. Kodi un gredzeni ir tajās pašās vietās.
+- Uz lapām logo ir pelēktoņos: web kameras režīmā sarkanu laukumu uz lapas uztver kā lāzera punktu.
+
+### Zināms
+
+- Siluetu, sektoru un figūru zonu punktus šajā versijā programma vēl neskaita (skaita no 0.37.0).
+
+## [0.35.0] – 2026-12-25
+
+### Pievienots
+
+- Taktiskie: nosauktā vieta, atmiņa, laika norma, seši ātri, šāviena pulkstenis. Precizitāte: bez kļūdas. Spēles: pulkstenis, 101 un 101 duelis. Filtrs „Spēles”.
+- Pārbaudīts ar imitētu kameru; ar īstu lāzeru nav.
+
+### Mainīts
+
+- Vingrinājumi un noteikumi sadalīti atsevišķos failos, lai jaunus var pievienot bez konfliktiem.
+
+
+## [0.32.0] – 2026-12-25
+
+Šie ieraksti (0.32.0–0.37.0) veidoti atsevišķos zaros pirms 0.53.0.
+
+### Pievienots
+
+- Posms 05: vingrinājumi kā dati (`app/src/drills/`) individuālajā vidē: grupēšana, ieskaite, sērija ar laiku, ātrums, precizitāte un ātrums, uz signālu, šaut / nešaut, secība.
+- Seši dueļi 2–4 dalībniekiem pie vienas kameras: precizitātes, ātruma, jauktais, reakcijas, secības, izslēgšanas. Kopīgs nejaušs signāls, priekšlaicīga šāviena pārbaude, uzvarētāja ekrāns.
+- Vingrinājumu filtrs „Taktiskie”; „Duelis” sākumlapā un izvēlnē vairs nav „Izstrādē”.
+- Pārbaudes `tests/audits/drilli-logika.mjs` un `drilli.cjs` (imitēta kamera).
+
+### Mainīts
+
+- Dalībnieka logā neierobežotu šāvienu skaitu rāda ar „∞”, nevis „Infinity”.
+- Precizitātes sērijas, punktu skaitīšana un uztveršana nav mainītas. Vadītāja nodarbībā jaunie veidi vēl ir „Izstrādē”. Ar īstu lāzeru nekas nav pārbaudīts.
 
 ## [0.28.0] – 2026-12-25
 

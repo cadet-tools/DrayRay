@@ -25,14 +25,15 @@ const ok = (name, list) => { if (list.length) bad++; console.log(`${list.length 
   const used = new Set([...code.matchAll(isKey)].map((m) => m[1]));
   ok('visas lietotās atslēgas ir vārdnīcā', [...used].filter((k) => !T[k]));
   // Saliktas atslēgas: `cell.${solis}`, `${all|one}.poga`.
-  const dynamic = /^(dm\.(level|src|flag|shape|size)|an|course|cell|all|one|edu\.cell|task|about|level|shape|cat|lib|nav|who|ex|prep|wip)\./;
+  const dynamic = /^(dm\.(level|src|flag|shape|size)|an|course|cell|all|one|edu\.cell|task|about|level|shape|cat|lib|nav|who|ex|prep|wip|drill\.(zone|shade|shape))\./;
   ok('vārdnīcā nav lieku atslēgu', keys.filter((k) => !used.has(k) && !dynamic.test(k)));
 
   // Teksti kodā ārpus vārdnīcas (komentāri neskaitās).
   const stray = [];
   for (const f of files) {
     if (f === 'src/edu/questions.js') continue; // abu valodu jautājumus pārbauda izglitiba.cjs
-    if (f === 'src/targets/catalog.js') continue; // lapu tekstus abās valodās pārbauda studio.cjs
+    if (f.startsWith('src/drills/catalog/')) continue; // abas valodas prasa vingrinājuma shēma (drilli-logika)
+    if (f === 'src/targets/catalog.js') continue; // lapu tekstiem abas valodas pārbauda lapas.cjs
     if (f.startsWith('src/content/')) continue; // garie teksti: abu valodu uzbūvi salīdzina zemāk
     const body = read(f).replace(/<!--[\s\S]*?-->|\/\*[\s\S]*?\*\/|^\s*\/\/.*$|\s\/\/ .*$/gm, '').replace(/<p id="boot"[\s\S]*?<\/p>/, '');
     body.split('\n').forEach((line) => { if (/[āčēģīķļņšūž]/i.test(line)) stray.push(`${f}: ${line.trim().slice(0, 60)}`); });

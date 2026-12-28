@@ -129,6 +129,30 @@ access/entitlements.js (noteikumi; programma vēl neizmanto) → vēlāk: server
 3. Izveido **Web application** OAuth klientu ar „Authorized JavaScript origins”: `http://localhost:8000`, `https://dryray-tests.cadet-latvia.workers.dev`, `https://dryray.cadet-latvia.workers.dev`.
 4. Iedod aģentam **Client ID**. Client secret nevajag; to nesūti un repozitorijā neliec.
 
+## Vingrinājumi un dueļi (0.32.0)
+
+`app/src/drills/`: `catalog/` (vingrinājumi kā dati, fails uz grupu; `catalog.js` tos savāc), `schema.js` (lauki un vērtības; nepazīstamu noraida), `rules/` (fails uz noteikumu, reģistrs `rules/index.js`), `rules.js` (kopīgie limiti un uzvarētājs, bez DOM), `zones.js` (mērķa vietas), `run.js` (signāls, kārtas, priekšlaicīgs šāviens), `view.js` (dialogs, josla, rezultāts).
+
+Shēmai papildus uzdevuma laukiem ir `duel` (duelis), `rounds` (kārtu skaits) un `knockout` (izslēgšana). 
+
+### Kā pievienot jaunu, neko citu nesabojājot (Jānis, 2026-12-25)
+
+| Ko pievieno | Kur | Ko vairs nevajag mainīt |
+|---|---|---|
+| Vingrinājumu ar esošu noteikumu | viens ieraksts `drills/catalog/<grupa>.js` | ekrānu, tekstu vārdnīcu, sarakstu |
+| Jaunu noteikumu | fails `drills/rules/<nosaukums>.js`, rinda `rules/index.js`, jauni teksti `i18n.js` | norisi, rezultāta ekrānu, shēmu |
+| Mērķa lapu | ieraksts `app/src/targets/catalog.js` ar zīmējumu un zonām u/v koordinātēs; vingrinājums to nosauc ar `sheet` | dzinēju, noteikumus |
+
+Vingrinājuma nosaukums un apraksts abās valodās ir pašā ierakstā. Dublētu `id` un nepazīstamu lauku programma noraida ielādes brīdī, un to pārbauda `drilli-logika.mjs`. `id` pēc publicēšanas nemaina, jo tas ir vēsturē. Vingrinājums uz zonu lapas norāda `sheet` un `targets.kind: 'lapa'`; `pool` un `picks` apraksta nejaušu uzdevumu. Tad logam ir `shooter.sheet`: punktus dod zona (`targets/zoneHit.js`), un kameras skats, grafiskais mērķis, rezultāts un vēsture zīmē to pašu lapu (`targets/picture.js`). Bez `shooter.sheet` viss strādā kā līdz šim, pēc gredzeniem. Programma neatpazīst, kura lapa izdrukāta: stūra kodi visām lapām ir vienādi, tāpēc dialogs pasaka, kura jāizdrukā.
+
+`run.js` dzinēju un `shooter.js` uztveršanu nemaina: tas sāk un beidz dalībnieku logu sērijas un nolasa to šāvienus. Ar nejaušu signālu logs uztver jau pirms signāla, tāpēc viss, kas reģistrēts līdz signālam, ir priekšlaicīgs šāviens. Vairāku mērķu uzdevumā katram mērķim ir savs logs pie tās pašas kameras.
+
+Noteikumi `vieta`, `serija` un `atpakal` (0.34.0) un lauki `group`, `goal`, `minRing`, `memory` paplašina to pašu shēmu.
+
+### Projicēti un kustīgi mērķi (iecere, nav būvēts)
+
+Lai vēlāk mērķus rādītu ar projektoru: mērķa zīmējumu veido no tiem pašiem datiem, kas punktus; projicētajā attēlā ir tie paši četri ArUco kodi, tāpēc dzinējs un u/v koordinātes nemainās. Kustīgai animācijai zonas vieta būs funkcija no laika kopš signāla, un noteikumi to vērtēs šāviena brīdī `t`, kas šāvienam jau ir. Jāpārbauda atsevišķi: projektora gaisma var traucēt lāzera uztveršanu.
+
 ## Kalibrēšanas piedāvājums un mērķa kustība (0.21.5)
 
 - `flow/calibPrompt.js` rāda logu, kad katra kamera redz mērķi; izvēli atceras lapas atmiņā.
@@ -187,3 +211,10 @@ Jāņa prasība, 2026-12-25: jaunus mērķus un vingrinājumus var pievienot vē
 ## QR skeneris un mērķu piešķiršana (0.47.0)
 
 `flow/scanner.js` atver kameru tikai skenera logā, dekodē ar `connect/vendor/jsqr.js` un pieņem tikai šīs adreses maršrutus `#/savienot…`. `assign.js` un `session.js` piešķir mērķa numuru, kas unikāls visām kamerām; automātiskajā režīmā nekalibrēts logs paņem redzamu brīvu mērķi.
+## Mērķu bibliotēka un vadības lapa (0.36.0)
+
+- `app/src/targets/catalog.js`: katras lapas zīmējums un zonas vienuviet. Zonas ir dzinēja `u`, `v` koordinātēs; pirmā zona, kurā ir punkts, uzvar. `scoring`: `rings`, `zones` (skaita vingrinājumos ar `sheet`, 0.37.0) vai `control`. To pašu datu formu vēlāk var zīmēt arī projektorā.
+- `sheet.js`: lapa drukai un priekšskatījumam. Marķieri ir atsevišķs HTML slānis virs SVG.
+- `app/src/control/controlSheet.js`: ja kamera redz vadības lapu (kodi 170–200), tai strādā atsevišķs `HitEngine`; dalībnieku logu uztveršana nemainās. Pēc darbības 2,5 s pauze; kustības laikā neko neizpilda.
+- Uz drukas lapām nedrīkst būt sarkanu laukumu: `detectLaserInRegion` režīmā `red` tos pieņem par punktu, un pēc tam īstos šāvienus neieskaita.
+

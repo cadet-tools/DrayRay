@@ -27,8 +27,8 @@ fs.copyFileSync(path.join(cv, 'dist/opencv.js'), path.join(out, 'vendor/opencv.j
 fs.copyFileSync(path.join(cv, 'LICENSE'), path.join(out, 'vendor/opencv-LICENSE.txt'));
 edit('src/aruco-opencv.js', [['https://docs.opencv.org/4.x/opencv.js', './vendor/opencv.js']]);
 
-// Marķieru raksti no drukas lapu saraksta, lai imitētie mērķi vienmēr sakrīt ar īstajiem.
-const markers = fs.readFileSync(path.join(root, 'app/src/targets/markers.js'), 'utf8').match(/const MARKER_BITS = (\{[\s\S]*?\n\});/)[1];
+// Marķieru raksti no drukas lapas, lai imitētie mērķi vienmēr sakrīt ar īstajiem.
+const markers = fs.readFileSync(path.join(root, 'app/src/targets/markers.js'), 'utf8').match(/export const MARKER_BITS = (\{[\s\S]*?\n\});/)[1];
 fs.writeFileSync(path.join(out, 'demo.js'), `window.DEMO_MARKERS = 'app' in document.currentScript.dataset ? ${markers} : null;\n${fs.readFileSync(path.join(__dirname, 'demo.js'), 'utf8')}`);
 
 const style = `<style>:root{--demo-h:26px}

@@ -16,6 +16,9 @@ export const TARGET_CONFIG = {
     { ids: { topLeft: 130, topRight: 140, bottomRight: 150, bottomLeft: 160 } }
   ],
 
+  // Vadības lapa (šāviens pa to sāk, aptur vai notīra treniņu). Nav dalībnieka mērķis.
+  controlIds: { topLeft: 170, topRight: 180, bottomRight: 190, bottomLeft: 200 },
+
   // Saglabāts saderībai ar veco kodu (pirmais mērķis).
   markerIds: { topLeft: 10, topRight: 20, bottomRight: 30, bottomLeft: 40 },
 

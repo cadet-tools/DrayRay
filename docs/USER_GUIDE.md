@@ -63,10 +63,14 @@ The main part of DRYRAY is training. The education section is kept, but it is no
 
 ## 2. Print the targets
 
-1. Open **Menu → Equipment**, press **Print targets**, then **Print all**.
+1. Open **Menu → Target library**. Choose how many sheets a set has (1–4) and press **Print** under the target you need. **Set for an exercise** suggests a target for the chosen exercise.
 2. Choose A4 and **100% scale**, without fitting to the page.
 3. Each participant needs their own sheet: “Target 1” for participant 1, “Target 2” for participant 2.
 4. Attach the sheet so that it is flat. All four corner codes must be visible.
+
+The app currently scores by the 10 rings around the centre of the sheet, so results are exact for the ring target and the silhouette with rings. The zones of the other targets are not scored yet.
+
+**Control sheet.** Print it and put it in camera view, away from the targets. A shot on **START / STOP** starts or stops a series; a shot on **CLEAR** clears the result (only while no series is running). It needs automatic target detection. In individual training, safety has to be confirmed first.
 
 ## 3. Choose who is training
 
@@ -91,6 +95,17 @@ If the app says the target is lost or has moved, show all four codes to the came
 ![Training](ekranuznemumi/0.21.1_trenins.jpg)
 
 ![Result](ekranuznemumi/0.20_rezultats.jpg)
+
+### Exercises and duels
+
+Under **Exercises** in the individual environment there are also grouping, test series, timed series, speed, precision and speed, on signal, shoot / no-shoot and sequence. Under **Duel** there are six duels for 2–4 players.
+
+1. Choose a type and, if asked, the number of players or targets. Each target needs its own printed sheet, all in view of one camera.
+2. Confirm safety and press **Start**. With a random signal, wait for the beep.
+3. A shot before the signal restarts the round; a second early shot does not count and that player loses the round.
+There are also called spot (after the signal, hit the part that is named), memory, par time, six fast, shot clock, no mistakes, around the clock and 101 (take points off to exactly zero).
+
+4. The result or the winner is shown at the end. **Again** repeats the task, **Stop** discards the round.
 
 ## 5. Group lesson
 

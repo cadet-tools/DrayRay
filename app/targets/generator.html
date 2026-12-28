@@ -29,6 +29,16 @@
     box-shadow:0 0 0 1px #0002, 0 10px 30px #0003;overflow:hidden;
     -webkit-print-color-adjust:exact;print-color-adjust:exact}
   .sheet>svg{display:block}
+  .bar select{font:600 14px/1 Inter,"Segoe UI",Arial,sans-serif;min-height:44px;padding:0 10px;background:#111617;color:var(--ink);border:1px solid var(--line);border-radius:6px;max-width:100%}
+  .bar label{display:flex;gap:8px;align-items:center;font-size:14px;color:#a9b3b0}
+  .sheet>svg{display:block}
+  .sheet .title{position:absolute;left:0;right:0;top:4mm;text-align:center;font-family:Arial;font-size:4.4mm;font-weight:700}
+  .sheet .ids{position:absolute;left:0;right:0;top:9.5mm;text-align:center;font-family:Arial;font-size:2.8mm;color:#444}
+  .sheet .foot{position:absolute;left:0;right:0;bottom:3mm;text-align:center;font-family:Arial;font-size:2.6mm;color:#555}
+  .mwrap{position:absolute;background:#fff}
+  .mlbl{position:absolute;font-family:Arial;font-size:2.8mm;color:#555;text-align:center;width:43mm}
+  .brand{position:absolute;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .brand img{max-width:100%;max-height:100%;object-fit:contain}
   @media screen {
     .bar{display:grid;grid-template-columns:1fr auto auto;gap:8px 16px;padding:12px max(16px,calc((100% - 794px)/2))}
     .bar h1{font-size:clamp(18px,3vw,24px)}
@@ -49,8 +59,9 @@
   @media print{
     body{background:#fff}
     .bar{display:none}
-    .sheets{padding:0;gap:0}
-    .sheet{box-shadow:none;page-break-after:always}
+    .sheets{padding:0;gap:0;display:block}
+    .sheet{width:210mm;height:297mm;box-shadow:none;break-after:page}
+    .sheet:last-child{break-after:auto}
     @page{size:A4;margin:0}
   }
 </style>
@@ -58,6 +69,8 @@
 <body>
 <header class="bar">
   <h1 data-i18n="print.title"></h1>
+  <label><span data-i18n="print.target"></span><select id="sheetPick"></select></label>
+  <label><span data-i18n="print.copies"></span><select id="copiesPick"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4" selected>4</option></select></label>
   <button id="printBtn" data-i18n="print.button"></button>
   <span class="status" id="status"></span>
   <span class="lang"><button data-lang-set="lv">LV</button><button data-lang-set="en">EN</button></span>
@@ -70,18 +83,31 @@ new ResizeObserver(([entry]) => {
   entry.target.style.setProperty('--paper-scale', Math.min(1, entry.contentRect.width / (210 * 96 / 25.4)));
 }).observe(document.getElementById('sheets'));
 
+// Drukas lapas. Zīmējumi un zonas: ../src/targets/.
+// Bibliotēkas adrese: ?t=<mērķis>&n=<lapu skaits 1–4>&print=1. Studio pasūtījums: ?s=rings:3,hostage:2&from=5&print=1
 import { put, onLang, initLang, getLang } from '../src/i18n.js';
+import { SHEETS, sheetById } from '../src/targets/catalog.js';
 import { parseOrder } from '../src/targets/order.js';
-import { sheetById } from '../src/targets/catalog.js';
 import { sheetHtml } from '../src/targets/sheet.js';
 
-// Drukas lapas. Zīmējumi: ../src/targets/. Bez parametriem četri gredzenu mērķi (Nr. 1–4).
-// Studio pasūtījums adresē: ?s=rings:3,hostage:2&from=5&print=1
 const query = new URLSearchParams(location.search);
-const pages = parseOrder(query);
+const pick = document.getElementById('sheetPick'), copies = document.getElementById('copiesPick');
+const order = query.has('s') ? parseOrder(query) : null; // Studio pasūtījumā lapas jau ir izvēlētas.
+if (order) [pick, copies].forEach((e) => e.closest('label').remove());
+let sheet = sheetById(query.get('t'));
+copies.value = String(Math.min(4, Math.max(1, Math.round(Number(query.get('n')) || 4))));
+
+function chosen() {
+  if (order) return order;
+  pick.replaceChildren(...SHEETS.map((s) => new Option(s.name[getLang()], s.id, false, s.id === sheet.id)));
+  const control = sheet.scoring === 'control';
+  copies.disabled = control;
+  return Array.from({ length: control ? 1 : Number(copies.value) }, (_, i) => ({ id: sheet.id, n: i + 1 }));
+}
 
 // Lapas pārzīmē arī pēc valodas maiņas, jo teksts ir uz pašas lapas.
 function run() {
+  const pages = chosen();
   document.getElementById('sheets').replaceChildren(...pages.map(({ id, n }) => {
     const node = document.createElement('div');
     node.className = 'sheet';
@@ -91,10 +117,12 @@ function run() {
   put(document.getElementById('status'), 'print.ready', { n: pages.length });
 }
 
+pick.addEventListener('change', () => { sheet = sheetById(pick.value); run(); });
+copies.addEventListener('change', run);
 document.getElementById('printBtn').addEventListener('click', () => window.print());
 onLang(run);
 initLang();
-// No Studio: atver drukas logu, kad logotips ielādēts.
+// No bibliotēkas pogas „Drukāt”: atver drukas logu, kad logotips ielādēts.
 if (query.get('print') === '1') {
   const logo = new Image();
   logo.onload = () => requestAnimationFrame(() => window.print());
