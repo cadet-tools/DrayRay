@@ -154,6 +154,6 @@ Zars `claude/project-thread-r9jpnf` no `ae790f5` (V0.46.3; atjaunošanas zars `a
 
 0.48.0 (telefonu logs, B06, B09) ir tikai zarā `claude/project-thread-r9jpnf`; testa vidē to liek pēc jaunas Jāņa atļaujas.
 
-0.49.0 („Turpināt” pozīcijā, pogas telefonā, milimetri) ir testa vidē (PR #33). 0.49.1 ir testa vidē. 0.49.2 (brīdinājuma poga pie neaktīvas „Uz treniņu”) ir tikai zarā `claude/project-thread-r9jpnf`; testa vidē to liek pēc jaunas Jāņa atļaujas.
+0.49.0 („Turpināt” pozīcijā, pogas telefonā, milimetri) ir testa vidē (PR #33). Pārbaužu apjoms (28.12.2026.): sīks labojums ar `[sikums]` commit ziņā nonāk testa vidē bez pilnā komplekta; nopietnām izmaiņām un publiskajai videi pilnais komplekts ([AGENTS.md](../AGENTS.md)). 0.49.1 ir testa vidē. 0.49.2 (brīdinājuma poga pie neaktīvas „Uz treniņu”) ir tikai zarā `claude/project-thread-r9jpnf`; testa vidē to liek pēc jaunas Jāņa atļaujas.
 
 Jāņa tālākais plāns (publicēšana pēc 0.48.0 aprobācijas, tad zari pa vienam): [prasību reģistrs](DRYRAY_PLANS.md#jāņa-prasību-reģistrs).

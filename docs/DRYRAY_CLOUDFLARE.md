@@ -4,7 +4,7 @@ Konts: CADET Cloudflare konts, maksas plāns Workers Paid (Jānis, 2026-12-24). 
 
 | Vide | Worker | Adrese | Kad atjaunojas | Kas tajā ir |
 |---|---|---|---|---|
-| Testa, privāta | `dryray-tests` | `https://dryray-tests.cadet-latvia.workers.dev` | katrs PR un `main`, pēc izturētiem testiem | īstā programma no `app/` ar īstu kameru |
+| Testa, privāta | `dryray-tests` | `https://dryray-tests.cadet-latvia.workers.dev` | katrs PR un `main`, pēc izturētiem testiem (PR ar `[sikums]`: pēc īsās pārbaudes, [AGENTS.md](../AGENTS.md)) | īstā programma no `app/` ar īstu kameru |
 | Publiskā | `dryray` | `https://dryray.cadet-latvia.workers.dev` | tikai `main`, pēc izturētiem testiem | demonstrācija ar imitētu kameru |
 
 Testa vide ir viena: tajā ir pēdējais izvietotais PR vai `main`. Augšā centrā maza zīme „TESTA VIDE · versija” (commit ir zīmes atribūtā).

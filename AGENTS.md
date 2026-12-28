@@ -47,10 +47,19 @@ Ja dokumenti ir pretrunā: jaunākais Jāņa lēmums, tad `DRYRAY_PRODUKTS.md`, 
 - Jaunāko versiju pārbauda testa vidē, publiskajā nonāk tikai apvienotas, apstiprinātas versijas ([Cloudflare vides](docs/DRYRAY_CLOUDFLARE.md)). Citu CADET projektu Cloudflare iestatījumus nemaina.
 - Pēc katra posma papildina esošos dokumentus: plānu, lēmumus, arhitektūru, neatrisināto sarakstu, izmaiņu žurnālu. Jaunus dublējošus dokumentus, ZIP un atsevišķus HTML izmēģinājumus neveido.
 
+## Pārbaužu apjoms (Jāņa lēmums 28.12.2026.)
+
+Pilno komplektu dara nopietnām izmaiņām. Sīks labojums testa vidē nonāk bez tā gaidīšanas.
+
+- **Nopietna izmaiņa** (pilnais komplekts): uztveršana, mērķi, kalibrācija, punkti; kamera, telefona savienojums, starpnieks; nodarbības gaita, rinda, drošības nosacījumi; dati (kas glabājas vai tiek nosūtīts) un piekļuve; jauna funkcija; būve, izvietošana, darbplūsmas, atkarības. **Ja šaubies, tā ir nopietna.**
+- **Sīks labojums**: teksts, krāsa, izmērs, novietojums, dokumentācija un cits, kas uzvedību globāli nemaina.
+- Sīkam labojumam PR pēdējā commit ziņā ieraksta `[sikums]`: CI dara tikai īso pārbaudi (kods nolasāms, abas valodas) un izvieto testa vidi. Pašam jāapskata mainītais ekrāns platā un šaurā logā. Lieto tikai tad, ja arī viss pārējais kopš iepriekšējās testa versijas ir sīks vai jau pārbaudīts.
+- **Publiskajai videi vienmēr pilnais komplekts**: push uz `main` `[sikums]` neņem vērā. Testus neizdzēš un neatvieglo.
+
 ## Pirms PR
 
 1. Pirms izmaiņām palaid `npm test` mapē `tests/audits` un pieraksti sākuma stāvokli.
-2. Pēc izmaiņām visi testi izturēti; `suite.cjs app 8111 score` dod 10, 9, 8, 5 un 0. Testus maina tikai tur, kur uzdevums maina uzvedību.
+2. Pēc nopietnām izmaiņām visi testi izturēti (sīkiem: sadaļa „Pārbaužu apjoms”); `suite.cjs app 8111 score` dod 10, 9, 8, 5 un 0. Testus maina tikai tur, kur uzdevums maina uzvedību.
 3. Izej uzdevuma ceļus kā lietotājs: 1366×768 un 390×844, abās valodās. Atrasto salabo.
 4. PR aprakstā: kas mainīts, kas pārbaudīts, kas pārbaudīts tikai ar imitāciju, kas jāizdara Jānim, ekrānuzņēmumi.
 5. Atjauno versiju, `CHANGELOG.md`, instrukcijas un posma statusu plānā.

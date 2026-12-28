@@ -64,6 +64,12 @@ Posmi 01–09 ir pirmās pārdodamās versijas saturs; 10–12 to padara pārdod
 
 ## Jāņa prasību reģistrs
 
+### 28.12.2026. · pārbaužu apjoms
+
+| Jāņa prasība (saīsināti) | Stāvoklis |
+|---|---|
+| Pilnus testus veikt nopietnām lietām, ne sīkiem dizaina labojumiem un lietām, kas globāli neko nemaina | Ieviests: `[sikums]` ātrais ceļš testa vidē (`testi.yml`); publiskajai videi pilnais komplekts |
+
 ### 28.12.2026. · „Uz treniņu” bez dalībniekiem (0.49.1)
 
 | Jāņa prasība (saīsināti) | Stāvoklis |
