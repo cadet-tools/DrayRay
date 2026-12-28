@@ -18,7 +18,7 @@ p{margin:6px 0}small,.mut{color:var(--mut)}a{color:var(--ink)}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
 .tile,.box,details.ph{background:var(--s);border:1px solid var(--l);border-radius:12px}
 .tile{padding:12px 14px}.tile b{display:block;font:600 30px/1.2 Oswald,"Arial Narrow",sans-serif}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:10px}
 .box{padding:12px 14px}.box h2{margin:0 0 8px;font-size:17px}.box ul,.box ol{margin:0;padding-left:20px}.box li{margin:5px 0}
 .box.ask{border-color:var(--ask)}
 .tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}
@@ -39,6 +39,22 @@ ul.items li{display:grid;grid-template-columns:150px 1fr;gap:4px 12px;padding:9p
 .st{font-size:13px;font-weight:600;white-space:nowrap}
 @media(max-width:560px){ul.items li{grid-template-columns:1fr}summary{grid-template-columns:36px 1fr auto}}
 #log li{margin:6px 0}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding:8px 0;border-bottom:1px solid var(--l)}
+nav a{white-space:nowrap;text-decoration:none;background:var(--s2);border:1px solid var(--l);border-radius:9px;padding:6px 11px}
+#warn{border:1px solid var(--ask);border-radius:9px;padding:8px 12px}
+select{font:inherit;color:inherit;background:var(--s2);border:1px solid var(--l);border-radius:9px;padding:7px 9px;min-height:38px;max-width:100%;flex:1 1 140px;min-width:0}
+button:disabled{opacity:.5}
+details.sec{scroll-margin-top:60px;margin-top:18px}
+details.sec>summary{display:flex;justify-content:space-between;align-items:center;background:var(--s);border:1px solid var(--l);border-radius:12px;margin-bottom:10px}
+details.sec>summary h2{margin:0}details.sec>summary h2::after{content:" ▾";color:var(--mut);font-size:14px}details.sec[open]>summary h2::after{content:" ▴"}
+summary.plain{display:list-item;padding:6px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:10px}
+.card{background:var(--s);border:1px solid var(--l);border-radius:12px;padding:12px 14px;min-width:0}.card h3{font-size:16px;margin-bottom:6px}.card p{margin:3px 0;font-size:14px}
+.card ul.items{padding:0}.card ul.items li{grid-template-columns:1fr;font-size:14px}
+h4{margin:14px 0 8px}
+.meters{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:10px}
+.meter{background:var(--s);border:1px solid var(--l);border-radius:12px;padding:8px 12px}
+.key{display:inline-block;margin:4px 10px 0 0}
 footer{margin:28px 0 10px;color:var(--mut);font-size:13px}
 </style>
 </head>
@@ -46,22 +62,30 @@ footer{margin:28px 0 10px;color:var(--mut);font-size:13px}
 <main>
 <h1>DRYRAY · izstrādes progress un plāns</h1>
 <p class="mut" id="when"></p>
-<div class="tiles" id="tiles"></div>
+<p id="warn" role="status">Ielādē datus…</p>
+<div class="tools"><button id="reload">Atjaunot datus</button><a href="https://github.com/cadet-tools/DrayRay" target="_blank" rel="noopener">GitHub</a><a href="PROGRESS.md" target="_blank">Teksta versija</a></div>
+<nav aria-label="Sadaļas"><a href="#state">Stāvoklis</a><a href="#work">Paralēlie darbi</a><a href="#queue">Rinda</a><a href="#approve">Aprobācija</a><a href="#bugs">Kļūdas</a><a href="#plan">Plāns</a><a href="#releases">Versijas</a><a href="#restore">Atjaunošanas punkti</a><a href="#decisions">Tavi lēmumi</a></nav>
+<div class="tools" id="filters" style="margin-top:10px"><input id="q" type="search" placeholder="Meklēt…" aria-label="Meklēt">
+<select id="f-agent" data-all="Visi izstrādātāji" aria-label="Izstrādātājs"></select><select id="f-ver" data-all="Visas versijas" aria-label="Versija"></select><select id="f-phase" data-all="Visi posmi" aria-label="Posms"></select><select id="f-st" data-all="Visi statusi" aria-label="Statuss"></select><select id="f-prio" data-all="Visas prioritātes" aria-label="Prioritāte"></select><button id="clear">Notīrīt</button></div>
+<details class="sec" id="state-sec" open><summary><h2>Stāvoklis šobrīd</h2></summary><div class="tiles" id="tiles"></div>
+<div class="meters" id="progress"></div>
+<div id="allbar" style="margin-top:10px"></div>
 <div class="cols" style="margin-top:10px">
-<section class="box ask"><h2>Gaida tavu lēmumu</h2><ul id="decide"></ul></section>
-<section class="box"><h2>Gaida uz testa vidi</h2><ul id="queue"></ul></section>
 <section class="box"><h2>Gaida tavu pārbaudi</h2><ul id="ask"></ul></section>
 <section class="box"><h2>Tagad notiek</h2><ul id="now"></ul></section>
 <section class="box"><h2>Nākamais pēc kārtas</h2><ol id="next"></ol></section>
-</div>
-<h2>Plāns un visas idejas</h2>
-<div class="tools" id="views"><button data-v="phase" aria-pressed="true">Pa posmiem</button><button data-v="date" aria-pressed="false">Pa datumiem</button><button id="all">Atvērt / aizvērt visu</button><input id="q" type="search" placeholder="Meklēt ideju…" aria-label="Meklēt"></div>
-<div class="tools" id="filters"></div>
-<div id="plan"></div>
-<h2>Kas noticis</h2>
-<section class="box"><ul id="log"></ul></section>
+</div></details>
+<details class="sec" id="decisions-sec" open><summary><h2>Gaida tavu lēmumu</h2><b id=n-decisions></b></summary><div id="decisions"></div></details>
+<details class="sec" id="queue-sec" open><summary><h2>Gaida uz testa vidi</h2><b id=n-queue></b></summary><div class="grid" id="queue"></div></details>
+<details class="sec" id="approve-sec"><summary><h2>Aprobācija</h2><b id=n-approve></b></summary><div class="grid" id="approve"></div></details>
+<details class="sec" id="work-sec"><summary><h2>Paralēlie darbi</h2><b id=n-work></b></summary><div class="grid" id="work"></div></details>
+<details class="sec" id="bugs-sec"><summary><h2>Kļūdas</h2><b id=n-bugs></b></summary><div class="grid" id="bugs"></div></details>
+<details class="sec" id="plan-sec" open><summary><h2>Plāns un visas idejas</h2></summary><div class="tools" id="views"><button data-v="phase" aria-pressed="true">Pa posmiem</button><button data-v="date" aria-pressed="false">Pa datumiem</button><button id="all">Atvērt / aizvērt visu</button></div><div id="plan"></div></details>
+<details class="sec" id="releases-sec"><summary><h2>Versiju vēsture un notikumi</h2><b id=n-releases></b></summary><h4>Kas noticis</h4><section class="box"><ul id="log"></ul></section><h4>Versijas</h4><div class="grid" id="releases"></div></details>
+<details class="sec" id="restore-sec"><summary><h2>Atjaunošanas punkti</h2><b id=n-restore></b></summary><p class="mut">Lapa neko automātiski neatjauno.</p><div class="grid" id="restore"></div></details>
 <footer id="foot"></footer>
 </main>
+<script src="calc.js"></script>
 <script src="page.js"></script>
 </body>
 </html>

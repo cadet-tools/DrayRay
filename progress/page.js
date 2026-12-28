@@ -1,78 +1,164 @@
 // Progresa lapa. Saturs ir data.json; jaunāko lasa no GitHub, lai atjaunošanai nevajag jaunu izvietošanu.
+// Lapa neko nemaina un neko neizvieto: tā tikai rāda datus. Statusi un aprēķini ir calc.js.
 const LIVE = 'https://raw.githubusercontent.com/cadet-tools/drayray/claude/project-thread-v2vjrk/progress/data.json';
-// kods: [nosaukums, krāsa, cik liela daļa no punkta ir padarīta]
-const ST = {
-  ask: ['Gaida tevi', '--ask', 0], doing: ['Top tagad', '--doing', .25], test: ['Testa vidē', '--test', .75],
-  built: ['Uzbūvēts, nav testā', '--built', .5], ok: ['Tu apstiprināji praktiski', '--ok', 1], pub: ['Publicēts, nav apstiprināts', '--pub', 1],
-  todo: ['Vēl jādara', '--todo', 0], later: ['Atlikts', '--later', null]
-};
+const GH = 'https://github.com/cadet-tools/DrayRay';
+const DEPLOY = { ready: 'Gatavs izvietošanai', checks: 'Gaida pārbaudes', permission: 'Gaida tavu atļauju', merge: 'Gaida citu apvienošanu', deploying: 'Notiek izvietošana', failed: 'Izvietošana neizdevās' };
+const RESULT = { none: 'Nav pārbaudīts', ok: 'Pārbaudīts — darbojas', fail: 'Pārbaudīts — nedarbojas', again: 'Jāpārbauda atkārtoti', na: 'Nav attiecināms' };
+const OLD = { ask: 'waiting', doing: 'doing', test: 'approval', built: 'built', ok: 'ok', pub: 'pub', todo: 'planned', later: 'later' };
+
 const $ = (id) => document.getElementById(id);
-const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const day = (d) => d ? d.split('-').reverse().join('.') + '.' : '';
-let data, view = 'phase', filter = '', query = '';
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const day = (d) => d ? d.slice(-5).split('-').reverse().join('.') + '.' : '';
+const when = (d) => !d ? '' : d.length <= 10 ? d.split('-').reverse().join('.') + '.' : new Date(d).toLocaleString('lv-LV', { timeZone: 'Europe/Riga', dateStyle: 'medium', timeStyle: 'short' });
+const link = (url, text) => /^https:\/\//.test(url || '') ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(text)}</a>` : '';
+const branch = (b) => b && b !== '–' ? link(`${GH}/tree/${b}`, b) : '';
+
+let data, source = '', loadedAt, failed = false, view = 'phase';
+const filter = { st: '', agent: '', ver: '', phase: '', prio: '' };
+let query = '';
 const open = new Set();
 
-// Četri līmeņi, ko nedrīkst sajaukt (Jāņa prasība 28.12.2026.).
-const LEVELS = [
-  ['Uzbūvēts', (i) => ['built', 'test', 'ok', 'pub'].includes(i.s), 'kods ir gatavs'],
-  ['Testēts', (i) => ['built', 'test', 'ok', 'pub'].includes(i.s), 'automātiski, ar imitētu kameru'],
-  ['Publicēts', (i) => i.s === 'pub' || !!i.p, 'publiskajā vidē vai galvenajā versijā'],
-  ['Tu apstiprināji', (i) => i.s === 'ok', 'praktiski, ar īstām ierīcēm']
-];
-const share = (items, has) => {
-  const counted = items.filter((i) => i.s !== 'later');
-  return counted.length ? counted.filter(has).length / counted.length * 100 : 0;
-};
-const marks = (i) => `<span class="marks">${LEVELS.map(([name, has]) => `<span class="${has(i) ? 'yes' : 'no'}">${has(i) ? '✓' : '–'} ${name}</span>`).join('')}</span>`;
-const shown = (i, phase) => (!filter || i.s === filter) && (!query || `${i.t} ${i.n || ''} ${phase.title}`.toLowerCase().includes(query));
-const label = (s) => `<span class="st"><span class="dot" style="--c:var(${ST[s][1]})"></span>${ST[s][0]}</span>`;
-const row = (i, extra) => `<li>${label(i.s)}<div>${esc(i.t)}<br><small>${[day(i.d), extra, i.n].filter(Boolean).map(esc).join(' · ')}</small>${marks(i)}</div></li>`;
-const bar = (items) => `<span class="bar">${Object.keys(ST).map((s) => [s, items.filter((i) => i.s === s).length]).filter(([, n]) => n)
+const st = (i) => ST[i.st] ? i.st : OLD[i.s];
+const label = (s) => ST[s] ? `<span class="st"><span class="dot" style="--c:var(${ST[s][1]})"></span>${ST[s][0]}</span>` : '<span class="st">Nezināms</span>';
+const marks = (i) => `<span class="marks">${FACTS.map(([k, name]) => (i.na || []).includes(k) ? `<span class="no">∅ ${name}: neattiecas</span>`
+  : `<span class="${(i.facts || {})[k] === true ? 'yes' : 'no'}">${(i.facts || {})[k] === true ? '✓' : '–'} ${name}</span>`).join('')}</span>`;
+const text = (x) => JSON.stringify(x).toLowerCase();
+// Filtrs attiecas uz ierakstu tikai tad, ja tam vispār ir šāds lauks.
+function match(x, f) {
+  if (query && !text(x).includes(query)) return false;
+  return Object.entries(filter).every(([k, v]) => !v || f[k] === undefined || f[k] === v);
+}
+const fields = (i, phase) => ({ st: st(i), agent: i.agent || '', ver: i.ver || '', phase: phase.k });
+const row = (i, extra) => `<li id="p-${esc(i.id)}">${label(st(i))}<div>${esc(i.t)}<br><small>${[i.id, day(i.d), i.agent, i.ver, extra, i.n].filter(Boolean).map(esc).join(' · ')}</small>${marks(i)}</div></li>`;
+const bar = (items) => `<span class="bar">${Object.keys(ST).map((s) => [s, items.filter((i) => st(i) === s).length]).filter(([, n]) => n)
   .map(([s, n]) => `<i style="--c:var(${ST[s][1]});flex:${n}" title="${ST[s][0]}: ${n}"></i>`).join('')}</span>`;
+const none = '<p class="mut">Nekas neatbilst vai pašlaik nav ierakstu.</p>';
+const card = (title, lines, extra = '') => `<article class="card"><h3>${title}</h3>${lines.filter(([, v]) => v).map(([k, v]) => `<p><small>${k}:</small> ${v}</p>`).join('')}${extra}</article>`;
+const fill = (id, list, n = list.length) => { $(id).innerHTML = list.join('') || none; const c = $(`n-${id}`); if (c) c.textContent = n; };
 
 function plan() {
-  const searching = filter || query;
+  const searching = query || Object.values(filter).some(Boolean);
+  const items = (p) => p.items.filter((i) => match(i, fields(i, p)));
   if (view === 'date') {
-    const all = data.phases.flatMap((p) => p.items.filter((i) => shown(i, p)).map((i) => ({ i, p })));
+    const all = data.phases.flatMap((p) => items(p).map((i) => ({ i, p })));
     all.sort((a, b) => (b.i.d || '').localeCompare(a.i.d || ''));
     $('plan').innerHTML = `<div class="box"><ul class="items">${all.map(({ i, p }) => row(i, `${p.k} ${p.title}`)).join('')}</ul></div>`;
-  } else {
-    $('plan').innerHTML = data.phases.map((p) => {
-      const items = p.items.filter((i) => shown(i, p));
-      if (!items.length) return '';
-      return `<details class="ph" data-k="${esc(p.k)}"${searching || open.has(p.k) ? ' open' : ''}><summary>
-        <span class="num">${esc(p.k)}</span><span><h3>${esc(p.title)}</h3><small>${esc(p.goal)}</small></span>
-        <span class="pct"><small>uzbūvēts</small> ${Math.round(share(p.items, LEVELS[0][1]))}%<br><small>apstiprināts ${Math.round(share(p.items, LEVELS[3][1]))}%</small></span>${bar(p.items)}</summary>
-        <ul class="items">${items.map((i) => row(i)).join('')}</ul>
-        ${p.link ? `<p style="padding:0 14px 10px"><a href="${esc(p.link)}" target="_blank" rel="noopener">Sīkāks apraksts</a></p>` : ''}</details>`;
-    }).join('') || '<p class="mut">Nekas neatbilst.</p>';
+    return;
+  }
+  $('plan').innerHTML = data.phases.map((p) => {
+    const shown = items(p);
+    if (!shown.length) return '';
+    const n = (k) => { const c = count(p.items, k); return `${c.done}/${c.total}`; };
+    return `<details class="ph" data-k="${esc(p.k)}"${searching || open.has(p.k) ? ' open' : ''}><summary>
+      <span class="num">${esc(p.k)}</span><span><h3>${esc(p.title)}</h3><small>${esc(p.goal)}</small></span>
+      <span class="pct"><small>uzbūvētas</small> ${n('built')}<br><small>pārbaudītas ${n('auto')} · aprobētas ${n('ok')}</small></span>${bar(p.items)}</summary>
+      <ul class="items">${shown.map((i) => row(i)).join('')}</ul>
+      ${p.link ? `<p style="padding:0 14px 10px">${link(p.link, 'Sīkāks apraksts')}</p>` : ''}</details>`;
+  }).join('') || none;
+}
+
+function overview() {
+  const items = allItems(data);
+  const v = data.versions || {};
+  const n = (...s) => items.filter((i) => s.includes(st(i))).length;
+  const openDecisions = (data.decisions || []).filter((d) => !d.answer);
+  const tiles = [
+    ['Publiskā versija', v.public, v.publicNote, link(v.publicUrl, 'Atvērt')],
+    ['Testa versija', v.test, v.testNote, link(v.testUrl, 'Atvērt')],
+    ['Tiek izvietota', (v.deploying || []).map((x) => x.v).join(', ') || 'nekas', (v.deploying || []).map((x) => `${x.env}: ${x.note}`).join('; ') || 'nav aktīvas izvietošanas'],
+    ['Izstrādē', n('doing', 'testing'), 'prasības', '<a href="#work">Paralēlie darbi</a>'],
+    ['Gaida testa vidi', (data.deploy || []).filter((q) => !q.done).length, 'ieraksti rindā', '<a href="#queue">Rinda</a>'],
+    ['Gaida tavu aprobāciju', n('approval', 'test'), 'prasības', '<a href="#approve">Aprobācija</a>'],
+    ['Bloķēti', n('blocked', 'failed') + (data.work || []).filter((w) => w.status === 'blocked').length, 'prasības un darbi'],
+    ['Gaida lēmumu', openDecisions.length, `${openDecisions.filter((d) => !d.later).length} steidzami`, '<a href="#decisions">Lēmumi</a>']
+  ];
+  $('tiles').innerHTML = tiles.map(([a, b, c, l = '']) => `<div class="tile"><small>${a}</small><b>${esc(b)}</b><small>${esc(c)}</small> ${l}</div>`).join('');
+  $('progress').innerHTML = FACTS.map(([k, name, note]) => { const c = count(items, k); return `<div class="meter"><p><b>${name}: ${c.done}/${c.total}</b> <small>${c.pct}% · ${note}</small></p><span class="bar"><i style="--c:var(--ok);flex:${c.done}"></i><i style="flex:${c.total - c.done}"></i></span></div>`; }).join('');
+  $('allbar').innerHTML = bar(items) + `<small>${Object.keys(ST).map((s) => [s, n(s)]).filter(([, c]) => c).map(([s, c]) => `<span class="key"><span class="dot" style="--c:var(${ST[s][1]})"></span>${ST[s][0]} ${c}</span>`).join('')}</small>`;
+}
+
+function sections() {
+  const P = (k) => (data.phases.find((p) => p.k === k) || {}).title || k;
+  const decisions = (data.decisions || []).filter((d) => match(d, { prio: d.prio }));
+  const dec = (d) => card(esc(`${d.id} · ${d.q}`), [['Kāpēc vajag', esc(d.why)], ['Prioritāte', esc(d.prio)], ['Ietekme', esc(d.impact)], ['Bloķē darbu', d.answer ? '' : d.blocking ? 'Jā' : 'Nē'], ['Atbilde', esc(d.answer)], ['Izlemts', when(d.date)]]);
+  const group = (title, list) => `<h4>${title} (${list.length})</h4><div class="grid">${list.map(dec).join('') || '<p class="mut">Nav.</p>'}</div>`;
+  $('decisions').innerHTML = group('Steidzamie', decisions.filter((d) => !d.answer && !d.later)) + group('Apzināti atliktie', decisions.filter((d) => !d.answer && d.later)) + group('Lēmumu vēsture', decisions.filter((d) => d.answer));
+  $('n-decisions').textContent = decisions.filter((d) => !d.answer).length;
+
+  const queue = (data.deploy || []).filter((q) => match(q, { agent: q.agent, ver: q.ver }));
+  const dq = (q) => card(esc(`${q.ver} · ${q.name}`), [['Stāvoklis', `<b>${esc(q.done ? 'Izvietots' : DEPLOY[q.state])}</b>`], ['Izmaiņas', esc(q.summary)], ['Atbild', esc(q.agent)], ['Zars', branch(q.branch)], ['PR', link(q.pr, 'Atvērt PR')], ['Automātiskās pārbaudes', esc(q.checks)], ['Kārta', esc(q.order)], ['Atkarības', esc(q.depends)], ['Kāpēc gaida', esc(q.why)], ['Stāvoklis mainīts', when(q.changed)]]);
+  const waiting = queue.filter((q) => !q.done).sort((a, b) => a.order - b.order);
+  fill('queue', [...waiting.map(dq), ...queue.filter((q) => q.done).map(dq)], waiting.length);
+
+  const work = (data.work || []).filter((w) => match(w, { agent: w.agent, ver: w.ver, phase: w.phase, st: w.status }));
+  fill('work', work.map((w) => {
+    const own = allItems(data).filter((i) => (w.items || []).includes(i.id));
+    const done = own.filter((i) => (i.facts || {}).built).length;
+    return card(esc(w.name), [['Stāvoklis', label(w.status)], ['Mērķis', esc(w.goal)], ['Posms', esc(`${w.phase} ${P(w.phase)}`)], ['Atbild', esc(w.agent)], ['Zars', branch(w.branch)], ['PR', link(w.pr, 'Atvērt PR')], ['Plānotā versija', esc(w.ver)], ['Sākts', when(w.started)], ['Pēdējā darbība', when(w.last)],
+      ['Apakšdarbi', own.length ? `${done} gatavi, ${own.length - done} atlikuši` : 'nav sadalīts'], ['Šķēršļi un atkarības', esc(w.blockers)], ['Jāturpina no', esc(w.resume)]]);
+  }));
+
+  const approvals = (data.approvals || []).filter((a) => match(a, { ver: a.ver }));
+  fill('approve', approvals.map((a) => {
+    const done = a.checks.filter((c) => c.result !== 'none' && c.result !== 'again').length;
+    const reqs = allItems(data).filter((i) => a.items.includes(i.id));
+    return card(esc(`Versija ${a.ver}`), [['Izvietota', when(a.deployed)], ['Jaunie labojumi', esc(a.fixes)], ['Atkārtoti pārbaudītās kļūdas', esc(a.retests)], ['Kā pārbaudīt', esc(a.how)], ['Pārbaudes', `${done} pabeigtas, ${a.checks.length - done} atlikušas`], ['Tavs apstiprinājums', esc(a.decision || 'vēl nav')], ['Atrastās kļūdas', esc(a.bugs.join(', ') || 'nav pierakstītas')], ['Saites', a.links.map(([t, u]) => link(u, t)).join(' · ')]],
+      `<ul class="items">${a.checks.map((c) => `<li><span class="st"><span class="dot" style="--c:var(${{ ok: '--ok', fail: '--ask', again: '--test' }[c.result] || '--todo'})"></span>${RESULT[c.result]}</span><div>${esc(c.t)} <small>${esc(c.note)}</small></div></li>`).join('')}</ul>
+      <details><summary class="plain">Iekļautās prasības (${reqs.length})</summary><ul>${reqs.map((i) => `<li>${esc(i.t)}</li>`).join('')}</ul></details>`);
+  }));
+
+  const bugs = (data.bugs || []).filter((b) => match(b, { agent: b.agent, ver: b.foundIn, st: b.st, prio: b.prio }));
+  fill('bugs', bugs.map((b) => card(esc(`${b.id} · ${b.title}`), [['Stāvoklis', label(b.st)], [esc(b.source), `«${esc(b.orig)}»`], ['Skaidrojums', esc(b.interpretation)], ['Konstatēta', `${when(b.found)} · ${esc(b.foundIn)}`], ['Prioritāte', esc(b.prio)], ['Atbild', esc(b.agent)], ['Labota versijā', esc(b.fixedIn)], ['Aprobācija', esc(b.approbation)], ['Vēsture', esc((b.history || []).join('; '))], ['Dokuments', link(b.link, 'Atvērt')]])));
+
+  const releases = (data.releases || []).filter((r) => match(r, { agent: r.agent, ver: r.v }));
+  fill('releases', releases.map((r) => card(esc(`${r.v} · ${when(r.date)}`), [['Kopsavilkums', esc(r.summary)], ['Izstrādāja', esc(r.agent)], ['GitHub', [r.commit ? link(`${GH}/commit/${r.commit}`, `commit ${r.commit}`) : '', link(r.pr, 'PR')].filter(Boolean).join(' · ')], ['Pārbaudes', esc(r.checks)], ['Vide', esc(r.env)], ['Aprobācija', esc(r.approbation)], ['Publicēšana', r.published ? 'Publicēta' : 'Nav publicēta']])));
+  $('log').innerHTML = (data.log || []).filter((l) => match(l, {})).map(([d, t]) => `<li><b>${day(d)}</b> ${esc(t)}</li>`).join('');
+
+  const restore = (data.restore || []).filter((r) => match(r, { ver: r.ver }));
+  fill('restore', restore.map((r) => card(esc(`${r.ver} · ${when(r.date)}`), [['Zars vai tags', link(r.url, r.ref)], ['Commit', link(`${GH}/commit/${r.commit}`, r.commit)], ['Kāpēc izveidots', esc(r.why)], ['Apstiprināts', esc(r.approved)]])));
+
+  for (const k of ['ask', 'now', 'next']) $(k).innerHTML = (data[k] || []).filter((t) => match(t, {})).map((t) => `<li>${esc(t)}</li>`).join('') || '<li class="mut">Pašlaik nekas.</li>';
+}
+
+function selects() {
+  const items = allItems(data);
+  const uniq = (list) => [...new Set(list.filter(Boolean))].sort((a, b) => a.localeCompare(b, 'lv', { numeric: true }));
+  const options = {
+    agent: uniq([...items, ...(data.work || []), ...(data.bugs || [])].map((x) => x.agent)).map((x) => [x, x]),
+    ver: uniq([...(data.releases || []).map((r) => r.v), ...items.map((i) => i.ver)]).reverse().map((x) => [x, x]),
+    phase: data.phases.map((p) => [p.k, `${p.k} ${p.title}`]),
+    st: Object.entries(ST).map(([k, [name]]) => [k, name]),
+    prio: uniq([...(data.bugs || []), ...(data.decisions || [])].map((x) => x.prio)).map((x) => [x, x])
+  };
+  for (const [k, list] of Object.entries(options)) {
+    const s = $(`f-${k}`);
+    s.innerHTML = `<option value="">${s.dataset.all}</option>` + list.map(([v, t]) => `<option value="${esc(v)}">${esc(t)}</option>`).join('');
+    s.value = filter[k];
   }
 }
 
-function render() {
-  const items = data.phases.flatMap((p) => p.items);
-  const count = (s) => items.filter((i) => i.s === s).length;
-  const planPhases = data.phases.filter((p) => p.k !== 'K');
-  const total = (has) => Math.round(planPhases.reduce((n, p) => n + share(p.items, has), 0) / planPhases.length);
-  $('when').textContent = 'Atjaunots ' + new Date(data.updated).toLocaleString('lv-LV', { timeZone: 'Europe/Riga', dateStyle: 'long', timeStyle: 'short' }) + ' (Latvijas laiks). Datumi ir 2026. gada.';
-  const v = data.versions;
-  $('tiles').innerHTML = [
-    ...LEVELS.map(([name, has, note]) => [name, total(has) + '%', note]),
-    ['Publiskā vide', v.public, v.publicNote], ['Testa vide', v.test, v.testNote],
-    ['Idejas un darbi', items.length, `${count('ok')} apstiprināti · ${count('pub')} publicēti · ${count('test') + count('built') + count('doing')} ceļā · ${count('todo')} vēl jādara`]
-  ].map(([a, b, c]) => `<div class="tile"><small>${a}</small><b>${esc(b)}</b><small>${esc(c)}</small></div>`).join('');
-  for (const k of ['decide', 'queue', 'ask', 'now', 'next']) $(k).innerHTML = (data[k] || []).map((t) => `<li>${esc(t)}</li>`).join('') || '<li class="mut">Pašlaik nekas.</li>';
-  $('filters').innerHTML = [['', 'Visi', items.length], ...Object.keys(ST).map((s) => [s, ST[s][0], count(s)])]
-    .map(([s, name, n]) => `<button data-f="${s}" aria-pressed="${s === filter}">${s ? `<span class="dot" style="--c:var(${ST[s][1]})"></span>` : ''}${name} ${n}</button>`).join('');
-  $('log').innerHTML = data.log.map(([d, t]) => `<li><b>${day(d)}</b> ${esc(t)}</li>`).join('');
-  $('foot').textContent = 'Procenti ir vidēji pa posmiem, skaitot punktus, ne darba stundas. «Testēts» ir automātiskas pārbaudes ar imitētu kameru. «Publicēts» neapliecina pārbaudi ar īstu lāzeru.';
-  plan();
+function status() {
+  const parts = [];
+  if (data) parts.push(`Dati atjaunoti ${when(data.updated)}`);
+  if (loadedAt) parts.push(`jaunākos datus lapa ielādēja ${when(loadedAt.toISOString())}`);
+  $('when').textContent = parts.join(', ') + (parts.length ? ' (Latvijas laiks).' : '');
+  const warn = !data ? (failed ? 'Datus neizdevās ielādēt. Spied «Atjaunot datus».' : 'Ielādē datus…')
+    : failed ? `Jaunākos datus neizdevās ielādēt. Rāda saglabāto kopiju no ${when(data.updated)}.`
+      : source === 'copy' ? 'Rāda līdzi izvietoto kopiju.' : '';
+  $('warn').textContent = warn;
+  $('warn').hidden = !warn;
 }
 
-$('filters').onclick = (e) => { const b = e.target.closest('button'); if (b) { filter = b.dataset.f; render(); } };
+function render() {
+  selects(); overview(); sections(); plan(); status();
+  $('foot').textContent = 'Procenti un skaitļi ir prasību skaits, nevis darba stundas vai atlikušais laiks. Atliktās, atceltās un neattiecināmās prasības neskaita. «Automātiski pārbaudīts» ir pārbaude ar imitētu kameru. «Publicēts» neapliecina pārbaudi ar īstu lāzeru.';
+}
+
+$('filters').onchange = (e) => { filter[e.target.id.slice(2)] = e.target.value; sections(); plan(); };
+$('clear').onclick = () => { for (const k in filter) filter[k] = ''; query = ''; $('q').value = ''; render(); };
 $('views').onclick = (e) => {
   const b = e.target.closest('button');
-  if (!b) return;
+  if (!b || !data) return;
   if (b.id === 'all') {
     const every = data.phases.every((p) => open.has(p.k));
     data.phases.forEach((p) => every ? open.delete(p.k) : open.add(p.k));
@@ -82,17 +168,37 @@ $('views').onclick = (e) => {
   }
   plan();
 };
-$('plan').addEventListener('toggle', (e) => { const k = e.target.dataset.k; if (k && !filter && !query) e.target.open ? open.add(k) : open.delete(k); }, true);
-$('q').oninput = (e) => { query = e.target.value.trim().toLowerCase(); plan(); };
+$('plan').addEventListener('toggle', (e) => { const k = e.target.dataset.k; if (k && !query && !Object.values(filter).some(Boolean)) e.target.open ? open.add(k) : open.delete(k); }, true);
+$('q').oninput = (e) => { query = e.target.value.trim().toLowerCase(); if (data) { sections(); plan(); } };
+// Saite uz sadaļu to arī atver.
+function show(hash) {
+  const s = $(`${hash.slice(1)}-sec`);
+  if (s) { s.open = true; s.scrollIntoView(); }
+  return !!s;
+}
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a[href^="#"]');
+  if (a && show(a.getAttribute('href'))) { e.preventDefault(); history.replaceState(null, '', a.getAttribute('href')); }
+});
 
 // Vispirms līdzi izvietotā kopija, tad GitHub, ja tur ir jaunāka.
-async function load(url) {
+async function load(url, from) {
   try {
     const r = await fetch(url, { cache: 'no-store' });
-    if (!r.ok) return;
+    if (!r.ok) return false;
     const next = await r.json();
-    if (!data || next.updated > data.updated) { data = next; render(); }
-  } catch { /* paliek iepriekšējā kopija */ }
+    if (!Array.isArray(next.phases)) return false;
+    if (from === 'live') { loadedAt = new Date(); source = 'live'; }
+    if (!data || next.updated > data.updated) { data = next; if (from === 'copy') source = 'copy'; render(); }
+    return true;
+  } catch { return false; }
 }
-load('data.json').then(() => load(LIVE)).then(() => { if (!data) $('when').textContent = 'Datus neizdevās ielādēt. Atjauno lapu.'; });
-setInterval(() => load(LIVE), 5 * 60e3);
+async function refresh() {
+  $('reload').disabled = true;
+  failed = !(await load(LIVE, 'live'));
+  $('reload').disabled = false;
+  status();
+}
+$('reload').onclick = refresh;
+load('data.json', 'copy').then(refresh).then(() => show(location.hash));
+setInterval(refresh, 5 * 60e3);
