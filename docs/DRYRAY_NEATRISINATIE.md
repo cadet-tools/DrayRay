@@ -4,7 +4,7 @@
 
 Šī sadaļa ir noteicošā; zemāk esošās atzīmes „zarā” un „testa vidē” par vecākām versijām ir vēsturiskas.
 
-- Testa vidē 0.71.0 gaida Jāņa aprobāciju ([CONTROL](https://dryray-control.cadet-latvia.workers.dev)).
+- Testa vidē 0.72.0 gaida Jāņa aprobāciju ([CONTROL](https://dryray-control.cadet-latvia.workers.dev)).
 - Nav sākts: ceļvedis.
 - 0.72.0 vingrinājumi nodarbībā: dalībnieka telefona vēsturē ir šāvieni bez vingrinājuma noteikumu iznākuma (uzvarētājs, ieskaitīts); rezultātu tablo skaita punktus arī vingrinājumos, kur vērtē laiku; vingrinājuma laikā šāvienus nevar labot.
 - Ierobežojumi 0.71.0: kopīgo kameru skaits sagatavošanā ir 1–4 (vēl kameras pievieno dalībnieka logā); iestatījumu slīdņi un auto kalibrācija darbojas tikai uz galvenā veida kamerām; duelīšu vārdus vēsturē nesaglabā; rezultātu tablo ir bez dalījuma pa mērķiem.
