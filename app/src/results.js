@@ -50,9 +50,13 @@ export function clearResults(now = Date.now()) {
 
 // set: kopā sāktās sērijas; name un groupName tikai nodarbībā (paliek ierīcē).
 // event, eventName: nodarbība, kurā sērija šauta (dalībnieka telefonā), lai vēsturi var dalīt pa nodarbībām.
-// entry: { exercise, participant, group, distance, set, name, groupName, event, eventName, shots: [{ u, v, score, time }] }
+// entry: { exercise, participant, group, distance, set, name, groupName, event, eventName, shots: [{ u, v, score, time, target? }] }
+// target: mērķa numurs, ja logā bija vairāki mērķi vai vingrinājums to zina. byTarget atzīmē ierakstus, kas to saglabā;
+// vecākiem ierakstiem dalījumu pa mērķiem neizdomā. scenarioId, scenarioRev: Studio scenārija momentuzņēmums.
 // Ja rezultātu glabāšana privātuma iestatījumos ir izslēgta, neko neraksta.
-export function addResult({ exercise, participant, group = false, distance = null, set = '', name = '', groupName = '', event = '', eventName = '', self = '', shots, paths = false }, now = Date.now()) {
+const keptShot = (s, paths) => ({ u: s.u, v: s.v, score: s.score, time: s.time, ...(s.target ? { target: s.target } : {}), ...(paths && s.trace?.length ? { trace: s.trace } : {}) });
+
+export function addResult({ exercise, participant, group = false, distance = null, set = '', name = '', groupName = '', event = '', eventName = '', self = '', scenarioId = '', scenarioRev = 0, shots, paths = false }, now = Date.now()) {
   const data = read();
   const record = {
     eventId: newId(),
@@ -68,9 +72,11 @@ export function addResult({ exercise, participant, group = false, distance = nul
     ...(event ? { event } : {}),
     ...(eventName ? { eventName } : {}),
     ...(self ? { self } : {}),
+    ...(scenarioId ? { scenarioId, scenarioRev } : {}),
+    byTarget: true,
     total: shots.reduce((s, x) => s + x.score, 0),
     // paths: dalībnieka telefons patur arī retinātās kustības līnijas, lai atskaņošana ir tāda kā vadītājam.
-    shots: shots.map((s) => ({ u: s.u, v: s.v, score: s.score, time: s.time, ...(paths && s.trace?.length ? { trace: s.trace } : {}) }))
+    shots: shots.map((s) => keptShot(s, paths))
   };
   if (!loadPrivacy().keepResults) return record;
   data.list = [...data.list, record];
@@ -100,7 +106,7 @@ export function replaceResult(eventId, shots, now = Date.now()) {
     ...old,
     eventId: newId(),
     total: shots.reduce((s, x) => s + x.score, 0),
-    shots: shots.map((s) => ({ u: s.u, v: s.v, score: s.score, time: s.time, ...(paths && s.trace?.length ? { trace: s.trace } : {}) }))
+    shots: shots.map((s) => keptShot(s, paths))
   } : null;
   if (record) data.list.push(record);
   if (!write(data) && record) pending.push(record);

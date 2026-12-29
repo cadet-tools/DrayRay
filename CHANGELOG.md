@@ -2,6 +2,13 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
+## [0.70.0] – 2026-12-29
+
+- Mērķa numurs saglabājas rezultātos: saglabājot, labojot, pārlādējot, pārsūtot dalībnieka telefonam un eksportējot. Vingrinājumos tas vairs nepazūd.
+- Vēsturē un dalībnieka telefonā ir kopsumma un dalījums pa mērķiem, mērķa filtrs un katra šāviena mērķis. Vecākām sērijām dalījumu neizdomā, to pasaka.
+- CSV beigās ir kolonna „Mērķis”.
+- Vadītāja nodarbībā atkal atjaunojas loga lāzera krāsa.
+
 ## [0.69.0] – 2026-12-29
 
 - Vadības lapa katra dalībnieka logā redzama atsevišķā pārbīdāmā lodziņā.

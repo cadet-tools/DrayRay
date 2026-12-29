@@ -189,7 +189,7 @@ export class DrillView {
       if (!p.all.length) continue;
       // Vēsturē glabā šāvienus ar starplaikiem, kā pārējās sērijās.
       let last = 0;
-      const shots = p.all.map((s) => { const time = Math.max(0, s.t - last); last = drill.rounds || drill.knockout ? 0 : s.t; return { u: s.u, v: s.v, score: s.score, time }; });
+      const shots = p.all.map((s) => { const time = Math.max(0, s.t - last); last = drill.rounds || drill.knockout ? 0 : s.t; return { u: s.u, v: s.v, score: s.score, time, target: s.target }; });
       const kept = addResult({ exercise: drill.id, participant: drill.duel ? p.n : 0, group: !!drill.duel, distance: this.history.distance(), shots, set: drill.duel ? this.run.session.setId : '' });
       if (kept?.unsaved) toast('toast.historyFull', 'warn');
     }

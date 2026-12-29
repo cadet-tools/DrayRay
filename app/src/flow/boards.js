@@ -11,6 +11,7 @@ import { guestPair, hostPair, newSecret } from '../connect/pairing.js';
 import { createLink } from '../connect/link.js';
 import { BOARD_MAX, TRACE_SENT } from '../connect/message.js';
 import { targetSvg } from './targetSvg.js';
+import { hasTargets, targetTable } from './targetSplit.js';
 import { scannerButton } from './scanner.js';
 import { button, deviceId, fullscreenButton, participantShell, qr, status, text, summary } from './connectUi.js';
 
@@ -63,6 +64,7 @@ export function boardOf(shooter, scored = () => true, ex = '') {
     call: shooter.countLabel == null ? '' : String(shooter.countLabel),
     elapsed: elapsedOf(shooter),
     shots: shots.map((x) => [round(x.u, 1000), round(x.v, 1000), x.score, round(x.time || 0, 100)]),
+    targets: shots.some((x) => x.target) ? shots.map((x) => x.target || 0) : [],
     // Rezultātā kustība vajadzīga atskaņošanai; nekustīgas līnijas rāda tikai, ja tās ieslēgtas vadītāja ekrānā.
     traces: shooter.state === 'done' ? shots.map((x) => thin(x.trace)) : [],
     lines: !!shooter.showTraces
@@ -296,7 +298,7 @@ export function boardScreen(board, since, { live, action, note = null, sub = nul
     if (board.name) putRaw(title, board.name); else put(title, 'person.n', { n: board.n });
     nodes.push(h('div', { class: 'board-head' }, title));
     const first = board.count - board.shots.length + 1;
-    const shots = board.shots.map(([u, v, score, time], i) => ({ u, v, score, time, trace: (board.traces[i] || []).map(([tu, tv, t]) => ({ u: tu, v: tv, t: t || 0 })) }));
+    const shots = board.shots.map(([u, v, score, time], i) => ({ u, v, score, time, target: board.targets?.[i] || 0, trace: (board.traces[i] || []).map(([tu, tv, t]) => ({ u: tu, v: tv, t: t || 0 })) }));
     const svg = targetSvg(TARGET_CONFIG, '');
     svg.setShots(shots, { connect: board.state === 'stopped', traces: board.lines !== false && board.traces.length > 0 });
     // Pirms starta mērķis ir pelēks; atskaite un komanda ir uz mērķa.
@@ -322,9 +324,10 @@ export function boardScreen(board, since, { live, action, note = null, sub = nul
       board.scored ? stat('score.avg', board.count ? num(board.total / board.count, 1) : '—') : null));
     // Pirmais šāviens augšā, pēdējais apakšā.
     let sum = 0;
+    const many = hasTargets(shots);
     const rows = shots.map((s, i) => {
       sum += s.time;
-      const row = h('tr', { class: s.score || !board.scored ? null : 'miss' }, h('td', {}, String(first + i)), board.scored ? h('td', {}, String(s.score)) : null, h('td', {}, `${num(s.time, 2)} s`), h('td', {}, `${num(sum, 2)} s`));
+      const row = h('tr', { class: s.score || !board.scored ? null : 'miss' }, h('td', {}, String(first + i)), many ? h('td', {}, s.target ? String(s.target) : '—') : null, board.scored ? h('td', {}, String(s.score)) : null, h('td', {}, `${num(s.time, 2)} s`), h('td', {}, `${num(sum, 2)} s`));
       row.addEventListener('click', () => {
         const on = !row.classList.contains('hi');
         row.parentNode.querySelectorAll('tr').forEach((r) => r.classList.remove('hi'));
@@ -335,7 +338,8 @@ export function boardScreen(board, since, { live, action, note = null, sub = nul
     });
     const th = (key) => { const c = h('th', { scope: 'col' }); put(c, key); return c; };
     if (!board.hidden) nodes.push(h('div', { class: 'board-table' }, h('table', { class: 'board-rows' },
-      h('thead', {}, h('tr', {}, th('score.shot'), board.scored ? th('score.points') : null, th('score.time'), th('conn.timeAll'))), h('tbody', {}, ...rows))));
+      h('thead', {}, h('tr', {}, th('score.shot'), many ? th('hist.target') : null, board.scored ? th('score.points') : null, th('score.time'), th('conn.timeAll'))), h('tbody', {}, ...rows))));
+    if (!board.hidden && board.scored && many) nodes.push(targetTable(shots));
     // Tā pati atskaņošana, kas vadītājam: punkts iet pa ierakstīto kustību.
     const review = [];
     if (over && !board.hidden && shots.length) {
