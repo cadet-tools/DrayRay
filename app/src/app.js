@@ -1,5 +1,6 @@
 // Ieejas punkts: saista sākuma ekrānu, treniņa sesiju, iestatījumu paneli un taustiņus.
 import { lessonHandles } from './flow/gridHandles.js';
+import { controlScope, applies } from './control/scope.js';
 import { TARGET_CONFIG } from './config.js';
 import { el, onChoice } from './dom.js';
 import { confirmAction, dialogOpen, setStatus, toast } from './ui.js';
@@ -440,7 +441,7 @@ async function launch(isSolo, friends = 0, task = null) {
   const shotCount = task ? Infinity : isSolo || friends ? shotsFor(ex, state.shotCount) : state.shotCount;
   const common = {
     deviceIds, cameraLabels, shotCount, detectionMode, cameraProfile, openPhone: RELAY_URL ? openPhoneDialog : null,
-    onControl: (zone) => { if (session === current) controlAction(zone); },
+    onControl: (zone, sheet) => { if (session === current) controlAction(zone, sheet); },
     onFinish(shooter) {
       if (task) return; // vingrinājuma rezultātu saglabā drills/view.js
       // Pabeigta sērija pozīcijā, kurā dalībnieks šauj.
@@ -515,9 +516,12 @@ onChoice('soloTogether', 'n', async (n) => {
 });
 
 // Šāviens pa vadības lapu: tas pats, ko dara pogas, ar tiem pašiem priekšnoteikumiem.
-function controlAction(zone) {
+function controlAction(zone, sheet = 0) {
   const s = session;
   if (!s?.shooters.length) return;
+  const scope = controlScope(sheet);
+  if (scope !== 'all' && !drillView.run && !s.setup.solo) { controlOne(s.shooters[scope - 1], zone, scope); return; }
+  if (scope !== 'all' && !applies(sheet, 1) && s.setup.solo) return;
   const drillRun = drillView.run;
   const solo1 = s.setup.solo;
   const busy = drillRun ? drillView.busy : s.isBusy;
@@ -540,6 +544,25 @@ function controlAction(zone) {
   if (drillRun) { drillRun.start(); return; }
   if (s.shooters.every((sh) => sh.isDone)) s.shooters.forEach((sh) => sh.restart());
   s.startAll();
+}
+
+// Lapa, kas darbina tikai vienu dalībnieku: pārējo sērijas neaiztiek.
+function controlOne(shooter, zone, n) {
+  if (!shooter) return;
+  const busy = shooter.isCountdown || (shooter.isActive && !shooter.halted);
+  if (zone === 'clear') {
+    if (busy) { toast('control.busy', 'warn'); return; }
+    shooter.restart();
+    toast('control.clearOne', 'ok', { n });
+    return;
+  }
+  if (busy) {
+    shooter.stopEarly();
+    toast('control.stopOne', 'warn', { n });
+    return;
+  }
+  toast('control.startOne', 'ok', { n });
+  shooter.startSolo();
 }
 
 // Atgriež izvēlnē. false, ja lietotājs izvēlas palikt notiekošā sērijā.

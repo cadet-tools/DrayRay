@@ -1,5 +1,6 @@
 import { FPS_LOW } from './connect/fps.js';
 import { isPhoneCamera, phoneFps } from './camera.js';
+import { openStudio } from './studio/dialog.js';
 import { TARGET_CONFIG } from './config.js';
 import { applyHomography, invert3x3, targetHomographyFromCorners } from './homography.js';
 import { calibrationFromMarkers, drawDetectedMarkers, opencvState, markerModelCorners } from './aruco-opencv.js';
@@ -195,6 +196,7 @@ export class Shooter {
             <p class="hint" data-i18n="win.maskHint"></p>
             <button class="mask-clear hidden" type="button" data-i18n="win.maskClear"></button>
             <dl><dt data-i18n="win.camera"></dt><dd class="cam-name"></dd><dt data-i18n="win.codes"></dt><dd class="codes"></dd></dl>
+            <button class="control-sheets" type="button" data-i18n="win.controlSheets"></button>
             <p class="hint locked-note hidden" data-i18n="win.locked"></p>
           </dialog>
         </div>
@@ -398,6 +400,7 @@ export class Shooter {
     this.root.querySelector('.zone-reset').addEventListener('click', () => { this.audio.click(); this._setZoneLimit(null); });
     this.root.querySelector('.mask-add').addEventListener('click', () => { this.audio.click(); this.addMask(); this._toggleDetails(false); });
     this.root.querySelector('.mask-clear').addEventListener('click', () => { this.audio.click(); this._setMasks([]); });
+    this.root.querySelector('.control-sheets').addEventListener('click', () => { this.audio.click(); this._toggleDetails(false); openStudio({ window: this.index }); });
     this._bindZoneDrag();
     this._bindZoom();
     this.laserSelect = this.root.querySelector('.laser-select');
@@ -2067,7 +2070,7 @@ export class Shooter {
   _drawControlInset() {
     const box = this.inset ||= this._bindControlInset();
     let camera = null, area = null;
-    if (this.camera.ready) for (const c of this.cameras) { const [a] = this.controlAreas(c); if (a) { camera = c; area = a; break; } }
+    if (this.camera.ready) for (const c of this.cameras) { const [a] = this.controlAreas(c, this.index); if (a) { camera = c; area = a; break; } }
     const hidden = !area || !camera.video?.videoWidth;
     if (box.classList.contains('hidden') !== hidden) box.classList.toggle('hidden', hidden);
     if (hidden) return;

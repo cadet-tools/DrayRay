@@ -79,8 +79,8 @@ Posmi 01–09 ir pirmās pārdodamās versijas saturs; 10–12 to padara pārdod
 | Kad rāda „Mērķis nav redzams”, jāsākas atskaitei un laukam jāpaplašinās (slieksnis paliek 2 stūru kodi) | 0.66.1; pārbaudīts ar imitāciju |
 | Vajag iespēju iziet no tveršanas ap mērķi | 0.66.2: poga loga augšā |
 | Tveršana ap mērķi apiet kontroles lapu | 0.67.1; pārbaudīts ar imitāciju |
-| Kontroles lapa kā pārbīdāms lodziņš katra dalībnieka logā, visos scenārijos | 0.69.0, būvē |
-| Vairākas kontroles lapas: universālā un katra dalībnieka | 0.69.0, būvē |
+| Kontroles lapa kā pārbīdāms lodziņš katra dalībnieka logā, visos scenārijos | 0.69.0; pārbaudīts ar imitāciju |
+| Vairākas kontroles lapas: universālā un katra dalībnieka | 0.69.0; pārbaudīts ar imitāciju |
 | Dalībnieka loga pogas pa visu platumu ar nosaukumiem (variants B); mērķu pogas 1–12 nelūst; platāks iestatījumu panelis un loga panelis | 0.66.0, pārbaudīts ar imitāciju |
 | Mērķis nav rezervēts: neatrastu var paņemt cits logs, mērķi var pārlikt uz citu logu | 0.66.0, pārbaudīts ar imitāciju |
 | Kameras veids (parastā vai global shutter) izvēlams katrai kamerai atsevišķi, abos režīmos, var kombinēt; telefona kamerai veida izvēles nav, tikai telefona piedāvātās kameras (priekšējā vai aizmugurējā; pievienotam telefonam tagad vienmēr aizmugurējā) | 0.68.0, vēl nav sākts |

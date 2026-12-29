@@ -9,7 +9,6 @@ const PEOPLE = [1, 2, 3, 4];
 const picked = new Set([0]); // drukai atzīmētās lapas
 
 const tx = (tag, key, attrs, params) => { const n = h(tag, attrs); put(n, key, params); return n; };
-const wip = (key) => h('p', { class: 'note' }, tx('span', 'common.wip', { class: 'wip' }), ' ', tx('span', key));
 const print = (list) => window.open(`targets/generator.html?c=${list.join(',')}&print=1`, '_blank');
 const sheetName = (k) => (k ? t('studio.ctl.sheet', { n: k }) : t('studio.ctl.universal'));
 
@@ -76,8 +75,7 @@ export function controlPanel({ participant, redraw }) {
     context,
     h('section', { class: 'studio-panel' }, tx('h2', 'studio.ctl.how'),
       h('ol', {}, ...['studio.ctl.step1', 'studio.ctl.step2', 'studio.ctl.step3'].map((key) => tx('li', key))),
-      rangeDiagram(participant), cutDiagram(), tx('p', 'studio.ctl.cutHint', { class: 'note' }),
-      wip('studio.ctl.wip')),
+      rangeDiagram(participant), cutDiagram(), tx('p', 'studio.ctl.cutHint', { class: 'note' })),
     h('section', { class: 'studio-panel' }, tx('h2', 'studio.ctl.sheets'),
       h('ul', { class: 'studio-ctl' }, ...rows), go)
   ];

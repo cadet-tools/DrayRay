@@ -167,6 +167,26 @@ const G = {
     ok('šāviens garām blakus mērķim skaitās', (await text()) !== before, await text());
     await p.screenshot({ path: `${__dirname}/shots/merki-vadiba.png` });
     noErrors(p);
+
+    const one = await page(b, { width: 1000, height: 1400 });
+    await one.goto(url('targets/generator.html?c=2')); await one.waitForSelector('.sheet');
+    await one.addStyleTag({ content: '.bar{display:none}' });
+    const own = 'data:image/png;base64,' + (await (await one.$('.sheet')).screenshot()).toString('base64');
+    const q = await page(b);
+    await q.goto(url('#/iestatijumi')); await L.enter(q);
+    await q.waitForFunction(() => window.cv && window.cv.Mat, null, { timeout: 40000 });
+    await q.evaluate(([x, y, z]) => window.__sim.load([x, y, z], [{ x: 40, y: 80, w: 320 }, { x: 420, y: 80, w: 320 }, { x: 860, y: 120, w: 320 }]), [L.sheets[0], L.sheets[1], own]);
+    await q.evaluate(() => document.querySelector('#shooterChooser [data-n="2"]').click());
+    await L.start(q);
+    const phases = () => q.$$eval('.shooter .phase', (all) => all.map((e) => e.textContent));
+    await q.waitForFunction(() => [...document.querySelectorAll('.shooter .phase')].every((e) => e.textContent.startsWith('Gatavs')), null, { timeout: 20000 });
+    await q.waitForTimeout(1500);
+    const shown = await q.$$eval('.shooter', (all) => all.map((e) => !e.querySelector('.control-inset').classList.contains('hidden')));
+    ok('2. dalībnieka lapas lodziņš tikai viņa logā', !shown[0] && shown[1], shown);
+    await q.evaluate(() => window.__sim.shot(2, 62, 150, 200));
+    await q.waitForFunction(() => document.querySelectorAll('.shooter .phase')[1].textContent.startsWith('Šauj'), null, { timeout: 15000 });
+    ok('2. dalībnieka lapa sāk tikai viņa sēriju', (await phases())[0].startsWith('Gatavs'), await phases());
+    noErrors(q);
   }
 };
 
