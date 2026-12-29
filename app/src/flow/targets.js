@@ -28,7 +28,7 @@ const needed = (id) => {
 const tx = (tag, key, params, attrs = {}) => { const node = h(tag, attrs); put(node, key, params); return node; };
 const preview = (sheet) => {
   const node = h('div', { class: 'lib-preview', 'aria-hidden': 'true' });
-  node.innerHTML = sheetHtml(sheet, 1, getLang(), 'assets', true);
+  node.innerHTML = sheetHtml(sheet, sheet.scoring === 'control' ? 0 : 1, getLang(), 'assets', true);
   return node;
 };
 const copiesOf = (sheet) => (sheet.scoring === 'control' ? 1 : chosen.copies);

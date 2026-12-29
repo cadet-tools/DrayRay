@@ -2,6 +2,7 @@
 // Izvēli patur tikai atvērtajā lapā; neko nesaglabā un nekur nesūta.
 import { getLang, put, t } from '../i18n.js';
 import { h } from '../shell/dom.js';
+import { controlPanel } from './control.js';
 import { MAX_SETS } from '../targets/codes.js';
 import { sheetById } from '../targets/catalog.js';
 import { PER_TARGET, PRINTABLE, clamp, libraryRows, orderPages, orderQuery } from '../targets/order.js';
@@ -14,6 +15,7 @@ const KNOWN = TARGET_CONFIG.targets.length;
 const rows = [{ id: 'rings', n: 4 }];
 let from = 1;
 let copies = 1; // visas bibliotēkas drukai: cik no katra mērķa
+let tab = 'targets';
 
 const tx = (tag, key, attrs, params) => { const n = h(tag, attrs); put(n, key, params); return n; };
 const print = (list, start) => window.open(`targets/generator.html?${orderQuery(list, start)}&print=1`, '_blank');
@@ -26,9 +28,11 @@ function fit() {
   rows.forEach((r) => { r.n = clamp(r.n, 1, PER_TARGET); });
 }
 
-export function studioView() {
+// participant: loga numurs, no kura Studio atvērts; bez tā rāda kopīgo skatu.
+export function studioView({ participant = 0 } = {}) {
   const root = h('div', { class: 'studio' });
   const lang = getLang();
+  if (participant) tab = 'control';
 
   // Pēc izmaiņas pārzīmē un atgriež fokusu uz to pašu vadīklu.
   const draw = (focus) => {
@@ -94,16 +98,28 @@ export function studioView() {
 
     const soon = h('ul', { class: 'studio-soon' }, ...['studio.drills', 'studio.courses', 'studio.events'].map((key) => h('li', {}, tx('span', key), tx('span', 'common.wip', { class: 'wip' }))));
 
-    root.replaceChildren(
+    const tabs = h('div', { class: 'choices studio-tabs', role: 'group', 'aria-label': t('studio.sections') }, ...[['targets', 'studio.tabTargets'], ['control', 'studio.tabControl']].map(([name, key]) => {
+      const b = tx('button', key, { type: 'button', 'data-key': `tab-${name}`, 'aria-pressed': String(tab === name), class: tab === name ? 'on' : false });
+      b.addEventListener('click', () => { tab = name; draw(`tab-${name}`); });
+      return b;
+    }));
+    if (tab === 'control') {
+      root.replaceChildren(tabs, ...controlPanel({ participant, redraw: draw }));
+      focusKey(focus);
+      return;
+    }
+
+    root.replaceChildren(tabs,
       h('section', { class: 'studio-panel' }, tx('h2', 'studio.targets'), list, add,
         h('div', { class: 'studio-from' }, startLabel, start), sum, go, ...notes),
       library,
       h('section', {}, tx('h2', 'studio.preview'), preview),
       h('section', {}, tx('h2', 'studio.soon'), soon));
-    if (focus) {
-      const node = root.querySelector(`[data-key="${focus}"]`);
-      if (node && !node.disabled) node.focus({ preventScroll: true });
-    }
+    focusKey(focus);
+  };
+  const focusKey = (key) => {
+    const node = key && root.querySelector(`[data-key="${key}"]`);
+    if (node && !node.disabled) node.focus({ preventScroll: true });
   };
   draw();
   return [root];

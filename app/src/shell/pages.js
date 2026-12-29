@@ -14,6 +14,7 @@ import { courseView } from '../course/course.js';
 import { historyView } from '../flow/history.js';
 import { connectView } from '../flow/connect.js';
 import { studioView } from '../studio/view.js';
+import '../studio/dialog.js';
 import { targetsView } from '../flow/targets.js';
 import { projectorView } from '../projector/control.js';
 

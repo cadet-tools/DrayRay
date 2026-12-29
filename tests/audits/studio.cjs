@@ -67,8 +67,34 @@ const ok = (cond, name, info = '') => { if (!cond) bad++; console.log(`${cond ? 
       await all.close();
     }
 
+    // Vadības lapas: apgabali, druka ar saviem kodiem, skats no loga.
+    await p.click('.studio [data-key=tab-control]');
+    ok(await p.locator('.studio-ctl li').count() === 5, `${width}: universālā un četras vadības lapas`);
+    await p.selectOption('.studio [data-key=ctl-scope1]', 'all');
+    await p.selectOption('.studio [data-key=ctl-scope2]', '3');
+    const scopes = await p.evaluate(async () => {
+      const { applies } = await import('./src/control/scope.js');
+      return [applies(0, 4), applies(1, 4), applies(2, 3), applies(2, 2), applies(3, 3), applies(4, 1)];
+    });
+    ok(scopes.join() === 'true,true,true,false,true,false', `${width}: lapu darbības apgabali`, scopes);
+    await p.click('.studio [data-key=ctl-check2]');
+    const [ctl] = await Promise.all([c.waitForEvent('page'), p.click('.studio [data-key=ctl-print]')]);
+    await ctl.waitForSelector('.sheet');
+    const ids = await ctl.$$eval('.sheet .sh-ids', (x) => x.map((n) => n.textContent).filter((s) => s.startsWith('TL')));
+    ok(ids.length === 2 && ids[0].includes('TL 170') && ids[1].includes('TL 205'), `${width}: universālā un 2. lapa ar saviem kodiem`, ids);
+    await ctl.close();
+    ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${width}: vadības lapas ietilpst platumā`);
+    await p.evaluate(async () => { (await import('./src/studio/dialog.js')).openStudio({ window: 3 }); });
+    ok((await p.textContent('.studio-dlg .studio-context')).includes('3'), `${width}: atvērts no 3. loga`);
+    ok(await p.locator('.studio-dlg .studio-ctl li.on').count() === 4, `${width}: iezīmētas lapas, kas darbojas uz 3. logu`, await p.locator('.studio-dlg .studio-ctl li.on').count());
+    await p.screenshot({ path: `/tmp/studio-dlg-${width}.png` });
+    await p.click('.studio-close');
+    await p.waitForSelector('.studio-dlg', { state: 'detached' });
+    ok(await p.locator('.studio-dlg').count() === 0, `${width}: logs aizveras`);
+    await p.click('.studio [data-key=tab-targets]');
+
     await L.lang(p, 'en');
-    ok((await p.textContent('.studio h2')) === 'Target preparation', `${width}: angliski`);
+    ok((await p.textContent('.studio h2')) === 'Target preparation' && await p.locator('.studio [data-key=tab-control]').textContent() === 'Control sheets', `${width}: angliski`);
     ok(!errors.length, `${width}: bez kļūdām konsolē`, errors);
     await c.close();
   }

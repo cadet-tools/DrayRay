@@ -1,8 +1,8 @@
 // Drukas pasūtījums: kādi mērķi un cik. Katrai lapai savs stūru kodu komplekts, pēc kārtas no `from`.
-import { MAX_SETS } from './codes.js';
+import { CONTROL_MAX, MAX_SETS } from './codes.js';
 import { SHEETS } from './catalog.js';
 
-// Vadības lapa programmā vēl nedarbojas, tāpēc to nepiedāvā.
+// Vadības lapas sagatavo atsevišķi (parseControl), tās nav mērķi.
 export const PRINTABLE = SHEETS.filter((s) => s.scoring !== 'control');
 
 export const clamp = (v, min, max) => Math.min(max, Math.max(min, Math.round(Number(v)) || min));
@@ -22,7 +22,13 @@ export const libraryRows = (copies) => PRINTABLE.map((s) => ({ id: s.id, n: clam
 
 export const orderQuery = (rows, from) => `s=${rows.map((r) => `${r.id}:${r.n}`).join(',')}&from=${from}`;
 
+// ?c=0,1,2 — vadības lapas: 0 universālā, 1–8 atsevišķās.
+export const parseControl = (query) => [...new Set((query.get('c') || '').split(','))]
+  .filter((k) => /^\d$/.test(k) && Number(k) <= CONTROL_MAX).map((k) => ({ id: 'control', n: Number(k) }));
+
 export function parseOrder(query) {
+  const control = parseControl(query);
+  if (control.length) return control;
   const rows = (query.get('s') || '').split(',').map((part) => {
     const [id, n] = part.split(':');
     return { id, n: clamp(n, 1, PER_TARGET) };
