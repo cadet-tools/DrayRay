@@ -1,6 +1,6 @@
 # DRYRAY progress un plāns
 
-Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-29T07:20:00Z.
+Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-29T07:30:00Z.
 
 Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.66.1 (0.66.0 un 0.66.1: loga pogas, mērķu pārlikšana, atskaites labojums; gaida tavu pārbaudi). Izvietošanā: nekas.
 
@@ -75,11 +75,13 @@ Pašlaik nekas.
 
 - Iekļauts: Atskaite sākas, kad rāda „Mērķis nav redzams”
 - Atkārtotās pārbaudes: B-05; 0.65.0 atskaites punktus pārbaudi šajā versijā
-- Kā pārbaudīt: Atver testa vidi, pārlādē, pārliecinies par versiju 0.66.1. Pārbaudīts tikai ar imitāciju.
+- Kā pārbaudīt: Atver testa vidi, pārlādē, pārliecinies par versiju 0.66.1. Pārbaudīts tikai ar imitāciju. Divi logi vienā kamerā, „Tvert ap mērķi” ieslēgts.
 - Jāņa gala apstiprinājums: nav
 - Aprobācijas tabula: nav
-- Kad rāda „Mērķis nav redzams”, sākas atskaite un pēc tās lauks paplašinās, arī ja redz vienu stūra kodu · Nav pārbaudīts
-- Kad neredz nevienu mērķi, pēc atskaites visi lauki atgriežas uz pilno attēlu; trāpījumus neskaita, līdz mērķi atkal redz · Nav pārbaudīts
+- Viena mērķa kodus aizsedz, līdz rāda „Mērķis nav redzams” (arī ja redz vienu stūra kodu): otrā logā sākas atskaite, pēc tās lauks paplašinās · Nav pārbaudīts
+- Mērķi atkal parāda: sākas atskaite, un lauks sadalās · Nav pārbaudīts
+- Aizsedz abus mērķus: pēc atskaites abi lauki ir pilni, trāpījumus neskaita · Nav pārbaudīts
+- Parāda vienu mērķi: tas skaita uzreiz · Nav pārbaudīts
 - Prasības: 
 
 ## Aprobācija 0.66.0 (izvietota 2026-12-29T06:52:00Z)
@@ -721,7 +723,7 @@ Pašlaik nekas.
 
 ## Kas noticis
 
-- 2026-12-29: Testa vidē 0.66.0 un 0.66.1; aprobācijas punkti AP-39 līdz AP-45
+- 2026-12-29: Testa vidē 0.66.0 un 0.66.1; aprobācijas punkti AP-39 līdz AP-47
 - 2026-12-29: DRYRAY CONTROL 1.4.0: aprobācijā sadaļa «Piezīmes no Claude saziņas» ar visām sarunā teiktajām piezīmēm
 - 2026-12-29: DRYRAY CONTROL 1.3.0: kļūdas var atzīmēt tieši uz pievienotā attēla
 - 2026-12-29: Tavs lēmums: aprobācijai pietiek ar CONTROL; atsevišķus dokumentus vairs neveido

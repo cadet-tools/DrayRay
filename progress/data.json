@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T07:20:00Z",
+ "updated": "2026-12-29T07:30:00Z",
  "versions": {
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
@@ -2719,7 +2719,7 @@
  "log": [
   [
    "2026-12-29",
-   "Testa vidē 0.66.0 un 0.66.1; aprobācijas punkti AP-39 līdz AP-45"
+   "Testa vidē 0.66.0 un 0.66.1; aprobācijas punkti AP-39 līdz AP-47"
   ],
   [
    "2026-12-29",
@@ -3329,7 +3329,7 @@
    "items": [],
    "fixes": "Atskaite sākas, kad rāda „Mērķis nav redzams”",
    "retests": "B-05; 0.65.0 atskaites punktus pārbaudi šajā versijā",
-   "how": "Atver testa vidi, pārlādē, pārliecinies par versiju 0.66.1. Pārbaudīts tikai ar imitāciju.",
+   "how": "Atver testa vidi, pārlādē, pārliecinies par versiju 0.66.1. Pārbaudīts tikai ar imitāciju. Divi logi vienā kamerā, „Tvert ap mērķi” ieslēgts.",
    "decision": "",
    "bugs": [
     "B-05"
@@ -3347,13 +3347,25 @@
    "checks": [
     {
      "id": "AP-44",
-     "t": "Kad rāda „Mērķis nav redzams”, sākas atskaite un pēc tās lauks paplašinās, arī ja redz vienu stūra kodu",
+     "t": "Viena mērķa kodus aizsedz, līdz rāda „Mērķis nav redzams” (arī ja redz vienu stūra kodu): otrā logā sākas atskaite, pēc tās lauks paplašinās",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-46",
+     "t": "Mērķi atkal parāda: sākas atskaite, un lauks sadalās",
      "result": "none",
      "note": ""
     },
     {
      "id": "AP-45",
-     "t": "Kad neredz nevienu mērķi, pēc atskaites visi lauki atgriežas uz pilno attēlu; trāpījumus neskaita, līdz mērķi atkal redz",
+     "t": "Aizsedz abus mērķus: pēc atskaites abi lauki ir pilni, trāpījumus neskaita",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-47",
+     "t": "Parāda vienu mērķi: tas skaita uzreiz",
      "result": "none",
      "note": ""
     }
@@ -5634,7 +5646,8 @@
   "2026-12-29T06:40:00Z#51cf74",
   "2026-12-29T07:00:00Z#850792",
   "2026-12-29T07:10:00Z#b705a0",
-  "2026-12-29T07:20:00Z#4a3455"
+  "2026-12-29T07:20:00Z#4a3455",
+  "2026-12-29T07:30:00Z#78d9ff"
  ],
  "notes": [
   {
