@@ -472,3 +472,10 @@ Stāvoklis **2026-12-28**. „Zarā” nozīmē: kods ir GitHub zarā, publiskaj
 | Publisko vidi darbināt pa īstam, ne demonstrācijas režīmā | 0.49.3: publiskajā vidē īstā programma ar kameru; pārbaudīta ar viltus kameru pārlūkā, ne ar aprīkojumu |
 | Praktiskā sistēmas un drošības pārbaude ar reālu aprīkojumu jau notiek, izņemot global shutter kameru un IR lāzeru | Notiek (Jānis); global shutter kamera ar IR lāzeru vēl nav pārbaudīta |
 
+### 29.12.2026. · DRYRAY ceļvedis
+
+| Jāņa prasība (saīsināti) | Stāvoklis |
+|---|---|
+| Ceļvedis, kas māca lietot programmu: 7 tēmas, programma pati atver sadaļu un izceļ elementu, progress saglabājas, var turpināt un atkārtot, demonstrācijas dati nošķirti no īstajiem; atsevišķi no Apmācības, „?”, Studio un CONTROL | Apstiprināts otrais makets (29.12.2026.), nav uzbūvēts |
+| Ikona galvenajā izvēlnē, sadaļas ceļvedis no pašas sadaļas, kopējais progress, ritināšana telefonā, „Jaunums” pēc atjauninājuma | Apstiprināts, nav uzbūvēts |
+| Būvēt divos soļos pēc lielo izmaiņu apvienošanas: vispirms sākuma ekrāns un „Pirmā iepazīšanās”, pēc Jāņa pārbaudes pārējais | Gaida lielo izmaiņu apvienošanu |
