@@ -6,6 +6,7 @@ import { audio } from '../audio.js';
 import { listVideoInputs } from '../camera.js';
 import { toast } from '../ui.js';
 import { drawPost } from './camGrid.js';
+import { typeSelect } from '../cameraTypes.js';
 
 const h = (tag, cls) => Object.assign(document.createElement(tag), cls ? { className: cls } : {});
 const button = (cls, key, onClick) => {
@@ -77,6 +78,8 @@ export function windowCams({ getSession, onChange }) {
     devices.filter((d) => d.deviceId === post.camera.requestedDeviceId || freeDevices(session).includes(d))
       .forEach((d) => camera.add(new Option(d.label, d.deviceId)));
     camera.value = post.camera.requestedDeviceId;
+    const id = camera.value;
+    const type = typeSelect(id, session.cameraProfile, (value) => { audio.click(); act(shooter, (s) => s.changeCameraType(id, value)); });
     camera.addEventListener('change', () => {
       audio.click();
       const index = post.index, id = camera.value;
@@ -88,8 +91,14 @@ export function windowCams({ getSession, onChange }) {
     target.value = String(post.index);
     target.addEventListener('change', () => { audio.click(); const from = post.index, to = Number(target.value); act(shooter, (s) => s.retargetPost(shooter, from, to)); });
     const remove = button('', 'solo.postsRemove', () => { const index = post.index; act(shooter, (s) => s.removePost(shooter, index)); });
-    camera.disabled = target.disabled = remove.disabled = shooter.isActive;
-    item.append(camera, target, remove);
+    camera.disabled = type.disabled = target.disabled = remove.disabled = shooter.isActive;
+    item.append(camera, target, type, remove);
+    // Tā pati kamera var skatīties uz vairākiem mērķiem.
+    if (shooter.posts.find((x) => x.camera === post.camera) === post && freeTargets(shooter).length) {
+      const more = button('post-more', 'solo.postsMore', () => { const id = post.camera.requestedDeviceId; act(shooter, (s) => s.addPost(shooter, freeTargets(shooter)[0], id)); });
+      more.disabled = shooter.isActive;
+      item.append(more);
+    }
     return item;
   }
 

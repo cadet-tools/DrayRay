@@ -1,11 +1,10 @@
 // Studio sadaļa „Vadības lapas”: kā tās darbojas (zīmējums un soļi), katras lapas darbības apgabals un druka.
-import { CONTROL_SHEETS, applies, controlScope, setControlScope } from '../control/scope.js';
+import { CONTROL_SHEETS, PEOPLE, applies, controlScope, setControlScope } from '../control/scope.js';
 import { getLang, put, t } from '../i18n.js';
 import { h } from '../shell/dom.js';
 import { sheetById } from '../targets/catalog.js';
 import { sheetHtml } from '../targets/sheet.js';
 
-const PEOPLE = [1, 2, 3, 4];
 const picked = new Set([0]); // drukai atzīmētās lapas
 
 const tx = (tag, key, attrs, params) => { const n = h(tag, attrs); put(n, key, params); return n; };

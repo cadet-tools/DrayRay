@@ -1,5 +1,4 @@
 // Mērķu bibliotēka: visas drukas lapas, komplekta lielums un ieteikums vingrinājumam.
-import { TARGET_CONFIG } from '../config.js';
 import { EXERCISES } from '../exercises.js';
 import { drill } from '../drills/catalog.js';
 import { getLang, put, t } from '../i18n.js';
@@ -7,10 +6,11 @@ import { h } from '../shell/dom.js';
 import { markChoice } from '../dom.js';
 import { SHEETS, sheetById } from '../targets/catalog.js';
 import { sheetHtml } from '../targets/sheet.js';
+import { BASE_TARGETS } from '../targets/codes.js';
 
-const SETS = TARGET_CONFIG.targets.length;
+const SETS = BASE_TARGETS.length;
 // Izvēles paliek, kamēr programma atvērta.
-const chosen = { copies: SETS, exercise: 'p5', sheet: null };
+const chosen = { copies: 4, exercise: 'p5', sheet: null };
 
 // Vingrinājums ar savu zonu lapu iesaka to; pārējiem lapas, ko vērtē pēc gredzeniem.
 const recommended = (id) => {

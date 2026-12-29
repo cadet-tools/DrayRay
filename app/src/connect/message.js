@@ -53,6 +53,8 @@ export const TYPES = {
     call: (v) => typeof v === 'string' && /^(\d{1,2}|fire)?$/.test(v), elapsed: within(0, 1e6),
     shots: (v) => Array.isArray(v) && v.length <= BOARD_MAX && v.every(shot),
     traces: (v) => Array.isArray(v) && v.length <= BOARD_MAX && v.every(trace),
+    // Mērķa numurs katram šāvienam (0: nav norādīts). Atsevišķs lauks, lai vecāks telefons ziņu joprojām saprot.
+    targets: (v) => v === undefined || (Array.isArray(v) && v.length <= BOARD_MAX && v.every((n) => Number.isInteger(n) && n >= 0 && n <= 12)),
     // lines: vai vadītājs rāda kustības līnijas arī nekustīgā mērķī.
     lines: (v) => v === undefined || typeof v === 'boolean'
   } },

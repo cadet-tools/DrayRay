@@ -20,6 +20,7 @@ const ERRORS = { gone: 'conn.errCode', used: 'conn.errCode', 'bad-code': 'conn.e
 let code = null; // noskenētais noslēpums; no adreses to uzreiz izņem
 let step = 'idle', error = '', url = '', approve = null;
 let link = null, stream = null, lock = null, abort = null, run = 0;
+let facing = 'environment', cameraCount = 1, flipping = false, peerConnection = null;
 // Telefonā: melns ekrāns taupa bateriju (OLED). Kamera un savienojums turpina strādāt.
 const DIM_MS = 60000;
 let dim = false, dimTimer = null;
@@ -166,6 +167,7 @@ function stop(next = 'idle', problem = '') {
 }
 
 function connected(session, id, mine) {
+  peerConnection = session.pc || null;
   link = createLink({ sessionId: session.sessionId, deviceId: id, peer: session.peer, transport: session.transport,
     onMessage: (msg) => { if (mine === run && msg.type === 'status' && msg.state === 'stopped') stop('lost'); } });
   session.onClose(() => { if (mine === run) stop(leaving ? 'idle' : 'lost'); });
@@ -197,6 +199,30 @@ async function start() {
   }
 }
 
+// Telefona kamera: aizmugurējā vai priekšējā (ko telefons pats piedāvā). Veida izvēles telefonam nav.
+const openCamera = () => navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: facing, width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 60 } } });
+
+async function flip(pc) {
+  const sender = pc.getSenders().find((x) => x.track?.kind === 'video');
+  if (!sender || flipping) return;
+  flipping = true;
+  const mine = run;
+  // iPhone otru kameru atver tikai pēc pirmās aizvēršanas.
+  stream?.getTracks().forEach((t) => t.stop());
+  facing = facing === 'user' ? 'environment' : 'user';
+  let camera = await openCamera().catch(() => null);
+  if (!camera) { facing = facing === 'user' ? 'environment' : 'user'; camera = await openCamera().catch(() => null); }
+  flipping = false;
+  if (mine !== run) { camera?.getTracks().forEach((t) => t.stop()); return; }
+  if (!camera) { stop('error', 'camera'); return; }
+  stream = camera;
+  const [track] = camera.getVideoTracks();
+  track.contentHint = 'detail';
+  await sender.replaceTrack(track);
+  video.srcObject = camera;
+  set(step);
+}
+
 async function join() {
   const secret = code;
   release();
@@ -206,10 +232,11 @@ async function join() {
   document.documentElement.requestFullscreen?.().catch(() => {});
   try {
     let camera;
-    try { camera = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: 'environment', width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 60 } } }); }
+    try { camera = await openCamera(); }
     catch (_) { throw Object.assign(new Error('camera'), { code: 'camera' }); }
     if (mine !== run) { camera.getTracks().forEach((t) => t.stop()); return; }
     stream = camera;
+    cameraCount = (await navigator.mediaDevices.enumerateDevices()).filter((d) => d.kind === 'videoinput').length;
     camera.getVideoTracks()[0].contentHint = 'detail'; // mazs punkts ir svarīgāks par plūstošu kustību
     video.srcObject = camera;
     keepOn();
@@ -255,6 +282,7 @@ function phoneStage() {
     live ? status('conn.live', 'ok') : status(step === 'waitApprove' ? 'conn.waitApprove' : 'conn.connecting'),
     h('div', { class: 'conn-actions' },
       live ? button('conn.save', () => setDim(true)) : null,
+      live && peerConnection && cameraCount > 1 ? button(facing === 'user' ? 'conn.camBack' : 'conn.camFront', () => flip(peerConnection)) : null,
       live ? button('conn.stop', disconnect, 'danger') : button('common.cancel', () => stop())));
 }
 

@@ -151,7 +151,7 @@ div.ex-card.selected{border:3px solid var(--ink)}
 .wip-page h2{font-size:30px}
 .wip-page p{font-size:16px}
 
-/* ============================================================
+/* =====================================================
    TRENIŅA EKRĀNS: individuālais (starts, treniņš, rezultāts) un grupas
    ============================================================ */
 #app{grid-template:"bar" auto "status" auto "grid" minmax(0,1fr) "ctl" auto / minmax(0,1fr)}
@@ -442,12 +442,13 @@ html.phone #app[data-view=group] #printTargetsBtn{display:none}
 html.phone #app[data-view=group] .statusbar--app{font-size:13px;flex-wrap:nowrap}
 @media (orientation:portrait){
   html.phone #app[data-view=group] .rotate-hint{display:block;color:var(--warn);font-size:13px}
-  html.phone #app[data-view=group] #shooterGrid[data-count="4"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+  html.phone #app[data-view=group] #shooterGrid:is([data-count="4"],[data-count="5"],[data-count="6"],[data-count="7"],[data-count="8"]){grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (orientation:landscape){
   html.phone #app[data-view=group] #shooterGrid[data-count="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
   html.phone #app[data-view=group] #shooterGrid[data-count="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
-  html.phone #app[data-view=group] #shooterGrid[data-count="4"]{grid-template-columns:repeat(4,minmax(0,1fr))}
+  html.phone #app[data-view=group] #shooterGrid:is([data-count="4"],[data-count="7"],[data-count="8"]){grid-template-columns:repeat(4,minmax(0,1fr))}
+  html.phone #app[data-view=group] #shooterGrid:is([data-count="5"],[data-count="6"]){grid-template-columns:repeat(3,minmax(0,1fr))}
   html.phone #app[data-view=group] .shooter:not(:fullscreen) .who{display:none}
   html.phone #app[data-view=group] .shooter:not(:fullscreen) .stat:nth-child(3){display:none}
   html.phone #app[data-view=group] .topbar--app{display:flex;flex-wrap:nowrap}
@@ -518,7 +519,7 @@ html.phone #app[data-view=group] .statusbar--app{font-size:13px;flex-wrap:nowrap
 @media (prefers-reduced-motion:reduce){.adjusting i{animation:none}}
 #app:not([data-view=group]) .rounds,#app:not([data-view=group]) #roundsBtn{display:none}
 .rounds{max-width:900px;width:calc(100% - 24px);min-width:0;margin:12px auto}
-#roundsBody{overflow-x:auto}
+#roundsBody{overflow-x:auto;position:relative}
 html:not(.phone) #app[data-view=group]:has(#rounds:not(.hidden)){height:auto;min-height:calc(100dvh - var(--bar-h));grid-template-rows:auto auto auto auto auto}
 @media (max-width:600px){.rounds-table{font-size:13px}.rounds-table :is(th,td){padding:4px 3px}.rounds-table td>*{display:block;margin-left:0}}
 .rounds header{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -815,6 +816,8 @@ details[open] > .sum-btn .chev{transform:translateY(2px) rotate(225deg)}
 .p-seats{grid-template-columns:repeat(2,minmax(0,1fr))}
 .p-seats[data-count="4"]{grid-template-columns:repeat(4,minmax(0,1fr))}
 .p-seats[data-count="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+.p-seats:is([data-count="5"],[data-count="6"]){grid-template-columns:repeat(3,minmax(0,1fr))}
+.p-seats:is([data-count="7"],[data-count="8"]){grid-template-columns:repeat(4,minmax(0,1fr))}
 .p-seats li{padding:8px}
 .p-seats li b{font-size:22px}
 .p-center:has(.p-seats){gap:6px}
@@ -1557,6 +1560,7 @@ dialog.lesson-zoom[open]{box-sizing:border-box;position:fixed;inset:0;margin:0;w
 .posts ul:empty{display:none}
 .post{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
 .post select{min-width:0}
+.post .camera-type{grid-column:1/-1}
 .post .post-view{grid-column:1/-1;justify-self:center;width:auto;height:auto;max-width:100%;max-height:150px;background:#000;border-radius:8px}
 .post .status{margin:0}
 
@@ -1640,6 +1644,12 @@ dialog.lesson-zoom[open]{box-sizing:border-box;position:fixed;inset:0;margin:0;w
   html:not(.phone) #app:not([data-view=start],[data-view=train]) .shooter:not(:fullscreen) .shooter-head button.icon{flex:1 1 0;width:auto;min-width:32px}
 }}
 @media (min-width:901px){@container (max-width:240px){html:not(.phone) .shooter:not(:fullscreen) .shooter-head{column-gap:1px}}}
+
+/* Kopsavilkums pa mērķiem (flow/targetSplit.js). */
+.target-split{overflow-x:auto;margin-block:8px}
+.target-split tfoot :is(th,td){font-weight:700;color:var(--ink)}
+.hist-event > .target-split{padding-inline:10px}
+
 @media (max-width:1440px){#studioBtn span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 /* Šaurākā ekrānā augšējā joslā pogai nav vietas (josla pārlūztu); Studio atver no loga iestatījumiem. */
 @media (max-width:1340px){#studioBtn{display:none}}

@@ -8,6 +8,7 @@ import { drawDetectionMask } from './laser.js';
 import { HitEngine } from './engine/hitEngine.js';
 import { AroundEngine } from './engine/aroundEngine.js';
 import { ExtraTarget, PERSON_TARGETS } from './engine/extraTarget.js';
+import { BASE_TARGETS } from './targets/codes.js';
 import { MASKS_MAX, blank, corners, inside, maskSpans, within } from './engine/zones.js';
 import { AROUND_MARGIN, nearSplit, targetRegion, unitRectInCamera, zoneFor } from './engine/geometry.js';
 import { scoreOf, groupStats, seriesSummary } from './scoring.js';
@@ -20,6 +21,7 @@ import { confirmAction, toast } from './ui.js';
 import { LASER_KINDS, isOtherColour, laserSettings, seesSameLaser } from './laserKind.js';
 import { NO_ZOOM, cleanZoom, zoomedDst, zoomAt, panBy, openZoomBox, zoomBoxFor } from './zoom.js';
 import { num, onLang, put, putAttr, putRaw, t, translate } from './i18n.js';
+import { fillType, typedSettings } from './cameraTypes.js';
 
 const TRACE_MIN_DIST = 0.0006;
 const TRACE_MAX_POINTS = 500;
@@ -40,7 +42,7 @@ function adaptiveViewAlpha(jump) {
 
 // Dalībnieku krāsas. Tās apzināti atšķiras no statusu krāsām (zaļa, dzeltena, sarkana),
 // un blakus vienmēr ir arī numurs.
-export const SHOOTER_COLORS = ['#35c6e8', '#a78bfa', '#f472b6', '#c6e34f'];
+export const SHOOTER_COLORS = ['#35c6e8', '#a78bfa', '#f472b6', '#c6e34f', '#ffb547', '#4ade80', '#fca5a5', '#e2e8f0'];
 
 const FIRE = 'fire'; // atskaites beigas; tekstu izvēlas i18n
 
@@ -76,7 +78,8 @@ export class Shooter {
     this.camera = camera;
     this.target = target;          // { ids }
     this.laserOwn = null;          // sava lāzera krāsa; null = kā iestatījumos
-    this.settings = laserSettings(settings, () => this.laserOwn); // kopīgie iestatījumi ar savu lāzeru
+    this.baseSettings = settings;
+    this.settings = this._settingsFor(() => this.camera?.profile); // kopīgie iestatījumi ar savas kameras veidu un savu lāzeru
     this.audio = audio;
     this.onFinish = onFinish;
     this.onCorrect = onCorrect;
@@ -92,7 +95,7 @@ export class Shooter {
     this._resultKey = '';                // kas jau uzzīmēts rezultātu skatā
     this.replaying = false;              // vai rezultātā atskaņo šāvienus
 
-    this.targetIndex = Math.max(0, TARGET_CONFIG.targets.indexOf(target));
+    this.targetIndex = Math.max(0, BASE_TARGETS.indexOf(target));
     this._smoothH = null;       // nogludinātā homogrāfija (pret raustīšanos)
     this._smoothViewSrc = null;
     this._smoothViewDst = null;
@@ -178,6 +181,7 @@ export class Shooter {
             <div class="details-head"><strong data-i18n="win.details"></strong><button class="details-close icon" type="button" data-i18n-attr="aria-label:common.close">${icon('close')}</button></div>
             <label class="field"><span data-i18n="win.target"></span><select class="target-select"></select></label>
             <label class="field camera-field"><span data-i18n="win.camera"></span><select class="camera-select"></select></label>
+            <label class="field camera-type-field"><span data-i18n="cams.type"></span><select class="camera-type"></select></label>
             <button class="phone-add" type="button" data-i18n="conn.addCamera"></button>
             <div class="multi-box"></div>
             <label class="field laser-field"><span data-i18n="win.laser"></span><select class="laser-select"></select></label>
@@ -265,7 +269,7 @@ export class Shooter {
 
     if (this.name) putRaw(this.nameEl, this.name); else put(this.nameEl, 'person.n', { n: this.index });
     this._labelView();
-    TARGET_CONFIG.targets.forEach((_, i) => {
+    BASE_TARGETS.forEach((_, i) => {
       const o = document.createElement('option');
       o.value = String(i);
       put(o, 'target.n', { n: i + 1 });
@@ -367,6 +371,11 @@ export class Shooter {
       await this.cameraChoice?.pick(this.cameraSelect.value);
       this._fillCameras();
     });
+    this.root.querySelector('.camera-type').addEventListener('change', async (e) => {
+      this.audio.click();
+      await this.cameraChoice?.setType(this.cameraSelect.value, e.target.value);
+      this._fillCameras();
+    });
     this.root.querySelector('.phone-add').addEventListener('click', () => { this.audio.click(); this.cameraChoice?.addPhone?.(); });
     navigator.mediaDevices?.addEventListener?.('devicechange', this._onDevices = () => this._fillCameras());
     this.targetSelect.addEventListener('change', () => {
@@ -440,6 +449,10 @@ export class Shooter {
     info.classList.toggle('hidden', named);
     info.previousElementSibling.classList.toggle('hidden', named);
     this.cameraSelect.disabled = this.isActive;
+    const type = this.root.querySelector('.camera-type');
+    fillType(type, this.cameraSelect.value, this.cameraChoice.type);
+    type.disabled = this.isActive;
+    this.root.querySelector('.camera-type-field').classList.toggle('hidden', type.hidden);
     this.root.querySelector('.phone-add').classList.toggle('hidden', !this.cameraChoice.addPhone);
   }
 
@@ -458,7 +471,7 @@ export class Shooter {
     this.targetIndex = idx;
     this.extras = this.extras.filter((x) => x.index !== idx);
     this.targetSelect.value = String(idx);
-    this.target = TARGET_CONFIG.targets[idx];
+    this.target = BASE_TARGETS[idx];
     this._recalibrate();
     this._updateSub();
   }
@@ -636,6 +649,8 @@ export class Shooter {
   get shotCount() { return this._perSeries * (this.perTarget ? this.extras.length + 1 : 1); }
   set shotCount(n) { this._perSeries = n; }
 
+  _settingsFor(type) { return laserSettings(typedSettings(this.baseSettings, type), () => this.laserOwn); }
+
   holds(index) { return this.targetIndex === index || this.extras.some((x) => x.index === index); }
 
   // Papildu mērķi: tikai auto noteikšanā, un tikai tie, ko neviens cits nelieto.
@@ -657,7 +672,7 @@ export class Shooter {
     if (this.isActive) return false;
     if (camera && (index === this.targetIndex || !(index >= 0 && index < PERSON_TARGETS) || this.targetOwner?.(index))) return false;
     this.extras = this.extras.filter((x) => x.index !== index);
-    if (camera) this.extras.push(new ExtraTarget(index, this.settings, camera));
+    if (camera) this.extras.push(new ExtraTarget(index, this._settingsFor(() => camera.profile), camera));
     this._resetEngines();
     this._resetBackground();
     if (this.state !== STATE.DONE) this._renderScore();
@@ -1203,18 +1218,32 @@ export class Shooter {
   _processOtherCameras() {
     const now = performance.now();
     const prep = this.state === STATE.ARMED;
-    for (const x of this.extras) {
-      if (!x.camera) continue;
-      const frame = x.H ? this._frameOf(x.camera) : null;
-      if (!frame) { x.engine.present = false; continue; }
-      const tracing = now <= this._traceWindowUntil && this._traceTarget === x.index + 1;
-      const event = x.engine.process(frame, { H: x.H, Hinv: x.Hinv, aspect: this._aspect }, now, tracing);
+    for (const [camera, list] of this._postsByCamera) {
+      const frame = list.some((x) => x.H) ? this._frameOf(camera) : null;
+      // Vienā kamerā var būt vairāki mērķi: punkts, kas pāriet no viena uz citu, nav jauns šāviens.
+      const before = list.some((x) => x.engine.present);
+      let seen = false, event = null, on = null;
+      for (const x of list) {
+        if (!frame || !x.H || seen) { x.engine.present = false; continue; }
+        x.engine.present = before;
+        const tracing = now <= this._traceWindowUntil && this._traceTarget === x.index + 1;
+        const found = x.engine.process(frame, { H: x.H, Hinv: x.Hinv, aspect: this._aspect }, now, tracing);
+        seen = !!x.engine.lastLaser?.detected;
+        if (found) { event = found; on = x; }
+      }
       if (event?.type === 'hit') {
-        if (!this._onControl(x.Hinv, event.u, event.v, x.camera) && !this._falseHit(event.u, event.v, x.Hinv, x.ids, x.camera) && !this._otherLaser(frame, event, x.Hinv, x.camera)) this._registerShot(event.u, event.v, now, prep, false, x.index + 1);
-      } else if (event?.type === 'trace' && tracing) this._appendTrace(event.u, event.v, now);
+        list.forEach((x) => { if (x !== on) x.engine.holdFrom(now); });
+        if (!this._onControl(on.Hinv, event.u, event.v, camera) && !this._falseHit(event.u, event.v, on.Hinv, on.ids, camera) && !this._otherLaser(frame, event, on.Hinv, camera)) this._registerShot(event.u, event.v, now, prep, false, on.index + 1);
+      } else if (event?.type === 'trace') this._appendTrace(event.u, event.v, now);
       // Pēdējais šāviens beidz sēriju: pārējās kameras vairs neskaita.
       if (this.state !== STATE.LIVE && this.state !== STATE.ARMED) return;
     }
+  }
+
+  get _postsByCamera() {
+    const map = new Map();
+    for (const x of this.extras) if (x.camera) map.set(x.camera, [...(map.get(x.camera) || []), x]);
+    return map;
   }
 
   get _camerasReady() { return this.cameras.every((c) => c.ready); }

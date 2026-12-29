@@ -12,7 +12,7 @@ Viens posms ir viens PR. Katrs beidzas ar versiju, ko Jānis var izmēģināt. V
 
 ## Secība un statuss
 
-**Stāvoklis 2026-12-28, ap 15:15.** Publiskajā vidē un `main` ir **0.49.3** (0.49.2 funkcijas, īsta kamera). Testa vidē ir **0.52.0** (PR 34, nav apvienots; gaida Jāņa aprobāciju): trāpījumi ap mērķi, tveršanas zona, izslēgtie laukumi, vairāki mērķi vienai personai. Tālāk zarus liek testa vidē pa vienam ([nodošana](HANDOFF.md), [Zari un PR](#zari-un-pr)).
+**Stāvoklis 29.12.2026.** Publiskajā vidē un `main` ir **0.49.3** (īsta kamera). Testa vidē ir **0.69.0** (PR 34, nav apvienots; gaida Jāņa aprobāciju). Zaros gatavs: 0.70.0–0.71.0 (`km70vw`). Pašreizējie lielie darbi: F01–F10, 1–8 pozīcijas, Studio ST01–ST16 ([nodošana](HANDOFF.md), [Zari un PR](#zari-un-pr)).
 
 Rindas ir izpildes secībā, ne numuru secībā; posmu numurus un uzdevumu failus nepārdēvē.
 
@@ -25,14 +25,14 @@ Rindas ir izpildes secībā, ne numuru secībā; posmu numurus un uzdevumu failu
 | 5 | 02 posma labojumi: kameras skats, saskarne, BOOT, kameras izvēle | 0.21.1–0.21.3, apvienots; posma saskarnes labojumi noslēgti (Jānis, 2026-12-24) |
 | 6 | Uztveršana un telefons: auto kalibrācija, mērķa kustība, sarkanais lāzers uz gaiša fona, telefona skati | 0.21.4–0.21.7, apvienots; fiziskās pārbaudes nav pabeigtas |
 | 7 | 04.a Sēriju vēsture ierīcē un šāvienu tabula (dalībnieku uzvarētājs, distance, „Pielāgojas…”) | 0.22.0–0.23.1, apvienots (arī grafiki, analīze, atskaņošana, vadītāja grupas, obligāts vārds un uzvārds) |
-| 8 | Trāpījumi ap mērķi (skat. zemāk) | 0.50.0: testa vidē, gaida Jāņa aprobāciju (PR 28 saturs); nav publicēts |
+| 8 | Trāpījumi ap mērķi (skat. zemāk) | Testa vidē (0.66.1), vadības lapu apiešana zarā (0.67.1); gaida Jāņa aprobāciju; nav publicēts |
 | 9 | 03 [Savienojums starp ierīcēm](uzdevumi/03_savienojums.md), arī „Savienot ar datoru”, dalībnieka telefons un QR dalībnieku anketa | 03.a–03.e, [dalībnieka vide](uzdevumi/03_dalibnieka_vide.md), [nodarbības gaita](uzdevumi/03_nodarbibas_gaita.md), rezultātu ekrāns, apmācība un aprobāciju labojumi ir publicēti (0.49.2); 03.f (darbs bez interneta) nepabeigts atsevišķā zarā, nav steidzams |
 | 10 | 04 [Google konts un sinhronizācija](uzdevumi/04_google_progress.md) | Nav sākts (vajag Jāņa Google OAuth klientu) |
-| 11 | 05 [Vingrinājumi un dueļi](uzdevumi/05_vingrinajumi_duelji.md) | Uzbūvēts zarā (0.37.0, bez PR; agrākā daļa PR 29); nav testa vidē; nākamais pēc trāpījumiem ap mērķi |
+| 11 | 05 [Vingrinājumi un dueļi](uzdevumi/05_vingrinajumi_duelji.md) | Testa vidē (0.57.0), gaida aprobāciju; vadītāja nodarbībā pēc 0.72.0 |
 | 12 | 06 [Trases un taktiskie uzdevumi](uzdevumi/06_trases.md) | Nav sākts |
-| 13 | 07 [DRYRAY Studio](uzdevumi/07_studio.md) | Jānis 28.12.: sākt būvēt paralēli; pirmais rīks ir mērķu sagatavošana (skat. reģistru) |
+| 13 | 07 [DRYRAY Studio](uzdevumi/07_studio.md) | Mērķu druka testa vidē (0.60.0); vadības lapas (0.69.0) un scenāriju bibliotēka zaros; [ST01–ST16](uzdevumi/07_studio.md) |
 | 14 | 08 [Izaicinājumi un pamatkurss](uzdevumi/08_izaicinajumi_kurss.md) | Nav sākts |
-| 15 | 09 [Vadītāja vide](uzdevumi/09_vaditajs.md) | Nav sākts |
+| 15 | 09 [Vadītāja vide](uzdevumi/09_vaditajs.md) | [F01–F10](uzdevumi/14_rezimi_un_8_pozicijas.md) un 1–8 pozīcijas sākti kā atsevišķs darbs; pārējais 09 posms nav sākts |
 | 16 | 10 [Licences un maksa](uzdevumi/10_licences.md) | Nav sākts |
 | 17 | 11 [Testēšana un dzinēja uzlabojumi](uzdevumi/11_testesana.md) | Nav sākts |
 | 18 | 12 [Publicēšana un pārdošana](uzdevumi/12_publicesana.md) | Nav sākts |
@@ -83,10 +83,13 @@ Posmi 01–09 ir pirmās pārdodamās versijas saturs; 10–12 to padara pārdod
 | Vairākas kontroles lapas: universālā un katra dalībnieka | 0.69.0; pārbaudīts ar imitāciju |
 | Dalībnieka loga pogas pa visu platumu ar nosaukumiem (variants B); mērķu pogas 1–12 nelūst; platāks iestatījumu panelis un loga panelis | 0.66.0, pārbaudīts ar imitāciju |
 | Mērķis nav rezervēts: neatrastu var paņemt cits logs, mērķi var pārlikt uz citu logu | 0.66.0, pārbaudīts ar imitāciju |
-| Kameras veids (parastā vai global shutter) izvēlams katrai kamerai atsevišķi, abos režīmos, var kombinēt; telefona kamerai veida izvēles nav, tikai telefona piedāvātās kameras (priekšējā vai aizmugurējā; pievienotam telefonam tagad vienmēr aizmugurējā) | 0.68.0, vēl nav sākts |
+| Kameras veids (parastā vai global shutter) izvēlams katrai kamerai atsevišķi, abos režīmos, var kombinēt; telefona kamerai veida izvēles nav, tikai telefona piedāvātās kameras (priekšējā vai aizmugurējā; pievienotam telefonam tagad vienmēr aizmugurējā) | 0.71.0, pārbaudīts ar imitāciju; telefona kameru pārslēgšana ar īstu telefonu nav izmēģināta |
 | Vadītājs var priekšlaikus noņemt dalībnieku no pozīcijas, ja viņš tālāk nepiedalās | 0.67.0, pārbaudīts ar imitāciju |
-| Vienai personai var būt vairākas kameras un katrā kamerā vairāki mērķi (iespēja, ne prasība; viena kamera ar vienu mērķi paliek derīga), abos režīmos, ar atbilstošu skaidrojumu | 0.68.0, vēl nav sākts |
+| Vienai personai var būt vairākas kameras un katrā kamerā vairāki mērķi (iespēja, ne prasība; viena kamera ar vienu mērķi paliek derīga), abos režīmos, ar atbilstošu skaidrojumu | 0.71.0, pārbaudīts ar imitāciju |
 | Vadītāja skatā logu izmēra maiņas rokturi | 0.67.0, pārbaudīts ar imitāciju |
+| F01–F10: individuālā un vadītāja režīma sakārtošana (29.12.); F05–F08 rezultāti pa mērķiem | F01 un plāns [dokumentā](https://claude.ai/artifact/QjLXxy77Y9NJph9yNXBPB9); F05–F08 0.70.0, pārbaudīts ar imitāciju |
+| Līdz 8 vienlaicīgām dalībnieku pozīcijām (izvēle 1–8), arī Studio konfigurācijās; esošo 1–4 funkcionalitāti saglabā | Jāņa apstiprināts 29.12.; 0.71.0, pārbaudīts ar imitāciju; īsta aprīkojuma noslodze nav mērīta |
+| Esošie vingrinājumi pieejami arī vadītāja nodarbībā | Jāņa lēmums 29.12.: pēc 0.72.0 |
 | Nākotnē: atšķirīgu viļņu lāzeri, lai atšķirtu šāvējus; tad arī savs netveršanas lauks katram | Nākotnē, tagad netiek darīts |
 | Katram dalībniekam sava lāzera krāsa (noklusējums no iestatījumiem) un tad savs netveršanas lauks; pamats tā, lai var pievienot IR filtrus un citas kameras | 0.54.0 krāsu kamerai; monohromā IR kamera krāsu neredz; jāpārbauda ar īstiem lāzeriem |
 | „Publicējam un sāksim zarus likt iekšā” | 0.49.2 publicēta; zarus liek testa vidē pa vienam, katrs gaida aprobāciju |
@@ -429,23 +432,21 @@ Jānim ir projektors un aizsargbrilles; pārbaude uz projektora vēl nav notikus
 
 ## Zari un PR
 
-Stāvoklis 2026-12-28, ap 15:45. Zaru nosaukumi sākas ar `claude/project-thread-`. Zarus nedzēš.
+Stāvoklis 29.12.2026. Zaru nosaukumi sākas ar `claude/project-thread-`. Zarus nedzēš.
 
 **Vēl nav `main`:**
 
 | Zars | Versija | PR | Saturs | Stāvoklis |
 |---|---|---|---|---|
-| `r9jpnf` | 0.52.0 | 34 | trāpījumi ap mērķi (no `my8vgu`), zonas, vairāki mērķi | testa vidē, gaida aprobāciju |
-| `my8vgu` | 0.32.0 | 28 | trāpījumi ap mērķi, sākotnējā versija | aizstāj PR 34; neapvienot atsevišķi |
-| `b66q7r-taktiskie` | 0.37.0 | – | PR 29, mērķu bibliotēka, zonu vingrinājumi | nākamais pārnešanai |
-| `b66q7r` | 0.32.0 | 29 | vingrinājumi un dueļi | ietverts `b66q7r-taktiskie` |
-| `daaeic` | 0.36.0 | – | mērķu bibliotēka | ietverts `b66q7r-taktiskie` |
-| `rw393s` | 0.59.0 | 34 | projektora mērķis un kalibrācija | 0.61.0, testa vidē |
-| `mwjxn4-03f` | 0.32.0 | – | 03.f darbs bez interneta, nepabeigts | pēc pārējiem zariem |
+| `r9jpnf` | 0.69.0 | 34 (melnraksts) | apvienotā testa versija: tveršana, kameras, vingrinājumi, Studio, projektors, „?” | testa vidē 0.69.0 |
+| `km70vw` | 0.71.0 | 40 | vairākas kameras vadītājam, F01–F10, 8 pozīcijas | 0.70.0 un 0.71.0 testa vidē vēl nav |
+| `pm6k14` | – | – | Studio scenāriju bibliotēka | testa vidē vēl nav |
+| `9p6pwo` | – | – | DRYRAY ceļvedis | apstiprināts, nav būvēts |
+| `v2vjrk` | – | – | DRYRAY CONTROL un progresa dati | CONTROL izvietots atsevišķi |
+| `mwjxn4-03f` | 0.32.0 | – | 03.f darbs bez interneta, nepabeigts | vēlāk |
 | `mwjxn4-041` | 0.41.0 | – | savs nodarbības laiks | atcelts, neņem |
-| `v2vjrk` | – | – | progresa un plāna lapa Jānim (`progress/`) | būvē; testa vidē vēl nav |
 
-PR 34 atvērts kā melnraksts. Testa vidē 0.61.0 (28.12.), gaida Jāņa aprobāciju.
+Zaru `my8vgu` (PR 28), `b66q7r` (PR 29), `daaeic`, `b66q7r-taktiskie`, `rw393s`, `7yngji` (PR 39) un `x3bogc` saturs ir apvienotajā testa zarā; atsevišķi tos neapvieno.
 
 **Jau `main` (0.49.2):** `pu8wpf` (PR 32), `codex/dizaina-audits` (PR 33) un tajos ietvertie `mwjxn4-03e`, `-030`, `-031`, `tgba6a`, `vyezub`, `mwjxn4-042`, `t0q3hg`, `b34ioo`, `cjo14q`, `ti74ua`. PR 26 un 27 ir aizvērti, to saturs ir iekšā.
 
@@ -527,3 +528,28 @@ Stāvoklis **2026-12-28**. „Zarā” nozīmē: kods ir GitHub zarā, publiskaj
 | „Pievienot kameru” arī uz lielā laukuma | Uzbūvēts 0.62.0, pārbaudīts ar imitāciju |
 | Vismaz 10 logus var salikt | Uzbūvēts 0.62.0 (līdz 12 logiem, katram sava kamera); daudzas īstas kameras reizē nav pārbaudītas |
 | Laist 0.62.0 testa vidē | Jāņa apstiprināts 28.12.2026. |
+
+### 29.12.2026. · Studio kā scenāriju un konfigurāciju vide (ST01–ST16)
+
+| Jāņa prasība (saīsināti) | Stāvoklis |
+|---|---|
+| Studio abos režīmos: saglabāti scenāriji un konfigurācijas, gatavie un savi, priekšskatījums, imports un eksports; neko nezaudēt un nedublēt | Klasificēts un sakārtots pa soļiem [Studio uzdevumā](uzdevumi/07_studio.md); 1. solis uzbūvēts zarā `pm6k14`; [pilnais uzdevuma teksts](uzdevumi/07_studio_ST_uzdevums.md) |
+
+### 29.12.2026. · DRYRAY ceļvedis
+
+| Jāņa prasība (saīsināti) | Stāvoklis |
+|---|---|
+| Ceļvedis, kas māca lietot programmu: 7 tēmas, programma pati atver sadaļu un izceļ elementu, progress saglabājas, var turpināt un atkārtot, demonstrācijas dati nošķirti no īstajiem; atsevišķi no Apmācības, „?”, Studio un CONTROL | Apstiprināts otrais makets (29.12.2026.), nav uzbūvēts |
+| Ikona galvenajā izvēlnē, sadaļas ceļvedis no pašas sadaļas, kopējais progress, ritināšana telefonā, „Jaunums” pēc atjauninājuma | Apstiprināts, nav uzbūvēts |
+| Būvēt divos soļos pēc lielo izmaiņu apvienošanas: vispirms sākuma ekrāns un „Pirmā iepazīšanās”, pēc Jāņa pārbaudes pārējais | Gaida lielo izmaiņu apvienošanu |
+
+### 29.12.2026. · aprobācija, CONTROL un dokumentu kārtība
+
+| Jāņa prasība vai lēmums (saīsināti) | Stāvoklis |
+|---|---|
+| Aprobāciju atzīmē tikai DRYRAY CONTROL; atsevišķu tabulu pa versijām vairs nevajag (aizstāj 28.12. prasību) | Spēkā |
+| Sarunā pateiktos punktus, arī vecos, ielikt CONTROL aprobācijā ar parakstu „No Claude saziņas” | CONTROL 1.4.0; turpina pēc katra ziņojuma |
+| Aprobācijā pievienot attēlus un uz tiem atzīmēt kļūdas | CONTROL 1.3.0 |
+| CONTROL: gaiša, tumša un sistēmas tēma, teksta lielums, kontrasts, rindstarpas; testa un publisko rīku tāpēc neaiztikt | CONTROL 1.2.0 |
+| „Sakārto dokumentus, galvenais” | Reģistrs, plāns, nodošana, neatrisinātie un uzdevumu teksti atjaunoti 29.12. |
+

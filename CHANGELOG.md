@@ -2,6 +2,21 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
+## [0.71.0] – 2026-12-29
+
+- Vienlaicīgas dalībnieku pozīcijas 1–8 (līdz šim 1–4). Mērķiem Nr. 5–8 drukā savas lapas; logiem 5–8 ir savas krāsas; vairāk par četriem logiem ritina.
+- Kameras veidu (parastā web kamera vai global shutter ar IR lāzeru) izvēlas katrai kamerai atsevišķi, un veidus var kombinēt. Iestatījumu slīdņi un auto kalibrācija darbojas uz sagatavošanā izvēlētā veida kamerām.
+- Papildu kamera var skatīties uz vairākiem mērķiem.
+- Telefonā, kas darbojas kā kamera, var pārslēgt aizmugurējo un priekšējo kameru.
+- Studio: scenāriji abiem režīmiem (gatavie un savi), priekšskatījums, saglabāšana šajā pārlūkā, melnraksts, imports un eksports (`dryray-scenario`).
+
+## [0.70.0] – 2026-12-29
+
+- Mērķa numurs saglabājas rezultātos: saglabājot, labojot, pārlādējot, pārsūtot dalībnieka telefonam un eksportējot. Vingrinājumos tas vairs nepazūd.
+- Vēsturē un dalībnieka telefonā ir kopsumma un dalījums pa mērķiem, mērķa filtrs un katra šāviena mērķis. Vecākām sērijām dalījumu neizdomā, to pasaka.
+- CSV beigās ir kolonna „Mērķis”.
+- Vadītāja nodarbībā atkal atjaunojas loga lāzera krāsa.
+
 ## [0.69.0] – 2026-12-29
 
 - Vadības lapa katra dalībnieka logā redzama atsevišķā pārbīdāmā lodziņā.

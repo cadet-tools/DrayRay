@@ -1,7 +1,7 @@
 // Mērķu stūru kodu komplekti (DICT_4X4_250), vienīgais saraksts drukai un uztveršanai.
 // 1.–4. komplekts ir TARGET_CONFIG.targets (jau izdrukātās lapas nemainās). 5.–48. ņem brīvos ID
 // pēc kārtas, izlaižot 0 un 10, 20, …, 200 (pirmie četri komplekti un vadības lapa), secībā TL, TR, BR, BL.
-import { TARGET_CONFIG } from '../config.js';
+import { MAX_POSITIONS, TARGET_CONFIG } from '../config.js';
 
 export const MAX_SETS = 48;
 export const CONTROL_IDS = { topLeft: 170, topRight: 180, bottomRight: 190, bottomLeft: 200 };
@@ -23,3 +23,5 @@ for (let id = 1; SETS.length < MAX_SETS;) {
 
 // n: komplekta numurs 1–MAX_SETS.
 export const targetSet = (n) => SETS[n - 1];
+// Dalībnieku pozīciju pamatmērķi: pirmie MAX_POSITIONS komplekti (1.–4. kā līdz šim).
+export const BASE_TARGETS = SETS.slice(0, MAX_POSITIONS).map((ids) => ({ ids }));
