@@ -375,6 +375,8 @@ const G = {
     await p.click('#exList [data-ex=duel-countdown]');
     ok('dueļa izvēlē vārdus nejautā', !(await p.$('.drill-dialog input')) && !(await p.$('.drill-dialog .choices')));
     await p.click('.drill-dialog button[value=ok]');
+    // Izvēle saglabājas pēc dialoga aizvēršanas: treniņu sāk tikai, kad atvērts nākamais solis.
+    await p.waitForSelector('#prep [data-pane="shooters"]:not(.hidden)');
     await L.start(p);
     await p.waitForFunction(() => document.querySelector('#drillStart') && !document.querySelector('#drillStart').disabled, null, { timeout: 30000 });
     await go(p);
