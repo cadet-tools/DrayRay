@@ -1,17 +1,17 @@
 {
- "updated": "2026-12-29T07:10:00Z",
+ "updated": "2026-12-29T09:40:00Z",
  "versions": {
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
   "publicUrl": "https://dryray.cadet-latvia.workers.dev",
-  "test": "0.65.0",
-  "testNote": "tveršanas lauka atskaite un 0.64.0 kameras; gaida tavu pārbaudi",
+  "test": "0.69.0",
+  "testNote": "vadības lapas, dalībnieka noņemšana, logu rokturi; gaida tavu pārbaudi",
   "testUrl": "https://dryray-tests.cadet-latvia.workers.dev",
   "deploying": []
  },
  "now": [
   "Progresa lapa pārcelta uz DRYRAY CONTROL: https://dryray-control.cadet-latvia.workers.dev",
-  "0.65.0 ir testa vidē un gaida tavu pārbaudi."
+  "0.69.0 ir testa vidē un gaida tavu pārbaudi."
  ],
  "ask": [
   "0.65.0 ir testa vidē: aprobācijā pie versijas 0.65.0 atzīmē 4 punktus",
@@ -1570,9 +1570,11 @@
      "id": "06-09",
      "t": "Dalībnieka loga pogas izkārtot pa visu platumu (vispirms makets)",
      "d": "2026-12-29",
-     "st": "testing",
+     "st": "approval",
      "facts": {
-      "built": true
+      "built": true,
+      "auto": true,
+      "test": true
      },
      "na": [],
      "agent": "Claude",
@@ -1586,17 +1588,23 @@
       [
        "2026-12-29T06:08:00Z",
        "testing"
+      ],
+      [
+       "2026-12-29T07:20:00Z",
+       "approval"
       ]
      ],
-     "s": "doing"
+     "s": "test"
     },
     {
      "id": "06-10",
      "t": "Panelī „Mērķis un kamera” mērķu pogas 1–12 nav saspiestas vienā rindā un 10–12 nelūzt (vispirms makets)",
      "d": "2026-12-29",
-     "st": "testing",
+     "st": "approval",
      "facts": {
-      "built": true
+      "built": true,
+      "auto": true,
+      "test": true
      },
      "na": [],
      "agent": "Claude",
@@ -1610,17 +1618,23 @@
       [
        "2026-12-29T06:08:00Z",
        "testing"
+      ],
+      [
+       "2026-12-29T07:20:00Z",
+       "approval"
       ]
      ],
-     "s": "doing"
+     "s": "test"
     },
     {
      "id": "06-11",
      "t": "Mērķis nav rezervēts un pārliekams uz citu logu",
      "d": "2026-12-29",
-     "st": "testing",
+     "st": "approval",
      "facts": {
-      "built": true
+      "built": true,
+      "auto": true,
+      "test": true
      },
      "na": [],
      "agent": "Claude",
@@ -1630,78 +1644,262 @@
       [
        "2026-12-29T06:08:00Z",
        "testing"
+      ],
+      [
+       "2026-12-29T07:20:00Z",
+       "approval"
       ]
      ],
-     "s": "doing"
+     "s": "test"
     },
     {
      "id": "06-12",
      "t": "Kameras veida izvēle katrai kamerai",
      "d": "2026-12-29",
-     "st": "waiting",
-     "facts": {},
+     "st": "testing",
+     "facts": {
+      "built": true,
+      "auto": true
+     },
      "na": [],
      "agent": "Claude",
-     "ver": "0.67.0",
+     "ver": "0.71.0",
      "n": "Vēl nav sākts",
      "history": [
       [
        "2026-12-29T06:08:00Z",
        "waiting"
+      ],
+      [
+       "2026-12-29T08:50:00Z",
+       "testing"
       ]
      ],
-     "s": "todo"
+     "s": "doing"
     },
     {
      "id": "06-13",
      "t": "Telefona priekšējās vai aizmugurējās kameras izvēle",
      "d": "2026-12-29",
-     "st": "waiting",
-     "facts": {},
+     "st": "testing",
+     "facts": {
+      "built": true,
+      "auto": true
+     },
      "na": [],
      "agent": "Claude",
-     "ver": "0.67.0",
+     "ver": "0.71.0",
      "n": "Vēl nav sākts",
      "history": [
       [
        "2026-12-29T06:08:00Z",
        "waiting"
+      ],
+      [
+       "2026-12-29T08:50:00Z",
+       "testing"
       ]
      ],
-     "s": "todo"
+     "s": "doing"
     },
     {
      "id": "06-14",
      "t": "Vairākas kameras ar vairākiem mērķiem katrā (papildu iespēja)",
      "d": "2026-12-29",
-     "st": "waiting",
-     "facts": {},
+     "st": "testing",
+     "facts": {
+      "built": true,
+      "auto": true
+     },
      "na": [],
      "agent": "Claude",
-     "ver": "0.67.0",
+     "ver": "0.71.0",
      "n": "Vēl nav sākts",
      "history": [
       [
        "2026-12-29T06:08:00Z",
        "waiting"
+      ],
+      [
+       "2026-12-29T08:50:00Z",
+       "testing"
       ]
      ],
-     "s": "todo"
+     "s": "doing"
     },
     {
      "id": "06-15",
      "t": "Vadītājs var noņemt dalībnieku no pozīcijas",
      "d": "2026-12-29",
-     "st": "waiting",
-     "facts": {},
+     "st": "approval",
+     "facts": {
+      "built": true,
+      "auto": true,
+      "test": true
+     },
      "na": [],
      "agent": "Claude",
      "ver": "0.67.0",
-     "n": "Vēl nav sākts",
      "history": [
       [
        "2026-12-29T06:08:00Z",
        "waiting"
+      ],
+      [
+       "2026-12-29T07:20:00Z",
+       "testing"
+      ],
+      [
+       "2026-12-29T09:00:00Z",
+       "approval"
+      ]
+     ],
+     "s": "test"
+    },
+    {
+     "id": "06-16",
+     "t": "Poga iziešanai no režīma „tver ap mērķi”",
+     "d": "2026-12-29",
+     "st": "approval",
+     "facts": {
+      "built": true,
+      "auto": true,
+      "test": true
+     },
+     "na": [],
+     "agent": "Claude",
+     "history": [
+      [
+       "2026-12-29T07:40:00Z",
+       "doing"
+      ],
+      [
+       "2026-12-29T08:00:00Z",
+       "testing"
+      ],
+      [
+       "2026-12-29T09:00:00Z",
+       "approval"
+      ]
+     ],
+     "ver": "0.66.2",
+     "s": "test"
+    },
+    {
+     "id": "06-17",
+     "t": "Loga izmēru rokturi vadītāja logos",
+     "d": "2026-12-29",
+     "st": "approval",
+     "facts": {
+      "built": true,
+      "auto": true,
+      "test": true
+     },
+     "na": [],
+     "agent": "Claude",
+     "history": [
+      [
+       "2026-12-29T07:40:00Z",
+       "testing"
+      ],
+      [
+       "2026-12-29T09:00:00Z",
+       "approval"
+      ]
+     ],
+     "ver": "0.67.0",
+     "s": "test"
+    },
+    {
+     "id": "06-18",
+     "t": "Līdz 8 vienlaicīgām pozīcijām (F09, Studio ST15; apstiprināts 29.12.)",
+     "d": "2026-12-29",
+     "st": "testing",
+     "facts": {
+      "built": true,
+      "auto": true
+     },
+     "na": [],
+     "agent": "Claude",
+     "history": [
+      [
+       "2026-12-29T07:40:00Z",
+       "planned"
+      ],
+      [
+       "2026-12-29T08:50:00Z",
+       "testing"
+      ]
+     ],
+     "s": "doing",
+     "orig": "Vairāk par 4 dalībniekiem (piedāvāti 8, nav apstiprināts)",
+     "ver": "0.71.0"
+    },
+    {
+     "id": "06-19",
+     "t": "Kontroles lapa dalībnieka logā: pārvietojams lodziņš, visos scenārijos, vairākas lapas (universāla vai vienam dalībniekam), tveršana ap mērķi to apiet",
+     "d": "2026-12-29",
+     "st": "approval",
+     "facts": {
+      "built": true,
+      "auto": true,
+      "test": true
+     },
+     "na": [],
+     "agent": "Claude",
+     "history": [
+      [
+       "2026-12-29T07:40:00Z",
+       "planned"
+      ],
+      [
+       "2026-12-29T08:00:00Z",
+       "testing"
+      ],
+      [
+       "2026-12-29T09:00:00Z",
+       "approval"
+      ]
+     ],
+     "s": "test",
+     "ver": "0.69.0"
+    },
+    {
+     "id": "06-20",
+     "t": "F01–F10: režīmu sakārtošana, rezultāti pa mērķiem (plāns: https://claude.ai/artifact/QjLXxy77Y9NJph9yNXBPB9)",
+     "d": "2026-12-29",
+     "st": "testing",
+     "facts": {
+      "built": true,
+      "auto": true
+     },
+     "na": [],
+     "agent": "Claude",
+     "ver": "0.71.0",
+     "history": [
+      [
+       "2026-12-29T08:00:00Z",
+       "doing"
+      ],
+      [
+       "2026-12-29T08:50:00Z",
+       "testing"
+      ]
+     ],
+     "s": "doing"
+    },
+    {
+     "id": "06-21",
+     "t": "Vingrinājumi arī vadītāja nodarbībā (pēc 0.72.0, atsevišķs solis)",
+     "d": "2026-12-29",
+     "st": "planned",
+     "facts": {},
+     "na": [],
+     "agent": "Claude",
+     "history": [
+      [
+       "2026-12-29T08:10:00Z",
+       "planned"
       ]
      ],
      "s": "todo"
@@ -1883,6 +2081,74 @@
        "planned"
       ]
      ]
+    },
+    {
+     "id": "07-09",
+     "t": "Studio no loga atver tā loga iestatīšanu, no augšējā paneļa kopējo; vizualizācijas un skaidrojumi",
+     "d": "2026-12-29",
+     "st": "planned",
+     "facts": {},
+     "na": [],
+     "agent": "Claude",
+     "history": [
+      [
+       "2026-12-29T07:50:00Z",
+       "planned"
+      ]
+     ],
+     "s": "todo"
+    },
+    {
+     "id": "07-10",
+     "t": "Ceļvedis lietotājam, līdzīgs RouteMaster. Apstiprināts: divos soļos pēc lielo izmaiņu apvienošanas; vispirms sākuma ekrāns un «Pirmā iepazīšanās», pēc tavas pārbaudes pārējais. Ikona izvēlnē, sadaļas ceļvedis no sadaļas, kopējais progress, ritināšana telefonā, jaunumu atzīme",
+     "d": "2026-12-29",
+     "st": "planned",
+     "facts": {},
+     "na": [],
+     "agent": "Claude",
+     "history": [
+      [
+       "2026-12-29T08:20:00Z",
+       "planned"
+      ]
+     ],
+     "s": "todo",
+     "orig": "Ceļvedis lietotājam, līdzīgs RouteMaster (priekšlikums ar maketu, gaida apstiprinājumu)"
+    },
+    {
+     "id": "07-11",
+     "t": "Studio ST01–ST16, 1. solis: scenāriju bibliotēka, priekšskatījums, imports un eksports (zars claude/project-thread-pm6k14, docs/uzdevumi/07_studio.md)",
+     "d": "2026-12-29",
+     "st": "testing",
+     "facts": {
+      "built": true,
+      "auto": true
+     },
+     "na": [],
+     "agent": "Claude",
+     "history": [
+      [
+       "2026-12-29T08:40:00Z",
+       "testing"
+      ]
+     ],
+     "s": "doing"
+    },
+    {
+     "id": "07-12",
+     "t": "Studio ST01–ST16 pārējie soļi: atvēršana nodarbībā, rezultātu sasaiste, profili, aprīkojums, Drive",
+     "d": "2026-12-29",
+     "st": "planned",
+     "facts": {},
+     "na": [],
+     "agent": "Claude",
+     "history": [
+      [
+       "2026-12-29T08:40:00Z",
+       "planned"
+      ]
+     ],
+     "s": "todo"
     }
    ],
    "link": "https://github.com/cadet-tools/drayray/blob/claude/project-thread-r9jpnf/docs/uzdevumi/07_studio.md"
@@ -2690,9 +2956,499 @@
      "s": "test"
     }
    ]
+  },
+  {
+   "k": "NA",
+   "title": "Nākotnes priekšlikumi: izstrāde nav apstiprināta",
+   "goal": "Tikai dokumentēti (NA01–NA27). Nav aktīvu darbu un netiek skaitīti progresa procentos. Pilnā tabula: docs/DRYRAY_PLANS.md zarā claude/project-thread-2h2h62.",
+   "items": [
+    {
+     "id": "NA01",
+     "t": "Automātiska datu rezerves kopēšana un atjaunošana citā ierīcē",
+     "d": "2026-12-29",
+     "st": "later",
+     "facts": {},
+     "na": [],
+     "agent": "",
+     "history": [
+      [
+       "2026-12-29T09:10:00Z",
+       "later"
+      ]
+     ],
+     "n": "Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Automātiska kopija un atjaunošana · prioritāte P1 · posms B · konkurenta piemērs: Mantis · saistītās prasības: Papildina: 04-03, 04-04, 04-05; CSV eksports jau ir (04-02) · atkarības: Google pieslēgšanās un Drive (04. posms)",
+     "s": "later"
+    },
+    {
+     "id": "NA02",
+     "t": "Profesionāli individuālie, grupu un nodarbību PDF pārskati",
+     "d": "2026-12-29",
+     "st": "later",
+     "facts": {},
+     "na": [],
+     "agent": "",
+     "history": [
+      [
+       "2026-12-29T09:10:00Z",
+       "later"
+      ]
+     ],
+     "n": "Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Noformēti pārskati par cilvēku, grupu un nodarbību · prioritāte P1 · posms B · konkurenta piemērs: MILO · saistītās prasības: Papildina: 09-03, 09-04 · atkarības: Rezultāti pa mērķiem (F05–F08)",
+     "s": "later"
+    },
+    {
+     "id": "NA03",
+     "t": "Instruktora (vadītāja) piezīmes pie nodarbības un dalībnieka kartītes",
+     "d": "2026-12-29",
+     "st": "later",
+     "facts": {},
+     "na": [],
+     "agent": "",
+     "history": [
+      [
+       "2026-12-29T09:10:00Z",
+       "later"
+      ]
+     ],
+     "n": "Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Piezīmes pie nodarbības un dalībnieka · prioritāte P1 · posms B · konkurenta piemērs: MILO · saistītās prasības: Jauna; radniecīga: ST03 (piezīmes pie scenārija) · atkarības: NA04; personas datu noteikumi",
+     "s": "later"
+    },
+    {
+     "id": "NA04",
+     "t": "Dalībnieka ilgtermiņa kartīte, apmeklējums un dalības vēsture",
+     "d": "2026-12-29",
+     "st": "later",
+     "facts": {},
+     "na": [],
+     "agent": "",
+     "history": [
+      [
+       "2026-12-29T09:10:00Z",
+       "later"
+      ]
+     ],
+     "n": "Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Kartīte un apmeklējuma uzskaite · prioritāte P1 · posms B · konkurenta piemērs: MILO · saistītās prasības: Papildina: 04-06, 09-01 · atkarības: Personas datu noteikumi (produkts)",
+     "s": "later"
+    },
+    {
+     "id": "NA05",
+     "t": "Vadītāju darba un sistēmas izmantošanas statistika",
+     "d": "2026-12-29",
+     "st": "later",
+     "facts": {},
+     "na": [],
+     "agent": "",
+     "history": [
+      [
+       "2026-12-29T09:10:00Z",
+       "later"
+      ]
+     ],
+     "n": "Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Izmantošanas statistika · prioritāte P2 · posms C · konkurenta piemērs: MILO · saistītās prasības: Jauna · atkarības: NA15; privātuma noteikumi",
+     "s": "later"
+    },
+    {
+     "id": "NA06",
+     "t": "Privāta saglabāto konfigurāciju kopīgošana ar saitēm",
+     "d": "2026-12-29",
+     "st": "later",
+     "facts": {},
+     "na": [],
+     "agent": "",
+     "history": [
+      [
+       "2026-12-29T09:10:00Z",
+       "later"
+      ]
+     ],
+     "n": "Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Kopīgošana ar saiti · prioritāte P2 · posms C · konkurenta piemērs: Dry Fire Online · saistītās prasības: Papildina: ST12 (imports un eksports ar failu) · atkarības: Glabātuve serverī (jauns pakalpojums tikai ar Jāņa piekrišanu)",
+     "s": "later"
+    },
+    {
+     "id": "NA07",
+     "t": "Organizācijas koplietojama dokumentu un apstiprināto materiālu bibliotēka",
+     "d": "2026-12-29",
+     "st": "later",
+     "facts": {},
+     "na": [],
+     "agent": "",
+     "history": [
+      [
+       "2026-12-29T09:10:00Z",
+       "later"
+      ]
+     ],
+     "n": "Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Kopīga materiālu bibliotēka · prioritāte P2 · posms C · konkurenta piemērs: MILO KnowledgeBase · saistītās prasības: Jauna; radniecīgas: ST06, 10-01 · atkarības: NA15",
+     "s": "later"
+    },
+    {
+     "id": "NA08",
+     "t": "Strukturēti mācību kursi ar apguves uzskaiti",
+     "d": "2026-12-29",
+     "st": "later",
+     "facts": {},
+     "na": [],
+     "agent": "",
+     "history": [
+      [
+       "2026-12-29T09:10:00Z",
+       "later"
+      ]
+     ],
+     "n": "Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Vairāki kursi un apguves uzskaite · prioritāte P2 · posms D · konkurenta piemērs: Mantis, VirTra · saistītās prasības: Papildina: 08-02 (pamatkurss); nav ceļvedis (07-10) un neatjauno arhīvu (00-08) · atkarības: 08. posms",
+     "s": "later"
+    },
+    {
+     "id": "NA09",
+     "t": "Zināšanu pārbaudes pirms un pēc kursa, īpaši par drošību",
+     "d": "2026-12-29",
+     "st": "later",
+     "facts": {},
+     "na": [],
+     "agent": "",
+     "history": [
+      [
+       "2026-12-29T09:10:00Z",
+       "later"
+      ]
+     ],
+     "n": "Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Pārbaude pirms un pēc, rezultātu salīdzinājums · prioritāte P2 · posms D · konkurenta piemērs: VirTra · saistītās prasības: Papildina: 08-02 (drošības jautājumi), 03-07 (apmācība pirms pozīcijas) · atkarības: NA08",
+     "s": "later"
+    },
+    {
+     "id": "NA10",
+     "t": "Vadītāja prezentāciju un zināšanu aptauju vide",
+     "d": "2026-12-29",
+     "st": "later",
+     "facts": {},
+     "na": [],
+     "agent": "",
+     "history": [
+      [
+       "2026-12-29T09:10:00Z",
+       "later"
+      ]
+     ],
+     "n": "Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Prezentācijas un aptaujas grupai · prioritāte P3 · posms D · konkurenta piemērs: MILO Classroom · saistītās prasības: Jauna; neatjauno arhivēto izglītības sadaļu (00-08) · atkarības: NA09",
+     "s": "later"
+    },
+    {
+     "id": "NA11",
+     "t": "Kursa apguves apliecinājumi",
+     "d": "2026-12-29",
+     "st": "later",
+     "facts": {},
+     "na": [],
+     "agent": "",
+     "history": [
+      [
+       "2026-12-29T09:10:00Z",
+       "later"
+      ]
+     ],
+     "n": "Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Apliecinājums par apgūtu kursu · prioritāte P3 · posms D · konkurenta piemērs: VirTra · saistītās prasības: Jauna · atkarības: NA08; juridiskā pārbaude (12-02)",
+     "s": "later"
+    },
+    {
+     "id": "NA12",
+     "t": "Nodarbību audio un video dokumentēšana ar privātuma un datu aizsardzību",
+     "d": "2026-12-29",
+     "st": "later",
+     "facts": {},
+     "na": [],
+     "agent": "",
+     "history": [
+      [
+       "2026-12-29T09:10:00Z",
+       "later"
+      ]
+     ],
+     "n": "Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Ierakstīšana · prioritāte P4 (tālas nākotnes perspektīva, tavs lēmums 29.12.) · posms D · konkurenta piemērs: VirTra, MILO · saistītās prasības: Jauna; pretrunā ar spēkā esošo „video neieraksta un serverī neglabā”, tāpēc vajag atsevišķu Jāņa lēmumu · atkarības: Privātuma politika, piekrišanas · ietver dalībnieku novērošanu un pēcnodarbības izvērtēšanu · atgriezties tikai, kad to prasa attīstība un lietošana · pirms izstrādes atsevišķi izvērtēt privātumu, datu aizsardzību, dalībnieku informēšanu, piekļuves tiesības un glabāšanu, īpaši ar nepilngadīgajiem · līdz tam video neieraksta un serverī neglabā",
+     "s": "later"
+    },
+    {
+     "id": "NA13",
+     "t": "Gatavi aprīkojuma komplekti un lietotāju atbalsta sistēma",
+     "d": "2026-12-29",
+     "st": "later",
+     "facts": {},
+     "na": [],
+     "agent": "",
+     "history": [
+      [
+       "2026-12-29T09:10:00Z",
+       "later"
+      ]
+     ],
+     "n": "Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Komplekti un atbalsts · prioritāte P3 · posms D · konkurenta piemērs: Mantis · saistītās prasības: Jauna; radniecīga: 12. posms · atkarības: 12. posms",
+     "s": "later"
+    },
+    {
+     "id": "NA14",
+     "t": "Specializētas VR un vairāku projekcijas ekrānu sistēmas (tikai izvērtēt)",
+     "d": "2026-12-29",
+     "st": "later",
+     "facts": {},
+     "na": [],
+     "agent": "",
+     "history": [
+      [
+       "2026-12-29T09:10:00Z",
+       "later"
+      ]
+     ],
+     "n": "Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Izvērtējums · prioritāte P4 · posms D · konkurenta piemērs: VirTra, MILO · saistītās prasības: Jauna; radniecīgas: 05-07, 05-08 (projektors) · atkarības: Projektora pārbaude ar īstu aprīkojumu",
+     "s": "later"
+    },
+    {
+     "id": "NA15",
+     "t": "Organizāciju pārvaldība: vairāki vadītāji, administrators, grupas, piekļuves tiesības",
+     "d": "2026-12-29",
+     "st": "later",
+     "facts": {},
+     "na": [],
+     "agent": "",
+     "history": [
+      [
+       "2026-12-29T09:10:00Z",
+       "later"
+      ]
+     ],
+     "n": "Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Lomas, tiesības, organizācijas pārskati · prioritāte P2 · posms C · konkurenta piemērs: MILO, RouteMaster principi · saistītās prasības: Papildina: 10-01 (organizāciju vietas un licences), 09-01 · atkarības: 04. un 10. posms",
+     "s": "later"
+    },
+    {
+     "id": "NA16",
+     "t": "Papildu valodas un starptautisks lietotāju atbalsts",
+     "d": "2026-12-29",
+     "st": "later",
+     "facts": {},
+     "na": [],
+     "agent": "",
+     "history": [
+      [
+       "2026-12-29T09:10:00Z",
+       "later"
+      ]
+     ],
+     "n": "Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Jaunas valodas un atbalsts · prioritāte P3 · posms D · konkurenta piemērs: Starptautiskās platformas · saistītās prasības: Papildina: esošā LV un EN · atkarības: 12. posms",
+     "s": "later"
+    },
+    {
+     "id": "NA17",
+     "t": "Telefons kā specializēta mērķa ierīce: drošuma, iespējamības un saderības izpēte",
+     "d": "2026-12-29",
+     "st": "later",
+     "facts": {},
+     "na": [],
+     "agent": "",
+     "history": [
+      [
+       "2026-12-29T09:10:00Z",
+       "later"
+      ]
+     ],
+     "n": "Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Izpēte · prioritāte P2 · posms D* · konkurenta piemērs: iDryfire Clip-N-Shoot · saistītās prasības: Jauna; radniecīgas: 03-01 (telefons kā kamera), 13. posms · atkarības: Ražotāja piederumi un dokumentācija · drošība: neparedzēt tiešu lāzera iedarbību uz neaizsargātu telefona kameras sensoru",
+     "s": "later"
+    },
+    {
+     "id": "NA18",
+     "t": "Trešo pušu elektronisko mērķu savietojamības izvērtējums",
+     "d": "2026-12-29",
+     "st": "later",
+     "facts": {},
+     "na": [],
+     "agent": "",
+     "history": [
+      [
+       "2026-12-29T09:10:00Z",
+       "later"
+      ]
+     ],
+     "n": "Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Citu ražotāju ierīces · prioritāte P2 · posms D* · konkurenta piemērs: – · saistītās prasības: Papildina: 13-01 (savs Arduino mērķis) · atkarības: Ražotāju oficiālā dokumentācija un saskarnes",
+     "s": "later"
+    },
+    {
+     "id": "NA19",
+     "t": "Vienots ārējo ierīču un aprīkojuma reģistrs Studio",
+     "d": "2026-12-29",
+     "st": "later",
+     "facts": {},
+     "na": [],
+     "agent": "",
+     "history": [
+      [
+       "2026-12-29T09:10:00Z",
+       "later"
+      ]
+     ],
+     "n": "Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Ārējo ierīču reģistrs tajā pašā Studio · prioritāte P2 · posms C* · konkurenta piemērs: – · saistītās prasības: Papildina: ST01 (aprīkojuma pārskats), 07-12 · atkarības: Studio nākamie soļi",
+     "s": "later"
+    },
+    {
+     "id": "NA20",
+     "t": "Atbalstīto ierīču, aprīkojuma un ražotāju saderības katalogs",
+     "d": "2026-12-29",
+     "st": "later",
+     "facts": {},
+     "na": [],
+     "agent": "",
+     "history": [
+      [
+       "2026-12-29T09:10:00Z",
+       "later"
+      ]
+     ],
+     "n": "Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Katalogs ar pārbaudes statusu · prioritāte P2 · posms D* · konkurenta piemērs: – · saistītās prasības: Jauna; radniecīga: NA19 · atkarības: Praktiskas pārbaudes (11. posms)",
+     "s": "later"
+    },
+    {
+     "id": "NA21",
+     "t": "Ierīču savienojumu statusa un kļūdu pārskats",
+     "d": "2026-12-29",
+     "st": "later",
+     "facts": {},
+     "na": [],
+     "agent": "",
+     "history": [
+      [
+       "2026-12-29T09:10:00Z",
+       "later"
+      ]
+     ],
+     "n": "Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Viens pārskats par visām ierīcēm · prioritāte P1 · posms B* · konkurenta piemērs: – · saistītās prasības: Papildina: 03-01–03-03 (savienojumu statusi jau ir savās vietās), ST01 · atkarības: Vispirms inventarizēt esošos statusus (F01)",
+     "s": "later"
+    },
+    {
+     "id": "NA22",
+     "t": "DRYRAY aparatūras un programmatūras ekosistēmas ilgtermiņa koncepcija",
+     "d": "2026-12-29",
+     "st": "later",
+     "facts": {},
+     "na": [],
+     "agent": "",
+     "history": [
+      [
+       "2026-12-29T09:10:00Z",
+       "later"
+      ]
+     ],
+     "n": "Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Modulāra ekosistēma, nepiesaistīta vienam ražotājam · prioritāte P3 · posms D* · konkurenta piemērs: – · saistītās prasības: Papildina: produkta aprakstu (atsevišķs dzinējs, sensoru notikumi) · atkarības: –",
+     "s": "later"
+    },
+    {
+     "id": "NA23",
+     "t": "Ārējo sensoru un trigeru integrācijas perspektīva (mēlītes nospiediens, pārlādēšana, magazīnas maiņa, citas fiziskas darbības)",
+     "d": "2026-12-29",
+     "st": "later",
+     "facts": {},
+     "na": [],
+     "agent": "",
+     "history": [
+      [
+       "2026-12-29T09:30:00Z",
+       "later"
+      ]
+     ],
+     "n": "Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Sensoru, kas uztver lietotāja darbības, savietojamības izvērtējums; 13. posmā ir tikai sensoru mērķi · prioritāte P3 (Jānis 29.12.) · posms D* · konkurenta piemērs: – · saistītās prasības: Jauna; radniecīgas: 13. posms (13-01), NA19, NA20, NA22 · atkarības: 13. posms; NA19 un NA20 (reģistrs, saderība) · tikai koncepcija: tehnisko realizāciju un vērtēšanas algoritmus neizstrādā",
+     "s": "later"
+    },
+    {
+     "id": "NA24",
+     "t": "Sadarbība ar specializētā aprīkojuma un sensoru ražotājiem (izpētes piemēri: Mantis, iDryfire, Laser Ammo un citi)",
+     "d": "2026-12-29",
+     "st": "later",
+     "facts": {},
+     "na": [],
+     "agent": "",
+     "history": [
+      [
+       "2026-12-29T09:40:00Z",
+       "later"
+      ]
+     ],
+     "n": "Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Sadarbības iespēju izpēte; neviens partneris vai savietojamība nav apstiprināta · prioritāte P3 · posms D* · piemēri: – · saistītās prasības: Jauna; radniecīgas: NA18, NA20, NA23 · atkarības un nākotnes lēmumi: Īpašnieka atļauja saziņai · ar ražotājiem bez tavas atļaujas nesazinās",
+     "s": "later"
+    },
+    {
+     "id": "NA25",
+     "t": "Oficiālo API, SDK un datu apmaiņas iespēju izvērtēšana",
+     "d": "2026-12-29",
+     "st": "later",
+     "facts": {},
+     "na": [],
+     "agent": "",
+     "history": [
+      [
+       "2026-12-29T09:40:00Z",
+       "later"
+      ]
+     ],
+     "n": "Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Atļautie datu formāti, imports un eksports, integrāciju licences un lietošanas noteikumi · prioritāte P3 · posms D* · piemēri: – · saistītās prasības: Papildina: NA18; ST12 (savs formāts) · atkarības un nākotnes lēmumi: Ražotāju atļaujas un dokumentācija · ar ražotājiem bez tavas atļaujas nesazinās",
+     "s": "later"
+    },
+    {
+     "id": "NA26",
+     "t": "Partnerību, kopīgu produktu un licencēšanas modeļu izpēte",
+     "d": "2026-12-29",
+     "st": "later",
+     "facts": {},
+     "na": [],
+     "agent": "",
+     "history": [
+      [
+       "2026-12-29T09:40:00Z",
+       "later"
+      ]
+     ],
+     "n": "Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Sadarbības un komerciālie modeļi · prioritāte P3 · posms D* · piemēri: – · saistītās prasības: Jauna; radniecīga: 10-01 (lietotāju licences, cits mērķis) · atkarības un nākotnes lēmumi: NA24; juridiskā pārbaude (12-02); Jāņa apstiprinājums jebkādām saistībām · ar ražotājiem bez tavas atļaujas nesazinās",
+     "s": "later"
+    },
+    {
+     "id": "NA27",
+     "t": "Saderības un partnerību pārvaldības koncepcija",
+     "d": "2026-12-29",
+     "st": "later",
+     "facts": {},
+     "na": [],
+     "agent": "",
+     "history": [
+      [
+       "2026-12-29T09:40:00Z",
+       "later"
+      ]
+     ],
+     "n": "Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Partneru un sadarbības statuss, licencēšanas nosacījumi vienā uzskaitē · prioritāte P3 · posms D* · piemēri: – · saistītās prasības: Papildina: NA19, NA20 · atkarības un nākotnes lēmumi: NA19, NA20; dublējošu sistēmu neveido · ar ražotājiem bez tavas atļaujas nesazinās",
+     "s": "later"
+    }
+   ]
   }
  ],
  "log": [
+  [
+   "2026-12-29",
+   "Pierakstīti NA23–NA27 nākotnes priekšlikumi (izstrāde nav apstiprināta)"
+  ],
+  [
+   "2026-12-29",
+   "Pierakstīti 22 nākotnes priekšlikumi NA01–NA22 (izstrāde nav apstiprināta)"
+  ],
+  [
+   "2026-12-29",
+   "Testa vidē 0.69.0 (ar 0.66.2–0.67.1)"
+  ],
+  [
+   "2026-12-29",
+   "0.71.0 uzbūvēta zarā (imitācija), nav testa vidē"
+  ],
+  [
+   "2026-12-29",
+   "Jauns uzdevums F01–F10; apstiprinātas 1–8 pozīcijas; 0.66.2–0.69.0 zarā, gaida testa vidi"
+  ],
+  [
+   "2026-12-29",
+   "Testa vidē 0.66.0 un 0.66.1; aprobācijas punkti AP-39 līdz AP-47"
+  ],
   [
    "2026-12-29",
    "DRYRAY CONTROL 1.4.0: aprobācijā sadaļa «Piezīmes no Claude saziņas» ar visām sarunā teiktajām piezīmēm"
@@ -2942,6 +3698,24 @@
  ],
  "work": [
   {
+   "id": "W13",
+   "name": "Režīmu sakārtošana F01–F10",
+   "goal": "Kopīgas funkcijas režīmos, rezultāti pa mērķiem",
+   "phase": "06",
+   "agent": "Claude",
+   "branch": "claude/project-thread-km70vw",
+   "pr": "https://github.com/cadet-tools/DrayRay/pull/40",
+   "ver": "0.71.0",
+   "started": "2026-12-29",
+   "last": "2026-12-29T08:50:00Z",
+   "status": "doing",
+   "blockers": "",
+   "resume": "https://claude.ai/artifact/QjLXxy77Y9NJph9yNXBPB9 | Kad 0.71.0 testa vidē, ielikt aprobācijā: 1) divi mērķi, dalījums vēsturē un CSV, saglabājas pēc pārlādes; 2) telefonā savs dalījums; 3) 5–8 pozīcijas ar mērķiem Nr. 5–8 un īstu kameru, noslodze; 4) divas dažāda veida kameras vienā treniņā; 5) papildu kamera ar diviem mērķiem; 6) telefona priekšējā/aizmugurējā kamera",
+   "items": [
+    "06-20"
+   ]
+  },
+  {
    "id": "W12",
    "name": "DRYRAY CONTROL C01–C11",
    "goal": "Novērst atlikušās paneļa nepilnības",
@@ -2967,9 +3741,9 @@
    "agent": "Claude",
    "branch": "claude/project-thread-r9jpnf",
    "pr": "https://github.com/cadet-tools/DrayRay/pull/34",
-   "ver": "0.65.0",
+   "ver": "0.69.0",
    "started": "2026-12-27",
-   "last": "2026-12-29T06:05:00Z",
+   "last": "2026-12-29T08:23:00Z",
    "status": "approval",
    "blockers": "Gaida tavu pārbaudi",
    "resume": "",
@@ -3291,9 +4065,248 @@
    "later": false,
    "answer": "Pietiek ar CONTROL",
    "date": "2026-12-29"
+  },
+  {
+   "id": "L13",
+   "q": "Vai esošajiem vingrinājumiem jābūt pieejamiem arī vadītāja nodarbībā (F04)?",
+   "why": "Maina nodarbības gaitu; ieteikums: atsevišķi pēc 0.72.0",
+   "prio": "vidēja",
+   "impact": "0.72.0 sakārto tikai datus",
+   "blocking": false,
+   "later": false,
+   "answer": "Jā, pēc 0.72.0. Vispirms F01–F10 labojumi, tad vingrinājumi nodarbībās kā atsevišķs solis",
+   "date": "2026-12-29"
+  },
+  {
+   "id": "L14",
+   "q": "Vai saglabāt DRYRAY nosaukumu, logo un saukli?",
+   "why": "Attīstības priekšlikumi NA01–NA22 var paplašināt produktu",
+   "prio": "vidēja",
+   "impact": "Nākotnes moduļiem drīkst būt savi nosaukumi",
+   "blocking": false,
+   "later": false,
+   "answer": "Jā: paliek DRYRAY, esošais logo un sauklis «Taktiskā treniņu sistēma»",
+   "date": "2026-12-29"
+  },
+  {
+   "id": "L15",
+   "q": "Vai atcelt NA12 (nodarbību audio un video dokumentēšana)?",
+   "why": "Ideja skar privātumu un principu, ka video neieraksta",
+   "prio": "zema",
+   "impact": "NA12 paliek priekšlikumos ar P4; izstrādi nesāk",
+   "blocking": false,
+   "later": false,
+   "answer": "Neatcelt, pārcelt uz P4. Pirms izstrādes atsevišķi izvērtēt privātumu un datu aizsardzību; līdz tam video neieraksta un serverī neglabā",
+   "date": "2026-12-29"
   }
  ],
  "approvals": [
+  {
+   "id": "A10",
+   "ver": "0.69.0",
+   "deployed": "2026-12-29T08:23:00Z",
+   "items": [],
+   "fixes": "Vadības lapas, poga „Netvert ap”; iekļauta 0.66.x un 0.67.x",
+   "retests": "0.67.0 punktus pārbaudi šajā versijā un atzīmē pie 0.67.0",
+   "how": "Atver testa vidi, pārlādē, pārliecinies par versiju 0.69.0. Pārbaudīts tikai ar imitāciju.",
+   "decision": "",
+   "bugs": [],
+   "links": [
+    [
+     "Testa vide",
+     "https://dryray-tests.cadet-latvia.workers.dev"
+    ],
+    [
+     "PR 34",
+     "https://github.com/cadet-tools/DrayRay/pull/34"
+    ]
+   ],
+   "checks": [
+    {
+     "id": "AP-51",
+     "t": "Ar ieslēgtu „Tvert ap” šāviens pa vadības lapu dalībniekam neskaitās; laukā ap lapu redzams izgriezums",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-52",
+     "t": "Katra loga lodziņā redzama vadības lapa; to var pārvilkt, un vieta saglabājas",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-53",
+     "t": "Studio var izdrukāt universālo un atsevišķās lapas un izvēlēties darbības apgabalu",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-54",
+     "t": "Atsevišķā lapa sāk, aptur un notīra tikai sava dalībnieka sēriju, universālā visiem",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-55",
+     "t": "Loga iestatījumos poga „Vadības lapas” atver Studio; ekrānā līdz 1340 px augšējā joslā Studio pogas nav",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-56",
+     "t": "Kamēr logā tver ap mērķi, poga „Netvert ap” to izslēdz šim logam (0.66.2)",
+     "result": "none",
+     "note": ""
+    }
+   ],
+   "table": ""
+  },
+  {
+   "id": "A9",
+   "ver": "0.67.0",
+   "deployed": "2026-12-29T08:23:00Z",
+   "items": [],
+   "fixes": "Dalībnieka noņemšana, logu rokturi vadītājam",
+   "retests": "",
+   "how": "Testa vidē kopā ar 0.69.0. Pārbaudīts tikai ar imitāciju.",
+   "decision": "",
+   "bugs": [],
+   "links": [
+    [
+     "Testa vide",
+     "https://dryray-tests.cadet-latvia.workers.dev"
+    ],
+    [
+     "PR 34",
+     "https://github.com/cadet-tools/DrayRay/pull/34"
+    ]
+   ],
+   "checks": [
+    {
+     "id": "AP-48",
+     "t": "Dalībnieku, kas tālāk nepiedalās, var noņemt no pozīcijas (loga joslā un pozīciju sarakstā), ar apstiprinājumu",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-49",
+     "t": "Noņemtā dalībnieka telefons rāda to pašu, ko visu izpildījušam",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-50",
+     "t": "Datorā dalībnieku logu platumu un augstumu var mainīt ar rokturiem; dubultklikšķis atjauno vienādus",
+     "result": "none",
+     "note": ""
+    }
+   ],
+   "table": ""
+  },
+  {
+   "id": "A8",
+   "ver": "0.66.1",
+   "deployed": "2026-12-29T06:52:00Z",
+   "items": [],
+   "fixes": "Atskaite sākas, kad rāda „Mērķis nav redzams”",
+   "retests": "B-05; 0.65.0 atskaites punktus pārbaudi šajā versijā",
+   "how": "Atver testa vidi, pārlādē, pārliecinies par versiju 0.66.1. Pārbaudīts tikai ar imitāciju. Divi logi vienā kamerā, „Tvert ap mērķi” ieslēgts.",
+   "decision": "",
+   "bugs": [
+    "B-05"
+   ],
+   "links": [
+    [
+     "Testa vide",
+     "https://dryray-tests.cadet-latvia.workers.dev"
+    ],
+    [
+     "PR 34",
+     "https://github.com/cadet-tools/DrayRay/pull/34"
+    ]
+   ],
+   "checks": [
+    {
+     "id": "AP-44",
+     "t": "Viena mērķa kodus aizsedz, līdz rāda „Mērķis nav redzams” (arī ja redz vienu stūra kodu): otrā logā sākas atskaite, pēc tās lauks paplašinās",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-46",
+     "t": "Mērķi atkal parāda: sākas atskaite, un lauks sadalās",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-45",
+     "t": "Aizsedz abus mērķus: pēc atskaites abi lauki ir pilni, trāpījumus neskaita",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-47",
+     "t": "Parāda vienu mērķi: tas skaita uzreiz",
+     "result": "none",
+     "note": ""
+    }
+   ],
+   "table": ""
+  },
+  {
+   "id": "A7",
+   "ver": "0.66.0",
+   "deployed": "2026-12-29T06:52:00Z",
+   "items": [],
+   "fixes": "Dalībnieka loga pogas, mērķu pogas, platāki paneļi, mērķis pārliekams uz citu logu",
+   "retests": "",
+   "how": "Atver testa vidi, pārlādē, pārliecinies par versiju 0.66.1. Pārbaudīts tikai ar imitāciju.",
+   "decision": "",
+   "bugs": [],
+   "links": [
+    [
+     "Testa vide",
+     "https://dryray-tests.cadet-latvia.workers.dev"
+    ],
+    [
+     "PR 34",
+     "https://github.com/cadet-tools/DrayRay/pull/34"
+    ]
+   ],
+   "checks": [
+    {
+     "id": "AP-39",
+     "t": "Šaurā dalībnieka logā pogas ir pa visu platumu ar nosaukumiem; platā ekrānā kā bija",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-40",
+     "t": "„Mērķis un kamera”: mērķu pogas 1–12 ir četrās kolonnās",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-41",
+     "t": "Iestatījumu panelis un loga panelis ir platāks",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-42",
+     "t": "Mērķi no cita loga var pārlikt uz savu: logi samainās, un atrastam mērķim redzams, kurā logā tas ir",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-43",
+     "t": "Sērijas laikā tā loga mērķi paņemt nevar",
+     "result": "none",
+     "note": ""
+    }
+   ],
+   "table": ""
+  },
   {
    "id": "A6",
    "ver": "0.65.0",
@@ -4287,12 +5300,13 @@
    "foundIn": "0.65.0",
    "prio": "nav noteikta",
    "agent": "Claude",
-   "st": "planned",
-   "fixedIn": "",
+   "st": "approval",
+   "fixedIn": "0.66.1",
    "approbation": "Nav pārbaudīts",
    "link": "https://dryray-control.cadet-latvia.workers.dev/#defekti",
    "history": [
-    "Iespējamais cēlonis: redz vienu robežkodu; labojums 0.66.1 top"
+    "Iespējamais cēlonis: redz vienu robežkodu; labojums 0.66.1 top",
+    "29.12.: 0.66.1 testa vidē"
    ]
   }
  ],
@@ -4390,17 +5404,143 @@
  ],
  "releases": [
   {
-   "v": "0.66.0",
+   "v": "0.71.0",
    "date": "2026-12-29",
-   "summary": "Loga pogas ar nosaukumiem šaurā logā, mērķu pogas 4 rindā, platāki paneļi, mērķis pārliekams uz citu logu",
+   "summary": "Rezultāti pa mērķiem, 5–8 pozīcijas, dažādas kameras, papildu kamera ar diviem mērķiem, telefona kameras izvēle",
    "agent": "Claude",
-   "commit": "b4a7c62",
+   "commit": "3f36021",
    "pr": "https://github.com/cadet-tools/DrayRay/pull/40",
-   "checks": "CI notiek (imitācija)",
+   "checks": "Automātiski pārbaudīta (imitācija)",
    "env": "Zarā, nav testa vidē",
    "approbation": "Nav pierakstīta",
    "published": false,
    "table": ""
+  },
+  {
+   "v": "0.69.0",
+   "date": "2026-12-29",
+   "summary": "Vadības lapas lodziņš dalībnieka logā; vairākas lapas ar darbības apgabalu",
+   "agent": "Claude",
+   "commit": "571b378",
+   "pr": "https://github.com/cadet-tools/DrayRay/pull/34",
+   "checks": "GitHub pilnais komplekts izturēts (imitācija)",
+   "env": "Testa vidē (kopā ar 0.69.0)",
+   "approbation": "Nav pārbaudīts",
+   "published": false,
+   "table": "",
+   "tests": [
+    {
+     "type": "Pilnais komplekts, imitēta kamera",
+     "status": "passed",
+     "date": "2026-12-29T08:23:00Z",
+     "url": "https://github.com/cadet-tools/DrayRay/actions/runs/52477521968"
+    }
+   ]
+  },
+  {
+   "v": "0.67.1",
+   "date": "2026-12-29",
+   "summary": "Trāpījums pa vadības lapu neskaitās; tveršanas lauks to apiet",
+   "agent": "Claude",
+   "commit": "f987b12",
+   "pr": "https://github.com/cadet-tools/DrayRay/pull/34",
+   "checks": "GitHub pilnais komplekts izturēts (imitācija)",
+   "env": "Testa vidē (kopā ar 0.69.0)",
+   "approbation": "Nav pārbaudīts",
+   "published": false,
+   "table": "",
+   "tests": [
+    {
+     "type": "Pilnais komplekts, imitēta kamera",
+     "status": "passed",
+     "date": "2026-12-29T08:23:00Z",
+     "url": "https://github.com/cadet-tools/DrayRay/actions/runs/52477521968"
+    }
+   ]
+  },
+  {
+   "v": "0.67.0",
+   "date": "2026-12-29",
+   "summary": "Dalībnieka noņemšana no pozīcijas, logu rokturi vadītājam",
+   "agent": "Claude",
+   "commit": "ac767e5",
+   "pr": "https://github.com/cadet-tools/DrayRay/pull/34",
+   "checks": "GitHub pilnais komplekts izturēts (imitācija)",
+   "env": "Testa vidē (kopā ar 0.69.0)",
+   "approbation": "Nav pārbaudīts",
+   "published": false,
+   "table": "",
+   "tests": [
+    {
+     "type": "Pilnais komplekts, imitēta kamera",
+     "status": "passed",
+     "date": "2026-12-29T08:23:00Z",
+     "url": "https://github.com/cadet-tools/DrayRay/actions/runs/52477521968"
+    }
+   ]
+  },
+  {
+   "v": "0.66.2",
+   "date": "2026-12-29",
+   "summary": "Poga „Netvert ap” loga augšā",
+   "agent": "Claude",
+   "commit": "e325d7c",
+   "pr": "https://github.com/cadet-tools/DrayRay/pull/34",
+   "checks": "GitHub pilnais komplekts izturēts (imitācija)",
+   "env": "Testa vidē (kopā ar 0.69.0)",
+   "approbation": "Nav pārbaudīts",
+   "published": false,
+   "table": "",
+   "tests": [
+    {
+     "type": "Pilnais komplekts, imitēta kamera",
+     "status": "passed",
+     "date": "2026-12-29T08:23:00Z",
+     "url": "https://github.com/cadet-tools/DrayRay/actions/runs/52477521968"
+    }
+   ]
+  },
+  {
+   "v": "0.66.1",
+   "date": "2026-12-29",
+   "summary": "Atskaite sākas, kad rāda „Mērķis nav redzams”; bez mērķiem lauki atgriežas pilni",
+   "agent": "Claude",
+   "commit": "9c380a5",
+   "pr": "https://github.com/cadet-tools/DrayRay/pull/34",
+   "checks": "GitHub pilnais komplekts izturēts (imitācija)",
+   "env": "Testa vidē (kopā ar 0.66.1)",
+   "approbation": "Nav pārbaudīts",
+   "published": false,
+   "table": "",
+   "tests": [
+    {
+     "type": "Pilnais komplekts, imitēta kamera",
+     "status": "passed",
+     "date": "2026-12-29T06:52:37Z",
+     "url": "https://github.com/cadet-tools/DrayRay/actions/runs/52464816273"
+    }
+   ]
+  },
+  {
+   "v": "0.66.0",
+   "date": "2026-12-29",
+   "summary": "Loga pogas ar nosaukumiem šaurā logā, mērķu pogas 4 rindā, platāki paneļi, mērķis pārliekams uz citu logu",
+   "agent": "Claude",
+   "commit": "9c380a5",
+   "pr": "https://github.com/cadet-tools/DrayRay/pull/34",
+   "checks": "GitHub pilnais komplekts izturēts (imitācija)",
+   "env": "Testa vidē (kopā ar 0.66.1)",
+   "approbation": "Nav pārbaudīts",
+   "published": false,
+   "table": "",
+   "tests": [
+    {
+     "type": "Pilnais komplekts, imitēta kamera",
+     "status": "passed",
+     "date": "2026-12-29T06:52:37Z",
+     "url": "https://github.com/cadet-tools/DrayRay/actions/runs/52464816273"
+    }
+   ]
   },
   {
    "v": "0.65.0",
@@ -5483,7 +6623,22 @@
   "2026-12-29T06:12:00Z#9b4c32",
   "2026-12-29T06:40:00Z#51cf74",
   "2026-12-29T07:00:00Z#850792",
-  "2026-12-29T07:10:00Z#b705a0"
+  "2026-12-29T07:10:00Z#b705a0",
+  "2026-12-29T07:20:00Z#4a3455",
+  "2026-12-29T07:30:00Z#78d9ff",
+  "2026-12-29T07:40:00Z#a50f64",
+  "2026-12-29T07:50:00Z#fdc3eb",
+  "2026-12-29T08:00:00Z#af830e",
+  "2026-12-29T08:10:00Z#3099df",
+  "2026-12-29T08:20:00Z#3f3dcf",
+  "2026-12-29T08:30:00Z#dd0225",
+  "2026-12-29T08:40:00Z#962dea",
+  "2026-12-29T08:50:00Z#d2c9a6",
+  "2026-12-29T09:00:00Z#0e9f02",
+  "2026-12-29T09:10:00Z#ddf55f",
+  "2026-12-29T09:20:00Z#4f9149",
+  "2026-12-29T09:30:00Z#36a570",
+  "2026-12-29T09:40:00Z#3c592c"
  ],
  "notes": [
   {
@@ -6100,7 +7255,7 @@
    "g": "Vingrinājumi, projektors un Studio",
    "t": "Vingrinājumi arī vadītāja nodarbībā",
    "st": "open",
-   "e": "Prasīts; 0.57.0 vadītāja nodarbībā vingrinājumu nav"
+   "e": "Prasīts; 0.57.0 vadītāja nodarbībā vingrinājumu nav; apstiprināts darīt pēc 0.72.0 (29.12.)"
   },
   {
    "id": "PZ-078",
@@ -7035,32 +8190,32 @@
    "d": "12-29",
    "g": "Vadītāja nodarbība",
    "t": "Loga pogas izkārtot pa visu platumu (vispirms makets; izvēlējies B), platā ekrānā atstāt kā bija",
-   "st": "open",
-   "e": "Uzbūvēts 0.66.0 zarā, vēl nav testa vidē"
+   "st": "done",
+   "e": "0.66.0 testa vidē"
   },
   {
    "id": "PZ-195",
    "d": "12-29",
    "g": "Vadītāja nodarbība",
    "t": "Vadītājam iespēja noņemt dalībnieku no pozīcijas priekšlaikus",
-   "st": "open",
-   "e": "Plānots 0.67.0, nav būvēts"
+   "st": "done",
+   "e": "0.67.0, testa vidē; gaida tavu pārbaudi"
   },
   {
    "id": "PZ-196",
    "d": "12-29",
    "g": "Trāpījumu uztveršana un mērķi",
    "t": "Brīvs logs nedrīkst aizņemt mērķi; mērķi meklē, un to var pārlikt uz citu logu",
-   "st": "open",
-   "e": "Uzbūvēts 0.66.0 zarā, vēl nav testa vidē"
+   "st": "done",
+   "e": "0.66.0 testa vidē"
   },
   {
    "id": "PZ-197",
    "d": "12-29",
    "g": "Trāpījumu uztveršana un mērķi",
    "t": "Mērķu pogas 10–12 nedrīkst lūzt; iestatījumu paneli platāku",
-   "st": "open",
-   "e": "Uzbūvēts 0.66.0 zarā, vēl nav testa vidē"
+   "st": "done",
+   "e": "0.66.0 testa vidē"
   },
   {
    "id": "PZ-198",
@@ -7068,7 +8223,7 @@
    "g": "Kameras, tuvināšana un logu izkārtojums",
    "t": "Kameras veidu (parastā vai global shutter) izvēlēties katrai kamerai",
    "st": "open",
-   "e": "Plānots 0.67.0, nav būvēts"
+   "e": "Uzbūvēts 0.71.0 zarā, vēl nav testa vidē"
   },
   {
    "id": "PZ-199",
@@ -7076,7 +8231,7 @@
    "g": "Kameras, tuvināšana un logu izkārtojums",
    "t": "Telefona kamerai izvēle tikai priekšējā vai aizmugurējā",
    "st": "open",
-   "e": "Plānots 0.67.0; tagad vienmēr aizmugurējā"
+   "e": "Uzbūvēts 0.71.0 zarā, vēl nav testa vidē"
   },
   {
    "id": "PZ-200",
@@ -7084,7 +8239,7 @@
    "g": "Kameras, tuvināšana un logu izkārtojums",
    "t": "Vairākas kameras un katrā vairāki mērķi (papildu iespēja), ar izlabotu skaidrojumu",
    "st": "open",
-   "e": "Plānots 0.67.0, nav būvēts"
+   "e": "Uzbūvēts 0.71.0 zarā, vēl nav testa vidē"
   },
   {
    "id": "PZ-201",
@@ -7115,16 +8270,136 @@
    "d": "12-29",
    "g": "Kameras, tuvināšana un logu izkārtojums",
    "t": "Kad rāda „Mērķis nav redzams”, jāsākas atskaitei un laukam jāpaplašinās; 0.65.0 tā nenotiek (kļūda)",
-   "st": "open",
-   "e": "Tavs vērojums 29.12.; labojums 0.66.1 top, vēl nav testa vidē"
+   "st": "done",
+   "e": "Labots 0.66.1, testa vidē; gaida tavu pārbaudi (B-05)"
   },
   {
    "id": "PZ-205",
    "d": "12-29",
    "g": "Kameras, tuvināšana un logu izkārtojums",
-   "t": "Ja redz vienu robežkodu, atskaite nesākas; mērķim jāskaitās redzamam tikai no 3 kodiem",
+   "t": "Ja redz vienu stūra kodu un rāda „Mērķis nav redzams”, atskaitei jāsākas",
+   "st": "done",
+   "e": "0.66.1 testa vidē"
+  },
+  {
+   "id": "PZ-206",
+   "d": "12-29",
+   "g": "Trāpījumu uztveršana un mērķi",
+   "t": "Vajag iespēju iziet no režīma „tver ap mērķi”",
+   "st": "done",
+   "e": "0.66.2, testa vidē; gaida tavu pārbaudi"
+  },
+  {
+   "id": "PZ-207",
+   "d": "12-29",
+   "g": "Kameras, tuvināšana un logu izkārtojums",
+   "t": "Loga izmēru maiņas rokturus vajag arī vadītāja logos (0.65.0 to nebija)",
+   "st": "done",
+   "e": "0.67.0, testa vidē; gaida tavu pārbaudi"
+  },
+  {
+   "id": "PZ-208",
+   "d": "12-29",
+   "g": "Kameras, tuvināšana un logu izkārtojums",
+   "t": "Vai var pacelt dalībnieku skaitu virs 4, ja vienam scenārijam ir vairāk mērķu",
    "st": "open",
-   "e": "Labojums 0.66.1 top; vēl nav testa vidē"
+   "e": "Uzbūvēts 0.71.0 zarā, vēl nav testa vidē"
+  },
+  {
+   "id": "PZ-209",
+   "d": "12-29",
+   "g": "Trāpījumu uztveršana un mērķi",
+   "t": "Kontroles lapa jātver un jārāda katra dalībnieka logā kā atsevišķs lodziņš, ko var pārvietot (paraugā sarkans kvadrāts)",
+   "st": "done",
+   "e": "0.67.1–0.69.0, testa vidē; gaida tavu pārbaudi"
+  },
+  {
+   "id": "PZ-210",
+   "d": "12-29",
+   "g": "Trāpījumu uztveršana un mērķi",
+   "t": "Kontroles lapai jādarbojas visos scenārijos; var būt vairākas lapas: universāla vai tikai izvēlētam dalībniekam, ar savu darbības apgabalu",
+   "st": "done",
+   "e": "0.67.1–0.69.0, testa vidē; gaida tavu pārbaudi"
+  },
+  {
+   "id": "PZ-211",
+   "d": "12-29",
+   "g": "Trāpījumu uztveršana un mērķi",
+   "t": "Trāpījumu tveršana ap mērķi nedrīkst traucēt iedarbināt caur kontroles lapu: apgabals apiet lapu, ja tā parādās",
+   "st": "done",
+   "e": "0.67.1–0.69.0, testa vidē; gaida tavu pārbaudi"
+  },
+  {
+   "id": "PZ-212",
+   "d": "12-29",
+   "g": "Vingrinājumi, projektors un Studio",
+   "t": "Jāuzlabo Studio, lai tur visu var sakoriģēt; uz Studio daļām tikt uzreiz no logiem, un Studio saprot, kurš logs to atver, un rāda tā loga iestatīšanu; no augšējā paneļa atveras kopējais Studio",
+   "st": "open",
+   "e": "Daļa (vadības lapas, skats no loga) 0.69.0 testa vidē; pārējais nav būvēts"
+  },
+  {
+   "id": "PZ-213",
+   "d": "12-29",
+   "g": "Vingrinājumi, projektors un Studio",
+   "t": "Studio vajag vizualizācijas un skaidrojumus, kā tas darbosies",
+   "st": "open",
+   "e": "Nodots Studio pavedienam, nav būvēts"
+  },
+  {
+   "id": "PZ-214",
+   "d": "12-29",
+   "g": "Darba kārtība un projekta noteikumi",
+   "t": "Uzdevums F01–F10: režīmu sakārtošana un rezultāti pa mērķiem",
+   "st": "open",
+   "e": "Sākts; plāns sagatavots, rezultāti būs 0.70.0"
+  },
+  {
+   "id": "PZ-215",
+   "d": "12-29",
+   "g": "Sākuma ekrāns, dizains un saskarne",
+   "t": "Ieviest ceļvedi (līdzīgu RouteMaster), lai lietotājs var aptvert visu funkcionalitāti",
+   "st": "open",
+   "e": "Maketu apstiprināji 29.12. (būvēt divos soļos pēc lielo izmaiņu apvienošanas); vēl nav būvēts"
+  },
+  {
+   "id": "PZ-216",
+   "d": "12-29",
+   "g": "Vingrinājumi, projektors un Studio",
+   "t": "Studio papildinājums ST01–ST16: scenāriju un konfigurāciju vide",
+   "st": "open",
+   "e": "1. solis (bibliotēka, priekšskatījums, imports, eksports) uzbūvēts zarā, vēl nav testa vidē"
+  },
+  {
+   "id": "PZ-217",
+   "d": "12-29",
+   "g": "Darba kārtība un projekta noteikumi",
+   "t": "Ielikt 22 nākotnes idejas (NA01–NA22) kā priekšlikumus, izstrādi nesākt",
+   "st": "done",
+   "e": "CONTROL plānā, grupa «Nākotnes priekšlikumi», un prasību reģistrā"
+  },
+  {
+   "id": "PZ-218",
+   "d": "12-29",
+   "g": "Darba kārtība un projekta noteikumi",
+   "t": "NA12 neatcelt, pārcelt uz P4; video joprojām neieraksta un serverī neglabā; izstrādi nesākt",
+   "st": "done",
+   "e": "CONTROL (NA12, L15) un dokumenti zarā"
+  },
+  {
+   "id": "PZ-219",
+   "d": "12-29",
+   "g": "Darba kārtība un projekta noteikumi",
+   "t": "NA23: ārējo sensoru un trigeru (mēlīte, pārlādēšana, magazīnas maiņa) savietojamības izpēte, P3; izstrādi nesākt",
+   "st": "done",
+   "e": "CONTROL plānā un dokumenti zarā"
+  },
+  {
+   "id": "PZ-220",
+   "d": "12-29",
+   "g": "Darba kārtība un projekta noteikumi",
+   "t": "NA24–NA27: ražotāju sadarbība, oficiālās API, partnerības un saderības pārvaldība kā P3 priekšlikumi; izstrādi nesākt, ar ražotājiem nesazināties",
+   "st": "done",
+   "e": "CONTROL plānā un dokumenti zarā"
   }
  ]
 }

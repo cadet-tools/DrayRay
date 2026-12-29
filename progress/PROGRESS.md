@@ -1,16 +1,16 @@
 # DRYRAY progress un plāns
 
-Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-29T07:10:00Z.
+Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-29T09:40:00Z.
 
-Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.65.0 (tveršanas lauka atskaite un 0.64.0 kameras; gaida tavu pārbaudi). Izvietošanā: nekas.
+Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.69.0 (vadības lapas, dalībnieka noņemšana, logu rokturi; gaida tavu pārbaudi). Izvietošanā: nekas.
 
 ## Progress pēc prasību skaita
 
-- Uzbūvēts: 80/119 (67%), kods vai darbs ir gatavs
-- Automātiski pārbaudīts: 68/110 (62%), ar imitētu kameru
-- Testa vidē: 55/101 (54%), ir vai ir bijis testa vidē
-- Praktiski aprobēts: 9/110 (8%), Jānis, ar īstām ierīcēm
-- Publicēts: 30/108 (28%), programma izvietota publiskajā vidē
+- Uzbūvēts: 90/129 (70%), kods vai darbs ir gatavs
+- Automātiski pārbaudīts: 81/120 (68%), ar imitētu kameru
+- Testa vidē: 62/111 (56%), ir vai ir bijis testa vidē
+- Praktiski aprobēts: 9/120 (8%), Jānis, ar īstām ierīcēm
+- Publicēts: 30/118 (25%), programma izvietota publiskajā vidē
 
 Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. Tas nav darba stundu vai termiņa mērs.
 
@@ -31,6 +31,9 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 - L10 · 2026-12-28 · Kur GitHub glabāt aprobācijas komentārus un attēlus? · atbilde: Atsevišķā privātā repozitorijā
 - L11 · 2026-12-29 · Vai ar nākamo testa versiju veco progresa lapas adresi pāradresēt uz DRYRAY CONTROL? · atbilde: Jā, ar nākamo testa versiju
 - L12 · 2026-12-29 · Vai turpmāk pietiek ar aprobācijas uzskaiti CONTROL panelī, bez atsevišķa dokumenta katrai versijai? · atbilde: Pietiek ar CONTROL
+- L13 · 2026-12-29 · Vai esošajiem vingrinājumiem jābūt pieejamiem arī vadītāja nodarbībā (F04)? · atbilde: Jā, pēc 0.72.0. Vispirms F01–F10 labojumi, tad vingrinājumi nodarbībās kā atsevišķs solis
+- L14 · 2026-12-29 · Vai saglabāt DRYRAY nosaukumu, logo un saukli? · atbilde: Jā: paliek DRYRAY, esošais logo un sauklis «Taktiskā treniņu sistēma»
+- L15 · 2026-12-29 · Vai atcelt NA12 (nodarbību audio un video dokumentēšana)? · atbilde: Neatcelt, pārcelt uz P4. Pirms izstrādes atsevišķi izvērtēt privātumu un datu aizsardzību; līdz tam video neieraksta un serverī neglabā
 
 ## Gaida uz testa vidi
 
@@ -49,8 +52,9 @@ Pašlaik nekas.
 
 ## Paralēlie darbi
 
+- W13 · Režīmu sakārtošana F01–F10 · Kopīgas funkcijas režīmos, rezultāti pa mērķiem · posms 06 · Claude · zars claude/project-thread-km70vw · https://github.com/cadet-tools/DrayRay/pull/40 · versija 0.71.0 · sākts 2026-12-29 · pēdējā darbība 2026-12-29T08:50:00Z · Izstrādē · jāturpina no: https://claude.ai/artifact/QjLXxy77Y9NJph9yNXBPB9 | Kad 0.71.0 testa vidē, ielikt aprobācijā: 1) divi mērķi, dalījums vēsturē un CSV, saglabājas pēc pārlādes; 2) telefonā savs dalījums; 3) 5–8 pozīcijas ar mērķiem Nr. 5–8 un īstu kameru, noslodze; 4) divas dažāda veida kameras vienā treniņā; 5) papildu kamera ar diviem mērķiem; 6) telefona priekšējā/aizmugurējā kamera
 - W12 · DRYRAY CONTROL C01–C11 · Novērst atlikušās paneļa nepilnības · posms K · Claude · zars claude/project-thread-v2vjrk · versija CONTROL 1.1.0 · sākts 2026-12-28 · pēdējā darbība 2026-12-28T18:46:00Z · Gaida Jāņa aprobāciju · Gaida tavu pārbaudi
-- W1 · Tveršana un apvienotā testa versija · Trāpījumi ap mērķi, tuvināšana, lāzera krāsas; visu gaidošo apvienot · posms T · Claude · zars claude/project-thread-r9jpnf · https://github.com/cadet-tools/DrayRay/pull/34 · versija 0.65.0 · sākts 2026-12-27 · pēdējā darbība 2026-12-29T06:05:00Z · Gaida Jāņa aprobāciju · Gaida tavu pārbaudi
+- W1 · Tveršana un apvienotā testa versija · Trāpījumi ap mērķi, tuvināšana, lāzera krāsas; visu gaidošo apvienot · posms T · Claude · zars claude/project-thread-r9jpnf · https://github.com/cadet-tools/DrayRay/pull/34 · versija 0.69.0 · sākts 2026-12-27 · pēdējā darbība 2026-12-29T08:23:00Z · Gaida Jāņa aprobāciju · Gaida tavu pārbaudi
 - W2 · Progresa un plāna lapa · Viens pārskats Jānim un aģentiem · posms K · Claude · zars claude/project-thread-v2vjrk · versija – · sākts 2026-12-28 · pēdējā darbība 2026-12-28T16:27:05Z · Gaida Jāņa aprobāciju
 - W3 · Publiskā vide ar īstu kameru · Publiski darbojas īstā programma · posms CF · Claude · zars claude/project-thread-fc50hr · https://github.com/cadet-tools/DrayRay/pull/38 · versija 0.49.3 · sākts 2026-12-28 · pēdējā darbība 2026-12-28T14:16:32+00:00 · Publicēts
 - W4 · Vairākas kameras vienai personai · Mērķi aiz stūra; līdz 12 mērķiem · posms 06 · Claude · zars claude/project-thread-km70vw · https://github.com/cadet-tools/DrayRay/pull/40 · versija 0.64.0 · sākts 2026-12-28 · pēdējā darbība 2026-12-29T00:05:00Z · Gaida Jāņa aprobāciju · Gaida tavu pārbaudi
@@ -70,6 +74,60 @@ Pašlaik nekas.
 - 0.62.0 ir testa vidē: aprobācijā pie versijas 0.62.0 atzīmē 9 punktus
 - DRYRAY CONTROL aprobācija ir gatava lietošanai: atver Aprobācija, pie versijas 0.61.1 atzīmē rezultātus un spied „Saglabāt”
 - Fiziskie testi: notiek; vēl jāpārbauda ar global shutter kameru un IR lāzeru (arī projektors).
+
+## Aprobācija 0.69.0 (izvietota 2026-12-29T08:23:00Z)
+
+- Iekļauts: Vadības lapas, poga „Netvert ap”; iekļauta 0.66.x un 0.67.x
+- Atkārtotās pārbaudes: 0.67.0 punktus pārbaudi šajā versijā un atzīmē pie 0.67.0
+- Kā pārbaudīt: Atver testa vidi, pārlādē, pārliecinies par versiju 0.69.0. Pārbaudīts tikai ar imitāciju.
+- Jāņa gala apstiprinājums: nav
+- Aprobācijas tabula: nav
+- Ar ieslēgtu „Tvert ap” šāviens pa vadības lapu dalībniekam neskaitās; laukā ap lapu redzams izgriezums · Nav pārbaudīts
+- Katra loga lodziņā redzama vadības lapa; to var pārvilkt, un vieta saglabājas · Nav pārbaudīts
+- Studio var izdrukāt universālo un atsevišķās lapas un izvēlēties darbības apgabalu · Nav pārbaudīts
+- Atsevišķā lapa sāk, aptur un notīra tikai sava dalībnieka sēriju, universālā visiem · Nav pārbaudīts
+- Loga iestatījumos poga „Vadības lapas” atver Studio; ekrānā līdz 1340 px augšējā joslā Studio pogas nav · Nav pārbaudīts
+- Kamēr logā tver ap mērķi, poga „Netvert ap” to izslēdz šim logam (0.66.2) · Nav pārbaudīts
+- Prasības: 
+
+## Aprobācija 0.67.0 (izvietota 2026-12-29T08:23:00Z)
+
+- Iekļauts: Dalībnieka noņemšana, logu rokturi vadītājam
+- Atkārtotās pārbaudes: 
+- Kā pārbaudīt: Testa vidē kopā ar 0.69.0. Pārbaudīts tikai ar imitāciju.
+- Jāņa gala apstiprinājums: nav
+- Aprobācijas tabula: nav
+- Dalībnieku, kas tālāk nepiedalās, var noņemt no pozīcijas (loga joslā un pozīciju sarakstā), ar apstiprinājumu · Nav pārbaudīts
+- Noņemtā dalībnieka telefons rāda to pašu, ko visu izpildījušam · Nav pārbaudīts
+- Datorā dalībnieku logu platumu un augstumu var mainīt ar rokturiem; dubultklikšķis atjauno vienādus · Nav pārbaudīts
+- Prasības: 
+
+## Aprobācija 0.66.1 (izvietota 2026-12-29T06:52:00Z)
+
+- Iekļauts: Atskaite sākas, kad rāda „Mērķis nav redzams”
+- Atkārtotās pārbaudes: B-05; 0.65.0 atskaites punktus pārbaudi šajā versijā
+- Kā pārbaudīt: Atver testa vidi, pārlādē, pārliecinies par versiju 0.66.1. Pārbaudīts tikai ar imitāciju. Divi logi vienā kamerā, „Tvert ap mērķi” ieslēgts.
+- Jāņa gala apstiprinājums: nav
+- Aprobācijas tabula: nav
+- Viena mērķa kodus aizsedz, līdz rāda „Mērķis nav redzams” (arī ja redz vienu stūra kodu): otrā logā sākas atskaite, pēc tās lauks paplašinās · Nav pārbaudīts
+- Mērķi atkal parāda: sākas atskaite, un lauks sadalās · Nav pārbaudīts
+- Aizsedz abus mērķus: pēc atskaites abi lauki ir pilni, trāpījumus neskaita · Nav pārbaudīts
+- Parāda vienu mērķi: tas skaita uzreiz · Nav pārbaudīts
+- Prasības: 
+
+## Aprobācija 0.66.0 (izvietota 2026-12-29T06:52:00Z)
+
+- Iekļauts: Dalībnieka loga pogas, mērķu pogas, platāki paneļi, mērķis pārliekams uz citu logu
+- Atkārtotās pārbaudes: 
+- Kā pārbaudīt: Atver testa vidi, pārlādē, pārliecinies par versiju 0.66.1. Pārbaudīts tikai ar imitāciju.
+- Jāņa gala apstiprinājums: nav
+- Aprobācijas tabula: nav
+- Šaurā dalībnieka logā pogas ir pa visu platumu ar nosaukumiem; platā ekrānā kā bija · Nav pārbaudīts
+- „Mērķis un kamera”: mērķu pogas 1–12 ir četrās kolonnās · Nav pārbaudīts
+- Iestatījumu panelis un loga panelis ir platāks · Nav pārbaudīts
+- Mērķi no cita loga var pārlikt uz savu: logi samainās, un atrastam mērķim redzams, kurā logā tas ir · Nav pārbaudīts
+- Sērijas laikā tā loga mērķi paņemt nevar · Nav pārbaudīts
+- Prasības: 
 
 ## Aprobācija 0.65.0 (izvietota 2026-12-29T06:00:00Z)
 
@@ -253,7 +311,7 @@ Pašlaik nekas.
 - PZ-074 · 12-25 · Rezultāti · Uzspiežot uz mērķa pēc šāvieniem, to var palielināt · izdarīts · 0.45.0, publicēts
 - PZ-075 · 12-25 · Vingrinājumi, projektors un Studio · Vairāk vingrinājumu: taktiskie ar laiku un signālu, precizitāte, dueļi; arī individuāli · izdarīts · 0.57.0 testa vidē; gaida tavu aprobāciju
 - PZ-076 · 12-25 · Vingrinājumi, projektors un Studio · Jauni mērķi: silueti un citi pēc paraugiem, pa 4 komplektā ar logo, bibliotēka ar druku, kontroles lapas · izdarīts · 0.57.0 testa vidē; druka uz papīra nav pārbaudīta
-- PZ-077 · 12-25 · Vingrinājumi, projektors un Studio · Vingrinājumi arī vadītāja nodarbībā · vēl nav izdarīts · Prasīts; 0.57.0 vadītāja nodarbībā vingrinājumu nav
+- PZ-077 · 12-25 · Vingrinājumi, projektors un Studio · Vingrinājumi arī vadītāja nodarbībā · vēl nav izdarīts · Prasīts; 0.57.0 vadītāja nodarbībā vingrinājumu nav; apstiprināts darīt pēc 0.72.0 (29.12.)
 - PZ-078 · 12-25 · Vingrinājumi, projektors un Studio · Projektora mērķis jaunā logā, rezultātus rādīt dalībniekiem · izdarīts · 0.59.0 testa vidē; tu pārbaudīji, ka darbojas
 - PZ-079 · 12-25 · Vingrinājumi, projektors un Studio · Kalibrācija bez stūra kodiem, ar sākuma ekrānu un pārbaudi stūros un centrā; logo un BOOT · izdarīts · 0.59.0 testa vidē; tu pārbaudīji kalibrāciju, var vajadzēt uzlabot
 - PZ-080 · 12-25 · Vingrinājumi, projektors un Studio · Darbība arī uz glancēta monitora ekrāna · nav zināms · Nav pārbaudīts ar īstu lāzeru
@@ -370,18 +428,33 @@ Pašlaik nekas.
 - PZ-191 · 12-28 · Progresa lapa un DRYRAY CONTROL · Katrai testa versijai aprobācijas punkti; tā dara visi aģenti · izdarīts · Ierakstīts noteikumos; 29.12. lēmums: tikai CONTROL
 - PZ-192 · 12-28 · Progresa lapa un DRYRAY CONTROL · Privāts DRYRAY CONTROL ar astoņām sadaļām, atsevišķa izvietošana · izdarīts · Darbojas
 - PZ-193 · 12-28 · Progresa lapa un DRYRAY CONTROL · CONTROL atlikušās nepilnības C01–C11 · izdarīts · CONTROL 1.1.0
-- PZ-194 · 12-29 · Vadītāja nodarbība · Loga pogas izkārtot pa visu platumu (vispirms makets; izvēlējies B), platā ekrānā atstāt kā bija · vēl nav izdarīts · Uzbūvēts 0.66.0 zarā, vēl nav testa vidē
-- PZ-195 · 12-29 · Vadītāja nodarbība · Vadītājam iespēja noņemt dalībnieku no pozīcijas priekšlaikus · vēl nav izdarīts · Plānots 0.67.0, nav būvēts
-- PZ-196 · 12-29 · Trāpījumu uztveršana un mērķi · Brīvs logs nedrīkst aizņemt mērķi; mērķi meklē, un to var pārlikt uz citu logu · vēl nav izdarīts · Uzbūvēts 0.66.0 zarā, vēl nav testa vidē
-- PZ-197 · 12-29 · Trāpījumu uztveršana un mērķi · Mērķu pogas 10–12 nedrīkst lūzt; iestatījumu paneli platāku · vēl nav izdarīts · Uzbūvēts 0.66.0 zarā, vēl nav testa vidē
-- PZ-198 · 12-29 · Kameras, tuvināšana un logu izkārtojums · Kameras veidu (parastā vai global shutter) izvēlēties katrai kamerai · vēl nav izdarīts · Plānots 0.67.0, nav būvēts
-- PZ-199 · 12-29 · Kameras, tuvināšana un logu izkārtojums · Telefona kamerai izvēle tikai priekšējā vai aizmugurējā · vēl nav izdarīts · Plānots 0.67.0; tagad vienmēr aizmugurējā
-- PZ-200 · 12-29 · Kameras, tuvināšana un logu izkārtojums · Vairākas kameras un katrā vairāki mērķi (papildu iespēja), ar izlabotu skaidrojumu · vēl nav izdarīts · Plānots 0.67.0, nav būvēts
+- PZ-194 · 12-29 · Vadītāja nodarbība · Loga pogas izkārtot pa visu platumu (vispirms makets; izvēlējies B), platā ekrānā atstāt kā bija · izdarīts · 0.66.0 testa vidē
+- PZ-195 · 12-29 · Vadītāja nodarbība · Vadītājam iespēja noņemt dalībnieku no pozīcijas priekšlaikus · izdarīts · 0.67.0, testa vidē; gaida tavu pārbaudi
+- PZ-196 · 12-29 · Trāpījumu uztveršana un mērķi · Brīvs logs nedrīkst aizņemt mērķi; mērķi meklē, un to var pārlikt uz citu logu · izdarīts · 0.66.0 testa vidē
+- PZ-197 · 12-29 · Trāpījumu uztveršana un mērķi · Mērķu pogas 10–12 nedrīkst lūzt; iestatījumu paneli platāku · izdarīts · 0.66.0 testa vidē
+- PZ-198 · 12-29 · Kameras, tuvināšana un logu izkārtojums · Kameras veidu (parastā vai global shutter) izvēlēties katrai kamerai · vēl nav izdarīts · Uzbūvēts 0.71.0 zarā, vēl nav testa vidē
+- PZ-199 · 12-29 · Kameras, tuvināšana un logu izkārtojums · Telefona kamerai izvēle tikai priekšējā vai aizmugurējā · vēl nav izdarīts · Uzbūvēts 0.71.0 zarā, vēl nav testa vidē
+- PZ-200 · 12-29 · Kameras, tuvināšana un logu izkārtojums · Vairākas kameras un katrā vairāki mērķi (papildu iespēja), ar izlabotu skaidrojumu · vēl nav izdarīts · Uzbūvēts 0.71.0 zarā, vēl nav testa vidē
 - PZ-201 · 12-29 · Progresa lapa un DRYRAY CONTROL · Tumšā, gaišā un sistēmas tēma, palielināms teksts CONTROL visās sadaļās; testa un publisko rīku neaiztikt · izdarīts · CONTROL 1.2.0; gaida tavu vērtējumu
 - PZ-202 · 12-29 · Progresa lapa un DRYRAY CONTROL · Aprobācijā pievienot bildes un uz tām norādīt kļūdas · izdarīts · CONTROL 1.3.0; gaida tavu vērtējumu
 - PZ-203 · 12-29 · Progresa lapa un DRYRAY CONTROL · Manus sarunā pateiktos punktus, arī vecos, ielikt aprobācijā ar parakstu „no Claude saziņas” · izdarīts · Šī sadaļa
-- PZ-204 · 12-29 · Kameras, tuvināšana un logu izkārtojums · Kad rāda „Mērķis nav redzams”, jāsākas atskaitei un laukam jāpaplašinās; 0.65.0 tā nenotiek (kļūda) · vēl nav izdarīts · Tavs vērojums 29.12.; labojums 0.66.1 top, vēl nav testa vidē
-- PZ-205 · 12-29 · Kameras, tuvināšana un logu izkārtojums · Ja redz vienu robežkodu, atskaite nesākas; mērķim jāskaitās redzamam tikai no 3 kodiem · vēl nav izdarīts · Labojums 0.66.1 top; vēl nav testa vidē
+- PZ-204 · 12-29 · Kameras, tuvināšana un logu izkārtojums · Kad rāda „Mērķis nav redzams”, jāsākas atskaitei un laukam jāpaplašinās; 0.65.0 tā nenotiek (kļūda) · izdarīts · Labots 0.66.1, testa vidē; gaida tavu pārbaudi (B-05)
+- PZ-205 · 12-29 · Kameras, tuvināšana un logu izkārtojums · Ja redz vienu stūra kodu un rāda „Mērķis nav redzams”, atskaitei jāsākas · izdarīts · 0.66.1 testa vidē
+- PZ-206 · 12-29 · Trāpījumu uztveršana un mērķi · Vajag iespēju iziet no režīma „tver ap mērķi” · izdarīts · 0.66.2, testa vidē; gaida tavu pārbaudi
+- PZ-207 · 12-29 · Kameras, tuvināšana un logu izkārtojums · Loga izmēru maiņas rokturus vajag arī vadītāja logos (0.65.0 to nebija) · izdarīts · 0.67.0, testa vidē; gaida tavu pārbaudi
+- PZ-208 · 12-29 · Kameras, tuvināšana un logu izkārtojums · Vai var pacelt dalībnieku skaitu virs 4, ja vienam scenārijam ir vairāk mērķu · vēl nav izdarīts · Uzbūvēts 0.71.0 zarā, vēl nav testa vidē
+- PZ-209 · 12-29 · Trāpījumu uztveršana un mērķi · Kontroles lapa jātver un jārāda katra dalībnieka logā kā atsevišķs lodziņš, ko var pārvietot (paraugā sarkans kvadrāts) · izdarīts · 0.67.1–0.69.0, testa vidē; gaida tavu pārbaudi
+- PZ-210 · 12-29 · Trāpījumu uztveršana un mērķi · Kontroles lapai jādarbojas visos scenārijos; var būt vairākas lapas: universāla vai tikai izvēlētam dalībniekam, ar savu darbības apgabalu · izdarīts · 0.67.1–0.69.0, testa vidē; gaida tavu pārbaudi
+- PZ-211 · 12-29 · Trāpījumu uztveršana un mērķi · Trāpījumu tveršana ap mērķi nedrīkst traucēt iedarbināt caur kontroles lapu: apgabals apiet lapu, ja tā parādās · izdarīts · 0.67.1–0.69.0, testa vidē; gaida tavu pārbaudi
+- PZ-212 · 12-29 · Vingrinājumi, projektors un Studio · Jāuzlabo Studio, lai tur visu var sakoriģēt; uz Studio daļām tikt uzreiz no logiem, un Studio saprot, kurš logs to atver, un rāda tā loga iestatīšanu; no augšējā paneļa atveras kopējais Studio · vēl nav izdarīts · Daļa (vadības lapas, skats no loga) 0.69.0 testa vidē; pārējais nav būvēts
+- PZ-213 · 12-29 · Vingrinājumi, projektors un Studio · Studio vajag vizualizācijas un skaidrojumus, kā tas darbosies · vēl nav izdarīts · Nodots Studio pavedienam, nav būvēts
+- PZ-214 · 12-29 · Darba kārtība un projekta noteikumi · Uzdevums F01–F10: režīmu sakārtošana un rezultāti pa mērķiem · vēl nav izdarīts · Sākts; plāns sagatavots, rezultāti būs 0.70.0
+- PZ-215 · 12-29 · Sākuma ekrāns, dizains un saskarne · Ieviest ceļvedi (līdzīgu RouteMaster), lai lietotājs var aptvert visu funkcionalitāti · vēl nav izdarīts · Maketu apstiprināji 29.12. (būvēt divos soļos pēc lielo izmaiņu apvienošanas); vēl nav būvēts
+- PZ-216 · 12-29 · Vingrinājumi, projektors un Studio · Studio papildinājums ST01–ST16: scenāriju un konfigurāciju vide · vēl nav izdarīts · 1. solis (bibliotēka, priekšskatījums, imports, eksports) uzbūvēts zarā, vēl nav testa vidē
+- PZ-217 · 12-29 · Darba kārtība un projekta noteikumi · Ielikt 22 nākotnes idejas (NA01–NA22) kā priekšlikumus, izstrādi nesākt · izdarīts · CONTROL plānā, grupa «Nākotnes priekšlikumi», un prasību reģistrā
+- PZ-218 · 12-29 · Darba kārtība un projekta noteikumi · NA12 neatcelt, pārcelt uz P4; video joprojām neieraksta un serverī neglabā; izstrādi nesākt · izdarīts · CONTROL (NA12, L15) un dokumenti zarā
+- PZ-219 · 12-29 · Darba kārtība un projekta noteikumi · NA23: ārējo sensoru un trigeru (mēlīte, pārlādēšana, magazīnas maiņa) savietojamības izpēte, P3; izstrādi nesākt · izdarīts · CONTROL plānā un dokumenti zarā
+- PZ-220 · 12-29 · Darba kārtība un projekta noteikumi · NA24–NA27: ražotāju sadarbība, oficiālās API, partnerības un saderības pārvaldība kā P3 priekšlikumi; izstrādi nesākt, ar ražotājiem nesazināties · izdarīts · CONTROL plānā un dokumenti zarā
 
 ## Kļūdas
 
@@ -410,12 +483,12 @@ Pašlaik nekas.
 - B-02 · Telefons kā kamera pazaudē šāvienus pie maza kadru skaita · «Tu to redzēji; atkārtots imitācijā: ~2,5 kadri sekundē, 25 no 30 uzliesmojumiem nepienāk» (Pieraksts, ne tavi vārdi) · konstatēta 2026-12-28 0.49.2 · prioritāte augsta · Claude · Izstrādē · aprobācija: Nav pārbaudīts (0.55.0 ir brīdinājums, ne labojums) · https://github.com/cadet-tools/DrayRay/blob/main/docs/DRYRAY_PLANS.md
 - B-03 · Pamācības dizaina defekti · «aprobāciju neturpinu jo jau pamācībā ir dizaina defekti» (Tavi vārdi) · konstatēta 2026-12-26 0.46.1 · prioritāte nav noteikta · Codex · Gaida Jāņa aprobāciju · labota 0.46.3 · aprobācija: Codex apmācības sadaļu apstiprināji 27.12. · https://github.com/cadet-tools/DrayRay/blob/main/docs/DRYRAY_NEATRISINATIE.md
 - B-04 · Automātiskā telefona šāvienu skaita pārbaude ir nestabila · «telefons.cjs reizēm saskaita 10 šāvienus citādi» (Izstrādes pieraksts) · konstatēta 2026-12-28 0.52.0 · prioritāte zema · Claude · Plānots · aprobācija: Nav attiecināms · https://github.com/cadet-tools/DrayRay/actions/runs/52302195228
-- B-05 · 0.65.0: atskaite un lauka paplašināšanās nesākas, kad mērķis nav redzams · «Tā tam jādarbojas tagat tā nav» (Tavi vārdi) · konstatēta 2026-12-29 0.65.0 · prioritāte nav noteikta · Claude · Plānots · aprobācija: Nav pārbaudīts · https://dryray-control.cadet-latvia.workers.dev/#defekti
+- B-05 · 0.65.0: atskaite un lauka paplašināšanās nesākas, kad mērķis nav redzams · «Tā tam jādarbojas tagat tā nav» (Tavi vārdi) · konstatēta 2026-12-29 0.65.0 · prioritāte nav noteikta · Claude · Gaida Jāņa aprobāciju · labota 0.66.1 · aprobācija: Nav pārbaudīts · https://dryray-control.cadet-latvia.workers.dev/#defekti
 
 ## Tagad notiek
 
 - Progresa lapa pārcelta uz DRYRAY CONTROL: https://dryray-control.cadet-latvia.workers.dev
-- 0.65.0 ir testa vidē un gaida tavu pārbaudi.
+- 0.69.0 ir testa vidē un gaida tavu pārbaudi.
 
 ## Nākamais
 
@@ -520,13 +593,19 @@ Pašlaik nekas.
 - 06-06 [Gaida Jāņa aprobāciju] Līdz 12 mērķiem katrai personai, ar atšķirīgiem stūru kodiem · Claude · 0.62.0 · 12-28 · Testa vidē 0.61.0; pārbaudīts tikai ar imitāciju · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
 - 06-07 [Gaida Jāņa aprobāciju] Poga, kas izvēlēto kameru izliek lielajā logā; lielais laukums sadalās pa kamerām un vienā logā var redzēt abus mērķus · Claude · 0.62.0 · 12-28 · Automātiski pārbaudītas saistītās grupas, ne pilnais komplekts; testa vidē nav · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
 - 06-08 [Gaida Jāņa aprobāciju] Maināms paneļu platums ar rokturi (kā RouteMaster) · Claude · 0.62.0 · 12-28 · Automātiski pārbaudītas saistītās grupas, ne pilnais komplekts; testa vidē nav · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
-- 06-09 [Notiek automātiskās pārbaudes] Dalībnieka loga pogas izkārtot pa visu platumu (vispirms makets) · Claude · 0.66.0 · 2026-12-29 · Būvēts 0.66.0; CI notiek, testa vidē vēl nav · Uzbūvēts: jā; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
-- 06-10 [Notiek automātiskās pārbaudes] Panelī „Mērķis un kamera” mērķu pogas 1–12 nav saspiestas vienā rindā un 10–12 nelūzt (vispirms makets) · Claude · 0.66.0 · 2026-12-29 · Būvēts 0.66.0; CI notiek, testa vidē vēl nav · Uzbūvēts: jā; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
-- 06-11 [Notiek automātiskās pārbaudes] Mērķis nav rezervēts un pārliekams uz citu logu · Claude · 0.66.0 · 2026-12-29 · Testa vidē vēl nav · Uzbūvēts: jā; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
-- 06-12 [Gaida izstrādi] Kameras veida izvēle katrai kamerai · Claude · 0.67.0 · 2026-12-29 · Vēl nav sākts · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
-- 06-13 [Gaida izstrādi] Telefona priekšējās vai aizmugurējās kameras izvēle · Claude · 0.67.0 · 2026-12-29 · Vēl nav sākts · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
-- 06-14 [Gaida izstrādi] Vairākas kameras ar vairākiem mērķiem katrā (papildu iespēja) · Claude · 0.67.0 · 2026-12-29 · Vēl nav sākts · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
-- 06-15 [Gaida izstrādi] Vadītājs var noņemt dalībnieku no pozīcijas · Claude · 0.67.0 · 2026-12-29 · Vēl nav sākts · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- 06-09 [Gaida Jāņa aprobāciju] Dalībnieka loga pogas izkārtot pa visu platumu (vispirms makets) · Claude · 0.66.0 · 2026-12-29 · Būvēts 0.66.0; CI notiek, testa vidē vēl nav · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
+- 06-10 [Gaida Jāņa aprobāciju] Panelī „Mērķis un kamera” mērķu pogas 1–12 nav saspiestas vienā rindā un 10–12 nelūzt (vispirms makets) · Claude · 0.66.0 · 2026-12-29 · Būvēts 0.66.0; CI notiek, testa vidē vēl nav · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
+- 06-11 [Gaida Jāņa aprobāciju] Mērķis nav rezervēts un pārliekams uz citu logu · Claude · 0.66.0 · 2026-12-29 · Testa vidē vēl nav · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
+- 06-12 [Notiek automātiskās pārbaudes] Kameras veida izvēle katrai kamerai · Claude · 0.71.0 · 2026-12-29 · Vēl nav sākts · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- 06-13 [Notiek automātiskās pārbaudes] Telefona priekšējās vai aizmugurējās kameras izvēle · Claude · 0.71.0 · 2026-12-29 · Vēl nav sākts · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- 06-14 [Notiek automātiskās pārbaudes] Vairākas kameras ar vairākiem mērķiem katrā (papildu iespēja) · Claude · 0.71.0 · 2026-12-29 · Vēl nav sākts · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- 06-15 [Gaida Jāņa aprobāciju] Vadītājs var noņemt dalībnieku no pozīcijas · Claude · 0.67.0 · 2026-12-29 · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
+- 06-16 [Gaida Jāņa aprobāciju] Poga iziešanai no režīma „tver ap mērķi” · Claude · 0.66.2 · 2026-12-29 · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
+- 06-17 [Gaida Jāņa aprobāciju] Loga izmēru rokturi vadītāja logos · Claude · 0.67.0 · 2026-12-29 · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
+- 06-18 [Notiek automātiskās pārbaudes] Līdz 8 vienlaicīgām pozīcijām (F09, Studio ST15; apstiprināts 29.12.) · Claude · 0.71.0 · 2026-12-29 · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- 06-19 [Gaida Jāņa aprobāciju] Kontroles lapa dalībnieka logā: pārvietojams lodziņš, visos scenārijos, vairākas lapas (universāla vai vienam dalībniekam), tveršana ap mērķi to apiet · Claude · 0.69.0 · 2026-12-29 · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
+- 06-20 [Notiek automātiskās pārbaudes] F01–F10: režīmu sakārtošana, rezultāti pa mērķiem (plāns: https://claude.ai/artifact/QjLXxy77Y9NJph9yNXBPB9) · Claude · 0.71.0 · 2026-12-29 · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- 06-21 [Plānots] Vingrinājumi arī vadītāja nodarbībā (pēc 0.72.0, atsevišķs solis) · Claude · 2026-12-29 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 
 ## 07 · DRYRAY Studio
 
@@ -538,6 +617,10 @@ Pašlaik nekas.
 - 07-06 [Gaida Jāņa aprobāciju] Drukājot visu komplektu, var izvēlēties, cik mērķus ar atšķirīgiem kodiem drukāt (ne obligāti 12 no katra) · Claude · 0.60.0 · 12-28 · Testa vidē 0.61.0; pārbaudīts tikai ar imitāciju, uz papīra nē · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
 - 07-07 [Plānots] Uztveršana 5.–48. stūru kodu komplektam · Claude · 12-28 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - 07-08 [Plānots] Punkti pēc mērķa zonām · Claude · 12-28 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- 07-09 [Plānots] Studio no loga atver tā loga iestatīšanu, no augšējā paneļa kopējo; vizualizācijas un skaidrojumi · Claude · 2026-12-29 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- 07-10 [Plānots] Ceļvedis lietotājam, līdzīgs RouteMaster. Apstiprināts: divos soļos pēc lielo izmaiņu apvienošanas; vispirms sākuma ekrāns un «Pirmā iepazīšanās», pēc tavas pārbaudes pārējais. Ikona izvēlnē, sadaļas ceļvedis no sadaļas, kopējais progress, ritināšana telefonā, jaunumu atzīme · Claude · 2026-12-29 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- 07-11 [Notiek automātiskās pārbaudes] Studio ST01–ST16, 1. solis: scenāriju bibliotēka, priekšskatījums, imports un eksports (zars claude/project-thread-pm6k14, docs/uzdevumi/07_studio.md) · Claude · 2026-12-29 · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- 07-12 [Plānots] Studio ST01–ST16 pārējie soļi: atvēršana nodarbībā, rezultātu sasaiste, profili, aprīkojums, Drive · Claude · 2026-12-29 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 
 ## 08 · Izaicinājumi un pamatkurss
 
@@ -598,9 +681,45 @@ Pašlaik nekas.
 - K-17 [Gaida Jāņa aprobāciju] DRYRAY CONTROL aprobācijā pievienot bildes un uz tām norādīt kļūdas · Claude · CONTROL 1.3.0 · 2026-12-29 · Bultiņa, rāmis, aplis, teksts; gaida tavu pārbaudi · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: neattiecas; Praktiski aprobēts: nē; Publicēts: neattiecas
 - K-18 [Gaida Jāņa aprobāciju] DRYRAY CONTROL aprobācijā sadaļa «Piezīmes no Claude saziņas»: visas sarunā teiktās piezīmes ar stāvokli un atzīmēšanu · Claude · CONTROL 1.4.0 · 12-29 · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 
+## NA · Nākotnes priekšlikumi: izstrāde nav apstiprināta
+
+- NA01 [Atlikts] Automātiska datu rezerves kopēšana un atjaunošana citā ierīcē · 2026-12-29 · Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Automātiska kopija un atjaunošana · prioritāte P1 · posms B · konkurenta piemērs: Mantis · saistītās prasības: Papildina: 04-03, 04-04, 04-05; CSV eksports jau ir (04-02) · atkarības: Google pieslēgšanās un Drive (04. posms) · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- NA02 [Atlikts] Profesionāli individuālie, grupu un nodarbību PDF pārskati · 2026-12-29 · Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Noformēti pārskati par cilvēku, grupu un nodarbību · prioritāte P1 · posms B · konkurenta piemērs: MILO · saistītās prasības: Papildina: 09-03, 09-04 · atkarības: Rezultāti pa mērķiem (F05–F08) · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- NA03 [Atlikts] Instruktora (vadītāja) piezīmes pie nodarbības un dalībnieka kartītes · 2026-12-29 · Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Piezīmes pie nodarbības un dalībnieka · prioritāte P1 · posms B · konkurenta piemērs: MILO · saistītās prasības: Jauna; radniecīga: ST03 (piezīmes pie scenārija) · atkarības: NA04; personas datu noteikumi · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- NA04 [Atlikts] Dalībnieka ilgtermiņa kartīte, apmeklējums un dalības vēsture · 2026-12-29 · Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Kartīte un apmeklējuma uzskaite · prioritāte P1 · posms B · konkurenta piemērs: MILO · saistītās prasības: Papildina: 04-06, 09-01 · atkarības: Personas datu noteikumi (produkts) · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- NA05 [Atlikts] Vadītāju darba un sistēmas izmantošanas statistika · 2026-12-29 · Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Izmantošanas statistika · prioritāte P2 · posms C · konkurenta piemērs: MILO · saistītās prasības: Jauna · atkarības: NA15; privātuma noteikumi · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- NA06 [Atlikts] Privāta saglabāto konfigurāciju kopīgošana ar saitēm · 2026-12-29 · Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Kopīgošana ar saiti · prioritāte P2 · posms C · konkurenta piemērs: Dry Fire Online · saistītās prasības: Papildina: ST12 (imports un eksports ar failu) · atkarības: Glabātuve serverī (jauns pakalpojums tikai ar Jāņa piekrišanu) · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- NA07 [Atlikts] Organizācijas koplietojama dokumentu un apstiprināto materiālu bibliotēka · 2026-12-29 · Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Kopīga materiālu bibliotēka · prioritāte P2 · posms C · konkurenta piemērs: MILO KnowledgeBase · saistītās prasības: Jauna; radniecīgas: ST06, 10-01 · atkarības: NA15 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- NA08 [Atlikts] Strukturēti mācību kursi ar apguves uzskaiti · 2026-12-29 · Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Vairāki kursi un apguves uzskaite · prioritāte P2 · posms D · konkurenta piemērs: Mantis, VirTra · saistītās prasības: Papildina: 08-02 (pamatkurss); nav ceļvedis (07-10) un neatjauno arhīvu (00-08) · atkarības: 08. posms · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- NA09 [Atlikts] Zināšanu pārbaudes pirms un pēc kursa, īpaši par drošību · 2026-12-29 · Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Pārbaude pirms un pēc, rezultātu salīdzinājums · prioritāte P2 · posms D · konkurenta piemērs: VirTra · saistītās prasības: Papildina: 08-02 (drošības jautājumi), 03-07 (apmācība pirms pozīcijas) · atkarības: NA08 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- NA10 [Atlikts] Vadītāja prezentāciju un zināšanu aptauju vide · 2026-12-29 · Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Prezentācijas un aptaujas grupai · prioritāte P3 · posms D · konkurenta piemērs: MILO Classroom · saistītās prasības: Jauna; neatjauno arhivēto izglītības sadaļu (00-08) · atkarības: NA09 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- NA11 [Atlikts] Kursa apguves apliecinājumi · 2026-12-29 · Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Apliecinājums par apgūtu kursu · prioritāte P3 · posms D · konkurenta piemērs: VirTra · saistītās prasības: Jauna · atkarības: NA08; juridiskā pārbaude (12-02) · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- NA12 [Atlikts] Nodarbību audio un video dokumentēšana ar privātuma un datu aizsardzību · 2026-12-29 · Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Ierakstīšana · prioritāte P4 (tālas nākotnes perspektīva, tavs lēmums 29.12.) · posms D · konkurenta piemērs: VirTra, MILO · saistītās prasības: Jauna; pretrunā ar spēkā esošo „video neieraksta un serverī neglabā”, tāpēc vajag atsevišķu Jāņa lēmumu · atkarības: Privātuma politika, piekrišanas · ietver dalībnieku novērošanu un pēcnodarbības izvērtēšanu · atgriezties tikai, kad to prasa attīstība un lietošana · pirms izstrādes atsevišķi izvērtēt privātumu, datu aizsardzību, dalībnieku informēšanu, piekļuves tiesības un glabāšanu, īpaši ar nepilngadīgajiem · līdz tam video neieraksta un serverī neglabā · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- NA13 [Atlikts] Gatavi aprīkojuma komplekti un lietotāju atbalsta sistēma · 2026-12-29 · Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Komplekti un atbalsts · prioritāte P3 · posms D · konkurenta piemērs: Mantis · saistītās prasības: Jauna; radniecīga: 12. posms · atkarības: 12. posms · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- NA14 [Atlikts] Specializētas VR un vairāku projekcijas ekrānu sistēmas (tikai izvērtēt) · 2026-12-29 · Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Izvērtējums · prioritāte P4 · posms D · konkurenta piemērs: VirTra, MILO · saistītās prasības: Jauna; radniecīgas: 05-07, 05-08 (projektors) · atkarības: Projektora pārbaude ar īstu aprīkojumu · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- NA15 [Atlikts] Organizāciju pārvaldība: vairāki vadītāji, administrators, grupas, piekļuves tiesības · 2026-12-29 · Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Lomas, tiesības, organizācijas pārskati · prioritāte P2 · posms C · konkurenta piemērs: MILO, RouteMaster principi · saistītās prasības: Papildina: 10-01 (organizāciju vietas un licences), 09-01 · atkarības: 04. un 10. posms · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- NA16 [Atlikts] Papildu valodas un starptautisks lietotāju atbalsts · 2026-12-29 · Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Jaunas valodas un atbalsts · prioritāte P3 · posms D · konkurenta piemērs: Starptautiskās platformas · saistītās prasības: Papildina: esošā LV un EN · atkarības: 12. posms · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- NA17 [Atlikts] Telefons kā specializēta mērķa ierīce: drošuma, iespējamības un saderības izpēte · 2026-12-29 · Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Izpēte · prioritāte P2 · posms D* · konkurenta piemērs: iDryfire Clip-N-Shoot · saistītās prasības: Jauna; radniecīgas: 03-01 (telefons kā kamera), 13. posms · atkarības: Ražotāja piederumi un dokumentācija · drošība: neparedzēt tiešu lāzera iedarbību uz neaizsargātu telefona kameras sensoru · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- NA18 [Atlikts] Trešo pušu elektronisko mērķu savietojamības izvērtējums · 2026-12-29 · Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Citu ražotāju ierīces · prioritāte P2 · posms D* · konkurenta piemērs: – · saistītās prasības: Papildina: 13-01 (savs Arduino mērķis) · atkarības: Ražotāju oficiālā dokumentācija un saskarnes · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- NA19 [Atlikts] Vienots ārējo ierīču un aprīkojuma reģistrs Studio · 2026-12-29 · Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Ārējo ierīču reģistrs tajā pašā Studio · prioritāte P2 · posms C* · konkurenta piemērs: – · saistītās prasības: Papildina: ST01 (aprīkojuma pārskats), 07-12 · atkarības: Studio nākamie soļi · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- NA20 [Atlikts] Atbalstīto ierīču, aprīkojuma un ražotāju saderības katalogs · 2026-12-29 · Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Katalogs ar pārbaudes statusu · prioritāte P2 · posms D* · konkurenta piemērs: – · saistītās prasības: Jauna; radniecīga: NA19 · atkarības: Praktiskas pārbaudes (11. posms) · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- NA21 [Atlikts] Ierīču savienojumu statusa un kļūdu pārskats · 2026-12-29 · Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Viens pārskats par visām ierīcēm · prioritāte P1 · posms B* · konkurenta piemērs: – · saistītās prasības: Papildina: 03-01–03-03 (savienojumu statusi jau ir savās vietās), ST01 · atkarības: Vispirms inventarizēt esošos statusus (F01) · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- NA22 [Atlikts] DRYRAY aparatūras un programmatūras ekosistēmas ilgtermiņa koncepcija · 2026-12-29 · Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Modulāra ekosistēma, nepiesaistīta vienam ražotājam · prioritāte P3 · posms D* · konkurenta piemērs: – · saistītās prasības: Papildina: produkta aprakstu (atsevišķs dzinējs, sensoru notikumi) · atkarības: – · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- NA23 [Atlikts] Ārējo sensoru un trigeru integrācijas perspektīva (mēlītes nospiediens, pārlādēšana, magazīnas maiņa, citas fiziskas darbības) · 2026-12-29 · Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Sensoru, kas uztver lietotāja darbības, savietojamības izvērtējums; 13. posmā ir tikai sensoru mērķi · prioritāte P3 (Jānis 29.12.) · posms D* · konkurenta piemērs: – · saistītās prasības: Jauna; radniecīgas: 13. posms (13-01), NA19, NA20, NA22 · atkarības: 13. posms; NA19 un NA20 (reģistrs, saderība) · tikai koncepcija: tehnisko realizāciju un vērtēšanas algoritmus neizstrādā · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- NA24 [Atlikts] Sadarbība ar specializētā aprīkojuma un sensoru ražotājiem (izpētes piemēri: Mantis, iDryfire, Laser Ammo un citi) · 2026-12-29 · Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Sadarbības iespēju izpēte; neviens partneris vai savietojamība nav apstiprināta · prioritāte P3 · posms D* · piemēri: – · saistītās prasības: Jauna; radniecīgas: NA18, NA20, NA23 · atkarības un nākotnes lēmumi: Īpašnieka atļauja saziņai · ar ražotājiem bez tavas atļaujas nesazinās · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- NA25 [Atlikts] Oficiālo API, SDK un datu apmaiņas iespēju izvērtēšana · 2026-12-29 · Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Atļautie datu formāti, imports un eksports, integrāciju licences un lietošanas noteikumi · prioritāte P3 · posms D* · piemēri: – · saistītās prasības: Papildina: NA18; ST12 (savs formāts) · atkarības un nākotnes lēmumi: Ražotāju atļaujas un dokumentācija · ar ražotājiem bez tavas atļaujas nesazinās · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- NA26 [Atlikts] Partnerību, kopīgu produktu un licencēšanas modeļu izpēte · 2026-12-29 · Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Sadarbības un komerciālie modeļi · prioritāte P3 · posms D* · piemēri: – · saistītās prasības: Jauna; radniecīga: 10-01 (lietotāju licences, cits mērķis) · atkarības un nākotnes lēmumi: NA24; juridiskā pārbaude (12-02); Jāņa apstiprinājums jebkādām saistībām · ar ražotājiem bez tavas atļaujas nesazinās · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- NA27 [Atlikts] Saderības un partnerību pārvaldības koncepcija · 2026-12-29 · Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Partneru un sadarbības statuss, licencēšanas nosacījumi vienā uzskaitē · prioritāte P3 · posms D* · piemēri: – · saistītās prasības: Papildina: NA19, NA20 · atkarības un nākotnes lēmumi: NA19, NA20; dublējošu sistēmu neveido · ar ražotājiem bez tavas atļaujas nesazinās · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+
 ## Versiju vēsture
 
-- 0.66.0 · 2026-12-29 · Loga pogas ar nosaukumiem šaurā logā, mērķu pogas 4 rindā, platāki paneļi, mērķis pārliekams uz citu logu · Claude · commit b4a7c62 · https://github.com/cadet-tools/DrayRay/pull/40 · pārbaudes: CI notiek (imitācija) · Zarā, nav testa vidē · aprobācija: Nav pierakstīta · nav publicēta
+- 0.71.0 · 2026-12-29 · Rezultāti pa mērķiem, 5–8 pozīcijas, dažādas kameras, papildu kamera ar diviem mērķiem, telefona kameras izvēle · Claude · commit 3f36021 · https://github.com/cadet-tools/DrayRay/pull/40 · pārbaudes: Automātiski pārbaudīta (imitācija) · Zarā, nav testa vidē · aprobācija: Nav pierakstīta · nav publicēta
+- 0.69.0 · 2026-12-29 · Vadības lapas lodziņš dalībnieka logā; vairākas lapas ar darbības apgabalu · Claude · commit 571b378 · https://github.com/cadet-tools/DrayRay/pull/34 · pārbaudes: GitHub pilnais komplekts izturēts (imitācija) · Testa vidē (kopā ar 0.69.0) · aprobācija: Nav pārbaudīts · nav publicēta
+- 0.67.1 · 2026-12-29 · Trāpījums pa vadības lapu neskaitās; tveršanas lauks to apiet · Claude · commit f987b12 · https://github.com/cadet-tools/DrayRay/pull/34 · pārbaudes: GitHub pilnais komplekts izturēts (imitācija) · Testa vidē (kopā ar 0.69.0) · aprobācija: Nav pārbaudīts · nav publicēta
+- 0.67.0 · 2026-12-29 · Dalībnieka noņemšana no pozīcijas, logu rokturi vadītājam · Claude · commit ac767e5 · https://github.com/cadet-tools/DrayRay/pull/34 · pārbaudes: GitHub pilnais komplekts izturēts (imitācija) · Testa vidē (kopā ar 0.69.0) · aprobācija: Nav pārbaudīts · nav publicēta
+- 0.66.2 · 2026-12-29 · Poga „Netvert ap” loga augšā · Claude · commit e325d7c · https://github.com/cadet-tools/DrayRay/pull/34 · pārbaudes: GitHub pilnais komplekts izturēts (imitācija) · Testa vidē (kopā ar 0.69.0) · aprobācija: Nav pārbaudīts · nav publicēta
+- 0.66.1 · 2026-12-29 · Atskaite sākas, kad rāda „Mērķis nav redzams”; bez mērķiem lauki atgriežas pilni · Claude · commit 9c380a5 · https://github.com/cadet-tools/DrayRay/pull/34 · pārbaudes: GitHub pilnais komplekts izturēts (imitācija) · Testa vidē (kopā ar 0.66.1) · aprobācija: Nav pārbaudīts · nav publicēta
+- 0.66.0 · 2026-12-29 · Loga pogas ar nosaukumiem šaurā logā, mērķu pogas 4 rindā, platāki paneļi, mērķis pārliekams uz citu logu · Claude · commit 9c380a5 · https://github.com/cadet-tools/DrayRay/pull/34 · pārbaudes: GitHub pilnais komplekts izturēts (imitācija) · Testa vidē (kopā ar 0.66.1) · aprobācija: Nav pārbaudīts · nav publicēta
 - 0.65.0 · 2026-12-29 · Tveršanas lauks pēc atskaites, kad blakus mērķi neredz · Claude · commit a3db373 · https://github.com/cadet-tools/DrayRay/pull/34 · pārbaudes: GitHub pilnais komplekts izturēts (imitācija) · Testa vidē · aprobācija: Nav pārbaudīts · nav publicēta
 - 0.64.0 · 2026-12-29 · Vairākas kameras vienam dalībniekam vadītāja nodarbībā · Claude · commit afa4751 · https://github.com/cadet-tools/DrayRay/pull/40 · pārbaudes: GitHub pilnais komplekts izturēts (imitētas kameras) · Testa vidē iekļauta 0.65.0 · aprobācija: Nav pārbaudīts · nav publicēta
 - 0.62.1 · 2026-12-29 · Vadītāja logos dalībnieka vārds nav apgriezts · Claude · commit ce565f6 · https://github.com/cadet-tools/DrayRay/pull/40 · pārbaudes: Īsā pārbaude izturēta [sikums] · Testa vidē iekļauta 0.64.0 · aprobācija: Pārbaudāms 0.64.0 aprobācijā (1. punkts) · nav publicēta
@@ -695,6 +814,12 @@ Pašlaik nekas.
 
 ## Kas noticis
 
+- 2026-12-29: Pierakstīti NA23–NA27 nākotnes priekšlikumi (izstrāde nav apstiprināta)
+- 2026-12-29: Pierakstīti 22 nākotnes priekšlikumi NA01–NA22 (izstrāde nav apstiprināta)
+- 2026-12-29: Testa vidē 0.69.0 (ar 0.66.2–0.67.1)
+- 2026-12-29: 0.71.0 uzbūvēta zarā (imitācija), nav testa vidē
+- 2026-12-29: Jauns uzdevums F01–F10; apstiprinātas 1–8 pozīcijas; 0.66.2–0.69.0 zarā, gaida testa vidi
+- 2026-12-29: Testa vidē 0.66.0 un 0.66.1; aprobācijas punkti AP-39 līdz AP-47
 - 2026-12-29: DRYRAY CONTROL 1.4.0: aprobācijā sadaļa «Piezīmes no Claude saziņas» ar visām sarunā teiktajām piezīmēm
 - 2026-12-29: DRYRAY CONTROL 1.3.0: kļūdas var atzīmēt tieši uz pievienotā attēla
 - 2026-12-29: Tavs lēmums: aprobācijai pietiek ar CONTROL; atsevišķus dokumentus vairs neveido
