@@ -12,7 +12,7 @@ Viens posms ir viens PR. Katrs beidzas ar versiju, ko Jānis var izmēģināt. V
 
 ## Secība un statuss
 
-**Stāvoklis 29.12.2026.** Publiskajā vidē un `main` ir **0.49.3** (īsta kamera). Testa vidē ir **0.72.0** (PR 34, nav apvienots; gaida Jāņa aprobāciju). Pašreizējie lielie darbi: F01–F10, 1–8 pozīcijas, Studio ST01–ST16 ([nodošana](HANDOFF.md), [Zari un PR](#zari-un-pr)).
+**Stāvoklis 29.12.2026.** Publiskajā vidē un `main` ir **0.49.3** (īsta kamera). Testa vidē ir **0.74.0** (PR 34, nav apvienots; gaida Jāņa aprobāciju). Pašreizējie lielie darbi: F01–F10, 1–8 pozīcijas, Studio ST01–ST16 ([nodošana](HANDOFF.md), [Zari un PR](#zari-un-pr)).
 
 Rindas ir izpildes secībā, ne numuru secībā; posmu numurus un uzdevumu failus nepārdēvē.
 
@@ -199,7 +199,7 @@ Darbu sadalījums ir spēkā tikai šai aprobācijai. Jānis turpmāk izvēlas a
 
 ### Iepriekšējais audits
 
-**26.12.2026 · Codex dizaina audits, 0.46.0 sagatavota vietējai apskatei.** [Nodošana un pārbaudes](HANDOFF.md#7-codex-rezultāts). No V0.45.0 nodošanas zara pārskatīt visus [skatus](DRYRAY_EKRANI.md), sakārtot tikai izkārtojumu, nostiprināt [kopīgo stilu lietošanu](DRYRAY_DIZAINS.md) un pirms izvietošanas veikt [vizuālās un funkcionālās pārbaudes](DRYRAY_TEST_PLAN.md). Saglabāt 25.12. un 26.12. reģistru numerāciju, tekstus un statusus. B06, B09 un praktiskā aprobācija paliek atvērti. Atļauts publicēt darba zarā `codex/dizaina-audits`. PR un vienīgās testa vides atjaunošanu Jānis apstiprina atsevišķi. Atjaunošanas punktu veidot tikai pēc dizaina apstiprināšanas.
+**26.12.2026 · Codex dizaina audits, 0.46.0 sagatavota vietējai apskatei.** [Nodošana un pārbaudes](arhivs/HANDOFF_vesture_lidz_0.49.md#7-codex-rezultāts). No V0.45.0 nodošanas zara pārskatīt visus [skatus](DRYRAY_EKRANI.md), sakārtot tikai izkārtojumu, nostiprināt [kopīgo stilu lietošanu](DRYRAY_DIZAINS.md) un pirms izvietošanas veikt [vizuālās un funkcionālās pārbaudes](DRYRAY_TEST_PLAN.md). Saglabāt 25.12. un 26.12. reģistru numerāciju, tekstus un statusus. B06, B09 un praktiskā aprobācija paliek atvērti. Atļauts publicēt darba zarā `codex/dizaina-audits`. PR un vienīgās testa vides atjaunošanu Jānis apstiprina atsevišķi. Atjaunošanas punktu veidot tikai pēc dizaina apstiprināšanas.
 
 Jāņa prasības vienuviet, lai nekas nepazūd. Agrākās pamatprasības (zīmols, konti, licences, trases, Studio, drošība) ir [produktā](DRYRAY_PRODUKTS.md), [lēmumos](DRYRAY_DECISIONS.md) un posmu uzdevumos. Stāvokļi pārbaudīti **2026-12-28**. PR 32 un 33 saturs ir publicēts (0.49.2); publicēšana nav fiziska pārbaude. Jaunu prasību pieraksta šeit, un stāvokli maina, kad mainās.
 
@@ -438,7 +438,7 @@ Stāvoklis 29.12.2026. Zaru nosaukumi sākas ar `claude/project-thread-`. Zarus 
 
 | Zars | Versija | PR | Saturs | Stāvoklis |
 |---|---|---|---|---|
-| `r9jpnf` | 0.69.0 | 34 (melnraksts) | apvienotā testa versija: tveršana, kameras, vingrinājumi, Studio, projektors, „?” | testa vidē 0.72.0 |
+| `r9jpnf` | 0.74.0 | 34 (melnraksts) | apvienotā testa versija: tveršana, kameras, vingrinājumi, Studio, projektors, „?” | testa vidē 0.74.0 |
 | `km70vw` | 0.71.0 | 40 | vairākas kameras vadītājam, F01–F10, 8 pozīcijas | testa vidē (0.71.0) |
 | `pm6k14` | – | – | Studio scenāriju bibliotēka | testa vidē vēl nav |
 | `9p6pwo` | 0.74.0 | – | DRYRAY ceļvedis, interaktīvs | testa vidē (0.74.0), gaida aprobāciju |

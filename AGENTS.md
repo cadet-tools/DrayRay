@@ -2,6 +2,8 @@
 
 Šis ir vienīgais projekta noteikumu fails. `CLAUDE.md` tikai atsaucas uz to, lai visi aģenti ievēro vienas prasības.
 
+**Ja pārņem darbu vai esi šeit pirmo reizi: [docs/SAKT_SEIT.md](docs/SAKT_SEIT.md).**
+
 Pašreizējais stāvoklis, zari un kurš drīkst ko darīt: **[docs/HANDOFF.md](docs/HANDOFF.md)**. Izlasi to pirms jebkuras izmaiņas.
 
 **Projekta vadības panelis DRYRAY CONTROL:** [control/README.md](control/README.md) (atsevišķa izvietošana, viens datu avots `progress/data.json`).
@@ -22,7 +24,7 @@ Pašreizējais stāvoklis, zari un kurš drīkst ko darīt: **[docs/HANDOFF.md](
 
 ## Dokumenti
 
-Lasi šādā secībā: [produkts](docs/DRYRAY_PRODUKTS.md), [plāns](docs/DRYRAY_PLANS.md), kārtējā posma uzdevums mapē `docs/uzdevumi/`.
+Lasi šādā secībā: [pārņemšana](docs/SAKT_SEIT.md), [produkts](docs/DRYRAY_PRODUKTS.md), [plāns](docs/DRYRAY_PLANS.md), kārtējā posma uzdevums mapē `docs/uzdevumi/`.
 
 Ja dokumenti ir pretrunā: jaunākais Jāņa lēmums, tad `DRYRAY_PRODUKTS.md`, tad posma uzdevums. Mapē `docs/arhivs/` esošais nav spēkā.
 
@@ -49,6 +51,19 @@ Ja dokumenti ir pretrunā: jaunākais Jāņa lēmums, tad `DRYRAY_PRODUKTS.md`, 
 - Testa vide ir viena un atjaunojas ar katru PR: pirms PR atvēršanas vai papildināšanas saskaņo, vai tur netiek pārbaudīta cita versija.
 - Ārējus kontus un maksas pakalpojumus neizveido. Slepenas atslēgas repozitorijā neliek.
 - Lietojuma limits nedrīkst pazaudēt darbu: darbu bieži saglabā (commit un push savā zarā; `[skip ci]`, ja testa vidi nedrīkst atjaunot) un pieraksta, kas izdarīts un kas vēl jādara. Ja limits beidzas, saglabā visu nepabeigto un turpina no šī pieraksta, līdzko limits atjaunojas.
+
+## Jāņa pastāvīgie darba noteikumi
+
+- Jānim raksta latviski, īsi un skaidri; projekta dokumenti latviski.
+- Jānim uzreiz pasaka (sarunā, ne tikai dokumentā vai panelī): pabeigts darbs, jauna testa vai publiskā versija, apturēts darbs un iemesls, tehnisks šķērslis, vajadzīgs lēmums, beidzies lietojuma limits. Ziņas nekrāj.
+- Vienmēr atsevišķi nosauc: uzbūvēts, automātiski pārbaudīts (imitācija), testa vidē, publicēts, Jāņa praktiski apstiprināts. Imitētu pārbaudi nekad nesauc par fizisku.
+- Ikdienas tehniskos lēmumus pieņem aģents. Jānim jautā par koncepcijas maiņu, izmaksām, ārēja pakalpojuma iestatīšanu, fizisku pārbaudi un neatgriezeniskiem soļiem. Pieņemtu lēmumu otrreiz nejautā ([lēmumi](docs/DRYRAY_DECISIONS.md)).
+- Testa vidi atjauno, `main` apvieno un publicē tikai pēc Jāņa vārda par konkrēto darbu.
+- Pārņem esošo, praktiski pārbaudīto darbu; no nulles nepārraksta. Lietotāja datus un vēsturi klusi nepazaudē; mākslīgus lietotāja ierobežojumus un maksas pakalpojumus nepievieno bez Jāņa. Force push tikai ar atļauju.
+- Pirms versiju nodod Jānim, vizuāli apskata visus ekrānus telefonā un datorā.
+- Viss, uz ko var spiest, izskatās pēc pogas.
+- Jāņa atsūtītās skices un citu rīku attēli ir tikai paraugs: tos, to nosaukumus un logotipus programmā neliek; zīmē savu.
+- Jāņa paša punktu saraksts ir noteicošais; cita AI pārstrādāts teksts to tikai papildina.
 
 ## Pēc katra notikuma (obligāti, Jāņa prasība 28.12.2026.)
 

@@ -8,9 +8,9 @@ Autors: Jānis Eglis. © 2025–2026 Jānis Eglis. Visas tiesības aizsargātas.
 
 **Aktīvā versija: 0.74.0 (interaktīvs ceļvedis)**, mape [`app/`](app/). Tā balstās uz D3, ko Jānis 2026-12-22 apstiprināja par pamatversiju. Izstrāde notiek tikai šajā mapē; `legacy/` ir nemainīts atsauces materiāls.
 
-**Darba nodošana:** [docs/HANDOFF.md](docs/HANDOFF.md). Noteikumi aģentiem: [AGENTS.md](AGENTS.md).
+**Pārņem darbu (cilvēks vai AI): sāc ar [docs/SAKT_SEIT.md](docs/SAKT_SEIT.md).** Stāvoklis: [docs/HANDOFF.md](docs/HANDOFF.md). Noteikumi aģentiem: [AGENTS.md](AGENTS.md).
 
-**Stāvoklis (2026-12-28):** publiskajā vidē ir 0.49.3 (īsta kamera); testa vidē aprobāciju gaida 0.52.0. Kur ir katrs modulis, rāda [plāns](docs/DRYRAY_PLANS.md#zari-un-pr). Lāzera treniņā trāpījumu reģistrācijas kļūdas K1–K6 vēl nav labotas, un **fiziskā simulatora gatavība nav apstiprināta**: testi notiek ar imitētu kameru un pārlūka emulāciju. Viss atliktais ir [neatrisināto jautājumu sarakstā](docs/DRYRAY_NEATRISINATIE.md).
+**Stāvoklis (2026-12-29):** publiskajā vidē ir 0.49.3 (īsta kamera); testa vidē aprobāciju gaida 0.74.0. Kur ir katrs modulis, rāda [plāns](docs/DRYRAY_PLANS.md#zari-un-pr). Lāzera treniņā trāpījumu reģistrācijas kļūdas K1–K6 vēl nav labotas, un **fiziskā simulatora gatavība nav apstiprināta**: testi notiek ar imitētu kameru un pārlūka emulāciju. Viss atliktais ir [neatrisināto jautājumu sarakstā](docs/DRYRAY_NEATRISINATIE.md).
 
 ![Individuālā sākumlapa](docs/ekranuznemumi/0.20_sakums_individuali.jpg)
 
