@@ -83,6 +83,7 @@ export class Shooter {
     this.onRetryCamera = onRetryCamera;  // „Atjaunot kameru”
     this.blockedBy = () => null;         // nodarbībā: kāpēc šai pozīcijai sēriju sākt nedrīkst
     this.halted = false;                 // „Pārtraukt”: sēriju var turpināt vai pabeigt
+    this.controlAreas = () => []; // vadības lapas vietas kadrā (kamera -> četrstūri); piešķir sesija
     this.neighbours = neighbours;        // visi sesijas dalībnieki (zonu dalīšanai vienā kamerā)
     this._pausedAt = null;
     this._resultKey = '';                // kas jau uzzīmēts rezultātu skatā
@@ -1177,6 +1178,7 @@ export class Shooter {
     }
     if (event?.type === 'hit') {
       if (this._otherLaser(frame, event, on?.Hinv || geometry.Hinv)) return;
+      if (this._onControl(on?.Hinv || geometry.Hinv, event.u, event.v)) return;
       if (on ? this._falseHit(event.u, event.v, on.Hinv, on.ids) : this._falseHit(event.u, event.v)) return;
       const at = !on && geometry.zone && applyHomography(geometry.Hinv, event.u, event.v);
       const target = this.extras.length ? (on ? on.index : this.targetIndex) + 1 : undefined;
@@ -1187,6 +1189,12 @@ export class Shooter {
   }
 
   // Mērķi ar savu kameru: katrai kamerai savs kadrs un savs „punkts vēl deg”. Šāvieni krājas tajā pašā sērijā.
+  // Šāviens pa vadības lapu to darbina un dalībniekam neskaitās.
+  _onControl(Hinv, u, v, camera = this.camera) {
+    const at = applyHomography(Hinv, u, v);
+    return this.controlAreas(camera).some((area) => inside(area, at.x, at.y));
+  }
+
   _processOtherCameras() {
     const now = performance.now();
     const prep = this.state === STATE.ARMED;
@@ -1197,7 +1205,7 @@ export class Shooter {
       const tracing = now <= this._traceWindowUntil && this._traceTarget === x.index + 1;
       const event = x.engine.process(frame, { H: x.H, Hinv: x.Hinv, aspect: this._aspect }, now, tracing);
       if (event?.type === 'hit') {
-        if (!this._falseHit(event.u, event.v, x.Hinv, x.ids, x.camera) && !this._otherLaser(frame, event, x.Hinv, x.camera)) this._registerShot(event.u, event.v, now, prep, false, x.index + 1);
+        if (!this._onControl(x.Hinv, event.u, event.v, x.camera) && !this._falseHit(event.u, event.v, x.Hinv, x.ids, x.camera) && !this._otherLaser(frame, event, x.Hinv, x.camera)) this._registerShot(event.u, event.v, now, prep, false, x.index + 1);
       } else if (event?.type === 'trace' && tracing) this._appendTrace(event.u, event.v, now);
       // Pēdējais šāviens beidz sēriju: pārējās kameras vairs neskaita.
       if (this.state !== STATE.LIVE && this.state !== STATE.ARMED) return;
@@ -1989,7 +1997,7 @@ export class Shooter {
       ctx.restore();
     }
 
-    if (this.H && this.captureAround) { this._drawZone(ctx); this._drawZoneWait(ctx); }
+    if (this.H && this.captureAround) { this._drawZone(ctx); this._drawControlCut(ctx); this._drawZoneWait(ctx); }
     if (this.H && !this.targetProblem) this._drawTargetOverlay(ctx);
     if (this.H && this.targetProblem) this._drawStaleTarget(ctx);
     this._drawExtraTargets(ctx);
@@ -2048,6 +2056,28 @@ export class Shooter {
     ctx.beginPath();
     this._path(ctx, shape);
     ctx.stroke();
+    ctx.restore();
+  }
+
+  // Tveršanas lauks apiet vadības lapu.
+  _drawControlCut(ctx) {
+    const areas = this.controlAreas(this.camera);
+    if (!areas.length) return;
+    const d = this.viewDst;
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(d.x, d.y, d.w, d.h);
+    ctx.clip();
+    ctx.fillStyle = 'rgba(0,0,0,.45)';
+    ctx.strokeStyle = this._accentRGBA(0.9);
+    ctx.lineWidth = 2;
+    ctx.setLineDash([6, 6]);
+    for (const area of areas) {
+      ctx.beginPath();
+      this._path(ctx, area);
+      ctx.fill();
+      ctx.stroke();
+    }
     ctx.restore();
   }
 

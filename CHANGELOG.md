@@ -2,6 +2,10 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
+## [0.67.1] – 2026-12-29
+
+- Trāpījums pa redzamu vadības lapu dalībniekam vairs neskaitās; tveršanas lauks to apiet.
+
 ## [0.67.0] – 2026-12-29
 
 - Vadītājs var noņemt dalībnieku, kas tālāk nepiedalās: poga „Noņemt, tālāk nepiedalās” uz loga joslas un pozīciju sarakstā, ar apstiprinājumu. Dalībnieka telefons rāda to pašu, ko visu izpildījušam.

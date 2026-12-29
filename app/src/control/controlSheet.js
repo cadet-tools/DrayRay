@@ -8,6 +8,8 @@ import { sheetById } from '../targets/catalog.js';
 
 export const PAUSE_MS = 2500;  // pēc darbības tik ilgi nākamo neizpilda
 const MOVE_LIMIT = 0.03;       // lielāka nobīde (daļa no lapas platuma): lapa vai kamera kustas
+const KEEP_MS = 3000;          // tik ilgi vietu atceras, ja kodus īsi aizsedz (lāzera punkts, roka)
+const PAD = 0.06;              // rezerve ap lapu (daļa no lapas platuma)
 const ZONES = sheetById('control').zones;
 
 export const controlZone = (u, v) => ZONES.find((z) => u >= z.x && u <= z.x + z.w && v >= z.y && v <= z.y + z.h)?.id || null;
@@ -17,6 +19,12 @@ export class ControlWatch {
   constructor(settings, { onAction, onFound }) {
     Object.assign(this, { settings, onAction, onFound, found: false, lastAction: -1e9 });
     this.cameras = new Map();
+  }
+
+  // Kadra daļas (četrstūri, koordinātes 0..1), kur šajā kamerā ir vadības lapa: tur šāviens pieder lapai, ne dalībniekam.
+  areas(camera, now = performance.now()) {
+    const state = this.cameras.get(camera);
+    return state?.area && now - state.seen <= KEEP_MS ? [state.area] : [];
   }
 
   update(camera, now = performance.now()) {
@@ -33,6 +41,8 @@ export class ControlWatch {
       return Math.hypot(a.x - b.x, a.y - b.y) > MOVE_LIMIT * Math.hypot(edge.x - other.x, edge.y - other.y);
     })();
     state.Hinv = cal.Hinv;
+    state.seen = now;
+    state.area = [[-PAD, -PAD], [1 + PAD, -PAD], [1 + PAD, aspect + PAD], [-PAD, aspect + PAD]].map(([u, v]) => applyHomography(cal.Hinv, u, v));
     if (moved) {
       state.engine.reset();
       state.engine.resetBackground();

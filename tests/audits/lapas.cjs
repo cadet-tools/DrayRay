@@ -117,6 +117,7 @@ const G = {
     await p.goto(url('#/iestatijumi')); await L.enter(p);
     await p.waitForFunction(() => window.cv && window.cv.Mat, null, { timeout: 40000 });
     await p.evaluate(([t, u]) => window.__sim.load([t, u], [{ x: 200, y: 60, w: 400 }, { x: 760, y: 120, w: 340 }]), [L.sheets[0], control]);
+    await p.evaluate(() => document.querySelector('#aroundSet [data-around=on]').click());
     await p.evaluate(() => document.querySelector('#shooterChooser [data-n="1"]').click());
     await L.start(p);
     const phase = (re) => p.waitForFunction((r) => new RegExp(r).test(document.querySelector('.phase')?.textContent || ''), re, { timeout: 15000 });
@@ -145,6 +146,18 @@ const G = {
     await press(148, 150);
     await phase('^Gatavs');
     ok('šāviens pa „NOTĪRĪT” notīra', true);
+    // Ar „tvert ap mērķi” šāviens pa vadības lapu dalībniekam neskaitās, blakus tai skaitās.
+    await p.click('#startAllBtn');
+    await phase('Šauj');
+    const text = () => p.$eval('.shooter .phase', (e) => e.textContent);
+    await p.waitForTimeout(1500);
+    const before = await text();
+    await p.evaluate(() => window.__sim.shot(1, 105, 280, 200, 5, '#ff2a2a'));
+    const onSheet = await text();
+    ok('šāviens pa vadības lapu dalībniekam neskaitās', onSheet === before, `${before} -> ${onSheet}`);
+    await p.evaluate(() => window.__sim.shot(0, -60, 150, 200, 5, '#ff2a2a'));
+    await p.waitForTimeout(600);
+    ok('šāviens garām blakus mērķim skaitās', (await text()) !== before, await text());
     await p.screenshot({ path: `${__dirname}/shots/merki-vadiba.png` });
     noErrors(p);
   }

@@ -394,6 +394,7 @@ export class Session {
       shooter.targetOwner = (index) => this.shooters.find((s) => s !== shooter && s.holds(index)) || null;
       for (const type of ['pointerdown', 'focus']) shooter.targetSelect.addEventListener(type, () => this._markTargets());
       shooter.sharesArea = () => this._sharesArea(shooter);
+      shooter.controlAreas = (camera) => this.control?.areas(camera) || [];
       const mode = this.setup.windowModes?.[i];
       if (mode && mode !== shooter.mode) shooter.toggleMode();
       shooter.cameraChoice = {
