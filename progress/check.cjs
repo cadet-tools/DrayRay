@@ -28,9 +28,9 @@ function validate(data, previous) {
     if ((i.st === 'pub' || i.st === 'stable') && !(i.facts || {}).pub) bad.push(`${i.id}: «publicēts» bez publicēšanas fakta`);
   }
   const ids = new Set(items.map((i) => i.id));
-  // Katrai testa versijai kopš 0.61.0 vajag aprobācijas tabulu (Jāņa prasība 28.12.2026.).
+  // Katrai testa versijai kopš 0.61.0 vajag aprobācijas punktus panelī (Jāņa lēmums 29.12.2026.).
   const test = (data.versions || {}).test || '';
-  if (test.localeCompare('0.61.0', undefined, { numeric: true }) >= 0 && !data.approvals.some((a) => a.ver === test && /^https:\/\//.test(a.table || ''))) bad.push(`testa versijai ${test} nav aprobācijas tabulas saites (approvals[].table)`);
+  if (test.localeCompare('0.61.0', undefined, { numeric: true }) >= 0 && !data.approvals.some((a) => a.ver === test && a.checks.length)) bad.push(`testa versijai ${test} nav aprobācijas punktu (approvals[])`);
   for (const a of data.approvals) {
     for (const x of a.items) if (!ids.has(x)) bad.push(`${a.id}: nav punkta ${x}`);
     for (const c of a.checks) if (!RESULT[c.result]) bad.push(`${a.id}: nezināms rezultāts ${c.result}`);

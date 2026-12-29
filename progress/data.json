@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T06:08:00Z",
+ "updated": "2026-12-29T06:10:00Z",
  "versions": {
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
@@ -2633,6 +2633,10 @@
  "log": [
   [
    "2026-12-29",
+   "Tavs lēmums: aprobācijai pietiek ar CONTROL; atsevišķus dokumentus vairs neveido"
+  ],
+  [
+   "2026-12-29",
    "0.66.0 zarā (CI notiek); 0.67.0 pierakstītas jaunas prasības par kamerām un dalībnieka noņemšanu"
   ],
   [
@@ -2733,8 +2737,7 @@
   ]
  ],
  "decide": [
-  "Atlikts: Cenas, licences veids, juridiskā persona un rekvizīti",
-  "Vai turpmāk pietiek ar aprobācijas uzskaiti CONTROL panelī, bez atsevišķa dokumenta katrai versijai?"
+  "Atlikts: Cenas, licences veids, juridiskā persona un rekvizīti"
  ],
  "queue": [],
  "deploy": [
@@ -3213,11 +3216,11 @@
    "q": "Vai turpmāk pietiek ar aprobācijas uzskaiti CONTROL panelī, bez atsevišķa dokumenta katrai versijai?",
    "why": "Atzīmē panelī, un dokumenta tabula dublē to pašu",
    "prio": "zema",
-   "impact": "0.65.0 dokumenta nav; progresa lapa saista uz paneli",
+   "impact": "Atsevišķus aprobācijas dokumentus vairs neveido",
    "blocking": false,
    "later": false,
-   "answer": "",
-   "date": ""
+   "answer": "Pietiek ar CONTROL",
+   "date": "2026-12-29"
   }
  ],
  "approvals": [
@@ -3267,8 +3270,7 @@
      "note": ""
     }
    ],
-   "table": "https://dryray-control.cadet-latvia.workers.dev/#aprobacija",
-   "tableNote": "Atzīmē šeit, panelī; atsevišķa dokumenta šai versijai nav."
+   "table": ""
   },
   {
    "id": "A5",
@@ -4310,7 +4312,7 @@
    "env": "Testa vidē",
    "approbation": "Nav pārbaudīts",
    "published": false,
-   "table": "https://dryray-control.cadet-latvia.workers.dev/#aprobacija",
+   "table": "",
    "tests": [
     {
      "type": "Pilnais komplekts, imitēta kamera",
@@ -5375,6 +5377,7 @@
   "2026-12-29T00:05:00Z#cd8387",
   "2026-12-29T05:36:00Z#e6906e",
   "2026-12-29T06:06:00Z#c35a5a",
-  "2026-12-29T06:08:00Z#d20246"
+  "2026-12-29T06:08:00Z#d20246",
+  "2026-12-29T06:10:00Z#387864"
  ]
 }

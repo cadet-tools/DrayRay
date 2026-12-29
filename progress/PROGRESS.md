@@ -1,6 +1,6 @@
 # DRYRAY progress un plāns
 
-Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-29T06:08:00Z.
+Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-29T06:10:00Z.
 
 Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.65.0 (tveršanas lauka atskaite un 0.64.0 kameras; gaida tavu pārbaudi). Izvietošanā: nekas.
 
@@ -17,7 +17,6 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 ## Gaida Jāņa lēmumu
 
 - L1 · Cenas, licences veids, juridiskā persona un rekvizīti · prioritāte zema · nebloķē · apzināti atlikts · Vajag pirms pārdošanas (10. un 12. posms) · Pašreizējos darbus neietekmē
-- L12 · Vai turpmāk pietiek ar aprobācijas uzskaiti CONTROL panelī, bez atsevišķa dokumenta katrai versijai? · prioritāte zema · nebloķē · Atzīmē panelī, un dokumenta tabula dublē to pašu · 0.65.0 dokumenta nav; progresa lapa saista uz paneli
 
 ## Lēmumu vēsture
 
@@ -31,6 +30,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 - L9 · 2026-12-28 · Vai likt testa vidē visas gaidošās versijas? · atbilde: Liec visas
 - L10 · 2026-12-28 · Kur GitHub glabāt aprobācijas komentārus un attēlus? · atbilde: Atsevišķā privātā repozitorijā
 - L11 · 2026-12-29 · Vai ar nākamo testa versiju veco progresa lapas adresi pāradresēt uz DRYRAY CONTROL? · atbilde: Jā, ar nākamo testa versiju
+- L12 · 2026-12-29 · Vai turpmāk pietiek ar aprobācijas uzskaiti CONTROL panelī, bez atsevišķa dokumenta katrai versijai? · atbilde: Pietiek ar CONTROL
 
 ## Gaida uz testa vidi
 
@@ -77,7 +77,7 @@ Pašlaik nekas.
 - Atkārtotās pārbaudes: 0.64.0 punktus vari pārbaudīt šajā versijā; to rezultātus atzīmē pie 0.64.0
 - Kā pārbaudīt: Atver testa vidi, pārlādē, pārliecinies par versiju 0.65.0. Pārbaudīts tikai ar imitāciju.
 - Jāņa gala apstiprinājums: nav
-- Aprobācijas tabula: https://dryray-control.cadet-latvia.workers.dev/#aprobacija
+- Aprobācijas tabula: nav
 - Vienā kamerā blakus mērķi vairs neredz: pēc 10 s atskaites tveršanas lauks paņem arī tā daļu · Nav pārbaudīts
 - Mērķi atkal redz: pēc atskaites sadalījums atgriežas · Nav pārbaudīts
 - Atskaite un skaidrojums ir lauka vidū un parādās tikai šajā situācijā · Nav pārbaudīts
@@ -482,6 +482,7 @@ Pašlaik nekas.
 
 ## Kas noticis
 
+- 2026-12-29: Tavs lēmums: aprobācijai pietiek ar CONTROL; atsevišķus dokumentus vairs neveido
 - 2026-12-29: 0.66.0 zarā (CI notiek); 0.67.0 pierakstītas jaunas prasības par kamerām un dalībnieka noņemšanu
 - 2026-12-29: Testa vidē 0.65.0 (tveršanas lauka atskaite, iekļauta 0.64.0)
 - 2026-12-29: 0.64.0 piezīmes: loga pogas pa visu platumu un mērķu pogu izkārtojums panelī; maketi gaida tavu atbildi
