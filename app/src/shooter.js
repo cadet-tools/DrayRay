@@ -167,7 +167,6 @@ export class Shooter {
         </header>
         <div class="view-target">
           <canvas class="view" role="img"></canvas>
-          <canvas class="control-inset hidden" role="img" data-i18n-attr="title:control.inset;aria-label:control.inset"></canvas>
           <div class="lane-note hidden" role="status"></div>
           <button class="cam-retry hidden" type="button" data-i18n="cam.retry"></button>
           <div class="cam-loading hidden" aria-hidden="true"><span data-i18n="cam.waiting"></span><i></i></div>
@@ -2097,12 +2096,13 @@ export class Shooter {
 
   // Vadības lapa savā lodziņā: redzama arī tad, ja logā pietuvināts mērķis.
   _drawControlInset() {
-    const box = this.inset ||= this._bindControlInset();
     let camera = null, area = null;
     if (this.camera.ready) for (const c of this.cameras) { const [a] = this.controlAreas(c, this.index); if (a) { camera = c; area = a; break; } }
     const hidden = !area || !camera.video?.videoWidth;
-    if (box.classList.contains('hidden') !== hidden) box.classList.toggle('hidden', hidden);
+    if (this.inset && this.inset.classList.contains('hidden') !== hidden) this.inset.classList.toggle('hidden', hidden);
     if (hidden) return;
+    // Lodziņu izveido tikai tad, kad vadības lapa kadrā tiešām ir.
+    const box = this.inset ||= this._bindControlInset();
     const xs = area.map((p) => p.x), ys = area.map((p) => p.y);
     const clamp = (v) => Math.min(1, Math.max(0, v));
     const vw = camera.video.videoWidth, vh = camera.video.videoHeight;
@@ -2134,7 +2134,12 @@ export class Shooter {
   }
 
   _bindControlInset() {
-    const box = this.root.querySelector('.control-inset');
+    const box = document.createElement('canvas');
+    box.className = 'control-inset';
+    box.setAttribute('role', 'img');
+    putAttr(box, 'title', 'control.inset');
+    putAttr(box, 'aria-label', 'control.inset');
+    this.root.querySelector('.view-target').append(box);
     let from = null;
     box.addEventListener('pointerdown', (e) => {
       e.preventDefault();

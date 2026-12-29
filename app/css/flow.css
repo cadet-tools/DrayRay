@@ -151,7 +151,7 @@ div.ex-card.selected{border:3px solid var(--ink)}
 .wip-page h2{font-size:30px}
 .wip-page p{font-size:16px}
 
-/* ============================================================
+/* =====================================================
    TRENIŅA EKRĀNS: individuālais (starts, treniņš, rezultāts) un grupas
    ============================================================ */
 #app{grid-template:"bar" auto "status" auto "grid" minmax(0,1fr) "ctl" auto / minmax(0,1fr)}
@@ -1649,3 +1649,7 @@ dialog.lesson-zoom[open]{box-sizing:border-box;position:fixed;inset:0;margin:0;w
 .target-split{overflow-x:auto;margin-block:8px}
 .target-split tfoot :is(th,td){font-weight:700;color:var(--ink)}
 .hist-event > .target-split{padding-inline:10px}
+
+@media (max-width:1440px){#studioBtn span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+/* Šaurākā ekrānā augšējā joslā pogai nav vietas (josla pārlūztu); Studio atver no loga iestatījumiem. */
+@media (max-width:1340px){#studioBtn{display:none}}
