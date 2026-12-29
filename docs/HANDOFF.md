@@ -11,7 +11,7 @@ Lapa ir projekta vadības centrs: paralēlie darbi, rinda uz testa vidi, aprobā
 | Kas | Vērtība |
 |---|---|
 | `main` un publiskā vide | 0.49.3: 0.49.2 funkcijas ar īstu kameru (Jānis 28.12.) |
-| Testa vide | 0.66.1, zars `claude/project-thread-r9jpnf`, [PR 34](https://github.com/cadet-tools/DrayRay/pull/34), nav apvienots, gaida Jāņa aprobāciju |
+| Testa vide | 0.66.2, zars `claude/project-thread-r9jpnf`, [PR 34](https://github.com/cadet-tools/DrayRay/pull/34), nav apvienots, gaida Jāņa aprobāciju |
 | Kas tajā apvienots | tveršana ap mērķi un izslēgtie laukumi, tuvināšana, spoguļošana, lāzera krāsa, „?” skaidrojumi, vairākas kameras, vingrinājumi un mērķu bibliotēka, Studio, projektora mērķis |
 | Pārbaudīts tikai ar imitāciju | viss jaunais; vairākas īstas kameras, projektors un izdrukātas lapas nav pārbaudītas |
 | Nākamajā versijā | tveršanas lauks pēc 10 s atskaites paņem visu, kad blakus mērķi vairs neredz, un atpakaļ; slēdzis un laiks logā |
@@ -49,7 +49,7 @@ Testa vidē izvietota V0.46.1 (būve `613c416`; darba zara dokumentācijas pamat
 | Iepriekšējais atjaunošanas punkts | 0.44.0, commit `f67118e` |
 | Nodošanas zars (kods + šī dokumentācija) | `claude/project-thread-ti74ua`; no `759bc00` atšķiras tikai dokumenti |
 | `main` | `d6b5bc4` (programma 0.28.0) |
-| Testa vide | 0.66.1, https://dryray-tests.cadet-latvia.workers.dev (vajag frāzi, kas ir Jānim) |
+| Testa vide | 0.66.2, https://dryray-tests.cadet-latvia.workers.dev (vajag frāzi, kas ir Jānim) |
 | Publiskā vide | 0.28.0, https://dryray.cadet-latvia.workers.dev |
 | GitHub pārbaudes uz `759bc00` | testi, demonstrācija, testa vide, īstais starpnieks: izturētas |
 
