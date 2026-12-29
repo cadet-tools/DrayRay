@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T06:40:00Z",
+ "updated": "2026-12-29T07:00:00Z",
  "versions": {
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
@@ -5462,7 +5462,8 @@
   "2026-12-29T06:08:00Z#d20246",
   "2026-12-29T06:10:00Z#387864",
   "2026-12-29T06:12:00Z#9b4c32",
-  "2026-12-29T06:40:00Z#51cf74"
+  "2026-12-29T06:40:00Z#51cf74",
+  "2026-12-29T07:00:00Z#850792"
  ],
  "notes": [
   {
@@ -7088,6 +7089,22 @@
    "t": "Manus sarunā pateiktos punktus, arī vecos, ielikt aprobācijā ar parakstu „no Claude saziņas”",
    "st": "done",
    "e": "Šī sadaļa"
+  },
+  {
+   "id": "PZ-204",
+   "d": "12-29",
+   "g": "Kameras, tuvināšana un logu izkārtojums",
+   "t": "Praktiskā pārbaude 0.65.0: atskaite un lauka paplašināšanās, kad mērķis nav redzams, principā darbojas",
+   "st": "done",
+   "e": "0.65.0 testa vidē; tavs vārds sarunā 29.12."
+  },
+  {
+   "id": "PZ-205",
+   "d": "12-29",
+   "g": "Kameras, tuvināšana un logu izkārtojums",
+   "t": "Ja redz vienu robežkodu, atskaite nesākas; mērķim jāskaitās redzamam tikai no 3 kodiem",
+   "st": "open",
+   "e": "Labojums 0.66.1 top; vēl nav testa vidē"
   }
  ]
 }
