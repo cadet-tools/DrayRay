@@ -6,7 +6,7 @@
 
 Lapa ir projekta vadības centrs: paralēlie darbi, rinda uz testa vidi, aprobācija, kļūdu reģistrs, versiju vēsture, atjaunošanas punkti un gaidāmie lēmumi. Pirms darba pārņemšanas tur redzams, kurš aģents ko dara un kurā zarā; apstājoties (arī limita dēļ) pieraksta, no kuras vietas turpināt.
 
-**Stāvoklis 29.12.2026., ap 07:50 UTC** (šī sadaļa ir noteicošā; viss zem tās ir vēsture):
+**Stāvoklis 29.12.2026., ap 08:45 UTC** (šī sadaļa ir noteicošā; viss zem tās ir vēsture):
 
 | Kas | Vērtība |
 |---|---|

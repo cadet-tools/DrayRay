@@ -25,12 +25,12 @@ Rindas ir izpildes secībā, ne numuru secībā; posmu numurus un uzdevumu failu
 | 5 | 02 posma labojumi: kameras skats, saskarne, BOOT, kameras izvēle | 0.21.1–0.21.3, apvienots; posma saskarnes labojumi noslēgti (Jānis, 2026-12-24) |
 | 6 | Uztveršana un telefons: auto kalibrācija, mērķa kustība, sarkanais lāzers uz gaiša fona, telefona skati | 0.21.4–0.21.7, apvienots; fiziskās pārbaudes nav pabeigtas |
 | 7 | 04.a Sēriju vēsture ierīcē un šāvienu tabula (dalībnieku uzvarētājs, distance, „Pielāgojas…”) | 0.22.0–0.23.1, apvienots (arī grafiki, analīze, atskaņošana, vadītāja grupas, obligāts vārds un uzvārds) |
-| 8 | Trāpījumi ap mērķi (skat. zemāk) | Testa vidē (0.66.1), vadības lapu apiešana zarā (0.67.1); gaida Jāņa aprobāciju; nav publicēts |
+| 8 | Trāpījumi ap mērķi (skat. zemāk) | Testa vidē (0.69.0, ar vadības lapu apiešanu); gaida Jāņa aprobāciju; nav publicēts |
 | 9 | 03 [Savienojums starp ierīcēm](uzdevumi/03_savienojums.md), arī „Savienot ar datoru”, dalībnieka telefons un QR dalībnieku anketa | 03.a–03.e, [dalībnieka vide](uzdevumi/03_dalibnieka_vide.md), [nodarbības gaita](uzdevumi/03_nodarbibas_gaita.md), rezultātu ekrāns, apmācība un aprobāciju labojumi ir publicēti (0.49.2); 03.f (darbs bez interneta) nepabeigts atsevišķā zarā, nav steidzams |
 | 10 | 04 [Google konts un sinhronizācija](uzdevumi/04_google_progress.md) | Nav sākts (vajag Jāņa Google OAuth klientu) |
 | 11 | 05 [Vingrinājumi un dueļi](uzdevumi/05_vingrinajumi_duelji.md) | Testa vidē (0.57.0), gaida aprobāciju; vadītāja nodarbībā 0.72.0 (zarā) |
 | 12 | 06 [Trases un taktiskie uzdevumi](uzdevumi/06_trases.md) | Nav sākts |
-| 13 | 07 [DRYRAY Studio](uzdevumi/07_studio.md) | Mērķu druka testa vidē (0.60.0); vadības lapas (0.69.0) un scenāriju bibliotēka zaros; [ST01–ST16](uzdevumi/07_studio.md) |
+| 13 | 07 [DRYRAY Studio](uzdevumi/07_studio.md) | Mērķu druka testa vidē (0.60.0); un vadības lapas (0.69.0) testa vidē; scenāriju bibliotēka zarā; [ST01–ST16](uzdevumi/07_studio.md) |
 | 14 | 08 [Izaicinājumi un pamatkurss](uzdevumi/08_izaicinajumi_kurss.md) | Nav sākts |
 | 15 | 09 [Vadītāja vide](uzdevumi/09_vaditajs.md) | [F01–F10](uzdevumi/14_rezimi_un_8_pozicijas.md) un 1–8 pozīcijas sākti kā atsevišķs darbs; pārējais 09 posms nav sākts |
 | 16 | 10 [Licences un maksa](uzdevumi/10_licences.md) | Nav sākts |
@@ -555,4 +555,80 @@ Stāvoklis **2026-12-28**. „Zarā” nozīmē: kods ir GitHub zarā, publiskaj
 | CONTROL: gaiša, tumša un sistēmas tēma, teksta lielums, kontrasts, rindstarpas; testa un publisko rīku tāpēc neaiztikt | CONTROL 1.2.0 |
 | „Sakārto dokumentus, galvenais” | Reģistrs, plāns, nodošana, neatrisinātie un uzdevumu teksti atjaunoti 29.12. |
 
+## Nākotnes attīstības priekšlikumi (NA01–NA27)
+
+Jāņa uzdevums 29.12.2026. pēc konkurentu izpētes (LASR, Dry Fire Online, Mantis Laser Academy, iDryfire Pro, Laser Ammo Smokeless Range, ShootOFF, MILO Range, VirTra). **Tikai dokumentēšana un plānošana: izstrādi nesākt.**
+
+**Visu ideju statuss: „Nākotnes priekšlikums — izstrāde nav apstiprināta”.** Ierosinātas 29.12.2026. Apstiprinātu prasību nozīmi, prioritātes un secību šis saraksts nemaina. Aktīvo darbu progresā tās neskaita.
+
+Prioritātes: P1 augsta, pēc pašreizējo apstiprināto darbu pabeigšanas; P2 nākamais attīstības posms; P3 ilgtermiņā; P4 zema, tikai izvērtējama. Attīstības posmi B–D: skat. zemāk; ar * atzīmēto posmu ierosina Claude, jo Jānis to nenorādīja.
+
+| ID | Ideja | Konkurenta piemērs | Prioritāte | Posms | Sasaiste ar esošo | Kas ir jauns | Atkarības |
+|---|---|---|---|---|---|---|---|
+| NA01 | Automātiska datu rezerves kopēšana un atjaunošana citā ierīcē | Mantis | P1 | B | Papildina: 04-03, 04-04, 04-05; CSV eksports jau ir (04-02) | Automātiska kopija un atjaunošana | Google pieslēgšanās un Drive (04. posms) |
+| NA02 | Profesionāli individuālie, grupu un nodarbību PDF pārskati | MILO | P1 | B | Papildina: 09-03, 09-04 | Noformēti pārskati par cilvēku, grupu un nodarbību | Rezultāti pa mērķiem (F05–F08) |
+| NA03 | Instruktora (vadītāja) piezīmes pie nodarbības un dalībnieka kartītes | MILO | P1 | B | Jauna; radniecīga: ST03 (piezīmes pie scenārija) | Piezīmes pie nodarbības un dalībnieka | NA04; personas datu noteikumi |
+| NA04 | Dalībnieka ilgtermiņa kartīte, apmeklējums un dalības vēsture | MILO | P1 | B | Papildina: 04-06, 09-01 | Kartīte un apmeklējuma uzskaite | Personas datu noteikumi (produkts) |
+| NA05 | Vadītāju darba un sistēmas izmantošanas statistika | MILO | P2 | C | Jauna | Izmantošanas statistika | NA15; privātuma noteikumi |
+| NA06 | Privāta saglabāto konfigurāciju kopīgošana ar saitēm | Dry Fire Online | P2 | C | Papildina: ST12 (imports un eksports ar failu) | Kopīgošana ar saiti | Glabātuve serverī (jauns pakalpojums tikai ar Jāņa piekrišanu) |
+| NA07 | Organizācijas koplietojama dokumentu un apstiprināto materiālu bibliotēka | MILO KnowledgeBase | P2 | C | Jauna; radniecīgas: ST06, 10-01 | Kopīga materiālu bibliotēka | NA15 |
+| NA08 | Strukturēti mācību kursi ar apguves uzskaiti | Mantis, VirTra | P2 | D | Papildina: 08-02 (pamatkurss); nav ceļvedis (07-10) un neatjauno arhīvu (00-08) | Vairāki kursi un apguves uzskaite | 08. posms |
+| NA09 | Zināšanu pārbaudes pirms un pēc kursa, īpaši par drošību | VirTra | P2 | D | Papildina: 08-02 (drošības jautājumi), 03-07 (apmācība pirms pozīcijas) | Pārbaude pirms un pēc, rezultātu salīdzinājums | NA08 |
+| NA10 | Vadītāja prezentāciju un zināšanu aptauju vide | MILO Classroom | P3 | D | Jauna; neatjauno arhivēto izglītības sadaļu (00-08) | Prezentācijas un aptaujas grupai | NA09 |
+| NA11 | Kursa apguves apliecinājumi | VirTra | P3 | D | Jauna | Apliecinājums par apgūtu kursu | NA08; juridiskā pārbaude (12-02) |
+| NA12 | Nodarbību audio un video dokumentēšana, dalībnieku novērošana un pēcnodarbības izvērtēšana | VirTra, MILO | P4 (Jānis 29.12.) | D | Jauna; spēkā paliek „video netiek ierakstīts un glabāts serverī” | Ierakstīšana, novērošana, izvērtēšana pēc nodarbības | Vajadzība praksē; privātuma izvērtējums (skat. zemāk) |
+| NA13 | Gatavi aprīkojuma komplekti un lietotāju atbalsta sistēma | Mantis | P3 | D | Jauna; radniecīga: 12. posms | Komplekti un atbalsts | 12. posms |
+| NA14 | Specializētas VR un vairāku projekcijas ekrānu sistēmas (tikai izvērtēt) | VirTra, MILO | P4 | D | Jauna; radniecīgas: 05-07, 05-08 (projektors) | Izvērtējums | Projektora pārbaude ar īstu aprīkojumu |
+| NA15 | Organizāciju pārvaldība: vairāki vadītāji, administrators, grupas, piekļuves tiesības | MILO, RouteMaster principi | P2 | C | Papildina: 10-01 (organizāciju vietas un licences), 09-01 | Lomas, tiesības, organizācijas pārskati | 04. un 10. posms |
+| NA16 | Papildu valodas un starptautisks lietotāju atbalsts | Starptautiskās platformas | P3 | D | Papildina: esošā LV un EN | Jaunas valodas un atbalsts | 12. posms |
+| NA17 | Telefons kā specializēta mērķa ierīce: drošuma, iespējamības un saderības izpēte | iDryfire Clip-N-Shoot | P2 | D* | Jauna; radniecīgas: 03-01 (telefons kā kamera), 13. posms | Izpēte | Ražotāja piederumi un dokumentācija |
+| NA18 | Trešo pušu elektronisko mērķu savietojamības izvērtējums | – | P2 | D* | Papildina: 13-01 (savs Arduino mērķis) | Citu ražotāju ierīces | Ražotāju oficiālā dokumentācija un saskarnes |
+| NA19 | Vienots ārējo ierīču un aprīkojuma reģistrs Studio | – | P2 | C* | Papildina: ST01 (aprīkojuma pārskats), 07-12 | Ārējo ierīču reģistrs tajā pašā Studio | Studio nākamie soļi |
+| NA20 | Atbalstīto ierīču, aprīkojuma un ražotāju saderības katalogs | – | P2 | D* | Jauna; radniecīga: NA19 | Katalogs ar pārbaudes statusu | Praktiskas pārbaudes (11. posms) |
+| NA21 | Ierīču savienojumu statusa un kļūdu pārskats | – | P1 | B* | Papildina: 03-01–03-03 (savienojumu statusi jau ir savās vietās), ST01 | Viens pārskats par visām ierīcēm | Vispirms inventarizēt esošos statusus (F01) |
+| NA22 | DRYRAY aparatūras un programmatūras ekosistēmas ilgtermiņa koncepcija | – | P3 | D* | Papildina: produkta aprakstu (atsevišķs dzinējs, sensoru notikumi) | Modulāra ekosistēma, nepiesaistīta vienam ražotājam | – |
+| NA23 | Ārējo sensoru un trigeru integrācijas perspektīva (mēlītes nospiediens, pārlādēšana, magazīnas maiņa, citas fiziskas darbības) | – | P3 (Jānis 29.12.) | D* | Jauna; radniecīgas: 13. posms (13-01), NA19, NA20, NA22 | Sensoru, kas uztver lietotāja darbības, savietojamības izvērtējums; 13. posmā ir tikai sensoru mērķi | 13. posms; NA19 un NA20 (reģistrs, saderība) |
+| NA24 | Sadarbība ar specializētā aprīkojuma un sensoru ražotājiem (izpētes piemēri: Mantis, iDryfire, Laser Ammo un citi) | – | P3 | D* | Jauna; radniecīgas: NA18, NA20, NA23 | Sadarbības iespēju izpēte; neviens partneris vai savietojamība nav apstiprināta | Īpašnieka atļauja saziņai |
+| NA25 | Oficiālo API, SDK un datu apmaiņas iespēju izvērtēšana | – | P3 | D* | Papildina: NA18; ST12 (savs formāts) | Atļautie datu formāti, imports un eksports, integrāciju licences un lietošanas noteikumi | Ražotāju atļaujas un dokumentācija |
+| NA26 | Partnerību, kopīgu produktu un licencēšanas modeļu izpēte | – | P3 | D* | Jauna; radniecīga: 10-01 (lietotāju licences, cits mērķis) | Sadarbības un komerciālie modeļi | NA24; juridiskā pārbaude (12-02); Jāņa apstiprinājums jebkādām saistībām |
+| NA27 | Saderības un partnerību pārvaldības koncepcija | – | P3 | D* | Papildina: NA19, NA20 | Partneru un sadarbības statuss, licencēšanas nosacījumi vienā uzskaitē | NA19, NA20; dublējošu sistēmu neveido |
+
+Skaits: 13 pilnīgi jaunas (NA03, NA05, NA07, NA10–NA14, NA17, NA20, NA23, NA24, NA26), 14 papildina esošas prasības, neviena nav jau pilnībā iekļauta. Sasaistes identifikatori (04-03 u. c.) ir DRYRAY CONTROL prasību numuri; pārbaudīti 29.12. Astoņas pozīcijas (F09, ST15, 06-18) un ceļvedis (07-10) ir apstiprināti darbi, ne šī saraksta idejas.
+
+### NA12: tālas nākotnes ideja (Jāņa lēmums 29.12.2026.)
+
+Ideju neatceļ, bet pārceļ uz P4. Pie tās atgriežas tikai tad, ja DRYRAY attīstība un praktiskās lietošanas vajadzības to pamato. Pirms iespējamās izstrādes atsevišķi izvērtē privātumu, datu aizsardzību, dalībnieku informēšanu, piekļuves tiesības un ierakstu glabāšanas kārtību, īpaši nodarbībās ar nepilngadīgajiem. Līdz tam spēkā: **video netiek ierakstīts un glabāts serverī.**
+
+### Piezīmes pie NA17–NA22
+
+- **NA17:** ne tikai kamera, vadība vai dalībnieka ekrāns, bet mērķa ierīces sastāvdaļa. [Konkurenta piemērs](https://idryfire.com/products/clip-n-shoot-idryfire-laser-target). Ņemt vērā ražotāja piederumus, savietojamību un cilvēku un aprīkojuma drošību. **Neparedzēt tiešu lāzera iedarbību uz neaizsargātu telefona kameras sensoru.**
+- **NA18:** vērtēt pēc ražotāju oficiālās dokumentācijas un saskarnēm; neapgalvot, ka ierīce ir savietojama, ja tas nav pārbaudīts.
+- **NA19:** otru aprīkojuma pārvaldības sistēmu neveidot, ja funkcija jau paredzēta ST01–ST16.
+- **NA20:** ierīču veidi, ražotāji, modeļi, pārbaudītā savietojamība, ierobežojumi, pārbaudes statuss, ražotāja dokumentācija. Nodalīt praktiski pārbaudītu, teorētiski savietojamu un neizpētītu.
+- **NA21:** pievienotās ierīces, pieejamība un savienojuma problēmas. Vispirms pārbaudīt, kas jau ir un kas paredzēts aktuālajos uzdevumos.
+- **NA22:** modulāra programmatūras un savietojamu ierīču ekosistēma, nepiesaistīta vienam aparatūras ražotājam.
+
+### NA23: sensori un trigeri (Jāņa koncepcija, 29.12.2026.)
+
+Specializētu ārējo sensoru un trigeru savietojamības izvērtēšana. Pašlaik dokumentē tikai koncepciju: tehnisko realizāciju un darbību vērtēšanas algoritmus neizstrādā. Ierīču reģistru (NA19), saderības katalogu (NA20) un ekosistēmas koncepciju (NA22) neatkārto; NA23 papildina tos ar sensoriem, kas uztver lietotāja darbības.
+
+### NA24–NA27: partnerības un trešo pušu savietojamība (Jāņa uzdevums, 29.12.2026.)
+
+- **NA24:** uzņēmumi ir tikai potenciāli partneri. Sadarbību un savietojamību neuzskata par apstiprinātu, kamēr tā nav saskaņota un pārbaudīta.
+- **NA25:** oficiālās API, SDK, atļautie datu formāti, imports un eksports, integrāciju licences, lietošanas nosacījumi. Mērķis: noskaidrot, kādas ierīces un datu avotus var likumīgi un ar ražotāja atļauju izmantot. Tehniskas integrācijas neveido.
+- **NA26:** oficiāla ierīču savietojamība, kopīgi komerciāli komplekti, programmatūras licencēšana, tehnoloģiju partnerības, kopīga izstrāde un citi abpusēji izdevīgi modeļi. **Ar ražotājiem nesazinās un saistības neuzņemas bez īpašnieka apstiprinājuma.**
+- **NA27:** ražotājs, ierīces kategorija, savietojamības statuss, pārbaudes rezultāti, ražotāja dokumentācija, licencēšanas nosacījumi, ierobežojumi, sadarbības statuss. Sasaista ar Studio aprīkojuma funkcijām (NA19) un saderības katalogu (NA20), otru sistēmu neveido.
+
+### Darbu secība
+
+- **A (pašreizējie apstiprinātie darbi, secība nemainās):** F01–F10, Studio, astoņas pozīcijas, apstiprinātie papildinājumi, ceļvedis pēc lielo izmaiņu apvienošanas, praktiskā aprobācija, stabilizācija un publicēšana pēc Jāņa apstiprinājuma.
+- **B (dati un pārvaldība):** Google konts, sinhronizācija, rezerves kopijas, profesionāli pārskati, dalībnieku ilgtermiņa kartītes, vadītāja komentāri.
+- **C (organizācijas):** organizāciju konti, vairāki vadītāji, piekļuves tiesības, organizāciju pārskati, koplietojamas materiālu bibliotēkas, licenču pārvaldība.
+- **D (ilgtermiņš):** papildu valodas, lietotāju atbalsts, kursu apguve un apliecinājumi, papildu dokumentēšana, starptautiska attīstība.
+
+B, C un D ir tikai priekšlikumi; tie neaizstāj un nepārkārto apstiprinātos izstrādes posmus (piemēram, 04. posms paliek plānā, kā ir).
+
+### DRYRAY CONTROL un robežas
+
+CONTROL paliek neatkarīga, privāta izstrādes, aprobācijas un kvalitātes vide. Idejām tur vajag: identifikatoru, nosaukumu, aprakstu, prioritāti, datumu, konkurenta piemēru, statusu, saistītās prasības, posmu, atkarības un apstiprinājumu; ko sistēma neprot parādīt, paliek šajā tabulā. Jaunu CONTROL funkciju un progresa aprēķinu pārbūvi nedara bez Jāņa. Neveido jaunus programmas moduļus, nemaina dizainu, testa un publisko versiju, paralēlos darbus un citu aģentu progresa datus; arhivēto izglītības sadaļu neatjauno; šī uzdevuma dēļ pilno testu komplektu nepalaiž.
 
