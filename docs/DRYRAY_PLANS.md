@@ -12,7 +12,7 @@ Viens posms ir viens PR. Katrs beidzas ar versiju, ko Jānis var izmēģināt. V
 
 ## Secība un statuss
 
-**Stāvoklis 29.12.2026.** Publiskajā vidē un `main` ir **0.49.3** (īsta kamera). Testa vidē ir **0.71.0** (PR 34, nav apvienots; gaida Jāņa aprobāciju). Pašreizējie lielie darbi: F01–F10, 1–8 pozīcijas, Studio ST01–ST16 ([nodošana](HANDOFF.md), [Zari un PR](#zari-un-pr)).
+**Stāvoklis 29.12.2026.** Publiskajā vidē un `main` ir **0.49.3** (īsta kamera). Testa vidē ir **0.72.0** (PR 34, nav apvienots; gaida Jāņa aprobāciju). Pašreizējie lielie darbi: F01–F10, 1–8 pozīcijas, Studio ST01–ST16 ([nodošana](HANDOFF.md), [Zari un PR](#zari-un-pr)).
 
 Rindas ir izpildes secībā, ne numuru secībā; posmu numurus un uzdevumu failus nepārdēvē.
 
@@ -28,7 +28,7 @@ Rindas ir izpildes secībā, ne numuru secībā; posmu numurus un uzdevumu failu
 | 8 | Trāpījumi ap mērķi (skat. zemāk) | Testa vidē (0.69.0, ar vadības lapu apiešanu); gaida Jāņa aprobāciju; nav publicēts |
 | 9 | 03 [Savienojums starp ierīcēm](uzdevumi/03_savienojums.md), arī „Savienot ar datoru”, dalībnieka telefons un QR dalībnieku anketa | 03.a–03.e, [dalībnieka vide](uzdevumi/03_dalibnieka_vide.md), [nodarbības gaita](uzdevumi/03_nodarbibas_gaita.md), rezultātu ekrāns, apmācība un aprobāciju labojumi ir publicēti (0.49.2); 03.f (darbs bez interneta) nepabeigts atsevišķā zarā, nav steidzams |
 | 10 | 04 [Google konts un sinhronizācija](uzdevumi/04_google_progress.md) | Nav sākts (vajag Jāņa Google OAuth klientu) |
-| 11 | 05 [Vingrinājumi un dueļi](uzdevumi/05_vingrinajumi_duelji.md) | Testa vidē (0.57.0), gaida aprobāciju; vadītāja nodarbībā 0.72.0 (zarā) |
+| 11 | 05 [Vingrinājumi un dueļi](uzdevumi/05_vingrinajumi_duelji.md) | Testa vidē (0.57.0), gaida aprobāciju; vadītāja nodarbībā 0.72.0 |
 | 12 | 06 [Trases un taktiskie uzdevumi](uzdevumi/06_trases.md) | Nav sākts |
 | 13 | 07 [DRYRAY Studio](uzdevumi/07_studio.md) | Mērķu druka testa vidē (0.60.0); un vadības lapas (0.69.0) testa vidē; scenāriju bibliotēka zarā; [ST01–ST16](uzdevumi/07_studio.md) |
 | 14 | 08 [Izaicinājumi un pamatkurss](uzdevumi/08_izaicinajumi_kurss.md) | Nav sākts |
@@ -89,7 +89,7 @@ Posmi 01–09 ir pirmās pārdodamās versijas saturs; 10–12 to padara pārdod
 | Vadītāja skatā logu izmēra maiņas rokturi | 0.67.0, pārbaudīts ar imitāciju |
 | F01–F10: individuālā un vadītāja režīma sakārtošana (29.12.); F05–F08 rezultāti pa mērķiem | F01 un plāns [dokumentā](https://claude.ai/artifact/QjLXxy77Y9NJph9yNXBPB9); F05–F08 0.70.0, pārbaudīts ar imitāciju |
 | Līdz 8 vienlaicīgām dalībnieku pozīcijām (izvēle 1–8), arī Studio konfigurācijās; esošo 1–4 funkcionalitāti saglabā | Jāņa apstiprināts 29.12.; 0.71.0, pārbaudīts ar imitāciju; īsta aprīkojuma noslodze nav mērīta |
-| Esošie vingrinājumi pieejami arī vadītāja nodarbībā | Jāņa lēmums 29.12.: 0.72.0; uzbūvēts, pārbaudīts ar imitāciju, testa vidē vēl nav |
+| Esošie vingrinājumi pieejami arī vadītāja nodarbībā | Jāņa lēmums 29.12.: 0.72.0; testa vidē, pārbaudīts ar imitāciju |
 | Nākotnē: atšķirīgu viļņu lāzeri, lai atšķirtu šāvējus; tad arī savs netveršanas lauks katram | Nākotnē, tagad netiek darīts |
 | Katram dalībniekam sava lāzera krāsa (noklusējums no iestatījumiem) un tad savs netveršanas lauks; pamats tā, lai var pievienot IR filtrus un citas kameras | 0.54.0 krāsu kamerai; monohromā IR kamera krāsu neredz; jāpārbauda ar īstiem lāzeriem |
 | „Publicējam un sāksim zarus likt iekšā” | 0.49.2 publicēta; zarus liek testa vidē pa vienam, katrs gaida aprobāciju |
@@ -438,7 +438,7 @@ Stāvoklis 29.12.2026. Zaru nosaukumi sākas ar `claude/project-thread-`. Zarus 
 
 | Zars | Versija | PR | Saturs | Stāvoklis |
 |---|---|---|---|---|
-| `r9jpnf` | 0.69.0 | 34 (melnraksts) | apvienotā testa versija: tveršana, kameras, vingrinājumi, Studio, projektors, „?” | testa vidē 0.71.0 |
+| `r9jpnf` | 0.69.0 | 34 (melnraksts) | apvienotā testa versija: tveršana, kameras, vingrinājumi, Studio, projektors, „?” | testa vidē 0.72.0 |
 | `km70vw` | 0.71.0 | 40 | vairākas kameras vadītājam, F01–F10, 8 pozīcijas | testa vidē (0.71.0) |
 | `pm6k14` | – | – | Studio scenāriju bibliotēka | testa vidē vēl nav |
 | `9p6pwo` | 0.74.0 | – | DRYRAY ceļvedis, interaktīvs | testa vidē (0.74.0), gaida aprobāciju |
