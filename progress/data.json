@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T08:00:00Z",
+ "updated": "2026-12-29T08:10:00Z",
  "versions": {
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
@@ -1829,6 +1829,22 @@
       ]
      ],
      "s": "doing"
+    },
+    {
+     "id": "06-21",
+     "t": "Vingrinājumi arī vadītāja nodarbībā (pēc 0.72.0, atsevišķs solis)",
+     "d": "2026-12-29",
+     "st": "planned",
+     "facts": {},
+     "na": [],
+     "agent": "Claude",
+     "history": [
+      [
+       "2026-12-29T08:10:00Z",
+       "planned"
+      ]
+     ],
+     "s": "todo"
     }
    ],
    "link": "https://github.com/cadet-tools/drayray/blob/claude/project-thread-r9jpnf/docs/uzdevumi/06_trases.md"
@@ -2955,8 +2971,7 @@
   ]
  ],
  "decide": [
-  "Atlikts: Cenas, licences veids, juridiskā persona un rekvizīti",
-  "Vai esošajiem vingrinājumiem jābūt pieejamiem arī vadītāja nodarbībā (F04)?"
+  "Atlikts: Cenas, licences veids, juridiskā persona un rekvizīti"
  ],
  "queue": [],
  "deploy": [
@@ -3467,8 +3482,8 @@
    "impact": "0.72.0 sakārto tikai datus",
    "blocking": false,
    "later": false,
-   "answer": "",
-   "date": ""
+   "answer": "Jā, pēc 0.72.0. Vispirms F01–F10 labojumi, tad vingrinājumi nodarbībās kā atsevišķs solis",
+   "date": "2026-12-29"
   }
  ],
  "approvals": [
@@ -5894,7 +5909,8 @@
   "2026-12-29T07:30:00Z#78d9ff",
   "2026-12-29T07:40:00Z#a50f64",
   "2026-12-29T07:50:00Z#fdc3eb",
-  "2026-12-29T08:00:00Z#af830e"
+  "2026-12-29T08:00:00Z#af830e",
+  "2026-12-29T08:10:00Z#3099df"
  ],
  "notes": [
   {
@@ -6511,7 +6527,7 @@
    "g": "Vingrinājumi, projektors un Studio",
    "t": "Vingrinājumi arī vadītāja nodarbībā",
    "st": "open",
-   "e": "Prasīts; 0.57.0 vadītāja nodarbībā vingrinājumu nav"
+   "e": "Prasīts; 0.57.0 vadītāja nodarbībā vingrinājumu nav; apstiprināts darīt pēc 0.72.0 (29.12.)"
   },
   {
    "id": "PZ-078",

@@ -1,23 +1,22 @@
 # DRYRAY progress un plāns
 
-Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-29T08:00:00Z.
+Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-29T08:10:00Z.
 
 Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.66.1 (0.66.0 un 0.66.1: loga pogas, mērķu pārlikšana, atskaites labojums; gaida tavu pārbaudi). Izvietošanā: nekas.
 
 ## Progress pēc prasību skaita
 
-- Uzbūvēts: 84/125 (67%), kods vai darbs ir gatavs
-- Automātiski pārbaudīts: 73/116 (63%), ar imitētu kameru
-- Testa vidē: 58/107 (54%), ir vai ir bijis testa vidē
-- Praktiski aprobēts: 9/116 (8%), Jānis, ar īstām ierīcēm
-- Publicēts: 30/114 (26%), programma izvietota publiskajā vidē
+- Uzbūvēts: 84/126 (67%), kods vai darbs ir gatavs
+- Automātiski pārbaudīts: 73/117 (62%), ar imitētu kameru
+- Testa vidē: 58/108 (54%), ir vai ir bijis testa vidē
+- Praktiski aprobēts: 9/117 (8%), Jānis, ar īstām ierīcēm
+- Publicēts: 30/115 (26%), programma izvietota publiskajā vidē
 
 Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. Tas nav darba stundu vai termiņa mērs.
 
 ## Gaida Jāņa lēmumu
 
 - L1 · Cenas, licences veids, juridiskā persona un rekvizīti · prioritāte zema · nebloķē · apzināti atlikts · Vajag pirms pārdošanas (10. un 12. posms) · Pašreizējos darbus neietekmē
-- L13 · Vai esošajiem vingrinājumiem jābūt pieejamiem arī vadītāja nodarbībā (F04)? · prioritāte vidēja · nebloķē · Maina nodarbības gaitu; ieteikums: atsevišķi pēc 0.72.0 · 0.72.0 sakārto tikai datus
 
 ## Lēmumu vēsture
 
@@ -32,6 +31,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 - L10 · 2026-12-28 · Kur GitHub glabāt aprobācijas komentārus un attēlus? · atbilde: Atsevišķā privātā repozitorijā
 - L11 · 2026-12-29 · Vai ar nākamo testa versiju veco progresa lapas adresi pāradresēt uz DRYRAY CONTROL? · atbilde: Jā, ar nākamo testa versiju
 - L12 · 2026-12-29 · Vai turpmāk pietiek ar aprobācijas uzskaiti CONTROL panelī, bez atsevišķa dokumenta katrai versijai? · atbilde: Pietiek ar CONTROL
+- L13 · 2026-12-29 · Vai esošajiem vingrinājumiem jābūt pieejamiem arī vadītāja nodarbībā (F04)? · atbilde: Jā, pēc 0.72.0. Vispirms F01–F10 labojumi, tad vingrinājumi nodarbībās kā atsevišķs solis
 
 ## Gaida uz testa vidi
 
@@ -294,7 +294,7 @@ Pašlaik nekas.
 - PZ-074 · 12-25 · Rezultāti · Uzspiežot uz mērķa pēc šāvieniem, to var palielināt · izdarīts · 0.45.0, publicēts
 - PZ-075 · 12-25 · Vingrinājumi, projektors un Studio · Vairāk vingrinājumu: taktiskie ar laiku un signālu, precizitāte, dueļi; arī individuāli · izdarīts · 0.57.0 testa vidē; gaida tavu aprobāciju
 - PZ-076 · 12-25 · Vingrinājumi, projektors un Studio · Jauni mērķi: silueti un citi pēc paraugiem, pa 4 komplektā ar logo, bibliotēka ar druku, kontroles lapas · izdarīts · 0.57.0 testa vidē; druka uz papīra nav pārbaudīta
-- PZ-077 · 12-25 · Vingrinājumi, projektors un Studio · Vingrinājumi arī vadītāja nodarbībā · vēl nav izdarīts · Prasīts; 0.57.0 vadītāja nodarbībā vingrinājumu nav
+- PZ-077 · 12-25 · Vingrinājumi, projektors un Studio · Vingrinājumi arī vadītāja nodarbībā · vēl nav izdarīts · Prasīts; 0.57.0 vadītāja nodarbībā vingrinājumu nav; apstiprināts darīt pēc 0.72.0 (29.12.)
 - PZ-078 · 12-25 · Vingrinājumi, projektors un Studio · Projektora mērķis jaunā logā, rezultātus rādīt dalībniekiem · izdarīts · 0.59.0 testa vidē; tu pārbaudīji, ka darbojas
 - PZ-079 · 12-25 · Vingrinājumi, projektors un Studio · Kalibrācija bez stūra kodiem, ar sākuma ekrānu un pārbaudi stūros un centrā; logo un BOOT · izdarīts · 0.59.0 testa vidē; tu pārbaudīji kalibrāciju, var vajadzēt uzlabot
 - PZ-080 · 12-25 · Vingrinājumi, projektors un Studio · Darbība arī uz glancēta monitora ekrāna · nav zināms · Nav pārbaudīts ar īstu lāzeru
@@ -582,6 +582,7 @@ Pašlaik nekas.
 - 06-18 [Plānots] Līdz 8 vienlaicīgām pozīcijām (F09, Studio ST15; apstiprināts 29.12.) · Claude · 2026-12-29 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - 06-19 [Notiek automātiskās pārbaudes] Kontroles lapa dalībnieka logā: pārvietojams lodziņš, visos scenārijos, vairākas lapas (universāla vai vienam dalībniekam), tveršana ap mērķi to apiet · Claude · 0.69.0 · 2026-12-29 · Uzbūvēts: jā; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - 06-20 [Izstrādē] F01–F10: režīmu sakārtošana, rezultāti pa mērķiem (plāns: https://claude.ai/artifact/QjLXxy77Y9NJph9yNXBPB9) · Claude · 0.70.0 · 2026-12-29 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- 06-21 [Plānots] Vingrinājumi arī vadītāja nodarbībā (pēc 0.72.0, atsevišķs solis) · Claude · 2026-12-29 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 
 ## 07 · DRYRAY Studio
 
