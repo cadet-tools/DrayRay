@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T08:40:00Z",
+ "updated": "2026-12-29T08:50:00Z",
  "versions": {
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
@@ -1656,55 +1656,76 @@
      "id": "06-12",
      "t": "Kameras veida izvēle katrai kamerai",
      "d": "2026-12-29",
-     "st": "waiting",
-     "facts": {},
+     "st": "testing",
+     "facts": {
+      "built": true,
+      "auto": true
+     },
      "na": [],
      "agent": "Claude",
-     "ver": "0.67.0",
+     "ver": "0.71.0",
      "n": "Vēl nav sākts",
      "history": [
       [
        "2026-12-29T06:08:00Z",
        "waiting"
+      ],
+      [
+       "2026-12-29T08:50:00Z",
+       "testing"
       ]
      ],
-     "s": "todo"
+     "s": "doing"
     },
     {
      "id": "06-13",
      "t": "Telefona priekšējās vai aizmugurējās kameras izvēle",
      "d": "2026-12-29",
-     "st": "waiting",
-     "facts": {},
+     "st": "testing",
+     "facts": {
+      "built": true,
+      "auto": true
+     },
      "na": [],
      "agent": "Claude",
-     "ver": "0.67.0",
+     "ver": "0.71.0",
      "n": "Vēl nav sākts",
      "history": [
       [
        "2026-12-29T06:08:00Z",
        "waiting"
+      ],
+      [
+       "2026-12-29T08:50:00Z",
+       "testing"
       ]
      ],
-     "s": "todo"
+     "s": "doing"
     },
     {
      "id": "06-14",
      "t": "Vairākas kameras ar vairākiem mērķiem katrā (papildu iespēja)",
      "d": "2026-12-29",
-     "st": "waiting",
-     "facts": {},
+     "st": "testing",
+     "facts": {
+      "built": true,
+      "auto": true
+     },
      "na": [],
      "agent": "Claude",
-     "ver": "0.67.0",
+     "ver": "0.71.0",
      "n": "Vēl nav sākts",
      "history": [
       [
        "2026-12-29T06:08:00Z",
        "waiting"
+      ],
+      [
+       "2026-12-29T08:50:00Z",
+       "testing"
       ]
      ],
-     "s": "todo"
+     "s": "doing"
     },
     {
      "id": "06-15",
@@ -1777,18 +1798,26 @@
      "id": "06-18",
      "t": "Līdz 8 vienlaicīgām pozīcijām (F09, Studio ST15; apstiprināts 29.12.)",
      "d": "2026-12-29",
-     "st": "planned",
-     "facts": {},
+     "st": "testing",
+     "facts": {
+      "built": true,
+      "auto": true
+     },
      "na": [],
      "agent": "Claude",
      "history": [
       [
        "2026-12-29T07:40:00Z",
        "planned"
+      ],
+      [
+       "2026-12-29T08:50:00Z",
+       "testing"
       ]
      ],
-     "s": "todo",
-     "orig": "Vairāk par 4 dalībniekiem (piedāvāti 8, nav apstiprināts)"
+     "s": "doing",
+     "orig": "Vairāk par 4 dalībniekiem (piedāvāti 8, nav apstiprināts)",
+     "ver": "0.71.0"
     },
     {
      "id": "06-19",
@@ -1817,15 +1846,22 @@
      "id": "06-20",
      "t": "F01–F10: režīmu sakārtošana, rezultāti pa mērķiem (plāns: https://claude.ai/artifact/QjLXxy77Y9NJph9yNXBPB9)",
      "d": "2026-12-29",
-     "st": "doing",
-     "facts": {},
+     "st": "testing",
+     "facts": {
+      "built": true,
+      "auto": true
+     },
      "na": [],
      "agent": "Claude",
-     "ver": "0.70.0",
+     "ver": "0.71.0",
      "history": [
       [
        "2026-12-29T08:00:00Z",
        "doing"
+      ],
+      [
+       "2026-12-29T08:50:00Z",
+       "testing"
       ]
      ],
      "s": "doing"
@@ -2903,6 +2939,10 @@
  "log": [
   [
    "2026-12-29",
+   "0.71.0 uzbūvēta zarā (imitācija), nav testa vidē"
+  ],
+  [
+   "2026-12-29",
    "Jauns uzdevums F01–F10; apstiprinātas 1–8 pozīcijas; 0.66.2–0.69.0 zarā, gaida testa vidi"
   ],
   [
@@ -3165,12 +3205,12 @@
    "agent": "Claude",
    "branch": "claude/project-thread-km70vw",
    "pr": "https://github.com/cadet-tools/DrayRay/pull/40",
-   "ver": "0.70.0",
+   "ver": "0.71.0",
    "started": "2026-12-29",
-   "last": "2026-12-29T08:00:00Z",
+   "last": "2026-12-29T08:50:00Z",
    "status": "doing",
    "blockers": "",
-   "resume": "https://claude.ai/artifact/QjLXxy77Y9NJph9yNXBPB9",
+   "resume": "https://claude.ai/artifact/QjLXxy77Y9NJph9yNXBPB9 | Kad 0.71.0 testa vidē, ielikt aprobācijā: 1) divi mērķi, dalījums vēsturē un CSV, saglabājas pēc pārlādes; 2) telefonā savs dalījums; 3) 5–8 pozīcijas ar mērķiem Nr. 5–8 un īstu kameru, noslodze; 4) divas dažāda veida kameras vienā treniņā; 5) papildu kamera ar diviem mērķiem; 6) telefona priekšējā/aizmugurējā kamera",
    "items": [
     "06-20"
    ]
@@ -4782,13 +4822,26 @@
  ],
  "releases": [
   {
+   "v": "0.71.0",
+   "date": "2026-12-29",
+   "summary": "Rezultāti pa mērķiem, 5–8 pozīcijas, dažādas kameras, papildu kamera ar diviem mērķiem, telefona kameras izvēle",
+   "agent": "Claude",
+   "commit": "3f36021",
+   "pr": "https://github.com/cadet-tools/DrayRay/pull/40",
+   "checks": "Automātiski pārbaudīta (imitācija)",
+   "env": "Zarā, nav testa vidē",
+   "approbation": "Nav pierakstīta",
+   "published": false,
+   "table": ""
+  },
+  {
    "v": "0.69.0",
    "date": "2026-12-29",
    "summary": "Vadības lapas lodziņš dalībnieka logā; vairākas lapas ar darbības apgabalu",
    "agent": "Claude",
-   "commit": "86d4435",
+   "commit": "571b378",
    "pr": "https://github.com/cadet-tools/DrayRay/pull/34",
-   "checks": "GitHub pārbaudes notiek (imitācija)",
+   "checks": "Pirmā GitHub pārbaude neizturēta (86d4435); labota, atkārtota pārbaude notiek",
    "env": "Zarā, nav testa vidē",
    "approbation": "Nav pierakstīta",
    "published": false,
@@ -5965,7 +6018,8 @@
   "2026-12-29T08:10:00Z#3099df",
   "2026-12-29T08:20:00Z#3f3dcf",
   "2026-12-29T08:30:00Z#dd0225",
-  "2026-12-29T08:40:00Z#962dea"
+  "2026-12-29T08:40:00Z#962dea",
+  "2026-12-29T08:50:00Z#d2c9a6"
  ],
  "notes": [
   {
@@ -7550,7 +7604,7 @@
    "g": "Kameras, tuvināšana un logu izkārtojums",
    "t": "Kameras veidu (parastā vai global shutter) izvēlēties katrai kamerai",
    "st": "open",
-   "e": "Plānots 0.67.0, nav būvēts"
+   "e": "Uzbūvēts 0.71.0 zarā, vēl nav testa vidē"
   },
   {
    "id": "PZ-199",
@@ -7558,7 +7612,7 @@
    "g": "Kameras, tuvināšana un logu izkārtojums",
    "t": "Telefona kamerai izvēle tikai priekšējā vai aizmugurējā",
    "st": "open",
-   "e": "Plānots 0.67.0; tagad vienmēr aizmugurējā"
+   "e": "Uzbūvēts 0.71.0 zarā, vēl nav testa vidē"
   },
   {
    "id": "PZ-200",
@@ -7566,7 +7620,7 @@
    "g": "Kameras, tuvināšana un logu izkārtojums",
    "t": "Vairākas kameras un katrā vairāki mērķi (papildu iespēja), ar izlabotu skaidrojumu",
    "st": "open",
-   "e": "Plānots 0.67.0, nav būvēts"
+   "e": "Uzbūvēts 0.71.0 zarā, vēl nav testa vidē"
   },
   {
    "id": "PZ-201",
@@ -7630,7 +7684,7 @@
    "g": "Kameras, tuvināšana un logu izkārtojums",
    "t": "Vai var pacelt dalībnieku skaitu virs 4, ja vienam scenārijam ir vairāk mērķu",
    "st": "open",
-   "e": "Apstiprināji 1–8 pozīcijas 29.12.; vēl nav uzbūvēts (F09, Studio ST15)"
+   "e": "Uzbūvēts 0.71.0 zarā, vēl nav testa vidē"
   },
   {
    "id": "PZ-209",
