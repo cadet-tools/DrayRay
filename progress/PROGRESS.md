@@ -1,16 +1,16 @@
 # DRYRAY progress un plāns
 
-Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-29T08:10:00Z.
+Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-29T08:20:00Z.
 
 Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.66.1 (0.66.0 un 0.66.1: loga pogas, mērķu pārlikšana, atskaites labojums; gaida tavu pārbaudi). Izvietošanā: nekas.
 
 ## Progress pēc prasību skaita
 
-- Uzbūvēts: 84/126 (67%), kods vai darbs ir gatavs
-- Automātiski pārbaudīts: 73/117 (62%), ar imitētu kameru
-- Testa vidē: 58/108 (54%), ir vai ir bijis testa vidē
-- Praktiski aprobēts: 9/117 (8%), Jānis, ar īstām ierīcēm
-- Publicēts: 30/115 (26%), programma izvietota publiskajā vidē
+- Uzbūvēts: 84/127 (66%), kods vai darbs ir gatavs
+- Automātiski pārbaudīts: 73/118 (62%), ar imitētu kameru
+- Testa vidē: 58/109 (53%), ir vai ir bijis testa vidē
+- Praktiski aprobēts: 9/118 (8%), Jānis, ar īstām ierīcēm
+- Publicēts: 30/116 (26%), programma izvietota publiskajā vidē
 
 Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. Tas nav darba stundu vai termiņa mērs.
 
@@ -432,6 +432,7 @@ Pašlaik nekas.
 - PZ-212 · 12-29 · Vingrinājumi, projektors un Studio · Jāuzlabo Studio, lai tur visu var sakoriģēt; uz Studio daļām tikt uzreiz no logiem, un Studio saprot, kurš logs to atver, un rāda tā loga iestatīšanu; no augšējā paneļa atveras kopējais Studio · vēl nav izdarīts · Daļa (vadības lapas, skats no loga) uzbūvēta 0.69.0, vēl nav testa vidē
 - PZ-213 · 12-29 · Vingrinājumi, projektors un Studio · Studio vajag vizualizācijas un skaidrojumus, kā tas darbosies · vēl nav izdarīts · Nodots Studio pavedienam, nav būvēts
 - PZ-214 · 12-29 · Darba kārtība un projekta noteikumi · Uzdevums F01–F10: režīmu sakārtošana un rezultāti pa mērķiem · vēl nav izdarīts · Sākts; plāns sagatavots, rezultāti būs 0.70.0
+- PZ-215 · 12-29 · Sākuma ekrāns, dizains un saskarne · Ieviest ceļvedi (līdzīgu RouteMaster), lai lietotājs var aptvert visu funkcionalitāti · vēl nav izdarīts · Priekšlikums ar maketu, gaida tavu «jā»; nekas nav būvēts
 
 ## Kļūdas
 
@@ -595,6 +596,7 @@ Pašlaik nekas.
 - 07-07 [Plānots] Uztveršana 5.–48. stūru kodu komplektam · Claude · 12-28 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - 07-08 [Plānots] Punkti pēc mērķa zonām · Claude · 12-28 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - 07-09 [Plānots] Studio no loga atver tā loga iestatīšanu, no augšējā paneļa kopējo; vizualizācijas un skaidrojumi · Claude · 2026-12-29 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- 07-10 [Plānots] Ceļvedis lietotājam, līdzīgs RouteMaster (priekšlikums ar maketu, gaida apstiprinājumu) · Claude · 2026-12-29 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 
 ## 08 · Izaicinājumi un pamatkurss
 

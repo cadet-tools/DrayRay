@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T08:10:00Z",
+ "updated": "2026-12-29T08:20:00Z",
  "versions": {
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
@@ -2035,6 +2035,22 @@
      "history": [
       [
        "2026-12-29T07:50:00Z",
+       "planned"
+      ]
+     ],
+     "s": "todo"
+    },
+    {
+     "id": "07-10",
+     "t": "Ceļvedis lietotājam, līdzīgs RouteMaster (priekšlikums ar maketu, gaida apstiprinājumu)",
+     "d": "2026-12-29",
+     "st": "planned",
+     "facts": {},
+     "na": [],
+     "agent": "Claude",
+     "history": [
+      [
+       "2026-12-29T08:20:00Z",
        "planned"
       ]
      ],
@@ -5910,7 +5926,8 @@
   "2026-12-29T07:40:00Z#a50f64",
   "2026-12-29T07:50:00Z#fdc3eb",
   "2026-12-29T08:00:00Z#af830e",
-  "2026-12-29T08:10:00Z#3099df"
+  "2026-12-29T08:10:00Z#3099df",
+  "2026-12-29T08:20:00Z#3f3dcf"
  ],
  "notes": [
   {
@@ -7624,6 +7641,14 @@
    "t": "Uzdevums F01–F10: režīmu sakārtošana un rezultāti pa mērķiem",
    "st": "open",
    "e": "Sākts; plāns sagatavots, rezultāti būs 0.70.0"
+  },
+  {
+   "id": "PZ-215",
+   "d": "12-29",
+   "g": "Sākuma ekrāns, dizains un saskarne",
+   "t": "Ieviest ceļvedi (līdzīgu RouteMaster), lai lietotājs var aptvert visu funkcionalitāti",
+   "st": "open",
+   "e": "Priekšlikums ar maketu, gaida tavu «jā»; nekas nav būvēts"
   }
  ]
 }
