@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T09:10:00Z",
+ "updated": "2026-12-29T09:20:00Z",
  "versions": {
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
@@ -3163,7 +3163,7 @@
        "later"
       ]
      ],
-     "n": "Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Ierakstīšana · prioritāte P3 · posms D · konkurenta piemērs: VirTra, MILO · saistītās prasības: Jauna; pretrunā ar spēkā esošo „video neieraksta un serverī neglabā”, tāpēc vajag atsevišķu Jāņa lēmumu · atkarības: Privātuma politika, piekrišanas",
+     "n": "Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Ierakstīšana · prioritāte P4 (tālas nākotnes perspektīva, tavs lēmums 29.12.) · posms D · konkurenta piemērs: VirTra, MILO · saistītās prasības: Jauna; pretrunā ar spēkā esošo „video neieraksta un serverī neglabā”, tāpēc vajag atsevišķu Jāņa lēmumu · atkarības: Privātuma politika, piekrišanas · ietver dalībnieku novērošanu un pēcnodarbības izvērtēšanu · atgriezties tikai, kad to prasa attīstība un lietošana · pirms izstrādes atsevišķi izvērtēt privātumu, datu aizsardzību, dalībnieku informēšanu, piekļuves tiesības un glabāšanu, īpaši ar nepilngadīgajiem · līdz tam video neieraksta un serverī neglabā",
      "s": "later"
     },
     {
@@ -3997,6 +3997,17 @@
    "blocking": false,
    "later": false,
    "answer": "Jā: paliek DRYRAY, esošais logo un sauklis «Taktiskā treniņu sistēma»",
+   "date": "2026-12-29"
+  },
+  {
+   "id": "L15",
+   "q": "Vai atcelt NA12 (nodarbību audio un video dokumentēšana)?",
+   "why": "Ideja skar privātumu un principu, ka video neieraksta",
+   "prio": "zema",
+   "impact": "NA12 paliek priekšlikumos ar P4; izstrādi nesāk",
+   "blocking": false,
+   "later": false,
+   "answer": "Neatcelt, pārcelt uz P4. Pirms izstrādes atsevišķi izvērtēt privātumu un datu aizsardzību; līdz tam video neieraksta un serverī neglabā",
    "date": "2026-12-29"
   }
  ],
@@ -6535,7 +6546,8 @@
   "2026-12-29T08:40:00Z#962dea",
   "2026-12-29T08:50:00Z#d2c9a6",
   "2026-12-29T09:00:00Z#0e9f02",
-  "2026-12-29T09:10:00Z#ddf55f"
+  "2026-12-29T09:10:00Z#ddf55f",
+  "2026-12-29T09:20:00Z#4f9149"
  ],
  "notes": [
   {
@@ -8273,6 +8285,14 @@
    "t": "Ielikt 22 nākotnes idejas (NA01–NA22) kā priekšlikumus, izstrādi nesākt",
    "st": "done",
    "e": "CONTROL plānā, grupa «Nākotnes priekšlikumi», un prasību reģistrā"
+  },
+  {
+   "id": "PZ-218",
+   "d": "12-29",
+   "g": "Darba kārtība un projekta noteikumi",
+   "t": "NA12 neatcelt, pārcelt uz P4; video joprojām neieraksta un serverī neglabā; izstrādi nesākt",
+   "st": "done",
+   "e": "CONTROL (NA12, L15) un dokumenti zarā"
   }
  ]
 }

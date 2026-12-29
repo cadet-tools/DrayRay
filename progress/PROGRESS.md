@@ -1,6 +1,6 @@
 # DRYRAY progress un plāns
 
-Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-29T09:10:00Z.
+Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-29T09:20:00Z.
 
 Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.69.0 (vadības lapas, dalībnieka noņemšana, logu rokturi; gaida tavu pārbaudi). Izvietošanā: nekas.
 
@@ -33,6 +33,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 - L12 · 2026-12-29 · Vai turpmāk pietiek ar aprobācijas uzskaiti CONTROL panelī, bez atsevišķa dokumenta katrai versijai? · atbilde: Pietiek ar CONTROL
 - L13 · 2026-12-29 · Vai esošajiem vingrinājumiem jābūt pieejamiem arī vadītāja nodarbībā (F04)? · atbilde: Jā, pēc 0.72.0. Vispirms F01–F10 labojumi, tad vingrinājumi nodarbībās kā atsevišķs solis
 - L14 · 2026-12-29 · Vai saglabāt DRYRAY nosaukumu, logo un saukli? · atbilde: Jā: paliek DRYRAY, esošais logo un sauklis «Taktiskā treniņu sistēma»
+- L15 · 2026-12-29 · Vai atcelt NA12 (nodarbību audio un video dokumentēšana)? · atbilde: Neatcelt, pārcelt uz P4. Pirms izstrādes atsevišķi izvērtēt privātumu un datu aizsardzību; līdz tam video neieraksta un serverī neglabā
 
 ## Gaida uz testa vidi
 
@@ -451,6 +452,7 @@ Pašlaik nekas.
 - PZ-215 · 12-29 · Sākuma ekrāns, dizains un saskarne · Ieviest ceļvedi (līdzīgu RouteMaster), lai lietotājs var aptvert visu funkcionalitāti · vēl nav izdarīts · Maketu apstiprināji 29.12. (būvēt divos soļos pēc lielo izmaiņu apvienošanas); vēl nav būvēts
 - PZ-216 · 12-29 · Vingrinājumi, projektors un Studio · Studio papildinājums ST01–ST16: scenāriju un konfigurāciju vide · vēl nav izdarīts · 1. solis (bibliotēka, priekšskatījums, imports, eksports) uzbūvēts zarā, vēl nav testa vidē
 - PZ-217 · 12-29 · Darba kārtība un projekta noteikumi · Ielikt 22 nākotnes idejas (NA01–NA22) kā priekšlikumus, izstrādi nesākt · izdarīts · CONTROL plānā, grupa «Nākotnes priekšlikumi», un prasību reģistrā
+- PZ-218 · 12-29 · Darba kārtība un projekta noteikumi · NA12 neatcelt, pārcelt uz P4; video joprojām neieraksta un serverī neglabā; izstrādi nesākt · izdarīts · CONTROL (NA12, L15) un dokumenti zarā
 
 ## Kļūdas
 
@@ -690,7 +692,7 @@ Pašlaik nekas.
 - NA09 [Atlikts] Zināšanu pārbaudes pirms un pēc kursa, īpaši par drošību · 2026-12-29 · Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Pārbaude pirms un pēc, rezultātu salīdzinājums · prioritāte P2 · posms D · konkurenta piemērs: VirTra · saistītās prasības: Papildina: 08-02 (drošības jautājumi), 03-07 (apmācība pirms pozīcijas) · atkarības: NA08 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - NA10 [Atlikts] Vadītāja prezentāciju un zināšanu aptauju vide · 2026-12-29 · Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Prezentācijas un aptaujas grupai · prioritāte P3 · posms D · konkurenta piemērs: MILO Classroom · saistītās prasības: Jauna; neatjauno arhivēto izglītības sadaļu (00-08) · atkarības: NA09 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - NA11 [Atlikts] Kursa apguves apliecinājumi · 2026-12-29 · Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Apliecinājums par apgūtu kursu · prioritāte P3 · posms D · konkurenta piemērs: VirTra · saistītās prasības: Jauna · atkarības: NA08; juridiskā pārbaude (12-02) · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
-- NA12 [Atlikts] Nodarbību audio un video dokumentēšana ar privātuma un datu aizsardzību · 2026-12-29 · Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Ierakstīšana · prioritāte P3 · posms D · konkurenta piemērs: VirTra, MILO · saistītās prasības: Jauna; pretrunā ar spēkā esošo „video neieraksta un serverī neglabā”, tāpēc vajag atsevišķu Jāņa lēmumu · atkarības: Privātuma politika, piekrišanas · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- NA12 [Atlikts] Nodarbību audio un video dokumentēšana ar privātuma un datu aizsardzību · 2026-12-29 · Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Ierakstīšana · prioritāte P4 (tālas nākotnes perspektīva, tavs lēmums 29.12.) · posms D · konkurenta piemērs: VirTra, MILO · saistītās prasības: Jauna; pretrunā ar spēkā esošo „video neieraksta un serverī neglabā”, tāpēc vajag atsevišķu Jāņa lēmumu · atkarības: Privātuma politika, piekrišanas · ietver dalībnieku novērošanu un pēcnodarbības izvērtēšanu · atgriezties tikai, kad to prasa attīstība un lietošana · pirms izstrādes atsevišķi izvērtēt privātumu, datu aizsardzību, dalībnieku informēšanu, piekļuves tiesības un glabāšanu, īpaši ar nepilngadīgajiem · līdz tam video neieraksta un serverī neglabā · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - NA13 [Atlikts] Gatavi aprīkojuma komplekti un lietotāju atbalsta sistēma · 2026-12-29 · Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Komplekti un atbalsts · prioritāte P3 · posms D · konkurenta piemērs: Mantis · saistītās prasības: Jauna; radniecīga: 12. posms · atkarības: 12. posms · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - NA14 [Atlikts] Specializētas VR un vairāku projekcijas ekrānu sistēmas (tikai izvērtēt) · 2026-12-29 · Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Izvērtējums · prioritāte P4 · posms D · konkurenta piemērs: VirTra, MILO · saistītās prasības: Jauna; radniecīgas: 05-07, 05-08 (projektors) · atkarības: Projektora pārbaude ar īstu aprīkojumu · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - NA15 [Atlikts] Organizāciju pārvaldība: vairāki vadītāji, administrators, grupas, piekļuves tiesības · 2026-12-29 · Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Lomas, tiesības, organizācijas pārskati · prioritāte P2 · posms C · konkurenta piemērs: MILO, RouteMaster principi · saistītās prasības: Papildina: 10-01 (organizāciju vietas un licences), 09-01 · atkarības: 04. un 10. posms · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
