@@ -13,7 +13,7 @@ const NAV = {
   instructor: ['celvedis', '', 'nodarbiba', 'vingrinajumi', 'dalibnieki', 'rezultati', 'aprikojums', 'drosiba', 'apmaciba', 'studio', ...PROGRAM]
 };
 const MENU = ['', 'kas', 'vingrinajumi', 'iestatijumi'];
-const PAGES = ['demo', 'instrukcija', 'par', 'atbalsts', 'privatums', 'noteikumi', 'pieteikties', 'konts', 'konts-privatums', 'piekluve'];
+const PAGES = ['demo', 'celvedis', 'instrukcija', 'par', 'atbalsts', 'privatums', 'noteikumi', 'pieteikties', 'konts', 'konts-privatums', 'piekluve'];
 
 async function open(b, route = '', { vp = { width: 1366, height: 768 }, motion, watch } = {}) {
   const c = await L.ctx(b, vp);
@@ -186,7 +186,7 @@ const G = {
     const broken = [];
     for (const r of PAGES) {
       await p.evaluate((x) => { location.hash = `#/${x}`; }, r); await page(p, r);
-      for (const href of await p.$$eval('#infoBody a[data-route]', (l) => l.map((a) => a.dataset.route))) if (href && ![...PAGES, ...MENU].includes(href)) broken.push(`${r} → ${href}`);
+      for (const href of await p.$$eval('#infoBody a[data-route]', (l) => l.map((a) => a.dataset.route))) if (href && ![...PAGES, ...MENU, ...NAV.solo, ...NAV.instructor].includes(href)) broken.push(`${r} → ${href}`);
     }
     ok('saturā nav nederīgu iekšējo saišu', !broken.length, broken);
     noErrors(p);
