@@ -112,7 +112,7 @@ export class DrillView {
       if (!this.run) return;
       this._watch = requestAnimationFrame(watch);
       if (this.lesson) {
-        if (this.run.running && this.run.players.some((p) => p.shooters.some((s) => s.blockedBy()))) this.run.abort('drill.left');
+        if (this.run.running && this.run.players.some((p) => p.shooters.some((s) => s.blockedBy()))) this.run.abort('drill.gone');
         // Pozīcijās cits sastāvs: jauna norise ar tiem, kas tagad ir pozīcijās.
         else if (this.run.phase === 'ready' && this._roster() !== this.roster) this._build();
       }
