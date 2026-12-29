@@ -75,7 +75,7 @@ Posmi 01–09 ir pirmās pārdodamās versijas saturs; 10–12 to padara pārdod
 | Vienai personai vairākas kameras taktiskiem manevriem, vadītāja un individuālajā režīmā, ar dažādiem mērķiem no bibliotēkas un vingrinājumiem | Individuāli 0.62.0, vadītājam 0.64.0 (pārbaudīts ar imitāciju); vingrinājumi pār vairākām kamerām vēl nav |
 | Kameras attēla spoguļošana („ieviest”) | 0.55.1; pārbaudīts ar imitāciju |
 | Tuvināšanā „nemainīt loga izmēru, mainīt skatu”, pārvietošana ar peli | 0.61.0; pārbaudīts ar imitāciju |
-| Kad blakus mērķi vairs neredz, tveršanas lauks pēc 10 s atskaites paņem visu, un tāpat atpakaļ; atskaite un skaidrojums lauka vidū tikai šajā situācijā; logā slēdzis un laiks | Nākamajā versijā |
+| Kad blakus mērķi vairs neredz, tveršanas lauks pēc 10 s atskaites paņem visu, un tāpat atpakaļ; atskaite un skaidrojums lauka vidū tikai šajā situācijā; logā slēdzis un laiks | 0.65.0 testa vidē; pārbaudīts ar imitāciju, gaida Jāņa aprobāciju |
 | Nākotnē: atšķirīgu viļņu lāzeri, lai atšķirtu šāvējus; tad arī savs netveršanas lauks katram | Nākotnē, tagad netiek darīts |
 | Katram dalībniekam sava lāzera krāsa (noklusējums no iestatījumiem) un tad savs netveršanas lauks; pamats tā, lai var pievienot IR filtrus un citas kameras | 0.54.0 krāsu kamerai; monohromā IR kamera krāsu neredz; jāpārbauda ar īstiem lāzeriem |
 | „Publicējam un sāksim zarus likt iekšā” | 0.49.2 publicēta; zarus liek testa vidē pa vienam, katrs gaida aprobāciju |
