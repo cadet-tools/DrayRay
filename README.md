@@ -1,5 +1,7 @@
 # DRYRAY
 
+**Pārņem darbu vai esi šeit pirmo reizi? Sāc ar [docs/SAKT_SEIT.md](docs/SAKT_SEIT.md).** Šī zara pārējie dokumenti ir no 0.49.x.
+
 Pārlūkā darbināms lāzera šaušanas treniņu simulators: kamera atrod mērķi un lāzera punktu, programma skaita punktus. Vienlaikus 1–4 dalībnieki.
 
 **[Atvērt DRYRAY](https://dryray.cadet-latvia.workers.dev/)** pārlūkā vai telefonā. Publiskā izstrādes versija strādā ar īstu kameru; treniņam vajag treniņu lāzeru un drukātu mērķi.

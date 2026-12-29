@@ -1,5 +1,7 @@
 # DRYRAY norādes aģentiem (Claude, Codex un citiem)
 
+**Pārņem darbu vai esi šeit pirmo reizi? Sāc ar [docs/SAKT_SEIT.md](docs/SAKT_SEIT.md).** Šī zara pārējie dokumenti ir no 0.49.x.
+
 Šis ir vienīgais projekta noteikumu fails. `CLAUDE.md` tikai atsaucas uz to, lai visi aģenti ievēro vienas prasības.
 
 Pašreizējais stāvoklis, zari un kurš drīkst ko darīt: **[docs/HANDOFF.md](docs/HANDOFF.md)**. Izlasi to pirms jebkuras izmaiņas.
