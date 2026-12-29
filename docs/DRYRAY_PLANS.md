@@ -533,3 +533,11 @@ Stāvoklis **2026-12-28**. „Zarā” nozīmē: kods ir GitHub zarā, publiskaj
 | Jāņa prasība (saīsināti) | Stāvoklis |
 |---|---|
 | Studio abos režīmos: saglabāti scenāriji un konfigurācijas, gatavie un savi, priekšskatījums, imports un eksports; neko nezaudēt un nedublēt | Klasificēts un sakārtots pa soļiem [Studio uzdevumā](uzdevumi/07_studio.md); 1. solis tiek būvēts |
+
+### 29.12.2026. · DRYRAY ceļvedis
+
+| Jāņa prasība (saīsināti) | Stāvoklis |
+|---|---|
+| Ceļvedis, kas māca lietot programmu: 7 tēmas, programma pati atver sadaļu un izceļ elementu, progress saglabājas, var turpināt un atkārtot, demonstrācijas dati nošķirti no īstajiem; atsevišķi no Apmācības, „?”, Studio un CONTROL | Apstiprināts otrais makets (29.12.2026.), nav uzbūvēts |
+| Ikona galvenajā izvēlnē, sadaļas ceļvedis no pašas sadaļas, kopējais progress, ritināšana telefonā, „Jaunums” pēc atjauninājuma | Apstiprināts, nav uzbūvēts |
+| Būvēt divos soļos pēc lielo izmaiņu apvienošanas: vispirms sākuma ekrāns un „Pirmā iepazīšanās”, pēc Jāņa pārbaudes pārējais | Gaida lielo izmaiņu apvienošanu |
