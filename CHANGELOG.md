@@ -2,6 +2,10 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
+## [0.66.2] – 2026-12-29
+
+- Kamēr logā tver ap mērķi, augšā ir poga „Netvert ap”, kas to izslēdz šim logam.
+
 ## [0.66.1] – 2026-12-29
 
 - Atskaite un lauka paplašināšanās sākas ar to pašu nosacījumu, kā paziņojums „Mērķis nav redzams”: redz mazāk par diviem stūru kodiem. Līdz šim atskaitei pietika ar vienu redzamu kodu.

@@ -153,6 +153,7 @@ export class Shooter {
           <button class="icon shot-edit hidden" type="button" data-i18n-attr="title:win.fix;aria-label:win.fix">${icon('undo')}<span class="cap" data-i18n="cap.fix"></span></button>
           <button class="icon phone-link" type="button" data-i18n-attr="title:conn.forShooter;aria-label:conn.forShooter">${icon('phone')}<span class="cap" data-i18n="cap.phone"></span></button>
           <button class="icon view-toggle" type="button">${icon('camera')}<span class="cap" data-i18n="cap.target"></span></button>
+          <button class="icon around-off hidden" type="button" data-i18n-attr="title:win.aroundStop;aria-label:win.aroundStop">${icon('noaround')}<span class="cap" data-i18n="cap.aroundOff"></span></button>
           <button class="icon zoom-toggle" type="button" data-i18n-attr="title:zoom.title;aria-label:zoom.title">${icon('zoom')}<span class="cap" data-i18n="cap.zoom"></span></button>
           <button class="icon details-toggle" type="button" aria-expanded="false" data-i18n-attr="title:win.details;aria-label:win.details">${icon('gear')}<span class="cap" data-i18n="cap.setup"></span></button>
           <button class="icon fullscreen-toggle" type="button" data-i18n-attr="title:win.fullscreen;aria-label:win.fullscreen">${icon('full')}<span class="cap" data-i18n="cap.full"></span></button>
@@ -374,6 +375,11 @@ export class Shooter {
       this._resetView();
       this.refreshAround();
       this.onWindowChoice?.('around', this.aroundOwn);
+    });
+    // Izeja no tveršanas ap mērķi turpat logā, bez iestatījumu atvēršanas.
+    this.root.querySelector('.around-off').addEventListener('click', () => {
+      if (this.isActive) { this.audio.click(); toast('win.locked', 'warn'); return; }
+      this.aroundBtn.click();
     });
     this.masksBtn.addEventListener('click', () => {
       this.audio.click();
@@ -994,6 +1000,7 @@ export class Shooter {
     if (this._aroundShown === state) return;
     this._aroundShown = state;
     put(this.aroundBtn, on ? 'set.aroundOn' : 'set.aroundOff');
+    this.root.querySelector('.around-off').classList.toggle('hidden', !on);
     this.aroundBtn.classList.toggle('on', on);
     this.aroundBtn.setAttribute('aria-pressed', String(on));
     this.root.querySelector('.zone-note').classList.toggle('hidden', !on);

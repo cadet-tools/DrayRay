@@ -154,6 +154,15 @@ const view = (p) => p.evaluate(() => [...window.__sh][0].viewSrc);
     check('viens mērķis atgriezies: tas skaita, otrs ne', !solo1[0].away && solo1[1].away, JSON.stringify(solo1));
     check('bez JS kļūdām (atskaite)', !p.errs.length, p.errs.join());
 
+    // Izeja no tveršanas ap mērķi: poga logā, sērijas laikā neko nemaina.
+    p = await open(b, { around: true, two: true });
+    const around = () => p.evaluate(() => { const s = [...window.__sh].sort((x, y) => x.index - y.index)[0]; return { on: s.captureAround, btn: !s.root.querySelector('.around-off').classList.contains('hidden') }; });
+    const onBefore = await around();
+    await p.screenshot({ path: 'shots/apkart_netvert.png' });
+    await p.click('.shooter .around-off');
+    const offAfter = await around();
+    check('poga logā izslēdz tveršanu ap mērķi un pazūd', onBefore.on && onBefore.btn && !offAfter.on && !offAfter.btn, JSON.stringify([onBefore, offAfter]));
+
     // Katra dalībnieka paša slēdzis, brīvas formas zona un izslēgti laukumi (kopējais slēdzis izslēgts).
     p = await open(b, { two: true });
     const win = (i) => p.evaluate((i) => { const s = [...window.__sh].sort((a, b) => a.index - b.index)[i]; return { on: s.captureAround, rect: s._zone(), shape: s._shape(), masks: s.masks || [] }; }, i);
