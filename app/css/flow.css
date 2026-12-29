@@ -442,12 +442,13 @@ html.phone #app[data-view=group] #printTargetsBtn{display:none}
 html.phone #app[data-view=group] .statusbar--app{font-size:13px;flex-wrap:nowrap}
 @media (orientation:portrait){
   html.phone #app[data-view=group] .rotate-hint{display:block;color:var(--warn);font-size:13px}
-  html.phone #app[data-view=group] #shooterGrid[data-count="4"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+  html.phone #app[data-view=group] #shooterGrid:is([data-count="4"],[data-count="5"],[data-count="6"],[data-count="7"],[data-count="8"]){grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (orientation:landscape){
   html.phone #app[data-view=group] #shooterGrid[data-count="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
   html.phone #app[data-view=group] #shooterGrid[data-count="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
-  html.phone #app[data-view=group] #shooterGrid[data-count="4"]{grid-template-columns:repeat(4,minmax(0,1fr))}
+  html.phone #app[data-view=group] #shooterGrid:is([data-count="4"],[data-count="7"],[data-count="8"]){grid-template-columns:repeat(4,minmax(0,1fr))}
+  html.phone #app[data-view=group] #shooterGrid:is([data-count="5"],[data-count="6"]){grid-template-columns:repeat(3,minmax(0,1fr))}
   html.phone #app[data-view=group] .shooter:not(:fullscreen) .who{display:none}
   html.phone #app[data-view=group] .shooter:not(:fullscreen) .stat:nth-child(3){display:none}
   html.phone #app[data-view=group] .topbar--app{display:flex;flex-wrap:nowrap}
@@ -518,7 +519,7 @@ html.phone #app[data-view=group] .statusbar--app{font-size:13px;flex-wrap:nowrap
 @media (prefers-reduced-motion:reduce){.adjusting i{animation:none}}
 #app:not([data-view=group]) .rounds,#app:not([data-view=group]) #roundsBtn{display:none}
 .rounds{max-width:900px;width:calc(100% - 24px);min-width:0;margin:12px auto}
-#roundsBody{overflow-x:auto}
+#roundsBody{overflow-x:auto;position:relative}
 html:not(.phone) #app[data-view=group]:has(#rounds:not(.hidden)){height:auto;min-height:calc(100dvh - var(--bar-h));grid-template-rows:auto auto auto auto auto}
 @media (max-width:600px){.rounds-table{font-size:13px}.rounds-table :is(th,td){padding:4px 3px}.rounds-table td>*{display:block;margin-left:0}}
 .rounds header{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -815,6 +816,8 @@ details[open] > .sum-btn .chev{transform:translateY(2px) rotate(225deg)}
 .p-seats{grid-template-columns:repeat(2,minmax(0,1fr))}
 .p-seats[data-count="4"]{grid-template-columns:repeat(4,minmax(0,1fr))}
 .p-seats[data-count="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+.p-seats:is([data-count="5"],[data-count="6"]){grid-template-columns:repeat(3,minmax(0,1fr))}
+.p-seats:is([data-count="7"],[data-count="8"]){grid-template-columns:repeat(4,minmax(0,1fr))}
 .p-seats li{padding:8px}
 .p-seats li b{font-size:22px}
 .p-center:has(.p-seats){gap:6px}

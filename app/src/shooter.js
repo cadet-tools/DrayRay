@@ -8,6 +8,7 @@ import { drawDetectionMask } from './laser.js';
 import { HitEngine } from './engine/hitEngine.js';
 import { AroundEngine } from './engine/aroundEngine.js';
 import { ExtraTarget, PERSON_TARGETS } from './engine/extraTarget.js';
+import { BASE_TARGETS } from './targets/codes.js';
 import { MASKS_MAX, blank, corners, inside, maskSpans, within } from './engine/zones.js';
 import { AROUND_MARGIN, nearSplit, targetRegion, unitRectInCamera, zoneFor } from './engine/geometry.js';
 import { scoreOf, groupStats, seriesSummary } from './scoring.js';
@@ -40,7 +41,7 @@ function adaptiveViewAlpha(jump) {
 
 // Dalībnieku krāsas. Tās apzināti atšķiras no statusu krāsām (zaļa, dzeltena, sarkana),
 // un blakus vienmēr ir arī numurs.
-export const SHOOTER_COLORS = ['#35c6e8', '#a78bfa', '#f472b6', '#c6e34f'];
+export const SHOOTER_COLORS = ['#35c6e8', '#a78bfa', '#f472b6', '#c6e34f', '#ffb547', '#4ade80', '#fca5a5', '#e2e8f0'];
 
 const FIRE = 'fire'; // atskaites beigas; tekstu izvēlas i18n
 
@@ -92,7 +93,7 @@ export class Shooter {
     this._resultKey = '';                // kas jau uzzīmēts rezultātu skatā
     this.replaying = false;              // vai rezultātā atskaņo šāvienus
 
-    this.targetIndex = Math.max(0, TARGET_CONFIG.targets.indexOf(target));
+    this.targetIndex = Math.max(0, BASE_TARGETS.indexOf(target));
     this._smoothH = null;       // nogludinātā homogrāfija (pret raustīšanos)
     this._smoothViewSrc = null;
     this._smoothViewDst = null;
@@ -266,7 +267,7 @@ export class Shooter {
 
     if (this.name) putRaw(this.nameEl, this.name); else put(this.nameEl, 'person.n', { n: this.index });
     this._labelView();
-    TARGET_CONFIG.targets.forEach((_, i) => {
+    BASE_TARGETS.forEach((_, i) => {
       const o = document.createElement('option');
       o.value = String(i);
       put(o, 'target.n', { n: i + 1 });
@@ -459,7 +460,7 @@ export class Shooter {
     this.targetIndex = idx;
     this.extras = this.extras.filter((x) => x.index !== idx);
     this.targetSelect.value = String(idx);
-    this.target = TARGET_CONFIG.targets[idx];
+    this.target = BASE_TARGETS[idx];
     this._recalibrate();
     this._updateSub();
   }

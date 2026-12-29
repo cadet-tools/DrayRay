@@ -1,8 +1,11 @@
 // Katras vadības lapas darbības apgabals: visi dalībnieki vai viens. Izvēli glabā tikai šajā pārlūkā.
-// scope(k): 'all' vai dalībnieka numurs 1–4. k = 0 ir universālā lapa; lapas k noklusējums ir dalībnieks k.
-export const CONTROL_SHEETS = [0, 1, 2, 3, 4];
+// scope(k): 'all' vai dalībnieka numurs 1–8. k = 0 ir universālā lapa; lapas k noklusējums ir dalībnieks k.
+import { MAX_POSITIONS } from '../config.js';
+
+export const POSITIONS = MAX_POSITIONS;
+export const CONTROL_SHEETS = Array.from({ length: POSITIONS + 1 }, (_, i) => i);
 const KEY = 'dryray_control_v1';
-const valid = (v) => v === 'all' || (Number.isInteger(v) && v >= 1 && v <= 4);
+const valid = (v) => v === 'all' || (Number.isInteger(v) && v >= 1 && v <= POSITIONS);
 
 const load = () => {
   try { const v = JSON.parse(localStorage.getItem(KEY)); return v && typeof v === 'object' ? v : {}; } catch (_) { return {}; }

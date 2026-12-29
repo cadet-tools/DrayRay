@@ -10,6 +10,7 @@ import { runAutoCalibration } from './autoCalib.js';
 import { applyHomography } from './homography.js';
 import { assignCameraSlots, assignTargets, usedCameraCount } from './assign.js';
 import { ControlWatch } from './control/controlSheet.js';
+import { BASE_TARGETS } from './targets/codes.js';
 
 const CLAIM_MS = 1500; // cik ilgi gaida savu mērķi, pirms paņem citu brīvu
 
@@ -370,12 +371,12 @@ export class Session {
 
     const slots = assignCameraSlots(this.setup.shooterCount, this.setup.cameraCount);
     const cams = slots.map((slot) => this.cameraBySlot[slot]);
-    const targets = assignTargets(this.setup.shooterCount, TARGET_CONFIG.targets.length, this.setup.windowTargets);
+    const targets = assignTargets(this.setup.shooterCount, BASE_TARGETS.length, this.setup.windowTargets);
 
     for (let i = 0; i < this.setup.shooterCount; i++) {
       const camera = cams[i];
       // Katram šāvējam savs mērķis visā treniņā, arī ar vairākām kamerām. Vadītājs var mainīt uz brīvu.
-      const target = TARGET_CONFIG.targets[targets[i]];
+      const target = BASE_TARGETS[targets[i]];
 
       const shooter = new Shooter({
         index: i + 1,
@@ -445,7 +446,7 @@ export class Session {
   // logs to paņem. Ja redzamais pieder logam, kura kamera to neredz, abi mērķus samaina. Jau noteiktu
   // (kalibrētu) mērķi neaiztiek.
   _claimTargets(now = performance.now()) {
-    const ids = (i) => Object.values(TARGET_CONFIG.targets[i].ids);
+    const ids = (i) => Object.values(BASE_TARGETS[i].ids);
     const sees = (s, i, need) => s.camera.ready && ids(i).filter((id) => s.camera.markers.some((m) => m.id === id)).length >= need;
     const unfound = (s) => s.mode === 'auto' && !s.H && !s.isActive;
     const free = (s) => unfound(s) && s.camera.ready;
@@ -453,7 +454,7 @@ export class Session {
       if (!free(s) || sees(s, s.targetIndex, 2)) { s.searchSince = null; continue; }
       s.searchSince ??= now;
       if (now - s.searchSince < CLAIM_MS) continue;
-      const next = TARGET_CONFIG.targets.findIndex((_, i) => {
+      const next = BASE_TARGETS.findIndex((_, i) => {
         if (i === s.targetIndex || !sees(s, i, 4)) return false;
         const owner = s.targetOwner(i);
         return !s.extras.some((x) => x.index === i) && (!owner || (owner.targetIndex === i && unfound(owner) && !sees(owner, i, 2)));

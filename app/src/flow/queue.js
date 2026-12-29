@@ -8,7 +8,7 @@ export function loadQueue() {
   try {
     const q = JSON.parse(localStorage.getItem(KEY) || 'null');
     if (q) { q.moved ||= {}; q.more ||= {}; }
-    return q && q.size >= 1 && q.size <= 4 && Array.isArray(q.queue) && Array.isArray(q.lanes) && q.lanes.every((l) => !l || STAGES.includes(l.stage)) ? q : null;
+    return q && q.size >= 1 && q.size <= 8 && Array.isArray(q.queue) && Array.isArray(q.lanes) && q.lanes.every((l) => !l || STAGES.includes(l.stage)) ? q : null;
   } catch (_) { return null; }
 }
 const save = (q) => { try { if (q) localStorage.setItem(KEY, JSON.stringify(q)); else localStorage.removeItem(KEY); } catch (_) { /* krātuve pilna */ } };
