@@ -7,6 +7,57 @@ let failed = 0;
 const check = (name, ok, extra = '') => { if (!ok) failed += 1; console.log(`${ok ? 'OK' : 'KĻŪDA'} ${name}${extra ? `: ${extra}` : ''}`); };
 const POS = { x: 440, y: 90, w: 380 };
 
+// Viena papildu kamera ar diviem mērķiem: abas lapas vienā attēlā, katrs šāviens ieskaitīts vienreiz.
+async function shared(b) {
+  const c = await L.ctx(b, { width: 1366, height: 900 });
+  const p = await c.newPage();
+  const errs = []; p.on('pageerror', (e) => errs.push(e.message));
+  await p.goto(`http://127.0.0.1:${port}/`);
+  await p.waitForSelector('#intro', { state: 'detached' });
+  await L.enter(p);
+  await L.pane(p, 'shooters');
+  await L.start(p);
+  await p.waitForSelector('.details-toggle', { state: 'visible', timeout: 30000 });
+  await p.waitForFunction(() => window.cv && window.cv.Mat, null, { timeout: 40000 });
+  await p.evaluate(async (sheets) => {
+    const { Shooter } = await import('/src/shooter.js');
+    const up = Shooter.prototype.update;
+    Shooter.prototype.update = function () { if (this.index === 1) window.__one = this; return up.call(this); };
+    await window.__sim.view('camA', sheets[0], { x: 420, y: 90, w: 380 });
+    await window.__sim.view('camB', sheets[2], { x: 200, y: 90, w: 380, more: [{ url: sheets[3], pos: { x: 700, y: 90, w: 380 } }] });
+  }, L.sheets);
+  const win = p.locator('.shooter').nth(0);
+  await win.locator('.details-toggle').click();
+  await win.locator('.camera-select').selectOption({ label: 'Imitēta kamera A' });
+  await win.locator('.win-post-add').click();
+  await p.waitForFunction(() => window.__one.posts.length === 1 && window.__one.targetsFound, null, { timeout: 30000 });
+  await win.locator('.win-posts .post-more').click();
+  await p.waitForFunction(() => window.__one.posts.length === 2 && window.__one.targetsFound, null, { timeout: 30000 }).catch(() => {});
+  const posts = await p.evaluate(() => window.__one.posts.map((x) => [x.index + 1, x.camera.deviceId, !!x.H]));
+  check('viena papildu kamera ar diviem mērķiem, abi atrasti', JSON.stringify(posts) === '[[3,"camB",true],[4,"camB",true]]', JSON.stringify(posts));
+  await win.locator('.details-close').click();
+  await win.locator('button.start').click();
+  await p.waitForFunction(() => window.__one.state === 'live', null, { timeout: 20000 });
+  await p.waitForTimeout(1200);
+  for (const k of [0, 1, 0]) {
+    await p.evaluate((n) => window.__sim.views.camB.shot(105, 148.5, 130, '#ff2a2a', n), k);
+    await p.waitForTimeout(500);
+  }
+  const shots = await p.evaluate(() => window.__one.shots.map((q) => q.target));
+  check('šāvieni divos vienas kameras mērķos, bez dubultiem', JSON.stringify(shots) === '[3,4,3]', JSON.stringify(shots));
+  // Kameras veids pieder kamerai: B kļūst par IR, loga kamera A paliek parastā.
+  await win.locator('.restart').click();
+  if (await p.isVisible('#confirmOk')) await p.click('#confirmOk');
+  await win.locator('.details-toggle').click();
+  await win.locator('.win-posts .post .camera-type').first().selectOption('ir');
+  await p.waitForFunction(() => window.__one.posts.every((x) => x.camera.profile === 'ir' && x.camera.running), null, { timeout: 20000 });
+  const types = await p.evaluate(() => ({ main: [window.__one.camera.profile, window.__one.settings.cameraProfile], post: [...new Set(window.__one.posts.map((x) => `${x.engine.settings.cameraProfile}:${x.engine.settings.threshold}`))], base: window.__one.settings.threshold, saved: JSON.parse(localStorage.getItem('dryray_camera_types')) }));
+  check('jaukti kameru veidi: katrai kamerai savi uztveršanas iestatījumi', types.main.join() === 'webcam,webcam' && types.post.length === 1 && types.post[0].startsWith('ir:') && types.saved.camB === 'ir', JSON.stringify(types));
+  await p.screenshot({ path: `${__dirname}/shots/kameras_veids.png` });
+  check('bez kļūdām', !errs.length, errs.join());
+  await c.close();
+}
+
 // Vadītāja nodarbība: kameras pievieno dalībnieka logā; šāvieni no visām krājas viņa sērijā.
 async function lesson(b) {
   const c = await L.ctx(b, { width: 1366, height: 900 });
@@ -253,7 +304,7 @@ async function lesson(b) {
       check(`${lang}: bez JS kļūdām`, !errs.length, errs.join());
       await c.close();
     }
-    if (only === 'nodarbiba') await lesson(b);
+    if (only === 'nodarbiba') { await shared(b); await lesson(b); }
   } finally { await b.close(); }
   process.exitCode = failed ? 1 : 0;
 })();

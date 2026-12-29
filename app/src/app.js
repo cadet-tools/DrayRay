@@ -48,6 +48,7 @@ import { startNotices } from './flow/notify.js';
 import { authChanged, onAuth, setAuthProvider } from './account/auth.js';
 import { GOOGLE_CLIENT_ID } from './account/config.js';
 import { googleProvider } from './account/google.js';
+import { anyIrCamera } from './cameraTypes.js';
 
 const saved = loadSaved();
 
@@ -278,13 +279,13 @@ function goStep(step) {
 // Pirmo reizi atverot drošības soli, vispirms animācija. Atcelšana atgriež soli atpakaļ.
 async function watchSafety(route) {
   if (safetyWatched) return;
-  if (await showSafety({ ir: state.cameraProfile === 'ir' })) { safetyWatched = true; return; }
+  if (await showSafety({ ir: anyIrCamera(state.cameraProfile) })) { safetyWatched = true; return; }
   if (screen !== 'setup' || currentRoute() !== route) return;
   if (route === 'nodarbiba') goStep('form'); else go('');
 }
 el('safetyAgain').addEventListener('click', async () => {
   audio.click();
-  if (await showSafety({ ir: state.cameraProfile === 'ir' })) safetyWatched = true;
+  if (await showSafety({ ir: anyIrCamera(state.cameraProfile) })) safetyWatched = true;
 });
 
 function pickExercise(ex, custom) {
@@ -307,7 +308,7 @@ async function startDrill(drill) {
     if (!options) return;
     saved.drills = { ...saved.drills, ...options, names: drill.duel ? options.names : saved.drills?.names };
     store();
-    if (!(await showSafety({ ir: state.cameraProfile === 'ir' }))) return;
+    if (!(await showSafety({ ir: anyIrCamera(state.cameraProfile) }))) return;
     await launch(false, drill.duel ? options.players : options.targets, { drill, options });
   } finally { launching = false; }
 }
@@ -318,7 +319,7 @@ async function startSolo() {
   launching = true;
   audio.resume();
   try {
-    if (!(await showSafety({ ir: state.cameraProfile === 'ir' }))) return;
+    if (!(await showSafety({ ir: anyIrCamera(state.cameraProfile) }))) return;
     await launch(true);
   } finally { launching = false; }
 }

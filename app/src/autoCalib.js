@@ -21,7 +21,8 @@ function uniqueCameras(session) {
   const seen = new Set();
   const cams = [];
   for (const s of calibratedShooters(session)) {
-    if (s.camera && !seen.has(s.camera)) { seen.add(s.camera); cams.push(s.camera); }
+    // Kalibrē sagatavošanā izvēlētā veida kameras; otra veida kamerām paliek to noklusējumi.
+    if (s.camera && s.camera.profile === session.cameraProfile && !seen.has(s.camera)) { seen.add(s.camera); cams.push(s.camera); }
   }
   return cams;
 }

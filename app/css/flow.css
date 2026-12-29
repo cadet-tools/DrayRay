@@ -1560,6 +1560,7 @@ dialog.lesson-zoom[open]{box-sizing:border-box;position:fixed;inset:0;margin:0;w
 .posts ul:empty{display:none}
 .post{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
 .post select{min-width:0}
+.post .camera-type{grid-column:1/-1}
 .post .post-view{grid-column:1/-1;justify-self:center;width:auto;height:auto;max-width:100%;max-height:150px;background:#000;border-radius:8px}
 .post .status{margin:0}
 

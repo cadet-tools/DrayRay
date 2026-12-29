@@ -19,8 +19,9 @@ export const controlZone = (u, v) => ZONES.find((z) => u >= z.x && u <= z.x + z.
 
 export class ControlWatch {
   // onAction(zona, k): 'start-stop' | 'clear' no lapas k. onFound(): lapa ieraudzīta pirmo reizi.
-  constructor(settings, { onAction, onFound }) {
-    Object.assign(this, { settings, onAction, onFound, found: false });
+  // settingsFor(camera): uztveršanas iestatījumi šīs kameras veidam.
+  constructor(settingsFor, { onAction, onFound }) {
+    Object.assign(this, { settingsFor, onAction, onFound, found: false });
     this.lastAction = new Map();
     this.cameras = new Map();
   }
@@ -45,7 +46,7 @@ export class ControlWatch {
     if (!cal) { if (state) state.Hinv = null; return; }
     if (!state) {
       if (!this.cameras.has(camera)) this.cameras.set(camera, new Map());
-      this.cameras.get(camera).set(k, state = { engine: new HitEngine(this.settings), Hinv: null });
+      this.cameras.get(camera).set(k, state = { engine: new HitEngine(this.settingsFor(camera)), Hinv: null });
     }
     const aspect = TARGET_CONFIG.targetAspect;
     const centre = (Hinv) => applyHomography(Hinv, 0.5, aspect / 2);

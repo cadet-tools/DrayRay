@@ -15,6 +15,7 @@ import { groupPanel } from './flow/groups.js';
 import { registrationPanel } from './flow/register.js';
 import { loadPeople } from './data/people.js';
 import { BASE_TARGETS } from './targets/codes.js';
+import { fillType, setCameraType, typeSelect } from './cameraTypes.js';
 
 export const STEPS = ['exercise', 'shooters', 'equip', 'form', 'safety', 'list'];
 const HEADINGS = { exercise: 'prep.qExercise', shooters: 'prep.qShooters', equip: 'prep.qEquip', form: 'prep.qForm', safety: 'prep.qSafety', list: 'prep.qList' };
@@ -289,7 +290,10 @@ export class Menu {
         this._renderRoster();
         this.onChange();
       });
-      row.append(span, sel);
+      // Veids pieder kamerai; vienā treniņā tos var kombinēt. Telefonam izvēles nav.
+      const type = typeSelect(pick, s.cameraProfile, (value) => { audio.click(); setCameraType(sel.value, value); });
+      sel.addEventListener('change', () => fillType(type, sel.value, s.cameraProfile));
+      row.append(span, sel, type);
       wrap.appendChild(row);
     }
   }

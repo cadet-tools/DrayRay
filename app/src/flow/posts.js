@@ -9,6 +9,7 @@ import { listVideoInputs } from '../camera.js';
 import { applyHomography } from '../homography.js';
 import { camGrid } from './camGrid.js';
 import { toast } from '../ui.js';
+import { typeSelect } from '../cameraTypes.js';
 
 const h = (tag, cls) => Object.assign(document.createElement(tag), cls ? { className: cls } : {});
 
@@ -40,6 +41,8 @@ export function postPicks({ getSession, onChange }) {
     devices.filter((d) => d.deviceId === post.camera.requestedDeviceId || freeDevices(session).includes(d))
       .forEach((d) => camera.add(new Option(d.label, d.deviceId)));
     camera.value = post.camera.requestedDeviceId;
+    const id = camera.value;
+    const type = typeSelect(id, session.cameraProfile, (value) => { audio.click(); act((s) => s.changeCameraType(id, value)); });
     camera.addEventListener('change', () => {
       audio.click();
       const index = post.index, id = camera.value;
@@ -61,7 +64,15 @@ export function postPicks({ getSession, onChange }) {
     const view = h('canvas', 'post-view');
     view.width = 320; view.height = 180;
     const state = h('p', 'status');
-    item.append(camera, target, view, state, remove, big);
+    item.append(camera, target, type, view, state, remove, big);
+    // Tā pati kamera var skatīties uz vairākiem mērķiem.
+    if (shooter.posts.find((x) => x.camera === post.camera) === post && freeTargets(shooter).length) {
+      const more = h('button', 'post-more');
+      more.type = 'button';
+      put(more, 'solo.postsMore');
+      more.addEventListener('click', () => { audio.click(); const id = post.camera.requestedDeviceId; act((s, sh) => s.addPost(sh, freeTargets(sh)[0], id)); });
+      item.append(more);
+    }
     return { item, view, state, post, found: null };
   }
 
