@@ -2,6 +2,9 @@
 // Šeit definēti ArUco mērķu kodu komplekti (līdz 4 mērķiem vienā kadrā),
 // šāvienu skaita iestatījumi, gredzenu (1-10) parametri un detektēšanas noklusējumi.
 
+// Cik dalībnieku pozīciju var būt vienlaikus.
+export const MAX_POSITIONS = 8;
+
 export const TARGET_CONFIG = {
   // DICT_4X4_250, jo ID iet līdz 160 (DICT_4X4_50 ir tikai 0-49).
   arucoDictionary: 'DICT_4X4_250',
@@ -15,6 +18,9 @@ export const TARGET_CONFIG = {
     { ids: { topLeft: 90, topRight: 100, bottomRight: 110, bottomLeft: 120 } },
     { ids: { topLeft: 130, topRight: 140, bottomRight: 150, bottomLeft: 160 } }
   ],
+
+  // Vadības lapa (šāviens pa to sāk, aptur vai notīra treniņu). Nav dalībnieka mērķis.
+  controlIds: { topLeft: 170, topRight: 180, bottomRight: 190, bottomLeft: 200 },
 
   // Saglabāts saderībai ar veco kodu (pirmais mērķis).
   markerIds: { topLeft: 10, topRight: 20, bottomRight: 30, bottomLeft: 40 },

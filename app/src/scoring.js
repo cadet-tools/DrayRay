@@ -19,6 +19,11 @@ export function isCenterX(u, v, config) {
   return radius <= config.ringStep * 0.5;
 }
 
+// Tālu ārpus lapas: tā notiek tikai ar „tvert ap mērķi”, un tad digitālo mērķi attālina.
+export function isFar({ u, v }, aspect) {
+  return u < -0.08 || u > 1.08 || v < -0.08 || v > aspect + 0.08;
+}
+
 export function groupStats(shots, calibrationWidthCm) {
   let maxDistance = 0;
   for (let i = 0; i < shots.length; i++) {

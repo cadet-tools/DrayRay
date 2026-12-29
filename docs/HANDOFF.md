@@ -4,20 +4,22 @@
 
 **Kas šobrīd notiek ar DRYRAY** (plāns pa posmiem, progress, idejas, gaidāmie lēmumi), mašīnlasāmi: [progress/data.json](https://raw.githubusercontent.com/cadet-tools/DrayRay/claude/project-thread-v2vjrk/progress/data.json). Lasīšanas un atjaunošanas kārtība: [progress/README.md](https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-v2vjrk/progress/README.md). Cilvēkam to rāda testa vides lapa `#/izstrades-progress-un-plans`. Kamēr lapa nav `main`, abi faili ir zarā `claude/project-thread-v2vjrk`.
 
-**Stāvoklis 28.12.2026., ap 15:45** (šī sadaļa ir noteicošā; viss zem tās ir vēsture):
+Lapa ir projekta vadības centrs: paralēlie darbi, rinda uz testa vidi, aprobācija, kļūdu reģistrs, versiju vēsture, atjaunošanas punkti un gaidāmie lēmumi. Pirms darba pārņemšanas tur redzams, kurš aģents ko dara un kurā zarā; apstājoties (arī limita dēļ) pieraksta, no kuras vietas turpināt.
+
+**Stāvoklis 29.12.2026., ap 07:50 UTC** (šī sadaļa ir noteicošā; viss zem tās ir vēsture):
 
 | Kas | Vērtība |
 |---|---|
 | `main` un publiskā vide | 0.49.3: 0.49.2 funkcijas ar īstu kameru (Jānis 28.12.) |
-| Testa vide | 0.52.0, zars `claude/project-thread-r9jpnf`, [PR 34](https://github.com/cadet-tools/DrayRay/pull/34), nav apvienots, gaida Jāņa aprobāciju |
-| Gatavs, testa vidē vēl nav | 0.55.0 (tuvināšana logā, sava lāzera krāsa, telefona kadru rādītājs); gaida Jāņa „jā” |
-| Codex audits | pabeigts; agrākā koda iesaldēšana Claude vairs nav spēkā; Codex dizainu saglabā |
-| Nākamie zari | `b66q7r-taktiskie`, tad `rw393s`, pa vienam pēc aprobācijas |
-| Pēc tam | darbs bez interneta (`mwjxn4-03f`); vairākas kameras vienai personai (vispirms plāns Jānim) |
-| Paralēli | Studio: mērķu sagatavošanas rīks (līdz 12 mērķiem, dažādi stūru kodi); progresa un plāna lapa (zars `claude/project-thread-v2vjrk`, `progress/`) |
-| Atjaunošanas punkti | `atjaunosana-v0.28.0`, `atjaunosana-v0.49.2` |
+| Testa vide | **0.71.0** (izvietota 29.12. 11:29 pēc Rīgas laika, pilnās pārbaudes zaļas), zars `claude/project-thread-r9jpnf`, [PR 34](https://github.com/cadet-tools/DrayRay/pull/34) (melnraksts), gaida Jāņa aprobāciju. Kas tajā ir: [CHANGELOG](../CHANGELOG.md) |
+| Zarā `pm6k14` | Studio scenāriju bibliotēka (ST 1. solis) |
+| Nākamie darbi | F01–F10 ([uzdevums](uzdevumi/14_rezimi_un_8_pozicijas.md)) nodošana un aprobācija; 0.72.0 (vingrinājumi vadītāja nodarbībā, zarā `km70vw`, testa vidē vēl nav); [Studio ST01–ST16](uzdevumi/07_studio.md); ceļvedis pēc lielo izmaiņu apvienošanas |
+| Vēlāk | trāpījumu īsa saglabāšana telefonā; darbs bez interneta (`mwjxn4-03f`) |
+| Aprobācija | tikai [DRYRAY CONTROL](https://dryray-control.cadet-latvia.workers.dev); atsevišķus dokumentus neveido |
+| Pārbaudes | viss jaunais pārbaudīts tikai ar imitāciju |
+| Atjaunošanas punkti | `atjaunosana-v0.28.0`, `atjaunosana-v0.49.2`, `atjaunosana-v0.69.0` |
 
-Visi zari un PR: [plāns](DRYRAY_PLANS.md#zari-un-pr). Noteikumi: [AGENTS.md](../AGENTS.md).
+Versijas testa vidē nonāk secīgi vienā zarā; pirms push uz PR 34 saskaņo ar tveršanas pavedienu. Visi zari un PR: [plāns](DRYRAY_PLANS.md#zari-un-pr). Noteikumi: [AGENTS.md](../AGENTS.md).
 
 ## V0.46.3 aprobācija
 
@@ -48,7 +50,7 @@ Testa vidē izvietota V0.46.1 (būve `613c416`; darba zara dokumentācijas pamat
 | Iepriekšējais atjaunošanas punkts | 0.44.0, commit `f67118e` |
 | Nodošanas zars (kods + šī dokumentācija) | `claude/project-thread-ti74ua`; no `759bc00` atšķiras tikai dokumenti |
 | `main` | `d6b5bc4` (programma 0.28.0) |
-| Testa vide | 0.45.0, https://dryray-tests.cadet-latvia.workers.dev (vajag frāzi, kas ir Jānim) |
+| Testa vide | **0.71.0** (izvietota 29.12. 11:29 pēc Rīgas laika, pilnās pārbaudes zaļas), zars `claude/project-thread-r9jpnf`, [PR 34](https://github.com/cadet-tools/DrayRay/pull/34) (melnraksts), gaida Jāņa aprobāciju. Kas tajā ir: [CHANGELOG](../CHANGELOG.md) |
 | Publiskā vide | 0.28.0, https://dryray.cadet-latvia.workers.dev |
 | GitHub pārbaudes uz `759bc00` | testi, demonstrācija, testa vide, īstais starpnieks: izturētas |
 

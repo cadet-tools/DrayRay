@@ -2,8 +2,10 @@
 // (arī garām trāpījumiem ārpus gredzeniem).
 
 import { t } from './i18n.js';
+import { isFar } from './scoring.js';
 
-export function targetLayout(canvas, config) {
+// far: trāpījumi tālu ārpus lapas; tad zīmējumu attālina, lai tos redz.
+export function targetLayout(canvas, config, far = []) {
   const W = canvas.width;
   const Hh = canvas.height;
   const A = config.targetAspect || 1;
@@ -12,13 +14,15 @@ export function targetLayout(canvas, config) {
   const marginMm = config.pageMarginMm ?? 12;
   const marginX = marginMm / spanX;
   const marginY = marginMm / spanY;
-  const sheetW = 1 + marginX * 2;
-  const sheetH = A + marginY * 2;
+  const left = Math.min(-marginX, ...far.map((s) => s.u - 0.08));
+  const top = Math.min(-marginY, ...far.map((s) => s.v - 0.08));
+  const viewW = Math.max(1 + marginX, ...far.map((s) => s.u + 0.08)) - left;
+  const viewH = Math.max(A + marginY, ...far.map((s) => s.v + 0.08)) - top;
   const cyNorm = A / 2;
   const pad = Math.max(8, Math.min(W, Hh) * 0.04);
 
   const canvasAspect = W / Hh;
-  const sheetAspect = sheetW / sheetH;
+  const sheetAspect = viewW / viewH;
   let drawW, drawH;
   if (sheetAspect > canvasAspect) {
     drawW = W - pad * 2;
@@ -31,14 +35,14 @@ export function targetLayout(canvas, config) {
   const oy = (Hh - drawH) / 2;
 
   const toPx = (u, v) => ({
-    x: ox + ((u + marginX) / sheetW) * drawW,
-    y: oy + ((v + marginY) / sheetH) * drawH
+    x: ox + ((u - left) / viewW) * drawW,
+    y: oy + ((v - top) / viewH) * drawH
   });
 
-  const pageW = drawW * (1 / sheetW);
-  const pageH = drawH * (A / sheetH);
-  const pageOx = ox + drawW * (marginX / sheetW);
-  const pageOy = oy + drawH * (marginY / sheetH);
+  const pageW = drawW / viewW;
+  const pageH = drawH * (A / viewH);
+  const { x: pageOx, y: pageOy } = toPx(0, 0);
+  const sheet = toPx(-marginX, -marginY);
   const cx = pageOx + pageW * 0.5;
   // cyNorm = A/2 ir mērķa plaknes koordināte (0..A), nevis pikseļu frakcija (0..1).
   const cy = pageOy + pageH * 0.5;
@@ -46,9 +50,9 @@ export function targetLayout(canvas, config) {
 
   return {
     W, Hh, A, cx, cy, Rpx, toPx, cyNorm,
-    ox, oy, drawW, drawH,
+    ox: sheet.x, oy: sheet.y, drawW: pageW * (1 + marginX * 2), drawH: pageH * ((A + marginY * 2) / A),
     pageOx, pageOy, pageW, pageH,
-    marginX, marginY, sheetW, sheetH,
+    marginX, marginY,
     markerSizeX: (config.markerSizeMm ?? 35) / spanX,
     markerSizeY: (config.markerSizeMm ?? 35) / spanY
   };
@@ -82,15 +86,15 @@ export function drawShotTraces(ctx, shots, toPx, options = {}) {
     ctx.globalAlpha = highlightIndex >= 0 && !hi ? 0.15 : 1;
     const miss = !shot.score;
     const col = _traceColors(hi, miss);
-    const start = toPx(trace[0].u, trace[0].v);
-    const end = toPx(trace[trace.length - 1].u, trace[trace.length - 1].v);
+    const start = toPx(trace[0].u, trace[0].v, shot);
+    const end = toPx(trace[trace.length - 1].u, trace[trace.length - 1].v, shot);
 
     if (trace.length >= 2) {
       ctx.strokeStyle = col.glow;
       ctx.lineWidth = hi ? 9 : 7;
       ctx.beginPath();
       trace.forEach((pt, j) => {
-        const p = toPx(pt.u, pt.v);
+        const p = toPx(pt.u, pt.v, shot);
         if (j) ctx.lineTo(p.x, p.y);
         else ctx.moveTo(p.x, p.y);
       });
@@ -100,7 +104,7 @@ export function drawShotTraces(ctx, shots, toPx, options = {}) {
       ctx.lineWidth = hi ? 4 : 3;
       ctx.beginPath();
       trace.forEach((pt, j) => {
-        const p = toPx(pt.u, pt.v);
+        const p = toPx(pt.u, pt.v, shot);
         if (j) ctx.lineTo(p.x, p.y);
         else ctx.moveTo(p.x, p.y);
       });
@@ -280,18 +284,26 @@ export function drawDigitalTarget(ctx, canvas, shots, config, options = {}) {
     showTotal = false,
     title = '',
     highlightIndex = -1,
-    showTraces = true
+    showTraces = true,
+    picture = null // zonu lapas zīmējums gredzenu vietā
   } = options;
 
-  const layout = targetLayout(canvas, config);
+  const layout = targetLayout(canvas, config, shots.filter((s) => isFar(s, config.targetAspect || 1)));
   const { W, Hh, toPx } = layout;
 
   ctx.clearRect(0, 0, W, Hh);
   ctx.fillStyle = '#1a1f1e';
   ctx.fillRect(0, 0, W, Hh);
 
-  drawPageSheet(ctx, layout, config);
-  drawHitRings(ctx, layout, config, shots, highlightIndex);
+  if (picture) {
+    const { ox, oy, drawW, drawH, pageOx, pageOy, pageW, pageH } = layout;
+    ctx.fillStyle = '#b8b8b8';
+    ctx.fillRect(ox, oy, drawW, drawH);
+    if (picture.complete && picture.naturalWidth) ctx.drawImage(picture, pageOx, pageOy, pageW, pageH);
+  } else {
+    drawPageSheet(ctx, layout, config);
+    drawHitRings(ctx, layout, config, shots, highlightIndex);
+  }
 
   if (showTraces) drawShotTraces(ctx, shots, toPx, { highlightIndex });
 

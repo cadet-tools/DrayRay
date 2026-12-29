@@ -6,7 +6,7 @@ import { EXERCISES, exercise } from '../exercises.js';
 import { readShotCount } from '../menu.js';
 import { h } from '../shell/dom.js';
 
-export const WIP_ROUTES = ['izaicinajums', 'pamatkurss', 'duelis'];
+export const WIP_ROUTES = ['izaicinajums', 'pamatkurss'];
 
 export const exerciseName = (ex, shots) => t(`ex.${ex.id}`, { n: shots });
 
@@ -31,6 +31,7 @@ export class Home {
 
   // Vingrinājumu kartītes; lieto gan sadaļā „Vingrinājumi”, gan nodarbības 1. solī.
   cards(list, { selected, instructor }) {
+    this.instructor = instructor;
     return EXERCISES
       .filter((ex) => (list === 'all' || ex.group === list) && !(instructor && ex.id === 'free'))
       .map((ex) => this._card(ex, selected));
@@ -41,7 +42,6 @@ export class Home {
     const head = h('span', { class: 'ex-icon' });
     head.innerHTML = icon(ex.icon);
     const parts = [head,
-      ex.wip ? h('span', { class: 'wip' }, t('common.wip')) : null,
       h('b', {}, ex.id === 'custom' ? t('ex.customTitle') : t(`ex.${ex.id}`, { n })),
       h('span', { class: 'ex-about' }, t(`ex.${ex.id}About`, { n }))];
     let card;
@@ -58,7 +58,7 @@ export class Home {
       input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); apply(); } });
       card = h('div', { class: 'ex-card', 'data-ex': ex.id }, ...parts, h('div', { class: 'custom-row' }, input, use), error);
     } else {
-      card = h('button', { type: 'button', class: 'ex-card', 'data-ex': ex.id, disabled: !!ex.wip }, ...parts);
+      card = h('button', { type: 'button', class: 'ex-card', 'data-ex': ex.id }, ...parts);
       card.addEventListener('click', () => { audio.click(); this.onPick(ex); });
     }
     if (selected === ex.id) card.classList.add('selected');

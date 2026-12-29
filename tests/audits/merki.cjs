@@ -64,12 +64,12 @@ const CODES = ['10 / 20', '50 / 60', '90 / 100', '130 / 140'];
       await p.context().close();
     }
 
-    // Manuāla izvēle: aizņemts mērķis citam nav pieejams; vienu laukumu nevar iezīmēt divreiz.
+    // Manuāla izvēle: neatrasts mērķis nav rezervēts; vienu laukumu nevar iezīmēt divreiz.
     for (const [lang, vp] of [['lv', { width: 1366, height: 768 }], ['en', { width: 390, height: 844 }]]) {
       p = await open({ sheets: [0, 1], mode: 'manual', lang, vp: { width: 1366, height: 768 } });
       await p.setViewportSize(vp);
       const taken = await p.$$eval('.target-select', (e) => e.map((s) => [...s.options].filter((o) => o.disabled).map((o) => o.value)));
-      ok(`${lang}: aizņemts mērķis sarakstā nav pieejams`, JSON.stringify(taken) === '[["1"],["0"]]', taken);
+      ok(`${lang}: neatrasts mērķis nav rezervēts citam logam`, JSON.stringify(taken) === '[[],[]]', taken);
       const mark = async (i) => {
         const canvas = p.locator('.shooter canvas.view, .shooter canvas').nth(i);
         await canvas.scrollIntoViewIfNeeded();

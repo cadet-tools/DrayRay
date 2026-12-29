@@ -9,12 +9,14 @@ export function cameraPicks({ getSession, onPick }) {
     const session = getSession();
     const devices = session ? (await listVideoInputs()).filter((d) => d.deviceId) : [];
     if (session !== getSession()) return;
+    // Dalībnieka papildu kameras izvēlas pie to mērķiem (flow/posts.js).
+    const main = session ? session.cameras.filter((c) => !session.shooters.length || session.shooters.some((s) => s.camera === c)) : [];
     for (const id of ['soloCameras', 'setCameras']) {
-      el(id).replaceChildren(...(session && devices.length ? session.cameras : []).map((cam, i) => {
+      el(id).replaceChildren(...(session && devices.length ? main : []).map((cam, i) => {
         const row = document.createElement('label');
         row.className = 'camera-pick';
         const name = document.createElement('span');
-        if (session.cameras.length > 1) put(name, 'camera.n', { n: i + 1 }); else put(name, 'win.camera');
+        if (main.length > 1) put(name, 'camera.n', { n: i + 1 }); else put(name, 'win.camera');
         const select = document.createElement('select');
         devices.forEach((d) => select.add(new Option(d.label, d.deviceId)));
         // Kamera, kas neieslēdzās, sarakstā nav iezīmēta, lai jebkuru var izvēlēties.

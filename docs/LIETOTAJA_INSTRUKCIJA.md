@@ -61,10 +61,14 @@ DRYRAY galvenā daļa ir treniņš. Izglītības sadaļa ir saglabāta, bet izv�
 
 ## 2. Izdrukā mērķus
 
-1. Atver **Izvēlne → Aprīkojums**, spied **Mērķi drukāšanai** un tad **Drukāt visus**.
+1. Atver **Izvēlne → Mērķu bibliotēka**. Izvēlies, cik lapu komplektā (1–4), un pie vajadzīgā mērķa spied **Drukāt**. Sadaļā **Komplekts vingrinājumam** programma iesaka mērķi izvēlētajam vingrinājumam.
 2. Izvēlies A4 un **100% mērogu**, bez pielāgošanas lapai.
 3. Katram dalībniekam vajag savu lapu: 1. dalībniekam „Mērķis 1”, otrajam „Mērķis 2”.
 4. Piestiprini lapu līdzeni. Visiem četriem stūru kodiem jābūt redzamiem.
+
+Programma punktus pagaidām skaita pēc 10 gredzeniem ap lapas centru, tāpēc precīzi rezultāti ir gredzenu mērķim un siluetam ar gredzeniem. Pārējo mērķu zonas vēl neskaita.
+
+**Vadības lapa.** Izdrukā to un novieto kamerai redzamā vietā, prom no mērķiem. Šāviens pa **SĀKT / APTURĒT** sāk vai aptur sēriju, pa **NOTĪRĪT** notīra rezultātu (tikai tad, kad sērija nenotiek). Vajag automātisko mērķa atrašanu. Individuālajā treniņā drošībai jābūt apstiprinātai.
 
 ## 3. Izvēlies, kas trenējas
 
@@ -89,6 +93,17 @@ Ja treniņa laikā parādās, ka mērķis pazudis vai pakustējies, parādi kame
 ![Treniņš](ekranuznemumi/0.21.1_trenins.jpg)
 
 ![Rezultāts](ekranuznemumi/0.20_rezultats.jpg)
+
+### Vingrinājumi un dueļi
+
+Sadaļā **Vingrinājumi** individuālajā vidē ir arī grupēšana, ieskaite, sērija ar laiku, ātrums, precizitāte un ātrums, uz signālu, šaut / nešaut un secība. Sadaļā **Duelis** ir seši dueļi 2–4 dalībniekiem.
+
+1. Izvēlies veidu un, ja jautā, dalībnieku vai mērķu skaitu. Katram mērķim vajag savu izdrukātu lapu, visām jābūt vienas kameras skatā.
+2. Apstiprini drošību un spied **Sākt**. Ja ir nejaušs signāls, gaidi pīkstienu.
+3. Šāviens pirms signāla kārtu sāk no jauna; atkārtotu neieskaita un kārtu šis dalībnieks zaudē.
+Vēl ir nosauktā vieta (pēc signāla trāpi tur, kur pateikts), atmiņa, laika norma, seši ātri, šāviena pulkstenis, bez kļūdas, pulkstenis un 101 (atņem punktus tieši līdz nullei).
+
+4. Beigās redzams rezultāts vai uzvarētājs. **Vēlreiz** sāk to pašu uzdevumu, **Apturēt** kārtu neieskaita.
 
 ## 5. Grupas nodarbība
 
@@ -140,7 +155,8 @@ Ja šāviens reģistrēts kļūdaini, vadītājs mērķa loga augšā spiež **L
 
 Poga **Iestatījumi** treniņa ekrāna augšā:
 
-- **Sērija:** šāvienu skaits, kodu norādes un treniņa attēls (**Kamera / Grafiskais**).
+- **Sērija:** šāvienu skaits, kodu norādes, **Tvert ap mērķi** un treniņa attēls (**Kamera / Grafiskais**).
+- **Tvert ap mērķi (Tvert / Netvert):** ieslēgts, ieskaita arī garāmšāvienus ap lapu (0 punktu) un rāda visu, ko redz kamera. Tas pats slēdzis ir treniņa sākumā. Ja istabā kustība vai mirgo gaismas, var rasties viltus šāvieni. Ja vienā kamerā ir vairāki mērķi, laukumu starp tiem dala pa vidu; „?” pie šāviena nozīmē, ka tas trāpīja pie robežas.
 - **Sarkanais uz gaiša fona** („Papildu”; web kamera, sarkanais lāzers): uztver punktu arī pēc sarkanuma. Izslēdz, ja parādās viltus šāvieni.
 - **Kalibrēšana:** tiklīdz kamera redz mērķi, programma ekrāna vidū piedāvā kalibrēt gaismai. Tās laikā turi kameru un mērķi nekustīgi (telefonu noliec, netur rokā) un nešauj. Vari izvēlēties **Neveikt kalibrēšanu**.
 - **Kamera:** kameras izvēle, auto kalibrācija un ekspozīcija. Auto kalibrāciju palaid pēc kameras novietošanas; tās laikā nelieto lāzeru un nestāvi priekšā mērķim.
@@ -249,6 +265,16 @@ Ja sērijā ir vismaz 3 trāpījumi, zem rezultāta ir poga „Analizēt”. Tā
 ## Izstrādātāja režīms (testēšanai)
 
 **Iestatījumi → Atvērt izstrādātāja logu** (vai Ctrl+Shift+D) atver jaunu logu. **Žurnālā** redzams, kas spiests, kas atvēries, paziņojumi, stāvokļi, kamera un kļūdas; ar **Lejupielādēt žurnālu** vai **Kopēt tekstu** to var pievienot kļūdas aprakstam. **Ierīce**, **Krātuve** un **Rādīšana** palīdz pārbaudīt datoru vai telefonu: elementu robežas, pieskārieni, ekrāna izmērs. Dati paliek šajā pārlūkā; ievadīto tekstu neraksta, dalībnieku vārdus aizklāj. Režīmu izslēdz cilnē **Lietotne**.
+
+## Projektora mērķis (izstrādē)
+
+Plāksnes uz sienas vai monitorā, ko trāpot tās pagriežas. Vajag sarkanu lāzeru un krāsu kameru.
+
+1. Izvēlnē atver „Projektora mērķis” un nospied „Atvērt projektora logu”. Ievelc logu projektora vai monitora ekrānā un ar dubultklikšķi ieslēdz pilnu ekrānu.
+2. Pavērs kameru tā, lai tā redz visu attēlu, un nospied „Kalibrēt”: tālāk viss notiek pats (gaišs ekrāns, pieci apļi melnā, spēles aina), un programma iestata ekspozīciju un punkta jutību. Pēc tam šauj piecos krustos: aplītim jāparādās tur, kur redzi sarkano punktu. Programma parāda nobīdi, un vari „Turpināt” vai „Kalibrēt vēlreiz”. Ja neizdodas, „Atzīmēt stūrus ar roku”. Ja kameru vai projektoru pakustina, kalibrē vēlreiz.
+3. Izvēlies 1 vai 2 šāvējus un „Sākt”. Divatā A šauj kreisās puses plāksnes, B labās; trāpītā pārlec pretiniekam. Uzvar tas, kura puse paliek tukša, vai pēc 60 sekundēm tas, kam plākšņu mazāk.
+
+Programmas logam jāpaliek redzamam. **Glancēts ekrāns atstaro staru kā spogulis:** novieto to tā, lai stars neatlec pret cilvēkiem.
 
 ## Ja kaut kas nestrādā
 

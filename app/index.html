@@ -11,6 +11,10 @@
   <link rel="stylesheet" href="./css/app.css">
   <link rel="stylesheet" href="./css/shell.css">
   <link rel="stylesheet" href="./css/flow.css">
+  <link rel="stylesheet" href="./css/studio.css">
+  <link rel="stylesheet" href="./css/help.css">
+  <link rel="stylesheet" href="./css/drills.css">
+  <link rel="stylesheet" href="./css/projector.css">
   <script>
     window.Module = {
       onRuntimeInitialized(){ window.dispatchEvent(new Event('opencv-ready')); }
@@ -28,6 +32,7 @@
   <symbol id="ic-print" viewBox="0 0 24 24"><path d="M7 9V4h10v5M7 17H4V9h16v8h-3M7 14h10v6H7z"/></symbol>
   <symbol id="ic-back" viewBox="0 0 24 24"><path d="M10 6l-6 6 6 6M4 12h16"/></symbol>
   <symbol id="ic-next" viewBox="0 0 24 24"><path d="M14 6l6 6-6 6M20 12H4"/></symbol>
+  <symbol id="ic-zoom" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M10.5 4a6.500 6.500 0 1 1 0 13a6.500 6.500 0 0 1 0-13M15.500 15.500L21 21M7.500 10.500h6M10.500 7.500v6"/></symbol>
   <symbol id="ic-full" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol>
   <symbol id="ic-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
   <symbol id="ic-bell" viewBox="0 0 24 24"><path d="M6 17v-6a6 6 0 0 1 12 0v6l2 1H4zM10 21h4"/></symbol>
@@ -35,6 +40,7 @@
   <symbol id="ic-user" viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM5 20c0-4 3-6 7-6s7 2 7 6"/></symbol>
   <symbol id="ic-login" viewBox="0 0 24 24"><path d="M13 4h6v16h-6M4 12h11M11 8l4 4-4 4"/></symbol>
   <symbol id="ic-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+  <symbol id="ic-noaround" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" stroke-dasharray="3 3"/><path d="M4 20 20 4"/></symbol>
   <symbol id="ic-aim" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 2v6M12 16v6M2 12h6M16 12h6"/></symbol>
   <symbol id="ic-dots" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 10h.5M14 11h.5M11 14h.5"/></symbol>
   <symbol id="ic-check" viewBox="0 0 24 24"><path d="M4 13l5 5L20 7"/></symbol>
@@ -78,6 +84,7 @@
       <button type="button" data-lang-set="en" lang="en">EN</button>
     </div>
     <a class="who-link" id="roleLink" href="#/kas" data-route="kas" data-i18n-attr="title:menu.switch"><svg class="ic" aria-hidden="true"><use href="#ic-user"/></svg><span><b id="roleName"></b><small id="roleSub"></small></span></a>
+    <a class="btn-link" id="studioLink" href="#/studio" data-route="studio" data-i18n="bar.studio"></a>
     <button type="button" id="menuBtn" aria-haspopup="dialog" aria-controls="navDlg"><svg class="ic" aria-hidden="true"><use href="#ic-menu"/></svg><span data-i18n="nav.menu"></span></button>
     <a class="btn-link" id="backHome" href="#/" data-route="" data-i18n="common.toStart"></a>
   </div>
@@ -157,7 +164,6 @@
         <svg class="ic" aria-hidden="true"><use href="#ic-people"/></svg>
         <span class="hex-label" data-i18n="home.duel"></span>
         <span class="hex-value" data-i18n="home.duelSub"></span>
-        <span class="wip" data-i18n="common.wip"></span>
       </a>
       <img class="ring-core" src="./assets/dr-mark.png" alt="">
       <button type="button" id="trainBtn" class="hex hex--bottom hex--go">
@@ -209,7 +215,7 @@
   </main>
   <main class="pane-view sheet" data-view="exercises">
     <div class="course"><p><span data-i18n="home.course"></span> <span class="wip" data-i18n="common.wip"></span></p><a class="btn-link" href="#/pamatkurss" data-route="pamatkurss" data-i18n="ex.courseMore"></a></div>
-    <div class="choices filters" id="exFilter" role="group" data-i18n-attr="aria-label:ex.filter"><button type="button" data-f="all" data-i18n="ex.all"></button><button type="button" data-f="precision" data-i18n="ex.precision"></button><button type="button" data-f="speed" data-i18n="ex.speed"></button><button type="button" data-f="duo" data-i18n="ex.duo"></button></div>
+    <div class="choices filters" id="exFilter" role="group" data-i18n-attr="aria-label:ex.filter"><button type="button" data-f="all" data-i18n="ex.all"></button><button type="button" data-f="precision" data-i18n="ex.precision"></button><button type="button" data-f="speed" data-i18n="ex.speed"></button><button type="button" data-f="tactical" data-i18n="ex.tactical"></button><button type="button" data-f="games" data-i18n="ex.games"></button><button type="button" data-f="duo" data-i18n="ex.duo"></button></div>
     <ul class="ex-cards" id="exList"></ul>
   </main>
   <main class="pane-view prep" data-view="prep" id="prep">
@@ -232,7 +238,7 @@
 
       <div class="pane" data-pane="shooters">
         <h3 data-i18n="prep.laneCount"></h3>
-        <div class="choices" id="shooterChooser" role="group" data-i18n-attr="aria-label:prep.laneCount"><button type="button" data-n="1">1</button><button type="button" data-n="2">2</button><button type="button" data-n="3">3</button><button type="button" data-n="4">4</button></div>
+        <div class="choices" id="shooterChooser" role="group" data-i18n-attr="aria-label:prep.laneCount"><button type="button" data-n="1">1</button><button type="button" data-n="2">2</button><button type="button" data-n="3">3</button><button type="button" data-n="4">4</button><button type="button" data-n="5">5</button><button type="button" data-n="6">6</button><button type="button" data-n="7">7</button><button type="button" data-n="8">8</button></div>
         <div id="regTurns" class="reg-box"></div>
       </div>
 
@@ -531,6 +537,7 @@
     </div>
     <div class="actions">
       <button id="printTargetsBtn" type="button" data-i18n-attr="title:setup.printHint"><svg class="ic" aria-hidden="true"><use href="#ic-print"/></svg><span data-i18n="bar.targets"></span></button>
+      <button id="studioBtn" type="button" data-i18n-attr="title:bar.studio"><svg class="ic" aria-hidden="true"><use href="#ic-target"/></svg><span data-i18n="bar.studio"></span></button>
       <button id="muteBtn" type="button" data-mute><svg class="ic" aria-hidden="true"><use href="#ic-sound"/></svg><span class="mute-label"></span></button>
       <button id="phoneCamBtn" type="button" data-i18n-attr="title:conn.addCamera"><svg class="ic" aria-hidden="true"><use href="#ic-phone"/></svg><span data-i18n="conn.camShort"></span></button>
       <button id="resBtn" type="button" data-i18n-attr="title:res.title;aria-label:res.title"><svg class="ic" aria-hidden="true"><use href="#ic-screen"/></svg><span data-i18n="res.short"></span></button>
@@ -548,9 +555,27 @@
     <button type="button" id="soloTest" data-i18n-attr="title:win.testTitle"></button>
     <label class="field distance-field"><span data-i18n="dist.label"></span><select class="distance-select"><option value="" data-i18n="dist.none"></option></select></label>
     <div id="soloCameras" class="camera-picks"></div>
+    <div id="soloMulti" class="around"></div>
+    <div class="around posts">
+      <h3 data-i18n="solo.postsTitle"></h3>
+      <ul id="postList"></ul>
+      <button type="button" id="postAdd" data-i18n="solo.postsAdd"></button>
+      <p class="hint" id="postHint"></p>
+    </div>
+    <div class="around">
+      <h3 data-i18n="set.around"></h3>
+      <div class="choices" id="aroundSolo" role="group" data-i18n-attr="aria-label:set.around"><button type="button" data-around="on" data-i18n="set.aroundOn"></button><button type="button" data-around="off" data-i18n="set.aroundOff"></button></div>
+      <p class="hint" data-i18n="set.aroundHint"></p>
+    </div>
+    <div class="around">
+      <h3 data-i18n="set.masks"></h3>
+      <div class="choices" id="masksSolo" role="group" data-i18n-attr="aria-label:set.masks"><button type="button" data-masks="on" data-i18n="win.maskOn"></button><button type="button" data-masks="off" data-i18n="win.maskOff"></button></div>
+      <button type="button" id="soloMaskAdd" data-i18n="win.maskAdd"></button>
+      <p class="hint" data-i18n="win.maskHint"></p>
+    </div>
     <div class="together">
       <h3 data-i18n="solo.together"></h3>
-      <div class="choices" id="soloTogether" role="group" data-i18n-attr="aria-label:solo.together"><button type="button" data-n="2">2</button><button type="button" data-n="3">3</button><button type="button" data-n="4">4</button></div>
+      <div class="choices" id="soloTogether" role="group" data-i18n-attr="aria-label:solo.together"><button type="button" data-n="2">2</button><button type="button" data-n="3">3</button><button type="button" data-n="4">4</button><button type="button" data-n="5">5</button><button type="button" data-n="6">6</button><button type="button" data-n="7">7</button><button type="button" data-n="8">8</button></div>
       <p class="hint" data-i18n="solo.togetherHint"></p>
     </div>
     <div class="choices feed-choice" id="feedSolo" role="group" data-i18n-attr="aria-label:feed.label"><button type="button" data-feed="camera" data-i18n="feed.camera"></button><button type="button" data-feed="graphic" data-i18n="feed.graphic"></button></div>
@@ -582,7 +607,7 @@
       <span id="resultLabel"></span>
       <p class="result-total"><b id="resultTotal">0</b> <span id="resultOf"></span></p>
       <p class="hint hidden" id="resultFree" data-i18n="solo.freeNote"></p>
-      <table class="result-table"><thead><tr><th scope="col" data-i18n="score.shot"></th><th scope="col" id="resultPointsHead" data-i18n="score.points"></th><th scope="col" data-i18n="score.time"></th></tr></thead><tbody id="resultRows"></tbody></table>
+      <table class="result-table"><thead><tr><th scope="col" data-i18n="score.shot"></th><th scope="col" id="resultTargetHead" class="hidden" data-i18n="solo.postsTarget"></th><th scope="col" id="resultPointsHead" data-i18n="score.points"></th><th scope="col" data-i18n="score.time"></th></tr></thead><tbody id="resultRows"></tbody></table>
       <div id="resultAnalysis"></div>
       <p id="resultTime"></p>
       <p id="resultDistance" class="hidden"></p>
@@ -594,6 +619,7 @@
   </section>
 
   <main id="shooterGrid"></main>
+  <div id="sideDivider" role="separator" aria-orientation="vertical" tabindex="0" data-i18n-attr="aria-label:solo.sideWidth;title:solo.sideWidthHint"></div>
 
   <section id="rounds" class="rounds hidden" aria-labelledby="roundsTitle">
     <header><h3 id="roundsTitle" data-i18n="rounds.title"></h3><button type="button" id="roundsClose" data-i18n="common.close"></button></header>
@@ -623,6 +649,12 @@
         <h3 data-i18n="set.guides"></h3>
         <button id="guidesBtn" type="button"></button>
         <p class="hint" data-i18n="set.guidesHint"></p>
+        <h3 data-i18n="set.around"></h3>
+        <div class="choices" id="aroundSet" role="group" data-i18n-attr="aria-label:set.around"><button type="button" data-around="on" data-i18n="set.aroundOn"></button><button type="button" data-around="off" data-i18n="set.aroundOff"></button></div>
+        <p class="hint" data-i18n="set.aroundHint"></p>
+        <h3 data-i18n="set.masks"></h3>
+        <div class="choices" id="masksSet" role="group" data-i18n-attr="aria-label:set.masks"><button type="button" data-masks="on" data-i18n="win.maskOn"></button><button type="button" data-masks="off" data-i18n="win.maskOff"></button></div>
+        <p class="hint" data-i18n="set.masksHint"></p>
         <h3 data-i18n="feed.label"></h3>
         <div class="choices feed-choice" id="feedSet" role="group" data-i18n-attr="aria-label:feed.label"><button type="button" data-feed="camera" data-i18n="feed.camera"></button><button type="button" data-feed="graphic" data-i18n="feed.graphic"></button></div>
         <p class="hint" data-i18n="feed.hint"></p>
@@ -753,6 +785,7 @@
     <p id="confirmText"></p>
     <div class="dialog-actions">
       <button id="confirmCancel" value="" data-i18n="common.cancel"></button>
+      <button id="confirmAlt" class="hidden" value="alt"></button>
       <button id="confirmOk" class="danger" value="ok"></button>
     </div>
   </form>
@@ -760,5 +793,6 @@
 
 <script type="module" src="./src/dev/log.js"></script>
 <script type="module" src="./src/app.js"></script>
+<script type="module" src="./src/help/help.js"></script>
 </body>
 </html>

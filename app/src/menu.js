@@ -14,6 +14,8 @@ import { byShots, exercise } from './exercises.js';
 import { groupPanel } from './flow/groups.js';
 import { registrationPanel } from './flow/register.js';
 import { loadPeople } from './data/people.js';
+import { BASE_TARGETS } from './targets/codes.js';
+import { fillType, setCameraType, typeSelect } from './cameraTypes.js';
 
 export const STEPS = ['exercise', 'shooters', 'equip', 'form', 'safety', 'list'];
 const HEADINGS = { exercise: 'prep.qExercise', shooters: 'prep.qShooters', equip: 'prep.qEquip', form: 'prep.qForm', safety: 'prep.qSafety', list: 'prep.qList' };
@@ -93,7 +95,7 @@ export class Menu {
     pick('cameraChooser', 'n', 'cameraCount');
     // Jauna noteikšanas vai pozīciju izvēle atceļ logos agrāk mainīto.
     el('setupModeSeg').addEventListener('click', () => { state.windowModes = []; this.onChange(); });
-    for (const id of ['shooterChooser', 'cameraChooser']) el(id).addEventListener('click', () => { state.windowTargets = []; state.windowCameras = []; this.onChange(); });
+    for (const id of ['shooterChooser', 'cameraChooser']) el(id).addEventListener('click', () => { state.windowTargets = []; state.windowCameras = []; state.windowAround = []; state.windowView = []; state.windowZones = []; state.windowMasks = []; state.windowMasksOn = []; state.windowExtra = []; state.windowPerTarget = []; state.windowZoom = []; state.windowLaser = []; this.onChange(); });
     onChoice('setupShotPresets', 'n', (v) => { audio.click(); this.setShots(Number(v)); });
     pick('setupModeSeg', 'm', 'detectionMode', String);
     pick('setupCamProfileSeg', 'p', 'cameraProfile', String);
@@ -288,7 +290,10 @@ export class Menu {
         this._renderRoster();
         this.onChange();
       });
-      row.append(span, sel);
+      // Veids pieder kamerai; vienā treniņā tos var kombinēt. Telefonam izvēles nav.
+      const type = typeSelect(pick, s.cameraProfile, (value) => { audio.click(); setCameraType(sel.value, value); });
+      sel.addEventListener('change', () => fillType(type, sel.value, s.cameraProfile));
+      row.append(span, sel, type);
       wrap.appendChild(row);
     }
   }
@@ -297,7 +302,7 @@ export class Menu {
   _renderRoster() {
     const s = this.state;
     const slots = assignCameraSlots(s.shooterCount, s.cameraCount);
-    const targets = assignTargets(s.shooterCount, TARGET_CONFIG.targets.length, s.windowTargets);
+    const targets = assignTargets(s.shooterCount, BASE_TARGETS.length, s.windowTargets);
     el('assignPreview').replaceChildren(...slots.map((slot, i) => {
       const item = document.createElement('li');
       item.className = 'assign-item';

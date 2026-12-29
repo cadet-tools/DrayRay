@@ -13,11 +13,12 @@ const oneOf = (...list) => (v) => list.includes(v);
 // Trāpījumi tāfelē: [u, v, punkti, laiks sekundēs].
 export const BOARD_MAX = 60;
 export const TRACE_SENT = 20; // kustības līnijas punkti vienam šāvienam
-const point = (x) => Array.isArray(x) && x.length === 2 && within(-0.2, 1.2)(x[0]) && within(-0.2, 3)(x[1]);
+// Plašas robežas: ar „Tvert ap mērķi” trāpījums var būt tālu no lapas.
+const point = (x) => Array.isArray(x) && x.length === 2 && within(-10, 10)(x[0]) && within(-10, 12)(x[1]);
 // Kustības līnijas punkts: [u, v, sekundes kopš trāpījuma]; laiks vajadzīgs tādai pašai atskaņošanai kā vadītāja ekrānā.
 const step = (x) => Array.isArray(x) && (x.length === 2 || (x.length === 3 && within(0, 60)(x[2]))) && point(x.slice(0, 2));
 const trace = (x) => Array.isArray(x) && x.length <= TRACE_SENT && x.every(step);
-const shot = (x) => Array.isArray(x) && x.length === 4 && within(-0.2, 1.2)(x[0]) && within(-0.2, 3)(x[1]) && within(0, 10)(x[2]) && within(0, 1e6)(x[3]);
+const shot = (x) => Array.isArray(x) && x.length === 4 && within(-10, 10)(x[0]) && within(-10, 12)(x[1]) && within(0, 10)(x[2]) && within(0, 1e6)(x[3]);
 
 export const LESSON_STEPS = ['waiting', 'presence', 'approval', 'safety', 'approved', 'queued', 'next', 'goto', 'inpos', 'seated', 'leave', 'complete', 'rejected', 'excluded', 'finished'];
 
@@ -52,6 +53,8 @@ export const TYPES = {
     call: (v) => typeof v === 'string' && /^(\d{1,2}|fire)?$/.test(v), elapsed: within(0, 1e6),
     shots: (v) => Array.isArray(v) && v.length <= BOARD_MAX && v.every(shot),
     traces: (v) => Array.isArray(v) && v.length <= BOARD_MAX && v.every(trace),
+    // Mērķa numurs katram šāvienam (0: nav norādīts). Atsevišķs lauks, lai vecāks telefons ziņu joprojām saprot.
+    targets: (v) => v === undefined || (Array.isArray(v) && v.length <= BOARD_MAX && v.every((n) => Number.isInteger(n) && n >= 0 && n <= 12)),
     // lines: vai vadītājs rāda kustības līnijas arī nekustīgā mērķī.
     lines: (v) => v === undefined || typeof v === 'boolean'
   } },

@@ -2,6 +2,10 @@
 
 Adrese `#/studio`. Abās vidēs.
 
+## Uzbūvēts (0.60.0, zarā, nav testa vidē)
+
+Mērķu sagatavošana drukai: mērķis, daudzums (līdz 12 katram), sākuma numurs, visa bibliotēka ar izvēlētu daudzumu, līdz 48 stūru kodu komplektiem (`app/src/targets/codes.js`, vienīgais saraksts drukai un uztveršanai). Vadības lapu nepiedāvā, kamēr tā programmā nedarbojas. Kameras atpazīst 1.–4. komplektu; zonu punktus vēl neskaita.
+
 ## Darbi
 1. Soļi: nosaukums, mērķi, šāvieni un laiks, noteikumi, izmēģināt. Var sākt no gatavā kopijas; gatavos nemaina.
 2. Treniņi, trases un pasākumi (trase ar dalībniekiem un rezultātu tabulu, arī ar draugiem).
@@ -10,3 +14,54 @@ Adrese `#/studio`. Abās vidēs.
 
 ## Gatavs, kad
 Lietotājs izveido „šaut / nešaut” treniņu un trasi, izpilda, eksportē un importē citā pārlūkā.
+
+---
+
+# Papildinājums 29.12.2026.: scenāriju un konfigurāciju vide (ST01–ST16)
+
+Jāņa uzdevums. Tas papildina iepriekš rakstīto, neko neaizstāj: esošās prasības (arī `.dryray.json`, Drive, „izmēģinājuma rezultātus nesaglabā”, treniņi, trases, pasākumi) paliek spēkā. Studio ir viens; otru neveido. Pilnais teksts: [07_studio_ST_uzdevums.md](07_studio_ST_uzdevums.md).
+
+## Stāvoklis uzdevuma saņemšanas brīdī (0.69.0, `r9jpnf` 86d4435)
+
+| Punkts | Stāvoklis | Kas ir, kas trūkst |
+|---|---|---|
+| ST01 Struktūra | Daļēji | Ir sadaļas „Mērķi” (bibliotēka, druka, priekšskatījums) un „Vadības lapas”. Nav scenāriju, gatavo konfigurāciju, importa/eksporta, profilu, aprīkojuma pārskata |
+| ST02 Atvēršana | Daļēji (0.69.0) | Augšējā josla atver kopīgo skatu, dalībnieka loga poga viņa loga skatu; aizverot paliek treniņš. Nenosaka režīmu; loga skatā ir tikai vadības lapas |
+| ST03 Scenārija izveide | Jāizdara | |
+| ST04 Abi režīmi | Jāizdara, daļēji atkarīgs | Kurš vingrinājums kurā režīmā darbojas, nosaka programma un F02–F04 uzdevums |
+| ST05 Saglabāšana | Jāizdara | |
+| ST06 Gatavie un savie | Jāizdara | Gatavo konfigurāciju avots ir esošie vingrinājumi (`exercises.js`, `drills/catalog.js`) |
+| ST07 Priekšskatījums | Daļēji | Ir tikai drukas lapu priekšskatījums |
+| ST08 Iestatījumu līmeņi | Daļēji | Vadības lapu apgabals Studio ir kopīgs; loga iestatījumi paliek logos |
+| ST09 Mērķi un druka | Izdarīts (0.60.0; vadības lapas 0.69.0) | `tests/audits/studio.cjs` ar imitāciju; drukā uz papīra un ar īstu kameru nav pārbaudīts |
+| ST10 Izmantošana nodarbībā | Jāizdara, atkarīgs | Skar treniņa un nodarbības sagatavošanu, ko šobrīd maina citi darbi |
+| ST11 Rezultātu sasaiste | Atkarīgs no F05–F08 | Rezultātu dzinēju Studio neveido; vajag scenārija id un versiju rezultāta ierakstā |
+| ST12 Imports un eksports | Jāizdara | `.dryray.json` jau lieto izglītības aktivitātes, tāpēc scenārijam savs `format` lauks |
+| ST13 Glabāšana un Drive | Jāizdara (lokāli); Drive atkarīgs no konta moduļa | Jaunus ārējos pakalpojumus neveido |
+| ST14 Dizains un palīdzība | Daļēji | LV/EN, dators un telefons; planšete atsevišķi nav pārbaudīta; skaidrojumi tikai vadības lapām |
+| ST15 Koordinēšana | Notiek | Kameras un F01–F10: „Saskaņot individuālo un vadītāja režīmu”; uztveršana: tveršanas pavediens |
+| ST16 Pārbaudes | Jāizdara | 12. kritēriju jau daļēji sedz `studio.cjs` |
+
+## Secība
+
+1. Scenāriji: datu modelis (`app/src/scenarios/`), savi un gatavie, izveide, saglabāšana, priekšskatījums, imports un eksports, savietojamība (ST01, ST03–ST07, ST12, ST13 lokāli).
+2. Scenārija atvēršana sagatavošanas skatā un režīma konteksts (ST02, ST08, ST10), kad F02–F04 un kameru darbi ir apvienoti.
+3. Rezultātu sasaiste (ST11) pēc F05–F08.
+4. Profili, aprīkojuma pārskats, Drive (ST01, ST13).
+
+Treniņu „šaut / nešaut” veidotājs un trases no sākotnējā uzdevuma ir atsevišķs solis pēc 1.–3.: scenārijs atsaucas uz esošiem vingrinājumiem un jaunu izpildes dzinēju neveido.
+
+## 1. solis: uzbūvēts (zarā, nav testa vidē)
+
+`app/src/scenarios/store.js` (modelis, saglabāšana, imports un eksports, savietojamība), `app/src/studio/scenarios.js` (bibliotēka, redaktors, priekšskatījums). Formāts `dryray-scenario` v1; `id` un `rev` (pieaug, mainoties saturam) ir rezultātu sasaistei (`scenarioId`, `scenarioRev`, ST11).
+
+| Punkts | Stāvoklis pēc 1. soļa |
+|---|---|
+| ST01 | Daļēji: pievienota sadaļa „Scenāriji” (savi, gatavie, importētie, melnraksts); profilu un aprīkojuma pārskata nav |
+| ST03 | Uzbūvēts |
+| ST04 | Uzbūvēts savietojamības rādītājs; sesiju un rezultātu daļa atkarīga no F01–F10 |
+| ST05, ST06, ST07, ST12 | Uzbūvēts |
+| ST10 | Jāizdara; poga „Atvērt sagatavošanā” ar žetonu „Izstrādē” |
+| ST13 | Lokāli uzbūvēts; Drive atkarīgs no konta moduļa |
+| ST15 | 8 pozīcijas: scenāriji, vadības lapas un mērķu brīdinājums seko programmas limitam (`MAX_POSITIONS`, `config.js`) |
+| ST16 | 1.–5., 8.–10., 12. un 15. sedz `tests/audits/studio.cjs` ar imitāciju. 6.–7. daļēji (loga iestatījumus Studio vēl nemaina); 11., 13., 14. vēl ar pilno komplektu |
