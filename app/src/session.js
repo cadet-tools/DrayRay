@@ -94,6 +94,7 @@ export class Session {
       s.viewOwn = this.setup.windowView?.[i] ?? null;
       s.zoneLimit = this.setup.windowZones?.[i] ?? null;
       s.release = this.setup.windowRelease?.[i] ?? null;
+      s.controlPos = this.setup.windowControl?.[i] ?? null;
       s.masks = this.setup.windowMasks?.[i] ?? [];
       s.perTarget = this.setup.windowPerTarget?.[i] === true;
       if (this.setup.windowExtra?.[i]?.length) s.setExtras(this.setup.windowExtra[i]);

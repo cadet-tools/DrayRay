@@ -51,6 +51,7 @@ const MOVE_SETTLE_MS = 400;
 const MOVE_WARN_MS = 250;
 // Cik sekundes blakus mērķim jābūt neredzamam (vai atkal redzamam), pirms mainās tveršanas lauks.
 export const RELEASE_SEC = 10;
+const INSET_W = 110, INSET_H = 150; // vadības lapas lodziņa lielākais izmērs logā
 // Ar mazāk redzamiem stūru kodiem mērķis „nav redzams”: tas pats slieksnis paziņojumam un atskaitei.
 const SEEN_CODES = 2;
 // Pēc pārkalibrēšanas tik ilgi turpina precizēt: kodu nogludināšana jauno vietu sasniedz pakāpeniski.
@@ -83,6 +84,7 @@ export class Shooter {
     this.onRetryCamera = onRetryCamera;  // „Atjaunot kameru”
     this.blockedBy = () => null;         // nodarbībā: kāpēc šai pozīcijai sēriju sākt nedrīkst
     this.halted = false;                 // „Pārtraukt”: sēriju var turpināt vai pabeigt
+    this.controlPos = null;       // vadības lapas lodziņa vieta logā { x, y } daļās; null = augšā pa labi
     this.controlAreas = () => []; // vadības lapas vietas kadrā (kamera -> četrstūri); piešķir sesija
     this.neighbours = neighbours;        // visi sesijas dalībnieki (zonu dalīšanai vienā kamerā)
     this._pausedAt = null;
@@ -161,6 +163,7 @@ export class Shooter {
         </header>
         <div class="view-target">
           <canvas class="view" role="img"></canvas>
+          <canvas class="control-inset hidden" role="img" data-i18n-attr="title:control.inset;aria-label:control.inset"></canvas>
           <div class="lane-note hidden" role="status"></div>
           <button class="cam-retry hidden" type="button" data-i18n="cam.retry"></button>
           <div class="cam-loading hidden" aria-hidden="true"><span data-i18n="cam.waiting"></span><i></i></div>
@@ -1931,6 +1934,7 @@ export class Shooter {
     this._updateStartBtn();
     this._updateArmBtn();
     this._syncCanvasSize();
+    this._drawControlInset();
     const ctx = this.ctx;
     const W = this.canvas.width, Hh = this.canvas.height;
 
@@ -2057,6 +2061,68 @@ export class Shooter {
     this._path(ctx, shape);
     ctx.stroke();
     ctx.restore();
+  }
+
+  // Vadības lapa savā lodziņā: redzama arī tad, ja logā pietuvināts mērķis.
+  _drawControlInset() {
+    const box = this.inset ||= this._bindControlInset();
+    let camera = null, area = null;
+    if (this.camera.ready) for (const c of this.cameras) { const [a] = this.controlAreas(c); if (a) { camera = c; area = a; break; } }
+    const hidden = !area || !camera.video?.videoWidth;
+    if (box.classList.contains('hidden') !== hidden) box.classList.toggle('hidden', hidden);
+    if (hidden) return;
+    const xs = area.map((p) => p.x), ys = area.map((p) => p.y);
+    const clamp = (v) => Math.min(1, Math.max(0, v));
+    const vw = camera.video.videoWidth, vh = camera.video.videoHeight;
+    const x0 = clamp(Math.min(...xs)) * vw, x1 = clamp(Math.max(...xs)) * vw, y0 = clamp(Math.min(...ys)) * vh, y1 = clamp(Math.max(...ys)) * vh;
+    if (x1 - x0 < 2 || y1 - y0 < 2) return;
+    const k = Math.min(2, window.devicePixelRatio || 1);
+    const scale = Math.min(INSET_W / (x1 - x0), INSET_H / (y1 - y0));
+    const w = Math.round((x1 - x0) * scale), h = Math.round((y1 - y0) * scale);
+    if (box.width !== Math.round(w * k) || box.height !== Math.round(h * k)) {
+      box.width = Math.round(w * k);
+      box.height = Math.round(h * k);
+      box.style.width = `${w}px`;
+      box.style.height = `${h}px`;
+      this._placeControlInset();
+    }
+    const ctx = box.getContext('2d');
+    ctx.save();
+    if (this.zoom.mirror) { ctx.translate(box.width, 0); ctx.scale(-1, 1); }
+    ctx.drawImage(camera.video, x0, y0, x1 - x0, y1 - y0, 0, 0, box.width, box.height);
+    ctx.restore();
+  }
+
+  _placeControlInset() {
+    if (!this.inset) return;
+    const pos = this.controlPos || { x: 1, y: 0 };
+    // Noklusējumā augšā pa labi, zem loga paziņojumu joslas.
+    this.inset.style.left = `calc((100% - ${this.inset.style.width || '0px'} - 16px) * ${pos.x} + 8px)`;
+    this.inset.style.top = `calc((100% - ${this.inset.style.height || '0px'} - 72px) * ${pos.y} + 64px)`;
+  }
+
+  _bindControlInset() {
+    const box = this.root.querySelector('.control-inset');
+    let from = null;
+    box.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      from = { x: e.clientX - box.offsetLeft, y: e.clientY - box.offsetTop };
+      box.setPointerCapture(e.pointerId);
+    });
+    box.addEventListener('pointermove', (e) => {
+      if (!from) return;
+      const host = box.parentElement;
+      const clamp = (v) => Math.min(1, Math.max(0, v));
+      this.controlPos = {
+        x: clamp((e.clientX - from.x - 8) / Math.max(1, host.clientWidth - box.offsetWidth - 16)),
+        y: clamp((e.clientY - from.y - 64) / Math.max(1, host.clientHeight - box.offsetHeight - 72))
+      };
+      this._placeControlInset();
+    });
+    const end = () => { if (!from) return; from = null; if (this.controlPos) this.onWindowChoice?.('controlPos', this.controlPos); };
+    box.addEventListener('pointerup', end);
+    box.addEventListener('pointercancel', end);
+    return box;
   }
 
   // Tveršanas lauks apiet vadības lapu.

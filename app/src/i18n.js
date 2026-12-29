@@ -411,6 +411,7 @@ const TEXTS = {
   'solo.replay': ['Atskaņot šāvienus', 'Replay shots'],
   'win.fix': ['Labot šāvienus', 'Correct shots'],
   // Īsie nosaukumi zem dalībnieka loga galvenes ikonām.
+  'control.inset': ['Vadības lapa; velc, lai pārbīdītu', 'Control sheet; drag to move'],
   'cap.aroundOff': ['Netvert ap', 'Stop around'],
   'win.aroundStop': ['Netvert ap mērķi', 'Stop capturing around the target'],
   'cap.fix': ['Labot', 'Fix'],

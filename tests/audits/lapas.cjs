@@ -124,6 +124,13 @@ const G = {
     const busy = () => p.$eval('#stopAllBtn', (e) => !e.disabled);
     await phase('^Gatavs');
     await p.waitForTimeout(1500);
+    ok('vadības lapa redzama dalībnieka loga lodziņā', await p.isVisible('.shooter .control-inset'));
+    const at = () => p.$eval('.shooter .control-inset', (e) => ({ x: e.offsetLeft, y: e.offsetTop }));
+    const from = await at(), box = await (await p.$('.shooter .control-inset')).boundingBox();
+    await p.mouse.move(box.x + box.width / 2, box.y + box.height / 2); await p.mouse.down();
+    await p.mouse.move(box.x - 90, box.y + 120, { steps: 5 }); await p.mouse.up();
+    const to = await at();
+    ok('lodziņu var pārbīdīt', to.x < from.x - 40 && to.y > from.y + 40, JSON.stringify([from, to]));
     const press = (mx, my) => p.evaluate(([x, y]) => window.__sim.shot(1, x, y, 200), [mx, my]);
     await press(62, 150);
     await phase('Šauj');
