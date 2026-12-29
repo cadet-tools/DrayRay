@@ -36,6 +36,7 @@ import { APP_VERSION } from './version.js';
 import { PREP_ROUTES, currentRoute, initShell, isPage, markRoute, playIntro, renderNav, urlFor } from './shell/shell.js';
 import { renderPage } from './shell/pages.js';
 import { initTour } from './tour/tour.js';
+import { initGuideButton } from './tour/view.js';
 import { onConnectChange, onPhoneCamera, openPhoneDialog, takeCode } from './flow/connect.js';
 import { participantActive } from './flow/participant.js';
 import { isPhoneCamera, listVideoInputs } from './camera.js';
@@ -807,6 +808,7 @@ document.addEventListener('keydown', (e) => {
 initLang();
 initShell(go);
 initTour(go);
+initGuideButton();
 // Lapas, kuru saturu veido skripts, pārzīmē, mainot valodu vai piekļuves stāvokli.
 const redraw = () => {
   if (screen === 'info') renderPage(currentRoute());

@@ -40,7 +40,7 @@ The main part of DRYRAY is training. The education section is kept, but it is no
 
 ## Guide
 
-**Guide** is first in the menu. “First look” opens five places in the app and highlights each one: **Next**, **Back** or **Close**. Completed steps are kept in this browser, so you can **Continue** or **Repeat**. The guide changes nothing in results or lessons. Steps for the other topics are in development; their sections can be opened.
+**Guide** is first in the menu, and **?** in the top bar opens it in any section. Type what you want to do or pick a scenario and press **Guide me**. A ring appears around the real button, with a small card next to it. You press the button yourself; the guide notices and shows the next one. The card has **Back**, **Skip** or **Next**, **Hide** and a close cross. Completed scenarios and the current step are kept in this browser, and any scenario can be repeated. The guide presses nothing itself; what you press while following it really happens. Leader scenarios are not available on a phone.
 
 ## Safety
 

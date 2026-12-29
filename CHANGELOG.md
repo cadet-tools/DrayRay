@@ -2,6 +2,11 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
+## [0.74.0] – 2026-12-29
+
+- Ceļvedis pārbūvēts, lai darbotos interaktīvi: gredzens ap īsto pogu un maza kartīte, kas programmu neaizsedz; pogas spiež pats lietotājs, un ceļvedis iet līdzi. Slaidu logs ir aizstāts.
+- 13 scenāriji visās 7 tēmās ar „Vadi mani” (telefonā bez vadītāja scenārijiem), lauks „Ko gribi izdarīt?”, „?” poga augšējā joslā, progress un iesāktais solis saglabājas šajā pārlūkā.
+
 ## [0.73.0] – 2026-12-29
 
 - Jauns „Ceļvedis” (izvēlnē pirmais): 7 tēmas, kopējais un tēmas progress šajā pārlūkā. „Pirmā iepazīšanās” atver 5 vietas programmā un izceļ elementu; var turpināt, atkārtot un aizvērt. Pārējo tēmu soļi ir izstrādē.

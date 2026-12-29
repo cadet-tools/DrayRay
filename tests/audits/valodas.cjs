@@ -25,7 +25,7 @@ const ok = (name, list) => { if (list.length) bad++; console.log(`${list.length 
   const used = new Set([...code.matchAll(isKey)].map((m) => m[1]));
   ok('visas lietotās atslēgas ir vārdnīcā', [...used].filter((k) => !T[k]));
   // Saliktas atslēgas: `cell.${solis}`, `${all|one}.poga`.
-  const dynamic = /^(dm\.(level|src|flag|shape|size)|an|course|cell|all|one|edu\.cell|task|about|level|shape|cat|lib|nav|who|ex|prep|wip|drill\.(zone|shade|shape)|tour\.(t|s))\./;
+  const dynamic = /^(dm\.(level|src|flag|shape|size)|an|course|cell|all|one|edu\.cell|task|about|level|shape|cat|lib|nav|who|ex|prep|wip|drill\.(zone|shade|shape)|tour\.ex\d)\./;
   ok('vārdnīcā nav lieku atslēgu', keys.filter((k) => !used.has(k) && !dynamic.test(k)));
 
   // Teksti kodā ārpus vārdnīcas (komentāri neskaitās).
@@ -33,6 +33,9 @@ const ok = (name, list) => { if (list.length) bad++; console.log(`${list.length 
   for (const f of files) {
     if (f === 'src/edu/questions.js') continue; // abu valodu jautājumus pārbauda izglitiba.cjs
     if (f.startsWith('src/drills/catalog/')) continue; // abas valodas prasa vingrinājuma shēma (drilli-logika)
+    if (f === 'src/tour/content.js') continue; // abu valodu pārus pārbauda celvedis.cjs
+    if (f === 'src/tour/match.js') continue; // meklēšanas vārdi, ne ekrāna teksts
+    if (f === 'src/tour/tour.js') continue; // vides maiņas soļi ir [lv, en] pāros
     if (f === 'src/targets/catalog.js') continue; // lapu tekstiem abas valodas pārbauda lapas.cjs
     if (f.startsWith('src/content/')) continue; // garie teksti: abu valodu uzbūvi salīdzina zemāk
     const body = read(f).replace(/<!--[\s\S]*?-->|\/\*[\s\S]*?\*\/|^\s*\/\/.*$|\s\/\/ .*$/gm, '').replace(/<p id="boot"[\s\S]*?<\/p>/, '');

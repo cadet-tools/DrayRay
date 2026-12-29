@@ -278,7 +278,7 @@ Programmas logam jāpaliek redzamam. **Glancēts ekrāns atstaro staru kā spogu
 
 ## Ceļvedis
 
-Izvēlnē pirmais ir **Ceļvedis**. „Pirmā iepazīšanās” piecos soļos pati atver sadaļas un izceļ vajadzīgo vietu; spied **Tālāk**, **Atpakaļ** vai **Aizvērt**. Izietie soļi saglabājas šajā pārlūkā, tāpēc var **Turpināt** vai **Atkārtot**. Ceļvedis neko nemaina rezultātos un nodarbībās. Pārējo tēmu soļi ir izstrādē; to sadaļas var atvērt.
+**Ceļvedis** ir izvēlnē pirmais, un **?** augšējā joslā to atver jebkurā sadaļā. Ieraksti, ko gribi izdarīt, vai izvēlies scenāriju un spied **Vadi mani**. Programmā ap vajadzīgo pogu parādās gredzens un blakus maza kartīte. Pogu spied pats; ceļvedis pamana darbību un parāda nākamo. Kartītē ir **Atpakaļ**, **Izlaist** vai **Tālāk**, **Paslēpt** un aizvēršanas krustiņš. Izietie scenāriji un iesāktais solis saglabājas šajā pārlūkā, un scenāriju var **Atkārtot**. Ceļvedis pats neko nenospiež; tas, ko tu spied tā laikā, notiek pa īstam. Telefonā vadītāja scenāriju nav.
 
 ## Ja kaut kas nestrādā
 
