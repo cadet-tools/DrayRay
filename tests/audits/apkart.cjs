@@ -139,6 +139,19 @@ const view = (p) => p.evaluate(() => [...window.__sh][0].viewSrc);
     await p.waitForTimeout(3500);
     const again = await zoneNow();
     check('mērķi atkal redz: atskaite un sadalījums atgriežas', back.wait?.gone === true && back.x1 === 1 && !again.wait && again.x1 < 0.7 && !again.other, JSON.stringify([back, again]));
+    // Neredz nevienu mērķi: abi lauki atgriežas uz pilno, un neviens neskaita (otrā logā atskaite ir 10 s).
+    const both = () => p.evaluate(() => [...window.__sh].sort((x, y) => x.index - y.index).map((s) => ({ x0: s._zone().x0, x1: s._zone().x1, away: s._away, shots: s.shots.length })));
+    await p.evaluate(() => { window.__all = window.__sim.imgs.splice(0); });
+    await p.waitForTimeout(11500);
+    const before = await both();
+    await shot(p, 105, 148.5, RED, 0).catch(() => {});
+    const none = await both();
+    check('neredz nevienu mērķi: abi lauki pilni, neviens neskaita', none.every((s) => s.x0 === 0 && s.x1 === 1 && s.away) && none[0].shots === before[0].shots && none[1].shots === before[1].shots, JSON.stringify([before, none]));
+    // Atgriežas tikai pirmais mērķis: tas skaita uzreiz, otrs vēl nē.
+    await p.evaluate(() => { window.__sim.imgs.push(window.__all[0]); });
+    await p.waitForTimeout(1500);
+    const solo1 = await both();
+    check('viens mērķis atgriezies: tas skaita, otrs ne', !solo1[0].away && solo1[1].away, JSON.stringify(solo1));
     check('bez JS kļūdām (atskaite)', !p.errs.length, p.errs.join());
 
     // Katra dalībnieka paša slēdzis, brīvas formas zona un izslēgti laukumi (kopējais slēdzis izslēgts).

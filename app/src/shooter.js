@@ -51,8 +51,8 @@ const MOVE_SETTLE_MS = 400;
 const MOVE_WARN_MS = 250;
 // Cik sekundes blakus mērķim jābūt neredzamam (vai atkal redzamam), pirms mainās tveršanas lauks.
 export const RELEASE_SEC = 10;
-// Cik no mērķa 4 stūru kodiem jāredz, lai atskaitei to uzskatītu par redzamu (Jāņa prasība).
-const SEEN_CODES = 3;
+// Ar mazāk redzamiem stūru kodiem mērķis „nav redzams”: tas pats slieksnis paziņojumam un atskaitei.
+const SEEN_CODES = 2;
 // Pēc pārkalibrēšanas tik ilgi turpina precizēt: kodu nogludināšana jauno vietu sasniedz pakāpeniski.
 const MOVE_REFINE_MS = 3000;
 
@@ -588,14 +588,12 @@ export class Shooter {
     if (!this.camera.ready) return;
     const { on, sec } = this.releaseSet, active = on && this.captureAround;
     const others = this._neighbourTargets();
-    // Ja arī savu mērķi neredz (piemēram, aizsegta kamera), neko nepārņem.
-    const own = this._targetSeen;
     for (const s of this._near.keys()) if (!others.includes(s)) this._near.delete(s);
     let changed = false, wait = null;
     for (const s of others) {
       let n = this._near.get(s);
       if (!n) this._near.set(s, n = { gone: false, since: null });
-      const want = active && (n.gone ? !s._targetSeen : own && !s._targetSeen);
+      const want = active && !s._targetSeen;
       if (want === n.gone) { n.since = null; continue; }
       n.since ??= now;
       // Izslēdzot slēdzi, sadalījums atgriežas uzreiz.
@@ -610,8 +608,12 @@ export class Shooter {
 
   get _expanded() { return [...this._near.values()].some((n) => n.gone); }
 
-  // Šī dalībnieka mērķa nav, un tā laukumu pārņēmis blakus dalībnieks: šāvienu neskaita divreiz.
-  get _away() { return (this.neighbours?.() || []).some((s) => s !== this && s._near.get(this)?.gone); }
+  // Šī dalībnieka laukumu pārņēmis blakus dalībnieks: šāvienu neskaita divreiz. Ja neredz nevienu mērķi,
+  // visi laukumi ir pilni un neviens neskaita; kurš savu mērķi atkal redz, tas skaita pirmais.
+  get _away() {
+    const seen = this._targetSeen;
+    return (this.neighbours?.() || []).some((s) => s !== this && s._near.get(this)?.gone && (!seen || s._targetSeen));
+  }
 
   _targetBBox(pad = 1.0) { return targetRegion({ Hinv: this.Hinv, aspect: this._aspect }, pad); }
 
@@ -823,7 +825,7 @@ export class Shooter {
     if (this.mode === 'auto' && this.H) {
       const ids = this._idList();
       const seen = this.camera.markers.filter((m) => ids.includes(m.id)).length;
-      if (seen < 2) problem = 'lost';
+      if (seen < SEEN_CODES) problem = 'lost';
       else if (seen === 4) {
         // Vajag visus četrus kodus: aizsegts kods (roka) kalibrāciju neizmaina.
         const cal = calibrationFromMarkers(this.camera.markers, this.target.ids, TARGET_CONFIG);

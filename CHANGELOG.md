@@ -4,7 +4,8 @@ Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](
 
 ## [0.66.1] – 2026-12-29
 
-- Atskaite sākas arī tad, ja blakus mērķim redz tikai vienu vai divus stūru kodus: mērķi uzskata par redzamu, ja redz vismaz trīs.
+- Atskaite un lauka paplašināšanās sākas ar to pašu nosacījumu, kā paziņojums „Mērķis nav redzams”: redz mazāk par diviem stūru kodiem. Līdz šim atskaitei pietika ar vienu redzamu kodu.
+- Ja neredz nevienu mērķi, pēc atskaites visi lauki atgriežas uz pilno attēlu; trāpījumus tad neskaita, kamēr kāds mērķis atkal redzams.
 
 ## [0.66.0] – 2026-12-29
 
