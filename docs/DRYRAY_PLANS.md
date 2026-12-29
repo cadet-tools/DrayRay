@@ -76,6 +76,7 @@ Posmi 01–09 ir pirmās pārdodamās versijas saturs; 10–12 to padara pārdod
 | Kameras attēla spoguļošana („ieviest”) | 0.55.1; pārbaudīts ar imitāciju |
 | Tuvināšanā „nemainīt loga izmēru, mainīt skatu”, pārvietošana ar peli | 0.61.0; pārbaudīts ar imitāciju |
 | Kad blakus mērķi vairs neredz, tveršanas lauks pēc 10 s atskaites paņem visu, un tāpat atpakaļ; atskaite un skaidrojums lauka vidū tikai šajā situācijā; logā slēdzis un laiks | 0.65.0 testa vidē; pārbaudīts ar imitāciju, gaida Jāņa aprobāciju |
+| Atskaitei mērķis ir redzams tikai tad, ja redz vismaz 3 stūru kodus | 0.66.1; pārbaudīts ar imitāciju |
 | Dalībnieka loga pogas pa visu platumu ar nosaukumiem (variants B); mērķu pogas 1–12 nelūst; platāks iestatījumu panelis un loga panelis | 0.66.0, pārbaudīts ar imitāciju |
 | Mērķis nav rezervēts: neatrastu var paņemt cits logs, mērķi var pārlikt uz citu logu | 0.66.0, pārbaudīts ar imitāciju |
 | Kameras veids (parastā vai global shutter) izvēlams katrai kamerai atsevišķi, abos režīmos, var kombinēt; telefona kamerai veida izvēles nav, tikai telefona piedāvātās kameras (priekšējā vai aizmugurējā; pievienotam telefonam tagad vienmēr aizmugurējā) | 0.67.0, vēl nav sākts |

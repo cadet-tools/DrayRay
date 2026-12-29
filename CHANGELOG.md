@@ -2,6 +2,10 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
+## [0.66.1] – 2026-12-29
+
+- Atskaite sākas arī tad, ja blakus mērķim redz tikai vienu vai divus stūru kodus: mērķi uzskata par redzamu, ja redz vismaz trīs.
+
 ## [0.66.0] – 2026-12-29
 
 - Vadītāja dalībnieka logā, kad pogas ir savā rindā, tās aizņem visu platumu un zem ikonas ir nosaukums.

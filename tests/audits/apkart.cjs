@@ -113,7 +113,15 @@ const view = (p) => p.evaluate(() => [...window.__sh][0].viewSrc);
     await p.click('.shooter .details-close');
     await live(p);
     const split = await zoneNow();
-    await p.evaluate(() => { window.__hidden = window.__sim.imgs.pop(); });
+    // Trīs stūru kodus aizsedz, viens paliek redzams: ar to nepietiek.
+    await p.evaluate(() => {
+      const im = window.__hidden = window.__sim.imgs[1];
+      const c = document.createElement('canvas'); c.width = im.width; c.height = im.height;
+      const g = c.getContext('2d'); g.drawImage(im, 0, 0);
+      const s = c.width * 0.27; g.fillStyle = '#c8c8c8';
+      g.fillRect(0, 0, s, s); g.fillRect(c.width - s, 0, s, s); g.fillRect(0, c.height - s, s, s);
+      window.__sim.imgs[1] = c;
+    });
     await p.waitForTimeout(1500);
     const counting = await zoneNow();
     await p.screenshot({ path: 'shots/apkart_atskaite.png' });
@@ -125,7 +133,7 @@ const view = (p) => p.evaluate(() => [...window.__sh][0].viewSrc);
     await shot(p, 450, 150, RED, 0);
     const taken = await shots(p);
     check('pārņemtajā daļā trāpījumu skaita tikai pirmajam', taken[0].length >= 1 && taken[1].length === 0, JSON.stringify(taken));
-    await p.evaluate(() => { window.__sim.imgs.push(window.__hidden); });
+    await p.evaluate(() => { window.__sim.imgs[1] = window.__hidden; });
     await p.waitForTimeout(1500);
     const back = await zoneNow();
     await p.waitForTimeout(3500);

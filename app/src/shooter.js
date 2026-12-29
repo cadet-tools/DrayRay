@@ -51,6 +51,8 @@ const MOVE_SETTLE_MS = 400;
 const MOVE_WARN_MS = 250;
 // Cik sekundes blakus mērķim jābūt neredzamam (vai atkal redzamam), pirms mainās tveršanas lauks.
 export const RELEASE_SEC = 10;
+// Cik no mērķa 4 stūru kodiem jāredz, lai atskaitei to uzskatītu par redzamu (Jāņa prasība).
+const SEEN_CODES = 3;
 // Pēc pārkalibrēšanas tik ilgi turpina precizēt: kodu nogludināšana jauno vietu sasniedz pakāpeniski.
 const MOVE_REFINE_MS = 3000;
 
@@ -553,11 +555,11 @@ export class Shooter {
     return (this.neighbours?.() || []).filter((s) => s !== this && s.camera === this.camera && s.Hinv && s.targetIndex !== this.targetIndex);
   }
 
-  // Vai kamera šobrīd redz kādu šīs personas mērķa kodu (manuālā režīmā kodus nelasa).
+  // Vai kamera šobrīd redz kādu šīs personas mērķi (manuālā režīmā kodus nelasa).
   get _targetSeen() {
     if (this.mode !== 'auto') return true;
-    const ids = [this.target, ...this._sameCamera].flatMap((x) => Object.values(x.ids));
-    return this.camera.markers.some((m) => ids.includes(m.id));
+    const found = new Set(this.camera.markers.map((m) => m.id));
+    return [this.target, ...this._sameCamera].some((x) => Object.values(x.ids).filter((id) => found.has(id)).length >= SEEN_CODES);
   }
 
   get releaseSet() { return { on: this.release?.on !== false, sec: this.release?.sec || RELEASE_SEC }; }
