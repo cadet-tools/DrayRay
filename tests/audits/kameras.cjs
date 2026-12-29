@@ -2,6 +2,7 @@
 // Tā ir programmatūras pārbaude, nevis īstu kameru vai lāzera tests. Lietojums: node kameras.cjs 8111
 const L = require('./lib.cjs');
 const port = process.argv[2] || 8111;
+const only = process.argv[3]; // 'nodarbiba': vadītāja daļa atsevišķi, lai katra ietilpst laika ierobežojumā
 let failed = 0;
 const check = (name, ok, extra = '') => { if (!ok) failed += 1; console.log(`${ok ? 'OK' : 'KĻŪDA'} ${name}${extra ? `: ${extra}` : ''}`); };
 const POS = { x: 440, y: 90, w: 380 };
@@ -62,7 +63,7 @@ async function lesson(b) {
   require('fs').mkdirSync(`${__dirname}/shots`, { recursive: true });
   const b = await L.launch();
   try {
-    for (const [vp, lang] of [[{ width: 1366, height: 768 }, 'lv'], [{ width: 390, height: 844 }, 'en']]) {
+    for (const [vp, lang] of only ? [] : [[{ width: 1366, height: 768 }, 'lv'], [{ width: 390, height: 844 }, 'en']]) {
       const c = await L.ctx(b, vp, vp.width < 500 ? { isMobile: true, hasTouch: true } : {});
       const p = await c.newPage();
       const errs = []; p.on('pageerror', (e) => errs.push(e.message));
@@ -245,7 +246,7 @@ async function lesson(b) {
       check(`${lang}: bez JS kļūdām`, !errs.length, errs.join());
       await c.close();
     }
-    await lesson(b);
+    if (only === 'nodarbiba') await lesson(b);
   } finally { await b.close(); }
   process.exitCode = failed ? 1 : 0;
 })();

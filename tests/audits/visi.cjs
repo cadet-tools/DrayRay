@@ -35,6 +35,7 @@ const JOBS = [
   { cmd: `merki.cjs ${PORT}` },
   { cmd: `studio.cjs ${PORT}` },
   { cmd: `kameras.cjs ${PORT}` },
+  { cmd: `kameras.cjs ${PORT} nodarbiba` },
   { cmd: `labojumi.cjs ${PORT}` },
   { cmd: `skeneris.cjs ${PORT}` },
   { cmd: `apmaciba.cjs ${PORT}`, limit: 420000 },
