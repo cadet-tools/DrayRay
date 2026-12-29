@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T09:30:00Z",
+ "updated": "2026-12-29T09:40:00Z",
  "versions": {
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
@@ -2960,7 +2960,7 @@
   {
    "k": "NA",
    "title": "Nākotnes priekšlikumi: izstrāde nav apstiprināta",
-   "goal": "Tikai dokumentēti (NA01–NA23). Nav aktīvu darbu un netiek skaitīti progresa procentos. Pilnā tabula: docs/DRYRAY_PLANS.md zarā claude/project-thread-2h2h62.",
+   "goal": "Tikai dokumentēti (NA01–NA27). Nav aktīvu darbu un netiek skaitīti progresa procentos. Pilnā tabula: docs/DRYRAY_PLANS.md zarā claude/project-thread-2h2h62.",
    "items": [
     {
      "id": "NA01",
@@ -3352,11 +3352,83 @@
      ],
      "n": "Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Sensoru, kas uztver lietotāja darbības, savietojamības izvērtējums; 13. posmā ir tikai sensoru mērķi · prioritāte P3 (Jānis 29.12.) · posms D* · konkurenta piemērs: – · saistītās prasības: Jauna; radniecīgas: 13. posms (13-01), NA19, NA20, NA22 · atkarības: 13. posms; NA19 un NA20 (reģistrs, saderība) · tikai koncepcija: tehnisko realizāciju un vērtēšanas algoritmus neizstrādā",
      "s": "later"
+    },
+    {
+     "id": "NA24",
+     "t": "Sadarbība ar specializētā aprīkojuma un sensoru ražotājiem (izpētes piemēri: Mantis, iDryfire, Laser Ammo un citi)",
+     "d": "2026-12-29",
+     "st": "later",
+     "facts": {},
+     "na": [],
+     "agent": "",
+     "history": [
+      [
+       "2026-12-29T09:40:00Z",
+       "later"
+      ]
+     ],
+     "n": "Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Sadarbības iespēju izpēte; neviens partneris vai savietojamība nav apstiprināta · prioritāte P3 · posms D* · piemēri: – · saistītās prasības: Jauna; radniecīgas: NA18, NA20, NA23 · atkarības un nākotnes lēmumi: Īpašnieka atļauja saziņai · ar ražotājiem bez tavas atļaujas nesazinās",
+     "s": "later"
+    },
+    {
+     "id": "NA25",
+     "t": "Oficiālo API, SDK un datu apmaiņas iespēju izvērtēšana",
+     "d": "2026-12-29",
+     "st": "later",
+     "facts": {},
+     "na": [],
+     "agent": "",
+     "history": [
+      [
+       "2026-12-29T09:40:00Z",
+       "later"
+      ]
+     ],
+     "n": "Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Atļautie datu formāti, imports un eksports, integrāciju licences un lietošanas noteikumi · prioritāte P3 · posms D* · piemēri: – · saistītās prasības: Papildina: NA18; ST12 (savs formāts) · atkarības un nākotnes lēmumi: Ražotāju atļaujas un dokumentācija · ar ražotājiem bez tavas atļaujas nesazinās",
+     "s": "later"
+    },
+    {
+     "id": "NA26",
+     "t": "Partnerību, kopīgu produktu un licencēšanas modeļu izpēte",
+     "d": "2026-12-29",
+     "st": "later",
+     "facts": {},
+     "na": [],
+     "agent": "",
+     "history": [
+      [
+       "2026-12-29T09:40:00Z",
+       "later"
+      ]
+     ],
+     "n": "Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Sadarbības un komerciālie modeļi · prioritāte P3 · posms D* · piemēri: – · saistītās prasības: Jauna; radniecīga: 10-01 (lietotāju licences, cits mērķis) · atkarības un nākotnes lēmumi: NA24; juridiskā pārbaude (12-02); Jāņa apstiprinājums jebkādām saistībām · ar ražotājiem bez tavas atļaujas nesazinās",
+     "s": "later"
+    },
+    {
+     "id": "NA27",
+     "t": "Saderības un partnerību pārvaldības koncepcija",
+     "d": "2026-12-29",
+     "st": "later",
+     "facts": {},
+     "na": [],
+     "agent": "",
+     "history": [
+      [
+       "2026-12-29T09:40:00Z",
+       "later"
+      ]
+     ],
+     "n": "Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Partneru un sadarbības statuss, licencēšanas nosacījumi vienā uzskaitē · prioritāte P3 · posms D* · piemēri: – · saistītās prasības: Papildina: NA19, NA20 · atkarības un nākotnes lēmumi: NA19, NA20; dublējošu sistēmu neveido · ar ražotājiem bez tavas atļaujas nesazinās",
+     "s": "later"
     }
    ]
   }
  ],
  "log": [
+  [
+   "2026-12-29",
+   "Pierakstīti NA23–NA27 nākotnes priekšlikumi (izstrāde nav apstiprināta)"
+  ],
   [
    "2026-12-29",
    "Pierakstīti 22 nākotnes priekšlikumi NA01–NA22 (izstrāde nav apstiprināta)"
@@ -6565,7 +6637,8 @@
   "2026-12-29T09:00:00Z#0e9f02",
   "2026-12-29T09:10:00Z#ddf55f",
   "2026-12-29T09:20:00Z#4f9149",
-  "2026-12-29T09:30:00Z#36a570"
+  "2026-12-29T09:30:00Z#36a570",
+  "2026-12-29T09:40:00Z#3c592c"
  ],
  "notes": [
   {
@@ -8317,6 +8390,14 @@
    "d": "12-29",
    "g": "Darba kārtība un projekta noteikumi",
    "t": "NA23: ārējo sensoru un trigeru (mēlīte, pārlādēšana, magazīnas maiņa) savietojamības izpēte, P3; izstrādi nesākt",
+   "st": "done",
+   "e": "CONTROL plānā un dokumenti zarā"
+  },
+  {
+   "id": "PZ-220",
+   "d": "12-29",
+   "g": "Darba kārtība un projekta noteikumi",
+   "t": "NA24–NA27: ražotāju sadarbība, oficiālās API, partnerības un saderības pārvaldība kā P3 priekšlikumi; izstrādi nesākt, ar ražotājiem nesazināties",
    "st": "done",
    "e": "CONTROL plānā un dokumenti zarā"
   }

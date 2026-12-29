@@ -1,6 +1,6 @@
 # DRYRAY progress un plāns
 
-Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-29T09:30:00Z.
+Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-29T09:40:00Z.
 
 Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.69.0 (vadības lapas, dalībnieka noņemšana, logu rokturi; gaida tavu pārbaudi). Izvietošanā: nekas.
 
@@ -454,6 +454,7 @@ Pašlaik nekas.
 - PZ-217 · 12-29 · Darba kārtība un projekta noteikumi · Ielikt 22 nākotnes idejas (NA01–NA22) kā priekšlikumus, izstrādi nesākt · izdarīts · CONTROL plānā, grupa «Nākotnes priekšlikumi», un prasību reģistrā
 - PZ-218 · 12-29 · Darba kārtība un projekta noteikumi · NA12 neatcelt, pārcelt uz P4; video joprojām neieraksta un serverī neglabā; izstrādi nesākt · izdarīts · CONTROL (NA12, L15) un dokumenti zarā
 - PZ-219 · 12-29 · Darba kārtība un projekta noteikumi · NA23: ārējo sensoru un trigeru (mēlīte, pārlādēšana, magazīnas maiņa) savietojamības izpēte, P3; izstrādi nesākt · izdarīts · CONTROL plānā un dokumenti zarā
+- PZ-220 · 12-29 · Darba kārtība un projekta noteikumi · NA24–NA27: ražotāju sadarbība, oficiālās API, partnerības un saderības pārvaldība kā P3 priekšlikumi; izstrādi nesākt, ar ražotājiem nesazināties · izdarīts · CONTROL plānā un dokumenti zarā
 
 ## Kļūdas
 
@@ -705,6 +706,10 @@ Pašlaik nekas.
 - NA21 [Atlikts] Ierīču savienojumu statusa un kļūdu pārskats · 2026-12-29 · Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Viens pārskats par visām ierīcēm · prioritāte P1 · posms B* · konkurenta piemērs: – · saistītās prasības: Papildina: 03-01–03-03 (savienojumu statusi jau ir savās vietās), ST01 · atkarības: Vispirms inventarizēt esošos statusus (F01) · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - NA22 [Atlikts] DRYRAY aparatūras un programmatūras ekosistēmas ilgtermiņa koncepcija · 2026-12-29 · Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Modulāra ekosistēma, nepiesaistīta vienam ražotājam · prioritāte P3 · posms D* · konkurenta piemērs: – · saistītās prasības: Papildina: produkta aprakstu (atsevišķs dzinējs, sensoru notikumi) · atkarības: – · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - NA23 [Atlikts] Ārējo sensoru un trigeru integrācijas perspektīva (mēlītes nospiediens, pārlādēšana, magazīnas maiņa, citas fiziskas darbības) · 2026-12-29 · Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Sensoru, kas uztver lietotāja darbības, savietojamības izvērtējums; 13. posmā ir tikai sensoru mērķi · prioritāte P3 (Jānis 29.12.) · posms D* · konkurenta piemērs: – · saistītās prasības: Jauna; radniecīgas: 13. posms (13-01), NA19, NA20, NA22 · atkarības: 13. posms; NA19 un NA20 (reģistrs, saderība) · tikai koncepcija: tehnisko realizāciju un vērtēšanas algoritmus neizstrādā · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- NA24 [Atlikts] Sadarbība ar specializētā aprīkojuma un sensoru ražotājiem (izpētes piemēri: Mantis, iDryfire, Laser Ammo un citi) · 2026-12-29 · Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Sadarbības iespēju izpēte; neviens partneris vai savietojamība nav apstiprināta · prioritāte P3 · posms D* · piemēri: – · saistītās prasības: Jauna; radniecīgas: NA18, NA20, NA23 · atkarības un nākotnes lēmumi: Īpašnieka atļauja saziņai · ar ražotājiem bez tavas atļaujas nesazinās · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- NA25 [Atlikts] Oficiālo API, SDK un datu apmaiņas iespēju izvērtēšana · 2026-12-29 · Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Atļautie datu formāti, imports un eksports, integrāciju licences un lietošanas noteikumi · prioritāte P3 · posms D* · piemēri: – · saistītās prasības: Papildina: NA18; ST12 (savs formāts) · atkarības un nākotnes lēmumi: Ražotāju atļaujas un dokumentācija · ar ražotājiem bez tavas atļaujas nesazinās · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- NA26 [Atlikts] Partnerību, kopīgu produktu un licencēšanas modeļu izpēte · 2026-12-29 · Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Sadarbības un komerciālie modeļi · prioritāte P3 · posms D* · piemēri: – · saistītās prasības: Jauna; radniecīga: 10-01 (lietotāju licences, cits mērķis) · atkarības un nākotnes lēmumi: NA24; juridiskā pārbaude (12-02); Jāņa apstiprinājums jebkādām saistībām · ar ražotājiem bez tavas atļaujas nesazinās · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- NA27 [Atlikts] Saderības un partnerību pārvaldības koncepcija · 2026-12-29 · Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Partneru un sadarbības statuss, licencēšanas nosacījumi vienā uzskaitē · prioritāte P3 · posms D* · piemēri: – · saistītās prasības: Papildina: NA19, NA20 · atkarības un nākotnes lēmumi: NA19, NA20; dublējošu sistēmu neveido · ar ražotājiem bez tavas atļaujas nesazinās · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 
 ## Versiju vēsture
 
@@ -809,6 +814,7 @@ Pašlaik nekas.
 
 ## Kas noticis
 
+- 2026-12-29: Pierakstīti NA23–NA27 nākotnes priekšlikumi (izstrāde nav apstiprināta)
 - 2026-12-29: Pierakstīti 22 nākotnes priekšlikumi NA01–NA22 (izstrāde nav apstiprināta)
 - 2026-12-29: Testa vidē 0.69.0 (ar 0.66.2–0.67.1)
 - 2026-12-29: 0.71.0 uzbūvēta zarā (imitācija), nav testa vidē
