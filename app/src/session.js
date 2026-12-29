@@ -530,7 +530,7 @@ export class Session {
 
   _expose(c) {
     const percent = typedSettings(this.settings, () => c.profile).cameraExposure;
-    if (c.profile === 'ir') {
+    if ((c.profile || this.cameraProfile) === 'ir') {
       // IR režīmā slīdnis vada ĪSTO sensora ekspozīciju ZEMĀ diapazonā, lai gaišais
       // (IR-bagātais) fons nepiesātinās un lāzeram paliek "vieta" virs fona. Mazāks % =
       // tumšāks = vairāk vietas detektēšanai. Papildus neliela programmatūras paretināšana.
