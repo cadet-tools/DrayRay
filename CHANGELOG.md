@@ -8,6 +8,7 @@ Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](
 - Kameras veidu (parastā web kamera vai global shutter ar IR lāzeru) izvēlas katrai kamerai atsevišķi, un veidus var kombinēt. Iestatījumu slīdņi un auto kalibrācija darbojas uz sagatavošanā izvēlētā veida kamerām.
 - Papildu kamera var skatīties uz vairākiem mērķiem.
 - Telefonā, kas darbojas kā kamera, var pārslēgt aizmugurējo un priekšējo kameru.
+- Studio: scenāriji abiem režīmiem (gatavie un savi), priekšskatījums, saglabāšana šajā pārlūkā, melnraksts, imports un eksports (`dryray-scenario`).
 
 ## [0.70.0] – 2026-12-29
 

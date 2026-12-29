@@ -19,7 +19,7 @@ Lietotājs izveido „šaut / nešaut” treniņu un trasi, izpilda, eksportē u
 
 # Papildinājums 29.12.2026.: scenāriju un konfigurāciju vide (ST01–ST16)
 
-Jāņa uzdevums. Tas papildina iepriekš rakstīto, neko neaizstāj: esošās prasības (arī `.dryray.json`, Drive, „izmēģinājuma rezultātus nesaglabā”, treniņi, trases, pasākumi) paliek spēkā. Studio ir viens; otru neveido.
+Jāņa uzdevums. Tas papildina iepriekš rakstīto, neko neaizstāj: esošās prasības (arī `.dryray.json`, Drive, „izmēģinājuma rezultātus nesaglabā”, treniņi, trases, pasākumi) paliek spēkā. Studio ir viens; otru neveido. Pilnais teksts: [07_studio_ST_uzdevums.md](07_studio_ST_uzdevums.md).
 
 ## Stāvoklis uzdevuma saņemšanas brīdī (0.69.0, `r9jpnf` 86d4435)
 
@@ -63,5 +63,5 @@ Treniņu „šaut / nešaut” veidotājs un trases no sākotnējā uzdevuma ir 
 | ST05, ST06, ST07, ST12 | Uzbūvēts |
 | ST10 | Jāizdara; poga „Atvērt sagatavošanā” ar žetonu „Izstrādē” |
 | ST13 | Lokāli uzbūvēts; Drive atkarīgs no konta moduļa |
-| ST15 | Bibliotēkas limits 8 pozīcijas. Programmas limitu maina viens skaitlis `POSITIONS` (`control/scope.js`); līdz tam priekšskatījums rāda, ka virs 4 vadītāja režīmā vēl nevar |
+| ST15 | 8 pozīcijas: scenāriji, vadības lapas un mērķu brīdinājums seko programmas limitam (`MAX_POSITIONS`, `config.js`) |
 | ST16 | 1.–5., 8.–10., 12. un 15. sedz `tests/audits/studio.cjs` ar imitāciju. 6.–7. daļēji (loga iestatījumus Studio vēl nemaina); 11., 13., 14. vēl ar pilno komplektu |
