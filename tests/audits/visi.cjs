@@ -34,7 +34,8 @@ const JOBS = [
   { cmd: `ekrans.cjs ${PORT}` },
   { cmd: `merki.cjs ${PORT}` },
   { cmd: `studio.cjs ${PORT}` },
-  { cmd: `kameras.cjs ${PORT}` },
+  // Abas uz GitHub ilgst 140–160 s (180 s ir par maz rezervei); pārbaudes tās pašas.
+  { cmd: `kameras.cjs ${PORT}`, limit: 300000 },
   { cmd: `kameras.cjs ${PORT} nodarbiba` },
   { cmd: `labojumi.cjs ${PORT}` },
   { cmd: `rezultati.cjs ${PORT}` },
@@ -42,7 +43,7 @@ const JOBS = [
   { cmd: `skeneris.cjs ${PORT}` },
   { cmd: `apmaciba.cjs ${PORT}`, limit: 420000 },
   { cmd: `aprobacija.cjs ${PORT}`, limit: 420000 },
-  { cmd: `apkart.cjs ${PORT}` },
+  { cmd: `apkart.cjs ${PORT}`, limit: 300000 },
   { cmd: `paligs.cjs ${PORT}` },
   { cmd: `celvedis.cjs ${PORT}` },
   { cmd: 'drilli-logika.mjs' },
