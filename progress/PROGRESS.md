@@ -1,15 +1,15 @@
 # DRYRAY progress un plāns
 
-Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-29T06:10:00Z.
+Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-29T06:12:00Z.
 
 Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.65.0 (tveršanas lauka atskaite un 0.64.0 kameras; gaida tavu pārbaudi). Izvietošanā: nekas.
 
 ## Progress pēc prasību skaita
 
-- Uzbūvēts: 77/117 (66%), kods vai darbs ir gatavs
-- Automātiski pārbaudīts: 65/108 (60%), ar imitētu kameru
+- Uzbūvēts: 78/118 (66%), kods vai darbs ir gatavs
+- Automātiski pārbaudīts: 66/109 (61%), ar imitētu kameru
 - Testa vidē: 52/100 (52%), ir vai ir bijis testa vidē
-- Praktiski aprobēts: 9/108 (8%), Jānis, ar īstām ierīcēm
+- Praktiski aprobēts: 9/109 (8%), Jānis, ar īstām ierīcēm
 - Publicēts: 30/107 (28%), programma izvietota publiskajā vidē
 
 Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. Tas nav darba stundu vai termiņa mērs.
@@ -75,13 +75,15 @@ Pašlaik nekas.
 
 - Iekļauts: Tveršanas lauks pēc atskaites, kad blakus mērķi neredz; iekļauta 0.64.0
 - Atkārtotās pārbaudes: 0.64.0 punktus vari pārbaudīt šajā versijā; to rezultātus atzīmē pie 0.64.0
-- Kā pārbaudīt: Atver testa vidi, pārlādē, pārliecinies par versiju 0.65.0. Pārbaudīts tikai ar imitāciju.
+- Kā pārbaudīt: Atver testa vidi, pārlādē, pārliecinies par versiju 0.65.0. Pārbaudīts tikai ar imitāciju. Vajag 2 vai vairāk dalībniekus vienā kamerā un ieslēgtu „Tvert ap mērķi”.
 - Jāņa gala apstiprinājums: nav
 - Aprobācijas tabula: nav
 - Vienā kamerā blakus mērķi vairs neredz: pēc 10 s atskaites tveršanas lauks paņem arī tā daļu · Nav pārbaudīts
 - Mērķi atkal redz: pēc atskaites sadalījums atgriežas · Nav pārbaudīts
 - Atskaite un skaidrojums ir lauka vidū un parādās tikai šajā situācijā · Nav pārbaudīts
 - Loga iestatījumos „Ja blakus mērķi neredz” (paplašināt vai nemainīt) un sekundes 3–60 · Nav pārbaudīts
+- Paplašinātajā daļā trāpījumu skaita vienu reizi · Nav pārbaudīts
+- Ar īstu kameru: aizsegšana īsāk par 10 s tveršanas lauku nemaina · Nav pārbaudīts
 - Prasības: 
 
 ## Aprobācija 0.64.0 (izvietota 2026-12-28T23:58:59Z)
@@ -384,6 +386,7 @@ Pašlaik nekas.
 - K-14 [Uzbūvēts] DRYRAY CONTROL: privāts vadības sākuma ekrāns ar astoņām sadaļām, atsevišķa izvietošana · Claude · 12-28 · Tava prasība 28.12.; pārbaudīts pārlūkā, vēl neesi apstiprinājis · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - K-15 [Gaida Jāņa aprobāciju] DRYRAY CONTROL nepilnību novēršana C01–C11: privātā glabātuve, sinhronizācija, uzskaite katrai versijai, punktu identifikatori, datu aizsardzība, paneļa versija, vecās adreses, testu uzskaite, publicēšanas statuss · Claude · CONTROL 1.1.0 · 2026-12-28 · Izvietots DRYRAY CONTROL 1.1.0; pilns aprobācijas cikls īstajā panelī ar testa datiem izturēts. Gaida tavu praktisko pārbaudi · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: neattiecas; Praktiski aprobēts: nē; Publicēts: neattiecas
 - K-16 [Gaida Jāņa aprobāciju] DRYRAY CONTROL: tumšā, gaišā un sistēmas tēma, palielināms teksts un pieejamības iestatījumi visās sadaļās · Claude · CONTROL 1.2.0 · 2026-12-29 · Tavs uzdevums 29.12. naktī. Publisko un testa rīku neaiztikt · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: neattiecas; Praktiski aprobēts: nē; Publicēts: neattiecas
+- K-17 [Gaida Jāņa aprobāciju] DRYRAY CONTROL aprobācijā pievienot bildes un uz tām norādīt kļūdas · Claude · CONTROL 1.3.0 · 2026-12-29 · Bultiņa, rāmis, aplis, teksts; gaida tavu pārbaudi · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: neattiecas; Praktiski aprobēts: nē; Publicēts: neattiecas
 
 ## Versiju vēsture
 
@@ -482,6 +485,7 @@ Pašlaik nekas.
 
 ## Kas noticis
 
+- 2026-12-29: DRYRAY CONTROL 1.3.0: kļūdas var atzīmēt tieši uz pievienotā attēla
 - 2026-12-29: Tavs lēmums: aprobācijai pietiek ar CONTROL; atsevišķus dokumentus vairs neveido
 - 2026-12-29: 0.66.0 zarā (CI notiek); 0.67.0 pierakstītas jaunas prasības par kamerām un dalībnieka noņemšanu
 - 2026-12-29: Testa vidē 0.65.0 (tveršanas lauka atskaite, iekļauta 0.64.0)

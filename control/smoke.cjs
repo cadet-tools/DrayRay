@@ -27,6 +27,18 @@ async function cycle(browser, page) {
   await form.locator('textarea').fill(comment);
   await form.locator('input[type=file]').setInputFiles({ name: 'ekranuznemums.png', mimeType: 'image/png', buffer: png });
   await form.locator('img[alt="Vēl nesaglabāts attēls"]').waitFor();
+  // Kļūdas atzīmēšana: uzvelk bultiņu, un attēls mainās.
+  const image = form.locator('img[alt="Vēl nesaglabāts attēls"]');
+  const before = await image.getAttribute('src');
+  await form.locator('button[data-mark]').click();
+  const canvas = page.locator('#zimet canvas');
+  await canvas.waitFor();
+  const at = await canvas.boundingBox();
+  await page.mouse.move(at.x + at.width * 0.2, at.y + at.height * 0.2); await page.mouse.down();
+  await page.mouse.move(at.x + at.width * 0.8, at.y + at.height * 0.7); await page.mouse.up();
+  await page.click('#zimet [data-do=save]');
+  await page.waitForFunction((old) => { const i = document.querySelector('form[data-key="0.0.0|AP-00"] img[alt="Vēl nesaglabāts attēls"]'); return !document.querySelector('#zimet') && i && i.getAttribute('src') !== old; }, before);
+  pass('uz attēla var atzīmēt kļūdu');
   await card.locator('.done').click();
   must((await card.locator('.done + .said').textContent()).includes('Vispirms saglabā'), 'pabeidz ar nesaglabātām izmaiņām');
   pass('ar nesaglabātām izmaiņām aprobāciju pabeigt nevar');

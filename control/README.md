@@ -14,6 +14,7 @@ Privāts projekta vadības panelis (Jāņa prasība 28.12.2026.). Sākuma ekrān
 `control/version.json` (maina, mainot paneļa kodu). Izvietošana ieraksta `progress/build.json` ar versiju, būvi (commit un darbplūsmas numurs) un izvietošanas laiku; panelis to rāda sākuma ekrānā un kājenē. Tas nav ne DRYRAY programmas versija, ne datu atjaunošanas laiks.
 
 - 1.0.0 (28.12.): pirmais panelis.
+- 1.3.0 (29.12.): kļūdas atzīmēšana uz attēla (bultiņa, rāmis, aplis, teksts; `progress/annotate.js`). Saglabātam attēlam atzīmētā kopija pievienojas klāt, oriģināls paliek.
 - 1.2.0 (29.12.): „Skats un lasāmība”: sistēmas, tumšā un gaišā tēma, teksta izmērs, augsts kontrasts, plašākas atstarpes (`progress/view.js`, glabā tikai pārlūkā).
 - 1.1.0 (28.12.): C01–C11: atzīmes redzamas visās sadaļās, punktu id, nesaglabātā un paralēlo aģentu datu aizsardzība, testu saraksts, „apvienots main” atdalīts no „publicēts”.
 

@@ -261,16 +261,17 @@ function marking(a) {
   const doc = docs[a.ver];
   if (!doc) return '<p class="mut">Ielādē atzīmes…</p>';
   if (doc.off) return '<p class="mut">Atzīmēšana lapā šeit nav pieslēgta.</p>';
-  const pictures = (files = []) => files.map((f) => `<a href="../aprobacija/attels?ver=${a.ver}&f=${esc(f)}" target="_blank"><img src="../aprobacija/attels?ver=${a.ver}&f=${esc(f)}" alt="Pievienots attēls" loading="lazy"></a>`).join('');
+  const address = (f) => `../aprobacija/attels?ver=${a.ver}&f=${esc(f)}`;
+  const pictures = (files = []) => files.map((f) => `<span><a href="${address(f)}" target="_blank"><img src="${address(f)}" alt="Pievienots attēls" loading="lazy"></a><button type="button" data-mark-saved="${address(f)}">Atzīmēt kļūdu</button></span>`).join('');
   return `<h4>Atzīmē aprobāciju</h4>${[...a.checks, NOTES].map((c, n) => {
     const key = `${a.ver}|${c.id}`, was = savedOf(a.ver, c) || {}, draft = drafts[key];
     const result = draft ? draft.result : was.result || 'none';
-    const waiting = draft ? draft.images.map((d, i) => `<span><img src="data:image/jpeg;base64,${d}" alt="Vēl nesaglabāts attēls"><button type="button" data-drop="${i}">Noņemt</button></span>`).join('') : '';
+    const waiting = draft ? draft.images.map((d, i) => `<span><img src="data:image/jpeg;base64,${d}" alt="Vēl nesaglabāts attēls"><button type="button" data-mark="${i}">Atzīmēt kļūdu</button><button type="button" data-drop="${i}">Noņemt</button></span>`).join('') : '';
     return `<form data-key="${esc(key)}" data-n="${n}"><p><b>${n + 1}. ${esc(c.t)}</b></p>${c.todo ? `<p><small>Ko izdarīt:</small> ${esc(c.todo)}</p>` : ''}${c.expect ? `<p><small>Kam jābūt:</small> ${esc(c.expect)}</p>` : ''}
       <select name="result" aria-label="Rezultāts">${Object.entries(RESULT).map(([k, name]) => `<option value="${k}"${k === result ? ' selected' : ''}>${name}</option>`).join('')}</select>
       <textarea name="comment" rows="2" maxlength="4000" placeholder="Komentārs. Attēlu var arī ielīmēt šeit.">${esc(draft ? draft.comment : was.comment || '')}</textarea>
       <div class="shots">${pictures(was.images)}${waiting}</div>
-      <input type="file" name="files" accept="image/*" multiple aria-label="Pievienot attēlus">
+      <label>Pievienot attēlu (vai ielīmē ekrānuzņēmumu ar Ctrl+V komentāra laukā)<input type="file" name="files" accept="image/*" multiple></label>
       <button>Saglabāt</button> <span class="mut said" role="status">${esc(draft ? draft.said || 'Vēl nav saglabāts' : was.at ? `Saglabāts ${when(was.at)}` : '')}</span></form>`;
   }).join('')}
   <p><label>Lēmums: <select class="decision"><option value="">Vēl nav</option><option value="approved"${doc.decision === 'approved' ? ' selected' : ''}>Apstiprinu</option><option value="fix"${doc.decision === 'fix' ? ' selected' : ''}>Vispirms jāizlabo</option></select></label></p>
@@ -346,6 +347,20 @@ $('approve').addEventListener('submit', async (e) => {
 $('approve').addEventListener('click', async (e) => {
   const drop = e.target.dataset.drop, box = e.target.closest('.mark');
   if (drop !== undefined) { const form = e.target.closest('form'); draftOf(form).images.splice(Number(drop), 1); stored(); approbations(); return; }
+  const { mark, markSaved } = e.target.dataset;
+  if (mark !== undefined || markSaved) {
+    const key = e.target.closest('form').dataset.key;
+    const marked = await annotate(markSaved || `data:image/jpeg;base64,${drafts[key].images[mark]}`);
+    const form = document.querySelector(`form[data-key="${key}"]`);
+    if (!marked || !form) return;
+    const draft = draftOf(form);
+    if (mark !== undefined) draft.images[Number(mark)] = marked;
+    else if (draft.images.length < 6) draft.images.push(marked);
+    else draft.said = 'Vienā saglabāšanā var būt 6 attēli; vispirms saglabā.';
+    if (!stored()) draft.said = 'Nesaglabāts. Attēli ir tikai šajā atvērtajā lapā; spied «Saglabāt».';
+    approbations();
+    return;
+  }
   if (!e.target.classList.contains('done')) return;
   const ver = box.dataset.ver, doc = docs[ver], decision = box.querySelector('.decision').value;
   const said = e.target.nextElementSibling;
