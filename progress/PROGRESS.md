@@ -1,14 +1,14 @@
 # DRYRAY progress un plāns
 
-Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-29T17:45:00Z.
+Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-29T19:05:00Z.
 
-Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.72.0 (vingrinājumi un dueļi vadītāja nodarbībā; gaida tavu pārbaudi). Izvietošanā: nekas.
+Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.73.0 (ceļveža 1. solis un vingrinājumi nodarbībā; gaida tavu pārbaudi). Izvietošanā: nekas.
 
 ## Progress pēc prasību skaita
 
 - Uzbūvēts: 93/129 (72%), kods vai darbs ir gatavs
 - Automātiski pārbaudīts: 84/120 (70%), ar imitētu kameru
-- Testa vidē: 70/111 (63%), ir vai ir bijis testa vidē
+- Testa vidē: 71/111 (64%), ir vai ir bijis testa vidē
 - Praktiski aprobēts: 9/120 (8%), Jānis, ar īstām ierīcēm
 - Publicēts: 30/118 (25%), programma izvietota publiskajā vidē
 
@@ -74,6 +74,22 @@ Pašlaik nekas.
 - 0.62.0 ir testa vidē: aprobācijā pie versijas 0.62.0 atzīmē 9 punktus
 - DRYRAY CONTROL aprobācija ir gatava lietošanai: atver Aprobācija, pie versijas 0.61.1 atzīmē rezultātus un spied „Saglabāt”
 - Fiziskie testi: notiek; vēl jāpārbauda ar global shutter kameru un IR lāzeru (arī projektors).
+
+## Aprobācija 0.73.0 (izvietota 2026-12-29T18:47:34Z)
+
+- Iekļauts: Ceļvedis, 1. solis; iekļauta 0.72.0
+- Atkārtotās pārbaudes: 0.72.0 un agrākos punktus pārbaudi šajā versijā un atzīmē pie tām
+- Kā pārbaudīt: Atver testa vidi, pārlādē, pārliecinies par versiju 0.73.0. Automātiski pārbaudīts tikai ar imitāciju.
+- Jāņa gala apstiprinājums: nav
+- Aprobācijas tabula: nav
+- Izvēlnē pirmais ir „Ceļvedis”: 7 tēmas un progress · Nav pārbaudīts
+- „Pirmā iepazīšanās”: 5 soļi datorā atver sadaļas un izceļ vajadzīgo vietu · Nav pārbaudīts
+- Tas pats telefonā: kartīte neaizsedz izcelto · Nav pārbaudīts
+- Aizver ceļvedi vidū un pārlādē: progress paliek, un var spiest „Turpināt” · Nav pārbaudīts
+- Pēc pabeigšanas redzams 100% un „Atkārtot” · Nav pārbaudīts
+- Vadītāja vidē soļi rāda nodarbību un rezultātus · Nav pārbaudīts
+- Pārējām 6 tēmām ir „Izstrādē”, un „Atvērt sadaļu” strādā · Nav pārbaudīts
+- Prasības: 
 
 ## Aprobācija 0.72.0 (izvietota 2026-12-29T17:29:00Z)
 
@@ -479,7 +495,7 @@ Pašlaik nekas.
 - PZ-212 · 12-29 · Vingrinājumi, projektors un Studio · Jāuzlabo Studio, lai tur visu var sakoriģēt; uz Studio daļām tikt uzreiz no logiem, un Studio saprot, kurš logs to atver, un rāda tā loga iestatīšanu; no augšējā paneļa atveras kopējais Studio · vēl nav izdarīts · Daļa (vadības lapas, skats no loga) 0.69.0 testa vidē; pārējais nav būvēts
 - PZ-213 · 12-29 · Vingrinājumi, projektors un Studio · Studio vajag vizualizācijas un skaidrojumus, kā tas darbosies · vēl nav izdarīts · Nodots Studio pavedienam, nav būvēts
 - PZ-214 · 12-29 · Darba kārtība un projekta noteikumi · Uzdevums F01–F10: režīmu sakārtošana un rezultāti pa mērķiem · izdarīts · 0.71.0 un 0.72.0 testa vidē; gaida tavu pārbaudi
-- PZ-215 · 12-29 · Sākuma ekrāns, dizains un saskarne · Ieviest ceļvedi (līdzīgu RouteMaster), lai lietotājs var aptvert visu funkcionalitāti · vēl nav izdarīts · 1. solis uzbūvēts 0.73.0 zarā, vēl nav testa vidē; gaida tavu atļauju
+- PZ-215 · 12-29 · Sākuma ekrāns, dizains un saskarne · Ieviest ceļvedi (līdzīgu RouteMaster), lai lietotājs var aptvert visu funkcionalitāti · izdarīts · 1. solis 0.73.0 testa vidē; pārējās tēmas vēl nav
 - PZ-216 · 12-29 · Vingrinājumi, projektors un Studio · Studio papildinājums ST01–ST16: scenāriju un konfigurāciju vide · vēl nav izdarīts · 1. solis (bibliotēka, priekšskatījums, imports, eksports) 0.71.0 testa vidē; pārējais nav būvēts
 - PZ-217 · 12-29 · Darba kārtība un projekta noteikumi · Ielikt 22 nākotnes idejas (NA01–NA22) kā priekšlikumus, izstrādi nesākt · izdarīts · CONTROL plānā, grupa «Nākotnes priekšlikumi», un prasību reģistrā
 - PZ-218 · 12-29 · Darba kārtība un projekta noteikumi · NA12 neatcelt, pārcelt uz P4; video joprojām neieraksta un serverī neglabā; izstrādi nesākt · izdarīts · CONTROL (NA12, L15) un dokumenti zarā
@@ -518,7 +534,7 @@ Pašlaik nekas.
 ## Tagad notiek
 
 - Progresa lapa pārcelta uz DRYRAY CONTROL: https://dryray-control.cadet-latvia.workers.dev
-- 0.72.0 ir testa vidē un gaida tavu pārbaudi.
+- 0.73.0 ir testa vidē un gaida tavu pārbaudi.
 
 ## Nākamais
 
@@ -648,7 +664,7 @@ Pašlaik nekas.
 - 07-07 [Plānots] Uztveršana 5.–48. stūru kodu komplektam · Claude · 12-28 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - 07-08 [Plānots] Punkti pēc mērķa zonām · Claude · 12-28 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - 07-09 [Plānots] Studio no loga atver tā loga iestatīšanu, no augšējā paneļa kopējo; vizualizācijas un skaidrojumi · Claude · 2026-12-29 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
-- 07-10 [Uzbūvēts] Ceļvedis lietotājam, līdzīgs RouteMaster. Apstiprināts: divos soļos pēc lielo izmaiņu apvienošanas; vispirms sākuma ekrāns un «Pirmā iepazīšanās», pēc tavas pārbaudes pārējais. Ikona izvēlnē, sadaļas ceļvedis no sadaļas, kopējais progress, ritināšana telefonā, jaunumu atzīme · Claude · 0.73.0 · 2026-12-29 · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- 07-10 [Gaida Jāņa aprobāciju] Ceļvedis lietotājam, līdzīgs RouteMaster. Apstiprināts: divos soļos pēc lielo izmaiņu apvienošanas; vispirms sākuma ekrāns un «Pirmā iepazīšanās», pēc tavas pārbaudes pārējais. Ikona izvēlnē, sadaļas ceļvedis no sadaļas, kopējais progress, ritināšana telefonā, jaunumu atzīme · Claude · 0.73.0 · 2026-12-29 · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
 - 07-11 [Gaida Jāņa aprobāciju] Studio ST01–ST16, 1. solis: scenāriju bibliotēka, priekšskatījums, imports un eksports (zars claude/project-thread-pm6k14, docs/uzdevumi/07_studio.md) · Claude · 0.71.0 · 2026-12-29 · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
 - 07-12 [Plānots] Studio ST01–ST16 pārējie soļi: atvēršana nodarbībā, rezultātu sasaiste, profili, aprīkojums, Drive · Claude · 2026-12-29 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 
@@ -743,7 +759,7 @@ Pašlaik nekas.
 
 ## Versiju vēsture
 
-- 0.73.0 · 2026-12-29 · Ceļvedis, 1. solis: sākuma ekrāns un «Pirmā iepazīšanās» · Claude · commit 76910f5 · pārbaudes: Automātiski pārbaudīta (imitācija) · Zarā, nav testa vidē · aprobācija: Nav pierakstīta · nav publicēta
+- 0.73.0 · 2026-12-29 · Ceļvedis, 1. solis: sākuma ekrāns un «Pirmā iepazīšanās» · Claude · commit b0039fe · https://github.com/cadet-tools/DrayRay/pull/34 · pārbaudes: GitHub pilnais komplekts izturēts (imitācija) · Testa vidē · aprobācija: Nav pārbaudīts · nav publicēta
 - 0.72.0 · 2026-12-29 · Vingrinājumi, dueļi un spēles vadītāja nodarbībā · Claude · commit 693b257 · https://github.com/cadet-tools/DrayRay/pull/34 · pārbaudes: GitHub pilnais komplekts izturēts (imitācija) · Testa vidē · aprobācija: Nav pārbaudīts · nav publicēta
 - 0.71.0 · 2026-12-29 · Rezultāti pa mērķiem, 5–8 pozīcijas, dažādas kameras, papildu kamera ar diviem mērķiem, telefona kameras izvēle · Claude · commit 2ed9a12 · https://github.com/cadet-tools/DrayRay/pull/34 · pārbaudes: GitHub pilnais komplekts izturēts (imitācija) · Testa vidē · aprobācija: Nav pārbaudīts · nav publicēta
 - 0.69.0 · 2026-12-29 · Vadības lapas lodziņš dalībnieka logā; vairākas lapas ar darbības apgabalu · Claude · commit 571b378 · https://github.com/cadet-tools/DrayRay/pull/34 · pārbaudes: GitHub pilnais komplekts izturēts (imitācija) · Testa vidē (kopā ar 0.69.0) · aprobācija: Nav pārbaudīts · nav publicēta
@@ -846,6 +862,7 @@ Pašlaik nekas.
 
 ## Kas noticis
 
+- 2026-12-29: Testa vidē 0.73.0 (ceļvedis, 1. solis)
 - 2026-12-29: Testa vidē 0.72.0
 - 2026-12-29: Ceļveža 1. solis (0.73.0) uzbūvēts zarā, gaida atļauju likt testa vidē
 - 2026-12-29: 0.72.0 uzbūvēta zarā (imitācija), nav testa vidē
