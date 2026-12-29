@@ -8,10 +8,11 @@ Pašreizējais stāvoklis, zari un kurš drīkst ko darīt: **[docs/HANDOFF.md](
 
 **Kas šobrīd notiek ar DRYRAY** (plāns pa posmiem, progress, idejas, gaidāmie lēmumi), mašīnlasāmi: [progress/data.json](https://raw.githubusercontent.com/cadet-tools/DrayRay/claude/project-thread-v2vjrk/progress/data.json). Lasīšanas un atjaunošanas kārtība: [progress/README.md](https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-v2vjrk/progress/README.md). Cilvēkam to rāda testa vides lapa `#/izstrades-progress-un-plans`. Kamēr lapa nav `main`, abi faili ir zarā `claude/project-thread-v2vjrk`.
 
-## Pašreizējā fāze (2026-12-28): publicēts 0.49.2, zarus liek iekšā pa vienam
+## Pašreizējā fāze (29.12.2026.): publiski 0.49.3, testa vidē apvienotā versija
 
 - Codex dizaina audits ir pabeigts; Codex veikto dizainu nesabojā. Pamats: [dizaina dokuments](docs/DRYRAY_DIZAINS.md) un [ekrānu saraksts](docs/DRYRAY_EKRANI.md).
-- Zarus testa vidē liek **pa vienam**: trāpījumi ap mērķi (tagad testa vidē, PR 34), tad vingrinājumi, dueļi un mērķu bibliotēka, tad projektors. Nākamo sāk tikai pēc Jāņa aprobācijas.
+- Testa vidē ir apvienotais zars (PR 34); jaunas versijas tajā liek secīgi, saskaņojot starp darbiem. Kas kurā zarā: [nodošana](docs/HANDOFF.md).
+- Aprobāciju atzīmē tikai [DRYRAY CONTROL](https://dryray-control.cadet-latvia.workers.dev).
 - Publiskajā vidē neko neliek bez Jāņa vārda. Zarus, vēsturiskās versijas, prasības un funkcijas nedzēš.
 - Jaunam skatam izmanto kopīgos komponentus un dizaina mainīgos. Bez Jāņa atļaujas nemaina apstiprināto izskatu, zīmola elementus vai atsauces.
 - Pirms izvietošanas izpilda [vizuālās pārbaudes](docs/DRYRAY_TEST_PLAN.md#vizuālā-regresija). Atsauces automātiski nepārraksta.

@@ -1,5 +1,15 @@
 # Neatrisinātie jautājumi
 
+## Atvērtais 29.12.2026.
+
+Šī sadaļa ir noteicošā; zemāk esošās atzīmes „zarā” un „testa vidē” par vecākām versijām ir vēsturiskas.
+
+- Testa vidē 0.66.1 gaida Jāņa aprobāciju ([CONTROL](https://dryray-control.cadet-latvia.workers.dev)); 0.66.2–0.70.0 testa vidē vēl nav.
+- Nav sākts: kameras veids katrai kamerai, telefona kameras priekšējā vai aizmugurējā, vairākas kameras ar vairākiem mērķiem katrā, 1–8 pozīcijas, esošie vingrinājumi vadītāja nodarbībā, ceļvedis.
+- Nepabeigts: [F01–F10](uzdevumi/14_rezimi_un_8_pozicijas.md), [Studio ST01–ST16](uzdevumi/07_studio.md), trāpījumu saglabāšana telefonā, darbs bez interneta (03.f).
+- Ar īstu aprīkojumu nav pārbaudīts: global shutter kamera ar IR lāzeru, vairākas īstas kameras, projektors, drukātās lapas un vadības lapas.
+- 8 pozīcijām jānoskaidro kameru koplietošanas un datora noslodzes faktiskie ierobežojumi.
+
 **Stāvoklis 28.12.2026.:** 0.47.0–0.49.2 ir publicēts (0.49.2). Zemāk esošās atzīmes „zarā”, „testa vidē” un „gaida aprobāciju” par šīm versijām ir vēsturiskas. Publicēšana nav fiziska pārbaude.
 
 ## V0.49.0 · piezīmes pēc 0.48.0 (2026-12-28)

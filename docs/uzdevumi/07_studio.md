@@ -19,7 +19,7 @@ Lietotājs izveido „šaut / nešaut” treniņu un trasi, izpilda, eksportē u
 
 # Papildinājums 29.12.2026.: scenāriju un konfigurāciju vide (ST01–ST16)
 
-Jāņa uzdevums. Tas papildina iepriekš rakstīto, neko neaizstāj: esošās prasības (arī `.dryray.json`, Drive, „izmēģinājuma rezultātus nesaglabā”, treniņi, trases, pasākumi) paliek spēkā. Studio ir viens; otru neveido.
+Jāņa uzdevums. Tas papildina iepriekš rakstīto, neko neaizstāj: esošās prasības (arī `.dryray.json`, Drive, „izmēģinājuma rezultātus nesaglabā”, treniņi, trases, pasākumi) paliek spēkā. Studio ir viens; otru neveido. Pilnais teksts: [07_studio_ST_uzdevums.md](07_studio_ST_uzdevums.md).
 
 ## Stāvoklis uzdevuma saņemšanas brīdī (0.69.0, `r9jpnf` 86d4435)
 
