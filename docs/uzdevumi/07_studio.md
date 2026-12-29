@@ -14,3 +14,39 @@ Mērķu sagatavošana drukai: mērķis, daudzums (līdz 12 katram), sākuma numu
 
 ## Gatavs, kad
 Lietotājs izveido „šaut / nešaut” treniņu un trasi, izpilda, eksportē un importē citā pārlūkā.
+
+---
+
+# Papildinājums 29.12.2026.: scenāriju un konfigurāciju vide (ST01–ST16)
+
+Jāņa uzdevums. Tas papildina iepriekš rakstīto, neko neaizstāj: esošās prasības (arī `.dryray.json`, Drive, „izmēģinājuma rezultātus nesaglabā”, treniņi, trases, pasākumi) paliek spēkā. Studio ir viens; otru neveido.
+
+## Stāvoklis uzdevuma saņemšanas brīdī (0.69.0, `r9jpnf` 86d4435)
+
+| Punkts | Stāvoklis | Kas ir, kas trūkst |
+|---|---|---|
+| ST01 Struktūra | Daļēji | Ir sadaļas „Mērķi” (bibliotēka, druka, priekšskatījums) un „Vadības lapas”. Nav scenāriju, gatavo konfigurāciju, importa/eksporta, profilu, aprīkojuma pārskata |
+| ST02 Atvēršana | Daļēji (0.69.0) | Augšējā josla atver kopīgo skatu, dalībnieka loga poga viņa loga skatu; aizverot paliek treniņš. Nenosaka režīmu; loga skatā ir tikai vadības lapas |
+| ST03 Scenārija izveide | Jāizdara | |
+| ST04 Abi režīmi | Jāizdara, daļēji atkarīgs | Kurš vingrinājums kurā režīmā darbojas, nosaka programma un F02–F04 uzdevums |
+| ST05 Saglabāšana | Jāizdara | |
+| ST06 Gatavie un savie | Jāizdara | Gatavo konfigurāciju avots ir esošie vingrinājumi (`exercises.js`, `drills/catalog.js`) |
+| ST07 Priekšskatījums | Daļēji | Ir tikai drukas lapu priekšskatījums |
+| ST08 Iestatījumu līmeņi | Daļēji | Vadības lapu apgabals Studio ir kopīgs; loga iestatījumi paliek logos |
+| ST09 Mērķi un druka | Izdarīts (0.60.0; vadības lapas 0.69.0) | `tests/audits/studio.cjs` ar imitāciju; drukā uz papīra un ar īstu kameru nav pārbaudīts |
+| ST10 Izmantošana nodarbībā | Jāizdara, atkarīgs | Skar treniņa un nodarbības sagatavošanu, ko šobrīd maina citi darbi |
+| ST11 Rezultātu sasaiste | Atkarīgs no F05–F08 | Rezultātu dzinēju Studio neveido; vajag scenārija id un versiju rezultāta ierakstā |
+| ST12 Imports un eksports | Jāizdara | `.dryray.json` jau lieto izglītības aktivitātes, tāpēc scenārijam savs `format` lauks |
+| ST13 Glabāšana un Drive | Jāizdara (lokāli); Drive atkarīgs no konta moduļa | Jaunus ārējos pakalpojumus neveido |
+| ST14 Dizains un palīdzība | Daļēji | LV/EN, dators un telefons; planšete atsevišķi nav pārbaudīta; skaidrojumi tikai vadības lapām |
+| ST15 Koordinēšana | Notiek | Kameras un F01–F10: „Saskaņot individuālo un vadītāja režīmu”; uztveršana: tveršanas pavediens |
+| ST16 Pārbaudes | Jāizdara | 12. kritēriju jau daļēji sedz `studio.cjs` |
+
+## Secība
+
+1. Scenāriji: datu modelis (`app/src/scenarios/`), savi un gatavie, izveide, saglabāšana, priekšskatījums, imports un eksports, savietojamība (ST01, ST03–ST07, ST12, ST13 lokāli).
+2. Scenārija atvēršana sagatavošanas skatā un režīma konteksts (ST02, ST08, ST10), kad F02–F04 un kameru darbi ir apvienoti.
+3. Rezultātu sasaiste (ST11) pēc F05–F08.
+4. Profili, aprīkojuma pārskats, Drive (ST01, ST13).
+
+Treniņu „šaut / nešaut” veidotājs un trases no sākotnējā uzdevuma ir atsevišķs solis pēc 1.–3.: scenārijs atsaucas uz esošiem vingrinājumiem un jaunu izpildes dzinēju neveido.
