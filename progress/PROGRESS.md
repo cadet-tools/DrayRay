@@ -1,14 +1,14 @@
 # DRYRAY progress un plāns
 
-Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-29T07:10:00Z.
+Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-29T07:20:00Z.
 
-Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.65.0 (tveršanas lauka atskaite un 0.64.0 kameras; gaida tavu pārbaudi). Izvietošanā: nekas.
+Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.66.1 (0.66.0 un 0.66.1: loga pogas, mērķu pārlikšana, atskaites labojums; gaida tavu pārbaudi). Izvietošanā: nekas.
 
 ## Progress pēc prasību skaita
 
-- Uzbūvēts: 80/119 (67%), kods vai darbs ir gatavs
-- Automātiski pārbaudīts: 68/110 (62%), ar imitētu kameru
-- Testa vidē: 55/101 (54%), ir vai ir bijis testa vidē
+- Uzbūvēts: 81/119 (68%), kods vai darbs ir gatavs
+- Automātiski pārbaudīts: 71/110 (65%), ar imitētu kameru
+- Testa vidē: 58/101 (57%), ir vai ir bijis testa vidē
 - Praktiski aprobēts: 9/110 (8%), Jānis, ar īstām ierīcēm
 - Publicēts: 30/108 (28%), programma izvietota publiskajā vidē
 
@@ -50,7 +50,7 @@ Pašlaik nekas.
 ## Paralēlie darbi
 
 - W12 · DRYRAY CONTROL C01–C11 · Novērst atlikušās paneļa nepilnības · posms K · Claude · zars claude/project-thread-v2vjrk · versija CONTROL 1.1.0 · sākts 2026-12-28 · pēdējā darbība 2026-12-28T18:46:00Z · Gaida Jāņa aprobāciju · Gaida tavu pārbaudi
-- W1 · Tveršana un apvienotā testa versija · Trāpījumi ap mērķi, tuvināšana, lāzera krāsas; visu gaidošo apvienot · posms T · Claude · zars claude/project-thread-r9jpnf · https://github.com/cadet-tools/DrayRay/pull/34 · versija 0.65.0 · sākts 2026-12-27 · pēdējā darbība 2026-12-29T06:05:00Z · Gaida Jāņa aprobāciju · Gaida tavu pārbaudi
+- W1 · Tveršana un apvienotā testa versija · Trāpījumi ap mērķi, tuvināšana, lāzera krāsas; visu gaidošo apvienot · posms T · Claude · zars claude/project-thread-r9jpnf · https://github.com/cadet-tools/DrayRay/pull/34 · versija 0.66.1 · sākts 2026-12-27 · pēdējā darbība 2026-12-29T06:52:00Z · Gaida Jāņa aprobāciju · Gaida tavu pārbaudi
 - W2 · Progresa un plāna lapa · Viens pārskats Jānim un aģentiem · posms K · Claude · zars claude/project-thread-v2vjrk · versija – · sākts 2026-12-28 · pēdējā darbība 2026-12-28T16:27:05Z · Gaida Jāņa aprobāciju
 - W3 · Publiskā vide ar īstu kameru · Publiski darbojas īstā programma · posms CF · Claude · zars claude/project-thread-fc50hr · https://github.com/cadet-tools/DrayRay/pull/38 · versija 0.49.3 · sākts 2026-12-28 · pēdējā darbība 2026-12-28T14:16:32+00:00 · Publicēts
 - W4 · Vairākas kameras vienai personai · Mērķi aiz stūra; līdz 12 mērķiem · posms 06 · Claude · zars claude/project-thread-km70vw · https://github.com/cadet-tools/DrayRay/pull/40 · versija 0.64.0 · sākts 2026-12-28 · pēdējā darbība 2026-12-29T00:05:00Z · Gaida Jāņa aprobāciju · Gaida tavu pārbaudi
@@ -70,6 +70,31 @@ Pašlaik nekas.
 - 0.62.0 ir testa vidē: aprobācijā pie versijas 0.62.0 atzīmē 9 punktus
 - DRYRAY CONTROL aprobācija ir gatava lietošanai: atver Aprobācija, pie versijas 0.61.1 atzīmē rezultātus un spied „Saglabāt”
 - Fiziskie testi: notiek; vēl jāpārbauda ar global shutter kameru un IR lāzeru (arī projektors).
+
+## Aprobācija 0.66.1 (izvietota 2026-12-29T06:52:00Z)
+
+- Iekļauts: Atskaite sākas, kad rāda „Mērķis nav redzams”
+- Atkārtotās pārbaudes: B-05; 0.65.0 atskaites punktus pārbaudi šajā versijā
+- Kā pārbaudīt: Atver testa vidi, pārlādē, pārliecinies par versiju 0.66.1. Pārbaudīts tikai ar imitāciju.
+- Jāņa gala apstiprinājums: nav
+- Aprobācijas tabula: nav
+- Kad rāda „Mērķis nav redzams”, sākas atskaite un pēc tās lauks paplašinās, arī ja redz vienu stūra kodu · Nav pārbaudīts
+- Kad neredz nevienu mērķi, pēc atskaites visi lauki atgriežas uz pilno attēlu; trāpījumus neskaita, līdz mērķi atkal redz · Nav pārbaudīts
+- Prasības: 
+
+## Aprobācija 0.66.0 (izvietota 2026-12-29T06:52:00Z)
+
+- Iekļauts: Dalībnieka loga pogas, mērķu pogas, platāki paneļi, mērķis pārliekams uz citu logu
+- Atkārtotās pārbaudes: 
+- Kā pārbaudīt: Atver testa vidi, pārlādē, pārliecinies par versiju 0.66.1. Pārbaudīts tikai ar imitāciju.
+- Jāņa gala apstiprinājums: nav
+- Aprobācijas tabula: nav
+- Šaurā dalībnieka logā pogas ir pa visu platumu ar nosaukumiem; platā ekrānā kā bija · Nav pārbaudīts
+- „Mērķis un kamera”: mērķu pogas 1–12 ir četrās kolonnās · Nav pārbaudīts
+- Iestatījumu panelis un loga panelis ir platāks · Nav pārbaudīts
+- Mērķi no cita loga var pārlikt uz savu: logi samainās, un atrastam mērķim redzams, kurā logā tas ir · Nav pārbaudīts
+- Sērijas laikā tā loga mērķi paņemt nevar · Nav pārbaudīts
+- Prasības: 
 
 ## Aprobācija 0.65.0 (izvietota 2026-12-29T06:00:00Z)
 
@@ -370,18 +395,18 @@ Pašlaik nekas.
 - PZ-191 · 12-28 · Progresa lapa un DRYRAY CONTROL · Katrai testa versijai aprobācijas punkti; tā dara visi aģenti · izdarīts · Ierakstīts noteikumos; 29.12. lēmums: tikai CONTROL
 - PZ-192 · 12-28 · Progresa lapa un DRYRAY CONTROL · Privāts DRYRAY CONTROL ar astoņām sadaļām, atsevišķa izvietošana · izdarīts · Darbojas
 - PZ-193 · 12-28 · Progresa lapa un DRYRAY CONTROL · CONTROL atlikušās nepilnības C01–C11 · izdarīts · CONTROL 1.1.0
-- PZ-194 · 12-29 · Vadītāja nodarbība · Loga pogas izkārtot pa visu platumu (vispirms makets; izvēlējies B), platā ekrānā atstāt kā bija · vēl nav izdarīts · Uzbūvēts 0.66.0 zarā, vēl nav testa vidē
-- PZ-195 · 12-29 · Vadītāja nodarbība · Vadītājam iespēja noņemt dalībnieku no pozīcijas priekšlaikus · vēl nav izdarīts · Plānots 0.67.0, nav būvēts
-- PZ-196 · 12-29 · Trāpījumu uztveršana un mērķi · Brīvs logs nedrīkst aizņemt mērķi; mērķi meklē, un to var pārlikt uz citu logu · vēl nav izdarīts · Uzbūvēts 0.66.0 zarā, vēl nav testa vidē
-- PZ-197 · 12-29 · Trāpījumu uztveršana un mērķi · Mērķu pogas 10–12 nedrīkst lūzt; iestatījumu paneli platāku · vēl nav izdarīts · Uzbūvēts 0.66.0 zarā, vēl nav testa vidē
+- PZ-194 · 12-29 · Vadītāja nodarbība · Loga pogas izkārtot pa visu platumu (vispirms makets; izvēlējies B), platā ekrānā atstāt kā bija · izdarīts · 0.66.0 testa vidē
+- PZ-195 · 12-29 · Vadītāja nodarbība · Vadītājam iespēja noņemt dalībnieku no pozīcijas priekšlaikus · vēl nav izdarīts · Uzbūvēts 0.67.0, vēl nav testa vidē
+- PZ-196 · 12-29 · Trāpījumu uztveršana un mērķi · Brīvs logs nedrīkst aizņemt mērķi; mērķi meklē, un to var pārlikt uz citu logu · izdarīts · 0.66.0 testa vidē
+- PZ-197 · 12-29 · Trāpījumu uztveršana un mērķi · Mērķu pogas 10–12 nedrīkst lūzt; iestatījumu paneli platāku · izdarīts · 0.66.0 testa vidē
 - PZ-198 · 12-29 · Kameras, tuvināšana un logu izkārtojums · Kameras veidu (parastā vai global shutter) izvēlēties katrai kamerai · vēl nav izdarīts · Plānots 0.67.0, nav būvēts
 - PZ-199 · 12-29 · Kameras, tuvināšana un logu izkārtojums · Telefona kamerai izvēle tikai priekšējā vai aizmugurējā · vēl nav izdarīts · Plānots 0.67.0; tagad vienmēr aizmugurējā
 - PZ-200 · 12-29 · Kameras, tuvināšana un logu izkārtojums · Vairākas kameras un katrā vairāki mērķi (papildu iespēja), ar izlabotu skaidrojumu · vēl nav izdarīts · Plānots 0.67.0, nav būvēts
 - PZ-201 · 12-29 · Progresa lapa un DRYRAY CONTROL · Tumšā, gaišā un sistēmas tēma, palielināms teksts CONTROL visās sadaļās; testa un publisko rīku neaiztikt · izdarīts · CONTROL 1.2.0; gaida tavu vērtējumu
 - PZ-202 · 12-29 · Progresa lapa un DRYRAY CONTROL · Aprobācijā pievienot bildes un uz tām norādīt kļūdas · izdarīts · CONTROL 1.3.0; gaida tavu vērtējumu
 - PZ-203 · 12-29 · Progresa lapa un DRYRAY CONTROL · Manus sarunā pateiktos punktus, arī vecos, ielikt aprobācijā ar parakstu „no Claude saziņas” · izdarīts · Šī sadaļa
-- PZ-204 · 12-29 · Kameras, tuvināšana un logu izkārtojums · Kad rāda „Mērķis nav redzams”, jāsākas atskaitei un laukam jāpaplašinās; 0.65.0 tā nenotiek (kļūda) · vēl nav izdarīts · Tavs vērojums 29.12.; labojums 0.66.1 top, vēl nav testa vidē
-- PZ-205 · 12-29 · Kameras, tuvināšana un logu izkārtojums · Ja redz vienu robežkodu, atskaite nesākas; mērķim jāskaitās redzamam tikai no 3 kodiem · vēl nav izdarīts · Labojums 0.66.1 top; vēl nav testa vidē
+- PZ-204 · 12-29 · Kameras, tuvināšana un logu izkārtojums · Kad rāda „Mērķis nav redzams”, jāsākas atskaitei un laukam jāpaplašinās; 0.65.0 tā nenotiek (kļūda) · izdarīts · Labots 0.66.1, testa vidē; gaida tavu pārbaudi (B-05)
+- PZ-205 · 12-29 · Kameras, tuvināšana un logu izkārtojums · Ja redz vienu stūra kodu un rāda „Mērķis nav redzams”, atskaitei jāsākas · izdarīts · 0.66.1 testa vidē
 
 ## Kļūdas
 
@@ -410,12 +435,12 @@ Pašlaik nekas.
 - B-02 · Telefons kā kamera pazaudē šāvienus pie maza kadru skaita · «Tu to redzēji; atkārtots imitācijā: ~2,5 kadri sekundē, 25 no 30 uzliesmojumiem nepienāk» (Pieraksts, ne tavi vārdi) · konstatēta 2026-12-28 0.49.2 · prioritāte augsta · Claude · Izstrādē · aprobācija: Nav pārbaudīts (0.55.0 ir brīdinājums, ne labojums) · https://github.com/cadet-tools/DrayRay/blob/main/docs/DRYRAY_PLANS.md
 - B-03 · Pamācības dizaina defekti · «aprobāciju neturpinu jo jau pamācībā ir dizaina defekti» (Tavi vārdi) · konstatēta 2026-12-26 0.46.1 · prioritāte nav noteikta · Codex · Gaida Jāņa aprobāciju · labota 0.46.3 · aprobācija: Codex apmācības sadaļu apstiprināji 27.12. · https://github.com/cadet-tools/DrayRay/blob/main/docs/DRYRAY_NEATRISINATIE.md
 - B-04 · Automātiskā telefona šāvienu skaita pārbaude ir nestabila · «telefons.cjs reizēm saskaita 10 šāvienus citādi» (Izstrādes pieraksts) · konstatēta 2026-12-28 0.52.0 · prioritāte zema · Claude · Plānots · aprobācija: Nav attiecināms · https://github.com/cadet-tools/DrayRay/actions/runs/52302195228
-- B-05 · 0.65.0: atskaite un lauka paplašināšanās nesākas, kad mērķis nav redzams · «Tā tam jādarbojas tagat tā nav» (Tavi vārdi) · konstatēta 2026-12-29 0.65.0 · prioritāte nav noteikta · Claude · Plānots · aprobācija: Nav pārbaudīts · https://dryray-control.cadet-latvia.workers.dev/#defekti
+- B-05 · 0.65.0: atskaite un lauka paplašināšanās nesākas, kad mērķis nav redzams · «Tā tam jādarbojas tagat tā nav» (Tavi vārdi) · konstatēta 2026-12-29 0.65.0 · prioritāte nav noteikta · Claude · Gaida Jāņa aprobāciju · labota 0.66.1 · aprobācija: Nav pārbaudīts · https://dryray-control.cadet-latvia.workers.dev/#defekti
 
 ## Tagad notiek
 
 - Progresa lapa pārcelta uz DRYRAY CONTROL: https://dryray-control.cadet-latvia.workers.dev
-- 0.65.0 ir testa vidē un gaida tavu pārbaudi.
+- 0.66.1 (ar 0.66.0) ir testa vidē un gaida tavu pārbaudi.
 
 ## Nākamais
 
@@ -520,13 +545,13 @@ Pašlaik nekas.
 - 06-06 [Gaida Jāņa aprobāciju] Līdz 12 mērķiem katrai personai, ar atšķirīgiem stūru kodiem · Claude · 0.62.0 · 12-28 · Testa vidē 0.61.0; pārbaudīts tikai ar imitāciju · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
 - 06-07 [Gaida Jāņa aprobāciju] Poga, kas izvēlēto kameru izliek lielajā logā; lielais laukums sadalās pa kamerām un vienā logā var redzēt abus mērķus · Claude · 0.62.0 · 12-28 · Automātiski pārbaudītas saistītās grupas, ne pilnais komplekts; testa vidē nav · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
 - 06-08 [Gaida Jāņa aprobāciju] Maināms paneļu platums ar rokturi (kā RouteMaster) · Claude · 0.62.0 · 12-28 · Automātiski pārbaudītas saistītās grupas, ne pilnais komplekts; testa vidē nav · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
-- 06-09 [Notiek automātiskās pārbaudes] Dalībnieka loga pogas izkārtot pa visu platumu (vispirms makets) · Claude · 0.66.0 · 2026-12-29 · Būvēts 0.66.0; CI notiek, testa vidē vēl nav · Uzbūvēts: jā; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
-- 06-10 [Notiek automātiskās pārbaudes] Panelī „Mērķis un kamera” mērķu pogas 1–12 nav saspiestas vienā rindā un 10–12 nelūzt (vispirms makets) · Claude · 0.66.0 · 2026-12-29 · Būvēts 0.66.0; CI notiek, testa vidē vēl nav · Uzbūvēts: jā; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
-- 06-11 [Notiek automātiskās pārbaudes] Mērķis nav rezervēts un pārliekams uz citu logu · Claude · 0.66.0 · 2026-12-29 · Testa vidē vēl nav · Uzbūvēts: jā; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- 06-09 [Gaida Jāņa aprobāciju] Dalībnieka loga pogas izkārtot pa visu platumu (vispirms makets) · Claude · 0.66.0 · 2026-12-29 · Būvēts 0.66.0; CI notiek, testa vidē vēl nav · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
+- 06-10 [Gaida Jāņa aprobāciju] Panelī „Mērķis un kamera” mērķu pogas 1–12 nav saspiestas vienā rindā un 10–12 nelūzt (vispirms makets) · Claude · 0.66.0 · 2026-12-29 · Būvēts 0.66.0; CI notiek, testa vidē vēl nav · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
+- 06-11 [Gaida Jāņa aprobāciju] Mērķis nav rezervēts un pārliekams uz citu logu · Claude · 0.66.0 · 2026-12-29 · Testa vidē vēl nav · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
 - 06-12 [Gaida izstrādi] Kameras veida izvēle katrai kamerai · Claude · 0.67.0 · 2026-12-29 · Vēl nav sākts · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - 06-13 [Gaida izstrādi] Telefona priekšējās vai aizmugurējās kameras izvēle · Claude · 0.67.0 · 2026-12-29 · Vēl nav sākts · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - 06-14 [Gaida izstrādi] Vairākas kameras ar vairākiem mērķiem katrā (papildu iespēja) · Claude · 0.67.0 · 2026-12-29 · Vēl nav sākts · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
-- 06-15 [Gaida izstrādi] Vadītājs var noņemt dalībnieku no pozīcijas · Claude · 0.67.0 · 2026-12-29 · Vēl nav sākts · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- 06-15 [Notiek automātiskās pārbaudes] Vadītājs var noņemt dalībnieku no pozīcijas · Claude · 0.67.0 · 2026-12-29 · Vēl nav sākts · Uzbūvēts: jā; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 
 ## 07 · DRYRAY Studio
 
@@ -600,7 +625,8 @@ Pašlaik nekas.
 
 ## Versiju vēsture
 
-- 0.66.0 · 2026-12-29 · Loga pogas ar nosaukumiem šaurā logā, mērķu pogas 4 rindā, platāki paneļi, mērķis pārliekams uz citu logu · Claude · commit b4a7c62 · https://github.com/cadet-tools/DrayRay/pull/40 · pārbaudes: CI notiek (imitācija) · Zarā, nav testa vidē · aprobācija: Nav pierakstīta · nav publicēta
+- 0.66.1 · 2026-12-29 · Atskaite sākas, kad rāda „Mērķis nav redzams”; bez mērķiem lauki atgriežas pilni · Claude · commit 9c380a5 · https://github.com/cadet-tools/DrayRay/pull/34 · pārbaudes: GitHub pilnais komplekts izturēts (imitācija) · Testa vidē (kopā ar 0.66.1) · aprobācija: Nav pārbaudīts · nav publicēta
+- 0.66.0 · 2026-12-29 · Loga pogas ar nosaukumiem šaurā logā, mērķu pogas 4 rindā, platāki paneļi, mērķis pārliekams uz citu logu · Claude · commit 9c380a5 · https://github.com/cadet-tools/DrayRay/pull/34 · pārbaudes: GitHub pilnais komplekts izturēts (imitācija) · Testa vidē (kopā ar 0.66.1) · aprobācija: Nav pārbaudīts · nav publicēta
 - 0.65.0 · 2026-12-29 · Tveršanas lauks pēc atskaites, kad blakus mērķi neredz · Claude · commit a3db373 · https://github.com/cadet-tools/DrayRay/pull/34 · pārbaudes: GitHub pilnais komplekts izturēts (imitācija) · Testa vidē · aprobācija: Nav pārbaudīts · nav publicēta
 - 0.64.0 · 2026-12-29 · Vairākas kameras vienam dalībniekam vadītāja nodarbībā · Claude · commit afa4751 · https://github.com/cadet-tools/DrayRay/pull/40 · pārbaudes: GitHub pilnais komplekts izturēts (imitētas kameras) · Testa vidē iekļauta 0.65.0 · aprobācija: Nav pārbaudīts · nav publicēta
 - 0.62.1 · 2026-12-29 · Vadītāja logos dalībnieka vārds nav apgriezts · Claude · commit ce565f6 · https://github.com/cadet-tools/DrayRay/pull/40 · pārbaudes: Īsā pārbaude izturēta [sikums] · Testa vidē iekļauta 0.64.0 · aprobācija: Pārbaudāms 0.64.0 aprobācijā (1. punkts) · nav publicēta
@@ -695,6 +721,7 @@ Pašlaik nekas.
 
 ## Kas noticis
 
+- 2026-12-29: Testa vidē 0.66.0 un 0.66.1; aprobācijas punkti AP-39 līdz AP-45
 - 2026-12-29: DRYRAY CONTROL 1.4.0: aprobācijā sadaļa «Piezīmes no Claude saziņas» ar visām sarunā teiktajām piezīmēm
 - 2026-12-29: DRYRAY CONTROL 1.3.0: kļūdas var atzīmēt tieši uz pievienotā attēla
 - 2026-12-29: Tavs lēmums: aprobācijai pietiek ar CONTROL; atsevišķus dokumentus vairs neveido
