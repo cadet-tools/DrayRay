@@ -6,6 +6,14 @@ import { TARGET_CONFIG } from '../config.js';
 export const MAX_SETS = 48;
 export const CONTROL_IDS = { topLeft: 170, topRight: 180, bottomRight: 190, bottomLeft: 200 };
 
+// Vadības lapas: 0 ir universālā (CONTROL_IDS), 1–8 atsevišķas lapas no 201 (201–204, 205–208, …, 229–232).
+export const CONTROL_MAX = 8;
+export const controlSet = (k) => {
+  if (!k) return CONTROL_IDS;
+  const id = 201 + 4 * (k - 1);
+  return { topLeft: id, topRight: id + 1, bottomRight: id + 2, bottomLeft: id + 3 };
+};
+
 const SETS = TARGET_CONFIG.targets.map((x) => x.ids);
 for (let id = 1; SETS.length < MAX_SETS;) {
   const four = [];

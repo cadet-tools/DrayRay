@@ -1,0 +1,31 @@
+.studio h2{margin-top:0}
+.studio-tabs{align-self:stretch}
+.studio-context{margin:0;font-weight:600}
+.studio-panel ol{margin:0;padding-left:22px}
+.studio ul{list-style:none;padding:0;margin:0}
+#infoBody .studio ul.studio-range,.studio-range{align-self:stretch;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.studio-range li{display:flex;flex-direction:column;gap:6px;padding:8px;border:1px solid var(--line);min-width:0}
+#infoBody .studio li.on,.studio li.on{border:2px solid var(--go)}
+.studio-range small{color:var(--muted);overflow-wrap:anywhere}
+.studio-window{position:relative;aspect-ratio:3/4;background:#0a0d0e}
+.studio-inset{position:absolute;top:4px;right:4px;display:flex;flex-wrap:wrap;gap:3px;padding:3px;border:2px solid var(--brand);min-height:26px;max-width:calc(100% - 8px)}
+.studio-inset span{min-width:16px;text-align:center;background:#c0c0c0;color:#0a0d0e;font:700 12px/18px Arial,sans-serif}
+.studio-mini-target{position:absolute;left:25%;right:25%;bottom:12%;aspect-ratio:210/297;background:radial-gradient(circle,#222 0 18%,#c0c0c0 19% 34%,#666 35% 37%,#c0c0c0 38%)}
+.studio-cut{width:min(100%,420px)}
+.studio-cut>svg{display:block}
+#infoBody .studio ul.studio-ctl,.studio-ctl{align-self:stretch;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px}
+.studio-ctl li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;align-items:start;padding:8px;border:1px solid var(--line)}
+.studio-ctl li>div:last-child{display:flex;flex-direction:column;gap:8px;min-width:0}
+.studio-ctl label{display:flex;gap:8px;align-items:center;min-height:var(--btn-h)}
+.studio-ctl input{width:24px;height:24px;flex:none;accent-color:var(--go)}
+.studio-scope{width:100%}
+.studio-dlg{width:min(100% - 16px,900px);max-height:calc(100dvh - 16px);padding:0;background:var(--bg);color:var(--ink);border:1px solid var(--line-2)}
+.studio-dlg[open]{display:flex;flex-direction:column}
+.studio-dlg-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px;border-bottom:1px solid var(--line)}
+.studio-dlg-bar h2{margin:0}
+.studio-dlg-body{overflow-y:auto;padding:12px}
+.studio-dlg .studio h2{margin:0 0 12px}
+.studio-dlg .studio .note{margin:0}
+@media (max-width:620px){
+  #infoBody .studio ul.studio-range,.studio-range{grid-template-columns:repeat(2,minmax(0,1fr))}
+}

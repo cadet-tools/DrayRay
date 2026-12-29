@@ -3,7 +3,7 @@
 import { TARGET_CONFIG } from '../config.js';
 import { t } from '../i18n.js';
 import { MARKER_BITS } from './markers.js';
-import { CONTROL_IDS, targetSet } from './codes.js';
+import { controlSet, targetSet } from './codes.js';
 
 const W = 210, H = 297, QUIET = 3;
 const M = TARGET_CONFIG.pageMarginMm, S = TARGET_CONFIG.markerSizeMm;
@@ -24,18 +24,18 @@ function marker(id, [x, y], preview) {
 
 const label = (cls, y, size, value, fill = '#111') => `<text class="${cls}" x="${W / 2}" y="${y}" text-anchor="middle" font-family="Arial,sans-serif" font-size="${size}" fill="${fill}"${cls === 'sh-ids' || cls === 'sh-foot' ? '' : ' font-weight="700"'}>${value}</text>`;
 
-// n: mērķa numurs 1–48 (marķieru komplekts, skat. codes.js). lang: 'lv' | 'en'. assets: ceļš līdz mapei assets.
+// n: mērķa numurs 1–48 (marķieru komplekts, skat. codes.js); vadības lapai 0 (universālā) vai 1–8. lang: 'lv' | 'en'. assets: ceļš līdz mapei assets.
 export function sheetHtml(sheet, n, lang, assets, preview = false) {
   const pick = (v) => v[lang === 'en' ? 'en' : 'lv'];
   const ctl = sheet.scoring === 'control';
-  const ids = ctl ? CONTROL_IDS : targetSet(n);
+  const ids = ctl ? controlSet(n) : targetSet(n);
   const idText = `TL ${ids.topLeft} · TR ${ids.topRight} · BR ${ids.bottomRight} · BL ${ids.bottomLeft}`;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="100%" height="100%">`
     + `<rect width="${W}" height="${H}" fill="#c0c0c0"/>`
     + `<rect x="${M}" y="${M}" width="${W - 2 * M}" height="${H - 2 * M}" fill="none" stroke="#777" stroke-width="0.3" stroke-dasharray="2 2"/>`
     + sheet.art(pick)
     + `<image href="${assets}/dryray-logo-print.svg" x="58" y="17" width="94" height="19.8"/>`
-    + label('sh-title', 45, 4.4, ctl ? `DRYRAY — ${pick(sheet.name).toUpperCase()}` : t('print.sheet', { n }))
+    + label('sh-title', 45, 4.4, ctl ? `DRYRAY — ${pick(sheet.name).toUpperCase()}${n ? ` ${n}` : ''}` : t('print.sheet', { n }))
     + label('sh-name', ctl ? 259 : 262, 8, pick(sheet.name).toUpperCase())
     + (ctl ? label('sh-ids', 268, 3, t('print.controlHint'), '#222') : '')
     + label('sh-ids', 278, 2.6, idText, '#444')

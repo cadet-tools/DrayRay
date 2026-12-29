@@ -84,7 +84,7 @@ new ResizeObserver(([entry]) => {
 }).observe(document.getElementById('sheets'));
 
 // Drukas lapas. Zīmējumi un zonas: ../src/targets/.
-// Bibliotēkas adrese: ?t=<mērķis>&n=<lapu skaits 1–4>&print=1. Studio pasūtījums: ?s=rings:3,hostage:2&from=5&print=1
+// Bibliotēkas adrese: ?t=<mērķis>&n=<lapu skaits 1–4>&print=1. Studio pasūtījums: ?s=rings:3,hostage:2&from=5&print=1; vadības lapas: ?c=0,1,2
 import { put, onLang, initLang, getLang } from '../src/i18n.js';
 import { SHEETS, sheetById } from '../src/targets/catalog.js';
 import { parseOrder } from '../src/targets/order.js';
@@ -92,7 +92,7 @@ import { sheetHtml } from '../src/targets/sheet.js';
 
 const query = new URLSearchParams(location.search);
 const pick = document.getElementById('sheetPick'), copies = document.getElementById('copiesPick');
-const order = query.has('s') ? parseOrder(query) : null; // Studio pasūtījumā lapas jau ir izvēlētas.
+const order = query.has('s') || query.has('c') ? parseOrder(query) : null; // Studio pasūtījumā lapas jau ir izvēlētas.
 if (order) [pick, copies].forEach((e) => e.closest('label').remove());
 let sheet = sheetById(query.get('t'));
 copies.value = String(Math.min(4, Math.max(1, Math.round(Number(query.get('n')) || 4))));
@@ -102,7 +102,7 @@ function chosen() {
   pick.replaceChildren(...SHEETS.map((s) => new Option(s.name[getLang()], s.id, false, s.id === sheet.id)));
   const control = sheet.scoring === 'control';
   copies.disabled = control;
-  return Array.from({ length: control ? 1 : Number(copies.value) }, (_, i) => ({ id: sheet.id, n: i + 1 }));
+  return Array.from({ length: control ? 1 : Number(copies.value) }, (_, i) => ({ id: sheet.id, n: control ? 0 : i + 1 }));
 }
 
 // Lapas pārzīmē arī pēc valodas maiņas, jo teksts ir uz pašas lapas.
