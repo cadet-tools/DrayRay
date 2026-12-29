@@ -56,6 +56,8 @@ Vēl: **DRYRAY Studio** (savi treniņi, trases un pasākumi, arī ar draugiem), 
 
 ### Vadītāja
 
+Vienlaicīgās pozīcijas: 1–8 (Jāņa lēmums 29.12.2026.; programmā vēl līdz 4).
+
 Viss tas pats grupai, un: dalībnieki un grupas, nodarbības, trases, rezultātu tabula, PDF un CSV. Dalībniekam kontu neprasa. Pēc nodarbības viņš noskenē savu QR, redz pārskatu un, ja viņam ir konts, saglabā sev.
 
 ### Vēsture un analīze (kopš 0.23.0)
