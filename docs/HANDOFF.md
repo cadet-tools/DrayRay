@@ -6,16 +6,15 @@
 
 Lapa ir projekta vadības centrs: paralēlie darbi, rinda uz testa vidi, aprobācija, kļūdu reģistrs, versiju vēsture, atjaunošanas punkti un gaidāmie lēmumi. Pirms darba pārņemšanas tur redzams, kurš aģents ko dara un kurā zarā; apstājoties (arī limita dēļ) pieraksta, no kuras vietas turpināt.
 
-**Stāvoklis 29.12.2026., ap 07:50 UTC** (šī sadaļa ir noteicošā; viss zem tās ir vēsture):
+**Stāvoklis 29.12.2026., ap 08:45 UTC** (šī sadaļa ir noteicošā; viss zem tās ir vēsture):
 
 | Kas | Vērtība |
 |---|---|
 | `main` un publiskā vide | 0.49.3: 0.49.2 funkcijas ar īstu kameru (Jānis 28.12.) |
-| Testa vide | **0.66.1**, zars `claude/project-thread-r9jpnf`, [PR 34](https://github.com/cadet-tools/DrayRay/pull/34) (melnraksts), gaida Jāņa aprobāciju. Kas tajā ir: [CHANGELOG](../CHANGELOG.md) |
-| Zarā `r9jpnf`, testa vidē vēl nav | 0.66.2–0.69.0: poga „Netvert ap”, vadītāja logu rokturi un dalībnieka noņemšana, tveršana apiet vadības lapu, vadības lapu lodziņš un vairākas lapas |
+| Testa vide | **0.69.0** (571b378), zars `claude/project-thread-r9jpnf`, [PR 34](https://github.com/cadet-tools/DrayRay/pull/34) (melnraksts), gaida Jāņa aprobāciju. Kas tajā ir: [CHANGELOG](../CHANGELOG.md) |
 | Zarā `km70vw` | 0.71.0: rezultāti pa mērķiem (F05–F08), 1–8 pozīcijas, kameras veids katrai kamerai, vairāki mērķi katrā kamerā, telefona priekšējā kamera |
 | Zarā `pm6k14` | Studio scenāriju bibliotēka (ST 1. solis) |
-| Nākamie darbi | F01–F10 ([uzdevums](uzdevumi/14_rezimi_un_8_pozicijas.md)) nodošana un aprobācija; esošie vingrinājumi vadītāja nodarbībā pēc 0.72.0; [Studio ST01–ST16](uzdevumi/07_studio.md); ceļvedis pēc lielo izmaiņu apvienošanas |
+| Nākamie darbi | F01–F10 ([uzdevums](uzdevumi/14_rezimi_un_8_pozicijas.md)) nodošana un aprobācija; esošie vingrinājumi vadītāja nodarbībā pēc 0.72.0; [Studio ST01–ST16](uzdevumi/07_studio.md); ceļvedis pēc lielo izmaiņu apvienošanas. Nākotnes idejas [NA01–NA22](DRYRAY_PLANS.md#nākotnes-attīstības-priekšlikumi-na01na22) nav apstiprinātas izstrādei |
 | Vēlāk | trāpījumu īsa saglabāšana telefonā; darbs bez interneta (`mwjxn4-03f`) |
 | Aprobācija | tikai [DRYRAY CONTROL](https://dryray-control.cadet-latvia.workers.dev); atsevišķus dokumentus neveido |
 | Pārbaudes | viss jaunais pārbaudīts tikai ar imitāciju |

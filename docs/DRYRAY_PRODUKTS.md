@@ -132,3 +132,12 @@ Sīkāk [05. uzdevumā](uzdevumi/05_vingrinajumi_duelji.md), stāvoklis [prasīb
 ## 7. Publicēšana
 
 Izstrādes laikā repozitorijs ir publisks. Pirms pārdošanas to padara privātu, programmu liek, piemēram, Cloudflare ar domēnu dryray.lv (pieejamība nav pārbaudīta).
+
+## 8. Zīmols un ilgtermiņa virzieni (Jāņa lēmums, 29.12.2026.)
+
+Paliek **DRYRAY** nosaukums, esošais logotips un sauklis **„Taktiskā treniņu sistēma”**. Tas neierobežo attīstību: nākotnē drīkst pievienot moduļus, sadaļas un apakšsistēmas ar saviem nosaukumiem un pilnveidot struktūru.
+
+Virzieni: individuālais režīms; vadītāja režīms; DRYRAY Studio; rezultāti un progress; konts un sinhronizācija; organizāciju pārvaldība; apmācības saturs un apguve; interaktīvais ceļvedis. Ierīces: dažādu veidu, bez nepamatotas piesaistes vienam ražotājam.
+
+Tas nav apstiprinājums jauniem moduļiem, pārdēvēšanai vai sākuma ekrāna pārbūvei. Idejas: [plāna priekšlikumi NA01–NA22](DRYRAY_PLANS.md#nākotnes-attīstības-priekšlikumi-na01na22).
+

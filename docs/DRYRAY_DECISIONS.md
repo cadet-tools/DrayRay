@@ -12,6 +12,8 @@ Divas acu attēlu virknes pārslēdz kopā. Trīs kļūdu jautājumu vietā vien
 
 | Datums | Lēmums | Pamatojums | Kas pieņēma |
 |---|---|---|---|
+| 2026-12-29 | Saglabāt DRYRAY nosaukumu, logotipu un saukli „Taktiskā treniņu sistēma”; drīkst pievienot jaunus moduļus un apakšsistēmas ar saviem nosaukumiem | Esošā un plānotā attīstība saukli atbilst | Jānis |
+| 2026-12-29 | Konkurentu izpētes idejas NA01–NA22 tikai dokumentē; izstrādei vajag atsevišķu apstiprinājumu | [Priekšlikumu saraksts](DRYRAY_PLANS.md#nākotnes-attīstības-priekšlikumi-na01na22) | Jānis |
 | 2026-12-26 | Audita izmaiņas, ekrānuzņēmumus un atjaunināto AGENTS.md atļauts publicēt tikai codex/dizaina-audits zarā. | Viena kopēja testa vide. PR, izvietošana un dizaina aprobācija ir atsevišķi lēmumi. | Jānis |
 | 2026-12-22 | Repozitorijs pagaidām ir publisks | Private tiks izvērtēts pirms komercializācijas | Jānis |
 | 2026-12-22 | GitHub Pages un publiska izvietošana netiek ieslēgta (**atcelts**, skat. tabulas beigas) | Projekta pamatnoteikums | Jānis |
