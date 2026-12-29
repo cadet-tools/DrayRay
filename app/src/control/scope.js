@@ -1,7 +1,8 @@
 // Katras vadības lapas darbības apgabals: visi dalībnieki vai viens. Izvēli glabā tikai šajā pārlūkā.
 // scope(k): 'all' vai dalībnieka numurs no 1 līdz POSITIONS. k = 0 ir universālā lapa; lapas k noklusējums ir dalībnieks k.
-// Cik pozīcijas programma šobrīd atbalsta. Kad 1–8 pozīcijas ir ieviestas, maina tikai šo skaitli.
-export const POSITIONS = 4;
+import { MAX_POSITIONS } from '../config.js';
+
+export const POSITIONS = MAX_POSITIONS;
 export const PEOPLE = Array.from({ length: POSITIONS }, (_, i) => i + 1);
 export const CONTROL_SHEETS = [0, ...PEOPLE];
 const KEY = 'dryray_control_v1';

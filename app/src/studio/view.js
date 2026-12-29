@@ -4,14 +4,13 @@ import { getLang, put, t } from '../i18n.js';
 import { h } from '../shell/dom.js';
 import { controlPanel } from './control.js';
 import { scenarioPanel } from './scenarios.js';
-import { MAX_SETS } from '../targets/codes.js';
+import { BASE_TARGETS, MAX_SETS } from '../targets/codes.js';
 import { sheetById } from '../targets/catalog.js';
 import { PER_TARGET, PRINTABLE, clamp, libraryRows, orderPages, orderQuery } from '../targets/order.js';
 import { sheetHtml } from '../targets/sheet.js';
 
-// Cik komplektus programma šobrīd atpazīst kamerā (TARGET_CONFIG.targets).
-import { TARGET_CONFIG } from '../config.js';
-const KNOWN = TARGET_CONFIG.targets.length;
+// Cik komplektus programma šobrīd atpazīst kamerā.
+const KNOWN = BASE_TARGETS.length;
 
 const rows = [{ id: 'rings', n: 4 }];
 let from = 1;
@@ -82,11 +81,11 @@ export function studioView({ participant = 0 } = {}) {
       tx('p', 'studio.sheets', { class: 'studio-sum', 'aria-live': 'polite' }, { n: whole.length }), all,
       ...[repeats(whole) && tx('p', 'studio.repeats', { class: 'note' })].filter(Boolean));
 
-    const wip = (key) => h('p', { class: 'note' }, tx('span', 'common.wip', { class: 'wip' }), ' ', tx('span', key));
+    const wip = (key, params) => h('p', { class: 'note' }, tx('span', 'common.wip', { class: 'wip' }), ' ', tx('span', key, {}, params));
     const notes = [
       tx('p', 'studio.hint', { class: 'note' }),
       wraps && tx('p', 'studio.repeats', { class: 'note' }),
-      pages.some((p) => p.n > KNOWN) && wip('studio.over'),
+      pages.some((p) => p.n > KNOWN) && wip('studio.over', { n: KNOWN }),
       pages.some((p) => sheetById(p.id).scoring === 'zones') && wip('studio.zones')
     ].filter(Boolean);
 

@@ -35,8 +35,7 @@ async function scenarios(c, p, width) {
   await p.fill('.studio [data-key=sc-name]', 'Grupa B');
   await p.selectOption('.studio [data-key=sc-modes]', 'leader');
   await p.selectOption('.studio [data-key=sc-positions]', '8');
-  ok((await p.textContent('.sc-compat li[data-mode=leader]')).includes('4'), `${width}: 8 pozīcijas vēl virs programmas limita`);
-  await p.selectOption('.studio [data-key=sc-positions]', '4');
+  ok(await p.locator('.sc-compat li[data-mode=leader].yes').count() === 1, `${width}: 8 pozīcijas atļautas`);
   await p.click('.studio [data-key=sc-save]');
   ok(await p.locator('.sc-compat li[data-mode=leader].yes').count() === 1, `${width}: vadītāja scenārijs`);
 
@@ -143,7 +142,7 @@ async function scenarios(c, p, width) {
 
     // Vadības lapas: apgabali, druka ar saviem kodiem, skats no loga.
     await p.click('.studio [data-key=tab-control]');
-    ok(await p.locator('.studio-ctl li').count() === 5, `${width}: universālā un četras vadības lapas`);
+    ok(await p.locator('.studio-ctl li').count() === 9, `${width}: universālā un astoņas vadības lapas`);
     await p.selectOption('.studio [data-key=ctl-scope1]', 'all');
     await p.selectOption('.studio [data-key=ctl-scope2]', '3');
     const scopes = await p.evaluate(async () => {

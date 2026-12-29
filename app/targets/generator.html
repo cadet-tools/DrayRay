@@ -70,7 +70,7 @@
 <header class="bar">
   <h1 data-i18n="print.title"></h1>
   <label><span data-i18n="print.target"></span><select id="sheetPick"></select></label>
-  <label><span data-i18n="print.copies"></span><select id="copiesPick"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4" selected>4</option></select></label>
+  <label><span data-i18n="print.copies"></span><select id="copiesPick"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4" selected>4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option></select></label>
   <button id="printBtn" data-i18n="print.button"></button>
   <span class="status" id="status"></span>
   <span class="lang"><button data-lang-set="lv">LV</button><button data-lang-set="en">EN</button></span>
@@ -84,7 +84,7 @@ new ResizeObserver(([entry]) => {
 }).observe(document.getElementById('sheets'));
 
 // Drukas lapas. Zīmējumi un zonas: ../src/targets/.
-// Bibliotēkas adrese: ?t=<mērķis>&n=<lapu skaits 1–4>&print=1. Studio pasūtījums: ?s=rings:3,hostage:2&from=5&print=1; vadības lapas: ?c=0,1,2
+// Bibliotēkas adrese: ?t=<mērķis>&n=<lapu skaits 1–8>&print=1. Studio pasūtījums: ?s=rings:3,hostage:2&from=5&print=1; vadības lapas: ?c=0,1,2
 import { put, onLang, initLang, getLang } from '../src/i18n.js';
 import { SHEETS, sheetById } from '../src/targets/catalog.js';
 import { parseOrder } from '../src/targets/order.js';
@@ -95,7 +95,7 @@ const pick = document.getElementById('sheetPick'), copies = document.getElementB
 const order = query.has('s') || query.has('c') ? parseOrder(query) : null; // Studio pasūtījumā lapas jau ir izvēlētas.
 if (order) [pick, copies].forEach((e) => e.closest('label').remove());
 let sheet = sheetById(query.get('t'));
-copies.value = String(Math.min(4, Math.max(1, Math.round(Number(query.get('n')) || 4))));
+copies.value = String(Math.min(8, Math.max(1, Math.round(Number(query.get('n')) || 4))));
 
 function chosen() {
   if (order) return order;

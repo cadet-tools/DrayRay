@@ -14,6 +14,7 @@ import { byShots, exercise } from './exercises.js';
 import { groupPanel } from './flow/groups.js';
 import { registrationPanel } from './flow/register.js';
 import { loadPeople } from './data/people.js';
+import { BASE_TARGETS } from './targets/codes.js';
 
 export const STEPS = ['exercise', 'shooters', 'equip', 'form', 'safety', 'list'];
 const HEADINGS = { exercise: 'prep.qExercise', shooters: 'prep.qShooters', equip: 'prep.qEquip', form: 'prep.qForm', safety: 'prep.qSafety', list: 'prep.qList' };
@@ -297,7 +298,7 @@ export class Menu {
   _renderRoster() {
     const s = this.state;
     const slots = assignCameraSlots(s.shooterCount, s.cameraCount);
-    const targets = assignTargets(s.shooterCount, TARGET_CONFIG.targets.length, s.windowTargets);
+    const targets = assignTargets(s.shooterCount, BASE_TARGETS.length, s.windowTargets);
     el('assignPreview').replaceChildren(...slots.map((slot, i) => {
       const item = document.createElement('li');
       item.className = 'assign-item';

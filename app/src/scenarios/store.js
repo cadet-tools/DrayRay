@@ -2,14 +2,16 @@
 // Scenārijs tikai atsaucas uz esošajiem vingrinājumiem un drukas lapām; neko pats neizpilda.
 // Glabā šajā pārlūkā; neko nekur nesūta. Imports esošos scenārijus nekad nepārraksta.
 import { APP_VERSION } from '../version.js';
-import { CONTROL_SHEETS, POSITIONS } from '../control/scope.js';
+import { POSITIONS } from '../control/scope.js';
+import { MAX_POSITIONS } from '../config.js';
 import { DISTANCES, EXERCISES, exercise } from '../exercises.js';
 import { drill } from '../drills/catalog.js';
 import { PER_TARGET, PRINTABLE } from '../targets/order.js';
 
 export const FORMAT = 'dryray-scenario';
 export const FORMAT_VERSION = 1;
-export const MAX_POSITIONS = 8; // apstiprinātais limits; programma šobrīd: POSITIONS
+export { MAX_POSITIONS };
+
 export const CATEGORIES = ['training', 'lesson', 'competition', 'check', 'other'];
 export const MODES = ['both', 'solo', 'leader'];
 export const REPORTS = ['summary', 'shots'];

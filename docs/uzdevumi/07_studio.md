@@ -63,5 +63,5 @@ Treniņu „šaut / nešaut” veidotājs un trases no sākotnējā uzdevuma ir 
 | ST05, ST06, ST07, ST12 | Uzbūvēts |
 | ST10 | Jāizdara; poga „Atvērt sagatavošanā” ar žetonu „Izstrādē” |
 | ST13 | Lokāli uzbūvēts; Drive atkarīgs no konta moduļa |
-| ST15 | Bibliotēkas limits 8 pozīcijas. Programmas limitu maina viens skaitlis `POSITIONS` (`control/scope.js`); līdz tam priekšskatījums rāda, ka virs 4 vadītāja režīmā vēl nevar |
+| ST15 | 8 pozīcijas: scenāriji, vadības lapas un mērķu brīdinājums seko programmas limitam (`MAX_POSITIONS`, `config.js`) |
 | ST16 | 1.–5., 8.–10., 12. un 15. sedz `tests/audits/studio.cjs` ar imitāciju. 6.–7. daļēji (loga iestatījumus Studio vēl nemaina); 11., 13., 14. vēl ar pilno komplektu |
