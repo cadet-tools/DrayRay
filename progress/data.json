@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T09:20:00Z",
+ "updated": "2026-12-29T09:30:00Z",
  "versions": {
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
@@ -2960,7 +2960,7 @@
   {
    "k": "NA",
    "title": "Nākotnes priekšlikumi: izstrāde nav apstiprināta",
-   "goal": "Tikai dokumentēti (NA01–NA22). Nav aktīvu darbu un netiek skaitīti progresa procentos. Pilnā tabula: docs/DRYRAY_PLANS.md zarā claude/project-thread-2h2h62.",
+   "goal": "Tikai dokumentēti (NA01–NA23). Nav aktīvu darbu un netiek skaitīti progresa procentos. Pilnā tabula: docs/DRYRAY_PLANS.md zarā claude/project-thread-2h2h62.",
    "items": [
     {
      "id": "NA01",
@@ -3334,6 +3334,23 @@
       ]
      ],
      "n": "Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Modulāra ekosistēma, nepiesaistīta vienam ražotājam · prioritāte P3 · posms D* · konkurenta piemērs: – · saistītās prasības: Papildina: produkta aprakstu (atsevišķs dzinējs, sensoru notikumi) · atkarības: –",
+     "s": "later"
+    },
+    {
+     "id": "NA23",
+     "t": "Ārējo sensoru un trigeru integrācijas perspektīva (mēlītes nospiediens, pārlādēšana, magazīnas maiņa, citas fiziskas darbības)",
+     "d": "2026-12-29",
+     "st": "later",
+     "facts": {},
+     "na": [],
+     "agent": "",
+     "history": [
+      [
+       "2026-12-29T09:30:00Z",
+       "later"
+      ]
+     ],
+     "n": "Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Sensoru, kas uztver lietotāja darbības, savietojamības izvērtējums; 13. posmā ir tikai sensoru mērķi · prioritāte P3 (Jānis 29.12.) · posms D* · konkurenta piemērs: – · saistītās prasības: Jauna; radniecīgas: 13. posms (13-01), NA19, NA20, NA22 · atkarības: 13. posms; NA19 un NA20 (reģistrs, saderība) · tikai koncepcija: tehnisko realizāciju un vērtēšanas algoritmus neizstrādā",
      "s": "later"
     }
    ]
@@ -6547,7 +6564,8 @@
   "2026-12-29T08:50:00Z#d2c9a6",
   "2026-12-29T09:00:00Z#0e9f02",
   "2026-12-29T09:10:00Z#ddf55f",
-  "2026-12-29T09:20:00Z#4f9149"
+  "2026-12-29T09:20:00Z#4f9149",
+  "2026-12-29T09:30:00Z#36a570"
  ],
  "notes": [
   {
@@ -8293,6 +8311,14 @@
    "t": "NA12 neatcelt, pārcelt uz P4; video joprojām neieraksta un serverī neglabā; izstrādi nesākt",
    "st": "done",
    "e": "CONTROL (NA12, L15) un dokumenti zarā"
+  },
+  {
+   "id": "PZ-219",
+   "d": "12-29",
+   "g": "Darba kārtība un projekta noteikumi",
+   "t": "NA23: ārējo sensoru un trigeru (mēlīte, pārlādēšana, magazīnas maiņa) savietojamības izpēte, P3; izstrādi nesākt",
+   "st": "done",
+   "e": "CONTROL plānā un dokumenti zarā"
   }
  ]
 }

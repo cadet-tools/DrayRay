@@ -1,6 +1,6 @@
 # DRYRAY progress un plāns
 
-Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-29T09:20:00Z.
+Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-29T09:30:00Z.
 
 Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.69.0 (vadības lapas, dalībnieka noņemšana, logu rokturi; gaida tavu pārbaudi). Izvietošanā: nekas.
 
@@ -453,6 +453,7 @@ Pašlaik nekas.
 - PZ-216 · 12-29 · Vingrinājumi, projektors un Studio · Studio papildinājums ST01–ST16: scenāriju un konfigurāciju vide · vēl nav izdarīts · 1. solis (bibliotēka, priekšskatījums, imports, eksports) uzbūvēts zarā, vēl nav testa vidē
 - PZ-217 · 12-29 · Darba kārtība un projekta noteikumi · Ielikt 22 nākotnes idejas (NA01–NA22) kā priekšlikumus, izstrādi nesākt · izdarīts · CONTROL plānā, grupa «Nākotnes priekšlikumi», un prasību reģistrā
 - PZ-218 · 12-29 · Darba kārtība un projekta noteikumi · NA12 neatcelt, pārcelt uz P4; video joprojām neieraksta un serverī neglabā; izstrādi nesākt · izdarīts · CONTROL (NA12, L15) un dokumenti zarā
+- PZ-219 · 12-29 · Darba kārtība un projekta noteikumi · NA23: ārējo sensoru un trigeru (mēlīte, pārlādēšana, magazīnas maiņa) savietojamības izpēte, P3; izstrādi nesākt · izdarīts · CONTROL plānā un dokumenti zarā
 
 ## Kļūdas
 
@@ -703,6 +704,7 @@ Pašlaik nekas.
 - NA20 [Atlikts] Atbalstīto ierīču, aprīkojuma un ražotāju saderības katalogs · 2026-12-29 · Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Katalogs ar pārbaudes statusu · prioritāte P2 · posms D* · konkurenta piemērs: – · saistītās prasības: Jauna; radniecīga: NA19 · atkarības: Praktiskas pārbaudes (11. posms) · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - NA21 [Atlikts] Ierīču savienojumu statusa un kļūdu pārskats · 2026-12-29 · Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Viens pārskats par visām ierīcēm · prioritāte P1 · posms B* · konkurenta piemērs: – · saistītās prasības: Papildina: 03-01–03-03 (savienojumu statusi jau ir savās vietās), ST01 · atkarības: Vispirms inventarizēt esošos statusus (F01) · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - NA22 [Atlikts] DRYRAY aparatūras un programmatūras ekosistēmas ilgtermiņa koncepcija · 2026-12-29 · Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Modulāra ekosistēma, nepiesaistīta vienam ražotājam · prioritāte P3 · posms D* · konkurenta piemērs: – · saistītās prasības: Papildina: produkta aprakstu (atsevišķs dzinējs, sensoru notikumi) · atkarības: – · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- NA23 [Atlikts] Ārējo sensoru un trigeru integrācijas perspektīva (mēlītes nospiediens, pārlādēšana, magazīnas maiņa, citas fiziskas darbības) · 2026-12-29 · Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Sensoru, kas uztver lietotāja darbības, savietojamības izvērtējums; 13. posmā ir tikai sensoru mērķi · prioritāte P3 (Jānis 29.12.) · posms D* · konkurenta piemērs: – · saistītās prasības: Jauna; radniecīgas: 13. posms (13-01), NA19, NA20, NA22 · atkarības: 13. posms; NA19 un NA20 (reģistrs, saderība) · tikai koncepcija: tehnisko realizāciju un vērtēšanas algoritmus neizstrādā · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 
 ## Versiju vēsture
 
