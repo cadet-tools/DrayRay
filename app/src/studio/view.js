@@ -3,6 +3,7 @@
 import { getLang, put, t } from '../i18n.js';
 import { h } from '../shell/dom.js';
 import { controlPanel } from './control.js';
+import { scenarioPanel } from './scenarios.js';
 import { MAX_SETS } from '../targets/codes.js';
 import { sheetById } from '../targets/catalog.js';
 import { PER_TARGET, PRINTABLE, clamp, libraryRows, orderPages, orderQuery } from '../targets/order.js';
@@ -15,7 +16,7 @@ const KNOWN = TARGET_CONFIG.targets.length;
 const rows = [{ id: 'rings', n: 4 }];
 let from = 1;
 let copies = 1; // visas bibliotēkas drukai: cik no katra mērķa
-let tab = 'targets';
+let tab = 'scenarios';
 
 const tx = (tag, key, attrs, params) => { const n = h(tag, attrs); put(n, key, params); return n; };
 const print = (list, start) => window.open(`targets/generator.html?${orderQuery(list, start)}&print=1`, '_blank');
@@ -98,11 +99,16 @@ export function studioView({ participant = 0 } = {}) {
 
     const soon = h('ul', { class: 'studio-soon' }, ...['studio.drills', 'studio.courses', 'studio.events'].map((key) => h('li', {}, tx('span', key), tx('span', 'common.wip', { class: 'wip' }))));
 
-    const tabs = h('div', { class: 'choices studio-tabs', role: 'group', 'aria-label': t('studio.sections') }, ...[['targets', 'studio.tabTargets'], ['control', 'studio.tabControl']].map(([name, key]) => {
+    const tabs = h('div', { class: 'choices studio-tabs', role: 'group', 'aria-label': t('studio.sections') }, ...[['scenarios', 'studio.tabScenarios'], ['targets', 'studio.tabTargets'], ['control', 'studio.tabControl']].map(([name, key]) => {
       const b = tx('button', key, { type: 'button', 'data-key': `tab-${name}`, 'aria-pressed': String(tab === name), class: tab === name ? 'on' : false });
       b.addEventListener('click', () => { tab = name; draw(`tab-${name}`); });
       return b;
     }));
+    if (tab === 'scenarios') {
+      root.replaceChildren(tabs, ...scenarioPanel({ redraw: draw }));
+      focusKey(focus);
+      return;
+    }
     if (tab === 'control') {
       root.replaceChildren(tabs, ...controlPanel({ participant, redraw: draw }));
       focusKey(focus);

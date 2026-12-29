@@ -2,6 +2,10 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
+## Nākamā versija (Studio zarā, nav testa vidē)
+
+- Studio: scenāriji abiem režīmiem (gatavie un savi), priekšskatījums, saglabāšana šajā pārlūkā, melnraksts, imports un eksports (`dryray-scenario`).
+
 ## [0.69.0] – 2026-12-29
 
 - Vadības lapa katra dalībnieka logā redzama atsevišķā pārbīdāmā lodziņā.

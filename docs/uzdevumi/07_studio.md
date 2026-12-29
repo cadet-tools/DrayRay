@@ -50,3 +50,18 @@ Jāņa uzdevums. Tas papildina iepriekš rakstīto, neko neaizstāj: esošās pr
 4. Profili, aprīkojuma pārskats, Drive (ST01, ST13).
 
 Treniņu „šaut / nešaut” veidotājs un trases no sākotnējā uzdevuma ir atsevišķs solis pēc 1.–3.: scenārijs atsaucas uz esošiem vingrinājumiem un jaunu izpildes dzinēju neveido.
+
+## 1. solis: uzbūvēts (zarā, nav testa vidē)
+
+`app/src/scenarios/store.js` (modelis, saglabāšana, imports un eksports, savietojamība), `app/src/studio/scenarios.js` (bibliotēka, redaktors, priekšskatījums). Formāts `dryray-scenario` v1; `id` un `rev` (pieaug, mainoties saturam) ir rezultātu sasaistei (`scenarioId`, `scenarioRev`, ST11).
+
+| Punkts | Stāvoklis pēc 1. soļa |
+|---|---|
+| ST01 | Daļēji: pievienota sadaļa „Scenāriji” (savi, gatavie, importētie, melnraksts); profilu un aprīkojuma pārskata nav |
+| ST03 | Uzbūvēts |
+| ST04 | Uzbūvēts savietojamības rādītājs; sesiju un rezultātu daļa atkarīga no F01–F10 |
+| ST05, ST06, ST07, ST12 | Uzbūvēts |
+| ST10 | Jāizdara; poga „Atvērt sagatavošanā” ar žetonu „Izstrādē” |
+| ST13 | Lokāli uzbūvēts; Drive atkarīgs no konta moduļa |
+| ST15 | Bibliotēkas limits 8 pozīcijas. Programmas limitu maina viens skaitlis `POSITIONS` (`control/scope.js`); līdz tam priekšskatījums rāda, ka virs 4 vadītāja režīmā vēl nevar |
+| ST16 | 1.–5., 8.–10., 12. un 15. sedz `tests/audits/studio.cjs` ar imitāciju. 6.–7. daļēji (loga iestatījumus Studio vēl nemaina); 11., 13., 14. vēl ar pilno komplektu |
