@@ -1,16 +1,16 @@
 # DRYRAY progress un plāns
 
-Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-29T07:30:00Z.
+Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-29T07:40:00Z.
 
 Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.66.1 (0.66.0 un 0.66.1: loga pogas, mērķu pārlikšana, atskaites labojums; gaida tavu pārbaudi). Izvietošanā: nekas.
 
 ## Progress pēc prasību skaita
 
-- Uzbūvēts: 81/119 (68%), kods vai darbs ir gatavs
-- Automātiski pārbaudīts: 71/110 (65%), ar imitētu kameru
-- Testa vidē: 58/101 (57%), ir vai ir bijis testa vidē
-- Praktiski aprobēts: 9/110 (8%), Jānis, ar īstām ierīcēm
-- Publicēts: 30/108 (28%), programma izvietota publiskajā vidē
+- Uzbūvēts: 82/123 (67%), kods vai darbs ir gatavs
+- Automātiski pārbaudīts: 71/114 (62%), ar imitētu kameru
+- Testa vidē: 58/105 (55%), ir vai ir bijis testa vidē
+- Praktiski aprobēts: 9/114 (8%), Jānis, ar īstām ierīcēm
+- Publicēts: 30/112 (27%), programma izvietota publiskajā vidē
 
 Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. Tas nav darba stundu vai termiņa mērs.
 
@@ -409,6 +409,12 @@ Pašlaik nekas.
 - PZ-203 · 12-29 · Progresa lapa un DRYRAY CONTROL · Manus sarunā pateiktos punktus, arī vecos, ielikt aprobācijā ar parakstu „no Claude saziņas” · izdarīts · Šī sadaļa
 - PZ-204 · 12-29 · Kameras, tuvināšana un logu izkārtojums · Kad rāda „Mērķis nav redzams”, jāsākas atskaitei un laukam jāpaplašinās; 0.65.0 tā nenotiek (kļūda) · izdarīts · Labots 0.66.1, testa vidē; gaida tavu pārbaudi (B-05)
 - PZ-205 · 12-29 · Kameras, tuvināšana un logu izkārtojums · Ja redz vienu stūra kodu un rāda „Mērķis nav redzams”, atskaitei jāsākas · izdarīts · 0.66.1 testa vidē
+- PZ-206 · 12-29 · Trāpījumu uztveršana un mērķi · Vajag iespēju iziet no režīma „tver ap mērķi” · vēl nav izdarīts · Tiek būvēts 0.66.2, vēl nav testa vidē
+- PZ-207 · 12-29 · Kameras, tuvināšana un logu izkārtojums · Loga izmēru maiņas rokturus vajag arī vadītāja logos (0.65.0 to nebija) · vēl nav izdarīts · Uzbūvēts 0.67.0, CI notiek, vēl nav testa vidē
+- PZ-208 · 12-29 · Kameras, tuvināšana un logu izkārtojums · Vai var pacelt dalībnieku skaitu virs 4, ja vienam scenārijam ir vairāk mērķu · vēl nav izdarīts · Jautājums; piedāvāti 8, nav apstiprināts
+- PZ-209 · 12-29 · Trāpījumu uztveršana un mērķi · Kontroles lapa jātver un jārāda katra dalībnieka logā kā atsevišķs lodziņš, ko var pārvietot (paraugā sarkans kvadrāts) · vēl nav izdarīts · Nodots tveršanas pavedienam, nav būvēts
+- PZ-210 · 12-29 · Trāpījumu uztveršana un mērķi · Kontroles lapai jādarbojas visos scenārijos; var būt vairākas lapas: universāla vai tikai izvēlētam dalībniekam, ar savu darbības apgabalu · vēl nav izdarīts · Nodots tveršanas pavedienam, nav būvēts
+- PZ-211 · 12-29 · Trāpījumu uztveršana un mērķi · Trāpījumu tveršana ap mērķi nedrīkst traucēt iedarbināt caur kontroles lapu: apgabals apiet lapu, ja tā parādās · vēl nav izdarīts · Nodots tveršanas pavedienam, nav būvēts
 
 ## Kļūdas
 
@@ -554,6 +560,10 @@ Pašlaik nekas.
 - 06-13 [Gaida izstrādi] Telefona priekšējās vai aizmugurējās kameras izvēle · Claude · 0.67.0 · 2026-12-29 · Vēl nav sākts · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - 06-14 [Gaida izstrādi] Vairākas kameras ar vairākiem mērķiem katrā (papildu iespēja) · Claude · 0.67.0 · 2026-12-29 · Vēl nav sākts · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - 06-15 [Notiek automātiskās pārbaudes] Vadītājs var noņemt dalībnieku no pozīcijas · Claude · 0.67.0 · 2026-12-29 · Vēl nav sākts · Uzbūvēts: jā; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- 06-16 [Izstrādē] Poga iziešanai no režīma „tver ap mērķi” · Claude · 0.66.2 · 2026-12-29 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- 06-17 [Notiek automātiskās pārbaudes] Loga izmēru rokturi vadītāja logos · Claude · 0.67.0 · 2026-12-29 · Uzbūvēts: jā; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- 06-18 [Plānots] Vairāk par 4 dalībniekiem (piedāvāti 8, nav apstiprināts) · Claude · 2026-12-29 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- 06-19 [Plānots] Kontroles lapa dalībnieka logā: pārvietojams lodziņš, visos scenārijos, vairākas lapas (universāla vai vienam dalībniekam), tveršana ap mērķi to apiet · Claude · 2026-12-29 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 
 ## 07 · DRYRAY Studio
 
