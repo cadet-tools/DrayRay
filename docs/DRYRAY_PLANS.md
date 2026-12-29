@@ -553,7 +553,7 @@ Stāvoklis **2026-12-28**. „Zarā” nozīmē: kods ir GitHub zarā, publiskaj
 | CONTROL: gaiša, tumša un sistēmas tēma, teksta lielums, kontrasts, rindstarpas; testa un publisko rīku tāpēc neaiztikt | CONTROL 1.2.0 |
 | „Sakārto dokumentus, galvenais” | Reģistrs, plāns, nodošana, neatrisinātie un uzdevumu teksti atjaunoti 29.12. |
 
-## Nākotnes attīstības priekšlikumi (NA01–NA22)
+## Nākotnes attīstības priekšlikumi (NA01–NA23)
 
 Jāņa uzdevums 29.12.2026. pēc konkurentu izpētes (LASR, Dry Fire Online, Mantis Laser Academy, iDryfire Pro, Laser Ammo Smokeless Range, ShootOFF, MILO Range, VirTra). **Tikai dokumentēšana un plānošana: izstrādi nesākt.**
 
@@ -585,8 +585,9 @@ Prioritātes: P1 augsta, pēc pašreizējo apstiprināto darbu pabeigšanas; P2 
 | NA20 | Atbalstīto ierīču, aprīkojuma un ražotāju saderības katalogs | – | P2 | D* | Jauna; radniecīga: NA19 | Katalogs ar pārbaudes statusu | Praktiskas pārbaudes (11. posms) |
 | NA21 | Ierīču savienojumu statusa un kļūdu pārskats | – | P1 | B* | Papildina: 03-01–03-03 (savienojumu statusi jau ir savās vietās), ST01 | Viens pārskats par visām ierīcēm | Vispirms inventarizēt esošos statusus (F01) |
 | NA22 | DRYRAY aparatūras un programmatūras ekosistēmas ilgtermiņa koncepcija | – | P3 | D* | Papildina: produkta aprakstu (atsevišķs dzinējs, sensoru notikumi) | Modulāra ekosistēma, nepiesaistīta vienam ražotājam | – |
+| NA23 | Ārējo sensoru un trigeru integrācijas perspektīva (mēlītes nospiediens, pārlādēšana, magazīnas maiņa, citas fiziskas darbības) | – | P3 (Jānis 29.12.) | D* | Jauna; radniecīgas: 13. posms (13-01), NA19, NA20, NA22 | Sensoru, kas uztver lietotāja darbības, savietojamības izvērtējums; 13. posmā ir tikai sensoru mērķi | 13. posms; NA19 un NA20 (reģistrs, saderība) |
 
-Skaits: 10 pilnīgi jaunas (NA03, NA05, NA07, NA10–NA14, NA17, NA20), 12 papildina esošas prasības, neviena nav jau pilnībā iekļauta. Sasaistes identifikatori (04-03 u. c.) ir DRYRAY CONTROL prasību numuri; pārbaudīti 29.12. Astoņas pozīcijas (F09, ST15, 06-18) un ceļvedis (07-10) ir apstiprināti darbi, ne šī saraksta idejas.
+Skaits: 11 pilnīgi jaunas (NA03, NA05, NA07, NA10–NA14, NA17, NA20, NA23), 12 papildina esošas prasības, neviena nav jau pilnībā iekļauta. Sasaistes identifikatori (04-03 u. c.) ir DRYRAY CONTROL prasību numuri; pārbaudīti 29.12. Astoņas pozīcijas (F09, ST15, 06-18) un ceļvedis (07-10) ir apstiprināti darbi, ne šī saraksta idejas.
 
 ### NA12: tālas nākotnes ideja (Jāņa lēmums 29.12.2026.)
 
@@ -600,6 +601,10 @@ Ideju neatceļ, bet pārceļ uz P4. Pie tās atgriežas tikai tad, ja DRYRAY att
 - **NA20:** ierīču veidi, ražotāji, modeļi, pārbaudītā savietojamība, ierobežojumi, pārbaudes statuss, ražotāja dokumentācija. Nodalīt praktiski pārbaudītu, teorētiski savietojamu un neizpētītu.
 - **NA21:** pievienotās ierīces, pieejamība un savienojuma problēmas. Vispirms pārbaudīt, kas jau ir un kas paredzēts aktuālajos uzdevumos.
 - **NA22:** modulāra programmatūras un savietojamu ierīču ekosistēma, nepiesaistīta vienam aparatūras ražotājam.
+
+### NA23: sensori un trigeri (Jāņa koncepcija, 29.12.2026.)
+
+Specializētu ārējo sensoru un trigeru savietojamības izvērtēšana. Pašlaik dokumentē tikai koncepciju: tehnisko realizāciju un darbību vērtēšanas algoritmus neizstrādā. Ierīču reģistru (NA19), saderības katalogu (NA20) un ekosistēmas koncepciju (NA22) neatkārto; NA23 papildina tos ar sensoriem, kas uztver lietotāja darbības.
 
 ### Darbu secība
 
