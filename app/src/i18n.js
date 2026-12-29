@@ -942,6 +942,10 @@ const TEXTS = {
   // --- Paziņojumi ---
   'toast.noneReady': ['Neviens dalībnieks nav gatavs. Parādi kamerai mērķus.', 'No participant is ready. Show the targets to the camera.'],
   'toast.partStart': ['Sāk {n} no {of}. Pārējiem mērķis nav atrasts.', 'Starting {n} of {of}. The other targets are not found.'],
+  'win.sizeColumns': ['Logu platums: velc, dubultklikšķis atjauno', 'Window width: drag, double-click to reset'],
+  'win.sizeRows': ['Logu augstums: velc, dubultklikšķis atjauno', 'Window height: drag, double-click to reset'],
+  'lane.drop': ['Noņemt, tālāk nepiedalās', 'Remove, not continuing'],
+  'lane.dropSure': ['Tiešām noņemt?', 'Really remove?'],
   'lane.in': ['{name} ir pozīcijā', '{name} is in position'],
   'lane.called': ['Aicināts, vēl nav pozīcijā', 'Called, not in position yet'],
   'lane.waiting': ['Ir pozīcijā, gaida atļauju', 'In position, waiting for approval'],

@@ -2,6 +2,11 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
+## [0.67.0] – 2026-12-29
+
+- Vadītājs var noņemt dalībnieku, kas tālāk nepiedalās: poga „Noņemt, tālāk nepiedalās” uz loga joslas un pozīciju sarakstā, ar apstiprinājumu. Dalībnieka telefons rāda to pašu, ko visu izpildījušam.
+- Datorā starp dalībnieku logiem ir rokturi platuma un augstuma maiņai; dubultklikšķis atjauno vienādus.
+
 ## [0.66.1] – 2026-12-29
 
 - Atskaite un lauka paplašināšanās sākas ar to pašu nosacījumu, kā paziņojums „Mērķis nav redzams”: redz mazāk par diviem stūru kodiem. Līdz šim atskaitei pietika ar vienu redzamu kodu.

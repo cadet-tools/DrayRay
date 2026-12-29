@@ -116,6 +116,15 @@ export const removeFromQueue = (id, noPhone) => change((q) => {
   if (i >= 0) q.lanes[i] = null;
 }, noPhone);
 
+// Vadītājs noņem: tālāk nepiedalās. Telefons redz to pašu, ko visu izpildījis, un var lūgt piedalīties vēlreiz.
+const DROPPED = 999; // paliek izpildījis arī tad, ja piegājienu skaitu vēlāk palielina
+export const dropFromQueue = (id, noPhone) => change((q) => {
+  q.queue = q.queue.filter((x) => x !== id);
+  const i = laneOf(q, id);
+  if (i >= 0) q.lanes[i] = null;
+  q.done[id] = DROPPED;
+}, noPhone);
+
 // Piedalās vēlreiz: visu izpildījušais nostājas rindas galā.
 export const rejoinQueue = (id, noPhone) => change((q) => {
   if (!(q.done[id] >= passesOf(q, id)) || laneOf(q, id) >= 0 || q.queue.includes(id)) return;

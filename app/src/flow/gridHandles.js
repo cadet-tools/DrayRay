@@ -1,4 +1,4 @@
-// Rokturi starp kameru logiem: velkot maina kolonnu platumu vai rindu augstumu; dubultklikšķis atjauno vienādus.
+// Rokturi starp kameru logiem (individuāli) un dalībnieku logiem (vadītājam): velkot maina kolonnu platumu vai rindu augstumu; dubultklikšķis atjauno vienādus.
 // Telefonā un šaurā logā kameras ir viena zem otras ar noteiktu augstumu, tur rokturu nav.
 import { el } from '../dom.js';
 import { putAttr } from '../i18n.js';
@@ -10,28 +10,29 @@ const AXES = {
   y: { prop: 'gridTemplateRows', gap: 'rowGap', label: 'solo.camsRows', pos: 'clientY', keys: ['ArrowUp', 'ArrowDown'] }
 };
 
-export function gridHandles() {
+// min: mazākais daļas izmērs velkot; rowFloor: rindu nesaspiež zemāk, arī mazā ekrānā.
+export function gridHandles({ key = KEY, min = MIN, rowFloor = 0, labels = {} } = {}) {
   let shown = 0, handles = [];
   const wide = matchMedia('(min-width:901px) and (orientation:landscape)');
-  const read = () => { try { const v = JSON.parse(localStorage.getItem(KEY)); return v && typeof v === 'object' ? v : {}; } catch (_) { return {}; } };
+  const read = () => { try { const v = JSON.parse(localStorage.getItem(key)); return v && typeof v === 'object' ? v : {}; } catch (_) { return {}; } };
   let sizes = read();
-  const store = () => { try { localStorage.setItem(KEY, JSON.stringify(sizes)); } catch (_) { /* krātuve nav pieejama */ } };
+  const store = () => { try { localStorage.setItem(key, JSON.stringify(sizes)); } catch (_) { /* krātuve nav pieejama */ } };
   const tracks = (axis) => getComputedStyle(el('shooterGrid'))[AXES[axis].prop].split(' ').map(parseFloat).filter(Number.isFinite);
   // Izmēri atsevišķi katram kameru skaitam; glabā proporcijas, lai der jebkuram ekrānam.
   const slot = (axis) => `${shown}${axis}`;
-  const template = (list) => list.map((n) => `minmax(0,${n}fr)`).join(' ');
+  const template = (axis, list) => list.map((n) => `minmax(${axis === 'y' ? rowFloor : 0}px,${n}fr)`).join(' ');
 
   function set(axis, list) {
-    el('shooterGrid').style[AXES[axis].prop] = list ? template(list) : '';
+    el('shooterGrid').style[AXES[axis].prop] = list ? template(axis, list) : '';
   }
 
   // Divu blakus esošu daļu robežu pārbīda par `by` pikseļiem.
   function shift(axis, i, from, by) {
     const list = from.slice();
     const pair = from[i] + from[i + 1];
-    list[i] = Math.max(MIN, Math.min(from[i] + by, pair - MIN));
+    list[i] = Math.max(min, Math.min(from[i] + by, pair - min));
     list[i + 1] = pair - list[i];
-    if (pair < MIN * 2) return;
+    if (pair < min * 2) return;
     const total = list.reduce((a, b) => a + b, 0);
     sizes[slot(axis)] = list.map((n) => Math.round((n / total) * list.length * 1000) / 1000);
     set(axis, sizes[slot(axis)]);
@@ -39,7 +40,8 @@ export function gridHandles() {
   }
 
   function handle(axis, i) {
-    const { pos, keys, label } = AXES[axis];
+    const { pos, keys } = AXES[axis];
+    const label = labels[axis] || AXES[axis].label;
     const node = document.createElement('div');
     node.className = `cam-handle cam-handle--${axis}`;
     node.tabIndex = 0;
@@ -102,4 +104,25 @@ export function gridHandles() {
 
   wide.addEventListener('change', () => update(shown));
   return { update, place };
+}
+
+// Vadītāja nodarbība: rokturi starp dalībnieku logiem. Paši seko skatam, logu skaitam un laukuma izmēram.
+export function lessonHandles() {
+  const app = el('app'), grid = el('shooterGrid');
+  const handles = gridHandles({ key: 'dryray_window_sizes', min: 220, rowFloor: 220, labels: { x: 'win.sizeColumns', y: 'win.sizeRows' } });
+  let active = false, frame = 0;
+  const refresh = () => {
+    frame = 0;
+    const count = app.dataset.view === 'group' && !document.documentElement.classList.contains('phone') ? grid.querySelectorAll(':scope>.shooter').length : 0;
+    // Ārpus nodarbības režģi neaiztiek: tur tas pieder individuālā treniņa kameru logiem.
+    if (!count && !active) return;
+    active = count > 0;
+    handles.update(count);
+  };
+  const later = () => { frame ||= requestAnimationFrame(refresh); };
+  new ResizeObserver(later).observe(grid);
+  new MutationObserver((list) => {
+    if (list.some((m) => m.type === 'attributes' || [...m.addedNodes, ...m.removedNodes].some((n) => n.classList?.contains('shooter')))) later();
+  }).observe(grid, { childList: true });
+  new MutationObserver(later).observe(app, { attributes: true, attributeFilter: ['data-view'] });
 }

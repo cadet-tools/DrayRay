@@ -1,19 +1,20 @@
 {
- "updated": "2026-12-29T05:36:00Z",
+ "updated": "2026-12-29T07:10:00Z",
  "versions": {
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
   "publicUrl": "https://dryray.cadet-latvia.workers.dev",
-  "test": "0.64.0",
-  "testNote": "vairākas kameras arī vadītāja nodarbībā; gaida tavu pārbaudi",
+  "test": "0.65.0",
+  "testNote": "tveršanas lauka atskaite un 0.64.0 kameras; gaida tavu pārbaudi",
   "testUrl": "https://dryray-tests.cadet-latvia.workers.dev",
   "deploying": []
  },
  "now": [
   "Progresa lapa pārcelta uz DRYRAY CONTROL: https://dryray-control.cadet-latvia.workers.dev",
-  "0.64.0 ir testa vidē un gaida tavu pārbaudi."
+  "0.65.0 ir testa vidē un gaida tavu pārbaudi."
  ],
  "ask": [
+  "0.65.0 ir testa vidē: aprobācijā pie versijas 0.65.0 atzīmē 4 punktus",
   "Atbildi par diviem maketiem (dalībnieka loga pogas un mērķu pogas panelī) pavedienā par vairākām kamerām",
   "0.64.0 ir testa vidē: aprobācijā pie versijas 0.64.0 atzīmē 8 punktus",
   "0.62.0 ir testa vidē: aprobācijā pie versijas 0.62.0 atzīmē 9 punktus",
@@ -754,17 +755,26 @@
      "id": "T-15",
      "t": "10 sekunžu atskaite tveršanas laukumam",
      "d": "12-28",
-     "st": "planned",
-     "facts": {},
+     "st": "approval",
+     "facts": {
+      "built": true,
+      "auto": true,
+      "test": true
+     },
      "agent": "Claude",
      "n": "Plānots nākamajā versijā pēc 0.61.0",
      "history": [
       [
        "2026-12-28T15:49:57Z",
        "planned"
+      ],
+      [
+       "2026-12-29T06:40:00Z",
+       "approval"
       ]
      ],
-     "s": "todo"
+     "s": "test",
+     "ver": "0.65.0"
     },
     {
      "id": "T-16",
@@ -1510,73 +1520,187 @@
      "id": "06-07",
      "t": "Poga, kas izvēlēto kameru izliek lielajā logā; lielais laukums sadalās pa kamerām un vienā logā var redzēt abus mērķus",
      "d": "12-28",
-     "st": "queued",
+     "st": "approval",
      "ver": "0.62.0",
      "agent": "Claude",
      "facts": {
       "built": true,
-      "auto": true
+      "auto": true,
+      "test": true
      },
      "n": "Automātiski pārbaudītas saistītās grupas, ne pilnais komplekts; testa vidē nav",
      "history": [
       [
        "2026-12-28T17:57:04Z",
        "queued"
+      ],
+      [
+       "2026-12-29T06:40:00Z",
+       "approval"
       ]
      ],
-     "s": "built"
+     "s": "test"
     },
     {
      "id": "06-08",
      "t": "Maināms paneļu platums ar rokturi (kā RouteMaster)",
      "d": "12-28",
-     "st": "queued",
+     "st": "approval",
      "ver": "0.62.0",
      "agent": "Claude",
      "facts": {
       "built": true,
-      "auto": true
+      "auto": true,
+      "test": true
      },
      "n": "Automātiski pārbaudītas saistītās grupas, ne pilnais komplekts; testa vidē nav",
      "history": [
       [
        "2026-12-28T17:57:04Z",
        "queued"
+      ],
+      [
+       "2026-12-29T06:40:00Z",
+       "approval"
       ]
      ],
-     "s": "built"
+     "s": "test"
     },
     {
      "id": "06-09",
      "t": "Dalībnieka loga pogas izkārtot pa visu platumu (vispirms makets)",
      "d": "2026-12-29",
+     "st": "testing",
+     "facts": {
+      "built": true
+     },
+     "na": [],
+     "agent": "Claude",
+     "ver": "0.66.0",
+     "n": "Būvēts 0.66.0; CI notiek, testa vidē vēl nav",
+     "history": [
+      [
+       "2026-12-29T05:36:00Z",
+       "waiting"
+      ],
+      [
+       "2026-12-29T06:08:00Z",
+       "testing"
+      ]
+     ],
+     "s": "doing"
+    },
+    {
+     "id": "06-10",
+     "t": "Panelī „Mērķis un kamera” mērķu pogas 1–12 nav saspiestas vienā rindā un 10–12 nelūzt (vispirms makets)",
+     "d": "2026-12-29",
+     "st": "testing",
+     "facts": {
+      "built": true
+     },
+     "na": [],
+     "agent": "Claude",
+     "ver": "0.66.0",
+     "n": "Būvēts 0.66.0; CI notiek, testa vidē vēl nav",
+     "history": [
+      [
+       "2026-12-29T05:36:00Z",
+       "waiting"
+      ],
+      [
+       "2026-12-29T06:08:00Z",
+       "testing"
+      ]
+     ],
+     "s": "doing"
+    },
+    {
+     "id": "06-11",
+     "t": "Mērķis nav rezervēts un pārliekams uz citu logu",
+     "d": "2026-12-29",
+     "st": "testing",
+     "facts": {
+      "built": true
+     },
+     "na": [],
+     "agent": "Claude",
+     "ver": "0.66.0",
+     "n": "Testa vidē vēl nav",
+     "history": [
+      [
+       "2026-12-29T06:08:00Z",
+       "testing"
+      ]
+     ],
+     "s": "doing"
+    },
+    {
+     "id": "06-12",
+     "t": "Kameras veida izvēle katrai kamerai",
+     "d": "2026-12-29",
      "st": "waiting",
      "facts": {},
      "na": [],
      "agent": "Claude",
-     "ver": "",
-     "n": "Tava piezīme par 0.64.0; makets nosūtīts, gaida tavu atbildi; vēl nav būvēts",
+     "ver": "0.67.0",
+     "n": "Vēl nav sākts",
      "history": [
       [
-       "2026-12-29T05:36:00Z",
+       "2026-12-29T06:08:00Z",
        "waiting"
       ]
      ],
      "s": "todo"
     },
     {
-     "id": "06-10",
-     "t": "Panelī „Mērķis un kamera” mērķu pogas 1–12 nav saspiestas vienā rindā un 10–12 nelūzt (vispirms makets)",
+     "id": "06-13",
+     "t": "Telefona priekšējās vai aizmugurējās kameras izvēle",
      "d": "2026-12-29",
      "st": "waiting",
      "facts": {},
      "na": [],
      "agent": "Claude",
-     "ver": "",
-     "n": "Tava piezīme par 0.64.0; makets nosūtīts, gaida tavu atbildi; vēl nav būvēts",
+     "ver": "0.67.0",
+     "n": "Vēl nav sākts",
      "history": [
       [
-       "2026-12-29T05:36:00Z",
+       "2026-12-29T06:08:00Z",
+       "waiting"
+      ]
+     ],
+     "s": "todo"
+    },
+    {
+     "id": "06-14",
+     "t": "Vairākas kameras ar vairākiem mērķiem katrā (papildu iespēja)",
+     "d": "2026-12-29",
+     "st": "waiting",
+     "facts": {},
+     "na": [],
+     "agent": "Claude",
+     "ver": "0.67.0",
+     "n": "Vēl nav sākts",
+     "history": [
+      [
+       "2026-12-29T06:08:00Z",
+       "waiting"
+      ]
+     ],
+     "s": "todo"
+    },
+    {
+     "id": "06-15",
+     "t": "Vadītājs var noņemt dalībnieku no pozīcijas",
+     "d": "2026-12-29",
+     "st": "waiting",
+     "facts": {},
+     "na": [],
+     "agent": "Claude",
+     "ver": "0.67.0",
+     "n": "Vēl nav sākts",
+     "history": [
+      [
+       "2026-12-29T06:08:00Z",
        "waiting"
       ]
      ],
@@ -2521,11 +2645,74 @@
       ]
      ],
      "s": "test"
+    },
+    {
+     "id": "K-17",
+     "t": "DRYRAY CONTROL aprobācijā pievienot bildes un uz tām norādīt kļūdas",
+     "d": "2026-12-29",
+     "st": "approval",
+     "facts": {
+      "built": true,
+      "auto": true
+     },
+     "na": [
+      "test",
+      "pub"
+     ],
+     "agent": "Claude",
+     "ver": "CONTROL 1.3.0",
+     "n": "Bultiņa, rāmis, aplis, teksts; gaida tavu pārbaudi",
+     "history": [
+      [
+       "2026-12-29T06:12:00Z",
+       "approval"
+      ]
+     ],
+     "s": "test"
+    },
+    {
+     "t": "DRYRAY CONTROL aprobācijā sadaļa «Piezīmes no Claude saziņas»: visas sarunā teiktās piezīmes ar stāvokli un atzīmēšanu",
+     "d": "12-29",
+     "id": "K-18",
+     "st": "approval",
+     "facts": {
+      "built": true,
+      "auto": true
+     },
+     "ver": "CONTROL 1.4.0",
+     "agent": "Claude",
+     "history": [
+      [
+       "2026-12-29T06:40:00Z",
+       "approval"
+      ]
+     ],
+     "s": "test"
     }
    ]
   }
  ],
  "log": [
+  [
+   "2026-12-29",
+   "DRYRAY CONTROL 1.4.0: aprobācijā sadaļa «Piezīmes no Claude saziņas» ar visām sarunā teiktajām piezīmēm"
+  ],
+  [
+   "2026-12-29",
+   "DRYRAY CONTROL 1.3.0: kļūdas var atzīmēt tieši uz pievienotā attēla"
+  ],
+  [
+   "2026-12-29",
+   "Tavs lēmums: aprobācijai pietiek ar CONTROL; atsevišķus dokumentus vairs neveido"
+  ],
+  [
+   "2026-12-29",
+   "0.66.0 zarā (CI notiek); 0.67.0 pierakstītas jaunas prasības par kamerām un dalībnieka noņemšanu"
+  ],
+  [
+   "2026-12-29",
+   "Testa vidē 0.65.0 (tveršanas lauka atskaite, iekļauta 0.64.0)"
+  ],
   [
    "2026-12-29",
    "0.64.0 piezīmes: loga pogas pa visu platumu un mērķu pogu izkārtojums panelī; maketi gaida tavu atbildi"
@@ -2780,9 +2967,9 @@
    "agent": "Claude",
    "branch": "claude/project-thread-r9jpnf",
    "pr": "https://github.com/cadet-tools/DrayRay/pull/34",
-   "ver": "0.61.0",
+   "ver": "0.65.0",
    "started": "2026-12-27",
-   "last": "2026-12-28T16:27:05Z",
+   "last": "2026-12-29T06:05:00Z",
    "status": "approval",
    "blockers": "Gaida tavu pārbaudi",
    "resume": "",
@@ -3093,9 +3280,82 @@
    "later": false,
    "answer": "Jā, ar nākamo testa versiju",
    "date": "2026-12-29"
+  },
+  {
+   "id": "L12",
+   "q": "Vai turpmāk pietiek ar aprobācijas uzskaiti CONTROL panelī, bez atsevišķa dokumenta katrai versijai?",
+   "why": "Atzīmē panelī, un dokumenta tabula dublē to pašu",
+   "prio": "zema",
+   "impact": "Atsevišķus aprobācijas dokumentus vairs neveido",
+   "blocking": false,
+   "later": false,
+   "answer": "Pietiek ar CONTROL",
+   "date": "2026-12-29"
   }
  ],
  "approvals": [
+  {
+   "id": "A6",
+   "ver": "0.65.0",
+   "deployed": "2026-12-29T06:00:00Z",
+   "items": [],
+   "fixes": "Tveršanas lauks pēc atskaites, kad blakus mērķi neredz; iekļauta 0.64.0",
+   "retests": "0.64.0 punktus vari pārbaudīt šajā versijā; to rezultātus atzīmē pie 0.64.0",
+   "how": "Atver testa vidi, pārlādē, pārliecinies par versiju 0.65.0. Pārbaudīts tikai ar imitāciju. Vajag 2 vai vairāk dalībniekus vienā kamerā un ieslēgtu „Tvert ap mērķi”.",
+   "decision": "",
+   "bugs": [
+    "B-05"
+   ],
+   "links": [
+    [
+     "Testa vide",
+     "https://dryray-tests.cadet-latvia.workers.dev"
+    ],
+    [
+     "PR 34",
+     "https://github.com/cadet-tools/DrayRay/pull/34"
+    ]
+   ],
+   "checks": [
+    {
+     "id": "AP-33",
+     "t": "Vienā kamerā blakus mērķi vairs neredz: pēc 10 s atskaites tveršanas lauks paņem arī tā daļu",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-34",
+     "t": "Mērķi atkal redz: pēc atskaites sadalījums atgriežas",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-35",
+     "t": "Atskaite un skaidrojums ir lauka vidū un parādās tikai šajā situācijā",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-36",
+     "t": "Loga iestatījumos „Ja blakus mērķi neredz” (paplašināt vai nemainīt) un sekundes 3–60",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-37",
+     "t": "Paplašinātajā daļā trāpījumu skaita vienu reizi",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-38",
+     "t": "Ar īstu kameru: aizsegšana īsāk par 10 s tveršanas lauku nemaina",
+     "result": "none",
+     "note": ""
+    }
+   ],
+   "table": ""
+  },
   {
    "id": "A5",
    "ver": "0.64.0",
@@ -4017,6 +4277,23 @@
    "approbation": "Nav attiecināms",
    "link": "https://github.com/cadet-tools/DrayRay/actions/runs/52302195228",
    "history": []
+  },
+  {
+   "id": "B-05",
+   "title": "0.65.0: atskaite un lauka paplašināšanās nesākas, kad mērķis nav redzams",
+   "orig": "Tā tam jādarbojas tagat tā nav",
+   "source": "Tavi vārdi",
+   "found": "2026-12-29",
+   "foundIn": "0.65.0",
+   "prio": "nav noteikta",
+   "agent": "Claude",
+   "st": "planned",
+   "fixedIn": "",
+   "approbation": "Nav pārbaudīts",
+   "link": "https://dryray-control.cadet-latvia.workers.dev/#defekti",
+   "history": [
+    "Iespējamais cēlonis: redz vienu robežkodu; labojums 0.66.1 top"
+   ]
   }
  ],
  "restore": [
@@ -4113,6 +4390,42 @@
  ],
  "releases": [
   {
+   "v": "0.66.0",
+   "date": "2026-12-29",
+   "summary": "Loga pogas ar nosaukumiem šaurā logā, mērķu pogas 4 rindā, platāki paneļi, mērķis pārliekams uz citu logu",
+   "agent": "Claude",
+   "commit": "b4a7c62",
+   "pr": "https://github.com/cadet-tools/DrayRay/pull/40",
+   "checks": "CI notiek (imitācija)",
+   "env": "Zarā, nav testa vidē",
+   "approbation": "Nav pierakstīta",
+   "published": false,
+   "table": ""
+  },
+  {
+   "v": "0.65.0",
+   "date": "2026-12-29",
+   "summary": "Tveršanas lauks pēc atskaites, kad blakus mērķi neredz",
+   "agent": "Claude",
+   "commit": "a3db373",
+   "pr": "https://github.com/cadet-tools/DrayRay/pull/34",
+   "checks": "GitHub pilnais komplekts izturēts (imitācija)",
+   "env": "Testa vidē",
+   "approbation": "Nav pārbaudīts",
+   "published": false,
+   "table": "",
+   "tests": [
+    {
+     "type": "Pilnais komplekts, imitēta kamera",
+     "status": "passed",
+     "date": "2026-12-29T05:59:46Z",
+     "url": "https://github.com/cadet-tools/DrayRay/actions/runs/52457551439",
+     "passed": 2265,
+     "failed": 0
+    }
+   ]
+  },
+  {
    "v": "0.64.0",
    "date": "2026-12-29",
    "summary": "Vairākas kameras vienam dalībniekam vadītāja nodarbībā",
@@ -4120,7 +4433,7 @@
    "commit": "afa4751",
    "pr": "https://github.com/cadet-tools/DrayRay/pull/40",
    "checks": "GitHub pilnais komplekts izturēts (imitētas kameras)",
-   "env": "Testa vidē",
+   "env": "Testa vidē iekļauta 0.65.0",
    "approbation": "Nav pārbaudīts",
    "published": false,
    "table": "https://claude.ai/artifact/UioJXpUr17FzyBPzt2UPjE",
@@ -5163,6 +5476,1655 @@
   "2026-12-28T22:36:00Z#985f26",
   "2026-12-28T23:00:00Z#242afd",
   "2026-12-29T00:05:00Z#cd8387",
-  "2026-12-29T05:36:00Z#e6906e"
+  "2026-12-29T05:36:00Z#e6906e",
+  "2026-12-29T06:06:00Z#c35a5a",
+  "2026-12-29T06:08:00Z#d20246",
+  "2026-12-29T06:10:00Z#387864",
+  "2026-12-29T06:12:00Z#9b4c32",
+  "2026-12-29T06:40:00Z#51cf74",
+  "2026-12-29T07:00:00Z#850792",
+  "2026-12-29T07:10:00Z#b705a0"
+ ],
+ "notes": [
+  {
+   "id": "PZ-001",
+   "d": "12-22",
+   "g": "Darba kārtība un projekta noteikumi",
+   "t": "Pārņemt iesākto, praktiski testēto projektu; saglabāt visas vēsturiskās versijas un nerakstīt no nulles",
+   "st": "done",
+   "e": "Audits un saglabāšana GitHub izdarīta; vēsturiskās versijas saglabātas"
+  },
+  {
+   "id": "PZ-002",
+   "d": "12-22",
+   "g": "Darba kārtība un projekta noteikumi",
+   "t": "Repozitorijs pagaidām publisks; pirms augšupielādes pārbaudīt sensitīvos datus",
+   "st": "done",
+   "e": "Repozitorijs publisks; lēmums dokumentēts"
+  },
+  {
+   "id": "PZ-003",
+   "d": "12-22",
+   "g": "Darba kārtība un projekta noteikumi",
+   "t": "Nosaukums DRYRAY, saīsinājums DR; logotipus, proporcijas un grafiskos elementus nemainīt",
+   "st": "done",
+   "e": "Ierakstīts norādēs aģentiem"
+  },
+  {
+   "id": "PZ-004",
+   "d": "12-22",
+   "g": "Publicēšana, testi un infrastruktūra",
+   "t": "Publicēt demonstrācijas versiju tīmeklī, lai var apskatīt datorā un telefonā",
+   "st": "done",
+   "e": "Publiskā vide darbojas"
+  },
+  {
+   "id": "PZ-005",
+   "d": "12-22",
+   "g": "Sākuma ekrāns, dizains un saskarne",
+   "t": "Saglabāt sākuma ekrāna šūnu konceptu un LV un EN valodas",
+   "st": "done",
+   "e": "Publicēts"
+  },
+  {
+   "id": "PZ-006",
+   "d": "12-22",
+   "g": "Trāpījumu uztveršana un mērķi",
+   "t": "Pārbaudīts ar global shutter un web kameru tikai sarkanais lāzers; jāsaglabā tveršana",
+   "st": "unknown",
+   "e": "Uztveršana saglabāta; global shutter ar IR lāzeru vēl nav pārbaudīta"
+  },
+  {
+   "id": "PZ-007",
+   "d": "12-23",
+   "g": "Darba kārtība un projekta noteikumi",
+   "t": "Neapvienot PR, kamēr visas pārbaudes nav zaļas; par neveiksmi vispirms noskaidrot cēloni",
+   "st": "done",
+   "e": "Ierakstīts noteikumos"
+  },
+  {
+   "id": "PZ-008",
+   "d": "12-23",
+   "g": "Darba kārtība un projekta noteikumi",
+   "t": "Repozitorija privatizēšanu atlikt; testu apjomu nesamazināt, lai taupītu minūtes",
+   "st": "done",
+   "e": "Lēmums dokumentēts; repozitorijs publisks"
+  },
+  {
+   "id": "PZ-009",
+   "d": "12-23",
+   "g": "Publicēšana, testi un infrastruktūra",
+   "t": "Testa un publiskā vide Cloudflare, līdzīgi RouteMaster; testa vide privāta ar piekļuvi",
+   "st": "done",
+   "e": "0.20.2, abas vides darbojas"
+  },
+  {
+   "id": "PZ-010",
+   "d": "12-23",
+   "g": "Publicēšana, testi un infrastruktūra",
+   "t": "Kešatmiņas dēļ datorā nerādās BOOT un „Demonstrācija neielādējās”",
+   "st": "done",
+   "e": "Labots 0.20.1, publicēts"
+  },
+  {
+   "id": "PZ-011",
+   "d": "12-23",
+   "g": "Sākuma ekrāns, dizains un saskarne",
+   "t": "Jaunā saskarne pēc maketiem; saglabāt oriģinālo logo un drošības animāciju",
+   "st": "done",
+   "e": "0.20.0–0.20.1 publicēts; virzienu tu apstiprināji"
+  },
+  {
+   "id": "PZ-012",
+   "d": "12-23",
+   "g": "Sākuma ekrāns, dizains un saskarne",
+   "t": "Ielādē nedrīkst uzmirgot cits logs pirms BOOT",
+   "st": "done",
+   "e": "Labots 0.21.1"
+  },
+  {
+   "id": "PZ-013",
+   "d": "12-23",
+   "g": "Sākuma ekrāns, dizains un saskarne",
+   "t": "No BOOT noņemt pogu „izlaist”",
+   "st": "done",
+   "e": "Izmaiņu žurnāls: poga noņemta"
+  },
+  {
+   "id": "PZ-014",
+   "d": "12-23",
+   "g": "Sākuma ekrāns, dizains un saskarne",
+   "t": "Sākuma ekrāna zaļā poga neietilpst dizainā",
+   "st": "unknown",
+   "e": "Nav atsevišķa pieraksta par labojumu"
+  },
+  {
+   "id": "PZ-015",
+   "d": "12-23",
+   "g": "Sākuma ekrāns, dizains un saskarne",
+   "t": "Uzlabot navigāciju: nemet uz sākumu, bet uz nākamo uzdevumu",
+   "st": "done",
+   "e": "Labots 02. posma labojumos un 0.46.x dizaina auditā; atsevišķi nav apstiprināts"
+  },
+  {
+   "id": "PZ-016",
+   "d": "12-23",
+   "g": "Sākuma ekrāns, dizains un saskarne",
+   "t": "Telefonā nav pilna logo un skats ir nesakārtots, pārklājas",
+   "st": "done",
+   "e": "0.21.x un Codex audits 0.46.x, publicēts"
+  },
+  {
+   "id": "PZ-017",
+   "d": "12-23",
+   "g": "Vadītāja nodarbība",
+   "t": "Vadītāja panelī vajag arī šāvienu animācijas un analīzi",
+   "st": "done",
+   "e": "0.43.0, publicēts 0.49.2"
+  },
+  {
+   "id": "PZ-018",
+   "d": "12-23",
+   "g": "Rezultāti",
+   "t": "Pēc lāzera testa, sākot treniņu, testa punkti jānotīra",
+   "st": "done",
+   "e": "02. posma labojumi, apvienots"
+  },
+  {
+   "id": "PZ-019",
+   "d": "12-23",
+   "g": "Trāpījumu uztveršana un mērķi",
+   "t": "Kameras izvēle un grafiskais skats; noklusējumā kamera",
+   "st": "done",
+   "e": "0.21.1; tu pārbaudīji ar web kameru"
+  },
+  {
+   "id": "PZ-020",
+   "d": "12-23",
+   "g": "Trāpījumu uztveršana un mērķi",
+   "t": "Kamera atrasta, bet video melns",
+   "st": "done",
+   "e": "0.21.1: kļūdu pasaka un atjauno ekspozīciju; 23.12. vakarā tev kamera darbojās"
+  },
+  {
+   "id": "PZ-021",
+   "d": "12-23",
+   "g": "Trāpījumu uztveršana un mērķi",
+   "t": "Automātika un fona iestatījumi šķiet nedarbojamies; vajag vairāk pārbaužu",
+   "st": "unknown",
+   "e": "0.21.4 labota auto kalibrācija (K4); ar aprīkojumu nav apstiprināts"
+  },
+  {
+   "id": "PZ-022",
+   "d": "12-23",
+   "g": "Konts un turpmākie posmi",
+   "t": "Konta, datu un privātuma pamati, bez maksas pakalpojumiem un viltus autentifikācijas",
+   "st": "done",
+   "e": "0.21.0 publicēts"
+  },
+  {
+   "id": "PZ-023",
+   "d": "12-24",
+   "g": "Darba kārtība un projekta noteikumi",
+   "t": "Atsevišķus zarus un PR veidot bez atļaujas; neatkarīgus darbus neapturēt, gaidot atbildi",
+   "st": "done",
+   "e": "Ierakstīts noteikumos"
+  },
+  {
+   "id": "PZ-024",
+   "d": "12-24",
+   "g": "Darba kārtība un projekta noteikumi",
+   "t": "Tehniskos ikdienas lēmumus pieņemt pašiem; mani iesaistīt tikai būtiskos jautājumos",
+   "st": "done",
+   "e": "Ierakstīts noteikumos"
+  },
+  {
+   "id": "PZ-025",
+   "d": "12-24",
+   "g": "Darba kārtība un projekta noteikumi",
+   "t": "Lēmumi L1–L5 ir galīgi, atkārtoti neprasīt",
+   "st": "done",
+   "e": "Ierakstīti lēmumu reģistrā"
+  },
+  {
+   "id": "PZ-026",
+   "d": "12-24",
+   "g": "Darba kārtība un projekta noteikumi",
+   "t": "„Instruktors” visur jāsauc par „vadītāju”, bez fokusa uz vienu nozari",
+   "st": "done",
+   "e": "Publicēts 0.23.2"
+  },
+  {
+   "id": "PZ-027",
+   "d": "12-24",
+   "g": "Darba kārtība un projekta noteikumi",
+   "t": "Jaunus maksas pakalpojumus nepieslēgt bez atļaujas",
+   "st": "done",
+   "e": "Ierakstīts noteikumos"
+  },
+  {
+   "id": "PZ-028",
+   "d": "12-24",
+   "g": "Publicēšana, testi un infrastruktūra",
+   "t": "Google Apps Script kā starpnieks, ar vienkāršu darbspējas pārbaudi",
+   "st": "done",
+   "e": "Izvietots; savienojumi darbojas, tu pārbaudīji"
+  },
+  {
+   "id": "PZ-029",
+   "d": "12-24",
+   "g": "Sākuma ekrāns, dizains un saskarne",
+   "t": "Visur pilns logo galvenē, virsrakstus logo vietā nelikt, sākumā BOOT",
+   "st": "done",
+   "e": "Publicēts 0.49.2"
+  },
+  {
+   "id": "PZ-030",
+   "d": "12-24",
+   "g": "Sākuma ekrāns, dizains un saskarne",
+   "t": "Sadaļā „Rezultāti” galvenē trūkst sadaļas nosaukuma",
+   "st": "done",
+   "e": "Publicēts 0.23.2"
+  },
+  {
+   "id": "PZ-031",
+   "d": "12-24",
+   "g": "Vadītāja nodarbība",
+   "t": "Vadītāja nodarbībā dalībnieka vārds un uzvārds obligāti; vadītāja noteikti papildu lauki",
+   "st": "done",
+   "e": "Publicēts 0.49.2"
+  },
+  {
+   "id": "PZ-032",
+   "d": "12-24",
+   "g": "Dalībnieka telefons",
+   "t": "Telefonā divus dalībniekus (dueli) rādīt vienā skatā, bez ritināšanas",
+   "st": "done",
+   "e": "Publicēts 0.49.2"
+  },
+  {
+   "id": "PZ-033",
+   "d": "12-24",
+   "g": "Dalībnieka telefons",
+   "t": "Telefonā vadītāja režīmu nerādīt; tā vietā savienošana ar datoru",
+   "st": "done",
+   "e": "Apvienots un publicēts"
+  },
+  {
+   "id": "PZ-034",
+   "d": "12-24",
+   "g": "Dalībnieka telefons",
+   "t": "Telefona rezultātu pārskats bez nekārtības: tabula pēc dueļa, punktu apļi animācijā, atsevišķs trāpījums",
+   "st": "done",
+   "e": "Publicēts"
+  },
+  {
+   "id": "PZ-035",
+   "d": "12-24",
+   "g": "Dalībnieka telefons",
+   "t": "Vēsturē atskaņošana, grafiks pa datumiem un labākie rezultāti",
+   "st": "done",
+   "e": "Publicēts 0.22.0 un vēlāk"
+  },
+  {
+   "id": "PZ-036",
+   "d": "12-24",
+   "g": "Dalībnieka telefons",
+   "t": "Dalībnieks noskenē kodu un telefonā redz savu mērķi un trāpījumus",
+   "st": "done",
+   "e": "0.28.0, publicēts; tu pārbaudīji"
+  },
+  {
+   "id": "PZ-037",
+   "d": "12-24",
+   "g": "Rezultāti",
+   "t": "Vēstures limitu (200) noņemt, eksports",
+   "st": "done",
+   "e": "0.24.1 publicēts"
+  },
+  {
+   "id": "PZ-038",
+   "d": "12-24",
+   "g": "Trāpījumu uztveršana un mērķi",
+   "t": "Ziņot, ja mērķis izkustas, un salāgot ātrāk",
+   "st": "done",
+   "e": "0.21.4 publicēts; ar īstu telefonu nav apstiprināts"
+  },
+  {
+   "id": "PZ-039",
+   "d": "12-24",
+   "g": "Trāpījumu uztveršana un mērķi",
+   "t": "Lāzers slikti ķer uz mērķa pelēkās un baltās daļas",
+   "st": "done",
+   "e": "Publicēts; tu atzini par noderīgu"
+  },
+  {
+   "id": "PZ-040",
+   "d": "12-24",
+   "g": "Trāpījumu uztveršana un mērķi",
+   "t": "Uztvert trāpījumus arī ap mērķi; slēdzis „tvert vai netvert”, rādot visu laukumu",
+   "st": "done",
+   "e": "0.50.0–0.51.0 testa vidē; tu pārbaudīji 28.12."
+  },
+  {
+   "id": "PZ-041",
+   "d": "12-24",
+   "g": "Kameras, tuvināšana un logu izkārtojums",
+   "t": "Telefons kā datora kamera individuālajā un vadītāja režīmā, arī mobilajos datos",
+   "st": "done",
+   "e": "0.27.0, tu pārbaudīji"
+  },
+  {
+   "id": "PZ-042",
+   "d": "12-24",
+   "g": "Kameras, tuvināšana un logu izkārtojums",
+   "t": "Telefona kameras ekrāns sakārtots, maksimāli liels mērķis, aptumšots ekrāns baterijai",
+   "st": "done",
+   "e": "0.27.0, tu pārbaudīji aptumšoto režīmu"
+  },
+  {
+   "id": "PZ-043",
+   "d": "12-24",
+   "g": "Konts un turpmākie posmi",
+   "t": "Darbs bez interneta nav steidzams, darīt pēc pārējiem zariem",
+   "st": "open",
+   "e": "Nepabeigts, apturēts"
+  },
+  {
+   "id": "PZ-044",
+   "d": "12-24",
+   "g": "Darba kārtība un projekta noteikumi",
+   "t": "Pilns projekta stāvokļa pārskats neatkarīgai izvērtēšanai, ar L1–L5 pamatojumu",
+   "st": "done",
+   "e": "Pārskats sagatavots, tu ar to iepazinies"
+  },
+  {
+   "id": "PZ-045",
+   "d": "12-25",
+   "g": "Darba kārtība un projekta noteikumi",
+   "t": "Katru jaunu ekrānu uzreiz sakārtot: vienots dizains, bez nejaušiem tekstiem, lai nav jālabo katru reizi",
+   "st": "unknown",
+   "e": "Ierakstīts noteikumos; vai ievērots, vērtē tu (dizaina piezīmes atkārtojušās arī vēlāk)"
+  },
+  {
+   "id": "PZ-046",
+   "d": "12-25",
+   "g": "Darba kārtība un projekta noteikumi",
+   "t": "Ja beidzas lietojuma limits, visu saglabāt un turpināt, kad limits atjaunojas",
+   "st": "done",
+   "e": "Ierakstīts norādēs aģentiem"
+  },
+  {
+   "id": "PZ-047",
+   "d": "12-25",
+   "g": "Darba kārtība un projekta noteikumi",
+   "t": "Darbus darīt paralēli atsevišķos zaros; testa vidē versijas likt pa vienai",
+   "st": "done",
+   "e": "Tā tiek strādāts; ierakstīts noteikumos"
+  },
+  {
+   "id": "PZ-048",
+   "d": "12-25",
+   "g": "Sākuma ekrāns, dizains un saskarne",
+   "t": "Kājene nedrīkst aizņemt pusi ekrāna; CADET logo pielāgotās krāsās",
+   "st": "done",
+   "e": "Publicēts"
+  },
+  {
+   "id": "PZ-049",
+   "d": "12-25",
+   "g": "Sākuma ekrāns, dizains un saskarne",
+   "t": "Kājenē tikai CADET.LV logo, DRYRAY, versija un privātuma politika, vienā rindā",
+   "st": "done",
+   "e": "Publicēts 0.49.2"
+  },
+  {
+   "id": "PZ-050",
+   "d": "12-25",
+   "g": "Sākuma ekrāns, dizains un saskarne",
+   "t": "Animācijas un ikonas savienošanai un gaidīšanai; moderns un interaktīvs, nemainot kopējo dizainu",
+   "st": "done",
+   "e": "Publicēts 0.49.2 (prasību reģistrs)"
+  },
+  {
+   "id": "PZ-051",
+   "d": "12-25",
+   "g": "Sākuma ekrāns, dizains un saskarne",
+   "t": "Paziņojumu loga pogas datorā vienā rindā",
+   "st": "done",
+   "e": "Publicēts 0.49.2"
+  },
+  {
+   "id": "PZ-052",
+   "d": "12-25",
+   "g": "Sākuma ekrāns, dizains un saskarne",
+   "t": "Izvēršama sadaļa („Nodarbības iestatījumi”) jāatpazīst kā poga",
+   "st": "done",
+   "e": "Publicēts 0.49.2"
+  },
+  {
+   "id": "PZ-053",
+   "d": "12-25",
+   "g": "Sākuma ekrāns, dizains un saskarne",
+   "t": "Sakārtot lapu par rīku, privātuma politiku un e-pastu cadet.latvia@gmail.com; atjaunot pēc izmaiņām",
+   "st": "done",
+   "e": "Publicēts 0.49.2"
+  },
+  {
+   "id": "PZ-054",
+   "d": "12-25",
+   "g": "Vadītāja nodarbība",
+   "t": "QR anketa dalībniekiem; aizpildot nonāk vadītāja sarakstā ar visiem laukiem",
+   "st": "done",
+   "e": "Publicēts 0.49.2; tu apstiprināji, ka anketa sūta datus"
+  },
+  {
+   "id": "PZ-055",
+   "d": "12-25",
+   "g": "Vadītāja nodarbība",
+   "t": "Nodarbības gaita: rinda, izloze, vadītājs uzņem dalībnieku, telefonā redz kārtu un pozīciju",
+   "st": "done",
+   "e": "Publicēts 0.49.2; visa gaita atsevišķi nav apstiprināta"
+  },
+  {
+   "id": "PZ-056",
+   "d": "12-25",
+   "g": "Vadītāja nodarbība",
+   "t": "Paziņojumu zvaniņš vadītājam, arī kameru skatā, ar apstiprināšanu vai noraidīšanu",
+   "st": "done",
+   "e": "Publicēts 0.49.2"
+  },
+  {
+   "id": "PZ-057",
+   "d": "12-25",
+   "g": "Vadītāja nodarbība",
+   "t": "Atļauju „esmu pozīcijā” var ieslēgt un izslēgt",
+   "st": "done",
+   "e": "Publicēts 0.49.2"
+  },
+  {
+   "id": "PZ-058",
+   "d": "12-25",
+   "g": "Vadītāja nodarbība",
+   "t": "„UGUNI” visām pozīcijām vienlaikus, paliek arī atsevišķs starts katrā logā",
+   "st": "done",
+   "e": "Publicēts 0.49.2"
+  },
+  {
+   "id": "PZ-059",
+   "d": "12-25",
+   "g": "Vadītāja nodarbība",
+   "t": "Piegājienus uzreiz vai ar atgriešanos rindā izvēlas vadītājs; neieradušos var pārcelt vai izslēgt",
+   "st": "done",
+   "e": "Publicēts 0.49.2"
+  },
+  {
+   "id": "PZ-060",
+   "d": "12-25",
+   "g": "Vadītāja nodarbība",
+   "t": "Vadītāja pozīciju ekrāna dizains: pogas un kartītes vienādas, ne pārlieku lielas",
+   "st": "done",
+   "e": "Publicēts 0.49.2"
+  },
+  {
+   "id": "PZ-061",
+   "d": "12-25",
+   "g": "Vadītāja nodarbība",
+   "t": "Nodarbības laika skaitītāju izņemt",
+   "st": "done",
+   "e": "Publicēts 0.49.2"
+  },
+  {
+   "id": "PZ-062",
+   "d": "12-25",
+   "g": "Vadītāja nodarbība",
+   "t": "Apmācību pirms nodarbības var ieslēgt un izslēgt",
+   "st": "done",
+   "e": "0.43.0, publicēts"
+  },
+  {
+   "id": "PZ-063",
+   "d": "12-25",
+   "g": "Dalībnieka telefons",
+   "t": "Dalībnieka telefonā taimeris, neaktīvs pelēks mērķis, „UGUNI”, rezultāti kā vadītājam, pirmais šāviens augšā",
+   "st": "done",
+   "e": "Publicēts 0.49.2"
+  },
+  {
+   "id": "PZ-064",
+   "d": "12-25",
+   "g": "Dalībnieka telefons",
+   "t": "Pilnekrāns un telefons neaizmieg, arī kā kamera",
+   "st": "done",
+   "e": "Publicēts 0.49.2"
+  },
+  {
+   "id": "PZ-065",
+   "d": "12-25",
+   "g": "Dalībnieka telefons",
+   "t": "Sērijas laikā dalībniekam liels mērķis pa visu ekrānu",
+   "st": "done",
+   "e": "0.43.0, publicēts"
+  },
+  {
+   "id": "PZ-066",
+   "d": "12-25",
+   "g": "Dalībnieka telefons",
+   "t": "Galvenais telefonā redzams bez ritināšanas",
+   "st": "done",
+   "e": "Publicēts; ne visi ekrāni pārskatīti"
+  },
+  {
+   "id": "PZ-067",
+   "d": "12-25",
+   "g": "Dalībnieka telefons",
+   "t": "Īsais kods, ja telefona kamera nevar noskenēt; anketas QR atveram jaunā logā otram ekrānam",
+   "st": "done",
+   "e": "Publicēts 0.49.2"
+  },
+  {
+   "id": "PZ-068",
+   "d": "12-25",
+   "g": "Apmācība un kļūdu analīze",
+   "t": "Pirms pozīcijas interaktīvs atkārtojums: drošības likumi, šaušanas pamati, komandas; arī individuāli",
+   "st": "done",
+   "e": "Publicēts 0.49.2; Codex apmācības sadaļu tu apstiprināji"
+  },
+  {
+   "id": "PZ-069",
+   "d": "12-25",
+   "g": "Apmācība un kļūdu analīze",
+   "t": "Kļūdu analīze pēc trāpījumiem ar skaidrojumu un ieteikumu, uzreiz rezultātā",
+   "st": "done",
+   "e": "Publicēts 0.49.2; pārbaudīts ar imitāciju"
+  },
+  {
+   "id": "PZ-070",
+   "d": "12-25",
+   "g": "Apmācība un kļūdu analīze",
+   "t": "Katra šaušanas pozīcija savā ekrānā; saprotami zīmējumi pēc maketiem",
+   "st": "done",
+   "e": "Publicēts 0.49.2"
+  },
+  {
+   "id": "PZ-071",
+   "d": "12-25",
+   "g": "Apmācība un kļūdu analīze",
+   "t": "Atbilžu labojumi: pirksts uz mēlītes, poga „Šaut” zem elpošanas skaidrojumiem",
+   "st": "done",
+   "e": "0.43.0, publicēts"
+  },
+  {
+   "id": "PZ-072",
+   "d": "12-25",
+   "g": "Apmācība un kļūdu analīze",
+   "t": "Apskates komandas tieši avota formulējumā; parādīt, kur ir „Kļūme” a, b, c",
+   "st": "done",
+   "e": "Publicēts 0.49.2"
+  },
+  {
+   "id": "PZ-073",
+   "d": "12-25",
+   "g": "Rezultāti",
+   "t": "Rezultātu ekrāns prezentēšanai: rezultāti, vieta grupā, kurš iet nākamais; bez vārda „Sacensības”",
+   "st": "done",
+   "e": "Publicēts 0.49.2; ar projektoru nav pārbaudīts"
+  },
+  {
+   "id": "PZ-074",
+   "d": "12-25",
+   "g": "Rezultāti",
+   "t": "Uzspiežot uz mērķa pēc šāvieniem, to var palielināt",
+   "st": "done",
+   "e": "0.45.0, publicēts"
+  },
+  {
+   "id": "PZ-075",
+   "d": "12-25",
+   "g": "Vingrinājumi, projektors un Studio",
+   "t": "Vairāk vingrinājumu: taktiskie ar laiku un signālu, precizitāte, dueļi; arī individuāli",
+   "st": "done",
+   "e": "0.57.0 testa vidē; gaida tavu aprobāciju"
+  },
+  {
+   "id": "PZ-076",
+   "d": "12-25",
+   "g": "Vingrinājumi, projektors un Studio",
+   "t": "Jauni mērķi: silueti un citi pēc paraugiem, pa 4 komplektā ar logo, bibliotēka ar druku, kontroles lapas",
+   "st": "done",
+   "e": "0.57.0 testa vidē; druka uz papīra nav pārbaudīta"
+  },
+  {
+   "id": "PZ-077",
+   "d": "12-25",
+   "g": "Vingrinājumi, projektors un Studio",
+   "t": "Vingrinājumi arī vadītāja nodarbībā",
+   "st": "open",
+   "e": "Prasīts; 0.57.0 vadītāja nodarbībā vingrinājumu nav"
+  },
+  {
+   "id": "PZ-078",
+   "d": "12-25",
+   "g": "Vingrinājumi, projektors un Studio",
+   "t": "Projektora mērķis jaunā logā, rezultātus rādīt dalībniekiem",
+   "st": "done",
+   "e": "0.59.0 testa vidē; tu pārbaudīji, ka darbojas"
+  },
+  {
+   "id": "PZ-079",
+   "d": "12-25",
+   "g": "Vingrinājumi, projektors un Studio",
+   "t": "Kalibrācija bez stūra kodiem, ar sākuma ekrānu un pārbaudi stūros un centrā; logo un BOOT",
+   "st": "done",
+   "e": "0.59.0 testa vidē; tu pārbaudīji kalibrāciju, var vajadzēt uzlabot"
+  },
+  {
+   "id": "PZ-080",
+   "d": "12-25",
+   "g": "Vingrinājumi, projektors un Studio",
+   "t": "Darbība arī uz glancēta monitora ekrāna",
+   "st": "unknown",
+   "e": "Nav pārbaudīts ar īstu lāzeru"
+  },
+  {
+   "id": "PZ-081",
+   "d": "12-25",
+   "g": "Vingrinājumi, projektors un Studio",
+   "t": "Vēlāk citi projektora veidi un spēles",
+   "st": "open",
+   "e": "Plānā, nav būvēts"
+  },
+  {
+   "id": "PZ-082",
+   "d": "12-25",
+   "g": "Darba kārtība un projekta noteikumi",
+   "t": "Izstrādātāja režīms jaunā logā ar darbību sarakstu",
+   "st": "done",
+   "e": "0.43.0, publicēts"
+  },
+  {
+   "id": "PZ-083",
+   "d": "12-25",
+   "g": "25.12. aprobācijas saraksts",
+   "t": "Rezultātu ekrāns pirms pirmajiem rezultātiem gandrīz tukšs (25.12. saraksta A03)",
+   "st": "done",
+   "e": "0.44.0, publicēts ar 0.49.2; tava aprobācija nav pierakstīta"
+  },
+  {
+   "id": "PZ-084",
+   "d": "12-25",
+   "g": "25.12. aprobācijas saraksts",
+   "t": "Var izlaist vadītāja ieslēgtās obligātās apmācības sadaļas (25.12. saraksta A04)",
+   "st": "done",
+   "e": "0.44.0, publicēts ar 0.49.2; tava aprobācija nav pierakstīta"
+  },
+  {
+   "id": "PZ-085",
+   "d": "12-25",
+   "g": "25.12. aprobācijas saraksts",
+   "t": "Dalībnieka skatā skaitlis bez paskaidrojuma (25.12. saraksta A07)",
+   "st": "done",
+   "e": "0.44.0, publicēts ar 0.49.2; tava aprobācija nav pierakstīta"
+  },
+  {
+   "id": "PZ-086",
+   "d": "12-25",
+   "g": "25.12. aprobācijas saraksts",
+   "t": "Rezultāti saprotami kontekstā (12/50) (25.12. saraksta A08)",
+   "st": "done",
+   "e": "0.44.0, publicēts ar 0.49.2; tava aprobācija nav pierakstīta"
+  },
+  {
+   "id": "PZ-087",
+   "d": "12-25",
+   "g": "25.12. aprobācijas saraksts",
+   "t": "Starpstāvokļa paziņojums izskatās kā nodarbības beigas (25.12. saraksta A09)",
+   "st": "done",
+   "e": "0.44.0, publicēts ar 0.49.2; tava aprobācija nav pierakstīta"
+  },
+  {
+   "id": "PZ-088",
+   "d": "12-25",
+   "g": "25.12. aprobācijas saraksts",
+   "t": "Pievienošanās un iziešana nav pamanāma (25.12. saraksta A10)",
+   "st": "done",
+   "e": "0.44.0, publicēts ar 0.49.2; tava aprobācija nav pierakstīta"
+  },
+  {
+   "id": "PZ-089",
+   "d": "12-25",
+   "g": "25.12. aprobācijas saraksts",
+   "t": "Vēstures kartītēs teksts pielīp augšai; funkcionalitāte patīk, saglabāt (25.12. saraksta A12)",
+   "st": "done",
+   "e": "0.44.0, publicēts ar 0.49.2; tava aprobācija nav pierakstīta"
+  },
+  {
+   "id": "PZ-090",
+   "d": "12-25",
+   "g": "25.12. aprobācijas saraksts",
+   "t": "Vadītājam izejot, dalībnieka panelis nepareizi rāda stāvokli; nošķirt aktīvu, neaktīvu, pabeigtu, savienojuma problēmu (25.12. saraksta A13)",
+   "st": "done",
+   "e": "0.44.0, publicēts ar 0.49.2; tava aprobācija nav pierakstīta"
+  },
+  {
+   "id": "PZ-091",
+   "d": "12-25",
+   "g": "25.12. aprobācijas saraksts",
+   "t": "„Testa D2 dators” parādījās jaunā nodarbībā bez jaunā koda (25.12. saraksta A14)",
+   "st": "done",
+   "e": "0.44.0, publicēts ar 0.49.2; tava aprobācija nav pierakstīta"
+  },
+  {
+   "id": "PZ-092",
+   "d": "12-25",
+   "g": "25.12. aprobācijas saraksts",
+   "t": "„Sinhronizē datus” un „Atjauno savienojumu” atkārtojas bez beigām (25.12. saraksta A15)",
+   "st": "done",
+   "e": "0.44.0, publicēts ar 0.49.2; tava aprobācija nav pierakstīta"
+  },
+  {
+   "id": "PZ-093",
+   "d": "12-25",
+   "g": "25.12. aprobācijas saraksts",
+   "t": "QR logs šaurs, jāritina; četri bloki (25.12. saraksta A16)",
+   "st": "done",
+   "e": "0.44.0, publicēts ar 0.49.2; tava aprobācija nav pierakstīta"
+  },
+  {
+   "id": "PZ-094",
+   "d": "12-25",
+   "g": "25.12. aprobācijas saraksts",
+   "t": "Pēc „Beigt sesiju” atveras ierīču savienošana (25.12. saraksta A17)",
+   "st": "done",
+   "e": "0.44.0, publicēts ar 0.49.2; tava aprobācija nav pierakstīta"
+  },
+  {
+   "id": "PZ-095",
+   "d": "12-25",
+   "g": "25.12. aprobācijas saraksts",
+   "t": "Pārlādējot anketu, parādās ierīču savienošana (25.12. saraksta A18)",
+   "st": "done",
+   "e": "0.44.0, publicēts ar 0.49.2; tava aprobācija nav pierakstīta"
+  },
+  {
+   "id": "PZ-096",
+   "d": "12-25",
+   "g": "25.12. aprobācijas saraksts",
+   "t": "Dalībniekam nav pieejama privātuma politika (25.12. saraksta A19)",
+   "st": "done",
+   "e": "0.44.0, publicēts ar 0.49.2; tava aprobācija nav pierakstīta"
+  },
+  {
+   "id": "PZ-097",
+   "d": "12-25",
+   "g": "25.12. aprobācijas saraksts",
+   "t": "Dalībniekam vajag „Beigt dalību” ar apstiprinājumu (25.12. saraksta A20)",
+   "st": "done",
+   "e": "0.44.0, publicēts ar 0.49.2; tava aprobācija nav pierakstīta"
+  },
+  {
+   "id": "PZ-098",
+   "d": "12-25",
+   "g": "25.12. aprobācijas saraksts",
+   "t": "Beigušās nodarbības kodu pārbauda pārāk ilgi (25.12. saraksta A21)",
+   "st": "done",
+   "e": "0.44.0, publicēts ar 0.49.2; tava aprobācija nav pierakstīta"
+  },
+  {
+   "id": "PZ-099",
+   "d": "12-25",
+   "g": "25.12. aprobācijas saraksts",
+   "t": "CSV tukši grupas, dalībnieka un distances lauki (25.12. saraksta A22)",
+   "st": "done",
+   "e": "0.44.0, publicēts ar 0.49.2; tava aprobācija nav pierakstīta"
+  },
+  {
+   "id": "PZ-100",
+   "d": "12-25",
+   "g": "25.12. aprobācijas saraksts",
+   "t": "Pabeigtas dalības statuss nesakrīt ar vadītāja paneli; risks piesaistīt rezultātu citam (25.12. saraksta B12)",
+   "st": "done",
+   "e": "0.44.0, publicēts ar 0.49.2; tava aprobācija nav pierakstīta"
+  },
+  {
+   "id": "PZ-101",
+   "d": "12-26",
+   "g": "Darba kārtība un projekta noteikumi",
+   "t": "Pirms nodošanas man pilnībā vizuāli pārbaudīt visus ekrānus",
+   "st": "unknown",
+   "e": "Ierakstīts noteikumos; vai ievērots, vērtē tu"
+  },
+  {
+   "id": "PZ-102",
+   "d": "12-26",
+   "g": "Darba kārtība un projekta noteikumi",
+   "t": "Uzreiz ziņot, kad darbs pabeigts, versija testa vidē, darbs apturēts vai vajag manu lēmumu",
+   "st": "unknown",
+   "e": "Ierakstīts norādēs; 28.12. tu atkārtoti aizrādīji, ka neziņoju"
+  },
+  {
+   "id": "PZ-103",
+   "d": "12-26",
+   "g": "Vadītāja nodarbība",
+   "t": "Vadītāja sagatavošanos sadalīt saprotamos posmos, iestatījumus saglabāt, neko neņemt nost",
+   "st": "done",
+   "e": "0.45.0, publicēts; gaida tavu aprobāciju"
+  },
+  {
+   "id": "PZ-104",
+   "d": "12-26",
+   "g": "Apmācība un kļūdu analīze",
+   "t": "Mēlītes un dominējošās acs animācijas interaktīvas; skices ir tikai paraugs, ne attēli",
+   "st": "done",
+   "e": "0.45.0, publicēts; gaida tavu aprobāciju"
+  },
+  {
+   "id": "PZ-105",
+   "d": "12-26",
+   "g": "Darba kārtība un projekta noteikumi",
+   "t": "Stāvokļa audits un pilna inventarizācija, neko nedzēšot",
+   "st": "done",
+   "e": "Sagatavoti 26.12."
+  },
+  {
+   "id": "PZ-106",
+   "d": "12-26",
+   "g": "Darba kārtība un projekta noteikumi",
+   "t": "Projektu nodot Codex dizaina auditam, funkcionalitāti pa to laiku nemainīt",
+   "st": "done",
+   "e": "Nodošana izpildīta"
+  },
+  {
+   "id": "PZ-107",
+   "d": "12-26",
+   "g": "26.12. aprobācijas saraksts",
+   "t": "Anketā pievienojami papildlauki ar nosaukumiem (26.12. saraksta 1. punkts)",
+   "st": "done",
+   "e": "0.45.0, publicēts ar 0.49.2; tava aprobācija nav pierakstīta"
+  },
+  {
+   "id": "PZ-108",
+   "d": "12-26",
+   "g": "26.12. aprobācijas saraksts",
+   "t": "Saglabāt vadītāja un individuālos iestatījumus (26.12. saraksta 2. punkts)",
+   "st": "done",
+   "e": "0.45.0, publicēts ar 0.49.2; tava aprobācija nav pierakstīta"
+  },
+  {
+   "id": "PZ-109",
+   "d": "12-26",
+   "g": "26.12. aprobācijas saraksts",
+   "t": "Pozīcijas pogās numurs pa kreisi, teksts vidū (26.12. saraksta 5. punkts)",
+   "st": "done",
+   "e": "0.45.0, publicēts ar 0.49.2; tava aprobācija nav pierakstīta"
+  },
+  {
+   "id": "PZ-110",
+   "d": "12-26",
+   "g": "26.12. aprobācijas saraksts",
+   "t": "Dominējošā acs: vajag reālu animāciju (26.12. saraksta 6. punkts)",
+   "st": "done",
+   "e": "0.45.0, publicēts ar 0.49.2; tava aprobācija nav pierakstīta"
+  },
+  {
+   "id": "PZ-111",
+   "d": "12-26",
+   "g": "26.12. aprobācijas saraksts",
+   "t": "Elpošanas grafiks mazs un saspiests (26.12. saraksta 7. punkts)",
+   "st": "done",
+   "e": "0.45.0, publicēts ar 0.49.2; tava aprobācija nav pierakstīta"
+  },
+  {
+   "id": "PZ-112",
+   "d": "12-26",
+   "g": "26.12. aprobācijas saraksts",
+   "t": "Interaktīva mēlīte: brīvgājiens, tad šāviena fāze (atkārtota) (26.12. saraksta 8. punkts)",
+   "st": "done",
+   "e": "0.45.0, publicēts ar 0.49.2; tava aprobācija nav pierakstīta"
+  },
+  {
+   "id": "PZ-113",
+   "d": "12-26",
+   "g": "26.12. aprobācijas saraksts",
+   "t": "„Beigt nodarbību” no kājenes uz galveni kā simbols, ar apstiprinājumu (26.12. saraksta 9. punkts)",
+   "st": "done",
+   "e": "0.45.0, publicēts ar 0.49.2; tava aprobācija nav pierakstīta"
+  },
+  {
+   "id": "PZ-114",
+   "d": "12-26",
+   "g": "26.12. aprobācijas saraksts",
+   "t": "Bez apstiprinātas pozīcijas nevar startēt un skaitīt; testa poga darbojas (atkārtota) (26.12. saraksta 10. punkts)",
+   "st": "done",
+   "e": "0.45.0, publicēts ar 0.49.2; tava aprobācija nav pierakstīta"
+  },
+  {
+   "id": "PZ-115",
+   "d": "12-26",
+   "g": "26.12. aprobācijas saraksts",
+   "t": "„Sērija X no X” augšā pie laika (26.12. saraksta 11. punkts)",
+   "st": "done",
+   "e": "0.45.0, publicēts ar 0.49.2; tava aprobācija nav pierakstīta"
+  },
+  {
+   "id": "PZ-116",
+   "d": "12-26",
+   "g": "26.12. aprobācijas saraksts",
+   "t": "Analīzē pierādījumi no mērķa (atkārtota) (26.12. saraksta 15. punkts)",
+   "st": "done",
+   "e": "0.45.0, publicēts ar 0.49.2; tava aprobācija nav pierakstīta"
+  },
+  {
+   "id": "PZ-117",
+   "d": "12-26",
+   "g": "26.12. aprobācijas saraksts",
+   "t": "Pēc Stop jābūt „Turpināt” (26.12. saraksta 16. punkts)",
+   "st": "done",
+   "e": "0.45.0, publicēts ar 0.49.2; tava aprobācija nav pierakstīta"
+  },
+  {
+   "id": "PZ-118",
+   "d": "12-26",
+   "g": "26.12. aprobācijas saraksts",
+   "t": "Kad jāatstāj pozīcija, „Start” nedarbojas (atkārtota) (26.12. saraksta 17. punkts)",
+   "st": "done",
+   "e": "0.45.0, publicēts ar 0.49.2; tava aprobācija nav pierakstīta"
+  },
+  {
+   "id": "PZ-119",
+   "d": "12-26",
+   "g": "26.12. aprobācijas saraksts",
+   "t": "„Pozīcija brīva” uz mērķa, tad vārds; manuāla pievienošana (atkārtota) (26.12. saraksta 18. punkts)",
+   "st": "done",
+   "e": "0.45.0, publicēts ar 0.49.2; tava aprobācija nav pierakstīta"
+  },
+  {
+   "id": "PZ-120",
+   "d": "12-26",
+   "g": "26.12. aprobācijas saraksts",
+   "t": "Atkārtotai dalībai vajag vadītāja atļauju (26.12. saraksta 19. punkts)",
+   "st": "done",
+   "e": "0.45.0, publicēts ar 0.49.2; tava aprobācija nav pierakstīta"
+  },
+  {
+   "id": "PZ-121",
+   "d": "12-26",
+   "g": "26.12. aprobācijas saraksts",
+   "t": "Telefonā nav jautājuma „Kas trenējas?” (26.12. saraksta 20. punkts)",
+   "st": "done",
+   "e": "0.45.0, publicēts ar 0.49.2; tava aprobācija nav pierakstīta"
+  },
+  {
+   "id": "PZ-122",
+   "d": "12-26",
+   "g": "26.12. aprobācijas saraksts",
+   "t": "„Ierīce nav reģistrēta” pēc QR no dalībnieka telefona (26.12. saraksta 21. punkts)",
+   "st": "done",
+   "e": "0.45.0, publicēts ar 0.49.2; tava aprobācija nav pierakstīta"
+  },
+  {
+   "id": "PZ-123",
+   "d": "12-26",
+   "g": "26.12. aprobācijas saraksts",
+   "t": "Atvienošanos rāda vadītājam uz mērķa un aptur sērijas (26.12. saraksta 22. punkts)",
+   "st": "done",
+   "e": "0.45.0, publicēts ar 0.49.2; tava aprobācija nav pierakstīta"
+  },
+  {
+   "id": "PZ-124",
+   "d": "12-26",
+   "g": "26.12. aprobācijas saraksts",
+   "t": "Mērķu skatā poga pievienot telefona kameru (26.12. saraksta 23. punkts)",
+   "st": "done",
+   "e": "0.45.0, publicēts ar 0.49.2; tava aprobācija nav pierakstīta"
+  },
+  {
+   "id": "PZ-125",
+   "d": "12-26",
+   "g": "26.12. aprobācijas saraksts",
+   "t": "Vairāki telefoni ar nosaukumiem; bez nosaukuma modelis un numurs (26.12. saraksta 24. punkts)",
+   "st": "done",
+   "e": "0.45.0, publicēts ar 0.49.2; tava aprobācija nav pierakstīta"
+  },
+  {
+   "id": "PZ-126",
+   "d": "12-26",
+   "g": "26.12. aprobācijas saraksts",
+   "t": "„Testa vide X” maza zīme augšā centrā (26.12. saraksta 25. punkts)",
+   "st": "done",
+   "e": "0.45.0, publicēts ar 0.49.2; tava aprobācija nav pierakstīta"
+  },
+  {
+   "id": "PZ-127",
+   "d": "12-26",
+   "g": "26.12. aprobācijas saraksts",
+   "t": "Katra loga iestatījumos izvēlēties kameru (26.12. saraksta 26. punkts)",
+   "st": "done",
+   "e": "0.45.0, publicēts ar 0.49.2; tava aprobācija nav pierakstīta"
+  },
+  {
+   "id": "PZ-128",
+   "d": "12-26",
+   "g": "26.12. aprobācijas saraksts",
+   "t": "Pazudušu mērķi rāda arī dalībniekam, arī bez aktīvas sērijas (jau 0.43.0) (26.12. saraksta 27. punkts)",
+   "st": "done",
+   "e": "0.45.0, publicēts ar 0.49.2; tava aprobācija nav pierakstīta"
+  },
+  {
+   "id": "PZ-129",
+   "d": "12-26",
+   "g": "26.12. aprobācijas saraksts",
+   "t": "Vadītājs iziet no kameru skata: dalībnieks redz, ka savienojuma ar mērķi nav (26.12. saraksta 28. punkts)",
+   "st": "done",
+   "e": "0.45.0, publicēts ar 0.49.2; tava aprobācija nav pierakstīta"
+  },
+  {
+   "id": "PZ-130",
+   "d": "12-26",
+   "g": "26.12. aprobācijas saraksts",
+   "t": "Tas pats aktīvas sērijas laikā (26.12. saraksta 29. punkts)",
+   "st": "done",
+   "e": "0.45.0, publicēts ar 0.49.2; tava aprobācija nav pierakstīta"
+  },
+  {
+   "id": "PZ-131",
+   "d": "12-27",
+   "g": "Sākuma ekrāns, dizains un saskarne",
+   "t": "Codex dizaina audits; pēc tā Codex dizainu saglabāt",
+   "st": "done",
+   "e": "Audits pabeigts, dizains publicēts"
+  },
+  {
+   "id": "PZ-132",
+   "d": "12-27",
+   "g": "Vadītāja nodarbība",
+   "t": "Jāvar mainīt sērijas un piegājienus pie pozīcijas",
+   "st": "done",
+   "e": "0.47.0–0.49.0, poga „Turpināt”, publicēts"
+  },
+  {
+   "id": "PZ-133",
+   "d": "12-27",
+   "g": "Vadītāja nodarbība",
+   "t": "Kameru logā paziņojumi nedrīkst aizsegt iestatījumus",
+   "st": "done",
+   "e": "0.47.0, publicēts"
+  },
+  {
+   "id": "PZ-134",
+   "d": "12-27",
+   "g": "Dalībnieka telefons",
+   "t": "QR skenerim jādarbojas",
+   "st": "done",
+   "e": "0.47.0, tu apstiprināji ar īstām ierīcēm"
+  },
+  {
+   "id": "PZ-135",
+   "d": "12-27",
+   "g": "Apmācība un kļūdu analīze",
+   "t": "Mēlītes slīdnis: vilkt lēni un vienmērīgi, šāviena posmā neatlaist līdz galam; elpošanā interaktivitāte",
+   "st": "done",
+   "e": "0.47.0, publicēts 0.49.2"
+  },
+  {
+   "id": "PZ-136",
+   "d": "12-27",
+   "g": "Trāpījumu uztveršana un mērķi",
+   "t": "Diviem dalībniekiem nedrīkst uzlikt vienu mērķi; pārbaudīt automātiski, kurš paņemts",
+   "st": "done",
+   "e": "0.47.0, publicēts"
+  },
+  {
+   "id": "PZ-137",
+   "d": "12-28",
+   "g": "Darba kārtība un projekta noteikumi",
+   "t": "Gaidošos lēmumus jautāt man sarunā, ne tikai parādīt lapā",
+   "st": "unknown",
+   "e": "Ierakstīts; vai ievērots, vērtē tu"
+  },
+  {
+   "id": "PZ-138",
+   "d": "12-28",
+   "g": "Darba kārtība un projekta noteikumi",
+   "t": "Pēc katra notikuma atjaunot dokumentāciju un progresa lapu (obligāti)",
+   "st": "done",
+   "e": "Ierakstīts AGENTS.md (PR 36)"
+  },
+  {
+   "id": "PZ-139",
+   "d": "12-28",
+   "g": "Darba kārtība un projekta noteikumi",
+   "t": "Dokumentāciju sakārtot un prasības pierakstīt, lai nekas nepazūd",
+   "st": "done",
+   "e": "Prasību reģistrs dokumentos; PR 31, 35, 36, 37 apvienoti"
+  },
+  {
+   "id": "PZ-140",
+   "d": "12-28",
+   "g": "Darba kārtība un projekta noteikumi",
+   "t": "Lietotāja instrukcijas atbilstoši jaunajām funkcijām",
+   "st": "open",
+   "e": "Prasību reģistrā: instrukcijas vēl nav pārrakstītas"
+  },
+  {
+   "id": "PZ-141",
+   "d": "12-28",
+   "g": "Publicēšana, testi un infrastruktūra",
+   "t": "Pilnos testus tikai nopietnām izmaiņām un publiskajai videi, sīkumus likt ātri",
+   "st": "done",
+   "e": "Ātrais ceļš [sikums] ieviests; 0.49.2 testa vidē ap 2 minūtēm"
+  },
+  {
+   "id": "PZ-142",
+   "d": "12-28",
+   "g": "Publicēšana, testi un infrastruktūra",
+   "t": "Publicēt stabilo versiju un tad zarus likt testa vidē pa vienam",
+   "st": "done",
+   "e": "0.49.2 publicēta 28.12.; zari ielikti testa vidē"
+  },
+  {
+   "id": "PZ-143",
+   "d": "12-28",
+   "g": "Publicēšana, testi un infrastruktūra",
+   "t": "Publisko vidi darbināt pa īstam, ar īstu kameru, ne demonstrāciju",
+   "st": "done",
+   "e": "0.49.3 publiskajā vidē; ar tavu aprīkojumu nav apstiprināts"
+  },
+  {
+   "id": "PZ-144",
+   "d": "12-28",
+   "g": "Publicēšana, testi un infrastruktūra",
+   "t": "Visu gaidošo ielikt testa vidē un progresa lapā rādīt, kas gaida uz testa vidi",
+   "st": "done",
+   "e": "0.61.0 testa vidē; bloks lapā ir"
+  },
+  {
+   "id": "PZ-145",
+   "d": "12-28",
+   "g": "Sākuma ekrāns, dizains un saskarne",
+   "t": "Ilgi atvērtā paziņojumu un brīdinājumu tekstus padarīt pamanāmus",
+   "st": "done",
+   "e": "0.49.2: dzeltens brīdinājums pie pogām, publicēts"
+  },
+  {
+   "id": "PZ-146",
+   "d": "12-28",
+   "g": "Vadītāja nodarbība",
+   "t": "Vadītājam jātiek treniņā bez dalībniekiem, lai sagatavotos un kalibrētu",
+   "st": "done",
+   "e": "0.49.1–0.49.2 publicēts; tu pārbaudīji"
+  },
+  {
+   "id": "PZ-147",
+   "d": "12-28",
+   "g": "Vadītāja nodarbība",
+   "t": "Poga „Turpināt”: vadītājs atļauj turpināt pozīcijā ar norādītu sēriju un piegājienu skaitu",
+   "st": "done",
+   "e": "0.49.0, publicēts"
+  },
+  {
+   "id": "PZ-148",
+   "d": "12-28",
+   "g": "Vadītāja nodarbība",
+   "t": "Vadītājam jābūt tām pašām funkcijām, kas individuālajā režīmā (kameras, iestatījumi)",
+   "st": "done",
+   "e": "0.62.1 un 0.64.0 testa vidē; gaida tavu aprobāciju"
+  },
+  {
+   "id": "PZ-149",
+   "d": "12-28",
+   "g": "Vadītāja nodarbība",
+   "t": "Vadītāja logos pogas var likt nākamajā rindā, lai vārds nav nogriezts",
+   "st": "done",
+   "e": "0.62.1 testa vidē"
+  },
+  {
+   "id": "PZ-150",
+   "d": "12-28",
+   "g": "Dalībnieka telefons",
+   "t": "Vairākus telefonus pievienojot šaurākā ekrānā, saturs nedrīkst iziet no rāmja",
+   "st": "done",
+   "e": "0.49.2 publicēts"
+  },
+  {
+   "id": "PZ-151",
+   "d": "12-28",
+   "g": "Rezultāti",
+   "t": "Kļūdainu trāpījumu vadītājs var neieskaitīt; dalībnieka atskaņošana tāda pati kā vadītājam (B06, B09)",
+   "st": "done",
+   "e": "0.48.0, publicēts 0.49.2"
+  },
+  {
+   "id": "PZ-152",
+   "d": "12-28",
+   "g": "Rezultāti",
+   "t": "Atskaņošana un „Analizēt” vienā rindā; analīzē arī milimetri",
+   "st": "done",
+   "e": "0.49.0, publicēts"
+  },
+  {
+   "id": "PZ-153",
+   "d": "12-28",
+   "g": "Trāpījumu uztveršana un mērķi",
+   "t": "Tveršanas slēdzis arī katra dalībnieka logā, kopējais paliek iestatījumos; arī individuāli",
+   "st": "done",
+   "e": "0.51.0 testa vidē"
+  },
+  {
+   "id": "PZ-154",
+   "d": "12-28",
+   "g": "Trāpījumu uztveršana un mērķi",
+   "t": "Tveršanas zonas stūrus velk ar rokturiem brīvā formā",
+   "st": "done",
+   "e": "0.51.0 testa vidē"
+  },
+  {
+   "id": "PZ-155",
+   "d": "12-28",
+   "g": "Trāpījumu uztveršana un mērķi",
+   "t": "Vairāki netveršanas laukumi (piemēram, atspīdumiem), sarkani svītroti, maināmi",
+   "st": "done",
+   "e": "0.51.0 testa vidē; tu pārbaudīji"
+  },
+  {
+   "id": "PZ-156",
+   "d": "12-28",
+   "g": "Trāpījumu uztveršana un mērķi",
+   "t": "Skata poga „tuvināt mērķi / pilns skats” ar skaidrojumu un iespēju turpināt bez funkcijas",
+   "st": "done",
+   "e": "0.51.0 testa vidē"
+  },
+  {
+   "id": "PZ-157",
+   "d": "12-28",
+   "g": "Trāpījumu uztveršana un mērķi",
+   "t": "Vienai personai vairāki mērķi; sēriju skaitīšanu (kopā vai katrā) izvēlas lietotājs vai vadītājs",
+   "st": "done",
+   "e": "0.52.0 testa vidē"
+  },
+  {
+   "id": "PZ-158",
+   "d": "12-28",
+   "g": "Trāpījumu uztveršana un mērķi",
+   "t": "Katram dalībniekam sava lāzera krāsa (noklusējums no iestatījumiem) un savs netveršanas laukums",
+   "st": "done",
+   "e": "0.55.0 testa vidē; ar īstu lāzeru nav apstiprināts"
+  },
+  {
+   "id": "PZ-159",
+   "d": "12-28",
+   "g": "Trāpījumu uztveršana un mērķi",
+   "t": "Lāzeru atšķiršanas pamats arī IR viļņiem un filtriem",
+   "st": "open",
+   "e": "Krāsu atšķiršana ir; IR variants nav būvēts"
+  },
+  {
+   "id": "PZ-160",
+   "d": "12-28",
+   "g": "Trāpījumu uztveršana un mērķi",
+   "t": "Telefona kadru skaita brīdinājums",
+   "st": "done",
+   "e": "0.55.0 testa vidē"
+  },
+  {
+   "id": "PZ-161",
+   "d": "12-28",
+   "g": "Trāpījumu uztveršana un mērķi",
+   "t": "Telefons īsi glabā noķertus trāpījumus, ja uzreiz nevar nodot datoram",
+   "st": "open",
+   "e": "Plānots, nav būvēts"
+  },
+  {
+   "id": "PZ-162",
+   "d": "12-28",
+   "g": "Trāpījumu uztveršana un mērķi",
+   "t": "Noskaidrot, vai pazudušam šāvienam ir reāls pamats (arī man tā gadījies)",
+   "st": "unknown",
+   "e": "Cēlonis atrasts: par maz kadru no telefona; gaismas ietekme nav pārbaudīta"
+  },
+  {
+   "id": "PZ-163",
+   "d": "12-28",
+   "g": "Trāpījumu uztveršana un mērķi",
+   "t": "10 s atskaite: ja mērķi neredz, laukums paplašinās un atpakaļ; vidū skaidrojums; logā slēdzis un laiks",
+   "st": "done",
+   "e": "0.65.0 testa vidē 29.12.; gaida tavu aprobāciju"
+  },
+  {
+   "id": "PZ-164",
+   "d": "12-28",
+   "g": "Trāpījumu uztveršana un mērķi",
+   "t": "Zonu un laukumus jāvar mainīt un noņemt arī testa režīmā; rāmim ap mērķi jābūt redzamam",
+   "st": "done",
+   "e": "0.61.0 testa vidē"
+  },
+  {
+   "id": "PZ-165",
+   "d": "12-28",
+   "g": "Kameras, tuvināšana un logu izkārtojums",
+   "t": "Kameras attēla spoguļošana",
+   "st": "done",
+   "e": "0.55.1, testa vidē kopš 0.61.0"
+  },
+  {
+   "id": "PZ-166",
+   "d": "12-28",
+   "g": "Kameras, tuvināšana un logu izkārtojums",
+   "t": "Tuvināšana logā: viena poga ar pārvietojamu lodziņu, ritenītis, vilkšana, atcelt",
+   "st": "done",
+   "e": "0.53.0–0.55.0 testa vidē"
+  },
+  {
+   "id": "PZ-167",
+   "d": "12-28",
+   "g": "Kameras, tuvināšana un logu izkārtojums",
+   "t": "Iespēja palielināt skatu, nemainot loga izmēru, un pārbīdīt ar peli",
+   "st": "done",
+   "e": "0.61.0 testa vidē"
+  },
+  {
+   "id": "PZ-168",
+   "d": "12-28",
+   "g": "Kameras, tuvināšana un logu izkārtojums",
+   "t": "Tuvināšanas pogu pārcelt no attēla vidus uz normālu vietu",
+   "st": "done",
+   "e": "0.61.1 testa vidē"
+  },
+  {
+   "id": "PZ-169",
+   "d": "12-28",
+   "g": "Kameras, tuvināšana un logu izkārtojums",
+   "t": "Vairākas kameras vienai personai taktiskiem uzdevumiem (aiz stūra), abos režīmos",
+   "st": "done",
+   "e": "0.56.0 un 0.64.0 testa vidē; gaida tavu aprobāciju"
+  },
+  {
+   "id": "PZ-170",
+   "d": "12-28",
+   "g": "Kameras, tuvināšana un logu izkārtojums",
+   "t": "Kameras gan telefoni, gan USB",
+   "st": "done",
+   "e": "0.56.0–0.64.0 testa vidē; pārbaudīts ar imitāciju"
+  },
+  {
+   "id": "PZ-171",
+   "d": "12-28",
+   "g": "Kameras, tuvināšana un logu izkārtojums",
+   "t": "IP kameras ieplānot nākotnē",
+   "st": "open",
+   "e": "Plānā, nav būvēts"
+  },
+  {
+   "id": "PZ-172",
+   "d": "12-28",
+   "g": "Kameras, tuvināšana un logu izkārtojums",
+   "t": "Līdz 12 mērķiem katram",
+   "st": "done",
+   "e": "0.62.0 testa vidē; uz papīra 5.–12. komplekts nav pārbaudīts"
+  },
+  {
+   "id": "PZ-173",
+   "d": "12-28",
+   "g": "Kameras, tuvināšana un logu izkārtojums",
+   "t": "Izlikt citu kameru lielajā logā, sadalīt to pa kamerām, abus mērķus vienā logā",
+   "st": "done",
+   "e": "0.62.0 testa vidē"
+  },
+  {
+   "id": "PZ-174",
+   "d": "12-28",
+   "g": "Kameras, tuvināšana un logu izkārtojums",
+   "t": "Maināmi paneļu platumi ar rokturi, kā RouteMaster",
+   "st": "done",
+   "e": "0.62.0 testa vidē"
+  },
+  {
+   "id": "PZ-175",
+   "d": "12-28",
+   "g": "Kameras, tuvināšana un logu izkārtojums",
+   "t": "Lielajā laukumā var pievienot logus, vismaz 10",
+   "st": "done",
+   "e": "0.62.0 testa vidē"
+  },
+  {
+   "id": "PZ-176",
+   "d": "12-28",
+   "g": "Vingrinājumi, projektors un Studio",
+   "t": "Studio: izvēlas mērķi un skaitu, sagatavo lapas ar dažādiem stūru kodiem",
+   "st": "done",
+   "e": "0.60.0 testa vidē; uz papīra nav drukāts"
+  },
+  {
+   "id": "PZ-177",
+   "d": "12-28",
+   "g": "Vingrinājumi, projektors un Studio",
+   "t": "Studio sava redzama ieeja rīkā",
+   "st": "done",
+   "e": "0.60.0 testa vidē"
+  },
+  {
+   "id": "PZ-178",
+   "d": "12-28",
+   "g": "Vingrinājumi, projektors un Studio",
+   "t": "Poga drukāt visu bibliotēku, ar izvēli, cik mērķus ar atšķirīgiem kodiem",
+   "st": "done",
+   "e": "0.60.0 testa vidē"
+  },
+  {
+   "id": "PZ-179",
+   "d": "12-28",
+   "g": "Vingrinājumi, projektors un Studio",
+   "t": "Kamera atpazīst arī 5.–48. kodu komplektu un skaita punktus pēc zonām",
+   "st": "open",
+   "e": "Nav būvēts (plānā)"
+  },
+  {
+   "id": "PZ-180",
+   "d": "12-28",
+   "g": "Vingrinājumi, projektors un Studio",
+   "t": "„?” skaidrojumi pie izvēlēm visā rīkā, kā Dropbox",
+   "st": "done",
+   "e": "0.58.0, testa vidē kopš 0.61.0"
+  },
+  {
+   "id": "PZ-181",
+   "d": "12-28",
+   "g": "Vingrinājumi, projektors un Studio",
+   "t": "Balss komandas",
+   "st": "open",
+   "e": "Plānā, nav būvēts"
+  },
+  {
+   "id": "PZ-182",
+   "d": "12-28",
+   "g": "Konts un turpmākie posmi",
+   "t": "Google pieslēgšanos izveidošu pēc pašreizējām izmaiņām",
+   "st": "open",
+   "e": "Gaida tevi un 04. posmu"
+  },
+  {
+   "id": "PZ-183",
+   "d": "12-28",
+   "g": "Konts un turpmākie posmi",
+   "t": "Cenas, licences un juridiskās lietas vēlāk",
+   "st": "open",
+   "e": "Atlikts pēc tava vārda"
+  },
+  {
+   "id": "PZ-184",
+   "d": "12-28",
+   "g": "Konts un turpmākie posmi",
+   "t": "Izglītības sadaļu neturpināt, atstāt arhīvā",
+   "st": "done",
+   "e": "Lēmums izpildīts"
+  },
+  {
+   "id": "PZ-185",
+   "d": "12-28",
+   "g": "Progresa lapa un DRYRAY CONTROL",
+   "t": "Lapa, kur redzams viss plāns, posmi, idejas, progress, izdarītais un darāmais",
+   "st": "done",
+   "e": "DRYRAY CONTROL darbojas"
+  },
+  {
+   "id": "PZ-186",
+   "d": "12-28",
+   "g": "Progresa lapa un DRYRAY CONTROL",
+   "t": "Vienmēr nošķirt uzbūvēts, testēts, publicēts un manis apstiprināts",
+   "st": "done",
+   "e": "Lapā rādīts atsevišķi"
+  },
+  {
+   "id": "PZ-187",
+   "d": "12-28",
+   "g": "Progresa lapa un DRYRAY CONTROL",
+   "t": "Redzams, kas gaida manu lēmumu",
+   "st": "done",
+   "e": "Sadaļa „Lēmumi”"
+  },
+  {
+   "id": "PZ-188",
+   "d": "12-28",
+   "g": "Progresa lapa un DRYRAY CONTROL",
+   "t": "Lapai jābūt lasāmai AI, un dokumentos saite uz to",
+   "st": "done",
+   "e": "PR 37 apvienots"
+  },
+  {
+   "id": "PZ-189",
+   "d": "12-28",
+   "g": "Progresa lapa un DRYRAY CONTROL",
+   "t": "Lapas dizains: īstais logo, viss ekrāns, teksti nepārklājas",
+   "st": "done",
+   "e": "Izlabots; CONTROL pārbaudīts datorā un šaurā logā"
+  },
+  {
+   "id": "PZ-190",
+   "d": "12-28",
+   "g": "Progresa lapa un DRYRAY CONTROL",
+   "t": "Aprobāciju atzīmēt lapā ar komentāriem un attēliem, glabāt privātā GitHub repozitorijā",
+   "st": "done",
+   "e": "CONTROL 1.1.0, saglabāšana pārbaudīta ar testa datiem"
+  },
+  {
+   "id": "PZ-191",
+   "d": "12-28",
+   "g": "Progresa lapa un DRYRAY CONTROL",
+   "t": "Katrai testa versijai aprobācijas punkti; tā dara visi aģenti",
+   "st": "done",
+   "e": "Ierakstīts noteikumos; 29.12. lēmums: tikai CONTROL"
+  },
+  {
+   "id": "PZ-192",
+   "d": "12-28",
+   "g": "Progresa lapa un DRYRAY CONTROL",
+   "t": "Privāts DRYRAY CONTROL ar astoņām sadaļām, atsevišķa izvietošana",
+   "st": "done",
+   "e": "Darbojas"
+  },
+  {
+   "id": "PZ-193",
+   "d": "12-28",
+   "g": "Progresa lapa un DRYRAY CONTROL",
+   "t": "CONTROL atlikušās nepilnības C01–C11",
+   "st": "done",
+   "e": "CONTROL 1.1.0"
+  },
+  {
+   "id": "PZ-194",
+   "d": "12-29",
+   "g": "Vadītāja nodarbība",
+   "t": "Loga pogas izkārtot pa visu platumu (vispirms makets; izvēlējies B), platā ekrānā atstāt kā bija",
+   "st": "open",
+   "e": "Uzbūvēts 0.66.0 zarā, vēl nav testa vidē"
+  },
+  {
+   "id": "PZ-195",
+   "d": "12-29",
+   "g": "Vadītāja nodarbība",
+   "t": "Vadītājam iespēja noņemt dalībnieku no pozīcijas priekšlaikus",
+   "st": "open",
+   "e": "Plānots 0.67.0, nav būvēts"
+  },
+  {
+   "id": "PZ-196",
+   "d": "12-29",
+   "g": "Trāpījumu uztveršana un mērķi",
+   "t": "Brīvs logs nedrīkst aizņemt mērķi; mērķi meklē, un to var pārlikt uz citu logu",
+   "st": "open",
+   "e": "Uzbūvēts 0.66.0 zarā, vēl nav testa vidē"
+  },
+  {
+   "id": "PZ-197",
+   "d": "12-29",
+   "g": "Trāpījumu uztveršana un mērķi",
+   "t": "Mērķu pogas 10–12 nedrīkst lūzt; iestatījumu paneli platāku",
+   "st": "open",
+   "e": "Uzbūvēts 0.66.0 zarā, vēl nav testa vidē"
+  },
+  {
+   "id": "PZ-198",
+   "d": "12-29",
+   "g": "Kameras, tuvināšana un logu izkārtojums",
+   "t": "Kameras veidu (parastā vai global shutter) izvēlēties katrai kamerai",
+   "st": "open",
+   "e": "Plānots 0.67.0, nav būvēts"
+  },
+  {
+   "id": "PZ-199",
+   "d": "12-29",
+   "g": "Kameras, tuvināšana un logu izkārtojums",
+   "t": "Telefona kamerai izvēle tikai priekšējā vai aizmugurējā",
+   "st": "open",
+   "e": "Plānots 0.67.0; tagad vienmēr aizmugurējā"
+  },
+  {
+   "id": "PZ-200",
+   "d": "12-29",
+   "g": "Kameras, tuvināšana un logu izkārtojums",
+   "t": "Vairākas kameras un katrā vairāki mērķi (papildu iespēja), ar izlabotu skaidrojumu",
+   "st": "open",
+   "e": "Plānots 0.67.0, nav būvēts"
+  },
+  {
+   "id": "PZ-201",
+   "d": "12-29",
+   "g": "Progresa lapa un DRYRAY CONTROL",
+   "t": "Tumšā, gaišā un sistēmas tēma, palielināms teksts CONTROL visās sadaļās; testa un publisko rīku neaiztikt",
+   "st": "done",
+   "e": "CONTROL 1.2.0; gaida tavu vērtējumu"
+  },
+  {
+   "id": "PZ-202",
+   "d": "12-29",
+   "g": "Progresa lapa un DRYRAY CONTROL",
+   "t": "Aprobācijā pievienot bildes un uz tām norādīt kļūdas",
+   "st": "done",
+   "e": "CONTROL 1.3.0; gaida tavu vērtējumu"
+  },
+  {
+   "id": "PZ-203",
+   "d": "12-29",
+   "g": "Progresa lapa un DRYRAY CONTROL",
+   "t": "Manus sarunā pateiktos punktus, arī vecos, ielikt aprobācijā ar parakstu „no Claude saziņas”",
+   "st": "done",
+   "e": "Šī sadaļa"
+  },
+  {
+   "id": "PZ-204",
+   "d": "12-29",
+   "g": "Kameras, tuvināšana un logu izkārtojums",
+   "t": "Kad rāda „Mērķis nav redzams”, jāsākas atskaitei un laukam jāpaplašinās; 0.65.0 tā nenotiek (kļūda)",
+   "st": "open",
+   "e": "Tavs vērojums 29.12.; labojums 0.66.1 top, vēl nav testa vidē"
+  },
+  {
+   "id": "PZ-205",
+   "d": "12-29",
+   "g": "Kameras, tuvināšana un logu izkārtojums",
+   "t": "Ja redz vienu robežkodu, atskaite nesākas; mērķim jāskaitās redzamam tikai no 3 kodiem",
+   "st": "open",
+   "e": "Labojums 0.66.1 top; vēl nav testa vidē"
+  }
  ]
 }

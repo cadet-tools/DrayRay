@@ -1,4 +1,5 @@
 // Ieejas punkts: saista sākuma ekrānu, treniņa sesiju, iestatījumu paneli un taustiņus.
+import { lessonHandles } from './flow/gridHandles.js';
 import { TARGET_CONFIG } from './config.js';
 import { el, onChoice } from './dom.js';
 import { confirmAction, dialogOpen, setStatus, toast } from './ui.js';
@@ -492,6 +493,8 @@ async function launch(isSolo, friends = 0, task = null) {
     if (session === current) setStatus(el('appStatus'), 'status.error', 'bad', { msg: e.message || e });
   }
 }
+
+lessonHandles();
 
 el('launchBtn').addEventListener('click', async () => {
   if (launching || !menu.safetyDone) return;

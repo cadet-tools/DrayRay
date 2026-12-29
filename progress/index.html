@@ -42,6 +42,7 @@ ul.items li{display:grid;grid-template-columns:10em 1fr;gap:4px 12px;padding:9px
 .st{font-size:0.8125rem;font-weight:600}
 @media(max-width:700px){ul.items li{grid-template-columns:minmax(0,1fr);align-content:start}summary{grid-template-columns:2.4em minmax(0,1fr)}.num,.pct{grid-row:auto}.pct{grid-column:2;text-align:left}summary .bar{grid-column:2}}
 .card ul.items{grid-template-columns:minmax(0,1fr)}
+ul.notes{list-style:none;margin:0;padding:0}ul.notes li{border-top:1px solid var(--l);font-size:0.875rem;overflow-wrap:anywhere}.card h4{margin:12px 0 4px}
 #log li{margin:6px 0}
 nav{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding:8px 0;border-bottom:1px solid var(--l)}
 nav a{white-space:nowrap;text-decoration:none;background:var(--s2);border:1px solid var(--l);border-radius:9px;padding:6px 11px}
@@ -82,6 +83,9 @@ footer{margin:28px 0 10px;color:var(--mut);font-size:0.8125rem}
 .envs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;border-top:1px solid var(--l);padding-top:22px}
 .envs a{border:1px solid var(--l);border-radius:999px;padding:13px 8px;text-decoration:none}
 .back{display:inline-block;text-decoration:none;background:var(--s2);border:1px solid var(--l);border-radius:9px;padding:8px 13px}
+#zimet{width:min(1100px,100vw - 16px);max-width:none;max-height:calc(100dvh - 16px);padding:10px;background:var(--s);color:var(--ink);border:1px solid var(--l);border-radius:12px}
+#zimet::backdrop{background:rgba(0,0,0,.75)}#zimet .bar2{display:flex;flex-wrap:wrap;gap:6px}#zimet input{flex:1 1 12em}
+#zimet canvas{display:block;margin:6px auto 0;max-width:100%;max-height:65dvh;touch-action:none;cursor:crosshair;border:1px solid var(--l)}
 html[data-theme=light]{color-scheme:light;--bg:#f2f3f0;--s:#fff;--s2:#e9ece8;--l:#c3cbc8;--ink:#121718;--mut:#48534f;--brand:#c00500;--press:#d3d9d5;
 --ok:#0d7048;--pub:#155e3e;--test:#855500;--built:#6236bd;--doing:#0a5ca8;--ask:#b3170e;--todo:#77848a;--later:#98a2a5}
 html[data-contrast=high]{--bg:#000;--s:#000;--s2:#141a1b;--l:#9aa6a3;--ink:#fff;--mut:#e3e8e6;--press:#333f41}
@@ -148,6 +152,7 @@ html[data-theme=light] header.logo img{padding:8px 10px}
 <footer><p><img src="cadet-lv.png" alt="CADET.LV" width="338" height="85">DRYRAY</p><p id="foot"></p><p class="build"></p></footer>
 </main>
 <script src="calc.js"></script>
+<script src="annotate.js"></script>
 <script src="page.js"></script>
 </body>
 </html>

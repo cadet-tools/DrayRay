@@ -1592,9 +1592,9 @@ dialog.lesson-zoom[open]{box-sizing:border-box;position:fixed;inset:0;margin:0;w
 #sideDivider:is(:hover,:focus-visible,.is-dragged)::before{height:96px;border-color:var(--go)}
 
 /* Rokturi starp kameru logiem (flow/gridHandles.js). */
-#shooterGrid[data-tiles]{position:relative}
+#shooterGrid[data-tiles],#app[data-view=group] #shooterGrid{position:relative}
 .cam-handle{position:absolute;z-index:9;display:grid;place-items:center;touch-action:none}
-.cam-handle--x{top:0;width:20px;margin-left:-10px;cursor:col-resize}
+.cam-handle--x{top:0;z-index:10;width:20px;margin-left:-10px;cursor:col-resize}
 .cam-handle--y{left:0;height:20px;margin-top:-10px;cursor:row-resize}
 .cam-handle::before{content:'';border-radius:10px;border:1px solid var(--line);background:var(--surface)}
 .cam-handle--x::before{width:10px;height:56px}

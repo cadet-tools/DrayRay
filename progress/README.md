@@ -9,13 +9,22 @@ Jāņa prasība (28.12.2026.): viens projekta vadības centrs Jānim un aģentie
 - **Aprobācija lapā:** rezultātu, komentāru, attēlus un lēmumu saglabā paneļa serveris (`control/aprobacija.mjs`, aiz piekļuves frāzes) repozitorijā `APROBACIJA_REPO` mapē `aprobacija/`. Vajag GitHub secret `APROBACIJA_GITHUB_TOKEN` (tikai šim repozitorijam, Contents: read and write). Bez tā lapā rakstīts, ka atzīmēšana nav pieslēgta. Pārbaude: `node control/test.mjs`. Kad Jānis raksta „aprobācija pabeigta”, aģents nolasa `aprobacija/<versija>.json` un attēlus un atjauno `data.json`.
 - Kas raksta: pavediens „Izveidot izstrādes progresa un plāna lapu”. Citi aģenti par katru notikumu nosūta tam īsu ziņu: ko, kurš posms un versija, statuss, zars, PR.
 
-## Aprobācijas tabula
+## Aprobācijas uzskaite
 
-Obligāti katrai jaunai testa versijai (Jāņa prasība 28.12.2026.), dara tas aģents, kas versiju ieliek testa vidē:
+Obligāti katrai jaunai testa versijai (Jāņa prasība 28.12.2026., precizēta 29.12.2026.: pietiek ar CONTROL, atsevišķu dokumentu neveido), dara tas aģents, kas versiju ieliek testa vidē:
 
-1. Izveido Claude dokumentu „DRYRAY <versija>: aprobācija” pēc [0.61.0 parauga](https://claude.ai/artifact/KJtmr57whX532Jo83xP3J7): pārbaudes, rezultāta izvēle, komentāri un attēli, gala lēmums.
-2. Saiti ieraksti `data.json`: `approvals[]` ieraksta `table` un `releases[]` ieraksta `table`. Bez tās `check.cjs` neļauj saglabāt.
-3. Ja nevari veidot dokumentu (piemēram, Codex), paprasi lapas pavedienam.
+1. `data.json` `approvals[]` pievieno versijas ierakstu ar pārbaudes punktiem (`checks[]`: `id`, `t`, `result: none`), un `releases[]` versiju vēsturē.
+2. Jānis atzīmē panelī. Agrāko versiju dokumentu saites (`table`) paliek.
+
+### Piezīmes no Claude saziņas
+
+Jāņa pastāvīga prasība (29.12.2026.): punktus, ko viņš pasaka projekta sarunā, ieliek panelī ar parakstu „No Claude saziņas”. Dara progresa lapas pavediens; citi pavedieni ziņo tam.
+
+- `data.json` `notes[]`: `{id: "PZ-204", d: "MM-DD", g: tēma, t: piezīme īsi, st: "done" | "open" | "unknown", e: pierādījums}`. Nākamais brīvais numurs; ierakstus nedzēš un numurus nemaina.
+- `done` tikai tad, ja ir testa vai publiskajā vidē; `e` pasaka kur. Tas nenozīmē, ka Jānis apstiprinājis. `open`: nav testa vidē. `unknown`: nav pierādījuma.
+- To pašu prasību otrreiz neieraksta; precizējumu papildina esošajā ierakstā.
+- Jāņa atzīmes (`aprobacija/piezimes.json` privātajā repozitorijā) lasa, bet nelabo.
+- Kad versija nonāk testa vidē, atjauno saistīto piezīmju `st` un `e`.
 
 ## Atjaunošana
 
