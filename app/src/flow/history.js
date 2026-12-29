@@ -12,6 +12,7 @@ import { h, link } from '../shell/dom.js';
 import { barChart, lineChart } from './charts.js';
 import { exerciseName } from './home.js';
 import { compareView } from './rounds.js';
+import { hasTargets, targetTable } from './targetSplit.js';
 import { targetSvg } from './targetSvg.js';
 import { drill } from '../drills/catalog.js';
 import { sheetById } from '../targets/catalog.js';
@@ -21,7 +22,8 @@ const PAGE = 20;
 const locale = () => (getLang() === 'lv' ? 'lv-LV' : 'en-GB');
 const when = (time) => new Date(time).toLocaleString(locale(), { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
 const day = (time) => new Date(time).toLocaleDateString(locale(), { day: '2-digit', month: '2-digit' });
-const name = (r) => (exercise(r.exercise) ? exerciseName(exercise(r.exercise), r.shots.length) : r.exercise);
+// all: šāvienu skaits sērijā, ja analīzei atstāti tikai viena mērķa šāvieni.
+const name = (r) => (exercise(r.exercise) ? exerciseName(exercise(r.exercise), r.all ?? r.shots.length) : r.exercise);
 // Zonu lapas sērijām augstākais rezultāts un zīmējums nāk no lapas, ne no gredzeniem.
 const sheetOf = (r) => { const id = drill(r.exercise)?.sheet; return id ? sheetById(id) : null; };
 const max = (r) => r.shots.length * (sheetOf(r) ? zoneMax(sheetOf(r)) : TARGET_CONFIG.rings);
@@ -52,6 +54,7 @@ function openViewer(list, start, all) {
     const r = list[at];
     const svg = targetSvg(TARGET_CONFIG, '', sheetOf(r)).zoomable();
     const rows = [];
+    const many = hasTargets(r.shots);
     let chosen = -1;
     const highlight = (i) => rows.forEach((row, n) => row.classList.toggle('hi', n === i));
     const pick = (i) => { chosen = chosen === i ? -1 : i; svg.highlight(chosen); highlight(chosen); };
@@ -60,7 +63,7 @@ function openViewer(list, start, all) {
       svg.querySelectorAll('.dt-shot').forEach((dot, i) => dot.addEventListener('click', () => pick(i)));
     };
     rows.push(...r.shots.map((s, i) => {
-      const row = h('tr', {}, h('td', {}, `${i + 1}.`), h('td', {}, String(s.score)), h('td', {}, `${num(s.time || 0, 2)} s`));
+      const row = h('tr', {}, h('td', {}, `${i + 1}.`), many ? h('td', {}, s.target ? String(s.target) : '—') : null, h('td', {}, String(s.score)), h('td', {}, `${num(s.time || 0, 2)} s`));
       row.addEventListener('click', () => pick(i));
       return row;
     }));
@@ -68,8 +71,9 @@ function openViewer(list, start, all) {
     play = () => { chosen = -1; shots(); svg.play(r.shots, highlight); };
     dlg.dataset.id = r.eventId;
     heading.replaceChildren(h('span', { class: 'hist-when' }, when(r.time)), h('span', { class: 'hist-name' }, title(r)), h('b', {}, points(r)));
-    const table = h('table', { class: 'result-table' }, h('thead', {}, h('tr', {}, ...['score.shot', 'score.points', 'score.time'].map((k) => h('th', { scope: 'col' }, t(k))))), h('tbody', {}, ...rows));
-    body.replaceChildren(...[svg, table, analysisButton(r.shots, { remember: !r.group })].filter(Boolean));
+    const table = h('table', { class: 'result-table' }, h('thead', {}, h('tr', {}, ...['score.shot', ...(many ? ['hist.target'] : []), 'score.points', 'score.time'].map((k) => h('th', { scope: 'col' }, t(k))))), h('tbody', {}, ...rows));
+    const split = many ? targetTable(r.shots) : r.byTarget ? null : h('p', { class: 'hint hist-no-split' }, t('hist.noSplit'));
+    body.replaceChildren(...[svg, table, split, analysisButton(r.shots, { remember: !r.group })].filter(Boolean));
     // Kopā sāktās sērijas (duelis, maiņa): katram dalībniekam viena, jaunākā.
     const set = new Map();
     for (const x of all) if (r.set && x.set === r.set) set.set(x.participant, x);
@@ -117,7 +121,8 @@ function events(list, all, openKeys) {
     const lessonName = own[0].eventName || own[0].groupName;
     const head = h('summary', {}, h('b', {}, dayText(own[0].time)), h('span', {}, own[0].event || own[0].groupName ? [t('hist.lesson'), lessonName].filter(Boolean).join(' · ') : t('hist.training')),
       h('small', {}, t('hist.eventSum', { n: own.length, avg: num(average(own.map(percent)), 0) })));
-    const node = h('details', { class: 'hist-event' }, head, h('div', { class: 'hist-list' }, ...own.map((r) => item(r, () => openViewer(list, list.indexOf(r), all)))));
+    const node = h('details', { class: 'hist-event' }, head, h('div', { class: 'hist-list' }, ...own.map((r) => item(r, () => openViewer(list, list.indexOf(r), all)))),
+      hasTargets(own.flatMap((r) => r.shots)) ? targetTable(own.flatMap((r) => r.shots)) : null);
     node.open = openKeys.has(key) ? openKeys.get(key) : n === keys.length - 1;
     node.addEventListener('toggle', () => openKeys.set(key, node.open));
     return node;
@@ -189,13 +194,15 @@ export const csvCell = (v) => {
 // Viena rinda katram šāvienam. Semikols un BOM, lai Excel atver ar latviešu burtiem.
 function csv(list) {
   const head = ['hist.csvTime', 'hist.exercise', 'hist.group', 'hist.person', 'hist.csvDistance', 'score.shot', 'score.points', 'score.time'].map((k) => t(k));
-  const rows = list.flatMap((r) => r.shots.map((s, i) => [when(r.time), name(r), r.groupName || r.eventName || '', r.group ? person(r) : r.self || '', r.distance || '', i + 1, s.score, num(s.time || 0, 2), s.u, s.v, r.eventId]));
-  return `\uFEFF${[[...head, 'u', 'v', 'ID'], ...rows].map((row) => row.map(csvCell).join(';')).join('\r\n')}\r\n`;
+  // Jaunās kolonnas pievieno beigās, lai agrākās paliek savās vietās.
+  const scenario = list.some((r) => r.scenarioId);
+  const rows = list.flatMap((r) => r.shots.map((s, i) => [when(r.time), name(r), r.groupName || r.eventName || '', r.group ? person(r) : r.self || '', r.distance || '', i + 1, s.score, num(s.time || 0, 2), s.u, s.v, r.eventId, s.target || '', ...(scenario ? [r.scenarioId || '', r.scenarioRev ?? ''] : [])]));
+  return `\uFEFF${[[...head, 'u', 'v', 'ID', t('hist.target'), ...(scenario ? ['scenarioId', 'scenarioRev'] : [])], ...rows].map((row) => row.map(csvCell).join(';')).join('\r\n')}\r\n`;
 }
 
 export function historyView(instructor = false) {
   const box = h('div', { class: 'history' });
-  const filter = { ex: '', group: '', person: '' };
+  const filter = { ex: '', group: '', person: '', target: '' };
   const openKeys = new Map();
   let shown = PAGE;
 
@@ -221,11 +228,20 @@ export function historyView(instructor = false) {
         filters.push(select('group', 'hist.group', uniq(scope.filter((r) => r.groupName).map((r) => [r.groupName, r.groupName]))));
         filters.push(select('person', 'hist.person', uniq(scope.filter((r) => !filter.group || r.groupName === filter.group).map((r) => [person(r), person(r)]))));
       }
-      const list = scope.filter((r) => (!filter.ex || exKey(r) === filter.ex) && (!filter.group || r.groupName === filter.group) && (!filter.person || person(r) === filter.person));
+      const list = scope.filter((r) => (!filter.ex || exKey(r) === filter.ex) && (!filter.group || r.groupName === filter.group) && (!filter.person || person(r) === filter.person) && (!filter.target || r.shots.some((s) => String(s.target) === filter.target)));
+      // Ar izvēlētu mērķi kopsavilkumā skaita tikai tā šāvienus; sērijas sarakstā paliek pilnas.
+      const counted = !filter.target ? list : list.map((r) => {
+        const own = r.shots.filter((s) => String(s.target) === filter.target);
+        return { ...r, all: r.shots.length, shots: own, total: own.reduce((sum, s) => sum + s.score, 0) };
+      });
+      const numbers = [...new Set(scope.flatMap((r) => r.shots.map((s) => s.target).filter(Boolean)))].sort((a, b) => a - b);
+      if (numbers.length) filters.push(select('target', 'hist.target', numbers.map((n) => [String(n), String(n)])));
       parts.push(h('div', { class: 'hist-filters' }, ...filters));
       if (list.length) {
-        parts.push(...analysis(list));
-        if (instructor) parts.push(h('h2', {}, t('hist.people')), people(list));
+        parts.push(...analysis(counted));
+        const shots = counted.flatMap((r) => r.shots);
+        if (hasTargets(shots)) parts.push(h('h2', {}, t('hist.byTarget')), targetTable(shots));
+        if (instructor) parts.push(h('h2', {}, t('hist.people')), people(counted));
         parts.push(h('h2', {}, t('hist.best')), h('ul', { class: 'hist-best' }, ...records(list).map((r) => h('li', {}, `${name(r)}${r.group ? `, ${person(r)}` : ''}: `, h('b', {}, points(r)), ` (${when(r.time)})`))));
         const newest = [...list].reverse();
         // Hronoloģiski: vecākais augšā, jaunākais apakšā. „Rādīt vēl” pievieno vecākos.

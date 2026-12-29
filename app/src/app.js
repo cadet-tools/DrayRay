@@ -449,6 +449,7 @@ async function launch(isSolo, friends = 0, task = null) {
       if (lane?.stage === 'ready' && shooter.name === laneNames()[shooter.index - 1]) queueActions.seriesDone(lane.id);
       shooter.distance = state.distance || null;
       const kept = scored && shooter.shots.length ? addResult({ exercise: ex.id, participant: isSolo ? 0 : shooter.index, group: !isSolo, distance: shooter.distance, shots: shooter.shots,
+        scenarioId: current.setup.scenarioId, scenarioRev: current.setup.scenarioRev,
         set: isSolo ? '' : current.setId,
         // Logā var jau būt nākamais dalībnieks (names): rezultāts pieder tam, kas šāva.
         ...(isSolo || friends ? {} : { name: shooter.name || '', groupName: state.groupName || '' }) }) : null;
@@ -469,7 +470,7 @@ async function launch(isSolo, friends = 0, task = null) {
     : friends ? { ...common, shooterCount: friends, cameraCount: 1, names: [] }
       : { ...common, shooterCount: state.shooterCount, cameraCount: state.cameraCount, names: names.slice(), blockedBy: (s) => laneBlock(s.index - 1),
         windowCameras: (state.windowCameras || []).slice(), windowTargets: state.windowTargets, windowModes: state.windowModes,
-        windowAround: state.windowAround, windowRelease: state.windowRelease, windowControl: state.windowControl, windowView: state.windowView, windowZones: state.windowZones, windowMasks: state.windowMasks, windowMasksOn: state.windowMasksOn, windowExtra: state.windowExtra, windowPerTarget: state.windowPerTarget, windowZoom: state.windowZoom, windowPosts: state.windowPosts,
+        windowAround: state.windowAround, windowRelease: state.windowRelease, windowControl: state.windowControl, windowView: state.windowView, windowZones: state.windowZones, windowMasks: state.windowMasks, windowMasksOn: state.windowMasksOn, windowExtra: state.windowExtra, windowPerTarget: state.windowPerTarget, windowZoom: state.windowZoom, windowLaser: state.windowLaser, windowPosts: state.windowPosts,
         // Loga mērķa, noteikšanas un kameras izvēli saglabā nākamajai reizei.
         onWindow: (i, key, value) => { const list = { target: 'windowTargets', mode: 'windowModes', ...AREA_LISTS }[key]; (state[list] ||= [])[i] = value; persist(); },
         onCameraPick: (i, id) => { (state.windowCameras ||= [])[i] = id; persist(); } });
