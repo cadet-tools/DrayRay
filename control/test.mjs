@@ -56,6 +56,10 @@ assert.strictEqual(doc.checks.Studio.history[0].result, 'ok');
 assert.strictEqual(doc.checks.Studio.title, 'Studio mērķi');
 // Pabeigt nevar, ja ir kas jauns, ko lietotājs nav redzējis.
 assert.strictEqual((await call('/aprobacija/dati', { ver: '0.61.0', done: true, seen: '' })).status, 409);
+// Sarunas piezīmēm ir savs fails.
+doc = await (await call('/aprobacija/dati', { ver: 'piezimes', check: { id: 'PZ-001', result: 'ok', comment: '' } })).json();
+assert.strictEqual(doc.checks['PZ-001'].result, 'ok');
+assert(files.has('aprobacija/piezimes.json'));
 env.APROBACIJA_TOKEN = '';
 assert.strictEqual((await call('/aprobacija/dati?ver=0.61.0')).status, 503);
 console.log('Aprobācijas saglabāšana: izturēts');

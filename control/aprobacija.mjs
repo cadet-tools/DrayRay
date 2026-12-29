@@ -3,7 +3,8 @@
 const RESULTS = ['none', 'ok', 'fail', 'unclear', 'again', 'na'];
 const MAX_IMAGE = 3e6, MAX_IMAGES = 6, MAX_TEXT = 4000;
 const json = (body, status = 200) => Response.json(body, { status, headers: { 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } });
-const isVer = (v) => /^\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(v || '');
+// Versija vai 'piezimes' (sarunā pateikto piezīmju atzīmes).
+const isVer = (v) => v === 'piezimes' || /^\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(v || '');
 const isFile = (f) => /^[0-9]{13}-[0-9a-f]{8}\.jpg$/.test(f || '');
 
 function github(env, path, init = {}) {

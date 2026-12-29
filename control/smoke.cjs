@@ -13,13 +13,19 @@ async function cycle(browser, page) {
   data.releases.unshift({ v: '0.0.0', date: '2999-01-01', summary: 'Testa dati', agent: 'CI', checks: '', env: '', approbation: 'Nav pārbaudīts', published: false });
   await page.context().route((url) => url.pathname.endsWith('/data.json'), (route) => route.fulfill({ json: data }));
   const pass = (text) => console.log('  izturēts: ' + text);
-  const form = page.locator('form[data-key="0.0.0|AP-00"]'), card = page.locator('#approve .card').first();
+  const form = page.locator('form[data-key="0.0.0|AP-00"]'), card = page.locator('#approve .card').filter({ has: page.locator('form[data-key="0.0.0|AP-00"]') });
   const said = (start) => page.waitForFunction((t) => document.querySelector('form[data-key="0.0.0|AP-00"] .said').textContent.startsWith(t), start, { timeout: 60000 });
   const open = async (view) => { await page.goto(site + '/#' + view); await page.reload(); };
   const done = (label) => page.waitForFunction((t) => document.querySelector('#approve .card .done')?.textContent === t, label, { timeout: 60000 });
 
   await open('aprobacija');
   await form.waitFor({ timeout: 60000 });
+  // Piezīmes no sarunas: sadaļa redzama, punkts atveras ar veidlapu (neko nesaglabā).
+  const note = page.locator('#approve details[data-fold^="PZ-"]').first();
+  await note.locator('summary').click();
+  await note.locator('form select').waitFor({ timeout: 60000 });
+  await note.locator('summary').click();
+  pass('piezīmes no sarunas redzamas un atzīmējamas');
   if (await card.locator('.done').textContent() === 'Atsākt aprobāciju') { await card.locator('.done').click(); await done('Aprobācija pabeigta'); }
   const comment = 'Testa komentārs ' + new Date().toISOString();
   const png = Buffer.from((await page.evaluate(() => { const c = Object.assign(document.createElement('canvas'), { width: 40, height: 30 }); const x = c.getContext('2d'); x.fillStyle = '#e10600'; x.fillRect(0, 0, 40, 30); return c.toDataURL(); })).split(',')[1], 'base64');

@@ -16,6 +16,16 @@ Obligāti katrai jaunai testa versijai (Jāņa prasība 28.12.2026., precizēta 
 1. `data.json` `approvals[]` pievieno versijas ierakstu ar pārbaudes punktiem (`checks[]`: `id`, `t`, `result: none`), un `releases[]` versiju vēsturē.
 2. Jānis atzīmē panelī. Agrāko versiju dokumentu saites (`table`) paliek.
 
+### Piezīmes no Claude saziņas
+
+Jāņa pastāvīga prasība (29.12.2026.): punktus, ko viņš pasaka projekta sarunā, ieliek panelī ar parakstu „No Claude saziņas”. Dara progresa lapas pavediens; citi pavedieni ziņo tam.
+
+- `data.json` `notes[]`: `{id: "PZ-204", d: "MM-DD", g: tēma, t: piezīme īsi, st: "done" | "open" | "unknown", e: pierādījums}`. Nākamais brīvais numurs; ierakstus nedzēš un numurus nemaina.
+- `done` tikai tad, ja ir testa vai publiskajā vidē; `e` pasaka kur. Tas nenozīmē, ka Jānis apstiprinājis. `open`: nav testa vidē. `unknown`: nav pierādījuma.
+- To pašu prasību otrreiz neieraksta; precizējumu papildina esošajā ierakstā.
+- Jāņa atzīmes (`aprobacija/piezimes.json` privātajā repozitorijā) lasa, bet nelabo.
+- Kad versija nonāk testa vidē, atjauno saistīto piezīmju `st` un `e`.
+
 ## Atjaunošana
 
 1. `git pull` (vienmēr no jaunākā, lai nepārrakstītu cita darbu).
