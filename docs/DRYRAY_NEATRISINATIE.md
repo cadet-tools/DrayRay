@@ -4,8 +4,9 @@
 
 Šī sadaļa ir noteicošā; zemāk esošās atzīmes „zarā” un „testa vidē” par vecākām versijām ir vēsturiskas.
 
-- Testa vidē 0.66.1 gaida Jāņa aprobāciju ([CONTROL](https://dryray-control.cadet-latvia.workers.dev)); 0.66.2–0.70.0 testa vidē vēl nav.
-- Nav sākts: kameras veids katrai kamerai, telefona kameras priekšējā vai aizmugurējā, vairākas kameras ar vairākiem mērķiem katrā, 1–8 pozīcijas, esošie vingrinājumi vadītāja nodarbībā, ceļvedis.
+- Testa vidē 0.66.1 gaida Jāņa aprobāciju ([CONTROL](https://dryray-control.cadet-latvia.workers.dev)); 0.66.2–0.71.0 testa vidē vēl nav.
+- Nav sākts: esošie vingrinājumi vadītāja nodarbībā, ceļvedis.
+- Ierobežojumi 0.71.0: kopīgo kameru skaits sagatavošanā ir 1–4 (vēl kameras pievieno dalībnieka logā); iestatījumu slīdņi un auto kalibrācija darbojas tikai uz galvenā veida kamerām; duelīšu vārdus vēsturē nesaglabā; rezultātu tablo ir bez dalījuma pa mērķiem.
 - Nepabeigts: [F01–F10](uzdevumi/14_rezimi_un_8_pozicijas.md), [Studio ST01–ST16](uzdevumi/07_studio.md), trāpījumu saglabāšana telefonā, darbs bez interneta (03.f).
 - Ar īstu aprīkojumu nav pārbaudīts: global shutter kamera ar IR lāzeru, vairākas īstas kameras, projektors, drukātās lapas un vadības lapas.
 - 8 pozīcijām jānoskaidro kameru koplietošanas un datora noslodzes faktiskie ierobežojumi.
