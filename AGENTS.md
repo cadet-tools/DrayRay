@@ -4,6 +4,8 @@
 
 Pašreizējais stāvoklis, zari un kurš drīkst ko darīt: **[docs/HANDOFF.md](docs/HANDOFF.md)**. Izlasi to pirms jebkuras izmaiņas.
 
+**Projekta vadības panelis DRYRAY CONTROL:** [control/README.md](control/README.md) (atsevišķa izvietošana, viens datu avots `progress/data.json`).
+
 **Viss, kas notiek ar DRYRAY: [PROGRESS.md](https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-v2vjrk/progress/PROGRESS.md)** (teksta versija).
 
 **Kas šobrīd notiek ar DRYRAY** (plāns pa posmiem, progress, idejas, gaidāmie lēmumi), mašīnlasāmi: [progress/data.json](https://raw.githubusercontent.com/cadet-tools/DrayRay/claude/project-thread-v2vjrk/progress/data.json). Lasīšanas un atjaunošanas kārtība: [progress/README.md](https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-v2vjrk/progress/README.md). Cilvēkam to rāda testa vides lapa `#/izstrades-progress-un-plans`. Kamēr lapa nav `main`, abi faili ir zarā `claude/project-thread-v2vjrk`.
@@ -58,6 +60,7 @@ Notikums ir jauna prasība vai ideja, statusa maiņa, jauna versija testa vai pu
 2. Uzturi progresa un plāna lapu. Līdz lapa ir `main`, tās dati un kārtība ir zarā `claude/project-thread-v2vjrk` (`progress/README.md`); citi pavedieni ziņo lapas pavedienam. Ziņā: ko, posms, versija, statuss, izstrādātājs (Claude, Codex vai cits), zars, PR; atsevišķi, kas uzbūvēts, automātiski pārbaudīts, testa vidē, Jāņa aprobēts un publicēts. `data.json` pirms labošanas paņem jaunāko un saglabā tikai caur `node progress/check.cjs`; cita aģenta ierakstus nedzēš.
 3. Kad jaunākā dokumentācija ir gatava, uzreiz ziņo Jānim.
 4. Par katru jaunu versiju uzreiz ziņo Jānim: versija, kur tā ir un kas tajā ir.
+5. Katrai jaunai testa versijai ieraksti aprobācijas punktus DRYRAY CONTROL uzskaitē (`approvals[]`); atsevišķu dokumentu neveido (Jāņa lēmums 29.12.2026.). Obligāti visiem aģentiem; kārtība: [progress/README.md](progress/README.md#aprobācijas-uzskaite).
 
 ## Vides
 
