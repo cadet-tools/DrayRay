@@ -181,7 +181,7 @@ const G = {
     const phases = () => q.$$eval('.shooter .phase', (all) => all.map((e) => e.textContent));
     await q.waitForFunction(() => [...document.querySelectorAll('.shooter .phase')].every((e) => e.textContent.startsWith('Gatavs')), null, { timeout: 20000 });
     await q.waitForTimeout(1500);
-    const shown = await q.$$eval('.shooter', (all) => all.map((e) => !e.querySelector('.control-inset').classList.contains('hidden')));
+    const shown = await q.$$eval('.shooter', (all) => all.map((e) => e.querySelector('.control-inset:not(.hidden)') !== null));
     ok('2. dalībnieka lapas lodziņš tikai viņa logā', !shown[0] && shown[1], shown);
     await q.evaluate(() => window.__sim.shot(2, 62, 150, 200));
     await q.waitForFunction(() => document.querySelectorAll('.shooter .phase')[1].textContent.startsWith('Šauj'), null, { timeout: 15000 });
