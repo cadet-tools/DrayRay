@@ -574,7 +574,7 @@ Prioritātes: P1 augsta, pēc pašreizējo apstiprināto darbu pabeigšanas; P2 
 | NA09 | Zināšanu pārbaudes pirms un pēc kursa, īpaši par drošību | VirTra | P2 | D | Papildina: 08-02 (drošības jautājumi), 03-07 (apmācība pirms pozīcijas) | Pārbaude pirms un pēc, rezultātu salīdzinājums | NA08 |
 | NA10 | Vadītāja prezentāciju un zināšanu aptauju vide | MILO Classroom | P3 | D | Jauna; neatjauno arhivēto izglītības sadaļu (00-08) | Prezentācijas un aptaujas grupai | NA09 |
 | NA11 | Kursa apguves apliecinājumi | VirTra | P3 | D | Jauna | Apliecinājums par apgūtu kursu | NA08; juridiskā pārbaude (12-02) |
-| NA12 | Nodarbību audio un video dokumentēšana ar privātuma un datu aizsardzību | VirTra, MILO | P3 | D | Jauna; pretrunā ar spēkā esošo „video neieraksta un serverī neglabā”, tāpēc vajag atsevišķu Jāņa lēmumu | Ierakstīšana | Privātuma politika, piekrišanas |
+| NA12 | Nodarbību audio un video dokumentēšana, dalībnieku novērošana un pēcnodarbības izvērtēšana | VirTra, MILO | P4 (Jānis 29.12.) | D | Jauna; spēkā paliek „video netiek ierakstīts un glabāts serverī” | Ierakstīšana, novērošana, izvērtēšana pēc nodarbības | Vajadzība praksē; privātuma izvērtējums (skat. zemāk) |
 | NA13 | Gatavi aprīkojuma komplekti un lietotāju atbalsta sistēma | Mantis | P3 | D | Jauna; radniecīga: 12. posms | Komplekti un atbalsts | 12. posms |
 | NA14 | Specializētas VR un vairāku projekcijas ekrānu sistēmas (tikai izvērtēt) | VirTra, MILO | P4 | D | Jauna; radniecīgas: 05-07, 05-08 (projektors) | Izvērtējums | Projektora pārbaude ar īstu aprīkojumu |
 | NA15 | Organizāciju pārvaldība: vairāki vadītāji, administrators, grupas, piekļuves tiesības | MILO, RouteMaster principi | P2 | C | Papildina: 10-01 (organizāciju vietas un licences), 09-01 | Lomas, tiesības, organizācijas pārskati | 04. un 10. posms |
@@ -587,6 +587,10 @@ Prioritātes: P1 augsta, pēc pašreizējo apstiprināto darbu pabeigšanas; P2 
 | NA22 | DRYRAY aparatūras un programmatūras ekosistēmas ilgtermiņa koncepcija | – | P3 | D* | Papildina: produkta aprakstu (atsevišķs dzinējs, sensoru notikumi) | Modulāra ekosistēma, nepiesaistīta vienam ražotājam | – |
 
 Skaits: 10 pilnīgi jaunas (NA03, NA05, NA07, NA10–NA14, NA17, NA20), 12 papildina esošas prasības, neviena nav jau pilnībā iekļauta. Sasaistes identifikatori (04-03 u. c.) ir DRYRAY CONTROL prasību numuri; pārbaudīti 29.12. Astoņas pozīcijas (F09, ST15, 06-18) un ceļvedis (07-10) ir apstiprināti darbi, ne šī saraksta idejas.
+
+### NA12: tālas nākotnes ideja (Jāņa lēmums 29.12.2026.)
+
+Ideju neatceļ, bet pārceļ uz P4. Pie tās atgriežas tikai tad, ja DRYRAY attīstība un praktiskās lietošanas vajadzības to pamato. Pirms iespējamās izstrādes atsevišķi izvērtē privātumu, datu aizsardzību, dalībnieku informēšanu, piekļuves tiesības un ierakstu glabāšanas kārtību, īpaši nodarbībās ar nepilngadīgajiem. Līdz tam spēkā: **video netiek ierakstīts un glabāts serverī.**
 
 ### Piezīmes pie NA17–NA22
 
