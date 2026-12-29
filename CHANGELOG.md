@@ -2,6 +2,13 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
+## [0.66.0] – 2026-12-29
+
+- Vadītāja dalībnieka logā, kad pogas ir savā rindā, tās aizņem visu platumu un zem ikonas ir nosaukums.
+- „Mērķis un kamera”: mērķu pogas 1–12 ir četras rindā, nevis visas vienā.
+- Iestatījumu sānu panelis un loga panelis „Mērķis un kamera” ir platāks.
+- Mērķis vairs nav rezervēts: arī logs bez savas kameras to neaiztur, un vadītājs mērķi var pārlikt uz citu logu (logi samainās).
+
 ## [0.65.0] – 2026-12-28
 
 - Ja vienā kamerā ir vairāki dalībnieki un blakus mērķi vairs neredz, pēc 10 sekunžu atskaites tveršanas lauks paņem arī tā daļu; kad mērķi atkal redz, pēc atskaites sadalījums atgriežas. Atskaite un skaidrojums ir lauka vidū.

@@ -55,6 +55,13 @@ async function lesson(b) {
   await p.locator('.shooter').nth(0).locator('.win-posts .post button').first().click();
   await p.waitForFunction(() => window.__one.posts.length === 1, null, { timeout: 10000 }).catch(() => {});
   check('nodarbība: kameru var noņemt', (await posts()).length === 1, JSON.stringify(await posts()));
+  const swap = await p.evaluate(() => {
+    const [one, two] = window.__one.neighbours();
+    const before = [one.targetIndex, two.targetIndex];
+    one.changeTarget(before[1]);
+    return { before, after: [one.targetIndex, two.targetIndex] };
+  });
+  check('nodarbība: mērķi var pārlikt uz citu logu (logi samainās)', swap.after.join() === [...swap.before].reverse().join(), JSON.stringify(swap));
   check('nodarbība: bez JS kļūdām', !errs.length, errs.join());
   await c.close();
 }

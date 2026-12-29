@@ -1,16 +1,16 @@
 # DRYRAY progress un plāns
 
-Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-29T00:05:00Z.
+Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-29T05:36:00Z.
 
 Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.64.0 (vairākas kameras arī vadītāja nodarbībā; gaida tavu pārbaudi). Izvietošanā: nekas.
 
 ## Progress pēc prasību skaita
 
-- Uzbūvēts: 74/110 (67%), kods vai darbs ir gatavs
-- Automātiski pārbaudīts: 65/101 (64%), ar imitētu kameru
-- Testa vidē: 52/93 (56%), ir vai ir bijis testa vidē
-- Praktiski aprobēts: 9/101 (9%), Jānis, ar īstām ierīcēm
-- Publicēts: 30/100 (30%), programma izvietota publiskajā vidē
+- Uzbūvēts: 74/112 (66%), kods vai darbs ir gatavs
+- Automātiski pārbaudīts: 65/103 (63%), ar imitētu kameru
+- Testa vidē: 52/95 (55%), ir vai ir bijis testa vidē
+- Praktiski aprobēts: 9/103 (9%), Jānis, ar īstām ierīcēm
+- Publicēts: 30/102 (29%), programma izvietota publiskajā vidē
 
 Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. Tas nav darba stundu vai termiņa mērs.
 
@@ -63,6 +63,7 @@ Pašlaik nekas.
 
 ## Gaida Jāņa pārbaudi
 
+- Atbildi par diviem maketiem (dalībnieka loga pogas un mērķu pogas panelī) pavedienā par vairākām kamerām
 - 0.64.0 ir testa vidē: aprobācijā pie versijas 0.64.0 atzīmē 8 punktus
 - 0.62.0 ir testa vidē: aprobācijā pie versijas 0.62.0 atzīmē 9 punktus
 - DRYRAY CONTROL aprobācija ir gatava lietošanai: atver Aprobācija, pie versijas 0.61.1 atzīmē rezultātus un spied „Saglabāt”
@@ -293,6 +294,8 @@ Pašlaik nekas.
 - 06-06 [Gaida Jāņa aprobāciju] Līdz 12 mērķiem katrai personai, ar atšķirīgiem stūru kodiem · Claude · 0.62.0 · 12-28 · Testa vidē 0.61.0; pārbaudīts tikai ar imitāciju · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
 - 06-07 [Gaida uz testa vidi] Poga, kas izvēlēto kameru izliek lielajā logā; lielais laukums sadalās pa kamerām un vienā logā var redzēt abus mērķus · Claude · 0.62.0 · 12-28 · Automātiski pārbaudītas saistītās grupas, ne pilnais komplekts; testa vidē nav · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - 06-08 [Gaida uz testa vidi] Maināms paneļu platums ar rokturi (kā RouteMaster) · Claude · 0.62.0 · 12-28 · Automātiski pārbaudītas saistītās grupas, ne pilnais komplekts; testa vidē nav · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- 06-09 [Gaida izstrādi] Dalībnieka loga pogas izkārtot pa visu platumu (vispirms makets) · Claude · 2026-12-29 · Tava piezīme par 0.64.0; makets nosūtīts, gaida tavu atbildi; vēl nav būvēts · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- 06-10 [Gaida izstrādi] Panelī „Mērķis un kamera” mērķu pogas 1–12 nav saspiestas vienā rindā un 10–12 nelūzt (vispirms makets) · Claude · 2026-12-29 · Tava piezīme par 0.64.0; makets nosūtīts, gaida tavu atbildi; vēl nav būvēts · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 
 ## 07 · DRYRAY Studio
 
@@ -457,6 +460,7 @@ Pašlaik nekas.
 
 ## Kas noticis
 
+- 2026-12-29: 0.64.0 piezīmes: loga pogas pa visu platumu un mērķu pogu izkārtojums panelī; maketi gaida tavu atbildi
 - 2026-12-29: Testa vidē 0.62.1 un 0.64.0 (vairākas kameras vadītāja nodarbībā); 0.64.0 aprobācijas uzskaite ar 8 punktiem
 - 2026-12-29: DRYRAY CONTROL 1.2.0: „Skats un lasāmība” (tēmas, teksta izmērs, kontrasts, atstarpes)
 - 2026-12-29: Vecās progresa lapas adreses no nākamās testa versijas vedīs uz DRYRAY CONTROL (kods zarā v2vjrk, vēl nav izvietots)

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T00:05:00Z",
+ "updated": "2026-12-29T05:36:00Z",
  "versions": {
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
@@ -14,6 +14,7 @@
   "0.64.0 ir testa vidē un gaida tavu pārbaudi."
  ],
  "ask": [
+  "Atbildi par diviem maketiem (dalībnieka loga pogas un mērķu pogas panelī) pavedienā par vairākām kamerām",
   "0.64.0 ir testa vidē: aprobācijā pie versijas 0.64.0 atzīmē 8 punktus",
   "0.62.0 ir testa vidē: aprobācijā pie versijas 0.62.0 atzīmē 9 punktus",
   "DRYRAY CONTROL aprobācija ir gatava lietošanai: atver Aprobācija, pie versijas 0.61.1 atzīmē rezultātus un spied „Saglabāt”",
@@ -1544,6 +1545,42 @@
       ]
      ],
      "s": "built"
+    },
+    {
+     "id": "06-09",
+     "t": "Dalībnieka loga pogas izkārtot pa visu platumu (vispirms makets)",
+     "d": "2026-12-29",
+     "st": "waiting",
+     "facts": {},
+     "na": [],
+     "agent": "Claude",
+     "ver": "",
+     "n": "Tava piezīme par 0.64.0; makets nosūtīts, gaida tavu atbildi; vēl nav būvēts",
+     "history": [
+      [
+       "2026-12-29T05:36:00Z",
+       "waiting"
+      ]
+     ],
+     "s": "todo"
+    },
+    {
+     "id": "06-10",
+     "t": "Panelī „Mērķis un kamera” mērķu pogas 1–12 nav saspiestas vienā rindā un 10–12 nelūzt (vispirms makets)",
+     "d": "2026-12-29",
+     "st": "waiting",
+     "facts": {},
+     "na": [],
+     "agent": "Claude",
+     "ver": "",
+     "n": "Tava piezīme par 0.64.0; makets nosūtīts, gaida tavu atbildi; vēl nav būvēts",
+     "history": [
+      [
+       "2026-12-29T05:36:00Z",
+       "waiting"
+      ]
+     ],
+     "s": "todo"
     }
    ],
    "link": "https://github.com/cadet-tools/drayray/blob/claude/project-thread-r9jpnf/docs/uzdevumi/06_trases.md"
@@ -2489,6 +2526,10 @@
   }
  ],
  "log": [
+  [
+   "2026-12-29",
+   "0.64.0 piezīmes: loga pogas pa visu platumu un mērķu pogu izkārtojums panelī; maketi gaida tavu atbildi"
+  ],
   [
    "2026-12-29",
    "Testa vidē 0.62.1 un 0.64.0 (vairākas kameras vadītāja nodarbībā); 0.64.0 aprobācijas uzskaite ar 8 punktiem"
@@ -5121,6 +5162,7 @@
   "2026-12-28T19:12:00Z#1e6550",
   "2026-12-28T22:36:00Z#985f26",
   "2026-12-28T23:00:00Z#242afd",
-  "2026-12-29T00:05:00Z#cd8387"
+  "2026-12-29T00:05:00Z#cd8387",
+  "2026-12-29T05:36:00Z#e6906e"
  ]
 }

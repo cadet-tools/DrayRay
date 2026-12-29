@@ -1606,6 +1606,13 @@ dialog.lesson-zoom[open]{box-sizing:border-box;position:fixed;inset:0;margin:0;w
 .shooter:not(:fullscreen) .shooter-head{container-type:inline-size}
 @container (max-width:430px){.shooter:not(:fullscreen) .shooter-head button.icon{width:36px;min-width:36px}}
 @media (min-width:901px){@container (max-width:500px){html:not(.phone) .shooter:not(:fullscreen) .shooter-head .who{flex:1 1 calc(100% - 68px)}}}
+/* Kad vadītāja logā pogas ir savā rindā, tās aizņem visu platumu un zem ikonas ir nosaukums. */
+.shooter-head .cap{display:none}
+@media (min-width:901px){@container (min-width:360px) and (max-width:500px){
+  html:not(.phone) #app:not([data-view=start],[data-view=train]) .shooter:not(:fullscreen) .shooter-head button.icon{flex:1 1 0;width:auto;min-width:max-content;height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:2px}
+  html:not(.phone) #app:not([data-view=start],[data-view=train]) .shooter:not(:fullscreen) .shooter-head button.icon.hidden{display:none}
+  html:not(.phone) #app:not([data-view=start],[data-view=train]) .shooter:not(:fullscreen) .shooter-head .cap{display:block;font-size:13px;line-height:1.1;white-space:nowrap}
+}}
 @media (max-width:900px){@container (max-width:430px){.shooter:not(:fullscreen) .shooter-head .who{flex-basis:40px}}}
 
 /* Vadītāja dalībnieka logs ar vairākām kamerām (flow/windowCams.js): galvenā kamera augšā, papildu zem tās. */
@@ -1628,3 +1635,8 @@ dialog.lesson-zoom[open]{box-sizing:border-box;position:fixed;inset:0;margin:0;w
 .win-posts ul:empty{display:none}
 .win-posts .post select{grid-column:1/-1}
 .win-posts .hint{margin:0}
+/* Ļoti šaurā logā nosaukumiem nepietiek vietas: paliek ikonas, tāpat pa visu platumu. */
+@media (min-width:901px){@container (max-width:359.98px){
+  html:not(.phone) #app:not([data-view=start],[data-view=train]) .shooter:not(:fullscreen) .shooter-head button.icon{flex:1 1 0;width:auto;min-width:32px}
+}}
+@media (min-width:901px){@container (max-width:240px){html:not(.phone) .shooter:not(:fullscreen) .shooter-head{column-gap:1px}}}

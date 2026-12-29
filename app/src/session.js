@@ -392,6 +392,7 @@ export class Session {
       if (this.setup.blockedBy) shooter.blockedBy = () => this.setup.blockedBy(shooter);
       shooter.onWindowChoice = (key, value) => { this.setup.onWindow?.(i, key, value); this._markTargets(); };
       shooter.targetOwner = (index) => this.shooters.find((s) => s !== shooter && s.holds(index)) || null;
+      for (const type of ['pointerdown', 'focus']) shooter.targetSelect.addEventListener(type, () => this._markTargets());
       shooter.sharesArea = () => this._sharesArea(shooter);
       const mode = this.setup.windowModes?.[i];
       if (mode && mode !== shooter.mode) shooter.toggleMode();
@@ -410,13 +411,17 @@ export class Session {
     this._markTargets();
   }
 
-  // Aizņemtu mērķi citā logā izvēlēties nevar.
+  // Mērķis nav rezervēts: to var pārlikt uz citu logu (logi samainās). Ciet tikai, kamēr tā logā notiek
+  // sērija vai tas tur ir papildu mērķis. Pie atrasta mērķa redzams, kurā logā tas ir.
   _markTargets() {
     for (const s of this.shooters) {
       [...s.targetSelect.options].forEach((o) => {
-        const taken = !!s.targetOwner(Number(o.value));
-        o.disabled = taken;
-        put(o, taken ? 'target.taken' : 'target.n', { n: Number(o.value) + 1 });
+        const index = Number(o.value), owner = s.targetOwner(index);
+        const other = owner && owner.targetIndex === index ? owner : null;
+        o.disabled = !!owner && (!other || other.isActive);
+        if (o.disabled) put(o, 'target.taken', { n: index + 1 });
+        else if (other?.H) put(o, 'target.inWindow', { n: index + 1, w: other.index });
+        else put(o, 'target.n', { n: index + 1 });
       });
       s.targetSelect.value = String(s.targetIndex);
     }
@@ -440,7 +445,8 @@ export class Session {
   _claimTargets(now = performance.now()) {
     const ids = (i) => Object.values(TARGET_CONFIG.targets[i].ids);
     const sees = (s, i, need) => s.camera.ready && ids(i).filter((id) => s.camera.markers.some((m) => m.id === id)).length >= need;
-    const free = (s) => s.mode === 'auto' && !s.H && !s.isActive && s.camera.ready;
+    const unfound = (s) => s.mode === 'auto' && !s.H && !s.isActive;
+    const free = (s) => unfound(s) && s.camera.ready;
     for (const s of this.shooters) {
       if (!free(s) || sees(s, s.targetIndex, 2)) { s.searchSince = null; continue; }
       s.searchSince ??= now;
@@ -448,7 +454,7 @@ export class Session {
       const next = TARGET_CONFIG.targets.findIndex((_, i) => {
         if (i === s.targetIndex || !sees(s, i, 4)) return false;
         const owner = s.targetOwner(i);
-        return !s.extras.some((x) => x.index === i) && (!owner || (owner.targetIndex === i && free(owner) && !sees(owner, i, 2)));
+        return !s.extras.some((x) => x.index === i) && (!owner || (owner.targetIndex === i && unfound(owner) && !sees(owner, i, 2)));
       });
       if (next < 0) continue;
       const owner = s.targetOwner(next);

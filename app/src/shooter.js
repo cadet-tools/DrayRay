@@ -148,12 +148,12 @@ export class Shooter {
             <h2 class="name"></h2>
             <div class="phase"></div>
           </div>
-          <button class="icon shot-edit hidden" type="button" data-i18n-attr="title:win.fix;aria-label:win.fix">${icon('undo')}</button>
-          <button class="icon phone-link" type="button" data-i18n-attr="title:conn.forShooter;aria-label:conn.forShooter">${icon('phone')}</button>
-          <button class="icon view-toggle" type="button">${icon('camera')}</button>
-          <button class="icon zoom-toggle" type="button" data-i18n-attr="title:zoom.title;aria-label:zoom.title">${icon('zoom')}</button>
-          <button class="icon details-toggle" type="button" aria-expanded="false" data-i18n-attr="title:win.details;aria-label:win.details">${icon('gear')}</button>
-          <button class="icon fullscreen-toggle" type="button" data-i18n-attr="title:win.fullscreen;aria-label:win.fullscreen">${icon('full')}</button>
+          <button class="icon shot-edit hidden" type="button" data-i18n-attr="title:win.fix;aria-label:win.fix">${icon('undo')}<span class="cap" data-i18n="cap.fix"></span></button>
+          <button class="icon phone-link" type="button" data-i18n-attr="title:conn.forShooter;aria-label:conn.forShooter">${icon('phone')}<span class="cap" data-i18n="cap.phone"></span></button>
+          <button class="icon view-toggle" type="button">${icon('camera')}<span class="cap" data-i18n="cap.target"></span></button>
+          <button class="icon zoom-toggle" type="button" data-i18n-attr="title:zoom.title;aria-label:zoom.title">${icon('zoom')}<span class="cap" data-i18n="cap.zoom"></span></button>
+          <button class="icon details-toggle" type="button" aria-expanded="false" data-i18n-attr="title:win.details;aria-label:win.details">${icon('gear')}<span class="cap" data-i18n="cap.setup"></span></button>
+          <button class="icon fullscreen-toggle" type="button" data-i18n-attr="title:win.fullscreen;aria-label:win.fullscreen">${icon('full')}<span class="cap" data-i18n="cap.full"></span></button>
         </header>
         <div class="view-target">
           <canvas class="view" role="img"></canvas>
@@ -429,10 +429,15 @@ export class Shooter {
     this.root.querySelector('.phone-add').classList.toggle('hidden', !this.cameraChoice.addPhone);
   }
 
-  // Vadītāja izvēle. Aizņemtu mērķi nepaņem.
+  // Vadītāja izvēle. Mērķi no cita loga var pārlikt šurp (logi samainās), izņemot tā sērijas laikā.
   changeTarget(idx) {
-    if (this.isActive || this.targetOwner?.(idx)) { this.targetSelect.value = String(this.targetIndex); return; }
+    const owner = this.targetOwner?.(idx);
+    if (this.isActive || (owner && (owner.isActive || owner.targetIndex !== idx))) { this.targetSelect.value = String(this.targetIndex); return; }
+    const old = this.targetIndex;
     this.setTarget(idx);
+    if (!owner) return;
+    owner.setTarget(old);
+    owner.onWindowChoice?.('target', old);
   }
 
   setTarget(idx) {
@@ -942,6 +947,7 @@ export class Shooter {
     this._viewShown = state;
     this.viewBtn.querySelector('use').setAttribute('href', full || off ? '#ic-aim' : '#ic-camera');
     const key = off || full ? 'win.zoomTarget' : 'win.fullView';
+    put(this.viewBtn.querySelector('.cap'), off || full ? 'cap.target' : 'cap.all');
     putAttr(this.viewBtn, 'title', key);
     putAttr(this.viewBtn, 'aria-label', key);
     this.viewBtn.classList.toggle('inactive', off);
