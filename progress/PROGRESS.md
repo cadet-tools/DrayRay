@@ -1,6 +1,6 @@
 # DRYRAY progress un plāns
 
-Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-29T21:20:00Z.
+Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-29T22:30:00Z.
 
 Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.74.0 (interaktīvs ceļvedis; gaida tavu pārbaudi). Izvietošanā: nekas.
 
@@ -880,6 +880,7 @@ Pašlaik nekas.
 
 ## Kas noticis
 
+- 2026-12-29: Dokumentācija apkopota zarā claude/project-thread-bpo023 (sākumpunkts docs/SAKT_SEIT.md); programma nav mainīta, zars jāapvieno pirms nākamā PR 34 push
 - 2026-12-29: Testa vidē 0.74.0 (interaktīvs ceļvedis)
 - 2026-12-29: Ceļveža 0.73.0 slaidu loģika noraidīta; 0.74.0 uzbūvēta, gaida atļauju testa videi
 - 2026-12-29: Testa vidē 0.73.0 (ceļvedis, 1. solis)

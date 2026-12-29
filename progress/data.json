@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T21:20:00Z",
+ "updated": "2026-12-29T22:30:00Z",
  "versions": {
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
@@ -3507,6 +3507,10 @@
   }
  ],
  "log": [
+  [
+   "2026-12-29",
+   "Dokumentācija apkopota zarā claude/project-thread-bpo023 (sākumpunkts docs/SAKT_SEIT.md); programma nav mainīta, zars jāapvieno pirms nākamā PR 34 push"
+  ],
   [
    "2026-12-29",
    "Testa vidē 0.74.0 (interaktīvs ceļvedis)"
@@ -7100,7 +7104,8 @@
   "2026-12-29T17:45:00Z#3519ff",
   "2026-12-29T19:05:00Z#b582e3",
   "2026-12-29T19:50:00Z#3a1e11",
-  "2026-12-29T21:20:00Z#9544a0"
+  "2026-12-29T21:20:00Z#9544a0",
+  "2026-12-29T22:30:00Z#1cc050"
  ],
  "notes": [
   {
