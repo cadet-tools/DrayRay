@@ -38,6 +38,10 @@ The main part of DRYRAY is training. The education section is kept, but it is no
 
 > Training mode has been tested with a simulated camera, but not yet with real equipment. Do not use the points for competitions yet.
 
+## Guide
+
+**Guide** is first in the menu. “First look” opens five places in the app and highlights each one: **Next**, **Back** or **Close**. Completed steps are kept in this browser, so you can **Continue** or **Repeat**. The guide changes nothing in results or lessons. Steps for the other topics are in development; their sections can be opened.
+
 ## Safety
 
 - Use only a training laser of a known, eye-safe class.

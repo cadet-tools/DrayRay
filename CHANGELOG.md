@@ -2,6 +2,10 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
+## [0.73.0] – 2026-12-29
+
+- Jauns „Ceļvedis” (izvēlnē pirmais): 7 tēmas, kopējais un tēmas progress šajā pārlūkā. „Pirmā iepazīšanās” atver 5 vietas programmā un izceļ elementu; var turpināt, atkārtot un aizvērt. Pārējo tēmu soļi ir izstrādē.
+
 ## [0.72.0] – 2026-12-29
 
 - Vadītāja nodarbībā ir pieejami visi vingrinājumi, dueļi un spēles. Dalībnieki ir tie, kas ir pozīcijās; pēc vingrinājuma sērija rindā ir ieskaitīta, rezultāts ar vārdu saglabājas vēsturē un nonāk rezultātu tablo.

@@ -13,7 +13,8 @@ Lapa ir projekta vadības centrs: paralēlie darbi, rinda uz testa vidi, aprobā
 | `main` un publiskā vide | 0.49.3: 0.49.2 funkcijas ar īstu kameru (Jānis 28.12.) |
 | Testa vide | **0.71.0** (izvietota 29.12. 11:29 pēc Rīgas laika, pilnās pārbaudes zaļas), zars `claude/project-thread-r9jpnf`, [PR 34](https://github.com/cadet-tools/DrayRay/pull/34) (melnraksts), gaida Jāņa aprobāciju. Kas tajā ir: [CHANGELOG](../CHANGELOG.md) |
 | Zarā `pm6k14` | Studio scenāriju bibliotēka (ST 1. solis) |
-| Nākamie darbi | F01–F10 ([uzdevums](uzdevumi/14_rezimi_un_8_pozicijas.md)) nodošana un aprobācija; 0.72.0 (vingrinājumi vadītāja nodarbībā, zarā `km70vw`, testa vidē vēl nav); [Studio ST01–ST16](uzdevumi/07_studio.md); ceļvedis pēc lielo izmaiņu apvienošanas |
+| Nākamie darbi | F01–F10 ([uzdevums](uzdevumi/14_rezimi_un_8_pozicijas.md)) nodošana un aprobācija; 0.72.0 (vingrinājumi vadītāja nodarbībā, zarā `km70vw`, testa vidē vēl nav); [Studio ST01–ST16](uzdevumi/07_studio.md); ceļveža 2. solis (pārējās tēmas) pēc Jāņa pārbaudes |
+| Zarā `9p6pwo` | 0.73.0: ceļveža 1. solis (`app/src/tour/`, `tests/audits/celvedis.cjs`), uz 0.72.0; testa vidē likt tikai ar Jāņa atļauju |
 | Vēlāk | trāpījumu īsa saglabāšana telefonā; darbs bez interneta (`mwjxn4-03f`) |
 | Aprobācija | tikai [DRYRAY CONTROL](https://dryray-control.cadet-latvia.workers.dev); atsevišķus dokumentus neveido |
 | Pārbaudes | viss jaunais pārbaudīts tikai ar imitāciju |

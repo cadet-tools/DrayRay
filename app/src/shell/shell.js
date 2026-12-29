@@ -1,5 +1,5 @@
 // Kopējā apvalka vadība: adreses (#/lapa), sānu izvēlne, profila izvēlne un BOOT animācija.
-import { el } from '../dom.js';
+import { el, icon } from '../dom.js';
 import { put } from '../i18n.js';
 import { h, link } from './dom.js';
 import { currentUser } from '../account/auth.js';
@@ -68,7 +68,11 @@ export function renderNav(next = role) {
   const group = (key, list) => { const title = h('h3'); put(title, key); return [title, h('ul', {}, ...list.map(item))]; };
   const [key, list] = MENU[role];
   const account = currentUser() ? 'menu.signedIn' : 'menu.noAccount';
-  el('navList').replaceChildren(...group(key, list), ...group('menu.groupStudio', [['studio', 'menu.targets', 'menu.targetsSub']]), ...group('menu.groupProgram', program(role)));
+  // Ceļvedis ir pirmais abās vidēs, ar savu ikonu.
+  const tour = item(['celvedis', 'nav.celvedis', 'menu.guideSub']);
+  tour.firstChild.insertAdjacentHTML('afterbegin', icon('guide'));
+  tour.firstChild.classList.add('nav-guide');
+  el('navList').replaceChildren(h('ul', {}, tour), ...group(key, list), ...group('menu.groupStudio', [['studio', 'menu.targets', 'menu.targetsSub']]), ...group('menu.groupProgram', program(role)));
   for (const [id, k] of [['roleName', 'who.' + role], ['navRole', 'who.' + role], ['roleSub', account], ['navRoleSub', account]]) put(el(id), k);
 }
 

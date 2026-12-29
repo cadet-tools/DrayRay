@@ -3,6 +3,7 @@
 // Saite tekstā: [nosaukums](#/lapa) vai [nosaukums](https://adrese).
 export default {
   lv: [
+    ['p', 'Programmu soli pa solim parāda [Ceļvedis](#/celvedis); tas ir pirmais izvēlnē.'],
     ['h2', 'Drošība'],
     ['ul', ['Lieto tikai treniņa lāzeru ar zināmu, acīm drošu klasi.', 'Nekad nevērs lāzeru pret cilvēkiem, dzīvniekiem, spoguļiem vai spīdīgām virsmām.', 'IR lāzera stars nav redzams, tāpēc rīkojies īpaši uzmanīgi.', 'Pārliecinies, ka ierocis neizmanto īstu munīciju.']],
     ['h2', 'Kas vajadzīgs'],
@@ -34,6 +35,7 @@ export default {
     ['p', 'Biežākās problēmas un risinājumi ir sadaļā [Atbalsts](#/atbalsts).']
   ],
   en: [
+    ['p', 'The [Guide](#/celvedis), first in the menu, shows the app step by step.'],
     ['h2', 'Safety'],
     ['ul', ['Use only a training laser of a known, eye-safe class.', 'Never point the laser at people, animals, mirrors or shiny surfaces.', 'An IR laser beam is invisible, so take extra care.', 'Make sure the weapon uses no live ammunition.']],
     ['h2', 'What you need'],

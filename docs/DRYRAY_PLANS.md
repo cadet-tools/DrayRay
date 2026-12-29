@@ -540,9 +540,9 @@ Stāvoklis **2026-12-28**. „Zarā” nozīmē: kods ir GitHub zarā, publiskaj
 
 | Jāņa prasība (saīsināti) | Stāvoklis |
 |---|---|
-| Ceļvedis, kas māca lietot programmu: 7 tēmas, programma pati atver sadaļu un izceļ elementu, progress saglabājas, var turpināt un atkārtot, demonstrācijas dati nošķirti no īstajiem; atsevišķi no Apmācības, „?”, Studio un CONTROL | Apstiprināts otrais makets (29.12.2026.), nav uzbūvēts |
-| Ikona galvenajā izvēlnē, sadaļas ceļvedis no pašas sadaļas, kopējais progress, ritināšana telefonā, „Jaunums” pēc atjauninājuma | Apstiprināts, nav uzbūvēts |
-| Būvēt divos soļos pēc lielo izmaiņu apvienošanas: vispirms sākuma ekrāns un „Pirmā iepazīšanās”, pēc Jāņa pārbaudes pārējais | Gaida lielo izmaiņu apvienošanu |
+| Ceļvedis, kas māca lietot programmu: 7 tēmas, programma pati atver sadaļu un izceļ elementu, progress saglabājas, var turpināt un atkārtot, demonstrācijas dati nošķirti no īstajiem; atsevišķi no Apmācības, „?”, Studio un CONTROL | Apstiprināts otrais makets (29.12.2026.). 0.73.0 zarā: sākuma ekrāns un „Pirmā iepazīšanās”; pārējo 6 tēmu soļi nav uzbūvēti |
+| Ikona galvenajā izvēlnē, sadaļas ceļvedis no pašas sadaļas, kopējais progress, ritināšana telefonā, „Jaunums” pēc atjauninājuma | 0.73.0 zarā: izvēlnes ikona, kopējais progress, ritināšana; sadaļas ceļvedis un „Jaunums” nāk ar otro soli |
+| Būvēt divos soļos pēc lielo izmaiņu apvienošanas: vispirms sākuma ekrāns un „Pirmā iepazīšanās”, pēc Jāņa pārbaudes pārējais | 1. solis uzbūvēts 0.73.0 (zars claude/project-thread-9p6pwo), pārbaudīts ar imitāciju, nav testa vidē |
 
 ### 29.12.2026. · aprobācija, CONTROL un dokumentu kārtība
 

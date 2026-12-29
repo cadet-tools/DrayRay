@@ -276,6 +276,10 @@ Plāksnes uz sienas vai monitorā, ko trāpot tās pagriežas. Vajag sarkanu lā
 
 Programmas logam jāpaliek redzamam. **Glancēts ekrāns atstaro staru kā spogulis:** novieto to tā, lai stars neatlec pret cilvēkiem.
 
+## Ceļvedis
+
+Izvēlnē pirmais ir **Ceļvedis**. „Pirmā iepazīšanās” piecos soļos pati atver sadaļas un izceļ vajadzīgo vietu; spied **Tālāk**, **Atpakaļ** vai **Aizvērt**. Izietie soļi saglabājas šajā pārlūkā, tāpēc var **Turpināt** vai **Atkārtot**. Ceļvedis neko nemaina rezultātos un nodarbībās. Pārējo tēmu soļi ir izstrādē; to sadaļas var atvērt.
+
 ## Ja kaut kas nestrādā
 
 | Ko redzi | Ko darīt |

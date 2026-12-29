@@ -17,6 +17,7 @@ import { studioView } from '../studio/view.js';
 import '../studio/dialog.js';
 import { targetsView } from '../flow/targets.js';
 import { projectorView } from '../projector/control.js';
+import { tourView } from '../tour/view.js';
 
 const TEXT_PAGES = {
   instrukcija: () => GUIDE,
@@ -32,7 +33,7 @@ const TEXT_PAGES = {
 // Valodas maiņa lapu pārzīmē; apmācība paliek tajā pašā solī.
 let course = null;
 const coursePage = () => { course ||= courseView(); queueMicrotask(() => course.resume()); return [course]; };
-const APP_PAGES = { apmaciba: coursePage, progress: () => historyView(false), rezultati: () => historyView(true), savienot: connectView, studio: studioView, merki: targetsView, projektors: projectorView };
+const APP_PAGES = { apmaciba: coursePage, progress: () => historyView(false), rezultati: () => historyView(true), savienot: connectView, studio: studioView, merki: targetsView, projektors: projectorView, celvedis: tourView };
 
 export const PAGE_ROUTES = [...Object.keys(TEXT_PAGES), ...Object.keys(VIEWS), ...Object.keys(APP_PAGES)];
 

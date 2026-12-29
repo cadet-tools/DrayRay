@@ -44,6 +44,7 @@ const JOBS = [
   { cmd: `aprobacija.cjs ${PORT}`, limit: 420000 },
   { cmd: `apkart.cjs ${PORT}` },
   { cmd: `paligs.cjs ${PORT}` },
+  { cmd: `celvedis.cjs ${PORT}` },
   { cmd: 'drilli-logika.mjs' },
   ...group('drilli.cjs', ['grupesana', 'ieskaite', 'laiks', 'atrums', 'signals', 'izvele', 'seciba', 'precizitate', 'priekslaicigs', 'atrums2', 'reakcija', 'secibaduelis', 'izslegsana', 'neizskirts', 'vieta', 'laiksignals', 'serija', 'duelis101', 'zonas', 'kvalifikacija', 'apli', 'siluetuduelis', 'kilnieks', 'kilniekaduelis', 'galva', 'figuras', 'apluseciba', 'sektori', 'duelis301', 'lapas', 'telefons', 'vaditajs', 'nodarbibasDuelis', 'nodarbibasKartas', 'nodarbibasMerki', 'valodas']),
   { cmd: `projektors.cjs ${PORT}` },
