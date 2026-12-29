@@ -527,3 +527,9 @@ Stāvoklis **2026-12-28**. „Zarā” nozīmē: kods ir GitHub zarā, publiskaj
 | „Pievienot kameru” arī uz lielā laukuma | Uzbūvēts 0.62.0, pārbaudīts ar imitāciju |
 | Vismaz 10 logus var salikt | Uzbūvēts 0.62.0 (līdz 12 logiem, katram sava kamera); daudzas īstas kameras reizē nav pārbaudītas |
 | Laist 0.62.0 testa vidē | Jāņa apstiprināts 28.12.2026. |
+
+### 29.12.2026. · Studio kā scenāriju un konfigurāciju vide (ST01–ST16)
+
+| Jāņa prasība (saīsināti) | Stāvoklis |
+|---|---|
+| Studio abos režīmos: saglabāti scenāriji un konfigurācijas, gatavie un savi, priekšskatījums, imports un eksports; neko nezaudēt un nedublēt | Klasificēts un sakārtots pa soļiem [Studio uzdevumā](uzdevumi/07_studio.md); 1. solis tiek būvēts |
