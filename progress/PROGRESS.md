@@ -1,16 +1,16 @@
 # DRYRAY progress un plāns
 
-Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-29T06:06:00Z.
+Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-29T06:08:00Z.
 
 Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.65.0 (tveršanas lauka atskaite un 0.64.0 kameras; gaida tavu pārbaudi). Izvietošanā: nekas.
 
 ## Progress pēc prasību skaita
 
-- Uzbūvēts: 74/112 (66%), kods vai darbs ir gatavs
-- Automātiski pārbaudīts: 65/103 (63%), ar imitētu kameru
-- Testa vidē: 52/95 (55%), ir vai ir bijis testa vidē
-- Praktiski aprobēts: 9/103 (9%), Jānis, ar īstām ierīcēm
-- Publicēts: 30/102 (29%), programma izvietota publiskajā vidē
+- Uzbūvēts: 77/117 (66%), kods vai darbs ir gatavs
+- Automātiski pārbaudīts: 65/108 (60%), ar imitētu kameru
+- Testa vidē: 52/100 (52%), ir vai ir bijis testa vidē
+- Praktiski aprobēts: 9/108 (8%), Jānis, ar īstām ierīcēm
+- Publicēts: 30/107 (28%), programma izvietota publiskajā vidē
 
 Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. Tas nav darba stundu vai termiņa mērs.
 
@@ -309,8 +309,13 @@ Pašlaik nekas.
 - 06-06 [Gaida Jāņa aprobāciju] Līdz 12 mērķiem katrai personai, ar atšķirīgiem stūru kodiem · Claude · 0.62.0 · 12-28 · Testa vidē 0.61.0; pārbaudīts tikai ar imitāciju · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
 - 06-07 [Gaida uz testa vidi] Poga, kas izvēlēto kameru izliek lielajā logā; lielais laukums sadalās pa kamerām un vienā logā var redzēt abus mērķus · Claude · 0.62.0 · 12-28 · Automātiski pārbaudītas saistītās grupas, ne pilnais komplekts; testa vidē nav · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - 06-08 [Gaida uz testa vidi] Maināms paneļu platums ar rokturi (kā RouteMaster) · Claude · 0.62.0 · 12-28 · Automātiski pārbaudītas saistītās grupas, ne pilnais komplekts; testa vidē nav · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
-- 06-09 [Gaida izstrādi] Dalībnieka loga pogas izkārtot pa visu platumu (vispirms makets) · Claude · 2026-12-29 · Tava piezīme par 0.64.0; makets nosūtīts, gaida tavu atbildi; vēl nav būvēts · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
-- 06-10 [Gaida izstrādi] Panelī „Mērķis un kamera” mērķu pogas 1–12 nav saspiestas vienā rindā un 10–12 nelūzt (vispirms makets) · Claude · 2026-12-29 · Tava piezīme par 0.64.0; makets nosūtīts, gaida tavu atbildi; vēl nav būvēts · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- 06-09 [Notiek automātiskās pārbaudes] Dalībnieka loga pogas izkārtot pa visu platumu (vispirms makets) · Claude · 0.66.0 · 2026-12-29 · Būvēts 0.66.0; CI notiek, testa vidē vēl nav · Uzbūvēts: jā; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- 06-10 [Notiek automātiskās pārbaudes] Panelī „Mērķis un kamera” mērķu pogas 1–12 nav saspiestas vienā rindā un 10–12 nelūzt (vispirms makets) · Claude · 0.66.0 · 2026-12-29 · Būvēts 0.66.0; CI notiek, testa vidē vēl nav · Uzbūvēts: jā; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- 06-11 [Notiek automātiskās pārbaudes] Mērķis nav rezervēts un pārliekams uz citu logu · Claude · 0.66.0 · 2026-12-29 · Testa vidē vēl nav · Uzbūvēts: jā; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- 06-12 [Gaida izstrādi] Kameras veida izvēle katrai kamerai · Claude · 0.67.0 · 2026-12-29 · Vēl nav sākts · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- 06-13 [Gaida izstrādi] Telefona priekšējās vai aizmugurējās kameras izvēle · Claude · 0.67.0 · 2026-12-29 · Vēl nav sākts · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- 06-14 [Gaida izstrādi] Vairākas kameras ar vairākiem mērķiem katrā (papildu iespēja) · Claude · 0.67.0 · 2026-12-29 · Vēl nav sākts · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- 06-15 [Gaida izstrādi] Vadītājs var noņemt dalībnieku no pozīcijas · Claude · 0.67.0 · 2026-12-29 · Vēl nav sākts · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 
 ## 07 · DRYRAY Studio
 
@@ -382,6 +387,7 @@ Pašlaik nekas.
 
 ## Versiju vēsture
 
+- 0.66.0 · 2026-12-29 · Loga pogas ar nosaukumiem šaurā logā, mērķu pogas 4 rindā, platāki paneļi, mērķis pārliekams uz citu logu · Claude · commit b4a7c62 · https://github.com/cadet-tools/DrayRay/pull/40 · pārbaudes: CI notiek (imitācija) · Zarā, nav testa vidē · aprobācija: Nav pierakstīta · nav publicēta
 - 0.65.0 · 2026-12-29 · Tveršanas lauks pēc atskaites, kad blakus mērķi neredz · Claude · commit a3db373 · https://github.com/cadet-tools/DrayRay/pull/34 · pārbaudes: GitHub pilnais komplekts izturēts (imitācija) · Testa vidē · aprobācija: Nav pārbaudīts · nav publicēta
 - 0.64.0 · 2026-12-29 · Vairākas kameras vienam dalībniekam vadītāja nodarbībā · Claude · commit afa4751 · https://github.com/cadet-tools/DrayRay/pull/40 · pārbaudes: GitHub pilnais komplekts izturēts (imitētas kameras) · Testa vidē iekļauta 0.65.0 · aprobācija: Nav pārbaudīts · nav publicēta
 - 0.62.1 · 2026-12-29 · Vadītāja logos dalībnieka vārds nav apgriezts · Claude · commit ce565f6 · https://github.com/cadet-tools/DrayRay/pull/40 · pārbaudes: Īsā pārbaude izturēta [sikums] · Testa vidē iekļauta 0.64.0 · aprobācija: Pārbaudāms 0.64.0 aprobācijā (1. punkts) · nav publicēta
@@ -476,6 +482,7 @@ Pašlaik nekas.
 
 ## Kas noticis
 
+- 2026-12-29: 0.66.0 zarā (CI notiek); 0.67.0 pierakstītas jaunas prasības par kamerām un dalībnieka noņemšanu
 - 2026-12-29: Testa vidē 0.65.0 (tveršanas lauka atskaite, iekļauta 0.64.0)
 - 2026-12-29: 0.64.0 piezīmes: loga pogas pa visu platumu un mērķu pogu izkārtojums panelī; maketi gaida tavu atbildi
 - 2026-12-29: Testa vidē 0.62.1 un 0.64.0 (vairākas kameras vadītāja nodarbībā); 0.64.0 aprobācijas uzskaite ar 8 punktiem
