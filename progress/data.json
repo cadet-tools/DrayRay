@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T09:50:00Z",
+ "updated": "2026-12-29T13:55:00Z",
  "versions": {
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
@@ -1347,19 +1347,27 @@
      ]
     },
     {
-     "s": "todo",
+     "s": "doing",
      "t": "Vingrinājumi vadītāja nodarbībā",
      "d": "12-25",
      "id": "05-06",
-     "st": "planned",
-     "facts": {},
+     "st": "testing",
+     "facts": {
+      "built": true,
+      "auto": true
+     },
      "agent": "Claude",
      "history": [
       [
        "2026-12-28T14:40:44Z",
        "planned"
+      ],
+      [
+       "2026-12-29T13:55:00Z",
+       "testing"
       ]
-     ]
+     ],
+     "ver": "0.72.0"
     },
     {
      "s": "ok",
@@ -1895,7 +1903,7 @@
      },
      "na": [],
      "agent": "Claude",
-     "ver": "0.71.0",
+     "ver": "0.72.0",
      "history": [
       [
        "2026-12-29T08:00:00Z",
@@ -1916,17 +1924,25 @@
      "id": "06-21",
      "t": "Vingrinājumi arī vadītāja nodarbībā (pēc 0.72.0, atsevišķs solis)",
      "d": "2026-12-29",
-     "st": "planned",
-     "facts": {},
+     "st": "testing",
+     "facts": {
+      "built": true,
+      "auto": true
+     },
      "na": [],
      "agent": "Claude",
      "history": [
       [
        "2026-12-29T08:10:00Z",
        "planned"
+      ],
+      [
+       "2026-12-29T13:55:00Z",
+       "testing"
       ]
      ],
-     "s": "todo"
+     "s": "doing",
+     "ver": "0.72.0"
     }
    ],
    "link": "https://github.com/cadet-tools/drayray/blob/claude/project-thread-r9jpnf/docs/uzdevumi/06_trases.md"
@@ -3457,6 +3473,10 @@
  "log": [
   [
    "2026-12-29",
+   "0.72.0 uzbūvēta zarā (imitācija), nav testa vidē"
+  ],
+  [
+   "2026-12-29",
    "Testa vidē 0.71.0"
   ],
   [
@@ -3739,12 +3759,12 @@
    "agent": "Claude",
    "branch": "claude/project-thread-km70vw",
    "pr": "https://github.com/cadet-tools/DrayRay/pull/40",
-   "ver": "0.71.0",
+   "ver": "0.72.0",
    "started": "2026-12-29",
-   "last": "2026-12-29T09:29:00Z",
+   "last": "2026-12-29T13:55:00Z",
    "status": "doing",
    "blockers": "",
-   "resume": "https://claude.ai/artifact/QjLXxy77Y9NJph9yNXBPB9",
+   "resume": "https://claude.ai/artifact/QjLXxy77Y9NJph9yNXBPB9 | Kad 0.72.0 testa vidē, ielikt aprobācijā: 1) nodarbībā vingrinājums ar diviem dalībniekiem, rezultāts ar vārdiem vēsturē un tablo; 2) rindā sērija ieskaitīta, „Atpakaļ pie pozīcijām” atbrīvo un aicina nākamos; 3) duelis starp divām pozīcijām; 4) vingrinājums ar 3 mērķiem katra logā; 5) zonu lapa: telefonā tā pati lapa; 6) dalībnieks atvienojas kārtas laikā, kārta apstājas",
    "items": [
     "06-20"
    ]
@@ -5498,6 +5518,19 @@
  ],
  "releases": [
   {
+   "v": "0.72.0",
+   "date": "2026-12-29",
+   "summary": "Vingrinājumi, dueļi un spēles vadītāja nodarbībā",
+   "agent": "Claude",
+   "commit": "c8a5dcf",
+   "pr": "https://github.com/cadet-tools/DrayRay/pull/40",
+   "checks": "Automātiski pārbaudīta (imitācija)",
+   "env": "Zarā, nav testa vidē",
+   "approbation": "Nav pierakstīta",
+   "published": false,
+   "table": ""
+  },
+  {
    "v": "0.71.0",
    "date": "2026-12-29",
    "summary": "Rezultāti pa mērķiem, 5–8 pozīcijas, dažādas kameras, papildu kamera ar diviem mērķiem, telefona kameras izvēle",
@@ -6741,7 +6774,8 @@
   "2026-12-29T09:20:00Z#4f9149",
   "2026-12-29T09:30:00Z#36a570",
   "2026-12-29T09:40:00Z#3c592c",
-  "2026-12-29T09:50:00Z#c3b9d2"
+  "2026-12-29T09:50:00Z#c3b9d2",
+  "2026-12-29T13:55:00Z#be755d"
  ],
  "notes": [
   {
@@ -7358,7 +7392,7 @@
    "g": "Vingrinājumi, projektors un Studio",
    "t": "Vingrinājumi arī vadītāja nodarbībā",
    "st": "open",
-   "e": "Prasīts; 0.57.0 vadītāja nodarbībā vingrinājumu nav; apstiprināts darīt pēc 0.72.0 (29.12.)"
+   "e": "Uzbūvēts 0.72.0 zarā, vēl nav testa vidē"
   },
   {
    "id": "PZ-078",

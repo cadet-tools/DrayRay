@@ -1,13 +1,13 @@
 # DRYRAY progress un plāns
 
-Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-29T09:50:00Z.
+Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-29T13:55:00Z.
 
 Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.71.0 (rezultāti pa mērķiem, 8 pozīcijas, kameras, Studio scenāriji; gaida tavu pārbaudi). Izvietošanā: nekas.
 
 ## Progress pēc prasību skaita
 
-- Uzbūvēts: 90/129 (70%), kods vai darbs ir gatavs
-- Automātiski pārbaudīts: 81/120 (68%), ar imitētu kameru
+- Uzbūvēts: 92/129 (71%), kods vai darbs ir gatavs
+- Automātiski pārbaudīts: 83/120 (69%), ar imitētu kameru
 - Testa vidē: 67/111 (60%), ir vai ir bijis testa vidē
 - Praktiski aprobēts: 9/120 (8%), Jānis, ar īstām ierīcēm
 - Publicēts: 30/118 (25%), programma izvietota publiskajā vidē
@@ -52,7 +52,7 @@ Pašlaik nekas.
 
 ## Paralēlie darbi
 
-- W13 · Režīmu sakārtošana F01–F10 · Kopīgas funkcijas režīmos, rezultāti pa mērķiem · posms 06 · Claude · zars claude/project-thread-km70vw · https://github.com/cadet-tools/DrayRay/pull/40 · versija 0.71.0 · sākts 2026-12-29 · pēdējā darbība 2026-12-29T09:29:00Z · Izstrādē · jāturpina no: https://claude.ai/artifact/QjLXxy77Y9NJph9yNXBPB9
+- W13 · Režīmu sakārtošana F01–F10 · Kopīgas funkcijas režīmos, rezultāti pa mērķiem · posms 06 · Claude · zars claude/project-thread-km70vw · https://github.com/cadet-tools/DrayRay/pull/40 · versija 0.72.0 · sākts 2026-12-29 · pēdējā darbība 2026-12-29T13:55:00Z · Izstrādē · jāturpina no: https://claude.ai/artifact/QjLXxy77Y9NJph9yNXBPB9 | Kad 0.72.0 testa vidē, ielikt aprobācijā: 1) nodarbībā vingrinājums ar diviem dalībniekiem, rezultāts ar vārdiem vēsturē un tablo; 2) rindā sērija ieskaitīta, „Atpakaļ pie pozīcijām” atbrīvo un aicina nākamos; 3) duelis starp divām pozīcijām; 4) vingrinājums ar 3 mērķiem katra logā; 5) zonu lapa: telefonā tā pati lapa; 6) dalībnieks atvienojas kārtas laikā, kārta apstājas
 - W12 · DRYRAY CONTROL C01–C11 · Novērst atlikušās paneļa nepilnības · posms K · Claude · zars claude/project-thread-v2vjrk · versija CONTROL 1.1.0 · sākts 2026-12-28 · pēdējā darbība 2026-12-28T18:46:00Z · Gaida Jāņa aprobāciju · Gaida tavu pārbaudi
 - W1 · Tveršana un apvienotā testa versija · Trāpījumi ap mērķi, tuvināšana, lāzera krāsas; visu gaidošo apvienot · posms T · Claude · zars claude/project-thread-r9jpnf · https://github.com/cadet-tools/DrayRay/pull/34 · versija 0.69.0 · sākts 2026-12-27 · pēdējā darbība 2026-12-29T08:23:00Z · Gaida Jāņa aprobāciju · Gaida tavu pārbaudi
 - W2 · Progresa un plāna lapa · Viens pārskats Jānim un aģentiem · posms K · Claude · zars claude/project-thread-v2vjrk · versija – · sākts 2026-12-28 · pēdējā darbība 2026-12-28T16:27:05Z · Gaida Jāņa aprobāciju
@@ -326,7 +326,7 @@ Pašlaik nekas.
 - PZ-074 · 12-25 · Rezultāti · Uzspiežot uz mērķa pēc šāvieniem, to var palielināt · izdarīts · 0.45.0, publicēts
 - PZ-075 · 12-25 · Vingrinājumi, projektors un Studio · Vairāk vingrinājumu: taktiskie ar laiku un signālu, precizitāte, dueļi; arī individuāli · izdarīts · 0.57.0 testa vidē; gaida tavu aprobāciju
 - PZ-076 · 12-25 · Vingrinājumi, projektors un Studio · Jauni mērķi: silueti un citi pēc paraugiem, pa 4 komplektā ar logo, bibliotēka ar druku, kontroles lapas · izdarīts · 0.57.0 testa vidē; druka uz papīra nav pārbaudīta
-- PZ-077 · 12-25 · Vingrinājumi, projektors un Studio · Vingrinājumi arī vadītāja nodarbībā · vēl nav izdarīts · Prasīts; 0.57.0 vadītāja nodarbībā vingrinājumu nav; apstiprināts darīt pēc 0.72.0 (29.12.)
+- PZ-077 · 12-25 · Vingrinājumi, projektors un Studio · Vingrinājumi arī vadītāja nodarbībā · vēl nav izdarīts · Uzbūvēts 0.72.0 zarā, vēl nav testa vidē
 - PZ-078 · 12-25 · Vingrinājumi, projektors un Studio · Projektora mērķis jaunā logā, rezultātus rādīt dalībniekiem · izdarīts · 0.59.0 testa vidē; tu pārbaudīji, ka darbojas
 - PZ-079 · 12-25 · Vingrinājumi, projektors un Studio · Kalibrācija bez stūra kodiem, ar sākuma ekrānu un pārbaudi stūros un centrā; logo un BOOT · izdarīts · 0.59.0 testa vidē; tu pārbaudīji kalibrāciju, var vajadzēt uzlabot
 - PZ-080 · 12-25 · Vingrinājumi, projektors un Studio · Darbība arī uz glancēta monitora ekrāna · nav zināms · Nav pārbaudīts ar īstu lāzeru
@@ -594,7 +594,7 @@ Pašlaik nekas.
 - 05-03 [Gaida Jāņa aprobāciju] Jauni mērķi: silueti, ķīlnieks, galva, figūras ar cipariem, punkti 1–10, sektoru disks, vadības lapa · Claude · 0.57.0 · 12-25 · Testa vidē 0.61.0; pārbaudīts tikai ar imitāciju · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
 - 05-04 [Gaida Jāņa aprobāciju] Mērķu bibliotēka, komplekti pa 4 ar logo, drukāšana pēc vingrinājuma · Claude · 0.57.0 · 12-25 · Testa vidē 0.61.0; pārbaudīts tikai ar imitāciju · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
 - 05-05 [Gaida Jāņa aprobāciju] Vingrinājumi arī individuālajā profilā · Claude · 0.57.0 · 12-25 · Testa vidē 0.61.0; pārbaudīts tikai ar imitāciju · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
-- 05-06 [Plānots] Vingrinājumi vadītāja nodarbībā · Claude · 12-25 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- 05-06 [Notiek automātiskās pārbaudes] Vingrinājumi vadītāja nodarbībā · Claude · 0.72.0 · 12-25 · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - 05-07 [Jānis apstiprināja] Projektora mērķis (duelējošais koks) jaunā logā, kalibrācija bez stūra kodiem · Claude · 0.59.0 · 12-25 · Provizoriski darbojas (tava pārbaude 28.12.); iespējami vēlāki uzlabojumi · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: jā; Publicēts: nē
 - 05-08 [Plānots] Citas projektora spēles: krītoši un kustīgi mērķi, ātrums, izsekošana, virtuāla šautuve · Claude · 12-25 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 
@@ -619,8 +619,8 @@ Pašlaik nekas.
 - 06-17 [Gaida Jāņa aprobāciju] Loga izmēru rokturi vadītāja logos · Claude · 0.67.0 · 2026-12-29 · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
 - 06-18 [Gaida Jāņa aprobāciju] Līdz 8 vienlaicīgām pozīcijām (F09, Studio ST15; apstiprināts 29.12.) · Claude · 0.71.0 · 2026-12-29 · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
 - 06-19 [Gaida Jāņa aprobāciju] Kontroles lapa dalībnieka logā: pārvietojams lodziņš, visos scenārijos, vairākas lapas (universāla vai vienam dalībniekam), tveršana ap mērķi to apiet · Claude · 0.69.0 · 2026-12-29 · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
-- 06-20 [Izstrādē] F01–F10: režīmu sakārtošana, rezultāti pa mērķiem (plāns: https://claude.ai/artifact/QjLXxy77Y9NJph9yNXBPB9) · Claude · 0.71.0 · 2026-12-29 · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
-- 06-21 [Plānots] Vingrinājumi arī vadītāja nodarbībā (pēc 0.72.0, atsevišķs solis) · Claude · 2026-12-29 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- 06-20 [Izstrādē] F01–F10: režīmu sakārtošana, rezultāti pa mērķiem (plāns: https://claude.ai/artifact/QjLXxy77Y9NJph9yNXBPB9) · Claude · 0.72.0 · 2026-12-29 · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- 06-21 [Notiek automātiskās pārbaudes] Vingrinājumi arī vadītāja nodarbībā (pēc 0.72.0, atsevišķs solis) · Claude · 0.72.0 · 2026-12-29 · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 
 ## 07 · DRYRAY Studio
 
@@ -728,6 +728,7 @@ Pašlaik nekas.
 
 ## Versiju vēsture
 
+- 0.72.0 · 2026-12-29 · Vingrinājumi, dueļi un spēles vadītāja nodarbībā · Claude · commit c8a5dcf · https://github.com/cadet-tools/DrayRay/pull/40 · pārbaudes: Automātiski pārbaudīta (imitācija) · Zarā, nav testa vidē · aprobācija: Nav pierakstīta · nav publicēta
 - 0.71.0 · 2026-12-29 · Rezultāti pa mērķiem, 5–8 pozīcijas, dažādas kameras, papildu kamera ar diviem mērķiem, telefona kameras izvēle · Claude · commit 2ed9a12 · https://github.com/cadet-tools/DrayRay/pull/34 · pārbaudes: GitHub pilnais komplekts izturēts (imitācija) · Testa vidē · aprobācija: Nav pārbaudīts · nav publicēta
 - 0.69.0 · 2026-12-29 · Vadības lapas lodziņš dalībnieka logā; vairākas lapas ar darbības apgabalu · Claude · commit 571b378 · https://github.com/cadet-tools/DrayRay/pull/34 · pārbaudes: GitHub pilnais komplekts izturēts (imitācija) · Testa vidē (kopā ar 0.69.0) · aprobācija: Nav pārbaudīts · nav publicēta
 - 0.67.1 · 2026-12-29 · Trāpījums pa vadības lapu neskaitās; tveršanas lauks to apiet · Claude · commit f987b12 · https://github.com/cadet-tools/DrayRay/pull/34 · pārbaudes: GitHub pilnais komplekts izturēts (imitācija) · Testa vidē (kopā ar 0.69.0) · aprobācija: Nav pārbaudīts · nav publicēta
@@ -829,6 +830,7 @@ Pašlaik nekas.
 
 ## Kas noticis
 
+- 2026-12-29: 0.72.0 uzbūvēta zarā (imitācija), nav testa vidē
 - 2026-12-29: Testa vidē 0.71.0
 - 2026-12-29: Pierakstīti NA23–NA27 nākotnes priekšlikumi (izstrāde nav apstiprināta)
 - 2026-12-29: Pierakstīti 22 nākotnes priekšlikumi NA01–NA22 (izstrāde nav apstiprināta)
