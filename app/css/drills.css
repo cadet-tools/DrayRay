@@ -1,6 +1,6 @@
 /* Vingrinājumu un dueļu ekrāns (posms 05): norises josla virs dalībnieku logiem un rezultāts. */
 #app[data-drill]{grid-template:"bar" auto "status" auto "drill" auto "grid" minmax(0,1fr) / minmax(0,1fr)}
-#app[data-drill].with-drawer{grid-template:"bar bar" auto "status drawer" auto "drill drawer" auto "grid drawer" minmax(0,1fr) / minmax(0,1fr) 340px}
+#app[data-drill].with-drawer{grid-template:"bar bar" auto "status drawer" auto "drill drawer" auto "grid drawer" minmax(0,1fr) / minmax(0,1fr) 400px}
 .drill-bar,.drill-sheet{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin:8px 0}
 .drill-sheet p{margin:0}
 .drill-result{grid-area:drill}

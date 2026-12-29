@@ -268,8 +268,8 @@ div.ex-card.selected{border:3px solid var(--ink)}
 
 /* Panelis blakus tikai platā ekrānā; šaurākā tas ir virs satura (app.css). */
 @media (min-width:1101px){
-  #app.with-drawer{grid-template:"bar bar" auto "status drawer" auto "grid drawer" minmax(0,1fr) "ctl drawer" auto / minmax(0,1fr) 340px}
-  #app[data-view=start].with-drawer{grid-template:"bar bar bar" auto "grid side drawer" minmax(0,1fr) "status side drawer" auto / minmax(0,1fr) minmax(250px,.7fr) 340px}
+  #app.with-drawer{grid-template:"bar bar" auto "status drawer" auto "grid drawer" minmax(0,1fr) "ctl drawer" auto / minmax(0,1fr) 400px}
+  #app[data-view=start].with-drawer{grid-template:"bar bar bar" auto "grid side drawer" minmax(0,1fr) "status side drawer" auto / minmax(0,1fr) minmax(250px,.7fr) 400px}
 }
 @media (min-width:901px){#app[data-view=group] .global-controls{grid-template-columns:1.2fr 1fr 2fr 1fr}}
 @media (max-width:1100px){#app.with-drawer{grid-template:"bar" auto "status" auto "grid" minmax(0,1fr) "ctl" auto / minmax(0,1fr)}}
@@ -292,7 +292,7 @@ div.ex-card.selected{border:3px solid var(--ink)}
   #app[data-view=train][data-feed=camera]{grid-template-columns:minmax(0,1fr) minmax(320px,480px)}
   #app[data-view=train][data-feed=graphic] #trainView,#app[data-view=result] #resultView{grid-template-columns:minmax(0,1fr) minmax(320px,560px)}
 }
-@media (min-width:1101px){#app[data-view=start].with-drawer{grid-template-columns:minmax(0,1fr) minmax(250px,420px) 340px}}
+@media (min-width:1101px){#app[data-view=start].with-drawer{grid-template-columns:minmax(0,1fr) minmax(250px,420px) 400px}}
 
 /* ---------- Šauri un stāvi ekrāni ---------- */
 @media (max-width:860px){
@@ -1513,7 +1513,7 @@ dialog.lesson-zoom[open]{box-sizing:border-box;position:fixed;inset:0;margin:0;w
 
 /* Vairāki mērķi vienai personai: ķeksis un mērķu numuri. */
 .multi-box{display:grid;gap:8px}
-.multi-targets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.multi-targets{display:grid;grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .multi-targets button,.multi-count button{min-width:0;min-height:44px}
 .multi-count{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .multi-box .hint,.around .multi-hint{margin:0}
