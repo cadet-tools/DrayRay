@@ -139,5 +139,7 @@ Paliek **DRYRAY** nosaukums, esošais logotips un sauklis **„Taktiskā treniņ
 
 Virzieni: individuālais režīms; vadītāja režīms; DRYRAY Studio; rezultāti un progress; konts un sinhronizācija; organizāciju pārvaldība; apmācības saturs un apguve; interaktīvais ceļvedis. Ierīces: dažādu veidu, bez nepamatotas piesaistes vienam ražotājam.
 
-Tas nav apstiprinājums jauniem moduļiem, pārdēvēšanai vai sākuma ekrāna pārbūvei. Idejas: [plāna priekšlikumi NA01–NA23](DRYRAY_PLANS.md#nākotnes-attīstības-priekšlikumi-na01na23).
+DRYRAY var attīstīties kā neatkarīga, modulāra programmatūras platforma, kas nav obligāti piesaistīta viena ražotāja aparatūrai. Partneri var nodrošināt savas ierīces un atļautus datu avotus, bet programmatūras, nodarbību, ierīču un rezultātu pārvaldība paliek DRYRAY. Tas nav apstiprināts tehnisks risinājums.
+
+Tas nav apstiprinājums jauniem moduļiem, pārdēvēšanai vai sākuma ekrāna pārbūvei. Idejas: [plāna priekšlikumi NA01–NA27](DRYRAY_PLANS.md#nākotnes-attīstības-priekšlikumi-na01na27).
 

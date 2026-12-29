@@ -553,7 +553,7 @@ Stāvoklis **2026-12-28**. „Zarā” nozīmē: kods ir GitHub zarā, publiskaj
 | CONTROL: gaiša, tumša un sistēmas tēma, teksta lielums, kontrasts, rindstarpas; testa un publisko rīku tāpēc neaiztikt | CONTROL 1.2.0 |
 | „Sakārto dokumentus, galvenais” | Reģistrs, plāns, nodošana, neatrisinātie un uzdevumu teksti atjaunoti 29.12. |
 
-## Nākotnes attīstības priekšlikumi (NA01–NA23)
+## Nākotnes attīstības priekšlikumi (NA01–NA27)
 
 Jāņa uzdevums 29.12.2026. pēc konkurentu izpētes (LASR, Dry Fire Online, Mantis Laser Academy, iDryfire Pro, Laser Ammo Smokeless Range, ShootOFF, MILO Range, VirTra). **Tikai dokumentēšana un plānošana: izstrādi nesākt.**
 
@@ -586,8 +586,12 @@ Prioritātes: P1 augsta, pēc pašreizējo apstiprināto darbu pabeigšanas; P2 
 | NA21 | Ierīču savienojumu statusa un kļūdu pārskats | – | P1 | B* | Papildina: 03-01–03-03 (savienojumu statusi jau ir savās vietās), ST01 | Viens pārskats par visām ierīcēm | Vispirms inventarizēt esošos statusus (F01) |
 | NA22 | DRYRAY aparatūras un programmatūras ekosistēmas ilgtermiņa koncepcija | – | P3 | D* | Papildina: produkta aprakstu (atsevišķs dzinējs, sensoru notikumi) | Modulāra ekosistēma, nepiesaistīta vienam ražotājam | – |
 | NA23 | Ārējo sensoru un trigeru integrācijas perspektīva (mēlītes nospiediens, pārlādēšana, magazīnas maiņa, citas fiziskas darbības) | – | P3 (Jānis 29.12.) | D* | Jauna; radniecīgas: 13. posms (13-01), NA19, NA20, NA22 | Sensoru, kas uztver lietotāja darbības, savietojamības izvērtējums; 13. posmā ir tikai sensoru mērķi | 13. posms; NA19 un NA20 (reģistrs, saderība) |
+| NA24 | Sadarbība ar specializētā aprīkojuma un sensoru ražotājiem (izpētes piemēri: Mantis, iDryfire, Laser Ammo un citi) | – | P3 | D* | Jauna; radniecīgas: NA18, NA20, NA23 | Sadarbības iespēju izpēte; neviens partneris vai savietojamība nav apstiprināta | Īpašnieka atļauja saziņai |
+| NA25 | Oficiālo API, SDK un datu apmaiņas iespēju izvērtēšana | – | P3 | D* | Papildina: NA18; ST12 (savs formāts) | Atļautie datu formāti, imports un eksports, integrāciju licences un lietošanas noteikumi | Ražotāju atļaujas un dokumentācija |
+| NA26 | Partnerību, kopīgu produktu un licencēšanas modeļu izpēte | – | P3 | D* | Jauna; radniecīga: 10-01 (lietotāju licences, cits mērķis) | Sadarbības un komerciālie modeļi | NA24; juridiskā pārbaude (12-02); Jāņa apstiprinājums jebkādām saistībām |
+| NA27 | Saderības un partnerību pārvaldības koncepcija | – | P3 | D* | Papildina: NA19, NA20 | Partneru un sadarbības statuss, licencēšanas nosacījumi vienā uzskaitē | NA19, NA20; dublējošu sistēmu neveido |
 
-Skaits: 11 pilnīgi jaunas (NA03, NA05, NA07, NA10–NA14, NA17, NA20, NA23), 12 papildina esošas prasības, neviena nav jau pilnībā iekļauta. Sasaistes identifikatori (04-03 u. c.) ir DRYRAY CONTROL prasību numuri; pārbaudīti 29.12. Astoņas pozīcijas (F09, ST15, 06-18) un ceļvedis (07-10) ir apstiprināti darbi, ne šī saraksta idejas.
+Skaits: 13 pilnīgi jaunas (NA03, NA05, NA07, NA10–NA14, NA17, NA20, NA23, NA24, NA26), 14 papildina esošas prasības, neviena nav jau pilnībā iekļauta. Sasaistes identifikatori (04-03 u. c.) ir DRYRAY CONTROL prasību numuri; pārbaudīti 29.12. Astoņas pozīcijas (F09, ST15, 06-18) un ceļvedis (07-10) ir apstiprināti darbi, ne šī saraksta idejas.
 
 ### NA12: tālas nākotnes ideja (Jāņa lēmums 29.12.2026.)
 
@@ -605,6 +609,13 @@ Ideju neatceļ, bet pārceļ uz P4. Pie tās atgriežas tikai tad, ja DRYRAY att
 ### NA23: sensori un trigeri (Jāņa koncepcija, 29.12.2026.)
 
 Specializētu ārējo sensoru un trigeru savietojamības izvērtēšana. Pašlaik dokumentē tikai koncepciju: tehnisko realizāciju un darbību vērtēšanas algoritmus neizstrādā. Ierīču reģistru (NA19), saderības katalogu (NA20) un ekosistēmas koncepciju (NA22) neatkārto; NA23 papildina tos ar sensoriem, kas uztver lietotāja darbības.
+
+### NA24–NA27: partnerības un trešo pušu savietojamība (Jāņa uzdevums, 29.12.2026.)
+
+- **NA24:** uzņēmumi ir tikai potenciāli partneri. Sadarbību un savietojamību neuzskata par apstiprinātu, kamēr tā nav saskaņota un pārbaudīta.
+- **NA25:** oficiālās API, SDK, atļautie datu formāti, imports un eksports, integrāciju licences, lietošanas nosacījumi. Mērķis: noskaidrot, kādas ierīces un datu avotus var likumīgi un ar ražotāja atļauju izmantot. Tehniskas integrācijas neveido.
+- **NA26:** oficiāla ierīču savietojamība, kopīgi komerciāli komplekti, programmatūras licencēšana, tehnoloģiju partnerības, kopīga izstrāde un citi abpusēji izdevīgi modeļi. **Ar ražotājiem nesazinās un saistības neuzņemas bez īpašnieka apstiprinājuma.**
+- **NA27:** ražotājs, ierīces kategorija, savietojamības statuss, pārbaudes rezultāti, ražotāja dokumentācija, licencēšanas nosacījumi, ierobežojumi, sadarbības statuss. Sasaista ar Studio aprīkojuma funkcijām (NA19) un saderības katalogu (NA20), otru sistēmu neveido.
 
 ### Darbu secība
 
