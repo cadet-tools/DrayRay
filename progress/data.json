@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T09:00:00Z",
+ "updated": "2026-12-29T09:10:00Z",
  "versions": {
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
@@ -2956,9 +2956,394 @@
      "s": "test"
     }
    ]
+  },
+  {
+   "k": "NA",
+   "title": "Nākotnes priekšlikumi: izstrāde nav apstiprināta",
+   "goal": "Tikai dokumentēti (NA01–NA22). Nav aktīvu darbu un netiek skaitīti progresa procentos. Pilnā tabula: docs/DRYRAY_PLANS.md zarā claude/project-thread-2h2h62.",
+   "items": [
+    {
+     "id": "NA01",
+     "t": "Automātiska datu rezerves kopēšana un atjaunošana citā ierīcē",
+     "d": "2026-12-29",
+     "st": "later",
+     "facts": {},
+     "na": [],
+     "agent": "",
+     "history": [
+      [
+       "2026-12-29T09:10:00Z",
+       "later"
+      ]
+     ],
+     "n": "Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Automātiska kopija un atjaunošana · prioritāte P1 · posms B · konkurenta piemērs: Mantis · saistītās prasības: Papildina: 04-03, 04-04, 04-05; CSV eksports jau ir (04-02) · atkarības: Google pieslēgšanās un Drive (04. posms)",
+     "s": "later"
+    },
+    {
+     "id": "NA02",
+     "t": "Profesionāli individuālie, grupu un nodarbību PDF pārskati",
+     "d": "2026-12-29",
+     "st": "later",
+     "facts": {},
+     "na": [],
+     "agent": "",
+     "history": [
+      [
+       "2026-12-29T09:10:00Z",
+       "later"
+      ]
+     ],
+     "n": "Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Noformēti pārskati par cilvēku, grupu un nodarbību · prioritāte P1 · posms B · konkurenta piemērs: MILO · saistītās prasības: Papildina: 09-03, 09-04 · atkarības: Rezultāti pa mērķiem (F05–F08)",
+     "s": "later"
+    },
+    {
+     "id": "NA03",
+     "t": "Instruktora (vadītāja) piezīmes pie nodarbības un dalībnieka kartītes",
+     "d": "2026-12-29",
+     "st": "later",
+     "facts": {},
+     "na": [],
+     "agent": "",
+     "history": [
+      [
+       "2026-12-29T09:10:00Z",
+       "later"
+      ]
+     ],
+     "n": "Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Piezīmes pie nodarbības un dalībnieka · prioritāte P1 · posms B · konkurenta piemērs: MILO · saistītās prasības: Jauna; radniecīga: ST03 (piezīmes pie scenārija) · atkarības: NA04; personas datu noteikumi",
+     "s": "later"
+    },
+    {
+     "id": "NA04",
+     "t": "Dalībnieka ilgtermiņa kartīte, apmeklējums un dalības vēsture",
+     "d": "2026-12-29",
+     "st": "later",
+     "facts": {},
+     "na": [],
+     "agent": "",
+     "history": [
+      [
+       "2026-12-29T09:10:00Z",
+       "later"
+      ]
+     ],
+     "n": "Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Kartīte un apmeklējuma uzskaite · prioritāte P1 · posms B · konkurenta piemērs: MILO · saistītās prasības: Papildina: 04-06, 09-01 · atkarības: Personas datu noteikumi (produkts)",
+     "s": "later"
+    },
+    {
+     "id": "NA05",
+     "t": "Vadītāju darba un sistēmas izmantošanas statistika",
+     "d": "2026-12-29",
+     "st": "later",
+     "facts": {},
+     "na": [],
+     "agent": "",
+     "history": [
+      [
+       "2026-12-29T09:10:00Z",
+       "later"
+      ]
+     ],
+     "n": "Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Izmantošanas statistika · prioritāte P2 · posms C · konkurenta piemērs: MILO · saistītās prasības: Jauna · atkarības: NA15; privātuma noteikumi",
+     "s": "later"
+    },
+    {
+     "id": "NA06",
+     "t": "Privāta saglabāto konfigurāciju kopīgošana ar saitēm",
+     "d": "2026-12-29",
+     "st": "later",
+     "facts": {},
+     "na": [],
+     "agent": "",
+     "history": [
+      [
+       "2026-12-29T09:10:00Z",
+       "later"
+      ]
+     ],
+     "n": "Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Kopīgošana ar saiti · prioritāte P2 · posms C · konkurenta piemērs: Dry Fire Online · saistītās prasības: Papildina: ST12 (imports un eksports ar failu) · atkarības: Glabātuve serverī (jauns pakalpojums tikai ar Jāņa piekrišanu)",
+     "s": "later"
+    },
+    {
+     "id": "NA07",
+     "t": "Organizācijas koplietojama dokumentu un apstiprināto materiālu bibliotēka",
+     "d": "2026-12-29",
+     "st": "later",
+     "facts": {},
+     "na": [],
+     "agent": "",
+     "history": [
+      [
+       "2026-12-29T09:10:00Z",
+       "later"
+      ]
+     ],
+     "n": "Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Kopīga materiālu bibliotēka · prioritāte P2 · posms C · konkurenta piemērs: MILO KnowledgeBase · saistītās prasības: Jauna; radniecīgas: ST06, 10-01 · atkarības: NA15",
+     "s": "later"
+    },
+    {
+     "id": "NA08",
+     "t": "Strukturēti mācību kursi ar apguves uzskaiti",
+     "d": "2026-12-29",
+     "st": "later",
+     "facts": {},
+     "na": [],
+     "agent": "",
+     "history": [
+      [
+       "2026-12-29T09:10:00Z",
+       "later"
+      ]
+     ],
+     "n": "Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Vairāki kursi un apguves uzskaite · prioritāte P2 · posms D · konkurenta piemērs: Mantis, VirTra · saistītās prasības: Papildina: 08-02 (pamatkurss); nav ceļvedis (07-10) un neatjauno arhīvu (00-08) · atkarības: 08. posms",
+     "s": "later"
+    },
+    {
+     "id": "NA09",
+     "t": "Zināšanu pārbaudes pirms un pēc kursa, īpaši par drošību",
+     "d": "2026-12-29",
+     "st": "later",
+     "facts": {},
+     "na": [],
+     "agent": "",
+     "history": [
+      [
+       "2026-12-29T09:10:00Z",
+       "later"
+      ]
+     ],
+     "n": "Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Pārbaude pirms un pēc, rezultātu salīdzinājums · prioritāte P2 · posms D · konkurenta piemērs: VirTra · saistītās prasības: Papildina: 08-02 (drošības jautājumi), 03-07 (apmācība pirms pozīcijas) · atkarības: NA08",
+     "s": "later"
+    },
+    {
+     "id": "NA10",
+     "t": "Vadītāja prezentāciju un zināšanu aptauju vide",
+     "d": "2026-12-29",
+     "st": "later",
+     "facts": {},
+     "na": [],
+     "agent": "",
+     "history": [
+      [
+       "2026-12-29T09:10:00Z",
+       "later"
+      ]
+     ],
+     "n": "Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Prezentācijas un aptaujas grupai · prioritāte P3 · posms D · konkurenta piemērs: MILO Classroom · saistītās prasības: Jauna; neatjauno arhivēto izglītības sadaļu (00-08) · atkarības: NA09",
+     "s": "later"
+    },
+    {
+     "id": "NA11",
+     "t": "Kursa apguves apliecinājumi",
+     "d": "2026-12-29",
+     "st": "later",
+     "facts": {},
+     "na": [],
+     "agent": "",
+     "history": [
+      [
+       "2026-12-29T09:10:00Z",
+       "later"
+      ]
+     ],
+     "n": "Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Apliecinājums par apgūtu kursu · prioritāte P3 · posms D · konkurenta piemērs: VirTra · saistītās prasības: Jauna · atkarības: NA08; juridiskā pārbaude (12-02)",
+     "s": "later"
+    },
+    {
+     "id": "NA12",
+     "t": "Nodarbību audio un video dokumentēšana ar privātuma un datu aizsardzību",
+     "d": "2026-12-29",
+     "st": "later",
+     "facts": {},
+     "na": [],
+     "agent": "",
+     "history": [
+      [
+       "2026-12-29T09:10:00Z",
+       "later"
+      ]
+     ],
+     "n": "Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Ierakstīšana · prioritāte P3 · posms D · konkurenta piemērs: VirTra, MILO · saistītās prasības: Jauna; pretrunā ar spēkā esošo „video neieraksta un serverī neglabā”, tāpēc vajag atsevišķu Jāņa lēmumu · atkarības: Privātuma politika, piekrišanas",
+     "s": "later"
+    },
+    {
+     "id": "NA13",
+     "t": "Gatavi aprīkojuma komplekti un lietotāju atbalsta sistēma",
+     "d": "2026-12-29",
+     "st": "later",
+     "facts": {},
+     "na": [],
+     "agent": "",
+     "history": [
+      [
+       "2026-12-29T09:10:00Z",
+       "later"
+      ]
+     ],
+     "n": "Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Komplekti un atbalsts · prioritāte P3 · posms D · konkurenta piemērs: Mantis · saistītās prasības: Jauna; radniecīga: 12. posms · atkarības: 12. posms",
+     "s": "later"
+    },
+    {
+     "id": "NA14",
+     "t": "Specializētas VR un vairāku projekcijas ekrānu sistēmas (tikai izvērtēt)",
+     "d": "2026-12-29",
+     "st": "later",
+     "facts": {},
+     "na": [],
+     "agent": "",
+     "history": [
+      [
+       "2026-12-29T09:10:00Z",
+       "later"
+      ]
+     ],
+     "n": "Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Izvērtējums · prioritāte P4 · posms D · konkurenta piemērs: VirTra, MILO · saistītās prasības: Jauna; radniecīgas: 05-07, 05-08 (projektors) · atkarības: Projektora pārbaude ar īstu aprīkojumu",
+     "s": "later"
+    },
+    {
+     "id": "NA15",
+     "t": "Organizāciju pārvaldība: vairāki vadītāji, administrators, grupas, piekļuves tiesības",
+     "d": "2026-12-29",
+     "st": "later",
+     "facts": {},
+     "na": [],
+     "agent": "",
+     "history": [
+      [
+       "2026-12-29T09:10:00Z",
+       "later"
+      ]
+     ],
+     "n": "Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Lomas, tiesības, organizācijas pārskati · prioritāte P2 · posms C · konkurenta piemērs: MILO, RouteMaster principi · saistītās prasības: Papildina: 10-01 (organizāciju vietas un licences), 09-01 · atkarības: 04. un 10. posms",
+     "s": "later"
+    },
+    {
+     "id": "NA16",
+     "t": "Papildu valodas un starptautisks lietotāju atbalsts",
+     "d": "2026-12-29",
+     "st": "later",
+     "facts": {},
+     "na": [],
+     "agent": "",
+     "history": [
+      [
+       "2026-12-29T09:10:00Z",
+       "later"
+      ]
+     ],
+     "n": "Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Jaunas valodas un atbalsts · prioritāte P3 · posms D · konkurenta piemērs: Starptautiskās platformas · saistītās prasības: Papildina: esošā LV un EN · atkarības: 12. posms",
+     "s": "later"
+    },
+    {
+     "id": "NA17",
+     "t": "Telefons kā specializēta mērķa ierīce: drošuma, iespējamības un saderības izpēte",
+     "d": "2026-12-29",
+     "st": "later",
+     "facts": {},
+     "na": [],
+     "agent": "",
+     "history": [
+      [
+       "2026-12-29T09:10:00Z",
+       "later"
+      ]
+     ],
+     "n": "Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Izpēte · prioritāte P2 · posms D* · konkurenta piemērs: iDryfire Clip-N-Shoot · saistītās prasības: Jauna; radniecīgas: 03-01 (telefons kā kamera), 13. posms · atkarības: Ražotāja piederumi un dokumentācija · drošība: neparedzēt tiešu lāzera iedarbību uz neaizsargātu telefona kameras sensoru",
+     "s": "later"
+    },
+    {
+     "id": "NA18",
+     "t": "Trešo pušu elektronisko mērķu savietojamības izvērtējums",
+     "d": "2026-12-29",
+     "st": "later",
+     "facts": {},
+     "na": [],
+     "agent": "",
+     "history": [
+      [
+       "2026-12-29T09:10:00Z",
+       "later"
+      ]
+     ],
+     "n": "Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Citu ražotāju ierīces · prioritāte P2 · posms D* · konkurenta piemērs: – · saistītās prasības: Papildina: 13-01 (savs Arduino mērķis) · atkarības: Ražotāju oficiālā dokumentācija un saskarnes",
+     "s": "later"
+    },
+    {
+     "id": "NA19",
+     "t": "Vienots ārējo ierīču un aprīkojuma reģistrs Studio",
+     "d": "2026-12-29",
+     "st": "later",
+     "facts": {},
+     "na": [],
+     "agent": "",
+     "history": [
+      [
+       "2026-12-29T09:10:00Z",
+       "later"
+      ]
+     ],
+     "n": "Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Ārējo ierīču reģistrs tajā pašā Studio · prioritāte P2 · posms C* · konkurenta piemērs: – · saistītās prasības: Papildina: ST01 (aprīkojuma pārskats), 07-12 · atkarības: Studio nākamie soļi",
+     "s": "later"
+    },
+    {
+     "id": "NA20",
+     "t": "Atbalstīto ierīču, aprīkojuma un ražotāju saderības katalogs",
+     "d": "2026-12-29",
+     "st": "later",
+     "facts": {},
+     "na": [],
+     "agent": "",
+     "history": [
+      [
+       "2026-12-29T09:10:00Z",
+       "later"
+      ]
+     ],
+     "n": "Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Katalogs ar pārbaudes statusu · prioritāte P2 · posms D* · konkurenta piemērs: – · saistītās prasības: Jauna; radniecīga: NA19 · atkarības: Praktiskas pārbaudes (11. posms)",
+     "s": "later"
+    },
+    {
+     "id": "NA21",
+     "t": "Ierīču savienojumu statusa un kļūdu pārskats",
+     "d": "2026-12-29",
+     "st": "later",
+     "facts": {},
+     "na": [],
+     "agent": "",
+     "history": [
+      [
+       "2026-12-29T09:10:00Z",
+       "later"
+      ]
+     ],
+     "n": "Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Viens pārskats par visām ierīcēm · prioritāte P1 · posms B* · konkurenta piemērs: – · saistītās prasības: Papildina: 03-01–03-03 (savienojumu statusi jau ir savās vietās), ST01 · atkarības: Vispirms inventarizēt esošos statusus (F01)",
+     "s": "later"
+    },
+    {
+     "id": "NA22",
+     "t": "DRYRAY aparatūras un programmatūras ekosistēmas ilgtermiņa koncepcija",
+     "d": "2026-12-29",
+     "st": "later",
+     "facts": {},
+     "na": [],
+     "agent": "",
+     "history": [
+      [
+       "2026-12-29T09:10:00Z",
+       "later"
+      ]
+     ],
+     "n": "Nākotnes priekšlikums — izstrāde nav apstiprināta · apraksts: Modulāra ekosistēma, nepiesaistīta vienam ražotājam · prioritāte P3 · posms D* · konkurenta piemērs: – · saistītās prasības: Papildina: produkta aprakstu (atsevišķs dzinējs, sensoru notikumi) · atkarības: –",
+     "s": "later"
+    }
+   ]
   }
  ],
  "log": [
+  [
+   "2026-12-29",
+   "Pierakstīti 22 nākotnes priekšlikumi NA01–NA22 (izstrāde nav apstiprināta)"
+  ],
   [
    "2026-12-29",
    "Testa vidē 0.69.0 (ar 0.66.2–0.67.1)"
@@ -3601,6 +3986,17 @@
    "blocking": false,
    "later": false,
    "answer": "Jā, pēc 0.72.0. Vispirms F01–F10 labojumi, tad vingrinājumi nodarbībās kā atsevišķs solis",
+   "date": "2026-12-29"
+  },
+  {
+   "id": "L14",
+   "q": "Vai saglabāt DRYRAY nosaukumu, logo un saukli?",
+   "why": "Attīstības priekšlikumi NA01–NA22 var paplašināt produktu",
+   "prio": "vidēja",
+   "impact": "Nākotnes moduļiem drīkst būt savi nosaukumi",
+   "blocking": false,
+   "later": false,
+   "answer": "Jā: paliek DRYRAY, esošais logo un sauklis «Taktiskā treniņu sistēma»",
    "date": "2026-12-29"
   }
  ],
@@ -6138,7 +6534,8 @@
   "2026-12-29T08:30:00Z#dd0225",
   "2026-12-29T08:40:00Z#962dea",
   "2026-12-29T08:50:00Z#d2c9a6",
-  "2026-12-29T09:00:00Z#0e9f02"
+  "2026-12-29T09:00:00Z#0e9f02",
+  "2026-12-29T09:10:00Z#ddf55f"
  ],
  "notes": [
   {
@@ -7868,6 +8265,14 @@
    "t": "Studio papildinājums ST01–ST16: scenāriju un konfigurāciju vide",
    "st": "open",
    "e": "1. solis (bibliotēka, priekšskatījums, imports, eksports) uzbūvēts zarā, vēl nav testa vidē"
+  },
+  {
+   "id": "PZ-217",
+   "d": "12-29",
+   "g": "Darba kārtība un projekta noteikumi",
+   "t": "Ielikt 22 nākotnes idejas (NA01–NA22) kā priekšlikumus, izstrādi nesākt",
+   "st": "done",
+   "e": "CONTROL plānā, grupa «Nākotnes priekšlikumi», un prasību reģistrā"
   }
  ]
 }
