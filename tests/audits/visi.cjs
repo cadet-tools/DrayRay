@@ -45,7 +45,7 @@ const JOBS = [
   { cmd: `apkart.cjs ${PORT}` },
   { cmd: `paligs.cjs ${PORT}` },
   { cmd: 'drilli-logika.mjs' },
-  ...group('drilli.cjs', ['grupesana', 'ieskaite', 'laiks', 'atrums', 'signals', 'izvele', 'seciba', 'precizitate', 'priekslaicigs', 'atrums2', 'reakcija', 'secibaduelis', 'izslegsana', 'neizskirts', 'vieta', 'laiksignals', 'serija', 'duelis101', 'zonas', 'kvalifikacija', 'apli', 'siluetuduelis', 'kilnieks', 'kilniekaduelis', 'galva', 'figuras', 'apluseciba', 'sektori', 'duelis301', 'lapas', 'telefons', 'vaditajs', 'valodas']),
+  ...group('drilli.cjs', ['grupesana', 'ieskaite', 'laiks', 'atrums', 'signals', 'izvele', 'seciba', 'precizitate', 'priekslaicigs', 'atrums2', 'reakcija', 'secibaduelis', 'izslegsana', 'neizskirts', 'vieta', 'laiksignals', 'serija', 'duelis101', 'zonas', 'kvalifikacija', 'apli', 'siluetuduelis', 'kilnieks', 'kilniekaduelis', 'galva', 'figuras', 'apluseciba', 'sektori', 'duelis301', 'lapas', 'telefons', 'vaditajs', 'nodarbibasDuelis', 'nodarbibasKartas', 'nodarbibasMerki', 'valodas']),
   { cmd: `projektors.cjs ${PORT}` },
   // Uztveršanas etalons: tie paši kadri, tie paši notikumi.
   { cmd: `dzinejs.cjs ${PORT}` },

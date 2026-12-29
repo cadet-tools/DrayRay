@@ -41,10 +41,7 @@ export class Home {
     const n = ex.id === 'custom' ? this.state.shotCount : ex.shots;
     const head = h('span', { class: 'ex-icon' });
     head.innerHTML = icon(ex.icon);
-    // Nodarbībā (vadītāja vidē) jaunie veidi vēl nav pieejami.
-    const wip = ex.drill && this.instructor;
     const parts = [head,
-      wip ? h('span', { class: 'wip' }, t('common.wip')) : null,
       h('b', {}, ex.id === 'custom' ? t('ex.customTitle') : t(`ex.${ex.id}`, { n })),
       h('span', { class: 'ex-about' }, t(`ex.${ex.id}About`, { n }))];
     let card;
@@ -61,7 +58,7 @@ export class Home {
       input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); apply(); } });
       card = h('div', { class: 'ex-card', 'data-ex': ex.id }, ...parts, h('div', { class: 'custom-row' }, input, use), error);
     } else {
-      card = h('button', { type: 'button', class: 'ex-card', 'data-ex': ex.id, disabled: !!wip }, ...parts);
+      card = h('button', { type: 'button', class: 'ex-card', 'data-ex': ex.id }, ...parts);
       card.addEventListener('click', () => { audio.click(); this.onPick(ex); });
     }
     if (selected === ex.id) card.classList.add('selected');

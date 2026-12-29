@@ -2,6 +2,12 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
+## [0.72.0] – 2026-12-29
+
+- Vadītāja nodarbībā ir pieejami visi vingrinājumi, dueļi un spēles. Dalībnieki ir tie, kas ir pozīcijās; pēc vingrinājuma sērija rindā ir ieskaitīta, rezultāts ar vārdu saglabājas vēsturē un nonāk rezultātu tablo.
+- Vingrinājumiem ar vairākiem mērķiem katra dalībnieka logā izvēlas vajadzīgo mērķu skaitu.
+- Dalībnieka telefons zonu lapas vingrinājumā rāda to pašu lapu un pareizos augstākos punktus; kārtu vingrinājumā sēriju saglabā, kad beidzies viss vingrinājums.
+
 ## [0.71.0] – 2026-12-29
 
 - Vienlaicīgas dalībnieku pozīcijas 1–8 (līdz šim 1–4). Mērķiem Nr. 5–8 drukā savas lapas; logiem 5–8 ir savas krāsas; vairāk par četriem logiem ritina.

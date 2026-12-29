@@ -12,7 +12,7 @@ import { byShots, exercise, shotsFor, DISTANCES } from './exercises.js';
 import { addResult, replaceResult } from './results.js';
 import { initScoreboard, recordSeries, replaceSeries } from './flow/scoreboard.js';
 import { watchRounds } from './flow/rounds.js';
-import { DrillView, drillOptions } from './drills/view.js';
+import { DrillView, drillOptions, passMarkFor } from './drills/view.js';
 import { drill as drillById } from './drills/catalog.js';
 import { showSafety } from './flow/safety.js';
 import { SoloView } from './flow/solo.js';
@@ -288,8 +288,14 @@ el('safetyAgain').addEventListener('click', async () => {
   if (await showSafety({ ir: anyIrCamera(state.cameraProfile) })) safetyWatched = true;
 });
 
-function pickExercise(ex, custom) {
-  if (ex.drill) { startDrill(drillById(ex.id)); return; }
+async function pickExercise(ex, custom) {
+  if (ex.drill && role() !== 'instructor') { startDrill(drillById(ex.id)); return; }
+  // Nodarbībai vingrinājumu tikai izvēlas; to sāk no kameru skata, kad dalībnieki ir pozīcijās.
+  if (ex.drill) {
+    const options = await drillOptions(drillById(ex.id), saved.drills, { positions: state.shooterCount });
+    if (!options) return;
+    if (options.minScore) { saved.drills = { ...saved.drills, minScore: options.minScore }; store(); }
+  }
   state.exercise = ex.id;
   if (ex.id === 'custom') state.shotCount = custom;
   else if (Number.isFinite(ex.shots)) state.shotCount = ex.shots;
@@ -311,6 +317,13 @@ async function startDrill(drill) {
     if (!(await showSafety({ ir: anyIrCamera(state.cameraProfile) }))) return;
     await launch(false, drill.duel ? options.players : options.targets, { drill, options });
   } finally { launching = false; }
+}
+
+// Nodarbības vingrinājums beidzies: tablo un rinda, tāpat kā pēc parastas sērijas.
+function lessonResult(shooter, shots) {
+  const lane = currentLesson() ? loadQueue()?.lanes[shooter.index - 1] : null;
+  if (lane?.stage === 'ready' && shooter.name === laneNames()[shooter.index - 1]) queueActions.seriesDone(lane.id);
+  if (shots.length) recordSeries(shooter.index, shooter.name, shots);
 }
 
 // Individuālais treniņš: vispirms drošība, tad starts. „Vēlreiz” to neatkārto.
@@ -417,6 +430,11 @@ async function launch(isSolo, friends = 0, task = null) {
   const no = ++launchNo;
   const ex = exercise(task ? task.drill.id : state.exercise);
   drillView.close();
+  // Vingrinājums vadītāja nodarbībā: tie paši logi un rinda, tikai norisi vada vingrinājums.
+  if (!task && !isSolo && !friends && ex.drill) {
+    const drill = drillById(ex.id);
+    task = { drill, options: { names: [], minScore: passMarkFor(drill, saved.drills?.minScore) }, lesson: { groupName: () => state.groupName || '', onResult: lessonResult } };
+  }
   el('app').dataset.view = isSolo ? 'start' : 'group';
   showScreen('app', false);
   if (isSolo) {
@@ -543,7 +561,7 @@ function controlAction(zone, sheet = 0) {
   // Drošības apstiprinājumu individuālajā treniņā ar lāzeru apiet nevar.
   if (solo1 && !el('soloSafe').checked) { toast('control.notReady', 'warn'); return; }
   toast('control.start', 'ok');
-  if (drillRun) { drillRun.start(); return; }
+  if (drillRun) { drillView.start(); return; }
   if (s.shooters.every((sh) => sh.isDone)) s.shooters.forEach((sh) => sh.restart());
   s.startAll();
 }
@@ -769,7 +787,7 @@ document.addEventListener('keydown', (e) => {
   if (!session || dialogOpen()) return;
   // Vingrinājumā sērijas vada tā josla, nevis kopējie taustiņi.
   if (el('app').dataset.drill) {
-    if ((e.code === 'Space' || e.code === 'Enter') && !e.repeat && !e.target.closest?.('button, a, input, select')) { e.preventDefault(); drillView.run?.start(); }
+    if ((e.code === 'Space' || e.code === 'Enter') && !e.repeat && !e.target.closest?.('button, a, input, select')) { e.preventDefault(); drillView.start(); }
     return;
   }
   // Individuālajā treniņā sākt drīkst tikai ar apstiprinātu drošību.

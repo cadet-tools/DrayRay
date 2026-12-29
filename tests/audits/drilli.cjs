@@ -76,6 +76,14 @@ async function done(p) {
 const history = (p) => p.evaluate(() => JSON.parse(localStorage.getItem('dryray_results_v1') || '{"list":[]}').list);
 const noErrors = (p) => ok('nav JS kļūdu', !p.errs.length, p.errs);
 
+// Vadītāja vide, imitētā kamerā n lapas, vingrinājumu saraksts.
+async function leader(p, n) {
+  await p.evaluate(() => { const d = JSON.parse(localStorage.getItem('dryray_settings_v1') || '{}'); localStorage.setItem('dryray_settings_v1', JSON.stringify({ ...d, role: 'instructor' })); });
+  await p.goto(`${URL}#/vingrinajumi`); await p.reload();
+  await p.waitForFunction(() => window.cv && window.cv.Mat, null, { timeout: 40000 });
+  await p.evaluate(([u, pos]) => window.__sim.load(u, pos), [L.sheets.slice(0, n), PLACES.slice(0, n)]);
+  await p.evaluate(() => { Math.random = () => 0; });
+}
 const G = {
   async grupesana(b) {
     const p = await open(b, { sheets: 1 });
@@ -316,12 +324,116 @@ const G = {
     noErrors(p);
   },
   async vaditajs(b) {
-    const p = await open(b);
-    await p.evaluate(() => { const d = JSON.parse(localStorage.getItem('dryray_settings_v1')); localStorage.setItem('dryray_settings_v1', JSON.stringify({ ...d, role: 'instructor' })); });
+    const p = await open(b, { sheets: 2 });
+    await p.evaluate(() => { const d = JSON.parse(localStorage.getItem('dryray_settings_v1') || '{}'); localStorage.setItem('dryray_settings_v1', JSON.stringify({ ...d, role: 'instructor' })); });
     await p.goto(`${URL}#/vingrinajumi`); await p.reload();
+    await p.waitForFunction(() => window.cv && window.cv.Mat, null, { timeout: 40000 });
+    await p.evaluate(([u, pos]) => window.__sim.load(u, pos), [L.sheets.slice(0, 2), PLACES.slice(0, 2)]);
+    await p.evaluate(() => { Math.random = () => 0; });
     await p.waitForSelector('#exList [data-ex=duel-speed]');
-    ok('nodarbībā jaunie veidi ir „Izstrādē” un neaktīvi', await p.isDisabled('#exList [data-ex=duel-speed]') && !!(await p.$('#exList [data-ex=duel-speed] .wip')));
-    ok('precizitātes sērijas paliek pieejamas', !(await p.isDisabled('#exList [data-ex=p5]')));
+    ok('nodarbībā vingrinājumi ir pieejami', !(await p.isDisabled('#exList [data-ex=duel-speed]')) && !(await p.$('#exList [data-ex] .wip')));
+    await p.click('#exList [data-ex=grouping]');
+    await p.waitForSelector('#prep [data-pane="shooters"]:not(.hidden)');
+    ok('izvēlēts nodarbībai, treniņš vēl nesākas', !(await p.$('#app:not(.hidden) .drill-bar')));
+    const start = () => p.waitForFunction(() => document.querySelector('#drillStart') && !document.querySelector('#drillStart').disabled, null, { timeout: 30000 });
+    await L.start(p);
+    await start();
+    ok('pozīcijas ir dalībnieki', (await p.$$eval('.drill-board li b', (e) => e.map((x) => x.textContent))).join() === 'User A,User B');
+    await go(p);
+    for (let i = 0; i < 5; i++) { await shot(p, 0); await shot(p, 1, 0, 10); }
+    const r = await done(p);
+    ok('katram sava rinda rezultātā', r.rows.length === 2 && r.rows[0][0] === 'User A' && r.rows[1][0] === 'User B', r);
+    const kept = await history(p);
+    ok('vēsturē abi ar vārdu un kopīgu norises numuru', kept.length === 2 && kept.map((x) => x.name).join() === 'User A,User B' && kept.every((x) => x.group && x.exercise === 'grouping' && x.shots.length === 5) && kept[0].set && kept[0].set === kept[1].set, kept.map((x) => [x.name, x.set, x.shots.length]));
+    // Ar rindu: šauj tikai tas, kas ir pozīcijā; pēc vingrinājuma sērija ieskaitīta.
+    await p.click('#drillResult .drill-lanes');
+    await p.evaluate(async () => {
+      const l = await import('/src/flow/lesson.js');
+      l.openLesson();
+      l.addManual({ name: 'Anna', surname: 'Kalna' }, 0, 2);
+    });
+    await p.waitForFunction(() => [...document.querySelectorAll('.drill-board li b')].map((x) => x.textContent).join() === 'Anna Kalna', null, { timeout: 20000 });
+    await start(); await go(p);
+    for (let i = 0; i < 5; i++) await shot(p, 0);
+    const q = await done(p);
+    ok('brīva pozīcija nepiedalās', q.rows.length === 1 && q.rows[0][0] === 'Anna Kalna', q);
+    const lane = await p.evaluate(() => JSON.parse(localStorage.getItem('dryray_queue_v1')).lanes[0]);
+    ok('rindā sērija ieskaitīta', lane.series === 1 && lane.stage === 'leave', lane);
+    ok('vēsturē jaunais ieraksts', (await history(p)).at(-1).name === 'Anna Kalna');
+    await p.click('#drillResult .drill-lanes');
+    ok('var atbrīvot pozīciju, sākt nav ar ko', await p.isVisible('.shooter .lane-note.leave') && await p.isDisabled('#drillStart'));
+    await p.screenshot({ path: 'shots/nodarbiba-vingrinajums.png' });
+    noErrors(p);
+  },
+  async nodarbibasDuelis(b) {
+    const p = await open(b, { sheets: 2, lang: 'en' });
+    await p.evaluate(() => { const d = JSON.parse(localStorage.getItem('dryray_settings_v1') || '{}'); localStorage.setItem('dryray_settings_v1', JSON.stringify({ ...d, role: 'instructor' })); });
+    await p.goto(`${URL}#/vingrinajumi`); await p.reload();
+    await p.waitForFunction(() => window.cv && window.cv.Mat, null, { timeout: 40000 });
+    await p.evaluate(([u, pos]) => window.__sim.load(u, pos), [L.sheets.slice(0, 2), PLACES.slice(0, 2)]);
+    await p.evaluate(() => { Math.random = () => 0; });
+    await p.click('#exList [data-ex=duel-countdown]');
+    ok('dueļa izvēlē vārdus nejautā', !(await p.$('.drill-dialog input')) && !(await p.$('.drill-dialog .choices')));
+    await p.click('.drill-dialog button[value=ok]');
+    await L.start(p);
+    await p.waitForFunction(() => document.querySelector('#drillStart') && !document.querySelector('#drillStart').disabled, null, { timeout: 30000 });
+    await go(p);
+    for (let i = 0; i < 10; i++) await shot(p, 1);
+    await shot(p, 1, 80);
+    const r = await done(p);
+    ok('nodarbības duelis: uzvar dalībnieks pozīcijā', r.head === 'User B wins', r);
+    noErrors(p);
+  },
+  async nodarbibasKartas(b) {
+    const p = await open(b, { sheets: 2 });
+    await leader(p, 2);
+    await p.click('#exList [data-ex=signal]');
+    await L.start(p);
+    await p.waitForFunction(() => document.querySelector('#drillStart') && !document.querySelector('#drillStart').disabled, null, { timeout: 30000 });
+    await p.evaluate(async () => {
+      const { boardOf } = await import('/src/flow/boards.js');
+      const { Shooter } = await import('/src/shooter.js');
+      const up = Shooter.prototype.update;
+      Shooter.prototype.update = function () { if (this.index === 1) window.__board = () => boardOf(this, () => true, 'signal'); return up.call(this); };
+    });
+    await go(p);
+    const seen = [];
+    for (let i = 0; i < 5; i++) {
+      if (i) { await phase(p, 'go'); await settle(p); }
+      await shot(p, 0); await shot(p, 1);
+      if (i < 4) { await phase(p, 'between'); seen.push(await p.evaluate(() => [window.__board().state, window.__board().count])); }
+    }
+    await done(p);
+    ok('kārtu starpā telefons sēriju vēl nesaglabā, šāvieni krājas', seen.map((x) => x.join()).join(';') === 'running,1;running,2;running,3;running,4', seen);
+    const end = await p.evaluate(() => [window.__board().state, window.__board().count]);
+    ok('beigās telefonā visi 5 šāvieni', end.join() === 'stopped,5', end);
+    const kept = await history(p);
+    ok('vēsturē abiem 5 kārtu šāvieni', kept.length === 2 && kept.every((x) => x.shots.length === 5), kept.map((x) => x.shots.length));
+    noErrors(p);
+  },
+  async nodarbibasMerki(b) {
+    const p = await open(b, { sheets: 3 });
+    await leader(p, 3);
+    await p.click('#exList [data-ex=sequence]');
+    ok('dialogs pasaka, ka vajag vairākus mērķus', /3/.test(await text(p, '.drill-dialog')));
+    await p.click('.drill-dialog button[value=ok]');
+    await p.click('#shooterChooser [data-n="1"]');
+    await L.start(p);
+    await p.waitForSelector('.details-toggle', { state: 'visible', timeout: 30000 });
+    await p.waitForFunction(() => /3/.test(document.querySelector('.drill-message')?.textContent || ''), null, { timeout: 30000 });
+    ok('ar vienu mērķi sākt nevar', await p.isDisabled('#drillStart'));
+    await p.click('.shooter .details-toggle');
+    await p.click('.shooter .multi-check input');
+    await p.click('.shooter .multi-box [data-t="1"]');
+    await p.click('.shooter .multi-box [data-t="2"]');
+    await p.click('.shooter .details-close');
+    await p.waitForFunction(() => !document.querySelector('#drillStart').disabled, null, { timeout: 30000 });
+    await go(p);
+    const order = (await text(p, '.drill-message')).match(/\d+/g).map(Number);
+    for (const n of order) await shot(p, n - 1);
+    const r = await done(p);
+    const kept = await history(p);
+    ok('secība pozīcijā ar 3 mērķiem, vēsturē mērķu numuri', order.length === 3 && kept.length === 1 && kept[0].shots.map((x) => x.target).join() === order.join(), [order, r, kept[0]?.shots]);
     noErrors(p);
   },
   async zonas(b) {

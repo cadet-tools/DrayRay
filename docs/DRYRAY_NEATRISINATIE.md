@@ -5,7 +5,8 @@
 Šī sadaļa ir noteicošā; zemāk esošās atzīmes „zarā” un „testa vidē” par vecākām versijām ir vēsturiskas.
 
 - Testa vidē 0.71.0 gaida Jāņa aprobāciju ([CONTROL](https://dryray-control.cadet-latvia.workers.dev)).
-- Nav sākts: esošie vingrinājumi vadītāja nodarbībā, ceļvedis.
+- Nav sākts: ceļvedis.
+- 0.72.0 vingrinājumi nodarbībā: dalībnieka telefona vēsturē ir šāvieni bez vingrinājuma noteikumu iznākuma (uzvarētājs, ieskaitīts); rezultātu tablo skaita punktus arī vingrinājumos, kur vērtē laiku; vingrinājuma laikā šāvienus nevar labot.
 - Ierobežojumi 0.71.0: kopīgo kameru skaits sagatavošanā ir 1–4 (vēl kameras pievieno dalībnieka logā); iestatījumu slīdņi un auto kalibrācija darbojas tikai uz galvenā veida kamerām; duelīšu vārdus vēsturē nesaglabā; rezultātu tablo ir bez dalījuma pa mērķiem.
 - Nepabeigts: [F01–F10](uzdevumi/14_rezimi_un_8_pozicijas.md), [Studio ST01–ST16](uzdevumi/07_studio.md), trāpījumu saglabāšana telefonā, darbs bez interneta (03.f).
 - Ar īstu aprīkojumu nav pārbaudīts: global shutter kamera ar IR lāzeru, vairākas īstas kameras, projektors, drukātās lapas un vadības lapas.
@@ -175,12 +176,11 @@ Jānis datorā un telefonā saskarni atzina par pieņemamu. Tā **nav** fiziskā
 - Ar izdrukātām lapām un īstu lāzeru nav pārbaudīts (arī mazās zonas: sektoru dubultā un trīskāršā josla).
 - Programma neatpazīst, kura lapa ir kameras skatā; uzticas lietotāja izvēlei.
 - Telefona rezultātu spogulis rāda gredzenu mērķi arī zonu lapas sērijai.
-- Vadītāja nodarbībā šie vingrinājumi vēl nav.
 
 ## Vingrinājumi un dueļi (0.32.0)
 
 - Ar īstu lāzeru nav pārbaudīts neviens jaunais veids. Dzinējs pirmās 200 ms pēc sērijas sākuma šāvienu neskaita.
-- Vadītāja nodarbībā, ar vairākām kamerām un ar dalībnieku telefoniem vingrinājumi un dueļi vēl nestrādā.
+- Vadītāja nodarbībā vingrinājumi ir no 0.72.0 (pārbaudīti ar imitāciju); ar vairākām kamerām vienam dalībniekam tie nav pārbaudīti.
 - Ieskaites slieksnis, laika limiti un priekšlaicīga šāviena noteikums ir izstrādes izvēles ([lēmumi](DRYRAY_DECISIONS.md)); gaida Jāņa vērtējumu praksē.
 ## Projektora mērķis (0.34.0)
 
