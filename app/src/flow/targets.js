@@ -10,7 +10,7 @@ import { BASE_TARGETS } from '../targets/codes.js';
 
 const SETS = BASE_TARGETS.length;
 // Izvēles paliek, kamēr programma atvērta.
-const chosen = { copies: SETS, exercise: 'p5', sheet: null };
+const chosen = { copies: 4, exercise: 'p5', sheet: null };
 
 // Vingrinājums ar savu zonu lapu iesaka to; pārējiem lapas, ko vērtē pēc gredzeniem.
 const recommended = (id) => {
