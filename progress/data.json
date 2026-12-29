@@ -1,19 +1,20 @@
 {
- "updated": "2026-12-29T05:36:00Z",
+ "updated": "2026-12-29T06:06:00Z",
  "versions": {
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
   "publicUrl": "https://dryray.cadet-latvia.workers.dev",
-  "test": "0.64.0",
-  "testNote": "vairākas kameras arī vadītāja nodarbībā; gaida tavu pārbaudi",
+  "test": "0.65.0",
+  "testNote": "tveršanas lauka atskaite un 0.64.0 kameras; gaida tavu pārbaudi",
   "testUrl": "https://dryray-tests.cadet-latvia.workers.dev",
   "deploying": []
  },
  "now": [
   "Progresa lapa pārcelta uz DRYRAY CONTROL: https://dryray-control.cadet-latvia.workers.dev",
-  "0.64.0 ir testa vidē un gaida tavu pārbaudi."
+  "0.65.0 ir testa vidē un gaida tavu pārbaudi."
  ],
  "ask": [
+  "0.65.0 ir testa vidē: aprobācijā pie versijas 0.65.0 atzīmē 4 punktus",
   "Atbildi par diviem maketiem (dalībnieka loga pogas un mērķu pogas panelī) pavedienā par vairākām kamerām",
   "0.64.0 ir testa vidē: aprobācijā pie versijas 0.64.0 atzīmē 8 punktus",
   "0.62.0 ir testa vidē: aprobācijā pie versijas 0.62.0 atzīmē 9 punktus",
@@ -2528,6 +2529,10 @@
  "log": [
   [
    "2026-12-29",
+   "Testa vidē 0.65.0 (tveršanas lauka atskaite, iekļauta 0.64.0)"
+  ],
+  [
+   "2026-12-29",
    "0.64.0 piezīmes: loga pogas pa visu platumu un mērķu pogu izkārtojums panelī; maketi gaida tavu atbildi"
   ],
   [
@@ -2620,7 +2625,8 @@
   ]
  ],
  "decide": [
-  "Atlikts: Cenas, licences veids, juridiskā persona un rekvizīti"
+  "Atlikts: Cenas, licences veids, juridiskā persona un rekvizīti",
+  "Vai turpmāk pietiek ar aprobācijas uzskaiti CONTROL panelī, bez atsevišķa dokumenta katrai versijai?"
  ],
  "queue": [],
  "deploy": [
@@ -2780,9 +2786,9 @@
    "agent": "Claude",
    "branch": "claude/project-thread-r9jpnf",
    "pr": "https://github.com/cadet-tools/DrayRay/pull/34",
-   "ver": "0.61.0",
+   "ver": "0.65.0",
    "started": "2026-12-27",
-   "last": "2026-12-28T16:27:05Z",
+   "last": "2026-12-29T06:05:00Z",
    "status": "approval",
    "blockers": "Gaida tavu pārbaudi",
    "resume": "",
@@ -3093,9 +3099,69 @@
    "later": false,
    "answer": "Jā, ar nākamo testa versiju",
    "date": "2026-12-29"
+  },
+  {
+   "id": "L12",
+   "q": "Vai turpmāk pietiek ar aprobācijas uzskaiti CONTROL panelī, bez atsevišķa dokumenta katrai versijai?",
+   "why": "Atzīmē panelī, un dokumenta tabula dublē to pašu",
+   "prio": "zema",
+   "impact": "0.65.0 dokumenta nav; progresa lapa saista uz paneli",
+   "blocking": false,
+   "later": false,
+   "answer": "",
+   "date": ""
   }
  ],
  "approvals": [
+  {
+   "id": "A6",
+   "ver": "0.65.0",
+   "deployed": "2026-12-29T06:00:00Z",
+   "items": [],
+   "fixes": "Tveršanas lauks pēc atskaites, kad blakus mērķi neredz; iekļauta 0.64.0",
+   "retests": "0.64.0 punktus vari pārbaudīt šajā versijā; to rezultātus atzīmē pie 0.64.0",
+   "how": "Atver testa vidi, pārlādē, pārliecinies par versiju 0.65.0. Pārbaudīts tikai ar imitāciju.",
+   "decision": "",
+   "bugs": [],
+   "links": [
+    [
+     "Testa vide",
+     "https://dryray-tests.cadet-latvia.workers.dev"
+    ],
+    [
+     "PR 34",
+     "https://github.com/cadet-tools/DrayRay/pull/34"
+    ]
+   ],
+   "checks": [
+    {
+     "id": "AP-33",
+     "t": "Vienā kamerā blakus mērķi vairs neredz: pēc 10 s atskaites tveršanas lauks paņem arī tā daļu",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-34",
+     "t": "Mērķi atkal redz: pēc atskaites sadalījums atgriežas",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-35",
+     "t": "Atskaite un skaidrojums ir lauka vidū un parādās tikai šajā situācijā",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-36",
+     "t": "Loga iestatījumos „Ja blakus mērķi neredz” (paplašināt vai nemainīt) un sekundes 3–60",
+     "result": "none",
+     "note": ""
+    }
+   ],
+   "table": "https://dryray-control.cadet-latvia.workers.dev/#aprobacija",
+   "tableNote": "Atzīmē šeit, panelī; atsevišķa dokumenta šai versijai nav."
+  },
   {
    "id": "A5",
    "ver": "0.64.0",
@@ -4113,6 +4179,29 @@
  ],
  "releases": [
   {
+   "v": "0.65.0",
+   "date": "2026-12-29",
+   "summary": "Tveršanas lauks pēc atskaites, kad blakus mērķi neredz",
+   "agent": "Claude",
+   "commit": "a3db373",
+   "pr": "https://github.com/cadet-tools/DrayRay/pull/34",
+   "checks": "GitHub pilnais komplekts izturēts (imitācija)",
+   "env": "Testa vidē",
+   "approbation": "Nav pārbaudīts",
+   "published": false,
+   "table": "https://dryray-control.cadet-latvia.workers.dev/#aprobacija",
+   "tests": [
+    {
+     "type": "Pilnais komplekts, imitēta kamera",
+     "status": "passed",
+     "date": "2026-12-29T05:59:46Z",
+     "url": "https://github.com/cadet-tools/DrayRay/actions/runs/52457551439",
+     "passed": 2265,
+     "failed": 0
+    }
+   ]
+  },
+  {
    "v": "0.64.0",
    "date": "2026-12-29",
    "summary": "Vairākas kameras vienam dalībniekam vadītāja nodarbībā",
@@ -4120,7 +4209,7 @@
    "commit": "afa4751",
    "pr": "https://github.com/cadet-tools/DrayRay/pull/40",
    "checks": "GitHub pilnais komplekts izturēts (imitētas kameras)",
-   "env": "Testa vidē",
+   "env": "Testa vidē iekļauta 0.65.0",
    "approbation": "Nav pārbaudīts",
    "published": false,
    "table": "https://claude.ai/artifact/UioJXpUr17FzyBPzt2UPjE",
@@ -5163,6 +5252,7 @@
   "2026-12-28T22:36:00Z#985f26",
   "2026-12-28T23:00:00Z#242afd",
   "2026-12-29T00:05:00Z#cd8387",
-  "2026-12-29T05:36:00Z#e6906e"
+  "2026-12-29T05:36:00Z#e6906e",
+  "2026-12-29T06:06:00Z#c35a5a"
  ]
 }
