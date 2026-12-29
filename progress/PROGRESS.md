@@ -1,16 +1,16 @@
 # DRYRAY progress un plāns
 
-Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-29T07:40:00Z.
+Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-29T07:50:00Z.
 
 Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.66.1 (0.66.0 un 0.66.1: loga pogas, mērķu pārlikšana, atskaites labojums; gaida tavu pārbaudi). Izvietošanā: nekas.
 
 ## Progress pēc prasību skaita
 
-- Uzbūvēts: 82/123 (67%), kods vai darbs ir gatavs
-- Automātiski pārbaudīts: 71/114 (62%), ar imitētu kameru
-- Testa vidē: 58/105 (55%), ir vai ir bijis testa vidē
-- Praktiski aprobēts: 9/114 (8%), Jānis, ar īstām ierīcēm
-- Publicēts: 30/112 (27%), programma izvietota publiskajā vidē
+- Uzbūvēts: 82/124 (66%), kods vai darbs ir gatavs
+- Automātiski pārbaudīts: 71/115 (62%), ar imitētu kameru
+- Testa vidē: 58/106 (55%), ir vai ir bijis testa vidē
+- Praktiski aprobēts: 9/115 (8%), Jānis, ar īstām ierīcēm
+- Publicēts: 30/113 (27%), programma izvietota publiskajā vidē
 
 Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. Tas nav darba stundu vai termiņa mērs.
 
@@ -415,6 +415,8 @@ Pašlaik nekas.
 - PZ-209 · 12-29 · Trāpījumu uztveršana un mērķi · Kontroles lapa jātver un jārāda katra dalībnieka logā kā atsevišķs lodziņš, ko var pārvietot (paraugā sarkans kvadrāts) · vēl nav izdarīts · Nodots tveršanas pavedienam, nav būvēts
 - PZ-210 · 12-29 · Trāpījumu uztveršana un mērķi · Kontroles lapai jādarbojas visos scenārijos; var būt vairākas lapas: universāla vai tikai izvēlētam dalībniekam, ar savu darbības apgabalu · vēl nav izdarīts · Nodots tveršanas pavedienam, nav būvēts
 - PZ-211 · 12-29 · Trāpījumu uztveršana un mērķi · Trāpījumu tveršana ap mērķi nedrīkst traucēt iedarbināt caur kontroles lapu: apgabals apiet lapu, ja tā parādās · vēl nav izdarīts · Nodots tveršanas pavedienam, nav būvēts
+- PZ-212 · 12-29 · Vingrinājumi, projektors un Studio · Jāuzlabo Studio, lai tur visu var sakoriģēt; uz Studio daļām tikt uzreiz no logiem, un Studio saprot, kurš logs to atver, un rāda tā loga iestatīšanu; no augšējā paneļa atveras kopējais Studio · vēl nav izdarīts · Nodots Studio pavedienam, nav būvēts
+- PZ-213 · 12-29 · Vingrinājumi, projektors un Studio · Studio vajag vizualizācijas un skaidrojumus, kā tas darbosies · vēl nav izdarīts · Nodots Studio pavedienam, nav būvēts
 
 ## Kļūdas
 
@@ -575,6 +577,7 @@ Pašlaik nekas.
 - 07-06 [Gaida Jāņa aprobāciju] Drukājot visu komplektu, var izvēlēties, cik mērķus ar atšķirīgiem kodiem drukāt (ne obligāti 12 no katra) · Claude · 0.60.0 · 12-28 · Testa vidē 0.61.0; pārbaudīts tikai ar imitāciju, uz papīra nē · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
 - 07-07 [Plānots] Uztveršana 5.–48. stūru kodu komplektam · Claude · 12-28 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - 07-08 [Plānots] Punkti pēc mērķa zonām · Claude · 12-28 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- 07-09 [Plānots] Studio no loga atver tā loga iestatīšanu, no augšējā paneļa kopējo; vizualizācijas un skaidrojumi · Claude · 2026-12-29 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 
 ## 08 · Izaicinājumi un pamatkurss
 
