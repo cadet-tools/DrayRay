@@ -1,6 +1,6 @@
 # DRYRAY progress un plāns
 
-Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-29T07:00:00Z.
+Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-29T07:10:00Z.
 
 Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.65.0 (tveršanas lauka atskaite un 0.64.0 kameras; gaida tavu pārbaudi). Izvietošanā: nekas.
 
@@ -380,7 +380,7 @@ Pašlaik nekas.
 - PZ-201 · 12-29 · Progresa lapa un DRYRAY CONTROL · Tumšā, gaišā un sistēmas tēma, palielināms teksts CONTROL visās sadaļās; testa un publisko rīku neaiztikt · izdarīts · CONTROL 1.2.0; gaida tavu vērtējumu
 - PZ-202 · 12-29 · Progresa lapa un DRYRAY CONTROL · Aprobācijā pievienot bildes un uz tām norādīt kļūdas · izdarīts · CONTROL 1.3.0; gaida tavu vērtējumu
 - PZ-203 · 12-29 · Progresa lapa un DRYRAY CONTROL · Manus sarunā pateiktos punktus, arī vecos, ielikt aprobācijā ar parakstu „no Claude saziņas” · izdarīts · Šī sadaļa
-- PZ-204 · 12-29 · Kameras, tuvināšana un logu izkārtojums · Praktiskā pārbaude 0.65.0: atskaite un lauka paplašināšanās, kad mērķis nav redzams, principā darbojas · izdarīts · 0.65.0 testa vidē; tavs vārds sarunā 29.12.
+- PZ-204 · 12-29 · Kameras, tuvināšana un logu izkārtojums · Kad rāda „Mērķis nav redzams”, jāsākas atskaitei un laukam jāpaplašinās; 0.65.0 tā nenotiek (kļūda) · vēl nav izdarīts · Tavs vērojums 29.12.; labojums 0.66.1 top, vēl nav testa vidē
 - PZ-205 · 12-29 · Kameras, tuvināšana un logu izkārtojums · Ja redz vienu robežkodu, atskaite nesākas; mērķim jāskaitās redzamam tikai no 3 kodiem · vēl nav izdarīts · Labojums 0.66.1 top; vēl nav testa vidē
 
 ## Kļūdas
@@ -410,6 +410,7 @@ Pašlaik nekas.
 - B-02 · Telefons kā kamera pazaudē šāvienus pie maza kadru skaita · «Tu to redzēji; atkārtots imitācijā: ~2,5 kadri sekundē, 25 no 30 uzliesmojumiem nepienāk» (Pieraksts, ne tavi vārdi) · konstatēta 2026-12-28 0.49.2 · prioritāte augsta · Claude · Izstrādē · aprobācija: Nav pārbaudīts (0.55.0 ir brīdinājums, ne labojums) · https://github.com/cadet-tools/DrayRay/blob/main/docs/DRYRAY_PLANS.md
 - B-03 · Pamācības dizaina defekti · «aprobāciju neturpinu jo jau pamācībā ir dizaina defekti» (Tavi vārdi) · konstatēta 2026-12-26 0.46.1 · prioritāte nav noteikta · Codex · Gaida Jāņa aprobāciju · labota 0.46.3 · aprobācija: Codex apmācības sadaļu apstiprināji 27.12. · https://github.com/cadet-tools/DrayRay/blob/main/docs/DRYRAY_NEATRISINATIE.md
 - B-04 · Automātiskā telefona šāvienu skaita pārbaude ir nestabila · «telefons.cjs reizēm saskaita 10 šāvienus citādi» (Izstrādes pieraksts) · konstatēta 2026-12-28 0.52.0 · prioritāte zema · Claude · Plānots · aprobācija: Nav attiecināms · https://github.com/cadet-tools/DrayRay/actions/runs/52302195228
+- B-05 · 0.65.0: atskaite un lauka paplašināšanās nesākas, kad mērķis nav redzams · «Tā tam jādarbojas tagat tā nav» (Tavi vārdi) · konstatēta 2026-12-29 0.65.0 · prioritāte nav noteikta · Claude · Plānots · aprobācija: Nav pārbaudīts · https://dryray-control.cadet-latvia.workers.dev/#defekti
 
 ## Tagad notiek
 

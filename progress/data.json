@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T07:00:00Z",
+ "updated": "2026-12-29T07:10:00Z",
  "versions": {
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
@@ -3303,7 +3303,9 @@
    "retests": "0.64.0 punktus vari pārbaudīt šajā versijā; to rezultātus atzīmē pie 0.64.0",
    "how": "Atver testa vidi, pārlādē, pārliecinies par versiju 0.65.0. Pārbaudīts tikai ar imitāciju. Vajag 2 vai vairāk dalībniekus vienā kamerā un ieslēgtu „Tvert ap mērķi”.",
    "decision": "",
-   "bugs": [],
+   "bugs": [
+    "B-05"
+   ],
    "links": [
     [
      "Testa vide",
@@ -4275,6 +4277,23 @@
    "approbation": "Nav attiecināms",
    "link": "https://github.com/cadet-tools/DrayRay/actions/runs/52302195228",
    "history": []
+  },
+  {
+   "id": "B-05",
+   "title": "0.65.0: atskaite un lauka paplašināšanās nesākas, kad mērķis nav redzams",
+   "orig": "Tā tam jādarbojas tagat tā nav",
+   "source": "Tavi vārdi",
+   "found": "2026-12-29",
+   "foundIn": "0.65.0",
+   "prio": "nav noteikta",
+   "agent": "Claude",
+   "st": "planned",
+   "fixedIn": "",
+   "approbation": "Nav pārbaudīts",
+   "link": "https://dryray-control.cadet-latvia.workers.dev/#defekti",
+   "history": [
+    "Iespējamais cēlonis: redz vienu robežkodu; labojums 0.66.1 top"
+   ]
   }
  ],
  "restore": [
@@ -5463,7 +5482,8 @@
   "2026-12-29T06:10:00Z#387864",
   "2026-12-29T06:12:00Z#9b4c32",
   "2026-12-29T06:40:00Z#51cf74",
-  "2026-12-29T07:00:00Z#850792"
+  "2026-12-29T07:00:00Z#850792",
+  "2026-12-29T07:10:00Z#b705a0"
  ],
  "notes": [
   {
@@ -7094,9 +7114,9 @@
    "id": "PZ-204",
    "d": "12-29",
    "g": "Kameras, tuvināšana un logu izkārtojums",
-   "t": "Praktiskā pārbaude 0.65.0: atskaite un lauka paplašināšanās, kad mērķis nav redzams, principā darbojas",
-   "st": "done",
-   "e": "0.65.0 testa vidē; tavs vārds sarunā 29.12."
+   "t": "Kad rāda „Mērķis nav redzams”, jāsākas atskaitei un laukam jāpaplašinās; 0.65.0 tā nenotiek (kļūda)",
+   "st": "open",
+   "e": "Tavs vērojums 29.12.; labojums 0.66.1 top, vēl nav testa vidē"
   },
   {
    "id": "PZ-205",
