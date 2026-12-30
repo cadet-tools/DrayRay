@@ -1,6 +1,6 @@
 # Integrētais aprobācijas režīms (P16–P25)
 
-Stāvoklis 31.12.2026.: **testa vidē** (0.74.0, būve no `c578ef9`), automātiski pārbaudīts ar imitāciju, saglabāšana pārbaudīta tiešsaistē ar versiju 0.0.0. **Nav** publicēts; īpašnieks nav aprobējis (AP-133); īsts telefons un divi īsti monitori nav pārbaudīti. Skaitīšana un datu glabāšana: [CONTROL un aprobācija](../../nodosana/CONTROL_UN_APROBACIJA.md).
+Stāvoklis 31.12.2026.: **testa vidē** (0.74.0, būve no `3a976c2`; pilnais komplekts uz `c578ef9`), automātiski pārbaudīts ar imitāciju, saglabāšana pārbaudīta dzīvajā CONTROL ar versiju 0.0.0, testa vidē tiešsaistē pārbaudīta tikai īpašnieka ieejas gatavība un skati. **Nav** publicēts; īpašnieks nav aprobējis (AP-133); īsts telefons un divi īsti monitori nav pārbaudīti. Skaitīšana un datu glabāšana: [CONTROL un aprobācija](../../nodosana/CONTROL_UN_APROBACIJA.md).
 
 ## Kā to lieto īpašnieks
 

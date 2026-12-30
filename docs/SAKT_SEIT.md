@@ -155,7 +155,7 @@ Jāņa lēmums 30.12.2026.: DRYRAY darbiem ir sava Claude mākoņvide ar nosauku
 - Mainīgā pieejamību pārbauda, vērtību nerādot: `[ -n "$DRYRAY_TEST_PHRASE" ] && echo ir || echo nav`. Ja nav, pasaka Jānim un frāzi sarunā neprasa.
 - Cits konts vai rīks izveido tādu pašu vidi: trīs domēni un viens mainīgais.
 - **Pārbaudīts jaunajā vidē 31.12.2026. ap 01:55:** `DRYRAY_TEST_PHRASE` ir pieejams, visi trīs domēni atbild, un frāze atver testa vidi (0.74.0, būve `fcb54ed`) un CONTROL (1.6.0). `cloudflare/smoke.cjs` pret testa vidi izturēts; no mākoņvides Node vajag `NODE_USE_ENV_PROXY=1`. P14 dzīvā pārbaude 30.12. notika iepriekšējā vidē.
-- **Atrasts tajā pašā pārbaudē:** testa vides serveris īpašnieka frāzi vēl nepieņēma (`aprobacija/es` atbild `ready:false`), CONTROL to pieņēma (`ready:true`). Ticamākais iemesls: GitHub repozitorija Secrets nolasa, kad darbplūsmu ieliek rindā; testa vides darbplūsma sākās 01:21, pirms `APROBACIJA_PHRASE` nomaiņas. Pēc Secret maiņas vajag jaunu izvietošanu un `ready:true` pārbaudi abās vietās.
+- **Atrasts tajā pašā pārbaudē:** testa vides serveris īpašnieka frāzi vēl nepieņēma (`aprobacija/es` atbild `ready:false`), CONTROL to pieņēma (`ready:true`). Ticamākais iemesls: GitHub repozitorija Secrets nolasa, kad darbplūsmu ieliek rindā; testa vides darbplūsma sākās 01:21, pirms `APROBACIJA_PHRASE` nomaiņas. Pēc Secret maiņas vajag jaunu izvietošanu un `ready:true` pārbaudi abās vietās. **Novērsts 31.12.:** izvietots vēlreiz (`3a976c2`), tiešsaistē īpašnieka ieeja ir aktīva; `cloudflare/smoke.cjs` to tagad pārbauda.
 
 ### GitHub identitāte (A11)
 
