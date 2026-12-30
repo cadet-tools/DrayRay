@@ -1,22 +1,24 @@
 # Zaru karte (30.12.2026., pārbaudīta vēlreiz vakarā)
 
-GitHub `cadet-tools/DrayRay` ir **58 zari** (57 iepriekšējā auditā un jaunais `…2y0p9r`), tagu nav. `…` nozīmē `claude/project-thread-`. Tabula ir momentuzņēmums; pirms rīkojies, pārbaudi ar `git fetch --all`.
+GitHub `cadet-tools/DrayRay` ir **59 zari** (57 iepriekšējā auditā, `…2y0p9r` un `…fyarxz`), tagu nav. `…` nozīmē `claude/project-thread-`. Tabula ir momentuzņēmums; pirms rīkojies, pārbaudi ar `git fetch --all`.
 
 - „Commit ir zara vēsturē” **nepierāda**, ka iespēja pašreizējā versijā darbojas; to rāda [aprobācijas plāns](APROBACIJAS_PLANS.md) un testi.
 - Zarus nedzēš un neapvieno skaita mazināšanai.
-- PR 28, 29, 34, 40 ir atvērti. 28, 29 un 40 saturs jau ir testa zarā. PR 31 ir apvienots (28.12.).
-- **Unikāls darbs ārpus testa zara:** `…mwjxn4-03f` (bezsaiste), `…v2vjrk` (CONTROL), dokumenti (`…bpo023`); atcelti vai aizstāti: `…mwjxn4-041`, `codex/v0461-testi`. `…mwjxn4-030` un `…03e` ir gan `main`, gan testa zara vēsturē (iepriekš kļūdaini rakstīts, ka nav: pārbaude bija nepilnā klonā).
+- PR 31 ir apvienots (28.12.). Atvērtie PR: [zemāk](#atvērtie-pr-pārskatīti-3012-a18).
+- **Pēc veida:** 4 aktīvi, 1 gaida integrāciju, 1 nepabeigts, 40 jau integrēti, 2 vēsturiski vai aizstāti, 11 atjaunošanas punkti. To pašu dalījumu, integrācijas secību un šķēršļus rāda CONTROL „Paralēlie darbi” (`branches[]`, `integration`).
+- **Unikāls darbs ārpus testa zara:** `…mwjxn4-03f` (bezsaiste), `…v2vjrk` (CONTROL), dokumenti (`…bpo023`), `…fyarxz` (aprobācijas režīms); atcelti vai aizstāti: `…mwjxn4-041`, `codex/v0461-testi`. `…mwjxn4-030` un `…03e` ir gan `main`, gan testa zara vēsturē (iepriekš kļūdaini rakstīts, ka nav: pārbaude bija nepilnā klonā).
 - **Pirms skaiti commit vai meklē „vēsturē”, izpildi `git fetch --unshallow`.** Mākoņa sesijas klons var būt nepilns, un tad atbildes ir nepareizas.
 - Iepriekšējā auditā (57 zari: 45 testa zara vēsturē, 2 identiski, 1 jaunāks, 9 atšķirīgi) skaitļi kopš tā mainījušies ar nodošanas commit.
 
 | Zars | Pēdējais commit | Uzdevums | PR | Vēsturē | Stāvoklis un kāpēc saglabāt |
 |---|---|---|---|---|---|
-| `…2y0p9r` | šis zars; `git log -1` | P14 pārbaude un audits A01–A09 | – | nē | darba zars; saturs iekļauts `bpo023` |
+| `…fyarxz` | `git log -1` 12-30 | integrētais aprobācijas režīms P16–P25 | – | nē | **aktīvs**, izstrādē; satur arī `bpo023` |
+| `…2y0p9r` | darba zars; `git log -1` | P14 pārbaude un audits A01–A09 | – | nē | darba zars; saturs iekļauts `bpo023` |
 | `…bpo023` | `git log -1` 12-30 | pārņemšanas dokumentācija (P01–P15) | – | nē | **aktīvs**: spēkā esošie dokumenti virs `r9jpnf` |
 | `…r9jpnf` | `45c9ffa` 12-30 | apvienotā testa versija | 34 atvērts (melnraksts) | testa zarā | **aktīvs**: jaunākais programmas kods (0.74.0), testa vide; push to pārraksta |
 | `…b66q7r-taktiskie` | `a549e22` 12-30 | vingrinājumi, dueļi, mērķu bibliotēka | – | nē (1 commit) | kods iekļauts testa zarā; tikai nodošanas piezīme virs tā |
 | `…pm6k14` | `4253f9b` 12-30 | Studio | – | nē (1 commit) | kods iekļauts testa zarā; tikai nodošanas piezīme |
-| `…v2vjrk` | `0a332f3` 12-30 | DRYRAY CONTROL un progresa dati | – | nē (54 commit) | **aktīvs**: vienīgā CONTROL koda un `data.json` vieta; neapvienots, nedzēst |
+| `…v2vjrk` | `git log -1` 12-30 | DRYRAY CONTROL un progresa dati | – | nē | **aktīvs**: vienīgā CONTROL koda un `data.json` vieta; neapvienots, nedzēst |
 | `…7yngji` | `b9b0ee3` 12-30 | vairākas kameras (individuāli) | 39 apvienots r9jpnf; 40 mērķē šeit | nē (1 commit) | kods iekļauts; tikai nodošanas piezīme; PR 40 bāze |
 | `…9p6pwo` | `ab9d354` 12-30 | ceļvedis | – | nē (1 commit) | kods iekļauts testa zarā; tikai nodošanas piezīme |
 | `main` | `bb6330f` 12-30 | publiskā versija un sākumpunkts | – | main | **aktīvs**: publiskā programma 0.49.3; push publicē (izņemot `[skip ci]`) |
@@ -49,7 +51,7 @@ GitHub `cadet-tools/DrayRay` ir **58 zari** (57 iepriekšējā auditā un jaunai
 | `…b66q7r` | `ebb13b5` 12-25 | vingrinājumi (pirmā versija) | 29 atvērts (konflikti) | testa zarā | saturs testa zarā; PR 29 neapvienot |
 | `…my8vgu` | `0560511` 12-25 | trāpījumi ap mērķi (pirmā versija) | 28 atvērts | testa zarā | saturs testa zarā; PR 28 neapvienot |
 | `atjaunosana-v0.28.0` | `d6b5bc4` 12-25 | **atjaunošanas punkts**: publiskā pirms 0.49.2 | – | main | nedzēst |
-| `…mwjxn4-03f` | `f7d3bbb` 12-25 | darbs bez interneta, QR abos virzienos | – | nē (2 commit) | **unikāls nepabeigts darbs** (WIP 0.32.0); pirms turpināšanas jāpārnes uz jauno kodu |
+| `…mwjxn4-03f` | `f7d3bbb` 12-25 | darbs bez interneta, QR abos virzienos | – | nē (2 commit) | **unikāls nepabeigts darbs** (WIP 0.32.0); konflikti ar testa zaru 14 failos, tāpēc jāpārnes uz jauno kodu |
 | `…mwjxn4-030` | `7933a86` 12-25 | dalībnieka telefona pārskats 0.30.0 | 26 aizvērts | main | publicēts (caur PR 32) |
 | `…mwjxn4-03e` | `76edb9f` 12-25 | dalībnieku QR pieteikšanās 0.29.0 | 25 apvienots | main | publicēts (caur PR 32) |
 | `…mwjxn4-03d` | `e39d459` 12-25 | dalībnieka telefons 0.28.0 | 24 apvienots | main | publicēts |
@@ -69,6 +71,21 @@ GitHub `cadet-tools/DrayRay` ir **58 zari** (57 iepriekšējā auditā un jaunai
 | `…55awcy` | `240e7fb` 12-23 | 0.14.0–0.17.0 | 1–6 apvienoti | main | publicēts |
 | `atjaunosana-v0.13.0` | `8679b2c` 12-22 | **atjaunošanas punkts**: pirms saskarnes maiņas | – | main | nedzēst |
 | `audits-sakumstavoklis-2026-12-22` | `06afeb9` 12-22 | **atjaunošanas punkts**: neskarta sākotnējā versija D3 | – | main | nedzēst |
+
+## Atvērtie PR (pārskatīti 30.12., A18)
+
+| PR | Zars → mērķis | Faktiskais saturs | Rīcība |
+|---|---|---|---|
+| [28](https://github.com/cadet-tools/DrayRay/pull/28) | `my8vgu` → `main`, konflikti | viss zars ir testa zara vēsturē | neapvienot |
+| [29](https://github.com/cadet-tools/DrayRay/pull/29) | `b66q7r` → `main`, konflikti | viss zars ir testa zara vēsturē; vēlāk pārveidots jaunajā dizainā | neapvienot |
+| [34](https://github.com/cadet-tools/DrayRay/pull/34) | `r9jpnf` → `main`, bez konfliktiem, melnraksts | vienotā testa versija; nosaukumā 0.61.0, faktiski 0.74.0 | aktuāls; apvieno tikai pēc aprobācijas un Jāņa vārda |
+| [40](https://github.com/cadet-tools/DrayRay/pull/40) | `km70vw` → `7yngji`, bez konfliktiem | kods ir testa zarā; atšķiras tikai dokumenti, un tie ir `bpo023` | neapvienot |
+
+28, 29 un 40 paliek atvērti, līdz Jānis izlemj tos aizvērt; aizvēršana neko nedzēstu.
+
+## Konsolidācija (pēc P16–P25, Jāņa lēmums L21)
+
+Secību un šķēršļus uztur vienā vietā: CONTROL `integration`. Izmēģinājuma apvienošana 30.12. (neko nesaglabājot): `bpo023` un `fyarxz` testa zarā iekļaujas bez konfliktiem; `mwjxn4-03f` konfliktē 14 failos. Tas nav tests: pēc apvienošanas vajag pilnās pārbaudes.
 
 ## Privātais repozitorijs `cadet-tools/dryray-aprobacija`
 

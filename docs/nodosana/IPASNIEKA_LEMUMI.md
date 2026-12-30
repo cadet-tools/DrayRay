@@ -32,7 +32,8 @@ Pilns saraksts ir [AGENTS.md](../../AGENTS.md). Papildus:
 | Balss komandas, spoguļošana | balss komandas ieviesīs (28.12., aizstāj agrāko „atlikts”); spoguļošana ieviesta |
 | Darbs bez interneta | nav steidzams; pēc tiešsaistes funkcijām, bet līdz 1.0 ([vieta plānā](PLANS_1_0.md#darba-bez-interneta-vieta-10-plānā), 30.12.) |
 | Vairākas kameras, pozīcijas | līdz 12 mērķiem personai, telefoni un USB, vēlāk IP; līdz 8 pozīcijām (29.12.) |
-| Aprobācija | tikai DRYRAY CONTROL (29.12.) |
+| Aprobācija | DRYRAY CONTROL (29.12.); kad gatavs K-19, arī panelis esošajā testa vidē, ar to pašu datu uzskaiti (30.12., L20) |
+| Zaru konsolidācija, paralēla izstrāde, publicēšana | pēc P16–P25 viena testa versija; izstrāde turpinās paralēli aprobācijai; publiski pakāpeniski pēc apstiprinājuma (30.12., L21–L23) |
 | Testu apjoms | pilnie testi nopietnām izmaiņām un publiskajai videi; sīki labojumi ar `[sikums]` (28.12.) |
 | DRYRAY 1.0 | līdz 1.0 jāizpilda viss sākotnējais 13 posmu plāns, ieskaitot vajadzīgās praktiskās pārbaudes; NA17–NA23, citas projektora spēles un IP kameras pēc 1.0 (30.12., CONTROL L16–L18) |
 | Rezerves kopija | Jāņa datorā vai ārējā diskā, bez maksas pakalpojumiem (30.12., CONTROL L19) |

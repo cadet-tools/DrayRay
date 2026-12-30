@@ -11,7 +11,7 @@
 | 1. Mērķis un uzbūve | lāzera treniņu simulators pārlūkā; `app/` programma, `progress/` un `control/` panelis, `starpnieks/` savienošana, `cloudflare/` izvietošana, `tests/audits/` pārbaudes, `legacy/` vēsture |
 | 2. Publiskā versija | 0.49.3 (`main`, commit `dc7840d`) |
 | 3. Testa versija | 0.74.0 (zars `r9jpnf`, PR 34) |
-| 4. CONTROL versija | 1.4.0 |
+| 4. CONTROL versija | 1.5.0 |
 | 5. Jaunākais kods | `claude/project-thread-r9jpnf`; `bpo023` satur to pašu programmas kodu |
 | 6. Spēkā esošā dokumentācija | `claude/project-thread-bpo023` (30.12. vakarā atjaunots ar P14 un A01–A09 rezultātiem; Jāņa lēmums) |
 | 7. CONTROL un tā dati | `claude/project-thread-v2vjrk` |
@@ -130,6 +130,14 @@ Kad pārbaudes un izvietošana notiek GitHub: [DRYRAY_CLOUDFLARE.md](DRYRAY_CLOU
 | Google OAuth klients | 04. posms | vēl nav izveidots |
 
 30.12. vakarā pārbaudīts: Outland konts lasa un raksta abos repozitorijos. Testa vide un CONTROL bez frāzes atbild 401, tāpēc to saturs no Outland konta nav apskatīts. Mākoņa sesijai trīs `*.cadet-latvia.workers.dev` adreses jāatļauj vides tīkla iestatījumos (Outland kontā izdarīts).
+
+### GitHub identitāte (A11)
+
+Pārbaudīts 30.12.2026.: Outland Claude sesija GitHub strādā ar Claude GitHub lietotni **konta `cadet-tools` (repozitoriju īpašnieka) vārdā**. GitHub uz jautājumu „kas esmu” atbild `cadet-tools`, un abos repozitorijos šim kontam ir īpašnieka tiesības. Commit autors ir `Claude`.
+
+- Lietotāju `outland-admin` sesija neizmanto. Neatkarīgajā auditā minētās tiesības (publiskajā lasīt, privātajā nav) attiecas tikai uz cilvēku, kas pieslēdzas ar šo kontu; no sesijas dalībnieku sarakstu nolasīt nevar.
+- Mākoņa sesijai atļauti tikai šie divi repozitoriji. Ierobežojums, kuros zaros drīkst rakstīt, ir darba kārtība, nevis GitHub aizsardzība: `main` nav aizsargāts.
+- Piekļuve ir pietiekama, neko nemaina. Cits konts vai cilvēks strādā ar savu īpašnieka piešķirtu piekļuvi: rakstīšana abos repozitorijos, īpašnieka tiesības nevajag.
 
 **Privātais repozitorijs.** `main`: `aprobacija/<versija>.json` un attēli (raksta CONTROL serveris). Zars `claude/project-thread-bpo023`: `claude-nodosana-2026-12-30/` ar uzdevuma tekstu un projekta kopīgās mapes kopiju. Zars `claude/project-thread-2y0p9r`: tas pats un `aprobacija/agrakie-apstiprinajumi.json` (agrākie apstiprinājumi ar avotiem).
 

@@ -80,6 +80,18 @@ Posmi 01–09 ir pirmās pārdodamās versijas saturs; 10–12 to padara pārdod
 | Neatkarīgas rezerves kopijas kārtība savam datoram vai ārējam diskam, bez maksas pakalpojumiem | [kārtība](SAKT_SEIT.md#rezerves-kopijas) sagatavota; pirmā kopija jāizveido Jānim |
 | 23 defektus bez aprobācijas soļa saglabāt uzskaitē un sasaistīt P16–P25 ietvaros; nesaistītus programmas labojumus neveikt | izdarīts: soļi AP-84–AP-106 (CONTROL dati) |
 
+### 30.12.2026. · integrētā aprobācija un konsolidācija
+
+| Jāņa prasība (saīsināti) | Stāvoklis |
+|---|---|
+| Viena esošā testa vide un esošās adreses; slēdzis „Aprobācija” augšējā joslā visās galvenajās sadaļās un ierīcēs; panelis nosaka sadaļu, rāda pārbaudes un instrukciju, fiksē notikumus un kļūdas, pieņem vērtējumu, komentārus, attēlus un defektus; stāvoklis saglabājas; publiskajā saskarnē nav | P16–P25 darbā (CONTROL K-19, L20) |
+| Pārskats: progress kopā, pa moduļiem un posmiem; defekti, novērstie un atkārtoti pārbaudāmie; vēsture pa versijām; viena datu uzskaite ar CONTROL | P16–P25 darbā (K-19) |
+| Visu zaru konsolidācija vienā testa versijā pēc P16–P25, neko nezaudējot un nedublējot | karte un secība gatava; sāk pēc P16–P25 (K-20, L21) |
+| Izstrāde paralēli aprobācijai; atkārto tikai izmaiņu skartās pārbaudes | spēkā (L22) |
+| Pakāpeniska publicēšana esošajā adresē pēc apstiprinājuma | spēkā (L23) |
+| Pārbaudes: sīkiem labojumiem mērķētas, būtiskām izmaiņām, integrācijai un publicēšanai pilnās | spēkā ([AGENTS.md](../AGENTS.md)) |
+| Audita papildinājums A10–A19 | [STATUSS](nodosana/STATUSS.md) |
+
 ### 28.12.2026. · publicēšana un zari
 
 | Jāņa prasība (saīsināti) | Stāvoklis |
@@ -446,7 +458,7 @@ Jānim ir projektors un aizsargbrilles; pārbaude uz projektora vēl nav notikus
 
 ## Zari un PR
 
-Stāvoklis 29.12.2026. Zaru nosaukumi sākas ar `claude/project-thread-`. Zarus nedzēš.
+**Aktuālā karte (30.12.): [ZARI](nodosana/ZARI.md) un CONTROL „Paralēlie darbi”.** Zemāk stāvoklis 29.12.2026. Zaru nosaukumi sākas ar `claude/project-thread-`. Zarus nedzēš.
 
 **Vēl nav `main`:**
 
