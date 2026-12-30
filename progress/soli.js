@@ -70,6 +70,11 @@ const Soli = (() => {
       const list = recs.get(s.id), tech = Object.entries(docs).filter(([v, d]) => cmp(v, ver) <= 0 && d.tech && d.tech[s.id]).sort((a, b) => cmp(a[0], b[0])).map(([v, d]) => ({ ver: v, ...d.tech[s.id] })).pop();
       return { ...s, techDef: s.tech || [], tech, records: list.filter((r) => r.result !== 'none'), defects: found.filter((b) => b.steps.includes(s.id)), ...stepState(s, list, ver, info[s.id]) };
     });
+    // Tehniski novērsts defekts ir slēgts tikai tad, kad visi tā soļi īpašnieka apstiprināti; ja solis neizdodas, tas parādījies atkārtoti.
+    for (const b of found) if (b.from === 'register' && b.group === 'fixed' && b.steps.length) {
+      const own = steps.filter((s) => b.steps.includes(s.id));
+      if (own.some((s) => s.state === 'fail')) b.group = 'again'; else if (own.every((s) => s.state === 'ok')) b.group = 'closed';
+    }
     const chat = new Set((archive && archive.prasibas || []).map((x) => x.id));
     const reqs = [...new Map(data.phases.flatMap((p) => p.items.map((i) => [i.id, { id: i.id, t: i.t, phase: p.k, st: i.st, fact: !!(i.facts || {}).ok || chat.has(i.id), na: INACTIVE.includes(i.st) || (i.na || []).includes('ok'), built: !!(i.facts || {}).built }]))).values()]
       .filter((r) => !r.na).map((r) => {

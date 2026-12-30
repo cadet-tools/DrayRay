@@ -1,15 +1,24 @@
+// Attēlu samazina un pārveido par JPEG, lai nesūtītu lielus failus un failā nepaliktu slēpti dati.
+async function shrink(file) {
+  const image = await createImageBitmap(file);
+  const k = Math.min(1, 1600 / Math.max(image.width, image.height));
+  const canvas = Object.assign(document.createElement('canvas'), { width: Math.round(image.width * k), height: Math.round(image.height * k) });
+  canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height);
+  return canvas.toDataURL('image/jpeg', 0.82).split(',')[1];
+}
+
 // Kļūdas atzīmēšana uz attēla: bultiņa, rāmis, aplis, teksts. Atdod jaunu JPEG (base64) vai null, ja atceļ.
 // Sākotnējo attēlu nemaina: saglabātam attēlam atzīmētā kopija pievienojas klāt.
-function annotate(src) {
+function annotate(src, say = (lv) => lv) {
   return new Promise((done) => {
     const box = document.createElement('dialog');
     box.id = 'zimet';
-    box.setAttribute('aria-label', 'Atzīmēt kļūdu attēlā');
-    const tools = [['arrow', 'Bultiņa'], ['rect', 'Rāmis'], ['oval', 'Aplis'], ['text', 'Teksts']];
+    box.setAttribute('aria-label', say('Atzīmēt kļūdu attēlā', 'Mark the error on the picture'));
+    const tools = [['arrow', say('Bultiņa', 'Arrow')], ['rect', say('Rāmis', 'Frame')], ['oval', say('Aplis', 'Ellipse')], ['text', say('Teksts', 'Text')]];
     box.innerHTML = `<div class="bar2">${tools.map(([k, name], n) => `<button type="button" data-tool="${k}" aria-pressed="${!n}">${name}</button>`).join('')}
-      <input type="text" maxlength="80" placeholder="Teksts, ko ielikt" aria-label="Teksts, ko ielikt attēlā" hidden>
-      <button type="button" data-do="undo">Atsaukt</button><button type="button" data-do="save">Gatavs</button><button type="button" data-do="cancel">Atcelt</button></div>
-      <p class="mut">Velc ar peli vai pirkstu pār vietu, kur ir kļūda.</p><canvas></canvas>`;
+      <input type="text" maxlength="80" placeholder="${say('Teksts, ko ielikt', 'Text to add')}" aria-label="${say('Teksts, ko ielikt attēlā', 'Text to add to the picture')}" hidden>
+      <button type="button" data-do="undo">${say('Atsaukt', 'Undo')}</button><button type="button" data-do="save">${say('Gatavs', 'Done')}</button><button type="button" data-do="cancel">${say('Atcelt', 'Cancel')}</button></div>
+      <p class="mut">${say('Velc ar peli vai pirkstu pār vietu, kur ir kļūda.', 'Drag with the mouse or finger over the place with the error.')}</p><canvas></canvas>`;
     document.body.append(box);
     const canvas = box.querySelector('canvas'), ctx = canvas.getContext('2d'), input = box.querySelector('input');
     const image = new Image(), marks = [];

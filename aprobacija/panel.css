@@ -1,0 +1,105 @@
+/* Aprobācijas panelis. Krāsas, fonti un pogas nāk no app.css; programmas stilus šis fails neietekmē (programma ir savā rāmī). */
+html,body{height:100%;overflow:hidden}
+body{display:flex;height:100dvh;font-size:15px}
+#apRest{display:none}
+#apFrame{flex:1;min-width:0;height:100%;border:0;background:var(--bg)}
+#apPanel{flex:none;width:clamp(320px,26vw,440px);display:flex;flex-direction:column;min-height:0;background:var(--surface);border-left:3px solid var(--brand)}
+[hidden]{display:none!important}
+#apPanel button,#apPage button{--btn-h:38px;min-height:38px;padding-inline:10px;font-size:14px}
+#apPanel ul,#apPage ul{margin:0;padding:0;list-style:none}
+progress{display:block;width:100%;height:5px;border:0;appearance:none;background:var(--line)}
+progress::-webkit-progress-bar{background:var(--line)}progress::-webkit-progress-value{background:var(--go)}progress::-moz-progress-bar{background:var(--go)}
+progress.plain::-webkit-progress-value{background:var(--muted)}progress.plain::-moz-progress-bar{background:var(--muted)}
+.ap-bar{flex:none;display:flex;align-items:center;gap:8px;min-height:var(--bar-h);padding:0 10px 0 16px;border-bottom:1px solid var(--line)}
+.ap-bar>div{flex:1;min-width:0}
+.ap-bar b{display:block;font:500 17px/1.25 var(--display);letter-spacing:.03em;text-transform:uppercase;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.ap-bar small{display:block;color:var(--muted);font-size:13px}
+.ap-save[data-s=wait],.ap-save[data-s=login]{color:var(--warn)}.ap-save[data-s=error],.ap-save[data-s=conflict]{color:var(--bad)}
+#apPanel .icon{width:38px;padding:0;font-size:18px}
+.ap-tabs{flex:none;display:flex;gap:6px;padding:10px 16px 0}
+.ap-tabs button{flex:1 1 auto;white-space:nowrap;padding-inline:6px}
+.ap-tabs .on{--fill:var(--ink);--edge:var(--ink);color:var(--bg)}
+.ap-module{flex:none;padding:10px 16px 0}
+.ap-module select{width:100%;margin-bottom:8px}
+#apPanel select{min-height:38px;padding:0 10px;background:var(--bg);border:1px solid var(--line-2);color:var(--ink);font-size:15px;appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(-45deg,transparent 50%,var(--ink) 50%);background-size:6px 6px;background-repeat:no-repeat;background-position:calc(100% - 18px) 55%,calc(100% - 12px) 55%;padding-right:32px}
+.ap-step{flex:1;min-height:0;overflow:auto;padding:12px 16px 16px;line-height:1.45}
+.ap-step h2{margin:2px 0 8px;font:600 18px/1.35 var(--text);letter-spacing:0;text-transform:none}
+.ap-step h2:focus{outline:none}
+.ap-step h3{margin:12px 0 2px;color:var(--muted);font-size:13px}
+.ap-meta{color:var(--muted);font-size:13px;margin-top:4px}
+.ap-warn{color:var(--warn);margin:6px 0}
+.ap-state{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:600}
+.ap-state::before,.ap-dot{content:"";flex:none;width:9px;height:9px;transform:rotate(45deg);background:var(--c)}
+.ap-where{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px}
+.ap-where small{color:var(--muted);text-align:right}
+.ap-tech li{display:grid;grid-template-columns:18px 1fr;gap:4px;padding:5px 0;border-top:1px solid var(--line);font-size:14px}
+.ap-tech li:first-child{border:0}
+.ap-tech small,.ap-row small,.ap-list small{display:block;color:var(--muted);font-size:13px;font-weight:400}
+.ap-tech .y{color:var(--go)}.ap-tech .x{color:var(--bad)}.ap-tech .ask{color:var(--warn)}
+#apPanel .ap-plain li{padding:5px 0;border-top:1px solid var(--line);font-size:14px;overflow-wrap:anywhere}
+.ap-plain small{color:var(--muted);font-size:13px}
+#apPanel details{margin-top:12px}#apPanel summary{cursor:pointer;font-size:14px;font-weight:600;padding:4px 0}
+.ap-field{display:block;margin-top:12px}.ap-field>span{display:block;margin-bottom:5px;font-weight:600;font-size:14px}
+#apPanel :is(textarea,input[type=text],input[type=password]){display:block;width:100%;padding:9px 12px;background:var(--bg);border:1px solid var(--line-2);color:var(--ink);font:inherit;resize:vertical}
+#apPanel form button{width:100%;margin-top:8px}
+.ap-attach{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;margin-top:8px}
+.ap-file{position:relative;display:grid;place-items:center;min-height:38px;border:1px solid var(--line-2);font-size:14px;cursor:pointer;clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px),0 8px);background:var(--line-2)}
+.ap-file span{position:absolute;inset:1px;display:grid;place-items:center;background:var(--surface);clip-path:inherit}
+.ap-file:hover span,.ap-file:focus-within span{background:var(--surface-2)}
+.ap-file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.ap-pics{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.ap-pics:empty{display:none}
+.ap-pics img{display:block;height:84px;max-width:100%;border:1px solid var(--line-2)}
+.ap-pics span span{display:flex;gap:4px;margin-top:4px}
+#apPanel .ap-report{width:100%;margin-top:10px}
+.ap-check{display:flex;align-items:center;gap:10px;margin-top:12px}.ap-check input{width:22px;height:22px;accent-color:var(--brand)}
+.ap-auto{margin-top:12px;padding:9px 12px;background:var(--surface-2);font-size:13px;color:var(--muted)}
+.ap-acts{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 16px max(12px,env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+#apPanel .ap-acts button{--btn-h:44px;min-height:44px}
+.ap-acts .wide{grid-column:1/-1}.ap-three{display:grid;grid-template-columns:1fr 1.35fr 1fr;gap:8px}
+#apPanel .ap-three button{--btn-h:38px;min-height:38px;padding-inline:4px}
+.ap-rows li{border-top:1px solid var(--line)}.ap-rows li:first-child{border:0}
+.ap-rows .ap-row{--edge:transparent;--fill:transparent;display:flex;justify-content:flex-start;align-items:center;gap:12px;width:100%;padding:8px 4px!important;text-align:left;font-weight:400;font-size:15px!important;white-space:normal;text-transform:none;letter-spacing:0;font-family:var(--text)}
+.ap-rows .ap-row:hover{--fill:var(--surface-2)}
+.ap-row>span:last-child{flex:1;min-width:0}
+.ap-note{flex:none;margin:10px 16px 0;padding:10px 12px;background:var(--surface-2);border-left:3px solid var(--warn);font-size:14px;overflow-wrap:anywhere}
+.ap-note.bad{border-color:var(--bad)}.ap-note>div{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.ap-note:has(>button){display:flex;align-items:center;gap:8px}.ap-note:has(>button) p{flex:1}
+/* Sakļauts panelis: šaura josla malā. */
+@media (min-width:701px){
+  .ap-shut #apPanel{width:52px;align-items:center}
+  .ap-shut #apPanel>:not(.ap-bar){display:none}
+  .ap-shut .ap-bar{flex-direction:column-reverse;justify-content:flex-end;height:100%;padding:10px 0;border:0;gap:10px}
+  .ap-shut .ap-bar>div{flex:none;writing-mode:vertical-rl;max-height:60vh}
+  .ap-shut .ap-bar [data-act=shut]{writing-mode:vertical-rl;padding:12px 6px;height:auto;min-height:90px}
+}
+/* Pārskats aizsedz programmu; programma turpina darboties. */
+#apPage{position:fixed;inset:0 clamp(320px,26vw,440px) 0 0;overflow:auto;padding:20px clamp(16px,2.6vw,40px) 32px;background:var(--bg)}
+.ap-headrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:18px}.ap-headrow h1{flex:1 1 280px;font-size:26px}
+.ap-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 28px}
+.ap-sum p{margin-bottom:6px}.ap-sum b{font:500 26px/1.2 var(--display);margin-right:4px}.ap-sum small{display:block;margin-top:5px;color:var(--muted);font-size:13px}
+.ap-counts{display:flex;flex-wrap:wrap;gap:6px 22px;margin:16px 0;padding:12px 0;border-block:1px solid var(--line)}
+.ap-pair,.ap-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 36px;align-items:start}
+#apPage h2{margin:16px 0 4px;font-size:18px}
+.ap-list li{display:flex;align-items:center;gap:12px;padding:8px 0;border-top:1px solid var(--line)}
+.ap-list li>div{flex:1;min-width:0;overflow-wrap:anywhere}.ap-list progress{flex:none;width:90px}.ap-list .n{width:48px;text-align:right;font-variant-numeric:tabular-nums}
+.ap-stack{display:grid;gap:6px;flex:none}
+#zimet{width:min(1100px,100vw - 16px);max-width:none;max-height:calc(100dvh - 16px);padding:10px;background:var(--surface);color:var(--ink);border:1px solid var(--line-2)}
+#zimet::backdrop{background:rgba(0,0,0,.75)}#zimet .bar2{display:flex;flex-wrap:wrap;gap:6px}#zimet [aria-pressed=true]{--fill:var(--ink);--edge:var(--ink);color:var(--bg)}#zimet input{flex:1 1 12em;background:var(--bg);border:1px solid var(--line-2);padding:0 10px}
+#zimet canvas{display:block;margin:6px auto 0;max-width:100%;max-height:65dvh;touch-action:none;cursor:crosshair}
+@media (max-width:1100px){.ap-cols,.ap-pair{grid-template-columns:minmax(0,1fr)}}
+/* Telefons: josla apakšā; atvērts panelis paceļas virs programmas, neko tajā nepārbīdot. */
+@media (max-width:700px){
+  #apFrame{position:absolute;inset:0;width:100%;height:100%}
+  .ap-on #apFrame{height:calc(100% - 60px - env(safe-area-inset-bottom))}
+  #apPanel{position:fixed;inset:auto 0 0;width:auto;height:min(76dvh,640px);border-left:0;border-top:3px solid var(--brand);box-shadow:0 -16px 44px rgba(0,0,0,.65);z-index:3}
+  .ap-shut #apPanel{height:auto;box-shadow:none;padding-bottom:env(safe-area-inset-bottom)}
+  .ap-shut #apPanel>:not(.ap-bar){display:none}
+  .ap-bar{min-height:57px;padding:0 8px 0 14px}
+  .ap-shut .ap-bar b{font:600 15px/1.3 var(--text);letter-spacing:0;text-transform:none}
+  #apPanel button,#apPage button{--btn-h:44px;min-height:44px}
+  #apPanel .icon{width:44px}
+  .ap-tabs{padding:8px 12px 0}.ap-module{padding:8px 12px 0}.ap-step{padding:8px 14px 14px}.ap-acts{padding:8px 12px max(8px,env(safe-area-inset-bottom))}.ap-note{margin-inline:12px}
+  #apPage{inset:0 0 calc(60px + env(safe-area-inset-bottom));padding:14px 14px 24px;z-index:2}
+  .ap-sum{grid-template-columns:minmax(0,1fr)}
+  .ap-list progress{width:56px}
+}

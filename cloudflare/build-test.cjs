@@ -21,6 +21,11 @@ fs.copyFileSync(path.join(root, 'AUTORTIESIBAS.md'), path.join(out, 'AUTORTIESIB
 // Jāņa progresa un plāna lapa (progress/README.md): tikai testa vidē, atsevišķa no programmas.
 fs.cpSync(path.join(root, 'progress'), path.join(out, 'progress'), { recursive: true });
 edit('index.html', '</head>', '<script src="progress/redirect.js"></script></head>');
+// Aprobācijas režīms (aprobacija/): tikai testa vidē. Skripts ir pirmais, lai apvalks izveidotos, pirms programma sāk darbu.
+if (!publiska) {
+  fs.cpSync(path.join(root, 'aprobacija'), path.join(out, 'aprobacija'), { recursive: true });
+  edit('index.html', '<head>', '<head><script src="./aprobacija/start.js"></script>');
+}
 fs.mkdirSync(path.join(out, 'vendor'));
 fs.copyFileSync(path.join(cv, 'dist/opencv.js'), path.join(out, 'vendor/opencv.js'));
 fs.copyFileSync(path.join(cv, 'LICENSE'), path.join(out, 'vendor/opencv-LICENSE.txt'));

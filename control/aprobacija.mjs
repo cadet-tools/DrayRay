@@ -155,14 +155,25 @@ async function bug(env, body) {
 }
 
 // Visi ieraksti vienā reizē (panelim): visas versijas un defekti.
+// Agrākie īpašnieka apstiprinājumi no sarunām (9 prasības, 4 soļi). Failu tikai lasa: oriģināls paliek nemainīts.
+// Kamēr tas nav privātā repozitorija main zarā, to paņem no zara, kurā tas saglabāts.
+const ARCHIVE = 'aprobacija/agrakie-apstiprinajumi.json';
+async function archive(env) {
+    for (const ref of ['', '?ref=claude/project-thread-2y0p9r']) {
+        const r = await github(env, ARCHIVE + ref);
+        if (r.ok) return JSON.parse(unb64((await r.json()).content));
+    }
+    return null;
+}
 async function all(env) {
+    const old = await archive(env).catch(() => null);
     const r = await github(env, 'aprobacija');
-    if (r.status === 404) return { docs: {}, bugs: {} };
+    if (r.status === 404) return { docs: {}, bugs: {}, archive: old };
     if (!r.ok) throw new Error('github ' + r.status);
     const vers = (await r.json()).map((f) => f.name.replace(/\.json$/, '')).filter((v) => isVersion(v) && v !== '0.0.0')
         .sort((a, b) => b.localeCompare(a, undefined, { numeric: true })).slice(0, 40);
     const [bugs, ...docs] = await Promise.all([BUGS, ...vers].map((v) => read(env, v).then((x) => x.doc)));
-    return { docs: Object.fromEntries(vers.map((v, i) => [v, docs[i]])), bugs: bugs.bugs };
+    return { docs: Object.fromEntries(vers.map((v, i) => [v, docs[i]])), bugs: bugs.bugs, archive: old };
 }
 
 // private: arī lasīt drīkst tikai īpašnieks (testa vide, kur frāze var būt arī dalībniekiem).

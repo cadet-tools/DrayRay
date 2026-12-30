@@ -304,14 +304,6 @@ function marking(a) {
   <p><button type="button" class="done">${doc.done ? 'Atsākt aprobāciju' : 'Aprobācija pabeigta'}</button> <span class="mut said" role="status">${esc(doc.said || (doc.done ? `Pabeigta ${when(doc.done)}. Tagad vari uzrakstīt Claude: «aprobācija pabeigta».` : ''))}</span></p>`;
 }
 
-// Attēlu samazina un pārveido par JPEG, lai nesūtītu lielus failus un failā nepaliktu slēpti dati.
-async function shrink(file) {
-  const image = await createImageBitmap(file);
-  const k = Math.min(1, 1600 / Math.max(image.width, image.height));
-  const canvas = Object.assign(document.createElement('canvas'), { width: Math.round(image.width * k), height: Math.round(image.height * k) });
-  canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height);
-  return canvas.toDataURL('image/jpeg', 0.82).split(',')[1];
-}
 async function api(body, ver) {
   const r = await fetch(body ? SAVE : `${SAVE}?ver=${ver}`, body ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) } : { cache: 'no-store' });
   if (!r.ok) throw Object.assign(new Error(r.status), await r.json().catch(() => ({})), { status: r.status });
