@@ -11,7 +11,7 @@
 | 1. Mērķis un uzbūve | lāzera treniņu simulators pārlūkā; `app/` programma, `progress/` un `control/` panelis, `starpnieks/` savienošana, `cloudflare/` izvietošana, `tests/audits/` pārbaudes, `legacy/` vēsture |
 | 2. Publiskā versija | 0.49.3 (`main`, commit `dc7840d`) |
 | 3. Testa versija | 0.74.0 (zars `r9jpnf`, PR 34) |
-| 4. CONTROL versija | 1.4.0 |
+| 4. CONTROL versija | 1.5.0 |
 | 5. Jaunākais kods | `claude/project-thread-r9jpnf`; `bpo023` satur to pašu programmas kodu |
 | 6. Spēkā esošā dokumentācija | `claude/project-thread-bpo023` (30.12. vakarā atjaunots ar P14 un A01–A09 rezultātiem; Jāņa lēmums) |
 | 7. CONTROL un tā dati | `claude/project-thread-v2vjrk` |
