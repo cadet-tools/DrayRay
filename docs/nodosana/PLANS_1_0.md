@@ -31,10 +31,10 @@ Jāņa virziens (30.12.2026.): **līdz 1.0 jāizpilda sākotnējais 13 posmu pl�
 | 05-04 | 05 | Mērķu bibliotēka, komplekti pa 4 ar logo, drukāšana pēc vingrinājuma | gaida aprobāciju |
 | 05-05 | 05 | Vingrinājumi arī individuālajā profilā | gaida aprobāciju |
 | 05-06 | 05 | Vingrinājumi vadītāja nodarbībā | gaida aprobāciju |
-| 06-01 | 06 | Vairākas kameras: plāns apstiprināts, vēl nav uzbūvēts | plānots |
+| 06-01 | 06 | Vairākas kameras: plāns apstiprināts un uzbūvēts | gaida aprobāciju |
 | 06-02 | 06 | Vairākas kameras individuālajā un vadītāja režīmā, vingrinājumi pa kamerām | izstrādē |
 | 06-03 | 06 | Trases ar stacijām, laiks starp tām, «šaut / nešaut» un secība | plānots |
-| 06-04 | 06 | Vairākām kamerām der gan telefoni, gan USB kameras | plānots |
+| 06-04 | 06 | Vairākām kamerām der gan telefoni, gan USB kameras | gaida aprobāciju |
 | 06-06 | 06 | Līdz 12 mērķiem katrai personai, ar atšķirīgiem stūru kodiem | gaida aprobāciju |
 | 06-07 | 06 | Poga, kas izvēlēto kameru izliek lielajā logā; lielais laukums sadalās pa kamerām un vienā logā var redzēt abus mērķus | gaida aprobāciju |
 | 06-08 | 06 | Maināms paneļu platums ar rokturi (kā RouteMaster) | gaida aprobāciju |
@@ -84,9 +84,9 @@ Jāņa virziens (30.12.2026.): **līdz 1.0 jāizpilda sākotnējais 13 posmu pl�
 | K-08 | K | Ziņot, kad gatava jaunākā dokumentācija un kad gatava jauna versija, ar to, kas tajā ir | izstrādē |
 | K-10 | K | Balss komandas: programma izsauc komandas balsī | plānots |
 | K-11 | K | Progresa lapas dizains: īstais logo, visa ekrāna platums, teksts nepārklājas | gaida aprobāciju |
-| K-12 | K | Aprobāciju atzīmēt lapā ar komentāriem un attēliem, glabāt GitHub | uzbūvēts |
+| K-12 | K | Aprobāciju atzīmēt lapā ar komentāriem un attēliem, glabāt GitHub | gaida aprobāciju |
 | K-13 | K | Katrai jaunai testa versijai aprobācijas tabula un saite uz to progresa lapā (dara visi aģenti) | uzbūvēts |
-| K-14 | K | DRYRAY CONTROL: privāts vadības sākuma ekrāns ar astoņām sadaļām, atsevišķa izvietošana | uzbūvēts |
+| K-14 | K | DRYRAY CONTROL: privāts vadības sākuma ekrāns ar astoņām sadaļām, atsevišķa izvietošana | gaida aprobāciju |
 | K-15 | K | DRYRAY CONTROL nepilnību novēršana C01–C11: privātā glabātuve, sinhronizācija, uzskaite katrai versijai, punktu identifikatori, datu aizsardzība, paneļa versija, vecās adreses, testu uzskaite, publicēšanas statuss | gaida aprobāciju |
 | K-16 | K | DRYRAY CONTROL: tumšā, gaišā un sistēmas tēma, palielināms teksts un pieejamības iestatījumi visās sadaļās | gaida aprobāciju |
 | K-17 | K | DRYRAY CONTROL aprobācijā pievienot bildes un uz tām norādīt kļūdas | gaida aprobāciju |
@@ -147,20 +147,20 @@ Publicēts nenozīmē praktiski aprobēts; skat. aprobācijas plānu.
 | 05-08 | 05 | Citas projektora spēles: krītoši un kustīgi mērķi, ātrums, izsekošana, virtuāla šautuve | plānots |
 | 06-05 | 06 | IP kameras (ieplānot, vēlāk) | plānots |
 
-## Vajag Jāņa lēmumu (4)
+## Vajag Jāņa lēmumu (3)
 
 | ID | Posms | Prasība | Statuss |
 |---|---|---|---|
 | 03-14 | 03 | Darbs bez interneta (03.f), QR abos virzienos | darbs bez interneta ir „ne steidzams”; pieņemts, ka 03. posma daļa paliek 1.0 |
-| 06-21 | 06 | Vingrinājumi arī vadītāja nodarbībā (pēc 0.72.0, atsevišķs solis) | atkārto 05-06; vienu atzīmēt kā dublikātu |
 | 10-02 | 10 | Cenas un licences veids (tavs lēmums) | cenas un licences veids ir atlikts, bet 10. posms tos prasa |
 | 12-02 | 12 | Juridiskā persona, rekvizīti un juridiskā pārbaude | juridiskā persona atlikta, bet publicēšanai un pārdošanai vajadzīga |
 
-## Atcelts vai arhīvā (1)
+## Atcelts vai arhīvā (2)
 
 | ID | Posms | Prasība | Statuss |
 |---|---|---|---|
 | 00-08 | 00 | Izglītības režīms netiek turpināts, paliek arhīvā | atlikts |
+| 06-21 | 06 | Vingrinājumi arī vadītāja nodarbībā (pēc 0.72.0, atsevišķs solis) | atkārto 05-06; vienu atzīmēt kā dublikātu |
 
 ## Neapstiprinātas idejas (27)
 

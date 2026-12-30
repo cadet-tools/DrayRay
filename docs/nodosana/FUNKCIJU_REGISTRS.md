@@ -1,6 +1,6 @@
 # Funkcionalitātes un prasību reģistrs
 
-Ģenerēts ar [registri.py](registri.py) no CONTROL datiem (`progress/data.json`, 2026-12-30T17:30:00Z) un [CHANGELOG](../../CHANGELOG.md). Identifikatori ir tie paši, kas CONTROL panelī. Jāņa sākotnējie formulējumi un papildinājumu vēsture: [prasību reģistrs](../DRYRAY_PLANS.md#jāņa-prasību-reģistrs) un [uzdevumi](../uzdevumi/).
+Ģenerēts ar [registri.py](registri.py) no CONTROL datiem (`progress/data.json`, 2026-12-30T17:40:00Z) un [CHANGELOG](../../CHANGELOG.md). Identifikatori ir tie paši, kas CONTROL panelī. Jāņa sākotnējie formulējumi un papildinājumu vēsture: [prasību reģistrs](../DRYRAY_PLANS.md#jāņa-prasību-reģistrs) un [uzdevumi](../uzdevumi/).
 
 Kolonnas: U uzbūvēts, A automātiski pārbaudīts (imitācija), T testa vidē, Ap Jāņa praktiski apstiprināts, P publicēts.
 
@@ -110,27 +110,27 @@ Kolonnas: U uzbūvēts, A automātiski pārbaudīts (imitācija), T testa vidē,
 
 | ID | Prasība | Statuss | Versija | Zars | U | A | T | Ap | P | Defekti | Turpmāk / piezīme |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 06-01 | Vairākas kameras: plāns apstiprināts, vēl nav uzbūvēts | plānots | – | – | – | – | – | – | – | – | 28.12. |
+| 06-01 | Vairākas kameras: plāns apstiprināts un uzbūvēts (sākotnēji: Vairākas kameras: plāns apstiprināts, vēl nav uzbūvēts) | gaida aprobāciju | 0.64.0 | r9jpnf | jā | jā | jā | – | – | – | 0.56.0–0.64.0, testa vidē |
 | 06-02 | Vairākas kameras individuālajā un vadītāja režīmā, vingrinājumi pa kamerām | izstrādē | – | – | – | – | – | – | – | – | Telefoni un USB kameras; paralēli |
 | 06-03 | Trases ar stacijām, laiks starp tām, «šaut / nešaut» un secība | plānots | – | – | – | – | – | – | – | – | – |
-| 06-04 | Vairākām kamerām der gan telefoni, gan USB kameras | plānots | – | – | – | – | – | – | – | – | – |
+| 06-04 | Vairākām kamerām der gan telefoni, gan USB kameras | gaida aprobāciju | 0.64.0 | r9jpnf | jā | jā | jā | – | – | – | USB kameras un telefoni, testa vidē; ar īstu aprīkojumu vēl jāpārbauda |
 | 06-05 | IP kameras (ieplānot, vēlāk) | plānots | – | – | – | – | – | – | – | – | – |
 | 06-06 | Līdz 12 mērķiem katrai personai, ar atšķirīgiem stūru kodiem | gaida aprobāciju | 0.62.0 | r9jpnf | jā | jā | jā | – | – | – | Testa vidē 0.61.0; pārbaudīts tikai ar imitāciju |
 | 06-07 | Poga, kas izvēlēto kameru izliek lielajā logā; lielais laukums sadalās pa kamerām un vienā logā var redzēt abus mērķus | gaida aprobāciju | 0.62.0 | r9jpnf | jā | jā | jā | – | – | – | Automātiski pārbaudītas saistītās grupas, ne pilnais komplekts; testa vidē nav |
 | 06-08 | Maināms paneļu platums ar rokturi (kā RouteMaster) | gaida aprobāciju | 0.62.0 | r9jpnf | jā | jā | jā | – | – | – | Automātiski pārbaudītas saistītās grupas, ne pilnais komplekts; testa vidē nav |
-| 06-09 | Dalībnieka loga pogas izkārtot pa visu platumu (vispirms makets) | gaida aprobāciju | 0.66.0 | r9jpnf | jā | jā | jā | – | – | – | Būvēts 0.66.0; CI notiek, testa vidē vēl nav |
-| 06-10 | Panelī „Mērķis un kamera” mērķu pogas 1–12 nav saspiestas vienā rindā un 10–12 nelūzt (vispirms makets) | gaida aprobāciju | 0.66.0 | r9jpnf | jā | jā | jā | – | – | – | Būvēts 0.66.0; CI notiek, testa vidē vēl nav |
-| 06-11 | Mērķis nav rezervēts un pārliekams uz citu logu | gaida aprobāciju | 0.66.0 | r9jpnf | jā | jā | jā | – | – | – | Testa vidē vēl nav |
-| 06-12 | Kameras veida izvēle katrai kamerai | gaida aprobāciju | 0.71.0 | r9jpnf | jā | jā | jā | – | – | – | Vēl nav sākts |
-| 06-13 | Telefona priekšējās vai aizmugurējās kameras izvēle | gaida aprobāciju | 0.71.0 | r9jpnf | jā | jā | jā | – | – | – | Vēl nav sākts |
-| 06-14 | Vairākas kameras ar vairākiem mērķiem katrā (papildu iespēja) | gaida aprobāciju | 0.71.0 | r9jpnf | jā | jā | jā | – | – | – | Vēl nav sākts |
+| 06-09 | Dalībnieka loga pogas izkārtot pa visu platumu (vispirms makets) | gaida aprobāciju | 0.66.0 | r9jpnf | jā | jā | jā | – | – | – | Testa vidē kopš 0.66.0 |
+| 06-10 | Panelī „Mērķis un kamera” mērķu pogas 1–12 nav saspiestas vienā rindā un 10–12 nelūzt (vispirms makets) | gaida aprobāciju | 0.66.0 | r9jpnf | jā | jā | jā | – | – | – | Testa vidē kopš 0.66.0 |
+| 06-11 | Mērķis nav rezervēts un pārliekams uz citu logu | gaida aprobāciju | 0.66.0 | r9jpnf | jā | jā | jā | – | – | – | Testa vidē kopš 0.66.0 |
+| 06-12 | Kameras veida izvēle katrai kamerai | gaida aprobāciju | 0.71.0 | r9jpnf | jā | jā | jā | – | – | – | Testa vidē kopš 0.71.0 |
+| 06-13 | Telefona priekšējās vai aizmugurējās kameras izvēle | gaida aprobāciju | 0.71.0 | r9jpnf | jā | jā | jā | – | – | – | Testa vidē kopš 0.71.0 |
+| 06-14 | Vairākas kameras ar vairākiem mērķiem katrā (papildu iespēja) | gaida aprobāciju | 0.71.0 | r9jpnf | jā | jā | jā | – | – | – | Testa vidē kopš 0.71.0 |
 | 06-15 | Vadītājs var noņemt dalībnieku no pozīcijas | gaida aprobāciju | 0.67.0 | r9jpnf | jā | jā | jā | – | – | – | – |
 | 06-16 | Poga iziešanai no režīma „tver ap mērķi” | gaida aprobāciju | 0.66.2 | r9jpnf | jā | jā | jā | – | – | – | – |
 | 06-17 | Loga izmēru rokturi vadītāja logos | gaida aprobāciju | 0.67.0 | r9jpnf | jā | jā | jā | – | – | – | – |
 | 06-18 | Līdz 8 vienlaicīgām pozīcijām (F09, Studio ST15; apstiprināts 29.12.) (sākotnēji: Vairāk par 4 dalībniekiem (piedāvāti 8, nav apstiprināts)) | gaida aprobāciju | 0.71.0 | r9jpnf | jā | jā | jā | – | – | – | – |
 | 06-19 | Kontroles lapa dalībnieka logā: pārvietojams lodziņš, visos scenārijos, vairākas lapas (universāla vai vienam dalībniekam), tveršana ap mērķi to apiet | gaida aprobāciju | 0.69.0 | r9jpnf | jā | jā | jā | – | – | – | – |
 | 06-20 | F01–F10: režīmu sakārtošana, rezultāti pa mērķiem (plāns: https://claude.ai/artifact/QjLXxy77Y9NJph9yNXBPB9) | gaida aprobāciju | 0.72.0 | r9jpnf | jā | jā | jā | – | – | – | – |
-| 06-21 | Vingrinājumi arī vadītāja nodarbībā (pēc 0.72.0, atsevišķs solis) | gaida aprobāciju | 0.72.0 | r9jpnf | jā | jā | jā | – | – | – | – |
+| 06-21 | Vingrinājumi arī vadītāja nodarbībā (pēc 0.72.0, atsevišķs solis) | atcelts | 0.72.0 | r9jpnf | jā | jā | jā | – | – | – | Atkārto 05-06; uzskaita tur |
 
 ## 07. DRYRAY Studio
 
@@ -214,9 +214,9 @@ Kolonnas: U uzbūvēts, A automātiski pārbaudīts (imitācija), T testa vidē,
 | K-09 | Progress lasāms arī AI (PROGRESS.md un data.json), saite dokumentos | apvienots | – | main | jā | n/a | n/a | n/a | n/a | – | PR 37, galvenajā versijā |
 | K-10 | Balss komandas: programma izsauc komandas balsī | plānots | – | – | – | – | – | – | – | – | Tu izlēmi ieviest |
 | K-11 | Progresa lapas dizains: īstais logo, visa ekrāna platums, teksts nepārklājas | gaida aprobāciju | – | v2vjrk | jā | jā | jā | – | – | – | Testa vidē 0.61.0; pārbaudīts tikai ar imitāciju |
-| K-12 | Aprobāciju atzīmēt lapā ar komentāriem un attēliem, glabāt GitHub | uzbūvēts | – | v2vjrk | jā | jā | – | – | – | – | Uzbūvēts panelī; gaida privāto repozitoriju un atslēgu no tevis |
+| K-12 | Aprobāciju atzīmēt lapā ar komentāriem un attēliem, glabāt GitHub | gaida aprobāciju | – | v2vjrk | jā | jā | – | – | – | – | Pieslēgts privātajam repozitorijam; gaida tavu apstiprinājumu |
 | K-13 | Katrai jaunai testa versijai aprobācijas tabula un saite uz to progresa lapā (dara visi aģenti) | uzbūvēts | – | r9jpnf | jā | n/a | n/a | n/a | – | – | Sākot ar 0.61.0; ierakstīts norādēs aģentiem |
-| K-14 | DRYRAY CONTROL: privāts vadības sākuma ekrāns ar astoņām sadaļām, atsevišķa izvietošana | uzbūvēts | – | v2vjrk | jā | jā | – | – | – | – | Tava prasība 28.12.; pārbaudīts pārlūkā, vēl neesi apstiprinājis |
+| K-14 | DRYRAY CONTROL: privāts vadības sākuma ekrāns ar astoņām sadaļām, atsevišķa izvietošana | gaida aprobāciju | – | v2vjrk | jā | jā | – | – | – | – | Izvietots; vēl neesi apstiprinājis |
 | K-15 | DRYRAY CONTROL nepilnību novēršana C01–C11: privātā glabātuve, sinhronizācija, uzskaite katrai versijai, punktu identifikatori, datu aizsardzība, paneļa versija, vecās adreses, testu uzskaite, publicēšanas statuss | gaida aprobāciju | CONTROL 1.1.0 | v2vjrk | jā | jā | n/a | – | n/a | – | Izvietots DRYRAY CONTROL 1.1.0; pilns aprobācijas cikls īstajā panelī ar testa datiem izturēts. Gaida tavu praktisko pārbaudi |
 | K-16 | DRYRAY CONTROL: tumšā, gaišā un sistēmas tēma, palielināms teksts un pieejamības iestatījumi visās sadaļās | gaida aprobāciju | CONTROL 1.2.0 | v2vjrk | jā | jā | n/a | – | n/a | – | Tavs uzdevums 29.12. naktī. Publisko un testa rīku neaiztikt |
 | K-17 | DRYRAY CONTROL aprobācijā pievienot bildes un uz tām norādīt kļūdas | gaida aprobāciju | CONTROL 1.3.0 | v2vjrk | jā | jā | n/a | – | n/a | – | Bultiņa, rāmis, aplis, teksts; gaida tavu pārbaudi |

@@ -59,32 +59,23 @@ Skaitļi no `data.json` (atliktās, atceltās un neattiecināmās neskaita; NA i
 | Rādītājs | Skaits |
 |---|---|
 | Apstiprinātas prasības (bez NA) | 133 |
-| Uzbūvētas | 93 no 129 |
-| Automātiski pārbaudītas (imitācija) | 84 no 120 |
-| Testa vidē | 71 no 111 |
-| Jāņa praktiski apstiprinātas | 9 no 120 |
-| Publicētas | 30 no 118 |
+| Uzbūvētas | 94 no 128 |
+| Automātiski pārbaudītas (imitācija) | 85 no 119 |
+| Testa vidē | 72 no 110 |
+| Jāņa praktiski apstiprinātas | 9 no 119 |
+| Publicētas | 30 no 117 |
 | Aprobācijas soļi `AP-nn` | 82, no tiem „darbojas” 4 |
 | Atvērti vai nepārbaudīti defekti | 27 |
 | Neapstiprinātas idejas | 27 |
 
 Publiskā versija 0.49.3, testa versija 0.74.0, CONTROL 1.4.0.
 
-### Novecojuši ieraksti `data.json` (jālabo paneļa zarā)
+### Saskaņošana 30.12.
 
-| Ieraksts | Tagad rakstīts | Faktiski |
-|---|---|---|
-| 06-01 | plānots, nav uzbūvēts | uzbūvēts un testa vidē |
-| 06-04 | plānots | vairākas kameras (USB un telefons) uzbūvētas |
-| 06-09, 06-10, 06-11 | piezīmes „CI notiek”, „testa vidē nav” | testa vidē (0.74.0 satur) |
-| 06-12, 06-13, 06-14 | „Vēl nav sākts” | uzbūvēts 0.71.0 |
-| 06-21 | atsevišķa prasība | atkārto 05-06 |
-| K-12, K-14 | „gaida repo/atslēgu” u. c. | pieslēgts un uzbūvēts |
-| W1 | 0.69.0 | zarā `r9jpnf` testa vidē 0.74.0 |
-| W11 | „testing”, testa vidē nav | 0.62.0 ietilpst testa versijā |
+Novecojušie ieraksti (06-01, 06-04, 06-09–06-14, 06-21, K-12, K-14, W1, W11) salaboti zarā `v2vjrk`, commit `5f4337b`; 06-21 atcelts kā 05-06 dublikāts.
 
 ## Paralēlie darbi (P11)
 
-CONTROL `work[]` ir 13 ieraksti (W1–W13); rinda „Gaida testa vidi” ir tukša. Trūkst: ceļveža darbs (zars `9p6pwo`, 0.73.0–0.74.0), vingrinājumi vadītāja nodarbībā, šis nodošanas darbs (`bpo023`). Aktīvo zaru stāvoklis: [STATUSS](STATUSS.md) un [zaru karte](ZARI.md).
+CONTROL `work[]` ir W1–W16 (30.12. pievienoti trūkstošie W14–W16); rinda „Gaida testa vidi” ir tukša. Saite uz šo mapi panelī ir grupā „Caurviju prasības”; atsevišķo failu adreses W16 tekstā nav klikšķināmas. Aktīvo zaru stāvoklis: [STATUSS](STATUSS.md) un [zaru karte](ZARI.md).
 
 Noteikumi: `data.json` pirms labošanas paņem jaunāko un saglabā caur `node progress/check.cjs`; cita aģenta ierakstus nedzēš un aktīvu darbu nepārņem bez saskaņošanas; kopīgo testa vidi maina tikai ar Jāņa vārdu un pa vienai versijai.

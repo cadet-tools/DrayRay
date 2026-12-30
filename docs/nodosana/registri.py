@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Ģenerē funkciju reģistru, 1.0 apjomu un aprobācijas plānu no progress/data.json un CHANGELOG.md.
 Palaiž no repozitorija saknes: python3 -I docs/nodosana/registri.py [ceļš uz data.json].
-data.json pieder CONTROL (zars v2vjrk); šis skripts to tikai lasa. Ar roku ģenerētos failus nelabo."""
+data.json pieder CONTROL (zars v2vjrk); šis skripts to tikai lasa. Jaunāko ņem ar
+`git show origin/claude/project-thread-v2vjrk:progress/data.json > /tmp/data.json`. Ar roku ģenerētos failus nelabo."""
 import collections, json, re, sys
 
 d = json.load(open(sys.argv[1] if len(sys.argv) > 1 else 'progress/data.json', encoding='utf-8'))
