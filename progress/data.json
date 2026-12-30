@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T21:50:01Z",
+ "updated": "2026-12-30T22:30:01Z",
  "versions": {
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
@@ -4436,7 +4436,38 @@
     "03-08",
     "11-02",
     "03-01",
-    "02-04"
+    "02-04",
+    "00-03",
+    "00-06",
+    "02-01",
+    "00-04",
+    "02-03",
+    "T-08",
+    "T-04",
+    "06-16",
+    "03-05",
+    "03-11",
+    "03-09",
+    "03-10",
+    "03-12",
+    "00-02",
+    "02-02",
+    "07-05",
+    "07-06",
+    "07-11",
+    "04-02",
+    "09-01",
+    "04-01",
+    "03-13",
+    "K-12",
+    "K-14",
+    "K-15",
+    "K-16",
+    "K-17",
+    "K-18",
+    "K-19",
+    "CF-01",
+    "CF-03"
    ],
    "fixes": "Interaktīvs ceļvedis; aizstāj 0.73.0 slaidus",
    "retests": "B-06; 0.73.0 ceļveža punktus vairs nepārbaudi, pārējos agrākos pārbaudi šajā versijā",
@@ -4710,6 +4741,168 @@
      "note": "Defekts B-03, labots 0.46.3",
      "todo": "Izej apmācību datorā un telefonā",
      "expect": "Attēli, paraksti un pogas nepārklājas un nav apgriezti"
+    },
+    {
+     "id": "AP-108",
+     "t": "Visa saskarne latviski un angliski",
+     "result": "none",
+     "note": "Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija"
+    },
+    {
+     "id": "AP-110",
+     "t": "Sākuma ekrāns un izvēlne atver visas sadaļas",
+     "result": "none",
+     "note": "Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija"
+    },
+    {
+     "id": "AP-109",
+     "t": "Iestatījumi paliek pēc pārlādes",
+     "result": "none",
+     "note": "Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija"
+    },
+    {
+     "id": "AP-113",
+     "t": "Kājene un privātuma politika",
+     "result": "none",
+     "note": "Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija"
+    },
+    {
+     "id": "AP-111",
+     "t": "Drošības logs pirms treniņa",
+     "result": "none",
+     "note": "Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija"
+    },
+    {
+     "id": "AP-116",
+     "t": "Tveršana ap mērķi individuālajā treniņā",
+     "result": "none",
+     "note": "Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija"
+    },
+    {
+     "id": "AP-117",
+     "t": "Tveršanas slēdzis katra dalībnieka logā",
+     "result": "none",
+     "note": "Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija"
+    },
+    {
+     "id": "AP-118",
+     "t": "Pilna nodarbība ar rindu",
+     "result": "none",
+     "note": "Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija"
+    },
+    {
+     "id": "AP-121",
+     "t": "Iemesls pie neaktīvas pogas „Uz treniņu”",
+     "result": "none",
+     "note": "Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija"
+    },
+    {
+     "id": "AP-119",
+     "t": "Trāpījuma neieskaitīšana un sērijas atskaņošana",
+     "result": "none",
+     "note": "Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija"
+    },
+    {
+     "id": "AP-120",
+     "t": "„Turpināt” pozīcijā un milimetri analīzē",
+     "result": "none",
+     "note": "Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija"
+    },
+    {
+     "id": "AP-122",
+     "t": "Rezultātu ekrāns otram monitoram",
+     "result": "none",
+     "note": "Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija"
+    },
+    {
+     "id": "AP-107",
+     "t": "Pauze vienam un visiem",
+     "result": "none",
+     "note": "Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija"
+    },
+    {
+     "id": "AP-112",
+     "t": "Izvēle „Kamera / Grafiskais”",
+     "result": "none",
+     "note": "Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija"
+    },
+    {
+     "id": "AP-127",
+     "t": "Visas mērķu bibliotēkas druka",
+     "result": "none",
+     "note": "Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija"
+    },
+    {
+     "id": "AP-128",
+     "t": "Studio scenāriju bibliotēka",
+     "result": "none",
+     "note": "Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija"
+    },
+    {
+     "id": "AP-125",
+     "t": "Sēriju vēsture, grafiki un CSV",
+     "result": "none",
+     "note": "Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija"
+    },
+    {
+     "id": "AP-126",
+     "t": "Dalībnieku grupas un salīdzinājums",
+     "result": "none",
+     "note": "Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija"
+    },
+    {
+     "id": "AP-124",
+     "t": "Konts, dati un privātums",
+     "result": "none",
+     "note": "Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija"
+    },
+    {
+     "id": "AP-123",
+     "t": "Izstrādātāja režīms ar žurnālu",
+     "result": "none",
+     "note": "Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija"
+    },
+    {
+     "id": "AP-129",
+     "t": "CONTROL sadaļas un atzīmes",
+     "result": "none",
+     "note": "Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija"
+    },
+    {
+     "id": "AP-130",
+     "t": "CONTROL tēma un teksta izmērs",
+     "result": "none",
+     "note": "Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija"
+    },
+    {
+     "id": "AP-131",
+     "t": "Kļūdas atzīmēšana uz attēla",
+     "result": "none",
+     "note": "Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija"
+    },
+    {
+     "id": "AP-132",
+     "t": "Piezīmes no Claude saziņas",
+     "result": "none",
+     "note": "Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija"
+    },
+    {
+     "id": "AP-133",
+     "t": "Aprobācijas režīms",
+     "result": "none",
+     "note": "Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija"
+    },
+    {
+     "id": "AP-114",
+     "t": "Testa vide ar piekļuves frāzi",
+     "result": "none",
+     "note": "Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija"
+    },
+    {
+     "id": "AP-115",
+     "t": "Publiskā vide ar īstu kameru",
+     "result": "none",
+     "note": "Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija"
     }
    ],
    "table": ""
@@ -7893,7 +8086,8 @@
   "2026-12-30T21:50:00Z#66d69c",
   "2026-12-30T21:50:01Z#5ac1b9",
   "2026-12-30T21:50:01Z#0893a7",
-  "2026-12-30T21:50:01Z#2d0a72"
+  "2026-12-30T21:50:01Z#2d0a72",
+  "2026-12-30T22:30:01Z#c2ead5"
  ],
  "notes": [
   {
@@ -9679,6 +9873,3324 @@
    "t": "Pārņemšanas pārbaude P14, audita nepilnības A01–A09 un pēc tam integrētais aprobācijas režīms P16–P25 testa vidē",
    "st": "open",
    "e": "P14 un A01–A09: docs/nodosana/STATUSS.md; P16–P25 nav sākts"
+  }
+ ],
+ "modules": [
+  {
+   "id": "celvedis",
+   "t": "Ceļvedis un skaidrojumi",
+   "en": "Guide and explanations",
+   "files": [
+    "app/src/tour/",
+    "app/css/tour.css",
+    "app/src/help/"
+   ]
+  },
+  {
+   "id": "pamats",
+   "t": "Sākums, valoda un izvēlne",
+   "en": "Start screen, language and menu",
+   "files": [
+    "app/index.html",
+    "app/src/shell/",
+    "app/css/shell.css",
+    "app/css/app.css",
+    "app/src/i18n.js",
+    "app/src/content/",
+    "app/src/flow/home.js"
+   ]
+  },
+  {
+   "id": "pievienosanas",
+   "t": "Pievienošanās un apmācība",
+   "en": "Joining and training lessons",
+   "files": [
+    "app/src/flow/scanner.js",
+    "app/src/connect/shortcode.js",
+    "app/src/course/",
+    "app/src/flow/participant.js"
+   ]
+  },
+  {
+   "id": "tversana",
+   "t": "Uztveršana un tveršana",
+   "en": "Detection and capture",
+   "files": [
+    "app/src/engine/",
+    "app/src/shooter.js",
+    "app/src/laser.js",
+    "app/src/laserKind.js",
+    "app/src/autoCalib.js",
+    "app/src/zoom.js",
+    "app/src/homography.js",
+    "app/src/aruco-opencv.js"
+   ]
+  },
+  {
+   "id": "telefons",
+   "t": "Telefons kā kamera",
+   "en": "Phone as a camera",
+   "files": [
+    "app/src/connect/",
+    "app/src/flow/connect.js",
+    "app/src/flow/connectUi.js"
+   ]
+  },
+  {
+   "id": "kameras",
+   "t": "Vairākas kameras un mērķi",
+   "en": "Several cameras and targets",
+   "files": [
+    "app/src/flow/windowCams.js",
+    "app/src/flow/camGrid.js",
+    "app/src/flow/posts.js",
+    "app/src/flow/targetSplit.js",
+    "app/src/cameraTypes.js",
+    "app/src/camera.js",
+    "app/src/assign.js"
+   ]
+  },
+  {
+   "id": "nodarbiba",
+   "t": "Vadītāja nodarbība un logi",
+   "en": "Leader lesson and windows",
+   "files": [
+    "app/src/flow/lesson.js",
+    "app/src/flow/lanes.js",
+    "app/src/flow/queue.js",
+    "app/src/flow/rounds.js",
+    "app/src/flow/register.js",
+    "app/src/flow/notify.js",
+    "app/src/flow/gridHandles.js",
+    "app/src/flow/scoreboard.js",
+    "app/src/flow/safety.js",
+    "app/src/session.js"
+   ]
+  },
+  {
+   "id": "vingrinajumi",
+   "t": "Vingrinājumi un dueļi",
+   "en": "Exercises and duels",
+   "files": [
+    "app/src/drills/",
+    "app/src/exercises.js",
+    "app/src/flow/solo.js",
+    "app/src/scoring.js"
+   ]
+  },
+  {
+   "id": "studio",
+   "t": "Studio, druka un vadības lapas",
+   "en": "Studio, printing and control sheets",
+   "files": [
+    "app/src/studio/",
+    "app/src/control/",
+    "app/src/targets/",
+    "app/src/scenarios/",
+    "app/src/flow/targets.js"
+   ]
+  },
+  {
+   "id": "projektors",
+   "t": "Projektors",
+   "en": "Projector",
+   "files": [
+    "app/src/projector/",
+    "app/projector.html"
+   ]
+  },
+  {
+   "id": "rezultati",
+   "t": "Rezultāti, vēsture un dati",
+   "en": "Results, history and data",
+   "files": [
+    "app/src/flow/history.js",
+    "app/src/flow/groups.js",
+    "app/src/flow/groupLive.js",
+    "app/src/analysis/",
+    "app/src/data/",
+    "app/src/storage.js",
+    "app/src/account/",
+    "app/src/dev/"
+   ]
+  },
+  {
+   "id": "control",
+   "t": "DRYRAY CONTROL un vides",
+   "en": "DRYRAY CONTROL and sites",
+   "files": [
+    "progress/",
+    "control/",
+    "cloudflare/",
+    "aprobacija/"
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "AP-76",
+   "m": "celvedis",
+   "at": [
+    "sakums",
+    "*"
+   ],
+   "req": [
+    "07-10"
+   ],
+   "t": "„?” augšā atver ceļvedi jebkurā sadaļā",
+   "en": "“?” at the top opens the guide in every section",
+   "todo": "Nospied „?” augšā pa labi. Atkārto vēl divās sadaļās.",
+   "todoEn": "Press “?” at the top right. Repeat in two more sections.",
+   "expect": "Atveras „Ceļvedis” ar lauku „Ko gribi izdarīt?” un šai sadaļai noderīgo.",
+   "expectEn": "The guide opens with the field “What do you want to do?” and what is useful in this section.",
+   "tech": [
+    {
+     "k": "pass",
+     "css": "#guideDlg[open]",
+     "t": "Ceļveža logs atveras",
+     "en": "The guide window opens"
+    }
+   ]
+  },
+  {
+   "id": "AP-77",
+   "m": "celvedis",
+   "at": [
+    "celvedis",
+    "*"
+   ],
+   "req": [
+    "07-10"
+   ],
+   "t": "Lauks „Ko gribi izdarīt?” atrod scenāriju",
+   "en": "The field “What do you want to do?” finds a scenario",
+   "todo": "Ceļvedī ieraksti savu vajadzību, piemēram, „izdrukāt mērķus”.",
+   "todoEn": "In the guide type what you need, for example “print targets”.",
+   "expect": "Parādās atbilstošs scenārijs ar pogu „Vadi mani”.",
+   "expectEn": "A matching scenario appears with the button “Guide me”.",
+   "tech": [
+    {
+     "k": "pass",
+     "css": ".tour-list.found .tour-row",
+     "t": "Scenārijs atrasts",
+     "en": "A scenario was found"
+    }
+   ]
+  },
+  {
+   "id": "AP-78",
+   "m": "celvedis",
+   "at": [
+    "celvedis",
+    "*"
+   ],
+   "req": [
+    "07-10"
+   ],
+   "t": "„Vadi mani” apliek gredzenu īstajai pogai un pēc nospiešanas rāda nākamo",
+   "en": "“Guide me” rings the real button and moves on after you press it",
+   "todo": "Spied „Vadi mani” un izdari pirmos trīs soļus.",
+   "todoEn": "Press “Guide me” and do the first three steps.",
+   "expect": "Gredzens ir ap īsto pogu; pēc nospiešanas ceļvedis rāda nākamo.",
+   "expectEn": "The ring is around the real button; after you press it the guide shows the next one.",
+   "tech": [
+    {
+     "k": "pass",
+     "css": ".tour-card",
+     "t": "Ceļveža kartīte parādās",
+     "en": "The guide card appears"
+    },
+    {
+     "k": "pass",
+     "css": ".tour-card[data-step=\"3\"]",
+     "t": "Trīs soļi izieti",
+     "en": "Three steps done"
+    }
+   ]
+  },
+  {
+   "id": "AP-79",
+   "m": "celvedis",
+   "at": [
+    "celvedis",
+    "*"
+   ],
+   "req": [
+    "07-10"
+   ],
+   "need": [
+    "T"
+   ],
+   "t": "Kartīte neaizsedz spiežamo pogu ne datorā, ne telefonā",
+   "en": "The card never covers the button on computer or phone",
+   "todo": "Izej vienu scenāriju datorā un vienu telefonā.",
+   "todoEn": "Go through one scenario on the computer and one on the phone.",
+   "expect": "Izceltā poga vienmēr ir redzama un nospiežama.",
+   "expectEn": "The highlighted button is always visible and can be pressed.",
+   "tech": [
+    {
+     "k": "pass",
+     "css": ".tour-card",
+     "t": "Ceļveža kartīte parādās",
+     "en": "The guide card appears"
+    }
+   ]
+  },
+  {
+   "id": "AP-80",
+   "m": "celvedis",
+   "at": [
+    "celvedis",
+    "*"
+   ],
+   "req": [
+    "07-10"
+   ],
+   "t": "„Paslēpt”, „Atpakaļ”, „Izlaist” un × strādā",
+   "en": "“Hide”, “Back”, “Skip” and × work",
+   "todo": "Scenārija laikā pēc kārtas nospied „Paslēpt”, „Rādīt ceļvedi”, „Atpakaļ”, „Izlaist” un ×.",
+   "todoEn": "During a scenario press “Hide”, “Show guide”, “Back”, “Skip” and × in turn.",
+   "expect": "Katra poga dara to, kas uz tās rakstīts; × ceļvedi aizver.",
+   "expectEn": "Each button does what it says; × closes the guide.",
+   "tech": [
+    {
+     "k": "pass",
+     "css": ".tour-card",
+     "t": "Ceļveža kartīte parādās",
+     "en": "The guide card appears"
+    }
+   ]
+  },
+  {
+   "id": "AP-81",
+   "m": "celvedis",
+   "at": [
+    "celvedis",
+    "*"
+   ],
+   "req": [
+    "07-10"
+   ],
+   "t": "Progress un iesāktais solis paliek pēc pārlādes",
+   "en": "Progress and the current step survive a reload",
+   "todo": "Scenārija vidū pārlādē lapu.",
+   "todoEn": "Reload the page in the middle of a scenario.",
+   "expect": "Ceļvedis turpina no tā paša soļa; pabeigtie scenāriji paliek atzīmēti.",
+   "expectEn": "The guide continues from the same step; finished scenarios stay marked.",
+   "tech": [
+    {
+     "k": "pass",
+     "css": ".tour-card",
+     "t": "Ceļveža kartīte parādās",
+     "en": "The guide card appears"
+    }
+   ]
+  },
+  {
+   "id": "AP-82",
+   "m": "celvedis",
+   "at": [
+    "celvedis",
+    "*"
+   ],
+   "req": [
+    "07-10"
+   ],
+   "t": "Teksti ir saprotami latviski un angliski",
+   "en": "Texts are clear in Latvian and English",
+   "todo": "Izlasi viena scenārija soļus latviski, tad pārslēdz uz EN.",
+   "todoEn": "Read the steps of one scenario in Latvian, then switch to EN.",
+   "expect": "Abās valodās saprotams, kas jādara.",
+   "expectEn": "It is clear what to do in both languages.",
+   "tech": [
+    {
+     "k": "pass",
+     "css": ".tour-card",
+     "t": "Ceļveža kartīte parādās",
+     "en": "The guide card appears"
+    }
+   ]
+  },
+  {
+   "id": "AP-10",
+   "m": "celvedis",
+   "at": [
+    "aprikojums",
+    "iestatijumi",
+    "trenins",
+    "*"
+   ],
+   "req": [
+    "K-01"
+   ],
+   "need": [
+    "T"
+   ],
+   "t": "«?» skaidrojumi",
+   "en": "“?” explanations next to options",
+   "todo": "Atver dažus „?” pie izvēlēm datorā un telefonā.",
+   "todoEn": "Open a few “?” next to options on computer and phone.",
+   "expect": "Teksts ir saprotams un neko neaizsedz.",
+   "expectEn": "The text is clear and covers nothing."
+  },
+  {
+   "id": "AP-108",
+   "m": "pamats",
+   "at": [
+    "sakums",
+    "iestatijumi",
+    "*"
+   ],
+   "req": [
+    "00-03"
+   ],
+   "t": "Visa saskarne latviski un angliski",
+   "en": "The whole interface in Latvian and English",
+   "todo": "Pārslēdz LV un EN un izej galvenās sadaļas.",
+   "todoEn": "Switch between LV and EN and go through the main sections.",
+   "expect": "Viss teksts mainās uzreiz; nekas nav apgriezts vai otrā valodā.",
+   "expectEn": "All text changes at once; nothing is cut off or left in the other language.",
+   "tech": [
+    {
+     "k": "pass",
+     "css": "html[lang=en]",
+     "t": "Valoda pārslēgta uz EN",
+     "en": "Language switched to EN"
+    }
+   ]
+  },
+  {
+   "id": "AP-110",
+   "m": "pamats",
+   "at": [
+    "sakums",
+    "*"
+   ],
+   "req": [
+    "00-06",
+    "02-01",
+    "02-04"
+   ],
+   "t": "Sākuma ekrāns un izvēlne atver visas sadaļas",
+   "en": "The start screen and menu open every section",
+   "todo": "Atver katru sākuma šūnu un pēc tam katru izvēlnes rindu.",
+   "todoEn": "Open every cell on the start screen and then every menu row.",
+   "expect": "Katra sadaļa atveras; „Uz sākumu” vienmēr atved atpakaļ.",
+   "expectEn": "Every section opens; “To start” always brings you back.",
+   "tech": [
+    {
+     "k": "pass",
+     "css": "#navDlg[open]",
+     "t": "Izvēlne atveras",
+     "en": "The menu opens"
+    }
+   ]
+  },
+  {
+   "id": "AP-109",
+   "m": "pamats",
+   "at": [
+    "sakums",
+    "iestatijumi",
+    "*"
+   ],
+   "req": [
+    "00-04"
+   ],
+   "t": "Iestatījumi paliek pēc pārlādes",
+   "en": "Settings survive a reload",
+   "todo": "Nomaini valodu un šāvienu skaitu, tad pārlādē lapu.",
+   "todoEn": "Change the language and the number of shots, then reload the page.",
+   "expect": "Abas izvēles ir saglabātas un programma atveras bez kļūdām.",
+   "expectEn": "Both choices are kept and the app opens without errors."
+  },
+  {
+   "id": "AP-113",
+   "m": "pamats",
+   "at": [
+    "sakums",
+    "privatums",
+    "par"
+   ],
+   "req": [
+    "02-03"
+   ],
+   "t": "Kājene un privātuma politika",
+   "en": "Footer and privacy policy",
+   "todo": "Apskati kājeni datorā un telefonā un atver „Privātuma politika”.",
+   "todoEn": "Look at the footer on computer and phone and open “Privacy policy”.",
+   "expect": "Kājene ir vienā rindā: CADET.LV, DRYRAY, versija un privātuma politika; teksts atveras.",
+   "expectEn": "The footer is one row: CADET.LV, DRYRAY, version and privacy policy; the text opens.",
+   "tech": [
+    {
+     "k": "pass",
+     "css": "#info[data-route=privatums]:not(.hidden)",
+     "t": "Privātuma politika atvērta",
+     "en": "Privacy policy is open"
+    }
+   ]
+  },
+  {
+   "id": "AP-111",
+   "m": "pamats",
+   "at": [
+    "trenins",
+    "vingrinajumi"
+   ],
+   "req": [
+    "02-01"
+   ],
+   "t": "Drošības logs pirms treniņa",
+   "en": "Safety window before training",
+   "todo": "Individuālajā vidē izvēlies vingrinājumu un sāc.",
+   "todoEn": "In the individual mode choose an exercise and start.",
+   "expect": "Vispirms parādās drošības noteikumi; bez apstiprinājuma treniņš nesākas.",
+   "expectEn": "Safety rules appear first; training does not start without confirming them.",
+   "tech": [
+    {
+     "k": "pass",
+     "css": "#safetyDlg[open]",
+     "t": "Drošības logs parādās",
+     "en": "The safety window appears"
+    }
+   ]
+  },
+  {
+   "id": "AP-89",
+   "m": "pievienosanas",
+   "at": [
+    "sakums"
+   ],
+   "req": [
+    "03-08"
+   ],
+   "need": [
+    "T"
+   ],
+   "t": "„Pievienoties nodarbībai” sākumekrānā",
+   "en": "“Join a lesson” on the start screen",
+   "todo": "Telefonā atver sākumekrānu un spied „Pievienoties nodarbībai”.",
+   "todoEn": "On the phone open the start screen and press “Join a lesson”.",
+   "expect": "Poga ir zem valodas izvēles; var ievadīt īso kodu un skenēt QR.",
+   "expectEn": "The button is below the language choice; you can type the short code or scan a QR code."
+  },
+  {
+   "id": "AP-90",
+   "m": "pievienosanas",
+   "at": [
+    "sakums",
+    "savienot",
+    "*"
+   ],
+   "req": [
+    "03-08",
+    "03-03"
+   ],
+   "need": [
+    "T"
+   ],
+   "t": "Vienots QR skeneris ar sarkano līniju",
+   "en": "One QR scanner with the red line",
+   "todo": "Telefonā atver QR skeneri no katras vietas, kur tas ir.",
+   "todoEn": "On the phone open the QR scanner everywhere it is offered.",
+   "expect": "Visur vienāds pilnekrāna skats; sarkanai līnijai seko ēna pretējā pusē.",
+   "expectEn": "The same full screen everywhere; a shadow follows the red line on the opposite side."
+  },
+  {
+   "id": "AP-97",
+   "m": "pievienosanas",
+   "at": [
+    "sakums",
+    "*"
+   ],
+   "req": [
+    "03-08"
+   ],
+   "need": [
+    "T"
+   ],
+   "t": "QR skeneris pēc dalības beigām",
+   "en": "QR scanner after taking part",
+   "todo": "Telefonā pabeidz dalību.",
+   "todoEn": "Finish taking part on the phone.",
+   "expect": "Blakus īsajam kodam ir poga QR skenerim, un ar to var pievienoties jaunai nodarbībai.",
+   "expectEn": "Next to the short code there is a QR scanner button, and you can join a new lesson with it."
+  },
+  {
+   "id": "AP-86",
+   "m": "pievienosanas",
+   "at": [
+    "apmaciba"
+   ],
+   "req": [
+    "03-08",
+    "03-07"
+   ],
+   "t": "Komandai „Pie mērķiem!” ir skaidrojums",
+   "en": "The command “To the targets!” is explained",
+   "todo": "Apmācībā atver komandas un sameklē „Pie mērķiem!”.",
+   "todoEn": "In training lessons open the commands and find “To the targets!”.",
+   "expect": "Aprakstīts, kā doties pie mērķiem, ar piemēriem „Gar labo malu” un „Taisni”.",
+   "expectEn": "It explains how to go to the targets, with the examples “along the right edge” and “straight”."
+  },
+  {
+   "id": "AP-87",
+   "m": "pievienosanas",
+   "at": [
+    "apmaciba"
+   ],
+   "req": [
+    "03-08",
+    "03-07"
+   ],
+   "t": "Komandai „Uz sagatavošanās / izejas līniju soļos marš!” ir skaidrojums",
+   "en": "The preparation / exit line command is explained",
+   "todo": "Apmācībā atver komandas un sameklē „Uz sagatavošanās / izejas līniju soļos marš!”.",
+   "todoEn": "In training lessons open the commands and find “To the preparation / exit line, march!”.",
+   "expect": "Redzams, ka dalībnieks dodas uz šo līniju, dublējot komandu.",
+   "expectEn": "It says that the participant goes to this line, repeating the command."
+  },
+  {
+   "id": "AP-88",
+   "m": "pievienosanas",
+   "at": [
+    "apmaciba"
+   ],
+   "req": [
+    "03-08",
+    "03-07"
+   ],
+   "t": "Mēlītes nospiediena vingrinājums kustas pareizi",
+   "en": "The trigger exercise moves correctly",
+   "todo": "Apmācībā atver mēlītes vingrinājumu, lēni spied un atlaid.",
+   "todoEn": "In training lessons open the trigger exercise, press slowly and release.",
+   "expect": "Mēlīte kustas pareizajā virzienā un nestiepjas; izskats saskan ar programmu.",
+   "expectEn": "The trigger moves the right way without stretching; the look matches the app.",
+   "tech": [
+    {
+     "k": "see",
+     "css": ".trg-range",
+     "t": "Mēlītes vingrinājums atvērts",
+     "en": "Trigger exercise is open"
+    },
+    {
+     "k": "pass",
+     "css": ".trg-range[data-done]",
+     "t": "Vingrinājums izpildīts",
+     "en": "Exercise completed"
+    }
+   ]
+  },
+  {
+   "id": "AP-106",
+   "m": "pievienosanas",
+   "at": [
+    "apmaciba"
+   ],
+   "req": [
+    "02-04",
+    "03-07"
+   ],
+   "need": [
+    "T"
+   ],
+   "t": "Pamācības izskats",
+   "en": "How the lessons look",
+   "todo": "Izej apmācību datorā un telefonā.",
+   "todoEn": "Go through the training lessons on computer and phone.",
+   "expect": "Attēli, paraksti un pogas nepārklājas un nav apgriezti.",
+   "expectEn": "Pictures, captions and buttons do not overlap and are not cut off.",
+   "tech": [
+    {
+     "k": "see",
+     "css": ".course-item",
+     "t": "Apmācības saraksts atvērts",
+     "en": "Lesson list is open"
+    }
+   ]
+  },
+  {
+   "id": "AP-16",
+   "m": "tversana",
+   "at": [
+    "trenins"
+   ],
+   "req": [
+    "01-01",
+    "T-03"
+   ],
+   "need": [
+    "L"
+   ],
+   "t": "Trāpījumu tveršana ar īstu lāzeri un mērķi",
+   "en": "Capturing hits with a real laser and target",
+   "todo": "Šauj ar īstu lāzeri mērķī.",
+   "todoEn": "Shoot at the target with a real laser.",
+   "expect": "Katru trāpījumu uztver vienu reizi.",
+   "expectEn": "Every hit is captured once.",
+   "tech": [
+    {
+     "k": "see",
+     "css": "#app:not(.hidden)",
+     "t": "Treniņa skats atvērts",
+     "en": "Training view is open"
+    }
+   ]
+  },
+  {
+   "id": "AP-24",
+   "m": "tversana",
+   "at": [
+    "trenins"
+   ],
+   "req": [
+    "01-01",
+    "06-01"
+   ],
+   "need": [
+    "L"
+   ],
+   "t": "Viena kamera strādā kā 0.61.1 (tveršana, punkti, tuvināšana)",
+   "en": "A single camera still works (capture, points, zoom)",
+   "todo": "Ar vienu kameru izšauj sēriju un izmēģini tuvināšanu.",
+   "todoEn": "With one camera shoot a series and try the zoom.",
+   "expect": "Tveršana, punkti un tuvināšana darbojas kā iepriekš.",
+   "expectEn": "Capture, points and zoom work as before.",
+   "tech": [
+    {
+     "k": "see",
+     "css": "#app:not(.hidden)",
+     "t": "Treniņa skats atvērts",
+     "en": "Training view is open"
+    }
+   ]
+  },
+  {
+   "id": "AP-101",
+   "m": "tversana",
+   "at": [
+    "trenins",
+    "aprikojums"
+   ],
+   "req": [
+    "11-02",
+    "T-01"
+   ],
+   "need": [
+    "L"
+   ],
+   "t": "Auto kalibrācija ar īstu aprīkojumu",
+   "en": "Auto calibration with real equipment",
+   "todo": "Palaid auto kalibrāciju pie ierastā un pie gaišāka apgaismojuma, tad izšauj piecus šāvienus.",
+   "todoEn": "Run auto calibration in normal and in brighter light, then fire five shots.",
+   "expect": "Kalibrācija izdodas un visus piecus šāvienus uztver.",
+   "expectEn": "Calibration succeeds and all five shots are captured.",
+   "tech": [
+    {
+     "k": "see",
+     "css": "#app:not(.hidden)",
+     "t": "Treniņa skats atvērts",
+     "en": "Training view is open"
+    }
+   ]
+  },
+  {
+   "id": "AP-01",
+   "m": "tversana",
+   "at": [
+    "trenins"
+   ],
+   "req": [
+    "T-03"
+   ],
+   "need": [
+    "L"
+   ],
+   "t": "Trāpījumus uztver arī ap mērķi",
+   "en": "Hits around the target are captured too",
+   "todo": "Ieslēdz „Tvert ap” un šauj blakus mērķim.",
+   "todoEn": "Turn on “Capture around” and shoot next to the target.",
+   "expect": "Trāpījums blakus mērķim ir redzams.",
+   "expectEn": "A hit next to the target is shown.",
+   "tech": [
+    {
+     "k": "see",
+     "css": "#app:not(.hidden)",
+     "t": "Treniņa skats atvērts",
+     "en": "Training view is open"
+    }
+   ]
+  },
+  {
+   "id": "AP-02",
+   "m": "tversana",
+   "at": [
+    "trenins"
+   ],
+   "req": [
+    "T-06"
+   ],
+   "need": [
+    "L"
+   ],
+   "t": "Izslēgtajos laukumos trāpījumus neskaita",
+   "en": "Hits in excluded areas are not counted",
+   "todo": "Uzliec sarkano laukumu un šauj tajā.",
+   "todoEn": "Place a red area and shoot into it.",
+   "expect": "Trāpījumu neskaita.",
+   "expectEn": "The hit is not counted.",
+   "tech": [
+    {
+     "k": "see",
+     "css": "#app:not(.hidden)",
+     "t": "Treniņa skats atvērts",
+     "en": "Training view is open"
+    }
+   ]
+  },
+  {
+   "id": "AP-03",
+   "m": "tversana",
+   "at": [
+    "trenins"
+   ],
+   "req": [
+    "T-05",
+    "T-06"
+   ],
+   "t": "Zonas rokturi un laukumi testa režīmā",
+   "en": "Zone handles and areas in test mode",
+   "todo": "Pavelc zonas stūrus un sarkanos laukumus, arī testa režīmā.",
+   "todoEn": "Drag the zone corners and the red areas, also in test mode.",
+   "expect": "Viss velkas brīvi; laukumos trāpījumus neskaita.",
+   "expectEn": "Everything moves freely; hits in the areas are not counted.",
+   "tech": [
+    {
+     "k": "see",
+     "css": "#app:not(.hidden)",
+     "t": "Treniņa skats atvērts",
+     "en": "Training view is open"
+    }
+   ]
+  },
+  {
+   "id": "AP-04",
+   "m": "tversana",
+   "at": [
+    "trenins"
+   ],
+   "req": [
+    "T-07"
+   ],
+   "t": "Poga «pietuvināt mērķi / pilns skats»",
+   "en": "Button “zoom to target / full view”",
+   "todo": "Kad mērķis atrasts, loga pogu rindā spied „Mērķis”.",
+   "todoEn": "When the target is found, press “Target” in the window button row.",
+   "expect": "Skats pietuvinās mērķim; vēlreiz nospiežot, atgriežas pilnais skats.",
+   "expectEn": "The view zooms to the target; pressing again returns the full view.",
+   "tech": [
+    {
+     "k": "see",
+     "css": "#app:not(.hidden)",
+     "t": "Treniņa skats atvērts",
+     "en": "Training view is open"
+    }
+   ]
+  },
+  {
+   "id": "AP-06",
+   "m": "tversana",
+   "at": [
+    "trenins"
+   ],
+   "req": [
+    "T-10",
+    "T-14",
+    "T-16"
+   ],
+   "t": "Tuvināšana ar «nemainīt loga izmēru»; poga loga augšējā rindā",
+   "en": "Zoom with “keep the window size”; button in the top row",
+   "todo": "Loga augšējā rindā spied „Tuvināt” un ieslēdz „Nemainīt loga izmēru, mainīt skatu”.",
+   "todoEn": "In the window top row press “Zoom” and turn on “Keep the window size, change the view”.",
+   "expect": "Skats palielinās logā un to var pārbīdīt ar peli.",
+   "expectEn": "The view grows inside the window and can be moved with the mouse.",
+   "tech": [
+    {
+     "k": "see",
+     "css": ".zoom-box",
+     "t": "Tuvināšanas lodziņš atvērts",
+     "en": "Zoom box is open"
+    }
+   ]
+  },
+  {
+   "id": "AP-07",
+   "m": "tversana",
+   "at": [
+    "trenins"
+   ],
+   "req": [
+    "T-11"
+   ],
+   "need": [
+    "L"
+   ],
+   "t": "Katram sava lāzera krāsa",
+   "en": "Each participant has their own laser colour",
+   "todo": "Diviem dalībniekiem izvēlies atšķirīgas lāzera krāsas un šauj ar abiem.",
+   "todoEn": "Choose different laser colours for two participants and shoot with both.",
+   "expect": "Katram ieskaita tikai viņa krāsu.",
+   "expectEn": "Each one gets only their own colour counted.",
+   "tech": [
+    {
+     "k": "see",
+     "css": "#shooterGrid>*:nth-child(2)",
+     "t": "Redzami vismaz divi dalībnieku logi",
+     "en": "At least two participant windows are shown"
+    }
+   ]
+  },
+  {
+   "id": "AP-09",
+   "m": "tversana",
+   "at": [
+    "trenins"
+   ],
+   "req": [
+    "00-07"
+   ],
+   "need": [
+    "L"
+   ],
+   "t": "Kameras skata spoguļošana",
+   "en": "Mirroring the camera view",
+   "todo": "Tuvināšanas lodziņā ieslēdz „Spoguļattēls”.",
+   "todoEn": "Turn on “Mirror the picture” in the zoom box.",
+   "expect": "Kameras skats apgriežas, trāpījumi paliek pareizās vietās.",
+   "expectEn": "The camera view flips and hits stay in the right places.",
+   "tech": [
+    {
+     "k": "see",
+     "css": ".zoom-box",
+     "t": "Tuvināšanas lodziņš atvērts",
+     "en": "Zoom box is open"
+    }
+   ]
+  },
+  {
+   "id": "AP-116",
+   "m": "tversana",
+   "at": [
+    "trenins"
+   ],
+   "req": [
+    "T-08"
+   ],
+   "need": [
+    "L"
+   ],
+   "t": "Tveršana ap mērķi individuālajā treniņā",
+   "en": "Capture around the target in individual training",
+   "todo": "Individuālajā treniņā ieslēdz tveršanu ap mērķi, pievieno izslēgtu laukumu un šauj.",
+   "todoEn": "In individual training turn on capture around the target, add an excluded area and shoot.",
+   "expect": "Trāpījumi ap mērķi redzami; izslēgtajā laukumā tos neskaita.",
+   "expectEn": "Hits around the target are shown; in the excluded area they are not counted.",
+   "tech": [
+    {
+     "k": "see",
+     "css": "#aroundSolo",
+     "t": "Individuālā treniņa panelis atvērts",
+     "en": "Individual training panel is open"
+    }
+   ]
+  },
+  {
+   "id": "AP-117",
+   "m": "tversana",
+   "at": [
+    "trenins"
+   ],
+   "req": [
+    "T-04",
+    "06-16"
+   ],
+   "t": "Tveršanas slēdzis katra dalībnieka logā",
+   "en": "Capture switch in every participant window",
+   "todo": "Divu dalībnieku nodarbībā ieslēdz tveršanu ap mērķi tikai vienam.",
+   "todoEn": "In a lesson with two participants turn capture around the target on for one only.",
+   "expect": "Otra dalībnieka logā nekas nemainās.",
+   "expectEn": "Nothing changes in the other window.",
+   "tech": [
+    {
+     "k": "see",
+     "css": "#shooterGrid>*:nth-child(2)",
+     "t": "Redzami vismaz divi dalībnieku logi",
+     "en": "At least two participant windows are shown"
+    }
+   ]
+  },
+  {
+   "id": "AP-56",
+   "m": "tversana",
+   "at": [
+    "trenins"
+   ],
+   "req": [
+    "06-16",
+    "T-04"
+   ],
+   "t": "Kamēr logā tver ap mērķi, poga „Netvert ap” to izslēdz šim logam (0.66.2)",
+   "en": "“Do not capture around” turns it off for this window",
+   "todo": "Kad logā tver ap mērķi, spied „Netvert ap”.",
+   "todoEn": "While a window captures around the target, press “Do not capture around”.",
+   "expect": "Tveršana ap mērķi izslēdzas tikai šim logam.",
+   "expectEn": "Capture around the target turns off for this window only.",
+   "tech": [
+    {
+     "k": "see",
+     "css": "#app:not(.hidden)",
+     "t": "Treniņa skats atvērts",
+     "en": "Training view is open"
+    }
+   ]
+  },
+  {
+   "id": "AP-33",
+   "m": "tversana",
+   "at": [
+    "trenins"
+   ],
+   "req": [
+    "T-15"
+   ],
+   "need": [
+    "P"
+   ],
+   "t": "Vienā kamerā blakus mērķi vairs neredz: pēc 10 s atskaites tveršanas lauks paņem arī tā daļu",
+   "en": "When the neighbour target is lost, the area expands after 10 s",
+   "todo": "Vienā kamerā rādi divus mērķus un vienu aizsedz.",
+   "todoEn": "Show two targets to one camera and cover one.",
+   "expect": "Pēc 10 s atskaites otra mērķa lauks paņem arī aizsegtā daļu.",
+   "expectEn": "After a 10 s countdown the other target area takes the covered part too.",
+   "tech": [
+    {
+     "k": "see",
+     "css": "#shooterGrid>*:nth-child(2)",
+     "t": "Redzami vismaz divi dalībnieku logi",
+     "en": "At least two participant windows are shown"
+    }
+   ]
+  },
+  {
+   "id": "AP-34",
+   "m": "tversana",
+   "at": [
+    "trenins"
+   ],
+   "req": [
+    "T-15"
+   ],
+   "need": [
+    "P"
+   ],
+   "t": "Mērķi atkal redz: pēc atskaites sadalījums atgriežas",
+   "en": "When the target is seen again, the split returns",
+   "todo": "Atsedz mērķi.",
+   "todoEn": "Uncover the target.",
+   "expect": "Pēc atskaites sadalījums atgriežas.",
+   "expectEn": "After the countdown the split returns.",
+   "tech": [
+    {
+     "k": "see",
+     "css": "#shooterGrid>*:nth-child(2)",
+     "t": "Redzami vismaz divi dalībnieku logi",
+     "en": "At least two participant windows are shown"
+    }
+   ]
+  },
+  {
+   "id": "AP-35",
+   "m": "tversana",
+   "at": [
+    "trenins"
+   ],
+   "req": [
+    "T-15"
+   ],
+   "need": [
+    "P"
+   ],
+   "t": "Atskaite un skaidrojums ir lauka vidū un parādās tikai šajā situācijā",
+   "en": "Countdown is in the middle and only appears then",
+   "todo": "Vēro logu, kamēr aizsedz un atsedz mērķi.",
+   "todoEn": "Watch the window while you cover and uncover the target.",
+   "expect": "Atskaite un skaidrojums ir lauka vidū un citādi neparādās.",
+   "expectEn": "The countdown and note are in the middle and do not appear otherwise.",
+   "tech": [
+    {
+     "k": "see",
+     "css": "#shooterGrid>*:nth-child(2)",
+     "t": "Redzami vismaz divi dalībnieku logi",
+     "en": "At least two participant windows are shown"
+    }
+   ]
+  },
+  {
+   "id": "AP-36",
+   "m": "tversana",
+   "at": [
+    "trenins"
+   ],
+   "req": [
+    "T-15"
+   ],
+   "t": "Loga iestatījumos „Ja blakus mērķi neredz” (paplašināt vai nemainīt) un sekundes 3–60",
+   "en": "Setting “If the neighbour target is not seen”",
+   "todo": "Loga iestatījumos atver „Ja blakus mērķi neredz” un nomaini sekundes.",
+   "todoEn": "In the window settings open “If the neighbour target is not seen” and change the seconds.",
+   "expect": "Var izvēlēties paplašināt vai nemainīt un 3–60 sekundes; izvēle saglabājas.",
+   "expectEn": "You can choose to expand or not and 3–60 seconds; the choice is kept.",
+   "tech": [
+    {
+     "k": "see",
+     "css": "#app:not(.hidden)",
+     "t": "Treniņa skats atvērts",
+     "en": "Training view is open"
+    }
+   ]
+  },
+  {
+   "id": "AP-37",
+   "m": "tversana",
+   "at": [
+    "trenins"
+   ],
+   "req": [
+    "T-15"
+   ],
+   "need": [
+    "L",
+    "P"
+   ],
+   "t": "Paplašinātajā daļā trāpījumu skaita vienu reizi",
+   "en": "A hit in the expanded part counts once",
+   "todo": "Kad lauks paplašināts, šauj aizsegtā mērķa pusē.",
+   "todoEn": "When the area has expanded, shoot on the covered side.",
+   "expect": "Trāpījumu ieskaita vienu reizi.",
+   "expectEn": "The hit is counted once.",
+   "tech": [
+    {
+     "k": "see",
+     "css": "#shooterGrid>*:nth-child(2)",
+     "t": "Redzami vismaz divi dalībnieku logi",
+     "en": "At least two participant windows are shown"
+    }
+   ]
+  },
+  {
+   "id": "AP-38",
+   "m": "tversana",
+   "at": [
+    "trenins"
+   ],
+   "req": [
+    "T-15"
+   ],
+   "need": [
+    "P"
+   ],
+   "t": "Ar īstu kameru: aizsegšana īsāk par 10 s tveršanas lauku nemaina",
+   "en": "Covering for less than 10 s changes nothing",
+   "todo": "Aizsedz mērķi uz dažām sekundēm.",
+   "todoEn": "Cover the target for a few seconds.",
+   "expect": "Tveršanas lauks nemainās.",
+   "expectEn": "The capture area does not change.",
+   "tech": [
+    {
+     "k": "see",
+     "css": "#shooterGrid>*:nth-child(2)",
+     "t": "Redzami vismaz divi dalībnieku logi",
+     "en": "At least two participant windows are shown"
+    }
+   ]
+  },
+  {
+   "id": "AP-44",
+   "m": "tversana",
+   "at": [
+    "trenins"
+   ],
+   "req": [
+    "T-15"
+   ],
+   "need": [
+    "P"
+   ],
+   "t": "Viena mērķa kodus aizsedz, līdz rāda „Mērķis nav redzams” (arī ja redz vienu stūra kodu): otrā logā sākas atskaite, pēc tās lauks paplašinās",
+   "en": "Covering one target starts the countdown in the other window",
+   "todo": "Aizsedz viena mērķa kodus, līdz rāda „Mērķis nav redzams”; atkārto, atstājot redzamu vienu kodu.",
+   "todoEn": "Cover the codes of one target until “Target not visible” shows; repeat leaving one code visible.",
+   "expect": "Otrā logā sākas atskaite, pēc tās lauks paplašinās.",
+   "expectEn": "The countdown starts in the other window, then the area expands.",
+   "tech": [
+    {
+     "k": "see",
+     "css": "#shooterGrid>*:nth-child(2)",
+     "t": "Redzami vismaz divi dalībnieku logi",
+     "en": "At least two participant windows are shown"
+    }
+   ]
+  },
+  {
+   "id": "AP-45",
+   "m": "tversana",
+   "at": [
+    "trenins"
+   ],
+   "req": [
+    "T-15"
+   ],
+   "need": [
+    "P",
+    "L"
+   ],
+   "t": "Aizsedz abus mērķus: pēc atskaites abi lauki ir pilni, trāpījumus neskaita",
+   "en": "Covering both targets",
+   "todo": "Aizsedz abus mērķus un nogaidi atskaiti.",
+   "todoEn": "Cover both targets and wait for the countdown.",
+   "expect": "Abi lauki ir pilni un trāpījumus neskaita.",
+   "expectEn": "Both areas are full and hits are not counted.",
+   "tech": [
+    {
+     "k": "see",
+     "css": "#shooterGrid>*:nth-child(2)",
+     "t": "Redzami vismaz divi dalībnieku logi",
+     "en": "At least two participant windows are shown"
+    }
+   ]
+  },
+  {
+   "id": "AP-46",
+   "m": "tversana",
+   "at": [
+    "trenins"
+   ],
+   "req": [
+    "T-15"
+   ],
+   "need": [
+    "P"
+   ],
+   "t": "Mērķi atkal parāda: sākas atskaite, un lauks sadalās",
+   "en": "Showing both targets again",
+   "todo": "Atsedz abus mērķus.",
+   "todoEn": "Uncover both targets.",
+   "expect": "Sākas atskaite un lauks sadalās.",
+   "expectEn": "The countdown starts and the area splits.",
+   "tech": [
+    {
+     "k": "see",
+     "css": "#shooterGrid>*:nth-child(2)",
+     "t": "Redzami vismaz divi dalībnieku logi",
+     "en": "At least two participant windows are shown"
+    }
+   ]
+  },
+  {
+   "id": "AP-47",
+   "m": "tversana",
+   "at": [
+    "trenins"
+   ],
+   "req": [
+    "T-15"
+   ],
+   "need": [
+    "P",
+    "L"
+   ],
+   "t": "Parāda vienu mērķi: tas skaita uzreiz",
+   "en": "A target shown again counts at once",
+   "todo": "Atsedz vienu mērķi un uzreiz šauj tajā.",
+   "todoEn": "Uncover one target and shoot at it at once.",
+   "expect": "Trāpījumu ieskaita uzreiz.",
+   "expectEn": "The hit counts at once.",
+   "tech": [
+    {
+     "k": "see",
+     "css": "#shooterGrid>*:nth-child(2)",
+     "t": "Redzami vismaz divi dalībnieku logi",
+     "en": "At least two participant windows are shown"
+    }
+   ]
+  },
+  {
+   "id": "AP-98",
+   "m": "tversana",
+   "at": [
+    "trenins"
+   ],
+   "req": [
+    "11-03"
+   ],
+   "need": [
+    "L"
+   ],
+   "t": "Nekustīgs gaišs laukums nebloķē trāpījumus",
+   "en": "A still bright spot does not block hits",
+   "todo": "Atstāj kameras skatā nekustīgu gaišu laukumu un šauj mērķī.",
+   "todoEn": "Leave a still bright spot in view and shoot at the target.",
+   "expect": "Trāpījumus uztver.",
+   "expectEn": "Hits are captured.",
+   "tech": [
+    {
+     "k": "see",
+     "css": "#app:not(.hidden)",
+     "t": "Treniņa skats atvērts",
+     "en": "Training view is open"
+    }
+   ]
+  },
+  {
+   "id": "AP-99",
+   "m": "tversana",
+   "at": [
+    "trenins"
+   ],
+   "req": [
+    "11-04"
+   ],
+   "need": [
+    "I"
+   ],
+   "t": "IR profils ieskaita punktus bez manuālas ekspozīcijas",
+   "en": "IR profile counts points without manual exposure",
+   "todo": "Izvēlies IR kameru, manuālo ekspozīciju neiestati un šauj ar IR lāzeri.",
+   "todoEn": "Choose the IR camera, leave manual exposure unset and shoot with an IR laser.",
+   "expect": "Punktus ieskaita.",
+   "expectEn": "Points are counted.",
+   "tech": [
+    {
+     "k": "see",
+     "css": "#app:not(.hidden)",
+     "t": "Treniņa skats atvērts",
+     "en": "Training view is open"
+    }
+   ]
+  },
+  {
+   "id": "AP-100",
+   "m": "tversana",
+   "at": [
+    "trenins"
+   ],
+   "req": [
+    "11-05"
+   ],
+   "need": [
+    "L"
+   ],
+   "t": "Punkta vieta sakrīt ar trāpījumu",
+   "en": "The shown point matches the hit",
+   "todo": "Šauj mērķa centrā un pie četrām malām.",
+   "todoEn": "Shoot at the centre and near all four edges.",
+   "expect": "Punkts ekrānā ir tur, kur trāpīts.",
+   "expectEn": "The point on screen is where you hit.",
+   "tech": [
+    {
+     "k": "see",
+     "css": "#app:not(.hidden)",
+     "t": "Treniņa skats atvērts",
+     "en": "Training view is open"
+    }
+   ]
+  },
+  {
+   "id": "AP-102",
+   "m": "tversana",
+   "at": [
+    "trenins"
+   ],
+   "req": [
+    "11-06"
+   ],
+   "need": [
+    "L"
+   ],
+   "t": "Lielu gaišu laukumu neieskaita kā trāpījumu",
+   "en": "A large bright area is not counted",
+   "todo": "Uzspīdini mērķim lielu gaismas laukumu.",
+   "todoEn": "Shine a large patch of light on the target.",
+   "expect": "Trāpījumu neieskaita.",
+   "expectEn": "No hit is counted.",
+   "tech": [
+    {
+     "k": "see",
+     "css": "#app:not(.hidden)",
+     "t": "Treniņa skats atvērts",
+     "en": "Training view is open"
+    }
+   ]
+  },
+  {
+   "id": "AP-103",
+   "m": "tversana",
+   "at": [
+    "trenins"
+   ],
+   "req": [
+    "11-07"
+   ],
+   "need": [
+    "L"
+   ],
+   "t": "Krāsu filtrs ietekmē uztveršanu",
+   "en": "The colour filter affects detection",
+   "todo": "Izvēlies lāzera krāsu un šauj ar citas krāsas lāzeri, tad ar izvēlēto.",
+   "todoEn": "Choose a laser colour, shoot with another colour, then with the chosen one.",
+   "expect": "Ieskaita tikai izvēlēto krāsu.",
+   "expectEn": "Only the chosen colour counts.",
+   "tech": [
+    {
+     "k": "see",
+     "css": "#app:not(.hidden)",
+     "t": "Treniņa skats atvērts",
+     "en": "Training view is open"
+    }
+   ]
+  },
+  {
+   "id": "AP-104",
+   "m": "tversana",
+   "at": [
+    "trenins"
+   ],
+   "req": [
+    "11-08"
+   ],
+   "need": [
+    "L"
+   ],
+   "t": "Lāzers pauzes laikā nekļūst par fona troksni",
+   "en": "The laser does not become background noise during a pause",
+   "todo": "Pauzē turi lāzeru uz mērķa, turpini sēriju un šauj tajā pašā vietā.",
+   "todoEn": "During a pause hold the laser on the target, resume and shoot at the same place.",
+   "expect": "Trāpījumu uztver.",
+   "expectEn": "The hit is captured.",
+   "tech": [
+    {
+     "k": "see",
+     "css": "#app:not(.hidden)",
+     "t": "Treniņa skats atvērts",
+     "en": "Training view is open"
+    }
+   ]
+  },
+  {
+   "id": "AP-08",
+   "m": "telefons",
+   "at": [
+    "trenins",
+    "savienot"
+   ],
+   "req": [
+    "T-12"
+   ],
+   "need": [
+    "T"
+   ],
+   "t": "Telefona kadru skaita rādītājs un brīdinājums",
+   "en": "Phone frame rate and its warning",
+   "todo": "Pieslēdz telefonu kā kameru un vēro kadru skaitu; tad aizklāj gaismu vai attālinies no Wi-Fi.",
+   "todoEn": "Connect a phone as a camera and watch the frame rate; then dim the light or move away from Wi-Fi.",
+   "expect": "Skaits ir redzams, un pie zema skaita parādās brīdinājums.",
+   "expectEn": "The rate is shown, and a warning appears when it is low."
+  },
+  {
+   "id": "AP-23",
+   "m": "telefons",
+   "at": [
+    "trenins"
+   ],
+   "req": [
+    "06-07"
+   ],
+   "need": [
+    "T"
+   ],
+   "t": "Telefona skatā logi viens zem otra, pogas netraucē",
+   "en": "Windows are stacked on the phone",
+   "todo": "Telefonā atver treniņu ar divām kamerām.",
+   "todoEn": "Open training with two cameras on the phone.",
+   "expect": "Logi ir viens zem otra un pogas netraucē.",
+   "expectEn": "Windows are one below another and buttons are not in the way.",
+   "tech": [
+    {
+     "k": "see",
+     "css": "#app:not(.hidden)",
+     "t": "Treniņa skats atvērts",
+     "en": "Training view is open"
+    }
+   ]
+  },
+  {
+   "id": "AP-28",
+   "m": "telefons",
+   "at": [
+    "trenins"
+   ],
+   "req": [
+    "06-04"
+   ],
+   "need": [
+    "T"
+   ],
+   "t": "Telefons kā papildu kamera",
+   "en": "Phone as an extra camera",
+   "todo": "Dalībnieka logā pievieno telefonu kā papildu kameru.",
+   "todoEn": "Add a phone as an extra camera in a participant window.",
+   "expect": "Telefona attēls parādās tajā pašā logā.",
+   "expectEn": "The phone picture appears in the same window.",
+   "tech": [
+    {
+     "k": "see",
+     "css": "#app:not(.hidden)",
+     "t": "Treniņa skats atvērts",
+     "en": "Training view is open"
+    }
+   ]
+  },
+  {
+   "id": "AP-62",
+   "m": "telefons",
+   "at": [
+    "trenins",
+    "savienot"
+   ],
+   "req": [
+    "06-13"
+   ],
+   "need": [
+    "T"
+   ],
+   "t": "Telefona kameru var pārslēgt uz priekšējo vai aizmugurējo",
+   "en": "Switching between front and back phone camera",
+   "todo": "Pieslēgtam telefonam pārslēdz priekšējo un aizmugurējo kameru.",
+   "todoEn": "Switch a connected phone between the front and the back camera.",
+   "expect": "Attēls datorā nomainās, savienojums paliek.",
+   "expectEn": "The picture on the computer changes and the connection stays."
+  },
+  {
+   "id": "AP-85",
+   "m": "telefons",
+   "at": [
+    "trenins"
+   ],
+   "req": [
+    "03-08"
+   ],
+   "need": [
+    "T",
+    "P"
+   ],
+   "t": "Telefona un datora kamera neņem vienu un to pašu mērķi",
+   "en": "Phone and computer cameras never take the same target",
+   "todo": "Pieslēdz datora kameru un telefonu diviem dalībniekiem un parādi abām kamerām abus mērķus.",
+   "todoEn": "Connect a computer camera and a phone to two participants and show both targets to both cameras.",
+   "expect": "Katrs dalībnieks pats saņem savu mērķi; ar roku nekas nav jāmaina.",
+   "expectEn": "Each participant gets their own target; nothing has to be changed by hand.",
+   "tech": [
+    {
+     "k": "see",
+     "css": "#shooterGrid>*:nth-child(2)",
+     "t": "Redzami vismaz divi dalībnieku logi",
+     "en": "At least two participant windows are shown"
+    }
+   ]
+  },
+  {
+   "id": "AP-91",
+   "m": "telefons",
+   "at": [
+    "trenins",
+    "savienot"
+   ],
+   "req": [
+    "03-08"
+   ],
+   "need": [
+    "T"
+   ],
+   "t": "„Atjaunot savienojumu” datorā un telefonā",
+   "en": "“Restore the connection” on computer and phone",
+   "todo": "Pārtrauc telefona savienojumu un spied „Atjaunot savienojumu” telefonā; atkārto datorā.",
+   "todoEn": "Break the phone connection and press “Restore the connection” on the phone; repeat on the computer.",
+   "expect": "Poga ir abās ierīcēs un savienojums atjaunojas.",
+   "expectEn": "The button is on both devices and the connection returns."
+  },
+  {
+   "id": "AP-105",
+   "m": "telefons",
+   "at": [
+    "savienot",
+    "trenins",
+    "aprikojums"
+   ],
+   "req": [
+    "03-01"
+   ],
+   "need": [
+    "T"
+   ],
+   "t": "Vairāki pieslēgti telefoni šaurā ekrānā neiziet ārpus rāmja",
+   "en": "Several phones stay inside the frame on a narrow screen",
+   "todo": "Sašaurini datora logu un pieslēdz vairākus telefonus.",
+   "todoEn": "Make the computer window narrow and connect several phones.",
+   "expect": "Saraksts paliek rāmī un visas pogas ir redzamas.",
+   "expectEn": "The list stays in its frame and all buttons are visible."
+  },
+  {
+   "id": "AP-05",
+   "m": "kameras",
+   "at": [
+    "trenins"
+   ],
+   "req": [
+    "T-09",
+    "T-02"
+   ],
+   "need": [
+    "P",
+    "L"
+   ],
+   "t": "Vienai personai vairāki mērķi",
+   "en": "Several targets for one person",
+   "todo": "Vienam dalībniekam izvēlies divus mērķus un šauj abos.",
+   "todoEn": "Choose two targets for one participant and shoot at both.",
+   "expect": "Trāpījumi pierakstās pie pareizā mērķa.",
+   "expectEn": "Hits are recorded at the right target.",
+   "tech": [
+    {
+     "k": "see",
+     "css": "#app:not(.hidden)",
+     "t": "Treniņa skats atvērts",
+     "en": "Training view is open"
+    }
+   ]
+  },
+  {
+   "id": "AP-11",
+   "m": "kameras",
+   "at": [
+    "trenins"
+   ],
+   "req": [
+    "06-01",
+    "06-06"
+   ],
+   "need": [
+    "K",
+    "P",
+    "L"
+   ],
+   "t": "Vairākas kameras vienai personai, līdz 12 mērķiem",
+   "en": "Several cameras for one person, up to 12 targets",
+   "todo": "Pievieno otru kameru (USB vai telefonu) ar savu mērķi un šauj abos.",
+   "todoEn": "Add a second camera (USB or phone) with its own target and shoot at both.",
+   "expect": "Šāvieni no abām krājas vienā sērijā.",
+   "expectEn": "Shots from both collect in one series.",
+   "tech": [
+    {
+     "k": "see",
+     "css": "#app:not(.hidden)",
+     "t": "Treniņa skats atvērts",
+     "en": "Training view is open"
+    }
+   ]
+  },
+  {
+   "id": "AP-17",
+   "m": "kameras",
+   "at": [
+    "trenins"
+   ],
+   "req": [
+    "06-01"
+   ],
+   "need": [
+    "K"
+   ],
+   "t": "Otras kameras pievienošana ar „+ Pievienot kameru” un citu mērķi",
+   "en": "Adding a camera with “+ Add camera” and another target",
+   "todo": "Logā spied „+ Pievienot kameru” un izvēlies citu mērķi.",
+   "todoEn": "Press “+ Add camera” in the window and choose another target.",
+   "expect": "Otrā kamera parādās ar izvēlēto mērķi.",
+   "expectEn": "The second camera appears with the chosen target.",
+   "tech": [
+    {
+     "k": "see",
+     "css": "#app:not(.hidden)",
+     "t": "Treniņa skats atvērts",
+     "en": "Training view is open"
+    }
+   ]
+  },
+  {
+   "id": "AP-18",
+   "m": "kameras",
+   "at": [
+    "trenins"
+   ],
+   "req": [
+    "06-01"
+   ],
+   "need": [
+    "K",
+    "P",
+    "L"
+   ],
+   "t": "Kamera aiz stūra: viena sērija uz abiem mērķiem, trāpījumi pie pareizā mērķa",
+   "en": "Camera round the corner: one series, right targets",
+   "todo": "Otru kameru noliec citā vietā un izšauj vienu sēriju pa abiem mērķiem.",
+   "todoEn": "Place the second camera elsewhere and shoot one series at both targets.",
+   "expect": "Sērija ir viena, trāpījumi ir pie pareizā mērķa.",
+   "expectEn": "There is one series and hits are at the right target.",
+   "tech": [
+    {
+     "k": "see",
+     "css": "#app:not(.hidden)",
+     "t": "Treniņa skats atvērts",
+     "en": "Training view is open"
+    }
+   ]
+  },
+  {
+   "id": "AP-19",
+   "m": "kameras",
+   "at": [
+    "trenins"
+   ],
+   "req": [
+    "06-07"
+   ],
+   "need": [
+    "K"
+   ],
+   "t": "Lielais laukums sadalās pa kamerām; „Uz lielo laukumu” un „Rādīt visas”",
+   "en": "The large area splits by camera",
+   "todo": "Ar divām kamerām spied „Uz lielo laukumu” un „Rādīt visas”.",
+   "todoEn": "With two cameras press “To the large area” and “Show all”.",
+   "expect": "Vispirms viena kamera ir lielajā laukumā, tad atkal redzamas visas.",
+   "expectEn": "First one camera fills the large area, then all are shown again.",
+   "tech": [
+    {
+     "k": "see",
+     "css": "#app:not(.hidden)",
+     "t": "Treniņa skats atvērts",
+     "en": "Training view is open"
+    }
+   ]
+  },
+  {
+   "id": "AP-20",
+   "m": "kameras",
+   "at": [
+    "trenins"
+   ],
+   "req": [
+    "06-07",
+    "06-17"
+   ],
+   "need": [
+    "K"
+   ],
+   "t": "Rokturi starp logiem datorā; dubultklikšķis atjauno vienādus",
+   "en": "Handles between windows; double click makes them equal",
+   "todo": "Datorā velc rokturi starp logiem, tad veic dubultklikšķi.",
+   "todoEn": "On the computer drag the handle between windows, then double click it.",
+   "expect": "Izmērs mainās; dubultklikšķis atjauno vienādus.",
+   "expectEn": "The size changes; double click makes them equal again.",
+   "tech": [
+    {
+     "k": "see",
+     "css": "#app:not(.hidden)",
+     "t": "Treniņa skats atvērts",
+     "en": "Training view is open"
+    }
+   ]
+  },
+  {
+   "id": "AP-22",
+   "m": "kameras",
+   "at": [
+    "trenins"
+   ],
+   "req": [
+    "06-01"
+   ],
+   "need": [
+    "K"
+   ],
+   "t": "„Noņemt” un kameras maiņa nepalaiž liekas vai melnas rindas",
+   "en": "Removing or changing a camera leaves no empty rows",
+   "todo": "Noņem vienu kameru un nomaini otru.",
+   "todoEn": "Remove one camera and change the other.",
+   "expect": "Nepaliek liekas vai melnas rindas.",
+   "expectEn": "No extra or black rows are left.",
+   "tech": [
+    {
+     "k": "see",
+     "css": "#app:not(.hidden)",
+     "t": "Treniņa skats atvērts",
+     "en": "Training view is open"
+    }
+   ]
+  },
+  {
+   "id": "AP-26",
+   "m": "kameras",
+   "at": [
+    "trenins"
+   ],
+   "req": [
+    "06-04"
+   ],
+   "need": [
+    "K"
+   ],
+   "t": "„+ Pievienot kameru” dalībnieka logā pievieno USB kameru ar savu mērķi",
+   "en": "“+ Add camera” in a participant window adds a USB camera",
+   "todo": "Vadītāja nodarbībā dalībnieka logā spied „+ Pievienot kameru”.",
+   "todoEn": "In a leader lesson press “+ Add camera” in a participant window.",
+   "expect": "USB kamera pievienojas ar savu mērķi.",
+   "expectEn": "The USB camera is added with its own target.",
+   "tech": [
+    {
+     "k": "see",
+     "css": "#app:not(.hidden)",
+     "t": "Treniņa skats atvērts",
+     "en": "Training view is open"
+    }
+   ]
+  },
+  {
+   "id": "AP-27",
+   "m": "kameras",
+   "at": [
+    "trenins"
+   ],
+   "req": [
+    "06-04",
+    "06-10"
+   ],
+   "need": [
+    "K"
+   ],
+   "t": "To pašu var panelī „Mērķis un kamera” → „Vēl kameras”, arī nomainīt mērķi un noņemt",
+   "en": "The same from “Target and camera”",
+   "todo": "Loga panelī „Mērķis un kamera” atver „Vēl kameras”, nomaini mērķi un kameru noņem.",
+   "todoEn": "In the window panel “Target and camera” open “More cameras”, change the target and remove the camera.",
+   "expect": "Visas trīs darbības izdodas.",
+   "expectEn": "All three actions work.",
+   "tech": [
+    {
+     "k": "see",
+     "css": "#app:not(.hidden)",
+     "t": "Treniņa skats atvērts",
+     "en": "Training view is open"
+    }
+   ]
+  },
+  {
+   "id": "AP-29",
+   "m": "kameras",
+   "at": [
+    "trenins"
+   ],
+   "req": [
+    "06-04",
+    "06-20"
+   ],
+   "need": [
+    "K",
+    "L"
+   ],
+   "t": "Šāvieni no visām dalībnieka kamerām krājas vienā sērijā, tabulā redz mērķi",
+   "en": "Shots from all cameras collect in one series",
+   "todo": "Izšauj sēriju pa visām dalībnieka kamerām un atver tabulu.",
+   "todoEn": "Shoot a series at all cameras of a participant and open the table.",
+   "expect": "Sērija ir viena; tabulā redzams mērķis.",
+   "expectEn": "There is one series; the table shows the target.",
+   "tech": [
+    {
+     "k": "see",
+     "css": "#app:not(.hidden)",
+     "t": "Treniņa skats atvērts",
+     "en": "Training view is open"
+    }
+   ]
+  },
+  {
+   "id": "AP-30",
+   "m": "kameras",
+   "at": [
+    "trenins"
+   ],
+   "req": [
+    "06-07"
+   ],
+   "need": [
+    "K"
+   ],
+   "t": "Pieskaroties mazajam attēlam, to parāda visā logā; vēlreiz atpakaļ",
+   "en": "Touching the small picture shows it full size",
+   "todo": "Pieskaries mazajam kameras attēlam, tad vēlreiz.",
+   "todoEn": "Touch the small camera picture, then touch again.",
+   "expect": "Tas aizpilda logu un pēc tam atgriežas.",
+   "expectEn": "It fills the window and then returns.",
+   "tech": [
+    {
+     "k": "see",
+     "css": "#app:not(.hidden)",
+     "t": "Treniņa skats atvērts",
+     "en": "Training view is open"
+    }
+   ]
+  },
+  {
+   "id": "AP-31",
+   "m": "kameras",
+   "at": [
+    "trenins"
+   ],
+   "req": [
+    "06-04"
+   ],
+   "need": [
+    "K"
+   ],
+   "t": "„Sākt visiem” ar vairākiem dalībniekiem, kamēr vienam ir vairākas kameras",
+   "en": "“Start all” while one participant has several cameras",
+   "todo": "Ar diviem dalībniekiem, no kuriem vienam ir divas kameras, spied „Sākt visiem”.",
+   "todoEn": "With two participants, one having two cameras, press “Start all”.",
+   "expect": "Sērija sākas visiem reizē.",
+   "expectEn": "The series starts for everyone at once.",
+   "tech": [
+    {
+     "k": "see",
+     "css": "#shooterGrid>*:nth-child(2)",
+     "t": "Redzami vismaz divi dalībnieku logi",
+     "en": "At least two participant windows are shown"
+    }
+   ]
+  },
+  {
+   "id": "AP-32",
+   "m": "kameras",
+   "at": [
+    "trenins"
+   ],
+   "req": [
+    "06-04"
+   ],
+   "need": [
+    "K"
+   ],
+   "t": "Pēc lapas pārlādes papildu kameras pievienojas pašas",
+   "en": "After a reload extra cameras come back",
+   "todo": "Pārlādē lapu un atgriezies treniņā.",
+   "todoEn": "Reload the page and return to training.",
+   "expect": "Papildu kameras pievienojas pašas.",
+   "expectEn": "Extra cameras connect by themselves.",
+   "tech": [
+    {
+     "k": "see",
+     "css": "#app:not(.hidden)",
+     "t": "Treniņa skats atvērts",
+     "en": "Training view is open"
+    }
+   ]
+  },
+  {
+   "id": "AP-57",
+   "m": "kameras",
+   "at": [
+    "trenins",
+    "rezultati",
+    "progress"
+   ],
+   "req": [
+    "06-20"
+   ],
+   "need": [
+    "P",
+    "L"
+   ],
+   "t": "Šauj pa diviem mērķiem: vēsturē un CSV redzams dalījums pa mērķiem, pēc pārlādes saglabājas",
+   "en": "History and CSV show results by target",
+   "todo": "Šauj pa diviem mērķiem, atver vēsturi un CSV, tad pārlādē.",
+   "todoEn": "Shoot at two targets, open the history and the CSV, then reload.",
+   "expect": "Dalījums pa mērķiem redzams visur un saglabājas.",
+   "expectEn": "The split by target is shown everywhere and is kept.",
+   "tech": [
+    {
+     "k": "see",
+     "css": ".target-split",
+     "t": "Dalījums pa mērķiem redzams",
+     "en": "Split by target is shown"
+    }
+   ]
+  },
+  {
+   "id": "AP-58",
+   "m": "kameras",
+   "at": [
+    "trenins"
+   ],
+   "req": [
+    "06-20"
+   ],
+   "need": [
+    "T",
+    "L"
+   ],
+   "t": "Dalībnieka telefonā redzams viņa dalījums pa mērķiem",
+   "en": "The phone shows the split by target",
+   "todo": "Dalībnieks ar telefonu izšauj sēriju pa diviem mērķiem.",
+   "todoEn": "A participant with a phone shoots a series at two targets.",
+   "expect": "Telefonā redzams dalījums pa mērķiem.",
+   "expectEn": "The phone shows the split by target."
+  },
+  {
+   "id": "AP-60",
+   "m": "kameras",
+   "at": [
+    "trenins",
+    "aprikojums"
+   ],
+   "req": [
+    "06-12"
+   ],
+   "need": [
+    "K",
+    "I"
+   ],
+   "t": "Vienā treniņā divas dažāda veida kameras",
+   "en": "Two different camera types in one session",
+   "todo": "Pievieno parasto un IR kameru un katrai izvēlies tipu.",
+   "todoEn": "Add an ordinary and an IR camera and choose the type of each.",
+   "expect": "Katra kamera darbojas ar savu veidu.",
+   "expectEn": "Each camera works with its own type."
+  },
+  {
+   "id": "AP-61",
+   "m": "kameras",
+   "at": [
+    "trenins"
+   ],
+   "req": [
+    "06-14"
+   ],
+   "need": [
+    "K",
+    "P"
+   ],
+   "t": "Papildu kamera ar diviem mērķiem",
+   "en": "An extra camera with two targets",
+   "todo": "Papildu kamerai izvēlies divus mērķus.",
+   "todoEn": "Choose two targets for an extra camera.",
+   "expect": "Abi mērķi tiek atrasti un uzskaitīti.",
+   "expectEn": "Both targets are found and counted.",
+   "tech": [
+    {
+     "k": "see",
+     "css": "#app:not(.hidden)",
+     "t": "Treniņa skats atvērts",
+     "en": "Training view is open"
+    }
+   ]
+  },
+  {
+   "id": "AP-83",
+   "m": "kameras",
+   "at": [
+    "trenins"
+   ],
+   "req": [
+    "06-06"
+   ],
+   "need": [
+    "K",
+    "T"
+   ],
+   "t": "Cik logu var salikt ar savām kamerām un telefoniem (robeža 12)",
+   "en": "How many windows your cameras and phones allow (limit 12)",
+   "todo": "Pievieno visas pieejamās kameras un telefonus.",
+   "todoEn": "Add all the cameras and phones you have.",
+   "expect": "Programma paliek lietojama; pieraksti, cik izdevās.",
+   "expectEn": "The app stays usable; note how many worked.",
+   "tech": [
+    {
+     "k": "see",
+     "css": "#app:not(.hidden)",
+     "t": "Treniņa skats atvērts",
+     "en": "Training view is open"
+    }
+   ]
+  },
+  {
+   "id": "AP-25",
+   "m": "nodarbiba",
+   "at": [
+    "trenins"
+   ],
+   "req": [
+    "06-09"
+   ],
+   "t": "Vadītāja logos dalībnieka vārds nav apgriezts, pogas ir zem tā",
+   "en": "The participant name is not cut off, buttons are below it",
+   "todo": "Atver nodarbību ar diviem dalībniekiem un apskati logus.",
+   "todoEn": "Open a lesson with two participants and look at the windows.",
+   "expect": "Vārds redzams pilnībā, pogas ir zem tā.",
+   "expectEn": "The name is fully visible and the buttons are below it.",
+   "tech": [
+    {
+     "k": "see",
+     "css": "#shooterGrid>*:nth-child(2)",
+     "t": "Redzami vismaz divi dalībnieku logi",
+     "en": "At least two participant windows are shown"
+    }
+   ]
+  },
+  {
+   "id": "AP-118",
+   "m": "nodarbiba",
+   "at": [
+    "nodarbiba",
+    "trenins",
+    "dalibnieki"
+   ],
+   "req": [
+    "03-05"
+   ],
+   "need": [
+    "T"
+   ],
+   "t": "Pilna nodarbība ar rindu",
+   "en": "A full lesson with a queue",
+   "todo": "Izlozē secību, izsauc dalībniekus un novadi vienu pilnu apli ar telefoniem.",
+   "todoEn": "Draw the order, call participants and run one full round with phones.",
+   "expect": "Dalībnieks telefonā saņem aicinājumu, apstiprina „Esmu pozīcijā”, šauj un redz savu rezultātu.",
+   "expectEn": "The participant gets the call on the phone, confirms “I am in position”, shoots and sees the result.",
+   "tech": [
+    {
+     "k": "see",
+     "css": "#app:not(.hidden)",
+     "t": "Treniņa skats atvērts",
+     "en": "Training view is open"
+    }
+   ]
+  },
+  {
+   "id": "AP-121",
+   "m": "nodarbiba",
+   "at": [
+    "nodarbiba",
+    "drosiba",
+    "dalibnieki"
+   ],
+   "req": [
+    "03-11"
+   ],
+   "t": "Iemesls pie neaktīvas pogas „Uz treniņu”",
+   "en": "Reason next to the inactive “To training” button",
+   "todo": "Sagatavošanā atstāj neapstiprinātu drošību un ej uz pēdējo soli.",
+   "todoEn": "In the preparation leave safety unconfirmed and go to the last step.",
+   "expect": "Blakus neaktīvajai pogai rakstīts iemesls; to nospiežot, nonāk vajadzīgajā solī.",
+   "expectEn": "The reason is written next to the inactive button; pressing it takes you to the right step.",
+   "tech": [
+    {
+     "k": "pass",
+     "css": "#launchWhy:not(.hidden)",
+     "t": "Iemesls parādās",
+     "en": "The reason appears"
+    }
+   ]
+  },
+  {
+   "id": "AP-84",
+   "m": "nodarbiba",
+   "at": [
+    "nodarbiba"
+   ],
+   "req": [
+    "03-08"
+   ],
+   "t": "Sēriju un piegājienu skaitu var mainīt pie pozīcijām",
+   "en": "Series and turns can be changed at the positions",
+   "todo": "Atver soli „Pozīcijas” un maini „Sērijas vienā piegājienā” un „Piegājieni”; atkārto, kad secība izlozēta.",
+   "todoEn": "Open the step “Positions” and change “Series per turn” and “Turns”; repeat after the order is drawn.",
+   "expect": "Jaunie skaitļi stājas spēkā un izlozētā secība saglabājas.",
+   "expectEn": "The new numbers apply and the drawn order is kept.",
+   "tech": [
+    {
+     "k": "see",
+     "css": "#regTurns",
+     "t": "Pozīciju solis atvērts",
+     "en": "Positions step is open"
+    }
+   ]
+  },
+  {
+   "id": "AP-92",
+   "m": "nodarbiba",
+   "at": [
+    "trenins"
+   ],
+   "req": [
+    "03-08",
+    "T-02"
+   ],
+   "need": [
+    "P"
+   ],
+   "t": "Viena kamera: katram dalībniekam automātiski savs mērķis",
+   "en": "One camera: everyone gets their own target",
+   "todo": "Ar vienu kameru sāc nodarbību diviem dalībniekiem un parādi divus dažādus mērķus.",
+   "todoEn": "With one camera start a lesson for two participants and show two different targets.",
+   "expect": "Katrs pats saņem citu mērķi.",
+   "expectEn": "Each one gets a different target automatically.",
+   "tech": [
+    {
+     "k": "see",
+     "css": "#shooterGrid>*:nth-child(2)",
+     "t": "Redzami vismaz divi dalībnieku logi",
+     "en": "At least two participant windows are shown"
+    }
+   ]
+  },
+  {
+   "id": "AP-93",
+   "m": "nodarbiba",
+   "at": [
+    "trenins"
+   ],
+   "req": [
+    "03-08"
+   ],
+   "need": [
+    "P",
+    "L"
+   ],
+   "t": "Diviem dalībniekiem nekad nav viens mērķis un vieni rezultāti",
+   "en": "Two participants never share a target or results",
+   "todo": "Maini kameras, mērķus un pozīcijas, tad izšauj katrā mērķī.",
+   "todoEn": "Change cameras, targets and positions, then shoot at each target.",
+   "expect": "Neviens mērķis nav diviem dalībniekiem; šāvienu ieskaita tikai vienam.",
+   "expectEn": "No target belongs to two participants; a shot counts for one only.",
+   "tech": [
+    {
+     "k": "see",
+     "css": "#shooterGrid>*:nth-child(2)",
+     "t": "Redzami vismaz divi dalībnieku logi",
+     "en": "At least two participant windows are shown"
+    }
+   ]
+  },
+  {
+   "id": "AP-95",
+   "m": "nodarbiba",
+   "at": [
+    "trenins"
+   ],
+   "req": [
+    "03-08"
+   ],
+   "need": [
+    "T"
+   ],
+   "t": "Pirms „Esmu pozīcijā” dalībnieks nesaņem ziņas par mērķi",
+   "en": "No target messages before “I am in position”",
+   "todo": "Izsauc dalībnieku un nogaidi; tad telefonā nospied „Esmu pozīcijā”.",
+   "todoEn": "Call a participant and wait; then press “I am in position” on the phone.",
+   "expect": "Ziņas par mērķi telefonā parādās tikai pēc nospiešanas.",
+   "expectEn": "Messages about the target appear on the phone only after pressing."
+  },
+  {
+   "id": "AP-96",
+   "m": "nodarbiba",
+   "at": [
+    "trenins"
+   ],
+   "req": [
+    "03-08",
+    "06-11"
+   ],
+   "need": [
+    "P"
+   ],
+   "t": "Aizņemtu mērķi ar roku nevar piešķirt otram dalībniekam",
+   "en": "A taken target cannot be given to a second participant",
+   "todo": "Panelī „Mērķis un kamera” izvēlies mērķi, kas jau ir citam dalībniekam.",
+   "todoEn": "In “Target and camera” choose a target that another participant already has.",
+   "expect": "Viens mērķis nepaliek abiem (logi mērķus samaina).",
+   "expectEn": "The target does not stay with both (the windows swap targets).",
+   "tech": [
+    {
+     "k": "see",
+     "css": "#shooterGrid>*:nth-child(2)",
+     "t": "Redzami vismaz divi dalībnieku logi",
+     "en": "At least two participant windows are shown"
+    }
+   ]
+  },
+  {
+   "id": "AP-94",
+   "m": "nodarbiba",
+   "at": [
+    "trenins",
+    "nodarbiba",
+    "*"
+   ],
+   "req": [
+    "03-08"
+   ],
+   "t": "Paziņojumu logs aizveras, uzspiežot ārpus tā",
+   "en": "The notification window closes when you press outside",
+   "todo": "Atver paziņojumus un uzspied ārpus loga.",
+   "todoEn": "Open notifications and press outside the window.",
+   "expect": "Logs aizveras.",
+   "expectEn": "The window closes.",
+   "tech": [
+    {
+     "k": "see",
+     "css": "#bellDlg[open]",
+     "t": "Paziņojumu logs atvērts",
+     "en": "Notification window is open"
+    }
+   ]
+  },
+  {
+   "id": "AP-21",
+   "m": "nodarbiba",
+   "at": [
+    "trenins"
+   ],
+   "req": [
+    "06-08"
+   ],
+   "t": "Sānu paneļa platuma maiņa ar rokturi datorā",
+   "en": "Changing the side panel width",
+   "todo": "Datorā velc sānu paneļa malu.",
+   "todoEn": "On the computer drag the edge of the side panel.",
+   "expect": "Paneļa platums mainās un saglabājas.",
+   "expectEn": "The panel width changes and is kept.",
+   "tech": [
+    {
+     "k": "see",
+     "css": "#sideDivider",
+     "t": "Sānu paneļa rokturis pieejams",
+     "en": "Side panel handle is available"
+    }
+   ]
+  },
+  {
+   "id": "AP-39",
+   "m": "nodarbiba",
+   "at": [
+    "trenins"
+   ],
+   "req": [
+    "06-09"
+   ],
+   "t": "Šaurā dalībnieka logā pogas ir pa visu platumu ar nosaukumiem; platā ekrānā kā bija",
+   "en": "Window buttons span the full width with names",
+   "todo": "Sašaurini dalībnieka logu, tad paplašini.",
+   "todoEn": "Make a participant window narrow, then wide.",
+   "expect": "Šaurā logā pogas ir pa visu platumu ar nosaukumiem; platā kā iepriekš.",
+   "expectEn": "In a narrow window buttons span the width with names; in a wide one they are as before.",
+   "tech": [
+    {
+     "k": "see",
+     "css": "#app:not(.hidden)",
+     "t": "Treniņa skats atvērts",
+     "en": "Training view is open"
+    }
+   ]
+  },
+  {
+   "id": "AP-40",
+   "m": "nodarbiba",
+   "at": [
+    "trenins"
+   ],
+   "req": [
+    "06-10"
+   ],
+   "t": "„Mērķis un kamera”: mērķu pogas 1–12 ir četrās kolonnās",
+   "en": "Target buttons 1–12 in four columns",
+   "todo": "Loga panelī atver „Mērķis un kamera”.",
+   "todoEn": "Open “Target and camera” in the window panel.",
+   "expect": "Pogas 1–12 ir četrās kolonnās un nelūzt.",
+   "expectEn": "Buttons 1–12 are in four columns and do not break.",
+   "tech": [
+    {
+     "k": "see",
+     "css": "#app:not(.hidden)",
+     "t": "Treniņa skats atvērts",
+     "en": "Training view is open"
+    }
+   ]
+  },
+  {
+   "id": "AP-41",
+   "m": "nodarbiba",
+   "at": [
+    "trenins"
+   ],
+   "req": [
+    "06-10"
+   ],
+   "t": "Iestatījumu panelis un loga panelis ir platāks",
+   "en": "Wider settings panels",
+   "todo": "Atver „Iestatījumi” un viena loga paneli.",
+   "todoEn": "Open “Settings” and one window panel.",
+   "expect": "Teksti un pogas ietilpst bez lūšanas.",
+   "expectEn": "Texts and buttons fit without breaking.",
+   "tech": [
+    {
+     "k": "see",
+     "css": "#settingsPanel:not(.hidden)",
+     "t": "Iestatījumu panelis atvērts",
+     "en": "Settings panel is open"
+    }
+   ]
+  },
+  {
+   "id": "AP-42",
+   "m": "nodarbiba",
+   "at": [
+    "trenins"
+   ],
+   "req": [
+    "06-11"
+   ],
+   "need": [
+    "P"
+   ],
+   "t": "Mērķi no cita loga var pārlikt uz savu: logi samainās, un atrastam mērķim redzams, kurā logā tas ir",
+   "en": "Taking a target from another window",
+   "todo": "Savā logā izvēlies mērķi, kas ir citā logā.",
+   "todoEn": "In your window choose a target that is in another window.",
+   "expect": "Logi samainās; pie atrasta mērķa redzams, kurā logā tas ir.",
+   "expectEn": "The windows swap; a found target shows which window it is in.",
+   "tech": [
+    {
+     "k": "see",
+     "css": "#shooterGrid>*:nth-child(2)",
+     "t": "Redzami vismaz divi dalībnieku logi",
+     "en": "At least two participant windows are shown"
+    }
+   ]
+  },
+  {
+   "id": "AP-43",
+   "m": "nodarbiba",
+   "at": [
+    "trenins"
+   ],
+   "req": [
+    "06-11"
+   ],
+   "need": [
+    "P"
+   ],
+   "t": "Sērijas laikā tā loga mērķi paņemt nevar",
+   "en": "A target cannot be taken during a series",
+   "todo": "Kamēr vienam notiek sērija, citā logā mēģini paņemt viņa mērķi.",
+   "todoEn": "While one participant is in a series, try to take their target in another window.",
+   "expect": "Mērķi paņemt nevar.",
+   "expectEn": "The target cannot be taken.",
+   "tech": [
+    {
+     "k": "see",
+     "css": "#shooterGrid>*:nth-child(2)",
+     "t": "Redzami vismaz divi dalībnieku logi",
+     "en": "At least two participant windows are shown"
+    }
+   ]
+  },
+  {
+   "id": "AP-48",
+   "m": "nodarbiba",
+   "at": [
+    "trenins",
+    "nodarbiba"
+   ],
+   "req": [
+    "06-15"
+   ],
+   "t": "Dalībnieku, kas tālāk nepiedalās, var noņemt no pozīcijas (loga joslā un pozīciju sarakstā), ar apstiprinājumu",
+   "en": "Removing a participant from a position",
+   "todo": "Loga joslā un pozīciju sarakstā noņem dalībnieku.",
+   "todoEn": "Remove a participant from the window bar and from the position list.",
+   "expect": "Programma prasa apstiprinājumu, un pozīcija atbrīvojas.",
+   "expectEn": "The app asks to confirm and the position becomes free."
+  },
+  {
+   "id": "AP-49",
+   "m": "nodarbiba",
+   "at": [
+    "trenins"
+   ],
+   "req": [
+    "06-15"
+   ],
+   "need": [
+    "T"
+   ],
+   "t": "Noņemtā dalībnieka telefons rāda to pašu, ko visu izpildījušam",
+   "en": "The removed participant phone shows the end screen",
+   "todo": "Noņem dalībnieku, kuram pieslēgts telefons.",
+   "todoEn": "Remove a participant with a connected phone.",
+   "expect": "Telefonā redzams tas pats, ko redz visu izpildījušais.",
+   "expectEn": "The phone shows the same as for someone who has finished."
+  },
+  {
+   "id": "AP-50",
+   "m": "nodarbiba",
+   "at": [
+    "trenins"
+   ],
+   "req": [
+    "06-17"
+   ],
+   "t": "Datorā dalībnieku logu platumu un augstumu var mainīt ar rokturiem; dubultklikšķis atjauno vienādus",
+   "en": "Changing width and height of participant windows",
+   "todo": "Datorā velc rokturus starp logiem; tad veic dubultklikšķi.",
+   "todoEn": "On the computer drag the handles between windows; then double click.",
+   "expect": "Platums un augstums mainās; dubultklikšķis atjauno vienādus.",
+   "expectEn": "Width and height change; double click makes them equal.",
+   "tech": [
+    {
+     "k": "see",
+     "css": "#shooterGrid>*:nth-child(2)",
+     "t": "Redzami vismaz divi dalībnieku logi",
+     "en": "At least two participant windows are shown"
+    }
+   ]
+  },
+  {
+   "id": "AP-59",
+   "m": "nodarbiba",
+   "at": [
+    "trenins",
+    "nodarbiba"
+   ],
+   "req": [
+    "06-18"
+   ],
+   "need": [
+    "P"
+   ],
+   "t": "5–8 pozīcijas ar izdrukātiem mērķiem Nr. 5–8 un īstu kameru; paskaties, vai dators tiek līdzi",
+   "en": "5–8 positions with targets no. 5–8",
+   "todo": "Izvēlies 5–8 pozīcijas, izdrukā mērķus Nr. 5–8 un parādi īstai kamerai.",
+   "todoEn": "Choose 5–8 positions, print targets no. 5–8 and show them to a real camera.",
+   "expect": "Visi mērķi tiek atrasti un dators tiek līdzi.",
+   "expectEn": "All targets are found and the computer keeps up.",
+   "tech": [
+    {
+     "k": "pass",
+     "css": "#shooterGrid>*:nth-child(5)",
+     "t": "Atvērti vismaz pieci logi",
+     "en": "At least five windows are open"
+    }
+   ]
+  },
+  {
+   "id": "AP-119",
+   "m": "nodarbiba",
+   "at": [
+    "trenins"
+   ],
+   "req": [
+    "03-09"
+   ],
+   "need": [
+    "L"
+   ],
+   "t": "Trāpījuma neieskaitīšana un sērijas atskaņošana",
+   "en": "Not counting a hit and replaying a series",
+   "todo": "Pēc sērijas neieskaiti vienu trāpījumu un atskaņo sēriju.",
+   "todoEn": "After a series exclude one hit and replay the series.",
+   "expect": "Punktu summa mainās, un atskaņojums rāda šāvienus pēc kārtas.",
+   "expectEn": "The total changes and the replay shows the shots in order.",
+   "tech": [
+    {
+     "k": "see",
+     "css": "#app:not(.hidden)",
+     "t": "Treniņa skats atvērts",
+     "en": "Training view is open"
+    }
+   ]
+  },
+  {
+   "id": "AP-120",
+   "m": "nodarbiba",
+   "at": [
+    "trenins"
+   ],
+   "req": [
+    "03-10"
+   ],
+   "need": [
+    "L"
+   ],
+   "t": "„Turpināt” pozīcijā un milimetri analīzē",
+   "en": "“Continue” at the position and millimetres in the analysis",
+   "todo": "Pēc sērijas ļauj dalībniekam turpināt un atver analīzi.",
+   "todoEn": "After a series let the participant continue and open the analysis.",
+   "expect": "Dalībnieks turpina bez rindas; analīzē attālumi ir milimetros.",
+   "expectEn": "The participant continues without queueing; the analysis shows millimetres.",
+   "tech": [
+    {
+     "k": "see",
+     "css": "#app:not(.hidden)",
+     "t": "Treniņa skats atvērts",
+     "en": "Training view is open"
+    }
+   ]
+  },
+  {
+   "id": "AP-122",
+   "m": "nodarbiba",
+   "at": [
+    "trenins"
+   ],
+   "req": [
+    "03-12"
+   ],
+   "t": "Rezultātu ekrāns otram monitoram",
+   "en": "Results screen for a second monitor",
+   "todo": "Treniņā spied „Ekrāns” un atver rezultātu logu otrā monitorā.",
+   "todoEn": "In training press “Screen” and open the results window on a second monitor.",
+   "expect": "Logā redzami rezultāti un rinda, un tie mainās līdzi nodarbībai.",
+   "expectEn": "The window shows results and the queue and follows the lesson.",
+   "tech": [
+    {
+     "k": "see",
+     "css": "#resDlg[open]",
+     "t": "Rezultātu ekrāna logs atvērts",
+     "en": "Results screen dialog is open"
+    }
+   ]
+  },
+  {
+   "id": "AP-107",
+   "m": "nodarbiba",
+   "at": [
+    "trenins"
+   ],
+   "req": [
+    "00-02"
+   ],
+   "t": "Pauze vienam un visiem",
+   "en": "Pause for one and for all",
+   "todo": "Sērijas laikā nospied pauzi vienam dalībniekam, tad „Pauze visiem” un taustiņu P.",
+   "todoEn": "During a series pause one participant, then press “Pause all” and the P key.",
+   "expect": "Laiks apstājas un turpinās no tās pašas vietas.",
+   "expectEn": "Time stops and continues from the same point.",
+   "tech": [
+    {
+     "k": "see",
+     "css": "#app:not(.hidden)",
+     "t": "Treniņa skats atvērts",
+     "en": "Training view is open"
+    }
+   ]
+  },
+  {
+   "id": "AP-12",
+   "m": "vingrinajumi",
+   "at": [
+    "vingrinajumi",
+    "merki",
+    "trenins"
+   ],
+   "req": [
+    "05-01",
+    "05-02",
+    "05-03",
+    "05-04",
+    "05-05"
+   ],
+   "need": [
+    "L"
+   ],
+   "t": "Cik logu var salikt ar savām kamerām un telefoniem (robeža 12)",
+   "en": "Exercises, duels and target library",
+   "todo": "Atver „Vingrinājumi”, izmēģini vienu individuālo un vienu divatā, tad apskati mērķu bibliotēku.",
+   "todoEn": "Open “Exercises”, try one individual and one two-player task, then look at the target library.",
+   "expect": "Noteikumi saprotami, uzdevums sākas un beidzas ar rezultātu.",
+   "expectEn": "The rules are clear and the task starts and ends with a result.",
+   "tech": [
+    {
+     "k": "see",
+     "css": "#exList li",
+     "t": "Vingrinājumu saraksts atvērts",
+     "en": "Exercise list is open"
+    },
+    {
+     "k": "pass",
+     "css": "#drillResult",
+     "t": "Vingrinājums beidzas ar rezultātu",
+     "en": "The exercise ends with a result"
+    }
+   ]
+  },
+  {
+   "id": "AP-63",
+   "m": "vingrinajumi",
+   "at": [
+    "nodarbiba",
+    "trenins",
+    "rezultati"
+   ],
+   "req": [
+    "05-06",
+    "06-20"
+   ],
+   "need": [
+    "L"
+   ],
+   "t": "Nodarbībā izvēlies vingrinājumu un sāc ar diviem dalībniekiem pozīcijās: rezultāts ar vārdiem redzams vēsturē un tablo",
+   "en": "An exercise in a lesson with two participants",
+   "todo": "Nodarbībā izvēlies vingrinājumu un sāc ar diviem dalībniekiem pozīcijās.",
+   "todoEn": "In a lesson choose an exercise and start with two participants in position.",
+   "expect": "Rezultāts ar vārdiem redzams vēsturē un rezultātu ekrānā.",
+   "expectEn": "The result with names is in the history and on the results screen.",
+   "tech": [
+    {
+     "k": "see",
+     "css": "#shooterGrid>*:nth-child(2)",
+     "t": "Redzami vismaz divi dalībnieku logi",
+     "en": "At least two participant windows are shown"
+    }
+   ]
+  },
+  {
+   "id": "AP-64",
+   "m": "vingrinajumi",
+   "at": [
+    "trenins"
+   ],
+   "req": [
+    "05-06"
+   ],
+   "need": [
+    "L"
+   ],
+   "t": "Rindā sērija ir ieskaitīta; „Atpakaļ pie pozīcijām” atbrīvo tās un aicina nākamos",
+   "en": "The queue counts the series; “Back to positions” calls the next",
+   "todo": "Pēc vingrinājuma spied „Atpakaļ pie pozīcijām”.",
+   "todoEn": "After the exercise press “Back to positions”.",
+   "expect": "Sērija ir ieskaitīta, pozīcijas atbrīvojas un aicina nākamos.",
+   "expectEn": "The series is counted, positions become free and the next are called."
+  },
+  {
+   "id": "AP-65",
+   "m": "vingrinajumi",
+   "at": [
+    "trenins"
+   ],
+   "req": [
+    "05-01",
+    "05-06"
+   ],
+   "need": [
+    "L"
+   ],
+   "t": "Duelis starp diviem dalībniekiem pozīcijās",
+   "en": "A duel between two participants in position",
+   "todo": "Nodarbībā izvēlies dueli diviem dalībniekiem.",
+   "todoEn": "In a lesson choose a duel for two participants.",
+   "expect": "Duelis sākas abiem reizē un parāda uzvarētāju.",
+   "expectEn": "The duel starts for both at once and shows the winner.",
+   "tech": [
+    {
+     "k": "see",
+     "css": "#shooterGrid>*:nth-child(2)",
+     "t": "Redzami vismaz divi dalībnieku logi",
+     "en": "At least two participant windows are shown"
+    }
+   ]
+  },
+  {
+   "id": "AP-66",
+   "m": "vingrinajumi",
+   "at": [
+    "trenins"
+   ],
+   "req": [
+    "05-06",
+    "05-02"
+   ],
+   "need": [
+    "P",
+    "L"
+   ],
+   "t": "Vingrinājums ar 3 mērķiem (katra logā jāizvēlas 3 mērķi)",
+   "en": "An exercise with 3 targets",
+   "todo": "Katrā logā izvēlies 3 mērķus un sāc vingrinājumu, kam tie vajadzīgi.",
+   "todoEn": "Choose 3 targets in every window and start an exercise that needs them.",
+   "expect": "Visi trīs mērķi tiek izmantoti un uzskaitīti pareizi.",
+   "expectEn": "All three targets are used and counted correctly.",
+   "tech": [
+    {
+     "k": "see",
+     "css": "#app:not(.hidden)",
+     "t": "Treniņa skats atvērts",
+     "en": "Training view is open"
+    }
+   ]
+  },
+  {
+   "id": "AP-67",
+   "m": "vingrinajumi",
+   "at": [
+    "trenins"
+   ],
+   "req": [
+    "05-03",
+    "05-06"
+   ],
+   "need": [
+    "T",
+    "P"
+   ],
+   "t": "Zonu lapas vingrinājums: dalībnieka telefonā redzama tā pati lapa",
+   "en": "Zone sheet exercise: the phone shows the same sheet",
+   "todo": "Sāc zonu lapas vingrinājumu dalībniekam ar telefonu.",
+   "todoEn": "Start a zone sheet exercise for a participant with a phone.",
+   "expect": "Telefonā redzama tā pati lapa.",
+   "expectEn": "The phone shows the same sheet."
+  },
+  {
+   "id": "AP-68",
+   "m": "vingrinajumi",
+   "at": [
+    "trenins"
+   ],
+   "req": [
+    "05-06"
+   ],
+   "need": [
+    "T"
+   ],
+   "t": "Dalībnieks atvienojas kārtas laikā: kārta apstājas",
+   "en": "The turn stops when a participant disconnects",
+   "todo": "Kārtas laikā atvieno dalībnieka telefonu.",
+   "todoEn": "Disconnect a participant phone during a turn.",
+   "expect": "Kārta apstājas un ir redzams iemesls.",
+   "expectEn": "The turn stops and the reason is shown."
+  },
+  {
+   "id": "AP-112",
+   "m": "vingrinajumi",
+   "at": [
+    "trenins"
+   ],
+   "req": [
+    "02-02"
+   ],
+   "t": "Izvēle „Kamera / Grafiskais”",
+   "en": "“Camera / Graphic” choice",
+   "todo": "Treniņā pārslēdz „Kamera” un „Grafiskais”.",
+   "todoEn": "In training switch between “Camera” and “Graphic”.",
+   "expect": "Attēls mainās, trāpījumi un punkti paliek.",
+   "expectEn": "The picture changes; hits and points stay.",
+   "tech": [
+    {
+     "k": "see",
+     "css": "#app:not(.hidden)",
+     "t": "Treniņa skats atvērts",
+     "en": "Training view is open"
+    }
+   ]
+  },
+  {
+   "id": "AP-13",
+   "m": "studio",
+   "at": [
+    "studio"
+   ],
+   "req": [
+    "07-02",
+    "07-03",
+    "07-04",
+    "05-04"
+   ],
+   "need": [
+    "P"
+   ],
+   "t": "Studio: mērķu sagatavošana un druka uz papīra",
+   "en": "Studio: preparing and printing targets",
+   "todo": "Studio izvēlies mērķi un 2 gabalus un izdrukā 100 % mērogā.",
+   "todoEn": "In Studio choose a target and 2 copies and print at 100 % scale.",
+   "expect": "Lapām ir atšķirīgi kodi un kamera tos atpazīst.",
+   "expectEn": "The sheets have different codes and the camera recognises them.",
+   "tech": [
+    {
+     "k": "see",
+     "css": ".studio-sheet",
+     "t": "Lapas priekšskatījums redzams",
+     "en": "Sheet preview is shown"
+    }
+   ]
+  },
+  {
+   "id": "AP-127",
+   "m": "studio",
+   "at": [
+    "studio",
+    "merki"
+   ],
+   "req": [
+    "07-05",
+    "07-06"
+   ],
+   "need": [
+    "P"
+   ],
+   "t": "Visas mērķu bibliotēkas druka",
+   "en": "Printing the whole target library",
+   "todo": "Studio izvēlies drukāt visu bibliotēku un norādi, cik lapas no katra mērķa vajag.",
+   "todoEn": "In Studio choose to print the whole library and set how many sheets of each target you need.",
+   "expect": "Druka satur visus mērķus izvēlētajā skaitā ar atšķirīgiem kodiem.",
+   "expectEn": "The print has every target in the chosen number with different codes.",
+   "tech": [
+    {
+     "k": "see",
+     "css": ".studio",
+     "t": "Studio atvērts",
+     "en": "Studio is open"
+    }
+   ]
+  },
+  {
+   "id": "AP-128",
+   "m": "studio",
+   "at": [
+    "studio"
+   ],
+   "req": [
+    "07-11"
+   ],
+   "t": "Studio scenāriju bibliotēka",
+   "en": "Studio scenario library",
+   "todo": "Studio atver scenārijus, apskati vienu, eksportē un importē to atpakaļ.",
+   "todoEn": "In Studio open the scenarios, preview one, export it and import it back.",
+   "expect": "Priekšskatījums saprotams; importētais scenārijs ir sarakstā.",
+   "expectEn": "The preview is clear; the imported scenario is in the list.",
+   "tech": [
+    {
+     "k": "see",
+     "css": ".studio",
+     "t": "Studio atvērts",
+     "en": "Studio is open"
+    }
+   ]
+  },
+  {
+   "id": "AP-51",
+   "m": "studio",
+   "at": [
+    "trenins"
+   ],
+   "req": [
+    "06-19"
+   ],
+   "need": [
+    "P",
+    "L"
+   ],
+   "t": "Ar ieslēgtu „Tvert ap” šāviens pa vadības lapu dalībniekam neskaitās; laukā ap lapu redzams izgriezums",
+   "en": "A shot at the control sheet does not count",
+   "todo": "Ar ieslēgtu „Tvert ap” šauj pa vadības lapu.",
+   "todoEn": "With “Capture around” on, shoot at the control sheet.",
+   "expect": "Dalībniekam šāvienu neskaita; laukā ap lapu redzams izgriezums.",
+   "expectEn": "The shot does not count; the area shows a cut-out around the sheet.",
+   "tech": [
+    {
+     "k": "see",
+     "css": "#app:not(.hidden)",
+     "t": "Treniņa skats atvērts",
+     "en": "Training view is open"
+    }
+   ]
+  },
+  {
+   "id": "AP-52",
+   "m": "studio",
+   "at": [
+    "trenins",
+    "studio"
+   ],
+   "req": [
+    "06-19"
+   ],
+   "need": [
+    "P"
+   ],
+   "t": "Katra loga lodziņā redzama vadības lapa; to var pārvilkt, un vieta saglabājas",
+   "en": "The control sheet is shown in each window and can be moved",
+   "todo": "Pārvelc vadības lapu loga lodziņā un pārlādē lapu.",
+   "todoEn": "Drag the control sheet in the window box and reload the page.",
+   "expect": "Lapa ir redzama katrā logā un vieta saglabājas.",
+   "expectEn": "The sheet is shown in every window and its place is kept."
+  },
+  {
+   "id": "AP-53",
+   "m": "studio",
+   "at": [
+    "studio"
+   ],
+   "req": [
+    "06-19"
+   ],
+   "need": [
+    "P"
+   ],
+   "t": "Studio var izdrukāt universālo un atsevišķās lapas un izvēlēties darbības apgabalu",
+   "en": "Printing the universal and separate control sheets",
+   "todo": "Studio atver vadības lapas, izvēlies darbības apgabalu un izdrukā.",
+   "todoEn": "In Studio open the control sheets, choose the scope and print.",
+   "expect": "Var izdrukāt universālo un katra dalībnieka lapu.",
+   "expectEn": "You can print the universal sheet and one for each participant.",
+   "tech": [
+    {
+     "k": "see",
+     "css": ".studio-ctl",
+     "t": "Vadības lapu sadaļa atvērta",
+     "en": "Control sheet section is open"
+    }
+   ]
+  },
+  {
+   "id": "AP-54",
+   "m": "studio",
+   "at": [
+    "trenins"
+   ],
+   "req": [
+    "06-19"
+   ],
+   "need": [
+    "P",
+    "L"
+   ],
+   "t": "Atsevišķā lapa sāk, aptur un notīra tikai sava dalībnieka sēriju, universālā visiem",
+   "en": "A separate sheet controls only its participant",
+   "todo": "Šauj pa viena dalībnieka lapu, tad pa universālo.",
+   "todoEn": "Shoot at one participant’s sheet, then at the universal one.",
+   "expect": "Atsevišķā lapa vada tikai savu sēriju, universālā visas.",
+   "expectEn": "The separate sheet controls only its own series, the universal one all.",
+   "tech": [
+    {
+     "k": "see",
+     "css": "#shooterGrid>*:nth-child(2)",
+     "t": "Redzami vismaz divi dalībnieku logi",
+     "en": "At least two participant windows are shown"
+    }
+   ]
+  },
+  {
+   "id": "AP-55",
+   "m": "studio",
+   "at": [
+    "trenins"
+   ],
+   "req": [
+    "06-19"
+   ],
+   "t": "Loga iestatījumos poga „Vadības lapas” atver Studio; ekrānā līdz 1340 px augšējā joslā Studio pogas nav",
+   "en": "“Control sheets” in window settings opens Studio",
+   "todo": "Loga iestatījumos spied „Vadības lapas”; tad sašaurini pārlūku zem 1340 px.",
+   "todoEn": "Press “Control sheets” in the window settings; then make the browser narrower than 1340 px.",
+   "expect": "Atveras Studio; šaurākā ekrānā augšējā joslā Studio pogas nav.",
+   "expectEn": "Studio opens; on the narrower screen the top bar has no Studio button.",
+   "tech": [
+    {
+     "k": "pass",
+     "css": ".studio-dlg[open]",
+     "t": "Studio logs atveras",
+     "en": "The Studio window opens"
+    }
+   ]
+  },
+  {
+   "id": "AP-14",
+   "m": "projektors",
+   "at": [
+    "projektors"
+   ],
+   "req": [
+    "05-07"
+   ],
+   "need": [
+    "J",
+    "L"
+   ],
+   "t": "Projektora mērķis ar īstu projektoru",
+   "en": "Projector target with a real projector",
+   "todo": "Atver „Projektora mērķis”, kalibrē un izšauj piecus šāvienus.",
+   "todoEn": "Open “Projector target”, calibrate and fire five shots.",
+   "expect": "Kalibrācija izdodas, punkti sakrīt ar trāpījumu.",
+   "expectEn": "Calibration succeeds and points match the hits.",
+   "tech": [
+    {
+     "k": "see",
+     "css": ".proj",
+     "t": "Projektora sadaļa atvērta",
+     "en": "Projector section is open"
+    }
+   ]
+  },
+  {
+   "id": "AP-125",
+   "m": "rezultati",
+   "at": [
+    "progress",
+    "rezultati"
+   ],
+   "req": [
+    "04-02"
+   ],
+   "need": [
+    "L"
+   ],
+   "t": "Sēriju vēsture, grafiki un CSV",
+   "en": "Series history, charts and CSV",
+   "todo": "Izšauj divas sērijas, atver vēsturi, apskati grafiku un eksportē CSV.",
+   "todoEn": "Shoot two series, open the history, look at the chart and export the CSV.",
+   "expect": "Abas sērijas ir vēsturē ar pareiziem punktiem; CSV atveras izklājlapā.",
+   "expectEn": "Both series are in the history with correct points; the CSV opens in a spreadsheet.",
+   "tech": [
+    {
+     "k": "see",
+     "css": ".history",
+     "t": "Vēsture atvērta",
+     "en": "History is open"
+    }
+   ]
+  },
+  {
+   "id": "AP-126",
+   "m": "rezultati",
+   "at": [
+    "dalibnieki",
+    "rezultati"
+   ],
+   "req": [
+    "09-01"
+   ],
+   "t": "Dalībnieku grupas un salīdzinājums",
+   "en": "Participant groups and comparison",
+   "todo": "Sadaļā „Dalībnieki” izveido grupu, pievieno dalībniekus un atver rezultātus.",
+   "todoEn": "In “Participants” create a group, add participants and open the results.",
+   "expect": "Grupa saglabājas un rezultātus var salīdzināt.",
+   "expectEn": "The group is kept and results can be compared.",
+   "tech": [
+    {
+     "k": "see",
+     "css": "#groupBox",
+     "t": "Grupu sadaļa atvērta",
+     "en": "Group section is open"
+    }
+   ]
+  },
+  {
+   "id": "AP-124",
+   "m": "rezultati",
+   "at": [
+    "konts",
+    "konts-privatums",
+    "iestatijumi"
+   ],
+   "req": [
+    "04-01"
+   ],
+   "t": "Konts, dati un privātums",
+   "en": "Account, data and privacy",
+   "todo": "Iestatījumos atver savus datus un izlasi, kas tiek glabāts.",
+   "todoEn": "In settings open your data and read what is stored.",
+   "expect": "Saprotams, kas glabājas šajā ierīcē un kā to izdzēst.",
+   "expectEn": "It is clear what is stored on this device and how to delete it.",
+   "tech": [
+    {
+     "k": "pass",
+     "css": "#info[data-route=konts-privatums]:not(.hidden)",
+     "t": "Datu sadaļa atvērta",
+     "en": "Data section is open"
+    }
+   ]
+  },
+  {
+   "id": "AP-123",
+   "m": "rezultati",
+   "at": [
+    "iestatijumi"
+   ],
+   "req": [
+    "03-13"
+   ],
+   "t": "Izstrādātāja režīms ar žurnālu",
+   "en": "Developer mode with a log",
+   "todo": "Iestatījumos atver izstrādātāja režīmu un veic dažas darbības programmā.",
+   "todoEn": "Open the developer mode in settings and do a few things in the app.",
+   "expect": "Darbības parādās žurnālā.",
+   "expectEn": "The actions appear in the log."
+  },
+  {
+   "id": "AP-15",
+   "m": "control",
+   "at": [
+    "*"
+   ],
+   "req": [
+    "K-03",
+    "K-11"
+   ],
+   "need": [
+    "T"
+   ],
+   "t": "Progresa lapa telefonā un datorā",
+   "en": "The progress page on phone and computer",
+   "todo": "Atver CONTROL telefonā un datorā.",
+   "todoEn": "Open CONTROL on phone and computer.",
+   "expect": "Logo, izkārtojums un teksti ir kārtībā.",
+   "expectEn": "Logo, layout and texts are right."
+  },
+  {
+   "id": "AP-129",
+   "m": "control",
+   "at": [
+    "*"
+   ],
+   "req": [
+    "K-12",
+    "K-14",
+    "K-15"
+   ],
+   "t": "CONTROL sadaļas un atzīmes",
+   "en": "CONTROL sections and marks",
+   "todo": "CONTROL atver visas astoņas sadaļas un atrodi šeit saglabātu rezultātu.",
+   "todoEn": "In CONTROL open all eight sections and find a result you saved here.",
+   "expect": "Sadaļas atveras; saglabātais rezultāts un komentārs ir redzams.",
+   "expectEn": "The sections open; the saved result and comment are shown."
+  },
+  {
+   "id": "AP-130",
+   "m": "control",
+   "at": [
+    "*"
+   ],
+   "req": [
+    "K-16"
+   ],
+   "t": "CONTROL tēma un teksta izmērs",
+   "en": "CONTROL theme and text size",
+   "todo": "CONTROL nomaini tēmu un teksta izmēru.",
+   "todoEn": "In CONTROL change the theme and text size.",
+   "expect": "Viss salasāms visās tēmās.",
+   "expectEn": "Everything is readable in every theme."
+  },
+  {
+   "id": "AP-131",
+   "m": "control",
+   "at": [
+    "*"
+   ],
+   "req": [
+    "K-17"
+   ],
+   "t": "Kļūdas atzīmēšana uz attēla",
+   "en": "Marking an error on a picture",
+   "todo": "Pievieno attēlu un uzzīmē bultiņu un rāmi.",
+   "todoEn": "Add a picture and draw an arrow and a frame.",
+   "expect": "Atzīmētais attēls saglabājas un atveras.",
+   "expectEn": "The marked picture is saved and opens."
+  },
+  {
+   "id": "AP-132",
+   "m": "control",
+   "at": [
+    "*"
+   ],
+   "req": [
+    "K-18"
+   ],
+   "t": "Piezīmes no Claude saziņas",
+   "en": "Notes from the Claude conversation",
+   "todo": "CONTROL atver „Piezīmes no Claude saziņas” un pārskati atvērtās.",
+   "todoEn": "In CONTROL open the notes from the conversation and review the open ones.",
+   "expect": "Tavas sarunā teiktās piezīmes ir sarakstā ar pareizu stāvokli.",
+   "expectEn": "What you said in the conversation is listed with the right state."
+  },
+  {
+   "id": "AP-133",
+   "m": "control",
+   "at": [
+    "*"
+   ],
+   "req": [
+    "K-19"
+   ],
+   "need": [
+    "T"
+   ],
+   "t": "Aprobācijas režīms",
+   "en": "Approval mode",
+   "todo": "Pārbaudi vienu soli datorā, izslēdz režīmu un turpini telefonā.",
+   "todoEn": "Check one step on the computer, turn the mode off and continue on the phone.",
+   "expect": "Rezultāts un vieta saglabājas; ar izslēgtu režīmu programma ir kā parasti.",
+   "expectEn": "The result and your place are kept; with the mode off the app is as usual."
+  },
+  {
+   "id": "AP-114",
+   "m": "control",
+   "at": [
+    "*"
+   ],
+   "req": [
+    "CF-01"
+   ],
+   "t": "Testa vide ar piekļuves frāzi",
+   "en": "Test site with an access phrase",
+   "todo": "Atver testa vidi privātā pārlūka logā.",
+   "todoEn": "Open the test site in a private browser window.",
+   "expect": "Bez frāzes programma nav redzama; ar frāzi atveras.",
+   "expectEn": "Without the phrase the app is not visible; with it the app opens."
+  },
+  {
+   "id": "AP-115",
+   "m": "control",
+   "at": [
+    "*"
+   ],
+   "req": [
+    "CF-03"
+   ],
+   "need": [
+    "L"
+   ],
+   "t": "Publiskā vide ar īstu kameru",
+   "en": "Public site with a real camera",
+   "todo": "Atver publisko vidi, atļauj kameru un izšauj sēriju.",
+   "todoEn": "Open the public site, allow the camera and shoot a series.",
+   "expect": "Darbojas īsta kamera; aprobācijas slēdža tur nav.",
+   "expectEn": "The real camera works; there is no approval switch."
   }
  ]
 }

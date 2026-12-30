@@ -1,6 +1,6 @@
 # DRYRAY progress un plāns
 
-Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-30T21:50:01Z.
+Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-30T22:30:01Z.
 
 Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.74.0 (interaktīvs ceļvedis; gaida tavu pārbaudi). Izvietošanā: nekas.
 
@@ -118,7 +118,34 @@ Pašlaik nekas.
 - Lāzers pauzes laikā nekļūst par fona troksni · Nav pārbaudīts · K17. Gaida labojumu 11. posmā; pārbauda pēc labojuma
 - Vairāki pieslēgti telefoni šaurā ekrānā neiziet ārpus rāmja · Nav pārbaudīts · Defekts B-01, labots 0.48.0
 - Pamācības izskats · Nav pārbaudīts · Defekts B-03, labots 0.46.3
-- Prasības: 03-08, 11-02, 03-01, 02-04
+- Visa saskarne latviski un angliski · Nav pārbaudīts · Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija
+- Sākuma ekrāns un izvēlne atver visas sadaļas · Nav pārbaudīts · Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija
+- Iestatījumi paliek pēc pārlādes · Nav pārbaudīts · Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija
+- Kājene un privātuma politika · Nav pārbaudīts · Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija
+- Drošības logs pirms treniņa · Nav pārbaudīts · Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija
+- Tveršana ap mērķi individuālajā treniņā · Nav pārbaudīts · Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija
+- Tveršanas slēdzis katra dalībnieka logā · Nav pārbaudīts · Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija
+- Pilna nodarbība ar rindu · Nav pārbaudīts · Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija
+- Iemesls pie neaktīvas pogas „Uz treniņu” · Nav pārbaudīts · Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija
+- Trāpījuma neieskaitīšana un sērijas atskaņošana · Nav pārbaudīts · Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija
+- „Turpināt” pozīcijā un milimetri analīzē · Nav pārbaudīts · Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija
+- Rezultātu ekrāns otram monitoram · Nav pārbaudīts · Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija
+- Pauze vienam un visiem · Nav pārbaudīts · Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija
+- Izvēle „Kamera / Grafiskais” · Nav pārbaudīts · Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija
+- Visas mērķu bibliotēkas druka · Nav pārbaudīts · Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija
+- Studio scenāriju bibliotēka · Nav pārbaudīts · Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija
+- Sēriju vēsture, grafiki un CSV · Nav pārbaudīts · Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija
+- Dalībnieku grupas un salīdzinājums · Nav pārbaudīts · Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija
+- Konts, dati un privātums · Nav pārbaudīts · Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija
+- Izstrādātāja režīms ar žurnālu · Nav pārbaudīts · Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija
+- CONTROL sadaļas un atzīmes · Nav pārbaudīts · Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija
+- CONTROL tēma un teksta izmērs · Nav pārbaudīts · Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija
+- Kļūdas atzīmēšana uz attēla · Nav pārbaudīts · Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija
+- Piezīmes no Claude saziņas · Nav pārbaudīts · Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija
+- Aprobācijas režīms · Nav pārbaudīts · Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija
+- Testa vide ar piekļuves frāzi · Nav pārbaudīts · Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija
+- Publiskā vide ar īstu kameru · Nav pārbaudīts · Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija
+- Prasības: 03-08, 11-02, 03-01, 02-04, 00-03, 00-06, 02-01, 00-04, 02-03, T-08, T-04, 06-16, 03-05, 03-11, 03-09, 03-10, 03-12, 00-02, 02-02, 07-05, 07-06, 07-11, 04-02, 09-01, 04-01, 03-13, K-12, K-14, K-15, K-16, K-17, K-18, K-19, CF-01, CF-03
 
 ## Aprobācija 0.73.0 (izvietota 2026-12-29T18:47:34Z)
 
