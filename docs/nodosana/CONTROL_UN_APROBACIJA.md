@@ -50,6 +50,8 @@ Trūkstošos statusus pievieno P16–P25 darbā; jaunu interaktīvo paneli šaj�
 
 [Defektu saraksts](APROBACIJAS_PLANS.md#d-defekti): 27 defekti, no tiem 19 tehniski novērsti un gaida pārbaudi, 1 labojumā, 7 atvērti, 0 Jāņa apstiprināti. Atsevišķa „atlikts ar pamatojumu” nav; K1–K6 labošana pēc plāna ir 11. posmā.
 
+**Papildināts 30.12. vakarā:** 23 defektiem pievienoti soļi AP-84–AP-106, tāpēc tagad ir 106 unikāli soļi (4 darbojas, 7 neattiecas, 95 nav pārbaudīti, no tiem 6 gaida labojumu 11. posmā) un soļa nav tikai B-04. Zemāk un A03 tabulā ir stāvoklis pirms tam.
+
 Kopš 30.12. katram defektam `data.json` ir `items`, `checks`, `fix` un `missing`. Saite uz prasību ir 26 defektiem (B-04 ir testa kļūda), uz labojuma vai brīdinājuma commit 20, uz konkrētu pārbaudes soli `AP-nn` tikai 3 (B-02, B-05, B-06). Pārējiem 23 produkta defektiem konkrēta soļa nav; tos izveido P17. Trūkstošo nedrīkst aizpildīt ar minējumiem.
 
 ## Progress (P10)

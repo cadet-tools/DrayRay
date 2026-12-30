@@ -78,7 +78,7 @@ Posmi 01–09 ir pirmās pārdodamās versijas saturs; 10–12 to padara pārdod
 | Dokumentu zaru `bpo023` atjaunot ar pārņemšanas un audita rezultātiem, saglabājot visu; programmu neizvietot | izdarīts 30.12. |
 | 1.0 apjoms: viss 13 posmu plāns ar praktiskajām pārbaudēm; NA17–NA23, citas projektora spēles un IP kameras pēc 1.0; precizēt bezsaistes vietu | [1.0 plāns](nodosana/PLANS_1_0.md) |
 | Neatkarīgas rezerves kopijas kārtība savam datoram vai ārējam diskam, bez maksas pakalpojumiem | [kārtība](SAKT_SEIT.md#rezerves-kopijas) sagatavota; pirmā kopija jāizveido Jānim |
-| 23 defektus bez aprobācijas soļa saglabāt uzskaitē un sasaistīt P16–P25 ietvaros; nesaistītus programmas labojumus neveikt | P16–P25 darbā (CONTROL W18) |
+| 23 defektus bez aprobācijas soļa saglabāt uzskaitē un sasaistīt P16–P25 ietvaros; nesaistītus programmas labojumus neveikt | izdarīts: soļi AP-84–AP-106 (CONTROL dati) |
 
 ### 28.12.2026. · publicēšana un zari
 

@@ -79,7 +79,7 @@ Veica Outland Claude konts bez iepriekšējām sarunām, tikai no abiem repozito
 ## Atlikušais un nākamais solis
 
 1. **Jānis:** izveido pirmo [rezerves kopiju](../SAKT_SEIT.md#rezerves-kopijas); atver testa vidi un CONTROL ar savu frāzi un pārliecinās, ka dati redzami (vai izlemj, kā izstrādātājam droši dot piekļuvi, frāzi nerakstot sarunā).
-2. **Izstrādātājs:** P16–P25 (K-19), sākot ar datora un telefona maketu.
-3. P17 ietvaros: konkrēti aprobācijas soļi 23 defektiem, kuriem to nav.
+2. **Izstrādātājs:** P16–P25 (K-19), zars `claude/project-thread-fyarxz`. Izdarīts 30.12.: [makets un esošā inventārs](../makets/aprobacijas-rezims/README.md). Nav izdarīts: panelis, notikumu uzskaite, sinhronizācija, CONTROL papildinājumi (koda vēl nav). Nākamais: īpašnieka vārds par maketu, tad slēdzis un panelis.
+3. Izdarīts 30.12.: 23 defektiem ir soļi AP-84–AP-106 (6 no tiem gaida labojumu 11. posmā); B-04 ir testa kļūda, solis neattiecas. Kopā 106 soļi, no tiem 7 vēsturiski. Īpašnieks tos vēl nav pārbaudījis.
 
 **Zari:** dokumenti `claude/project-thread-bpo023` (atjaunots no `2y0p9r` ar Jāņa atļauju 30.12.); CONTROL dati `claude/project-thread-v2vjrk`; privātais repo `claude/project-thread-2y0p9r`. **Versijas:** publiskā 0.49.3, testa 0.74.0, CONTROL 1.4.0; nav mainītas. **Testi:** programmas testi nav laisti (mainīti tikai dokumenti un dati); `progress/check.cjs`, `progress/test.cjs` un `control/test.mjs` izturēti.
