@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T23:10:01Z",
+ "updated": "2026-12-30T23:10:04Z",
  "versions": {
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
@@ -10,12 +10,10 @@
   "deploying": []
  },
  "now": [
-  "Audita papildinājums A10–A19",
   "0.74.0 ir testa vidē un gaida tavu pārbaudi."
  ],
  "ask": [
   "Aprobē testa versiju 0.74.0 CONTROL panelī: 126 pārbaudes soļi, 4 apstiprināti, 6 gaida labojumu, 116 vēl nav pārbaudīti",
-  "Izveido pirmo rezerves kopiju savā datorā vai ārējā diskā (kārtība: docs/SAKT_SEIT.md, 8. sadaļa)",
   "Fiziskie testi: notiek; vēl jāpārbauda ar global shutter kameru un IR lāzeru (arī projektors).",
   "GitHub pievieno secret APROBACIJA_PHRASE (sava frāze aprobācijas saglabāšanai, vismaz 12 zīmes, ne testa vides frāze)"
  ],
@@ -3601,6 +3599,14 @@
  "log": [
   [
    "2026-12-30",
+   "P14 pabeigts: testa vide 0.74.0 un CONTROL 1.5.0 pārbaudīti tiešsaistē datora un telefona platumā. Turpmāk katru izvietojumu pārbauda arī dzīvajā adresē"
+  ],
+  [
+   "2026-12-30",
+   "Neatkarīgās rezerves kopijas abiem repozitorijiem izveidotas un atjaunošana pārbaudīta Jāņa Windows datorā (A19, P13, L19)"
+  ],
+  [
+   "2026-12-30",
    "P16–P25 un A14–A17: aprobācijas režīms uzbūvēts (slēdzis bez pārlādes, panelis, 126 soļi LV/EN, defekti, bezsaiste, vienots progresa aprēķins); nav izvietots"
   ],
   [
@@ -3969,7 +3975,7 @@
   },
   {
    "id": "W17",
-   "name": "Pārņemšanas pārbaude P14 un audits A01–A13, A18, A19",
+   "name": "Pārņemšanas pārbaude P14 un audits A01–A19",
    "goal": "Jebkurš autorizēts izstrādātājs var turpināt bez iepriekšējām sarunām",
    "phase": "K",
    "agent": "Claude",
@@ -3978,8 +3984,8 @@
    "ver": "–",
    "started": "2026-12-30",
    "last": "2026-12-30",
-   "status": "doing",
-   "blockers": "P14: programmas testa vides skats aiz frāzes vēl nav apskatīts; vajag vienu Jāņa darbību (STATUSS, A12)",
+   "status": "built",
+   "blockers": "Pabeigts 30.12.; atlicis tikai tas, ka Jānis, ja var, atrod vecos materiālus",
    "resume": "https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-bpo023/docs/nodosana/STATUSS.md",
    "items": []
   },
@@ -3995,7 +4001,7 @@
    "started": "2026-12-29",
    "last": "2026-12-30T21:20:00Z",
    "status": "approval",
-   "blockers": "P01–P13 un P15 izdarīti; P14 turpinās darbā W17",
+   "blockers": "P01–P15 izdarīti; gaida tavu pārbaudi",
    "resume": "Zaru karte: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-bpo023/docs/nodosana/ZARI.md · funkciju reģistrs: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-bpo023/docs/nodosana/FUNKCIJU_REGISTRS.md · 1.0 apjoms: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-bpo023/docs/nodosana/PLANS_1_0.md · aprobācijas plāns: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-bpo023/docs/nodosana/APROBACIJAS_PLANS.md",
    "items": []
   },
@@ -4478,7 +4484,7 @@
    "impact": "Datu drošība",
    "blocking": false,
    "later": false,
-   "answer": "Jānis glabās kopijas savā datorā vai ārējā diskā pēc sagatavotas kārtības (docs/SAKT_SEIT.md, 8. sadaļa); jaunus maksas pakalpojumus neveido",
+   "answer": "Jānis glabās kopijas savā datorā vai ārējā diskā pēc sagatavotas kārtības (docs/SAKT_SEIT.md, 8. sadaļa); jaunus maksas pakalpojumus neveido. Izpildīts: pirmās kopijas izveidotas un pārbaudītas 30.12. plkst. 23.41",
    "date": "2026-12-30"
   },
   {
@@ -8188,11 +8194,11 @@
   "2026-12-30T21:50:01Z#0893a7",
   "2026-12-30T21:50:01Z#2d0a72",
   "2026-12-30T22:30:01Z#c2ead5",
-  "2026-12-30T22:30:01Z#03e3b9",
   "2026-12-30T22:30:01Z#40a971",
-  "2026-12-30T22:30:01Z#c950ec",
   "2026-12-30T23:10:01Z#ca4a8a",
-  "2026-12-30T23:10:01Z#4d59dd"
+  "2026-12-30T23:10:02Z#2aef85",
+  "2026-12-30T23:10:03Z#9619f6",
+  "2026-12-30T23:10:04Z#c711af"
  ],
  "notes": [
   {
@@ -9977,7 +9983,7 @@
    "g": "Darba kārtība un projekta noteikumi",
    "t": "Pārņemšanas pārbaude P14, audita nepilnības A01–A09 un pēc tam integrētais aprobācijas režīms P16–P25 testa vidē",
    "st": "open",
-   "e": "P14 un A01–A09: docs/nodosana/STATUSS.md; P16–P25 nav sākts"
+   "e": "P14 un A01–A19 izdarīti: docs/nodosana/STATUSS.md; P16–P25 uzbūvēts, nav izvietots"
   },
   {
    "id": "PZ-224",
@@ -13320,10 +13326,10 @@
   {
    "ref": "claude/project-thread-fyarxz",
    "kind": "active",
-   "commit": "de0c6d3",
+   "commit": "cbb33d7",
    "date": "2026-12-30",
    "what": "Integrētais aprobācijas režīms P16–P25",
-   "n": "izstrādē; satur arī bpo023"
+   "n": "uzbūvēts, nav izvietots; satur arī bpo023"
   },
   {
    "ref": "claude/project-thread-v2vjrk",
@@ -13829,7 +13835,7 @@
    "Apstiprinātās daļas uz publisko vidi (main) pēc Jāņa vārda un pilnām pārbaudēm; pirms tam atjaunošanas punkts"
   ],
   "blockers": [
-   "P16–P25 vēl izstrādē",
+   "P16–P25 uzbūvēts zarā fyarxz, bet vēl nav izvietots: gaida pilnās pārbaudes, atsevišķu aprobācijas frāzi un Jāņa atļauju",
    "Testa vide ir viena: katrs push zarā r9jpnf vai PR to pārraksta, tāpēc vajag Jāņa piekrišanu",
    "0.50.0–0.74.0 pārbaudīts galvenokārt ar imitāciju; publicēšanai vajag praktisko aprobāciju",
    "mwjxn4-03f konfliktē ar testa zaru 14 failos"
@@ -13855,9 +13861,9 @@
  },
  "backup": {
   "doc": "https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-bpo023/docs/SAKT_SEIT.md#rezerves-kopijas",
-  "checked": "30.12.2026., tikai izmēģinājuma kopija izstrādes vidē; tā nav saglabāta",
-  "restore": "Izturēta 30.12. lokāli: abi repozitoriji atjaunoti no kopijas, visi zari sakrita. Windows datorā un uz jaunu GitHub repozitoriju nav izmēģināta",
-  "owner": "Vēl nav apstiprināta",
-  "todo": "Izveidot pirmo kopiju pēc instrukcijas un apstiprināt, ka trīs faili ir datorā vai ārējā diskā"
+  "checked": "30.12.2026. plkst. 23.41, abi repozitoriji (Git mirror un bundle)",
+  "restore": "Izturēta Windows datorā 30.12.: atjaunošana, Git objektu veselums un atsauču sakritība (pārbaudīja un apstiprināja Jānis). Uz jaunu GitHub repozitoriju nav izmēģināta",
+  "owner": "Izveidota tavā Windows datorā, tu apstiprināji 30.12.",
+  "todo": "Tagad nekas. Nākamā kopija pēc publicēšanas vai lielākas aprobācijas kārtas, bet vismaz reizi mēnesī"
  }
 }

@@ -1,6 +1,6 @@
 # DRYRAY progress un plāns
 
-Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-30T23:10:01Z.
+Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-30T23:10:04Z.
 
 Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.74.0 (interaktīvs ceļvedis; gaida tavu pārbaudi). Izvietošanā: nekas.
 
@@ -37,7 +37,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 - L16 · 2026-12-30 · Vai DRYRAY 1.0 prasa arī 10.–13. posmu pilnā apjomā un izturētas fiziskās pārbaudes? · atbilde: Jā: līdz 1.0 jāizpilda viss sākotnējais 13 posmu plāns, ieskaitot vajadzīgās praktiskās pārbaudes
 - L17 · 2026-12-30 · Vai 1.0 pietiek ar 13. posma uzdevumā rakstīto, bez NA17–NA23? · atbilde: NA17–NA23 paliek pēc 1.0, ja tās nav sākotnējā 13 posmu plāna obligātās prasības. Pārbaudīts pret plānu un 13. posma uzdevumu: nav; obligāts paliek 13-01
 - L18 · 2026-12-30 · Vai pēc 1.0 atstāt citas projektora spēles (05-08) un IP kameras (06-05), bet darbu bez interneta (03-14) iekļaut 1.0? · atbilde: Citas projektora spēles (05-08) un IP kameras (06-05) paliek pēc 1.0. Bezsaistes vietu 1.0 plānā precizēt, nemainot iepriekšējos lēmumus: 03-14 ir 1.0, bet pēc tiešsaistes funkcijām
-- L19 · 2026-12-30 · Kur glabāt neatkarīgu rezerves kopiju abiem repozitorijiem? · atbilde: Jānis glabās kopijas savā datorā vai ārējā diskā pēc sagatavotas kārtības (docs/SAKT_SEIT.md, 8. sadaļa); jaunus maksas pakalpojumus neveido
+- L19 · 2026-12-30 · Kur glabāt neatkarīgu rezerves kopiju abiem repozitorijiem? · atbilde: Jānis glabās kopijas savā datorā vai ārējā diskā pēc sagatavotas kārtības (docs/SAKT_SEIT.md, 8. sadaļa); jaunus maksas pakalpojumus neveido. Izpildīts: pirmās kopijas izveidotas un pārbaudītas 30.12. plkst. 23.41
 - L20 · 2026-12-30 · Kur un kā notiek aprobācija? · atbilde: Esošajā testa vidē, bez jaunas vides vai adreses: slēdzis «Aprobācija» augšējā joslā datorā, planšetē un telefonā, sakļaujams panelis, lietošana un aprobācija vienlaikus. Dati vienā privātajā glabātuvē kopā ar CONTROL; testa frāze viena pati nedod tiesības mainīt rezultātus. Publiskajā vidē slēdža nav (K-19)
 - L21 · 2026-12-30 · Kad un kā apvienot visus izstrādes zarus? · atbilde: Pēc P16–P25 tā ir galvenā prioritāte: pārbaudītais un saderīgais vienā testa versijā, neko nezaudējot un nedublējot. Vēsturiskos zarus nedzēst; jaunam zaram vajag mērķi un integrācijas plānu (K-20)
 - L22 · 2026-12-30 · Vai izstrāde apstājas, kamēr notiek aprobācija? · atbilde: Nē. 13 posmu plānu turpina daļās, kas nav atkarīgas no neatrisinātiem rezultātiem. Rezultāti paliek saistīti ar pārbaudīto versiju; atkārto tikai izmaiņu skartās pārbaudes; aktīvu aprobācijas sesiju atjauninājums nepārtrauc bez brīdinājuma
@@ -62,8 +62,8 @@ Pašlaik nekas.
 
 - W19 · Zaru konsolidācija vienā testa versijā · Visa gatavā funkcionalitāte vienuviet · posms K · Claude · zars claude/project-thread-r9jpnf · https://github.com/cadet-tools/DrayRay/pull/34 · versija – · sākts – · pēdējā darbība 2026-12-30 · Gaida izstrādi · Sāk pēc W18 (P16–P25). Zaru karte un secība sagatavota · jāturpina no: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-bpo023/docs/nodosana/ZARI.md
 - W18 · Integrētais aprobācijas režīms (P16–P25) · Aprobēt pa soļiem pašā testa vidē · posms K · Claude · zars claude/project-thread-fyarxz · versija – · sākts 2026-12-30 · pēdējā darbība 2026-12-30 · Izstrādē · Gaida APROBACIJA_PHRASE un atļauju izvietot · jāturpina no: docs/makets/aprobacijas-rezims/README.md: uzbūvēts; atlikusi izvietošana un pārbaude ar īstu telefonu
-- W17 · Pārņemšanas pārbaude P14 un audits A01–A13, A18, A19 · Jebkurš autorizēts izstrādātājs var turpināt bez iepriekšējām sarunām · posms K · Claude · zars claude/project-thread-bpo023 · versija – · sākts 2026-12-30 · pēdējā darbība 2026-12-30 · Izstrādē · P14: programmas testa vides skats aiz frāzes vēl nav apskatīts; vajag vienu Jāņa darbību (STATUSS, A12) · jāturpina no: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-bpo023/docs/nodosana/STATUSS.md
-- W16 · Projekta saglabāšana un nodošana · Lai darbu var turpināt cits konts vai aģents · posms K · Claude · zars claude/project-thread-bpo023 · versija – · sākts 2026-12-29 · pēdējā darbība 2026-12-30T21:20:00Z · Gaida Jāņa aprobāciju · P01–P13 un P15 izdarīti; P14 turpinās darbā W17 · jāturpina no: Zaru karte: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-bpo023/docs/nodosana/ZARI.md · funkciju reģistrs: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-bpo023/docs/nodosana/FUNKCIJU_REGISTRS.md · 1.0 apjoms: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-bpo023/docs/nodosana/PLANS_1_0.md · aprobācijas plāns: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-bpo023/docs/nodosana/APROBACIJAS_PLANS.md
+- W17 · Pārņemšanas pārbaude P14 un audits A01–A19 · Jebkurš autorizēts izstrādātājs var turpināt bez iepriekšējām sarunām · posms K · Claude · zars claude/project-thread-bpo023 · versija – · sākts 2026-12-30 · pēdējā darbība 2026-12-30 · Uzbūvēts · Pabeigts 30.12.; atlicis tikai tas, ka Jānis, ja var, atrod vecos materiālus · jāturpina no: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-bpo023/docs/nodosana/STATUSS.md
+- W16 · Projekta saglabāšana un nodošana · Lai darbu var turpināt cits konts vai aģents · posms K · Claude · zars claude/project-thread-bpo023 · versija – · sākts 2026-12-29 · pēdējā darbība 2026-12-30T21:20:00Z · Gaida Jāņa aprobāciju · P01–P15 izdarīti; gaida tavu pārbaudi · jāturpina no: Zaru karte: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-bpo023/docs/nodosana/ZARI.md · funkciju reģistrs: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-bpo023/docs/nodosana/FUNKCIJU_REGISTRS.md · 1.0 apjoms: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-bpo023/docs/nodosana/PLANS_1_0.md · aprobācijas plāns: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-bpo023/docs/nodosana/APROBACIJAS_PLANS.md
 - W15 · Vingrinājumi vadītāja nodarbībā · Vingrinājumi, dueļi un spēles nodarbībā · posms 05 · Claude · zars claude/project-thread-km70vw · https://github.com/cadet-tools/DrayRay/pull/34 · versija 0.72.0 · sākts 2026-12-29 · pēdējā darbība 2026-12-29T17:29:00Z · Gaida Jāņa aprobāciju · Gaida tavu pārbaudi
 - W14 · Ceļvedis · Lietotājs aptver visu funkcionalitāti · posms 07 · Claude · zars claude/project-thread-9p6pwo · https://github.com/cadet-tools/DrayRay/pull/34 · versija 0.74.0 · sākts 2026-12-29 · pēdējā darbība 2026-12-29T20:57:00Z · Gaida Jāņa aprobāciju · Gaida tavu pārbaudi
 - W13 · Režīmu sakārtošana F01–F10 · Kopīgas funkcijas režīmos, rezultāti pa mērķiem · posms 06 · Claude · zars claude/project-thread-km70vw · https://github.com/cadet-tools/DrayRay/pull/40 · versija 0.72.0 · sākts 2026-12-29 · pēdējā darbība 2026-12-29T17:29:00Z · Gaida Jāņa aprobāciju · Gaida tavu pārbaudi · jāturpina no: https://claude.ai/artifact/QjLXxy77Y9NJph9yNXBPB9
@@ -83,7 +83,6 @@ Pašlaik nekas.
 ## Gaida Jāņa pārbaudi
 
 - Aprobē testa versiju 0.74.0 CONTROL panelī: 126 pārbaudes soļi, 4 apstiprināti, 6 gaida labojumu, 116 vēl nav pārbaudīti
-- Izveido pirmo rezerves kopiju savā datorā vai ārējā diskā (kārtība: docs/SAKT_SEIT.md, 8. sadaļa)
 - Fiziskie testi: notiek; vēl jāpārbauda ar global shutter kameru un IR lāzeru (arī projektors).
 - GitHub pievieno secret APROBACIJA_PHRASE (sava frāze aprobācijas saglabāšanai, vismaz 12 zīmes, ne testa vides frāze)
 
@@ -582,7 +581,7 @@ Pašlaik nekas.
 - PZ-220 · 12-29 · Darba kārtība un projekta noteikumi · NA24–NA27: ražotāju sadarbība, oficiālās API, partnerības un saderības pārvaldība kā P3 priekšlikumi; izstrādi nesākt, ar ražotājiem nesazināties · izdarīts · CONTROL plānā un dokumenti zarā
 - PZ-221 · 12-29 · Darba kārtība un projekta noteikumi · Sakārtot visu dokumentāciju, lai jebkurš AI var turpināt · izdarīts · docs/SAKT_SEIT.md zarā claude/project-thread-bpo023 un main
 - PZ-222 · 12-30 · Darba kārtība un projekta noteikumi · Pilnīga projekta saglabāšana, lai to var pārņemt jebkurš īpašnieka autorizēts AI, konts vai cilvēks, arī iepriekšējais pēc atgriešanās (zari, funkciju un prasību reģistri, aprobācijas plāns; viena uzskaite). P16–P25 aprobācijas režīmu vēl nesākt; Outland ir tikai pašlaik paredzētais nākamais izstrādātājs · vēl nav izdarīts · Dokumentācija un reģistri zarā bpo023; neatkarīgā pārbaude P14 notiek zarā 2y0p9r (docs/nodosana/STATUSS.md)
-- PZ-223 · 12-30 · Darba kārtība un projekta noteikumi · Pārņemšanas pārbaude P14, audita nepilnības A01–A09 un pēc tam integrētais aprobācijas režīms P16–P25 testa vidē · vēl nav izdarīts · P14 un A01–A09: docs/nodosana/STATUSS.md; P16–P25 nav sākts
+- PZ-223 · 12-30 · Darba kārtība un projekta noteikumi · Pārņemšanas pārbaude P14, audita nepilnības A01–A09 un pēc tam integrētais aprobācijas režīms P16–P25 testa vidē · vēl nav izdarīts · P14 un A01–A19 izdarīti: docs/nodosana/STATUSS.md; P16–P25 uzbūvēts, nav izvietots
 - PZ-224 · 12-30 · Darba kārtība un projekta noteikumi · Integrētā aprobācija un izstrādes konsolidācija: viena testa vide, slēdzis augšējā joslā, vienota datu uzskaite, zaru apvienošana pēc P16–P25, izstrāde paralēli aprobācijai, pakāpeniska publicēšana · vēl nav izdarīts · Lēmumi L20–L23; darbi K-19 un K-20
 - PZ-225 · 12-30 · Darba kārtība un projekta noteikumi · Neatkarīgā audita papildinājums A10–A19 · vēl nav izdarīts · docs/nodosana/STATUSS.md zarā bpo023
 
@@ -618,7 +617,6 @@ Pašlaik nekas.
 
 ## Tagad notiek
 
-- Audita papildinājums A10–A19
 - 0.74.0 ir testa vidē un gaida tavu pārbaudi.
 
 ## Nākamais
@@ -959,7 +957,7 @@ Pašlaik nekas.
 - Secība 5: Pēc Jāņa vārda izvieto esošajā testa vidē; sākas praktiskā aprobācija
 - Secība 6: Pēc tam atsevišķi: mwjxn4-03f (darbs bez interneta), pārnesot uz jauno kodu, pēc tiešsaistes daļas aprobācijas
 - Secība 7: Apstiprinātās daļas uz publisko vidi (main) pēc Jāņa vārda un pilnām pārbaudēm; pirms tam atjaunošanas punkts
-- Šķērslis: P16–P25 vēl izstrādē
+- Šķērslis: P16–P25 uzbūvēts zarā fyarxz, bet vēl nav izvietots: gaida pilnās pārbaudes, atsevišķu aprobācijas frāzi un Jāņa atļauju
 - Šķērslis: Testa vide ir viena: katrs push zarā r9jpnf vai PR to pārraksta, tāpēc vajag Jāņa piekrišanu
 - Šķērslis: 0.50.0–0.74.0 pārbaudīts galvenokārt ar imitāciju; publicēšanai vajag praktisko aprobāciju
 - Šķērslis: mwjxn4-03f konfliktē ar testa zaru 14 failos
@@ -970,7 +968,7 @@ Pašlaik nekas.
 
 ## Zari: Aktīvie izstrādes zari
 
-- claude/project-thread-fyarxz · de0c6d3 · 2026-12-30 · Integrētais aprobācijas režīms P16–P25 · izstrādē; satur arī bpo023
+- claude/project-thread-fyarxz · cbb33d7 · 2026-12-30 · Integrētais aprobācijas režīms P16–P25 · uzbūvēts, nav izvietots; satur arī bpo023
 - claude/project-thread-v2vjrk · ad2c18b · 2026-12-30 · DRYRAY CONTROL kods un data.json · vienīgā CONTROL vieta; izvieto atsevišķi no programmas
 - main · bb6330f · 2026-12-30 · Publiskā programma 0.49.3 un sākumpunkts · push publicē (izņemot [skip ci]); divi jaunākie commit ir tikai dokumenti
 - claude/project-thread-r9jpnf · 45c9ffa · 2026-12-30 · Apvienotā testa versija 0.74.0, jaunākais programmas kods · PR 34 atvērts (melnraksts) · push pārraksta testa vidi; visu integrē šeit
@@ -1048,13 +1046,15 @@ Pašlaik nekas.
 ## Rezerves kopija
 
 - Instrukcija: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-bpo023/docs/SAKT_SEIT.md#rezerves-kopijas
-- Pēdējā pārbaudītā kopija: 30.12.2026., tikai izmēģinājuma kopija izstrādes vidē; tā nav saglabāta
-- Atjaunošanas pārbaude: Izturēta 30.12. lokāli: abi repozitoriji atjaunoti no kopijas, visi zari sakrita. Windows datorā un uz jaunu GitHub repozitoriju nav izmēģināta
-- Īpašnieka kopija: Vēl nav apstiprināta
-- Īpašniekam jāizdara: Izveidot pirmo kopiju pēc instrukcijas un apstiprināt, ka trīs faili ir datorā vai ārējā diskā
+- Pēdējā pārbaudītā kopija: 30.12.2026. plkst. 23.41, abi repozitoriji (Git mirror un bundle)
+- Atjaunošanas pārbaude: Izturēta Windows datorā 30.12.: atjaunošana, Git objektu veselums un atsauču sakritība (pārbaudīja un apstiprināja Jānis). Uz jaunu GitHub repozitoriju nav izmēģināta
+- Īpašnieka kopija: Izveidota tavā Windows datorā, tu apstiprināji 30.12.
+- Īpašniekam jāizdara: Tagad nekas. Nākamā kopija pēc publicēšanas vai lielākas aprobācijas kārtas, bet vismaz reizi mēnesī
 
 ## Kas noticis
 
+- 2026-12-30: P14 pabeigts: testa vide 0.74.0 un CONTROL 1.5.0 pārbaudīti tiešsaistē datora un telefona platumā. Turpmāk katru izvietojumu pārbauda arī dzīvajā adresē
+- 2026-12-30: Neatkarīgās rezerves kopijas abiem repozitorijiem izveidotas un atjaunošana pārbaudīta Jāņa Windows datorā (A19, P13, L19)
 - 2026-12-30: P16–P25 un A14–A17: aprobācijas režīms uzbūvēts (slēdzis bez pārlādes, panelis, 126 soļi LV/EN, defekti, bezsaiste, vienots progresa aprēķins); nav izvietots
 - 2026-12-30: Audits A10–A13, A18, A19: lēmumi L20–L23, zaru karte un integrācijas secība panelī, rezerves kopijas stāvoklis; atrasts 0.35.0 commit; 0.32.0, 0.35.0 un 0.36.0 izlabotas uz «nav publicēta»
 - 2026-12-30: P16–P25: aprobācijas režīma makets un 23 jauni aprobācijas soļi AP-84–AP-106 defektiem, kuriem to nebija
