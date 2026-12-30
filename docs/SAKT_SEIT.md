@@ -11,8 +11,8 @@
 | 1. Mērķis un uzbūve | lāzera treniņu simulators pārlūkā; `app/` programma, `progress/` un `control/` panelis, `starpnieks/` savienošana, `cloudflare/` izvietošana, `tests/audits/` pārbaudes, `legacy/` vēsture |
 | 2. Publiskā versija | 0.49.3 (`main`, commit `dc7840d`) |
 | 3. Testa versija | 0.74.0 (zars `r9jpnf`, PR 34) |
-| 4. CONTROL versija | 1.5.0 |
-| 5. Jaunākais kods | `claude/project-thread-r9jpnf`; `bpo023` satur to pašu programmas kodu |
+| 4. CONTROL versija | 1.6.0 |
+| 5. Jaunākais kods | `claude/project-thread-r9jpnf`: visa gatavā funkcionalitāte vienuviet ([konsolidācija](nodosana/ZARI.md#konsolidācija-k-20-rezultāts-31122026)); `bpo023` satur to pašu programmas kodu |
 | 6. Spēkā esošā dokumentācija | `claude/project-thread-bpo023` (30.12. vakarā atjaunots ar P14 un A01–A09 rezultātiem; Jāņa lēmums) |
 | 7. CONTROL un tā dati | `claude/project-thread-v2vjrk` |
 | 8. Nepabeigts darbs zaros | `mwjxn4-03f` (bez interneta); PR 40, 29, 28 atvērti, saturs jau `r9jpnf`; pārējais [zaru kartē](nodosana/ZARI.md) |
@@ -231,6 +231,6 @@ Izmēģināts 30.12.2026. Linux vidē: abu repozitoriju kopijas failos `.bundle`
 - Dokumentācija apkopota no repozitorija un pavedienu nodošanām; programmas testi nodošanas laikā nav laisti, jo mainīti tikai dokumenti.
 - **Neatkarīgā pārņemšanas pārbaude (P14)** bez sarunu vēstures veikta 30.12.2026. no Outland konta; pabeigta, arī tiešsaistē: [STATUSS](nodosana/STATUSS.md#p14-neatkarīgā-pārņemšanas-pārbaude-30122026).
 
-## 10. Nākamais lielais darbs (testa vidē kopš 31.12.; pēc tā zaru konsolidācija K-20)
+## 10. Nākamais lielais darbs (testa vidē kopš 31.12.; zaru konsolidācija K-20 pabeigta)
 
 **P16–P25: integrētais aprobācijas režīms DRYRAY testa vidē** (ieslēdzams režīms, secīgs interaktīvs saraksts, darbību un kļūdu automātiska pierakstīšana, īpašnieka komentāri un defekti, progress pa moduļiem, pauze un turpināšana, sinhronizācija ar CONTROL, vēsture). CONTROL K-19 un W18. Kas gatavs un kas vēl jādara: [aprobācijas režīms](makets/aprobacijas-rezims/README.md). Pamats: [aprobācijas plāns](nodosana/APROBACIJAS_PLANS.md), [CONTROL analīze](nodosana/CONTROL_UN_APROBACIJA.md).

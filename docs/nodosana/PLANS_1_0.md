@@ -113,7 +113,7 @@ Automātiskajai mērķa atrašanai pēc lapas atvēršanas bez interneta vēl va
 | K-17 | K | DRYRAY CONTROL aprobācijā pievienot bildes un uz tām norādīt kļūdas | gaida aprobāciju |
 | K-18 | K | DRYRAY CONTROL aprobācijā sadaļa «Piezīmes no Claude saziņas»: visas sarunā teiktās piezīmes ar stāvokli un atzīmēšanu | gaida aprobāciju |
 | K-19 | K | Integrētais aprobācijas režīms testa vidē (P16–P25): slēdzis, ceļvedis pa soļiem, notikumu un kļūdu fiksēšana, komentāri, progress, sinhronizācija ar CONTROL, vēsture | testa vidē |
-| K-20 | K | Visu izstrādes zaru konsolidācija vienā testa versijā | waiting |
+| K-20 | K | Visu izstrādes zaru konsolidācija vienā testa versijā | testa vidē |
 
 ## Līdz 1.0: jau apvienots, publicēts vai apstiprināts (42)
 

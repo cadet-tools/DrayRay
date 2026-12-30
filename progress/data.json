@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T23:51:21Z",
+ "updated": "2026-12-30T23:56:58Z",
  "versions": {
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
@@ -18,7 +18,6 @@
  ],
  "next": [
   "Integrētais aprobācijas režīms P16–P25: vispirms makets",
-  "Visu zaru konsolidācija vienā testa versijā (pēc P16–P25)",
   "Tava praktiskā aprobācija vienotajā testa versijā",
   "Trāpījumu glabāšana telefonā, līdz dators apstiprina",
   "Darbs bez interneta"
@@ -3114,21 +3113,29 @@
      "t": "Visu izstrādes zaru konsolidācija vienā testa versijā",
      "d": "12-30",
      "id": "K-20",
-     "st": "waiting",
-     "facts": {},
+     "st": "test",
+     "facts": {
+      "built": true,
+      "auto": true,
+      "test": true
+     },
      "na": [
       "ok",
       "pub"
      ],
      "agent": "Claude",
-     "n": "Pēc P16–P25 (L21). Secība un šķēršļi: «Paralēlie darbi», «Zari un integrācija». Praktiski aprobē pašas funkcijas, nevis apvienošanu",
+     "n": "Pabeigta 31.12.: viss gatavais ir 0.74.0 testa vidē. Ārpusē nepabeigtais darbs bez interneta (03-14) un divi atcelti vai aizstāti zari. Praktiski aprobē pašas funkcijas, nevis apvienošanu",
      "history": [
       [
        "2026-12-30T22:30:01Z",
        "waiting"
+      ],
+      [
+       "2026-12-30T23:56:58Z",
+       "test"
       ]
      ],
-     "s": "todo"
+     "s": "test"
     }
    ],
    "link": "https://github.com/cadet-tools/DrayRay/tree/claude/project-thread-bpo023/docs/nodosana"
@@ -3603,6 +3610,10 @@
  "log": [
   [
    "2026-12-31",
+   "Zaru konsolidācija (K-20) pabeigta: visa gatavā funkcionalitāte ir vienā versijā 0.74.0 testa vidē; pārbaudīts, ka apvienojot kods nav pazudis"
+  ],
+  [
+   "2026-12-31",
    "Aprobācijas režīms (P16–P25) ir testa vidē; rezultātu saglabāšana pārbaudīta tiešsaistē ar pārbaudes versiju 0.0.0"
   ],
   [
@@ -3961,11 +3972,11 @@
    "agent": "Claude",
    "branch": "claude/project-thread-r9jpnf",
    "pr": "https://github.com/cadet-tools/DrayRay/pull/34",
-   "ver": "–",
-   "started": "–",
-   "last": "2026-12-30",
-   "status": "waiting",
-   "blockers": "Sāk pēc W18 (P16–P25). Zaru karte un secība sagatavota",
+   "ver": "0.74.0",
+   "started": "2026-12-31",
+   "last": "2026-12-30T23:56:58Z",
+   "status": "test",
+   "blockers": "Pabeigta; tālāk funkciju praktiskā aprobācija",
    "resume": "https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-bpo023/docs/nodosana/ZARI.md",
    "items": [
     "K-20"
@@ -8219,7 +8230,8 @@
   "2026-12-30T23:10:05Z#475478",
   "2026-12-30T23:10:06Z#851445",
   "2026-12-30T23:51:21Z#5d092e",
-  "2026-12-30T23:51:21Z#dc1866"
+  "2026-12-30T23:51:21Z#dc1866",
+  "2026-12-30T23:56:58Z#0dbab0"
  ],
  "notes": [
   {
@@ -13345,17 +13357,26 @@
  ],
  "branches": [
   {
-   "ref": "claude/project-thread-fyarxz",
+   "ref": "claude/project-thread-q7vp8g",
    "kind": "active",
-   "commit": "cbb33d7",
+   "commit": "394f69d",
+   "date": "2026-12-30",
+   "what": "Aprobācijas paneļa pārbaude tiešsaistē",
+   "n": "līdz šim tikai dokumenti; tie ir bpo023"
+  },
+  {
+   "ref": "claude/project-thread-fyarxz",
+   "kind": "integrated",
+   "commit": "f00b2ae",
    "date": "2026-12-30",
    "what": "Integrētais aprobācijas režīms P16–P25",
-   "n": "uzbūvēts, nav izvietots; satur arī bpo023"
+   "n": "kods ir testa versijā un testa vidē; atšķiras tikai viens dokumentu commit",
+   "pr": "34"
   },
   {
    "ref": "claude/project-thread-v2vjrk",
    "kind": "active",
-   "commit": "ad2c18b",
+   "commit": "f00b2ae",
    "date": "2026-12-30",
    "what": "DRYRAY CONTROL kods un data.json",
    "n": "vienīgā CONTROL vieta; izvieto atsevišķi no programmas"
@@ -13363,18 +13384,18 @@
   {
    "ref": "claude/project-thread-2y0p9r",
    "kind": "integrated",
-   "commit": "5374e8b",
+   "commit": "50e06ba",
    "date": "2026-12-30",
    "what": "P14 un auditu darba zars",
    "n": "saturs iekļauts bpo023; atkārtoti neapvieno"
   },
   {
    "ref": "claude/project-thread-bpo023",
-   "kind": "waiting",
+   "kind": "active",
    "commit": "5374e8b",
    "date": "2026-12-30",
    "what": "Spēkā esošā dokumentācija un reģistri",
-   "n": "testa zarā iekļaujams bez konfliktiem (izmēģināts 30.12.); programmas kodu nemaina"
+   "n": "programmas kods tāds pats kā testa versijai; dokumentus testa zarā iekļauj kopā ar nākamo darbu"
   },
   {
    "ref": "main",
@@ -13387,10 +13408,10 @@
   {
    "ref": "claude/project-thread-r9jpnf",
    "kind": "active",
-   "commit": "45c9ffa",
+   "commit": "de4adcd",
    "date": "2026-12-30",
    "what": "Apvienotā testa versija 0.74.0, jaunākais programmas kods",
-   "n": "push pārraksta testa vidi; visu integrē šeit",
+   "n": "visa gatavā funkcionalitāte vienuviet (konsolidācija 31.12.); jaunu darbu sāk no šejienes un atgriež šeit; push pārraksta testa vidi",
    "pr": "34 atvērts (melnraksts)"
   },
   {
@@ -13845,18 +13866,15 @@
   }
  ],
  "integration": {
-  "status": "Vēl nav sākta. Sāk pēc P16–P25 pabeigšanas (Jāņa lēmums 30.12.). Tagad testa vidē ir 0.74.0; jaunās versijas numuru piešķir integrējot",
+  "status": "Gatava: visa gatavā funkcionalitāte ir vienā versijā 0.74.0 (zars r9jpnf, kods c578ef9), un tā ir testa vidē. Pārbaudīti 60 zari un 136 apvienošanas; pilnās automātiskās pārbaudes izturētas (imitācija)",
   "order": [
-   "bpo023 (dokumentācija un reģistri) testa zarā r9jpnf: izmēģinājumā konfliktu nav",
-   "fyarxz (aprobācijas režīms P16–P25), kad tas ir pabeigts; 30.12. stāvoklī konfliktu nav",
-   "v2vjrk jaunākais CONTROL kods un dati, lai testa zarā nav vecākas kopijas",
-   "Pilnās automātiskās pārbaudes apvienotajai versijai",
-   "Pēc Jāņa vārda izvieto esošajā testa vidē; sākas praktiskā aprobācija",
-   "Pēc tam atsevišķi: mwjxn4-03f (darbs bez interneta), pārnesot uz jauno kodu, pēc tiešsaistes daļas aprobācijas",
+   "Izdarīts: dokumentācija, aprobācijas režīms un CONTROL iekļauti testa versijā; pilnās pārbaudes izturētas; izvietots testa vidē",
+   "Tagad: tava praktiskā aprobācija testa vidē ar slēdzi «Aprobācija»",
+   "Jaunu darbu sāk no r9jpnf, iekļauj bpo023 un pabeigtu atgriež r9jpnf",
+   "Atsevišķi: mwjxn4-03f (darbs bez interneta), pārnesot uz jauno kodu, pēc tiešsaistes daļas aprobācijas (L18)",
    "Apstiprinātās daļas uz publisko vidi (main) pēc Jāņa vārda un pilnām pārbaudēm; pirms tam atjaunošanas punkts"
   ],
   "blockers": [
-   "P16–P25 uzbūvēts zarā fyarxz, bet vēl nav izvietots: gaida pilnās pārbaudes, atsevišķu aprobācijas frāzi un Jāņa atļauju",
    "Testa vide ir viena: katrs push zarā r9jpnf vai PR to pārraksta, tāpēc vajag Jāņa piekrišanu",
    "0.50.0–0.74.0 pārbaudīts galvenokārt ar imitāciju; publicēšanai vajag praktisko aprobāciju",
    "mwjxn4-03f konfliktē ar testa zaru 14 failos"

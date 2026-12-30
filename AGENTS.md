@@ -17,7 +17,7 @@ Pašreizējais stāvoklis, zari un kurš drīkst ko darīt: **[docs/HANDOFF.md](
 - Codex dizaina audits ir pabeigts; Codex veikto dizainu nesabojā. Pamats: [dizaina dokuments](docs/DRYRAY_DIZAINS.md) un [ekrānu saraksts](docs/DRYRAY_EKRANI.md).
 - Testa vidē ir apvienotais zars (PR 34); jaunas versijas tajā liek secīgi, saskaņojot starp darbiem. Kas kurā zarā: [nodošana](docs/HANDOFF.md).
 - Aprobāciju atzīmē tikai [DRYRAY CONTROL](https://dryray-control.cadet-latvia.workers.dev); kopš 31.12. arī integrētā aprobācijas režīma (K-19) panelī esošajā testa vidē, ar to pašu datu uzskaiti. Jaunas testa vai aprobācijas vides neveido (Jānis 30.12.).
-- Pēc P16–P25 galvenais darbs ir zaru konsolidācija vienā testa versijā (K-20, [karte](docs/nodosana/ZARI.md)). Jaunu zaru veido tikai ar skaidru mērķi un integrācijas plānu.
+- Visa gatavā funkcionalitāte ir vienā testa versijā, zarā `claude/project-thread-r9jpnf` (K-20, [karte](docs/nodosana/ZARI.md)). Jaunu darbu sāk no tā un pabeigtu tajā atgriež. Jaunu zaru veido tikai ar skaidru mērķi un integrācijas plānu.
 - Publiskajā vidē neko neliek bez Jāņa vārda. Zarus, vēsturiskās versijas, prasības un funkcijas nedzēš.
 - Jaunam skatam izmanto kopīgos komponentus un dizaina mainīgos. Bez Jāņa atļaujas nemaina apstiprināto izskatu, zīmola elementus vai atsauces.
 - Pirms izvietošanas izpilda [vizuālās pārbaudes](docs/DRYRAY_TEST_PLAN.md#vizuālā-regresija). Atsauces automātiski nepārraksta.

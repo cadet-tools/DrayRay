@@ -1,14 +1,14 @@
 # DRYRAY progress un plāns
 
-Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-30T23:51:21Z.
+Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-30T23:56:58Z.
 
 Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.74.0 (interaktīvs ceļvedis un aprobācijas panelis atsevišķā logā; gaida tavu pārbaudi). Izvietošanā: nekas.
 
 ## Progress pēc prasību skaita
 
-- Uzbūvēts: 95/130 (73%), kods vai darbs ir gatavs
-- Automātiski pārbaudīts: 87/121 (72%), ar imitētu kameru
-- Testa vidē: 74/112 (66%), ir vai ir bijis testa vidē
+- Uzbūvēts: 96/130 (74%), kods vai darbs ir gatavs
+- Automātiski pārbaudīts: 88/121 (73%), ar imitētu kameru
+- Testa vidē: 75/112 (67%), ir vai ir bijis testa vidē
 - Praktiski aprobēts: 9/119 (8%), Jānis, ar īstām ierīcēm
 - Publicēts: 31/118 (26%), programma izvietota publiskajā vidē
 
@@ -60,7 +60,7 @@ Pašlaik nekas.
 
 ## Paralēlie darbi
 
-- W19 · Zaru konsolidācija vienā testa versijā · Visa gatavā funkcionalitāte vienuviet · posms K · Claude · zars claude/project-thread-r9jpnf · https://github.com/cadet-tools/DrayRay/pull/34 · versija – · sākts – · pēdējā darbība 2026-12-30 · Gaida izstrādi · Sāk pēc W18 (P16–P25). Zaru karte un secība sagatavota · jāturpina no: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-bpo023/docs/nodosana/ZARI.md
+- W19 · Zaru konsolidācija vienā testa versijā · Visa gatavā funkcionalitāte vienuviet · posms K · Claude · zars claude/project-thread-r9jpnf · https://github.com/cadet-tools/DrayRay/pull/34 · versija 0.74.0 · sākts 2026-12-31 · pēdējā darbība 2026-12-30T23:56:58Z · Testa vidē · Pabeigta; tālāk funkciju praktiskā aprobācija · jāturpina no: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-bpo023/docs/nodosana/ZARI.md
 - W18 · Integrētais aprobācijas režīms (P16–P25) · Aprobēt pa soļiem pašā testa vidē · posms K · Claude · zars claude/project-thread-fyarxz · 34 · versija 0.74.0 · sākts 2026-12-30 · pēdējā darbība 2026-12-30 · Gaida Jāņa aprobāciju · Nav · jāturpina no: docs/makets/aprobacijas-rezims/README.md: testa vidē; gaida īpašnieka praktisko pārbaudi (divi monitori, telefons)
 - W17 · Pārņemšanas pārbaude P14 un audits A01–A19 · Jebkurš autorizēts izstrādātājs var turpināt bez iepriekšējām sarunām · posms K · Claude · zars claude/project-thread-bpo023 · versija – · sākts 2026-12-30 · pēdējā darbība 2026-12-30 · Uzbūvēts · Pabeigts 30.12.; atlicis tikai tas, ka Jānis, ja var, atrod vecos materiālus · jāturpina no: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-bpo023/docs/nodosana/STATUSS.md
 - W16 · Projekta saglabāšana un nodošana · Lai darbu var turpināt cits konts vai aģents · posms K · Claude · zars claude/project-thread-bpo023 · versija – · sākts 2026-12-29 · pēdējā darbība 2026-12-30T21:20:00Z · Gaida Jāņa aprobāciju · P01–P15 izdarīti; gaida tavu pārbaudi · jāturpina no: Zaru karte: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-bpo023/docs/nodosana/ZARI.md · funkciju reģistrs: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-bpo023/docs/nodosana/FUNKCIJU_REGISTRS.md · 1.0 apjoms: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-bpo023/docs/nodosana/PLANS_1_0.md · aprobācijas plāns: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-bpo023/docs/nodosana/APROBACIJAS_PLANS.md
@@ -621,7 +621,6 @@ Pašlaik nekas.
 ## Nākamais
 
 - Integrētais aprobācijas režīms P16–P25: vispirms makets
-- Visu zaru konsolidācija vienā testa versijā (pēc P16–P25)
 - Tava praktiskā aprobācija vienotajā testa versijā
 - Trāpījumu glabāšana telefonā, līdz dators apstiprina
 - Darbs bez interneta
@@ -810,7 +809,7 @@ Pašlaik nekas.
 - K-17 [Gaida Jāņa aprobāciju] DRYRAY CONTROL aprobācijā pievienot bildes un uz tām norādīt kļūdas · Claude · CONTROL 1.3.0 · 2026-12-29 · Bultiņa, rāmis, aplis, teksts; gaida tavu pārbaudi · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: neattiecas; Praktiski aprobēts: nē; Publicēts: neattiecas
 - K-18 [Gaida Jāņa aprobāciju] DRYRAY CONTROL aprobācijā sadaļa «Piezīmes no Claude saziņas»: visas sarunā teiktās piezīmes ar stāvokli un atzīmēšanu · Claude · CONTROL 1.4.0 · 12-29 · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - K-19 [Testa vidē] Integrētais aprobācijas režīms testa vidē (P16–P25): slēdzis, ceļvedis pa soļiem, notikumu un kļūdu fiksēšana, komentāri, progress, sinhronizācija ar CONTROL, vēsture · Claude · 12-30 · 30.12.: testa vidē ar 0.74.0 (būve c578ef9). Panelis atsevišķā pārlūka logā, DRYRAY ekrānā tikai slēdzis. Jāpārbauda īpašniekam: divi monitori, telefons · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
-- K-20 [Gaida izstrādi] Visu izstrādes zaru konsolidācija vienā testa versijā · Claude · 12-30 · Pēc P16–P25 (L21). Secība un šķēršļi: «Paralēlie darbi», «Zari un integrācija». Praktiski aprobē pašas funkcijas, nevis apvienošanu · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: neattiecas; Publicēts: neattiecas
+- K-20 [Testa vidē] Visu izstrādes zaru konsolidācija vienā testa versijā · Claude · 12-30 · Pabeigta 31.12.: viss gatavais ir 0.74.0 testa vidē. Ārpusē nepabeigtais darbs bez interneta (03-14) un divi atcelti vai aizstāti zari. Praktiski aprobē pašas funkcijas, nevis apvienošanu · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: neattiecas; Publicēts: neattiecas
 
 ## NA · Nākotnes priekšlikumi: izstrāde nav apstiprināta
 
@@ -948,15 +947,12 @@ Pašlaik nekas.
 
 ## Integrācija: nākamā vienotā testa versija
 
-- Statuss: Vēl nav sākta. Sāk pēc P16–P25 pabeigšanas (Jāņa lēmums 30.12.). Tagad testa vidē ir 0.74.0; jaunās versijas numuru piešķir integrējot
-- Secība 1: bpo023 (dokumentācija un reģistri) testa zarā r9jpnf: izmēģinājumā konfliktu nav
-- Secība 2: fyarxz (aprobācijas režīms P16–P25), kad tas ir pabeigts; 30.12. stāvoklī konfliktu nav
-- Secība 3: v2vjrk jaunākais CONTROL kods un dati, lai testa zarā nav vecākas kopijas
-- Secība 4: Pilnās automātiskās pārbaudes apvienotajai versijai
-- Secība 5: Pēc Jāņa vārda izvieto esošajā testa vidē; sākas praktiskā aprobācija
-- Secība 6: Pēc tam atsevišķi: mwjxn4-03f (darbs bez interneta), pārnesot uz jauno kodu, pēc tiešsaistes daļas aprobācijas
-- Secība 7: Apstiprinātās daļas uz publisko vidi (main) pēc Jāņa vārda un pilnām pārbaudēm; pirms tam atjaunošanas punkts
-- Šķērslis: P16–P25 uzbūvēts zarā fyarxz, bet vēl nav izvietots: gaida pilnās pārbaudes, atsevišķu aprobācijas frāzi un Jāņa atļauju
+- Statuss: Gatava: visa gatavā funkcionalitāte ir vienā versijā 0.74.0 (zars r9jpnf, kods c578ef9), un tā ir testa vidē. Pārbaudīti 60 zari un 136 apvienošanas; pilnās automātiskās pārbaudes izturētas (imitācija)
+- Secība 1: Izdarīts: dokumentācija, aprobācijas režīms un CONTROL iekļauti testa versijā; pilnās pārbaudes izturētas; izvietots testa vidē
+- Secība 2: Tagad: tava praktiskā aprobācija testa vidē ar slēdzi «Aprobācija»
+- Secība 3: Jaunu darbu sāk no r9jpnf, iekļauj bpo023 un pabeigtu atgriež r9jpnf
+- Secība 4: Atsevišķi: mwjxn4-03f (darbs bez interneta), pārnesot uz jauno kodu, pēc tiešsaistes daļas aprobācijas (L18)
+- Secība 5: Apstiprinātās daļas uz publisko vidi (main) pēc Jāņa vārda un pilnām pārbaudēm; pirms tam atjaunošanas punkts
 - Šķērslis: Testa vide ir viena: katrs push zarā r9jpnf vai PR to pārraksta, tāpēc vajag Jāņa piekrišanu
 - Šķērslis: 0.50.0–0.74.0 pārbaudīts galvenokārt ar imitāciju; publicēšanai vajag praktisko aprobāciju
 - Šķērslis: mwjxn4-03f konfliktē ar testa zaru 14 failos
@@ -967,14 +963,15 @@ Pašlaik nekas.
 
 ## Zari: Aktīvie izstrādes zari
 
-- claude/project-thread-fyarxz · cbb33d7 · 2026-12-30 · Integrētais aprobācijas režīms P16–P25 · uzbūvēts, nav izvietots; satur arī bpo023
-- claude/project-thread-v2vjrk · ad2c18b · 2026-12-30 · DRYRAY CONTROL kods un data.json · vienīgā CONTROL vieta; izvieto atsevišķi no programmas
+- claude/project-thread-q7vp8g · 394f69d · 2026-12-30 · Aprobācijas paneļa pārbaude tiešsaistē · līdz šim tikai dokumenti; tie ir bpo023
+- claude/project-thread-v2vjrk · f00b2ae · 2026-12-30 · DRYRAY CONTROL kods un data.json · vienīgā CONTROL vieta; izvieto atsevišķi no programmas
+- claude/project-thread-bpo023 · 5374e8b · 2026-12-30 · Spēkā esošā dokumentācija un reģistri · programmas kods tāds pats kā testa versijai; dokumentus testa zarā iekļauj kopā ar nākamo darbu
 - main · bb6330f · 2026-12-30 · Publiskā programma 0.49.3 un sākumpunkts · push publicē (izņemot [skip ci]); divi jaunākie commit ir tikai dokumenti
-- claude/project-thread-r9jpnf · 45c9ffa · 2026-12-30 · Apvienotā testa versija 0.74.0, jaunākais programmas kods · PR 34 atvērts (melnraksts) · push pārraksta testa vidi; visu integrē šeit
+- claude/project-thread-r9jpnf · de4adcd · 2026-12-30 · Apvienotā testa versija 0.74.0, jaunākais programmas kods · PR 34 atvērts (melnraksts) · visa gatavā funkcionalitāte vienuviet (konsolidācija 31.12.); jaunu darbu sāk no šejienes un atgriež šeit; push pārraksta testa vidi
 
 ## Zari: Gaida integrāciju
 
-- claude/project-thread-bpo023 · 5374e8b · 2026-12-30 · Spēkā esošā dokumentācija un reģistri · testa zarā iekļaujams bez konfliktiem (izmēģināts 30.12.); programmas kodu nemaina
+Pašlaik nekas.
 
 ## Zari: Nepabeigtie darbi
 
@@ -982,7 +979,8 @@ Pašlaik nekas.
 
 ## Zari: Jau integrētie
 
-- claude/project-thread-2y0p9r · 5374e8b · 2026-12-30 · P14 un auditu darba zars · saturs iekļauts bpo023; atkārtoti neapvieno
+- claude/project-thread-fyarxz · f00b2ae · 2026-12-30 · Integrētais aprobācijas režīms P16–P25 · PR 34 · kods ir testa versijā un testa vidē; atšķiras tikai viens dokumentu commit
+- claude/project-thread-2y0p9r · 50e06ba · 2026-12-30 · P14 un auditu darba zars · saturs iekļauts bpo023; atkārtoti neapvieno
 - claude/project-thread-b66q7r-taktiskie · a549e22 · 2026-12-30 · Vingrinājumi, dueļi, mērķu bibliotēka · kods ir testa versijā; vēlākās dokumentu piezīmes ir bpo023
 - claude/project-thread-pm6k14 · 4253f9b · 2026-12-30 · Studio · kods ir testa versijā; vēlākās dokumentu piezīmes ir bpo023
 - claude/project-thread-7yngji · b9b0ee3 · 2026-12-30 · Vairākas kameras (individuāli) · PR 39 apvienots r9jpnf; 40 mērķē šeit · kods ir testa versijā; vēlākās dokumentu piezīmes ir bpo023
@@ -1052,6 +1050,7 @@ Pašlaik nekas.
 
 ## Kas noticis
 
+- 2026-12-31: Zaru konsolidācija (K-20) pabeigta: visa gatavā funkcionalitāte ir vienā versijā 0.74.0 testa vidē; pārbaudīts, ka apvienojot kods nav pazudis
 - 2026-12-31: Aprobācijas režīms (P16–P25) ir testa vidē; rezultātu saglabāšana pārbaudīta tiešsaistē ar pārbaudes versiju 0.0.0
 - 2026-12-30: P16–P25 precizējums: aprobācijas panelis atsevišķā logā un darbs ar diviem monitoriem; CONTROL 1.6.0 izvietots
 - 2026-12-30: Izveidota atsevišķa mākoņvide «DRYRAY» visiem jaunajiem darba pavedieniem (docs/SAKT_SEIT.md, 7. sadaļa); pārbaude tajā vēl jāveic

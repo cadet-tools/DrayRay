@@ -90,7 +90,7 @@ Posmi 01–09 ir pirmās pārdodamās versijas saturs; 10–12 to padara pārdod
 | Pārskats: progress kopā, pa moduļiem un posmiem; defekti, novērstie un atkārtoti pārbaudāmie; vēsture pa versijām; viena datu uzskaite ar CONTROL | testa vidē un CONTROL 1.6.0 (K-19) |
 | Aprobācijas panelis atsevišķā pārlūka logā: nesamazina DRYRAY laukumu, neko nepārklāj, nemaina dizainu; abi logi sinhroni; atkārtoti atverams, nezaudējot iesākto; ērta pārslēgšanās arī telefonā; bez jaunas vides vai paralēlas uzskaites | testa vidē, pārbaudīts ar imitāciju ([režīms](makets/aprobacijas-rezims/README.md)); K-19 |
 | Pilnvērtīgs darbs ar diviem monitoriem: panelis reāllaikā saņem notikumus, atjauno soļu statusu un progresu; tehniskos rezultātus un kļūdas fiksē pats, praktisko vērtējumu prasa; reģistrēta darbība nav sekmīga pārbaude; sesiju var pārtraukt un turpināt | testa vidē, pārbaudīts ar imitāciju; divi īsti monitori jāpārbauda Jānim; K-19 |
-| Visu zaru konsolidācija vienā testa versijā pēc P16–P25, neko nezaudējot un nedublējot | karte un secība gatava; sāk pēc P16–P25 (K-20, L21) |
+| Visu zaru konsolidācija vienā testa versijā pēc P16–P25, neko nezaudējot un nedublējot | izdarīts 31.12.: viss gatavais ir 0.74.0 testa vidē; ārpusē tikai nepabeigtais bezsaistes darbs ([rezultāts](nodosana/ZARI.md#konsolidācija-k-20-rezultāts-31122026), K-20, L21) |
 | Izstrāde paralēli aprobācijai; atkārto tikai izmaiņu skartās pārbaudes | spēkā (L22) |
 | Pakāpeniska publicēšana esošajā adresē pēc apstiprinājuma | spēkā (L23) |
 | Pārbaudes: sīkiem labojumiem mērķētas, būtiskām izmaiņām, integrācijai un publicēšanai pilnās | spēkā ([AGENTS.md](../AGENTS.md)) |

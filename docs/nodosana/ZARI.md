@@ -1,21 +1,22 @@
-# Zaru karte (30.12.2026., pārbaudīta vēlreiz vakarā)
+# Zaru karte (31.12.2026., pēc konsolidācijas)
 
-GitHub `cadet-tools/DrayRay` ir **59 zari** (57 iepriekšējā auditā, `…2y0p9r` un `…fyarxz`), tagu nav. `…` nozīmē `claude/project-thread-`. Tabula ir momentuzņēmums; pirms rīkojies, pārbaudi ar `git fetch --all`.
+GitHub `cadet-tools/DrayRay` ir **60 zari** (57 pirmajā auditā, `…2y0p9r`, `…fyarxz` un `…q7vp8g`), tagu nav. **Visa gatavā funkcionalitāte ir vienā versijā `…r9jpnf`; [rezultāts](#konsolidācija-k-20-rezultāts-31122026)**. `…` nozīmē `claude/project-thread-`. Tabula ir momentuzņēmums; pirms rīkojies, pārbaudi ar `git fetch --all`.
 
 - „Commit ir zara vēsturē” **nepierāda**, ka iespēja pašreizējā versijā darbojas; to rāda [aprobācijas plāns](APROBACIJAS_PLANS.md) un testi.
 - Zarus nedzēš un neapvieno skaita mazināšanai.
 - PR 31 ir apvienots (28.12.). Atvērtie PR: [zemāk](#atvērtie-pr-pārskatīti-3012-a18).
-- **Pēc veida:** 4 aktīvi, 1 gaida integrāciju, 1 nepabeigts, 40 jau integrēti, 2 vēsturiski vai aizstāti, 11 atjaunošanas punkti. To pašu dalījumu, integrācijas secību un šķēršļus rāda CONTROL „Paralēlie darbi” (`branches[]`, `integration`).
-- **Unikāls darbs ārpus testa zara:** `…mwjxn4-03f` (bezsaiste), `…v2vjrk` (CONTROL), dokumenti (`…bpo023`), `…fyarxz` (aprobācijas režīms); atcelti vai aizstāti: `…mwjxn4-041`, `codex/v0461-testi`. `…mwjxn4-030` un `…03e` ir gan `main`, gan testa zara vēsturē (iepriekš kļūdaini rakstīts, ka nav: pārbaude bija nepilnā klonā).
+- **Pēc veida:** 5 aktīvi, 0 gaida integrāciju, 1 nepabeigts, 41 jau integrēts, 2 vēsturiski vai aizstāti, 11 atjaunošanas punkti. To pašu dalījumu, integrācijas secību un šķēršļus rāda CONTROL „Paralēlie darbi” (`branches[]`, `integration`).
+- **Unikāls darbs ārpus testa zara:** `…mwjxn4-03f` (bezsaiste) un jaunākie dokumentu un datu commit (`…bpo023`, `…v2vjrk`, `…q7vp8g`); atcelti vai aizstāti: `…mwjxn4-041`, `codex/v0461-testi`. `…mwjxn4-030` un `…03e` ir gan `main`, gan testa zara vēsturē (iepriekš kļūdaini rakstīts, ka nav: pārbaude bija nepilnā klonā).
 - **Pirms skaiti commit vai meklē „vēsturē”, izpildi `git fetch --unshallow`.** Mākoņa sesijas klons var būt nepilns, un tad atbildes ir nepareizas.
 - Iepriekšējā auditā (57 zari: 45 testa zara vēsturē, 2 identiski, 1 jaunāks, 9 atšķirīgi) skaitļi kopš tā mainījušies ar nodošanas commit.
 
 | Zars | Pēdējais commit | Uzdevums | PR | Vēsturē | Stāvoklis un kāpēc saglabāt |
 |---|---|---|---|---|---|
-| `…fyarxz` | `git log -1` 12-30 | integrētais aprobācijas režīms P16–P25 | – | nē | **aktīvs**, uzbūvēts (K-19), nav izvietots; satur arī `bpo023` |
-| `…2y0p9r` | darba zars; `git log -1` | P14 pārbaude un audits A01–A09 | – | nē | darba zars; saturs iekļauts `bpo023` |
+| `…q7vp8g` | `git log -1` 12-30 | aprobācijas paneļa pārbaude tiešsaistē | – | nē | **aktīvs**; līdz šim tikai dokumenti, tie ir `bpo023` |
+| `…fyarxz` | `f00b2ae` 12-30 | integrētais aprobācijas režīms P16–P25 | 34 | nē (1 dokumentu commit) | kods iekļauts testa zarā un izvietots testa vidē (K-19) |
+| `…2y0p9r` | darba zars; `git log -1` | P14 pārbaude un audits A01–A09 | – | testa zarā | darba zars; saturs iekļauts `bpo023` |
 | `…bpo023` | `git log -1` 12-30 | pārņemšanas dokumentācija (P01–P15) | – | nē | **aktīvs**: spēkā esošie dokumenti virs `r9jpnf` |
-| `…r9jpnf` | `45c9ffa` 12-30 | apvienotā testa versija | 34 atvērts (melnraksts) | testa zarā | **aktīvs**: jaunākais programmas kods (0.74.0), testa vide; push to pārraksta |
+| `…r9jpnf` | `de4adcd` 12-30 | apvienotā testa versija | 34 atvērts (melnraksts) | testa zarā | **aktīvs**: jaunākais programmas kods (0.74.0), testa vide; push to pārraksta |
 | `…b66q7r-taktiskie` | `a549e22` 12-30 | vingrinājumi, dueļi, mērķu bibliotēka | – | nē (1 commit) | kods iekļauts testa zarā; tikai nodošanas piezīme virs tā |
 | `…pm6k14` | `4253f9b` 12-30 | Studio | – | nē (1 commit) | kods iekļauts testa zarā; tikai nodošanas piezīme |
 | `…v2vjrk` | `git log -1` 12-30 | DRYRAY CONTROL un progresa dati | – | nē | **aktīvs**: vienīgā CONTROL koda un `data.json` vieta; neapvienots, nedzēst |
@@ -83,9 +84,29 @@ GitHub `cadet-tools/DrayRay` ir **59 zari** (57 iepriekšējā auditā, `…2y0p
 
 28, 29 un 40 paliek atvērti, līdz Jānis izlemj tos aizvērt; aizvēršana neko nedzēstu.
 
-## Konsolidācija (pēc P16–P25, Jāņa lēmums L21)
+## Konsolidācija (K-20): rezultāts 31.12.2026.
 
-Secību un šķēršļus uztur vienā vietā: CONTROL `integration`. Izmēģinājuma apvienošana 30.12. (neko nesaglabājot): `bpo023` un `fyarxz` testa zarā iekļaujas bez konfliktiem; `mwjxn4-03f` konfliktē 14 failos. Tas nav tests: pēc apvienošanas vajag pilnās pārbaudes.
+**Visa gatavā programmas funkcionalitāte jau ir vienā versijā:** zars `claude/project-thread-r9jpnf`, 0.74.0 ar aprobācijas režīmu, programmas kods `c578ef9`. Tā pati versija ir testa vidē. Pēdējie trīs zari (`bpo023`, `v2vjrk`, `fyarxz`) tajā iekļauti, izvietojot aprobācijas režīmu; šajā darbā programmas kods nav mainīts un nekas nav izvietots.
+
+| Ārpus vienotās versijas | Kas tas ir | Rīcība |
+|---|---|---|
+| `…mwjxn4-03f` (2 commit) | darbs bez interneta, WIP 0.32.0; **nepabeigts** | neapvieno: konflikti 14 failos, un Jānis to lika pēc tiešsaistes funkcijām (L18). Pārnes uz jauno kodu atsevišķā darbā (03-14) |
+| `…mwjxn4-041` (1 commit) | savs nodarbības laika skaitītājs | neņem: Jānis lika noņemt |
+| `codex/v0461-testi` (1 commit) | Codex 0.46.1 pārbaužu kopija; ārpus 0.46.3 ir tikai vecie pamācības zīmējumi un darbplūsma | neņem: aizstāj apstiprinātais 0.46.3 |
+| `…bpo023`, `…v2vjrk`, `…q7vp8g` | jaunākie dokumenti un CONTROL dati, bez programmas koda | `bpo023` iekļauj testa zarā kopā ar nākamo darbu, lai lieki nepārrakstītu testa vidi |
+
+**Kā pārbaudīts** (tas, ka commit ir vēsturē, vien nepierāda, ka kods nav pazudis):
+
+- Pilnā klonā visi zari pret testa zaru: ārpus tā ir tikai tabulā minētais.
+- Visas 136 apvienošanas: abu pušu pievienotās koda rindas pret apvienojumu un pašreizējo kodu. Pazudušie nosaukumi ir tikai pārfrāzēti teksti, pārveidota kļūdu analīze un `optDuration` (nodarbības laika skaitītājs, izņemts ar Jāņa lēmumu 0.41.0).
+- `CHANGELOG`: neviena zara versiju ieraksts testa zarā netrūkst. Neviens programmas fails netrūkst, izņemot `…03f` failus.
+- Privātā arhīva trīs `.bundle` faili ir testa zara vēsturē; ielāps `help-skaidrojumi.patch` nav, bet tā 17 skaidrojumu tēmas aptver 0.58.0 „?” risinājums (`app/src/help/help.js`).
+- Pilnais komplekts šim kodam: 2660 pārbaudes, 145 no 145 grupām ([GitHub darbs](https://github.com/cadet-tools/DrayRay/actions/runs/52861114603)). Tas ir ar imitētu kameru; atkārtoti nav laists, jo programmas kods nav mainījies.
+- Testa vide tiešsaistē 31.12.: `cloudflare/smoke.cjs` 15 no 15.
+
+**Nav pārbaudīts:** īsta kamera, telefons, projektors; tas ir praktiskajā aprobācijā.
+
+**Kārtība turpmāk:** jaunu darbu sāk no `r9jpnf`, iekļauj `bpo023`, un pabeigtu uzreiz atgriež `r9jpnf` (izvietošana ar Jāņa piekrišanu). Secību un šķēršļus uztur CONTROL `integration`.
 
 ## Privātais repozitorijs `cadet-tools/dryray-aprobacija`
 
