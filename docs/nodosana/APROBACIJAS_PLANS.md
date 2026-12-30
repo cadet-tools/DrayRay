@@ -147,7 +147,7 @@ Punkta ID ir `APR-` + prasības ID. Komentārs, pierādījumi un datums tukši, 
 | AP-09 | Kameras skata spoguļošana | 0.61.0, 0.61.1 | Nav pārbaudīts | – |
 | AP-10 | «?» skaidrojumi | 0.61.0, 0.61.1 | Nav pārbaudīts | – |
 | AP-11 | Vairākas kameras vienai personai, līdz 12 mērķiem | 0.61.0, 0.61.1 | Nav pārbaudīts | – |
-| AP-12 | Cik logu var salikt ar savām kamerām un telefoniem (robeža 12) | 0.61.0, 0.61.1, 0.62.0 | Nav pārbaudīts | ID dublējās ar 0.61.0 pārbaudi; šī pārbaude turpinās kā AP-83 |
+| AP-12 | Vingrinājumi, dueļi un mērķu bibliotēka | 0.61.0, 0.61.1, 0.62.0 | Nav pārbaudīts | – |
 | AP-13 | Studio: mērķu sagatavošana un druka uz papīra | 0.61.0, 0.61.1 | Nav pārbaudīts | – |
 | AP-14 | Projektora mērķis ar īstu projektoru | 0.61.0, 0.61.1 | Aprobēts | Provizoriski. Tavi vārdi 28.12.: «projektora logs un kalibrācija strādā pirmšķietami un trāpijumus arī ķer iespējams vajadzēs uzlabot kautko bet vispārināti darbojas» |
 | AP-15 | Progresa lapa telefonā un datorā | 0.61.0, 0.61.1 | Nav pārbaudīts | – |
@@ -238,30 +238,30 @@ Defekts nav slēgts tikai tāpēc, ka labots: vajag atkārtotu pārbaudi un Jā�
 
 | ID | Defekts | Konstatēts | Labots versijā | Statuss | Prasība | Aprobācijas punkts | Labojuma commit | Trūkst |
 |---|---|---|---|---|---|---|---|---|
-| F01 | Sēriju un piegājienu iestatījumi | 0.46.0 | 0.47.0 | tehniski novērsts, gaida atkārtotu pārbaudi | 03-08 | – | bf41f31 | aprobācijas punkts |
-| F02 | Kameru mērķu dublēšanās (telefons un dators) | 0.46.0 | 0.47.0 | tehniski novērsts, gaida atkārtotu pārbaudi | 03-08 | – | 8714f5d | aprobācijas punkts |
-| F08 | Komandas „Pie mērķiem!” trūkstošais skaidrojums | 0.46.0 | 0.47.0 | tehniski novērsts, gaida atkārtotu pārbaudi | 03-08 | – | bf41f31 | aprobācijas punkts |
-| F09 | Sagatavošanās / izejas līnijas komandas skaidrojums | 0.46.0 | 0.47.0 | tehniski novērsts, gaida atkārtotu pārbaudi | 03-08 | – | bf41f31 | aprobācijas punkts |
-| F11 | Interaktīvās pamācības kustības problēma | 0.46.0 | 0.47.0 | tehniski novērsts, gaida atkārtotu pārbaudi | 03-08 | – | 8714f5d | aprobācijas punkts |
-| F15 | Pievienošanās nodarbībai | 0.46.0 | 0.47.0 | tehniski novērsts, gaida atkārtotu pārbaudi | 03-08 | – | 8714f5d | aprobācijas punkts |
-| F16 | Vienotais QR skeneris visā rīkā | 0.46.0 | 0.47.0 | tehniski novērsts, gaida atkārtotu pārbaudi | 03-08 | – | 8714f5d | aprobācijas punkts |
-| F17 | Savienojuma atjaunošana datorā un telefonā | 0.46.0 | 0.47.0 | tehniski novērsts, gaida atkārtotu pārbaudi | 03-08 | – | bf41f31 | aprobācijas punkts |
-| F19 | Viena kamera, vairāki dalībnieki | 0.46.0 | 0.47.0 | tehniski novērsts, gaida atkārtotu pārbaudi | 03-08 | – | 8714f5d | aprobācijas punkts |
-| F20 | Dublēta mērķa un rezultātu datu problēma | 0.46.0 | 0.47.0 | tehniski novērsts, gaida atkārtotu pārbaudi | 03-08 | – | 8714f5d | aprobācijas punkts |
-| F21 | Paziņojumu logs | 0.46.0 | 0.47.0 | tehniski novērsts, gaida atkārtotu pārbaudi | 03-08 | – | bf41f31 | aprobācijas punkts |
-| F22 | Dalībnieka statuss pirms pozīcijas apstiprināšanas | 0.46.0 | 0.47.0 | tehniski novērsts, gaida atkārtotu pārbaudi | 03-08 | – | bf41f31 | aprobācijas punkts |
-| F23 | Manuālās izvēles konflikts | 0.46.0 | 0.47.0 | tehniski novērsts, gaida atkārtotu pārbaudi | 03-08 | – | 8714f5d | aprobācijas punkts |
-| F24 | QR skeneris pēc dalības beigām | 0.46.0 | 0.47.0 | tehniski novērsts, gaida atkārtotu pārbaudi | 03-08 | – | 8714f5d | aprobācijas punkts |
-| K1 | Nekustīgs gaišs laukums bloķē trāpījumus | 0.13.0 | – | atvērts | 11-03 | – | – | aprobācijas punkts, labojums (plānots 11. posmā) |
-| K2 | IR profils bez manuālas ekspozīcijas neieskaita punktus | 0.13.0 | – | atvērts | 11-04 | – | – | aprobācijas punkts, labojums (plānots 11. posmā) |
-| K3 | Punkta vieta nobīdās uz augšu un pa kreisi | 0.13.0 | – | atvērts | 11-05 | – | – | aprobācijas punkts, labojums (plānots 11. posmā) |
-| K4 | Auto kalibrācija lietoja nepareizu fona vērtību | 0.13.0 | 0.21.4 | tehniski novērsts, gaida atkārtotu pārbaudi | 11-02 | – | 06e2986, be3d204 | aprobācijas punkts |
-| K5 | Liels gaišs laukums tiek ieskaitīts | 0.13.0 | – | atvērts | 11-06 | – | – | aprobācijas punkts, labojums (plānots 11. posmā) |
-| K6 | Krāsu filtrs neietekmē galveno detektoru | 0.13.0 | – | atvērts | 11-07 | – | – | aprobācijas punkts, labojums (plānots 11. posmā) |
-| K17 | Lāzers pauzes laikā tiek iemācīts kā fona troksnis | 0.19.0 | – | atvērts | 11-08 | – | – | aprobācijas punkts, labojums (plānots 11. posmā) |
-| B-01 | Vairāku telefonu logs iziet ārpus rāmja | 0.47.0 | 0.48.0 | tehniski novērsts, gaida atkārtotu pārbaudi | 03-01 | – | d5cd0b4 | aprobācijas punkts |
+| F01 | Sēriju un piegājienu iestatījumi | 0.46.0 | 0.47.0 | tehniski novērsts, gaida atkārtotu pārbaudi | 03-08 | – | bf41f31 | konkrēts AP solis |
+| F02 | Kameru mērķu dublēšanās (telefons un dators) | 0.46.0 | 0.47.0 | tehniski novērsts, gaida atkārtotu pārbaudi | 03-08 | – | 8714f5d | konkrēts AP solis |
+| F08 | Komandas „Pie mērķiem!” trūkstošais skaidrojums | 0.46.0 | 0.47.0 | tehniski novērsts, gaida atkārtotu pārbaudi | 03-08 | – | bf41f31 | konkrēts AP solis |
+| F09 | Sagatavošanās / izejas līnijas komandas skaidrojums | 0.46.0 | 0.47.0 | tehniski novērsts, gaida atkārtotu pārbaudi | 03-08 | – | bf41f31 | konkrēts AP solis |
+| F11 | Interaktīvās pamācības kustības problēma | 0.46.0 | 0.47.0 | tehniski novērsts, gaida atkārtotu pārbaudi | 03-08 | – | 8714f5d | konkrēts AP solis |
+| F15 | Pievienošanās nodarbībai | 0.46.0 | 0.47.0 | tehniski novērsts, gaida atkārtotu pārbaudi | 03-08 | – | 8714f5d | konkrēts AP solis |
+| F16 | Vienotais QR skeneris visā rīkā | 0.46.0 | 0.47.0 | tehniski novērsts, gaida atkārtotu pārbaudi | 03-08 | – | 8714f5d | konkrēts AP solis |
+| F17 | Savienojuma atjaunošana datorā un telefonā | 0.46.0 | 0.47.0 | tehniski novērsts, gaida atkārtotu pārbaudi | 03-08 | – | bf41f31 | konkrēts AP solis |
+| F19 | Viena kamera, vairāki dalībnieki | 0.46.0 | 0.47.0 | tehniski novērsts, gaida atkārtotu pārbaudi | 03-08 | – | 8714f5d | konkrēts AP solis |
+| F20 | Dublēta mērķa un rezultātu datu problēma | 0.46.0 | 0.47.0 | tehniski novērsts, gaida atkārtotu pārbaudi | 03-08 | – | 8714f5d | konkrēts AP solis |
+| F21 | Paziņojumu logs | 0.46.0 | 0.47.0 | tehniski novērsts, gaida atkārtotu pārbaudi | 03-08 | – | bf41f31 | konkrēts AP solis |
+| F22 | Dalībnieka statuss pirms pozīcijas apstiprināšanas | 0.46.0 | 0.47.0 | tehniski novērsts, gaida atkārtotu pārbaudi | 03-08 | – | bf41f31 | konkrēts AP solis |
+| F23 | Manuālās izvēles konflikts | 0.46.0 | 0.47.0 | tehniski novērsts, gaida atkārtotu pārbaudi | 03-08 | – | 8714f5d | konkrēts AP solis |
+| F24 | QR skeneris pēc dalības beigām | 0.46.0 | 0.47.0 | tehniski novērsts, gaida atkārtotu pārbaudi | 03-08 | – | 8714f5d | konkrēts AP solis |
+| K1 | Nekustīgs gaišs laukums bloķē trāpījumus | 0.13.0 | – | atvērts | 11-03 | – | – | konkrēts AP solis, labojums (plānots 11. posmā) |
+| K2 | IR profils bez manuālas ekspozīcijas neieskaita punktus | 0.13.0 | – | atvērts | 11-04 | – | – | konkrēts AP solis, labojums (plānots 11. posmā) |
+| K3 | Punkta vieta nobīdās uz augšu un pa kreisi | 0.13.0 | – | atvērts | 11-05 | – | – | konkrēts AP solis, labojums (plānots 11. posmā) |
+| K4 | Auto kalibrācija lietoja nepareizu fona vērtību | 0.13.0 | 0.21.4 | tehniski novērsts, gaida atkārtotu pārbaudi | 11-02 | – | 06e2986, be3d204 | konkrēts AP solis |
+| K5 | Liels gaišs laukums tiek ieskaitīts | 0.13.0 | – | atvērts | 11-06 | – | – | konkrēts AP solis, labojums (plānots 11. posmā) |
+| K6 | Krāsu filtrs neietekmē galveno detektoru | 0.13.0 | – | atvērts | 11-07 | – | – | konkrēts AP solis, labojums (plānots 11. posmā) |
+| K17 | Lāzers pauzes laikā tiek iemācīts kā fona troksnis | 0.19.0 | – | atvērts | 11-08 | – | – | konkrēts AP solis, labojums (plānots 11. posmā) |
+| B-01 | Vairāku telefonu logs iziet ārpus rāmja | 0.47.0 | 0.48.0 | tehniski novērsts, gaida atkārtotu pārbaudi | 03-01 | – | d5cd0b4 | konkrēts AP solis |
 | B-02 | Telefons kā kamera pazaudē šāvienus pie maza kadru skaita | 0.49.2 | – | labojums izstrādē | 03-01, T-12, T-13 | AP-08 | 77a5312 | labojums: 77a5312 un AP-08 ir tikai brīdinājums; T-13 nav sākts |
-| B-03 | Pamācības dizaina defekti | 0.46.1 | 0.46.3 | tehniski novērsts, gaida atkārtotu pārbaudi | 02-04 | – | 2314b49, ae790f5 | aprobācijas punkts |
+| B-03 | Pamācības dizaina defekti | 0.46.1 | 0.46.3 | tehniski novērsts, gaida atkārtotu pārbaudi | 02-04 | – | 2314b49, ae790f5 | konkrēts AP solis |
 | B-04 | Automātiskā telefona šāvienu skaita pārbaude ir nestabila | 0.52.0 | – | atvērts | – | – | – | prasība un aprobācijas punkts neattiecas (testa kļūda), labojums |
 | B-05 | 0.65.0: atskaite un lauka paplašināšanās nesākas, kad mērķis nav redzams | 0.65.0 | 0.66.1 | tehniski novērsts, gaida atkārtotu pārbaudi | T-15 | AP-33, AP-44, AP-45, AP-46 | a108bac, 9c380a5 | – |
 | B-06 | 0.73.0 ceļvedis: slaidu loģika nav interaktīva | 0.73.0 | 0.74.0 | tehniski novērsts, gaida atkārtotu pārbaudi | 07-10 | AP-76, AP-77, AP-78, AP-79, AP-80, AP-81, AP-82 | 8d8e93c | – |
