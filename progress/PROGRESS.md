@@ -1,6 +1,6 @@
 # DRYRAY progress un plāns
 
-Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-30T23:10:01Z.
+Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-30T23:10:02Z.
 
 Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.74.0 (interaktīvs ceļvedis; gaida tavu pārbaudi). Izvietošanā: nekas.
 
@@ -959,7 +959,7 @@ Pašlaik nekas.
 - Secība 5: Pēc Jāņa vārda izvieto esošajā testa vidē; sākas praktiskā aprobācija
 - Secība 6: Pēc tam atsevišķi: mwjxn4-03f (darbs bez interneta), pārnesot uz jauno kodu, pēc tiešsaistes daļas aprobācijas
 - Secība 7: Apstiprinātās daļas uz publisko vidi (main) pēc Jāņa vārda un pilnām pārbaudēm; pirms tam atjaunošanas punkts
-- Šķērslis: P16–P25 vēl izstrādē
+- Šķērslis: P16–P25 uzbūvēts zarā fyarxz, bet vēl nav izvietots: gaida pilnās pārbaudes, atsevišķu aprobācijas frāzi un Jāņa atļauju
 - Šķērslis: Testa vide ir viena: katrs push zarā r9jpnf vai PR to pārraksta, tāpēc vajag Jāņa piekrišanu
 - Šķērslis: 0.50.0–0.74.0 pārbaudīts galvenokārt ar imitāciju; publicēšanai vajag praktisko aprobāciju
 - Šķērslis: mwjxn4-03f konfliktē ar testa zaru 14 failos
@@ -970,7 +970,7 @@ Pašlaik nekas.
 
 ## Zari: Aktīvie izstrādes zari
 
-- claude/project-thread-fyarxz · de0c6d3 · 2026-12-30 · Integrētais aprobācijas režīms P16–P25 · izstrādē; satur arī bpo023
+- claude/project-thread-fyarxz · cbb33d7 · 2026-12-30 · Integrētais aprobācijas režīms P16–P25 · uzbūvēts, nav izvietots; satur arī bpo023
 - claude/project-thread-v2vjrk · ad2c18b · 2026-12-30 · DRYRAY CONTROL kods un data.json · vienīgā CONTROL vieta; izvieto atsevišķi no programmas
 - main · bb6330f · 2026-12-30 · Publiskā programma 0.49.3 un sākumpunkts · push publicē (izņemot [skip ci]); divi jaunākie commit ir tikai dokumenti
 - claude/project-thread-r9jpnf · 45c9ffa · 2026-12-30 · Apvienotā testa versija 0.74.0, jaunākais programmas kods · PR 34 atvērts (melnraksts) · push pārraksta testa vidi; visu integrē šeit

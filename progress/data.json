@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T23:10:01Z",
+ "updated": "2026-12-30T23:10:02Z",
  "versions": {
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
@@ -8189,7 +8189,8 @@
   "2026-12-30T21:50:01Z#2d0a72",
   "2026-12-30T22:30:01Z#c2ead5",
   "2026-12-30T22:30:01Z#40a971",
-  "2026-12-30T23:10:01Z#ca4a8a"
+  "2026-12-30T23:10:01Z#ca4a8a",
+  "2026-12-30T23:10:02Z#2aef85"
  ],
  "notes": [
   {
@@ -13317,10 +13318,10 @@
   {
    "ref": "claude/project-thread-fyarxz",
    "kind": "active",
-   "commit": "de0c6d3",
+   "commit": "cbb33d7",
    "date": "2026-12-30",
    "what": "Integrētais aprobācijas režīms P16–P25",
-   "n": "izstrādē; satur arī bpo023"
+   "n": "uzbūvēts, nav izvietots; satur arī bpo023"
   },
   {
    "ref": "claude/project-thread-v2vjrk",
@@ -13826,7 +13827,7 @@
    "Apstiprinātās daļas uz publisko vidi (main) pēc Jāņa vārda un pilnām pārbaudēm; pirms tam atjaunošanas punkts"
   ],
   "blockers": [
-   "P16–P25 vēl izstrādē",
+   "P16–P25 uzbūvēts zarā fyarxz, bet vēl nav izvietots: gaida pilnās pārbaudes, atsevišķu aprobācijas frāzi un Jāņa atļauju",
    "Testa vide ir viena: katrs push zarā r9jpnf vai PR to pārraksta, tāpēc vajag Jāņa piekrišanu",
    "0.50.0–0.74.0 pārbaudīts galvenokārt ar imitāciju; publicēšanai vajag praktisko aprobāciju",
    "mwjxn4-03f konfliktē ar testa zaru 14 failos"
