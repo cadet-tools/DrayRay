@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T23:56:58Z",
+ "updated": "2026-12-30T23:57:44Z",
  "versions": {
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
@@ -8231,7 +8231,8 @@
   "2026-12-30T23:10:06Z#851445",
   "2026-12-30T23:51:21Z#5d092e",
   "2026-12-30T23:51:21Z#dc1866",
-  "2026-12-30T23:56:58Z#0dbab0"
+  "2026-12-30T23:56:58Z#0dbab0",
+  "2026-12-30T23:57:44Z#39dd6f"
  ],
  "notes": [
   {
@@ -13367,10 +13368,10 @@
   {
    "ref": "claude/project-thread-fyarxz",
    "kind": "integrated",
-   "commit": "f00b2ae",
+   "commit": "3a976c2",
    "date": "2026-12-30",
    "what": "Integrētais aprobācijas režīms P16–P25",
-   "n": "kods ir testa versijā un testa vidē; atšķiras tikai viens dokumentu commit",
+   "n": "tas pats commit, kas testa versijā",
    "pr": "34"
   },
   {
@@ -13408,7 +13409,7 @@
   {
    "ref": "claude/project-thread-r9jpnf",
    "kind": "active",
-   "commit": "de4adcd",
+   "commit": "3a976c2",
    "date": "2026-12-30",
    "what": "Apvienotā testa versija 0.74.0, jaunākais programmas kods",
    "n": "visa gatavā funkcionalitāte vienuviet (konsolidācija 31.12.); jaunu darbu sāk no šejienes un atgriež šeit; push pārraksta testa vidi",
@@ -13866,7 +13867,7 @@
   }
  ],
  "integration": {
-  "status": "Gatava: visa gatavā funkcionalitāte ir vienā versijā 0.74.0 (zars r9jpnf, kods c578ef9), un tā ir testa vidē. Pārbaudīti 60 zari un 136 apvienošanas; pilnās automātiskās pārbaudes izturētas (imitācija)",
+  "status": "Gatava: visa gatavā funkcionalitāte ir vienā versijā 0.74.0 (zars r9jpnf, pilnās pārbaudes uz c578ef9), un tā ir testa vidē. Pārbaudīti 60 zari un 136 apvienošanas; pārbaudes ar imitāciju",
   "order": [
    "Izdarīts: dokumentācija, aprobācijas režīms un CONTROL iekļauti testa versijā; pilnās pārbaudes izturētas; izvietots testa vidē",
    "Tagad: tava praktiskā aprobācija testa vidē ar slēdzi «Aprobācija»",

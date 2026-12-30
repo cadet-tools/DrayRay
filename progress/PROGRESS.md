@@ -1,6 +1,6 @@
 # DRYRAY progress un plāns
 
-Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-30T23:56:58Z.
+Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-30T23:57:44Z.
 
 Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.74.0 (interaktīvs ceļvedis un aprobācijas panelis atsevišķā logā; gaida tavu pārbaudi). Izvietošanā: nekas.
 
@@ -947,7 +947,7 @@ Pašlaik nekas.
 
 ## Integrācija: nākamā vienotā testa versija
 
-- Statuss: Gatava: visa gatavā funkcionalitāte ir vienā versijā 0.74.0 (zars r9jpnf, kods c578ef9), un tā ir testa vidē. Pārbaudīti 60 zari un 136 apvienošanas; pilnās automātiskās pārbaudes izturētas (imitācija)
+- Statuss: Gatava: visa gatavā funkcionalitāte ir vienā versijā 0.74.0 (zars r9jpnf, pilnās pārbaudes uz c578ef9), un tā ir testa vidē. Pārbaudīti 60 zari un 136 apvienošanas; pārbaudes ar imitāciju
 - Secība 1: Izdarīts: dokumentācija, aprobācijas režīms un CONTROL iekļauti testa versijā; pilnās pārbaudes izturētas; izvietots testa vidē
 - Secība 2: Tagad: tava praktiskā aprobācija testa vidē ar slēdzi «Aprobācija»
 - Secība 3: Jaunu darbu sāk no r9jpnf, iekļauj bpo023 un pabeigtu atgriež r9jpnf
@@ -967,7 +967,7 @@ Pašlaik nekas.
 - claude/project-thread-v2vjrk · f00b2ae · 2026-12-30 · DRYRAY CONTROL kods un data.json · vienīgā CONTROL vieta; izvieto atsevišķi no programmas
 - claude/project-thread-bpo023 · 5374e8b · 2026-12-30 · Spēkā esošā dokumentācija un reģistri · programmas kods tāds pats kā testa versijai; dokumentus testa zarā iekļauj kopā ar nākamo darbu
 - main · bb6330f · 2026-12-30 · Publiskā programma 0.49.3 un sākumpunkts · push publicē (izņemot [skip ci]); divi jaunākie commit ir tikai dokumenti
-- claude/project-thread-r9jpnf · de4adcd · 2026-12-30 · Apvienotā testa versija 0.74.0, jaunākais programmas kods · PR 34 atvērts (melnraksts) · visa gatavā funkcionalitāte vienuviet (konsolidācija 31.12.); jaunu darbu sāk no šejienes un atgriež šeit; push pārraksta testa vidi
+- claude/project-thread-r9jpnf · 3a976c2 · 2026-12-30 · Apvienotā testa versija 0.74.0, jaunākais programmas kods · PR 34 atvērts (melnraksts) · visa gatavā funkcionalitāte vienuviet (konsolidācija 31.12.); jaunu darbu sāk no šejienes un atgriež šeit; push pārraksta testa vidi
 
 ## Zari: Gaida integrāciju
 
@@ -979,7 +979,7 @@ Pašlaik nekas.
 
 ## Zari: Jau integrētie
 
-- claude/project-thread-fyarxz · f00b2ae · 2026-12-30 · Integrētais aprobācijas režīms P16–P25 · PR 34 · kods ir testa versijā un testa vidē; atšķiras tikai viens dokumentu commit
+- claude/project-thread-fyarxz · 3a976c2 · 2026-12-30 · Integrētais aprobācijas režīms P16–P25 · PR 34 · tas pats commit, kas testa versijā
 - claude/project-thread-2y0p9r · 50e06ba · 2026-12-30 · P14 un auditu darba zars · saturs iekļauts bpo023; atkārtoti neapvieno
 - claude/project-thread-b66q7r-taktiskie · a549e22 · 2026-12-30 · Vingrinājumi, dueļi, mērķu bibliotēka · kods ir testa versijā; vēlākās dokumentu piezīmes ir bpo023
 - claude/project-thread-pm6k14 · 4253f9b · 2026-12-30 · Studio · kods ir testa versijā; vēlākās dokumentu piezīmes ir bpo023

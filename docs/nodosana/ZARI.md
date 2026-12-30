@@ -13,10 +13,10 @@ GitHub `cadet-tools/DrayRay` ir **60 zari** (57 pirmajā auditā, `…2y0p9r`, `
 | Zars | Pēdējais commit | Uzdevums | PR | Vēsturē | Stāvoklis un kāpēc saglabāt |
 |---|---|---|---|---|---|
 | `…q7vp8g` | `git log -1` 12-30 | aprobācijas paneļa pārbaude tiešsaistē | – | nē | **aktīvs**; līdz šim tikai dokumenti, tie ir `bpo023` |
-| `…fyarxz` | `f00b2ae` 12-30 | integrētais aprobācijas režīms P16–P25 | 34 | nē (1 dokumentu commit) | kods iekļauts testa zarā un izvietots testa vidē (K-19) |
+| `…fyarxz` | `3a976c2` 12-30 | integrētais aprobācijas režīms P16–P25 | 34 | testa zarā | kods iekļauts testa zarā un izvietots testa vidē (K-19) |
 | `…2y0p9r` | darba zars; `git log -1` | P14 pārbaude un audits A01–A09 | – | testa zarā | darba zars; saturs iekļauts `bpo023` |
 | `…bpo023` | `git log -1` 12-30 | pārņemšanas dokumentācija (P01–P15) | – | nē | **aktīvs**: spēkā esošie dokumenti virs `r9jpnf` |
-| `…r9jpnf` | `de4adcd` 12-30 | apvienotā testa versija | 34 atvērts (melnraksts) | testa zarā | **aktīvs**: jaunākais programmas kods (0.74.0), testa vide; push to pārraksta |
+| `…r9jpnf` | `3a976c2` 12-30 | apvienotā testa versija | 34 atvērts (melnraksts) | testa zarā | **aktīvs**: jaunākais programmas kods (0.74.0), testa vide; push to pārraksta |
 | `…b66q7r-taktiskie` | `a549e22` 12-30 | vingrinājumi, dueļi, mērķu bibliotēka | – | nē (1 commit) | kods iekļauts testa zarā; tikai nodošanas piezīme virs tā |
 | `…pm6k14` | `4253f9b` 12-30 | Studio | – | nē (1 commit) | kods iekļauts testa zarā; tikai nodošanas piezīme |
 | `…v2vjrk` | `git log -1` 12-30 | DRYRAY CONTROL un progresa dati | – | nē | **aktīvs**: vienīgā CONTROL koda un `data.json` vieta; neapvienots, nedzēst |
@@ -86,7 +86,7 @@ GitHub `cadet-tools/DrayRay` ir **60 zari** (57 pirmajā auditā, `…2y0p9r`, `
 
 ## Konsolidācija (K-20): rezultāts 31.12.2026.
 
-**Visa gatavā programmas funkcionalitāte jau ir vienā versijā:** zars `claude/project-thread-r9jpnf`, 0.74.0 ar aprobācijas režīmu, programmas kods `c578ef9`. Tā pati versija ir testa vidē. Pēdējie trīs zari (`bpo023`, `v2vjrk`, `fyarxz`) tajā iekļauti, izvietojot aprobācijas režīmu; šajā darbā programmas kods nav mainīts un nekas nav izvietots.
+**Visa gatavā programmas funkcionalitāte jau ir vienā versijā:** zars `claude/project-thread-r9jpnf`, 0.74.0 ar aprobācijas režīmu, pilnās pārbaudes uz `c578ef9`. Testa vidē ir tas pats kods; 31.12. ap 01:57 aprobācijas pavediens to izvieto atkārtoti (`3a976c2`: jaunā īpašnieka frāze un platāks slēdža laukums telefonā). Pēdējie trīs zari (`bpo023`, `v2vjrk`, `fyarxz`) tajā iekļauti, izvietojot aprobācijas režīmu; šajā darbā programmas kods nav mainīts un nekas nav izvietots.
 
 | Ārpus vienotās versijas | Kas tas ir | Rīcība |
 |---|---|---|
@@ -101,8 +101,8 @@ GitHub `cadet-tools/DrayRay` ir **60 zari** (57 pirmajā auditā, `…2y0p9r`, `
 - Visas 136 apvienošanas: abu pušu pievienotās koda rindas pret apvienojumu un pašreizējo kodu. Pazudušie nosaukumi ir tikai pārfrāzēti teksti, pārveidota kļūdu analīze un `optDuration` (nodarbības laika skaitītājs, izņemts ar Jāņa lēmumu 0.41.0).
 - `CHANGELOG`: neviena zara versiju ieraksts testa zarā netrūkst. Neviens programmas fails netrūkst, izņemot `…03f` failus.
 - Privātā arhīva trīs `.bundle` faili ir testa zara vēsturē; ielāps `help-skaidrojumi.patch` nav, bet tā 17 skaidrojumu tēmas aptver 0.58.0 „?” risinājums (`app/src/help/help.js`).
-- Pilnais komplekts šim kodam: 2660 pārbaudes, 145 no 145 grupām ([GitHub darbs](https://github.com/cadet-tools/DrayRay/actions/runs/52861114603)). Tas ir ar imitētu kameru; atkārtoti nav laists, jo programmas kods nav mainījies.
-- Testa vide tiešsaistē 31.12.: `cloudflare/smoke.cjs` 15 no 15.
+- Pilnais komplekts kodam `c578ef9`: 2660 pārbaudes, 145 no 145 grupām ([GitHub darbs](https://github.com/cadet-tools/DrayRay/actions/runs/52861114603)). Tas ir ar imitētu kameru; atkārtoti nav laists, jo šajā darbā programmas kods nav mainīts.
+- Testa vide tiešsaistē 31.12.: `cloudflare/smoke.cjs` 15 no 15 (pirms `3a976c2`).
 
 **Nav pārbaudīts:** īsta kamera, telefons, projektors; tas ir praktiskajā aprobācijā.
 
