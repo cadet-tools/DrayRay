@@ -71,13 +71,14 @@ Posmi 01–09 ir pirmās pārdodamās versijas saturs; 10–12 to padara pārdod
 | Jāņa prasība (saīsināti) | Stāvoklis |
 |---|---|
 | Dokumentāciju un nodošanu neveidot tikai vienam (Outland) kontam: projektu jāspēj pārņemt jebkuram autorizētam AI, kontam, Codex vai cilvēkam, arī Jāņa kontam atpakaļ pēc limita; viena prasību, lēmumu, zaru, aprobācijas un defektu uzskaite | ierakstīts [AGENTS.md](../AGENTS.md) un [SAKT_SEIT](SAKT_SEIT.md) |
-| P14 neatkarīgo pārņemšanas pārbaudi var veikt jebkurš autorizēts jauns izstrādātājs | veikta 30.12. no Outland konta; atlikusi testa vides un CONTROL apskate aiz frāzes ([STATUSS](nodosana/STATUSS.md)) |
+| P14 neatkarīgo pārņemšanas pārbaudi var veikt jebkurš autorizēts jauns izstrādātājs | izdarīts 30.12. no Outland konta, arī dzīvā testa vide un CONTROL ([STATUSS](nodosana/STATUSS.md)) |
+| Izvietojumus turpmāk pārbaudīt arī tiešsaistē (30.12.) | spēkā ([AGENTS.md](../AGENTS.md#vides), [kā](SAKT_SEIT.md#pārbaude-tiešsaistē)) |
 | Novērst audita nepilnības A01–A09, neveidojot paralēlu reģistru; aprobācijas skaitļus nemainīt bez pamatojuma; 9 prasības un 4 soļus nesummēt | [STATUSS](nodosana/STATUSS.md) |
 | P16–P25: integrētais aprobācijas režīms testa vidē (slēdzis īpašniekam, ceļvedis pa soļiem, notikumu un kļūdu fiksēšana, komentāri un defekti, progress, sinhronizācija ar CONTROL, vēsture pa versijām). Vispirms makets datoram un telefonam. Publisko versiju nemainīt; jaunu glabāšanu vai pakalpojumu vispirms saskaņot | Uzbūvēts 30.12., nav izvietots; CONTROL K-19 |
 | Pamatprogrammu nemainīt, P16–P25 nesākt (P01–P15 laikā) | ievērots |
 | Dokumentu zaru `bpo023` atjaunot ar pārņemšanas un audita rezultātiem, saglabājot visu; programmu neizvietot | izdarīts 30.12. |
 | 1.0 apjoms: viss 13 posmu plāns ar praktiskajām pārbaudēm; NA17–NA23, citas projektora spēles un IP kameras pēc 1.0; precizēt bezsaistes vietu | [1.0 plāns](nodosana/PLANS_1_0.md) |
-| Neatkarīgas rezerves kopijas kārtība savam datoram vai ārējam diskam, bez maksas pakalpojumiem | [kārtība](SAKT_SEIT.md#rezerves-kopijas) sagatavota; pirmā kopija jāizveido Jānim |
+| Neatkarīgas rezerves kopijas kārtība savam datoram vai ārējam diskam, bez maksas pakalpojumiem | [kārtība](SAKT_SEIT.md#rezerves-kopijas) izpildīta: Jānis 30.12.2026. plkst. 23.41 izveidoja un pārbaudīja abu repozitoriju kopijas savā Windows datorā |
 | 23 defektus bez aprobācijas soļa saglabāt uzskaitē un sasaistīt P16–P25 ietvaros; nesaistītus programmas labojumus neveikt | izdarīts: soļi AP-84–AP-106 (CONTROL dati) |
 
 ### 30.12.2026. · integrētā aprobācija un konsolidācija

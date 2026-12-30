@@ -36,7 +36,7 @@ Pilns saraksts ir [AGENTS.md](../../AGENTS.md). Papildus:
 | Zaru konsolidācija, paralēla izstrāde, publicēšana | pēc P16–P25 viena testa versija; izstrāde turpinās paralēli aprobācijai; publiski pakāpeniski pēc apstiprinājuma (30.12., L21–L23) |
 | Testu apjoms | pilnie testi nopietnām izmaiņām un publiskajai videi; sīki labojumi ar `[sikums]` (28.12.) |
 | DRYRAY 1.0 | līdz 1.0 jāizpilda viss sākotnējais 13 posmu plāns, ieskaitot vajadzīgās praktiskās pārbaudes; NA17–NA23, citas projektora spēles un IP kameras pēc 1.0 (30.12., CONTROL L16–L18) |
-| Rezerves kopija | Jāņa datorā vai ārējā diskā, bez maksas pakalpojumiem (30.12., CONTROL L19) |
+| Rezerves kopija | Jāņa datorā vai ārējā diskā, bez maksas pakalpojumiem (30.12., CONTROL L19); pirmā kopija izveidota un pārbaudīta 30.12. plkst. 23.41 |
 | Izstrādātāji | nākamo aģentu katram darbam izvēlas Jānis |
 | Pārņemšana | universāla: jebkurš autorizēts AI, konts vai cilvēks, arī iepriekšējais pēc atgriešanās; viena uzskaites sistēma; Outland ir tikai pašlaik paredzētais (30.12.) |
 

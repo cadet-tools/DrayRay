@@ -14,9 +14,9 @@ Pārņēmējam: **nesāc no sākuma**; turpini nepabeigto no tabulas.
 | P06 | Aprobācijas plāns | **izdarīts**: [APROBACIJAS_PLANS.md](APROBACIJAS_PLANS.md) |
 | P07–P10 | CONTROL, vēsture, defekti, progress | **izdarīts** (analīze): [CONTROL_UN_APROBACIJA.md](CONTROL_UN_APROBACIJA.md); `data.json` saskaņots (`5f4337b`) |
 | P11 | Paralēlie darbi | **izdarīts**: CONTROL W1–W16 (`5f4337b`); 30.12. vakarā pievienoti W17 un W18 |
-| P12 | Privātie dati un piekļuves | **izdarīts** apraksts ([SAKT_SEIT 7.](../SAKT_SEIT.md)); piekļuves jāpiešķir Jānim; rezerves kopija nav automātiska |
-| P13 | Izvietošana un pārbaudes | **izdarīts**: AGENTS.md, SAKT_SEIT 6. un 8., [Cloudflare](../DRYRAY_CLOUDFLARE.md) |
-| P14 | Neatkarīga pārņemšanas pārbaude | **daļēji izpildīta** 30.12. no Outland konta; atlikusi testa vides un CONTROL apskate aiz frāzes ([zemāk](#p14-neatkarīgā-pārņemšanas-pārbaude-30122026)) |
+| P12 | Privātie dati un piekļuves | **izdarīts** apraksts ([SAKT_SEIT 7.](../SAKT_SEIT.md)); piekļuves jāpiešķir Jānim; rezerves kopiju veido ar roku ([kārtība](../SAKT_SEIT.md#rezerves-kopijas)) |
+| P13 | Izvietošana un pārbaudes | **izdarīts**: AGENTS.md, SAKT_SEIT 6. un 8., [Cloudflare](../DRYRAY_CLOUDFLARE.md); neatkarīgā kopija un tās atjaunošana Jāņa Windows datorā pārbaudīta 30.12.2026. plkst. 23.41 |
+| P14 | Neatkarīga pārņemšanas pārbaude | **izdarīts** 30.12. no Outland konta, arī testa vide un CONTROL tiešsaistē ([zemāk](#p14-neatkarīgā-pārņemšanas-pārbaude-30122026)) |
 | P15 | Pastāvīgā kārtība | **izdarīts**: [AGENTS.md](../../AGENTS.md) „Katra uzdevuma beigās vai pārtraukumā” |
 
 ## Pavedienu nodošanas
@@ -35,7 +35,7 @@ Pārņēmējam: **nesāc no sākuma**; turpini nepabeigto no tabulas.
 
 ## P14. Neatkarīgā pārņemšanas pārbaude (30.12.2026.)
 
-Veica Outland Claude konts bez iepriekšējām sarunām, tikai no abiem repozitorijiem, GitHub Actions un publiskās vides. **Rezultāts: darbu var pārņemt un turpināt. P14 nav pilnībā slēgts**, jo testa vide un CONTROL aiz piekļuves frāzes nav apskatīti.
+Veica Outland Claude konts bez iepriekšējām sarunām, tikai no abiem repozitorijiem, GitHub Actions un publiskās vides. **Rezultāts: darbu var pārņemt un turpināt. P14 ir pabeigts** 30.12. plkst. 23.55, kad tiešsaistē apskatīta arī testa vide un CONTROL.
 
 | Resurss | Piekļuve | Pārbaudīts |
 |---|---|---|
@@ -43,8 +43,8 @@ Veica Outland Claude konts bez iepriekšējām sarunām, tikai no abiem repozito
 | `cadet-tools/dryray-aprobacija` | lasa un raksta | push savā zarā; `main` nav mainīts |
 | GitHub Actions | lasa rezultātus | darbs [52599954528](https://github.com/cadet-tools/DrayRay/actions/runs/52599954528): testi un testa vides izvietošana izturēti |
 | Publiskā vide | ir | dzīvajā lapā 0.49.3; pārbaudītie faili (`version.js`, `app.js`, `app.css`) sakrīt ar `main` |
-| Testa vide | nav: atbild 401, vajag frāzi | versija 0.74.0 zināma no CI (`f9d6d6f`), ne no lapas |
-| DRYRAY CONTROL | nav: atbild 401, vajag frāzi | dati un kods izlasīti repozitorijā; versija 1.5.0 no `control/version.json` un CI |
+| Testa vide | ir, ar frāzi | dzīvajā lapā 0.74.0, būve `f939806` (GitHub apvienojums no `f9d6d6f` un `main`) |
+| DRYRAY CONTROL | ir, ar frāzi | dzīvajā panelī 1.5.0, būve `8a257ab`; visas astoņas sadaļas; aprobācijas dati nolasāmi |
 | GitHub Secrets, Cloudflare, Google konts | nav un ikdienas darbam nevajag | Secrets saraksts no sesijas nav nolasāms |
 
 **Pilnīgi saprotams no dokumentiem (15 jautājumi):** mērķis, uzbūve, trīs versijas, zari, noteicošie avoti, nepabeigtie darbi, prasības, idejas, lēmumi, aprobācijas stāvoklis, defekti, izvietošana, atjaunošana un nākamie darbi. Atbildes: [SAKT_SEIT](../SAKT_SEIT.md#īsās-atbildes).
@@ -55,11 +55,14 @@ Veica Outland Claude konts bez iepriekšējām sarunām, tikai no abiem repozito
 
 **Nebija atrodams vai pieejams:** skat. A01.
 
-### A12: kas P14 vēl atlicis
+### A12: P14 dzīvo vides pārbaude
 
-Atlicis viens: izstrādātājs nav pats atvēris testa vidi un CONTROL aiz piekļuves frāzes un nav redzējis tajos rādīto. Viss pārējais tabulā ir pārbaudīts. CONTROL no šī konta ir izvietots, un tiešsaistes pārbaude ar frāzi (atvēršana, visas sadaļas, saglabāšana ar testa versiju 0.0.0, atteikums bez frāzes) izturēta GitHub Actions: [darbs 52843535617](https://github.com/cadet-tools/DrayRay/actions/runs/52843535617).
+Jānis 30.12. pievienoja mākoņa videi mainīgo `DRYRAY_TEST_PHRASE`; tas ir pieejams, vērtība nekur nav izrakstīta. Pārbaudīts plkst. 23.50–23.55 tiešsaistē, 1366 un 390 px platumā:
 
-**Viena Jāņa darbība:** projekta mākoņa vides iestatījumos pievienot vides mainīgo `DRYRAY_TEST_PHRASE` ar testa frāzi (ne sarunā un ne repozitorijā). Nākamā sesija ar to atver abas vides un slēdz P14. Mainīgo redz visi, kas lieto šo mākoņa vidi. Kamēr tā nav, P14 paliek „daļēji”; darbu tas neaptur.
+- **Testa vide:** bez frāzes 401, ar frāzi atveras; versija 0.74.0; sākums, ceļvedis, instrukcija, savienojums, konts, privātums un palīdzība atveras bez kļūdām un nav platākas par ekrānu. `cloudflare/smoke.cjs`: 10 no 10.
+- **CONTROL:** bez frāzes 401, ar frāzi atveras; versija 1.5.0; visas sadaļas ar datiem, bez kļūdām. Saglabāšanas ciklu ar testa versiju 0.0.0 izturēja GitHub Actions [darbs 52843535617](https://github.com/cadet-tools/DrayRay/actions/runs/52843535617).
+
+Tā nav treniņa pārbaude ar īstu kameru vai lāzeru un nav Jāņa praktiskā aprobācija.
 
 ## A01–A09. Audita nepilnības (30.12.2026.)
 
@@ -72,7 +75,7 @@ Atlicis viens: izstrādātājs nav pats atvēris testa vidi un CONTROL aiz piek�
 | A05 | 27 defekti bez saitēm | prasība 26, commit 20, solis `AP` 3 defektiem; pārējam ierakstīts, kas trūkst ([tabula](APROBACIJAS_PLANS.md#d-defekti)) | commit ziņas un saturs | **daļēji**: 23 defektiem nav konkrēta aprobācijas soļa (P17) |
 | A06 | W1–W16 | W16, W17, W18, K-19, 11-02, T-15, L16–L19, „Gaida Jāņa pārbaudi” | rinda „Gaida testa vidi” pareizi tukša; paneļa datu pārbaudes izturētas | **izdarīts** datos; panelis pārlūkā nav apskatīts |
 | A07 | 3 jautājumi tikai dokumentā | CONTROL L16–L18 ar ieteikumiem; [PLANS_1_0](PLANS_1_0.md) | Jānis atbildēja 30.12.; prasības nav mainītas | **izdarīts** |
-| A08 | viena rindkopa | [kārtība](../SAKT_SEIT.md#rezerves-kopijas) | abu repozitoriju kopija un atjaunošana izmēģināta lokāli | **izdarīts**: vieta ir Jāņa dators vai ārējs disks (L19); pirmā kopija vēl jāizveido |
+| A08 | viena rindkopa | [kārtība](../SAKT_SEIT.md#rezerves-kopijas) | abu repozitoriju kopija un atjaunošana izmēģināta lokāli | **izdarīts**: vieta ir Jāņa dators vai ārējs disks (L19); pirmā kopija izveidota 30.12. |
 | A09 | AGENTS.md satur visus sešus punktus | salabotas 2 pretrunas (kas maina datus; „tikai kārtējo posmu”) | pa punktam | **izdarīts** |
 
 ### A01: kas nav pieejams
@@ -102,20 +105,20 @@ A14–A17 izpildīti P16–P25 darbā (zars `claude/project-thread-fyarxz`).
 |---|---|---|---|---|---|
 | A10 | 13 posmu apjoms (L16–L18), P16–P25 (K-19) | lēmumi L20–L23, prasība K-20, darbs W19, piezīmes PZ-224 un PZ-225, [prasību reģistrs](../DRYRAY_PLANS.md#30122026--integrētā-aprobācija-un-konsolidācija), AGENTS.md | CONTROL „Lēmumi” | izdarīts | – |
 | A11 | abu repozitoriju piekļuve pārbaudīta | identitāte un tiesību nošķīrums | [SAKT_SEIT 7.](../SAKT_SEIT.md#github-identitāte-a11) | izdarīts | – |
-| A12 | P14 tabula | precīzs atlikums, CONTROL tiešsaistes pārbaude | [A12](#a12-kas-p14-vēl-atlicis) | daļēji | viena Jāņa darbība |
+| A12 | P14 tabula | precīzs atlikums, CONTROL tiešsaistes pārbaude | [A12](#a12-p14-dzīvo-vides-pārbaude) | **izdarīts** | – |
 | A13 | trūkumu saraksts (A01) | reģistrs ar nozīmi un ietekmi; atrasts 0.35.0 commit | [reģistrs](#a01-kas-nav-pieejams) | izdarīts | Jānis, ja var, atrod sarakstā minēto |
 | A14 | arhīva fails privātajā zarā (9 prasības, 4 soļi) | serveris to lasa, CONTROL rāda datumu, versiju, avotu un piezīmi, „bez pierādījumu faila” atsevišķi; skaitļus nedubulto; oriģināls nav mainīts | [apraksts](CONTROL_UN_APROBACIJA.md#agrākie-apstiprinājumi-a14), `control/aprobacija.mjs`, `control/test.mjs` | uzbūvēts, pārbaudīts ar imitāciju | izvietot CONTROL 1.6.0 |
 | A15 | CONTROL skaitīja rindas pa versijām | viens aprēķins CONTROL un panelim: unikāli soļi, prasības, vēsturiski ieraksti, atkārtoti, bloķēti, neattiecas, defekti | [definīcijas](CONTROL_UN_APROBACIJA.md#kā-skaita-progresu-a15), `progress/soli.js`, `progress/test.cjs` | uzbūvēts, pārbaudīts | izvietot CONTROL 1.6.0 |
 | A16 | 23 defektiem izveidoti soļi AP-84–AP-106 | visas saites pārskatītas; B-02 solim papildinātas prasības; B-04 pamatots, kāpēc soļa nav; „novērsts” un „slēgts” nošķirti | [apraksts](CONTROL_UN_APROBACIJA.md#defektu-sasaiste-a16), `progress/data.json` | izdarīts | 6 soļi gaida labojumus 11. posmā |
 | A17 | makets ar apakšējo joslu telefonā un pārlādi | slēdzis augšējā joslā visās ierīcēs, bez pārlādes, sakļaujams panelis, esošā adrese; vecais makets atzīmēts kā vēsturisks | [režīms](../makets/aprobacijas-rezims/README.md), `tests/audits/aprobacijas-rezims.cjs` | uzbūvēts, pārbaudīts ar imitāciju | izvietot testa vidē; pārbaudīt īstu telefonu |
 | A18 | zaru karte (58) | 59 zari pēc veida, PR 28, 29, 34, 40, secība un šķēršļi panelī | [ZARI](ZARI.md), CONTROL 1.5.0 | karte izdarīta | konsolidācija pēc P16–P25 (K-20) |
-| A19 | kārtība un L19 | stāvoklis CONTROL panelī | [kārtība](../SAKT_SEIT.md#rezerves-kopijas) | izdarīts | Jānis izveido un apstiprina pirmo kopiju |
+| A19 | kārtība un L19 | stāvoklis CONTROL panelī | [kārtība](../SAKT_SEIT.md#rezerves-kopijas) | **izdarīts**: Jānis 30.12.2026. plkst. 23.41 izveidoja abu repozitoriju kopijas Windows datorā un apstiprināja atjaunošanas pārbaudi | nākamā kopija pēc kārtības |
 
 Labots pa ceļam: CONTROL versijas 0.32.0, 0.35.0 un 0.36.0 bija atzīmētas kā publicētas, bet to koda `main` zarā nav; tagad „testa vidē”.
 
 ## Atlikušais un nākamais solis
 
-1. **Jānis:** izveido un apstiprina pirmo [rezerves kopiju](../SAKT_SEIT.md#rezerves-kopijas); P14 slēgšanai pievieno vides mainīgo ([A12](#a12-kas-p14-vēl-atlicis)); ja var, atrod [vecos materiālus](#a01-kas-nav-pieejams).
+1. **Jānis:** ja var, atrod [vecos materiālus](#a01-kas-nav-pieejams).
 2. **Izstrādātājs:** P16–P25 (K-19), zars `claude/project-thread-fyarxz`: aprobācijas režīms uzbūvēts, nav testa vidē. Kas gatavs un kas vēl jādara: [aprobācijas režīms](../makets/aprobacijas-rezims/README.md).
 3. Defektu saites (A16): visiem, izņemot B-04 (testa kļūda), ir aprobācijas solis; 6 soļi gaida labojumu 11. posmā.
 

@@ -107,6 +107,7 @@ Vietas: [docs/HANDOFF.md](docs/HANDOFF.md), [prasību reģistrs](docs/DRYRAY_PLA
 
 ## Vides
 
+- Katru izvietojumu (testa, publisko, CONTROL) pēc darbplūsmas pārbauda arī dzīvajā adresē un rezultātu ziņo Jānim ([kā](docs/SAKT_SEIT.md#pārbaude-tiešsaistē); Jānis 30.12.2026.). Frāze ir vides mainīgajā `DRYRAY_TEST_PHRASE`; tās vērtību nekur neraksta.
 - Jaunāko versiju pārbauda testa vidē, publiskajā nonāk tikai apvienotas, apstiprinātas versijas ([Cloudflare vides](docs/DRYRAY_CLOUDFLARE.md)). Citu CADET projektu Cloudflare iestatījumus nemaina.
 - Pēc katra posma papildina esošos dokumentus: plānu, lēmumus, arhitektūru, neatrisināto sarakstu, izmaiņu žurnālu. Jaunus dublējošus dokumentus, ZIP un atsevišķus HTML izmēģinājumus neveido.
 
