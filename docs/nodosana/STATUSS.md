@@ -9,9 +9,10 @@ Nākamajam: **nesāc no sākuma**; turpini nepabeigto no tabulas.
 | P01 | Zaru inventarizācija | **izdarīts**: [ZARI.md](ZARI.md) |
 | P02 | Visu AI darbu saglabāšana | notiek: pavedienu nodošanas apvienotas, lēmumi un kopīgās mapes materiāli saglabāti |
 | P03 | Pārņemšanas punkts | pamats gatavs ([SAKT_SEIT](../SAKT_SEIT.md)), jāpapildina |
-| P04 | Funkcionalitātes reģistrs | nav sākts |
-| P05 | 13 posmi un 1.0 | nav sākts (pretrunas pierakstītas) |
-| P06–P10 | Aprobācija, CONTROL, vēsture, defekti, progress | nav sākts |
+| P04 | Funkcionalitātes reģistrs | **izdarīts**: [FUNKCIJU_REGISTRS.md](FUNKCIJU_REGISTRS.md) |
+| P05 | 13 posmi un 1.0 | **izdarīts**, gaida Jāņa lēmumus: [PLANS_1_0.md](PLANS_1_0.md) |
+| P06 | Aprobācijas plāns | **izdarīts**: [APROBACIJAS_PLANS.md](APROBACIJAS_PLANS.md) |
+| P07–P10 | CONTROL, vēsture, defekti, progress | nav sākts |
 | P11 | Paralēlie darbi | nav sākts |
 | P12 | Privātie dati un piekļuves | daļēji: projekta materiāli privātajā repo |
 | P13 | Izvietošana un pārbaudes | aprakstīts, jāpārskata |
@@ -28,6 +29,6 @@ Nākamajam: **nesāc no sākuma**; turpini nepabeigto no tabulas.
 | Tveršana un ceļvedis | [HANDOFF.md](../HANDOFF.md), divas beigu sadaļas |
 | Studio | [07_studio.md](../uzdevumi/07_studio.md), beigās |
 
-**Pēdējais pabeigtais:** A prioritātes saglabāšana. **Tagad:** P04, P05. **Pārbaudes:** programmas testi šajā uzdevumā nav laisti (maina tikai dokumentus).
+**Pēdējais pabeigtais:** A prioritātes saglabāšana. **Tagad:** P07–P10. **Pārbaudes:** programmas testi šajā uzdevumā nav laisti (maina tikai dokumentus).
 
 [Īpašnieka lēmumi no Claude atmiņas](IPASNIEKA_LEMUMI.md)

@@ -1,0 +1,187 @@
+#!/usr/bin/env python3
+"""Ģenerē funkciju reģistru, 1.0 apjomu un aprobācijas plānu no progress/data.json un CHANGELOG.md.
+Palaiž no repozitorija saknes: python3 -I docs/nodosana/registri.py [ceļš uz data.json].
+data.json pieder CONTROL (zars v2vjrk); šis skripts to tikai lasa. Ar roku ģenerētos failus nelabo."""
+import collections, json, re, sys
+
+d = json.load(open(sys.argv[1] if len(sys.argv) > 1 else 'progress/data.json', encoding='utf-8'))
+log = open('CHANGELOG.md', encoding='utf-8').read()
+ST = {'idea': 'ideja', 'planned': 'plānots', 'doing': 'izstrādē', 'built': 'uzbūvēts', 'approval': 'gaida aprobāciju',
+      'test': 'testa vidē', 'ok': 'Jānis apstiprināja', 'merged': 'apvienots', 'pub': 'publicēts', 'later': 'atlikts',
+      'cancelled': 'atcelts', 'failed': 'aprobācijā kļūdas'}
+phases = d['phases']
+work = [dict(i, phase=p['k'], pt=p['title']) for p in phases if p['k'] != 'NA' for i in p['items']]
+ideas = [i for p in phases if p['k'] == 'NA' for i in p['items']]
+checks = {}
+for a in d['approvals']:
+    for c in a.get('checks', []):
+        x = checks.setdefault(c['id'], dict(c, vers=[], items=a.get('items', [])))
+        x['vers'].append(a['ver'])
+        if c.get('result') not in (None, 'none'):
+            x.update(result=c['result'], note=c.get('note', ''), at=a['ver'])
+
+def cell(s):
+    return re.sub(r'\s+', ' ', str(s or '')).replace('|', '/').strip() or '–'
+
+def fact(i, k):
+    if k in i.get('na', []):
+        return 'n/a'
+    return 'jā' if i.get('facts', {}).get(k) else '–'
+
+def branch(i):
+    f = i.get('facts', {})
+    if f.get('pub'):
+        return 'main'
+    if i['st'] == 'merged':
+        return 'main'
+    if i['id'].startswith('K-1') and i['id'] >= 'K-14' or i['id'] in ('K-03', 'K-11', 'K-12'):
+        return 'v2vjrk'
+    if f.get('test') or f.get('built'):
+        return 'r9jpnf'
+    return 'mwjxn4-03f' if i['id'] == '03-14' else '–'
+
+def bugs_for(i):
+    ids = []
+    if i['id'].startswith('11-'):
+        m = re.match(r'(K\d+)', i['t'])
+        ids += [m.group(1)] if m else []
+    if i['id'] == '07-10':
+        ids.append('B-06')
+    if i['id'] in ('T-13', '03-01'):
+        ids.append('B-02')
+    if i['id'] == 'T-15':
+        ids.append('B-05')
+    return ', '.join(ids)
+
+# Funkciju reģistrs
+out = ['# Funkcionalitātes un prasību reģistrs', '',
+       'Ģenerēts ar [registri.py](registri.py) no CONTROL datiem (`progress/data.json`, %s) un [CHANGELOG](../../CHANGELOG.md). '
+       'Identifikatori ir tie paši, kas CONTROL panelī. Jāņa sākotnējie formulējumi un papildinājumu vēsture: [prasību reģistrs](../DRYRAY_PLANS.md#jāņa-prasību-reģistrs) un [uzdevumi](../uzdevumi/).' % d['updated'],
+       '', 'Kolonnas: U uzbūvēts, A automātiski pārbaudīts (imitācija), T testa vidē, Ap Jāņa praktiski apstiprināts, P publicēts.', '']
+for p in phases:
+    if p['k'] == 'NA':
+        continue
+    out += ['## %s. %s' % (p['k'], p['title']), '',
+            '| ID | Prasība | Statuss | Versija | Zars | U | A | T | Ap | P | Defekti | Turpmāk / piezīme |',
+            '|---|---|---|---|---|---|---|---|---|---|---|---|']
+    for i in p['items']:
+        t = cell(i['t']) + (' (sākotnēji: %s)' % cell(i['orig']) if i.get('orig') and i['orig'] != i['t'] else '')
+        out.append('| %s | %s | %s | %s | %s | %s | %s | %s | %s | %s | %s | %s |' % (
+            i['id'], t, ST.get(i['st'], i['st']), cell(i.get('ver')), branch(i),
+            fact(i, 'built'), fact(i, 'auto'), fact(i, 'test'), fact(i, 'ok'), fact(i, 'pub'), cell(bugs_for(i)), cell(i.get('n'))))
+    out.append('')
+out += ['## NA. Neapstiprinātas nākotnes idejas', '', 'Izstrādi nesākt. Pilnā tabula: [DRYRAY_PLANS](../DRYRAY_PLANS.md#nākotnes-attīstības-priekšlikumi-na01na27).', '',
+        '| ID | Ideja |', '|---|---|'] + ['| %s | %s |' % (i['id'], cell(i['t'])) for i in ideas] + ['']
+out += ['## Iespējas un izmaiņas pa versijām', '', 'Katrs CHANGELOG ieraksts ar identifikatoru, no pirmās versijas. Ietver arī labojumus, tāpēc tas nav unikālu funkciju skaits.', '',
+        '| ID | Versija | Ieraksts |', '|---|---|---|']
+n = 0
+for block in re.split(r'^## ', log, flags=re.M)[1:]:
+    head, _, body = block.partition('\n')
+    ver = re.search(r'\d+\.\d+(\.\d+)?', head)
+    ver = ver.group(0) if ver else head.strip()
+    bullets = [m.strip() for m in re.findall(r'^- (.+(?:\n  .+)*)', body, flags=re.M)]
+    if not bullets:
+        bullets = [x.strip() for x in body.split('\n\n') if x.strip() and not x.startswith('#')]
+    for k, b in enumerate(bullets, 1):
+        out.append('| V%s-%02d | %s | %s |' % (ver, k, ver, cell(b)))
+        n += 1
+open('docs/nodosana/FUNKCIJU_REGISTRS.md', 'w', encoding='utf-8').write('\n'.join(out) + '\n')
+
+# 1.0 apjoms
+AFTER = {'05-08': 'citas projektora spēles', '06-05': 'IP kameras („ieplānot, vēlāk”)'}
+ASK = {'10-02': 'cenas un licences veids ir atlikts, bet 10. posms tos prasa', '12-02': 'juridiskā persona atlikta, bet publicēšanai un pārdošanai vajadzīga',
+       '03-14': 'darbs bez interneta ir „ne steidzams”; pieņemts, ka 03. posma daļa paliek 1.0', '06-21': 'atkārto 05-06; vienu atzīmēt kā dublikātu'}
+done, need, after, ask, dropped = [], [], [], [], []
+for i in work:
+    if i['id'] == '00-08' or i['st'] == 'cancelled':
+        dropped.append(i)
+    elif i['id'] in ASK:
+        ask.append(i)
+    elif i['id'] in AFTER:
+        after.append(i)
+    elif i['st'] in ('pub', 'merged', 'ok'):
+        done.append(i)
+    else:
+        need.append(i)
+out = ['# Sākotnējais 13 posmu plāns un DRYRAY 1.0', '',
+       'Jāņa virziens (30.12.2026.): **līdz 1.0 jāizpilda sākotnējais 13 posmu plāns.** Plāns: [DRYRAY_PLANS](../DRYRAY_PLANS.md) un [uzdevumi 01–13](../uzdevumi/); sākotnējā redakcija [arhīvā](../arhivs/DRYRAY_PLANS_sakotnejais.md). '
+       'Papildinājumi, kas pieskaitīti posmiem: [F01–F10](../uzdevumi/14_rezimi_un_8_pozicijas.md) un 8 pozīcijas (06, 09), [ST01–ST16](../uzdevumi/07_studio_ST_uzdevums.md) (07), ceļvedis (07-10), sadaļas T (uztveršana), CF (vides), K (caurviju prasības). '
+       'Dalījums zemāk ir aģenta priekšlikums; Jānis to nav apstiprinājis.', '']
+for title, lst, note in [('Līdz 1.0: vēl jāizdara vai jāaprobē', need, ''), ('Līdz 1.0: jau apvienots, publicēts vai apstiprināts', done, 'Publicēts nenozīmē praktiski aprobēts; skat. aprobācijas plānu.'),
+                         ('Apstiprināts, bet pēc 1.0 (priekšlikums)', after, ''), ('Vajag Jāņa lēmumu', ask, ''), ('Atcelts vai arhīvā', dropped, '')]:
+    out += ['## %s (%d)' % (title, len(lst)), ''] + ([note, ''] if note else []) + ['| ID | Posms | Prasība | Statuss |', '|---|---|---|---|']
+    out += ['| %s | %s | %s | %s |' % (i['id'], i['phase'], cell(i['t']), ASK.get(i['id']) or ST.get(i['st'], i['st'])) for i in lst] + ['']
+out += ['## Neapstiprinātas idejas (%d)' % len(ideas), '', 'NA01–NA27, 1.0 apjomā neietilpst. Skat. [reģistru](FUNKCIJU_REGISTRS.md).', '',
+        '## Lēmuma jautājumi', '', '1. Vai 1.0 prasa arī 10.–13. posmu pilnā apjomā (licences, maksa, pārdošana, sensoru mērķis) un izturētas fiziskās pārbaudes? Priekšlikums: jā.',
+        '2. Vai 13. posmam pietiek ar uzdevumā rakstīto (NA17–NA23 neskaita)? Priekšlikums: jā.',
+        '3. Vai neapstiprinātā dalījuma „pēc 1.0” punkti tiešām ir pēc 1.0?', '']
+open('docs/nodosana/PLANS_1_0.md', 'w', encoding='utf-8').write('\n'.join(out) + '\n')
+
+# Aprobācijas plāns
+STAT = {'ok': 'Aprobēts', 'fail': 'Neizturēja pārbaudi', 'unclear': 'Aprobācija uzsākta', 'again': 'Gaida atkārtotu aprobāciju', 'na': 'Nav attiecināms'}
+items = [i for i in work if i['st'] not in ('later', 'cancelled') and 'ok' not in i.get('na', [])
+         and not (i['phase'] == '00' and i['id'] in ('00-01', '00-05'))]
+def istat(i):
+    if i.get('facts', {}).get('ok'):
+        return 'Aprobēts'
+    return 'Neizturēja pārbaudi' if i['st'] == 'failed' else 'Nav pārbaudīts'
+def device(i):
+    g = i['phase']
+    t = i['t'].lower()
+    if 'projektor' in t: return 'projektors, sarkans lāzers'
+    if 'ir ' in t or 'global shutter' in t or i['id'] in ('11-04',): return 'global shutter + IR lāzers'
+    if 'telefon' in t: return 'iPhone un Android + dators'
+    if 'druk' in t: return 'dators + papīra druka'
+    if g in ('T', '05', '06', '11'): return 'dators, web kamera (Logi C270), sarkans lāzers'
+    if g == 'K' and i['id'] >= 'K-12': return 'CONTROL datorā un telefonā'
+    return 'dators un telefons, Chrome un Safari'
+out = ['# Aprobācijas plāns', '',
+       'Ģenerēts ar [registri.py](registri.py). Testa versija: **%s**. Aprobāciju atzīmē tikai [DRYRAY CONTROL](https://dryray-control.cadet-latvia.workers.dev); šis ir pilnais saraksts, no kā veidot punktus, un pamats P16–P25 režīmam.' % d['versions']['test'], '',
+       'Statusi: Nav pārbaudīts, Aprobācija uzsākta, Aprobēts, Aprobēts ar piezīmēm, Neizturēja pārbaudi, Gaida labojumu, Gaida atkārtotu aprobāciju, Bloķēts, Nav attiecināms (ar pamatojumu). '
+       'Automātiska pārbaude nav aprobācija. Agrāks apstiprinājums neattiecas automātiski uz jaunu versiju: ja iespēja mainīta, statusu maina uz „Gaida atkārtotu aprobāciju” un veco ierakstu patur; nesaistīts labojums aprobāciju neanulē.', '',
+       '**Kopējais pieņemšanas kritērijs** katram punktam: ar īstu ierīci darbība notiek, kā aprakstīts prasībā, latviski un angliski, bez dizaina defektiem datorā (1366×768) un telefonā (390×844). Šaurāks kritērijs, ja tāds ir, rakstīts posma uzdevumā.', '',
+       '## A. Pa prasībām un moduļiem', '',
+       'Punkta ID ir `APR-` + prasības ID. Komentārs, pierādījumi un datums tukši, kamēr Jānis nav pārbaudījis.', '',
+       '| ID | Prasība un pārbaudes mērķis | Sadaļa | Versija | Ierīces | Automātiski | Aprobācija | Atkārtot? | Defekti | Komentārs / pierādījums |',
+       '|---|---|---|---|---|---|---|---|---|---|']
+for i in items:
+    ok = istat(i) == 'Aprobēts'
+    ev = i.get('n') if ok else ''
+    built = i.get('facts', {}).get('built')
+    out.append('| APR-%s | %s | %s | %s | %s | %s | %s | %s | %s | %s |' % (
+        i['id'], cell(i['t']), cell(i['pt']), cell(i.get('ver') or ('vēl nav uzbūvēts' if not built else '')), device(i),
+        'jā' if i.get('facts', {}).get('auto') else '–', istat(i), 'jā, pašreizējā versijā' if ok else '–', cell(bugs_for(i)),
+        cell(((i.get('d') or '') + ' ' + (ev or '')) if ok else '')))
+out += ['', '## B. Konkrētie testa versiju soļi (CONTROL `approvals[]`)', '',
+        '| ID | Pārbaude un kritērijs | Versijas | Rezultāts | Piezīme |', '|---|---|---|---|---|']
+for k in sorted(checks, key=lambda s: int(s.split('-')[1])):
+    c = checks[k]
+    out.append('| %s | %s | %s | %s | %s |' % (k, cell(c['t']), ', '.join(sorted(set(c['vers']))), STAT.get(c.get('result'), 'Nav pārbaudīts'), cell(c.get('note'))))
+out += ['', '## C. Agrākās aprobāciju kārtas (vēsture, neko nedzēst)', '',
+        '| Kārta | Kur |', '|---|---|',
+        '| 25.12., 34 punkti (A01–A22, B01–B12), 0.43.0 | [reģistrs](../uzdevumi/03_aprobacija_2026-12-25.md) |',
+        '| 26.12., 29 punkti, 0.44.0 (nav izturēta) | [reģistrs](../uzdevumi/03_aprobacija_2026-12-26.md) |',
+        '| 26.12., D un F punkti, 0.46.x | [neatrisinātie](../DRYRAY_NEATRISINATIE.md), [testu plāns](../DRYRAY_TEST_PLAN.md) |',
+        '| 27.–28.12., 0.47.0–0.49.2 | [prasību reģistrs](../DRYRAY_PLANS.md#jāņa-prasību-reģistrs) |',
+        '| 28.12.–, pa testa versijām | CONTROL; atzīmes un attēli privātajā `cadet-tools/dryray-aprobacija`, `aprobacija/` |', '',
+        '## D. Defekti', '', 'Defekts nav slēgts tikai tāpēc, ka labots: vajag atkārtotu pārbaudi un Jāņa apstiprinājumu. Slēgtos nedzēš.', '',
+        '| ID | Defekts | Konstatēts | Labots versijā | Statuss | Saistītā prasība / punkts |', '|---|---|---|---|---|---|']
+BST = {'approval': 'tehniski novērsts, gaida atkārtotu pārbaudi', 'doing': 'labojums izstrādē', 'planned': 'atvērts', 'ok': 'Jānis apstiprināja', 'later': 'atlikts'}
+link = {}
+for i in work:
+    for b in bugs_for(i).split(', '):
+        if b: link.setdefault(b, []).append(i['id'])
+for b in d['bugs']:
+    out.append('| %s | %s | %s | %s | %s | %s |' % (b['id'], cell(b['title']), cell(b.get('foundIn') or b.get('found')), cell(b.get('fixedIn')),
+               BST.get(b['st'], b['st']), cell(', '.join(link.get(b['id'], [])) or ('F punkts (03-08)' if b['id'].startswith('F') else ''))))
+open('docs/nodosana/APROBACIJAS_PLANS.md', 'w', encoding='utf-8').write('\n'.join(out) + '\n')
+
+# Skaitļi
+def count(k):
+    l = [i for i in work if i['st'] not in ('later', 'cancelled') and k not in i.get('na', [])]
+    return '%d/%d' % (sum(1 for i in l if i.get('facts', {}).get(k)), len(l))
+print('prasības', len(work), 'idejas', len(ideas), 'ieraksti', n)
+print('built', count('built'), 'auto', count('auto'), 'test', count('test'), 'ok', count('ok'), 'pub', count('pub'))
+print('aprob prasības', len(items), 'aprobēti', sum(istat(i) == 'Aprobēts' for i in items), 'soļi', len(checks), 'ok', sum(c.get('result') == 'ok' for c in checks.values()))
+print('defekti', len(d['bugs']), dict(collections.Counter(b['st'] for b in d['bugs'])))
+print('1.0 need', len(need), 'done', len(done), 'after', len(after), 'ask', len(ask), 'drop', len(dropped))
