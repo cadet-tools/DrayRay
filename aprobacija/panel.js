@@ -81,8 +81,9 @@ const draft = () => ui.drafts[key()] ??= { comment: '', images: [] };
 function rate(result) {
   const s = current(), d = draft();
   if (result === 'fail' && !d.comment.trim() && !d.images.length) { note = { text: t('commentNeed'), bad: true }; render(); $('#apComment')?.focus(); return; }
-  const tech = techBody();
-  store.add('check', { ver, check: { id: s.id, title: s.t, result, comment: d.comment.trim(), images: d.images, base: store.baseOf(ver, s.id), op: store.uid() }, session: sessionBody(), tech });
+  // Citā ierīcē jāturpina ar nākamo soli, nevis ar tikko atzīmēto.
+  const tech = techBody(), n = nextOf(s.id);
+  store.add('check', { ver, check: { id: s.id, title: s.t, result, comment: d.comment.trim(), images: d.images, base: store.baseOf(ver, s.id), op: store.uid() }, session: { ...sessionBody(), step: n?.id || s.id }, tech });
   unsent = 0; savedAt = Date.now();
   // Neizdevies solis bez reģistrēta defekta kļūst par jaunu defektu; jau zināmu nedublē.
   const same = s.defects.filter((b) => b.group !== 'closed');
@@ -90,7 +91,6 @@ function rate(result) {
   for (const b of same) if (result === 'fail' && b.from !== 'register' && b.at && b.group === 'fixed') store.add('bugState', { id: b.id, st: 'again', base: b.at });
   delete ui.drafts[key()];
   compute();
-  const n = nextOf(s.id);
   note = null;
   if (n) go(n.id); else { note = { text: t('allDone'), keep: true }; ui.view = ui.from === 'here' ? 'here' : 'step'; keepUi(); render(); }
 }
@@ -128,7 +128,7 @@ const attach = () => `<div class="ap-attach"><label class="ap-file"><span>${esc(
 
 function signIn() {
   return `<div class="ap-step"><h2>${t('in.title')}</h2><p>${t('in.text')}</p>${store.state.ready === false ? `<p class="ap-warn">${t('in.none')}</p>` : ''}
-  <form data-form="login"><label class="ap-field"><span>${t('in.label')}</span><input type="password" name="phrase" autocomplete="current-password" required></label>
+  <form data-form="login"><label class="ap-field"><span>${t('in.label')}</span><input type="password" id="apPhrase" name="phrase" autocomplete="current-password" required></label>
   <p class="ap-warn" role="alert">${busy && t(busy)}</p><button class="go">${t('in.go')}</button></form></div>`;
 }
 function techList(s) {
@@ -193,15 +193,25 @@ function banners() {
   if (note) out.push(`<div class="ap-note${note.bad ? ' bad' : ''}"><p>${esc(note.text)}</p>${btn('note', '×', 'plain', `aria-label="${t('hide')}"`)}</div>`);
   return out.join('');
 }
+// Kamēr poga ir nospiesta, paneli nepārzīmē: citādi fona saglabāšana nomainītu pogu zem pirksta un spiediens pazustu.
+// Ja pirkstu atlaiž virs programmas, paziņojuma nav, tāpēc gaida ne ilgāk par 2 s.
+let pressed = false, late = false, holdTimer;
+const release = (e, ms = 0) => { clearTimeout(holdTimer); holdTimer = setTimeout(() => { pressed = false; if (late) { late = false; render(); } }, ms); };
+for (const el of [panel, page]) el.addEventListener('pointerdown', (e) => { pressed = true; release(e, 2000); });
+for (const type of ['pointerup', 'pointercancel']) addEventListener(type, (e) => release(e), true);
+addEventListener('click', () => { pressed = false; }, true);
 function paint(el, html) {
   if (el.dataset.html === html) return;
+  if (pressed) { late = true; return; }
   // Pārzīmējot nepazaudē ierakstāmo vietu un ritinājumu.
-  const a = document.activeElement, at = el.contains(a) && { id: a.id, act: a.dataset?.act, from: a.selectionStart, to: a.selectionEnd }, top = $('.ap-step', el)?.scrollTop, open = [...el.querySelectorAll('details')].map((d) => d.open);
+  const a = document.activeElement, at = el.contains(a) && { id: a.id, act: a.dataset?.act, from: a.selectionStart, to: a.selectionEnd }, top = $('.ap-step', el)?.scrollTop, typed = $('#apPhrase', el)?.value, open = [...el.querySelectorAll('details')].map((d) => d.open);
   el.innerHTML = html; el.dataset.html = html;
   // Tas pats skats un solis: ritinājums un atvērtās sadaļas paliek.
   const place2 = `${ui.view}|${ui.step}|${ui.view === 'here' ? section : ''}`;
   if (el.dataset.place === place2) { if (top) $('.ap-step', el)?.scrollTo(0, top); el.querySelectorAll('details').forEach((d, i) => { d.open = !!open[i]; }); }
   el.dataset.place = place2;
+  // Iesākto frāzi pārzīmēšana neizdzēš.
+  if (typed && $('#apPhrase', el)) $('#apPhrase', el).value = typed;
   const back = at && (at.id ? document.getElementById(at.id) : at.act && $(`[data-act="${at.act}"]`, el));
   if (back) { back.focus({ preventScroll: true }); if (at.from != null && back.setSelectionRange) try { back.setSelectionRange(at.from, at.to); } catch { /* lauks bez kursora */ } }
 }

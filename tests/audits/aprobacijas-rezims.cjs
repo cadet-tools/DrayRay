@@ -122,6 +122,7 @@ const TESTS = {
     // Konflikts ar citu ierīci.
     const q = await page(b); await enter(q);
     const same = await stepId(q);
+    ok(same === 'AP-78', `citā ierīcē sāk no nākamā soļa (${same})`);
     await p.click('[data-act=next]'); while (await stepId(p) !== same) await p.click('[data-act=next]');
     await q.fill('#apComment', 'No otras ierīces'); await rate(q, 'fail'); await saved(q);
     await rate(p, 'ok'); await p.waitForSelector('[data-act=mine]');
@@ -129,13 +130,19 @@ const TESTS = {
     await p.click('[data-act=mine]'); await saved(p);
     const x = (await doc()).checks[same];
     ok(x.result === 'ok' && x.history.some((h) => h.comment === 'No otras ierīces'), 'pēc izvēles abi ieraksti ir saglabāti');
+    // Panelis pārzīmējas, kamēr poga ir nospiesta: spiediens nepazūd.
+    const held = await stepId(p), box = await p.locator('[data-act=next]').boundingBox();
+    await p.mouse.move(box.x + 9, box.y + 9); await p.mouse.down();
+    await (await p.fr()).evaluate(() => { location.hash = '#/studio'; }); await p.waitForTimeout(700);
+    await p.mouse.up(); await p.waitForTimeout(300);
+    ok(await stepId(p) !== held, 'poga nostrādā arī tad, ja pa to laiku mainās panelis'); await p.click('[data-act=prev]');
     // Pārlūks bez tīkla.
     await p.context().setOffline(true); await rate(p, 'ok'); await p.waitForFunction(() => document.querySelector('.ap-save').dataset.s === 'wait');
     await p.context().setOffline(false); await saved(p); ok(true, 'pēc savienojuma atjaunošanās nosūta pats');
     // Izrakstīts vidū: ieraksts gaida, līdz pieslēdzas.
-    await p.context().clearCookies({ name: 'dryray_owner' }); await rate(p, 'ok'); await p.waitForSelector('[name=phrase]');
+    await p.context().clearCookies({ name: 'dryray_owner' }); const out = await stepId(p); await rate(p, 'ok'); await p.waitForSelector('[name=phrase]');
     await p.fill('[name=phrase]', 'parbaudes-ipasnieka-fraze'); await p.keyboard.press('Enter'); await p.waitForSelector('.ap-acts'); await saved(p);
-    ok(Object.values((await doc()).checks).length === 5, 'pēc atkārtotas pieslēgšanās ieraksts nosūtīts');
+    ok((await doc()).checks[out]?.result === 'ok', 'pēc atkārtotas pieslēgšanās ieraksts nosūtīts');
     // Jauna testa versija sesijas laikā: brīdina, nepārlādē.
     await p.route('**/index.html', (r) => r.fulfill({ contentType: 'text/html', body: '<div id="testBadge" data-commit="jauns12">TESTA VIDE · 0.75.0</div>' }));
     await p.evaluate(() => document.dispatchEvent(new Event('visibilitychange', { bubbles: true })));
