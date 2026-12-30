@@ -44,6 +44,8 @@ Repozitorija [Settings → Secrets and variables → Actions](https://github.com
 | `CLOUDFLARE_API_TOKEN` | Custom token ar vienu atļauju **Account · Workers Scripts · Edit** |
 | `CLOUDFLARE_ACCOUNT_ID` | CADET konta ID |
 | `TEST_PHRASE` | testa vides frāze, vismaz 12 zīmes |
+| `APROBACIJA_GITHUB_TOKEN` | fine-grained atslēga tikai `cadet-tools/dryray-aprobacija`, Contents: read and write; testa videi un CONTROL |
+| `APROBACIJA_PHRASE` | īpašnieka frāze aprobācijas saglabāšanai, vismaz 12 zīmes, **ne** tā pati, kas `TEST_PHRASE`. Bez tās aprobācija ir tikai lasāma CONTROL |
 
 Bez tiem darbplūsma neko neizvieto un beidzas bez kļūdas. Atslēgas pirmkodā un dokumentos neliek.
 

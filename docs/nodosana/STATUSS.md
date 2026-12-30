@@ -96,7 +96,7 @@ Visas astoņas saites mēģinātas 30.12. no Outland konta: neviena neatveras.
 
 ## A10–A19. Neatkarīgā audita papildinājums (30.12.2026.)
 
-A14–A17 izpilda P16–P25 darbā (zars `…fyarxz`); to rindas papildina tur.
+A14–A17 izpildīti P16–P25 darbā (zars `claude/project-thread-fyarxz`).
 
 | ID | Kas jau bija izdarīts | Kas papildināts | Pierādījums | Statuss | Kas vēl nepieciešams |
 |---|---|---|---|---|---|
@@ -104,6 +104,10 @@ A14–A17 izpilda P16–P25 darbā (zars `…fyarxz`); to rindas papildina tur.
 | A11 | abu repozitoriju piekļuve pārbaudīta | identitāte un tiesību nošķīrums | [SAKT_SEIT 7.](../SAKT_SEIT.md#github-identitāte-a11) | izdarīts | – |
 | A12 | P14 tabula | precīzs atlikums, CONTROL tiešsaistes pārbaude | [A12](#a12-kas-p14-vēl-atlicis) | daļēji | viena Jāņa darbība |
 | A13 | trūkumu saraksts (A01) | reģistrs ar nozīmi un ietekmi; atrasts 0.35.0 commit | [reģistrs](#a01-kas-nav-pieejams) | izdarīts | Jānis, ja var, atrod sarakstā minēto |
+| A14 | arhīva fails privātajā zarā (9 prasības, 4 soļi) | serveris to lasa, CONTROL rāda datumu, versiju, avotu un piezīmi, „bez pierādījumu faila” atsevišķi; skaitļus nedubulto; oriģināls nav mainīts | [apraksts](CONTROL_UN_APROBACIJA.md#agrākie-apstiprinājumi-a14), `control/aprobacija.mjs`, `control/test.mjs` | uzbūvēts, pārbaudīts ar imitāciju | izvietot CONTROL 1.6.0 |
+| A15 | CONTROL skaitīja rindas pa versijām | viens aprēķins CONTROL un panelim: unikāli soļi, prasības, vēsturiski ieraksti, atkārtoti, bloķēti, neattiecas, defekti | [definīcijas](CONTROL_UN_APROBACIJA.md#kā-skaita-progresu-a15), `progress/soli.js`, `progress/test.cjs` | uzbūvēts, pārbaudīts | izvietot CONTROL 1.6.0 |
+| A16 | 23 defektiem izveidoti soļi AP-84–AP-106 | visas saites pārskatītas; B-02 solim papildinātas prasības; B-04 pamatots, kāpēc soļa nav; „novērsts” un „slēgts” nošķirti | [apraksts](CONTROL_UN_APROBACIJA.md#defektu-sasaiste-a16), `progress/data.json` | izdarīts | 6 soļi gaida labojumus 11. posmā |
+| A17 | makets ar apakšējo joslu telefonā un pārlādi | slēdzis augšējā joslā visās ierīcēs, bez pārlādes, sakļaujams panelis, esošā adrese; vecais makets atzīmēts kā vēsturisks | [režīms](../makets/aprobacijas-rezims/README.md), `tests/audits/aprobacijas-rezims.cjs` | uzbūvēts, pārbaudīts ar imitāciju | izvietot testa vidē; pārbaudīt īstu telefonu |
 | A18 | zaru karte (58) | 59 zari pēc veida, PR 28, 29, 34, 40, secība un šķēršļi panelī | [ZARI](ZARI.md), CONTROL 1.5.0 | karte izdarīta | konsolidācija pēc P16–P25 (K-20) |
 | A19 | kārtība un L19 | stāvoklis CONTROL panelī | [kārtība](../SAKT_SEIT.md#rezerves-kopijas) | izdarīts | Jānis izveido un apstiprina pirmo kopiju |
 
@@ -112,7 +116,7 @@ Labots pa ceļam: CONTROL versijas 0.32.0, 0.35.0 un 0.36.0 bija atzīmētas kā
 ## Atlikušais un nākamais solis
 
 1. **Jānis:** izveido un apstiprina pirmo [rezerves kopiju](../SAKT_SEIT.md#rezerves-kopijas); P14 slēgšanai pievieno vides mainīgo ([A12](#a12-kas-p14-vēl-atlicis)); ja var, atrod [vecos materiālus](#a01-kas-nav-pieejams).
-2. **Izstrādātājs:** P16–P25 (K-19), sākot ar datora un telefona maketu.
-3. P17 ietvaros: konkrēti aprobācijas soļi 23 defektiem, kuriem to nav.
+2. **Izstrādātājs:** P16–P25 (K-19), zars `claude/project-thread-fyarxz`: aprobācijas režīms uzbūvēts, nav testa vidē. Kas gatavs un kas vēl jādara: [aprobācijas režīms](../makets/aprobacijas-rezims/README.md).
+3. Defektu saites (A16): visiem, izņemot B-04 (testa kļūda), ir aprobācijas solis; 6 soļi gaida labojumu 11. posmā.
 
 **Zari:** dokumenti `claude/project-thread-bpo023` (atjaunots no `2y0p9r` ar Jāņa atļauju 30.12.); CONTROL dati `claude/project-thread-v2vjrk`; privātais repo `claude/project-thread-2y0p9r`. **Versijas:** publiskā 0.49.3, testa 0.74.0 (nav mainītas), CONTROL 1.5.0 (30.12.). **Testi:** programmas testi nav laisti (mainīti tikai dokumenti un dati); `progress/check.cjs`, `progress/test.cjs` un `control/test.mjs` izturēti.

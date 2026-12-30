@@ -21,7 +21,7 @@ Iepriekšējie lēmumi paliek spēkā: darbs bez interneta nav steidzams, un to 
 
 Automātiskajai mērķa atrašanai pēc lapas atvēršanas bez interneta vēl vajag OpenCV.js failu projektā ([izvērtējums](../DRYRAY_BEZSAISTE.md)). 13 posmu uzdevumos tas nav atsevišķi prasīts, un Jāņa lēmuma par to nav; pirms tam vajag salīdzinājumu ar īstu kameru. Manuālā noteikšana bez interneta strādā.
 
-## Līdz 1.0: vēl jāizdara vai jāaprobē (88)
+## Līdz 1.0: vēl jāizdara vai jāaprobē (89)
 
 | ID | Posms | Prasība | Statuss |
 |---|---|---|---|
@@ -112,7 +112,8 @@ Automātiskajai mērķa atrašanai pēc lapas atvēršanas bez interneta vēl va
 | K-16 | K | DRYRAY CONTROL: tumšā, gaišā un sistēmas tēma, palielināms teksts un pieejamības iestatījumi visās sadaļās | gaida aprobāciju |
 | K-17 | K | DRYRAY CONTROL aprobācijā pievienot bildes un uz tām norādīt kļūdas | gaida aprobāciju |
 | K-18 | K | DRYRAY CONTROL aprobācijā sadaļa «Piezīmes no Claude saziņas»: visas sarunā teiktās piezīmes ar stāvokli un atzīmēšanu | gaida aprobāciju |
-| K-19 | K | Integrētais aprobācijas režīms testa vidē (P16–P25): slēdzis, ceļvedis pa soļiem, notikumu un kļūdu fiksēšana, komentāri, progress, sinhronizācija ar CONTROL, vēsture | plānots |
+| K-19 | K | Integrētais aprobācijas režīms testa vidē (P16–P25): slēdzis, ceļvedis pa soļiem, notikumu un kļūdu fiksēšana, komentāri, progress, sinhronizācija ar CONTROL, vēsture | uzbūvēts |
+| K-20 | K | Visu izstrādes zaru konsolidācija vienā testa versijā | waiting |
 
 ## Līdz 1.0: jau apvienots, publicēts vai apstiprināts (42)
 

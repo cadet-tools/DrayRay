@@ -73,19 +73,19 @@ Posmi 01–09 ir pirmās pārdodamās versijas saturs; 10–12 to padara pārdod
 | Dokumentāciju un nodošanu neveidot tikai vienam (Outland) kontam: projektu jāspēj pārņemt jebkuram autorizētam AI, kontam, Codex vai cilvēkam, arī Jāņa kontam atpakaļ pēc limita; viena prasību, lēmumu, zaru, aprobācijas un defektu uzskaite | ierakstīts [AGENTS.md](../AGENTS.md) un [SAKT_SEIT](SAKT_SEIT.md) |
 | P14 neatkarīgo pārņemšanas pārbaudi var veikt jebkurš autorizēts jauns izstrādātājs | veikta 30.12. no Outland konta; atlikusi testa vides un CONTROL apskate aiz frāzes ([STATUSS](nodosana/STATUSS.md)) |
 | Novērst audita nepilnības A01–A09, neveidojot paralēlu reģistru; aprobācijas skaitļus nemainīt bez pamatojuma; 9 prasības un 4 soļus nesummēt | [STATUSS](nodosana/STATUSS.md) |
-| P16–P25: integrētais aprobācijas režīms testa vidē (slēdzis īpašniekam, ceļvedis pa soļiem, notikumu un kļūdu fiksēšana, komentāri un defekti, progress, sinhronizācija ar CONTROL, vēsture pa versijām). Vispirms makets datoram un telefonam. Publisko versiju nemainīt; jaunu glabāšanu vai pakalpojumu vispirms saskaņot | Sākts 30.12. ar maketu; CONTROL K-19 |
+| P16–P25: integrētais aprobācijas režīms testa vidē (slēdzis īpašniekam, ceļvedis pa soļiem, notikumu un kļūdu fiksēšana, komentāri un defekti, progress, sinhronizācija ar CONTROL, vēsture pa versijām). Vispirms makets datoram un telefonam. Publisko versiju nemainīt; jaunu glabāšanu vai pakalpojumu vispirms saskaņot | Uzbūvēts 30.12., nav izvietots; CONTROL K-19 |
 | Pamatprogrammu nemainīt, P16–P25 nesākt (P01–P15 laikā) | ievērots |
 | Dokumentu zaru `bpo023` atjaunot ar pārņemšanas un audita rezultātiem, saglabājot visu; programmu neizvietot | izdarīts 30.12. |
 | 1.0 apjoms: viss 13 posmu plāns ar praktiskajām pārbaudēm; NA17–NA23, citas projektora spēles un IP kameras pēc 1.0; precizēt bezsaistes vietu | [1.0 plāns](nodosana/PLANS_1_0.md) |
 | Neatkarīgas rezerves kopijas kārtība savam datoram vai ārējam diskam, bez maksas pakalpojumiem | [kārtība](SAKT_SEIT.md#rezerves-kopijas) sagatavota; pirmā kopija jāizveido Jānim |
-| 23 defektus bez aprobācijas soļa saglabāt uzskaitē un sasaistīt P16–P25 ietvaros; nesaistītus programmas labojumus neveikt | P16–P25 darbā (CONTROL W18) |
+| 23 defektus bez aprobācijas soļa saglabāt uzskaitē un sasaistīt P16–P25 ietvaros; nesaistītus programmas labojumus neveikt | izdarīts: soļi AP-84–AP-106 (CONTROL dati) |
 
 ### 30.12.2026. · integrētā aprobācija un konsolidācija
 
 | Jāņa prasība (saīsināti) | Stāvoklis |
 |---|---|
-| Viena esošā testa vide un esošās adreses; slēdzis „Aprobācija” augšējā joslā visās galvenajās sadaļās un ierīcēs; panelis nosaka sadaļu, rāda pārbaudes un instrukciju, fiksē notikumus un kļūdas, pieņem vērtējumu, komentārus, attēlus un defektus; stāvoklis saglabājas; publiskajā saskarnē nav | P16–P25 darbā (CONTROL K-19, L20) |
-| Pārskats: progress kopā, pa moduļiem un posmiem; defekti, novērstie un atkārtoti pārbaudāmie; vēsture pa versijām; viena datu uzskaite ar CONTROL | P16–P25 darbā (K-19) |
+| Viena esošā testa vide un esošās adreses; slēdzis „Aprobācija” augšējā joslā visās galvenajās sadaļās un ierīcēs; panelis nosaka sadaļu, rāda pārbaudes un instrukciju, fiksē notikumus un kļūdas, pieņem vērtējumu, komentārus, attēlus un defektus; stāvoklis saglabājas; publiskajā saskarnē nav | uzbūvēts, gaida izvietošanu (CONTROL K-19, L20) |
+| Pārskats: progress kopā, pa moduļiem un posmiem; defekti, novērstie un atkārtoti pārbaudāmie; vēsture pa versijām; viena datu uzskaite ar CONTROL | uzbūvēts zarā `fyarxz`, gaida izvietošanu (K-19) |
 | Visu zaru konsolidācija vienā testa versijā pēc P16–P25, neko nezaudējot un nedublējot | karte un secība gatava; sāk pēc P16–P25 (K-20, L21) |
 | Izstrāde paralēli aprobācijai; atkārto tikai izmaiņu skartās pārbaudes | spēkā (L22) |
 | Pakāpeniska publicēšana esošajā adresē pēc apstiprinājuma | spēkā (L23) |

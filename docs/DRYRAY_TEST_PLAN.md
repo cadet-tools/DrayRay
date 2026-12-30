@@ -263,6 +263,10 @@ V0.46.2 pārbaudē izmanto aktuālo versijas atzīmi un M01–M10 precizējumus.
 - [ ] **D24 · Dalībnieks → dalības beigas.** Pārbaudi, ka līdzās īsā koda iespējai ir QR poga. Atver to un salīdzini ar D16.
 - [ ] **D25 · Vadītājs → Pievienot dalībnieku → Dalībnieks bez telefona.** Fokusē uzvārdu, pārbaudi kļūdas tekstu un abas pogas arī ar atvērtu ekrāntastatūru. Lauki un pogas nedrīkst pārklāties.
 
+## Aprobācijas režīms (automātiski, ar imitāciju)
+
+`cd tests/audits && node visi.cjs aprobacijas-rezims aprobacijas-serveris`: slēdzis bez pārlādes, soļi, bezsaiste, konflikti, kļūdas, skati trīs platumos, publiskā būve bez paneļa. Nenosedz: īsts telefons, īsts GitHub.
+
 ## Vizuālā regresija
 
 ### Praktiskās aprobācijas pārbaude 0.46.1

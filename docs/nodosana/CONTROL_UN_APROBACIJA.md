@@ -2,6 +2,44 @@
 
 Pārbaudīts 30.12.2026., lasot kodu (`progress/page.js`, `control/aprobacija.mjs`) un datus (`progress/data.json`). Panelis pārlūkā šajā uzdevumā nav darbināts. Panelis nav mainīts. Koda un datu īpašnieks: zars `claude/project-thread-v2vjrk` ([paneļa nodošana](../HANDOFF_CONTROL.md)).
 
+## Kā skaita progresu (A15)
+
+Viens aprēķins `progress/soli.js` CONTROL panelim (no 1.6.0), testa vides panelim un pārbaudēm (`progress/test.cjs`).
+
+| Jēdziens | Definīcija | Tagad |
+|---|---|---|
+| Aprobējama prasība | unikāls `phases[].items[]`, nav atlikts vai atcelts un aprobācija uz to attiecas (`na` nesatur `ok`) | 119 |
+| Apstiprināta prasība | ir īpašnieka apstiprinājums (`facts.ok` vai arhīvs) vai apstiprināti visi tās soļi; ja kāds solis neizdodas, neskaita | 9 |
+| Aprobācijas solis | unikāls `AP-nn` no `steps[]`; skaitās vienreiz neatkarīgi no versiju skaita | 126 |
+| Apstiprināts solis | pēdējais īpašnieka rezultāts ir „darbojas” un jaunāka versija to nav likusi atkārtot | 4 (visi agrākās versijās, 0 šajā versijā) |
+| Jāpārbauda atkārtoti | agrāk bija rezultāts, un jaunākas versijas sarakstā solis ir atkal | 0 |
+| Bloķēts, atlikts | `wait` vai īpašnieka rezultāts | 6 bloķēti (gaida 11. posmu) |
+| Neattiecas | procentu apjomā neskaita | 0 aktīvu; AP-69–AP-75 ir vēsturiski |
+| Vēsturisks ieraksts | viens rezultāts vienā versijā; procentus neietekmē | 5 |
+| Tehniski pārbaudīts | programma konstatēja kritēriju; atsevišķs skaits, nekad nav apstiprinājums | 0 |
+| Defekts | `bugs[]` un `aprobacija/defekti.json`; novērsts ≠ slēgts: slēdz tikai īpašnieka apstiprināti soļi | 27: 8 atvērti, 19 novērsti un gaida pārbaudi |
+
+Procenti = apstiprinātie / (visi − neattiecināmie). Kopš audita: 106 → 126 aktīvi soļi: atņemti 7 vēsturiskie, pielikti 27 (AP-107–AP-133) uzbūvētām prasībām bez soļa. Pārbaudes rindu ir vairāk nekā soļu, jo 9 ID ir vairākās versijās; neviena rinda nav dzēsta.
+
+## Agrākie apstiprinājumi (A14)
+
+`aprobacija/agrakie-apstiprinajumi.json` (9 prasības, 4 soļi) serveris tikai lasa, no privātā repozitorija `main` vai, kamēr tur nav, no zara `claude/project-thread-2y0p9r`. Tie paši apstiprinājumi jau ir reģistrā, tāpēc skaitļus nepalielina; fails dod datumu, versiju, avotu un citātu. Nevienam nav pierādījumu faila, un tā arī rāda. Oriģināls nav mainīts.
+
+## Defektu sasaiste (A16)
+
+26 no 27 defektiem ir aprobācijas solis; 23 jaunās saites (AP-84–AP-106) pārskatītas 30.12. pret defekta tekstu un prasību, neatbilstību nav. B-02 solim AP-08 pievienotas arī prasības 03-01 un T-13. **B-04** ir nestabila automātiskā pārbaude (`telefons.cjs`), nevis programmas uzvedība: īpašniekam nav ko praktiski pārbaudīt, tāpēc soļa nav; to aizver izstrādātājs, kad pārbaude stabila.
+
+## Privātā glabātuve un tiesības (P22, P24)
+
+- Lasīt un rakstīt testa vides panelī un rakstīt CONTROL drīkst tikai ar īpašnieka frāzi (`APROBACIJA_PHRASE`), kas nav testa vides frāze; sīkdatne ir `HttpOnly`, 30 dienas, 10 kļūdaini mēģinājumi aptur uz 10 minūtēm. GitHub atslēga ir tikai serverī.
+- `aprobacija/<versija>.json`: `checks` (īpašnieka rezultāts, komentārs, attēli, `history`), `tech` (programmas konstatētais), `sessions` (vieta, ierīce, notikumu skaits). `aprobacija/defekti.json`: `DF-001…`; tas pats automātiskais defekts palielina `count`, nevis dublējas.
+- Rakstot novecojušu stāvokli, serveris atbild 409 un īpašnieks izvēlas; abi ieraksti paliek vēsturē. Atkārtotu sūtījumu atpazīst pēc `op`.
+- Izstrādātājs, novēršot defektu `DF-…`, privātajā repozitorijā nomaina `st` uz `fixed`; apstiprina īpašnieks.
+
+## Stāvoklis pirms aprobācijas režīma
+
+Zemāk ir 30.12. pārņemšanas pārbaudes ieraksts (P07–P11); skaitļi augšā ir jaunāki.
+
 ## Kas darbojas un kā trūkst (P07)
 
 | Spēja | Stāvoklis | Trūkst |
@@ -49,6 +87,8 @@ Trūkstošos statusus pievieno P16–P25 darbā; jaunu interaktīvo paneli šaj�
 Ķēde: prasība (`items[].id`) → versija (`ver`) → aprobācijas punkts (`AP-nn`) → defekts (`bugs[].id`) → labojuma darbs (`work[]`, zars) → commit (`releases[]`) → testa versija → atkārtota aprobācija → Jāņa apstiprinājums (`ok`).
 
 [Defektu saraksts](APROBACIJAS_PLANS.md#d-defekti): 27 defekti, no tiem 19 tehniski novērsti un gaida pārbaudi, 1 labojumā, 7 atvērti, 0 Jāņa apstiprināti. Atsevišķa „atlikts ar pamatojumu” nav; K1–K6 labošana pēc plāna ir 11. posmā.
+
+**Papildināts 30.12. vakarā:** 23 defektiem pievienoti soļi AP-84–AP-106, tāpēc tagad ir 106 unikāli soļi (4 darbojas, 7 neattiecas, 95 nav pārbaudīti, no tiem 6 gaida labojumu 11. posmā) un soļa nav tikai B-04. Zemāk un A03 tabulā ir stāvoklis pirms tam.
 
 Kopš 30.12. katram defektam `data.json` ir `items`, `checks`, `fix` un `missing`. Saite uz prasību ir 26 defektiem (B-04 ir testa kļūda), uz labojuma vai brīdinājuma commit 20, uz konkrētu pārbaudes soli `AP-nn` tikai 3 (B-02, B-05, B-06). Pārējiem 23 produkta defektiem konkrēta soļa nav; tos izveido P17. Trūkstošo nedrīkst aizpildīt ar minējumiem.
 
