@@ -1,6 +1,6 @@
 # Funkcionalitātes un prasību reģistrs
 
-Ģenerēts ar [registri.py](registri.py) no CONTROL datiem (`progress/data.json`, 2026-12-30T21:50:00Z) un [CHANGELOG](../../CHANGELOG.md). Identifikatori ir tie paši, kas CONTROL panelī. Jāņa sākotnējie formulējumi un papildinājumu vēsture: [prasību reģistrs](../DRYRAY_PLANS.md#jāņa-prasību-reģistrs) un [uzdevumi](../uzdevumi/).
+Ģenerēts ar [registri.py](registri.py) no CONTROL datiem (`progress/data.json`, 2026-12-30T21:50:01Z) un [CHANGELOG](../../CHANGELOG.md). Identifikatori ir tie paši, kas CONTROL panelī. Jāņa sākotnējie formulējumi un papildinājumu vēsture: [prasību reģistrs](../DRYRAY_PLANS.md#jāņa-prasību-reģistrs) un [uzdevumi](../uzdevumi/).
 
 Kolonnas: U uzbūvēts, A automātiski pārbaudīts (imitācija), T testa vidē, Ap Jāņa praktiski apstiprināts, P publicēts.
 
@@ -80,7 +80,7 @@ Kolonnas: U uzbūvēts, A automātiski pārbaudīts (imitācija), T testa vidē,
 | 03-11 | Iemesls pie neaktīvas pogas «Uz treniņu» (0.49.1–0.49.2) | publicēts | 0.49.1 | main | jā | jā | jā | – | jā | – | – |
 | 03-12 | Rezultātu un rindas ekrāns otram displejam vai projektoram | publicēts | – | main | jā | jā | jā | – | jā | – | Ar projektoru nav pārbaudīts |
 | 03-13 | Izstrādātāja režīms ar darbību žurnālu | publicēts | – | main | jā | jā | jā | – | jā | – | – |
-| 03-14 | Darbs bez interneta (03.f), QR abos virzienos | atlikts | – | mwjxn4-03f | – | – | – | – | – | – | Nepabeigts atsevišķā zarā; pēc pārējiem zariem |
+| 03-14 | Darbs bez interneta (03.f), QR abos virzienos | atlikts | – | mwjxn4-03f | – | – | – | – | – | – | 1.0 daļa, bet pēc tiešsaistes funkcijām; nav steidzams (L18, 30.12.). Nepabeigts atsevišķā zarā; pēc pārējiem zariem |
 
 ## 04. Google konts un sinhronizācija
 
@@ -104,7 +104,7 @@ Kolonnas: U uzbūvēts, A automātiski pārbaudīts (imitācija), T testa vidē,
 | 05-05 | Vingrinājumi arī individuālajā profilā | gaida aprobāciju | 0.57.0 | r9jpnf | jā | jā | jā | – | – | – | Testa vidē 0.61.0; pārbaudīts tikai ar imitāciju |
 | 05-06 | Vingrinājumi vadītāja nodarbībā | gaida aprobāciju | 0.72.0 | r9jpnf | jā | jā | jā | – | – | – | – |
 | 05-07 | Projektora mērķis (duelējošais koks) jaunā logā, kalibrācija bez stūra kodiem | Jānis apstiprināja | 0.59.0 | r9jpnf | jā | jā | jā | jā | – | – | Provizoriski darbojas (tava pārbaude 28.12.); iespējami vēlāki uzlabojumi |
-| 05-08 | Citas projektora spēles: krītoši un kustīgi mērķi, ātrums, izsekošana, virtuāla šautuve | plānots | – | – | – | – | – | – | – | – | – |
+| 05-08 | Citas projektora spēles: krītoši un kustīgi mērķi, ātrums, izsekošana, virtuāla šautuve | plānots | – | – | – | – | – | – | – | – | Pēc 1.0 (L18, 30.12.) |
 
 ## 06. Trases un taktiskie uzdevumi
 
@@ -114,7 +114,7 @@ Kolonnas: U uzbūvēts, A automātiski pārbaudīts (imitācija), T testa vidē,
 | 06-02 | Vairākas kameras individuālajā un vadītāja režīmā, vingrinājumi pa kamerām | izstrādē | – | – | – | – | – | – | – | – | Telefoni un USB kameras; paralēli |
 | 06-03 | Trases ar stacijām, laiks starp tām, «šaut / nešaut» un secība | plānots | – | – | – | – | – | – | – | – | – |
 | 06-04 | Vairākām kamerām der gan telefoni, gan USB kameras | gaida aprobāciju | 0.64.0 | r9jpnf | jā | jā | jā | – | – | – | USB kameras un telefoni, testa vidē; ar īstu aprīkojumu vēl jāpārbauda |
-| 06-05 | IP kameras (ieplānot, vēlāk) | plānots | – | – | – | – | – | – | – | – | – |
+| 06-05 | IP kameras (ieplānot, vēlāk) | plānots | – | – | – | – | – | – | – | – | Pēc 1.0 (L18, 30.12.) |
 | 06-06 | Līdz 12 mērķiem katrai personai, ar atšķirīgiem stūru kodiem | gaida aprobāciju | 0.62.0 | r9jpnf | jā | jā | jā | – | – | – | Testa vidē 0.61.0; pārbaudīts tikai ar imitāciju |
 | 06-07 | Poga, kas izvēlēto kameru izliek lielajā logā; lielais laukums sadalās pa kamerām un vienā logā var redzēt abus mērķus | gaida aprobāciju | 0.62.0 | r9jpnf | jā | jā | jā | – | – | – | Automātiski pārbaudītas saistītās grupas, ne pilnais komplekts; testa vidē nav |
 | 06-08 | Maināms paneļu platums ar rokturi (kā RouteMaster) | gaida aprobāciju | 0.62.0 | r9jpnf | jā | jā | jā | – | – | – | Automātiski pārbaudītas saistītās grupas, ne pilnais komplekts; testa vidē nav |
@@ -170,7 +170,7 @@ Kolonnas: U uzbūvēts, A automātiski pārbaudīts (imitācija), T testa vidē,
 | ID | Prasība | Statuss | Versija | Zars | U | A | T | Ap | P | Defekti | Turpmāk / piezīme |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 10-01 | Licenču serveris, izmēģinājumi, organizāciju vietas, kodi | plānots | – | – | – | – | – | – | – | – | – |
-| 10-02 | Cenas un licences veids (tavs lēmums) | atlikts | – | – | – | – | – | – | – | – | Vēlāk; izstrādē tagad nav būtiski |
+| 10-02 | Cenas un licences veids (tavs lēmums) | atlikts | – | – | – | – | – | – | – | – | Vajag līdz 1.0 (L16, 30.12.); lēmums pagaidām atlikts (L1) |
 
 ## 11. Testēšana ar īstu aprīkojumu un dzinēja kļūdas
 
@@ -190,7 +190,7 @@ Kolonnas: U uzbūvēts, A automātiski pārbaudīts (imitācija), T testa vidē,
 | ID | Prasība | Statuss | Versija | Zars | U | A | T | Ap | P | Defekti | Turpmāk / piezīme |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 12-01 | Privāts repozitorijs un domēns dryray.lv (pieejamība jāpārbauda) | plānots | – | – | – | – | – | – | – | – | – |
-| 12-02 | Juridiskā persona, rekvizīti un juridiskā pārbaude | atlikts | – | – | – | – | – | – | – | – | Vēlāk |
+| 12-02 | Juridiskā persona, rekvizīti un juridiskā pārbaude | atlikts | – | – | – | – | – | – | – | – | Vajag līdz 1.0 (L16, 30.12.); lēmums pagaidām atlikts (L1) |
 | 12-03 | Sākumlapa, privātuma politika, pārdošanas noteikumi | plānots | – | – | – | – | – | – | – | – | – |
 
 ## 13. Sensoru mērķi

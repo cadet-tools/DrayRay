@@ -30,17 +30,18 @@ Pilns saraksts ir [AGENTS.md](../../AGENTS.md). Papildus:
 | Izglītība | spēļu sadaļa ir arhīvā un netiek atjaunota; vēsturiskajās versijās saglabāta |
 | Komandas un apmācība | šautuves komandu materiāla formulējumus un secību nepārstāsta; kļūdu analīzē nosauc kļūdu un ieteikumu, rādot tikai iespējamos cēloņus |
 | Balss komandas, spoguļošana | balss komandas ieviesīs (28.12., aizstāj agrāko „atlikts”); spoguļošana ieviesta |
-| Darbs bez interneta | nav steidzams |
+| Darbs bez interneta | nav steidzams; pēc tiešsaistes funkcijām, bet līdz 1.0 ([vieta plānā](PLANS_1_0.md#darba-bez-interneta-vieta-10-plānā), 30.12.) |
 | Vairākas kameras, pozīcijas | līdz 12 mērķiem personai, telefoni un USB, vēlāk IP; līdz 8 pozīcijām (29.12.) |
 | Aprobācija | tikai DRYRAY CONTROL (29.12.) |
 | Testu apjoms | pilnie testi nopietnām izmaiņām un publiskajai videi; sīki labojumi ar `[sikums]` (28.12.) |
-| DRYRAY 1.0 | līdz 1.0 jāizpilda sākotnējais 13 posmu plāns (30.12.) |
+| DRYRAY 1.0 | līdz 1.0 jāizpilda viss sākotnējais 13 posmu plāns, ieskaitot vajadzīgās praktiskās pārbaudes; NA17–NA23, citas projektora spēles un IP kameras pēc 1.0 (30.12., CONTROL L16–L18) |
+| Rezerves kopija | Jāņa datorā vai ārējā diskā, bez maksas pakalpojumiem (30.12., CONTROL L19) |
 | Izstrādātāji | nākamo aģentu katram darbam izvēlas Jānis |
 | Pārņemšana | universāla: jebkurš autorizēts AI, konts vai cilvēks, arī iepriekšējais pēc atgriešanās; viena uzskaites sistēma; Outland ir tikai pašlaik paredzētais (30.12.) |
 
-## Zināmās pretrunas, kurās vajag Jāņa lēmumu
+## Novērstās pretrunas
 
-1. un 2. jautājums ir CONTROL lēmumos L16 un L17 (saistītais L18); atbildi pieraksta tur. 3. pretruna novērsta 30.12. AGENTS.md tekstā.
+Visas trīs novērstas 30.12.2026.: 1. un 2. ar Jāņa lēmumiem L16–L18 (ieteikumi pieņemti), 3. AGENTS.md tekstā. Atvērtu pretrunu šajā sarakstā nav.
 
 1. **Kas ir 1.0.** 30.12.: izpildīts 13 posmu plāns. Agrāk dokumentos: 1.0.0 pēc izturētām fiziskajām pārbaudēm; posmi 01–09 kā pirmā pārdodamā versija. Jautājums: vai 1.0 prasa arī visu 10.–13. posmu (licences un maksa, testēšana, publicēšana, sensori) un fiziskās pārbaudes? Ieteikums: jā, abus.
 2. **13. posms (sensori)** ir 13 posmu plānā, bet sensoru un trigeru idejas NA17–NA23 nav apstiprinātas. Jautājums: vai 1.0 pietiek ar 13. posma uzdevumā rakstīto? Ieteikums: jā, NA idejas neskaitīt.

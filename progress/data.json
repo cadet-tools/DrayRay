@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T21:50:00Z",
+ "updated": "2026-12-30T21:50:01Z",
  "versions": {
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
@@ -15,7 +15,7 @@
  ],
  "ask": [
   "Aprobē testa versiju 0.74.0 CONTROL panelī: 83 pārbaudes soļi, 4 darbojas, 7 vairs neattiecas, 72 vēl nav pārbaudīti (versijas 0.55.0 līdz 0.74.0)",
-  "Atbildi uz lēmumiem L16–L19 (1.0 apjoms un rezerves kopija)",
+  "Izveido pirmo rezerves kopiju savā datorā vai ārējā diskā (kārtība: docs/SAKT_SEIT.md, 8. sadaļa)",
   "Fiziskie testi: notiek; vēl jāpārbauda ar global shutter kameru un IR lāzeru (arī projektors)."
  ],
  "next": [
@@ -1088,7 +1088,7 @@
      "s": "later",
      "t": "Darbs bez interneta (03.f), QR abos virzienos",
      "d": "12-28",
-     "n": "Nepabeigts atsevišķā zarā; pēc pārējiem zariem",
+     "n": "1.0 daļa, bet pēc tiešsaistes funkcijām; nav steidzams (L18, 30.12.). Nepabeigts atsevišķā zarā; pēc pārējiem zariem",
      "id": "03-14",
      "st": "later",
      "facts": {},
@@ -1415,7 +1415,8 @@
        "2026-12-28T14:40:44Z",
        "planned"
       ]
-     ]
+     ],
+     "n": "Pēc 1.0 (L18, 30.12.)"
     }
    ],
    "link": "https://github.com/cadet-tools/drayray/blob/claude/project-thread-r9jpnf/docs/uzdevumi/05_vingrinajumi_duelji.md"
@@ -1520,7 +1521,8 @@
        "2026-12-28T14:40:44Z",
        "planned"
       ]
-     ]
+     ],
+     "n": "Pēc 1.0 (L18, 30.12.)"
     },
     {
      "s": "test",
@@ -2394,7 +2396,7 @@
      "s": "later",
      "t": "Cenas un licences veids (tavs lēmums)",
      "d": "12-23",
-     "n": "Vēlāk; izstrādē tagad nav būtiski",
+     "n": "Vajag līdz 1.0 (L16, 30.12.); lēmums pagaidām atlikts (L1)",
      "id": "10-02",
      "st": "later",
      "facts": {},
@@ -2573,7 +2575,7 @@
      "s": "later",
      "t": "Juridiskā persona, rekvizīti un juridiskā pārbaude",
      "d": "12-23",
-     "n": "Vēlāk",
+     "n": "Vajag līdz 1.0 (L16, 30.12.); lēmums pagaidām atlikts (L1)",
      "id": "12-02",
      "st": "later",
      "facts": {},
@@ -3566,6 +3568,10 @@
  "log": [
   [
    "2026-12-30",
+   "Jānis atbildēja uz L16–L19 (1.0 apjoms, rezerves kopija); dokumentu zars bpo023 atjaunots"
+  ],
+  [
+   "2026-12-30",
    "Pārņemšanas pārbaude P14 un audits A01–A09: AP-12 dubultais ID atdalīts kā AP-83, 0.73.0 punkti slēgti kā neattiecināmi, 27 defektiem pievienotas saites, 15 versijām izlabots commit, pievienoti lēmumi L16–L19 un prasība K-19"
   ],
   [
@@ -3746,11 +3752,7 @@
   ]
  ],
  "decide": [
-  "Atlikts: Cenas, licences veids, juridiskā persona un rekvizīti",
-  "Vai DRYRAY 1.0 prasa arī 10.–13. posmu pilnā apjomā un izturētas fiziskās pārbaudes?",
-  "Vai 1.0 pietiek ar 13. posma uzdevumā rakstīto, bez NA17–NA23?",
-  "Vai pēc 1.0 atstāt citas projektora spēles (05-08) un IP kameras (06-05), bet darbu bez interneta (03-14) iekļaut 1.0?",
-  "Kur glabāt neatkarīgu rezerves kopiju abiem repozitorijiem?"
+  "Atlikts: Cenas, licences veids, juridiskā persona un rekvizīti"
  ],
  "queue": [],
  "deploy": [
@@ -3908,14 +3910,14 @@
    "goal": "Jebkurš autorizēts izstrādātājs var turpināt bez iepriekšējām sarunām",
    "phase": "K",
    "agent": "Claude",
-   "branch": "claude/project-thread-2y0p9r",
+   "branch": "claude/project-thread-bpo023",
    "pr": "",
    "ver": "–",
    "started": "2026-12-30",
-   "last": "2026-12-30T21:50:00Z",
+   "last": "2026-12-30T21:50:01Z",
    "status": "doing",
-   "blockers": "A01–A06, A08, A09 datos un dokumentos izdarīti (A05 daļēji); gaida lēmumus L16–L19 un testa vides un CONTROL apskati aiz frāzes (P14)",
-   "resume": "https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-2y0p9r/docs/nodosana/STATUSS.md",
+   "blockers": "A01–A09 izdarīti; 23 defektu saites ar aprobācijas soļiem turpina W18. P14: testa vide un CONTROL aiz frāzes nav apskatīti",
+   "resume": "https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-bpo023/docs/nodosana/STATUSS.md",
    "items": []
   },
   {
@@ -4380,8 +4382,8 @@
    "impact": "1.0 apjoms",
    "blocking": false,
    "later": false,
-   "answer": "",
-   "date": ""
+   "answer": "Jā: līdz 1.0 jāizpilda viss sākotnējais 13 posmu plāns, ieskaitot vajadzīgās praktiskās pārbaudes",
+   "date": "2026-12-30"
   },
   {
    "id": "L17",
@@ -4391,8 +4393,8 @@
    "impact": "1.0 apjoms",
    "blocking": false,
    "later": false,
-   "answer": "",
-   "date": ""
+   "answer": "NA17–NA23 paliek pēc 1.0, ja tās nav sākotnējā 13 posmu plāna obligātās prasības. Pārbaudīts pret plānu un 13. posma uzdevumu: nav; obligāts paliek 13-01",
+   "date": "2026-12-30"
   },
   {
    "id": "L18",
@@ -4402,8 +4404,8 @@
    "impact": "1.0 apjoms",
    "blocking": false,
    "later": false,
-   "answer": "",
-   "date": ""
+   "answer": "Citas projektora spēles (05-08) un IP kameras (06-05) paliek pēc 1.0. Bezsaistes vietu 1.0 plānā precizēt, nemainot iepriekšējos lēmumus: 03-14 ir 1.0, bet pēc tiešsaistes funkcijām",
+   "date": "2026-12-30"
   },
   {
    "id": "L19",
@@ -4413,8 +4415,8 @@
    "impact": "Datu drošība",
    "blocking": false,
    "later": false,
-   "answer": "",
-   "date": ""
+   "answer": "Jānis glabās kopijas savā datorā vai ārējā diskā pēc sagatavotas kārtības (docs/SAKT_SEIT.md, 8. sadaļa); jaunus maksas pakalpojumus neveido",
+   "date": "2026-12-30"
   }
  ],
  "approvals": [
@@ -7633,7 +7635,8 @@
   "2026-12-30T17:40:00Z#062851",
   "2026-12-30T17:50:00Z#2a3213",
   "2026-12-30T21:20:00Z#e8c239",
-  "2026-12-30T21:50:00Z#66d69c"
+  "2026-12-30T21:50:00Z#66d69c",
+  "2026-12-30T21:50:01Z#5ac1b9"
  ],
  "notes": [
   {
