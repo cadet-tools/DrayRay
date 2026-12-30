@@ -1,6 +1,6 @@
 // Trīspusēja data.json apvienošana: divu aģentu paralēlas izmaiņas saglabā abas; ja abi mainījuši vienu un to pašu
 // lauku atšķirīgi, tas ir konflikts un nekas netiek pārrakstīts klusi.
-const KEYS = { phases: 'k', items: 'id', decisions: 'id', approvals: 'id', checks: 'id', notes: 'id', bugs: 'id', deploy: 'id', work: 'id', releases: 'v', restore: 'ref' };
+const KEYS = { phases: 'k', items: 'id', decisions: 'id', approvals: 'id', checks: 'id', notes: 'id', bugs: 'id', deploy: 'id', work: 'id', releases: 'v', restore: 'ref', modules: 'id', steps: 'id' };
 // Atvasinātie un tehniskie lauki, ko pārbaude raksta pati.
 const DERIVED = ['updated', 'lineage', 's', 'p', 'decide', 'queue'];
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);

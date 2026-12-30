@@ -9,7 +9,7 @@ const { merge3 } = require('./merge.js');
 const DEPLOY = { ready: 'Gatavs izvietošanai', checks: 'Gaida pārbaudes', permission: 'Gaida Jāņa atļauju', merge: 'Gaida citu apvienošanu', deploying: 'Notiek izvietošana', failed: 'Izvietošana neizdevās' };
 const RESULT = { none: 'Nav pārbaudīts', ok: 'Pārbaudīts — darbojas', fail: 'Pārbaudīts — nedarbojas', unclear: 'Neskaidri definēts uzdevums', again: 'Jāpārbauda atkārtoti', na: 'Nav attiecināms' };
 const NOTE = { done: 'izdarīts', open: 'vēl nav izdarīts', unknown: 'nav zināms' };
-const LISTS = { notes: 'id', decisions: 'id', approvals: 'id', bugs: 'id', deploy: 'id', work: 'id', releases: 'v', restore: 'ref' };
+const LISTS = { notes: 'id', decisions: 'id', approvals: 'id', bugs: 'id', deploy: 'id', work: 'id', releases: 'v', restore: 'ref', modules: 'id', steps: 'id' };
 const gh = 'https://github.com/cadet-tools/DrayRay';
 
 function validate(data, previous) {
@@ -42,6 +42,17 @@ function validate(data, previous) {
   }
   // Piezīme no sarunas: «izdarīts» tikai ar pierādījumu.
   for (const n of data.notes) if (!NOTE[n.st] || !n.t || (n.st === 'done' && !n.e)) bad.push(`${n.id}: piezīmei vajag tekstu, stāvokli un pierādījumu`);
+  // Soļu apraksti (ko darīt, kam jānotiek) testa vides aprobācijas režīmam. Rezultāti paliek approvals[] un privātajā glabātuvē.
+  const checks = new Set(data.approvals.flatMap((a) => a.checks.filter((c) => c.result !== 'na').map((c) => c.id))), steps = new Set(data.steps.map((s) => s.id));
+  for (const s of data.steps) {
+    if (!data.modules.some((m) => m.id === s.m)) bad.push(`${s.id}: nav moduļa ${s.m}`);
+    if (!checks.has(s.id)) bad.push(`${s.id}: solis nav nevienā aprobācijā (approvals[].checks)`);
+    for (const k of ['t', 'en', 'todo', 'todoEn', 'expect', 'expectEn']) if (!s[k]) bad.push(`${s.id}: trūkst ${k}`);
+    for (const x of s.req || []) if (!ids.has(x)) bad.push(`${s.id}: nav prasības ${x}`);
+    if (!Array.isArray(s.at) || !s.at.length || !Array.isArray(s.req) || !s.req.length) bad.push(`${s.id}: trūkst sadaļas vai prasības`);
+    for (const x of s.tech || []) if (!['see', 'pass'].includes(x.k) || !x.css || !x.t || !x.en) bad.push(`${s.id}: nepilnīgs tehniskais kritērijs`);
+  }
+  for (const x of checks) if (!steps.has(x)) bad.push(`${x}: aprobācijas punktam nav soļa apraksta (steps[])`);
   for (const w of data.work) for (const x of w.items || []) if (!ids.has(x)) bad.push(`${w.id}: nav punkta ${x}`);
   for (const b of data.bugs) if (!ST[b.st] || !b.orig) bad.push(`${b.id}: trūkst statusa vai sākotnējā teksta`);
   for (const q of data.deploy) if (!DEPLOY[q.state]) bad.push(`${q.id}: nezināms rindas stāvoklis ${q.state}`);
