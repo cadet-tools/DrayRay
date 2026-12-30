@@ -12,6 +12,10 @@ Divas acu attēlu virknes pārslēdz kopā. Trīs kļūdu jautājumu vietā vien
 
 | Datums | Lēmums | Pamatojums | Kas pieņēma |
 |---|---|---|---|
+| 2026-12-30 | Aprobācija notiek esošajā testa vidē: slēdzis „Aprobācija” augšējā joslā datorā, planšetē un telefonā, sakļaujams panelis, lietošana un aprobācija vienlaikus; viena datu uzskaite ar CONTROL privātajā repozitorijā; testa frāze viena nedod tiesības mainīt rezultātus; publiskajā vidē slēdža nav; jaunas vides neveido | CONTROL L20, K-19 | Jānis |
+| 2026-12-30 | Pēc P16–P25 galvenā prioritāte ir visu gatavo zaru konsolidācija vienā testa versijā; vēsturiskos zarus nedzēst; jaunam zaram vajag mērķi un integrācijas plānu | CONTROL L21, K-20; [zaru karte](nodosana/ZARI.md) | Jānis |
+| 2026-12-30 | Izstrāde turpinās paralēli aprobācijai neatkarīgajās daļās; rezultāti paliek saistīti ar pārbaudīto versiju; atkārto tikai skartās pārbaudes; aktīvu sesiju nepārtrauc bez brīdinājuma | CONTROL L22 | Jānis |
+| 2026-12-30 | Uz esošo publisko vidi stabilas versijas virza pakāpeniski, pēc Jāņa apstiprinājuma un pilnām pārbaudēm | CONTROL L23 | Jānis |
 | 2026-12-30 | DRYRAY 1.0 ir viss sākotnējais 13 posmu plāns ar vajadzīgajām praktiskajām pārbaudēm; NA17–NA23, citas projektora spēles un IP kameras pēc 1.0; darbs bez interneta līdz 1.0, pēc tiešsaistes funkcijām | [1.0 plāns](nodosana/PLANS_1_0.md); CONTROL L16–L18 | Jānis |
 | 2026-12-30 | Neatkarīgas rezerves kopijas glabā Jāņa datorā vai ārējā diskā; maksas pakalpojumus neveido | [Kārtība](SAKT_SEIT.md#rezerves-kopijas); CONTROL L19 | Jānis |
 | 2026-12-29 | Saglabāt DRYRAY nosaukumu, logotipu un saukli „Taktiskā treniņu sistēma”; drīkst pievienot jaunus moduļus un apakšsistēmas ar saviem nosaukumiem | Esošā un plānotā attīstība saukli atbilst | Jānis |

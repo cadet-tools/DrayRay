@@ -131,6 +131,14 @@ Kad pārbaudes un izvietošana notiek GitHub: [DRYRAY_CLOUDFLARE.md](DRYRAY_CLOU
 
 30.12. vakarā pārbaudīts: Outland konts lasa un raksta abos repozitorijos. Testa vide un CONTROL bez frāzes atbild 401, tāpēc to saturs no Outland konta nav apskatīts. Mākoņa sesijai trīs `*.cadet-latvia.workers.dev` adreses jāatļauj vides tīkla iestatījumos (Outland kontā izdarīts).
 
+### GitHub identitāte (A11)
+
+Pārbaudīts 30.12.2026.: Outland Claude sesija GitHub strādā ar Claude GitHub lietotni **konta `cadet-tools` (repozitoriju īpašnieka) vārdā**. GitHub uz jautājumu „kas esmu” atbild `cadet-tools`, un abos repozitorijos šim kontam ir īpašnieka tiesības. Commit autors ir `Claude`.
+
+- Lietotāju `outland-admin` sesija neizmanto. Neatkarīgajā auditā minētās tiesības (publiskajā lasīt, privātajā nav) attiecas tikai uz cilvēku, kas pieslēdzas ar šo kontu; no sesijas dalībnieku sarakstu nolasīt nevar.
+- Mākoņa sesijai atļauti tikai šie divi repozitoriji. Ierobežojums, kuros zaros drīkst rakstīt, ir darba kārtība, nevis GitHub aizsardzība: `main` nav aizsargāts.
+- Piekļuve ir pietiekama, neko nemaina. Cits konts vai cilvēks strādā ar savu īpašnieka piešķirtu piekļuvi: rakstīšana abos repozitorijos, īpašnieka tiesības nevajag.
+
 **Privātais repozitorijs.** `main`: `aprobacija/<versija>.json` un attēli (raksta CONTROL serveris). Zars `claude/project-thread-bpo023`: `claude-nodosana-2026-12-30/` ar uzdevuma tekstu un projekta kopīgās mapes kopiju. Zars `claude/project-thread-2y0p9r`: tas pats un `aprobacija/agrakie-apstiprinajumi.json` (agrākie apstiprinājumi ar avotiem).
 
 **GitHub Secrets** (vērtības tikai tur un pie Jāņa): `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `TEST_PHRASE`, `APROBACIJA_GITHUB_TOKEN`. Darbplūsmas: `testi.yml` (pārbaudes un izvietošana), `cloudflare.yml`, `control.yml` (panelis), `starpnieks.yml`, `demonstracija.yml`.
