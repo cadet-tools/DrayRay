@@ -8,15 +8,18 @@ const { merge3 } = require('./merge.js');
 
 const DEPLOY = { ready: 'Gatavs izvietošanai', checks: 'Gaida pārbaudes', permission: 'Gaida Jāņa atļauju', merge: 'Gaida citu apvienošanu', deploying: 'Notiek izvietošana', failed: 'Izvietošana neizdevās' };
 const RESULT = { none: 'Nav pārbaudīts', ok: 'Pārbaudīts — darbojas', fail: 'Pārbaudīts — nedarbojas', unclear: 'Neskaidri definēts uzdevums', again: 'Jāpārbauda atkārtoti', na: 'Nav attiecināms' };
+const BRANCH = { active: 'Aktīvie izstrādes zari', waiting: 'Gaida integrāciju', unfinished: 'Nepabeigtie darbi', integrated: 'Jau integrētie', history: 'Vēsturiskie un aizstātie', restore: 'Atjaunošanas punkti' };
 const NOTE = { done: 'izdarīts', open: 'vēl nav izdarīts', unknown: 'nav zināms' };
-const LISTS = { notes: 'id', decisions: 'id', approvals: 'id', bugs: 'id', deploy: 'id', work: 'id', releases: 'v', restore: 'ref' };
+const LISTS = { notes: 'id', decisions: 'id', approvals: 'id', bugs: 'id', deploy: 'id', work: 'id', releases: 'v', restore: 'ref', branches: 'ref' };
 const gh = 'https://github.com/cadet-tools/DrayRay';
 
 function validate(data, previous) {
   const bad = [];
   if (isNaN(Date.parse(data.updated))) bad.push('updated nav datums');
   for (const k of ['ask', 'now', 'next', 'log', 'phases', ...Object.keys(LISTS)]) if (!Array.isArray(data[k])) bad.push('trūkst ' + k);
+  if (!data.integration || !data.backup) bad.push('trūkst integration vai backup');
   if (bad.length) return bad;
+  for (const b of data.branches) if (!BRANCH[b.kind]) bad.push(`${b.ref}: nezināms zara veids ${b.kind}`);
   const items = allItems(data);
   const dupes = (list, what) => { const seen = new Set(); for (const x of list) { if (!x) bad.push(`${what}: trūkst id`); else if (seen.has(x)) bad.push(`${what}: dubults ${x}`); seen.add(x); } };
   dupes(items.map((i) => i.id), 'punkti');
@@ -103,6 +106,9 @@ function markdown(data) {
     ...data.phases.flatMap((p) => list(`${p.k} · ${p.title}`, p.items.map((i) => join(`${i.id} [${ST[i.st][0]}] ${i.t}`, i.agent, i.ver, i.d, i.n, facts(i))))),
     ...list('Versiju vēsture', data.releases.map((r) => join(r.v, r.date, r.summary, r.agent, r.commit && `commit ${r.commit}`, r.pr, `pārbaudes: ${r.checks}`, r.env, `aprobācija: ${r.approbation}`, r.published ? 'publicēta' : 'nav publicēta'))),
     ...list('Atjaunošanas punkti', data.restore.map((r) => join(r.ver, r.date, r.ref, r.commit, r.why, `apstiprināts: ${r.approved}`, `${gh}/tree/${r.ref}`))),
+    ...list('Integrācija: nākamā vienotā testa versija', [`Statuss: ${data.integration.status}`, ...data.integration.order.map((x, n) => `Secība ${n + 1}: ${x}`), ...data.integration.blockers.map((x) => `Šķērslis: ${x}`), ...data.integration.prs.map((p) => `PR ${p.n}: ${p.t}`)]),
+    ...Object.entries(BRANCH).flatMap(([k, name]) => list(`Zari: ${name}`, data.branches.filter((b) => b.kind === k).map((b) => join(b.ref, b.commit, b.date, b.what, b.pr && `PR ${b.pr}`, b.n)))),
+    ...list('Rezerves kopija', [`Instrukcija: ${data.backup.doc}`, `Pēdējā pārbaudītā kopija: ${data.backup.checked}`, `Atjaunošanas pārbaude: ${data.backup.restore}`, `Īpašnieka kopija: ${data.backup.owner}`, `Īpašniekam jāizdara: ${data.backup.todo}`]),
     ...list('Kas noticis', data.log.map(([d, t]) => `${d}: ${t}`))
   ].join('\n');
 }

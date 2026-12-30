@@ -42,6 +42,7 @@ ul.items li{display:grid;grid-template-columns:10em 1fr;gap:4px 12px;padding:9px
 .st{font-size:0.8125rem;font-weight:600}
 @media(max-width:700px){ul.items li{grid-template-columns:minmax(0,1fr);align-content:start}summary{grid-template-columns:2.4em minmax(0,1fr)}.num,.pct{grid-row:auto}.pct{grid-column:2;text-align:left}summary .bar{grid-column:2}}
 .card ul.items{grid-template-columns:minmax(0,1fr)}
+ul.plain{list-style:none;margin:0;padding:0;overflow-wrap:anywhere}ul.plain li{padding:7px 0;margin:0;border-top:1px solid var(--l)}ul.plain li:first-child{border-top:0}
 ul.notes{list-style:none;margin:0;padding:0}ul.notes li{border-top:1px solid var(--l);font-size:0.875rem;overflow-wrap:anywhere}.card h4{margin:12px 0 4px}
 #log li{margin:6px 0}
 nav{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding:8px 0;border-bottom:1px solid var(--l)}
@@ -143,10 +144,12 @@ html[data-theme=light] header.logo img{padding:8px 10px}
 <details class="sec" id="queue-sec" open><summary><h2>Gaida uz testa vidi</h2><b id=n-queue></b></summary><div class="grid" id="queue"></div></details>
 <details class="sec" id="approve-sec"><summary><h2>Aprobācija</h2><b id=n-approve></b></summary><div class="grid" id="approve"></div></details>
 <details class="sec" id="work-sec"><summary><h2>Paralēlie darbi</h2><b id=n-work></b></summary><div class="grid" id="work"></div></details>
+<details class="sec" id="branches-sec"><summary><h2>Zari un integrācija</h2><b id=n-branches></b></summary><div id="branches"></div></details>
 <details class="sec" id="bugs-sec"><summary><h2>Kļūdas</h2><b id=n-bugs></b></summary><div class="grid" id="bugs"></div></details>
 <details class="sec" id="plan-sec" open><summary><h2>Plāns un visas idejas</h2></summary><div class="tools" id="views"><button data-v="phase" aria-pressed="true">Pa posmiem</button><button data-v="date" aria-pressed="false">Pa datumiem</button><button id="all">Atvērt / aizvērt visu</button></div><div id="plan"></div></details>
 <details class="sec" id="releases-sec"><summary><h2>Versiju vēsture un notikumi</h2><b id=n-releases></b></summary><h4>Kas noticis</h4><section class="box"><ul id="log"></ul></section><h4>Versijas</h4><div class="grid" id="releases"></div></details>
 <details class="sec" id="restore-sec"><summary><h2>Atjaunošanas punkti</h2><b id=n-restore></b></summary><p class="mut">Lapa neko automātiski neatjauno.</p><div class="grid" id="restore"></div></details>
+<details class="sec" id="backup-sec"><summary><h2>Rezerves kopija</h2></summary><div class="grid" id="backup"></div></details>
 <details class="sec" id="tests-sec"><summary><h2>Pārbaužu rezultāti</h2><b id=n-tests></b></summary><p><a href="https://github.com/cadet-tools/DrayRay/actions" target="_blank" rel="noopener">Automātisko pārbaužu žurnāls GitHub ↗</a></p><div class="grid" id="tests"></div></details>
 </div>
 <footer><p><img src="cadet-lv.png" alt="CADET.LV" width="338" height="85">DRYRAY</p><p id="foot"></p><p class="build"></p></footer>

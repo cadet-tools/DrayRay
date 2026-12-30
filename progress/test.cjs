@@ -28,7 +28,7 @@ assert(changed.phases.every((p) => p.items.every((i) => i.s === ST[i.st][2])));
 assert(Array.isArray(changed.decide) && Array.isArray(changed.queue));
 // PROGRESS.md satur visu, ko rāda lapa.
 const md = markdown(data);
-for (const x of [...allItems(data).map((i) => i.t), ...data.bugs.map((b) => b.orig), ...data.work.map((w) => w.name), ...data.releases.map((r) => r.v), ...data.restore.map((r) => r.ref), ...data.decisions.map((d) => d.q)]) assert(md.includes(x), 'PROGRESS.md trūkst: ' + x);
+for (const x of [...allItems(data).map((i) => i.t), ...data.bugs.map((b) => b.orig), ...data.work.map((w) => w.name), ...data.releases.map((r) => r.v), ...data.restore.map((r) => r.ref), ...data.branches.map((b) => b.ref), ...data.integration.order, data.backup.todo, ...data.decisions.map((d) => d.q)]) assert(md.includes(x), 'PROGRESS.md trūkst: ' + x);
 // Divi aģenti paralēli: abu izmaiņas paliek; viena un tā paša lauka atšķirīga maiņa ir konflikts.
 const { merge3 } = require('./merge.js');
 const a = copy(), b = copy();

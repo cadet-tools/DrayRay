@@ -6,6 +6,7 @@ const LIVE = 'https://raw.githubusercontent.com/cadet-tools/drayray/claude/proje
 const GH = 'https://github.com/cadet-tools/DrayRay';
 const DEPLOY = { ready: 'Gatavs izvietošanai', checks: 'Gaida pārbaudes', permission: 'Gaida tavu atļauju', merge: 'Gaida citu apvienošanu', deploying: 'Notiek izvietošana', failed: 'Izvietošana neizdevās' };
 const RESULT = { none: 'Nav pārbaudīts', ok: 'Pārbaudīts — darbojas', fail: 'Pārbaudīts — nedarbojas', unclear: 'Neskaidri definēts uzdevums', again: 'Jāpārbauda atkārtoti', na: 'Nav attiecināms' };
+const BRANCH = { active: 'Aktīvie izstrādes zari', waiting: 'Gaida integrāciju', unfinished: 'Nepabeigtie darbi', integrated: 'Jau integrētie', history: 'Vēsturiskie un aizstātie', restore: 'Atjaunošanas punkti' };
 const OLD = { ask: 'waiting', doing: 'doing', test: 'approval', built: 'built', ok: 'ok', pub: 'pub', todo: 'planned', later: 'later' };
 
 const $ = (id) => document.getElementById(id);
@@ -117,6 +118,15 @@ function sections() {
   const restore = (data.restore || []).filter((r) => match(r, { ver: r.ver }));
   fill('restore', restore.map((r) => card(esc(`${r.ver} · ${when(r.date)}`), [['Zars vai tags', link(r.url, r.ref)], ['Commit', link(`${GH}/commit/${r.commit}`, r.commit)], ['Kāpēc izveidots', esc(r.why)], ['Apstiprināts', esc(r.approved)]])));
 
+  // Zaru karte un integrācijas secība; vecākā datu kopijā šo lauku var nebūt.
+  const g = data.integration, branches = (data.branches || []).filter((b) => match(b, {}));
+  const bullets = (list) => `<ul class="plain">${list.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`;
+  $('n-branches').textContent = branches.length;
+  $('branches').innerHTML = (g ? `<div class="grid">${card('Nākamā vienotā testa versija', [['Statuss', esc(g.status)]])}${card('Integrācijas secība', [], bullets(g.order.map((x, n) => `${n + 1}. ${x}`)))}${card('Integrācijas šķēršļi', [], bullets(g.blockers))}${card('Atvērtie PR', [], `<ul class="plain">${g.prs.map((p) => `<li>${link(`${GH}/pull/${p.n}`, `PR ${p.n}`)}: ${esc(p.t)}</li>`).join('')}</ul>`)}</div>` : '')
+    + Object.entries(BRANCH).map(([k, name]) => [name, branches.filter((b) => b.kind === k)]).filter(([, l]) => l.length).map(([name, l]) => `<h4>${name} (${l.length})</h4><section class="box"><ul class="plain">${l.map((b) => `<li>${branch(b.ref)}<br><small>${[b.commit, when(b.date), b.pr && `PR ${b.pr}`].filter(Boolean).map(esc).join(' · ')}</small><br>${esc([b.what, b.n].filter(Boolean).join('. '))}</li>`).join('')}</ul></section>`).join('') || none;
+  const b = data.backup;
+  $('backup').innerHTML = b ? card('Neatkarīga rezerves kopija', [['Instrukcija', link(b.doc, 'Atvērt')], ['Pēdējā pārbaudītā kopija', esc(b.checked)], ['Atjaunošanas pārbaude', esc(b.restore)], ['Tava kopija', esc(b.owner)], ['Tev jāizdara', esc(b.todo)]]) : none;
+
   for (const k of ['ask', 'now', 'next']) $(k).innerHTML = (data[k] || []).filter((t) => match(t, {})).map((t) => `<li>${esc(t)}</li>`).join('') || '<li class="mut">Pašlaik nekas.</li>';
 }
 
@@ -171,8 +181,8 @@ $('views').onclick = (e) => {
 $('plan').addEventListener('toggle', (e) => { const k = e.target.dataset.k; if (k && !query && !Object.values(filter).some(Boolean)) e.target.open ? open.add(k) : open.delete(k); }, true);
 $('q').oninput = (e) => { query = e.target.value.trim().toLowerCase(); if (data) { sections(); plan(); } };
 // Sākuma ekrāns un sadaļas. Adrese aiz # nosaka, ko rāda; vecās saites uz bloku atver tā sadaļu.
-const VIEWS = { progress: ['Izstrādes progress', 'state', 'plan'], darbi: ['Paralēlie darbi', 'work', 'queue'], aprobacija: ['Aprobācija', 'approve'], defekti: ['Defektu reģistrs', 'bugs'],
-  versijas: ['Versiju pārvaldība', 'releases', 'queue'], lemumi: ['Lēmumi', 'decisions'], parbaudes: ['Pārbaužu rezultāti', 'tests'], atjaunosana: ['Atjaunošanas punkti', 'restore'] };
+const VIEWS = { progress: ['Izstrādes progress', 'state', 'plan'], darbi: ['Paralēlie darbi', 'work', 'branches', 'queue'], aprobacija: ['Aprobācija', 'approve'], defekti: ['Defektu reģistrs', 'bugs'],
+  versijas: ['Versiju pārvaldība', 'releases', 'queue'], lemumi: ['Lēmumi', 'decisions'], parbaudes: ['Pārbaužu rezultāti', 'tests'], atjaunosana: ['Atjaunošanas punkti', 'restore', 'backup'] };
 const SECTIONS = [...new Set(Object.values(VIEWS).flatMap((v) => v.slice(1)))];
 function route() {
   const hash = location.hash.slice(1);
