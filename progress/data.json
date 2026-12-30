@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T23:10:05Z",
+ "updated": "2026-12-30T23:10:06Z",
  "versions": {
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
@@ -14,8 +14,7 @@
  ],
  "ask": [
   "Aprobē testa versiju 0.74.0 CONTROL panelī: 126 pārbaudes soļi, 4 apstiprināti, 6 gaida labojumu, 116 vēl nav pārbaudīti",
-  "Fiziskie testi: notiek; vēl jāpārbauda ar global shutter kameru un IR lāzeru (arī projektors).",
-  "GitHub pievieno secret APROBACIJA_PHRASE (sava frāze aprobācijas saglabāšanai, vismaz 12 zīmes, ne testa vides frāze)"
+  "Fiziskie testi: notiek; vēl jāpārbauda ar global shutter kameru un IR lāzeru (arī projektors)."
  ],
  "next": [
   "Integrētais aprobācijas režīms P16–P25: vispirms makets",
@@ -3089,7 +3088,7 @@
       "auto": true
      },
      "agent": "Claude",
-     "n": "30.12.: uzbūvēts zarā fyarxz, pārbaudīts ar imitāciju. Nav testa vidē; vajag īpašnieka frāzi (APROBACIJA_PHRASE) un atļauju izvietot",
+     "n": "30.12.: panelis atsevišķā pārlūka logā (divi monitori, telefonā otra cilne), DRYRAY ekrānā tikai slēdzis; abu logu sinhronizācija pārbaudīta ar imitāciju. Izvietošana testa vidē atļauta",
      "history": [
       [
        "2026-12-30T21:20:00Z",
@@ -3599,6 +3598,10 @@
  "log": [
   [
    "2026-12-30",
+   "P16–P25 precizējums: aprobācijas panelis atsevišķā logā un darbs ar diviem monitoriem; CONTROL 1.6.0 izvietots"
+  ],
+  [
+   "2026-12-30",
    "Izveidota atsevišķa mākoņvide «DRYRAY» visiem jaunajiem darba pavedieniem (docs/SAKT_SEIT.md, 7. sadaļa); pārbaude tajā vēl jāveic"
   ],
   [
@@ -3971,8 +3974,8 @@
    "started": "2026-12-30",
    "last": "2026-12-30",
    "status": "doing",
-   "blockers": "Gaida APROBACIJA_PHRASE un atļauju izvietot",
-   "resume": "docs/makets/aprobacijas-rezims/README.md: uzbūvēts; atlikusi izvietošana un pārbaude ar īstu telefonu",
+   "blockers": "Nav",
+   "resume": "docs/makets/aprobacijas-rezims/README.md: uzbūvēts; izvieto testa vidē (PR 34), tad pārbauda tiešsaistē, ar īstu telefonu un diviem monitoriem",
    "items": [
     "K-19"
    ]
@@ -8203,7 +8206,8 @@
   "2026-12-30T23:10:02Z#2aef85",
   "2026-12-30T23:10:03Z#9619f6",
   "2026-12-30T23:10:04Z#c711af",
-  "2026-12-30T23:10:05Z#475478"
+  "2026-12-30T23:10:05Z#475478",
+  "2026-12-30T23:10:06Z#851445"
  ],
  "notes": [
   {

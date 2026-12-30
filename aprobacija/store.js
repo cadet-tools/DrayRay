@@ -34,13 +34,16 @@ export async function load() {
   await queue().catch(() => {});
 }
 const keep = () => set('data', { docs: state.docs, bugs: state.bugs, archive: state.archive, at: state.at }).catch(() => {});
+let signs = 0;
 export async function who() {
-  try { const r = await call('es'); state.owner = r.owner; state.ready = r.ready; } catch { if (state.owner === null) state.owner = undefined; }
+  // Ja pa to laiku pieslēdzās, novēlota atbilde „nav pieslēdzies” to neatceļ.
+  const at = signs;
+  try { const r = await call('es'); if (at !== signs) return state.owner; state.owner = r.owner; state.ready = r.ready; } catch { if (state.owner === null) state.owner = undefined; }
   return state.owner;
 }
 export async function login(phrase) {
   try { await call('ieeja', { phrase }); } catch (e) { return { 403: 'in.wrong', 429: 'in.wait', 503: 'in.none' }[e.status] || 'in.net'; }
-  state.owner = true;
+  signs++; state.owner = true;
   return '';
 }
 export async function logout() { try { await call('iziet', {}); } catch { return false; } state.owner = false; return true; }
@@ -59,8 +62,10 @@ export async function add(kind, body) {
   const q = { kind, body, at: new Date().toISOString() };
   state.status = 'now'; changed();
   try { await tx('outbox', 'readwrite', (s) => { s.add(q); }); } catch { mem.push({ ...q, n: -1 - mem.length - Date.now() }); }
-  await queue(); changed(); send();
+  await queue(); changed(); await send();
 }
+// Logu aizverot, uz atbildi vairs negaida; ja neizdodas, trūkst tikai atzīmes, ka sesija pabeigta.
+export const last = (body) => { try { fetch(`${API}dati`, { method: 'POST', keepalive: true, headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }).catch(() => {}); } catch { /* aizveras */ } };
 // Rezultāts, ko redz uzreiz: serverī saglabātais un virsū vēl nenosūtītais.
 export function view() {
   if (!state.queue.length) return { docs: state.docs, bugs: state.bugs, archive: state.archive };
@@ -119,6 +124,11 @@ export async function send() {
   // Divās cilnēs vienlaikus sūta tikai viena.
   try { await (navigator.locks ? navigator.locks.request(DB, work) : work()); } catch { state.status = 'error'; } finally { busy = false; await queue().catch(() => {}); changed(); }
   if (state.status === 'ok' && state.queue.length) send();
+}
+// Pirms loga aizvēršanas: gaida, līdz viss nosūtīts, bet ne ilgāk par norādīto laiku.
+export async function settle(ms) {
+  const end = Date.now() + ms;
+  while (Date.now() < end && (busy || state.queue.length) && ['ok', 'now'].includes(state.status)) await new Promise((r) => setTimeout(r, 60));
 }
 export async function resolve(n, mine) {
   const q = state.queue.find((x) => x.n === n);

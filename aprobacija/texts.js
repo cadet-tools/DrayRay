@@ -1,7 +1,8 @@
 // Paneļa teksti: [latviski, angliski]. {0}, {1} aizvieto ar vērtībām.
 export const T = {
   name: ['Aprobācija', 'Approval'], on: ['Aprobācija ieslēgta', 'Approval is on'], off: ['Izslēgt aprobāciju', 'Turn approval off'],
-  hide: ['Sakļaut', 'Collapse'], show: ['Atvērt', 'Open'],
+  show: ['Atvērt', 'Open'], hide: ['Aizvērt', 'Close'], toApp: ['Uz DRYRAY', 'To DRYRAY'], noApp: ['DRYRAY logs nav atvērts. Programmas notikumus panelis tagad nesaņem.', 'The DRYRAY window is not open. The panel receives no app events now.'], 'noApp.go': ['Atvērt DRYRAY', 'Open DRYRAY'],
+  'off.title': ['Aprobācija pārtraukta', 'Approval paused'], 'off.text': ['Vieta un iesāktais ir saglabāti. Šo logu vari aizvērt.', 'Your place and unfinished work are saved. You can close this window.'], 'off.on': ['Turpināt aprobāciju', 'Continue approval'],
   'save.ok': ['Saglabāts', 'Saved'], 'save.now': ['Saglabā', 'Saving'], 'save.wait': ['Gaida sinhronizāciju ({0})', 'Waiting to sync ({0})'], 'save.error': ['Saglabāšanas kļūda', 'Saving error'], 'save.conflict': ['Jāizvēlas ieraksts', 'Choose a record'],
   'save.waitWhy': ['Nav savienojuma. Ieraksti glabājas šajā ierīcē un nosūtīsies paši.', 'No connection. Records are kept on this device and will be sent automatically.'],
   'save.errorWhy': ['Serveris ierakstu nepieņēma. Tas glabājas šajā ierīcē.', 'The server did not accept the record. It is kept on this device.'],

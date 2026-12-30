@@ -1,12 +1,10 @@
-/* Aprobācijas panelis. Krāsas, fonti un pogas nāk no app.css; programmas stilus šis fails neietekmē (programma ir savā rāmī). */
+/* Aprobācijas panelis savā logā. Krāsas, fonti un pogas nāk no app.css; programmas logā šis fails netiek ielādēts. */
 html,body{height:100%;overflow:hidden}
 body{display:flex;height:100dvh;font-size:15px}
-#apRest{display:none}
-#apFrame{flex:1;min-width:0;height:100%;border:0;background:var(--bg)}
-#apPanel{flex:none;width:clamp(320px,26vw,440px);display:flex;flex-direction:column;min-height:0;background:var(--surface);border-left:3px solid var(--brand)}
+#apPanel{flex:1;min-width:0;width:100%;max-width:1200px;margin:0 auto;padding:0;display:flex;flex-direction:column;min-height:0;background:var(--surface);border-top:3px solid var(--brand)}
 [hidden]{display:none!important}
-#apPanel button,#apPage button{--btn-h:38px;min-height:38px;padding-inline:10px;font-size:14px}
-#apPanel ul,#apPage ul{margin:0;padding:0;list-style:none}
+#apPanel button{--btn-h:38px;min-height:38px;padding-inline:10px;font-size:14px}
+#apPanel ul{margin:0;padding:0;list-style:none}
 progress{display:block;width:100%;height:5px;border:0;appearance:none;background:var(--line)}
 progress::-webkit-progress-bar{background:var(--line)}progress::-webkit-progress-value{background:var(--go)}progress::-moz-progress-bar{background:var(--go)}
 progress.plain::-webkit-progress-value{background:var(--muted)}progress.plain::-moz-progress-bar{background:var(--muted)}
@@ -64,16 +62,7 @@ progress.plain::-webkit-progress-value{background:var(--muted)}progress.plain::-
 .ap-note{flex:none;margin:10px 16px 0;padding:10px 12px;background:var(--surface-2);border-left:3px solid var(--warn);font-size:14px;overflow-wrap:anywhere}
 .ap-note.bad{border-color:var(--bad)}.ap-note>div{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .ap-note:has(>button){display:flex;align-items:center;gap:8px}.ap-note:has(>button) p{flex:1}
-/* Sakļauts panelis: šaura josla malā. */
-@media (min-width:701px){
-  .ap-shut #apPanel{width:52px;align-items:center}
-  .ap-shut #apPanel>:not(.ap-bar){display:none}
-  .ap-shut .ap-bar{flex-direction:column-reverse;justify-content:flex-end;height:100%;padding:10px 0;border:0;gap:10px}
-  .ap-shut .ap-bar>div{flex:none;writing-mode:vertical-rl;max-height:60vh}
-  .ap-shut .ap-bar [data-act=shut]{writing-mode:vertical-rl;padding:12px 6px;height:auto;min-height:90px}
-}
-/* Pārskats aizsedz programmu; programma turpina darboties. */
-#apPage{position:fixed;inset:0 clamp(320px,26vw,440px) 0 0;overflow:auto;padding:20px clamp(16px,2.6vw,40px) 32px;background:var(--bg)}
+/* Pārskats: šaurā logā viena sleja, platā vai otrā monitorā divas. */
 .ap-headrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:18px}.ap-headrow h1{flex:1 1 280px;font-size:26px}
 .ap-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 28px}
 .ap-sum p{margin-bottom:6px}.ap-sum b{font:500 26px/1.2 var(--display);margin-right:4px}.ap-sum small{display:block;margin-top:5px;color:var(--muted);font-size:13px}
@@ -86,20 +75,10 @@ progress.plain::-webkit-progress-value{background:var(--muted)}progress.plain::-
 #zimet{width:min(1100px,100vw - 16px);max-width:none;max-height:calc(100dvh - 16px);padding:10px;background:var(--surface);color:var(--ink);border:1px solid var(--line-2)}
 #zimet::backdrop{background:rgba(0,0,0,.75)}#zimet .bar2{display:flex;flex-wrap:wrap;gap:6px}#zimet [aria-pressed=true]{--fill:var(--ink);--edge:var(--ink);color:var(--bg)}#zimet input{flex:1 1 12em;background:var(--bg);border:1px solid var(--line-2);padding:0 10px}
 #zimet canvas{display:block;margin:6px auto 0;max-width:100%;max-height:65dvh;touch-action:none;cursor:crosshair}
-@media (max-width:1100px){.ap-cols,.ap-pair{grid-template-columns:minmax(0,1fr)}}
-/* Telefons: josla apakšā; atvērts panelis paceļas virs programmas, neko tajā nepārbīdot. */
-@media (max-width:700px){
-  #apFrame{position:absolute;inset:0;width:100%;height:100%}
-  .ap-on #apFrame{height:calc(100% - 60px - env(safe-area-inset-bottom))}
-  #apPanel{position:fixed;inset:auto 0 0;width:auto;height:min(76dvh,640px);border-left:0;border-top:3px solid var(--brand);box-shadow:0 -16px 44px rgba(0,0,0,.65);z-index:3}
-  .ap-shut #apPanel{height:auto;box-shadow:none;padding-bottom:env(safe-area-inset-bottom)}
-  .ap-shut #apPanel>:not(.ap-bar){display:none}
-  .ap-bar{min-height:57px;padding:0 8px 0 14px}
-  .ap-shut .ap-bar b{font:600 15px/1.3 var(--text);letter-spacing:0;text-transform:none}
-  #apPanel button,#apPage button{--btn-h:44px;min-height:44px}
-  #apPanel .icon{width:44px}
+@media (max-width:900px){.ap-sum,.ap-cols,.ap-pair{grid-template-columns:minmax(0,1fr)}}
+/* Telefons: atsevišķa cilne visā ekrānā; pogas pirksta izmērā. */
+@media (max-width:700px),(pointer:coarse){
+  #apPanel button{--btn-h:44px;min-height:44px}
   .ap-tabs{padding:8px 12px 0}.ap-module{padding:8px 12px 0}.ap-step{padding:8px 14px 14px}.ap-acts{padding:8px 12px max(8px,env(safe-area-inset-bottom))}.ap-note{margin-inline:12px}
-  #apPage{inset:0 0 calc(60px + env(safe-area-inset-bottom));padding:14px 14px 24px;z-index:2}
-  .ap-sum{grid-template-columns:minmax(0,1fr)}
-  .ap-list progress{width:56px}
 }
+@media (max-width:700px){.ap-list progress{width:56px}.ap-headrow h1{font-size:22px}}

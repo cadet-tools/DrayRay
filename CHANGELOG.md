@@ -4,7 +4,7 @@ Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](
 
 ## Testa vide, 30.12.2026. (programmas versija nemainās)
 
-- Testa vides augšējā joslā slēdzis „Aprobācija”: panelis ar soļiem, rezultātu, komentāriem, attēliem, problēmu ziņošanu un progresu. Programma un publiskā vide nav mainīta. Apraksts: [aprobācijas režīms](docs/makets/aprobacijas-rezims/README.md).
+- Testa vides augšējā joslā slēdzis „Aprobācija”: atsevišķā pārlūka logā atveras panelis ar soļiem, rezultātu, komentāriem, attēliem, problēmu ziņošanu un progresu. Programma un publiskā vide nav mainīta. Apraksts: [aprobācijas režīms](docs/makets/aprobacijas-rezims/README.md).
 
 ## [0.74.0] – 2026-12-29
 

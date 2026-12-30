@@ -1,6 +1,6 @@
 # Funkcionalitātes un prasību reģistrs
 
-Ģenerēts ar [registri.py](registri.py) no CONTROL datiem (`progress/data.json`, 2026-12-30T23:10:04Z) un [CHANGELOG](../../CHANGELOG.md). Identifikatori ir tie paši, kas CONTROL panelī. Jāņa sākotnējie formulējumi un papildinājumu vēsture: [prasību reģistrs](../DRYRAY_PLANS.md#jāņa-prasību-reģistrs) un [uzdevumi](../uzdevumi/).
+Ģenerēts ar [registri.py](registri.py) no CONTROL datiem (`progress/data.json`, 2026-12-30T23:10:06Z) un [CHANGELOG](../../CHANGELOG.md). Identifikatori ir tie paši, kas CONTROL panelī. Jāņa sākotnējie formulējumi un papildinājumu vēsture: [prasību reģistrs](../DRYRAY_PLANS.md#jāņa-prasību-reģistrs) un [uzdevumi](../uzdevumi/).
 
 Kolonnas: U uzbūvēts, A automātiski pārbaudīts (imitācija), T testa vidē, Ap Jāņa praktiski apstiprināts, P publicēts.
 
@@ -221,7 +221,7 @@ Kolonnas: U uzbūvēts, A automātiski pārbaudīts (imitācija), T testa vidē,
 | K-16 | DRYRAY CONTROL: tumšā, gaišā un sistēmas tēma, palielināms teksts un pieejamības iestatījumi visās sadaļās | gaida aprobāciju | CONTROL 1.2.0 | v2vjrk | jā | jā | n/a | – | n/a | – | Tavs uzdevums 29.12. naktī. Publisko un testa rīku neaiztikt |
 | K-17 | DRYRAY CONTROL aprobācijā pievienot bildes un uz tām norādīt kļūdas | gaida aprobāciju | CONTROL 1.3.0 | v2vjrk | jā | jā | n/a | – | n/a | – | Bultiņa, rāmis, aplis, teksts; gaida tavu pārbaudi |
 | K-18 | DRYRAY CONTROL aprobācijā sadaļa «Piezīmes no Claude saziņas»: visas sarunā teiktās piezīmes ar stāvokli un atzīmēšanu | gaida aprobāciju | CONTROL 1.4.0 | v2vjrk | jā | jā | – | – | – | – | – |
-| K-19 | Integrētais aprobācijas režīms testa vidē (P16–P25): slēdzis, ceļvedis pa soļiem, notikumu un kļūdu fiksēšana, komentāri, progress, sinhronizācija ar CONTROL, vēsture | uzbūvēts | – | v2vjrk | jā | jā | – | – | – | – | 30.12.: uzbūvēts zarā fyarxz, pārbaudīts ar imitāciju. Nav testa vidē; vajag īpašnieka frāzi (APROBACIJA_PHRASE) un atļauju izvietot |
+| K-19 | Integrētais aprobācijas režīms testa vidē (P16–P25): slēdzis, ceļvedis pa soļiem, notikumu un kļūdu fiksēšana, komentāri, progress, sinhronizācija ar CONTROL, vēsture | uzbūvēts | – | v2vjrk | jā | jā | – | – | – | – | 30.12.: panelis atsevišķā pārlūka logā (divi monitori, telefonā otra cilne), DRYRAY ekrānā tikai slēdzis; abu logu sinhronizācija pārbaudīta ar imitāciju. Izvietošana testa vidē atļauta |
 | K-20 | Visu izstrādes zaru konsolidācija vienā testa versijā | waiting | – | – | – | – | – | n/a | n/a | – | Pēc P16–P25 (L21). Secība un šķēršļi: «Paralēlie darbi», «Zari un integrācija». Praktiski aprobē pašas funkcijas, nevis apvienošanu |
 
 ## NA. Neapstiprinātas nākotnes idejas
@@ -264,6 +264,7 @@ Katrs CHANGELOG ieraksts ar identifikatoru, no pirmās versijas. Ietver arī lab
 
 | ID | Versija | Ieraksts |
 |---|---|---|
+| V30.12.2026-01 | 30.12.2026 | Testa vides augšējā joslā slēdzis „Aprobācija”: atsevišķā pārlūka logā atveras panelis ar soļiem, rezultātu, komentāriem, attēliem, problēmu ziņošanu un progresu. Programma un publiskā vide nav mainīta. Apraksts: [aprobācijas režīms](../../docs/makets/aprobacijas-rezims/README.md). |
 | V0.74.0-01 | 0.74.0 | Ceļvedis pārbūvēts, lai darbotos interaktīvi: gredzens ap īsto pogu un maza kartīte, kas programmu neaizsedz; pogas spiež pats lietotājs, un ceļvedis iet līdzi. Slaidu logs ir aizstāts. |
 | V0.74.0-02 | 0.74.0 | 13 scenāriji visās 7 tēmās ar „Vadi mani” (telefonā bez vadītāja scenārijiem), lauks „Ko gribi izdarīt?”, „?” poga augšējā joslā, progress un iesāktais solis saglabājas šajā pārlūkā. |
 | V0.73.0-01 | 0.73.0 | Jauns „Ceļvedis” (izvēlnē pirmais): 7 tēmas, kopējais un tēmas progress šajā pārlūkā. „Pirmā iepazīšanās” atver 5 vietas programmā un izceļ elementu; var turpināt, atkārtot un aizvērt. Pārējo tēmu soļi ir izstrādē. |

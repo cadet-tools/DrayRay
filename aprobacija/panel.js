@@ -1,52 +1,83 @@
-// Aprobācijas režīms testa vidē: slēdzis programmas augšējā joslā un panelis blakus programmai.
+// Aprobācijas panelis savā pārlūka logā (panelis.html): otrā monitorā, blakus programmai vai telefonā otrā cilnē.
+// Slēdzis un novērošana ir programmas logā (riks.js); abus logus savieno saite.js.
 // Aprēķini: progress/soli.js; soļu apraksti: progress/data.json; glabāšana: store.js; novērošana: watch.js.
 import * as store from './store.js';
 import { t, place, step as text, setLang, en, when } from './texts.js';
-import { watch, device } from './watch.js';
+import { device } from './watch.js';
+import { APP_WINDOW, own, panelis, riks, setPanelis, setRiks, take } from './saite.js';
 
 const LIVE = 'https://raw.githubusercontent.com/cadet-tools/drayray/claude/project-thread-v2vjrk/progress/data.json';
 const $ = (s, from = document) => from.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const narrow = () => matchMedia('(max-width:700px)').matches;
-const frame = $('#apFrame'), known = 'dryray.aprobacija.ierice', dev = device();
+const known = 'aprobacija.ierice', dev = device();
 const script = (src) => new Promise((ok, no) => document.head.append(Object.assign(document.createElement('script'), { src, onload: ok, onerror: no })));
 
 // Paneļa stāvoklis šajā ierīcē. Tas paliek pēc pārlādes, izslēgšanas un pārlūka aizvēršanas.
-const ui = { on: false, open: true, view: 'order', step: '', at: '', drafts: {}, report: null, more: false };
-let data = null, P = null, ver = '', commit = '', section = 'sakums', busy = '', note = null, fresh = null, session = null, unsent = 0, savedAt = 0, prevView = 'order';
+const ui = { view: 'order', step: '', at: '', drafts: {}, report: null, more: false };
+let data = null, P = null, ver = '', commit = '', section = 'sakums', busy = '', note = null, fresh = null, session = null, unsent = 0, savedAt = 0;
 const live = {};      // solis → ko programma konstatēja šajā reizē
 const problems = {};  // automātiski konstatētās kļūdas: paraksts → skaits
 
-const panel = Object.assign(document.createElement('aside'), { id: 'apPanel', hidden: true }), page = Object.assign(document.createElement('main'), { id: 'apPage', hidden: true });
-document.body.append(panel, page);
+const panel = Object.assign(document.createElement('main'), { id: 'apPanel' });
+document.body.append(panel);
 
-const W = watch(frame, {
-  section(s) { section = s; mirror(); if (ui.on) render(); },
-  event(kind) {
-    count(kind);
-    if (kind === 'reload') { note = { text: t('reload') }; render(); }
-  },
-  met(s, i, c) {
-    const x = live[s.id] ??= { state: 'seen', hit: [] };
-    x.hit.push(i);
-    const need = s.techDef.map((d, n) => [d, n]).filter(([d]) => d.k === 'pass');
-    if (x.state !== 'fail' && need.length && need.every(([, n]) => x.hit.includes(n))) x.state = 'pass';
-    x.note = c.t; x.new = true; count(x.state === 'pass' ? 'pass' : 'seen'); render();
-  },
-  problem(p) {
-    const now = problems[p.sig] ??= { ...p, n: 0, sent: 0 };
-    now.n++; count('problem');
-    const s = current();
-    if (s) Object.assign(live[s.id] ??= { hit: [] }, { state: 'fail', note: p.title, new: true });
-    // Pirmo reizi pieraksta uzreiz; atkārtojumus tikai saskaita un pievieno tam pašam defektam.
-    if (now.n === 1 && Object.keys(problems).length <= 30) { report(now); note = { text: t('auto', p.title), bad: true }; render(); }
+// ---------- Programmas logs ----------
+let on = true, app = riks(), here0 = '';
+// Pašreizējo soli programma vēro pati; panelis tai pasaka tikai, ko meklēt.
+function aim() { const s = current(); if (s) setPanelis({ step: { id: s.id, techDef: s.techDef, before: live[s.id]?.hit || [] } }); }
+let cmd = panelis().cmd?.n || 0;
+const order = (c) => setPanelis({ cmd: { n: cmd = Math.max(cmd + 1, Date.now()), ...c } });
+function toApp() {
+  let w = null;
+  try { w = window.open('', app.open && app.name || APP_WINDOW); if (w && w.location.href === 'about:blank') { setRiks({ open: false }); w.location.replace(new URL('./', document.baseURI).href); } } catch { /* cita lapa tajā logā */ }
+  w?.focus();
+}
+const met = ({ step, i }) => {
+  const s = P?.steps.find((x) => x.id === step), c = s?.techDef[i];
+  if (!c) return;
+  const x = live[s.id] ??= { state: 'seen', hit: [] };
+  if (x.hit.includes(i)) return;
+  x.hit.push(i);
+  const need = s.techDef.map((d, n) => [d, n]).filter(([d]) => d.k === 'pass');
+  if (x.state !== 'fail' && need.length && need.every(([, n]) => x.hit.includes(n))) x.state = 'pass';
+  x.state ||= 'seen'; x.note = c.t; x.new = true; count(x.state === 'pass' ? 'pass' : 'seen');
+  aim();
+  if (x.state === 'pass') techSoon();
+};
+// Tehniski konstatēto saglabā uzreiz, lai to redz arī CONTROL; tas nekad nav īpašnieka apstiprinājums.
+let techTimer;
+function techSoon() { clearTimeout(techTimer); techTimer = setTimeout(() => saveSession(), 1500); }
+function problem(p) {
+  const now = problems[p.sig] ??= { ...p, n: 0, sent: 0 };
+  now.n++; count('problem');
+  const s = current();
+  if (s) Object.assign(live[s.id] ??= { hit: [] }, { state: 'fail', note: p.title, new: true });
+  // Pirmo reizi pieraksta uzreiz; atkārtojumus tikai saskaita un pievieno tam pašam defektam.
+  if (now.n === 1 && Object.keys(problems).length <= 30) { report(now); note = { text: t('auto', p.title), bad: true }; }
+}
+function drain() {
+  if (P) for (const x of take()) {
+    if (x.type === 'met') met(x); else if (x.type === 'problem') problem(x.p);
+    else { count(x.kind); if (x.kind === 'reload') note = { text: t('reload') }; }
   }
-});
+}
+function sync() {
+  // Slēdzi ieslēdza vēlreiz, kamēr šis logs vēl bija atvērts.
+  if (!on) { if (panelis().on) begin(); return; }
+  app = riks();
+  if (panelis().on === false) { shut(); return; }
+  if (app.lang && app.lang !== document.documentElement.lang) setLang(app.lang);
+  if (app.section) section = app.section;
+  if (app.ver && (app.ver !== ver || app.commit !== commit)) { ({ ver, commit } = app); compute(); place0(); }
+  drain();
+  const now = JSON.stringify([app, note, unsent, live]);
+  if (now !== here0) { here0 = now; compute(); render(); }
+}
 function report(p) {
   const s = current(), n = p.n - p.sent;
   if (n < 1) return;
   p.sent = p.n;
-  store.add('bug', { bug: { auto: true, sig: p.sig, kind: p.kind, title: p.title, note: '', count: n, ver, check: s?.id || '', req: s?.req.join(' ') || '', section, dev, op: store.uid() } });
+  store.add('bug', { bug: { auto: true, sig: p.sig, kind: p.kind, title: p.title, note: '', count: n, ver, check: s?.id || '', req: s?.req.join(' ') || '', section: p.section || section, dev, op: store.uid() } });
 }
 
 const current = () => P && P.steps.find((s) => s.id === ui.step);
@@ -54,7 +85,7 @@ const compute = () => { if (data) P = Soli.progress(data, store.view(), ver); };
 const keepUi = () => { store.set('ui', ui).catch(() => {}); };
 
 // ---------- Sesija: vieta, kur apstājās, un notikumu skaits pa veidiem ----------
-function count(kind) { if (!ui.on || !session) return; session.events[kind] = (session.events[kind] || 0) + 1; unsent++; }
+function count(kind) { if (!on || !session) return; session.events[kind] = (session.events[kind] || 0) + 1; unsent++; }
 const sessionBody = (end) => ({ id: session.id, step: ui.step, dev, events: session.events, ...(end && { end: true }) });
 const techBody = () => { const list = Object.entries(live).filter(([, x]) => x.new).map(([id, x]) => ({ id, state: x.state, note: x.note || '' })); for (const x of Object.values(live)) x.new = false; return list; };
 function saveSession(end = false) {
@@ -62,14 +93,14 @@ function saveSession(end = false) {
   for (const p of Object.values(problems)) if (p.n > p.sent) report(p);
   if (!unsent && !end) return;
   unsent = 0; savedAt = Date.now();
-  store.add('session', { ver, session: sessionBody(end), tech: techBody() });
+  return store.add('session', { ver, session: sessionBody(end), tech: techBody() });
 }
 
 // ---------- Soļu secība ----------
 const here = () => P.steps.filter((s) => s.at.includes(section)).concat(P.steps.filter((s) => s.at.includes('*') && !s.at.includes(section)));
 const hereOnly = () => P.steps.filter((s) => s.at.includes(section));
 const listOf = () => (ui.from === 'here' ? hereOnly() : P.steps);
-function go(id) { ui.step = id; ui.at = new Date().toISOString(); ui.view = 'step'; ui.more = false; note = note?.keep ? note : null; W.step(current(), live[id]?.hit); unsent++; keepUi(); render(); $('.ap-step', panel)?.scrollTo(0, 0); }
+function go(id) { ui.step = id; ui.at = new Date().toISOString(); ui.view = 'step'; ui.more = false; note = note?.keep ? note : null; aim(); unsent++; keepUi(); render(); $('.ap-step', panel)?.scrollTo(0, 0); }
 function nextOf(id) {
   const list = listOf(), i = list.findIndex((s) => s.id === id);
   return [...list.slice(i + 1), ...list.slice(0, Math.max(i, 0))].find((s) => Soli.todo(s));
@@ -103,7 +134,7 @@ async function addImages(target, files) {
 // Vienu kadru uzņem tikai pēc pogas nospiešanas un pārlūka atļaujas; video neglabā.
 async function capture(target) {
   let stream;
-  try { stream = await navigator.mediaDevices.getDisplayMedia({ video: true, preferCurrentTab: true }); } catch { return; }
+  try { stream = await navigator.mediaDevices.getDisplayMedia({ video: { displaySurface: 'window' }, selfBrowserSurface: 'exclude' }); } catch { return; }
   const v = Object.assign(document.createElement('video'), { srcObject: stream, muted: true });
   await v.play(); await new Promise((r) => setTimeout(r, 300));
   const c = Object.assign(document.createElement('canvas'), { width: v.videoWidth, height: v.videoHeight });
@@ -190,6 +221,7 @@ function banners() {
   else if (info.k === 'error') out.push(`<div class="ap-note bad"><p>${t('save.errorWhy')}</p><div>${btn('retry', t('retry'))}</div></div>`);
   else if (info.k === 'wait' && s.queue.length) out.push(`<div class="ap-note"><p>${t('save.waitWhy')}</p><div>${btn('retry', t('retry'))}</div></div>`);
   if (s.owner === false && s.queue.length) out.push(`<div class="ap-note"><p>${t('save.login')}</p></div>`);
+  if (!app.open) out.push(`<div class="ap-note"><p>${t('noApp')}</p><div>${btn('app', t('noApp.go'))}</div></div>`);
   if (note) out.push(`<div class="ap-note${note.bad ? ' bad' : ''}"><p>${esc(note.text)}</p>${btn('note', '×', 'plain', `aria-label="${t('hide')}"`)}</div>`);
   return out.join('');
 }
@@ -197,7 +229,7 @@ function banners() {
 // Ja pirkstu atlaiž virs programmas, paziņojuma nav, tāpēc gaida ne ilgāk par 2 s.
 let pressed = false, late = false, holdTimer;
 const release = (e, ms = 0) => { clearTimeout(holdTimer); holdTimer = setTimeout(() => { pressed = false; if (late) { late = false; render(); } }, ms); };
-for (const el of [panel, page]) el.addEventListener('pointerdown', (e) => { pressed = true; release(e, 2000); });
+panel.addEventListener('pointerdown', (e) => { pressed = true; release(e, 2000); });
 for (const type of ['pointerup', 'pointercancel']) addEventListener(type, (e) => release(e), true);
 addEventListener('click', () => { pressed = false; }, true);
 function paint(el, html) {
@@ -216,28 +248,21 @@ function paint(el, html) {
   if (back) { back.focus({ preventScroll: true }); if (at.from != null && back.setSelectionRange) try { back.setSelectionRange(at.from, at.to); } catch { /* lauks bez kursora */ } }
 }
 function render() {
-  document.documentElement.classList.toggle('ap-on', ui.on);
-  document.documentElement.classList.toggle('ap-shut', ui.on && !ui.open);
-  panel.hidden = !ui.on;
-  panel.setAttribute('aria-label', t('name'));
-  paintSwitch();
-  if (!ui.on) { page.hidden = true; return; }
-  const inside = store.state.owner || (store.state.owner === undefined && localStorage.getItem(known)) || (store.state.owner === false && store.state.queue.length), s = P && current(), info = saveInfo();
-  page.hidden = !(ui.view === 'all' && inside && P);
-  const bar = `<header class="ap-bar"><div><b>${ui.open || !s || !narrow() ? t('name') : esc(text(s).t)}</b><small>${inside && P ? `${P.total.ok}/${P.total.total} · <span class="ap-save" data-s="${info.k}" role="status">${esc(info.label)}</span>` : '&nbsp;'}</small></div>${btn('shut', ui.open ? t('hide') : t('show'), '', `aria-expanded="${ui.open}"`)}${btn('off', '×', 'icon', `aria-label="${t('off')}" title="${t('off')}"`)}</header>`;
+  panel.setAttribute('aria-label', t('name')); document.title = `${t('name')} · DRYRAY`;
+  if (!on) { paint(panel, `<div class="ap-step"><h2>${t('off.title')}</h2><p>${t('off.text')}</p><p>${btn('resume', t('off.on'), 'go')} ${btn('app', t('toApp'))}</p></div>`); return; }
+  const inside = store.state.owner || (store.state.owner === undefined && localStorage.getItem(known)) || (store.state.owner === false && store.state.queue.length), info = saveInfo();
+  const bar = `<header class="ap-bar"><div><b>${t('name')}</b><small>${inside && P ? `${P.total.ok}/${P.total.total} · <span class="ap-save" data-s="${info.k}" role="status">${esc(info.label)}</span>` : '&nbsp;'}</small></div>${btn('app', t('toApp'))}${btn('off', t('pause'), '', `title="${t('off')}"`)}</header>`;
   if (!inside || store.state.owner === false) { paint(panel, `${bar}${banners()}${signIn()}`); return; }
   if (!P) { paint(panel, `${bar}<div class="ap-step"><p>${t('loading')}</p></div>`); return; }
-  const all = ui.view === 'all', tab = (v, label, on) => btn('view', label, on ? 'on' : '', `data-v="${v}" aria-pressed="${on}"`);
-  const v = ui.view === 'all' ? prevView : ui.view;
-  const tabs = v === 'report' ? '' : `<nav class="ap-tabs">${tab('here', t('nav.here', hereOnly().length), !all && (v === 'here' || (v === 'step' && ui.from === 'here')))}${tab('order', t('nav.order'), !all && v === 'step' && ui.from !== 'here')}${tab('all', t('nav.all'), all)}</nav>`;
-  paint(panel, `${bar}${tabs}${banners()}${v === 'report' ? reportView() : v === 'here' ? hereView() : stepView()}`);
-  if (!page.hidden) paint(page, overview());
+  const v = ui.view, tab = (k, label, sel) => btn('view', label, sel ? 'on' : '', `data-v="${k}" aria-pressed="${sel}"`);
+  const tabs = v === 'report' ? '' : `<nav class="ap-tabs">${tab('here', t('nav.here', hereOnly().length), v === 'here' || (v === 'step' && ui.from === 'here'))}${tab('order', t('nav.order'), v === 'step' && ui.from !== 'here')}${tab('all', t('nav.all'), v === 'all')}</nav>`;
+  paint(panel, `${bar}${tabs}${banners()}${v === 'report' ? reportView() : v === 'here' ? hereView() : v === 'all' ? overview() : stepView()}`);
 }
 function overview() {
   const a = P.total, r = P.req, s = current(), n = s && nextOf(s.id), counts = [['ok', a.ok], ['again', a.again], ['fail', a.fail], ['unclear', a.unclear], ['none', a.none], ['later', a.later], ['blocked', a.blocked], ['na', a.na]];
   const mrow = (m) => `<li><div>${esc(en() ? m.en : m.t)}<small>${[m.fail && `${t('st.fail')}: ${m.fail}`, m.again && `${t('st.again')}: ${m.again}`, m.later && `${t('st.later')}: ${m.later}`, m.blocked && `${t('st.blocked')}: ${m.blocked}`].filter(Boolean).join(' · ') || '&nbsp;'}</small></div>${meter(m.ok, m.total, m.t)}<span class="n">${m.ok}/${m.total}</span>${btn('module', t('show'), '', `data-id="${m.id}"`)}</li>`;
   const pending = P.defects.filter((b) => b.group !== 'closed').sort((x, y) => 'again,open,fixed'.indexOf(x.group) - 'again,open,fixed'.indexOf(y.group));
-  return `<div class="ap-headrow"><h1>${t('all.title')}</h1>${btn('back', t('back'), 'go')}${btn('pause', t('pause'))}${store.state.owner ? btn('out', t('in.out')) : ''}</div>
+  return `<div class="ap-step ap-all" id="apPage"><div class="ap-headrow"><h1>${t('all.title')}</h1>${store.state.owner ? btn('out', t('in.out')) : ''}</div>
   <div class="ap-sum"><div><p><b>${a.ok}/${a.total}</b> ${t('steps')}</p>${meter(a.ok, a.total, t('steps'))}<small>${t('okNote')}</small></div>
    <div><p><b>${r.ok}/${r.total}</b> ${t('reqs')}</p>${meter(r.ok, r.total, t('reqs'))}<small>${t('reqNote')}</small></div>
    <div><p><b>${a.tech}/${a.total}</b> ${t('techSum')}</p><progress class="plain" max="${a.total}" value="${a.tech}"></progress><small>${t('techNote')}</small></div></div>
@@ -248,44 +273,26 @@ function overview() {
    <p class="ap-meta">${t('records', P.records.total, P.records.repeats, P.records.noEvidence)}</p></div>
   <div><h2>${t('phases')}</h2><ul class="ap-list">${P.phases.map((p) => `<li><div>${esc(p.k)} · ${esc(p.t)}</div>${meter(p.ok, p.total, p.t)}<span class="n">${p.ok}/${p.total}</span></li>`).join('')}</ul>
    <h2>${t('defectsAll')}</h2><div class="ap-counts">${['open', 'fixed', 'again', 'closed'].map((k) => `<span>${t(GROUP[k])} <b>${P.bugs[k]}</b></span>`).join('')}</div>
-   <ul class="ap-list">${pending.map((b) => `<li><div>${esc(b.id)} · ${esc(b.title)}<small>${[t(GROUP[b.group]), t(`b.${b.from}`), b.count > 1 && t('b.count', b.count), b.ver, b.steps.join(', ')].filter(Boolean).map(esc).join(' · ')}</small>${b.note ? `<small>${esc(b.note)}</small>` : ''}${b.images?.length ? pics([], b.images, 'defekti') : ''}</div>${b.from === 'register' || b.id === '…' ? (b.steps[0] && P.steps.some((x) => x.id === b.steps[0]) ? btn('step', t('show'), '', `data-id="${b.steps[0]}"`) : '') : `<span class="ap-stack">${btn('bug', t('b.ok'), '', `data-id="${b.id}" data-st="ok"`)}${btn('bug', t('b.invalid'), '', `data-id="${b.id}" data-st="invalid"`)}</span>`}</li>`).join('')}</ul></div></div>`;
+   <ul class="ap-list">${pending.map((b) => `<li><div>${esc(b.id)} · ${esc(b.title)}<small>${[t(GROUP[b.group]), t(`b.${b.from}`), b.count > 1 && t('b.count', b.count), b.ver, b.steps.join(', ')].filter(Boolean).map(esc).join(' · ')}</small>${b.note ? `<small>${esc(b.note)}</small>` : ''}${b.images?.length ? pics([], b.images, 'defekti') : ''}</div>${b.from === 'register' || b.id === '…' ? (b.steps[0] && P.steps.some((x) => x.id === b.steps[0]) ? btn('step', t('show'), '', `data-id="${b.steps[0]}"`) : '') : `<span class="ap-stack">${btn('bug', t('b.ok'), '', `data-id="${b.id}" data-st="ok"`)}${btn('bug', t('b.invalid'), '', `data-id="${b.id}" data-st="invalid"`)}</span>`}</li>`).join('')}</ul></div></div></div>`;
 }
 
-// ---------- Slēdzis programmas augšējā joslā ----------
-const SW = `.ap-sw{--edge:transparent!important;--fill:transparent!important;display:inline-flex;align-items:center;gap:8px;padding:0 8px;white-space:nowrap;flex:none}
-.ap-sw i{position:relative;flex:none;width:36px;height:20px;background:var(--line-2);clip-path:polygon(5px 0,calc(100% - 5px) 0,100% 5px,100% calc(100% - 5px),calc(100% - 5px) 100%,5px 100%,0 calc(100% - 5px),0 5px)}
-.ap-sw i::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;background:var(--ink)}
-.ap-sw[aria-checked=true] i{background:var(--brand)}.ap-sw[aria-checked=true] i::after{left:19px}
-#app .ap-sw span{display:none!important}@media (min-width:900px){#app .ap-sw span{display:inline!important;position:static!important;width:auto!important;height:auto!important;clip-path:none!important}}
-@media (max-width:480px){.appbar .ap-sw{font-size:13px;padding:0 4px;gap:6px}}
-@media (max-width:620px){.appbar .brand .brand-full{display:none!important}.appbar .brand .brand-mark{display:block!important}}`;
-function paintSwitch() {
-  const d = frame.contentDocument;
-  if (!d?.head || !d.getElementById('appbar')) return;
-  if (!d.getElementById('apSwitchCss')) d.head.append(Object.assign(d.createElement('style'), { id: 'apSwitchCss', textContent: SW }));
-  for (const [css, before] of [['.appbar-end', '#roleLink'], ['#app .actions', null]]) {
-    const box = d.querySelector(css);
-    if (!box) continue;
-    let b = box.querySelector('.ap-sw');
-    if (!b) {
-      b = Object.assign(d.createElement('button'), { type: 'button', className: 'ap-sw plain' });
-      b.setAttribute('role', 'switch'); b.innerHTML = '<i></i><span></span>';
-      b.addEventListener('click', () => toggle(!ui.on));
-      box.insertBefore(b, before ? box.querySelector(before) : box.firstChild);
-    }
-    if (b.lastChild.textContent !== t('name')) { b.lastChild.textContent = t('name'); b.setAttribute('aria-label', t('name')); }
-    b.setAttribute('aria-checked', ui.on);
-  }
+// ---------- Ieslēgt, pārtraukt, izslēgt ----------
+async function begin() {
+  on = true; note = null; session = { id: store.uid(), events: {} }; unsent = 1;
+  setPanelis({ on: true, visible: !document.hidden });
+  render();
+  if (!store.state.owner) await store.who();
+  if (store.state.owner) await entered(); else render();
 }
-async function toggle(on) {
-  ui.on = on; note = null;
-  if (on) {
-    ui.open = true; session ??= { id: store.uid(), events: {} }; unsent = 1;
-    render();
-    if (!store.state.owner) await store.who();
-    if (store.state.owner) entered(); else render();
-  } else { saveSession(true); session = null; if (ui.view === 'all') ui.view = prevView; }
-  W.set(on); keepUi(); render();
+// Pirms aizvēršanas nosūta iesākto; ja nav savienojuma, tas paliek šajā ierīcē un nosūtīsies nākamreiz.
+async function shut() {
+  if (!on) return;
+  drain();
+  const last = saveSession(true);
+  on = false; session = null;
+  setPanelis({ on: false }); keepUi(); render();
+  await Promise.race([last, new Promise((r) => setTimeout(r, 4000))]); await store.settle(4000);
+  if (!on) close();
 }
 async function entered() {
   localStorage.setItem(known, '1');
@@ -298,21 +305,16 @@ function place0() {
   if (last && last.last > (ui.at || '') && last.step !== ui.step) { ui.step = last.step; if (last.step !== P.steps[0].id) note = { text: t('resume', last.step) }; }
   if (!current()) ui.step = (P.steps.find(Soli.todo) || P.steps[0]).id;
   if (ui.view === 'order' || !ui.view) ui.view = 'step';
-  W.step(current(), live[ui.step]?.hit);
+  aim();
 }
 
 // ---------- Darbības ----------
 const actions = {
-  shut() { ui.open = !ui.open; if (ui.view === 'all') ui.view = prevView; },
-  off() { toggle(false); return true; },
-  view(b) {
-    const v = b.dataset.v;
-    if (v === 'all') { if (ui.view !== 'all') prevView = ui.view; ui.view = ui.view === 'all' ? prevView : 'all'; if (ui.view === 'all' && narrow()) ui.open = false; } else { ui.view = v === 'here' ? 'here' : 'step'; ui.from = v === 'here' ? 'here' : ''; }
-  },
-  back() { ui.view = prevView === 'all' ? 'step' : prevView; },
-  step(b) { ui.from = ui.view === 'here' ? 'here' : ''; ui.open = true; go(b.dataset.id); return true; },
+  off() { shut(); return true; }, resume() { begin(); return true; }, app() { toApp(); return true; },
+  view(b) { const v = b.dataset.v; if (v === 'all') ui.view = 'all'; else { ui.view = v === 'here' ? 'here' : 'step'; ui.from = v === 'here' ? 'here' : ''; } },
+  step(b) { ui.from = ui.view === 'here' ? 'here' : ''; go(b.dataset.id); return true; },
   module(b) { const m = P.modules.find((x) => x.id === b.dataset.id); ui.from = ''; go((m.steps.find(Soli.todo) || m.steps[0]).id); return true; },
-  place(b) { frame.contentWindow.location.hash = b.dataset.to === 'sakums' ? '#/' : `#/${b.dataset.to}`; if (narrow()) ui.open = false; },
+  place(b) { order({ place: b.dataset.to }); toApp(); },
   rate(b) { rate(b.dataset.r); return true; },
   more() { ui.more = !ui.more; },
   prev() { const l = listOf(), i = l.findIndex((s) => s.id === ui.step); go(l[(i - 1 + l.length) % l.length].id); return true; },
@@ -334,9 +336,8 @@ const actions = {
   bug(b) { const x = P.defects.find((d) => d.id === b.dataset.id); store.add('bugState', { id: x.id, st: b.dataset.st, base: x.at }); },
   mine: (b) => store.resolve(+b.dataset.n, true), theirs: (b) => store.resolve(+b.dataset.n, false),
   retry: () => store.retry(), note() { note = null; },
-  update() { saveSession(true); keepUi(); setTimeout(() => location.reload(), 300); return true; },
+  update() { saveSession(true); keepUi(); order({ reload: true }); setTimeout(() => location.reload(), 300); return true; },
   snooze() { fresh.hush = true; ui.hush = fresh.commit; fresh = null; },
-  pause() { toggle(false); return true; },
   async out() { if (await store.logout()) { ui.view = 'step'; localStorage.removeItem(known); } }
 };
 const box = () => (ui.view === 'report' ? ui.report : draft());
@@ -355,7 +356,7 @@ document.addEventListener('change', (e) => {
   if (e.target.id === 'apModule') actions.module({ dataset: { id: e.target.value } });
   else if (e.target.type === 'file') addImages(box(), e.target.files);
 });
-document.addEventListener('paste', (e) => { const f = [...(e.clipboardData?.files || [])]; if (ui.on && ui.open && ['step', 'report'].includes(ui.view) && f.some((x) => x.type.startsWith('image/'))) { e.preventDefault(); addImages(box(), f); } });
+document.addEventListener('paste', (e) => { const f = [...(e.clipboardData?.files || [])]; if (on && ['step', 'report'].includes(ui.view) && f.some((x) => x.type.startsWith('image/'))) { e.preventDefault(); addImages(box(), f); } });
 document.addEventListener('submit', async (e) => {
   e.preventDefault();
   const phrase = e.target.elements.phrase.value;
@@ -364,45 +365,48 @@ document.addEventListener('submit', async (e) => {
   if (!busy) await entered();
   render();
 });
-addEventListener('visibilitychange', () => { if (document.hidden && ui.on && unsent && Date.now() - savedAt > 5 * 60e3) saveSession(); if (!document.hidden) version(); });
+addEventListener('visibilitychange', () => {
+  if (on) setPanelis({ visible: !document.hidden });
+  if (document.hidden) { if (on && unsent) saveSession(); } else { sync(); version(); }
+});
+// Logu aizver ar pārlūka krustiņu: tas ir pārtraukums. Vieta un iesāktais paliek; sesijas beigas nosūta pēdējā brīdī.
+addEventListener('pagehide', () => {
+  if (!on) return;
+  setPanelis({ on: false, rect: { x: screenX, y: screenY, w: outerWidth, h: outerHeight } });
+  if (session && store.state.owner && ver) store.last({ ver, session: sessionBody(true), tech: techBody() });
+});
+addEventListener('pageshow', (e) => { if (e.persisted) begin(); });
+addEventListener('storage', (e) => { if (own(e.key)) sync(); else if (on) count('stored'); });
 
-// ---------- Adrese, valoda, versija ----------
-function mirror() {
-  try { const h = frame.contentWindow.location.hash; if (h !== location.hash) history.replaceState(null, '', h || location.pathname + location.search); document.title = frame.contentDocument.title || 'DRYRAY'; } catch { /* cita lapa */ }
-}
-addEventListener('hashchange', () => { if (frame.contentWindow.location.hash !== location.hash) frame.contentWindow.location.hash = location.hash; });
+// ---------- Versija ----------
 const badge = (d) => { const b = d.getElementById('testBadge'); return b && { commit: b.dataset.commit, ver: (b.textContent.match(/\d+\.\d+\.\d+/) || [''])[0] }; };
+const deployed = async () => badge(new DOMParser().parseFromString(await (await fetch('./index.html', { cache: 'no-store' })).text(), 'text/html'));
 // Pati lapa nekad nepārlādējas: par jaunu testa versiju tikai paziņo, un īpašnieks izvēlas brīdi.
 async function version() {
-  if (!ui.on || !commit) return;
+  if (!on || !commit) return;
   try {
-    const now = badge(new DOMParser().parseFromString(await (await fetch('./index.html', { cache: 'no-store' })).text(), 'text/html'));
+    const now = await deployed();
     if (now && now.commit !== commit && now.commit !== ui.hush) { fresh = now; render(); }
   } catch { /* nav tīkla */ }
 }
 setInterval(version, 3 * 60e3);
-setInterval(() => {
-  const d = frame.contentDocument;
-  if (!d?.body) return;
-  const b = !commit && badge(d);
-  if (b) { ({ commit, ver } = b); compute(); if (ui.on) place0(); render(); }
-  const l = d.documentElement.lang || 'lv';
-  if (l !== document.documentElement.lang) { setLang(l); render(); }
-  paintSwitch(); mirror();
-}, 400);
-setInterval(() => { if (ui.on && unsent && Date.now() - savedAt > 10 * 60e3) saveSession(); if (ui.on && store.state.owner && !store.state.queue.length) store.pull(); }, 5 * 60e3);
+setInterval(sync, 1000);
+setInterval(() => { if (on && unsent && Date.now() - savedAt > 10 * 60e3) saveSession(); if (on && store.state.owner && !store.state.queue.length) store.pull(); }, 60e3);
 
 store.onChange(() => { compute(); render(); });
 async function plan(url) {
-  try { const r = await fetch(url, { cache: 'no-store' }), d = r.ok && await r.json(); if (Array.isArray(d.steps) && (!data || d.updated > data.updated)) { data = d; store.set('plan', d).catch(() => {}); compute(); if (ui.on) place0(); render(); } } catch { /* paliek līdzi izvietotais vai saglabātais plāns */ }
+  try { const r = await fetch(url, { cache: 'no-store' }), d = r.ok && await r.json(); if (Array.isArray(d.steps) && (!data || d.updated > data.updated)) { data = d; store.set('plan', d).catch(() => {}); compute(); place0(); render(); } } catch { /* paliek līdzi izvietotais vai saglabātais plāns */ }
 }
 (async () => {
   await Promise.all([script('./progress/soli.js'), script('./progress/annotate.js')]);
   Object.assign(ui, await store.get('ui').catch(() => null));
+  setPanelis({ on: true, visible: !document.hidden }); sync();
   if (ui.report?.done) ui.report = null;
-  if (ui.view === 'report' && !ui.report || ui.view === 'all') ui.view = 'step';
+  if (ui.view === 'report' && !ui.report || !['here', 'all', 'step', 'report'].includes(ui.view)) ui.view = 'step';
   data = await store.get('plan').catch(() => null) || null;
   await store.load(); compute(); render();
   await plan('./progress/data.json');
-  if (ui.on) { ui.on = false; await toggle(true); }
+  // Bez atvērtas programmas versiju nolasa no izvietotās lapas.
+  if (!ver) { try { ({ ver, commit } = await deployed()); } catch { /* nav tīkla */ } }
+  await begin(); sync();
 })();

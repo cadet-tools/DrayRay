@@ -88,6 +88,8 @@ Posmi 01–09 ir pirmās pārdodamās versijas saturs; 10–12 to padara pārdod
 |---|---|
 | Viena esošā testa vide un esošās adreses; slēdzis „Aprobācija” augšējā joslā visās galvenajās sadaļās un ierīcēs; panelis nosaka sadaļu, rāda pārbaudes un instrukciju, fiksē notikumus un kļūdas, pieņem vērtējumu, komentārus, attēlus un defektus; stāvoklis saglabājas; publiskajā saskarnē nav | uzbūvēts, gaida izvietošanu (CONTROL K-19, L20) |
 | Pārskats: progress kopā, pa moduļiem un posmiem; defekti, novērstie un atkārtoti pārbaudāmie; vēsture pa versijām; viena datu uzskaite ar CONTROL | uzbūvēts zarā `fyarxz`, gaida izvietošanu (K-19) |
+| Aprobācijas panelis atsevišķā pārlūka logā: nesamazina DRYRAY laukumu, neko nepārklāj, nemaina dizainu; abi logi sinhroni; atkārtoti atverams, nezaudējot iesākto; ērta pārslēgšanās arī telefonā; bez jaunas vides vai paralēlas uzskaites | uzbūvēts un pārbaudīts ar imitāciju ([režīms](makets/aprobacijas-rezims/README.md)); K-19 |
+| Pilnvērtīgs darbs ar diviem monitoriem: panelis reāllaikā saņem notikumus, atjauno soļu statusu un progresu; tehniskos rezultātus un kļūdas fiksē pats, praktisko vērtējumu prasa; reģistrēta darbība nav sekmīga pārbaude; sesiju var pārtraukt un turpināt | uzbūvēts un pārbaudīts ar imitāciju; divi īsti monitori jāpārbauda Jānim; K-19 |
 | Visu zaru konsolidācija vienā testa versijā pēc P16–P25, neko nezaudējot un nedublējot | karte un secība gatava; sāk pēc P16–P25 (K-20, L21) |
 | Izstrāde paralēli aprobācijai; atkārto tikai izmaiņu skartās pārbaudes | spēkā (L22) |
 | Pakāpeniska publicēšana esošajā adresē pēc apstiprinājuma | spēkā (L23) |

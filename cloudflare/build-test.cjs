@@ -21,7 +21,7 @@ fs.copyFileSync(path.join(root, 'AUTORTIESIBAS.md'), path.join(out, 'AUTORTIESIB
 // Jāņa progresa un plāna lapa (progress/README.md): tikai testa vidē, atsevišķa no programmas.
 fs.cpSync(path.join(root, 'progress'), path.join(out, 'progress'), { recursive: true });
 edit('index.html', '</head>', '<script src="progress/redirect.js"></script></head>');
-// Aprobācijas režīms (aprobacija/): tikai testa vidē. Skripts ir pirmais, lai apvalks izveidotos, pirms programma sāk darbu.
+// Aprobācijas režīms (aprobacija/): tikai testa vidē. Pieliek slēdzi augšējā joslā; panelis ir atsevišķs logs aprobacija/panelis.html.
 if (!publiska) {
   fs.cpSync(path.join(root, 'aprobacija'), path.join(out, 'aprobacija'), { recursive: true });
   edit('index.html', '<head>', '<head><script src="./aprobacija/start.js"></script>');

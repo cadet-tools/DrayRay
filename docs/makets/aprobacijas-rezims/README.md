@@ -4,27 +4,32 @@ Stāvoklis 30.12.2026.: **uzbūvēts un automātiski pārbaudīts ar imitāciju*
 
 ## Kā to lieto īpašnieks
 
-1. Testa vides augšējā joslā ieslēdz **Aprobācija**. Pirmajā reizē ierīcē ievada savu īpašnieka frāzi (testa vides frāze neder).
-2. **Pēc kārtas** ved cauri visiem soļiem; **Šī sadaļa** rāda tikai atvērtās sadaļas pārbaudes; moduli var izvēlēties sarakstā.
-3. Izdara, kas rakstīts, un spiež **Darbojas** vai **Nedarbojas**. „Cits rezultāts”: atlikt, nav skaidrs, nevar pārbaudīt, neattiecas.
-4. **Ziņot par problēmu** var jebkurā brīdī; attēlu pievieno kā failu, ielīmē vai datorā uzņem ar pogu.
-5. Izslēdzot slēdzi, vieta un iesāktais teksts paliek. Turpināt var arī citā ierīcē.
+1. Testa vides augšējā joslā ieslēdz **Aprobācija**. Panelis atveras **atsevišķā pārlūka logā**; to var pārvilkt uz otru monitoru. DRYRAY logs nemainās.
+2. Pirmajā reizē ierīcē ievada savu īpašnieka frāzi (testa vides frāze neder).
+3. **Pēc kārtas** ved cauri visiem soļiem; **Šī sadaļa** seko tam, kas atvērts DRYRAY; **Pārskats** rāda progresu, defektus un vēsturi.
+4. Dari soli DRYRAY logā. Panelis pats parāda, ko programma konstatēja, un prasa vērtējumu: **Darbojas** vai **Nedarbojas**. „Cits rezultāts”: atlikt, nav skaidrs, nevar pārbaudīt, neattiecas.
+5. **Ziņot par problēmu** var jebkurā brīdī; attēlu pievieno kā failu, ielīmē vai datorā uzņem no DRYRAY loga.
+6. **Pārtraukt**, slēdzis vai loga aizvēršana: vieta un iesāktais paliek. Ieslēdzot vēlreiz, turpina no turienes, arī citā ierīcē.
+7. Telefonā panelis ir otra cilne: slēdzis augšējā joslā pāriet uz to, poga **Uz DRYRAY** ved atpakaļ.
 
 ## Izskats
 
 | Skats | Attēls |
 |---|---|
-| Dators: solis, pārskats, treniņš | [1](panelis-dators-solis.png), [2](panelis-dators-parskats.png), [3](panelis-dators-trenins.png) |
+| Dators: DRYRAY ar slēdzi, panelis, treniņš | [1](panelis-dators-dryray.png), [2](panelis-dators-solis.png), [3](panelis-dators-trenins.png) |
+| Otrs monitors: pārskats platā logā | [pārskats](panelis-otrs-monitors-parskats.png) |
 | Planšete | [solis](panelis-plansete-solis.png) |
-| Telefons: sakļauts, solis, ziņot, pārskats | [1](panelis-telefons-saklauts.png), [2](panelis-telefons-solis.png), [3](panelis-telefons-zinot.png), [4](panelis-telefons-parskats.png) |
+| Telefons: DRYRAY, solis, ziņot, pārskats | [1](panelis-telefons-dryray.png), [2](panelis-telefons-solis.png), [3](panelis-telefons-zinot.png), [4](panelis-telefons-parskats.png) |
 
 ## Uzbūve
 
-- `aprobacija/start.js` (tikai testa būvē, to pieliek `cloudflare/build-test.cjs`) tajā pašā adresē izveido apvalku: programma visā logā, blakus vieta panelim. Slēdzi augšējā joslā ieliek `panel.js`. Programmas kods (`app/`) nav mainīts, publiskajā būvē nekā no tā nav.
-- **Bez pārlādes (A17).** Apvalks ir jau no lapas atvēršanas, tāpēc ieslēgšana un izslēgšana tikai maina laukuma platumu; kamera, sērija un ievadītais paliek.
-- **Kāpēc programma ir rāmī tajā pašā adresē.** Salīdzināts ar paneļa ielikšanu pašā programmas lapā: programmai ir 34 modālie logi, un katrs no tiem paneli padarītu nelietojamu; ap 80 izkārtojuma noteikumi skatās uz visa loga platumu, tāpēc blakus panelim programma nesakārtotos. Rāmis abus atrisina, programmu nemainot. Lietotājam tas nav redzams.
-- Dalībnieka telefons, kas atver pievienošanās saiti, apvalku un slēdzi nesaņem.
-- `store.js`: rinda ierīcē (IndexedDB), sūta pa vienam; `watch.js`: sadaļa, tehniskie kritēriji, kļūdas; `texts.js`: LV un EN; aprēķins `progress/soli.js` (tas pats CONTROL).
+- Programmas logs: `aprobacija/start.js` (tikai testa būvē, to pieliek `cloudflare/build-test.cjs`) un `riks.js` pieliek slēdzi; `watch.js` vēro sadaļu, tehniskos kritērijus un kļūdas. Programmas kods (`app/`) nav mainīts, publiskajā būvē nekā no tā nav. Rāmja vairs nav.
+- Paneļa logs: `aprobacija/panelis.html`, `panel.js`, tajā pašā testa vides adresē. Tā nav atsevišķa vide vai atsevišķa uzskaite.
+- **Sinhronizācija** (`saite.js`): abi logi lieto pārlūka krātuvi (`aprobacija.*`). Otrā logā maiņa pienāk uzreiz; telefonā, kur fona cilne guļ, notikumi sagaida un tiek nolasīti pēc pārslēgšanās. Katrs notikums ir savs ieraksts, ko panelis nolasa un izdzēš.
+- **DRYRAY dizains:** programmas logā ir tikai slēdzis. Pārbaude salīdzina visu elementu vietu un izmēru ar slēdzi un bez tā trijos platumos; augšējā joslā pārējo pogu izmērs nemainās, tikai vieta blakus slēdzim.
+- **Notikums nav apstiprinājums:** tehniski konstatēto saglabā atsevišķi (`tech`), procentus tas nemaina; soli apstiprina tikai īpašnieka poga.
+- `store.js`: rinda ierīcē (IndexedDB), sūta pa vienam; `texts.js`: LV un EN; aprēķins `progress/soli.js` (tas pats CONTROL).
+- Dalībnieka telefons, kas atver pievienošanās saiti, slēdzi nesaņem.
 - Soļu apraksti: `progress/data.json` `modules[]` un `steps[]`. Jaunu soli pievieno tur un versijas `approvals[].checks`; `progress/check.cjs` pārbauda, vai nekas netrūkst.
 
 ## Ko programma pieraksta un ko ne
@@ -39,11 +44,10 @@ Pieraksta: atvērtās sadaļas maiņu, tehniskā kritērija izpildi, savienojuma
 
 ## Kas vēl jāizdara
 
-1. **Īpašnieks** GitHub pievieno secret `APROBACIJA_PHRASE`: sava frāze, vismaz 12 zīmes, ne tā pati, kas testa videi. Sarunā to neraksta.
-2. **Īpašnieks** atļauj izvietot testa vidē un CONTROL.
-3. Pēc izvietošanas: īsta saglabāšana privātajā repozitorijā, iPhone un Android (kamera, pilnekrāns, apakšējā josla).
+1. Izdarīts 30.12.: īpašnieks pievienoja `APROBACIJA_PHRASE` un atļāva izvietot testa vidē un CONTROL.
+2. Pēc izvietošanas: īsta saglabāšana privātajā repozitorijā, iPhone un Android (kamera, pilnekrāns, apakšējā josla).
 
-Zināmas robežas: telefona pārlūks pats ekrānu neuzņem, tāpēc attēlu pievieno kā failu; pilnekrāna režīmā panelis nav redzams; ja ierīces krātuve ir liegta, nenosūtītais paliek tikai līdz lapas aizvēršanai.
+Zināmas robežas: telefonā, pārejot uz paneļa cilni, pārlūks var apturēt DRYRAY kameru, tāpēc sēriju vispirms pabeidz un tad vērtē (datorā abi logi strādā vienlaikus); telefona pārlūks pats ekrānu neuzņem, attēlu pievieno kā failu; pārlūks jaunu logu var atvērt tikai tajā pašā monitorā, uz otru to pārvelk ar roku; ja ierīces krātuve ir liegta, slēdža nav.
 
 ## Inventārs: ko izmanto atkārtoti
 
@@ -60,11 +64,11 @@ Zināmas robežas: telefona pārlūks pats ekrānu neuzņem, tāpēc attēlu pie
 
 ## Pārbaudes un attēli
 
-`cd tests/audits && CHROME=<pārlūks> node visi.cjs aprobacijas-rezims` (gaita, bezsaiste, kļūdas, skati, publiskā būve). Attēli: `ATTELI=<mape> node aprobacijas-rezims.cjs 8111 skati`.
+`cd tests/audits && CHROME=<pārlūks> node visi.cjs aprobacijas-rezims` (gaita, divi logi, bezsaiste, kļūdas, skati un DRYRAY izkārtojums, publiskā būve). Attēli: `ATTELI=<mape> node aprobacijas-rezims.cjs 8111 skati`.
 
 ## Pirmais makets (vēsturisks, 30.12.)
 
-Īpašnieks lūdza precizēt: slēdzis augšējā joslā arī telefonā, bez pārlādes, darbs pa sadaļām. Tāpēc zemāk redzamais vairs nav spēkā.
+Īpašnieks lūdza precizēt: slēdzis augšējā joslā arī telefonā, bez pārlādes, darbs pa sadaļām. Vēlāk (22:10 un 22:11 UTC): panelis atsevišķā logā un darbs ar diviem monitoriem. Tāpēc zemāk redzamais vairs nav spēkā.
 
 | Skats | Dators | Telefons |
 |---|---|---|
