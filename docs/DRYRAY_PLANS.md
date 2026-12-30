@@ -71,15 +71,17 @@ Posmi 01–09 ir pirmās pārdodamās versijas saturs; 10–12 to padara pārdod
 | Jāņa prasība (saīsināti) | Stāvoklis |
 |---|---|
 | Dokumentāciju un nodošanu neveidot tikai vienam (Outland) kontam: projektu jāspēj pārņemt jebkuram autorizētam AI, kontam, Codex vai cilvēkam, arī Jāņa kontam atpakaļ pēc limita; viena prasību, lēmumu, zaru, aprobācijas un defektu uzskaite | ierakstīts [AGENTS.md](../AGENTS.md) un [SAKT_SEIT](SAKT_SEIT.md) |
-| P14 neatkarīgo pārņemšanas pārbaudi var veikt jebkurš autorizēts jauns izstrādātājs | vēl nav veikta |
-| Pamatprogrammu nemainīt, P16–P25 nesākt | ievērots |
+| P14 neatkarīgo pārņemšanas pārbaudi var veikt jebkurš autorizēts jauns izstrādātājs | veikta 30.12. no Outland konta; atlikusi testa vides un CONTROL apskate aiz frāzes ([STATUSS](nodosana/STATUSS.md)) |
+| Novērst audita nepilnības A01–A09, neveidojot paralēlu reģistru; aprobācijas skaitļus nemainīt bez pamatojuma; 9 prasības un 4 soļus nesummēt | [STATUSS](nodosana/STATUSS.md) |
+| P16–P25: integrētais aprobācijas režīms testa vidē (slēdzis īpašniekam, ceļvedis pa soļiem, notikumu un kļūdu fiksēšana, komentāri un defekti, progress, sinhronizācija ar CONTROL, vēsture pa versijām). Vispirms makets datoram un telefonam. Publisko versiju nemainīt; jaunu glabāšanu vai pakalpojumu vispirms saskaņot | Nav sākts; CONTROL K-19 |
+| Pamatprogrammu nemainīt, P16–P25 nesākt (P01–P15 laikā) | ievērots |
 
 ### 28.12.2026. · publicēšana un zari
 
 | Jāņa prasība (saīsināti) | Stāvoklis |
 |---|---|
 | „Pietuvināt kameras skatu logos”: tuvinājums un loga lielums vienā pārvietojamā lodziņā, ar „Atcelt”, ritenīti un vilkšanu | 0.53.0 |
-| „Vajag skaidrojumus tādus kā Dropbox, lai var saprast, kas ko dara” | 0.58.0: „?” pie izvēlēm visā rīkā; testa vidē vēl nav |
+| „Vajag skaidrojumus tādus kā Dropbox, lai var saprast, kas ko dara” | 0.58.0: „?” pie izvēlēm visā rīkā; testa vidē kopš 0.61.0 |
 | Vienai personai vairākas kameras taktiskiem manevriem, vadītāja un individuālajā režīmā, ar dažādiem mērķiem no bibliotēkas un vingrinājumiem | Individuāli 0.62.0, vadītājam 0.64.0 (pārbaudīts ar imitāciju); vingrinājumi pār vairākām kamerām vēl nav |
 | Kameras attēla spoguļošana („ieviest”) | 0.55.1; pārbaudīts ar imitāciju |
 | Tuvināšanā „nemainīt loga izmēru, mainīt skatu”, pārvietošana ar peli | 0.61.0; pārbaudīts ar imitāciju |

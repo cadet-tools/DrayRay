@@ -8,20 +8,21 @@
 
 Lapa ir projekta vadības centrs: paralēlie darbi, rinda uz testa vidi, aprobācija, kļūdu reģistrs, versiju vēsture, atjaunošanas punkti un gaidāmie lēmumi. Pirms darba pārņemšanas tur redzams, kurš aģents ko dara un kurā zarā; apstājoties (arī limita dēļ) pieraksta, no kuras vietas turpināt.
 
-**DRYRAY CONTROL 1.1.0** ([control/README.md](../control/README.md)): izvietots 28.12., aprobācijas glabātuve `cadet-tools/dryray-aprobacija` pieslēgta. Jāņa atzīmes pirms darba nolasa no turienes (`aprobacija/<versija>.json`) un izvērtēto atzīmē ar `seen`.
+**DRYRAY CONTROL 1.4.0** ([control/README.md](../control/README.md)): izvietots 29.12., aprobācijas glabātuve `cadet-tools/dryray-aprobacija` pieslēgta. Jāņa atzīmes pirms darba nolasa no turienes (`aprobacija/<versija>.json`) un izvērtēto atzīmē ar `seen`.
 
-**Stāvoklis 29.12.2026., ap 08:45 UTC** (vēlāk tajā pašā dienā papildināts):
+**Stāvoklis 30.12.2026.** Pārņemšanas pārbaude un audits: [STATUSS](nodosana/STATUSS.md).
 
 | Kas | Vērtība |
 |---|---|
 | `main` un publiskā vide | 0.49.3: 0.49.2 funkcijas ar īstu kameru (Jānis 28.12.) |
 | Testa vide | **0.74.0** (interaktīvs ceļvedis; izvietota 29.12. vakarā, pilnās pārbaudes zaļas), zars `claude/project-thread-r9jpnf`, [PR 34](https://github.com/cadet-tools/DrayRay/pull/34) (melnraksts), gaida Jāņa aprobāciju. Kas tajā ir: [CHANGELOG](../CHANGELOG.md) |
-| Zarā `pm6k14` | Studio scenāriju bibliotēka (ST 1. solis) |
-| Nākamie darbi | F01–F10 ([uzdevums](uzdevumi/14_rezimi_un_8_pozicijas.md)) nodošana un aprobācija; [Studio ST01–ST16](uzdevumi/07_studio.md); ceļveža 2. solis (pārējās tēmas) pēc Jāņa pārbaudes |
+| Studio | scenāriju bibliotēka (ST 1. solis) ir testa vidē kopš 0.71.0 |
+| Nākamais lielais darbs | P16–P25 integrētais aprobācijas režīms (CONTROL K-19), vispirms makets |
+| Citi darbi | F01–F10 ([uzdevums](uzdevumi/14_rezimi_un_8_pozicijas.md)) nodošana un aprobācija; [Studio ST01–ST16](uzdevumi/07_studio.md); ceļveža 2. solis (pārējās tēmas) pēc Jāņa pārbaudes |
 | Vēlāk | trāpījumu īsa saglabāšana telefonā; darbs bez interneta (`mwjxn4-03f`) |
 | Aprobācija | tikai [DRYRAY CONTROL](https://dryray-control.cadet-latvia.workers.dev); atsevišķus dokumentus neveido |
 | Pārbaudes | viss jaunais pārbaudīts tikai ar imitāciju |
-| Atjaunošanas punkti | `atjaunosana-v0.28.0`, `atjaunosana-v0.49.2`, `atjaunosana-v0.69.0` |
+| Atjaunošanas punkti | [SAKT_SEIT 8.](SAKT_SEIT.md#8-iepriekšējas-versijas-atjaunošana) |
 
 Versijas testa vidē nonāk secīgi vienā zarā; pirms push uz PR 34 saskaņo ar tveršanas pavedienu. Visi zari un PR: [plāns](DRYRAY_PLANS.md#zari-un-pr). Noteikumi: [AGENTS.md](../AGENTS.md).
 

@@ -1,6 +1,6 @@
 # Funkcionalitātes un prasību reģistrs
 
-Ģenerēts ar [registri.py](registri.py) no CONTROL datiem (`progress/data.json`, 2026-12-30T17:40:00Z) un [CHANGELOG](../../CHANGELOG.md). Identifikatori ir tie paši, kas CONTROL panelī. Jāņa sākotnējie formulējumi un papildinājumu vēsture: [prasību reģistrs](../DRYRAY_PLANS.md#jāņa-prasību-reģistrs) un [uzdevumi](../uzdevumi/).
+Ģenerēts ar [registri.py](registri.py) no CONTROL datiem (`progress/data.json`, 2026-12-30T21:20:00Z) un [CHANGELOG](../../CHANGELOG.md). Identifikatori ir tie paši, kas CONTROL panelī. Jāņa sākotnējie formulējumi un papildinājumu vēsture: [prasību reģistrs](../DRYRAY_PLANS.md#jāņa-prasību-reģistrs) un [uzdevumi](../uzdevumi/).
 
 Kolonnas: U uzbūvēts, A automātiski pārbaudīts (imitācija), T testa vidē, Ap Jāņa praktiski apstiprināts, P publicēts.
 
@@ -12,7 +12,7 @@ Kolonnas: U uzbūvēts, A automātiski pārbaudīts (imitācija), T testa vidē,
 | 00-02 | Pamatversija D3 sakārtota (0.13.0); pauze un iestatījumu saglabāšana atjaunota | publicēts | 0.13.0 | main | jā | jā | n/a | – | jā | – | – |
 | 00-03 | Jaunā saskarne ar šūnām, LV un EN (0.14.0) | publicēts | 0.14.0 | main | jā | jā | n/a | – | jā | – | – |
 | 00-04 | Stabilitāte, automātiskie testi, instrukcijas, licenču uzskaite (0.15.0) | publicēts | 0.15.0 | main | jā | jā | n/a | – | jā | – | – |
-| 00-05 | Izglītības režīms un aktivitāšu redaktors (0.16.0–0.17.0) | publicēts | 0.16.0 | main | jā | jā | n/a | – | jā | – | Vēlāk izņemts no galvenās navigācijas, saglabāts vēsturē |
+| 00-05 | Izglītības režīms un aktivitāšu redaktors (0.16.0–0.17.0) | publicēts | 0.16.0 | main | jā | jā | n/a | n/a | jā | – | Vēlāk izņemts no galvenās navigācijas, saglabāts vēsturē. Aprobācija neattiecas: sadaļa ir arhīvā (lēmums L7, 28.12.) |
 | 00-06 | Produkta platforma (0.18.0) | publicēts | 0.18.0 | main | jā | jā | n/a | – | jā | – | – |
 | 00-07 | Spoguļošana: kameras attēls apgriezts pa kreisi un pa labi | gaida aprobāciju | 0.55.1 | r9jpnf | jā | jā | jā | – | – | – | Testa vidē 0.61.0; pārbaudīts tikai ar imitāciju |
 | 00-08 | Izglītības režīms netiek turpināts, paliek arhīvā | atlikts | – | – | – | n/a | n/a | n/a | – | – | Tavs lēmums |
@@ -30,7 +30,7 @@ Kolonnas: U uzbūvēts, A automātiski pārbaudīts (imitācija), T testa vidē,
 | 02-01 | Jaunā saskarne, DRYRAY nosaukums, drošības animācijas (0.20.0–0.20.1) | publicēts | 0.20.0 | main | jā | jā | jā | – | jā | – | – |
 | 02-02 | Kameras skats treniņā, izvēle «Kamera / Grafiskais», BOOT, telefona labojumi (0.21.1–0.21.3) | publicēts | 0.21.1 | main | jā | jā | jā | – | jā | – | – |
 | 02-03 | Jauna kājene, informācija par rīku, privātuma politika | publicēts | – | main | jā | jā | jā | – | jā | – | – |
-| 02-04 | Codex dizaina audits un sakārtošana (0.46.x) | publicēts | 0.46.0 | main | jā | jā | jā | – | jā | – | – |
+| 02-04 | Codex dizaina audits un sakārtošana (0.46.x) | publicēts | 0.46.0 | main | jā | jā | jā | – | jā | B-03 | – |
 | 02-05 | Pilna šāviena cikla animācija (ceļš līdz šāvienam) | plānots | – | – | – | – | – | – | – | – | – |
 | 02-06 | Šāvienu animācija un analīze vadītāja grupas skatā | plānots | – | – | – | – | – | – | – | – | – |
 
@@ -57,24 +57,24 @@ Kolonnas: U uzbūvēts, A automātiski pārbaudīts (imitācija), T testa vidē,
 | T-09 | Vienai personai vairāki mērķi vienas kameras attēlā; sērija kopīga vai katrā mērķī (0.52.0) | gaida aprobāciju | 0.52.0 | r9jpnf | jā | jā | jā | – | – | – | – |
 | T-10 | Tuvināšana mērķa logā (0.55.0) | gaida aprobāciju | 0.55.0 | r9jpnf | jā | jā | jā | – | – | – | 0.55.0 testa vidē, gaida tavu pārbaudi |
 | T-11 | Katram dalībniekam sava lāzera krāsa un savs netveršanas lauks; vēlāk IR filtri un citas kameras | gaida aprobāciju | 0.55.0 | r9jpnf | jā | jā | jā | – | – | – | 0.55.0 testa vidē, gaida tavu pārbaudi |
-| T-12 | Telefona kadru skaita rādītājs un brīdinājums | gaida aprobāciju | 0.55.0 | r9jpnf | jā | jā | jā | – | – | – | 0.55.0 testa vidē, gaida tavu pārbaudi |
+| T-12 | Telefona kadru skaita rādītājs un brīdinājums | gaida aprobāciju | 0.55.0 | r9jpnf | jā | jā | jā | – | – | B-02 | 0.55.0 testa vidē, gaida tavu pārbaudi |
 | T-13 | Telefons īsi glabā trāpījumus, līdz dators apstiprina | plānots | – | – | – | – | – | – | – | B-02 | Atrasts: ar maz kadriem īsi uzliesmojumi nepienāk (25 no 30 pazuda) |
 | T-14 | Tuvināšanas lodziņā izvēle «nemainīt loga izmēru, mainīt skatu» | gaida aprobāciju | – | r9jpnf | jā | jā | jā | – | – | – | Testa vidē 0.61.0; pārbaudīts tikai ar imitāciju |
-| T-15 | 10 sekunžu atskaite tveršanas laukumam | gaida aprobāciju | 0.65.0 | r9jpnf | jā | jā | jā | – | – | B-05 | Plānots nākamajā versijā pēc 0.61.0 |
+| T-15 | 10 sekunžu atskaite tveršanas laukumam | gaida aprobāciju | 0.65.0 | r9jpnf | jā | jā | jā | – | – | B-05 | Testa vidē kopš 0.65.0, labots 0.66.1 (B-05) |
 | T-16 | Tuvināšanas poga loga augšējā pogu rindā, nevis kameras attēla vidū | gaida aprobāciju | 0.61.1 | r9jpnf | jā | jā | jā | – | – | – | Testa vidē 0.61.1; pārbaudīts tikai ar imitāciju |
 
 ## 03. Savienojums, dalībnieku telefoni un nodarbības gaita
 
 | ID | Prasība | Statuss | Versija | Zars | U | A | T | Ap | P | Defekti | Turpmāk / piezīme |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 03-01 | Telefons kā datora kamera, arī mobilajos datos; vairāki telefoni (0.27.0) | Jānis apstiprināja | 0.27.0 | main | jā | jā | jā | jā | jā | B-02 | – |
+| 03-01 | Telefons kā datora kamera, arī mobilajos datos; vairāki telefoni (0.27.0) | Jānis apstiprināja | 0.27.0 | main | jā | jā | jā | jā | jā | B-01, B-02 | – |
 | 03-02 | Dalībnieka telefons ar savu mērķi (0.28.0) | Jānis apstiprināja | 0.28.0 | main | jā | jā | jā | jā | jā | – | Apstiprināji 27.12.: «funkcija arī darbojas» |
 | 03-03 | QR skeneris un savienojumi ar īstām ierīcēm (0.47.0) | Jānis apstiprināja | 0.47.0 | main | jā | jā | jā | jā | jā | – | – |
 | 03-04 | Pieteikšanās anketa sūta datus vadītājam | Jānis apstiprināja | – | main | jā | jā | jā | jā | jā | – | Apstiprināta tikai anketa |
 | 03-05 | Nodarbības gaita: rinda, izloze, «Esmu pozīcijā», «UGUNI», paziņojumu zvaniņš, vēsture telefonā | publicēts | – | main | jā | jā | jā | – | jā | – | Publicēta; visa gaita ar īstām ierīcēm nav apstiprināta |
 | 03-06 | 34 aprobācijas punkti (25.12.) un 29 punkti (26.12.) | publicēts | – | main | jā | jā | jā | – | jā | – | Izlaboti un publicēti; atsevišķi katru neesi apstiprinājis |
 | 03-07 | Apmācība pirms pozīcijas un kļūdu analīze | Jānis apstiprināja | – | main | jā | jā | jā | jā | jā | – | Apstiprināji Codex apmācības sadaļu; kļūdu analīzi atsevišķi nē |
-| 03-08 | 14 funkcionālie punkti F01–F24 no V0.46.0 (0.47.0) | publicēts | 0.46.0 | main | jā | jā | jā | – | jā | – | – |
+| 03-08 | 14 funkcionālie punkti F01–F24 no V0.46.0 (0.47.0) | publicēts | 0.46.0 | main | jā | jā | jā | – | jā | F01, F02, F08, F09, F11, F15, F16, F17, F19, F20, F21, F22, F23, F24 | – |
 | 03-09 | Kļūdaina trāpījuma neieskaitīšana (B06) un atskaņošana dalībniekam (B09) | publicēts | – | main | jā | jā | jā | – | jā | – | – |
 | 03-10 | «Turpināt» pozīcijā, pogas vienā rindā, milimetri analīzē (0.49.0) | publicēts | 0.49.0 | main | jā | jā | jā | – | jā | – | – |
 | 03-11 | Iemesls pie neaktīvas pogas «Uz treniņu» (0.49.1–0.49.2) | publicēts | 0.49.1 | main | jā | jā | jā | – | jā | – | – |
@@ -177,7 +177,7 @@ Kolonnas: U uzbūvēts, A automātiski pārbaudīts (imitācija), T testa vidē,
 | ID | Prasība | Statuss | Versija | Zars | U | A | T | Ap | P | Defekti | Turpmāk / piezīme |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 11-01 | Praktiskā sistēmas un drošības pārbaude ar īstu aprīkojumu | izstrādē | – | – | – | – | – | – | – | – | 28.12. ar īstu lāzeri un mērķi trāpījumi tiek tverti; pārējais vēl nav apstiprināts, arī global shutter kamera un IR lāzers |
-| 11-02 | K4: auto kalibrācijas fona vērtība izlabota, jāpārbauda ar aprīkojumu | uzbūvēts | – | r9jpnf | jā | – | – | – | – | K4 | – |
+| 11-02 | K4: auto kalibrācijas fona vērtība izlabota, jāpārbauda ar aprīkojumu | publicēts | 0.21.4 | main | jā | jā | jā | – | jā | K4 | Labojums be3d204 ir publiskajā 0.49.3 un testa 0.74.0; automātiski pārbaudīts ar imitāciju. Ar īstu aprīkojumu vēl jāpārbauda |
 | 11-03 | K1: nekustīgs gaišs laukums bloķē trāpījumus | plānots | – | – | – | – | – | – | – | K1 | – |
 | 11-04 | K2: IR profils bez manuālas ekspozīcijas neieskaita | plānots | – | – | – | – | – | – | – | K2 | – |
 | 11-05 | K3: trāpījuma vieta nobīdīta | plānots | – | – | – | – | – | – | – | K3 | – |
@@ -221,6 +221,7 @@ Kolonnas: U uzbūvēts, A automātiski pārbaudīts (imitācija), T testa vidē,
 | K-16 | DRYRAY CONTROL: tumšā, gaišā un sistēmas tēma, palielināms teksts un pieejamības iestatījumi visās sadaļās | gaida aprobāciju | CONTROL 1.2.0 | v2vjrk | jā | jā | n/a | – | n/a | – | Tavs uzdevums 29.12. naktī. Publisko un testa rīku neaiztikt |
 | K-17 | DRYRAY CONTROL aprobācijā pievienot bildes un uz tām norādīt kļūdas | gaida aprobāciju | CONTROL 1.3.0 | v2vjrk | jā | jā | n/a | – | n/a | – | Bultiņa, rāmis, aplis, teksts; gaida tavu pārbaudi |
 | K-18 | DRYRAY CONTROL aprobācijā sadaļa «Piezīmes no Claude saziņas»: visas sarunā teiktās piezīmes ar stāvokli un atzīmēšanu | gaida aprobāciju | CONTROL 1.4.0 | v2vjrk | jā | jā | – | – | – | – | – |
+| K-19 | Integrētais aprobācijas režīms testa vidē (P16–P25): slēdzis, ceļvedis pa soļiem, notikumu un kļūdu fiksēšana, komentāri, progress, sinhronizācija ar CONTROL, vēsture | plānots | – | v2vjrk | – | – | – | – | – | – | Uzdevums saņemts 30.12.; vispirms datora un telefona makets |
 
 ## NA. Neapstiprinātas nākotnes idejas
 

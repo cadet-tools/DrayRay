@@ -1,6 +1,6 @@
 # Sāc šeit: DRYRAY pārņemšana
 
-Šis ir viens sākumpunkts jebkuram īpašnieka autorizētam AI aģentam (Claude jebkurā kontā, Codex vai citam) vai cilvēkam, neatkarīgi no tā, kurš strādājis iepriekš. Tas der arī iepriekšējam izstrādātājam, kas atgriežas pēc pārtraukuma. Pašlaik paredzētais nākamais izstrādātājs ir Outland Claude konts; tas nav vienīgais iespējamais. Sarunu vēsture nav vajadzīga. Sastādīts 29.12.2026., papildināts 30.12.2026. Ja pārņem pēc nodošanas uzdevuma P01–P15, vispirms atver [tā stāvokli](nodosana/STATUSS.md).
+Šis ir viens sākumpunkts jebkuram īpašnieka autorizētam AI aģentam (Claude jebkurā kontā, Codex vai citam) vai cilvēkam, neatkarīgi no tā, kurš strādājis iepriekš. Tas der arī iepriekšējam izstrādātājam, kas atgriežas pēc pārtraukuma. Pašlaik paredzētais nākamais izstrādātājs ir Outland Claude konts; tas nav vienīgais iespējamais. Sarunu vēsture nav vajadzīga. Sastādīts 29.12.2026., papildināts 30.12.2026. Neatkarīgi pārbaudīts 30.12.2026. (P14). Vispirms atver [stāvokli](nodosana/STATUSS.md).
 
 **DRYRAY** (CADET.LV) ir pārlūkā darbināms lāzera šaušanas treniņu simulators: kamera atrod drukātu mērķi un lāzera punktu, programma skaita punktus. Autors un īpašnieks: Jānis Eglis. Repozitorijs `cadet-tools/DrayRay` ir **publisks**: tajā neliek atslēgas, frāzes, dalībnieku datus un privātas detaļas.
 
@@ -13,13 +13,13 @@
 | 3. Testa versija | 0.74.0 (zars `r9jpnf`, PR 34) |
 | 4. CONTROL versija | 1.4.0 |
 | 5. Jaunākais kods | `claude/project-thread-r9jpnf`; `bpo023` satur to pašu programmas kodu |
-| 6. Spēkā esošā dokumentācija | `claude/project-thread-bpo023` |
+| 6. Spēkā esošā dokumentācija | `claude/project-thread-2y0p9r` (satur visu `bpo023` un jaunākos labojumus) |
 | 7. CONTROL un tā dati | `claude/project-thread-v2vjrk` |
 | 8. Nepabeigts darbs zaros | `mwjxn4-03f` (bez interneta); PR 40, 29, 28 atvērti, saturs jau `r9jpnf`; pārējais [zaru kartē](nodosana/ZARI.md) |
 | 9. Gaida testa vidi | rinda ir tukša |
-| 10. Gaida aprobāciju | visas testa versijas 0.55.0–0.74.0 ([aprobācijas plāns](nodosana/APROBACIJAS_PLANS.md)) |
+| 10. Gaida aprobāciju | 72 no 83 pārbaudes soļiem (versijas 0.55.0–0.74.0); [skaitīšana](nodosana/CONTROL_UN_APROBACIJA.md), [aprobācijas plāns](nodosana/APROBACIJAS_PLANS.md) |
 | 11. Defekti, kas gaida labojumu | B-02 (labojumā), B-04, K1, K2, K3, K5, K6, K17; vēl 19 gaida atkārtotu pārbaudi |
-| 12. Gaida īpašnieka lēmumu | cenas un juridiskā persona (L1, atlikts); 3 pretrunas [īpašnieka lēmumos](nodosana/IPASNIEKA_LEMUMI.md) |
+| 12. Gaida īpašnieka lēmumu | CONTROL L16–L18 (1.0 apjoms), L19 (rezerves kopija), L1 (cenas, atlikts) |
 | 13. Vajadzīgās piekļuves | 7. sadaļa |
 | 14. Testi un izvietošana | 6. sadaļa |
 | 15. Iepriekšējas versijas atjaunošana | 8. sadaļa |
@@ -40,7 +40,7 @@
 
 1. Izlasi [AGENTS.md](../AGENTS.md) (vienīgais noteikumu fails). Atgriežoties pēc pārtraukuma, nepaļaujies uz savu atmiņu vai veco sarunu: vispirms skaties, ko pa to laiku izdarījuši citi.
 2. Ņem jaunāko kodu no zara `claude/project-thread-r9jpnf` (testa vide), **nevis no `main`** (tur ir vecāka, publicētā versija).
-3. Pārbaudi dzīvo stāvokli, jo šis fails noveco: `git fetch --all`, [PR 34](https://github.com/cadet-tools/DrayRay/pull/34), [HANDOFF zarā r9jpnf](https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-r9jpnf/docs/HANDOFF.md), [data.json zarā v2vjrk](https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-v2vjrk/progress/data.json) (`versions`, `ask`, `decisions`, `approvals`, `bugs`).
+3. Pārbaudi dzīvo stāvokli, jo šis fails noveco: `git fetch --unshallow` (ja klons nepilns), `git fetch --all`, [PR 34](https://github.com/cadet-tools/DrayRay/pull/34), [HANDOFF zarā r9jpnf](https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-r9jpnf/docs/HANDOFF.md), [data.json zarā v2vjrk](https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-v2vjrk/progress/data.json) (`versions`, `ask`, `decisions`, `approvals`, `bugs`).
 4. Ja atšķiras, pareizs ir repozitorijs un jaunākais Jāņa lēmums.
 5. Pirms maini programmu, pajautā Jānim, ar ko turpināt (skat. 5. sadaļu). Neapstiprinātas idejas (NA01–NA27) nebūvē.
 
@@ -51,7 +51,8 @@
 | `main` | publiskā programma 0.49.3 | push vai apvienošana **publicē publisko vidi** |
 | `r9jpnf` (PR 34, melnraksts) | apvienotā testa versija 0.74.0; jaunākais kods | push **pārraksta testa vidi** |
 | `v2vjrk` | DRYRAY CONTROL un progresa dati | koda push izvieto CONTROL; `data.json` maiņa neko neizvieto |
-| `bpo023` | spēkā esošā dokumentācija: `r9jpnf` kods + visu pavedienu dokumenti un [nodošanas mape](nodosana/STATUSS.md) | neko neizvieto, kamēr nav PR |
+| `2y0p9r` | **spēkā esošā dokumentācija**: `bpo023` + P14 un A01–A09 rezultāti + CONTROL dati | neko neizvieto, kamēr nav PR |
+| `bpo023` | iepriekšējais dokumentācijas zars: `r9jpnf` kods + visu pavedienu dokumenti | neko neizvieto, kamēr nav PR |
 | `mwjxn4-03f` | darbs bez interneta, nepabeigts | vēlāk |
 | `mwjxn4-041`, `codex/v0461-testi` | atcelts un aizstāts darbs | neņem |
 
@@ -128,9 +129,9 @@ Kad pārbaudes un izvietošana notiek GitHub: [DRYRAY_CLOUDFLARE.md](DRYRAY_CLOU
 | Google konts ar Apps Script starpnieku | tikai, ja maina `starpnieks/Code.gs` | izvieto Jānis ([kā](../starpnieks/README.md)) |
 | Google OAuth klients | 04. posms | vēl nav izveidots |
 
-Iepriekš konstatēts, ka pašlaik paredzētā izstrādātāja (Outland) GitHub kontam nebija ne rakstīšanas tiesību, ne piekļuves privātajam repozitorijam. 30.12. no šīs sesijas to atkārtoti pārbaudīt nevarēja (sadarbinieku saraksts nav pieejams).
+30.12. vakarā pārbaudīts: Outland konts lasa un raksta abos repozitorijos. Testa vide un CONTROL bez frāzes atbild 401, tāpēc to saturs no Outland konta nav apskatīts. Mākoņa sesijai trīs `*.cadet-latvia.workers.dev` adreses jāatļauj vides tīkla iestatījumos (Outland kontā izdarīts).
 
-**Privātais repozitorijs.** `main`: `aprobacija/<versija>.json` un attēli (raksta CONTROL serveris). Zars `claude/project-thread-bpo023`: `claude-nodosana-2026-12-30/` ar uzdevuma tekstu un projekta kopīgās mapes kopiju. Rezerves kopija: `git clone --mirror` uz īpašnieka datoru vai disku pēc katras lielākas aprobācijas kārtas; atjaunošana: `git push --mirror` uz jaunu **privātu** repozitoriju un tad jauns `APROBACIJA_GITHUB_TOKEN` (tikai šim repozitorijam, Contents read/write). Automātiska kopēšana nav ierīkota.
+**Privātais repozitorijs.** `main`: `aprobacija/<versija>.json` un attēli (raksta CONTROL serveris). Zars `claude/project-thread-bpo023`: `claude-nodosana-2026-12-30/` ar uzdevuma tekstu un projekta kopīgās mapes kopiju. Zars `claude/project-thread-2y0p9r`: tas pats un `aprobacija/agrakie-apstiprinajumi.json` (agrākie apstiprinājumi ar avotiem).
 
 **GitHub Secrets** (vērtības tikai tur un pie Jāņa): `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `TEST_PHRASE`, `APROBACIJA_GITHUB_TOKEN`. Darbplūsmas: `testi.yml` (pārbaudes un izvietošana), `cloudflare.yml`, `control.yml` (panelis), `starpnieks.yml`, `demonstracija.yml`.
 
@@ -145,16 +146,31 @@ Vecākie pārskati `claude.ai/artifact/…` ir Jāņa kontā un citam AI var neb
 | Sākotnējais neskartais | `audits-sakumstavoklis-2026-12-22` |
 | 0.13.0, 0.28.0, 0.45.0, 0.46.0, 0.46.3, 0.49.2, 0.69.0 | `atjaunosana-v<versija>` |
 | CONTROL un progresa lapa | `atjaunosana-control-v1.0.0`, `atjaunosana-progresa-lapa-v1`, `-v2` |
-| 0.49.3 (publiskā) | commit `dc7840d` zarā `main`; atsevišķa zara nav |
-| 0.74.0 (testa) | zars `r9jpnf`; atsevišķa zara nav |
+| 0.49.3 (publiskā) | commit `dc7840d` zarā `main`; atsevišķa zara nav, to izveido pirms nākamās publicēšanas |
+| 0.74.0 (testa) | commit `f9d6d6f` zarā `r9jpnf`; atsevišķa zara nav |
 
 Kārtība: izveido jaunu zaru no punkta, pārbaudi lokāli, parādi Jānim; publisko vidi maina tikai ar viņa vārdu, ar PR uz `main`, bez force push. Tūlītējai atritināšanai Cloudflare panelī var atgriezt iepriekšējo Worker izvietojumu (dara konta īpašnieks; šajā projektā nav izmēģināts).
+
+### Rezerves kopijas
+
+**Neatkarīgas kopijas pašlaik nav**: viss ir vienā GitHub kontā, un `main` nav aizsargāts pret pārrakstīšanu. Glabāšanas vietu izvēlas Jānis (CONTROL L19). Ieteiktā kārtība, bez jauna pakalpojuma, pēc katras publicēšanas un lielākas aprobācijas kārtas, bet vismaz reizi mēnesī:
+
+| Kas | Kā kopē | Kā atjauno |
+|---|---|---|
+| Publiskais repozitorijs (kods, dokumenti, CONTROL dati, visi zari) | `git clone --mirror https://github.com/cadet-tools/DrayRay` | `git push --mirror` uz jaunu tukšu repozitoriju |
+| Privātais repozitorijs (aprobācija, nodošanas arhīvs) | `git clone --mirror https://github.com/cadet-tools/dryray-aprobacija`; tikai šifrētā vai privātā diskā | `git push --mirror` uz jaunu **privātu** repozitoriju, tad jauns `APROBACIJA_GITHUB_TOKEN` (tikai šim repozitorijam, Contents read/write) un `APROBACIJA_REPO` failā `control/wrangler.json` |
+| Cloudflare | konfigurācija ir repozitorijā (`cloudflare/*.json`, `control/wrangler.json`, darbplūsmas); datubāzes nav | jauni Secrets un darbplūsmas palaišana; tas pārraksta vides, tāpēc tikai ar Jāņa vārdu |
+| GitHub Secrets | GitHub vērtības neatdod; Jānis glabā savā paroļu pārvaldniekā | ieraksta no jauna |
+| Apps Script starpnieks | kods `starpnieks/Code.gs`; izvietojums Google kontā | [starpnieks/README](../starpnieks/README.md); jauna adrese jāieraksta `app/src/connect/config.js` |
+| PR un to sarunas | spoguļklonā ir tikai PR commit (`refs/pull/*`); aprakstus un komentārus kopē atsevišķi, piemēram, `gh api "repos/cadet-tools/DrayRay/pulls?state=all&per_page=100"` | tikai lasīšanai |
+
+Izmēģināts 30.12.2026.: abu repozitoriju spoguļklons (88 MB un 73 MB) atjaunots tukšā lokālā repozitorijā; visas atsauces sakrita, `git fsck` bez kļūdām. Uz citu GitHub repozitoriju, Cloudflare un Apps Script atjaunošana nav izmēģināta.
 
 ## 9. Pārbaudīts un nepārbaudīts
 
 - Dokumentācija apkopota no repozitorija un pavedienu nodošanām; programmas testi nodošanas laikā nav laisti, jo mainīti tikai dokumenti.
-- **Neatkarīga pārņemšanas pārbaude bez sarunu vēstures nav veikta.** To var veikt jebkurš autorizēts jauns izstrādātājs: izpildi 1. soļus, atbildi uz tabulu „Īsās atbildes” tikai no repozitorija un pieraksti trūkumus [STATUSS](nodosana/STATUSS.md).
+- **Neatkarīgā pārņemšanas pārbaude (P14)** bez sarunu vēstures veikta 30.12.2026. no Outland konta; rezultāts un atlikušais: [STATUSS](nodosana/STATUSS.md#p14-neatkarīgā-pārņemšanas-pārbaude-30122026).
 
-## 10. Nākamais lielais darbs (nav sākts)
+## 10. Nākamais lielais darbs (uzdevums saņemts 30.12., nav sākts)
 
-**P16–P25: integrētais aprobācijas režīms DRYRAY testa vidē** (ieslēdzams režīms, secīgs interaktīvs saraksts, darbību un kļūdu automātiska pierakstīšana, īpašnieka komentāri un defekti, progress pa moduļiem, pauze un turpināšana, sinhronizācija ar CONTROL, vēsture). Pilno uzdevumu Jānis iedos atsevišķi; līdz tam neizstrādā. Pamats: [aprobācijas plāns](nodosana/APROBACIJAS_PLANS.md), [CONTROL analīze](nodosana/CONTROL_UN_APROBACIJA.md).
+**P16–P25: integrētais aprobācijas režīms DRYRAY testa vidē** (ieslēdzams režīms, secīgs interaktīvs saraksts, darbību un kļūdu automātiska pierakstīšana, īpašnieka komentāri un defekti, progress pa moduļiem, pauze un turpināšana, sinhronizācija ar CONTROL, vēsture). CONTROL K-19 un W18. Vispirms datora un telefona makets Jāņa apstiprināšanai. Pamats: [aprobācijas plāns](nodosana/APROBACIJAS_PLANS.md), [CONTROL analīze](nodosana/CONTROL_UN_APROBACIJA.md).

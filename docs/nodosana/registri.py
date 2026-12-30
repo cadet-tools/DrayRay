@@ -20,8 +20,14 @@ for a in d['approvals']:
     for c in a.get('checks', []):
         x = checks.setdefault(c['id'], dict(c, vers=[], items=a.get('items', [])))
         x['vers'].append(a['ver'])
-        if c.get('result') not in (None, 'none'):
+        if c.get('result') != 'na' and set(x.get('all', [])) == {'na'}:
+            x.update(t=c['t'], note=c.get('note', ''))
+        # „Nav attiecināms” vienā versijā neaizstāj atvērtu pārbaudi ar to pašu ID citā versijā.
+        if c.get('result') not in (None, 'none', 'na'):
             x.update(result=c['result'], note=c.get('note', ''), at=a['ver'])
+        x.setdefault('all', []).append(c.get('result'))
+for x in checks.values():
+    x['result'] = 'na' if set(x['all']) == {'na'} else 'none' if x.get('result') == 'na' else x.get('result')
 
 def cell(s):
     return re.sub(r'\s+', ' ', str(s or '')).replace('|', '/').strip() or '–'
@@ -44,17 +50,7 @@ def branch(i):
     return 'mwjxn4-03f' if i['id'] == '03-14' else '–'
 
 def bugs_for(i):
-    ids = []
-    if i['id'].startswith('11-'):
-        m = re.match(r'(K\d+)', i['t'])
-        ids += [m.group(1)] if m else []
-    if i['id'] == '07-10':
-        ids.append('B-06')
-    if i['id'] in ('T-13', '03-01'):
-        ids.append('B-02')
-    if i['id'] == 'T-15':
-        ids.append('B-05')
-    return ', '.join(ids)
+    return ', '.join(b['id'] for b in d['bugs'] if i['id'] in b.get('items', []))
 
 # Funkciju reģistrs
 out = ['# Funkcionalitātes un prasību reģistrs', '',
@@ -115,15 +111,15 @@ for title, lst, note in [('Līdz 1.0: vēl jāizdara vai jāaprobē', need, ''),
     out += ['## %s (%d)' % (title, len(lst)), ''] + ([note, ''] if note else []) + ['| ID | Posms | Prasība | Statuss |', '|---|---|---|---|']
     out += ['| %s | %s | %s | %s |' % (i['id'], i['phase'], cell(i['t']), ASK.get(i['id']) or ST.get(i['st'], i['st'])) for i in lst] + ['']
 out += ['## Neapstiprinātas idejas (%d)' % len(ideas), '', 'NA01–NA27, 1.0 apjomā neietilpst. Skat. [reģistru](FUNKCIJU_REGISTRS.md).', '',
-        '## Lēmuma jautājumi', '', '1. Vai 1.0 prasa arī 10.–13. posmu pilnā apjomā (licences, maksa, pārdošana, sensoru mērķis) un izturētas fiziskās pārbaudes? Priekšlikums: jā.',
-        '2. Vai 13. posmam pietiek ar uzdevumā rakstīto (NA17–NA23 neskaita)? Priekšlikums: jā.',
-        '3. Vai neapstiprinātā dalījuma „pēc 1.0” punkti tiešām ir pēc 1.0?', '']
+        '## Lēmuma jautājumi', '', 'Atbildes pieraksta CONTROL `decisions[]`; tur redzams, vai lēmums jau ir.', '', '1. **L16.** Vai 1.0 prasa arī 10.–13. posmu pilnā apjomā (licences, maksa, pārdošana, sensoru mērķis) un izturētas fiziskās pārbaudes? Priekšlikums: jā.',
+        '2. **L17.** Vai 13. posmam pietiek ar uzdevumā rakstīto (NA17–NA23 neskaita)? Priekšlikums: jā.',
+        '3. **L18.** Vai pēc 1.0 paliek 05-08 un 06-05, bet darbs bez interneta (03-14) ir 1.0? Priekšlikums: jā.', '']
 open('docs/nodosana/PLANS_1_0.md', 'w', encoding='utf-8').write('\n'.join(out) + '\n')
 
 # Aprobācijas plāns
-STAT = {'ok': 'Aprobēts', 'fail': 'Neizturēja pārbaudi', 'unclear': 'Aprobācija uzsākta', 'again': 'Gaida atkārtotu aprobāciju', 'na': 'Nav attiecināms'}
+STAT = {'ok': 'Aprobēts', 'fail': 'Neizturēja pārbaudi', 'unclear': 'Neskaidri definēts uzdevums', 'again': 'Gaida atkārtotu aprobāciju', 'na': 'Nav attiecināms'}
 items = [i for i in work if i['st'] not in ('later', 'cancelled') and 'ok' not in i.get('na', [])
-         and not (i['phase'] == '00' and i['id'] in ('00-01', '00-05'))]
+         ]
 def istat(i):
     if i.get('facts', {}).get('ok'):
         return 'Aprobēts'
@@ -168,15 +164,12 @@ out += ['', '## C. Agrākās aprobāciju kārtas (vēsture, neko nedzēst)', '',
         '| 27.–28.12., 0.47.0–0.49.2 | [prasību reģistrs](../DRYRAY_PLANS.md#jāņa-prasību-reģistrs) |',
         '| 28.12.–, pa testa versijām | CONTROL; atzīmes un attēli privātajā `cadet-tools/dryray-aprobacija`, `aprobacija/` |', '',
         '## D. Defekti', '', 'Defekts nav slēgts tikai tāpēc, ka labots: vajag atkārtotu pārbaudi un Jāņa apstiprinājumu. Slēgtos nedzēš.', '',
-        '| ID | Defekts | Konstatēts | Labots versijā | Statuss | Saistītā prasība / punkts |', '|---|---|---|---|---|---|']
+        'Ķēde: prasība → aprobācijas punkts → versija → defekts → labojuma commit → atkārtota aprobācija. Saites ir `data.json` laukos `items`, `checks`, `fix`, `missing`; „trūkst” nozīmē, ka saite nav atrodama, un to neaizpilda ar minējumu. F ID šeit ir V0.46.0 defekti, nevis 29.12. uzdevums F01–F10.', '',
+        '| ID | Defekts | Konstatēts | Labots versijā | Statuss | Prasība | Aprobācijas punkts | Labojuma commit | Trūkst |', '|---|---|---|---|---|---|---|---|---|']
 BST = {'approval': 'tehniski novērsts, gaida atkārtotu pārbaudi', 'doing': 'labojums izstrādē', 'planned': 'atvērts', 'ok': 'Jānis apstiprināja', 'later': 'atlikts'}
-link = {}
-for i in work:
-    for b in bugs_for(i).split(', '):
-        if b: link.setdefault(b, []).append(i['id'])
 for b in d['bugs']:
-    out.append('| %s | %s | %s | %s | %s | %s |' % (b['id'], cell(b['title']), cell(b.get('foundIn') or b.get('found')), cell(b.get('fixedIn')),
-               BST.get(b['st'], b['st']), cell(', '.join(link.get(b['id'], [])) or ('F punkts (03-08)' if b['id'].startswith('F') else ''))))
+    out.append('| %s | %s | %s | %s | %s | %s | %s | %s | %s |' % (b['id'], cell(b['title']), cell(b.get('foundIn') or b.get('found')), cell(b.get('fixedIn')),
+               BST.get(b['st'], b['st']), *(cell(', '.join(b.get(k, []))) for k in ('items', 'checks', 'fix', 'missing'))))
 open('docs/nodosana/APROBACIJAS_PLANS.md', 'w', encoding='utf-8').write('\n'.join(out) + '\n')
 
 # Skaitļi

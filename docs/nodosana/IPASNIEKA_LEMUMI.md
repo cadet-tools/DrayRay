@@ -40,10 +40,12 @@ Pilns saraksts ir [AGENTS.md](../../AGENTS.md). Papildus:
 
 ## Zināmās pretrunas, kurās vajag Jāņa lēmumu
 
+1. un 2. jautājums ir CONTROL lēmumos L16 un L17 (saistītais L18); atbildi pieraksta tur. 3. pretruna novērsta 30.12. AGENTS.md tekstā.
+
 1. **Kas ir 1.0.** 30.12.: izpildīts 13 posmu plāns. Agrāk dokumentos: 1.0.0 pēc izturētām fiziskajām pārbaudēm; posmi 01–09 kā pirmā pārdodamā versija. Jautājums: vai 1.0 prasa arī visu 10.–13. posmu (licences un maksa, testēšana, publicēšana, sensori) un fiziskās pārbaudes? Ieteikums: jā, abus.
 2. **13. posms (sensori)** ir 13 posmu plānā, bet sensoru un trigeru idejas NA17–NA23 nav apstiprinātas. Jautājums: vai 1.0 pietiek ar 13. posma uzdevumā rakstīto? Ieteikums: jā, NA idejas neskaitīt.
 3. **„Dara tikai kārtējo posmu” (AGENTS.md, 23.12.)** pret vēlāko atļauju paralēliem darbiem (24.–25.12.). Praksē posmi 05, 07 un 09 darīti paralēli. Spēkā vēlākā atļauja apstiprināta plāna ietvaros.
 
 ## Nākamais darba bloks (nav sākts, to pārņem nākamais izstrādātājs)
 
-**P16–P25: integrēts aprobācijas režīms testa vidē.** Koncepts: aprobācijas režīma slēdzis īpašniekam; secīgs interaktīvs pārbaudes saraksts; darbību un programmas kļūdu automātiska fiksēšana; komentāru un defektu ievade; progress pa moduļiem un kopā; pārtraukšana un turpināšana; sinhronizācija ar CONTROL; agrāko aprobāciju vēsture. Pilno uzdevumu Jānis iesniegs atsevišķi; **bez tā nesākt.**
+**P16–P25: integrēts aprobācijas režīms testa vidē.** Koncepts: aprobācijas režīma slēdzis īpašniekam; secīgs interaktīvs pārbaudes saraksts; darbību un programmas kļūdu automātiska fiksēšana; komentāru un defektu ievade; progress pa moduļiem un kopā; pārtraukšana un turpināšana; sinhronizācija ar CONTROL; agrāko aprobāciju vēsture. Uzdevums saņemts 30.12.; CONTROL K-19. Vispirms makets.

@@ -19,7 +19,7 @@ Datu maiņa: `git pull`, labo `data.json` (`updated` vēlāks par iepriekšējo)
 ## Stāvoklis
 
 - CONTROL 1.4.0 ir izvietots. Testa vidē 0.74.0, publiski 0.49.3.
-- Aprobācijas punkti ir līdz AP-82, piezīmes līdz PZ-222, kļūdas līdz B-06.
+- Aprobācijas punkti ir līdz AP-83, piezīmes līdz PZ-223, kļūdas līdz B-06, lēmumi līdz L19, darbi līdz W18.
 - Nesaglabātu izmaiņu šim darbam nav.
 
 ## Īpašnieka lēmumi par paneli
@@ -35,13 +35,13 @@ Datu maiņa: `git pull`, labo `data.json` (`updated` vēlāks par iepriekšējo)
 - `06-21` atkārtoja `05-06` un ir atzīmēts „Atcelts”.
 - NA priekšlikumiem statusa birkā rakstīts „Atlikts”, pilnais statuss ir tekstā.
 - Posmu un paralēlo darbu statusi balstās uz pavedienu ziņojumiem; pirms paļauties, salīdzini ar CHANGELOG un CI.
-- Zaru karti un P01–P04 inventarizāciju dara dokumentācijas pārņemšanas darbs; kad tā gatava, saite jāieliek panelī.
+- Defektu saites (`bugs[].items`, `checks`, `fix`, `missing`) panelis pašlaik rāda tikai vēstures rindā.
 
 ## Nav pārbaudīts
 
 - Panelis uz īsta telefona.
 - Codex piekļuve privātajam aprobāciju repozitorijam.
-- Privātā repozitorija saturu šis darbs tieši nelasīja; pirms apgalvo, ka kas ir vai nav aprobēts, atver paneli.
+- Privātais repozitorijs izlasīts 30.12.: `main` ir tikai automātiskās pārbaudes dati `0.0.0`, Jāņa atzīmju nav.
 
 ## Nākamais solis
 

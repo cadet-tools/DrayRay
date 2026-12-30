@@ -42,7 +42,7 @@ Trūkstošos statusus pievieno P16–P25 darbā; jaunu interaktīvo paneli šaj�
 4. Sīks, nesaistīts labojums citus apstiprinājumus neanulē.
 5. Automātiska pārbaude, apvienošana un publicēšana nav aprobācija.
 
-**Stāvoklis 30.12.:** privātā repo `main` zarā ir tikai automātiskās pārbaudes dati `aprobacija/0.0.0`; Jāņa atzīmes panelī nav atrastas. Zināmie apstiprinājumi nāk no sarunām un ir ierakstīti `data.json` un prasību reģistrā. Versiju lēmums (`decision`) nav dots nevienai no 14 kārtām A1–A14.
+**Stāvoklis 30.12.:** privātā repo `main` zarā ir tikai automātiskās pārbaudes dati `aprobacija/0.0.0`; Jāņa atzīmju panelī nav. Zināmie apstiprinājumi (9 prasības un 4 soļi; tās ir dažādas vienības, nesummē) nāk no sarunām; to avoti, datumi, versijas un citāti ir privātajā repo, zarā `claude/project-thread-2y0p9r`, `aprobacija/agrakie-apstiprinajumi.json`. Pierādījumu failu nevienam no tiem nav. Versiju lēmums (`decision`) nav dots nevienai no 14 kārtām A1–A14.
 
 ## Defektu izsekojamība (P09)
 
@@ -50,7 +50,7 @@ Trūkstošos statusus pievieno P16–P25 darbā; jaunu interaktīvo paneli šaj�
 
 [Defektu saraksts](APROBACIJAS_PLANS.md#d-defekti): 27 defekti, no tiem 19 tehniski novērsti un gaida pārbaudi, 1 labojumā, 7 atvērti, 0 Jāņa apstiprināti. Atsevišķa „atlikts ar pamatojumu” nav; K1–K6 labošana pēc plāna ir 11. posmā.
 
-Trūkumi ķēdē: daļai defektu nav saites uz konkrētu prasību vai commit; punktam nav defekta lauka. To nedrīkst aizpildīt ar minējumiem.
+Kopš 30.12. katram defektam `data.json` ir `items`, `checks`, `fix` un `missing`. Saite uz prasību ir 26 defektiem (B-04 ir testa kļūda), uz labojuma vai brīdinājuma commit 20, uz konkrētu pārbaudes soli `AP-nn` tikai 3 (B-02, B-05, B-06). Pārējiem 23 produkta defektiem konkrēta soļa nav; tos izveido P17. Trūkstošo nedrīkst aizpildīt ar minējumiem.
 
 ## Progress (P10)
 
@@ -58,15 +58,28 @@ Skaitļi no `data.json` (atliktās, atceltās un neattiecināmās neskaita; NA i
 
 | Rādītājs | Skaits |
 |---|---|
-| Apstiprinātas prasības (bez NA) | 133 |
-| Uzbūvētas | 94 no 128 |
-| Automātiski pārbaudītas (imitācija) | 85 no 119 |
-| Testa vidē | 72 no 110 |
+| Prasības kopā (bez NA) | 134 |
+| no tām aktīvas (bez 4 atliktām un 1 atceltas) | 129 |
+| Uzbūvētas | 94 no 129 |
+| Automātiski pārbaudītas (imitācija) | 86 no 120 |
+| Testa vidē | 73 no 111 |
 | Jāņa praktiski apstiprinātas | 9 no 119 |
-| Publicētas | 30 no 117 |
-| Aprobācijas soļi `AP-nn` | 82, no tiem „darbojas” 4 |
-| Atvērti vai nepārbaudīti defekti | 27 |
+| Publicētas | 31 no 118 |
+| Aprobācijas soļi, unikāli `AP-nn` | 83: 4 darbojas, 7 neattiecas, 72 nav pārbaudīti |
+| Atvērti vai nepārbaudīti defekti | 27 (19 gaida pārbaudi, 1 labojumā, 7 atvērti) |
 | Neapstiprinātas idejas | 27 |
+
+### Kāpēc bija 119, 118 un 82 (A03, 30.12.)
+
+| Uzskaite | Bija | Ir | Pamatojums |
+|---|---|---|---|
+| Aprobējamās prasības CONTROL | 119 | 118 + 1 jauna = 119 | 00-05 (izglītības režīms) skaitīja CONTROL, bet ne plāns. Sadaļa ir arhīvā (L7), tāpēc aprobācija tai neattiecas. Pieskaitīta jaunā K-19 (P16–P25) |
+| `APR-` punkti aprobācijas plānā | 118 | 119 | tas pats noteikums, ko lieto CONTROL (`na` satur `ok`); izņēmumu vairs nav skriptā |
+| Unikālie soļi `AP-nn` | 82 | 83 | AP-12 bija dots divām dažādām pārbaudēm: vingrinājumi un bibliotēka (0.61.0, 0.61.1) un logu skaits (0.62.0). Otrā tagad ir AP-83 |
+| Soļu rindas pa versijām | 94 | 95 | 83 unikāli un 12 atkārtojumi (9 ID vairākās versijās) |
+| Vēsturiski soļi | – | 7 | AP-69–AP-75: 0.73.0 ceļvedis noraidīts, aizstāts ar 0.74.0 |
+
+No 134 prasībām aprobācijai neattiecas 10 aktīvas (00-01, 00-05, K-02, K-04–K-09, K-13); 5 ir atliktas vai atceltas (00-08, 03-14, 10-02, 12-02, 06-21). Vienu soli vairākās versijās progresā skaita vienreiz. Neviens ieraksts nav dzēsts.
 
 Publiskā versija 0.49.3, testa versija 0.74.0, CONTROL 1.4.0.
 
@@ -76,6 +89,6 @@ Novecojušie ieraksti (06-01, 06-04, 06-09–06-14, 06-21, K-12, K-14, W1, W11) 
 
 ## Paralēlie darbi (P11)
 
-CONTROL `work[]` ir W1–W16 (30.12. pievienoti trūkstošie W14–W16); rinda „Gaida testa vidi” ir tukša. Saite uz šo mapi panelī ir grupā „Caurviju prasības”; atsevišķo failu adreses W16 tekstā nav klikšķināmas. Aktīvo zaru stāvoklis: [STATUSS](STATUSS.md) un [zaru karte](ZARI.md).
+CONTROL `work[]` ir W1–W18 (W17: P14 un A01–A09; W18: P16–P25, nav sākts); rinda „Gaida testa vidi” ir tukša. Saite uz šo mapi panelī ir grupā „Caurviju prasības”; atsevišķo failu adreses W16 tekstā nav klikšķināmas. Aktīvo zaru stāvoklis: [STATUSS](STATUSS.md) un [zaru karte](ZARI.md).
 
 Noteikumi: `data.json` pirms labošanas paņem jaunāko un saglabā caur `node progress/check.cjs`; cita aģenta ierakstus nedzēš un aktīvu darbu nepārņem bez saskaņošanas; kopīgo testa vidi maina tikai ar Jāņa vārdu un pa vienai versijai.

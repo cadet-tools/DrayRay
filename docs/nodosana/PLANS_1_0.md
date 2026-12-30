@@ -69,7 +69,6 @@ Jāņa virziens (30.12.2026.): **līdz 1.0 jāizpilda sākotnējais 13 posmu pl�
 | 09-04 | 09 | Dalībnieka QR uz savu pārskatu ar «Saglabāt sev» | plānots |
 | 10-01 | 10 | Licenču serveris, izmēģinājumi, organizāciju vietas, kodi | plānots |
 | 11-01 | 11 | Praktiskā sistēmas un drošības pārbaude ar īstu aprīkojumu | izstrādē |
-| 11-02 | 11 | K4: auto kalibrācijas fona vērtība izlabota, jāpārbauda ar aprīkojumu | uzbūvēts |
 | 11-03 | 11 | K1: nekustīgs gaišs laukums bloķē trāpījumus | plānots |
 | 11-04 | 11 | K2: IR profils bez manuālas ekspozīcijas neieskaita | plānots |
 | 11-05 | 11 | K3: trāpījuma vieta nobīdīta | plānots |
@@ -91,8 +90,9 @@ Jāņa virziens (30.12.2026.): **līdz 1.0 jāizpilda sākotnējais 13 posmu pl�
 | K-16 | K | DRYRAY CONTROL: tumšā, gaišā un sistēmas tēma, palielināms teksts un pieejamības iestatījumi visās sadaļās | gaida aprobāciju |
 | K-17 | K | DRYRAY CONTROL aprobācijā pievienot bildes un uz tām norādīt kļūdas | gaida aprobāciju |
 | K-18 | K | DRYRAY CONTROL aprobācijā sadaļa «Piezīmes no Claude saziņas»: visas sarunā teiktās piezīmes ar stāvokli un atzīmēšanu | gaida aprobāciju |
+| K-19 | K | Integrētais aprobācijas režīms testa vidē (P16–P25): slēdzis, ceļvedis pa soļiem, notikumu un kļūdu fiksēšana, komentāri, progress, sinhronizācija ar CONTROL, vēsture | plānots |
 
-## Līdz 1.0: jau apvienots, publicēts vai apstiprināts (41)
+## Līdz 1.0: jau apvienots, publicēts vai apstiprināts (42)
 
 Publicēts nenozīmē praktiski aprobēts; skat. aprobācijas plānu.
 
@@ -133,6 +133,7 @@ Publicēts nenozīmē praktiski aprobēts; skat. aprobācijas plānu.
 | 04-02 | 04 | Sēriju vēsture ierīcē, grafiki, analīze, grupas, CSV eksports, bez limita (0.22.0–0.24.1) | publicēts |
 | 05-07 | 05 | Projektora mērķis (duelējošais koks) jaunā logā, kalibrācija bez stūra kodiem | Jānis apstiprināja |
 | 09-01 | 09 | Dalībnieku grupas un salīdzinājums (daļa izdarīta agrāk) | publicēts |
+| 11-02 | 11 | K4: auto kalibrācijas fona vērtība izlabota, jāpārbauda ar aprīkojumu | publicēts |
 | K-02 | K | Vienots dizains, pārbaude telefonā un datorā pirms nodošanas tev | apvienots |
 | K-04 | K | Dokumentācijas sakārtošana: posmu tabula, zari un nodošana atbilst šodienas stāvoklim | apvienots |
 | K-05 | K | Ja beidzas lietojuma limits, darbu saglabā un turpina, kad limits atjaunojas | apvienots |
@@ -168,7 +169,9 @@ NA01–NA27, 1.0 apjomā neietilpst. Skat. [reģistru](FUNKCIJU_REGISTRS.md).
 
 ## Lēmuma jautājumi
 
-1. Vai 1.0 prasa arī 10.–13. posmu pilnā apjomā (licences, maksa, pārdošana, sensoru mērķis) un izturētas fiziskās pārbaudes? Priekšlikums: jā.
-2. Vai 13. posmam pietiek ar uzdevumā rakstīto (NA17–NA23 neskaita)? Priekšlikums: jā.
-3. Vai neapstiprinātā dalījuma „pēc 1.0” punkti tiešām ir pēc 1.0?
+Atbildes pieraksta CONTROL `decisions[]`; tur redzams, vai lēmums jau ir.
+
+1. **L16.** Vai 1.0 prasa arī 10.–13. posmu pilnā apjomā (licences, maksa, pārdošana, sensoru mērķis) un izturētas fiziskās pārbaudes? Priekšlikums: jā.
+2. **L17.** Vai 13. posmam pietiek ar uzdevumā rakstīto (NA17–NA23 neskaita)? Priekšlikums: jā.
+3. **L18.** Vai pēc 1.0 paliek 05-08 un 06-05, bet darbs bez interneta (03-14) ir 1.0? Priekšlikums: jā.
 

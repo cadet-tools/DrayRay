@@ -38,7 +38,7 @@ Ja dokumenti ir pretrunā: jaunākais Jāņa lēmums, tad `DRYRAY_PRODUKTS.md`, 
 ## Noteikumi
 
 - Izstrāde notiek `app/`. `legacy/` nemaina.
-- Dara tikai kārtējo posmu.
+- Dara tikai uzdoto vai apstiprināto darbu; paralēli zari apstiprināta plāna ietvaros ir atļauti (24.–25.12. lēmums).
 - Nepabeigtas funkcijas rāda ar žetonu „Izstrādē” un nekad ar izdomātiem datiem.
 - Katrs teksts latviski un angliski.
 - Nosaukums **DRYRAY**, saīsinājums **DR**, produkts CADET.LV, saziņa cadet.latvia@gmail.com.
@@ -72,7 +72,7 @@ Viss, kas notiek ar DRYRAY: [PROGRESS.md](https://github.com/cadet-tools/DrayRay
 Notikums ir jauna prasība vai ideja, statusa maiņa, jauna versija testa vai publiskajā vidē, apvienošana, apturēts darbs vai jautājums Jānim.
 
 1. Atjauno dokumentāciju: [plāns un prasību reģistrs](docs/DRYRAY_PLANS.md), [nodošana](docs/HANDOFF.md) un citi dokumenti, kurus notikums skar.
-2. Uzturi progresa un plāna lapu. Līdz lapa ir `main`, tās dati un kārtība ir zarā `claude/project-thread-v2vjrk` (`progress/README.md`); citi pavedieni ziņo lapas pavedienam. Ziņā: ko, posms, versija, statuss, izstrādātājs (Claude, Codex vai cits), zars, PR; atsevišķi, kas uzbūvēts, automātiski pārbaudīts, testa vidē, Jāņa aprobēts un publicēts. `data.json` pirms labošanas paņem jaunāko un saglabā tikai caur `node progress/check.cjs`; cita aģenta ierakstus nedzēš.
+2. Uzturi progresa un plāna lapu. Līdz lapa ir `main`, tās dati un kārtība ir zarā `claude/project-thread-v2vjrk` (`progress/README.md`); datus atjauno pats darba darītājs (jebkurš konts) tajā pašā darbā, citu starpnieku negaida (30.12.2026.: iepriekšējā konta pavediens citam kontam nav sasniedzams). Ierakstā: ko, posms, versija, statuss, izstrādātājs (Claude, Codex vai cits), zars, PR; atsevišķi, kas uzbūvēts, automātiski pārbaudīts, testa vidē, Jāņa aprobēts un publicēts. `data.json` pirms labošanas paņem jaunāko un saglabā tikai caur `node progress/check.cjs`; cita aģenta ierakstus nedzēš.
 3. Kad jaunākā dokumentācija ir gatava, uzreiz ziņo Jānim.
 4. Par katru jaunu versiju uzreiz ziņo Jānim: versija, kur tā ir un kas tajā ir.
 5. Katrai jaunai testa versijai ieraksti aprobācijas punktus DRYRAY CONTROL uzskaitē (`approvals[]`); atsevišķu dokumentu neveido (Jāņa lēmums 29.12.2026.). Obligāti visiem aģentiem; kārtība: [progress/README.md](progress/README.md#aprobācijas-uzskaite).

@@ -21,7 +21,7 @@ Punkta ID ir `APR-` + prasības ID. Komentārs, pierādījumi un datums tukši, 
 | APR-02-01 | Jaunā saskarne, DRYRAY nosaukums, drošības animācijas (0.20.0–0.20.1) | Lietotāja ceļš, DRYRAY nosaukums, drošība | 0.20.0 | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | – | – |
 | APR-02-02 | Kameras skats treniņā, izvēle «Kamera / Grafiskais», BOOT, telefona labojumi (0.21.1–0.21.3) | Lietotāja ceļš, DRYRAY nosaukums, drošība | 0.21.1 | iPhone un Android + dators | jā | Nav pārbaudīts | – | – | – |
 | APR-02-03 | Jauna kājene, informācija par rīku, privātuma politika | Lietotāja ceļš, DRYRAY nosaukums, drošība | – | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | – | – |
-| APR-02-04 | Codex dizaina audits un sakārtošana (0.46.x) | Lietotāja ceļš, DRYRAY nosaukums, drošība | 0.46.0 | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | – | – |
+| APR-02-04 | Codex dizaina audits un sakārtošana (0.46.x) | Lietotāja ceļš, DRYRAY nosaukums, drošība | 0.46.0 | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | B-03 | – |
 | APR-02-05 | Pilna šāviena cikla animācija (ceļš līdz šāvienam) | Lietotāja ceļš, DRYRAY nosaukums, drošība | vēl nav uzbūvēts | dators un telefons, Chrome un Safari | – | Nav pārbaudīts | – | – | – |
 | APR-02-06 | Šāvienu animācija un analīze vadītāja grupas skatā | Lietotāja ceļš, DRYRAY nosaukums, drošība | vēl nav uzbūvēts | dators un telefons, Chrome un Safari | – | Nav pārbaudīts | – | – | – |
 | APR-CF-01 | Cloudflare testa vide ar frāzi un publiskā vide (0.20.2) | Testa un publiskā vide | 0.20.2 | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | – | – |
@@ -38,19 +38,19 @@ Punkta ID ir `APR-` + prasības ID. Komentārs, pierādījumi un datums tukši, 
 | APR-T-09 | Vienai personai vairāki mērķi vienas kameras attēlā; sērija kopīga vai katrā mērķī (0.52.0) | Uztveršana un tveršana | 0.52.0 | dators, web kamera (Logi C270), sarkans lāzers | jā | Nav pārbaudīts | – | – | – |
 | APR-T-10 | Tuvināšana mērķa logā (0.55.0) | Uztveršana un tveršana | 0.55.0 | dators, web kamera (Logi C270), sarkans lāzers | jā | Nav pārbaudīts | – | – | – |
 | APR-T-11 | Katram dalībniekam sava lāzera krāsa un savs netveršanas lauks; vēlāk IR filtri un citas kameras | Uztveršana un tveršana | 0.55.0 | global shutter + IR lāzers | jā | Nav pārbaudīts | – | – | – |
-| APR-T-12 | Telefona kadru skaita rādītājs un brīdinājums | Uztveršana un tveršana | 0.55.0 | iPhone un Android + dators | jā | Nav pārbaudīts | – | – | – |
+| APR-T-12 | Telefona kadru skaita rādītājs un brīdinājums | Uztveršana un tveršana | 0.55.0 | iPhone un Android + dators | jā | Nav pārbaudīts | – | B-02 | – |
 | APR-T-13 | Telefons īsi glabā trāpījumus, līdz dators apstiprina | Uztveršana un tveršana | vēl nav uzbūvēts | iPhone un Android + dators | – | Nav pārbaudīts | – | B-02 | – |
 | APR-T-14 | Tuvināšanas lodziņā izvēle «nemainīt loga izmēru, mainīt skatu» | Uztveršana un tveršana | – | dators, web kamera (Logi C270), sarkans lāzers | jā | Nav pārbaudīts | – | – | – |
 | APR-T-15 | 10 sekunžu atskaite tveršanas laukumam | Uztveršana un tveršana | 0.65.0 | dators, web kamera (Logi C270), sarkans lāzers | jā | Nav pārbaudīts | – | B-05 | – |
 | APR-T-16 | Tuvināšanas poga loga augšējā pogu rindā, nevis kameras attēla vidū | Uztveršana un tveršana | 0.61.1 | dators, web kamera (Logi C270), sarkans lāzers | jā | Nav pārbaudīts | – | – | – |
-| APR-03-01 | Telefons kā datora kamera, arī mobilajos datos; vairāki telefoni (0.27.0) | Savienojums, dalībnieku telefoni un nodarbības gaita | 0.27.0 | iPhone un Android + dators | jā | Aprobēts | jā, pašreizējā versijā | B-02 | 12-24 |
+| APR-03-01 | Telefons kā datora kamera, arī mobilajos datos; vairāki telefoni (0.27.0) | Savienojums, dalībnieku telefoni un nodarbības gaita | 0.27.0 | iPhone un Android + dators | jā | Aprobēts | jā, pašreizējā versijā | B-01, B-02 | 12-24 |
 | APR-03-02 | Dalībnieka telefons ar savu mērķi (0.28.0) | Savienojums, dalībnieku telefoni un nodarbības gaita | 0.28.0 | iPhone un Android + dators | jā | Aprobēts | jā, pašreizējā versijā | – | 12-24 Apstiprināji 27.12.: «funkcija arī darbojas» |
 | APR-03-03 | QR skeneris un savienojumi ar īstām ierīcēm (0.47.0) | Savienojums, dalībnieku telefoni un nodarbības gaita | 0.47.0 | dators un telefons, Chrome un Safari | jā | Aprobēts | jā, pašreizējā versijā | – | 12-27 |
 | APR-03-04 | Pieteikšanās anketa sūta datus vadītājam | Savienojums, dalībnieku telefoni un nodarbības gaita | – | dators un telefons, Chrome un Safari | jā | Aprobēts | jā, pašreizējā versijā | – | 12-27 Apstiprināta tikai anketa |
 | APR-03-05 | Nodarbības gaita: rinda, izloze, «Esmu pozīcijā», «UGUNI», paziņojumu zvaniņš, vēsture telefonā | Savienojums, dalībnieku telefoni un nodarbības gaita | – | iPhone un Android + dators | jā | Nav pārbaudīts | – | – | – |
 | APR-03-06 | 34 aprobācijas punkti (25.12.) un 29 punkti (26.12.) | Savienojums, dalībnieku telefoni un nodarbības gaita | – | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | – | – |
 | APR-03-07 | Apmācība pirms pozīcijas un kļūdu analīze | Savienojums, dalībnieku telefoni un nodarbības gaita | – | dators un telefons, Chrome un Safari | jā | Aprobēts | jā, pašreizējā versijā | – | 12-25 Apstiprināji Codex apmācības sadaļu; kļūdu analīzi atsevišķi nē |
-| APR-03-08 | 14 funkcionālie punkti F01–F24 no V0.46.0 (0.47.0) | Savienojums, dalībnieku telefoni un nodarbības gaita | 0.46.0 | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | – | – |
+| APR-03-08 | 14 funkcionālie punkti F01–F24 no V0.46.0 (0.47.0) | Savienojums, dalībnieku telefoni un nodarbības gaita | 0.46.0 | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | F01, F02, F08, F09, F11, F15, F16, F17, F19, F20, F21, F22, F23, F24 | – |
 | APR-03-09 | Kļūdaina trāpījuma neieskaitīšana (B06) un atskaņošana dalībniekam (B09) | Savienojums, dalībnieku telefoni un nodarbības gaita | – | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | – | – |
 | APR-03-10 | «Turpināt» pozīcijā, pogas vienā rindā, milimetri analīzē (0.49.0) | Savienojums, dalībnieku telefoni un nodarbības gaita | 0.49.0 | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | – | – |
 | APR-03-11 | Iemesls pie neaktīvas pogas «Uz treniņu» (0.49.1–0.49.2) | Savienojums, dalībnieku telefoni un nodarbības gaita | 0.49.1 | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | – | – |
@@ -110,7 +110,7 @@ Punkta ID ir `APR-` + prasības ID. Komentārs, pierādījumi un datums tukši, 
 | APR-09-04 | Dalībnieka QR uz savu pārskatu ar «Saglabāt sev» | Vadītāja vide | vēl nav uzbūvēts | dators un telefons, Chrome un Safari | – | Nav pārbaudīts | – | – | – |
 | APR-10-01 | Licenču serveris, izmēģinājumi, organizāciju vietas, kodi | Licences un maksa | vēl nav uzbūvēts | dators un telefons, Chrome un Safari | – | Nav pārbaudīts | – | – | – |
 | APR-11-01 | Praktiskā sistēmas un drošības pārbaude ar īstu aprīkojumu | Testēšana ar īstu aprīkojumu un dzinēja kļūdas | vēl nav uzbūvēts | dators, web kamera (Logi C270), sarkans lāzers | – | Nav pārbaudīts | – | – | – |
-| APR-11-02 | K4: auto kalibrācijas fona vērtība izlabota, jāpārbauda ar aprīkojumu | Testēšana ar īstu aprīkojumu un dzinēja kļūdas | – | dators, web kamera (Logi C270), sarkans lāzers | – | Nav pārbaudīts | – | K4 | – |
+| APR-11-02 | K4: auto kalibrācijas fona vērtība izlabota, jāpārbauda ar aprīkojumu | Testēšana ar īstu aprīkojumu un dzinēja kļūdas | 0.21.4 | dators, web kamera (Logi C270), sarkans lāzers | jā | Nav pārbaudīts | – | K4 | – |
 | APR-11-03 | K1: nekustīgs gaišs laukums bloķē trāpījumus | Testēšana ar īstu aprīkojumu un dzinēja kļūdas | vēl nav uzbūvēts | dators, web kamera (Logi C270), sarkans lāzers | – | Nav pārbaudīts | – | K1 | – |
 | APR-11-04 | K2: IR profils bez manuālas ekspozīcijas neieskaita | Testēšana ar īstu aprīkojumu un dzinēja kļūdas | vēl nav uzbūvēts | global shutter + IR lāzers | – | Nav pārbaudīts | – | K2 | – |
 | APR-11-05 | K3: trāpījuma vieta nobīdīta | Testēšana ar īstu aprīkojumu un dzinēja kļūdas | vēl nav uzbūvēts | dators, web kamera (Logi C270), sarkans lāzers | – | Nav pārbaudīts | – | K3 | – |
@@ -130,6 +130,7 @@ Punkta ID ir `APR-` + prasības ID. Komentārs, pierādījumi un datums tukši, 
 | APR-K-16 | DRYRAY CONTROL: tumšā, gaišā un sistēmas tēma, palielināms teksts un pieejamības iestatījumi visās sadaļās | Caurviju prasības | CONTROL 1.2.0 | CONTROL datorā un telefonā | jā | Nav pārbaudīts | – | – | – |
 | APR-K-17 | DRYRAY CONTROL aprobācijā pievienot bildes un uz tām norādīt kļūdas | Caurviju prasības | CONTROL 1.3.0 | CONTROL datorā un telefonā | jā | Nav pārbaudīts | – | – | – |
 | APR-K-18 | DRYRAY CONTROL aprobācijā sadaļa «Piezīmes no Claude saziņas»: visas sarunā teiktās piezīmes ar stāvokli un atzīmēšanu | Caurviju prasības | CONTROL 1.4.0 | CONTROL datorā un telefonā | jā | Nav pārbaudīts | – | – | – |
+| APR-K-19 | Integrētais aprobācijas režīms testa vidē (P16–P25): slēdzis, ceļvedis pa soļiem, notikumu un kļūdu fiksēšana, komentāri, progress, sinhronizācija ar CONTROL, vēsture | Caurviju prasības | vēl nav uzbūvēts | CONTROL datorā un telefonā | – | Nav pārbaudīts | – | – | – |
 
 ## B. Konkrētie testa versiju soļi (CONTROL `approvals[]`)
 
@@ -146,7 +147,7 @@ Punkta ID ir `APR-` + prasības ID. Komentārs, pierādījumi un datums tukši, 
 | AP-09 | Kameras skata spoguļošana | 0.61.0, 0.61.1 | Nav pārbaudīts | – |
 | AP-10 | «?» skaidrojumi | 0.61.0, 0.61.1 | Nav pārbaudīts | – |
 | AP-11 | Vairākas kameras vienai personai, līdz 12 mērķiem | 0.61.0, 0.61.1 | Nav pārbaudīts | – |
-| AP-12 | Cik logu var salikt ar savām kamerām un telefoniem (robeža 12) | 0.61.0, 0.61.1, 0.62.0 | Nav pārbaudīts | – |
+| AP-12 | Cik logu var salikt ar savām kamerām un telefoniem (robeža 12) | 0.61.0, 0.61.1, 0.62.0 | Nav pārbaudīts | ID dublējās ar 0.61.0 pārbaudi; šī pārbaude turpinās kā AP-83 |
 | AP-13 | Studio: mērķu sagatavošana un druka uz papīra | 0.61.0, 0.61.1 | Nav pārbaudīts | – |
 | AP-14 | Projektora mērķis ar īstu projektoru | 0.61.0, 0.61.1 | Aprobēts | Provizoriski. Tavi vārdi 28.12.: «projektora logs un kalibrācija strādā pirmšķietami un trāpijumus arī ķer iespējams vajadzēs uzlabot kautko bet vispārināti darbojas» |
 | AP-15 | Progresa lapa telefonā un datorā | 0.61.0, 0.61.1 | Nav pārbaudīts | – |
@@ -203,13 +204,13 @@ Punkta ID ir `APR-` + prasības ID. Komentārs, pierādījumi un datums tukši, 
 | AP-66 | Vingrinājums ar 3 mērķiem (katra logā jāizvēlas 3 mērķi) | 0.72.0 | Nav pārbaudīts | – |
 | AP-67 | Zonu lapas vingrinājums: dalībnieka telefonā redzama tā pati lapa | 0.72.0 | Nav pārbaudīts | – |
 | AP-68 | Dalībnieks atvienojas kārtas laikā: kārta apstājas | 0.72.0 | Nav pārbaudīts | – |
-| AP-69 | Izvēlnē pirmais ir „Ceļvedis”: 7 tēmas un progress | 0.73.0 | Nav pārbaudīts | – |
-| AP-70 | „Pirmā iepazīšanās”: 5 soļi datorā atver sadaļas un izceļ vajadzīgo vietu | 0.73.0 | Nav pārbaudīts | – |
-| AP-71 | Tas pats telefonā: kartīte neaizsedz izcelto | 0.73.0 | Nav pārbaudīts | – |
-| AP-72 | Aizver ceļvedi vidū un pārlādē: progress paliek, un var spiest „Turpināt” | 0.73.0 | Nav pārbaudīts | – |
-| AP-73 | Pēc pabeigšanas redzams 100% un „Atkārtot” | 0.73.0 | Nav pārbaudīts | – |
-| AP-74 | Vadītāja vidē soļi rāda nodarbību un rezultātus | 0.73.0 | Nav pārbaudīts | – |
-| AP-75 | Pārējām 6 tēmām ir „Izstrādē”, un „Atvērt sadaļu” strādā | 0.73.0 | Nav pārbaudīts | – |
+| AP-69 | Izvēlnē pirmais ir „Ceļvedis”: 7 tēmas un progress | 0.73.0 | Nav attiecināms | 0.73.0 ceļvedi noraidīji 29.12. (B-06); to aizstāj 0.74.0 punkti AP-76 līdz AP-82 |
+| AP-70 | „Pirmā iepazīšanās”: 5 soļi datorā atver sadaļas un izceļ vajadzīgo vietu | 0.73.0 | Nav attiecināms | 0.73.0 ceļvedi noraidīji 29.12. (B-06); to aizstāj 0.74.0 punkti AP-76 līdz AP-82 |
+| AP-71 | Tas pats telefonā: kartīte neaizsedz izcelto | 0.73.0 | Nav attiecināms | 0.73.0 ceļvedi noraidīji 29.12. (B-06); to aizstāj 0.74.0 punkti AP-76 līdz AP-82 |
+| AP-72 | Aizver ceļvedi vidū un pārlādē: progress paliek, un var spiest „Turpināt” | 0.73.0 | Nav attiecināms | 0.73.0 ceļvedi noraidīji 29.12. (B-06); to aizstāj 0.74.0 punkti AP-76 līdz AP-82 |
+| AP-73 | Pēc pabeigšanas redzams 100% un „Atkārtot” | 0.73.0 | Nav attiecināms | 0.73.0 ceļvedi noraidīji 29.12. (B-06); to aizstāj 0.74.0 punkti AP-76 līdz AP-82 |
+| AP-74 | Vadītāja vidē soļi rāda nodarbību un rezultātus | 0.73.0 | Nav attiecināms | 0.73.0 ceļvedi noraidīji 29.12. (B-06); to aizstāj 0.74.0 punkti AP-76 līdz AP-82 |
+| AP-75 | Pārējām 6 tēmām ir „Izstrādē”, un „Atvērt sadaļu” strādā | 0.73.0 | Nav attiecināms | 0.73.0 ceļvedi noraidīji 29.12. (B-06); to aizstāj 0.74.0 punkti AP-76 līdz AP-82 |
 | AP-76 | „?” augšā atver ceļvedi jebkurā sadaļā | 0.74.0 | Nav pārbaudīts | – |
 | AP-77 | Lauks „Ko gribi izdarīt?” atrod scenāriju | 0.74.0 | Nav pārbaudīts | – |
 | AP-78 | „Vadi mani” apliek gredzenu īstajai pogai un pēc nospiešanas rāda nākamo | 0.74.0 | Nav pārbaudīts | – |
@@ -217,6 +218,7 @@ Punkta ID ir `APR-` + prasības ID. Komentārs, pierādījumi un datums tukši, 
 | AP-80 | „Paslēpt”, „Atpakaļ”, „Izlaist” un × strādā | 0.74.0 | Nav pārbaudīts | – |
 | AP-81 | Progress un iesāktais solis paliek pēc pārlādes | 0.74.0 | Nav pārbaudīts | – |
 | AP-82 | Teksti ir saprotami latviski un angliski | 0.74.0 | Nav pārbaudīts | – |
+| AP-83 | Cik logu var salikt ar savām kamerām un telefoniem (robeža 12) | 0.62.0 | Nav pārbaudīts | Līdz 30.12. kļūdaini ar ID AP-12, kas jau piederēja citai pārbaudei (vingrinājumi, dueļi un bibliotēka) |
 
 ## C. Agrākās aprobāciju kārtas (vēsture, neko nedzēst)
 
@@ -232,32 +234,34 @@ Punkta ID ir `APR-` + prasības ID. Komentārs, pierādījumi un datums tukši, 
 
 Defekts nav slēgts tikai tāpēc, ka labots: vajag atkārtotu pārbaudi un Jāņa apstiprinājumu. Slēgtos nedzēš.
 
-| ID | Defekts | Konstatēts | Labots versijā | Statuss | Saistītā prasība / punkts |
-|---|---|---|---|---|---|
-| F01 | Sēriju un piegājienu iestatījumi | 0.46.0 | 0.47.0 | tehniski novērsts, gaida atkārtotu pārbaudi | F punkts (03-08) |
-| F02 | Kameru mērķu dublēšanās (telefons un dators) | 0.46.0 | 0.47.0 | tehniski novērsts, gaida atkārtotu pārbaudi | F punkts (03-08) |
-| F08 | Komandas „Pie mērķiem!” trūkstošais skaidrojums | 0.46.0 | 0.47.0 | tehniski novērsts, gaida atkārtotu pārbaudi | F punkts (03-08) |
-| F09 | Sagatavošanās / izejas līnijas komandas skaidrojums | 0.46.0 | 0.47.0 | tehniski novērsts, gaida atkārtotu pārbaudi | F punkts (03-08) |
-| F11 | Interaktīvās pamācības kustības problēma | 0.46.0 | 0.47.0 | tehniski novērsts, gaida atkārtotu pārbaudi | F punkts (03-08) |
-| F15 | Pievienošanās nodarbībai | 0.46.0 | 0.47.0 | tehniski novērsts, gaida atkārtotu pārbaudi | F punkts (03-08) |
-| F16 | Vienotais QR skeneris visā rīkā | 0.46.0 | 0.47.0 | tehniski novērsts, gaida atkārtotu pārbaudi | F punkts (03-08) |
-| F17 | Savienojuma atjaunošana datorā un telefonā | 0.46.0 | 0.47.0 | tehniski novērsts, gaida atkārtotu pārbaudi | F punkts (03-08) |
-| F19 | Viena kamera, vairāki dalībnieki | 0.46.0 | 0.47.0 | tehniski novērsts, gaida atkārtotu pārbaudi | F punkts (03-08) |
-| F20 | Dublēta mērķa un rezultātu datu problēma | 0.46.0 | 0.47.0 | tehniski novērsts, gaida atkārtotu pārbaudi | F punkts (03-08) |
-| F21 | Paziņojumu logs | 0.46.0 | 0.47.0 | tehniski novērsts, gaida atkārtotu pārbaudi | F punkts (03-08) |
-| F22 | Dalībnieka statuss pirms pozīcijas apstiprināšanas | 0.46.0 | 0.47.0 | tehniski novērsts, gaida atkārtotu pārbaudi | F punkts (03-08) |
-| F23 | Manuālās izvēles konflikts | 0.46.0 | 0.47.0 | tehniski novērsts, gaida atkārtotu pārbaudi | F punkts (03-08) |
-| F24 | QR skeneris pēc dalības beigām | 0.46.0 | 0.47.0 | tehniski novērsts, gaida atkārtotu pārbaudi | F punkts (03-08) |
-| K1 | Nekustīgs gaišs laukums bloķē trāpījumus | 0.13.0 | – | atvērts | 11-03 |
-| K2 | IR profils bez manuālas ekspozīcijas neieskaita punktus | 0.13.0 | – | atvērts | 11-04 |
-| K3 | Punkta vieta nobīdās uz augšu un pa kreisi | 0.13.0 | – | atvērts | 11-05 |
-| K4 | Auto kalibrācija lietoja nepareizu fona vērtību | 0.13.0 | 0.21.4 | tehniski novērsts, gaida atkārtotu pārbaudi | 11-02 |
-| K5 | Liels gaišs laukums tiek ieskaitīts | 0.13.0 | – | atvērts | 11-06 |
-| K6 | Krāsu filtrs neietekmē galveno detektoru | 0.13.0 | – | atvērts | 11-07 |
-| K17 | Lāzers pauzes laikā tiek iemācīts kā fona troksnis | 0.19.0 | – | atvērts | 11-08 |
-| B-01 | Vairāku telefonu logs iziet ārpus rāmja | 0.47.0 | 0.48.0 | tehniski novērsts, gaida atkārtotu pārbaudi | – |
-| B-02 | Telefons kā kamera pazaudē šāvienus pie maza kadru skaita | 0.49.2 | – | labojums izstrādē | T-13, 03-01 |
-| B-03 | Pamācības dizaina defekti | 0.46.1 | 0.46.3 | tehniski novērsts, gaida atkārtotu pārbaudi | – |
-| B-04 | Automātiskā telefona šāvienu skaita pārbaude ir nestabila | 0.52.0 | – | atvērts | – |
-| B-05 | 0.65.0: atskaite un lauka paplašināšanās nesākas, kad mērķis nav redzams | 0.65.0 | 0.66.1 | tehniski novērsts, gaida atkārtotu pārbaudi | T-15 |
-| B-06 | 0.73.0 ceļvedis: slaidu loģika nav interaktīva | 0.73.0 | 0.74.0 | tehniski novērsts, gaida atkārtotu pārbaudi | 07-10 |
+Ķēde: prasība → aprobācijas punkts → versija → defekts → labojuma commit → atkārtota aprobācija. Saites ir `data.json` laukos `items`, `checks`, `fix`, `missing`; „trūkst” nozīmē, ka saite nav atrodama, un to neaizpilda ar minējumu. F ID šeit ir V0.46.0 defekti, nevis 29.12. uzdevums F01–F10.
+
+| ID | Defekts | Konstatēts | Labots versijā | Statuss | Prasība | Aprobācijas punkts | Labojuma commit | Trūkst |
+|---|---|---|---|---|---|---|---|---|
+| F01 | Sēriju un piegājienu iestatījumi | 0.46.0 | 0.47.0 | tehniski novērsts, gaida atkārtotu pārbaudi | 03-08 | – | bf41f31 | aprobācijas punkts |
+| F02 | Kameru mērķu dublēšanās (telefons un dators) | 0.46.0 | 0.47.0 | tehniski novērsts, gaida atkārtotu pārbaudi | 03-08 | – | 8714f5d | aprobācijas punkts |
+| F08 | Komandas „Pie mērķiem!” trūkstošais skaidrojums | 0.46.0 | 0.47.0 | tehniski novērsts, gaida atkārtotu pārbaudi | 03-08 | – | bf41f31 | aprobācijas punkts |
+| F09 | Sagatavošanās / izejas līnijas komandas skaidrojums | 0.46.0 | 0.47.0 | tehniski novērsts, gaida atkārtotu pārbaudi | 03-08 | – | bf41f31 | aprobācijas punkts |
+| F11 | Interaktīvās pamācības kustības problēma | 0.46.0 | 0.47.0 | tehniski novērsts, gaida atkārtotu pārbaudi | 03-08 | – | 8714f5d | aprobācijas punkts |
+| F15 | Pievienošanās nodarbībai | 0.46.0 | 0.47.0 | tehniski novērsts, gaida atkārtotu pārbaudi | 03-08 | – | 8714f5d | aprobācijas punkts |
+| F16 | Vienotais QR skeneris visā rīkā | 0.46.0 | 0.47.0 | tehniski novērsts, gaida atkārtotu pārbaudi | 03-08 | – | 8714f5d | aprobācijas punkts |
+| F17 | Savienojuma atjaunošana datorā un telefonā | 0.46.0 | 0.47.0 | tehniski novērsts, gaida atkārtotu pārbaudi | 03-08 | – | bf41f31 | aprobācijas punkts |
+| F19 | Viena kamera, vairāki dalībnieki | 0.46.0 | 0.47.0 | tehniski novērsts, gaida atkārtotu pārbaudi | 03-08 | – | 8714f5d | aprobācijas punkts |
+| F20 | Dublēta mērķa un rezultātu datu problēma | 0.46.0 | 0.47.0 | tehniski novērsts, gaida atkārtotu pārbaudi | 03-08 | – | 8714f5d | aprobācijas punkts |
+| F21 | Paziņojumu logs | 0.46.0 | 0.47.0 | tehniski novērsts, gaida atkārtotu pārbaudi | 03-08 | – | bf41f31 | aprobācijas punkts |
+| F22 | Dalībnieka statuss pirms pozīcijas apstiprināšanas | 0.46.0 | 0.47.0 | tehniski novērsts, gaida atkārtotu pārbaudi | 03-08 | – | bf41f31 | aprobācijas punkts |
+| F23 | Manuālās izvēles konflikts | 0.46.0 | 0.47.0 | tehniski novērsts, gaida atkārtotu pārbaudi | 03-08 | – | 8714f5d | aprobācijas punkts |
+| F24 | QR skeneris pēc dalības beigām | 0.46.0 | 0.47.0 | tehniski novērsts, gaida atkārtotu pārbaudi | 03-08 | – | 8714f5d | aprobācijas punkts |
+| K1 | Nekustīgs gaišs laukums bloķē trāpījumus | 0.13.0 | – | atvērts | 11-03 | – | – | aprobācijas punkts, labojums (plānots 11. posmā) |
+| K2 | IR profils bez manuālas ekspozīcijas neieskaita punktus | 0.13.0 | – | atvērts | 11-04 | – | – | aprobācijas punkts, labojums (plānots 11. posmā) |
+| K3 | Punkta vieta nobīdās uz augšu un pa kreisi | 0.13.0 | – | atvērts | 11-05 | – | – | aprobācijas punkts, labojums (plānots 11. posmā) |
+| K4 | Auto kalibrācija lietoja nepareizu fona vērtību | 0.13.0 | 0.21.4 | tehniski novērsts, gaida atkārtotu pārbaudi | 11-02 | – | 06e2986, be3d204 | aprobācijas punkts |
+| K5 | Liels gaišs laukums tiek ieskaitīts | 0.13.0 | – | atvērts | 11-06 | – | – | aprobācijas punkts, labojums (plānots 11. posmā) |
+| K6 | Krāsu filtrs neietekmē galveno detektoru | 0.13.0 | – | atvērts | 11-07 | – | – | aprobācijas punkts, labojums (plānots 11. posmā) |
+| K17 | Lāzers pauzes laikā tiek iemācīts kā fona troksnis | 0.19.0 | – | atvērts | 11-08 | – | – | aprobācijas punkts, labojums (plānots 11. posmā) |
+| B-01 | Vairāku telefonu logs iziet ārpus rāmja | 0.47.0 | 0.48.0 | tehniski novērsts, gaida atkārtotu pārbaudi | 03-01 | – | d5cd0b4 | aprobācijas punkts |
+| B-02 | Telefons kā kamera pazaudē šāvienus pie maza kadru skaita | 0.49.2 | – | labojums izstrādē | 03-01, T-12, T-13 | AP-08 | 77a5312 | labojums: 77a5312 un AP-08 ir tikai brīdinājums; T-13 nav sākts |
+| B-03 | Pamācības dizaina defekti | 0.46.1 | 0.46.3 | tehniski novērsts, gaida atkārtotu pārbaudi | 02-04 | – | 2314b49, ae790f5 | aprobācijas punkts |
+| B-04 | Automātiskā telefona šāvienu skaita pārbaude ir nestabila | 0.52.0 | – | atvērts | – | – | – | prasība un aprobācijas punkts neattiecas (testa kļūda), labojums |
+| B-05 | 0.65.0: atskaite un lauka paplašināšanās nesākas, kad mērķis nav redzams | 0.65.0 | 0.66.1 | tehniski novērsts, gaida atkārtotu pārbaudi | T-15 | AP-33, AP-44, AP-45, AP-46 | a108bac, 9c380a5 | – |
+| B-06 | 0.73.0 ceļvedis: slaidu loģika nav interaktīva | 0.73.0 | 0.74.0 | tehniski novērsts, gaida atkārtotu pārbaudi | 07-10 | AP-76, AP-77, AP-78, AP-79, AP-80, AP-81, AP-82 | 8d8e93c | – |

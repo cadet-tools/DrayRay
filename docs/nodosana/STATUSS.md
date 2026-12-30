@@ -13,10 +13,10 @@ Pārņēmējam: **nesāc no sākuma**; turpini nepabeigto no tabulas.
 | P05 | 13 posmi un 1.0 | **izdarīts**, gaida Jāņa lēmumus: [PLANS_1_0.md](PLANS_1_0.md) |
 | P06 | Aprobācijas plāns | **izdarīts**: [APROBACIJAS_PLANS.md](APROBACIJAS_PLANS.md) |
 | P07–P10 | CONTROL, vēsture, defekti, progress | **izdarīts** (analīze): [CONTROL_UN_APROBACIJA.md](CONTROL_UN_APROBACIJA.md); `data.json` saskaņots (`5f4337b`) |
-| P11 | Paralēlie darbi | **izdarīts**: CONTROL W1–W16 (`5f4337b`) |
+| P11 | Paralēlie darbi | **izdarīts**: CONTROL W1–W16 (`5f4337b`); 30.12. vakarā pievienoti W17 un W18 |
 | P12 | Privātie dati un piekļuves | **izdarīts** apraksts ([SAKT_SEIT 7.](../SAKT_SEIT.md)); piekļuves jāpiešķir Jānim; rezerves kopija nav automātiska |
 | P13 | Izvietošana un pārbaudes | **izdarīts**: AGENTS.md, SAKT_SEIT 6. un 8., [Cloudflare](../DRYRAY_CLOUDFLARE.md) |
-| P14 | Neatkarīga pārņemšanas pārbaude | **nav veikta**; var veikt jebkurš autorizēts jauns izstrādātājs |
+| P14 | Neatkarīga pārņemšanas pārbaude | **daļēji izpildīta** 30.12. no Outland konta; atlikusi testa vides un CONTROL apskate aiz frāzes ([zemāk](#p14-neatkarīgā-pārņemšanas-pārbaude-30122026)) |
 | P15 | Pastāvīgā kārtība | **izdarīts**: [AGENTS.md](../../AGENTS.md) „Katra uzdevuma beigās vai pārtraukumā” |
 
 ## Pavedienu nodošanas
@@ -29,6 +29,57 @@ Pārņēmējam: **nesāc no sākuma**; turpini nepabeigto no tabulas.
 | Tveršana un ceļvedis | [HANDOFF.md](../HANDOFF.md), divas beigu sadaļas |
 | Studio | [07_studio.md](../uzdevumi/07_studio.md), beigās |
 
-**Pēdējais pabeigtais:** dokumentācija P01–P15 (commit `eb1daf3`); `main` norāde atjaunota (`bb6330f`, tikai dokumenti, `[skip ci]`, CI netika palaists). **Vēl jāizdara:** P14 neatkarīgā pārbaude; piekļuves un lēmumi no Jāņa. Saites dokumentos pārbaudītas (lokālie faili). **Pārbaudes:** programmas testi šajā uzdevumā nav laisti (maina tikai dokumentus).
+**Pēdējais pabeigtais:** dokumentācija P01–P15 (commit `eb1daf3`); `main` norāde atjaunota (`bb6330f`, tikai dokumenti, `[skip ci]`, CI netika palaists). **Vēl jāizdara:** skat. [atlikušo](#atlikušais-un-nākamais-solis). Saites dokumentos pārbaudītas (lokālie faili). **Pārbaudes:** programmas testi šajā uzdevumā nav laisti (maina tikai dokumentus).
 
 [Īpašnieka lēmumi no Claude atmiņas](IPASNIEKA_LEMUMI.md)
+
+## P14. Neatkarīgā pārņemšanas pārbaude (30.12.2026.)
+
+Veica Outland Claude konts bez iepriekšējām sarunām, tikai no abiem repozitorijiem, GitHub Actions un publiskās vides. **Rezultāts: darbu var pārņemt un turpināt. P14 nav pilnībā slēgts**, jo testa vide un CONTROL aiz piekļuves frāzes nav apskatīti.
+
+| Resurss | Piekļuve | Pārbaudīts |
+|---|---|---|
+| `cadet-tools/DrayRay` | lasa un raksta | push savā zarā un CONTROL datos |
+| `cadet-tools/dryray-aprobacija` | lasa un raksta | push savā zarā; `main` nav mainīts |
+| GitHub Actions | lasa rezultātus | darbs [52599954528](https://github.com/cadet-tools/DrayRay/actions/runs/52599954528): testi un testa vides izvietošana izturēti |
+| Publiskā vide | ir | dzīvajā lapā 0.49.3; pārbaudītie faili (`version.js`, `app.js`, `app.css`) sakrīt ar `main` |
+| Testa vide | nav: atbild 401, vajag frāzi | versija 0.74.0 zināma no CI (`f9d6d6f`), ne no lapas |
+| DRYRAY CONTROL | nav: atbild 401, vajag frāzi | dati un kods izlasīti repozitorijā; versija 1.4.0 no `control/version.json` un CI |
+| GitHub Secrets, Cloudflare, Google konts | nav un ikdienas darbam nevajag | Secrets saraksts no sesijas nav nolasāms |
+
+**Pilnīgi saprotams no dokumentiem (15 jautājumi):** mērķis, uzbūve, trīs versijas, zari, noteicošie avoti, nepabeigtie darbi, prasības, idejas, lēmumi, aprobācijas stāvoklis, defekti, izvietošana, atjaunošana un nākamie darbi. Atbildes: [SAKT_SEIT](../SAKT_SEIT.md#īsās-atbildes).
+
+**Pretrunas, kas izlabotas:** CONTROL versija HANDOFF failā (1.1.0, īstenībā 1.4.0); „?” un Studio bibliotēka rakstīti kā neesoši testa vidē; `…030` un `…03e` rakstīti kā neapvienoti; 15 versijām CONTROL rādīja citas versijas commit; CONTROL lūdza atzīmēt vecas atsevišķas versijas un atbildēt par maketiem, kas jau uzbūvēti 0.66.0; noteikums, ka datus maina tikai viens (iepriekšējā konta) pavediens.
+
+**Jāzina:** `F01–F10` ir divas dažādas lietas: V0.46.0 defekti (F01–F24, CONTROL `bugs`) un 29.12. uzdevums (CONTROL 06-20). `L1–L5` 03. posmā un CONTROL `L1–L19` ir dažādi lēmumi. Rakstot vienmēr pievieno avotu. `main` zara AGENTS.md un dokumenti ir vecāki; `main` šajā darbā nav mainīts.
+
+**Nebija atrodams vai pieejams:** skat. A01.
+
+## A01–A09. Audita nepilnības (30.12.2026.)
+
+| ID | Bija | Papildināts | Pārbaudīts | Stāvoklis |
+|---|---|---|---|---|
+| A01 | privātais arhīvs `claude-nodosana-2026-12-30` | trūkumu saraksts zemāk | 301 fails; ZIP un sākotnējais 7z atveras; Git bundle saturs ir repozitorijā | **izdarīts**, trūkumi reģistrēti |
+| A02 | 57 zari kartē | [ZARI](ZARI.md): 4 rindas, jauns zars, privātā repo zari | pret GitHub, pilnā klonā; PR 28, 29, 34, 40 joprojām atvērti; nekas nav dzēsts vai apvienots | **izdarīts** |
+| A03 | 119 / 118 / 82 | [skaidrojums](CONTROL_UN_APROBACIJA.md#kāpēc-bija-119-118-un-82-a03-3012) | abas uzskaites tagad dod 119 un 83 | **izdarīts** |
+| A04 | 9 prasības un 4 soļi tikai `data.json` | avoti, datumi, versijas un citāti privātajā repo, zarā `claude/project-thread-2y0p9r` | katrs ieraksts pret dokumentiem; pierādījumu failu nav nevienam | **izdarīts**; panelis šo failu nelasa |
+| A05 | 27 defekti bez saitēm | prasība 26, commit 20, solis `AP` 3 defektiem; pārējam ierakstīts, kas trūkst ([tabula](APROBACIJAS_PLANS.md#d-defekti)) | commit ziņas un saturs | **daļēji**: 23 defektiem nav konkrēta aprobācijas soļa (P17) |
+| A06 | W1–W16 | W16, W17, W18, K-19, 11-02, T-15, L16–L19, „Gaida Jāņa pārbaudi” | rinda „Gaida testa vidi” pareizi tukša; paneļa datu pārbaudes izturētas | **izdarīts** datos; panelis pārlūkā nav apskatīts |
+| A07 | 3 jautājumi tikai dokumentā | CONTROL L16–L18 ar ieteikumiem; [PLANS_1_0](PLANS_1_0.md) | prasības nav mainītas | **gaida Jāni** |
+| A08 | viena rindkopa | [kārtība](../SAKT_SEIT.md#rezerves-kopijas) | abu repozitoriju kopija un atjaunošana izmēģināta lokāli | kārtība **izdarīta**; kopijas vieta **gaida Jāni** (L19) |
+| A09 | AGENTS.md satur visus sešus punktus | salabotas 2 pretrunas (kas maina datus; „tikai kārtējo posmu”) | pa punktam | **izdarīts** |
+
+### A01: kas nav pieejams
+
+- Astoņi `claude.ai/artifact/…` dokumenti iepriekšējā kontā, tostarp [F01 plāns](https://claude.ai/artifact/QjLXxy77Y9NJph9yNXBPB9), 27.12. darbu tabula un trīs aprobācijas tabulas (0.61.0 un 0.61.1, 0.62.0, 0.64.0). Mēģināti visi astoņi: neviens neatveras. Saturs nav zināms; spēkā esošais ir reģistros. Ja vajag oriģinālus, tos var eksportēt tikai iepriekšējais konts.
+- 25.12. izstrādātāja žurnāli `dryray-log-2026-12-25-17-50.json`, `…18-12.json` un `dryray-rezultati-2026-12-25.csv`: arhīvā nav.
+- Codex lokālās, GitHub neiesniegtās izmaiņas: nav pārbaudāms, vai tādas ir.
+- Versijas 0.35.0 commit Git vēsturē nav atrasts.
+
+## Atlikušais un nākamais solis
+
+1. **Jānis:** atbild uz L16–L19; atver testa vidi un CONTROL ar savu frāzi un pārliecinās, ka dati redzami (vai izlemj, kā izstrādātājam droši dot piekļuvi, frāzi nerakstot sarunā).
+2. **Izstrādātājs:** P16–P25 (K-19), sākot ar datora un telefona maketu.
+3. P17 ietvaros: konkrēti aprobācijas soļi 23 defektiem, kuriem to nav.
+
+**Zari:** dokumenti `claude/project-thread-2y0p9r`; CONTROL dati `claude/project-thread-v2vjrk`; privātais repo `claude/project-thread-2y0p9r`. **Versijas:** publiskā 0.49.3, testa 0.74.0, CONTROL 1.4.0; nav mainītas. **Testi:** programmas testi nav laisti (mainīti tikai dokumenti un dati); `progress/check.cjs`, `progress/test.cjs` un `control/test.mjs` izturēti.
