@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T23:10:04Z",
+ "updated": "2026-12-30T23:10:05Z",
  "versions": {
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
@@ -3597,6 +3597,10 @@
   }
  ],
  "log": [
+  [
+   "2026-12-30",
+   "Izveidota atsevišķa mākoņvide «DRYRAY» visiem jaunajiem darba pavedieniem (docs/SAKT_SEIT.md, 7. sadaļa); pārbaude tajā vēl jāveic"
+  ],
   [
    "2026-12-30",
    "P14 pabeigts: testa vide 0.74.0 un CONTROL 1.5.0 pārbaudīti tiešsaistē datora un telefona platumā. Turpmāk katru izvietojumu pārbauda arī dzīvajā adresē"
@@ -8198,7 +8202,8 @@
   "2026-12-30T23:10:01Z#ca4a8a",
   "2026-12-30T23:10:02Z#2aef85",
   "2026-12-30T23:10:03Z#9619f6",
-  "2026-12-30T23:10:04Z#c711af"
+  "2026-12-30T23:10:04Z#c711af",
+  "2026-12-30T23:10:05Z#475478"
  ],
  "notes": [
   {
