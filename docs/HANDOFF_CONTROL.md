@@ -32,7 +32,7 @@ Datu maiņa: `git pull`, labo `data.json` (`updated` vēlāks par iepriekšējo)
 
 ## Nepabeigts un zināmi trūkumi
 
-- `06-21` atkārto `05-06` (vingrinājumi vadītāja nodarbībā).
+- `06-21` atkārtoja `05-06` un ir atzīmēts „Atcelts”.
 - NA priekšlikumiem statusa birkā rakstīts „Atlikts”, pilnais statuss ir tekstā.
 - Posmu un paralēlo darbu statusi balstās uz pavedienu ziņojumiem; pirms paļauties, salīdzini ar CHANGELOG un CI.
 - Zaru karti un P01–P04 inventarizāciju dara dokumentācijas pārņemšanas darbs; kad tā gatava, saite jāieliek panelī.
