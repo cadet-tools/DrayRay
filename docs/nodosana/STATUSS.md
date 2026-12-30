@@ -65,8 +65,8 @@ Veica Outland Claude konts bez iepriekšējām sarunām, tikai no abiem repozito
 | A04 | 9 prasības un 4 soļi tikai `data.json` | avoti, datumi, versijas un citāti privātajā repo, zarā `claude/project-thread-2y0p9r` | katrs ieraksts pret dokumentiem; pierādījumu failu nav nevienam | **izdarīts**; panelis šo failu nelasa |
 | A05 | 27 defekti bez saitēm | prasība 26, commit 20, solis `AP` 3 defektiem; pārējam ierakstīts, kas trūkst ([tabula](APROBACIJAS_PLANS.md#d-defekti)) | commit ziņas un saturs | **daļēji**: 23 defektiem nav konkrēta aprobācijas soļa (P17) |
 | A06 | W1–W16 | W16, W17, W18, K-19, 11-02, T-15, L16–L19, „Gaida Jāņa pārbaudi” | rinda „Gaida testa vidi” pareizi tukša; paneļa datu pārbaudes izturētas | **izdarīts** datos; panelis pārlūkā nav apskatīts |
-| A07 | 3 jautājumi tikai dokumentā | CONTROL L16–L18 ar ieteikumiem; [PLANS_1_0](PLANS_1_0.md) | prasības nav mainītas | **gaida Jāni** |
-| A08 | viena rindkopa | [kārtība](../SAKT_SEIT.md#rezerves-kopijas) | abu repozitoriju kopija un atjaunošana izmēģināta lokāli | kārtība **izdarīta**; kopijas vieta **gaida Jāni** (L19) |
+| A07 | 3 jautājumi tikai dokumentā | CONTROL L16–L18 ar ieteikumiem; [PLANS_1_0](PLANS_1_0.md) | Jānis atbildēja 30.12.; prasības nav mainītas | **izdarīts** |
+| A08 | viena rindkopa | [kārtība](../SAKT_SEIT.md#rezerves-kopijas) | abu repozitoriju kopija un atjaunošana izmēģināta lokāli | **izdarīts**: vieta ir Jāņa dators vai ārējs disks (L19); pirmā kopija vēl jāizveido |
 | A09 | AGENTS.md satur visus sešus punktus | salabotas 2 pretrunas (kas maina datus; „tikai kārtējo posmu”) | pa punktam | **izdarīts** |
 
 ### A01: kas nav pieejams
@@ -78,7 +78,7 @@ Veica Outland Claude konts bez iepriekšējām sarunām, tikai no abiem repozito
 
 ## Atlikušais un nākamais solis
 
-1. **Jānis:** atbild uz L16–L19; atver testa vidi un CONTROL ar savu frāzi un pārliecinās, ka dati redzami (vai izlemj, kā izstrādātājam droši dot piekļuvi, frāzi nerakstot sarunā).
+1. **Jānis:** izveido pirmo [rezerves kopiju](../SAKT_SEIT.md#rezerves-kopijas); atver testa vidi un CONTROL ar savu frāzi un pārliecinās, ka dati redzami (vai izlemj, kā izstrādātājam droši dot piekļuvi, frāzi nerakstot sarunā).
 2. **Izstrādātājs:** P16–P25 (K-19), sākot ar datora un telefona maketu.
 3. P17 ietvaros: konkrēti aprobācijas soļi 23 defektiem, kuriem to nav.
 

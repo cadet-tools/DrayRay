@@ -1,8 +1,27 @@
 # Sākotnējais 13 posmu plāns un DRYRAY 1.0
 
-Jāņa virziens (30.12.2026.): **līdz 1.0 jāizpilda sākotnējais 13 posmu plāns.** Plāns: [DRYRAY_PLANS](../DRYRAY_PLANS.md) un [uzdevumi 01–13](../uzdevumi/); sākotnējā redakcija [arhīvā](../arhivs/DRYRAY_PLANS_sakotnejais.md). Papildinājumi, kas pieskaitīti posmiem: [F01–F10](../uzdevumi/14_rezimi_un_8_pozicijas.md) un 8 pozīcijas (06, 09), [ST01–ST16](../uzdevumi/07_studio_ST_uzdevums.md) (07), ceļvedis (07-10), sadaļas T (uztveršana), CF (vides), K (caurviju prasības). Dalījums zemāk ir aģenta priekšlikums; Jānis to nav apstiprinājis.
+Jāņa virziens (30.12.2026.): **līdz 1.0 jāizpilda sākotnējais 13 posmu plāns.** Plāns: [DRYRAY_PLANS](../DRYRAY_PLANS.md) un [uzdevumi 01–13](../uzdevumi/); sākotnējā redakcija [arhīvā](../arhivs/DRYRAY_PLANS_sakotnejais.md). Papildinājumi, kas pieskaitīti posmiem: [F01–F10](../uzdevumi/14_rezimi_un_8_pozicijas.md) un 8 pozīcijas (06, 09), [ST01–ST16](../uzdevumi/07_studio_ST_uzdevums.md) (07), ceļvedis (07-10), sadaļas T (uztveršana), CF (vides), K (caurviju prasības). Apjomu Jānis noteica 30.12.2026. (CONTROL L16–L18); prasību sadalījumu pa rindām pēc šiem lēmumiem veica aģents.
 
-## Līdz 1.0: vēl jāizdara vai jāaprobē (85)
+## Īpašnieka lēmumi par apjomu (30.12.2026.)
+
+- **L16.** 1.0 ir viss 13 posmu plāns, ieskaitot vajadzīgās praktiskās pārbaudes. Automātiska pārbaude to neaizstāj.
+- **L17.** NA17–NA23 paliek pēc 1.0, ja tās nav sākotnējā plāna obligātās prasības. Pārbaudīts pret sākotnējo plānu un [13. posma uzdevumu](../uzdevumi/13_sensori.md): neviena nav. Obligāts ir uzdevumā rakstītais: savs Arduino mērķis caur USB (13-01).
+- **L18.** Citas projektora spēles (05-08) un IP kameras (06-05) paliek pēc 1.0. Tās nav atceltas.
+
+### Darba bez interneta vieta 1.0 plānā
+
+Iepriekšējie lēmumi paliek spēkā: darbs bez interneta nav steidzams, un to realizē pēc tiešsaistes funkcijām ([03. posma L5](../uzdevumi/03_savienojums.md)). Tas ir 13 posmu plāna daļa, tāpēc jāizdara līdz 1.0.
+
+| Kas jāstrādā bez interneta | Posms | Kad |
+|---|---|---|
+| Datora un telefona savienojums ar QR abos virzienos, lapas atvēršana, rezultāta QR (03-14) | [03.f](../uzdevumi/03_savienojums.md) | pēc 03. posma tiešsaistes daļas aprobācijas; darbs sākts zarā `mwjxn4-03f`, jāpārnes uz jauno kodu |
+| Treniņš bez interneta, vēlāk progress sinhronizējas | [04](../uzdevumi/04_google_progress.md) | kopā ar Google sinhronizāciju |
+| Trase ar trim stacijām bez interneta un ar pārrāvumu | [06](../uzdevumi/06_trases.md) | pēc 03.f |
+| Licences apliecība uz 30 dienām | [10](../uzdevumi/10_licences.md) | kopā ar licencēm |
+
+Automātiskajai mērķa atrašanai pēc lapas atvēršanas bez interneta vēl vajag OpenCV.js failu projektā ([izvērtējums](../DRYRAY_BEZSAISTE.md)). 13 posmu uzdevumos tas nav atsevišķi prasīts, un Jāņa lēmuma par to nav; pirms tam vajag salīdzinājumu ar īstu kameru. Manuālā noteikšana bez interneta strādā.
+
+## Līdz 1.0: vēl jāizdara vai jāaprobē (88)
 
 | ID | Posms | Prasība | Statuss |
 |---|---|---|---|
@@ -21,6 +40,7 @@ Jāņa virziens (30.12.2026.): **līdz 1.0 jāizpilda sākotnējais 13 posmu pl�
 | T-14 | T | Tuvināšanas lodziņā izvēle «nemainīt loga izmēru, mainīt skatu» | gaida aprobāciju |
 | T-15 | T | 10 sekunžu atskaite tveršanas laukumam | gaida aprobāciju |
 | T-16 | T | Tuvināšanas poga loga augšējā pogu rindā, nevis kameras attēla vidū | gaida aprobāciju |
+| 03-14 | 03 | Darbs bez interneta (03.f), QR abos virzienos | atlikts: pēc tiešsaistes funkcijām; vieta plānā augstāk |
 | 04-03 | 04 | Google pieslēgšanās klients tavā kontā | plānots |
 | 04-04 | 04 | Pieslēgšanās ar Google un sinhronizācija ar Drive | plānots |
 | 04-05 | 04 | Progresa līkne, datu lejupielāde un dzēšana | plānots |
@@ -68,6 +88,7 @@ Jāņa virziens (30.12.2026.): **līdz 1.0 jāizpilda sākotnējais 13 posmu pl�
 | 09-03 | 09 | Rezultātu tabula PDF un CSV | plānots |
 | 09-04 | 09 | Dalībnieka QR uz savu pārskatu ar «Saglabāt sev» | plānots |
 | 10-01 | 10 | Licenču serveris, izmēģinājumi, organizāciju vietas, kodi | plānots |
+| 10-02 | 10 | Cenas un licences veids (tavs lēmums) | atlikts (CONTROL L1), bet vajadzīgs līdz 1.0 |
 | 11-01 | 11 | Praktiskā sistēmas un drošības pārbaude ar īstu aprīkojumu | izstrādē |
 | 11-03 | 11 | K1: nekustīgs gaišs laukums bloķē trāpījumus | plānots |
 | 11-04 | 11 | K2: IR profils bez manuālas ekspozīcijas neieskaita | plānots |
@@ -76,6 +97,7 @@ Jāņa virziens (30.12.2026.): **līdz 1.0 jāizpilda sākotnējais 13 posmu pl�
 | 11-07 | 11 | K6: krāsu filtrs neietekmē galveno detektoru | plānots |
 | 11-08 | 11 | K17: lāzers pauzes laikā tiek iemācīts kā troksnis | plānots |
 | 12-01 | 12 | Privāts repozitorijs un domēns dryray.lv (pieejamība jāpārbauda) | plānots |
+| 12-02 | 12 | Juridiskā persona, rekvizīti un juridiskā pārbaude | atlikts (CONTROL L1), bet vajadzīgs līdz 1.0 |
 | 12-03 | 12 | Sākumlapa, privātuma politika, pārdošanas noteikumi | plānots |
 | 13-01 | 13 | Arduino mērķis caur USB, skice un shēma | plānots |
 | K-01 | K | Īsi «?» skaidrojumi pie izvēlēm visā rīkā (kā Dropbox) | gaida aprobāciju |
@@ -141,37 +163,23 @@ Publicēts nenozīmē praktiski aprobēts; skat. aprobācijas plānu.
 | K-07 | K | Progresa lapu atjaunot pēc katra notikuma: obligāta prasība dokumentos | apvienots |
 | K-09 | K | Progress lasāms arī AI (PROGRESS.md un data.json), saite dokumentos | apvienots |
 
-## Apstiprināts, bet pēc 1.0 (priekšlikums) (2)
+## Apstiprināts, bet pēc 1.0 (2)
+
+Jāņa lēmums L18.
 
 | ID | Posms | Prasība | Statuss |
 |---|---|---|---|
 | 05-08 | 05 | Citas projektora spēles: krītoši un kustīgi mērķi, ātrums, izsekošana, virtuāla šautuve | plānots |
 | 06-05 | 06 | IP kameras (ieplānot, vēlāk) | plānots |
 
-## Vajag Jāņa lēmumu (3)
-
-| ID | Posms | Prasība | Statuss |
-|---|---|---|---|
-| 03-14 | 03 | Darbs bez interneta (03.f), QR abos virzienos | darbs bez interneta ir „ne steidzams”; pieņemts, ka 03. posma daļa paliek 1.0 |
-| 10-02 | 10 | Cenas un licences veids (tavs lēmums) | cenas un licences veids ir atlikts, bet 10. posms tos prasa |
-| 12-02 | 12 | Juridiskā persona, rekvizīti un juridiskā pārbaude | juridiskā persona atlikta, bet publicēšanai un pārdošanai vajadzīga |
-
 ## Atcelts vai arhīvā (2)
 
 | ID | Posms | Prasība | Statuss |
 |---|---|---|---|
 | 00-08 | 00 | Izglītības režīms netiek turpināts, paliek arhīvā | atlikts |
-| 06-21 | 06 | Vingrinājumi arī vadītāja nodarbībā (pēc 0.72.0, atsevišķs solis) | atkārto 05-06; vienu atzīmēt kā dublikātu |
+| 06-21 | 06 | Vingrinājumi arī vadītāja nodarbībā (pēc 0.72.0, atsevišķs solis) | atcelts |
 
 ## Neapstiprinātas idejas (27)
 
 NA01–NA27, 1.0 apjomā neietilpst. Skat. [reģistru](FUNKCIJU_REGISTRS.md).
-
-## Lēmuma jautājumi
-
-Atbildes pieraksta CONTROL `decisions[]`; tur redzams, vai lēmums jau ir.
-
-1. **L16.** Vai 1.0 prasa arī 10.–13. posmu pilnā apjomā (licences, maksa, pārdošana, sensoru mērķis) un izturētas fiziskās pārbaudes? Priekšlikums: jā.
-2. **L17.** Vai 13. posmam pietiek ar uzdevumā rakstīto (NA17–NA23 neskaita)? Priekšlikums: jā.
-3. **L18.** Vai pēc 1.0 paliek 05-08 un 06-05, bet darbs bez interneta (03-14) ir 1.0? Priekšlikums: jā.
 

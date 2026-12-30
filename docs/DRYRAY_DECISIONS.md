@@ -12,6 +12,8 @@ Divas acu attēlu virknes pārslēdz kopā. Trīs kļūdu jautājumu vietā vien
 
 | Datums | Lēmums | Pamatojums | Kas pieņēma |
 |---|---|---|---|
+| 2026-12-30 | DRYRAY 1.0 ir viss sākotnējais 13 posmu plāns ar vajadzīgajām praktiskajām pārbaudēm; NA17–NA23, citas projektora spēles un IP kameras pēc 1.0; darbs bez interneta līdz 1.0, pēc tiešsaistes funkcijām | [1.0 plāns](nodosana/PLANS_1_0.md); CONTROL L16–L18 | Jānis |
+| 2026-12-30 | Neatkarīgas rezerves kopijas glabā Jāņa datorā vai ārējā diskā; maksas pakalpojumus neveido | [Kārtība](SAKT_SEIT.md#rezerves-kopijas); CONTROL L19 | Jānis |
 | 2026-12-29 | Saglabāt DRYRAY nosaukumu, logotipu un saukli „Taktiskā treniņu sistēma”; drīkst pievienot jaunus moduļus un apakšsistēmas ar saviem nosaukumiem | Esošā un plānotā attīstība saukli atbilst | Jānis |
 | 2026-12-29 | NA12 (nodarbību audio un video) neatcelt, pārcelt uz P4; izstrādi nesākt. Spēkā paliek: video netiek ierakstīts un glabāts serverī | Atgriezties tikai, ja praktiskā vajadzība to pamato; pirms tam privātuma un datu aizsardzības izvērtējums, īpaši ar nepilngadīgajiem | Jānis |
 | 2026-12-29 | Konkurentu izpētes idejas NA01–NA22 tikai dokumentē; izstrādei vajag atsevišķu apstiprinājumu | [Priekšlikumu saraksts](DRYRAY_PLANS.md#nākotnes-attīstības-priekšlikumi-na01na27) | Jānis |

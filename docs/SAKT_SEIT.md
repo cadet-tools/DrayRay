@@ -19,7 +19,7 @@
 | 9. Gaida testa vidi | rinda ir tukša |
 | 10. Gaida aprobāciju | 72 no 83 pārbaudes soļiem (versijas 0.55.0–0.74.0); [skaitīšana](nodosana/CONTROL_UN_APROBACIJA.md), [aprobācijas plāns](nodosana/APROBACIJAS_PLANS.md) |
 | 11. Defekti, kas gaida labojumu | B-02 (labojumā), B-04, K1, K2, K3, K5, K6, K17; vēl 19 gaida atkārtotu pārbaudi |
-| 12. Gaida īpašnieka lēmumu | CONTROL L16–L18 (1.0 apjoms), L19 (rezerves kopija), L1 (cenas, atlikts) |
+| 12. Gaida īpašnieka lēmumu | CONTROL L1 (cenas un juridiskā persona, atlikts). L16–L19 atbildēti 30.12. ([1.0 apjoms](nodosana/PLANS_1_0.md)) |
 | 13. Vajadzīgās piekļuves | 7. sadaļa |
 | 14. Testi un izvietošana | 6. sadaļa |
 | 15. Iepriekšējas versijas atjaunošana | 8. sadaļa |
@@ -153,24 +153,50 @@ Kārtība: izveido jaunu zaru no punkta, pārbaudi lokāli, parādi Jānim; publ
 
 ### Rezerves kopijas
 
-**Neatkarīgas kopijas pašlaik nav**: viss ir vienā GitHub kontā, un `main` nav aizsargāts pret pārrakstīšanu. Glabāšanas vietu izvēlas Jānis (CONTROL L19). Ieteiktā kārtība, bez jauna pakalpojuma, pēc katras publicēšanas un lielākas aprobācijas kārtas, bet vismaz reizi mēnesī:
+Jāņa lēmums 30.12.2026. (CONTROL L19): neatkarīgu kopiju glabā savā datorā vai ārējā diskā, bez jauniem maksas pakalpojumiem. **Pirmā kopija vēl nav izveidota:** līdz tam viss ir vienā GitHub kontā, un `main` nav aizsargāts pret pārrakstīšanu.
+
+**Kad:** pēc katras publicēšanas un lielākas aprobācijas kārtas, bet vismaz reizi mēnesī. Glabā vismaz divas pēdējās kopijas, vienu no tām ārējā diskā.
+
+**Kā izveidot (Windows, ap 10 minūtēm, ap 350 MB):**
+
+1. Vienreiz uzstādi bezmaksas programmu [Git for Windows](https://git-scm.com/download/win); visur var atstāt noklusēto izvēli.
+2. Izveido tukšu mapi ar datumu, piemēram, `DRYRAY-2026-12-30`. Atver to, ar peles labo pogu izvēlies „Open Git Bash here”.
+3. Ielīmē (Git Bash logā: labā poga, „Paste”) un nospied Enter:
+
+   ```bash
+   for r in DrayRay dryray-aprobacija; do
+     git clone --mirror https://github.com/cadet-tools/$r &&
+     git -C $r.git fsck &&
+     git -C $r.git bundle create ../$r.bundle --all &&
+     git -C $r.git bundle verify ../$r.bundle &&
+     echo "KOPIJA GATAVA: $r"
+   done
+   curl -o DrayRay-PR.json "https://api.github.com/repos/cadet-tools/DrayRay/pulls?state=all&per_page=100"
+   ```
+4. Privātajam repozitorijam atveras GitHub pieslēgšanās logs; pieslēdzies ar kontu `cadet-tools`. Paroli vai atslēgu nevienam nesūti.
+5. Kopija ir derīga tikai tad, ja redzi abas rindas „KOPIJA GATAVA”. Ja kādas nav, kopiju neizmanto un kļūdas tekstu nosūti izstrādātājam.
+6. Pārkopē uz ārējo disku trīs failus: `DrayRay.bundle`, `dryray-aprobacija.bundle`, `DrayRay-PR.json`. Mapes ar galotni `.git` pēc tam var dzēst.
+
+`dryray-aprobacija.bundle` ir privāts: glabā tikai savā vai šifrētā diskā, nesūti e-pastā un neliec koplietotā mapē. Piekļuves frāzi, Cloudflare un citas atslēgas kopijā nav; tās glabā savā paroļu pārvaldniekā.
+
+**Kā pārbaudīt vai atvērt kopiju:** `git clone --mirror DrayRay.bundle parbaude.git` izveido pilnu repozitoriju ar visiem zariem un vēsturi, bez interneta. Atjaunošanu uz GitHub veic izstrādātājs pēc tabulas; esošajā repozitorijā `git push --mirror` nelieto, jo tas pārraksta visus zarus.
 
 | Kas | Kā kopē | Kā atjauno |
 |---|---|---|
-| Publiskais repozitorijs (kods, dokumenti, CONTROL dati, visi zari) | `git clone --mirror https://github.com/cadet-tools/DrayRay` | `git push --mirror` uz jaunu tukšu repozitoriju |
-| Privātais repozitorijs (aprobācija, nodošanas arhīvs) | `git clone --mirror https://github.com/cadet-tools/dryray-aprobacija`; tikai šifrētā vai privātā diskā | `git push --mirror` uz jaunu **privātu** repozitoriju, tad jauns `APROBACIJA_GITHUB_TOKEN` (tikai šim repozitorijam, Contents read/write) un `APROBACIJA_REPO` failā `control/wrangler.json` |
+| Publiskais repozitorijs (kods, dokumenti, CONTROL dati, visi zari) | kārtība iepriekš | `git clone --mirror` no `.bundle`, tad `git push --mirror` uz jaunu tukšu repozitoriju (GitHub noraida `refs/pull/*`; pārējais ierakstās) |
+| Privātais repozitorijs (aprobācija, nodošanas arhīvs) | kārtība iepriekš; tikai šifrētā vai privātā diskā | tas pats, uz jaunu **privātu** repozitoriju, tad jauns `APROBACIJA_GITHUB_TOKEN` (tikai šim repozitorijam, Contents read/write) un `APROBACIJA_REPO` failā `control/wrangler.json` |
 | Cloudflare | konfigurācija ir repozitorijā (`cloudflare/*.json`, `control/wrangler.json`, darbplūsmas); datubāzes nav | jauni Secrets un darbplūsmas palaišana; tas pārraksta vides, tāpēc tikai ar Jāņa vārdu |
 | GitHub Secrets | GitHub vērtības neatdod; Jānis glabā savā paroļu pārvaldniekā | ieraksta no jauna |
 | Apps Script starpnieks | kods `starpnieks/Code.gs`; izvietojums Google kontā | [starpnieks/README](../starpnieks/README.md); jauna adrese jāieraksta `app/src/connect/config.js` |
-| PR un to sarunas | spoguļklonā ir tikai PR commit (`refs/pull/*`); aprakstus un komentārus kopē atsevišķi, piemēram, `gh api "repos/cadet-tools/DrayRay/pulls?state=all&per_page=100"` | tikai lasīšanai |
+| PR un to sarunas | spoguļklonā ir tikai PR commit (`refs/pull/*`); apraksti ir `DrayRay-PR.json`; komentārus šī kārtība nekopē | tikai lasīšanai |
 
-Izmēģināts 30.12.2026.: abu repozitoriju spoguļklons (88 MB un 73 MB) atjaunots tukšā lokālā repozitorijā; visas atsauces sakrita, `git fsck` bez kļūdām. Uz citu GitHub repozitoriju, Cloudflare un Apps Script atjaunošana nav izmēģināta.
+Izmēģināts 30.12.2026. Linux vidē: abu repozitoriju kopijas failos `.bundle` (88 MB un 73 MB) atjaunotas; visas atsauces (102 un 3) sakrita, `git fsck` bez kļūdām. Windows datorā nav izmēģināts. Uz citu GitHub repozitoriju, Cloudflare un Apps Script atjaunošana nav izmēģināta.
 
 ## 9. Pārbaudīts un nepārbaudīts
 
 - Dokumentācija apkopota no repozitorija un pavedienu nodošanām; programmas testi nodošanas laikā nav laisti, jo mainīti tikai dokumenti.
 - **Neatkarīgā pārņemšanas pārbaude (P14)** bez sarunu vēstures veikta 30.12.2026. no Outland konta; rezultāts un atlikušais: [STATUSS](nodosana/STATUSS.md#p14-neatkarīgā-pārņemšanas-pārbaude-30122026).
 
-## 10. Nākamais lielais darbs (uzdevums saņemts 30.12., nav sākts)
+## 10. Nākamais lielais darbs (sākts 30.12. atsevišķā darbā, vispirms makets)
 
 **P16–P25: integrētais aprobācijas režīms DRYRAY testa vidē** (ieslēdzams režīms, secīgs interaktīvs saraksts, darbību un kļūdu automātiska pierakstīšana, īpašnieka komentāri un defekti, progress pa moduļiem, pauze un turpināšana, sinhronizācija ar CONTROL, vēsture). CONTROL K-19 un W18. Vispirms datora un telefona makets Jāņa apstiprināšanai. Pamats: [aprobācijas plāns](nodosana/APROBACIJAS_PLANS.md), [CONTROL analīze](nodosana/CONTROL_UN_APROBACIJA.md).

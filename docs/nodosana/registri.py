@@ -88,14 +88,12 @@ open('docs/nodosana/FUNKCIJU_REGISTRS.md', 'w', encoding='utf-8').write('\n'.joi
 
 # 1.0 apjoms
 AFTER = {'05-08': 'citas projektora spēles', '06-05': 'IP kameras („ieplānot, vēlāk”)'}
-ASK = {'10-02': 'cenas un licences veids ir atlikts, bet 10. posms tos prasa', '12-02': 'juridiskā persona atlikta, bet publicēšanai un pārdošanai vajadzīga',
-       '03-14': 'darbs bez interneta ir „ne steidzams”; pieņemts, ka 03. posma daļa paliek 1.0', '06-21': 'atkārto 05-06; vienu atzīmēt kā dublikātu'}
-done, need, after, ask, dropped = [], [], [], [], []
+NOTE = {'10-02': 'atlikts (CONTROL L1), bet vajadzīgs līdz 1.0', '12-02': 'atlikts (CONTROL L1), bet vajadzīgs līdz 1.0',
+        '03-14': 'atlikts: pēc tiešsaistes funkcijām; vieta plānā augstāk'}
+done, need, after, dropped = [], [], [], []
 for i in work:
     if i['id'] == '00-08' or i['st'] == 'cancelled':
         dropped.append(i)
-    elif i['id'] in ASK:
-        ask.append(i)
     elif i['id'] in AFTER:
         after.append(i)
     elif i['st'] in ('pub', 'merged', 'ok'):
@@ -105,15 +103,24 @@ for i in work:
 out = ['# Sākotnējais 13 posmu plāns un DRYRAY 1.0', '',
        'Jāņa virziens (30.12.2026.): **līdz 1.0 jāizpilda sākotnējais 13 posmu plāns.** Plāns: [DRYRAY_PLANS](../DRYRAY_PLANS.md) un [uzdevumi 01–13](../uzdevumi/); sākotnējā redakcija [arhīvā](../arhivs/DRYRAY_PLANS_sakotnejais.md). '
        'Papildinājumi, kas pieskaitīti posmiem: [F01–F10](../uzdevumi/14_rezimi_un_8_pozicijas.md) un 8 pozīcijas (06, 09), [ST01–ST16](../uzdevumi/07_studio_ST_uzdevums.md) (07), ceļvedis (07-10), sadaļas T (uztveršana), CF (vides), K (caurviju prasības). '
-       'Dalījums zemāk ir aģenta priekšlikums; Jānis to nav apstiprinājis.', '']
+       'Apjomu Jānis noteica 30.12.2026. (CONTROL L16–L18); prasību sadalījumu pa rindām pēc šiem lēmumiem veica aģents.', '',
+       '## Īpašnieka lēmumi par apjomu (30.12.2026.)', '',
+       '- **L16.** 1.0 ir viss 13 posmu plāns, ieskaitot vajadzīgās praktiskās pārbaudes. Automātiska pārbaude to neaizstāj.',
+       '- **L17.** NA17–NA23 paliek pēc 1.0, ja tās nav sākotnējā plāna obligātās prasības. Pārbaudīts pret sākotnējo plānu un [13. posma uzdevumu](../uzdevumi/13_sensori.md): neviena nav. Obligāts ir uzdevumā rakstītais: savs Arduino mērķis caur USB (13-01).',
+       '- **L18.** Citas projektora spēles (05-08) un IP kameras (06-05) paliek pēc 1.0. Tās nav atceltas.', '',
+       '### Darba bez interneta vieta 1.0 plānā', '',
+       'Iepriekšējie lēmumi paliek spēkā: darbs bez interneta nav steidzams, un to realizē pēc tiešsaistes funkcijām ([03. posma L5](../uzdevumi/03_savienojums.md)). Tas ir 13 posmu plāna daļa, tāpēc jāizdara līdz 1.0.', '',
+       '| Kas jāstrādā bez interneta | Posms | Kad |', '|---|---|---|',
+       '| Datora un telefona savienojums ar QR abos virzienos, lapas atvēršana, rezultāta QR (03-14) | [03.f](../uzdevumi/03_savienojums.md) | pēc 03. posma tiešsaistes daļas aprobācijas; darbs sākts zarā `mwjxn4-03f`, jāpārnes uz jauno kodu |',
+       '| Treniņš bez interneta, vēlāk progress sinhronizējas | [04](../uzdevumi/04_google_progress.md) | kopā ar Google sinhronizāciju |',
+       '| Trase ar trim stacijām bez interneta un ar pārrāvumu | [06](../uzdevumi/06_trases.md) | pēc 03.f |',
+       '| Licences apliecība uz 30 dienām | [10](../uzdevumi/10_licences.md) | kopā ar licencēm |', '',
+       'Automātiskajai mērķa atrašanai pēc lapas atvēršanas bez interneta vēl vajag OpenCV.js failu projektā ([izvērtējums](../DRYRAY_BEZSAISTE.md)). 13 posmu uzdevumos tas nav atsevišķi prasīts, un Jāņa lēmuma par to nav; pirms tam vajag salīdzinājumu ar īstu kameru. Manuālā noteikšana bez interneta strādā.', '']
 for title, lst, note in [('Līdz 1.0: vēl jāizdara vai jāaprobē', need, ''), ('Līdz 1.0: jau apvienots, publicēts vai apstiprināts', done, 'Publicēts nenozīmē praktiski aprobēts; skat. aprobācijas plānu.'),
-                         ('Apstiprināts, bet pēc 1.0 (priekšlikums)', after, ''), ('Vajag Jāņa lēmumu', ask, ''), ('Atcelts vai arhīvā', dropped, '')]:
+                         ('Apstiprināts, bet pēc 1.0', after, 'Jāņa lēmums L18.'), ('Atcelts vai arhīvā', dropped, '')]:
     out += ['## %s (%d)' % (title, len(lst)), ''] + ([note, ''] if note else []) + ['| ID | Posms | Prasība | Statuss |', '|---|---|---|---|']
-    out += ['| %s | %s | %s | %s |' % (i['id'], i['phase'], cell(i['t']), ASK.get(i['id']) or ST.get(i['st'], i['st'])) for i in lst] + ['']
-out += ['## Neapstiprinātas idejas (%d)' % len(ideas), '', 'NA01–NA27, 1.0 apjomā neietilpst. Skat. [reģistru](FUNKCIJU_REGISTRS.md).', '',
-        '## Lēmuma jautājumi', '', 'Atbildes pieraksta CONTROL `decisions[]`; tur redzams, vai lēmums jau ir.', '', '1. **L16.** Vai 1.0 prasa arī 10.–13. posmu pilnā apjomā (licences, maksa, pārdošana, sensoru mērķis) un izturētas fiziskās pārbaudes? Priekšlikums: jā.',
-        '2. **L17.** Vai 13. posmam pietiek ar uzdevumā rakstīto (NA17–NA23 neskaita)? Priekšlikums: jā.',
-        '3. **L18.** Vai pēc 1.0 paliek 05-08 un 06-05, bet darbs bez interneta (03-14) ir 1.0? Priekšlikums: jā.', '']
+    out += ['| %s | %s | %s | %s |' % (i['id'], i['phase'], cell(i['t']), NOTE.get(i['id']) or ST.get(i['st'], i['st'])) for i in lst] + ['']
+out += ['## Neapstiprinātas idejas (%d)' % len(ideas), '', 'NA01–NA27, 1.0 apjomā neietilpst. Skat. [reģistru](FUNKCIJU_REGISTRS.md).', '']
 open('docs/nodosana/PLANS_1_0.md', 'w', encoding='utf-8').write('\n'.join(out) + '\n')
 
 # Aprobācijas plāns
@@ -180,4 +187,4 @@ print('prasības', len(work), 'idejas', len(ideas), 'ieraksti', n)
 print('built', count('built'), 'auto', count('auto'), 'test', count('test'), 'ok', count('ok'), 'pub', count('pub'))
 print('aprob prasības', len(items), 'aprobēti', sum(istat(i) == 'Aprobēts' for i in items), 'soļi', len(checks), 'ok', sum(c.get('result') == 'ok' for c in checks.values()))
 print('defekti', len(d['bugs']), dict(collections.Counter(b['st'] for b in d['bugs'])))
-print('1.0 need', len(need), 'done', len(done), 'after', len(after), 'ask', len(ask), 'drop', len(dropped))
+print('1.0 need', len(need), 'done', len(done), 'after', len(after), 'drop', len(dropped))
