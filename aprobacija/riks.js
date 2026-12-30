@@ -19,7 +19,9 @@ const W = watch({
   problem: (p) => send({ type: 'problem', p })
 });
 const badge = () => { const b = document.getElementById('testBadge'); return b ? { commit: b.dataset.commit, ver: (b.textContent.match(/\d+\.\d+\.\d+/) || [''])[0] } : {}; };
+let gone = false; // logs aizveras: pēdējais taimeris to vairs nedrīkst pieteikt kā atvērtu
 function tell(take = false) {
+  if (gone) return;
   if (!state.on || document.hidden && !mine()) return;
   if (!take && !mine() && riks().open && !document.hasFocus()) return;
   setRiks({ id, open: true, name: window.name, section: W.where(), lang: lang(), ...badge() });
@@ -87,8 +89,8 @@ function paint() {
 addEventListener('storage', (e) => { if (own(e.key)) apply(); });
 addEventListener('visibilitychange', () => { if (!document.hidden) { apply(); tell(true); } });
 addEventListener('focus', () => tell(true));
-addEventListener('pagehide', () => { if (mine()) setRiks({ open: false }); });
-addEventListener('pageshow', () => tell());
+addEventListener('pagehide', () => { gone = true; if (mine()) setRiks({ open: false }); });
+addEventListener('pageshow', () => { gone = false; tell(); });
 setInterval(() => { tell(); paint(); }, 400);
 apply();
 if (state.on && again && mine()) send({ type: 'event', kind: 'reload' });

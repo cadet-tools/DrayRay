@@ -27,7 +27,8 @@ const JOBS = [
   { cmd: `konta.cjs ${PORT}` },
   { cmd: `savienojums.cjs ${PORT}` },
   { cmd: `starpnieks.cjs ${PORT}` },
-  { cmd: `telefons.cjs ${PORT}` },
+  // Divas pārlūka sesijas ar video plūsmu: noslogotā datorā 130 ms uzplaiksnījums pazūd (B-04), tāpēc skrien viena pati.
+  { cmd: `telefons.cjs ${PORT}`, solo: true },
   { cmd: `dalibnieks.cjs ${PORT}` },
   // Divas valodas ar pilnu nodarbības gaitu un sērijām: ap 4 min.
   { cmd: `pieteiksanas.cjs ${PORT}`, limit: 420000 },
@@ -92,9 +93,9 @@ const portOpen = () => new Promise((resolve) => {
     const gen = await run('gen.cjs');
     if (gen.code) throw new Error(`Mērķu attēli nav sagatavoti:\n${gen.out}`);
 
-    const queue = jobs.slice();
-    const worker = async () => {
-      for (let job; (job = queue.shift());) {
+    const queue = jobs.filter((j) => !j.solo), alone = jobs.filter((j) => j.solo);
+    const worker = async (list) => {
+      for (let job; (job = list.shift());) {
         const r = await run(job.cmd, job.limit);
         const okCount = (r.out.match(/^OK/gm) || []).length;
         const pass = !r.code && !/^KĻŪDA/m.test(r.out) && (job.expect ? r.out.includes(job.expect) : okCount > 0);
@@ -106,7 +107,8 @@ const portOpen = () => new Promise((resolve) => {
       }
     };
     const workers = process.env.AUDIT_SERIAL === '1' ? 1 : Math.max(1, Math.min(3, os.cpus().length - 1));
-    await Promise.all(Array.from({ length: workers }, worker));
+    await Promise.all(Array.from({ length: workers }, () => worker(queue)));
+    await worker(alone);
   } catch (e) {
     failed++;
     console.log(e.message);
