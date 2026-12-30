@@ -115,6 +115,17 @@ Kad pārbaudes un izvietošana notiek GitHub: [DRYRAY_CLOUDFLARE.md](DRYRAY_CLOU
 - Jauna augšējās joslas poga 1280 un 768 px platumā lauž rindu (`saskarne` „ekrani”).
 - Pirms push uz testa vides zaru apvieno visus citus darbus, kas jau ir testa vidē, citādi tie pazūd.
 
+### Pārbaude tiešsaistē
+
+Pēc katra izvietojuma, arī ja GitHub Actions ir zaļš (Jānis 30.12.2026.):
+
+```bash
+cd tests/audits && npm ci && cd ../..
+TEST_PHRASE="$DRYRAY_TEST_PHRASE" CHROME=/ceļš/uz/chrome node cloudflare/smoke.cjs https://dryray-tests.cadet-latvia.workers.dev <būve>
+```
+
+`<būve>` ir commit, ko izvietoja GitHub (PR gadījumā apvienojums ar `main`, ne zara commit). Pēc tam pārlūkā apskati mainītos ekrānus platumā 1366 un 390: versija, būve, kļūdas, vai lapa nav platāka par ekrānu. CONTROL apskati tāpat, tikai lasot; saglabāšanas ciklu ar versiju 0.0.0 dara darbplūsma. Frāzi nekad neizraksti žurnālā, attēlā vai adresē.
+
 ## 7. Piekļuves un privātie dati
 
 Īpašniekam jāpiešķir katram jaunam autorizētam izstrādātājam (aģents tās nepiešķir un neprasa ierakstīt sarunā):
@@ -124,12 +135,12 @@ Kad pārbaudes un izvietošana notiek GitHub: [DRYRAY_CLOUDFLARE.md](DRYRAY_CLOU
 | Rakstīšana repozitorijā `cadet-tools/DrayRay` | zari, PR, CI | publisku repozitoriju lasīt var arī bez tās |
 | Lasīšana un rakstīšana privātajā `cadet-tools/dryray-aprobacija` | aprobācijas atzīmes, nodošanas materiāli | bez tās nav redzami ne attēli, ne Jāņa augšupielādētie faili |
 | AI rīka GitHub lietotne abiem repozitorijiem | ja strādā mākoņa sesijā | [kā pieslēgt](https://claude.ai/connect-github) |
-| Testa vides frāze | testa vide un CONTROL | saņem tikai no Jāņa; neraksta repozitorijā vai sarunā |
+| Testa vides frāze | testa vide un CONTROL | saņem tikai no Jāņa; neraksta repozitorijā vai sarunā. Outland mākoņa vidē tā ir mainīgajā `DRYRAY_TEST_PHRASE` |
 | Cloudflare konts | tikai secret maiņai vai atritināšanai panelī | ikdienas izvietošana notiek caur GitHub Actions |
 | Google konts ar Apps Script starpnieku | tikai, ja maina `starpnieks/Code.gs` | izvieto Jānis ([kā](../starpnieks/README.md)) |
 | Google OAuth klients | 04. posms | vēl nav izveidots |
 
-30.12. vakarā pārbaudīts: Outland konts lasa un raksta abos repozitorijos. Testa vide un CONTROL bez frāzes atbild 401, tāpēc to saturs no Outland konta nav apskatīts. Mākoņa sesijai trīs `*.cadet-latvia.workers.dev` adreses jāatļauj vides tīkla iestatījumos (Outland kontā izdarīts).
+30.12. vakarā pārbaudīts: Outland konts lasa un raksta abos repozitorijos. Testa vide un CONTROL ar frāzi atveras un ir apskatīti tiešsaistē. Mākoņa sesijai trīs `*.cadet-latvia.workers.dev` adreses jāatļauj vides tīkla iestatījumos (Outland kontā izdarīts).
 
 ### GitHub identitāte (A11)
 
@@ -155,7 +166,7 @@ Vecākie pārskati `claude.ai/artifact/…` ir Jāņa kontā un citam AI var neb
 | 0.13.0, 0.28.0, 0.45.0, 0.46.0, 0.46.3, 0.49.2, 0.69.0 | `atjaunosana-v<versija>` |
 | CONTROL un progresa lapa | `atjaunosana-control-v1.0.0`, `atjaunosana-progresa-lapa-v1`, `-v2` |
 | 0.49.3 (publiskā) | commit `dc7840d` zarā `main`; atsevišķa zara nav, to izveido pirms nākamās publicēšanas |
-| 0.74.0 (testa) | commit `f9d6d6f` zarā `r9jpnf`; atsevišķa zara nav |
+| 0.74.0 (testa) | commit `f9d6d6f` zarā `r9jpnf` (lapā redzamā būve `f939806` ir tā apvienojums ar `main`); atsevišķa zara nav |
 
 Kārtība: izveido jaunu zaru no punkta, pārbaudi lokāli, parādi Jānim; publisko vidi maina tikai ar viņa vārdu, ar PR uz `main`, bez force push. Tūlītējai atritināšanai Cloudflare panelī var atgriezt iepriekšējo Worker izvietojumu (dara konta īpašnieks; šajā projektā nav izmēģināts).
 
@@ -203,7 +214,7 @@ Izmēģināts 30.12.2026. Linux vidē: abu repozitoriju kopijas failos `.bundle`
 ## 9. Pārbaudīts un nepārbaudīts
 
 - Dokumentācija apkopota no repozitorija un pavedienu nodošanām; programmas testi nodošanas laikā nav laisti, jo mainīti tikai dokumenti.
-- **Neatkarīgā pārņemšanas pārbaude (P14)** bez sarunu vēstures veikta 30.12.2026. no Outland konta; rezultāts un atlikušais: [STATUSS](nodosana/STATUSS.md#p14-neatkarīgā-pārņemšanas-pārbaude-30122026).
+- **Neatkarīgā pārņemšanas pārbaude (P14)** bez sarunu vēstures veikta 30.12.2026. no Outland konta; pabeigta, arī tiešsaistē: [STATUSS](nodosana/STATUSS.md#p14-neatkarīgā-pārņemšanas-pārbaude-30122026).
 
 ## 10. Nākamais lielais darbs (uzbūvēts 30.12., vēl nav izvietots)
 
