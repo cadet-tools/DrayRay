@@ -135,12 +135,26 @@ TEST_PHRASE="$DRYRAY_TEST_PHRASE" CHROME=/ceļš/uz/chrome node cloudflare/smoke
 | Rakstīšana repozitorijā `cadet-tools/DrayRay` | zari, PR, CI | publisku repozitoriju lasīt var arī bez tās |
 | Lasīšana un rakstīšana privātajā `cadet-tools/dryray-aprobacija` | aprobācijas atzīmes, nodošanas materiāli | bez tās nav redzami ne attēli, ne Jāņa augšupielādētie faili |
 | AI rīka GitHub lietotne abiem repozitorijiem | ja strādā mākoņa sesijā | [kā pieslēgt](https://claude.ai/connect-github) |
-| Testa vides frāze | testa vide un CONTROL | saņem tikai no Jāņa; neraksta repozitorijā vai sarunā. Outland mākoņa vidē tā ir mainīgajā `DRYRAY_TEST_PHRASE` |
+| Testa vides frāze | testa vide un CONTROL | saņem tikai no Jāņa; neraksta repozitorijā vai sarunā. mākoņvidē tā ir mainīgajā `DRYRAY_TEST_PHRASE` ([mākoņvide](#mākoņvide)) |
 | Cloudflare konts | tikai secret maiņai vai atritināšanai panelī | ikdienas izvietošana notiek caur GitHub Actions |
 | Google konts ar Apps Script starpnieku | tikai, ja maina `starpnieks/Code.gs` | izvieto Jānis ([kā](../starpnieks/README.md)) |
 | Google OAuth klients | 04. posms | vēl nav izveidots |
 
-30.12. vakarā pārbaudīts: Outland konts lasa un raksta abos repozitorijos. Testa vide un CONTROL ar frāzi atveras un ir apskatīti tiešsaistē. Mākoņa sesijai trīs `*.cadet-latvia.workers.dev` adreses jāatļauj vides tīkla iestatījumos (Outland kontā izdarīts).
+30.12. vakarā pārbaudīts: Outland konts lasa un raksta abos repozitorijos. Testa vide un CONTROL ar frāzi atveras un ir apskatīti tiešsaistē.
+
+### Mākoņvide
+
+Jāņa lēmums 30.12.2026.: DRYRAY darbiem ir sava Claude mākoņvide ar nosaukumu **DRYRAY**, atsevišķi no citiem projektiem. Tā ir projekta noklusējums visiem jaunajiem darba pavedieniem. Iesāktie darbi pabeidz savā vidē; tos nepārtrauc un nepārstartē.
+
+| Iestatījums | Vērtība |
+|---|---|
+| Atļautie domēni | `dryray-tests`, `dryray` un `dryray-control`, visi `.cadet-latvia.workers.dev` |
+| Vides mainīgais | `DRYRAY_TEST_PHRASE` (testa vides un CONTROL piekļuves frāze) |
+
+- Vērtību ievada tikai īpašnieks vides iestatījumos. Dokumentos, sarunā, žurnālos un ekrānuzņēmumos raksta tikai mainīgā nosaukumu.
+- Mainīgā pieejamību pārbauda, vērtību nerādot: `[ -n "$DRYRAY_TEST_PHRASE" ] && echo ir || echo nav`. Ja nav, pasaka Jānim un frāzi sarunā neprasa.
+- Cits konts vai rīks izveido tādu pašu vidi: trīs domēni un viens mainīgais.
+- **Pārbaudīts:** P14 dzīvā pārbaude 30.12. notika iepriekšējā vidē. Jaunajā vidē tā vēl nav veikta: pirmais jaunais pavediens pārbauda mainīgo un [abas vides tiešsaistē](#pārbaude-tiešsaistē) un rezultātu ieraksta šeit.
 
 ### GitHub identitāte (A11)
 

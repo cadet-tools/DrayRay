@@ -12,6 +12,7 @@ Divas acu attēlu virknes pārslēdz kopā. Trīs kļūdu jautājumu vietā vien
 
 | Datums | Lēmums | Pamatojums | Kas pieņēma |
 |---|---|---|---|
+| 2026-12-30 | DRYRAY darbiem ir atsevišķa mākoņvide „DRYRAY”; to lieto visi jaunie darba pavedieni, iesāktos nepārtrauc; slepenās vērtības dokumentos neliek | [Mākoņvide](SAKT_SEIT.md#mākoņvide) | Jānis |
 | 2026-12-30 | Aprobācija notiek esošajā testa vidē: slēdzis „Aprobācija” augšējā joslā datorā, planšetē un telefonā, sakļaujams panelis, lietošana un aprobācija vienlaikus; viena datu uzskaite ar CONTROL privātajā repozitorijā; testa frāze viena nedod tiesības mainīt rezultātus; publiskajā vidē slēdža nav; jaunas vides neveido | CONTROL L20, K-19 | Jānis |
 | 2026-12-30 | Pēc P16–P25 galvenā prioritāte ir visu gatavo zaru konsolidācija vienā testa versijā; vēsturiskos zarus nedzēst; jaunam zaram vajag mērķi un integrācijas plānu | CONTROL L21, K-20; [zaru karte](nodosana/ZARI.md) | Jānis |
 | 2026-12-30 | Izstrāde turpinās paralēli aprobācijai neatkarīgajās daļās; rezultāti paliek saistīti ar pārbaudīto versiju; atkārto tikai skartās pārbaudes; aktīvu sesiju nepārtrauc bez brīdinājuma | CONTROL L22 | Jānis |
