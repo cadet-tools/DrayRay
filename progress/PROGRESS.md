@@ -1,6 +1,6 @@
 # DRYRAY progress un plāns
 
-Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-29T22:30:00Z.
+Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-30T17:30:00Z.
 
 Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.74.0 (interaktīvs ceļvedis; gaida tavu pārbaudi). Izvietošanā: nekas.
 
@@ -517,6 +517,8 @@ Pašlaik nekas.
 - PZ-218 · 12-29 · Darba kārtība un projekta noteikumi · NA12 neatcelt, pārcelt uz P4; video joprojām neieraksta un serverī neglabā; izstrādi nesākt · izdarīts · CONTROL (NA12, L15) un dokumenti zarā
 - PZ-219 · 12-29 · Darba kārtība un projekta noteikumi · NA23: ārējo sensoru un trigeru (mēlīte, pārlādēšana, magazīnas maiņa) savietojamības izpēte, P3; izstrādi nesākt · izdarīts · CONTROL plānā un dokumenti zarā
 - PZ-220 · 12-29 · Darba kārtība un projekta noteikumi · NA24–NA27: ražotāju sadarbība, oficiālās API, partnerības un saderības pārvaldība kā P3 priekšlikumi; izstrādi nesākt, ar ražotājiem nesazināties · izdarīts · CONTROL plānā un dokumenti zarā
+- PZ-221 · 12-29 · Darba kārtība un projekta noteikumi · Sakārtot visu dokumentāciju, lai jebkurš AI var turpināt · izdarīts · docs/SAKT_SEIT.md zarā claude/project-thread-bpo023 un main
+- PZ-222 · 12-30 · Darba kārtība un projekta noteikumi · Pilnīga projekta saglabāšana un nodošana citam kontam (zari, funkciju un prasību reģistri, aprobācijas plāns); P16–P25 aprobācijas režīmu nesākt, to pārņems nākamais konts · vēl nav izdarīts · Dara dokumentācijas pārņemšanas darbs; CONTROL nodošana: docs/HANDOFF_CONTROL.md
 
 ## Kļūdas
 
@@ -880,6 +882,7 @@ Pašlaik nekas.
 
 ## Kas noticis
 
+- 2026-12-30: CONTROL nodošanas apraksts: docs/HANDOFF_CONTROL.md; projekts tiek gatavots pārņemšanai citā kontā
 - 2026-12-29: Dokumentācija apkopota zarā claude/project-thread-bpo023 (sākumpunkts docs/SAKT_SEIT.md); programma nav mainīta, zars jāapvieno pirms nākamā PR 34 push
 - 2026-12-29: Testa vidē 0.74.0 (interaktīvs ceļvedis)
 - 2026-12-29: Ceļveža 0.73.0 slaidu loģika noraidīta; 0.74.0 uzbūvēta, gaida atļauju testa videi

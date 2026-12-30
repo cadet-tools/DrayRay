@@ -1,0 +1,49 @@
+# DRYRAY CONTROL un progresa uzskaites nodošana (30.12.2026.)
+
+Šis papildina [HANDOFF.md](HANDOFF.md). Sākumpunkts visam projektam ir `docs/SAKT_SEIT.md` (zarā `claude/project-thread-bpo023` un `main`).
+
+## Kur kas ir
+
+| Kas | Kur |
+|---|---|
+| Panelis | https://dryray-control.cadet-latvia.workers.dev (piekļuves frāze, tā pati, kas testa videi) |
+| Panelis un dati | zars `claude/project-thread-v2vjrk`: `control/`, `progress/` |
+| Dati | `progress/data.json` (lapa to lasa tieši no šī zara); teksta versija `progress/PROGRESS.md` |
+| Kārtība | [progress/README.md](../progress/README.md), [control/README.md](../control/README.md) |
+| Izvietošana | `.github/workflows/control.yml`; neaiztiek testa un publisko vidi |
+| Aprobācijas atzīmes | privātais repozitorijs `cadet-tools/dryray-aprobacija`, `aprobacija/<versija>.json` un attēli; sarunas piezīmēm `aprobacija/piezimes.json`; `0.0.0` ir automātiskās pārbaudes testa dati |
+| GitHub Actions noslēpumi (vērtības nekur neraksta) | `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `TEST_PHRASE`, `APROBACIJA_GITHUB_TOKEN` |
+
+Datu maiņa: `git pull`, labo `data.json` (`updated` vēlāks par iepriekšējo), `node progress/check.cjs && node progress/test.cjs`, commit ar `[skip ci]`, push.
+
+## Stāvoklis
+
+- CONTROL 1.4.0 ir izvietots. Testa vidē 0.74.0, publiski 0.49.3.
+- Aprobācijas punkti ir līdz AP-82, piezīmes līdz PZ-222, kļūdas līdz B-06.
+- Nesaglabātu izmaiņu šim darbam nav.
+
+## Īpašnieka lēmumi par paneli
+
+- Versiju aprobāciju atzīmē tikai panelī; atsevišķu dokumentu versijai neveido.
+- Sarunā pateiktos punktus ieliek panelī kā „Piezīmes no Claude saziņas” tajā pašā dienā (`progress/README.md`).
+- Vienmēr atsevišķi rādīt: uzbūvēts, automātiski pārbaudīts, testa vidē, īpašnieka aprobēts, publicēts.
+- Skata un lasāmības iestatījumi ir panelī; programmas testa un publiskajā versijā šī darba dēļ neko nemaina.
+- Nākotnes priekšlikumi NA01–NA27 ir tikai dokumentēti; izstrāde nav apstiprināta.
+
+## Nepabeigts un zināmi trūkumi
+
+- `06-21` atkārto `05-06` (vingrinājumi vadītāja nodarbībā).
+- NA priekšlikumiem statusa birkā rakstīts „Atlikts”, pilnais statuss ir tekstā.
+- Posmu un paralēlo darbu statusi balstās uz pavedienu ziņojumiem; pirms paļauties, salīdzini ar CHANGELOG un CI.
+- Zaru karti un P01–P04 inventarizāciju dara dokumentācijas pārņemšanas darbs; kad tā gatava, saite jāieliek panelī.
+
+## Nav pārbaudīts
+
+- Panelis uz īsta telefona.
+- Codex piekļuve privātajam aprobāciju repozitorijam.
+- Privātā repozitorija saturu šis darbs tieši nelasīja; pirms apgalvo, ka kas ir vai nav aprobēts, atver paneli.
+
+## Nākamais solis
+
+1. Katrai jaunai testa versijai: `approvals[]` punkti, `releases[]`, `versions.test`, saistīto piezīmju un punktu statusi.
+2. Pārņemot citā kontā: piekļuve `cadet-tools/DrayRay` un `cadet-tools/dryray-aprobacija`.

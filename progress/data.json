@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T22:30:00Z",
+ "updated": "2026-12-30T17:30:00Z",
  "versions": {
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
@@ -3507,6 +3507,10 @@
   }
  ],
  "log": [
+  [
+   "2026-12-30",
+   "CONTROL nodošanas apraksts: docs/HANDOFF_CONTROL.md; projekts tiek gatavots pārņemšanai citā kontā"
+  ],
   [
    "2026-12-29",
    "Dokumentācija apkopota zarā claude/project-thread-bpo023 (sākumpunkts docs/SAKT_SEIT.md); programma nav mainīta, zars jāapvieno pirms nākamā PR 34 push"
@@ -7105,7 +7109,8 @@
   "2026-12-29T19:05:00Z#b582e3",
   "2026-12-29T19:50:00Z#3a1e11",
   "2026-12-29T21:20:00Z#9544a0",
-  "2026-12-29T22:30:00Z#1cc050"
+  "2026-12-29T22:30:00Z#1cc050",
+  "2026-12-30T17:30:00Z#946a15"
  ],
  "notes": [
   {
@@ -8867,6 +8872,22 @@
    "t": "NA24–NA27: ražotāju sadarbība, oficiālās API, partnerības un saderības pārvaldība kā P3 priekšlikumi; izstrādi nesākt, ar ražotājiem nesazināties",
    "st": "done",
    "e": "CONTROL plānā un dokumenti zarā"
+  },
+  {
+   "id": "PZ-221",
+   "d": "12-29",
+   "g": "Darba kārtība un projekta noteikumi",
+   "t": "Sakārtot visu dokumentāciju, lai jebkurš AI var turpināt",
+   "st": "done",
+   "e": "docs/SAKT_SEIT.md zarā claude/project-thread-bpo023 un main"
+  },
+  {
+   "id": "PZ-222",
+   "d": "12-30",
+   "g": "Darba kārtība un projekta noteikumi",
+   "t": "Pilnīga projekta saglabāšana un nodošana citam kontam (zari, funkciju un prasību reģistri, aprobācijas plāns); P16–P25 aprobācijas režīmu nesākt, to pārņems nākamais konts",
+   "st": "open",
+   "e": "Dara dokumentācijas pārņemšanas darbs; CONTROL nodošana: docs/HANDOFF_CONTROL.md"
   }
  ]
 }
