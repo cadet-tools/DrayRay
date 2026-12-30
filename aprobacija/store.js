@@ -18,7 +18,9 @@ export const uid = () => [...crypto.getRandomValues(new Uint8Array(9))].map((b) 
 export const state = { docs: {}, bugs: {}, archive: null, queue: [], owner: null, ready: true, status: 'ok', at: '' };
 let changed = () => {};
 export const onChange = (f) => { changed = f; };
-const queue = async () => { state.queue = await tx('outbox', 'readonly', (s) => s.getAll()); };
+// Ja ierīces krātuve ir pilna vai liegta, ieraksts paliek atmiņā un to sūta tāpat.
+const mem = [];
+const queue = async () => { state.queue = [...await tx('outbox', 'readonly', (s) => s.getAll()).catch(() => []), ...mem]; };
 
 async function call(path, body) {
   const r = await fetch(API + path, { cache: 'no-store', signal: AbortSignal.timeout(body?.images || body?.check?.images?.length || body?.bug?.images?.length ? 90000 : 25000), ...(body && { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }) });
@@ -54,7 +56,9 @@ export async function pull() {
 
 // Ierakstu vispirms droši noliek rindā (ierīcē) un tikai tad sūta. `op` ļauj serverim atpazīt atkārtotu sūtījumu.
 export async function add(kind, body) {
-  await tx('outbox', 'readwrite', (s) => { s.add({ kind, body, at: new Date().toISOString() }); });
+  const q = { kind, body, at: new Date().toISOString() };
+  state.status = 'now'; changed();
+  try { await tx('outbox', 'readwrite', (s) => { s.add(q); }); } catch { mem.push({ ...q, n: -1 - mem.length - Date.now() }); }
   await queue(); changed(); send();
 }
 // Rezultāts, ko redz uzreiz: serverī saglabātais un virsū vēl nenosūtītais.
@@ -73,8 +77,8 @@ export function view() {
 }
 
 let busy = false, again = 0, timer;
-const drop = (n) => tx('outbox', 'readwrite', (s) => { s.delete(n); });
-const put = (q) => tx('outbox', 'readwrite', (s) => { s.put(q); });
+const drop = async (n) => { const i = mem.findIndex((q) => q.n === n); if (i >= 0) mem.splice(i, 1); else await tx('outbox', 'readwrite', (s) => { s.delete(n); }); };
+const put = async (q) => { if (q.n > 0) await tx('outbox', 'readwrite', (s) => { s.put(q); }); };
 async function one(q) {
   const { ver } = q.body;
   if (q.kind === 'check') {

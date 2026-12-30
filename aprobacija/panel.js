@@ -51,7 +51,7 @@ function report(p) {
 
 const current = () => P && P.steps.find((s) => s.id === ui.step);
 const compute = () => { if (data) P = Soli.progress(data, store.view(), ver); };
-const keepUi = () => { ui.at = new Date().toISOString(); store.set('ui', ui).catch(() => {}); };
+const keepUi = () => { store.set('ui', ui).catch(() => {}); };
 
 // ---------- Sesija: vieta, kur apstājās, un notikumu skaits pa veidiem ----------
 function count(kind) { if (!ui.on || !session) return; session.events[kind] = (session.events[kind] || 0) + 1; unsent++; }
@@ -69,7 +69,7 @@ function saveSession(end = false) {
 const here = () => P.steps.filter((s) => s.at.includes(section)).concat(P.steps.filter((s) => s.at.includes('*') && !s.at.includes(section)));
 const hereOnly = () => P.steps.filter((s) => s.at.includes(section));
 const listOf = () => (ui.from === 'here' ? hereOnly() : P.steps);
-function go(id) { ui.step = id; ui.view = 'step'; ui.more = false; note = note?.keep ? note : null; W.step(current(), live[id]?.hit); unsent++; keepUi(); render(); $('.ap-step', panel)?.scrollTo(0, 0); }
+function go(id) { ui.step = id; ui.at = new Date().toISOString(); ui.view = 'step'; ui.more = false; note = note?.keep ? note : null; W.step(current(), live[id]?.hit); unsent++; keepUi(); render(); $('.ap-step', panel)?.scrollTo(0, 0); }
 function nextOf(id) {
   const list = listOf(), i = list.findIndex((s) => s.id === id);
   return [...list.slice(i + 1), ...list.slice(0, Math.max(i, 0))].find((s) => Soli.todo(s));
@@ -166,8 +166,10 @@ function stepView() {
 }
 const row = (s) => `<li><button type="button" class="ap-row" data-act="step" data-id="${s.id}"><span class="ap-dot" style="--c:var(--${COLOR[s.state]})"></span><span>${esc(text(s).t)}<small>${s.id} · ${esc(stateText(s))}</small></span></button></li>`;
 function hereView() {
-  const list = hereOnly();
-  return `<div class="ap-step"><p class="ap-meta">${t('here.at', place(section))}</p>${list.length ? `<ul class="ap-rows">${list.map(row).join('')}</ul>` : `<p>${t('here.none')}</p>`}${btn('report', t('report'), 'ap-report')}</div>`;
+  const list = hereOnly(), mods = P.modules.filter((m) => list.some((s) => s.m === m.id));
+  // Garu sarakstu (treniņš) sadala pa moduļiem.
+  const rows = list.length <= 12 ? `<ul class="ap-rows">${list.map(row).join('')}</ul>` : mods.map((m) => { const own = list.filter((s) => s.m === m.id); return `<details><summary>${esc(en() ? m.en : m.t)} · ${own.filter((s) => s.state === 'ok').length}/${own.length}</summary><ul class="ap-rows">${own.map(row).join('')}</ul></details>`; }).join('');
+  return `<div class="ap-step"><p class="ap-meta">${t('here.at', place(section))}</p>${list.length ? rows : `<p>${t('here.none')}</p>`}${btn('report', t('report'), 'ap-report')}</div>`;
 }
 function reportView() {
   const r = ui.report, s = current();
@@ -196,8 +198,10 @@ function paint(el, html) {
   // Pārzīmējot nepazaudē ierakstāmo vietu un ritinājumu.
   const a = document.activeElement, at = el.contains(a) && { id: a.id, act: a.dataset?.act, from: a.selectionStart, to: a.selectionEnd }, top = $('.ap-step', el)?.scrollTop, open = [...el.querySelectorAll('details')].map((d) => d.open);
   el.innerHTML = html; el.dataset.html = html;
-  if (top) $('.ap-step', el)?.scrollTo(0, top);
-  el.querySelectorAll('details').forEach((d, i) => { d.open = !!open[i]; });
+  // Tas pats skats un solis: ritinājums un atvērtās sadaļas paliek.
+  const place2 = `${ui.view}|${ui.step}|${ui.view === 'here' ? section : ''}`;
+  if (el.dataset.place === place2) { if (top) $('.ap-step', el)?.scrollTo(0, top); el.querySelectorAll('details').forEach((d, i) => { d.open = !!open[i]; }); }
+  el.dataset.place = place2;
   const back = at && (at.id ? document.getElementById(at.id) : at.act && $(`[data-act="${at.act}"]`, el));
   if (back) { back.focus({ preventScroll: true }); if (at.from != null && back.setSelectionRange) try { back.setSelectionRange(at.from, at.to); } catch { /* lauks bez kursora */ } }
 }
@@ -242,7 +246,9 @@ const SW = `.ap-sw{--edge:transparent!important;--fill:transparent!important;dis
 .ap-sw i{position:relative;flex:none;width:36px;height:20px;background:var(--line-2);clip-path:polygon(5px 0,calc(100% - 5px) 0,100% 5px,100% calc(100% - 5px),calc(100% - 5px) 100%,5px 100%,0 calc(100% - 5px),0 5px)}
 .ap-sw i::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;background:var(--ink)}
 .ap-sw[aria-checked=true] i{background:var(--brand)}.ap-sw[aria-checked=true] i::after{left:19px}
-@media (max-width:480px){.appbar .ap-sw{font-size:13px;padding:0 4px;gap:6px}.appbar .brand .brand-full{display:none!important}.appbar .brand .brand-mark{display:block!important}#app .ap-sw span{display:none}}`;
+#app .ap-sw span{display:none!important}@media (min-width:900px){#app .ap-sw span{display:inline!important;position:static!important;width:auto!important;height:auto!important;clip-path:none!important}}
+@media (max-width:480px){.appbar .ap-sw{font-size:13px;padding:0 4px;gap:6px}}
+@media (max-width:620px){.appbar .brand .brand-full{display:none!important}.appbar .brand .brand-mark{display:block!important}}`;
 function paintSwitch() {
   const d = frame.contentDocument;
   if (!d?.head || !d.getElementById('appbar')) return;
@@ -279,7 +285,7 @@ async function entered() {
 function place0() {
   if (!P) return;
   const last = Object.values(store.state.docs).flatMap((d) => Object.values(d.sessions || {})).filter((s) => P.steps.some((x) => x.id === s.step)).sort((a, b) => a.last.localeCompare(b.last)).pop();
-  if (last && last.last > (ui.at || '') && last.step !== ui.step) { ui.step = last.step; note = { text: t('resume', last.step) }; }
+  if (last && last.last > (ui.at || '') && last.step !== ui.step) { ui.step = last.step; if (last.step !== P.steps[0].id) note = { text: t('resume', last.step) }; }
   if (!current()) ui.step = (P.steps.find(Soli.todo) || P.steps[0]).id;
   if (ui.view === 'order' || !ui.view) ui.view = 'step';
   W.step(current(), live[ui.step]?.hit);
@@ -327,6 +333,7 @@ const box = () => (ui.view === 'report' ? ui.report : draft());
 document.addEventListener('click', async (e) => {
   const b = e.target.closest('[data-act]');
   if (!b) return;
+  if (note && !note.bad && !note.keep) note = null;
   if (await actions[b.dataset.act](b) !== true) { compute(); keepUi(); render(); }
 });
 document.addEventListener('input', (e) => {
