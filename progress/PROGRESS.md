@@ -1,6 +1,6 @@
 # DRYRAY progress un plāns
 
-Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-30T23:10:04Z.
+Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-30T23:10:05Z.
 
 Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.74.0 (interaktīvs ceļvedis; gaida tavu pārbaudi). Izvietošanā: nekas.
 
@@ -1053,6 +1053,7 @@ Pašlaik nekas.
 
 ## Kas noticis
 
+- 2026-12-30: Izveidota atsevišķa mākoņvide «DRYRAY» visiem jaunajiem darba pavedieniem (docs/SAKT_SEIT.md, 7. sadaļa); pārbaude tajā vēl jāveic
 - 2026-12-30: P14 pabeigts: testa vide 0.74.0 un CONTROL 1.5.0 pārbaudīti tiešsaistē datora un telefona platumā. Turpmāk katru izvietojumu pārbauda arī dzīvajā adresē
 - 2026-12-30: Neatkarīgās rezerves kopijas abiem repozitorijiem izveidotas un atjaunošana pārbaudīta Jāņa Windows datorā (A19, P13, L19)
 - 2026-12-30: P16–P25 un A14–A17: aprobācijas režīms uzbūvēts (slēdzis bez pārlādes, panelis, 126 soļi LV/EN, defekti, bezsaiste, vienots progresa aprēķins); nav izvietots
