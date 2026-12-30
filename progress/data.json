@@ -3083,17 +3083,21 @@
      "t": "Integrētais aprobācijas režīms testa vidē (P16–P25): slēdzis, ceļvedis pa soļiem, notikumu un kļūdu fiksēšana, komentāri, progress, sinhronizācija ar CONTROL, vēsture",
      "d": "12-30",
      "id": "K-19",
-     "st": "planned",
+     "st": "doing",
      "facts": {},
      "agent": "Claude",
-     "n": "Uzdevums saņemts 30.12.; vispirms datora un telefona makets",
+     "n": "30.12.: makets datorā un telefonā; 23 defektiem izveidoti soļi AP-84–AP-106. Kods vēl nav rakstīts",
      "history": [
       [
        "2026-12-30T21:20:00Z",
        "planned"
+      ],
+      [
+       "2026-12-30T21:50:01Z",
+       "doing"
       ]
      ],
-     "s": "todo"
+     "s": "doing"
     }
    ],
    "link": "https://github.com/cadet-tools/DrayRay/tree/claude/project-thread-bpo023/docs/nodosana"
@@ -3568,6 +3572,10 @@
  "log": [
   [
    "2026-12-30",
+   "P16–P25: aprobācijas režīma makets un 23 jauni aprobācijas soļi AP-84–AP-106 defektiem, kuriem to nebija"
+  ],
+  [
+   "2026-12-30",
    "Jānis atbildēja uz L16–L19 (1.0 apjoms, rezerves kopija); dokumentu zars bpo023 atjaunots"
   ],
   [
@@ -3892,14 +3900,14 @@
    "goal": "Aprobēt pa soļiem pašā testa vidē",
    "phase": "K",
    "agent": "Claude",
-   "branch": "–",
+   "branch": "claude/project-thread-fyarxz",
    "pr": "",
    "ver": "–",
-   "started": "–",
-   "last": "2026-12-30T21:20:00Z",
-   "status": "planned",
-   "blockers": "Sāk pēc W17; vispirms makets",
-   "resume": "",
+   "started": "2026-12-30",
+   "last": "2026-12-30",
+   "status": "doing",
+   "blockers": "Gaida vērtējumu par maketu",
+   "resume": "docs/makets/aprobacijas-rezims/README.md: makets un inventārs gatavi; pēc īpašnieka vārda būvē paneli",
    "items": [
     "K-19"
    ]
@@ -4424,13 +4432,41 @@
    "id": "A14",
    "ver": "0.74.0",
    "deployed": "2026-12-29T20:57:13Z",
-   "items": [],
+   "items": [
+    "03-08",
+    "11-02",
+    "03-01",
+    "02-04"
+   ],
    "fixes": "Interaktīvs ceļvedis; aizstāj 0.73.0 slaidus",
    "retests": "B-06; 0.73.0 ceļveža punktus vairs nepārbaudi, pārējos agrākos pārbaudi šajā versijā",
    "how": "Atver testa vidi, pārlādē, pārliecinies par versiju 0.74.0. Automātiski pārbaudīts tikai ar imitāciju.",
    "decision": "",
    "bugs": [
-    "B-06"
+    "B-06",
+    "F01",
+    "F02",
+    "F08",
+    "F09",
+    "F11",
+    "F15",
+    "F16",
+    "F17",
+    "F19",
+    "F20",
+    "F21",
+    "F22",
+    "F23",
+    "F24",
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6",
+    "K17",
+    "B-01",
+    "B-03"
    ],
    "links": [
     [
@@ -4484,6 +4520,196 @@
      "t": "Teksti ir saprotami latviski un angliski",
      "result": "none",
      "note": ""
+    },
+    {
+     "id": "AP-84",
+     "t": "Sēriju un piegājienu skaitu var mainīt pie pozīcijām",
+     "result": "none",
+     "note": "Defekts F01, labots 0.47.0",
+     "todo": "Nodarbības sagatavošanā atver „Pozīcijas” un maini „Sērijas vienā piegājienā” un „Piegājieni”; atkārto, kad secība jau izlozēta",
+     "expect": "Jaunie skaitļi stājas spēkā un izlozētā secība saglabājas"
+    },
+    {
+     "id": "AP-85",
+     "t": "Telefona un datora kamera neņem vienu un to pašu mērķi",
+     "result": "none",
+     "note": "Defekts F02, labots 0.47.0",
+     "todo": "Pieslēdz datora kameru un telefonu diviem dalībniekiem un parādi abām kamerām abus mērķus",
+     "expect": "Katrs dalībnieks pats saņem savu mērķi; ar roku nekas nav jāmaina"
+    },
+    {
+     "id": "AP-86",
+     "t": "Komandai „Pie mērķiem!” ir skaidrojums",
+     "result": "none",
+     "note": "Defekts F08, labots 0.47.0",
+     "todo": "Apmācībā atver komandas un sameklē „Pie mērķiem!”",
+     "expect": "Aprakstīts, kā doties pie mērķiem, ar piemēriem „Gar labo malu” un „Taisni”"
+    },
+    {
+     "id": "AP-87",
+     "t": "Komandai „Uz sagatavošanās / izejas līniju soļos marš!” ir skaidrojums",
+     "result": "none",
+     "note": "Defekts F09, labots 0.47.0",
+     "todo": "Apmācībā atver komandas un sameklē šo komandu",
+     "expect": "Redzams nosaukums „sagatavošanās / izejas līnija” un tas, ka dalībnieks dodas uz to, dublējot komandu"
+    },
+    {
+     "id": "AP-88",
+     "t": "Mēlītes nospiediena vingrinājums kustas pareizi",
+     "result": "none",
+     "note": "Defekts F11, labots 0.47.0",
+     "todo": "Apmācībā atver mēlītes vingrinājumu un lēni spied un atlaid mēlīti",
+     "expect": "Mēlīte kustas pareizajā virzienā un nestiepjas; izskats saskan ar pārējo programmu"
+    },
+    {
+     "id": "AP-89",
+     "t": "„Pievienoties nodarbībai” sākumekrānā",
+     "result": "none",
+     "note": "Defekts F15, labots 0.47.0",
+     "todo": "Telefonā atver sākumekrānu un spied „Pievienoties nodarbībai”",
+     "expect": "Poga ir zem valodas izvēles; atvērtajā skatā var gan ievadīt īso kodu, gan skenēt QR"
+    },
+    {
+     "id": "AP-90",
+     "t": "Vienots QR skeneris ar sarkano līniju",
+     "result": "none",
+     "note": "Defekts F16, labots 0.47.0",
+     "todo": "Telefonā atver QR skeneri no katras vietas, kur tas ir",
+     "expect": "Visur vienāds pilnekrāna skats; sarkanai līnijai seko ēna kustībai pretējā pusē"
+    },
+    {
+     "id": "AP-91",
+     "t": "„Atjaunot savienojumu” datorā un telefonā",
+     "result": "none",
+     "note": "Defekts F17, labots 0.47.0",
+     "todo": "Pieslēdz telefonu, pārtrauc savienojumu un spied „Atjaunot savienojumu” vispirms telefonā, pēc tam atkārto datorā",
+     "expect": "Poga ir abās ierīcēs un savienojums atjaunojas"
+    },
+    {
+     "id": "AP-92",
+     "t": "Viena kamera: katram dalībniekam automātiski savs mērķis",
+     "result": "none",
+     "note": "Defekts F19, labots 0.47.0",
+     "todo": "Ar vienu kameru sāc nodarbību diviem dalībniekiem un parādi divus dažādus mērķus",
+     "expect": "Katrs pats saņem citu mērķi"
+    },
+    {
+     "id": "AP-93",
+     "t": "Diviem dalībniekiem nekad nav viens mērķis un vieni rezultāti",
+     "result": "none",
+     "note": "Defekts F20, labots 0.47.0",
+     "todo": "Maini kameras, mērķus un pozīcijas, tad izšauj katrā mērķī",
+     "expect": "Neviens mērķis nav diviem dalībniekiem; šāvienu ieskaita tikai vienam"
+    },
+    {
+     "id": "AP-94",
+     "t": "Paziņojumu logs aizveras, uzspiežot ārpus tā",
+     "result": "none",
+     "note": "Defekts F21, labots 0.47.0",
+     "todo": "Atver paziņojumus un uzspied ārpus loga",
+     "expect": "Logs aizveras"
+    },
+    {
+     "id": "AP-95",
+     "t": "Pirms „Esmu pozīcijā” dalībnieks nesaņem ziņas par mērķi",
+     "result": "none",
+     "note": "Defekts F22, labots 0.47.0",
+     "todo": "Izsauc dalībnieku un nogaidi, nespiežot „Esmu pozīcijā”; tad nospied",
+     "expect": "Ziņas par mērķi telefonā parādās tikai pēc nospiešanas"
+    },
+    {
+     "id": "AP-96",
+     "t": "Aizņemtu mērķi ar roku nevar piešķirt otram dalībniekam",
+     "result": "none",
+     "note": "Defekts F23, labots 0.47.0",
+     "todo": "Panelī „Mērķis un kamera” mēģini izvēlēties mērķi, kas jau ir citam dalībniekam",
+     "expect": "Viens mērķis nepaliek abiem dalībniekiem (kopš 0.66.0 logi mērķus samaina; sērijas laikā paņemt nevar)"
+    },
+    {
+     "id": "AP-97",
+     "t": "QR skeneris pēc dalības beigām",
+     "result": "none",
+     "note": "Defekts F24, labots 0.47.0",
+     "todo": "Telefonā pabeidz dalību",
+     "expect": "Blakus īsajam kodam ir poga QR skenerim, un ar to var pievienoties jaunai nodarbībai"
+    },
+    {
+     "id": "AP-98",
+     "t": "Nekustīgs gaišs laukums nebloķē trāpījumus",
+     "result": "none",
+     "note": "K1. Gaida labojumu 11. posmā; pārbauda pēc labojuma",
+     "todo": "Atstāj kameras skatā nekustīgu gaišu laukumu un šauj mērķī",
+     "expect": "Trāpījumus uztver",
+     "wait": "Gaida labojumu 11. posmā; pārbauda pēc labojuma"
+    },
+    {
+     "id": "AP-99",
+     "t": "IR profils ieskaita punktus bez manuālas ekspozīcijas",
+     "result": "none",
+     "note": "K2. Gaida labojumu 11. posmā; pārbauda pēc labojuma",
+     "todo": "Izvēlies IR kameru, manuālo ekspozīciju neiestati un šauj ar IR lāzeri",
+     "expect": "Punktus ieskaita",
+     "wait": "Gaida labojumu 11. posmā; pārbauda pēc labojuma"
+    },
+    {
+     "id": "AP-100",
+     "t": "Punkta vieta sakrīt ar trāpījumu",
+     "result": "none",
+     "note": "K3. Gaida labojumu 11. posmā; pārbauda pēc labojuma",
+     "todo": "Šauj mērķa centrā un četrās malās",
+     "expect": "Punkts ekrānā ir tur, kur trāpīts",
+     "wait": "Gaida labojumu 11. posmā; pārbauda pēc labojuma"
+    },
+    {
+     "id": "AP-101",
+     "t": "Auto kalibrācija ar īstu aprīkojumu",
+     "result": "none",
+     "note": "Defekts K4, labots 0.21.4",
+     "todo": "Palaid auto kalibrāciju pie ierastā un pie gaišāka apgaismojuma, tad izšauj piecus šāvienus",
+     "expect": "Kalibrācija izdodas un visus piecus šāvienus uztver"
+    },
+    {
+     "id": "AP-102",
+     "t": "Lielu gaišu laukumu neieskaita kā trāpījumu",
+     "result": "none",
+     "note": "K5. Gaida labojumu 11. posmā; pārbauda pēc labojuma",
+     "todo": "Uzspīdini mērķim lielu gaismas laukumu",
+     "expect": "Trāpījumu neieskaita",
+     "wait": "Gaida labojumu 11. posmā; pārbauda pēc labojuma"
+    },
+    {
+     "id": "AP-103",
+     "t": "Krāsu filtrs ietekmē uztveršanu",
+     "result": "none",
+     "note": "K6. Gaida labojumu 11. posmā; pārbauda pēc labojuma",
+     "todo": "Izvēlies lāzera krāsu un šauj ar citas krāsas lāzeri, tad ar izvēlēto",
+     "expect": "Ieskaita tikai izvēlēto krāsu",
+     "wait": "Gaida labojumu 11. posmā; pārbauda pēc labojuma"
+    },
+    {
+     "id": "AP-104",
+     "t": "Lāzers pauzes laikā nekļūst par fona troksni",
+     "result": "none",
+     "note": "K17. Gaida labojumu 11. posmā; pārbauda pēc labojuma",
+     "todo": "Pauzē turi lāzeru uz mērķa, turpini sēriju un šauj tajā pašā vietā",
+     "expect": "Trāpījumu uztver",
+     "wait": "Gaida labojumu 11. posmā; pārbauda pēc labojuma"
+    },
+    {
+     "id": "AP-105",
+     "t": "Vairāki pieslēgti telefoni šaurā ekrānā neiziet ārpus rāmja",
+     "result": "none",
+     "note": "Defekts B-01, labots 0.48.0",
+     "todo": "Sašaurini datora logu un pieslēdz vairākus telefonus",
+     "expect": "Saraksts paliek rāmī un visas pogas ir redzamas"
+    },
+    {
+     "id": "AP-106",
+     "t": "Pamācības izskats",
+     "result": "none",
+     "note": "Defekts B-03, labots 0.46.3",
+     "todo": "Izej apmācību datorā un telefonā",
+     "expect": "Attēli, paraksti un pogas nepārklājas un nav apgriezti"
     }
    ],
    "table": ""
@@ -5469,18 +5695,19 @@
    "history": [
     "26.12. konstatēta",
     "27.12. labota 0.47.0",
-    "30.12. sasaiste: prasība 03-08; aprobācijas punkts –; commit bf41f31; trūkst: konkrēts AP solis"
+    "30.12. sasaiste: prasība 03-08; aprobācijas punkts –; commit bf41f31; trūkst: konkrēts AP solis",
+    "30.12.: aprobācijas solis AP-84"
    ],
    "items": [
     "03-08"
    ],
-   "checks": [],
+   "checks": [
+    "AP-84"
+   ],
    "fix": [
     "bf41f31"
    ],
-   "missing": [
-    "konkrēts AP solis"
-   ]
+   "missing": []
   },
   {
    "id": "F02",
@@ -5498,18 +5725,19 @@
    "history": [
     "26.12. konstatēta",
     "27.12. labota 0.47.0",
-    "30.12. sasaiste: prasība 03-08; aprobācijas punkts –; commit 8714f5d; trūkst: konkrēts AP solis"
+    "30.12. sasaiste: prasība 03-08; aprobācijas punkts –; commit 8714f5d; trūkst: konkrēts AP solis",
+    "30.12.: aprobācijas solis AP-85"
    ],
    "items": [
     "03-08"
    ],
-   "checks": [],
+   "checks": [
+    "AP-85"
+   ],
    "fix": [
     "8714f5d"
    ],
-   "missing": [
-    "konkrēts AP solis"
-   ]
+   "missing": []
   },
   {
    "id": "F08",
@@ -5527,18 +5755,19 @@
    "history": [
     "26.12. konstatēta",
     "27.12. labota 0.47.0",
-    "30.12. sasaiste: prasība 03-08; aprobācijas punkts –; commit bf41f31; trūkst: konkrēts AP solis"
+    "30.12. sasaiste: prasība 03-08; aprobācijas punkts –; commit bf41f31; trūkst: konkrēts AP solis",
+    "30.12.: aprobācijas solis AP-86"
    ],
    "items": [
     "03-08"
    ],
-   "checks": [],
+   "checks": [
+    "AP-86"
+   ],
    "fix": [
     "bf41f31"
    ],
-   "missing": [
-    "konkrēts AP solis"
-   ]
+   "missing": []
   },
   {
    "id": "F09",
@@ -5556,18 +5785,19 @@
    "history": [
     "26.12. konstatēta",
     "27.12. labota 0.47.0",
-    "30.12. sasaiste: prasība 03-08; aprobācijas punkts –; commit bf41f31; trūkst: konkrēts AP solis"
+    "30.12. sasaiste: prasība 03-08; aprobācijas punkts –; commit bf41f31; trūkst: konkrēts AP solis",
+    "30.12.: aprobācijas solis AP-87"
    ],
    "items": [
     "03-08"
    ],
-   "checks": [],
+   "checks": [
+    "AP-87"
+   ],
    "fix": [
     "bf41f31"
    ],
-   "missing": [
-    "konkrēts AP solis"
-   ]
+   "missing": []
   },
   {
    "id": "F11",
@@ -5585,18 +5815,19 @@
    "history": [
     "26.12. konstatēta",
     "27.12. labota 0.47.0",
-    "30.12. sasaiste: prasība 03-08; aprobācijas punkts –; commit 8714f5d; trūkst: konkrēts AP solis"
+    "30.12. sasaiste: prasība 03-08; aprobācijas punkts –; commit 8714f5d; trūkst: konkrēts AP solis",
+    "30.12.: aprobācijas solis AP-88"
    ],
    "items": [
     "03-08"
    ],
-   "checks": [],
+   "checks": [
+    "AP-88"
+   ],
    "fix": [
     "8714f5d"
    ],
-   "missing": [
-    "konkrēts AP solis"
-   ]
+   "missing": []
   },
   {
    "id": "F15",
@@ -5614,18 +5845,19 @@
    "history": [
     "26.12. konstatēta",
     "27.12. labota 0.47.0",
-    "30.12. sasaiste: prasība 03-08; aprobācijas punkts –; commit 8714f5d; trūkst: konkrēts AP solis"
+    "30.12. sasaiste: prasība 03-08; aprobācijas punkts –; commit 8714f5d; trūkst: konkrēts AP solis",
+    "30.12.: aprobācijas solis AP-89"
    ],
    "items": [
     "03-08"
    ],
-   "checks": [],
+   "checks": [
+    "AP-89"
+   ],
    "fix": [
     "8714f5d"
    ],
-   "missing": [
-    "konkrēts AP solis"
-   ]
+   "missing": []
   },
   {
    "id": "F16",
@@ -5643,18 +5875,19 @@
    "history": [
     "26.12. konstatēta",
     "27.12. labota 0.47.0",
-    "30.12. sasaiste: prasība 03-08; aprobācijas punkts –; commit 8714f5d; trūkst: konkrēts AP solis"
+    "30.12. sasaiste: prasība 03-08; aprobācijas punkts –; commit 8714f5d; trūkst: konkrēts AP solis",
+    "30.12.: aprobācijas solis AP-90"
    ],
    "items": [
     "03-08"
    ],
-   "checks": [],
+   "checks": [
+    "AP-90"
+   ],
    "fix": [
     "8714f5d"
    ],
-   "missing": [
-    "konkrēts AP solis"
-   ]
+   "missing": []
   },
   {
    "id": "F17",
@@ -5672,18 +5905,19 @@
    "history": [
     "26.12. konstatēta",
     "27.12. labota 0.47.0",
-    "30.12. sasaiste: prasība 03-08; aprobācijas punkts –; commit bf41f31; trūkst: konkrēts AP solis"
+    "30.12. sasaiste: prasība 03-08; aprobācijas punkts –; commit bf41f31; trūkst: konkrēts AP solis",
+    "30.12.: aprobācijas solis AP-91"
    ],
    "items": [
     "03-08"
    ],
-   "checks": [],
+   "checks": [
+    "AP-91"
+   ],
    "fix": [
     "bf41f31"
    ],
-   "missing": [
-    "konkrēts AP solis"
-   ]
+   "missing": []
   },
   {
    "id": "F19",
@@ -5701,18 +5935,19 @@
    "history": [
     "26.12. konstatēta",
     "27.12. labota 0.47.0",
-    "30.12. sasaiste: prasība 03-08; aprobācijas punkts –; commit 8714f5d; trūkst: konkrēts AP solis"
+    "30.12. sasaiste: prasība 03-08; aprobācijas punkts –; commit 8714f5d; trūkst: konkrēts AP solis",
+    "30.12.: aprobācijas solis AP-92"
    ],
    "items": [
     "03-08"
    ],
-   "checks": [],
+   "checks": [
+    "AP-92"
+   ],
    "fix": [
     "8714f5d"
    ],
-   "missing": [
-    "konkrēts AP solis"
-   ]
+   "missing": []
   },
   {
    "id": "F20",
@@ -5730,18 +5965,19 @@
    "history": [
     "26.12. konstatēta",
     "27.12. labota 0.47.0",
-    "30.12. sasaiste: prasība 03-08; aprobācijas punkts –; commit 8714f5d; trūkst: konkrēts AP solis"
+    "30.12. sasaiste: prasība 03-08; aprobācijas punkts –; commit 8714f5d; trūkst: konkrēts AP solis",
+    "30.12.: aprobācijas solis AP-93"
    ],
    "items": [
     "03-08"
    ],
-   "checks": [],
+   "checks": [
+    "AP-93"
+   ],
    "fix": [
     "8714f5d"
    ],
-   "missing": [
-    "konkrēts AP solis"
-   ]
+   "missing": []
   },
   {
    "id": "F21",
@@ -5759,18 +5995,19 @@
    "history": [
     "26.12. konstatēta",
     "27.12. labota 0.47.0",
-    "30.12. sasaiste: prasība 03-08; aprobācijas punkts –; commit bf41f31; trūkst: konkrēts AP solis"
+    "30.12. sasaiste: prasība 03-08; aprobācijas punkts –; commit bf41f31; trūkst: konkrēts AP solis",
+    "30.12.: aprobācijas solis AP-94"
    ],
    "items": [
     "03-08"
    ],
-   "checks": [],
+   "checks": [
+    "AP-94"
+   ],
    "fix": [
     "bf41f31"
    ],
-   "missing": [
-    "konkrēts AP solis"
-   ]
+   "missing": []
   },
   {
    "id": "F22",
@@ -5788,18 +6025,19 @@
    "history": [
     "26.12. konstatēta",
     "27.12. labota 0.47.0",
-    "30.12. sasaiste: prasība 03-08; aprobācijas punkts –; commit bf41f31; trūkst: konkrēts AP solis"
+    "30.12. sasaiste: prasība 03-08; aprobācijas punkts –; commit bf41f31; trūkst: konkrēts AP solis",
+    "30.12.: aprobācijas solis AP-95"
    ],
    "items": [
     "03-08"
    ],
-   "checks": [],
+   "checks": [
+    "AP-95"
+   ],
    "fix": [
     "bf41f31"
    ],
-   "missing": [
-    "konkrēts AP solis"
-   ]
+   "missing": []
   },
   {
    "id": "F23",
@@ -5817,18 +6055,19 @@
    "history": [
     "26.12. konstatēta",
     "27.12. labota 0.47.0",
-    "30.12. sasaiste: prasība 03-08; aprobācijas punkts –; commit 8714f5d; trūkst: konkrēts AP solis"
+    "30.12. sasaiste: prasība 03-08; aprobācijas punkts –; commit 8714f5d; trūkst: konkrēts AP solis",
+    "30.12.: aprobācijas solis AP-96"
    ],
    "items": [
     "03-08"
    ],
-   "checks": [],
+   "checks": [
+    "AP-96"
+   ],
    "fix": [
     "8714f5d"
    ],
-   "missing": [
-    "konkrēts AP solis"
-   ]
+   "missing": []
   },
   {
    "id": "F24",
@@ -5846,18 +6085,19 @@
    "history": [
     "26.12. konstatēta",
     "27.12. labota 0.47.0",
-    "30.12. sasaiste: prasība 03-08; aprobācijas punkts –; commit 8714f5d; trūkst: konkrēts AP solis"
+    "30.12. sasaiste: prasība 03-08; aprobācijas punkts –; commit 8714f5d; trūkst: konkrēts AP solis",
+    "30.12.: aprobācijas solis AP-97"
    ],
    "items": [
     "03-08"
    ],
-   "checks": [],
+   "checks": [
+    "AP-97"
+   ],
    "fix": [
     "8714f5d"
    ],
-   "missing": [
-    "konkrēts AP solis"
-   ]
+   "missing": []
   },
   {
    "id": "K1",
@@ -5873,15 +6113,17 @@
    "approbation": "Nav pārbaudīts",
    "link": "https://github.com/cadet-tools/DrayRay/blob/main/docs/DRYRAY_NEATRISINATIE.md",
    "history": [
-    "30.12. sasaiste: prasība 11-03; aprobācijas punkts –; commit –; trūkst: konkrēts AP solis; labojums (plānots 11. posmā)"
+    "30.12. sasaiste: prasība 11-03; aprobācijas punkts –; commit –; trūkst: konkrēts AP solis; labojums (plānots 11. posmā)",
+    "30.12.: aprobācijas solis AP-98"
    ],
    "items": [
     "11-03"
    ],
-   "checks": [],
+   "checks": [
+    "AP-98"
+   ],
    "fix": [],
    "missing": [
-    "konkrēts AP solis",
     "labojums (plānots 11. posmā)"
    ]
   },
@@ -5899,15 +6141,17 @@
    "approbation": "Nav pārbaudīts",
    "link": "https://github.com/cadet-tools/DrayRay/blob/main/docs/DRYRAY_NEATRISINATIE.md",
    "history": [
-    "30.12. sasaiste: prasība 11-04; aprobācijas punkts –; commit –; trūkst: konkrēts AP solis; labojums (plānots 11. posmā)"
+    "30.12. sasaiste: prasība 11-04; aprobācijas punkts –; commit –; trūkst: konkrēts AP solis; labojums (plānots 11. posmā)",
+    "30.12.: aprobācijas solis AP-99"
    ],
    "items": [
     "11-04"
    ],
-   "checks": [],
+   "checks": [
+    "AP-99"
+   ],
    "fix": [],
    "missing": [
-    "konkrēts AP solis",
     "labojums (plānots 11. posmā)"
    ]
   },
@@ -5925,15 +6169,17 @@
    "approbation": "Nav pārbaudīts",
    "link": "https://github.com/cadet-tools/DrayRay/blob/main/docs/DRYRAY_NEATRISINATIE.md",
    "history": [
-    "30.12. sasaiste: prasība 11-05; aprobācijas punkts –; commit –; trūkst: konkrēts AP solis; labojums (plānots 11. posmā)"
+    "30.12. sasaiste: prasība 11-05; aprobācijas punkts –; commit –; trūkst: konkrēts AP solis; labojums (plānots 11. posmā)",
+    "30.12.: aprobācijas solis AP-100"
    ],
    "items": [
     "11-05"
    ],
-   "checks": [],
+   "checks": [
+    "AP-100"
+   ],
    "fix": [],
    "missing": [
-    "konkrēts AP solis",
     "labojums (plānots 11. posmā)"
    ]
   },
@@ -5951,19 +6197,20 @@
    "approbation": "Nav pārbaudīts",
    "link": "https://github.com/cadet-tools/DrayRay/blob/main/docs/DRYRAY_NEATRISINATIE.md",
    "history": [
-    "30.12. sasaiste: prasība 11-02; aprobācijas punkts –; commit 06e2986, be3d204; trūkst: konkrēts AP solis"
+    "30.12. sasaiste: prasība 11-02; aprobācijas punkts –; commit 06e2986, be3d204; trūkst: konkrēts AP solis",
+    "30.12.: aprobācijas solis AP-101"
    ],
    "items": [
     "11-02"
    ],
-   "checks": [],
+   "checks": [
+    "AP-101"
+   ],
    "fix": [
     "06e2986",
     "be3d204"
    ],
-   "missing": [
-    "konkrēts AP solis"
-   ]
+   "missing": []
   },
   {
    "id": "K5",
@@ -5979,15 +6226,17 @@
    "approbation": "Nav pārbaudīts",
    "link": "https://github.com/cadet-tools/DrayRay/blob/main/docs/DRYRAY_NEATRISINATIE.md",
    "history": [
-    "30.12. sasaiste: prasība 11-06; aprobācijas punkts –; commit –; trūkst: konkrēts AP solis; labojums (plānots 11. posmā)"
+    "30.12. sasaiste: prasība 11-06; aprobācijas punkts –; commit –; trūkst: konkrēts AP solis; labojums (plānots 11. posmā)",
+    "30.12.: aprobācijas solis AP-102"
    ],
    "items": [
     "11-06"
    ],
-   "checks": [],
+   "checks": [
+    "AP-102"
+   ],
    "fix": [],
    "missing": [
-    "konkrēts AP solis",
     "labojums (plānots 11. posmā)"
    ]
   },
@@ -6005,15 +6254,17 @@
    "approbation": "Nav pārbaudīts",
    "link": "https://github.com/cadet-tools/DrayRay/blob/main/docs/DRYRAY_NEATRISINATIE.md",
    "history": [
-    "30.12. sasaiste: prasība 11-07; aprobācijas punkts –; commit –; trūkst: konkrēts AP solis; labojums (plānots 11. posmā)"
+    "30.12. sasaiste: prasība 11-07; aprobācijas punkts –; commit –; trūkst: konkrēts AP solis; labojums (plānots 11. posmā)",
+    "30.12.: aprobācijas solis AP-103"
    ],
    "items": [
     "11-07"
    ],
-   "checks": [],
+   "checks": [
+    "AP-103"
+   ],
    "fix": [],
    "missing": [
-    "konkrēts AP solis",
     "labojums (plānots 11. posmā)"
    ]
   },
@@ -6031,15 +6282,17 @@
    "approbation": "Nav pārbaudīts",
    "link": "https://github.com/cadet-tools/DrayRay/blob/main/docs/DRYRAY_NEATRISINATIE.md",
    "history": [
-    "30.12. sasaiste: prasība 11-08; aprobācijas punkts –; commit –; trūkst: konkrēts AP solis; labojums (plānots 11. posmā)"
+    "30.12. sasaiste: prasība 11-08; aprobācijas punkts –; commit –; trūkst: konkrēts AP solis; labojums (plānots 11. posmā)",
+    "30.12.: aprobācijas solis AP-104"
    ],
    "items": [
     "11-08"
    ],
-   "checks": [],
+   "checks": [
+    "AP-104"
+   ],
    "fix": [],
    "missing": [
-    "konkrēts AP solis",
     "labojums (plānots 11. posmā)"
    ]
   },
@@ -6057,18 +6310,19 @@
    "approbation": "Nav pārbaudīts",
    "link": "https://github.com/cadet-tools/DrayRay/blob/main/docs/DRYRAY_NEATRISINATIE.md",
    "history": [
-    "30.12. sasaiste: prasība 03-01; aprobācijas punkts –; commit d5cd0b4; trūkst: konkrēts AP solis"
+    "30.12. sasaiste: prasība 03-01; aprobācijas punkts –; commit d5cd0b4; trūkst: konkrēts AP solis",
+    "30.12.: aprobācijas solis AP-105"
    ],
    "items": [
     "03-01"
    ],
-   "checks": [],
+   "checks": [
+    "AP-105"
+   ],
    "fix": [
     "d5cd0b4"
    ],
-   "missing": [
-    "konkrēts AP solis"
-   ]
+   "missing": []
   },
   {
    "id": "B-02",
@@ -6116,19 +6370,20 @@
    "link": "https://github.com/cadet-tools/DrayRay/blob/main/docs/DRYRAY_NEATRISINATIE.md",
    "history": [
     "0.46.2–0.46.3 labots",
-    "30.12. sasaiste: prasība 02-04; aprobācijas punkts –; commit 2314b49, ae790f5; trūkst: konkrēts AP solis"
+    "30.12. sasaiste: prasība 02-04; aprobācijas punkts –; commit 2314b49, ae790f5; trūkst: konkrēts AP solis",
+    "30.12.: aprobācijas solis AP-106"
    ],
    "items": [
     "02-04"
    ],
-   "checks": [],
+   "checks": [
+    "AP-106"
+   ],
    "fix": [
     "2314b49",
     "ae790f5"
    ],
-   "missing": [
-    "konkrēts AP solis"
-   ]
+   "missing": []
   },
   {
    "id": "B-04",
@@ -7636,7 +7891,9 @@
   "2026-12-30T17:50:00Z#2a3213",
   "2026-12-30T21:20:00Z#e8c239",
   "2026-12-30T21:50:00Z#66d69c",
-  "2026-12-30T21:50:01Z#5ac1b9"
+  "2026-12-30T21:50:01Z#5ac1b9",
+  "2026-12-30T21:50:01Z#0893a7",
+  "2026-12-30T21:50:01Z#2d0a72"
  ],
  "notes": [
   {

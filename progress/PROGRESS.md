@@ -56,7 +56,7 @@ Pašlaik nekas.
 
 ## Paralēlie darbi
 
-- W18 · Integrētais aprobācijas režīms (P16–P25) · Aprobēt pa soļiem pašā testa vidē · posms K · Claude · zars – · versija – · sākts – · pēdējā darbība 2026-12-30T21:20:00Z · Plānots · Sāk pēc W17; vispirms makets
+- W18 · Integrētais aprobācijas režīms (P16–P25) · Aprobēt pa soļiem pašā testa vidē · posms K · Claude · zars claude/project-thread-fyarxz · versija – · sākts 2026-12-30 · pēdējā darbība 2026-12-30 · Izstrādē · Gaida vērtējumu par maketu · jāturpina no: docs/makets/aprobacijas-rezims/README.md: makets un inventārs gatavi; pēc īpašnieka vārda būvē paneli
 - W17 · Pārņemšanas pārbaude P14 un audita nepilnības A01–A09 · Jebkurš autorizēts izstrādātājs var turpināt bez iepriekšējām sarunām · posms K · Claude · zars claude/project-thread-bpo023 · versija – · sākts 2026-12-30 · pēdējā darbība 2026-12-30T21:50:01Z · Izstrādē · A01–A09 izdarīti; 23 defektu saites ar aprobācijas soļiem turpina W18. P14: testa vide un CONTROL aiz frāzes nav apskatīti · jāturpina no: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-bpo023/docs/nodosana/STATUSS.md
 - W16 · Projekta saglabāšana un nodošana · Lai darbu var turpināt cits konts vai aģents · posms K · Claude · zars claude/project-thread-bpo023 · versija – · sākts 2026-12-29 · pēdējā darbība 2026-12-30T21:20:00Z · Gaida Jāņa aprobāciju · P01–P13 un P15 izdarīti; P14 turpinās darbā W17 · jāturpina no: Zaru karte: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-bpo023/docs/nodosana/ZARI.md · funkciju reģistrs: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-bpo023/docs/nodosana/FUNKCIJU_REGISTRS.md · 1.0 apjoms: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-bpo023/docs/nodosana/PLANS_1_0.md · aprobācijas plāns: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-bpo023/docs/nodosana/APROBACIJAS_PLANS.md
 - W15 · Vingrinājumi vadītāja nodarbībā · Vingrinājumi, dueļi un spēles nodarbībā · posms 05 · Claude · zars claude/project-thread-km70vw · https://github.com/cadet-tools/DrayRay/pull/34 · versija 0.72.0 · sākts 2026-12-29 · pēdējā darbība 2026-12-29T17:29:00Z · Gaida Jāņa aprobāciju · Gaida tavu pārbaudi
@@ -95,7 +95,30 @@ Pašlaik nekas.
 - „Paslēpt”, „Atpakaļ”, „Izlaist” un × strādā · Nav pārbaudīts
 - Progress un iesāktais solis paliek pēc pārlādes · Nav pārbaudīts
 - Teksti ir saprotami latviski un angliski · Nav pārbaudīts
-- Prasības: 
+- Sēriju un piegājienu skaitu var mainīt pie pozīcijām · Nav pārbaudīts · Defekts F01, labots 0.47.0
+- Telefona un datora kamera neņem vienu un to pašu mērķi · Nav pārbaudīts · Defekts F02, labots 0.47.0
+- Komandai „Pie mērķiem!” ir skaidrojums · Nav pārbaudīts · Defekts F08, labots 0.47.0
+- Komandai „Uz sagatavošanās / izejas līniju soļos marš!” ir skaidrojums · Nav pārbaudīts · Defekts F09, labots 0.47.0
+- Mēlītes nospiediena vingrinājums kustas pareizi · Nav pārbaudīts · Defekts F11, labots 0.47.0
+- „Pievienoties nodarbībai” sākumekrānā · Nav pārbaudīts · Defekts F15, labots 0.47.0
+- Vienots QR skeneris ar sarkano līniju · Nav pārbaudīts · Defekts F16, labots 0.47.0
+- „Atjaunot savienojumu” datorā un telefonā · Nav pārbaudīts · Defekts F17, labots 0.47.0
+- Viena kamera: katram dalībniekam automātiski savs mērķis · Nav pārbaudīts · Defekts F19, labots 0.47.0
+- Diviem dalībniekiem nekad nav viens mērķis un vieni rezultāti · Nav pārbaudīts · Defekts F20, labots 0.47.0
+- Paziņojumu logs aizveras, uzspiežot ārpus tā · Nav pārbaudīts · Defekts F21, labots 0.47.0
+- Pirms „Esmu pozīcijā” dalībnieks nesaņem ziņas par mērķi · Nav pārbaudīts · Defekts F22, labots 0.47.0
+- Aizņemtu mērķi ar roku nevar piešķirt otram dalībniekam · Nav pārbaudīts · Defekts F23, labots 0.47.0
+- QR skeneris pēc dalības beigām · Nav pārbaudīts · Defekts F24, labots 0.47.0
+- Nekustīgs gaišs laukums nebloķē trāpījumus · Nav pārbaudīts · K1. Gaida labojumu 11. posmā; pārbauda pēc labojuma
+- IR profils ieskaita punktus bez manuālas ekspozīcijas · Nav pārbaudīts · K2. Gaida labojumu 11. posmā; pārbauda pēc labojuma
+- Punkta vieta sakrīt ar trāpījumu · Nav pārbaudīts · K3. Gaida labojumu 11. posmā; pārbauda pēc labojuma
+- Auto kalibrācija ar īstu aprīkojumu · Nav pārbaudīts · Defekts K4, labots 0.21.4
+- Lielu gaišu laukumu neieskaita kā trāpījumu · Nav pārbaudīts · K5. Gaida labojumu 11. posmā; pārbauda pēc labojuma
+- Krāsu filtrs ietekmē uztveršanu · Nav pārbaudīts · K6. Gaida labojumu 11. posmā; pārbauda pēc labojuma
+- Lāzers pauzes laikā nekļūst par fona troksni · Nav pārbaudīts · K17. Gaida labojumu 11. posmā; pārbauda pēc labojuma
+- Vairāki pieslēgti telefoni šaurā ekrānā neiziet ārpus rāmja · Nav pārbaudīts · Defekts B-01, labots 0.48.0
+- Pamācības izskats · Nav pārbaudīts · Defekts B-03, labots 0.46.3
+- Prasības: 03-08, 11-02, 03-01, 02-04
 
 ## Aprobācija 0.73.0 (izvietota 2026-12-29T18:47:34Z)
 
@@ -753,7 +776,7 @@ Pašlaik nekas.
 - K-16 [Gaida Jāņa aprobāciju] DRYRAY CONTROL: tumšā, gaišā un sistēmas tēma, palielināms teksts un pieejamības iestatījumi visās sadaļās · Claude · CONTROL 1.2.0 · 2026-12-29 · Tavs uzdevums 29.12. naktī. Publisko un testa rīku neaiztikt · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: neattiecas; Praktiski aprobēts: nē; Publicēts: neattiecas
 - K-17 [Gaida Jāņa aprobāciju] DRYRAY CONTROL aprobācijā pievienot bildes un uz tām norādīt kļūdas · Claude · CONTROL 1.3.0 · 2026-12-29 · Bultiņa, rāmis, aplis, teksts; gaida tavu pārbaudi · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: neattiecas; Praktiski aprobēts: nē; Publicēts: neattiecas
 - K-18 [Gaida Jāņa aprobāciju] DRYRAY CONTROL aprobācijā sadaļa «Piezīmes no Claude saziņas»: visas sarunā teiktās piezīmes ar stāvokli un atzīmēšanu · Claude · CONTROL 1.4.0 · 12-29 · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
-- K-19 [Plānots] Integrētais aprobācijas režīms testa vidē (P16–P25): slēdzis, ceļvedis pa soļiem, notikumu un kļūdu fiksēšana, komentāri, progress, sinhronizācija ar CONTROL, vēsture · Claude · 12-30 · Uzdevums saņemts 30.12.; vispirms datora un telefona makets · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- K-19 [Izstrādē] Integrētais aprobācijas režīms testa vidē (P16–P25): slēdzis, ceļvedis pa soļiem, notikumu un kļūdu fiksēšana, komentāri, progress, sinhronizācija ar CONTROL, vēsture · Claude · 12-30 · 30.12.: makets datorā un telefonā; 23 defektiem izveidoti soļi AP-84–AP-106. Kods vēl nav rakstīts · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 
 ## NA · Nākotnes priekšlikumi: izstrāde nav apstiprināta
 
@@ -891,6 +914,7 @@ Pašlaik nekas.
 
 ## Kas noticis
 
+- 2026-12-30: P16–P25: aprobācijas režīma makets un 23 jauni aprobācijas soļi AP-84–AP-106 defektiem, kuriem to nebija
 - 2026-12-30: Jānis atbildēja uz L16–L19 (1.0 apjoms, rezerves kopija); dokumentu zars bpo023 atjaunots
 - 2026-12-30: Pārņemšanas pārbaude P14 un audits A01–A09: AP-12 dubultais ID atdalīts kā AP-83, 0.73.0 punkti slēgti kā neattiecināmi, 27 defektiem pievienotas saites, 15 versijām izlabots commit, pievienoti lēmumi L16–L19 un prasība K-19
 - 2026-12-30: Saskaņoti statusi ar nodošanas inventarizāciju; pievienoti darbi W14–W16 un saite uz zaru karti un reģistriem (grupā «Caurviju prasības»)
