@@ -1,0 +1,69 @@
+# Zaru karte (30.12.2026.)
+
+GitHub `cadet-tools/DrayRay` ir **57 zari**, tagu nav. `…` nozīmē `claude/project-thread-`. Tabula ir momentuzņēmums; pirms rīkojies, pārbaudi ar `git fetch --all`.
+
+- „Commit ir zara vēsturē” **nepierāda**, ka iespēja pašreizējā versijā darbojas; to rāda [aprobācijas plāns](APROBACIJAS_PLANS.md) un testi.
+- Zarus nedzēš un neapvieno skaita mazināšanai.
+- PR 28, 29, 34, 40 ir atvērti. 28, 29 un 40 saturs jau ir testa zarā. PR 31 ir apvienots (28.12.).
+- **Unikāls darbs ārpus testa zara:** `…mwjxn4-03f` (bezsaiste), `…v2vjrk` (CONTROL), dokumenti (`…bpo023`); atcelti vai aizstāti: `…mwjxn4-041`, `codex/v0461-testi`. `…mwjxn4-030` un `…03e` commit nav testa zara vēsturē, bet to funkcijas publicētas caur PR 32 (pēc projekta pierakstiem; failu satura atbilstība pa rindām nav pārbaudīta).
+- Iepriekšējā auditā (57 zari: 45 testa zara vēsturē, 2 identiski, 1 jaunāks, 9 atšķirīgi) skaitļi kopš tā mainījušies ar nodošanas commit.
+
+| Zars | Pēdējais commit | Uzdevums | PR | Vēsturē | Stāvoklis un kāpēc saglabāt |
+|---|---|---|---|---|---|
+| `…bpo023` | `aea1ee7` 12-30 | pārņemšanas dokumentācija (P01–P15) | – | nē (71 commit) | **aktīvs**: dokumentu apkopojums virs `r9jpnf` |
+| `…r9jpnf` | `45c9ffa` 12-30 | apvienotā testa versija | 34 atvērts (melnraksts) | testa zarā | **aktīvs**: jaunākais programmas kods (0.74.0), testa vide; push to pārraksta |
+| `…b66q7r-taktiskie` | `a549e22` 12-30 | vingrinājumi, dueļi, mērķu bibliotēka | – | nē (1 commit) | kods iekļauts testa zarā; tikai nodošanas piezīme virs tā |
+| `…pm6k14` | `4253f9b` 12-30 | Studio | – | nē (1 commit) | kods iekļauts testa zarā; tikai nodošanas piezīme |
+| `…v2vjrk` | `a7747ba` 12-30 | DRYRAY CONTROL un progresa dati | – | nē (50 commit) | **aktīvs**: vienīgā CONTROL koda un `data.json` vieta; neapvienots, nedzēst |
+| `…7yngji` | `b9b0ee3` 12-30 | vairākas kameras (individuāli) | 39 apvienots r9jpnf; 40 mērķē šeit | nē (1 commit) | kods iekļauts; tikai nodošanas piezīme; PR 40 bāze |
+| `…9p6pwo` | `ab9d354` 12-30 | ceļvedis | – | nē (1 commit) | kods iekļauts testa zarā; tikai nodošanas piezīme |
+| `main` | `cd67579` 12-29 | publiskā versija un sākumpunkts | – | main | **aktīvs**: publiskā programma 0.49.3; push publicē (izņemot `[skip ci]`) |
+| `…km70vw` | `def0038` 12-29 | vairākas kameras vadītājam, F01–F10, 8 pozīcijas | 40 atvērts | nē (2 commit) | kods iekļauts testa zarā; atšķiras tikai 2 dokumentu commit |
+| `…2h2h62` | `91dd159` 12-29 | dokumentācija, prasību reģistrs, NA01–NA27 | 30, 31, 35–37 apvienoti | nē (4 commit) | dokumenti pārņemti `bpo023`; vēsture |
+| `atjaunosana-v0.69.0` | `86d4435` 12-29 | **atjaunošanas punkts**: testa versija ar vadības lapām | – | testa zarā | nedzēst |
+| `atjaunosana-control-v1.0.0` | `1cdba6f` 12-28 | **atjaunošanas punkts**: pirms CONTROL 1.1.0 | – | nē (11 commit) | nedzēst |
+| `atjaunosana-progresa-lapa-v2` | `0bc0d00` 12-28 | **atjaunošanas punkts**: pirms CONTROL | – | nē (8 commit) | nedzēst |
+| `…rw393s` | `65233e7` 12-28 | projektora mērķis | – | testa zarā | iekļauts testa zarā; vēsture |
+| `atjaunosana-progresa-lapa-v1` | `45b9f28` 12-28 | **atjaunošanas punkts**: pirms projekta vadības centra | – | testa zarā | nedzēst |
+| `…x3bogc` | `5d1485d` 12-28 | „?” skaidrojumi | – | testa zarā | iekļauts testa zarā; vēsture |
+| `…fc50hr` | `3a262e4` 12-28 | publiskā vide ar īstu kameru | 38 apvienots | main | publicēts |
+| `atjaunosana-v0.49.2` | `200630f` 12-28 | **atjaunošanas punkts**: publiskā 0.49.2 (pirms īstās kameras 0.49.3) | – | main | nedzēst |
+| `codex/dizaina-audits` | `a96acd1` 12-28 | Codex dizaina audits un apmācība | 33 apvienots | main | publicēts (0.49.2) |
+| `atjaunosana-v0.46.3` | `ae790f5` 12-27 | **atjaunošanas punkts**: Codex apstiprinātais dizains | – | main | nedzēst |
+| `codex/v0461-testi` | `c6a1d46` 12-26 | Codex izolēta pārbaužu darbplūsma 0.46.1 | – | nē (1 commit) | **unikāls, aizstāts**; neņem |
+| `atjaunosana-v0.46.0` | `27f38f2` 12-26 | **atjaunošanas punkts**: Codex audita versija | – | main | nedzēst |
+| `…ti74ua` | `8366762` 12-26 | nodošana Codex | – | main | vēsture |
+| `atjaunosana-v0.45.0` | `759bc00` 12-26 | **atjaunošanas punkts**: pirms Codex audita | – | main | nedzēst |
+| `…pu8wpf` | `759bc00` 12-26 | 03. posma aprobācijas labojumi | 32 apvienots | main | publicēts |
+| `…cjo14q` | `0c768f7` 12-25 | stāvokļa audits un inventarizācija | – | main | dokumenti publicēti |
+| `…b34ioo` | `39dbb67` 12-25 | apmācība un kļūdu analīze | – | main | publicēts |
+| `…mwjxn4-042` | `1ec8937` 12-25 | rezultātu ekrāna apvienošana 0.41.2 | – | main | publicēts |
+| `…t0q3hg` | `a2ae525` 12-25 | izstrādātāja režīms | – | main | publicēts |
+| `…vyezub` | `eb817fd` 12-25 | rezultātu un rindas ekrāns | – | main | publicēts |
+| `…mwjxn4-041` | `8515efa` 12-25 | savs nodarbības laika skaitītājs | – | nē (1 commit) | **unikāls, atcelts** (Jānis lika noņemt); tests nav izturēts; neņem |
+| `…mwjxn4-031` | `67b6323` 12-25 | nodarbības gaita 0.33.0–0.40.0 | 27 aizvērts | main | publicēts |
+| `…tgba6a` | `79af516` 12-25 | kājene un informācijas lapas | – | main | publicēts |
+| `…daaeic` | `124cfcc` 12-25 | drukājamu mērķu bibliotēka | – | testa zarā | iekļauts testa zarā; vēsture |
+| `…b66q7r` | `ebb13b5` 12-25 | vingrinājumi (pirmā versija) | 29 atvērts (konflikti) | testa zarā | saturs testa zarā; PR 29 neapvienot |
+| `…my8vgu` | `0560511` 12-25 | trāpījumi ap mērķi (pirmā versija) | 28 atvērts | testa zarā | saturs testa zarā; PR 28 neapvienot |
+| `atjaunosana-v0.28.0` | `d6b5bc4` 12-25 | **atjaunošanas punkts**: publiskā pirms 0.49.2 | – | main | nedzēst |
+| `…mwjxn4-03f` | `f7d3bbb` 12-25 | darbs bez interneta, QR abos virzienos | – | nē (2 commit) | **unikāls nepabeigts darbs** (WIP 0.32.0); pirms turpināšanas jāpārnes uz jauno kodu |
+| `…mwjxn4-030` | `7933a86` 12-25 | dalībnieka telefona pārskats 0.30.0 | 26 aizvērts bez apvienošanas | nē (2 commit) | saturs publicēts caur PR 32; atšķirīga commit vēsture |
+| `…mwjxn4-03e` | `76edb9f` 12-25 | dalībnieku QR pieteikšanās 0.29.0 | 25 (GitHub: aizvērts, apvienots) | nē (1 commit) | saturs publicēts caur PR 32; atšķirīga commit vēsture |
+| `…mwjxn4-03d` | `e39d459` 12-25 | dalībnieka telefons 0.28.0 | 24 apvienots | main | publicēts |
+| `…mwjxn4-03c2` | `9a07382` 12-24 | telefons kā kamera 0.27.0 | 23 apvienots | main | publicēts |
+| `…mwjxn4-03c` | `0e675ea` 12-24 | telefona pievienošana ar QR 0.26.0 | 22 apvienots | main | publicēts |
+| `…mwjxn4-03b` | `204aa92` 12-24 | starpnieks 0.25.0 | 20 apvienots | main | publicēts |
+| `…l6wdwf-vesture` | `b2e7521` 12-24 | vēsture un CSV 0.24.1 | 21 apvienots | main | publicēts |
+| `…mwjxn4` | `8e87b83` 12-24 | savienojuma slānis 0.24.0 | 19 apvienots | main | publicēts |
+| `…l6wdwf` | `e52cb99` 12-24 | kameras skats, „vadītājs” | 15, 18 apvienoti | main | publicēts |
+| `…l6wdwf-uztversana` | `80f2ca5` 12-24 | uztveršana un telefons 0.23.1 | 16 apvienots | main | publicēts |
+| `…sdfj12` | `40a1797` 12-23 | Cloudflare vides | 13, 17 apvienoti | main | publicēts |
+| `…pcblhb` | `ce00593` 12-23 | konta un datu pamati 0.21.0 | 14 apvienots | main | publicēts |
+| `…nlpv1m` | `b5ef5fa` 12-23 | saskarnes atšķirības | 12 apvienots | main | vēsture |
+| `…ojz0ql` | `499aa55` 12-23 | jaunā saskarne 0.20.x | 10, 11 apvienoti | main | publicēts |
+| `…s3op4h` | `795c7ae` 12-23 | uztveršanas dzinējs atsevišķi 0.19.0 | 9 apvienots | main | publicēts |
+| `…3ri9vs` | `2bdded8` 12-23 | produkta platforma 0.18.0 | 7, 8 apvienoti | main | publicēts |
+| `…55awcy` | `240e7fb` 12-23 | 0.14.0–0.17.0 | 1–6 apvienoti | main | publicēts |
+| `atjaunosana-v0.13.0` | `8679b2c` 12-22 | **atjaunošanas punkts**: pirms saskarnes maiņas | – | main | nedzēst |
+| `audits-sakumstavoklis-2026-12-22` | `06afeb9` 12-22 | **atjaunošanas punkts**: neskarta sākotnējā versija D3 | – | main | nedzēst |

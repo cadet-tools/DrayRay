@@ -6,7 +6,7 @@ Nākamajam: **nesāc no sākuma**; turpini nepabeigto no tabulas.
 
 | ID | Uzdevums | Stāvoklis |
 |---|---|---|
-| P01 | Zaru inventarizācija | nav sākts |
+| P01 | Zaru inventarizācija | **izdarīts**: [ZARI.md](ZARI.md) |
 | P02 | Visu AI darbu saglabāšana | notiek: pavedienu nodošanas apvienotas, lēmumi un kopīgās mapes materiāli saglabāti |
 | P03 | Pārņemšanas punkts | pamats gatavs ([SAKT_SEIT](../SAKT_SEIT.md)), jāpapildina |
 | P04 | Funkcionalitātes reģistrs | nav sākts |
@@ -28,6 +28,6 @@ Nākamajam: **nesāc no sākuma**; turpini nepabeigto no tabulas.
 | Tveršana un ceļvedis | [HANDOFF.md](../HANDOFF.md), divas beigu sadaļas |
 | Studio | [07_studio.md](../uzdevumi/07_studio.md), beigās |
 
-**Pēdējais pabeigtais:** A prioritātes saglabāšana. **Tagad:** P01. **Pārbaudes:** programmas testi šajā uzdevumā nav laisti (maina tikai dokumentus).
+**Pēdējais pabeigtais:** A prioritātes saglabāšana. **Tagad:** P04, P05. **Pārbaudes:** programmas testi šajā uzdevumā nav laisti (maina tikai dokumentus).
 
 [Īpašnieka lēmumi no Claude atmiņas](IPASNIEKA_LEMUMI.md)
