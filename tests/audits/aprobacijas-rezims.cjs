@@ -8,7 +8,7 @@ const root = path.join(__dirname, '../..'), names = ['gaita', 'bezsaiste', 'klud
 const only = process.argv[3] ? process.argv[3].split(',') : names, port = Number(process.argv[2] || 8111) + 400 + names.indexOf(only[0]);
 const site = `http://127.0.0.1:${port}`, dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ap-'));
 let fails = 0;
-const ok = (c, what) => { console.log(`${c ? '  ok' : 'KĻŪDA'}  ${what}`); if (!c) fails++; };
+const ok = (c, what) => { console.log(`${c ? 'OK  ' : 'KĻŪDA'} rezims | ${what}`); if (!c) fails++; };
 const mock = async (body) => (await fetch(`${site}/_imit`, { method: 'POST', body: JSON.stringify(body || {}) })).json();
 const doc = async (v = '0.74.0') => (await mock()).files[`aprobacija/${v}.json`];
 const bugs = async () => Object.values((await mock()).files['aprobacija/defekti.json']?.bugs || {});

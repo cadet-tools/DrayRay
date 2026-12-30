@@ -205,6 +205,6 @@ Izmēģināts 30.12.2026. Linux vidē: abu repozitoriju kopijas failos `.bundle`
 - Dokumentācija apkopota no repozitorija un pavedienu nodošanām; programmas testi nodošanas laikā nav laisti, jo mainīti tikai dokumenti.
 - **Neatkarīgā pārņemšanas pārbaude (P14)** bez sarunu vēstures veikta 30.12.2026. no Outland konta; rezultāts un atlikušais: [STATUSS](nodosana/STATUSS.md#p14-neatkarīgā-pārņemšanas-pārbaude-30122026).
 
-## 10. Nākamais lielais darbs (sākts 30.12. atsevišķā darbā, vispirms makets)
+## 10. Nākamais lielais darbs (uzbūvēts 30.12., vēl nav izvietots)
 
-**P16–P25: integrētais aprobācijas režīms DRYRAY testa vidē** (ieslēdzams režīms, secīgs interaktīvs saraksts, darbību un kļūdu automātiska pierakstīšana, īpašnieka komentāri un defekti, progress pa moduļiem, pauze un turpināšana, sinhronizācija ar CONTROL, vēsture). CONTROL K-19 un W18. Vispirms datora un telefona makets Jāņa apstiprināšanai. Pamats: [aprobācijas plāns](nodosana/APROBACIJAS_PLANS.md), [CONTROL analīze](nodosana/CONTROL_UN_APROBACIJA.md).
+**P16–P25: integrētais aprobācijas režīms DRYRAY testa vidē** (ieslēdzams režīms, secīgs interaktīvs saraksts, darbību un kļūdu automātiska pierakstīšana, īpašnieka komentāri un defekti, progress pa moduļiem, pauze un turpināšana, sinhronizācija ar CONTROL, vēsture). CONTROL K-19 un W18. Kas gatavs un kas vēl jādara: [aprobācijas režīms](makets/aprobacijas-rezims/README.md). Pamats: [aprobācijas plāns](nodosana/APROBACIJAS_PLANS.md), [CONTROL analīze](nodosana/CONTROL_UN_APROBACIJA.md).

@@ -130,7 +130,7 @@ Punkta ID ir `APR-` + prasības ID. Komentārs, pierādījumi un datums tukši, 
 | APR-K-16 | DRYRAY CONTROL: tumšā, gaišā un sistēmas tēma, palielināms teksts un pieejamības iestatījumi visās sadaļās | Caurviju prasības | CONTROL 1.2.0 | CONTROL datorā un telefonā | jā | Nav pārbaudīts | – | – | – |
 | APR-K-17 | DRYRAY CONTROL aprobācijā pievienot bildes un uz tām norādīt kļūdas | Caurviju prasības | CONTROL 1.3.0 | CONTROL datorā un telefonā | jā | Nav pārbaudīts | – | – | – |
 | APR-K-18 | DRYRAY CONTROL aprobācijā sadaļa «Piezīmes no Claude saziņas»: visas sarunā teiktās piezīmes ar stāvokli un atzīmēšanu | Caurviju prasības | CONTROL 1.4.0 | CONTROL datorā un telefonā | jā | Nav pārbaudīts | – | – | – |
-| APR-K-19 | Integrētais aprobācijas režīms testa vidē (P16–P25): slēdzis, ceļvedis pa soļiem, notikumu un kļūdu fiksēšana, komentāri, progress, sinhronizācija ar CONTROL, vēsture | Caurviju prasības | vēl nav uzbūvēts | CONTROL datorā un telefonā | – | Nav pārbaudīts | – | – | – |
+| APR-K-19 | Integrētais aprobācijas režīms testa vidē (P16–P25): slēdzis, ceļvedis pa soļiem, notikumu un kļūdu fiksēšana, komentāri, progress, sinhronizācija ar CONTROL, vēsture | Caurviju prasības | – | CONTROL datorā un telefonā | jā | Nav pārbaudīts | – | – | – |
 
 ## B. Konkrētie testa versiju soļi (CONTROL `approvals[]`)
 
@@ -242,6 +242,33 @@ Punkta ID ir `APR-` + prasības ID. Komentārs, pierādījumi un datums tukši, 
 | AP-104 | Lāzers pauzes laikā nekļūst par fona troksni | 0.74.0 | Nav pārbaudīts | K17. Gaida labojumu 11. posmā; pārbauda pēc labojuma |
 | AP-105 | Vairāki pieslēgti telefoni šaurā ekrānā neiziet ārpus rāmja | 0.74.0 | Nav pārbaudīts | Defekts B-01, labots 0.48.0 |
 | AP-106 | Pamācības izskats | 0.74.0 | Nav pārbaudīts | Defekts B-03, labots 0.46.3 |
+| AP-107 | Pauze vienam un visiem | 0.74.0 | Nav pārbaudīts | Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija |
+| AP-108 | Visa saskarne latviski un angliski | 0.74.0 | Nav pārbaudīts | Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija |
+| AP-109 | Iestatījumi paliek pēc pārlādes | 0.74.0 | Nav pārbaudīts | Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija |
+| AP-110 | Sākuma ekrāns un izvēlne atver visas sadaļas | 0.74.0 | Nav pārbaudīts | Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija |
+| AP-111 | Drošības logs pirms treniņa | 0.74.0 | Nav pārbaudīts | Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija |
+| AP-112 | Izvēle „Kamera / Grafiskais” | 0.74.0 | Nav pārbaudīts | Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija |
+| AP-113 | Kājene un privātuma politika | 0.74.0 | Nav pārbaudīts | Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija |
+| AP-114 | Testa vide ar piekļuves frāzi | 0.74.0 | Nav pārbaudīts | Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija |
+| AP-115 | Publiskā vide ar īstu kameru | 0.74.0 | Nav pārbaudīts | Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija |
+| AP-116 | Tveršana ap mērķi individuālajā treniņā | 0.74.0 | Nav pārbaudīts | Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija |
+| AP-117 | Tveršanas slēdzis katra dalībnieka logā | 0.74.0 | Nav pārbaudīts | Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija |
+| AP-118 | Pilna nodarbība ar rindu | 0.74.0 | Nav pārbaudīts | Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija |
+| AP-119 | Trāpījuma neieskaitīšana un sērijas atskaņošana | 0.74.0 | Nav pārbaudīts | Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija |
+| AP-120 | „Turpināt” pozīcijā un milimetri analīzē | 0.74.0 | Nav pārbaudīts | Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija |
+| AP-121 | Iemesls pie neaktīvas pogas „Uz treniņu” | 0.74.0 | Nav pārbaudīts | Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija |
+| AP-122 | Rezultātu ekrāns otram monitoram | 0.74.0 | Nav pārbaudīts | Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija |
+| AP-123 | Izstrādātāja režīms ar žurnālu | 0.74.0 | Nav pārbaudīts | Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija |
+| AP-124 | Konts, dati un privātums | 0.74.0 | Nav pārbaudīts | Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija |
+| AP-125 | Sēriju vēsture, grafiki un CSV | 0.74.0 | Nav pārbaudīts | Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija |
+| AP-126 | Dalībnieku grupas un salīdzinājums | 0.74.0 | Nav pārbaudīts | Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija |
+| AP-127 | Visas mērķu bibliotēkas druka | 0.74.0 | Nav pārbaudīts | Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija |
+| AP-128 | Studio scenāriju bibliotēka | 0.74.0 | Nav pārbaudīts | Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija |
+| AP-129 | CONTROL sadaļas un atzīmes | 0.74.0 | Nav pārbaudīts | Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija |
+| AP-130 | CONTROL tēma un teksta izmērs | 0.74.0 | Nav pārbaudīts | Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija |
+| AP-131 | Kļūdas atzīmēšana uz attēla | 0.74.0 | Nav pārbaudīts | Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija |
+| AP-132 | Piezīmes no Claude saziņas | 0.74.0 | Nav pārbaudīts | Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija |
+| AP-133 | Aprobācijas režīms | 0.74.0 | Nav pārbaudīts | Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija |
 
 ## C. Agrākās aprobāciju kārtas (vēsture, neko nedzēst)
 

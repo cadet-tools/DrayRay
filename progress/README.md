@@ -65,3 +65,10 @@ Jāņa pastāvīga prasība (29.12.2026.): punktus, ko viņš pasaka projekta sa
 - Būve: `cloudflare/build-test.cjs` kopē mapi `progress/`. Zaram, ko liek testa vidē, šīm rindām jābūt, citādi lapa pazūd.
 
 Pārņemšanai (jebkurš autorizēts AI, konts vai cilvēks): [docs/HANDOFF_CONTROL.md](../docs/HANDOFF_CONTROL.md).
+
+## Aprobācijas soļi un moduļi (30.12.2026.)
+
+- `steps[]`: viens ieraksts katram aktīvam `AP-nn` (`mod`, `req`, `do`, `ok`, vajadzības gadījumā `go`, `auto`, `wait`), LV un EN. `modules[]`: 12 moduļi secībā, kādā tos rāda testa vides panelis.
+- Jauns solis: ieraksti to `steps[]` **un** versijas `approvals[].checks`. Atkārtojamam solim pietiek ar `checks` rindu jaunajā versijā; vecās rindas nedzēs.
+- Kurus soļus izmaiņas skar: `node progress/atkartot.cjs <iepriekšējās testa versijas commit>`.
+- Skaitīšana: [definīcijas](../docs/nodosana/CONTROL_UN_APROBACIJA.md#kā-skaita-progresu-a15), kods `soli.js`.

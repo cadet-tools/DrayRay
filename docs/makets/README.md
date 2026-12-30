@@ -4,7 +4,7 @@ Rāda izskatu, nevis funkciju sarakstu; to nosaka [produkts](../DRYRAY_PRODUKTS.
 
 **Viesa režīma nav.** Maketus 01–07 lieto tikai kā izkārtojuma paraugu (starts, treniņš, rezultāts); vārdu „Viesis” un viesa šūnas neievieš.
 
-Aprobācijas režīms (P16, 30.12.2026.): [aprobacijas-rezims](aprobacijas-rezims/README.md).
+Aprobācijas režīms (P16–P25, uzbūvēts 30.12.2026.): [aprobacijas-rezims](aprobacijas-rezims/README.md).
 
 | Ekrāni | Maketi |
 |---|---|

@@ -96,7 +96,7 @@ Visas astoņas saites mēģinātas 30.12. no Outland konta: neviena neatveras.
 
 ## A10–A19. Neatkarīgā audita papildinājums (30.12.2026.)
 
-A14–A17 izpilda P16–P25 darbā (zars `…fyarxz`); to rindas papildina tur.
+A14–A17 izpildīti P16–P25 darbā (zars `claude/project-thread-fyarxz`).
 
 | ID | Kas jau bija izdarīts | Kas papildināts | Pierādījums | Statuss | Kas vēl nepieciešams |
 |---|---|---|---|---|---|
@@ -104,6 +104,10 @@ A14–A17 izpilda P16–P25 darbā (zars `…fyarxz`); to rindas papildina tur.
 | A11 | abu repozitoriju piekļuve pārbaudīta | identitāte un tiesību nošķīrums | [SAKT_SEIT 7.](../SAKT_SEIT.md#github-identitāte-a11) | izdarīts | – |
 | A12 | P14 tabula | precīzs atlikums, CONTROL tiešsaistes pārbaude | [A12](#a12-kas-p14-vēl-atlicis) | daļēji | viena Jāņa darbība |
 | A13 | trūkumu saraksts (A01) | reģistrs ar nozīmi un ietekmi; atrasts 0.35.0 commit | [reģistrs](#a01-kas-nav-pieejams) | izdarīts | Jānis, ja var, atrod sarakstā minēto |
+| A14 | arhīva fails privātajā zarā (9 prasības, 4 soļi) | serveris to lasa, CONTROL rāda datumu, versiju, avotu un piezīmi, „bez pierādījumu faila” atsevišķi; skaitļus nedubulto; oriģināls nav mainīts | [apraksts](CONTROL_UN_APROBACIJA.md#agrākie-apstiprinājumi-a14), `control/aprobacija.mjs`, `control/test.mjs` | uzbūvēts, pārbaudīts ar imitāciju | izvietot CONTROL 1.6.0 |
+| A15 | CONTROL skaitīja rindas pa versijām | viens aprēķins CONTROL un panelim: unikāli soļi, prasības, vēsturiski ieraksti, atkārtoti, bloķēti, neattiecas, defekti | [definīcijas](CONTROL_UN_APROBACIJA.md#kā-skaita-progresu-a15), `progress/soli.js`, `progress/test.cjs` | uzbūvēts, pārbaudīts | izvietot CONTROL 1.6.0 |
+| A16 | 23 defektiem izveidoti soļi AP-84–AP-106 | visas saites pārskatītas; B-02 solim papildinātas prasības; B-04 pamatots, kāpēc soļa nav; „novērsts” un „slēgts” nošķirti | [apraksts](CONTROL_UN_APROBACIJA.md#defektu-sasaiste-a16), `progress/data.json` | izdarīts | 6 soļi gaida labojumus 11. posmā |
+| A17 | makets ar apakšējo joslu telefonā un pārlādi | slēdzis augšējā joslā visās ierīcēs, bez pārlādes, sakļaujams panelis, esošā adrese; vecais makets atzīmēts kā vēsturisks | [režīms](../makets/aprobacijas-rezims/README.md), `tests/audits/aprobacijas-rezims.cjs` | uzbūvēts, pārbaudīts ar imitāciju | izvietot testa vidē; pārbaudīt īstu telefonu |
 | A18 | zaru karte (58) | 59 zari pēc veida, PR 28, 29, 34, 40, secība un šķēršļi panelī | [ZARI](ZARI.md), CONTROL 1.5.0 | karte izdarīta | konsolidācija pēc P16–P25 (K-20) |
 | A19 | kārtība un L19 | stāvoklis CONTROL panelī | [kārtība](../SAKT_SEIT.md#rezerves-kopijas) | izdarīts | Jānis izveido un apstiprina pirmo kopiju |
 

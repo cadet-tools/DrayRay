@@ -185,6 +185,6 @@ def count(k):
     return '%d/%d' % (sum(1 for i in l if i.get('facts', {}).get(k)), len(l))
 print('prasības', len(work), 'idejas', len(ideas), 'ieraksti', n)
 print('built', count('built'), 'auto', count('auto'), 'test', count('test'), 'ok', count('ok'), 'pub', count('pub'))
-print('aprob prasības', len(items), 'aprobēti', sum(istat(i) == 'Aprobēts' for i in items), 'soļi', len(checks), 'ok', sum(c.get('result') == 'ok' for c in checks.values()))
+print('aprob prasības', len(items), 'aprobēti', sum(istat(i) == 'Aprobēts' for i in items), 'soļi', len(d['steps']), 'ok', sum(checks.get(x['id'], {}).get('result') == 'ok' for x in d['steps']), 'vēsturiski', len(checks) - len(d['steps']))
 print('defekti', len(d['bugs']), dict(collections.Counter(b['st'] for b in d['bugs'])))
 print('1.0 need', len(need), 'done', len(done), 'after', len(after), 'drop', len(dropped))

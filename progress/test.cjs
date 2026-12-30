@@ -53,3 +53,38 @@ assert(validate(bug, data).some((x) => x.includes('orig')));
 const noid = copy(); noid.approvals[0].checks.pop();
 assert(validate(noid, data).some((x) => x.includes('pārbaudes punkts')));
 console.log('Lapas pārbaudes izturētas');
+
+// Aprobācijas progress (soli.js, A15): katrs solis un prasība vienreiz, vēsture atsevišķi, tehniskais nav apstiprinājums.
+const Soli = require('./soli.js');
+const { affected } = require('./atkartot.cjs');
+{
+  const c = (id, result = 'none') => ({ id, t: id, result });
+  const step = (id, req) => ({ id, m: 'm', at: ['sakums'], req, t: id });
+  const base = { versions: { test: '1.2.0' }, modules: [{ id: 'm', t: 'M', files: ['app/x/'] }], steps: [step('S1', ['R1']), step('S2', ['R1']), step('S3', ['R2']), step('S4', ['R3'])],
+    phases: [{ k: '01', title: 'P', items: [{ id: 'R1', t: '1', st: 'test' }, { id: 'R2', t: '2', st: 'test', facts: { ok: true } }, { id: 'R3', t: '3', st: 'later' }] }],
+    approvals: [{ ver: '1.2.0', checks: [c('S1')] }, { ver: '1.1.0', checks: [c('S1'), c('S2'), c('S3', 'ok')] }, { ver: '1.0.0', checks: [c('S1', 'fail')] }],
+    bugs: [{ id: 'B1', title: 'b', st: 'approval', checks: ['S2'] }] };
+  const say = (result, more = {}) => ({ result, at: '2026-12-30T10:00:00Z', comment: '', images: [], history: [], ...more });
+  let p = Soli.progress(base, { docs: { '1.1.0': { checks: { S1: say('ok', { history: [say('fail')] }), S2: say('ok') }, tech: { S4: { state: 'pass' } } } } });
+  const st = (x) => p.steps.find((s) => s.id === x).state;
+  assert.deepStrictEqual([st('S1'), st('S2'), st('S3'), st('S4')], ['again', 'ok', 'ok', 'none']);
+  assert.deepStrictEqual([p.total.total, p.total.ok, p.total.okNow, p.total.tech], [4, 2, 0, 1]);
+  // S1 trīs ieraksti (1.0.0, 1.1.0 un tā iepriekšējais) nepalielina ne soļu, ne prasību skaitu; atlikta prasība nav apjomā.
+  assert.strictEqual(p.records.total, 5);
+  assert.strictEqual(p.records.repeats, 2);
+  assert.deepStrictEqual([p.req.total, p.req.ok, p.req.part], [2, 1, 1]);
+  assert.strictEqual(p.bugs.closed, 1);
+  // Tā paša soļa jauns rezultāts šajā versijā; neizdevies solis defektu atver no jauna un prasību vairs neskaita kā apstiprinātu.
+  p = Soli.progress(base, { docs: { '1.2.0': { checks: { S1: say('ok'), S2: say('fail'), S3: say('fail') } } } });
+  assert.deepStrictEqual([st('S1'), p.total.okNow, p.bugs.again, p.req.ok], ['ok', 1, 1, 0]);
+  // Vecākā versijā jaunākas versijas rezultātus nerāda.
+  assert.strictEqual(Soli.progress(base, {}, '1.0.0').total.ok, 0);
+  assert.deepStrictEqual(affected(base, ['app/x/a.js'])[0].steps.length, 4);
+  // Agrākie apstiprinājumi no sarunām skaitļus nemaina, jo tie paši jau ir reģistrā.
+  const arch = { prasibas: ['T-02', 'T-03', 'T-06', '03-01', '03-02', '03-03', '03-04', '03-07', '05-07'].map((id) => ({ id })), soli: [{ id: 'AP-14', datums: '2026-12-28' }] };
+  const a = Soli.progress(data), b = Soli.progress(data, { archive: arch });
+  assert.deepStrictEqual([a.total.ok, a.req.ok, a.records.total], [b.total.ok, b.req.ok, b.records.total]);
+  assert.strictEqual(b.req.total, count(allItems(data), 'ok').total);
+  assert(b.steps.find((s) => s.id === 'AP-14').records[0].at === '2026-12-28');
+}
+console.log('Aprobācijas progress: izturēts');
