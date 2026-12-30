@@ -46,4 +46,4 @@ Datu maiņa: `git pull`, labo `data.json` (`updated` vēlāks par iepriekšējo)
 ## Nākamais solis
 
 1. Katrai jaunai testa versijai: `approvals[]` punkti, `releases[]`, `versions.test`, saistīto piezīmju un punktu statusi.
-2. Pārņemot citā kontā: piekļuve `cadet-tools/DrayRay` un `cadet-tools/dryray-aprobacija`.
+2. Pārņemt var jebkurš īpašnieka autorizēts AI aģents, konts vai cilvēks, arī iepriekšējais pēc atgriešanās. Vajag piekļuvi `cadet-tools/DrayRay` un `cadet-tools/dryray-aprobacija`. Vispirms `git fetch`; noteicošais ir repozitorijs, nevis konta atmiņa. Uzskaite ir viena.

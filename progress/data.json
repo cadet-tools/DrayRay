@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T17:40:00Z",
+ "updated": "2026-12-30T17:50:00Z",
  "versions": {
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
@@ -3547,7 +3547,7 @@
   ],
   [
    "2026-12-30",
-   "CONTROL nodošanas apraksts: docs/HANDOFF_CONTROL.md; projekts tiek gatavots pārņemšanai citā kontā"
+   "CONTROL nodošanas apraksts: docs/HANDOFF_CONTROL.md; projekts tiek gatavots pārņemšanai jebkuram autorizētam izstrādātājam"
   ],
   [
    "2026-12-29",
@@ -7201,7 +7201,8 @@
   "2026-12-29T21:20:00Z#9544a0",
   "2026-12-29T22:30:00Z#1cc050",
   "2026-12-30T17:30:00Z#946a15",
-  "2026-12-30T17:40:00Z#062851"
+  "2026-12-30T17:40:00Z#062851",
+  "2026-12-30T17:50:00Z#2a3213"
  ],
  "notes": [
   {
@@ -8976,7 +8977,7 @@
    "id": "PZ-222",
    "d": "12-30",
    "g": "Darba kārtība un projekta noteikumi",
-   "t": "Pilnīga projekta saglabāšana un nodošana citam kontam (zari, funkciju un prasību reģistri, aprobācijas plāns); P16–P25 aprobācijas režīmu nesākt, to pārņems nākamais konts",
+   "t": "Pilnīga projekta saglabāšana, lai to var pārņemt jebkurš īpašnieka autorizēts AI, konts vai cilvēks, arī iepriekšējais pēc atgriešanās (zari, funkciju un prasību reģistri, aprobācijas plāns; viena uzskaite). P16–P25 aprobācijas režīmu vēl nesākt; Outland ir tikai pašlaik paredzētais nākamais izstrādātājs",
    "st": "open",
    "e": "Zaru karte, funkciju reģistrs, 1.0 apjoms un aprobācijas plāns zarā bpo023 (docs/nodosana); CONTROL nodošana: docs/HANDOFF_CONTROL.md"
   }
