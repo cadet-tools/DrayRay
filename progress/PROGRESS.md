@@ -1,6 +1,6 @@
 # DRYRAY progress un plāns
 
-Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-30T23:10:02Z.
+Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-30T23:10:03Z.
 
 Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.74.0 (interaktīvs ceļvedis; gaida tavu pārbaudi). Izvietošanā: nekas.
 
@@ -37,7 +37,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 - L16 · 2026-12-30 · Vai DRYRAY 1.0 prasa arī 10.–13. posmu pilnā apjomā un izturētas fiziskās pārbaudes? · atbilde: Jā: līdz 1.0 jāizpilda viss sākotnējais 13 posmu plāns, ieskaitot vajadzīgās praktiskās pārbaudes
 - L17 · 2026-12-30 · Vai 1.0 pietiek ar 13. posma uzdevumā rakstīto, bez NA17–NA23? · atbilde: NA17–NA23 paliek pēc 1.0, ja tās nav sākotnējā 13 posmu plāna obligātās prasības. Pārbaudīts pret plānu un 13. posma uzdevumu: nav; obligāts paliek 13-01
 - L18 · 2026-12-30 · Vai pēc 1.0 atstāt citas projektora spēles (05-08) un IP kameras (06-05), bet darbu bez interneta (03-14) iekļaut 1.0? · atbilde: Citas projektora spēles (05-08) un IP kameras (06-05) paliek pēc 1.0. Bezsaistes vietu 1.0 plānā precizēt, nemainot iepriekšējos lēmumus: 03-14 ir 1.0, bet pēc tiešsaistes funkcijām
-- L19 · 2026-12-30 · Kur glabāt neatkarīgu rezerves kopiju abiem repozitorijiem? · atbilde: Jānis glabās kopijas savā datorā vai ārējā diskā pēc sagatavotas kārtības (docs/SAKT_SEIT.md, 8. sadaļa); jaunus maksas pakalpojumus neveido
+- L19 · 2026-12-30 · Kur glabāt neatkarīgu rezerves kopiju abiem repozitorijiem? · atbilde: Jānis glabās kopijas savā datorā vai ārējā diskā pēc sagatavotas kārtības (docs/SAKT_SEIT.md, 8. sadaļa); jaunus maksas pakalpojumus neveido. Izpildīts: pirmās kopijas izveidotas un pārbaudītas 30.12. plkst. 23.41
 - L20 · 2026-12-30 · Kur un kā notiek aprobācija? · atbilde: Esošajā testa vidē, bez jaunas vides vai adreses: slēdzis «Aprobācija» augšējā joslā datorā, planšetē un telefonā, sakļaujams panelis, lietošana un aprobācija vienlaikus. Dati vienā privātajā glabātuvē kopā ar CONTROL; testa frāze viena pati nedod tiesības mainīt rezultātus. Publiskajā vidē slēdža nav (K-19)
 - L21 · 2026-12-30 · Kad un kā apvienot visus izstrādes zarus? · atbilde: Pēc P16–P25 tā ir galvenā prioritāte: pārbaudītais un saderīgais vienā testa versijā, neko nezaudējot un nedublējot. Vēsturiskos zarus nedzēst; jaunam zaram vajag mērķi un integrācijas plānu (K-20)
 - L22 · 2026-12-30 · Vai izstrāde apstājas, kamēr notiek aprobācija? · atbilde: Nē. 13 posmu plānu turpina daļās, kas nav atkarīgas no neatrisinātiem rezultātiem. Rezultāti paliek saistīti ar pārbaudīto versiju; atkārto tikai izmaiņu skartās pārbaudes; aktīvu aprobācijas sesiju atjauninājums nepārtrauc bez brīdinājuma
@@ -83,7 +83,6 @@ Pašlaik nekas.
 ## Gaida Jāņa pārbaudi
 
 - Aprobē testa versiju 0.74.0 CONTROL panelī: 126 pārbaudes soļi, 4 apstiprināti, 6 gaida labojumu, 116 vēl nav pārbaudīti
-- Izveido pirmo rezerves kopiju savā datorā vai ārējā diskā (kārtība: docs/SAKT_SEIT.md, 8. sadaļa)
 - Fiziskie testi: notiek; vēl jāpārbauda ar global shutter kameru un IR lāzeru (arī projektors).
 - GitHub pievieno secret APROBACIJA_PHRASE (sava frāze aprobācijas saglabāšanai, vismaz 12 zīmes, ne testa vides frāze)
 
@@ -1048,13 +1047,14 @@ Pašlaik nekas.
 ## Rezerves kopija
 
 - Instrukcija: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-bpo023/docs/SAKT_SEIT.md#rezerves-kopijas
-- Pēdējā pārbaudītā kopija: 30.12.2026., tikai izmēģinājuma kopija izstrādes vidē; tā nav saglabāta
-- Atjaunošanas pārbaude: Izturēta 30.12. lokāli: abi repozitoriji atjaunoti no kopijas, visi zari sakrita. Windows datorā un uz jaunu GitHub repozitoriju nav izmēģināta
-- Īpašnieka kopija: Vēl nav apstiprināta
-- Īpašniekam jāizdara: Izveidot pirmo kopiju pēc instrukcijas un apstiprināt, ka trīs faili ir datorā vai ārējā diskā
+- Pēdējā pārbaudītā kopija: 30.12.2026. plkst. 23.41, abi repozitoriji (Git mirror un bundle)
+- Atjaunošanas pārbaude: Izturēta Windows datorā 30.12.: atjaunošana, Git objektu veselums un atsauču sakritība (pārbaudīja un apstiprināja Jānis). Uz jaunu GitHub repozitoriju nav izmēģināta
+- Īpašnieka kopija: Izveidota tavā Windows datorā, tu apstiprināji 30.12.
+- Īpašniekam jāizdara: Tagad nekas. Nākamā kopija pēc publicēšanas vai lielākas aprobācijas kārtas, bet vismaz reizi mēnesī
 
 ## Kas noticis
 
+- 2026-12-30: Neatkarīgās rezerves kopijas abiem repozitorijiem izveidotas un atjaunošana pārbaudīta Jāņa Windows datorā (A19, P13, L19)
 - 2026-12-30: P16–P25 un A14–A17: aprobācijas režīms uzbūvēts (slēdzis bez pārlādes, panelis, 126 soļi LV/EN, defekti, bezsaiste, vienots progresa aprēķins); nav izvietots
 - 2026-12-30: Audits A10–A13, A18, A19: lēmumi L20–L23, zaru karte un integrācijas secība panelī, rezerves kopijas stāvoklis; atrasts 0.35.0 commit; 0.32.0, 0.35.0 un 0.36.0 izlabotas uz «nav publicēta»
 - 2026-12-30: P16–P25: aprobācijas režīma makets un 23 jauni aprobācijas soļi AP-84–AP-106 defektiem, kuriem to nebija
