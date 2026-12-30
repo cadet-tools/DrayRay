@@ -24,6 +24,7 @@ jobs:
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       TEST_PHRASE: ${{ secrets.TEST_PHRASE }}
       APROBACIJA_TOKEN: ${{ secrets.APROBACIJA_GITHUB_TOKEN }}
+      OWNER_PHRASE: ${{ secrets.APROBACIJA_PHRASE }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -38,7 +39,7 @@ jobs:
           set -o pipefail
           export CLOUDFLARE_ACCOUNT_ID="$(printf %s "$CLOUDFLARE_ACCOUNT_ID" | tr -d '[:space:]')" CLOUDFLARE_API_TOKEN="$(printf %s "$CLOUDFLARE_API_TOKEN" | tr -d '[:space:]')"
           node -e 'const fs=require("fs");fs.writeFileSync("progress/build.json", JSON.stringify({ version: require("./control/version.json").version, build: process.env.GITHUB_SHA.slice(0,7) + "." + process.env.GITHUB_RUN_NUMBER, deployed: new Date().toISOString() }))'
-          node -e 'require("fs").writeFileSync(process.argv[1], JSON.stringify({ TEST_PHRASE: process.env.TEST_PHRASE, APROBACIJA_TOKEN: process.env.APROBACIJA_TOKEN || undefined }), { mode: 0o600 })' "$RUNNER_TEMP/secrets.json"
+          node -e 'require("fs").writeFileSync(process.argv[1], JSON.stringify({ TEST_PHRASE: process.env.TEST_PHRASE, APROBACIJA_TOKEN: process.env.APROBACIJA_TOKEN || undefined, OWNER_PHRASE: process.env.OWNER_PHRASE || undefined }), { mode: 0o600 })' "$RUNNER_TEMP/secrets.json"
           npx --yes wrangler@4.177.0 deploy --config control/wrangler.json --secrets-file "$RUNNER_TEMP/secrets.json" | tee "$RUNNER_TEMP/deploy.log"
           echo "SITE=$(grep -oE 'https://dryray-control\.[a-z0-9-]+\.workers\.dev' "$RUNNER_TEMP/deploy.log" | head -1)" >> "$GITHUB_ENV"
       - name: Pārbaude tiešsaistē
