@@ -116,6 +116,25 @@ A14–A17 izpildīti P16–P25 darbā (zars `claude/project-thread-fyarxz`).
 
 Labots pa ceļam: CONTROL versijas 0.32.0, 0.35.0 un 0.36.0 bija atzīmētas kā publicētas, bet to koda `main` zarā nav; tagad „testa vidē”.
 
+## P16–P25 gala tabula (31.12.2026.)
+
+Statuss visiem: testa vidē, automātiski pārbaudīts ar imitāciju; īpašnieks vēl nav aprobējis (AP-133). Apraksts: [aprobācijas režīms](../makets/aprobacijas-rezims/README.md). Pārbaudes: `tests/audits/aprobacijas-rezims.cjs`, [GitHub darbs](https://github.com/cadet-tools/DrayRay/actions/runs/52861114603), 145 no 145 grupām.
+
+| ID | Uzdevums | Kas jau bija | Kas papildināts | Pārbaudīts | GitHub |
+|---|---|---|---|---|---|
+| P16 | Slēdzis | testa vide aiz frāzes | slēdzis augšējā joslā; panelis atsevišķā logā; publiskajā būvē nav | DRYRAY izkārtojums ar slēdzi un bez tā trijos platumos | `aprobacija/riks.js` |
+| P17 | Ceļvedis pa soļiem | 106 soļi CONTROL | 126 soļi 12 moduļos, ko darīt un kam jānotiek, LV un EN | soļu gaita, moduļi, valodas | `progress/data.json` |
+| P18 | Notikumu žurnāls | – | notikumi un tehniskie kritēriji atsevišķi no īpašnieka vērtējuma | notikums soli neapstiprina | `aprobacija/watch.js` |
+| P19 | Automātiski defekti | defektu reģistrs | kļūdas, neielādēti faili, sastingšana; privātais izņemts; atkārtojums tikai skaitās | tīrīšana, dublēšanās, atkārtota parādīšanās | `control/aprobacija.mjs` |
+| P20 | Ziņot par problēmu | CONTROL komentārs ar attēlu | poga panelī ar attēlu, soli, versiju un ierīci | attēls un bloķēts solis | `aprobacija/panel.js` |
+| P21 | Progress | CONTROL skaitļi | kopā, pa moduļiem, posmiem un defektiem; viens aprēķins | `progress/test.cjs` | `progress/soli.js` |
+| P22 | Viena datu uzskaite | privātais repozitorijs | tas pats serveris abām vietām, rinda bez interneta, konflikta izvēle, saglabāšanas statuss | bezsaiste, konflikts; tiešsaistē cikls ar 0.0.0 | `aprobacija/store.js` |
+| P23 | Vēsture pa versijām | rezultāti pa versijām | jāatkārto tikai skartie soļi, paziņojums par jaunu versiju, brīdinājums pirms izvietošanas | versijas maiņa sesijā | `progress/atkartot.cjs`, `cloudflare/sesija.cjs` |
+| P24 | Drošība | testa vides frāze | atsevišķa īpašnieka frāze, atslēgas tikai serverī | testa frāze rakstīt neļauj (arī tiešsaistē) | `control/aprobacija.mjs` |
+| P25 | Pieņemšanas pārbaude | – | divi logi, pārtraukšana un turpināšana citā ierīcē | 6 grupas ar imitāciju; īsts telefons un divi monitori **nav** pārbaudīti | `tests/audits/aprobacijas-rezims.cjs` |
+
+Kopā: 119 aprobējamas prasības (9 apstiprinātas), 126 soļi (4 apstiprināti, 6 bloķēti līdz 11. posmam, 116 nepārbaudīti), 27 defekti (8 atvērti, 19 izlaboti un gaida pārbaudi). Versijas: publiskā 0.49.3, testa 0.74.0, CONTROL 1.6.0.
+
 ## Atlikušais un nākamais solis
 
 1. **Jānis:** ja var, atrod [vecos materiālus](#a01-kas-nav-pieejams).
