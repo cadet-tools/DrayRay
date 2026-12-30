@@ -63,6 +63,8 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   // Aprobācijas slēdzis ir programmas augšējā joslā, panelis ir atsevišķa lapa tajā pašā vidē.
   ok('aprobācijas slēdzis augšējā joslā', await page.waitForSelector('.ap-sw', { state: 'attached', timeout: 10000 }).then(() => true, () => false));
   { const r = await c.request.get(`${site}aprobacija/panelis.html`); ok('aprobācijas paneļa lapa', r.status() === 200 && (await r.text()).includes('aprobacija/panel.js'), r.status()); }
+  // Secret nolasa, kad darbu ieliek rindā: ja īpašnieka frāzi maina pēc tam, serveris to nepieņem un vajag izvietot vēlreiz.
+  if (process.env.OWNER_PHRASE) { const r = await c.request.get(`${site}aprobacija/es`); ok('īpašnieka ieeja ir aktīva', (await r.json().catch(() => ({}))).ready === true, r.status()); }
   // Testa frāze vien nedod tiesības aprobācijas datiem.
   for (const path of ['viss', 'dati?ver=0.0.0', 'defekti']) { const r = await c.request.get(`${site}aprobacija/${path}`); ok(`aprobācijas dati slēgti bez īpašnieka: ${path}`, [403, 503].includes(r.status()), r.status()); }
   ok('nav kļūdu un citu vietņu', !problems.length, problems);

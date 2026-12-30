@@ -66,7 +66,7 @@ const SW = `.ap-sw{--edge:transparent!important;--fill:transparent!important;dis
 .ap-sw i::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;background:var(--ink)}
 .ap-sw[aria-checked=true] i{background:var(--brand)}.ap-sw[aria-checked=true] i::after{left:19px}
 #app .ap-sw span{display:none!important}@media (min-width:900px){#app .ap-sw span{display:inline!important;position:static!important;width:auto!important;height:auto!important;clip-path:none!important}}
-@media (max-width:620px){.appbar .ap-sw{padding:0 1px;min-width:0}.appbar .ap-sw span{display:none}.appbar .ap-sw i{width:26px;height:16px}.appbar .ap-sw i::after{width:10px;height:10px}.appbar .ap-sw[aria-checked=true] i::after{left:13px}}`;
+@media (max-width:620px){.appbar .ap-sw{padding:0 1px 0 15px;margin-left:-14px;min-width:0}.appbar .ap-sw span{display:none}.appbar .ap-sw i{width:26px;height:16px}.appbar .ap-sw i::after{width:10px;height:10px}.appbar .ap-sw[aria-checked=true] i::after{left:13px}}`;
 function paint() {
   if (!document.getElementById('appbar')) return;
   if (!document.getElementById('apSwitchCss')) document.head.append(Object.assign(document.createElement('style'), { id: 'apSwitchCss', textContent: SW }));
