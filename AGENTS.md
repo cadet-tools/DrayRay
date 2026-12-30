@@ -77,6 +77,27 @@ Notikums ir jauna prasība vai ideja, statusa maiņa, jauna versija testa vai pu
 4. Par katru jaunu versiju uzreiz ziņo Jānim: versija, kur tā ir un kas tajā ir.
 5. Katrai jaunai testa versijai ieraksti aprobācijas punktus DRYRAY CONTROL uzskaitē (`approvals[]`); atsevišķu dokumentu neveido (Jāņa lēmums 29.12.2026.). Obligāti visiem aģentiem; kārtība: [progress/README.md](progress/README.md#aprobācijas-uzskaite).
 
+## Katra uzdevuma beigās vai pārtraukumā (Jāņa prasība 30.12.2026.)
+
+Obligāti visiem aģentiem, lai darbu var turpināt bez sarunu vēstures. Atjauno repozitorijā (commit un push) visus, kas mainījušies:
+
+1. prasību reģistru;
+2. kas paveikts;
+3. kas nav paveikts;
+4. pašreizējo zaru;
+5. pēdējo commit;
+6. versijas (publiskā, testa, CONTROL);
+7. testu rezultātus;
+8. kas jāaprobē;
+9. defektus;
+10. CONTROL statusu;
+11. nākamos soļus;
+12. atkarības;
+13. īpašnieka lēmumus;
+14. ziņu nākamajam izstrādātājam.
+
+Vietas: [docs/HANDOFF.md](docs/HANDOFF.md), [prasību reģistrs](docs/DRYRAY_PLANS.md#jāņa-prasību-reģistrs), [CONTROL dati](progress/README.md). Nepārbaudīto sauc par nepārbaudītu. Privātus materiālus un atslēgas publiskajā repozitorijā neliek.
+
 ## Vides
 
 - Jaunāko versiju pārbauda testa vidē, publiskajā nonāk tikai apvienotas, apstiprinātas versijas ([Cloudflare vides](docs/DRYRAY_CLOUDFLARE.md)). Citu CADET projektu Cloudflare iestatījumus nemaina.

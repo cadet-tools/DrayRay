@@ -343,7 +343,7 @@ Katrs CHANGELOG ieraksts ar identifikatoru, no pirmās versijas. Ietver arī lab
 | V0.47.0-06 | 0.47.0 | Komandu 3 un 14 nosaukums un komandu 3, 13 un 14 skaidrojumi; pabeigta dalība rāda „Pabeigta”. |
 | V0.46.3-01 | 0.46.3 | Apmācībā palielinājums un panoramēšana notiek attēla logā. Pēc aizvēršanas atjaunojas kursa izkārtojums. Desmit kļūdu attēliem vienāds laukums ar parakstu virs apakšējās malas. |
 | V0.46.2-01 | 0.46.2 | Apmācībā 30 PNG attēli, 17 soļi, sinhronas acu kartītes, slīdņa posmu gaismas, 10 kļūdu piemēri un animēts ķeksītis. Attēlus var palielināt un aizvērt ar ×. Palielinātas A/B/C kartītes un atbilžu pogas. QR priekšskatījuma galvenē pilnais logo. |
-| V0.46.1-01 | 0.46.1 | V0.46.0 praktiskās aprobācijas dizaina labojumi. Kameras iestatījumi telefonā atveras dialogā, pozīcijas aizpilda rindu, mērķu priekšskatījums pielāgojas logam. Pārskatīta izvēlne, apmācība, grafika izvēles līnija un manuālā dalībnieka anketa. Sākumā zem valodas ir „Pievienoties nodarbībai”. QR skenera priekšskatījums atzīmēts „Izstrādē”, kameru neieslēdz. Visu punktu statuss [reģistrā](docs/DRYRAY_PLANS.md#jāņa-prasību-reģistrs). |
+| V0.46.1-01 | 0.46.1 | V0.46.0 praktiskās aprobācijas dizaina labojumi. Kameras iestatījumi telefonā atveras dialogā, pozīcijas aizpilda rindu, mērķu priekšskatījums pielāgojas logam. Pārskatīta izvēlne, apmācība, grafika izvēles līnija un manuālā dalībnieka anketa. Sākumā zem valodas ir „Pievienoties nodarbībai”. QR skenera priekšskatījums atzīmēts „Izstrādē”, kameru neieslēdz. Visu punktu statuss [reģistrā](../../docs/DRYRAY_PLANS.md#jāņa-prasību-reģistrs). |
 | V0.46.0-01 | 0.46.0 | Dizaina kandidāts Jāņa pārbaudei darba zarā. Vienādoti vadīklu izmēri, anketas, kartīšu atstarpes un soļu virsraksti. Īsos logos uzlabota rezultātu un izglītības uzdevumu redzamība. Pievienotas vizuālās pārbaudes abās valodās un attēli salīdzināšanai. Programmas loģika saglabāta. Izvietošana gaida atļauju. |
 | V0.45.0-01 | 0.45.0 | Vadītāja sagatavošana sešos soļos ar kopsavilkumu; anketas papildu lauki ar nosaukumiem. |
 | V0.45.0-02 | 0.45.0 | Nodarbības sākšana bez dalībniekiem un dalībnieka pievienošana ar roku; atkārtošanai vajag vadītāja atļauju. |
@@ -415,7 +415,7 @@ Katrs CHANGELOG ieraksts ar identifikatoru, no pirmās versijas. Ietver arī lab
 | V0.33.1-02 | 0.33.1 | „Par DRYRAY” blokos; privātuma politika atbilstoši tam, ko programma glabā un sūta (arī QR pieteikšanās, dalībnieka telefons, starpnieks); palīdzība, noteikumi, piekļuve un demonstrācija bez izstrādes tekstiem. |
 | V0.33.1-03 | 0.33.1 | Īpašnieks, gadi un e-pasts vienuviet (`app/src/content/info.js`); CLAUDE.md noteikums informāciju atjaunot līdz ar izmaiņām. |
 | V0.33.1-04 | 0.33.1 | Uztveršana nav mainīta. |
-| V0.33.0-01 | 0.33.0 | Nodarbības gaita pārbūvēta pēc [Jāņa apraksta](docs/uzdevumi/03_nodarbibas_gaita.md): vadītājs uzņem dalībnieku, telefonā drošības noteikumi, pozīciju rinda (nākamais, ej uz pozīciju, esmu pozīcijā, atstāj pozīciju), atļauja pozīcijā (ieslēdzama), piegājieni un sērijas, „Izlaist” un „Izslēgt”, rindas pārkārtošana. Aizstāj 0.31.2 maiņas. |
+| V0.33.0-01 | 0.33.0 | Nodarbības gaita pārbūvēta pēc [Jāņa apraksta](../../docs/uzdevumi/03_nodarbibas_gaita.md): vadītājs uzņem dalībnieku, telefonā drošības noteikumi, pozīciju rinda (nākamais, ej uz pozīciju, esmu pozīcijā, atstāj pozīciju), atļauja pozīcijā (ieslēdzama), piegājieni un sērijas, „Izlaist” un „Izslēgt”, rindas pārkārtošana. Aizstāj 0.31.2 maiņas. |
 | V0.33.0-02 | 0.33.0 | Vadītāja zvaniņš ar paziņojumiem un sarakstu (uzņemt vai noraidīt atsevišķus vai visus). |
 | V0.33.0-03 | 0.33.0 | Dalībnieka vēsture telefonā ar grafikiem un CSV; Google konts „Izstrādē”. |
 | V0.33.0-04 | 0.33.0 | Dalībnieka telefonā sākuma animācija, kustīgas ikonas un pārejas. |
@@ -445,15 +445,15 @@ Katrs CHANGELOG ieraksts ar identifikatoru, no pirmās versijas. Ietver arī lab
 | V0.29.0-01 | 0.29.0 | Posms 03.e: nodarbības solī „Dalībnieki” poga „Parādīt QR anketu”. Dalībnieki no saviem telefoniem piesakās ar vārdu, uzvārdu un vadītāja noteiktiem laukiem (līdz 4); viens kods visai grupai. Vadītājs sarakstu labo, dzēš, lejupielādē (CSV) un ieliek vārdus logos; glabāšanas termiņš tikai atzīmē, neko automātiski nedzēš. Ar īstiem telefoniem nav pārbaudīts. |
 | V0.29.0-02 | 0.29.0 | Lietošanas noteikumos un privātuma politikā (projektos) aprakstīta atbildība par dalībnieku datiem. |
 | V0.28.0-01 | 0.28.0 | Posms 03.d: dalībnieka telefons. Grupas treniņā katra dalībnieka logā ir telefona poga; tā parāda vienreizēju QR kodu, vadītājs ierīci apstiprina, un telefonā redzams tikai šī dalībnieka mērķis, trāpījumi un punkti. Vairāki telefoni reizē. Ar īstu telefonu nav pārbaudīts. |
-| V0.28.0-02 | 0.28.0 | Telefons kā datora kamera vairs nav atzīmēts „Izstrādē”: Jānis 0.27.0 pārbaudīja praksē ([rezultāti](docs/DRYRAY_TEST_PLAN.md)). |
+| V0.28.0-02 | 0.28.0 | Telefons kā datora kamera vairs nav atzīmēts „Izstrādē”: Jānis 0.27.0 pārbaudīja praksē ([rezultāti](../../docs/DRYRAY_TEST_PLAN.md)). |
 | V0.27.0-01 | 0.27.0 | Posms 03.c: savienotu telefonu var lietot par treniņa kameru gan individuālajā, gan vadītāja vidē. Attēlu apstrādā dators ar to pašu uztveršanu, ko web kamerai; dzinējs nav mainīts. Ar lāzeru nav pārbaudīts. |
 | V0.27.0-02 | 0.27.0 | Telefonā kameras attēls pa visu ekrānu, savienojuma indikators, melnais baterijas taupīšanas režīms (pēc minūtes vai ar pogu) un aizsardzība pret ekrāna nobloķēšanos. |
 | V0.26.0-01 | 0.26.0 | Posma 03 trešās daļas pirmā puse (03.c): „Savienot telefonu” datorā un „Savienot ar datoru” telefonā, vienreizējs QR kods, apstiprinājums datorā, telefona kameras tiešraide datorā; pārbaude `tests/audits/telefons.cjs`. Trāpījumus no telefona vēl neskaita, tāpēc sadaļa izvēlnē ir atzīmēta „Izstrādē”. |
-| V0.25.0-01 | 0.25.0 | Posma 03 otrā daļa (03.b): [starpnieka kods](starpnieks/README.md) Google Apps Script, savienošana ar vienreizēju kodu un šifrētu WebRTC savienojumu; pārbaude `tests/audits/starpnieks.cjs`. Saskarne nav mainīta. Starpnieks izvietots, adrese ierakstīta `config.js`; darbplūsma „Starpnieka pārbaude” to pārbauda no GitHub. |
+| V0.25.0-01 | 0.25.0 | Posma 03 otrā daļa (03.b): [starpnieka kods](../../starpnieks/README.md) Google Apps Script, savienošana ar vienreizēju kodu un šifrētu WebRTC savienojumu; pārbaude `tests/audits/starpnieks.cjs`. Saskarne nav mainīta. Starpnieks izvietots, adrese ierakstīta `config.js`; darbplūsma „Starpnieka pārbaude” to pārbauda no GitHub. |
 | V0.24.1-01 | 0.24.1 | Rezultātu vēstures 200 ierakstu ierobežojums noņemts; ja pārlūka krātuve ir pilna, par to brīdina. |
 | V0.24.1-02 | 0.24.1 | Vēsturē poga „Eksportēt CSV”. |
 | V0.24.1-03 | 0.24.1 | GitHub pārbaudes neatkārto jau pārbaudītu, identisku kodu. |
-| V0.24.0-01 | 0.24.0 | Posma 03 pirmā daļa (03.a): savienojuma slānis [`app/src/connect/`](app/src/connect/README.md) ar ziņu formātu un pārbaudi, rindu, apstiprinājumiem un dubultu atmešanu; pārbaude `tests/audits/savienojums.cjs`. Saskarne un uztveršana nav mainīta, programma slāni vēl nelieto. |
+| V0.24.0-01 | 0.24.0 | Posma 03 pirmā daļa (03.a): savienojuma slānis [`app/src/connect/`](../../app/src/connect/README.md) ar ziņu formātu un pārbaudi, rindu, apstiprinājumiem un dubultu atmešanu; pārbaude `tests/audits/savienojums.cjs`. Saskarne un uztveršana nav mainīta, programma slāni vēl nelieto. |
 | V0.23.2-01 | 0.23.2 | „Instruktors” visur programmā un instrukcijās ir „Vadītājs” (angliski „Leader”). |
 | V0.23.2-02 | 0.23.2 | Dokumentos ierakstīti apstiprinātie 03. posma lēmumi L1–L5. |
 | V0.23.1-01 | 0.23.1 | Labots: rezultāta atskaņošanu vairs nepārtrauc kameras stāvokļa maiņa. |
@@ -518,13 +518,13 @@ Katrs CHANGELOG ieraksts ar identifikatoru, no pirmās versijas. Ietver arī lab
 | V0.21.0-01 | 0.21.0 | Sadaļā „Profils un konts” neobligāts segvārds. |
 | V0.21.0-02 | 0.21.0 | „Privātuma iestatījumi”: izvēle glabāt vai neglabāt rezultātus un poga „Izdzēst rezultātus”. |
 | V0.21.0-03 | 0.21.0 | Google pieslēgšanās sniedzējs, kas ieslēdzas, kad `app/src/account/config.js` ieraksta OAuth klienta ID. |
-| V0.21.0-04 | 0.21.0 | Datu dokuments un apvienošanas noteikumi sinhronizācijai ([arhitektūra](docs/DRYRAY_ARCHITECTURE.md), 9. sadaļa). |
+| V0.21.0-04 | 0.21.0 | Datu dokuments un apvienošanas noteikumi sinhronizācijai ([arhitektūra](../../docs/DRYRAY_ARCHITECTURE.md), 9. sadaļa). |
 | V0.21.0-05 | 0.21.0 | Licences noteikumi kā atsevišķs modulis; programma tos vēl neizmanto. |
 | V0.21.0-06 | 0.21.0 | Tests `konta.cjs`. |
 | V0.21.0-07 | 0.21.0 | E-pasta un paroles pieteikšanās, reģistrācijas un paroles atjaunošanas formas noņemtas; paliek viena poga „Pieteikties ar Google”. |
 | V0.21.0-08 | 0.21.0 | „Piekļuves statuss” atbilst produkta aprakstam (bez „viesa” piekļuves). |
 | V0.21.0-09 | 0.21.0 | Publiskā demonstrācija ir tikai Cloudflare adresē; GitHub Pages publicēšana izņemta, saites un privātuma teksts atjaunoti. |
-| V0.20.2-01 | 0.20.2 | Cloudflare Workers vides: privāta testa vide ar piekļuves frāzi un publiskā demonstrācija ([apraksts](docs/DRYRAY_CLOUDFLARE.md)). GitHub Pages pagaidām paliek. |
+| V0.20.2-01 | 0.20.2 | Cloudflare Workers vides: privāta testa vide ar piekļuves frāzi un publiskā demonstrācija ([apraksts](../../docs/DRYRAY_CLOUDFLARE.md)). GitHub Pages pagaidām paliek. |
 | V0.20.2-02 | 0.20.2 | Testu ekrānuzņēmumus saglabā tikai pēc kļūdas un 2 dienas. |
 | V0.20.1-01 | 0.20.1 | Publiskajā demonstrācijā pēc jaunas versijas publicēšanas pārlūks varēja sajaukt vecos un jaunos failus: „Demonstrācija neielādējās” un nebija BOOT animācijas. Katra failu adrese tagad satur salikuma versiju, un neizdevusies ielāde vienreiz tiek atkārtota. |
 | V0.20.1-02 | 0.20.1 | BOOT rādās arī adresē `#/kas` un ilgst 3 s arī samazinātas kustības režīmā (tad nekas nekustas). |
@@ -543,17 +543,17 @@ Katrs CHANGELOG ieraksts ar identifikatoru, no pirmās versijas. Ietver arī lab
 | V0.20.0-10 | 0.20.0 | Atbalsta un saziņas adrese: cadet.latvia@gmail.com. |
 | V0.20.0-11 | 0.20.0 | Nepabeigtās sadaļas rāda žetonu „Izstrādē” un paskaidrojumu. |
 | V0.20.0-12 | 0.20.0 | Profila izvēlne un kājenes saites noņemtas; tās pašas lapas ir sadaļās „Profils un konts” un „Par DRYRAY”. |
-| V0.19.0-01 | 0.19.0 | [`app/src/engine/`](app/src/engine/README.md): dzinējs saņem kadru un atdod trāpījumu, trases punktu vai neko. |
+| V0.19.0-01 | 0.19.0 | [`app/src/engine/`](../../app/src/engine/README.md): dzinējs saņem kadru un atdod trāpījumu, trases punktu vai neko. |
 | V0.19.0-02 | 0.19.0 | Tests `dzinejs.cjs`: 25 fiksētas kadru virknes un ar 0.18.0 kodu ierakstīts notikumu saraksts. |
-| V0.19.0-03 | 0.19.0 | [Produkts](docs/DRYRAY_PRODUKTS.md), [plāns](docs/DRYRAY_PLANS.md), posmu uzdevumi un maketi. |
+| V0.19.0-03 | 0.19.0 | [Produkts](../../docs/DRYRAY_PRODUKTS.md), [plāns](../../docs/DRYRAY_PLANS.md), posmu uzdevumi un maketi. |
 | V0.19.0-04 | 0.19.0 | `shooter.js` vairs tikai patērē dzinēja notikumus; auto kalibrācija fonu atiestata ar dzinēja metodi. |
-| V0.19.0-05 | 0.19.0 | Agrākais plāns, nākamais uzdevums, kontu un piekļuves koncepcija pārvietoti uz [arhīvu](docs/arhivs/). |
+| V0.19.0-05 | 0.19.0 | Agrākais plāns, nākamais uzdevums, kontu un piekļuves koncepcija pārvietoti uz [arhīvu](../../docs/arhivs/). |
 | V0.18.0-01 | 0.18.0 | BOOT animācija ar oriģinālo logotipu (ap 3 s), izlaižama, ar samazinātas kustības režīmu. |
 | V0.18.0-02 | 0.18.0 | Kopēja augšējā josla (logotips, LV/EN, profils, pieteikšanās, izvēlne), sānu izvēlne un kājene. |
 | V0.18.0-03 | 0.18.0 | Lapas: Demonstrācija, Lietotāja instrukcija, Par DRYRAY, Atbalsts, Privātuma politika (projekts), Lietošanas noteikumi (projekts). |
 | V0.18.0-04 | 0.18.0 | Kontu saskarne: pieteikšanās, reģistrācija, paroles atjaunošana, konts, privātuma iestatījumi, piekļuves statuss. Kontu pakalpojuma vēl nav. |
 | V0.18.0-05 | 0.18.0 | Vietējo datu lejupielāde un dzēšana. |
-| V0.18.0-06 | 0.18.0 | Dokumenti: [platforma](docs/DRYRAY_PLATFORMA.md), [konti](docs/arhivs/DRYRAY_KONTI.md), [piekļuve](docs/arhivs/DRYRAY_PIEKLUVE.md), [juridiskie](docs/DRYRAY_JURIDISKIE.md). |
+| V0.18.0-06 | 0.18.0 | Dokumenti: [platforma](../../docs/DRYRAY_PLATFORMA.md), [konti](../../docs/arhivs/DRYRAY_KONTI.md), [piekļuve](../../docs/arhivs/DRYRAY_PIEKLUVE.md), [juridiskie](../../docs/DRYRAY_JURIDISKIE.md). |
 | V0.18.0-07 | 0.18.0 | Testu grupas `platforma.cjs`, arī astoņos ekrāna izmēros. |
 | V0.18.0-08 | 0.18.0 | Sākumā redzams tikai sešstūru gredzens; iestatījumu panelis neatveras pats. |
 | V0.18.0-09 | 0.18.0 | Izglītības sadaļa izņemta no navigācijas (tiešā adrese `#/izglitiba`), augšējās režīmu pogas noņemtas. |
@@ -563,24 +563,24 @@ Katrs CHANGELOG ieraksts ar identifikatoru, no pirmās versijas. Ietver arī lab
 | V0.17.0-03 | 0.17.0 | Aktivitāšu dublēšana, dzēšana ar apstiprinājumu un brīdinājums par nesaglabātām izmaiņām. |
 | V0.17.0-04 | 0.17.0 | **Imports un eksports** `.dryray.json` failā; jautājumus importē arī no `.csv` un `.txt`, tostarp Excel Windows-1257 kodējumā. Imports nekad nepārraksta esošo. |
 | V0.17.0-05 | 0.17.0 | Šūnas „Savi jautājumi” vietā ir „Bibliotēka”. Versijā 0.16.0 ierakstītie jautājumi pirmajā palaišanā kļūst par aktivitāti „Mani jautājumi”. |
-| VBez versijas – 2026-12-22-01 | Bez versijas – 2026-12-22 | [Publiskā izstrādes demonstrācija](docs/DRYRAY_DEMONSTRACIJA.md) GitHub Pages ar imitētu kameru un šāvieniem. To automātiski publicē no `main`. Programma `app/` nav mainīta. |
+| VBez versijas – 2026-12-22-01 | Bez versijas – 2026-12-22 | [Publiskā izstrādes demonstrācija](../../docs/DRYRAY_DEMONSTRACIJA.md) GitHub Pages ar imitētu kameru un šāvieniem. To automātiski publicē no `main`. Programma `app/` nav mainīta. |
 | V0.16.0-01 | 0.16.0 | Režīmu izvēle **Treniņš / Izglītība** sākuma ekrānā. Pēdējā izvēle saglabājas. |
-| V0.16.0-02 | 0.16.0 | Seši uzdevumi, katrs trijos līmeņos: Izrēķini un trāpi, Koordinātas, Vidējais un izkliede, Reakcijas laiks, Atbilžu lauki, Secība. Sīkāk: [izglītības režīms](docs/DRYRAY_IZGLITIBA.md). |
+| V0.16.0-02 | 0.16.0 | Seši uzdevumi, katrs trijos līmeņos: Izrēķini un trāpi, Koordinātas, Vidējais un izkliede, Reakcijas laiks, Atbilžu lauki, Secība. Sīkāk: [izglītības režīms](../../docs/DRYRAY_IZGLITIBA.md). |
 | V0.16.0-03 | 0.16.0 | 1–4 grupas pēc kārtas, 3, 5 vai 10 uzdevumi katrai, laiks izslēgts, 30 s vai 60 s. |
 | V0.16.0-04 | 0.16.0 | Padoms, otrs mēģinājums, paskaidrojums pēc katras atbildes un kopsavilkums ar to, ko atkārtot. |
 | V0.16.0-05 | 0.16.0 | 36 gatavi jautājumi un skolotāja jautājumi no teksta vai faila. |
 | V0.16.0-06 | 0.16.0 | Vadība ar pieskārienu, peli un tastatūru; pilnekrāns; lielāks teksts 4K tāfelēm. |
 | V0.16.0-07 | 0.16.0 | `npm run tikls`: izglītības režīmu var atvērt planšetē, telefonā vai tāfeles pārlūkā tajā pašā Wi-Fi. Parastā palaišana joprojām ir redzama tikai šajā datorā. |
-| V0.16.0-08 | 0.16.0 | [Autortiesību paziņojums](AUTORTIESIBAS.md), redzams arī sākuma ekrānā. |
+| V0.16.0-08 | 0.16.0 | [Autortiesību paziņojums](../../AUTORTIESIBAS.md), redzams arī sākuma ekrānā. |
 | V0.16.0-09 | 0.16.0 | Testu grupas `izglitiba.cjs`. |
 | V0.16.0-10 | 0.16.0 | Parastā tekstā nosaukums visur ir **DRYRAY**, arī lapas virsrakstā un uz drukātajiem mērķiem. Logotipi nav mainīti. |
 | V0.16.0-11 | 0.16.0 | OpenCV.js ielādē tikai treniņam. |
 | V0.16.0-12 | 0.16.0 | Versija sākuma ekrānā ir apakšējā rindā blakus autortiesībām. |
-| V0.16.0-13 | 0.16.0 | Trāpījumu reģistrācijas kļūdas K1–K6 un fiziskā aprīkojuma jautājumi: [saraksts](docs/DRYRAY_NEATRISINATIE.md). Fiziskā simulatora gatavība nav apstiprināta. |
+| V0.16.0-13 | 0.16.0 | Trāpījumu reģistrācijas kļūdas K1–K6 un fiziskā aprīkojuma jautājumi: [saraksts](../../docs/DRYRAY_NEATRISINATIE.md). Fiziskā simulatora gatavība nav apstiprināta. |
 | V0.16.0-14 | 0.16.0 | Izglītības režīms vēl nav izmēģināts ar īstu tāfeli, planšeti, telefonu vai skolēniem. |
 | V0.15.0-01 | 0.15.0 | Visas saskarnes pārbaudes ar vienu komandu (`npm test` mapē `tests/audits`) un automātiski GitHub Actions. |
-| V0.15.0-02 | 0.15.0 | Lietotāja instrukcija [latviski](docs/LIETOTAJA_INSTRUKCIJA.md) un [angliski](docs/USER_GUIDE.md). |
-| V0.15.0-03 | 0.15.0 | [Licenču pārskats](docs/DRYRAY_LICENCES.md), [bezsaistes izvērtējums](docs/DRYRAY_BEZSAISTE.md) un [izglītības režīma koncepcija](docs/DRYRAY_IZGLITIBA.md). |
+| V0.15.0-02 | 0.15.0 | Lietotāja instrukcija [latviski](../../docs/LIETOTAJA_INSTRUKCIJA.md) un [angliski](../../docs/USER_GUIDE.md). |
+| V0.15.0-03 | 0.15.0 | [Licenču pārskats](../../docs/DRYRAY_LICENCES.md), [bezsaistes izvērtējums](../../docs/DRYRAY_BEZSAISTE.md) un [izglītības režīma koncepcija](../../docs/DRYRAY_IZGLITIBA.md). |
 | V0.15.0-04 | 0.15.0 | Ekrāns treniņa laikā nenodziest, ja pārlūks to atļauj. |
 | V0.15.0-05 | 0.15.0 | Poga „Mēģināt vēlreiz”, ja mērķu atpazīšana neielādējas. |
 | V0.15.0-06 | 0.15.0 | Pārlūka „Atpakaļ” ved uz izvēlni, nevis ārā no programmas. Sērijas laikā programma pārjautā; tāpat, pārlādējot lapu. |
@@ -595,14 +595,14 @@ Katrs CHANGELOG ieraksts ar identifikatoru, no pirmās versijas. Ietver arī lab
 | V0.15.0-15 | 0.15.0 | Paziņojumi redzami arī pilnekrānā. |
 | V0.15.0-16 | 0.15.0 | Atgriežoties izvēlnē, kamēr meklē kameras, treniņš vairs neatveras pats. |
 | V0.15.0-17 | 0.15.0 | 320 px platā ekrānā nekas neiziet ārpus malas. |
-| V0.15.0-18 | 0.15.0 | Trāpījumu reģistrācijas kļūdas K1–K6 un fiziskā aprīkojuma jautājumi: [saraksts](docs/DRYRAY_NEATRISINATIE.md). |
-| V0.14.0-01 | 0.14.0 | Vienota [dizaina koncepcija](docs/DRYRAY_DIZAINS.md) no D3 un V5. |
+| V0.15.0-18 | 0.15.0 | Trāpījumu reģistrācijas kļūdas K1–K6 un fiziskā aprīkojuma jautājumi: [saraksts](../../docs/DRYRAY_NEATRISINATIE.md). |
+| V0.14.0-01 | 0.14.0 | Vienota [dizaina koncepcija](../../docs/DRYRAY_DIZAINS.md) no D3 un V5. |
 | V0.14.0-02 | 0.14.0 | Dalībnieku vārdi (nav obligāti, glabājas tikai šajā pārlūkā). |
 | V0.14.0-03 | 0.14.0 | Vidējais rezultāts, vieta katram sērijas šāvienam un kopējais laiks. |
 | V0.14.0-04 | 0.14.0 | Apstiprinājums, pirms pazūd notiekošas sērijas rezultāti. |
 | V0.14.0-05 | 0.14.0 | Īslaicīgi paziņojumi un kopējais statuss ar skaitu, piemēram, „Gatavi 2 no 4”. |
 | V0.14.0-06 | 0.14.0 | Paziņojums, ja programma neielādējas. |
-| V0.14.0-07 | 0.14.0 | [Neatrisināto jautājumu saraksts](docs/DRYRAY_NEATRISINATIE.md). |
+| V0.14.0-07 | 0.14.0 | [Neatrisināto jautājumu saraksts](../../docs/DRYRAY_NEATRISINATIE.md). |
 | V0.14.0-08 | 0.14.0 | Sākuma ekrāns: sešas vienādas šūnas ap DR zīmi, iestatījumi panelī blakus, nevis uznirstošos lodziņos. |
 | V0.14.0-09 | 0.14.0 | Dalībnieku logi: sava krāsa, statuss galvenē, lieli punkti. Vienam dalībniekam ir viena vadības rinda. |
 | V0.14.0-10 | 0.14.0 | Iestatījumi ir četrās cilnēs blakus kameras attēlam. IR kanāls redzams tikai IR kamerai. |
@@ -628,7 +628,7 @@ Katrs CHANGELOG ieraksts ar identifikatoru, no pirmās versijas. Ietver arī lab
 | V0.13.0-11 | 0.13.0 | EN režīmā nav latviešu tekstu (K16). |
 | V0.13.0-12 | 0.13.0 | Tukšs vai nederīgs šāvienu skaits tiek noraidīts; atļauts 1–100. |
 | V0.13.0-13 | 0.13.0 | Punkti redzami ar 4 šāvējiem 1920 × 1080, 1366 × 768, 820 × 1180 un telefonā; garumzīmes netiek nogrieztas; „Pabeigts” nav zem pilnekrāna pogas (R1–R4). |
-| V0.13.0-14 | 0.13.0 | Trāpījumu reģistrācijas kļūdas K1–K6. Skat. [neatrisināto jautājumu sarakstu](docs/DRYRAY_NEATRISINATIE.md). |
+| V0.13.0-14 | 0.13.0 | Trāpījumu reģistrācijas kļūdas K1–K6. Skat. [neatrisināto jautājumu sarakstu](../../docs/DRYRAY_NEATRISINATIE.md). |
 | VAudits – 2026-12-22-01 | Audits – 2026-12-22 | Saglabātas visas arhīvā atrastās versijas, logotipi un dizaina maketi. |
 | VAudits – 2026-12-22-02 | Audits – 2026-12-22 | Pievienota dokumentācija, ekrānuzņēmumi un testi ar imitētu kameru. |
-| V0.1.0-01 | 0.1.0 | Versijas pirms Git vēstures (P0–D3). Saraksts ir [versiju vēsturē](docs/DRYRAY_VERSIJAS.md). |
+| V0.1.0-01 | 0.1.0 | Versijas pirms Git vēstures (P0–D3). Saraksts ir [versiju vēsturē](../../docs/DRYRAY_VERSIJAS.md). |

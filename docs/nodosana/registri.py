@@ -6,6 +6,8 @@ import collections, json, re, sys
 
 d = json.load(open(sys.argv[1] if len(sys.argv) > 1 else 'progress/data.json', encoding='utf-8'))
 log = open('CHANGELOG.md', encoding='utf-8').read()
+# Žurnāla saites ir no saknes; ģenerētais fails ir divas mapes dziļāk.
+log = re.sub(r'\]\((?!http|#)', '](../../', log)
 ST = {'idea': 'ideja', 'planned': 'plānots', 'doing': 'izstrādē', 'built': 'uzbūvēts', 'approval': 'gaida aprobāciju',
       'test': 'testa vidē', 'ok': 'Jānis apstiprināja', 'merged': 'apvienots', 'pub': 'publicēts', 'later': 'atlikts',
       'cancelled': 'atcelts', 'failed': 'aprobācijā kļūdas'}
