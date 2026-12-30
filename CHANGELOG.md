@@ -2,6 +2,75 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
+## [0.72.0] – 2026-12-29
+
+- Vadītāja nodarbībā ir pieejami visi vingrinājumi, dueļi un spēles. Dalībnieki ir tie, kas ir pozīcijās; pēc vingrinājuma sērija rindā ir ieskaitīta, rezultāts ar vārdu saglabājas vēsturē un nonāk rezultātu tablo.
+- Vingrinājumiem ar vairākiem mērķiem katra dalībnieka logā izvēlas vajadzīgo mērķu skaitu.
+- Dalībnieka telefons zonu lapas vingrinājumā rāda to pašu lapu un pareizos augstākos punktus; kārtu vingrinājumā sēriju saglabā, kad beidzies viss vingrinājums.
+
+## [0.71.0] – 2026-12-29
+
+- Vienlaicīgas dalībnieku pozīcijas 1–8 (līdz šim 1–4). Mērķiem Nr. 5–8 drukā savas lapas; logiem 5–8 ir savas krāsas; vairāk par četriem logiem ritina.
+- Kameras veidu (parastā web kamera vai global shutter ar IR lāzeru) izvēlas katrai kamerai atsevišķi, un veidus var kombinēt. Iestatījumu slīdņi un auto kalibrācija darbojas uz sagatavošanā izvēlētā veida kamerām.
+- Papildu kamera var skatīties uz vairākiem mērķiem.
+- Telefonā, kas darbojas kā kamera, var pārslēgt aizmugurējo un priekšējo kameru.
+- Studio: scenāriji abiem režīmiem (gatavie un savi), priekšskatījums, saglabāšana šajā pārlūkā, melnraksts, imports un eksports (`dryray-scenario`).
+
+## [0.70.0] – 2026-12-29
+
+- Mērķa numurs saglabājas rezultātos: saglabājot, labojot, pārlādējot, pārsūtot dalībnieka telefonam un eksportējot. Vingrinājumos tas vairs nepazūd.
+- Vēsturē un dalībnieka telefonā ir kopsumma un dalījums pa mērķiem, mērķa filtrs un katra šāviena mērķis. Vecākām sērijām dalījumu neizdomā, to pasaka.
+- CSV beigās ir kolonna „Mērķis”.
+- Vadītāja nodarbībā atkal atjaunojas loga lāzera krāsa.
+
+## [0.69.0] – 2026-12-29
+
+- Vadības lapa katra dalībnieka logā redzama atsevišķā pārbīdāmā lodziņā.
+- Vadības lapas var būt vairākas: universālā un atsevišķas dalībniekiem, katrai savi kodi; Studio izvēlas darbības apgabalu un izdrukā tās. Loga iestatījumos ir poga „Vadības lapas”.
+
+## [0.67.1] – 2026-12-29
+
+- Trāpījums pa redzamu vadības lapu dalībniekam vairs neskaitās; tveršanas lauks to apiet.
+
+## [0.67.0] – 2026-12-29
+
+- Vadītājs var noņemt dalībnieku, kas tālāk nepiedalās: poga „Noņemt, tālāk nepiedalās” uz loga joslas un pozīciju sarakstā, ar apstiprinājumu. Dalībnieka telefons rāda to pašu, ko visu izpildījušam.
+- Datorā starp dalībnieku logiem ir rokturi platuma un augstuma maiņai; dubultklikšķis atjauno vienādus.
+
+## [0.66.2] – 2026-12-29
+
+- Kamēr logā tver ap mērķi, augšā ir poga „Netvert ap”, kas to izslēdz šim logam.
+
+## [0.66.1] – 2026-12-29
+
+- Atskaite un lauka paplašināšanās sākas ar to pašu nosacījumu, kā paziņojums „Mērķis nav redzams”: redz mazāk par diviem stūru kodiem. Līdz šim atskaitei pietika ar vienu redzamu kodu.
+- Ja neredz nevienu mērķi, pēc atskaites visi lauki atgriežas uz pilno attēlu; trāpījumus tad neskaita, kamēr kāds mērķis atkal redzams.
+
+## [0.66.0] – 2026-12-29
+
+- Vadītāja dalībnieka logā, kad pogas ir savā rindā, tās aizņem visu platumu un zem ikonas ir nosaukums.
+- „Mērķis un kamera”: mērķu pogas 1–12 ir četras rindā, nevis visas vienā.
+- Iestatījumu sānu panelis un loga panelis „Mērķis un kamera” ir platāks.
+- Mērķis vairs nav rezervēts: arī logs bez savas kameras to neaiztur, un vadītājs mērķi var pārlikt uz citu logu (logi samainās).
+
+## [0.65.0] – 2026-12-28
+
+- Ja vienā kamerā ir vairāki dalībnieki un blakus mērķi vairs neredz, pēc 10 sekunžu atskaites tveršanas lauks paņem arī tā daļu; kad mērķi atkal redz, pēc atskaites sadalījums atgriežas. Atskaite un skaidrojums ir lauka vidū.
+- Katra loga iestatījumos: „Ja blakus mērķi neredz” (paplašināt vai nemainīt) un atskaites sekundes (3–60).
+
+## [0.64.0] – 2026-12-28
+
+Pārbaudīts tikai ar imitētām kamerām.
+
+- Vadītāja nodarbībā katram dalībniekam var pievienot vēl kameras, katrai savu mērķi: dalībnieka loga iestatījumos („Mērķis un kamera”, „Vēl kameras”) vai ar pogu „+ Pievienot kameru” logā. Šāvieni no visām krājas viņa sērijā; tabulā redz, kurā mērķī trāpīts.
+- Papildu kameru attēli ir dalībnieka logā zem galvenās; pieskaroties attēlu parāda visā logā. Nākamajā reizē kameras pievienojas pašas.
+- Ar 4 dalībniekiem papildu mērķi sākas no 5. (lapas sagatavo Studio). Rokturu starp kamerām dalībnieka logā nav; tveršana ap mērķi un izslēgtie laukumi uz papildu kamerām neattiecas.
+- Versija 0.63.0 atstāta tveršanas lauka atskaitei.
+
+## [0.62.1] – 2026-12-28
+
+- Labots: vadītāja skatā šauros logos dalībnieka vārds bija apgriezts („MAN…”). Tagad vārds ir savā rindā un loga pogas zem tā.
+
 ## [0.62.0] – 2026-12-28
 
 - Individuālajā treniņā ar vairākām kamerām lielais laukums sadalās tik daļās, cik kameru; katru var parādīt pa visu laukumu un atgriezties pie visām.

@@ -376,6 +376,14 @@ const PHONE = { hasTouch: true, isMobile: true };
       ok(`${lang}: kad vadītājs aptur, dalībnieks redz STOP`, (await two.locator('.board-bar .conn-status').textContent()).includes('STOP'));
       await shot(two, `tel-stop-${lang}`);
 
+      // Vadītājs noņem dalībnieku, kas tālāk nepiedalās: pozīcija atbrīvota, telefons redz, ka viss beigts.
+      await pc.click('#restartAllBtn');
+      await pc.click('#confirmOk');
+      const drop = pc.locator('.shooter .lane-note.in button').first();
+      await drop.click(); await drop.click();
+      await screen(two, 'complete');
+      ok(`${lang}: noņemts dalībnieks atbrīvo pozīciju un rindā neatgriežas`, await pc.evaluate(() => { const q = JSON.parse(localStorage.getItem('dryray_queue_v1')); const out = Object.keys(q.done).filter((id) => q.done[id] === 999); return out.length === 1 && !q.queue.includes(out[0]) && !q.lanes.some((l) => l?.id === out[0]); }));
+
       // Visu izpildījušais piedalās vēlreiz.
       await one.locator('.conn-board button.p-wide', { hasText: lang === 'lv' ? 'Piedalīties vēlreiz' : 'Take part again' }).click();
       await screen(one, 'approval');

@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="./css/app.css">
   <link rel="stylesheet" href="./css/shell.css">
   <link rel="stylesheet" href="./css/flow.css">
+  <link rel="stylesheet" href="./css/studio.css">
   <link rel="stylesheet" href="./css/help.css">
   <link rel="stylesheet" href="./css/drills.css">
   <link rel="stylesheet" href="./css/projector.css">
@@ -39,6 +40,7 @@
   <symbol id="ic-user" viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM5 20c0-4 3-6 7-6s7 2 7 6"/></symbol>
   <symbol id="ic-login" viewBox="0 0 24 24"><path d="M13 4h6v16h-6M4 12h11M11 8l4 4-4 4"/></symbol>
   <symbol id="ic-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+  <symbol id="ic-noaround" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" stroke-dasharray="3 3"/><path d="M4 20 20 4"/></symbol>
   <symbol id="ic-aim" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 2v6M12 16v6M2 12h6M16 12h6"/></symbol>
   <symbol id="ic-dots" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 10h.5M14 11h.5M11 14h.5"/></symbol>
   <symbol id="ic-check" viewBox="0 0 24 24"><path d="M4 13l5 5L20 7"/></symbol>
@@ -236,7 +238,7 @@
 
       <div class="pane" data-pane="shooters">
         <h3 data-i18n="prep.laneCount"></h3>
-        <div class="choices" id="shooterChooser" role="group" data-i18n-attr="aria-label:prep.laneCount"><button type="button" data-n="1">1</button><button type="button" data-n="2">2</button><button type="button" data-n="3">3</button><button type="button" data-n="4">4</button></div>
+        <div class="choices" id="shooterChooser" role="group" data-i18n-attr="aria-label:prep.laneCount"><button type="button" data-n="1">1</button><button type="button" data-n="2">2</button><button type="button" data-n="3">3</button><button type="button" data-n="4">4</button><button type="button" data-n="5">5</button><button type="button" data-n="6">6</button><button type="button" data-n="7">7</button><button type="button" data-n="8">8</button></div>
         <div id="regTurns" class="reg-box"></div>
       </div>
 
@@ -535,6 +537,7 @@
     </div>
     <div class="actions">
       <button id="printTargetsBtn" type="button" data-i18n-attr="title:setup.printHint"><svg class="ic" aria-hidden="true"><use href="#ic-print"/></svg><span data-i18n="bar.targets"></span></button>
+      <button id="studioBtn" type="button" data-i18n-attr="title:bar.studio"><svg class="ic" aria-hidden="true"><use href="#ic-target"/></svg><span data-i18n="bar.studio"></span></button>
       <button id="muteBtn" type="button" data-mute><svg class="ic" aria-hidden="true"><use href="#ic-sound"/></svg><span class="mute-label"></span></button>
       <button id="phoneCamBtn" type="button" data-i18n-attr="title:conn.addCamera"><svg class="ic" aria-hidden="true"><use href="#ic-phone"/></svg><span data-i18n="conn.camShort"></span></button>
       <button id="resBtn" type="button" data-i18n-attr="title:res.title;aria-label:res.title"><svg class="ic" aria-hidden="true"><use href="#ic-screen"/></svg><span data-i18n="res.short"></span></button>
@@ -572,7 +575,7 @@
     </div>
     <div class="together">
       <h3 data-i18n="solo.together"></h3>
-      <div class="choices" id="soloTogether" role="group" data-i18n-attr="aria-label:solo.together"><button type="button" data-n="2">2</button><button type="button" data-n="3">3</button><button type="button" data-n="4">4</button></div>
+      <div class="choices" id="soloTogether" role="group" data-i18n-attr="aria-label:solo.together"><button type="button" data-n="2">2</button><button type="button" data-n="3">3</button><button type="button" data-n="4">4</button><button type="button" data-n="5">5</button><button type="button" data-n="6">6</button><button type="button" data-n="7">7</button><button type="button" data-n="8">8</button></div>
       <p class="hint" data-i18n="solo.togetherHint"></p>
     </div>
     <div class="choices feed-choice" id="feedSolo" role="group" data-i18n-attr="aria-label:feed.label"><button type="button" data-feed="camera" data-i18n="feed.camera"></button><button type="button" data-feed="graphic" data-i18n="feed.graphic"></button></div>

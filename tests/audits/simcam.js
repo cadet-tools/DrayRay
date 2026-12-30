@@ -36,16 +36,21 @@
   S.view = async (id, url, pos) => {
     const v = document.createElement('canvas'); v.width = W; v.height = H;
     const g = v.getContext('2d');
-    const im = await new Promise((r) => { const i = new Image(); i.onload = () => r(i); i.src = url; });
+    const load = (src) => new Promise((r) => { const i = new Image(); i.onload = () => r(i); i.src = src; });
+    const im = await load(url);
+    // more: citas lapas tajā pašā attēlā [{ url, pos }]; shot(..., k) trāpa k-tajā lapā.
+    const places = [pos, ...(pos.more || []).map((m) => m.pos)];
+    const others = await Promise.all((pos.more || []).map((m) => load(m.url)));
     const view = S.views[id] = { canvas: v, dot: null };
     (function paint() {
       g.fillStyle = S.bg; g.fillRect(0, 0, W, H);
-      g.drawImage(im, pos.x, pos.y, pos.w, pos.w * 297 / 210);
+      [im, ...others].forEach((image, k) => g.drawImage(image, places[k].x, places[k].y, places[k].w, places[k].w * 297 / 210));
       if (view.dot) { g.fillStyle = view.dot.c || '#fff'; g.beginPath(); g.arc(view.dot.x, view.dot.y, view.dot.r, 0, 7); g.fill(); }
       requestAnimationFrame(paint);
     })();
-    view.shot = async (mx, my, ms = 130, col = '#ff2a2a') => {
-      view.dot = { x: pos.x + mx * pos.w / 210, y: pos.y + my * pos.w / 210, r: 5, c: col };
+    view.shot = async (mx, my, ms = 130, col = '#ff2a2a', k = 0) => {
+      const at = places[k];
+      view.dot = { x: at.x + mx * at.w / 210, y: at.y + my * at.w / 210, r: 5, c: col };
       await wait(ms); view.dot = null; await wait(350);
     };
   };

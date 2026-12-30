@@ -117,12 +117,20 @@ const G = {
     await p.goto(url('#/iestatijumi')); await L.enter(p);
     await p.waitForFunction(() => window.cv && window.cv.Mat, null, { timeout: 40000 });
     await p.evaluate(([t, u]) => window.__sim.load([t, u], [{ x: 200, y: 60, w: 400 }, { x: 760, y: 120, w: 340 }]), [L.sheets[0], control]);
+    await p.evaluate(() => document.querySelector('#aroundSet [data-around=on]').click());
     await p.evaluate(() => document.querySelector('#shooterChooser [data-n="1"]').click());
     await L.start(p);
     const phase = (re) => p.waitForFunction((r) => new RegExp(r).test(document.querySelector('.phase')?.textContent || ''), re, { timeout: 15000 });
     const busy = () => p.$eval('#stopAllBtn', (e) => !e.disabled);
     await phase('^Gatavs');
     await p.waitForTimeout(1500);
+    ok('vadības lapa redzama dalībnieka loga lodziņā', await p.isVisible('.shooter .control-inset'));
+    const at = () => p.$eval('.shooter .control-inset', (e) => ({ x: e.offsetLeft, y: e.offsetTop }));
+    const from = await at(), box = await (await p.$('.shooter .control-inset')).boundingBox();
+    await p.mouse.move(box.x + box.width / 2, box.y + box.height / 2); await p.mouse.down();
+    await p.mouse.move(box.x - 90, box.y + 120, { steps: 5 }); await p.mouse.up();
+    const to = await at();
+    ok('lodziņu var pārbīdīt', to.x < from.x - 40 && to.y > from.y + 40, JSON.stringify([from, to]));
     const press = (mx, my) => p.evaluate(([x, y]) => window.__sim.shot(1, x, y, 200), [mx, my]);
     await press(62, 150);
     await phase('Šauj');
@@ -145,8 +153,40 @@ const G = {
     await press(148, 150);
     await phase('^Gatavs');
     ok('šāviens pa „NOTĪRĪT” notīra', true);
+    // Ar „tvert ap mērķi” šāviens pa vadības lapu dalībniekam neskaitās, blakus tai skaitās.
+    await p.click('#startAllBtn');
+    await phase('Šauj');
+    const text = () => p.$eval('.shooter .phase', (e) => e.textContent);
+    await p.waitForTimeout(1500);
+    const before = await text();
+    await p.evaluate(() => window.__sim.shot(1, 105, 280, 200, 5, '#ff2a2a'));
+    const onSheet = await text();
+    ok('šāviens pa vadības lapu dalībniekam neskaitās', onSheet === before, `${before} -> ${onSheet}`);
+    await p.evaluate(() => window.__sim.shot(0, -60, 150, 200, 5, '#ff2a2a'));
+    await p.waitForTimeout(600);
+    ok('šāviens garām blakus mērķim skaitās', (await text()) !== before, await text());
     await p.screenshot({ path: `${__dirname}/shots/merki-vadiba.png` });
     noErrors(p);
+
+    const one = await page(b, { width: 1000, height: 1400 });
+    await one.goto(url('targets/generator.html?c=2')); await one.waitForSelector('.sheet');
+    await one.addStyleTag({ content: '.bar{display:none}' });
+    const own = 'data:image/png;base64,' + (await (await one.$('.sheet')).screenshot()).toString('base64');
+    const q = await page(b);
+    await q.goto(url('#/iestatijumi')); await L.enter(q);
+    await q.waitForFunction(() => window.cv && window.cv.Mat, null, { timeout: 40000 });
+    await q.evaluate(([x, y, z]) => window.__sim.load([x, y, z], [{ x: 40, y: 80, w: 320 }, { x: 420, y: 80, w: 320 }, { x: 860, y: 120, w: 320 }]), [L.sheets[0], L.sheets[1], own]);
+    await q.evaluate(() => document.querySelector('#shooterChooser [data-n="2"]').click());
+    await L.start(q);
+    const phases = () => q.$$eval('.shooter .phase', (all) => all.map((e) => e.textContent));
+    await q.waitForFunction(() => [...document.querySelectorAll('.shooter .phase')].every((e) => e.textContent.startsWith('Gatavs')), null, { timeout: 20000 });
+    await q.waitForTimeout(1500);
+    const shown = await q.$$eval('.shooter', (all) => all.map((e) => e.querySelector('.control-inset:not(.hidden)') !== null));
+    ok('2. dalībnieka lapas lodziņš tikai viņa logā', !shown[0] && shown[1], shown);
+    await q.evaluate(() => window.__sim.shot(2, 62, 150, 200));
+    await q.waitForFunction(() => document.querySelectorAll('.shooter .phase')[1].textContent.startsWith('Šauj'), null, { timeout: 15000 });
+    ok('2. dalībnieka lapa sāk tikai viņa sēriju', (await phases())[0].startsWith('Gatavs'), await phases());
+    noErrors(q);
   }
 };
 

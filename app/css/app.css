@@ -270,7 +270,7 @@ textarea::placeholder{color:#8b9694}
    ============================================================ */
 #app{height:calc(100dvh - var(--bar-h));padding:var(--pads);display:grid;gap:var(--gap);
   grid-template:"bar" auto "grid" minmax(0,1fr) "ctl" auto / minmax(0,1fr)}
-#app.with-drawer{grid-template:"bar bar" auto "grid drawer" minmax(0,1fr) "ctl drawer" auto / minmax(0,1fr) 340px}
+#app.with-drawer{grid-template:"bar bar" auto "grid drawer" minmax(0,1fr) "ctl drawer" auto / minmax(0,1fr) 400px}
 .topbar--app{grid-area:bar;grid-template-columns:minmax(0,1fr) auto}
 .topbar--app .actions{grid-column:2;justify-self:end}
 .statusbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;min-width:0;padding-left:4px;font-size:16px}
@@ -284,10 +284,15 @@ textarea::placeholder{color:#8b9694}
 #shooterGrid{--row:minmax(264px,1fr);grid-area:grid;display:grid;gap:var(--gap);min-height:0;overflow-y:auto;overflow-x:hidden;
   grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:var(--row)}
 #shooterGrid[data-count="1"]{grid-template-columns:minmax(0,1fr)}
-#shooterGrid[data-count="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+#shooterGrid[data-count="3"],#shooterGrid[data-count="5"],#shooterGrid[data-count="6"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+#shooterGrid[data-count="7"],#shooterGrid[data-count="8"]{grid-template-columns:repeat(4,minmax(0,1fr))}
+/* Vairāk par četriem logiem: rinda paliek tik augsta, lai redz kameras skatu; pārējo ritina. */
+#shooterGrid:is([data-count="5"],[data-count="6"],[data-count="7"],[data-count="8"]){--row:minmax(430px,1fr)}
+@media (max-width:1100px){#shooterGrid[data-count="5"],#shooterGrid[data-count="6"],#shooterGrid[data-count="7"],#shooterGrid[data-count="8"]{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:1700px){#shooterGrid[data-count="4"]{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (max-width:1100px){#shooterGrid[data-count="3"]{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (orientation:portrait){#shooterGrid[data-count="2"],#shooterGrid[data-count="3"]{grid-template-columns:minmax(0,1fr)}}
+@media (orientation:portrait) and (max-width:700px){#shooterGrid[data-count="5"],#shooterGrid[data-count="6"],#shooterGrid[data-count="7"],#shooterGrid[data-count="8"]{grid-template-columns:minmax(0,1fr)}}
 
 /* ---------- Dalībnieka logs ---------- */
 .shooter{container-type:size;min-width:0;min-height:0;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--sh)}
@@ -321,7 +326,7 @@ textarea::placeholder{color:#8b9694}
 .light-hud[data-s=warn] .lh-state{color:var(--warn)}
 .light-hud[data-s=bad] .lh-state{color:var(--bad)}
 
-.details{position:absolute;inset:0 0 auto auto;z-index:3;width:min(320px,100%);max-height:100%;overflow:auto;padding:14px;display:grid;gap:10px;background:var(--surface-2)}
+.details{position:absolute;inset:0 0 auto auto;z-index:3;width:min(380px,100%);max-height:100%;overflow:auto;padding:14px;display:grid;gap:10px;background:var(--surface-2)}
 .details .field{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);align-items:center;gap:10px}
 .details dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;color:var(--muted)}
 .details dd{text-align:right;overflow-wrap:anywhere;color:var(--ink)}
@@ -641,3 +646,5 @@ textarea::placeholder{color:#8b9694}
   .edu-groups h3{text-align:left}
   .edu-gname{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 }
+.release-box{display:grid;gap:10px}
+.control-inset{position:absolute;z-index:5;border:2px solid var(--line);border-radius:6px;background:#000;box-shadow:0 2px 10px rgba(0,0,0,.6);cursor:move;touch-action:none}

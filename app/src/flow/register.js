@@ -9,7 +9,7 @@ import { newSecret } from '../connect/pairing.js';
 import { FIELDS_MAX, KEEP_DAYS, LABEL_MAX, OPTIONS, PROFILE_MAX, VALUE_MAX, cleanFields, cleanPerson, expired, fullName, loadPeople, savePeople } from '../data/people.js';
 import { numberOf } from './scoreboard.js';
 import { placeOf } from './queue.js';
-import { askContinue } from './lanes.js';
+import { askContinue, dropButton } from './lanes.js';
 import { approve, currentLesson, draw, eligible, endLesson, forget, isConnected, isGone, laneNames, loadQueue, retuneQueue, onLessonChange, newLesson, openLesson, formData, queueActions, reject, syncQueue } from './lesson.js';
 import { MAX_SERIES } from './queue.js';
 import { confirmAction } from '../ui.js';
@@ -171,6 +171,7 @@ function queueCard(q, list, again) {
     if (lane.stage === 'leave') acts.push(small('lane.more', 'more', () => askContinue(lane.id, name(lane.id))));
     if (lane.stage === 'leave') acts.push(small('reg.free', 'leave', () => queueActions.leave(lane.id), 'go'));
     if (lane.stage === 'ready' && manual) acts.push(small('reg.free', 'leave', () => queueActions.leave(lane.id)));
+    if (lane.stage === 'ready' || lane.stage === 'leave') acts.push(dropButton(lane.id));
     if (lane.stage === 'called' || lane.stage === 'waiting') acts.push(small('reg.skip', 'skip', () => queueActions.skip(lane.id)), exclude(lane.id));
     return h('li', { 'data-stage': lane.stage },
       h('div', { class: 'lane-head' }, no, h('b', { class: 'lane-name' }, name(lane.id))),

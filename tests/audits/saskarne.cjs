@@ -93,8 +93,10 @@ const G = {
     await p.click('.details-toggle >> nth=0');
     ok('detaļas rāda kameru un kodus', /10 \/ 20 \/ 30 \/ 40/.test(await p.$eval('.details', (e) => e.innerText)));
     await p.click('.trace-toggle >> nth=0'); ok('kustības līnijas var izslēgt', await text(p, '.trace-toggle') === 'Izslēgtas');
-    // Četri logi, četri mērķi: citu šāvēju mērķus izvēlēties nevar.
-    ok('aizņemts mērķis nav pieejams citam šāvējam', await p.$eval('.target-select', (e) => [...e.options].map((o) => o.disabled).join()) === 'false,true,true,true');
+    // Četri logi, četri mērķi: ārpus sērijas mērķi var pārlikt uz citu logu, logi samainās.
+    ok('mērķi citos logos nav rezervēti', await p.$eval('.target-select', (e) => [...e.options].map((o) => o.disabled).join()) === 'false,false,false,false,false,false,false,false');
+    await p.selectOption('.target-select >> nth=0', '3');
+    ok('mērķa pārlikšana samaina logus', await p.$$eval('.target-select', (e) => e.map((x) => x.value).join()) === '3,1,2,0');
     await p.context().close();
 
     const q = await open(b); await go(q, 1); await phases(q, '^Gatavs');

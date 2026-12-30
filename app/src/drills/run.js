@@ -17,10 +17,13 @@ const ready = (s) => s.targetsFound ?? (s.H && s.camera.ready && !s.targetProble
 
 export class DrillRun {
   // players: [{ name, shooters: [Shooter] }]; onChange() pēc katras izmaiņas; onDone(summary).
-  constructor({ drill, session, players, audio, onChange, onDone, random = Math.random }) {
+  // lesson: vadītāja nodarbība — katra pozīcija ir savs dalībnieks, un visi viņa mērķi ir vienā logā.
+  constructor({ drill, session, players, audio, onChange, onDone, lesson = false, random = Math.random }) {
     Object.assign(this, { drill, session, audio, onChange, onDone, random });
     this.players = players.map((p) => ({ ...p, out: false, result: null, shots: [], all: [] }));
-    this.targets = Math.max(...this.players.map((p) => p.shooters.length));
+    this.lesson = lesson;
+    this.targets = lesson ? drill.targets.count : Math.max(...this.players.map((p) => p.shooters.length));
+    this.minPlayers = drill.duel ? 2 : 1;
     this.phase = 'ready'; // ready | count | wait | go | between | done
     this.round = 1;
     this.plan = {};
@@ -37,7 +40,8 @@ export class DrillRun {
   _later(ms, fn) { const token = this._token; setTimeout(() => { if (token === this._token) fn(); }, ms); }
 
   // Visi vingrinājuma logi redz mērķi un kamera strādā.
-  get isReady() { return this.players.every((p) => p.shooters.every(ready)); }
+  get isReady() { return this.players.length >= (this.lesson ? this.minPlayers : 1) && this.players.every((p) => p.shooters.every((s) => ready(s) && !this.missingTargets(s))); }
+  missingTargets(s) { return this.lesson && this.targets > 1 && s.extras.length + 1 < this.targets; }
 
   start() {
     if (this.running) return false;
@@ -68,6 +72,9 @@ export class DrillRun {
     this._set('ready');
   }
 
+  // Dalībnieks pozīcijā vairs nav (atvienojies vai noņemts): kārtu neieskaita.
+  abort(key) { if (this.running) this._fail(key); }
+
   _fail(key) {
     this._halt();
     this._set('ready', { key });
@@ -84,6 +91,7 @@ export class DrillRun {
     for (const p of playing) {
       for (const s of p.shooters) {
         end(s);
+        if (this.lesson) s.perTarget = false; // vingrinājumā šāvienu skaits ir viens visiem mērķiem
         if (!s.armForGroupCountdown()) { this._fail('drill.needTarget'); return; }
         // Ātrumā un uzdevumos skaita nav: sēriju beidz vingrinājuma noteikumi.
         s.shotCount = this.drill.shots && this.drill.rule !== 'atrums' ? this.drill.shots : Infinity;
@@ -139,9 +147,11 @@ export class DrillRun {
     const list = [];
     for (const s of p.shooters) {
       let at = 0;
+      // Nodarbībā dalībnieka mērķus numurē pēc kārtas: 1, 2, 3, lai kādi mērķi būtu pozīcijā.
+      const own = this.lesson && this.targets > 1 ? [s.targetIndex, ...s.extras.map((e) => e.index)].sort((a, b) => a - b) : null;
       for (const x of s.shots) {
         at += x.time || 0;
-        list.push({ ...(this.drill.sheet ? zoneInfo(sheetById(this.drill.sheet), x.u, x.v) : {}), u: x.u, v: x.v, score: x.score, trace: x.trace, target: s.targetIndex + 1, t: at - (this.delay || 0) });
+        list.push({ ...(this.drill.sheet ? zoneInfo(sheetById(this.drill.sheet), x.u, x.v) : {}), u: x.u, v: x.v, score: x.score, trace: x.trace, target: own ? own.indexOf((x.target || s.targetIndex + 1) - 1) + 1 : s.targetIndex + 1, mark: x.target || s.targetIndex + 1, t: at - (this.delay || 0) });
       }
     }
     return list.sort((a, b) => a.t - b.t);

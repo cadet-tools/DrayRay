@@ -151,7 +151,7 @@ div.ex-card.selected{border:3px solid var(--ink)}
 .wip-page h2{font-size:30px}
 .wip-page p{font-size:16px}
 
-/* ============================================================
+/* =====================================================
    TRENIŅA EKRĀNS: individuālais (starts, treniņš, rezultāts) un grupas
    ============================================================ */
 #app{grid-template:"bar" auto "status" auto "grid" minmax(0,1fr) "ctl" auto / minmax(0,1fr)}
@@ -268,8 +268,8 @@ div.ex-card.selected{border:3px solid var(--ink)}
 
 /* Panelis blakus tikai platā ekrānā; šaurākā tas ir virs satura (app.css). */
 @media (min-width:1101px){
-  #app.with-drawer{grid-template:"bar bar" auto "status drawer" auto "grid drawer" minmax(0,1fr) "ctl drawer" auto / minmax(0,1fr) 340px}
-  #app[data-view=start].with-drawer{grid-template:"bar bar bar" auto "grid side drawer" minmax(0,1fr) "status side drawer" auto / minmax(0,1fr) minmax(250px,.7fr) 340px}
+  #app.with-drawer{grid-template:"bar bar" auto "status drawer" auto "grid drawer" minmax(0,1fr) "ctl drawer" auto / minmax(0,1fr) 400px}
+  #app[data-view=start].with-drawer{grid-template:"bar bar bar" auto "grid side drawer" minmax(0,1fr) "status side drawer" auto / minmax(0,1fr) minmax(250px,.7fr) 400px}
 }
 @media (min-width:901px){#app[data-view=group] .global-controls{grid-template-columns:1.2fr 1fr 2fr 1fr}}
 @media (max-width:1100px){#app.with-drawer{grid-template:"bar" auto "status" auto "grid" minmax(0,1fr) "ctl" auto / minmax(0,1fr)}}
@@ -292,7 +292,7 @@ div.ex-card.selected{border:3px solid var(--ink)}
   #app[data-view=train][data-feed=camera]{grid-template-columns:minmax(0,1fr) minmax(320px,480px)}
   #app[data-view=train][data-feed=graphic] #trainView,#app[data-view=result] #resultView{grid-template-columns:minmax(0,1fr) minmax(320px,560px)}
 }
-@media (min-width:1101px){#app[data-view=start].with-drawer{grid-template-columns:minmax(0,1fr) minmax(250px,420px) 340px}}
+@media (min-width:1101px){#app[data-view=start].with-drawer{grid-template-columns:minmax(0,1fr) minmax(250px,420px) 400px}}
 
 /* ---------- Šauri un stāvi ekrāni ---------- */
 @media (max-width:860px){
@@ -442,12 +442,13 @@ html.phone #app[data-view=group] #printTargetsBtn{display:none}
 html.phone #app[data-view=group] .statusbar--app{font-size:13px;flex-wrap:nowrap}
 @media (orientation:portrait){
   html.phone #app[data-view=group] .rotate-hint{display:block;color:var(--warn);font-size:13px}
-  html.phone #app[data-view=group] #shooterGrid[data-count="4"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+  html.phone #app[data-view=group] #shooterGrid:is([data-count="4"],[data-count="5"],[data-count="6"],[data-count="7"],[data-count="8"]){grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (orientation:landscape){
   html.phone #app[data-view=group] #shooterGrid[data-count="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
   html.phone #app[data-view=group] #shooterGrid[data-count="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
-  html.phone #app[data-view=group] #shooterGrid[data-count="4"]{grid-template-columns:repeat(4,minmax(0,1fr))}
+  html.phone #app[data-view=group] #shooterGrid:is([data-count="4"],[data-count="7"],[data-count="8"]){grid-template-columns:repeat(4,minmax(0,1fr))}
+  html.phone #app[data-view=group] #shooterGrid:is([data-count="5"],[data-count="6"]){grid-template-columns:repeat(3,minmax(0,1fr))}
   html.phone #app[data-view=group] .shooter:not(:fullscreen) .who{display:none}
   html.phone #app[data-view=group] .shooter:not(:fullscreen) .stat:nth-child(3){display:none}
   html.phone #app[data-view=group] .topbar--app{display:flex;flex-wrap:nowrap}
@@ -518,7 +519,7 @@ html.phone #app[data-view=group] .statusbar--app{font-size:13px;flex-wrap:nowrap
 @media (prefers-reduced-motion:reduce){.adjusting i{animation:none}}
 #app:not([data-view=group]) .rounds,#app:not([data-view=group]) #roundsBtn{display:none}
 .rounds{max-width:900px;width:calc(100% - 24px);min-width:0;margin:12px auto}
-#roundsBody{overflow-x:auto}
+#roundsBody{overflow-x:auto;position:relative}
 html:not(.phone) #app[data-view=group]:has(#rounds:not(.hidden)){height:auto;min-height:calc(100dvh - var(--bar-h));grid-template-rows:auto auto auto auto auto}
 @media (max-width:600px){.rounds-table{font-size:13px}.rounds-table :is(th,td){padding:4px 3px}.rounds-table td>*{display:block;margin-left:0}}
 .rounds header{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -815,6 +816,8 @@ details[open] > .sum-btn .chev{transform:translateY(2px) rotate(225deg)}
 .p-seats{grid-template-columns:repeat(2,minmax(0,1fr))}
 .p-seats[data-count="4"]{grid-template-columns:repeat(4,minmax(0,1fr))}
 .p-seats[data-count="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+.p-seats:is([data-count="5"],[data-count="6"]){grid-template-columns:repeat(3,minmax(0,1fr))}
+.p-seats:is([data-count="7"],[data-count="8"]){grid-template-columns:repeat(4,minmax(0,1fr))}
 .p-seats li{padding:8px}
 .p-seats li b{font-size:22px}
 .p-center:has(.p-seats){gap:6px}
@@ -1513,7 +1516,7 @@ dialog.lesson-zoom[open]{box-sizing:border-box;position:fixed;inset:0;margin:0;w
 
 /* Vairāki mērķi vienai personai: ķeksis un mērķu numuri. */
 .multi-box{display:grid;gap:8px}
-.multi-targets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.multi-targets{display:grid;grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .multi-targets button,.multi-count button{min-width:0;min-height:44px}
 .multi-count{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .multi-box .hint,.around .multi-hint{margin:0}
@@ -1557,6 +1560,7 @@ dialog.lesson-zoom[open]{box-sizing:border-box;position:fixed;inset:0;margin:0;w
 .posts ul:empty{display:none}
 .post{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
 .post select{min-width:0}
+.post .camera-type{grid-column:1/-1}
 .post .post-view{grid-column:1/-1;justify-self:center;width:auto;height:auto;max-width:100%;max-height:150px;background:#000;border-radius:8px}
 .post .status{margin:0}
 
@@ -1592,13 +1596,60 @@ dialog.lesson-zoom[open]{box-sizing:border-box;position:fixed;inset:0;margin:0;w
 #sideDivider:is(:hover,:focus-visible,.is-dragged)::before{height:96px;border-color:var(--go)}
 
 /* Rokturi starp kameru logiem (flow/gridHandles.js). */
-#shooterGrid[data-tiles]{position:relative}
+#shooterGrid[data-tiles],#app[data-view=group] #shooterGrid{position:relative}
 .cam-handle{position:absolute;z-index:9;display:grid;place-items:center;touch-action:none}
-.cam-handle--x{top:0;width:20px;margin-left:-10px;cursor:col-resize}
+.cam-handle--x{top:0;z-index:10;width:20px;margin-left:-10px;cursor:col-resize}
 .cam-handle--y{left:0;height:20px;margin-top:-10px;cursor:row-resize}
 .cam-handle::before{content:'';border-radius:10px;border:1px solid var(--line);background:var(--surface)}
 .cam-handle--x::before{width:10px;height:56px}
 .cam-handle--y::before{width:56px;height:10px}
 .cam-handle:is(:hover,:focus-visible,.is-dragged)::before{border-color:var(--go);background:var(--go)}
-/* Šaurā logā (piem., 768 px ar 4 dalībniekiem) galvenes pogas paliek vienā rindā, lai mērķis nesaraujas. */
-@container (max-width:430px){.shooter:not(:fullscreen) .shooter-head button.icon{width:36px;min-width:36px}.shooter:not(:fullscreen) .shooter-head .who{flex-basis:40px}}
+/* Ja galvenē vārds un pogas neietilpst vienā rindā, vārds ir pilnā platumā un pogas zem tā. Mēra pašu galveni:
+   platā logā ar rezultātiem sānā tā ir daudz šaurāka par logu. Planšetē un šaurāk (līdz 900 px) pogas paliek vienā rindā,
+   citādi 4 dalībnieku logos mērķis vairs neietilpst. */
+.shooter:not(:fullscreen) .shooter-head{container-type:inline-size}
+@container (max-width:430px){.shooter:not(:fullscreen) .shooter-head button.icon{width:36px;min-width:36px}}
+@media (min-width:901px){@container (max-width:500px){html:not(.phone) .shooter:not(:fullscreen) .shooter-head .who{flex:1 1 calc(100% - 68px)}}}
+/* Kad vadītāja logā pogas ir savā rindā, tās aizņem visu platumu un zem ikonas ir nosaukums. */
+.shooter-head .cap{display:none}
+@media (min-width:901px){@container (min-width:360px) and (max-width:500px){
+  html:not(.phone) #app:not([data-view=start],[data-view=train]) .shooter:not(:fullscreen) .shooter-head button.icon{flex:1 1 0;width:auto;min-width:max-content;height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:2px}
+  html:not(.phone) #app:not([data-view=start],[data-view=train]) .shooter:not(:fullscreen) .shooter-head button.icon.hidden{display:none}
+  html:not(.phone) #app:not([data-view=start],[data-view=train]) .shooter:not(:fullscreen) .shooter-head .cap{display:block;font-size:13px;line-height:1.1;white-space:nowrap}
+}}
+@media (max-width:900px){@container (max-width:430px){.shooter:not(:fullscreen) .shooter-head .who{flex-basis:40px}}}
+
+/* Vadītāja dalībnieka logs ar vairākām kamerām (flow/windowCams.js): galvenā kamera augšā, papildu zem tās. */
+.view-target.has-cams>canvas.view{height:62%}
+.win-tiles{position:absolute;left:0;right:0;bottom:0;height:38%;display:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:2px}
+.view-target.has-cams>.win-tiles{display:grid}
+.view-target>.win-tiles.big{height:100%;z-index:6}
+.win-tile{position:relative;min-width:0;min-height:0;padding:0;overflow:hidden;background:#000;border:1px solid var(--line);clip-path:none}
+.win-tile canvas{position:absolute;inset:0;width:100%;height:100%}
+.win-tile .cam-label{text-align:left;font-weight:600}
+.win-tile::before,.win-tile::after{display:none}
+.win-cam-add{position:absolute;right:8px;bottom:8px;z-index:2;min-height:44px;padding:4px 10px;font-size:13px;background:rgba(10,13,14,.85)}
+.view-target.has-cams>.win-cam-add{bottom:calc(38% + 8px)}
+.view-target.has-cams>.light-hud{bottom:calc(38% + 4px)}
+/* Grafiskajā attēlā trāpījumi no visām kamerām ir uz digitālā mērķa. */
+#app[data-feed=graphic] .view-target>:is(.win-tiles,.win-cam-add){display:none}
+.catalog-row .cat-target{display:block;color:var(--muted);font-size:13px}
+.win-posts{display:grid;gap:8px}
+.win-posts ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.win-posts ul:empty{display:none}
+.win-posts .post select{grid-column:1/-1}
+.win-posts .hint{margin:0}
+/* Ļoti šaurā logā nosaukumiem nepietiek vietas: paliek ikonas, tāpat pa visu platumu. */
+@media (min-width:901px){@container (max-width:359.98px){
+  html:not(.phone) #app:not([data-view=start],[data-view=train]) .shooter:not(:fullscreen) .shooter-head button.icon{flex:1 1 0;width:auto;min-width:32px}
+}}
+@media (min-width:901px){@container (max-width:240px){html:not(.phone) .shooter:not(:fullscreen) .shooter-head{column-gap:1px}}}
+
+/* Kopsavilkums pa mērķiem (flow/targetSplit.js). */
+.target-split{overflow-x:auto;margin-block:8px}
+.target-split tfoot :is(th,td){font-weight:700;color:var(--ink)}
+.hist-event > .target-split{padding-inline:10px}
+
+@media (max-width:1440px){#studioBtn span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+/* Šaurākā ekrānā augšējā joslā pogai nav vietas (josla pārlūztu); Studio atver no loga iestatījumiem. */
+@media (max-width:1340px){#studioBtn{display:none}}

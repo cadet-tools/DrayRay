@@ -5,7 +5,6 @@ import { cleanName, isFullName } from '../storage.js';
 import { h } from '../shell/dom.js';
 
 const KEY = 'dryray_groups_v1';
-const POSITIONS = 4;
 
 export function listGroups() {
   try {
@@ -66,7 +65,7 @@ export function groupPanel({ state, onNames }) {
       const g = listGroups().find((x) => x.name === state.groupName);
       if (!g?.members.length) return;
       if (next >= g.members.length) next = 0;
-      const shift = g.members.slice(next, next + POSITIONS);
+      const shift = g.members.slice(next, next + Math.max(4, state.shooterCount)); // maiņā vismaz četri, kā līdz šim
       next += shift.length;
       onNames(shift);
     }

@@ -5,9 +5,81 @@ const base = `http://127.0.0.1:${PORT}/`;
 let bad = 0;
 const ok = (cond, name, info = '') => { if (!cond) bad++; console.log(`${cond ? 'OK' : 'KĻŪDA'} ${name} ${cond ? '' : JSON.stringify(info)}`); };
 
+// Scenāriji: izveide, saglabāšana, kopija, melnraksts, imports un eksports, savietojamība.
+async function scenarios(c, p, width) {
+  const names = () => p.evaluate(async () => (await import('./src/scenarios/store.js')).list().map((s) => s.name).sort());
+  const fits = () => p.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
+  ok(await fits(), `${width}: bibliotēka ietilpst platumā`);
+  ok(await p.locator('.sc-card').count() > 10, `${width}: ir gatavās konfigurācijas`);
+
+  await p.click('.studio [data-key=sc-blank]');
+  await p.click('.studio [data-key=sc-save]');
+  ok((await p.textContent('.sc-msg')).length > 0 && !(await names()).length, `${width}: bez nosaukuma nesaglabā`);
+  await p.fill('.studio [data-key=sc-name]', 'Solo A');
+  await p.selectOption('.studio [data-key=sc-modes]', 'solo');
+  // Melnraksts pārdzīvo lapas pārlādi.
+  await p.reload();
+  await L.enter(p);
+  await p.click('#studioLink', { timeout: 15000 }).catch(() => {});
+  await p.waitForSelector('.sc-draft');
+  await p.click('.studio [data-key=sc-resume]');
+  ok(await p.inputValue('.studio [data-key=sc-name]') === 'Solo A', `${width}: melnraksts saglabājas pēc pārlādes`);
+  ok(await fits(), `${width}: redaktors ietilpst platumā`);
+  await p.click('.studio [data-key=sc-save]');
+  ok(await p.locator('.sc-compat li[data-mode=leader].no').count() === 1 && await p.locator('.sc-compat li[data-mode=solo].yes').count() === 1, `${width}: individuālais scenārijs`);
+  await p.screenshot({ path: `/tmp/studio-sc-view-${width}.png`, fullPage: true });
+  ok(await fits(), `${width}: priekšskatījums ietilpst platumā`);
+
+  await p.click('.studio [data-key=sc-back]');
+  await p.click('.studio [data-key=sc-blank]');
+  await p.fill('.studio [data-key=sc-name]', 'Grupa B');
+  await p.selectOption('.studio [data-key=sc-modes]', 'leader');
+  await p.selectOption('.studio [data-key=sc-positions]', '8');
+  ok(await p.locator('.sc-compat li[data-mode=leader].yes').count() === 1, `${width}: 8 pozīcijas atļautas`);
+  await p.click('.studio [data-key=sc-save]');
+  ok(await p.locator('.sc-compat li[data-mode=leader].yes').count() === 1, `${width}: vadītāja scenārijs`);
+
+  await p.click('.studio [data-key=sc-duplicate]');
+  await p.click('.studio [data-key=sc-edit]');
+  await p.fill('.studio [data-key=sc-name]', 'Grupa C');
+  await p.click('.studio [data-key=sc-save]');
+  ok((await names()).join() === 'Grupa B,Grupa C,Solo A', `${width}: kopija nemaina oriģinālu`, await names());
+
+  const transfer = await p.evaluate(async () => {
+    const m = await import('./src/scenarios/store.js');
+    const file = m.exportText(m.list());
+    const again = m.importText(file);
+    const changed = JSON.parse(file);
+    changed.scenarios[0].description = 'cits';
+    const conflict = m.importText(JSON.stringify(changed), (n) => `${n} 2`);
+    const after = m.list().length;
+    localStorage.removeItem('dryray_scenarios_v1');
+    const clean = m.importText(file);
+    return { again, conflict, after, clean, foreign: m.importText('{"format":"dryray-aktivitates"}'), newer: m.importText(file.replace('"version": 1', '"version": 9')) };
+  });
+  ok(transfer.again.added === 0 && transfer.again.skipped === 3, `${width}: imports nedublē`, transfer.again);
+  ok(transfer.conflict.added === 1 && transfer.conflict.renamed === 1 && transfer.after === 4, `${width}: imports nepārraksta`, transfer.conflict);
+  ok(transfer.clean.added === 3 && transfer.foreign.error === 'foreign' && transfer.newer.error === 'newer', `${width}: eksportēto var importēt, svešu noraida`, transfer);
+
+  // Gatavo nevar rediģēt, tikai kopēt; vingrinājumu trases vadītāja režīmā neatļauj.
+  await p.click('.studio [data-key=tab-scenarios]');
+  if (await p.locator('.studio [data-key=sc-back]').count()) await p.click('.studio [data-key=sc-back]');
+  await p.selectOption('.studio [data-key=sc-source]', 'ready');
+  await p.locator('.sc-card').first().click();
+  ok(await p.locator('.studio [data-key=sc-edit]').count() === 0 && await p.locator('.studio [data-key=sc-delete]').count() === 0, `${width}: gatavo nevar pārrakstīt`);
+  await p.click('.studio [data-key=sc-back]');
+  await p.selectOption('.studio [data-key=sc-source]', 'all');
+  await p.locator('.sc-card', { hasText: 'Grupa C' }).click();
+  await p.click('.studio [data-key=sc-delete]');
+  await p.click('.sc-confirm button[value=ok]');
+  await p.waitForSelector('.sc-card');
+  ok(!(await names()).includes('Grupa C'), `${width}: dzēš ar apstiprinājumu`);
+  await p.screenshot({ path: `/tmp/studio-sc-list-${width}.png`, fullPage: true });
+}
+
 (async () => {
   const browser = await L.launch();
-  for (const [width, height] of [[1366, 768], [390, 844]]) {
+  for (const [width, height] of [[1366, 768], [768, 1024], [390, 844]]) {
     const c = await L.ctx(browser, { width, height }, width < 600 ? { hasTouch: true, isMobile: true } : {});
     const p = await c.newPage();
     const errors = [];
@@ -17,6 +89,7 @@ const ok = (cond, name, info = '') => { if (!cond) bad++; console.log(`${cond ? 
     await L.enter(p);
     await p.click('#studioLink', { timeout: 15000 });
     await p.waitForSelector('.studio');
+    await p.click('.studio [data-key=tab-targets]');
 
     if (width > 600) {
       const texts = await p.evaluate(async () => {
@@ -67,8 +140,36 @@ const ok = (cond, name, info = '') => { if (!cond) bad++; console.log(`${cond ? 
       await all.close();
     }
 
+    // Vadības lapas: apgabali, druka ar saviem kodiem, skats no loga.
+    await p.click('.studio [data-key=tab-control]');
+    ok(await p.locator('.studio-ctl li').count() === 9, `${width}: universālā un astoņas vadības lapas`);
+    await p.selectOption('.studio [data-key=ctl-scope1]', 'all');
+    await p.selectOption('.studio [data-key=ctl-scope2]', '3');
+    const scopes = await p.evaluate(async () => {
+      const { applies } = await import('./src/control/scope.js');
+      return [applies(0, 4), applies(1, 4), applies(2, 3), applies(2, 2), applies(3, 3), applies(4, 1)];
+    });
+    ok(scopes.join() === 'true,true,true,false,true,false', `${width}: lapu darbības apgabali`, scopes);
+    await p.click('.studio [data-key=ctl-check2]');
+    const [ctl] = await Promise.all([c.waitForEvent('page'), p.click('.studio [data-key=ctl-print]')]);
+    await ctl.waitForSelector('.sheet');
+    const ids = await ctl.$$eval('.sheet .sh-ids', (x) => x.map((n) => n.textContent).filter((s) => s.startsWith('TL')));
+    ok(ids.length === 2 && ids[0].includes('TL 170') && ids[1].includes('TL 205'), `${width}: universālā un 2. lapa ar saviem kodiem`, ids);
+    await ctl.close();
+    ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${width}: vadības lapas ietilpst platumā`);
+    await p.evaluate(async () => { (await import('./src/studio/dialog.js')).openStudio({ window: 3 }); });
+    ok((await p.textContent('.studio-dlg .studio-context')).includes('3'), `${width}: atvērts no 3. loga`);
+    ok(await p.locator('.studio-dlg .studio-ctl li.on').count() === 4, `${width}: iezīmētas lapas, kas darbojas uz 3. logu`, await p.locator('.studio-dlg .studio-ctl li.on').count());
+    await p.screenshot({ path: `/tmp/studio-dlg-${width}.png` });
+    await p.click('.studio-close');
+    await p.waitForSelector('.studio-dlg', { state: 'detached' });
+    ok(await p.locator('.studio-dlg').count() === 0, `${width}: logs aizveras`);
+    await p.click('.studio [data-key=tab-scenarios]');
+    await scenarios(c, p, width);
+    await p.click('.studio [data-key=tab-targets]');
+
     await L.lang(p, 'en');
-    ok((await p.textContent('.studio h2')) === 'Target preparation', `${width}: angliski`);
+    ok((await p.textContent('.studio h2')) === 'Target preparation' && await p.locator('.studio [data-key=tab-control]').textContent() === 'Control sheets', `${width}: angliski`);
     ok(!errors.length, `${width}: bez kļūdām konsolē`, errors);
     await c.close();
   }
