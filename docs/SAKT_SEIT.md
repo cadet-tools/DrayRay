@@ -161,7 +161,7 @@ Kārtība: izveido jaunu zaru no punkta, pārbaudi lokāli, parādi Jānim; publ
 
 ### Rezerves kopijas
 
-Jāņa lēmums 30.12.2026. (CONTROL L19): neatkarīgu kopiju glabā savā datorā vai ārējā diskā, bez jauniem maksas pakalpojumiem. **Pirmā kopija vēl nav izveidota:** līdz tam viss ir vienā GitHub kontā, un `main` nav aizsargāts pret pārrakstīšanu.
+Jāņa lēmums 30.12.2026. (CONTROL L19): neatkarīgu kopiju glabā savā datorā vai ārējā diskā, bez jauniem maksas pakalpojumiem. **Pirmā kopija ir izveidota 30.12.2026. plkst. 23.41** Jāņa Windows datorā (pilns Git mirror un bundle abiem repozitorijiem). Jānis apstiprināja, ka atjaunošana, Git objektu veselums un atsauču sakritība pārbaudīta sekmīgi. Vēlāk GitHub saglabātais tajā nav; nākamo kopiju veido pēc kārtības zemāk.
 
 **Kad:** pēc katras publicēšanas un lielākas aprobācijas kārtas, bet vismaz reizi mēnesī. Glabā vismaz divas pēdējās kopijas, vienu no tām ārējā diskā.
 
@@ -198,7 +198,7 @@ Jāņa lēmums 30.12.2026. (CONTROL L19): neatkarīgu kopiju glabā savā dator�
 | Apps Script starpnieks | kods `starpnieks/Code.gs`; izvietojums Google kontā | [starpnieks/README](../starpnieks/README.md); jauna adrese jāieraksta `app/src/connect/config.js` |
 | PR un to sarunas | spoguļklonā ir tikai PR commit (`refs/pull/*`); apraksti ir `DrayRay-PR.json`; komentārus šī kārtība nekopē | tikai lasīšanai |
 
-Izmēģināts 30.12.2026. Linux vidē: abu repozitoriju kopijas failos `.bundle` (88 MB un 73 MB) atjaunotas; visas atsauces (102 un 3) sakrita, `git fsck` bez kļūdām. Windows datorā nav izmēģināts. Uz citu GitHub repozitoriju, Cloudflare un Apps Script atjaunošana nav izmēģināta.
+Izmēģināts 30.12.2026. Linux vidē: abu repozitoriju kopijas failos `.bundle` (88 MB un 73 MB) atjaunotas; visas atsauces (102 un 3) sakrita, `git fsck` bez kļūdām. Windows datorā kopiju un atjaunošanu 30.12.2026. plkst. 23.41 sekmīgi pārbaudīja Jānis. Uz citu GitHub repozitoriju, Cloudflare un Apps Script atjaunošana nav izmēģināta.
 
 ## 9. Pārbaudīts un nepārbaudīts
 
