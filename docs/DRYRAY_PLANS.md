@@ -75,7 +75,7 @@ Posmi 01–09 ir pirmās pārdodamās versijas saturs; 10–12 to padara pārdod
 | Turpmākajos darba pavedienos lietot atsevišķo mākoņvidi „DRYRAY”; pārbaudīt mainīgo, neatklājot vērtību (30.12.) | [pierakstīts](SAKT_SEIT.md#mākoņvide); pārbaude jaunajā vidē vēl nav veikta |
 | Izvietojumus turpmāk pārbaudīt arī tiešsaistē (30.12.) | spēkā ([AGENTS.md](../AGENTS.md#vides), [kā](SAKT_SEIT.md#pārbaude-tiešsaistē)) |
 | Novērst audita nepilnības A01–A09, neveidojot paralēlu reģistru; aprobācijas skaitļus nemainīt bez pamatojuma; 9 prasības un 4 soļus nesummēt | [STATUSS](nodosana/STATUSS.md) |
-| P16–P25: integrētais aprobācijas režīms testa vidē (slēdzis īpašniekam, ceļvedis pa soļiem, notikumu un kļūdu fiksēšana, komentāri un defekti, progress, sinhronizācija ar CONTROL, vēsture pa versijām). Vispirms makets datoram un telefonam. Publisko versiju nemainīt; jaunu glabāšanu vai pakalpojumu vispirms saskaņot | Uzbūvēts 30.12., nav izvietots; CONTROL K-19 |
+| P16–P25: integrētais aprobācijas režīms testa vidē (slēdzis īpašniekam, ceļvedis pa soļiem, notikumu un kļūdu fiksēšana, komentāri un defekti, progress, sinhronizācija ar CONTROL, vēsture pa versijām). Vispirms makets datoram un telefonam. Publisko versiju nemainīt; jaunu glabāšanu vai pakalpojumu vispirms saskaņot | Testa vidē kopš 31.12.; CONTROL K-19 |
 | Pamatprogrammu nemainīt, P16–P25 nesākt (P01–P15 laikā) | ievērots |
 | Dokumentu zaru `bpo023` atjaunot ar pārņemšanas un audita rezultātiem, saglabājot visu; programmu neizvietot | izdarīts 30.12. |
 | 1.0 apjoms: viss 13 posmu plāns ar praktiskajām pārbaudēm; NA17–NA23, citas projektora spēles un IP kameras pēc 1.0; precizēt bezsaistes vietu | [1.0 plāns](nodosana/PLANS_1_0.md) |
@@ -86,10 +86,10 @@ Posmi 01–09 ir pirmās pārdodamās versijas saturs; 10–12 to padara pārdod
 
 | Jāņa prasība (saīsināti) | Stāvoklis |
 |---|---|
-| Viena esošā testa vide un esošās adreses; slēdzis „Aprobācija” augšējā joslā visās galvenajās sadaļās un ierīcēs; panelis nosaka sadaļu, rāda pārbaudes un instrukciju, fiksē notikumus un kļūdas, pieņem vērtējumu, komentārus, attēlus un defektus; stāvoklis saglabājas; publiskajā saskarnē nav | uzbūvēts, gaida izvietošanu (CONTROL K-19, L20) |
-| Pārskats: progress kopā, pa moduļiem un posmiem; defekti, novērstie un atkārtoti pārbaudāmie; vēsture pa versijām; viena datu uzskaite ar CONTROL | uzbūvēts zarā `fyarxz`, gaida izvietošanu (K-19) |
-| Aprobācijas panelis atsevišķā pārlūka logā: nesamazina DRYRAY laukumu, neko nepārklāj, nemaina dizainu; abi logi sinhroni; atkārtoti atverams, nezaudējot iesākto; ērta pārslēgšanās arī telefonā; bez jaunas vides vai paralēlas uzskaites | uzbūvēts un pārbaudīts ar imitāciju ([režīms](makets/aprobacijas-rezims/README.md)); K-19 |
-| Pilnvērtīgs darbs ar diviem monitoriem: panelis reāllaikā saņem notikumus, atjauno soļu statusu un progresu; tehniskos rezultātus un kļūdas fiksē pats, praktisko vērtējumu prasa; reģistrēta darbība nav sekmīga pārbaude; sesiju var pārtraukt un turpināt | uzbūvēts un pārbaudīts ar imitāciju; divi īsti monitori jāpārbauda Jānim; K-19 |
+| Viena esošā testa vide un esošās adreses; slēdzis „Aprobācija” augšējā joslā visās galvenajās sadaļās un ierīcēs; panelis nosaka sadaļu, rāda pārbaudes un instrukciju, fiksē notikumus un kļūdas, pieņem vērtējumu, komentārus, attēlus un defektus; stāvoklis saglabājas; publiskajā saskarnē nav | testa vidē (CONTROL K-19, L20) |
+| Pārskats: progress kopā, pa moduļiem un posmiem; defekti, novērstie un atkārtoti pārbaudāmie; vēsture pa versijām; viena datu uzskaite ar CONTROL | testa vidē un CONTROL 1.6.0 (K-19) |
+| Aprobācijas panelis atsevišķā pārlūka logā: nesamazina DRYRAY laukumu, neko nepārklāj, nemaina dizainu; abi logi sinhroni; atkārtoti atverams, nezaudējot iesākto; ērta pārslēgšanās arī telefonā; bez jaunas vides vai paralēlas uzskaites | testa vidē, pārbaudīts ar imitāciju ([režīms](makets/aprobacijas-rezims/README.md)); K-19 |
+| Pilnvērtīgs darbs ar diviem monitoriem: panelis reāllaikā saņem notikumus, atjauno soļu statusu un progresu; tehniskos rezultātus un kļūdas fiksē pats, praktisko vērtējumu prasa; reģistrēta darbība nav sekmīga pārbaude; sesiju var pārtraukt un turpināt | testa vidē, pārbaudīts ar imitāciju; divi īsti monitori jāpārbauda Jānim; K-19 |
 | Visu zaru konsolidācija vienā testa versijā pēc P16–P25, neko nezaudējot un nedublējot | karte un secība gatava; sāk pēc P16–P25 (K-20, L21) |
 | Izstrāde paralēli aprobācijai; atkārto tikai izmaiņu skartās pārbaudes | spēkā (L22) |
 | Pakāpeniska publicēšana esošajā adresē pēc apstiprinājuma | spēkā (L23) |

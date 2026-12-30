@@ -1,6 +1,6 @@
 # Integrētais aprobācijas režīms (P16–P25)
 
-Stāvoklis 30.12.2026.: **uzbūvēts un automātiski pārbaudīts ar imitāciju** (zars `claude/project-thread-fyarxz`). **Nav** testa vidē, nav publicēts, īpašnieks nav aprobējis, uz īsta telefona nav pārbaudīts. Skaitīšana un datu glabāšana: [CONTROL un aprobācija](../../nodosana/CONTROL_UN_APROBACIJA.md).
+Stāvoklis 31.12.2026.: **testa vidē** (0.74.0, būve no `c578ef9`), automātiski pārbaudīts ar imitāciju, saglabāšana pārbaudīta tiešsaistē ar versiju 0.0.0. **Nav** publicēts; īpašnieks nav aprobējis (AP-133); īsts telefons un divi īsti monitori nav pārbaudīti. Skaitīšana un datu glabāšana: [CONTROL un aprobācija](../../nodosana/CONTROL_UN_APROBACIJA.md).
 
 ## Kā to lieto īpašnieks
 
@@ -45,7 +45,8 @@ Pieraksta: atvērtās sadaļas maiņu, tehniskā kritērija izpildi, savienojuma
 ## Kas vēl jāizdara
 
 1. Izdarīts 30.12.: īpašnieks pievienoja `APROBACIJA_PHRASE` un atļāva izvietot testa vidē un CONTROL.
-2. Pēc izvietošanas: īsta saglabāšana privātajā repozitorijā, iPhone un Android (kamera, pilnekrāns, apakšējā josla).
+2. Izdarīts 31.12.: izvietots abās vietās, saglabāšanas cikls izturēts.
+3. **Īpašnieks:** divi monitori, iPhone vai Android (AP-133).
 
 Zināmas robežas: telefonā, pārejot uz paneļa cilni, pārlūks var apturēt DRYRAY kameru, tāpēc sēriju vispirms pabeidz un tad vērtē (datorā abi logi strādā vienlaikus); telefona pārlūks pats ekrānu neuzņem, attēlu pievieno kā failu; pārlūks jaunu logu var atvērt tikai tajā pašā monitorā, uz otru to pārvelk ar roku; ja ierīces krātuve ir liegta, slēdža nav.
 

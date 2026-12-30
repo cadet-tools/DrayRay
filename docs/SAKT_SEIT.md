@@ -166,7 +166,7 @@ Pārbaudīts 30.12.2026.: Outland Claude sesija GitHub strādā ar Claude GitHub
 
 **Privātais repozitorijs.** `main`: `aprobacija/<versija>.json` un attēli (raksta CONTROL serveris). Zars `claude/project-thread-bpo023`: `claude-nodosana-2026-12-30/` ar uzdevuma tekstu un projekta kopīgās mapes kopiju. Zars `claude/project-thread-2y0p9r`: tas pats un `aprobacija/agrakie-apstiprinajumi.json` (agrākie apstiprinājumi ar avotiem).
 
-**GitHub Secrets** (vērtības tikai tur un pie Jāņa): `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `TEST_PHRASE`, `APROBACIJA_GITHUB_TOKEN`. Darbplūsmas: `testi.yml` (pārbaudes un izvietošana), `cloudflare.yml`, `control.yml` (panelis), `starpnieks.yml`, `demonstracija.yml`.
+**GitHub Secrets** (vērtības tikai tur un pie Jāņa): `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `TEST_PHRASE`, `APROBACIJA_GITHUB_TOKEN`, `APROBACIJA_PHRASE` (īpašnieka frāze rezultātu saglabāšanai). Darbplūsmas: `testi.yml` (pārbaudes un izvietošana), `cloudflare.yml`, `control.yml` (panelis), `starpnieks.yml`, `demonstracija.yml`.
 
 Infrastruktūru nebūvē no jauna: ja kaut kas nav pieejams, pajautā Jānim konkrēto piekļuvi no tabulas.
 
@@ -230,6 +230,6 @@ Izmēģināts 30.12.2026. Linux vidē: abu repozitoriju kopijas failos `.bundle`
 - Dokumentācija apkopota no repozitorija un pavedienu nodošanām; programmas testi nodošanas laikā nav laisti, jo mainīti tikai dokumenti.
 - **Neatkarīgā pārņemšanas pārbaude (P14)** bez sarunu vēstures veikta 30.12.2026. no Outland konta; pabeigta, arī tiešsaistē: [STATUSS](nodosana/STATUSS.md#p14-neatkarīgā-pārņemšanas-pārbaude-30122026).
 
-## 10. Nākamais lielais darbs (uzbūvēts 30.12., vēl nav izvietots)
+## 10. Nākamais lielais darbs (testa vidē kopš 31.12.; pēc tā zaru konsolidācija K-20)
 
 **P16–P25: integrētais aprobācijas režīms DRYRAY testa vidē** (ieslēdzams režīms, secīgs interaktīvs saraksts, darbību un kļūdu automātiska pierakstīšana, īpašnieka komentāri un defekti, progress pa moduļiem, pauze un turpināšana, sinhronizācija ar CONTROL, vēsture). CONTROL K-19 un W18. Kas gatavs un kas vēl jādara: [aprobācijas režīms](makets/aprobacijas-rezims/README.md). Pamats: [aprobācijas plāns](nodosana/APROBACIJAS_PLANS.md), [CONTROL analīze](nodosana/CONTROL_UN_APROBACIJA.md).

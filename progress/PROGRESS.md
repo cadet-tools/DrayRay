@@ -1,14 +1,14 @@
 # DRYRAY progress un plāns
 
-Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-30T23:10:06Z.
+Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-30T23:51:21Z.
 
-Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.74.0 (interaktīvs ceļvedis; gaida tavu pārbaudi). Izvietošanā: nekas.
+Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.74.0 (interaktīvs ceļvedis un aprobācijas panelis atsevišķā logā; gaida tavu pārbaudi). Izvietošanā: nekas.
 
 ## Progress pēc prasību skaita
 
 - Uzbūvēts: 95/130 (73%), kods vai darbs ir gatavs
 - Automātiski pārbaudīts: 87/121 (72%), ar imitētu kameru
-- Testa vidē: 73/112 (65%), ir vai ir bijis testa vidē
+- Testa vidē: 74/112 (66%), ir vai ir bijis testa vidē
 - Praktiski aprobēts: 9/119 (8%), Jānis, ar īstām ierīcēm
 - Publicēts: 31/118 (26%), programma izvietota publiskajā vidē
 
@@ -61,7 +61,7 @@ Pašlaik nekas.
 ## Paralēlie darbi
 
 - W19 · Zaru konsolidācija vienā testa versijā · Visa gatavā funkcionalitāte vienuviet · posms K · Claude · zars claude/project-thread-r9jpnf · https://github.com/cadet-tools/DrayRay/pull/34 · versija – · sākts – · pēdējā darbība 2026-12-30 · Gaida izstrādi · Sāk pēc W18 (P16–P25). Zaru karte un secība sagatavota · jāturpina no: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-bpo023/docs/nodosana/ZARI.md
-- W18 · Integrētais aprobācijas režīms (P16–P25) · Aprobēt pa soļiem pašā testa vidē · posms K · Claude · zars claude/project-thread-fyarxz · versija – · sākts 2026-12-30 · pēdējā darbība 2026-12-30 · Izstrādē · Nav · jāturpina no: docs/makets/aprobacijas-rezims/README.md: uzbūvēts; izvieto testa vidē (PR 34), tad pārbauda tiešsaistē, ar īstu telefonu un diviem monitoriem
+- W18 · Integrētais aprobācijas režīms (P16–P25) · Aprobēt pa soļiem pašā testa vidē · posms K · Claude · zars claude/project-thread-fyarxz · 34 · versija 0.74.0 · sākts 2026-12-30 · pēdējā darbība 2026-12-30 · Gaida Jāņa aprobāciju · Nav · jāturpina no: docs/makets/aprobacijas-rezims/README.md: testa vidē; gaida īpašnieka praktisko pārbaudi (divi monitori, telefons)
 - W17 · Pārņemšanas pārbaude P14 un audits A01–A19 · Jebkurš autorizēts izstrādātājs var turpināt bez iepriekšējām sarunām · posms K · Claude · zars claude/project-thread-bpo023 · versija – · sākts 2026-12-30 · pēdējā darbība 2026-12-30 · Uzbūvēts · Pabeigts 30.12.; atlicis tikai tas, ka Jānis, ja var, atrod vecos materiālus · jāturpina no: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-bpo023/docs/nodosana/STATUSS.md
 - W16 · Projekta saglabāšana un nodošana · Lai darbu var turpināt cits konts vai aģents · posms K · Claude · zars claude/project-thread-bpo023 · versija – · sākts 2026-12-29 · pēdējā darbība 2026-12-30T21:20:00Z · Gaida Jāņa aprobāciju · P01–P15 izdarīti; gaida tavu pārbaudi · jāturpina no: Zaru karte: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-bpo023/docs/nodosana/ZARI.md · funkciju reģistrs: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-bpo023/docs/nodosana/FUNKCIJU_REGISTRS.md · 1.0 apjoms: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-bpo023/docs/nodosana/PLANS_1_0.md · aprobācijas plāns: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-bpo023/docs/nodosana/APROBACIJAS_PLANS.md
 - W15 · Vingrinājumi vadītāja nodarbībā · Vingrinājumi, dueļi un spēles nodarbībā · posms 05 · Claude · zars claude/project-thread-km70vw · https://github.com/cadet-tools/DrayRay/pull/34 · versija 0.72.0 · sākts 2026-12-29 · pēdējā darbība 2026-12-29T17:29:00Z · Gaida Jāņa aprobāciju · Gaida tavu pārbaudi
@@ -82,7 +82,7 @@ Pašlaik nekas.
 
 ## Gaida Jāņa pārbaudi
 
-- Aprobē testa versiju 0.74.0 CONTROL panelī: 126 pārbaudes soļi, 4 apstiprināti, 6 gaida labojumu, 116 vēl nav pārbaudīti
+- Aprobē testa versiju 0.74.0 testa vidē ar slēdzi „Aprobācija”: 126 pārbaudes soļi, 4 apstiprināti, 6 gaida labojumu, 116 vēl nav pārbaudīti
 - Fiziskie testi: notiek; vēl jāpārbauda ar global shutter kameru un IR lāzeru (arī projektors).
 
 ## Aprobācija 0.74.0 (izvietota 2026-12-29T20:57:13Z)
@@ -809,7 +809,7 @@ Pašlaik nekas.
 - K-16 [Gaida Jāņa aprobāciju] DRYRAY CONTROL: tumšā, gaišā un sistēmas tēma, palielināms teksts un pieejamības iestatījumi visās sadaļās · Claude · CONTROL 1.2.0 · 2026-12-29 · Tavs uzdevums 29.12. naktī. Publisko un testa rīku neaiztikt · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: neattiecas; Praktiski aprobēts: nē; Publicēts: neattiecas
 - K-17 [Gaida Jāņa aprobāciju] DRYRAY CONTROL aprobācijā pievienot bildes un uz tām norādīt kļūdas · Claude · CONTROL 1.3.0 · 2026-12-29 · Bultiņa, rāmis, aplis, teksts; gaida tavu pārbaudi · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: neattiecas; Praktiski aprobēts: nē; Publicēts: neattiecas
 - K-18 [Gaida Jāņa aprobāciju] DRYRAY CONTROL aprobācijā sadaļa «Piezīmes no Claude saziņas»: visas sarunā teiktās piezīmes ar stāvokli un atzīmēšanu · Claude · CONTROL 1.4.0 · 12-29 · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
-- K-19 [Uzbūvēts] Integrētais aprobācijas režīms testa vidē (P16–P25): slēdzis, ceļvedis pa soļiem, notikumu un kļūdu fiksēšana, komentāri, progress, sinhronizācija ar CONTROL, vēsture · Claude · 12-30 · 30.12.: panelis atsevišķā pārlūka logā (divi monitori, telefonā otra cilne), DRYRAY ekrānā tikai slēdzis; abu logu sinhronizācija pārbaudīta ar imitāciju. Izvietošana testa vidē atļauta · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- K-19 [Testa vidē] Integrētais aprobācijas režīms testa vidē (P16–P25): slēdzis, ceļvedis pa soļiem, notikumu un kļūdu fiksēšana, komentāri, progress, sinhronizācija ar CONTROL, vēsture · Claude · 12-30 · 30.12.: testa vidē ar 0.74.0 (būve c578ef9). Panelis atsevišķā pārlūka logā, DRYRAY ekrānā tikai slēdzis. Jāpārbauda īpašniekam: divi monitori, telefons · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
 - K-20 [Gaida izstrādi] Visu izstrādes zaru konsolidācija vienā testa versijā · Claude · 12-30 · Pēc P16–P25 (L21). Secība un šķēršļi: «Paralēlie darbi», «Zari un integrācija». Praktiski aprobē pašas funkcijas, nevis apvienošanu · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: neattiecas; Publicēts: neattiecas
 
 ## NA · Nākotnes priekšlikumi: izstrāde nav apstiprināta
@@ -1052,6 +1052,7 @@ Pašlaik nekas.
 
 ## Kas noticis
 
+- 2026-12-31: Aprobācijas režīms (P16–P25) ir testa vidē; rezultātu saglabāšana pārbaudīta tiešsaistē ar pārbaudes versiju 0.0.0
 - 2026-12-30: P16–P25 precizējums: aprobācijas panelis atsevišķā logā un darbs ar diviem monitoriem; CONTROL 1.6.0 izvietots
 - 2026-12-30: Izveidota atsevišķa mākoņvide «DRYRAY» visiem jaunajiem darba pavedieniem (docs/SAKT_SEIT.md, 7. sadaļa); pārbaude tajā vēl jāveic
 - 2026-12-30: P14 pabeigts: testa vide 0.74.0 un CONTROL 1.5.0 pārbaudīti tiešsaistē datora un telefona platumā. Turpmāk katru izvietojumu pārbauda arī dzīvajā adresē

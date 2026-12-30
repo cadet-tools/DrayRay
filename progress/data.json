@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-30T23:10:06Z",
+ "updated": "2026-12-30T23:51:21Z",
  "versions": {
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
   "publicUrl": "https://dryray.cadet-latvia.workers.dev",
   "test": "0.74.0",
-  "testNote": "interaktīvs ceļvedis; gaida tavu pārbaudi",
+  "testNote": "interaktīvs ceļvedis un aprobācijas panelis atsevišķā logā; gaida tavu pārbaudi",
   "testUrl": "https://dryray-tests.cadet-latvia.workers.dev",
   "deploying": []
  },
@@ -13,7 +13,7 @@
   "0.74.0 ir testa vidē un gaida tavu pārbaudi."
  ],
  "ask": [
-  "Aprobē testa versiju 0.74.0 CONTROL panelī: 126 pārbaudes soļi, 4 apstiprināti, 6 gaida labojumu, 116 vēl nav pārbaudīti",
+  "Aprobē testa versiju 0.74.0 testa vidē ar slēdzi „Aprobācija”: 126 pārbaudes soļi, 4 apstiprināti, 6 gaida labojumu, 116 vēl nav pārbaudīti",
   "Fiziskie testi: notiek; vēl jāpārbauda ar global shutter kameru un IR lāzeru (arī projektors)."
  ],
  "next": [
@@ -3082,13 +3082,14 @@
      "t": "Integrētais aprobācijas režīms testa vidē (P16–P25): slēdzis, ceļvedis pa soļiem, notikumu un kļūdu fiksēšana, komentāri, progress, sinhronizācija ar CONTROL, vēsture",
      "d": "12-30",
      "id": "K-19",
-     "st": "built",
+     "st": "test",
      "facts": {
       "built": true,
-      "auto": true
+      "auto": true,
+      "test": true
      },
      "agent": "Claude",
-     "n": "30.12.: panelis atsevišķā pārlūka logā (divi monitori, telefonā otra cilne), DRYRAY ekrānā tikai slēdzis; abu logu sinhronizācija pārbaudīta ar imitāciju. Izvietošana testa vidē atļauta",
+     "n": "30.12.: testa vidē ar 0.74.0 (būve c578ef9). Panelis atsevišķā pārlūka logā, DRYRAY ekrānā tikai slēdzis. Jāpārbauda īpašniekam: divi monitori, telefons",
      "history": [
       [
        "2026-12-30T21:20:00Z",
@@ -3101,9 +3102,13 @@
       [
        "2026-12-30T23:10:01Z",
        "built"
+      ],
+      [
+       "2026-12-30T23:51:21Z",
+       "test"
       ]
      ],
-     "s": "built"
+     "s": "test"
     },
     {
      "t": "Visu izstrādes zaru konsolidācija vienā testa versijā",
@@ -3597,6 +3602,10 @@
  ],
  "log": [
   [
+   "2026-12-31",
+   "Aprobācijas režīms (P16–P25) ir testa vidē; rezultātu saglabāšana pārbaudīta tiešsaistē ar pārbaudes versiju 0.0.0"
+  ],
+  [
    "2026-12-30",
    "P16–P25 precizējums: aprobācijas panelis atsevišķā logā un darbs ar diviem monitoriem; CONTROL 1.6.0 izvietots"
   ],
@@ -3969,13 +3978,13 @@
    "phase": "K",
    "agent": "Claude",
    "branch": "claude/project-thread-fyarxz",
-   "pr": "",
-   "ver": "–",
+   "pr": "34",
+   "ver": "0.74.0",
    "started": "2026-12-30",
    "last": "2026-12-30",
-   "status": "doing",
+   "status": "approval",
    "blockers": "Nav",
-   "resume": "docs/makets/aprobacijas-rezims/README.md: uzbūvēts; izvieto testa vidē (PR 34), tad pārbauda tiešsaistē, ar īstu telefonu un diviem monitoriem",
+   "resume": "docs/makets/aprobacijas-rezims/README.md: testa vidē; gaida īpašnieka praktisko pārbaudi (divi monitori, telefons)",
    "items": [
     "K-19"
    ]
@@ -6705,7 +6714,8 @@
    "link": "https://github.com/cadet-tools/DrayRay/actions/runs/52302195228",
    "history": [
     "30.12. sasaiste: prasība –; aprobācijas punkts –; commit –; trūkst: prasība un aprobācijas punkts neattiecas (testa kļūda); labojums",
-    "30.12. pārskatīts (A16): aprobācijas solis neattiecas, jo nestabila ir pati automātiskā pārbaude, nevis programma; aizver izstrādātājs, kad pārbaude stabila"
+    "30.12. pārskatīts (A16): aprobācijas solis neattiecas, jo nestabila ir pati automātiskā pārbaude, nevis programma; aizver izstrādātājs, kad pārbaude stabila",
+    "30.12. cēlonis: noslogotā datorā 130 ms uzplaiksnījums video plūsmā pazūd; viena pati pārbaude iztur 3 no 3. Labojums c578ef9: telefons.cjs skrien atsevišķi; GitHub izturēts, vēl jānovēro"
    ],
    "items": [],
    "checks": [],
@@ -8207,7 +8217,9 @@
   "2026-12-30T23:10:03Z#9619f6",
   "2026-12-30T23:10:04Z#c711af",
   "2026-12-30T23:10:05Z#475478",
-  "2026-12-30T23:10:06Z#851445"
+  "2026-12-30T23:10:06Z#851445",
+  "2026-12-30T23:51:21Z#5d092e",
+  "2026-12-30T23:51:21Z#dc1866"
  ],
  "notes": [
   {
@@ -13290,10 +13302,10 @@
    ],
    "t": "Aprobācijas režīms",
    "en": "Approval mode",
-   "todo": "Pārbaudi vienu soli datorā, izslēdz režīmu un turpini telefonā.",
-   "todoEn": "Check one step on the computer, turn the mode off and continue on the phone.",
-   "expect": "Rezultāts un vieta saglabājas; ar izslēgtu režīmu programma ir kā parasti.",
-   "expectEn": "The result and your place are kept; with the mode off the app is as usual."
+   "todo": "Ieslēdz „Aprobācija”, pārvelc paneli uz otru monitoru un pārbaudi vienu soli. Aizver paneli, atver to vēlreiz, tad turpini telefonā.",
+   "todoEn": "Turn “Approval” on, drag the panel to a second monitor and check one step. Close the panel, open it again, then continue on the phone.",
+   "expect": "Panelis uzreiz seko DRYRAY, DRYRAY ekrāns nemainās; rezultāts un vieta saglabājas abās ierīcēs.",
+   "expectEn": "The panel follows DRYRAY at once and the DRYRAY screen does not change; the result and your place are kept on both devices."
   },
   {
    "id": "AP-114",
