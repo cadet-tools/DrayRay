@@ -1,6 +1,8 @@
 # Sāc šeit: DRYRAY pārņemšana
 
 > **Lasot `main`:** šeit ir tikai šis sākumpunkts. Programma `main` ir publicētā 0.49.3, un pārējie `docs/` faili šajā zarā ir novecojuši. Jaunākie dokumenti ir zarā [`claude/project-thread-bpo023`](https://github.com/cadet-tools/DrayRay/tree/claude/project-thread-bpo023/docs); jaunākais kods un dzīvais stāvoklis zarā [`claude/project-thread-r9jpnf`](https://github.com/cadet-tools/DrayRay/tree/claude/project-thread-r9jpnf). Saites zemāk ved turp.
+>
+> **30.12.2026.:** šī ir vecāka kopija. Sāc ar [jaunāko SAKT_SEIT](https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-bpo023/docs/SAKT_SEIT.md) un [nodošanas stāvokli](https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-bpo023/docs/nodosana/STATUSS.md).
 
 Šis ir viens sākumpunkts jebkuram AI aģentam vai izstrādātājam, ja iepriekšējais darbu vairs neturpina. Sarunu vēsture nav vajadzīga. Sastādīts 29.12.2026.
 
