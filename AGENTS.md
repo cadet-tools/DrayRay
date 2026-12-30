@@ -77,6 +77,12 @@ Notikums ir jauna prasība vai ideja, statusa maiņa, jauna versija testa vai pu
 4. Par katru jaunu versiju uzreiz ziņo Jānim: versija, kur tā ir un kas tajā ir.
 5. Katrai jaunai testa versijai ieraksti aprobācijas punktus DRYRAY CONTROL uzskaitē (`approvals[]`); atsevišķu dokumentu neveido (Jāņa lēmums 29.12.2026.). Obligāti visiem aģentiem; kārtība: [progress/README.md](progress/README.md#aprobācijas-uzskaite).
 
+## Universāla pārņemšana (Jāņa precizējums 30.12.2026.)
+
+- Projektu jāspēj pārņemt jebkuram īpašnieka autorizētam AI aģentam, Claude kontam, Codex vai cilvēkam. Dokumentāciju neraksta vienam kontam; konkrētu nosaukumu lieto tikai kā pašlaik paredzēto izstrādātāju.
+- Darbs iet abos virzienos: arī iepriekšējais izstrādātājs, atgriežoties (piemēram, pēc limita atjaunošanās), turpina cita paveikto. Vispirms `git fetch`, [nodošanas stāvoklis](docs/nodosana/STATUSS.md), [HANDOFF](docs/HANDOFF.md) un CONTROL dati; repozitorijs ir noteicošais, nevis konta atmiņa vai vecā saruna.
+- Prasību, lēmumu, zaru, aprobācijas un defektu uzskaite ir viena, neatkarīgi no AI konta. Paralēlu sistēmu neveido.
+
 ## Katra uzdevuma beigās vai pārtraukumā (Jāņa prasība 30.12.2026.)
 
 Obligāti visiem aģentiem, lai darbu var turpināt bez sarunu vēstures. Atjauno repozitorijā (commit un push) visus, kas mainījušies:

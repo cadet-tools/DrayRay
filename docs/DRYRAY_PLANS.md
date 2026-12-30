@@ -66,6 +66,14 @@ Posmi 01–09 ir pirmās pārdodamās versijas saturs; 10–12 to padara pārdod
 
 ## Jāņa prasību reģistrs
 
+### 30.12.2026. · pārņemšana
+
+| Jāņa prasība (saīsināti) | Stāvoklis |
+|---|---|
+| Dokumentāciju un nodošanu neveidot tikai vienam (Outland) kontam: projektu jāspēj pārņemt jebkuram autorizētam AI, kontam, Codex vai cilvēkam, arī Jāņa kontam atpakaļ pēc limita; viena prasību, lēmumu, zaru, aprobācijas un defektu uzskaite | ierakstīts [AGENTS.md](../AGENTS.md) un [SAKT_SEIT](SAKT_SEIT.md) |
+| P14 neatkarīgo pārņemšanas pārbaudi var veikt jebkurš autorizēts jauns izstrādātājs | vēl nav veikta |
+| Pamatprogrammu nemainīt, P16–P25 nesākt | ievērots |
+
 ### 28.12.2026. · publicēšana un zari
 
 | Jāņa prasība (saīsināti) | Stāvoklis |

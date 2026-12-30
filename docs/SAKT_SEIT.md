@@ -1,6 +1,6 @@
 # Sāc šeit: DRYRAY pārņemšana
 
-Šis ir viens sākumpunkts jebkuram AI aģentam vai izstrādātājam, ja iepriekšējais darbu vairs neturpina. Sarunu vēsture nav vajadzīga. Sastādīts 29.12.2026., papildināts 30.12.2026. Ja pārņem pēc nodošanas uzdevuma P01–P15, vispirms atver [tā stāvokli](nodosana/STATUSS.md).
+Šis ir viens sākumpunkts jebkuram īpašnieka autorizētam AI aģentam (Claude jebkurā kontā, Codex vai citam) vai cilvēkam, neatkarīgi no tā, kurš strādājis iepriekš. Tas der arī iepriekšējam izstrādātājam, kas atgriežas pēc pārtraukuma. Pašlaik paredzētais nākamais izstrādātājs ir Outland Claude konts; tas nav vienīgais iespējamais. Sarunu vēsture nav vajadzīga. Sastādīts 29.12.2026., papildināts 30.12.2026. Ja pārņem pēc nodošanas uzdevuma P01–P15, vispirms atver [tā stāvokli](nodosana/STATUSS.md).
 
 **DRYRAY** (CADET.LV) ir pārlūkā darbināms lāzera šaušanas treniņu simulators: kamera atrod drukātu mērķi un lāzera punktu, programma skaita punktus. Autors un īpašnieks: Jānis Eglis. Repozitorijs `cadet-tools/DrayRay` ir **publisks**: tajā neliek atslēgas, frāzes, dalībnieku datus un privātas detaļas.
 
@@ -38,7 +38,7 @@
 
 ## 1. Pirmie soļi
 
-1. Izlasi [AGENTS.md](../AGENTS.md) (vienīgais noteikumu fails).
+1. Izlasi [AGENTS.md](../AGENTS.md) (vienīgais noteikumu fails). Atgriežoties pēc pārtraukuma, nepaļaujies uz savu atmiņu vai veco sarunu: vispirms skaties, ko pa to laiku izdarījuši citi.
 2. Ņem jaunāko kodu no zara `claude/project-thread-r9jpnf` (testa vide), **nevis no `main`** (tur ir vecāka, publicētā versija).
 3. Pārbaudi dzīvo stāvokli, jo šis fails noveco: `git fetch --all`, [PR 34](https://github.com/cadet-tools/DrayRay/pull/34), [HANDOFF zarā r9jpnf](https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-r9jpnf/docs/HANDOFF.md), [data.json zarā v2vjrk](https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-v2vjrk/progress/data.json) (`versions`, `ask`, `decisions`, `approvals`, `bugs`).
 4. Ja atšķiras, pareizs ir repozitorijs un jaunākais Jāņa lēmums.
@@ -116,7 +116,7 @@ Kad pārbaudes un izvietošana notiek GitHub: [DRYRAY_CLOUDFLARE.md](DRYRAY_CLOU
 
 ## 7. Piekļuves un privātie dati
 
-Īpašniekam jāpiešķir nākamajam izstrādātājam (aģents tās nepiešķir un neprasa ierakstīt sarunā):
+Īpašniekam jāpiešķir katram jaunam autorizētam izstrādātājam (aģents tās nepiešķir un neprasa ierakstīt sarunā):
 
 | Piekļuve | Kam | Piezīme |
 |---|---|---|
@@ -128,7 +128,7 @@ Kad pārbaudes un izvietošana notiek GitHub: [DRYRAY_CLOUDFLARE.md](DRYRAY_CLOU
 | Google konts ar Apps Script starpnieku | tikai, ja maina `starpnieks/Code.gs` | izvieto Jānis ([kā](../starpnieks/README.md)) |
 | Google OAuth klients | 04. posms | vēl nav izveidots |
 
-Iepriekš konstatēts, ka paredzētajam nākamajam GitHub kontam nebija ne rakstīšanas tiesību, ne piekļuves privātajam repozitorijam. 30.12. no šīs sesijas to atkārtoti pārbaudīt nevarēja (sadarbinieku saraksts nav pieejams).
+Iepriekš konstatēts, ka pašlaik paredzētā izstrādātāja (Outland) GitHub kontam nebija ne rakstīšanas tiesību, ne piekļuves privātajam repozitorijam. 30.12. no šīs sesijas to atkārtoti pārbaudīt nevarēja (sadarbinieku saraksts nav pieejams).
 
 **Privātais repozitorijs.** `main`: `aprobacija/<versija>.json` un attēli (raksta CONTROL serveris). Zars `claude/project-thread-bpo023`: `claude-nodosana-2026-12-30/` ar uzdevuma tekstu un projekta kopīgās mapes kopiju. Rezerves kopija: `git clone --mirror` uz īpašnieka datoru vai disku pēc katras lielākas aprobācijas kārtas; atjaunošana: `git push --mirror` uz jaunu **privātu** repozitoriju un tad jauns `APROBACIJA_GITHUB_TOKEN` (tikai šim repozitorijam, Contents read/write). Automātiska kopēšana nav ierīkota.
 
@@ -153,7 +153,7 @@ Kārtība: izveido jaunu zaru no punkta, pārbaudi lokāli, parādi Jānim; publ
 ## 9. Pārbaudīts un nepārbaudīts
 
 - Dokumentācija apkopota no repozitorija un pavedienu nodošanām; programmas testi nodošanas laikā nav laisti, jo mainīti tikai dokumenti.
-- **Neatkarīga pārņemšanas pārbaude bez sarunu vēstures nav veikta.** Nākamajam izstrādātājam: izpildi 1. soļus, atbildi uz tabulu „Īsās atbildes” tikai no repozitorija un pieraksti trūkumus [STATUSS](nodosana/STATUSS.md).
+- **Neatkarīga pārņemšanas pārbaude bez sarunu vēstures nav veikta.** To var veikt jebkurš autorizēts jauns izstrādātājs: izpildi 1. soļus, atbildi uz tabulu „Īsās atbildes” tikai no repozitorija un pieraksti trūkumus [STATUSS](nodosana/STATUSS.md).
 
 ## 10. Nākamais lielais darbs (nav sākts)
 

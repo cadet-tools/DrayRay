@@ -1,8 +1,8 @@
 # Pārņemšanas uzdevuma P01–P15 stāvoklis (30.12.2026.)
 
-Uzdevums: saglabāt visu tā, lai darbu var turpināt cits AI konts vai cilvēks. Pilnais uzdevuma teksts: privātajā repozitorijā `cadet-tools/dryray-aprobacija`, zarā `claude/project-thread-bpo023`, mapē `claude-nodosana-2026-12-30/`.
+Uzdevums: saglabāt visu tā, lai darbu var turpināt jebkurš īpašnieka autorizēts AI aģents, konts vai cilvēks, arī iepriekšējais, kas atgriežas (skat. [AGENTS.md](../../AGENTS.md), „Universāla pārņemšana”). Pilnais uzdevuma teksts: privātajā repozitorijā `cadet-tools/dryray-aprobacija`, zarā `claude/project-thread-bpo023`, mapē `claude-nodosana-2026-12-30/`.
 
-Nākamajam: **nesāc no sākuma**; turpini nepabeigto no tabulas.
+Pārņēmējam: **nesāc no sākuma**; turpini nepabeigto no tabulas.
 
 | ID | Uzdevums | Stāvoklis |
 |---|---|---|
@@ -16,7 +16,7 @@ Nākamajam: **nesāc no sākuma**; turpini nepabeigto no tabulas.
 | P11 | Paralēlie darbi | **izdarīts**: CONTROL W1–W16 (`5f4337b`) |
 | P12 | Privātie dati un piekļuves | **izdarīts** apraksts ([SAKT_SEIT 7.](../SAKT_SEIT.md)); piekļuves jāpiešķir Jānim; rezerves kopija nav automātiska |
 | P13 | Izvietošana un pārbaudes | **izdarīts**: AGENTS.md, SAKT_SEIT 6. un 8., [Cloudflare](../DRYRAY_CLOUDFLARE.md) |
-| P14 | Neatkarīga pārņemšanas pārbaude | **nav veikta**; jāizdara nākamajam izstrādātājam |
+| P14 | Neatkarīga pārņemšanas pārbaude | **nav veikta**; var veikt jebkurš autorizēts jauns izstrādātājs |
 | P15 | Pastāvīgā kārtība | **izdarīts**: [AGENTS.md](../../AGENTS.md) „Katra uzdevuma beigās vai pārtraukumā” |
 
 ## Pavedienu nodošanas

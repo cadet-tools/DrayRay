@@ -36,6 +36,7 @@ Pilns saraksts ir [AGENTS.md](../../AGENTS.md). Papildus:
 | Testu apjoms | pilnie testi nopietnām izmaiņām un publiskajai videi; sīki labojumi ar `[sikums]` (28.12.) |
 | DRYRAY 1.0 | līdz 1.0 jāizpilda sākotnējais 13 posmu plāns (30.12.) |
 | Izstrādātāji | nākamo aģentu katram darbam izvēlas Jānis |
+| Pārņemšana | universāla: jebkurš autorizēts AI, konts vai cilvēks, arī iepriekšējais pēc atgriešanās; viena uzskaites sistēma; Outland ir tikai pašlaik paredzētais (30.12.) |
 
 ## Zināmās pretrunas, kurās vajag Jāņa lēmumu
 
