@@ -178,3 +178,17 @@ Zars `claude/project-thread-r9jpnf` no `ae790f5` (V0.46.3; atjaunošanas zars `a
 0.49.0 („Turpināt” pozīcijā, pogas telefonā, milimetri) ir testa vidē (PR #33). Pārbaužu apjoms (28.12.2026.): sīks labojums ar `[sikums]` commit ziņā nonāk testa vidē bez pilnā komplekta; nopietnām izmaiņām un publiskajai videi pilnais komplekts ([AGENTS.md](../AGENTS.md)). 0.49.1 ir testa vidē. 0.49.2 (brīdinājuma poga pie neaktīvas „Uz treniņu”) ir publicēta.
 
 Jāņa tālākais plāns (publicēšana pēc 0.48.0 aprobācijas, tad zari pa vienam): [prasību reģistrs](DRYRAY_PLANS.md#jāņa-prasību-reģistrs).
+
+## Ceļveža pavediena nodošana (30.12.2026.)
+
+Zars `claude/project-thread-9p6pwo`. Nesaglabātu darbu nav.
+
+**Padarīts:** 0.74.0 interaktīvais ceļvedis (`app/src/tour/`, `app/css/tour.css`, tests `tests/audits/celvedis.cjs`): 13 scenāriji (telefonā 10), lauks „Ko gribi izdarīt?”, „?” poga. Testa vidē kopš 29.12. ar īpašnieka atļauju (commit `f9d6d6f`, PR 34). Aprobācijas punkti nosūtīti progresa lapas pavedienam. Paraugs: repozitorija `cadet-tools/routemaster` mape `apps/guide/`, zars `claude/project-thread-ahz3y2` (tikai lasīt).
+
+**Nepadarīts:** „Jaunums” atzīme pēc atjauninājuma. Īpašnieks 0.74.0 vēl nav aprobējis un par to neko nav teicis; 0.73.0 slaidu loģiku noraidīja.
+
+**Nākamais solis:** sagaidīt īpašnieka vērtējumu (DRYRAY CONTROL) un salabot piezīmes. Publiskajā vidē neliek bez īpašnieka vārda.
+
+**Nav pārbaudīts:** ar īstu kameru, īstu telefonu un ekrāna lasītāju (pārbaudīts ar imitētu kameru Chrome).
+
+**Jāzina:** pirmajā CI reizē krita `saskarne.cjs` pārbaude „dialogi | apstiprināta iziešana”, atkārtojot izgāja. Tā visticamāk nepagaida ekrāna maiņu pēc apstiprinājuma; ja krīt atkal, testā jāpievieno gaidīšana, pašu pārbaudi neatvieglojot.
