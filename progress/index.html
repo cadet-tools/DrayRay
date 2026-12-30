@@ -73,6 +73,8 @@ h4{margin:14px 0 8px}
 .key{display:inline-block;margin:4px 10px 0 0}
 footer{margin:28px 0 10px;color:var(--mut);font-size:0.8125rem}
 @media(max-width:700px){nav{position:static;flex-wrap:wrap;overflow:visible}details.sec{scroll-margin-top:8px}}
+#owner{margin-bottom:10px}#owner:empty{display:none}#owner form{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#owner input{flex:1 1 14em;max-width:24em}
+#soli table{width:100%;border-collapse:collapse;font-size:0.875rem}#soli td,#soli th{text-align:left;padding:6px 8px 6px 0;border-top:1px solid var(--l);vertical-align:top}#soli .n{text-align:right;white-space:nowrap}#soli .box{margin-bottom:10px}#soli .bar{min-width:70px}
 [hidden]{display:none!important}
 #home{display:grid;justify-items:center;padding:8px 0}
 .panel{width:min(820px,100%);background:var(--s);border:1px solid var(--l);border-radius:22px;padding:clamp(16px,4vw,32px);text-align:center}
@@ -142,7 +144,7 @@ html[data-theme=light] header.logo img{padding:8px 10px}
 </div></details>
 <details class="sec" id="decisions-sec" open><summary><h2>Gaida tavu lēmumu</h2><b id=n-decisions></b></summary><div id="decisions"></div></details>
 <details class="sec" id="queue-sec" open><summary><h2>Gaida uz testa vidi</h2><b id=n-queue></b></summary><div class="grid" id="queue"></div></details>
-<details class="sec" id="approve-sec"><summary><h2>Aprobācija</h2><b id=n-approve></b></summary><div class="grid" id="approve"></div></details>
+<details class="sec" id="approve-sec"><summary><h2>Aprobācija</h2><b id=n-approve></b></summary><div id="owner" class="box"></div><div id="soli"></div><div class="grid" id="approve"></div></details>
 <details class="sec" id="work-sec"><summary><h2>Paralēlie darbi</h2><b id=n-work></b></summary><div class="grid" id="work"></div></details>
 <details class="sec" id="branches-sec"><summary><h2>Zari un integrācija</h2><b id=n-branches></b></summary><div id="branches"></div></details>
 <details class="sec" id="bugs-sec"><summary><h2>Kļūdas</h2><b id=n-bugs></b></summary><div class="grid" id="bugs"></div></details>
@@ -155,6 +157,7 @@ html[data-theme=light] header.logo img{padding:8px 10px}
 <footer><p><img src="cadet-lv.png" alt="CADET.LV" width="338" height="85">DRYRAY</p><p id="foot"></p><p class="build"></p></footer>
 </main>
 <script src="calc.js"></script>
+<script src="soli.js"></script>
 <script src="annotate.js"></script>
 <script src="page.js"></script>
 </body>

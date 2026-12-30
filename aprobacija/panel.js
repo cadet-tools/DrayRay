@@ -279,7 +279,7 @@ async function toggle(on) {
 }
 async function entered() {
   localStorage.setItem(known, '1');
-  await store.pull(); compute(); place0(); store.send(); render();
+  await store.pull(); compute(); place0(); store.send(); render(); plan(LIVE);
 }
 // Turpina tur, kur apstājās: šajā ierīcē vai jaunākā sesijā citā ierīcē.
 function place0() {
@@ -395,5 +395,4 @@ async function plan(url) {
   await store.load(); compute(); render();
   await plan('./progress/data.json');
   if (ui.on) { ui.on = false; await toggle(true); }
-  plan(LIVE);
 })();

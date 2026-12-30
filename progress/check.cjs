@@ -7,7 +7,7 @@ const { ST, FACTS, count, allItems } = require('./calc.js');
 const { merge3 } = require('./merge.js');
 
 const DEPLOY = { ready: 'Gatavs izvietošanai', checks: 'Gaida pārbaudes', permission: 'Gaida Jāņa atļauju', merge: 'Gaida citu apvienošanu', deploying: 'Notiek izvietošana', failed: 'Izvietošana neizdevās' };
-const RESULT = { none: 'Nav pārbaudīts', ok: 'Pārbaudīts — darbojas', fail: 'Pārbaudīts — nedarbojas', unclear: 'Neskaidri definēts uzdevums', again: 'Jāpārbauda atkārtoti', na: 'Nav attiecināms' };
+const RESULT = { none: 'Nav pārbaudīts', ok: 'Pārbaudīts — darbojas', fail: 'Pārbaudīts — nedarbojas', unclear: 'Neskaidri definēts uzdevums', again: 'Jāpārbauda atkārtoti', na: 'Nav attiecināms', later: 'Atlikts', blocked: 'Bloķēts' };
 const BRANCH = { active: 'Aktīvie izstrādes zari', waiting: 'Gaida integrāciju', unfinished: 'Nepabeigtie darbi', integrated: 'Jau integrētie', history: 'Vēsturiskie un aizstātie', restore: 'Atjaunošanas punkti' };
 const NOTE = { done: 'izdarīts', open: 'vēl nav izdarīts', unknown: 'nav zināms' };
 const LISTS = { notes: 'id', decisions: 'id', approvals: 'id', bugs: 'id', deploy: 'id', work: 'id', releases: 'v', restore: 'ref', branches: 'ref', modules: 'id', steps: 'id' };

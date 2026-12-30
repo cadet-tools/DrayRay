@@ -135,9 +135,20 @@ async function cycle(browser, page) {
 
   const storage = await page.evaluate(async () => (await fetch('aprobacija/dati?ver=0.0.0', { cache: 'no-store' })).status);
   must(storage === 200 || (storage === 503 && !process.env.APROBACIJA_TOKEN), 'aprobācijas glabātuve atbild ' + storage);
-  if (storage === 200) await cycle(browser, page);
+  // Rakstīt drīkst tikai īpašnieks: bez viņa frāzes serverim jāatsaka.
+  const state = await page.evaluate(async () => (await fetch('aprobacija/es', { cache: 'no-store' })).json().catch(() => ({})));
+  const phrase = (process.env.OWNER_PHRASE || '').trim();
+  if (storage === 200) {
+    const guest = await page.context().request.post(site + '/aprobacija/dati', { headers: { origin: site }, data: { ver: '0.0.0', check: { id: 'AP-00', base: '', result: 'ok', comment: '' } } });
+    must(guest.status() === 403, 'ar testa frāzi vien var rakstīt: ' + guest.status());
+    if (state.ready && phrase) {
+      const entered = await page.context().request.post(site + '/aprobacija/ieeja', { headers: { origin: site }, data: { phrase } });
+      must(entered.status() === 204, 'īpašnieka ieeja atbild ' + entered.status());
+      await cycle(browser, page);
+    }
+  }
   must(!errors.length, errors.join('; '));
   await browser.close();
   console.log('Panelis pārbaudīts: ' + site);
-  console.log(storage === 200 ? 'Aprobācijas glabātuve: pilns cikls ar testa versiju 0.0.0 izturēts.' : 'Aprobācijas glabātuve NAV pieslēgta: trūkst GitHub secret APROBACIJA_GITHUB_TOKEN.');
+  console.log(storage === 200 && !(state.ready && phrase) ? 'Aprobācijas saglabāšana NAV pieslēgta: trūkst GitHub secret APROBACIJA_PHRASE (vismaz 12 zīmes, atšķirīga no testa frāzes).' : storage === 200 ? 'Aprobācijas glabātuve: pilns cikls ar testa versiju 0.0.0 izturēts.' : 'Aprobācijas glabātuve NAV pieslēgta: trūkst GitHub secret APROBACIJA_GITHUB_TOKEN.');
 })().catch((e) => { console.error(e.message); process.exit(1); });

@@ -50,6 +50,12 @@ jobs:
       - name: Būve
         if: steps.ready.outputs.yes
         run: npm ci --ignore-scripts --prefix tests/audits && node cloudflare/build-test.cjs
+      - name: Vai nenotiek aprobācija
+        if: steps.ready.outputs.yes
+        run: node cloudflare/sesija.cjs
+        env:
+          APROBACIJA_REPO: cadet-tools/dryray-aprobacija
+          MESSAGE: ${{ github.event.head_commit.message }} ${{ github.event.pull_request.title }}
       - name: Izvietošana
         if: steps.ready.outputs.yes
         run: |

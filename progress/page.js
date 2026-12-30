@@ -5,7 +5,7 @@ if (location.hostname.startsWith('dryray-tests.')) location.replace(`https://dry
 const LIVE = 'https://raw.githubusercontent.com/cadet-tools/drayray/claude/project-thread-v2vjrk/progress/data.json';
 const GH = 'https://github.com/cadet-tools/DrayRay';
 const DEPLOY = { ready: 'Gatavs izvietošanai', checks: 'Gaida pārbaudes', permission: 'Gaida tavu atļauju', merge: 'Gaida citu apvienošanu', deploying: 'Notiek izvietošana', failed: 'Izvietošana neizdevās' };
-const RESULT = { none: 'Nav pārbaudīts', ok: 'Pārbaudīts — darbojas', fail: 'Pārbaudīts — nedarbojas', unclear: 'Neskaidri definēts uzdevums', again: 'Jāpārbauda atkārtoti', na: 'Nav attiecināms' };
+const RESULT = { none: 'Nav pārbaudīts', ok: 'Pārbaudīts — darbojas', fail: 'Pārbaudīts — nedarbojas', unclear: 'Neskaidri definēts uzdevums', again: 'Jāpārbauda atkārtoti', na: 'Nav attiecināms', later: 'Atlikts', blocked: 'Bloķēts' };
 const BRANCH = { active: 'Aktīvie izstrādes zari', waiting: 'Gaida integrāciju', unfinished: 'Nepabeigtie darbi', integrated: 'Jau integrētie', history: 'Vēsturiskie un aizstātie', restore: 'Atjaunošanas punkti' };
 const OLD = { ask: 'waiting', doing: 'doing', test: 'approval', built: 'built', ok: 'ok', pub: 'pub', todo: 'planned', later: 'later' };
 
@@ -104,7 +104,10 @@ function sections() {
   approbations();
 
   const bugs = (data.bugs || []).filter((b) => match(b, { agent: b.agent, ver: b.foundIn, st: b.st, prio: b.prio }));
-  fill('bugs', bugs.map((b) => card(esc(`${b.id} · ${b.title}`), [['Stāvoklis', label(b.st)], [esc(b.source), `«${esc(b.orig)}»`], ['Skaidrojums', esc(b.interpretation)], ['Konstatēta', `${when(b.found)} · ${esc(b.foundIn)}`], ['Prioritāte', esc(b.prio)], ['Atbild', esc(b.agent)], ['Labota versijā', esc(b.fixedIn)], ['Aprobācija', esc(b.approbation)], ['Vēsture', esc((b.history || []).join('; '))], ['Dokuments', link(b.link, 'Atvērt')]])));
+  const plain = !Object.values(filter).some(Boolean) || filter.ver;
+  const found = plain ? Object.values(saved.bugs).filter((b) => match(b, { ver: b.ver })).sort((x, y) => y.last.localeCompare(x.last)) : [];
+  fill('bugs', [...found.map((b) => card(esc(`${b.id} · ${b.title}`), [['Stāvoklis', esc(BUG[b.st])], ['Avots', b.auto ? 'Programma konstatēja automātiski aprobācijas laikā' : 'Tu ziņoji aprobācijas laikā'], ['Piezīme', esc(b.note)], ['Solis un prasība', esc([b.check, b.req].filter(Boolean).join(' · '))], ['Kur', esc([b.section, b.ver, b.dev].filter(Boolean).join(' · '))], ['Reizes', b.count > 1 ? esc(b.count) : ''], ['Bloķē pārbaudi', b.blocks ? 'Jā' : ''], ['Pēdējoreiz', when(b.last)]],
+    (b.images || []).length ? `<div class="shots">${b.images.map((f) => `<a href="../aprobacija/attels?ver=defekti&f=${esc(f)}" target="_blank"><img src="../aprobacija/attels?ver=defekti&f=${esc(f)}" alt="Pievienots attēls" loading="lazy"></a>`).join('')}</div>` : '')), ...bugs.map((b) => card(esc(`${b.id} · ${b.title}`), [['Stāvoklis', label(b.st)], [esc(b.source), `«${esc(b.orig)}»`], ['Skaidrojums', esc(b.interpretation)], ['Konstatēta', `${when(b.found)} · ${esc(b.foundIn)}`], ['Prioritāte', esc(b.prio)], ['Atbild', esc(b.agent)], ['Labota versijā', esc(b.fixedIn)], ['Aprobācija', esc(b.approbation)], ['Vēsture', esc((b.history || []).join('; '))], ['Dokuments', link(b.link, 'Atvērt')]]))], bugs.length + found.length);
 
   const releases = (data.releases || []).filter((r) => match(r, { agent: r.agent, ver: r.v }));
   fill('releases', releases.map((r) => card(esc(`${r.v} · ${when(r.date)}`), [['Kopsavilkums', esc(r.summary)], ['Izstrādāja', esc(r.agent)], ['GitHub', [r.commit ? link(`${GH}/commit/${r.commit}`, `commit ${r.commit}`) : '', link(r.pr, 'PR')].filter(Boolean).join(' · ')], ['Pārbaudes', esc(r.checks)], ['Vide', esc(r.env)], ['Aprobācija', approbation(r)], ['Aprobācijas uzskaite', record(r.v)], ['Aprobācijas tabula', table(r)], ['Publicēšana', r.published ? 'Programma publiskajā vidē' : 'Nav publiskajā vidē']])));
@@ -228,6 +231,10 @@ const TEST = { passed: 'Izturētas', failed: 'Neizturētas', running: 'Notiek', 
 const NOTES = { id: 'piezimes', t: 'Citas piezīmes' };
 const DRAFTS = 'dryray-aprobacija-melnraksti';
 const docs = {};
+const BUG = { open: 'Atvērts', fixed: 'Tehniski novērsts, gaida tavu pārbaudi', again: 'Parādījās atkārtoti', ok: 'Tu apstiprināji labojumu', invalid: 'Nav kļūda' };
+// Testa vides aprobācijas režīma defekti un agrākie apstiprinājumi; `me` ir īpašnieka tiesības (rakstīt drīkst tikai īpašnieks).
+const saved = { bugs: {}, archive: null };
+let me = { owner: null, ready: true };
 // Nesaglabātais paliek arī pēc datu atjaunošanas un lapas pārlādes.
 const drafts = (() => { try { return JSON.parse(localStorage.getItem(DRAFTS)) || {}; } catch { return {}; } })();
 const stored = () => { try { localStorage.setItem(DRAFTS, JSON.stringify(drafts)); return true; } catch { return false; } };
@@ -252,7 +259,41 @@ const approbation = (r) => { const a = approvalOf(r.v); return a ? esc(`${summar
 const record = (ver) => { const a = approvalOf(ver); return a ? `<a href="#aprobacija" data-ver="${esc(ver)}">${esc(`${a.id}, versija ${ver}`)}</a>` : ''; };
 const table = (r) => { const a = approvalOf(r.v); return link(r.table, 'Atvērt') + (r.table && a && a.tableNote ? ` <small>${esc(a.tableNote)}</small>` : ''); };
 
+// Kopsavilkums pēc tā paša aprēķina kā testa vides panelī (soli.js).
+function soliView() {
+  if (!data.steps) { $('soli').innerHTML = ''; return; }
+  const p = Soli.progress(data, { docs, bugs: saved.bugs, archive: saved.archive }), t = p.total, r = p.req;
+  const line = (n, all) => `<span class="bar"><i style="--c:var(--ok);flex:${n}"></i><i style="flex:${Math.max(all - n, 0)}"></i></span>`;
+  const rows = (list, name) => list.map((m) => `<tr><td>${esc(name(m))}<br><small>${[m.fail && `nedarbojas ${m.fail}`, m.again && `jāpārbauda atkārtoti ${m.again}`, m.later && `atlikti ${m.later}`, m.blocked && `bloķēti ${m.blocked}`].filter(Boolean).join(' · ')}</small></td><td style="width:30%">${line(m.ok, m.total)}</td><td class="n">${m.ok}/${m.total}</td></tr>`).join('');
+  const notes = p.steps.flatMap((s) => s.records.filter((x) => x.from === 'panel' && x.comment).map((x) => ({ s, x }))).sort((a, b) => b.x.at.localeCompare(a.x.at));
+  const open = p.steps.filter((s) => ['none', 'again'].includes(s.state));
+  const sessions = p.versions.flatMap((v) => v.sessions.map((s) => ({ v: v.ver, ...s }))).sort((a, b) => b.last.localeCompare(a.last));
+  const old = saved.archive;
+  $('soli').innerHTML = `<div class="box"><h3>Aprobācijas progress, versija ${esc(p.ver)}</h3>
+   <p><b>${t.ok}/${t.total}</b> aprobācijas soļi un <b>${r.ok}/${r.total}</b> prasības ir tavi apstiprinājumi. Tehniski pārbaudīti (konstatēja programma, nav tavs apstiprinājums): <b>${t.tech}/${t.total}</b>.</p>
+   <p><small>Soļi: šajā versijā apstiprināti ${t.okNow}, agrākās versijās ${t.ok - t.okNow}, nav pārbaudīti ${t.none}, jāpārbauda atkārtoti ${t.again}, nedarbojas ${t.fail}, neskaidri ${t.unclear}, atlikti ${t.later}, bloķēti ${t.blocked}, neattiecas ${t.na} (procentos neskaita). Vēsturē ${p.records.total} rezultāti, no tiem ${p.records.repeats} atkārtoti; ${p.records.noEvidence} soļu apstiprinājumiem nav pierādījumu faila. Defekti: atvērti ${p.bugs.open}, novērsti un gaida pārbaudi ${p.bugs.fixed}, atkārtojušies ${p.bugs.again}, slēgti ${p.bugs.closed}.</small></p>
+   ${fold('s-mod', `Pa moduļiem (${p.modules.length})`, `<table>${rows(p.modules, (m) => m.t)}</table>`)}
+   ${fold('s-phase', `Prasības pa posmiem (${p.phases.length})`, `<table>${rows(p.phases, (m) => `${m.k} · ${m.t}`)}</table>`)}
+   ${fold('s-ver', 'Pa versijām', `<table>${p.versions.map((v) => `<tr><td>${esc(v.ver)}</td><td>pārbaudāmi ${v.listed}</td><td>ieraksti ${v.records}</td><td>darbojas ${v.ok}</td><td>nedarbojas ${v.fail}</td></tr>`).join('')}</table>`)}
+   ${fold('s-open', `Vēl jāpārbauda (${open.length})`, `<ul>${open.map((s) => `<li>${esc(s.id)} · ${esc(s.t)}${s.state === 'again' ? ' <small>(atkārtoti)</small>' : ''}</li>`).join('')}</ul>`)}
+   ${fold('s-notes', `Tavi komentāri (${notes.length})`, `<ul>${notes.map(({ s, x }) => `<li>${esc(s.id)} · ${esc(x.ver)} · ${when(x.at)} · ${RESULT[x.result]}<br>${esc(x.comment)}</li>`).join('')}</ul>`)}
+   ${fold('s-ses', `Aprobācijas sesijas (${sessions.length})`, `<ul>${sessions.map((s) => `<li>${esc(s.v)} · ${when(s.start)} līdz ${when(s.last)} · ${esc(s.dev)} · apstājās pie ${esc(s.step)}${s.end ? '' : ' · nav pabeigta'}</li>`).join('')}</ul>`)}
+   ${old ? fold('s-old', `Agrākie apstiprinājumi no sarunām (${old.prasibas.length} prasības, ${old.soli.length} soļi)`, `<p><small>Pierādījumu failu nav. Tās pašas prasības un soļi augšā ieskaitīti vienreiz.</small></p><ul>${[...old.prasibas, ...old.soli].map((x) => `<li>${esc(x.id)} · ${esc(x.kas)} · ${when(x.datums)} · ${esc(x.versija || 'versija nav zināma')}${x.citats ? `<br>«${esc(x.citats)}»` : ''}<br><small>${esc([x.tverums, x.avots, x.pieradijumi].filter(Boolean).join(' · '))}</small></li>`).join('')}</ul>`) : ''}</div>`;
+}
+function ownerView() {
+  $('owner').innerHTML = me.owner === null ? '' : me.owner ? '<form><span>Saglabāt vari: esi pieslēdzies kā īpašnieks.</span><button data-out>Iziet</button></form>'
+    : me.ready ? '<form><label for="phrase">Lai saglabātu rezultātus, ievadi īpašnieka frāzi:</label><input id="phrase" type="password" autocomplete="current-password" required><button>Ieiet</button><span class="mut" role="status"></span></form>'
+      : '<p>Rezultātus saglabāt vēl nevar: serverī nav iestatīta īpašnieka frāze.</p>';
+}
+$('owner').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const out = !!e.target.querySelector('[data-out]'), said = e.target.querySelector('[role=status]');
+  const r = await fetch(`../aprobacija/${out ? 'iziet' : 'ieeja'}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(out ? {} : { phrase: $('phrase').value }) }).catch(() => ({ status: 0 }));
+  if (r.status === 204) { me.owner = !out; ownerView(); } else if (said) said.textContent = { 403: 'Frāze nav pareiza.', 429: 'Pārāk daudz mēģinājumu. Pamēģini pēc 10 minūtēm.' }[r.status] || 'Neizdevās. Mēģini vēlreiz.';
+});
+
 function approbations() {
+  soliView();
   const list = (data.approvals || []).filter((a) => match(a, { ver: a.ver }));
   const focus = document.activeElement, form = focus && focus.closest && focus.closest('form[data-key]');
   const at = form && { key: form.dataset.key, name: focus.name, from: focus.selectionStart, to: focus.selectionEnd };
@@ -270,6 +311,8 @@ function approbations() {
 }
 
 function markForm(ver, c, n) {
+  // Apraksts ir soļu sarakstā, ja pašam punktam tā nav.
+  c = { ...(data.steps || []).find((s) => s.id === c.id), ...c };
   const address = (f) => `../aprobacija/attels?ver=${ver}&f=${esc(f)}`;
   const pictures = (files = []) => files.map((f) => `<span><a href="${address(f)}" target="_blank"><img src="${address(f)}" alt="Pievienots attēls" loading="lazy"></a><button type="button" data-mark-saved="${address(f)}">Atzīmēt kļūdu</button></span>`).join('');
   const key = `${ver}|${c.id}`, was = savedOf(ver, c) || {}, draft = drafts[key];
@@ -323,9 +366,13 @@ async function api(body, ver) {
 async function marks_load() {
   if (!data) return;
   let changed = false;
+  const other = await fetch('../aprobacija/es', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  if (other && (other.owner !== me.owner || other.ready !== me.ready)) { me = other; ownerView(); }
+  const every = await fetch('../aprobacija/viss', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  if (every && JSON.stringify(saved) !== JSON.stringify({ bugs: every.bugs, archive: every.archive })) { Object.assign(saved, { bugs: every.bugs, archive: every.archive }); changed = true; }
   await Promise.all([...(data.approvals || []), ...((data.notes || []).length ? [{ ver: PZ }] : [])].map(async (a) => {
     let next;
-    try { next = await api(null, a.ver); } catch { if (docs[a.ver]) return; next = { off: true, checks: {} }; }
+    try { next = every && a.ver !== PZ && a.ver !== '0.0.0' ? every.docs[a.ver] || { ver: a.ver, checks: {}, done: '', note: '' } : await api(null, a.ver); } catch { if (docs[a.ver]) return; next = { off: true, checks: {} }; }
     const { said, ...old } = docs[a.ver] || {};
     if (JSON.stringify(old) !== JSON.stringify(next)) { docs[a.ver] = next; changed = true; }
   }));
@@ -368,7 +415,8 @@ $('approve').addEventListener('submit', async (e) => {
       docs[ver].checks[id] = error.current;
       draft.base = error.current.at;
       draft.said = `Šo punktu pa to laiku saglabāja citur: ${RESULT[error.current.result]}, «${error.current.comment}». Tavs ievadītais paliek šeit; spied «Saglabāt» vēlreiz, lai to aizstātu (iepriekšējais paliek vēsturē).`;
-    } else draft.said = 'Neizdevās saglabāt. Ievadītais paliek šeit; mēģini vēlreiz.';
+    } else if (error.status === 403) { me.owner = false; ownerView(); draft.said = 'Nav saglabāts: ievadi īpašnieka frāzi sadaļas augšā un spied vēlreiz. Ievadītais paliek šeit.'; }
+    else draft.said = 'Neizdevās saglabāt. Ievadītais paliek šeit; mēģini vēlreiz.';
   }
   stored();
   sections();
@@ -396,7 +444,7 @@ $('approve').addEventListener('click', async (e) => {
   if (!doc.done && Object.keys(drafts).some((k) => k.startsWith(`${ver}|`))) { said.textContent = 'Vispirms saglabā iesāktās rindas.'; return; }
   const seen = Object.values(doc.checks).map((c) => c.at).sort().pop() || '';
   try { docs[ver] = await api({ ver, done: !doc.done, note: '', decision, seen }); sections(); } catch (error) {
-    if (error.status === 409) { await marks_load(); docs[ver].said = 'Pa to laiku saglabāts kas jauns. Apskati rindas un spied vēlreiz.'; sections(); } else said.textContent = 'Neizdevās saglabāt. Mēģini vēlreiz.';
+    if (error.status === 409) { await marks_load(); docs[ver].said = 'Pa to laiku saglabāts kas jauns. Apskati rindas un spied vēlreiz.'; sections(); } else said.textContent = error.status === 403 ? 'Ievadi īpašnieka frāzi sadaļas augšā.' : 'Neizdevās saglabāt. Mēģini vēlreiz.';
   }
 });
 

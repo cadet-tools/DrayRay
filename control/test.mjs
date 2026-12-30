@@ -114,6 +114,15 @@ assert.strictEqual((await bug({ title: '', op: 'b5' })).status, 400);
 const all = await (await call('/aprobacija/viss')).json();
 assert.deepStrictEqual(Object.keys(all.docs), ['0.74.0', '0.61.0']);
 assert.strictEqual(Object.keys(all.bugs).length, 2);
+// Agrākie apstiprinājumi no sarunām: tikai lasa, no main vai no zara, kurā arhīvs saglabāts.
+assert.strictEqual((await (await call('/aprobacija/viss')).json()).archive, null);
+files.set('aprobacija/agrakie-apstiprinajumi.json?ref=claude/project-thread-2y0p9r', { content: Buffer.from(JSON.stringify({ prasibas: [{ id: 'T-02' }], soli: [] })).toString('base64'), sha: '1' });
+assert.strictEqual((await (await call('/aprobacija/viss')).json()).archive.prasibas[0].id, 'T-02');
+// Aktīvu aprobācijas sesiju pirms izvietošanas atpazīst; pabeigtu un vecu ne.
+const { active } = (await import('../cloudflare/sesija.cjs')).default;
+const at = (min) => new Date(Date.now() - min * 60e3).toISOString();
+assert.deepStrictEqual(active([{ ver: '1', sessions: { a: { last: at(5), end: '' }, b: { last: at(5), end: at(5) }, c: { last: at(90), end: '' } } }]).length, 1);
+
 env.APROBACIJA_TOKEN = '';
 assert.strictEqual((await call('/aprobacija/dati?ver=0.61.0')).status, 503);
 console.log('Aprobācijas saglabāšana: izturēts');

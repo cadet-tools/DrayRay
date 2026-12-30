@@ -47,19 +47,23 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   page.on('request', (r) => { if (/^http/.test(r.url()) && new URL(r.url()).host !== new URL(site).host) problems.push(`cita vietne ${r.url()}`); });
   // Uzreiz pēc izvietošanas Cloudflare brīdi var atbildēt ar divu versiju failiem (testa vidē iepriekšējais ir cits PR).
   // Tāpēc lapu ielādē vēlreiz; kļūda, kas paliek pēc minūtes, ir īsta.
-  let seen, opened;
+  let seen, opened, app;
   for (let i = 0; ; i++) {
     problems.length = 0;
     await page.goto(site);
-    seen = await page.getAttribute('#testBadge', 'data-commit').catch(() => null);
-    opened = await page.waitForSelector('#setup:not(.hidden)', { timeout: 20000 }).then(() => true, () => false);
+    // Programma darbojas aprobācijas režīma rāmī tajā pašā adresē (aprobacija/start.js).
+    app = await page.waitForSelector('#apFrame', { state: 'attached', timeout: 20000 }).then((f) => f.contentFrame(), () => page);
+    opened = await app.waitForSelector('#setup:not(.hidden)', { timeout: 20000 }).then(() => true, () => false);
+    seen = await app.getAttribute('#testBadge', 'data-commit', { timeout: 5000 }).catch(() => null);
     if (opened && !problems.length && (!commit || seen === commit)) break;
     if (i >= 5) break;
     await wait(10000);
   }
   ok('izvietota pareizā versija', !commit || seen === commit, { seen, commit });
   ok('programma atveras', opened, problems);
-  ok('bez imitētās demonstrācijas', !await page.$('.demo-bar'));
+  ok('bez imitētās demonstrācijas', !await app.$('.demo-bar'));
+  // Testa frāze vien nedod tiesības aprobācijas datiem.
+  for (const path of ['viss', 'dati?ver=0.0.0', 'defekti']) { const r = await c.request.get(`${site}aprobacija/${path}`); ok(`aprobācijas dati slēgti bez īpašnieka: ${path}`, [403, 503].includes(r.status()), r.status()); }
   ok('nav kļūdu un citu vietņu', !problems.length, problems);
   await b.close();
   process.exit(bad ? 1 : 0);
