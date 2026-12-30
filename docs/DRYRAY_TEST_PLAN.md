@@ -265,7 +265,7 @@ V0.46.2 pārbaudē izmanto aktuālo versijas atzīmi un M01–M10 precizējumus.
 
 ## Aprobācijas režīms (automātiski, ar imitāciju)
 
-`cd tests/audits && node visi.cjs aprobacijas-rezims aprobacijas-serveris`: slēdzis bez pārlādes, soļi, bezsaiste, konflikti, kļūdas, skati trīs platumos, publiskā būve bez paneļa. Nenosedz: īsts telefons, īsts GitHub.
+`cd tests/audits && node visi.cjs aprobacijas-`: slēdzis bez pārlādes, soļi, bezsaiste, konflikti, kļūdas, skati trīs platumos, publiskā būve bez paneļa. Nenosedz: īsts telefons, īsts GitHub.
 
 ## Vizuālā regresija
 
