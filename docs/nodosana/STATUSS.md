@@ -29,6 +29,6 @@ Nākamajam: **nesāc no sākuma**; turpini nepabeigto no tabulas.
 | Tveršana un ceļvedis | [HANDOFF.md](../HANDOFF.md), divas beigu sadaļas |
 | Studio | [07_studio.md](../uzdevumi/07_studio.md), beigās |
 
-**Pēdējais pabeigtais:** A prioritātes saglabāšana. **Tagad:** `data.json` labojumi paneļa zarā, pārbaude, gala pārskats. **Pārbaudes:** programmas testi šajā uzdevumā nav laisti (maina tikai dokumentus).
+**Pēdējais pabeigtais:** dokumentācija P01–P15 (commit `eb1daf3`); `main` norāde atjaunota (`bb6330f`, tikai dokumenti, `[skip ci]`, CI netika palaists). **Vēl jāizdara:** `data.json` labojumi paneļa zarā (nosūtīts progresa lapas pavedienam, apstiprinājuma vēl nav); P14 neatkarīgā pārbaude; piekļuves un lēmumi no Jāņa. Saites dokumentos pārbaudītas (lokālie faili). **Pārbaudes:** programmas testi šajā uzdevumā nav laisti (maina tikai dokumentus).
 
 [Īpašnieka lēmumi no Claude atmiņas](IPASNIEKA_LEMUMI.md)
