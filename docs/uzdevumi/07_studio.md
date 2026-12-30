@@ -65,3 +65,20 @@ Treniņu „šaut / nešaut” veidotājs un trases no sākotnējā uzdevuma ir 
 | ST13 | Lokāli uzbūvēts; Drive atkarīgs no konta moduļa |
 | ST15 | 8 pozīcijas: scenāriji, vadības lapas un mērķu brīdinājums seko programmas limitam (`MAX_POSITIONS`, `config.js`) |
 | ST16 | 1.–5., 8.–10., 12. un 15. sedz `tests/audits/studio.cjs` ar imitāciju. 6.–7. daļēji (loga iestatījumus Studio vēl nemaina); 11., 13., 14. vēl ar pilno komplektu |
+
+## Nodošana 30.12.2026. (Studio)
+
+Studio kods ir apvienotajā zarā `claude/project-thread-r9jpnf` (0.74.0, testa vidē); turpini no tā. Zarā `claude/project-thread-pm6k14` atšķirīga koda nav. Publiskajā vidē Studio nav.
+
+**Izdarīts:** mērķu sagatavošana un druka (0.60.0), vadības lapas (0.69.0), scenāriju 1. solis (bibliotēka, priekšskatījums, saglabāšana, imports un eksports) un 8 pozīciju limits (testa vidē no 0.71.0). Iepriekš rakstītais „nav testa vidē” pie 1. soļa vairs nav spēkā.
+
+**Zināmas nepilnības (nav labotas):**
+- Scenāriju savietojamība ir novecojusi: kopš 0.72.0 vingrinājumi darbojas arī vadītāja nodarbībā, bet `scenarios/store.js` (`obstacles`, `ready`) tos joprojām rāda tikai individuālajam režīmam, un teksts `sc.why.drill` tā apgalvo. **Šis ir nākamais darbs**, kopā ar `tests/audits/studio.cjs`.
+- Augšējās joslas Studio poga ekrānā ≤1340 px ir paslēpta (citādi josla pārlūza). Jāņa prasība, ka Studio atverams no augšējā paneļa, tur nav izpildīta; vajag kompaktu vietu.
+- Studio nerāda un nemaina pārējos loga iestatījumus (zonas, lāzers u. c.), lai gan Jānis 29.12. minēja, ka tur visu var salabot.
+
+**Nav izdarīts:** ST10 (atvērt scenāriju sagatavošanā), ST02 un ST08 režīma konteksts, ST11 (rezultātos ielikt `scenarioId` un `scenarioRev` caur `session.setup`; lauki rezultātos jau paredzēti), profili, aprīkojuma pārskats, Drive, trases un pasākumi. Secība augstāk.
+
+**Nav pārbaudīts:** druka uz papīra, īsta kamera, vadības lapas telpā, angļu valodas izstaigāšana scenāriju sadaļā, pilnais ST16 (6., 7., 11., 13., 14.).
+
+**Īpašnieka lēmumi:** atsevišķu, tikai sarunā palikušu Studio lēmumu nav; prasības ir [reģistrā](../DRYRAY_PLANS.md) un [pilnajā uzdevumā](07_studio_ST_uzdevums.md).
