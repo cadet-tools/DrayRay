@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T21:20:00Z",
+ "updated": "2026-12-30T21:50:00Z",
  "versions": {
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
@@ -3912,9 +3912,9 @@
    "pr": "",
    "ver": "–",
    "started": "2026-12-30",
-   "last": "2026-12-30T21:20:00Z",
+   "last": "2026-12-30T21:50:00Z",
    "status": "doing",
-   "blockers": "Testa vide un CONTROL aiz frāzes nav apskatīti; gaida lēmumus L16–L19",
+   "blockers": "A01–A06, A08, A09 datos un dokumentos izdarīti (A05 daļēji); gaida lēmumus L16–L19 un testa vides un CONTROL apskati aiz frāzes (P14)",
    "resume": "https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-2y0p9r/docs/nodosana/STATUSS.md",
    "items": []
   },
@@ -5467,7 +5467,7 @@
    "history": [
     "26.12. konstatēta",
     "27.12. labota 0.47.0",
-    "30.12. sasaiste: prasība 03-08; aprobācijas punkts –; commit bf41f31; trūkst: aprobācijas punkts"
+    "30.12. sasaiste: prasība 03-08; aprobācijas punkts –; commit bf41f31; trūkst: konkrēts AP solis"
    ],
    "items": [
     "03-08"
@@ -5477,7 +5477,7 @@
     "bf41f31"
    ],
    "missing": [
-    "aprobācijas punkts"
+    "konkrēts AP solis"
    ]
   },
   {
@@ -5496,7 +5496,7 @@
    "history": [
     "26.12. konstatēta",
     "27.12. labota 0.47.0",
-    "30.12. sasaiste: prasība 03-08; aprobācijas punkts –; commit 8714f5d; trūkst: aprobācijas punkts"
+    "30.12. sasaiste: prasība 03-08; aprobācijas punkts –; commit 8714f5d; trūkst: konkrēts AP solis"
    ],
    "items": [
     "03-08"
@@ -5506,7 +5506,7 @@
     "8714f5d"
    ],
    "missing": [
-    "aprobācijas punkts"
+    "konkrēts AP solis"
    ]
   },
   {
@@ -5525,7 +5525,7 @@
    "history": [
     "26.12. konstatēta",
     "27.12. labota 0.47.0",
-    "30.12. sasaiste: prasība 03-08; aprobācijas punkts –; commit bf41f31; trūkst: aprobācijas punkts"
+    "30.12. sasaiste: prasība 03-08; aprobācijas punkts –; commit bf41f31; trūkst: konkrēts AP solis"
    ],
    "items": [
     "03-08"
@@ -5535,7 +5535,7 @@
     "bf41f31"
    ],
    "missing": [
-    "aprobācijas punkts"
+    "konkrēts AP solis"
    ]
   },
   {
@@ -5554,7 +5554,7 @@
    "history": [
     "26.12. konstatēta",
     "27.12. labota 0.47.0",
-    "30.12. sasaiste: prasība 03-08; aprobācijas punkts –; commit bf41f31; trūkst: aprobācijas punkts"
+    "30.12. sasaiste: prasība 03-08; aprobācijas punkts –; commit bf41f31; trūkst: konkrēts AP solis"
    ],
    "items": [
     "03-08"
@@ -5564,7 +5564,7 @@
     "bf41f31"
    ],
    "missing": [
-    "aprobācijas punkts"
+    "konkrēts AP solis"
    ]
   },
   {
@@ -5583,7 +5583,7 @@
    "history": [
     "26.12. konstatēta",
     "27.12. labota 0.47.0",
-    "30.12. sasaiste: prasība 03-08; aprobācijas punkts –; commit 8714f5d; trūkst: aprobācijas punkts"
+    "30.12. sasaiste: prasība 03-08; aprobācijas punkts –; commit 8714f5d; trūkst: konkrēts AP solis"
    ],
    "items": [
     "03-08"
@@ -5593,7 +5593,7 @@
     "8714f5d"
    ],
    "missing": [
-    "aprobācijas punkts"
+    "konkrēts AP solis"
    ]
   },
   {
@@ -5612,7 +5612,7 @@
    "history": [
     "26.12. konstatēta",
     "27.12. labota 0.47.0",
-    "30.12. sasaiste: prasība 03-08; aprobācijas punkts –; commit 8714f5d; trūkst: aprobācijas punkts"
+    "30.12. sasaiste: prasība 03-08; aprobācijas punkts –; commit 8714f5d; trūkst: konkrēts AP solis"
    ],
    "items": [
     "03-08"
@@ -5622,7 +5622,7 @@
     "8714f5d"
    ],
    "missing": [
-    "aprobācijas punkts"
+    "konkrēts AP solis"
    ]
   },
   {
@@ -5641,7 +5641,7 @@
    "history": [
     "26.12. konstatēta",
     "27.12. labota 0.47.0",
-    "30.12. sasaiste: prasība 03-08; aprobācijas punkts –; commit 8714f5d; trūkst: aprobācijas punkts"
+    "30.12. sasaiste: prasība 03-08; aprobācijas punkts –; commit 8714f5d; trūkst: konkrēts AP solis"
    ],
    "items": [
     "03-08"
@@ -5651,7 +5651,7 @@
     "8714f5d"
    ],
    "missing": [
-    "aprobācijas punkts"
+    "konkrēts AP solis"
    ]
   },
   {
@@ -5670,7 +5670,7 @@
    "history": [
     "26.12. konstatēta",
     "27.12. labota 0.47.0",
-    "30.12. sasaiste: prasība 03-08; aprobācijas punkts –; commit bf41f31; trūkst: aprobācijas punkts"
+    "30.12. sasaiste: prasība 03-08; aprobācijas punkts –; commit bf41f31; trūkst: konkrēts AP solis"
    ],
    "items": [
     "03-08"
@@ -5680,7 +5680,7 @@
     "bf41f31"
    ],
    "missing": [
-    "aprobācijas punkts"
+    "konkrēts AP solis"
    ]
   },
   {
@@ -5699,7 +5699,7 @@
    "history": [
     "26.12. konstatēta",
     "27.12. labota 0.47.0",
-    "30.12. sasaiste: prasība 03-08; aprobācijas punkts –; commit 8714f5d; trūkst: aprobācijas punkts"
+    "30.12. sasaiste: prasība 03-08; aprobācijas punkts –; commit 8714f5d; trūkst: konkrēts AP solis"
    ],
    "items": [
     "03-08"
@@ -5709,7 +5709,7 @@
     "8714f5d"
    ],
    "missing": [
-    "aprobācijas punkts"
+    "konkrēts AP solis"
    ]
   },
   {
@@ -5728,7 +5728,7 @@
    "history": [
     "26.12. konstatēta",
     "27.12. labota 0.47.0",
-    "30.12. sasaiste: prasība 03-08; aprobācijas punkts –; commit 8714f5d; trūkst: aprobācijas punkts"
+    "30.12. sasaiste: prasība 03-08; aprobācijas punkts –; commit 8714f5d; trūkst: konkrēts AP solis"
    ],
    "items": [
     "03-08"
@@ -5738,7 +5738,7 @@
     "8714f5d"
    ],
    "missing": [
-    "aprobācijas punkts"
+    "konkrēts AP solis"
    ]
   },
   {
@@ -5757,7 +5757,7 @@
    "history": [
     "26.12. konstatēta",
     "27.12. labota 0.47.0",
-    "30.12. sasaiste: prasība 03-08; aprobācijas punkts –; commit bf41f31; trūkst: aprobācijas punkts"
+    "30.12. sasaiste: prasība 03-08; aprobācijas punkts –; commit bf41f31; trūkst: konkrēts AP solis"
    ],
    "items": [
     "03-08"
@@ -5767,7 +5767,7 @@
     "bf41f31"
    ],
    "missing": [
-    "aprobācijas punkts"
+    "konkrēts AP solis"
    ]
   },
   {
@@ -5786,7 +5786,7 @@
    "history": [
     "26.12. konstatēta",
     "27.12. labota 0.47.0",
-    "30.12. sasaiste: prasība 03-08; aprobācijas punkts –; commit bf41f31; trūkst: aprobācijas punkts"
+    "30.12. sasaiste: prasība 03-08; aprobācijas punkts –; commit bf41f31; trūkst: konkrēts AP solis"
    ],
    "items": [
     "03-08"
@@ -5796,7 +5796,7 @@
     "bf41f31"
    ],
    "missing": [
-    "aprobācijas punkts"
+    "konkrēts AP solis"
    ]
   },
   {
@@ -5815,7 +5815,7 @@
    "history": [
     "26.12. konstatēta",
     "27.12. labota 0.47.0",
-    "30.12. sasaiste: prasība 03-08; aprobācijas punkts –; commit 8714f5d; trūkst: aprobācijas punkts"
+    "30.12. sasaiste: prasība 03-08; aprobācijas punkts –; commit 8714f5d; trūkst: konkrēts AP solis"
    ],
    "items": [
     "03-08"
@@ -5825,7 +5825,7 @@
     "8714f5d"
    ],
    "missing": [
-    "aprobācijas punkts"
+    "konkrēts AP solis"
    ]
   },
   {
@@ -5844,7 +5844,7 @@
    "history": [
     "26.12. konstatēta",
     "27.12. labota 0.47.0",
-    "30.12. sasaiste: prasība 03-08; aprobācijas punkts –; commit 8714f5d; trūkst: aprobācijas punkts"
+    "30.12. sasaiste: prasība 03-08; aprobācijas punkts –; commit 8714f5d; trūkst: konkrēts AP solis"
    ],
    "items": [
     "03-08"
@@ -5854,7 +5854,7 @@
     "8714f5d"
    ],
    "missing": [
-    "aprobācijas punkts"
+    "konkrēts AP solis"
    ]
   },
   {
@@ -5871,7 +5871,7 @@
    "approbation": "Nav pārbaudīts",
    "link": "https://github.com/cadet-tools/DrayRay/blob/main/docs/DRYRAY_NEATRISINATIE.md",
    "history": [
-    "30.12. sasaiste: prasība 11-03; aprobācijas punkts –; commit –; trūkst: aprobācijas punkts; labojums (plānots 11. posmā)"
+    "30.12. sasaiste: prasība 11-03; aprobācijas punkts –; commit –; trūkst: konkrēts AP solis; labojums (plānots 11. posmā)"
    ],
    "items": [
     "11-03"
@@ -5879,7 +5879,7 @@
    "checks": [],
    "fix": [],
    "missing": [
-    "aprobācijas punkts",
+    "konkrēts AP solis",
     "labojums (plānots 11. posmā)"
    ]
   },
@@ -5897,7 +5897,7 @@
    "approbation": "Nav pārbaudīts",
    "link": "https://github.com/cadet-tools/DrayRay/blob/main/docs/DRYRAY_NEATRISINATIE.md",
    "history": [
-    "30.12. sasaiste: prasība 11-04; aprobācijas punkts –; commit –; trūkst: aprobācijas punkts; labojums (plānots 11. posmā)"
+    "30.12. sasaiste: prasība 11-04; aprobācijas punkts –; commit –; trūkst: konkrēts AP solis; labojums (plānots 11. posmā)"
    ],
    "items": [
     "11-04"
@@ -5905,7 +5905,7 @@
    "checks": [],
    "fix": [],
    "missing": [
-    "aprobācijas punkts",
+    "konkrēts AP solis",
     "labojums (plānots 11. posmā)"
    ]
   },
@@ -5923,7 +5923,7 @@
    "approbation": "Nav pārbaudīts",
    "link": "https://github.com/cadet-tools/DrayRay/blob/main/docs/DRYRAY_NEATRISINATIE.md",
    "history": [
-    "30.12. sasaiste: prasība 11-05; aprobācijas punkts –; commit –; trūkst: aprobācijas punkts; labojums (plānots 11. posmā)"
+    "30.12. sasaiste: prasība 11-05; aprobācijas punkts –; commit –; trūkst: konkrēts AP solis; labojums (plānots 11. posmā)"
    ],
    "items": [
     "11-05"
@@ -5931,7 +5931,7 @@
    "checks": [],
    "fix": [],
    "missing": [
-    "aprobācijas punkts",
+    "konkrēts AP solis",
     "labojums (plānots 11. posmā)"
    ]
   },
@@ -5949,7 +5949,7 @@
    "approbation": "Nav pārbaudīts",
    "link": "https://github.com/cadet-tools/DrayRay/blob/main/docs/DRYRAY_NEATRISINATIE.md",
    "history": [
-    "30.12. sasaiste: prasība 11-02; aprobācijas punkts –; commit 06e2986, be3d204; trūkst: aprobācijas punkts"
+    "30.12. sasaiste: prasība 11-02; aprobācijas punkts –; commit 06e2986, be3d204; trūkst: konkrēts AP solis"
    ],
    "items": [
     "11-02"
@@ -5960,7 +5960,7 @@
     "be3d204"
    ],
    "missing": [
-    "aprobācijas punkts"
+    "konkrēts AP solis"
    ]
   },
   {
@@ -5977,7 +5977,7 @@
    "approbation": "Nav pārbaudīts",
    "link": "https://github.com/cadet-tools/DrayRay/blob/main/docs/DRYRAY_NEATRISINATIE.md",
    "history": [
-    "30.12. sasaiste: prasība 11-06; aprobācijas punkts –; commit –; trūkst: aprobācijas punkts; labojums (plānots 11. posmā)"
+    "30.12. sasaiste: prasība 11-06; aprobācijas punkts –; commit –; trūkst: konkrēts AP solis; labojums (plānots 11. posmā)"
    ],
    "items": [
     "11-06"
@@ -5985,7 +5985,7 @@
    "checks": [],
    "fix": [],
    "missing": [
-    "aprobācijas punkts",
+    "konkrēts AP solis",
     "labojums (plānots 11. posmā)"
    ]
   },
@@ -6003,7 +6003,7 @@
    "approbation": "Nav pārbaudīts",
    "link": "https://github.com/cadet-tools/DrayRay/blob/main/docs/DRYRAY_NEATRISINATIE.md",
    "history": [
-    "30.12. sasaiste: prasība 11-07; aprobācijas punkts –; commit –; trūkst: aprobācijas punkts; labojums (plānots 11. posmā)"
+    "30.12. sasaiste: prasība 11-07; aprobācijas punkts –; commit –; trūkst: konkrēts AP solis; labojums (plānots 11. posmā)"
    ],
    "items": [
     "11-07"
@@ -6011,7 +6011,7 @@
    "checks": [],
    "fix": [],
    "missing": [
-    "aprobācijas punkts",
+    "konkrēts AP solis",
     "labojums (plānots 11. posmā)"
    ]
   },
@@ -6029,7 +6029,7 @@
    "approbation": "Nav pārbaudīts",
    "link": "https://github.com/cadet-tools/DrayRay/blob/main/docs/DRYRAY_NEATRISINATIE.md",
    "history": [
-    "30.12. sasaiste: prasība 11-08; aprobācijas punkts –; commit –; trūkst: aprobācijas punkts; labojums (plānots 11. posmā)"
+    "30.12. sasaiste: prasība 11-08; aprobācijas punkts –; commit –; trūkst: konkrēts AP solis; labojums (plānots 11. posmā)"
    ],
    "items": [
     "11-08"
@@ -6037,7 +6037,7 @@
    "checks": [],
    "fix": [],
    "missing": [
-    "aprobācijas punkts",
+    "konkrēts AP solis",
     "labojums (plānots 11. posmā)"
    ]
   },
@@ -6055,7 +6055,7 @@
    "approbation": "Nav pārbaudīts",
    "link": "https://github.com/cadet-tools/DrayRay/blob/main/docs/DRYRAY_NEATRISINATIE.md",
    "history": [
-    "30.12. sasaiste: prasība 03-01; aprobācijas punkts –; commit d5cd0b4; trūkst: aprobācijas punkts"
+    "30.12. sasaiste: prasība 03-01; aprobācijas punkts –; commit d5cd0b4; trūkst: konkrēts AP solis"
    ],
    "items": [
     "03-01"
@@ -6065,7 +6065,7 @@
     "d5cd0b4"
    ],
    "missing": [
-    "aprobācijas punkts"
+    "konkrēts AP solis"
    ]
   },
   {
@@ -6114,7 +6114,7 @@
    "link": "https://github.com/cadet-tools/DrayRay/blob/main/docs/DRYRAY_NEATRISINATIE.md",
    "history": [
     "0.46.2–0.46.3 labots",
-    "30.12. sasaiste: prasība 02-04; aprobācijas punkts –; commit 2314b49, ae790f5; trūkst: aprobācijas punkts"
+    "30.12. sasaiste: prasība 02-04; aprobācijas punkts –; commit 2314b49, ae790f5; trūkst: konkrēts AP solis"
    ],
    "items": [
     "02-04"
@@ -6125,7 +6125,7 @@
     "ae790f5"
    ],
    "missing": [
-    "aprobācijas punkts"
+    "konkrēts AP solis"
    ]
   },
   {
@@ -7632,7 +7632,8 @@
   "2026-12-30T17:30:00Z#946a15",
   "2026-12-30T17:40:00Z#062851",
   "2026-12-30T17:50:00Z#2a3213",
-  "2026-12-30T21:20:00Z#e8c239"
+  "2026-12-30T21:20:00Z#e8c239",
+  "2026-12-30T21:50:00Z#66d69c"
  ],
  "notes": [
   {
