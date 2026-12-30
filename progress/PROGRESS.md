@@ -6,9 +6,9 @@ Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vid
 
 ## Progress pēc prasību skaita
 
-- Uzbūvēts: 94/129 (73%), kods vai darbs ir gatavs
-- Automātiski pārbaudīts: 86/120 (72%), ar imitētu kameru
-- Testa vidē: 73/111 (66%), ir vai ir bijis testa vidē
+- Uzbūvēts: 94/130 (72%), kods vai darbs ir gatavs
+- Automātiski pārbaudīts: 86/121 (71%), ar imitētu kameru
+- Testa vidē: 73/112 (65%), ir vai ir bijis testa vidē
 - Praktiski aprobēts: 9/119 (8%), Jānis, ar īstām ierīcēm
 - Publicēts: 31/118 (26%), programma izvietota publiskajā vidē
 
@@ -38,6 +38,10 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 - L17 · 2026-12-30 · Vai 1.0 pietiek ar 13. posma uzdevumā rakstīto, bez NA17–NA23? · atbilde: NA17–NA23 paliek pēc 1.0, ja tās nav sākotnējā 13 posmu plāna obligātās prasības. Pārbaudīts pret plānu un 13. posma uzdevumu: nav; obligāts paliek 13-01
 - L18 · 2026-12-30 · Vai pēc 1.0 atstāt citas projektora spēles (05-08) un IP kameras (06-05), bet darbu bez interneta (03-14) iekļaut 1.0? · atbilde: Citas projektora spēles (05-08) un IP kameras (06-05) paliek pēc 1.0. Bezsaistes vietu 1.0 plānā precizēt, nemainot iepriekšējos lēmumus: 03-14 ir 1.0, bet pēc tiešsaistes funkcijām
 - L19 · 2026-12-30 · Kur glabāt neatkarīgu rezerves kopiju abiem repozitorijiem? · atbilde: Jānis glabās kopijas savā datorā vai ārējā diskā pēc sagatavotas kārtības (docs/SAKT_SEIT.md, 8. sadaļa); jaunus maksas pakalpojumus neveido
+- L20 · 2026-12-30 · Kur un kā notiek aprobācija? · atbilde: Esošajā testa vidē, bez jaunas vides vai adreses: slēdzis «Aprobācija» augšējā joslā datorā, planšetē un telefonā, sakļaujams panelis, lietošana un aprobācija vienlaikus. Dati vienā privātajā glabātuvē kopā ar CONTROL; testa frāze viena pati nedod tiesības mainīt rezultātus. Publiskajā vidē slēdža nav (K-19)
+- L21 · 2026-12-30 · Kad un kā apvienot visus izstrādes zarus? · atbilde: Pēc P16–P25 tā ir galvenā prioritāte: pārbaudītais un saderīgais vienā testa versijā, neko nezaudējot un nedublējot. Vēsturiskos zarus nedzēst; jaunam zaram vajag mērķi un integrācijas plānu (K-20)
+- L22 · 2026-12-30 · Vai izstrāde apstājas, kamēr notiek aprobācija? · atbilde: Nē. 13 posmu plānu turpina daļās, kas nav atkarīgas no neatrisinātiem rezultātiem. Rezultāti paliek saistīti ar pārbaudīto versiju; atkārto tikai izmaiņu skartās pārbaudes; aktīvu aprobācijas sesiju atjauninājums nepārtrauc bez brīdinājuma
+- L23 · 2026-12-30 · Kā versijas nonāk publiskajā vidē? · atbilde: Pakāpeniski, esošajā adresē: tikai stabilas, pārbaudītas versijas pēc tava apstiprinājuma un pilnām pārbaudēm. Zīmolu un dizainu nemaina
 
 ## Gaida uz testa vidi
 
@@ -56,8 +60,9 @@ Pašlaik nekas.
 
 ## Paralēlie darbi
 
+- W19 · Zaru konsolidācija vienā testa versijā · Visa gatavā funkcionalitāte vienuviet · posms K · Claude · zars claude/project-thread-r9jpnf · https://github.com/cadet-tools/DrayRay/pull/34 · versija – · sākts – · pēdējā darbība 2026-12-30 · Gaida izstrādi · Sāk pēc W18 (P16–P25). Zaru karte un secība sagatavota · jāturpina no: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-bpo023/docs/nodosana/ZARI.md
 - W18 · Integrētais aprobācijas režīms (P16–P25) · Aprobēt pa soļiem pašā testa vidē · posms K · Claude · zars claude/project-thread-fyarxz · versija – · sākts 2026-12-30 · pēdējā darbība 2026-12-30 · Izstrādē · Gaida vērtējumu par maketu · jāturpina no: docs/makets/aprobacijas-rezims/README.md: makets un inventārs gatavi; pēc īpašnieka vārda būvē paneli
-- W17 · Pārņemšanas pārbaude P14 un audita nepilnības A01–A09 · Jebkurš autorizēts izstrādātājs var turpināt bez iepriekšējām sarunām · posms K · Claude · zars claude/project-thread-bpo023 · versija – · sākts 2026-12-30 · pēdējā darbība 2026-12-30T21:50:01Z · Izstrādē · A01–A09 izdarīti; 23 defektu saites ar aprobācijas soļiem turpina W18. P14: testa vide un CONTROL aiz frāzes nav apskatīti · jāturpina no: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-bpo023/docs/nodosana/STATUSS.md
+- W17 · Pārņemšanas pārbaude P14 un audits A01–A13, A18, A19 · Jebkurš autorizēts izstrādātājs var turpināt bez iepriekšējām sarunām · posms K · Claude · zars claude/project-thread-bpo023 · versija – · sākts 2026-12-30 · pēdējā darbība 2026-12-30 · Izstrādē · P14: programmas testa vides skats aiz frāzes vēl nav apskatīts; vajag vienu Jāņa darbību (STATUSS, A12) · jāturpina no: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-bpo023/docs/nodosana/STATUSS.md
 - W16 · Projekta saglabāšana un nodošana · Lai darbu var turpināt cits konts vai aģents · posms K · Claude · zars claude/project-thread-bpo023 · versija – · sākts 2026-12-29 · pēdējā darbība 2026-12-30T21:20:00Z · Gaida Jāņa aprobāciju · P01–P13 un P15 izdarīti; P14 turpinās darbā W17 · jāturpina no: Zaru karte: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-bpo023/docs/nodosana/ZARI.md · funkciju reģistrs: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-bpo023/docs/nodosana/FUNKCIJU_REGISTRS.md · 1.0 apjoms: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-bpo023/docs/nodosana/PLANS_1_0.md · aprobācijas plāns: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-bpo023/docs/nodosana/APROBACIJAS_PLANS.md
 - W15 · Vingrinājumi vadītāja nodarbībā · Vingrinājumi, dueļi un spēles nodarbībā · posms 05 · Claude · zars claude/project-thread-km70vw · https://github.com/cadet-tools/DrayRay/pull/34 · versija 0.72.0 · sākts 2026-12-29 · pēdējā darbība 2026-12-29T17:29:00Z · Gaida Jāņa aprobāciju · Gaida tavu pārbaudi
 - W14 · Ceļvedis · Lietotājs aptver visu funkcionalitāti · posms 07 · Claude · zars claude/project-thread-9p6pwo · https://github.com/cadet-tools/DrayRay/pull/34 · versija 0.74.0 · sākts 2026-12-29 · pēdējā darbība 2026-12-29T20:57:00Z · Gaida Jāņa aprobāciju · Gaida tavu pārbaudi
@@ -577,6 +582,8 @@ Pašlaik nekas.
 - PZ-221 · 12-29 · Darba kārtība un projekta noteikumi · Sakārtot visu dokumentāciju, lai jebkurš AI var turpināt · izdarīts · docs/SAKT_SEIT.md zarā claude/project-thread-bpo023 un main
 - PZ-222 · 12-30 · Darba kārtība un projekta noteikumi · Pilnīga projekta saglabāšana, lai to var pārņemt jebkurš īpašnieka autorizēts AI, konts vai cilvēks, arī iepriekšējais pēc atgriešanās (zari, funkciju un prasību reģistri, aprobācijas plāns; viena uzskaite). P16–P25 aprobācijas režīmu vēl nesākt; Outland ir tikai pašlaik paredzētais nākamais izstrādātājs · vēl nav izdarīts · Dokumentācija un reģistri zarā bpo023; neatkarīgā pārbaude P14 notiek zarā 2y0p9r (docs/nodosana/STATUSS.md)
 - PZ-223 · 12-30 · Darba kārtība un projekta noteikumi · Pārņemšanas pārbaude P14, audita nepilnības A01–A09 un pēc tam integrētais aprobācijas režīms P16–P25 testa vidē · vēl nav izdarīts · P14 un A01–A09: docs/nodosana/STATUSS.md; P16–P25 nav sākts
+- PZ-224 · 12-30 · Darba kārtība un projekta noteikumi · Integrētā aprobācija un izstrādes konsolidācija: viena testa vide, slēdzis augšējā joslā, vienota datu uzskaite, zaru apvienošana pēc P16–P25, izstrāde paralēli aprobācijai, pakāpeniska publicēšana · vēl nav izdarīts · Lēmumi L20–L23; darbi K-19 un K-20
+- PZ-225 · 12-30 · Darba kārtība un projekta noteikumi · Neatkarīgā audita papildinājums A10–A19 · vēl nav izdarīts · docs/nodosana/STATUSS.md zarā bpo023
 
 ## Kļūdas
 
@@ -610,13 +617,14 @@ Pašlaik nekas.
 
 ## Tagad notiek
 
-- Pārņemšanas pārbaude P14 un audita nepilnības A01–A09
+- Audita papildinājums A10–A19
 - 0.74.0 ir testa vidē un gaida tavu pārbaudi.
 
 ## Nākamais
 
 - Integrētais aprobācijas režīms P16–P25: vispirms makets
-- Tava pārbaude testa vidē
+- Visu zaru konsolidācija vienā testa versijā (pēc P16–P25)
+- Tava praktiskā aprobācija vienotajā testa versijā
 - Trāpījumu glabāšana telefonā, līdz dators apstiprina
 - Darbs bez interneta
 
@@ -804,6 +812,7 @@ Pašlaik nekas.
 - K-17 [Gaida Jāņa aprobāciju] DRYRAY CONTROL aprobācijā pievienot bildes un uz tām norādīt kļūdas · Claude · CONTROL 1.3.0 · 2026-12-29 · Bultiņa, rāmis, aplis, teksts; gaida tavu pārbaudi · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: neattiecas; Praktiski aprobēts: nē; Publicēts: neattiecas
 - K-18 [Gaida Jāņa aprobāciju] DRYRAY CONTROL aprobācijā sadaļa «Piezīmes no Claude saziņas»: visas sarunā teiktās piezīmes ar stāvokli un atzīmēšanu · Claude · CONTROL 1.4.0 · 12-29 · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - K-19 [Izstrādē] Integrētais aprobācijas režīms testa vidē (P16–P25): slēdzis, ceļvedis pa soļiem, notikumu un kļūdu fiksēšana, komentāri, progress, sinhronizācija ar CONTROL, vēsture · Claude · 12-30 · 30.12.: makets datorā un telefonā; 23 defektiem izveidoti soļi AP-84–AP-106. Kods vēl nav rakstīts · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- K-20 [Gaida izstrādi] Visu izstrādes zaru konsolidācija vienā testa versijā · Claude · 12-30 · Pēc P16–P25 (L21). Secība un šķēršļi: «Paralēlie darbi», «Zari un integrācija». Praktiski aprobē pašas funkcijas, nevis apvienošanu · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: neattiecas; Publicēts: neattiecas
 
 ## NA · Nākotnes priekšlikumi: izstrāde nav apstiprināta
 
@@ -887,11 +896,11 @@ Pašlaik nekas.
 - 0.38.0 · 2026-12-25 · Rezultātu ekrāns atsevišķā logā (otram monitoram vai projektoram): vietas pēc punktiem un desmitniekiem, sērijas, pozīcijas, rinda un izsaukums uz pozīciju. LV un EN. · Claude · commit 24b5ab9 · pārbaudes: Nav pierakstīts atsevišķi · Iekļauta publiskajā 0.49.3 · aprobācija: Nav pierakstīta · publicēta
 - 0.37.1 · 2026-12-25 · Dalībnieka telefona vēsturē vairs nepazūd sērija, kurai visi šāvienu skaitļi sakrīt ar iepriekšējo. · Claude · commit 2a46f16 · pārbaudes: Nav pierakstīts atsevišķi · Iekļauta publiskajā 0.49.3 · aprobācija: Nav pierakstīta · publicēta
 - 0.37.0 · 2026-12-25 · Īsais 6 zīmju kods (`#/kods`), ja telefona kamera nevar noskenēt QR. Kods mainās apmēram ik pēc 9 minūtēm; starpnieka kods (`Code.gs`) nav jāmaina. · Claude · commit 421ea78 · pārbaudes: Nav pierakstīts atsevišķi · Iekļauta publiskajā 0.49.3 · aprobācija: Nav pierakstīta · publicēta
-- 0.36.0 · 2026-12-25 · Mērķu bibliotēka (Izvēlne → Mērķu bibliotēka): gredzenu mērķis, pieci silueti (tostarp ķīlnieks), desmit apļi, sektoru mērķis, figūras un cipari un vadības lapa. Visi ar DRYRAY logo, komplektā 1–4 lapas ar saviem stūra kodiem, ar ieteikumu vingrinājumam. · Claude · commit 124cfcc · pārbaudes: Nav pierakstīts atsevišķi · Iekļauta publiskajā 0.49.3 · aprobācija: Nav pierakstīta · publicēta
-- 0.35.0 · 2026-12-25 · Taktiskie: nosauktā vieta, atmiņa, laika norma, seši ātri, šāviena pulkstenis. Precizitāte: bez kļūdas. Spēles: pulkstenis, 101 un 101 duelis. Filtrs „Spēles”. · Claude · pārbaudes: Nav pierakstīts atsevišķi · Iekļauta publiskajā 0.49.3 · aprobācija: Nav pierakstīta · publicēta
+- 0.36.0 · 2026-12-25 · Mērķu bibliotēka (Izvēlne → Mērķu bibliotēka): gredzenu mērķis, pieci silueti (tostarp ķīlnieks), desmit apļi, sektoru mērķis, figūras un cipari un vadības lapa. Visi ar DRYRAY logo, komplektā 1–4 lapas ar saviem stūra kodiem, ar ieteikumu vingrinājumam. · Claude · commit 124cfcc · pārbaudes: Nav pierakstīts atsevišķi · Testa vidē iekļauta 0.74.0; publiskajā nav · aprobācija: Nav pierakstīta · nav publicēta
+- 0.35.0 · 2026-12-25 · Taktiskie: nosauktā vieta, atmiņa, laika norma, seši ātri, šāviena pulkstenis. Precizitāte: bez kļūdas. Spēles: pulkstenis, 101 un 101 duelis. Filtrs „Spēles”. · Claude · commit e7888bd · pārbaudes: Nav pierakstīts atsevišķi · Testa vidē iekļauta 0.74.0; publiskajā nav · aprobācija: Nav pierakstīta · nav publicēta
 - 0.33.1 · 2026-12-25 · Kājene ir viena tieva josla: pa kreisi izstrādātājs CADET.LV (saite uz e-pastu), pa labi DRYRAY ar versiju, viens paziņojums, ka rīks ir izstrādē, un privātuma politika; telefonā divas rindas. Autora vārda programmā vairs nav. · Claude · commit 84b2fd3 · pārbaudes: Nav pierakstīts atsevišķi · Iekļauta publiskajā 0.49.3 · aprobācija: Nav pierakstīta · publicēta
-- 0.33.0 · 2026-12-25 · Nodarbības gaita pārbūvēta pēc Jāņa apraksta: vadītājs uzņem dalībnieku, telefonā drošības noteikumi, pozīciju rinda (nākamais, ej uz pozīciju, esmu pozīcijā, atstāj pozīciju), atļauja pozīcijā (ieslēdzama), piegājieni un sērijas, „Izlaist” un „Izslēgt”, rinda… · Claude · commit 1106fd7 · https://github.com/cadet-tools/DrayRay/pull/27 · pārbaudes: Nav pierakstīts atsevišķi · Iekļauta publiskajā 0.49.3 · aprobācija: Nav pierakstīta · publicēta
-- 0.32.0 · 2026-12-25 · Slēdzis „Tvert ap mērķi” (Tvert / Netvert) treniņa sākumā un iestatījumos (Sērija). Ieslēgts: ieskaita garāmšāvienus visā kameras redzamajā laukumā (0 punktu), kameras skats rāda visu kadru, digitālais mērķis attālinās, lai tālus trāpījumus redzētu. Pēc noklus… · Claude · commit d9f7a93 · https://github.com/cadet-tools/DrayRay/pull/29 · pārbaudes: Nav pierakstīts atsevišķi · Iekļauta publiskajā 0.49.3 · aprobācija: Nav pierakstīta · publicēta
+- 0.33.0 · 2026-12-25 · Nodarbības gaita pārbūvēta pēc Jāņa apraksta: vadītājs uzņem dalībnieku, telefonā drošības noteikumi, pozīciju rinda (nākamais, ej uz pozīciju, esmu pozīcijā, atstāj pozīciju), atļauja pozīcijā (ieslēdzama), piegājieni un sērijas, „Izlaist” un „Izslēgt”, rinda… · Claude · commit d685d49 · https://github.com/cadet-tools/DrayRay/pull/27 · pārbaudes: Nav pierakstīts atsevišķi · Iekļauta publiskajā 0.49.3 · aprobācija: Nav pierakstīta · publicēta
+- 0.32.0 · 2026-12-25 · Slēdzis „Tvert ap mērķi” (Tvert / Netvert) treniņa sākumā un iestatījumos (Sērija). Ieslēgts: ieskaita garāmšāvienus visā kameras redzamajā laukumā (0 punktu), kameras skats rāda visu kadru, digitālais mērķis attālinās, lai tālus trāpījumus redzētu. Pēc noklus… · Claude · commit 7326427 · https://github.com/cadet-tools/DrayRay/pull/29 · pārbaudes: Nav pierakstīts atsevišķi · Testa vidē iekļauta 0.74.0; publiskajā nav · aprobācija: Nav pierakstīta · nav publicēta
 - 0.31.2 · 2026-12-25 · Reģistrētiem dalībniekiem vadītājs vārdus neraksta: dalībniekus pieņem, un programma izlozē maiņas un pozīcijas. Telefons rāda maiņu, pozīciju, maiņas pirms sevis un „Ej uz pozīciju”; pēc savas maiņas paliek rezultāts. · Claude · commit 451ed6c · pārbaudes: Nav pierakstīts atsevišķi · Iekļauta publiskajā 0.49.3 · aprobācija: Nav pierakstīta · publicēta
 - 0.31.1 · 2026-12-25 · Anketā bez iestatīšanas ir lauks „Klase / kurss”; vadītājs to var mainīt vai izņemt un pierakstīt grupas nosaukumu, ko dalībnieks redz anketā. · Claude · commit 68c0b3b · pārbaudes: Nav pierakstīts atsevišķi · Iekļauta publiskajā 0.49.3 · aprobācija: Nav pierakstīta · publicēta
 - 0.31.0 · 2026-12-25 · Nodarbības gaita dalībnieka telefonā: anketa, gaidīšana, klātbūtnes apstiprinājums, vadītāja apstiprinājums, piešķirtā vieta ar animāciju, sērijas pārskats un noslēgums; nodarbības ilgums un savienojuma statuss. Telefons atceras pieteikumu un savienojas no jau… · Claude · commit 75b4cc4 · pārbaudes: Nav pierakstīts atsevišķi · Iekļauta publiskajā 0.49.3 · aprobācija: Nav pierakstīta · publicēta
@@ -939,8 +948,113 @@ Pašlaik nekas.
 - 0.13.0 · 2026-12-22 · atjaunosana-v0.13.0 · 8679b2c · Sākotnējā sakārtotā pamatversija · apstiprināts: Tu apstiprināji kā pamatu · https://github.com/cadet-tools/DrayRay/tree/atjaunosana-v0.13.0
 - D3 · 2026-12-22 · audits-sakumstavoklis-2026-12-22 · 06afeb9 · Neskarts sākotnējais stāvoklis · apstiprināts: Pamats apstiprināts · https://github.com/cadet-tools/DrayRay/tree/audits-sakumstavoklis-2026-12-22
 
+## Integrācija: nākamā vienotā testa versija
+
+- Statuss: Vēl nav sākta. Sāk pēc P16–P25 pabeigšanas (Jāņa lēmums 30.12.). Tagad testa vidē ir 0.74.0; jaunās versijas numuru piešķir integrējot
+- Secība 1: bpo023 (dokumentācija un reģistri) testa zarā r9jpnf: izmēģinājumā konfliktu nav
+- Secība 2: fyarxz (aprobācijas režīms P16–P25), kad tas ir pabeigts; 30.12. stāvoklī konfliktu nav
+- Secība 3: v2vjrk jaunākais CONTROL kods un dati, lai testa zarā nav vecākas kopijas
+- Secība 4: Pilnās automātiskās pārbaudes apvienotajai versijai
+- Secība 5: Pēc Jāņa vārda izvieto esošajā testa vidē; sākas praktiskā aprobācija
+- Secība 6: Pēc tam atsevišķi: mwjxn4-03f (darbs bez interneta), pārnesot uz jauno kodu, pēc tiešsaistes daļas aprobācijas
+- Secība 7: Apstiprinātās daļas uz publisko vidi (main) pēc Jāņa vārda un pilnām pārbaudēm; pirms tam atjaunošanas punkts
+- Šķērslis: P16–P25 vēl izstrādē
+- Šķērslis: Testa vide ir viena: katrs push zarā r9jpnf vai PR to pārraksta, tāpēc vajag Jāņa piekrišanu
+- Šķērslis: 0.50.0–0.74.0 pārbaudīts galvenokārt ar imitāciju; publicēšanai vajag praktisko aprobāciju
+- Šķērslis: mwjxn4-03f konfliktē ar testa zaru 14 failos
+- PR 28: Tvert ap mērķi (my8vgu). Viss zars jau ir testa versijā; pret main ir konflikti. Neapvienot; paliek atvērts līdz Jāņa lēmumam
+- PR 29: Vingrinājumi un dueļi (b66q7r). Viss zars jau ir testa versijā, vēlāk pārveidots; pret main ir konflikti. Neapvienot; paliek atvērts līdz Jāņa lēmumam
+- PR 34: Vienotā testa versija (r9jpnf), melnraksts. Aktuāls; ar main konfliktu nav. Nosaukumā vēl 0.61.0, faktiski 0.74.0. Apvieno tikai pēc aprobācijas un Jāņa vārda
+- PR 40: Vairākas kameras vadītājam (km70vw uz 7yngji). Kods jau ir testa versijā; atšķiras tikai dokumenti, un tie ir bpo023. Neapvienot; paliek atvērts līdz Jāņa lēmumam
+
+## Zari: Aktīvie izstrādes zari
+
+- claude/project-thread-fyarxz · de0c6d3 · 2026-12-30 · Integrētais aprobācijas režīms P16–P25 · izstrādē; satur arī bpo023
+- claude/project-thread-v2vjrk · ad2c18b · 2026-12-30 · DRYRAY CONTROL kods un data.json · vienīgā CONTROL vieta; izvieto atsevišķi no programmas
+- main · bb6330f · 2026-12-30 · Publiskā programma 0.49.3 un sākumpunkts · push publicē (izņemot [skip ci]); divi jaunākie commit ir tikai dokumenti
+- claude/project-thread-r9jpnf · 45c9ffa · 2026-12-30 · Apvienotā testa versija 0.74.0, jaunākais programmas kods · PR 34 atvērts (melnraksts) · push pārraksta testa vidi; visu integrē šeit
+
+## Zari: Gaida integrāciju
+
+- claude/project-thread-bpo023 · 5374e8b · 2026-12-30 · Spēkā esošā dokumentācija un reģistri · testa zarā iekļaujams bez konfliktiem (izmēģināts 30.12.); programmas kodu nemaina
+
+## Zari: Nepabeigtie darbi
+
+- claude/project-thread-mwjxn4-03f · f7d3bbb · 2026-12-25 · Darbs bez interneta, QR abos virzienos (03-14) · 2 commit, 0.32.0; pret testa zaru konflikti 14 failos, tāpēc jāpārnes uz jauno kodu; pēc tiešsaistes funkcijām (L18)
+
+## Zari: Jau integrētie
+
+- claude/project-thread-2y0p9r · 5374e8b · 2026-12-30 · P14 un auditu darba zars · saturs iekļauts bpo023; atkārtoti neapvieno
+- claude/project-thread-b66q7r-taktiskie · a549e22 · 2026-12-30 · Vingrinājumi, dueļi, mērķu bibliotēka · kods ir testa versijā; vēlākās dokumentu piezīmes ir bpo023
+- claude/project-thread-pm6k14 · 4253f9b · 2026-12-30 · Studio · kods ir testa versijā; vēlākās dokumentu piezīmes ir bpo023
+- claude/project-thread-7yngji · b9b0ee3 · 2026-12-30 · Vairākas kameras (individuāli) · PR 39 apvienots r9jpnf; 40 mērķē šeit · kods ir testa versijā; vēlākās dokumentu piezīmes ir bpo023
+- claude/project-thread-9p6pwo · ab9d354 · 2026-12-30 · Ceļvedis · kods ir testa versijā; vēlākās dokumentu piezīmes ir bpo023
+- claude/project-thread-km70vw · def0038 · 2026-12-29 · Vairākas kameras vadītājam, F01–F10, 8 pozīcijas · PR 40 atvērts · kods ir testa versijā; vēlākās dokumentu piezīmes ir bpo023
+- claude/project-thread-2h2h62 · 91dd159 · 2026-12-29 · Dokumentācija, prasību reģistrs, NA01–NA27 · PR 30, 31, 35–37 apvienoti · kods ir testa versijā; vēlākās dokumentu piezīmes ir bpo023
+- claude/project-thread-rw393s · 65233e7 · 2026-12-28 · Projektora mērķis · ir testa versijā, publiskajā vēl nav
+- claude/project-thread-x3bogc · 5d1485d · 2026-12-28 · „?” skaidrojumi · ir testa versijā, publiskajā vēl nav
+- claude/project-thread-fc50hr · 3a262e4 · 2026-12-28 · Publiskā vide ar īstu kameru · PR 38 apvienots · ir publiskajā versijā un testa versijā
+- codex/dizaina-audits · a96acd1 · 2026-12-28 · Codex dizaina audits un apmācība · PR 33 apvienots · ir publiskajā versijā un testa versijā
+- claude/project-thread-ti74ua · 8366762 · 2026-12-26 · Nodošana Codex · ir publiskajā versijā un testa versijā
+- claude/project-thread-pu8wpf · 759bc00 · 2026-12-26 · 03. posma aprobācijas labojumi · PR 32 apvienots · ir publiskajā versijā un testa versijā
+- claude/project-thread-cjo14q · 0c768f7 · 2026-12-25 · Stāvokļa audits un inventarizācija · ir publiskajā versijā un testa versijā
+- claude/project-thread-b34ioo · 39dbb67 · 2026-12-25 · Apmācība un kļūdu analīze · ir publiskajā versijā un testa versijā
+- claude/project-thread-mwjxn4-042 · 1ec8937 · 2026-12-25 · Rezultātu ekrāna apvienošana 0.41.2 · ir publiskajā versijā un testa versijā
+- claude/project-thread-t0q3hg · a2ae525 · 2026-12-25 · Izstrādātāja režīms · ir publiskajā versijā un testa versijā
+- claude/project-thread-vyezub · eb817fd · 2026-12-25 · Rezultātu un rindas ekrāns · ir publiskajā versijā un testa versijā
+- claude/project-thread-mwjxn4-031 · 67b6323 · 2026-12-25 · Nodarbības gaita 0.33.0–0.40.0 · PR 27 aizvērts · ir publiskajā versijā un testa versijā
+- claude/project-thread-tgba6a · 79af516 · 2026-12-25 · Kājene un informācijas lapas · ir publiskajā versijā un testa versijā
+- claude/project-thread-daaeic · 124cfcc · 2026-12-25 · Drukājamu mērķu bibliotēka · ir testa versijā, publiskajā vēl nav
+- claude/project-thread-b66q7r · ebb13b5 · 2026-12-25 · Vingrinājumi (pirmā versija) · PR 29 atvērts (konflikti) · ir testa versijā, publiskajā vēl nav
+- claude/project-thread-my8vgu · 0560511 · 2026-12-25 · Trāpījumi ap mērķi (pirmā versija) · PR 28 atvērts · ir testa versijā, publiskajā vēl nav
+- claude/project-thread-mwjxn4-030 · 7933a86 · 2026-12-25 · Dalībnieka telefona pārskats 0.30.0 · PR 26 aizvērts · ir publiskajā versijā un testa versijā
+- claude/project-thread-mwjxn4-03e · 76edb9f · 2026-12-25 · Dalībnieku QR pieteikšanās 0.29.0 · PR 25 apvienots · ir publiskajā versijā un testa versijā
+- claude/project-thread-mwjxn4-03d · e39d459 · 2026-12-25 · Dalībnieka telefons 0.28.0 · PR 24 apvienots · ir publiskajā versijā un testa versijā
+- claude/project-thread-mwjxn4-03c2 · 9a07382 · 2026-12-24 · Telefons kā kamera 0.27.0 · PR 23 apvienots · ir publiskajā versijā un testa versijā
+- claude/project-thread-mwjxn4-03c · 0e675ea · 2026-12-24 · Telefona pievienošana ar QR 0.26.0 · PR 22 apvienots · ir publiskajā versijā un testa versijā
+- claude/project-thread-mwjxn4-03b · 204aa92 · 2026-12-24 · Starpnieks 0.25.0 · PR 20 apvienots · ir publiskajā versijā un testa versijā
+- claude/project-thread-l6wdwf-vesture · b2e7521 · 2026-12-24 · Vēsture un CSV 0.24.1 · PR 21 apvienots · ir publiskajā versijā un testa versijā
+- claude/project-thread-mwjxn4 · 8e87b83 · 2026-12-24 · Savienojuma slānis 0.24.0 · PR 19 apvienots · ir publiskajā versijā un testa versijā
+- claude/project-thread-l6wdwf · e52cb99 · 2026-12-24 · Kameras skats, „vadītājs” · PR 15, 18 apvienoti · ir publiskajā versijā un testa versijā
+- claude/project-thread-l6wdwf-uztversana · 80f2ca5 · 2026-12-24 · Uztveršana un telefons 0.23.1 · PR 16 apvienots · ir publiskajā versijā un testa versijā
+- claude/project-thread-sdfj12 · 40a1797 · 2026-12-23 · Cloudflare vides · PR 13, 17 apvienoti · ir publiskajā versijā un testa versijā
+- claude/project-thread-pcblhb · ce00593 · 2026-12-23 · Konta un datu pamati 0.21.0 · PR 14 apvienots · ir publiskajā versijā un testa versijā
+- claude/project-thread-nlpv1m · b5ef5fa · 2026-12-23 · Saskarnes atšķirības · PR 12 apvienots · ir publiskajā versijā un testa versijā
+- claude/project-thread-ojz0ql · 499aa55 · 2026-12-23 · Jaunā saskarne 0.20.x · PR 10, 11 apvienoti · ir publiskajā versijā un testa versijā
+- claude/project-thread-s3op4h · 795c7ae · 2026-12-23 · Uztveršanas dzinējs atsevišķi 0.19.0 · PR 9 apvienots · ir publiskajā versijā un testa versijā
+- claude/project-thread-3ri9vs · 2bdded8 · 2026-12-23 · Produkta platforma 0.18.0 · PR 7, 8 apvienoti · ir publiskajā versijā un testa versijā
+- claude/project-thread-55awcy · 240e7fb · 2026-12-23 · 0.14.0–0.17.0 · PR 1–6 apvienoti · ir publiskajā versijā un testa versijā
+
+## Zari: Vēsturiskie un aizstātie
+
+- codex/v0461-testi · c6a1d46 · 2026-12-26 · Codex izolēta 0.46.1 pārbaužu kopija · aizstāta ar 0.46.3; neņem
+- claude/project-thread-mwjxn4-041 · 8515efa · 2026-12-25 · Savs nodarbības laika skaitītājs · Jānis lika noņemt; tests nav izturēts; neņem
+
+## Zari: Atjaunošanas punkti
+
+- atjaunosana-v0.69.0 · 86d4435 · 2026-12-29 · Testa versija ar vadības lapām · nedzēst
+- atjaunosana-control-v1.0.0 · 1cdba6f · 2026-12-28 · Pirms CONTROL 1.1.0 · nedzēst
+- atjaunosana-progresa-lapa-v2 · 0bc0d00 · 2026-12-28 · Pirms CONTROL · nedzēst
+- atjaunosana-progresa-lapa-v1 · 45b9f28 · 2026-12-28 · Pirms projekta vadības centra · nedzēst
+- atjaunosana-v0.49.2 · 200630f · 2026-12-28 · Publiskā 0.49.2 (pirms īstās kameras 0.49.3) · nedzēst
+- atjaunosana-v0.46.3 · ae790f5 · 2026-12-27 · Codex apstiprinātais dizains · nedzēst
+- atjaunosana-v0.46.0 · 27f38f2 · 2026-12-26 · Codex audita versija · nedzēst
+- atjaunosana-v0.45.0 · 759bc00 · 2026-12-26 · Pirms Codex audita · nedzēst
+- atjaunosana-v0.28.0 · d6b5bc4 · 2026-12-25 · Publiskā pirms 0.49.2 · nedzēst
+- atjaunosana-v0.13.0 · 8679b2c · 2026-12-22 · Pirms saskarnes maiņas · nedzēst
+- audits-sakumstavoklis-2026-12-22 · 06afeb9 · 2026-12-22 · Neskarta sākotnējā versija D3 · nedzēst
+
+## Rezerves kopija
+
+- Instrukcija: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-bpo023/docs/SAKT_SEIT.md#rezerves-kopijas
+- Pēdējā pārbaudītā kopija: 30.12.2026., tikai izmēģinājuma kopija izstrādes vidē; tā nav saglabāta
+- Atjaunošanas pārbaude: Izturēta 30.12. lokāli: abi repozitoriji atjaunoti no kopijas, visi zari sakrita. Windows datorā un uz jaunu GitHub repozitoriju nav izmēģināta
+- Īpašnieka kopija: Vēl nav apstiprināta
+- Īpašniekam jāizdara: Izveidot pirmo kopiju pēc instrukcijas un apstiprināt, ka trīs faili ir datorā vai ārējā diskā
+
 ## Kas noticis
 
+- 2026-12-30: Audits A10–A13, A18, A19: lēmumi L20–L23, zaru karte un integrācijas secība panelī, rezerves kopijas stāvoklis; atrasts 0.35.0 commit; 0.32.0, 0.35.0 un 0.36.0 izlabotas uz «nav publicēta»
 - 2026-12-30: P16–P25: aprobācijas režīma makets un 23 jauni aprobācijas soļi AP-84–AP-106 defektiem, kuriem to nebija
 - 2026-12-30: Jānis atbildēja uz L16–L19 (1.0 apjoms, rezerves kopija); dokumentu zars bpo023 atjaunots
 - 2026-12-30: Pārņemšanas pārbaude P14 un audits A01–A09: AP-12 dubultais ID atdalīts kā AP-83, 0.73.0 punkti slēgti kā neattiecināmi, 27 defektiem pievienotas saites, 15 versijām izlabots commit, pievienoti lēmumi L16–L19 un prasība K-19

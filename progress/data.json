@@ -10,7 +10,7 @@
   "deploying": []
  },
  "now": [
-  "Pārņemšanas pārbaude P14 un audita nepilnības A01–A09",
+  "Audita papildinājums A10–A19",
   "0.74.0 ir testa vidē un gaida tavu pārbaudi."
  ],
  "ask": [
@@ -20,7 +20,8 @@
  ],
  "next": [
   "Integrētais aprobācijas režīms P16–P25: vispirms makets",
-  "Tava pārbaude testa vidē",
+  "Visu zaru konsolidācija vienā testa versijā (pēc P16–P25)",
+  "Tava praktiskā aprobācija vienotajā testa versijā",
   "Trāpījumu glabāšana telefonā, līdz dators apstiprina",
   "Darbs bez interneta"
  ],
@@ -3098,6 +3099,26 @@
       ]
      ],
      "s": "doing"
+    },
+    {
+     "t": "Visu izstrādes zaru konsolidācija vienā testa versijā",
+     "d": "12-30",
+     "id": "K-20",
+     "st": "waiting",
+     "facts": {},
+     "na": [
+      "ok",
+      "pub"
+     ],
+     "agent": "Claude",
+     "n": "Pēc P16–P25 (L21). Secība un šķēršļi: «Paralēlie darbi», «Zari un integrācija». Praktiski aprobē pašas funkcijas, nevis apvienošanu",
+     "history": [
+      [
+       "2026-12-30T22:30:01Z",
+       "waiting"
+      ]
+     ],
+     "s": "todo"
     }
    ],
    "link": "https://github.com/cadet-tools/DrayRay/tree/claude/project-thread-bpo023/docs/nodosana"
@@ -3572,6 +3593,10 @@
  "log": [
   [
    "2026-12-30",
+   "Audits A10–A13, A18, A19: lēmumi L20–L23, zaru karte un integrācijas secība panelī, rezerves kopijas stāvoklis; atrasts 0.35.0 commit; 0.32.0, 0.35.0 un 0.36.0 izlabotas uz «nav publicēta»"
+  ],
+  [
+   "2026-12-30",
    "P16–P25: aprobācijas režīma makets un 23 jauni aprobācijas soļi AP-84–AP-106 defektiem, kuriem to nebija"
   ],
   [
@@ -3895,6 +3920,24 @@
  ],
  "work": [
   {
+   "id": "W19",
+   "name": "Zaru konsolidācija vienā testa versijā",
+   "goal": "Visa gatavā funkcionalitāte vienuviet",
+   "phase": "K",
+   "agent": "Claude",
+   "branch": "claude/project-thread-r9jpnf",
+   "pr": "https://github.com/cadet-tools/DrayRay/pull/34",
+   "ver": "–",
+   "started": "–",
+   "last": "2026-12-30",
+   "status": "waiting",
+   "blockers": "Sāk pēc W18 (P16–P25). Zaru karte un secība sagatavota",
+   "resume": "https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-bpo023/docs/nodosana/ZARI.md",
+   "items": [
+    "K-20"
+   ]
+  },
+  {
    "id": "W18",
    "name": "Integrētais aprobācijas režīms (P16–P25)",
    "goal": "Aprobēt pa soļiem pašā testa vidē",
@@ -3914,7 +3957,7 @@
   },
   {
    "id": "W17",
-   "name": "Pārņemšanas pārbaude P14 un audita nepilnības A01–A09",
+   "name": "Pārņemšanas pārbaude P14 un audits A01–A13, A18, A19",
    "goal": "Jebkurš autorizēts izstrādātājs var turpināt bez iepriekšējām sarunām",
    "phase": "K",
    "agent": "Claude",
@@ -3922,9 +3965,9 @@
    "pr": "",
    "ver": "–",
    "started": "2026-12-30",
-   "last": "2026-12-30T21:50:01Z",
+   "last": "2026-12-30",
    "status": "doing",
-   "blockers": "A01–A09 izdarīti; 23 defektu saites ar aprobācijas soļiem turpina W18. P14: testa vide un CONTROL aiz frāzes nav apskatīti",
+   "blockers": "P14: programmas testa vides skats aiz frāzes vēl nav apskatīts; vajag vienu Jāņa darbību (STATUSS, A12)",
    "resume": "https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-bpo023/docs/nodosana/STATUSS.md",
    "items": []
   },
@@ -4424,6 +4467,50 @@
    "blocking": false,
    "later": false,
    "answer": "Jānis glabās kopijas savā datorā vai ārējā diskā pēc sagatavotas kārtības (docs/SAKT_SEIT.md, 8. sadaļa); jaunus maksas pakalpojumus neveido",
+   "date": "2026-12-30"
+  },
+  {
+   "id": "L20",
+   "q": "Kur un kā notiek aprobācija?",
+   "why": "Tavs uzdevums 30.12. (integrētā aprobācija un izstrādes konsolidācija)",
+   "prio": "augsta",
+   "impact": "Darba kārtība līdz 1.0",
+   "blocking": false,
+   "later": false,
+   "answer": "Esošajā testa vidē, bez jaunas vides vai adreses: slēdzis «Aprobācija» augšējā joslā datorā, planšetē un telefonā, sakļaujams panelis, lietošana un aprobācija vienlaikus. Dati vienā privātajā glabātuvē kopā ar CONTROL; testa frāze viena pati nedod tiesības mainīt rezultātus. Publiskajā vidē slēdža nav (K-19)",
+   "date": "2026-12-30"
+  },
+  {
+   "id": "L21",
+   "q": "Kad un kā apvienot visus izstrādes zarus?",
+   "why": "Tavs uzdevums 30.12. (integrētā aprobācija un izstrādes konsolidācija)",
+   "prio": "augsta",
+   "impact": "Darba kārtība līdz 1.0",
+   "blocking": false,
+   "later": false,
+   "answer": "Pēc P16–P25 tā ir galvenā prioritāte: pārbaudītais un saderīgais vienā testa versijā, neko nezaudējot un nedublējot. Vēsturiskos zarus nedzēst; jaunam zaram vajag mērķi un integrācijas plānu (K-20)",
+   "date": "2026-12-30"
+  },
+  {
+   "id": "L22",
+   "q": "Vai izstrāde apstājas, kamēr notiek aprobācija?",
+   "why": "Tavs uzdevums 30.12. (integrētā aprobācija un izstrādes konsolidācija)",
+   "prio": "augsta",
+   "impact": "Darba kārtība līdz 1.0",
+   "blocking": false,
+   "later": false,
+   "answer": "Nē. 13 posmu plānu turpina daļās, kas nav atkarīgas no neatrisinātiem rezultātiem. Rezultāti paliek saistīti ar pārbaudīto versiju; atkārto tikai izmaiņu skartās pārbaudes; aktīvu aprobācijas sesiju atjauninājums nepārtrauc bez brīdinājuma",
+   "date": "2026-12-30"
+  },
+  {
+   "id": "L23",
+   "q": "Kā versijas nonāk publiskajā vidē?",
+   "why": "Tavs uzdevums 30.12. (integrētā aprobācija un izstrādes konsolidācija)",
+   "prio": "augsta",
+   "impact": "Darba kārtība līdz 1.0",
+   "blocking": false,
+   "later": false,
+   "answer": "Pakāpeniski, esošajā adresē: tikai stabilas, pārbaudītas versijas pēc tava apstiprinājuma un pilnām pārbaudēm. Zīmolu un dizainu nemaina",
    "date": "2026-12-30"
   }
  ],
@@ -7591,21 +7678,21 @@
    "commit": "124cfcc",
    "pr": "",
    "checks": "Nav pierakstīts atsevišķi",
-   "env": "Iekļauta publiskajā 0.49.3",
+   "env": "Testa vidē iekļauta 0.74.0; publiskajā nav",
    "approbation": "Nav pierakstīta",
-   "published": true
+   "published": false
   },
   {
    "v": "0.35.0",
    "date": "2026-12-25",
    "summary": "Taktiskie: nosauktā vieta, atmiņa, laika norma, seši ātri, šāviena pulkstenis. Precizitāte: bez kļūdas. Spēles: pulkstenis, 101 un 101 duelis. Filtrs „Spēles”.",
    "agent": "Claude",
-   "commit": "",
+   "commit": "e7888bd",
    "pr": "",
    "checks": "Nav pierakstīts atsevišķi",
-   "env": "Iekļauta publiskajā 0.49.3",
+   "env": "Testa vidē iekļauta 0.74.0; publiskajā nav",
    "approbation": "Nav pierakstīta",
-   "published": true
+   "published": false
   },
   {
    "v": "0.33.1",
@@ -7624,7 +7711,7 @@
    "date": "2026-12-25",
    "summary": "Nodarbības gaita pārbūvēta pēc Jāņa apraksta: vadītājs uzņem dalībnieku, telefonā drošības noteikumi, pozīciju rinda (nākamais, ej uz pozīciju, esmu pozīcijā, atstāj pozīciju), atļauja pozīcijā (ieslēdzama), piegājieni un sērijas, „Izlaist” un „Izslēgt”, rinda…",
    "agent": "Claude",
-   "commit": "1106fd7",
+   "commit": "d685d49",
    "pr": "https://github.com/cadet-tools/DrayRay/pull/27",
    "checks": "Nav pierakstīts atsevišķi",
    "env": "Iekļauta publiskajā 0.49.3",
@@ -7636,12 +7723,12 @@
    "date": "2026-12-25",
    "summary": "Slēdzis „Tvert ap mērķi” (Tvert / Netvert) treniņa sākumā un iestatījumos (Sērija). Ieslēgts: ieskaita garāmšāvienus visā kameras redzamajā laukumā (0 punktu), kameras skats rāda visu kadru, digitālais mērķis attālinās, lai tālus trāpījumus redzētu. Pēc noklus…",
    "agent": "Claude",
-   "commit": "d9f7a93",
+   "commit": "7326427",
    "pr": "https://github.com/cadet-tools/DrayRay/pull/29",
    "checks": "Nav pierakstīts atsevišķi",
-   "env": "Iekļauta publiskajā 0.49.3",
+   "env": "Testa vidē iekļauta 0.74.0; publiskajā nav",
    "approbation": "Nav pierakstīta",
-   "published": true
+   "published": false
   },
   {
    "v": "0.31.2",
@@ -8088,7 +8175,9 @@
   "2026-12-30T21:50:01Z#0893a7",
   "2026-12-30T21:50:01Z#2d0a72",
   "2026-12-30T22:30:01Z#c2ead5",
-  "2026-12-30T22:30:01Z#03e3b9"
+  "2026-12-30T22:30:01Z#03e3b9",
+  "2026-12-30T22:30:01Z#40a971",
+  "2026-12-30T22:30:01Z#c950ec"
  ],
  "notes": [
   {
@@ -9874,6 +9963,22 @@
    "t": "Pārņemšanas pārbaude P14, audita nepilnības A01–A09 un pēc tam integrētais aprobācijas režīms P16–P25 testa vidē",
    "st": "open",
    "e": "P14 un A01–A09: docs/nodosana/STATUSS.md; P16–P25 nav sākts"
+  },
+  {
+   "id": "PZ-224",
+   "d": "12-30",
+   "g": "Darba kārtība un projekta noteikumi",
+   "t": "Integrētā aprobācija un izstrādes konsolidācija: viena testa vide, slēdzis augšējā joslā, vienota datu uzskaite, zaru apvienošana pēc P16–P25, izstrāde paralēli aprobācijai, pakāpeniska publicēšana",
+   "st": "open",
+   "e": "Lēmumi L20–L23; darbi K-19 un K-20"
+  },
+  {
+   "id": "PZ-225",
+   "d": "12-30",
+   "g": "Darba kārtība un projekta noteikumi",
+   "t": "Neatkarīgā audita papildinājums A10–A19",
+   "st": "open",
+   "e": "docs/nodosana/STATUSS.md zarā bpo023"
   }
  ],
  "modules": [
@@ -13193,5 +13298,549 @@
    "expect": "Darbojas īsta kamera; aprobācijas slēdža tur nav.",
    "expectEn": "The real camera works; there is no approval switch."
   }
- ]
+ ],
+ "branches": [
+  {
+   "ref": "claude/project-thread-fyarxz",
+   "kind": "active",
+   "commit": "de0c6d3",
+   "date": "2026-12-30",
+   "what": "Integrētais aprobācijas režīms P16–P25",
+   "n": "izstrādē; satur arī bpo023"
+  },
+  {
+   "ref": "claude/project-thread-v2vjrk",
+   "kind": "active",
+   "commit": "ad2c18b",
+   "date": "2026-12-30",
+   "what": "DRYRAY CONTROL kods un data.json",
+   "n": "vienīgā CONTROL vieta; izvieto atsevišķi no programmas"
+  },
+  {
+   "ref": "claude/project-thread-2y0p9r",
+   "kind": "integrated",
+   "commit": "5374e8b",
+   "date": "2026-12-30",
+   "what": "P14 un auditu darba zars",
+   "n": "saturs iekļauts bpo023; atkārtoti neapvieno"
+  },
+  {
+   "ref": "claude/project-thread-bpo023",
+   "kind": "waiting",
+   "commit": "5374e8b",
+   "date": "2026-12-30",
+   "what": "Spēkā esošā dokumentācija un reģistri",
+   "n": "testa zarā iekļaujams bez konfliktiem (izmēģināts 30.12.); programmas kodu nemaina"
+  },
+  {
+   "ref": "main",
+   "kind": "active",
+   "commit": "bb6330f",
+   "date": "2026-12-30",
+   "what": "Publiskā programma 0.49.3 un sākumpunkts",
+   "n": "push publicē (izņemot [skip ci]); divi jaunākie commit ir tikai dokumenti"
+  },
+  {
+   "ref": "claude/project-thread-r9jpnf",
+   "kind": "active",
+   "commit": "45c9ffa",
+   "date": "2026-12-30",
+   "what": "Apvienotā testa versija 0.74.0, jaunākais programmas kods",
+   "n": "push pārraksta testa vidi; visu integrē šeit",
+   "pr": "34 atvērts (melnraksts)"
+  },
+  {
+   "ref": "claude/project-thread-b66q7r-taktiskie",
+   "kind": "integrated",
+   "commit": "a549e22",
+   "date": "2026-12-30",
+   "what": "Vingrinājumi, dueļi, mērķu bibliotēka",
+   "n": "kods ir testa versijā; vēlākās dokumentu piezīmes ir bpo023"
+  },
+  {
+   "ref": "claude/project-thread-pm6k14",
+   "kind": "integrated",
+   "commit": "4253f9b",
+   "date": "2026-12-30",
+   "what": "Studio",
+   "n": "kods ir testa versijā; vēlākās dokumentu piezīmes ir bpo023"
+  },
+  {
+   "ref": "claude/project-thread-7yngji",
+   "kind": "integrated",
+   "commit": "b9b0ee3",
+   "date": "2026-12-30",
+   "what": "Vairākas kameras (individuāli)",
+   "n": "kods ir testa versijā; vēlākās dokumentu piezīmes ir bpo023",
+   "pr": "39 apvienots r9jpnf; 40 mērķē šeit"
+  },
+  {
+   "ref": "claude/project-thread-9p6pwo",
+   "kind": "integrated",
+   "commit": "ab9d354",
+   "date": "2026-12-30",
+   "what": "Ceļvedis",
+   "n": "kods ir testa versijā; vēlākās dokumentu piezīmes ir bpo023"
+  },
+  {
+   "ref": "claude/project-thread-km70vw",
+   "kind": "integrated",
+   "commit": "def0038",
+   "date": "2026-12-29",
+   "what": "Vairākas kameras vadītājam, F01–F10, 8 pozīcijas",
+   "n": "kods ir testa versijā; vēlākās dokumentu piezīmes ir bpo023",
+   "pr": "40 atvērts"
+  },
+  {
+   "ref": "claude/project-thread-2h2h62",
+   "kind": "integrated",
+   "commit": "91dd159",
+   "date": "2026-12-29",
+   "what": "Dokumentācija, prasību reģistrs, NA01–NA27",
+   "n": "kods ir testa versijā; vēlākās dokumentu piezīmes ir bpo023",
+   "pr": "30, 31, 35–37 apvienoti"
+  },
+  {
+   "ref": "atjaunosana-v0.69.0",
+   "kind": "restore",
+   "commit": "86d4435",
+   "date": "2026-12-29",
+   "what": "Testa versija ar vadības lapām",
+   "n": "nedzēst"
+  },
+  {
+   "ref": "atjaunosana-control-v1.0.0",
+   "kind": "restore",
+   "commit": "1cdba6f",
+   "date": "2026-12-28",
+   "what": "Pirms CONTROL 1.1.0",
+   "n": "nedzēst"
+  },
+  {
+   "ref": "atjaunosana-progresa-lapa-v2",
+   "kind": "restore",
+   "commit": "0bc0d00",
+   "date": "2026-12-28",
+   "what": "Pirms CONTROL",
+   "n": "nedzēst"
+  },
+  {
+   "ref": "claude/project-thread-rw393s",
+   "kind": "integrated",
+   "commit": "65233e7",
+   "date": "2026-12-28",
+   "what": "Projektora mērķis",
+   "n": "ir testa versijā, publiskajā vēl nav"
+  },
+  {
+   "ref": "atjaunosana-progresa-lapa-v1",
+   "kind": "restore",
+   "commit": "45b9f28",
+   "date": "2026-12-28",
+   "what": "Pirms projekta vadības centra",
+   "n": "nedzēst"
+  },
+  {
+   "ref": "claude/project-thread-x3bogc",
+   "kind": "integrated",
+   "commit": "5d1485d",
+   "date": "2026-12-28",
+   "what": "„?” skaidrojumi",
+   "n": "ir testa versijā, publiskajā vēl nav"
+  },
+  {
+   "ref": "claude/project-thread-fc50hr",
+   "kind": "integrated",
+   "commit": "3a262e4",
+   "date": "2026-12-28",
+   "what": "Publiskā vide ar īstu kameru",
+   "n": "ir publiskajā versijā un testa versijā",
+   "pr": "38 apvienots"
+  },
+  {
+   "ref": "atjaunosana-v0.49.2",
+   "kind": "restore",
+   "commit": "200630f",
+   "date": "2026-12-28",
+   "what": "Publiskā 0.49.2 (pirms īstās kameras 0.49.3)",
+   "n": "nedzēst"
+  },
+  {
+   "ref": "codex/dizaina-audits",
+   "kind": "integrated",
+   "commit": "a96acd1",
+   "date": "2026-12-28",
+   "what": "Codex dizaina audits un apmācība",
+   "n": "ir publiskajā versijā un testa versijā",
+   "pr": "33 apvienots"
+  },
+  {
+   "ref": "atjaunosana-v0.46.3",
+   "kind": "restore",
+   "commit": "ae790f5",
+   "date": "2026-12-27",
+   "what": "Codex apstiprinātais dizains",
+   "n": "nedzēst"
+  },
+  {
+   "ref": "codex/v0461-testi",
+   "kind": "history",
+   "commit": "c6a1d46",
+   "date": "2026-12-26",
+   "what": "Codex izolēta 0.46.1 pārbaužu kopija",
+   "n": "aizstāta ar 0.46.3; neņem"
+  },
+  {
+   "ref": "atjaunosana-v0.46.0",
+   "kind": "restore",
+   "commit": "27f38f2",
+   "date": "2026-12-26",
+   "what": "Codex audita versija",
+   "n": "nedzēst"
+  },
+  {
+   "ref": "claude/project-thread-ti74ua",
+   "kind": "integrated",
+   "commit": "8366762",
+   "date": "2026-12-26",
+   "what": "Nodošana Codex",
+   "n": "ir publiskajā versijā un testa versijā"
+  },
+  {
+   "ref": "atjaunosana-v0.45.0",
+   "kind": "restore",
+   "commit": "759bc00",
+   "date": "2026-12-26",
+   "what": "Pirms Codex audita",
+   "n": "nedzēst"
+  },
+  {
+   "ref": "claude/project-thread-pu8wpf",
+   "kind": "integrated",
+   "commit": "759bc00",
+   "date": "2026-12-26",
+   "what": "03. posma aprobācijas labojumi",
+   "n": "ir publiskajā versijā un testa versijā",
+   "pr": "32 apvienots"
+  },
+  {
+   "ref": "claude/project-thread-cjo14q",
+   "kind": "integrated",
+   "commit": "0c768f7",
+   "date": "2026-12-25",
+   "what": "Stāvokļa audits un inventarizācija",
+   "n": "ir publiskajā versijā un testa versijā"
+  },
+  {
+   "ref": "claude/project-thread-b34ioo",
+   "kind": "integrated",
+   "commit": "39dbb67",
+   "date": "2026-12-25",
+   "what": "Apmācība un kļūdu analīze",
+   "n": "ir publiskajā versijā un testa versijā"
+  },
+  {
+   "ref": "claude/project-thread-mwjxn4-042",
+   "kind": "integrated",
+   "commit": "1ec8937",
+   "date": "2026-12-25",
+   "what": "Rezultātu ekrāna apvienošana 0.41.2",
+   "n": "ir publiskajā versijā un testa versijā"
+  },
+  {
+   "ref": "claude/project-thread-t0q3hg",
+   "kind": "integrated",
+   "commit": "a2ae525",
+   "date": "2026-12-25",
+   "what": "Izstrādātāja režīms",
+   "n": "ir publiskajā versijā un testa versijā"
+  },
+  {
+   "ref": "claude/project-thread-vyezub",
+   "kind": "integrated",
+   "commit": "eb817fd",
+   "date": "2026-12-25",
+   "what": "Rezultātu un rindas ekrāns",
+   "n": "ir publiskajā versijā un testa versijā"
+  },
+  {
+   "ref": "claude/project-thread-mwjxn4-041",
+   "kind": "history",
+   "commit": "8515efa",
+   "date": "2026-12-25",
+   "what": "Savs nodarbības laika skaitītājs",
+   "n": "Jānis lika noņemt; tests nav izturēts; neņem"
+  },
+  {
+   "ref": "claude/project-thread-mwjxn4-031",
+   "kind": "integrated",
+   "commit": "67b6323",
+   "date": "2026-12-25",
+   "what": "Nodarbības gaita 0.33.0–0.40.0",
+   "n": "ir publiskajā versijā un testa versijā",
+   "pr": "27 aizvērts"
+  },
+  {
+   "ref": "claude/project-thread-tgba6a",
+   "kind": "integrated",
+   "commit": "79af516",
+   "date": "2026-12-25",
+   "what": "Kājene un informācijas lapas",
+   "n": "ir publiskajā versijā un testa versijā"
+  },
+  {
+   "ref": "claude/project-thread-daaeic",
+   "kind": "integrated",
+   "commit": "124cfcc",
+   "date": "2026-12-25",
+   "what": "Drukājamu mērķu bibliotēka",
+   "n": "ir testa versijā, publiskajā vēl nav"
+  },
+  {
+   "ref": "claude/project-thread-b66q7r",
+   "kind": "integrated",
+   "commit": "ebb13b5",
+   "date": "2026-12-25",
+   "what": "Vingrinājumi (pirmā versija)",
+   "n": "ir testa versijā, publiskajā vēl nav",
+   "pr": "29 atvērts (konflikti)"
+  },
+  {
+   "ref": "claude/project-thread-my8vgu",
+   "kind": "integrated",
+   "commit": "0560511",
+   "date": "2026-12-25",
+   "what": "Trāpījumi ap mērķi (pirmā versija)",
+   "n": "ir testa versijā, publiskajā vēl nav",
+   "pr": "28 atvērts"
+  },
+  {
+   "ref": "atjaunosana-v0.28.0",
+   "kind": "restore",
+   "commit": "d6b5bc4",
+   "date": "2026-12-25",
+   "what": "Publiskā pirms 0.49.2",
+   "n": "nedzēst"
+  },
+  {
+   "ref": "claude/project-thread-mwjxn4-03f",
+   "kind": "unfinished",
+   "commit": "f7d3bbb",
+   "date": "2026-12-25",
+   "what": "Darbs bez interneta, QR abos virzienos (03-14)",
+   "n": "2 commit, 0.32.0; pret testa zaru konflikti 14 failos, tāpēc jāpārnes uz jauno kodu; pēc tiešsaistes funkcijām (L18)"
+  },
+  {
+   "ref": "claude/project-thread-mwjxn4-030",
+   "kind": "integrated",
+   "commit": "7933a86",
+   "date": "2026-12-25",
+   "what": "Dalībnieka telefona pārskats 0.30.0",
+   "n": "ir publiskajā versijā un testa versijā",
+   "pr": "26 aizvērts"
+  },
+  {
+   "ref": "claude/project-thread-mwjxn4-03e",
+   "kind": "integrated",
+   "commit": "76edb9f",
+   "date": "2026-12-25",
+   "what": "Dalībnieku QR pieteikšanās 0.29.0",
+   "n": "ir publiskajā versijā un testa versijā",
+   "pr": "25 apvienots"
+  },
+  {
+   "ref": "claude/project-thread-mwjxn4-03d",
+   "kind": "integrated",
+   "commit": "e39d459",
+   "date": "2026-12-25",
+   "what": "Dalībnieka telefons 0.28.0",
+   "n": "ir publiskajā versijā un testa versijā",
+   "pr": "24 apvienots"
+  },
+  {
+   "ref": "claude/project-thread-mwjxn4-03c2",
+   "kind": "integrated",
+   "commit": "9a07382",
+   "date": "2026-12-24",
+   "what": "Telefons kā kamera 0.27.0",
+   "n": "ir publiskajā versijā un testa versijā",
+   "pr": "23 apvienots"
+  },
+  {
+   "ref": "claude/project-thread-mwjxn4-03c",
+   "kind": "integrated",
+   "commit": "0e675ea",
+   "date": "2026-12-24",
+   "what": "Telefona pievienošana ar QR 0.26.0",
+   "n": "ir publiskajā versijā un testa versijā",
+   "pr": "22 apvienots"
+  },
+  {
+   "ref": "claude/project-thread-mwjxn4-03b",
+   "kind": "integrated",
+   "commit": "204aa92",
+   "date": "2026-12-24",
+   "what": "Starpnieks 0.25.0",
+   "n": "ir publiskajā versijā un testa versijā",
+   "pr": "20 apvienots"
+  },
+  {
+   "ref": "claude/project-thread-l6wdwf-vesture",
+   "kind": "integrated",
+   "commit": "b2e7521",
+   "date": "2026-12-24",
+   "what": "Vēsture un CSV 0.24.1",
+   "n": "ir publiskajā versijā un testa versijā",
+   "pr": "21 apvienots"
+  },
+  {
+   "ref": "claude/project-thread-mwjxn4",
+   "kind": "integrated",
+   "commit": "8e87b83",
+   "date": "2026-12-24",
+   "what": "Savienojuma slānis 0.24.0",
+   "n": "ir publiskajā versijā un testa versijā",
+   "pr": "19 apvienots"
+  },
+  {
+   "ref": "claude/project-thread-l6wdwf",
+   "kind": "integrated",
+   "commit": "e52cb99",
+   "date": "2026-12-24",
+   "what": "Kameras skats, „vadītājs”",
+   "n": "ir publiskajā versijā un testa versijā",
+   "pr": "15, 18 apvienoti"
+  },
+  {
+   "ref": "claude/project-thread-l6wdwf-uztversana",
+   "kind": "integrated",
+   "commit": "80f2ca5",
+   "date": "2026-12-24",
+   "what": "Uztveršana un telefons 0.23.1",
+   "n": "ir publiskajā versijā un testa versijā",
+   "pr": "16 apvienots"
+  },
+  {
+   "ref": "claude/project-thread-sdfj12",
+   "kind": "integrated",
+   "commit": "40a1797",
+   "date": "2026-12-23",
+   "what": "Cloudflare vides",
+   "n": "ir publiskajā versijā un testa versijā",
+   "pr": "13, 17 apvienoti"
+  },
+  {
+   "ref": "claude/project-thread-pcblhb",
+   "kind": "integrated",
+   "commit": "ce00593",
+   "date": "2026-12-23",
+   "what": "Konta un datu pamati 0.21.0",
+   "n": "ir publiskajā versijā un testa versijā",
+   "pr": "14 apvienots"
+  },
+  {
+   "ref": "claude/project-thread-nlpv1m",
+   "kind": "integrated",
+   "commit": "b5ef5fa",
+   "date": "2026-12-23",
+   "what": "Saskarnes atšķirības",
+   "n": "ir publiskajā versijā un testa versijā",
+   "pr": "12 apvienots"
+  },
+  {
+   "ref": "claude/project-thread-ojz0ql",
+   "kind": "integrated",
+   "commit": "499aa55",
+   "date": "2026-12-23",
+   "what": "Jaunā saskarne 0.20.x",
+   "n": "ir publiskajā versijā un testa versijā",
+   "pr": "10, 11 apvienoti"
+  },
+  {
+   "ref": "claude/project-thread-s3op4h",
+   "kind": "integrated",
+   "commit": "795c7ae",
+   "date": "2026-12-23",
+   "what": "Uztveršanas dzinējs atsevišķi 0.19.0",
+   "n": "ir publiskajā versijā un testa versijā",
+   "pr": "9 apvienots"
+  },
+  {
+   "ref": "claude/project-thread-3ri9vs",
+   "kind": "integrated",
+   "commit": "2bdded8",
+   "date": "2026-12-23",
+   "what": "Produkta platforma 0.18.0",
+   "n": "ir publiskajā versijā un testa versijā",
+   "pr": "7, 8 apvienoti"
+  },
+  {
+   "ref": "claude/project-thread-55awcy",
+   "kind": "integrated",
+   "commit": "240e7fb",
+   "date": "2026-12-23",
+   "what": "0.14.0–0.17.0",
+   "n": "ir publiskajā versijā un testa versijā",
+   "pr": "1–6 apvienoti"
+  },
+  {
+   "ref": "atjaunosana-v0.13.0",
+   "kind": "restore",
+   "commit": "8679b2c",
+   "date": "2026-12-22",
+   "what": "Pirms saskarnes maiņas",
+   "n": "nedzēst"
+  },
+  {
+   "ref": "audits-sakumstavoklis-2026-12-22",
+   "kind": "restore",
+   "commit": "06afeb9",
+   "date": "2026-12-22",
+   "what": "Neskarta sākotnējā versija D3",
+   "n": "nedzēst"
+  }
+ ],
+ "integration": {
+  "status": "Vēl nav sākta. Sāk pēc P16–P25 pabeigšanas (Jāņa lēmums 30.12.). Tagad testa vidē ir 0.74.0; jaunās versijas numuru piešķir integrējot",
+  "order": [
+   "bpo023 (dokumentācija un reģistri) testa zarā r9jpnf: izmēģinājumā konfliktu nav",
+   "fyarxz (aprobācijas režīms P16–P25), kad tas ir pabeigts; 30.12. stāvoklī konfliktu nav",
+   "v2vjrk jaunākais CONTROL kods un dati, lai testa zarā nav vecākas kopijas",
+   "Pilnās automātiskās pārbaudes apvienotajai versijai",
+   "Pēc Jāņa vārda izvieto esošajā testa vidē; sākas praktiskā aprobācija",
+   "Pēc tam atsevišķi: mwjxn4-03f (darbs bez interneta), pārnesot uz jauno kodu, pēc tiešsaistes daļas aprobācijas",
+   "Apstiprinātās daļas uz publisko vidi (main) pēc Jāņa vārda un pilnām pārbaudēm; pirms tam atjaunošanas punkts"
+  ],
+  "blockers": [
+   "P16–P25 vēl izstrādē",
+   "Testa vide ir viena: katrs push zarā r9jpnf vai PR to pārraksta, tāpēc vajag Jāņa piekrišanu",
+   "0.50.0–0.74.0 pārbaudīts galvenokārt ar imitāciju; publicēšanai vajag praktisko aprobāciju",
+   "mwjxn4-03f konfliktē ar testa zaru 14 failos"
+  ],
+  "prs": [
+   {
+    "n": 28,
+    "t": "Tvert ap mērķi (my8vgu). Viss zars jau ir testa versijā; pret main ir konflikti. Neapvienot; paliek atvērts līdz Jāņa lēmumam"
+   },
+   {
+    "n": 29,
+    "t": "Vingrinājumi un dueļi (b66q7r). Viss zars jau ir testa versijā, vēlāk pārveidots; pret main ir konflikti. Neapvienot; paliek atvērts līdz Jāņa lēmumam"
+   },
+   {
+    "n": 34,
+    "t": "Vienotā testa versija (r9jpnf), melnraksts. Aktuāls; ar main konfliktu nav. Nosaukumā vēl 0.61.0, faktiski 0.74.0. Apvieno tikai pēc aprobācijas un Jāņa vārda"
+   },
+   {
+    "n": 40,
+    "t": "Vairākas kameras vadītājam (km70vw uz 7yngji). Kods jau ir testa versijā; atšķiras tikai dokumenti, un tie ir bpo023. Neapvienot; paliek atvērts līdz Jāņa lēmumam"
+   }
+  ]
+ },
+ "backup": {
+  "doc": "https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-bpo023/docs/SAKT_SEIT.md#rezerves-kopijas",
+  "checked": "30.12.2026., tikai izmēģinājuma kopija izstrādes vidē; tā nav saglabāta",
+  "restore": "Izturēta 30.12. lokāli: abi repozitoriji atjaunoti no kopijas, visi zari sakrita. Windows datorā un uz jaunu GitHub repozitoriju nav izmēģināta",
+  "owner": "Vēl nav apstiprināta",
+  "todo": "Izveidot pirmo kopiju pēc instrukcijas un apstiprināt, ka trīs faili ir datorā vai ārējā diskā"
+ }
 }

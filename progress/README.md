@@ -46,6 +46,7 @@ Jāņa pastāvīga prasība (29.12.2026.): punktus, ko viņš pasaka projekta sa
 | `releases[].tests[]` | `type`, `status` = `passed`, `failed`, `running`, `unknown`, `date`, `url`, `passed`, `failed`; tikai dokumentēti rezultāti |
 | `lineage` | raksta `check.cjs`; ar roku nemaina |
 | `decisions[]` | `answer` tukšs = gaida; atbildētos neizdzēš; `later` = apzināti atlikts |
+| `branches[]`, `integration`, `backup` | zaru karte pēc veida (`kind`: `active`, `waiting`, `unfinished`, `integrated`, `history`, `restore`); nākamās vienotās testa versijas statuss, secība, šķēršļi un atvērtie PR; rezerves kopijas stāvoklis (īpašnieka kopiju neatzīmē, kamēr Jānis to nav apstiprinājis) |
 | `releases[]`, `restore[]`, `log[]` | versiju vēsture, atjaunošanas punkti, notikumi |
 
 ## Paralēli aģenti
