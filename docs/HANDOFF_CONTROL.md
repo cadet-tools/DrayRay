@@ -32,7 +32,7 @@ Datu maiņa: `git pull`, labo `data.json` (`updated` vēlāks par iepriekšējo)
 
 ## Nepabeigts un zināmi trūkumi
 
-- `06-21` atkārto `05-06` (vingrinājumi vadītāja nodarbībā).
+- `06-21` atkārtoja `05-06` un ir atzīmēts „Atcelts”.
 - NA priekšlikumiem statusa birkā rakstīts „Atlikts”, pilnais statuss ir tekstā.
 - Posmu un paralēlo darbu statusi balstās uz pavedienu ziņojumiem; pirms paļauties, salīdzini ar CHANGELOG un CI.
 - Zaru karti un P01–P04 inventarizāciju dara dokumentācijas pārņemšanas darbs; kad tā gatava, saite jāieliek panelī.
@@ -46,4 +46,4 @@ Datu maiņa: `git pull`, labo `data.json` (`updated` vēlāks par iepriekšējo)
 ## Nākamais solis
 
 1. Katrai jaunai testa versijai: `approvals[]` punkti, `releases[]`, `versions.test`, saistīto piezīmju un punktu statusi.
-2. Pārņemot citā kontā: piekļuve `cadet-tools/DrayRay` un `cadet-tools/dryray-aprobacija`.
+2. Pārņemt var jebkurš īpašnieka autorizēts AI aģents, konts vai cilvēks, arī iepriekšējais pēc atgriešanās. Vajag piekļuvi `cadet-tools/DrayRay` un `cadet-tools/dryray-aprobacija`. Vispirms `git fetch`; noteicošais ir repozitorijs, nevis konta atmiņa. Uzskaite ir viena.

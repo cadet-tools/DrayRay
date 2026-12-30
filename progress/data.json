@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T17:30:00Z",
+ "updated": "2026-12-30T21:20:00Z",
  "versions": {
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
@@ -10,21 +10,18 @@
   "deploying": []
  },
  "now": [
-  "Progresa lapa pārcelta uz DRYRAY CONTROL: https://dryray-control.cadet-latvia.workers.dev",
+  "Pārņemšanas pārbaude P14 un audita nepilnības A01–A09",
   "0.74.0 ir testa vidē un gaida tavu pārbaudi."
  ],
  "ask": [
-  "0.65.0 ir testa vidē: aprobācijā pie versijas 0.65.0 atzīmē 4 punktus",
-  "Atbildi par diviem maketiem (dalībnieka loga pogas un mērķu pogas panelī) pavedienā par vairākām kamerām",
-  "0.64.0 ir testa vidē: aprobācijā pie versijas 0.64.0 atzīmē 8 punktus",
-  "0.62.0 ir testa vidē: aprobācijā pie versijas 0.62.0 atzīmē 9 punktus",
-  "DRYRAY CONTROL aprobācija ir gatava lietošanai: atver Aprobācija, pie versijas 0.61.1 atzīmē rezultātus un spied „Saglabāt”",
+  "Aprobē testa versiju 0.74.0 CONTROL panelī: 83 pārbaudes soļi, 4 darbojas, 7 vairs neattiecas, 72 vēl nav pārbaudīti (versijas 0.55.0 līdz 0.74.0)",
+  "Atbildi uz lēmumiem L16–L19 (1.0 apjoms un rezerves kopija)",
   "Fiziskie testi: notiek; vēl jāpārbauda ar global shutter kameru un IR lāzeru (arī projektors)."
  ],
  "next": [
+  "Integrētais aprobācijas režīms P16–P25: vispirms makets",
   "Tava pārbaude testa vidē",
   "Trāpījumu glabāšana telefonā, līdz dators apstiprina",
-  "Vairākas kameras vienai personai",
   "Darbs bez interneta"
  ],
  "phases": [
@@ -134,7 +131,7 @@
      "s": "pub",
      "t": "Izglītības režīms un aktivitāšu redaktors (0.16.0–0.17.0)",
      "d": "12-23",
-     "n": "Vēlāk izņemts no galvenās navigācijas, saglabāts vēsturē",
+     "n": "Vēlāk izņemts no galvenās navigācijas, saglabāts vēsturē. Aprobācija neattiecas: sadaļa ir arhīvā (lēmums L7, 28.12.)",
      "id": "00-05",
      "st": "pub",
      "facts": {
@@ -143,6 +140,7 @@
       "pub": true
      },
      "na": [
+      "ok",
       "test"
      ],
      "agent": "Claude",
@@ -762,7 +760,7 @@
       "test": true
      },
      "agent": "Claude",
-     "n": "Plānots nākamajā versijā pēc 0.61.0",
+     "n": "Testa vidē kopš 0.65.0, labots 0.66.1 (B-05)",
      "history": [
       [
        "2026-12-28T15:49:57Z",
@@ -1428,20 +1426,30 @@
    "goal": "Vairākas stacijas un kameras, mērķi aiz stūra.",
    "items": [
     {
-     "s": "todo",
-     "t": "Vairākas kameras: plāns apstiprināts, vēl nav uzbūvēts",
+     "s": "test",
+     "t": "Vairākas kameras: plāns apstiprināts un uzbūvēts",
      "d": "12-28",
-     "n": "28.12.",
+     "n": "0.56.0–0.64.0, testa vidē",
      "id": "06-01",
-     "st": "planned",
-     "facts": {},
+     "st": "approval",
+     "facts": {
+      "built": true,
+      "auto": true,
+      "test": true
+     },
      "agent": "Claude",
      "history": [
       [
        "2026-12-28T14:40:44Z",
        "planned"
+      ],
+      [
+       "2026-12-30T17:40:00Z",
+       "approval"
       ]
-     ]
+     ],
+     "ver": "0.64.0",
+     "orig": "Vairākas kameras: plāns apstiprināts, vēl nav uzbūvēts"
     },
     {
      "s": "doing",
@@ -1475,19 +1483,29 @@
      ]
     },
     {
-     "s": "todo",
+     "s": "test",
      "t": "Vairākām kamerām der gan telefoni, gan USB kameras",
      "d": "12-28",
      "id": "06-04",
-     "st": "planned",
-     "facts": {},
+     "st": "approval",
+     "facts": {
+      "built": true,
+      "auto": true,
+      "test": true
+     },
      "agent": "Claude",
      "history": [
       [
        "2026-12-28T14:40:44Z",
        "planned"
+      ],
+      [
+       "2026-12-30T17:40:00Z",
+       "approval"
       ]
-     ]
+     ],
+     "ver": "0.64.0",
+     "n": "USB kameras un telefoni, testa vidē; ar īstu aprīkojumu vēl jāpārbauda"
     },
     {
      "s": "todo",
@@ -1592,7 +1610,7 @@
      "na": [],
      "agent": "Claude",
      "ver": "0.66.0",
-     "n": "Būvēts 0.66.0; CI notiek, testa vidē vēl nav",
+     "n": "Testa vidē kopš 0.66.0",
      "history": [
       [
        "2026-12-29T05:36:00Z",
@@ -1622,7 +1640,7 @@
      "na": [],
      "agent": "Claude",
      "ver": "0.66.0",
-     "n": "Būvēts 0.66.0; CI notiek, testa vidē vēl nav",
+     "n": "Testa vidē kopš 0.66.0",
      "history": [
       [
        "2026-12-29T05:36:00Z",
@@ -1652,7 +1670,7 @@
      "na": [],
      "agent": "Claude",
      "ver": "0.66.0",
-     "n": "Testa vidē vēl nav",
+     "n": "Testa vidē kopš 0.66.0",
      "history": [
       [
        "2026-12-29T06:08:00Z",
@@ -1678,7 +1696,7 @@
      "na": [],
      "agent": "Claude",
      "ver": "0.71.0",
-     "n": "Vēl nav sākts",
+     "n": "Testa vidē kopš 0.71.0",
      "history": [
       [
        "2026-12-29T06:08:00Z",
@@ -1708,7 +1726,7 @@
      "na": [],
      "agent": "Claude",
      "ver": "0.71.0",
-     "n": "Vēl nav sākts",
+     "n": "Testa vidē kopš 0.71.0",
      "history": [
       [
        "2026-12-29T06:08:00Z",
@@ -1738,7 +1756,7 @@
      "na": [],
      "agent": "Claude",
      "ver": "0.71.0",
-     "n": "Vēl nav sākts",
+     "n": "Testa vidē kopš 0.71.0",
      "history": [
       [
        "2026-12-29T06:08:00Z",
@@ -1934,7 +1952,7 @@
      "id": "06-21",
      "t": "Vingrinājumi arī vadītāja nodarbībā (pēc 0.72.0, atsevišķs solis)",
      "d": "2026-12-29",
-     "st": "approval",
+     "st": "cancelled",
      "facts": {
       "built": true,
       "auto": true,
@@ -1954,10 +1972,15 @@
       [
        "2026-12-29T17:45:00Z",
        "approval"
+      ],
+      [
+       "2026-12-30T17:40:00Z",
+       "cancelled"
       ]
      ],
-     "s": "test",
-     "ver": "0.72.0"
+     "s": "later",
+     "ver": "0.72.0",
+     "n": "Atkārto 05-06; uzskaita tur"
     }
    ],
    "link": "https://github.com/cadet-tools/drayray/blob/claude/project-thread-r9jpnf/docs/uzdevumi/06_trases.md"
@@ -2408,21 +2431,30 @@
      ]
     },
     {
-     "s": "built",
+     "s": "pub",
      "t": "K4: auto kalibrācijas fona vērtība izlabota, jāpārbauda ar aprīkojumu",
      "d": "12-23",
      "id": "11-02",
-     "st": "built",
+     "st": "pub",
      "facts": {
-      "built": true
+      "built": true,
+      "auto": true,
+      "test": true,
+      "pub": true
      },
      "agent": "Claude",
      "history": [
       [
        "2026-12-28T14:40:44Z",
        "built"
+      ],
+      [
+       "2026-12-30T21:20:00Z",
+       "pub"
       ]
-     ]
+     ],
+     "ver": "0.21.4",
+     "n": "Labojums be3d204 ir publiskajā 0.49.3 un testa 0.74.0; automātiski pārbaudīts ar imitāciju. Ar īstu aprīkojumu vēl jāpārbauda"
     },
     {
      "s": "todo",
@@ -2881,13 +2913,13 @@
      "id": "K-12",
      "t": "Aprobāciju atzīmēt lapā ar komentāriem un attēliem, glabāt GitHub",
      "d": "12-28",
-     "st": "built",
+     "st": "approval",
      "facts": {
       "built": true,
       "auto": true
      },
      "agent": "Claude",
-     "n": "Uzbūvēts panelī; gaida privāto repozitoriju un atslēgu no tevis",
+     "n": "Pieslēgts privātajam repozitorijam; gaida tavu apstiprinājumu",
      "history": [
       [
        "2026-12-28T17:51:22Z",
@@ -2896,9 +2928,13 @@
       [
        "2026-12-28T18:21:12Z",
        "built"
+      ],
+      [
+       "2026-12-30T17:40:00Z",
+       "approval"
       ]
      ],
-     "s": "built"
+     "s": "test"
     },
     {
      "id": "K-13",
@@ -2927,20 +2963,24 @@
      "id": "K-14",
      "t": "DRYRAY CONTROL: privāts vadības sākuma ekrāns ar astoņām sadaļām, atsevišķa izvietošana",
      "d": "12-28",
-     "st": "built",
+     "st": "approval",
      "facts": {
       "built": true,
       "auto": true
      },
      "agent": "Claude",
-     "n": "Tava prasība 28.12.; pārbaudīts pārlūkā, vēl neesi apstiprinājis",
+     "n": "Izvietots; vēl neesi apstiprinājis",
      "history": [
       [
        "2026-12-28T18:21:12Z",
        "built"
+      ],
+      [
+       "2026-12-30T17:40:00Z",
+       "approval"
       ]
      ],
-     "s": "built"
+     "s": "test"
     },
     {
      "id": "K-15",
@@ -3036,8 +3076,25 @@
       ]
      ],
      "s": "test"
+    },
+    {
+     "t": "Integrētais aprobācijas režīms testa vidē (P16–P25): slēdzis, ceļvedis pa soļiem, notikumu un kļūdu fiksēšana, komentāri, progress, sinhronizācija ar CONTROL, vēsture",
+     "d": "12-30",
+     "id": "K-19",
+     "st": "planned",
+     "facts": {},
+     "agent": "Claude",
+     "n": "Uzdevums saņemts 30.12.; vispirms datora un telefona makets",
+     "history": [
+      [
+       "2026-12-30T21:20:00Z",
+       "planned"
+      ]
+     ],
+     "s": "todo"
     }
-   ]
+   ],
+   "link": "https://github.com/cadet-tools/DrayRay/tree/claude/project-thread-bpo023/docs/nodosana"
   },
   {
    "k": "NA",
@@ -3509,7 +3566,15 @@
  "log": [
   [
    "2026-12-30",
-   "CONTROL nodošanas apraksts: docs/HANDOFF_CONTROL.md; projekts tiek gatavots pārņemšanai citā kontā"
+   "Pārņemšanas pārbaude P14 un audits A01–A09: AP-12 dubultais ID atdalīts kā AP-83, 0.73.0 punkti slēgti kā neattiecināmi, 27 defektiem pievienotas saites, 15 versijām izlabots commit, pievienoti lēmumi L16–L19 un prasība K-19"
+  ],
+  [
+   "2026-12-30",
+   "Saskaņoti statusi ar nodošanas inventarizāciju; pievienoti darbi W14–W16 un saite uz zaru karti un reģistriem (grupā «Caurviju prasības»)"
+  ],
+  [
+   "2026-12-30",
+   "CONTROL nodošanas apraksts: docs/HANDOFF_CONTROL.md; projekts tiek gatavots pārņemšanai jebkuram autorizētam izstrādātājam"
   ],
   [
    "2026-12-29",
@@ -3681,7 +3746,11 @@
   ]
  ],
  "decide": [
-  "Atlikts: Cenas, licences veids, juridiskā persona un rekvizīti"
+  "Atlikts: Cenas, licences veids, juridiskā persona un rekvizīti",
+  "Vai DRYRAY 1.0 prasa arī 10.–13. posmu pilnā apjomā un izturētas fiziskās pārbaudes?",
+  "Vai 1.0 pietiek ar 13. posma uzdevumā rakstīto, bez NA17–NA23?",
+  "Vai pēc 1.0 atstāt citas projektora spēles (05-08) un IP kameras (06-05), bet darbu bez interneta (03-14) iekļaut 1.0?",
+  "Kur glabāt neatkarīgu rezerves kopiju abiem repozitorijiem?"
  ],
  "queue": [],
  "deploy": [
@@ -3816,6 +3885,92 @@
  ],
  "work": [
   {
+   "id": "W18",
+   "name": "Integrētais aprobācijas režīms (P16–P25)",
+   "goal": "Aprobēt pa soļiem pašā testa vidē",
+   "phase": "K",
+   "agent": "Claude",
+   "branch": "–",
+   "pr": "",
+   "ver": "–",
+   "started": "–",
+   "last": "2026-12-30T21:20:00Z",
+   "status": "planned",
+   "blockers": "Sāk pēc W17; vispirms makets",
+   "resume": "",
+   "items": [
+    "K-19"
+   ]
+  },
+  {
+   "id": "W17",
+   "name": "Pārņemšanas pārbaude P14 un audita nepilnības A01–A09",
+   "goal": "Jebkurš autorizēts izstrādātājs var turpināt bez iepriekšējām sarunām",
+   "phase": "K",
+   "agent": "Claude",
+   "branch": "claude/project-thread-2y0p9r",
+   "pr": "",
+   "ver": "–",
+   "started": "2026-12-30",
+   "last": "2026-12-30T21:20:00Z",
+   "status": "doing",
+   "blockers": "Testa vide un CONTROL aiz frāzes nav apskatīti; gaida lēmumus L16–L19",
+   "resume": "https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-2y0p9r/docs/nodosana/STATUSS.md",
+   "items": []
+  },
+  {
+   "id": "W16",
+   "name": "Projekta saglabāšana un nodošana",
+   "goal": "Lai darbu var turpināt cits konts vai aģents",
+   "phase": "K",
+   "agent": "Claude",
+   "branch": "claude/project-thread-bpo023",
+   "pr": "",
+   "ver": "–",
+   "started": "2026-12-29",
+   "last": "2026-12-30T21:20:00Z",
+   "status": "approval",
+   "blockers": "P01–P13 un P15 izdarīti; P14 turpinās darbā W17",
+   "resume": "Zaru karte: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-bpo023/docs/nodosana/ZARI.md · funkciju reģistrs: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-bpo023/docs/nodosana/FUNKCIJU_REGISTRS.md · 1.0 apjoms: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-bpo023/docs/nodosana/PLANS_1_0.md · aprobācijas plāns: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-bpo023/docs/nodosana/APROBACIJAS_PLANS.md",
+   "items": []
+  },
+  {
+   "id": "W15",
+   "name": "Vingrinājumi vadītāja nodarbībā",
+   "goal": "Vingrinājumi, dueļi un spēles nodarbībā",
+   "phase": "05",
+   "agent": "Claude",
+   "branch": "claude/project-thread-km70vw",
+   "pr": "https://github.com/cadet-tools/DrayRay/pull/34",
+   "ver": "0.72.0",
+   "started": "2026-12-29",
+   "last": "2026-12-29T17:29:00Z",
+   "status": "approval",
+   "blockers": "Gaida tavu pārbaudi",
+   "resume": "",
+   "items": [
+    "05-06"
+   ]
+  },
+  {
+   "id": "W14",
+   "name": "Ceļvedis",
+   "goal": "Lietotājs aptver visu funkcionalitāti",
+   "phase": "07",
+   "agent": "Claude",
+   "branch": "claude/project-thread-9p6pwo",
+   "pr": "https://github.com/cadet-tools/DrayRay/pull/34",
+   "ver": "0.74.0",
+   "started": "2026-12-29",
+   "last": "2026-12-29T20:57:00Z",
+   "status": "approval",
+   "blockers": "Gaida tavu pārbaudi",
+   "resume": "",
+   "items": [
+    "07-10"
+   ]
+  },
+  {
    "id": "W13",
    "name": "Režīmu sakārtošana F01–F10",
    "goal": "Kopīgas funkcijas režīmos, rezultāti pa mērķiem",
@@ -3859,9 +4014,9 @@
    "agent": "Claude",
    "branch": "claude/project-thread-r9jpnf",
    "pr": "https://github.com/cadet-tools/DrayRay/pull/34",
-   "ver": "0.69.0",
+   "ver": "0.74.0",
    "started": "2026-12-27",
-   "last": "2026-12-29T08:23:00Z",
+   "last": "2026-12-29T20:57:00Z",
    "status": "approval",
    "blockers": "Gaida tavu pārbaudi",
    "resume": "",
@@ -4042,8 +4197,8 @@
    "ver": "0.62.0",
    "started": "2026-12-28",
    "last": "2026-12-28T18:18:11+00:00",
-   "status": "testing",
-   "blockers": "Pilnais komplekts notiek; testa vidē nav",
+   "status": "approval",
+   "blockers": "Gaida tavu pārbaudi",
    "resume": "",
    "items": [
     "06-07",
@@ -4216,6 +4371,50 @@
    "later": false,
    "answer": "Neatcelt, pārcelt uz P4. Pirms izstrādes atsevišķi izvērtēt privātumu un datu aizsardzību; līdz tam video neieraksta un serverī neglabā",
    "date": "2026-12-29"
+  },
+  {
+   "id": "L16",
+   "q": "Vai DRYRAY 1.0 prasa arī 10.–13. posmu pilnā apjomā un izturētas fiziskās pārbaudes?",
+   "why": "Tu noteici, ka 1.0 aptver 13 posmu plānu; agrāk dokumentos par 1.0 sauca arī posmus 01–09. Ieteikums: jā",
+   "prio": "vidēja",
+   "impact": "1.0 apjoms",
+   "blocking": false,
+   "later": false,
+   "answer": "",
+   "date": ""
+  },
+  {
+   "id": "L17",
+   "q": "Vai 1.0 pietiek ar 13. posma uzdevumā rakstīto, bez NA17–NA23?",
+   "why": "NA idejas nav apstiprinātas. Ieteikums: jā, tās paliek pēc 1.0",
+   "prio": "vidēja",
+   "impact": "1.0 apjoms",
+   "blocking": false,
+   "later": false,
+   "answer": "",
+   "date": ""
+  },
+  {
+   "id": "L18",
+   "q": "Vai pēc 1.0 atstāt citas projektora spēles (05-08) un IP kameras (06-05), bet darbu bez interneta (03-14) iekļaut 1.0?",
+   "why": "Tie ir pieprasīti „vēlāk” vai „nav steidzami”. Ieteikums: jā",
+   "prio": "zema",
+   "impact": "1.0 apjoms",
+   "blocking": false,
+   "later": false,
+   "answer": "",
+   "date": ""
+  },
+  {
+   "id": "L19",
+   "q": "Kur glabāt neatkarīgu rezerves kopiju abiem repozitorijiem?",
+   "why": "Tagad viss ir vienā GitHub kontā. Ieteikums: tavs dators vai disks, bez jauna pakalpojuma",
+   "prio": "augsta",
+   "impact": "Datu drošība",
+   "blocking": false,
+   "later": false,
+   "answer": "",
+   "date": ""
   }
  ],
  "approvals": [
@@ -4313,44 +4512,44 @@
     {
      "id": "AP-69",
      "t": "Izvēlnē pirmais ir „Ceļvedis”: 7 tēmas un progress",
-     "result": "none",
-     "note": ""
+     "result": "na",
+     "note": "0.73.0 ceļvedi noraidīji 29.12. (B-06); to aizstāj 0.74.0 punkti AP-76 līdz AP-82"
     },
     {
      "id": "AP-70",
      "t": "„Pirmā iepazīšanās”: 5 soļi datorā atver sadaļas un izceļ vajadzīgo vietu",
-     "result": "none",
-     "note": ""
+     "result": "na",
+     "note": "0.73.0 ceļvedi noraidīji 29.12. (B-06); to aizstāj 0.74.0 punkti AP-76 līdz AP-82"
     },
     {
      "id": "AP-71",
      "t": "Tas pats telefonā: kartīte neaizsedz izcelto",
-     "result": "none",
-     "note": ""
+     "result": "na",
+     "note": "0.73.0 ceļvedi noraidīji 29.12. (B-06); to aizstāj 0.74.0 punkti AP-76 līdz AP-82"
     },
     {
      "id": "AP-72",
      "t": "Aizver ceļvedi vidū un pārlādē: progress paliek, un var spiest „Turpināt”",
-     "result": "none",
-     "note": ""
+     "result": "na",
+     "note": "0.73.0 ceļvedi noraidīji 29.12. (B-06); to aizstāj 0.74.0 punkti AP-76 līdz AP-82"
     },
     {
      "id": "AP-73",
      "t": "Pēc pabeigšanas redzams 100% un „Atkārtot”",
-     "result": "none",
-     "note": ""
+     "result": "na",
+     "note": "0.73.0 ceļvedi noraidīji 29.12. (B-06); to aizstāj 0.74.0 punkti AP-76 līdz AP-82"
     },
     {
      "id": "AP-74",
      "t": "Vadītāja vidē soļi rāda nodarbību un rezultātus",
-     "result": "none",
-     "note": ""
+     "result": "na",
+     "note": "0.73.0 ceļvedi noraidīji 29.12. (B-06); to aizstāj 0.74.0 punkti AP-76 līdz AP-82"
     },
     {
      "id": "AP-75",
      "t": "Pārējām 6 tēmām ir „Izstrādē”, un „Atvērt sadaļu” strādā",
-     "result": "none",
-     "note": ""
+     "result": "na",
+     "note": "0.73.0 ceļvedi noraidīji 29.12. (B-06); to aizstāj 0.74.0 punkti AP-76 līdz AP-82"
     }
    ],
    "table": ""
@@ -4881,8 +5080,14 @@
     {
      "id": "AP-12",
      "t": "Cik logu var salikt ar savām kamerām un telefoniem (robeža 12)",
+     "result": "na",
+     "note": "ID dublējās ar 0.61.0 pārbaudi; šī pārbaude turpinās kā AP-83"
+    },
+    {
+     "id": "AP-83",
+     "t": "Cik logu var salikt ar savām kamerām un telefoniem (robeža 12)",
      "result": "none",
-     "note": ""
+     "note": "Līdz 30.12. kļūdaini ar ID AP-12, kas jau piederēja citai pārbaudei (vingrinājumi, dueļi un bibliotēka)"
     },
     {
      "id": "AP-22",
@@ -5261,7 +5466,18 @@
    "link": "https://github.com/cadet-tools/DrayRay/blob/main/docs/DRYRAY_NEATRISINATIE.md",
    "history": [
     "26.12. konstatēta",
-    "27.12. labota 0.47.0"
+    "27.12. labota 0.47.0",
+    "30.12. sasaiste: prasība 03-08; aprobācijas punkts –; commit bf41f31; trūkst: aprobācijas punkts"
+   ],
+   "items": [
+    "03-08"
+   ],
+   "checks": [],
+   "fix": [
+    "bf41f31"
+   ],
+   "missing": [
+    "aprobācijas punkts"
    ]
   },
   {
@@ -5279,7 +5495,18 @@
    "link": "https://github.com/cadet-tools/DrayRay/blob/main/docs/DRYRAY_NEATRISINATIE.md",
    "history": [
     "26.12. konstatēta",
-    "27.12. labota 0.47.0"
+    "27.12. labota 0.47.0",
+    "30.12. sasaiste: prasība 03-08; aprobācijas punkts –; commit 8714f5d; trūkst: aprobācijas punkts"
+   ],
+   "items": [
+    "03-08"
+   ],
+   "checks": [],
+   "fix": [
+    "8714f5d"
+   ],
+   "missing": [
+    "aprobācijas punkts"
    ]
   },
   {
@@ -5297,7 +5524,18 @@
    "link": "https://github.com/cadet-tools/DrayRay/blob/main/docs/DRYRAY_NEATRISINATIE.md",
    "history": [
     "26.12. konstatēta",
-    "27.12. labota 0.47.0"
+    "27.12. labota 0.47.0",
+    "30.12. sasaiste: prasība 03-08; aprobācijas punkts –; commit bf41f31; trūkst: aprobācijas punkts"
+   ],
+   "items": [
+    "03-08"
+   ],
+   "checks": [],
+   "fix": [
+    "bf41f31"
+   ],
+   "missing": [
+    "aprobācijas punkts"
    ]
   },
   {
@@ -5315,7 +5553,18 @@
    "link": "https://github.com/cadet-tools/DrayRay/blob/main/docs/DRYRAY_NEATRISINATIE.md",
    "history": [
     "26.12. konstatēta",
-    "27.12. labota 0.47.0"
+    "27.12. labota 0.47.0",
+    "30.12. sasaiste: prasība 03-08; aprobācijas punkts –; commit bf41f31; trūkst: aprobācijas punkts"
+   ],
+   "items": [
+    "03-08"
+   ],
+   "checks": [],
+   "fix": [
+    "bf41f31"
+   ],
+   "missing": [
+    "aprobācijas punkts"
    ]
   },
   {
@@ -5333,7 +5582,18 @@
    "link": "https://github.com/cadet-tools/DrayRay/blob/main/docs/DRYRAY_NEATRISINATIE.md",
    "history": [
     "26.12. konstatēta",
-    "27.12. labota 0.47.0"
+    "27.12. labota 0.47.0",
+    "30.12. sasaiste: prasība 03-08; aprobācijas punkts –; commit 8714f5d; trūkst: aprobācijas punkts"
+   ],
+   "items": [
+    "03-08"
+   ],
+   "checks": [],
+   "fix": [
+    "8714f5d"
+   ],
+   "missing": [
+    "aprobācijas punkts"
    ]
   },
   {
@@ -5351,7 +5611,18 @@
    "link": "https://github.com/cadet-tools/DrayRay/blob/main/docs/DRYRAY_NEATRISINATIE.md",
    "history": [
     "26.12. konstatēta",
-    "27.12. labota 0.47.0"
+    "27.12. labota 0.47.0",
+    "30.12. sasaiste: prasība 03-08; aprobācijas punkts –; commit 8714f5d; trūkst: aprobācijas punkts"
+   ],
+   "items": [
+    "03-08"
+   ],
+   "checks": [],
+   "fix": [
+    "8714f5d"
+   ],
+   "missing": [
+    "aprobācijas punkts"
    ]
   },
   {
@@ -5369,7 +5640,18 @@
    "link": "https://github.com/cadet-tools/DrayRay/blob/main/docs/DRYRAY_NEATRISINATIE.md",
    "history": [
     "26.12. konstatēta",
-    "27.12. labota 0.47.0"
+    "27.12. labota 0.47.0",
+    "30.12. sasaiste: prasība 03-08; aprobācijas punkts –; commit 8714f5d; trūkst: aprobācijas punkts"
+   ],
+   "items": [
+    "03-08"
+   ],
+   "checks": [],
+   "fix": [
+    "8714f5d"
+   ],
+   "missing": [
+    "aprobācijas punkts"
    ]
   },
   {
@@ -5387,7 +5669,18 @@
    "link": "https://github.com/cadet-tools/DrayRay/blob/main/docs/DRYRAY_NEATRISINATIE.md",
    "history": [
     "26.12. konstatēta",
-    "27.12. labota 0.47.0"
+    "27.12. labota 0.47.0",
+    "30.12. sasaiste: prasība 03-08; aprobācijas punkts –; commit bf41f31; trūkst: aprobācijas punkts"
+   ],
+   "items": [
+    "03-08"
+   ],
+   "checks": [],
+   "fix": [
+    "bf41f31"
+   ],
+   "missing": [
+    "aprobācijas punkts"
    ]
   },
   {
@@ -5405,7 +5698,18 @@
    "link": "https://github.com/cadet-tools/DrayRay/blob/main/docs/DRYRAY_NEATRISINATIE.md",
    "history": [
     "26.12. konstatēta",
-    "27.12. labota 0.47.0"
+    "27.12. labota 0.47.0",
+    "30.12. sasaiste: prasība 03-08; aprobācijas punkts –; commit 8714f5d; trūkst: aprobācijas punkts"
+   ],
+   "items": [
+    "03-08"
+   ],
+   "checks": [],
+   "fix": [
+    "8714f5d"
+   ],
+   "missing": [
+    "aprobācijas punkts"
    ]
   },
   {
@@ -5423,7 +5727,18 @@
    "link": "https://github.com/cadet-tools/DrayRay/blob/main/docs/DRYRAY_NEATRISINATIE.md",
    "history": [
     "26.12. konstatēta",
-    "27.12. labota 0.47.0"
+    "27.12. labota 0.47.0",
+    "30.12. sasaiste: prasība 03-08; aprobācijas punkts –; commit 8714f5d; trūkst: aprobācijas punkts"
+   ],
+   "items": [
+    "03-08"
+   ],
+   "checks": [],
+   "fix": [
+    "8714f5d"
+   ],
+   "missing": [
+    "aprobācijas punkts"
    ]
   },
   {
@@ -5441,7 +5756,18 @@
    "link": "https://github.com/cadet-tools/DrayRay/blob/main/docs/DRYRAY_NEATRISINATIE.md",
    "history": [
     "26.12. konstatēta",
-    "27.12. labota 0.47.0"
+    "27.12. labota 0.47.0",
+    "30.12. sasaiste: prasība 03-08; aprobācijas punkts –; commit bf41f31; trūkst: aprobācijas punkts"
+   ],
+   "items": [
+    "03-08"
+   ],
+   "checks": [],
+   "fix": [
+    "bf41f31"
+   ],
+   "missing": [
+    "aprobācijas punkts"
    ]
   },
   {
@@ -5459,7 +5785,18 @@
    "link": "https://github.com/cadet-tools/DrayRay/blob/main/docs/DRYRAY_NEATRISINATIE.md",
    "history": [
     "26.12. konstatēta",
-    "27.12. labota 0.47.0"
+    "27.12. labota 0.47.0",
+    "30.12. sasaiste: prasība 03-08; aprobācijas punkts –; commit bf41f31; trūkst: aprobācijas punkts"
+   ],
+   "items": [
+    "03-08"
+   ],
+   "checks": [],
+   "fix": [
+    "bf41f31"
+   ],
+   "missing": [
+    "aprobācijas punkts"
    ]
   },
   {
@@ -5477,7 +5814,18 @@
    "link": "https://github.com/cadet-tools/DrayRay/blob/main/docs/DRYRAY_NEATRISINATIE.md",
    "history": [
     "26.12. konstatēta",
-    "27.12. labota 0.47.0"
+    "27.12. labota 0.47.0",
+    "30.12. sasaiste: prasība 03-08; aprobācijas punkts –; commit 8714f5d; trūkst: aprobācijas punkts"
+   ],
+   "items": [
+    "03-08"
+   ],
+   "checks": [],
+   "fix": [
+    "8714f5d"
+   ],
+   "missing": [
+    "aprobācijas punkts"
    ]
   },
   {
@@ -5495,7 +5843,18 @@
    "link": "https://github.com/cadet-tools/DrayRay/blob/main/docs/DRYRAY_NEATRISINATIE.md",
    "history": [
     "26.12. konstatēta",
-    "27.12. labota 0.47.0"
+    "27.12. labota 0.47.0",
+    "30.12. sasaiste: prasība 03-08; aprobācijas punkts –; commit 8714f5d; trūkst: aprobācijas punkts"
+   ],
+   "items": [
+    "03-08"
+   ],
+   "checks": [],
+   "fix": [
+    "8714f5d"
+   ],
+   "missing": [
+    "aprobācijas punkts"
    ]
   },
   {
@@ -5511,7 +5870,18 @@
    "fixedIn": "",
    "approbation": "Nav pārbaudīts",
    "link": "https://github.com/cadet-tools/DrayRay/blob/main/docs/DRYRAY_NEATRISINATIE.md",
-   "history": []
+   "history": [
+    "30.12. sasaiste: prasība 11-03; aprobācijas punkts –; commit –; trūkst: aprobācijas punkts; labojums (plānots 11. posmā)"
+   ],
+   "items": [
+    "11-03"
+   ],
+   "checks": [],
+   "fix": [],
+   "missing": [
+    "aprobācijas punkts",
+    "labojums (plānots 11. posmā)"
+   ]
   },
   {
    "id": "K2",
@@ -5526,7 +5896,18 @@
    "fixedIn": "",
    "approbation": "Nav pārbaudīts",
    "link": "https://github.com/cadet-tools/DrayRay/blob/main/docs/DRYRAY_NEATRISINATIE.md",
-   "history": []
+   "history": [
+    "30.12. sasaiste: prasība 11-04; aprobācijas punkts –; commit –; trūkst: aprobācijas punkts; labojums (plānots 11. posmā)"
+   ],
+   "items": [
+    "11-04"
+   ],
+   "checks": [],
+   "fix": [],
+   "missing": [
+    "aprobācijas punkts",
+    "labojums (plānots 11. posmā)"
+   ]
   },
   {
    "id": "K3",
@@ -5541,7 +5922,18 @@
    "fixedIn": "",
    "approbation": "Nav pārbaudīts",
    "link": "https://github.com/cadet-tools/DrayRay/blob/main/docs/DRYRAY_NEATRISINATIE.md",
-   "history": []
+   "history": [
+    "30.12. sasaiste: prasība 11-05; aprobācijas punkts –; commit –; trūkst: aprobācijas punkts; labojums (plānots 11. posmā)"
+   ],
+   "items": [
+    "11-05"
+   ],
+   "checks": [],
+   "fix": [],
+   "missing": [
+    "aprobācijas punkts",
+    "labojums (plānots 11. posmā)"
+   ]
   },
   {
    "id": "K4",
@@ -5556,7 +5948,20 @@
    "fixedIn": "0.21.4",
    "approbation": "Nav pārbaudīts",
    "link": "https://github.com/cadet-tools/DrayRay/blob/main/docs/DRYRAY_NEATRISINATIE.md",
-   "history": []
+   "history": [
+    "30.12. sasaiste: prasība 11-02; aprobācijas punkts –; commit 06e2986, be3d204; trūkst: aprobācijas punkts"
+   ],
+   "items": [
+    "11-02"
+   ],
+   "checks": [],
+   "fix": [
+    "06e2986",
+    "be3d204"
+   ],
+   "missing": [
+    "aprobācijas punkts"
+   ]
   },
   {
    "id": "K5",
@@ -5571,7 +5976,18 @@
    "fixedIn": "",
    "approbation": "Nav pārbaudīts",
    "link": "https://github.com/cadet-tools/DrayRay/blob/main/docs/DRYRAY_NEATRISINATIE.md",
-   "history": []
+   "history": [
+    "30.12. sasaiste: prasība 11-06; aprobācijas punkts –; commit –; trūkst: aprobācijas punkts; labojums (plānots 11. posmā)"
+   ],
+   "items": [
+    "11-06"
+   ],
+   "checks": [],
+   "fix": [],
+   "missing": [
+    "aprobācijas punkts",
+    "labojums (plānots 11. posmā)"
+   ]
   },
   {
    "id": "K6",
@@ -5586,7 +6002,18 @@
    "fixedIn": "",
    "approbation": "Nav pārbaudīts",
    "link": "https://github.com/cadet-tools/DrayRay/blob/main/docs/DRYRAY_NEATRISINATIE.md",
-   "history": []
+   "history": [
+    "30.12. sasaiste: prasība 11-07; aprobācijas punkts –; commit –; trūkst: aprobācijas punkts; labojums (plānots 11. posmā)"
+   ],
+   "items": [
+    "11-07"
+   ],
+   "checks": [],
+   "fix": [],
+   "missing": [
+    "aprobācijas punkts",
+    "labojums (plānots 11. posmā)"
+   ]
   },
   {
    "id": "K17",
@@ -5601,7 +6028,18 @@
    "fixedIn": "",
    "approbation": "Nav pārbaudīts",
    "link": "https://github.com/cadet-tools/DrayRay/blob/main/docs/DRYRAY_NEATRISINATIE.md",
-   "history": []
+   "history": [
+    "30.12. sasaiste: prasība 11-08; aprobācijas punkts –; commit –; trūkst: aprobācijas punkts; labojums (plānots 11. posmā)"
+   ],
+   "items": [
+    "11-08"
+   ],
+   "checks": [],
+   "fix": [],
+   "missing": [
+    "aprobācijas punkts",
+    "labojums (plānots 11. posmā)"
+   ]
   },
   {
    "id": "B-01",
@@ -5616,7 +6054,19 @@
    "fixedIn": "0.48.0",
    "approbation": "Nav pārbaudīts",
    "link": "https://github.com/cadet-tools/DrayRay/blob/main/docs/DRYRAY_NEATRISINATIE.md",
-   "history": []
+   "history": [
+    "30.12. sasaiste: prasība 03-01; aprobācijas punkts –; commit d5cd0b4; trūkst: aprobācijas punkts"
+   ],
+   "items": [
+    "03-01"
+   ],
+   "checks": [],
+   "fix": [
+    "d5cd0b4"
+   ],
+   "missing": [
+    "aprobācijas punkts"
+   ]
   },
   {
    "id": "B-02",
@@ -5631,7 +6081,23 @@
    "fixedIn": "",
    "approbation": "Nav pārbaudīts (0.55.0 ir brīdinājums, ne labojums)",
    "link": "https://github.com/cadet-tools/DrayRay/blob/main/docs/DRYRAY_PLANS.md",
-   "history": []
+   "history": [
+    "30.12. sasaiste: prasība 03-01, T-12, T-13; aprobācijas punkts AP-08; commit 77a5312; trūkst: labojums: 77a5312 un AP-08 ir tikai brīdinājums; T-13 nav sākts"
+   ],
+   "items": [
+    "03-01",
+    "T-12",
+    "T-13"
+   ],
+   "checks": [
+    "AP-08"
+   ],
+   "fix": [
+    "77a5312"
+   ],
+   "missing": [
+    "labojums: 77a5312 un AP-08 ir tikai brīdinājums; T-13 nav sākts"
+   ]
   },
   {
    "id": "B-03",
@@ -5647,7 +6113,19 @@
    "approbation": "Codex apmācības sadaļu apstiprināji 27.12.",
    "link": "https://github.com/cadet-tools/DrayRay/blob/main/docs/DRYRAY_NEATRISINATIE.md",
    "history": [
-    "0.46.2–0.46.3 labots"
+    "0.46.2–0.46.3 labots",
+    "30.12. sasaiste: prasība 02-04; aprobācijas punkts –; commit 2314b49, ae790f5; trūkst: aprobācijas punkts"
+   ],
+   "items": [
+    "02-04"
+   ],
+   "checks": [],
+   "fix": [
+    "2314b49",
+    "ae790f5"
+   ],
+   "missing": [
+    "aprobācijas punkts"
    ]
   },
   {
@@ -5663,7 +6141,16 @@
    "fixedIn": "",
    "approbation": "Nav attiecināms",
    "link": "https://github.com/cadet-tools/DrayRay/actions/runs/52302195228",
-   "history": []
+   "history": [
+    "30.12. sasaiste: prasība –; aprobācijas punkts –; commit –; trūkst: prasība un aprobācijas punkts neattiecas (testa kļūda); labojums"
+   ],
+   "items": [],
+   "checks": [],
+   "fix": [],
+   "missing": [
+    "prasība un aprobācijas punkts neattiecas (testa kļūda)",
+    "labojums"
+   ]
   },
   {
    "id": "B-05",
@@ -5680,8 +6167,23 @@
    "link": "https://dryray-control.cadet-latvia.workers.dev/#defekti",
    "history": [
     "Iespējamais cēlonis: redz vienu robežkodu; labojums 0.66.1 top",
-    "29.12.: 0.66.1 testa vidē"
-   ]
+    "29.12.: 0.66.1 testa vidē",
+    "30.12. sasaiste: prasība T-15; aprobācijas punkts AP-33, AP-44, AP-45, AP-46; commit a108bac, 9c380a5"
+   ],
+   "items": [
+    "T-15"
+   ],
+   "checks": [
+    "AP-33",
+    "AP-44",
+    "AP-45",
+    "AP-46"
+   ],
+   "fix": [
+    "a108bac",
+    "9c380a5"
+   ],
+   "missing": []
   },
   {
    "id": "B-06",
@@ -5698,8 +6200,25 @@
    "link": "https://dryray-control.cadet-latvia.workers.dev/#defekti",
    "history": [
     "29.12.: 0.74.0 uzbūvēta zarā, gaida atļauju testa videi",
-    "29.12.: 0.74.0 testa vidē"
-   ]
+    "29.12.: 0.74.0 testa vidē",
+    "30.12. sasaiste: prasība 07-10; aprobācijas punkts AP-76, AP-77, AP-78, AP-79, AP-80, AP-81, AP-82; commit 8d8e93c"
+   ],
+   "items": [
+    "07-10"
+   ],
+   "checks": [
+    "AP-76",
+    "AP-77",
+    "AP-78",
+    "AP-79",
+    "AP-80",
+    "AP-81",
+    "AP-82"
+   ],
+   "fix": [
+    "8d8e93c"
+   ],
+   "missing": []
   }
  ],
  "restore": [
@@ -5989,7 +6508,7 @@
    "date": "2026-12-29",
    "summary": "Loga pogas ar nosaukumiem šaurā logā, mērķu pogas 4 rindā, platāki paneļi, mērķis pārliekams uz citu logu",
    "agent": "Claude",
-   "commit": "9c380a5",
+   "commit": "6950da0",
    "pr": "https://github.com/cadet-tools/DrayRay/pull/34",
    "checks": "GitHub pilnais komplekts izturēts (imitācija)",
    "env": "Testa vidē (kopā ar 0.66.1)",
@@ -6184,7 +6703,7 @@
    "date": "2026-12-28",
    "summary": "Pie izvēlēm visā programmā „?” ar īsu skaidrojumu (datorā arī uzvirzot peli). Garās paskaidrojuma rindas, ko tas aizstāj, ekrānā vairs nestāv. Uztveršana un punkti nemainās. Versiju numuri 0.56–0.57 rezervēti paralēliem darbiem.",
    "agent": "Claude",
-   "commit": "9a72dba",
+   "commit": "427701f",
    "pr": "",
    "checks": "Nav pierakstīts atsevišķi",
    "env": "Testa vidē (kā daļa no 0.61.0)",
@@ -6220,7 +6739,7 @@
    "date": "2026-12-28",
    "summary": "Tuvināšanas lodziņā „Spoguļattēls”: apgriež kameras skatu pa kreisi un pa labi. Trāpījumu uztveršana nemainās.",
    "agent": "Claude",
-   "commit": "d27424a",
+   "commit": "1f48e2d",
    "pr": "",
    "checks": "Nav pierakstīts atsevišķi",
    "env": "Testa vidē (kā daļa no 0.61.0)",
@@ -6232,7 +6751,7 @@
    "date": "2026-12-28",
    "summary": "Telefona kamerai datorā redz saņemto kadru skaitu; ja to ir par maz, parādās brīdinājums, jo īss zibsnis var pazust.",
    "agent": "Claude",
-   "commit": "c2b7466",
+   "commit": "b7452d0",
    "pr": "https://github.com/cadet-tools/DrayRay/pull/34",
    "checks": "Izturētas pirms izvietošanas",
    "env": "Testa vidē (kā daļa no 0.55.0)",
@@ -6279,7 +6798,7 @@
    "date": "2026-12-28",
    "summary": "Ķeksis „Vienai personai vairāki mērķi” mērķa loga iestatījumos un individuālā treniņa sānu panelī; atlasa lapas 1–4, ko lietot. Tām jābūt vienas kameras attēlā, noteikšana automātiska. Izvēlas, vai sērija ir viena visiem mērķiem vai katrā mērķī sava (individuā…",
    "agent": "Claude",
-   "commit": "c282388",
+   "commit": "09b35b8",
    "pr": "",
    "checks": "Izturētas pirms izvietošanas",
    "env": "Testa vidē (kā daļa no 0.55.0)",
@@ -6335,7 +6854,7 @@
    "date": "2026-12-28",
    "summary": "Publiskajā adresē imitētās demonstrācijas vietā ir īstā programma.",
    "agent": "Claude",
-   "commit": "5d1485d",
+   "commit": "dc7840d",
    "pr": "https://github.com/cadet-tools/DrayRay/pull/38",
    "checks": "Publiskā pārbaude izturēta (imitēta kamera)",
    "env": "Publiskā vide",
@@ -6357,7 +6876,7 @@
    "date": "2026-12-28",
    "summary": "Iemesls pie neaktīvas „Uz treniņu” tagad ir dzeltena brīdinājuma poga vienā rindā ar pogām; tā ved uz posmu „Drošība”. 0.49.1 pelēko tekstu nevarēja pamanīt.",
    "agent": "Claude",
-   "commit": "4202bb0",
+   "commit": "200630f",
    "pr": "https://github.com/cadet-tools/DrayRay/pull/33",
    "checks": "Nav pierakstīts atsevišķi",
    "env": "Iekļauta publiskajā 0.49.3",
@@ -6463,7 +6982,7 @@
    "date": "2026-12-26",
    "summary": "Dizaina kandidāts Jāņa pārbaudei darba zarā. Vienādoti vadīklu izmēri, anketas, kartīšu atstarpes un soļu virsraksti. Īsos logos uzlabota rezultātu un izglītības uzdevumu redzamība. Pievienotas vizuālās pārbaudes abās valodās un attēli salīdzināšanai. Programm…",
    "agent": "Codex",
-   "commit": "75e9969",
+   "commit": "27f38f2",
    "pr": "",
    "checks": "Nav pierakstīts atsevišķi",
    "env": "Iekļauta publiskajā 0.49.3",
@@ -6523,7 +7042,7 @@
    "date": "2026-12-25",
    "summary": "„Nodarbības iestatījumi” un „Parādīt adresi” izskatās kā pogas ar bultiņu, lai var redzēt, ka tos var atvērt.",
    "agent": "Claude",
-   "commit": "1d8d753",
+   "commit": "ad015b5",
    "pr": "",
    "checks": "Nav pierakstīts atsevišķi",
    "env": "Iekļauta publiskajā 0.49.3",
@@ -6535,7 +7054,7 @@
    "date": "2026-12-25",
    "summary": "Rezultātu ekrāns testa vidē un demonstrācijā rādīja „404”: lapa `results.html` netika likta būvē. Ja lapa neatveras, logs aizveras ar paziņojumu, nevis atkārtoti rāda „Negaidīta kļūda”.",
    "agent": "Claude",
-   "commit": "1ec8937",
+   "commit": "eb817fd",
    "pr": "",
    "checks": "Nav pierakstīts atsevišķi",
    "env": "Iekļauta publiskajā 0.49.3",
@@ -6595,7 +7114,7 @@
    "date": "2026-12-25",
    "summary": "Dalībnieka telefona vēsturē vairs nepazūd sērija, kurai visi šāvienu skaitļi sakrīt ar iepriekšējo.",
    "agent": "Claude",
-   "commit": "c0d3cf2",
+   "commit": "2a46f16",
    "pr": "",
    "checks": "Nav pierakstīts atsevišķi",
    "env": "Iekļauta publiskajā 0.49.3",
@@ -6643,7 +7162,7 @@
    "date": "2026-12-25",
    "summary": "Kājene ir viena tieva josla: pa kreisi izstrādātājs CADET.LV (saite uz e-pastu), pa labi DRYRAY ar versiju, viens paziņojums, ka rīks ir izstrādē, un privātuma politika; telefonā divas rindas. Autora vārda programmā vairs nav.",
    "agent": "Claude",
-   "commit": "8c1769a",
+   "commit": "84b2fd3",
    "pr": "",
    "checks": "Nav pierakstīts atsevišķi",
    "env": "Iekļauta publiskajā 0.49.3",
@@ -6751,7 +7270,7 @@
    "date": "2026-12-25",
    "summary": "Posms 03.c: savienotu telefonu var lietot par treniņa kameru gan individuālajā, gan vadītāja vidē. Attēlu apstrādā dators ar to pašu uztveršanu, ko web kamerai; dzinējs nav mainīts. Ar lāzeru nav pārbaudīts.",
    "agent": "Claude",
-   "commit": "e39d459",
+   "commit": "59d02b4",
    "pr": "https://github.com/cadet-tools/DrayRay/pull/23",
    "checks": "Nav pierakstīts atsevišķi",
    "env": "Iekļauta publiskajā 0.49.3",
@@ -6895,7 +7414,7 @@
    "date": "2026-12-23",
    "summary": "Auto kalibrācija fonu mēra pareizi (K4): `p95` tagad ir 95. procentile, nevis 5. Slieksnis ir virs papīra spilgtuma, un „Pārāk gaišs fons” pēc kalibrācijas vairs nerodas no šīs kļūdas. Dzinēja etalonā mainītas tikai divas auto kalibrācijas virknes (slieksnis 9…",
    "agent": "Claude",
-   "commit": "",
+   "commit": "be3d204",
    "pr": "",
    "checks": "Nav pierakstīts atsevišķi",
    "env": "Iekļauta publiskajā 0.49.3",
@@ -7063,7 +7582,7 @@
    "date": "2026-12-22",
    "summary": "Pauze katram šāvējam un visiem, arī ar taustiņu P. Pauzes laiks netiek skaitīts (R8).",
    "agent": "Claude",
-   "commit": "",
+   "commit": "6b9aba0",
    "pr": "",
    "checks": "Nav pierakstīts atsevišķi",
    "env": "Iekļauta publiskajā 0.49.3",
@@ -7110,7 +7629,10 @@
   "2026-12-29T19:50:00Z#3a1e11",
   "2026-12-29T21:20:00Z#9544a0",
   "2026-12-29T22:30:00Z#1cc050",
-  "2026-12-30T17:30:00Z#946a15"
+  "2026-12-30T17:30:00Z#946a15",
+  "2026-12-30T17:40:00Z#062851",
+  "2026-12-30T17:50:00Z#2a3213",
+  "2026-12-30T21:20:00Z#e8c239"
  ],
  "notes": [
   {
@@ -8885,9 +9407,17 @@
    "id": "PZ-222",
    "d": "12-30",
    "g": "Darba kārtība un projekta noteikumi",
-   "t": "Pilnīga projekta saglabāšana un nodošana citam kontam (zari, funkciju un prasību reģistri, aprobācijas plāns); P16–P25 aprobācijas režīmu nesākt, to pārņems nākamais konts",
+   "t": "Pilnīga projekta saglabāšana, lai to var pārņemt jebkurš īpašnieka autorizēts AI, konts vai cilvēks, arī iepriekšējais pēc atgriešanās (zari, funkciju un prasību reģistri, aprobācijas plāns; viena uzskaite). P16–P25 aprobācijas režīmu vēl nesākt; Outland ir tikai pašlaik paredzētais nākamais izstrādātājs",
    "st": "open",
-   "e": "Dara dokumentācijas pārņemšanas darbs; CONTROL nodošana: docs/HANDOFF_CONTROL.md"
+   "e": "Dokumentācija un reģistri zarā bpo023; neatkarīgā pārbaude P14 notiek zarā 2y0p9r (docs/nodosana/STATUSS.md)"
+  },
+  {
+   "id": "PZ-223",
+   "d": "12-30",
+   "g": "Darba kārtība un projekta noteikumi",
+   "t": "Pārņemšanas pārbaude P14, audita nepilnības A01–A09 un pēc tam integrētais aprobācijas režīms P16–P25 testa vidē",
+   "st": "open",
+   "e": "P14 un A01–A09: docs/nodosana/STATUSS.md; P16–P25 nav sākts"
   }
  ]
 }

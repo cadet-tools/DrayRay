@@ -63,4 +63,4 @@ Jāņa pastāvīga prasība (29.12.2026.): punktus, ko viņš pasaka projekta sa
 - Progress ir prasību skaits (bez atliktām, atceltām un neattiecināmām), ne darba stundas.
 - Būve: `cloudflare/build-test.cjs` kopē mapi `progress/`. Zaram, ko liek testa vidē, šīm rindām jābūt, citādi lapa pazūd.
 
-Pārņemšanai citā kontā vai aģentā: [docs/HANDOFF_CONTROL.md](../docs/HANDOFF_CONTROL.md).
+Pārņemšanai (jebkurš autorizēts AI, konts vai cilvēks): [docs/HANDOFF_CONTROL.md](../docs/HANDOFF_CONTROL.md).
