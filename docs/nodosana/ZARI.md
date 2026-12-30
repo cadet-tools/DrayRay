@@ -1,4 +1,4 @@
-# Zaru karte (30.12.2026., pārbaudīta vēlreiz 21:30 UTC)
+# Zaru karte (30.12.2026., pārbaudīta vēlreiz vakarā)
 
 GitHub `cadet-tools/DrayRay` ir **58 zari** (57 iepriekšējā auditā un jaunais `…2y0p9r`), tagu nav. `…` nozīmē `claude/project-thread-`. Tabula ir momentuzņēmums; pirms rīkojies, pārbaudi ar `git fetch --all`.
 
@@ -11,8 +11,8 @@ GitHub `cadet-tools/DrayRay` ir **58 zari** (57 iepriekšējā auditā un jaunai
 
 | Zars | Pēdējais commit | Uzdevums | PR | Vēsturē | Stāvoklis un kāpēc saglabāt |
 |---|---|---|---|---|---|
-| `…2y0p9r` | šis zars; `git log -1` | P14 pārbaude un audits A01–A09 | – | nē | **aktīvs**: `bpo023` + `v2vjrk` + jaunākie dokumenti |
-| `…bpo023` | `bd4b10b` 12-30 | pārņemšanas dokumentācija (P01–P15) | – | nē (77 commit) | **aktīvs**: dokumentu apkopojums virs `r9jpnf`; viss ir arī `2y0p9r` |
+| `…2y0p9r` | šis zars; `git log -1` | P14 pārbaude un audits A01–A09 | – | nē | darba zars; saturs iekļauts `bpo023` |
+| `…bpo023` | `git log -1` 12-30 | pārņemšanas dokumentācija (P01–P15) | – | nē | **aktīvs**: spēkā esošie dokumenti virs `r9jpnf` |
 | `…r9jpnf` | `45c9ffa` 12-30 | apvienotā testa versija | 34 atvērts (melnraksts) | testa zarā | **aktīvs**: jaunākais programmas kods (0.74.0), testa vide; push to pārraksta |
 | `…b66q7r-taktiskie` | `a549e22` 12-30 | vingrinājumi, dueļi, mērķu bibliotēka | – | nē (1 commit) | kods iekļauts testa zarā; tikai nodošanas piezīme virs tā |
 | `…pm6k14` | `4253f9b` 12-30 | Studio | – | nē (1 commit) | kods iekļauts testa zarā; tikai nodošanas piezīme |

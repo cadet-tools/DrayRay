@@ -13,7 +13,7 @@
 | 3. Testa versija | 0.74.0 (zars `r9jpnf`, PR 34) |
 | 4. CONTROL versija | 1.4.0 |
 | 5. Jaunākais kods | `claude/project-thread-r9jpnf`; `bpo023` satur to pašu programmas kodu |
-| 6. Spēkā esošā dokumentācija | `claude/project-thread-2y0p9r` (satur visu `bpo023` un jaunākos labojumus) |
+| 6. Spēkā esošā dokumentācija | `claude/project-thread-bpo023` (30.12. vakarā atjaunots ar P14 un A01–A09 rezultātiem; Jāņa lēmums) |
 | 7. CONTROL un tā dati | `claude/project-thread-v2vjrk` |
 | 8. Nepabeigts darbs zaros | `mwjxn4-03f` (bez interneta); PR 40, 29, 28 atvērti, saturs jau `r9jpnf`; pārējais [zaru kartē](nodosana/ZARI.md) |
 | 9. Gaida testa vidi | rinda ir tukša |
@@ -51,8 +51,8 @@
 | `main` | publiskā programma 0.49.3 | push vai apvienošana **publicē publisko vidi** |
 | `r9jpnf` (PR 34, melnraksts) | apvienotā testa versija 0.74.0; jaunākais kods | push **pārraksta testa vidi** |
 | `v2vjrk` | DRYRAY CONTROL un progresa dati | koda push izvieto CONTROL; `data.json` maiņa neko neizvieto |
-| `2y0p9r` | **spēkā esošā dokumentācija**: `bpo023` + P14 un A01–A09 rezultāti + CONTROL dati | neko neizvieto, kamēr nav PR |
-| `bpo023` | iepriekšējais dokumentācijas zars: `r9jpnf` kods + visu pavedienu dokumenti | neko neizvieto, kamēr nav PR |
+| `bpo023` | **spēkā esošā dokumentācija**: `r9jpnf` kods + visu pavedienu dokumenti, P14 un A01–A09 rezultāti | neko neizvieto, kamēr nav PR |
+| `2y0p9r` | darba zars, kurā P14 un A01–A09 tapa; saturs iekļauts `bpo023` | neko neizvieto, kamēr nav PR |
 | `mwjxn4-03f` | darbs bez interneta, nepabeigts | vēlāk |
 | `mwjxn4-041`, `codex/v0461-testi` | atcelts un aizstāts darbs | neņem |
 
