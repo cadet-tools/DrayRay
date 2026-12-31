@@ -156,6 +156,8 @@ export class Shooter {
     this._heldHit = null;        // šāviens, kas gaida, vai kamera nesāk kustēties (_settleHit)
     this._restUntil = 0;
     this.turned = false;         // sērijas laikā kamera pagriezta uz citu mērķi (turnTo): šāvieniem ir mērķa numurs
+    this.split = false;          // vai loga daļas zīmē flow/camGrid.js vai flow/windowCams.js
+    this._pane = null;           // papildu mērķis, ko drawPane tagad zīmē
     this.wide = false;           // mērķis pazudis: rāda visu kadru, līdz mērķis droši atrasts
     this._calmSince = null;
     this._wideOwn = false;       // tuvinājumu pēc pazušanas mainījis pats lietotājs
@@ -604,7 +606,10 @@ export class Shooter {
   }
 
   // Vai šāviens redzams loga kameras attēlā (citas kameras trāpījumi tur nav zīmējami).
-  _shownHere(shot) { return !(this.turned && shot.target && shot.target !== this.targetIndex + 1) && !this.extras.some((x) => x.camera && x.index === shot.target - 1); }
+  // Kurš mērķis šajā audeklā vienīgais redzams, ja logs dalīts pa mērķiem; citādi null.
+  get _only() { return this._pane ? this._pane.index : this.turned || (this.split && !this.fullView && this._sameCamera.length) ? this.targetIndex : null; }
+
+  _shownHere(shot) { return !(this._only !== null && shot.target && shot.target !== this._only + 1) && !(this.turned && shot.target && shot.target !== this.targetIndex + 1) && !this.extras.some((x) => x.camera && x.index === shot.target - 1); }
 
   _tracesHere(shots) { return shots.map((s) => (this._shownHere(s) ? s : { ...s, trace: [] })); }
 
@@ -1059,7 +1064,50 @@ export class Shooter {
   // Skats ir tikai tas, ko rāda: trāpījumus ārpus mērķa un izslēgtos laukumus tas nemaina.
   // Bez „Tvert ap mērķi” poga sākumā ir pelēka un paskaidro, kas tas ir; var ieslēgt vai turpināt bez.
   // Ar vairākiem mērķiem rāda visu kadru: pietuvinājums paslēptu pārējos.
-  get fullView() { return this._sameCamera.length ? true : this.viewOwn ?? this.captureAround; }
+  // Izņēmums: ja mērķu daļas zīmē flow/camGrid.js vai flow/windowCams.js (split), logā ir tikai tā galvenais mērķis.
+  get fullView() { return this._sameCamera.length ? !(this.split && this.paneTargets.length) : this.viewOwn ?? this.captureAround; }
+
+  // Tās pašas kameras papildu mērķi, kurus rāda pietuvinātus katru savā loga daļā: tikai bez „Tvert ap mērķi”
+  // un ja lietotājs nav izvēlējies visu kameras attēlu.
+  get paneTargets() { return this.captureAround || this.viewOwn || this.mode !== 'auto' ? [] : this._sameCamera.filter((x) => x.H); }
+  // Loga daļas pēc kārtas: šīs kameras mērķi, tad mērķi ar savu kameru.
+  get panes() { return [...this.paneTargets, ...this.posts]; }
+
+  // Uzzīmē tās pašas kameras papildu mērķi pietuvinātu citā audeklā. Skatu uz brīdi nomaina, lai zīmē tās pašas funkcijas.
+  drawPane(canvas, extra) {
+    const keep = [this.canvas, this.ctx, this.viewSrc, this.viewDst, this.zoom, this._pane];
+    const W = canvas.width, Hh = canvas.height, m = 0.22;
+    const seen = Object.values(extra.ids).filter((id) => this.camera.markers.some((x) => x.id === id)).length;
+    // Tas pats, kas galvenajam mērķim: pazudušu rāda visā attēlā.
+    if (seen >= SEEN_CODES) extra.lostAt = null; else extra.lostAt ??= performance.now();
+    const wide = extra.lostAt !== null && performance.now() - extra.lostAt >= 1500;
+    this.canvas = canvas;
+    this.ctx = canvas.getContext('2d');
+    this._pane = extra;
+    this.zoom = { ...NO_ZOOM, mirror: this.zoom.mirror };
+    const src = wide ? { x0: 0, y0: 0, x1: 1, y1: 1 } : unitRectInCamera(extra.Hinv, -m, -m, 1 + m, this._aspect + m), old = extra.paneSrc;
+    // Nelielu trīci nogludina, lielu pārvietošanos parāda uzreiz.
+    const jump = old ? Math.max(...['x0', 'y0', 'x1', 'y1'].map((k) => Math.abs(old[k] - src[k]))) : 1;
+    this.viewSrc = extra.paneSrc = jump > 0.1 ? src : this._smoothBox(old, src, adaptiveViewAlpha(jump));
+    this.viewDst = this._containDst(this.viewSrc, this.camera.aspect, W, Hh);
+    const ctx = this.ctx;
+    ctx.clearRect(0, 0, W, Hh);
+    this._drawCamera(ctx);
+    if (this.camera.frameData) this._drawRisk(ctx, extra.engine);
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(this.viewDst.x, this.viewDst.y, this.viewDst.w, this.viewDst.h);
+    ctx.clip();
+    this._drawExtraTargets(ctx);
+    this._drawMarks(ctx);
+    if (this.settings.showGuides && this.camera.markers.length) this._drawMyMarkers(ctx);
+    this._drawShotTraces(ctx);
+    this._drawPrepShots(ctx);
+    this._drawShots(ctx);
+    this._drawMasks(ctx);
+    ctx.restore();
+    [this.canvas, this.ctx, this.viewSrc, this.viewDst, this.zoom, this._pane] = keep;
+  }
 
   // Mainot tveršanu, skats atgriežas pie noklusējuma.
   _resetView() {
@@ -2081,6 +2129,46 @@ export class Shooter {
     return { x: (W - w) / 2, y: (Hh - h) / 2, w, h };
   }
 
+  // Sarkanā maska: kur lāzeru tagad varētu neuztvert.
+  _drawRisk(ctx, engine) {
+    const d = this.viewDst;
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(d.x, d.y, d.w, d.h);
+    ctx.clip();
+    drawDetectionMask({
+      imageData: this.camera.frameData,
+      width: this.camera.processCanvas.width,
+      height: this.camera.processCanvas.height,
+      overlayCtx: ctx,
+      deltaMin: engine.deltaMin(),
+      stride: 4,
+      region: this.viewSrc,
+      mapFn: (p) => this._normToCanvas(p),
+      cache: (engine.maskCache ||= {})
+    });
+    ctx.restore();
+  }
+
+  // Kameras kadra daļa viewSrc taisnstūrī viewDst.
+  _drawCamera(ctx) {
+    const vw = this.camera.video.videoWidth;
+    const vh = this.camera.video.videoHeight;
+    const s = this.viewSrc, d = this.viewDst;
+    const g = this._exposureGain();
+    ctx.filter = Math.abs(g - 1) > 0.02 ? `brightness(${g})` : 'none';
+    // Spoguļattēlā apgriež tikai kameras kadru; uzraksti un atzīmes paliek lasāmas.
+    ctx.save();
+    if (this.zoom.mirror) { ctx.translate(2 * d.x + d.w, 0); ctx.scale(-1, 1); }
+    ctx.drawImage(
+      this.camera.video,
+      s.x0 * vw, s.y0 * vh, (s.x1 - s.x0) * vw, (s.y1 - s.y0) * vh,
+      d.x, d.y, d.w, d.h
+    );
+    ctx.restore();
+    ctx.filter = 'none';
+  }
+
   render() {
     this._updateStartBtn();
     this._updateArmBtn();
@@ -2100,46 +2188,14 @@ export class Shooter {
 
     if (this.camera.ready) {
       this._computeView(W, Hh);
-      const vw = this.camera.video.videoWidth;
-      const vh = this.camera.video.videoHeight;
-      const s = this.viewSrc, d = this.viewDst;
-      const g = this._exposureGain();
-      ctx.filter = Math.abs(g - 1) > 0.02 ? `brightness(${g})` : 'none';
-      // Spoguļattēlā apgriež tikai kameras kadru; uzraksti un atzīmes paliek lasāmas.
-      ctx.save();
-      if (this.zoom.mirror) { ctx.translate(2 * d.x + d.w, 0); ctx.scale(-1, 1); }
-      ctx.drawImage(
-        this.camera.video,
-        s.x0 * vw, s.y0 * vh, (s.x1 - s.x0) * vw, (s.y1 - s.y0) * vh,
-        d.x, d.y, d.w, d.h
-      );
-      ctx.restore();
-      ctx.filter = 'none';
+      this._drawCamera(ctx);
     } else {
       ctx.fillStyle = '#0c1011';
       ctx.fillRect(0, 0, W, Hh);
     }
 
     // Detektēšanas risks maska — vienmēr, kur mērķis kalibrēts (tie paši sliekšņi kā šāvienam).
-    if (this.H && this.camera.frameData && this.camera.ready) {
-      const d = this.viewDst;
-      ctx.save();
-      ctx.beginPath();
-      ctx.rect(d.x, d.y, d.w, d.h);
-      ctx.clip();
-      drawDetectionMask({
-        imageData: this.camera.frameData,
-        width: this.camera.processCanvas.width,
-        height: this.camera.processCanvas.height,
-        overlayCtx: ctx,
-        deltaMin: this.engine.deltaMin(),
-        stride: 4,
-        region: this.viewSrc,
-        mapFn: (p) => this._normToCanvas(p),
-        cache: (this._maskCache ||= {})
-      });
-      ctx.restore();
-    }
+    if (this.H && this.camera.frameData && this.camera.ready) this._drawRisk(ctx, this.engine);
 
     if (this.H && this.captureAround) { this._drawZone(ctx); this._drawControlCut(ctx); this._drawZoneWait(ctx); }
     // Nepareizai lapai mērķi un figūras nezīmē, lai tā neizskatās pieņemta.
@@ -2511,7 +2567,7 @@ export class Shooter {
     ctx.lineJoin = 'round';
     for (const mark of this.marks) {
       // Mērķis citā kamerā šajā attēlā nav redzams.
-      if (mark.target && !this._shownHere(mark)) continue;
+      if (mark.target ? !this._shownHere(mark) : this._pane) continue;
       ctx.beginPath();
       outline(mark).forEach(([u, v], i) => { const p = this._unitToCanvas(u, v, mark); if (i) ctx.lineTo(p.x, p.y); else ctx.moveTo(p.x, p.y); });
       ctx.closePath();
@@ -2527,7 +2583,7 @@ export class Shooter {
   _drawExtraTargets(ctx) {
     const A = this._aspect, scale = this.canvas.width / (this.canvas.clientWidth || this.canvas.width);
     for (const x of this._sameCamera) {
-      if (!x.Hinv) continue;
+      if (!x.Hinv || (this._only !== null && this._only !== x.index)) continue;
       if (this.isWrongTarget(x.index)) { this._drawStaleTarget(ctx, x.Hinv, true); continue; }
       const quad = [[0, 0], [1, 0], [1, A], [0, A]].map(([u, v]) => this._normToCanvas(applyHomography(x.Hinv, u, v)));
       ctx.save();

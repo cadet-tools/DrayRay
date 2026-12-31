@@ -1,5 +1,5 @@
 // Kas notiek, kad mērķis pazūd: skats atiet, cits mērķis, jautājums un mērķa maiņa sērijas laikā. IMITĒTA kamera.
-// Lietojums: node mekle.cjs <ports> <mekle|jauta|serija|divi>
+// Lietojums: node mekle.cjs <ports> <mekle|jauta|serija|divi|dala|numurs>
 const L = require('./lib.cjs');
 const [port, grp] = process.argv.slice(2);
 let bad = 0;
@@ -176,6 +176,56 @@ const G = {
     await p.click('#soloStart'); await is(p, () => window.__s.state === 'live'); await p.waitForTimeout(2000);
     await place(p, [OUT, B]); await p.waitForTimeout(5000);
     ok('aizsegts mērķis sērijā: uz blakus lapu nepāriet un nejautā', (await state(p)).target === 1 && !(await p.evaluate(() => document.querySelector('#confirmDlg').open)), await state(p));
+    noErrors(p);
+  },
+  // Viena kamera, vairāki mērķi, „Netvert”: katrs atrastais mērķis pietuvināts savā loga daļā.
+  async dala(b) {
+    const views = [['dators', { width: 1366, height: 768 }, 'solo'], ['telefons', { width: 390, height: 844 }, 'solo'], ['vaditajs', { width: 1366, height: 768 }, 'instructor']];
+    await Promise.all(views.map(async ([name, vp, role]) => {
+      const p = await page(b, { vp, role });
+      await load(p, L.sheets.slice(0, 3), [{ x: 40, y: 60, w: 260 }, { x: 440, y: 60, w: 260 }, { x: 840, y: 60, w: 260 }]);
+      if (role === 'solo') await training(p, 'free');
+      else { await L.enter(p); await L.pane(p, 'shooters'); await p.click('#shooterChooser [data-n="1"]'); await L.start(p); await is(p, () => !!window.__s); }
+      await usesNow(p, 1);
+      await p.evaluate(() => window.__s._chooseExtras([1, 2]));
+      const tiles = role === 'solo' ? '.cam-tile' : '.win-tile';
+      ok(`${name}: katram papildu mērķim sava daļa`, await is(p, (q) => document.querySelectorAll(q).length === 2, tiles), await p.locator(tiles).count());
+      ok(`${name}: galvenais pietuvināts`, await close(p), await state(p));
+      const zoomed = () => is(p, () => window.__s.extras.every((x) => x.paneSrc && x.paneSrc.x1 - x.paneSrc.x0 < 0.5));
+      ok(`${name}: arī pārējie pietuvināti`, await zoomed());
+      ok(`${name}: katra daļa ir redzama`, await p.$$eval(`${tiles} canvas`, (l) => l.every((c) => c.getBoundingClientRect().height > 80 && c.getContext('2d').getImageData(c.width / 2, c.height / 2, 1, 1).data[3] === 255)));
+      await p.waitForTimeout(1500);
+      await p.evaluate(() => window.__s._toggleArm());
+      await p.waitForTimeout(900);
+      for (const k of [0, 1, 2]) await p.evaluate((n) => window.__sim.shot(n, 105, 148.5), k);
+      const got = await p.evaluate(() => window.__s.prepShots.map((x) => [x.target, x.score]));
+      ok(`${name}: trāpījumi katram savi`, JSON.stringify(got) === '[[1,10],[2,10],[3,10]]', got);
+      await p.screenshot({ path: `shots/mekle-dala-${name}.png` });
+      await p.evaluate(() => window.__s._toggleArm());
+      // Viens papildu mērķis pazūd: tikai tā daļa rāda visu attēlu.
+      await place(p, [{ x: 40, y: 60, w: 260 }, OUT, { x: 840, y: 60, w: 260 }]);
+      ok(`${name}: pazudušā mērķa daļa atiet no pietuvinājuma`, await is(p, () => { const [x, y] = window.__s.extras; return x.paneSrc.x1 - x.paneSrc.x0 > 0.95 && y.paneSrc.x1 - y.paneSrc.x0 < 0.5 && window.__s.viewSrc.x1 < 0.7; }));
+      await p.evaluate(() => document.querySelector('#aroundSet [data-around=on]').click());
+      ok(`${name}: ar „Tvert” viens pilns attēls kā līdz šim`, await is(p, (q) => !document.querySelectorAll(q).length, tiles) && await whole(p), await state(p));
+      noErrors(p); await p.context().close();
+    }));
+  },
+  // „Atmiņa”: vecā gredzenu lapa (2), jaunā figūru lapa. Brīvs numurs: paņem. Numurs jau ir citai lapai: pasaka.
+  async numurs(b) {
+    const p = await page(b, { role: 'instructor' });
+    const shapes = await shapesSheet(p, 1);
+    const left = { x: 30, y: 200, w: 300 }, top = { x: 420, y: 60, w: 300 }, right = { x: 850, y: 200, w: 300 };
+    await load(p, [L.sheets[1]], [left]);
+    await training(p, 'memory');
+    if (await p.$('.drill-dialog button[value=ok]')) await p.click('.drill-dialog button[value=ok]');
+    await p.waitForTimeout(300);
+    if (await p.isVisible('#safetyOk')) await p.click('#safetyOk');
+    ok('vecā lapa neder', await is(p, () => window.__s?.targetIndex === 1 && !!window.__s.wrongSheet), await state(p).catch(String));
+    await load(p, [L.sheets[1], shapes, L.sheets[0]], [left, top, right]);
+    ok('divas lapas ar numuru 1: to pasaka kartītē', await is(p, () => window.__s.twinTarget === 1 && !document.querySelector('.view-target .view-alert').classList.contains('hidden') && document.querySelector('.view-target .va-art').dataset.art === 'twin'), await state(p));
+    await p.screenshot({ path: 'shots/mekle-numurs.png' });
+    await load(p, [L.sheets[1], shapes], [left, top]);
+    ok('derīgo lapu paņem pats', await usesNow(p, 1) && await is(p, () => !window.__s.wrongSheet && !window.__s.twinTarget), await state(p));
     noErrors(p);
   },
   // Divi dalībnieki vienā kamerā: cita dalībnieka mērķi neņem un nepiedāvā.

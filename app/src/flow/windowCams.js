@@ -112,7 +112,8 @@ export function windowCams({ getSession, onChange }) {
     node.addEventListener('click', () => {
       audio.click();
       // Flīze pati ir poga: kad kameras nav, spiediens to atjauno.
-      if (post.camera.error) { shooter.onRetryCamera?.(post.camera); return; }
+      const camera = post.camera || shooter.camera;
+      if (camera.error) { shooter.onRetryCamera?.(camera); return; }
       w.big = w.big === post ? null : post;
       layout(w);
     });
@@ -133,7 +134,7 @@ export function windowCams({ getSession, onChange }) {
   function render(session, shooter, w) {
     const posts = shooter.posts;
     w.list.replaceChildren(...posts.map((post) => row(session, shooter, post)));
-    w.tiles = posts.map((post) => w.tiles.find((x) => x.post === post) || tile(w, post, shooter));
+    w.tiles = shooter.panes.map((post) => w.tiles.find((x) => x.post === post) || tile(w, post, shooter));
     w.strip.replaceChildren(...w.tiles.map((x) => x.node));
     const auto = shooter.mode === 'auto';
     w.add.disabled = shooter.isActive || !auto;
@@ -148,8 +149,9 @@ export function windowCams({ getSession, onChange }) {
     if (!session) return;
     for (const shooter of session.shooters) {
       const w = windows.get(shooter) || mount(shooter);
+      shooter.split = true;
       const key = [shooter.isActive, shooter.mode, document.documentElement.lang,
-        shooter.posts.map((x) => `${x.index}:${x.camera.requestedDeviceId}`).join(),
+        shooter.panes.map((x) => `${x.index}:${x.camera?.requestedDeviceId || ''}`).join(),
         freeTargets(shooter).join(), freeDevices(session).map((d) => d.deviceId + d.label).join()].join('|');
       if (key !== w.key) { w.key = key; render(session, shooter, w); }
     }
@@ -158,7 +160,7 @@ export function windowCams({ getSession, onChange }) {
 
   function draw() {
     let any = false;
-    for (const [shooter, w] of windows) for (const x of w.tiles) if (x.post.camera) { any = true; drawPost(shooter, x); }
+    for (const [shooter, w] of windows) for (const x of w.tiles) if (shooter.extras.includes(x.post)) { any = true; drawPost(shooter, x); }
     drawn = any ? requestAnimationFrame(draw) : 0;
   }
 
