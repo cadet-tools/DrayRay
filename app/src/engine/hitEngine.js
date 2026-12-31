@@ -217,7 +217,7 @@ export class HitEngine {
     let fmax = 0;
     for (let i = 0; i < bg.length; i++) { const d = cm[i] - bg[i]; if (d > fmax) fmax = d; }
     // Lēni krītošs fona trokšņa maksimums — adaptīvais slieksnis pielāgojas telpai pats.
-    this._bgNoise = Math.max((this._bgNoise || 0) * 0.985, fmax);
+    this._bgNoise = Math.max((this._bgNoise || 0) * 0.985, Math.min(fmax, this.settings.noiseCap ?? Infinity));
     for (let i = 0; i < bg.length; i++) bg[i] += a * (cm[i] - bg[i]);
     this._bgGrid.rx0 = cur.rx0; this._bgGrid.ry0 = cur.ry0;
     this._bgGrid.rx1 = cur.rx1; this._bgGrid.ry1 = cur.ry1;
@@ -266,6 +266,16 @@ export class HitEngine {
       detected: true, x: p.x, y: p.y, count: cells,
       peak: light.maxGrid[best], background: this._bgGrid.maxGrid[best], delta
     };
+  }
+
+  // Kur šajā kadrā ir lielākā izmaiņa pret fonu; ja tādas nav, pēdējā punkta vieta. Neko nemaina.
+  // Spilgtākais pikselis blakus var būt baltais papīrs, tāpēc mazām pogām der izmaiņa, ne spilgtums.
+  changeAt(frame, geometry) {
+    const cur = this._bgGrid && this._regionGrid(frame, geometry);
+    const spot = cur && findDeltaSpot(this._bgGrid, cur, frame.width, frame.height);
+    if (!spot || spot.delta < this.deltaMin()) return this.lastLaser;
+    // cells: cik lielu laukumu izmaiņa aizņem; lāzera punkts ir dažas šūnas, roka vai atspīdums daudz.
+    return { ...spot, cells: cur.maxGrid.reduce((n, v, i) => n + (v - this._bgGrid.maxGrid[i] >= spot.delta / 2 ? 1 : 0), 0) };
   }
 
   _detectAbsolute(frame, geometry, relaxed) {

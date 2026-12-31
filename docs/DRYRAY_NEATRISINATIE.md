@@ -5,6 +5,7 @@
 Šī sadaļa ir noteicošā; zemāk esošās atzīmes „zarā” un „testa vidē” par vecākām versijām ir vēsturiskas.
 
 - Testa vidē 0.77.0 gaida Jāņa aprobāciju ([CONTROL](https://dryray-control.cadet-latvia.workers.dev)).
+- Vadības lapas pogas slikti uztvēra īstu lāzeru (Jānis 31.12., 0.77.0; B-10): labojums 0.77.1 zarā `claude/project-thread-umzq6v`, pārbaudīts tikai ar imitāciju; testa vidē pēc Jāņa vārda.
 - Ceļvedis: 0.74.1 labojumi testa vidē gaida aprobāciju; „Jaunums” atzīme un 2. soļa pārskatīšana vēl nav.
 - 0.72.0 vingrinājumi nodarbībā: dalībnieka telefona vēsturē ir šāvieni bez vingrinājuma noteikumu iznākuma (uzvarētājs, ieskaitīts); rezultātu tablo skaita punktus arī vingrinājumos, kur vērtē laiku; vingrinājuma laikā šāvienus nevar labot.
 - Ierobežojumi 0.71.0: kopīgo kameru skaits sagatavošanā ir 1–4 (vēl kameras pievieno dalībnieka logā); iestatījumu slīdņi un auto kalibrācija darbojas tikai uz galvenā veida kamerām; duelīšu vārdus vēsturē nesaglabā; rezultātu tablo ir bez dalījuma pa mērķiem.

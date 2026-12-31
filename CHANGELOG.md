@@ -2,6 +2,12 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
+## [0.77.1] – 2026-12-31 (zarā, testa vidē vēl nav)
+
+- Vadības lapa: lāzera spiedieni pa pogām vairs nepazūd (B-10). Poga nostrādā arī tad, ja lāzers iedegts blakus un uz pogas uzvests, ja kādu lapas kodu brīdi nenolasa un ja punkts ir blāvāks par balto papīru blakus. Paliekošs gaismas laukums lapu bloķē ne ilgāk par 3 sekundēm, un kameras ekspozīcijas maiņa lapu vairs nepadara nejutīgu.
+- Pogai, uz kuru lāzeru uzved, punkts jāpatur ap ceturtdaļsekundi, tāpēc ceļā pāri „NOTĪRĪT” nekas netiek nospiests. Turēts lāzers pogu nospiež vienu reizi.
+- Mērķu trāpījumu uztveršana un punkti nemainās. Pārbaudīts tikai ar imitāciju.
+
 ## [0.77.0] – 2026-12-31 (testa vidē)
 
 - „Rezultāti” un „Mans progress”: poga „Saglabāt PDF”. Atveras pārlūka drukas logs, kur pārskatu saglabā kā PDF vai izdrukā (09-03).
