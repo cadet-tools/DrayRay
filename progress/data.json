@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T13:49:20Z",
+ "updated": "2026-12-31T13:53:47Z",
  "versions": {
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
@@ -20,7 +20,9 @@
  ],
  "next": [
   "Tava praktiskā aprobācija vienotajā testa versijā",
+  "Jauktie vingrinājumi vadītāja nodarbībā",
   "Trāpījumu glabāšana telefonā, līdz dators apstiprina",
+  "Arduino mērķis caur USB (13-01)",
   "Darbs bez interneta"
  ],
  "phases": [
@@ -1480,7 +1482,7 @@
      "s": "doing",
      "t": "Vairākas kameras individuālajā un vadītāja režīmā, vingrinājumi pa kamerām",
      "d": "12-28",
-     "n": "Telefoni un USB kameras; paralēli",
+     "n": "Uzbūvēts pa daļām un ir testa vidē: 06-01, 06-04, 06-14, 05-06. Atliek pārbaude ar īstām kamerām; trases ir 06-03",
      "id": "06-02",
      "st": "doing",
      "facts": {},
@@ -1585,7 +1587,7 @@
       "auto": true,
       "test": true
      },
-     "n": "Automātiski pārbaudītas saistītās grupas, ne pilnais komplekts; testa vidē nav",
+     "n": "Testa vidē kopš 0.62.0; pārbaudīts tikai ar imitāciju, gaida tavu pārbaudi",
      "history": [
       [
        "2026-12-28T17:57:04Z",
@@ -1610,7 +1612,7 @@
       "auto": true,
       "test": true
      },
-     "n": "Automātiski pārbaudītas saistītās grupas, ne pilnais komplekts; testa vidē nav",
+     "n": "Testa vidē kopš 0.62.0; pārbaudīts tikai ar imitāciju, gaida tavu pārbaudi",
      "history": [
       [
        "2026-12-28T17:57:04Z",
@@ -3387,7 +3389,7 @@
       "pub"
      ],
      "agent": "Claude",
-     "n": "Pabeigta 31.12.: viss gatavais ir 0.74.0 testa vidē. Ārpusē nepabeigtais darbs bez interneta (03-14) un divi atcelti vai aizstāti zari. Praktiski aprobē pašas funkcijas, nevis apvienošanu",
+     "n": "Pabeigta 31.12.: viss gatavais ir vienā zarā un testa vidē; jaunais tur nāk klāt pa versijām. Ārpusē darbs bez interneta (03-14) un divi atcelti vai aizstāti zari. Praktiski aprobē pašas funkcijas, nevis apvienošanu",
      "history": [
       [
        "2026-12-30T22:30:01Z",
@@ -3892,6 +3894,10 @@
   }
  ],
  "log": [
+  [
+   "2026-12-31",
+   "CONTROL pārskatīts pilnībā: pievienotas 31.12. piezīmes, zari, paralēlie darbi, starpversijas, lēmumi un viens uztveršanas defekts"
+  ],
   [
    "2026-12-31",
    "0.82.0 apvienota zarā wquo68: 0.81.1, balss apmācība, jauktie vingrinājumi, vadības lapas iekrāsojums; notiek pilnā pārbaude"
@@ -4405,6 +4411,135 @@
    ]
   },
   {
+   "id": "W27",
+   "name": "Jauktie vingrinājumi Studio",
+   "goal": "Pats saliec vingrinājumu no daļām",
+   "phase": "07",
+   "agent": "Claude",
+   "branch": "claude/project-thread-heaw0a",
+   "pr": "https://github.com/cadet-tools/DrayRay/pull/34",
+   "ver": "0.82.0",
+   "started": "2026-12-31",
+   "last": "2026-12-31",
+   "status": "testing",
+   "blockers": "Notiek 0.82.0 pilnā pārbaude; vadītāja nodarbībā vēl nav",
+   "resume": "docs/HANDOFF.md zarā wquo68",
+   "items": [
+    "07-13"
+   ]
+  },
+  {
+   "id": "W26",
+   "name": "Balss apmācība un sava balss",
+   "goal": "Komandas jebkurā valodā un no attāluma",
+   "phase": "K",
+   "agent": "Claude",
+   "branch": "claude/project-thread-avn2w8",
+   "pr": "https://github.com/cadet-tools/DrayRay/pull/34",
+   "ver": "0.82.0",
+   "started": "2026-12-31",
+   "last": "2026-12-31",
+   "status": "testing",
+   "blockers": "Notiek 0.82.0 pilnā pārbaude",
+   "resume": "docs/HANDOFF.md zarā wquo68",
+   "items": [
+    "K-21"
+   ]
+  },
+  {
+   "id": "W25",
+   "name": "Vadības lapa",
+   "goal": "Droša sākšana un apturēšana ar lāzeru",
+   "phase": "06",
+   "agent": "Claude",
+   "branch": "claude/project-thread-umzq6v",
+   "pr": "https://github.com/cadet-tools/DrayRay/pull/34",
+   "ver": "0.82.0",
+   "started": "2026-12-31",
+   "last": "2026-12-31",
+   "status": "testing",
+   "blockers": "0.81.1 izvieto; iekrāsojums lielajā skatā nāk ar 0.82.0",
+   "resume": "docs/HANDOFF.md zarā wquo68",
+   "items": [
+    "06-22",
+    "06-24",
+    "06-25",
+    "06-26"
+   ]
+  },
+  {
+   "id": "W24",
+   "name": "Pazudis mērķis un mērķa maiņa",
+   "goal": "Programma pati atrod nākamo mērķi",
+   "phase": "06",
+   "agent": "Claude",
+   "branch": "claude/project-thread-tdnnrq",
+   "pr": "https://github.com/cadet-tools/DrayRay/pull/34",
+   "ver": "0.81.1",
+   "started": "2026-12-31",
+   "last": "2026-12-31",
+   "status": "testing",
+   "blockers": "Notiek izvietošana ar 0.81.1",
+   "resume": "docs/HANDOFF.md zarā wquo68",
+   "items": [
+    "06-27"
+   ]
+  },
+  {
+   "id": "W23",
+   "name": "Kameras un mērķa brīdinājumi",
+   "goal": "Saprotamas animētas kartītes",
+   "phase": "06",
+   "agent": "Claude",
+   "branch": "claude/project-thread-zsey8e",
+   "pr": "https://github.com/cadet-tools/DrayRay/pull/34",
+   "ver": "0.81.1",
+   "started": "2026-12-31",
+   "last": "2026-12-31",
+   "status": "testing",
+   "blockers": "0.81.0 daļa gaida tavu pārbaudi; pārējais notiek ar 0.81.1",
+   "resume": "docs/HANDOFF.md zarā wquo68",
+   "items": [
+    "06-24"
+   ]
+  },
+  {
+   "id": "W22",
+   "name": "Katram vingrinājumam savs mērķis un lapas kods",
+   "goal": "Programma atšķir lapas",
+   "phase": "06",
+   "agent": "Claude",
+   "branch": "claude/project-thread-phb69s",
+   "pr": "https://github.com/cadet-tools/DrayRay/pull/34",
+   "ver": "0.81.1",
+   "started": "2026-12-31",
+   "last": "2026-12-31",
+   "status": "testing",
+   "blockers": "0.81.0 daļa gaida tavu pārbaudi; lapas kods notiek ar 0.81.1",
+   "resume": "docs/HANDOFF.md zarā wquo68",
+   "items": [
+    "06-28"
+   ]
+  },
+  {
+   "id": "W21",
+   "name": "Pilns rezultāts pēc katra vingrinājuma",
+   "goal": "Mērķis, atskaņošana un analīze visur",
+   "phase": "05",
+   "agent": "Claude",
+   "branch": "claude/project-thread-y45ebm",
+   "pr": "https://github.com/cadet-tools/DrayRay/pull/34",
+   "ver": "0.81.0",
+   "started": "2026-12-31",
+   "last": "2026-12-31",
+   "status": "approval",
+   "blockers": "Gaida tavu pārbaudi",
+   "resume": "docs/HANDOFF.md zarā wquo68",
+   "items": [
+    "05-05"
+   ]
+  },
+  {
    "id": "W19",
    "name": "Zaru konsolidācija vienā testa versijā",
    "goal": "Visa gatavā funkcionalitāte vienuviet",
@@ -4434,7 +4569,7 @@
    "started": "2026-12-30",
    "last": "2026-12-30",
    "status": "approval",
-   "blockers": "Nav",
+   "blockers": "Gaida tavu pārbaudi (divi monitori, telefons)",
    "resume": "docs/makets/aprobacijas-rezims/README.md: testa vidē; gaida īpašnieka praktisko pārbaudi (divi monitori, telefons)",
    "items": [
     "K-19"
@@ -5008,6 +5143,39 @@
    "later": false,
    "answer": "",
    "date": ""
+  },
+  {
+   "id": "L25",
+   "q": "Cik lāzera trāpījumu vajag vadības lapas pogai?",
+   "why": "Roka tuvu kamerai nospieda pogas (B-13)",
+   "prio": "vidēja",
+   "impact": "0.81.1",
+   "blocking": false,
+   "later": false,
+   "answer": "Divi trāpījumi; iestatījumos var izvēlēties arī vienu",
+   "date": "2026-12-31"
+  },
+  {
+   "id": "L26",
+   "q": "Kā atšķirt lapas ar vienu numuru?",
+   "why": "Programma ņēma nepareizo lapu",
+   "prio": "vidēja",
+   "impact": "0.81.1: piektais kods uz jaunām lapām, vecās der",
+   "blocking": false,
+   "later": false,
+   "answer": "Kodi pēc lapas veida, nevis zīmējuma lasīšana",
+   "date": "2026-12-31"
+  },
+  {
+   "id": "L27",
+   "q": "Vai likt testa vidē 0.81.1 un 0.82.0?",
+   "why": "Testa vide ir viena",
+   "prio": "vidēja",
+   "impact": "Izvieto pēc izturētām pārbaudēm",
+   "blocking": false,
+   "later": false,
+   "answer": "Jā abām; ja pārbaude neiziet, salabo, atkārto to daļu un liec iekšā",
+   "date": "2026-12-31"
   }
  ],
  "approvals": [
@@ -7713,6 +7881,32 @@
     "1a4fe21"
    ],
    "missing": []
+  },
+  {
+   "id": "K19",
+   "title": "Viltus trāpījumu filtrs nesalīdzina ar stūra koda vietu",
+   "orig": "Viltus trāpījumu filtrs nesalīdzina ar koda vietu",
+   "source": "Koda pārbaudes formulējums, ne tavs",
+   "found": "2026-12-31",
+   "foundIn": "0.81.0",
+   "prio": "nav noteikta",
+   "agent": "Claude",
+   "st": "planned",
+   "fixedIn": "",
+   "approbation": "Nav pārbaudīts",
+   "link": "https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-r9jpnf/docs/DRYRAY_NEATRISINATIE.md",
+   "history": [
+    "31.12.: atrasts, pārskatot kodu; kameras kustības sākumā iespējams viltus šāviens. Nav labots, jo maina uztveršanu (11. posms)"
+   ],
+   "items": [
+    "11-01"
+   ],
+   "checks": [],
+   "fix": [],
+   "missing": [
+    "aprobācijas solis",
+    "labojums (plānots 11. posmā)"
+   ]
   }
  ],
  "restore": [
@@ -7830,6 +8024,62 @@
    ]
   },
   {
+   "v": "0.80.0",
+   "date": "2026-12-31",
+   "summary": "Balss komandas",
+   "agent": "Claude",
+   "commit": "",
+   "pr": "https://github.com/cadet-tools/DrayRay/pull/34",
+   "checks": "Pārbaudīta kopā ar 0.81.0",
+   "env": "Testa vidē (kopā ar 0.81.0)",
+   "approbation": "Nav pārbaudīts",
+   "published": false,
+   "table": "",
+   "tests": []
+  },
+  {
+   "v": "0.79.0",
+   "date": "2026-12-31",
+   "summary": "Katram vingrinājumam savs mērķis",
+   "agent": "Claude",
+   "commit": "",
+   "pr": "https://github.com/cadet-tools/DrayRay/pull/34",
+   "checks": "Pārbaudīta kopā ar 0.81.0",
+   "env": "Testa vidē (kopā ar 0.81.0)",
+   "approbation": "Nav pārbaudīts",
+   "published": false,
+   "table": "",
+   "tests": []
+  },
+  {
+   "v": "0.78.0",
+   "date": "2026-12-31",
+   "summary": "Pilns rezultāts pēc katra vingrinājuma",
+   "agent": "Claude",
+   "commit": "f574e1b",
+   "pr": "https://github.com/cadet-tools/DrayRay/pull/34",
+   "checks": "Pārbaudīta kopā ar 0.81.0",
+   "env": "Testa vidē (kopā ar 0.81.0)",
+   "approbation": "Nav pārbaudīts",
+   "published": false,
+   "table": "",
+   "tests": []
+  },
+  {
+   "v": "0.77.1",
+   "date": "2026-12-31",
+   "summary": "Vadības lapas pogas un lodziņš, rokturi",
+   "agent": "Claude",
+   "commit": "",
+   "pr": "https://github.com/cadet-tools/DrayRay/pull/34",
+   "checks": "Pārbaudīta kopā ar 0.81.0",
+   "env": "Testa vidē (kopā ar 0.81.0)",
+   "approbation": "Nav pārbaudīts",
+   "published": false,
+   "table": "",
+   "tests": []
+  },
+  {
    "v": "0.77.0",
    "date": "2026-12-31",
    "summary": "Progresa līkne, dienas izaicinājums, pamatkurss un rezultātu pārskats PDF",
@@ -7849,6 +8099,34 @@
      "url": "https://github.com/cadet-tools/DrayRay/actions/runs/52882007877"
     }
    ]
+  },
+  {
+   "v": "0.76.0",
+   "date": "2026-12-31",
+   "summary": "Dienas izaicinājums un pamatkurss",
+   "agent": "Claude",
+   "commit": "",
+   "pr": "https://github.com/cadet-tools/DrayRay/pull/34",
+   "checks": "Pārbaudīta kopā ar 0.77.0",
+   "env": "Testa vidē (kopā ar 0.77.0)",
+   "approbation": "Nav pārbaudīts",
+   "published": false,
+   "table": "",
+   "tests": []
+  },
+  {
+   "v": "0.75.0",
+   "date": "2026-12-31",
+   "summary": "Progresa līkne un Studio scenāriju savietojamība",
+   "agent": "Claude",
+   "commit": "",
+   "pr": "https://github.com/cadet-tools/DrayRay/pull/34",
+   "checks": "Pārbaudīta kopā ar 0.77.0",
+   "env": "Testa vidē (kopā ar 0.77.0)",
+   "approbation": "Nav pārbaudīts",
+   "published": false,
+   "table": "",
+   "tests": []
   },
   {
    "v": "0.74.1",
@@ -9240,7 +9518,8 @@
   "2026-12-31T13:10:59Z#db0e79",
   "2026-12-31T13:10:59Z#de4dd9",
   "2026-12-31T13:30:23Z#ef9b3e",
-  "2026-12-31T13:49:20Z#60b5e6"
+  "2026-12-31T13:49:20Z#60b5e6",
+  "2026-12-31T13:53:47Z#81627d"
  ],
  "notes": [
   {
@@ -10688,8 +10967,8 @@
    "d": "12-28",
    "g": "Vingrinājumi, projektors un Studio",
    "t": "Balss komandas",
-   "st": "open",
-   "e": "Plānā, nav būvēts"
+   "st": "done",
+   "e": "K-10, 0.81.0 testa vidē; pilnveidojums K-21 (0.82.0)"
   },
   {
    "id": "PZ-182",
@@ -11016,32 +11295,280 @@
    "d": "12-30",
    "g": "Darba kārtība un projekta noteikumi",
    "t": "Pilnīga projekta saglabāšana, lai to var pārņemt jebkurš īpašnieka autorizēts AI, konts vai cilvēks, arī iepriekšējais pēc atgriešanās (zari, funkciju un prasību reģistri, aprobācijas plāns; viena uzskaite). P16–P25 aprobācijas režīmu vēl nesākt; Outland ir tikai pašlaik paredzētais nākamais izstrādātājs",
-   "st": "open",
-   "e": "Dokumentācija un reģistri zarā bpo023; neatkarīgā pārbaude P14 notiek zarā 2y0p9r (docs/nodosana/STATUSS.md)"
+   "st": "done",
+   "e": "P14 izdarīts 30.12.; dokumentācija zarā r9jpnf, sākums docs/SAKT_SEIT.md"
   },
   {
    "id": "PZ-223",
    "d": "12-30",
    "g": "Darba kārtība un projekta noteikumi",
    "t": "Pārņemšanas pārbaude P14, audita nepilnības A01–A09 un pēc tam integrētais aprobācijas režīms P16–P25 testa vidē",
-   "st": "open",
-   "e": "P14 un A01–A19 izdarīti: docs/nodosana/STATUSS.md; P16–P25 uzbūvēts, nav izvietots"
+   "st": "done",
+   "e": "P14 un A01–A19 izdarīti; P16–P25 (K-19) testa vidē kopš 31.12."
   },
   {
    "id": "PZ-224",
    "d": "12-30",
    "g": "Darba kārtība un projekta noteikumi",
    "t": "Integrētā aprobācija un izstrādes konsolidācija: viena testa vide, slēdzis augšējā joslā, vienota datu uzskaite, zaru apvienošana pēc P16–P25, izstrāde paralēli aprobācijai, pakāpeniska publicēšana",
-   "st": "open",
-   "e": "Lēmumi L20–L23; darbi K-19 un K-20"
+   "st": "done",
+   "e": "Lēmumi L20–L23; K-19 un K-20 testa vidē; izstrāde paralēli turpinās"
   },
   {
    "id": "PZ-225",
    "d": "12-30",
    "g": "Darba kārtība un projekta noteikumi",
    "t": "Neatkarīgā audita papildinājums A10–A19",
+   "st": "done",
+   "e": "Izdarīts: docs/nodosana/STATUSS.md"
+  },
+  {
+   "id": "PZ-226",
+   "d": "12-31",
+   "g": "Darba kārtība un projekta noteikumi",
+   "t": "Izstrādi turpināt paralēli aprobācijai pēc 13 posmu plāna; darbus balstīt uz vienoto testa zaru",
+   "st": "done",
+   "e": "Darbs W20; noteikums AGENTS.md"
+  },
+  {
+   "id": "PZ-227",
+   "d": "12-31",
+   "g": "Apmācība un kļūdu analīze",
+   "t": "Ceļvedī labot drošības soli, dalībnieku iestatījumu skaidrojumu un tukšos robus",
+   "st": "done",
+   "e": "0.74.1 (B-07, B-08, B-09), testa vidē"
+  },
+  {
+   "id": "PZ-228",
+   "d": "12-31",
+   "g": "Rezultāti",
+   "t": "Pēc katra vingrinājuma visur rādīt grafisko mērķi ar trāpījumiem, atskaņošanu, analīzi un pārējos rezultātus",
+   "st": "done",
+   "e": "0.78.0 (B-10), 0.81.0 testa vidē"
+  },
+  {
+   "id": "PZ-229",
+   "d": "12-31",
+   "g": "Vingrinājumi, projektors un Studio",
+   "t": "Katram vingrinājumam savi mērķi, nevis jebkurš; „Atmiņā” iekrāsojas konkrētas figūras",
+   "st": "done",
+   "e": "0.79.0 (B-12), 0.81.0 testa vidē"
+  },
+  {
+   "id": "PZ-230",
+   "d": "12-31",
+   "g": "Vingrinājumi, projektors un Studio",
+   "t": "„Atmiņā” iekrāsot visu lapu kā citiem un atsevišķi figūras",
+   "st": "done",
+   "e": "0.81.0 testa vidē"
+  },
+  {
+   "id": "PZ-231",
+   "d": "12-31",
+   "g": "Vingrinājumi, projektors un Studio",
+   "t": "Vingrinājumu sarakstā rādīt vajadzīgās lapas attēlu",
+   "st": "done",
+   "e": "0.81.0 testa vidē"
+  },
+  {
+   "id": "PZ-232",
+   "d": "12-31",
+   "g": "Vingrinājumi, projektors un Studio",
+   "t": "„Ķīlniekā” un „Ķīlnieka duelī” izcelt uzbrucēju",
+   "st": "done",
+   "e": "0.81.0 testa vidē"
+  },
+  {
+   "id": "PZ-233",
+   "d": "12-31",
+   "g": "Trāpījumu uztveršana un mērķi",
+   "t": "Vadības lapas pogas slikti uztver lāzeru; jāder īsam uzplaiksnījumam un ieslēgtam lāzeram",
+   "st": "done",
+   "e": "B-11, 0.81.0 testa vidē; ar īstu lāzeru vēl jāapstiprina"
+  },
+  {
+   "id": "PZ-234",
+   "d": "12-31",
+   "g": "Trāpījumu uztveršana un mērķi",
+   "t": "Vadības lapas lodziņš lielāks, ar maināmu izmēru, stūru kodiem, krāsotu laukumu un skaidru pogas stāvokli",
+   "st": "done",
+   "e": "06-22, 0.81.0 testa vidē"
+  },
+  {
+   "id": "PZ-235",
+   "d": "12-31",
+   "g": "Trāpījumu uztveršana un mērķi",
+   "t": "Rādīt, kuru vadības lapu pielieto",
+   "st": "done",
+   "e": "06-24, 0.81.0 testa vidē"
+  },
+  {
+   "id": "PZ-236",
+   "d": "12-31",
+   "g": "Trāpījumu uztveršana un mērķi",
+   "t": "Vadības lapai sarkanā maska un starta atskaite kā pogai",
+   "st": "done",
+   "e": "06-24, 0.81.0 testa vidē"
+  },
+  {
+   "id": "PZ-237",
+   "d": "12-31",
+   "g": "Kameras, tuvināšana un logu izkārtojums",
+   "t": "Rokturi starp logiem redzamāki, ar līniju visā augstumā",
    "st": "open",
-   "e": "docs/nodosana/STATUSS.md zarā bpo023"
+   "e": "06-23: rokturi 0.81.0 testa vidē; līnija visā augstumā 0.81.1, notiek izvietošana testa vidē"
+  },
+  {
+   "id": "PZ-238",
+   "d": "12-31",
+   "g": "Kameras, tuvināšana un logu izkārtojums",
+   "t": "Kamera nav atrasta, aizsegta vai mērķis nav redzams: animētas kartītes programmas dizainā",
+   "st": "done",
+   "e": "0.81.0 testa vidē"
+  },
+  {
+   "id": "PZ-239",
+   "d": "12-31",
+   "g": "Kameras, tuvināšana un logu izkārtojums",
+   "t": "„Nav īstais mērķis”: animēta kartīte un lodziņš ar atrasto lapu; figūras uz nepareizas lapas nezīmē",
+   "st": "open",
+   "e": "0.81.1, notiek izvietošana testa vidē"
+  },
+  {
+   "id": "PZ-240",
+   "d": "12-31",
+   "g": "Kameras, tuvināšana un logu izkārtojums",
+   "t": "Krāsojums, kodi un brīdinājumi visiem personas mērķiem; attēla pogas rindā gar augšu",
+   "st": "open",
+   "e": "0.81.1, notiek izvietošana testa vidē"
+  },
+  {
+   "id": "PZ-241",
+   "d": "12-31",
+   "g": "Kameras, tuvināšana un logu izkārtojums",
+   "t": "„Netvert” pietuvina katru mērķi savā loga daļā",
+   "st": "open",
+   "e": "06-27, 0.81.1, notiek izvietošana testa vidē"
+  },
+  {
+   "id": "PZ-242",
+   "d": "12-31",
+   "g": "Trāpījumu uztveršana un mērķi",
+   "t": "Kad mērķis pazūd, atiet no pietuvinājuma un meklē citu; par brīvu mērķi jautā, jaunu vai iepriekšējo ņem automātiski",
+   "st": "open",
+   "e": "06-27, 0.81.1, notiek izvietošana testa vidē"
+  },
+  {
+   "id": "PZ-243",
+   "d": "12-31",
+   "g": "Trāpījumu uztveršana un mērķi",
+   "t": "Mērķa maiņa sērijas laikā, saglabājot iepriekšējos trāpījumus; ar slēdzi",
+   "st": "open",
+   "e": "06-27, 0.81.1, notiek izvietošana testa vidē"
+  },
+  {
+   "id": "PZ-244",
+   "d": "12-31",
+   "g": "Trāpījumu uztveršana un mērķi",
+   "t": "Divas lapas ar vienu numuru: ņemt derīgo; drukājot dot nākamo numuru; atšķirt lapas pēc koda",
+   "st": "open",
+   "e": "06-28, 0.81.1, notiek izvietošana testa vidē. Vecās lapas der tālāk"
+  },
+  {
+   "id": "PZ-245",
+   "d": "12-31",
+   "g": "Trāpījumu uztveršana un mērķi",
+   "t": "Vadības lapa jāpieņem visos vingrinājumos; lodziņš līdz loga augšai",
+   "st": "open",
+   "e": "06-25, 0.81.1, notiek izvietošana testa vidē"
+  },
+  {
+   "id": "PZ-246",
+   "d": "12-31",
+   "g": "Trāpījumu uztveršana un mērķi",
+   "t": "Roka nospiež vadības lapas pogas; aizsardzību atstāt un testēt vairāk",
+   "st": "open",
+   "e": "B-13; ar diviem trāpījumiem pogai 0.81.1, notiek izvietošana testa vidē"
+  },
+  {
+   "id": "PZ-247",
+   "d": "12-31",
+   "g": "Trāpījumu uztveršana un mērķi",
+   "t": "Vadības lapas pogai divi trāpījumi; iestatījumos var izvēlēties vienu",
+   "st": "open",
+   "e": "0.81.1, notiek izvietošana testa vidē"
+  },
+  {
+   "id": "PZ-248",
+   "d": "12-31",
+   "g": "Trāpījumu uztveršana un mērķi",
+   "t": "Vadības lapu iekrāsot arī lielajā skatā; kodu cipari un trāpījumu punkti pēc lapas izmēra",
+   "st": "open",
+   "e": "06-26, 0.82.0, vēl nav testa vidē"
+  },
+  {
+   "id": "PZ-249",
+   "d": "12-31",
+   "g": "Vingrinājumi, projektors un Studio",
+   "t": "Balss: „Uguni!” sāk un turpina, „Stop!” aptur; pie pogām programma saka to pašu",
+   "st": "done",
+   "e": "K-10, 0.81.0 testa vidē"
+  },
+  {
+   "id": "PZ-250",
+   "d": "12-31",
+   "g": "Vingrinājumi, projektors un Studio",
+   "t": "Balss apmācība: sava balss un savi vārdi, ne tikai angliski; uztvert no attāluma; skaņas stipruma rādītājs",
+   "st": "open",
+   "e": "K-21, 0.82.0, vēl nav testa vidē"
+  },
+  {
+   "id": "PZ-251",
+   "d": "12-31",
+   "g": "Vingrinājumi, projektors un Studio",
+   "t": "Jaukts vingrinājums Studio: pats izvēlos vingrinājumus un lapas; punkti katrai lapai un kopā",
+   "st": "open",
+   "e": "07-13, 0.82.0, vēl nav testa vidē; pagaidām tikai individuālajā vidē"
+  },
+  {
+   "id": "PZ-252",
+   "d": "12-31",
+   "g": "Trāpījumu uztveršana un mērķi",
+   "t": "Sarkanā maska un piesardzība pēc kustības ir ar nolūku pret viltus šāvieniem: saglabāt",
+   "st": "done",
+   "e": "Ierakstīts pie 11-08 un K17"
+  },
+  {
+   "id": "PZ-253",
+   "d": "12-31",
+   "g": "Publicēšana, testi un infrastruktūra",
+   "t": "Viena kopīga versija ar visiem labojumiem, nevis vairākas mazas",
+   "st": "done",
+   "e": "0.81.0; tāpat dara ar 0.82.0"
+  },
+  {
+   "id": "PZ-254",
+   "d": "12-31",
+   "g": "Publicēšana, testi un infrastruktūra",
+   "t": "Ja pārbaude neiziet, salabot, atkārtot to daļu un likt testa vidē; pēc limita turpināt",
+   "st": "open",
+   "e": "Notiek ar 0.81.1 un 0.82.0"
+  },
+  {
+   "id": "PZ-255",
+   "d": "12-31",
+   "g": "Darba kārtība un projekta noteikumi",
+   "t": "Dokumentāciju uzturēt visu laiku: kas izdarīts, kas jādara, kur ko meklēt",
+   "st": "done",
+   "e": "docs/HANDOFF.md; sadaļa „turpināt no šejienes”"
+  },
+  {
+   "id": "PZ-256",
+   "d": "12-31",
+   "g": "Progresa lapa un DRYRAY CONTROL",
+   "t": "CONTROL progresu atjaunot visu laiku un pārskatīt visu sarakstu",
+   "st": "done",
+   "e": "31.12. pārskatīts: piezīmes, zari, darbi, versijas, defekti"
   }
  ],
  "modules": [
@@ -14686,27 +15213,75 @@
  ],
  "branches": [
   {
+   "ref": "claude/project-thread-zsey8e",
+   "kind": "integrated",
+   "commit": "0d23329",
+   "what": "Kameras un mērķa brīdinājumu kartītes",
+   "n": "kods iekļauts r9jpnf; ārpusē tikai viena nodošanas piezīme",
+   "date": "2026-12-31"
+  },
+  {
+   "ref": "claude/project-thread-tdnnrq",
+   "kind": "integrated",
+   "commit": "5b441fa",
+   "what": "Pazudis mērķis un mērķa maiņa (06-27)",
+   "n": "iekļauts r9jpnf",
+   "date": "2026-12-31"
+  },
+  {
+   "ref": "claude/project-thread-phb69s",
+   "kind": "integrated",
+   "commit": "fdfb006",
+   "what": "Katram vingrinājumam savs mērķis (B-12), lapas veida kods (06-28)",
+   "n": "iekļauts r9jpnf",
+   "date": "2026-12-31"
+  },
+  {
+   "ref": "claude/project-thread-heaw0a",
+   "kind": "waiting",
+   "commit": "705cd1a",
+   "what": "Jauktie vingrinājumi Studio (07-13)",
+   "n": "viss ir wquo68; testa vidē ar 0.82.0",
+   "date": "2026-12-31"
+  },
+  {
+   "ref": "claude/project-thread-avn2w8",
+   "kind": "waiting",
+   "commit": "adeff2e",
+   "what": "Balss apmācība un sava balss (K-21)",
+   "n": "viss ir wquo68; testa vidē ar 0.82.0",
+   "date": "2026-12-31"
+  },
+  {
+   "ref": "claude/project-thread-umzq6v",
+   "kind": "waiting",
+   "commit": "a0abbf8",
+   "what": "Vadības lapa: pogas, lodziņš, divi trāpījumi, iekrāsojums",
+   "n": "viss ir wquo68; pēdējā daļa testa vidē ar 0.82.0",
+   "date": "2026-12-31"
+  },
+  {
    "ref": "claude/project-thread-q7vp8g",
-   "kind": "active",
+   "kind": "integrated",
    "commit": "394f69d",
    "date": "2026-12-30",
    "what": "Aprobācijas paneļa pārbaude tiešsaistē",
-   "n": "līdz šim tikai dokumenti; tie ir bpo023"
+   "n": "tikai dokumenti; iekļauti r9jpnf"
   },
   {
    "ref": "claude/project-thread-fyarxz",
    "kind": "integrated",
-   "commit": "3a976c2",
-   "date": "2026-12-30",
+   "commit": "d21933f",
+   "date": "2026-12-31",
    "what": "Integrētais aprobācijas režīms P16–P25",
-   "n": "tas pats commit, kas testa versijā",
+   "n": "iekļauts r9jpnf",
    "pr": "34"
   },
   {
    "ref": "claude/project-thread-v2vjrk",
    "kind": "active",
-   "commit": "f00b2ae",
-   "date": "2026-12-30",
+   "commit": "6248c37",
+   "date": "2026-12-31",
    "what": "DRYRAY CONTROL kods un data.json",
    "n": "vienīgā CONTROL vieta; izvieto atsevišķi no programmas"
   },
@@ -14720,11 +15295,11 @@
   },
   {
    "ref": "claude/project-thread-bpo023",
-   "kind": "active",
-   "commit": "5374e8b",
+   "kind": "integrated",
+   "commit": "d21933f",
    "date": "2026-12-31",
-   "what": "r9jpnf dokumentu kopija (līdz 31.12. noteicošais dokumentu zars)",
-   "n": "programmas kods tāds pats kā testa versijai; dokumentus testa zarā iekļauj kopā ar nākamo darbu"
+   "what": "Agrākais dokumentu zars",
+   "n": "viss iekļauts r9jpnf; noteicošie dokumenti ir r9jpnf"
   },
   {
    "ref": "main",
@@ -14737,9 +15312,9 @@
   {
    "ref": "claude/project-thread-r9jpnf",
    "kind": "active",
-   "commit": "ca97540",
+   "commit": "d1271b2",
    "date": "2026-12-31",
-   "what": "Vienotā testa versija 0.81.0: jaunākais kods un spēkā esošie dokumenti",
+   "what": "Vienotā testa versija: zarā 0.81.1 (notiek pārbaude un izvietošana), testa vidē 0.81.0 (ca97540)",
    "n": "visa gatavā funkcionalitāte vienuviet (konsolidācija 31.12.); jaunu darbu sāk no šejienes un atgriež šeit; push pārraksta testa vidi",
    "pr": "34 atvērts (melnraksts)"
   },
@@ -15196,19 +15771,19 @@
   {
    "ref": "claude/project-thread-wquo68",
    "kind": "active",
-   "commit": "805de24",
+   "commit": "f03bd90",
    "date": "2026-12-31",
-   "what": "13 posmu plāna turpināšana: 0.75.0–0.77.0",
-   "n": "0.77.0 apvienota r9jpnf un ir testa vidē; zarā turpinās nākamie plāna punkti",
+   "what": "13 posmu plāns un nākamā testa versija 0.82.0",
+   "n": "šeit apvieno visus labojumu zarus, pārbauda un atgriež r9jpnf",
    "pr": ""
   },
   {
    "ref": "claude/project-thread-y45ebm",
-   "kind": "waiting",
-   "commit": "",
+   "kind": "integrated",
+   "commit": "f574e1b",
    "date": "2026-12-31",
-   "what": "0.78.0: pilns rezultāts pēc katra vingrinājuma (B-10)",
-   "n": "No r9jpnf 0.77.0; atgriež r9jpnf pēc īpašnieka vārda. Versijas numuru saskaņo ar paralēlajiem labojumiem",
+   "what": "Pilns rezultāts pēc katra vingrinājuma (B-10)",
+   "n": "testa vidē kopš 0.81.0",
    "pr": ""
   }
  ],
