@@ -7,6 +7,10 @@ Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](
 - Vadības lapas lodziņā rakstīts, kura lapa tā ir un ko tā vada: „Lapa 2 · Dalībnieks 2” vai „Universālā · Visi”. Ja kamera redz vēl kādu šī dalībnieka lapu, zem lodziņa tā nosaukta (piemēram, „Arī: Universālā · Visi”).
 - Vadības lapas lodziņā ir tā pati sarkanā maska kā mērķiem, bet pēc lapas pašas sliekšņa: redzams, kur lāzeru tobrīd var neuztvert. Ja kamera lapas kodus neredz, sarkans ir viss laukums.
 - Drukātajai vadības lapai liels uzraksts „LAPA 2” vai „VISI”. Jau izdrukātās lapas der arī turpmāk.
+- Vingrinājumu sarakstā katrai kartītei ir vajadzīgās lapas attēls, nosaukums un skaits.
+- „Atmiņa”: arī skatā „Grafiskais” visa lapa ir zilgani iekrāsota kā kameras attēlā, un iegaumējamās figūras izceltas atsevišķi.
+- „Ķīlnieks” un „Ķīlnieka duelis”: pēc signāla iekrāsots uzbrucējs; ķīlnieks paliek neiekrāsots.
+- Ja kamera redz divas lapas ar vienu numuru, programma to pasaka un neļauj sākt. Agrāk tā mērķi uzzīmēja starp abām lapām.
 
 ## [0.80.0] – 2026-12-31 (zarā, nav testa vidē)
 

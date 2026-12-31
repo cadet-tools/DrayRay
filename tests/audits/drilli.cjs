@@ -528,7 +528,10 @@ const G = {
   },
   async kilnieks(b) {
     const p = await open(b, { sheets: 1, art: 'hostage' });
-    await begin(p, 'hostage'); await go(p);
+    await begin(p, 'hostage');
+    await p.evaluate(() => { document.querySelector('#app').dataset.feed = 'graphic'; });
+    await go(p);
+    ok('uzbrucējs iekrāsots, ķīlnieks nav', (await p.$$('.live-target:not(.hidden) .dt-mark')).length === 2 && await p.$eval('.live-target:not(.hidden) .dt-tint', (n) => getComputedStyle(n).fill) === 'none');
     for (const [x, y] of [[80, 97], [132, 111], [68, 160]]) await at(p, 0, x, y);
     const r = await done(p);
     ok('ķīlnieks: trāpījums ķīlniekā ir rezultātā', r.head === 'Trāpīts ķīlniekā: 1' && r.rows[0][1] === '10' && r.rows[0][2] === '1', r);
@@ -600,8 +603,11 @@ const G = {
     const marked = (await shown()).map(zoneOf);
     ok('pirms signāla iekrāsotas trīs figūras', marked.length === 3 && marked.every((m) => m.d < 10), marked);
     ok('pirms signāla logs neteic „Šauj!”', (await text(p, '.shooter .phase')) === 'Gaidi signālu', await text(p, '.shooter .phase'));
+    const tint = () => p.$eval('.live-target:not(.hidden) .dt-tint', (n) => getComputedStyle(n).fill);
+    ok('visa lapa iekrāsota tāpat kā kameras attēlā', (await tint()) === 'rgba(40, 130, 255, 0.22)', await tint());
     await phase(p, 'go'); await settle(p);
     ok('signāla brīdī iekrāsojums pazūd', (await shown()).length === 0);
+    ok('lapa paliek iekrāsota arī pēc signāla', (await tint()) === 'rgba(40, 130, 255, 0.22)');
     await at(p, 0, ...mm(marked[2].z));
     await p.waitForSelector('.dt-mark.done');
     ok('trāpītā figūra ir zaļa', (await shown()).length === 1);
@@ -639,6 +645,34 @@ const G = {
     await p.evaluate(([u, pos]) => window.__sim.load(u, pos), [L.sheets.slice(0, 1), PLACES.slice(0, 1)]);
     await p.waitForFunction(() => !document.querySelector('#soloStart').disabled, null, { timeout: 30000 });
     ok('ar gredzenu lapu var sākt', await p.isHidden('.sheet-note'));
+    noErrors(p);
+  },
+  // Divas lapas ar vienu numuru: sākt nevar, kamēr viena nav noņemta. Arī brīvajā treniņā.
+  async viensNumurs(b) {
+    const p = await open(b, { sheets: 1 });
+    const [shapes] = await printed(p.context(), 'shapes', 1);
+    await p.bringToFront();
+    const both = () => p.evaluate(([u, pos]) => window.__sim.load(u, pos), [[L.sheets[0], shapes], PLACES.slice(0, 2)]);
+    const one = () => p.evaluate(([u, pos]) => window.__sim.load(u, pos), [L.sheets.slice(0, 1), PLACES.slice(0, 1)]);
+    await p.evaluate(async () => { const { Shooter } = await import('./src/shooter.js'), up = Shooter.prototype.update; Shooter.prototype.update = function () { window.__s = this; return up.call(this); }; });
+    for (const id of ['p5', 'free']) {
+      await one();
+      if (await p.isVisible('#backBtn')) await p.click('#backBtn');
+      await p.evaluate(() => { location.hash = '#/vingrinajumi'; });
+      await p.click(`#exList [data-ex=${id}]`);
+      await p.waitForTimeout(800);
+      if (await p.isVisible('#safetyOk')) await p.click('#safetyOk');
+      await p.waitForFunction(() => !document.querySelector('#soloStart').disabled, null, { timeout: 30000 });
+      ok(`${id}: ar vienu lapu var sākt`, await p.isHidden('.sheet-note'));
+      await both();
+      await p.waitForFunction(() => document.querySelector('#soloStart').textContent.trim() === 'Divām lapām ir viens numurs', null, { timeout: 30000 });
+      const twin = await p.evaluate(() => [window.__s.twinTarget, window.__s.twinPrint]);
+      ok(`${id}: kartītei zināms vienādais numurs un druka ar brīvu numuru`, twin[0] === 1 && /from=2&/.test(twin[1]) && await p.isHidden('.sheet-note'), twin);
+      ok(`${id}: sākt nevar`, await p.isDisabled('#soloStart') && (await text(p, '#soloStart')) === 'Divām lapām ir viens numurs', await text(p, '#soloStart'));
+      await one();
+      await p.waitForFunction(() => !document.querySelector('#soloStart').disabled, null, { timeout: 30000 });
+      ok(`${id}: pēc otras lapas noņemšanas var sākt`, await p.evaluate(() => window.__s.twinTarget) === null);
+    }
     noErrors(p);
   },
   async apluseciba(b) {
@@ -709,6 +743,7 @@ const G = {
         const name = `${vp.width} ${lang}`;
         await p.evaluate(() => { location.hash = '#/duelis'; });
         ok(`${name}: „Duelis” rāda desmit dueļus`, (await p.$$('#exList .ex-card')).length === 10);
+        ok(`${name}: katrai kartītei lapas attēls un nosaukums`, await p.$$eval('#exList .ex-card', (l) => l.every((c) => c.querySelector('.ex-sheet')?.naturalWidth > 0 && /^(Lapa|Sheet): 2 × /.test(c.querySelector('.ex-needs').textContent))));
         const wide = () => p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
         ok(`${name}: saraksts neiet pāri malai`, await wide() <= 0, await wide());
         await p.screenshot({ path: `shots/drilli-saraksts-${vp.width}-${lang}.png` });

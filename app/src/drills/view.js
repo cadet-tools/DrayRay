@@ -9,7 +9,7 @@ import { DrillRun } from './run.js';
 import { marksFor } from './marks.js';
 import { reviewView } from './review.js';
 import { sheetById } from '../targets/catalog.js';
-import { sheetsFor } from '../targets/fits.js';
+import { sheetNeed, sheetsFor } from '../targets/fits.js';
 import { sheetNames } from '../targets/sheetWatch.js';
 import { zoneMax } from '../targets/zoneHit.js';
 import { ruleOf } from './rules.js';
@@ -130,11 +130,12 @@ export class DrillView {
 
   // Uzdevuma vietas uz mērķa katrā logā: kameras attēlā un grafiskajā mērķī.
   _drawMarks() {
-    const { run } = this;
+    const { run, drill } = this;
     for (const p of run.players) for (const s of p.shooters) {
       // Nodarbībā dalībnieka mērķus numurē pēc kārtas (run.js); bez tās katrs mērķis ir savā logā.
       const own = this.lesson && run.targets > 1 ? [s.targetIndex, ...s.extras.map((e) => e.index)].sort((a, b) => a - b) : null;
       s.marks = marksFor(run, p, (n) => (own ? own[n - 1] + 1 : n)).filter((m) => own || !m.target || m.target === s.targetIndex + 1);
+      s.tintSheet = drill.rule === 'atmina';
       s.waitSignal = run.phase === 'wait';
     }
   }
@@ -188,7 +189,7 @@ export class DrillView {
 
   close() {
     cancelAnimationFrame(this._watch);
-    this.session?.shooters.forEach((s) => { s.drillBoard = null; s.marks = []; s.waitSignal = false; });
+    this.session?.shooters.forEach((s) => { s.drillBoard = null; s.marks = []; s.tintSheet = false; s.waitSignal = false; });
     this.session = null;
     this.lesson = null;
     this.task = null;
@@ -262,7 +263,8 @@ export class DrillView {
   _readyText() {
     const run = this.run;
     if (run.isReady) return t('drill.ready');
-    if (run.players.some((p) => p.shooters.some((s) => s.wrongSheet))) return t('sheet.need');
+    const wrong = run.players.flatMap((p) => p.shooters).find((s) => s.wrongSheet);
+    if (wrong) return t(sheetNeed(wrong.wrongSheet));
     if (this.lesson && run.players.length < run.minPlayers) return t('drill.needPlayers', { n: run.minPlayers });
     if (run.players.some((p) => p.shooters.some((s) => run.missingTargets(s)))) return t('drill.lessonTargets', { n: run.targets });
     return t('drill.needTarget');

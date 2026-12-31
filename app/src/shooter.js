@@ -16,6 +16,7 @@ import { scoreOf, groupStats, seriesSummary } from './scoring.js';
 import { analysisButton } from './analysis/view.js';
 import { drawDigitalTarget, drawShotTraces } from './digitalTarget.js';
 import { zoneAt, zoneMax } from './targets/zoneHit.js';
+import { SAME, sheetNeed } from './targets/fits.js';
 import { outline, sheetImage, strokeZones } from './targets/picture.js';
 import { icon } from './dom.js';
 import { confirmAction, toast } from './ui.js';
@@ -92,6 +93,8 @@ export class Shooter {
     this.onState = onState;              // sesija atjauno kopējo statusu
     this.onRetryCamera = onRetryCamera;  // „Atjaunot kameru”
     this.blockedBy = () => null;         // nodarbībā: kāpēc šai pozīcijai sēriju sākt nedrīkst
+    this.twinTarget = null;             // mērķa numurs, kas kamerā redzams uz divām lapām
+    this.twinPrint = '';                // saite: izdrukāt lapu ar brīvu numuru
     this.wrongSheet = '';                // kamerā redzamās nederīgās lapas id (targets/sheetWatch.js)
     this.marks = [];                     // vingrinājuma iekrāsotās vietas (drills/marks.js)
     this.waitSignal = false;             // vingrinājumā līdz signālam: vēl nav jāšauj
@@ -1705,7 +1708,7 @@ export class Shooter {
     if (this.halted) this.finishHalted();
     if (this.isActive) return;
     if (this.blockedBy()) { toast('toast.blocked', 'warn', { name: this._label }); return; }
-    if (this.wrongSheet) { toast('sheet.need', 'warn'); return; }
+    if (this.wrongSheet) { toast(sheetNeed(this.wrongSheet), 'warn'); return; }
     if (this.state === STATE.DONE) {
       this._resetSession();
       this.render();
@@ -2781,7 +2784,7 @@ export class Shooter {
     if (this.targetProblem) return [this.targetProblem === 'moved' ? 'phase.moved' : 'phase.lost', 'bad'];
     switch (this.state) {
       case STATE.CALIBRATING: return ['phase.corner', 'warn', { n: this.calPts.length + 1 }];
-      case STATE.READY: if (this.wrongSheet) return ['sheet.short', 'bad'];
+      case STATE.READY: if (this.wrongSheet) return [this.wrongSheet === SAME ? 'sheet.sameShort' : 'sheet.short', 'bad'];
         return this.blockedBy() ? ['phase.waitPerson', 'warn'] : ['phase.ready', 'ok'];
       case STATE.ARMED: return ['phase.test', '', { n: this.prepShots.length }];
       case STATE.COUNTDOWN: return ['phase.countdown', 'live'];

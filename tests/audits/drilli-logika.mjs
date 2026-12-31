@@ -144,6 +144,17 @@ ok('iekrāso: atmiņu tikai līdz signālam, pēc tam tikai atrastās', marksFor
   && marksFor(run('memory', 'go', null, mem), player({ found: [mem.zones[0]] })).every((z) => z.done && z.id === mem.zones[0]));
 ok('iekrāso: secībā nākamo, pirms signāla neko', marksFor(run('double-head', 'go', ['chest', 'chest', 'head']), player({ progress: 2 }))[0].id === 'head' && !marksFor(run('double-head', 'wait', ['chest']), player()).length);
 ok('iekrāso: „atrodi un trāpi” figūras neatklāj', !marksFor(run('find', 'go', null, { find: dark, total: 3 }), player()).length);
+{
+  const { outline } = await import('../../app/src/targets/picture.js');
+  const { zoneAt } = await import('../../app/src/targets/zoneHit.js');
+  const inside = (pts, x, y) => pts.reduce((c, [ax, ay], i) => { const [bx, by] = pts[(i + pts.length - 1) % pts.length]; return (ay > y) !== (by > y) && x < ((bx - ax) * (y - ay)) / (by - ay) + ax ? !c : c; }, false);
+  for (const id of ['hostage', 'duel-hostage']) {
+    const areas = marksFor(run(id, 'go'), player()).map(outline);
+    let wrong = 0, all = 0;
+    for (let u = 0; u <= 1; u += 0.01) for (let v = 0; v <= 273 / 186; v += 0.01) { all += 1; const z = zoneAt(sheetById('hostage'), u, v); if (areas.some((a) => inside(a, u, v)) !== !!(z && !z.noShoot)) wrong += 1; }
+    ok(`iekrāso: ${id} tikai uzbrucēju, ne ķīlnieku`, areas.length === 2 && wrong / all < 0.004, [wrong, all]);
+  }
+}
 ok('iekrāso: nosauktā vieta sakrīt ar vērtēto', ['top', 'right', 'bottom', 'left'].every((n) => { const pts = ringZone(n).points, m = pts[7]; return zoneOf({ u: m[0], v: m[1] }, 273 / 186) === n; }));
 ok('katram vingrinājumam ir savas lapas; brīvajā der jebkura', EXERCISES.every((e) => (e.id === 'free' ? sheetsFor(e.id) === null : sheetsFor(e.id)?.length > 0 && sheetsFor(e.id).every((id) => sheetById(id).id === id))));
 ok('zonu vingrinājumam der tikai tā lapa', DRILLS.filter((d) => d.sheet).every((d) => sheetsFor(d.id).join() === d.sheet));

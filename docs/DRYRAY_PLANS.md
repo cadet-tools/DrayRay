@@ -275,6 +275,10 @@ Jāņa prasības vienuviet, lai nekas nepazūd. Agrākās pamatprasības (zīmol
 
 **31.12.2026. · Vadības lapas uzraksti.** „vai vadības lapa tiek definēta arī lietotājam piemēram kautkur rāda kuru vadības lapu pielieto?”; uz priekšlikumu: „to taisīt”. **Zarā** `claude/project-thread-umzq6v` (0.80.1): lodziņā lapa un ko tā vada, norāde par otru redzamu lapu, uz drukātās lapas liels „LAPA 2” vai „VISI” (dalībnieku nedrukā, jo to var nomainīt).
 
+**31.12.2026. · Mērķi vingrinājumos.** „Vingrinājumu sarakstā rādīt vajadzīgās lapas attēlu. jā”; „„Ķīlniekā” un „Ķīlnieka duelī” izcelt uzbrucēju. jā”; „atmiņas vingrinājumam jāiekrāso visa lapa kā visiem to dara un atsevišķi tās figūras”. **Zarā** `claude/project-thread-phb69s`, kopīgajai 0.81.0; pārbaudīts ar imitētu kameru.
+
+**31.12.2026. · Divas lapas ar vienu numuru.** Vispirms: „jāskatās dokumentācijā kā tas ietekmēs taktiskos uzdevumus”, pēc skaidrojuma: „ja”. Pārbaudīts: nevienam esošam vai plānotam uzdevumam (arī trasēm, 06) nevajag divas lapas ar vienu numuru vienā kamerā; vienu numuru jau tagad var turēt tikai viens dalībnieks. Katru kameru vērtē atsevišķi, tāpēc vairākas kameras var redzēt vienu lapu. **Zarā** `claude/project-thread-phb69s`.
+
 **31.12.2026. · Sarkanā maska vadības lapai.** „viņai arī vajag to masku lai saprastu kas notiek”. **Zarā** `claude/project-thread-umzq6v` (0.80.1): maska lodziņā pēc vadības lapas sliekšņa.
 
 **31.12.2026. · Rokturi starp logiem.** „uzlabo rokturi tam jābūt redzmākam un ar līniju vertikāli caur roktura vidu tagad viņu vispār nevar saskatīt”. **Zarā** `claude/project-thread-umzq6v` (0.77.1): visi izmēra rokturi vienādi un vienmēr redzami.
