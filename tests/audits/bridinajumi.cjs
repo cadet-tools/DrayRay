@@ -1,5 +1,5 @@
 // Paziņojumi dalībnieka logā: mērķi neredz, kamera nav atrasta, aizsegta vai apstājusies. IMITĒTA kamera.
-// Lietojums: node bridinajumi.cjs 8111 [kartites|nepareizs|atskirt|kameras]
+// Lietojums: node bridinajumi.cjs 8111 [kartites|nepareizs|vairaki|atskirt|kameras]
 const L = require('./lib.cjs');
 const port = process.argv[2] || 8111;
 let failed = 0;
@@ -287,6 +287,66 @@ async function nepareizs(b, name, viewport, language) {
   await c.close();
 }
 
+// Viena persona, divi mērķi vienā kamerā: pilns zīmējums un brīdinājums arī papildu mērķim.
+async function vairaki(b) {
+  const c = await L.ctx(b, { width: 1366, height: 768 });
+  await c.addInitScript(() => { if (!localStorage.getItem('dryray_settings_v1')) localStorage.setItem('dryray_settings_v1', JSON.stringify({ role: 'solo', setup: {} })); });
+  const p = await c.newPage(); p.setDefaultTimeout(30000);
+  const errs = []; p.on('pageerror', (e) => errs.push(e.message));
+  await p.goto(`http://127.0.0.1:${port}/`);
+  await p.waitForSelector('#intro', { state: 'detached' });
+  await p.evaluate(async (sheets) => {
+    const { Shooter } = await import('/src/shooter.js');
+    const up = Shooter.prototype.update; Shooter.prototype.update = function (...a) { window.__s = this; return up.apply(this, a); };
+    const top = Shooter.prototype._drawOrientation; window.__top = 0;
+    Shooter.prototype._drawOrientation = function (...a) { window.__top++; return top.apply(this, a); };
+    const frame = Shooter.prototype.render; window.__frames = 0;
+    Shooter.prototype.render = function (...a) { window.__frames++; return frame.apply(this, a); };
+    await window.__sim.load(sheets, [{ x: 150, y: 120, w: 280 }, { x: 800, y: 120, w: 280 }]);
+  }, L.sheets.slice(0, 2));
+  await p.evaluate(() => { location.hash = '#/vingrinajumi'; });
+  await p.click('#exList [data-ex=p5]'); await p.click('#safetyOk');
+  await p.waitForFunction(() => window.__s?.H);
+  await p.click('.shooter .details-toggle');
+  await p.waitForTimeout(300);
+  ok('attēla pogas neaizsedz paneli', await p.evaluate(() => { const d = document.querySelector('.details').getBoundingClientRect(); return [...document.querySelectorAll('.shooter-head button')].filter((x) => x.offsetWidth).every((x) => { const r = x.getBoundingClientRect(); return r.left >= d.right || r.right <= d.left || r.bottom <= d.top || r.top >= d.bottom; }); }));
+  ok('attēla pogas ir vienā rindā virs attēla', await p.evaluate(() => { const v = document.querySelector('.view-target').getBoundingClientRect(), r = [...document.querySelectorAll('.shooter-head button')].filter((x) => x.offsetWidth).map((x) => x.getBoundingClientRect()); return r.length > 2 && r.every((x) => x.bottom <= v.top + 1 && Math.abs(x.top - r[0].top) < 2); }));
+  await p.click('.shooter .multi-check input'); await p.click('.shooter .multi-box [data-t="1"]');
+  await p.waitForFunction(() => window.__s.extras[0]?.H && !document.querySelector('#soloStart').disabled);
+  await p.waitForTimeout(600);
+  await p.screenshot({ path: `${__dirname}/shots/bridinajumi_vairaki_panelis.png` });
+  await p.click('.shooter .details-close');
+  await p.waitForTimeout(400);
+  const per = () => p.evaluate(async () => { window.__top = window.__frames = 0; await new Promise((r) => setTimeout(r, 500)); return window.__top / window.__frames; });
+  const two = await per();
+  ok('abiem mērķiem pilns zīmējums', two === 2, two);
+  await p.screenshot({ path: `${__dirname}/shots/bridinajumi_vairaki.png` });
+  const says = (re) => p.waitForFunction((x) => { const a = document.querySelector('.view-target > .view-alert'); return !a.classList.contains('hidden') && new RegExp(x).test(a.innerText.toUpperCase()); }, re, { timeout: 8000 }).then(() => true, () => false);
+  const none = () => p.waitForFunction(() => document.querySelector('.view-target > .view-alert').classList.contains('hidden'), null, { timeout: 8000 }).then(() => true, () => false);
+  ok('viss redzams: kartītes nav', await none());
+  await p.evaluate(() => { document.querySelector('#app').dataset.feed = 'camera'; window.__s.setShotCount?.(5); });
+  await p.click('#soloStart'); await p.waitForFunction(() => window.__s.isLive);
+  await p.evaluate(() => { document.querySelector('#app').dataset.feed = 'camera'; });
+  await p.waitForTimeout(500);
+  await p.evaluate(() => { const s = window.__sim; s.pos[1] = { x: 800, y: 2000, w: 280 }; });
+  ok('sērijā pazūd papildu mērķis: kartīte ar numuru', await says('MĒRĶIS 2 NAV REDZAMS') && (await p.textContent('.phase')) === 'Mērķis 2 nav redzams', await p.textContent('.phase'));
+  await p.screenshot({ path: `${__dirname}/shots/bridinajumi_vairaki_pazudis.png` });
+  await p.evaluate(() => { window.__sim.pos[1] = { x: 800, y: 120, w: 280 }; });
+  ok('atgriežas: kartīte pazūd', await none());
+  await p.evaluate(() => { window.__drift = setInterval(() => { window.__sim.pos[1] = { ...window.__sim.pos[1], x: window.__sim.pos[1].x + (window.__k = -(window.__k || 40)) }; }, 400); });
+  ok('papildu mērķis kustas: kartīte ar numuru', await says('MĒRĶIS 2 KUSTAS'));
+  await p.evaluate(() => { clearInterval(window.__drift); window.__sim.pos[1] = { x: 860, y: 140, w: 280 }; });
+  ok('nostājas jaunā vietā: kartīte pazūd', await none());
+  await p.waitForTimeout(1500);
+  await p.evaluate(async () => { window.__s.shots.length = 0; await window.__sim.shot(1, 105, 148.5); await window.__sim.shot(0, 105, 148.5); });
+  const got = await p.evaluate(() => window.__s.shots.map((x) => [x.target, x.score]));
+  ok('jaunajā vietā centrs ir 10, otrs mērķis kā bija', JSON.stringify(got) === '[[2,10],[1,10]]', JSON.stringify(got));
+  await p.evaluate(() => { window.__sim.pos[0] = { x: 150, y: 2000, w: 280 }; });
+  ok('pazūd galvenais: kartīte ar tā numuru', await says('MĒRĶIS 1 NAV REDZAMS'));
+  ok('nav JS kļūdu (vairāki)', !errs.length, errs.join());
+  await c.close();
+}
+
 (async () => {
   const b = await L.launch();
   try {
@@ -301,6 +361,7 @@ async function nepareizs(b, name, viewport, language) {
       nepareizs(b, 'telefons', { width: 390, height: 844 }, 'lv'),
       nepareizs(b, 'telefons', { width: 390, height: 844 }, 'en')
     ]);
+    if (!only || only === 'vairaki') await vairaki(b);
     if (!only || only === 'atskirt') await atskirt(b);
     if (!only || only === 'kameras') await kameras(b);
   } catch (e) { failed++; console.log('KĻŪDA', e.message.split('\n').slice(0, 4).join(' ')); }

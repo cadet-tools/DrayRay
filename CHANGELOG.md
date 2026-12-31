@@ -14,6 +14,9 @@ Brīdinājumu kartītes parādās tikai savā situācijā un tajā attēlā, uz 
 - Nepareizai lapai ir animēta kartīte „Nav īstais mērķis” un atsevišķs lodziņš: „Atrasts” ar dzīvu kameras attēlu un „Vajag” ar vingrinājuma lapu. Kartītē ir poga „Drukāt vajadzīgo lapu”. Šaurā joslā rakstītā paziņojuma vairs nav.
 - Uz nepareizas lapas mērķa krāsojumu, „AUGŠA” un figūras vairs nezīmē: ap to ir tikai sarkani stūri. Ja nepareizajai lapai aizsedz stūrus, tā paliek nepareiza, līdz kamera redz veselu derīgu lapu (agrāk pēc brīža rādīja „Gatavs” un figūras).
 - Pirms sērijas kamerai jāredz vismaz trīs no četriem stūra kodiem. Ja divi ir aizsegti, kartīte saka „Mērķis ir aizsegts” un sākt nevar. Sērijas laikā kā līdz šim pietiek ar diviem, lai roka sēriju neaptur.
+- Ja vienai personai ir vairāki mērķi, katram ir pilns zīmējums: krāsojums, „AUGŠA”, gredzeni vai figūras, stūra kodi un nosaukums. Agrāk pilnu zīmējumu rādīja tikai laukā „Mērķis” izvēlētajam.
+- Ja jebkurš no šiem mērķiem pakustas, pazūd vai ir aizsegts, kartīte nosauc tā numuru. Kad pakustināts papildu mērķis nostājas, programma pārņem jauno vietu, kā jau galvenajam mērķim (agrāk trāpījumus rēķināja pēc vecās vietas).
+- Viena dalībnieka skatā attēla pogas (telefons, mērķis, tuvināt, iestatīt, pilnekrāns) ir rindā virs attēla kā vadītāja logos, nevis kolonnā uz tā. Panelis „Mērķis un kamera” vairs nav aizsegts.
 - Izmēra rokturiem starp logiem, kameru attēliem un pie sānu paneļa līnija ir visā robežas garumā, ne tikai rokturī (06-23).
 
 ## [0.81.0] – 2026-12-31 (testa vidē)

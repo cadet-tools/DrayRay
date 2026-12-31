@@ -69,6 +69,13 @@ function cameraAlert(camera, small) {
 
 const seenCodes = (camera, ids) => ids.map((id) => camera.markers.some((m) => m.id === id));
 
+// Ar vairākiem mērķiem vienā attēlā kartīte nosauc mērķa numuru.
+const NAMED = { 'phase.lost': 'alert.lostN', 'phase.moved': 'alert.movedN', 'phase.notFound': 'alert.notFoundN', 'alert.partly': 'alert.partlyN' };
+const named = (info, n) => ({ ...info, title: NAMED[info.title], titleParams: { n } });
+const movedAlert = (camera, ids) => ({ art: 'target', title: 'phase.moved', hint: 'alert.movedHint', code: 'SCAN_TGT_03', small: true, warn: true, seen: seenCodes(camera, ids) });
+const lostAlert = (camera, ids, n, wait = 0) => targetAlert(camera, ids, n, seenCodes(camera, ids).some(Boolean) ? 'alert.partly' : 'phase.lost', wait);
+const idList = ({ topLeft, topRight, bottomRight, bottomLeft }) => [topLeft, topRight, bottomRight, bottomLeft];
+
 function targetAlert(camera, ids, n, title, wait) {
   const seen = seenCodes(camera, ids), count = seen.filter(Boolean).length;
   // Kadrā ir cita numura lapa: „parādi visu lapu” te maldinātu.
@@ -97,11 +104,19 @@ export function alertOf(shooter) {
   if (shooter.twinTarget && !shooter.isActive) return { art: 'twin', title: 'alert.twin', hint: 'alert.twinHint', params: { n: shooter.twinTarget }, code: 'WARN_DUP_04', small: true, warn: true, print: shooter.twinPrint };
   const wrong = wrongTarget(shooter, camera, shooter.targetIndex) || shooter._sameCamera.map((x) => wrongTarget(shooter, camera, x.index)).find(Boolean);
   if (wrong) return wrong;
-  if (shooter.targetProblem === 'moved') return { art: 'target', title: 'phase.moved', hint: 'alert.movedHint', code: 'SCAN_TGT_03', small: true, warn: true, seen: seenCodes(camera, shooter._idList()) };
-  const n = shooter.targetIndex + 1;
-  if (shooter.targetProblem) return targetAlert(camera, shooter._idList(), n, seenCodes(camera, shooter._idList()).some(Boolean) ? 'alert.partly' : 'phase.lost', 0);
+  const n = shooter.targetIndex + 1, ids = shooter._idList(), extras = shooter._sameCamera, one = !extras.length;
+  if (shooter.targetProblem) {
+    const info = shooter.targetProblem === 'moved' ? movedAlert(camera, ids) : lostAlert(camera, ids, n);
+    return one ? info : named(info, n);
+  }
   // Mērķis vēl nav atrasts: vispirms ļauj iekārtoties, tikai tad paskaidro.
-  if (!shooter.H && shooter.mode === 'auto' && opencvState() === 'ready') return targetAlert(camera, shooter._idList(), n, 'phase.notFound', 2500);
+  if (!shooter.H && shooter.mode === 'auto' && opencvState() === 'ready') {
+    const info = targetAlert(camera, ids, n, 'phase.notFound', 2500);
+    return one ? info : named(info, n);
+  }
+  // Pārējie šīs personas mērķi tajā pašā attēlā.
+  const bad = extras.find((x) => x.problem);
+  if (bad) return named(bad.problem === 'moved' ? movedAlert(camera, idList(bad.ids)) : lostAlert(camera, idList(bad.ids), bad.index + 1), bad.index + 1);
   return null;
 }
 
@@ -112,10 +127,11 @@ export function alertOfPost(shooter, post) {
   const blind = cameraAlert(camera, false);
   if (blind) return blind;
   if (opencvState() !== 'ready') return null;
-  const { ids } = post, list = [ids.topLeft, ids.topRight, ids.bottomRight, ids.bottomLeft];
+  const list = idList(post.ids);
   const wrong = post.H && wrongTarget(shooter, camera, post.index);
   if (wrong) return wrong;
   if (!post.H) return targetAlert(camera, list, post.index + 1, 'phase.notFound', 2500);
+  if (post.problem === 'moved') return movedAlert(camera, list);
   // Tāpat kā galvenajam mērķim: sērijā pietiek ar diviem kodiem, pirms tās vajag trīs.
   return seenCodes(camera, list).filter(Boolean).length < (shooter.isActive || shooter.isArmed ? 2 : 3) ? targetAlert(camera, list, post.index + 1, 'phase.lost', 1500) : null;
 }
@@ -174,7 +190,7 @@ export function viewAlert(root) {
     print.classList.toggle('hidden', !info.print);
     if (info.print) put(print, info.printText || 'alert.twinPrint');
     if (info.print && print.getAttribute('href') !== info.print) print.href = info.print;
-    put(title, info.title);
+    put(title, info.title, info.titleParams);
     put(hint, info.hint, info.params);
     if (info.seen) art.querySelectorAll('.va-corner').forEach((node, i) => node.classList.toggle('on', info.seen[i]));
   };

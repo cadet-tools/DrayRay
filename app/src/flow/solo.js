@@ -102,7 +102,7 @@ export class SoloView {
     this.alert(warning && { ...warning, small: true });
 
     // Rezultātā kameras stāvoklis neko nemaina; pārzīmēšana pārtrauktu atskaņošanu.
-    const live = view === 'result' ? [] : [state, shooter.prepShots.length, shooter.shotCount, shooter.countLabel, shooter.cameras.map((c) => c.error).join(), shooter.targetProblem];
+    const live = view === 'result' ? [] : [state, shooter.prepShots.length, shooter.shotCount, shooter.countLabel, shooter.cameras.map((c) => c.error).join(), shooter.anyProblem];
     const key = [view, shots.length, ...live, this.traces, document.documentElement.lang].join('|');
     if (key === this.key) return;
     this.key = key;
@@ -156,7 +156,7 @@ export class SoloView {
     put(el('trainStop'), shooter.halted ? 'win.finish' : scored ? 'one.stop' : 'solo.finish');
     const error = shooter.cameras.find((c) => c.error)?.error;
     const note = el('trainNote');
-    const problem = shooter.targetProblem && `status.target${shooter.targetProblem === 'moved' ? 'Moved' : 'Lost'}`;
+    const problem = shooter.anyProblem && `status.target${shooter.anyProblem === 'moved' ? 'Moved' : 'Lost'}`;
     note.className = `status ${error || problem ? 'bad' : paused ? 'warn' : 'live'}`;
     put(note, error || problem || (paused ? 'status.paused' : shooter.state === 'countdown' ? 'status.countdown' : 'status.live'));
     el('trainRetry').classList.toggle('hidden', !error);
