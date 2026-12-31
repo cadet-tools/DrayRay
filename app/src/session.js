@@ -412,6 +412,7 @@ export class Session {
       shooter.sharesArea = () => this._sharesArea(shooter);
       shooter.controlAreas = (camera, participant) => this.control?.areas(camera, participant) || [];
       shooter.controlSheets = (camera) => this.control?.sheets(camera, i + 1) || [];
+      shooter.controlTarget = (sheet) => this.setup.controlTarget?.(sheet) || 'all';
       shooter.controlState = (sheet) => this.setup.controlState?.(sheet) || 'start';
       const mode = this.setup.windowModes?.[i];
       if (mode && mode !== shooter.mode) shooter.toggleMode();

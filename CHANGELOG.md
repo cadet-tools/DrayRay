@@ -2,6 +2,11 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
+## [0.80.1] – 2026-12-31 (zarā, nav testa vidē)
+
+- Vadības lapas lodziņā rakstīts, kura lapa tā ir un ko tā vada: „Lapa 2 · Dalībnieks 2” vai „Universālā · Visi”. Ja kamera redz vēl kādu šī dalībnieka lapu, zem lodziņa tā nosaukta (piemēram, „Arī: Universālā · Visi”).
+- Drukātajai vadības lapai liels uzraksts „LAPA 2” vai „VISI”. Jau izdrukātās lapas der arī turpmāk.
+
 ## [0.80.0] – 2026-12-31 (zarā, nav testa vidē)
 
 Iekļauj arī 0.77.1, 0.78.0 un 0.79.0.

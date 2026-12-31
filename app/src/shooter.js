@@ -57,7 +57,7 @@ const MOVE_WARN_MS = 250;
 export const RELEASE_SEC = 10;
 const INSET_W = 220, INSET_H = 300; // vadības lapas lodziņa sākuma izmērs logā; lietotājs to maina
 const INSET_MIN = 80;               // mazākais lodziņa platums
-const INSET_EDGE = 8, INSET_TOP = 64; // atstarpes no loga malām; augšā ir paziņojumu josla
+const INSET_EDGE = 8, INSET_TOP = 88, INSET_BOTTOM = 30; // atstarpes no loga malām: augšā paziņojumu josla un uzraksts, apakšā norāde par otru lapu
 const ZONE_COLORS = { start: '#35c486', stop: '#ff4438', wait: '#a9b3b0', clear: '#ffd21f' };
 // Ar mazāk redzamiem stūru kodiem mērķis „nav redzams”: tas pats slieksnis paziņojumam un atskaitei.
 const SEEN_CODES = 2;
@@ -98,6 +98,7 @@ export class Shooter {
     this.halted = false;                 // „Pārtraukt”: sēriju var turpināt vai pabeigt
     this.controlPos = null;       // vadības lapas lodziņš logā: { x, y } vieta daļās, w lietotāja izvēlētais platums px; null = augšā pa labi
     this.controlSheets = () => []; // vadības lapas ar vietu kadrā (kamera -> lapas); piešķir sesija
+    this.controlTarget = () => 'all'; // ko lapa vada: 'all' vai dalībnieka numurs
     this.controlState = () => 'start'; // ko lapas pirmā poga tagad darīs: 'start', 'stop', 'wait'
     this.controlAreas = () => []; // vadības lapas vietas kadrā (kamera -> četrstūri); piešķir sesija
     this.neighbours = neighbours;        // visi sesijas dalībnieki (zonu dalīšanai vienā kamerā)
@@ -2119,6 +2120,10 @@ export class Shooter {
     if (hidden) return;
     // Lodziņu izveido tikai tad, kad vadības lapa kadrā tiešām ir.
     const box = this.inset ||= this._bindControlInset(), canvas = box.firstChild;
+    // Kura lapa redzama un ko tā vada; ja kamera redz vēl kādu šī dalībnieka lapu, arī to.
+    const others = [...new Set(this.cameras.flatMap((c) => this.controlSheets(c).map((s) => s.k)))].filter((k) => k !== sheet.k);
+    this._labelInset(box.querySelector('b'), this._sheetLabel(sheet.k));
+    this._labelInset(box.querySelector('small'), others.length ? t('control.also', { sheets: others.map((k) => this._sheetLabel(k)).join(', ') }) : '');
     const xs = sheet.area.map((p) => p.x), ys = sheet.area.map((p) => p.y);
     const clamp = (v) => Math.min(1, Math.max(0, v));
     const vw = camera.video.videoWidth, vh = camera.video.videoHeight;
@@ -2195,10 +2200,21 @@ export class Shooter {
   // Lietotāja platums, ja tāds ir; vienmēr tik liels, lai lodziņš ietilptu logā.
   _insetWidth(want = this.controlPos?.w) {
     const host = this.root.querySelector('.view-target'), ratio = this._insetRatio;
-    const free = Math.min(host.clientWidth - 2 * INSET_EDGE, (host.clientHeight - INSET_TOP - INSET_EDGE) / ratio);
+    const free = Math.min(host.clientWidth - 2 * INSET_EDGE, (host.clientHeight - INSET_TOP - INSET_BOTTOM) / ratio);
     // Sākuma izmērs mazā logā nedrīkst aizsegt mērķi.
     const w = want || Math.min(INSET_W, INSET_H / ratio, host.clientWidth * 0.4, host.clientHeight * 0.6 / ratio);
     return Math.round(Math.max(Math.min(INSET_MIN, free), Math.min(w, free)));
+  }
+
+  _sheetLabel(k) {
+    const target = this.controlTarget(k);
+    return `${k ? t('control.sheetN', { n: k }) : t('control.sheetAll')} · ${target === 'all' ? t('control.everyone') : t('person.n', { n: target })}`;
+  }
+
+  _labelInset(node, text) {
+    if (node.textContent === text) return;
+    node.textContent = text;
+    node.title = text;
   }
 
   _placeControlInset() {
@@ -2206,7 +2222,7 @@ export class Shooter {
     const pos = this.controlPos || { x: 1, y: 0 };
     // Noklusējumā augšā pa labi, zem loga paziņojumu joslas.
     this.inset.style.left = `calc((100% - ${this.inset.style.width || '0px'} - ${2 * INSET_EDGE}px) * ${pos.x} + ${INSET_EDGE}px)`;
-    this.inset.style.top = `calc((100% - ${this.inset.style.height || '0px'} - ${INSET_TOP + INSET_EDGE}px) * ${pos.y} + ${INSET_TOP}px)`;
+    this.inset.style.top = `calc((100% - ${this.inset.style.height || '0px'} - ${INSET_TOP + INSET_BOTTOM}px) * ${pos.y} + ${INSET_TOP}px)`;
   }
 
   // Lodziņa kreisais augšējais stūris un platums pikseļos -> glabājamā vieta (daļās, lai der citam loga izmēram).
@@ -2217,7 +2233,7 @@ export class Shooter {
     this.controlPos = {
       ...(width || this.controlPos?.w ? { w: width ? w : this.controlPos.w } : {}),
       x: clamp((left - INSET_EDGE) / Math.max(1, host.clientWidth - w - 2 * INSET_EDGE)),
-      y: clamp((top - INSET_TOP) / Math.max(1, host.clientHeight - h - INSET_TOP - INSET_EDGE))
+      y: clamp((top - INSET_TOP) / Math.max(1, host.clientHeight - h - INSET_TOP - INSET_BOTTOM))
     };
     this._placeControlInset();
   }
@@ -2228,7 +2244,7 @@ export class Shooter {
     box.setAttribute('role', 'img');
     putAttr(box, 'title', 'control.inset');
     putAttr(box, 'aria-label', 'control.inset');
-    box.append(document.createElement('canvas'), ...['nw', 'ne', 'sw', 'se'].map((c) => { const i = document.createElement('i'); i.dataset.c = c; return i; }));
+    box.append(document.createElement('canvas'), document.createElement('b'), document.createElement('small'), ...['nw', 'ne', 'sw', 'se'].map((c) => { const i = document.createElement('i'); i.dataset.c = c; return i; }));
     this.root.querySelector('.view-target').append(box);
     let from = null;
     box.addEventListener('pointerdown', (e) => {

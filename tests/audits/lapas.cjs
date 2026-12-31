@@ -125,6 +125,9 @@ const G = {
     await phase('^Gatavs');
     await p.waitForTimeout(1500);
     ok('vadības lapa redzama dalībnieka loga lodziņā', await p.isVisible('.shooter .control-inset'));
+    const caption = () => p.$eval('.shooter .control-inset b', (e) => e.textContent);
+    ok('lodziņā rakstīts, kura lapa un ko tā vada', await caption() === 'Universālā · Visi', await caption());
+    ok('otras lapas nav, un norādes nav', !(await p.isVisible('.shooter .control-inset small')));
     const at = () => p.$eval('.shooter .control-inset', (e) => ({ x: e.offsetLeft, y: e.offsetTop }));
     const from = await at(), box = await (await p.$('.shooter .control-inset')).boundingBox();
     await p.mouse.move(box.x + box.width / 2, box.y + box.height / 2); await p.mouse.down();
@@ -211,10 +214,23 @@ const G = {
     await q.waitForTimeout(1500);
     const shown = await q.$$eval('.shooter', (all) => all.map((e) => e.querySelector('.control-inset:not(.hidden)') !== null));
     ok('2. dalībnieka lapas lodziņš tikai viņa logā', !shown[0] && shown[1], shown);
+    ok('2. lapas uzraksts nosauc dalībnieku', await q.$eval('.shooter:nth-child(2) .control-inset b', (e) => e.textContent) === 'Lapa 2 · Dalībnieks 2');
     await q.evaluate(() => window.__sim.shot(2, 62, 150, 200));
     await q.waitForFunction(() => document.querySelectorAll('.shooter .phase')[1].textContent.startsWith('Šauj'), null, { timeout: 15000 });
     ok('2. dalībnieka lapa sāk tikai viņa sēriju', (await phases())[0].startsWith('Gatavs'), await phases());
     noErrors(q);
+
+    const r = await page(b);
+    await r.goto(url('#/iestatijumi')); await L.enter(r);
+    await r.waitForFunction(() => window.cv && window.cv.Mat, null, { timeout: 40000 });
+    await r.evaluate(([x, y, z]) => window.__sim.load([x, y, z], [{ x: 40, y: 80, w: 320 }, { x: 420, y: 80, w: 320 }, { x: 860, y: 120, w: 320 }]), [L.sheets[1], control, own]);
+    await r.evaluate(() => document.querySelector('#shooterChooser [data-n="2"]').click());
+    await L.start(r);
+    await r.waitForSelector('.shooter:nth-child(2) .control-inset small:not(:empty)', { timeout: 20000 });
+    const both = await r.$$eval('.shooter:nth-child(2) .control-inset :is(b,small)', (e) => e.map((x) => x.textContent));
+    ok('divas lapas: rāda savu un nosauc otru', both.join('|') === 'Lapa 2 · Dalībnieks 2|Arī: Universālā · Visi', both);
+    await r.screenshot({ path: `${__dirname}/shots/vadibas-divas.png` });
+    noErrors(r);
   }
 };
 
