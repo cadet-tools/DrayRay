@@ -27,16 +27,18 @@ export function drawPost(shooter, x) {
   x.alert ??= makeAlert();
   if (!x.alert.root.isConnected) view.after(x.alert.root);
   const info = alertOfPost(shooter, post);
-  x.alert.show(info && x.tap && post.camera.error ? { ...info, hint: 'cam.tapRetry' } : info);
+  x.alert.show(info && x.tap && (post.camera || shooter.camera).error ? { ...info, hint: 'cam.tapRetry' } : info);
   const dpr = Math.min(2, window.devicePixelRatio || 1);
   const W = Math.round(view.clientWidth * dpr), H = Math.round(view.clientHeight * dpr);
   if (view.width !== W || view.height !== H) { view.width = W; view.height = H; }
   const ctx = view.getContext('2d');
   ctx.clearRect(0, 0, W, H);
-  const { camera, Hinv } = post;
+  const camera = post.camera || shooter.camera, { Hinv } = post;
+  // Tās pašas kameras mērķis: pietuvināts, ar to pašu zīmējumu kā galvenajā logā.
+  if (!post.camera && camera.ready && Hinv) shooter.drawPane(view, post);
   const vw = camera.video.videoWidth, vh = camera.video.videoHeight;
   // Viss kameras kadrs, bez apgriešanas: redz arī, cik tālu mērķis ir no malas.
-  if (camera.ready && vw && vh) {
+  if (post.camera && camera.ready && vw && vh) {
     const k = Math.min(W / vw, H / vh), w = vw * k, hh = vh * k, left = (W - w) / 2, top = (H - hh) / 2;
     ctx.drawImage(camera.video, left, top, w, hh);
     if (Hinv) {
@@ -106,7 +108,7 @@ export function camGrid({ onAdd }) {
     const b = button(post);
     const retry = h('button', 'cam-retry hidden');
     retry.type = 'button';
-    retry.addEventListener('click', () => { audio.click(); shooter.onRetryCamera?.(post.camera); });
+    retry.addEventListener('click', () => { audio.click(); shooter.onRetryCamera?.(post.camera || shooter.camera); });
     node.append(view, label, b);
     const alert = makeAlert();
     alert.root.firstChild.append(retry);
@@ -115,7 +117,8 @@ export function camGrid({ onAdd }) {
 
   // Sauc pēc katras kameru maiņas; next = null, kad treniņa nav.
   function update(next) {
-    const posts = next?.posts || [];
+    if (next) next.split = true;
+    const posts = next?.panes || [];
     if (next !== shooter) focus = null;
     shooter = next || null;
     tiles.forEach((x) => x.node.remove());
@@ -152,10 +155,16 @@ export function camGrid({ onAdd }) {
     handles.place();
     for (const x of tiles) {
       drawPost(shooter, x);
-      x.retry.classList.toggle('hidden', !x.post.camera.error);
-      put(x.retry, x.post.camera.error === 'cam.lostPhone' ? 'conn.restore' : 'cam.retry');
+      const { error } = x.post.camera || shooter.camera;
+      x.retry.classList.toggle('hidden', !error);
+      put(x.retry, error === 'cam.lostPhone' ? 'conn.restore' : 'cam.retry');
     }
   }
+
+  // Mērķi atrasti, noņemti vai mainīta tveršana: daļas pārkārto.
+  setInterval(() => {
+    if (shooter && !shooter.isDone && (shooter.panes.length !== tiles.length || shooter.panes.some((p, i) => p !== tiles[i].post))) update(shooter);
+  }, 300);
 
   return { update, show };
 }

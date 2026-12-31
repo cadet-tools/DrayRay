@@ -6,6 +6,7 @@ import { calibrationFromMarkers } from '../aruco-opencv.js';
 import { t } from '../i18n.js';
 import { toast } from '../ui.js';
 import { sheetById } from './catalog.js';
+import { currentLesson } from '../flow/lesson.js';
 import { BASE_TARGETS, targetSet } from './codes.js';
 import { SAME } from './fits.js';
 import { orderQuery } from './order.js';
@@ -79,7 +80,13 @@ function check(s, wanted, fixed) {
   }
   if (s.wrongSheet && s.wrongSheet !== SAME && !same && !fixed && s.mode === 'auto' && !s.extras.length) {
     const next = fitting(s, wanted);
-    if (next < 0) return;
+    if (next < 0) {
+      // Derīgā lapa var būt kadrā, bet tās numurs ir vēl uz kādas lapas: kuru ņemt, nav zināms. To pasaka, nevis klusē.
+      const n = BASE_TARGETS.findIndex((_, i) => i !== s.targetIndex && !s.targetOwner?.(i) && twice(s.camera, i));
+      s.twinTarget = n < 0 ? null : n + 1;
+      s.twinPrint = n < 0 ? '' : printFree(s.camera, wanted);
+      return;
+    }
     s.setTarget(next);
     seen.delete(s);
     clear(s);
@@ -97,7 +104,7 @@ export function watchSheets({ getSession, busy }) {
     for (const s of session.shooters) {
       s.sheetWanted = wanted;
       s.sheetPrint = wanted ? `targets/generator.html?t=${wanted[0]}&n=${session.shooters.length}&print=1` : '';
-      if (!busy() && !s.isActive && !s.isArmed) check(s, wanted, !!blockedBy);
+      if (!busy() && !s.isActive && !s.isArmed) check(s, wanted, !!blockedBy && !!currentLesson());
     }
   }, CHECK_MS);
 }

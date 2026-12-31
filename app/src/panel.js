@@ -133,6 +133,18 @@ export class SettingsPanel {
       this.onMasksAll?.();
       this.getSession()?.setMasks(on);
     }));
+
+    // Mērķa maiņa sērijas laikā: sākumā izslēgta, viens slēdzis visiem.
+    const turnSwitches = ['turnSet', 'turnSolo'];
+    const showTurn = (on) => turnSwitches.forEach((id) => markChoice(el(id), 'turn', on ? 'on' : 'off'));
+    showTurn(this.saved.ui.turning ?? false);
+    turnSwitches.forEach((id) => onChoice(id, 'turn', (value) => {
+      audio.click();
+      const on = value === 'on';
+      showTurn(on);
+      this._saveUi('turning', on);
+      this.getSession()?.setTurning(on);
+    }));
     el('soloMaskAdd').addEventListener('click', () => { audio.click(); this.getSession()?.shooters[0]?.addMask(); });
   }
 
@@ -260,6 +272,7 @@ export class SettingsPanel {
     s.showGuides = this.saved.ui.guides ?? true;
     s.captureAround = this.saved.ui.around ?? false;
     s.masks = this.saved.ui.masks ?? true;
+    s.turning = this.saved.ui.turning ?? false;
     setStatus(el('autoCalibStatus'), 'cal.intro');
   }
 
