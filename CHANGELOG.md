@@ -2,8 +2,14 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
-## [0.81.2] – 2026-12-31 (zarā, nav testa vidē)
+## [0.82.0] – 2026-12-31 (zarā, nav testa vidē)
 
+- Balss komandas atpazīst arī klusāk un no tālākas vietas. Mērīts ar īstu cilvēku ierakstiem un imitētu attālumu; ar īpašnieka mikrofonu vēl nav pārbaudīts. Agrāk mācītie vārdi jāiemāca no jauna.
+- Sākšanai un apturēšanai der savs vārds jebkurā valodā; katru var mācīt atsevišķi. Mācot daļu paraugu ņem no treniņa vietas, ar skaņas signālu par katru.
+- Skaņas stipruma josla, vērtējums (par klusu, laba, par skaļu, apkārt skaļi) un mikrofona izvēle. Mikrofonu var pārbaudīt arī bez mācīšanas.
+- Izmēģinot programma pasaka, ja vārdu nesaprata, un to var pievienot paraugiem.
+- Piecas komandas, ko saka programma, var ierakstīt savā balsī; ieraksti paliek šajā pārlūkā.
+- „Stop, stop!” un „Stop!” uzreiz pēc citas runas aptur. Ja „sākt” ir dzirdēts, bet sākt nevar, programma to pasaka.
 - Vadības lapa ir iekrāsota arī lielajā kameras skatā: zils laukums, stūru kodi un pogas krāsās, tāpat kā mazajā lodziņā. Agrāk lielajā skatā tā bija tikai aptumšota ar raustītu līniju un izskatījās neatrasta.
 - Kodu cipari, uzraksts „AUGŠA”, trāpījumu punkti ar numuriem, kustības līnija un līniju biezums pielāgojas lapas izmēram kameras attēlā; maza lapa vairs nav aizsegta.
 

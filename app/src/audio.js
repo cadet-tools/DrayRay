@@ -102,7 +102,7 @@ export class AudioEngine {
   }
 
   // Balss komanda (ready, fire, stop, pause, done), ja lietotājs tās ieslēdzis.
-  say(command) { clearTimeout(this._fire); if (!this.muted) speak(command, this.volume); }
+  say(command) { clearTimeout(this._fire); if (!this.muted) speak(command, this.volume, this); }
 
   countBeep(isFinal = false) {
     this.resume();

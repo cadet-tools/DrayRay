@@ -18,6 +18,8 @@ import { showSafety } from './flow/safety.js';
 import { SoloView } from './flow/solo.js';
 import { sheetNeed, sheetsFor } from './targets/fits.js';
 import { initListening } from './listen/mic.js';
+import { initOwnVoice } from './listen/own.js';
+import { updateVoice } from './voice.js';
 import { watchSheets } from './targets/sheetWatch.js';
 import { watchLost } from './targets/retarget.js';
 import { watchGroup } from './flow/groupLive.js';
@@ -637,14 +639,16 @@ function voiceCommand(word) {
     if (s.setup.solo) el('trainStop').click(); else s.stopAll();
     return true;
   }
-  if (dialogOpen()) return false;
-  if (drillRun) return !drillView.busy && !!drillView.start();
+  // Dzirdēts, bet sākt nevar: pasaka, lai neizskatās, ka vārds nav uztverts.
+  const cannot = () => { toast('listen.cannot', 'warn'); return false; };
+  if (dialogOpen()) return cannot();
+  if (drillRun) return !drillView.busy && (!!drillView.start() || cannot());
   if (s.shooters.some((sh) => sh.isLive || sh.isCountdown)) return false;
   if (s.shooters.some((sh) => sh.isPaused)) { s.togglePauseAll(); return s.shooters.some((sh) => sh.isLive); }
   if (s.setup.solo && !el('soloSafe').checked) { toast('control.notReady', 'warn'); return false; }
   if (s.shooters.every((sh) => sh.isDone)) s.shooters.forEach((sh) => sh.restart());
   s.startAll();
-  return s.isBusy;
+  return s.isBusy || cannot();
 }
 
 // Lapa, kas darbina tikai vienu dalībnieku: pārējo sērijas neaiztiek.
@@ -888,7 +892,8 @@ initLang();
 initShell(go);
 initTour(go);
 initGuideButton();
-initListening({ saved: panel.saved.ui, save: (key, value) => panel._saveUi(key, value), click: () => audio.click(), command: voiceCommand, isActive: () => !!session });
+initListening({ saved: panel.saved.ui, save: (key, value) => panel._saveUi(key, value), click: () => audio.click(), command: voiceCommand, isActive: () => !!session, signal: (good) => { if (good) audio.right(); else audio.wrong(); } });
+initOwnVoice({ click: () => audio.click(), say: (key) => { audio.resume(); audio.say(key); }, changed: updateVoice });
 // Lapas, kuru saturu veido skripts, pārzīmē, mainot valodu vai piekļuves stāvokli.
 const redraw = () => {
   if (screen === 'info') renderPage(currentRoute());

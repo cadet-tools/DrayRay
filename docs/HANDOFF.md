@@ -53,6 +53,19 @@ Tāpat pēc 0.81.1: jauktie vingrinājumi Studio (0.82.0, 07-13), zars `claude/p
 
 **B-13 (roka nospiež vadības lapas pogas):** pēc Jāņa lēmuma poga nostrādā ar diviem trāpījumiem 3 s laikā (`controlSheet.js`, `AGAIN_MS`). Imitācijā viena rokas kustība pogu vairs nenospiež (0 no 288 tuvu kamerai, agrāk 11; pirksts 0 no 324); roku māj četras reizes pēc kārtas: 4 no 144; pirkstu uz pogas uzliek divreiz pēc kārtas: 34 no 324. Ar īstu kameru un lāzeru vēl jāpārbauda. Skaitu maina Iestatījumos, „Vadības lapas poga”: 2 (sākumā) vai 1 (`ui.controlHits`); mērījumi attiecas uz 2.
 
+## Balss apmācība un uztveršana (nākamā versija pēc 0.81.1, zars `claude/project-thread-avn2w8`)
+
+**Īpašnieka prasības 31.12. (15:03–15:10):** „bals apmācība jāuzlabo un jābūt iespējai ierakstīt savu balsi uz komandu lai nav tikai anglu”; „bals komandas mēdz neķert to jāpārbauda”; „mēdz neuztvert abas”; „pēc apmācības uztver bet pēctam paeeju nedaudz tālāk un netver un tur vajag ielikt indikātoru skaņas stiprumam kā tiešsaistes konferences sistēmām kad testē mikrofonu”.
+
+**Atrasts:** kļūda atkārtota ar īstu cilvēku ierakstiem (`tests/merijumi/balss.mjs`, Google Speech Commands). 0.81.0 iemācītos vārdus uztver 55 % („go”) un 75 % („stop”) tuvu, 24 % un 32 % trīsreiz klusākus. Vārdu dzird vienmēr, bet salīdzināšana to noraida: fons no tālienes nosedz klusās skaņas, un slieksnis ir par stingru.
+
+**Uzbūvēts (0.82.0):** kā strādā un mērījumi: [arhitektūra](DRYRAY_ARCHITECTURE.md), saturs: [CHANGELOG](../CHANGELOG.md). Vecie paraugi neder, vārdi jāiemāca no jauna.
+
+**Nākamie soļi:** (1) īpašnieka vārds testa videi; (2) pilnais komplekts, zaru apvieno `claude/project-thread-r9jpnf`; (3) CONTROL dati: 0.82.0, prasība un aprobācijas solis (vēl NAV ierakstīts).
+
+**Aprobācijas solis (LV):** Iestatījumi, „Balss komandas”. 1) „Pārbaudīt mikrofonu” vai „Izmēģināt”: runā no treniņa vietas, josla pārsniedz svītru. 2) „Iemācīt savus vārdus”: pasaki tos pie mikrofona un pēc atskaites no treniņa vietas. 3) Izmēģini no turienes katru vārdu desmit reizes; pieraksti, cik reižu nesaprata. 4) Treniņā ar vārdiem sāc, apturi un turpini. 5) Ieslēdz „Balss”, ieraksti „Uguni” un „Stop” savā balsī un sāc sēriju: skan tavs ieraksts, un pati programmas balss sēriju nesāk.
+**EN:** Settings, Voice commands. 1) Test the microphone (or Try it): speak from the training place, the bar goes past the line. 2) Teach your words at the microphone and, after the countdown, from the training place. 3) Try each word ten times from there and note the misses. 4) In training start, stop and continue with the words. 5) Turn the voice on, record “Fire” and “Stop” in your voice and start a series: your recording is heard and it does not start a series by itself.
+
 ## Tveršanas un vadības lapu pavediens: nodošana 30.12.2026.
 
 **Izdarīts** (viss ir `claude/project-thread-r9jpnf` un testa vidē; neiesniegtu izmaiņu nav): tveršana ap mērķi ar slēdzi katrā logā, maināmu lauku un netveramajām zonām; atskaite, kad blakus mērķi neredz, un atpakaļ; poga „Netvert ap”; lāzera krāsa dalībniekam ar savām zonām; loga tālummaiņa; vairāki mērķi vienai personai; vadības lapas (0.69.0): tveršana tās apiet, pārbīdāms lodziņš logā, universālā un atsevišķas lapas.

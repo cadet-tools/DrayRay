@@ -43,9 +43,9 @@ const G = {
   async iestatijumi(b) {
     for (const [lang, width, height] of [['lv', 1366, 768], ['en', 390, 844]]) {
       const p = await open(b, { on: null, lang, width, height, route: 'iestatijumi', voices: [DE, NET, EN, LV], sheets: 0 });
-      ok(`${lang}: sākumā izslēgta`, await p.getAttribute(`${page} [data-do=voice]`, 'aria-pressed') === 'false' && !(await p.isVisible(`${page} select`)));
+      ok(`${lang}: sākumā izslēgta`, await p.getAttribute(`${page} [data-do=voice]`, 'aria-pressed') === 'false' && !(await p.isVisible(`${page} .voice-more>select`)));
       await p.click(`${page} [data-do=voice]`);
-      const list = await p.$$eval(`${page} option`, (o) => o.map((x) => x.textContent));
+      const list = await p.$$eval(`${page} .voice-more>select option`, (o) => o.map((x) => x.textContent));
       ok(`${lang}: izvēlē tikai LV un EN balsis, savas valodas pirmās, tiešsaistes ar norādi`, list.length === 4 && (lang === 'lv' ? /Lāsma/.test(list[1]) && /Everita.*internetu/.test(list[2]) : /Anna/.test(list[1]) && /needs internet/.test(list[3])), list);
       await p.click(`${page} [data-do=voice-test]`);
       ok(`${lang}: „Noklausīties” ar ierīces balsi`, (await said(p)).join() === (lang === 'lv' ? 'Sagatavoties!' : 'Stand by!') && await p.evaluate(() => window.__said.at(-1).voice) === (lang === 'lv' ? 'lv-local' : 'en-local'));
@@ -53,20 +53,21 @@ const G = {
       fs.mkdirSync(path.join(__dirname, 'shots'), { recursive: true });
       await p.locator(page).scrollIntoViewIfNeeded();
       await p.screenshot({ path: path.join(__dirname, `shots/balss-${lang}.png`) });
-      await p.selectOption(`${page} select`, 'en-local');
+      await p.selectOption(`${page} .voice-more>select`, 'en-local');
       await p.reload(); await p.waitForSelector('#intro', { state: 'detached' });
-      ok(`${lang}: izvēle paliek pēc pārlādes`, await p.getAttribute(`${page} [data-do=voice]`, 'aria-pressed') === 'true' && await p.inputValue(`${page} select`) === 'en-local');
+      ok(`${lang}: izvēle paliek pēc pārlādes`, await p.getAttribute(`${page} [data-do=voice]`, 'aria-pressed') === 'true' && await p.inputValue(`${page} .voice-more>select`) === 'en-local');
       await p.click(`${page} [data-do=voice-test]`);
       ok(`${lang}: komandas valoda ir balss valoda`, (await said(p)).join() === 'Stand by!');
       noErrors(p);
       await p.context().close();
     }
     const n = await open(b, { route: 'iestatijumi', voices: [EN, NET], sheets: 0 });
-    ok('bez latviešu balss to pasaka un tiešsaistes balsi pats neizvēlas', /nav latviešu balss/.test(await n.textContent(`${page} .hint`)) && await n.isDisabled(`${page} [data-do=voice-test]`));
+    ok('bez latviešu balss to pasaka un tiešsaistes balsi pats neizvēlas', /nav latviešu balss/.test(await n.textContent(`${page}>.hint`)) && await n.isDisabled(`${page} [data-do=voice-test]`));
     await n.evaluate((v) => { window.__voices = [v]; window.speechSynthesis.dispatchEvent(new Event('voiceschanged')); }, LV);
     ok('balsis, kas ielādējas vēlāk, pamana', await n.isEnabled(`${page} [data-do=voice-test]`));
     const u = await open(b, { route: 'iestatijumi', speech: false, on: false, sheets: 0 });
-    ok('pārlūkā bez runas slēdzis nav spiežams', await u.isDisabled(`${page} [data-do=voice]`) && /neatbalsta/.test(await u.textContent(`${page} .hint`)));
+    await u.click(`${page} [data-do=voice]`);
+    ok('pārlūkā bez runas piedāvā ierakstīt savu balsi', await u.isVisible(`${page} [data-do=own-rec-fire]`) && /nav savas balss/.test(await u.textContent(`${page}>.hint`)));
     noErrors(u);
   },
   async serija(b) {

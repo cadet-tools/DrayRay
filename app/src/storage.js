@@ -112,6 +112,7 @@ export function cleanSaved(raw) {
       muted: typeof u.muted === 'boolean' ? u.muted : undefined,
       voice: typeof u.voice === 'boolean' ? u.voice : undefined,
       listen: typeof u.listen === 'boolean' ? u.listen : undefined,
+      listenMic: typeof u.listenMic === 'string' ? u.listenMic.slice(0, 200) : undefined,
       voiceName: typeof u.voiceName === 'string' ? u.voiceName.slice(0, 200) : undefined,
       guides: typeof u.guides === 'boolean' ? u.guides : undefined,
       around: typeof u.around === 'boolean' ? u.around : undefined,
