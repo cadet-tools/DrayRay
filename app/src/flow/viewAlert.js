@@ -122,7 +122,7 @@ export function alertOf(shooter) {
 
 // Papildu kameras attēls (flow/camGrid.js): tie paši stāvokļi pēc šīs kameras un šī mērķa.
 export function alertOfPost(shooter, post) {
-  const { camera } = post;
+  const camera = post.camera || shooter.camera;
   if (shooter.isDone || (camera.error ? camera.retrying : !camera.ready)) return null;
   const blind = cameraAlert(camera, false);
   if (blind) return blind;

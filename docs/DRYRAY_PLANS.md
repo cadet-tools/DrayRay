@@ -38,6 +38,10 @@ Rindas ir izpildes secībā, ne numuru secībā; posmu numurus un uzdevumu failu
 | 18 | 12 [Publicēšana un pārdošana](uzdevumi/12_publicesana.md) | Nav sākts |
 | 19 | 13 [Sensoru mērķi](uzdevumi/13_sensori.md) | Nav sākts |
 
+**31.12.2026. · Mērķa meklēšana un maiņa.** „vajag tā kad mērķis pazūd atiet no zoom un meklē citu ja atrod un to neviens neizmanto parāda popup rīka stilā ka atrasts mērķis vai izmantot opcijas ir izmantot vai neizmantot un ja parādas jauns kas nav bijis kamerā tad to pieņem automātiski vai arī pieņem veco kas bija uztverts ja tas atkal redzams”; „varētu saglabāt iepriekšējos trāpījumus tad kāds ar motoru pagriež kameru un tad atkal jauns mērķis un to skaita ka trapijumus otrā mērķī”; „bet to ir jāieslēdz nevis tas ir automātiski vajag iestatījumos pogu ar skaidrojumu”; „kad izslēdz tvert ap mērķi vajag lai pietuvina katru mērķi”; „uzliku jaunu mērķi un to neņem kas atbilst vingrinājumam bet sēž uz vecā”. **Zarā** `claude/project-thread-tdnnrq` (0.81.1), pārbaudīts tikai ar imitētu kameru (`tests/audits/mekle.cjs`), nav testa vidē, Jānis nav aprobējis. Aģenta izvēlētie noklusējumi (Jānis var mainīt): maiņa sērijā tikai ar ieslēgtu slēdzi un tikai tad, ja kamera tiešām pagriezta (roka mērķa priekšā to nemaina); pēc pagriešanas ap 1 s trāpījumus neskaita; sērijas laikā nejautā; noraidītu lapu otrreiz nepiedāvā; jaunu, bet vingrinājumam nederīgu lapu rāda kā „Nav īstais mērķis” un sākt neļauj; ja izvēlēti vairāki mērķi, lapas pati nemaina.
+
+**Vēlāk · taktiskie vingrinājumi ar grozāmu kameru** (tā paša Jāņa ierosinājuma lielākā daļa, nav sākta): vingrinājumi, kas veidoti kameras pagriešanai starp mērķiem; atsevišķs rezultātu attēls un grupas izmērs katram mērķim (tagad visi trāpījumi ir vienā attēlā un grupas izmērs ir kopīgs); mērķa maiņa vadītāja nodarbībā un vingrinājumos (tagad tikai brīvajā treniņā un precizitātes sērijās). Motora vadība no programmas nav prasīta.
+
 ## Paralēlā izstrāde (kopš 31.12.2026.)
 
 Jāņa lēmums L22: plānu turpina daļās, kas nav atkarīgas no neatrisinātiem aprobācijas rezultātiem. Pārskatīts plāna secībā; izvēli veica aģents, Jānis to var mainīt.

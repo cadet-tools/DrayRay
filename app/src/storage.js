@@ -115,6 +115,7 @@ export function cleanSaved(raw) {
       voiceName: typeof u.voiceName === 'string' ? u.voiceName.slice(0, 200) : undefined,
       guides: typeof u.guides === 'boolean' ? u.guides : undefined,
       around: typeof u.around === 'boolean' ? u.around : undefined,
+      turning: typeof u.turning === 'boolean' ? u.turning : undefined,
       masks: typeof u.masks === 'boolean' ? u.masks : undefined,
       feed: one(u.feed, ['camera', 'graphic']),
       appMode: one(u.appMode, ['training', 'edu'])
