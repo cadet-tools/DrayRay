@@ -160,8 +160,11 @@ async function atskirt(b) {
   await say('melns attēls', "window.__fill(g,'#000')", 'covered|Kameras attēls ir melns');
   await say('roka pār malu, visi kodi redzami: kartītes nav', "window.__fill(g,'#6a6a6a');window.__page(g,0);g.fillStyle='#5a2620';g.fillRect(0,0,420,720)", '');
   await say('roka pār pusi objektīva: mērķis nav redzams', "window.__fill(g,'#6a6a6a');window.__page(g,0);g.fillStyle='#5a2620';g.fillRect(0,0,1280,560);g.fillRect(0,0,700,720)", 'target|Mērķis nav redzams');
-  await say('kadrā cita numura lapa: nosauc abus numurus', "window.__fill(g,'#6a6a6a');window.__page(g,2)", 'target|');
+  // Brīvu lapu programma paņem pati (mekle.cjs); padoms vajadzīgs, ja to lieto cits dalībnieks.
+  await p.evaluate(() => { const s = window.__all[0]; s.__owner = s.targetOwner; s.targetOwner = (i) => (i === 2 ? {} : null); });
+  await say('kadrā cita dalībnieka lapa: nosauc abus numurus', "window.__fill(g,'#6a6a6a');window.__page(g,2)", 'target|');
   ok('citas lapas padoms', /redz mērķi 3, bet šeit vajag mērķi 1/.test(await card(p)), await card(p));
+  await p.evaluate(() => { const s = window.__all[0]; s.targetOwner = s.__owner; });
   await good(); await ready();
   await p.evaluate(() => { const c = window.__all[0].camera; Object.defineProperty(c, 'dark', { configurable: true, get: () => true, set() {} }); });
   await p.waitForTimeout(500);

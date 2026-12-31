@@ -304,7 +304,7 @@ const view = (p) => p.evaluate(() => [...window.__sh][0].viewSrc);
     await p.evaluate(() => { document.querySelector('.shooter .multi-check input').click(); document.querySelector('.shooter .multi-box [data-t="1"]').click(); });
     await p.waitForTimeout(1200);
     const one = () => p.evaluate(() => { const s = [...window.__sh][0]; return { extras: s.extras.map((x) => [x.index, !!x.H]), shots: s.shots.map((q) => ({ score: q.score, target: q.target, u: +q.u.toFixed(1) })), full: s.fullView }; });
-    check('ķeksis un izvēle: otrs mērķis noteikts, skats pilns', JSON.stringify((await one()).extras) === '[[1,true]]' && (await one()).full, JSON.stringify(await one()));
+    check('ķeksis un izvēle: otrs mērķis noteikts, „Netvert” abus rāda pietuvinātus', JSON.stringify((await one()).extras) === '[[1,true]]' && !(await one()).full, JSON.stringify(await one()));
     await live(p);
     await shot(p, 105, 148.5, RED, 0);
     await shot(p, 105, 148.5, RED, 1);
