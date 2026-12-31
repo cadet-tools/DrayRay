@@ -6,6 +6,7 @@
 
 - Testa vidē 0.81.0 gaida Jāņa aprobāciju ([CONTROL](https://dryray-control.cadet-latvia.workers.dev)).
 - Vadības lapas pogas slikti uztvēra īstu lāzeru (Jānis 31.12., 0.77.0; B-11): labojums testa vidē ar 0.81.0, pārbaudīts tikai ar imitāciju.
+- Rokas aizsardzība vadības lapai nedarbojas līdz galam (Jānis 31.12., 0.81.0, īsta kamera; B-13, atvērts). Kas tieši notika, vēl nav zināms. Aizsardzību atstāj, kā ir; testēs vairāk.
 - Brīdinājumu kartītes 0.81.0: vienkrāsainu attēlu bez malām (tukša siena) sauc par aizsegtu kameru; labojums 0.81.1 zarā `claude/project-thread-zsey8e`, gaida Jāņa vārdu.
 - Balss klausīšanās (0.80.0) pārbaudīta tikai ar mākslīgu balsi; vajag pārbaudi ar cilvēku, īstu mikrofonu un šautuves troksni. Skaļā fonā vārdu var nesadzirdēt; ļoti līdzīgu vārdu („Uguns”) var sajaukt.
 - Ceļvedis: 0.74.1 labojumi testa vidē gaida aprobāciju; „Jaunums” atzīme un 2. soļa pārskatīšana vēl nav.
