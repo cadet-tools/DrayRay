@@ -69,6 +69,16 @@ EN: In training, one at a time: (1) unplug the camera, (2) cover the lens with y
 
 Automātiski pārbaudīts tikai ar imitētu kameru: `bridinajumi.cjs` grupas kartites, nepareizs, vairaki, atskirt, kameras.
 
+## Nepabeigts darbs: vadības lapas divi trāpījumi (B-13)
+
+**Vadības lapas divi trāpījumi (B-13), NEPABEIGTS, zars `claude/project-thread-umzq6v`, kods ec30d48.** Testa vidē nav; kopīgajā versijā neapvienot, kamēr nav norādes lietotājam.
+
+- **Cēlonis (imitācijā, ar īstu kameru nav apstiprināts):** lapa nospiešanu izlemj pirmajā kadrā, kad redzama tikai rokas mala vai pirksta gals (2–37 šūnas, robeža 40), tikpat maza kā lāzera punkts. Visa roka tuvu kamerai nospieda 11 no 288 reizēm.
+- **Jāņa lēmums 31.12.:** negaidīt vienu vai divus kadrus („var būt ka nepaspēs uztvert lāzeri”); „vienkārši lai 2x dabon lazeri un to arī norādam”. Attiecas uz visām lapas pogām, arī „APTURĒT”. Mērķu uztveršanu nemaina.
+- **Izdarīts:** `app/src/control/controlSheet.js`: pirmais trāpījums pogu sagatavo, otrs tajā pašā pogā 3 s laikā (`AGAIN_MS`) izpilda; der īsi uzplaiksnījumi, turēts lāzers (izslēdz un ieslēdz) un degošs lāzers (aizved prom un atgriez). `sheets()` atdod `again: { zone, left }`, ir atsauce `onFirst(zone, k)`. `tests/audits/vadibas-lapa.mjs` papildināts, 38 no 38 izturēti ar imitāciju.
+- **Nav izdarīts:** (1) `session.js` un `app.js`: `onFirst` vēl nav pieslēgts, tāpēc programma par otro trāpījumu neko nepasaka; (2) lodziņā (`shooter.js` `_drawControlOverlay`) norāde „VĒL 1×”, paziņojums un skaņa; ja darbību nevar izpildīt, iemeslu teikt jau pēc pirmā; (3) teksti `i18n.js` (`print.controlHint`, `studio.ctl.step3`), norāde uz jaunām drukas lapām (`targets/catalog.js`, `sheet.js`; vecajām lapām jāder), palīdzība un abas instrukcijas; (4) `lapas.cjs vadiba` vēl spiež vienreiz, tāpēc tagad neizturēs: pārlikt uz diviem trāpījumiem; (5) roku mērījums ar jauno kārtību (288 gadījumi; agrākā imitācijas skripta kopija ir projekta failos `vadibas-lapa/roka-tuvu-imitacija.mjs`); (6) CHANGELOG un skartās pārbaudes.
+- **Nākamais solis:** punkts (1), tad (2) līdz (6), un gala commit nodot kopīgajai versijai (`claude/project-thread-wquo68`).
+
 ## Aprobācijas solis vadības lapai (0.81.0)
 
 Ieraksta `steps[]` un versijas `approvals[].checks`, kad versija ir testa vidē (modulis `studio`, prasība 06-19, vajag drukāto lapu un lāzeru: `need` P, L).
