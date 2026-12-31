@@ -10,7 +10,7 @@ Viens aprēķins `progress/soli.js` CONTROL panelim (no 1.6.0), testa vides pane
 |---|---|---|
 | Aprobējama prasība | unikāls `phases[].items[]`, nav atlikts vai atcelts un aprobācija uz to attiecas (`na` nesatur `ok`) | 119 |
 | Apstiprināta prasība | ir īpašnieka apstiprinājums (`facts.ok` vai arhīvs) vai apstiprināti visi tās soļi; ja kāds solis neizdodas, neskaita | 9 |
-| Aprobācijas solis | unikāls `AP-nn` no `steps[]`; skaitās vienreiz neatkarīgi no versiju skaita | 126 |
+| Aprobācijas solis | unikāls `AP-nn` no `steps[]`; skaitās vienreiz neatkarīgi no versiju skaita | 134 (0.77.0) |
 | Apstiprināts solis | pēdējais īpašnieka rezultāts ir „darbojas” un jaunāka versija to nav likusi atkārtot | 4 (visi agrākās versijās, 0 šajā versijā) |
 | Jāpārbauda atkārtoti | agrāk bija rezultāts, un jaunākas versijas sarakstā solis ir atkal | 0 |
 | Bloķēts, atlikts | `wait` vai īpašnieka rezultāts | 6 bloķēti (gaida 11. posmu) |
