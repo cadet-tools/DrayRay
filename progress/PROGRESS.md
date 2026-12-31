@@ -1,6 +1,6 @@
 # DRYRAY progress un plāns
 
-Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-31T03:10:48Z.
+Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-31T03:30:00Z.
 
 Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.77.0 (progresa līkne, dienas izaicinājums, pamatkurss un PDF pārskats; gaida tavu pārbaudi). Izvietošanā: nekas.
 
@@ -46,7 +46,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 
 ## Gaida uz testa vidi
 
-- 0.80.0 · Balss komandas · Gaida Jāņa atļauju · Programma balsī saka „Sagatavoties”, „Stop”, „Pauze”, „Turpināt” un „Šaušana pabeigta”; pēc izvēles, startu dod pīkstiens · Claude · zars claude/project-thread-wquo68 · pārbaudes: Pilnais komplekts lokāli 31.12.: 157 no 157 grupām izturētas, 2901 pārbaude (imitācija), commit c873e0d; īsta balss nav noklausīta · kārta 9 · atkarīgs no 0.77.0 · Izvieto tikai ar tavu atļauju · mainīts 2026-12-31T02:58:31Z
+- 0.80.0 · Kopīgā versija ar šodienas labojumiem un balss komandām · Gaida Jāņa atļauju · Pilns rezultāts pēc katra vingrinājuma (B-10), vadības lapas pogas un lodziņš (B-11), katram vingrinājumam savs mērķis (B-12), redzami rokturi (06-23), balss: programma saka un dzird „Uguni!” un „Stop!” (K-10) · Claude · zars claude/project-thread-wquo68 · pārbaudes: Pilnais komplekts lokāli 31.12.: 161 no 161 grupām, 2968 pārbaudes (imitācija), commit c4fda49; vēlāk pievienotais (rokturi, „Uguni!” pie pogām, klausīšanās) pārbaudīts ar savām grupām. Klausīšanās pārbaudīta ar mākslīgu, ne cilvēka balsi · kārta 9 · atkarīgs no 0.77.0 · Izvieto tikai ar tavu atļauju · mainīts 2026-12-31T03:30:00Z
 
 ## Izvietotie no rindas
 
@@ -843,7 +843,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 - K-07 [Apvienots galvenajā zarā] Progresa lapu atjaunot pēc katra notikuma: obligāta prasība dokumentos · Claude · 12-28 · PR 36, galvenajā versijā · Uzbūvēts: jā; Automātiski pārbaudīts: neattiecas; Testa vidē: neattiecas; Praktiski aprobēts: neattiecas; Publicēts: neattiecas
 - K-08 [Izstrādē] Ziņot, kad gatava jaunākā dokumentācija un kad gatava jauna versija, ar to, kas tajā ir · Claude · 12-28 · Uzbūvēts: nē; Automātiski pārbaudīts: neattiecas; Testa vidē: neattiecas; Praktiski aprobēts: neattiecas; Publicēts: nē
 - K-09 [Apvienots galvenajā zarā] Progress lasāms arī AI (PROGRESS.md un data.json), saite dokumentos · Claude · 12-28 · PR 37, galvenajā versijā · Uzbūvēts: jā; Automātiski pārbaudīts: neattiecas; Testa vidē: neattiecas; Praktiski aprobēts: neattiecas; Publicēts: neattiecas
-- K-10 [Uzbūvēts] Balss komandas: programma izsauc komandas balsī · Claude · 0.80.0 · 12-28 · Tu izlēmi ieviest. Pēc izvēles, ar ierīces balsi; ja latviešu balss nav, skan signāli vai izvēlas citu. Zarā, gaida tavu atļauju testa videi · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- K-10 [Uzbūvēts] Balss komandas: tu saki „Uguni!” vai „Stop!”, un programma izpilda; pie pogām programma tās pati izsauc · Claude · 0.80.0 · 12-28 · „Uguni!” sāk vai turpina, „Stop!” aptur (tavs precizējums 31.12.). Atpazīst pašā ierīcē, skaņu nesūta; katru vārdu trīs reizes pasaki priekšā. Zarā, gaida tavu atļauju testa videi · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - K-11 [Gaida Jāņa aprobāciju] Progresa lapas dizains: īstais logo, visa ekrāna platums, teksts nepārklājas · Claude · 12-28 · Testa vidē 0.61.0; pārbaudīts tikai ar imitāciju · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
 - K-12 [Gaida Jāņa aprobāciju] Aprobāciju atzīmēt lapā ar komentāriem un attēliem, glabāt GitHub · Claude · 12-28 · Pieslēgts privātajam repozitorijam; gaida tavu apstiprinājumu · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - K-13 [Uzbūvēts] Katrai jaunai testa versijai aprobācijas tabula un saite uz to progresa lapā (dara visi aģenti) · Claude · 12-28 · Sākot ar 0.61.0; ierakstīts norādēs aģentiem · Uzbūvēts: jā; Automātiski pārbaudīts: neattiecas; Testa vidē: neattiecas; Praktiski aprobēts: neattiecas; Publicēts: nē
@@ -1097,6 +1097,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 
 ## Kas noticis
 
+- 2026-12-31: 0.80.0 gatava zarā wquo68: visi šodienas labojumi un balss komandas „Uguni!” un „Stop!”; gaida tavu atļauju testa videi
 - 2026-12-31: Vadības lapa: lāzera pogu labojums (B-11) un jaunais lodziņš ir gatavi zarā un pārbaudīti ar imitāciju; gaida testa vidi
 - 2026-12-31: 0.80.0 balss komandas (K-10) uzbūvētas zarā un pārbaudītas ar imitāciju; gaida atļauju testa videi
 - 2026-12-31: B-12: katram vingrinājumam der tikai sava mērķa lapa, „Atmiņa” ar iekrāsotām figūrām; uzbūvēts zarā (0.79.0), gaida tavu vārdu testa videi

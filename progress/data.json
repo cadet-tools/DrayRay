@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T03:10:48Z",
+ "updated": "2026-12-31T03:30:00Z",
  "versions": {
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
@@ -2974,9 +2974,9 @@
     },
     {
      "s": "built",
-     "t": "Balss komandas: programma izsauc komandas balsī",
+     "t": "Balss komandas: tu saki „Uguni!” vai „Stop!”, un programma izpilda; pie pogām programma tās pati izsauc",
      "d": "12-28",
-     "n": "Tu izlēmi ieviest. Pēc izvēles, ar ierīces balsi; ja latviešu balss nav, skan signāli vai izvēlas citu. Zarā, gaida tavu atļauju testa videi",
+     "n": "„Uguni!” sāk vai turpina, „Stop!” aptur (tavs precizējums 31.12.). Atpazīst pašā ierīcē, skaņu nesūta; katru vārdu trīs reizes pasaki priekšā. Zarā, gaida tavu atļauju testa videi",
      "id": "K-10",
      "st": "built",
      "facts": {
@@ -2994,7 +2994,8 @@
        "built"
       ]
      ],
-     "ver": "0.80.0"
+     "ver": "0.80.0",
+     "orig": "Balss komandas: programma izsauc komandas balsī"
     },
     {
      "id": "K-11",
@@ -3721,6 +3722,10 @@
  "log": [
   [
    "2026-12-31",
+   "0.80.0 gatava zarā wquo68: visi šodienas labojumi un balss komandas „Uguni!” un „Stop!”; gaida tavu atļauju testa videi"
+  ],
+  [
+   "2026-12-31",
    "Vadības lapa: lāzera pogu labojums (B-11) un jaunais lodziņš ir gatavi zarā un pārbaudīti ar imitāciju; gaida testa vidi"
   ],
   [
@@ -3985,7 +3990,7 @@
   "Vai pamatkursa astoņu nodarbību teksti der?"
  ],
  "queue": [
-  "0.80.0 Balss komandas: gaida jāņa atļauju"
+  "0.80.0 Kopīgā versija ar šodienas labojumiem un balss komandām: gaida jāņa atļauju"
  ],
  "deploy": [
   {
@@ -4167,17 +4172,17 @@
   {
    "id": "D12",
    "ver": "0.80.0",
-   "name": "Balss komandas",
-   "summary": "Programma balsī saka „Sagatavoties”, „Stop”, „Pauze”, „Turpināt” un „Šaušana pabeigta”; pēc izvēles, startu dod pīkstiens",
+   "name": "Kopīgā versija ar šodienas labojumiem un balss komandām",
+   "summary": "Pilns rezultāts pēc katra vingrinājuma (B-10), vadības lapas pogas un lodziņš (B-11), katram vingrinājumam savs mērķis (B-12), redzami rokturi (06-23), balss: programma saka un dzird „Uguni!” un „Stop!” (K-10)",
    "agent": "Claude",
    "branch": "claude/project-thread-wquo68",
    "pr": "",
-   "checks": "Pilnais komplekts lokāli 31.12.: 157 no 157 grupām izturētas, 2901 pārbaude (imitācija), commit c873e0d; īsta balss nav noklausīta",
+   "checks": "Pilnais komplekts lokāli 31.12.: 161 no 161 grupām, 2968 pārbaudes (imitācija), commit c4fda49; vēlāk pievienotais (rokturi, „Uguni!” pie pogām, klausīšanās) pārbaudīts ar savām grupām. Klausīšanās pārbaudīta ar mākslīgu, ne cilvēka balsi",
    "order": 9,
    "depends": "0.77.0",
    "why": "Izvieto tikai ar tavu atļauju",
    "state": "permission",
-   "changed": "2026-12-31T02:58:31Z"
+   "changed": "2026-12-31T03:30:00Z"
   }
  ],
  "work": [
@@ -8855,7 +8860,8 @@
   "2026-12-31T03:06:00Z#71d31c",
   "2026-12-31T03:06:01Z#511243",
   "2026-12-31T03:06:02Z#a29168",
-  "2026-12-31T03:10:48Z#061931"
+  "2026-12-31T03:10:48Z#061931",
+  "2026-12-31T03:30:00Z#f72875"
  ],
  "notes": [
   {
