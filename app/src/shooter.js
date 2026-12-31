@@ -59,7 +59,8 @@ const MOVE_WARN_MS = 250;
 export const RELEASE_SEC = 10;
 const INSET_W = 220, INSET_H = 300; // vadības lapas lodziņa sākuma izmērs logā; lietotājs to maina
 const INSET_MIN = 80;               // mazākais lodziņa platums
-const INSET_EDGE = 8, INSET_TOP = 88, INSET_BOTTOM = 30; // atstarpes no loga malām: augšā paziņojumu josla un uzraksts, apakšā norāde par otru lapu
+const INSET_LABEL = 22;             // lodziņa uzraksts augšā un norāde par otru lapu apakšā; tie paliek redzami arī pie malas
+const INSET_START = { right: 8, top: 88 }; // sākuma vieta: augšā pa labi, zem loga paziņojumu joslas
 const ZONE_COLORS = { start: '#35c486', stop: '#ff4438', wait: '#a9b3b0', clear: '#ffd21f' };
 // Ar mazāk redzamiem stūru kodiem mērķis „nav redzams”: tas pats slieksnis paziņojumam un atskaitei.
 const SEEN_CODES = 2;
@@ -2130,7 +2131,8 @@ export class Shooter {
     const k = Math.min(2, window.devicePixelRatio || 1);
     this._insetRatio = (y1 - y0) / (x1 - x0);
     const w = this._insetWidth(), h = Math.round(w * this._insetRatio);
-    if (canvas.width !== Math.round(w * k) || canvas.height !== Math.round(h * k)) {
+    if (canvas.width !== Math.round(w * k) || canvas.height !== Math.round(h * k) || this._insetHad !== others.length) {
+      this._insetHad = others.length;
       canvas.width = Math.round(w * k);
       canvas.height = Math.round(h * k);
       box.style.width = `${w}px`;
@@ -2215,7 +2217,7 @@ export class Shooter {
   // Lietotāja platums, ja tāds ir; vienmēr tik liels, lai lodziņš ietilptu logā.
   _insetWidth(want = this.controlPos?.w) {
     const host = this.root.querySelector('.view-target'), ratio = this._insetRatio;
-    const free = Math.min(host.clientWidth - 2 * INSET_EDGE, (host.clientHeight - INSET_TOP - INSET_BOTTOM) / ratio);
+    const free = Math.min(host.clientWidth, (host.clientHeight - INSET_LABEL - this._insetBottom) / ratio);
     // Sākuma izmērs mazā logā nedrīkst aizsegt mērķi.
     const w = want || Math.min(INSET_W, INSET_H / ratio, host.clientWidth * 0.4, host.clientHeight * 0.6 / ratio);
     return Math.round(Math.max(Math.min(INSET_MIN, free), Math.min(w, free)));
@@ -2232,12 +2234,16 @@ export class Shooter {
     node.title = text;
   }
 
+  // Apakšā vietu atstāj tikai tad, ja zem lodziņa ir norāde par otru lapu.
+  get _insetBottom() { return this.inset?.querySelector('small').textContent ? INSET_LABEL : 0; }
+
   _placeControlInset() {
     if (!this.inset) return;
-    const pos = this.controlPos || { x: 1, y: 0 };
-    // Noklusējumā augšā pa labi, zem loga paziņojumu joslas.
-    this.inset.style.left = `calc((100% - ${this.inset.style.width || '0px'} - ${2 * INSET_EDGE}px) * ${pos.x} + ${INSET_EDGE}px)`;
-    this.inset.style.top = `calc((100% - ${this.inset.style.height || '0px'} - ${INSET_TOP + INSET_BOTTOM}px) * ${pos.y} + ${INSET_TOP}px)`;
+    const pos = this.controlPos, w = this.inset.style.width || '0px', h = this.inset.style.height || '0px';
+    // Lietotāja vieta sniedzas no malas līdz malai.
+    this.inset.style.left = pos ? `calc((100% - ${w}) * ${pos.x})` : `calc(100% - ${w} - ${INSET_START.right}px)`;
+    this.inset.style.top = pos ? `calc((100% - ${h} - ${INSET_LABEL + this._insetBottom}px) * ${pos.y} + ${INSET_LABEL}px)`
+      : `max(${INSET_LABEL}px, min(${INSET_START.top}px, 100% - ${h} - ${this._insetBottom}px))`;
   }
 
   // Lodziņa kreisais augšējais stūris un platums pikseļos -> glabājamā vieta (daļās, lai der citam loga izmēram).
@@ -2247,8 +2253,8 @@ export class Shooter {
     const h = w * this._insetRatio;
     this.controlPos = {
       ...(width || this.controlPos?.w ? { w: width ? w : this.controlPos.w } : {}),
-      x: clamp((left - INSET_EDGE) / Math.max(1, host.clientWidth - w - 2 * INSET_EDGE)),
-      y: clamp((top - INSET_TOP) / Math.max(1, host.clientHeight - h - INSET_TOP - INSET_BOTTOM))
+      x: clamp(left / Math.max(1, host.clientWidth - w)),
+      y: clamp((top - INSET_LABEL) / Math.max(1, host.clientHeight - h - INSET_LABEL - this._insetBottom))
     };
     this._placeControlInset();
   }

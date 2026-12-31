@@ -134,6 +134,13 @@ const G = {
     await p.mouse.move(box.x - 90, box.y + box.height / 2 + 80, { steps: 5 }); await p.mouse.up();
     const to = await at();
     ok('lodziņu var pārbīdīt', to.x < from.x - 40 && to.y > from.y + 40, JSON.stringify([from, to]));
+    // Lodziņš sniedzas līdz loga malām: uzraksts pie pašas augšas, apakša pie apakšas.
+    const gaps = () => p.evaluate(() => { const v = document.querySelector('.shooter .view-target').getBoundingClientRect(), i = document.querySelector('.shooter .control-inset').getBoundingClientRect(), t = document.querySelector('.shooter .control-inset b').getBoundingClientRect(); return { top: t.top - v.top, left: i.left - v.left, right: v.right - i.right, bottom: v.bottom - i.bottom }; });
+    const drag = async (dx, dy) => { const q = await (await p.$('.shooter .control-inset')).boundingBox(); await p.mouse.move(q.x + q.width / 2, q.y + q.height / 2); await p.mouse.down(); await p.mouse.move(q.x + q.width / 2 + dx, q.y + q.height / 2 + dy, { steps: 6 }); await p.mouse.up(); };
+    await drag(-1500, -900); const nw = await gaps();
+    await drag(1500, 900); const se = await gaps();
+    ok('lodziņu var aizvilkt līdz visām loga malām', Math.abs(nw.top) <= 2 && Math.abs(nw.left) <= 2 && Math.abs(se.right) <= 2 && Math.abs(se.bottom) <= 2, [nw, se]);
+    await drag(-200, -120);
     const width = () => p.$eval('.shooter .control-inset', (e) => e.offsetWidth);
     const first = await width();
     ok('lodziņš sākumā ir divreiz lielāks nekā agrāk', first >= 190, String(first));
@@ -255,7 +262,11 @@ const G = {
     await r.screenshot({ path: `${__dirname}/shots/vadibas-divas.png` });
     noErrors(r);
 
-    // Vingrinājums: starts no lapas un ar pogu ir viens un tas pats, ar atskaiti.
+    // Vingrinājums: starts no lapas un ar pogu ir viens un tas pats, ar atskaiti. Šauj viens, tāpēc der arī cita dalībnieka lapa.
+    const three = await page(b, { width: 1000, height: 1400 });
+    await three.goto(url('targets/generator.html?c=3')); await three.waitForSelector('.sheet');
+    await three.addStyleTag({ content: '.bar{display:none}' });
+    const other = 'data:image/png;base64,' + (await (await three.$('.sheet')).screenshot()).toString('base64');
     const c = await L.ctx(b, { width: 1366, height: 768 });
     await c.addInitScript(() => localStorage.setItem('dryray_settings_v1', JSON.stringify({ role: 'solo', setup: {} })));
     const d = await c.newPage();
@@ -263,7 +274,7 @@ const G = {
     d.on('pageerror', (e) => d.errs.push(e.message));
     await d.goto(url('#/vingrinajumi')); await d.waitForSelector('#intro', { state: 'detached' });
     await d.waitForFunction(() => window.cv && window.cv.Mat, null, { timeout: 40000 });
-    await d.evaluate(([x, y]) => window.__sim.load([x, y], [{ x: 60, y: 80, w: 380 }, { x: 600, y: 80, w: 380 }]), [L.sheets[0], control]);
+    await d.evaluate(([x, y]) => window.__sim.load([x, y], [{ x: 60, y: 80, w: 380 }, { x: 600, y: 80, w: 380 }]), [L.sheets[0], other]);
     await d.click('#exList [data-ex=grouping]'); await d.click('#safetyOk');
     await d.waitForFunction(() => document.querySelector('#drillStart') && !document.querySelector('#drillStart').disabled, null, { timeout: 30000 });
     await d.waitForSelector('.control-inset:not(.hidden)', { timeout: 20000 });
@@ -283,8 +294,16 @@ const G = {
     };
     const byButton = await steps(() => d.click('#drillStart'));
     const bySheetDrill = await steps(() => d.evaluate(() => { window.__sim.shot(1, 62, 150, 200); }));
+    ok('viens dalībnieks: der jebkura vadības lapa', await d.$eval('.control-inset b', (e) => e.textContent) === 'Lapa 3 · Visi');
     ok('vingrinājumu ar pogu sāk ar atskaiti', byButton.out === 'count>go' && byButton.ms > 2800, byButton);
     ok('vingrinājumu no vadības lapas sāk ar to pašu atskaiti', bySheetDrill.out === byButton.out && bySheetDrill.ms > 2800, bySheetDrill);
+    // Mērķis aizvākts: lapa pasaka iemeslu un neko nesāk.
+    await d.evaluate(() => { window.__sim.pos = [{ x: 3000, y: 80, w: 380 }, { x: 600, y: 80, w: 380 }]; });
+    await d.waitForFunction(() => document.querySelector('#drillStart').disabled, null, { timeout: 15000 });
+    await d.waitForTimeout(3000);
+    await d.evaluate(() => { document.querySelector('#toasts').replaceChildren(); window.__sim.shot(1, 62, 150, 200); });
+    await d.waitForFunction(() => /Parādi kamerai/.test(document.querySelector('#toasts').textContent), null, { timeout: 5000 });
+    ok('ja sākt nevar, lapa pasaka iemeslu', !/sākt\./.test(await d.$eval('#toasts', (e) => e.textContent)));
     noErrors(d);
   }
 };

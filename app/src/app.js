@@ -1,6 +1,6 @@
 // Ieejas punkts: saista sākuma ekrānu, treniņa sesiju, iestatījumu paneli un taustiņus.
 import { lessonHandles } from './flow/gridHandles.js';
-import { controlScope, applies } from './control/scope.js';
+import { controlScope } from './control/scope.js';
 import { TARGET_CONFIG } from './config.js';
 import { el, onChoice } from './dom.js';
 import { confirmAction, dialogOpen, setStatus, toast } from './ui.js';
@@ -16,7 +16,7 @@ import { DrillView, drillOptions, passMarkFor } from './drills/view.js';
 import { drill as drillById } from './drills/catalog.js';
 import { showSafety } from './flow/safety.js';
 import { SoloView } from './flow/solo.js';
-import { sheetsFor } from './targets/fits.js';
+import { sheetNeed, sheetsFor } from './targets/fits.js';
 import { initListening } from './listen/mic.js';
 import { watchSheets } from './targets/sheetWatch.js';
 import { watchGroup } from './flow/groupLive.js';
@@ -484,7 +484,8 @@ async function launch(isSolo, friends = 0, task = null, assign = null) {
   const shotCount = task ? Infinity : assign?.shots ? assign.shots : isSolo || friends ? shotsFor(ex, state.shotCount) : state.shotCount;
   const common = {
     deviceIds, cameraLabels, shotCount, detectionMode, cameraProfile, sheets: sheetsFor(ex.id), openPhone: RELAY_URL ? openPhoneDialog : null,
-    controlTarget: (sheet) => (drillView.run && !current.setup.solo ? 'all' : controlScope(sheet)), // vingrinājumā lapa vada visus
+    controlTarget: (sheet) => (controlShared(current) ? 'all' : controlScope(sheet)),
+    controlShared: () => controlShared(current),
     controlState: (sheet) => controlState(current, sheet),
     onControl: (zone, sheet) => { if (session === current) controlAction(zone, sheet); },
     onFinish(shooter) {
@@ -567,11 +568,15 @@ onChoice('soloTogether', 'n', async (n) => {
 
 const seriesRuns = (shooter) => shooter.isCountdown || (shooter.isActive && !shooter.halted);
 
+// Vai jebkura vadības lapa vada visus: vingrinājumā un tad, ja šauj viens. Citādi lapai ir savs dalībnieks (control/scope.js).
+const controlShared = (s) => !!drillView.run || s.setup.solo || s.shooters.length === 1;
+
 // Ko lapas pirmā poga tagad darīs: 'start', 'stop' vai 'wait' (sākt vēl nevar). Rāda dalībnieka loga lodziņš.
 function controlState(s, sheet) {
-  const scope = controlScope(sheet);
-  if (scope !== 'all' && !drillView.run && !s.setup.solo) return s.shooters[scope - 1] && seriesRuns(s.shooters[scope - 1]) ? 'stop' : 'start';
+  const scope = controlShared(s) ? 'all' : controlScope(sheet);
+  if (scope !== 'all') return s.shooters[scope - 1] && seriesRuns(s.shooters[scope - 1]) ? 'stop' : 'start';
   if (drillView.run ? drillView.busy : s.isBusy) return 'stop';
+  if (drillView.run && !drillView.canStart) return 'wait';
   return s.setup.solo && !el('soloSafe').checked ? 'wait' : 'start';
 }
 
@@ -579,9 +584,8 @@ function controlState(s, sheet) {
 function controlAction(zone, sheet = 0) {
   const s = session;
   if (!s?.shooters.length) return;
-  const scope = controlScope(sheet);
-  if (scope !== 'all' && !drillView.run && !s.setup.solo) { controlOne(s.shooters[scope - 1], zone, scope); return; }
-  if (scope !== 'all' && !applies(sheet, 1) && s.setup.solo) return;
+  const scope = controlShared(s) ? 'all' : controlScope(sheet);
+  if (scope !== 'all') { controlOne(s.shooters[scope - 1], zone, scope); return; }
   const drillRun = drillView.run;
   const solo1 = s.setup.solo;
   const busy = drillRun ? drillView.busy : s.isBusy;
@@ -600,8 +604,13 @@ function controlAction(zone, sheet = 0) {
   }
   // Drošības apstiprinājumu individuālajā treniņā ar lāzeru apiet nevar.
   if (solo1 && !el('soloSafe').checked) { toast('control.notReady', 'warn'); return; }
+  if (drillRun) {
+    // Mērķis nav redzams vai lapa ir nepareiza: pasaka iemeslu, nevis „sākt”.
+    const wrong = s.shooters.find((sh) => sh.wrongSheet)?.wrongSheet;
+    if (drillView.start()) toast('control.start', 'ok'); else toast(wrong ? sheetNeed(wrong) : 'drill.needTarget', 'warn');
+    return;
+  }
   toast('control.start', 'ok');
-  if (drillRun) { drillView.start(); return; }
   if (s.shooters.every((sh) => sh.isDone)) s.shooters.forEach((sh) => sh.restart());
   s.startAll();
 }
