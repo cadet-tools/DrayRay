@@ -1,6 +1,6 @@
 # Funkcionalitātes un prasību reģistrs
 
-Ģenerēts ar [registri.py](registri.py) no CONTROL datiem (`progress/data.json`, 2026-12-31T04:49:18Z) un [CHANGELOG](../../CHANGELOG.md). Identifikatori ir tie paši, kas CONTROL panelī. Jāņa sākotnējie formulējumi un papildinājumu vēsture: [prasību reģistrs](../DRYRAY_PLANS.md#jāņa-prasību-reģistrs) un [uzdevumi](../uzdevumi/).
+Ģenerēts ar [registri.py](registri.py) no CONTROL datiem (`progress/data.json`, 2026-12-31T13:53:47Z) un [CHANGELOG](../../CHANGELOG.md). Identifikatori ir tie paši, kas CONTROL panelī. Jāņa sākotnējie formulējumi un papildinājumu vēsture: [prasību reģistrs](../DRYRAY_PLANS.md#jāņa-prasību-reģistrs) un [uzdevumi](../uzdevumi/).
 
 Kolonnas: U uzbūvēts, A automātiski pārbaudīts (imitācija), T testa vidē, Ap Jāņa praktiski apstiprināts, P publicēts.
 
@@ -111,13 +111,13 @@ Kolonnas: U uzbūvēts, A automātiski pārbaudīts (imitācija), T testa vidē,
 | ID | Prasība | Statuss | Versija | Zars | U | A | T | Ap | P | Defekti | Turpmāk / piezīme |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 06-01 | Vairākas kameras: plāns apstiprināts un uzbūvēts (sākotnēji: Vairākas kameras: plāns apstiprināts, vēl nav uzbūvēts) | gaida aprobāciju | 0.64.0 | r9jpnf | jā | jā | jā | – | – | – | 0.56.0–0.64.0, testa vidē |
-| 06-02 | Vairākas kameras individuālajā un vadītāja režīmā, vingrinājumi pa kamerām | izstrādē | – | – | – | – | – | – | – | – | Telefoni un USB kameras; paralēli |
+| 06-02 | Vairākas kameras individuālajā un vadītāja režīmā, vingrinājumi pa kamerām | izstrādē | – | – | – | – | – | – | – | – | Uzbūvēts pa daļām un ir testa vidē: 06-01, 06-04, 06-14, 05-06. Atliek pārbaude ar īstām kamerām; trases ir 06-03 |
 | 06-03 | Trases ar stacijām, laiks starp tām, «šaut / nešaut» un secība | plānots | – | – | – | – | – | – | – | – | – |
 | 06-04 | Vairākām kamerām der gan telefoni, gan USB kameras | gaida aprobāciju | 0.64.0 | r9jpnf | jā | jā | jā | – | – | – | USB kameras un telefoni, testa vidē; ar īstu aprīkojumu vēl jāpārbauda |
 | 06-05 | IP kameras (ieplānot, vēlāk) | plānots | – | – | – | – | – | – | – | – | Pēc 1.0 (L18, 30.12.) |
 | 06-06 | Līdz 12 mērķiem katrai personai, ar atšķirīgiem stūru kodiem | gaida aprobāciju | 0.62.0 | r9jpnf | jā | jā | jā | – | – | – | Testa vidē 0.61.0; pārbaudīts tikai ar imitāciju |
-| 06-07 | Poga, kas izvēlēto kameru izliek lielajā logā; lielais laukums sadalās pa kamerām un vienā logā var redzēt abus mērķus | gaida aprobāciju | 0.62.0 | r9jpnf | jā | jā | jā | – | – | – | Automātiski pārbaudītas saistītās grupas, ne pilnais komplekts; testa vidē nav |
-| 06-08 | Maināms paneļu platums ar rokturi (kā RouteMaster) | gaida aprobāciju | 0.62.0 | r9jpnf | jā | jā | jā | – | – | – | Automātiski pārbaudītas saistītās grupas, ne pilnais komplekts; testa vidē nav |
+| 06-07 | Poga, kas izvēlēto kameru izliek lielajā logā; lielais laukums sadalās pa kamerām un vienā logā var redzēt abus mērķus | gaida aprobāciju | 0.62.0 | r9jpnf | jā | jā | jā | – | – | – | Testa vidē kopš 0.62.0; pārbaudīts tikai ar imitāciju, gaida tavu pārbaudi |
+| 06-08 | Maināms paneļu platums ar rokturi (kā RouteMaster) | gaida aprobāciju | 0.62.0 | r9jpnf | jā | jā | jā | – | – | – | Testa vidē kopš 0.62.0; pārbaudīts tikai ar imitāciju, gaida tavu pārbaudi |
 | 06-09 | Dalībnieka loga pogas izkārtot pa visu platumu (vispirms makets) | gaida aprobāciju | 0.66.0 | r9jpnf | jā | jā | jā | – | – | – | Testa vidē kopš 0.66.0 |
 | 06-10 | Panelī „Mērķis un kamera” mērķu pogas 1–12 nav saspiestas vienā rindā un 10–12 nelūzt (vispirms makets) | gaida aprobāciju | 0.66.0 | r9jpnf | jā | jā | jā | – | – | – | Testa vidē kopš 0.66.0 |
 | 06-11 | Mērķis nav rezervēts un pārliekams uz citu logu | gaida aprobāciju | 0.66.0 | r9jpnf | jā | jā | jā | – | – | – | Testa vidē kopš 0.66.0 |
@@ -128,12 +128,16 @@ Kolonnas: U uzbūvēts, A automātiski pārbaudīts (imitācija), T testa vidē,
 | 06-16 | Poga iziešanai no režīma „tver ap mērķi” | gaida aprobāciju | 0.66.2 | r9jpnf | jā | jā | jā | – | – | – | – |
 | 06-17 | Loga izmēru rokturi vadītāja logos | gaida aprobāciju | 0.67.0 | r9jpnf | jā | jā | jā | – | – | – | – |
 | 06-18 | Līdz 8 vienlaicīgām pozīcijām (F09, Studio ST15; apstiprināts 29.12.) (sākotnēji: Vairāk par 4 dalībniekiem (piedāvāti 8, nav apstiprināts)) | gaida aprobāciju | 0.71.0 | r9jpnf | jā | jā | jā | – | – | – | – |
-| 06-19 | Kontroles lapa dalībnieka logā: pārvietojams lodziņš, visos scenārijos, vairākas lapas (universāla vai vienam dalībniekam), tveršana ap mērķi to apiet | gaida aprobāciju | 0.69.0 | r9jpnf | jā | jā | jā | – | – | B-11 | – |
+| 06-19 | Kontroles lapa dalībnieka logā: pārvietojams lodziņš, visos scenārijos, vairākas lapas (universāla vai vienam dalībniekam), tveršana ap mērķi to apiet | gaida aprobāciju | 0.69.0 | r9jpnf | jā | jā | jā | – | – | B-13, B-11 | – |
 | 06-20 | F01–F10: režīmu sakārtošana, rezultāti pa mērķiem (plāns: https://claude.ai/artifact/QjLXxy77Y9NJph9yNXBPB9) | gaida aprobāciju | 0.72.0 | r9jpnf | jā | jā | jā | – | – | – | – |
 | 06-21 | Vingrinājumi arī vadītāja nodarbībā (pēc 0.72.0, atsevišķs solis) | atcelts | 0.72.0 | r9jpnf | jā | jā | jā | – | – | – | Atkārto 05-06; uzskaita tur |
 | 06-22 | Vadības lapas lodziņš: maināms izmērs, ko atceras, stūru kodi, zils uztveres laukums un pogu krāsas (sākt zaļa, apturēt sarkana, notīrīt dzeltena) | gaida aprobāciju | 0.81.0 | r9jpnf | jā | jā | jā | – | – | – | Testa vidē kopš 0.81.0; pārbaudīts tikai ar imitāciju, gaida tavu pārbaudi |
 | 06-23 | Rokturi starp dalībnieku logiem, kameru logiem un pie sānu paneļa: vienmēr redzami, ar līniju caur vidu | gaida aprobāciju | 0.81.0 | r9jpnf | jā | jā | jā | – | – | – | Testa vidē kopš 0.81.0; pārbaudīts tikai ar imitāciju, gaida tavu pārbaudi |
 | 06-24 | Vadības lapas uzraksti: lodziņā, kura lapa un ko tā vada, norāde par otru lapu; uz drukātās lapas liels „LAPA 2” vai „VISI”; sarkanā maska lodziņā pēc vadības lapas sliekšņa; starta atskaite 3, 2, 1 vienāda no lapas un ar pogu, arī precizitātes vingrinājumos (sākotnēji: Vadības lapas uzraksti: lodziņā, kura lapa un ko tā vada, norāde par otru lapu; uz drukātās lapas liels „LAPA 2” vai „VISI”) | gaida aprobāciju | 0.81.0 | r9jpnf | jā | jā | jā | – | – | – | Testa vidē kopš 0.81.0; pārbaudīts tikai ar imitāciju, gaida tavu pārbaudi |
+| 06-25 | Vadības lapa der visos vingrinājumos (viens šāvējs vai vingrinājums: ar jebkuru numuru), pasaka iemeslu, ja sākt nevar; lodziņu velk līdz visām loga malām | queued | 0.81.1 | r9jpnf | jā | jā | – | – | – | – | Apvienots zarā wquo68, vēl nav testa vidē; pārbaudīts tikai ar imitāciju |
+| 06-26 | Vadības lapa iekrāsota arī lielajā kameras skatā; kodu cipari, „AUGŠA” un trāpījumu punkti pielāgojas lapas izmēram kadrā (sākotnēji: Vadības lapa iekrāsota arī lielajā kameras skatā; kodu cipari un „AUGŠA” pielāgojas lapas izmēram kadrā) | queued | 0.81.2 | r9jpnf | jā | jā | – | – | – | – | Apvienots zarā wquo68, vēl nav testa vidē; pārbaudīts tikai ar imitāciju |
+| 06-27 | Pazudis mērķis: skats atiet un meklē citu lapu, par brīvu lapu jautā „Izmantot”; mērķa maiņa sērijas laikā ar slēdzi; „Netvert” pietuvina katru mērķi | queued | 0.81.1 | r9jpnf | jā | jā | – | – | – | – | Zarā wquo68, vēl nav testa vidē; pārbaudīts tikai ar imitāciju |
+| 06-28 | Lapas veida kods (piektais kods) un nākamais drukas numurs; no divām lapām ar vienu numuru programma ņem derīgo | queued | 0.81.1 | r9jpnf | jā | jā | – | – | – | – | Zarā wquo68, vēl nav testa vidē; pārbaudīts tikai ar imitāciju |
 
 ## 07. DRYRAY Studio
 
@@ -151,6 +155,7 @@ Kolonnas: U uzbūvēts, A automātiski pārbaudīts (imitācija), T testa vidē,
 | 07-10 | Ceļvedis lietotājam, līdzīgs RouteMaster. Apstiprināts: divos soļos pēc lielo izmaiņu apvienošanas; vispirms sākuma ekrāns un «Pirmā iepazīšanās», pēc tavas pārbaudes pārējais. Ikona izvēlnē, sadaļas ceļvedis no sadaļas, kopējais progress, ritināšana telefonā, jaunumu atzīme (sākotnēji: Ceļvedis lietotājam, līdzīgs RouteMaster (priekšlikums ar maketu, gaida apstiprinājumu)) | gaida aprobāciju | 0.74.0 | r9jpnf | jā | jā | jā | – | – | B-06, B-07, B-08, B-09 | – |
 | 07-11 | Studio ST01–ST16, 1. solis: scenāriju bibliotēka, priekšskatījums, imports un eksports (zars claude/project-thread-pm6k14, docs/uzdevumi/07_studio.md) | gaida aprobāciju | 0.71.0 | r9jpnf | jā | jā | jā | – | – | – | – |
 | 07-12 | Studio ST01–ST16 pārējie soļi: atvēršana nodarbībā, rezultātu sasaiste, profili, aprīkojums, Drive | plānots | – | – | – | – | – | – | – | – | – |
+| 07-13 | Jaukts vingrinājums Studio: pats izvēlies, kurus vingrinājumus un mērķus likt kopā (piemēram, figūras un gredzenus); punkti katrai lapai un kopā | queued | 0.82.0 | r9jpnf | jā | jā | – | – | – | – | Apvienots zarā wquo68, vēl nav testa vidē; pārbaudīts tikai ar imitāciju |
 
 ## 08. Izaicinājumi un pamatkurss
 
@@ -179,7 +184,7 @@ Kolonnas: U uzbūvēts, A automātiski pārbaudīts (imitācija), T testa vidē,
 
 | ID | Prasība | Statuss | Versija | Zars | U | A | T | Ap | P | Defekti | Turpmāk / piezīme |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 11-01 | Praktiskā sistēmas un drošības pārbaude ar īstu aprīkojumu | izstrādē | – | – | – | – | – | – | – | – | 28.12. ar īstu lāzeri un mērķi trāpījumi tiek tverti; pārējais vēl nav apstiprināts, arī global shutter kamera un IR lāzers |
+| 11-01 | Praktiskā sistēmas un drošības pārbaude ar īstu aprīkojumu | izstrādē | – | – | – | – | – | – | – | K19 | 28.12. ar īstu lāzeri un mērķi trāpījumi tiek tverti; pārējais vēl nav apstiprināts, arī global shutter kamera un IR lāzers |
 | 11-02 | K4: auto kalibrācijas fona vērtība izlabota, jāpārbauda ar aprīkojumu | publicēts | 0.21.4 | main | jā | jā | jā | – | jā | K4 | Labojums be3d204 ir publiskajā 0.49.3 un testa 0.74.0; automātiski pārbaudīts ar imitāciju. Ar īstu aprīkojumu vēl jāpārbauda |
 | 11-03 | K1: nekustīgs gaišs laukums bloķē trāpījumus | plānots | – | – | – | – | – | – | – | K1 | – |
 | 11-04 | K2: IR profils bez manuālas ekspozīcijas neieskaita | plānots | – | – | – | – | – | – | – | K2 | – |
@@ -225,7 +230,8 @@ Kolonnas: U uzbūvēts, A automātiski pārbaudīts (imitācija), T testa vidē,
 | K-17 | DRYRAY CONTROL aprobācijā pievienot bildes un uz tām norādīt kļūdas | gaida aprobāciju | CONTROL 1.3.0 | v2vjrk | jā | jā | n/a | – | n/a | – | Bultiņa, rāmis, aplis, teksts; gaida tavu pārbaudi |
 | K-18 | DRYRAY CONTROL aprobācijā sadaļa «Piezīmes no Claude saziņas»: visas sarunā teiktās piezīmes ar stāvokli un atzīmēšanu | gaida aprobāciju | CONTROL 1.4.0 | v2vjrk | jā | jā | – | – | – | – | – |
 | K-19 | Integrētais aprobācijas režīms testa vidē (P16–P25): slēdzis, ceļvedis pa soļiem, notikumu un kļūdu fiksēšana, komentāri, progress, sinhronizācija ar CONTROL, vēsture | testa vidē | – | v2vjrk | jā | jā | jā | – | – | – | 30.12.: testa vidē ar 0.74.0 (būve c578ef9). Panelis atsevišķā pārlūka logā, DRYRAY ekrānā tikai slēdzis. Jāpārbauda īpašniekam: divi monitori, telefons |
-| K-20 | Visu izstrādes zaru konsolidācija vienā testa versijā | testa vidē | – | r9jpnf | jā | jā | jā | n/a | n/a | – | Pabeigta 31.12.: viss gatavais ir 0.74.0 testa vidē. Ārpusē nepabeigtais darbs bez interneta (03-14) un divi atcelti vai aizstāti zari. Praktiski aprobē pašas funkcijas, nevis apvienošanu |
+| K-20 | Visu izstrādes zaru konsolidācija vienā testa versijā | testa vidē | – | r9jpnf | jā | jā | jā | n/a | n/a | – | Pabeigta 31.12.: viss gatavais ir vienā zarā un testa vidē; jaunais tur nāk klāt pa versijām. Ārpusē darbs bez interneta (03-14) un divi atcelti vai aizstāti zari. Praktiski aprobē pašas funkcijas, nevis apvienošanu |
+| K-21 | Balss: savi vārdi jebkurā valodā, mācīšana no treniņa vietas, skaņas stipruma josla, savā balsī ierakstītas komandas; uztver arī klusāk un no tālienes | queued | 0.82.0 | r9jpnf | jā | jā | – | – | – | – | Zarā wquo68, vēl nav testa vidē; pārbaudīts tikai ar imitāciju; uztveršana mērīta ar cilvēku ierakstiem, ar tavu mikrofonu vēl nav |
 
 ## NA. Neapstiprinātas nākotnes idejas
 
@@ -267,6 +273,44 @@ Katrs CHANGELOG ieraksts ar identifikatoru, no pirmās versijas. Ietver arī lab
 
 | ID | Versija | Ieraksts |
 |---|---|---|
+| V0.82.0-01 | 0.82.0 | Balss komandas atpazīst arī klusāk un no tālākas vietas. Mērīts ar īstu cilvēku ierakstiem un imitētu attālumu; ar īpašnieka mikrofonu vēl nav pārbaudīts. Agrāk mācītie vārdi jāiemāca no jauna. |
+| V0.82.0-02 | 0.82.0 | Sākšanai un apturēšanai der savs vārds jebkurā valodā; katru var mācīt atsevišķi. Mācot daļu paraugu ņem no treniņa vietas, ar skaņas signālu par katru. |
+| V0.82.0-03 | 0.82.0 | Skaņas stipruma josla, vērtējums (par klusu, laba, par skaļu, apkārt skaļi) un mikrofona izvēle. Mikrofonu var pārbaudīt arī bez mācīšanas. |
+| V0.82.0-04 | 0.82.0 | Izmēģinot programma pasaka, ja vārdu nesaprata, un to var pievienot paraugiem. |
+| V0.82.0-05 | 0.82.0 | Piecas komandas, ko saka programma, var ierakstīt savā balsī; ieraksti paliek šajā pārlūkā. |
+| V0.82.0-06 | 0.82.0 | „Stop, stop!” un „Stop!” uzreiz pēc citas runas aptur. Ja „sākt” ir dzirdēts, bet sākt nevar, programma to pasaka. |
+| V0.82.0-07 | 0.82.0 | Vadības lapa ir iekrāsota arī lielajā kameras skatā: zils laukums, stūru kodi un pogas krāsās, tāpat kā mazajā lodziņā. Agrāk lielajā skatā tā bija tikai aptumšota ar raustītu līniju un izskatījās neatrasta. |
+| V0.82.0-08 | 0.82.0 | Kodu cipari, uzraksts „AUGŠA”, trāpījumu punkti ar numuriem, kustības līnija un līniju biezums pielāgojas lapas izmēram kameras attēlā; maza lapa vairs nav aizsegta. |
+| V0.82.0-09 | 0.82.0 | Studio var pats salikt jauktu vingrinājumu no 2–4 daļām, piemēram, gredzenus un figūras. Katrai daļai izvēlas vingrinājumu, šāvienu skaitu vai punktus par pareizu trāpījumu un laika limitu. |
+| V0.82.0-10 | 0.82.0 | Kārtība: „Visi reizē” vai „Pēc kārtas”. Pēc kārtas vienu lapu var lietot vairākām daļām. |
+| V0.82.0-11 | 0.82.0 | Punktus skaita katrai daļai atsevišķi un kopā. Rezultātā un vēsturē katrai daļai ir savs mērķis ar trāpījumiem. |
+| V0.82.0-12 | 0.82.0 | Katram logam ir savas daļas lapa. Ja lapas noliktas otrādi, logi samainās paši; „Sākt” ir pieejams, kad katrā logā atpazīta vajadzīgā lapa. |
+| V0.82.0-13 | 0.82.0 | Pagaidām tikai individuālajā vidē. Dueļus, kārtu vingrinājumus un tos, kam pašiem vajag vairākus mērķus, jauktajā likt nevar. |
+| V0.81.1-01 | 0.81.1 | Kad mērķis pazūd, skats atiet no pietuvinājuma un meklē visā attēlā. Iepriekšējo mērķi un kamerā vēl nebijušu lapu pieņem automātiski; par citu brīvu lapu pēc 3 s jautā „Izmantot” / „Neizmantot”. Cita dalībnieka lapu paņemt nevar. |
+| V0.81.1-02 | 0.81.1 | Iestatījumos jauns slēdzis ar skaidrojumu (sākumā izslēgts): sērijas laikā kameru drīkst pagriezt uz citu mērķi. Iepriekšējie trāpījumi paliek, jaunos skaita otrajam mērķim, un rezultātā ir tabula pa mērķiem. |
+| V0.81.1-03 | 0.81.1 | „Netvert”: ja vienai kamerai ir vairāki mērķi, katru rāda pietuvinātu savā loga daļā. Ar „Tvert” attēls ir kā līdz šim. |
+| V0.81.1-04 | 0.81.1 | Ja kamerā ir vingrinājumam derīga lapa, programma to paņem, nevis paliek pie nederīgās. Ja divām lapām ir viens numurs, to pasaka un piedāvā drukāt ar citu numuru. |
+| V0.81.1-05 | 0.81.1 | Ja kamerā ir divas lapas ar vienu numuru, programma ņem vingrinājumam derīgo. Sākt neļauj tikai tad, ja der abas vai nav skaidrs, kura. |
+| V0.81.1-06 | 0.81.1 | Jaunām mērķu lapām apakšā pa vidu ir piektais kods, kas pasaka lapas veidu. Stūru kodi nav mainīti: agrāk drukātās lapas der, tām veidu nosaka pēc zīmējuma. Vadības lapām veida koda nav. |
+| V0.81.1-07 | 0.81.1 | Drukājot programma piedāvā nākamo numuru (1–8), nevis vienmēr 1. Drukas lapā numuru var izvēlēties pats. |
+| V0.81.1-08 | 0.81.1 | Tukša, gaiša siena vairs nav „Kamera ir aizsegta”, bet „Mērķis nav redzams”. „Kamera ir aizsegta” ir tikai sarkanīgam attēlam bez malām (roka); ja attēls ir vienkārši tumšs, kartīte saka „Kamera aizsegta vai ir tumšs”, un melnam attēlam „Kameras attēls ir melns”. |
+| V0.81.1-09 | 0.81.1 | Kamēr kamera redz kaut vienu mērķa kodu, to par aizsegtu nesauc, arī ja attēls ir ļoti tumšs (IR kamera). |
+| V0.81.1-10 | 0.81.1 | Papildu kamerām kartīte ir to pašu attēlā, arī ar atjaunošanu. Agrāk tur bija tikai paraksts. |
+| V0.81.1-11 | 0.81.1 | Ja kadrā ir cita numura lapa, padoms nosauc abus numurus. |
+| V0.81.1-12 | 0.81.1 | Aizņemtai kamerai savs zīmējums, telefona kamerai savs padoms. Rezultātu skatā kartīšu nav. |
+| V0.81.1-13 | 0.81.1 | Nepareizai lapai ir animēta kartīte „Nav īstais mērķis” un atsevišķs lodziņš: „Atrasts” ar dzīvu kameras attēlu un „Vajag” ar vingrinājuma lapu. Kartītē ir poga „Drukāt vajadzīgo lapu”. Šaurā joslā rakstītā paziņojuma vairs nav. |
+| V0.81.1-14 | 0.81.1 | Uz nepareizas lapas mērķa krāsojumu, „AUGŠA” un figūras vairs nezīmē: ap to ir tikai sarkani stūri. Ja nepareizajai lapai aizsedz stūrus, tā paliek nepareiza, līdz kamera redz veselu derīgu lapu (agrāk pēc brīža rādīja „Gatavs” un figūras). |
+| V0.81.1-15 | 0.81.1 | Pirms sērijas kamerai jāredz vismaz trīs no četriem stūra kodiem. Ja divi ir aizsegti, kartīte saka „Mērķis ir aizsegts” un sākt nevar. Sērijas laikā kā līdz šim pietiek ar diviem, lai roka sēriju neaptur. |
+| V0.81.1-16 | 0.81.1 | Vadības lapas poga nostrādā, kad lāzers tajā trāpa divas reizes 3 sekunžu laikā, lai roka lapas priekšā to nenospiestu (B-13). Pēc pirmā trāpījuma lodziņā ir „VĒL 1×”, paziņojums un skaņa. Der divi īsi uzplaiksnījumi, divreiz iedegts lāzers vai degošs lāzers, ko aizved prom un atgriež. Uz jaunām lapām rakstīts „TRĀPI 2×”; jau izdrukātās der arī turpmāk. |
+| V0.81.1-17 | 0.81.1 | Iestatījumos (un treniņa sākumā) izvēle „Vadības lapas poga”: 2 trāpījumi (sākumā) vai 1. Lodziņš, paziņojumi, Studio un jaunas izdrukas atbilst izvēlei. |
+| V0.81.1-18 | 0.81.1 | Vadības lapa der visos vingrinājumos. Vingrinājumā vai tad, ja šauj viens, der jebkura vadības lapa, arī ar cita dalībnieka numuru; agrāk tādas lapas lodziņu nerādīja un brīvajā treniņā un sērijās to nepieņēma. |
+| V0.81.1-19 | 0.81.1 | Ja vingrinājumu sākt nevar (nav mērķa vai lapa ir nepareiza), vadības lapa pasaka iemeslu un poga lodziņā ir pelēka. Agrāk tā rakstīja „sākt”, bet nekas nesākās. |
+| V0.81.1-20 | 0.81.1 | Vadības lapas lodziņu var aizvilkt līdz visām loga malām, arī līdz pašai augšai. |
+| V0.81.1-21 | 0.81.1 | Ja vienai personai ir vairāki mērķi, katram ir pilns zīmējums: krāsojums, „AUGŠA”, gredzeni vai figūras, stūra kodi un nosaukums. Agrāk pilnu zīmējumu rādīja tikai laukā „Mērķis” izvēlētajam. |
+| V0.81.1-22 | 0.81.1 | Ja jebkurš no šiem mērķiem pakustas, pazūd vai ir aizsegts, kartīte nosauc tā numuru. Kad pakustināts papildu mērķis nostājas, programma pārņem jauno vietu, kā jau galvenajam mērķim (agrāk trāpījumus rēķināja pēc vecās vietas). |
+| V0.81.1-23 | 0.81.1 | Viena dalībnieka skatā attēla pogas (telefons, mērķis, tuvināt, iestatīt, pilnekrāns) ir rindā virs attēla kā vadītāja logos, nevis kolonnā uz tā. Panelis „Mērķis un kamera” vairs nav aizsegts. |
+| V0.81.1-24 | 0.81.1 | Rezultātā ļoti zems mērķa attēls (četri logi un atvērti iestatījumi mazā ekrānā) vairs nerada paziņojumu „Negaidīta kļūda”. |
+| V0.81.1-25 | 0.81.1 | Izmēra rokturiem starp logiem, kameru attēliem un pie sānu paneļa līnija ir visā robežas garumā, ne tikai rokturī (06-23). |
 | V0.81.0-01 | 0.81.0 | Vadības lapas lodziņā rakstīts, kura lapa tā ir un ko tā vada: „Lapa 2 · Dalībnieks 2” vai „Universālā · Visi”. Ja kamera redz vēl kādu šī dalībnieka lapu, zem lodziņa tā nosaukta (piemēram, „Arī: Universālā · Visi”). |
 | V0.81.0-02 | 0.81.0 | Vadības lapas lodziņā ir tā pati sarkanā maska kā mērķiem, bet pēc lapas pašas sliekšņa: redzams, kur lāzeru tobrīd var neuztvert. Ja kamera lapas kodus neredz, sarkans ir viss laukums. |
 | V0.81.0-03 | 0.81.0 | Drukātajai vadības lapai liels uzraksts „LAPA 2” vai „VISI”. Jau izdrukātās lapas der arī turpmāk. |

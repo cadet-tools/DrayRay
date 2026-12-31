@@ -88,11 +88,15 @@ Punkta ID ir `APR-` + prasības ID. Komentārs, pierādījumi un datums tukši, 
 | APR-06-16 | Poga iziešanai no režīma „tver ap mērķi” | Trases un taktiskie uzdevumi | 0.66.2 | dators, web kamera (Logi C270), sarkans lāzers | jā | Nav pārbaudīts | – | – | – |
 | APR-06-17 | Loga izmēru rokturi vadītāja logos | Trases un taktiskie uzdevumi | 0.67.0 | dators, web kamera (Logi C270), sarkans lāzers | jā | Nav pārbaudīts | – | – | – |
 | APR-06-18 | Līdz 8 vienlaicīgām pozīcijām (F09, Studio ST15; apstiprināts 29.12.) | Trases un taktiskie uzdevumi | 0.71.0 | dators, web kamera (Logi C270), sarkans lāzers | jā | Nav pārbaudīts | – | – | – |
-| APR-06-19 | Kontroles lapa dalībnieka logā: pārvietojams lodziņš, visos scenārijos, vairākas lapas (universāla vai vienam dalībniekam), tveršana ap mērķi to apiet | Trases un taktiskie uzdevumi | 0.69.0 | dators, web kamera (Logi C270), sarkans lāzers | jā | Nav pārbaudīts | – | B-11 | – |
+| APR-06-19 | Kontroles lapa dalībnieka logā: pārvietojams lodziņš, visos scenārijos, vairākas lapas (universāla vai vienam dalībniekam), tveršana ap mērķi to apiet | Trases un taktiskie uzdevumi | 0.69.0 | dators, web kamera (Logi C270), sarkans lāzers | jā | Nav pārbaudīts | – | B-13, B-11 | – |
 | APR-06-20 | F01–F10: režīmu sakārtošana, rezultāti pa mērķiem (plāns: https://claude.ai/artifact/QjLXxy77Y9NJph9yNXBPB9) | Trases un taktiskie uzdevumi | 0.72.0 | dators, web kamera (Logi C270), sarkans lāzers | jā | Nav pārbaudīts | – | – | – |
 | APR-06-22 | Vadības lapas lodziņš: maināms izmērs, ko atceras, stūru kodi, zils uztveres laukums un pogu krāsas (sākt zaļa, apturēt sarkana, notīrīt dzeltena) | Trases un taktiskie uzdevumi | 0.81.0 | dators, web kamera (Logi C270), sarkans lāzers | jā | Nav pārbaudīts | – | – | – |
 | APR-06-23 | Rokturi starp dalībnieku logiem, kameru logiem un pie sānu paneļa: vienmēr redzami, ar līniju caur vidu | Trases un taktiskie uzdevumi | 0.81.0 | dators, web kamera (Logi C270), sarkans lāzers | jā | Nav pārbaudīts | – | – | – |
 | APR-06-24 | Vadības lapas uzraksti: lodziņā, kura lapa un ko tā vada, norāde par otru lapu; uz drukātās lapas liels „LAPA 2” vai „VISI”; sarkanā maska lodziņā pēc vadības lapas sliekšņa; starta atskaite 3, 2, 1 vienāda no lapas un ar pogu, arī precizitātes vingrinājumos | Trases un taktiskie uzdevumi | 0.81.0 | dators + papīra druka | jā | Nav pārbaudīts | – | – | – |
+| APR-06-25 | Vadības lapa der visos vingrinājumos (viens šāvējs vai vingrinājums: ar jebkuru numuru), pasaka iemeslu, ja sākt nevar; lodziņu velk līdz visām loga malām | Trases un taktiskie uzdevumi | 0.81.1 | dators, web kamera (Logi C270), sarkans lāzers | jā | Nav pārbaudīts | – | – | – |
+| APR-06-26 | Vadības lapa iekrāsota arī lielajā kameras skatā; kodu cipari, „AUGŠA” un trāpījumu punkti pielāgojas lapas izmēram kadrā | Trases un taktiskie uzdevumi | 0.81.2 | dators, web kamera (Logi C270), sarkans lāzers | jā | Nav pārbaudīts | – | – | – |
+| APR-06-27 | Pazudis mērķis: skats atiet un meklē citu lapu, par brīvu lapu jautā „Izmantot”; mērķa maiņa sērijas laikā ar slēdzi; „Netvert” pietuvina katru mērķi | Trases un taktiskie uzdevumi | 0.81.1 | dators, web kamera (Logi C270), sarkans lāzers | jā | Nav pārbaudīts | – | – | – |
+| APR-06-28 | Lapas veida kods (piektais kods) un nākamais drukas numurs; no divām lapām ar vienu numuru programma ņem derīgo | Trases un taktiskie uzdevumi | 0.81.1 | dators + papīra druka | jā | Nav pārbaudīts | – | – | – |
 | APR-07-01 | Veidot, izmēģināt, saglabāt, eksportēt un importēt savus uzdevumus | DRYRAY Studio | vēl nav uzbūvēts | dators un telefons, Chrome un Safari | – | Nav pārbaudīts | – | – | – |
 | APR-07-02 | Studio sāk būvēt jau tagad, paralēli pārējam | DRYRAY Studio | 0.60.0 | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | – | – |
 | APR-07-03 | Pirmais Studio rīks: izvēlies mērķi un skaitu, sagatavo drukāšanai ar dažādiem stūru kodiem (nevis vienkārši «drukāt visu») | DRYRAY Studio | 0.60.0 | dators + papīra druka | jā | Nav pārbaudīts | – | – | – |
@@ -105,6 +109,7 @@ Punkta ID ir `APR-` + prasības ID. Komentārs, pierādījumi un datums tukši, 
 | APR-07-10 | Ceļvedis lietotājam, līdzīgs RouteMaster. Apstiprināts: divos soļos pēc lielo izmaiņu apvienošanas; vispirms sākuma ekrāns un «Pirmā iepazīšanās», pēc tavas pārbaudes pārējais. Ikona izvēlnē, sadaļas ceļvedis no sadaļas, kopējais progress, ritināšana telefonā, jaunumu atzīme | DRYRAY Studio | 0.74.0 | iPhone un Android + dators | jā | Nav pārbaudīts | – | B-06, B-07, B-08, B-09 | – |
 | APR-07-11 | Studio ST01–ST16, 1. solis: scenāriju bibliotēka, priekšskatījums, imports un eksports (zars claude/project-thread-pm6k14, docs/uzdevumi/07_studio.md) | DRYRAY Studio | 0.71.0 | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | – | – |
 | APR-07-12 | Studio ST01–ST16 pārējie soļi: atvēršana nodarbībā, rezultātu sasaiste, profili, aprīkojums, Drive | DRYRAY Studio | vēl nav uzbūvēts | dators un telefons, Chrome un Safari | – | Nav pārbaudīts | – | – | – |
+| APR-07-13 | Jaukts vingrinājums Studio: pats izvēlies, kurus vingrinājumus un mērķus likt kopā (piemēram, figūras un gredzenus); punkti katrai lapai un kopā | DRYRAY Studio | 0.82.0 | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | – | – |
 | APR-08-01 | Dienas izaicinājums | Izaicinājumi un pamatkurss | 0.76.0 | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | B-10 | – |
 | APR-08-02 | Pamatkurss: drošība, stāja, satvēriens, tēmēšana, elpošana, mēlīte, sērija, ieskaite | Izaicinājumi un pamatkurss | 0.76.0 | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | – | – |
 | APR-09-01 | Dalībnieku grupas un salīdzinājums (daļa izdarīta agrāk) | Vadītāja vide | – | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | – | – |
@@ -112,7 +117,7 @@ Punkta ID ir `APR-` + prasības ID. Komentārs, pierādījumi un datums tukši, 
 | APR-09-03 | Rezultātu tabula PDF un CSV | Vadītāja vide | 0.77.0 | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | – | – |
 | APR-09-04 | Dalībnieka QR uz savu pārskatu ar «Saglabāt sev» | Vadītāja vide | vēl nav uzbūvēts | dators un telefons, Chrome un Safari | – | Nav pārbaudīts | – | – | – |
 | APR-10-01 | Licenču serveris, izmēģinājumi, organizāciju vietas, kodi | Licences un maksa | vēl nav uzbūvēts | dators un telefons, Chrome un Safari | – | Nav pārbaudīts | – | – | – |
-| APR-11-01 | Praktiskā sistēmas un drošības pārbaude ar īstu aprīkojumu | Testēšana ar īstu aprīkojumu un dzinēja kļūdas | vēl nav uzbūvēts | dators, web kamera (Logi C270), sarkans lāzers | – | Nav pārbaudīts | – | – | – |
+| APR-11-01 | Praktiskā sistēmas un drošības pārbaude ar īstu aprīkojumu | Testēšana ar īstu aprīkojumu un dzinēja kļūdas | vēl nav uzbūvēts | dators, web kamera (Logi C270), sarkans lāzers | – | Nav pārbaudīts | – | K19 | – |
 | APR-11-02 | K4: auto kalibrācijas fona vērtība izlabota, jāpārbauda ar aprīkojumu | Testēšana ar īstu aprīkojumu un dzinēja kļūdas | 0.21.4 | dators, web kamera (Logi C270), sarkans lāzers | jā | Nav pārbaudīts | – | K4 | – |
 | APR-11-03 | K1: nekustīgs gaišs laukums bloķē trāpījumus | Testēšana ar īstu aprīkojumu un dzinēja kļūdas | vēl nav uzbūvēts | dators, web kamera (Logi C270), sarkans lāzers | – | Nav pārbaudīts | – | K1 | – |
 | APR-11-04 | K2: IR profils bez manuālas ekspozīcijas neieskaita | Testēšana ar īstu aprīkojumu un dzinēja kļūdas | vēl nav uzbūvēts | global shutter + IR lāzers | – | Nav pārbaudīts | – | K2 | – |
@@ -134,6 +139,7 @@ Punkta ID ir `APR-` + prasības ID. Komentārs, pierādījumi un datums tukši, 
 | APR-K-17 | DRYRAY CONTROL aprobācijā pievienot bildes un uz tām norādīt kļūdas | Caurviju prasības | CONTROL 1.3.0 | CONTROL datorā un telefonā | jā | Nav pārbaudīts | – | – | – |
 | APR-K-18 | DRYRAY CONTROL aprobācijā sadaļa «Piezīmes no Claude saziņas»: visas sarunā teiktās piezīmes ar stāvokli un atzīmēšanu | Caurviju prasības | CONTROL 1.4.0 | CONTROL datorā un telefonā | jā | Nav pārbaudīts | – | – | – |
 | APR-K-19 | Integrētais aprobācijas režīms testa vidē (P16–P25): slēdzis, ceļvedis pa soļiem, notikumu un kļūdu fiksēšana, komentāri, progress, sinhronizācija ar CONTROL, vēsture | Caurviju prasības | – | CONTROL datorā un telefonā | jā | Nav pārbaudīts | – | – | – |
+| APR-K-21 | Balss: savi vārdi jebkurā valodā, mācīšana no treniņa vietas, skaņas stipruma josla, savā balsī ierakstītas komandas; uztver arī klusāk un no tālienes | Caurviju prasības | 0.82.0 | CONTROL datorā un telefonā | jā | Nav pārbaudīts | – | – | – |
 
 ## B. Konkrētie testa versiju soļi (CONTROL `approvals[]`)
 
@@ -338,5 +344,7 @@ Defekts nav slēgts tikai tāpēc, ka labots: vajag atkārtotu pārbaudi un Jā�
 | B-08 | Ceļvedis: solī „Dalībnieki” nav izskaidroti iestatījumi | 0.74.0 | 0.74.1 | tehniski novērsts, gaida atkārtotu pārbaudi | 07-10 | AP-76, AP-135 | 920ee4c | – |
 | B-09 | Ceļveža sadaļa: starp kartītēm ir tukši robi | 0.74.0 | 0.74.1 | tehniski novērsts, gaida atkārtotu pārbaudi | 07-10 | AP-76, AP-136 | 920ee4c | – |
 | B-10 | Pēc vingrinājuma redzami tikai skaitļi, bez mērķa, atskaņošanas un analīzes | 0.77.0 | 0.81.0 | tehniski novērsts, gaida atkārtotu pārbaudi | 05-05, 05-06, 08-01 | AP-139, AP-142 | ca97540 | – |
+| B-13 | Rokas aizsardzība vadības lapai nedarbojas līdz galam | 0.81.0 | – | labojums izstrādē | 06-19 | AP-145 | – | iekļaut nākamajā testa versijā, pārbaude ar īstu kameru un lāzeru |
 | B-12 | Vingrinājums pieņem jebkuru mērķa lapu; „Atmiņa” uz mērķa neko neiekrāso | 0.77.0 | 0.81.0 | tehniski novērsts, gaida atkārtotu pārbaudi | 05-04, 05-05, 05-06 | AP-143, AP-144 | ca97540 | – |
 | B-11 | Vadības lapas pogas slikti uztver lāzeru | 0.77.0 | 0.81.0 | tehniski novērsts, gaida atkārtotu pārbaudi | 06-19 | AP-54, AP-145 | e0be42d, 1a4fe21 | – |
+| K19 | Viltus trāpījumu filtrs nesalīdzina ar stūra koda vietu | 0.81.0 | – | atvērts | 11-01 | – | – | aprobācijas solis, labojums (plānots 11. posmā) |
