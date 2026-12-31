@@ -237,6 +237,7 @@ Atrastas ar imitētu kameru. Sīkāk [auditā](DRYRAY_AUDIT.md), labo [posmā 11
 | ~~K4~~ | Auto kalibrācija lietoja nepareizu fona vērtību. **Labots 0.21.4**, jāpārbauda ar īstu kameru | – |
 | K5 | Liels gaišs laukums tiek ieskaitīts | Viltus šāviens; „Gaišā zona” un „Lielākais punkts” to nenovērš |
 | K6 | Krāsu filtrs neietekmē galveno detektoru | Ar izvēli „Sarkans” ieskaita arī zaļu punktu |
+| K18 | Viltus trāpījumu filtrs nesalīdzina ar koda vietu: `shooter.js` `_falseHit` lasa `.u/.v`, bet `markerModelCorners` dod `{x, y}` (atrasts 31.12.2026., nav labots, jo maina uztveršanu) | Pārbaudes „redzama tikai daļa kodu” un „gaisma uz paša koda” nekad nenostrādā; kameras kustības sākumā iespējams viltus šāviens |
 | K17 | Lāzers mērķī pauzes laikā vai pirms sērijas tiek iemācīts kā fona troksnis (atrasts 0.19.0 pārbaudē, bija arī 0.18.0) | Pēc „Turpināt” dažas sekundes var neieskaitīt šāvienus uz gaišā papīra |
 
 **K17: aizsardzību saglabā (īpašnieks 31.12.2026.).** Piesardzība pēc kustības vai gaismas maiņas ir ieviesta ar nolūku, „lai nebūtu viltus šāvienu un maska rāda kur nevar trāpīt”. 11. posmā to nenoņem un sliekšņa griestus bez viņa vārda neliek; vērtē tikai gadījumu, kad par troksni iemācās pašu lāzeru.

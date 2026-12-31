@@ -4,6 +4,13 @@ Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](
 
 ## [0.81.1] – 2026-12-31 (zarā, nav testa vidē)
 
+Mērķa meklēšana (zars `claude/project-thread-tdnnrq`):
+
+- Kad mērķis pazūd, skats atiet no pietuvinājuma un meklē visā attēlā. Iepriekšējo mērķi un kamerā vēl nebijušu lapu pieņem automātiski; par citu brīvu lapu pēc 3 s jautā „Izmantot” / „Neizmantot”. Cita dalībnieka lapu paņemt nevar.
+- Iestatījumos jauns slēdzis ar skaidrojumu (sākumā izslēgts): sērijas laikā kameru drīkst pagriezt uz citu mērķi. Iepriekšējie trāpījumi paliek, jaunos skaita otrajam mērķim, un rezultātā ir tabula pa mērķiem.
+- „Netvert”: ja vienai kamerai ir vairāki mērķi, katru rāda pietuvinātu savā loga daļā. Ar „Tvert” attēls ir kā līdz šim.
+- Ja kamerā ir vingrinājumam derīga lapa, programma to paņem, nevis paliek pie nederīgās. Ja divām lapām ir viens numurs, to pasaka un piedāvā drukāt ar citu numuru.
+
 Brīdinājumu kartītes parādās tikai savā situācijā un tajā attēlā, uz kuru tās attiecas.
 
 - Tukša, gaiša siena vairs nav „Kamera ir aizsegta”, bet „Mērķis nav redzams”. „Kamera ir aizsegta” ir tikai sarkanīgam attēlam bez malām (roka); ja attēls ir vienkārši tumšs, kartīte saka „Kamera aizsegta vai ir tumšs”, un melnam attēlam „Kameras attēls ir melns”.
