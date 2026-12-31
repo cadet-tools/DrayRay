@@ -15,8 +15,8 @@ const CAT_KEYS = { training: 'sc.cat.training', lesson: 'sc.cat.lesson', competi
 const SOURCE_KEYS = { all: 'sc.src.all', own: 'sc.src.own', ready: 'sc.src.ready', imported: 'sc.src.imported' };
 const REPORT_KEYS = { summary: 'sc.report.summary', shots: 'sc.report.shots' };
 const DETECT_KEYS = { auto: 'sc.detect.auto', manual: 'sc.detect.manual' };
-const WHY_KEYS = { declared: 'sc.why.declared', unknown: 'sc.why.unknown', drill: 'sc.why.drill', positions: 'sc.why.positions' };
-const GAP_KEYS = { name: 'sc.gap.name', targets: 'sc.gap.targets', description: 'sc.gap.description' };
+const WHY_KEYS = { declared: 'sc.why.declared', unknown: 'sc.why.unknown', duel: 'sc.why.duel', positions: 'sc.why.positions' };
+const GAP_KEYS = { name: 'sc.gap.name', targets: 'sc.gap.targets', few: 'sc.gap.few', description: 'sc.gap.description' };
 const IMPORT_KEYS = { foreign: 'sc.imp.foreign', newer: 'sc.imp.newer', large: 'sc.imp.large', full: 'sc.imp.full', storage: 'sc.imp.storage' };
 
 // Skats un filtri paliek, kamēr programma atvērta.
@@ -169,7 +169,7 @@ function preview(s) {
     h('div', { class: 'sc-head' }, h('h2', {}, s.name || t('sc.untitled')), h('span', { class: 'sc-tags' }, tag(MODE_KEYS[s.modes]), tag(CAT_KEYS[s.category]))),
     s.description ? h('p', {}, s.description) : null,
     block('sc.compat', compat),
-    missing.length ? h('ul', { class: 'sc-gaps' }, ...missing.map((g) => tx('li', GAP_KEYS[g]))) : null,
+    missing.length ? h('ul', { class: 'sc-gaps' }, ...missing.map((g) => tx('li', GAP_KEYS[g], {}, { n: store.sheetsNeeded(s) }))) : null,
     block('sc.contents', h('dl', {},
       ...fact('sc.exercise', exerciseName(s)),
       ...(about && about !== s.description ? fact('sc.how', about) : []),

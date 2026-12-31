@@ -10,7 +10,9 @@ const site = `http://127.0.0.1:${port}`, dir = fs.mkdtempSync(path.join(os.tmpdi
 let fails = 0;
 const ok = (c, what) => { console.log(`${c ? 'OK  ' : 'KĻŪDA'} rezims | ${what}`); if (!c) fails++; };
 const mock = async (body) => (await fetch(`${site}/_imit`, { method: 'POST', body: JSON.stringify(body || {}) })).json();
-const VER = /APP_VERSION = '([^']+)'/.exec(require('fs').readFileSync(`${__dirname}/../../app/src/version.js`, 'utf8'))[1];
+// Pārbaudāmā versija ir tā, kas programmā; citādi tests kristu pie katras jaunas versijas.
+const VER = require('fs').readFileSync(require('path').join(__dirname, '../../app/src/version.js'), 'utf8').match(/APP_VERSION = '([^']+)'/)[1];
+const NEXT = VER.replace(/^(\d+)\.(\d+)\..*/, (_, a, b) => `${a}.${Number(b) + 1}.0`);
 const doc = async (v = VER) => (await mock()).files[`aprobacija/${v}.json`];
 const bugs = async () => Object.values((await mock()).files['aprobacija/defekti.json']?.bugs || {});
 const until = async (f, what, ms = 15000) => { const end = Date.now() + ms; for (;;) { const r = await f(); if (r) return r; if (Date.now() > end) { ok(false, `nesagaidīju: ${what}`); return null; } await new Promise((r2) => setTimeout(r2, 150)); } };
@@ -208,9 +210,9 @@ const TESTS = {
     await p.fill('[name=phrase]', 'parbaudes-ipasnieka-fraze'); await p.keyboard.press('Enter'); await p.waitForSelector('.ap-acts'); await saved(p);
     ok((await doc()).checks[out]?.result === 'ok', 'pēc atkārtotas pieslēgšanās ieraksts nosūtīts');
     // Jauna testa versija sesijas laikā: brīdina, nepārlādē.
-    await p.route('**/index.html', (r) => r.fulfill({ contentType: 'text/html', body: '<div id="testBadge" data-commit="jauns12">TESTA VIDE · 0.75.0</div>' }));
+    await p.route('**/index.html', (r) => r.fulfill({ contentType: 'text/html', body: `<div id="testBadge" data-commit="jauns12">TESTA VIDE · ${NEXT}</div>` }));
     await p.evaluate(() => document.dispatchEvent(new Event('visibilitychange', { bubbles: true })));
-    await p.waitForSelector('[data-act=update]'); ok((await p.locator('.ap-note').first().textContent()).includes('0.75.0'), 'par jaunu versiju brīdina un pats nepārlādē');
+    await p.waitForSelector('[data-act=update]'); ok((await p.locator('.ap-note').first().textContent()).includes(NEXT), 'par jaunu versiju brīdina un pats nepārlādē');
   },
   // P18, P19: objektīvi notikumi un kļūdas, bez slepeniem datiem.
   async kludas(b) {

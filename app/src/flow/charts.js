@@ -12,12 +12,12 @@ const node = (tag, attrs, text) => {
 
 const W = 640, H = 220, LEFT = 40, RIGHT = 14, TOP = 20, BOTTOM = 26;
 
-function frame(title, max) {
-  const svg = node('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': title });
-  const y = (v) => H - BOTTOM - (v / max) * (H - TOP - BOTTOM);
-  for (const v of [0, max / 2, max]) {
-    svg.append(node('line', { x1: LEFT, x2: W - RIGHT, y1: y(v), y2: y(v), class: 'grid' }),
-      node('text', { x: LEFT - 6, y: y(v) + 5, class: 'axis', 'text-anchor': 'end' }, Math.round(v)));
+function frame(title, max, { w = W, min = 0, ticks = [0, max / 2, max], axis = Math.round, top = TOP } = {}) {
+  const svg = node('svg', { viewBox: `0 0 ${w} ${H}`, role: 'img', 'aria-label': title });
+  const y = (v) => H - BOTTOM - ((v - min) / (max - min)) * (H - top - BOTTOM);
+  for (const v of ticks) {
+    svg.append(node('line', { x1: LEFT, x2: w - RIGHT, y1: y(v), y2: y(v), class: 'grid' }),
+      node('text', { x: LEFT - 6, y: y(v) + 5, class: 'axis', 'text-anchor': 'end' }, axis(v)));
   }
   const note = h('p', { class: 'chart-note' }, t('hist.tap'));
   // Trāpījuma laukums ir platāks par pašu zīmi.
@@ -51,6 +51,40 @@ export function lineChart(title, points, { max, best = -1 } = {}) {
   for (const i of new Set([best, points.length - 1])) if (i >= 0) f.svg.append(node('text', { class: 'value', x: x(i), y: f.y(points[i].value) - 8 }, Math.round(points[i].value)));
   xLabel(f.svg, LEFT, points[0].label, 'start');
   if (points.length > 1) xLabel(f.svg, W - RIGHT, points[points.length - 1].label, 'end');
+  points.forEach((p, i) => f.hit(x(i) - step / 2, step, p.title));
+  return f.box;
+}
+
+// Asi sāk pie mazākās vērtības, lai izmaiņas ir redzamas; iedaļas ir apaļi skaitļi.
+function scale(values, limit) {
+  const lo = Math.min(...values), hi = Math.max(...values);
+  const size = Math.max(hi - lo, hi * 0.1, 0.1) / 3;
+  const power = 10 ** Math.floor(Math.log10(size));
+  const step = [1, 2, 5, 10].map((n) => n * power).find((n) => n >= size - 1e-9);
+  let from = Math.floor(lo / step + 1e-9), to = Math.ceil(hi / step - 1e-9);
+  if (from === to) { if ((to + 1) * step <= limit) to++; else from--; }
+  return Array.from({ length: to - from + 1 }, (_, i) => Number(((from + i) * step).toFixed(6))).filter((v) => v >= 0 && v <= limit + 1e-9);
+}
+
+// Viena vingrinājuma progress (makets 13). points: [{ value, label, title }]; best: rekorda indekss vai -1.
+export function progressChart(title, summary, points, { best = -1, record = '', limit = Infinity, axis = String } = {}) {
+  // Telefonā šaurāks zīmējums, lai cipari paliek salasāmi.
+  const w = window.innerWidth < 700 ? 360 : W;
+  const ticks = scale(points.map((p) => p.value), limit);
+  const f = frame(title, ticks[ticks.length - 1], { w, min: ticks[0], ticks, axis, top: 34 });
+  f.box.classList.add('chart-progress');
+  f.box.querySelector('figcaption').append(h('small', {}, summary));
+  const step = (w - LEFT - RIGHT) / points.length;
+  const x = (i) => LEFT + step * (i + 0.5);
+  f.svg.append(node('polyline', { class: 'line', points: points.map((p, i) => `${x(i)},${f.y(p.value)}`).join(' ') }));
+  points.forEach((p, i) => f.svg.append(node('circle', { class: i === best ? 'point best' : 'point', cx: x(i), cy: f.y(p.value), r: i === points.length - 1 ? 7 : 5 })));
+  // Pie malas parakstu pagriež uz iekšu, lai tas neiziet ārpus zīmējuma.
+  if (best >= 0) {
+    const side = x(best) < LEFT + 60 ? 'start' : x(best) > w - RIGHT - 60 ? 'end' : 'middle';
+    f.svg.append(node('text', { class: 'value', style: `text-anchor:${side}`, x: x(best), y: f.y(points[best].value) - 12 }, record));
+  }
+  const labels = Math.min(points.length, w === W ? 5 : 3);
+  for (const i of new Set(Array.from({ length: labels }, (_, n) => Math.round((n * (points.length - 1)) / Math.max(1, labels - 1))))) xLabel(f.svg, x(i), points[i].label);
   points.forEach((p, i) => f.hit(x(i) - step / 2, step, p.title));
   return f.box;
 }

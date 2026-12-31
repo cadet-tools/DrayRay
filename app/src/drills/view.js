@@ -98,11 +98,12 @@ export class DrillView {
   }
 
   // session jau palaista; options no drillOptions.
+  // task: dienas izaicinājums vai kursa nodarbība (app.js launch): { tag(), done(record), route, back }.
   // lesson: { groupName(), onResult(shooter, shots) } — vadītāja nodarbība: dalībnieki ir tie, kas ir pozīcijās.
-  open({ drill, session, options, history, lesson = null }) {
+  open({ drill, session, options, history, lesson = null, task = null }) {
     this.close();
     const d = options.minScore && drill.pass ? { ...drill, pass: { minScore: options.minScore } } : drill;
-    Object.assign(this, { drill: d, session, options, history, lesson });
+    Object.assign(this, { drill: d, session, options, history, lesson, task });
     el('shooterGrid').before(this.bar, this.sheet);
     el('app').dataset.drill = d.id;
     // Zonu lapas vingrinājumā logi punktus skaita un mērķi zīmē pēc lapas.
@@ -174,6 +175,7 @@ export class DrillView {
     this.session?.shooters.forEach((s) => { s.drillBoard = null; });
     this.session = null;
     this.lesson = null;
+    this.task = null;
     this.run?.dispose();
     this.run = null;
     this.bar.remove();
@@ -255,10 +257,11 @@ export class DrillView {
       const shooter = p.shooters[0];
       const shots = this._split(p.all);
       if (shots.length) {
-        const kept = addResult({ exercise: drill.id, participant: this.lesson ? shooter.index : drill.duel ? p.n : 0, group: !!(drill.duel || this.lesson), distance: this.history.distance(), shots,
+        const kept = addResult({ exercise: drill.id, participant: this.lesson ? shooter.index : drill.duel ? p.n : 0, group: !!(drill.duel || this.lesson), distance: this.history.distance(), shots, task: this.task?.tag() || '',
           set: drill.duel || this.lesson ? this.run.session.setId : '',
           ...(this.lesson ? { name: shooter.name || '', groupName: this.lesson.groupName() } : {}) });
         if (kept?.unsaved) toast('toast.historyFull', 'warn');
+        this.task?.done(kept);
       }
       this.lesson?.onResult(shooter, shots);
     }
@@ -296,7 +299,7 @@ export class DrillView {
     this.sheet.replaceChildren(title, ...(big ? [h('p', { class: 'drill-big' }, big)] : []), h('div', { class: 'hist-scroll' }, table),
       h('div', { class: 'stage-actions' },
         h('button', { type: 'button', class: 'go' }, t('drill.again')),
-        ...(this.lesson ? [h('button', { type: 'button', class: 'drill-lanes' }, t('drill.toLanes'))] : [h('a', { class: 'btn-link', href: '#/vingrinajumi', 'data-route': 'vingrinajumi' }, t('solo.another'))]),
+        ...(this.lesson ? [h('button', { type: 'button', class: 'drill-lanes' }, t('drill.toLanes'))] : [this.task ? h('a', { class: 'btn-link', href: `#/${this.task.route}`, 'data-route': this.task.route }, t(this.task.back)) : h('a', { class: 'btn-link', href: '#/vingrinajumi', 'data-route': 'vingrinajumi' }, t('solo.another'))]),
         h('a', { class: 'btn-link', href: '#/', 'data-route': '' }, t('common.toStart'))));
     this.sheet.querySelector('button.go').addEventListener('click', () => { audio.click(); this.start(); });
     // Atpakaļ pie pozīcijām: atbrīvot vietas un aicināt nākamos.

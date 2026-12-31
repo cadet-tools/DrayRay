@@ -66,14 +66,22 @@ export function obstacles(s, mode) {
   const out = [];
   if (s.modes !== 'both' && s.modes !== mode) out.push('declared');
   if (!EXERCISES.some((e) => e.id === s.exercise && !e.wip)) out.push('unknown');
-  else if (mode === 'leader' && drill(s.exercise)) out.push('drill');
+  // Nodarbībā duelē tie, kas ir pozīcijās (drills/run.js minPlayers).
+  else if (mode === 'leader' && drill(s.exercise)?.duel && s.positions < 2) out.push('duel');
   if (mode === 'leader' && s.positions > POSITIONS) out.push('positions');
   return out;
 }
 
+// Cik mērķu lapu vajag vienlaikus: katrā pozīcijā tik, cik prasa vingrinājums. Individuālā duelī katram sava.
+export function sheetsNeeded(s) {
+  const d = drill(s.exercise);
+  return Math.max(s.modes === 'solo' ? 1 : s.positions, d?.duel ? 2 : 1) * (d?.targets.count || 1);
+}
+
 // Trūkstošā informācija: neliedz saglabāt (izņemot nosaukumu).
 export function gaps(s) {
-  return [!s.name && 'name', !s.targets.length && 'targets', !s.description && 'description'].filter(Boolean);
+  const sheets = s.targets.reduce((sum, r) => sum + r.n, 0);
+  return [!s.name && 'name', !s.targets.length && 'targets', sheets > 0 && sheets < sheetsNeeded(s) && 'few', !s.description && 'description'].filter(Boolean);
 }
 
 // Tas, kas nosaka scenārija saturu; datumi un versija nē.
@@ -179,8 +187,8 @@ export function ready(name, about) {
     return {
       ...clean({
         name: name(e), description: about(e), exercise: e.id, shots: Number.isFinite(e.shots) ? e.shots : 10,
-        category: d?.duel ? 'competition' : 'training', modes: d ? 'solo' : 'both',
-        targets: [{ id: sheet, n: d?.targets.count || 1 }]
+        category: d?.duel ? 'competition' : 'training', modes: 'both', positions: d?.duel ? 2 : 1,
+        targets: [{ id: sheet, n: (d?.targets.count || 1) * (d?.duel ? 2 : 1) }]
       }),
       id: `sys-${e.id}`, origin: 'ready'
     };
@@ -191,10 +199,11 @@ export function ready(name, about) {
 export function fromSettings(saved, mode) {
   const s = mode === 'solo' ? saved.solo : saved.setup;
   const e = exercise(s.exercise || 'p10');
-  return clean({
+  const made = {
     modes: mode, exercise: e.id, shots: s.shotCount, distance: s.distance,
     detection: mode === 'solo' ? s.mode : s.detectionMode,
     positions: mode === 'leader' ? s.shooterCount : 1,
-    targets: [{ id: drill(e.id)?.sheet || 'rings', n: mode === 'leader' ? s.shooterCount || 1 : 1 }]
-  });
+    targets: []
+  };
+  return clean({ ...made, targets: [{ id: drill(e.id)?.sheet || 'rings', n: Math.min(PER_TARGET, sheetsNeeded(clean(made))) }] });
 }

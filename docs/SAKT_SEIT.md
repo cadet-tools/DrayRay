@@ -16,7 +16,7 @@
 | 6. Spēkā esošā dokumentācija | `claude/project-thread-bpo023` (30.12. vakarā atjaunots ar P14 un A01–A09 rezultātiem; Jāņa lēmums) |
 | 7. CONTROL un tā dati | `claude/project-thread-v2vjrk` |
 | 8. Nepabeigts darbs zaros | `mwjxn4-03f` (bez interneta); PR 40, 29, 28 atvērti, saturs jau `r9jpnf`; pārējais [zaru kartē](nodosana/ZARI.md) |
-| 9. Gaida testa vidi | rinda ir tukša |
+| 9. Gaida testa vidi | 0.75.0 progresa līkne, 0.76.0 dienas izaicinājums ar pamatkursu un 0.77.0 PDF pārskats (`wquo68`), vajag Jāņa atļauju |
 | 10. Gaida aprobāciju | 72 no 83 pārbaudes soļiem (versijas 0.55.0–0.74.0); [skaitīšana](nodosana/CONTROL_UN_APROBACIJA.md), [aprobācijas plāns](nodosana/APROBACIJAS_PLANS.md) |
 | 11. Defekti, kas gaida labojumu | B-02 (labojumā), B-04, K1, K2, K3, K5, K6, K17; vēl 19 gaida atkārtotu pārbaudi |
 | 12. Gaida īpašnieka lēmumu | CONTROL L1 (cenas un juridiskā persona, atlikts). L16–L19 atbildēti 30.12. ([1.0 apjoms](nodosana/PLANS_1_0.md)) |

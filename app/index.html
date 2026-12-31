@@ -146,7 +146,7 @@
       <a href="#/izaicinajums" data-route="izaicinajums" class="hex hex--top">
         <svg class="ic" aria-hidden="true"><use href="#ic-bolt"/></svg>
         <span class="hex-label" data-i18n="home.daily"></span>
-        <span class="wip" data-i18n="common.wip"></span>
+        <span class="hex-value" id="dailySub"></span>
       </a>
       <a href="#/vingrinajumi" data-route="vingrinajumi" class="hex hex--ul">
         <svg class="ic" aria-hidden="true"><use href="#ic-target"/></svg>
@@ -156,7 +156,7 @@
       <a href="#/pamatkurss" data-route="pamatkurss" class="hex hex--ur">
         <svg class="ic" aria-hidden="true"><use href="#ic-steps"/></svg>
         <span class="hex-label" data-i18n="home.course"></span>
-        <span class="wip" data-i18n="common.wip"></span>
+        <span class="hex-value" id="courseSub"></span>
       </a>
       <a href="#/progress" data-route="progress" class="hex hex--ll">
         <svg class="ic" aria-hidden="true"><use href="#ic-chart"/></svg>
@@ -216,7 +216,7 @@
   </nav>
   </main>
   <main class="pane-view sheet" data-view="exercises">
-    <div class="course"><p><span data-i18n="home.course"></span> <span class="wip" data-i18n="common.wip"></span></p><a class="btn-link" href="#/pamatkurss" data-route="pamatkurss" data-i18n="ex.courseMore"></a></div>
+    <div class="course"><p data-i18n="home.course"></p><a class="btn-link" href="#/pamatkurss" data-route="pamatkurss" data-i18n="ex.courseMore"></a></div>
     <div class="choices filters" id="exFilter" role="group" data-i18n-attr="aria-label:ex.filter"><button type="button" data-f="all" data-i18n="ex.all"></button><button type="button" data-f="precision" data-i18n="ex.precision"></button><button type="button" data-f="speed" data-i18n="ex.speed"></button><button type="button" data-f="tactical" data-i18n="ex.tactical"></button><button type="button" data-f="games" data-i18n="ex.games"></button><button type="button" data-f="duo" data-i18n="ex.duo"></button></div>
     <ul class="ex-cards" id="exList"></ul>
   </main>
@@ -301,14 +301,6 @@
       <button type="button" id="prepBack" data-i18n="common.back"></button>
       <button type="button" class="next" id="nextBtn"><span id="nextLabel"></span></button>
       <button type="button" class="go" id="launchBtn" data-i18n="setup.go" aria-describedby="launchWhy"></button>
-    </div>
-  </main>
-  <main class="pane-view sheet wip-page" data-view="wip">
-    <div>
-      <p><span class="wip" data-i18n="common.wip"></span></p>
-      <h2 id="wipTitle"></h2>
-      <p id="wipText"></p>
-      <div class="row"><button type="button" class="go" id="wipTrain" data-i18n="wip.train"></button><a class="btn-link" href="#/" data-route="" data-i18n="common.toStart"></a></div>
     </div>
   </main>
   <main class="pane-view sheet settings-page" data-view="settings">
@@ -616,7 +608,7 @@
       <p id="resultGroup" class="hidden"></p>
       <p id="resultMissed" class="result-missed hidden"></p>
       <div class="result-tools"><button type="button" id="resultReplay" data-i18n="solo.replay"></button><button type="button" id="resultTraces" aria-pressed="true"></button><button type="button" class="page-full" data-page-full><svg class="ic" aria-hidden="true"><use href="#ic-full"/></svg><span data-i18n="menu.fullscreen"></span></button></div>
-      <div class="stage-actions"><button type="button" class="go" id="resultAgain" data-i18n="solo.again"></button><a class="btn-link" href="#/vingrinajumi" data-route="vingrinajumi" data-i18n="solo.another"></a><a class="btn-link" href="#/progress" data-route="progress" data-i18n="hist.open"></a><a class="btn-link" href="#/" data-route="" data-i18n="common.toStart"></a></div>
+      <div class="stage-actions"><button type="button" class="go" id="resultAgain" data-i18n="solo.again"></button><a class="btn-link" id="resultOther" href="#/vingrinajumi" data-route="vingrinajumi" data-i18n="solo.another"></a><a class="btn-link" href="#/progress" data-route="progress" data-i18n="hist.open"></a><a class="btn-link" href="#/" data-route="" data-i18n="common.toStart"></a></div>
     </div>
   </section>
 

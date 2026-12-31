@@ -23,7 +23,7 @@ Punkta ID ir `APR-` + prasības ID. Komentārs, pierādījumi un datums tukši, 
 | APR-02-03 | Jauna kājene, informācija par rīku, privātuma politika | Lietotāja ceļš, DRYRAY nosaukums, drošība | – | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | – | – |
 | APR-02-04 | Codex dizaina audits un sakārtošana (0.46.x) | Lietotāja ceļš, DRYRAY nosaukums, drošība | 0.46.0 | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | B-03 | – |
 | APR-02-05 | Pilna šāviena cikla animācija (ceļš līdz šāvienam) | Lietotāja ceļš, DRYRAY nosaukums, drošība | vēl nav uzbūvēts | dators un telefons, Chrome un Safari | – | Nav pārbaudīts | – | – | – |
-| APR-02-06 | Šāvienu animācija un analīze vadītāja grupas skatā | Lietotāja ceļš, DRYRAY nosaukums, drošība | vēl nav uzbūvēts | dators un telefons, Chrome un Safari | – | Nav pārbaudīts | – | – | – |
+| APR-02-06 | Šāvienu animācija un analīze vadītāja grupas skatā | Lietotāja ceļš, DRYRAY nosaukums, drošība | 0.43.0 | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | – | – |
 | APR-CF-01 | Cloudflare testa vide ar frāzi un publiskā vide (0.20.2) | Testa un publiskā vide | 0.20.2 | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | – | – |
 | APR-CF-02 | Ātrais ceļš sīkiem labojumiem testa vidē | Testa un publiskā vide | – | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | – | – |
 | APR-CF-03 | Publiskā vide darbojas pa īstam, ar īstu kameru (nevis demonstrācija) | Testa un publiskā vide | 0.49.3 | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | – | – |
@@ -60,7 +60,7 @@ Punkta ID ir `APR-` + prasības ID. Komentārs, pierādījumi un datums tukši, 
 | APR-04-02 | Sēriju vēsture ierīcē, grafiki, analīze, grupas, CSV eksports, bez limita (0.22.0–0.24.1) | Google konts un sinhronizācija | 0.22.0 | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | – | – |
 | APR-04-03 | Google pieslēgšanās klients tavā kontā | Google konts un sinhronizācija | vēl nav uzbūvēts | dators un telefons, Chrome un Safari | – | Nav pārbaudīts | – | – | – |
 | APR-04-04 | Pieslēgšanās ar Google un sinhronizācija ar Drive | Google konts un sinhronizācija | vēl nav uzbūvēts | dators un telefons, Chrome un Safari | – | Nav pārbaudīts | – | – | – |
-| APR-04-05 | Progresa līkne, datu lejupielāde un dzēšana | Google konts un sinhronizācija | vēl nav uzbūvēts | dators un telefons, Chrome un Safari | – | Nav pārbaudīts | – | – | – |
+| APR-04-05 | Progresa līkne, datu lejupielāde un dzēšana | Google konts un sinhronizācija | 0.75.0 | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | – | – |
 | APR-04-06 | Vēsturi saglabāt Google kontā (arī dalībniekam) | Google konts un sinhronizācija | vēl nav uzbūvēts | dators un telefons, Chrome un Safari | – | Nav pārbaudīts | – | – | – |
 | APR-05-01 | Individuālie veidi un seši dueļi | Vingrinājumi, dueļi, mērķi, projektors | 0.57.0 | dators, web kamera (Logi C270), sarkans lāzers | jā | Nav pārbaudīts | – | – | – |
 | APR-05-02 | Taktiskie vingrinājumi ar laiku un signālu | Vingrinājumi, dueļi, mērķi, projektors | 0.57.0 | dators, web kamera (Logi C270), sarkans lāzers | jā | Nav pārbaudīts | – | – | – |
@@ -99,11 +99,11 @@ Punkta ID ir `APR-` + prasības ID. Komentārs, pierādījumi un datums tukši, 
 | APR-07-07 | Uztveršana 5.–48. stūru kodu komplektam | DRYRAY Studio | vēl nav uzbūvēts | dators un telefons, Chrome un Safari | – | Nav pārbaudīts | – | – | – |
 | APR-07-08 | Punkti pēc mērķa zonām | DRYRAY Studio | vēl nav uzbūvēts | dators un telefons, Chrome un Safari | – | Nav pārbaudīts | – | – | – |
 | APR-07-09 | Studio no loga atver tā loga iestatīšanu, no augšējā paneļa kopējo; vizualizācijas un skaidrojumi | DRYRAY Studio | vēl nav uzbūvēts | dators un telefons, Chrome un Safari | – | Nav pārbaudīts | – | – | – |
-| APR-07-10 | Ceļvedis lietotājam, līdzīgs RouteMaster. Apstiprināts: divos soļos pēc lielo izmaiņu apvienošanas; vispirms sākuma ekrāns un «Pirmā iepazīšanās», pēc tavas pārbaudes pārējais. Ikona izvēlnē, sadaļas ceļvedis no sadaļas, kopējais progress, ritināšana telefonā, jaunumu atzīme | DRYRAY Studio | 0.74.0 | iPhone un Android + dators | jā | Nav pārbaudīts | – | B-06 | – |
+| APR-07-10 | Ceļvedis lietotājam, līdzīgs RouteMaster. Apstiprināts: divos soļos pēc lielo izmaiņu apvienošanas; vispirms sākuma ekrāns un «Pirmā iepazīšanās», pēc tavas pārbaudes pārējais. Ikona izvēlnē, sadaļas ceļvedis no sadaļas, kopējais progress, ritināšana telefonā, jaunumu atzīme | DRYRAY Studio | 0.74.0 | iPhone un Android + dators | jā | Nav pārbaudīts | – | B-06, B-07, B-08, B-09 | – |
 | APR-07-11 | Studio ST01–ST16, 1. solis: scenāriju bibliotēka, priekšskatījums, imports un eksports (zars claude/project-thread-pm6k14, docs/uzdevumi/07_studio.md) | DRYRAY Studio | 0.71.0 | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | – | – |
 | APR-07-12 | Studio ST01–ST16 pārējie soļi: atvēršana nodarbībā, rezultātu sasaiste, profili, aprīkojums, Drive | DRYRAY Studio | vēl nav uzbūvēts | dators un telefons, Chrome un Safari | – | Nav pārbaudīts | – | – | – |
-| APR-08-01 | Dienas izaicinājums | Izaicinājumi un pamatkurss | vēl nav uzbūvēts | dators un telefons, Chrome un Safari | – | Nav pārbaudīts | – | – | – |
-| APR-08-02 | Pamatkurss: drošība, stāja, satvēriens, tēmēšana, elpošana, mēlīte, sērija, ieskaite | Izaicinājumi un pamatkurss | vēl nav uzbūvēts | dators un telefons, Chrome un Safari | – | Nav pārbaudīts | – | – | – |
+| APR-08-01 | Dienas izaicinājums | Izaicinājumi un pamatkurss | 0.76.0 | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | – | – |
+| APR-08-02 | Pamatkurss: drošība, stāja, satvēriens, tēmēšana, elpošana, mēlīte, sērija, ieskaite | Izaicinājumi un pamatkurss | 0.76.0 | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | – | – |
 | APR-09-01 | Dalībnieku grupas un salīdzinājums (daļa izdarīta agrāk) | Vadītāja vide | – | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | – | – |
 | APR-09-02 | Nodarbība ar visiem uzdevumu veidiem, dueļiem un trasēm | Vadītāja vide | vēl nav uzbūvēts | dators un telefons, Chrome un Safari | – | Nav pārbaudīts | – | – | – |
 | APR-09-03 | Rezultātu tabula PDF un CSV | Vadītāja vide | vēl nav uzbūvēts | dators un telefons, Chrome un Safari | – | Nav pārbaudīts | – | – | – |
@@ -315,3 +315,6 @@ Defekts nav slēgts tikai tāpēc, ka labots: vajag atkārtotu pārbaudi un Jā�
 | B-04 | Automātiskā telefona šāvienu skaita pārbaude ir nestabila | 0.52.0 | – | atvērts | – | – | – | prasība un aprobācijas punkts neattiecas (testa kļūda), labojums |
 | B-05 | 0.65.0: atskaite un lauka paplašināšanās nesākas, kad mērķis nav redzams | 0.65.0 | 0.66.1 | tehniski novērsts, gaida atkārtotu pārbaudi | T-15 | AP-33, AP-44, AP-45, AP-46 | a108bac, 9c380a5 | – |
 | B-06 | 0.73.0 ceļvedis: slaidu loģika nav interaktīva | 0.73.0 | 0.74.0 | tehniski novērsts, gaida atkārtotu pārbaudi | 07-10 | AP-76, AP-77, AP-78, AP-79, AP-80, AP-81, AP-82 | 8d8e93c | – |
+| B-07 | Ceļvedis: drošības solis pāriet tālāk, pirms atzīmēti visi drošības lauki | 0.74.0 | – | atvērts | 07-10 | AP-76 | – | labojums |
+| B-08 | Ceļvedis: solī „Dalībnieki” nav izskaidroti iestatījumi | 0.74.0 | – | atvērts | 07-10 | AP-76 | – | labojums |
+| B-09 | Ceļveža sadaļa: starp kartītēm ir tukši robi | 0.74.0 | – | atvērts | 07-10 | AP-76 | – | labojums |

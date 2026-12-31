@@ -1,6 +1,6 @@
 # Funkcionalitātes un prasību reģistrs
 
-Ģenerēts ar [registri.py](registri.py) no CONTROL datiem (`progress/data.json`, 2026-12-30T23:57:44Z) un [CHANGELOG](../../CHANGELOG.md). Identifikatori ir tie paši, kas CONTROL panelī. Jāņa sākotnējie formulējumi un papildinājumu vēsture: [prasību reģistrs](../DRYRAY_PLANS.md#jāņa-prasību-reģistrs) un [uzdevumi](../uzdevumi/).
+Ģenerēts ar [registri.py](registri.py) no CONTROL datiem (`progress/data.json`, 2026-12-31T01:22:13Z) un [CHANGELOG](../../CHANGELOG.md). Identifikatori ir tie paši, kas CONTROL panelī. Jāņa sākotnējie formulējumi un papildinājumu vēsture: [prasību reģistrs](../DRYRAY_PLANS.md#jāņa-prasību-reģistrs) un [uzdevumi](../uzdevumi/).
 
 Kolonnas: U uzbūvēts, A automātiski pārbaudīts (imitācija), T testa vidē, Ap Jāņa praktiski apstiprināts, P publicēts.
 
@@ -32,7 +32,7 @@ Kolonnas: U uzbūvēts, A automātiski pārbaudīts (imitācija), T testa vidē,
 | 02-03 | Jauna kājene, informācija par rīku, privātuma politika | publicēts | – | main | jā | jā | jā | – | jā | – | – |
 | 02-04 | Codex dizaina audits un sakārtošana (0.46.x) | publicēts | 0.46.0 | main | jā | jā | jā | – | jā | B-03 | – |
 | 02-05 | Pilna šāviena cikla animācija (ceļš līdz šāvienam) | plānots | – | – | – | – | – | – | – | – | – |
-| 02-06 | Šāvienu animācija un analīze vadītāja grupas skatā | plānots | – | – | – | – | – | – | – | – | – |
+| 02-06 | Šāvienu animācija un analīze vadītāja grupas skatā | publicēts | 0.43.0 | main | jā | jā | jā | – | jā | – | Jau bija izdarīts: atskaņošana 0.21.3, „Analizēt” 0.43.0, publicēts; uzskaitē bija palicis „plānots”. Praktiski nav aprobēts |
 
 ## CF. Testa un publiskā vide
 
@@ -90,7 +90,7 @@ Kolonnas: U uzbūvēts, A automātiski pārbaudīts (imitācija), T testa vidē,
 | 04-02 | Sēriju vēsture ierīcē, grafiki, analīze, grupas, CSV eksports, bez limita (0.22.0–0.24.1) | publicēts | 0.22.0 | main | jā | jā | jā | – | jā | – | – |
 | 04-03 | Google pieslēgšanās klients tavā kontā | plānots | – | – | – | – | – | – | – | – | Tu izveidosi pēc visām pašreizējām izmaiņām, kad būs gatavs |
 | 04-04 | Pieslēgšanās ar Google un sinhronizācija ar Drive | plānots | – | – | – | – | – | – | – | – | – |
-| 04-05 | Progresa līkne, datu lejupielāde un dzēšana | plānots | – | – | – | – | – | – | – | – | – |
+| 04-05 | Progresa līkne, datu lejupielāde un dzēšana | uzbūvēts | 0.75.0 | r9jpnf | jā | jā | – | – | – | – | Līkne ar rekordu un nedēļas pēc kārtas; datu lejupielāde un dzēšana jau bija. Zarā, gaida tavu atļauju testa videi |
 | 04-06 | Vēsturi saglabāt Google kontā (arī dalībniekam) | plānots | – | – | – | – | – | – | – | – | – |
 
 ## 05. Vingrinājumi, dueļi, mērķi, projektors
@@ -145,7 +145,7 @@ Kolonnas: U uzbūvēts, A automātiski pārbaudīts (imitācija), T testa vidē,
 | 07-07 | Uztveršana 5.–48. stūru kodu komplektam | plānots | – | – | – | – | – | – | – | – | – |
 | 07-08 | Punkti pēc mērķa zonām | plānots | – | – | – | – | – | – | – | – | – |
 | 07-09 | Studio no loga atver tā loga iestatīšanu, no augšējā paneļa kopējo; vizualizācijas un skaidrojumi | plānots | – | – | – | – | – | – | – | – | – |
-| 07-10 | Ceļvedis lietotājam, līdzīgs RouteMaster. Apstiprināts: divos soļos pēc lielo izmaiņu apvienošanas; vispirms sākuma ekrāns un «Pirmā iepazīšanās», pēc tavas pārbaudes pārējais. Ikona izvēlnē, sadaļas ceļvedis no sadaļas, kopējais progress, ritināšana telefonā, jaunumu atzīme (sākotnēji: Ceļvedis lietotājam, līdzīgs RouteMaster (priekšlikums ar maketu, gaida apstiprinājumu)) | gaida aprobāciju | 0.74.0 | r9jpnf | jā | jā | jā | – | – | B-06 | – |
+| 07-10 | Ceļvedis lietotājam, līdzīgs RouteMaster. Apstiprināts: divos soļos pēc lielo izmaiņu apvienošanas; vispirms sākuma ekrāns un «Pirmā iepazīšanās», pēc tavas pārbaudes pārējais. Ikona izvēlnē, sadaļas ceļvedis no sadaļas, kopējais progress, ritināšana telefonā, jaunumu atzīme (sākotnēji: Ceļvedis lietotājam, līdzīgs RouteMaster (priekšlikums ar maketu, gaida apstiprinājumu)) | gaida aprobāciju | 0.74.0 | r9jpnf | jā | jā | jā | – | – | B-06, B-07, B-08, B-09 | – |
 | 07-11 | Studio ST01–ST16, 1. solis: scenāriju bibliotēka, priekšskatījums, imports un eksports (zars claude/project-thread-pm6k14, docs/uzdevumi/07_studio.md) | gaida aprobāciju | 0.71.0 | r9jpnf | jā | jā | jā | – | – | – | – |
 | 07-12 | Studio ST01–ST16 pārējie soļi: atvēršana nodarbībā, rezultātu sasaiste, profili, aprīkojums, Drive | plānots | – | – | – | – | – | – | – | – | – |
 
@@ -153,8 +153,8 @@ Kolonnas: U uzbūvēts, A automātiski pārbaudīts (imitācija), T testa vidē,
 
 | ID | Prasība | Statuss | Versija | Zars | U | A | T | Ap | P | Defekti | Turpmāk / piezīme |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 08-01 | Dienas izaicinājums | plānots | – | – | – | – | – | – | – | – | – |
-| 08-02 | Pamatkurss: drošība, stāja, satvēriens, tēmēšana, elpošana, mēlīte, sērija, ieskaite | plānots | – | – | – | – | – | – | – | – | Daļa apmācības satura jau ir 03. posmā |
+| 08-01 | Dienas izaicinājums | uzbūvēts | 0.76.0 | r9jpnf | jā | jā | – | – | – | – | Uzdevumu nosaka datums, sešu vingrinājumu saraksts; ieskaita dienas pirmo pilno sēriju. Zarā, gaida tavu atļauju testa videi |
+| 08-02 | Pamatkurss: drošība, stāja, satvēriens, tēmēšana, elpošana, mēlīte, sērija, ieskaite | uzbūvēts | 0.76.0 | r9jpnf | jā | jā | – | – | – | – | Astoņas nodarbības ar skaidrojumu, paškontroli un vingrinājumu; teksti ir melnraksts, sliekšņi izslēgti līdz 11. posmam. Zarā, gaida tavu atļauju testa videi |
 
 ## 09. Vadītāja vide
 
@@ -264,6 +264,16 @@ Katrs CHANGELOG ieraksts ar identifikatoru, no pirmās versijas. Ietver arī lab
 
 | ID | Versija | Ieraksts |
 |---|---|---|
+| V0.76.0-01 | 0.76.0 | „Dienas izaicinājums”: uzdevumu nosaka datums no saraksta ar sešiem vingrinājumiem. Dienā ieskaita pirmo pilno sēriju, nākamās ir treniņš. Lapā ir šodienas rezultāts, salīdzinājums ar iepriekšējo reizi tajā pašā uzdevumā un agrākie mēģinājumi. |
+| V0.76.0-02 | 0.76.0 | „Pamatkurss”: astoņas nodarbības (drošība, stāja, satvēriens, tēmēšana, elpošana, mēlīte, sērija, ieskaite) ar skaidrojumu, paškontroli un vingrinājumu. Nodarbības nav bloķētas; progress saglabājas šajā pārlūkā un ir redzams sākumā un sadaļā „Mans progress”. |
+| V0.76.0-03 | 0.76.0 | Nodarbību teksti ir melnraksts, līdz Jānis tos apstiprina. Vērtēšana ar punktu slieksni ir sagatavota, bet izslēgta līdz 11. posma fiziskajām pārbaudēm. |
+| V0.76.0-04 | 0.76.0 | Sākuma šūnām „Dienas izaicinājums” un „Pamatkurss” vairs nav žetona „Izstrādē”. |
+| V0.75.0-01 | 0.75.0 | „Mans progress”: viena vingrinājuma progresa līkne ar rekordu un pēdējo rezultātu. Punktu vingrinājumiem punkti, grupēšanai izkliede milimetros, „Ātrums” un „Uz signālu” laiks sekundēs. Vingrinājumu izvēlas filtrā; bez izvēles rāda pēdējo, kuram ir vismaz divas sērijas. |
+| V0.75.0-02 | 0.75.0 | Augšā sērijas un šāvieni šonedēļ un nedēļas pēc kārtas, kurās trenēts. |
+| V0.75.0-03 | 0.75.0 | Līknē ir tikai paša sērijas, ne dueļi un kopējie treniņi. Vingrinājumiem, kuru iznākums nav viens skaitlis, līknes nav, un to pasaka. |
+| V0.75.0-04 | 0.75.0 | Rēķina no jau saglabātajām sērijām; jaunus datus neglabā un nesūta. |
+| V0.75.0-05 | 0.75.0 | Studio: gatavie vingrinājumu un dueļu scenāriji der arī vadītāja nodarbībai (tā tie darbojas kopš 0.72.0). Duelim nodarbībā vajag vismaz divas pozīcijas, un Studio pasaka, ja scenārijam ir par maz mērķu. Agrāk saglabāto scenāriju režīms nemainās. |
+| V31.12.2026-01 | 31.12.2026 | Komentārs pie soļa un iesākts problēmas ziņojums saglabājas pats arī bez vērtējuma, ir redzams citā ierīcē un CONTROL sadaļā „Tavi komentāri”. Soli tas neapstiprina. |
 | V30.12.2026-01 | 30.12.2026 | Testa vides augšējā joslā slēdzis „Aprobācija”: atsevišķā pārlūka logā atveras panelis ar soļiem, rezultātu, komentāriem, attēliem, problēmu ziņošanu un progresu. Programma un publiskā vide nav mainīta. Apraksts: [aprobācijas režīms](../../docs/makets/aprobacijas-rezims/README.md). |
 | V0.74.0-01 | 0.74.0 | Ceļvedis pārbūvēts, lai darbotos interaktīvi: gredzens ap īsto pogu un maza kartīte, kas programmu neaizsedz; pogas spiež pats lietotājs, un ceļvedis iet līdzi. Slaidu logs ir aizstāts. |
 | V0.74.0-02 | 0.74.0 | 13 scenāriji visās 7 tēmās ar „Vadi mani” (telefonā bez vadītāja scenārijiem), lauks „Ko gribi izdarīt?”, „?” poga augšējā joslā, progress un iesāktais solis saglabājas šajā pārlūkā. |

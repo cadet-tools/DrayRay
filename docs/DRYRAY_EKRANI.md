@@ -97,7 +97,7 @@ tastatūra, fiziskas ierīces, drukāšana uz papīra vai reāls otrais monitors
 | S12 | Aprīkojums: auto un manuāli, web un IR, 1–4 kameras, nav atļaujas, nav kameras | `#/aprikojums` |
 | S13 | Drošība (apstiprinājumi) | `#/drosiba` |
 | S14 | Iestatījumi | `#/iestatijumi` |
-| S15 | Lapas „Izstrādē” | `#/izaicinajums`, `#/pamatkurss`, `#/duelis` |
+| S15 | Dienas izaicinājums un pamatkurss (kopš 0.76.0; līdz tam lapas „Izstrādē”), duelis | `#/izaicinajums`, `#/pamatkurss`, `#/duelis` |
 
 ## 3. Treniņš
 

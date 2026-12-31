@@ -22,7 +22,9 @@ import { initSideWidth } from './flow/sideWidth.js';
 import { cameraPicks } from './flow/cameraPick.js';
 import { postPicks } from './flow/posts.js';
 import { windowCams } from './flow/windowCams.js';
-import { Home, WIP_ROUTES, exerciseName } from './flow/home.js';
+import { Home, exerciseName } from './flow/home.js';
+import { dailyShort } from './challenge/view.js';
+import { courseShort } from './course/basic.js';
 import { SettingsPanel } from './panel.js';
 import { calibPrompt } from './flow/calibPrompt.js';
 import { loadSaved, save } from './storage.js';
@@ -34,7 +36,7 @@ import { Editor } from './edu/editor.js';
 import { EMAIL } from './content/info.js';
 import { APP_VERSION } from './version.js';
 import { PREP_ROUTES, currentRoute, initShell, isPage, markRoute, playIntro, renderNav, urlFor } from './shell/shell.js';
-import { renderPage } from './shell/pages.js';
+import { onStartTask, renderPage } from './shell/pages.js';
 import { initTour } from './tour/tour.js';
 import { initGuideButton } from './tour/view.js';
 import { onConnectChange, onPhoneCamera, openPhoneDialog, takeCode } from './flow/connect.js';
@@ -139,6 +141,7 @@ const panel = new SettingsPanel({
     state.exercise = byShots(n);
     menu.sync();
     if (!session) return;
+    soloTask = null; // cits šāvienu skaits vairs nav izaicinājums vai kursa vingrinājums
     if (session.setup.solo) { solo.exercise = exercise(state.exercise); solo.key = ''; showSoloTexts(); }
     const busy = session.isBusy;
     session.setShotCount(n);
@@ -178,7 +181,7 @@ function setAppbar() {
   const isHome = screen === 'setup' && (view === 'solo' || view === 'instructor');
   el('appbar').dataset.mode = isHome ? 'home' : 'page';
   const key = screen === 'info' ? `nav.${route === 'konts-privatums' ? 'kontsPrivatums' : route}`
-    : screen !== 'setup' ? null : WIP_ROUTES.includes(route) ? `wip.${route}Name` : TITLES[route];
+    : screen !== 'setup' ? null : TITLES[route];
   if (key) put(el('pageTitle'), key); else putRaw(el('pageTitle'), screen === 'setup' ? 'DRYRAY' : '');
   el('pageTitle').classList.toggle('sr-only', !key);
   // Darba ekrāniem ir savs virsraksts; tukšu neatstāj.
@@ -202,12 +205,11 @@ function viewFor(route) {
   if (route === 'vingrinajumi' || route === 'duelis') return 'exercises';
   if (route === 'nodarbiba' || route in PREP_ROUTES) return 'prep';
   if (route === 'iestatijumi') return 'settings';
-  if (WIP_ROUTES.includes(route)) return 'wip';
   return role();
 }
 
 function renderHome() {
-  home.render({ safetyDone: menu.safetyDone, role: screen === 'setup' && ['solo', 'instructor'].includes(document.body.dataset.view) ? role() : '' });
+  home.render({ safetyDone: menu.safetyDone, daily: dailyShort(), course: courseShort(), role: screen === 'setup' && ['solo', 'instructor'].includes(document.body.dataset.view) ? role() : '' });
 }
 
 // Sākumlapa, „Kas trenējas?” un sagatavošanas lapas pēc adreses.
@@ -231,7 +233,6 @@ function showSetup(route) {
     lastList = route;
     home.renderExercises(role() === 'instructor');
   }
-  if (view === 'wip') home.renderWip(route);
   if (view === 'prep') {
     const step = route === 'nodarbiba' ? history.state?.step || STEPS[0] : PREP_ROUTES[route];
     menu.open(step, route === 'nodarbiba');
@@ -307,7 +308,7 @@ async function pickExercise(ex, custom) {
 }
 
 // Posma 05 vingrinājumi un dueļi: izvēles, drošība, tad logi pie vienas kameras un sava norises josla.
-async function startDrill(drill) {
+async function startDrill(drill, assign = null) {
   if (launching) return;
   launching = true;
   audio.resume();
@@ -317,7 +318,7 @@ async function startDrill(drill) {
     saved.drills = { ...saved.drills, ...options, names: drill.duel ? options.names : saved.drills?.names };
     store();
     if (!(await showSafety({ ir: anyIrCamera(state.cameraProfile) }))) return;
-    await launch(false, drill.duel ? options.players : options.targets, { drill, options });
+    await launch(false, drill.duel ? options.players : options.targets, { drill, options }, assign);
   } finally { launching = false; }
 }
 
@@ -329,24 +330,40 @@ function lessonResult(shooter, shots) {
 }
 
 // Individuālais treniņš: vispirms drošība, tad starts. „Vēlreiz” to neatkārto.
-async function startSolo() {
+async function startSolo(assign = null) {
   if (launching) return;
   launching = true;
   audio.resume();
   try {
     if (!(await showSafety({ ir: anyIrCamera(state.cameraProfile) }))) return;
-    await launch(true);
+    await launch(true, 0, null, assign);
   } finally { launching = false; }
 }
 el('trainBtn').addEventListener('click', () => { audio.click(); startSolo(); });
-el('wipTrain').addEventListener('click', () => {
-  audio.click();
-  if (role() === 'instructor') go('nodarbiba'); else startSolo();
-});
+
+// Dienas izaicinājums vai pamatkursa vingrinājums: { ex, shots, route, back, tag(), done(record) }. Izvēlēto
+// vingrinājumu (state.exercise) nemaina; pēc tā atgriežas lapā, no kuras sākts.
+async function startTask(task) {
+  loadOpenCv(); // lapu var atvērt ar tiešu saiti, un tad mērķa atrašana vēl nav ielādēta
+  useRole('solo');
+  menu.sync();
+  const ex = exercise(task.ex);
+  if (ex.drill) await startDrill(drillById(ex.id), task); else await startSolo(task);
+}
+onStartTask(startTask);
+
+let soloTask = null; // izaicinājums vai kursa nodarbība, kuras dēļ sākts šis treniņš
+function showBack() {
+  const link = el('resultOther');
+  link.dataset.route = soloTask?.route || 'vingrinajumi';
+  link.href = `#/${link.dataset.route}`;
+  put(link, soloTask?.back || 'solo.another');
+  put(el('backLabel'), soloTask?.back || (role() === 'instructor' ? 'common.toStart' : 'solo.allExercises'));
+}
 
 function showSoloTexts() {
   const ex = solo.exercise;
-  const n = shotsFor(ex, state.shotCount);
+  const n = soloTask?.shots || shotsFor(ex, state.shotCount);
   putRaw(el('appTitle'), exerciseName(ex, n));
   put(el('soloTitle'), ex.scored ? 'solo.title' : 'solo.freeTitle', { n });
   put(el('soloAbout'), ex.scored ? 'solo.about' : 'solo.freeAbout');
@@ -360,7 +377,7 @@ const solo = new SoloView({
     // Logs, ko šajā skatā paslēpj, nedrīkst palikt pilnekrānā.
     const hidden = view === 'result' || (view === 'train' && el('app').dataset.feed === 'graphic');
     if (hidden && document.fullscreenElement?.classList.contains('shooter')) document.exitFullscreen().catch(() => {});
-    put(el('backLabel'), 'solo.allExercises');
+    showBack();
   }
 });
 watchGroup(() => session);
@@ -426,11 +443,12 @@ async function keepAwake() {
 function letSleep() { wakeLock?.release(); wakeLock = null; }
 
 // friends: individuālajā vidē „kopā ar draugiem” — tik daudz logu pie vienas kameras, bez nodarbības soļiem.
-async function launch(isSolo, friends = 0, task = null) {
+async function launch(isSolo, friends = 0, task = null, assign = null) {
   audio.resume();
   audio.click();
   const no = ++launchNo;
-  const ex = exercise(task ? task.drill.id : state.exercise);
+  const ex = exercise(task ? task.drill.id : assign?.ex || state.exercise);
+  soloTask = assign;
   drillView.close();
   // Vingrinājums vadītāja nodarbībā: tie paši logi un rinda, tikai norisi vada vingrinājums.
   if (!task && !isSolo && !friends && ex.drill) {
@@ -445,7 +463,7 @@ async function launch(isSolo, friends = 0, task = null) {
   } else {
     if (task) put(el('appTitle'), `ex.${ex.id}`);
     else putRaw(el('appTitle'), exerciseName(ex, friends ? shotsFor(ex, state.shotCount) : state.shotCount));
-    put(el('backLabel'), role() === 'instructor' ? 'common.toStart' : 'solo.allExercises');
+    showBack();
   }
   focusScreen('app');
   setStatus(el('appStatus'), 'status.starting');
@@ -459,7 +477,7 @@ async function launch(isSolo, friends = 0, task = null) {
 
   const { detectionMode, cameraProfile, names, deviceIds, cameraLabels } = state;
   const scored = ex.scored;
-  const shotCount = task ? Infinity : isSolo || friends ? shotsFor(ex, state.shotCount) : state.shotCount;
+  const shotCount = task ? Infinity : assign?.shots ? assign.shots : isSolo || friends ? shotsFor(ex, state.shotCount) : state.shotCount;
   const common = {
     deviceIds, cameraLabels, shotCount, detectionMode, cameraProfile, openPhone: RELAY_URL ? openPhoneDialog : null,
     onControl: (zone, sheet) => { if (session === current) controlAction(zone, sheet); },
@@ -469,13 +487,16 @@ async function launch(isSolo, friends = 0, task = null) {
       const lane = !isSolo && !friends && currentLesson() ? loadQueue()?.lanes[shooter.index - 1] : null;
       if (lane?.stage === 'ready' && shooter.name === laneNames()[shooter.index - 1]) queueActions.seriesDone(lane.id);
       shooter.distance = state.distance || null;
-      const kept = scored && shooter.shots.length ? addResult({ exercise: ex.id, participant: isSolo ? 0 : shooter.index, group: !isSolo, distance: shooter.distance, shots: shooter.shots,
+      // Izaicinājumu un kursa sēriju ieskaita tikai pilnu.
+      const whole = isSolo && soloTask === assign && assign && shooter.shots.length >= shotCount ? assign : null;
+      const kept = scored && shooter.shots.length ? addResult({ exercise: ex.id, participant: isSolo ? 0 : shooter.index, group: !isSolo, distance: shooter.distance, shots: shooter.shots, task: whole?.tag() || '',
         scenarioId: current.setup.scenarioId, scenarioRev: current.setup.scenarioRev,
         set: isSolo ? '' : current.setId,
         // Logā var jau būt nākamais dalībnieks (names): rezultāts pieder tam, kas šāva.
         ...(isSolo || friends ? {} : { name: shooter.name || '', groupName: state.groupName || '' }) }) : null;
       shooter.resultId = kept?.eventId || null;
       if (kept?.unsaved) toast('toast.historyFull', 'warn');
+      whole?.done(kept);
       if (scored && !isSolo && shooter.shots.length) recordSeries(shooter.index, shooter.name, shooter.shots);
     },
     // Vadītājs labojis beigtu sēriju: tāpat jālabo vēsture un rezultātu ekrāns.
@@ -510,7 +531,7 @@ async function launch(isSolo, friends = 0, task = null) {
     if (session !== current) return;
     renderCameraPicks();
     renderPosts();
-    if (task) drillView.open({ ...task, session: current, history: { distance: () => state.distance || null } });
+    if (task) drillView.open({ ...task, session: current, history: { distance: () => state.distance || null }, task: assign });
   } catch (e) {
     console.error(e);
     if (session === current) setStatus(el('appStatus'), 'status.error', 'bad', { msg: e.message || e });
@@ -679,7 +700,7 @@ el('eduBackBtn').addEventListener('click', async () => {
 
 el('backBtn').addEventListener('click', () => {
   audio.click();
-  go(role() === 'instructor' ? '' : 'vingrinajumi'); // individuāli: uz nākamo uzdevumu, nevis sākumu
+  go(soloTask ? soloTask.route : role() === 'instructor' ? '' : 'vingrinajumi'); // individuāli: uz nākamo uzdevumu, nevis sākumu
 });
 
 const WORK = {
@@ -840,7 +861,7 @@ onConnectChange(() => { if (screen === 'info' && currentRoute() === 'savienot') 
 const joining = location.hash.startsWith('#/savienot/p/') || location.hash === '#/kods';
 takeCode();
 const fromStart = ['', 'kas'].includes(currentRoute());
-history.replaceState(history.state?.step ? history.state : null, '', location.href);
+history.replaceState(history.state?.step || Number.isInteger(history.state?.lesson) ? history.state : null, '', location.href);
 render(!fromStart);
 if (fromStart || joining) playIntro(() => { if (fromStart) focusScreen('setup'); });
 else el('intro').remove();

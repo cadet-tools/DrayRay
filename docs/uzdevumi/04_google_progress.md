@@ -12,3 +12,5 @@
 Divas pārlūka vides rāda vienādu progresu; bez interneta treniņš strādā. Ar imitētu Google pārbaudīto nosauc PR. Jānim: Google Cloud projekta instrukcija.
 
 **Izdarīts agrāk (0.22.0, Jāņa lēmums 2026-12-24):** 3. punkta vietējā glabāšana un 5. punkta vēsture un labākie rezultāti no īstiem datiem šajā ierīcē. Atlikusi pieslēgšanās, sinhronizācija, progresa līkne (makets 13) un datu lejupielāde.
+
+**0.75.0 (31.12.2026., zarā, nav testa vidē):** progresa līkne un nedēļas pēc kārtas (`app/src/flow/progress.js`, tests `progress.cjs`). Datu lejupielāde un dzēšana jau bija (`#/konts-privatums`, CSV sadaļā „Mans progress”). Maketa lodziņš „Kursā pabeigts” ir kopš 0.76.0. Līknes nav vingrinājumiem, kuru iznākums atkarīgs no kļūdām vai secības: sērijas ieraksts to neglabā. Atlikusi tikai pieslēgšanās un sinhronizācija; tām vajag Jāņa Google OAuth klientu.

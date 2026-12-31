@@ -1,17 +1,18 @@
 # Zaru karte (31.12.2026., pēc konsolidācijas)
 
-GitHub `cadet-tools/DrayRay` ir **60 zari** (57 pirmajā auditā, `…2y0p9r`, `…fyarxz` un `…q7vp8g`), tagu nav. **Visa gatavā funkcionalitāte ir vienā versijā `…r9jpnf`; [rezultāts](#konsolidācija-k-20-rezultāts-31122026)**. `…` nozīmē `claude/project-thread-`. Tabula ir momentuzņēmums; pirms rīkojies, pārbaudi ar `git fetch --all`.
+GitHub `cadet-tools/DrayRay` ir **61 zars** (57 pirmajā auditā, `…2y0p9r`, `…fyarxz`, `…q7vp8g` un `…wquo68`), tagu nav. **Visa gatavā funkcionalitāte ir vienā versijā `…r9jpnf`; [rezultāts](#konsolidācija-k-20-rezultāts-31122026)**. `…` nozīmē `claude/project-thread-`. Tabula ir momentuzņēmums; pirms rīkojies, pārbaudi ar `git fetch --all`.
 
 - „Commit ir zara vēsturē” **nepierāda**, ka iespēja pašreizējā versijā darbojas; to rāda [aprobācijas plāns](APROBACIJAS_PLANS.md) un testi.
 - Zarus nedzēš un neapvieno skaita mazināšanai.
 - PR 31 ir apvienots (28.12.). Atvērtie PR: [zemāk](#atvērtie-pr-pārskatīti-3012-a18).
-- **Pēc veida:** 5 aktīvi, 0 gaida integrāciju, 1 nepabeigts, 41 jau integrēts, 2 vēsturiski vai aizstāti, 11 atjaunošanas punkti. To pašu dalījumu, integrācijas secību un šķēršļus rāda CONTROL „Paralēlie darbi” (`branches[]`, `integration`).
+- **Pēc veida:** 6 aktīvi, 0 gaida integrāciju, 1 nepabeigts, 41 jau integrēts, 2 vēsturiski vai aizstāti, 11 atjaunošanas punkti. To pašu dalījumu, integrācijas secību un šķēršļus rāda CONTROL „Paralēlie darbi” (`branches[]`, `integration`).
 - **Unikāls darbs ārpus testa zara:** `…mwjxn4-03f` (bezsaiste) un jaunākie dokumentu un datu commit (`…bpo023`, `…v2vjrk`, `…q7vp8g`); atcelti vai aizstāti: `…mwjxn4-041`, `codex/v0461-testi`. `…mwjxn4-030` un `…03e` ir gan `main`, gan testa zara vēsturē (iepriekš kļūdaini rakstīts, ka nav: pārbaude bija nepilnā klonā).
 - **Pirms skaiti commit vai meklē „vēsturē”, izpildi `git fetch --unshallow`.** Mākoņa sesijas klons var būt nepilns, un tad atbildes ir nepareizas.
 - Iepriekšējā auditā (57 zari: 45 testa zara vēsturē, 2 identiski, 1 jaunāks, 9 atšķirīgi) skaitļi kopš tā mainījušies ar nodošanas commit.
 
 | Zars | Pēdējais commit | Uzdevums | PR | Vēsturē | Stāvoklis un kāpēc saglabāt |
 |---|---|---|---|---|---|
+| `…wquo68` | `git log -1` 12-31 | 13 posmu plāna turpināšana paralēli aprobācijai: 0.75.0 progresa līkne (04-05), 0.76.0 izaicinājums un pamatkurss (08-01, 08-02), 0.77.0 PDF pārskats (09-03) | – | nē | **aktīvs**; sākts no `r9jpnf` un `bpo023`; ar Jāņa atļauju atgriež `r9jpnf` |
 | `…q7vp8g` | `git log -1` 12-30 | aprobācijas paneļa pārbaude tiešsaistē | – | nē | **aktīvs**; līdz šim tikai dokumenti, tie ir `bpo023` |
 | `…fyarxz` | `3a976c2` 12-30 | integrētais aprobācijas režīms P16–P25 | 34 | testa zarā | kods iekļauts testa zarā un izvietots testa vidē (K-19) |
 | `…2y0p9r` | darba zars; `git log -1` | P14 pārbaude un audits A01–A09 | – | testa zarā | darba zars; saturs iekļauts `bpo023` |
