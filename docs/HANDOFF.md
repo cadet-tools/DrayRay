@@ -17,7 +17,7 @@ Lapa ir projekta vadības centrs: paralēlie darbi, rinda uz testa vidi, aprobā
 | `main` un publiskā vide | 0.49.3: 0.49.2 funkcijas ar īstu kameru (Jānis 28.12.) |
 | Testa vide | **0.81.0**, zars `claude/project-thread-r9jpnf` commit `ca97540`, izvietota 31.12. 06:48 un pārbaudīta dzīvajā adresē (būve `5633b9e`), [PR 34](https://github.com/cadet-tools/DrayRay/pull/34) (melnraksts), gaida Jāņa aprobāciju. Kopīgā versija ar Jāņa vārdu „es gaidu ar visiem labojkumiem versiju” (31.12.): pilns rezultāts pēc katra vingrinājuma (B-10), vadības lapas pogas, lodziņš, uzraksti un atskaite (B-11), katram vingrinājumam savs mērķis (B-12), kameras un mērķa brīdinājumu kartītes, redzami rokturi (06-23), balss komandas un klausīšanās (K-10). Pilnais komplekts uz `ca97540`: 167 no 167 grupām, 3113 pārbaudes ar imitāciju ([darbs](https://github.com/cadet-tools/DrayRay/actions/runs/52899544208)); izvietošana aktīvas 0.77.0 aprobācijas laikā ar Jāņa vārdu „maini versiju”. Iepriekšējā: 0.77.0, commit `b6ce0a1` |
 | Aprobācijas soļi par jauno | AP-134 līdz AP-149; jāatkārto AP-54, AP-125, AP-128 un AP-139. Pamatkursa teksti ir melnraksts (CONTROL L24) |
-| Gaida Jāņa vārdu testa videi | 0.81.1, zars `claude/project-thread-zsey8e` commit `1796a6b`: brīdinājumu kartīšu precizējumi; pilnais komplekts nav laists |
+| Gaida Jāņa vārdu testa videi | 0.81.1, kopējais zars `claude/project-thread-wquo68`; NAV izvietota. Saturs un nākamais solis: [turpināt no šejienes](#0811-turpināt-no-šejienes-3112-0747) |
 | Nākamie plāna darbi | zars `claude/project-thread-wquo68`: [secība](DRYRAY_PLANS.md#paralēlā-izstrāde-kopš-31122026) |
 | Studio | scenāriju bibliotēka (ST 1. solis) ir testa vidē kopš 0.71.0 |
 | Aprobācijas režīms | P16–P25 integrētais aprobācijas režīms (CONTROL K-19), zars `claude/project-thread-fyarxz`; [makets](makets/aprobacijas-rezims/README.md); **testa vidē kopš 31.12.**; gaida īpašnieka praktisko pārbaudi (AP-133). Zaru konsolidācija (K-20) pabeigta 31.12.: [rezultāts](nodosana/ZARI.md#konsolidācija-k-20-rezultāts-31122026) |
@@ -28,6 +28,21 @@ Lapa ir projekta vadības centrs: paralēlie darbi, rinda uz testa vidi, aprobā
 | Atjaunošanas punkti | [SAKT_SEIT 8.](SAKT_SEIT.md#8-iepriekšējas-versijas-atjaunošana) |
 
 Versijas testa vidē nonāk secīgi vienā zarā; pirms push uz PR 34 saskaņo ar citiem aktīvajiem darbiem (CONTROL „Paralēlie darbi”). Visi zari un PR: [plāns](DRYRAY_PLANS.md#zari-un-pr). Noteikumi: [AGENTS.md](../AGENTS.md).
+
+## 0.81.1: turpināt no šejienes (31.12. 07:47)
+
+Testa vidē ir **0.81.0** (`ca97540`), publiski 0.49.3. Nākamā versija **0.81.1 nav izvietota un nav pabeigta**.
+
+| Daļa | Zars, commit | Stāvoklis |
+|---|---|---|
+| Robežas līnija visā augstumā (06-23), precīzākas brīdinājumu kartītes | `claude/project-thread-wquo68` `941c017` | apvienots; pilnais komplekts 169/169 grupas (imitācija) |
+| „Nav īstais mērķis” ar lodziņu „Atrasts/Vajag”; pilns zīmējums visiem personas mērķiem; attēla pogas virs attēla | `claude/project-thread-zsey8e` `04e3f88` | apvienots wquo68 `6f7615d`; izturētas skartās grupas, pilnais komplekts nav laists |
+| Vadības lapa visos vingrinājumos, lodziņš līdz malai (06-25) | `claude/project-thread-umzq6v` `88689ef` | apvienots wquo68; tāpat |
+| Pazudis mērķis: rāda visu attēlu un meklē citu; mērķa maiņa sērijas laikā | `claude/project-thread-tdnnrq` `e7d125b` | **nav apvienots un nav pabeigts**; konflikts `app/src/shooter.js` ar zsey8e `04e3f88` |
+
+**Atvērts:** B-13, rokas aizsardzība vadības lapai ar īstu kameru nedarbojas līdz galam; Jānis lēma atstāt un testēt vēl.
+
+**Nākamie soļi:** (1) sagaidīt vai pabeigt `tdnnrq` un apvienot to `wquo68`; (2) pilnais komplekts (`cd tests/audits && node visi.cjs`, ap 30 min) un ekrānu apskate datorā un telefona izmērā; vizuālajām atsaucēm viena dalībnieka skats mainās ar Jāņa vārdu; (3) CONTROL uzskaitē AP soļi no AP-150; (4) **vienreiz** prasīt Jāņa vārdu testa videi; (5) `wquo68` iesūtīt `claude/project-thread-r9jpnf` bez `[skip ci]` (PR 34) un pārbaudīt dzīvajā adresē. Aktīvas aprobācijas aizsardzību neapiet: Jāņa atļauja bija tikai 0.81.0.
 
 ## Tveršanas un vadības lapu pavediens: nodošana 30.12.2026.
 
@@ -61,6 +76,13 @@ Zars `claude/project-thread-9p6pwo`. Nesaglabātu darbu nav.
 ## Vēsture
 
 Agrākā nodošana (Codex audits, 0.45.0–0.49.2) ir [arhīvā](arhivs/HANDOFF_vesture_lidz_0.49.md). Versijas: [CHANGELOG](../CHANGELOG.md).
+
+## Aprobācijas solis brīdinājumu kartītēm (0.81.1, zars `zsey8e`)
+
+LV: Treniņā pa vienam: (1) atvieno kameru, (2) aizsedz objektīvu ar roku, (3) pavērs kameru pret tukšu, gaišu sienu, (4) izslēdz gaismu, (5) noliec cita numura lapu, (6) noliec divas lapas ar vienu numuru, (7) atver „Atmiņu” un noliec gredzenu lapu, tad aizsedz tai divus stūrus, (8) noliec pareizo lapu un pirms sākuma aizsedz divus stūrus, (9) „Precizitātē 5” izvēlies vienai personai mērķus 1 un 2, sāc sēriju un pēc kārtas noņem katru lapu. Dažu sekunžu laikā kameras attēla vietā vai uz tā parādās tieši šīs situācijas kartīte un pēc novēršanas pazūd. 7. punktā abas reizes ir „Nav īstais mērķis” ar atrasto un vajadzīgo lapu, figūru uz lapas nav un sākt nevar; 8. punktā „Mērķis ir aizsegts”; 9. punktā abiem mērķiem ir krāsojums, „AUGŠA” un kodi, un kartīte nosauc noņemtā mērķa numuru. Ar divām kamerām kartīte ir tikai tās kameras attēlā, kurai ir traucējums.
+EN: In training, one at a time: (1) unplug the camera, (2) cover the lens with your hand, (3) point the camera at an empty light wall, (4) turn off the light, (5) put up a sheet with another number, (6) put up two sheets with the same number, (7) open Memory and put up the ring sheet, then cover two of its corners, (8) put up the right sheet and cover two corners before starting, (9) in Precision 5 choose targets 1 and 2 for one person, start and take each sheet away in turn. Within a few seconds the card for exactly that situation appears in or over the camera picture and disappears once fixed. In 7 both times it says “Wrong target” with the found and needed sheet, no shapes are drawn and you cannot start; in 8 it says “Target is covered”; in 9 both targets have the tint, “TOP” and the codes, and the card names the number of the removed target. With two cameras, the card is only in the picture of the camera that has the problem.
+
+Automātiski pārbaudīts tikai ar imitētu kameru: `bridinajumi.cjs` grupas kartites, nepareizs, vairaki, atskirt, kameras.
 
 ## Aprobācijas solis vadības lapai (0.81.0)
 
