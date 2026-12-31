@@ -2,7 +2,7 @@
 
 Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-31T01:02:36Z.
 
-Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.74.0 (interaktīvs ceļvedis un aprobācijas panelis atsevišķā logā; gaida tavu pārbaudi). Izvietošanā: nekas.
+Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.74.1 (ceļveža labojumi pēc taviem komentāriem; gaida tavu pārbaudi). Izvietošanā: nekas.
 
 ## Progress pēc prasību skaita
 
@@ -85,8 +85,24 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 
 ## Gaida Jāņa pārbaudi
 
-- Aprobē testa versiju 0.74.0 testa vidē ar slēdzi „Aprobācija”: 126 pārbaudes soļi, 4 apstiprināti, 6 gaida labojumu, 116 vēl nav pārbaudīti
+- Aprobē testa versiju 0.74.1 testa vidē ar slēdzi „Aprobācija”: 129 pārbaudes soļi
 - Fiziskie testi: notiek; vēl jāpārbauda ar global shutter kameru un IR lāzeru (arī projektors).
+
+## Aprobācija 0.74.1 (izvietota 2026-12-31T02:00:00Z)
+
+- Iekļauts: Ceļveža labojumi pēc taviem komentāriem: drošības lauki, dalībnieku iestatījumi, kartīšu robi
+- Atkārtotās pārbaudes: B-07, B-08, B-09; pārējos 0.74.0 punktus pārbaudi šajā versijā
+- Kā pārbaudīt: Atver testa vidi, pārlādē, pārliecinies par versiju 0.74.1. Automātiski pārbaudīts tikai ar imitāciju.
+- Jāņa gala apstiprinājums: nav
+- Aprobācijas tabula: nav
+- Ceļvedis neizlaiž drošības laukus · Nav pārbaudīts
+- Ceļvedis izskaidro dalībnieku iestatījumus · Nav pārbaudīts
+- Ceļveža kartītes ir bez tukšiem robiem · Nav pārbaudīts
+- „?” augšā atver ceļvedi jebkurā sadaļā · Nav pārbaudīts
+- „Vadi mani” apliek gredzenu īstajai pogai un pēc nospiešanas rāda nākamo · Nav pārbaudīts
+- Kartīte neaizsedz spiežamo pogu ne datorā, ne telefonā · Nav pārbaudīts
+- Teksti ir saprotami latviski un angliski · Nav pārbaudīts
+- Prasības: 07-10
 
 ## Aprobācija 0.74.0 (izvietota 2026-12-29T20:57:13Z)
 
@@ -616,13 +632,13 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 - B-04 · Automātiskā telefona šāvienu skaita pārbaude ir nestabila · «telefons.cjs reizēm saskaita 10 šāvienus citādi» (Izstrādes pieraksts) · konstatēta 2026-12-28 0.52.0 · prioritāte zema · Claude · Plānots · aprobācija: Nav attiecināms · https://github.com/cadet-tools/DrayRay/actions/runs/52302195228
 - B-05 · 0.65.0: atskaite un lauka paplašināšanās nesākas, kad mērķis nav redzams · «Tā tam jādarbojas tagat tā nav» (Tavi vārdi) · konstatēta 2026-12-29 0.65.0 · prioritāte nav noteikta · Claude · Gaida Jāņa aprobāciju · labota 0.66.1 · aprobācija: Nav pārbaudīts · https://dryray-control.cadet-latvia.workers.dev/#defekti
 - B-06 · 0.73.0 ceļvedis: slaidu loģika nav interaktīva · «Noraidīta slaidu loģika: nav interaktīvs, vajag kā RouteMaster» (Tavs vērtējums (nodots no ceļveža pavediena)) · konstatēta 2026-12-29 0.73.0 · prioritāte nav noteikta · Claude · Gaida Jāņa aprobāciju · labota 0.74.0 · aprobācija: Nav pārbaudīts · https://dryray-control.cadet-latvia.workers.dev/#defekti
-- B-07 · Ceļvedis: drošības solis pāriet tālāk, pirms atzīmēti visi drošības lauki · «pie drošības parādās popup to celvedis skaidro bet uzreiz piedāvā iet pie da;lībniekiem un izlaiš ka vajag atzīmēt drošības laukus» (Tavi vārdi (aprobācijas panelis, AP-76)) · konstatēta 2026-12-31 0.74.0 · prioritāte nav noteikta · Claude · Plānots · aprobācija: Nedarbojas · https://dryray-control.cadet-latvia.workers.dev/#defekti
-- B-08 · Ceļvedis: solī „Dalībnieki” nav izskaidroti iestatījumi · «pie daslībnieki celvedis nepaskaidro iestatījumus un uzreiz saka nospiest pogu "uz treniņu"» (Tavi vārdi (aprobācijas panelis, AP-76)) · konstatēta 2026-12-31 0.74.0 · prioritāte nav noteikta · Claude · Plānots · aprobācija: Nedarbojas · https://dryray-control.cadet-latvia.workers.dev/#defekti
-- B-09 · Ceļveža sadaļa: starp kartītēm ir tukši robi · «viss celvedis sadala ir ar robiem tukšumiem» (Tavi vārdi (aprobācijas panelis, AP-76)) · konstatēta 2026-12-31 0.74.0 · prioritāte nav noteikta · Claude · Plānots · aprobācija: Nedarbojas · https://dryray-control.cadet-latvia.workers.dev/#defekti
+- B-07 · Ceļvedis: drošības solis pāriet tālāk, pirms atzīmēti visi drošības lauki · «pie drošības parādās popup to celvedis skaidro bet uzreiz piedāvā iet pie da;lībniekiem un izlaiš ka vajag atzīmēt drošības laukus» (Tavi vārdi (aprobācijas panelis, AP-76)) · konstatēta 2026-12-31 0.74.0 · prioritāte nav noteikta · Claude · Gaida Jāņa aprobāciju · labota 0.74.1 · aprobācija: Nav pārbaudīts · https://dryray-control.cadet-latvia.workers.dev/#defekti
+- B-08 · Ceļvedis: solī „Dalībnieki” nav izskaidroti iestatījumi · «pie daslībnieki celvedis nepaskaidro iestatījumus un uzreiz saka nospiest pogu "uz treniņu"» (Tavi vārdi (aprobācijas panelis, AP-76)) · konstatēta 2026-12-31 0.74.0 · prioritāte nav noteikta · Claude · Gaida Jāņa aprobāciju · labota 0.74.1 · aprobācija: Nav pārbaudīts · https://dryray-control.cadet-latvia.workers.dev/#defekti
+- B-09 · Ceļveža sadaļa: starp kartītēm ir tukši robi · «viss celvedis sadala ir ar robiem tukšumiem» (Tavi vārdi (aprobācijas panelis, AP-76)) · konstatēta 2026-12-31 0.74.0 · prioritāte nav noteikta · Claude · Gaida Jāņa aprobāciju · labota 0.74.1 · aprobācija: Nav pārbaudīts · https://dryray-control.cadet-latvia.workers.dev/#defekti
 
 ## Tagad notiek
 
-- 0.74.0 ir testa vidē un gaida tavu pārbaudi.
+- 0.74.1 ir testa vidē un gaida tavu pārbaudi.
 
 ## Nākamais
 
@@ -849,6 +865,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 
 ## Versiju vēsture
 
+- 0.74.1 · 2026-12-31 · Ceļveža labojumi: drošības lauki, dalībnieku iestatījumi, kartītes bez robiem · Claude · https://github.com/cadet-tools/DrayRay/pull/34 · pārbaudes: GitHub pilnais komplekts vēl darbojas · Testa vidē · aprobācija: Nav pārbaudīts · nav publicēta
 - 0.74.0 · 2026-12-29 · Ceļvedis pārstrādāts interaktīvs, kā RouteMaster · Claude · commit f9d6d6f · https://github.com/cadet-tools/DrayRay/pull/34 · pārbaudes: GitHub pilnais komplekts izturēts otrajā mēģinājumā (imitācija) · Testa vidē · aprobācija: Nav pārbaudīts · nav publicēta
 - 0.73.0 · 2026-12-29 · Ceļvedis, 1. solis: sākuma ekrāns un «Pirmā iepazīšanās» · Claude · commit b0039fe · https://github.com/cadet-tools/DrayRay/pull/34 · pārbaudes: GitHub pilnais komplekts izturēts (imitācija) · Testa vidē · aprobācija: Ceļveža slaidu loģiku noraidīji (29.12.) · nav publicēta
 - 0.72.0 · 2026-12-29 · Vingrinājumi, dueļi un spēles vadītāja nodarbībā · Claude · commit 693b257 · https://github.com/cadet-tools/DrayRay/pull/34 · pārbaudes: GitHub pilnais komplekts izturēts (imitācija) · Testa vidē · aprobācija: Nav pārbaudīts · nav publicēta
@@ -1057,6 +1074,7 @@ Pašlaik nekas.
 
 ## Kas noticis
 
+- 2026-12-31: 0.74.1: ceļveža labojumi pēc taviem komentāriem (B-07, B-08, B-09) testa vidē
 - 2026-12-31: 0.76.0 dienas izaicinājums (08-01) un pamatkurss (08-02) uzbūvēti zarā un pārbaudīti ar imitāciju; gaida atļauju testa videi, nodarbību teksti gaida apstiprinājumu
 - 2026-12-31: Studio: gatavie vingrinājumu un dueļu scenāriji der arī vadītāja nodarbībai (0.75.0 zarā, gaida atļauju testa videi)
 - 2026-12-31: 0.75.0 progresa līkne (04-05) uzbūvēta zarā un pārbaudīta ar imitāciju; gaida atļauju testa videi

@@ -81,6 +81,9 @@ function find(step) {
   return null;
 }
 
+// Cik obligāto lauku vēl nav atzīmēts (solis `all`).
+const left = (q) => (q?.act === 'all' ? document.querySelectorAll(`${q.all} input:not(:checked)`).length : 0);
+
 // Lietotājs nospieda vai mainīja: ja tas ir šis vai kāds no nākamajiem soļiem, iet tālāk.
 function acted(event, kind) {
   const x = scenario();
@@ -88,6 +91,13 @@ function acted(event, kind) {
   const steps = stepsOf(x);
   for (let i = tour.step; i < Math.min(steps.length, tour.step + LOOK); i++) {
     const q = steps[i];
+    if (q.act === 'all') {
+      const mine = event.type === 'change' && event.target.closest(q.all);
+      if (mine) { tour.step = left(q) ? i : i + 1; save(); fresh(); return; }
+      // Neatzīmētus obligātos laukus nepārlec.
+      if (left(q)) return;
+      continue;
+    }
     if (q.act !== kind) continue;
     const e = find(q);
     if (e && (e.contains(event.target) || e.control === event.target)) {
@@ -117,7 +127,7 @@ function tick() {
   const here = q && (q.at === '*' || q.at === currentRoute());
   mark = here ? find(q) : null;
   const mode = !q ? 'end' : mark ? (mark.disabled ? 'off' : 'ok') : Date.now() - since < PATIENCE ? 'wait' : !here ? 'away' : modal() ? 'dialog' : 'lost';
-  const key = [tour.id, tour.step, mode, getLang(), !!tour.hide].join();
+  const key = [tour.id, tour.step, mode, getLang(), !!tour.hide, left(q)].join();
   if (key !== was) { was = key; card(x, q, mode); }
   if (mark && !tour.hide && shown !== mark) {
     shown = mark;
@@ -156,10 +166,11 @@ function card(x, q, mode) {
         button('tour.other', () => { endTour(); go('celvedis'); }, '', 'other'), button('tour.finish', endTour, 'go', 'finish')));
     return;
   }
-  const press = q.act === 'click';
-  const note = mode === 'away' ? t('tour.away') : mode === 'dialog' ? t('tour.dialog') : mode === 'lost' ? (q.miss ? pick(q.miss) : t('tour.lost'))
+  const press = q.act === 'click', todo = left(q);
+  const note = q.act === 'all' ? (todo ? t('tour.left', { n: todo }) : t('tour.allDone')) : mode === 'away' ? t('tour.away') : mode === 'dialog' ? t('tour.dialog') : mode === 'lost' ? (q.miss ? pick(q.miss) : t('tour.lost'))
     : mode === 'off' ? t('tour.off') : mode === 'ok' && press ? t('tour.press') : mode === 'ok' && q.act === 'fill' ? t('tour.change') : '';
   const next = button(press && mode !== 'lost' && mode !== 'dialog' ? 'tour.skip' : 'tour.next', () => setStep(tour.step + 1), press ? '' : 'go', 'next');
+  next.disabled = todo > 0;
   box.replaceChildren(head, bar, h('p', { class: 'tour-do', role: 'status' }, pick(q.do)), h('p', {}, pick(q.why)),
     ...(note ? [h('p', { class: 'tour-note' }, note)] : []),
     h('div', { class: 'tour-actions' }, back, next, ...(mode === 'away' ? [button('tour.openPage', () => { fresh(); go(q.at); }, 'go', 'open')] : [])));

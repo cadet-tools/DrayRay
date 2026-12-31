@@ -466,6 +466,8 @@ const TEXTS = {
   'tour.ready': ['Gatavs!', 'Done!'],
   'tour.press': ['Nospied izcelto.', 'Press the highlighted button.'],
   'tour.change': ['Izvēlies izceltajā vietā.', 'Make your choice in the highlighted place.'],
+  'tour.left': ['Vēl jāatzīmē: {n}', 'Still to tick: {n}'],
+  'tour.allDone': ['Visi lauki atzīmēti.', 'All boxes are ticked.'],
   'tour.away': ['Šis solis ir citā lapā.', 'This step is on another page.'],
   'tour.dialog': ['Vispirms pabeidz vai aizver atvērto logu.', 'First finish or close the open window.'],
   'tour.lost': ['Šajā lapā to vēl neredzu. Spied „Tālāk” vai „Atpakaļ”.', 'I cannot see it here yet. Press “Next” or “Back”.'],

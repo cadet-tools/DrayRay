@@ -10,7 +10,8 @@ const site = `http://127.0.0.1:${port}`, dir = fs.mkdtempSync(path.join(os.tmpdi
 let fails = 0;
 const ok = (c, what) => { console.log(`${c ? 'OK  ' : 'KĻŪDA'} rezims | ${what}`); if (!c) fails++; };
 const mock = async (body) => (await fetch(`${site}/_imit`, { method: 'POST', body: JSON.stringify(body || {}) })).json();
-const doc = async (v = '0.74.0') => (await mock()).files[`aprobacija/${v}.json`];
+const VER = /APP_VERSION = '([^']+)'/.exec(require('fs').readFileSync(`${__dirname}/../../app/src/version.js`, 'utf8'))[1];
+const doc = async (v = VER) => (await mock()).files[`aprobacija/${v}.json`];
 const bugs = async () => Object.values((await mock()).files['aprobacija/defekti.json']?.bugs || {});
 const until = async (f, what, ms = 15000) => { const end = Date.now() + ms; for (;;) { const r = await f(); if (r) return r; if (Date.now() > end) { ok(false, `nesagaidīju: ${what}`); return null; } await new Promise((r2) => setTimeout(r2, 150)); } };
 
@@ -86,7 +87,7 @@ const TESTS = {
     await p.waitForSelector('.ap-pics img'); await p.check('#apBlocks'); await p.click('[data-act=repSave]');
     await p.click('[data-act=repGo]'); await saved(p);
     const r = (await bugs()).find((x) => x.title === 'Teksts par sīku');
-    ok(r && r.images.length === 1 && r.blocks && r.ver === '0.74.0' && r.check === 'AP-79' && r.section && r.dev, 'ziņotajai problēmai ir attēls, versija, solis, sadaļa un ierīce');
+    ok(r && r.images.length === 1 && r.blocks && r.ver === VER && r.check === 'AP-79' && r.section && r.dev, 'ziņotajai problēmai ir attēls, versija, solis, sadaļa un ierīce');
     ok((await doc()).checks['AP-79'].result === 'blocked', 'bloķēts solis atzīmēts');
     // Sadaļa seko programmai.
     await p.click('[data-v=here]'); await p.app.evaluate(() => { location.hash = '#/studio'; });
@@ -126,7 +127,7 @@ const TESTS = {
     await until(async () => (await doc())?.tech?.['AP-76']?.state === 'pass', 'tehniskais rezultāts saglabāts bez pogas');
     ok(!(await doc()).checks?.['AP-76'], 'tehniski konstatētais nav īpašnieka apstiprinājums');
     ok((await p.locator('.ap-tech').textContent()).includes('Vajag tavu vērtējumu') && await p.locator('.ap-state').first().textContent() === 'Nav pārbaudīts', 'panelis prasa īpašnieka vērtējumu');
-    await p.click('[data-v=all]'); ok(/1\/126\s*Tehniski/.test(await p.locator('.ap-sum').textContent()) && /4\/126\s*Aprob/.test(await p.locator('.ap-sum').textContent()), 'progress: tehniski 1, apstiprināti joprojām 4');
+    await p.click('[data-v=all]'); ok(/1\/\d+\s*Tehniski/.test(await p.locator('.ap-sum').textContent()) && /4\/\d+\s*Aprob/.test(await p.locator('.ap-sum').textContent()), 'progress: tehniski 1, apstiprināti joprojām 4');
     await a.evaluate(() => document.querySelector('#guideDlg').close());
     // Panelis pasaka programmai, kuru sadaļu atvērt.
     await p.click('[data-act=module][data-id=studio]').catch(() => {}); await p.waitForSelector('.ap-acts');
@@ -216,7 +217,7 @@ const TESTS = {
     const p = await enter(await page(b)), f = p.app;
     await f.evaluate(() => { for (let i = 0; i < 3; i++) setTimeout(() => { throw new Error('Pārbaudes kļūda https://x.lv/a?atslega=SLEPENS123 „Jānis Bērziņš” janis@x.lv'); }, 0); });
     const x = await until(async () => (await bugs()).find((d) => d.auto && d.kind === 'error'), 'automātisks defekts');
-    ok(x && x.check === 'AP-76' && x.ver === '0.74.0' && x.req && x.section && x.dev, 'defektam ir solis, prasība, versija, sadaļa, ierīce');
+    ok(x && x.check === 'AP-76' && x.ver === VER && x.req && x.section && x.dev, 'defektam ir solis, prasība, versija, sadaļa, ierīce');
     ok(!/SLEPENS|Bērziņš|janis@/.test(JSON.stringify(await mock())), 'diagnostikā nav adrešu parametru, vārdu un e-pasta');
     await f.evaluate(() => { const i = new Image(); i.src = './nav-tada.png'; document.body.append(i); });
     await until(async () => (await bugs()).some((d) => d.kind === 'resource'), 'neielādēts fails');

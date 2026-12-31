@@ -2,6 +2,13 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
+## [0.74.1] – 2026-12-31
+
+- Ceļvedis „Novadi nodarbību”: drošības logs un drošības lauki ir divi soļi; tālāk var tikt tikai tad, kad atzīmēti visi lauki, un kartīte rāda, cik vēl palicis (B-07).
+- Solī „Dalībnieki” atsevišķi izskaidrota pieteikšanās ar QR kodu, vārdi, grupas, rezultātu ekrāns un „Uz treniņu” (B-08). Papildināti arī šāvienu skaita un aprīkojuma soļi.
+- Ceļveža sadaļā kartītes ir blīvi divās kolonnās bez tukšiem robiem (B-09).
+- Pārskatīti visi 13 scenāriji: „Sagatavo kameru” papildināts ar kameras izvēli, „Valoda, skaņa un ekrāns” ar valodu.
+
 ## Aprobācijas panelis, 31.12.2026. (testa vidē; CONTROL 1.6.1)
 
 - Komentārs pie soļa un iesākts problēmas ziņojums saglabājas pats arī bez vērtējuma, ir redzams citā ierīcē un CONTROL sadaļā „Tavi komentāri”. Soli tas neapstiprina.

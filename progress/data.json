@@ -4,16 +4,16 @@
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
   "publicUrl": "https://dryray.cadet-latvia.workers.dev",
-  "test": "0.74.0",
-  "testNote": "interaktīvs ceļvedis un aprobācijas panelis atsevišķā logā; gaida tavu pārbaudi",
+  "test": "0.74.1",
+  "testNote": "ceļveža labojumi pēc taviem komentāriem; gaida tavu pārbaudi",
   "testUrl": "https://dryray-tests.cadet-latvia.workers.dev",
   "deploying": []
  },
  "now": [
-  "0.74.0 ir testa vidē un gaida tavu pārbaudi."
+  "0.74.1 ir testa vidē un gaida tavu pārbaudi."
  ],
  "ask": [
-  "Aprobē testa versiju 0.74.0 testa vidē ar slēdzi „Aprobācija”: 126 pārbaudes soļi, 4 apstiprināti, 6 gaida labojumu, 116 vēl nav pārbaudīti",
+  "Aprobē testa versiju 0.74.1 testa vidē ar slēdzi „Aprobācija”: 129 pārbaudes soļi",
   "Fiziskie testi: notiek; vēl jāpārbauda ar global shutter kameru un IR lāzeru (arī projektors)."
  ],
  "next": [
@@ -3647,6 +3647,10 @@
  "log": [
   [
    "2026-12-31",
+   "0.74.1: ceļveža labojumi pēc taviem komentāriem (B-07, B-08, B-09) testa vidē"
+  ],
+  [
+   "2026-12-31",
    "0.76.0 dienas izaicinājums (08-01) un pamatkurss (08-02) uzbūvēti zarā un pārbaudīti ar imitāciju; gaida atļauju testa videi, nodarbību teksti gaida apstiprinājumu"
   ],
   [
@@ -4678,6 +4682,77 @@
   }
  ],
  "approvals": [
+  {
+   "id": "A15",
+   "ver": "0.74.1",
+   "deployed": "2026-12-31T02:00:00Z",
+   "items": [
+    "07-10"
+   ],
+   "fixes": "Ceļveža labojumi pēc taviem komentāriem: drošības lauki, dalībnieku iestatījumi, kartīšu robi",
+   "retests": "B-07, B-08, B-09; pārējos 0.74.0 punktus pārbaudi šajā versijā",
+   "how": "Atver testa vidi, pārlādē, pārliecinies par versiju 0.74.1. Automātiski pārbaudīts tikai ar imitāciju.",
+   "decision": "",
+   "bugs": [
+    "B-07",
+    "B-08",
+    "B-09"
+   ],
+   "links": [
+    [
+     "Testa vide",
+     "https://dryray-tests.cadet-latvia.workers.dev"
+    ],
+    [
+     "PR 34",
+     "https://github.com/cadet-tools/DrayRay/pull/34"
+    ]
+   ],
+   "checks": [
+    {
+     "id": "AP-134",
+     "t": "Ceļvedis neizlaiž drošības laukus",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-135",
+     "t": "Ceļvedis izskaidro dalībnieku iestatījumus",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-136",
+     "t": "Ceļveža kartītes ir bez tukšiem robiem",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-76",
+     "t": "„?” augšā atver ceļvedi jebkurā sadaļā",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-78",
+     "t": "„Vadi mani” apliek gredzenu īstajai pogai un pēc nospiešanas rāda nākamo",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-79",
+     "t": "Kartīte neaizsedz spiežamo pogu ne datorā, ne telefonā",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-82",
+     "t": "Teksti ir saprotami latviski un angliski",
+     "result": "none",
+     "note": ""
+    }
+   ]
+  },
   {
    "id": "A14",
    "ver": "0.74.0",
@@ -6931,23 +7006,23 @@
    "foundIn": "0.74.0",
    "prio": "nav noteikta",
    "agent": "Claude",
-   "st": "planned",
-   "fixedIn": "",
-   "approbation": "Nedarbojas",
+   "st": "approval",
+   "fixedIn": "0.74.1",
+   "approbation": "Nav pārbaudīts",
    "link": "https://dryray-control.cadet-latvia.workers.dev/#defekti",
    "history": [
-    "31.12.: cēlonis atrasts kodā; labojums gaida īpašnieka vārdu"
+    "31.12.: cēlonis atrasts kodā",
+    "31.12.: īpašnieks atļāva labot un likt testa vidē; izlabots 0.74.1"
    ],
    "items": [
     "07-10"
    ],
    "checks": [
-    "AP-76"
+    "AP-76",
+    "AP-134"
    ],
    "fix": [],
-   "missing": [
-    "labojums"
-   ]
+   "missing": []
   },
   {
    "id": "B-08",
@@ -6958,23 +7033,23 @@
    "foundIn": "0.74.0",
    "prio": "nav noteikta",
    "agent": "Claude",
-   "st": "planned",
-   "fixedIn": "",
-   "approbation": "Nedarbojas",
+   "st": "approval",
+   "fixedIn": "0.74.1",
+   "approbation": "Nav pārbaudīts",
    "link": "https://dryray-control.cadet-latvia.workers.dev/#defekti",
    "history": [
-    "31.12.: cēlonis atrasts kodā; labojums gaida īpašnieka vārdu"
+    "31.12.: cēlonis atrasts kodā",
+    "31.12.: īpašnieks atļāva labot un likt testa vidē; izlabots 0.74.1"
    ],
    "items": [
     "07-10"
    ],
    "checks": [
-    "AP-76"
+    "AP-76",
+    "AP-135"
    ],
    "fix": [],
-   "missing": [
-    "labojums"
-   ]
+   "missing": []
   },
   {
    "id": "B-09",
@@ -6985,23 +7060,23 @@
    "foundIn": "0.74.0",
    "prio": "nav noteikta",
    "agent": "Claude",
-   "st": "planned",
-   "fixedIn": "",
-   "approbation": "Nedarbojas",
+   "st": "approval",
+   "fixedIn": "0.74.1",
+   "approbation": "Nav pārbaudīts",
    "link": "https://dryray-control.cadet-latvia.workers.dev/#defekti",
    "history": [
-    "31.12.: cēlonis atrasts kodā; labojums gaida īpašnieka vārdu"
+    "31.12.: cēlonis atrasts kodā",
+    "31.12.: īpašnieks atļāva labot un likt testa vidē; izlabots 0.74.1"
    ],
    "items": [
     "07-10"
    ],
    "checks": [
-    "AP-76"
+    "AP-76",
+    "AP-136"
    ],
    "fix": [],
-   "missing": [
-    "labojums"
-   ]
+   "missing": []
   }
  ],
  "restore": [
@@ -7097,6 +7172,20 @@
   }
  ],
  "releases": [
+  {
+   "v": "0.74.1",
+   "date": "2026-12-31",
+   "summary": "Ceļveža labojumi: drošības lauki, dalībnieku iestatījumi, kartītes bez robiem",
+   "agent": "Claude",
+   "commit": "",
+   "pr": "https://github.com/cadet-tools/DrayRay/pull/34",
+   "checks": "GitHub pilnais komplekts vēl darbojas",
+   "env": "Testa vidē",
+   "approbation": "Nav pārbaudīts",
+   "published": false,
+   "table": "",
+   "tests": []
+  },
   {
    "v": "0.74.0",
    "date": "2026-12-29",
@@ -8437,7 +8526,8 @@
   "2026-12-31T00:46:59Z#14c70a",
   "2026-12-31T01:02:36Z#ba509d",
   "2026-12-31T01:02:36Z#3b31b7",
-  "2026-12-31T01:02:36Z#399c1c"
+  "2026-12-31T01:02:36Z#399c1c",
+  "2026-12-31T01:02:36Z#bbe09f"
  ],
  "notes": [
   {
@@ -10576,6 +10666,73 @@
      "en": "The guide card appears"
     }
    ]
+  },
+  {
+   "id": "AP-134",
+   "m": "celvedis",
+   "at": [
+    "celvedis",
+    "*"
+   ],
+   "req": [
+    "07-10"
+   ],
+   "t": "Ceļvedis neizlaiž drošības laukus",
+   "en": "The guide does not skip the safety boxes",
+   "todo": "Ceļvedī pie „Novadi nodarbību” spied „Vadi mani” un ej līdz solim „Drošība”. Apstiprini logu un atzīmē laukus pa vienam.",
+   "todoEn": "In the guide press “Guide me” at “Run a lesson” and go to “Safety”. Confirm the window and tick the boxes one by one.",
+   "expect": "Kartīte rāda, cik lauku vēl jāatzīmē, un tālāk ved tikai pēc pēdējā.",
+   "expectEn": "The card shows how many boxes are left and moves on only after the last one.",
+   "tech": [
+    {
+     "k": "pass",
+     "css": ".tour-card",
+     "t": "Ceļveža kartīte parādās",
+     "en": "The guide card appears"
+    }
+   ]
+  },
+  {
+   "id": "AP-135",
+   "m": "celvedis",
+   "at": [
+    "celvedis",
+    "*"
+   ],
+   "req": [
+    "07-10"
+   ],
+   "t": "Ceļvedis izskaidro dalībnieku iestatījumus",
+   "en": "The guide explains the participant settings",
+   "todo": "Tajā pašā scenārijā turpini soli „Dalībnieki” līdz beigām.",
+   "todoEn": "In the same scenario continue the “Participants” step to the end.",
+   "expect": "Atsevišķi izskaidrots QR kods, vārdi, grupas un rezultātu ekrāns; „Uz treniņu” ir pēdējais.",
+   "expectEn": "The QR code, names, groups and results screen are explained separately; “Go to training” comes last.",
+   "tech": [
+    {
+     "k": "pass",
+     "css": ".tour-card",
+     "t": "Ceļveža kartīte parādās",
+     "en": "The guide card appears"
+    }
+   ]
+  },
+  {
+   "id": "AP-136",
+   "m": "celvedis",
+   "at": [
+    "celvedis",
+    "*"
+   ],
+   "req": [
+    "07-10"
+   ],
+   "t": "Ceļveža kartītes ir bez tukšiem robiem",
+   "en": "The guide cards have no empty gaps",
+   "todo": "Atver sadaļu „Ceļvedis” datorā un telefonā.",
+   "todoEn": "Open the “Guide” section on a computer and a phone.",
+   "expect": "Kartītes ir cita zem citas bez tukšām vietām starp tām.",
+   "expectEn": "The cards sit one below another with no gaps between them."
   },
   {
    "id": "AP-10",
