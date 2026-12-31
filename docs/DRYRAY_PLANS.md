@@ -27,7 +27,7 @@ Rindas ir izpildes secībā, ne numuru secībā; posmu numurus un uzdevumu failu
 | 7 | 04.a Sēriju vēsture ierīcē un šāvienu tabula (dalībnieku uzvarētājs, distance, „Pielāgojas…”) | 0.22.0–0.23.1, apvienots (arī grafiki, analīze, atskaņošana, vadītāja grupas, obligāts vārds un uzvārds) |
 | 8 | Trāpījumi ap mērķi (skat. zemāk) | Testa vidē (0.69.0, ar vadības lapu apiešanu); gaida Jāņa aprobāciju; nav publicēts |
 | 9 | 03 [Savienojums starp ierīcēm](uzdevumi/03_savienojums.md), arī „Savienot ar datoru”, dalībnieka telefons un QR dalībnieku anketa | 03.a–03.e, [dalībnieka vide](uzdevumi/03_dalibnieka_vide.md), [nodarbības gaita](uzdevumi/03_nodarbibas_gaita.md), rezultātu ekrāns, apmācība un aprobāciju labojumi ir publicēti (0.49.2); 03.f (darbs bez interneta) nepabeigts atsevišķā zarā, nav steidzams |
-| 10 | 04 [Google konts un sinhronizācija](uzdevumi/04_google_progress.md) | Nav sākts (vajag Jāņa Google OAuth klientu) |
+| 10 | 04 [Google konts un sinhronizācija](uzdevumi/04_google_progress.md) | Progresa līkne (04-05) 0.75.0 zarā `claude/project-thread-wquo68`, nav testa vidē; pieslēgšanās un sinhronizācija nav sākta (vajag Jāņa Google OAuth klientu) |
 | 11 | 05 [Vingrinājumi un dueļi](uzdevumi/05_vingrinajumi_duelji.md) | Testa vidē (0.57.0), gaida aprobāciju; vadītāja nodarbībā 0.72.0 |
 | 12 | 06 [Trases un taktiskie uzdevumi](uzdevumi/06_trases.md) | Nav sākts |
 | 13 | 07 [DRYRAY Studio](uzdevumi/07_studio.md) | Mērķu druka testa vidē (0.60.0); un vadības lapas (0.69.0) testa vidē; scenāriju bibliotēka zarā; [ST01–ST16](uzdevumi/07_studio.md) |
@@ -37,6 +37,22 @@ Rindas ir izpildes secībā, ne numuru secībā; posmu numurus un uzdevumu failu
 | 17 | 11 [Testēšana un dzinēja uzlabojumi](uzdevumi/11_testesana.md) | Nav sākts |
 | 18 | 12 [Publicēšana un pārdošana](uzdevumi/12_publicesana.md) | Nav sākts |
 | 19 | 13 [Sensoru mērķi](uzdevumi/13_sensori.md) | Nav sākts |
+
+## Paralēlā izstrāde (kopš 31.12.2026.)
+
+Jāņa lēmums L22: plānu turpina daļās, kas nav atkarīgas no neatrisinātiem aprobācijas rezultātiem. Pārskatīts plāna secībā; izvēli veica aģents, Jānis to var mainīt.
+
+| Punkts | Vai var darīt tagad |
+|---|---|
+| 02-05 šāviena ceļš līdz trāpījumam | nē: maina uztveršanas dzinēju, un ar impulsa lāzeru ceļa nav; vajag pārbaudi ar īstu aprīkojumu |
+| 02-06 animācija un analīze vadītāja skatā | jau ir: atskaņošana kopš 0.21.3, „Analizēt” kopš 0.43.0, publicēts 0.49.3; uzskaitē bija palicis „plānots” |
+| T-13 trāpījumu glabāšana telefonā | nē: atkarīgs no B-02 un tā soļa AP-08 ar īstu telefonu; risinājumu vispirms izskaidro Jānim |
+| 03-14 darbs bez interneta | vēlāk: pēc tiešsaistes daļas (L18) |
+| 04-03, 04-04, 04-06 Google | nē: vajag Jāņa OAuth klientu |
+| **04-05 progresa līkne** | **jā: tikai lasa saglabātās sērijas; uzbūvēts 0.75.0** |
+| 06-02, 06-03 kameras un trases | 06-02 gaida aprobāciju; trases (06-03) balstās uz to pašu vairāku ierīču darbu |
+| 07-01, 07-12 Studio | daļēji: scenāriju savietojamība ar vadītāja nodarbību ir novecojusi ([Studio](uzdevumi/07_studio.md)); nākamais kandidāts |
+| 08-01, 08-02 izaicinājums un pamatkurss | jā, pēc Studio labojuma |
 
 ## Piezīmes par paveikto
 
@@ -91,7 +107,7 @@ Posmi 01–09 ir pirmās pārdodamās versijas saturs; 10–12 to padara pārdod
 | Aprobācijas panelis atsevišķā pārlūka logā: nesamazina DRYRAY laukumu, neko nepārklāj, nemaina dizainu; abi logi sinhroni; atkārtoti atverams, nezaudējot iesākto; ērta pārslēgšanās arī telefonā; bez jaunas vides vai paralēlas uzskaites | testa vidē, pārbaudīts ar imitāciju ([režīms](makets/aprobacijas-rezims/README.md)); K-19 |
 | Pilnvērtīgs darbs ar diviem monitoriem: panelis reāllaikā saņem notikumus, atjauno soļu statusu un progresu; tehniskos rezultātus un kļūdas fiksē pats, praktisko vērtējumu prasa; reģistrēta darbība nav sekmīga pārbaude; sesiju var pārtraukt un turpināt | testa vidē, pārbaudīts ar imitāciju; divi īsti monitori jāpārbauda Jānim; K-19 |
 | Visu zaru konsolidācija vienā testa versijā pēc P16–P25, neko nezaudējot un nedublējot | izdarīts 31.12.: viss gatavais ir 0.74.0 testa vidē; ārpusē tikai nepabeigtais bezsaistes darbs ([rezultāts](nodosana/ZARI.md#konsolidācija-k-20-rezultāts-31122026), K-20, L21) |
-| Izstrāde paralēli aprobācijai; atkārto tikai izmaiņu skartās pārbaudes | spēkā (L22) |
+| Izstrāde paralēli aprobācijai; atkārto tikai izmaiņu skartās pārbaudes | spēkā (L22); sākts 31.12. ar 04-05, [secība](#paralēlā-izstrāde-kopš-31122026) |
 | Pakāpeniska publicēšana esošajā adresē pēc apstiprinājuma | spēkā (L23) |
 | Pārbaudes: sīkiem labojumiem mērķētas, būtiskām izmaiņām, integrācijai un publicēšanai pilnās | spēkā ([AGENTS.md](../AGENTS.md)) |
 | Audita papildinājums A10–A19 | [STATUSS](nodosana/STATUSS.md) |
