@@ -1,13 +1,13 @@
 # DRYRAY progress un plāns
 
-Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-31T03:06:00Z.
+Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-31T03:06:01Z.
 
 Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.77.0 (progresa līkne, dienas izaicinājums, pamatkurss un PDF pārskats; gaida tavu pārbaudi). Izvietošanā: nekas.
 
 ## Progress pēc prasību skaita
 
-- Uzbūvēts: 101/130 (78%), kods vai darbs ir gatavs
-- Automātiski pārbaudīts: 93/121 (77%), ar imitētu kameru
+- Uzbūvēts: 102/130 (78%), kods vai darbs ir gatavs
+- Automātiski pārbaudīts: 94/121 (78%), ar imitētu kameru
 - Testa vidē: 80/112 (71%), ir vai ir bijis testa vidē
 - Praktiski aprobēts: 9/119 (8%), Jānis, ar īstām ierīcēm
 - Publicēts: 32/118 (27%), programma izvietota publiskajā vidē
@@ -46,9 +46,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 
 ## Gaida uz testa vidi
 
-- 0.75.0 · Progresa līkne un Studio scenāriju savietojamība · Gatavs izvietošanai · Viena vingrinājuma līkne ar rekordu, sērijas un šāvieni šonedēļ, nedēļas pēc kārtas; Studio vingrinājumu un dueļu scenāriji der arī vadītāja nodarbībai · Claude · zars claude/project-thread-wquo68 · pārbaudes: Pilnais komplekts ar Studio labojumu lokāli 31.12.: 146 no 146 grupām izturētas, 2730 pārbaudes (imitācija), commit 6701818 · kārta 1 · atkarīgs no 0.74.0 · Izvietots kopā ar 0.77.0 (tavs vārds 31.12.: „liekam 77”) · mainīts 2026-12-31T02:23:03Z
-- 0.76.0 · Dienas izaicinājums un pamatkurss · Gatavs izvietošanai · Katru dienu viens uzdevums ar vienu ieskaitītu sēriju un salīdzinājumu ar agrākajiem; astoņu nodarbību kurss ar saglabātu progresu · Claude · zars claude/project-thread-wquo68 · pārbaudes: Pilnais komplekts lokāli 31.12.: 152 no 152 grupām izturētas, 2835 pārbaudes (imitācija), commit 53d3577 · kārta 2 · atkarīgs no 0.75.0 · Izvietots kopā ar 0.77.0 (tavs vārds 31.12.: „liekam 77”) · mainīts 2026-12-31T02:23:03Z
-- 0.77.0 · Rezultātu pārskats PDF failā · Gatavs izvietošanai · Poga „Saglabāt PDF” sadaļās „Rezultāti” un „Mans progress”; versijā ir arī 0.74.1, 0.75.0 un 0.76.0 · Claude · zars claude/project-thread-wquo68 · https://github.com/cadet-tools/DrayRay/pull/34 · pārbaudes: Pilnais komplekts GitHub un lokāli 31.12.: 153 no 153 grupām izturētas, 2864 pārbaudes (imitācija); dzīvajā adresē pārbaudīts · kārta 3 · atkarīgs no 0.76.0 · Tavs vārds 31.12.: „liekam 77” · mainīts 2026-12-31T02:23:03Z
+- 0.80.0 · Balss komandas · Gaida Jāņa atļauju · Programma balsī saka „Sagatavoties”, „Stop”, „Pauze”, „Turpināt” un „Šaušana pabeigta”; pēc izvēles, startu dod pīkstiens · Claude · zars claude/project-thread-wquo68 · pārbaudes: Pilnais komplekts lokāli 31.12.: 157 no 157 grupām izturētas, 2901 pārbaude (imitācija), commit c873e0d; īsta balss nav noklausīta · kārta 9 · atkarīgs no 0.77.0 · Izvieto tikai ar tavu atļauju · mainīts 2026-12-31T02:58:31Z
 
 ## Izvietotie no rindas
 
@@ -60,10 +58,13 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 - 0.59.0 · Projektora mērķis · Duelējošais koks jaunā logā
 - 0.60.0 · Studio mērķu sagatavošanas rīks · Mērķi un daudzums, bibliotēkas druka, 48 stūru kodi
 - 0.62.0 · Kameras lielajā logā un paneļu platums · Lielais laukums sadalās pa kamerām, vienu var parādīt pa visu; maināms sānu paneļa platums; salabota vecās kameras rinda
+- 0.75.0 · Progresa līkne un Studio scenāriju savietojamība · Viena vingrinājuma līkne ar rekordu, sērijas un šāvieni šonedēļ, nedēļas pēc kārtas; Studio vingrinājumu un dueļu scenāriji der arī vadītāja nodarbībai
+- 0.76.0 · Dienas izaicinājums un pamatkurss · Katru dienu viens uzdevums ar vienu ieskaitītu sēriju un salīdzinājumu ar agrākajiem; astoņu nodarbību kurss ar saglabātu progresu
+- 0.77.0 · Rezultātu pārskats PDF failā · Poga „Saglabāt PDF” sadaļās „Rezultāti” un „Mans progress”; versijā ir arī 0.74.1, 0.75.0 un 0.76.0
 
 ## Paralēlie darbi
 
-- W20 · 13 posmu plāna turpināšana · Izstrāde paralēli tavai aprobācijai · posms 09 · Claude · zars claude/project-thread-wquo68 · https://github.com/cadet-tools/DrayRay/pull/34 · versija 0.77.0 · sākts 2026-12-31 · pēdējā darbība 2026-12-31T02:23:03Z · Gaida Jāņa aprobāciju · Gaida tavu pārbaudi · jāturpina no: docs/DRYRAY_PLANS.md zarā wquo68, sadaļa „Paralēlā izstrāde”
+- W20 · 13 posmu plāna turpināšana · Izstrāde paralēli tavai aprobācijai · posms 09 · Claude · zars claude/project-thread-wquo68 · https://github.com/cadet-tools/DrayRay/pull/34 · versija 0.80.0 · sākts 2026-12-31 · pēdējā darbība 2026-12-31T02:58:31Z · Gaida Jāņa aprobāciju · 0.77.0 gaida tavu pārbaudi, 0.80.0 tavu atļauju testa videi · jāturpina no: docs/DRYRAY_PLANS.md zarā wquo68, sadaļa „Paralēlā izstrāde”
 - W19 · Zaru konsolidācija vienā testa versijā · Visa gatavā funkcionalitāte vienuviet · posms K · Claude · zars claude/project-thread-r9jpnf · https://github.com/cadet-tools/DrayRay/pull/34 · versija 0.74.0 · sākts 2026-12-31 · pēdējā darbība 2026-12-30T23:56:58Z · Testa vidē · Pabeigta; tālāk funkciju praktiskā aprobācija · jāturpina no: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-bpo023/docs/nodosana/ZARI.md
 - W18 · Integrētais aprobācijas režīms (P16–P25) · Aprobēt pa soļiem pašā testa vidē · posms K · Claude · zars claude/project-thread-fyarxz · 34 · versija 0.74.0 · sākts 2026-12-30 · pēdējā darbība 2026-12-30 · Gaida Jāņa aprobāciju · Nav · jāturpina no: docs/makets/aprobacijas-rezims/README.md: testa vidē; gaida īpašnieka praktisko pārbaudi (divi monitori, telefons)
 - W17 · Pārņemšanas pārbaude P14 un audits A01–A19 · Jebkurš autorizēts izstrādātājs var turpināt bez iepriekšējām sarunām · posms K · Claude · zars claude/project-thread-bpo023 · versija – · sākts 2026-12-30 · pēdējā darbība 2026-12-30 · Uzbūvēts · Pabeigts 30.12.; atlicis tikai tas, ka Jānis, ja var, atrod vecos materiālus · jāturpina no: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-bpo023/docs/nodosana/STATUSS.md
@@ -839,7 +840,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 - K-07 [Apvienots galvenajā zarā] Progresa lapu atjaunot pēc katra notikuma: obligāta prasība dokumentos · Claude · 12-28 · PR 36, galvenajā versijā · Uzbūvēts: jā; Automātiski pārbaudīts: neattiecas; Testa vidē: neattiecas; Praktiski aprobēts: neattiecas; Publicēts: neattiecas
 - K-08 [Izstrādē] Ziņot, kad gatava jaunākā dokumentācija un kad gatava jauna versija, ar to, kas tajā ir · Claude · 12-28 · Uzbūvēts: nē; Automātiski pārbaudīts: neattiecas; Testa vidē: neattiecas; Praktiski aprobēts: neattiecas; Publicēts: nē
 - K-09 [Apvienots galvenajā zarā] Progress lasāms arī AI (PROGRESS.md un data.json), saite dokumentos · Claude · 12-28 · PR 37, galvenajā versijā · Uzbūvēts: jā; Automātiski pārbaudīts: neattiecas; Testa vidē: neattiecas; Praktiski aprobēts: neattiecas; Publicēts: neattiecas
-- K-10 [Plānots] Balss komandas: programma izsauc komandas balsī · Claude · 12-28 · Tu izlēmi ieviest · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- K-10 [Uzbūvēts] Balss komandas: programma izsauc komandas balsī · Claude · 0.80.0 · 12-28 · Tu izlēmi ieviest. Pēc izvēles, ar ierīces balsi; ja latviešu balss nav, skan signāli vai izvēlas citu. Zarā, gaida tavu atļauju testa videi · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - K-11 [Gaida Jāņa aprobāciju] Progresa lapas dizains: īstais logo, visa ekrāna platums, teksts nepārklājas · Claude · 12-28 · Testa vidē 0.61.0; pārbaudīts tikai ar imitāciju · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
 - K-12 [Gaida Jāņa aprobāciju] Aprobāciju atzīmēt lapā ar komentāriem un attēliem, glabāt GitHub · Claude · 12-28 · Pieslēgts privātajam repozitorijam; gaida tavu apstiprinājumu · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - K-13 [Uzbūvēts] Katrai jaunai testa versijai aprobācijas tabula un saite uz to progresa lapā (dara visi aģenti) · Claude · 12-28 · Sākot ar 0.61.0; ierakstīts norādēs aģentiem · Uzbūvēts: jā; Automātiski pārbaudīts: neattiecas; Testa vidē: neattiecas; Praktiski aprobēts: neattiecas; Publicēts: nē
@@ -1093,6 +1094,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 
 ## Kas noticis
 
+- 2026-12-31: 0.80.0 balss komandas (K-10) uzbūvētas zarā un pārbaudītas ar imitāciju; gaida atļauju testa videi
 - 2026-12-31: B-12: katram vingrinājumam der tikai sava mērķa lapa, „Atmiņa” ar iekrāsotām figūrām; uzbūvēts zarā (0.79.0), gaida tavu vārdu testa videi
 - 2026-12-31: B-10: pēc katra vingrinājuma mērķis ar trāpījumiem, atskaņošana un analīze; uzbūvēts zarā (0.78.0), gaida tavu vārdu testa videi
 - 2026-12-31: 0.77.0 ir testa vidē (tavs vārds „liekam 77”): progresa līkne, dienas izaicinājums, pamatkurss, PDF pārskats un 0.74.1 ceļveža labojumi; pārbaudīts ar imitāciju un tiešsaistē
