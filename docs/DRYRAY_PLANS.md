@@ -266,6 +266,8 @@ Jāņa prasības vienuviet, lai nekas nepazūd. Agrākās pamatprasības (zīmol
 
 **28.12.2026. · Kameras.** Vajag gan telefonus, gan USB kameras, un jāplāno IP kameras nākotnē. **Prasīts.**
 
+**31.12.2026. · Vadības lapas pogas (B-10).** „pārbaudīt kapēc vadības lapu loti slikti uztver tieši lazera trapijumu pa lapas pogām man vairākas reizes jāspīdina lai paņemtu start stop” (0.77.0, īsts lāzers). **Zarā** `claude/project-thread-umzq6v` (0.77.1): cēloņi atkārtoti imitācijā un novērsti; ar īstu lāzeru nav pārbaudīts.
+
 **29.12.2026. · Vadības lapas un Studio.** Vadības lapa jātver un jārāda katra dalībnieka logā atsevišķā pārbīdāmā lodziņā, jādarbojas visos scenārijos; vajag universālo un vairākas lapas ar norādītu darbības apgabalu (visi vai viens dalībnieks); tveršanas laukam ap mērķi vadības lapa jāapiet. Studio visu var koriģēt, uz to tiek no dalībnieka loga (rāda tā loga iestatījumus) vai no augšējās joslas (kopīgie), ar vizualizācijām un skaidrojumiem. **PR 34** (0.69.0: lodziņš, universālā un 4 lapas ar apgabalu, Studio sadaļa „Vadības lapas”; citus loga iestatījumus Studio vēl nerāda; ar īstu aprīkojumu nav pārbaudīts).
 
 ### A. Nodarbības gaita ar dalībnieku telefoniem (2026-12-25)
