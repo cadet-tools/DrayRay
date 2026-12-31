@@ -45,6 +45,8 @@ Visi zari ir apvienoti: `zsey8e` (brīdinājumi, „Nav īstais mērķis”), `u
 
 **Pēc izvietošanas:** CONTROL soļi AP-150 līdz AP-155 (teksti zemāk šajā failā), atkārtot AP-143, AP-145, AP-148 un AP-149; 06-25 un B-13 uz „gaida aprobāciju”; `registri.py`; šī faila tabula; PR 34 apraksts; ziņa Jānim. Jaunas mērķu lapas tad var drukāt no testa vides, vecās der.
 
+**Pēc 0.81.1:** 0.81.2 ir gatava zarā `claude/project-thread-umzq6v` `84e1e62` (vadības lapa iekrāsota arī lielajā skatā; uzraksti un līnijas pielāgojas lapas izmēram; 06-26). Apvienot `wquo68` tikai pēc 0.81.1 izvietošanas; vajag pilno komplektu un jaunu Jāņa vārdu testa videi.
+
 **B-13 (roka nospiež vadības lapas pogas):** pēc Jāņa lēmuma poga nostrādā ar diviem trāpījumiem 3 s laikā (`controlSheet.js`, `AGAIN_MS`). Imitācijā viena rokas kustība pogu vairs nenospiež (0 no 288 tuvu kamerai, agrāk 11; pirksts 0 no 324); roku māj četras reizes pēc kārtas: 4 no 144; pirkstu uz pogas uzliek divreiz pēc kārtas: 34 no 324. Ar īstu kameru un lāzeru vēl jāpārbauda. Skaitu maina Iestatījumos, „Vadības lapas poga”: 2 (sākumā) vai 1 (`ui.controlHits`); mērījumi attiecas uz 2.
 
 ## Tveršanas un vadības lapu pavediens: nodošana 30.12.2026.
