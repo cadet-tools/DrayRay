@@ -6921,6 +6921,87 @@
     "8d8e93c"
    ],
    "missing": []
+  },
+  {
+   "id": "B-07",
+   "title": "Ceļvedis: drošības solis pāriet tālāk, pirms atzīmēti visi drošības lauki",
+   "orig": "pie drošības parādās popup to celvedis skaidro bet uzreiz piedāvā iet pie da;lībniekiem un izlaiš ka vajag atzīmēt drošības laukus",
+   "source": "Tavi vārdi (aprobācijas panelis, AP-76)",
+   "found": "2026-12-31",
+   "foundIn": "0.74.0",
+   "prio": "nav noteikta",
+   "agent": "Claude",
+   "st": "planned",
+   "fixedIn": "",
+   "approbation": "Nedarbojas",
+   "link": "https://dryray-control.cadet-latvia.workers.dev/#defekti",
+   "history": [
+    "31.12.: cēlonis atrasts kodā; labojums gaida īpašnieka vārdu"
+   ],
+   "items": [
+    "07-10"
+   ],
+   "checks": [
+    "AP-76"
+   ],
+   "fix": [],
+   "missing": [
+    "labojums"
+   ]
+  },
+  {
+   "id": "B-08",
+   "title": "Ceļvedis: solī „Dalībnieki” nav izskaidroti iestatījumi",
+   "orig": "pie daslībnieki celvedis nepaskaidro iestatījumus un uzreiz saka nospiest pogu \"uz treniņu\"",
+   "source": "Tavi vārdi (aprobācijas panelis, AP-76)",
+   "found": "2026-12-31",
+   "foundIn": "0.74.0",
+   "prio": "nav noteikta",
+   "agent": "Claude",
+   "st": "planned",
+   "fixedIn": "",
+   "approbation": "Nedarbojas",
+   "link": "https://dryray-control.cadet-latvia.workers.dev/#defekti",
+   "history": [
+    "31.12.: cēlonis atrasts kodā; labojums gaida īpašnieka vārdu"
+   ],
+   "items": [
+    "07-10"
+   ],
+   "checks": [
+    "AP-76"
+   ],
+   "fix": [],
+   "missing": [
+    "labojums"
+   ]
+  },
+  {
+   "id": "B-09",
+   "title": "Ceļveža sadaļa: starp kartītēm ir tukši robi",
+   "orig": "viss celvedis sadala ir ar robiem tukšumiem",
+   "source": "Tavi vārdi (aprobācijas panelis, AP-76)",
+   "found": "2026-12-31",
+   "foundIn": "0.74.0",
+   "prio": "nav noteikta",
+   "agent": "Claude",
+   "st": "planned",
+   "fixedIn": "",
+   "approbation": "Nedarbojas",
+   "link": "https://dryray-control.cadet-latvia.workers.dev/#defekti",
+   "history": [
+    "31.12.: cēlonis atrasts kodā; labojums gaida īpašnieka vārdu"
+   ],
+   "items": [
+    "07-10"
+   ],
+   "checks": [
+    "AP-76"
+   ],
+   "fix": [],
+   "missing": [
+    "labojums"
+   ]
   }
  ],
  "restore": [
@@ -8355,7 +8436,8 @@
   "2026-12-31T00:32:16Z#0d8c50",
   "2026-12-31T00:46:59Z#14c70a",
   "2026-12-31T01:02:36Z#ba509d",
-  "2026-12-31T01:02:36Z#3b31b7"
+  "2026-12-31T01:02:36Z#3b31b7",
+  "2026-12-31T01:02:36Z#399c1c"
  ],
  "notes": [
   {
