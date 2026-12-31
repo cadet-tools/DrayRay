@@ -18,6 +18,7 @@ export const TYPES = {
 export function createRound(typeId = 'tree', players = 1) {
   return {
     type: typeId, players, phase: 'idle', startAt: 0, endAt: 0, winner: null, lastHit: null,
+    shots: [], // katra ieskaitītā šāviena vieta pārskatam pēc spēles
     plates: TYPES[typeId].sides.map((side, row) => ({ row, side, from: side, down: false, swingAt: -1e12 })),
     stats: Array.from({ length: players }, () => ({ shots: 0, hits: 0, times: [] }))
   };
@@ -61,6 +62,7 @@ export function shoot(state, x, y, now) {
   const plate = state.plates.find((p) => !p.down && now - p.swingAt >= SWING_MS
     && (state.players === 1 || p.side === player)
     && Math.hypot(x - plateX(p.side), y - plateY(p.row)) <= PLATE_R);
+  state.shots.push({ x, y, at: now - state.startAt, player, hit: !!plate });
   if (!plate) return 'miss';
   stats.hits += 1;
   stats.times.push(now - state.startAt);

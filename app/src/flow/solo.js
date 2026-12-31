@@ -188,8 +188,8 @@ export class SoloView {
     el('resultMissed').classList.toggle('hidden', !missed);
     if (missed) putRaw(el('resultMissed'), `${t('legend.missed', { n: missed })} · ○`);
     // Pārzīmē tikai jaunai sērijai, lai aizvērts bloks neatveras pats.
-    const series = scored ? shots.map((x) => `${x.u},${x.v}`).join() : '';
-    if (series !== this.analysed) { this.analysed = series; el('resultAnalysis').replaceChildren(...[scored ? analysisButton(shots) : null].filter(Boolean)); }
+    const series = shots.map((x) => `${x.u},${x.v}`).join();
+    if (series !== this.analysed) { this.analysed = series; el('resultAnalysis').replaceChildren(...[analysisButton(shots)].filter(Boolean)); }
     el('resultTraces').setAttribute('aria-pressed', String(this.traces));
     put(el('resultTraces'), 'solo.traces', { state: t(this.traces ? 'win.on' : 'win.off').toLowerCase() });
   }

@@ -2585,7 +2585,8 @@ export class Shooter {
       this.catalogBody.appendChild(row);
     });
     // Vadītājam un šāvējam: kļūdu analīze par beigtu sēriju.
-    const analyse = analysisButton(this.shots, { remember: false });
+    // Zonu lapām nobīde no mērķa centra neko nepasaka; to analizē vingrinājuma rezultāts.
+    const analyse = this.sheet ? null : analysisButton(this.shots, { remember: false });
     this.root.querySelector('.shot-analysis').replaceChildren(...(analyse ? [analyse] : []));
   }
 

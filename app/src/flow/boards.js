@@ -1,5 +1,6 @@
 // Dalībnieka telefons (posms 03.d): vadītāja dators katra dalībnieka logā rāda savu QR kodu, un telefons redz tikai
 // šī dalībnieka mērķi un trāpījumus. Dati iet tieši starp ierīcēm; kameru šeit nevajag.
+import { aimedShots } from '../analysis/aim.js';
 import { analysisButton, closeAnalysis } from '../analysis/view.js';
 import { h } from '../shell/dom.js';
 import { el } from '../dom.js';
@@ -361,7 +362,8 @@ export function boardScreen(board, since, { live, action, note = null, sub = nul
       review.push(again);
     }
     // Pēc sērijas zem tabulas var atvērt kļūdu analīzi; bez tās turpina kā parasti.
-    const analyse = over && board.scored ? analysisButton(board.shots.map(([u, v]) => ({ u, v }))) : null;
+    const aimed = over && !board.hidden ? aimedShots(drillById(board.ex), shots) : null;
+    const analyse = aimed && analysisButton(aimed.shots, { aimed: aimed.aimed });
     if (analyse) review.push(analyse);
     // Atskaņošana un analīze vienā rindā; pārējās pogas (atjaunot, „Sapratu”) paliek zem tām pilnā platumā.
     if (review.length) nodes.push(h('div', { class: 'board-review' }, ...review));
