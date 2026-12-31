@@ -62,6 +62,13 @@ Zars `claude/project-thread-9p6pwo`. Nesaglabātu darbu nav.
 
 Agrākā nodošana (Codex audits, 0.45.0–0.49.2) ir [arhīvā](arhivs/HANDOFF_vesture_lidz_0.49.md). Versijas: [CHANGELOG](../CHANGELOG.md).
 
+## Zara `zsey8e` stāvoklis (31.12.2026. 07:45)
+
+- Paveikts, commit `04e3f88`: kartīte „Nav īstais mērķis” ar lodziņu „Atrasts” un „Vajag”; ar diviem aizsegtiem stūriem sākt nevar; pilns zīmējums un brīdinājumi visiem personas mērķiem; viena dalībnieka skatā attēla pogas rindā virs attēla.
+- Pārbaudīts ar imitētu kameru: skartās grupas, tai skaitā `bridinajumi.cjs` (kartites, nepareizs, vairaki, atskirt, kameras), punkti 10, 9, 8, 5. Pilnais komplekts nav laists; ar īstu kameru nav pārbaudīts; testa vidē nav.
+- Jādara: sapludināt ar zaru `tdnnrq` (viens konflikts `shooter.js`), tad kopīgajā 0.81.1 laist pilno komplektu un gaidīt Jāņa vārdu izvietošanai.
+- Novērojums, nav labots: imitācijā pēkšņa liela roka uz lapas sērijas laikā tiek ieskaitīta kā šāviens.
+
 ## Aprobācijas solis brīdinājumu kartītēm (0.81.1, zars `zsey8e`)
 
 LV: Treniņā pa vienam: (1) atvieno kameru, (2) aizsedz objektīvu ar roku, (3) pavērs kameru pret tukšu, gaišu sienu, (4) izslēdz gaismu, (5) noliec cita numura lapu, (6) noliec divas lapas ar vienu numuru, (7) atver „Atmiņu” un noliec gredzenu lapu, tad aizsedz tai divus stūrus, (8) noliec pareizo lapu un pirms sākuma aizsedz divus stūrus, (9) „Precizitātē 5” izvēlies vienai personai mērķus 1 un 2, sāc sēriju un pēc kārtas noņem katru lapu. Dažu sekunžu laikā kameras attēla vietā vai uz tā parādās tieši šīs situācijas kartīte un pēc novēršanas pazūd. 7. punktā abas reizes ir „Nav īstais mērķis” ar atrasto un vajadzīgo lapu, figūru uz lapas nav un sākt nevar; 8. punktā „Mērķis ir aizsegts”; 9. punktā abiem mērķiem ir krāsojums, „AUGŠA” un kodi, un kartīte nosauc noņemtā mērķa numuru. Ar divām kamerām kartīte ir tikai tās kameras attēlā, kurai ir traucējums.
