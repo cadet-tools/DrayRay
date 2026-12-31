@@ -1,6 +1,6 @@
 # Funkcionalitātes un prasību reģistrs
 
-Ģenerēts ar [registri.py](registri.py) no CONTROL datiem (`progress/data.json`, 2026-12-31T00:32:16Z) un [CHANGELOG](../../CHANGELOG.md). Identifikatori ir tie paši, kas CONTROL panelī. Jāņa sākotnējie formulējumi un papildinājumu vēsture: [prasību reģistrs](../DRYRAY_PLANS.md#jāņa-prasību-reģistrs) un [uzdevumi](../uzdevumi/).
+Ģenerēts ar [registri.py](registri.py) no CONTROL datiem (`progress/data.json`, 2026-12-31T00:46:59Z) un [CHANGELOG](../../CHANGELOG.md). Identifikatori ir tie paši, kas CONTROL panelī. Jāņa sākotnējie formulējumi un papildinājumu vēsture: [prasību reģistrs](../DRYRAY_PLANS.md#jāņa-prasību-reģistrs) un [uzdevumi](../uzdevumi/).
 
 Kolonnas: U uzbūvēts, A automātiski pārbaudīts (imitācija), T testa vidē, Ap Jāņa praktiski apstiprināts, P publicēts.
 
@@ -153,8 +153,8 @@ Kolonnas: U uzbūvēts, A automātiski pārbaudīts (imitācija), T testa vidē,
 
 | ID | Prasība | Statuss | Versija | Zars | U | A | T | Ap | P | Defekti | Turpmāk / piezīme |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 08-01 | Dienas izaicinājums | plānots | – | – | – | – | – | – | – | – | – |
-| 08-02 | Pamatkurss: drošība, stāja, satvēriens, tēmēšana, elpošana, mēlīte, sērija, ieskaite | plānots | – | – | – | – | – | – | – | – | Daļa apmācības satura jau ir 03. posmā |
+| 08-01 | Dienas izaicinājums | uzbūvēts | 0.76.0 | r9jpnf | jā | jā | – | – | – | – | Uzdevumu nosaka datums, sešu vingrinājumu saraksts; ieskaita dienas pirmo pilno sēriju. Zarā, gaida tavu atļauju testa videi |
+| 08-02 | Pamatkurss: drošība, stāja, satvēriens, tēmēšana, elpošana, mēlīte, sērija, ieskaite | uzbūvēts | 0.76.0 | r9jpnf | jā | jā | – | – | – | – | Astoņas nodarbības ar skaidrojumu, paškontroli un vingrinājumu; teksti ir melnraksts, sliekšņi izslēgti līdz 11. posmam. Zarā, gaida tavu atļauju testa videi |
 
 ## 09. Vadītāja vide
 
@@ -264,11 +264,16 @@ Katrs CHANGELOG ieraksts ar identifikatoru, no pirmās versijas. Ietver arī lab
 
 | ID | Versija | Ieraksts |
 |---|---|---|
+| V0.76.0-01 | 0.76.0 | „Dienas izaicinājums”: uzdevumu nosaka datums no saraksta ar sešiem vingrinājumiem. Dienā ieskaita pirmo pilno sēriju, nākamās ir treniņš. Lapā ir šodienas rezultāts, salīdzinājums ar iepriekšējo reizi tajā pašā uzdevumā un agrākie mēģinājumi. |
+| V0.76.0-02 | 0.76.0 | „Pamatkurss”: astoņas nodarbības (drošība, stāja, satvēriens, tēmēšana, elpošana, mēlīte, sērija, ieskaite) ar skaidrojumu, paškontroli un vingrinājumu. Nodarbības nav bloķētas; progress saglabājas šajā pārlūkā un ir redzams sākumā un sadaļā „Mans progress”. |
+| V0.76.0-03 | 0.76.0 | Nodarbību teksti ir melnraksts, līdz Jānis tos apstiprina. Vērtēšana ar punktu slieksni ir sagatavota, bet izslēgta līdz 11. posma fiziskajām pārbaudēm. |
+| V0.76.0-04 | 0.76.0 | Sākuma šūnām „Dienas izaicinājums” un „Pamatkurss” vairs nav žetona „Izstrādē”. |
 | V0.75.0-01 | 0.75.0 | „Mans progress”: viena vingrinājuma progresa līkne ar rekordu un pēdējo rezultātu. Punktu vingrinājumiem punkti, grupēšanai izkliede milimetros, „Ātrums” un „Uz signālu” laiks sekundēs. Vingrinājumu izvēlas filtrā; bez izvēles rāda pēdējo, kuram ir vismaz divas sērijas. |
 | V0.75.0-02 | 0.75.0 | Augšā sērijas un šāvieni šonedēļ un nedēļas pēc kārtas, kurās trenēts. |
 | V0.75.0-03 | 0.75.0 | Līknē ir tikai paša sērijas, ne dueļi un kopējie treniņi. Vingrinājumiem, kuru iznākums nav viens skaitlis, līknes nav, un to pasaka. |
 | V0.75.0-04 | 0.75.0 | Rēķina no jau saglabātajām sērijām; jaunus datus neglabā un nesūta. |
 | V0.75.0-05 | 0.75.0 | Studio: gatavie vingrinājumu un dueļu scenāriji der arī vadītāja nodarbībai (tā tie darbojas kopš 0.72.0). Duelim nodarbībā vajag vismaz divas pozīcijas, un Studio pasaka, ja scenārijam ir par maz mērķu. Agrāk saglabāto scenāriju režīms nemainās. |
+| V31.12.2026-01 | 31.12.2026 | Komentārs pie soļa un iesākts problēmas ziņojums saglabājas pats arī bez vērtējuma, ir redzams citā ierīcē un CONTROL sadaļā „Tavi komentāri”. Soli tas neapstiprina. |
 | V30.12.2026-01 | 30.12.2026 | Testa vides augšējā joslā slēdzis „Aprobācija”: atsevišķā pārlūka logā atveras panelis ar soļiem, rezultātu, komentāriem, attēliem, problēmu ziņošanu un progresu. Programma un publiskā vide nav mainīta. Apraksts: [aprobācijas režīms](../../docs/makets/aprobacijas-rezims/README.md). |
 | V0.74.0-01 | 0.74.0 | Ceļvedis pārbūvēts, lai darbotos interaktīvi: gredzens ap īsto pogu un maza kartīte, kas programmu neaizsedz; pogas spiež pats lietotājs, un ceļvedis iet līdzi. Slaidu logs ir aizstāts. |
 | V0.74.0-02 | 0.74.0 | 13 scenāriji visās 7 tēmās ar „Vadi mani” (telefonā bez vadītāja scenārijiem), lauks „Ko gribi izdarīt?”, „?” poga augšējā joslā, progress un iesāktais solis saglabājas šajā pārlūkā. |
