@@ -11,6 +11,12 @@ Mērķa meklēšana (zars `claude/project-thread-tdnnrq`):
 - „Netvert”: ja vienai kamerai ir vairāki mērķi, katru rāda pietuvinātu savā loga daļā. Ar „Tvert” attēls ir kā līdz šim.
 - Ja kamerā ir vingrinājumam derīga lapa, programma to paņem, nevis paliek pie nederīgās. Ja divām lapām ir viens numurs, to pasaka un piedāvā drukāt ar citu numuru.
 
+Lapu kodi (zars `claude/project-thread-phb69s`):
+
+- Ja kamerā ir divas lapas ar vienu numuru, programma ņem vingrinājumam derīgo. Sākt neļauj tikai tad, ja der abas vai nav skaidrs, kura.
+- Jaunām mērķu lapām apakšā pa vidu ir piektais kods, kas pasaka lapas veidu. Stūru kodi nav mainīti: agrāk drukātās lapas der, tām veidu nosaka pēc zīmējuma. Vadības lapas nav mainītas.
+- Drukājot programma piedāvā nākamo numuru (1–8), nevis vienmēr 1. Drukas lapā numuru var izvēlēties pats.
+
 Brīdinājumu kartītes parādās tikai savā situācijā un tajā attēlā, uz kuru tās attiecas.
 
 - Tukša, gaiša siena vairs nav „Kamera ir aizsegta”, bet „Mērķis nav redzams”. „Kamera ir aizsegta” ir tikai sarkanīgam attēlam bez malām (roka); ja attēls ir vienkārši tumšs, kartīte saka „Kamera aizsegta vai ir tumšs”, un melnam attēlam „Kameras attēls ir melns”.

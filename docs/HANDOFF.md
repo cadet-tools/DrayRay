@@ -17,9 +17,6 @@ Lapa ir projekta vadības centrs: paralēlie darbi, rinda uz testa vidi, aprobā
 | `main` un publiskā vide | 0.49.3: 0.49.2 funkcijas ar īstu kameru (Jānis 28.12.) |
 | Testa vide | **0.81.0**, zars `claude/project-thread-r9jpnf` commit `ca97540`, izvietota 31.12. 06:48 un pārbaudīta dzīvajā adresē (būve `5633b9e`), [PR 34](https://github.com/cadet-tools/DrayRay/pull/34) (melnraksts), gaida Jāņa aprobāciju. Kopīgā versija ar Jāņa vārdu „es gaidu ar visiem labojkumiem versiju” (31.12.): pilns rezultāts pēc katra vingrinājuma (B-10), vadības lapas pogas, lodziņš, uzraksti un atskaite (B-11), katram vingrinājumam savs mērķis (B-12), kameras un mērķa brīdinājumu kartītes, redzami rokturi (06-23), balss komandas un klausīšanās (K-10). Pilnais komplekts uz `ca97540`: 167 no 167 grupām, 3113 pārbaudes ar imitāciju ([darbs](https://github.com/cadet-tools/DrayRay/actions/runs/52899544208)); izvietošana aktīvas 0.77.0 aprobācijas laikā ar Jāņa vārdu „maini versiju”. Iepriekšējā: 0.77.0, commit `b6ce0a1` |
 | Aprobācijas soļi par jauno | AP-134 līdz AP-149; jāatkārto AP-54, AP-125, AP-128 un AP-139. Pamatkursa teksti ir melnraksts (CONTROL L24) |
-| Gaida Jāņa vārdu testa videi | 0.81.1, zars `claude/project-thread-zsey8e` jaunākais commit: brīdinājumu kartīšu precizējumi un kartīte „Nav īstais mērķis”; pilnais komplekts nav laists |
-| Mērķa meklēšana un maiņa (0.81.1 daļa) | zars `claude/project-thread-tdnnrq`, pamatā wquo68 `6f7615d`. **Uzbūvēts:** pazuduša mērķa meklēšana, logs „Izmantot”/„Neizmantot”, slēdzis mērķa maiņai sērijā (sākumā izslēgts), „Netvert” rūtis, derīgās lapas paņemšana ([prasības un noklusējumi](DRYRAY_PLANS.md#jāņa-prasību-reģistrs)). **Imitācijā izturēts pēc apvienošanas:** `mekle.cjs` visas 6 grupas, `valodas.cjs`, `versija`, `suite score`. **Nav izdarīts:** pilnais komplekts; ekrānuzņēmumu apskate pēc pēdējās apvienošanas; lietotāja instrukcija, `USER_GUIDE.md`, `content/guide.js`; CONTROL soļi (no AP-150); īsta kamera. **Nākamais solis:** iesaukt šo zaru wquo68, tad phb69s (lapas veida kods, dvīņu izšķiršana; tur maina `sheetWatch.js`, `camera.js`, `retarget.js` izsaukumus), laist `visi.cjs` un vienreiz jautāt Jānim par testa vidi. Atrasts defekts K18 ([neatrisinātie](DRYRAY_NEATRISINATIE.md)) |
-
 | Gaida Jāņa vārdu testa videi | 0.81.1, kopējais zars `claude/project-thread-wquo68`; NAV izvietota. Saturs un nākamais solis: [turpināt no šejienes](#0811-turpināt-no-šejienes-3112-0747) |
 | Nākamie plāna darbi | zars `claude/project-thread-wquo68`: [secība](DRYRAY_PLANS.md#paralēlā-izstrāde-kopš-31122026) |
 | Studio | scenāriju bibliotēka (ST 1. solis) ir testa vidē kopš 0.71.0 |
@@ -41,11 +38,11 @@ Testa vidē ir **0.81.0** (`ca97540`), publiski 0.49.3. Nākamā versija **0.81.
 | Robežas līnija visā augstumā (06-23), precīzākas brīdinājumu kartītes | `claude/project-thread-wquo68` `941c017` | apvienots; pilnais komplekts 169/169 grupas (imitācija) |
 | „Nav īstais mērķis” ar lodziņu „Atrasts/Vajag”; pilns zīmējums visiem personas mērķiem; attēla pogas virs attēla | `claude/project-thread-zsey8e` `04e3f88` | apvienots wquo68 `6f7615d`; izturētas skartās grupas, pilnais komplekts nav laists |
 | Vadības lapa visos vingrinājumos, lodziņš līdz malai (06-25) | `claude/project-thread-umzq6v` `88689ef` | apvienots wquo68; tāpat |
-| Pazudis mērķis: rāda visu attēlu un meklē citu; mērķa maiņa sērijas laikā | `claude/project-thread-tdnnrq` `e7d125b` | **nav apvienots un nav pabeigts**; konflikts `app/src/shooter.js` ar zsey8e `04e3f88` |
+| Pazudis mērķis: rāda visu attēlu un meklē citu; mērķa maiņa sērijas laikā | `claude/project-thread-tdnnrq` | apvienots wquo68 (gala commit `5b441fa`), instrukcijas uzrakstītas |
 
 **Atvērts:** B-13, rokas aizsardzība vadības lapai ar īstu kameru nedarbojas līdz galam; Jānis lēma atstāt un testēt vēl. Risinājums (poga ar diviem trāpījumiem) ir sākts zarā `claude/project-thread-umzq6v`, commiti `ec30d48` un `ffcfeab`: **nepabeigts, vēl neapvienot**; derīgais stāvoklis ir `88689ef`.
 
-**Nākamie soļi:** (1) sagaidīt vai pabeigt `tdnnrq` un apvienot to `wquo68`; (2) pilnais komplekts (`cd tests/audits && node visi.cjs`, ap 30 min) un ekrānu apskate datorā un telefona izmērā; vizuālajām atsaucēm viena dalībnieka skats mainās ar Jāņa vārdu; (3) CONTROL uzskaitē AP soļi no AP-150; (4) **vienreiz** prasīt Jāņa vārdu testa videi; (5) `wquo68` iesūtīt `claude/project-thread-r9jpnf` bez `[skip ci]` (PR 34) un pārbaudīt dzīvajā adresē. Aktīvas aprobācijas aizsardzību neapiet: Jāņa atļauja bija tikai 0.81.0.
+**Nākamie soļi:** (1) sagaidīt `umzq6v` (poga ar diviem trāpījumiem, B-13) un `phb69s` (lapas veida kods) gala commitus un apvienot tos `wquo68`; (2) pilnais komplekts (`cd tests/audits && node visi.cjs`, ap 30 min) un ekrānu apskate datorā un telefona izmērā; vizuālajām atsaucēm viena dalībnieka skats mainās ar Jāņa vārdu; (3) CONTROL uzskaitē AP soļi no AP-150; (4) **vienreiz** prasīt Jāņa vārdu testa videi; (5) `wquo68` iesūtīt `claude/project-thread-r9jpnf` bez `[skip ci]` (PR 34) un pārbaudīt dzīvajā adresē. Aktīvas aprobācijas aizsardzību neapiet: Jāņa atļauja bija tikai 0.81.0.
 
 ## Tveršanas un vadības lapu pavediens: nodošana 30.12.2026.
 
@@ -103,23 +100,14 @@ Ieraksta CONTROL, kad versija ir testa vidē (vajag drukātas lapas un kameru).
 - **Ko darīt:** 1) atver vingrinājumu sarakstu un salīdzini lapu attēlus. 2) „Atmiņa” ar lapu „Figūras un cipari”, skatos „Kamera” un „Grafiskais”. 3) „Ķīlnieks” ar savu lapu. 4) Noliec kamerai priekšā divas dažādas lapas, abas ar numuru 1, tad vienu noņem.
 - **Kam jānotiek:** 1) katram vingrinājumam redzama tā lapa. 2) Visa lapa zilgani iekrāsota, trīs figūras dzeltenas līdz signālam. 3) Pēc signāla dzeltens ir tikai uzbrucējs. 4) Paziņojums par vienādo numuru, „Sākt” nav pieejams; pēc noņemšanas ir.
 
-## Lapu kodi pa veidiem (nepabeigts, 31.12.2026.)
+## Lapu kodi pa veidiem (31.12.2026.)
 
-Zars `claude/project-thread-phb69s`, pamats `wquo68` `6f7615d`. **Programmas kods vēl nav mainīts.** Gala versiju nodod pavedienam „Turpināt 13 posmu attīstības plānu”.
+Zars `claude/project-thread-phb69s`, apvienots ar `wquo68` `2e821df`. Uzbūvēts; pārbaudīts tikai ar imitētu kameru; nav testa vidē un nav Jāņa apstiprināts. Kā strādā: [arhitektūra](DRYRAY_ARCHITECTURE.md).
 
-**Atrasts (0.81.0, īpašnieka attēls):** jaunā lapa „Figūras un cipari” un vecā gredzenu lapa abas ir mērķis 1 (nolasīti kodi 10, 20, 30, 40). Stūru kodi pasaka tikai numuru, ne lapas veidu; veidu nosaka pēc zīmējuma (`sheetCheck.js`). Drukājot pa vienai (`generator.html?t=…`), numurs vienmēr sākas no 1, tāpēc sakrīt. Numuriem 1–48 un vadības lapām savā starpā kodi nesakrīt. Numuru 1–4 kodi kopš agrākajām versijām nav mainīti: vecās lapas der.
-
-**Īpašnieka lēmums:** ieviest abus labojumus; zīmējuma lasīšanai neuzticas, vēlas atšķirīgus kodus un ir gatavs drukāt jaunas lapas. Pirms drukāšanas jāpasaka, kuras.
-
-**Kāpēc ne atsevišķi stūru kodi katram veidam:** 9 veidi × 8 pozīcijas × 4 stūri = 288, bet vārdnīcā DICT_4X4_250 ir 250 kodi, un 228 jau lietoti.
-
-**Izvēlētais plāns (vēl nav pārbaudīts):**
-1. Piektais kods lapas apakšā pa vidu, 35 mm (x 87,5–122,5; y 250–285 mm), pasaka veidu. Brīvi 22 kodi: 0, 196–199, 233–249; vajag 9. Stūru kodi nemainās. Lapas nosaukumu pārceļ augšā pie numura, kodu rindu zem jaunā koda.
-2. `sheetAt(camera, Hinv)` failā `targets/sheetCheck.js`: vispirms veida kods paredzētajā vietā, zīmējums tikai vecām lapām. Lieto `sheetWatch.js` un `retarget.js`.
-3. Dvīņi: kamerā no divām lapām ar vienu numuru `camera.markers` atstāj tikai derīgās kodus (grupē pēc ģeometrijas, atceras abu vietas arī sērijas laikā); `camera.doubled` paliek tikai, ja der abas vai neviena.
-4. Druka piedāvā nākamo numuru 1–8 (glabā ierīcē), nevis vienmēr 1.
-5. Izmērīt koda un zīmējuma uzticamību: attālums, tumsa, troksnis, slīpums, daļējs aizsegums.
-
-**Nākamais solis:** iesaukt `claude/project-thread-tdnnrq` (`e7d125b` vai jaunāku; konflikts `app/src/shooter.js`), izvēlēties 9 kodus ar lielāko savstarpējo atšķirību, tad 1. punkts. Ar pavedienu „Atrast jaunu mērķi, kad iepriekšējais pazūd” pieteikts sadalījums: `camera.js` un `sheetWatch.js` maina šis darbs, `retarget.js` loģiku tas; apstiprinājums vēl nav saņemts.
-
-**Līdz tam:** divas lapas ar vienu numuru nelikt vienā kadrā; jaunas lapas pagaidām nedrukāt.
+- **Atrasts:** īpašnieka divas lapas (vecā gredzenu un jaunā figūru) abas ir mērķis 1. Numuriem 1–48 un vadības lapām savā starpā kodi nesakrīt; numuru 1–4 kodi nav mainīti kopš agrākajām versijām.
+- **Kāpēc piektais kods, nevis citi stūru kodi:** 9 veidi × 8 numuri × 4 stūri = 288, bet vārdnīcā ir 250 kodi.
+- **Mērījums (imitēti attēli, 36 lapas, pareizi kods / zīmējums):** labos apstākļos līdz 100 px platai lapai 36/36; roka pār 70 % zīmējuma 36/22; atspīdums 36/12; ļoti tumšs 35/25; ļoti tālu (65 px) 4/11. Nepareizu veidu nenosauca neviens. Ar īstu kameru nav mērīts.
+- **Druka:** vecās lapas der, obligāti nekas nav jādrukā. Ieteicams no jauna izdrukāt lietotās mērķu lapas, bet tikai no versijas, kas ir testa vidē. Vadības lapas nav jādrukā.
+- **Aprobācijas solis (LV):** Noliec blakus veco gredzenu lapu un figūru lapu, abas ar numuru 1. Atver „Precizitāti 5”: mērķis ir uz gredzeniem. Atver „Atmiņu”: mērķis ir uz figūrām. Aizsedz figūru lapu: programma nepāriet uz gredzeniem. Studio izdrukā divas lapas pa vienai: numuri ir pēc kārtas un apakšā ir piektais kods.
+- **Approval step (EN):** Put the old ring sheet and the shapes sheet side by side, both number 1. Open Precision 5: the target is on the rings. Open Memory: the target is on the shapes. Cover the shapes sheet: the app does not move to the rings. In Studio print two sheets one at a time: the numbers follow each other and there is a fifth code at the bottom.
+- **Pārbaude:** `node drilli.cjs <ports> viensNumurs`, `drukasNumurs`; `node mekle.cjs <ports> numurs`.
