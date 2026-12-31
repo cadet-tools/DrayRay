@@ -3,8 +3,9 @@
 // Lieto savu uztveršanas dzinēju; dalībnieku logu uztveršanu nemaina. Vajag automātisko mērķa atrašanu.
 import { TARGET_CONFIG } from '../config.js';
 import { HitEngine } from '../engine/hitEngine.js';
-import { calibrationFromMarkers } from '../aruco-opencv.js';
+import { calibrationFromMarkers, markerModelCorners } from '../aruco-opencv.js';
 import { applyHomography } from '../homography.js';
+import { toTarget } from '../engine/geometry.js';
 import { sheetById } from '../targets/catalog.js';
 import { controlSet } from '../targets/codes.js';
 import { CONTROL_SHEETS, controlScope, applies } from './scope.js';
@@ -13,9 +14,19 @@ export const PAUSE_MS = 2500;  // pēc darbības tik ilgi nākamo neizpilda
 const MOVE_LIMIT = 0.03;       // lielāka nobīde (daļa no lapas platuma): lapa vai kamera kustas
 const KEEP_MS = 3000;          // tik ilgi vietu atceras, ja kodus īsi aizsedz (lāzera punkts, roka)
 const PAD = 0.06;              // rezerve ap lapu (daļa no lapas platuma)
+const RELEASE_MS = 200;        // tik ilgi punkta nedrīkst būt, lai nākamais būtu jauns spiediens
+const DWELL_MS = 250;          // punktam, kas pogā ieslīd no malas, tajā jāpaliek tik ilgi
+const STUCK_MS = 3000;         // punkts, kas nepazūd: iemācās to par fonu, citādi tas bloķētu lapu
+const MIN_CODES = 2;           // ar tik redzamiem kodiem lapas vieta vēl ir droša
+const CODE_SHIFT = 0.05;       // redzama koda nobīde no gaidītās vietas (daļa no lapas platuma)
 const ZONES = sheetById('control').zones;
 
 export const controlZone = (u, v) => ZONES.find((z) => u >= z.x && u <= z.x + z.w && v >= z.y && v <= z.y + z.h)?.id || null;
+
+const sheetWidth = (Hinv) => {
+  const v = TARGET_CONFIG.targetAspect / 2, a = applyHomography(Hinv, 0, v), b = applyHomography(Hinv, 1, v);
+  return Math.hypot(a.x - b.x, a.y - b.y);
+};
 
 export class ControlWatch {
   // onAction(zona, k): 'start-stop' | 'clear' no lapas k. onFound(): lapa ieraudzīta pirmo reizi.
@@ -41,9 +52,16 @@ export class ControlWatch {
 
   _updateSheet(camera, k, now) {
     let state = this.cameras.get(camera)?.get(k);
-    const cal = camera.ready && camera.frameData ? calibrationFromMarkers(camera.markers, controlSet(k), TARGET_CONFIG) : null;
-    // Lapa nav redzama: aizmirst fonu, lai vecajā vietā nekas netiktu ieskaitīts.
-    if (!cal) { if (state) state.Hinv = null; return; }
+    const usable = camera.ready && camera.frameData;
+    const cal = usable ? calibrationFromMarkers(camera.markers, controlSet(k), TARGET_CONFIG) : null;
+    if (!cal) {
+      if (!state?.Hinv) return;
+      // Lapa nav redzama ilgāk: aizmirst vietu un fonu, lai tur nekas netiktu ieskaitīts.
+      if (now - state.seen > KEEP_MS) { state.Hinv = null; return; }
+      // Kādu kodu brīdi nenolasa (maza lapa, roka, lāzers): turpina zināmajā vietā, ja pārējie kodi to apstiprina.
+      if (usable && this._holds(camera, k, state)) this._watch(camera, k, state, now); else state.blind = true;
+      return;
+    }
     if (!state) {
       if (!this.cameras.has(camera)) this.cameras.set(camera, new Map());
       this.cameras.get(camera).set(k, state = { engine: new HitEngine(this.settingsFor(camera)), Hinv: null });
@@ -52,26 +70,65 @@ export class ControlWatch {
     const centre = (Hinv) => applyHomography(Hinv, 0.5, aspect / 2);
     const moved = !state.Hinv || (() => {
       const a = centre(state.Hinv), b = centre(cal.Hinv);
-      const edge = applyHomography(cal.Hinv, 0, aspect / 2), other = applyHomography(cal.Hinv, 1, aspect / 2);
-      return Math.hypot(a.x - b.x, a.y - b.y) > MOVE_LIMIT * Math.hypot(edge.x - other.x, edge.y - other.y);
+      return Math.hypot(a.x - b.x, a.y - b.y) > MOVE_LIMIT * sheetWidth(cal.Hinv);
     })();
+    state.H = cal.H;
     state.Hinv = cal.Hinv;
     state.seen = now;
     state.area = [[-PAD, -PAD], [1 + PAD, -PAD], [1 + PAD, aspect + PAD], [-PAD, aspect + PAD]].map(([u, v]) => applyHomography(cal.Hinv, u, v));
+    if (!this.found) { this.found = true; this.onFound?.(); }
     if (moved) {
       state.engine.reset();
       state.engine.resetBackground();
       state.engine.holdFrom(now);
+      state.dot = null;
+      state.engine.observe(this._frame(camera), this._geometry(state));
+      return;
     }
-    if (!this.found) { this.found = true; this.onFound?.(); }
-    const frame = { image: camera.frameData, width: camera.processCanvas.width, height: camera.processCanvas.height, gain: camera.exposureGain || 1 };
-    const geometry = { H: cal.H, Hinv: cal.Hinv, aspect };
-    if (moved) { state.engine.observe(frame, geometry); return; }
-    const event = state.engine.process(frame, geometry, now, false);
-    if (event?.type !== 'hit' || now - (this.lastAction.get(k) ?? -1e9) < PAUSE_MS) return;
-    const zone = controlZone(event.u, event.v);
-    if (!zone) return;
-    this.lastAction.set(k, now);
-    this.onAction(zone, k);
+    this._watch(camera, k, state, now);
+  }
+
+  // Vai redzamie lapas kodi ir tur, kur tiem jābūt.
+  _holds(camera, k, state) {
+    const ids = controlSet(k), model = markerModelCorners(TARGET_CONFIG);
+    const limit = CODE_SHIFT * sheetWidth(state.Hinv);
+    const seen = Object.keys(ids).map((key) => [model[key][0], camera.markers.find((m) => m.id === ids[key])?.corners[0]]).filter(([, at]) => at);
+    return seen.length >= MIN_CODES && seen.every(([m, at]) => {
+      const p = applyHomography(state.Hinv, m.x, m.y);
+      return Math.hypot(p.x - at.x, p.y - at.y) <= limit;
+    });
+  }
+
+  _frame(camera) {
+    return { image: camera.frameData, width: camera.processCanvas.width, height: camera.processCanvas.height, gain: camera.exposureGain || 1 };
+  }
+
+  _geometry(state) { return { H: state.H, Hinv: state.Hinv, aspect: TARGET_CONFIG.targetAspect }; }
+
+  // Seko punktam, nevis tikai tā pirmajam kadram: lāzeru bieži iededz blakus un ieved pogā.
+  _watch(camera, k, state, now) {
+    const { engine } = state, frame = this._frame(camera), geometry = this._geometry(state);
+    // Pēc pārtraukuma fons var būt mainījies: šo kadru ņem par jaunu atsauci.
+    if (state.blind) { state.blind = false; state.dot = null; engine.reset(); engine.captureBackground(frame, geometry, true); return; }
+    engine.process(frame, geometry, now, false);
+    const at = engine.present && engine.lastLaser?.detected ? engine.changeAt(frame, geometry) : null;
+    if (!at) {
+      if (state.dot && now - state.dot.last > RELEASE_MS) state.dot = null;
+      return;
+    }
+    const p = toTarget(geometry, at.x, at.y);
+    const zone = p && controlZone(p.x, p.y);
+    // used: šis punkts pogu jau nospiedis vai iededzies pauzē pēc iepriekšējās darbības.
+    const fresh = !state.dot;
+    const dot = state.dot ||= { since: now, zone, zoneSince: now, used: now - (this.lastAction.get(k) ?? -1e9) < PAUSE_MS };
+    dot.last = now;
+    if (zone !== dot.zone) { dot.zone = zone; dot.zoneSince = now; }
+    if (zone && !dot.used && (fresh || now - dot.zoneSince >= DWELL_MS)) {
+      dot.used = true;
+      this.lastAction.set(k, now);
+      this.onAction(zone, k);
+      return;
+    }
+    if (now - dot.since >= STUCK_MS) { dot.since = now; engine.captureBackground(frame, geometry, true); }
   }
 }

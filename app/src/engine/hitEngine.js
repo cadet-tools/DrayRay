@@ -268,6 +268,14 @@ export class HitEngine {
     };
   }
 
+  // Kur šajā kadrā ir lielākā izmaiņa pret fonu; ja tādas nav, pēdējā punkta vieta. Neko nemaina.
+  // Spilgtākais pikselis blakus var būt baltais papīrs, tāpēc mazām pogām der izmaiņa, ne spilgtums.
+  changeAt(frame, geometry) {
+    const cur = this._bgGrid && this._regionGrid(frame, geometry);
+    const spot = cur && findDeltaSpot(this._bgGrid, cur, frame.width, frame.height);
+    return spot && spot.delta >= this.deltaMin() ? spot : this.lastLaser;
+  }
+
   _detectAbsolute(frame, geometry, relaxed) {
     const base = this.threshold(frame.gain);
     const thr = relaxed ? Math.max(65, base - 35) : base;
