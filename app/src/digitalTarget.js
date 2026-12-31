@@ -295,6 +295,8 @@ export function drawDigitalTarget(ctx, canvas, shots, config, options = {}) {
   ctx.fillStyle = '#1a1f1e';
   ctx.fillRect(0, 0, W, Hh);
 
+  if (layout.pageW <= 0 || layout.pageH <= 0) return []; // logs tik zems, ka lapai nav vietas
+
   if (picture) {
     const { ox, oy, drawW, drawH, pageOx, pageOy, pageW, pageH } = layout;
     ctx.fillStyle = '#b8b8b8';
