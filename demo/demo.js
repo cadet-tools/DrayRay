@@ -43,7 +43,8 @@
   // Maigs kontrasts kā mēreni eksponētā kamerā. Balts papīrs ar melniem marķieriem dažos izmēros
   // bloķē šāvienu ieskaitīšanu (zināmā, vēl neatrisinātā problēma K1), un demonstrācija apstātos.
   const PAPER = '#a0a0a0', INK = '#262626';
-  function sheet(ids) {
+  // art: vingrinājuma lapas zīmējums; bez tā gredzenu mērķis.
+  function sheet(ids, art) {
     const c = document.createElement('canvas');
     c.width = 210 * MM;
     c.height = 297 * MM;
@@ -51,6 +52,16 @@
     x.scale(MM, MM);
     x.fillStyle = PAPER;
     x.fillRect(0, 0, 210, 297);
+    if (art) {
+      // Tas pats papīra tonis, kas gredzenu mērķim.
+      x.filter = 'brightness(.83)';
+      x.drawImage(art, 12, 12, 186, 273);
+      x.filter = 'none';
+    } else rings(x);
+    corners(x, ids);
+    return c;
+  }
+  function rings(x) {
     const step = 186 * 0.045, ring = (r) => { x.beginPath(); x.arc(105, 148.5, r, 0, 7); };
     x.fillStyle = '#3c3c3c';
     ring(step * 4);
@@ -63,6 +74,8 @@
       x.fillStyle = s >= 7 ? PAPER : INK;
       for (const side of [-1, 1]) x.fillText(String(s), 105 + side * step * (10.5 - s), 148.5 + step * 0.22);
     }
+  }
+  function corners(x, ids) {
     [[12, 12], [163, 12], [163, 250], [12, 250]].forEach(([mx, my], i) => {
       x.fillStyle = PAPER;
       x.fillRect(mx - 3, my - 3, 41, 41);
@@ -72,17 +85,28 @@
       const cell = 35 / 6;
       bits[ids[i]].forEach((row, r) => row.forEach((on, k) => { if (on) x.fillRect(mx + (k + 1) * cell, my + (r + 1) * cell, cell + 0.02, cell + 0.02); }));
     });
-    return c;
   }
 
   /* ---------- Imitētās kameras ---------- */
   const W = 1280, H = 720;
   const setup = () => { try { return JSON.parse(localStorage.getItem('dryray_settings_v1')).setup || {}; } catch (_) { return {}; } };
   const cameras = [0, 1, 2, 3].map((no) => ({ no, id: `demo-${no + 1}`, dots: new Map() }));
-  let sheets = null;
+  let sheets = null, shown = '';
+  // Katram vingrinājumam sava lapa (body data-sheet no programmas).
+  async function sheetsNow() {
+    const id = document.body.dataset.sheet || 'rings';
+    if (sheets && shown === id) return;
+    let art = null;
+    if (id !== 'rings') {
+      const [{ sheetById }, { sheetImage }] = await Promise.all([import('./src/targets/catalog.js'), import('./src/targets/picture.js')]);
+      art = sheetImage(sheetById(id));
+      await art.decode();
+    }
+    sheets = IDS.map((ids) => sheet(ids, art));
+    shown = id;
+  }
 
   function open(cam) {
-    sheets ||= IDS.map(sheet);
     // Attēlā ir tik mērķu, cik dalībnieku.
     const n = Math.min(4, Math.max(1, Number(document.body.dataset.shooters) || setup().shooterCount || 1));
     const w = [430, 420, 380, 290][n - 1], gap = (W - n * w) / (n + 1);
@@ -149,6 +173,7 @@
   const devices = {
     addEventListener() {}, removeEventListener() {},
     async getUserMedia(want) {
+      await sheetsNow();
       const id = want?.video?.deviceId?.exact;
       return open(cameras.find((c) => c.id === id) || cameras[0]);
     },

@@ -20,7 +20,8 @@ export function sheetImage(sheet, onLoad) {
   return image;
 }
 
-const outline = (z) => (z.shape === 'poly' ? z.points
+// Zonas kontūra kā punktu saraksts (u, v).
+export const outline = (z) => (z.shape === 'poly' ? z.points
   : z.shape === 'rect' ? [[z.x, z.y], [z.x + z.w, z.y], [z.x + z.w, z.y + z.h], [z.x, z.y + z.h]]
     : Array.from({ length: 32 }, (_, i) => [z.cx + z.r * Math.cos((i / 16) * Math.PI), z.cy + z.r * Math.sin((i / 16) * Math.PI)]));
 

@@ -30,7 +30,8 @@ const day = (time) => new Date(time).toLocaleDateString(locale(), { day: '2-digi
 // all: šāvienu skaits sērijā, ja analīzei atstāti tikai viena mērķa šāvieni.
 const name = (r) => (exercise(r.exercise) ? exerciseName(exercise(r.exercise), r.all ?? r.shots.length) : r.exercise);
 // Zonu lapas sērijām augstākais rezultāts un zīmējums nāk no lapas, ne no gredzeniem.
-const sheetOf = (r) => { const id = drill(r.exercise)?.sheet; return id ? sheetById(id) : null; };
+// „Atmiņa” līdz 0.77.0 bija uz gredzeniem: ja šāvienam ir vairāk punktu, nekā lapa dod, sēriju rāda uz gredzeniem.
+const sheetOf = (r) => { const id = drill(r.exercise)?.sheet, sheet = id ? sheetById(id) : null; return sheet && !r.shots.some((s) => s.score > zoneMax(sheet)) ? sheet : null; };
 const max = (r) => r.shots.length * (sheetOf(r) ? zoneMax(sheetOf(r)) : TARGET_CONFIG.rings);
 const points = (r) => `${r.total} / ${max(r)}`;
 const percent = (r) => (r.total / max(r)) * 100;

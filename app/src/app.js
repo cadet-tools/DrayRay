@@ -16,6 +16,8 @@ import { DrillView, drillOptions, passMarkFor } from './drills/view.js';
 import { drill as drillById } from './drills/catalog.js';
 import { showSafety } from './flow/safety.js';
 import { SoloView } from './flow/solo.js';
+import { sheetsFor } from './targets/fits.js';
+import { watchSheets } from './targets/sheetWatch.js';
 import { watchGroup } from './flow/groupLive.js';
 import { initFeed } from './flow/feed.js';
 import { initSideWidth } from './flow/sideWidth.js';
@@ -381,6 +383,7 @@ const solo = new SoloView({
   }
 });
 watchGroup(() => session);
+watchSheets({ getSession: () => session, busy: () => drillView.busy });
 const renderPosts = postPicks({
   getSession: () => session,
   onChange(list) { ((saved.solo ||= {}).windowPosts ||= [])[0] = list; store(); }
@@ -479,7 +482,7 @@ async function launch(isSolo, friends = 0, task = null, assign = null) {
   const scored = ex.scored;
   const shotCount = task ? Infinity : assign?.shots ? assign.shots : isSolo || friends ? shotsFor(ex, state.shotCount) : state.shotCount;
   const common = {
-    deviceIds, cameraLabels, shotCount, detectionMode, cameraProfile, openPhone: RELAY_URL ? openPhoneDialog : null,
+    deviceIds, cameraLabels, shotCount, detectionMode, cameraProfile, sheets: sheetsFor(ex.id), openPhone: RELAY_URL ? openPhoneDialog : null,
     onControl: (zone, sheet) => { if (session === current) controlAction(zone, sheet); },
     onFinish(shooter) {
       if (task) return; // vingrinājuma rezultātu saglabā drills/view.js
@@ -519,6 +522,7 @@ async function launch(isSolo, friends = 0, task = null, assign = null) {
   session = current;
   // Publiskā demonstrācija pēc šī zina, cik mērķu zīmēt imitētajā attēlā.
   document.body.dataset.shooters = String(current.setup.shooterCount);
+  document.body.dataset.sheet = current.setup.sheets?.[0] || '';
   keepAwake();
   panel.applySaved(current);
   panel.showShotCount(shotCount);

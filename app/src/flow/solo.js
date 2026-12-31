@@ -83,7 +83,7 @@ export class SoloView {
     const found = shooter.targetsFound;
     const start = el('soloStart');
     start.disabled = !safe || !found || running;
-    put(start, !safe ? 'solo.needSafety' : !found ? 'solo.needTarget' : 'one.start');
+    put(start, !safe ? 'solo.needSafety' : shooter.wrongSheet ? 'sheet.need' : !found ? 'solo.needTarget' : 'one.start');
     el('soloTest').disabled = !found;
     el('soloTogether').querySelectorAll('button').forEach((b) => { b.disabled = !safe || running; });
     put(el('soloTest'), state === 'armed' ? 'win.testOff' : 'solo.test');

@@ -305,6 +305,7 @@ export class Session {
     if (this.cameras.some((c) => c.dark)) return ['cam.black', 'bad'];
     const problem = list.find((s) => s.targetProblem);
     if (problem) return [problem.targetProblem === 'moved' ? 'status.targetMoved' : 'status.targetLost', 'bad'];
+    if (list.some((s) => s.wrongSheet && !s.isActive)) return ['sheet.need', 'bad'];
     if (count('isPaused')) return ['status.paused', 'warn'];
     const done = count('isDone');
     if (count('isLive')) return done ? ['status.liveDone', 'live', { n: done, of }] : ['status.live', 'live'];
@@ -348,7 +349,7 @@ export class Session {
     el('pauseAllBtn').disabled = !live && !paused;
     el('stopAllBtn').disabled = !this.isBusy;
     el('restartAllBtn').disabled = !this.shooters.length;
-    el('startAllBtn').disabled = this.shooters.every((s) => (s.isActive && !s.halted) || (!s.isActive && !!s.blockedBy()));
+    el('startAllBtn').disabled = this.shooters.every((s) => (s.isActive && !s.halted) || (!s.isActive && (!!s.blockedBy() || !!s.wrongSheet)));
   }
 
   // „Loga lielums”: rindai un kolonnai, kurā logs atrodas, dod lielāku daļu no režģa.

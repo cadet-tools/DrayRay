@@ -6,7 +6,10 @@ import { audio } from '../audio.js';
 import { toast } from '../ui.js';
 import { addResult } from '../results.js';
 import { DrillRun } from './run.js';
+import { marksFor } from './marks.js';
 import { sheetById } from '../targets/catalog.js';
+import { sheetsFor } from '../targets/fits.js';
+import { sheetNames } from '../targets/sheetWatch.js';
 import { zoneMax } from '../targets/zoneHit.js';
 import { ruleOf } from './rules.js';
 
@@ -118,9 +121,21 @@ export class DrillView {
         else if (this.run.phase === 'ready' && this._roster() !== this.roster) this._build();
       }
       const ready = String(this.run.isReady);
-      if (ready !== this.bar.dataset.ready) this.render();
+      const wrong = this.session.shooters.map((s) => s.wrongSheet).join();
+      if (ready !== this.bar.dataset.ready || wrong !== this.wrong) { this.wrong = wrong; this.render(); }
     };
     this._watch = requestAnimationFrame(watch);
+  }
+
+  // Uzdevuma vietas uz mērķa katrā logā: kameras attēlā un grafiskajā mērķī.
+  _drawMarks() {
+    const { run } = this;
+    for (const p of run.players) for (const s of p.shooters) {
+      // Nodarbībā dalībnieka mērķus numurē pēc kārtas (run.js); bez tās katrs mērķis ir savā logā.
+      const own = this.lesson && run.targets > 1 ? [s.targetIndex, ...s.extras.map((e) => e.index)].sort((a, b) => a - b) : null;
+      s.marks = marksFor(run, p, (n) => (own ? own[n - 1] + 1 : n)).filter((m) => own || !m.target || m.target === s.targetIndex + 1);
+      s.waitSignal = run.phase === 'wait';
+    }
   }
 
   _present() { return this.session.shooters.filter((s) => !s.blockedBy()); }
@@ -172,7 +187,7 @@ export class DrillView {
 
   close() {
     cancelAnimationFrame(this._watch);
-    this.session?.shooters.forEach((s) => { s.drillBoard = null; });
+    this.session?.shooters.forEach((s) => { s.drillBoard = null; s.marks = []; s.waitSignal = false; });
     this.session = null;
     this.lesson = null;
     this.task = null;
@@ -215,16 +230,15 @@ export class DrillView {
     const { drill, phase } = run;
     const app = el('app');
     if (phase === 'done') app.dataset.drillDone = '1'; else delete app.dataset.drillDone;
-    this.about.textContent = drill.description[lang()];
+    this.about.textContent = `${drill.description[lang()]} · ${t('drill.sheetName', { name: sheetNames(sheetsFor(drill.id)) })}`;
+    this._drawMarks();
     const parts = [];
     if (drill.rounds) parts.push(t('drill.roundOf', { n: Math.min(run.round, drill.rounds), of: drill.rounds }));
     if (drill.knockout) parts.push(t('drill.round', { n: run.round }));
     if (run.note) parts.push(t(run.note.key, run.note.params));
     else if (phase === 'count') parts.push(t('drill.count'));
-    // Atmiņas uzdevumā secību rāda tikai līdz signālam.
-    if (drill.memory && phase === 'wait') parts.push(t('drill.order', { list: targetList(run.plan.order, ' → ') }));
     if (!run.note && phase === 'go') {
-      if (drill.memory) parts.push(t('drill.recall'));
+      if (run.plan.zones) parts.push(t('drill.recall'));
       else if (run.plan.find) parts.push(t('drill.call', { list: findText(run.plan.find) }));
       else if (drill.rule === 'vieta') parts.push(t('drill.call', { list: targetList(run.plan.order, ' → ') }));
       else if (run.plan.order) parts.push(t('drill.order', { list: targetList(run.plan.order, ' → ') }));
@@ -239,6 +253,7 @@ export class DrillView {
     put(this.startBtn, phase === 'done' ? 'drill.again' : 'drill.start');
     // Pēc nodarbības vingrinājuma sastāvs var būt mainījies: gatavību pārbauda jau jaunajam.
     this.startBtn.disabled = run.running || (!(this.lesson && phase === 'done') && !run.isReady);
+    put(this.stopBtn, 'drill.stop'); // valodu varēja nomainīt, kamēr josla nebija lapā
     this.stopBtn.disabled = !run.running;
     if (phase !== 'done') this.sheet.replaceChildren();
   }
@@ -246,6 +261,7 @@ export class DrillView {
   _readyText() {
     const run = this.run;
     if (run.isReady) return t('drill.ready');
+    if (run.players.some((p) => p.shooters.some((s) => s.wrongSheet))) return t('sheet.need');
     if (this.lesson && run.players.length < run.minPlayers) return t('drill.needPlayers', { n: run.minPlayers });
     if (run.players.some((p) => p.shooters.some((s) => run.missingTargets(s)))) return t('drill.lessonTargets', { n: run.targets });
     return t('drill.needTarget');

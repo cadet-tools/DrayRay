@@ -9,7 +9,7 @@ export const GROUPS = ['precision', 'speed', 'tactical', 'games', 'duo'];
 export const KINDS = ['aplis', 'zonas', 'lapa', 'sensors'];
 export { CENTER, ZONES };
 
-const FIELDS = ['id', 'name', 'description', 'shots', 'start', 'timeLimit', 'shotTime', 'targets', 'rule', 'sequence', 'pass', 'duel', 'rounds', 'knockout', 'group', 'goal', 'minRing', 'memory', 'sheet', 'pool', 'picks'];
+const FIELDS = ['id', 'name', 'description', 'shots', 'start', 'timeLimit', 'shotTime', 'targets', 'rule', 'sequence', 'pass', 'duel', 'rounds', 'knockout', 'group', 'goal', 'minRing', 'sheet', 'pool', 'picks'];
 
 const int = (v, min, max) => Number.isInteger(v) && v >= min && v <= max;
 const seconds = (v) => v === null || (typeof v === 'number' && v > 0);
@@ -38,16 +38,16 @@ export function problems(d) {
   const onSheet = (x) => typeof x === 'string' && !!sheet?.zones.some((z) => !z.noShoot && (z.id === x || z.id.startsWith(`${x}-`) || z.kind === x || String(z.number) === x));
   const item = (x) => (t.kind === 'lapa' ? onSheet(x) : zones ? ZONES.includes(x) || x === CENTER : int(x, 1, t.count));
   if ('pool' in d || (t.kind === 'lapa' && d.sequence === 'nejauss')) check('pool', d.rule === 'seciba' && Array.isArray(d.pool) && d.pool.length > 0 && d.pool.every(item));
-  if ('picks' in d) check('picks', int(d.picks, 1, d.pool?.length || 0));
+  if ('picks' in d) check('picks', int(d.picks, 1, (d.rule === 'atmina' ? sheet?.zones.length : d.pool?.length) || 0));
   check('sequence', d.sequence === null || (['seciba', 'vieta'].includes(d.rule) && (d.sequence === 'nejauss' || (Array.isArray(d.sequence) && d.sequence.length > 0 && d.sequence.every(item)))));
   if (d.rule === 'seciba' || d.rule === 'vieta') check('sequence', d.sequence !== null);
+  if (d.rule === 'atmina') { check('sheet', !!sheet); check('picks', 'picks' in d); }
   if (d.rule === 'figuras') check('sheet', d.sheet === 'shapes');
   if (d.rule === 'kilnieks') check('sheet', !!sheet?.zones.some((z) => z.noShoot));
   check('pass', d.pass === null || int(d.pass?.minScore, 1, 1000));
   if ('group' in d) check('group', GROUPS.includes(d.group));
   if ('goal' in d || d.rule === 'atpakal') check('goal', int(d.goal, 2, 1000));
   if ('minRing' in d || d.rule === 'serija') check('minRing', int(d.minRing, 1, 10));
-  if ('memory' in d) check('memory', typeof d.memory === 'boolean' && d.rule === 'seciba');
   if ('duel' in d) check('duel', typeof d.duel === 'boolean');
   if ('knockout' in d) check('knockout', typeof d.knockout === 'boolean');
   if ('rounds' in d) check('rounds', int(d.rounds, 1, 20));

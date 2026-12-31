@@ -108,6 +108,32 @@ const spots = sheetById('shapes').zones.filter((z) => z.color === 'dark' && z.ki
 const mid = (z, t) => ({ t, u: z.cx, v: z.cy, score: 1, target: 1, ...zoneInfo(sheetById('shapes'), z.cx, z.cy) });
 ok('atrodi un trāpi: visas nosauktās figūras', spots.length === 3 && R('find', spots.map(mid), { find: dark, total: 3 }).done);
 ok('atrodi un trāpi: tā pati divreiz neskaitās', R('find', [mid(spots[0], 1), mid(spots[0], 2)], { find: dark, total: 3 }).progress === 1);
+const mem = plan(drill('memory'), 1, Math.random);
+const shapeZone = (id, t) => { const z = sheetById('shapes').zones.find((x) => x.id === id); const [u, v] = z.shape === 'circle' ? [z.cx, z.cy] : z.shape === 'rect' ? [z.x + z.w / 2, z.y + z.h / 2] : [z.points.reduce((a, q) => a + q[0], 0) / z.points.length, z.points.reduce((a, q) => a + q[1], 0) / z.points.length]; return { t, u, v, score: 1, target: 1, ...zoneInfo(sheetById('shapes'), u, v) }; };
+const other = sheetById('shapes').zones.find((z) => !mem.zones.includes(z.id)).id;
+ok('atmiņa: trīs dažādas figūras', new Set(mem.zones).size === 3 && mem.total === 3, mem);
+const mm = R('memory', [...mem.zones].reverse().map((id, i) => shapeZone(id, i + 1)), mem);
+ok('atmiņa: izpilda jebkurā secībā bez kļūdām', mm.done && mm.errors === 0 && mm.time === 3, mm);
+const mw = R('memory', [other, mem.zones[0], mem.zones[0]].map((id, i) => shapeZone(id, i + 1)), mem);
+ok('atmiņa: neiekrāsota figūra ir kļūda, tā pati divreiz neskaitās', !mw.done && mw.errors === 1 && mw.progress === 1, mw);
+
+// ---------- Iekrāsotās vietas un katra vingrinājuma lapas ----------
+const { marksFor, ringZone } = await import('../../app/src/drills/marks.js');
+const { sheetsFor } = await import('../../app/src/targets/fits.js');
+const { wrongSheet } = await import('../../app/src/targets/sheetCheck.js');
+const { EXERCISES } = await import('../../app/src/exercises.js');
+const run = (id, phase, order, more = {}) => ({ drill: drill(id), phase, plan: { ...(order ? { order } : {}), ...more } });
+const player = (r) => ({ out: false, result: r || null });
+ok('iekrāso: atmiņu tikai līdz signālam, pēc tam tikai atrastās', marksFor(run('memory', 'wait', null, mem), player()).length === 3 && marksFor(run('memory', 'go', null, mem), player()).length === 0
+  && marksFor(run('memory', 'go', null, mem), player({ found: [mem.zones[0]] })).every((z) => z.done && z.id === mem.zones[0]));
+ok('iekrāso: secībā nākamo, pirms signāla neko', marksFor(run('double-head', 'go', ['chest', 'chest', 'head']), player({ progress: 2 }))[0].id === 'head' && !marksFor(run('double-head', 'wait', ['chest']), player()).length);
+ok('iekrāso: „atrodi un trāpi” figūras neatklāj', !marksFor(run('find', 'go', null, { find: dark, total: 3 }), player()).length);
+ok('iekrāso: nosauktā vieta sakrīt ar vērtēto', ['top', 'right', 'bottom', 'left'].every((n) => { const pts = ringZone(n).points, m = pts[7]; return zoneOf({ u: m[0], v: m[1] }, 273 / 186) === n; }));
+ok('katram vingrinājumam ir savas lapas; brīvajā der jebkura', EXERCISES.every((e) => (e.id === 'free' ? sheetsFor(e.id) === null : sheetsFor(e.id)?.length > 0 && sheetsFor(e.id).every((id) => sheetById(id).id === id))));
+ok('zonu vingrinājumam der tikai tā lapa', DRILLS.filter((d) => d.sheet).every((d) => sheetsFor(d.id).join() === d.sheet));
+const sees = (...l) => l.map(([id, score]) => ({ id, score }));
+ok('cita lapa: pārliecinoši līdzīgāka', wrongSheet(sees(['rings', 0.9], ['shapes', 0.05]), ['shapes']) === 'rings');
+ok('cita lapa: pareizā vai šaubu gadījumā neaiztur', !wrongSheet(sees(['shapes', 0.9], ['rings', 0]), ['shapes']) && !wrongSheet(sees(['rings', 0.4], ['shapes', 0]), ['shapes']) && !wrongSheet(sees(['rings', 0.6], ['shapes', 0.55]), ['shapes']) && !wrongSheet(null, ['shapes']));
 const p5 = plan(drill('random-dots'), 1, () => 0).order;
 ok('nejaušie apļi: pieci dažādi', p5.length === 5 && new Set(p5).size === 5, p5);
 ok('sektori: 3×20 ir 60, centrs 50', on('sectors', 1, 105, 98).score === 60 && on('sectors', 1, 105, 148.5).score === 50);

@@ -1,7 +1,7 @@
 // Noteikumu reģistrs. Jauns noteikums ir viens fails šajā mapē un viena rinda šeit.
 //
 // Noteikuma lauki (obligāti: evaluate, key; pārējiem ir noklusējums):
-//   plan(drill, targets, random)  kārtas uzdevums: { order } vai { shoot }
+//   plan(drill, targets, random)  kārtas uzdevums: { order }, { shoot }, { find } vai { zones }
 //   evaluate(out, list, drill, ctx)  no šāvieniem aizpilda rezultātu out (sk. ../rules.js)
 //   finished(drill, r)            vai dalībniekam kārtā vairs nav ko šaut
 //   key(r)                        salīdzināšanas atslēga, mazāks ir labāks
@@ -20,6 +20,7 @@ import { vieta } from './vieta.js';
 import { serija } from './serija.js';
 import { atpakal } from './atpakal.js';
 import { figuras } from './figuras.js';
+import { atmina } from './atmina.js';
 import { kilnieks } from './kilnieks.js';
 import { hit } from '../zones.js';
 
@@ -36,5 +37,5 @@ const defaults = {
 };
 
 export const RULES = Object.fromEntries(
-  Object.entries({ punkti, atrums, jaukts, grupesana, seciba, izvele, vieta, serija, atpakal, figuras, kilnieks }).map(([id, rule]) => [id, { ...defaults, ...rule }])
+  Object.entries({ punkti, atrums, jaukts, grupesana, seciba, izvele, vieta, serija, atpakal, figuras, atmina, kilnieks }).map(([id, rule]) => [id, { ...defaults, ...rule }])
 );
