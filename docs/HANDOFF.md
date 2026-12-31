@@ -84,3 +84,24 @@ Ieraksta CONTROL, kad versija ir testa vidē (vajag drukātas lapas un kameru).
 
 - **Ko darīt:** 1) atver vingrinājumu sarakstu un salīdzini lapu attēlus. 2) „Atmiņa” ar lapu „Figūras un cipari”, skatos „Kamera” un „Grafiskais”. 3) „Ķīlnieks” ar savu lapu. 4) Noliec kamerai priekšā divas dažādas lapas, abas ar numuru 1, tad vienu noņem.
 - **Kam jānotiek:** 1) katram vingrinājumam redzama tā lapa. 2) Visa lapa zilgani iekrāsota, trīs figūras dzeltenas līdz signālam. 3) Pēc signāla dzeltens ir tikai uzbrucējs. 4) Paziņojums par vienādo numuru, „Sākt” nav pieejams; pēc noņemšanas ir.
+
+## Lapu kodi pa veidiem (nepabeigts, 31.12.2026.)
+
+Zars `claude/project-thread-phb69s`, pamats `wquo68` `6f7615d`. **Programmas kods vēl nav mainīts.** Gala versiju nodod pavedienam „Turpināt 13 posmu attīstības plānu”.
+
+**Atrasts (0.81.0, īpašnieka attēls):** jaunā lapa „Figūras un cipari” un vecā gredzenu lapa abas ir mērķis 1 (nolasīti kodi 10, 20, 30, 40). Stūru kodi pasaka tikai numuru, ne lapas veidu; veidu nosaka pēc zīmējuma (`sheetCheck.js`). Drukājot pa vienai (`generator.html?t=…`), numurs vienmēr sākas no 1, tāpēc sakrīt. Numuriem 1–48 un vadības lapām savā starpā kodi nesakrīt. Numuru 1–4 kodi kopš agrākajām versijām nav mainīti: vecās lapas der.
+
+**Īpašnieka lēmums:** ieviest abus labojumus; zīmējuma lasīšanai neuzticas, vēlas atšķirīgus kodus un ir gatavs drukāt jaunas lapas. Pirms drukāšanas jāpasaka, kuras.
+
+**Kāpēc ne atsevišķi stūru kodi katram veidam:** 9 veidi × 8 pozīcijas × 4 stūri = 288, bet vārdnīcā DICT_4X4_250 ir 250 kodi, un 228 jau lietoti.
+
+**Izvēlētais plāns (vēl nav pārbaudīts):**
+1. Piektais kods lapas apakšā pa vidu, 35 mm (x 87,5–122,5; y 250–285 mm), pasaka veidu. Brīvi 22 kodi: 0, 196–199, 233–249; vajag 9. Stūru kodi nemainās. Lapas nosaukumu pārceļ augšā pie numura, kodu rindu zem jaunā koda.
+2. `sheetAt(camera, Hinv)` failā `targets/sheetCheck.js`: vispirms veida kods paredzētajā vietā, zīmējums tikai vecām lapām. Lieto `sheetWatch.js` un `retarget.js`.
+3. Dvīņi: kamerā no divām lapām ar vienu numuru `camera.markers` atstāj tikai derīgās kodus (grupē pēc ģeometrijas, atceras abu vietas arī sērijas laikā); `camera.doubled` paliek tikai, ja der abas vai neviena.
+4. Druka piedāvā nākamo numuru 1–8 (glabā ierīcē), nevis vienmēr 1.
+5. Izmērīt koda un zīmējuma uzticamību: attālums, tumsa, troksnis, slīpums, daļējs aizsegums.
+
+**Nākamais solis:** iesaukt `claude/project-thread-tdnnrq` (`e7d125b` vai jaunāku; konflikts `app/src/shooter.js`), izvēlēties 9 kodus ar lielāko savstarpējo atšķirību, tad 1. punkts. Ar pavedienu „Atrast jaunu mērķi, kad iepriekšējais pazūd” pieteikts sadalījums: `camera.js` un `sheetWatch.js` maina šis darbs, `retarget.js` loģiku tas; apstiprinājums vēl nav saņemts.
+
+**Līdz tam:** divas lapas ar vienu numuru nelikt vienā kadrā; jaunas lapas pagaidām nedrukāt.

@@ -281,6 +281,8 @@ Jāņa prasības vienuviet, lai nekas nepazūd. Agrākās pamatprasības (zīmol
 
 **31.12.2026. · Mērķi vingrinājumos.** „Vingrinājumu sarakstā rādīt vajadzīgās lapas attēlu. jā”; „„Ķīlniekā” un „Ķīlnieka duelī” izcelt uzbrucēju. jā”; „atmiņas vingrinājumam jāiekrāso visa lapa kā visiem to dara un atsevišķi tās figūras”. **Testa vidē** ar 0.81.0; pārbaudīts ar imitētu kameru.
 
+**31.12.2026. · Lapu kodi pa veidiem (nav sākts būvēt).** Uz priekšlikumu „1. no divām lapām ar vienu numuru paņem derīgo; 2. drukājot piedāvā nākamo numuru”: „ievies bet vai zīmējumu lasīšana nebūs sarežģīta un neuzticama? varbūt kodus vajag pārlikt izprintēšu citas lapas”. Atrastais, plāns un nākamais solis: [nodošana](HANDOFF.md#lapu-kodi-pa-veidiem-nepabeigts-31122026).
+
 **31.12.2026. · Divas lapas ar vienu numuru.** Vispirms: „jāskatās dokumentācijā kā tas ietekmēs taktiskos uzdevumus”, pēc skaidrojuma: „ja”. Pārbaudīts: nevienam esošam vai plānotam uzdevumam (arī trasēm, 06) nevajag divas lapas ar vienu numuru vienā kamerā; vienu numuru jau tagad var turēt tikai viens dalībnieks. Katru kameru vērtē atsevišķi, tāpēc vairākas kameras var redzēt vienu lapu. **Testa vidē** ar 0.81.0.
 
 **31.12.2026. · Sarkanā maska vadības lapai.** „viņai arī vajag to masku lai saprastu kas notiek”. **Testa vidē** ar 0.81.0 (0.80.1, `umzq6v`): maska lodziņā pēc vadības lapas sliekšņa.
