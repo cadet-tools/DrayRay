@@ -47,9 +47,12 @@ Visi zari ir apvienoti: `zsey8e` (brīdinājumi, „Nav īstais mērķis”), `u
 
 **Atrasts:** kļūda atkārtota ar īstu cilvēku ierakstiem (`tests/merijumi/balss.mjs`, Google Speech Commands). 0.81.0 iemācītos vārdus uztver 55 % („go”) un 75 % („stop”) tuvu, 24 % un 32 % trīsreiz klusākus. Vārdu dzird vienmēr, bet salīdzināšana to noraida: fons no tālienes nosedz klusās skaņas, un slieksnis ir par stingru.
 
-**Risinājums:** `listen/match.js` paraugu glabā kā joslu skaļumu, abiem uzliek vienādu fonu un salīdzina ar kosinusa attālumu; „Stop!” meklē arī garākā runā. Vecie paraugi (`dryray_voice_v1`) neder, jāiemāca no jauna.
+**Uzbūvēts (0.82.0):** kā strādā un mērījumi: [arhitektūra](DRYRAY_ARCHITECTURE.md), saturs: [CHANGELOG](../CHANGELOG.md). Vecie paraugi neder, vārdi jāiemāca no jauna.
 
-**Jāizdara:** (1) `mic.js`: jaunais paraugu veids (`dryray_voice_v2`), katru komandu var mācīt atsevišķi, 3 paraugi tuvu un 2 no treniņa vietas, savs vārds jebkurā valodā; izmēģinājumā neatpazīto pievieno paraugiem; (2) skaņas stipruma josla un mikrofona izvēle; (3) savs ieraksts piecām komandām, ko saka programma (`voice.js`, tikai ierīcē); (4) ja „Uguni!” dzirdēts, bet sākt nevar, to pateikt; (5) abas valodas, palīdzība, privātums, instrukcijas, testi `klausisanas.cjs` un `balss.cjs`, versija, CHANGELOG, aprobācijas solis. Testa videi vajag jaunu īpašnieka vārdu.
+**Nākamie soļi:** (1) īpašnieka vārds testa videi; (2) pilnais komplekts, zaru apvieno `claude/project-thread-r9jpnf`; (3) CONTROL dati: 0.82.0, prasība un aprobācijas solis (vēl NAV ierakstīts).
+
+**Aprobācijas solis (LV):** Iestatījumi, „Balss komandas”. 1) „Pārbaudīt mikrofonu” vai „Izmēģināt”: runā no treniņa vietas, josla pārsniedz svītru. 2) „Iemācīt savus vārdus”: pasaki tos pie mikrofona un pēc atskaites no treniņa vietas. 3) Izmēģini no turienes katru vārdu desmit reizes; pieraksti, cik reižu nesaprata. 4) Treniņā ar vārdiem sāc, apturi un turpini. 5) Ieslēdz „Balss”, ieraksti „Uguni” un „Stop” savā balsī un sāc sēriju: skan tavs ieraksts, un pati programmas balss sēriju nesāk.
+**EN:** Settings, Voice commands. 1) Test the microphone (or Try it): speak from the training place, the bar goes past the line. 2) Teach your words at the microphone and, after the countdown, from the training place. 3) Try each word ten times from there and note the misses. 4) In training start, stop and continue with the words. 5) Turn the voice on, record “Fire” and “Stop” in your voice and start a series: your recording is heard and it does not start a series by itself.
 
 ## Tveršanas un vadības lapu pavediens: nodošana 30.12.2026.
 

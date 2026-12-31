@@ -23,7 +23,7 @@ Kamerai, kas skatās uz mērķi, spoguļattēls nav vajadzīgs. Tas noderētu ti
 
 P3 teksta runai izmanto pārlūka `speechSynthesis`. Latviešu balss ir atkarīga no Windows un pārlūka, un bieži tās nav. Balss arī kavējas, tāpēc ar to nedrīkst mērīt laiku. Pašreizējie signāli ir precīzi un strādā bez interneta.
 
-**0.80.0:** pēc izvēles, ar ierīces balsi (`app/src/voice.js`); starts paliek pīkstiens, un pie tā runa apklust. Ja latviešu balss ierīcē nav, var izvēlēties citu. Klausīšanās (`app/src/listen/`) atpazīst lietotāja „Uguni!” un „Stop!” pēc viņa paša paraugiem, bez ārēja pakalpojuma: pārlūka gatavā atpazīšana skaņu parasti sūta serverim, un ierīces valodu pakās latviešu valoda nav apstiprināta. **Uzlabojums vēlāk:** iepriekš ierakstīti LV un EN faili, lai latviešu balss būtu katrā ierīcē; vajag cilvēka ierakstu.
+**0.80.0:** pēc izvēles, ar ierīces balsi (`app/src/voice.js`); starts paliek pīkstiens, un pie tā runa apklust. Ja latviešu balss ierīcē nav, var izvēlēties citu. Klausīšanās (`app/src/listen/`) atpazīst lietotāja „Uguni!” un „Stop!” pēc viņa paša paraugiem, bez ārēja pakalpojuma: pārlūka gatavā atpazīšana skaņu parasti sūta serverim, un ierīces valodu pakās latviešu valoda nav apstiprināta. **0.82.0:** komandas var ierakstīt savā balsī, tāpēc ierīces balss vairs nav vajadzīga; savi vārdi klausīšanās daļai jebkurā valodā.
 
 ## V5 šāvēju logi kā paraugs
 

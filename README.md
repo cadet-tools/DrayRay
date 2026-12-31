@@ -6,7 +6,7 @@ Pārlūkā darbināms lāzera šaušanas treniņu simulators: kamera atrod mēr�
 
 Autors: Jānis Eglis. © 2025–2026 Jānis Eglis. Visas tiesības aizsargātas. Atvērtā pirmkoda licences nav ([autortiesības](AUTORTIESIBAS.md)); ārējās bibliotēkas un resursi saglabā to attiecīgās licences ([saraksts](docs/DRYRAY_LICENCES.md)).
 
-**Aktīvā versija: 0.81.1 (pilni rezultāti, pareizās lapas un balss komandas)**, mape [`app/`](app/). Tā balstās uz D3, ko Jānis 2026-12-22 apstiprināja par pamatversiju. Izstrāde notiek tikai šajā mapē; `legacy/` ir nemainīts atsauces materiāls.
+**Aktīvā versija: 0.82.0 (balss komandas savā valodā un no attāluma)**, mape [`app/`](app/). Tā balstās uz D3, ko Jānis 2026-12-22 apstiprināja par pamatversiju. Izstrāde notiek tikai šajā mapē; `legacy/` ir nemainīts atsauces materiāls.
 
 **Pārņem darbu (cilvēks vai AI): sāc ar [docs/SAKT_SEIT.md](docs/SAKT_SEIT.md).** Stāvoklis: [docs/HANDOFF.md](docs/HANDOFF.md). Noteikumi aģentiem: [AGENTS.md](AGENTS.md).
 

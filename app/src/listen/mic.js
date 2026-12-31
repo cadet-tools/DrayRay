@@ -17,6 +17,7 @@ const APART = 0.28;       // abu komandu vārdiem jāatšķiras vismaz tik
 const WEAK = 4;           // tik reižu pār fonu ir par klusu, lai vārdu droši pazītu
 const ORDER = ['fire', 'stop'];
 const SAY = { fire: 'listen.say.fire', stop: 'listen.say.stop' }, HEARD = { fire: 'listen.heard.fire', stop: 'listen.heard.stop' };
+const ONE = { fire: 'listen.one.fire', stop: 'listen.one.stop' }, ADD = { fire: 'listen.add.fire', stop: 'listen.add.stop' };
 
 const validRow = (f) => Array.isArray(f) && f.length === 24 && f.every(Number.isFinite);
 const validWord = (w) => Array.isArray(w?.f) && w.f.length >= 5 && w.f.length <= 200 && w.f.every(validRow) && validRow(w.n);
@@ -87,6 +88,7 @@ function sound(chunk) {
   if (performance.now() < deaf) return; // pašas programmas atbildes signāls
   const r = recording;
   if (r) { r.take ||= new Recorder(mic.ctx.sampleRate, (x) => { recording = null; r.done(x); follow(); update(); }); r.take.feed(chunk); }
+  if (!mic) return; // ieraksts pabeigts
   mic.ear.feed(chunk);
   if (mic) for (const x of meters) x.level(mic.ear.level, mic.ear.threshold);
 }
@@ -183,6 +185,7 @@ function update() {
     if (step) {
       if (!mic) put(v.big, 'listen.wait'); else if (teaching.walk) put(v.big, 'listen.walk', { n: teaching.walk }); else put(v.big, SAY[step.word], { n: step.n, of: step.of });
     } else if (trying) put(v.big, heardKey || (words ? 'listen.try' : 'listen.tryMic'));
+    v.big.classList.toggle('warn', trying && heardKey === 'listen.miss');
     v.dots.classList.toggle('hidden', !step);
     if (step) v.dots.replaceChildren(...Array.from({ length: teaching.total }, (_, i) => h('i', { 'data-on': i < teaching.total - teaching.steps.length })));
     v.level.classList.toggle('hidden', !busy);
@@ -217,12 +220,12 @@ export function initListening({ saved, save, click, command, isActive, signal })
     const learnBtn = h('button', { type: 'button', 'data-do': 'listen-teach' }), tryBtn = h('button', { type: 'button', 'data-do': 'listen-try' });
     const select = h('select', { id: `listenMic${i}` }), pickLabel = h('label', { for: `listenMic${i}` }), pick = h('div', { class: 'listen-pick hidden' }, pickLabel, select);
     put(pickLabel, 'listen.mic');
-    const pair = (name, key, fn) => ORDER.map((word) => { const b = h('button', { type: 'button', 'data-do': `${name}-${word}` }); put(b, `${key}.${word}`); press(b, () => fn(word)); return b; });
-    const one = pair('listen-one', 'listen.one', (word) => learn([word]));
+    const pair = (name, keys, fn) => ORDER.map((word) => { const b = h('button', { type: 'button', 'data-do': `${name}-${word}` }); put(b, keys[word]); press(b, () => fn(word)); return b; });
+    const one = pair('listen-one', ONE, (word) => learn([word]));
     const ones = h('div', { class: 'listen-pair hidden' }, ...one);
     const fixText = h('p');
     put(fixText, 'listen.fix');
-    const fix = h('div', { class: 'listen-pair hidden', 'data-do': 'listen-fix' }, fixText, ...pair('listen-add', 'listen.add', (word) => {
+    const fix = h('div', { class: 'listen-pair hidden', 'data-do': 'listen-fix' }, fixText, ...pair('listen-add', ADD, (word) => {
       if (!missed) return;
       const list = [...words[word], missed];
       if (list.length > MOST) list.splice(NEAR, 1); // pirmie paraugi paliek

@@ -31,7 +31,7 @@ for(const s of Object.keys(a)){if(!b[s]||a[s].length<5||b[s].length<5)continue;i
  const w={};for(const [k,l] of [['fire',a[s]],['stop',b[s]]]){w[k]=[];l.slice(0,3).forEach((f)=>{for(const cn of T.split(',')){if(cn==='mid'&&w[k].length>=5)continue;const h=hear2(f,C[cn]);if(h?.length===1)w[k].push(h[0][0]);}});}
  if(w.fire.length<3||w.stop.length<3)continue;cnt++;
  for(const k in w)w[k].forEach((x,i)=>w[k].slice(0,i).forEach(y=>same.push(M.distance(x,y))));for(const x of w.fire)for(const y of w.stop)diff.push(M.distance(x,y));
- const lim=M.limits(w);const rec=(h)=>{if(!h.length)return'seg';for(const [x,i] of h){const r=i.whole?M.recognise(x,w,lim,i.parts()):M.recognise(x,{...w},{fire:-1,stop:-1*0+lim.stop*(i.whole?1:0)},i.parts());if(r.word)return r.word;const p=i.parts();void p;}return null;};
+ const lim=M.limits(w);const rec=(h)=>{if(!h.length)return'seg';for(const [x,i] of h){const r=i.whole?M.recognise(x,w,lim,i.parts()):M.recognise(x,w,{fire:-1,stop:-1,part:lim.stop},i.parts());if(r.word)return r.word;}return null;};
  for(const c in C){for(const [k,l] of [['fire',a[s]],['stop',b[s]]])for(const f of l.slice(3,6)){const h=hear2(f,C[c]);if(h)inc(c,k,rec(h));}
   for(const m of neg)for(const f of(m[s]||[]).slice(0,1)){const h=hear2(f,C[c]);if(h)inc(c,'neg',rec(h));}}
  const oth=neg.flatMap(m=>(m[s]||[]).slice(0,1));

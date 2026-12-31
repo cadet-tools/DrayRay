@@ -48,7 +48,7 @@ const JOBS = [
   { cmd: `balss.cjs ${PORT} serija` },
   { cmd: `balss.cjs ${PORT} dalibnieki` },
   { cmd: `balss.cjs ${PORT} signals` },
-  ...group('klausisanas.cjs', ['macisana', 'serija', 'dalibnieki', 'signals']),
+  ...group('klausisanas.cjs', ['macisana', 'savaBalss', 'serija', 'dalibnieki', 'signals']),
   ...group('izaicinajumi.cjs', ['logika', 'diena', 'vingrinajums', 'kurss', 'skati']),
   { cmd: `pozicijas.cjs ${PORT}` },
   { cmd: `skeneris.cjs ${PORT}` },

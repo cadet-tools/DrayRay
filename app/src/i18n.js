@@ -2021,7 +2021,7 @@ const TEXTS = {
   'voice.auto': ['Automātiski (ierīces balss)', 'Automatic (device voice)'],
   'voice.online': ['{name}, vajag internetu', '{name}, needs internet'],
   'voice.test': ['Noklausīties', 'Listen'],
-  'voice.hint': ['Programma balsī saka „Sagatavoties”, „Uguni” (sākot un turpinot), „Stop”, „Pauze” un „Šaušana pabeigta”. Laiku skaita no pīkstiena; „Uguni” skan uzreiz pēc tā.', 'The app says “Stand by”, “Fire” (when starting and continuing), “Stop”, “Pause” and “Shooting finished”. Time is counted from the beep; “Fire” follows right after it.'],
+  'voice.hint': ['Programma balsī saka „Sagatavoties”, „Uguni” (sākot un turpinot), „Stop”, „Pauze” un „Šaušana pabeigta”. Laiku skaita no pīkstiena; „Uguni” skan uzreiz pēc tā. Kad balss ir ieslēgta, komandas vari ierakstīt savā balsī.', 'The app says “Stand by”, “Fire” (when starting and continuing), “Stop”, “Pause” and “Shooting finished”. Time is counted from the beep; “Fire” follows right after it. When the voice is on, you can record the commands in your own voice.'],
   'voice.none': ['Šajā ierīcē nav latviešu balss. Ieraksti komandas savā balsī vai izvēlies sarakstā citu balsi; citādi skan tikai signāli.', 'This device has no English voice. Record the commands in your own voice or choose another voice in the list; otherwise only the beeps are heard.'],
   'voice.unsupported': ['Šim pārlūkam nav savas balss: ieraksti komandas pats. Signāli darbojas.', 'This browser has no voice of its own: record the commands yourself. The beeps work.'],
   'voice.ready': ['Sagatavoties!', 'Stand by!'],
