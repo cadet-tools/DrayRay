@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T04:49:18Z",
+ "updated": "2026-12-31T04:59:50Z",
  "versions": {
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
@@ -7467,6 +7467,36 @@
    "missing": []
   },
   {
+   "id": "B-13",
+   "title": "Rokas aizsardzība vadības lapai nedarbojas līdz galam",
+   "orig": "tad atstāj bet fiksē ka nedarbojas līdz galam veiksim testus vairāk",
+   "source": "Tavi vārdi (projekta saruna, 31.12.)",
+   "found": "2026-12-31",
+   "foundIn": "0.81.0",
+   "prio": "nav noteikta",
+   "agent": "Claude",
+   "st": "planned",
+   "fixedIn": "",
+   "approbation": "Nav pārbaudīts",
+   "link": "https://dryray-control.cadet-latvia.workers.dev/#defekti",
+   "history": [
+    "31.12.: konstatēts testa vidē 0.81.0 ar īstu kameru: „rokas aizsardzība nedarbojas”",
+    "31.12.: lēmums: aizsardzību atstāt, kā ir 0.81.0, un testēt vairāk; kas tieši notika, vēl nav zināms"
+   ],
+   "items": [
+    "06-19"
+   ],
+   "checks": [
+    "AP-145"
+   ],
+   "fix": [],
+   "missing": [
+    "precīzs apraksts, kas notika",
+    "cēlonis",
+    "labojums"
+   ]
+  },
+  {
    "id": "B-12",
    "title": "Vingrinājums pieņem jebkuru mērķa lapu; „Atmiņa” uz mērķa neko neiekrāso",
    "orig": "izskatās ir problēma arī ar mērķa lasīšanu konkrētam uzdevumam un grafisko mērķa attelojumu; atmiņa es pieņemu jābūt mērķim ar figūrām kur iekrāsojas konkrētās figūras kad spiež start un tās pēc laika pazūd un vajag trāpīt tām kas bija iekrāsotas bet tā vietā uzver nepareizo mērķi vingrinājumam un neko nekrāso; nevajag tikai atmiņas labot vingrinājumu tam jābūt visiem pareizi vingrinājumiem katram der savi mērķi nevis jebkurš",
@@ -9042,7 +9072,8 @@
   "2026-12-31T03:35:56Z#469ddb",
   "2026-12-31T03:42:38Z#e0355a",
   "2026-12-31T04:00:37Z#60ad8d",
-  "2026-12-31T04:49:18Z#1bf89c"
+  "2026-12-31T04:49:18Z#1bf89c",
+  "2026-12-31T04:59:50Z#d8dcd2"
  ],
  "notes": [
   {
