@@ -1,13 +1,17 @@
 // Divu iemācītu vārdu („Uguni!”, „Stop!”) atpazīšana šajā ierīcē: skaņa → izrunas pazīmes → salīdzināšana ar paša lietotāja paraugiem.
 // Bez ārēja pakalpojuma un bez pārlūka runas atpazīšanas. Tīra loģika bez DOM, lai to var pārbaudīt atsevišķi.
-const BANDS = 24, COEF = 12, LOW = 150, HIGH = 5500;
+const BANDS = 24, COEF = 16, LOW = 150, HIGH = 5500;
 const HOP = 0.01, WINDOW = 0.025;
 const START = 3;          // tik reizes stiprāk par fonu sākas vārds
 const FRAMES_ON = 3;      // un tik kadru pēc kārtas
 const FRAMES_OFF = 22;    // klusums, pēc kura vārds beidzies: „Stop” vidū ir īsa pauze
-const MIN_WORD = 10, MAX_WORD = 120; // kadri (0,14–1,2 s): klikšķis ir īsāks, saruna garāka
+const MIN_WORD = 10, MAX_WORD = 120; // kadri (0,14–1,2 s): klikšķis ir īsāks
+const MAX_TALK = 400;     // garāku runu neskata vispār
+const GAP = 5;            // tik klusu kadru runā ir vieta, kur meklēt vārda robežu
 const PAD = 10;           // kadri pirms sākuma: klusais „s” un „u”
-const RANGE = 6;           // ap 26 dB
+const RANGE = 6;          // ap 26 dB zem skaļākās vietas; klusāko neņem vērā
+const KEEP = 8;           // tik dziļi paraugu glabā
+const LIMIT = { fire: 0.25, stop: 0.27 }; // izmērīts ar 100 runātāju ierakstiem (docs/DRYRAY_ARCHITECTURE.md)
 const FLOOR = 0.0015;     // zem šī skaļuma vārdu nemeklē
 
 const mel = (f) => 2595 * Math.log10(1 + f / 700), hz = (m) => 700 * (10 ** (m / 2595) - 1);
@@ -58,34 +62,50 @@ export function analyser(rate) {
   };
 }
 
-const cosine = Array.from({ length: COEF }, (_, q) => Array.from({ length: BANDS }, (__, b) => Math.cos(Math.PI * (q + 1) * (b + 0.5) / BANDS) * Math.sqrt(2 / BANDS)));
+const lifted = Array.from({ length: COEF }, (_, q) => Array.from({ length: BANDS }, (__, b) => (1 + 0.08 * q) * Math.cos(Math.PI * (q + 1) * (b + 0.5) / BANDS) * Math.sqrt(2 / BANDS)));
+const top = (list) => list.reduce((a, x) => Math.max(a, x), -Infinity);
 
-// Vārda paraugs: klusāko par RANGE zem skaļākās vietas nogriež (tur ir tikai troksnis), pārvērš 12 kepstra koeficientos,
-// noņem mikrofona un balss vidējo toni; klāt skaļuma gaita.
-export function shape(raw) {
-  const low = Math.max(...raw.map((f) => Math.max(...f.bands))) - RANGE;
-  const frames = raw.map((f) => {
-    const x = f.bands.map((v) => Math.max(v, low));
-    return { rms: f.rms, c: cosine.map((row) => row.reduce((a, k, b) => a + k * x[b], 0)) };
-  });
-  const mean = Array.from({ length: COEF }, (_, q) => frames.reduce((a, f) => a + f.c[q], 0) / frames.length);
-  const peak = Math.max(...frames.map((f) => f.rms));
-  return frames.map((f) => [...f.c.map((x, q) => x - mean[q]), 2 * Math.max(-2, Math.log(f.rms / peak + 1e-6))].map((x) => Math.round(x * 10) / 10));
+// Vārda paraugs: joslu skaļums pret paša vārda skaļāko vietu (desmitdaļās) un fons tajā pašā mērogā.
+// Skaļums pats par sevi nepaliek, tāpēc vārds no tālākas vietas ir tāds pats, tikai ar vairāk fona.
+export function shape(raw, noise) {
+  const all = raw.flatMap((f) => f.bands).sort((a, b) => b - a), peak = all[Math.floor(all.length / 100)];
+  const rel = (list) => list.map((x) => Math.round(Math.max(x - peak, -KEEP) * 10));
+  return { f: raw.map((f) => rel(f.bands)), n: rel(noise || Array(BANDS).fill(-Infinity)), rms: top(raw.map((f) => f.rms)) };
 }
 
-// Dinamiskā laika salāgošana: attālums starp diviem paraugiem neatkarīgi no runas ātruma (līdz divām reizēm).
-export function distance(a, b) {
+// Izrunas pazīmes: kas klusāks par grīdu, to nosedz (tur ir tikai fons), malās nogriež klusumu,
+// pārvērš kepstra koeficientos bez mikrofona un telpas vidējā toņa; klāt skaļuma gaita.
+function features(sample, floor) {
+  let x = sample.f.map((f) => f.map((v, b) => Math.max(v / 10, floor[b])));
+  const over = x.map((f) => f.reduce((a, v, b) => a + v - floor[b], 0)), edge = top(over) * 0.05;
+  let from = 0, to = x.length - 1;
+  while (from < to && over[from] < edge) from++;
+  while (to > from && over[to] < edge) to--;
+  x = x.slice(Math.max(0, from - 2), to + 3);
+  const c = x.map((f) => lifted.map((row) => row.reduce((a, k, b) => a + k * f[b], 0)));
+  const mean = lifted.map((_, q) => c.reduce((a, f) => a + f[q], 0) / c.length);
+  const energy = x.map((f) => f.reduce((a, v) => a + v, 0) / BANDS), most = top(energy);
+  return c.map((f, i) => {
+    const row = Float64Array.from([...f.map((v, q) => v - mean[q]), 0.7 * (energy[i] - most)]);
+    const size = Math.sqrt(row.reduce((a, v) => a + v * v, 0.001));
+    return row.map((v) => v / size);
+  });
+}
+
+// Dinamiskā laika salāgošana: attālums (0 = vienādi) neatkarīgi no runas ātruma (līdz divām reizēm) un skaļuma.
+function align(a, b) {
   const n = a.length, m = b.length;
-  if (n > 2 * m || m > 2 * n) return Infinity;
+  if (n > 2.2 * m || m > 2.2 * n) return Infinity;
   const band = Math.max(Math.abs(n - m), Math.ceil(Math.max(n, m) * 0.3));
   let prev = new Float64Array(m + 1).fill(Infinity), row = new Float64Array(m + 1);
   prev[0] = 0;
   for (let i = 1; i <= n; i++) {
     row.fill(Infinity);
+    const x = a[i - 1];
     for (let j = Math.max(1, i - band); j <= Math.min(m, i + band); j++) {
-      let d = 0;
-      for (let k = 0; k <= COEF; k++) d += (a[i - 1][k] - b[j - 1][k]) ** 2;
-      d = Math.sqrt(d);
+      const y = b[j - 1];
+      let d = 1;
+      for (let k = 0; k <= COEF; k++) d -= x[k] * y[k];
       row[j] = Math.min(prev[j] + d, row[j - 1] + d, prev[j - 1] + 2 * d);
     }
     [prev, row] = [row, prev];
@@ -93,21 +113,32 @@ export function distance(a, b) {
   return prev[m] / (n + m);
 }
 
-// Cik atšķirīgi drīkst būt teikts vārds: no paša paraugu izkliedes, bet nekad tik daudz, lai vārdi sajuktu.
+// Klausoties abiem uzliek vienu un to pašu fonu: ko troksnis nosedz tagad, to neprasa arī no parauga.
+const floorOf = (sample) => sample.n.map((v) => Math.max(-RANGE, v / 10 + 0.7));
+export function distance(a, b) {
+  const floor = floorOf(a).map((v, i) => Math.max(v, b.n[i] / 10 + 0.7));
+  return align(features(a, floor), features(b, floor));
+}
+
+// Cik atšķirīgi drīkst būt teikts vārds; vārdiem, kas skan līdzīgi, stingrāk, lai tie nesajuktu.
+// „Stop!” pieņem brīvāk: neapturēta sērija ir sliktāka par lieki apturētu.
 export function limits(words) {
-  const spread = (list) => Math.max(0, ...list.flatMap((a, i) => list.slice(i + 1).map((b) => distance(a, b))));
   const apart = Math.min(...words.fire.flatMap((a) => words.stop.map((b) => distance(a, b))));
-  // „Stop!” pieņem brīvāk: neapturēta sērija ir sliktāka par lieki apturētu.
-  const one = (list, low, high, part) => Math.min(Math.max(spread(list) * 1.3, low), high, part * apart);
-  return { fire: one(words.fire, 1.7, 2.2, 0.55), stop: one(words.stop, 1.9, 2.3, 0.6), apart };
+  return { fire: Math.min(LIMIT.fire, 0.8 * apart), stop: Math.min(LIMIT.stop, 0.85 * apart), apart };
 }
 
 // Kurš iemācītais vārds tas ir; null, ja neviens nav pietiekami līdzīgs vai abi līdzīgi vienādi.
-export function recognise(sample, words, limit = limits(words)) {
-  const best = (list) => Math.min(...list.map((x) => distance(sample, x)));
-  const d = { fire: best(words.fire), stop: best(words.stop) };
-  const word = d.fire < d.stop ? 'fire' : 'stop', other = word === 'fire' ? 'stop' : 'fire';
-  return { word: d[word] <= limit[word] && d[word] < 0.8 * d[other] ? word : null, d };
+// parts: ja vārds teikts kopā ar citiem („Stop, stop!”), arī atsevišķās daļas; tajās meklē tikai „Stop!”.
+export function recognise(sample, words, limit = limits(words), parts = []) {
+  const near = (one) => {
+    const floor = floorOf(one), x = features(one, floor);
+    const best = (list) => { const [a, b = a] = list.map((w) => align(x, features(w, floor))).sort((p, q) => p - q); return b === Infinity ? a : 0.6 * a + 0.4 * b; };
+    return { fire: best(words.fire), stop: best(words.stop) };
+  };
+  const d = near(sample), word = d.fire < d.stop ? 'fire' : 'stop', other = word === 'fire' ? 'stop' : 'fire';
+  if (d[word] <= limit[word] && d[word] < 0.9 * d[other]) return { word, d };
+  for (const part of parts) { const p = near(part); if (p.stop <= 0.9 * limit.stop && p.stop < 0.8 * p.fire) return { word: 'stop', d: p }; }
+  return { word: null, d };
 }
 
 // Plūsma: pievieno skaņas gabalus, atgriež pabeigtos vārdus. Fona skaļumam pielāgojas pati.
@@ -121,6 +152,7 @@ export class Ear {
     this.word = null;
     this.loud = this.quietFor = 0;
     this.level = 0;
+    this.noise = null;     // fona joslas, kad neviens nerunā
   }
 
   feed(chunk) {
@@ -138,17 +170,36 @@ export class Ear {
     // Fons: strauji uz leju, lēni uz augšu; garā troksnī paceļas arī vārda laikā.
     this.floor += (f.rms - this.floor) * (f.rms < this.floor ? 0.2 : this.word && this.word.length < MAX_WORD ? 0.0005 : 0.01);
     this.loud = on ? this.loud + 1 : 0;
+    f.on = on;
     if (!this.word) {
+      if (!on) this.noise = this.noise ? this.noise.map((v, b) => v + (f.bands[b] - v) * 0.05) : f.bands;
       this.before.push(f);
       if (this.before.length > PAD + FRAMES_ON) this.before.shift();
       if (this.loud >= FRAMES_ON) { this.word = this.before; this.before = []; this.quietFor = 0; }
       return;
     }
-    if (this.word.length <= MAX_WORD + FRAMES_OFF) this.word.push(f);
+    if (this.word.length <= MAX_TALK + FRAMES_OFF) this.word.push(f);
     this.quietFor = on ? 0 : this.quietFor + 1;
     if (this.quietFor < FRAMES_OFF) return;
     const frames = this.word.slice(0, this.word.length - FRAMES_OFF + 4);
     this.word = null;
-    if (frames.length - PAD >= MIN_WORD && frames.length <= MAX_WORD) this.onWord(shape(frames));
+    if (frames.length - PAD < MIN_WORD || frames.length > MAX_TALK) return;
+    this.onWord(shape(frames.slice(-MAX_WORD), this.noise), { whole: frames.length <= MAX_WORD, floor: this.floor, parts: () => this._parts(frames) });
+  }
+
+  // Runas daļas starp īsām pauzēm, jaunākās vispirms: „Stop, stop!” vai „labi, stop!” satur arī vienu pašu „Stop!”.
+  _parts(frames) {
+    const cuts = [0];
+    for (let i = PAD, quiet = 0; i < frames.length; i++) {
+      quiet = frames[i].on ? 0 : quiet + 1;
+      if (quiet === GAP) cuts.push(i - 2);
+    }
+    cuts.push(frames.length);
+    const list = [];
+    for (let to = cuts.length - 1; to > 0; to--) for (let from = to - 1; from >= 0; from--) {
+      const n = cuts[to] - cuts[from];
+      if (n >= MIN_WORD + 5 && n <= MAX_WORD && n < frames.length) list.push(shape(frames.slice(cuts[from], cuts[to]), this.noise));
+    }
+    return list.slice(0, 12);
   }
 }

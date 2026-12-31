@@ -41,6 +41,16 @@ Visi zari ir apvienoti: `zsey8e` (brīdinājumi, „Nav īstais mērķis”), `u
 
 **B-13 (roka nospiež vadības lapas pogas):** pēc Jāņa lēmuma poga nostrādā ar diviem trāpījumiem 3 s laikā (`controlSheet.js`, `AGAIN_MS`). Imitācijā viena rokas kustība pogu vairs nenospiež (0 no 288 tuvu kamerai, agrāk 11; pirksts 0 no 324); roku māj četras reizes pēc kārtas: 4 no 144; pirkstu uz pogas uzliek divreiz pēc kārtas: 34 no 324. Ar īstu kameru un lāzeru vēl jāpārbauda. Skaitu maina Iestatījumos, „Vadības lapas poga”: 2 (sākumā) vai 1 (`ui.controlHits`); mērījumi attiecas uz 2.
 
+## Balss apmācība un uztveršana (nākamā versija pēc 0.81.1, zars `claude/project-thread-avn2w8`)
+
+**Īpašnieka prasības 31.12. (15:03–15:10):** „bals apmācība jāuzlabo un jābūt iespējai ierakstīt savu balsi uz komandu lai nav tikai anglu”; „bals komandas mēdz neķert to jāpārbauda”; „mēdz neuztvert abas”; „pēc apmācības uztver bet pēctam paeeju nedaudz tālāk un netver un tur vajag ielikt indikātoru skaņas stiprumam kā tiešsaistes konferences sistēmām kad testē mikrofonu”.
+
+**Atrasts:** kļūda atkārtota ar īstu cilvēku ierakstiem (`tests/merijumi/balss.mjs`, Google Speech Commands). 0.81.0 iemācītos vārdus uztver 55 % („go”) un 75 % („stop”) tuvu, 24 % un 32 % trīsreiz klusākus. Vārdu dzird vienmēr, bet salīdzināšana to noraida: fons no tālienes nosedz klusās skaņas, un slieksnis ir par stingru.
+
+**Risinājums:** `listen/match.js` paraugu glabā kā joslu skaļumu, abiem uzliek vienādu fonu un salīdzina ar kosinusa attālumu; „Stop!” meklē arī garākā runā. Vecie paraugi (`dryray_voice_v1`) neder, jāiemāca no jauna.
+
+**Jāizdara:** (1) `mic.js`: jaunais paraugu veids (`dryray_voice_v2`), katru komandu var mācīt atsevišķi, 3 paraugi tuvu un 2 no treniņa vietas, savs vārds jebkurā valodā; izmēģinājumā neatpazīto pievieno paraugiem; (2) skaņas stipruma josla un mikrofona izvēle; (3) savs ieraksts piecām komandām, ko saka programma (`voice.js`, tikai ierīcē); (4) ja „Uguni!” dzirdēts, bet sākt nevar, to pateikt; (5) abas valodas, palīdzība, privātums, instrukcijas, testi `klausisanas.cjs` un `balss.cjs`, versija, CHANGELOG, aprobācijas solis. Testa videi vajag jaunu īpašnieka vārdu.
+
 ## Tveršanas un vadības lapu pavediens: nodošana 30.12.2026.
 
 **Izdarīts** (viss ir `claude/project-thread-r9jpnf` un testa vidē; neiesniegtu izmaiņu nav): tveršana ap mērķi ar slēdzi katrā logā, maināmu lauku un netveramajām zonām; atskaite, kad blakus mērķi neredz, un atpakaļ; poga „Netvert ap”; lāzera krāsa dalībniekam ar savām zonām; loga tālummaiņa; vairāki mērķi vienai personai; vadības lapas (0.69.0): tveršana tās apiet, pārbīdāms lodziņš logā, universālā un atsevišķas lapas.
