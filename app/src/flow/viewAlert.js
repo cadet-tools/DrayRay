@@ -1,6 +1,9 @@
 // Paziņojums dalībnieka logā, kad kamera vai mērķis nav redzams: animēts zīmējums, iemesls un nākamais solis.
 // Tikai rāda. Uztveršanu, kalibrāciju un sērijas gaitu nemaina.
 import { opencvState } from '../aruco-opencv.js';
+import { isPhoneCamera } from '../camera.js';
+import { PERSON_TARGETS } from '../engine/extraTarget.js';
+import { targetSet } from '../targets/codes.js';
 import { put } from '../i18n.js';
 
 // Zīmējumi 64 × 64. Kustība un krāsas ir app.css (.va-*); samazinātas kustības režīmā tie stāv.
@@ -13,6 +16,8 @@ const ART = {
   missing: () => RINGS + svg(BODY + SLASH),
   phone: () => RINGS + svg(`<rect class="va-fill" x="20" y="10" width="24" height="44" rx="5"/><circle class="va-dim" cx="32" cy="21" r="4"/><path class="va-dim" d="M28 48h8"/>${SLASH}`),
   denied: () => RINGS + svg(`${BODY}<g class="va-lock"><path d="M37 44v-4a6 6 0 0 1 12 0v4"/><rect x="33" y="44" width="20" height="14" rx="3"/></g>`),
+  // Kameru tur cita programma (logs priekšā).
+  busy: () => RINGS + svg(`${BODY}<g class="va-pause"><rect x="32" y="36" width="24" height="18" rx="3"/><path d="M32 42h24"/></g>`),
   // Aizslēgs uzslīd objektīvam un atkal paceļas.
   covered: () => {
     const id = `vaClip${++clips}`;
@@ -36,43 +41,71 @@ const CAMERA_ERRORS = {
   'cam.lostPhone': ['phone', 'alert.phone', 'alert.phoneHint', 'ERR_CAM_05'],
   'cam.denied': ['denied', 'alert.denied', 'alert.deniedHint', 'ERR_CAM_06'],
   'cam.insecure': ['denied', 'alert.denied', 'alert.insecureHint', 'ERR_CAM_06'],
-  'cam.busy': ['missing', 'alert.busy', 'alert.busyHint', 'ERR_CAM_07'],
+  'cam.busy': ['busy', 'alert.busy', 'alert.busyHint', 'ERR_CAM_07'],
   'cam.failed': ['missing', 'alert.failed', 'alert.failedHint', 'ERR_CAM_08']
 };
 
-// Ko logā rādīt; null: viss kārtībā. small: josla apakšā, lai attēls vai rezultāts paliek redzams.
+// Kameras stāvoklis. Svarīgākais pirmais: kameras nav > attēls apstājies > melns > aizsegta vai tumšs.
+// Kamēr attēlā redz kaut vienu mērķa kodu, kamera nav aizsegta, lai cik tumšs būtu attēls (IR kamera ar filtru).
+function cameraAlert(camera, small) {
+  if (camera.error) {
+    const [art, title, hint, code] = CAMERA_ERRORS[camera.error] || CAMERA_ERRORS['cam.failed'];
+    return { art, title, hint, code };
+  }
+  if (camera.frozen) return { art: 'frozen', title: 'alert.frozen', hint: isPhoneCamera(camera.requestedDeviceId) ? 'alert.frozenPhoneHint' : 'alert.frozenHint', code: 'WARN_CAM_09', small, warn: true };
+  if (camera.markers.length) return null;
+  if (camera.dark) return { art: 'covered', title: 'alert.dark', hint: 'alert.darkHint', code: 'WARN_CAM_02', small, warn: true };
+  if (camera.covered) return { art: 'covered', title: camera.covered === 'hand' ? 'alert.covered' : 'alert.dim', hint: 'alert.coveredHint', code: 'WARN_CAM_02', small, warn: true };
+  return null;
+}
+
+const seenCodes = (camera, ids) => ids.map((id) => camera.markers.some((m) => m.id === id));
+
+function targetAlert(camera, ids, n, title, wait) {
+  const seen = seenCodes(camera, ids), count = seen.filter(Boolean).length;
+  // Kadrā ir cita numura lapa: „parādi visu lapu” te maldinātu.
+  const other = count ? 0 : Array.from({ length: PERSON_TARGETS }, (_, i) => i + 1).find((k) => k !== n && seenCodes(camera, Object.values(targetSet(k))).every(Boolean));
+  return { art: 'target', title, hint: other ? 'alert.otherHint' : 'alert.targetHint', params: other ? { n, other } : { n: count }, code: 'SCAN_TGT_03', small: true, seen, wait };
+}
+
+// Ko dalībnieka logā rādīt; null: viss kārtībā. small: josla apakšā, lai attēls paliek redzams.
+// Rezultātā (isDone) kameras attēla logā nav, tāpēc nav arī brīdinājuma; tas atgriežas ar nākamo sēriju.
 export function alertOf(shooter) {
   const { camera } = shooter;
-  if (camera.error) {
-    if (camera.retrying) return null;
-    const [art, title, hint, code] = CAMERA_ERRORS[camera.error] || CAMERA_ERRORS['cam.failed'];
-    return { art, title, hint, code, small: shooter.isDone };
-  }
-  if (!camera.ready || shooter.isDone) return null;
+  if (shooter.isDone || (camera.error ? camera.retrying : !camera.ready)) return null;
   // Manuāli noteiktam mērķim tumšs attēls var būt tīšs (īsa ekspozīcija), tāpēc to neaizklāj.
-  const small = shooter.mode === 'manual' && !!shooter.H;
-  if (camera.frozen) return { art: 'frozen', title: 'alert.frozen', hint: 'alert.frozenHint', code: 'WARN_CAM_09', small, warn: true };
-  if (camera.dark || camera.covered) return { art: 'covered', title: 'alert.covered', hint: camera.dark ? 'alert.darkHint' : 'alert.coveredHint', code: 'WARN_CAM_02', small, warn: true };
+  const blind = cameraAlert(camera, shooter.mode === 'manual' && !!shooter.H);
+  if (blind) return blind;
   // Divām lapām viens numurs (nosaka shooter.twinTarget): kuru no tām skaitīt, nav zināms.
   if (shooter.twinTarget && !shooter.isActive) return { art: 'twin', title: 'alert.twin', hint: 'alert.twinHint', params: { n: shooter.twinTarget }, code: 'WARN_DUP_04', small: true, warn: true, print: shooter.twinPrint };
+  if (shooter.targetProblem === 'moved') return { art: 'target', title: 'phase.moved', hint: 'alert.movedHint', code: 'SCAN_TGT_03', small: true, warn: true, seen: seenCodes(camera, shooter._idList()) };
+  const n = shooter.targetIndex + 1;
+  if (shooter.targetProblem) return targetAlert(camera, shooter._idList(), n, 'phase.lost', 0);
   // Mērķis vēl nav atrasts: vispirms ļauj iekārtoties, tikai tad paskaidro.
-  const searching = !shooter.H && shooter.mode === 'auto' && opencvState() === 'ready';
-  if (!searching && !shooter.targetProblem) return null;
-  const moved = shooter.targetProblem === 'moved';
-  const seen = shooter._idList().map((id) => camera.markers.some((m) => m.id === id));
-  return {
-    art: 'target', title: moved ? 'phase.moved' : searching ? 'phase.notFound' : 'phase.lost', hint: moved ? 'alert.movedHint' : 'alert.targetHint',
-    params: { n: seen.filter(Boolean).length }, code: 'SCAN_TGT_03', small: true, warn: moved, seen, wait: searching ? 2500 : 0
-  };
+  if (!shooter.H && shooter.mode === 'auto' && opencvState() === 'ready') return targetAlert(camera, shooter._idList(), n, 'phase.notFound', 2500);
+  return null;
+}
+
+// Papildu kameras attēls (flow/camGrid.js): tie paši stāvokļi pēc šīs kameras un šī mērķa.
+export function alertOfPost(shooter, post) {
+  const { camera } = post;
+  if (shooter.isDone || (camera.error ? camera.retrying : !camera.ready)) return null;
+  const blind = cameraAlert(camera, false);
+  if (blind) return blind;
+  if (opencvState() !== 'ready') return null;
+  const { ids } = post, list = [ids.topLeft, ids.topRight, ids.bottomRight, ids.bottomLeft];
+  if (!post.H) return targetAlert(camera, list, post.index + 1, 'phase.notFound', 2500);
+  // Tāpat kā galvenajam mērķim: divi redzami kodi vēl skaitās redzams mērķis.
+  return seenCodes(camera, list).filter(Boolean).length < 2 ? targetAlert(camera, list, post.index + 1, 'phase.lost', 1500) : null;
 }
 
 // Piesaista esošam elementam .view-alert; atgriež funkciju, kas parāda alertOf rezultātu.
 export function viewAlert(root) {
   const art = root.querySelector('.va-art'), title = root.querySelector('.va-title'), hint = root.querySelector('.va-hint'), code = root.querySelector('.va-code-no'), print = root.querySelector('.va-print');
-  let shown = '', since = null;
+  let shown = '', since = null, waiting = '';
   return (info) => {
-    if (!info?.wait) since = null;
-    else { since ??= performance.now(); if (performance.now() - since < info.wait) info = null; }
+    if (!info?.wait) { since = null; waiting = ''; }
+    else { if (waiting !== info.title) { waiting = info.title; since = null; } since ??= performance.now(); if (performance.now() - since < info.wait) info = null; }
     root.classList.toggle('hidden', !info);
     if (!info) { shown = ''; return; }
     root.classList.toggle('small', !!info.small);
@@ -92,3 +125,12 @@ export function viewAlert(root) {
 }
 
 export const ALERT_BODY = '<div class="va-art"></div><div class="va-text"><span class="va-code-no" aria-hidden="true"></span><strong class="va-title"></strong><span class="va-hint"></span></div><a class="btn-link va-print hidden" target="_blank" rel="noopener" data-i18n="alert.twinPrint"></a>';
+
+// Kartīte bez pogas, ko ielikt pie jebkura kameras attēla.
+export function makeAlert() {
+  const root = document.createElement('div');
+  root.className = 'view-alert hidden';
+  root.setAttribute('role', 'alert');
+  root.innerHTML = `<div class="va-card">${ALERT_BODY}</div>`;
+  return { root, show: viewAlert(root) };
+}

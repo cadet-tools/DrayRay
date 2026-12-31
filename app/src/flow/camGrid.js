@@ -6,6 +6,7 @@ import { put, t } from '../i18n.js';
 import { audio } from '../audio.js';
 import { applyHomography } from '../homography.js';
 import { gridHandles } from './gridHandles.js';
+import { alertOfPost, makeAlert } from './viewAlert.js';
 
 const h = (tag, cls) => Object.assign(document.createElement(tag), cls ? { className: cls } : {});
 
@@ -23,6 +24,10 @@ function dot(ctx, p, text, fill, r) {
 export function drawPost(shooter, x) {
   const { view, post } = x;
   if (!view.clientWidth) return;
+  x.alert ??= makeAlert();
+  if (!x.alert.root.isConnected) view.after(x.alert.root);
+  const info = alertOfPost(shooter, post);
+  x.alert.show(info && x.tap && post.camera.error ? { ...info, hint: 'cam.tapRetry' } : info);
   const dpr = Math.min(2, window.devicePixelRatio || 1);
   const W = Math.round(view.clientWidth * dpr), H = Math.round(view.clientHeight * dpr);
   if (view.width !== W || view.height !== H) { view.width = W; view.height = H; }
@@ -99,8 +104,13 @@ export function camGrid({ onAdd }) {
     const view = h('canvas');
     const label = h('p', 'cam-label');
     const b = button(post);
+    const retry = h('button', 'cam-retry hidden');
+    retry.type = 'button';
+    retry.addEventListener('click', () => { audio.click(); shooter.onRetryCamera?.(post.camera); });
     node.append(view, label, b);
-    return { post, node, view, label, button: b, text: '' };
+    const alert = makeAlert();
+    alert.root.firstChild.append(retry);
+    return { post, node, view, label, button: b, text: '', alert, retry };
   }
 
   // Sauc pēc katras kameru maiņas; next = null, kad treniņa nav.
@@ -140,7 +150,11 @@ export function camGrid({ onAdd }) {
   function draw() {
     drawn = tiles.length && tiles[0].node.isConnected ? requestAnimationFrame(draw) : 0;
     handles.place();
-    for (const x of tiles) drawPost(shooter, x);
+    for (const x of tiles) {
+      drawPost(shooter, x);
+      x.retry.classList.toggle('hidden', !x.post.camera.error);
+      put(x.retry, x.post.camera.error === 'cam.lostPhone' ? 'conn.restore' : 'cam.retry');
+    }
   }
 
   return { update, show };

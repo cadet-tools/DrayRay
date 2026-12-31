@@ -386,6 +386,7 @@ textarea::placeholder{color:#8b9694}
   .view-alert .va-art{width:48px;height:48px}
   .view-alert [data-art=twin]{width:72px}
   .view-alert .va-hint{display:none}
+  .win-tile .view-alert:not(.small) .va-hint{display:block}
   /* Josla augšā: apakšā ir „Pievienot kameru” un gaismas rādītājs. */
   .small>.va-card{align-self:start;margin-top:8px}
   .view-alert :is(.cam-retry,.va-print){grid-column:1/-1;justify-self:center}

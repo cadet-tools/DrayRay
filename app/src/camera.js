@@ -70,25 +70,31 @@ export function cameraErrorKey(error) {
   }
 }
 
-// Vai attēlā nav nevienas saskatāmas malas: tā izskatās objektīvam pieliktā roka vai vāciņš.
+// Kāpēc attēlā nekas nav saskatāms: 'hand' (sarkanīgs, kā roka uz objektīva), 'dim' (tumšs) vai '' (kaut ko redz).
+// Gaišs vienkrāsains attēls ir siena vai griesti, nevis aizsegta kamera, tāpēc arī ''.
 // Salīdzina 32 × 18 laukumu vidējo gaišumu, tāpēc kameras troksnis netraucē.
-export function isFlat({ data, width, height }) {
+export function blindKind({ data, width, height }) {
   const cols = 32, rows = 18, cells = [];
+  let red = 0, green = 0, blue = 0;
   for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
     let sum = 0;
     for (let k = 0; k < 36; k++) {
       const x = Math.floor((c + (k % 6 + 0.5) / 6) * width / cols), y = Math.floor((r + (Math.floor(k / 6) + 0.5) / 6) * height / rows);
       const i = (y * width + x) * 4;
-      sum += (data[i] + data[i + 1] + data[i + 2]) / 3;
+      sum += data[i] + data[i + 1] + data[i + 2];
+      red += data[i]; green += data[i + 1]; blue += data[i + 2];
     }
-    cells.push(sum / 36);
+    cells.push(sum / 108);
   }
   let edges = 0;
   for (let i = 0; i < cells.length; i++) {
     if ((i + 1) % cols && Math.abs(cells[i] - cells[i + 1]) > 10) edges++;
     if (i + cols < cells.length && Math.abs(cells[i] - cells[i + cols]) > 10) edges++;
   }
-  return edges <= 6;
+  if (edges > 6) return '';
+  const n = cells.length * 36, light = (red + green + blue) / 3 / n;
+  if (light > 12 && red > 1.6 * Math.max(green, blue)) return 'hand';
+  return light < 80 ? 'dim' : '';
 }
 
 // Viena fiziska kamera. Vienu CameraController var koplietot vairāki šāvēji
@@ -464,7 +470,7 @@ export class CameraController {
   }
 
   _resetView() {
-    this.covered = false;         // attēlā nav nekā saskatāma (roka vai vāciņš priekšā)
+    this.covered = '';            // attēlā nekas nav saskatāms: 'hand' | 'dim' (blindKind)
     this.frozen = false;          // kamera ir ieslēgta, bet jauni kadri nenāk
     this._flatSince = null;
     this._frames = null;
@@ -485,8 +491,9 @@ export class CameraController {
     this._frames = frames ?? null;
     const frozen = this._frameAt != null && now - this._frameAt >= 3000;
     // IR kamerai ar filtru gandrīz tukšs attēls ir normāls.
-    if (this.profile !== 'ir' && !this.markers.length && isFlat(this.frameData)) this._flatSince ??= now; else this._flatSince = null;
-    const covered = this._flatSince != null && now - this._flatSince >= 2000;
+    const blind = this.profile !== 'ir' && !this.markers.length ? blindKind(this.frameData) : '';
+    if (blind) this._flatSince ??= now; else this._flatSince = null;
+    const covered = this._flatSince != null && now - this._flatSince >= 2000 ? blind : '';
     if (frozen === this.frozen && covered === this.covered) return false;
     this.frozen = frozen;
     this.covered = covered;
