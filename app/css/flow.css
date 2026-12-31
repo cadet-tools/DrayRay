@@ -611,6 +611,10 @@ html.phone .rounds-table :is(th,td){padding:3px 5px}
 .chart .point.best{fill:#ffd166}
 .chart .bar{fill:#35c6e8}
 .chart .hit{fill:transparent;cursor:pointer}
+.hist-week{grid-template-columns:repeat(3,minmax(0,1fr))}
+.chart-progress{border:1px solid var(--line);background:var(--surface);padding:var(--gap)}
+.chart-progress figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px var(--gap);margin-bottom:8px}
+.chart-progress figcaption small{font-size:14px;font-weight:400;color:var(--muted);font-variant-numeric:tabular-nums}
 .chart-note{margin:2px 0 0;min-height:1.4em;font-size:13px;color:var(--muted)}
 .compare-targets{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:8px}
 .compare-targets figure{margin:0;width:min(180px,46%)}
@@ -1314,7 +1318,8 @@ html.phone #phoneCamBtn{display:none}
 .hist-tile,.prep-summary,.board-table,.reg-count,.p-number{font-variant-numeric:tabular-nums}
 @media(max-width:480px){
   .reg-edit .group-row>*{flex-basis:100%}
-  .hist-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hist-tiles:not(.hist-week){grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hist-week .hist-tile{padding:var(--space-2)}
   .ex-card{padding:12px}
   .ex-card .wip{position:static;align-self:flex-start;max-width:100%}
   .ex-card b{font-size:18px;overflow-wrap:anywhere}

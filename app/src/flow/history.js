@@ -9,8 +9,9 @@ import { download } from '../edu/library.js';
 import { clearResults, listResults, unsavedCount } from '../results.js';
 import { groupStats } from '../scoring.js';
 import { h, link } from '../shell/dom.js';
-import { barChart, lineChart } from './charts.js';
+import { barChart, lineChart, progressChart } from './charts.js';
 import { exerciseName } from './home.js';
+import { curveOf, measureOf, weekStats } from './progress.js';
 import { compareView } from './rounds.js';
 import { hasTargets, targetTable } from './targetSplit.js';
 import { targetSvg } from './targetSvg.js';
@@ -169,6 +170,35 @@ function analysis(list) {
   return [tiles, ...charts];
 }
 
+const CURVE_MAX = 30;
+
+// Viena vingrinājuma līkne: pēdējās sērijas un rekords no visām. own: tikai paša sērijas; dueļos un kopējos
+// treniņos vienā ierīcē ir vairāki cilvēki, tāpēc tās līknē nejauc.
+function progress(own, chosen) {
+  if (chosen && !measureOf(chosen.exercise)) return h('p', { class: 'hint progress-none' }, t('prog.none'));
+  const c = curveOf(own, chosen);
+  if (!c) return null;
+  const { measure, series } = c;
+  if (series.length < 2) return h('p', { class: 'hint progress-none' }, t('prog.more', { name: name(series[0].r) }));
+  const digits = measure === 'seconds' ? 2 : 0;
+  const shown = (v) => t(`prog.${measure}`, { n: num(v, digits) });
+  const limit = measure === 'points' ? max(series[0].r) : Infinity;
+  const exName = measure === 'points' ? name(series[0].r) : exerciseName(exercise(series[0].r.exercise));
+  const recent = series.slice(-CURVE_MAX);
+  const last = recent[recent.length - 1], best = series[c.best];
+  const step = recent.map((x) => x.value);
+  return progressChart(t(`prog.title.${measure}`, { name: exName, max: limit }),
+    t('prog.summary', { day: day(last.r.time), last: shown(last.value), best: shown(best.value), bestDay: day(best.r.time) }),
+    recent.map(({ r, value }) => ({ value, label: day(r.time), title: [when(r.time), shown(value), r.distance ? `${r.distance} m` : ''].filter(Boolean).join(' · ') })),
+    { best: c.best - (series.length - recent.length), record: t('prog.record', { n: num(best.value, digits) }), limit,
+      axis: (v) => num(v, Math.max(...step) - Math.min(...step) < 3 && measure === 'seconds' ? 1 : 0) });
+}
+
+function weeks(list) {
+  const w = weekStats(list);
+  return h('div', { class: 'hist-tiles hist-week' }, tile(t('prog.weekSeries'), String(w.series)), tile(t('prog.weekShots'), String(w.shots)), tile(t('prog.weeks'), String(w.weeks)));
+}
+
 // Vadītājam: katra dalībnieka sērijas, labākā, vidējā un pēdējā.
 function people(list) {
   const by = new Map();
@@ -236,7 +266,11 @@ export function historyView(instructor = false) {
       });
       const numbers = [...new Set(scope.flatMap((r) => r.shots.map((s) => s.target).filter(Boolean)))].sort((a, b) => a - b);
       if (numbers.length) filters.push(select('target', 'hist.target', numbers.map((n) => [String(n), String(n)])));
+      const own = instructor ? [] : scope.filter((r) => !r.group);
+      if (own.length) parts.push(weeks(own));
       parts.push(h('div', { class: 'hist-filters' }, ...filters));
+      const curve = own.length ? progress(own, filter.ex ? scope.find((r) => exKey(r) === filter.ex) : null) : null;
+      if (curve) parts.push(curve);
       if (list.length) {
         parts.push(...analysis(counted));
         const shots = counted.flatMap((r) => r.shots);

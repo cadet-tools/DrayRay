@@ -2,6 +2,13 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
+## [0.75.0] – 2026-12-31 (zarā, nav testa vidē)
+
+- „Mans progress”: viena vingrinājuma progresa līkne ar rekordu un pēdējo rezultātu. Punktu vingrinājumiem punkti, grupēšanai izkliede milimetros, „Ātrums” un „Uz signālu” laiks sekundēs. Vingrinājumu izvēlas filtrā; bez izvēles rāda pēdējo, kuram ir vismaz divas sērijas.
+- Augšā sērijas un šāvieni šonedēļ un nedēļas pēc kārtas, kurās trenēts.
+- Līknē ir tikai paša sērijas, ne dueļi un kopējie treniņi. Vingrinājumiem, kuru iznākums nav viens skaitlis, līknes nav, un to pasaka.
+- Rēķina no jau saglabātajām sērijām; jaunus datus neglabā un nesūta.
+
 ## Testa vide, 30.12.2026. (programmas versija nemainās)
 
 - Testa vides augšējā joslā slēdzis „Aprobācija”: atsevišķā pārlūka logā atveras panelis ar soļiem, rezultātu, komentāriem, attēliem, problēmu ziņošanu un progresu. Programma un publiskā vide nav mainīta. Apraksts: [aprobācijas režīms](docs/makets/aprobacijas-rezims/README.md).
