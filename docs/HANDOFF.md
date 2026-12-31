@@ -8,7 +8,7 @@
 
 Lapa ir projekta vadības centrs: paralēlie darbi, rinda uz testa vidi, aprobācija, kļūdu reģistrs, versiju vēsture, atjaunošanas punkti un gaidāmie lēmumi. Pirms darba pārņemšanas tur redzams, kurš aģents ko dara un kurā zarā; apstājoties (arī limita dēļ) pieraksta, no kuras vietas turpināt.
 
-**DRYRAY CONTROL 1.6.0** ([control/README.md](../control/README.md)): izvietots 30.12., aprobācijas glabātuve `cadet-tools/dryray-aprobacija` pieslēgta. Jāņa atzīmes pirms darba nolasa no turienes (`aprobacija/<versija>.json`) un izvērtēto atzīmē ar `seen`.
+**DRYRAY CONTROL 1.6.1** ([control/README.md](../control/README.md)): izvietots 31.12., aprobācijas glabātuve `cadet-tools/dryray-aprobacija` pieslēgta. Jāņa atzīmes pirms darba nolasa no turienes (`aprobacija/<versija>.json`; `checks` un komentāri bez vērtējuma `notes`) un izvērtēto atzīmē ar `seen`.
 
 **Stāvoklis 30.12.2026.** Pārņemšanas pārbaude un audits: [STATUSS](nodosana/STATUSS.md).
 

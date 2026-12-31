@@ -129,7 +129,7 @@ const TESTS = {
     await until(async () => (await doc())?.tech?.['AP-76']?.state === 'pass', 'tehniskais rezultāts saglabāts bez pogas');
     ok(!(await doc()).checks?.['AP-76'], 'tehniski konstatētais nav īpašnieka apstiprinājums');
     ok((await p.locator('.ap-tech').textContent()).includes('Vajag tavu vērtējumu') && await p.locator('.ap-state').first().textContent() === 'Nav pārbaudīts', 'panelis prasa īpašnieka vērtējumu');
-    await p.click('[data-v=all]'); ok(/1\/126\s*Tehniski/.test(await p.locator('.ap-sum').textContent()) && /4\/126\s*Aprob/.test(await p.locator('.ap-sum').textContent()), 'progress: tehniski 1, apstiprināti joprojām 4');
+    await p.click('[data-v=all]'); ok(/1\/\d+\s*Tehniski/.test(await p.locator('.ap-sum').textContent()) && /4\/\d+\s*Aprob/.test(await p.locator('.ap-sum').textContent()), 'progress: tehniski 1, apstiprināti joprojām 4');
     await a.evaluate(() => document.querySelector('#guideDlg').close());
     // Panelis pasaka programmai, kuru sadaļu atvērt.
     await p.click('[data-act=module][data-id=studio]').catch(() => {}); await p.waitForSelector('.ap-acts');

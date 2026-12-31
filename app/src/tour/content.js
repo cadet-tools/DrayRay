@@ -2,7 +2,8 @@
 // Solis: s(vieta, mērķis, darbība, ko darīt, ko tas dod, papildu)
 //   vieta    adrese ('' ir sākums) vai '*' (logs vai darba ekrāns, kam nav savas adreses)
 //   mērķis   CSS; „a || b” ir rezerves mērķi
-//   darbība  click = lietotājs nospiež izcelto, fill = lietotājs maina izcelto, see = tikai apskata
+//   darbība  click = lietotājs nospiež izcelto, fill = lietotājs maina izcelto, see = tikai apskata,
+//            all = jāatzīmē visi lauki sarakstā `all`; līdz tam tālāk neved
 //   papildu  miss: teksts, ja elementa (vēl) nav
 // Ceļvedis pats neko nenospiež un neaizpilda. `id` ir progresa atslēga, to nemaina.
 const s = (at, target, act, doLv, doEn, whyLv, whyEn, more) => ({ at, target, act, do: [doLv, doEn], why: [whyLv, whyEn], ...more });
@@ -62,16 +63,25 @@ export const SCENARIOS = [
     steps: [
       s('', '#homeInstr .hex--bottom', 'click', 'Nospied „Sākt nodarbību”.', 'Press “Start a lesson”.', 'Atveras sagatavošana pa soļiem.', 'Preparation opens step by step.'),
       s('nodarbiba', '#prepExList [data-ex="p5"]', 'click', 'Izvēlies vingrinājumu.', 'Choose an exercise.', 'Piemēram, „Precizitāte 5”.', 'For example “Precision 5”.'),
+      s('nodarbiba', '#setupShotPresets', 'see', 'Cik šāvienu ir vienā sērijā.', 'How many shots are in one series.', 'Izvēlies 3, 5, 10 vai ieraksti savu skaitu. Virs tā var norādīt attālumu.', 'Choose 3, 5, 10 or type your own number. The distance can be set above it.'),
       s('nodarbiba', '#prepSteps [data-step="shooters"]', 'click', 'Atver soli „Pozīcijas”.', 'Open the “Positions” step.', 'Cik šāvēju šauj vienlaikus.', 'How many shoot at once.'),
       s('nodarbiba', '#shooterChooser', 'fill', 'Izvēlies pozīciju skaitu.', 'Choose the number of positions.', 'Katrai pozīcijai būs savs mērķa logs.', 'Each position gets its own target window.'),
       s('nodarbiba', '#prepSteps [data-step="equip"]', 'click', 'Atver soli „Aprīkojums”.', 'Open the “Equipment” step.', 'Kameras un mērķi.', 'Cameras and targets.'),
-      s('nodarbiba', '#cameraChooser', 'see', 'Norādi, cik kameru lietosi.', 'Say how many cameras you use.', 'Viena kamera var redzēt vairākus mērķus.', 'One camera can see several targets.'),
-      s('nodarbiba', '#prepSteps [data-step="form"]', 'click', 'Atver soli „Anketa”.', 'Open the “Form” step.', 'Kā dalībnieki piesakās un ko prasīt.', 'How participants sign up and what to ask.'),
+      s('nodarbiba', '#setupModeSeg', 'see', 'Kā programma atrod mērķi.', 'How the app finds the target.', 'Automātiski, vai arī manuāli stūrus atzīmē pats.', 'Automatically, or you mark the corners yourself.'),
+      s('nodarbiba', '#cameraChooser', 'see', 'Norādi, cik kameru lietosi.', 'Say how many cameras you use.', 'Viena kamera var redzēt vairākus mērķus. Virs tā ir kameras veids: parastā vai IR.', 'One camera can see several targets. The camera type, ordinary or IR, is above.'),
+      s('nodarbiba', '#enumBtn', 'see', 'Ar šo pogu atrod pieslēgtās kameras.', 'This button finds the connected cameras.', 'Pārlūks prasīs atļauju; tad katrai vietai izvēlies kameru.', 'The browser asks for permission; then pick a camera for each place.'),
+      s('nodarbiba', '#prepSteps [data-step="form"]', 'click', 'Atver soli „Anketa”.', 'Open the “Sign-up form” step.', 'Kā dalībnieki piesakās un ko prasīt.', 'How participants sign up and what to ask.'),
       s('nodarbiba', '#regForm', 'see', 'Apskati anketas izvēles.', 'Look at the form options.', 'Tās saglabājas nākamajai reizei.', 'They are kept for next time.'),
       s('nodarbiba', '#prepSteps [data-step="safety"]', 'click', 'Atver soli „Drošība”.', 'Open the “Safety” step.', 'Obligāts pirms šaušanas.', 'Required before shooting.'),
-      s('*', '#safetyOk || #safetyChecks', 'click', 'Izlasi un apstiprini drošības noteikumus.', 'Read and confirm the safety rules.', 'Bez apstiprinājuma treniņu nevar sākt.', 'Training cannot start without it.'),
+      s('*', '#safetyOk', 'click', 'Izlasi drošības noteikumus un apstiprini.', 'Read the safety rules and confirm.', 'Pēc tam vēl jāatzīmē drošības lauki.', 'After that the safety boxes still have to be ticked.',
+        miss('Noteikumi jau apstiprināti. Spied „Tālāk”.', 'The rules are already confirmed. Press “Next”.')),
+      s('nodarbiba', '#safetyChecks || #prepSteps [data-step="safety"]', 'all', 'Pārbaudi un atzīmē visus drošības laukus.', 'Check and tick every safety box.', 'Treniņu var sākt tikai tad, kad atzīmēti visi.', 'Training can start only when all are ticked.', { all: '#safetyChecks' }),
       s('nodarbiba', '#prepSteps [data-step="list"]', 'click', 'Atver soli „Dalībnieki”.', 'Open the “Participants” step.', 'Pēdējais solis.', 'The last step.'),
-      s('nodarbiba', '#launchBtn || #nameInputs', 'see', 'Ieraksti dalībniekus un spied „Uz treniņu”.', 'Enter the participants and press “Go to training”.', 'Var sākt arī bez viņiem un pievienot vēlāk.', 'You can also start without them and add them later.')
+      s('nodarbiba', '#regBox', 'see', 'Pieteikšanās ar QR kodu.', 'Sign-up with a QR code.', 'Dalībnieki noskenē kodu un paši ieraksta vārdu savā telefonā. Ko viņiem prasīt, izvēlas solī „Anketa”.', 'Participants scan the code and enter their name on their own phone. What they are asked is set in the “Sign-up form” step.'),
+      s('nodarbiba', '#nameInputs', 'see', 'Bez telefona vārdus ieraksti šeit.', 'Without phones, type the names here.', 'Viens lauks katrai pozīcijai. Var atstāt tukšus un pievienot vēlāk.', 'One field per position. You can leave them empty and add names later.'),
+      s('nodarbiba', '#groupBox', 'see', 'Saglabā grupu nākamajai reizei.', 'Save a group for next time.', 'Klasi vai komandu ieraksti vienreiz, un nākamreiz to tikai izvēlies.', 'Enter a class or team once and just select it next time.'),
+      s('nodarbiba', '#resBtnSetup', 'see', 'Rezultātu ekrāns otram monitoram.', 'A results screen for a second display.', 'Telpā rāda vietas un izsauc nākamos. Nav obligāts.', 'Shows places and calls the next shooters in the room. Optional.'),
+      s('nodarbiba', '#launchBtn', 'see', 'Viss gatavs: spied „Uz treniņu”.', 'All set: press “Go to training”.', 'Atveras kameru skats, kur katrai pozīcijai atrod mērķi un sāk sēriju.', 'The camera view opens, where each position finds its target and starts a series.')
     ] },
   { id: 'signup', block: 'leader', role: 'instructor', title: ['Dalībnieku reģistrācija ar QR', 'Sign participants up with a QR code'], goal: ['Dalībnieki paši pieteiksies no telefoniem.', 'Participants sign up from their own phones.'],
     words: 'qr kods reģistrācija pieteikšanās telefons dalībnieki pievienot ekrāns projektors', wordsEn: 'qr code registration sign up phone participants add screen',
@@ -103,6 +113,8 @@ export const SCENARIOS = [
         miss('Kameras veids ir pie katras kameras.', 'The camera type is set for each camera.')),
       s('aprikojums', '#cameraChooser', 'fill', 'Izvēlies kameru skaitu.', 'Choose the number of cameras.', 'Parasti pietiek ar vienu.', 'One is usually enough.'),
       s('aprikojums', '#enumBtn', 'click', 'Atļauj un atrodi kameras.', 'Allow and find the cameras.', 'Pārlūks prasīs atļauju; attēls paliek tavā ierīcē.', 'The browser asks for permission; the picture stays on your device.'),
+      s('aprikojums', '#deviceSelects', 'see', 'Izvēlies, kuru kameru lietot.', 'Choose which camera to use.', 'Ja datoram ir vairākas kameras, te izvēlas īsto.', 'If the computer has several cameras, pick the right one here.',
+        miss('Saraksts parādās, kad kameras ir atrastas.', 'The list appears once cameras are found.')),
       s('aprikojums', '#setupModeSeg', 'see', 'Mērķa noteikšana: automātiski vai manuāli.', 'Target detection: automatic or manual.', 'Manuāli atzīmē stūrus pats, ja automātiski neatrod.', 'In manual mode you mark the corners if automatic fails.')
     ] },
   { id: 'phone', block: 'equipment', title: ['Telefons kā kamera', 'Phone as a camera'], goal: ['Telefona kamera rādīs datorā.', 'The phone camera will show on the computer.'],
@@ -128,6 +140,7 @@ export const SCENARIOS = [
     words: 'iestatījumi valoda angliski skaņa izslēgt pilnekrāns dati dzēst', wordsEn: 'settings language english sound mute full screen data delete',
     steps: [
       ...MENU_TO('iestatijumi', 'Izvēlies „Iestatījumi”.', 'Choose “Settings”.', 'Valoda, skaņa, ekrāns un dati.', 'Language, sound, screen and data.'),
+      s('iestatijumi', '[data-view="settings"] .lang', 'see', 'Šeit izvēlas valodu.', 'Choose the language here.', 'Visa programma uzreiz pārslēdzas.', 'The whole app switches at once.'),
       s('iestatijumi', '[data-view="settings"] [data-mute]', 'see', 'Šeit ieslēdz un izslēdz skaņu.', 'Turn sound on or off here.', 'Signāli vingrinājumos arī ir skaņa.', 'Exercise signals are sounds too.'),
       s('iestatijumi', '#pageFullBtn', 'see', '„Pilnekrāns” tāfelei vai projektoram.', '“Full screen” for a whiteboard or projector.', 'Vairāk vietas mērķim.', 'More room for the target.', miss('Šajā ierīcē pilnekrāna nav.', 'Full screen is not available on this device.'))
     ] },

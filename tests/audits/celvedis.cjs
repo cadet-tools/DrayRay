@@ -77,7 +77,17 @@ async function walk(p, name, id) {
     }, [id, n]);
     const skip = () => p.click('.tour-card [data-tour=next]');
     if (mode !== 'ok' || act === 'see') await skip();
-    else if (act === 'click') await p.mouse.click(s.x, s.y);
+    else if (act === 'all') {
+      // Obligātie lauki: tālāk drīkst tikai tad, kad atzīmēti visi.
+      const boxes = await p.$$('#safetyChecks input');
+      for (const [i, box] of boxes.entries()) {
+        const held = await p.isDisabled('.tour-card [data-tour=next]') && Number(await p.getAttribute('.tour-card', 'data-step')) === n;
+        const said = await p.textContent('.tour-note');
+        if (!held || !said.includes(String(boxes.length - i))) problems.push({ n, i, held, said });
+        if (i === 1) { await p.click('#prepSteps [data-step=list]'); await p.waitForTimeout(400); if (Number(await p.getAttribute('.tour-card', 'data-step')) !== n) problems.push({ n, jumped: true }); await p.click('#prepSteps [data-step=safety]'); await p.waitForTimeout(400); }
+        await box.check(); await p.waitForTimeout(350);
+      }
+    } else if (act === 'click') await p.mouse.click(s.x, s.y);
     else {
       // Izvēle: maina izcelto sarakstu vai nospiež tā, kas ir gredzena vidū.
       const value = await p.evaluate(([x, y]) => {

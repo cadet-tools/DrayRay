@@ -12,8 +12,8 @@
 .tour-total progress::-webkit-progress-bar,.tour-card progress::-webkit-progress-bar{background:var(--line)}
 .tour-total progress::-webkit-progress-value,.tour-card progress::-webkit-progress-value{background:var(--go)}
 .tour-total progress::-moz-progress-bar,.tour-card progress::-moz-progress-bar{background:var(--go)}
-.tour-blocks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22em),1fr));gap:12px;align-items:start}
-.tour-block{border:1px solid var(--line);background:var(--surface);padding:10px 12px}
+.tour-blocks{columns:2 22em;column-gap:12px;margin-bottom:-12px}
+.tour-block{break-inside:avoid;margin:0 0 12px;border:1px solid var(--line);background:var(--surface);padding:10px 12px}
 #infoBody .tour-block h2{margin:0;font-size:1.15em}
 #infoBody .tour-list,.tour-list{margin:6px 0 0;padding:0;list-style:none}
 #infoBody .tour-list li,.tour-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0;padding:8px 0;border-top:1px solid var(--line)}
