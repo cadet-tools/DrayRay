@@ -32,13 +32,14 @@ export const dialogOpen = () => !!document.querySelector('dialog[open]');
 
 // Jautā tikai pirms darbības, kas izdzēš notiekošas sērijas rezultātus.
 // alt: trešā izvēle starp „Atcelt” un apstiprināšanu; tad atbilde ir 'alt'. okClass: ja darbība neko nedzēš.
-export function confirmAction({ title, text, ok, alt, okClass = 'danger', params }) {
+export function confirmAction({ title, text, ok, alt, cancel = 'common.cancel', okClass = 'danger', params }) {
   const dlg = el('confirmDlg');
   if (dlg.open) return Promise.resolve(false);
   put(el('confirmTitle'), title, params);
   put(el('confirmText'), text, params);
   put(el('confirmOk'), ok);
   el('confirmOk').className = okClass;
+  put(el('confirmCancel'), cancel);
   el('confirmAlt').classList.toggle('hidden', !alt);
   if (alt) put(el('confirmAlt'), alt);
   dlg.returnValue = '';

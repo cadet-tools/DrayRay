@@ -32,6 +32,7 @@ export class Session {
       refractory: TARGET_CONFIG.refractoryMs,
       brightMask: false,
       maskThreshold: TARGET_CONFIG.brightMaskThreshold,
+      turning: false, // sērijas laikā kameru drīkst pagriezt uz citu mērķi (targets/retarget.js)
       captureAround: false, // ieskaitīt arī trāpījumus ap mērķi un rādīt visu kameras attēlu
       masks: true, // ievērot izslēgtos laukumus, kur trāpījumus neskaita
       showGuides: true, // ArUco kodu cipari un dzeltenā robeža ap marķieriem
@@ -530,6 +531,7 @@ export class Session {
     // Kopējais slēdzis attiecas uz visiem: dalībnieku atsevišķās izvēles atceļ.
     this.shooters.forEach((s) => { s.aroundOwn = null; s.onWindowChoice?.('around', null); s._resetView(); s.refreshAround(); });
   }
+  setTurning(on) { this.settings.turning = on; }
   setMasks(on) {
     this.settings.masks = on;
     this.shooters.forEach((s) => { s.masksOwn = null; s.onWindowChoice?.('masksOn', null); });

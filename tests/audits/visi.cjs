@@ -40,6 +40,7 @@ const JOBS = [
   { cmd: `kameras.cjs ${PORT} nodarbiba` },
   { cmd: `labojumi.cjs ${PORT}` },
   ...group('bridinajumi.cjs', ['kartites', 'nepareizs', 'vairaki', 'atskirt', 'kameras']),
+  ...group('mekle.cjs', ['mekle', 'jauta', 'serija', 'divi', 'dala', 'numurs']),
   { cmd: `rezultati.cjs ${PORT}` },
   { cmd: `progress.cjs ${PORT}` },
   { cmd: `parskats.cjs ${PORT}` },

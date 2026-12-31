@@ -1589,6 +1589,7 @@ dialog.lesson-zoom[open]{box-sizing:border-box;position:fixed;inset:0;margin:0;w
 .cam-actions{position:absolute;top:8px;left:8px;z-index:8;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
 .cam-actions button{position:relative;top:auto;left:auto;background:rgba(10,13,14,.85);min-height:44px}
 #app:not([data-view=start]) .cam-add{display:none}
+@media (min-width:901px){#shooterGrid:is([data-tiles="3"],[data-tiles="4"]) .cam-focus{font-size:12px;min-height:32px;padding:4px 8px}}
 /* Daudz logu: pogas mazākas, lai neaizsedz attēlu. */
 #shooterGrid:is([data-tiles="5"],[data-tiles="6"],[data-tiles="7"],[data-tiles="8"],[data-tiles="9"],[data-tiles="10"],[data-tiles="11"],[data-tiles="12"]) :is(.cam-focus,.cam-add){font-size:12px;min-height:32px;padding:4px 8px}
 /* Mazā logā galvenes pogas ir augšā pa labi, kameru pogas zem tām, lai nepārklātos. */
