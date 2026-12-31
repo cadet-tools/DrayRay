@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T03:35:56Z",
+ "updated": "2026-12-31T03:42:38Z",
  "versions": {
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
@@ -2050,7 +2050,7 @@
     },
     {
      "id": "06-24",
-     "t": "Vadības lapas uzraksti: lodziņā, kura lapa un ko tā vada, norāde par otru lapu; uz drukātās lapas liels „LAPA 2” vai „VISI”",
+     "t": "Vadības lapas uzraksti: lodziņā, kura lapa un ko tā vada, norāde par otru lapu; uz drukātās lapas liels „LAPA 2” vai „VISI”; sarkanā maska lodziņā pēc vadības lapas sliekšņa",
      "d": "2026-12-31",
      "st": "queued",
      "facts": {
@@ -2067,7 +2067,8 @@
       ]
      ],
      "s": "built",
-     "n": "Zarā umzq6v; pārbaudīts tikai ar imitāciju; nāk pēc 0.80.0"
+     "n": "Zarā umzq6v; pārbaudīts tikai ar imitāciju; nāk pēc 0.80.0; aprobācijas solis sagatavots docs/HANDOFF.md",
+     "orig": "Vadības lapas uzraksti: lodziņā, kura lapa un ko tā vada, norāde par otru lapu; uz drukātās lapas liels „LAPA 2” vai „VISI”"
     }
    ],
    "link": "https://github.com/cadet-tools/drayray/blob/claude/project-thread-r9jpnf/docs/uzdevumi/06_trases.md"
@@ -8886,7 +8887,8 @@
   "2026-12-31T03:10:48Z#061931",
   "2026-12-31T03:30:00Z#f72875",
   "2026-12-31T03:35:06Z#6852a0",
-  "2026-12-31T03:35:56Z#469ddb"
+  "2026-12-31T03:35:56Z#469ddb",
+  "2026-12-31T03:42:38Z#e0355a"
  ],
  "notes": [
   {
