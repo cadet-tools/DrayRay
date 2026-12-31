@@ -1211,7 +1211,7 @@ html.phone #app[data-view=group] .shooter:not(:fullscreen) .shot-analysis{displa
 .lane-note.in b{color:var(--go)}
 .lane-note.gone{top:8px;bottom:8px;flex-direction:column;border-color:#ff3b30}
 .lane-note.gone b{color:#ff6b5e;font-size:22px}
-.target-lost{position:absolute;left:8px;right:8px;top:50%;transform:translateY(-50%);z-index:3;margin:0;padding:10px 12px;border:1px solid #ff3b30;border-radius:10px;background:rgba(10,13,14,.94);color:#ff8c69;font-weight:600;text-align:center}
+.target-lost{position:absolute;left:8px;right:8px;top:50%;transform:translateY(-50%);z-index:3;margin:0;padding:12px 14px;border:1px solid var(--line-2);border-top:2px solid var(--bad);border-radius:10px;background:rgba(17,22,23,.94);color:var(--bad);font-weight:600;text-align:center}
 .target-lost.inline{position:static;transform:none;width:100%;max-width:420px;box-sizing:border-box}
 .board-bar > p:not(.conn-status){margin:0;color:var(--muted);font-weight:600}
 /* Mērķis pa visu ekrānu. */

@@ -24,6 +24,7 @@ import { LASER_KINDS, isOtherColour, laserSettings, seesSameLaser } from './lase
 import { NO_ZOOM, cleanZoom, zoomedDst, zoomAt, panBy, openZoomBox, zoomBoxFor } from './zoom.js';
 import { num, onLang, put, putAttr, putRaw, t, translate } from './i18n.js';
 import { fillType, typedSettings } from './cameraTypes.js';
+import { ALERT_BODY, alertOf, viewAlert } from './flow/viewAlert.js';
 
 const TRACE_MIN_DIST = 0.0006;
 const TRACE_MAX_POINTS = 500;
@@ -183,7 +184,7 @@ export class Shooter {
           <canvas class="view" role="img"></canvas>
           <div class="lane-note hidden" role="status"></div>
           <div class="sheet-note hidden" role="alert"></div>
-          <button class="cam-retry hidden" type="button" data-i18n="cam.retry"></button>
+          <div class="view-alert hidden" role="alert"><div class="va-card">${ALERT_BODY}<button class="cam-retry hidden" type="button" data-i18n="cam.retry"></button></div></div>
           <div class="cam-loading hidden" aria-hidden="true"><span data-i18n="cam.waiting"></span><i></i></div>
           <div class="adjusting hidden" role="status"><span data-i18n="cam.adjusting"></span><i></i></div>
           <div class="fps-warn hidden" role="status"><strong></strong><span data-i18n="cam.fpsHint"></span></div>
@@ -271,6 +272,7 @@ export class Shooter {
     this.startBtn = root.querySelector('.start');
     this.pauseBtn = root.querySelector('.pause-toggle');
     this.camRetryBtn = root.querySelector('.cam-retry');
+    this._showAlert = viewAlert(root.querySelector('.view-alert'));
     this.sheetNote = root.querySelector('.sheet-note');
     this.armBtn = root.querySelector('.arm-toggle');
     this.finishBtn = root.querySelector('.finish-toggle');
@@ -1985,6 +1987,7 @@ export class Shooter {
     this._updateArmBtn();
     this._syncCanvasSize();
     this._drawControlInset();
+    this._showAlert(alertOf(this));
     const ctx = this.ctx;
     const W = this.canvas.width, Hh = this.canvas.height;
 
@@ -2013,21 +2016,9 @@ export class Shooter {
       );
       ctx.restore();
       ctx.filter = 'none';
-      if (this.camera.dark) {
-        ctx.fillStyle = '#ff8c69';
-        ctx.font = `600 ${Math.max(12, W / 28)}px Inter, sans-serif`;
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(t('cam.blackShort'), W / 2, Hh / 2);
-      }
     } else {
       ctx.fillStyle = '#0c1011';
       ctx.fillRect(0, 0, W, Hh);
-      ctx.fillStyle = '#7d8e88';
-      ctx.font = `${Math.max(11, W / 26)}px Inter, sans-serif`;
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      if (this.camera.error && !this.camera.retrying) ctx.fillText(t('cam.noImage'), W / 2, Hh / 2);
     }
 
     // Detektēšanas risks maska — vienmēr, kur mērķis kalibrēts (tie paši sliekšņi kā šāvienam).
@@ -2484,30 +2475,38 @@ export class Shooter {
     ctx.restore();
   }
 
-  // Mērķis pazudis vai pakustēts: vecā vieta tikai kā raustīta kontūra ar uzrakstu.
+  // Mērķis pazudis vai pakustēts: vecā vieta kā mierīgi pulsējoši stūri. Iemesls ir joslā (flow/viewAlert.js).
   _drawStaleTarget(ctx) {
     const A = this._aspect;
+    const quad = [[0, 0], [1, 0], [1, A], [0, A]].map(([u, v]) => this._unitToCanvas(u, v));
+    const still = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+    const pulse = still ? 1 : 0.7 + 0.3 * Math.sin(performance.now() / 320);
+    const color = this.targetProblem === 'moved' ? '255,176,32' : '255,98,87';
+    const line = Math.max(1, this.canvas.width / 600);
     ctx.save();
+    ctx.lineJoin = ctx.lineCap = 'round';
     ctx.beginPath();
-    [[0, 0], [1, 0], [1, A], [0, A]].forEach(([u, v], i) => {
-      const p = this._unitToCanvas(u, v);
-      if (i) ctx.lineTo(p.x, p.y); else ctx.moveTo(p.x, p.y);
-    });
+    quad.forEach((p, i) => (i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)));
     ctx.closePath();
-    ctx.setLineDash([10, 8]);
-    ctx.lineWidth = Math.max(2, this.canvas.width / 300);
-    ctx.strokeStyle = '#ff6b35';
+    ctx.fillStyle = `rgba(${color},.07)`;
+    ctx.fill();
+    ctx.lineWidth = line;
+    ctx.strokeStyle = `rgba(${color},.35)`;
     ctx.stroke();
-    ctx.font = `600 ${Math.max(13, this.canvas.width / 26)}px Inter, sans-serif`;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    const text = t(this.targetProblem === 'moved' ? 'phase.moved' : 'phase.lost');
-    ctx.lineWidth = 4;
-    ctx.setLineDash([]);
-    ctx.strokeStyle = 'rgba(10,13,14,.9)';
-    ctx.strokeText(text, this.canvas.width / 2, this.canvas.height / 2);
-    ctx.fillStyle = '#ff8c69';
-    ctx.fillText(text, this.canvas.width / 2, this.canvas.height / 2);
+    ctx.beginPath();
+    quad.forEach((p, i) => {
+      const a = quad[(i + 3) % 4], b = quad[(i + 1) % 4], part = 0.18;
+      ctx.moveTo(p.x + (a.x - p.x) * part, p.y + (a.y - p.y) * part);
+      ctx.lineTo(p.x, p.y);
+      ctx.lineTo(p.x + (b.x - p.x) * part, p.y + (b.y - p.y) * part);
+    });
+    // Tumša apmale, lai stūrus redz arī uz baltas lapas.
+    ctx.lineWidth = line * 7;
+    ctx.strokeStyle = 'rgba(10,13,14,.6)';
+    ctx.stroke();
+    ctx.lineWidth = line * 4;
+    ctx.strokeStyle = `rgba(${color},${pulse})`;
+    ctx.stroke();
     ctx.restore();
   }
 
@@ -2780,7 +2779,9 @@ export class Shooter {
       if (this.camera.retrying) return ['status.reconnecting', ''];
       return this.camera.error ? ['cam.noImage', 'bad'] : ['cam.waiting', ''];
     }
+    if (this.camera.frozen) return ['alert.frozen', 'bad'];
     if (this.camera.dark) return ['cam.blackShort', 'bad'];
+    if (this.camera.covered) return ['alert.covered', 'bad'];
     if (this.targetProblem) return [this.targetProblem === 'moved' ? 'phase.moved' : 'phase.lost', 'bad'];
     switch (this.state) {
       case STATE.CALIBRATING: return ['phase.corner', 'warn', { n: this.calPts.length + 1 }];

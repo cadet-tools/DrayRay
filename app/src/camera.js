@@ -70,6 +70,27 @@ export function cameraErrorKey(error) {
   }
 }
 
+// Vai attēlā nav nevienas saskatāmas malas: tā izskatās objektīvam pieliktā roka vai vāciņš.
+// Salīdzina 32 × 18 laukumu vidējo gaišumu, tāpēc kameras troksnis netraucē.
+export function isFlat({ data, width, height }) {
+  const cols = 32, rows = 18, cells = [];
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    let sum = 0;
+    for (let k = 0; k < 36; k++) {
+      const x = Math.floor((c + (k % 6 + 0.5) / 6) * width / cols), y = Math.floor((r + (Math.floor(k / 6) + 0.5) / 6) * height / rows);
+      const i = (y * width + x) * 4;
+      sum += (data[i] + data[i + 1] + data[i + 2]) / 3;
+    }
+    cells.push(sum / 36);
+  }
+  let edges = 0;
+  for (let i = 0; i < cells.length; i++) {
+    if ((i + 1) % cols && Math.abs(cells[i] - cells[i + 1]) > 10) edges++;
+    if (i + cols < cells.length && Math.abs(cells[i] - cells[i + cols]) > 10) edges++;
+  }
+  return edges <= 6;
+}
+
 // Viena fiziska kamera. Vienu CameraController var koplietot vairāki šāvēji
 // (kad 1 kamera detektē vairākus mērķus).
 // Kodi, kas vienā kadrā redzami divās vietās: kamerai priekšā ir divas lapas ar vienu numuru.
@@ -124,6 +145,7 @@ export class CameraController {
     this.motionLevel = 0;
     this.dark = false;            // attēls ir melns (kamera aizsegta, aizņemta vai par īsa ekspozīcija)
     this._darkSince = null;
+    this._resetView();
     this._released = false;       // ekspozīcija jau atgriezta uz automātisko
     this._frameNo = 0;
   }
@@ -289,6 +311,7 @@ export class CameraController {
     this.manualLocked = false;
     this.dark = false;
     this._darkSince = null;
+    this._resetView();
     this._released = false;
     const constraints = {
       video: { width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 60 } }
@@ -437,6 +460,36 @@ export class CameraController {
     const dark = black && now - this._darkSince >= 1500;
     if (dark === this.dark) return false;
     this.dark = dark;
+    return true;
+  }
+
+  _resetView() {
+    this.covered = false;         // attēlā nav nekā saskatāma (roka vai vāciņš priekšā)
+    this.frozen = false;          // kamera ir ieslēgta, bet jauni kadri nenāk
+    this._flatSince = null;
+    this._frames = null;
+    this._frameAt = null;
+    this._viewAt = null;
+  }
+
+  // Tikai paziņojumam logā: vai kamera ir aizsegta vai apstājusies. Uztveršanu tā nemaina.
+  // Atgriež true, ja stāvoklis tikko mainījies.
+  checkView(now = performance.now()) {
+    if (!this.frameData || (this._viewAt != null && now - this._viewAt < 250)) return false;
+    // Pēc paslēptas cilnes skaita no jauna.
+    if (this._viewAt == null || now - this._viewAt > 1500) { this._frameAt = this._frames = null; this._flatSince = null; }
+    this._viewAt = now;
+    const frames = this.video.getVideoPlaybackQuality?.().totalVideoFrames;
+    // Skaitītājam vismaz reizi jāpakustas, citādi pārlūks to nedod.
+    if (this._frames != null && frames !== this._frames) this._frameAt = now;
+    this._frames = frames ?? null;
+    const frozen = this._frameAt != null && now - this._frameAt >= 3000;
+    // IR kamerai ar filtru gandrīz tukšs attēls ir normāls.
+    if (this.profile !== 'ir' && !this.markers.length && isFlat(this.frameData)) this._flatSince ??= now; else this._flatSince = null;
+    const covered = this._flatSince != null && now - this._flatSince >= 2000;
+    if (frozen === this.frozen && covered === this.covered) return false;
+    this.frozen = frozen;
+    this.covered = covered;
     return true;
   }
 

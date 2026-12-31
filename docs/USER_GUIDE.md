@@ -301,6 +301,9 @@ Keep the program window visible. **A glossy screen reflects the beam like a mirr
 | “Camera access is blocked” | Allow the camera in the browser address bar, then press **Reconnect camera** |
 | “The camera is in use” | Close Zoom, Teams or any other program that uses it |
 | “Target not found” | Show the whole sheet, remove reflections, move the camera closer |
+| “Camera is covered” | Take the hand or cap off the lens, turn on the light |
+| “Camera sends no picture” | Unplug the camera and connect it again |
+| “Targets are the same” | Print one of the sheets with a different number (button on the card) |
 | “Finding target: codes 3/4” | One corner code is covered or outside the image |
 | “Target recognition did not load” | Check the internet and press **Try again**, or use manual detection |
 | Shots are not counted | Lower the exposure, run auto calibration, darken the room |
