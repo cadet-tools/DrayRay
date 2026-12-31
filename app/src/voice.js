@@ -4,7 +4,7 @@
 import { getLang, onLang, put, putRaw, textTable } from './i18n.js';
 import { h } from './shell/dom.js';
 
-const KEYS = { ready: 'voice.ready', stop: 'voice.stop', pause: 'voice.pause', resume: 'voice.resume', done: 'voice.done' };
+const KEYS = { ready: 'voice.ready', stop: 'voice.stop', pause: 'voice.pause', fire: 'voice.fire', done: 'voice.done' };
 const LANGS = ['lv', 'en'];
 const synth = () => window.speechSynthesis;
 const langOf = (v) => String(v.lang || '').slice(0, 2).toLowerCase();

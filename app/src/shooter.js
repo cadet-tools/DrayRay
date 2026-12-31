@@ -344,7 +344,7 @@ export class Shooter {
     this.pauseBtn.addEventListener('click', () => {
       this.audio.click();
       if (this.isPaused) this.resume(); else this.pause();
-      this.onCommand?.(this.isPaused ? 'pause' : 'resume');
+      this.onCommand?.(this.isPaused ? 'pause' : 'fire');
     });
     this.camRetryBtn.addEventListener('click', () => {
       this.audio.click();

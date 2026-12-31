@@ -177,7 +177,7 @@ Poga **Iestatījumi** treniņa ekrāna augšā:
 - **Kalibrēšana:** tiklīdz kamera redz mērķi, programma ekrāna vidū piedāvā kalibrēt gaismai. Tās laikā turi kameru un mērķi nekustīgi (telefonu noliec, netur rokā) un nešauj. Vari izvēlēties **Neveikt kalibrēšanu**.
 - **Kamera:** kameras izvēle, auto kalibrācija un ekspozīcija. Auto kalibrāciju palaid pēc kameras novietošanas; tās laikā nelieto lāzeru un nestāvi priekšā mērķim.
 - **Skaņa:** skaļums.
-- **Balss komandas** ieslēdz sadaļā **Iestatījumi** vai treniņa iestatījumu cilnē **Skaņa** (sākumā izslēgtas). Programma saka „Sagatavoties”, „Stop”, „Pauze”, „Uguni” (turpinot) un „Šaušana pabeigta”; startu vienmēr dod pīkstiens. Izmanto ierīces balsi; ja latviešu balss nav, skan tikai signāli, vai arī sarakstā izvēlies citu balsi un pārbaudi ar **Noklausīties**.
+- **Balss komandas** ieslēdz sadaļā **Iestatījumi** vai treniņa iestatījumu cilnē **Skaņa** (sākumā izslēgtas). Programma saka „Sagatavoties”, „Stop”, „Pauze”, „Uguni” (sākot un turpinot) un „Šaušana pabeigta”; startu vienmēr dod pīkstiens. Izmanto ierīces balsi; ja latviešu balss nav, skan tikai signāli, vai arī sarakstā izvēlies citu balsi un pārbaudi ar **Noklausīties**.
 - **Papildu:** uztveršanas sliekšņi. Maini tikai tad, ja šāvieni netiek ieskaitīti vai parādās viltus šāvieni.
 
 Izvēles saglabājas šajā pārlūkā. **Atjaunot kameras noklusējumu** atceļ kameras un papildu izmaiņas.

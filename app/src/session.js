@@ -645,7 +645,7 @@ export class Session {
   togglePauseAll() {
     const live = this.shooters.filter((s) => s.isLive);
     if (live.length) { live.forEach((s) => s.pause()); audio.say('pause'); }
-    else { this.shooters.filter((s) => s.isPaused).forEach((s) => s.resume()); if (this.shooters.some((s) => s.isLive)) audio.say('resume'); }
+    else { this.shooters.filter((s) => s.isPaused).forEach((s) => s.resume()); if (this.shooters.some((s) => s.isLive)) audio.say('fire'); }
   }
 
   // Neredzamā cilnē pārlūks aptur kadru apstrādi, un šāvieni pazustu nemanot.

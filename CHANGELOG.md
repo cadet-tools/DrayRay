@@ -6,8 +6,8 @@ Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](
 
 Iekļauj arī 0.77.1, 0.78.0 un 0.79.0.
 
-- Balss komandas (K-10): programma balsī saka „Sagatavoties”, „Stop”, „Pauze”, „Uguni” (turpinot pēc pauzes) un „Šaušana pabeigta”, latviski vai angliski. Sākumā izslēgtas; ieslēdz „Iestatījumos” vai treniņa iestatījumu cilnē „Skaņa”.
-- Startu joprojām dod pīkstiens; runa pie starta apklust un laikus neietekmē.
+- Balss komandas (K-10): programma balsī saka „Sagatavoties”, „Uguni” (sākot un turpinot), „Stop”, „Pauze” un „Šaušana pabeigta”, latviski vai angliski. Sākumā izslēgtas; ieslēdz „Iestatījumos” vai treniņa iestatījumu cilnē „Skaņa”.
+- Laiku joprojām skaita no pīkstiena; „Uguni” skan uzreiz pēc tā un laikus neietekmē.
 - Automātiski izmanto tikai ierīcē esošu balsi. Ja latviešu balss nav, programma to pasaka un skan signāli; sarakstā var izvēlēties citu, arī tiešsaistes balsi.
 - Vairāku dalībnieku nodarbībā balsī izsauc tikai kopējās komandas, nevis viena loga pogas.
 

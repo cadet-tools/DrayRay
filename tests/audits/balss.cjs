@@ -82,10 +82,11 @@ const G = {
     };
     const p = await run({});
     const first = await p.evaluate(() => window.__said);
-    ok('pirms atskaites „Sagatavoties”, pie starta balss apklust', first.filter((x) => x.text).map((x) => x.text).join() === 'Sagatavoties!' && first.at(-1).cancel, first);
+    ok('pirms atskaites „Sagatavoties”, pie starta signāla balss apklust', first.filter((x) => x.text).map((x) => x.text).join() === 'Sagatavoties!' && first.at(-1).cancel, first);
+    ok('pēc signāla „Uguni”', await heard(p, 'Uguni!'), await said(p));
     ok('skaļums kā signāliem', first.find((x) => x.text).volume === 0.9, first);
     await p.click('#trainPause'); await p.click('#trainPause');
-    ok('pauze un turpināt', (await said(p)).slice(1).join() === 'Pauze.,Uguni!', await said(p));
+    ok('pauze un turpināt', (await said(p)).slice(2).join() === 'Pauze.,Uguni!', await said(p));
     await p.waitForTimeout(400);
     for (let i = 0; i < 5; i++) await shot(p);
     ok('beigās „Šaušana pabeigta”', await heard(p, 'Šaušana pabeigta.'), await said(p));
@@ -111,12 +112,12 @@ const G = {
     await p.waitForFunction(() => document.querySelectorAll('.shooter').length === 2 && [...document.querySelectorAll('.phase')].every((x) => x.textContent === 'Gatavs'));
     await clear(p);
     await p.click('#startAllBtn'); await p.waitForTimeout(3900);
-    ok('vienam startam viena komanda', (await said(p)).join() === 'Sagatavoties!', await said(p));
+    ok('vienam startam viena komanda', (await said(p)).join() === 'Sagatavoties!,Uguni!', await said(p));
     for (let i = 0; i < 5; i++) await shot(p, 0, i * 12);
     await p.waitForTimeout(2200);
-    ok('kamēr otrs šauj, beigas neizsauc', (await said(p)).length === 1, await said(p));
+    ok('kamēr otrs šauj, beigas neizsauc', (await said(p)).length === 2, await said(p));
     for (let i = 0; i < 5; i++) await shot(p, 1, i * 12);
-    ok('kad beidz visi, izsauc vienu reizi', await heard(p, 'Šaušana pabeigta.') && (await said(p)).length === 2, await said(p));
+    ok('kad beidz visi, izsauc vienu reizi', await heard(p, 'Šaušana pabeigta.') && (await said(p)).length === 3, await said(p));
     noErrors(p);
   },
   async signals(b) {

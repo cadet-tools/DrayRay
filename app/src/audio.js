@@ -94,12 +94,16 @@ export class AudioEngine {
     this._tone({ freq: 160, type: 'square', dur: 0.06, gain: 0.2 });
   }
 
-  // Balss komanda (ready, stop, pause, resume, done), ja lietotājs tās ieslēdzis.
-  say(command) { if (!this.muted) speak(command, this.volume); }
+  // Balss komanda (ready, fire, stop, pause, done), ja lietotājs tās ieslēdzis.
+  say(command) { clearTimeout(this._fire); if (!this.muted) speak(command, this.volume); }
 
   countBeep(isFinal = false) {
     this.resume();
-    if (isFinal) quiet(); // starta signālu balss neaizsedz
+    if (isFinal) { // laiku skaita no signāla; „Uguni!” tikai pēc tā, lai balss signālu neaizsedz un neaizkavē
+      quiet();
+      clearTimeout(this._fire);
+      this._fire = setTimeout(() => this.say('fire'), 450);
+    }
     if (isFinal) {
       this._tone({ freq: 880, type: 'square', dur: 0.45, gain: 0.35 });
     } else {
