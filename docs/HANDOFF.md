@@ -17,7 +17,7 @@ Lapa ir projekta vadības centrs: paralēlie darbi, rinda uz testa vidi, aprobā
 | `main` un publiskā vide | 0.49.3: 0.49.2 funkcijas ar īstu kameru (Jānis 28.12.) |
 | Testa vide | **0.81.0**, zars `claude/project-thread-r9jpnf` commit `ca97540`, izvietota 31.12. 06:48 un pārbaudīta dzīvajā adresē (būve `5633b9e`), [PR 34](https://github.com/cadet-tools/DrayRay/pull/34) (melnraksts), gaida Jāņa aprobāciju. Kopīgā versija ar Jāņa vārdu „es gaidu ar visiem labojkumiem versiju” (31.12.): pilns rezultāts pēc katra vingrinājuma (B-10), vadības lapas pogas, lodziņš, uzraksti un atskaite (B-11), katram vingrinājumam savs mērķis (B-12), kameras un mērķa brīdinājumu kartītes, redzami rokturi (06-23), balss komandas un klausīšanās (K-10). Pilnais komplekts uz `ca97540`: 167 no 167 grupām, 3113 pārbaudes ar imitāciju ([darbs](https://github.com/cadet-tools/DrayRay/actions/runs/52899544208)); izvietošana aktīvas 0.77.0 aprobācijas laikā ar Jāņa vārdu „maini versiju”. Iepriekšējā: 0.77.0, commit `b6ce0a1` |
 | Aprobācijas soļi par jauno | AP-134 līdz AP-149; jāatkārto AP-54, AP-125, AP-128 un AP-139. Pamatkursa teksti ir melnraksts (CONTROL L24) |
-| Ceļā uz testa vidi | 0.81.1, `80873aa`, Jāņa vārds saņemts: [izvietošanas stāvoklis](#0811-turpināt-no-šejienes-3112-1150) |
+| Ceļā uz testa vidi | 0.81.1, pēc tam 0.82.0; Jāņa vārds saņemts: [stāvoklis](#0820-turpināt-no-šejienes-3112-1600) |
 | Jauktie vingrinājumi Studio | 0.82.0, zars `claude/project-thread-heaw0a`; uzbūvēts, nav testa vidē: [stāvoklis un nākamais solis](uzdevumi/15_jauktie_vingrinajumi.md) |
 | Nākamie plāna darbi | zars `claude/project-thread-wquo68`: [secība](DRYRAY_PLANS.md#paralēlā-izstrāde-kopš-31122026) |
 | Studio | scenāriju bibliotēka (ST 1. solis) ir testa vidē kopš 0.71.0 |
@@ -30,27 +30,21 @@ Lapa ir projekta vadības centrs: paralēlie darbi, rinda uz testa vidi, aprobā
 
 Versijas testa vidē nonāk secīgi vienā zarā; pirms push uz PR 34 saskaņo ar citiem aktīvajiem darbiem (CONTROL „Paralēlie darbi”). Visi zari un PR: [plāns](DRYRAY_PLANS.md#zari-un-pr). Noteikumi: [AGENTS.md](../AGENTS.md).
 
-## 0.81.1: turpināt no šejienes (31.12. 11:50)
+## 0.82.0: turpināt no šejienes (31.12. 16:00)
 
-Testa vidē ir **0.81.0** (`ca97540`), publiski 0.49.3. **0.81.1 ir pabeigta; Jāņa vārds testa videi saņemts 31.12. 14:46 („kad ieliec slēdzi tad liec iekšā 81 testa vidē”), izvietošana notiek.**
+**Jāņa vārds testa videi ir** (31.12. 15:45): „es dodu jā tagad un kad atgriežos ir viss jau iekšā ar visiem jaunumiem”. 15:48: ja pārbaude neiztur, salabo, atkārto tikai to daļu un, ja viss kārtībā, liek iekšā; ja limits aptur, turpina pēc atjaunošanās.
 
-Visi zari ir apvienoti: `zsey8e` (brīdinājumi, „Nav īstais mērķis”), `umzq6v` (vadības lapa visos vingrinājumos, divi trāpījumi), `tdnnrq` (pazuduša mērķa meklēšana), `phb69s` (lapas veida kods, nākamais drukas numurs).
+| Versija | Kur | Stāvoklis |
+|---|---|---|
+| 0.81.0 | testa vide, `ca97540` | darbojas |
+| 0.81.1 | `r9jpnf` `d1271b2` | GitHub [darbs 52975868550](https://github.com/cadet-tools/DrayRay/actions/runs/52975868550) pārbauda un izvieto pats. Pirmajā reizē (`80873aa`) 177 no 178: ļoti zems mērķa attēls rezultātā deva kļūdu, salabots `digitalTarget.js` |
+| 0.82.0 | `claude/project-thread-wquo68` | viss kopā: 0.81.1, vadības lapas iekrāsojums (`umzq6v`), balss (`avn2w8`), jauktie vingrinājumi (`heaw0a`); notiek pilnais komplekts lokāli |
 
-**Pārbaudes (tikai imitācija):** pilnais komplekts uz `fdfb006`: 176 no 178 grupām; `bridinajumi atskirt` un `apkart` gaidīja agrāko uzvedību (Jānis lūdza brīvu lapu ņemt pašam un „Netvert” pietuvināt katru mērķi), pārbaudes pielāgotas un izturētas. Pēc tam salabots tikai pazudušā papildu mērķa paraksts (`camGrid.js`), skartās grupas izturētas. Ekrāni apskatīti datorā un telefona izmērā.
+**Nākamie soļi:** (1) `cd tests/audits && node visi.cjs` uz 0.82.0; neizturēto salabo un atkārto tikai to; (2) apskatīt jauktā vingrinājuma un balss ekrānus (`shots/jauktais-*.png`); (3) iesūtīt `r9jpnf` commit bez `[skip ci]`; ja pilnais komplekts lokāli izturēts uz tā paša koda, der `[sikums]`, citādi GitHub to laiž pats (ap 35 min); (4) dzīvā pārbaude: kājenē versija, mapē `tests/audits`: `TEST_PHRASE="$DRYRAY_TEST_PHRASE" node ../../cloudflare/smoke.cjs https://dryray-tests.cadet-latvia.workers.dev $(gh api repos/cadet-tools/drayray/pulls/34 -q .merge_commit_sha)`; (5) CONTROL: 0.82.0 izvietota, AP soļi no AP-150 (teksti šajā failā un `uzdevumi/15_jauktie_vingrinajumi.md`), `registri.py`; (6) ziņa Jānim.
 
-**Izvietošana (31.12. 15:12):** `80873aa` ir iesūtīts `claude/project-thread-r9jpnf` 15:01; GitHub darbs [Saskarnes testi 52969242469](https://github.com/cadet-tools/DrayRay/actions/runs/52969242469) laiž pilno komplektu (ap 35 min) un pēc tam pats izvieto testa vidi. Tas turpinās neatkarīgi no aģenta limita. Kamēr darbs iet, `r9jpnf` neko nesūta.
+**Ja izvietošanu aptur aprobācijas aizsardzība** (panelī saglabāts pēdējās 30 min): neapiet, pēc 30 min `gh api -X POST repos/cadet-tools/drayray/actions/runs/<id>/rerun-failed-jobs`.
 
-**Kā pārbaudīt:** (a) darbs ir zaļš; (b) testa vides kājenē ir v0.81.1; (c) mapē `tests/audits`: `TEST_PHRASE="$DRYRAY_TEST_PHRASE" node ../../cloudflare/smoke.cjs https://dryray-tests.cadet-latvia.workers.dev $(gh api repos/cadet-tools/drayray/pulls/34 -q .merge_commit_sha)`.
-
-**Ja neiztur:** testa vidē paliek 0.81.0, nekas nav bojāts. Ja apturēja aprobācijas aizsardzība (panelī saglabāts pēdējās 30 min), to neapiet, bet pēc 30 min palaid neizdevušos daļu vēlreiz (`gh api -X POST repos/cadet-tools/drayray/actions/runs/52969242469/rerun-failed-jobs`). Ja krita pārbaude, atrod grupu žurnālā, atkārto to lokāli, salabo zarā `wquo68` un iesūti `r9jpnf` no jauna (Jāņa vārds par 0.81.1 ir spēkā).
-
-**Pēc izvietošanas:** CONTROL soļi AP-150 līdz AP-155 (teksti zemāk šajā failā), atkārtot AP-143, AP-145, AP-148 un AP-149; 06-25 un B-13 uz „gaida aprobāciju”; `registri.py`; šī faila tabula; PR 34 apraksts; ziņa Jānim. Jaunas mērķu lapas tad var drukāt no testa vides, vecās der.
-
-**Pēc 0.81.1:** 0.81.2 ir gatava zarā `claude/project-thread-umzq6v` `84e1e62` (vadības lapa iekrāsota arī lielajā skatā; uzraksti un līnijas pielāgojas lapas izmēram; 06-26). Apvienot `wquo68` tikai pēc 0.81.1 izvietošanas; vajag pilno komplektu un jaunu Jāņa vārdu testa videi.
-
-Tāpat pēc 0.81.1: jauktie vingrinājumi Studio (0.82.0, 07-13), zars `claude/project-thread-heaw0a` `705cd1a`; ekrāni vēl jāapskata, pilnais komplekts nav laists ([apraksts](https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-heaw0a/docs/uzdevumi/15_jauktie_vingrinajumi.md)).
-
-**0.81.2 (zars `claude/project-thread-umzq6v`, virs 0.81.1 `30766c2`; nav testa vidē):** vadības lapa iekrāsota arī lielajā kameras skatā (`shooter.js` `_drawControlSheets`), kodu cipari, „AUGŠA”, trāpījumu punkti (`_shotDot`), kustības līnija un līniju biezums pielāgojas lapas izmēram kadrā (`_fitWidth`, `drawDetectedMarkers`). Kustības līnijas punktus papildu mērķim agrāk zīmēja pie pirmā mērķa; salabots (`digitalTarget.js`). Kods gatavs; `lapas.cjs vadiba` izturēta, skats apskatīts platā, 1366 un 390 px logā (imitācija). Izturētas arī mekle (mekle, dala, divi), bridinajumi (nepareizs, atskirt), drilli (lapas, atmina), kameras, studio, saskarne ekrani, valodas, versija; pilnais komplekts un vizuālās atsauces nav laistas. Nākamais solis: apvienot `wquo68`, pilnais komplekts, Jāņa vārds testa videi. Uztveršana nav mainīta.
+**Jānim jāzina:** agrāk mācītie balss vārdi jāiemāca no jauna; vecās mērķu lapas der, jaunas ar piekto kodu var drukāt no testa vides.
 
 **B-13 (roka nospiež vadības lapas pogas):** pēc Jāņa lēmuma poga nostrādā ar diviem trāpījumiem 3 s laikā (`controlSheet.js`, `AGAIN_MS`). Imitācijā viena rokas kustība pogu vairs nenospiež (0 no 288 tuvu kamerai, agrāk 11; pirksts 0 no 324); roku māj četras reizes pēc kārtas: 4 no 144; pirkstu uz pogas uzliek divreiz pēc kārtas: 34 no 324. Ar īstu kameru un lāzeru vēl jāpārbauda. Skaitu maina Iestatījumos, „Vadības lapas poga”: 2 (sākumā) vai 1 (`ui.controlHits`); mērījumi attiecas uz 2.
 
