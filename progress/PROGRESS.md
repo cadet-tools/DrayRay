@@ -1,14 +1,14 @@
 # DRYRAY progress un plāns
 
-Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-31T04:00:37Z.
+Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-31T04:49:18Z.
 
-Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.77.0 (progresa līkne, dienas izaicinājums, pamatkurss un PDF pārskats; gaida tavu pārbaudi). Izvietošanā: nekas.
+Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.81.0 (visi 31.12. labojumi un balss komandas; gaida tavu pārbaudi). Izvietošanā: nekas.
 
 ## Progress pēc prasību skaita
 
 - Uzbūvēts: 105/133 (79%), kods vai darbs ir gatavs
 - Automātiski pārbaudīts: 97/124 (78%), ar imitētu kameru
-- Testa vidē: 80/115 (70%), ir vai ir bijis testa vidē
+- Testa vidē: 84/115 (73%), ir vai ir bijis testa vidē
 - Praktiski aprobēts: 9/122 (7%), Jānis, ar īstām ierīcēm
 - Publicēts: 32/121 (26%), programma izvietota publiskajā vidē
 
@@ -46,7 +46,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 
 ## Gaida uz testa vidi
 
-- 0.80.0 · Kopīgā versija ar šodienas labojumiem un balss komandām · Gaida Jāņa atļauju · Pilns rezultāts pēc katra vingrinājuma (B-10), vadības lapas pogas un lodziņš (B-11), katram vingrinājumam savs mērķis (B-12), redzami rokturi (06-23), balss: programma saka un dzird „Uguni!” un „Stop!” (K-10) · Claude · zars claude/project-thread-wquo68 · pārbaudes: Pilnais komplekts lokāli 31.12.: 161 no 161 grupām, 2968 pārbaudes (imitācija), commit c4fda49; vēlāk pievienotais (rokturi, „Uguni!” pie pogām, klausīšanās) pārbaudīts ar savām grupām. Klausīšanās pārbaudīta ar mākslīgu, ne cilvēka balsi · kārta 9 · atkarīgs no 0.77.0 · Izvieto tikai ar tavu atļauju · mainīts 2026-12-31T03:30:00Z
+Pašlaik nekas.
 
 ## Izvietotie no rindas
 
@@ -61,10 +61,11 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 - 0.75.0 · Progresa līkne un Studio scenāriju savietojamība · Viena vingrinājuma līkne ar rekordu, sērijas un šāvieni šonedēļ, nedēļas pēc kārtas; Studio vingrinājumu un dueļu scenāriji der arī vadītāja nodarbībai
 - 0.76.0 · Dienas izaicinājums un pamatkurss · Katru dienu viens uzdevums ar vienu ieskaitītu sēriju un salīdzinājumu ar agrākajiem; astoņu nodarbību kurss ar saglabātu progresu
 - 0.77.0 · Rezultātu pārskats PDF failā · Poga „Saglabāt PDF” sadaļās „Rezultāti” un „Mans progress”; versijā ir arī 0.74.1, 0.75.0 un 0.76.0
+- 0.81.0 · Kopīgā versija ar visiem 31.12. labojumiem un balss komandām · Pilns rezultāts pēc katra vingrinājuma (B-10), vadības lapas pogas un lodziņš (B-11), katram vingrinājumam savs mērķis (B-12), redzami rokturi (06-23), balss: programma saka un dzird „Uguni!” un „Stop!” (K-10); vadības lapas uzraksti, sarkanā maska un atskaite (06-24), lapu attēli sarakstā, brīdinājumu kartītes
 
 ## Paralēlie darbi
 
-- W20 · 13 posmu plāna turpināšana · Izstrāde paralēli tavai aprobācijai · posms 09 · Claude · zars claude/project-thread-wquo68 · https://github.com/cadet-tools/DrayRay/pull/34 · versija 0.80.0 · sākts 2026-12-31 · pēdējā darbība 2026-12-31T02:58:31Z · Gaida Jāņa aprobāciju · 0.77.0 gaida tavu pārbaudi, 0.80.0 tavu atļauju testa videi · jāturpina no: docs/DRYRAY_PLANS.md zarā wquo68, sadaļa „Paralēlā izstrāde”
+- W20 · 13 posmu plāna turpināšana · Izstrāde paralēli tavai aprobācijai · posms 09 · Claude · zars claude/project-thread-wquo68 · https://github.com/cadet-tools/DrayRay/pull/34 · versija 0.81.0 · sākts 2026-12-31 · pēdējā darbība 2026-12-31T04:49:18Z · Gaida Jāņa aprobāciju · Gaida tavu pārbaudi · jāturpina no: docs/DRYRAY_PLANS.md zarā wquo68, sadaļa „Paralēlā izstrāde”
 - W19 · Zaru konsolidācija vienā testa versijā · Visa gatavā funkcionalitāte vienuviet · posms K · Claude · zars claude/project-thread-r9jpnf · https://github.com/cadet-tools/DrayRay/pull/34 · versija 0.74.0 · sākts 2026-12-31 · pēdējā darbība 2026-12-30T23:56:58Z · Testa vidē · Pabeigta; tālāk funkciju praktiskā aprobācija · jāturpina no: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-bpo023/docs/nodosana/ZARI.md
 - W18 · Integrētais aprobācijas režīms (P16–P25) · Aprobēt pa soļiem pašā testa vidē · posms K · Claude · zars claude/project-thread-fyarxz · 34 · versija 0.74.0 · sākts 2026-12-30 · pēdējā darbība 2026-12-30 · Gaida Jāņa aprobāciju · Nav · jāturpina no: docs/makets/aprobacijas-rezims/README.md: testa vidē; gaida īpašnieka praktisko pārbaudi (divi monitori, telefons)
 - W17 · Pārņemšanas pārbaude P14 un audits A01–A19 · Jebkurš autorizēts izstrādātājs var turpināt bez iepriekšējām sarunām · posms K · Claude · zars claude/project-thread-bpo023 · versija – · sākts 2026-12-30 · pēdējā darbība 2026-12-30 · Uzbūvēts · Pabeigts 30.12.; atlicis tikai tas, ka Jānis, ja var, atrod vecos materiālus · jāturpina no: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-bpo023/docs/nodosana/STATUSS.md
@@ -87,8 +88,27 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 
 ## Gaida Jāņa pārbaudi
 
-- Aprobē testa versiju 0.77.0 testa vidē ar slēdzi „Aprobācija”: 134 pārbaudes soļi. Jaunie ir AP-134 līdz AP-141; atkārto AP-125 un AP-128
+- Aprobē testa versiju 0.81.0 testa vidē ar slēdzi „Aprobācija”: 142 pārbaudes soļi. Jaunie ir AP-142 līdz AP-149; atkārto AP-54 un AP-139
 - Fiziskie testi: notiek; vēl jāpārbauda ar global shutter kameru un IR lāzeru (arī projektors).
+
+## Aprobācija 0.81.0 (izvietota 2026-12-31T04:49:18Z)
+
+- Iekļauts: Pilns rezultāts pēc katra vingrinājuma, katram vingrinājumam sava lapa, vadības lapas pogas, uzraksti un atskaite, kameras un mērķa brīdinājumu kartītes, redzami rokturi, balss „Uguni!” un „Stop!”
+- Atkārtotās pārbaudes: Vadības lapas (AP-54) un dienas izaicinājums (AP-139), jo šīs sadaļas ir mainītas. Agrākie rezultāti paliek.
+- Kā pārbaudīt: Atver testa vidi, pārlādē, pārliecinies par versiju 0.81.0. Automātiski pārbaudīts tikai ar imitāciju; klausīšanās ar mākslīgu balsi.
+- Jāņa gala apstiprinājums: nav
+- Aprobācijas tabula: nav
+- Pilns rezultāts pēc katra vingrinājuma · Nav pārbaudīts
+- Vingrinājums pieņem tikai savu mērķa lapu · Nav pārbaudīts
+- „Atmiņa” un „Ķīlnieks”: iekrāsotās vietas · Nav pārbaudīts
+- Vadības lapa ar īstu lāzeru · Nav pārbaudīts
+- Balss: programma dzird „Uguni!” un „Stop!” · Nav pārbaudīts
+- Balss: programma pie pogām saka „Uguni!” un „Stop!” · Nav pārbaudīts
+- Rokturi starp logiem · Nav pārbaudīts
+- Kameras un mērķa brīdinājumu kartītes · Nav pārbaudīts
+- Atsevišķā lapa sāk, aptur un notīra tikai sava dalībnieka sēriju, universālā visiem · Nav pārbaudīts · Atkārtot: sadaļa mainīta 0.81.0
+- Dienas izaicinājums · Nav pārbaudīts · Atkārtot: sadaļa mainīta 0.81.0
+- Prasības: 05-04, 05-05, 06-19, 06-22, 06-23, 06-24, 08-01, K-10
 
 ## Aprobācija 0.77.0 (izvietota 2026-12-31T02:23:03Z)
 
@@ -653,13 +673,13 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 - B-07 · Ceļvedis: drošības solis pāriet tālāk, pirms atzīmēti visi drošības lauki · «pie drošības parādās popup to celvedis skaidro bet uzreiz piedāvā iet pie da;lībniekiem un izlaiš ka vajag atzīmēt drošības laukus» (Tavi vārdi (aprobācijas panelis, AP-76)) · konstatēta 2026-12-31 0.74.0 · prioritāte nav noteikta · Claude · Gaida Jāņa aprobāciju · labota 0.74.1 · aprobācija: Nav pārbaudīts · https://dryray-control.cadet-latvia.workers.dev/#defekti
 - B-08 · Ceļvedis: solī „Dalībnieki” nav izskaidroti iestatījumi · «pie daslībnieki celvedis nepaskaidro iestatījumus un uzreiz saka nospiest pogu "uz treniņu"» (Tavi vārdi (aprobācijas panelis, AP-76)) · konstatēta 2026-12-31 0.74.0 · prioritāte nav noteikta · Claude · Gaida Jāņa aprobāciju · labota 0.74.1 · aprobācija: Nav pārbaudīts · https://dryray-control.cadet-latvia.workers.dev/#defekti
 - B-09 · Ceļveža sadaļa: starp kartītēm ir tukši robi · «viss celvedis sadala ir ar robiem tukšumiem» (Tavi vārdi (aprobācijas panelis, AP-76)) · konstatēta 2026-12-31 0.74.0 · prioritāte nav noteikta · Claude · Gaida Jāņa aprobāciju · labota 0.74.1 · aprobācija: Nav pārbaudīts · https://dryray-control.cadet-latvia.workers.dev/#defekti
-- B-10 · Pēc vingrinājuma redzami tikai skaitļi, bez mērķa, atskaņošanas un analīzes · «kādēl izaicinājumā nerāda kā vajag visur grafisko mērķi rezultātus un atskaņošanu un analīzi pārbaudi visus vingrinājumus visut tam jābūt pēc izpildes» (Tavi vārdi (projekta saruna, ar attēlu)) · konstatēta 2026-12-31 0.77.0 · prioritāte augsta · Claude · Notiek automātiskās pārbaudes · labota 0.78.0 · aprobācija: Nav pārbaudīts · https://github.com/cadet-tools/DrayRay/tree/claude/project-thread-y45ebm
-- B-12 · Vingrinājums pieņem jebkuru mērķa lapu; „Atmiņa” uz mērķa neko neiekrāso · «izskatās ir problēma arī ar mērķa lasīšanu konkrētam uzdevumam un grafisko mērķa attelojumu; atmiņa es pieņemu jābūt mērķim ar figūrām kur iekrāsojas konkrētās figūras kad spiež start un tās pēc laika pazūd un vajag trāpīt tām kas bija iekrāsotas bet tā vietā uzver nepareizo mērķi vingrinājumam un neko nekrāso; nevajag tikai atmiņas labot vingrinājumu tam jābūt visiem pareizi vingrinājumiem katram der savi mērķi nevis jebkurš» (Tavi vārdi (projekta saruna, ar attēliem)) · konstatēta 2026-12-31 0.77.0 · prioritāte augsta · Claude · Notiek automātiskās pārbaudes · labota 0.79.0 · aprobācija: Nav pārbaudīts · https://github.com/cadet-tools/DrayRay/tree/claude/project-thread-phb69s
-- B-11 · Vadības lapas pogas slikti uztver lāzeru · «pārbaudīt kapēc vadības lapu loti slikti uztver tieši lazera trapijumu pa lapas pogām man vairākas reizes jāspīdina lai paņemtu start stop» (Tavi vārdi (projekta saruna, 31.12.)) · konstatēta 2026-12-31 0.77.0 · prioritāte nav noteikta · Claude · Gaida uz testa vidi · labota 0.77.1 · aprobācija: Nav pārbaudīts · https://dryray-control.cadet-latvia.workers.dev/#defekti
+- B-10 · Pēc vingrinājuma redzami tikai skaitļi, bez mērķa, atskaņošanas un analīzes · «kādēl izaicinājumā nerāda kā vajag visur grafisko mērķi rezultātus un atskaņošanu un analīzi pārbaudi visus vingrinājumus visut tam jābūt pēc izpildes» (Tavi vārdi (projekta saruna, ar attēlu)) · konstatēta 2026-12-31 0.77.0 · prioritāte augsta · Claude · Gaida Jāņa aprobāciju · labota 0.81.0 · aprobācija: Nav pārbaudīts · https://github.com/cadet-tools/DrayRay/tree/claude/project-thread-y45ebm
+- B-12 · Vingrinājums pieņem jebkuru mērķa lapu; „Atmiņa” uz mērķa neko neiekrāso · «izskatās ir problēma arī ar mērķa lasīšanu konkrētam uzdevumam un grafisko mērķa attelojumu; atmiņa es pieņemu jābūt mērķim ar figūrām kur iekrāsojas konkrētās figūras kad spiež start un tās pēc laika pazūd un vajag trāpīt tām kas bija iekrāsotas bet tā vietā uzver nepareizo mērķi vingrinājumam un neko nekrāso; nevajag tikai atmiņas labot vingrinājumu tam jābūt visiem pareizi vingrinājumiem katram der savi mērķi nevis jebkurš» (Tavi vārdi (projekta saruna, ar attēliem)) · konstatēta 2026-12-31 0.77.0 · prioritāte augsta · Claude · Gaida Jāņa aprobāciju · labota 0.81.0 · aprobācija: Nav pārbaudīts · https://github.com/cadet-tools/DrayRay/tree/claude/project-thread-phb69s
+- B-11 · Vadības lapas pogas slikti uztver lāzeru · «pārbaudīt kapēc vadības lapu loti slikti uztver tieši lazera trapijumu pa lapas pogām man vairākas reizes jāspīdina lai paņemtu start stop» (Tavi vārdi (projekta saruna, 31.12.)) · konstatēta 2026-12-31 0.77.0 · prioritāte nav noteikta · Claude · Gaida Jāņa aprobāciju · labota 0.81.0 · aprobācija: Nav pārbaudīts · https://dryray-control.cadet-latvia.workers.dev/#defekti
 
 ## Tagad notiek
 
-- 0.77.0 ir testa vidē un gaida tavu pārbaudi.
+- 0.81.0 ir testa vidē un gaida tavu pārbaudi.
 
 ## Nākamais
 
@@ -776,9 +796,9 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 - 06-19 [Gaida Jāņa aprobāciju] Kontroles lapa dalībnieka logā: pārvietojams lodziņš, visos scenārijos, vairākas lapas (universāla vai vienam dalībniekam), tveršana ap mērķi to apiet · Claude · 0.69.0 · 2026-12-29 · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
 - 06-20 [Gaida Jāņa aprobāciju] F01–F10: režīmu sakārtošana, rezultāti pa mērķiem (plāns: https://claude.ai/artifact/QjLXxy77Y9NJph9yNXBPB9) · Claude · 0.72.0 · 2026-12-29 · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
 - 06-21 [Atcelts] Vingrinājumi arī vadītāja nodarbībā (pēc 0.72.0, atsevišķs solis) · Claude · 0.72.0 · 2026-12-29 · Atkārto 05-06; uzskaita tur · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
-- 06-22 [Gaida uz testa vidi] Vadības lapas lodziņš: maināms izmērs, ko atceras, stūru kodi, zils uztveres laukums un pogu krāsas (sākt zaļa, apturēt sarkana, notīrīt dzeltena) · Claude · 0.77.1 · 2026-12-31 · Zarā umzq6v; pārbaudīts tikai ar imitāciju · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
-- 06-23 [Gaida uz testa vidi] Rokturi starp dalībnieku logiem, kameru logiem un pie sānu paneļa: vienmēr redzami, ar līniju caur vidu · Claude · 0.77.1 · 2026-12-31 · Zarā umzq6v; pārbaudīts tikai ar imitāciju · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
-- 06-24 [Gaida uz testa vidi] Vadības lapas uzraksti: lodziņā, kura lapa un ko tā vada, norāde par otru lapu; uz drukātās lapas liels „LAPA 2” vai „VISI”; sarkanā maska lodziņā pēc vadības lapas sliekšņa; starta atskaite 3, 2, 1 vienāda no lapas un ar pogu, arī precizitātes vingrinājumos · Claude · 0.80.1 · 2026-12-31 · Zarā umzq6v; pārbaudīts tikai ar imitāciju; nāk pēc 0.80.0; aprobācijas solis sagatavots docs/HANDOFF.md · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- 06-22 [Gaida Jāņa aprobāciju] Vadības lapas lodziņš: maināms izmērs, ko atceras, stūru kodi, zils uztveres laukums un pogu krāsas (sākt zaļa, apturēt sarkana, notīrīt dzeltena) · Claude · 0.81.0 · 2026-12-31 · Testa vidē kopš 0.81.0; pārbaudīts tikai ar imitāciju, gaida tavu pārbaudi · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
+- 06-23 [Gaida Jāņa aprobāciju] Rokturi starp dalībnieku logiem, kameru logiem un pie sānu paneļa: vienmēr redzami, ar līniju caur vidu · Claude · 0.81.0 · 2026-12-31 · Testa vidē kopš 0.81.0; pārbaudīts tikai ar imitāciju, gaida tavu pārbaudi · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
+- 06-24 [Gaida Jāņa aprobāciju] Vadības lapas uzraksti: lodziņā, kura lapa un ko tā vada, norāde par otru lapu; uz drukātās lapas liels „LAPA 2” vai „VISI”; sarkanā maska lodziņā pēc vadības lapas sliekšņa; starta atskaite 3, 2, 1 vienāda no lapas un ar pogu, arī precizitātes vingrinājumos · Claude · 0.81.0 · 2026-12-31 · Testa vidē kopš 0.81.0; pārbaudīts tikai ar imitāciju, gaida tavu pārbaudi · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
 
 ## 07 · DRYRAY Studio
 
@@ -844,7 +864,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 - K-07 [Apvienots galvenajā zarā] Progresa lapu atjaunot pēc katra notikuma: obligāta prasība dokumentos · Claude · 12-28 · PR 36, galvenajā versijā · Uzbūvēts: jā; Automātiski pārbaudīts: neattiecas; Testa vidē: neattiecas; Praktiski aprobēts: neattiecas; Publicēts: neattiecas
 - K-08 [Izstrādē] Ziņot, kad gatava jaunākā dokumentācija un kad gatava jauna versija, ar to, kas tajā ir · Claude · 12-28 · Uzbūvēts: nē; Automātiski pārbaudīts: neattiecas; Testa vidē: neattiecas; Praktiski aprobēts: neattiecas; Publicēts: nē
 - K-09 [Apvienots galvenajā zarā] Progress lasāms arī AI (PROGRESS.md un data.json), saite dokumentos · Claude · 12-28 · PR 37, galvenajā versijā · Uzbūvēts: jā; Automātiski pārbaudīts: neattiecas; Testa vidē: neattiecas; Praktiski aprobēts: neattiecas; Publicēts: neattiecas
-- K-10 [Uzbūvēts] Balss komandas: tu saki „Uguni!” vai „Stop!”, un programma izpilda; pie pogām programma tās pati izsauc · Claude · 0.80.0 · 12-28 · „Uguni!” sāk vai turpina, „Stop!” aptur (tavs precizējums 31.12.). Atpazīst pašā ierīcē, skaņu nesūta; katru vārdu trīs reizes pasaki priekšā. Zarā, gaida tavu atļauju testa videi · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- K-10 [Gaida Jāņa aprobāciju] Balss komandas: tu saki „Uguni!” vai „Stop!”, un programma izpilda; pie pogām programma tās pati izsauc · Claude · 0.81.0 · 12-28 · Testa vidē kopš 0.81.0; pārbaudīts tikai ar imitāciju, gaida tavu pārbaudi · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
 - K-11 [Gaida Jāņa aprobāciju] Progresa lapas dizains: īstais logo, visa ekrāna platums, teksts nepārklājas · Claude · 12-28 · Testa vidē 0.61.0; pārbaudīts tikai ar imitāciju · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
 - K-12 [Gaida Jāņa aprobāciju] Aprobāciju atzīmēt lapā ar komentāriem un attēliem, glabāt GitHub · Claude · 12-28 · Pieslēgts privātajam repozitorijam; gaida tavu apstiprinājumu · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - K-13 [Uzbūvēts] Katrai jaunai testa versijai aprobācijas tabula un saite uz to progresa lapā (dara visi aģenti) · Claude · 12-28 · Sākot ar 0.61.0; ierakstīts norādēs aģentiem · Uzbūvēts: jā; Automātiski pārbaudīts: neattiecas; Testa vidē: neattiecas; Praktiski aprobēts: neattiecas; Publicēts: nē
@@ -888,6 +908,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 
 ## Versiju vēsture
 
+- 0.81.0 · 2026-12-31 · Visi 31.12. labojumi vienā versijā un balss komandas „Uguni!” un „Stop!” · Claude · commit ca97540 · https://github.com/cadet-tools/DrayRay/pull/34 · pārbaudes: Pilnais komplekts GitHub: 167 no 167 grupām, 3113 pārbaudes (imitācija); dzīvajā adresē pārbaudīta · Testa vidē · aprobācija: Nav pārbaudīts · nav publicēta
 - 0.77.0 · 2026-12-31 · Progresa līkne, dienas izaicinājums, pamatkurss un rezultātu pārskats PDF · Claude · commit b6ce0a1 · https://github.com/cadet-tools/DrayRay/pull/34 · pārbaudes: Pilnais komplekts GitHub un lokāli 31.12.: 153 no 153 grupām izturētas, 2864 pārbaudes (imitācija); dzīvajā adresē pārbaudīts · Testa vidē · aprobācija: Nav pārbaudīts · nav publicēta
 - 0.74.1 · 2026-12-31 · Ceļveža labojumi: drošības lauki, dalībnieku iestatījumi, kartītes bez robiem · Claude · commit 920ee4c · https://github.com/cadet-tools/DrayRay/pull/34 · pārbaudes: GitHub pilnais komplekts izturēts (2664 pārbaudes, imitācija) · Testa vidē · aprobācija: Nav pārbaudīts · nav publicēta
 - 0.74.0 · 2026-12-29 · Ceļvedis pārstrādāts interaktīvs, kā RouteMaster · Claude · commit f9d6d6f · https://github.com/cadet-tools/DrayRay/pull/34 · pārbaudes: GitHub pilnais komplekts izturēts otrajā mēģinājumā (imitācija) · Testa vidē · aprobācija: Nav pārbaudīts · nav publicēta
@@ -994,18 +1015,18 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 
 ## Integrācija: nākamā vienotā testa versija
 
-- Statuss: Gatava: visa gatavā funkcionalitāte ir vienā versijā 0.77.0 (zars r9jpnf, b6ce0a1), un tā ir testa vidē. Integrācija pret 0.74.1 pārbaudīta: nekas nav zudis; pārbaudes ar imitāciju
+- Statuss: Gatava: visa gatavā funkcionalitāte ir vienā versijā 0.81.0 (zars r9jpnf, ca97540), un tā ir testa vidē; pārbaudes ar imitāciju
 - Secība 1: Izdarīts: dokumentācija, aprobācijas režīms un CONTROL iekļauti testa versijā; pilnās pārbaudes izturētas; izvietots testa vidē
 - Secība 2: Tagad: tava praktiskā aprobācija testa vidē ar slēdzi «Aprobācija»
 - Secība 3: Katru jaunu darbu sāk no r9jpnf jaunākā stāvokļa un pabeigtu tajā atgriež (tavs vārds 31.12.)
 - Secība 4: Atsevišķi: mwjxn4-03f (darbs bez interneta), pārnesot uz jauno kodu, pēc tiešsaistes daļas aprobācijas (L18)
 - Secība 5: Apstiprinātās daļas uz publisko vidi (main) pēc Jāņa vārda un pilnām pārbaudēm; pirms tam atjaunošanas punkts
 - Šķērslis: Testa vide ir viena: katrs push zarā r9jpnf vai PR to pārraksta, tāpēc vajag Jāņa piekrišanu
-- Šķērslis: 0.50.0–0.77.0 pārbaudīts galvenokārt ar imitāciju; publicēšanai vajag praktisko aprobāciju
+- Šķērslis: 0.50.0–0.81.0 pārbaudīts galvenokārt ar imitāciju; publicēšanai vajag praktisko aprobāciju
 - Šķērslis: mwjxn4-03f konfliktē ar testa zaru 14 failos
 - PR 28: Tvert ap mērķi (my8vgu). Viss zars jau ir testa versijā; pret main ir konflikti. Neapvienot; paliek atvērts līdz Jāņa lēmumam
 - PR 29: Vingrinājumi un dueļi (b66q7r). Viss zars jau ir testa versijā, vēlāk pārveidots; pret main ir konflikti. Neapvienot; paliek atvērts līdz Jāņa lēmumam
-- PR 34: Vienotā testa versija 0.77.0 (r9jpnf), melnraksts; nosaukums un apraksts atjaunots 31.12. Apvieno tikai pēc aprobācijas un Jāņa vārda
+- PR 34: Vienotā testa versija 0.81.0 (r9jpnf), melnraksts. Apvieno tikai pēc aprobācijas un Jāņa vārda
 - PR 40: Vairākas kameras vadītājam (km70vw uz 7yngji). Kods jau ir testa versijā; atšķiras tikai dokumenti, un tie ir bpo023. Neapvienot; paliek atvērts līdz Jāņa lēmumam
 
 ## Zari: Aktīvie izstrādes zari
@@ -1014,7 +1035,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 - claude/project-thread-v2vjrk · f00b2ae · 2026-12-30 · DRYRAY CONTROL kods un data.json · vienīgā CONTROL vieta; izvieto atsevišķi no programmas
 - claude/project-thread-bpo023 · 5374e8b · 2026-12-31 · r9jpnf dokumentu kopija (līdz 31.12. noteicošais dokumentu zars) · programmas kods tāds pats kā testa versijai; dokumentus testa zarā iekļauj kopā ar nākamo darbu
 - main · bb6330f · 2026-12-30 · Publiskā programma 0.49.3 un sākumpunkts · push publicē (izņemot [skip ci]); divi jaunākie commit ir tikai dokumenti
-- claude/project-thread-r9jpnf · b6ce0a1 · 2026-12-31 · Vienotā testa versija 0.77.0: jaunākais kods un spēkā esošie dokumenti · PR 34 atvērts (melnraksts) · visa gatavā funkcionalitāte vienuviet (konsolidācija 31.12.); jaunu darbu sāk no šejienes un atgriež šeit; push pārraksta testa vidi
+- claude/project-thread-r9jpnf · ca97540 · 2026-12-31 · Vienotā testa versija 0.81.0: jaunākais kods un spēkā esošie dokumenti · PR 34 atvērts (melnraksts) · visa gatavā funkcionalitāte vienuviet (konsolidācija 31.12.); jaunu darbu sāk no šejienes un atgriež šeit; push pārraksta testa vidi
 - claude/project-thread-wquo68 · 805de24 · 2026-12-31 · 13 posmu plāna turpināšana: 0.75.0–0.77.0 · 0.77.0 apvienota r9jpnf un ir testa vidē; zarā turpinās nākamie plāna punkti
 
 ## Zari: Gaida integrāciju
@@ -1098,6 +1119,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 
 ## Kas noticis
 
+- 2026-12-31: 0.81.0 ir testa vidē: visi šodienas labojumi vienā versijā un balss komandas; pārbaudīts ar imitāciju un tiešsaistē
 - 2026-12-31: 0.80.0 gatava zarā wquo68: visi šodienas labojumi un balss komandas „Uguni!” un „Stop!”; gaida tavu atļauju testa videi
 - 2026-12-31: Vadības lapa: lāzera pogu labojums (B-11) un jaunais lodziņš ir gatavi zarā un pārbaudīti ar imitāciju; gaida testa vidi
 - 2026-12-31: 0.80.0 balss komandas (K-10) uzbūvētas zarā un pārbaudītas ar imitāciju; gaida atļauju testa videi

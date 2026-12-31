@@ -1,19 +1,19 @@
 {
- "updated": "2026-12-31T04:00:37Z",
+ "updated": "2026-12-31T04:49:18Z",
  "versions": {
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
   "publicUrl": "https://dryray.cadet-latvia.workers.dev",
-  "test": "0.77.0",
-  "testNote": "progresa līkne, dienas izaicinājums, pamatkurss un PDF pārskats; gaida tavu pārbaudi",
+  "test": "0.81.0",
+  "testNote": "visi 31.12. labojumi un balss komandas; gaida tavu pārbaudi",
   "testUrl": "https://dryray-tests.cadet-latvia.workers.dev",
   "deploying": []
  },
  "now": [
-  "0.77.0 ir testa vidē un gaida tavu pārbaudi."
+  "0.81.0 ir testa vidē un gaida tavu pārbaudi."
  ],
  "ask": [
-  "Aprobē testa versiju 0.77.0 testa vidē ar slēdzi „Aprobācija”: 134 pārbaudes soļi. Jaunie ir AP-134 līdz AP-141; atkārto AP-125 un AP-128",
+  "Aprobē testa versiju 0.81.0 testa vidē ar slēdzi „Aprobācija”: 142 pārbaudes soļi. Jaunie ir AP-142 līdz AP-149; atkārto AP-54 un AP-139",
   "Fiziskie testi: notiek; vēl jāpārbauda ar global shutter kameru un IR lāzeru (arī projektors)."
  ],
  "next": [
@@ -2010,64 +2010,79 @@
      "id": "06-22",
      "t": "Vadības lapas lodziņš: maināms izmērs, ko atceras, stūru kodi, zils uztveres laukums un pogu krāsas (sākt zaļa, apturēt sarkana, notīrīt dzeltena)",
      "d": "2026-12-31",
-     "st": "queued",
+     "st": "approval",
      "facts": {
       "built": true,
-      "auto": true
+      "auto": true,
+      "test": true
      },
      "na": [],
      "agent": "Claude",
-     "ver": "0.77.1",
+     "ver": "0.81.0",
      "history": [
       [
        "2026-12-31T03:00:18Z",
        "queued"
+      ],
+      [
+       "2026-12-31T04:49:18Z",
+       "approval"
       ]
      ],
-     "s": "built",
-     "n": "Zarā umzq6v; pārbaudīts tikai ar imitāciju"
+     "s": "test",
+     "n": "Testa vidē kopš 0.81.0; pārbaudīts tikai ar imitāciju, gaida tavu pārbaudi"
     },
     {
      "id": "06-23",
      "t": "Rokturi starp dalībnieku logiem, kameru logiem un pie sānu paneļa: vienmēr redzami, ar līniju caur vidu",
      "d": "2026-12-31",
-     "st": "queued",
+     "st": "approval",
      "facts": {
       "built": true,
-      "auto": true
+      "auto": true,
+      "test": true
      },
      "na": [],
      "agent": "Claude",
-     "ver": "0.77.1",
+     "ver": "0.81.0",
      "history": [
       [
        "2026-12-31T03:10:48Z",
        "queued"
+      ],
+      [
+       "2026-12-31T04:49:18Z",
+       "approval"
       ]
      ],
-     "s": "built",
-     "n": "Zarā umzq6v; pārbaudīts tikai ar imitāciju"
+     "s": "test",
+     "n": "Testa vidē kopš 0.81.0; pārbaudīts tikai ar imitāciju, gaida tavu pārbaudi"
     },
     {
      "id": "06-24",
      "t": "Vadības lapas uzraksti: lodziņā, kura lapa un ko tā vada, norāde par otru lapu; uz drukātās lapas liels „LAPA 2” vai „VISI”; sarkanā maska lodziņā pēc vadības lapas sliekšņa; starta atskaite 3, 2, 1 vienāda no lapas un ar pogu, arī precizitātes vingrinājumos",
      "d": "2026-12-31",
-     "st": "queued",
+     "st": "approval",
      "facts": {
       "built": true,
-      "auto": true
+      "auto": true,
+      "test": true
      },
      "na": [],
      "agent": "Claude",
-     "ver": "0.80.1",
+     "ver": "0.81.0",
      "history": [
       [
        "2026-12-31T03:35:06Z",
        "queued"
+      ],
+      [
+       "2026-12-31T04:49:18Z",
+       "approval"
       ]
      ],
-     "s": "built",
-     "n": "Zarā umzq6v; pārbaudīts tikai ar imitāciju; nāk pēc 0.80.0; aprobācijas solis sagatavots docs/HANDOFF.md",
+     "s": "test",
+     "n": "Testa vidē kopš 0.81.0; pārbaudīts tikai ar imitāciju, gaida tavu pārbaudi",
      "orig": "Vadības lapas uzraksti: lodziņā, kura lapa un ko tā vada, norāde par otru lapu; uz drukātās lapas liels „LAPA 2” vai „VISI”"
     }
    ],
@@ -2996,15 +3011,16 @@
      "main": true
     },
     {
-     "s": "built",
+     "s": "test",
      "t": "Balss komandas: tu saki „Uguni!” vai „Stop!”, un programma izpilda; pie pogām programma tās pati izsauc",
      "d": "12-28",
-     "n": "„Uguni!” sāk vai turpina, „Stop!” aptur (tavs precizējums 31.12.). Atpazīst pašā ierīcē, skaņu nesūta; katru vārdu trīs reizes pasaki priekšā. Zarā, gaida tavu atļauju testa videi",
+     "n": "Testa vidē kopš 0.81.0; pārbaudīts tikai ar imitāciju, gaida tavu pārbaudi",
      "id": "K-10",
-     "st": "built",
+     "st": "approval",
      "facts": {
       "built": true,
-      "auto": true
+      "auto": true,
+      "test": true
      },
      "agent": "Claude",
      "history": [
@@ -3015,9 +3031,13 @@
       [
        "2026-12-31T02:58:31Z",
        "built"
+      ],
+      [
+       "2026-12-31T04:49:18Z",
+       "approval"
       ]
      ],
-     "ver": "0.80.0",
+     "ver": "0.81.0",
      "orig": "Balss komandas: programma izsauc komandas balsī"
     },
     {
@@ -3745,6 +3765,10 @@
  "log": [
   [
    "2026-12-31",
+   "0.81.0 ir testa vidē: visi šodienas labojumi vienā versijā un balss komandas; pārbaudīts ar imitāciju un tiešsaistē"
+  ],
+  [
+   "2026-12-31",
    "0.80.0 gatava zarā wquo68: visi šodienas labojumi un balss komandas „Uguni!” un „Stop!”; gaida tavu atļauju testa videi"
   ],
   [
@@ -4012,9 +4036,7 @@
   "Atlikts: Cenas, licences veids, juridiskā persona un rekvizīti",
   "Vai pamatkursa astoņu nodarbību teksti der?"
  ],
- "queue": [
-  "0.80.0 Kopīgā versija ar šodienas labojumiem un balss komandām: gaida jāņa atļauju"
- ],
+ "queue": [],
  "deploy": [
   {
    "id": "D1",
@@ -4194,18 +4216,19 @@
   },
   {
    "id": "D12",
-   "ver": "0.80.0",
-   "name": "Kopīgā versija ar šodienas labojumiem un balss komandām",
-   "summary": "Pilns rezultāts pēc katra vingrinājuma (B-10), vadības lapas pogas un lodziņš (B-11), katram vingrinājumam savs mērķis (B-12), redzami rokturi (06-23), balss: programma saka un dzird „Uguni!” un „Stop!” (K-10)",
+   "ver": "0.81.0",
+   "name": "Kopīgā versija ar visiem 31.12. labojumiem un balss komandām",
+   "summary": "Pilns rezultāts pēc katra vingrinājuma (B-10), vadības lapas pogas un lodziņš (B-11), katram vingrinājumam savs mērķis (B-12), redzami rokturi (06-23), balss: programma saka un dzird „Uguni!” un „Stop!” (K-10); vadības lapas uzraksti, sarkanā maska un atskaite (06-24), lapu attēli sarakstā, brīdinājumu kartītes",
    "agent": "Claude",
    "branch": "claude/project-thread-wquo68",
-   "pr": "",
-   "checks": "Pilnais komplekts lokāli 31.12.: 161 no 161 grupām, 2968 pārbaudes (imitācija), commit c4fda49; vēlāk pievienotais (rokturi, „Uguni!” pie pogām, klausīšanās) pārbaudīts ar savām grupām. Klausīšanās pārbaudīta ar mākslīgu, ne cilvēka balsi",
+   "pr": "https://github.com/cadet-tools/DrayRay/pull/34",
+   "checks": "Pilnais komplekts GitHub: 167 no 167 grupām, 3113 pārbaudes (imitācija); dzīvajā adresē pārbaudīta",
    "order": 9,
    "depends": "0.77.0",
-   "why": "Izvieto tikai ar tavu atļauju",
-   "state": "permission",
-   "changed": "2026-12-31T03:30:00Z"
+   "why": "Tavs vārds 31.12.: „es gaidu ar visiem labojkumiem versiju”",
+   "state": "ready",
+   "changed": "2026-12-31T04:49:18Z",
+   "done": true
   }
  ],
  "work": [
@@ -4217,11 +4240,11 @@
    "agent": "Claude",
    "branch": "claude/project-thread-wquo68",
    "pr": "https://github.com/cadet-tools/DrayRay/pull/34",
-   "ver": "0.80.0",
+   "ver": "0.81.0",
    "started": "2026-12-31",
-   "last": "2026-12-31T02:58:31Z",
+   "last": "2026-12-31T04:49:18Z",
    "status": "approval",
-   "blockers": "0.77.0 gaida tavu pārbaudi, 0.80.0 tavu atļauju testa videi",
+   "blockers": "Gaida tavu pārbaudi",
    "resume": "docs/DRYRAY_PLANS.md zarā wquo68, sadaļa „Paralēlā izstrāde”",
    "items": [
     "04-05",
@@ -4838,6 +4861,102 @@
   }
  ],
  "approvals": [
+  {
+   "id": "A17",
+   "ver": "0.81.0",
+   "deployed": "2026-12-31T04:49:18Z",
+   "items": [
+    "05-04",
+    "05-05",
+    "06-19",
+    "06-22",
+    "06-23",
+    "06-24",
+    "08-01",
+    "K-10"
+   ],
+   "fixes": "Pilns rezultāts pēc katra vingrinājuma, katram vingrinājumam sava lapa, vadības lapas pogas, uzraksti un atskaite, kameras un mērķa brīdinājumu kartītes, redzami rokturi, balss „Uguni!” un „Stop!”",
+   "retests": "Vadības lapas (AP-54) un dienas izaicinājums (AP-139), jo šīs sadaļas ir mainītas. Agrākie rezultāti paliek.",
+   "how": "Atver testa vidi, pārlādē, pārliecinies par versiju 0.81.0. Automātiski pārbaudīts tikai ar imitāciju; klausīšanās ar mākslīgu balsi.",
+   "decision": "",
+   "bugs": [
+    "B-10",
+    "B-11",
+    "B-12"
+   ],
+   "links": [
+    [
+     "Testa vide",
+     "https://dryray-tests.cadet-latvia.workers.dev"
+    ],
+    [
+     "PR 34",
+     "https://github.com/cadet-tools/DrayRay/pull/34"
+    ]
+   ],
+   "checks": [
+    {
+     "id": "AP-142",
+     "t": "Pilns rezultāts pēc katra vingrinājuma",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-143",
+     "t": "Vingrinājums pieņem tikai savu mērķa lapu",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-144",
+     "t": "„Atmiņa” un „Ķīlnieks”: iekrāsotās vietas",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-145",
+     "t": "Vadības lapa ar īstu lāzeru",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-146",
+     "t": "Balss: programma dzird „Uguni!” un „Stop!”",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-147",
+     "t": "Balss: programma pie pogām saka „Uguni!” un „Stop!”",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-148",
+     "t": "Rokturi starp logiem",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-149",
+     "t": "Kameras un mērķa brīdinājumu kartītes",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-54",
+     "t": "Atsevišķā lapa sāk, aptur un notīra tikai sava dalībnieka sēriju, universālā visiem",
+     "result": "none",
+     "note": "Atkārtot: sadaļa mainīta 0.81.0"
+    },
+    {
+     "id": "AP-139",
+     "t": "Dienas izaicinājums",
+     "result": "none",
+     "note": "Atkārtot: sadaļa mainīta 0.81.0"
+    }
+   ]
+  },
   {
    "id": "A16",
    "ver": "0.77.0",
@@ -7324,13 +7443,14 @@
    "foundIn": "0.77.0",
    "prio": "augsta",
    "agent": "Claude",
-   "st": "testing",
-   "fixedIn": "0.78.0",
+   "st": "approval",
+   "fixedIn": "0.81.0",
    "approbation": "Nav pārbaudīts",
    "link": "https://github.com/cadet-tools/DrayRay/tree/claude/project-thread-y45ebm",
    "history": [
     "31.12.: cēlonis: 39 vingrinājumiem un dueļiem ar savu norisi rezultāta lapa rādīja tikai skaitļus",
-    "31.12.: izlabots zarā y45ebm (0.78.0): mērķis, atskaņošana, analīze un šāvienu tabula pēc katra vingrinājuma, arī projektora spēlei; vēl nav testa vidē, gaida tavu vārdu"
+    "31.12.: izlabots zarā y45ebm (0.78.0): mērķis, atskaņošana, analīze un šāvienu tabula pēc katra vingrinājuma, arī projektora spēlei; vēl nav testa vidē, gaida tavu vārdu",
+    "31.12.: testa vidē ar 0.81.0"
    ],
    "items": [
     "05-05",
@@ -7338,9 +7458,12 @@
     "08-01"
    ],
    "checks": [
-    "AP-139"
+    "AP-139",
+    "AP-142"
    ],
-   "fix": [],
+   "fix": [
+    "ca97540"
+   ],
    "missing": []
   },
   {
@@ -7352,21 +7475,27 @@
    "foundIn": "0.77.0",
    "prio": "augsta",
    "agent": "Claude",
-   "st": "testing",
-   "fixedIn": "0.79.0",
+   "st": "approval",
+   "fixedIn": "0.81.0",
    "approbation": "Nav pārbaudīts",
    "link": "https://github.com/cadet-tools/DrayRay/tree/claude/project-thread-phb69s",
    "history": [
     "31.12.: cēlonis: stūra kodi pasaka tikai mērķa numuru, ne zīmējumu, tāpēc derēja jebkura lapa; „Atmiņa” bija četru gredzenu mērķa pušu secība tikai tekstā",
-    "31.12.: izlabots zarā phb69s (0.79.0): programma atpazīst lapu un ar nederīgu sākt neļauj; „Atmiņa” uz lapas „Figūras un cipari” ar iekrāsotām figūrām; vajadzīgā vieta iekrāsojas arī pārējos vingrinājumos; vēl nav testa vidē, gaida tavu vārdu"
+    "31.12.: izlabots zarā phb69s (0.79.0): programma atpazīst lapu un ar nederīgu sākt neļauj; „Atmiņa” uz lapas „Figūras un cipari” ar iekrāsotām figūrām; vajadzīgā vieta iekrāsojas arī pārējos vingrinājumos; vēl nav testa vidē, gaida tavu vārdu",
+    "31.12.: testa vidē ar 0.81.0"
    ],
    "items": [
     "05-04",
     "05-05",
     "05-06"
    ],
-   "checks": [],
-   "fix": [],
+   "checks": [
+    "AP-143",
+    "AP-144"
+   ],
+   "fix": [
+    "ca97540"
+   ],
    "missing": []
   },
   {
@@ -7378,19 +7507,21 @@
    "foundIn": "0.77.0",
    "prio": "nav noteikta",
    "agent": "Claude",
-   "st": "queued",
-   "fixedIn": "0.77.1",
+   "st": "approval",
+   "fixedIn": "0.81.0",
    "approbation": "Nav pārbaudīts",
    "link": "https://dryray-control.cadet-latvia.workers.dev/#defekti",
    "history": [
     "31.12.: cēloņi atkārtoti ar imitāciju: lāzers uzvests uz pogas no malas, brīdi nenolasīts stūra kods, blāvs punkts pie balta papīra, paliekošs gaismas laukums, kameras ekspozīcijas maiņa",
-    "31.12.: labojums zarā umzq6v (0.77.1), skartās pārbaudes izturētas ar imitāciju; ar īstu lāzeru nav pārbaudīts; gaida testa vidi"
+    "31.12.: labojums zarā umzq6v (0.77.1), skartās pārbaudes izturētas ar imitāciju; ar īstu lāzeru nav pārbaudīts; gaida testa vidi",
+    "31.12.: testa vidē ar 0.81.0"
    ],
    "items": [
     "06-19"
    ],
    "checks": [
-    "AP-54"
+    "AP-54",
+    "AP-145"
    ],
    "fix": [
     "e0be42d",
@@ -7492,6 +7623,27 @@
   }
  ],
  "releases": [
+  {
+   "v": "0.81.0",
+   "date": "2026-12-31",
+   "summary": "Visi 31.12. labojumi vienā versijā un balss komandas „Uguni!” un „Stop!”",
+   "agent": "Claude",
+   "commit": "ca97540",
+   "pr": "https://github.com/cadet-tools/DrayRay/pull/34",
+   "checks": "Pilnais komplekts GitHub: 167 no 167 grupām, 3113 pārbaudes (imitācija); dzīvajā adresē pārbaudīta",
+   "env": "Testa vidē",
+   "approbation": "Nav pārbaudīts",
+   "published": false,
+   "table": "",
+   "tests": [
+    {
+     "type": "Pilnais komplekts, imitēta kamera",
+     "status": "passed",
+     "date": "2026-12-31T04:49:18Z",
+     "url": "https://github.com/cadet-tools/DrayRay/actions/runs/52899544208"
+    }
+   ]
+  },
   {
    "v": "0.77.0",
    "date": "2026-12-31",
@@ -8889,7 +9041,8 @@
   "2026-12-31T03:35:06Z#6852a0",
   "2026-12-31T03:35:56Z#469ddb",
   "2026-12-31T03:42:38Z#e0355a",
-  "2026-12-31T04:00:37Z#60ad8d"
+  "2026-12-31T04:00:37Z#60ad8d",
+  "2026-12-31T04:49:18Z#1bf89c"
  ],
  "notes": [
   {
@@ -14174,6 +14327,163 @@
    "need": [
     "T"
    ]
+  },
+  {
+   "id": "AP-142",
+   "m": "rezultati",
+   "at": [
+    "vingrinajumi"
+   ],
+   "req": [
+    "05-05",
+    "08-01"
+   ],
+   "need": [
+    "L"
+   ],
+   "t": "Pilns rezultāts pēc katra vingrinājuma",
+   "en": "Full result after every exercise",
+   "todo": "Izpildi trīs dažādus vingrinājumus un dienas izaicinājumu; rezultātā spied „Atskaņot šāvienus” un „Analizēt”.",
+   "todoEn": "Do three different exercises and the daily challenge; in the result press “Replay shots” and “Analyse”.",
+   "expect": "Katru reizi redzams grafiskais mērķis ar numurētiem trāpījumiem, atskaņošana, analīze un šāvienu tabula.",
+   "expectEn": "Each time there is a graphic target with numbered hits, replay, analysis and a shot table."
+  },
+  {
+   "id": "AP-143",
+   "m": "vingrinajumi",
+   "at": [
+    "vingrinajumi"
+   ],
+   "req": [
+    "05-04",
+    "05-05"
+   ],
+   "need": [
+    "P"
+   ],
+   "t": "Vingrinājums pieņem tikai savu mērķa lapu",
+   "en": "An exercise accepts only its own target sheet",
+   "todo": "Sarakstā apskati lapas attēlu pie vingrinājuma. Atver „Atmiņa” un kamerai rādi gredzenu lapu, tad pareizo. Pēc tam rādi abas ar dažādiem numuriem un beigās divas ar vienu numuru.",
+   "todoEn": "Look at the sheet picture next to an exercise in the list. Open “Memory” and show the camera the ring sheet, then the right one. Then show both with different numbers, and finally two with the same number.",
+   "expect": "Ar gredzenu lapu sākt nevar, un logs nosauc redzamo un vajadzīgo lapu; ar pareizo var; no abām programma paņem derīgo; ar vienādiem numuriem brīdina un sākt nevar.",
+   "expectEn": "With the ring sheet you cannot start and the window names both sheets; with the right one you can; of the two the app takes the valid one; with equal numbers it warns and you cannot start."
+  },
+  {
+   "id": "AP-144",
+   "m": "vingrinajumi",
+   "at": [
+    "vingrinajumi"
+   ],
+   "req": [
+    "05-05"
+   ],
+   "need": [
+    "P",
+    "L"
+   ],
+   "t": "„Atmiņa” un „Ķīlnieks”: iekrāsotās vietas",
+   "en": "“Memory” and “Hostage”: highlighted places",
+   "todo": "Izpildi „Atmiņu” uz lapas „Figūras un cipari”, tad „Ķīlnieku”.",
+   "todoEn": "Do “Memory” on the “Shapes and numbers” sheet, then “Hostage”.",
+   "expect": "„Atmiņā” iekrāsota lapa un trīs figūras, kas signāla brīdī pazūd, un jātrāpa tieši tajās; „Ķīlniekā” izcelts uzbrucējs.",
+   "expectEn": "In “Memory” the sheet is tinted and three shapes are lit, disappear at the signal and must be hit; in “Hostage” the attacker is highlighted."
+  },
+  {
+   "id": "AP-145",
+   "m": "studio",
+   "at": [
+    "trenins"
+   ],
+   "req": [
+    "06-19",
+    "06-22",
+    "06-24"
+   ],
+   "need": [
+    "P",
+    "L"
+   ],
+   "t": "Vadības lapa ar īstu lāzeru",
+   "en": "Control sheet with a real laser",
+   "todo": "1) Iespīdini „SĀKT” ar īsu uzplaiksnījumu piecas reizes, starp reizēm gaidot 3 s. 2) Piecas reizes iededz lāzeru blakus lapai, uzved uz pogas un brīdi paturi. 3) Pamāj lapai priekšā ar roku bez lāzera. 4) Nospied „NOTĪRĪT”, kad sērija nenotiek. 5) „Grupēšanu” sāc vienreiz ar pogu, vienreiz no lapas.",
+   "todoEn": "1) Flash the START panel five times, 3 s apart. 2) Five times switch the laser on next to the sheet, move it onto the panel and hold briefly. 3) Wave a hand in front of the sheet without the laser. 4) Press CLEAR while no series is running. 5) Start Grouping once with the button and once from the sheet.",
+   "expect": "1. un 2. katrs spiediens nostrādā vienu reizi; 3. nekas netiek nospiests; 4. rezultāts notīrās; 5. abas reizes ir atskaite 3, 2, 1. Ja spiediens pazūd, komentārā raksti, vai lodziņā bija sarkana maska.",
+   "expectEn": "In 1 and 2 every press works once; in 3 nothing is pressed; in 4 the result clears; in 5 both starts count down 3, 2, 1. If a press is lost, note whether the box showed the red mask."
+  },
+  {
+   "id": "AP-146",
+   "m": "pamats",
+   "at": [
+    "iestatijumi",
+    "trenins"
+   ],
+   "req": [
+    "K-10"
+   ],
+   "need": [
+    "L"
+   ],
+   "t": "Balss: programma dzird „Uguni!” un „Stop!”",
+   "en": "Voice: the app hears “Fire!” and “Stop!”",
+   "todo": "Iestatījumos spied „Iemācīt „Uguni!” un „Stop!””, pasaki katru trīs reizes. Treniņā saki „Uguni!”, tad „Stop!”, tad atkal „Uguni!”. Pamēģini arī ar šāvienu un sarunu troksni.",
+   "todoEn": "In Settings press “Teach “Fire!” and “Stop!””, say each three times. In training say “Fire!”, then “Stop!”, then “Fire!” again. Try it with shot and talking noise too.",
+   "expect": "„Uguni!” sāk, „Stop!” aptur, atkārtots „Uguni!” turpina; troksnis un citi vārdi sēriju nesāk.",
+   "expectEn": "“Fire!” starts, “Stop!” stops, “Fire!” again continues; noise and other words do not start a series."
+  },
+  {
+   "id": "AP-147",
+   "m": "pamats",
+   "at": [
+    "iestatijumi",
+    "trenins"
+   ],
+   "req": [
+    "K-10"
+   ],
+   "need": [
+    "L"
+   ],
+   "t": "Balss: programma pie pogām saka „Uguni!” un „Stop!”",
+   "en": "Voice: the app says “Fire!” and “Stop!” with the buttons",
+   "todo": "Iestatījumos ieslēdz „Balss” un treniņā spied „Sākt”, „Apturēt”, „Turpināt”.",
+   "todoEn": "In Settings turn on “Voice” and in training press Start, Stop and Continue.",
+   "expect": "Pēc starta pīkstiena skan „Uguni!”, apturot „Stop!”, turpinot „Uguni!”; laiku skaita no pīkstiena.",
+   "expectEn": "After the start beep you hear “Fire!”, when stopping “Stop!”, when continuing “Fire!”; time is counted from the beep."
+  },
+  {
+   "id": "AP-148",
+   "m": "kameras",
+   "at": [
+    "trenins"
+   ],
+   "req": [
+    "06-23"
+   ],
+   "t": "Rokturi starp logiem",
+   "en": "Handles between windows",
+   "todo": "Nodarbībā ar diviem dalībniekiem velc rokturi starp logiem un starp kamerām.",
+   "todoEn": "In a lesson with two participants drag the handles between the windows and between the cameras.",
+   "expect": "Rokturi ir labi redzami, ar līniju caur vidu, un maina loga izmēru.",
+   "expectEn": "The handles are easy to see, with a line through the middle, and change the window size."
+  },
+  {
+   "id": "AP-149",
+   "m": "kameras",
+   "at": [
+    "trenins"
+   ],
+   "req": [
+    "06-19"
+   ],
+   "need": [
+    "P"
+   ],
+   "t": "Kameras un mērķa brīdinājumu kartītes",
+   "en": "Camera and target warning cards",
+   "todo": "Treniņā 1) atvieno kameru, 2) aizsedz objektīvu ar roku, 3) aizklāj trīs mērķa stūra kodus, 4) noliec divas lapas ar vienu numuru.",
+   "todoEn": "In training 1) unplug the camera, 2) cover the lens with your hand, 3) cover three corner codes of the target, 4) put up two sheets with the same number.",
+   "expect": "Katru reizi dažu sekunžu laikā logā parādās animēta kartīte ar iemeslu un padomu, un tā pazūd, kad traucējums novērsts (kamerai spied „Atjaunot kameru”).",
+   "expectEn": "Each time an animated card with the reason and advice appears within a few seconds and disappears once the problem is fixed (for the camera press “Reconnect camera”)."
   }
  ],
  "branches": [
@@ -14229,9 +14539,9 @@
   {
    "ref": "claude/project-thread-r9jpnf",
    "kind": "active",
-   "commit": "b6ce0a1",
+   "commit": "ca97540",
    "date": "2026-12-31",
-   "what": "Vienotā testa versija 0.77.0: jaunākais kods un spēkā esošie dokumenti",
+   "what": "Vienotā testa versija 0.81.0: jaunākais kods un spēkā esošie dokumenti",
    "n": "visa gatavā funkcionalitāte vienuviet (konsolidācija 31.12.); jaunu darbu sāk no šejienes un atgriež šeit; push pārraksta testa vidi",
    "pr": "34 atvērts (melnraksts)"
   },
@@ -14705,7 +15015,7 @@
   }
  ],
  "integration": {
-  "status": "Gatava: visa gatavā funkcionalitāte ir vienā versijā 0.77.0 (zars r9jpnf, b6ce0a1), un tā ir testa vidē. Integrācija pret 0.74.1 pārbaudīta: nekas nav zudis; pārbaudes ar imitāciju",
+  "status": "Gatava: visa gatavā funkcionalitāte ir vienā versijā 0.81.0 (zars r9jpnf, ca97540), un tā ir testa vidē; pārbaudes ar imitāciju",
   "order": [
    "Izdarīts: dokumentācija, aprobācijas režīms un CONTROL iekļauti testa versijā; pilnās pārbaudes izturētas; izvietots testa vidē",
    "Tagad: tava praktiskā aprobācija testa vidē ar slēdzi «Aprobācija»",
@@ -14715,7 +15025,7 @@
   ],
   "blockers": [
    "Testa vide ir viena: katrs push zarā r9jpnf vai PR to pārraksta, tāpēc vajag Jāņa piekrišanu",
-   "0.50.0–0.77.0 pārbaudīts galvenokārt ar imitāciju; publicēšanai vajag praktisko aprobāciju",
+   "0.50.0–0.81.0 pārbaudīts galvenokārt ar imitāciju; publicēšanai vajag praktisko aprobāciju",
    "mwjxn4-03f konfliktē ar testa zaru 14 failos"
   ],
   "prs": [
@@ -14729,7 +15039,7 @@
    },
    {
     "n": 34,
-    "t": "Vienotā testa versija 0.77.0 (r9jpnf), melnraksts; nosaukums un apraksts atjaunots 31.12. Apvieno tikai pēc aprobācijas un Jāņa vārda"
+    "t": "Vienotā testa versija 0.81.0 (r9jpnf), melnraksts. Apvieno tikai pēc aprobācijas un Jāņa vārda"
    },
    {
     "n": 40,
