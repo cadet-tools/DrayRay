@@ -32,7 +32,7 @@ Rindas ir izpildes secībā, ne numuru secībā; posmu numurus un uzdevumu failu
 | 12 | 06 [Trases un taktiskie uzdevumi](uzdevumi/06_trases.md) | Nav sākts |
 | 13 | 07 [DRYRAY Studio](uzdevumi/07_studio.md) | Mērķu druka testa vidē (0.60.0); un vadības lapas (0.69.0) testa vidē; scenāriju bibliotēka zarā; [ST01–ST16](uzdevumi/07_studio.md) |
 | 14 | 08 [Izaicinājumi un pamatkurss](uzdevumi/08_izaicinajumi_kurss.md) | Uzbūvēts 0.76.0 zarā `claude/project-thread-wquo68`, nav testa vidē; nodarbību teksti ir melnraksts, sliekšņi izslēgti līdz 11. posmam |
-| 15 | 09 [Vadītāja vide](uzdevumi/09_vaditajs.md) | [F01–F10](uzdevumi/14_rezimi_un_8_pozicijas.md) un 1–8 pozīcijas sākti kā atsevišķs darbs; pārējais 09 posms nav sākts |
+| 15 | 09 [Vadītāja vide](uzdevumi/09_vaditajs.md) | [F01–F10](uzdevumi/14_rezimi_un_8_pozicijas.md) un 1–8 pozīcijas sākti kā atsevišķs darbs; rezultātu tabula PDF un CSV (09-03) 0.77.0 zarā `claude/project-thread-wquo68`, nav testa vidē; pārējais nav sākts |
 | 16 | 10 [Licences un maksa](uzdevumi/10_licences.md) | Nav sākts |
 | 17 | 11 [Testēšana un dzinēja uzlabojumi](uzdevumi/11_testesana.md) | Nav sākts |
 | 18 | 12 [Publicēšana un pārdošana](uzdevumi/12_publicesana.md) | Nav sākts |
@@ -52,7 +52,8 @@ Jāņa lēmums L22: plānu turpina daļās, kas nav atkarīgas no neatrisinātie
 | **04-05 progresa līkne** | **jā: tikai lasa saglabātās sērijas; uzbūvēts 0.75.0** |
 | 06-02, 06-03 kameras un trases | 06-02 gaida aprobāciju; trases (06-03) balstās uz to pašu vairāku ierīču darbu |
 | 07-01, 07-12 Studio | savietojamība ar vadītāja nodarbību izlabota 0.75.0; scenārija atvēršana sagatavošanā (ST10) maina sagatavošanas skatu, ko Jānis tagad aprobē, tāpēc pēc aprobācijas ([Studio](uzdevumi/07_studio.md)) |
-| **08-01, 08-02 izaicinājums un pamatkurss** | **jā; uzbūvēts 0.76.0**. Jānim jāapstiprina nodarbību teksti ([posms](uzdevumi/08_izaicinajumi_kurss.md)); nākamo gabalu izvēlas pēc 09.–10. posma pārskatīšanas |
+| **08-01, 08-02 izaicinājums un pamatkurss** | **jā; uzbūvēts 0.76.0**. Jānim jāapstiprina nodarbību teksti ([posms](uzdevumi/08_izaicinajumi_kurss.md)) |
+| **09-03 rezultātu tabula PDF un CSV** | **jā: tikai lasa saglabātās sērijas; uzbūvēts 0.77.0** ([posms](uzdevumi/09_vaditajs.md)). CSV bija jau kopš 0.24.1 |
 
 ## Piezīmes par paveikto
 

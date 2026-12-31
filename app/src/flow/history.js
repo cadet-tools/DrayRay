@@ -15,6 +15,7 @@ import { courseTile } from '../course/basic.js';
 import { isDaily } from '../challenge/daily.js';
 import { valueText } from './valueText.js';
 import { curveOf, measureOf, weekStats } from './progress.js';
+import { printReport } from './report.js';
 import { compareView } from './rounds.js';
 import { hasTargets, targetTable } from './targetSplit.js';
 import { targetSvg } from './targetSvg.js';
@@ -205,18 +206,22 @@ function weeks(list) {
     course ? tile(t('crs.tile', { of: course.of }), course.value) : null);
 }
 
-// Vadītājam: katra dalībnieka sērijas, labākā, vidējā un pēdējā.
-function people(list) {
+// Vadītājam: katra dalībnieka sērijas, labākā, vidējā un pēdējā (tabulai lapā un pārskatam).
+const PEOPLE_HEAD = ['hist.person', 'hist.tileSeries', 'hist.tileBest', 'hist.avg', 'hist.last'];
+function peopleRows(list) {
   const by = new Map();
   for (const r of list) {
     const key = `${r.groupName || ''}|${person(r)}`;
     by.set(key, [...(by.get(key) || []), r]);
   }
-  const rows = [...by.values()].map((own) => ({ own, avg: average(own.map(percent)) })).sort((a, b) => b.avg - a.avg)
-    .map(({ own, avg }) => h('tr', {}, h('td', {}, [person(own[0]), own[0].groupName].filter(Boolean).join(' · ')), h('td', {}, String(own.length)),
-      h('td', {}, `${num(Math.max(...own.map(percent)), 0)} %`), h('td', {}, `${num(avg, 0)} %`), h('td', {}, `${num(percent(own[own.length - 1]), 0)} %`)));
+  return [...by.values()].map((own) => ({ own, avg: average(own.map(percent)) })).sort((a, b) => b.avg - a.avg)
+    .map(({ own, avg }) => ({ own, cells: [[person(own[0]), own[0].groupName].filter(Boolean).join(' · '), String(own.length),
+      `${num(Math.max(...own.map(percent)), 0)} %`, `${num(avg, 0)} %`, `${num(percent(own[own.length - 1]), 0)} %`] }));
+}
+function people(list) {
+  const rows = peopleRows(list).map(({ cells }) => h('tr', {}, ...cells.map((x) => h('td', {}, x))));
   return h('div', { class: 'hist-scroll' }, h('table', { class: 'result-table' },
-    h('thead', {}, h('tr', {}, ...['hist.person', 'hist.tileSeries', 'hist.tileBest', 'hist.avg', 'hist.last'].map((k) => h('th', { scope: 'col' }, t(k))))),
+    h('thead', {}, h('tr', {}, ...PEOPLE_HEAD.map((k) => h('th', { scope: 'col' }, t(k))))),
     h('tbody', {}, ...rows)));
 }
 
@@ -234,6 +239,32 @@ function csv(list) {
   const scenario = list.some((r) => r.scenarioId);
   const rows = list.flatMap((r) => r.shots.map((s, i) => [when(r.time), name(r), r.groupName || r.eventName || '', r.group ? person(r) : r.self || '', r.distance || '', i + 1, s.score, num(s.time || 0, 2), s.u, s.v, r.eventId, s.target || '', ...(scenario ? [r.scenarioId || '', r.scenarioRev ?? ''] : [])]));
   return `\uFEFF${[[...head, 'u', 'v', 'ID', t('hist.target'), ...(scenario ? ['scenarioId', 'scenarioRev'] : [])], ...rows].map((row) => row.map(csvCell).join(';')).join('\r\n')}\r\n`;
+}
+
+// Atlasītās sērijas PDF pārskatā. list: vecākās pirmās, ar izvēlētu mērķi tikai tā šāvieni; filters: izvēlēto filtru teksti.
+function report(list, instructor, filters) {
+  const best = (own) => own.reduce((b, r) => (percent(r) > percent(b) ? r : b));
+  const figure = (r, label) => {
+    const hits = r.shots.filter((s) => s.score);
+    return { name: label, shots: r.shots, sheet: sheetOf(r),
+      lines: [instructor ? name(r) : '', points(r), hits.length > 1 ? `${t('rep.spread')}: ${num(groupStats(r.shots, TARGET_CONFIG.calibrationWidthCm).mm, 0)} mm` : '', when(r.time)].filter(Boolean) };
+  };
+  const shots = list.flatMap((r) => r.shots);
+  const from = dayText(list[0].time), to = dayText(list[list.length - 1].time);
+  const rows = instructor ? peopleRows(list) : [];
+  const today = new Date();
+  printReport({
+    title: t(instructor ? 'rep.titleLesson' : 'nav.progress'), period: from === to ? from : `${from} – ${to}`, filters: filters.join(' · '),
+    facts: [[t('hist.tileSeries'), String(list.length)], [t('hist.tileShots'), String(shots.length)],
+      ...(instructor ? [[t('rep.people'), String(rows.length)]] : []),
+      [t('hist.avg'), `${num(average(list.map(percent)), 0)} %`], [t('hist.tileHits'), `${num((shots.filter((s) => s.score).length / shots.length) * 100, 0)} %`]],
+    people: instructor ? { head: PEOPLE_HEAD.map((k) => t(k)), rows: rows.map((x) => x.cells) } : null,
+    best: instructor ? rows.map(({ own, cells }) => figure(best(own), cells[0])) : records(list).map((r) => figure(r, name(r))),
+    series: { head: ['hist.csvTime', ...(instructor ? ['hist.person'] : []), 'hist.exercise', 'score.points', 'score.time'].map((k) => t(k)),
+      rows: list.map((r) => [when(r.time), ...(instructor ? [[person(r), r.groupName].filter(Boolean).join(' · ')] : []),
+        [name(r), r.distance ? `${r.distance} m` : ''].filter(Boolean).join(' · '), points(r), `${num(r.shots.reduce((s, x) => s + (x.time || 0), 0), 2)} s`]) },
+    file: `dryray-${instructor ? 'rezultati' : 'progress'}-${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`
+  });
 }
 
 export function historyView(instructor = false) {
@@ -301,7 +332,11 @@ export function historyView(instructor = false) {
       const save = h('button', { type: 'button', id: 'histExport' }, t('hist.export'));
       save.disabled = !list.length;
       save.addEventListener('click', () => download(`dryray-rezultati-${new Date().toISOString().slice(0, 10)}.csv`, csv(list), 'text/csv;charset=utf-8'));
-      parts.push(h('div', { class: 'hist-buttons' }, save, clear));
+      const pdf = h('button', { type: 'button', id: 'histPdf' }, t('rep.save'));
+      pdf.disabled = !list.length;
+      pdf.addEventListener('click', () => report(counted, instructor, filters.map((l) => l.querySelector('select')).filter((s) => s.value)
+        .map((s) => (s.dataset.filter === 'target' ? `${t('hist.target')} ${s.value}` : s.selectedOptions[0].textContent))));
+      parts.push(h('div', { class: 'hist-buttons' }, pdf, save, clear), h('p', { class: 'hint' }, t('rep.hint')));
     }
     box.replaceChildren(...parts);
   };

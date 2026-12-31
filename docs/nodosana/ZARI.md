@@ -12,7 +12,7 @@ GitHub `cadet-tools/DrayRay` ir **61 zars** (57 pirmajā auditā, `…2y0p9r`, `
 
 | Zars | Pēdējais commit | Uzdevums | PR | Vēsturē | Stāvoklis un kāpēc saglabāt |
 |---|---|---|---|---|---|
-| `…wquo68` | `git log -1` 12-31 | 13 posmu plāna turpināšana paralēli aprobācijai: 0.75.0 progresa līkne (04-05), 0.76.0 izaicinājums un pamatkurss (08-01, 08-02) | – | nē | **aktīvs**; sākts no `r9jpnf` un `bpo023`; ar Jāņa atļauju atgriež `r9jpnf` |
+| `…wquo68` | `git log -1` 12-31 | 13 posmu plāna turpināšana paralēli aprobācijai: 0.75.0 progresa līkne (04-05), 0.76.0 izaicinājums un pamatkurss (08-01, 08-02), 0.77.0 PDF pārskats (09-03) | – | nē | **aktīvs**; sākts no `r9jpnf` un `bpo023`; ar Jāņa atļauju atgriež `r9jpnf` |
 | `…q7vp8g` | `git log -1` 12-30 | aprobācijas paneļa pārbaude tiešsaistē | – | nē | **aktīvs**; līdz šim tikai dokumenti, tie ir `bpo023` |
 | `…fyarxz` | `3a976c2` 12-30 | integrētais aprobācijas režīms P16–P25 | 34 | testa zarā | kods iekļauts testa zarā un izvietots testa vidē (K-19) |
 | `…2y0p9r` | darba zars; `git log -1` | P14 pārbaude un audits A01–A09 | – | testa zarā | darba zars; saturs iekļauts `bpo023` |

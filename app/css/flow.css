@@ -1690,3 +1690,28 @@ dialog.lesson-zoom[open]{box-sizing:border-box;position:fixed;inset:0;margin:0;w
 .basic-checks input{width:24px;height:24px;accent-color:var(--go)}
 .basic-done{font-weight:600;color:var(--go)}
 @media (max-width:480px){.basic-list button{grid-template-columns:28px minmax(0,1fr);padding:10px 12px}.basic-list .basic-mark{grid-column:2;grid-row:auto}}
+
+/* ---------- PDF pārskats (flow/report.js): redzams tikai drukā ---------- */
+#report{display:none}
+@media print{
+  html[data-report],html[data-report] body{color-scheme:light;background:#fff;min-height:0;height:auto}
+  html[data-report] body>:not(#report){display:none!important}
+  html[data-report] #report{display:block;color:#111;font:400 10.5pt/1.4 var(--text);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #report header{display:flex;justify-content:space-between;padding-bottom:6px;border-bottom:2px solid #c00;font:600 12pt/1 var(--display)}
+  #report h1{margin:14px 0 4px;color:#111;font:600 20pt/1.2 var(--display)}
+  #report h2{margin:18px 0 6px;color:#111;font:600 13pt/1.2 var(--display);break-after:avoid}
+  #report p{margin:2px 0;color:#444;overflow-wrap:anywhere}
+  #report dl{display:flex;flex-wrap:wrap;gap:6px 28px;margin:10px 0 0}
+  #report dt{color:#555;font-size:9pt}
+  #report dd{margin:0;font-weight:700;font-size:13pt}
+  #report table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+  #report th,#report td{padding:4px 8px 4px 0;border-bottom:1px solid #ccc;color:#111;text-align:left;vertical-align:top;font-size:9.5pt;overflow-wrap:anywhere}
+  #report th{color:#555;font-weight:600}
+  #report tr,#report figure{break-inside:avoid}
+  #report .report-targets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  #report figure{margin:0}
+  #report .dtarget{display:block;width:100%;height:auto;border:1px solid #bbb}
+  #report figcaption{display:grid;margin-top:4px;color:#111;font-size:9pt;overflow-wrap:anywhere}
+  #report .report-note{margin-top:14px;font-size:8.5pt}
+}
+@page{margin:14mm}
