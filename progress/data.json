@@ -1,21 +1,19 @@
 {
- "updated": "2026-12-31T13:53:47Z",
+ "updated": "2026-12-31T15:02:32Z",
  "versions": {
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
   "publicUrl": "https://dryray.cadet-latvia.workers.dev",
-  "test": "0.81.0",
-  "testNote": "visi 31.12. labojumi un balss komandas; gaida tavu pārbaudi",
+  "test": "0.82.0",
+  "testNote": "balss apmācība, jauktie vingrinājumi, vadības lapas zīmējums; gaida tavu pārbaudi",
   "testUrl": "https://dryray-tests.cadet-latvia.workers.dev",
   "deploying": []
  },
  "now": [
-  "0.81.0 ir testa vidē.",
-  "0.81.1: pirmajā pārbaudē atrasta un salabota viena kļūda, notiek atkārtota pārbaude.",
-  "0.82.0 (balss, jauktie vingrinājumi, vadības lapas zīmējums) apvienota un tiek pārbaudīta; pēc tās to liek testa vidē."
+  "0.82.0 ir testa vidē un gaida tavu pārbaudi."
  ],
  "ask": [
-  "Aprobē testa versiju 0.81.0 testa vidē ar slēdzi „Aprobācija”: 142 pārbaudes soļi. Jaunie ir AP-142 līdz AP-149; atkārto AP-54 un AP-139",
+  "Aprobē testa versiju 0.82.0 testa vidē ar slēdzi „Aprobācija”: 152 pārbaudes soļi. Jaunie ir AP-150 līdz AP-159; atkārto AP-143, AP-145 līdz AP-149",
   "Fiziskie testi: notiek; vēl jāpārbauda ar global shutter kameru un IR lāzeru (arī projektors)."
  ],
  "next": [
@@ -2093,10 +2091,11 @@
      "id": "06-25",
      "t": "Vadības lapa der visos vingrinājumos (viens šāvējs vai vingrinājums: ar jebkuru numuru), pasaka iemeslu, ja sākt nevar; lodziņu velk līdz visām loga malām",
      "d": "2026-12-31",
-     "st": "queued",
+     "st": "approval",
      "facts": {
       "built": true,
-      "auto": true
+      "auto": true,
+      "test": true
      },
      "na": [],
      "agent": "Claude",
@@ -2105,74 +2104,93 @@
       [
        "2026-12-31T05:37:25Z",
        "queued"
+      ],
+      [
+       "2026-12-31T15:02:32Z",
+       "approval"
       ]
      ],
-     "s": "built",
-     "n": "Apvienots zarā wquo68, vēl nav testa vidē; pārbaudīts tikai ar imitāciju"
+     "s": "test",
+     "n": "Testa vidē kopš 0.82.0; pārbaudīts tikai ar imitāciju, gaida tavu pārbaudi"
     },
     {
      "id": "06-26",
      "t": "Vadības lapa iekrāsota arī lielajā kameras skatā; kodu cipari, „AUGŠA” un trāpījumu punkti pielāgojas lapas izmēram kadrā",
      "d": "2026-12-31",
-     "st": "queued",
+     "st": "approval",
      "facts": {
       "built": true,
-      "auto": true
+      "auto": true,
+      "test": true
      },
      "na": [],
      "agent": "Claude",
-     "ver": "0.81.2",
+     "ver": "0.82.0",
      "history": [
       [
        "2026-12-31T13:10:59Z",
        "queued"
+      ],
+      [
+       "2026-12-31T15:02:32Z",
+       "approval"
       ]
      ],
-     "s": "built",
-     "n": "Apvienots zarā wquo68, vēl nav testa vidē; pārbaudīts tikai ar imitāciju",
+     "s": "test",
+     "n": "Testa vidē kopš 0.82.0; pārbaudīts tikai ar imitāciju, gaida tavu pārbaudi",
      "orig": "Vadības lapa iekrāsota arī lielajā kameras skatā; kodu cipari un „AUGŠA” pielāgojas lapas izmēram kadrā"
     },
     {
      "id": "06-27",
      "t": "Pazudis mērķis: skats atiet un meklē citu lapu, par brīvu lapu jautā „Izmantot”; mērķa maiņa sērijas laikā ar slēdzi; „Netvert” pietuvina katru mērķi",
      "d": "2026-12-31",
-     "st": "queued",
+     "st": "approval",
      "facts": {
       "built": true,
-      "auto": true
+      "auto": true,
+      "test": true
      },
      "na": [],
      "agent": "Claude",
      "ver": "0.81.1",
-     "n": "Zarā wquo68, vēl nav testa vidē; pārbaudīts tikai ar imitāciju",
+     "n": "Testa vidē kopš 0.82.0; pārbaudīts tikai ar imitāciju, gaida tavu pārbaudi",
      "history": [
       [
        "2026-12-31T13:49:20Z",
        "queued"
+      ],
+      [
+       "2026-12-31T15:02:32Z",
+       "approval"
       ]
      ],
-     "s": "built"
+     "s": "test"
     },
     {
      "id": "06-28",
      "t": "Lapas veida kods (piektais kods) un nākamais drukas numurs; no divām lapām ar vienu numuru programma ņem derīgo",
      "d": "2026-12-31",
-     "st": "queued",
+     "st": "approval",
      "facts": {
       "built": true,
-      "auto": true
+      "auto": true,
+      "test": true
      },
      "na": [],
      "agent": "Claude",
      "ver": "0.81.1",
-     "n": "Zarā wquo68, vēl nav testa vidē; pārbaudīts tikai ar imitāciju",
+     "n": "Testa vidē kopš 0.82.0; pārbaudīts tikai ar imitāciju, gaida tavu pārbaudi",
      "history": [
       [
        "2026-12-31T13:49:20Z",
        "queued"
+      ],
+      [
+       "2026-12-31T15:02:32Z",
+       "approval"
       ]
      ],
-     "s": "built"
+     "s": "test"
     }
    ],
    "link": "https://github.com/cadet-tools/drayray/blob/claude/project-thread-r9jpnf/docs/uzdevumi/06_trases.md"
@@ -2451,22 +2469,27 @@
      "id": "07-13",
      "t": "Jaukts vingrinājums Studio: pats izvēlies, kurus vingrinājumus un mērķus likt kopā (piemēram, figūras un gredzenus); punkti katrai lapai un kopā",
      "d": "2026-12-31",
-     "st": "queued",
+     "st": "approval",
      "facts": {
       "built": true,
-      "auto": true
+      "auto": true,
+      "test": true
      },
      "na": [],
      "agent": "Claude",
      "ver": "0.82.0",
-     "n": "Apvienots zarā wquo68, vēl nav testa vidē; pārbaudīts tikai ar imitāciju",
+     "n": "Testa vidē kopš 0.82.0; pārbaudīts tikai ar imitāciju, gaida tavu pārbaudi. Pagaidām tikai individuālajā vidē",
      "history": [
       [
        "2026-12-31T13:10:59Z",
        "queued"
+      ],
+      [
+       "2026-12-31T15:02:32Z",
+       "approval"
       ]
      ],
-     "s": "built"
+     "s": "test"
     }
    ],
    "link": "https://github.com/cadet-tools/drayray/blob/claude/project-thread-r9jpnf/docs/uzdevumi/07_studio.md"
@@ -3406,22 +3429,27 @@
      "id": "K-21",
      "t": "Balss: savi vārdi jebkurā valodā, mācīšana no treniņa vietas, skaņas stipruma josla, savā balsī ierakstītas komandas; uztver arī klusāk un no tālienes",
      "d": "2026-12-31",
-     "st": "queued",
+     "st": "approval",
      "facts": {
       "built": true,
-      "auto": true
+      "auto": true,
+      "test": true
      },
      "na": [],
      "agent": "Claude",
      "ver": "0.82.0",
-     "n": "Zarā wquo68, vēl nav testa vidē; pārbaudīts tikai ar imitāciju; uztveršana mērīta ar cilvēku ierakstiem, ar tavu mikrofonu vēl nav",
+     "n": "Testa vidē kopš 0.82.0; pārbaudīts tikai ar imitāciju, gaida tavu pārbaudi",
      "history": [
       [
        "2026-12-31T13:49:20Z",
        "queued"
+      ],
+      [
+       "2026-12-31T15:02:32Z",
+       "approval"
       ]
      ],
-     "s": "built"
+     "s": "test"
     }
    ],
    "link": "https://github.com/cadet-tools/DrayRay/tree/claude/project-thread-bpo023/docs/nodosana"
@@ -3894,6 +3922,14 @@
   }
  ],
  "log": [
+  [
+   "2026-12-31",
+   "0.82.0 ir testa vidē: balss apmācība, jauktie vingrinājumi, vadības lapas zīmējums; pārbaudīts ar imitāciju un tiešsaistē"
+  ],
+  [
+   "2026-12-31",
+   "Pārbaudē atrasts viltus trāpījums, pagriežot kameru sērijas laikā; cēlonis noskaidrots un salabots 0.82.0"
+  ],
   [
    "2026-12-31",
    "CONTROL pārskatīts pilnībā: pievienotas 31.12. piezīmes, zari, paralēlie darbi, starpversijas, lēmumi un viens uztveršanas defekts"
@@ -4384,6 +4420,22 @@
    "state": "ready",
    "changed": "2026-12-31T04:49:18Z",
    "done": true
+  },
+  {
+   "id": "D13",
+   "ver": "0.82.0",
+   "name": "Labojumi pēc 0.81.0, balss, jauktie vingrinājumi",
+   "summary": "Robežas līnijas, brīdinājumi, mērķa meklēšana, vairāki mērķi, vadības lapa visos vingrinājumos, 2 vai 1 trāpījums, lapas veida kods; Savi vārdi un sava balss (K-21), jauktie vingrinājumi Studio (07-13), vadības lapas iekrāsojums un punktu izmērs (06-26)",
+   "agent": "Claude",
+   "branch": "claude/project-thread-wquo68",
+   "pr": "https://github.com/cadet-tools/DrayRay/pull/34",
+   "checks": "Pilnais komplekts lokāli: 181 no 181 grupām, 3402 pārbaudes (imitācija); pēc tam viltus trāpījuma labojums, atkārtotas tikai skartās grupas; dzīvajā adresē pārbaudīta",
+   "order": 9,
+   "depends": "0.81.0",
+   "why": "Tavs vārds 31.12.: „es dodu jā tagad un kad atgriežos ir viss jau iekšā ar visiem jaunumiem”",
+   "state": "ready",
+   "changed": "2026-12-31T15:02:32Z",
+   "done": true
   }
  ],
  "work": [
@@ -4397,9 +4449,9 @@
    "pr": "https://github.com/cadet-tools/DrayRay/pull/34",
    "ver": "0.82.0",
    "started": "2026-12-31",
-   "last": "2026-12-31T13:49:20Z",
-   "status": "testing",
-   "blockers": "0.81.1 pārbauda GitHub (atkārtoti); 0.82.0 ar visiem jaunumiem iziet pilno pārbaudi, tad tā iet testa vidē ar tavu „jā” (31.12. 15:45)",
+   "last": "2026-12-31T15:02:32Z",
+   "status": "approval",
+   "blockers": "Gaida tavu pārbaudi",
    "resume": "docs/HANDOFF.md zarā wquo68, sadaļa „0.82.0: turpināt no šejienes”",
    "items": [
     "06-25",
@@ -4420,9 +4472,9 @@
    "pr": "https://github.com/cadet-tools/DrayRay/pull/34",
    "ver": "0.82.0",
    "started": "2026-12-31",
-   "last": "2026-12-31",
-   "status": "testing",
-   "blockers": "Notiek 0.82.0 pilnā pārbaude; vadītāja nodarbībā vēl nav",
+   "last": "2026-12-31T15:02:32Z",
+   "status": "approval",
+   "blockers": "Gaida tavu pārbaudi; vadītāja nodarbībā vēl nav",
    "resume": "docs/HANDOFF.md zarā wquo68",
    "items": [
     "07-13"
@@ -4438,9 +4490,9 @@
    "pr": "https://github.com/cadet-tools/DrayRay/pull/34",
    "ver": "0.82.0",
    "started": "2026-12-31",
-   "last": "2026-12-31",
-   "status": "testing",
-   "blockers": "Notiek 0.82.0 pilnā pārbaude",
+   "last": "2026-12-31T15:02:32Z",
+   "status": "approval",
+   "blockers": "Gaida tavu pārbaudi",
    "resume": "docs/HANDOFF.md zarā wquo68",
    "items": [
     "K-21"
@@ -4456,9 +4508,9 @@
    "pr": "https://github.com/cadet-tools/DrayRay/pull/34",
    "ver": "0.82.0",
    "started": "2026-12-31",
-   "last": "2026-12-31",
-   "status": "testing",
-   "blockers": "0.81.1 izvieto; iekrāsojums lielajā skatā nāk ar 0.82.0",
+   "last": "2026-12-31T15:02:32Z",
+   "status": "approval",
+   "blockers": "Gaida tavu pārbaudi",
    "resume": "docs/HANDOFF.md zarā wquo68",
    "items": [
     "06-22",
@@ -4475,11 +4527,11 @@
    "agent": "Claude",
    "branch": "claude/project-thread-tdnnrq",
    "pr": "https://github.com/cadet-tools/DrayRay/pull/34",
-   "ver": "0.81.1",
+   "ver": "0.82.0",
    "started": "2026-12-31",
-   "last": "2026-12-31",
-   "status": "testing",
-   "blockers": "Notiek izvietošana ar 0.81.1",
+   "last": "2026-12-31T15:02:32Z",
+   "status": "approval",
+   "blockers": "Gaida tavu pārbaudi",
    "resume": "docs/HANDOFF.md zarā wquo68",
    "items": [
     "06-27"
@@ -4493,11 +4545,11 @@
    "agent": "Claude",
    "branch": "claude/project-thread-zsey8e",
    "pr": "https://github.com/cadet-tools/DrayRay/pull/34",
-   "ver": "0.81.1",
+   "ver": "0.82.0",
    "started": "2026-12-31",
-   "last": "2026-12-31",
-   "status": "testing",
-   "blockers": "0.81.0 daļa gaida tavu pārbaudi; pārējais notiek ar 0.81.1",
+   "last": "2026-12-31T15:02:32Z",
+   "status": "approval",
+   "blockers": "Gaida tavu pārbaudi",
    "resume": "docs/HANDOFF.md zarā wquo68",
    "items": [
     "06-24"
@@ -4511,11 +4563,11 @@
    "agent": "Claude",
    "branch": "claude/project-thread-phb69s",
    "pr": "https://github.com/cadet-tools/DrayRay/pull/34",
-   "ver": "0.81.1",
+   "ver": "0.82.0",
    "started": "2026-12-31",
-   "last": "2026-12-31",
-   "status": "testing",
-   "blockers": "0.81.0 daļa gaida tavu pārbaudi; lapas kods notiek ar 0.81.1",
+   "last": "2026-12-31T15:02:32Z",
+   "status": "approval",
+   "blockers": "Gaida tavu pārbaudi",
    "resume": "docs/HANDOFF.md zarā wquo68",
    "items": [
     "06-28"
@@ -5179,6 +5231,137 @@
   }
  ],
  "approvals": [
+  {
+   "id": "A18",
+   "ver": "0.82.0",
+   "deployed": "2026-12-31T15:02:32Z",
+   "items": [
+    "05-05",
+    "06-19",
+    "06-23",
+    "06-25",
+    "06-26",
+    "06-27",
+    "06-28",
+    "07-13",
+    "K-21"
+   ],
+   "fixes": "Tevis 0.81.0 atrastais: līnija visā augstumā, „Nav īstais mērķis”, jauna mērķa meklēšana, vairāki mērķi, vadības lapa visos vingrinājumos ar 2 vai 1 trāpījumu, lapas veida kods. Jauns: Balss apmācība ar saviem vārdiem un savu balsi, jauktie vingrinājumi Studio, vadības lapas iekrāsojums lielajā skatā",
+   "retests": "Mērķa lapas (AP-143), vadības lapa (AP-145), rokturi (AP-148) un brīdinājumu kartītes (AP-149), jo šīs sadaļas ir mainītas. Balss (AP-146, AP-147), jo šī sadaļa ir mainīta. Agrākie rezultāti paliek.",
+   "how": "Atver testa vidi, pārlādē, pārliecinies par versiju 0.82.0. Automātiski pārbaudīts tikai ar imitāciju.",
+   "decision": "",
+   "bugs": [
+    "B-13"
+   ],
+   "links": [
+    [
+     "Testa vide",
+     "https://dryray-tests.cadet-latvia.workers.dev"
+    ],
+    [
+     "PR 34",
+     "https://github.com/cadet-tools/DrayRay/pull/34"
+    ]
+   ],
+   "checks": [
+    {
+     "id": "AP-150",
+     "t": "„Nav īstais mērķis” un aizsegti stūri",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-151",
+     "t": "Vairāki mērķi vienai personai",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-152",
+     "t": "Pazudis mērķis: programma meklē citu",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-153",
+     "t": "Mērķa maiņa sērijas laikā",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-154",
+     "t": "Vadības lapa: divi vai viens trāpījums un visi vingrinājumi",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-155",
+     "t": "Lapas ar vienu numuru un jaunais lapas kods",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-156",
+     "t": "Balss: savi vārdi un skaņas stiprums no treniņa vietas",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-157",
+     "t": "Balss: programma runā tavā balsī",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-158",
+     "t": "Jaukts vingrinājums Studio",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-159",
+     "t": "Vadības lapa un trāpījumu punkti lielajā skatā",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-143",
+     "t": "Vingrinājums pieņem tikai savu mērķa lapu",
+     "result": "none",
+     "note": "Atkārtot: sadaļa mainīta 0.82.0"
+    },
+    {
+     "id": "AP-145",
+     "t": "Vadības lapa ar īstu lāzeru",
+     "result": "none",
+     "note": "Atkārtot: sadaļa mainīta 0.82.0"
+    },
+    {
+     "id": "AP-148",
+     "t": "Rokturi starp logiem",
+     "result": "none",
+     "note": "Atkārtot: sadaļa mainīta 0.82.0"
+    },
+    {
+     "id": "AP-149",
+     "t": "Kameras un mērķa brīdinājumu kartītes",
+     "result": "none",
+     "note": "Atkārtot: sadaļa mainīta 0.82.0"
+    },
+    {
+     "id": "AP-146",
+     "t": "Balss: programma dzird „Uguni!” un „Stop!”",
+     "result": "none",
+     "note": "Atkārtot: sadaļa mainīta 0.82.0"
+    },
+    {
+     "id": "AP-147",
+     "t": "Balss: programma pie pogām saka „Uguni!” un „Stop!”",
+     "result": "none",
+     "note": "Atkārtot: sadaļa mainīta 0.82.0"
+    }
+   ]
+  },
   {
    "id": "A17",
    "ver": "0.81.0",
@@ -7793,8 +7976,8 @@
    "foundIn": "0.81.0",
    "prio": "nav noteikta",
    "agent": "Claude",
-   "st": "doing",
-   "fixedIn": "",
+   "st": "approval",
+   "fixedIn": "0.82.0",
    "approbation": "Nav pārbaudīts",
    "link": "https://dryray-control.cadet-latvia.workers.dev/#defekti",
    "history": [
@@ -7805,15 +7988,18 @@
     "31.12.: precizēts: „es liku visu roku un tuvu kamerai”. Imitācijā atkārtots: 11 no 288 reizēm, kad vismaz divi stūra kodi palika redzami; 0 no 288, kad roka šķērsoja visu lapu. Iespējamais cēlonis: lēmumu pieņem pirmajā kadrā, kad redzama tikai rokas mala (9–37 šūnas; robeža 40). Ar īstu kameru nav apstiprināts; uztveršana nav mainīta",
     "31.12.: tavs lēmums: poga nostrādā ar diviem lāzera trāpījumiem, un to parāda lietotājam. Zarā umzq6v (ec30d48) ir pati loģika (38 no 38 pārbaudēm ar imitāciju); nav izdarīts: norāde lodziņā, skaņa, teksti, drukas lapa, roku mērījums. Nākamais solis aprakstīts docs/HANDOFF.md",
     "31.12.: divu trāpījumu poga uzbūvēta zarā umzq6v (05be744, 0.81.1, vēl nav testa vidē): „VĒL 1×” lodziņā, skaņa, teksti, drukas lapa. Tikai imitācijā: viena rokas kustība tuvu kamerai nospiež 0 no 288 (agrāk 11), pirksts 0 no 324; roku māj četras reizes pēc kārtas: 4 no 144; pirkstu uz pogas uzliek divreiz pēc kārtas: 34 no 324",
-    "31.12.: pēc tavas prasības Iestatījumos izvēle „Vadības lapas poga”: 2 trāpījumi (sākumā) vai 1. Zarā umzq6v (30766c2), jāiekļauj 0.81.1; pārbaudīts tikai ar imitāciju"
+    "31.12.: pēc tavas prasības Iestatījumos izvēle „Vadības lapas poga”: 2 trāpījumi (sākumā) vai 1. Zarā umzq6v (30766c2), jāiekļauj 0.81.1; pārbaudīts tikai ar imitāciju",
+    "31.12.: testa vidē ar 0.82.0: divi trāpījumi pogai, Iestatījumos var izvēlēties vienu"
    ],
    "items": [
     "06-19"
    ],
    "checks": [
-    "AP-145"
+    "AP-154"
    ],
-   "fix": [],
+   "fix": [
+    "23d1d23"
+   ],
    "missing": [
     "iekļaut nākamajā testa versijā",
     "pārbaude ar īstu kameru un lāzeru"
@@ -8002,6 +8188,48 @@
   }
  ],
  "releases": [
+  {
+   "v": "0.82.0",
+   "date": "2026-12-31",
+   "summary": "Labojumi pēc 0.81.0 pārbaudes, balss apmācība, jauktie vingrinājumi Studio, vadības lapas zīmējums",
+   "agent": "Claude",
+   "commit": "23d1d23",
+   "pr": "https://github.com/cadet-tools/DrayRay/pull/34",
+   "checks": "Pilnais komplekts lokāli: 181 no 181 grupām, 3402 pārbaudes (imitācija); pēc tam viltus trāpījuma labojums, atkārtotas tikai skartās grupas; dzīvajā adresē pārbaudīta",
+   "env": "Testa vidē",
+   "approbation": "Nav pārbaudīts",
+   "published": false,
+   "table": "",
+   "tests": [
+    {
+     "type": "Pilnais komplekts lokāli, imitēta kamera; GitHub īsā pārbaude",
+     "status": "passed",
+     "date": "2026-12-31T15:02:32Z",
+     "url": "https://github.com/cadet-tools/DrayRay/actions/runs/52986566878"
+    }
+   ]
+  },
+  {
+   "v": "0.81.1",
+   "date": "2026-12-31",
+   "summary": "Labojumi pēc 0.81.0 pārbaudes ar īstu kameru",
+   "agent": "Claude",
+   "commit": "d1271b2",
+   "pr": "https://github.com/cadet-tools/DrayRay/pull/34",
+   "checks": "GitHub 177 no 178 grupām; atrastā kļūda (viltus trāpījums, pagriežot kameru) salabota 0.82.0. Atsevišķi nav izvietota",
+   "env": "Testa vidē (kopā ar 0.82.0)",
+   "approbation": "Nav pārbaudīts",
+   "published": false,
+   "table": "",
+   "tests": [
+    {
+     "type": "Pilnais komplekts, imitēta kamera",
+     "status": "failed",
+     "date": "2026-12-31T14:23:27Z",
+     "url": "https://github.com/cadet-tools/DrayRay/actions/runs/52975868550"
+    }
+   ]
+  },
   {
    "v": "0.81.0",
    "date": "2026-12-31",
@@ -9519,7 +9747,8 @@
   "2026-12-31T13:10:59Z#de4dd9",
   "2026-12-31T13:30:23Z#ef9b3e",
   "2026-12-31T13:49:20Z#60b5e6",
-  "2026-12-31T13:53:47Z#81627d"
+  "2026-12-31T13:53:47Z#81627d",
+  "2026-12-31T15:02:32Z#9eab4a"
  ],
  "notes": [
   {
@@ -11415,8 +11644,8 @@
    "d": "12-31",
    "g": "Kameras, tuvināšana un logu izkārtojums",
    "t": "Rokturi starp logiem redzamāki, ar līniju visā augstumā",
-   "st": "open",
-   "e": "06-23: rokturi 0.81.0 testa vidē; līnija visā augstumā 0.81.1, notiek izvietošana testa vidē"
+   "st": "done",
+   "e": "06-23: rokturi 0.81.0 testa vidē; līnija visā augstumā 0.82.0 testa vidē"
   },
   {
    "id": "PZ-238",
@@ -11431,56 +11660,56 @@
    "d": "12-31",
    "g": "Kameras, tuvināšana un logu izkārtojums",
    "t": "„Nav īstais mērķis”: animēta kartīte un lodziņš ar atrasto lapu; figūras uz nepareizas lapas nezīmē",
-   "st": "open",
-   "e": "0.81.1, notiek izvietošana testa vidē"
+   "st": "done",
+   "e": "0.82.0 testa vidē"
   },
   {
    "id": "PZ-240",
    "d": "12-31",
    "g": "Kameras, tuvināšana un logu izkārtojums",
    "t": "Krāsojums, kodi un brīdinājumi visiem personas mērķiem; attēla pogas rindā gar augšu",
-   "st": "open",
-   "e": "0.81.1, notiek izvietošana testa vidē"
+   "st": "done",
+   "e": "0.82.0 testa vidē"
   },
   {
    "id": "PZ-241",
    "d": "12-31",
    "g": "Kameras, tuvināšana un logu izkārtojums",
    "t": "„Netvert” pietuvina katru mērķi savā loga daļā",
-   "st": "open",
-   "e": "06-27, 0.81.1, notiek izvietošana testa vidē"
+   "st": "done",
+   "e": "06-27, 0.82.0 testa vidē"
   },
   {
    "id": "PZ-242",
    "d": "12-31",
    "g": "Trāpījumu uztveršana un mērķi",
    "t": "Kad mērķis pazūd, atiet no pietuvinājuma un meklē citu; par brīvu mērķi jautā, jaunu vai iepriekšējo ņem automātiski",
-   "st": "open",
-   "e": "06-27, 0.81.1, notiek izvietošana testa vidē"
+   "st": "done",
+   "e": "06-27, 0.82.0 testa vidē"
   },
   {
    "id": "PZ-243",
    "d": "12-31",
    "g": "Trāpījumu uztveršana un mērķi",
    "t": "Mērķa maiņa sērijas laikā, saglabājot iepriekšējos trāpījumus; ar slēdzi",
-   "st": "open",
-   "e": "06-27, 0.81.1, notiek izvietošana testa vidē"
+   "st": "done",
+   "e": "06-27, 0.82.0 testa vidē"
   },
   {
    "id": "PZ-244",
    "d": "12-31",
    "g": "Trāpījumu uztveršana un mērķi",
    "t": "Divas lapas ar vienu numuru: ņemt derīgo; drukājot dot nākamo numuru; atšķirt lapas pēc koda",
-   "st": "open",
-   "e": "06-28, 0.81.1, notiek izvietošana testa vidē. Vecās lapas der tālāk"
+   "st": "done",
+   "e": "06-28, 0.82.0 testa vidē. Vecās lapas der tālāk"
   },
   {
    "id": "PZ-245",
    "d": "12-31",
    "g": "Trāpījumu uztveršana un mērķi",
    "t": "Vadības lapa jāpieņem visos vingrinājumos; lodziņš līdz loga augšai",
-   "st": "open",
-   "e": "06-25, 0.81.1, notiek izvietošana testa vidē"
+   "st": "done",
+   "e": "06-25, 0.82.0 testa vidē"
   },
   {
    "id": "PZ-246",
@@ -11488,23 +11717,23 @@
    "g": "Trāpījumu uztveršana un mērķi",
    "t": "Roka nospiež vadības lapas pogas; aizsardzību atstāt un testēt vairāk",
    "st": "open",
-   "e": "B-13; ar diviem trāpījumiem pogai 0.81.1, notiek izvietošana testa vidē"
+   "e": "B-13: divi trāpījumi pogai 0.82.0 testa vidē; jāpārbauda ar īstu roku un kameru"
   },
   {
    "id": "PZ-247",
    "d": "12-31",
    "g": "Trāpījumu uztveršana un mērķi",
    "t": "Vadības lapas pogai divi trāpījumi; iestatījumos var izvēlēties vienu",
-   "st": "open",
-   "e": "0.81.1, notiek izvietošana testa vidē"
+   "st": "done",
+   "e": "0.82.0 testa vidē"
   },
   {
    "id": "PZ-248",
    "d": "12-31",
    "g": "Trāpījumu uztveršana un mērķi",
    "t": "Vadības lapu iekrāsot arī lielajā skatā; kodu cipari un trāpījumu punkti pēc lapas izmēra",
-   "st": "open",
-   "e": "06-26, 0.82.0, vēl nav testa vidē"
+   "st": "done",
+   "e": "06-26, 0.82.0 testa vidē"
   },
   {
    "id": "PZ-249",
@@ -11519,16 +11748,16 @@
    "d": "12-31",
    "g": "Vingrinājumi, projektors un Studio",
    "t": "Balss apmācība: sava balss un savi vārdi, ne tikai angliski; uztvert no attāluma; skaņas stipruma rādītājs",
-   "st": "open",
-   "e": "K-21, 0.82.0, vēl nav testa vidē"
+   "st": "done",
+   "e": "K-21, 0.82.0 testa vidē"
   },
   {
    "id": "PZ-251",
    "d": "12-31",
    "g": "Vingrinājumi, projektors un Studio",
    "t": "Jaukts vingrinājums Studio: pats izvēlos vingrinājumus un lapas; punkti katrai lapai un kopā",
-   "st": "open",
-   "e": "07-13, 0.82.0, vēl nav testa vidē; pagaidām tikai individuālajā vidē"
+   "st": "done",
+   "e": "07-13, 0.82.0 testa vidē; pagaidām tikai individuālajā vidē"
   },
   {
    "id": "PZ-252",
@@ -11551,8 +11780,8 @@
    "d": "12-31",
    "g": "Publicēšana, testi un infrastruktūra",
    "t": "Ja pārbaude neiziet, salabot, atkārtot to daļu un likt testa vidē; pēc limita turpināt",
-   "st": "open",
-   "e": "Notiek ar 0.81.1 un 0.82.0"
+   "st": "done",
+   "e": "Abas ir testa vidē"
   },
   {
    "id": "PZ-255",
@@ -15132,8 +15361,8 @@
    "en": "Control sheet with a real laser",
    "todo": "1) Iespīdini „SĀKT” ar īsu uzplaiksnījumu piecas reizes, starp reizēm gaidot 3 s. 2) Piecas reizes iededz lāzeru blakus lapai, uzved uz pogas un brīdi paturi. 3) Pamāj lapai priekšā ar roku bez lāzera. 4) Nospied „NOTĪRĪT”, kad sērija nenotiek. 5) „Grupēšanu” sāc vienreiz ar pogu, vienreiz no lapas.",
    "todoEn": "1) Flash the START panel five times, 3 s apart. 2) Five times switch the laser on next to the sheet, move it onto the panel and hold briefly. 3) Wave a hand in front of the sheet without the laser. 4) Press CLEAR while no series is running. 5) Start Grouping once with the button and once from the sheet.",
-   "expect": "1. un 2. katrs spiediens nostrādā vienu reizi; 3. nekas netiek nospiests; 4. rezultāts notīrās; 5. abas reizes ir atskaite 3, 2, 1. Ja spiediens pazūd, komentārā raksti, vai lodziņā bija sarkana maska.",
-   "expectEn": "In 1 and 2 every press works once; in 3 nothing is pressed; in 4 the result clears; in 5 both starts count down 3, 2, 1. If a press is lost, note whether the box showed the red mask."
+   "expect": "Kopš 0.82.0 pogai vajag divus trāpījumus 3 s laikā; vienu var izvēlēties treniņa iestatījumos. 1. un 2. katrs spiediens nostrādā vienu reizi; 3. nekas netiek nospiests; 4. rezultāts notīrās; 5. abas reizes ir atskaite 3, 2, 1. Ja spiediens pazūd, komentārā raksti, vai lodziņā bija sarkana maska.",
+   "expectEn": "Since 0.82.0 a panel needs two hits within 3 s; one can be chosen in the training settings. In 1 and 2 every press works once; in 3 nothing is pressed; in 4 the result clears; in 5 both starts count down 3, 2, 1. If a press is lost, note whether the box showed the red mask."
   },
   {
    "id": "AP-146",
@@ -15150,8 +15379,8 @@
    ],
    "t": "Balss: programma dzird „Uguni!” un „Stop!”",
    "en": "Voice: the app hears “Fire!” and “Stop!”",
-   "todo": "Iestatījumos spied „Iemācīt „Uguni!” un „Stop!””, pasaki katru trīs reizes. Treniņā saki „Uguni!”, tad „Stop!”, tad atkal „Uguni!”. Pamēģini arī ar šāvienu un sarunu troksni.",
-   "todoEn": "In Settings press “Teach “Fire!” and “Stop!””, say each three times. In training say “Fire!”, then “Stop!”, then “Fire!” again. Try it with shot and talking noise too.",
+   "todo": "Iestatījumos spied „Iemācīt savus vārdus” un iemāci „Uguni!” un „Stop!”. Treniņā saki „Uguni!”, tad „Stop!”, tad atkal „Uguni!”. Pamēģini arī ar šāvienu un sarunu troksni.",
+   "todoEn": "In Settings press Teach your own words and teach “Fire!” and “Stop!”. In training say “Fire!”, then “Stop!”, then “Fire!” again. Try it with shot and talking noise too.",
    "expect": "„Uguni!” sāk, „Stop!” aptur, atkārtots „Uguni!” turpina; troksnis un citi vārdi sēriju nesāk.",
    "expectEn": "“Fire!” starts, “Stop!” stops, “Fire!” again continues; noise and other words do not start a series."
   },
@@ -15209,6 +15438,209 @@
    "todoEn": "In training 1) unplug the camera, 2) cover the lens with your hand, 3) cover three corner codes of the target, 4) put up two sheets with the same number.",
    "expect": "Katru reizi dažu sekunžu laikā logā parādās animēta kartīte ar iemeslu un padomu, un tā pazūd, kad traucējums novērsts (kamerai spied „Atjaunot kameru”).",
    "expectEn": "Each time an animated card with the reason and advice appears within a few seconds and disappears once the problem is fixed (for the camera press “Reconnect camera”)."
+  },
+  {
+   "id": "AP-150",
+   "m": "kameras",
+   "at": [
+    "vingrinajumi",
+    "trenins"
+   ],
+   "req": [
+    "05-05",
+    "06-19"
+   ],
+   "need": [
+    "P"
+   ],
+   "t": "„Nav īstais mērķis” un aizsegti stūri",
+   "en": "“Wrong target” and covered corners",
+   "todo": "1) Atver „Atmiņa” un noliec gredzenu lapu. 2) Aizsedz tai divus stūrus. 3) Noliec pareizo lapu un pirms sākuma aizsedz divus stūrus. 4) Pavērs kameru pret tukšu, gaišu sienu.",
+   "todoEn": "1) Open Memory and put up the ring sheet. 2) Cover two of its corners. 3) Put up the right sheet and cover two corners before starting. 4) Point the camera at an empty light wall.",
+   "expect": "1. un 2.: animēta kartīte „Nav īstais mērķis” ar atrasto un vajadzīgo lapu, uz lapas figūru nav, sākt nevar. 3.: „Mērķis ir aizsegts”. 4.: „Mērķis nav redzams”, nevis „Kamera ir aizsegta”.",
+   "expectEn": "1 and 2: an animated “Wrong target” card with the found and needed sheet, no shapes on the sheet, you cannot start. 3: “Target is covered”. 4: “Target not visible”, not “Camera is covered”."
+  },
+  {
+   "id": "AP-151",
+   "m": "kameras",
+   "at": [
+    "trenins"
+   ],
+   "req": [
+    "06-19",
+    "06-27"
+   ],
+   "need": [
+    "P"
+   ],
+   "t": "Vairāki mērķi vienai personai",
+   "en": "Several targets for one person",
+   "todo": "„Precizitātē 5” ieslēdz „Vienai personai vairāki mērķi”, izvēlies 1 un 2, izvēlies „Netvert”, tad „Tvert”. Sāc sēriju un pēc kārtas noņem katru lapu.",
+   "todoEn": "In Precision 5 turn on “Several targets for one person”, choose 1 and 2, select “Do not capture”, then “Capture”. Start a series and take each sheet away in turn.",
+   "expect": "Abiem mērķiem ir krāsojums, „AUGŠA” un kodi; ar „Netvert” katrs ir pietuvināts savā loga daļā; kartīte nosauc noņemtā mērķa numuru. Attēla pogas ir rindā virs attēla.",
+   "expectEn": "Both targets have the tint, “TOP” and the codes; with “Do not capture” each is enlarged in its own part of the window; the card names the number of the removed target. The picture buttons are in a row above the picture."
+  },
+  {
+   "id": "AP-152",
+   "m": "kameras",
+   "at": [
+    "trenins"
+   ],
+   "req": [
+    "06-27"
+   ],
+   "need": [
+    "P"
+   ],
+   "t": "Pazudis mērķis: programma meklē citu",
+   "en": "Lost target: the app looks for another",
+   "todo": "Brīvajā treniņā kamerai rādi mērķus 1 un 2, izmanto 1, tad aizklāj to. Pēc tam noliec lapu, kuras kamerā vēl nav bijis, un beigās atgriez mērķi 1.",
+   "todoEn": "In free training show the camera targets 1 and 2, use 1, then cover it. Next put up a sheet the camera has not seen, and finally bring target 1 back.",
+   "expect": "Skats atiet no pietuvinājuma; par mērķi 2 pēc 3 s jautā „Izmantot” / „Neizmantot”; jaunu lapu paņem automātiski; iepriekšējo paņem, kad tā atkal redzama.",
+   "expectEn": "The view zooms out; after 3 s it asks “Use” / “Do not use” for target 2; a new sheet is taken automatically; the earlier one is taken when it is visible again."
+  },
+  {
+   "id": "AP-153",
+   "m": "kameras",
+   "at": [
+    "iestatijumi",
+    "trenins"
+   ],
+   "req": [
+    "06-27"
+   ],
+   "need": [
+    "P",
+    "L"
+   ],
+   "t": "Mērķa maiņa sērijas laikā",
+   "en": "Changing target during a series",
+   "todo": "Treniņa iestatījumos ieslēdz „Mērķa maiņa sērijas laikā”. „Precizitātē 5” trāpi divas reizes mērķī 1, pagriez kameru uz mērķi 2 un trāpi vēl.",
+   "todoEn": "In the training settings turn on “Change target during a series”. In Precision 5 hit target 1 twice, turn the camera to target 2 and hit again.",
+   "expect": "Iepriekšējie trāpījumi paliek, jaunos skaita mērķim 2, un rezultātā ir tabula pa mērķiem. Pagriešana pati šāvienus nerada. Ar izslēgtu slēdzi mērķis nemainās.",
+   "expectEn": "Earlier hits stay, new ones count for target 2, and the result has a table by target. Turning creates no shots. With the switch off the target does not change."
+  },
+  {
+   "id": "AP-154",
+   "m": "studio",
+   "at": [
+    "trenins",
+    "iestatijumi"
+   ],
+   "req": [
+    "06-19",
+    "06-25"
+   ],
+   "need": [
+    "P",
+    "L"
+   ],
+   "t": "Vadības lapa: divi vai viens trāpījums un visi vingrinājumi",
+   "en": "Control sheet: two or one hit and every exercise",
+   "todo": "1) Trāpi „SĀKT” divas reizes 3 s laikā. 2) Desmit reizes pavelc roku lapai priekšā bez lāzera, arī tuvu kamerai. 3) Atver trīs dažādus vingrinājumus un sāc tos no lapas. 4) Aizvelc lapas lodziņu līdz loga augšējai malai. 5) Treniņa iestatījumos izvēlies 1 trāpījumu un atkārto 1. punktu ar vienu trāpījumu.",
+   "todoEn": "1) Hit START twice within 3 s. 2) Ten times wave a hand in front of the sheet without the laser, also close to the camera. 3) Open three different exercises and start them from the sheet. 4) Drag the sheet box to the top edge of the window. 5) In the training settings choose 1 hit and repeat step 1 with one hit.",
+   "expect": "1.: pēc pirmā trāpījuma „VĒL 1×”, pēc otrā poga nostrādā. 2.: nekas netiek nospiests. 3.: lapa darbojas visos. 4.: lodziņš tur paliek. 5.: nostrādā ar vienu trāpījumu. Ja 2. punktā poga nostrādā, raksti komentārā, cik reižu.",
+   "expectEn": "1: “1 MORE” after the first hit, the panel works after the second. 2: nothing is pressed. 3: the sheet works in all. 4: the box stays there. 5: one hit is enough. If the panel is pressed in 2, note how many times."
+  },
+  {
+   "id": "AP-155",
+   "m": "studio",
+   "at": [
+    "merki",
+    "vingrinajumi"
+   ],
+   "req": [
+    "06-28"
+   ],
+   "need": [
+    "P"
+   ],
+   "t": "Lapas ar vienu numuru un jaunais lapas kods",
+   "en": "Sheets with the same number and the new sheet code",
+   "todo": "Noliec blakus veco gredzenu lapu un figūru lapu, abas ar numuru 1. Atver „Precizitāti 5”, tad „Atmiņu”, tad aizsedz figūru lapu. Izdrukā divas lapas pa vienai.",
+   "todoEn": "Put the old ring sheet and the shapes sheet side by side, both number 1. Open Precision 5, then Memory, then cover the shapes sheet. Print two sheets one at a time.",
+   "expect": "„Precizitātē 5” mērķis ir uz gredzeniem, „Atmiņā” uz figūrām; aizsedzot figūras, programma nepāriet uz gredzeniem. Drukāto lapu numuri ir pēc kārtas, un apakšā pa vidu ir piektais kods.",
+   "expectEn": "In Precision 5 the target is on the rings, in Memory on the shapes; when the shapes are covered the app does not move to the rings. Printed sheets have consecutive numbers and a fifth code at the bottom centre."
+  },
+  {
+   "id": "AP-156",
+   "m": "pamats",
+   "at": [
+    "iestatijumi",
+    "trenins"
+   ],
+   "req": [
+    "K-21"
+   ],
+   "need": [
+    "L"
+   ],
+   "t": "Balss: savi vārdi un skaņas stiprums no treniņa vietas",
+   "en": "Voice: your own words and sound level from the training place",
+   "todo": "Iestatījumos, „Balss komandas”: 1) spied „Pārbaudīt mikrofonu” un runā no treniņa vietas. 2) Spied „Iemācīt savus vārdus”: pasaki tos pie mikrofona un pēc atskaites no treniņa vietas. 3) Izmēģini no turienes katru vārdu desmit reizes. 4) Treniņā ar vārdiem sāc, apturi un turpini.",
+   "todoEn": "In Settings, Voice commands: 1) test the microphone and speak from the training place. 2) Teach your own words at the microphone and, after the countdown, from the training place. 3) Try each word ten times from there. 4) In training start, stop and continue with the words.",
+   "expect": "1.: josla pārsniedz svītru. 2.: vārdi var būt jebkurā valodā. 3. un 4.: vārdi nostrādā. Komentārā raksti, cik reižu no desmit katru vārdu nesaprata. Agrāk mācītie vārdi jāiemāca no jauna.",
+   "expectEn": "1: the bar goes past the line. 2: the words can be in any language. 3 and 4: the words work. Note how many of ten were missed for each word. Words taught earlier must be taught again."
+  },
+  {
+   "id": "AP-157",
+   "m": "pamats",
+   "at": [
+    "iestatijumi",
+    "trenins"
+   ],
+   "req": [
+    "K-21"
+   ],
+   "need": [
+    "L"
+   ],
+   "t": "Balss: programma runā tavā balsī",
+   "en": "Voice: the app speaks in your voice",
+   "todo": "Iestatījumos ieslēdz „Balss”, ieraksti „Uguni!” un „Stop!” savā balsī, noklausies un sāc sēriju ar pogu.",
+   "todoEn": "In Settings turn on Voice, record “Fire!” and “Stop!” in your own voice, listen to them and start a series with the button.",
+   "expect": "Skan tavs ieraksts, un tas pats sēriju nesāk un neaptur. „Dzēst” atgriež ierīces balsi.",
+   "expectEn": "Your recording is heard and does not start or stop a series by itself. Delete brings the device voice back."
+  },
+  {
+   "id": "AP-158",
+   "m": "studio",
+   "at": [
+    "studio",
+    "vingrinajumi"
+   ],
+   "req": [
+    "07-13"
+   ],
+   "need": [
+    "P",
+    "L"
+   ],
+   "t": "Jaukts vingrinājums Studio",
+   "en": "Mixed exercise in Studio",
+   "todo": "Studio, „Scenāriji”, „Jaukts vingrinājums”: 1. daļa „Precizitāte” ar 5 šāvieniem, 2. daļa „Atrodi un trāpi”. Saglabā, izdrukā mērķus (lapām jābūt ar dažādiem numuriem), noliec abas kamerai priekšā un spied „Sākt”. Izšauj abas daļas. Tad redaktorā izvēlies „Pēc kārtas” un atkārto.",
+   "todoEn": "Studio, Scenarios, Mixed exercise: part 1 Precision with 5 shots, part 2 Find and hit. Save, print the targets (different numbers), put both in front of the camera and press Start. Shoot both parts. Then choose One after another in the editor and repeat.",
+   "expect": "Katrā logā ir sava lapa, norisē redzami punkti katrai daļai un kopā, par figūru dod izvēlētos punktus, nepareiza figūra ir kļūda. Rezultātā un „Mans progress” katrai daļai ir savs mērķis. Pēc kārtas programma pasaka, kura daļa ir tagad.",
+   "expectEn": "Each window has its own sheet, points are shown per part and in total, a shape gives the chosen points, a wrong shape is an error. The result and My progress show a target for each part. One after another: the app says which part is due now."
+  },
+  {
+   "id": "AP-159",
+   "m": "studio",
+   "at": [
+    "trenins"
+   ],
+   "req": [
+    "06-26"
+   ],
+   "need": [
+    "P"
+   ],
+   "t": "Vadības lapa un trāpījumu punkti lielajā skatā",
+   "en": "Control sheet and hit dots in the large view",
+   "todo": "Noliec kamerai priekšā mērķi un vadības lapu, tad attālini tos no kameras. Izšauj sēriju un skaties lielo kameras skatu.",
+   "todoEn": "Put a target and a control sheet in front of the camera, then move them further away. Shoot a series and look at the large camera view.",
+   "expect": "Arī lielajā skatā vadības lapa ir iekrāsota. Kodu cipari, „AUGŠA” un trāpījumu punkti samazinās līdz ar lapu un nenosedz to.",
+   "expectEn": "The control sheet is tinted in the large view too. The code numbers, “TOP” and the hit dots shrink with the sheet and do not cover it."
   }
  ],
  "branches": [
@@ -15238,26 +15670,26 @@
   },
   {
    "ref": "claude/project-thread-heaw0a",
-   "kind": "waiting",
+   "kind": "integrated",
    "commit": "705cd1a",
    "what": "Jauktie vingrinājumi Studio (07-13)",
-   "n": "viss ir wquo68; testa vidē ar 0.82.0",
+   "n": "iekļauts r9jpnf, testa vidē",
    "date": "2026-12-31"
   },
   {
    "ref": "claude/project-thread-avn2w8",
-   "kind": "waiting",
+   "kind": "integrated",
    "commit": "adeff2e",
    "what": "Balss apmācība un sava balss (K-21)",
-   "n": "viss ir wquo68; testa vidē ar 0.82.0",
+   "n": "iekļauts r9jpnf, testa vidē",
    "date": "2026-12-31"
   },
   {
    "ref": "claude/project-thread-umzq6v",
-   "kind": "waiting",
+   "kind": "integrated",
    "commit": "a0abbf8",
    "what": "Vadības lapa: pogas, lodziņš, divi trāpījumi, iekrāsojums",
-   "n": "viss ir wquo68; pēdējā daļa testa vidē ar 0.82.0",
+   "n": "iekļauts r9jpnf, testa vidē",
    "date": "2026-12-31"
   },
   {
@@ -15312,9 +15744,9 @@
   {
    "ref": "claude/project-thread-r9jpnf",
    "kind": "active",
-   "commit": "d1271b2",
+   "commit": "23d1d23",
    "date": "2026-12-31",
-   "what": "Vienotā testa versija: zarā 0.81.1 (notiek pārbaude un izvietošana), testa vidē 0.81.0 (ca97540)",
+   "what": "Vienotā testa versija 0.82.0: jaunākais kods un spēkā esošie dokumenti",
    "n": "visa gatavā funkcionalitāte vienuviet (konsolidācija 31.12.); jaunu darbu sāk no šejienes un atgriež šeit; push pārraksta testa vidi",
    "pr": "34 atvērts (melnraksts)"
   },
@@ -15788,7 +16220,7 @@
   }
  ],
  "integration": {
-  "status": "Gatava: visa gatavā funkcionalitāte ir vienā versijā 0.81.0 (zars r9jpnf, ca97540), un tā ir testa vidē; pārbaudes ar imitāciju",
+  "status": "Gatava: visa gatavā funkcionalitāte ir vienā versijā 0.82.0 (zars r9jpnf, 23d1d23), un tā ir testa vidē; pārbaudes ar imitāciju",
   "order": [
    "Izdarīts: dokumentācija, aprobācijas režīms un CONTROL iekļauti testa versijā; pilnās pārbaudes izturētas; izvietots testa vidē",
    "Tagad: tava praktiskā aprobācija testa vidē ar slēdzi «Aprobācija»",
@@ -15798,7 +16230,7 @@
   ],
   "blockers": [
    "Testa vide ir viena: katrs push zarā r9jpnf vai PR to pārraksta, tāpēc vajag Jāņa piekrišanu",
-   "0.50.0–0.81.0 pārbaudīts galvenokārt ar imitāciju; publicēšanai vajag praktisko aprobāciju",
+   "0.50.0–0.82.0 pārbaudīts galvenokārt ar imitāciju; publicēšanai vajag praktisko aprobāciju",
    "mwjxn4-03f konfliktē ar testa zaru 14 failos"
   ],
   "prs": [
@@ -15812,7 +16244,7 @@
    },
    {
     "n": 34,
-    "t": "Vienotā testa versija 0.81.0 (r9jpnf), melnraksts. Apvieno tikai pēc aprobācijas un Jāņa vārda"
+    "t": "Vienotā testa versija 0.82.0 (r9jpnf), melnraksts. Apvieno tikai pēc aprobācijas un Jāņa vārda"
    },
    {
     "n": 40,
