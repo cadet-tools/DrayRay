@@ -236,17 +236,18 @@ export function calibrationFromMarkers(markers, ids, layout) {
 }
 
 // Uzzīmē atrastos marķierus, koordinātes pārveidojot ar mapFn(normPoint)->{x,y}.
-// size: platums, pēc kura izvēlas līniju un ciparu lielumu.
+// size: platums, pēc kura izvēlas līniju un ciparu lielumu. Mazai lapai kadrā abi ir mazāki, lai cipari neaizsedz lapu.
 export function drawDetectedMarkers(ctx, markers, mapFn, size = ctx.canvas.width) {
   ctx.save();
-  ctx.lineWidth = Math.max(2, size / 500);
-  ctx.font = `bold ${Math.max(11, size / 40)}px ui-monospace, monospace`;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
 
   for (const marker of markers) {
     const pts = marker.corners.map((p) => mapFn(p));
     const c = mapFn(marker.center);
+    const fit = Math.min(size, 21 * Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y)), font = Math.max(fit < size ? 7 : 11, fit / 40);
+    ctx.lineWidth = Math.max(fit < size ? 1 : 2, fit / 500);
+    ctx.font = `bold ${font}px ui-monospace, monospace`;
     ctx.strokeStyle = '#ffb020';
     ctx.fillStyle = '#ffb020';
     ctx.beginPath();
@@ -255,9 +256,9 @@ export function drawDetectedMarkers(ctx, markers, mapFn, size = ctx.canvas.width
     ctx.stroke();
 
     ctx.beginPath();
-    ctx.arc(c.x, c.y, Math.max(3, size / 200), 0, Math.PI * 2);
+    ctx.arc(c.x, c.y, Math.max(fit < size ? 1.5 : 3, fit / 200), 0, Math.PI * 2);
     ctx.fill();
-    ctx.fillText(String(marker.id), c.x, c.y - 14);
+    ctx.fillText(String(marker.id), c.x, c.y - Math.min(14, font * 0.6));
   }
 
   ctx.restore();

@@ -151,6 +151,23 @@ const G = {
     ok('lodziņa izmēru maina ar stūra rokturi', wider > first + 40, `${first} -> ${wider}`);
     const stored = await p.evaluate(() => Object.values(localStorage).find((v) => v.includes('windowControl')) || '');
     ok('lodziņa vieta un izmērs saglabājas', new RegExp(`"w":${wider}\\b`).test(stored), stored.slice(0, 300));
+    // Lielajā skatā lapa ir iekrāsota tāpat kā lodziņā, un maza lapa kadrā nepazūd zem kodu cipariem.
+    const big = (k, rgb) => p.$eval('.shooter .view-target > canvas, .shooter canvas.view', (c, [k, [r, g, b]]) => {
+      const s = window.__sim, f = Math.min(c.width / 1280, c.height / 720), x0 = (c.width - 1280 * f) / 2, y0 = (c.height - 720 * f) / 2;
+      const q = s.pos[k], w = q.w * f, h = w * 297 / 210;
+      const d = c.getContext('2d').getImageData(x0 + q.x * f - w * 0.2, y0 + q.y * f - w * 0.2, w * 1.4, h + w * 0.4).data;
+      let n = 0;
+      for (let i = 0; i < d.length; i += 4) if (Math.abs(d[i] - r) + Math.abs(d[i + 1] - g) + Math.abs(d[i + 2] - b) < 12) n++;
+      return n / (w * h);
+    }, [k, rgb]);
+    const seen = [await big(1, [53, 196, 134]), await big(1, [255, 210, 31])];
+    ok('lielajā skatā vadības lapas pogas ir iekrāsotas', seen[0] > 0.03 && seen[1] > 0.03, seen);
+    const places = await p.evaluate(() => { const old = window.__sim.pos; window.__sim.pos = [{ x: 300, y: 60, w: 165 }, { x: 760, y: 60, w: 165 }]; return old; });
+    await p.waitForTimeout(3500);
+    const digits = [await big(0, [255, 176, 32]), await big(1, [255, 176, 32])];
+    ok('mazas lapas kodu cipari pielāgojas tās izmēram', digits.every((n) => n > 0.002 && n < 0.05), digits);
+    await p.evaluate((old) => { window.__sim.pos = old; }, places);
+    await p.waitForTimeout(3500);
     // Lodziņa krāsu daļa: vai redzams konkrētais tonis (zonu kontūras un kodi).
     const has = (rgb) => p.$eval('.shooter .control-inset canvas', (c, [r, g, b]) => {
       const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
