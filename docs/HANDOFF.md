@@ -47,6 +47,8 @@ Visi zari ir apvienoti: `zsey8e` (brīdinājumi, „Nav īstais mērķis”), `u
 
 **Pēc 0.81.1:** 0.81.2 ir gatava zarā `claude/project-thread-umzq6v` `84e1e62` (vadības lapa iekrāsota arī lielajā skatā; uzraksti un līnijas pielāgojas lapas izmēram; 06-26). Apvienot `wquo68` tikai pēc 0.81.1 izvietošanas; vajag pilno komplektu un jaunu Jāņa vārdu testa videi.
 
+Tāpat pēc 0.81.1: jauktie vingrinājumi Studio (0.82.0, 07-13), zars `claude/project-thread-heaw0a` `705cd1a`; ekrāni vēl jāapskata, pilnais komplekts nav laists ([apraksts](https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-heaw0a/docs/uzdevumi/15_jauktie_vingrinajumi.md)).
+
 **B-13 (roka nospiež vadības lapas pogas):** pēc Jāņa lēmuma poga nostrādā ar diviem trāpījumiem 3 s laikā (`controlSheet.js`, `AGAIN_MS`). Imitācijā viena rokas kustība pogu vairs nenospiež (0 no 288 tuvu kamerai, agrāk 11; pirksts 0 no 324); roku māj četras reizes pēc kārtas: 4 no 144; pirkstu uz pogas uzliek divreiz pēc kārtas: 34 no 324. Ar īstu kameru un lāzeru vēl jāpārbauda. Skaitu maina Iestatījumos, „Vadības lapas poga”: 2 (sākumā) vai 1 (`ui.controlHits`); mērījumi attiecas uz 2.
 
 ## Tveršanas un vadības lapu pavediens: nodošana 30.12.2026.
