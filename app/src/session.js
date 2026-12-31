@@ -302,7 +302,9 @@ export class Session {
     const count = (key) => list.filter((s) => s[key]).length;
     const bad = this.cameras.find((c) => c.error);
     if (bad) return [bad.retrying ? 'status.reconnecting' : bad.error, bad.retrying ? '' : 'bad'];
+    if (this.cameras.some((c) => c.frozen)) return ['cam.frozen', 'bad'];
     if (this.cameras.some((c) => c.dark)) return ['cam.black', 'bad'];
+    if (this.cameras.some((c) => c.covered)) return ['cam.covered', 'bad'];
     const problem = list.find((s) => s.targetProblem);
     if (problem) return [problem.targetProblem === 'moved' ? 'status.targetMoved' : 'status.targetLost', 'bad'];
     if (list.some((s) => s.wrongSheet && !s.isActive)) return ['sheet.need', 'bad'];
@@ -724,6 +726,7 @@ export class Session {
       if (cam.checkDark() && cam.dark && !this.isBusy) {
         cam.releaseExposure().then((done) => { if (done && !this._closed) this.setCameraExposure(this.settings.cameraExposure); });
       }
+      cam.checkView();
       const needsAruco = this.shooters.some((s) => s.mode === 'auto' && s.cameras.includes(cam));
       if (needsAruco) {
         const motion = cam.motionLevel || 0;
@@ -741,7 +744,7 @@ export class Session {
     if (this.control) for (const cam of this.cameras) this.control.update(cam);
 
     // Mērķis atrasts vai pazudis: statusu atjauno tikai tad, ja kāds stāvoklis mainījies.
-    const states = this.shooters.map((s) => s.state + s.mode + s.camera.dark + s.targetProblem + s.targetsFound).join() + opencvState();
+    const states = this.shooters.map((s) => s.state + s.mode + s.camera.dark + s.camera.covered + s.camera.frozen + s.targetProblem + s.targetsFound).join() + opencvState();
     if (states !== this._shownStates) { this._shownStates = states; this.refreshStatus(); }
   }
 }

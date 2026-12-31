@@ -318,7 +318,51 @@ textarea::placeholder{color:#8b9694}
 .zoom-row>div{display:flex;align-items:center;gap:8px}
 .zoom-row output{min-width:52px;text-align:center;font-variant-numeric:tabular-nums}
 .zoom-row input{width:24px;height:24px}
-.cam-retry{position:absolute;left:50%;top:62%;transform:translateX(-50%);white-space:nowrap}
+/* Paziņojums logā (flow/viewAlert.js): pa visu attēlu, kad kameras nav; .small ir josla apakšā. */
+.view-alert{position:absolute;inset:0;z-index:2;container-type:size;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#151c1e,var(--bg) 70%);pointer-events:none}
+.has-cams>.view-alert{bottom:38%}
+.va-card{display:grid;justify-items:center;gap:12px;width:min(440px,100%);max-height:100%;padding:12px 16px;text-align:center}
+.va-text{display:grid;gap:4px;min-width:0}
+.va-title{font:500 clamp(18px,5cqw,26px)/1.25 var(--display);letter-spacing:.04em;text-transform:uppercase;color:var(--ink)}
+.va-hint{font-size:15px;line-height:1.4;color:var(--muted)}
+.view-alert button{pointer-events:auto;white-space:nowrap}
+.va-art svg{display:block;width:min(260px,62cqw,70cqh);height:auto;overflow:visible;fill:none;stroke:var(--muted);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.va-cam rect,.va-screen rect,.va-plug rect,.va-lock rect{fill:var(--surface-2)}
+.va-cam circle{fill:var(--bg)}
+.va-cam .va-lens{fill:var(--line);stroke:none}
+.va-led{fill:var(--bad);stroke:none;animation:va-blink 1.2s ease-in-out infinite}
+.va-socket,.va-cross,.va-lock{stroke:var(--bad)}
+.va-plug{animation:va-plug 2.4s ease-in-out infinite}
+.va-rays{stroke:var(--warn);animation:va-rays 3.2s ease-in-out infinite}
+.va-cap{stroke:var(--bad);animation:va-cap 3.2s ease-in-out infinite}
+.va-cap circle{fill:#05070a}
+.va-frames{fill:var(--warn);stroke:none}
+.va-frames rect{animation:va-frame 2s linear infinite}
+.va-frames rect+rect{animation-delay:1s}
+.va-cross{stroke-width:5;animation:va-blink 1.2s ease-in-out infinite}
+.va-lock{transform-origin:174px 70px;animation:va-lock 2.4s ease-in-out infinite}
+@keyframes va-blink{50%{opacity:.25}}
+@keyframes va-plug{0%,100%{transform:none}45%,55%{transform:translateX(20px)}}
+@keyframes va-cap{0%,15%{transform:translateX(92px);opacity:0}45%,85%{transform:none;opacity:1}100%{transform:none;opacity:0}}
+@keyframes va-rays{0%,25%{opacity:1}42%,90%{opacity:0}100%{opacity:1}}
+@keyframes va-frame{0%{transform:none;opacity:0}20%{opacity:1}70%,100%{transform:translateX(16px);opacity:0}}
+@keyframes va-lock{0%,60%,100%{transform:none}66%,78%{transform:rotate(-7deg)}72%,84%{transform:rotate(7deg)}}
+.view-alert.small{--va:var(--bad);background:none;place-items:end center;padding:0 8px 40px}
+.view-alert.small.warn{--va:var(--warn)}
+.small>.va-card{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:4px 14px;width:auto;max-width:min(460px,100%);padding:10px 16px 10px 12px;border:1px solid var(--line-2);border-left:4px solid var(--va);border-radius:10px;background:rgba(10,13,14,.94);text-align:left}
+.small .va-title{font-size:18px;color:var(--va)}
+.small .va-hint{font-size:14px;color:var(--ink)}
+.small .cam-retry{grid-column:1/-1}
+.small .va-art svg{width:84px}
+.small [data-art=sheet] svg{width:40px;stroke-width:2}
+.va-paper{fill:var(--surface-2)}
+.va-code{fill:var(--va);stroke:none;animation:va-blink 1.1s ease-in-out infinite}
+.va-code.on{fill:var(--go);animation:none}
+.view-alert:not(.hidden)~.adjusting{display:none}
+/* Mazā logā svarīgākais ir virsraksts un poga. */
+@container (max-height:300px){.va-card{gap:6px}.va-art svg{width:min(170px,45cqh)}.va-hint{font-size:14px;line-height:1.3}}
+@container (max-height:170px){.view-alert:not(.small) .va-art{display:none}.small .va-hint{display:none}}
+@media (prefers-reduced-motion:reduce){.view-alert *{animation:none!important}.va-rays{opacity:0}}
 .light-hud{position:absolute;left:0;bottom:0;display:none;flex-wrap:wrap;gap:2px 10px;max-width:100%;padding:4px 10px;background:rgba(10,13,14,.82);font-size:13px}
 .light-hud.show{display:flex;z-index:1;pointer-events:none}
 .lh-peak,.lh-bg{color:var(--muted)}
