@@ -93,6 +93,17 @@ export function isFlat({ data, width, height }) {
 
 // Viena fiziska kamera. Vienu CameraController var koplietot vairāki šāvēji
 // (kad 1 kamera detektē vairākus mērķus).
+// Kodi, kas vienā kadrā redzami divās vietās: kamerai priekšā ir divas lapas ar vienu numuru.
+// Salīdzina nenogludinātos marķierus; tuvāk par vienu marķieri tas ir tas pats, atrasts divreiz.
+export function doubledIds(markers) {
+  const out = new Set();
+  markers.forEach((a, i) => markers.slice(i + 1).forEach((b) => {
+    const side = Math.max(...a.corners.map((c) => Math.hypot(c.x - a.center.x, c.y - a.center.y))) * 1.5;
+    if (a.id === b.id && Math.hypot(a.center.x - b.center.x, a.center.y - b.center.y) > side) out.add(a.id);
+  }));
+  return out;
+}
+
 export class CameraController {
   constructor(config) {
     this.config = config;
@@ -525,6 +536,7 @@ export class CameraController {
     this._reader = reader;
     const res = this._detect(reader);
     if (res.ready) {
+      this.doubled = doubledIds(res.markers);
       const motion = this._markerMotion(res.markers);
       this.motionLevel = this.motionLevel
         ? this.motionLevel * 0.55 + motion * 0.45

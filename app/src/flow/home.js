@@ -5,6 +5,11 @@ import { audio } from '../audio.js';
 import { EXERCISES, exercise } from '../exercises.js';
 import { readShotCount } from '../menu.js';
 import { h } from '../shell/dom.js';
+import { drill } from '../drills/catalog.js';
+import { sheetById } from '../targets/catalog.js';
+import { sheetsFor } from '../targets/fits.js';
+import { sheetImage } from '../targets/picture.js';
+import { sheetNames } from '../targets/sheetWatch.js';
 
 export const exerciseName = (ex, shots) => t(`ex.${ex.id}`, { n: shots });
 
@@ -41,9 +46,13 @@ export class Home {
     const n = ex.id === 'custom' ? this.state.shotCount : ex.shots;
     const head = h('span', { class: 'ex-icon' });
     head.innerHTML = icon(ex.icon);
-    const parts = [head,
+    // Kādu lapu vajag: attēls un nosaukums; brīvajam treniņam der jebkura.
+    const sheets = sheetsFor(ex.id), d = drill(ex.id), count = (d?.targets.count || 1) * (d?.duel ? 2 : 1);
+    const picture = sheets && h('img', { class: 'ex-sheet', src: sheetImage(sheetById(sheets[0])).src, alt: '' });
+    const parts = [h('span', { class: 'ex-top' }, head, picture),
       h('b', {}, ex.id === 'custom' ? t('ex.customTitle') : t(`ex.${ex.id}`, { n })),
-      h('span', { class: 'ex-about' }, t(`ex.${ex.id}About`, { n }))];
+      h('span', { class: 'ex-about' }, t(`ex.${ex.id}About`, { n })),
+      h('span', { class: 'ex-needs' }, sheets ? t('drill.sheetName', { name: `${count > 1 ? `${count} × ` : ''}${sheetNames(sheets)}` }) : t('sheet.any'))];
     let card;
     if (ex.id === 'custom') {
       const input = h('input', { type: 'number', min: 1, max: 100, inputmode: 'numeric', 'aria-label': t('common.otherCount'), placeholder: '1–100' });

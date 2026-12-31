@@ -4,6 +4,10 @@
 import { drill } from '../drills/catalog.js';
 import { SHEETS } from './catalog.js';
 
+// shooter.wrongSheet vērtība lapas id vietā, ja kamera redz divas lapas ar vienu numuru, un teksts pogām.
+export const SAME = 'same-number';
+export const sheetNeed = (wrong) => (wrong === SAME ? 'sheet.sameNeed' : 'sheet.need');
+
 const RINGS = SHEETS.filter((s) => s.scoring === 'rings').map((s) => s.id);
 
 // Lapu id saraksts, pirmā ir ieteicamā; null — der jebkura.

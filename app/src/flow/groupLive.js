@@ -46,6 +46,7 @@ export function watchGroup(getSession) {
       if (view.playing) { view.playing = false; view.svg.setShots([]); shooter._setHighlight(-1); view.n = -1; }
       if (!live) { view.n = -1; continue; }
       view.svg.setBanner(shooter.countLabel === 'fire' ? t('phase.fire') : '');
+      view.svg.classList.toggle('tinted', !!shooter.tintSheet);
       if (view.marks !== shooter.marks) { view.marks = shooter.marks; view.svg.setMarks(shooter.marks.filter((m) => !m.target || m.target === shooter.targetIndex + 1)); }
       if (view.n !== shooter.shots.length) { view.n = shooter.shots.length; view.svg.setShots(shooter.shots); }
     }

@@ -38,7 +38,7 @@ export function targetSvg(config, label, sheet = null) {
     const k = unit / config.markerSpanXmm;
     const art = node('g', { transform: `translate(${cx - 105 * k} ${cy - 148.5 * k}) scale(${k})` });
     art.innerHTML = artMarkup(sheet);
-    svg.append(node('rect', { x: 0, y: -30, width: 1000, height: 1060, fill: '#c0c0c0' }), art, zones);
+    svg.append(node('rect', { x: 0, y: -30, width: 1000, height: 1060, fill: '#c0c0c0' }), art, node('rect', { x: 0, y: -30, width: 1000, height: 1060, class: 'dt-tint' }), zones);
   } else {
     svg.append(node('rect', { x: 0, y: 0, width: 1000, height: 1000, class: 'dt-paper' }),
       node('circle', { cx, cy, r: R(7), class: 'dt-black' }));
