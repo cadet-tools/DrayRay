@@ -1,10 +1,10 @@
 // Aprobācijas režīms testa vides būvē (P16–P25): īstā programma, īstais serveris, imitēts GitHub un imitēta kamera.
-// node aprobacijas-rezims.cjs <ports> [gaita|bezsaiste|kludas|skati|publiska|logi]
+// node aprobacijas-rezims.cjs <ports> [gaita|bezsaiste|kludas|skati|publiska|logi|komentari]
 const { chromium } = require('playwright-core');
 const { spawn, spawnSync, execFileSync } = require('child_process');
 const fs = require('fs'), os = require('os'), path = require('path');
 const { ctx, launch, start } = require('./lib.cjs');
-const root = path.join(__dirname, '../..'), names = ['gaita', 'bezsaiste', 'kludas', 'skati', 'publiska', 'logi'];
+const root = path.join(__dirname, '../..'), names = ['gaita', 'bezsaiste', 'kludas', 'skati', 'publiska', 'logi', 'komentari'];
 const only = process.argv[3] ? process.argv[3].split(',') : names, port = Number(process.argv[2] || 8111) + 400 + names.indexOf(only[0]);
 const site = `http://127.0.0.1:${port}`, dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ap-'));
 let fails = 0;
@@ -150,6 +150,23 @@ const TESTS = {
     const [n] = await Promise.all([p.context().waitForEvent('page'), p.click('.ap-note [data-act=app]')]); await n.waitForSelector('.ap-sw', { state: 'attached' });
     await p.waitForFunction(() => !/DRYRAY logs nav atvērts/.test(document.body.textContent)); await on(n, true); ok(true, 'panelis atver programmu un savienojas no jauna');
     ok(!p.bad.length, 'bez kļūdām ' + p.bad.join('; '));
+  },
+  // Komentārs bez vērtējuma: nosūtās pats, soli neapstiprina un ir redzams citā ierīcē.
+  async komentari(b) {
+    const p = await enter(await page(b)), id = await stepId(p);
+    await p.fill('#apComment', 'Ceļvedī par daudz teksta');
+    await until(async () => (await doc())?.notes?.[id]?.text === 'Ceļvedī par daudz teksta', 'komentārs bez vērtējuma nosūtīts pats');
+    ok(!(await doc()).checks?.[id] && await p.locator('.ap-state').first().textContent() === 'Nav pārbaudīts', 'komentārs vien soli neapstiprina');
+    await p.click('[data-act=next]'); const two = await stepId(p); await p.fill('#apComment', 'Otrs'); await p.click('[data-act=prev]');
+    await until(async () => (await doc()).notes[two]?.text === 'Otrs', 'pārejot uz citu soli, nosūta uzreiz');
+    await p.click('[data-act=report]'); await p.fill('#apWhat', 'Iesākts ziņojums'); await p.close({ runBeforeUnload: false });
+    await until(async () => (await doc()).notes.zinojums?.text === 'Iesākts ziņojums', 'aizverot logu, iesāktais ziņojums nosūtīts');
+    const q = await enter(await page(b)); 
+    while (await stepId(q) !== id) await q.click('[data-act=next]');
+    ok(await q.locator('#apComment').inputValue() === 'Ceļvedī par daudz teksta', 'citā ierīcē komentārs ir redzams');
+    await rate(q, 'ok'); await saved(q); const d = await doc();
+    ok(d.checks[id].comment === 'Ceļvedī par daudz teksta' && !d.notes[id].text, 'ar vērtējumu komentārs nonāk rezultātā un nedublējas');
+    ok(!p.bad.length && !q.bad.length, 'bez kļūdām ' + p.bad.concat(q.bad).join('; '));
   },
   // P22: nekas nepazūd, neizliekas par saglabātu, nedublējas un nepārraksta jaunāku.
   async bezsaiste(b) {

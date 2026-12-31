@@ -2,6 +2,10 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
+## Aprobācijas panelis, 31.12.2026. (uzbūvēts zarā, vēl nav izvietots; CONTROL 1.6.1)
+
+- Komentārs pie soļa un iesākts problēmas ziņojums saglabājas pats arī bez vērtējuma, ir redzams citā ierīcē un CONTROL sadaļā „Tavi komentāri”. Soli tas neapstiprina.
+
 ## Testa vide, 30.12.2026. (programmas versija nemainās)
 
 - Testa vides augšējā joslā slēdzis „Aprobācija”: atsevišķā pārlūka logā atveras panelis ar soļiem, rezultātu, komentāriem, attēliem, problēmu ziņošanu un progresu. Programma un publiskā vide nav mainīta. Apraksts: [aprobācijas režīms](docs/makets/aprobacijas-rezims/README.md).

@@ -32,7 +32,7 @@ Procenti = apstiprinātie / (visi − neattiecināmie). Kopš audita: 106 → 12
 ## Privātā glabātuve un tiesības (P22, P24)
 
 - Lasīt un rakstīt testa vides panelī un rakstīt CONTROL drīkst tikai ar īpašnieka frāzi (`APROBACIJA_PHRASE`), kas nav testa vides frāze; sīkdatne ir `HttpOnly`, 30 dienas, 10 kļūdaini mēģinājumi aptur uz 10 minūtēm. GitHub atslēga ir tikai serverī.
-- `aprobacija/<versija>.json`: `checks` (īpašnieka rezultāts, komentārs, attēli, `history`), `tech` (programmas konstatētais), `sessions` (vieta, ierīce, notikumu skaits). `aprobacija/defekti.json`: `DF-001…`; tas pats automātiskais defekts palielina `count`, nevis dublējas.
+- `aprobacija/<versija>.json`: `checks` (īpašnieka rezultāts, komentārs, attēli, `history`), `tech` (programmas konstatētais), `sessions` (vieta, ierīce, notikumu skaits), `notes` (komentārs bez vērtējuma un iesākts ziņojums; saglabājas pats, rezultātu nemaina; no CONTROL 1.6.1). `aprobacija/defekti.json`: `DF-001…`; tas pats automātiskais defekts palielina `count`, nevis dublējas.
 - Rakstot novecojušu stāvokli, serveris atbild 409 un īpašnieks izvēlas; abi ieraksti paliek vēsturē. Atkārtotu sūtījumu atpazīst pēc `op`.
 - Izstrādātājs, novēršot defektu `DF-…`, privātajā repozitorijā nomaina `st` uz `fixed`; apstiprina īpašnieks.
 
@@ -47,7 +47,7 @@ Zemāk ir 30.12. pārņemšanas pārbaudes ieraksts (P07–P11); skaitļi augš�
 | Grupēšana pa moduļiem | nav; punktus grupē pa testa versijām | moduļu dalījums ([plāns pa moduļiem](APROBACIJAS_PLANS.md)) |
 | Nepārbaudīto saraksts | daļēji: skaits katrai versijai | viens kopējs saraksts, filtrs pēc rezultāta |
 | Saite ar versiju | ir | – |
-| Komentāri | ir (līdz 4000 zīmēm) | – |
+| Komentāri | ir (līdz 4000 zīmēm); arī bez vērtējuma (labojums zarā `claude/project-thread-fyarxz`, vēl nav izvietots) | – |
 | Ekrānuzņēmumi | ir (6 vienā saglabāšanā, ar atzīmēšanu attēlā) | – |
 | Saite ar defektu | daļēji: versijas `bugs` saraksts | saite no konkrēta punkta |
 | Atkārtota pārbaude | ir rezultāts „Jāpārbauda atkārtoti”; redz agrāko versiju rezultātu | automātiska atzīmēšana, kad iespēja mainīta |

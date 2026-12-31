@@ -13,7 +13,7 @@ const known = 'aprobacija.ierice', dev = device();
 const script = (src) => new Promise((ok, no) => document.head.append(Object.assign(document.createElement('script'), { src, onload: ok, onerror: no })));
 
 // Paneļa stāvoklis šajā ierīcē. Tas paliek pēc pārlādes, izslēgšanas un pārlūka aizvēršanas.
-const ui = { view: 'order', step: '', at: '', drafts: {}, report: null, more: false };
+const ui = { view: 'order', step: '', at: '', drafts: {}, sent: {}, report: null, more: false };
 let data = null, P = null, ver = '', commit = '', section = 'sakums', busy = '', note = null, fresh = null, session = null, unsent = 0, savedAt = 0;
 const live = {};      // solis → ko programma konstatēja šajā reizē
 const problems = {};  // automātiski konstatētās kļūdas: paraksts → skaits
@@ -93,14 +93,31 @@ function saveSession(end = false) {
   for (const p of Object.values(problems)) if (p.n > p.sent) report(p);
   if (!unsent && !end) return;
   unsent = 0; savedAt = Date.now();
-  return store.add('session', { ver, session: sessionBody(end), tech: techBody() });
+  return store.add('session', { ver, session: sessionBody(end), tech: techBody(), notes: remarks() });
+}
+// Uzrakstītais bez vērtējuma arī nonāk serverī: komentāri pie soļiem un iesākts problēmas ziņojums.
+function remarks() {
+  const now = Object.fromEntries(Object.entries(ui.drafts).filter(([k]) => k.startsWith(`${ver}|`)).map(([k, d]) => [k, d.comment.trim()]));
+  now[`${ver}|zinojums`] = ui.report && !ui.report.done ? [ui.report.title, ui.report.note].map((x) => x.trim()).filter(Boolean).join('\n') : '';
+  const list = Object.entries(now).filter(([k, x]) => (ui.sent[k] || '') !== x).map(([k, x]) => { ui.sent[k] = x; return { id: k.split('|')[1], text: x }; });
+  if (list.length) keepUi();
+  return list;
+}
+let typing;
+function keepRemarks(ms = 0) {
+  clearTimeout(typing);
+  typing = setTimeout(() => {
+    if (!on || !session || !ver || !store.state.owner) return;
+    const notes = remarks();
+    if (notes.length) store.add('session', { ver, session: sessionBody(), tech: techBody(), notes });
+  }, ms);
 }
 
 // ---------- Soļu secība ----------
 const here = () => P.steps.filter((s) => s.at.includes(section)).concat(P.steps.filter((s) => s.at.includes('*') && !s.at.includes(section)));
 const hereOnly = () => P.steps.filter((s) => s.at.includes(section));
 const listOf = () => (ui.from === 'here' ? hereOnly() : P.steps);
-function go(id) { ui.step = id; ui.at = new Date().toISOString(); ui.view = 'step'; ui.more = false; note = note?.keep ? note : null; aim(); unsent++; keepUi(); render(); $('.ap-step', panel)?.scrollTo(0, 0); }
+function go(id) { ui.step = id; ui.at = new Date().toISOString(); ui.view = 'step'; ui.more = false; note = note?.keep ? note : null; aim(); unsent++; keepUi(); keepRemarks(); render(); $('.ap-step', panel)?.scrollTo(0, 0); }
 function nextOf(id) {
   const list = listOf(), i = list.findIndex((s) => s.id === id);
   return [...list.slice(i + 1), ...list.slice(0, Math.max(i, 0))].find((s) => Soli.todo(s));
@@ -108,7 +125,8 @@ function nextOf(id) {
 
 // ---------- Saglabāšana ----------
 const key = () => `${ver}|${ui.step}`;
-const draft = () => ui.drafts[key()] ??= { comment: '', images: [] };
+const remark = () => store.state.docs[ver]?.notes?.[ui.step]?.text || '';
+const draft = () => ui.drafts[key()] ??= { comment: remark(), images: [] };
 function rate(result) {
   const s = current(), d = draft();
   if (result === 'fail' && !d.comment.trim() && !d.images.length) { note = { text: t('commentNeed'), bad: true }; render(); $('#apComment')?.focus(); return; }
@@ -120,7 +138,8 @@ function rate(result) {
   const same = s.defects.filter((b) => b.group !== 'closed');
   if (result === 'fail' && !same.length) store.add('bug', { bug: { title: s.t, note: d.comment.trim(), kind: 'step', ver, check: s.id, req: s.req.join(' '), section, dev, blocks: false, images: [], op: store.uid() } });
   for (const b of same) if (result === 'fail' && b.from !== 'register' && b.at && b.group === 'fixed') store.add('bugState', { id: b.id, st: 'again', base: b.at });
-  delete ui.drafts[key()];
+  delete ui.drafts[key()]; delete ui.sent[key()];
+  if (store.state.docs[ver]?.notes) delete store.state.docs[ver].notes[s.id];
   compute();
   note = null;
   if (n) go(n.id); else { note = { text: t('allDone'), keep: true }; ui.view = ui.from === 'here' ? 'here' : 'step'; keepUi(); render(); }
@@ -174,7 +193,7 @@ const GROUP = { open: 'b.open', fixed: 'b.fixed', again: 'b.again', closed: 'b.c
 function stepView() {
   const s = current();
   if (!s) return `<div class="ap-step"><p>${t('noStep')}</p></div>`;
-  const x = text(s), m = P.modules.find((o) => o.id === s.m), pos = m.steps.indexOf(m.steps.find((o) => o.id === s.id)) + 1, d = ui.drafts[key()] || { comment: '', images: [] };
+  const x = text(s), m = P.modules.find((o) => o.id === s.m), pos = m.steps.indexOf(m.steps.find((o) => o.id === s.id)) + 1, d = ui.drafts[key()] || { comment: remark(), images: [] };
   const saved = store.view().docs[ver]?.checks?.[s.id], target = s.at.find((a) => a !== '*');
   const past = s.records.slice().reverse();
   return `<div class="ap-module"><label><span class="sr-only">${t('module')}</span><select id="apModule">${P.modules.map((o) => `<option value="${o.id}"${o.id === m.id ? ' selected' : ''}>${esc(en() ? o.en : o.t)} · ${o.ok}/${o.total}</option>`).join('')}</select></label>${meter(m.ok, m.total, t('module'))}</div>
@@ -187,6 +206,7 @@ function stepView() {
    ${s.defects.length ? `<h3>${t('defects')}</h3><ul class="ap-plain">${s.defects.map((b) => `<li>${esc(b.id)} · ${esc(b.title)} <small>${t(GROUP[b.group])}${b.fixedIn ? ` · ${esc(b.fixedIn)}` : ''}</small></li>`).join('')}</ul>` : ''}
    ${past.length ? `<details><summary>${t('history', past.length)}</summary><ul class="ap-plain">${past.map((r) => `<li>${t(`st.${r.result}`)} · ${esc(r.ver)}${r.at ? ` · ${esc(when(r.at))}` : ''}${r.comment ? `<br>${esc(r.comment)}` : ''}${r.from === 'chat' ? ` <small>${t('fromChat')}${r.archive ? ` · ${esc(r.archive.versija || '')}` : ''}</small>` : ''}${r.images.length ? pics([], r.images, r.ver) : ''}</li>`).join('')}</ul></details>` : ''}
    <label class="ap-field"><span>${t('comment')}</span><textarea id="apComment" rows="2" maxlength="4000" placeholder="${t('commentHint')}">${esc(d.comment)}</textarea></label>
+   <p class="ap-meta">${t(d.images.length ? 'commentAutoPic' : 'commentAuto')}</p>
    ${saved?.comment && !d.comment ? `<p class="ap-meta">${esc(when(saved.at))}: ${esc(saved.comment)}</p>` : ''}
    ${pics(d.images)}${attach()}
    ${btn('report', t('report'), 'ap-report')}
@@ -296,7 +316,7 @@ async function shut() {
 }
 async function entered() {
   localStorage.setItem(known, '1');
-  await store.pull(); compute(); place0(); store.send(); render(); plan(LIVE);
+  await store.pull(); compute(); place0(); store.send(); render(); keepRemarks(); plan(LIVE);
 }
 // Turpina tur, kur apstājās: šajā ierīcē vai jaunākā sesijā citā ierīcē.
 function place0() {
@@ -350,7 +370,7 @@ document.addEventListener('click', async (e) => {
 document.addEventListener('input', (e) => {
   const v = e.target.value;
   if (e.target.id === 'apComment') draft().comment = v; else if (e.target.id === 'apWhat') ui.report.title = v; else if (e.target.id === 'apNote') ui.report.note = v; else if (e.target.id === 'apBlocks') ui.report.blocks = e.target.checked; else return;
-  keepUi();
+  keepUi(); keepRemarks(2500);
 });
 document.addEventListener('change', (e) => {
   if (e.target.id === 'apModule') actions.module({ dataset: { id: e.target.value } });
@@ -367,13 +387,13 @@ document.addEventListener('submit', async (e) => {
 });
 addEventListener('visibilitychange', () => {
   if (on) setPanelis({ visible: !document.hidden });
-  if (document.hidden) { if (on && unsent) saveSession(); } else { sync(); version(); }
+  if (document.hidden) { keepRemarks(); if (on && unsent) saveSession(); } else { sync(); version(); }
 });
 // Logu aizver ar pārlūka krustiņu: tas ir pārtraukums. Vieta un iesāktais paliek; sesijas beigas nosūta pēdējā brīdī.
 addEventListener('pagehide', () => {
   if (!on) return;
   setPanelis({ on: false, rect: { x: screenX, y: screenY, w: outerWidth, h: outerHeight } });
-  if (session && store.state.owner && ver) store.last({ ver, session: sessionBody(true), tech: techBody() });
+  if (session && store.state.owner && ver) store.last({ ver, session: sessionBody(true), tech: techBody(), notes: remarks() });
 });
 addEventListener('pageshow', (e) => { if (e.persisted) begin(); });
 addEventListener('storage', (e) => { if (own(e.key)) sync(); else if (on) count('stored'); });

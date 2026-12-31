@@ -267,6 +267,7 @@ function soliView() {
   const rows = (list, name) => list.map((m) => `<tr><td>${esc(name(m))}<br><small>${[m.fail && `nedarbojas ${m.fail}`, m.again && `jāpārbauda atkārtoti ${m.again}`, m.later && `atlikti ${m.later}`, m.blocked && `bloķēti ${m.blocked}`].filter(Boolean).join(' · ')}</small></td><td style="width:30%">${line(m.ok, m.total)}</td><td class="n">${m.ok}/${m.total}</td></tr>`).join('');
   const notes = p.steps.flatMap((s) => s.records.filter((x) => x.from === 'panel' && x.comment).map((x) => ({ s, x }))).sort((a, b) => b.x.at.localeCompare(a.x.at));
   const open = p.steps.filter((s) => ['none', 'again'].includes(s.state));
+  const loose = p.versions.flatMap((v) => v.notes.map((n) => ({ ver: v.ver, ...n }))).sort((a, b) => b.at.localeCompare(a.at));
   const sessions = p.versions.flatMap((v) => v.sessions.map((s) => ({ v: v.ver, ...s }))).sort((a, b) => b.last.localeCompare(a.last));
   const old = saved.archive;
   $('soli').innerHTML = `<div class="box"><h3>Aprobācijas progress, versija ${esc(p.ver)}</h3>
@@ -276,7 +277,7 @@ function soliView() {
    ${fold('s-phase', `Prasības pa posmiem (${p.phases.length})`, `<table>${rows(p.phases, (m) => `${m.k} · ${m.t}`)}</table>`)}
    ${fold('s-ver', 'Pa versijām', `<table>${p.versions.map((v) => `<tr><td>${esc(v.ver)}</td><td>pārbaudāmi ${v.listed}</td><td>ieraksti ${v.records}</td><td>darbojas ${v.ok}</td><td>nedarbojas ${v.fail}</td></tr>`).join('')}</table>`)}
    ${fold('s-open', `Vēl jāpārbauda (${open.length})`, `<ul>${open.map((s) => `<li>${esc(s.id)} · ${esc(s.t)}${s.state === 'again' ? ' <small>(atkārtoti)</small>' : ''}</li>`).join('')}</ul>`)}
-   ${fold('s-notes', `Tavi komentāri (${notes.length})`, `<ul>${notes.map(({ s, x }) => `<li>${esc(s.id)} · ${esc(x.ver)} · ${when(x.at)} · ${RESULT[x.result]}<br>${esc(x.comment)}</li>`).join('')}</ul>`)}
+   ${fold('s-notes', `Tavi komentāri (${notes.length + loose.length})`, `<ul>${loose.map((n) => `<li>${esc(n.id === 'zinojums' ? 'Iesākts ziņojums' : n.id)} · ${esc(n.ver)} · ${when(n.at)} · vērtējuma vēl nav<br>${esc(n.text)}</li>`).join('')}${notes.map(({ s, x }) => `<li>${esc(s.id)} · ${esc(x.ver)} · ${when(x.at)} · ${RESULT[x.result]}<br>${esc(x.comment)}</li>`).join('')}</ul>`)}
    ${fold('s-ses', `Aprobācijas sesijas (${sessions.length})`, `<ul>${sessions.map((s) => `<li>${esc(s.v)} · ${when(s.start)} līdz ${when(s.last)} · ${esc(s.dev)} · apstājās pie ${esc(s.step)}${s.end ? '' : ' · nav pabeigta'}</li>`).join('')}</ul>`)}
    ${old ? fold('s-old', `Agrākie apstiprinājumi no sarunām (${old.prasibas.length} prasības, ${old.soli.length} soļi)`, `<p><small>Pierādījumu failu nav. Tās pašas prasības un soļi augšā ieskaitīti vienreiz.</small></p><ul>${[...old.prasibas, ...old.soli].map((x) => `<li>${esc(x.id)} · ${esc(x.kas)} · ${when(x.datums)} · ${esc(x.versija || 'versija nav zināma')}${x.citats ? `<br>«${esc(x.citats)}»` : ''}<br><small>${esc([x.tverums, x.avots, x.pieradijumi].filter(Boolean).join(' · '))}</small></li>`).join('')}</ul>`) : ''}</div>`;
 }

@@ -58,6 +58,16 @@ function session(doc, s, at) {
     const events = Object.fromEntries(Object.entries(s.events ?? {}).filter(([k, n]) => keyOk(k) && Number.isFinite(n)).slice(0, 20));
     doc.sessions[s.id] = { start: old.start ?? at, last: at, step: text(s.step, 60), dev: text(s.dev, 80), events, end: s.end ? at : '' };
 }
+// Komentārs, kam vērtējuma vēl nav: saglabājas pats, lai uzrakstītais nepaliek tikai ierīcē. Rezultātu tas nemaina.
+function remarks(doc, list, by, at) {
+    for (const n of Array.isArray(list) ? list.slice(0, 50) : []) {
+        if (!keyOk(n.id)) continue;
+        const { history = [], ...old } = doc.notes?.[n.id] ?? {}, now = text(n.text, MAX_TEXT);
+        if ((old.text ?? '') === now) continue;
+        // Turpinot rakstīt tajā pašā sesijā, starpposmus nekrāj; citas sesijas tekstu un izdzēsto patur vēsturē.
+        (doc.notes ??= {})[n.id] = { text: now, by: text(by, 60), at, history: old.text && (old.by !== by || !now) ? [...history, old] : history };
+    }
+}
 // Ko programma konstatēja pati. Tas nekad nav īpašnieka rezultāts un `checks` nemaina.
 function technical(doc, list, at) {
     for (const t of Array.isArray(list) ? list.slice(0, 50) : []) if (keyOk(t.id) && TECH.includes(t.state)) (doc.tech ??= {})[t.id] = { state: t.state, note: text(t.note), at };
@@ -80,8 +90,8 @@ async function save(env, body) {
     const { ver, check, done, note } = body;
     if (!isVer(ver)) return json({ error: 'bad' }, 400);
     const at = new Date().toISOString();
-    if (!check && done === undefined && (body.session || body.tech)) {
-        return json(await change(env, ver, `Aprobācija ${ver}: sesija`, (doc) => { session(doc, body.session, at); technical(doc, body.tech, at); }));
+    if (!check && done === undefined && (body.session || body.tech || body.notes)) {
+        return json(await change(env, ver, `Aprobācija ${ver}: sesija`, (doc) => { session(doc, body.session, at); technical(doc, body.tech, at); remarks(doc, body.notes, body.session?.id, at); }));
     }
     if (!check) {
         const decision = body.decision ?? '';
@@ -110,6 +120,8 @@ async function save(env, body) {
         const { history = [], ...old } = doc.checks[id] ?? {};
         doc.checks[id] = { result: check.result, comment, title, images: [...(old.images ?? []).filter((f) => !remove.includes(f)), ...files], at, ...(op && { op }),
             history: old.at ? [...history, old] : history };
+        // Komentārs ir vērtējumā; atsevišķi to vairs nerāda.
+        remarks(doc, [{ id, text: '' }], body.session?.id, at);
     }));
 }
 
