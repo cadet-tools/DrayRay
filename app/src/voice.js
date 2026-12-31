@@ -1,17 +1,20 @@
-// Balss komandas (K-10): programma izsauc komandas ar ierīces teksta runu. Pēc izvēles, sākumā izslēgtas.
+// Balss komandas (K-10): programma izsauc komandas ar lietotāja paša ierakstu (listen/own.js) vai, ja tā nav, ar ierīces teksta runu. Pēc izvēles, sākumā izslēgtas.
 // Starta un beigu signāls paliek pīkstiens: runa kavējas, tāpēc ar to laiku nemēra un pie starta to apklusina.
 // Pats izvēlas tikai ierīcē esošu balsi. Tiešsaistes balsi var izvēlēties lietotājs; tai nosūta tikai šīs komandas, nekad vārdus vai rezultātus.
 import { getLang, onLang, put, putRaw, textTable } from './i18n.js';
 import { h } from './shell/dom.js';
+import { clipBuffer, hasClip } from './listen/clips.js';
 
 const KEYS = { ready: 'voice.ready', stop: 'voice.stop', pause: 'voice.pause', fire: 'voice.fire', done: 'voice.done' };
+const KEY_LIST = Object.keys(KEYS);
 const LANGS = ['lv', 'en'];
 const synth = () => window.speechSynthesis;
 const langOf = (v) => String(v.lang || '').slice(0, 2).toLowerCase();
 
-let lastSpoke = -Infinity;
+let lastSpoke = -Infinity, playing = null;
 // Vai programma pati runā vai ir runājusi pēdējās ms.
-export const spokeWithin = (ms) => !!synth()?.speaking || performance.now() - lastSpoke < ms;
+export const spokeWithin = (ms) => !!playing || !!synth()?.speaking || performance.now() - lastSpoke < ms;
+
 
 let on = false, chosen = '', store = () => {};
 const views = [];
@@ -28,10 +31,29 @@ export function voiceNow() {
   return (chosen && all.find((v) => v.voiceURI === chosen)) || all.find((v) => v.localService && langOf(v) === getLang()) || null;
 }
 
-export function quiet() { try { synth()?.cancel(); } catch (_) { /* pārlūks bez runas */ } }
+export function quiet() {
+  if (playing) { const p = playing; playing = null; lastSpoke = performance.now(); try { p.stop(); } catch (_) { /* jau beidzies */ } }
+  try { synth()?.cancel(); } catch (_) { /* pārlūks bez runas */ }
+}
 
-export function speak(command, volume = 1) {
+// Paša ieraksts skan caur programmas skaņas izeju (out), tāpēc skaļums ir kā signāliem.
+function playClip(command, out) {
+  if (!out?.ctx || !hasClip(command)) return false;
+  try {
+    quiet();
+    const source = out.ctx.createBufferSource();
+    source.buffer = clipBuffer(out.ctx, command);
+    source.connect(out.master);
+    source.onended = () => { if (playing === source) { playing = null; lastSpoke = performance.now(); } };
+    source.start();
+    playing = source; lastSpoke = performance.now();
+    return true;
+  } catch (_) { playing = null; return false; }
+}
+
+export function speak(command, volume = 1, out = null) {
   if (!on || !KEYS[command]) return false;
+  if (playClip(command, out)) return true;
   const voice = voiceNow();
   if (!voice) return false;
   try {
@@ -47,12 +69,11 @@ export function speak(command, volume = 1) {
   } catch (_) { return false; }
 }
 
-function update() {
+export function updateVoice() {
   const all = voices(), now = voiceNow();
   for (const v of views) {
     put(v.label, on ? 'voice.on' : 'voice.off');
     v.toggle.setAttribute('aria-pressed', String(on));
-    v.toggle.disabled = !synth();
     v.more.classList.toggle('hidden', !on);
     const auto = h('option', { value: '' });
     put(auto, 'voice.auto');
@@ -63,8 +84,8 @@ function update() {
       return o;
     }));
     v.select.value = all.some((x) => x.voiceURI === chosen) ? chosen : '';
-    v.test.disabled = !now;
-    const missing = !synth() ? 'voice.unsupported' : on && !now ? 'voice.none' : '';
+    v.test.disabled = !now && !hasClip('ready');
+    const missing = KEY_LIST.every(hasClip) ? '' : !synth() ? 'voice.unsupported' : on && !now ? 'voice.none' : '';
     put(v.status, missing || 'voice.hint');
     v.status.classList.toggle('warn', !!missing);
   }
@@ -82,13 +103,13 @@ export function initVoice({ saved, save, click, say }) {
     put(pick, 'voice.pick');
     put(test, 'voice.test');
     const more = h('div', { class: 'voice-more hidden' }, pick, select, test);
-    toggle.addEventListener('click', () => { click(); on = !on; if (!on) quiet(); store('voice', on); update(); });
-    select.addEventListener('change', () => { chosen = select.value; store('voiceName', chosen); update(); });
+    toggle.addEventListener('click', () => { click(); on = !on; if (!on) quiet(); store('voice', on); updateVoice(); });
+    select.addEventListener('change', () => { chosen = select.value; store('voiceName', chosen); updateVoice(); });
     test.addEventListener('click', () => say('ready'));
     box.append(toggle, more, status);
     views.push({ label, toggle, more, select, test, status });
   }
-  synth()?.addEventListener?.('voiceschanged', update);
-  onLang(update);
-  update();
+  synth()?.addEventListener?.('voiceschanged', updateVoice);
+  onLang(updateVoice);
+  updateVoice();
 }

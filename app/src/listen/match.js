@@ -11,7 +11,7 @@ const GAP = 5;            // tik klusu kadru runā ir vieta, kur meklēt vārda 
 const PAD = 10;           // kadri pirms sākuma: klusais „s” un „u”
 const RANGE = 6;          // ap 26 dB zem skaļākās vietas; klusāko neņem vērā
 const KEEP = 8;           // tik dziļi paraugu glabā
-const LIMIT = { fire: 0.25, stop: 0.27 }; // izmērīts ar 100 runātāju ierakstiem (docs/DRYRAY_ARCHITECTURE.md)
+const LIMIT = { fire: 0.27, stop: 0.29 }; // izmērīts ar 100 runātāju ierakstiem (docs/DRYRAY_ARCHITECTURE.md)
 const FLOOR = 0.0015;     // zem šī skaļuma vārdu nemeklē
 
 const mel = (f) => 2595 * Math.log10(1 + f / 700), hz = (m) => 700 * (10 ** (m / 2595) - 1);
@@ -137,7 +137,7 @@ export function recognise(sample, words, limit = limits(words), parts = []) {
   };
   const d = near(sample), word = d.fire < d.stop ? 'fire' : 'stop', other = word === 'fire' ? 'stop' : 'fire';
   if (d[word] <= limit[word] && d[word] < 0.9 * d[other]) return { word, d };
-  for (const part of parts) { const p = near(part); if (p.stop <= 0.9 * limit.stop && p.stop < 0.8 * p.fire) return { word: 'stop', d: p }; }
+  for (const part of parts) { const p = near(part); if (p.stop <= (limit.part ?? limit.stop) && p.stop < 0.85 * p.fire) return { word: 'stop', d: p }; }
   return { word: null, d };
 }
 
@@ -152,6 +152,7 @@ export class Ear {
     this.word = null;
     this.loud = this.quietFor = 0;
     this.level = 0;
+    this.threshold = FLOOR; // skaļums, no kura sākas vārds
     this.noise = null;     // fona joslas, kad neviens nerunā
   }
 
@@ -166,7 +167,8 @@ export class Ear {
 
   _frame(f) {
     this.level = f.rms;
-    const on = f.rms > Math.max(FLOOR, this.floor * START);
+    this.threshold = Math.max(FLOOR, this.floor * START);
+    const on = f.rms > this.threshold;
     // Fons: strauji uz leju, lēni uz augšu; garā troksnī paceļas arī vārda laikā.
     this.floor += (f.rms - this.floor) * (f.rms < this.floor ? 0.2 : this.word && this.word.length < MAX_WORD ? 0.0005 : 0.01);
     this.loud = on ? this.loud + 1 : 0;
