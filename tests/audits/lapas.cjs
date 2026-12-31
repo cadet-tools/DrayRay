@@ -181,13 +181,20 @@ const G = {
     ok('pārgaismota lapa lodziņā kļūst sarkana', lit > calm * 2 && lit > 0.2, `${calm} -> ${lit}`);
     await p.evaluate(() => { window.__sim.lamp = null; });
     await p.waitForTimeout(3500);
-    const press = (mx, my) => p.evaluate(([x, y]) => window.__sim.shot(1, x, y, 200), [mx, my]);
+    // Poga nostrādā ar diviem trāpījumiem pēc kārtas.
+    const press = (mx, my) => p.evaluate(async ([x, y]) => { for (let i = 0; i < 2; i++) { await window.__sim.shot(1, x, y, 200); await new Promise((r) => setTimeout(r, 250)); } }, [mx, my]);
     const counts = () => p.evaluate(() => { // cipari, ko starts parāda dalībnieka logā
       window.__phases = [];
       clearInterval(window.__phaseTimer);
       window.__phaseTimer = setInterval(() => { const x = document.querySelector('.phase').textContent; if (window.__phases.at(-1) !== x) window.__phases.push(x); }, 50);
     });
     await counts();
+    await p.evaluate(() => { document.querySelector('#toasts').replaceChildren(); return window.__sim.shot(1, 62, 150, 200); });
+    await p.waitForFunction(() => /vēlreiz/.test(document.querySelector('#toasts').textContent), null, { timeout: 3000 });
+    ok('pēc pirmā trāpījuma prasa otru un neko nesāk', !(await busy()));
+    await p.screenshot({ path: `${__dirname}/shots/vadibas-vel-1.png` });
+    await p.waitForTimeout(3600);
+    ok('bez otrā trāpījuma nekas nenotiek', !(await busy()));
     await press(62, 150);
     await phase('Šauj');
     ok('šāviens pa „SĀKT” sāk sēriju', true);
@@ -245,7 +252,7 @@ const G = {
     const shown = await q.$$eval('.shooter', (all) => all.map((e) => e.querySelector('.control-inset:not(.hidden)') !== null));
     ok('2. dalībnieka lapas lodziņš tikai viņa logā', !shown[0] && shown[1], shown);
     ok('2. lapas uzraksts nosauc dalībnieku', await q.$eval('.shooter:nth-child(2) .control-inset b', (e) => e.textContent) === 'Lapa 2 · Dalībnieks 2');
-    await q.evaluate(() => window.__sim.shot(2, 62, 150, 200));
+    await q.evaluate(async () => { for (let i = 0; i < 2; i++) { await window.__sim.shot(2, 62, 150, 200); await new Promise((r) => setTimeout(r, 250)); } });
     await q.waitForFunction(() => document.querySelectorAll('.shooter .phase')[1].textContent.startsWith('Šauj'), null, { timeout: 15000 });
     ok('2. dalībnieka lapa sāk tikai viņa sēriju', (await phases())[0].startsWith('Gatavs'), await phases());
     noErrors(q);
@@ -293,7 +300,7 @@ const G = {
       return { out, ms };
     };
     const byButton = await steps(() => d.click('#drillStart'));
-    const bySheetDrill = await steps(() => d.evaluate(() => { window.__sim.shot(1, 62, 150, 200); }));
+    const bySheetDrill = await steps(() => d.evaluate(async () => { await window.__sim.shot(1, 62, 150, 200); await new Promise((r) => setTimeout(r, 250)); await window.__sim.shot(1, 62, 150, 200); }));
     ok('viens dalībnieks: der jebkura vadības lapa', await d.$eval('.control-inset b', (e) => e.textContent) === 'Lapa 3 · Visi');
     ok('vingrinājumu ar pogu sāk ar atskaiti', byButton.out === 'count>go' && byButton.ms > 2800, byButton);
     ok('vingrinājumu no vadības lapas sāk ar to pašu atskaiti', bySheetDrill.out === byButton.out && bySheetDrill.ms > 2800, bySheetDrill);

@@ -5,7 +5,7 @@ import { TARGET_CONFIG } from './config.js';
 import { applyHomography, invert3x3, targetHomographyFromCorners } from './homography.js';
 import { calibrationFromMarkers, drawDetectedMarkers, opencvState, markerModelCorners } from './aruco-opencv.js';
 import { drawDetectionMask } from './laser.js';
-import { CONTROL_ZONES } from './control/controlSheet.js';
+import { AGAIN_MS, CONTROL_ZONES } from './control/controlSheet.js';
 import { HitEngine } from './engine/hitEngine.js';
 import { AroundEngine } from './engine/aroundEngine.js';
 import { ExtraTarget, PERSON_TARGETS } from './engine/extraTarget.js';
@@ -2349,13 +2349,16 @@ export class Shooter {
       const kind = z.id === 'clear' ? 'clear' : state;
       const pressed = sheet.pressed?.zone === z.id && now - sheet.pressed.t < 700;
       // Sērijas laikā notīrīt nevar: laukums paliek dzeltens, bet blāvāks.
-      return { z, kind, pressed, alpha: kind === 'clear' && state === 'stop' && !pressed ? 0.45 : 1 };
+      // Pirmais trāpījums ir, gaida otro: laukuma aizpildījums sarūk līdz ar atlikušo laiku.
+      const again = sheet.again?.zone === z.id && !(kind === 'wait' || (kind === 'clear' && state === 'stop')) ? sheet.again.left / AGAIN_MS : 0;
+      return { z, kind, pressed, again, alpha: kind === 'clear' && state === 'stop' && !pressed ? 0.45 : 1 };
     });
-    for (const { z, kind, pressed, alpha } of zones) {
+    for (const { z, kind, pressed, again, alpha } of zones) {
       ctx.globalAlpha = alpha;
       quad(z.x, z.y, z.w, z.h);
       ctx.fillStyle = ZONE_COLORS[kind] + (pressed ? 'b0' : '28');
       ctx.fill();
+      if (again) { quad(z.x, z.y + z.h * (1 - 0.8 * again), z.w, z.h * 0.8 * again); ctx.fillStyle = ZONE_COLORS[kind] + '90'; ctx.fill(); }
     }
     ctx.globalAlpha = 1;
     // Tā pati sarkanā maska, kas mērķim, tikai ar vadības lapas slieksni: te lāzeru tobrīd var neuztvert.
@@ -2371,7 +2374,7 @@ export class Shooter {
     // Pogas nosaukums ir pilnā krāsā, lai sarkano „APTURĒT” nesajauktu ar sarkano masku.
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    for (const { z, kind, alpha } of zones) {
+    for (const { z, kind, again, alpha } of zones) {
       ctx.globalAlpha = alpha;
       ctx.fillStyle = ctx.strokeStyle = ZONE_COLORS[kind];
       quad(z.x, z.y, z.w, z.h * 0.2);
@@ -2386,6 +2389,15 @@ export class Shooter {
       ctx.font = `700 ${size}px Inter, sans-serif`;
       ctx.fillStyle = '#050a0c';
       ctx.fillText(text, p.x, p.y);
+      if (!again) continue;
+      const more = t('control.zoneAgain'), c = at(z.x + z.w / 2, z.y + z.h * 0.6);
+      ctx.font = `800 ${24 * k}px Inter, sans-serif`;
+      ctx.font = `800 ${Math.min(24 * k, 24 * k * Math.hypot(a.x - b.x, a.y - b.y) * 0.9 / ctx.measureText(more).width)}px Inter, sans-serif`;
+      ctx.lineWidth = 5 * k;
+      ctx.strokeStyle = '#050a0c';
+      ctx.strokeText(more, c.x, c.y);
+      ctx.fillStyle = '#fff';
+      ctx.fillText(more, c.x, c.y);
     }
     ctx.restore();
     if (!this.settings.showGuides) return;

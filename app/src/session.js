@@ -72,7 +72,7 @@ export class Session {
     this.shooters = [];
     this.frameCount = 0;
     this.stopAnnounced = false;
-    this.control = setup.onControl ? new ControlWatch((camera) => typedSettings(this.settings, () => camera.profile), { onAction: setup.onControl, onFound: () => toast('control.found', 'ok') }) : null;
+    this.control = setup.onControl ? new ControlWatch((camera) => typedSettings(this.settings, () => camera.profile), { onAction: setup.onControl, onFirst: setup.onControlFirst, onFound: () => toast('control.found', 'ok') }) : null;
     this.groupCountdownToken = 0;
     this._running = false;
     this._closed = false;

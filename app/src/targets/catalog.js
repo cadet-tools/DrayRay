@@ -138,7 +138,8 @@ const shapeZones = () => SHAPES.map((s, i) => {
 // ---------- Vadības lapa ----------
 const control = (t) => svgRect(22, 70, 80, 166, '#a6a6a6', `rx="4" ${line('#1f1f1f', 1)}`) + svgRect(108, 70, 80, 166, '#a6a6a6', `rx="4" ${line('#1f1f1f', 1)}`)
   + svgText(62, 138, 13, '#0d0d0d', t({ lv: 'SĀKT', en: 'START' })) + svgText(62, 168, 13, '#0d0d0d', t({ lv: 'APTURĒT', en: 'STOP' }))
-  + svgText(148, 153, 12, '#0d0d0d', t({ lv: 'NOTĪRĪT', en: 'CLEAR' }));
+  + svgText(148, 153, 12, '#0d0d0d', t({ lv: 'NOTĪRĪT', en: 'CLEAR' }))
+  + [62, 148].map((x) => svgText(x, 222, 9, '#0d0d0d', t({ lv: 'TRĀPI 2×', en: 'HIT 2×' }))).join('');
 
 export const SHEETS = [
   { id: 'rings', scoring: 'rings', name: text('Gredzenu mērķis', 'Ring target'), about: text('Precizitāte: 10 gredzeni. Noklusējuma mērķis.', 'Precision: 10 rings. The default target.'), art: rings, zones: [] },
@@ -157,7 +158,7 @@ export const SHEETS = [
     zones: DOTS.map(([x, y], i) => circle(`dot-${i + 1}`, x, y, 20, { score: 1, label: `${i + 1}`, number: i + 1 })) },
   { id: 'sectors', scoring: 'zones', name: text('Sektoru mērķis', 'Sector board'), about: text('20 sektori ar dubulto un trīskāršo joslu.', '20 sectors with double and triple bands.'), art: board, zones: boardZones() },
   { id: 'shapes', scoring: 'zones', name: text('Figūras un cipari', 'Shapes and numbers'), about: text('Meklē un trāpi: figūra, tonis, cipars.', 'Find and hit: shape, shade, number.'), art: shapes, zones: shapeZones() },
-  { id: 'control', scoring: 'control', name: text('Vadības lapa', 'Control sheet'), about: text('Ar lāzeru sāk, aptur un notīra treniņu.', 'Start, stop and clear the training with the laser.'), art: control,
+  { id: 'control', scoring: 'control', name: text('Vadības lapa', 'Control sheet'), about: text('Ar lāzeru sāk, aptur un notīra treniņu. Pogā jātrāpa divas reizes.', 'Start, stop and clear the training with the laser. Hit a panel twice.'), art: control,
     zones: [rect('start-stop', 22, 70, 80, 166, {}), rect('clear', 108, 70, 80, 166, {})] }
 ];
 

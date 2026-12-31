@@ -27,6 +27,7 @@ Brīdinājumu kartītes parādās tikai savā situācijā un tajā attēlā, uz 
 - Nepareizai lapai ir animēta kartīte „Nav īstais mērķis” un atsevišķs lodziņš: „Atrasts” ar dzīvu kameras attēlu un „Vajag” ar vingrinājuma lapu. Kartītē ir poga „Drukāt vajadzīgo lapu”. Šaurā joslā rakstītā paziņojuma vairs nav.
 - Uz nepareizas lapas mērķa krāsojumu, „AUGŠA” un figūras vairs nezīmē: ap to ir tikai sarkani stūri. Ja nepareizajai lapai aizsedz stūrus, tā paliek nepareiza, līdz kamera redz veselu derīgu lapu (agrāk pēc brīža rādīja „Gatavs” un figūras).
 - Pirms sērijas kamerai jāredz vismaz trīs no četriem stūra kodiem. Ja divi ir aizsegti, kartīte saka „Mērķis ir aizsegts” un sākt nevar. Sērijas laikā kā līdz šim pietiek ar diviem, lai roka sēriju neaptur.
+- Vadības lapas poga nostrādā, kad lāzers tajā trāpa divas reizes 3 sekunžu laikā, lai roka lapas priekšā to nenospiestu (B-13). Pēc pirmā trāpījuma lodziņā ir „VĒL 1×”, paziņojums un skaņa. Der divi īsi uzplaiksnījumi, divreiz iedegts lāzers vai degošs lāzers, ko aizved prom un atgriež. Uz jaunām lapām rakstīts „TRĀPI 2×”; jau izdrukātās der arī turpmāk.
 - Vadības lapa der visos vingrinājumos. Vingrinājumā vai tad, ja šauj viens, der jebkura vadības lapa, arī ar cita dalībnieka numuru; agrāk tādas lapas lodziņu nerādīja un brīvajā treniņā un sērijās to nepieņēma.
 - Ja vingrinājumu sākt nevar (nav mērķa vai lapa ir nepareiza), vadības lapa pasaka iemeslu un poga lodziņā ir pelēka. Agrāk tā rakstīja „sākt”, bet nekas nesākās.
 - Vadības lapas lodziņu var aizvilkt līdz visām loga malām, arī līdz pašai augšai.

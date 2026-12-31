@@ -86,6 +86,13 @@ export class AudioEngine {
     this._tone({ freq: 880, type: 'sine', dur: 0.04, gain: 0.1, when: 0.01 });
   }
 
+  // Vadības lapa: pirmais trāpījums uztverts, vajag otru. Divi augoši toņi, lai nesajauktu ar atskaiti.
+  first() {
+    this.resume();
+    this._tone({ freq: 620, type: 'triangle', dur: 0.1, gain: 0.3 });
+    this._tone({ freq: 930, type: 'triangle', dur: 0.14, gain: 0.3, when: 0.12 });
+  }
+
   // Reālistiskāks šāviens: zems "thump" + augšējais "crack".
   shot() {
     this.resume();

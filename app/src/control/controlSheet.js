@@ -11,6 +11,7 @@ import { controlSet } from '../targets/codes.js';
 import { CONTROL_SHEETS, controlScope, applies } from './scope.js';
 
 export const PAUSE_MS = 2500;  // pēc darbības tik ilgi nākamo neizpilda
+export const AGAIN_MS = 3000;  // poga nostrādā ar diviem trāpījumiem; tik ilgi pēc pirmā gaida otro (roka vai atspīdums parasti trāpa vienreiz)
 const MOVE_LIMIT = 0.03;       // lielāka nobīde (daļa no lapas platuma): lapa vai kamera kustas
 const KEEP_MS = 3000;          // tik ilgi vietu atceras, ja kodus īsi aizsedz (lāzera punkts, roka)
 const PAD = 0.06;              // rezerve ap lapu (daļa no lapas platuma)
@@ -31,10 +32,11 @@ const sheetWidth = (Hinv) => {
 };
 
 export class ControlWatch {
-  // onAction(zona, k): 'start-stop' | 'clear' no lapas k. onFound(): lapa ieraudzīta pirmo reizi.
+  // onAction(zona, k): 'start-stop' | 'clear' no lapas k, pēc otrā trāpījuma tajā pašā pogā. onFirst(zona, k): pirmais trāpījums.
+  // onFound(): lapa ieraudzīta pirmo reizi.
   // settingsFor(camera): uztveršanas iestatījumi šīs kameras veidam.
-  constructor(settingsFor, { onAction, onFound }) {
-    Object.assign(this, { settingsFor, onAction, onFound, found: false });
+  constructor(settingsFor, { onAction, onFirst, onFound }) {
+    Object.assign(this, { settingsFor, onAction, onFirst, onFound, found: false });
     this.lastAction = new Map();
     this.cameras = new Map();
   }
@@ -43,12 +45,12 @@ export class ControlWatch {
   // Bez dalībnieka: visas lapas. Ar dalībnieku: tikai tās, kas darbojas uz viņu; viņa paša lapa pirmā.
   areas(camera, participant, now) { return this.sheets(camera, participant, now).map((s) => s.area); }
 
-  // Tas pats ar lapas numuru, vietu kadrā (Hinv) pēdējo nospiesto pogu, savu slieksni (deltaMin) un vai lapu tobrīd nelasa (blind): lodziņa zīmējumam.
+  // Tas pats ar lapas numuru, vietu kadrā (Hinv), pēdējo nospiesto pogu, pogu, kas gaida otro trāpījumu (again: { zone, left ms }), savu slieksni (deltaMin) un vai lapu tobrīd nelasa (blind): lodziņa zīmējumam.
   sheets(camera, participant, now = performance.now()) {
     const sheets = [...(this.cameras.get(camera) || [])]
       .filter(([k, s]) => s.area && now - s.seen <= KEEP_MS && (!participant || applies(k, participant)));
     if (participant) sheets.sort(([a], [b]) => (controlScope(a) === 'all') - (controlScope(b) === 'all'));
-    return sheets.map(([k, s]) => ({ k, area: s.area, Hinv: s.place, pressed: s.pressed, deltaMin: s.engine.deltaMin(), blind: !!s.blind || !s.Hinv }));
+    return sheets.map(([k, s]) => ({ k, area: s.area, Hinv: s.place, pressed: s.pressed, again: s.again && now - s.again.t < AGAIN_MS ? { zone: s.again.zone, left: AGAIN_MS - (now - s.again.t) } : null, deltaMin: s.engine.deltaMin(), blind: !!s.blind || !s.Hinv }));
   }
 
   update(camera, now = performance.now()) {
@@ -62,7 +64,7 @@ export class ControlWatch {
     if (!cal) {
       if (!state?.Hinv) return;
       // Lapa nav redzama ilgāk: aizmirst vietu un fonu, lai tur nekas netiktu ieskaitīts.
-      if (now - state.seen > KEEP_MS) { state.Hinv = null; return; }
+      if (now - state.seen > KEEP_MS) { state.Hinv = state.again = null; return; }
       // Kādu kodu brīdi nenolasa (maza lapa, roka, lāzers): turpina zināmajā vietā, ja pārējie kodi to apstiprina.
       if (usable && this._holds(camera, k, state)) this._watch(camera, k, state, now); else state.blind = true;
       return;
@@ -87,7 +89,7 @@ export class ControlWatch {
       state.engine.reset();
       state.engine.resetBackground();
       state.engine.holdFrom(now);
-      state.dot = null;
+      state.dot = state.again = null;
       state.engine.observe(this._frame(camera), this._geometry(state));
       return;
     }
@@ -124,18 +126,32 @@ export class ControlWatch {
     }
     const p = (at.cells || 0) <= DOT_CELLS && toTarget(geometry, at.x, at.y);
     const zone = p ? controlZone(p.x, p.y) : null;
-    // used: šis punkts pogu jau nospiedis vai iededzies pauzē pēc iepriekšējās darbības.
-    const fresh = !state.dot;
-    const dot = state.dot ||= { since: now, zone, zoneSince: now, used: now - (this.lastAction.get(k) ?? -1e9) < PAUSE_MS };
+    // used: šis punkts jau ieskaitīts; nākamais trāpījums ir tad, kad tas nodzisis vai izgājis no pogas un atgriezies.
+    const fresh = !state.dot, paused = now - (this.lastAction.get(k) ?? -1e9) < PAUSE_MS;
+    const dot = state.dot ||= { since: now, zone, zoneSince: now, used: paused && zone };
     dot.last = now;
     if (zone !== dot.zone) { dot.zone = zone; dot.zoneSince = now; }
-    if (zone && !dot.used && (fresh || now - dot.zoneSince >= DWELL_MS)) {
-      dot.used = true;
+    if (dot.used && zone !== dot.used && now - dot.zoneSince >= RELEASE_MS) dot.used = null;
+    if (zone && !dot.used && !paused && (fresh || now - dot.zoneSince >= DWELL_MS)) {
+      dot.used = zone;
+      this._hit(state, k, zone, now);
+      return;
+    }
+    // Otro trāpījumu gaida no brīža, kad pirmais punkts nodzisis vai izgājis no pogas.
+    if (state.again && zone === state.again.zone) state.again.t = now;
+    if (now - dot.since >= STUCK_MS) { dot.since = now; engine.captureBackground(frame, geometry, true); }
+  }
+
+  // Pirmais trāpījums pogā to tikai sagatavo, otrs tajā pašā pogā izpilda. Citā pogā skaitīšana sākas no jauna.
+  _hit(state, k, zone, now) {
+    state.pressed = { zone, t: now };
+    if (state.again?.zone === zone && now - state.again.t < AGAIN_MS) {
+      state.again = null;
       this.lastAction.set(k, now);
-      state.pressed = { zone, t: now };
       this.onAction(zone, k);
       return;
     }
-    if (now - dot.since >= STUCK_MS) { dot.since = now; engine.captureBackground(frame, geometry, true); }
+    state.again = { zone, t: now };
+    this.onFirst?.(zone, k);
   }
 }

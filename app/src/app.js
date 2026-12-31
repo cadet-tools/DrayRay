@@ -490,6 +490,7 @@ async function launch(isSolo, friends = 0, task = null, assign = null) {
     controlShared: () => controlShared(current),
     controlState: (sheet) => controlState(current, sheet),
     onControl: (zone, sheet) => { if (session === current) controlAction(zone, sheet); },
+    onControlFirst: (zone, sheet) => { if (session === current) controlFirst(zone, sheet); },
     onFinish(shooter) {
       if (task) return; // vingrinājuma rezultātu saglabā drills/view.js
       // Pabeigta sērija pozīcijā, kurā dalībnieks šauj.
@@ -582,7 +583,16 @@ function controlState(s, sheet) {
   return s.setup.solo && !el('soloSafe').checked ? 'wait' : 'start';
 }
 
-// Šāviens pa vadības lapu: tas pats, ko dara pogas, ar tiem pašiem priekšnoteikumiem.
+// Pirmais trāpījums pogā: pasaka, ka vajag otru; ja darbību tagad nevar izpildīt, uzreiz pasaka iemeslu.
+function controlFirst(zone, sheet = 0) {
+  const s = session, state = controlState(s, sheet);
+  if (zone === 'clear' && state === 'stop') { toast('control.busy', 'warn'); return; }
+  if (zone !== 'clear' && state === 'wait') { controlAction(zone, sheet); return; }
+  audio.first();
+  toast(zone === 'clear' ? 'control.againClear' : state === 'stop' ? 'control.againStop' : 'control.againStart', 'ok');
+}
+
+// Divi trāpījumi vadības lapas pogā: tas pats, ko dara pogas, ar tiem pašiem priekšnoteikumiem.
 function controlAction(zone, sheet = 0) {
   const s = session;
   if (!s?.shooters.length) return;
