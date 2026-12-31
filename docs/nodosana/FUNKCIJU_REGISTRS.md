@@ -1,6 +1,6 @@
 # Funkcionalitātes un prasību reģistrs
 
-Ģenerēts ar [registri.py](registri.py) no CONTROL datiem (`progress/data.json`, 2026-12-30T23:57:44Z) un [CHANGELOG](../../CHANGELOG.md). Identifikatori ir tie paši, kas CONTROL panelī. Jāņa sākotnējie formulējumi un papildinājumu vēsture: [prasību reģistrs](../DRYRAY_PLANS.md#jāņa-prasību-reģistrs) un [uzdevumi](../uzdevumi/).
+Ģenerēts ar [registri.py](registri.py) no CONTROL datiem (`progress/data.json`, 2026-12-31T00:29:31Z) un [CHANGELOG](../../CHANGELOG.md). Identifikatori ir tie paši, kas CONTROL panelī. Jāņa sākotnējie formulējumi un papildinājumu vēsture: [prasību reģistrs](../DRYRAY_PLANS.md#jāņa-prasību-reģistrs) un [uzdevumi](../uzdevumi/).
 
 Kolonnas: U uzbūvēts, A automātiski pārbaudīts (imitācija), T testa vidē, Ap Jāņa praktiski apstiprināts, P publicēts.
 
@@ -32,7 +32,7 @@ Kolonnas: U uzbūvēts, A automātiski pārbaudīts (imitācija), T testa vidē,
 | 02-03 | Jauna kājene, informācija par rīku, privātuma politika | publicēts | – | main | jā | jā | jā | – | jā | – | – |
 | 02-04 | Codex dizaina audits un sakārtošana (0.46.x) | publicēts | 0.46.0 | main | jā | jā | jā | – | jā | B-03 | – |
 | 02-05 | Pilna šāviena cikla animācija (ceļš līdz šāvienam) | plānots | – | – | – | – | – | – | – | – | – |
-| 02-06 | Šāvienu animācija un analīze vadītāja grupas skatā | plānots | – | – | – | – | – | – | – | – | – |
+| 02-06 | Šāvienu animācija un analīze vadītāja grupas skatā | publicēts | 0.43.0 | main | jā | jā | jā | – | jā | – | Jau bija izdarīts: atskaņošana 0.21.3, „Analizēt” 0.43.0, publicēts; uzskaitē bija palicis „plānots”. Praktiski nav aprobēts |
 
 ## CF. Testa un publiskā vide
 
@@ -90,7 +90,7 @@ Kolonnas: U uzbūvēts, A automātiski pārbaudīts (imitācija), T testa vidē,
 | 04-02 | Sēriju vēsture ierīcē, grafiki, analīze, grupas, CSV eksports, bez limita (0.22.0–0.24.1) | publicēts | 0.22.0 | main | jā | jā | jā | – | jā | – | – |
 | 04-03 | Google pieslēgšanās klients tavā kontā | plānots | – | – | – | – | – | – | – | – | Tu izveidosi pēc visām pašreizējām izmaiņām, kad būs gatavs |
 | 04-04 | Pieslēgšanās ar Google un sinhronizācija ar Drive | plānots | – | – | – | – | – | – | – | – | – |
-| 04-05 | Progresa līkne, datu lejupielāde un dzēšana | plānots | – | – | – | – | – | – | – | – | – |
+| 04-05 | Progresa līkne, datu lejupielāde un dzēšana | uzbūvēts | 0.75.0 | r9jpnf | jā | jā | – | – | – | – | Līkne ar rekordu un nedēļas pēc kārtas; datu lejupielāde un dzēšana jau bija. Zarā, gaida tavu atļauju testa videi |
 | 04-06 | Vēsturi saglabāt Google kontā (arī dalībniekam) | plānots | – | – | – | – | – | – | – | – | – |
 
 ## 05. Vingrinājumi, dueļi, mērķi, projektors
@@ -264,6 +264,10 @@ Katrs CHANGELOG ieraksts ar identifikatoru, no pirmās versijas. Ietver arī lab
 
 | ID | Versija | Ieraksts |
 |---|---|---|
+| V0.75.0-01 | 0.75.0 | „Mans progress”: viena vingrinājuma progresa līkne ar rekordu un pēdējo rezultātu. Punktu vingrinājumiem punkti, grupēšanai izkliede milimetros, „Ātrums” un „Uz signālu” laiks sekundēs. Vingrinājumu izvēlas filtrā; bez izvēles rāda pēdējo, kuram ir vismaz divas sērijas. |
+| V0.75.0-02 | 0.75.0 | Augšā sērijas un šāvieni šonedēļ un nedēļas pēc kārtas, kurās trenēts. |
+| V0.75.0-03 | 0.75.0 | Līknē ir tikai paša sērijas, ne dueļi un kopējie treniņi. Vingrinājumiem, kuru iznākums nav viens skaitlis, līknes nav, un to pasaka. |
+| V0.75.0-04 | 0.75.0 | Rēķina no jau saglabātajām sērijām; jaunus datus neglabā un nesūta. |
 | V30.12.2026-01 | 30.12.2026 | Testa vides augšējā joslā slēdzis „Aprobācija”: atsevišķā pārlūka logā atveras panelis ar soļiem, rezultātu, komentāriem, attēliem, problēmu ziņošanu un progresu. Programma un publiskā vide nav mainīta. Apraksts: [aprobācijas režīms](../../docs/makets/aprobacijas-rezims/README.md). |
 | V0.74.0-01 | 0.74.0 | Ceļvedis pārbūvēts, lai darbotos interaktīvi: gredzens ap īsto pogu un maza kartīte, kas programmu neaizsedz; pogas spiež pats lietotājs, un ceļvedis iet līdzi. Slaidu logs ir aizstāts. |
 | V0.74.0-02 | 0.74.0 | 13 scenāriji visās 7 tēmās ar „Vadi mani” (telefonā bez vadītāja scenārijiem), lauks „Ko gribi izdarīt?”, „?” poga augšējā joslā, progress un iesāktais solis saglabājas šajā pārlūkā. |

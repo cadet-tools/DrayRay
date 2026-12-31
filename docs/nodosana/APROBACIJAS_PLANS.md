@@ -23,7 +23,7 @@ Punkta ID ir `APR-` + prasības ID. Komentārs, pierādījumi un datums tukši, 
 | APR-02-03 | Jauna kājene, informācija par rīku, privātuma politika | Lietotāja ceļš, DRYRAY nosaukums, drošība | – | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | – | – |
 | APR-02-04 | Codex dizaina audits un sakārtošana (0.46.x) | Lietotāja ceļš, DRYRAY nosaukums, drošība | 0.46.0 | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | B-03 | – |
 | APR-02-05 | Pilna šāviena cikla animācija (ceļš līdz šāvienam) | Lietotāja ceļš, DRYRAY nosaukums, drošība | vēl nav uzbūvēts | dators un telefons, Chrome un Safari | – | Nav pārbaudīts | – | – | – |
-| APR-02-06 | Šāvienu animācija un analīze vadītāja grupas skatā | Lietotāja ceļš, DRYRAY nosaukums, drošība | vēl nav uzbūvēts | dators un telefons, Chrome un Safari | – | Nav pārbaudīts | – | – | – |
+| APR-02-06 | Šāvienu animācija un analīze vadītāja grupas skatā | Lietotāja ceļš, DRYRAY nosaukums, drošība | 0.43.0 | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | – | – |
 | APR-CF-01 | Cloudflare testa vide ar frāzi un publiskā vide (0.20.2) | Testa un publiskā vide | 0.20.2 | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | – | – |
 | APR-CF-02 | Ātrais ceļš sīkiem labojumiem testa vidē | Testa un publiskā vide | – | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | – | – |
 | APR-CF-03 | Publiskā vide darbojas pa īstam, ar īstu kameru (nevis demonstrācija) | Testa un publiskā vide | 0.49.3 | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | – | – |
@@ -60,7 +60,7 @@ Punkta ID ir `APR-` + prasības ID. Komentārs, pierādījumi un datums tukši, 
 | APR-04-02 | Sēriju vēsture ierīcē, grafiki, analīze, grupas, CSV eksports, bez limita (0.22.0–0.24.1) | Google konts un sinhronizācija | 0.22.0 | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | – | – |
 | APR-04-03 | Google pieslēgšanās klients tavā kontā | Google konts un sinhronizācija | vēl nav uzbūvēts | dators un telefons, Chrome un Safari | – | Nav pārbaudīts | – | – | – |
 | APR-04-04 | Pieslēgšanās ar Google un sinhronizācija ar Drive | Google konts un sinhronizācija | vēl nav uzbūvēts | dators un telefons, Chrome un Safari | – | Nav pārbaudīts | – | – | – |
-| APR-04-05 | Progresa līkne, datu lejupielāde un dzēšana | Google konts un sinhronizācija | vēl nav uzbūvēts | dators un telefons, Chrome un Safari | – | Nav pārbaudīts | – | – | – |
+| APR-04-05 | Progresa līkne, datu lejupielāde un dzēšana | Google konts un sinhronizācija | 0.75.0 | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | – | – |
 | APR-04-06 | Vēsturi saglabāt Google kontā (arī dalībniekam) | Google konts un sinhronizācija | vēl nav uzbūvēts | dators un telefons, Chrome un Safari | – | Nav pārbaudīts | – | – | – |
 | APR-05-01 | Individuālie veidi un seši dueļi | Vingrinājumi, dueļi, mērķi, projektors | 0.57.0 | dators, web kamera (Logi C270), sarkans lāzers | jā | Nav pārbaudīts | – | – | – |
 | APR-05-02 | Taktiskie vingrinājumi ar laiku un signālu | Vingrinājumi, dueļi, mērķi, projektors | 0.57.0 | dators, web kamera (Logi C270), sarkans lāzers | jā | Nav pārbaudīts | – | – | – |

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T23:57:44Z",
+ "updated": "2026-12-31T00:29:31Z",
  "versions": {
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
@@ -357,19 +357,30 @@
      ]
     },
     {
-     "s": "todo",
+     "s": "pub",
      "t": "Šāvienu animācija un analīze vadītāja grupas skatā",
      "d": "12-23",
      "id": "02-06",
-     "st": "planned",
-     "facts": {},
+     "st": "pub",
+     "facts": {
+      "built": true,
+      "auto": true,
+      "test": true,
+      "pub": true
+     },
      "agent": "Claude",
      "history": [
       [
        "2026-12-28T14:40:44Z",
        "planned"
+      ],
+      [
+       "2026-12-31T00:29:31Z",
+       "pub"
       ]
-     ]
+     ],
+     "ver": "0.43.0",
+     "n": "Jau bija izdarīts: atskaņošana 0.21.3, „Analizēt” 0.43.0, publicēts; uzskaitē bija palicis „plānots”. Praktiski nav aprobēts"
     }
    ],
    "link": "https://github.com/cadet-tools/drayray/blob/claude/project-thread-r9jpnf/docs/uzdevumi/02_lietotaja_cels.md"
@@ -1180,19 +1191,28 @@
      ]
     },
     {
-     "s": "todo",
+     "s": "built",
      "t": "Progresa līkne, datu lejupielāde un dzēšana",
      "d": "12-23",
      "id": "04-05",
-     "st": "planned",
-     "facts": {},
+     "st": "built",
+     "facts": {
+      "built": true,
+      "auto": true
+     },
      "agent": "Claude",
      "history": [
       [
        "2026-12-28T14:40:44Z",
        "planned"
+      ],
+      [
+       "2026-12-31T00:29:31Z",
+       "built"
       ]
-     ]
+     ],
+     "ver": "0.75.0",
+     "n": "Līkne ar rekordu un nedēļas pēc kārtas; datu lejupielāde un dzēšana jau bija. Zarā, gaida tavu atļauju testa videi"
     },
     {
      "s": "todo",
@@ -3610,6 +3630,10 @@
  "log": [
   [
    "2026-12-31",
+   "0.75.0 progresa līkne (04-05) uzbūvēta zarā un pārbaudīta ar imitāciju; gaida atļauju testa videi"
+  ],
+  [
+   "2026-12-31",
    "Zaru konsolidācija (K-20) pabeigta: visa gatavā funkcionalitāte ir vienā versijā 0.74.0 testa vidē; pārbaudīts, ka apvienojot kods nav pazudis"
   ],
   [
@@ -3832,7 +3856,9 @@
  "decide": [
   "Atlikts: Cenas, licences veids, juridiskā persona un rekvizīti"
  ],
- "queue": [],
+ "queue": [
+  "0.75.0 Progresa līkne sadaļā „Mans progress”: gaida jāņa atļauju"
+ ],
  "deploy": [
   {
    "id": "D1",
@@ -3961,9 +3987,42 @@
    "state": "ready",
    "changed": "2026-12-28T19:07:35Z",
    "done": true
+  },
+  {
+   "id": "D9",
+   "ver": "0.75.0",
+   "name": "Progresa līkne sadaļā „Mans progress”",
+   "summary": "Viena vingrinājuma līkne ar rekordu, sērijas un šāvieni šonedēļ, nedēļas pēc kārtas",
+   "agent": "Claude",
+   "branch": "claude/project-thread-wquo68",
+   "pr": "",
+   "checks": "Pilnais komplekts lokāli 31.12.: 142 no 146 grupām izturētas pirmajā reizē, 4 pēc testa labojuma atkārtotas un izturētas (imitācija)",
+   "order": 1,
+   "depends": "0.74.0",
+   "why": "Testa vidē notiek aprobācija, tāpēc izvieto tikai ar tavu atļauju",
+   "state": "permission",
+   "changed": "2026-12-31T00:29:31Z"
   }
  ],
  "work": [
+  {
+   "id": "W20",
+   "name": "13 posmu plāna turpināšana",
+   "goal": "Izstrāde paralēli tavai aprobācijai",
+   "phase": "04",
+   "agent": "Claude",
+   "branch": "claude/project-thread-wquo68",
+   "pr": "",
+   "ver": "0.75.0",
+   "started": "2026-12-31",
+   "last": "2026-12-31T00:29:31Z",
+   "status": "built",
+   "blockers": "Testa videi vajag tavu atļauju",
+   "resume": "docs/DRYRAY_PLANS.md zarā wquo68, sadaļa „Paralēlā izstrāde”: nākamais Studio scenāriju savietojamība, tad 08. posms",
+   "items": [
+    "04-05"
+   ]
+  },
   {
    "id": "W19",
    "name": "Zaru konsolidācija vienā testa versijā",
@@ -8232,7 +8291,8 @@
   "2026-12-30T23:51:21Z#5d092e",
   "2026-12-30T23:51:21Z#dc1866",
   "2026-12-30T23:56:58Z#0dbab0",
-  "2026-12-30T23:57:44Z#39dd6f"
+  "2026-12-30T23:57:44Z#39dd6f",
+  "2026-12-31T00:29:31Z#006cbb"
  ],
  "notes": [
   {
@@ -13864,6 +13924,15 @@
    "date": "2026-12-22",
    "what": "Neskarta sākotnējā versija D3",
    "n": "nedzēst"
+  },
+  {
+   "ref": "claude/project-thread-wquo68",
+   "kind": "active",
+   "commit": "794934b",
+   "date": "2026-12-31",
+   "what": "13 posmu plāna turpināšana: 0.75.0 progresa līkne",
+   "n": "sākts no r9jpnf un bpo023; ar tavu atļauju atgriež r9jpnf",
+   "pr": ""
   }
  ],
  "integration": {

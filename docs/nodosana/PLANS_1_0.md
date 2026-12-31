@@ -21,13 +21,12 @@ Iepriekšējie lēmumi paliek spēkā: darbs bez interneta nav steidzams, un to 
 
 Automātiskajai mērķa atrašanai pēc lapas atvēršanas bez interneta vēl vajag OpenCV.js failu projektā ([izvērtējums](../DRYRAY_BEZSAISTE.md)). 13 posmu uzdevumos tas nav atsevišķi prasīts, un Jāņa lēmuma par to nav; pirms tam vajag salīdzinājumu ar īstu kameru. Manuālā noteikšana bez interneta strādā.
 
-## Līdz 1.0: vēl jāizdara vai jāaprobē (89)
+## Līdz 1.0: vēl jāizdara vai jāaprobē (88)
 
 | ID | Posms | Prasība | Statuss |
 |---|---|---|---|
 | 00-07 | 00 | Spoguļošana: kameras attēls apgriezts pa kreisi un pa labi | gaida aprobāciju |
 | 02-05 | 02 | Pilna šāviena cikla animācija (ceļš līdz šāvienam) | plānots |
-| 02-06 | 02 | Šāvienu animācija un analīze vadītāja grupas skatā | plānots |
 | T-04 | T | Tveršanas slēdzis katra dalībnieka logā, kopējais paliek (0.51.0) | gaida aprobāciju |
 | T-05 | T | Zonas stūrus velk brīvā formā (0.51.0) | gaida aprobāciju |
 | T-07 | T | Poga «pietuvināt mērķi / pilns skats» (0.51.0) | gaida aprobāciju |
@@ -43,7 +42,7 @@ Automātiskajai mērķa atrašanai pēc lapas atvēršanas bez interneta vēl va
 | 03-14 | 03 | Darbs bez interneta (03.f), QR abos virzienos | atlikts: pēc tiešsaistes funkcijām; vieta plānā augstāk |
 | 04-03 | 04 | Google pieslēgšanās klients tavā kontā | plānots |
 | 04-04 | 04 | Pieslēgšanās ar Google un sinhronizācija ar Drive | plānots |
-| 04-05 | 04 | Progresa līkne, datu lejupielāde un dzēšana | plānots |
+| 04-05 | 04 | Progresa līkne, datu lejupielāde un dzēšana | uzbūvēts |
 | 04-06 | 04 | Vēsturi saglabāt Google kontā (arī dalībniekam) | plānots |
 | 05-01 | 05 | Individuālie veidi un seši dueļi | gaida aprobāciju |
 | 05-02 | 05 | Taktiskie vingrinājumi ar laiku un signālu | gaida aprobāciju |
@@ -115,7 +114,7 @@ Automātiskajai mērķa atrašanai pēc lapas atvēršanas bez interneta vēl va
 | K-19 | K | Integrētais aprobācijas režīms testa vidē (P16–P25): slēdzis, ceļvedis pa soļiem, notikumu un kļūdu fiksēšana, komentāri, progress, sinhronizācija ar CONTROL, vēsture | testa vidē |
 | K-20 | K | Visu izstrādes zaru konsolidācija vienā testa versijā | testa vidē |
 
-## Līdz 1.0: jau apvienots, publicēts vai apstiprināts (42)
+## Līdz 1.0: jau apvienots, publicēts vai apstiprināts (43)
 
 Publicēts nenozīmē praktiski aprobēts; skat. aprobācijas plānu.
 
@@ -132,6 +131,7 @@ Publicēts nenozīmē praktiski aprobēts; skat. aprobācijas plānu.
 | 02-02 | 02 | Kameras skats treniņā, izvēle «Kamera / Grafiskais», BOOT, telefona labojumi (0.21.1–0.21.3) | publicēts |
 | 02-03 | 02 | Jauna kājene, informācija par rīku, privātuma politika | publicēts |
 | 02-04 | 02 | Codex dizaina audits un sakārtošana (0.46.x) | publicēts |
+| 02-06 | 02 | Šāvienu animācija un analīze vadītāja grupas skatā | publicēts |
 | CF-01 | CF | Cloudflare testa vide ar frāzi un publiskā vide (0.20.2) | publicēts |
 | CF-02 | CF | Ātrais ceļš sīkiem labojumiem testa vidē | apvienots |
 | CF-03 | CF | Publiskā vide darbojas pa īstam, ar īstu kameru (nevis demonstrācija) | publicēts |
