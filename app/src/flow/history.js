@@ -1,5 +1,6 @@
 // Vēsture un analīze („Mans progress” un vadītāja „Rezultāti”). Rāda tikai šajā ierīcē
 // saglabātās sērijas; visus skaitļus rēķina no tām.
+import { aimedShots } from '../analysis/aim.js';
 import { analysisButton } from '../analysis/view.js';
 import { TARGET_CONFIG } from '../config.js';
 import { exercise } from '../exercises.js';
@@ -30,7 +31,8 @@ const day = (time) => new Date(time).toLocaleDateString(locale(), { day: '2-digi
 // all: šāvienu skaits sērijā, ja analīzei atstāti tikai viena mērķa šāvieni.
 const name = (r) => (exercise(r.exercise) ? exerciseName(exercise(r.exercise), r.all ?? r.shots.length) : r.exercise);
 // Zonu lapas sērijām augstākais rezultāts un zīmējums nāk no lapas, ne no gredzeniem.
-const sheetOf = (r) => { const id = drill(r.exercise)?.sheet; return id ? sheetById(id) : null; };
+// „Atmiņa” līdz 0.77.0 bija uz gredzeniem: ja šāvienam ir vairāk punktu, nekā lapa dod, sēriju rāda uz gredzeniem.
+const sheetOf = (r) => { const id = drill(r.exercise)?.sheet, sheet = id ? sheetById(id) : null; return sheet && !r.shots.some((s) => s.score > zoneMax(sheet)) ? sheet : null; };
 const max = (r) => r.shots.length * (sheetOf(r) ? zoneMax(sheetOf(r)) : TARGET_CONFIG.rings);
 const points = (r) => `${r.total} / ${max(r)}`;
 const percent = (r) => (r.total / max(r)) * 100;
@@ -78,13 +80,14 @@ function openViewer(list, start, all) {
     heading.replaceChildren(h('span', { class: 'hist-when' }, when(r.time)), h('span', { class: 'hist-name' }, title(r)), h('b', {}, points(r)));
     const table = h('table', { class: 'result-table' }, h('thead', {}, h('tr', {}, ...['score.shot', ...(many ? ['hist.target'] : []), 'score.points', 'score.time'].map((k) => h('th', { scope: 'col' }, t(k))))), h('tbody', {}, ...rows));
     const split = many ? targetTable(r.shots) : r.byTarget ? null : h('p', { class: 'hint hist-no-split' }, t('hist.noSplit'));
-    body.replaceChildren(...[svg, table, split, analysisButton(r.shots, { remember: !r.group })].filter(Boolean));
+    const aimed = aimedShots(drill(r.exercise), r.shots);
+    body.replaceChildren(...[svg, table, split, aimed && analysisButton(aimed.shots, { remember: !r.group, aimed: aimed.aimed })].filter(Boolean));
     // Kopā sāktās sērijas (duelis, maiņa): katram dalībniekam viena, jaunākā.
     const set = new Map();
     for (const x of all) if (r.set && x.set === r.set) set.set(x.participant, x);
     if (set.size > 1) {
       const people = [...set.values()].sort((a, b) => a.participant - b.participant).map((x) => ({ name: person(x), shots: x.shots }));
-      body.append(h('div', { class: 'hist-compare' }, h('h3', {}, t('hist.compare')), compareView(people, true, sheetOf(r))));
+      body.append(h('div', { class: 'hist-compare' }, h('h3', {}, t('hist.compare')), compareView(people, true, sheetOf(r), drill(r.exercise))));
     }
     where.textContent = `${at + 1} / ${list.length}`;
     prev.disabled = at === 0;

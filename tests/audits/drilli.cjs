@@ -65,12 +65,22 @@ const shot = (p, k, dx = 0, dy = 0) => p.evaluate(([n, x, y]) => window.__sim.sh
 // Šāviens lapas koordinātēs (mm).
 const at = (p, k, x, y) => shot(p, k, x - 105, y - 148.5);
 async function volley(p, shots) { for (const x of shots) await shot(p, ...x); }
+// Pēc katra vingrinājuma: katram dalībniekam mērķis ar tik trāpījumiem, cik rindu tabulā, atskaņošana un analīze.
+async function fullResult(p) {
+  const list = await p.$$eval('#drillResult .drill-target', (all) => all.map((x) => {
+    const info = x.nextElementSibling;
+    return { drawn: x.getBoundingClientRect().height > 100, dots: x.querySelectorAll('.dt-shot').length, rows: info.querySelectorAll('.drill-shots tbody tr').length, replay: !!info.querySelector('.drill-replay'), facts: info.querySelectorAll('.drill-facts dd').length, none: !!info.querySelector('.hint') };
+  }));
+  const people = await p.$$eval('#drillResult .drill-table tbody tr', (r) => r.length);
+  if (list.length !== people || !list.every((x) => x.drawn && x.dots === x.rows && (x.dots ? x.replay && x.facts : x.none))) ok('pēc vingrinājuma redzams mērķis, atskaņošana un analīze', false, [people, list]);
+}
 async function done(p) {
   await p.waitForSelector('#app[data-drill-done] #drillResult h2', { timeout: 40000 });
+  await fullResult(p);
   return {
     head: await text(p, '#drillResult h2'),
     big: await p.$('.drill-big') ? await text(p, '.drill-big') : '',
-    rows: await p.$$eval('#drillResult tbody tr', (rows) => rows.map((r) => [...r.children].map((c) => c.textContent)))
+    rows: await p.$$eval('#drillResult .drill-table tbody tr', (rows) => rows.map((r) => [...r.children].map((c) => c.textContent)))
   };
 }
 const history = (p) => p.evaluate(() => JSON.parse(localStorage.getItem('dryray_results_v1') || '{"list":[]}').list);
@@ -93,9 +103,43 @@ const G = {
     ok('grupēšana: izkliede mm', r.head === 'Grupas izkliede' && /^1[2-6] mm$/.test(r.big), r);
     const kept = await history(p);
     ok('saglabāts vēsturē', kept.length === 1 && kept[0].exercise === 'grouping' && kept[0].shots.length === 5, kept);
+    // Atskaņošana: mērķis rāda pa vienam un beigās atkal visus; „Analizēt” atver kļūdu analīzi.
+    await p.screenshot({ path: 'shots/parskats-grupesana.png' });
+    await p.click('#drillResult .drill-replay');
+    ok('atskaņošana sākas un iezīmē rindu', await p.$eval('#drillResult .dtarget', (e) => e.classList.contains('playing')) && (await p.$$('#drillResult .drill-shots tr.hi')).length === 1);
+    await p.waitForFunction(() => !document.querySelector('#drillResult .dtarget.playing'), null, { timeout: 15000 });
+    ok('pēc atskaņošanas redzami visi šāvieni', (await p.$$eval('#drillResult .dt-shot', (l) => l.filter((x) => x.style.display !== 'none').length)) === 5);
+    await p.click('#drillResult button.analyse');
+    await p.screenshot({ path: 'shots/parskats-analize.png' });
+    ok('atveras kļūdu analīze', await p.isVisible('.an-dlg[open] .an-target') && !(await p.$('.an-dlg [data-i18n="an.aimed"]')));
+    await p.click('.an-close');
     await p.click('#drillResult button.go'); await phase(p, 'go');
     ok('„Vēlreiz” sāk no nulles', (await text(p, '.drill-board li span')).startsWith('0'), await text(p, '.drill-board li span'));
     noErrors(p);
+  },
+  // Pārskats visiem kataloga vingrinājumiem: abas valodas, viens dalībnieks un vairāki, telefons un dators.
+  async parskats(b) {
+    for (const [width, height] of [[1366, 768], [390, 844]]) for (const lang of ['lv', 'en']) {
+      const p = await open(b, { sheets: 1, vp: { width, height }, lang });
+      const bad = await p.evaluate(async () => {
+        const { DRILLS } = await import('/src/drills/catalog.js');
+        const { plan } = await import('/src/drills/rules.js');
+        const { reviewView } = await import('/src/drills/review.js');
+        const out = [];
+        for (const d of DRILLS) {
+          const box = document.createElement('div');
+          const shots = Array.from({ length: 6 }, (_, i) => ({ u: 0.45 + i * 0.02, v: 0.7, score: d.sheet ? 1 : 8, time: 1 + i, target: (i % d.targets.count) + 1, trace: [{ u: 0.5, v: 0.7, t: 0 }, { u: 0.52, v: 0.7, t: 0.4 }] }));
+          box.append(...reviewView({ drill: d, plan: plan(d, d.targets.count, () => 0.3), shots }));
+          const good = box.querySelectorAll('.dt-shot').length === 6 && box.querySelectorAll('.drill-shots tbody tr').length === 6 && box.querySelector('.drill-replay')
+            && box.querySelectorAll('.drill-facts dd').length >= 3 && (box.querySelector('button.analyse') || box.querySelector('.drill-info > .hint')) && !!d.sheet === !box.querySelector('.dt-ring') && !/drill\.|undefined|NaN/.test(box.textContent);
+          if (!good) out.push(d.id);
+        }
+        return [DRILLS.length, out];
+      });
+      ok(`${width} ${lang}: visiem ${bad[0]} vingrinājumiem mērķis, atskaņošana un analīze`, bad[0] >= 35 && !bad[1].length, bad);
+      noErrors(p);
+      await p.context().close();
+    }
   },
   async ieskaite(b) {
     const p = await open(b, { sheets: 1 });
@@ -281,13 +325,6 @@ const G = {
     await begin(p, 'around'); await go(p);
     for (const name of ['augša', 'labā puse', 'apakša', 'kreisā puse', 'centrs']) await shot(p, 0, ...spots[name]);
     ok('pulkstenis izpildīts', (await done(p)).head === 'Uzdevums izpildīts');
-    await begin(p, 'memory');
-    await p.click('#drillStart'); await phase(p, 'wait');
-    const order = (await text(p, '.drill-message')).split('Secība: ')[1].split(' → ');
-    await phase(p, 'go'); await settle(p);
-    ok('atmiņa: secība pēc signāla nav redzama', !(await text(p, '.drill-message')).includes('→'), await text(p, '.drill-message'));
-    for (const name of order) await shot(p, 0, ...spots[name]);
-    ok('atmiņa izpildīta', (await done(p)).head === 'Uzdevums izpildīts');
     noErrors(p);
   },
   async laiksignals(b) {
@@ -546,6 +583,62 @@ const G = {
     const order = (await text(p, '.drill-message')).split('Secība: ')[1].split(' → ');
     for (const name of order) await at(p, 0, ...mm(zones.find((z) => z.kind === names[name])));
     ok('figūru secība izpildīta', (await done(p)).head === 'Uzdevums izpildīts', order);
+    noErrors(p);
+  },
+  async atmina(b) {
+    const { SHEETS } = await import('../../app/src/targets/catalog.js');
+    const zones = SHEETS.find((s) => s.id === 'shapes').zones;
+    const mm = (z) => { const [u, v] = z.points ? [z.points.reduce((s, q) => s + q[0], 0) / z.points.length, z.points.reduce((s, q) => s + q[1], 0) / z.points.length] : z.shape === 'rect' ? [z.x + z.w / 2, z.y + z.h / 2] : [z.cx, z.cy]; return [12 + u * 186, 12 + v * 186]; };
+    const p = await open(b, { sheets: 1, art: 'shapes' });
+    // Iekrāsotās figūras pēc grafiskā mērķa daudzstūru centriem.
+    const shown = () => p.$$eval('.live-target:not(.hidden) .dt-mark', (l) => l.map((n) => { const q = n.getAttribute('points').split(' ').map((s) => s.split(',').map(Number)); return [q.reduce((s, x) => s + x[0], 0) / q.length, q.reduce((s, x) => s + x[1], 0) / q.length]; }));
+    const zoneOf = ([x, y]) => zones.map((z) => { const [mx, my] = mm(z); return { z, d: Math.hypot((mx - 105) / 186 * 1000 + 500 - x, (my - 148.5) / 186 * 1000 + 500 - y) }; }).sort((a, c) => a.d - c.d)[0];
+    await begin(p, 'memory');
+    await p.evaluate(() => { document.querySelector('#app').dataset.feed = 'graphic'; });
+    await p.click('#drillStart'); await phase(p, 'wait');
+    await p.waitForSelector('.live-target:not(.hidden) .dt-mark');
+    const marked = (await shown()).map(zoneOf);
+    ok('pirms signāla iekrāsotas trīs figūras', marked.length === 3 && marked.every((m) => m.d < 10), marked);
+    ok('pirms signāla logs neteic „Šauj!”', (await text(p, '.shooter .phase')) === 'Gaidi signālu', await text(p, '.shooter .phase'));
+    await phase(p, 'go'); await settle(p);
+    ok('signāla brīdī iekrāsojums pazūd', (await shown()).length === 0);
+    await at(p, 0, ...mm(marked[2].z));
+    await p.waitForSelector('.dt-mark.done');
+    ok('trāpītā figūra ir zaļa', (await shown()).length === 1);
+    for (const m of marked.slice(0, 2)) await at(p, 0, ...mm(m.z));
+    ok('atmiņa izpildīta jebkurā secībā', (await done(p)).head === 'Uzdevums izpildīts');
+    noErrors(p);
+  },
+  // Katram vingrinājumam sava lapa: ar citu sākt nevar; ja kamerā ir arī derīgā, logs to paņem pats.
+  async nepareizaLapa(b) {
+    const p = await open(b, { sheets: 1 });
+    const c = p.context();
+    const [shapes, shapes2] = await printed(c, 'shapes', 2);
+    await p.bringToFront();
+    await p.evaluate(() => { location.hash = '#/vingrinajumi'; });
+    await p.click('#exList [data-ex=memory]');
+    await p.click('.drill-dialog button[value=ok]');
+    await p.click('#safetyOk');
+    await p.waitForSelector('.sheet-note:not(.hidden)', { timeout: 30000 });
+    const note = await text(p, '.sheet-note p');
+    ok('nosauc redzamo un vajadzīgo lapu', note.includes('Gredzenu mērķis') && note.includes('Figūras un cipari'), note);
+    ok('sākt nevar', await p.isDisabled('#drillStart'));
+    await p.keyboard.press('Space'); await p.waitForTimeout(300);
+    ok('arī ar taustiņu nesākas', (await p.getAttribute('.drill-message', 'data-phase')) === 'ready');
+    await p.evaluate(([u, pos]) => window.__sim.load(u, pos), [[L.sheets[0], shapes2], PLACES.slice(0, 2)]);
+    await p.waitForFunction(() => document.querySelector('.target-select').value === '1' && !document.querySelector('#drillStart').disabled, null, { timeout: 30000 });
+    ok('blakus esošo derīgo lapu izvēlas pats', await p.isHidden('.sheet-note'));
+    // Precizitātes sērija ar figūru lapu.
+    await p.click('#backBtn');
+    await p.evaluate(([u, pos]) => window.__sim.load(u, pos), [[shapes], PLACES.slice(0, 1)]);
+    await p.evaluate(() => { location.hash = '#/vingrinajumi'; });
+    await p.click('#exList [data-ex=p5]');
+    if (await p.isVisible('#safetyOk')) await p.click('#safetyOk');
+    await p.waitForSelector('.sheet-note:not(.hidden)', { timeout: 30000 });
+    ok('precizitātes sēriju ar figūru lapu sākt nevar', await p.isDisabled('#soloStart'));
+    await p.evaluate(([u, pos]) => window.__sim.load(u, pos), [L.sheets.slice(0, 1), PLACES.slice(0, 1)]);
+    await p.waitForFunction(() => !document.querySelector('#soloStart').disabled, null, { timeout: 30000 });
+    ok('ar gredzenu lapu var sākt', await p.isHidden('.sheet-note'));
     noErrors(p);
   },
   async apluseciba(b) {

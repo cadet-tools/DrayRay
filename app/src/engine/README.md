@@ -19,7 +19,7 @@ Pikseļu funkcijas paliek `../laser.js`, homogrāfija `../homography.js`.
 | `geometry` | `{ H, Hinv, aspect }`: homogrāfija kamera → mērķis, tās inversā un mērķa augstums pret platumu |
 | `now` | Laiks milisekundēs (`performance.now()`) |
 
-Lietotie iestatījumi: `cameraProfile` (`webcam` vai `ir`), `threshold`, `refractory`, `colorMode`, `deltaMargin`, `glareAreaLimit`, `glareContrastMin`, `spotSizeMax`, `irMinPeak`, `irConfirmFrames`, `irConfirmRadius`, `irConfirmGapMs`.
+Lietotie iestatījumi: `cameraProfile` (`webcam` vai `ir`), `threshold`, `refractory`, `colorMode`, `deltaMargin`, `glareAreaLimit`, `glareContrastMin`, `spotSizeMax`, `irMinPeak`, `irConfirmFrames`, `irConfirmRadius`, `irConfirmGapMs`, `noiseCap` (tikai vadības lapai: iemācītā trokšņa griesti; dalībniekiem nav uzstādīts, uzvedība nemainās).
 
 ## Metodes
 
@@ -28,6 +28,7 @@ Lietotie iestatījumi: `cameraProfile` (`webcam` vai `ir`), `threshold`, `refrac
 | `process(frame, geometry, now, tracing)` | Šaušanas kadrs. Atdod notikumu vai `null`. `tracing`: vai jāseko punktam pēc trāpījuma |
 | `observe(frame, geometry)` | Kadrs ārpus šaušanas: mācās fonu un mēra gaismu. `frame` var būt `null` |
 | `captureBackground(frame, geometry, force)` | Atjauno fona atsauci; ar `force` ņem šo kadru par jaunu atsauci |
+| `changeAt(frame, geometry)` | Lielākās izmaiņas vieta kadrā (vadības lapas pogām); stāvokli nemaina |
 | `resetBackground(noise)` | Aizmirst fonu; lieto auto kalibrācija |
 
 Web kamerai ar sarkano lāzeru (`settings.redBoost`, noklusējumā ieslēgts) pēc spilgtuma starpības un pirms absolūtā detektora meklē arī sarkanuma pieaugumu (`R − (G+B)/2`): vismaz 28 virs fona, ne vairāk kā 9 šūnās no 1600 un bez aptumšošanās. Atcelšanai: `redBoost: false`.

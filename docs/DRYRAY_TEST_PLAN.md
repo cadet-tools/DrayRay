@@ -120,7 +120,7 @@ Automātiski „OK/KĻŪDA” testi:
 
 ### Mērķu bibliotēka (0.36.0)
 
-`lapas.cjs` (imitēta kamera): zonas rāmī, komplekti ar kodiem, lapās nav sarkana, bibliotēka 1366 un 390 px abās valodās, vadības lapa sāk, aptur un notīra. Jāpārbauda praksē: izdrukātas lapas 100% mērogā, vadības lapa ar lāzeru.
+`lapas.cjs` (imitēta kamera): zonas rāmī, komplekti ar kodiem, lapās nav sarkana, bibliotēka 1366 un 390 px abās valodās, vadības lapa sāk, aptur un notīra. `vadibas-lapa.mjs`: aprēķināti kadri vadības lapas pogām (nenolasīts kods, ieslīdošs un turēts lāzers, gaismas laukums, vājš punkts, roka, noņemta un pārvietota lapa, IR). Jāpārbauda praksē: izdrukātas lapas 100% mērogā, vadības lapa ar lāzeru.
 
 ### Projektora mērķis (0.34.0)
 

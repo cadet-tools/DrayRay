@@ -110,6 +110,8 @@ Posmi 01–09 ir pirmās pārdodamās versijas saturs; 10–12 to padara pārdod
 | Pilnvērtīgs darbs ar diviem monitoriem: panelis reāllaikā saņem notikumus, atjauno soļu statusu un progresu; tehniskos rezultātus un kļūdas fiksē pats, praktisko vērtējumu prasa; reģistrēta darbība nav sekmīga pārbaude; sesiju var pārtraukt un turpināt | testa vidē, pārbaudīts ar imitāciju; divi īsti monitori jāpārbauda Jānim; K-19 |
 | Visu zaru konsolidācija vienā testa versijā pēc P16–P25, neko nezaudējot un nedublējot | izdarīts 31.12.: viss gatavais ir 0.74.0 testa vidē; ārpusē tikai nepabeigtais bezsaistes darbs ([rezultāts](nodosana/ZARI.md#konsolidācija-k-20-rezultāts-31122026), K-20, L21) |
 | 0.77.0 nodošana (31.12.): CONTROL versija un dati saskaņoti ar testa zaru, PR 34 teksts, integrācijas pārbaude, zaru karte un pārņemšanas dokumenti; jaunus darbus balsta uz vienoto testa zaru; vēsturiskos zarus un atjaunošanas punktus saglabā | izdarīts 31.12. ([pārbaude](nodosana/ZARI.md#0770-integrācija-31122026)) |
+| Katram vingrinājumam der savi mērķi, nevis jebkurš; „Atmiņa”: pēc „Sākt” iekrāsojas konkrētas figūras, pēc laika pazūd, un jātrāpa tieši tajās (Jānis 31.12.: „tam jābūt visiem pareizi vingrinājumiem katram der savi mērķi nevis jebkurš”) | 0.79.0, zars `claude/project-thread-phb69s`, pārbaudīts ar imitāciju (B-12); gaida vārdu testa videi |
+| Pēc katra vingrinājuma, visur, redzams grafiskais mērķis ar trāpījumiem, atskaņošana, analīze un pārējie rezultāti (Jānis 31.12.: „visus vingrinājumus visur tam jābūt pēc izpildes”) | uzbūvēts 0.78.0 zarā `claude/project-thread-y45ebm`, pārbaudīts ar imitāciju; gaida Jāņa vārdu testa videi (B-10) |
 | Izstrāde paralēli aprobācijai; atkārto tikai izmaiņu skartās pārbaudes | spēkā (L22); sākts 31.12. ar 04-05, [secība](#paralēlā-izstrāde-kopš-31122026) |
 | Pakāpeniska publicēšana esošajā adresē pēc apstiprinājuma | spēkā (L23) |
 | Pārbaudes: sīkiem labojumiem mērķētas, būtiskām izmaiņām, integrācijai un publicēšanai pilnās | spēkā ([AGENTS.md](../AGENTS.md)) |
@@ -266,6 +268,8 @@ Jāņa prasības vienuviet, lai nekas nepazūd. Agrākās pamatprasības (zīmol
 **28.12.2026. · Studio sākts paralēli.** Mērķus nevis vienkārši drukā visus, bet sagatavo pēc vajadzības: izvēlas mērķi un daudzumu, katrai lapai savi stūru kodi; katru mērķi līdz 12 gabaliem. Jābūt arī pogai, kas drukā visu bibliotēku ar izvēlētu daudzumu. Studio pieeja no rīka ir atsevišķa un redzama. **Būve** (0.60.0: drukas rīks; 5.–48. komplekta uztveršana vēl nav).
 
 **28.12.2026. · Kameras.** Vajag gan telefonus, gan USB kameras, un jāplāno IP kameras nākotnē. **Prasīts.**
+
+**31.12.2026. · Vadības lapas pogas (B-11).** „pārbaudīt kapēc vadības lapu loti slikti uztver tieši lazera trapijumu pa lapas pogām man vairākas reizes jāspīdina lai paņemtu start stop” (0.77.0, īsts lāzers). **Zarā** `claude/project-thread-umzq6v` (0.77.1): cēloņi atkārtoti imitācijā un novērsti; ar īstu lāzeru nav pārbaudīts.
 
 **29.12.2026. · Vadības lapas un Studio.** Vadības lapa jātver un jārāda katra dalībnieka logā atsevišķā pārbīdāmā lodziņā, jādarbojas visos scenārijos; vajag universālo un vairākas lapas ar norādītu darbības apgabalu (visi vai viens dalībnieks); tveršanas laukam ap mērķi vadības lapa jāapiet. Studio visu var koriģēt, uz to tiek no dalībnieka loga (rāda tā loga iestatījumus) vai no augšējās joslas (kopīgie), ar vizualizācijām un skaidrojumiem. **PR 34** (0.69.0: lodziņš, universālā un 4 lapas ar apgabalu, Studio sadaļa „Vadības lapas”; citus loga iestatījumus Studio vēl nerāda; ar īstu aprīkojumu nav pārbaudīts).
 

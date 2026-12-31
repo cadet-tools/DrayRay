@@ -14,3 +14,13 @@
 .proj-preview{width:100%;max-width:640px;height:auto;background:var(--bg);border:1px solid var(--line);cursor:crosshair}
 .proj-result{display:grid;gap:var(--space-2);min-width:0;overflow-x:auto}
 .proj-result:empty{display:none}
+.proj-stage{display:block;width:100%;max-width:640px;height:auto;border:1px solid var(--line)}
+.ps-back{fill:#12263a}
+.ps-post{fill:#3d4a52}
+.ps-plate{fill:none;stroke:#1f7896;stroke-width:12}
+.ps-plate.p1{stroke:#3f8a4a}
+.ps-shot circle{fill:#35c6e8;stroke:#061014;stroke-width:4}
+.ps-shot.p1 circle{fill:#86dc8e}
+.ps-shot.miss circle{fill:#ff8c69;stroke-dasharray:8 6}
+.ps-shot.hi circle{fill:#ff3b30;stroke:#fff}
+.ps-shot text{font:700 28px var(--text);fill:#061014;text-anchor:middle;dominant-baseline:central}

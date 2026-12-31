@@ -5,6 +5,10 @@ import { DRILLS, drill, register } from '../../app/src/drills/catalog.js';
 import { RULES } from '../../app/src/drills/rules/index.js';
 import { counted, finished, groupSize, knockoutLoser, plan, reactionStandings, reactionWinner, result, winner, zoneOf } from '../../app/src/drills/rules.js';
 
+import { TARGET_CONFIG } from '../../app/src/config.js';
+import { aimedShots } from '../../app/src/analysis/aim.js';
+import { SHEETS } from '../../app/src/targets/catalog.js';
+
 let bad = 0;
 const ok = (name, pass, info = '') => { if (!pass) bad++; console.log(`${pass ? 'OK  ' : 'KĻŪDA'} drilli-logika | ${name}${pass ? '' : ' | ' + JSON.stringify(info)}`); };
 const s = (t, score = 10, target = 1, u = 0.5, v = 0.707) => ({ t, score, target, u, v });
@@ -22,6 +26,18 @@ ok('šāvienu skaits un laika limits', counted(drill('timed'), [s(1), s(2), s(3)
 ok('šāviens pirms signāla neskaitās', counted(drill('timed'), [s(-0.2), s(1)]).length === 1);
 ok('šāviena limits: novēlots šāviens ir 0', counted({ ...drill('timed'), shotTime: 2 }, [s(1), s(5)])[1].score === 0);
 
+// Kļūdu analīze: nobīdi mēra no vietas, kurā bija jātrāpa.
+{
+  const dots = SHEETS.find((x) => x.id === 'dots').zones;
+  const near = (list) => list.every((x) => Math.abs(x.u - 0.51) < 1e-6 && Math.abs(x.v - TARGET_CONFIG.targetAspect / 2) < 1e-6);
+  const on = (i, score = 1) => ({ u: dots[i].cx + 0.01, v: dots[i].cy, score, time: 1 });
+  ok('analīze: apļi pēc kārtas, katram sava vieta', near(aimedShots(drill('dots'), [on(0), on(1), on(2)]).shots));
+  const miss = aimedShots(drill('dots'), [on(0), { ...on(1), u: dots[1].cx + 0.3, v: dots[1].cy + 0.4, score: 0 }, on(1)]).shots;
+  ok('analīze: pēc kļūdas vieta paliek tā pati', near([miss[0], miss[2]]) && Math.abs(miss[1].u - 0.8) < 1e-6, miss);
+  ok('analīze: nejauša secība bez uzdevuma nav zināma', aimedShots(drill('random-dots'), [on(0)]) === null && near(aimedShots(drill('random-dots'), [on(3)], { order: ['dot-4'] }).shots));
+  ok('analīze: parasts mērķis paliek no centra', aimedShots(null, [on(0)]).aimed === false && aimedShots(drill('grouping'), [on(0)]).aimed === false);
+  ok('analīze: mērķa pusēm un diska sektoriem kopīgas vietas nav', ['call', 'around', 'sectors', 'countdown-301'].every((id) => aimedShots(drill(id), [on(0)]) === null));
+}
 ok('grupēšana mm', Math.abs(groupSize([{ u: 0.4, v: 0.7 }, { u: 0.5, v: 0.7 }], 21) - 21) < 0.001);
 ok('grupēšana: mazāka uzvar', Math.abs(R('grouping', [s(1), s(2, 8, 1, 0.6), s(3), s(4), s(5)]).mm - 21) < 0.001);
 ok('ieskaite: slieksnis 70', R('exam', Array.from({ length: 10 }, (_, i) => s(i, 7))).passed && !R('exam', Array.from({ length: 10 }, (_, i) => s(i, 6))).passed);
@@ -108,6 +124,32 @@ const spots = sheetById('shapes').zones.filter((z) => z.color === 'dark' && z.ki
 const mid = (z, t) => ({ t, u: z.cx, v: z.cy, score: 1, target: 1, ...zoneInfo(sheetById('shapes'), z.cx, z.cy) });
 ok('atrodi un trāpi: visas nosauktās figūras', spots.length === 3 && R('find', spots.map(mid), { find: dark, total: 3 }).done);
 ok('atrodi un trāpi: tā pati divreiz neskaitās', R('find', [mid(spots[0], 1), mid(spots[0], 2)], { find: dark, total: 3 }).progress === 1);
+const mem = plan(drill('memory'), 1, Math.random);
+const shapeZone = (id, t) => { const z = sheetById('shapes').zones.find((x) => x.id === id); const [u, v] = z.shape === 'circle' ? [z.cx, z.cy] : z.shape === 'rect' ? [z.x + z.w / 2, z.y + z.h / 2] : [z.points.reduce((a, q) => a + q[0], 0) / z.points.length, z.points.reduce((a, q) => a + q[1], 0) / z.points.length]; return { t, u, v, score: 1, target: 1, ...zoneInfo(sheetById('shapes'), u, v) }; };
+const other = sheetById('shapes').zones.find((z) => !mem.zones.includes(z.id)).id;
+ok('atmiņa: trīs dažādas figūras', new Set(mem.zones).size === 3 && mem.total === 3, mem);
+const mm = R('memory', [...mem.zones].reverse().map((id, i) => shapeZone(id, i + 1)), mem);
+ok('atmiņa: izpilda jebkurā secībā bez kļūdām', mm.done && mm.errors === 0 && mm.time === 3, mm);
+const mw = R('memory', [other, mem.zones[0], mem.zones[0]].map((id, i) => shapeZone(id, i + 1)), mem);
+ok('atmiņa: neiekrāsota figūra ir kļūda, tā pati divreiz neskaitās', !mw.done && mw.errors === 1 && mw.progress === 1, mw);
+
+// ---------- Iekrāsotās vietas un katra vingrinājuma lapas ----------
+const { marksFor, ringZone } = await import('../../app/src/drills/marks.js');
+const { sheetsFor } = await import('../../app/src/targets/fits.js');
+const { wrongSheet } = await import('../../app/src/targets/sheetCheck.js');
+const { EXERCISES } = await import('../../app/src/exercises.js');
+const run = (id, phase, order, more = {}) => ({ drill: drill(id), phase, plan: { ...(order ? { order } : {}), ...more } });
+const player = (r) => ({ out: false, result: r || null });
+ok('iekrāso: atmiņu tikai līdz signālam, pēc tam tikai atrastās', marksFor(run('memory', 'wait', null, mem), player()).length === 3 && marksFor(run('memory', 'go', null, mem), player()).length === 0
+  && marksFor(run('memory', 'go', null, mem), player({ found: [mem.zones[0]] })).every((z) => z.done && z.id === mem.zones[0]));
+ok('iekrāso: secībā nākamo, pirms signāla neko', marksFor(run('double-head', 'go', ['chest', 'chest', 'head']), player({ progress: 2 }))[0].id === 'head' && !marksFor(run('double-head', 'wait', ['chest']), player()).length);
+ok('iekrāso: „atrodi un trāpi” figūras neatklāj', !marksFor(run('find', 'go', null, { find: dark, total: 3 }), player()).length);
+ok('iekrāso: nosauktā vieta sakrīt ar vērtēto', ['top', 'right', 'bottom', 'left'].every((n) => { const pts = ringZone(n).points, m = pts[7]; return zoneOf({ u: m[0], v: m[1] }, 273 / 186) === n; }));
+ok('katram vingrinājumam ir savas lapas; brīvajā der jebkura', EXERCISES.every((e) => (e.id === 'free' ? sheetsFor(e.id) === null : sheetsFor(e.id)?.length > 0 && sheetsFor(e.id).every((id) => sheetById(id).id === id))));
+ok('zonu vingrinājumam der tikai tā lapa', DRILLS.filter((d) => d.sheet).every((d) => sheetsFor(d.id).join() === d.sheet));
+const sees = (...l) => l.map(([id, score]) => ({ id, score }));
+ok('cita lapa: pārliecinoši līdzīgāka', wrongSheet(sees(['rings', 0.9], ['shapes', 0.05]), ['shapes']) === 'rings');
+ok('cita lapa: pareizā vai šaubu gadījumā neaiztur', !wrongSheet(sees(['shapes', 0.9], ['rings', 0]), ['shapes']) && !wrongSheet(sees(['rings', 0.4], ['shapes', 0]), ['shapes']) && !wrongSheet(sees(['rings', 0.6], ['shapes', 0.55]), ['shapes']) && !wrongSheet(null, ['shapes']));
 const p5 = plan(drill('random-dots'), 1, () => 0).order;
 ok('nejaušie apļi: pieci dažādi', p5.length === 5 && new Set(p5).size === 5, p5);
 ok('sektori: 3×20 ir 60, centrs 50', on('sectors', 1, 105, 98).score === 60 && on('sectors', 1, 105, 148.5).score === 50);

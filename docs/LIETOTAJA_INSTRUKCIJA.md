@@ -68,7 +68,7 @@ DRYRAY galvenā daļa ir treniņš. Izglītības sadaļa ir saglabāta, bet izv�
 
 Programma punktus pagaidām skaita pēc 10 gredzeniem ap lapas centru, tāpēc precīzi rezultāti ir gredzenu mērķim un siluetam ar gredzeniem. Pārējo mērķu zonas vēl neskaita.
 
-**Vadības lapa.** Izdrukā to un novieto kamerai redzamā vietā, prom no mērķiem. Šāviens pa **SĀKT / APTURĒT** sāk vai aptur sēriju, pa **NOTĪRĪT** notīra rezultātu (tikai tad, kad sērija nenotiek). Vajag automātisko mērķa atrašanu. Individuālajā treniņā drošībai jābūt apstiprinātai.
+**Vadības lapa.** Izdrukā to un novieto kamerai redzamā vietā, prom no mērķiem. Šāviens pa **SĀKT / APTURĒT** sāk vai aptur sēriju, pa **NOTĪRĪT** notīra rezultātu (tikai tad, kad sērija nenotiek). Ja lāzers iedegts blakus, uzved to uz pogas un brīdi paturi; pēc nospiešanas izslēdz. Nākamais spiediens der pēc 2,5 sekundēm. Vajag automātisko mērķa atrašanu. Individuālajā treniņā drošībai jābūt apstiprinātai.
 
 ## 3. Izvēlies, kas trenējas
 
@@ -101,9 +101,23 @@ Sadaļā **Vingrinājumi** individuālajā vidē ir arī grupēšana, ieskaite, 
 1. Izvēlies veidu un, ja jautā, dalībnieku vai mērķu skaitu. Katram mērķim vajag savu izdrukātu lapu, visām jābūt vienas kameras skatā.
 2. Apstiprini drošību un spied **Sākt**. Ja ir nejaušs signāls, gaidi pīkstienu.
 3. Šāviens pirms signāla kārtu sāk no jauna; atkārtotu neieskaita un kārtu šis dalībnieks zaudē.
-Vēl ir nosauktā vieta (pēc signāla trāpi tur, kur pateikts), atmiņa, laika norma, seši ātri, šāviena pulkstenis, bez kļūdas, pulkstenis un 101 (atņem punktus tieši līdz nullei).
+Vēl ir nosauktā vieta (pēc signāla trāpi tur, kur pateikts), atmiņa (pēc **Sākt** iekrāsojas trīs figūras, signāla brīdī tās pazūd; trāpi tieši tajās, jebkurā secībā), laika norma, seši ātri, šāviena pulkstenis, bez kļūdas, pulkstenis un 101 (atņem punktus tieši līdz nullei).
 
-4. Beigās redzams rezultāts vai uzvarētājs. **Vēlreiz** sāk to pašu uzdevumu, **Apturēt** kārtu neieskaita.
+**Katram vingrinājumam savs mērķis.** Vajadzīgā lapa rakstīta vingrinājuma joslā. Ja kamerai priekšā ir cita lapa, logs to pasaka, piedāvā izdrukāt pareizo, un sākt nevar. Ja kamera redz arī pareizo lapu ar citu numuru, programma to izvēlas pati (nodarbībā mērķus piešķir vadītājs). Vieta, kurā jātrāpa, pēc signāla iekrāsojas uz mērķa ekrānā.
+
+| Lapa | Vingrinājumi |
+|---|---|
+| Gredzenu mērķis vai Siluets ar gredzeniem | visi pārējie, arī precizitātes sērijas |
+| Siluets ar A, C, D zonām | Silueta zonas, Galva pēc signāla |
+| Siluets ar apļiem | Apļi uz silueta; 2 krūtīs, 1 galvā; Silueta duelis |
+| Kvalifikācijas siluets | Kvalifikācija |
+| Ķīlnieks | Ķīlnieks, Ķīlnieks: galva, Ķīlnieka duelis |
+| Desmit apļi | Desmit apļi, Nejaušie apļi |
+| Sektoru mērķis | Ap disku, 301, 301 duelis |
+| Figūras un cipari | Atmiņa, Atrodi un trāpi, Figūru secība |
+| Jebkura | Brīvais treniņš |
+
+4. Beigās redzams rezultāts vai uzvarētājs un katram dalībniekam mērķis ar trāpījumiem, **Atskaņot šāvienus**, analīze un šāvienu tabula. **Vēlreiz** sāk to pašu uzdevumu, **Apturēt** kārtu neieskaita.
 
 ## 5. Grupas nodarbība
 

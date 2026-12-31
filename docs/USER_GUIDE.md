@@ -74,7 +74,7 @@ The main part of DRYRAY is training. The education section is kept, but it is no
 
 The app currently scores by the 10 rings around the centre of the sheet, so results are exact for the ring target and the silhouette with rings. The zones of the other targets are not scored yet.
 
-**Control sheet.** Print it and put it in camera view, away from the targets. A shot on **START / STOP** starts or stops a series; a shot on **CLEAR** clears the result (only while no series is running). It needs automatic target detection. In individual training, safety has to be confirmed first.
+**Control sheet.** Print it and put it in camera view, away from the targets. A shot on **START / STOP** starts or stops a series; a shot on **CLEAR** clears the result (only while no series is running). If the laser is switched on next to a button, move it onto the button and hold it there briefly; switch it off after the press. The next press counts after 2.5 seconds. It needs automatic target detection. In individual training, safety has to be confirmed first.
 
 ## 3. Choose who is training
 
@@ -107,9 +107,23 @@ Under **Exercises** in the individual environment there are also grouping, test 
 1. Choose a type and, if asked, the number of players or targets. Each target needs its own printed sheet, all in view of one camera.
 2. Confirm safety and press **Start**. With a random signal, wait for the beep.
 3. A shot before the signal restarts the round; a second early shot does not count and that player loses the round.
-There are also called spot (after the signal, hit the part that is named), memory, par time, six fast, shot clock, no mistakes, around the clock and 101 (take points off to exactly zero).
+There are also called spot (after the signal, hit the part that is named), memory (after **Start** three shapes are highlighted and disappear at the signal; hit exactly those, in any order), par time, six fast, shot clock, no mistakes, around the clock and 101 (take points off to exactly zero).
 
-4. The result or the winner is shown at the end. **Again** repeats the task, **Stop** discards the round.
+**Each exercise has its own target.** The bar names the sheet it needs. If the camera sees a different sheet, the window says so, offers to print the right one, and you cannot start. If the camera also sees the right sheet with another number, the app selects it (in a lesson the leader assigns targets). After the signal, the place to hit is highlighted on the target on the screen.
+
+| Sheet | Exercises |
+|---|---|
+| Ring target or Silhouette with rings | all others, including the precision series |
+| Silhouette with A, C, D zones | Silhouette zones, Head on signal |
+| Silhouette with circles | Silhouette circles; 2 chest, 1 head; Silhouette duel |
+| Qualification silhouette | Qualification |
+| Hostage | Hostage, Hostage: head, Hostage duel |
+| Ten dots | Ten dots, Random dots |
+| Sector board | Around the board, 301, 301 duel |
+| Shapes and numbers | Memory, Find and hit, Shape order |
+| Any | Free training |
+
+4. The result or the winner is shown at the end, with each player’s target and hits, **Replay shots**, the analysis and a table of shots. **Again** repeats the task, **Stop** discards the round.
 
 ## 5. Group lesson
 

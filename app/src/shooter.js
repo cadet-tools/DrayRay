@@ -15,7 +15,7 @@ import { scoreOf, groupStats, seriesSummary } from './scoring.js';
 import { analysisButton } from './analysis/view.js';
 import { drawDigitalTarget, drawShotTraces } from './digitalTarget.js';
 import { zoneAt, zoneMax } from './targets/zoneHit.js';
-import { sheetImage, strokeZones } from './targets/picture.js';
+import { outline, sheetImage, strokeZones } from './targets/picture.js';
 import { icon } from './dom.js';
 import { confirmAction, toast } from './ui.js';
 import { LASER_KINDS, isOtherColour, laserSettings, seesSameLaser } from './laserKind.js';
@@ -88,6 +88,9 @@ export class Shooter {
     this.onState = onState;              // sesija atjauno kopējo statusu
     this.onRetryCamera = onRetryCamera;  // „Atjaunot kameru”
     this.blockedBy = () => null;         // nodarbībā: kāpēc šai pozīcijai sēriju sākt nedrīkst
+    this.wrongSheet = '';                // kamerā redzamās nederīgās lapas id (targets/sheetWatch.js)
+    this.marks = [];                     // vingrinājuma iekrāsotās vietas (drills/marks.js)
+    this.waitSignal = false;             // vingrinājumā līdz signālam: vēl nav jāšauj
     this.halted = false;                 // „Pārtraukt”: sēriju var turpināt vai pabeigt
     this.controlPos = null;       // vadības lapas lodziņa vieta logā { x, y } daļās; null = augšā pa labi
     this.controlAreas = () => []; // vadības lapas vietas kadrā (kamera -> četrstūri); piešķir sesija
@@ -169,6 +172,7 @@ export class Shooter {
         <div class="view-target">
           <canvas class="view" role="img"></canvas>
           <div class="lane-note hidden" role="status"></div>
+          <div class="sheet-note hidden" role="alert"></div>
           <button class="cam-retry hidden" type="button" data-i18n="cam.retry"></button>
           <div class="cam-loading hidden" aria-hidden="true"><span data-i18n="cam.waiting"></span><i></i></div>
           <div class="adjusting hidden" role="status"><span data-i18n="cam.adjusting"></span><i></i></div>
@@ -257,6 +261,7 @@ export class Shooter {
     this.startBtn = root.querySelector('.start');
     this.pauseBtn = root.querySelector('.pause-toggle');
     this.camRetryBtn = root.querySelector('.cam-retry');
+    this.sheetNote = root.querySelector('.sheet-note');
     this.armBtn = root.querySelector('.arm-toggle');
     this.finishBtn = root.querySelector('.finish-toggle');
     this.traceBtn = root.querySelector('.trace-toggle');
@@ -1254,7 +1259,7 @@ export class Shooter {
   // Visas šīs personas kameras.
   get cameras() { return [...new Set([this.camera, ...this.extras.map((x) => this._cameraOf(x))])]; }
   // Visi mērķi atrasti un visas kameras strādā.
-  get targetsFound() { return !!this.H && this.cameras.every((c) => c.ready) && this.extras.every((x) => !x.camera || !!x.H) && !this.targetProblem; }
+  get targetsFound() { return !!this.H && this.cameras.every((c) => c.ready) && this.extras.every((x) => !x.camera || !!x.H) && !this.targetProblem && !this.wrongSheet; }
 
   _frameOf(camera) {
     const { frameData, processCanvas } = camera;
@@ -1493,7 +1498,7 @@ export class Shooter {
     put(this.startBtn, active ? 'win.stop' : 'win.start');
     this.startBtn.classList.toggle('go', !active);
     this.startBtn.classList.toggle('danger', active);
-    this.startBtn.disabled = !active && !this.halted && !!this.blockedBy();
+    this.startBtn.disabled = !active && !this.halted && (!!this.blockedBy() || !!this.wrongSheet);
     this.finishBtn.classList.toggle('hidden', !this.halted);
     // Sērijas laikā testa vietā ir pauze; mērķi un noteikšanu tad mainīt nevar.
     const pausable = this.isLive || this.isPaused;
@@ -1693,6 +1698,7 @@ export class Shooter {
     if (this.halted) this.finishHalted();
     if (this.isActive) return;
     if (this.blockedBy()) { toast('toast.blocked', 'warn', { name: this._label }); return; }
+    if (this.wrongSheet) { toast('sheet.need', 'warn'); return; }
     if (this.state === STATE.DONE) {
       this._resetSession();
       this.render();
@@ -1732,7 +1738,7 @@ export class Shooter {
   // Sagatavošana kopējai (sinhronai) atskaitei — sesija vada audio.
   armForGroupCountdown() {
     if (this.halted) this.finishHalted();
-    if (!this._camerasReady || this.blockedBy()) return false;
+    if (!this._camerasReady || this.blockedBy() || this.wrongSheet) return false;
     if (this.state === STATE.DONE) this._resetSession();
     this._clearPrepShots(); // arī pēc „Beigt testu”: testa atzīmes sērijā neiet līdzi
     if (this.state === STATE.ARMED) {
@@ -2039,6 +2045,7 @@ export class Shooter {
     if (this.H && !this.targetProblem) this._drawTargetOverlay(ctx);
     if (this.H && this.targetProblem) this._drawStaleTarget(ctx);
     this._drawExtraTargets(ctx);
+    if (this.H && !this.targetProblem) this._drawMarks(ctx);
     if (this.mode === 'auto' && this.settings.showGuides && this.camera.markers.length) this._drawMyMarkers(ctx);
     if (this.mode === 'manual') this._drawCalPoints(ctx);
     this._drawLaser(ctx); // sarkanais aplis pēdējā detektētā šāviena vietā (paliek ~0.9 s)
@@ -2276,6 +2283,26 @@ export class Shooter {
       ctx.beginPath();
       ctx.moveTo(at.x - k, at.y - k); ctx.lineTo(at.x + k, at.y + k);
       ctx.moveTo(at.x + k, at.y - k); ctx.lineTo(at.x - k, at.y + k);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  // Vingrinājuma iekrāsotās vietas uz kameras attēla; zaļas ir jau trāpītās.
+  _drawMarks(ctx) {
+    if (!this.marks.length) return;
+    ctx.save();
+    ctx.lineWidth = Math.max(3, this.canvas.width / 200);
+    ctx.lineJoin = 'round';
+    for (const mark of this.marks) {
+      // Mērķis citā kamerā šajā attēlā nav redzams.
+      if (mark.target && !this._shownHere(mark)) continue;
+      ctx.beginPath();
+      outline(mark).forEach(([u, v], i) => { const p = this._unitToCanvas(u, v, mark); if (i) ctx.lineTo(p.x, p.y); else ctx.moveTo(p.x, p.y); });
+      ctx.closePath();
+      ctx.fillStyle = mark.done ? 'rgba(53,196,134,.6)' : 'rgba(255,196,0,.62)';
+      ctx.fill();
+      ctx.strokeStyle = mark.done ? '#35c486' : '#ffc400';
       ctx.stroke();
     }
     ctx.restore();
@@ -2588,7 +2615,8 @@ export class Shooter {
       this.catalogBody.appendChild(row);
     });
     // Vadītājam un šāvējam: kļūdu analīze par beigtu sēriju.
-    const analyse = analysisButton(this.shots, { remember: false });
+    // Zonu lapām nobīde no mērķa centra neko nepasaka; to analizē vingrinājuma rezultāts.
+    const analyse = this.sheet ? null : analysisButton(this.shots, { remember: false });
     this.root.querySelector('.shot-analysis').replaceChildren(...(analyse ? [analyse] : []));
   }
 
@@ -2638,10 +2666,12 @@ export class Shooter {
     if (this.targetProblem) return [this.targetProblem === 'moved' ? 'phase.moved' : 'phase.lost', 'bad'];
     switch (this.state) {
       case STATE.CALIBRATING: return ['phase.corner', 'warn', { n: this.calPts.length + 1 }];
-      case STATE.READY: return this.blockedBy() ? ['phase.waitPerson', 'warn'] : ['phase.ready', 'ok'];
+      case STATE.READY: if (this.wrongSheet) return ['sheet.short', 'bad'];
+        return this.blockedBy() ? ['phase.waitPerson', 'warn'] : ['phase.ready', 'ok'];
       case STATE.ARMED: return ['phase.test', '', { n: this.prepShots.length }];
       case STATE.COUNTDOWN: return ['phase.countdown', 'live'];
-      case STATE.LIVE: return ['phase.live', 'live', { n, of }];
+      case STATE.LIVE: if (this.waitSignal) return ['drill.wait', 'warn'];
+        return ['phase.live', 'live', { n, of }];
       case STATE.PAUSED: return ['phase.paused', 'warn', { n, of }];
       default: {
         if (this.mode === 'manual') return ['phase.click', 'warn'];

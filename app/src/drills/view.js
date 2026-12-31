@@ -6,7 +6,11 @@ import { audio } from '../audio.js';
 import { toast } from '../ui.js';
 import { addResult } from '../results.js';
 import { DrillRun } from './run.js';
+import { marksFor } from './marks.js';
+import { reviewView } from './review.js';
 import { sheetById } from '../targets/catalog.js';
+import { sheetsFor } from '../targets/fits.js';
+import { sheetNames } from '../targets/sheetWatch.js';
 import { zoneMax } from '../targets/zoneHit.js';
 import { ruleOf } from './rules.js';
 
@@ -118,9 +122,21 @@ export class DrillView {
         else if (this.run.phase === 'ready' && this._roster() !== this.roster) this._build();
       }
       const ready = String(this.run.isReady);
-      if (ready !== this.bar.dataset.ready) this.render();
+      const wrong = this.session.shooters.map((s) => s.wrongSheet).join();
+      if (ready !== this.bar.dataset.ready || wrong !== this.wrong) { this.wrong = wrong; this.render(); }
     };
     this._watch = requestAnimationFrame(watch);
+  }
+
+  // Uzdevuma vietas uz mērķa katrā logā: kameras attēlā un grafiskajā mērķī.
+  _drawMarks() {
+    const { run } = this;
+    for (const p of run.players) for (const s of p.shooters) {
+      // Nodarbībā dalībnieka mērķus numurē pēc kārtas (run.js); bez tās katrs mērķis ir savā logā.
+      const own = this.lesson && run.targets > 1 ? [s.targetIndex, ...s.extras.map((e) => e.index)].sort((a, b) => a - b) : null;
+      s.marks = marksFor(run, p, (n) => (own ? own[n - 1] + 1 : n)).filter((m) => own || !m.target || m.target === s.targetIndex + 1);
+      s.waitSignal = run.phase === 'wait';
+    }
   }
 
   _present() { return this.session.shooters.filter((s) => !s.blockedBy()); }
@@ -172,7 +188,7 @@ export class DrillView {
 
   close() {
     cancelAnimationFrame(this._watch);
-    this.session?.shooters.forEach((s) => { s.drillBoard = null; });
+    this.session?.shooters.forEach((s) => { s.drillBoard = null; s.marks = []; s.waitSignal = false; });
     this.session = null;
     this.lesson = null;
     this.task = null;
@@ -215,16 +231,15 @@ export class DrillView {
     const { drill, phase } = run;
     const app = el('app');
     if (phase === 'done') app.dataset.drillDone = '1'; else delete app.dataset.drillDone;
-    this.about.textContent = drill.description[lang()];
+    this.about.textContent = `${drill.description[lang()]} · ${t('drill.sheetName', { name: sheetNames(sheetsFor(drill.id)) })}`;
+    this._drawMarks();
     const parts = [];
     if (drill.rounds) parts.push(t('drill.roundOf', { n: Math.min(run.round, drill.rounds), of: drill.rounds }));
     if (drill.knockout) parts.push(t('drill.round', { n: run.round }));
     if (run.note) parts.push(t(run.note.key, run.note.params));
     else if (phase === 'count') parts.push(t('drill.count'));
-    // Atmiņas uzdevumā secību rāda tikai līdz signālam.
-    if (drill.memory && phase === 'wait') parts.push(t('drill.order', { list: targetList(run.plan.order, ' → ') }));
     if (!run.note && phase === 'go') {
-      if (drill.memory) parts.push(t('drill.recall'));
+      if (run.plan.zones) parts.push(t('drill.recall'));
       else if (run.plan.find) parts.push(t('drill.call', { list: findText(run.plan.find) }));
       else if (drill.rule === 'vieta') parts.push(t('drill.call', { list: targetList(run.plan.order, ' → ') }));
       else if (run.plan.order) parts.push(t('drill.order', { list: targetList(run.plan.order, ' → ') }));
@@ -239,6 +254,7 @@ export class DrillView {
     put(this.startBtn, phase === 'done' ? 'drill.again' : 'drill.start');
     // Pēc nodarbības vingrinājuma sastāvs var būt mainījies: gatavību pārbauda jau jaunajam.
     this.startBtn.disabled = run.running || (!(this.lesson && phase === 'done') && !run.isReady);
+    put(this.stopBtn, 'drill.stop'); // valodu varēja nomainīt, kamēr josla nebija lapā
     this.stopBtn.disabled = !run.running;
     if (phase !== 'done') this.sheet.replaceChildren();
   }
@@ -246,6 +262,7 @@ export class DrillView {
   _readyText() {
     const run = this.run;
     if (run.isReady) return t('drill.ready');
+    if (run.players.some((p) => p.shooters.some((s) => s.wrongSheet))) return t('sheet.need');
     if (this.lesson && run.players.length < run.minPlayers) return t('drill.needPlayers', { n: run.minPlayers });
     if (run.players.some((p) => p.shooters.some((s) => run.missingTargets(s)))) return t('drill.lessonTargets', { n: run.targets });
     return t('drill.needTarget');
@@ -270,19 +287,19 @@ export class DrillView {
     window.scrollTo(0, 0);
   }
 
-  _result({ drill, players, winner, standings, rounds }) {
+  _result({ drill, plan, players, winner, standings, rounds }) {
     const duel = !!drill.duel;
     const one = players[0].result;
     // Nodarbībā vairāki dalībnieki vienā vingrinājumā, kas nav duelis: tabula bez uzvarētāja.
     const group = !duel && !!this.lesson && players.length > 1;
     if (group) winner = null;
-    let head, big = null;
-    if (group) head = drill.name[lang()];
-    else if (duel) head = winner === null ? t('drill.draw') : t('drill.winner', { name: players[winner].name });
-    else if (drill.rounds) { head = t('drill.meanTime'); big = seconds(standings[0].mean); }
+    let caption, big = null;
+    if (group) caption = drill.name[lang()];
+    else if (duel) caption = winner === null ? t('drill.draw') : t('drill.winner', { name: players[winner].name });
+    else if (drill.rounds) { caption = t('drill.meanTime'); big = seconds(standings[0].mean); }
     else {
       const line = ruleOf(drill).headline(one, drill);
-      head = t(line.head, line.params);
+      caption = t(line.head, line.params);
       if ('seconds' in line) big = seconds(line.seconds);
       else if (line.big !== undefined) big = shown(line.big);
     }
@@ -292,15 +309,20 @@ export class DrillView {
     if (drill.rounds) cols = [...(duel ? [['drill.colWon', (p, i) => standings[i].won]] : []), ['drill.colMean', (p, i) => seconds(standings[i].mean)], ['drill.colHits', (p, i) => `${standings[i].hits}/${rounds.length}`]];
     else if (drill.knockout) cols = [['drill.colPlace', (p, i) => { const at = rounds.findIndex((r) => r.loser === i); return at < 0 ? (winner === i ? 1 : '—') : players.length - rounds.slice(0, at).filter((r) => r.loser !== null).length; }]];
     else cols = ruleOf(drill).columns.map(([k, get, as]) => [k, (p) => shown(get(p.result), as)]);
-    const table = h('table', { class: 'result-table' },
+    const table = h('table', { class: 'result-table drill-table' },
       h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, t(duel || this.lesson ? 'drill.colName' : 'drill.colWho')), ...cols.map(([k]) => h('th', { scope: 'col' }, t(k))))),
       h('tbody', {}, ...players.map((p, i) => h('tr', { class: winner === i ? 'hi' : null }, h('th', { scope: 'row' }, p.name || t('drill.you')), ...cols.map(([, get]) => h('td', {}, String(get(p, i))))))));
-    const title = h('h2', { tabindex: -1 }, head);
-    this.sheet.replaceChildren(title, ...(big ? [h('p', { class: 'drill-big' }, big)] : []), h('div', { class: 'hist-scroll' }, table),
+    const title = h('h2', { tabindex: -1 }, caption);
+    const single = players.length === 1;
+    this.sheet.classList.toggle('single', single);
+    // Katram dalībniekam mērķis ar trāpījumiem, atskaņošana, analīze un šāvieni.
+    const reviews = players.map((p) => reviewView({ drill, plan, shots: this._split(p.all), name: single ? '' : p.name, remember: single && !this.lesson }));
+    const head = h('div', { class: 'drill-head' }, title, ...(big ? [h('p', { class: 'drill-big' }, big)] : []), h('div', { class: 'hist-scroll' }, table),
       h('div', { class: 'stage-actions' },
         h('button', { type: 'button', class: 'go' }, t('drill.again')),
         ...(this.lesson ? [h('button', { type: 'button', class: 'drill-lanes' }, t('drill.toLanes'))] : [this.task ? h('a', { class: 'btn-link', href: `#/${this.task.route}`, 'data-route': this.task.route }, t(this.task.back)) : h('a', { class: 'btn-link', href: '#/vingrinajumi', 'data-route': 'vingrinajumi' }, t('solo.another'))]),
         h('a', { class: 'btn-link', href: '#/', 'data-route': '' }, t('common.toStart'))));
+    this.sheet.replaceChildren(head, ...(single ? reviews[0] : [h('div', { class: 'drill-reviews' }, ...reviews.map((nodes) => h('section', { class: 'drill-review' }, ...nodes)))]));
     this.sheet.querySelector('button.go').addEventListener('click', () => { audio.click(); this.start(); });
     // Atpakaļ pie pozīcijām: atbrīvot vietas un aicināt nākamos.
     this.sheet.querySelector('.drill-lanes')?.addEventListener('click', () => { audio.click(); this._build(); });

@@ -9,6 +9,31 @@ Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](
 - Automātiski izmanto tikai ierīcē esošu balsi. Ja latviešu balss nav, programma to pasaka un skan signāli; sarakstā var izvēlēties citu, arī tiešsaistes balsi.
 - Vairāku dalībnieku nodarbībā balsī izsauc tikai kopējās komandas, nevis viena loga pogas.
 
+## [0.79.0] – 2026-12-31 (gatavs, gaida Jāņa vārdu testa videi)
+
+Iekļauj arī 0.78.0 un 0.77.1.
+
+- Katram vingrinājumam ir savas derīgās mērķa lapas (B-12). Stūra kodi pasaka tikai mērķa numuru, tāpēc programma tagad salīdzina kameras attēlu ar visu desmit lapu zīmējumiem. Ja priekšā ir cita lapa, logs nosauc redzamo un vajadzīgo, piedāvā to izdrukāt, un sēriju sākt nevar. Neskaidrā attēlā programma neaiztur. Attiecas uz visiem vingrinājumiem, dueļiem un precizitātes sērijām, arī nodarbībā; brīvajā treniņā der jebkura lapa.
+- Ja tā pati kamera redz arī derīgu lapu ar citu numuru, individuāli un ar draugiem logs pāriet uz to pats. Nodarbībā mērķus piešķir vadītājs.
+- „Atmiņa” ir uz lapas „Figūras un cipari”: pēc „Sākt” iekrāsojas trīs figūras, signāla brīdī tās pazūd, un jātrāpa tieši tajās jebkurā secībā. Trāpītā kļūst zaļa. Agrāk tā bija četru gredzenu mērķa pušu secība, ko rādīja tikai tekstā.
+- Vingrinājumos ar nosauktu vietu vai secību (nosauktā vieta, pulkstenis, secība, šaut / nešaut, galva, 2 krūtīs un 1 galvā, apļi, sektori, figūru secība un dueļi) vajadzīgā vieta pēc signāla iekrāsojas uz mērķa kameras un grafiskajā skatā. „Atrodi un trāpi” neiekrāso, jo meklēšana ir pats uzdevums.
+- Līdz signālam loga statuss ir „Gaidi signālu”, nevis „Šauj!”.
+- Uztveršana un punktu skaitīšana nav mainīta. Lapu atpazīšana pārbaudīta ar imitāciju un vienu īsta attēla ekrānuzņēmumu, ne ar īstu kameru.
+
+## [0.78.0] – 2026-12-31 (iekļauts 0.79.0)
+
+- Pēc katra vingrinājuma, dueļa un spēles rezultātā ir grafiskais mērķis ar numurētiem trāpījumiem, „Atskaņot šāvienus”, analīze (precizitāte, ātrākais un vidējais trāpījums, izkliede), poga „Analizēt” un visu šāvienu tabula. Agrāk 39 vingrinājumiem ar savu norisi (arī dienas izaicinājumā un pamatkursā) bija tikai skaitļi (B-10). Vairākiem dalībniekiem katram savs mērķis.
+- Zonu lapām un secībām kļūdu analīze mēra nobīdi no vietas, kurā bija jātrāpa, nevis no lapas centra; tāpat vēsturē un dalībnieka telefonā. Kur katrs šāviens ir uz citu vietu (mērķa puses, diska sektori), programma pasaka, ka kopīgas grupas analīzes nav.
+- Brīvajā treniņā arī ir „Analizēt”.
+- Projektora mērķis: pēc spēles skatuve ar katra šāviena vietu, atskaņošana, garām šāvieni un vidējais laiks starp trāpījumiem.
+- Uztveršana, punkti un saglabātie dati nav mainīti.
+
+## [0.77.1] – 2026-12-31 (iekļauts 0.79.0)
+
+- Vadības lapa: lāzera spiedieni pa pogām vairs nepazūd (B-11). Poga nostrādā arī tad, ja lāzers iedegts blakus un uz pogas uzvests, ja kādu lapas kodu brīdi nenolasa un ja punkts ir blāvāks par balto papīru blakus. Paliekošs gaismas laukums lapu bloķē ne ilgāk par 3 sekundēm, un kameras ekspozīcijas maiņa lapu vairs nepadara nejutīgu.
+- Pogai, uz kuru lāzeru uzved, punkts jāpatur ap ceturtdaļsekundi, tāpēc ceļā pāri „NOTĪRĪT” nekas netiek nospiests. Turēts lāzers pogu nospiež vienu reizi.
+- Mērķu trāpījumu uztveršana un punkti nemainās. Pārbaudīts tikai ar imitāciju.
+
 ## [0.77.0] – 2026-12-31 (testa vidē)
 
 - „Rezultāti” un „Mans progress”: poga „Saglabāt PDF”. Atveras pārlūka drukas logs, kur pārskatu saglabā kā PDF vai izdrukā (09-03).

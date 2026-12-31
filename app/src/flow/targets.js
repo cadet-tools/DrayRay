@@ -5,6 +5,7 @@ import { getLang, put, t } from '../i18n.js';
 import { h } from '../shell/dom.js';
 import { markChoice } from '../dom.js';
 import { SHEETS, sheetById } from '../targets/catalog.js';
+import { sheetsFor } from '../targets/fits.js';
 import { sheetHtml } from '../targets/sheet.js';
 import { BASE_TARGETS } from '../targets/codes.js';
 
@@ -14,9 +15,7 @@ const chosen = { copies: 4, exercise: 'p5', sheet: null };
 
 // Vingrinājums ar savu zonu lapu iesaka to; pārējiem lapas, ko vērtē pēc gredzeniem.
 const recommended = (id) => {
-  const d = drill(id);
-  if (d?.sheet) return d.sheet;
-  return d && (d.rule === 'atrums' || d.rule === 'jaukts' || d.id === 'timed') ? 'silhouette-rings' : 'rings';
+  return sheetsFor(id)?.[0] || 'rings';
 };
 // Cik dažādu mērķu vingrinājumam vajag: duelī pa vienam dalībniekam (2–4).
 const needed = (id) => {

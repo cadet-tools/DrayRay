@@ -7,6 +7,7 @@ import { zoneInfo } from '../targets/zoneHit.js';
 import { finished, firstWins, knockoutLoser, plan, reactionStandings, reactionWinner, result, ruleOf, winner } from './rules.js';
 
 export const DELAY = [2000, 5000]; // nejaušais signāls, ms
+const MEMORY_DELAY = [4000, 6000]; // atmiņas uzdevumā līdz signālam jāpaspēj iegaumēt iekrāsotās figūras
 const PAUSE_MS = 2500;             // starp kārtām un pēc priekšlaicīga šāviena
 const IDLE_ROUNDS = 3;             // izslēgšanā tik kārtas bez neviena šāviena nozīmē neizšķirtu
 
@@ -112,9 +113,10 @@ export class DrillRun {
     this._open();
     if (this.drill.start === 'uzreiz') { this.audio.countBeep(true); this._signal(false); return; }
     this.playing.forEach((s) => { s.countLabel = null; s.render(); });
-    this._set('wait', { key: 'drill.wait' });
+    this._set('wait', { key: this.drill.rule === 'atmina' ? 'drill.remember' : 'drill.wait' });
     this.audio.say?.('ready');
-    this._later(DELAY[0] + this.random() * (DELAY[1] - DELAY[0]), () => this._signal(true));
+    const [from, to] = this.drill.rule === 'atmina' ? MEMORY_DELAY : DELAY;
+    this._later(from + this.random() * (to - from), () => this._signal(true));
   }
 
   _open() {

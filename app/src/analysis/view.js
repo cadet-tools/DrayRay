@@ -37,7 +37,7 @@ export const closeAnalysis = () => document.querySelectorAll('.an-dlg').forEach(
 
 // Logs, kas ietilpst telefona ekrānā: secinājums un viens iemesls uzreiz. remember: paša šāvēja rezultātā
 // izvēlēto roku atceras; vadītāja skatā izvēle attiecas tikai uz šo logu.
-function openAnalysis(shots, remember) {
+function openAnalysis(shots, remember, aimed) {
   closeAnalysis();
   const body = h('div', { class: 'an-body' });
   const close = line('button', 'an.close', {}, { type: 'button', class: 'an-close' });
@@ -54,6 +54,7 @@ function openAnalysis(shots, remember) {
     const nodes = [line('span', 'an.title', {}, { class: 'an-label' }), line('h2', ...title(r)),
       line('p', 'an.facts', { n: r.count, off: num(r.offset, 1), spread: num(r.spread, 1), offMm: num(r.offset * ringMm, 0), spreadMm: num(r.spread * ringMm, 0) }, { class: 'hint' }),
       line('p', 'an.mmNote', { mm: num(ringMm, 1) }, { class: 'hint' })];
+    if (aimed) nodes.push(line('p', 'an.aimed', {}, { class: 'hint' }));
     if (r.early) nodes.push(line('p', 'an.early', {}, { class: 'hint' }));
     nodes.push(evidence(shots, r));
     for (const s of r.seen) nodes.push(line('p', `an.seen.${s}`, {}, { class: 'an-seen' }));
@@ -80,9 +81,10 @@ function openAnalysis(shots, remember) {
 }
 
 // Poga „Analizēt” zem rezultāta; null, ja trāpījumu analīzei par maz.
-export function analysisButton(shots, { remember = true } = {}) {
+// aimed: šāvieni jau pārrēķināti ap vietu, kurā bija jātrāpa (aim.js).
+export function analysisButton(shots, { remember = true, aimed = false } = {}) {
   if (analyseGroup(shots, TARGET_CONFIG).state !== 'ok') return null;
   const b = line('button', 'an.analyse', {}, { type: 'button', class: 'analyse' });
-  b.addEventListener('click', () => openAnalysis(shots.map((s) => ({ ...s })), remember));
+  b.addEventListener('click', () => openAnalysis(shots.map((s) => ({ ...s })), remember, aimed));
   return b;
 }

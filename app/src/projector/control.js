@@ -10,6 +10,7 @@ import { STAGE, createRound, startRound, shoot, tick, platesLeft } from './game.
 import { LOGO_AREA } from './scene.js';
 import { CAL_POINTS, SETTLE_MS, GOOD_CONTRAST, brightness, thresholdFor, findDisc, solveCalibration, offsets } from './calib.js';
 import { RedSpot } from './spot.js';
+import { gameReview } from './review.js';
 import { CHANNEL } from './channel.js';
 
 const CONFIG = { ...TARGET_CONFIG, processWidth: 640 };
@@ -430,7 +431,7 @@ class ProjectorControl {
       h('td', {}, st.shots ? `${Math.round(st.hits / st.shots * 100)} %` : '—'),
       h('td', {}, st.times.length ? st.times.map(num).join(' · ') : '—')));
     return [h('h3', {}, `${head} · ${num(s.endAt - s.startAt)} s`),
-      h('table', {}, h('thead', {}, h('tr', {}, tx('th', 'proj.colShooter'), tx('th', 'proj.hits'), tx('th', 'proj.colAccuracy'), tx('th', 'proj.colTimes'))), h('tbody', {}, ...rows))];
+      h('table', {}, h('thead', {}, h('tr', {}, tx('th', 'proj.colShooter'), tx('th', 'proj.hits'), tx('th', 'proj.colAccuracy'), tx('th', 'proj.colTimes'))), h('tbody', {}, ...rows)), ...gameReview(s, names)];
   }
 
   close() {

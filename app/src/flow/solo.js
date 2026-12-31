@@ -83,7 +83,7 @@ export class SoloView {
     const found = shooter.targetsFound;
     const start = el('soloStart');
     start.disabled = !safe || !found || running;
-    put(start, !safe ? 'solo.needSafety' : !found ? 'solo.needTarget' : 'one.start');
+    put(start, !safe ? 'solo.needSafety' : shooter.wrongSheet ? 'sheet.need' : !found ? 'solo.needTarget' : 'one.start');
     el('soloTest').disabled = !found;
     el('soloTogether').querySelectorAll('button').forEach((b) => { b.disabled = !safe || running; });
     put(el('soloTest'), state === 'armed' ? 'win.testOff' : 'solo.test');
@@ -188,8 +188,8 @@ export class SoloView {
     el('resultMissed').classList.toggle('hidden', !missed);
     if (missed) putRaw(el('resultMissed'), `${t('legend.missed', { n: missed })} · ○`);
     // Pārzīmē tikai jaunai sērijai, lai aizvērts bloks neatveras pats.
-    const series = scored ? shots.map((x) => `${x.u},${x.v}`).join() : '';
-    if (series !== this.analysed) { this.analysed = series; el('resultAnalysis').replaceChildren(...[scored ? analysisButton(shots) : null].filter(Boolean)); }
+    const series = shots.map((x) => `${x.u},${x.v}`).join();
+    if (series !== this.analysed) { this.analysed = series; el('resultAnalysis').replaceChildren(...[analysisButton(shots)].filter(Boolean)); }
     el('resultTraces').setAttribute('aria-pressed', String(this.traces));
     put(el('resultTraces'), 'solo.traces', { state: t(this.traces ? 'win.on' : 'win.off').toLowerCase() });
   }

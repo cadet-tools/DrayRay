@@ -1,7 +1,7 @@
 // Digitālais mērķis ar numurētiem trāpījumiem (maketi 11, 12, 17). Tikai zīmē datus; punktus neskaita.
 import { put } from '../i18n.js';
 import { isFar } from '../scoring.js';
-import { artMarkup } from '../targets/picture.js';
+import { artMarkup, outline } from '../targets/picture.js';
 
 const NS = 'http://www.w3.org/2000/svg';
 const node = (tag, attrs, text) => {
@@ -50,10 +50,11 @@ export function targetSvg(config, label, sheet = null) {
     // Trāpītie gredzeni: zem ciparu un punktu zīmējuma.
     svg.querySelector('.dt-no').before(zones);
   }
+  const marks = node('g', {});
   const lines = node('g', {});
   const dots = node('g', {});
   const banner = node('text', { x: cx, y: cy, class: 'dt-banner' });
-  svg.append(lines, dots, banner);
+  svg.append(marks, lines, dots, banner);
   const raw = (p) => [cx + (p.u - 0.5) * unit, cy + (p.v - targetAspect / 2) * unit];
   // Redzamā laukuma puse; 500 ir tieši lapa. Tālus trāpījumus parāda, attālinot visu mērķi.
   // Zonu lapas zīmējums ir nedaudz augstāks par mērķa kvadrātu.
@@ -66,6 +67,8 @@ export function targetSvg(config, label, sheet = null) {
     svg.setAttribute('viewBox', `${500 - half} ${500 - half} ${2 * half} ${2 * half}`);
     svg.style.setProperty('--zoom', half / 500);
   };
+  // Vingrinājuma iekrāsotās vietas (drills/marks.js).
+  svg.setMarks = (list) => marks.replaceChildren(...list.map((z) => node('polygon', { points: outline(z).map(([u, v]) => raw({ u, v }).join(',')).join(' '), class: z.done ? 'dt-mark done' : 'dt-mark' })));
   const path = (list) => list.map((p) => at(p).join(',')).join(' ');
   // Rezultātā papildus: kustības līnijas, līnija starp trāpījumiem un izcelšana, uzvedot.
   let scores = [];
