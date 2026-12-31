@@ -88,3 +88,6 @@
 .hist-mix{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;align-self:stretch}
 .hist-mix figure{margin:0;min-width:0}
 .hist-mix .dtarget{width:100%;height:auto}
+/* Šaurā telefonā visas sešas kolonnas (arī laiks) ietilpst bez ritināšanas. */
+.mix-table td{white-space:nowrap}
+@media (max-width:480px){.mix-table :is(th,td){padding:6px 4px;font-size:13px}}
