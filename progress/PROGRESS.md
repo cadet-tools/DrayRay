@@ -6,11 +6,11 @@ Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vid
 
 ## Progress pēc prasību skaita
 
-- Uzbūvēts: 107/135 (79%), kods vai darbs ir gatavs
-- Automātiski pārbaudīts: 99/126 (79%), ar imitētu kameru
-- Testa vidē: 84/117 (72%), ir vai ir bijis testa vidē
-- Praktiski aprobēts: 9/124 (7%), Jānis, ar īstām ierīcēm
-- Publicēts: 32/123 (26%), programma izvietota publiskajā vidē
+- Uzbūvēts: 108/136 (79%), kods vai darbs ir gatavs
+- Automātiski pārbaudīts: 100/127 (79%), ar imitētu kameru
+- Testa vidē: 84/118 (71%), ir vai ir bijis testa vidē
+- Praktiski aprobēts: 9/125 (7%), Jānis, ar īstām ierīcēm
+- Publicēts: 32/124 (26%), programma izvietota publiskajā vidē
 
 Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. Tas nav darba stundu vai termiņa mērs.
 
@@ -817,6 +817,7 @@ Pašlaik nekas.
 - 07-10 [Gaida Jāņa aprobāciju] Ceļvedis lietotājam, līdzīgs RouteMaster. Apstiprināts: divos soļos pēc lielo izmaiņu apvienošanas; vispirms sākuma ekrāns un «Pirmā iepazīšanās», pēc tavas pārbaudes pārējais. Ikona izvēlnē, sadaļas ceļvedis no sadaļas, kopējais progress, ritināšana telefonā, jaunumu atzīme · Claude · 0.74.0 · 2026-12-29 · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
 - 07-11 [Gaida Jāņa aprobāciju] Studio ST01–ST16, 1. solis: scenāriju bibliotēka, priekšskatījums, imports un eksports (zars claude/project-thread-pm6k14, docs/uzdevumi/07_studio.md) · Claude · 0.71.0 · 2026-12-29 · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
 - 07-12 [Plānots] Studio ST01–ST16 pārējie soļi: atvēršana nodarbībā, rezultātu sasaiste, profili, aprīkojums, Drive · Claude · 2026-12-29 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- 07-13 [Gaida uz testa vidi] Jaukts vingrinājums Studio: pats izvēlies, kurus vingrinājumus un mērķus likt kopā (piemēram, figūras un gredzenus); punkti katrai lapai un kopā · Claude · 0.82.0 · 2026-12-31 · Zarā heaw0a (0.82.0), vēl nav testa vidē; pārbaudīts tikai ar imitāciju; individuālajā vidē. Vadītāja nodarbībā vēl nevar. docs/uzdevumi/15_jauktie_vingrinajumi.md · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 
 ## 08 · Izaicinājumi un pamatkurss
 
@@ -1122,6 +1123,7 @@ Pašlaik nekas.
 
 ## Kas noticis
 
+- 2026-12-31: Jauktie vingrinājumi Studio uzbūvēti zarā heaw0a (0.82.0), nav testa vidē
 - 2026-12-31: 0.81.1 pabeigta zarā wquo68: visi 0.81.0 pārbaudē atrastie labojumi; pārbaudīts ar imitāciju, gaida tavu atļauju testa videi
 - 2026-12-31: 0.81.1 daļēji apvienota zarā wquo68 (nepabeigta, nav izvietota); viss saglabāts, turpināt no docs/HANDOFF.md
 - 2026-12-31: 0.81.0 ir testa vidē: visi šodienas labojumi vienā versijā un balss komandas; pārbaudīts ar imitāciju un tiešsaistē

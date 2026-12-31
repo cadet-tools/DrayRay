@@ -2399,6 +2399,27 @@
       ]
      ],
      "s": "todo"
+    },
+    {
+     "id": "07-13",
+     "t": "Jaukts vingrinājums Studio: pats izvēlies, kurus vingrinājumus un mērķus likt kopā (piemēram, figūras un gredzenus); punkti katrai lapai un kopā",
+     "d": "2026-12-31",
+     "st": "queued",
+     "facts": {
+      "built": true,
+      "auto": true
+     },
+     "na": [],
+     "agent": "Claude",
+     "ver": "0.82.0",
+     "n": "Zarā heaw0a (0.82.0), vēl nav testa vidē; pārbaudīts tikai ar imitāciju; individuālajā vidē. Vadītāja nodarbībā vēl nevar. docs/uzdevumi/15_jauktie_vingrinajumi.md",
+     "history": [
+      [
+       "2026-12-31T13:10:59Z",
+       "queued"
+      ]
+     ],
+     "s": "built"
     }
    ],
    "link": "https://github.com/cadet-tools/drayray/blob/claude/project-thread-r9jpnf/docs/uzdevumi/07_studio.md"
@@ -3805,6 +3826,10 @@
   }
  ],
  "log": [
+  [
+   "2026-12-31",
+   "Jauktie vingrinājumi Studio uzbūvēti zarā heaw0a (0.82.0), nav testa vidē"
+  ],
   [
    "2026-12-31",
    "0.81.1 pabeigta zarā wquo68: visi 0.81.0 pārbaudē atrastie labojumi; pārbaudīts ar imitāciju, gaida tavu atļauju testa videi"
@@ -9137,7 +9162,8 @@
   "2026-12-31T09:05:00Z#9cca9d",
   "2026-12-31T09:47:53Z#63212c",
   "2026-12-31T12:55:06Z#fdca2d",
-  "2026-12-31T13:10:59Z#db0e79"
+  "2026-12-31T13:10:59Z#db0e79",
+  "2026-12-31T13:10:59Z#de4dd9"
  ],
  "notes": [
   {
