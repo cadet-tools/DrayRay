@@ -1347,7 +1347,7 @@ const TEXTS = {
   'print.ready': [{ zero: '{n} lapu. Drukā A4 formātā, 100% mērogā.', one: '{n} lapa. Drukā A4 formātā, 100% mērogā.', other: '{n} lapas. Drukā A4 formātā, 100% mērogā.' }, { one: '{n} page. Print on A4 at 100% scale.', other: '{n} pages. Print on A4 at 100% scale.' }],
   'print.target': ['Mērķis', 'Target'],
   'print.copies': ['Lapas', 'Pages'],
-  'print.controlHint': ['Novieto kamerai redzamā vietā blakus mērķiem. Lauks nostrādā, kad tajā trāpa divas reizes pēc kārtas.', 'Put it in camera view next to the targets. A panel works after two hits in a row.'],
+  'print.controlHint': ['Novieto blakus mērķiem. Laukā jātrāpa divas reizes pēc kārtas.', 'Put it next to the targets. Hit a panel twice in a row.'],
   'print.sheet': ['DRYRAY — MĒRĶIS {n}', 'DRYRAY — TARGET {n}'],
   'print.foot': ['Ārējais rāmis: {w} × {h} mm. Drukāt 100% mērogā (A4, bez mērogošanas).', 'Outer frame: {w} × {h} mm. Print at 100% scale (A4, no scaling).'],
 

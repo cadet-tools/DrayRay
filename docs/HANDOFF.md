@@ -40,7 +40,7 @@ Testa vidē ir **0.81.0** (`ca97540`), publiski 0.49.3. Nākamā versija **0.81.
 | Vadības lapa visos vingrinājumos, lodziņš līdz malai (06-25) | `claude/project-thread-umzq6v` `88689ef` | apvienots wquo68; tāpat |
 | Pazudis mērķis: rāda visu attēlu un meklē citu; mērķa maiņa sērijas laikā | `claude/project-thread-tdnnrq` `e7d125b` | **nav apvienots un nav pabeigts**; konflikts `app/src/shooter.js` ar zsey8e `04e3f88` |
 
-**Atvērts:** B-13, rokas aizsardzība vadības lapai ar īstu kameru nedarbojas līdz galam; Jānis lēma atstāt un testēt vēl. Risinājums (poga ar diviem trāpījumiem) ir sākts zarā `claude/project-thread-umzq6v`, commiti `ec30d48` un `ffcfeab`: **nepabeigts, vēl neapvienot**; derīgais stāvoklis ir `88689ef`.
+**B-13 (roka nospiež vadības lapas pogas):** pēc Jāņa lēmuma poga nostrādā ar diviem trāpījumiem 3 s laikā (`controlSheet.js`, `AGAIN_MS`). Imitācijā viena rokas kustība pogu vairs nenospiež (0 no 288 tuvu kamerai, agrāk 11; pirksts 0 no 324); roku māj četras reizes pēc kārtas: 4 no 144; pirkstu uz pogas uzliek divreiz pēc kārtas: 34 no 324. Ar īstu kameru un lāzeru vēl jāpārbauda.
 
 **Nākamie soļi:** (1) sagaidīt vai pabeigt `tdnnrq` un apvienot to `wquo68`; (2) pilnais komplekts (`cd tests/audits && node visi.cjs`, ap 30 min) un ekrānu apskate datorā un telefona izmērā; vizuālajām atsaucēm viena dalībnieka skats mainās ar Jāņa vārdu; (3) CONTROL uzskaitē AP soļi no AP-150; (4) **vienreiz** prasīt Jāņa vārdu testa videi; (5) `wquo68` iesūtīt `claude/project-thread-r9jpnf` bez `[skip ci]` (PR 34) un pārbaudīt dzīvajā adresē. Aktīvas aprobācijas aizsardzību neapiet: Jāņa atļauja bija tikai 0.81.0.
 
@@ -84,24 +84,14 @@ EN: In training, one at a time: (1) unplug the camera, (2) cover the lens with y
 
 Automātiski pārbaudīts tikai ar imitētu kameru: `bridinajumi.cjs` grupas kartites, nepareizs, vairaki, atskirt, kameras.
 
-## Nepabeigts darbs: vadības lapas divi trāpījumi (B-13)
-
-**Vadības lapas divi trāpījumi (B-13), NEPABEIGTS, zars `claude/project-thread-umzq6v`, kods ec30d48.** Testa vidē nav; kopīgajā versijā neapvienot, kamēr nav norādes lietotājam.
-
-- **Cēlonis (imitācijā, ar īstu kameru nav apstiprināts):** lapa nospiešanu izlemj pirmajā kadrā, kad redzama tikai rokas mala vai pirksta gals (2–37 šūnas, robeža 40), tikpat maza kā lāzera punkts. Visa roka tuvu kamerai nospieda 11 no 288 reizēm.
-- **Jāņa lēmums 31.12.:** negaidīt vienu vai divus kadrus („var būt ka nepaspēs uztvert lāzeri”); „vienkārši lai 2x dabon lazeri un to arī norādam”. Attiecas uz visām lapas pogām, arī „APTURĒT”. Mērķu uztveršanu nemaina.
-- **Izdarīts:** `app/src/control/controlSheet.js`: pirmais trāpījums pogu sagatavo, otrs tajā pašā pogā 3 s laikā (`AGAIN_MS`) izpilda; der īsi uzplaiksnījumi, turēts lāzers (izslēdz un ieslēdz) un degošs lāzers (aizved prom un atgriez). `sheets()` atdod `again: { zone, left }`, ir atsauce `onFirst(zone, k)`. `tests/audits/vadibas-lapa.mjs` papildināts, 38 no 38 izturēti ar imitāciju.
-- **Nav izdarīts:** (1) `session.js` un `app.js`: `onFirst` vēl nav pieslēgts, tāpēc programma par otro trāpījumu neko nepasaka; (2) lodziņā (`shooter.js` `_drawControlOverlay`) norāde „VĒL 1×”, paziņojums un skaņa; ja darbību nevar izpildīt, iemeslu teikt jau pēc pirmā; (3) teksti `i18n.js` (`print.controlHint`, `studio.ctl.step3`), norāde uz jaunām drukas lapām (`targets/catalog.js`, `sheet.js`; vecajām lapām jāder), palīdzība un abas instrukcijas; (4) `lapas.cjs vadiba` vēl spiež vienreiz, tāpēc tagad neizturēs: pārlikt uz diviem trāpījumiem; (5) roku mērījums ar jauno kārtību (288 gadījumi; agrākā imitācijas skripta kopija ir projekta failos `vadibas-lapa/roka-tuvu-imitacija.mjs`); (6) CHANGELOG un skartās pārbaudes.
-- **Nākamais solis:** punkts (1), tad (2) līdz (6), un gala commit nodot kopīgajai versijai (`claude/project-thread-wquo68`).
-
 ## Aprobācijas solis vadības lapai (0.81.0)
 
 Ieraksta `steps[]` un versijas `approvals[].checks`, kad versija ir testa vidē (modulis `studio`, prasība 06-19, vajag drukāto lapu un lāzeru: `need` P, L).
 
-- **Ko darīt:** noliec vadības lapu kamerai redzamā vietā. 1) Iespīdini „SĀKT” ar īsu uzplaiksnījumu piecas reizes, starp reizēm gaidot 3 s. 2) Piecas reizes iededz lāzeru blakus lapai, uzved uz tās pašas pogas un brīdi paturi. 3) Pāriet lapai priekšā un pamāj ar roku, lāzeru nespiežot. 4) Vienu reizi nospied „NOTĪRĪT”, kad sērija nenotiek. 5) Atver vingrinājumu „Grupēšana” un sāc to vienreiz ar pogu ekrānā, vienreiz no vadības lapas.
-- **Kam jānotiek:** pirmajos divos punktos katrs spiediens nostrādā vienu reizi (sākt un apturēt pamīšus), trešajā nekas netiek nospiests, ceturtajā rezultāts notīrās, piektajā abas reizes ir atskaite 3, 2, 1. Ja kāds spiediens pazūd, komentārā raksti, vai lodziņā tobrīd bija sarkana maska.
-- **EN do:** put the control sheet in camera view. 1) Flash the START panel five times, 3 s apart. 2) Five times switch the laser on next to the sheet, move it onto the same panel and hold briefly. 3) Walk past the sheet and wave a hand without the laser. 4) Press CLEAR once while no series is running. 5) Open Grouping and start it once with the on-screen button and once from the control sheet.
-- **EN expect:** in 1 and 2 every press works once (start and stop in turn), in 3 nothing is pressed, in 4 the result clears, in 5 both starts count down 3, 2, 1. If a press is lost, note whether the box showed the red mask.
+- **Ko darīt:** noliec vadības lapu kamerai redzamā vietā. 1) Iespīdini „SĀKT” ar diviem īsiem uzplaiksnījumiem; atkārto piecas reizes, starp reizēm gaidot 3 s. 2) Piecas reizes iededz lāzeru blakus lapai, uzved uz tās pašas pogas, brīdi paturi, aizved prom un atgriez. 3) Desmit reizes pavelc roku lapai priekšā, arī tuvu kamerai, lāzeru nespiežot. 4) Divas reizes trāpi „NOTĪRĪT”, kad sērija nenotiek. 5) Atver vingrinājumu „Grupēšana” un sāc to vienreiz ar pogu ekrānā, vienreiz no vadības lapas.
+- **Kam jānotiek:** pirmajos divos punktos pēc pirmā trāpījuma lodziņā ir „VĒL 1×”, pēc otrā poga nostrādā vienu reizi (sākt un apturēt pamīšus), trešajā nekas netiek nospiests, ceturtajā rezultāts notīrās, piektajā abas reizes ir atskaite 3, 2, 1. Ja kāds spiediens pazūd, komentārā raksti, vai lodziņā tobrīd bija sarkana maska.
+- **EN do:** put the control sheet in camera view. 1) Flash the START panel twice; repeat five times, 3 s apart. 2) Five times switch the laser on next to the sheet, move it onto the same panel, hold briefly, move it away and back. 3) Ten times wave a hand in front of the sheet, also close to the camera, without the laser. 4) Hit CLEAR twice while no series is running. 5) Open Grouping and start it once with the on-screen button and once from the control sheet.
+- **EN expect:** in 1 and 2 the box shows “1 MORE” after the first hit and the panel works once after the second (start and stop in turn), in 3 nothing is pressed, in 4 the result clears, in 5 both starts count down 3, 2, 1. If a press is lost, note whether the box showed the red mask.
 
 ## Aprobācijas solis mērķiem (0.81.0, zars `phb69s`)
 
