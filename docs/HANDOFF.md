@@ -31,7 +31,7 @@ Versijas testa vidē nonāk secīgi vienā zarā; pirms push uz PR 34 saskaņo a
 
 ## 0.81.1: turpināt no šejienes (31.12. 11:50)
 
-Testa vidē ir **0.81.0** (`ca97540`), publiski 0.49.3. **0.81.1 ir pabeigta zarā `claude/project-thread-wquo68`, NAV izvietota un gaida Jāņa vārdu.**
+Testa vidē ir **0.81.0** (`ca97540`), publiski 0.49.3. **0.81.1 ir pabeigta; Jāņa vārds testa videi saņemts 31.12. 14:46 („kad ieliec slēdzi tad liec iekšā 81 testa vidē”), izvietošana notiek.**
 
 Visi zari ir apvienoti: `zsey8e` (brīdinājumi, „Nav īstais mērķis”), `umzq6v` (vadības lapa visos vingrinājumos, divi trāpījumi), `tdnnrq` (pazuduša mērķa meklēšana), `phb69s` (lapas veida kods, nākamais drukas numurs).
 
