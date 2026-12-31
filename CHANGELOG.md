@@ -2,7 +2,9 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
-## [0.80.1] – 2026-12-31 (zarā, nav testa vidē)
+## [0.81.0] – 2026-12-31 (zarā, nav testa vidē)
+
+Iekļauj arī 0.77.1–0.80.1; tie atsevišķi testa vidē nav bijuši.
 
 - Vadības lapas lodziņā rakstīts, kura lapa tā ir un ko tā vada: „Lapa 2 · Dalībnieks 2” vai „Universālā · Visi”. Ja kamera redz vēl kādu šī dalībnieka lapu, zem lodziņa tā nosaukta (piemēram, „Arī: Universālā · Visi”).
 - Vadības lapas lodziņā ir tā pati sarkanā maska kā mērķiem, bet pēc lapas pašas sliekšņa: redzams, kur lāzeru tobrīd var neuztvert. Ja kamera lapas kodus neredz, sarkans ir viss laukums.
@@ -14,8 +16,9 @@ Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](
 - Brīdinājumi dalībnieka logā ir animētas kartītes ar iemeslu un nākamo soli: „Kamera nav atrasta” (arī atvienota, aizņemta vai neatļauta), „Kamera ir aizsegta”, „Kamera nesūta attēlu”, „Mērķis nav atrasts” un „Mērķi ir vienādi” ar pogu „Drukāt ar citu numuru”. Mērķa kartītē redzams, kurus stūra kodus kamera redz.
 - Aizsegtu kameru programma pamana arī tad, ja attēls nav melns (roka uz objektīva), un pasaka, ja kamera pārstāj sūtīt jaunus kadrus. Uztveršana nav mainīta.
 - Pazudušam mērķim vecā vieta ir pulsējoši stūri, nevis raustīta līnija ar uzrakstu pāri attēlam.
+- Vingrinājumi Grupēšana, Ieskaite, Bez kļūdas, Silueta zonas un Apļi uz silueta tagad sākas ar starta atskaiti 3, 2, 1 tāpat kā pārējās sērijas; agrāk tie sākās uzreiz. Starts no vadības lapas un ar pogu ir vienāds. Vingrinājumos ar nejaušu signālu paliek „Gaidi signālu”.
 
-## [0.80.0] – 2026-12-31 (zarā, nav testa vidē)
+## [0.80.0] – 2026-12-31 (iekļauts 0.81.0)
 
 Iekļauj arī 0.77.1, 0.78.0 un 0.79.0.
 

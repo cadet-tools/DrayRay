@@ -22,8 +22,11 @@ const ART = {
   frozen: () => svg(`${BODY}<g class="va-pause"><circle cx="46" cy="46" r="11"/><path d="M43 41.5v9M49 41.5v9"/></g>`),
   // Tēmeklis meklē; stūri ir mērķa četri kodi, redzamie kļūst zaļi.
   target: () => svg('<path class="va-corner" d="M10 22v-8a4 4 0 0 1 4-4h8"/><path class="va-corner" d="M42 10h8a4 4 0 0 1 4 4v8"/><path class="va-corner" d="M54 42v8a4 4 0 0 1-4 4h-8"/><path class="va-corner" d="M22 54h-8a4 4 0 0 1-4-4v-8"/><rect class="va-dim va-dash" x="20" y="20" width="24" height="24"/><g class="va-reticle"><circle cx="32" cy="32" r="7"/><path d="M32 21v4M32 39v4M21 32h4M39 32h4"/><circle class="va-core" cx="32" cy="32" r="1.8"/></g>'),
-  // Divas vienādas lapas.
-  twin: () => svg('<g class="va-twin"><rect x="10" y="16" width="24" height="32" rx="3"/><rect class="va-code" x="16" y="23" width="12" height="12"/></g><g class="va-twin right"><rect x="30" y="16" width="24" height="32" rx="3"/><rect class="va-code" x="36" y="23" width="12" height="12"/></g><g class="va-equal"><circle cx="32" cy="32" r="10"/><path d="M27.5 29.5h9M27.5 34.5h9"/></g>')
+  // Divi vienādi mērķi tuvojas vienādības zīmei.
+  twin: () => {
+    const one = (x, side) => `<circle class="va-tint" cx="${x}" cy="32" r="20"/><circle class="va-inner" cx="${x}" cy="32" r="12"/><circle class="va-bull" cx="${x}" cy="32" r="4.5"/><path d="M${x} 7v8M${x} 49v8M${side}h8"/>`;
+    return `<svg viewBox="0 0 96 64" aria-hidden="true"><g class="va-twin">${one(28, '3 32')}</g><g class="va-twin right">${one(68, '85 32')}</g><g class="va-equal"><circle cx="48" cy="32" r="11"/><path d="M43 29h10M43 35h10"/></g></svg>`;
+  }
 };
 
 // Iemesls -> [zīmējums, virsraksts, paskaidrojums, kods].

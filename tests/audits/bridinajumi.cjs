@@ -29,13 +29,13 @@ async function run(b, name, viewport, language) {
     await p.click('#exList [data-ex=p3]');
     await p.waitForSelector('#safetyDlg[open]'); await p.click('#safetyOk');
   }
-  const alert = (art) => p.waitForSelector(`.view-alert:not(.hidden) .va-art[data-art=${art}]`, { timeout: 15000 }).then(() => true, () => false);
-  const calm = () => p.waitForFunction(() => window.__cam?.ready && document.querySelector('.view-alert').classList.contains('hidden')
+  const alert = (art) => p.waitForSelector(`.view-target .view-alert:not(.hidden) .va-art[data-art=${art}]`, { timeout: 15000 }).then(() => true, () => false);
+  const calm = () => p.waitForFunction(() => window.__cam?.ready && document.querySelector('.view-target .view-alert').classList.contains('hidden')
     && /^(Gatavs|Ready)/.test(document.querySelector('.phase').textContent), null, { timeout: 30000 }).then(() => true, () => false);
-  const words = () => p.$eval('.va-text', (n) => n.innerText.replace(/\n/g, ' · '));
+  const words = () => p.$eval('.view-target .va-text', (n) => n.innerText.replace(/\n/g, ' · '));
   // Kartīte ietilpst logā, un poga ir spiežama.
   const fits = () => p.evaluate(() => {
-    const box = document.querySelector('.view-target').getBoundingClientRect(), card = document.querySelector('.va-card').getBoundingClientRect();
+    const box = document.querySelector('.view-target').getBoundingClientRect(), card = document.querySelector('.view-target .va-card').getBoundingClientRect();
     return card.left >= box.left - 1 && card.right <= box.right + 1 && card.top >= box.top - 1 && card.bottom <= box.bottom + 1;
   });
   const shot = (what) => p.screenshot({ path: `${__dirname}/shots/bridinajumi_${name}_${language}_${what}.png` });
@@ -45,14 +45,14 @@ async function run(b, name, viewport, language) {
   // Aizsegti trīs stūra kodi: abi kreisie un augšējais labais.
   await p.evaluate(() => { const s = window.__sim; s.page = s.imgs[0]; const c = document.createElement('canvas'); c.width = s.page.width; c.height = s.page.height; const g = c.getContext('2d'); g.drawImage(s.page, 0, 0); g.fillStyle = '#ddd'; g.fillRect(0, 0, c.width, c.height * 0.4); g.fillRect(0, 0, c.width * 0.5, c.height); s.imgs = [c]; });
   await state('merkis pazudis', 'target');
-  ok(`${tag}: rāda, cik kodu redz`, /1/.test(await words()) && await p.locator('.va-corner.on').count() === 1, await words());
+  ok(`${tag}: rāda, cik kodu redz`, /1/.test(await words()) && await p.locator('.view-target .va-corner.on').count() === 1, await words());
   await p.evaluate(() => { window.__sim.imgs = [window.__sim.page]; });
   ok(`${tag}: mērķis atkal redzams, paziņojums pazūd`, await calm());
 
   // Divas lapas ar vienu numuru: kartīte ar saiti uz druku.
   await p.evaluate(() => { const s = window.__sim; s.old = [s.imgs, s.pos]; s.pos = [{ x: 180, y: 60, w: 400 }, { x: 700, y: 60, w: 400 }]; s.imgs = [s.imgs[0], s.imgs[0]]; });
   await state('vienadi merki', 'twin');
-  ok(`${tag}: druka ar brīvu numuru`, await p.isVisible('.va-print') && /from=2&/.test(await p.getAttribute('.va-print', 'href')), await p.getAttribute('.va-print', 'href'));
+  ok(`${tag}: druka ar brīvu numuru`, await p.isVisible('.view-target .va-print') && /from=2&/.test(await p.getAttribute('.view-target .va-print', 'href')), await p.getAttribute('.view-target .va-print', 'href'));
   await p.evaluate(() => { [window.__sim.imgs, window.__sim.pos] = window.__sim.old; });
   ok(`${tag}: viena lapa, paziņojums pazūd`, await calm());
 

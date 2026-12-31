@@ -105,7 +105,7 @@ If the app says the target is lost or has moved, show all four codes to the came
 Under **Exercises** in the individual environment there are also grouping, test series, timed series, speed, precision and speed, on signal, shoot / no-shoot and sequence. Under **Duel** there are six duels for 2–4 players.
 
 1. Choose a type and, if asked, the number of players or targets. Each target needs its own printed sheet, all in view of one camera.
-2. Confirm safety and press **Start**. With a random signal, wait for the beep.
+2. Confirm safety and press **Start**. After the 3, 2, 1 countdown a longer beep sounds; with a random signal there is no countdown, so wait for the beep. Starting from the control sheet works the same way.
 3. A shot before the signal restarts the round; a second early shot does not count and that player loses the round.
 There are also called spot (after the signal, hit the part that is named), memory (after **Start** three shapes are highlighted and disappear at the signal; hit exactly those, in any order), par time, six fast, shot clock, no mistakes, around the clock and 101 (take points off to exactly zero).
 
