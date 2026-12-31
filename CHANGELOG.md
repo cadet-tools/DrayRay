@@ -7,6 +7,7 @@ Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](
 - Vadības lapas lodziņā rakstīts, kura lapa tā ir un ko tā vada: „Lapa 2 · Dalībnieks 2” vai „Universālā · Visi”. Ja kamera redz vēl kādu šī dalībnieka lapu, zem lodziņa tā nosaukta (piemēram, „Arī: Universālā · Visi”).
 - Vadības lapas lodziņā ir tā pati sarkanā maska kā mērķiem, bet pēc lapas pašas sliekšņa: redzams, kur lāzeru tobrīd var neuztvert. Ja kamera lapas kodus neredz, sarkans ir viss laukums.
 - Drukātajai vadības lapai liels uzraksts „LAPA 2” vai „VISI”. Jau izdrukātās lapas der arī turpmāk.
+- Vingrinājumi Grupēšana, Ieskaite, Bez kļūdas, Silueta zonas un Apļi uz silueta tagad sākas ar starta atskaiti 3, 2, 1 tāpat kā pārējās sērijas; agrāk tie sākās uzreiz. Starts no vadības lapas un ar pogu ir vienāds. Vingrinājumos ar nejaušu signālu paliek „Gaidi signālu”.
 
 ## [0.80.0] – 2026-12-31 (zarā, nav testa vidē)
 
