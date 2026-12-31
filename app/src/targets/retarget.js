@@ -19,6 +19,7 @@ const TICK_MS = 200;
 const STEADY_MS = 800;   // tik ilgi jaunajai lapai jābūt redzamai ar visiem četriem kodiem
 const HIDDEN_MS = 3000;  // jau redzamu lapu ņem vai piedāvā tikai tad, ja savs mērķis pazudis tik ilgi (priekšā var būt roka)
 const KNOWN_MS = 1500;   // tik ilgi redzēta lapa skaitās „jau bijusi kamerā”
+const LOST_MS = 500;     // sērijas laikā: tik ilgi savs mērķis nav savā vietā
 const STILL = 0.02;      // lapas centra kustība (kadra daļās), līdz kurai tā skaitās mierīga
 const TURNED = 0.05;     // pēc šādas nobīdes jau redzētai lapai skaidrs, ka pagriezta kamera
 const GONE_MS = 1000;    // piedāvātā lapa pazudusi: jautājumu aizver
@@ -49,7 +50,10 @@ function stateOf(s) {
 
 // Atzīmē, kas kamerā redzams, un cik ilgi savs mērķis pazudis.
 function look(s, st, now) {
-  const own = codes(s.camera, s.targetIndex) >= 2;
+  const n4 = codes(s.camera, s.targetIndex);
+  // Pagriežot kameru, vecā lapa var palikt kadra malā pa daļai: tad tā vairs nav savā vietā un skaitās pazudusi.
+  const slid = s.isActive && s.settings.turning && n4 >= 2 && n4 < 4 && s._turnShift(s.camera.markers) > TURNED;
+  const own = n4 >= 2 && !slid;
   if (s.H) st.used.add(s.targetIndex);
   if (own || !s.H) st.lostAt = null; else st.lostAt ??= now;
   BASE_TARGETS.forEach((_, i) => {
@@ -59,7 +63,7 @@ function look(s, st, now) {
     if (!at) st.steady.delete(i);
     else if (!old || far(old.at, at) > STILL) st.steady.set(i, { at, since: now });
     // Kur lapa bija, kamēr kamera stāvēja mierīgi.
-    if (at && own && !s.targetProblem && !s._moveTo) st.place.set(i, at);
+    if (own && !s.targetProblem && !s._moveTo) { if (at) st.place.set(i, at); else st.place.delete(i); }
   });
 }
 
@@ -72,13 +76,14 @@ function turned(s, st, wanted, now) {
     const at = st.steady.get(i);
     if (i === s.targetIndex || !at || now - at.since < STEADY_MS || twice(s.camera, i) || s.targetOwner?.(i)) return false;
     const was = st.place.get(i);
-    if (beside(st, i) && !(was && far(was, at.at) > TURNED)) return false;
+    // Ja miera stāvoklī lapa nebija redzama visa, tagad tā ir iebraukusi kadrā.
+    if (beside(st, i) && was && far(was, at.at) <= TURNED) return false;
     const cal = calibrationFromMarkers(s.camera.markers, x.ids, TARGET_CONFIG);
     return !!cal && !(wanted && wrongSheet(likeness(s.camera.video, cal.Hinv), wanted));
   });
 }
 
-function candidates(s, st, wanted, now, alone) {
+function candidates(s, st, wanted, now) {
   const list = [];
   BASE_TARGETS.forEach((x, i) => {
     if (i === s.targetIndex || now - (st.steady.get(i)?.since ?? now) < STEADY_MS || twice(s.camera, i) || s.targetOwner?.(i)) return;
@@ -97,8 +102,7 @@ function candidates(s, st, wanted, now, alone) {
   }
   // Vingrinājumam derīga lapa vispirms. Nederīgu, kas jau stāvēja kamerā, nepiedāvā; jaunu paņem, lai logs
   // parādītu, kas ar to nav kārtībā (sheetWatch.js sākt neļauj un pats pāriet uz derīgu, tiklīdz to redz).
-  // Grupā sheetWatch.js mērķus pats nemaina, tāpēc tur nederīgu neņem nemaz.
-  return list.find((c) => !c.wrong) || (alone ? list.find((c) => c.how !== 'ask') : undefined);
+  return list.find((c) => !c.wrong) || list.find((c) => c.how !== 'ask');
 }
 
 export function watchLost({ getSession, busy }) {
@@ -143,14 +147,14 @@ export function watchLost({ getSession, busy }) {
       // Vairākus mērķus vienam cilvēkam izvēlas pats cilvēks, tāpēc tos nemaina.
       if (asking || lesson || s.extras.length || st.lostAt === null || busy()) continue;
       if (s.isLive || s.isPaused) {
-        const next = s.settings.turning && s.targetProblem === 'lost' ? turned(s, st, wanted, now) : -1;
+        const next = s.settings.turning && now - st.lostAt >= LOST_MS ? turned(s, st, wanted, now) : -1;
         if (next < 0 || !s.turnTo(next)) continue;
         st.index = next;
         toast('retarget.turned', 'ok', { n: next + 1, who: who(session, s) });
         continue;
       }
       if (!waiting(s) || !calm(session)) continue;
-      const c = candidates(s, st, wanted, now, !blockedBy);
+      const c = candidates(s, st, wanted, now);
       if (!c) continue;
       if (c.how === 'ask') { if (!document.querySelector('dialog[open]')) ask(session, s, c); continue; }
       take(s, c.i);

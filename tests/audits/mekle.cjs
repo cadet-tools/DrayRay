@@ -133,7 +133,7 @@ const G = {
     await shot(0);
     await pan(p, -1000); await p.waitForTimeout(5000);
     let s = await state(p);
-    ok('izslēgta: sērijā mērķi nemaina, trāpījums paliek', s.target === 1 && s.shots.length === 1 && s.state === 'live' && s.wide, s);
+    ok('izslēgta: sērijā mērķi nemaina, trāpījums paliek', s.target === 1 && s.shots[0]?.[1] === 10 && s.state === 'live' && s.wide, s);
     await pan(p, 1000); await usesNow(p, 1);
     await p.evaluate(() => document.querySelector('#turnSolo [data-turn=on]').click());
     ok('slēdzis abās vietās un saglabāts', await p.evaluate(() => document.querySelector('#turnSet [data-turn=on]').getAttribute('aria-pressed') === 'true' && JSON.parse(localStorage.getItem('dryray_settings_v1')).ui.turning === true));

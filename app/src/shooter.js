@@ -939,8 +939,8 @@ export class Shooter {
   }
 
   // Cik tālu redzamie šī mērķa kodi šajā brīdī ir no savas vietas (kadra daļās); Infinity, ja redz mazāk par diviem.
-  _turnShift() {
-    const model = markerModelCorners(TARGET_CONFIG), { ids } = this.target, now = this.camera.markersNow();
+  _turnShift(now = this.camera.markersNow()) {
+    const model = markerModelCorners(TARGET_CONFIG), { ids } = this.target;
     const keys = Object.keys(ids).map((k) => [k, now.find((m) => m.id === ids[k])]).filter(([, m]) => m);
     if (keys.length < SEEN_CODES) return Infinity;
     return Math.max(...keys.flatMap(([k, m]) => m.corners.map((p, i) => { const want = applyHomography(this.Hinv, model[k][i].x, model[k][i].y); return Math.hypot(want.x - p.x, want.y - p.y); })));
