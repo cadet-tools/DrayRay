@@ -14,6 +14,8 @@ import { initScoreboard, recordSeries, replaceSeries } from './flow/scoreboard.j
 import { watchRounds } from './flow/rounds.js';
 import { DrillView, drillOptions, passMarkFor } from './drills/view.js';
 import { drill as drillById } from './drills/catalog.js';
+import { mixDrill } from './drills/mix.js';
+import { onStartMix } from './studio/start.js';
 import { showSafety } from './flow/safety.js';
 import { SoloView } from './flow/solo.js';
 import { sheetNeed, sheetsFor } from './targets/fits.js';
@@ -356,6 +358,22 @@ async function startTask(task) {
 }
 onStartTask(startTask);
 
+// Studio saliktais jauktais vingrinājums; pēc tā atgriežas Studio. Izvēlēto vingrinājumu nemaina.
+async function startMix(scenario) {
+  if (launching) return;
+  launching = true;
+  loadOpenCv();
+  audio.resume();
+  try {
+    useRole('solo');
+    menu.sync();
+    if (!(await showSafety({ ir: anyIrCamera(state.cameraProfile) }))) return;
+    const drill = mixDrill(scenario.mix, scenario.name);
+    await launch(false, drill.sheets.length, { drill, options: { names: [], minScore: null }, scenario }, { route: 'studio', back: 'mix.back', tag: () => '', done() {} });
+  } finally { launching = false; }
+}
+onStartMix(startMix);
+
 let soloTask = null; // izaicinājums vai kursa nodarbība, kuras dēļ sākts šis treniņš
 function showBack() {
   const link = el('resultOther');
@@ -467,7 +485,8 @@ async function launch(isSolo, friends = 0, task = null, assign = null) {
     solo.open(ex, true);
     showSoloTexts();
   } else {
-    if (task) put(el('appTitle'), `ex.${ex.id}`);
+    if (task?.scenario) putRaw(el('appTitle'), task.scenario.name);
+    else if (task) put(el('appTitle'), `ex.${ex.id}`);
     else putRaw(el('appTitle'), exerciseName(ex, friends ? shotsFor(ex, state.shotCount) : state.shotCount));
     showBack();
   }
@@ -481,11 +500,12 @@ async function launch(isSolo, friends = 0, task = null, assign = null) {
   if (no !== launchNo) return;
   persist();
 
-  const { detectionMode, cameraProfile, names, deviceIds, cameraLabels } = state;
+  const { cameraProfile, names, deviceIds, cameraLabels } = state;
+  const detectionMode = task?.scenario?.detection || state.detectionMode;
   const scored = ex.scored;
   const shotCount = task ? Infinity : assign?.shots ? assign.shots : isSolo || friends ? shotsFor(ex, state.shotCount) : state.shotCount;
   const common = {
-    deviceIds, cameraLabels, shotCount, detectionMode, cameraProfile, sheets: sheetsFor(ex.id), openPhone: RELAY_URL ? openPhoneDialog : null,
+    deviceIds, cameraLabels, shotCount, detectionMode, cameraProfile, sheets: task?.drill.sheets ? [...new Set(task.drill.sheets.flat())] : sheetsFor(ex.id), windowSheets: task?.drill.sheets || null, openPhone: RELAY_URL ? openPhoneDialog : null,
     controlTarget: (sheet) => (controlShared(current) ? 'all' : controlScope(sheet)),
     controlShared: () => controlShared(current),
     controlState: (sheet) => controlState(current, sheet),
@@ -542,7 +562,7 @@ async function launch(isSolo, friends = 0, task = null, assign = null) {
     if (session !== current) return;
     renderCameraPicks();
     renderPosts();
-    if (task) drillView.open({ ...task, session: current, history: { distance: () => state.distance || null }, task: assign });
+    if (task) drillView.open({ ...task, session: current, history: { distance: () => (task.scenario ? task.scenario.distance : state.distance) || null }, task: assign });
   } catch (e) {
     console.error(e);
     if (session === current) setStatus(el('appStatus'), 'status.error', 'bad', { msg: e.message || e });

@@ -17,3 +17,6 @@ export function sheetsFor(id) {
   if (d?.sheet) return [d.sheet];
   return d && (d.rule === 'atrums' || d.rule === 'jaukts' || d.id === 'timed') ? RINGS.slice().reverse() : RINGS;
 }
+
+// Derīgās lapas šim logam: jauktajā vingrinājumā katram logam savas (setup.windowSheets), citur visiem vienas.
+export const wantedFor = (setup, shooter) => setup.windowSheets?.[shooter.index - 1] || setup.sheets;

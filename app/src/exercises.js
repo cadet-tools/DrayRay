@@ -21,7 +21,10 @@ export const EXERCISES = [
   ...DRILLS.map((d) => ({ id: d.id, shots: d.shots, group: d.group, icon: iconOf(d), scored: true, drill: true }))
 ];
 
-export const exercise = (id) => EXERCISES.find((e) => e.id === id) || EXERCISES[0];
+// Studio saliktais jauktais vingrinājums (drills/mix.js): sarakstā tā nav, jo sastāvs ir scenārijā.
+const MIX = { id: 'mix', shots: null, group: '', icon: 'target', scored: true, drill: true };
+
+export const exercise = (id) => (id === MIX.id ? MIX : EXERCISES.find((e) => e.id === id) || EXERCISES[0]);
 
 // Sērijas garums; „savs skaits” ņem lietotāja ievadīto.
 export const shotsFor = (ex, custom) => (ex.shots === null ? custom : ex.shots);

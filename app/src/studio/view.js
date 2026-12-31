@@ -30,7 +30,8 @@ function fit() {
 }
 
 // participant: loga numurs, no kura Studio atvērts; bez tā rāda kopīgo skatu.
-export function studioView({ participant = 0 } = {}) {
+// dialog: atvērts virs treniņa; tad citu treniņu no tā nesāk.
+export function studioView({ participant = 0, dialog = false } = {}) {
   const root = h('div', { class: 'studio' });
   const lang = getLang();
   if (participant) tab = 'control';
@@ -105,7 +106,7 @@ export function studioView({ participant = 0 } = {}) {
       return b;
     }));
     if (tab === 'scenarios') {
-      root.replaceChildren(tabs, ...scenarioPanel({ redraw: draw }));
+      root.replaceChildren(tabs, ...scenarioPanel({ redraw: draw, dialog }));
       focusKey(focus);
       return;
     }

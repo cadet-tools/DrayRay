@@ -12,6 +12,8 @@ import { sheetById } from '../targets/catalog.js';
 import { sheetNeed, sheetsFor } from '../targets/fits.js';
 import { sheetNames } from '../targets/sheetWatch.js';
 import { zoneMax } from '../targets/zoneHit.js';
+import { MIX_ID } from './mix.js';
+import { mixBoard, mixMarks, mixMessage, mixRecord, mixResult, mixSheets } from './mixView.js';
 import { ruleOf } from './rules.js';
 
 export const PASS_MARKS = [50, 60, 70, 80, 90];
@@ -87,6 +89,9 @@ const item = (x) => (typeof x !== 'string' ? t('target.n', { n: x }) : /^(dot-)?
 const targetList = (list, sep) => list.map(item).join(sep);
 const findText = (f) => (f.kind ? `${t(`drill.shade.${f.color}`)} ${t(`drill.shape.${f.kind}`)}` : t('drill.findNumber', { shade: t(`drill.shade.${f.color}`), n: f.number }));
 
+// Vienas jauktā vingrinājuma daļas uzdevums vārdos.
+const taskText = (plan) => (plan.zones ? t('drill.recall') : plan.find ? t('drill.call', { list: findText(plan.find) }) : plan.order ? t('drill.order', { list: targetList(plan.order, ' → ') }) : '');
+
 export class DrillView {
   constructor() {
     this.bar = h('section', { class: 'drill-bar', 'aria-labelledby': 'appTitle' },
@@ -104,14 +109,15 @@ export class DrillView {
   // session jau palaista; options no drillOptions.
   // task: dienas izaicinājums vai kursa nodarbība (app.js launch): { tag(), done(record), route, back }.
   // lesson: { groupName(), onResult(shooter, shots) } — vadītāja nodarbība: dalībnieki ir tie, kas ir pozīcijās.
-  open({ drill, session, options, history, lesson = null, task = null }) {
+  // scenario: Studio scenārijs, no kura salikts jauktais vingrinājums.
+  open({ drill, session, options, history, lesson = null, task = null, scenario = null }) {
     this.close();
     const d = options.minScore && drill.pass ? { ...drill, pass: { minScore: options.minScore } } : drill;
-    Object.assign(this, { drill: d, session, options, history, lesson, task });
+    Object.assign(this, { drill: d, session, options, history, lesson, task, scenario });
     el('shooterGrid').before(this.bar, this.sheet);
     el('app').dataset.drill = d.id;
     // Zonu lapas vingrinājumā logi punktus skaita un mērķi zīmē pēc lapas.
-    session.shooters.forEach((s) => { s.sheet = d.sheet ? sheetById(d.sheet) : null; });
+    session.shooters.forEach((s, w) => { const id = d.parts ? d.parts.find((x) => x.window === w)?.drill.sheet : d.sheet; s.sheet = id ? sheetById(id) : null; });
     this._build();
     const watch = () => {
       if (!this.run) return;
@@ -131,6 +137,7 @@ export class DrillView {
   // Uzdevuma vietas uz mērķa katrā logā: kameras attēlā un grafiskajā mērķī.
   _drawMarks() {
     const { run, drill } = this;
+    if (drill.parts) { mixMarks(run); return; }
     for (const p of run.players) for (const s of p.shooters) {
       // Nodarbībā dalībnieka mērķus numurē pēc kārtas (run.js); bez tās katrs mērķis ir savā logā.
       const own = this.lesson && run.targets > 1 ? [s.targetIndex, ...s.extras.map((e) => e.index)].sort((a, b) => a - b) : null;
@@ -184,12 +191,12 @@ export class DrillView {
   _split(list) {
     const { drill } = this;
     let last = 0;
-    return list.map((s) => { const time = Math.max(0, s.t - last); last = drill.rounds || drill.knockout ? 0 : s.t; return { u: s.u, v: s.v, score: s.score, time, target: s.mark || s.target, trace: s.trace }; });
+    return list.map((s) => { const time = Math.max(0, s.t - last); last = drill.rounds || drill.knockout ? 0 : s.t; return { u: s.u, v: s.v, score: s.score, time, target: s.mark || s.target, trace: s.trace, ...(s.part ? { part: s.part } : {}) }; });
   }
 
   close() {
     cancelAnimationFrame(this._watch);
-    this.session?.shooters.forEach((s) => { s.drillBoard = null; s.marks = []; s.tintSheet = false; s.waitSignal = false; });
+    this.session?.shooters.forEach((s) => { s.drillBoard = null; s.root.classList.remove('mix-now'); s.marks = []; s.tintSheet = false; s.waitSignal = false; });
     this.session = null;
     this.lesson = null;
     this.task = null;
@@ -233,7 +240,7 @@ export class DrillView {
     const { drill, phase } = run;
     const app = el('app');
     if (phase === 'done') app.dataset.drillDone = '1'; else delete app.dataset.drillDone;
-    this.about.textContent = `${drill.description[lang()]} · ${t('drill.sheetName', { name: sheetNames(sheetsFor(drill.id)) })}`;
+    this.about.textContent = drill.parts ? mixSheets(run) : `${drill.description[lang()]} · ${t('drill.sheetName', { name: sheetNames(sheetsFor(drill.id)) })}`;
     this._drawMarks();
     const parts = [];
     if (drill.rounds) parts.push(t('drill.roundOf', { n: Math.min(run.round, drill.rounds), of: drill.rounds }));
@@ -241,7 +248,8 @@ export class DrillView {
     if (run.note) parts.push(t(run.note.key, run.note.params));
     else if (phase === 'count') parts.push(t('drill.count'));
     if (!run.note && phase === 'go') {
-      if (run.plan.zones) parts.push(t('drill.recall'));
+      if (drill.parts) parts.push(mixMessage(run, (pl) => taskText(pl)));
+      else if (run.plan.zones) parts.push(t('drill.recall'));
       else if (run.plan.find) parts.push(t('drill.call', { list: findText(run.plan.find) }));
       else if (drill.rule === 'vieta') parts.push(t('drill.call', { list: targetList(run.plan.order, ' → ') }));
       else if (run.plan.order) parts.push(t('drill.order', { list: targetList(run.plan.order, ' → ') }));
@@ -250,7 +258,8 @@ export class DrillView {
     } else if (phase === 'ready' && !run.note) parts.push(this._readyText());
     this.message.textContent = parts.join(' · ');
     this.message.dataset.phase = phase;
-    this.board.replaceChildren(...run.players.map((p, i) => h('li', { class: p.out ? 'out' : null, style: `--sh:${p.shooters[0].color}` },
+    if (drill.parts) this.board.replaceChildren(...mixBoard(run));
+    else this.board.replaceChildren(...run.players.map((p, i) => h('li', { class: p.out ? 'out' : null, style: `--sh:${p.shooters[0].color}` },
       h('b', {}, p.name || t('drill.you')), h('span', {}, this._status(p, i)))));
     this.bar.dataset.ready = String(run.isReady);
     put(this.startBtn, phase === 'done' ? 'drill.again' : 'drill.start');
@@ -265,7 +274,7 @@ export class DrillView {
     const run = this.run;
     if (run.isReady) return t('drill.ready');
     const wrong = run.players.flatMap((p) => p.shooters).find((s) => s.wrongSheet);
-    if (wrong) return t(sheetNeed(wrong.wrongSheet));
+    if (wrong) return run.drill.parts ? t('mix.needSheets') : t(sheetNeed(wrong.wrongSheet));
     if (this.lesson && run.players.length < run.minPlayers) return t('drill.needPlayers', { n: run.minPlayers });
     if (run.players.some((p) => p.shooters.some((s) => run.missingTargets(s)))) return t('drill.lessonTargets', { n: run.targets });
     return t('drill.needTarget');
@@ -278,6 +287,7 @@ export class DrillView {
       const shots = this._split(p.all);
       if (shots.length) {
         const kept = addResult({ exercise: drill.id, participant: this.lesson ? shooter.index : drill.duel ? p.n : 0, group: !!(drill.duel || this.lesson), distance: this.history.distance(), shots, task: this.task?.tag() || '',
+          ...(drill.id === MIX_ID ? { mix: mixRecord(this.run, this.scenario), scenarioId: this.scenario?.id, scenarioRev: this.scenario?.rev } : {}),
           set: drill.duel || this.lesson ? this.run.session.setId : '',
           ...(this.lesson ? { name: shooter.name || '', groupName: this.lesson.groupName() } : {}) });
         if (kept?.unsaved) toast('toast.historyFull', 'warn');
@@ -291,6 +301,7 @@ export class DrillView {
   }
 
   _result({ drill, plan, players, winner, standings, rounds }) {
+    if (drill.parts) { this._mixResult(); return; }
     const duel = !!drill.duel;
     const one = players[0].result;
     // Nodarbībā vairāki dalībnieki vienā vingrinājumā, kas nav duelis: tabula bez uzvarētāja.
@@ -329,5 +340,16 @@ export class DrillView {
     this.sheet.querySelector('button.go').addEventListener('click', () => { audio.click(); this.start(); });
     // Atpakaļ pie pozīcijām: atbrīvot vietas un aicināt nākamos.
     this.sheet.querySelector('.drill-lanes')?.addEventListener('click', () => { audio.click(); this._build(); });
+  }
+
+  // Jauktais: punkti katrai daļai un kopā, un katrai daļai savs mērķis ar trāpījumiem.
+  _mixResult() {
+    const actions = h('div', { class: 'stage-actions' },
+      h('button', { type: 'button', class: 'go' }, t('drill.again')),
+      h('a', { class: 'btn-link', href: '#/studio', 'data-route': 'studio' }, t('mix.back')),
+      h('a', { class: 'btn-link', href: '#/', 'data-route': '' }, t('common.toStart')));
+    this.sheet.classList.remove('single');
+    this.sheet.replaceChildren(...mixResult(this.run, actions));
+    this.sheet.querySelector('button.go').addEventListener('click', () => { audio.click(); this.start(); });
   }
 }
