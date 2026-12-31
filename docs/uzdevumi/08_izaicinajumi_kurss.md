@@ -22,7 +22,7 @@ Tekstus atzīmē kā melnrakstu, līdz Jānis apstiprina. Skaitliskos sliekšņu
 ## Gatavs, kad
 Kursu var iziet no 1. līdz 8. nodarbībai; progress saglabājas.
 
-## Izdarīts: 0.76.0 (31.12.2026., zarā, nav testa vidē)
+## Izdarīts: 0.76.0 (31.12.2026., testa vidē ar 0.77.0)
 
 Pārbaudīts tikai ar imitētu kameru (`tests/audits/izaicinajumi.cjs`), ne ar īstu lāzeru.
 

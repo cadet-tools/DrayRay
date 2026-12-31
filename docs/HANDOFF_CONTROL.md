@@ -1,6 +1,6 @@
 # DRYRAY CONTROL un progresa uzskaites nodošana (30.12.2026.)
 
-Šis papildina [HANDOFF.md](HANDOFF.md). Sākumpunkts visam projektam ir `docs/SAKT_SEIT.md` (zarā `claude/project-thread-bpo023` un `main`).
+Šis papildina [HANDOFF.md](HANDOFF.md). Sākumpunkts visam projektam ir `docs/SAKT_SEIT.md` (zarā `claude/project-thread-r9jpnf` un `main`).
 
 ## Kur kas ir
 
@@ -18,7 +18,7 @@ Datu maiņa: `git pull`, labo `data.json` (`updated` vēlāks par iepriekšējo)
 
 ## Stāvoklis
 
-- CONTROL 1.5.0 ir izvietots. Testa vidē 0.74.0, publiski 0.49.3.
+- CONTROL 1.6.1 ir izvietots. Testa vidē 0.77.0, publiski 0.49.3.
 - Aprobācijas punkti ir līdz AP-83, piezīmes līdz PZ-223, kļūdas līdz B-06, lēmumi līdz L19, darbi līdz W18.
 - Nesaglabātu izmaiņu šim darbam nav.
 

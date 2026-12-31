@@ -12,12 +12,12 @@ Pašreizējais stāvoklis, zari un kurš drīkst ko darīt: **[docs/HANDOFF.md](
 
 **Kas šobrīd notiek ar DRYRAY** (plāns pa posmiem, progress, idejas, gaidāmie lēmumi), mašīnlasāmi: [progress/data.json](https://raw.githubusercontent.com/cadet-tools/DrayRay/claude/project-thread-v2vjrk/progress/data.json). Lasīšanas un atjaunošanas kārtība: [progress/README.md](https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-v2vjrk/progress/README.md). Cilvēkam to rāda testa vides lapa `#/izstrades-progress-un-plans`. Kamēr lapa nav `main`, abi faili ir zarā `claude/project-thread-v2vjrk`.
 
-## Pašreizējā fāze (29.12.2026.): publiski 0.49.3, testa vidē apvienotā versija
+## Pašreizējā fāze (31.12.2026.): publiski 0.49.3, testa vidē apvienotā versija
 
 - Codex dizaina audits ir pabeigts; Codex veikto dizainu nesabojā. Pamats: [dizaina dokuments](docs/DRYRAY_DIZAINS.md) un [ekrānu saraksts](docs/DRYRAY_EKRANI.md).
 - Testa vidē ir apvienotais zars (PR 34); jaunas versijas tajā liek secīgi, saskaņojot starp darbiem. Kas kurā zarā: [nodošana](docs/HANDOFF.md).
 - Aprobāciju atzīmē tikai [DRYRAY CONTROL](https://dryray-control.cadet-latvia.workers.dev); kopš 31.12. arī integrētā aprobācijas režīma (K-19) panelī esošajā testa vidē, ar to pašu datu uzskaiti. Jaunas testa vai aprobācijas vides neveido (Jānis 30.12.).
-- Visa gatavā funkcionalitāte ir vienā testa versijā, zarā `claude/project-thread-r9jpnf` (K-20, [karte](docs/nodosana/ZARI.md)). Jaunu darbu sāk no tā un pabeigtu tajā atgriež. Jaunu zaru veido tikai ar skaidru mērķi un integrācijas plānu.
+- Visa gatavā funkcionalitāte ir vienā testa versijā, zarā `claude/project-thread-r9jpnf` (K-20, [karte](docs/nodosana/ZARI.md)). Tur ir arī spēkā esošā dokumentācija. Katru jaunu darbu sāk no tā jaunākā stāvokļa (`git fetch`) un pabeigtu tajā atgriež (Jānis 31.12.). Jaunu zaru veido tikai ar skaidru mērķi un integrācijas plānu.
 - Publiskajā vidē neko neliek bez Jāņa vārda. Zarus, vēsturiskās versijas, prasības un funkcijas nedzēš.
 - Jaunam skatam izmanto kopīgos komponentus un dizaina mainīgos. Bez Jāņa atļaujas nemaina apstiprināto izskatu, zīmola elementus vai atsauces.
 - Pirms izvietošanas izpilda [vizuālās pārbaudes](docs/DRYRAY_TEST_PLAN.md#vizuālā-regresija). Atsauces automātiski nepārraksta.

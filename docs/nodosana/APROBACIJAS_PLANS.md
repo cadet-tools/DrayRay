@@ -1,6 +1,6 @@
 # Aprobācijas plāns
 
-Ģenerēts ar [registri.py](registri.py). Testa versija: **0.74.0**. Aprobāciju atzīmē tikai [DRYRAY CONTROL](https://dryray-control.cadet-latvia.workers.dev); šis ir pilnais saraksts, no kā veidot punktus, un pamats P16–P25 režīmam.
+Ģenerēts ar [registri.py](registri.py). Testa versija: **0.77.0**. Aprobāciju atzīmē tikai [DRYRAY CONTROL](https://dryray-control.cadet-latvia.workers.dev); šis ir pilnais saraksts, no kā veidot punktus, un pamats P16–P25 režīmam.
 
 Statusi: Nav pārbaudīts, Aprobācija uzsākta, Aprobēts, Aprobēts ar piezīmēm, Neizturēja pārbaudi, Gaida labojumu, Gaida atkārtotu aprobāciju, Bloķēts, Nav attiecināms (ar pamatojumu). Automātiska pārbaude nav aprobācija. Agrāks apstiprinājums neattiecas automātiski uz jaunu versiju: ja iespēja mainīta, statusu maina uz „Gaida atkārtotu aprobāciju” un veco ierakstu patur; nesaistīts labojums aprobāciju neanulē.
 
@@ -106,7 +106,7 @@ Punkta ID ir `APR-` + prasības ID. Komentārs, pierādījumi un datums tukši, 
 | APR-08-02 | Pamatkurss: drošība, stāja, satvēriens, tēmēšana, elpošana, mēlīte, sērija, ieskaite | Izaicinājumi un pamatkurss | 0.76.0 | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | – | – |
 | APR-09-01 | Dalībnieku grupas un salīdzinājums (daļa izdarīta agrāk) | Vadītāja vide | – | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | – | – |
 | APR-09-02 | Nodarbība ar visiem uzdevumu veidiem, dueļiem un trasēm | Vadītāja vide | vēl nav uzbūvēts | dators un telefons, Chrome un Safari | – | Nav pārbaudīts | – | – | – |
-| APR-09-03 | Rezultātu tabula PDF un CSV | Vadītāja vide | vēl nav uzbūvēts | dators un telefons, Chrome un Safari | – | Nav pārbaudīts | – | – | – |
+| APR-09-03 | Rezultātu tabula PDF un CSV | Vadītāja vide | 0.77.0 | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | – | – |
 | APR-09-04 | Dalībnieka QR uz savu pārskatu ar «Saglabāt sev» | Vadītāja vide | vēl nav uzbūvēts | dators un telefons, Chrome un Safari | – | Nav pārbaudīts | – | – | – |
 | APR-10-01 | Licenču serveris, izmēģinājumi, organizāciju vietas, kodi | Licences un maksa | vēl nav uzbūvēts | dators un telefons, Chrome un Safari | – | Nav pārbaudīts | – | – | – |
 | APR-11-01 | Praktiskā sistēmas un drošības pārbaude ar īstu aprīkojumu | Testēšana ar īstu aprīkojumu un dzinēja kļūdas | vēl nav uzbūvēts | dators, web kamera (Logi C270), sarkans lāzers | – | Nav pārbaudīts | – | – | – |
@@ -211,13 +211,13 @@ Punkta ID ir `APR-` + prasības ID. Komentārs, pierādījumi un datums tukši, 
 | AP-73 | Pēc pabeigšanas redzams 100% un „Atkārtot” | 0.73.0 | Nav attiecināms | 0.73.0 ceļvedi noraidīji 29.12. (B-06); to aizstāj 0.74.0 punkti AP-76 līdz AP-82 |
 | AP-74 | Vadītāja vidē soļi rāda nodarbību un rezultātus | 0.73.0 | Nav attiecināms | 0.73.0 ceļvedi noraidīji 29.12. (B-06); to aizstāj 0.74.0 punkti AP-76 līdz AP-82 |
 | AP-75 | Pārējām 6 tēmām ir „Izstrādē”, un „Atvērt sadaļu” strādā | 0.73.0 | Nav attiecināms | 0.73.0 ceļvedi noraidīji 29.12. (B-06); to aizstāj 0.74.0 punkti AP-76 līdz AP-82 |
-| AP-76 | „?” augšā atver ceļvedi jebkurā sadaļā | 0.74.0 | Nav pārbaudīts | – |
+| AP-76 | „?” augšā atver ceļvedi jebkurā sadaļā | 0.74.0, 0.74.1 | Nav pārbaudīts | – |
 | AP-77 | Lauks „Ko gribi izdarīt?” atrod scenāriju | 0.74.0 | Nav pārbaudīts | – |
-| AP-78 | „Vadi mani” apliek gredzenu īstajai pogai un pēc nospiešanas rāda nākamo | 0.74.0 | Nav pārbaudīts | – |
-| AP-79 | Kartīte neaizsedz spiežamo pogu ne datorā, ne telefonā | 0.74.0 | Nav pārbaudīts | – |
+| AP-78 | „Vadi mani” apliek gredzenu īstajai pogai un pēc nospiešanas rāda nākamo | 0.74.0, 0.74.1 | Nav pārbaudīts | – |
+| AP-79 | Kartīte neaizsedz spiežamo pogu ne datorā, ne telefonā | 0.74.0, 0.74.1 | Nav pārbaudīts | – |
 | AP-80 | „Paslēpt”, „Atpakaļ”, „Izlaist” un × strādā | 0.74.0 | Nav pārbaudīts | – |
 | AP-81 | Progress un iesāktais solis paliek pēc pārlādes | 0.74.0 | Nav pārbaudīts | – |
-| AP-82 | Teksti ir saprotami latviski un angliski | 0.74.0 | Nav pārbaudīts | – |
+| AP-82 | Teksti ir saprotami latviski un angliski | 0.74.0, 0.74.1 | Nav pārbaudīts | – |
 | AP-83 | Cik logu var salikt ar savām kamerām un telefoniem (robeža 12) | 0.62.0 | Nav pārbaudīts | Līdz 30.12. kļūdaini ar ID AP-12, kas jau piederēja citai pārbaudei (vingrinājumi, dueļi un bibliotēka) |
 | AP-84 | Sēriju un piegājienu skaitu var mainīt pie pozīcijām | 0.74.0 | Nav pārbaudīts | Defekts F01, labots 0.47.0 |
 | AP-85 | Telefona un datora kamera neņem vienu un to pašu mērķi | 0.74.0 | Nav pārbaudīts | Defekts F02, labots 0.47.0 |
@@ -260,15 +260,23 @@ Punkta ID ir `APR-` + prasības ID. Komentārs, pierādījumi un datums tukši, 
 | AP-122 | Rezultātu ekrāns otram monitoram | 0.74.0 | Nav pārbaudīts | Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija |
 | AP-123 | Izstrādātāja režīms ar žurnālu | 0.74.0 | Nav pārbaudīts | Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija |
 | AP-124 | Konts, dati un privātums | 0.74.0 | Nav pārbaudīts | Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija |
-| AP-125 | Sēriju vēsture, grafiki un CSV | 0.74.0 | Nav pārbaudīts | Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija |
+| AP-125 | Sēriju vēsture, grafiki un CSV | 0.74.0, 0.77.0 | Nav pārbaudīts | Atkārtot: sadaļa mainīta 0.75.0–0.77.0 |
 | AP-126 | Dalībnieku grupas un salīdzinājums | 0.74.0 | Nav pārbaudīts | Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija |
 | AP-127 | Visas mērķu bibliotēkas druka | 0.74.0 | Nav pārbaudīts | Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija |
-| AP-128 | Studio scenāriju bibliotēka | 0.74.0 | Nav pārbaudīts | Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija |
+| AP-128 | Studio scenāriju bibliotēka | 0.74.0, 0.77.0 | Nav pārbaudīts | Atkārtot: sadaļa mainīta 0.75.0–0.77.0 |
 | AP-129 | CONTROL sadaļas un atzīmes | 0.74.0 | Nav pārbaudīts | Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija |
 | AP-130 | CONTROL tēma un teksta izmērs | 0.74.0 | Nav pārbaudīts | Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija |
 | AP-131 | Kļūdas atzīmēšana uz attēla | 0.74.0 | Nav pārbaudīts | Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija |
 | AP-132 | Piezīmes no Claude saziņas | 0.74.0 | Nav pārbaudīts | Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija |
 | AP-133 | Aprobācijas režīms | 0.74.0 | Nav pārbaudīts | Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija |
+| AP-134 | Ceļvedis neizlaiž drošības laukus | 0.74.1 | Nav pārbaudīts | – |
+| AP-135 | Ceļvedis izskaidro dalībnieku iestatījumus | 0.74.1 | Nav pārbaudīts | – |
+| AP-136 | Ceļveža kartītes ir bez tukšiem robiem | 0.74.1 | Nav pārbaudīts | – |
+| AP-137 | Progresa līkne | 0.77.0 | Nav pārbaudīts | – |
+| AP-138 | Studio gatavie scenāriji vadītāja nodarbībai | 0.77.0 | Nav pārbaudīts | – |
+| AP-139 | Dienas izaicinājums | 0.77.0 | Nav pārbaudīts | – |
+| AP-140 | Pamatkurss un tā teksti | 0.77.0 | Nav pārbaudīts | – |
+| AP-141 | Rezultātu pārskats PDF failā | 0.77.0 | Nav pārbaudīts | – |
 
 ## C. Agrākās aprobāciju kārtas (vēsture, neko nedzēst)
 
@@ -315,6 +323,6 @@ Defekts nav slēgts tikai tāpēc, ka labots: vajag atkārtotu pārbaudi un Jā�
 | B-04 | Automātiskā telefona šāvienu skaita pārbaude ir nestabila | 0.52.0 | – | atvērts | – | – | – | prasība un aprobācijas punkts neattiecas (testa kļūda), labojums |
 | B-05 | 0.65.0: atskaite un lauka paplašināšanās nesākas, kad mērķis nav redzams | 0.65.0 | 0.66.1 | tehniski novērsts, gaida atkārtotu pārbaudi | T-15 | AP-33, AP-44, AP-45, AP-46 | a108bac, 9c380a5 | – |
 | B-06 | 0.73.0 ceļvedis: slaidu loģika nav interaktīva | 0.73.0 | 0.74.0 | tehniski novērsts, gaida atkārtotu pārbaudi | 07-10 | AP-76, AP-77, AP-78, AP-79, AP-80, AP-81, AP-82 | 8d8e93c | – |
-| B-07 | Ceļvedis: drošības solis pāriet tālāk, pirms atzīmēti visi drošības lauki | 0.74.0 | – | atvērts | 07-10 | AP-76 | – | labojums |
-| B-08 | Ceļvedis: solī „Dalībnieki” nav izskaidroti iestatījumi | 0.74.0 | – | atvērts | 07-10 | AP-76 | – | labojums |
-| B-09 | Ceļveža sadaļa: starp kartītēm ir tukši robi | 0.74.0 | – | atvērts | 07-10 | AP-76 | – | labojums |
+| B-07 | Ceļvedis: drošības solis pāriet tālāk, pirms atzīmēti visi drošības lauki | 0.74.0 | 0.74.1 | tehniski novērsts, gaida atkārtotu pārbaudi | 07-10 | AP-76, AP-134 | 920ee4c | – |
+| B-08 | Ceļvedis: solī „Dalībnieki” nav izskaidroti iestatījumi | 0.74.0 | 0.74.1 | tehniski novērsts, gaida atkārtotu pārbaudi | 07-10 | AP-76, AP-135 | 920ee4c | – |
+| B-09 | Ceļveža sadaļa: starp kartītēm ir tukši robi | 0.74.0 | 0.74.1 | tehniski novērsts, gaida atkārtotu pārbaudi | 07-10 | AP-76, AP-136 | 920ee4c | – |

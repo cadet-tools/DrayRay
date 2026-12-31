@@ -6,18 +6,18 @@
 
 ## Īsās atbildes
 
-| Jautājums | Atbilde (30.12.2026.) |
+| Jautājums | Atbilde (31.12.2026.) |
 |---|---|
 | 1. Mērķis un uzbūve | lāzera treniņu simulators pārlūkā; `app/` programma, `progress/` un `control/` panelis, `starpnieks/` savienošana, `cloudflare/` izvietošana, `tests/audits/` pārbaudes, `legacy/` vēsture |
 | 2. Publiskā versija | 0.49.3 (`main`, commit `dc7840d`) |
-| 3. Testa versija | 0.74.0 (zars `r9jpnf`, PR 34) |
-| 4. CONTROL versija | 1.6.0 |
-| 5. Jaunākais kods | `claude/project-thread-r9jpnf`: visa gatavā funkcionalitāte vienuviet ([konsolidācija](nodosana/ZARI.md#konsolidācija-k-20-rezultāts-31122026)); `bpo023` satur to pašu programmas kodu |
-| 6. Spēkā esošā dokumentācija | `claude/project-thread-bpo023` (30.12. vakarā atjaunots ar P14 un A01–A09 rezultātiem; Jāņa lēmums) |
+| 3. Testa versija | 0.77.0 (zars `r9jpnf` commit `b6ce0a1`, PR 34) |
+| 4. CONTROL versija | 1.6.1 |
+| 5. Jaunākais kods | `claude/project-thread-r9jpnf`: visa gatavā funkcionalitāte vienuviet ([konsolidācija](nodosana/ZARI.md#konsolidācija-k-20-rezultāts-31122026)) |
+| 6. Spēkā esošā dokumentācija | `claude/project-thread-r9jpnf`, kopā ar kodu (kopš 31.12.); `bpo023` ir tās kopija |
 | 7. CONTROL un tā dati | `claude/project-thread-v2vjrk` |
 | 8. Nepabeigts darbs zaros | `mwjxn4-03f` (bez interneta); PR 40, 29, 28 atvērti, saturs jau `r9jpnf`; pārējais [zaru kartē](nodosana/ZARI.md) |
-| 9. Gaida testa vidi | 0.75.0 progresa līkne, 0.76.0 dienas izaicinājums ar pamatkursu un 0.77.0 PDF pārskats (`wquo68`), vajag Jāņa atļauju |
-| 10. Gaida aprobāciju | 72 no 83 pārbaudes soļiem (versijas 0.55.0–0.74.0); [skaitīšana](nodosana/CONTROL_UN_APROBACIJA.md), [aprobācijas plāns](nodosana/APROBACIJAS_PLANS.md) |
+| 9. Gaida testa vidi | nekas; 0.75.0–0.77.0 ir testa vidē kopš 31.12. |
+| 10. Gaida aprobāciju | skaitu rāda CONTROL (134 soļi, versijas 0.55.0–0.77.0); [skaitīšana](nodosana/CONTROL_UN_APROBACIJA.md), [aprobācijas plāns](nodosana/APROBACIJAS_PLANS.md) |
 | 11. Defekti, kas gaida labojumu | B-02 (labojumā), B-04, K1, K2, K3, K5, K6, K17; vēl 19 gaida atkārtotu pārbaudi |
 | 12. Gaida īpašnieka lēmumu | CONTROL L1 (cenas un juridiskā persona, atlikts). L16–L19 atbildēti 30.12. ([1.0 apjoms](nodosana/PLANS_1_0.md)) |
 | 13. Vajadzīgās piekļuves | 7. sadaļa |
@@ -49,9 +49,9 @@
 | Zars (`claude/project-thread-…`) | Kas tajā ir | Kas notiek, ja tajā raksta |
 |---|---|---|
 | `main` | publiskā programma 0.49.3 | push vai apvienošana **publicē publisko vidi** |
-| `r9jpnf` (PR 34, melnraksts) | apvienotā testa versija 0.74.0; jaunākais kods | push **pārraksta testa vidi** |
+| `r9jpnf` (PR 34, melnraksts) | apvienotā testa versija 0.77.0; jaunākais kods **un spēkā esošā dokumentācija**; no tā sāk katru jaunu darbu | push **pārraksta testa vidi** |
 | `v2vjrk` | DRYRAY CONTROL un progresa dati | koda push izvieto CONTROL; `data.json` maiņa neko neizvieto |
-| `bpo023` | **spēkā esošā dokumentācija**: `r9jpnf` kods + visu pavedienu dokumenti, P14 un A01–A09 rezultāti | neko neizvieto, kamēr nav PR |
+| `bpo023` | `r9jpnf` dokumentu kopija (līdz 31.12. noteicošais dokumentu zars); atjauno tikai ar fast-forward | neko neizvieto, kamēr nav PR |
 | `2y0p9r` | darba zars, kurā P14 un A01–A09 tapa; saturs iekļauts `bpo023` | neko neizvieto, kamēr nav PR |
 | `mwjxn4-03f` | darbs bez interneta, nepabeigts | vēlāk |
 | `mwjxn4-041`, `codex/v0461-testi` | atcelts un aizstāts darbs | neņem |
@@ -88,13 +88,13 @@ Pārējie zari ir jau iekļauti vai vēsture. Zarus un PR nedzēš. PR 28, 29 un
 | Kas | Uzbūvēts | Automātiski pārbaudīts | Testa vidē | Publicēts | Jāņa praktiski apstiprināts |
 |---|---|---|---|---|---|
 | 0.49.3 (pamats ar īstu kameru) | jā | jā | jā | **jā** | daļēji (telefons, QR, savienojumi) |
-| 0.50.0–0.74.0 (tveršana ap mērķi, vairākas kameras, 1–8 pozīcijas, vingrinājumi, Studio, projektors, „?”, ceļvedis) | jā | jā (tikai imitācija) | jā, 0.74.0 | nē | nē, gaida aprobāciju (atsevišķas daļas Jānis pamēģinājis) |
+| 0.50.0–0.77.0 (tveršana ap mērķi, vairākas kameras, 1–8 pozīcijas, vingrinājumi, Studio, projektors, „?”, ceļvedis) | jā | jā (tikai imitācija) | jā, 0.77.0 | nē | nē, gaida aprobāciju (atsevišķas daļas Jānis pamēģinājis) |
 
 Ar īstu aprīkojumu nav pārbaudīts: global shutter kamera ar IR lāzeru, vairākas īstas kameras, projektors, drukātās un vadības lapas. Ar Logi C270 un sarkanu lāzeru pārbaudīts agrīnā versijā (0.21.x).
 
 ## 5. Atvērtie darbi
 
-- **Gaida Jāni:** testa versiju aprobācija CONTROL panelī (arī ceļvedis 0.74.0); praktiskie testi ar IR aprīkojumu; Google OAuth klients (04. posmam); cenas, licences veids, juridiskā persona (atlikts).
+- **Gaida Jāni:** testa versiju aprobācija CONTROL panelī (arī ceļvedis 0.74.1 un 0.75.0–0.77.0 jaunumi); praktiskie testi ar IR aprīkojumu; Google OAuth klients (04. posmam); cenas, licences veids, juridiskā persona (atlikts).
 - **Apstiprināts, nepabeigts:** [F01–F10](uzdevumi/14_rezimi_un_8_pozicijas.md) nodošana un aprobācija; [Studio ST01–ST16](uzdevumi/07_studio.md) (nākamais: scenārija atvēršana sagatavošanas skatā, ST02/ST08/ST10); ceļveža „Jaunums” atzīme; šāvienu īsa glabāšana telefonā, līdz dators apstiprina; balss komandas; vingrinājumi pār vairākām kamerām.
 - **Vēlāk:** darbs bez interneta (03.f), plāna posmi 04, 06, 08–13. Trāpījumu reģistrācijas kļūdas K1, K2, K3, K5, K6 (11. posms).
 - Publicēšana: tikai pēc Jāņa vārda; vispirms atjaunošanas zars no `main`. `main` commit ziņā `[tikai publiska]` publicē, neaiztiekot testa vidi.
@@ -181,6 +181,8 @@ Vecākie pārskati `claude.ai/artifact/…` ir Jāņa kontā un citam AI var neb
 | 0.13.0, 0.28.0, 0.45.0, 0.46.0, 0.46.3, 0.49.2, 0.69.0 | `atjaunosana-v<versija>` |
 | CONTROL un progresa lapa | `atjaunosana-control-v1.0.0`, `atjaunosana-progresa-lapa-v1`, `-v2` |
 | 0.49.3 (publiskā) | commit `dc7840d` zarā `main`; atsevišķa zara nav, to izveido pirms nākamās publicēšanas |
+| 0.77.0 (testa) | commit `b6ce0a1` zarā `r9jpnf`; atsevišķa zara nav |
+| 0.74.1 (testa) | commit `920ee4c` zarā `r9jpnf`; atsevišķa zara nav |
 | 0.74.0 (testa) | commit `f9d6d6f` zarā `r9jpnf` (lapā redzamā būve `f939806` ir tā apvienojums ar `main`); atsevišķa zara nav |
 
 Kārtība: izveido jaunu zaru no punkta, pārbaudi lokāli, parādi Jānim; publisko vidi maina tikai ar viņa vārdu, ar PR uz `main`, bez force push. Tūlītējai atritināšanai Cloudflare panelī var atgriezt iepriekšējo Worker izvietojumu (dara konta īpašnieks; šajā projektā nav izmēģināts).

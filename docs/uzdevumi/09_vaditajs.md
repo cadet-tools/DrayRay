@@ -8,7 +8,7 @@
 5. Dalībnieka QR: atver viņa pārskatu; tajā tikai viņa dati, serverī neglabā. Ar kontu „Saglabāt sev”, bez dubultiem. Bērna kontam: [produkts](../DRYRAY_PRODUKTS.md) 6. sadaļa.
 6. Grupu datus neglabā vadītāja privātajā Drive; tie paliek ierīcē ar eksportu.
 
-## Izdarīts: 0.77.0 (31.12.2026., zarā, nav testa vidē)
+## Izdarīts: 0.77.0 (31.12.2026., testa vidē)
 4. darbs: poga „Saglabāt PDF” sadaļās „Rezultāti” un „Mans progress” (`app/src/flow/report.js`, tests `parskats.cjs`). PDF veido pārlūka drukas logs, bez bibliotēkas. Maketa 18 kolonna „Vieta” nav pārņemta: dalībnieki var būt šāvuši dažādus vingrinājumus, tāpēc tabulu kārto pēc vidējā rezultāta procentos un vietas nepiešķir. Īsts drukas logs telefonā un printeris nav pārbaudīts.
 
 ## Gatavs, kad

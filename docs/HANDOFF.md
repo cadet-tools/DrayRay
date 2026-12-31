@@ -10,24 +10,23 @@ Lapa ir projekta vadības centrs: paralēlie darbi, rinda uz testa vidi, aprobā
 
 **DRYRAY CONTROL 1.6.1** ([control/README.md](../control/README.md)): izvietots 31.12., aprobācijas glabātuve `cadet-tools/dryray-aprobacija` pieslēgta. Jāņa atzīmes pirms darba nolasa no turienes (`aprobacija/<versija>.json`; `checks` un komentāri bez vērtējuma `notes`) un izvērtēto atzīmē ar `seen`.
 
-**Stāvoklis 30.12.2026.** Pārņemšanas pārbaude un audits: [STATUSS](nodosana/STATUSS.md).
+**Stāvoklis 31.12.2026.** Pārņemšanas pārbaude un audits: [STATUSS](nodosana/STATUSS.md).
 
 | Kas | Vērtība |
 |---|---|
 | `main` un publiskā vide | 0.49.3: 0.49.2 funkcijas ar īstu kameru (Jānis 28.12.) |
-| Testa vide | **0.74.0** (interaktīvs ceļvedis; izvietota 29.12. vakarā, pilnās pārbaudes zaļas; 31.12. pielikts aprobācijas režīms, būve no `c578ef9`, 145 no 145 grupām, [darbs](https://github.com/cadet-tools/DrayRay/actions/runs/52861114603); pēdējoreiz izvietots no `3a976c2`, īpašnieka ieeja tiešsaistē aktīva, [darbs](https://github.com/cadet-tools/DrayRay/actions/runs/52866239844)), zars `claude/project-thread-r9jpnf`, [PR 34](https://github.com/cadet-tools/DrayRay/pull/34) (melnraksts), gaida Jāņa aprobāciju. Kas tajā ir: [CHANGELOG](../CHANGELOG.md) |
-| Gaida atļauju testa videi | **0.77.0** rezultātu pārskats PDF (09-03), tajā pašā zarā aiz 0.76.0; tajā jau ir `r9jpnf` `920ee4c` (0.74.1). Pilnais komplekts 31.12.: 153 no 153 grupām, 2864 pārbaudes (imitācija), commit `43cb7c9`. Jānis 31.12. apstiprināja izvietošanu testa vidē („liekam 77”); secība: pēc 0.74.1 |
-| Gaida atļauju testa videi | **0.76.0** dienas izaicinājums un pamatkurss (08. posms), tajā pašā zarā aiz 0.75.0; pilnais komplekts 152 no 152 grupām (imitācija), commit `53d3577`, jau ar `r9jpnf` `b1a8a7c`; nodarbību teksti jāapstiprina Jānim ([apraksts](uzdevumi/08_izaicinajumi_kurss.md)). 0.75.0 var izvietot arī atsevišķi: commit `6701818` (146 no 146 grupām), pirms tam tajā jāapvieno `r9jpnf` `b1a8a7c` |
-| Gaida atļauju testa videi | **0.75.0** progresa līkne (04-05) un Studio scenāriju savietojamība ar nodarbību, zars `claude/project-thread-wquo68` (no `r9jpnf` `3a976c2` un `bpo023` `ac5577b`). Integrācija: ar Jāņa atļauju apvieno `r9jpnf`; tad CONTROL datos `approvals[]` un `steps[]` pievieno soļus par līkni un Studio un pārbauda tiešsaistē. Kas tālāk: [secība](DRYRAY_PLANS.md#paralēlā-izstrāde-kopš-31122026) |
+| Testa vide | **0.77.0**, zars `claude/project-thread-r9jpnf` commit `b6ce0a1`, izvietota 31.12. 04:23 ar Jāņa vārdu „liekam 77” ([darbs](https://github.com/cadet-tools/DrayRay/actions/runs/52882007877), 153 no 153 grupām, 2864 pārbaudes ar imitāciju; dzīvajā adresē pārbaudīta, būve `5badc87`), [PR 34](https://github.com/cadet-tools/DrayRay/pull/34) (melnraksts), gaida Jāņa aprobāciju. Kopš 0.74.0 klāt: aprobācijas režīms (K-19), 0.74.1 ceļveža labojumi (B-07 līdz B-09), 0.75.0 progresa līkne un Studio scenāriji nodarbībai, 0.76.0 dienas izaicinājums un pamatkurss, 0.77.0 PDF pārskats. Viss saturs: [CHANGELOG](../CHANGELOG.md) |
+| Aprobācijas soļi par jauno | AP-134 līdz AP-141; jāatkārto AP-125 un AP-128. Pamatkursa teksti ir melnraksts, tos apstiprina Jānis (CONTROL L24, [apraksts](uzdevumi/08_izaicinajumi_kurss.md)) |
+| Nākamie plāna darbi | zars `claude/project-thread-wquo68`: [secība](DRYRAY_PLANS.md#paralēlā-izstrāde-kopš-31122026) |
 | Studio | scenāriju bibliotēka (ST 1. solis) ir testa vidē kopš 0.71.0 |
-| Nākamais lielais darbs | P16–P25 integrētais aprobācijas režīms (CONTROL K-19), zars `claude/project-thread-fyarxz`; [makets](makets/aprobacijas-rezims/README.md); **testa vidē kopš 31.12.**; gaida īpašnieka praktisko pārbaudi (AP-133). Zaru konsolidācija (K-20) pabeigta 31.12.: [rezultāts](nodosana/ZARI.md#konsolidācija-k-20-rezultāts-31122026) |
+| Aprobācijas režīms | P16–P25 integrētais aprobācijas režīms (CONTROL K-19), zars `claude/project-thread-fyarxz`; [makets](makets/aprobacijas-rezims/README.md); **testa vidē kopš 31.12.**; gaida īpašnieka praktisko pārbaudi (AP-133). Zaru konsolidācija (K-20) pabeigta 31.12.: [rezultāts](nodosana/ZARI.md#konsolidācija-k-20-rezultāts-31122026) |
 | Citi darbi | F01–F10 ([uzdevums](uzdevumi/14_rezimi_un_8_pozicijas.md)) nodošana un aprobācija; [Studio ST01–ST16](uzdevumi/07_studio.md); ceļveža 2. solis (pārējās tēmas) pēc Jāņa pārbaudes |
 | Vēlāk | trāpījumu īsa saglabāšana telefonā; darbs bez interneta (`mwjxn4-03f`) |
 | Aprobācija | tikai [DRYRAY CONTROL](https://dryray-control.cadet-latvia.workers.dev); atsevišķus dokumentus neveido |
 | Pārbaudes | viss jaunais pārbaudīts tikai ar imitāciju |
 | Atjaunošanas punkti | [SAKT_SEIT 8.](SAKT_SEIT.md#8-iepriekšējas-versijas-atjaunošana) |
 
-Versijas testa vidē nonāk secīgi vienā zarā; pirms push uz PR 34 saskaņo ar tveršanas pavedienu. Visi zari un PR: [plāns](DRYRAY_PLANS.md#zari-un-pr). Noteikumi: [AGENTS.md](../AGENTS.md).
+Versijas testa vidē nonāk secīgi vienā zarā; pirms push uz PR 34 saskaņo ar citiem aktīvajiem darbiem (CONTROL „Paralēlie darbi”). Visi zari un PR: [plāns](DRYRAY_PLANS.md#zari-un-pr). Noteikumi: [AGENTS.md](../AGENTS.md).
 
 ## Tveršanas un vadības lapu pavediens: nodošana 30.12.2026.
 
@@ -50,7 +49,7 @@ Zars `claude/project-thread-9p6pwo`. Nesaglabātu darbu nav.
 
 **Padarīts:** 0.74.0 interaktīvais ceļvedis (`app/src/tour/`, `app/css/tour.css`, tests `tests/audits/celvedis.cjs`): 13 scenāriji (telefonā 10), lauks „Ko gribi izdarīt?”, „?” poga. Testa vidē kopš 29.12. ar īpašnieka atļauju (commit `f9d6d6f`, PR 34). Aprobācijas punkti nosūtīti progresa lapas pavedienam. Paraugs: repozitorija `cadet-tools/routemaster` mape `apps/guide/`, zars `claude/project-thread-ahz3y2` (tikai lasīt).
 
-**Nepadarīts:** „Jaunums” atzīme pēc atjauninājuma. Īpašnieks 0.74.0 vēl nav aprobējis un par to neko nav teicis; 0.73.0 slaidu loģiku noraidīja.
+**Nepadarīts:** „Jaunums” atzīme pēc atjauninājuma. Īpašnieks 0.74.0 ceļvedi pārbaudīja 31.12. (AP-76 „Nedarbojas”, trīs piezīmes); tās izlabotas 0.74.1 un gaida pārbaudi (AP-134, AP-135, AP-136); 0.73.0 slaidu loģiku noraidīja.
 
 **Nākamais solis:** sagaidīt īpašnieka vērtējumu (DRYRAY CONTROL) un salabot piezīmes. Publiskajā vidē neliek bez īpašnieka vārda.
 

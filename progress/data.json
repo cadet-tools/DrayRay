@@ -1,23 +1,22 @@
 {
- "updated": "2026-12-31T01:02:36Z",
+ "updated": "2026-12-31T02:23:03Z",
  "versions": {
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
   "publicUrl": "https://dryray.cadet-latvia.workers.dev",
-  "test": "0.74.1",
-  "testNote": "ceļveža labojumi pēc taviem komentāriem; gaida tavu pārbaudi",
+  "test": "0.77.0",
+  "testNote": "progresa līkne, dienas izaicinājums, pamatkurss un PDF pārskats; gaida tavu pārbaudi",
   "testUrl": "https://dryray-tests.cadet-latvia.workers.dev",
   "deploying": []
  },
  "now": [
-  "0.74.1 ir testa vidē un gaida tavu pārbaudi."
+  "0.77.0 ir testa vidē un gaida tavu pārbaudi."
  ],
  "ask": [
-  "Aprobē testa versiju 0.74.1 testa vidē ar slēdzi „Aprobācija”: 129 pārbaudes soļi",
+  "Aprobē testa versiju 0.77.0 testa vidē ar slēdzi „Aprobācija”: 134 pārbaudes soļi. Jaunie ir AP-134 līdz AP-141; atkārto AP-125 un AP-128",
   "Fiziskie testi: notiek; vēl jāpārbauda ar global shutter kameru un IR lāzeru (arī projektors)."
  ],
  "next": [
-  "Integrētais aprobācijas režīms P16–P25: vispirms makets",
   "Tava praktiskā aprobācija vienotajā testa versijā",
   "Trāpījumu glabāšana telefonā, līdz dators apstiprina",
   "Darbs bez interneta"
@@ -1191,14 +1190,15 @@
      ]
     },
     {
-     "s": "built",
+     "s": "test",
      "t": "Progresa līkne, datu lejupielāde un dzēšana",
      "d": "12-23",
      "id": "04-05",
-     "st": "built",
+     "st": "approval",
      "facts": {
       "built": true,
-      "auto": true
+      "auto": true,
+      "test": true
      },
      "agent": "Claude",
      "history": [
@@ -1209,10 +1209,14 @@
       [
        "2026-12-31T00:29:31Z",
        "built"
+      ],
+      [
+       "2026-12-31T02:23:03Z",
+       "approval"
       ]
      ],
      "ver": "0.75.0",
-     "n": "Līkne ar rekordu un nedēļas pēc kārtas; datu lejupielāde un dzēšana jau bija. Zarā, gaida tavu atļauju testa videi"
+     "n": "Līkne ar rekordu un nedēļas pēc kārtas; datu lejupielāde un dzēšana jau bija. Testa vidē kopš 0.77.0"
     },
     {
      "s": "todo",
@@ -2284,14 +2288,15 @@
    "goal": "Dienas izaicinājums un 8 nodarbību kurss.",
    "items": [
     {
-     "s": "built",
+     "s": "test",
      "t": "Dienas izaicinājums",
      "d": "12-23",
      "id": "08-01",
-     "st": "built",
+     "st": "approval",
      "facts": {
       "built": true,
-      "auto": true
+      "auto": true,
+      "test": true
      },
      "agent": "Claude",
      "history": [
@@ -2302,21 +2307,26 @@
       [
        "2026-12-31T00:46:59Z",
        "built"
+      ],
+      [
+       "2026-12-31T02:23:03Z",
+       "approval"
       ]
      ],
      "ver": "0.76.0",
-     "n": "Uzdevumu nosaka datums, sešu vingrinājumu saraksts; ieskaita dienas pirmo pilno sēriju. Zarā, gaida tavu atļauju testa videi"
+     "n": "Uzdevumu nosaka datums, sešu vingrinājumu saraksts; ieskaita dienas pirmo pilno sēriju. Testa vidē kopš 0.77.0"
     },
     {
-     "s": "built",
+     "s": "test",
      "t": "Pamatkurss: drošība, stāja, satvēriens, tēmēšana, elpošana, mēlīte, sērija, ieskaite",
      "d": "12-23",
-     "n": "Astoņas nodarbības ar skaidrojumu, paškontroli un vingrinājumu; teksti ir melnraksts, sliekšņi izslēgti līdz 11. posmam. Zarā, gaida tavu atļauju testa videi",
+     "n": "Astoņas nodarbības ar skaidrojumu, paškontroli un vingrinājumu; teksti ir melnraksts, sliekšņi izslēgti līdz 11. posmam. Testa vidē kopš 0.77.0",
      "id": "08-02",
-     "st": "built",
+     "st": "approval",
      "facts": {
       "built": true,
-      "auto": true
+      "auto": true,
+      "test": true
      },
      "agent": "Claude",
      "history": [
@@ -2327,6 +2337,10 @@
       [
        "2026-12-31T00:46:59Z",
        "built"
+      ],
+      [
+       "2026-12-31T02:23:03Z",
+       "approval"
       ]
      ],
      "ver": "0.76.0"
@@ -2375,19 +2389,29 @@
      ]
     },
     {
-     "s": "todo",
+     "s": "test",
      "t": "Rezultātu tabula PDF un CSV",
      "d": "12-23",
      "id": "09-03",
-     "st": "planned",
-     "facts": {},
+     "st": "approval",
+     "facts": {
+      "built": true,
+      "auto": true,
+      "test": true
+     },
      "agent": "Claude",
      "history": [
       [
        "2026-12-28T14:40:44Z",
        "planned"
+      ],
+      [
+       "2026-12-31T02:23:03Z",
+       "approval"
       ]
-     ]
+     ],
+     "ver": "0.77.0",
+     "n": "Poga „Saglabāt PDF” sadaļās „Rezultāti” un „Mans progress”; CSV jau bija"
     },
     {
      "s": "todo",
@@ -3647,6 +3671,10 @@
  "log": [
   [
    "2026-12-31",
+   "0.77.0 ir testa vidē (tavs vārds „liekam 77”): progresa līkne, dienas izaicinājums, pamatkurss, PDF pārskats un 0.74.1 ceļveža labojumi; pārbaudīts ar imitāciju un tiešsaistē"
+  ],
+  [
+   "2026-12-31",
    "0.74.1: ceļveža labojumi pēc taviem komentāriem (B-07, B-08, B-09) testa vidē"
   ],
   [
@@ -3891,8 +3919,9 @@
   "Vai pamatkursa astoņu nodarbību teksti der?"
  ],
  "queue": [
-  "0.75.0 Progresa līkne un Studio scenāriju savietojamība: gaida jāņa atļauju",
-  "0.76.0 Dienas izaicinājums un pamatkurss: gaida jāņa atļauju"
+  "0.75.0 Progresa līkne un Studio scenāriju savietojamība: gatavs izvietošanai",
+  "0.76.0 Dienas izaicinājums un pamatkurss: gatavs izvietošanai",
+  "0.77.0 Rezultātu pārskats PDF failā: gatavs izvietošanai"
  ],
  "deploy": [
   {
@@ -4034,9 +4063,9 @@
    "checks": "Pilnais komplekts ar Studio labojumu lokāli 31.12.: 146 no 146 grupām izturētas, 2730 pārbaudes (imitācija), commit 6701818",
    "order": 1,
    "depends": "0.74.0",
-   "why": "Testa vidē notiek aprobācija, tāpēc izvieto tikai ar tavu atļauju",
-   "state": "permission",
-   "changed": "2026-12-31T01:02:36Z"
+   "why": "Izvietots kopā ar 0.77.0 (tavs vārds 31.12.: „liekam 77”)",
+   "state": "ready",
+   "changed": "2026-12-31T02:23:03Z"
   },
   {
    "id": "D10",
@@ -4046,12 +4075,27 @@
    "agent": "Claude",
    "branch": "claude/project-thread-wquo68",
    "pr": "",
-   "checks": "Jaunās pārbaudes izturētas (imitācija); pilnais komplekts vēl jāpalaiž",
+   "checks": "Pilnais komplekts lokāli 31.12.: 152 no 152 grupām izturētas, 2835 pārbaudes (imitācija), commit 53d3577",
    "order": 2,
    "depends": "0.75.0",
-   "why": "Testa vidē notiek aprobācija, tāpēc izvieto tikai ar tavu atļauju; nodarbību teksti ir melnraksts",
-   "state": "permission",
-   "changed": "2026-12-31T00:46:59Z"
+   "why": "Izvietots kopā ar 0.77.0 (tavs vārds 31.12.: „liekam 77”)",
+   "state": "ready",
+   "changed": "2026-12-31T02:23:03Z"
+  },
+  {
+   "id": "D11",
+   "ver": "0.77.0",
+   "name": "Rezultātu pārskats PDF failā",
+   "summary": "Poga „Saglabāt PDF” sadaļās „Rezultāti” un „Mans progress”; versijā ir arī 0.74.1, 0.75.0 un 0.76.0",
+   "agent": "Claude",
+   "branch": "claude/project-thread-wquo68",
+   "pr": "https://github.com/cadet-tools/DrayRay/pull/34",
+   "checks": "Pilnais komplekts GitHub un lokāli 31.12.: 153 no 153 grupām izturētas, 2864 pārbaudes (imitācija); dzīvajā adresē pārbaudīts",
+   "order": 3,
+   "depends": "0.76.0",
+   "why": "Tavs vārds 31.12.: „liekam 77”",
+   "state": "ready",
+   "changed": "2026-12-31T02:23:03Z"
   }
  ],
  "work": [
@@ -4059,20 +4103,21 @@
    "id": "W20",
    "name": "13 posmu plāna turpināšana",
    "goal": "Izstrāde paralēli tavai aprobācijai",
-   "phase": "08",
+   "phase": "09",
    "agent": "Claude",
    "branch": "claude/project-thread-wquo68",
-   "pr": "",
-   "ver": "0.76.0",
+   "pr": "https://github.com/cadet-tools/DrayRay/pull/34",
+   "ver": "0.77.0",
    "started": "2026-12-31",
-   "last": "2026-12-31T00:46:59Z",
-   "status": "built",
-   "blockers": "Testa videi vajag tavu atļauju",
+   "last": "2026-12-31T02:23:03Z",
+   "status": "approval",
+   "blockers": "Gaida tavu pārbaudi",
    "resume": "docs/DRYRAY_PLANS.md zarā wquo68, sadaļa „Paralēlā izstrāde”",
    "items": [
     "04-05",
     "08-01",
-    "08-02"
+    "08-02",
+    "09-03"
    ]
   },
   {
@@ -4683,9 +4728,80 @@
  ],
  "approvals": [
   {
+   "id": "A16",
+   "ver": "0.77.0",
+   "deployed": "2026-12-31T02:23:03Z",
+   "items": [
+    "04-05",
+    "07-11",
+    "08-01",
+    "08-02",
+    "09-03"
+   ],
+   "fixes": "Progresa līkne, dienas izaicinājums, pamatkurss, rezultātu pārskats PDF, Studio scenāriju labojums; iekļauti 0.74.1 ceļveža labojumi",
+   "retests": "Sēriju vēsture un CSV (AP-125) un Studio scenāriju bibliotēka (AP-128), jo šīs sadaļas ir mainītas. Agrākie rezultāti paliek.",
+   "how": "Atver testa vidi, pārlādē, pārliecinies par versiju 0.77.0. Automātiski pārbaudīts tikai ar imitāciju.",
+   "decision": "",
+   "bugs": [],
+   "links": [
+    [
+     "Testa vide",
+     "https://dryray-tests.cadet-latvia.workers.dev"
+    ],
+    [
+     "PR 34",
+     "https://github.com/cadet-tools/DrayRay/pull/34"
+    ]
+   ],
+   "checks": [
+    {
+     "id": "AP-137",
+     "t": "Progresa līkne",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-138",
+     "t": "Studio gatavie scenāriji vadītāja nodarbībai",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-139",
+     "t": "Dienas izaicinājums",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-140",
+     "t": "Pamatkurss un tā teksti",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-141",
+     "t": "Rezultātu pārskats PDF failā",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-125",
+     "t": "Sēriju vēsture, grafiki un CSV",
+     "result": "none",
+     "note": "Atkārtot: sadaļa mainīta 0.75.0–0.77.0"
+    },
+    {
+     "id": "AP-128",
+     "t": "Studio scenāriju bibliotēka",
+     "result": "none",
+     "note": "Atkārtot: sadaļa mainīta 0.75.0–0.77.0"
+    }
+   ]
+  },
+  {
    "id": "A15",
    "ver": "0.74.1",
-   "deployed": "2026-12-31T02:00:00Z",
+   "deployed": "2026-12-31T01:51:09Z",
    "items": [
     "07-10"
    ],
@@ -7012,7 +7128,8 @@
    "link": "https://dryray-control.cadet-latvia.workers.dev/#defekti",
    "history": [
     "31.12.: cēlonis atrasts kodā",
-    "31.12.: īpašnieks atļāva labot un likt testa vidē; izlabots 0.74.1"
+    "31.12.: īpašnieks atļāva labot un likt testa vidē; izlabots 0.74.1",
+    "31.12. 03:51: 0.74.1 testa vidē"
    ],
    "items": [
     "07-10"
@@ -7021,7 +7138,9 @@
     "AP-76",
     "AP-134"
    ],
-   "fix": [],
+   "fix": [
+    "920ee4c"
+   ],
    "missing": []
   },
   {
@@ -7039,7 +7158,8 @@
    "link": "https://dryray-control.cadet-latvia.workers.dev/#defekti",
    "history": [
     "31.12.: cēlonis atrasts kodā",
-    "31.12.: īpašnieks atļāva labot un likt testa vidē; izlabots 0.74.1"
+    "31.12.: īpašnieks atļāva labot un likt testa vidē; izlabots 0.74.1",
+    "31.12. 03:51: 0.74.1 testa vidē"
    ],
    "items": [
     "07-10"
@@ -7048,7 +7168,9 @@
     "AP-76",
     "AP-135"
    ],
-   "fix": [],
+   "fix": [
+    "920ee4c"
+   ],
    "missing": []
   },
   {
@@ -7066,7 +7188,8 @@
    "link": "https://dryray-control.cadet-latvia.workers.dev/#defekti",
    "history": [
     "31.12.: cēlonis atrasts kodā",
-    "31.12.: īpašnieks atļāva labot un likt testa vidē; izlabots 0.74.1"
+    "31.12.: īpašnieks atļāva labot un likt testa vidē; izlabots 0.74.1",
+    "31.12. 03:51: 0.74.1 testa vidē"
    ],
    "items": [
     "07-10"
@@ -7075,7 +7198,9 @@
     "AP-76",
     "AP-136"
    ],
-   "fix": [],
+   "fix": [
+    "920ee4c"
+   ],
    "missing": []
   }
  ],
@@ -7173,18 +7298,46 @@
  ],
  "releases": [
   {
-   "v": "0.74.1",
+   "v": "0.77.0",
    "date": "2026-12-31",
-   "summary": "Ceļveža labojumi: drošības lauki, dalībnieku iestatījumi, kartītes bez robiem",
+   "summary": "Progresa līkne, dienas izaicinājums, pamatkurss un rezultātu pārskats PDF",
    "agent": "Claude",
-   "commit": "",
+   "commit": "b6ce0a1",
    "pr": "https://github.com/cadet-tools/DrayRay/pull/34",
-   "checks": "GitHub pilnais komplekts vēl darbojas",
+   "checks": "Pilnais komplekts GitHub un lokāli 31.12.: 153 no 153 grupām izturētas, 2864 pārbaudes (imitācija); dzīvajā adresē pārbaudīts",
    "env": "Testa vidē",
    "approbation": "Nav pārbaudīts",
    "published": false,
    "table": "",
-   "tests": []
+   "tests": [
+    {
+     "type": "Pilnais komplekts, imitēta kamera",
+     "status": "passed",
+     "date": "2026-12-31T02:23:03Z",
+     "url": "https://github.com/cadet-tools/DrayRay/actions/runs/52882007877"
+    }
+   ]
+  },
+  {
+   "v": "0.74.1",
+   "date": "2026-12-31",
+   "summary": "Ceļveža labojumi: drošības lauki, dalībnieku iestatījumi, kartītes bez robiem",
+   "agent": "Claude",
+   "commit": "920ee4c",
+   "pr": "https://github.com/cadet-tools/DrayRay/pull/34",
+   "checks": "GitHub pilnais komplekts izturēts (2664 pārbaudes, imitācija)",
+   "env": "Testa vidē",
+   "approbation": "Nav pārbaudīts",
+   "published": false,
+   "table": "",
+   "tests": [
+    {
+     "type": "Pilnais komplekts, imitēta kamera",
+     "status": "passed",
+     "date": "2026-12-31T01:50:30Z",
+     "url": "https://github.com/cadet-tools/DrayRay/actions/runs/52878070579"
+    }
+   ]
   },
   {
    "v": "0.74.0",
@@ -8527,7 +8680,11 @@
   "2026-12-31T01:02:36Z#ba509d",
   "2026-12-31T01:02:36Z#3b31b7",
   "2026-12-31T01:02:36Z#399c1c",
-  "2026-12-31T01:02:36Z#bbe09f"
+  "2026-12-31T01:22:13Z#1192b5",
+  "2026-12-31T01:02:36Z#bbe09f",
+  "2026-12-31T01:22:13Z#73106b",
+  "2026-12-31T01:22:13Z#741210",
+  "2026-12-31T02:23:03Z#304802"
  ],
  "notes": [
   {
@@ -10431,7 +10588,8 @@
     "app/src/drills/",
     "app/src/exercises.js",
     "app/src/flow/solo.js",
-    "app/src/scoring.js"
+    "app/src/scoring.js",
+    "app/src/challenge/"
    ]
   },
   {
@@ -10467,7 +10625,9 @@
     "app/src/data/",
     "app/src/storage.js",
     "app/src/account/",
-    "app/src/dev/"
+    "app/src/dev/",
+    "app/src/flow/progress.js",
+    "app/src/flow/report.js"
    ]
   },
   {
@@ -13716,6 +13876,99 @@
    "todoEn": "Open the public site, allow the camera and shoot a series.",
    "expect": "Darbojas īsta kamera; aprobācijas slēdža tur nav.",
    "expectEn": "The real camera works; there is no approval switch."
+  },
+  {
+   "id": "AP-137",
+   "m": "rezultati",
+   "at": [
+    "progress"
+   ],
+   "req": [
+    "04-05"
+   ],
+   "t": "Progresa līkne",
+   "en": "Progress curve",
+   "todo": "Izšauj divas viena vingrinājuma sērijas un atver „Mans progress”.",
+   "todoEn": "Shoot two series of the same exercise and open “My progress”.",
+   "expect": "Līkne rāda abas sērijas, rekordu un pēdējo rezultātu; augšā ir šīs nedēļas sērijas un šāvieni.",
+   "expectEn": "The curve shows both series, the record and the latest result; this week’s series and shots are at the top.",
+   "need": [
+    "L"
+   ]
+  },
+  {
+   "id": "AP-138",
+   "m": "studio",
+   "at": [
+    "studio"
+   ],
+   "req": [
+    "07-11"
+   ],
+   "t": "Studio gatavie scenāriji vadītāja nodarbībai",
+   "en": "Studio ready-made scenarios for a leader lesson",
+   "todo": "Studio atver vingrinājuma vai dueļa scenāriju un izvēlies mazāk pozīciju vai mērķu, nekā vajag.",
+   "todoEn": "In Studio open an exercise or duel scenario and choose fewer positions or targets than it needs.",
+   "expect": "Scenārijs der vadītāja nodarbībai; Studio pasaka, kā ir par maz.",
+   "expectEn": "The scenario fits a leader lesson; Studio says what is missing."
+  },
+  {
+   "id": "AP-139",
+   "m": "vingrinajumi",
+   "at": [
+    "izaicinajums"
+   ],
+   "req": [
+    "08-01"
+   ],
+   "t": "Dienas izaicinājums",
+   "en": "Daily challenge",
+   "todo": "Sākumā atver „Dienas izaicinājums”, izšauj sēriju un tad vēl vienu.",
+   "todoEn": "On the start screen open “Daily challenge”, shoot a series and then one more.",
+   "expect": "Ieskaitīta ir pirmā pilnā sērija; otrā ir treniņš, un dienas rezultāts nemainās.",
+   "expectEn": "The first full series counts; the second is practice and the result of the day does not change.",
+   "need": [
+    "L"
+   ]
+  },
+  {
+   "id": "AP-140",
+   "m": "pievienosanas",
+   "at": [
+    "pamatkurss"
+   ],
+   "req": [
+    "08-02"
+   ],
+   "t": "Pamatkurss un tā teksti",
+   "en": "Basic course and its texts",
+   "todo": "Izlasi visas astoņas nodarbības un vienā izpildi vingrinājumu. Tekstu labojumus raksti komentārā.",
+   "todoEn": "Read all eight lessons and do the exercise in one of them. Write text corrections in the comment.",
+   "expect": "Teksti ir pareizi un saprotami; pabeigtā nodarbība ir atzīmēta arī pēc pārlādes.",
+   "expectEn": "The texts are correct and clear; the finished lesson stays marked after a reload.",
+   "need": [
+    "L"
+   ]
+  },
+  {
+   "id": "AP-141",
+   "m": "rezultati",
+   "at": [
+    "progress",
+    "rezultati"
+   ],
+   "req": [
+    "09-03"
+   ],
+   "t": "Rezultātu pārskats PDF failā",
+   "en": "Results report as a PDF",
+   "todo": "Atver „Rezultāti” vai „Mans progress”, spied „Saglabāt PDF” un drukas logā saglabā failu; pamēģini arī telefonā.",
+   "todoEn": "Open “Results” or “My progress”, press “Save as PDF” and save the file in the print window; try it on a phone too.",
+   "expect": "PDF ir atlasītās sērijas, mērķi ar trāpījumiem un tabula; nekas nav nogriezts.",
+   "expectEn": "The PDF has the selected series, targets with hits and a table; nothing is cut off.",
+   "need": [
+    "T"
+   ]
   }
  ],
  "branches": [
@@ -13756,8 +14009,8 @@
    "ref": "claude/project-thread-bpo023",
    "kind": "active",
    "commit": "5374e8b",
-   "date": "2026-12-30",
-   "what": "Spēkā esošā dokumentācija un reģistri",
+   "date": "2026-12-31",
+   "what": "r9jpnf dokumentu kopija (līdz 31.12. noteicošais dokumentu zars)",
    "n": "programmas kods tāds pats kā testa versijai; dokumentus testa zarā iekļauj kopā ar nākamo darbu"
   },
   {
@@ -13771,9 +14024,9 @@
   {
    "ref": "claude/project-thread-r9jpnf",
    "kind": "active",
-   "commit": "3a976c2",
-   "date": "2026-12-30",
-   "what": "Apvienotā testa versija 0.74.0, jaunākais programmas kods",
+   "commit": "b6ce0a1",
+   "date": "2026-12-31",
+   "what": "Vienotā testa versija 0.77.0: jaunākais kods un spēkā esošie dokumenti",
    "n": "visa gatavā funkcionalitāte vienuviet (konsolidācija 31.12.); jaunu darbu sāk no šejienes un atgriež šeit; push pārraksta testa vidi",
    "pr": "34 atvērts (melnraksts)"
   },
@@ -14232,23 +14485,23 @@
    "kind": "active",
    "commit": "805de24",
    "date": "2026-12-31",
-   "what": "13 posmu plāna turpināšana: 0.75.0 progresa līkne, 0.76.0 dienas izaicinājums un pamatkurss",
-   "n": "sākts no r9jpnf un bpo023; ar tavu atļauju atgriež r9jpnf",
+   "what": "13 posmu plāna turpināšana: 0.75.0–0.77.0",
+   "n": "0.77.0 apvienota r9jpnf un ir testa vidē; zarā turpinās nākamie plāna punkti",
    "pr": ""
   }
  ],
  "integration": {
-  "status": "Gatava: visa gatavā funkcionalitāte ir vienā versijā 0.74.0 (zars r9jpnf, pilnās pārbaudes uz c578ef9), un tā ir testa vidē. Pārbaudīti 60 zari un 136 apvienošanas; pārbaudes ar imitāciju",
+  "status": "Gatava: visa gatavā funkcionalitāte ir vienā versijā 0.77.0 (zars r9jpnf, b6ce0a1), un tā ir testa vidē. Integrācija pret 0.74.1 pārbaudīta: nekas nav zudis; pārbaudes ar imitāciju",
   "order": [
    "Izdarīts: dokumentācija, aprobācijas režīms un CONTROL iekļauti testa versijā; pilnās pārbaudes izturētas; izvietots testa vidē",
    "Tagad: tava praktiskā aprobācija testa vidē ar slēdzi «Aprobācija»",
-   "Jaunu darbu sāk no r9jpnf, iekļauj bpo023 un pabeigtu atgriež r9jpnf",
+   "Katru jaunu darbu sāk no r9jpnf jaunākā stāvokļa un pabeigtu tajā atgriež (tavs vārds 31.12.)",
    "Atsevišķi: mwjxn4-03f (darbs bez interneta), pārnesot uz jauno kodu, pēc tiešsaistes daļas aprobācijas (L18)",
    "Apstiprinātās daļas uz publisko vidi (main) pēc Jāņa vārda un pilnām pārbaudēm; pirms tam atjaunošanas punkts"
   ],
   "blockers": [
    "Testa vide ir viena: katrs push zarā r9jpnf vai PR to pārraksta, tāpēc vajag Jāņa piekrišanu",
-   "0.50.0–0.74.0 pārbaudīts galvenokārt ar imitāciju; publicēšanai vajag praktisko aprobāciju",
+   "0.50.0–0.77.0 pārbaudīts galvenokārt ar imitāciju; publicēšanai vajag praktisko aprobāciju",
    "mwjxn4-03f konfliktē ar testa zaru 14 failos"
   ],
   "prs": [
@@ -14262,7 +14515,7 @@
    },
    {
     "n": 34,
-    "t": "Vienotā testa versija (r9jpnf), melnraksts. Aktuāls; ar main konfliktu nav. Nosaukumā vēl 0.61.0, faktiski 0.74.0. Apvieno tikai pēc aprobācijas un Jāņa vārda"
+    "t": "Vienotā testa versija 0.77.0 (r9jpnf), melnraksts; nosaukums un apraksts atjaunots 31.12. Apvieno tikai pēc aprobācijas un Jāņa vārda"
    },
    {
     "n": 40,

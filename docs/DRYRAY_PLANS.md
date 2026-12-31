@@ -12,7 +12,7 @@ Viens posms ir viens PR. Katrs beidzas ar versiju, ko Jānis var izmēģināt. V
 
 ## Secība un statuss
 
-**Stāvoklis 29.12.2026.** Publiskajā vidē un `main` ir **0.49.3** (īsta kamera). Testa vidē ir **0.74.0** (PR 34, nav apvienots; gaida Jāņa aprobāciju). Pašreizējie lielie darbi: F01–F10, 1–8 pozīcijas, Studio ST01–ST16 ([nodošana](HANDOFF.md), [Zari un PR](#zari-un-pr)).
+**Stāvoklis 31.12.2026.** Publiskajā vidē un `main` ir **0.49.3** (īsta kamera). Testa vidē ir **0.77.0** (kopš 31.12.; PR 34, nav apvienots; gaida Jāņa aprobāciju). Pašreizējie lielie darbi: F01–F10, 1–8 pozīcijas, Studio ST01–ST16 ([nodošana](HANDOFF.md), [Zari un PR](#zari-un-pr)).
 
 Rindas ir izpildes secībā, ne numuru secībā; posmu numurus un uzdevumu failus nepārdēvē.
 
@@ -27,12 +27,12 @@ Rindas ir izpildes secībā, ne numuru secībā; posmu numurus un uzdevumu failu
 | 7 | 04.a Sēriju vēsture ierīcē un šāvienu tabula (dalībnieku uzvarētājs, distance, „Pielāgojas…”) | 0.22.0–0.23.1, apvienots (arī grafiki, analīze, atskaņošana, vadītāja grupas, obligāts vārds un uzvārds) |
 | 8 | Trāpījumi ap mērķi (skat. zemāk) | Testa vidē (0.69.0, ar vadības lapu apiešanu); gaida Jāņa aprobāciju; nav publicēts |
 | 9 | 03 [Savienojums starp ierīcēm](uzdevumi/03_savienojums.md), arī „Savienot ar datoru”, dalībnieka telefons un QR dalībnieku anketa | 03.a–03.e, [dalībnieka vide](uzdevumi/03_dalibnieka_vide.md), [nodarbības gaita](uzdevumi/03_nodarbibas_gaita.md), rezultātu ekrāns, apmācība un aprobāciju labojumi ir publicēti (0.49.2); 03.f (darbs bez interneta) nepabeigts atsevišķā zarā, nav steidzams |
-| 10 | 04 [Google konts un sinhronizācija](uzdevumi/04_google_progress.md) | Progresa līkne (04-05) 0.75.0 zarā `claude/project-thread-wquo68`, nav testa vidē; pieslēgšanās un sinhronizācija nav sākta (vajag Jāņa Google OAuth klientu) |
+| 10 | 04 [Google konts un sinhronizācija](uzdevumi/04_google_progress.md) | Progresa līkne (04-05) 0.75.0 testa vidē (ar 0.77.0); pieslēgšanās un sinhronizācija nav sākta (vajag Jāņa Google OAuth klientu) |
 | 11 | 05 [Vingrinājumi un dueļi](uzdevumi/05_vingrinajumi_duelji.md) | Testa vidē (0.57.0), gaida aprobāciju; vadītāja nodarbībā 0.72.0 |
 | 12 | 06 [Trases un taktiskie uzdevumi](uzdevumi/06_trases.md) | Nav sākts |
 | 13 | 07 [DRYRAY Studio](uzdevumi/07_studio.md) | Mērķu druka testa vidē (0.60.0); un vadības lapas (0.69.0) testa vidē; scenāriju bibliotēka zarā; [ST01–ST16](uzdevumi/07_studio.md) |
-| 14 | 08 [Izaicinājumi un pamatkurss](uzdevumi/08_izaicinajumi_kurss.md) | Uzbūvēts 0.76.0 zarā `claude/project-thread-wquo68`, nav testa vidē; nodarbību teksti ir melnraksts, sliekšņi izslēgti līdz 11. posmam |
-| 15 | 09 [Vadītāja vide](uzdevumi/09_vaditajs.md) | [F01–F10](uzdevumi/14_rezimi_un_8_pozicijas.md) un 1–8 pozīcijas sākti kā atsevišķs darbs; rezultātu tabula PDF un CSV (09-03) 0.77.0 zarā `claude/project-thread-wquo68`, nav testa vidē; pārējais nav sākts |
+| 14 | 08 [Izaicinājumi un pamatkurss](uzdevumi/08_izaicinajumi_kurss.md) | 0.76.0 testa vidē (ar 0.77.0), gaida aprobāciju; nodarbību teksti ir melnraksts, sliekšņi izslēgti līdz 11. posmam |
+| 15 | 09 [Vadītāja vide](uzdevumi/09_vaditajs.md) | [F01–F10](uzdevumi/14_rezimi_un_8_pozicijas.md) un 1–8 pozīcijas sākti kā atsevišķs darbs; rezultātu tabula PDF un CSV (09-03) 0.77.0 testa vidē, gaida aprobāciju; pārējais nav sākts |
 | 16 | 10 [Licences un maksa](uzdevumi/10_licences.md) | Nav sākts |
 | 17 | 11 [Testēšana un dzinēja uzlabojumi](uzdevumi/11_testesana.md) | Nav sākts |
 | 18 | 12 [Publicēšana un pārdošana](uzdevumi/12_publicesana.md) | Nav sākts |
@@ -108,6 +108,7 @@ Posmi 01–09 ir pirmās pārdodamās versijas saturs; 10–12 to padara pārdod
 | Aprobācijas panelis atsevišķā pārlūka logā: nesamazina DRYRAY laukumu, neko nepārklāj, nemaina dizainu; abi logi sinhroni; atkārtoti atverams, nezaudējot iesākto; ērta pārslēgšanās arī telefonā; bez jaunas vides vai paralēlas uzskaites | testa vidē, pārbaudīts ar imitāciju ([režīms](makets/aprobacijas-rezims/README.md)); K-19 |
 | Pilnvērtīgs darbs ar diviem monitoriem: panelis reāllaikā saņem notikumus, atjauno soļu statusu un progresu; tehniskos rezultātus un kļūdas fiksē pats, praktisko vērtējumu prasa; reģistrēta darbība nav sekmīga pārbaude; sesiju var pārtraukt un turpināt | testa vidē, pārbaudīts ar imitāciju; divi īsti monitori jāpārbauda Jānim; K-19 |
 | Visu zaru konsolidācija vienā testa versijā pēc P16–P25, neko nezaudējot un nedublējot | izdarīts 31.12.: viss gatavais ir 0.74.0 testa vidē; ārpusē tikai nepabeigtais bezsaistes darbs ([rezultāts](nodosana/ZARI.md#konsolidācija-k-20-rezultāts-31122026), K-20, L21) |
+| 0.77.0 nodošana (31.12.): CONTROL versija un dati saskaņoti ar testa zaru, PR 34 teksts, integrācijas pārbaude, zaru karte un pārņemšanas dokumenti; jaunus darbus balsta uz vienoto testa zaru; vēsturiskos zarus un atjaunošanas punktus saglabā | izdarīts 31.12. ([pārbaude](nodosana/ZARI.md#0770-integrācija-31122026)) |
 | Izstrāde paralēli aprobācijai; atkārto tikai izmaiņu skartās pārbaudes | spēkā (L22); sākts 31.12. ar 04-05, [secība](#paralēlā-izstrāde-kopš-31122026) |
 | Pakāpeniska publicēšana esošajā adresē pēc apstiprinājuma | spēkā (L23) |
 | Pārbaudes: sīkiem labojumiem mērķētas, būtiskām izmaiņām, integrācijai un publicēšanai pilnās | spēkā ([AGENTS.md](../AGENTS.md)) |
@@ -485,7 +486,7 @@ Jānim ir projektors un aizsargbrilles; pārbaude uz projektora vēl nav notikus
 
 | Zars | Versija | PR | Saturs | Stāvoklis |
 |---|---|---|---|---|
-| `r9jpnf` | 0.74.0 | 34 (melnraksts) | apvienotā testa versija: tveršana, kameras, vingrinājumi, Studio, projektors, „?” | testa vidē 0.74.0 |
+| `r9jpnf` | 0.77.0 | 34 (melnraksts) | apvienotā testa versija: tveršana, kameras, vingrinājumi, Studio, projektors, „?” | testa vidē 0.77.0 |
 | `km70vw` | 0.71.0 | 40 | vairākas kameras vadītājam, F01–F10, 8 pozīcijas | testa vidē (0.71.0) |
 | `pm6k14` | – | – | Studio scenāriju bibliotēka | testa vidē vēl nav |
 | `9p6pwo` | 0.74.0 | – | DRYRAY ceļvedis, interaktīvs | testa vidē (0.74.0), gaida aprobāciju |
@@ -603,6 +604,7 @@ Stāvoklis **2026-12-28**. „Zarā” nozīmē: kods ir GitHub zarā, publiskaj
 | Ceļvedis, kas māca lietot programmu: 7 tēmas, programma pati atver sadaļu un izceļ elementu, progress saglabājas, var turpināt un atkārtot, demonstrācijas dati nošķirti no īstajiem; atsevišķi no Apmācības, „?”, Studio un CONTROL | Apstiprināts otrais makets (29.12.2026.). 0.73.0 zarā: sākuma ekrāns un „Pirmā iepazīšanās”; pārējo 6 tēmu soļi nav uzbūvēti |
 | Ikona galvenajā izvēlnē, sadaļas ceļvedis no pašas sadaļas, kopējais progress, ritināšana telefonā, „Jaunums” pēc atjauninājuma | 0.73.0 zarā: izvēlnes ikona, kopējais progress, ritināšana; sadaļas ceļvedis un „Jaunums” nāk ar otro soli |
 | Būvēt divos soļos pēc lielo izmaiņu apvienošanas: vispirms sākuma ekrāns un „Pirmā iepazīšanās”, pēc Jāņa pārbaudes pārējais | 1. solis uzbūvēts 0.73.0 (zars claude/project-thread-9p6pwo), pārbaudīts ar imitāciju; 29.12. likts testa vidē (PR 34, Jāņa „JAP”) |
+| Ceļvedis 0.74.0 (AP-76, „Nedarbojas”, 31.12.): drošības solī izlaiž drošības lauku atzīmēšanu; solī „Dalībnieki” nepaskaidro iestatījumus; ceļveža sadaļā starp kartītēm ir tukši robi | izlabots 0.74.1 (B-07, B-08, B-09), testa vidē kopš 31.12.; gaida aprobāciju (AP-134, AP-135, AP-136, atkārtoti AP-76) |
 | „Man nepatīk ceļveža loģika, tas nav interaktīvs; apskati, ko dara RouteMaster ceļvedis, un ievies tādu interaktivitāti” (29.12. vakarā) | 0.74.0, 29.12. likts testa vidē (PR 34, Jāņa kartīte „Jā, liec testa vidē”): pēc RouteMaster parauga lietotājs pats spiež īstās pogas; scenāriji visās 7 tēmās, „Ko gribi izdarīt?”, „?” poga. Pārbaudīts ar imitāciju. „Jaunums” atzīme nav uzbūvēta |
 
 ### 29.12.2026. · aprobācija, CONTROL un dokumentu kārtība

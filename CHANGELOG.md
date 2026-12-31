@@ -2,20 +2,20 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
-## [0.77.0] – 2026-12-31 (zarā, nav testa vidē)
+## [0.77.0] – 2026-12-31 (testa vidē)
 
 - „Rezultāti” un „Mans progress”: poga „Saglabāt PDF”. Atveras pārlūka drukas logs, kur pārskatu saglabā kā PDF vai izdrukā (09-03).
 - Pārskatā ir atlasītās sērijas: kopsavilkums, vadītājam dalībnieku salīdzinājums, labākās sērijas mērķis ar trāpījumiem, punktiem un izklidi, un visu sēriju tabula. Izvēlētos filtrus nosauc pārskata augšā.
 - Pārskatu veido ierīcē; neko nesūta un jaunus datus neglabā.
 
-## [0.76.0] – 2026-12-31 (zarā, nav testa vidē)
+## [0.76.0] – 2026-12-31 (testa vidē ar 0.77.0)
 
 - „Dienas izaicinājums”: uzdevumu nosaka datums no saraksta ar sešiem vingrinājumiem. Dienā ieskaita pirmo pilno sēriju, nākamās ir treniņš. Lapā ir šodienas rezultāts, salīdzinājums ar iepriekšējo reizi tajā pašā uzdevumā un agrākie mēģinājumi.
 - „Pamatkurss”: astoņas nodarbības (drošība, stāja, satvēriens, tēmēšana, elpošana, mēlīte, sērija, ieskaite) ar skaidrojumu, paškontroli un vingrinājumu. Nodarbības nav bloķētas; progress saglabājas šajā pārlūkā un ir redzams sākumā un sadaļā „Mans progress”.
 - Nodarbību teksti ir melnraksts, līdz Jānis tos apstiprina. Vērtēšana ar punktu slieksni ir sagatavota, bet izslēgta līdz 11. posma fiziskajām pārbaudēm.
 - Sākuma šūnām „Dienas izaicinājums” un „Pamatkurss” vairs nav žetona „Izstrādē”.
 
-## [0.75.0] – 2026-12-31 (zarā, nav testa vidē)
+## [0.75.0] – 2026-12-31 (testa vidē ar 0.77.0)
 
 - „Mans progress”: viena vingrinājuma progresa līkne ar rekordu un pēdējo rezultātu. Punktu vingrinājumiem punkti, grupēšanai izkliede milimetros, „Ātrums” un „Uz signālu” laiks sekundēs. Vingrinājumu izvēlas filtrā; bez izvēles rāda pēdējo, kuram ir vismaz divas sērijas.
 - Augšā sērijas un šāvieni šonedēļ un nedēļas pēc kārtas, kurās trenēts.

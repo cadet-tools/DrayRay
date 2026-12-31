@@ -133,12 +133,12 @@ Statuss visiem: testa vidē, automātiski pārbaudīts ar imitāciju; īpašniek
 | P24 | Drošība | testa vides frāze | atsevišķa īpašnieka frāze, atslēgas tikai serverī | testa frāze rakstīt neļauj (arī tiešsaistē) | `control/aprobacija.mjs` |
 | P25 | Pieņemšanas pārbaude | – | divi logi, pārtraukšana un turpināšana citā ierīcē | 6 grupas ar imitāciju; īsts telefons un divi monitori **nav** pārbaudīti | `tests/audits/aprobacijas-rezims.cjs` |
 
-Kopā: 119 aprobējamas prasības (9 apstiprinātas), 126 soļi (4 apstiprināti, 6 bloķēti līdz 11. posmam, 116 nepārbaudīti), 27 defekti (8 atvērti, 19 izlaboti un gaida pārbaudi). Versijas: publiskā 0.49.3, testa 0.74.0, CONTROL 1.6.0.
+Kopā: 119 aprobējamas prasības (9 apstiprinātas), 129 soļi (4 apstiprināti, 6 bloķēti līdz 11. posmam, 118 nepārbaudīti, 1 jāpārbauda vēlreiz: AP-76), 30 defekti (8 atvērti, 22 izlaboti un gaida pārbaudi). Versijas: publiskā 0.49.3, testa 0.74.1, CONTROL 1.6.1.
 
 ## Atlikušais un nākamais solis
 
 1. **Jānis:** ja var, atrod [vecos materiālus](#a01-kas-nav-pieejams).
-2. **Izstrādātājs:** P16–P25 (K-19), zars `claude/project-thread-fyarxz`: aprobācijas režīms ir testa vidē (`b1a8a7c`, 31.12.; īpašnieka ieeja aktīva; komentārs saglabājas arī bez vērtējuma), CONTROL 1.6.1 izvietots; GitHub 2664 pārbaudes izturētas; saglabāšana pārbaudīta tiešsaistē ar versiju 0.0.0; īpašnieks vēl nav aprobējis. Kas gatavs un kas vēl jādara: [aprobācijas režīms](../makets/aprobacijas-rezims/README.md).
+2. **Izstrādātājs:** P16–P25 (K-19), zars `claude/project-thread-fyarxz`: aprobācijas režīms ir testa vidē (`920ee4c`, versija 0.74.1, 31.12.; īpašnieka ieeja aktīva; komentārs saglabājas arī bez vērtējuma), CONTROL 1.6.1 izvietots; GitHub 2664 pārbaudes izturētas; saglabāšana pārbaudīta tiešsaistē ar versiju 0.0.0; īpašnieks vēl nav aprobējis. Kas gatavs un kas vēl jādara: [aprobācijas režīms](../makets/aprobacijas-rezims/README.md).
 3. Defektu saites (A16): visiem, izņemot B-04 (testa kļūda), ir aprobācijas solis; 6 soļi gaida labojumu 11. posmā.
 
-**Zari:** dokumenti `claude/project-thread-bpo023` (atjaunots no `2y0p9r` ar Jāņa atļauju 30.12.); CONTROL dati `claude/project-thread-v2vjrk`; privātais repo `claude/project-thread-2y0p9r`. **Versijas:** publiskā 0.49.3, testa 0.74.0 (nav mainītas), CONTROL 1.5.0 (30.12.). **Testi:** programmas testi nav laisti (mainīti tikai dokumenti un dati); `progress/check.cjs`, `progress/test.cjs` un `control/test.mjs` izturēti.
+**Zari:** kods un dokumenti `claude/project-thread-r9jpnf` (kopš 31.12.; `bpo023` ir kopija); CONTROL dati `claude/project-thread-v2vjrk`; privātais repo `claude/project-thread-2y0p9r`. **Versijas:** publiskā 0.49.3, testa 0.77.0, CONTROL 1.6.1 (31.12.). **Testi:** programmas testi nav laisti (mainīti tikai dokumenti un dati); `progress/check.cjs`, `progress/test.cjs` un `control/test.mjs` izturēti.

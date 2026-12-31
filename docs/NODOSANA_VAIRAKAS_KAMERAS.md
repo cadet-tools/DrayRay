@@ -2,7 +2,7 @@
 
 Sastādīts 30.12.2026. Vispārējais sākumpunkts: `docs/SAKT_SEIT.md` (arī `main`). Šis fails ir tikai par pavedienu „vairākas kameras”.
 
-**Jaunākais kods nav šajā zarā.** Tas ir `claude/project-thread-r9jpnf` (PR 34, testa vidē 0.74.0). `claude/project-thread-7yngji` beidzas ar 0.62.0 un šo pierakstu; jaunu darbu no tā nesāk.
+**Jaunākais kods nav šajā zarā.** Tas ir `claude/project-thread-r9jpnf` (PR 34, testa vidē 0.77.0). `claude/project-thread-7yngji` beidzas ar 0.62.0 un šo pierakstu; jaunu darbu no tā nesāk.
 
 ## Izdarīts
 

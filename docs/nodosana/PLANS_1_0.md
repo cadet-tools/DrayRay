@@ -42,7 +42,7 @@ Automātiskajai mērķa atrašanai pēc lapas atvēršanas bez interneta vēl va
 | 03-14 | 03 | Darbs bez interneta (03.f), QR abos virzienos | atlikts: pēc tiešsaistes funkcijām; vieta plānā augstāk |
 | 04-03 | 04 | Google pieslēgšanās klients tavā kontā | plānots |
 | 04-04 | 04 | Pieslēgšanās ar Google un sinhronizācija ar Drive | plānots |
-| 04-05 | 04 | Progresa līkne, datu lejupielāde un dzēšana | uzbūvēts |
+| 04-05 | 04 | Progresa līkne, datu lejupielāde un dzēšana | gaida aprobāciju |
 | 04-06 | 04 | Vēsturi saglabāt Google kontā (arī dalībniekam) | plānots |
 | 05-01 | 05 | Individuālie veidi un seši dueļi | gaida aprobāciju |
 | 05-02 | 05 | Taktiskie vingrinājumi ar laiku un signālu | gaida aprobāciju |
@@ -81,10 +81,10 @@ Automātiskajai mērķa atrašanai pēc lapas atvēršanas bez interneta vēl va
 | 07-10 | 07 | Ceļvedis lietotājam, līdzīgs RouteMaster. Apstiprināts: divos soļos pēc lielo izmaiņu apvienošanas; vispirms sākuma ekrāns un «Pirmā iepazīšanās», pēc tavas pārbaudes pārējais. Ikona izvēlnē, sadaļas ceļvedis no sadaļas, kopējais progress, ritināšana telefonā, jaunumu atzīme | gaida aprobāciju |
 | 07-11 | 07 | Studio ST01–ST16, 1. solis: scenāriju bibliotēka, priekšskatījums, imports un eksports (zars claude/project-thread-pm6k14, docs/uzdevumi/07_studio.md) | gaida aprobāciju |
 | 07-12 | 07 | Studio ST01–ST16 pārējie soļi: atvēršana nodarbībā, rezultātu sasaiste, profili, aprīkojums, Drive | plānots |
-| 08-01 | 08 | Dienas izaicinājums | uzbūvēts |
-| 08-02 | 08 | Pamatkurss: drošība, stāja, satvēriens, tēmēšana, elpošana, mēlīte, sērija, ieskaite | uzbūvēts |
+| 08-01 | 08 | Dienas izaicinājums | gaida aprobāciju |
+| 08-02 | 08 | Pamatkurss: drošība, stāja, satvēriens, tēmēšana, elpošana, mēlīte, sērija, ieskaite | gaida aprobāciju |
 | 09-02 | 09 | Nodarbība ar visiem uzdevumu veidiem, dueļiem un trasēm | plānots |
-| 09-03 | 09 | Rezultātu tabula PDF un CSV | plānots |
+| 09-03 | 09 | Rezultātu tabula PDF un CSV | gaida aprobāciju |
 | 09-04 | 09 | Dalībnieka QR uz savu pārskatu ar «Saglabāt sev» | plānots |
 | 10-01 | 10 | Licenču serveris, izmēģinājumi, organizāciju vietas, kodi | plānots |
 | 10-02 | 10 | Cenas un licences veids (tavs lēmums) | atlikts (CONTROL L1), bet vajadzīgs līdz 1.0 |
