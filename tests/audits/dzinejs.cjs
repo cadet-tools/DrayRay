@@ -125,7 +125,7 @@ async function record() {
         cam.grab(); frames++;
         s.update();
         diag = hash(diag, JSON.stringify(round([
-          s.state, s._lastLaser, s._light, !!s.present, s._laserMark, Array.from(s._maskCache?.buf || []).reduce((a, b) => a + b, 0),
+          s.state, s._lastLaser, s._light, !!s.present, s._laserMark, Array.from(s.engine.maskCache?.buf || []).reduce((a, b) => a + b, 0),
           s.lhState.dataset.i18n, s.lightHud.dataset.s, s.lhPeak.textContent, s.lhBg.textContent
         ])));
       },
