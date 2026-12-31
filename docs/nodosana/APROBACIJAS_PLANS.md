@@ -99,7 +99,7 @@ Punkta ID ir `APR-` + prasības ID. Komentārs, pierādījumi un datums tukši, 
 | APR-07-07 | Uztveršana 5.–48. stūru kodu komplektam | DRYRAY Studio | vēl nav uzbūvēts | dators un telefons, Chrome un Safari | – | Nav pārbaudīts | – | – | – |
 | APR-07-08 | Punkti pēc mērķa zonām | DRYRAY Studio | vēl nav uzbūvēts | dators un telefons, Chrome un Safari | – | Nav pārbaudīts | – | – | – |
 | APR-07-09 | Studio no loga atver tā loga iestatīšanu, no augšējā paneļa kopējo; vizualizācijas un skaidrojumi | DRYRAY Studio | vēl nav uzbūvēts | dators un telefons, Chrome un Safari | – | Nav pārbaudīts | – | – | – |
-| APR-07-10 | Ceļvedis lietotājam, līdzīgs RouteMaster. Apstiprināts: divos soļos pēc lielo izmaiņu apvienošanas; vispirms sākuma ekrāns un «Pirmā iepazīšanās», pēc tavas pārbaudes pārējais. Ikona izvēlnē, sadaļas ceļvedis no sadaļas, kopējais progress, ritināšana telefonā, jaunumu atzīme | DRYRAY Studio | 0.74.0 | iPhone un Android + dators | jā | Nav pārbaudīts | – | B-06 | – |
+| APR-07-10 | Ceļvedis lietotājam, līdzīgs RouteMaster. Apstiprināts: divos soļos pēc lielo izmaiņu apvienošanas; vispirms sākuma ekrāns un «Pirmā iepazīšanās», pēc tavas pārbaudes pārējais. Ikona izvēlnē, sadaļas ceļvedis no sadaļas, kopējais progress, ritināšana telefonā, jaunumu atzīme | DRYRAY Studio | 0.74.0 | iPhone un Android + dators | jā | Nav pārbaudīts | – | B-06, B-07, B-08, B-09 | – |
 | APR-07-11 | Studio ST01–ST16, 1. solis: scenāriju bibliotēka, priekšskatījums, imports un eksports (zars claude/project-thread-pm6k14, docs/uzdevumi/07_studio.md) | DRYRAY Studio | 0.71.0 | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | – | – |
 | APR-07-12 | Studio ST01–ST16 pārējie soļi: atvēršana nodarbībā, rezultātu sasaiste, profili, aprīkojums, Drive | DRYRAY Studio | vēl nav uzbūvēts | dators un telefons, Chrome un Safari | – | Nav pārbaudīts | – | – | – |
 | APR-08-01 | Dienas izaicinājums | Izaicinājumi un pamatkurss | 0.76.0 | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | – | – |
@@ -315,3 +315,6 @@ Defekts nav slēgts tikai tāpēc, ka labots: vajag atkārtotu pārbaudi un Jā�
 | B-04 | Automātiskā telefona šāvienu skaita pārbaude ir nestabila | 0.52.0 | – | atvērts | – | – | – | prasība un aprobācijas punkts neattiecas (testa kļūda), labojums |
 | B-05 | 0.65.0: atskaite un lauka paplašināšanās nesākas, kad mērķis nav redzams | 0.65.0 | 0.66.1 | tehniski novērsts, gaida atkārtotu pārbaudi | T-15 | AP-33, AP-44, AP-45, AP-46 | a108bac, 9c380a5 | – |
 | B-06 | 0.73.0 ceļvedis: slaidu loģika nav interaktīva | 0.73.0 | 0.74.0 | tehniski novērsts, gaida atkārtotu pārbaudi | 07-10 | AP-76, AP-77, AP-78, AP-79, AP-80, AP-81, AP-82 | 8d8e93c | – |
+| B-07 | Ceļvedis: drošības solis pāriet tālāk, pirms atzīmēti visi drošības lauki | 0.74.0 | – | atvērts | 07-10 | AP-76 | – | labojums |
+| B-08 | Ceļvedis: solī „Dalībnieki” nav izskaidroti iestatījumi | 0.74.0 | – | atvērts | 07-10 | AP-76 | – | labojums |
+| B-09 | Ceļveža sadaļa: starp kartītēm ir tukši robi | 0.74.0 | – | atvērts | 07-10 | AP-76 | – | labojums |
