@@ -1,35 +1,40 @@
 // Paziņojums dalībnieka logā, kad kamera vai mērķis nav redzams: animēts zīmējums, iemesls un nākamais solis.
 // Tikai rāda. Uztveršanu, kalibrāciju un sērijas gaitu nemaina.
+import { opencvState } from '../aruco-opencv.js';
 import { put } from '../i18n.js';
 
-const CAMERA = `<g class="va-cam"><rect x="22" y="26" width="84" height="56" rx="14"/><path d="M64 82v18M42 112c0-8 9-12 22-12s22 4 22 12z"/><circle cx="64" cy="54" r="18"/><circle class="va-lens" cx="64" cy="54" r="9"/></g><circle class="va-led" cx="94" cy="38" r="3"/>`;
-const PHONE = '<g class="va-cam"><rect x="38" y="14" width="52" height="98" rx="10"/><circle cx="64" cy="42" r="14"/><circle class="va-lens" cx="64" cy="42" r="7"/><path d="M56 102h16"/></g>';
-const SCREEN = '<g class="va-screen"><rect x="168" y="32" width="62" height="46" rx="6"/><path d="M199 78v14M182 92h34"/></g>';
-const CROSS = '<path class="va-cross" d="M130 46l16 16M146 46l-16 16"/>';
-
+// Zīmējumi 64 × 64. Kustība un krāsas ir app.css (.va-*); samazinātas kustības režīmā tie stāv.
+const RINGS = '<i class="va-ring"></i><i class="va-ring late"></i>';
+const BODY = '<rect class="va-fill" x="10" y="20" width="32" height="24" rx="5"/><path class="va-fill" d="M42 27l12-7v24l-12-7z"/><circle class="va-dim" cx="26" cy="32" r="5"/>';
+const SLASH = '<path class="va-slash" d="M12 52L52 12"/>';
+const svg = (body) => `<svg viewBox="0 0 64 64" aria-hidden="true">${body}</svg>`;
+let clips = 0; // aizslēga izgriezumam katrā logā savs id
 const ART = {
-  // Vads ar spraudni tuvojas ligzdai un atkal attālinās.
-  missing: `${CAMERA}<g class="va-plug"><path class="va-wire" d="M106 54h34"/><rect x="140" y="43" width="22" height="22" rx="4"/><path class="va-wire" d="M162 49h8M162 59h8"/></g><path class="va-socket" d="M212 36h-14v36h14M198 49h8M198 59h8"/>`,
-  // Vāciņš uzslīd objektīvam, un skats nodziest.
-  covered: `${CAMERA}<g class="va-rays"><path d="M118 36l24-12M122 54h28M118 72l24 12"/></g><g class="va-cap"><circle cx="64" cy="54" r="24"/><path d="M54 54h20"/></g>`,
-  // Kadri iet uz ekrānu un apstājas pusceļā.
-  frozen: `${CAMERA}<g class="va-frames"><rect x="112" y="49" width="9" height="9" rx="2"/><rect x="112" y="49" width="9" height="9" rx="2"/></g>${CROSS}${SCREEN}`,
-  phone: `${PHONE}<g class="va-frames"><rect x="98" y="49" width="9" height="9" rx="2"/><rect x="98" y="49" width="9" height="9" rx="2"/></g>${CROSS}${SCREEN}`,
-  denied: `${CAMERA}<g class="va-lock"><path d="M160 54V44a14 14 0 0 1 28 0v10"/><rect x="152" y="54" width="44" height="34" rx="6"/><path d="M174 67v9"/></g>`
+  missing: () => RINGS + svg(BODY + SLASH),
+  phone: () => RINGS + svg(`<rect class="va-fill" x="20" y="10" width="24" height="44" rx="5"/><circle class="va-dim" cx="32" cy="21" r="4"/><path class="va-dim" d="M28 48h8"/>${SLASH}`),
+  denied: () => RINGS + svg(`${BODY}<g class="va-lock"><path d="M37 44v-4a6 6 0 0 1 12 0v4"/><rect x="33" y="44" width="20" height="14" rx="3"/></g>`),
+  // Aizslēgs uzslīd objektīvam un atkal paceļas.
+  covered: () => {
+    const id = `vaClip${++clips}`;
+    return svg(`<defs><clipPath id="${id}"><circle cx="32" cy="32" r="20"/></clipPath></defs><circle class="va-dim va-dash" cx="32" cy="32" r="26"/><circle class="va-fill" cx="32" cy="32" r="20"/><circle class="va-dim" cx="32" cy="32" r="9"/><circle class="va-dot" cx="32" cy="32" r="3"/><g clip-path="url(#${id})"><g class="va-shutter"><rect x="10" y="10" width="44" height="44"/><path d="M12 22h40M12 32h40M12 42h40"/></g></g><circle class="va-accent" cx="32" cy="32" r="20"/>`);
+  },
+  // Kadri vairs nenāk: attēls apstājies.
+  frozen: () => svg(`${BODY}<g class="va-pause"><circle cx="46" cy="46" r="11"/><path d="M43 41.5v9M49 41.5v9"/></g>`),
+  // Tēmeklis meklē; stūri ir mērķa četri kodi, redzamie kļūst zaļi.
+  target: () => svg('<path class="va-corner" d="M10 22v-8a4 4 0 0 1 4-4h8"/><path class="va-corner" d="M42 10h8a4 4 0 0 1 4 4v8"/><path class="va-corner" d="M54 42v8a4 4 0 0 1-4 4h-8"/><path class="va-corner" d="M22 54h-8a4 4 0 0 1-4-4v-8"/><rect class="va-dim va-dash" x="20" y="20" width="24" height="24"/><g class="va-reticle"><circle cx="32" cy="32" r="7"/><path d="M32 21v4M32 39v4M21 32h4M39 32h4"/><circle class="va-core" cx="32" cy="32" r="1.8"/></g>'),
+  // Divas vienādas lapas.
+  twin: () => svg('<g class="va-twin"><rect x="10" y="16" width="24" height="32" rx="3"/><rect class="va-code" x="16" y="23" width="12" height="12"/></g><g class="va-twin right"><rect x="30" y="16" width="24" height="32" rx="3"/><rect class="va-code" x="36" y="23" width="12" height="12"/></g><g class="va-equal"><circle cx="32" cy="32" r="10"/><path d="M27.5 29.5h9M27.5 34.5h9"/></g>')
 };
-// Mērķa lapa ar četriem stūra kodiem: redzamie ir zaļi, trūkstošie pulsē.
-const SHEET = '<svg viewBox="0 0 48 60" aria-hidden="true"><rect class="va-paper" x="2" y="2" width="44" height="56" rx="3"/><circle cx="24" cy="30" r="9"/><circle cx="24" cy="30" r="3"/>'
-  + [[6, 6], [34, 6], [34, 46], [6, 46]].map(([x, y]) => `<rect class="va-code" x="${x}" y="${y}" width="8" height="8" rx="1"/>`).join('') + '</svg>';
 
-// Iemesls -> [zīmējums, virsraksts, paskaidrojums].
+// Iemesls -> [zīmējums, virsraksts, paskaidrojums, kods].
 const CAMERA_ERRORS = {
-  'cam.missing': ['missing', 'alert.missing', 'alert.missingHint'],
-  'cam.lost': ['missing', 'alert.lost', 'alert.missingHint'],
-  'cam.lostPhone': ['phone', 'alert.phone', 'alert.phoneHint'],
-  'cam.denied': ['denied', 'alert.denied', 'alert.deniedHint'],
-  'cam.insecure': ['denied', 'alert.denied', 'alert.insecureHint'],
-  'cam.busy': ['frozen', 'alert.busy', 'alert.busyHint'],
-  'cam.failed': ['frozen', 'alert.failed', 'alert.failedHint']
+  'cam.missing': ['missing', 'alert.missing', 'alert.missingHint', 'ERR_CAM_01'],
+  'cam.lost': ['missing', 'alert.lost', 'alert.missingHint', 'ERR_CAM_01'],
+  'cam.lostPhone': ['phone', 'alert.phone', 'alert.phoneHint', 'ERR_CAM_05'],
+  'cam.denied': ['denied', 'alert.denied', 'alert.deniedHint', 'ERR_CAM_06'],
+  'cam.insecure': ['denied', 'alert.denied', 'alert.insecureHint', 'ERR_CAM_06'],
+  'cam.busy': ['missing', 'alert.busy', 'alert.busyHint', 'ERR_CAM_07'],
+  'cam.failed': ['missing', 'alert.failed', 'alert.failedHint', 'ERR_CAM_08']
 };
 
 // Ko logā rādīt; null: viss kārtībā. small: josla apakšā, lai attēls vai rezultāts paliek redzams.
@@ -37,38 +42,48 @@ export function alertOf(shooter) {
   const { camera } = shooter;
   if (camera.error) {
     if (camera.retrying) return null;
-    const [art, title, hint] = CAMERA_ERRORS[camera.error] || CAMERA_ERRORS['cam.failed'];
-    return { art, title, hint, small: shooter.isDone };
+    const [art, title, hint, code] = CAMERA_ERRORS[camera.error] || CAMERA_ERRORS['cam.failed'];
+    return { art, title, hint, code, small: shooter.isDone };
   }
   if (!camera.ready || shooter.isDone) return null;
   // Manuāli noteiktam mērķim tumšs attēls var būt tīšs (īsa ekspozīcija), tāpēc to neaizklāj.
   const small = shooter.mode === 'manual' && !!shooter.H;
-  if (camera.frozen) return { art: 'frozen', title: 'alert.frozen', hint: 'alert.frozenHint', small };
-  if (camera.dark || camera.covered) return { art: 'covered', title: 'alert.covered', hint: camera.dark ? 'alert.darkHint' : 'alert.coveredHint', small };
-  if (!shooter.targetProblem) return null;
+  if (camera.frozen) return { art: 'frozen', title: 'alert.frozen', hint: 'alert.frozenHint', code: 'WARN_CAM_09', small, warn: true };
+  if (camera.dark || camera.covered) return { art: 'covered', title: 'alert.covered', hint: camera.dark ? 'alert.darkHint' : 'alert.coveredHint', code: 'WARN_CAM_02', small, warn: true };
+  // Divām lapām viens numurs (nosaka shooter.twinTarget): kuru no tām skaitīt, nav zināms.
+  if (shooter.twinTarget) return { art: 'twin', title: 'alert.twin', hint: 'alert.twinHint', params: { n: shooter.twinTarget }, code: 'WARN_DUP_04', small: true, warn: true };
+  // Mērķis vēl nav atrasts: vispirms ļauj iekārtoties, tikai tad paskaidro.
+  const searching = !shooter.H && shooter.mode === 'auto' && opencvState() === 'ready';
+  if (!searching && !shooter.targetProblem) return null;
   const moved = shooter.targetProblem === 'moved';
   const seen = shooter._idList().map((id) => camera.markers.some((m) => m.id === id));
-  return { art: 'sheet', title: moved ? 'phase.moved' : 'phase.lost', hint: moved ? 'alert.movedHint' : 'alert.targetHint', params: { n: seen.filter(Boolean).length }, small: true, warn: moved, seen };
+  return {
+    art: 'target', title: moved ? 'phase.moved' : searching ? 'phase.notFound' : 'phase.lost', hint: moved ? 'alert.movedHint' : 'alert.targetHint',
+    params: { n: seen.filter(Boolean).length }, code: 'SCAN_TGT_03', small: true, warn: moved, seen, wait: searching ? 2500 : 0
+  };
 }
 
 // Piesaista esošam elementam .view-alert; atgriež funkciju, kas parāda alertOf rezultātu.
 export function viewAlert(root) {
-  const art = root.querySelector('.va-art'), title = root.querySelector('.va-title'), hint = root.querySelector('.va-hint');
-  let shown = '';
+  const art = root.querySelector('.va-art'), title = root.querySelector('.va-title'), hint = root.querySelector('.va-hint'), code = root.querySelector('.va-code-no');
+  let shown = '', since = null;
   return (info) => {
+    if (!info?.wait) since = null;
+    else { since ??= performance.now(); if (performance.now() - since < info.wait) info = null; }
     root.classList.toggle('hidden', !info);
     if (!info) { shown = ''; return; }
     root.classList.toggle('small', !!info.small);
     root.classList.toggle('warn', !!info.warn);
     if (shown !== info.art) {
       shown = info.art;
-      art.innerHTML = info.art === 'sheet' ? SHEET : `<svg viewBox="0 0 240 124" aria-hidden="true">${ART[info.art]}</svg>`;
+      art.innerHTML = ART[info.art]();
       art.dataset.art = info.art;
     }
+    if (code.textContent !== info.code) code.textContent = info.code;
     put(title, info.title);
     put(hint, info.hint, info.params);
-    if (info.seen) art.querySelectorAll('.va-code').forEach((node, i) => node.classList.toggle('on', info.seen[i]));
+    if (info.seen) art.querySelectorAll('.va-corner').forEach((node, i) => node.classList.toggle('on', info.seen[i]));
   };
 }
 
-export const ALERT_BODY = '<div class="va-art"></div><div class="va-text"><strong class="va-title"></strong><span class="va-hint"></span></div>';
+export const ALERT_BODY = '<div class="va-art"></div><div class="va-text"><span class="va-code-no" aria-hidden="true"></span><strong class="va-title"></strong><span class="va-hint"></span></div>';

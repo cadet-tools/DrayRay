@@ -18,6 +18,9 @@ async function run(b, name, viewport, language) {
     const { CameraController } = await import('/src/camera.js');
     const start = CameraController.prototype.start;
     CameraController.prototype.start = function (...a) { window.__cam = this; return start.apply(this, a); };
+    const { Shooter } = await import('/src/shooter.js');
+    const up = Shooter.prototype.update;
+    Shooter.prototype.update = function (...a) { window.__sh = this; return up.apply(this, a); };
     await window.__sim.load([s], [{ x: 440, y: 60, w: 400 }]);
   }, L.sheets[0]);
   if (viewport.width > 700) { await L.pane(p, 'shooters'); await p.click('#shooterChooser [data-n="1"]'); await L.start(p); }
@@ -41,10 +44,15 @@ async function run(b, name, viewport, language) {
   ok(`${tag}: kad viss kārtībā, paziņojuma nav`, await calm(), await p.textContent('.phase'));
   // Aizsegti trīs stūra kodi: abi kreisie un augšējais labais.
   await p.evaluate(() => { const s = window.__sim; s.page = s.imgs[0]; const c = document.createElement('canvas'); c.width = s.page.width; c.height = s.page.height; const g = c.getContext('2d'); g.drawImage(s.page, 0, 0); g.fillStyle = '#ddd'; g.fillRect(0, 0, c.width, c.height * 0.4); g.fillRect(0, 0, c.width * 0.5, c.height); s.imgs = [c]; });
-  await state('merkis pazudis', 'sheet');
-  ok(`${tag}: rāda, cik kodu redz`, /1/.test(await words()) && await p.locator('.va-code.on').count() === 1, await words());
+  await state('merkis pazudis', 'target');
+  ok(`${tag}: rāda, cik kodu redz`, /1/.test(await words()) && await p.locator('.va-corner.on').count() === 1, await words());
   await p.evaluate(() => { window.__sim.imgs = [window.__sim.page]; });
   ok(`${tag}: mērķis atkal redzams, paziņojums pazūd`, await calm());
+
+  // Divas lapas ar vienu numuru: kartīte; pašu noteikšanu pārbauda lapas.cjs.
+  await p.evaluate(() => { window.__sh.twinTarget = 2; });
+  await state('vienadi merki', 'twin');
+  await p.evaluate(() => { window.__sh.twinTarget = null; });
 
   // Roka uz objektīva: attēls nav melns, bet malu nav; kameras troksnis paliek.
   await p.evaluate(() => {
@@ -72,7 +80,13 @@ async function run(b, name, viewport, language) {
   await state('nav kameras', 'missing');
   ok(`${tag}: teksts par neatrastu kameru`, /nav atrasta|not found/i.test(await words()), await words());
   await p.evaluate(() => { navigator.mediaDevices.getUserMedia = window.__ask; });
+  await p.evaluate(() => { const s = window.__sim; s.page = s.imgs[0]; const c = document.createElement('canvas'); c.width = s.page.width; c.height = s.page.height; const g = c.getContext('2d'); g.drawImage(s.page, 0, 0); g.fillStyle = '#ddd'; g.fillRect(0, 0, c.width, c.height * 0.3); s.imgs = [c]; });
   await p.click('.cam-retry');
+  // Mērķi nosaka no jauna, kā pirmajā atvēršanā.
+  await p.waitForFunction(() => window.__cam.ready); await p.evaluate(() => window.__sh._recalibrate());
+  await state('neatrasts merkis', 'target');
+  ok(`${tag}: neatrasts mērķis, redz 2 kodus`, /(nav atrasts|not found)[\s\S]*2/i.test(await words()), await words());
+  await p.evaluate(() => { window.__sim.imgs = [window.__sim.page]; });
   ok(`${tag}: kamera atrasta, paziņojums pazūd`, await calm());
   ok(`${tag}: nav JS kļūdu`, !errs.length, errs.join());
   await c.close();
