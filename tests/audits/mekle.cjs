@@ -213,7 +213,7 @@ const G = {
   },
   // „Atmiņa”: vecā gredzenu lapa (2), jaunā figūru lapa. Brīvs numurs: paņem. Numurs jau ir citai lapai: pasaka.
   async numurs(b) {
-    const p = await page(b, { role: 'instructor' });
+    const p = await page(b);
     const shapes = await shapesSheet(p, 1);
     const left = { x: 30, y: 200, w: 300 }, top = { x: 420, y: 60, w: 300 }, right = { x: 850, y: 200, w: 300 };
     await load(p, [L.sheets[1]], [left]);

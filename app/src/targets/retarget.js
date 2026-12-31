@@ -36,6 +36,8 @@ function centre(camera, i) {
 }
 const far = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 
+const DONE = { back: 'sheet.next.back', taken: 'sheet.next.taken' };
+
 const states = new WeakMap(); // logs -> stāvoklis
 function stateOf(s) {
   let st = states.get(s);
@@ -116,7 +118,7 @@ export function watchLost({ getSession, busy }) {
   async function ask(session, s, c) {
     const mine = asking = { s, i: c.i, session, gone: null, stale: false };
     const yes = await confirmAction({
-      title: 'retarget.title', text: 'retarget.ask', ok: 'retarget.use', cancel: 'retarget.skip', okClass: 'go',
+      title: 'sheet.next.title', text: 'sheet.next.ask', ok: 'sheet.next.use', cancel: 'sheet.next.skip', okClass: 'go',
       params: { n: c.i + 1, who: who(session, s), sheet: c.sheet ? ` (${sheetNames([c.sheet])})` : '' }
     });
     asking = null;
@@ -150,7 +152,7 @@ export function watchLost({ getSession, busy }) {
         const next = s.settings.turning && now - st.lostAt >= LOST_MS ? turned(s, st, wanted, now) : -1;
         if (next < 0 || !s.turnTo(next)) continue;
         st.index = next;
-        toast('retarget.turned', 'ok', { n: next + 1, who: who(session, s) });
+        toast('sheet.next.turned', 'ok', { n: next + 1, who: who(session, s) });
         continue;
       }
       if (!waiting(s) || !calm(session)) continue;
@@ -158,7 +160,7 @@ export function watchLost({ getSession, busy }) {
       if (!c) continue;
       if (c.how === 'ask') { if (!document.querySelector('dialog[open]')) ask(session, s, c); continue; }
       take(s, c.i);
-      toast(`retarget.${c.how}`, 'ok', { n: c.i + 1, who: who(session, s) });
+      toast(DONE[c.how], 'ok', { n: c.i + 1, who: who(session, s) });
     }
   }, TICK_MS);
 }
