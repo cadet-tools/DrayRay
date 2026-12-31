@@ -236,10 +236,11 @@ export function calibrationFromMarkers(markers, ids, layout) {
 }
 
 // Uzzīmē atrastos marķierus, koordinātes pārveidojot ar mapFn(normPoint)->{x,y}.
-export function drawDetectedMarkers(ctx, markers, mapFn) {
+// size: platums, pēc kura izvēlas līniju un ciparu lielumu.
+export function drawDetectedMarkers(ctx, markers, mapFn, size = ctx.canvas.width) {
   ctx.save();
-  ctx.lineWidth = Math.max(2, ctx.canvas.width / 500);
-  ctx.font = `bold ${Math.max(11, ctx.canvas.width / 40)}px ui-monospace, monospace`;
+  ctx.lineWidth = Math.max(2, size / 500);
+  ctx.font = `bold ${Math.max(11, size / 40)}px ui-monospace, monospace`;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
 
@@ -254,7 +255,7 @@ export function drawDetectedMarkers(ctx, markers, mapFn) {
     ctx.stroke();
 
     ctx.beginPath();
-    ctx.arc(c.x, c.y, Math.max(3, ctx.canvas.width / 200), 0, Math.PI * 2);
+    ctx.arc(c.x, c.y, Math.max(3, size / 200), 0, Math.PI * 2);
     ctx.fill();
     ctx.fillText(String(marker.id), c.x, c.y - 14);
   }

@@ -45,7 +45,7 @@ function cleanAreas(s) {
     windowZones: cleanList(s.windowZones, (v) => cleanShape(v)),
     windowPerTarget: cleanList(s.windowPerTarget, flag),
     windowZoom: cleanList(s.windowZoom, cleanZoom),
-    windowControl: cleanList(s.windowControl, (v) => { const x = num(obj(v).x, 0, 1), y = num(obj(v).y, 0, 1); return x === undefined || y === undefined ? undefined : { x, y }; }),
+    windowControl: cleanList(s.windowControl, (v) => { const x = num(obj(v).x, 0, 1), y = num(obj(v).y, 0, 1); const w = num(obj(v).w, 40, 2000); return x === undefined || y === undefined ? undefined : { x, y, ...(w ? { w } : {}) }; }),
     windowLaser: cleanList(s.windowLaser, cleanLaser),
     windowExtra: cleanList(s.windowExtra, (v) => (Array.isArray(v) ? v.slice(0, 11).filter((x) => int(x, 0, 11) !== undefined) : undefined)),
     // Papildu kameras: mērķis, ierīces identifikators un nosaukums (flow/posts.js).

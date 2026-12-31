@@ -4,12 +4,14 @@ Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](
 
 ## [0.80.0] – 2026-12-31 (zarā, nav testa vidē)
 
+Iekļauj arī 0.77.1, 0.78.0 un 0.79.0.
+
 - Balss komandas (K-10): programma balsī saka „Sagatavoties”, „Stop! Pārtraukt šaušanu”, „Pauze”, „Turpināt” un „Šaušana pabeigta”, latviski vai angliski. Sākumā izslēgtas; ieslēdz „Iestatījumos” vai treniņa iestatījumu cilnē „Skaņa”.
 - Startu joprojām dod pīkstiens; runa pie starta apklust un laikus neietekmē.
 - Automātiski izmanto tikai ierīcē esošu balsi. Ja latviešu balss nav, programma to pasaka un skan signāli; sarakstā var izvēlēties citu, arī tiešsaistes balsi.
 - Vairāku dalībnieku nodarbībā balsī izsauc tikai kopējās komandas, nevis viena loga pogas.
 
-## [0.79.0] – 2026-12-31 (gatavs, gaida Jāņa vārdu testa videi)
+## [0.79.0] – 2026-12-31 (iekļauts 0.80.0)
 
 Iekļauj arī 0.78.0 un 0.77.1.
 
@@ -20,7 +22,7 @@ Iekļauj arī 0.78.0 un 0.77.1.
 - Līdz signālam loga statuss ir „Gaidi signālu”, nevis „Šauj!”.
 - Uztveršana un punktu skaitīšana nav mainīta. Lapu atpazīšana pārbaudīta ar imitāciju un vienu īsta attēla ekrānuzņēmumu, ne ar īstu kameru.
 
-## [0.78.0] – 2026-12-31 (iekļauts 0.79.0)
+## [0.78.0] – 2026-12-31 (iekļauts 0.80.0)
 
 - Pēc katra vingrinājuma, dueļa un spēles rezultātā ir grafiskais mērķis ar numurētiem trāpījumiem, „Atskaņot šāvienus”, analīze (precizitāte, ātrākais un vidējais trāpījums, izkliede), poga „Analizēt” un visu šāvienu tabula. Agrāk 39 vingrinājumiem ar savu norisi (arī dienas izaicinājumā un pamatkursā) bija tikai skaitļi (B-10). Vairākiem dalībniekiem katram savs mērķis.
 - Zonu lapām un secībām kļūdu analīze mēra nobīdi no vietas, kurā bija jātrāpa, nevis no lapas centra; tāpat vēsturē un dalībnieka telefonā. Kur katrs šāviens ir uz citu vietu (mērķa puses, diska sektori), programma pasaka, ka kopīgas grupas analīzes nav.
@@ -28,10 +30,12 @@ Iekļauj arī 0.78.0 un 0.77.1.
 - Projektora mērķis: pēc spēles skatuve ar katra šāviena vietu, atskaņošana, garām šāvieni un vidējais laiks starp trāpījumiem.
 - Uztveršana, punkti un saglabātie dati nav mainīti.
 
-## [0.77.1] – 2026-12-31 (iekļauts 0.79.0)
+## [0.77.1] – 2026-12-31 (iekļauts 0.80.0)
 
 - Vadības lapa: lāzera spiedieni pa pogām vairs nepazūd (B-11). Poga nostrādā arī tad, ja lāzers iedegts blakus un uz pogas uzvests, ja kādu lapas kodu brīdi nenolasa un ja punkts ir blāvāks par balto papīru blakus. Paliekošs gaismas laukums lapu bloķē ne ilgāk par 3 sekundēm, un kameras ekspozīcijas maiņa lapu vairs nepadara nejutīgu.
 - Pogai, uz kuru lāzeru uzved, punkts jāpatur ap ceturtdaļsekundi, tāpēc ceļā pāri „NOTĪRĪT” nekas netiek nospiests. Turēts lāzers pogu nospiež vienu reizi.
+- Vadības lapas lodziņš: sākumā divreiz lielāks, stūru rokturi izmēra maiņai; vietu un izmēru programma atceras, dubultklikšķis atjauno. Lapai zils uztveres laukums un stūru kodi kā mērķiem (kodus slēdz kopējais slēdzis).
+- Lodziņā poga ir zaļa, kad ar to var sākt, un sarkana, kad ar to var apturēt; „NOTĪRĪT” ir dzeltens, sērijas laikā blāvāks. Nospiestā poga uz brīdi iemirdzas.
 - Mērķu trāpījumu uztveršana un punkti nemainās. Pārbaudīts tikai ar imitāciju.
 
 ## [0.77.0] – 2026-12-31 (testa vidē)

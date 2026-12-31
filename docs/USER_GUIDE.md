@@ -74,7 +74,7 @@ The main part of DRYRAY is training. The education section is kept, but it is no
 
 The app currently scores by the 10 rings around the centre of the sheet, so results are exact for the ring target and the silhouette with rings. The zones of the other targets are not scored yet.
 
-**Control sheet.** Print it and put it in camera view, away from the targets. A shot on **START / STOP** starts or stops a series; a shot on **CLEAR** clears the result (only while no series is running). If the laser is switched on next to a button, move it onto the button and hold it there briefly; switch it off after the press. The next press counts after 2.5 seconds. It needs automatic target detection. In individual training, safety has to be confirmed first.
+**Control sheet.** Print it and put it in camera view, away from the targets. A shot on **START / STOP** starts or stops a series; a shot on **CLEAR** clears the result (only while no series is running). The training window shows the sheet in a small box: the green panel starts, the red one stops, the yellow one clears. Drag the box to move it, drag a corner to resize it, double click to reset it. Both a short flash and a laser that stays lit while held work. If the laser is switched on next to a button, move it onto the button and hold it there briefly; switch it off after the press. The next press counts after 2.5 seconds. It needs automatic target detection. In individual training, safety has to be confirmed first.
 
 ## 3. Choose who is training
 

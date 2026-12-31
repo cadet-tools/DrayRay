@@ -21,9 +21,9 @@ const MIN_CODES = 2;           // ar tik redzamiem kodiem lapas vieta vēl ir dr
 const CODE_SHIFT = 0.05;       // redzama koda nobīde no gaidītās vietas (daļa no lapas platuma)
 const NOISE_CAP = 30;          // kustība vai kameras ekspozīcijas maiņa nedrīkst uz sekundēm padarīt lapu nejutīgu
 const DOT_CELLS = 40;          // lielāka izmaiņa (šūnas no 40×40) ir roka vai atspīdums, ne lāzers
-const ZONES = sheetById('control').zones;
+export const CONTROL_ZONES = sheetById('control').zones;
 
-export const controlZone = (u, v) => ZONES.find((z) => u >= z.x && u <= z.x + z.w && v >= z.y && v <= z.y + z.h)?.id || null;
+export const controlZone = (u, v) => CONTROL_ZONES.find((z) => u >= z.x && u <= z.x + z.w && v >= z.y && v <= z.y + z.h)?.id || null;
 
 const sheetWidth = (Hinv) => {
   const v = TARGET_CONFIG.targetAspect / 2, a = applyHomography(Hinv, 0, v), b = applyHomography(Hinv, 1, v);
@@ -41,11 +41,14 @@ export class ControlWatch {
 
   // Kadra daļas (četrstūri, koordinātes 0..1), kur šajā kamerā ir vadības lapa: tur šāviens pieder lapai, ne dalībniekam.
   // Bez dalībnieka: visas lapas. Ar dalībnieku: tikai tās, kas darbojas uz viņu; viņa paša lapa pirmā.
-  areas(camera, participant, now = performance.now()) {
+  areas(camera, participant, now) { return this.sheets(camera, participant, now).map((s) => s.area); }
+
+  // Tas pats ar lapas numuru, vietu kadrā (Hinv) un pēdējo nospiesto pogu: lodziņa zīmējumam.
+  sheets(camera, participant, now = performance.now()) {
     const sheets = [...(this.cameras.get(camera) || [])]
       .filter(([k, s]) => s.area && now - s.seen <= KEEP_MS && (!participant || applies(k, participant)));
     if (participant) sheets.sort(([a], [b]) => (controlScope(a) === 'all') - (controlScope(b) === 'all'));
-    return sheets.map(([, s]) => s.area);
+    return sheets.map(([k, s]) => ({ k, area: s.area, Hinv: s.place, pressed: s.pressed }));
   }
 
   update(camera, now = performance.now()) {
@@ -76,6 +79,7 @@ export class ControlWatch {
     })();
     state.H = cal.H;
     state.Hinv = cal.Hinv;
+    state.place = cal.Hinv;
     state.seen = now;
     state.area = [[-PAD, -PAD], [1 + PAD, -PAD], [1 + PAD, aspect + PAD], [-PAD, aspect + PAD]].map(([u, v]) => applyHomography(cal.Hinv, u, v));
     if (!this.found) { this.found = true; this.onFound?.(); }
@@ -128,6 +132,7 @@ export class ControlWatch {
     if (zone && !dot.used && (fresh || now - dot.zoneSince >= DWELL_MS)) {
       dot.used = true;
       this.lastAction.set(k, now);
+      state.pressed = { zone, t: now };
       this.onAction(zone, k);
       return;
     }
