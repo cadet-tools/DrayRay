@@ -1,16 +1,16 @@
 # DRYRAY progress un plāns
 
-Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-31T12:55:06Z.
+Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-31T13:10:59Z.
 
 Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.81.0 (visi 31.12. labojumi un balss komandas; gaida tavu pārbaudi). Izvietošanā: nekas.
 
 ## Progress pēc prasību skaita
 
-- Uzbūvēts: 106/134 (79%), kods vai darbs ir gatavs
-- Automātiski pārbaudīts: 98/125 (78%), ar imitētu kameru
-- Testa vidē: 84/116 (72%), ir vai ir bijis testa vidē
-- Praktiski aprobēts: 9/123 (7%), Jānis, ar īstām ierīcēm
-- Publicēts: 32/122 (26%), programma izvietota publiskajā vidē
+- Uzbūvēts: 107/135 (79%), kods vai darbs ir gatavs
+- Automātiski pārbaudīts: 99/126 (79%), ar imitētu kameru
+- Testa vidē: 84/117 (72%), ir vai ir bijis testa vidē
+- Praktiski aprobēts: 9/124 (7%), Jānis, ar īstām ierīcēm
+- Publicēts: 32/123 (26%), programma izvietota publiskajā vidē
 
 Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. Tas nav darba stundu vai termiņa mērs.
 
@@ -801,6 +801,7 @@ Pašlaik nekas.
 - 06-23 [Gaida Jāņa aprobāciju] Rokturi starp dalībnieku logiem, kameru logiem un pie sānu paneļa: vienmēr redzami, ar līniju caur vidu · Claude · 0.81.0 · 2026-12-31 · Testa vidē kopš 0.81.0; pārbaudīts tikai ar imitāciju, gaida tavu pārbaudi · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
 - 06-24 [Gaida Jāņa aprobāciju] Vadības lapas uzraksti: lodziņā, kura lapa un ko tā vada, norāde par otru lapu; uz drukātās lapas liels „LAPA 2” vai „VISI”; sarkanā maska lodziņā pēc vadības lapas sliekšņa; starta atskaite 3, 2, 1 vienāda no lapas un ar pogu, arī precizitātes vingrinājumos · Claude · 0.81.0 · 2026-12-31 · Testa vidē kopš 0.81.0; pārbaudīts tikai ar imitāciju, gaida tavu pārbaudi · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
 - 06-25 [Gaida uz testa vidi] Vadības lapa der visos vingrinājumos (viens šāvējs vai vingrinājums: ar jebkuru numuru), pasaka iemeslu, ja sākt nevar; lodziņu velk līdz visām loga malām · Claude · 0.81.1 · 2026-12-31 · Zarā umzq6v (0.81.1), vēl nav testa vidē; pārbaudīts tikai ar imitāciju: 39 vingrinājumi ar trim vadības lapām · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- 06-26 [Gaida uz testa vidi] Vadības lapa iekrāsota arī lielajā kameras skatā; kodu cipari un „AUGŠA” pielāgojas lapas izmēram kadrā · Claude · 0.81.2 · 2026-12-31 · Zarā umzq6v (400ba14, 0.81.2), nav testa vidē; pārbaudīts tikai ar imitāciju · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 
 ## 07 · DRYRAY Studio
 
