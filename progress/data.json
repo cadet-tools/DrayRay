@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T03:42:38Z",
+ "updated": "2026-12-31T04:00:37Z",
  "versions": {
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
@@ -2050,7 +2050,7 @@
     },
     {
      "id": "06-24",
-     "t": "Vadības lapas uzraksti: lodziņā, kura lapa un ko tā vada, norāde par otru lapu; uz drukātās lapas liels „LAPA 2” vai „VISI”; sarkanā maska lodziņā pēc vadības lapas sliekšņa",
+     "t": "Vadības lapas uzraksti: lodziņā, kura lapa un ko tā vada, norāde par otru lapu; uz drukātās lapas liels „LAPA 2” vai „VISI”; sarkanā maska lodziņā pēc vadības lapas sliekšņa; starta atskaite 3, 2, 1 vienāda no lapas un ar pogu, arī precizitātes vingrinājumos",
      "d": "2026-12-31",
      "st": "queued",
      "facts": {
@@ -8888,7 +8888,8 @@
   "2026-12-31T03:30:00Z#f72875",
   "2026-12-31T03:35:06Z#6852a0",
   "2026-12-31T03:35:56Z#469ddb",
-  "2026-12-31T03:42:38Z#e0355a"
+  "2026-12-31T03:42:38Z#e0355a",
+  "2026-12-31T04:00:37Z#60ad8d"
  ],
  "notes": [
   {
