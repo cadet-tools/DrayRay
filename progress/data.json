@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T13:10:59Z",
+ "updated": "2026-12-31T13:30:23Z",
  "versions": {
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
@@ -2108,7 +2108,7 @@
     },
     {
      "id": "06-26",
-     "t": "Vadības lapa iekrāsota arī lielajā kameras skatā; kodu cipari un „AUGŠA” pielāgojas lapas izmēram kadrā",
+     "t": "Vadības lapa iekrāsota arī lielajā kameras skatā; kodu cipari, „AUGŠA” un trāpījumu punkti pielāgojas lapas izmēram kadrā",
      "d": "2026-12-31",
      "st": "queued",
      "facts": {
@@ -2125,7 +2125,8 @@
       ]
      ],
      "s": "built",
-     "n": "Zarā umzq6v (400ba14, 0.81.2), nav testa vidē; pārbaudīts tikai ar imitāciju"
+     "n": "Zarā umzq6v (a0abbf8, 0.81.2), nav testa vidē; pārbaudīts tikai ar imitāciju",
+     "orig": "Vadības lapa iekrāsota arī lielajā kameras skatā; kodu cipari un „AUGŠA” pielāgojas lapas izmēram kadrā"
     }
    ],
    "link": "https://github.com/cadet-tools/drayray/blob/claude/project-thread-r9jpnf/docs/uzdevumi/06_trases.md"
@@ -9163,7 +9164,8 @@
   "2026-12-31T09:47:53Z#63212c",
   "2026-12-31T12:55:06Z#fdca2d",
   "2026-12-31T13:10:59Z#db0e79",
-  "2026-12-31T13:10:59Z#de4dd9"
+  "2026-12-31T13:10:59Z#de4dd9",
+  "2026-12-31T13:30:23Z#ef9b3e"
  ],
  "notes": [
   {
