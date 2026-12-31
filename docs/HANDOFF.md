@@ -15,7 +15,7 @@ Lapa ir projekta vadības centrs: paralēlie darbi, rinda uz testa vidi, aprobā
 | Kas | Vērtība |
 |---|---|
 | `main` un publiskā vide | 0.49.3: 0.49.2 funkcijas ar īstu kameru (Jānis 28.12.) |
-| Testa vide | **0.74.0** (interaktīvs ceļvedis; izvietota 29.12. vakarā, pilnās pārbaudes zaļas; 31.12. pielikts aprobācijas režīms, būve no `c578ef9`, 145 no 145 grupām, [darbs](https://github.com/cadet-tools/DrayRay/actions/runs/52861114603); pēdējoreiz izvietots no `3a976c2`, īpašnieka ieeja tiešsaistē aktīva, [darbs](https://github.com/cadet-tools/DrayRay/actions/runs/52866239844)), zars `claude/project-thread-r9jpnf`, [PR 34](https://github.com/cadet-tools/DrayRay/pull/34) (melnraksts), gaida Jāņa aprobāciju. Kas tajā ir: [CHANGELOG](../CHANGELOG.md) |
+| Testa vide | **0.74.1** (ceļveža labojumi B-07 līdz B-09, commit `920ee4c`, izvietota 31.12. 03:51, 2664 pārbaudes izturētas; pamatā 0.74.0: interaktīvs ceļvedis; izvietota 29.12. vakarā, pilnās pārbaudes zaļas; 31.12. pielikts aprobācijas režīms, būve no `c578ef9`, 145 no 145 grupām, [darbs](https://github.com/cadet-tools/DrayRay/actions/runs/52861114603); pēdējoreiz izvietots no `3a976c2`, īpašnieka ieeja tiešsaistē aktīva, [darbs](https://github.com/cadet-tools/DrayRay/actions/runs/52866239844)), zars `claude/project-thread-r9jpnf`, [PR 34](https://github.com/cadet-tools/DrayRay/pull/34) (melnraksts), gaida Jāņa aprobāciju. Kas tajā ir: [CHANGELOG](../CHANGELOG.md) |
 | Studio | scenāriju bibliotēka (ST 1. solis) ir testa vidē kopš 0.71.0 |
 | Nākamais lielais darbs | P16–P25 integrētais aprobācijas režīms (CONTROL K-19), zars `claude/project-thread-fyarxz`; [makets](makets/aprobacijas-rezims/README.md); **testa vidē kopš 31.12.**; gaida īpašnieka praktisko pārbaudi (AP-133). Zaru konsolidācija (K-20) pabeigta 31.12.: [rezultāts](nodosana/ZARI.md#konsolidācija-k-20-rezultāts-31122026) |
 | Citi darbi | F01–F10 ([uzdevums](uzdevumi/14_rezimi_un_8_pozicijas.md)) nodošana un aprobācija; [Studio ST01–ST16](uzdevumi/07_studio.md); ceļveža 2. solis (pārējās tēmas) pēc Jāņa pārbaudes |
@@ -47,7 +47,7 @@ Zars `claude/project-thread-9p6pwo`. Nesaglabātu darbu nav.
 
 **Padarīts:** 0.74.0 interaktīvais ceļvedis (`app/src/tour/`, `app/css/tour.css`, tests `tests/audits/celvedis.cjs`): 13 scenāriji (telefonā 10), lauks „Ko gribi izdarīt?”, „?” poga. Testa vidē kopš 29.12. ar īpašnieka atļauju (commit `f9d6d6f`, PR 34). Aprobācijas punkti nosūtīti progresa lapas pavedienam. Paraugs: repozitorija `cadet-tools/routemaster` mape `apps/guide/`, zars `claude/project-thread-ahz3y2` (tikai lasīt).
 
-**Nepadarīts:** „Jaunums” atzīme pēc atjauninājuma. Īpašnieks 0.74.0 vēl nav aprobējis un par to neko nav teicis; 0.73.0 slaidu loģiku noraidīja.
+**Nepadarīts:** „Jaunums” atzīme pēc atjauninājuma. Īpašnieks 0.74.0 ceļvedi pārbaudīja 31.12. (AP-76 „Nedarbojas”, trīs piezīmes); tās izlabotas 0.74.1 un gaida pārbaudi (AP-134, AP-135, AP-136); 0.73.0 slaidu loģiku noraidīja.
 
 **Nākamais solis:** sagaidīt īpašnieka vērtējumu (DRYRAY CONTROL) un salabot piezīmes. Publiskajā vidē neliek bez īpašnieka vārda.
 

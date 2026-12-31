@@ -12,7 +12,7 @@ Viens posms ir viens PR. Katrs beidzas ar versiju, ko Jānis var izmēģināt. V
 
 ## Secība un statuss
 
-**Stāvoklis 29.12.2026.** Publiskajā vidē un `main` ir **0.49.3** (īsta kamera). Testa vidē ir **0.74.0** (PR 34, nav apvienots; gaida Jāņa aprobāciju). Pašreizējie lielie darbi: F01–F10, 1–8 pozīcijas, Studio ST01–ST16 ([nodošana](HANDOFF.md), [Zari un PR](#zari-un-pr)).
+**Stāvoklis 29.12.2026.** Publiskajā vidē un `main` ir **0.49.3** (īsta kamera). Testa vidē ir **0.74.1** (kopš 31.12.; PR 34, nav apvienots; gaida Jāņa aprobāciju). Pašreizējie lielie darbi: F01–F10, 1–8 pozīcijas, Studio ST01–ST16 ([nodošana](HANDOFF.md), [Zari un PR](#zari-un-pr)).
 
 Rindas ir izpildes secībā, ne numuru secībā; posmu numurus un uzdevumu failus nepārdēvē.
 
@@ -468,7 +468,7 @@ Jānim ir projektors un aizsargbrilles; pārbaude uz projektora vēl nav notikus
 
 | Zars | Versija | PR | Saturs | Stāvoklis |
 |---|---|---|---|---|
-| `r9jpnf` | 0.74.0 | 34 (melnraksts) | apvienotā testa versija: tveršana, kameras, vingrinājumi, Studio, projektors, „?” | testa vidē 0.74.0 |
+| `r9jpnf` | 0.74.1 | 34 (melnraksts) | apvienotā testa versija: tveršana, kameras, vingrinājumi, Studio, projektors, „?” | testa vidē 0.74.1 |
 | `km70vw` | 0.71.0 | 40 | vairākas kameras vadītājam, F01–F10, 8 pozīcijas | testa vidē (0.71.0) |
 | `pm6k14` | – | – | Studio scenāriju bibliotēka | testa vidē vēl nav |
 | `9p6pwo` | 0.74.0 | – | DRYRAY ceļvedis, interaktīvs | testa vidē (0.74.0), gaida aprobāciju |
@@ -586,6 +586,7 @@ Stāvoklis **2026-12-28**. „Zarā” nozīmē: kods ir GitHub zarā, publiskaj
 | Ceļvedis, kas māca lietot programmu: 7 tēmas, programma pati atver sadaļu un izceļ elementu, progress saglabājas, var turpināt un atkārtot, demonstrācijas dati nošķirti no īstajiem; atsevišķi no Apmācības, „?”, Studio un CONTROL | Apstiprināts otrais makets (29.12.2026.). 0.73.0 zarā: sākuma ekrāns un „Pirmā iepazīšanās”; pārējo 6 tēmu soļi nav uzbūvēti |
 | Ikona galvenajā izvēlnē, sadaļas ceļvedis no pašas sadaļas, kopējais progress, ritināšana telefonā, „Jaunums” pēc atjauninājuma | 0.73.0 zarā: izvēlnes ikona, kopējais progress, ritināšana; sadaļas ceļvedis un „Jaunums” nāk ar otro soli |
 | Būvēt divos soļos pēc lielo izmaiņu apvienošanas: vispirms sākuma ekrāns un „Pirmā iepazīšanās”, pēc Jāņa pārbaudes pārējais | 1. solis uzbūvēts 0.73.0 (zars claude/project-thread-9p6pwo), pārbaudīts ar imitāciju; 29.12. likts testa vidē (PR 34, Jāņa „JAP”) |
+| Ceļvedis 0.74.0 (AP-76, „Nedarbojas”, 31.12.): drošības solī izlaiž drošības lauku atzīmēšanu; solī „Dalībnieki” nepaskaidro iestatījumus; ceļveža sadaļā starp kartītēm ir tukši robi | izlabots 0.74.1 (B-07, B-08, B-09), testa vidē kopš 31.12.; gaida aprobāciju (AP-134, AP-135, AP-136, atkārtoti AP-76) |
 | „Man nepatīk ceļveža loģika, tas nav interaktīvs; apskati, ko dara RouteMaster ceļvedis, un ievies tādu interaktivitāti” (29.12. vakarā) | 0.74.0, 29.12. likts testa vidē (PR 34, Jāņa kartīte „Jā, liec testa vidē”): pēc RouteMaster parauga lietotājs pats spiež īstās pogas; scenāriji visās 7 tēmās, „Ko gribi izdarīt?”, „?” poga. Pārbaudīts ar imitāciju. „Jaunums” atzīme nav uzbūvēta |
 
 ### 29.12.2026. · aprobācija, CONTROL un dokumentu kārtība

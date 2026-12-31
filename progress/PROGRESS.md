@@ -1,6 +1,6 @@
 # DRYRAY progress un plāns
 
-Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-31T01:02:36Z.
+Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-31T01:22:13Z.
 
 Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.74.1 (ceļveža labojumi pēc taviem komentāriem; gaida tavu pārbaudi). Izvietošanā: nekas.
 
@@ -47,7 +47,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 ## Gaida uz testa vidi
 
 - 0.75.0 · Progresa līkne un Studio scenāriju savietojamība · Gaida Jāņa atļauju · Viena vingrinājuma līkne ar rekordu, sērijas un šāvieni šonedēļ, nedēļas pēc kārtas; Studio vingrinājumu un dueļu scenāriji der arī vadītāja nodarbībai · Claude · zars claude/project-thread-wquo68 · pārbaudes: Pilnais komplekts ar Studio labojumu lokāli 31.12.: 146 no 146 grupām izturētas, 2730 pārbaudes (imitācija), commit 6701818 · kārta 1 · atkarīgs no 0.74.0 · Testa vidē notiek aprobācija, tāpēc izvieto tikai ar tavu atļauju · mainīts 2026-12-31T01:02:36Z
-- 0.76.0 · Dienas izaicinājums un pamatkurss · Gaida Jāņa atļauju · Katru dienu viens uzdevums ar vienu ieskaitītu sēriju un salīdzinājumu ar agrākajiem; astoņu nodarbību kurss ar saglabātu progresu · Claude · zars claude/project-thread-wquo68 · pārbaudes: Jaunās pārbaudes izturētas (imitācija); pilnais komplekts vēl jāpalaiž · kārta 2 · atkarīgs no 0.75.0 · Testa vidē notiek aprobācija, tāpēc izvieto tikai ar tavu atļauju; nodarbību teksti ir melnraksts · mainīts 2026-12-31T00:46:59Z
+- 0.76.0 · Dienas izaicinājums un pamatkurss · Gaida Jāņa atļauju · Katru dienu viens uzdevums ar vienu ieskaitītu sēriju un salīdzinājumu ar agrākajiem; astoņu nodarbību kurss ar saglabātu progresu · Claude · zars claude/project-thread-wquo68 · pārbaudes: Pilnais komplekts lokāli 31.12.: 152 no 152 grupām izturētas, 2835 pārbaudes (imitācija), commit 53d3577 · kārta 2 · atkarīgs no 0.75.0 · Testa vidē notiek aprobācija, tāpēc izvieto tikai ar tavu atļauju; nodarbību teksti ir melnraksts · mainīts 2026-12-31T01:22:13Z
 
 ## Izvietotie no rindas
 
@@ -88,7 +88,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 - Aprobē testa versiju 0.74.1 testa vidē ar slēdzi „Aprobācija”: 129 pārbaudes soļi
 - Fiziskie testi: notiek; vēl jāpārbauda ar global shutter kameru un IR lāzeru (arī projektors).
 
-## Aprobācija 0.74.1 (izvietota 2026-12-31T02:00:00Z)
+## Aprobācija 0.74.1 (izvietota 2026-12-31T01:51:09Z)
 
 - Iekļauts: Ceļveža labojumi pēc taviem komentāriem: drošības lauki, dalībnieku iestatījumi, kartīšu robi
 - Atkārtotās pārbaudes: B-07, B-08, B-09; pārējos 0.74.0 punktus pārbaudi šajā versijā
@@ -865,7 +865,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 
 ## Versiju vēsture
 
-- 0.74.1 · 2026-12-31 · Ceļveža labojumi: drošības lauki, dalībnieku iestatījumi, kartītes bez robiem · Claude · https://github.com/cadet-tools/DrayRay/pull/34 · pārbaudes: GitHub pilnais komplekts vēl darbojas · Testa vidē · aprobācija: Nav pārbaudīts · nav publicēta
+- 0.74.1 · 2026-12-31 · Ceļveža labojumi: drošības lauki, dalībnieku iestatījumi, kartītes bez robiem · Claude · commit 920ee4c · https://github.com/cadet-tools/DrayRay/pull/34 · pārbaudes: GitHub pilnais komplekts izturēts (2664 pārbaudes, imitācija) · Testa vidē · aprobācija: Nav pārbaudīts · nav publicēta
 - 0.74.0 · 2026-12-29 · Ceļvedis pārstrādāts interaktīvs, kā RouteMaster · Claude · commit f9d6d6f · https://github.com/cadet-tools/DrayRay/pull/34 · pārbaudes: GitHub pilnais komplekts izturēts otrajā mēģinājumā (imitācija) · Testa vidē · aprobācija: Nav pārbaudīts · nav publicēta
 - 0.73.0 · 2026-12-29 · Ceļvedis, 1. solis: sākuma ekrāns un «Pirmā iepazīšanās» · Claude · commit b0039fe · https://github.com/cadet-tools/DrayRay/pull/34 · pārbaudes: GitHub pilnais komplekts izturēts (imitācija) · Testa vidē · aprobācija: Ceļveža slaidu loģiku noraidīji (29.12.) · nav publicēta
 - 0.72.0 · 2026-12-29 · Vingrinājumi, dueļi un spēles vadītāja nodarbībā · Claude · commit 693b257 · https://github.com/cadet-tools/DrayRay/pull/34 · pārbaudes: GitHub pilnais komplekts izturēts (imitācija) · Testa vidē · aprobācija: Nav pārbaudīts · nav publicēta
