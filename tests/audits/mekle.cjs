@@ -220,7 +220,9 @@ const G = {
     await training(p, 'memory');
     ok('vecā lapa neder', await is(p, () => window.__s?.targetIndex === 1 && !!window.__s.wrongSheet), await state(p).catch(String));
     await load(p, [L.sheets[1], shapes, L.sheets[0]], [left, top, right]);
-    ok('divas lapas ar numuru 1: to pasaka kartītē', await is(p, () => window.__s.twinTarget === 1 && !document.querySelector('.view-target .view-alert').classList.contains('hidden') && document.querySelector('.view-target .va-art').dataset.art === 'twin'), await state(p));
+    ok('divas lapas ar numuru 1: paņem figūru lapu, ne gredzenu', await usesNow(p, 1) && await is(p, () => !window.__s.wrongSheet && !window.__s.twinTarget && Math.abs(window.__s.camera.markers.find((m) => m.id === 10).center.x - 420 / 1280) < 0.08), await state(p));
+    await load(p, [L.sheets[1], shapes, shapes], [left, top, right]);
+    ok('der abas ar numuru 1: to pasaka kartītē', await is(p, () => window.__s.twinTarget === 1 && !document.querySelector('.view-target .view-alert').classList.contains('hidden') && document.querySelector('.view-target .va-art').dataset.art === 'twin'), await state(p));
     await p.screenshot({ path: 'shots/mekle-numurs.png' });
     await load(p, [L.sheets[1], shapes], [left, top]);
     ok('derīgo lapu paņem pats', await usesNow(p, 1) && await is(p, () => !window.__s.wrongSheet && !window.__s.twinTarget), await state(p));

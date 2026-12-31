@@ -40,7 +40,7 @@
   .brand{position:absolute;display:flex;align-items:center;justify-content:center;overflow:hidden}
   .brand img{max-width:100%;max-height:100%;object-fit:contain}
   @media screen {
-    .bar{display:grid;grid-template-columns:1fr auto auto;gap:8px 16px;padding:12px max(16px,calc((100% - 794px)/2))}
+    .bar{display:grid;grid-template-columns:1fr auto auto auto;gap:8px 16px;padding:12px max(16px,calc((100% - 794px)/2))}
     .bar h1{font-size:clamp(18px,3vw,24px)}
     .bar .status{grid-column:1/-1;grid-row:2;overflow-wrap:anywhere}
     .bar .status:empty{display:none}
@@ -71,6 +71,7 @@
   <h1 data-i18n="print.title"></h1>
   <label><span data-i18n="print.target"></span><select id="sheetPick"></select></label>
   <label><span data-i18n="print.copies"></span><select id="copiesPick"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4" selected>4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option></select></label>
+  <label><span data-i18n="studio.from"></span><select id="fromPick"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option></select></label>
   <button id="printBtn" data-i18n="print.button"></button>
   <span class="status" id="status"></span>
   <span class="lang"><button data-lang-set="lv">LV</button><button data-lang-set="en">EN</button></span>
@@ -84,30 +85,32 @@ new ResizeObserver(([entry]) => {
 }).observe(document.getElementById('sheets'));
 
 // Drukas lapas. Zīmējumi un zonas: ../src/targets/.
-// Bibliotēkas adrese: ?t=<mērķis>&n=<lapu skaits 1–8>&print=1. Studio pasūtījums: ?s=rings:3,hostage:2&from=5&print=1; vadības lapas: ?c=0,1,2
+// Bibliotēkas adrese: ?t=<mērķis>&n=<lapu skaits 1–8>&print=1, pirmais numurs &from= vai nākamais neizdrukātais. Studio pasūtījums: ?s=rings:3,hostage:2&from=5&print=1; vadības lapas: ?c=0,1,2
 import { put, onLang, initLang, getLang } from '../src/i18n.js';
 import { SHEETS, sheetById } from '../src/targets/catalog.js';
-import { parseOrder } from '../src/targets/order.js';
+import { copyPages, nextNumber, parseOrder, printed } from '../src/targets/order.js';
 import { sheetHtml } from '../src/targets/sheet.js';
 
 const query = new URLSearchParams(location.search);
-const pick = document.getElementById('sheetPick'), copies = document.getElementById('copiesPick');
+const pick = document.getElementById('sheetPick'), copies = document.getElementById('copiesPick'), from = document.getElementById('fromPick');
 const order = query.has('s') || query.has('c') ? parseOrder(query) : null; // Studio pasūtījumā lapas jau ir izvēlētas.
-if (order) [pick, copies].forEach((e) => e.closest('label').remove());
+if (order) [pick, copies, from].forEach((e) => e.closest('label').remove());
 let sheet = sheetById(query.get('t'));
 copies.value = String(Math.min(8, Math.max(1, Math.round(Number(query.get('n')) || 4))));
+from.value = String(query.has('from') ? Math.min(8, Math.max(1, Math.round(Number(query.get('from'))) || 1)) : nextNumber());
 
 function chosen() {
   if (order) return order;
   pick.replaceChildren(...SHEETS.map((s) => new Option(s.name[getLang()], s.id, false, s.id === sheet.id)));
   const control = sheet.scoring === 'control';
-  copies.disabled = control;
-  return Array.from({ length: control ? 1 : Number(copies.value) }, (_, i) => ({ id: sheet.id, n: control ? 0 : i + 1 }));
+  copies.disabled = from.disabled = control;
+  return control ? [{ id: sheet.id, n: 0 }] : copyPages(sheet.id, Number(copies.value), Number(from.value));
 }
 
 // Lapas pārzīmē arī pēc valodas maiņas, jo teksts ir uz pašas lapas.
+let shown = [];
 function run() {
-  const pages = chosen();
+  const pages = shown = chosen();
   document.getElementById('sheets').replaceChildren(...pages.map(({ id, n }) => {
     const node = document.createElement('div');
     node.className = 'sheet';
@@ -119,6 +122,9 @@ function run() {
 
 pick.addEventListener('change', () => { sheet = sheetById(pick.value); run(); });
 copies.addEventListener('change', run);
+from.addEventListener('change', run);
+// Pēc drukas nākamajai lapai piedāvā nākamo numuru; jau redzamās lapas nemaina.
+window.addEventListener('afterprint', () => { const last = shown[shown.length - 1]; if (last && last.id !== 'control') printed(last.n); });
 document.getElementById('printBtn').addEventListener('click', () => window.print());
 onLang(run);
 initLang();

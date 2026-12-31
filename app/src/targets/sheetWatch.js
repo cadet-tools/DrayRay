@@ -10,7 +10,7 @@ import { currentLesson } from '../flow/lesson.js';
 import { BASE_TARGETS, targetSet } from './codes.js';
 import { SAME } from './fits.js';
 import { orderQuery } from './order.js';
-import { likeness, wrongSheet } from './sheetCheck.js';
+import { sheetAt, wrongSheet } from './sheetCheck.js';
 
 const CHECK_MS = 600;
 const AGREE = 3; // tik reižu pēc kārtas vienāds iznākums, pirms tam tic
@@ -25,7 +25,7 @@ function fitting(s, wanted) {
   return BASE_TARGETS.findIndex((x, i) => {
     if (i === s.targetIndex || s.targetOwner?.(i) || twice(s.camera, i)) return false;
     const cal = calibrationFromMarkers(s.camera.markers, x.ids, TARGET_CONFIG);
-    const list = cal && likeness(s.camera.video, cal.Hinv);
+    const list = cal && sheetAt(s.camera, cal.Hinv);
     return !!list && wanted.includes(list[0].id) && !wrongSheet(list, wanted);
   });
 }
@@ -44,7 +44,7 @@ const UNSURE = 'unsure', RIGHT = 'right';
 function verdict(s, { camera, Hinv, index }, wanted) {
   if (!Hinv || !camera.ready || (index === s.targetIndex && s.targetProblem)) return null;
   if (s.mode === 'auto' && !Object.values(targetSet(index + 1)).every((id) => camera.markers.some((m) => m.id === id))) return null;
-  const list = likeness(camera.video, Hinv);
+  const list = sheetAt(camera, Hinv);
   return list && (wrongSheet(list, wanted) || (wanted.includes(list[0].id) ? RIGHT : UNSURE));
 }
 
@@ -103,6 +103,7 @@ export function watchSheets({ getSession, busy }) {
     // Nodarbībā mērķus pozīcijām piešķir vadītājs, tāpēc tos nemaina.
     for (const s of session.shooters) {
       s.sheetWanted = wanted;
+      s.cameras.forEach((c) => c.twins?.setWanted(wanted));
       s.sheetPrint = wanted ? `targets/generator.html?t=${wanted[0]}&n=${session.shooters.length}&print=1` : '';
       if (!busy() && !s.isActive && !s.isArmed) check(s, wanted, !!blockedBy && !!currentLesson());
     }

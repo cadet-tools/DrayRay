@@ -7,8 +7,12 @@ import * as store from '../scenarios/store.js';
 import { h } from '../shell/dom.js';
 import { loadSaved } from '../storage.js';
 import { sheetById } from '../targets/catalog.js';
-import { PER_TARGET, PRINTABLE, orderQuery } from '../targets/order.js';
+import { BASE_TARGETS } from '../targets/codes.js';
+import { PER_TARGET, PRINTABLE, nextNumber, orderQuery } from '../targets/order.js';
 import { sheetHtml } from '../targets/sheet.js';
+
+// Nākamais numurs, ja visas lapas ietilpst 1–8, citādi no sākuma.
+const startFor = (rows) => { const n = nextNumber(); return n - 1 + rows.reduce((sum, r) => sum + r.n, 0) <= BASE_TARGETS.length ? n : 1; };
 
 const MODE_KEYS = { both: 'sc.mode.both', solo: 'sc.mode.solo', leader: 'sc.mode.leader' };
 const CAT_KEYS = { training: 'sc.cat.training', lesson: 'sc.cat.lesson', competition: 'sc.cat.competition', check: 'sc.cat.check', other: 'sc.cat.other' };
@@ -160,7 +164,7 @@ function preview(s) {
     return h('li', {}, picture, h('span', {}, `${row.n} × ${sheet.name[lang]}`));
   }));
   const printLinks = [
-    s.targets.length && h('a', { class: 'btn-link', href: `targets/generator.html?${orderQuery(s.targets, 1)}&print=1`, target: '_blank', rel: 'noopener' }, t('sc.printTargets')),
+    s.targets.length && h('a', { class: 'btn-link', href: `targets/generator.html?${orderQuery(s.targets, startFor(s.targets))}&print=1`, target: '_blank', rel: 'noopener' }, t('sc.printTargets')),
     s.controlSheets.length && h('a', { class: 'btn-link', href: `targets/generator.html?c=${s.controlSheets.join(',')}&print=1`, target: '_blank', rel: 'noopener' }, t('sc.printControl'))
   ];
   const columns = s.report === 'shots' ? ['sc.col.who', 'sc.col.shot', 'sc.col.points', 'sc.col.time'] : ['sc.col.who', 'sc.col.shots', 'sc.col.points'];

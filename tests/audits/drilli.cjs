@@ -9,12 +9,13 @@ const URL = `http://127.0.0.1:${port}/`;
 const PLACES = [0, 1, 2, 3].map((i) => ({ x: 20 + i * 315, y: 60, w: 290 }));
 
 // Zonu lapu attēli no īstās drukas lapas (targets/generator.html), lai kamera redz to pašu, ko drukā.
-async function printed(c, id, n) {
+// old: lapa bez piektā (veida) koda, kā to drukāja agrāk.
+async function printed(c, id, n, old = false) {
   const p = await c.newPage();
   await p.setViewportSize({ width: 1000, height: 1300 }); // šaurā logā lapa būtu samazināta
   await p.goto(`${URL}targets/generator.html?t=${id}&n=${n}`);
   await p.waitForSelector('.sheet image');
-  await p.addStyleTag({ content: '.bar{display:none}' }); // josla citādi aizsedz augšējos marķierus
+  await p.addStyleTag({ content: `.bar{display:none}${old ? '.sheet>.mwrap:last-child{visibility:hidden}' : ''}` }); // josla citādi aizsedz augšējos marķierus
   await p.waitForTimeout(400);
   const list = [];
   for (const node of await p.$$('.sheet')) list.push(`data:image/png;base64,${(await node.screenshot()).toString('base64')}`);
@@ -647,33 +648,69 @@ const G = {
     ok('ar gredzenu lapu var sākt', await p.isHidden('.view-target > .view-alert [data-art=wrong]'));
     noErrors(p);
   },
-  // Divas lapas ar vienu numuru: sākt nevar, kamēr viena nav noņemta. Arī brīvajā treniņā.
+  // Divas lapas ar vienu numuru: paņem vingrinājumam derīgo; ja der abas, sākt nevar. L.sheets ir agrāk drukātas lapas bez veida koda.
   async viensNumurs(b) {
     const p = await open(b, { sheets: 1 });
-    const [shapes] = await printed(p.context(), 'shapes', 1);
+    const c = p.context(), old = L.sheets[0];
+    const [shapes] = await printed(c, 'shapes', 1), [fresh] = await printed(c, 'rings', 1), [oldShapes] = await printed(c, 'shapes', 1, true);
     await p.bringToFront();
-    const both = () => p.evaluate(([u, pos]) => window.__sim.load(u, pos), [[L.sheets[0], shapes], PLACES.slice(0, 2)]);
-    const one = () => p.evaluate(([u, pos]) => window.__sim.load(u, pos), [L.sheets.slice(0, 1), PLACES.slice(0, 1)]);
+    const show = (...list) => p.evaluate(([u, pos]) => window.__sim.load(u, pos), [list, PLACES.slice(0, list.length)]);
     await p.evaluate(async () => { const { Shooter } = await import('./src/shooter.js'), up = Shooter.prototype.update; Shooter.prototype.update = function () { window.__s = this; return up.call(this); }; });
-    for (const id of ['p5', 'free']) {
-      await one();
+    // Loga mērķa centrs kadra daļās.
+    const centre = () => p.evaluate(async () => { const { applyHomography } = await import('./src/homography.js'); const s = window.__s; return s.Hinv ? applyHomography(s.Hinv, 0.5, 273 / 372).x : -1; });
+    const inPlace = async (k) => Math.abs(await centre() - (PLACES[k].x + PLACES[k].w / 2) / 1280) < 0.02;
+    const pick = async (id) => {
       if (await p.isVisible('#backBtn')) await p.click('#backBtn');
       await p.evaluate(() => { location.hash = '#/vingrinajumi'; });
       await p.click(`#exList [data-ex=${id}]`);
+      if (await p.isVisible('.drill-dialog button[value=ok]')) await p.click('.drill-dialog button[value=ok]');
       await p.waitForTimeout(800);
       if (await p.isVisible('#safetyOk')) await p.click('#safetyOk');
-      await p.waitForFunction(() => !document.querySelector('#soloStart').disabled, null, { timeout: 30000 });
-      ok(`${id}: ar vienu lapu var sākt`, await p.isHidden('.view-target > .view-alert [data-art=wrong]'));
-      await both();
+    };
+    const ready = (id) => p.waitForFunction((q) => !document.querySelector(q).disabled, id === 'memory' ? '#drillStart' : '#soloStart', { timeout: 30000 }).then(() => true, () => false);
+    for (const [name, first, second] of [['vecas lapas', old, oldShapes], ['vecā un jaunā', old, shapes], ['jaunas lapas', fresh, shapes]]) {
+      for (const [id, k] of [['p5', 0], ['memory', 1]]) {
+        await show(first, second);
+        await pick(id);
+        ok(`${name}, ${id}: var sākt`, await ready(id));
+        await p.waitForTimeout(1500);
+        ok(`${name}, ${id}: mērķis ir uz derīgās lapas`, await inPlace(k) && await p.evaluate(() => window.__s.twinTarget) === null, await centre());
+      }
+    }
+    // „Atmiņā” derīgā lapa ir otrā: ja to aizsedz, logs nepāriet uz pirmo lapu ar to pašu numuru.
+    await p.evaluate(() => { window.__sim.pos = [window.__sim.pos[0], { ...window.__sim.pos[1], y: 3000 }]; });
+    await p.waitForTimeout(4000);
+    ok('derīgā aizsegta: otru lapu neņem', await inPlace(1) && await p.isDisabled('#drillStart'), await centre());
+    for (const id of ['p5', 'free']) {
+      await show(old);
+      await pick(id);
+      ok(`${id}: ar vienu lapu var sākt`, await ready(id));
+      await show(old, id === 'p5' ? fresh : shapes);
       await p.waitForFunction(() => document.querySelector('#soloStart').textContent.trim() === 'Divām lapām ir viens numurs', null, { timeout: 30000 });
       const twin = await p.evaluate(() => [window.__s.twinTarget, window.__s.twinPrint]);
-      ok(`${id}: kartītei zināms vienādais numurs un druka ar brīvu numuru`, twin[0] === 1 && /from=2&/.test(twin[1]) && await p.isHidden('.view-target > .view-alert [data-art=wrong]'), twin);
-      ok(`${id}: sākt nevar`, await p.isDisabled('#soloStart') && (await text(p, '#soloStart')) === 'Divām lapām ir viens numurs', await text(p, '#soloStart'));
-      await one();
-      await p.waitForFunction(() => !document.querySelector('#soloStart').disabled, null, { timeout: 30000 });
-      ok(`${id}: pēc otras lapas noņemšanas var sākt`, await p.evaluate(() => window.__s.twinTarget) === null);
+      ok(`${id}: der abas, tāpēc sākt nevar; zināms numurs un druka ar brīvu`, twin[0] === 1 && /from=2&/.test(twin[1]) && await p.isDisabled('#soloStart'), twin);
+      await show(old);
+      ok(`${id}: ar vienu lapu atkal var sākt`, await ready(id) && await p.evaluate(() => window.__s.twinTarget) === null);
     }
     noErrors(p);
+  },
+  // Druka piedāvā nākamo numuru 1–8.
+  async drukasNumurs(b) {
+    const c = await L.ctx(b, { width: 1366, height: 900 }), p = await c.newPage();
+    const numbers = () => p.$$eval('.sheet .sh-title', (l) => l.map((n) => n.textContent.trim().slice(-1)).join());
+    const pages = async (q) => { await p.goto(`${URL}targets/generator.html?${q}`); await p.waitForSelector('.sheet'); return numbers(); };
+    const print = () => p.evaluate(() => window.dispatchEvent(new Event('afterprint')));
+    ok('pirmā lapa ir 1', (await pages('t=rings&n=1')) === '1'); await print();
+    ok('nākamā cita veida lapa ir 2', (await pages('t=shapes&n=1')) === '2'); await print();
+    ok('vairākas lapas turpina', (await pages('t=rings&n=4')) === '3,4,5,6'); await print();
+    ok('pēc 8 atkal no 1', (await pages('t=dots&n=3')) === '7,8,1');
+    await p.selectOption('#fromPick', '5');
+    ok('numuru var izvēlēties pats', (await numbers()) === '5,6,7');
+    ok('norādīts numurs paliek', (await pages('t=rings&n=1&from=4')) === '4');
+    ok('uz lapas pieci kodi', (await p.$$('.sheet .mwrap svg')).length === 5);
+    await p.setViewportSize({ width: 390, height: 844 }); await pages('t=rings&n=1');
+    ok('šaurā logā ietilpst', await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await p.screenshot({ path: 'shots/druka-numurs-390.png' });
   },
   async apluseciba(b) {
     const DOTS = [[105, 74], [55, 121], [105, 121], [155, 121], [55, 168], [105, 168], [155, 168], [55, 215], [105, 215], [155, 215]];

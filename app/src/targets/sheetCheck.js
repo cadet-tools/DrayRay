@@ -3,6 +3,7 @@
 import { TARGET_CONFIG } from '../config.js';
 import { applyHomography } from '../homography.js';
 import { SHEETS } from './catalog.js';
+import { kindOf } from './codes.js';
 import { sheetImage } from './picture.js';
 
 const A = TARGET_CONFIG.targetAspect;
@@ -79,6 +80,27 @@ export function likeness(video, Hinv) {
   if (!seen) return null;
   return candidates.map(({ id, art }) => ({ id, score: art.reduce((s, v, i) => s + v * seen[i], 0) })).sort((a, b) => b.score - a.score);
 }
+
+// Veida koda vieta uz lapas (sheet.js KIND_AT) mērķa koordinātēs un puse no tā malas.
+const KIND_U = 0.5, KIND_HALF = TARGET_CONFIG.markerSizeMm / 2 / TARGET_CONFIG.markerSpanXmm, KIND_V = A - KIND_HALF;
+
+// Lapas veids pēc piektā koda; '' — koda nav (agrāk drukāta lapa) vai tas aizsegts.
+function kindAt(kinds, Hinv) {
+  if (!kinds?.length) return '';
+  const at = applyHomography(Hinv, KIND_U, KIND_V), edge = applyHomography(Hinv, KIND_U + KIND_HALF, KIND_V);
+  const limit = Math.hypot(edge.x - at.x, edge.y - at.y);
+  return kindOf(kinds.find((m) => Math.hypot(m.center.x - at.x, m.center.y - at.y) < limit)?.id);
+}
+
+// Kas par lapu šajā vietā: vispirms tās veida kods, bez tā zīmējums. Tāds pats saraksts kā likeness().
+export function sheetAt(camera, Hinv) {
+  const kind = Hinv && kindAt(camera.kinds, Hinv);
+  if (!kind) return likeness(camera.video, Hinv);
+  return SHEETS.map((s) => ({ id: s.id, score: s.id === kind ? 1 : 0 })).sort((a, b) => b.score - a.score);
+}
+
+// Veids, par kuru nav šaubu, vai ''.
+export const sureKind = (list) => (list && list[0].score >= MIN_MATCH && list[0].score - list[1].score >= MIN_LEAD ? list[0].id : '');
 
 // Citas lapas id, ja tā pārliecinoši līdzīgāka par visām derīgajām; '' — viss kārtībā vai nav pārliecības.
 export function wrongSheet(list, wanted) {

@@ -12,7 +12,7 @@ import { t } from '../i18n.js';
 import { confirmAction, toast } from '../ui.js';
 import { currentLesson } from '../flow/lesson.js';
 import { BASE_TARGETS } from './codes.js';
-import { likeness, MIN_MATCH, wrongSheet } from './sheetCheck.js';
+import { sheetAt, MIN_MATCH, wrongSheet } from './sheetCheck.js';
 import { sheetNames } from './sheetWatch.js';
 
 const TICK_MS = 200;
@@ -81,7 +81,7 @@ function turned(s, st, wanted, now) {
     // Ja miera stāvoklī lapa nebija redzama visa, tagad tā ir iebraukusi kadrā.
     if (beside(st, i) && was && far(was, at.at) <= TURNED) return false;
     const cal = calibrationFromMarkers(s.camera.markers, x.ids, TARGET_CONFIG);
-    return !!cal && !(wanted && wrongSheet(likeness(s.camera.video, cal.Hinv), wanted));
+    return !!cal && !(wanted && wrongSheet(sheetAt(s.camera, cal.Hinv), wanted));
   });
 }
 
@@ -98,7 +98,7 @@ function candidates(s, st, wanted, now) {
   list.sort((a, b) => rate[a.how] - rate[b.how]);
   for (const c of list) {
     const cal = calibrationFromMarkers(s.camera.markers, c.ids, TARGET_CONFIG);
-    const like = cal && likeness(s.camera.video, cal.Hinv);
+    const like = cal && sheetAt(s.camera, cal.Hinv);
     c.sheet = like?.[0].score >= MIN_MATCH ? like[0].id : '';
     c.wrong = !!wanted && !!wrongSheet(like, wanted);
   }

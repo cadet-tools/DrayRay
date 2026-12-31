@@ -6,14 +6,14 @@ import { controlPanel } from './control.js';
 import { scenarioPanel } from './scenarios.js';
 import { BASE_TARGETS, MAX_SETS } from '../targets/codes.js';
 import { sheetById } from '../targets/catalog.js';
-import { PER_TARGET, PRINTABLE, clamp, libraryRows, orderPages, orderQuery } from '../targets/order.js';
+import { PER_TARGET, PRINTABLE, clamp, libraryRows, nextNumber, orderPages, orderQuery } from '../targets/order.js';
 import { sheetHtml } from '../targets/sheet.js';
 
 // Cik komplektus programma šobrīd atpazīst kamerā.
 const KNOWN = BASE_TARGETS.length;
 
 const rows = [{ id: 'rings', n: 4 }];
-let from = 1;
+let from = 0; // 0: vēl nav izvēlēts, piedāvā nākamo
 let copies = 1; // visas bibliotēkas drukai: cik no katra mērķa
 let tab = 'scenarios';
 
@@ -23,6 +23,7 @@ const repeats = (pages) => new Set(pages.map((p) => p.n)).size < pages.length;
 
 // Daudzumus un sākuma numuru notur robežās.
 function fit() {
+  if (!from) from = nextNumber();
   from = clamp(from, 1, MAX_SETS);
   copies = clamp(copies, 1, PER_TARGET);
   rows.forEach((r) => { r.n = clamp(r.n, 1, PER_TARGET); });

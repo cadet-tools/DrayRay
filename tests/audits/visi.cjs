@@ -59,7 +59,7 @@ const JOBS = [
   { cmd: `celvedis.cjs ${PORT}`, limit: 600000 }, // katru scenāriju iziet pa solim trīs skatos
   { cmd: 'drilli-logika.mjs' },
   { cmd: 'vadibas-lapa.mjs' },
-  ...group('drilli.cjs', ['parskats', 'grupesana', 'ieskaite', 'laiks', 'atrums', 'signals', 'izvele', 'seciba', 'precizitate', 'priekslaicigs', 'atrums2', 'reakcija', 'secibaduelis', 'izslegsana', 'neizskirts', 'vieta', 'laiksignals', 'serija', 'duelis101', 'zonas', 'kvalifikacija', 'apli', 'siluetuduelis', 'kilnieks', 'kilniekaduelis', 'galva', 'figuras', 'atmina', 'nepareizaLapa', 'viensNumurs', 'apluseciba', 'sektori', 'duelis301', 'lapas', 'telefons', 'vaditajs', 'nodarbibasDuelis', 'nodarbibasKartas', 'nodarbibasMerki', 'valodas']),
+  ...group('drilli.cjs', ['parskats', 'grupesana', 'ieskaite', 'laiks', 'atrums', 'signals', 'izvele', 'seciba', 'precizitate', 'priekslaicigs', 'atrums2', 'reakcija', 'secibaduelis', 'izslegsana', 'neizskirts', 'vieta', 'laiksignals', 'serija', 'duelis101', 'zonas', 'kvalifikacija', 'apli', 'siluetuduelis', 'kilnieks', 'kilniekaduelis', 'galva', 'figuras', 'atmina', 'nepareizaLapa', 'viensNumurs', 'drukasNumurs', 'apluseciba', 'sektori', 'duelis301', 'lapas', 'telefons', 'vaditajs', 'nodarbibasDuelis', 'nodarbibasKartas', 'nodarbibasMerki', 'valodas']),
   // Aprobācijas režīms testa vides būvē ar īsto serveri un imitētu GitHub.
   ...group('aprobacijas-rezims.cjs', ['gaita', 'bezsaiste', 'kludas', 'skati', 'publiska', 'logi', 'komentari']),
   { cmd: `projektors.cjs ${PORT}` },

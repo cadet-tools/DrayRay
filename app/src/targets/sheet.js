@@ -3,11 +3,14 @@
 import { TARGET_CONFIG } from '../config.js';
 import { t } from '../i18n.js';
 import { MARKER_BITS } from './markers.js';
-import { controlSet, targetSet } from './codes.js';
+import { controlSet, KIND_IDS, targetSet } from './codes.js';
 
 const W = 210, H = 297, QUIET = 3;
 const M = TARGET_CONFIG.pageMarginMm, S = TARGET_CONFIG.markerSizeMm;
 const PLACE = { topLeft: [M, M], topRight: [W - M - S, M], bottomRight: [W - M - S, H - M - S], bottomLeft: [M, H - M - S] };
+
+// Veida kods: apakšā pa vidu, tikpat liels kā stūru kodi, lai to redz no tā paša attāluma.
+export const KIND_AT = [(W - S) / 2, H - M - S];
 
 // Marķieris: 6x6 šūnas (melna apmale un 4x4 dati) uz balta lauka. Tas ir atsevišķs HTML slānis virs zīmējuma.
 // Drukas lapā izmēri ir milimetros, tieši kā līdzšinējā lapā, tāpēc atpazīšana nemainās; priekšskatījumā procentos.
@@ -35,13 +38,14 @@ export function sheetHtml(sheet, n, lang, assets, preview = false) {
     + `<rect x="${M}" y="${M}" width="${W - 2 * M}" height="${H - 2 * M}" fill="none" stroke="#777" stroke-width="0.3" stroke-dasharray="2 2"/>`
     + sheet.art(pick)
     + `<image href="${assets}/dryray-logo-print.svg" x="58" y="17" width="94" height="19.8"/>`
-    + label('sh-title', 45, 4.4, ctl ? `DRYRAY — ${pick(sheet.name).toUpperCase()}${n ? ` ${n}` : ''}` : t('print.sheet', { n }))
+    + label('sh-title', ctl ? 45 : 42.5, 4.4, ctl ? `DRYRAY — ${pick(sheet.name).toUpperCase()}${n ? ` ${n}` : ''}` : t('print.sheet', { n }))
     // Liels uzraksts, ko redz no attāluma. Dalībnieku neraksta: to Studio var nomainīt.
     + (ctl ? label('sh-big', 64, 17, n ? pick({ lv: `LAPA ${n}`, en: `SHEET ${n}` }) : pick({ lv: 'VISI', en: 'ALL' })) : '')
-    + label('sh-name', ctl ? 259 : 262, 8, pick(sheet.name).toUpperCase())
+    + (ctl ? label('sh-name', 259, 8, pick(sheet.name).toUpperCase()) : label('sh-name', 49.5, 6, pick(sheet.name).toUpperCase()))
     + (ctl ? label('sh-ids', 268, 3, t('print.controlHint'), '#222') : '')
-    + label('sh-ids', 278, 2.6, idText, '#444')
-    + label('sh-foot', 292.5, 2.6, t('print.foot', { w: W - 2 * M, h: H - 2 * M }), '#444')
+    + label('sh-ids', ctl ? 278 : 290.8, 2.6, idText, '#444')
+    + label('sh-foot', ctl ? 292.5 : 294.3, 2.6, t('print.foot', { w: W - 2 * M, h: H - 2 * M }), '#444')
     + '</svg>'
-    + Object.entries(PLACE).map(([k, at]) => marker(ids[k], at, preview)).join('');
+    + Object.entries(PLACE).map(([k, at]) => marker(ids[k], at, preview)).join('')
+    + (ctl ? '' : marker(KIND_IDS[sheet.id], KIND_AT, preview));
 }

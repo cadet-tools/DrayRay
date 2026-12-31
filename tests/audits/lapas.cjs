@@ -52,7 +52,7 @@ const G = {
     for (const id of sheets) {
       await p.selectOption('#sheetPick', id);
       const codes = await p.$$eval('.sheet', (e) => e.map((s) => s.querySelectorAll('.mwrap svg').length).join());
-      ok(`${id}: komplekta lapas ar 4 kodiem`, codes === (id === 'control' ? '4' : '4,4,4,4'), codes);
+      ok(`${id}: stūru kodi un veida kods`, codes === (id === 'control' ? '4' : '5,5,5,5'), codes);
     }
     // Uz lapām nedrīkst būt sarkanā: web kameras režīmā to uztvertu kā lāzera punktu.
     // Ekrāna subpikseļu gludināšana (CI Chrome) burtu malās dod krāsainas svītras, kuru drukā nav:

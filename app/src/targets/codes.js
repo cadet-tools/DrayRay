@@ -23,5 +23,11 @@ for (let id = 1; SETS.length < MAX_SETS;) {
 
 // n: komplekta numurs 1–MAX_SETS.
 export const targetSet = (n) => SETS[n - 1];
+// Lapas veida kods (piektais, apakšā pa vidu): pasaka, kas uz lapas uzzīmēts. Brīvie vārdnīcas kodi ar lielāko
+// savstarpējo atšķirību (5 biti). Izdrukātām lapām tie ir uz papīra, tāpēc vērtības nemaina.
+export const KIND_IDS = { rings: 0, 'silhouette-rings': 197, 'silhouette-zones': 233, 'silhouette-circles': 235, qualification: 238, hostage: 241, dots: 242, sectors: 247, shapes: 248 };
+const KIND_OF = new Map(Object.entries(KIND_IDS).map(([kind, id]) => [id, kind]));
+export const kindOf = (id) => KIND_OF.get(id) || '';
+
 // Dalībnieku pozīciju pamatmērķi: pirmie MAX_POSITIONS komplekti (1.–4. kā līdz šim).
 export const BASE_TARGETS = SETS.slice(0, MAX_POSITIONS).map((ids) => ({ ids }));

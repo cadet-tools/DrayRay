@@ -1,5 +1,7 @@
 import { getFrameData, applyExposureToImageData } from './laser.js';
 import { t } from './i18n.js';
+import { kindOf, targetSet } from './targets/codes.js';
+import { Twins } from './targets/twins.js';
 
 // Bez drošas adreses (localhost vai HTTPS) pārlūks kameru vispār nepiedāvā.
 export const cameraSupported = () => !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
@@ -147,6 +149,8 @@ export class CameraController {
     this.baseExposure = null;     // fiksētā ekspozīcija (0..1 no diapazona), pret kuru darbojas slīdnis
     this.exposureScale = 1;
     this._markerSmooth = new Map();
+    this.kinds = [];              // redzamie lapu veida kodi (targets/codes.js KIND_IDS)
+    this.twins = new Twins();
     this.markersFrame = 0;
     this.motionLevel = 0;
     this.dark = false;            // attēls ir melns (kamera aizsegta, aizņemta vai par īsa ekspozīcija)
@@ -534,7 +538,13 @@ export class CameraController {
     }
     const imageData = this._readFrame(this.arucoCtx, this.arucoCanvas);
     this.arucoCtx.putImageData(imageData, 0, 0);
-    return reader.detect(this.arucoCanvas, 1 / aw, 1 / ah);
+    const res = reader.detect(this.arucoCanvas, 1 / aw, 1 / ah);
+    // Lapu veida kodi atsevišķi: mērķa vietu tie nenosaka, un vienāds var būt uz vairākām lapām.
+    this.kinds = res.markers.filter((m) => kindOf(m.id));
+    const corners = res.markers.filter((m) => !kindOf(m.id));
+    const { markers, changed } = this.twins.pick(corners, this, doubledIds(corners), performance.now());
+    for (const n of changed) for (const id of Object.values(targetSet(n))) this._markerSmooth.delete(id);
+    return { ...res, markers };
   }
 
   // Palaiž ArUco detektēšanu augstākā izšķirtspējā, atjauno this.markers.

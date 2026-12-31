@@ -1,5 +1,5 @@
 // Drukas pasūtījums: kādi mērķi un cik. Katrai lapai savs stūru kodu komplekts, pēc kārtas no `from`.
-import { CONTROL_MAX, MAX_SETS } from './codes.js';
+import { BASE_TARGETS, CONTROL_MAX, MAX_SETS } from './codes.js';
 import { SHEETS } from './catalog.js';
 
 // Vadības lapas sagatavo atsevišķi (parseControl), tās nav mērķi.
@@ -19,6 +19,13 @@ export function orderPages(rows, from = 1) {
 
 // Visa bibliotēka: katrs mērķis `copies` gabalos.
 export const libraryRows = (copies) => PRINTABLE.map((s) => ({ id: s.id, n: clamp(copies, 1, PER_TARGET) }));
+
+// Nākamais drukas numurs (1–8), lai pa vienai drukātām lapām numuri nesakristu. Glabājas tikai šajā pārlūkā.
+const NEXT_KEY = 'dryray_print_next', AROUND = BASE_TARGETS.length;
+export const nextNumber = () => { try { return clamp(localStorage.getItem(NEXT_KEY), 1, AROUND); } catch (_) { return 1; } };
+export const printed = (last) => { try { localStorage.setItem(NEXT_KEY, String((last % AROUND) + 1)); } catch (_) { /* privātais režīms */ } };
+// Viena veida lapas: numuri pa apli 1–8, tos logi atrod paši.
+export const copyPages = (id, n, from) => Array.from({ length: n }, (_, i) => ({ id, n: ((from - 1 + i) % AROUND) + 1 }));
 
 export const orderQuery = (rows, from) => `s=${rows.map((r) => `${r.id}:${r.n}`).join(',')}&from=${from}`;
 
