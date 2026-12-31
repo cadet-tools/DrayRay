@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T04:59:50Z",
+ "updated": "2026-12-31T05:04:15Z",
  "versions": {
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
@@ -7481,7 +7481,9 @@
    "link": "https://dryray-control.cadet-latvia.workers.dev/#defekti",
    "history": [
     "31.12.: konstatēts testa vidē 0.81.0 ar īstu kameru: „rokas aizsardzība nedarbojas”",
-    "31.12.: lēmums: aizsardzību atstāt, kā ir 0.81.0, un testēt vairāk; kas tieši notika, vēl nav zināms"
+    "31.12.: lēmums: aizsardzību atstāt, kā ir 0.81.0, un testēt vairāk; kas tieši notika, vēl nav zināms",
+    "31.12.: precizēts: „roka nospiež pogas”",
+    "31.12.: atkārtots imitācijā (0.81.1): viens pirksts, kas gaišāks par pelēko pogu, to nospiež apmēram pusē mēģinājumu (52 no 108); visa roka vai četri pirksti imitācijā nenospiež (0 no 162). Iespējamais cēlonis: aizsardzība skatās tikai izmaiņas laukumu (līdz 40 šūnām), bet pirksta gals aizņem 2–6, lāzers 1–17. Tikai mazāka robeža nepalīdz: tā vispirms atsijā lāzeru. Ar īstu kameru cēlonis nav apstiprināts; uztveršana nav mainīta"
    ],
    "items": [
     "06-19"
@@ -7491,8 +7493,7 @@
    ],
    "fix": [],
    "missing": [
-    "precīzs apraksts, kas notika",
-    "cēlonis",
+    "cēloņa apstiprinājums ar īstu kameru",
     "labojums"
    ]
   },
@@ -9073,7 +9074,8 @@
   "2026-12-31T03:42:38Z#e0355a",
   "2026-12-31T04:00:37Z#60ad8d",
   "2026-12-31T04:49:18Z#1bf89c",
-  "2026-12-31T04:59:50Z#d8dcd2"
+  "2026-12-31T04:59:50Z#d8dcd2",
+  "2026-12-31T05:04:15Z#beccc5"
  ],
  "notes": [
   {
