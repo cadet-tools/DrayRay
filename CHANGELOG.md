@@ -2,6 +2,16 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
+## [0.82.0] – 2026-12-31 (zarā, nav testa vidē)
+
+Jauktie vingrinājumi (zars `claude/project-thread-heaw0a`):
+
+- Studio var pats salikt jauktu vingrinājumu no 2–4 daļām, piemēram, gredzenus un figūras. Katrai daļai izvēlas vingrinājumu, šāvienu skaitu vai punktus par pareizu trāpījumu un laika limitu.
+- Kārtība: „Visi reizē” vai „Pēc kārtas”. Pēc kārtas vienu lapu var lietot vairākām daļām.
+- Punktus skaita katrai daļai atsevišķi un kopā. Rezultātā un vēsturē katrai daļai ir savs mērķis ar trāpījumiem.
+- Katram logam ir savas daļas lapa. Ja lapas noliktas otrādi, logi samainās paši; „Sākt” ir pieejams, kad katrā logā atpazīta vajadzīgā lapa.
+- Pagaidām tikai individuālajā vidē. Dueļus, kārtu vingrinājumus un tos, kam pašiem vajag vairākus mērķus, jauktajā likt nevar.
+
 ## [0.81.1] – 2026-12-31 (zarā, nav testa vidē)
 
 Mērķa meklēšana (zars `claude/project-thread-tdnnrq`):
