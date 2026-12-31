@@ -24,7 +24,7 @@ import { LASER_KINDS, isOtherColour, laserSettings, seesSameLaser } from './lase
 import { NO_ZOOM, cleanZoom, zoomedDst, zoomAt, panBy, openZoomBox, zoomBoxFor } from './zoom.js';
 import { num, onLang, put, putAttr, putRaw, t, translate } from './i18n.js';
 import { fillType, typedSettings } from './cameraTypes.js';
-import { ALERT_BODY, alertOf, viewAlert } from './flow/viewAlert.js';
+import { ALERT_BODY, alertOf, viewAlert, wrongInView } from './flow/viewAlert.js';
 
 const TRACE_MIN_DIST = 0.0006;
 const TRACE_MAX_POINTS = 500;
@@ -63,6 +63,8 @@ const INSET_EDGE = 8, INSET_TOP = 88, INSET_BOTTOM = 30; // atstarpes no loga ma
 const ZONE_COLORS = { start: '#35c486', stop: '#ff4438', wait: '#a9b3b0', clear: '#ffd21f' };
 // Ar mazāk redzamiem stūru kodiem mērķis „nav redzams”: tas pats slieksnis paziņojumam un atskaitei.
 const SEEN_CODES = 2;
+// Pirms sērijas lapai jābūt gandrīz veselai: ar diviem aizsegtiem stūriem sākt nevar.
+const SEEN_BEFORE = 3;
 // Pēc pārkalibrēšanas tik ilgi turpina precizēt: kodu nogludināšana jauno vietu sasniedz pakāpeniski.
 const MOVE_REFINE_MS = 3000;
 
@@ -97,6 +99,8 @@ export class Shooter {
     this.twinTarget = null;             // mērķa numurs, kas kamerā redzams uz divām lapām
     this.twinPrint = '';                // saite: izdrukāt lapu ar brīvu numuru
     this.wrongSheet = '';                // kamerā redzamās nederīgās lapas id (targets/sheetWatch.js)
+    this.wrongIndex = null;              // kuram šī loga mērķim lapa neder
+    this.sheetKnown = false;             // lapa ir salīdzināta; līdz tam zīmējuma figūras nerāda
     this.marks = [];                     // vingrinājuma iekrāsotās vietas (drills/marks.js)
     this.waitSignal = false;             // vingrinājumā līdz signālam: vēl nav jāšauj
     this.halted = false;                 // „Pārtraukt”: sēriju var turpināt vai pabeigt
@@ -183,7 +187,6 @@ export class Shooter {
         <div class="view-target">
           <canvas class="view" role="img"></canvas>
           <div class="lane-note hidden" role="status"></div>
-          <div class="sheet-note hidden" role="alert"></div>
           <div class="view-alert hidden" role="alert"><div class="va-card">${ALERT_BODY}<button class="cam-retry hidden" type="button" data-i18n="cam.retry"></button></div></div>
           <div class="cam-loading hidden" aria-hidden="true"><span data-i18n="cam.waiting"></span><i></i></div>
           <div class="adjusting hidden" role="status"><span data-i18n="cam.adjusting"></span><i></i></div>
@@ -273,7 +276,6 @@ export class Shooter {
     this.pauseBtn = root.querySelector('.pause-toggle');
     this.camRetryBtn = root.querySelector('.cam-retry');
     this._showAlert = viewAlert(root.querySelector('.view-alert'));
-    this.sheetNote = root.querySelector('.sheet-note');
     this.armBtn = root.querySelector('.arm-toggle');
     this.finishBtn = root.querySelector('.finish-toggle');
     this.traceBtn = root.querySelector('.trace-toggle');
@@ -871,7 +873,7 @@ export class Shooter {
     if (this.mode === 'auto' && this.H) {
       const ids = this._idList();
       const seen = this.camera.markers.filter((m) => ids.includes(m.id)).length;
-      if (seen < SEEN_CODES) problem = 'lost';
+      if (seen < (this.isActive || this.isArmed ? SEEN_CODES : SEEN_BEFORE)) problem = 'lost';
       else if (seen === 4) {
         // Vajag visus četrus kodus: aizsegts kods (roka) kalibrāciju neizmaina.
         const cal = calibrationFromMarkers(this.camera.markers, this.target.ids, TARGET_CONFIG);
@@ -2043,10 +2045,12 @@ export class Shooter {
     }
 
     if (this.H && this.captureAround) { this._drawZone(ctx); this._drawControlCut(ctx); this._drawZoneWait(ctx); }
-    if (this.H && !this.targetProblem) this._drawTargetOverlay(ctx);
-    if (this.H && this.targetProblem) this._drawStaleTarget(ctx);
+    // Nepareizai lapai mērķi un figūras nezīmē, lai tā neizskatās pieņemta.
+    const wrong = this.isWrongTarget(this.targetIndex);
+    if (this.H && !this.targetProblem && !wrong) this._drawTargetOverlay(ctx);
+    if (this.H && (this.targetProblem || wrong)) this._drawStaleTarget(ctx, this.Hinv, wrong || this.targetProblem === 'lost');
     this._drawExtraTargets(ctx);
-    if (this.H && !this.targetProblem) this._drawMarks(ctx);
+    if (this.H && !this.targetProblem && !wrong) this._drawMarks(ctx);
     if (this.mode === 'auto' && this.settings.showGuides && this.camera.markers.length) this._drawMyMarkers(ctx);
     if (this.mode === 'manual') this._drawCalPoints(ctx);
     this._drawLaser(ctx); // sarkanais aplis pēdējā detektētā šāviena vietā (paliek ~0.9 s)
@@ -2422,6 +2426,7 @@ export class Shooter {
     const A = this._aspect, scale = this.canvas.width / (this.canvas.clientWidth || this.canvas.width);
     for (const x of this._sameCamera) {
       if (!x.Hinv) continue;
+      if (this.isWrongTarget(x.index)) { this._drawStaleTarget(ctx, x.Hinv, true); continue; }
       const quad = [[0, 0], [1, 0], [1, A], [0, A]].map(([u, v]) => this._normToCanvas(applyHomography(x.Hinv, u, v)));
       ctx.save();
       ctx.strokeStyle = this._accentRGBA(0.9);
@@ -2461,7 +2466,8 @@ export class Shooter {
     ctx.save();
     ctx.strokeStyle = this._accentRGBA(0.45);
     ctx.lineWidth = Math.max(1, this.canvas.width / 480);
-    if (this.sheet) strokeZones(ctx, this.sheet, (u, v) => this._unitToCanvas(u, v));
+    if (this.sheet && !this.sheetKnown && !this.isActive) { /* lapu vēl salīdzina */ }
+    else if (this.sheet) strokeZones(ctx, this.sheet, (u, v) => this._unitToCanvas(u, v));
     else for (let s = this.settings.rings; s >= 1; s--) {
       const rr = this.settings.ringStep * (this.settings.rings - s + 1);
       ctx.beginPath();
@@ -2475,13 +2481,16 @@ export class Shooter {
     ctx.restore();
   }
 
-  // Mērķis pazudis vai pakustēts: vecā vieta kā mierīgi pulsējoši stūri. Iemesls ir joslā (flow/viewAlert.js).
-  _drawStaleTarget(ctx) {
+  // Vai šim loga mērķim priekšā ir nederīga lapa (sērijas laikā lapu nesalīdzina).
+  isWrongTarget(index) { return !!this.wrongSheet && this.wrongSheet !== SAME && this.wrongIndex === index && !this.isActive; }
+
+  // Mērķis pazudis, pakustēts vai nepareizs: vieta kā mierīgi pulsējoši stūri. Iemesls ir joslā (flow/viewAlert.js).
+  _drawStaleTarget(ctx, Hinv, bad) {
     const A = this._aspect;
-    const quad = [[0, 0], [1, 0], [1, A], [0, A]].map(([u, v]) => this._unitToCanvas(u, v));
+    const quad = [[0, 0], [1, 0], [1, A], [0, A]].map(([u, v]) => this._normToCanvas(applyHomography(Hinv, u, v)));
     const still = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
     const pulse = still ? 1 : 0.7 + 0.3 * Math.sin(performance.now() / 320);
-    const color = this.targetProblem === 'moved' ? '255,176,32' : '255,98,87';
+    const color = bad ? '255,98,87' : '255,176,32';
     const line = Math.max(1, this.canvas.width / 600);
     ctx.save();
     ctx.lineJoin = ctx.lineCap = 'round';
@@ -2782,6 +2791,7 @@ export class Shooter {
     if (this.camera.frozen) return ['alert.frozen', 'bad'];
     if (this.camera.dark) return ['cam.blackShort', 'bad'];
     if (this.camera.covered) return [this.camera.covered === 'hand' ? 'alert.covered' : 'alert.dim', 'bad'];
+    if (this.state === STATE.READY && wrongInView(this)) return ['sheet.short', 'bad'];
     if (this.targetProblem) return [this.targetProblem === 'moved' ? 'phase.moved' : 'phase.lost', 'bad'];
     switch (this.state) {
       case STATE.CALIBRATING: return ['phase.corner', 'warn', { n: this.calPts.length + 1 }];

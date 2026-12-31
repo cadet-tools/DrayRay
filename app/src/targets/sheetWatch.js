@@ -3,8 +3,7 @@
 // Ja kamerā redzama arī derīga lapa ar citu numuru, logs pāriet uz to. Sērijas laikā nesalīdzina, lai uztveršanu nekavētu.
 import { TARGET_CONFIG } from '../config.js';
 import { calibrationFromMarkers } from '../aruco-opencv.js';
-import { put, t } from '../i18n.js';
-import { h } from '../shell/dom.js';
+import { t } from '../i18n.js';
 import { toast } from '../ui.js';
 import { sheetById } from './catalog.js';
 import { BASE_TARGETS, targetSet } from './codes.js';
@@ -14,6 +13,7 @@ import { likeness, wrongSheet } from './sheetCheck.js';
 
 const CHECK_MS = 600;
 const AGREE = 3; // tik reižu pēc kārtas vienāds iznākums, pirms tam tic
+const FORGET = 10; // tik reižu vesela, bet neskaidra lapa, līdz atmet agrāko „nepareiza lapa”
 
 export const sheetNames = (ids) => ids.map((id) => sheetById(id).name[document.documentElement.lang === 'en' ? 'en' : 'lv']).join(` ${t('common.or')} `);
 
@@ -36,45 +36,55 @@ function printFree(camera, wanted) {
 }
 
 const seen = new WeakMap(); // logs -> { id, n }
+const UNSURE = 'unsure', RIGHT = 'right';
+
+// Ko rāda viens mērķis: { id: nederīgās lapas id | RIGHT | UNSURE } vai null, ja tagad spriest nevar.
+// Spriež tikai pēc veselas lapas: aizsegts stūris vai roka lapu nepadara par pareizo.
+function verdict(s, { camera, Hinv, index }, wanted) {
+  if (!Hinv || !camera.ready || (index === s.targetIndex && s.targetProblem)) return null;
+  if (s.mode === 'auto' && !Object.values(targetSet(index + 1)).every((id) => camera.markers.some((m) => m.id === id))) return null;
+  const list = likeness(camera.video, Hinv);
+  return list && (wrongSheet(list, wanted) || (wanted.includes(list[0].id) ? RIGHT : UNSURE));
+}
+
+const clear = (s) => { s.wrongSheet = ''; s.wrongIndex = null; s.twinTarget = null; s.twinPrint = ''; };
 
 function check(s, wanted, fixed) {
   // Visi šī dalībnieka mērķi, arī papildu un citās kamerās.
-  const views = [[s.camera, s.Hinv, s.targetIndex], ...s.extras.map((x) => [x.camera || s.camera, x.Hinv, x.index])];
-  const same = s.mode === 'auto' && views.find(([camera, , index]) => twice(camera, index));
-  const id = same ? SAME : !wanted ? '' : views.map(([camera, Hinv]) => (Hinv && camera.ready ? wrongSheet(likeness(camera.video, Hinv), wanted) : '')).find(Boolean) || '';
-  const last = seen.get(s);
-  const now = last?.id === id ? { id, n: last.n + 1 } : { id, n: 1 };
-  seen.set(s, now);
-  if (now.n < AGREE) return;
-  if (id && !same && !fixed && s.mode === 'auto' && !s.extras.length) {
-    const next = fitting(s, wanted);
-    if (next >= 0) {
-      s.setTarget(next);
-      seen.delete(s);
-      s.wrongSheet = '';
-      s.twinTarget = null;
-      toast('sheet.picked', 'ok', { n: next + 1 });
-      return;
+  const views = [{ camera: s.camera, Hinv: s.Hinv, index: s.targetIndex }, ...s.extras.map((x) => ({ camera: x.camera || s.camera, Hinv: x.Hinv, index: x.index }))];
+  const same = s.mode === 'auto' && views.find(({ camera, index }) => twice(camera, index));
+  s.sheetKnown = !!s.H && (!wanted || s.sheetKnown);
+  if (!same && (!wanted || !s.H || wanted.includes(s.wrongSheet))) { clear(s); seen.delete(s); return; }
+  let id = SAME, at = null;
+  if (!same) {
+    const all = views.map((v) => verdict(s, v, wanted)), k = all.findIndex((x) => x && x !== RIGHT && x !== UNSURE);
+    if (k >= 0) { id = all[k]; at = views[k].index; }
+    else if (all.includes(null)) id = s.wrongSheet === SAME ? UNSURE : null;
+    else id = all.includes(UNSURE) ? UNSURE : RIGHT;
+  }
+  if (id) {
+    const last = seen.get(s);
+    seen.set(s, last?.id === id ? { id, n: last.n + 1 } : { id, n: 1 });
+    if (seen.get(s).n >= AGREE) {
+      s.sheetKnown = true;
+      if (id === RIGHT || (id === UNSURE && (s.wrongSheet === SAME || !s.wrongSheet || seen.get(s).n >= FORGET))) clear(s);
+      else if (id !== UNSURE) {
+        s.wrongSheet = id;
+        s.wrongIndex = at;
+        // Kartītes zīmē flow/viewAlert.js pēc šiem laukiem.
+        s.twinTarget = same ? same.index + 1 : null;
+        s.twinPrint = same ? printFree(same.camera, wanted) : '';
+      }
     }
   }
-  s.wrongSheet = id;
-  // Paziņojuma kartīti par vienādo numuru zīmē flow/viewAlert.js pēc šiem laukiem.
-  s.twinTarget = same ? same[2] + 1 : null;
-  s.twinPrint = same ? printFree(same[0], wanted) : '';
-}
-
-// Paziņojums logā: kas redzams, kas vajadzīgs un saite uz drukāšanu.
-function draw(s, wanted, count) {
-  const box = s.sheetNote;
-  const key = s.wrongSheet && s.wrongSheet !== SAME && !s.isActive ? [s.wrongSheet, wanted, count, document.documentElement.lang].join('|') : '';
-  if (box.dataset.key === key) return;
-  box.dataset.key = key;
-  box.classList.toggle('hidden', !key);
-  if (!key) { box.replaceChildren(); return; }
-  const text = h('p'), link = h('a', { class: 'btn-link', href: `targets/generator.html?t=${wanted[0]}&n=${count}&print=1`, target: '_blank', rel: 'noopener' });
-  put(text, 'sheet.wrong', { seen: sheetNames([s.wrongSheet]), name: sheetNames(wanted) });
-  put(link, 'lib.print', { n: count });
-  box.replaceChildren(text, link);
+  if (s.wrongSheet && s.wrongSheet !== SAME && !same && !fixed && s.mode === 'auto' && !s.extras.length) {
+    const next = fitting(s, wanted);
+    if (next < 0) return;
+    s.setTarget(next);
+    seen.delete(s);
+    clear(s);
+    toast('sheet.picked', 'ok', { n: next + 1 });
+  }
 }
 
 // getSession: aktīvā sesija; session.setup.sheets — derīgās lapas (fits.js) vai null. busy: vai notiek vingrinājums.
@@ -85,8 +95,9 @@ export function watchSheets({ getSession, busy }) {
     const { sheets: wanted, blockedBy } = session.setup;
     // Nodarbībā mērķus pozīcijām piešķir vadītājs, tāpēc tos nemaina.
     for (const s of session.shooters) {
+      s.sheetWanted = wanted;
+      s.sheetPrint = wanted ? `targets/generator.html?t=${wanted[0]}&n=${session.shooters.length}&print=1` : '';
       if (!busy() && !s.isActive && !s.isArmed) check(s, wanted, !!blockedBy);
-      draw(s, wanted, session.shooters.length);
     }
   }, CHECK_MS);
 }

@@ -1199,9 +1199,6 @@ html.phone #app[data-view=group] .shooter:not(:fullscreen) .shot-analysis{displa
 /* Dalības beigšana: ikona galvenē. */
 .conn .p-top .p-quit{display:grid;place-items:center;flex:none;width:44px;min-width:44px;min-height:44px;margin:0;padding:0;--edge:var(--line)}
 /* Uz mērķa: brīva pozīcija, gaidīšana, atvienošanās. Testa pogai un šāvienu atzīmēm josla netraucē. */
-.sheet-note{position:absolute;left:8px;right:8px;bottom:8px;z-index:4;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 14px;padding:10px 14px;border:2px solid var(--warn);border-radius:10px;background:rgba(10,13,14,.94)}
-.sheet-note p{margin:0;flex:0 1 auto;font-size:16px}
-.sheet-note.hidden{display:none}
 .lane-note{position:absolute;left:8px;right:8px;top:8px;z-index:4;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 12px;padding:8px 12px;border:1px solid var(--warn);border-radius:10px;background:rgba(10,13,14,.92);text-align:center}
 .lane-note b{font-size:16px}
 .lane-note span{color:var(--muted)}

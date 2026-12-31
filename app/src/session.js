@@ -1,4 +1,5 @@
 import { sheetNeed } from './targets/fits.js';
+import { wrongInView } from './flow/viewAlert.js';
 import { TARGET_CONFIG, CAMERA_PROFILES } from './config.js';
 import { el } from './dom.js';
 import { confirmAction, setStatus, toast } from './ui.js';
@@ -306,6 +307,7 @@ export class Session {
     if (this.cameras.some((c) => c.frozen)) return ['cam.frozen', 'bad'];
     if (this.cameras.some((c) => c.dark)) return ['cam.black', 'bad'];
     if (this.cameras.some((c) => c.covered)) return ['cam.covered', 'bad'];
+    if (list.some(wrongInView)) return ['sheet.need', 'bad'];
     const problem = list.find((s) => s.targetProblem);
     if (problem) return [problem.targetProblem === 'moved' ? 'status.targetMoved' : 'status.targetLost', 'bad'];
     const wrong = list.find((s) => s.wrongSheet && !s.isActive);

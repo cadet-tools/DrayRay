@@ -1,5 +1,5 @@
 // Paziņojumi dalībnieka logā: mērķi neredz, kamera nav atrasta, aizsegta vai apstājusies. IMITĒTA kamera.
-// Lietojums: node bridinajumi.cjs 8111 [kartites|atskirt|kameras]
+// Lietojums: node bridinajumi.cjs 8111 [kartites|nepareizs|atskirt|kameras]
 const L = require('./lib.cjs');
 const port = process.argv[2] || 8111;
 let failed = 0;
@@ -212,6 +212,81 @@ async function kameras(b) {
   await q.context().close();
 }
 
+// Nepareiza lapa (gredzeni „Atmiņā”): kartīte, lodziņš ar atrasto un vajadzīgo; arī ar aizsegtiem stūriem tā paliek nepareiza.
+async function printed(c, id) {
+  const p = await c.newPage();
+  await p.setViewportSize({ width: 1000, height: 1300 });
+  await p.goto(`http://127.0.0.1:${port}/targets/generator.html?t=${id}&n=1`);
+  await p.waitForSelector('.sheet image');
+  await p.addStyleTag({ content: '.bar{display:none}' });
+  await p.waitForTimeout(400);
+  const url = `data:image/png;base64,${(await (await p.$('.sheet')).screenshot()).toString('base64')}`;
+  await p.close();
+  return url;
+}
+async function nepareizs(b, name, viewport, language) {
+  const c = await L.ctx(b, viewport), tag = `${name} ${language}`;
+  await c.addInitScript(() => { if (!localStorage.getItem('dryray_settings_v1')) localStorage.setItem('dryray_settings_v1', JSON.stringify({ role: 'solo', setup: {} })); });
+  const p = await c.newPage(); p.setDefaultTimeout(30000);
+  const errs = []; p.on('pageerror', (e) => errs.push(e.message));
+  await p.goto(`http://127.0.0.1:${port}/`);
+  await p.waitForSelector('#intro', { state: 'detached' });
+  const shapes = await printed(c, 'shapes');
+  await p.bringToFront();
+  if (language === 'en') await L.lang(p, 'en');
+  await p.evaluate(async ([rings, good]) => {
+    const { Shooter } = await import('/src/shooter.js');
+    const up = Shooter.prototype.update, over = Shooter.prototype._drawTargetOverlay;
+    Shooter.prototype.update = function (...a) { window.__s = this; return up.apply(this, a); };
+    window.__drawn = 0;
+    Shooter.prototype._drawTargetOverlay = function (...a) { window.__drawn++; return over.apply(this, a); };
+    const im = (u) => new Promise((r) => { const i = new Image(); i.onload = () => r(i); i.src = u; });
+    window.__im = { rings: await im(rings), good: await im(good) };
+    const hand = document.createElement('canvas'); hand.width = 210; hand.height = 297; const g = hand.getContext('2d'); g.fillStyle = '#b98a70'; g.fillRect(0, 0, 210, 297);
+    // Roka pār lapas labo pusi: redzami tikai abi kreisie kodi.
+    window.__put = (what, covered) => { const s = window.__sim; s.pos = [{ x: 440, y: 60, w: 400 }, { x: 640, y: 10, w: 460 }]; s.imgs = covered ? [window.__im[what], hand] : [window.__im[what]]; };
+    window.__put('rings');
+  }, [L.sheets[0], shapes]);
+  await p.evaluate(() => { location.hash = '#/vingrinajumi'; });
+  await p.click('#exList [data-ex=memory]');
+  await p.click('.drill-dialog button[value=ok]');
+  await p.click('#safetyOk');
+  const at = '.view-target > .view-alert';
+  const is = (art) => p.waitForSelector(`${at}:not(.hidden) .va-art[data-art=${art}]`, { timeout: 15000 }).then(() => true, () => false);
+  const noStart = () => p.isDisabled('#drillStart');
+  const figures = async (ms = 700) => { await p.evaluate(() => { window.__drawn = 0; }); await p.waitForTimeout(ms); return p.evaluate(() => window.__drawn); };
+  const words = () => p.$eval(at, (n) => n.innerText.replace(/\n+/g, ' · '));
+  const shot = (what) => p.screenshot({ path: `${__dirname}/shots/bridinajumi_${name}_${language}_${what}.png` });
+  ok(`${tag}: nepareizai lapai ir kartīte`, await is('wrong'), await words());
+  await p.waitForTimeout(500); await shot('nepareizs');
+  const said = await words();
+  ok(`${tag}: nosauc atrasto un vajadzīgo`, language === 'en' ? /Wrong target/i.test(said) && /Found/i.test(said) : /Nav īstais mērķis/i.test(said) && /Gredzenu mērķis/.test(said) && /Figūras un cipari/.test(said), said);
+  ok(`${tag}: lodziņā dzīvs attēls un vajadzīgais zīmējums`, await p.evaluate((q) => [...document.querySelectorAll(`${q} .va-found canvas`)].every((v) => { const d = v.getContext('2d').getImageData(0, 0, v.width, v.height).data; let lo = 255, hi = 0; for (let i = 0; i < d.length; i += 16) { lo = Math.min(lo, d[i]); hi = Math.max(hi, d[i]); } return hi - lo > 80; }), at) && await p.isVisible(`${at} .va-found`));
+  ok(`${tag}: kartīte un lodziņš ir logā un nepārklājas`, await p.evaluate((q) => { const r = (x) => document.querySelector(x).getBoundingClientRect(), v = r('.view-target'), a = r(`${q} .va-card`), f = r(`${q} .va-found`); const inside = (k) => k.left >= v.left - 1 && k.right <= v.right + 1 && k.top >= v.top - 1 && k.bottom <= v.bottom + 1; return inside(a) && inside(f) && (f.bottom <= a.top || f.right <= a.left); }, at));
+  ok(`${tag}: figūras uz nepareizas lapas nezīmē, sākt nevar`, await figures() === 0 && await noStart());
+  await p.evaluate(() => window.__put('rings', true));
+  await p.waitForTimeout(1000);
+  const drawn = await figures(8000);
+  await shot('nepareizs_aizsegts');
+  ok(`${tag}: divi stūri aizsegti: joprojām nepareizs, figūru nav, sākt nevar`, drawn === 0 && await noStart() && await is('wrong') && await p.evaluate(() => window.__s.camera.markers.length) === 2, `${drawn} ${await p.textContent('.phase')}`);
+  await p.evaluate(() => window.__put('good'));
+  await p.waitForFunction(() => !document.querySelector('#drillStart').disabled).catch(() => {});
+  ok(`${tag}: pareizā lapa: kartītes nav, figūras redzamas, var sākt`, await p.isHidden(at) && await figures() > 0 && !await noStart());
+  await p.evaluate(() => window.__put('good', true));
+  const part = await is('target'); await p.waitForTimeout(400); await shot('aizsegts');
+  ok(`${tag}: pareizā lapa ar diviem aizsegtiem stūriem: kartīte, sākt nevar`, part && await noStart() && await figures() === 0 && /2/.test(await words()), await words());
+  await p.evaluate(() => window.__put('good'));
+  await p.waitForFunction(() => !document.querySelector('#drillStart').disabled).catch(() => {});
+  ok(`${tag}: roku noņem, var sākt`, !await noStart() && await p.isHidden(at));
+  await p.click('#drillStart'); await p.waitForFunction(() => window.__s.isActive);
+  // Strauja „roka” imitācijā pati skaitītos par šāvienu, tāpēc sērijā atņem tikai divus kodus.
+  await p.evaluate(() => { let all = window.__s.camera.markers; Object.defineProperty(window.__s.camera, 'markers', { configurable: true, get: () => all.slice(0, 2), set: (v) => { all = v; } }); });
+  await p.waitForTimeout(2500);
+  ok(`${tag}: sērijas laikā divi aizsegti stūri neko neaptur`, await p.evaluate(() => window.__s.isActive && !window.__s.targetProblem), await p.evaluate(() => JSON.stringify([window.__s.state, window.__s.targetProblem, window.__s.shots.length, document.querySelector('.drill-message').textContent])));
+  ok(`${tag}: nav JS kļūdu`, !errs.length, errs.join());
+  await c.close();
+}
+
 (async () => {
   const b = await L.launch();
   try {
@@ -220,6 +295,11 @@ async function kameras(b) {
       run(b, 'dators', { width: 1366, height: 768 }, 'lv'),
       run(b, 'telefons', { width: 390, height: 844 }, 'lv'),
       run(b, 'telefons', { width: 390, height: 844 }, 'en')
+    ]);
+    if (!only || only === 'nepareizs') await Promise.all([
+      nepareizs(b, 'dators', { width: 1366, height: 768 }, 'lv'),
+      nepareizs(b, 'telefons', { width: 390, height: 844 }, 'lv'),
+      nepareizs(b, 'telefons', { width: 390, height: 844 }, 'en')
     ]);
     if (!only || only === 'atskirt') await atskirt(b);
     if (!only || only === 'kameras') await kameras(b);
