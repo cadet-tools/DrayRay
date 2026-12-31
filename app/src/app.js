@@ -592,7 +592,7 @@ function controlFirst(zone, sheet = 0) {
   toast(zone === 'clear' ? 'control.againClear' : state === 'stop' ? 'control.againStop' : 'control.againStart', 'ok');
 }
 
-// Divi trāpījumi vadības lapas pogā: tas pats, ko dara pogas, ar tiem pašiem priekšnoteikumiem.
+// Vadības lapas poga nospiesta (vajadzīgo trāpījumu skaits ir Iestatījumos): tas pats, ko dara pogas, ar tiem pašiem priekšnoteikumiem.
 function controlAction(zone, sheet = 0) {
   const s = session;
   if (!s?.shooters.length) return;

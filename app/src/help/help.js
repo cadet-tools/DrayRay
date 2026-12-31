@@ -14,7 +14,7 @@ export const TIPS = {
   'reg.optConfirm': 'tip.optConfirm', 'reg.optTraining': 'tip.optTraining', 'reg.optLive': 'tip.optLive',
   'reg.optResults': 'tip.optResults', 'reg.optAfterSeries': 'tip.optAfterSeries', 'reg.optFullscreen': 'tip.optFullscreen',
   'reg.optAwake': 'tip.optAwake',
-  'set.guides': 'tip.guides', 'set.around': 'tip.around', 'set.masks': 'tip.masks', 'set.turn': 'tip.turn', 'feed.label': 'tip.feed',
+  'set.guides': 'tip.guides', 'set.around': 'tip.around', 'set.masks': 'tip.masks', 'set.turn': 'tip.turn', 'set.ctlHits': 'tip.ctlHits', 'feed.label': 'tip.feed',
   'solo.together': 'tip.together', 'set.autocalib': 'tip.autocalib', 'set.exposure': 'tip.exposure',
   'set.irChannel': 'tip.irChannel', 'set.threshold': 'tip.threshold', 'set.lockout': 'tip.lockout',
   'set.contrast': 'tip.contrast', 'set.color': 'tip.color', 'set.redBoost': 'tip.redBoost',

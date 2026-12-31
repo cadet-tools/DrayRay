@@ -1,5 +1,5 @@
 // Studio sadaļa „Vadības lapas”: kā tās darbojas (zīmējums un soļi), katras lapas darbības apgabals un druka.
-import { CONTROL_SHEETS, PEOPLE, applies, controlScope, setControlScope } from '../control/scope.js';
+import { CONTROL_SHEETS, PEOPLE, applies, controlHits, controlScope, setControlScope } from '../control/scope.js';
 import { getLang, put, t } from '../i18n.js';
 import { h } from '../shell/dom.js';
 import { sheetById } from '../targets/catalog.js';
@@ -73,7 +73,7 @@ export function controlPanel({ participant, redraw }) {
   return [
     context,
     h('section', { class: 'studio-panel' }, tx('h2', 'studio.ctl.how'),
-      h('ol', {}, ...['studio.ctl.step1', 'studio.ctl.step2', 'studio.ctl.step3'].map((key) => tx('li', key))),
+      h('ol', {}, ...['studio.ctl.step1', 'studio.ctl.step2', controlHits() === 1 ? 'studio.ctl.step3one' : 'studio.ctl.step3'].map((key) => tx('li', key))),
       rangeDiagram(participant), cutDiagram(), tx('p', 'studio.ctl.cutHint', { class: 'note' })),
     h('section', { class: 'studio-panel' }, tx('h2', 'studio.ctl.sheets'),
       h('ul', { class: 'studio-ctl' }, ...rows), go)

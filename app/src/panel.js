@@ -145,6 +145,17 @@ export class SettingsPanel {
       this._saveUi('turning', on);
       this.getSession()?.setTurning(on);
     }));
+
+    // Vadības lapas poga: 2 trāpījumi (sākumā) vai 1. Druka un Studio skaitu nolasa no saglabātā (control/scope.js).
+    const hitSwitches = ['ctlHitsSet', 'ctlHitsSolo'];
+    const showHits = (n) => hitSwitches.forEach((id) => markChoice(el(id), 'hits', String(n)));
+    showHits(this.saved.ui.controlHits ?? 2);
+    hitSwitches.forEach((id) => onChoice(id, 'hits', (value) => {
+      audio.click();
+      showHits(value);
+      this._saveUi('controlHits', Number(value));
+      this.getSession()?.setControlHits(Number(value));
+    }));
     el('soloMaskAdd').addEventListener('click', () => { audio.click(); this.getSession()?.shooters[0]?.addMask(); });
   }
 
@@ -272,6 +283,7 @@ export class SettingsPanel {
     s.showGuides = this.saved.ui.guides ?? true;
     s.captureAround = this.saved.ui.around ?? false;
     s.masks = this.saved.ui.masks ?? true;
+    s.controlHits = this.saved.ui.controlHits ?? 2;
     s.turning = this.saved.ui.turning ?? false;
     setStatus(el('autoCalibStatus'), 'cal.intro');
   }

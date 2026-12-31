@@ -1,6 +1,7 @@
 // Viena drukas lapa: SVG zīmējums (mm) un četri marķieri virs tā. To pašu zīmējumu lieto drukas lapa un bibliotēkas priekšskatījums.
 // Marķieru vietas un izmēri nāk no TARGET_CONFIG, lai kalibrācija sakristu.
 import { TARGET_CONFIG } from '../config.js';
+import { controlHits } from '../control/scope.js';
 import { t } from '../i18n.js';
 import { MARKER_BITS } from './markers.js';
 import { controlSet, KIND_IDS, targetSet } from './codes.js';
@@ -36,13 +37,13 @@ export function sheetHtml(sheet, n, lang, assets, preview = false) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="100%" height="100%">`
     + `<rect width="${W}" height="${H}" fill="#c0c0c0"/>`
     + `<rect x="${M}" y="${M}" width="${W - 2 * M}" height="${H - 2 * M}" fill="none" stroke="#777" stroke-width="0.3" stroke-dasharray="2 2"/>`
-    + sheet.art(pick)
+    + sheet.art(pick, ctl ? controlHits() : undefined)
     + `<image href="${assets}/dryray-logo-print.svg" x="58" y="17" width="94" height="19.8"/>`
     + label('sh-title', ctl ? 45 : 42.5, 4.4, ctl ? `DRYRAY — ${pick(sheet.name).toUpperCase()}${n ? ` ${n}` : ''}` : t('print.sheet', { n }))
     // Liels uzraksts, ko redz no attāluma. Dalībnieku neraksta: to Studio var nomainīt.
     + (ctl ? label('sh-big', 64, 17, n ? pick({ lv: `LAPA ${n}`, en: `SHEET ${n}` }) : pick({ lv: 'VISI', en: 'ALL' })) : '')
     + (ctl ? label('sh-name', 259, 8, pick(sheet.name).toUpperCase()) : label('sh-name', 49.5, 6, pick(sheet.name).toUpperCase()))
-    + (ctl ? label('sh-ids', 268, 3, t('print.controlHint'), '#222') : '')
+    + (ctl ? label('sh-ids', 268, 3, t(controlHits() === 1 ? 'print.controlHint1' : 'print.controlHint'), '#222') : '')
     + label('sh-ids', ctl ? 278 : 290.8, 2.6, idText, '#444')
     + label('sh-foot', ctl ? 292.5 : 294.3, 2.6, t('print.foot', { w: W - 2 * M, h: H - 2 * M }), '#444')
     + '</svg>'

@@ -23,4 +23,9 @@ export function setControlScope(k, scope) {
   try { localStorage.setItem(KEY, JSON.stringify({ ...load(), [k]: scope })); } catch (_) { /* privātais režīms: paliek noklusējums */ }
 }
 
+// Cik trāpījumu vajag vadības lapas pogai (Iestatījumi): drukas lapai un Studio, kur treniņa sesijas nav.
+export const controlHits = () => {
+  try { return JSON.parse(localStorage.getItem('dryray_settings_v1'))?.ui?.controlHits === 1 ? 1 : 2; } catch (_) { return 2; }
+};
+
 export const applies = (k, participant) => ['all', participant].includes(controlScope(k));

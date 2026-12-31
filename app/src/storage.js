@@ -116,6 +116,7 @@ export function cleanSaved(raw) {
       guides: typeof u.guides === 'boolean' ? u.guides : undefined,
       around: typeof u.around === 'boolean' ? u.around : undefined,
       turning: typeof u.turning === 'boolean' ? u.turning : undefined,
+      controlHits: one(u.controlHits, [1, 2]),
       masks: typeof u.masks === 'boolean' ? u.masks : undefined,
       feed: one(u.feed, ['camera', 'graphic']),
       appMode: one(u.appMode, ['training', 'edu'])

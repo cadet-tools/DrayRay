@@ -234,6 +234,20 @@ const G = {
     await p.waitForTimeout(600);
     ok('šāviens garām blakus mērķim skaitās', (await text()) !== before, await text());
     await p.screenshot({ path: `${__dirname}/shots/merki-vadiba.png` });
+    // Iestatījums „1 trāpījums”: sākumā 2; pārslēdz sērijas laikā, un poga nostrādā ar pirmo.
+    const hitsOn = (n) => p.evaluate((x) => ['ctlHitsSet', 'ctlHitsSolo'].every((id) => document.querySelector(`#${id} [data-hits="${x}"]`).getAttribute('aria-pressed') === 'true'), n);
+    ok('trāpījumu skaits sākumā ir 2', await hitsOn(2));
+    ok('pie trāpījumu skaita ir jautājuma zīme', await p.locator('#ctlHitsSet').evaluate((n) => { let x = n.previousElementSibling; while (x && x.tagName !== 'H3') x = x.previousElementSibling; return !!x?.querySelector('.tip-btn'); }));
+    await p.evaluate(() => document.querySelector('#ctlHitsSet [data-hits="1"]').click());
+    ok('izvēle „1 trāpījums” redzama abās vietās un saglabāta', await hitsOn(1) && await p.evaluate(() => JSON.parse(localStorage.getItem('dryray_settings_v1')).ui.controlHits === 1));
+    await p.waitForTimeout(2800);
+    await p.evaluate(() => { document.querySelector('#toasts').replaceChildren(); return window.__sim.shot(1, 62, 150, 200); });
+    await phase('Pauze');
+    ok('ar 1 trāpījumu poga nostrādā uzreiz un otru neprasa', !/vēlreiz/.test(await p.textContent('#toasts')));
+    await p.goto(url('targets/generator.html?t=control')); await p.waitForSelector('.sheet');
+    const paper = await p.textContent('.sheet');
+    ok('drukas lapā ir izvēlētais skaits', /TRĀPI 1×/.test(paper) && /vienreiz/.test(paper) && !/2×/.test(paper), paper);
+    await p.screenshot({ path: `${__dirname}/shots/vadibas-druka-1.png` });
     noErrors(p);
 
     const one = await page(b, { width: 1000, height: 1400 });

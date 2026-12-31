@@ -11,7 +11,7 @@ import { controlSet } from '../targets/codes.js';
 import { CONTROL_SHEETS, controlScope, applies } from './scope.js';
 
 export const PAUSE_MS = 2500;  // pēc darbības tik ilgi nākamo neizpilda
-export const AGAIN_MS = 3000;  // poga nostrādā ar diviem trāpījumiem; tik ilgi pēc pirmā gaida otro (roka vai atspīdums parasti trāpa vienreiz)
+export const AGAIN_MS = 3000;  // ja pogai vajag divus trāpījumus: tik ilgi pēc pirmā gaida otro (roka vai atspīdums parasti trāpa vienreiz)
 const MOVE_LIMIT = 0.03;       // lielāka nobīde (daļa no lapas platuma): lapa vai kamera kustas
 const KEEP_MS = 3000;          // tik ilgi vietu atceras, ja kodus īsi aizsedz (lāzera punkts, roka)
 const PAD = 0.06;              // rezerve ap lapu (daļa no lapas platuma)
@@ -32,11 +32,12 @@ const sheetWidth = (Hinv) => {
 };
 
 export class ControlWatch {
-  // onAction(zona, k): 'start-stop' | 'clear' no lapas k, pēc otrā trāpījuma tajā pašā pogā. onFirst(zona, k): pirmais trāpījums.
+  // onAction(zona, k): 'start-stop' | 'clear' no lapas k, pēc pēdējā vajadzīgā trāpījuma. onFirst(zona, k): pirmais no diviem.
+  // hits(): cik trāpījumu pogai vajag, 2 vai 1 (Iestatījumi).
   // onFound(): lapa ieraudzīta pirmo reizi.
   // settingsFor(camera): uztveršanas iestatījumi šīs kameras veidam.
-  constructor(settingsFor, { onAction, onFirst, onFound }) {
-    Object.assign(this, { settingsFor, onAction, onFirst, onFound, found: false });
+  constructor(settingsFor, { onAction, onFirst, onFound, hits = () => 2 }) {
+    Object.assign(this, { settingsFor, onAction, onFirst, onFound, hits, found: false });
     this.lastAction = new Map();
     this.cameras = new Map();
   }
@@ -50,7 +51,7 @@ export class ControlWatch {
     const sheets = [...(this.cameras.get(camera) || [])]
       .filter(([k, s]) => s.area && now - s.seen <= KEEP_MS && (!participant || applies(k, participant)));
     if (participant) sheets.sort(([a], [b]) => (controlScope(a) === 'all') - (controlScope(b) === 'all'));
-    return sheets.map(([k, s]) => ({ k, area: s.area, Hinv: s.place, pressed: s.pressed, again: s.again && now - s.again.t < AGAIN_MS ? { zone: s.again.zone, left: AGAIN_MS - (now - s.again.t) } : null, deltaMin: s.engine.deltaMin(), blind: !!s.blind || !s.Hinv }));
+    return sheets.map(([k, s]) => ({ k, area: s.area, Hinv: s.place, pressed: s.pressed, again: this.hits() > 1 && s.again && now - s.again.t < AGAIN_MS ? { zone: s.again.zone, left: AGAIN_MS - (now - s.again.t) } : null, deltaMin: s.engine.deltaMin(), blind: !!s.blind || !s.Hinv }));
   }
 
   update(camera, now = performance.now()) {
@@ -142,10 +143,10 @@ export class ControlWatch {
     if (now - dot.since >= STUCK_MS) { dot.since = now; engine.captureBackground(frame, geometry, true); }
   }
 
-  // Pirmais trāpījums pogā to tikai sagatavo, otrs tajā pašā pogā izpilda. Citā pogā skaitīšana sākas no jauna.
+  // Ar diviem trāpījumiem pirmais pogu tikai sagatavo, otrs tajā pašā pogā izpilda. Citā pogā skaitīšana sākas no jauna.
   _hit(state, k, zone, now) {
     state.pressed = { zone, t: now };
-    if (state.again?.zone === zone && now - state.again.t < AGAIN_MS) {
+    if (this.hits() < 2 || (state.again?.zone === zone && now - state.again.t < AGAIN_MS)) {
       state.again = null;
       this.lastAction.set(k, now);
       this.onAction(zone, k);

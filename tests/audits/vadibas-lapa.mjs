@@ -23,11 +23,12 @@ const settings = {
 
 // Skats: A4 lapa kadrā (x, y, platums w pikseļos apstrādes kadrā). dot un light ir lapas milimetros.
 class Scene {
-  constructor({ w = 100, x = 180, y = 60, seed = 1, own = settings } = {}) {
+  constructor({ w = 100, x = 180, y = 60, seed = 1, own = settings, hits = 2 } = {}) {
     Object.assign(this, { w, x, y, rnd: random(seed), now: 1000, actions: [], hits: [], dot: null, light: null, lost: [], shown: true });
     this.camera = { ready: true, processCanvas: { width: W, height: H }, exposureGain: 1, markers: [], frameData: null };
+    this.need = hits;
     this.watch = new ControlWatch(() => own, {
-      onAction: (zone) => { this.hits.push(zone); this.actions.push([zone, Math.round(this.now)]); }, onFirst: (zone) => this.hits.push(zone) });
+      hits: () => this.need, onAction: (zone) => { this.hits.push(zone); this.actions.push([zone, Math.round(this.now)]); }, onFirst: (zone) => this.hits.push(zone) });
   }
 
   pixel(mx, my) {
@@ -231,5 +232,17 @@ for (const hold of [600, 1500, 2500]) {
   s.run(1500, (k) => { s.light = { x0: 230 - 260 * k, x1: 330 - 260 * k, y0: 100, y1: 320, add: 90 }; }); s.light = null; s.run(1000);
   s.run(1500, (k) => { s.light = { x0: 230 - 260 * k, x1: 245 - 260 * k, y0: -20, y1: 320, add: 90 }; }); s.light = null; s.run(1000);
   ok('gaiša roka vai svītra pāri lapai nekas netiek nospiests', !s.hits.length, s.zones);
+}
+{ // Iestatījums „1 trāpījums”: poga nostrādā uzreiz, un par otru nekas nav jāgaida.
+  let n = 0;
+  for (let i = 0; i < 10; i++) { const s = new Scene({ hits: 1, seed: i + 1 }).run(1500); s.pulse(30 + 8 * i, 85 + 14 * i); if (same(s.done, 'start-stop') && same(s.hits, 'start-stop') && !s.watch.sheets(s.camera, 0, s.now)[0].again) n++; }
+  ok('1 trāpījums: poga nostrādā ar pirmo, 10 no 10', n === 10, n);
+  const held = new Scene({ hits: 1 }).run(1500).pulse(...START, 4000);
+  ok('1 trāpījums: turēts lāzers nospiež tikai vienreiz', same(held.done, 'start-stop'), held.actions);
+  const s = new Scene().run(1500).pulse(...START);
+  s.need = 1;
+  ok('pārslēdzot uz 1, norāde „vēl 1×” pazūd', !s.watch.sheets(s.camera, 0, s.now)[0].again);
+  s.pulse(...START); s.run(3000); s.need = 2; s.pulse(...CLEAR);
+  ok('pārslēdzot atpakaļ uz 2, atkal vajag divus', same(s.done, 'start-stop'), s.done);
 }
 process.exit(bad ? 1 : 0);
