@@ -1,6 +1,6 @@
 # DRYRAY progress un plāns
 
-Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-31T02:23:03Z.
+Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-31T03:05:00Z.
 
 Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.77.0 (progresa līkne, dienas izaicinājums, pamatkurss un PDF pārskats; gaida tavu pārbaudi). Izvietošanā: nekas.
 
@@ -652,6 +652,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 - B-07 · Ceļvedis: drošības solis pāriet tālāk, pirms atzīmēti visi drošības lauki · «pie drošības parādās popup to celvedis skaidro bet uzreiz piedāvā iet pie da;lībniekiem un izlaiš ka vajag atzīmēt drošības laukus» (Tavi vārdi (aprobācijas panelis, AP-76)) · konstatēta 2026-12-31 0.74.0 · prioritāte nav noteikta · Claude · Gaida Jāņa aprobāciju · labota 0.74.1 · aprobācija: Nav pārbaudīts · https://dryray-control.cadet-latvia.workers.dev/#defekti
 - B-08 · Ceļvedis: solī „Dalībnieki” nav izskaidroti iestatījumi · «pie daslībnieki celvedis nepaskaidro iestatījumus un uzreiz saka nospiest pogu "uz treniņu"» (Tavi vārdi (aprobācijas panelis, AP-76)) · konstatēta 2026-12-31 0.74.0 · prioritāte nav noteikta · Claude · Gaida Jāņa aprobāciju · labota 0.74.1 · aprobācija: Nav pārbaudīts · https://dryray-control.cadet-latvia.workers.dev/#defekti
 - B-09 · Ceļveža sadaļa: starp kartītēm ir tukši robi · «viss celvedis sadala ir ar robiem tukšumiem» (Tavi vārdi (aprobācijas panelis, AP-76)) · konstatēta 2026-12-31 0.74.0 · prioritāte nav noteikta · Claude · Gaida Jāņa aprobāciju · labota 0.74.1 · aprobācija: Nav pārbaudīts · https://dryray-control.cadet-latvia.workers.dev/#defekti
+- B-10 · Pēc vingrinājuma redzami tikai skaitļi, bez mērķa, atskaņošanas un analīzes · «kādēl izaicinājumā nerāda kā vajag visur grafisko mērķi rezultātus un atskaņošanu un analīzi pārbaudi visus vingrinājumus visut tam jābūt pēc izpildes» (Tavi vārdi (projekta saruna, ar attēlu)) · konstatēta 2026-12-31 0.77.0 · prioritāte augsta · Claude · Notiek automātiskās pārbaudes · labota 0.78.0 · aprobācija: Nav pārbaudīts · https://github.com/cadet-tools/DrayRay/tree/claude/project-thread-y45ebm
 
 ## Tagad notiek
 
@@ -1012,7 +1013,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 
 ## Zari: Gaida integrāciju
 
-Pašlaik nekas.
+- claude/project-thread-y45ebm · 2026-12-31 · 0.78.0: pilns rezultāts pēc katra vingrinājuma (B-10) · No r9jpnf 0.77.0; atgriež r9jpnf pēc īpašnieka vārda. Versijas numuru saskaņo ar paralēlajiem labojumiem
 
 ## Zari: Nepabeigtie darbi
 
@@ -1091,6 +1092,7 @@ Pašlaik nekas.
 
 ## Kas noticis
 
+- 2026-12-31: B-10: pēc katra vingrinājuma mērķis ar trāpījumiem, atskaņošana un analīze; uzbūvēts zarā (0.78.0), gaida tavu vārdu testa videi
 - 2026-12-31: 0.77.0 ir testa vidē (tavs vārds „liekam 77”): progresa līkne, dienas izaicinājums, pamatkurss, PDF pārskats un 0.74.1 ceļveža labojumi; pārbaudīts ar imitāciju un tiešsaistē
 - 2026-12-31: 0.74.1: ceļveža labojumi pēc taviem komentāriem (B-07, B-08, B-09) testa vidē
 - 2026-12-31: 0.76.0 dienas izaicinājums (08-01) un pamatkurss (08-02) uzbūvēti zarā un pārbaudīti ar imitāciju; gaida atļauju testa videi, nodarbību teksti gaida apstiprinājumu

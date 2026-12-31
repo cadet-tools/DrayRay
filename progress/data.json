@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T02:23:03Z",
+ "updated": "2026-12-31T03:05:00Z",
  "versions": {
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
@@ -3671,6 +3671,10 @@
  "log": [
   [
    "2026-12-31",
+   "B-10: pēc katra vingrinājuma mērķis ar trāpījumiem, atskaņošana un analīze; uzbūvēts zarā (0.78.0), gaida tavu vārdu testa videi"
+  ],
+  [
+   "2026-12-31",
    "0.77.0 ir testa vidē (tavs vārds „liekam 77”): progresa līkne, dienas izaicinājums, pamatkurss, PDF pārskats un 0.74.1 ceļveža labojumi; pārbaudīts ar imitāciju un tiešsaistē"
   ],
   [
@@ -7202,6 +7206,34 @@
     "920ee4c"
    ],
    "missing": []
+  },
+  {
+   "id": "B-10",
+   "title": "Pēc vingrinājuma redzami tikai skaitļi, bez mērķa, atskaņošanas un analīzes",
+   "orig": "kādēl izaicinājumā nerāda kā vajag visur grafisko mērķi rezultātus un atskaņošanu un analīzi pārbaudi visus vingrinājumus visut tam jābūt pēc izpildes",
+   "source": "Tavi vārdi (projekta saruna, ar attēlu)",
+   "found": "2026-12-31",
+   "foundIn": "0.77.0",
+   "prio": "augsta",
+   "agent": "Claude",
+   "st": "testing",
+   "fixedIn": "0.78.0",
+   "approbation": "Nav pārbaudīts",
+   "link": "https://github.com/cadet-tools/DrayRay/tree/claude/project-thread-y45ebm",
+   "history": [
+    "31.12.: cēlonis: 39 vingrinājumiem un dueļiem ar savu norisi rezultāta lapa rādīja tikai skaitļus",
+    "31.12.: izlabots zarā y45ebm (0.78.0): mērķis, atskaņošana, analīze un šāvienu tabula pēc katra vingrinājuma, arī projektora spēlei; vēl nav testa vidē, gaida tavu vārdu"
+   ],
+   "items": [
+    "05-05",
+    "05-06",
+    "08-01"
+   ],
+   "checks": [
+    "AP-139"
+   ],
+   "fix": [],
+   "missing": []
   }
  ],
  "restore": [
@@ -8684,7 +8716,8 @@
   "2026-12-31T01:02:36Z#bbe09f",
   "2026-12-31T01:22:13Z#73106b",
   "2026-12-31T01:22:13Z#741210",
-  "2026-12-31T02:23:03Z#304802"
+  "2026-12-31T02:23:03Z#304802",
+  "2026-12-31T03:05:00Z#65066d"
  ],
  "notes": [
   {
@@ -14487,6 +14520,15 @@
    "date": "2026-12-31",
    "what": "13 posmu plāna turpināšana: 0.75.0–0.77.0",
    "n": "0.77.0 apvienota r9jpnf un ir testa vidē; zarā turpinās nākamie plāna punkti",
+   "pr": ""
+  },
+  {
+   "ref": "claude/project-thread-y45ebm",
+   "kind": "waiting",
+   "commit": "",
+   "date": "2026-12-31",
+   "what": "0.78.0: pilns rezultāts pēc katra vingrinājuma (B-10)",
+   "n": "No r9jpnf 0.77.0; atgriež r9jpnf pēc īpašnieka vārda. Versijas numuru saskaņo ar paralēlajiem labojumiem",
    "pr": ""
   }
  ],
