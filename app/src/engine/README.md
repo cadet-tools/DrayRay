@@ -19,7 +19,7 @@ Pikseļu funkcijas paliek `../laser.js`, homogrāfija `../homography.js`.
 | `geometry` | `{ H, Hinv, aspect }`: homogrāfija kamera → mērķis, tās inversā un mērķa augstums pret platumu |
 | `now` | Laiks milisekundēs (`performance.now()`) |
 
-Lietotie iestatījumi: `cameraProfile` (`webcam` vai `ir`), `threshold`, `refractory`, `colorMode`, `deltaMargin`, `glareAreaLimit`, `glareContrastMin`, `spotSizeMax`, `irMinPeak`, `irConfirmFrames`, `irConfirmRadius`, `irConfirmGapMs`.
+Lietotie iestatījumi: `cameraProfile` (`webcam` vai `ir`), `threshold`, `refractory`, `colorMode`, `deltaMargin`, `glareAreaLimit`, `glareContrastMin`, `spotSizeMax`, `irMinPeak`, `irConfirmFrames`, `irConfirmRadius`, `irConfirmGapMs`, `noiseCap` (tikai vadības lapai: iemācītā trokšņa griesti; dalībniekiem nav uzstādīts, uzvedība nemainās).
 
 ## Metodes
 

@@ -19,6 +19,8 @@ const DWELL_MS = 250;          // punktam, kas pogā ieslīd no malas, tajā jā
 const STUCK_MS = 3000;         // punkts, kas nepazūd: iemācās to par fonu, citādi tas bloķētu lapu
 const MIN_CODES = 2;           // ar tik redzamiem kodiem lapas vieta vēl ir droša
 const CODE_SHIFT = 0.05;       // redzama koda nobīde no gaidītās vietas (daļa no lapas platuma)
+const NOISE_CAP = 30;          // kustība vai kameras ekspozīcijas maiņa nedrīkst uz sekundēm padarīt lapu nejutīgu
+const DOT_CELLS = 40;          // lielāka izmaiņa (šūnas no 40×40) ir roka vai atspīdums, ne lāzers
 const ZONES = sheetById('control').zones;
 
 export const controlZone = (u, v) => ZONES.find((z) => u >= z.x && u <= z.x + z.w && v >= z.y && v <= z.y + z.h)?.id || null;
@@ -64,7 +66,7 @@ export class ControlWatch {
     }
     if (!state) {
       if (!this.cameras.has(camera)) this.cameras.set(camera, new Map());
-      this.cameras.get(camera).set(k, state = { engine: new HitEngine(this.settingsFor(camera)), Hinv: null });
+      this.cameras.get(camera).set(k, state = { engine: new HitEngine(Object.create(this.settingsFor(camera), { noiseCap: { value: NOISE_CAP } })), Hinv: null });
     }
     const aspect = TARGET_CONFIG.targetAspect;
     const centre = (Hinv) => applyHomography(Hinv, 0.5, aspect / 2);
@@ -116,8 +118,8 @@ export class ControlWatch {
       if (state.dot && now - state.dot.last > RELEASE_MS) state.dot = null;
       return;
     }
-    const p = toTarget(geometry, at.x, at.y);
-    const zone = p && controlZone(p.x, p.y);
+    const p = (at.cells || 0) <= DOT_CELLS && toTarget(geometry, at.x, at.y);
+    const zone = p ? controlZone(p.x, p.y) : null;
     // used: šis punkts pogu jau nospiedis vai iededzies pauzē pēc iepriekšējās darbības.
     const fresh = !state.dot;
     const dot = state.dot ||= { since: now, zone, zoneSince: now, used: now - (this.lastAction.get(k) ?? -1e9) < PAUSE_MS };

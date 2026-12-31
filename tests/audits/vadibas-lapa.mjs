@@ -33,12 +33,14 @@ class Scene {
     if (!this.shown || mx < 0 || my < 0 || mx > 210 || my > 297) return 105;
     const inMarker = (mx > 12 && mx < 47 || mx > 163 && mx < 198) && (my > 12 && my < 47 || my > 250 && my < 285);
     if (inMarker) return 45;
-    return my > 70 && my < 236 && (mx > 22 && mx < 102 || mx > 108 && mx < 188) ? 150 : 228;
+    return this.dimmed(my > 70 && my < 236 && (mx > 22 && mx < 102 || mx > 108 && mx < 188) ? 150 : 228);
   }
+
+  dimmed(v) { return v * (this.level ?? 1); }
 
   // Skats bez trokšņa, gaismas un punkta mainās tikai līdz ar lapu.
   base() {
-    const key = [this.x, this.y, this.shown].join();
+    const key = [this.x, this.y, this.shown, this.level].join();
     if (this.key !== key) {
       const k = 210 / this.w;
       this.key = key;
@@ -56,7 +58,9 @@ class Scene {
       let r = v, g = v, b = v;
       if (this.dot) {
         const a = (this.dot.a ?? 1) * Math.max(0, Math.min(1, (this.dot.r ?? 1.6) + 0.5 - Math.hypot(mx - this.dot.x, my - this.dot.y) / k));
-        r += (255 - r) * a; g += (110 - g) * a; b += (110 - b) * a;
+        // glow: blāvs, gandrīz bezkrāsains punkts (kamera sarkano izdedzina); citādi piesātināts sarkans.
+        if (this.dot.glow) { r += this.dot.glow * a; g += this.dot.glow * a * 0.8; b += this.dot.glow * a * 0.8; }
+        else { r += (255 - r) * a; g += (110 - g) * a; b += (110 - b) * a; }
       }
       const i = (py * W + px) * 4;
       data[i] = r; data[i + 1] = g; data[i + 2] = b; data[i + 3] = 255;
@@ -164,5 +168,31 @@ for (const w of [60, 100, 150]) {
   const own = { ...settings, ...CAMERA_PROFILES.ir.overrides, cameraProfile: 'ir', irMinPeak: 225, irConfirmFrames: 2, irConfirmRadius: 0.06, irConfirmGapMs: 130 };
   const s = new Scene({ own }).run(1500).pulse(...START, 130);
   ok('IR kamera: punkts divos kadros nospiež pogu', same(s.zones, 'start-stop'), s.zones);
+}
+{ // Kā īpašnieka kadrā 31.12.: fons ap 65, punkts +71. Kustība pirms tam nedrīkst padarīt lapu nejutīgu.
+  let n = 0;
+  for (let i = 0; i < 5; i++) {
+    const s = new Scene({ seed: i + 1 }); s.level = 0.45; s.run(1500);
+    s.run(500, (k) => { s.light = { x0: -80 + 300 * k, x1: 300 * k, y0: 0, y1: 320, add: 90 }; }); s.light = null; s.run(200);
+    s.dot = { x: 40 + 10 * i, y: 150, glow: 75 }; s.run(100); s.dot = null; s.run(300);
+    if (same(s.zones, 'start-stop')) n++;
+  }
+  ok('blāvs punkts uzreiz pēc kustības lapas priekšā: 5 no 5', n === 5, n);
+}
+{ // Kamera pati pieregulē ekspozīciju: viss kadrs kļūst gaišāks, tad šāviens pēc 0,7 s.
+  let n = 0;
+  for (let i = 0; i < 5; i++) {
+    const s = new Scene({ seed: i + 1 }); s.level = 0.4; s.run(1500);
+    s.run(200, (k) => { s.level = 0.4 + 0.4 * k; }); s.run(700);
+    s.dot = { x: 40 + 10 * i, y: 150, glow: 75 }; s.run(100); s.dot = null; s.run(300);
+    if (same(s.zones, 'start-stop')) n++;
+  }
+  ok('blāvs punkts drīz pēc ekspozīcijas maiņas: 5 no 5', n === 5, n);
+}
+{
+  const s = new Scene(); s.level = 0.45; s.run(1500);
+  s.run(1500, (k) => { s.light = { x0: 230 - 260 * k, x1: 330 - 260 * k, y0: 100, y1: 320, add: 90 }; }); s.light = null; s.run(1000);
+  s.run(1500, (k) => { s.light = { x0: 230 - 260 * k, x1: 245 - 260 * k, y0: -20, y1: 320, add: 90 }; }); s.light = null; s.run(1000);
+  ok('gaiša roka vai svītra pāri lapai nekas netiek nospiests', !s.actions.length, s.zones);
 }
 process.exit(bad ? 1 : 0);
