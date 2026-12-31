@@ -47,7 +47,7 @@ Zemāk ir 30.12. pārņemšanas pārbaudes ieraksts (P07–P11); skaitļi augš�
 | Grupēšana pa moduļiem | nav; punktus grupē pa testa versijām | moduļu dalījums ([plāns pa moduļiem](APROBACIJAS_PLANS.md)) |
 | Nepārbaudīto saraksts | daļēji: skaits katrai versijai | viens kopējs saraksts, filtrs pēc rezultāta |
 | Saite ar versiju | ir | – |
-| Komentāri | ir (līdz 4000 zīmēm); arī bez vērtējuma (labojums zarā `claude/project-thread-fyarxz`, vēl nav izvietots) | – |
+| Komentāri | ir (līdz 4000 zīmēm); arī bez vērtējuma (kopš 31.12.) | – |
 | Ekrānuzņēmumi | ir (6 vienā saglabāšanā, ar atzīmēšanu attēlā) | – |
 | Saite ar defektu | daļēji: versijas `bugs` saraksts | saite no konkrēta punkta |
 | Atkārtota pārbaude | ir rezultāts „Jāpārbauda atkārtoti”; redz agrāko versiju rezultātu | automātiska atzīmēšana, kad iespēja mainīta |

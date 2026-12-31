@@ -3663,6 +3663,10 @@
   ],
   [
    "2026-12-31",
+   "Aprobācijas panelis: komentārs saglabājas arī bez vērtējuma; testa vidē, CONTROL 1.6.1 izvietots"
+  ],
+  [
+   "2026-12-31",
    "Aprobācijas režīms (P16–P25) ir testa vidē; rezultātu saglabāšana pārbaudīta tiešsaistē ar pārbaudes versiju 0.0.0"
   ],
   [
@@ -8350,7 +8354,8 @@
   "2026-12-31T00:29:31Z#006cbb",
   "2026-12-31T00:32:16Z#0d8c50",
   "2026-12-31T00:46:59Z#14c70a",
-  "2026-12-31T01:02:36Z#ba509d"
+  "2026-12-31T01:02:36Z#ba509d",
+  "2026-12-31T01:02:36Z#3b31b7"
  ],
  "notes": [
   {

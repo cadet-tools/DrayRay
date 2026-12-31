@@ -1058,6 +1058,7 @@ Pašlaik nekas.
 - 2026-12-31: Studio: gatavie vingrinājumu un dueļu scenāriji der arī vadītāja nodarbībai (0.75.0 zarā, gaida atļauju testa videi)
 - 2026-12-31: 0.75.0 progresa līkne (04-05) uzbūvēta zarā un pārbaudīta ar imitāciju; gaida atļauju testa videi
 - 2026-12-31: Zaru konsolidācija (K-20) pabeigta: visa gatavā funkcionalitāte ir vienā versijā 0.74.0 testa vidē; pārbaudīts, ka apvienojot kods nav pazudis
+- 2026-12-31: Aprobācijas panelis: komentārs saglabājas arī bez vērtējuma; testa vidē, CONTROL 1.6.1 izvietots
 - 2026-12-31: Aprobācijas režīms (P16–P25) ir testa vidē; rezultātu saglabāšana pārbaudīta tiešsaistē ar pārbaudes versiju 0.0.0
 - 2026-12-30: P16–P25 precizējums: aprobācijas panelis atsevišķā logā un darbs ar diviem monitoriem; CONTROL 1.6.0 izvietots
 - 2026-12-30: Izveidota atsevišķa mākoņvide «DRYRAY» visiem jaunajiem darba pavedieniem (docs/SAKT_SEIT.md, 7. sadaļa); pārbaude tajā vēl jāveic

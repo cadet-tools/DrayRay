@@ -2,7 +2,7 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
-## Aprobācijas panelis, 31.12.2026. (uzbūvēts zarā, vēl nav izvietots; CONTROL 1.6.1)
+## Aprobācijas panelis, 31.12.2026. (testa vidē; CONTROL 1.6.1)
 
 - Komentārs pie soļa un iesākts problēmas ziņojums saglabājas pats arī bez vērtējuma, ir redzams citā ierīcē un CONTROL sadaļā „Tavi komentāri”. Soli tas neapstiprina.
 
