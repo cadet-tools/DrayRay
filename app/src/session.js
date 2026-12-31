@@ -417,8 +417,9 @@ export class Session {
       shooter.targetOwner = (index) => this.shooters.find((s) => s !== shooter && s.holds(index)) || null;
       for (const type of ['pointerdown', 'focus']) shooter.targetSelect.addEventListener(type, () => this._markTargets());
       shooter.sharesArea = () => this._sharesArea(shooter);
+      // Ja lapa vada visus (viens dalībnieks vai vingrinājums), der jebkura vadības lapa, ne tikai šī dalībnieka.
       shooter.controlAreas = (camera, participant) => this.control?.areas(camera, participant) || [];
-      shooter.controlSheets = (camera) => this.control?.sheets(camera, i + 1) || [];
+      shooter.controlSheets = (camera) => this.control?.sheets(camera, this.setup.controlShared?.() ? 0 : i + 1) || [];
       shooter.controlTarget = (sheet) => this.setup.controlTarget?.(sheet) || 'all';
       shooter.controlState = (sheet) => this.setup.controlState?.(sheet) || 'start';
       const mode = this.setup.windowModes?.[i];

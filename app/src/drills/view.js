@@ -202,6 +202,7 @@ export class DrillView {
   }
 
   get busy() { return !!this.run?.running; }
+  get canStart() { return !!this.run && !this.startBtn.disabled; }
 
   // Pēc valodas maiņas.
   refresh() {
