@@ -1,16 +1,16 @@
 # DRYRAY progress un plāns
 
-Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-31T13:30:23Z.
+Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-31T13:49:20Z.
 
 Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.81.0 (visi 31.12. labojumi un balss komandas; gaida tavu pārbaudi). Izvietošanā: nekas.
 
 ## Progress pēc prasību skaita
 
-- Uzbūvēts: 108/136 (79%), kods vai darbs ir gatavs
-- Automātiski pārbaudīts: 100/127 (79%), ar imitētu kameru
-- Testa vidē: 84/118 (71%), ir vai ir bijis testa vidē
-- Praktiski aprobēts: 9/125 (7%), Jānis, ar īstām ierīcēm
-- Publicēts: 32/124 (26%), programma izvietota publiskajā vidē
+- Uzbūvēts: 111/139 (80%), kods vai darbs ir gatavs
+- Automātiski pārbaudīts: 103/130 (79%), ar imitētu kameru
+- Testa vidē: 84/121 (69%), ir vai ir bijis testa vidē
+- Praktiski aprobēts: 9/128 (7%), Jānis, ar īstām ierīcēm
+- Publicēts: 32/127 (25%), programma izvietota publiskajā vidē
 
 Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. Tas nav darba stundu vai termiņa mērs.
 
@@ -65,7 +65,7 @@ Pašlaik nekas.
 
 ## Paralēlie darbi
 
-- W20 · 13 posmu plāna turpināšana · Izstrāde paralēli tavai aprobācijai · posms 09 · Claude · zars claude/project-thread-wquo68 · https://github.com/cadet-tools/DrayRay/pull/34 · versija 0.81.0 · sākts 2026-12-31 · pēdējā darbība 2026-12-31T09:47:53Z · Gaida Jāņa aprobāciju · 0.81.1 ir gatava zarā wquo68 un gaida tavu vārdu testa videi; testa vidē ir 0.81.0 · jāturpina no: docs/HANDOFF.md zarā wquo68, sadaļa „0.81.1: turpināt no šejienes”
+- W20 · 13 posmu plāna turpināšana · Izstrāde paralēli tavai aprobācijai · posms 09 · Claude · zars claude/project-thread-wquo68 · https://github.com/cadet-tools/DrayRay/pull/34 · versija 0.82.0 · sākts 2026-12-31 · pēdējā darbība 2026-12-31T13:49:20Z · Notiek automātiskās pārbaudes · 0.81.1 pārbauda GitHub (atkārtoti); 0.82.0 ar visiem jaunumiem iziet pilno pārbaudi, tad tā iet testa vidē ar tavu „jā” (31.12. 15:45) · jāturpina no: docs/HANDOFF.md zarā wquo68, sadaļa „0.82.0: turpināt no šejienes”
 - W19 · Zaru konsolidācija vienā testa versijā · Visa gatavā funkcionalitāte vienuviet · posms K · Claude · zars claude/project-thread-r9jpnf · https://github.com/cadet-tools/DrayRay/pull/34 · versija 0.74.0 · sākts 2026-12-31 · pēdējā darbība 2026-12-30T23:56:58Z · Testa vidē · Pabeigta; tālāk funkciju praktiskā aprobācija · jāturpina no: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-bpo023/docs/nodosana/ZARI.md
 - W18 · Integrētais aprobācijas režīms (P16–P25) · Aprobēt pa soļiem pašā testa vidē · posms K · Claude · zars claude/project-thread-fyarxz · 34 · versija 0.74.0 · sākts 2026-12-30 · pēdējā darbība 2026-12-30 · Gaida Jāņa aprobāciju · Nav · jāturpina no: docs/makets/aprobacijas-rezims/README.md: testa vidē; gaida īpašnieka praktisko pārbaudi (divi monitori, telefons)
 - W17 · Pārņemšanas pārbaude P14 un audits A01–A19 · Jebkurš autorizēts izstrādātājs var turpināt bez iepriekšējām sarunām · posms K · Claude · zars claude/project-thread-bpo023 · versija – · sākts 2026-12-30 · pēdējā darbība 2026-12-30 · Uzbūvēts · Pabeigts 30.12.; atlicis tikai tas, ka Jānis, ja var, atrod vecos materiālus · jāturpina no: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-bpo023/docs/nodosana/STATUSS.md
@@ -680,7 +680,9 @@ Pašlaik nekas.
 
 ## Tagad notiek
 
-- 0.81.0 ir testa vidē un gaida tavu pārbaudi.
+- 0.81.0 ir testa vidē.
+- 0.81.1: pirmajā pārbaudē atrasta un salabota viena kļūda, notiek atkārtota pārbaude.
+- 0.82.0 (balss, jauktie vingrinājumi, vadības lapas zīmējums) apvienota un tiek pārbaudīta; pēc tās to liek testa vidē.
 
 ## Nākamais
 
@@ -800,8 +802,10 @@ Pašlaik nekas.
 - 06-22 [Gaida Jāņa aprobāciju] Vadības lapas lodziņš: maināms izmērs, ko atceras, stūru kodi, zils uztveres laukums un pogu krāsas (sākt zaļa, apturēt sarkana, notīrīt dzeltena) · Claude · 0.81.0 · 2026-12-31 · Testa vidē kopš 0.81.0; pārbaudīts tikai ar imitāciju, gaida tavu pārbaudi · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
 - 06-23 [Gaida Jāņa aprobāciju] Rokturi starp dalībnieku logiem, kameru logiem un pie sānu paneļa: vienmēr redzami, ar līniju caur vidu · Claude · 0.81.0 · 2026-12-31 · Testa vidē kopš 0.81.0; pārbaudīts tikai ar imitāciju, gaida tavu pārbaudi · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
 - 06-24 [Gaida Jāņa aprobāciju] Vadības lapas uzraksti: lodziņā, kura lapa un ko tā vada, norāde par otru lapu; uz drukātās lapas liels „LAPA 2” vai „VISI”; sarkanā maska lodziņā pēc vadības lapas sliekšņa; starta atskaite 3, 2, 1 vienāda no lapas un ar pogu, arī precizitātes vingrinājumos · Claude · 0.81.0 · 2026-12-31 · Testa vidē kopš 0.81.0; pārbaudīts tikai ar imitāciju, gaida tavu pārbaudi · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
-- 06-25 [Gaida uz testa vidi] Vadības lapa der visos vingrinājumos (viens šāvējs vai vingrinājums: ar jebkuru numuru), pasaka iemeslu, ja sākt nevar; lodziņu velk līdz visām loga malām · Claude · 0.81.1 · 2026-12-31 · Zarā umzq6v (0.81.1), vēl nav testa vidē; pārbaudīts tikai ar imitāciju: 39 vingrinājumi ar trim vadības lapām · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
-- 06-26 [Gaida uz testa vidi] Vadības lapa iekrāsota arī lielajā kameras skatā; kodu cipari, „AUGŠA” un trāpījumu punkti pielāgojas lapas izmēram kadrā · Claude · 0.81.2 · 2026-12-31 · Zarā umzq6v (a0abbf8, 0.81.2), nav testa vidē; pārbaudīts tikai ar imitāciju · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- 06-25 [Gaida uz testa vidi] Vadības lapa der visos vingrinājumos (viens šāvējs vai vingrinājums: ar jebkuru numuru), pasaka iemeslu, ja sākt nevar; lodziņu velk līdz visām loga malām · Claude · 0.81.1 · 2026-12-31 · Apvienots zarā wquo68, vēl nav testa vidē; pārbaudīts tikai ar imitāciju · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- 06-26 [Gaida uz testa vidi] Vadības lapa iekrāsota arī lielajā kameras skatā; kodu cipari, „AUGŠA” un trāpījumu punkti pielāgojas lapas izmēram kadrā · Claude · 0.81.2 · 2026-12-31 · Apvienots zarā wquo68, vēl nav testa vidē; pārbaudīts tikai ar imitāciju · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- 06-27 [Gaida uz testa vidi] Pazudis mērķis: skats atiet un meklē citu lapu, par brīvu lapu jautā „Izmantot”; mērķa maiņa sērijas laikā ar slēdzi; „Netvert” pietuvina katru mērķi · Claude · 0.81.1 · 2026-12-31 · Zarā wquo68, vēl nav testa vidē; pārbaudīts tikai ar imitāciju · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- 06-28 [Gaida uz testa vidi] Lapas veida kods (piektais kods) un nākamais drukas numurs; no divām lapām ar vienu numuru programma ņem derīgo · Claude · 0.81.1 · 2026-12-31 · Zarā wquo68, vēl nav testa vidē; pārbaudīts tikai ar imitāciju · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 
 ## 07 · DRYRAY Studio
 
@@ -817,7 +821,7 @@ Pašlaik nekas.
 - 07-10 [Gaida Jāņa aprobāciju] Ceļvedis lietotājam, līdzīgs RouteMaster. Apstiprināts: divos soļos pēc lielo izmaiņu apvienošanas; vispirms sākuma ekrāns un «Pirmā iepazīšanās», pēc tavas pārbaudes pārējais. Ikona izvēlnē, sadaļas ceļvedis no sadaļas, kopējais progress, ritināšana telefonā, jaunumu atzīme · Claude · 0.74.0 · 2026-12-29 · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
 - 07-11 [Gaida Jāņa aprobāciju] Studio ST01–ST16, 1. solis: scenāriju bibliotēka, priekšskatījums, imports un eksports (zars claude/project-thread-pm6k14, docs/uzdevumi/07_studio.md) · Claude · 0.71.0 · 2026-12-29 · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
 - 07-12 [Plānots] Studio ST01–ST16 pārējie soļi: atvēršana nodarbībā, rezultātu sasaiste, profili, aprīkojums, Drive · Claude · 2026-12-29 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
-- 07-13 [Gaida uz testa vidi] Jaukts vingrinājums Studio: pats izvēlies, kurus vingrinājumus un mērķus likt kopā (piemēram, figūras un gredzenus); punkti katrai lapai un kopā · Claude · 0.82.0 · 2026-12-31 · Zarā heaw0a (0.82.0), vēl nav testa vidē; pārbaudīts tikai ar imitāciju; individuālajā vidē. Vadītāja nodarbībā vēl nevar. docs/uzdevumi/15_jauktie_vingrinajumi.md · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- 07-13 [Gaida uz testa vidi] Jaukts vingrinājums Studio: pats izvēlies, kurus vingrinājumus un mērķus likt kopā (piemēram, figūras un gredzenus); punkti katrai lapai un kopā · Claude · 0.82.0 · 2026-12-31 · Apvienots zarā wquo68, vēl nav testa vidē; pārbaudīts tikai ar imitāciju · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 
 ## 08 · Izaicinājumi un pamatkurss
 
@@ -879,6 +883,7 @@ Pašlaik nekas.
 - K-18 [Gaida Jāņa aprobāciju] DRYRAY CONTROL aprobācijā sadaļa «Piezīmes no Claude saziņas»: visas sarunā teiktās piezīmes ar stāvokli un atzīmēšanu · Claude · CONTROL 1.4.0 · 12-29 · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - K-19 [Testa vidē] Integrētais aprobācijas režīms testa vidē (P16–P25): slēdzis, ceļvedis pa soļiem, notikumu un kļūdu fiksēšana, komentāri, progress, sinhronizācija ar CONTROL, vēsture · Claude · 12-30 · 30.12.: testa vidē ar 0.74.0 (būve c578ef9). Panelis atsevišķā pārlūka logā, DRYRAY ekrānā tikai slēdzis. Jāpārbauda īpašniekam: divi monitori, telefons · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
 - K-20 [Testa vidē] Visu izstrādes zaru konsolidācija vienā testa versijā · Claude · 12-30 · Pabeigta 31.12.: viss gatavais ir 0.74.0 testa vidē. Ārpusē nepabeigtais darbs bez interneta (03-14) un divi atcelti vai aizstāti zari. Praktiski aprobē pašas funkcijas, nevis apvienošanu · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: neattiecas; Publicēts: neattiecas
+- K-21 [Gaida uz testa vidi] Balss: savi vārdi jebkurā valodā, mācīšana no treniņa vietas, skaņas stipruma josla, savā balsī ierakstītas komandas; uztver arī klusāk un no tālienes · Claude · 0.82.0 · 2026-12-31 · Zarā wquo68, vēl nav testa vidē; pārbaudīts tikai ar imitāciju; uztveršana mērīta ar cilvēku ierakstiem, ar tavu mikrofonu vēl nav · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 
 ## NA · Nākotnes priekšlikumi: izstrāde nav apstiprināta
 
@@ -1123,6 +1128,8 @@ Pašlaik nekas.
 
 ## Kas noticis
 
+- 2026-12-31: 0.82.0 apvienota zarā wquo68: 0.81.1, balss apmācība, jauktie vingrinājumi, vadības lapas iekrāsojums; notiek pilnā pārbaude
+- 2026-12-31: 0.81.1: GitHub pārbaudē 177 no 178 grupām; kļūda (ļoti zems mērķa attēls rezultātā) salabota, pārbaude atkārtojas
 - 2026-12-31: Jauktie vingrinājumi Studio uzbūvēti zarā heaw0a (0.82.0), nav testa vidē
 - 2026-12-31: 0.81.1 pabeigta zarā wquo68: visi 0.81.0 pārbaudē atrastie labojumi; pārbaudīts ar imitāciju, gaida tavu atļauju testa videi
 - 2026-12-31: 0.81.1 daļēji apvienota zarā wquo68 (nepabeigta, nav izvietota); viss saglabāts, turpināt no docs/HANDOFF.md

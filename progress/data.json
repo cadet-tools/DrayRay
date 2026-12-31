@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T13:30:23Z",
+ "updated": "2026-12-31T13:49:20Z",
  "versions": {
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
@@ -10,7 +10,9 @@
   "deploying": []
  },
  "now": [
-  "0.81.0 ir testa vidē un gaida tavu pārbaudi."
+  "0.81.0 ir testa vidē.",
+  "0.81.1: pirmajā pārbaudē atrasta un salabota viena kļūda, notiek atkārtota pārbaude.",
+  "0.82.0 (balss, jauktie vingrinājumi, vadības lapas zīmējums) apvienota un tiek pārbaudīta; pēc tās to liek testa vidē."
  ],
  "ask": [
   "Aprobē testa versiju 0.81.0 testa vidē ar slēdzi „Aprobācija”: 142 pārbaudes soļi. Jaunie ir AP-142 līdz AP-149; atkārto AP-54 un AP-139",
@@ -2104,7 +2106,7 @@
       ]
      ],
      "s": "built",
-     "n": "Zarā umzq6v (0.81.1), vēl nav testa vidē; pārbaudīts tikai ar imitāciju: 39 vingrinājumi ar trim vadības lapām"
+     "n": "Apvienots zarā wquo68, vēl nav testa vidē; pārbaudīts tikai ar imitāciju"
     },
     {
      "id": "06-26",
@@ -2125,8 +2127,50 @@
       ]
      ],
      "s": "built",
-     "n": "Zarā umzq6v (a0abbf8, 0.81.2), nav testa vidē; pārbaudīts tikai ar imitāciju",
+     "n": "Apvienots zarā wquo68, vēl nav testa vidē; pārbaudīts tikai ar imitāciju",
      "orig": "Vadības lapa iekrāsota arī lielajā kameras skatā; kodu cipari un „AUGŠA” pielāgojas lapas izmēram kadrā"
+    },
+    {
+     "id": "06-27",
+     "t": "Pazudis mērķis: skats atiet un meklē citu lapu, par brīvu lapu jautā „Izmantot”; mērķa maiņa sērijas laikā ar slēdzi; „Netvert” pietuvina katru mērķi",
+     "d": "2026-12-31",
+     "st": "queued",
+     "facts": {
+      "built": true,
+      "auto": true
+     },
+     "na": [],
+     "agent": "Claude",
+     "ver": "0.81.1",
+     "n": "Zarā wquo68, vēl nav testa vidē; pārbaudīts tikai ar imitāciju",
+     "history": [
+      [
+       "2026-12-31T13:49:20Z",
+       "queued"
+      ]
+     ],
+     "s": "built"
+    },
+    {
+     "id": "06-28",
+     "t": "Lapas veida kods (piektais kods) un nākamais drukas numurs; no divām lapām ar vienu numuru programma ņem derīgo",
+     "d": "2026-12-31",
+     "st": "queued",
+     "facts": {
+      "built": true,
+      "auto": true
+     },
+     "na": [],
+     "agent": "Claude",
+     "ver": "0.81.1",
+     "n": "Zarā wquo68, vēl nav testa vidē; pārbaudīts tikai ar imitāciju",
+     "history": [
+      [
+       "2026-12-31T13:49:20Z",
+       "queued"
+      ]
+     ],
+     "s": "built"
     }
    ],
    "link": "https://github.com/cadet-tools/drayray/blob/claude/project-thread-r9jpnf/docs/uzdevumi/06_trases.md"
@@ -2413,7 +2457,7 @@
      "na": [],
      "agent": "Claude",
      "ver": "0.82.0",
-     "n": "Zarā heaw0a (0.82.0), vēl nav testa vidē; pārbaudīts tikai ar imitāciju; individuālajā vidē. Vadītāja nodarbībā vēl nevar. docs/uzdevumi/15_jauktie_vingrinajumi.md",
+     "n": "Apvienots zarā wquo68, vēl nav testa vidē; pārbaudīts tikai ar imitāciju",
      "history": [
       [
        "2026-12-31T13:10:59Z",
@@ -3355,6 +3399,27 @@
       ]
      ],
      "s": "test"
+    },
+    {
+     "id": "K-21",
+     "t": "Balss: savi vārdi jebkurā valodā, mācīšana no treniņa vietas, skaņas stipruma josla, savā balsī ierakstītas komandas; uztver arī klusāk un no tālienes",
+     "d": "2026-12-31",
+     "st": "queued",
+     "facts": {
+      "built": true,
+      "auto": true
+     },
+     "na": [],
+     "agent": "Claude",
+     "ver": "0.82.0",
+     "n": "Zarā wquo68, vēl nav testa vidē; pārbaudīts tikai ar imitāciju; uztveršana mērīta ar cilvēku ierakstiem, ar tavu mikrofonu vēl nav",
+     "history": [
+      [
+       "2026-12-31T13:49:20Z",
+       "queued"
+      ]
+     ],
+     "s": "built"
     }
    ],
    "link": "https://github.com/cadet-tools/DrayRay/tree/claude/project-thread-bpo023/docs/nodosana"
@@ -3827,6 +3892,14 @@
   }
  ],
  "log": [
+  [
+   "2026-12-31",
+   "0.82.0 apvienota zarā wquo68: 0.81.1, balss apmācība, jauktie vingrinājumi, vadības lapas iekrāsojums; notiek pilnā pārbaude"
+  ],
+  [
+   "2026-12-31",
+   "0.81.1: GitHub pārbaudē 177 no 178 grupām; kļūda (ļoti zems mērķa attēls rezultātā) salabota, pārbaude atkārtojas"
+  ],
   [
    "2026-12-31",
    "Jauktie vingrinājumi Studio uzbūvēti zarā heaw0a (0.82.0), nav testa vidē"
@@ -4316,18 +4389,19 @@
    "agent": "Claude",
    "branch": "claude/project-thread-wquo68",
    "pr": "https://github.com/cadet-tools/DrayRay/pull/34",
-   "ver": "0.81.0",
+   "ver": "0.82.0",
    "started": "2026-12-31",
-   "last": "2026-12-31T09:47:53Z",
-   "status": "approval",
-   "blockers": "0.81.1 ir gatava zarā wquo68 un gaida tavu vārdu testa videi; testa vidē ir 0.81.0",
-   "resume": "docs/HANDOFF.md zarā wquo68, sadaļa „0.81.1: turpināt no šejienes”",
+   "last": "2026-12-31T13:49:20Z",
+   "status": "testing",
+   "blockers": "0.81.1 pārbauda GitHub (atkārtoti); 0.82.0 ar visiem jaunumiem iziet pilno pārbaudi, tad tā iet testa vidē ar tavu „jā” (31.12. 15:45)",
+   "resume": "docs/HANDOFF.md zarā wquo68, sadaļa „0.82.0: turpināt no šejienes”",
    "items": [
-    "04-05",
-    "08-01",
-    "08-02",
-    "09-03",
-    "K-10"
+    "06-25",
+    "06-26",
+    "06-27",
+    "06-28",
+    "07-13",
+    "K-21"
    ]
   },
   {
@@ -9165,7 +9239,8 @@
   "2026-12-31T12:55:06Z#fdca2d",
   "2026-12-31T13:10:59Z#db0e79",
   "2026-12-31T13:10:59Z#de4dd9",
-  "2026-12-31T13:30:23Z#ef9b3e"
+  "2026-12-31T13:30:23Z#ef9b3e",
+  "2026-12-31T13:49:20Z#60b5e6"
  ],
  "notes": [
   {
