@@ -9,6 +9,10 @@ const LANGS = ['lv', 'en'];
 const synth = () => window.speechSynthesis;
 const langOf = (v) => String(v.lang || '').slice(0, 2).toLowerCase();
 
+let lastSpoke = -Infinity;
+// Vai programma pati runā vai ir runājusi pēdējās ms.
+export const spokeWithin = (ms) => !!synth()?.speaking || performance.now() - lastSpoke < ms;
+
 let on = false, chosen = '', store = () => {};
 const views = [];
 
@@ -36,6 +40,8 @@ export function speak(command, volume = 1) {
     u.voice = voice;
     u.lang = voice.lang;
     u.volume = volume;
+    lastSpoke = performance.now();
+    u.onend = u.onerror = () => { lastSpoke = performance.now(); };
     synth().speak(u);
     return true;
   } catch (_) { return false; }

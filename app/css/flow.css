@@ -1709,10 +1709,14 @@ dialog.lesson-zoom[open]{box-sizing:border-box;position:fixed;inset:0;margin:0;w
 .voice-more{display:grid;gap:var(--space-2);width:100%}
 .voice-more.hidden{display:none}
 .voice-set .hint.warn{color:var(--warn)}
+.voice-listen{display:grid;gap:var(--space-2);width:100%}
+.voice-listen .hidden{display:none}
+.listen-say{margin:0;font-size:1.35rem;font-weight:700;color:var(--go)}
 @media(min-width:760px){
   .settings-page .voice-set{align-items:start}
   .settings-page .voice-set>button{grid-row:1}
   .settings-page .voice-set>.voice-more{grid-column:2;grid-row:2 / span 2}
+  .settings-page .voice-set>.voice-listen{grid-column:1 / -1}
 }
 
 /* ---------- PDF pārskats (flow/report.js): redzams tikai drukā ---------- */

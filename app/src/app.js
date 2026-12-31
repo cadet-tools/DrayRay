@@ -17,6 +17,7 @@ import { drill as drillById } from './drills/catalog.js';
 import { showSafety } from './flow/safety.js';
 import { SoloView } from './flow/solo.js';
 import { sheetsFor } from './targets/fits.js';
+import { initListening } from './listen/mic.js';
 import { watchSheets } from './targets/sheetWatch.js';
 import { watchGroup } from './flow/groupLive.js';
 import { initFeed } from './flow/feed.js';
@@ -604,6 +605,26 @@ function controlAction(zone, sheet = 0) {
   s.startAll();
 }
 
+// Balsī teiktas komandas (listen/mic.js): „Uguni!” sāk vai turpina, „Stop!” aptur; tie paši priekšnoteikumi kā pogām.
+function voiceCommand(word) {
+  const s = session, drillRun = drillView.run;
+  if (!s?.shooters.length) return false;
+  if (word === 'stop') {
+    if (drillRun) { if (!drillView.busy) return false; drillRun.stop(); return true; }
+    if (!s.shooters.some((sh) => sh.isCountdown || (sh.isActive && !sh.halted))) return false; // apturētu sēriju nepabeidz
+    if (s.setup.solo) el('trainStop').click(); else s.stopAll();
+    return true;
+  }
+  if (dialogOpen()) return false;
+  if (drillRun) return !drillView.busy && !!drillView.start();
+  if (s.shooters.some((sh) => sh.isLive || sh.isCountdown)) return false;
+  if (s.shooters.some((sh) => sh.isPaused)) { s.togglePauseAll(); return s.shooters.some((sh) => sh.isLive); }
+  if (s.setup.solo && !el('soloSafe').checked) { toast('control.notReady', 'warn'); return false; }
+  if (s.shooters.every((sh) => sh.isDone)) s.shooters.forEach((sh) => sh.restart());
+  s.startAll();
+  return s.isBusy;
+}
+
 // Lapa, kas darbina tikai vienu dalībnieku: pārējo sērijas neaiztiek.
 function controlOne(shooter, zone, n) {
   if (!shooter) return;
@@ -845,6 +866,7 @@ initLang();
 initShell(go);
 initTour(go);
 initGuideButton();
+initListening({ saved: panel.saved.ui, save: (key, value) => panel._saveUi(key, value), click: () => audio.click(), command: voiceCommand, isActive: () => !!session });
 // Lapas, kuru saturu veido skripts, pārzīmē, mainot valodu vai piekļuves stāvokli.
 const redraw = () => {
   if (screen === 'info') renderPage(currentRoute());

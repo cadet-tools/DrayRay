@@ -178,6 +178,7 @@ Poga **Iestatījumi** treniņa ekrāna augšā:
 - **Kamera:** kameras izvēle, auto kalibrācija un ekspozīcija. Auto kalibrāciju palaid pēc kameras novietošanas; tās laikā nelieto lāzeru un nestāvi priekšā mērķim.
 - **Skaņa:** skaļums.
 - **Balss komandas** ieslēdz sadaļā **Iestatījumi** vai treniņa iestatījumu cilnē **Skaņa** (sākumā izslēgtas). Programma saka „Sagatavoties”, „Stop”, „Pauze”, „Uguni” (sākot un turpinot) un „Šaušana pabeigta”; startu vienmēr dod pīkstiens. Izmanto ierīces balsi; ja latviešu balss nav, skan tikai signāli, vai arī sarakstā izvēlies citu balsi un pārbaudi ar **Noklausīties**.
+- **Klausīšanās:** programma dzird, kad tu saki „Uguni!” (sāk vai turpina apturētu sēriju) un „Stop!” (aptur). Tās pašas pogas un nosacījumi darbojas kā līdz šim. Tajā pašā vietā spied **Iemācīt „Uguni!” un „Stop!”** un katru vārdu trīs reizes pasaki priekšā, vislabāk treniņa vietā un ar to pašu mikrofonu; tad **Izmēģināt**. Mikrofons ir ieslēgts tikai atvērtā treniņā. Ļoti skaļā vidē programma vārdu var nesadzirdēt, tāpēc apturēšanai vienmēr der arī poga.
 - **Papildu:** uztveršanas sliekšņi. Maini tikai tad, ja šāvieni netiek ieskaitīti vai parādās viltus šāvieni.
 
 Izvēles saglabājas šajā pārlūkā. **Atjaunot kameras noklusējumu** atceļ kameras un papildu izmaiņas.

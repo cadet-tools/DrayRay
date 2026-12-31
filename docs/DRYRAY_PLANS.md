@@ -271,6 +271,8 @@ Jāņa prasības vienuviet, lai nekas nepazūd. Agrākās pamatprasības (zīmol
 
 **31.12.2026. · Vadības lapas pogas (B-11).** „pārbaudīt kapēc vadības lapu loti slikti uztver tieši lazera trapijumu pa lapas pogām man vairākas reizes jāspīdina lai paņemtu start stop” (0.77.0, īsts lāzers). **Zarā** `claude/project-thread-umzq6v` (0.77.1): cēloņi atkārtoti imitācijā un novērsti; ar īstu lāzeru nav pārbaudīts. Jāder gan īsam uzplaiksnījumam, gan lāzeram, kas deg, kamēr tur.
 
+**31.12.2026. · Balss komandas (K-10).** „Uguni! tad nostrādā start / Stop! tad nostrādā stop / kad saka atkal uguni! pēc nepabeigtas sērijas tad nostrādā turpināt / sobrīdējo loģiku nemaini kā pogas jau darbojas”; „atstāj runāšanu kad spiež pogas ar šo pašu loģiku”. **Zarā** `claude/project-thread-wquo68` (0.80.0): programma klausās un arī pati saka „Uguni!” un „Stop!”; atpazīšana ierīcē, pārbaudīta tikai ar mākslīgu balsi.
+
 **31.12.2026. · Rokturi starp logiem.** „uzlabo rokturi tam jābūt redzmākam un ar līniju vertikāli caur roktura vidu tagad viņu vispār nevar saskatīt”. **Zarā** `claude/project-thread-umzq6v` (0.77.1): visi izmēra rokturi vienādi un vienmēr redzami.
 
 **31.12.2026. · Vadības lapas lodziņš.** Lodziņš sākumā divreiz lielāks, ar rokturiem izmēra maiņai, izmēru atceras; stūru kodi (pēc kopējā slēdža) un zils laukums kā mērķiem; poga zaļa, kad var sākt, sarkana, kad var apturēt, notīrīt dzeltens: „vajag lai viss ir skaidrs nevis rāda pliku lapu bez zonām”. **Zarā** `claude/project-thread-umzq6v` (0.77.1).
