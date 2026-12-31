@@ -283,7 +283,7 @@ Jāņa prasības vienuviet, lai nekas nepazūd. Agrākās pamatprasības (zīmol
 
 **31.12.2026. · Sarkanā maska vadības lapai.** „viņai arī vajag to masku lai saprastu kas notiek”. **Testa vidē** ar 0.81.0 (0.80.1, `umzq6v`): maska lodziņā pēc vadības lapas sliekšņa.
 
-**31.12.2026. · Rokas aizsardzība vadības lapai (B-13).** „rokas aizsardzība nedarbojas tapēc nav jēga lai darbojas ka mērķim viss uztvērējs”, pēc tam: „tad atstāj bet fiksē ka nedarbojas līdz galam veiksim testus vairāk”. Spēkā ir pēdējais: uztveršana paliek kā 0.81.0, defekts atvērts, gaida testus.
+**31.12.2026. · Rokas aizsardzība vadības lapai (B-13).** „rokas aizsardzība nedarbojas tapēc nav jēga lai darbojas ka mērķim viss uztvērējs”, pēc tam: „tad atstāj bet fiksē ka nedarbojas līdz galam veiksim testus vairāk”. Spēkā ir pēdējais: uztveršana paliek kā 0.81.0, defekts atvērts, gaida testus. Precizējums: „roka nospiež pogas”.
 
 **31.12.2026. · Starta atskaite no vadības lapas.** „kontroles lapai arī jābūt ar starta atskaiti ka spiežot pogu”. **Testa vidē** ar 0.81.0 (0.80.1, `umzq6v`). Izmērīts 0.77.0: sērijās lapa un poga deva vienādu atskaiti, bet pieci precizitātes vingrinājumi sākās uzreiz abos gadījumos; tagad arī tiem ir 3, 2, 1. Nejaušā signāla vingrinājumi nemainīti.
 
