@@ -24,9 +24,10 @@ const settings = {
 // Skats: A4 lapa kadrā (x, y, platums w pikseļos apstrādes kadrā). dot un light ir lapas milimetros.
 class Scene {
   constructor({ w = 100, x = 180, y = 60, seed = 1, own = settings } = {}) {
-    Object.assign(this, { w, x, y, rnd: random(seed), now: 1000, actions: [], dot: null, light: null, lost: [], shown: true });
+    Object.assign(this, { w, x, y, rnd: random(seed), now: 1000, actions: [], hits: [], dot: null, light: null, lost: [], shown: true });
     this.camera = { ready: true, processCanvas: { width: W, height: H }, exposureGain: 1, markers: [], frameData: null };
-    this.watch = new ControlWatch(() => own, { onAction: (zone) => this.actions.push([zone, Math.round(this.now)]) });
+    this.watch = new ControlWatch(() => own, {
+      onAction: (zone) => { this.hits.push(zone); this.actions.push([zone, Math.round(this.now)]); }, onFirst: (zone) => this.hits.push(zone) });
   }
 
   pixel(mx, my) {
@@ -83,7 +84,9 @@ class Scene {
     return this;
   }
   pulse(x, y, ms = 90) { this.dot = { x, y }; this.run(ms); this.dot = null; return this.run(400); }
-  get zones() { return this.actions.map((a) => a[0]); }
+  // zones: katrs uztvertais trāpījums pogā; done: izpildītās darbības (otrais trāpījums tajā pašā pogā).
+  get zones() { return this.hits; }
+  get done() { return this.actions.map((a) => a[0]); }
 }
 const START = [62, 150], CLEAR = [148, 150];
 const same = (a, ...b) => JSON.stringify(a) === JSON.stringify(b);
@@ -139,30 +142,64 @@ for (const w of [60, 100, 150]) {
   s.pulse(...START);
   ok('pēc atlaišanas nākamais šāviens der', same(s.zones, 'start-stop', 'start-stop'), s.zones);
 }
+// ---------- Divi trāpījumi tajā pašā pogā ----------
 {
   const s = new Scene().run(1500);
-  s.pulse(...START); s.pulse(...START); s.run(2600); s.pulse(...CLEAR);
-  ok('tūlītējs atkārtojums neskaitās, pēc pauzes skaitās', same(s.zones, 'start-stop', 'clear'), s.zones);
+  s.pulse(...START);
+  ok('viens uzplaiksnījums neko neizpilda, bet gaida otro', !s.done.length && s.watch.sheets(s.camera, 0, s.now)[0].again?.zone === 'start-stop', s.done);
+  s.pulse(...START);
+  ok('otrs uzplaiksnījums izpilda', same(s.done, 'start-stop') && !s.watch.sheets(s.camera, 0, s.now)[0].again, s.done);
+  s.pulse(...START); s.pulse(...START);
+  ok('pauzē pēc darbības trāpījumi neskaitās', same(s.zones, 'start-stop', 'start-stop'), s.zones);
+  s.run(2600); s.pulse(...CLEAR); s.pulse(...CLEAR);
+  ok('pēc pauzes atkal der divi trāpījumi', same(s.done, 'start-stop', 'clear'), s.done);
+}
+for (const gap of [250, 600, 1500, 2700]) {
+  let n = 0;
+  for (let i = 0; i < 10; i++) {
+    const s = new Scene({ seed: i + 1, w: [60, 100, 150][i % 3], x: 160, y: 20 }).run(1500);
+    for (let k = 0; k < 2; k++) { s.dot = { x: 35 + 6 * i + 4 * k, y: 90 + 13 * i }; s.run(90); s.dot = null; s.run(k ? 300 : gap); }
+    if (same(s.done, 'start-stop')) n++;
+  }
+  ok(`divi īsi uzplaiksnījumi ar ${gap} ms starpu: 10 no 10`, n === 10, n);
+}
+for (const hold of [600, 1500, 2500]) {
+  const s = new Scene().run(1500);
+  for (let k = 0; k < 2; k++) { s.dot = { x: START[0], y: START[1] }; s.run(hold); ok(`turēts ${hold} ms, ${k + 1}. reize: ${k ? 'izpilda' : 'vēl neizpilda'}`, s.done.length === k, s.done); s.dot = null; s.run(500); }
+}
+{
+  const s = new Scene().run(1500), go = (a, b, ms) => s.run(ms, (k) => { s.dot = { x: a + (b - a) * k, y: 150 }; });
+  go(-20, 60, 300); s.run(400); go(60, -20, 250); s.run(300); go(-20, 60, 300); s.run(400);
+  ok('lāzers nemitīgi deg: aizved prom un atgriez', same(s.done, 'start-stop'), s.done);
+}
+{
+  const s = new Scene().run(1500);
+  s.pulse(...START); s.run(3200); s.pulse(...START);
+  ok('ja starp trāpījumiem par ilgu, skaita no jauna', !s.done.length, s.done);
+  s.pulse(...CLEAR);
+  ok('viens trāpījums katrā pogā neko neizpilda', !s.done.length, s.done);
+  s.pulse(...CLEAR);
+  ok('divi pēc kārtas tajā pašā pogā izpilda', same(s.done, 'clear'), s.done);
 }
 {
   const s = new Scene().run(1500);
   s.pulse(105, 150); s.pulse(105, 20); s.pulse(105, 280); s.pulse(-30, 150);
-  ok('starp pogām, virs, zem un blakus lapai nekas nenotiek', !s.actions.length, s.zones);
+  ok('starp pogām, virs, zem un blakus lapai nekas nenotiek', !s.hits.length, s.zones);
 }
 {
   const s = new Scene().run(1500);
   s.shown = false; s.run(1000); s.pulse(...START); s.shown = true; s.run(1500);
-  ok('lapa noņemta: vecajā vietā nekas netiek nospiests', !s.actions.length, s.zones);
+  ok('lapa noņemta: vecajā vietā nekas netiek nospiests', !s.hits.length, s.zones);
   s.pulse(...START);
   ok('lapa atkal redzama: šāviens der', same(s.zones, 'start-stop'), s.zones);
   s.run(3000); s.run(600, () => { s.x += 4; s.y += 1; }); s.run(1000);
-  ok('lapu pārvietojot nekas netiek nospiests', s.actions.length === 1, s.zones);
+  ok('lapu pārvietojot nekas netiek nospiests', s.hits.length === 1, s.zones);
 }
 {
   const s = new Scene().run(1500);
   s.run(1200, (k) => { s.light = { x0: 220 - 300 * k, x1: 300 - 300 * k, y0: 90, y1: 320, add: -80 }; s.lost = k > 0.2 && k < 0.8 ? [180, 190] : []; });
   s.light = null; s.lost = []; s.run(1500);
-  ok('roka pāri lapai nekas netiek nospiests', !s.actions.length, s.zones);
+  ok('roka pāri lapai nekas netiek nospiests', !s.hits.length, s.zones);
 }
 {
   const own = { ...settings, ...CAMERA_PROFILES.ir.overrides, cameraProfile: 'ir', irMinPeak: 225, irConfirmFrames: 2, irConfirmRadius: 0.06, irConfirmGapMs: 130 };
@@ -193,6 +230,6 @@ for (const w of [60, 100, 150]) {
   const s = new Scene(); s.level = 0.45; s.run(1500);
   s.run(1500, (k) => { s.light = { x0: 230 - 260 * k, x1: 330 - 260 * k, y0: 100, y1: 320, add: 90 }; }); s.light = null; s.run(1000);
   s.run(1500, (k) => { s.light = { x0: 230 - 260 * k, x1: 245 - 260 * k, y0: -20, y1: 320, add: 90 }; }); s.light = null; s.run(1000);
-  ok('gaiša roka vai svītra pāri lapai nekas netiek nospiests', !s.actions.length, s.zones);
+  ok('gaiša roka vai svītra pāri lapai nekas netiek nospiests', !s.hits.length, s.zones);
 }
 process.exit(bad ? 1 : 0);
