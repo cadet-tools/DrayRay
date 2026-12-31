@@ -76,6 +76,9 @@ a.hex::after{inset:var(--w);z-index:-1;background:var(--fill)}
 button.ex-card{--cut:10px;--edge:var(--line)}
 button.ex-card:disabled{color:var(--muted)}
 div.ex-card{background:var(--surface);border:1px solid var(--line)}
+.ex-card .ex-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;width:100%}
+.ex-card .ex-sheet{width:64px;height:72px;object-fit:cover;border:1px solid var(--line);border-radius:4px}
+.ex-card .ex-needs{margin-top:auto;padding-top:4px;color:var(--ink);font-size:14px;font-weight:400}
 .ex-card .ex-icon .ic{width:30px;height:30px}
 .ex-card .wip{position:absolute;top:12px;right:12px}
 .ex-card b{font:500 20px/1.25 var(--display)}
@@ -456,6 +459,9 @@ html.phone #app[data-view=group] .statusbar--app{font-size:13px;flex-wrap:nowrap
 
 /* Rezultātā iekrāsots viss gredzens, kurā trāpīts. */
 .dt-zone{fill:none;stroke:#1f9bff;stroke-opacity:.42}
+.dt-tint{fill:none;stroke:none}
+/* Tāds pats lapas iekrāsojums kā kameras attēlā. */
+.tinted .dt-tint{fill:rgba(40,130,255,.22);stroke:var(--sh,#36c5e8);stroke-width:8}
 .dt-mark{fill:#ffc400;fill-opacity:.62;stroke:#ffc400;stroke-width:8;stroke-linejoin:round}
 .dt-mark.done{fill:#35c486;stroke:#35c486}
 .dt-zone.full{stroke:none;fill:#1f9bff;fill-opacity:.42}

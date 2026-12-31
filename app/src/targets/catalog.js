@@ -74,6 +74,8 @@ const qualification = () => svgPoly(QUAL, '#a9a9a9', line('#222222', 1))
 const AGGRESSOR = [[58, 128], [112, 124], [122, 150], [116, 244], [30, 244], [32, 170], [42, 140]];
 const ARM = [[46, 168], [92, 188], [148, 162], [156, 178], [96, 214], [40, 196]];
 const VICTIM = [[108, 140], [150, 140], [170, 152], [178, 176], [174, 244], [96, 244], [92, 176], [96, 152]];
+// Redzamā uzbrucēja daļa bez ķīlnieka: iekrāsojumam. Sakrīt ar vietām, par ko ir punkti.
+const ATTACKER = [[42, 140], [32, 170], [30, 244], [96, 244], [94.2, 213.4], [96, 214], [156, 178], [148, 162], [92.7, 187.7], [92, 176], [96, 152], [108, 140], [118.2, 140], [113.3, 127.5], [110.8, 124.1], [58, 128]];
 const hostage = (t) => svgPoly(AGGRESSOR, '#666666', line('#2a2a2a'))
   + svgCircle(80, 97, 27, '#666666', line('#2a2a2a')) + svgCircle(80, 97, 13, '#4c4c4c') + svgCircle(68, 160, 17, '#4c4c4c')
   + svgPoly(VICTIM, '#bcbcbc', line('#2a2a2a')) + svgCircle(132, 111, 25, '#bcbcbc', line('#2a2a2a'))
@@ -148,6 +150,7 @@ export const SHEETS = [
   { id: 'qualification', scoring: 'zones', name: text('Kvalifikācijas siluets', 'Qualification silhouette'), about: text('Galvas un vidus lodziņš ieskaites vingrinājumiem.', 'Head box and centre box for test drills.'), art: qualification,
     zones: [rect('head', 87, 64, 36, 32, { score: 5, label: '5' }), rect('centre', 82, 142, 46, 74, { score: 5, label: '5' }), poly('body', QUAL, { score: 2, label: '2' })] },
   { id: 'hostage', scoring: 'zones', name: text('Ķīlnieks', 'Hostage'), about: text('Trāpi tikai tumšajā figūrā; gaišā ir aizliegta.', 'Hit only the dark figure; the light one is off limits.'), art: hostage,
+    aim: [circle('head', 80, 97, 27), poly('body', ATTACKER)],
     zones: [poly('arm', ARM, { score: 1, label: '1' }), circle('hostage-head', 132, 111, 25, { score: 0, noShoot: true }), poly('hostage-body', VICTIM, { score: 0, noShoot: true }),
       circle('head-centre', 80, 97, 13, { score: 5, label: '5' }), circle('head', 80, 97, 27, { score: 3, label: '3' }), circle('shoulder', 68, 160, 17, { score: 5, label: '5' }), poly('body', AGGRESSOR, { score: 2, label: '2' })] },
   { id: 'dots', scoring: 'zones', name: text('Desmit apļi', 'Ten dots'), about: text('Numurēti apļi sērijām pa vienam.', 'Numbered dots for one-by-one series.'), art: dots,

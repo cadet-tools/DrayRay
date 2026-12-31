@@ -37,6 +37,7 @@ export function marksFor(run, player, targetOf = (n) => n) {
   }
   if (phase !== 'go' || player.result?.done) return NONE;
   if (plan.shoot) return plan.shoot.flatMap((n) => spots(drill, n, targetOf));
+  if (drill.rule === 'kilnieks') return sheetById(drill.sheet).aim;
   // „Atrodi un trāpi” neko neiekrāso: meklēšana ir pats uzdevums.
   const item = plan.order?.[drill.rule === 'vieta' ? 0 : player.result?.progress || 0];
   return item === undefined ? NONE : spots(drill, item, targetOf);

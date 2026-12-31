@@ -1,5 +1,6 @@
 // Individuālais treniņš: starts (maketis 10), treniņš (11), rezultāts (12).
 // Uztveršanu un punktus dara Session/Shooter; šeit tikai rāda to datus.
+import { sheetNeed } from '../targets/fits.js';
 import { TARGET_CONFIG } from '../config.js';
 import { el } from '../dom.js';
 import { num, put, putRaw, t } from '../i18n.js';
@@ -83,7 +84,7 @@ export class SoloView {
     const found = shooter.targetsFound;
     const start = el('soloStart');
     start.disabled = !safe || !found || running;
-    put(start, !safe ? 'solo.needSafety' : shooter.wrongSheet ? 'sheet.need' : !found ? 'solo.needTarget' : 'one.start');
+    put(start, !safe ? 'solo.needSafety' : shooter.wrongSheet ? sheetNeed(shooter.wrongSheet) : !found ? 'solo.needTarget' : 'one.start');
     el('soloTest').disabled = !found;
     el('soloTogether').querySelectorAll('button').forEach((b) => { b.disabled = !safe || running; });
     put(el('soloTest'), state === 'armed' ? 'win.testOff' : 'solo.test');

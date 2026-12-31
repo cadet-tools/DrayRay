@@ -71,3 +71,10 @@ Ieraksta `steps[]` un versijas `approvals[].checks`, kad versija ir testa vidē 
 - **Kam jānotiek:** pirmajos divos punktos katrs spiediens nostrādā vienu reizi (sākt un apturēt pamīšus), trešajā nekas netiek nospiests, ceturtajā rezultāts notīrās. Ja kāds spiediens pazūd, komentārā raksti, vai lodziņā tobrīd bija sarkana maska.
 - **EN do:** put the control sheet in camera view. 1) Flash the START panel five times, 3 s apart. 2) Five times switch the laser on next to the sheet, move it onto the same panel and hold briefly. 3) Walk past the sheet and wave a hand without the laser. 4) Press CLEAR once while no series is running.
 - **EN expect:** in 1 and 2 every press works once (start and stop in turn), in 3 nothing is pressed, in 4 the result clears. If a press is lost, note whether the box showed the red mask.
+
+## Aprobācijas solis mērķiem (0.81.0, zars `phb69s`)
+
+Ieraksta CONTROL, kad versija ir testa vidē (vajag drukātas lapas un kameru).
+
+- **Ko darīt:** 1) atver vingrinājumu sarakstu un salīdzini lapu attēlus. 2) „Atmiņa” ar lapu „Figūras un cipari”, skatos „Kamera” un „Grafiskais”. 3) „Ķīlnieks” ar savu lapu. 4) Noliec kamerai priekšā divas dažādas lapas, abas ar numuru 1, tad vienu noņem.
+- **Kam jānotiek:** 1) katram vingrinājumam redzama tā lapa. 2) Visa lapa zilgani iekrāsota, trīs figūras dzeltenas līdz signālam. 3) Pēc signāla dzeltens ir tikai uzbrucējs. 4) Paziņojums par vienādo numuru, „Sākt” nav pieejams; pēc noņemšanas ir.
