@@ -36,6 +36,8 @@ export function sheetHtml(sheet, n, lang, assets, preview = false) {
     + sheet.art(pick)
     + `<image href="${assets}/dryray-logo-print.svg" x="58" y="17" width="94" height="19.8"/>`
     + label('sh-title', 45, 4.4, ctl ? `DRYRAY — ${pick(sheet.name).toUpperCase()}${n ? ` ${n}` : ''}` : t('print.sheet', { n }))
+    // Liels uzraksts, ko redz no attāluma. Dalībnieku neraksta: to Studio var nomainīt.
+    + (ctl ? label('sh-big', 64, 17, n ? pick({ lv: `LAPA ${n}`, en: `SHEET ${n}` }) : pick({ lv: 'VISI', en: 'ALL' })) : '')
     + label('sh-name', ctl ? 259 : 262, 8, pick(sheet.name).toUpperCase())
     + (ctl ? label('sh-ids', 268, 3, t('print.controlHint'), '#222') : '')
     + label('sh-ids', 278, 2.6, idText, '#444')

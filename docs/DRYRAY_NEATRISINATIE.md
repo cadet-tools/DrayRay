@@ -237,6 +237,8 @@ Atrastas ar imitētu kameru. Sīkāk [auditā](DRYRAY_AUDIT.md), labo [posmā 11
 | K6 | Krāsu filtrs neietekmē galveno detektoru | Ar izvēli „Sarkans” ieskaita arī zaļu punktu |
 | K17 | Lāzers mērķī pauzes laikā vai pirms sērijas tiek iemācīts kā fona troksnis (atrasts 0.19.0 pārbaudē, bija arī 0.18.0) | Pēc „Turpināt” dažas sekundes var neieskaitīt šāvienus uz gaišā papīra |
 
+**K17: aizsardzību saglabā (īpašnieks 31.12.2026.).** Piesardzība pēc kustības vai gaismas maiņas ir ieviesta ar nolūku, „lai nebūtu viltus šāvienu un maska rāda kur nevar trāpīt”. 11. posmā to nenoņem un sliekšņa griestus bez viņa vārda neliek; vērtē tikai gadījumu, kad par troksni iemācās pašu lāzeru.
+
 K1 atkārtojās arī 0.15.0 ekrānuzņēmumu gatavošanā: divi mērķi, katrs ap 30% no kadra platuma, un neviens no pieciem imitētajiem šāvieniem netika ieskaitīts. Tas pats skats ar nedaudz mazākiem mērķiem strādā. Publiskajā demonstrācijā K1 un K2 apiet ar maigāku imitēto attēlu un imitētu ekspozīcijas vadību; programmā tie nav laboti.
 
 Lai saskarne nemaldinātu, K5 un K6 izvēles ir cilnē „Papildu” ar piezīmi, ka tās neietekmē galveno detektoru. Kad kļūdas izlabos, piezīme (`set.backupHint`) jānoņem.

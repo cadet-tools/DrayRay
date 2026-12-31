@@ -125,6 +125,9 @@ const G = {
     await phase('^Gatavs');
     await p.waitForTimeout(1500);
     ok('vadības lapa redzama dalībnieka loga lodziņā', await p.isVisible('.shooter .control-inset'));
+    const caption = () => p.$eval('.shooter .control-inset b', (e) => e.textContent);
+    ok('lodziņā rakstīts, kura lapa un ko tā vada', await caption() === 'Universālā · Visi', await caption());
+    ok('otras lapas nav, un norādes nav', !(await p.isVisible('.shooter .control-inset small')));
     const at = () => p.$eval('.shooter .control-inset', (e) => ({ x: e.offsetLeft, y: e.offsetTop }));
     const from = await at(), box = await (await p.$('.shooter .control-inset')).boundingBox();
     await p.mouse.move(box.x + box.width / 2, box.y + box.height / 2); await p.mouse.down();
@@ -156,6 +159,21 @@ const G = {
     const off = await has(CODES);
     ok('stūru kodus lodziņā slēdz kopējais slēdzis', codes > 100 && off < codes / 4, `${codes} -> ${off}`);
     await p.evaluate(() => document.querySelector('#guidesBtn').click());
+    // Sarkanā maska: tumšākā skatā tās nav, pārgaismotā (lampa uz lapas) ir.
+    const reddish = () => p.$eval('.shooter .control-inset canvas', (c) => {
+      const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+      let n = 0;
+      for (let i = 0; i < d.length; i += 4) if (d[i] - d[i + 1] > 35 && d[i] - d[i + 2] > 10 && Math.abs(d[i + 1] - d[i + 2]) < 60) n++;
+      return n / (d.length / 4);
+    });
+    const calm = await reddish();
+    await p.evaluate(() => { const a = window.__sim.mm(1, 25, 75), z = window.__sim.mm(1, 185, 230); window.__sim.lamp = { x: a.x, y: a.y, w: z.x - a.x, h: z.y - a.y }; });
+    await p.waitForTimeout(1200);
+    const lit = await reddish();
+    await p.screenshot({ path: `${__dirname}/shots/vadibas-maska.png` });
+    ok('pārgaismota lapa lodziņā kļūst sarkana', lit > calm * 2 && lit > 0.2, `${calm} -> ${lit}`);
+    await p.evaluate(() => { window.__sim.lamp = null; });
+    await p.waitForTimeout(3500);
     const press = (mx, my) => p.evaluate(([x, y]) => window.__sim.shot(1, x, y, 200), [mx, my]);
     await press(62, 150);
     await phase('Šauj');
@@ -211,10 +229,23 @@ const G = {
     await q.waitForTimeout(1500);
     const shown = await q.$$eval('.shooter', (all) => all.map((e) => e.querySelector('.control-inset:not(.hidden)') !== null));
     ok('2. dalībnieka lapas lodziņš tikai viņa logā', !shown[0] && shown[1], shown);
+    ok('2. lapas uzraksts nosauc dalībnieku', await q.$eval('.shooter:nth-child(2) .control-inset b', (e) => e.textContent) === 'Lapa 2 · Dalībnieks 2');
     await q.evaluate(() => window.__sim.shot(2, 62, 150, 200));
     await q.waitForFunction(() => document.querySelectorAll('.shooter .phase')[1].textContent.startsWith('Šauj'), null, { timeout: 15000 });
     ok('2. dalībnieka lapa sāk tikai viņa sēriju', (await phases())[0].startsWith('Gatavs'), await phases());
     noErrors(q);
+
+    const r = await page(b);
+    await r.goto(url('#/iestatijumi')); await L.enter(r);
+    await r.waitForFunction(() => window.cv && window.cv.Mat, null, { timeout: 40000 });
+    await r.evaluate(([x, y, z]) => window.__sim.load([x, y, z], [{ x: 40, y: 80, w: 320 }, { x: 420, y: 80, w: 320 }, { x: 860, y: 120, w: 320 }]), [L.sheets[1], control, own]);
+    await r.evaluate(() => document.querySelector('#shooterChooser [data-n="2"]').click());
+    await L.start(r);
+    await r.waitForSelector('.shooter:nth-child(2) .control-inset small:not(:empty)', { timeout: 20000 });
+    const both = await r.$$eval('.shooter:nth-child(2) .control-inset :is(b,small)', (e) => e.map((x) => x.textContent));
+    ok('divas lapas: rāda savu un nosauc otru', both.join('|') === 'Lapa 2 · Dalībnieks 2|Arī: Universālā · Visi', both);
+    await r.screenshot({ path: `${__dirname}/shots/vadibas-divas.png` });
+    noErrors(r);
   }
 };
 

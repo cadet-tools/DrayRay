@@ -12,6 +12,7 @@
 | K5 | Liels gaišs laukums tiek ieskaitīts |
 | K2 | IR bez manuālas ekspozīcijas neieskaita |
 | K6 | Krāsu filtrs neietekmē galveno detektoru |
+| K17 | Lāzers pauzē tiek iemācīts kā troksnis. Piesardzība pēc kustības un sarkanā maska ir ar nolūku pret viltus šāvieniem: saglabāt (īpašnieks 31.12.2026.) |
 
 Kombinācijas, kas Jānim jau strādā, nedrīkst kļūt sliktākas.
 

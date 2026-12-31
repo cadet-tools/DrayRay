@@ -484,6 +484,7 @@ async function launch(isSolo, friends = 0, task = null, assign = null) {
   const shotCount = task ? Infinity : assign?.shots ? assign.shots : isSolo || friends ? shotsFor(ex, state.shotCount) : state.shotCount;
   const common = {
     deviceIds, cameraLabels, shotCount, detectionMode, cameraProfile, sheets: sheetsFor(ex.id), openPhone: RELAY_URL ? openPhoneDialog : null,
+    controlTarget: (sheet) => (drillView.run && !current.setup.solo ? 'all' : controlScope(sheet)), // vingrinājumā lapa vada visus
     controlState: (sheet) => controlState(current, sheet),
     onControl: (zone, sheet) => { if (session === current) controlAction(zone, sheet); },
     onFinish(shooter) {
