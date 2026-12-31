@@ -51,7 +51,7 @@ export function alertOf(shooter) {
   if (camera.frozen) return { art: 'frozen', title: 'alert.frozen', hint: 'alert.frozenHint', code: 'WARN_CAM_09', small, warn: true };
   if (camera.dark || camera.covered) return { art: 'covered', title: 'alert.covered', hint: camera.dark ? 'alert.darkHint' : 'alert.coveredHint', code: 'WARN_CAM_02', small, warn: true };
   // Divām lapām viens numurs (nosaka shooter.twinTarget): kuru no tām skaitīt, nav zināms.
-  if (shooter.twinTarget) return { art: 'twin', title: 'alert.twin', hint: 'alert.twinHint', params: { n: shooter.twinTarget }, code: 'WARN_DUP_04', small: true, warn: true };
+  if (shooter.twinTarget && !shooter.isActive) return { art: 'twin', title: 'alert.twin', hint: 'alert.twinHint', params: { n: shooter.twinTarget }, code: 'WARN_DUP_04', small: true, warn: true, print: shooter.twinPrint };
   // Mērķis vēl nav atrasts: vispirms ļauj iekārtoties, tikai tad paskaidro.
   const searching = !shooter.H && shooter.mode === 'auto' && opencvState() === 'ready';
   if (!searching && !shooter.targetProblem) return null;
@@ -65,7 +65,7 @@ export function alertOf(shooter) {
 
 // Piesaista esošam elementam .view-alert; atgriež funkciju, kas parāda alertOf rezultātu.
 export function viewAlert(root) {
-  const art = root.querySelector('.va-art'), title = root.querySelector('.va-title'), hint = root.querySelector('.va-hint'), code = root.querySelector('.va-code-no');
+  const art = root.querySelector('.va-art'), title = root.querySelector('.va-title'), hint = root.querySelector('.va-hint'), code = root.querySelector('.va-code-no'), print = root.querySelector('.va-print');
   let shown = '', since = null;
   return (info) => {
     if (!info?.wait) since = null;
@@ -80,10 +80,12 @@ export function viewAlert(root) {
       art.dataset.art = info.art;
     }
     if (code.textContent !== info.code) code.textContent = info.code;
+    print.classList.toggle('hidden', !info.print);
+    if (info.print && print.getAttribute('href') !== info.print) print.href = info.print;
     put(title, info.title);
     put(hint, info.hint, info.params);
     if (info.seen) art.querySelectorAll('.va-corner').forEach((node, i) => node.classList.toggle('on', info.seen[i]));
   };
 }
 
-export const ALERT_BODY = '<div class="va-art"></div><div class="va-text"><span class="va-code-no" aria-hidden="true"></span><strong class="va-title"></strong><span class="va-hint"></span></div>';
+export const ALERT_BODY = '<div class="va-art"></div><div class="va-text"><span class="va-code-no" aria-hidden="true"></span><strong class="va-title"></strong><span class="va-hint"></span></div><a class="btn-link va-print hidden" target="_blank" rel="noopener" data-i18n="alert.twinPrint"></a>';

@@ -306,6 +306,9 @@ Programmas logam jāpaliek redzamam. **Glancēts ekrāns atstaro staru kā spogu
 | „Kamerai nav atļaujas” | Atļauj kameru pārlūka adreses joslā, tad spied **Atjaunot kameru** |
 | „Kamera ir aizņemta” | Aizver Zoom, Teams vai citu programmu, kas to lieto |
 | „Mērķis nav atrasts” | Parādi visu lapu, novērs atspīdumus, pievirzi kameru |
+| „Kamera ir aizsegta” | Noņem no objektīva roku vai vāciņu, ieslēdz gaismu |
+| „Kamera nesūta attēlu” | Atvieno kameru un pievieno to no jauna |
+| „Mērķi ir vienādi” | Izdrukā vienu no lapām ar citu numuru (poga kartītē) |
 | „Meklē mērķi: kodi 3/4” | Viens stūra kods ir aizsegts vai ārpus kadra |
 | „Mērķu atpazīšana neielādējās” | Pārbaudi internetu un spied **Mēģināt vēlreiz** vai lieto manuālo noteikšanu |
 | Šāvieni netiek ieskaitīti | Samazini ekspozīciju, palaid auto kalibrāciju, aptumšo telpu |

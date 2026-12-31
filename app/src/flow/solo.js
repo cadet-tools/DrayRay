@@ -8,6 +8,7 @@ import { groupStats } from '../scoring.js';
 import { audio } from '../audio.js';
 import { analysisButton } from '../analysis/view.js';
 import { hoverOrTap, targetSvg } from './targetSvg.js';
+import { ALERT_BODY, alertOf, viewAlert } from './viewAlert.js';
 
 export class SoloView {
   // getSession: aktīvā sesija; onView(view): 'start' | 'train' | 'result'.
@@ -21,6 +22,8 @@ export class SoloView {
     this.result = targetSvg(TARGET_CONFIG).zoomable();
     this.traces = true;
     el('trainTarget').append(this.train);
+    el('trainAlert').innerHTML = `<div class="va-card">${ALERT_BODY}</div>`;
+    this.alert = viewAlert(el('trainAlert'));
     el('resultTarget').append(this.result);
 
     const on = (id, fn) => el(id).addEventListener('click', () => {
@@ -93,6 +96,10 @@ export class SoloView {
     const light = el('app').dataset.feed === 'graphic' && shooter.lightHud.classList.contains('show')
       ? [...shooter.lightHud.children].map((n) => n.textContent).filter(Boolean).join(' · ') : '';
     if (el('trainLight').textContent !== light) el('trainLight').textContent = light;
+
+    // Grafiskajā skatā kameras loga nav, tāpēc brīdinājums ir uz grafiskā mērķa.
+    const warning = view === 'train' && el('app').dataset.feed === 'graphic' ? alertOf(shooter) : null;
+    this.alert(warning && { ...warning, small: true });
 
     // Rezultātā kameras stāvoklis neko nemaina; pārzīmēšana pārtrauktu atskaņošanu.
     const live = view === 'result' ? [] : [state, shooter.prepShots.length, shooter.shotCount, shooter.countLabel, shooter.cameras.map((c) => c.error).join(), shooter.targetProblem];

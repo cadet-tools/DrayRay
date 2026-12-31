@@ -269,6 +269,8 @@ Jāņa prasības vienuviet, lai nekas nepazūd. Agrākās pamatprasības (zīmol
 
 **28.12.2026. · Kameras.** Vajag gan telefonus, gan USB kameras, un jāplāno IP kameras nākotnē. **Prasīts.**
 
+**31.12.2026. · Brīdinājumi dalībnieka logā.** „jāuzlabo kad mērķi neredz to slikto uzraksta un robežas dizainu un ja neatrod kameru arī jābūt animācijai logā par neatrastu kameru un ja kamera ir aizsekta tad arī jārāda animāciju par neejošu kameru vai aizsegtu”; „animācijas pielāgo dizainam krāsas ja vajag” (ar četru kartīšu paraugu). **Zarā** `claude/project-thread-zsey8e`, nākamajai testa versijai: kartītes „Kamera nav atrasta”, „Kamera ir aizsegta”, „Mērķis nav atrasts”, „Mērķi ir vienādi” un papildus „Kamera nesūta attēlu” (`app/src/flow/viewAlert.js`). Pārbaudīts ar imitētu kameru, ne ar īstu; Jānis vēl nav aprobējis.
+
 **31.12.2026. · Vadības lapas pogas (B-11).** „pārbaudīt kapēc vadības lapu loti slikti uztver tieši lazera trapijumu pa lapas pogām man vairākas reizes jāspīdina lai paņemtu start stop” (0.77.0, īsts lāzers). **Zarā** `claude/project-thread-umzq6v` (0.77.1): cēloņi atkārtoti imitācijā un novērsti; ar īstu lāzeru nav pārbaudīts. Jāder gan īsam uzplaiksnījumam, gan lāzeram, kas deg, kamēr tur.
 
 **31.12.2026. · Balss komandas (K-10).** „Uguni! tad nostrādā start / Stop! tad nostrādā stop / kad saka atkal uguni! pēc nepabeigtas sērijas tad nostrādā turpināt / sobrīdējo loģiku nemaini kā pogas jau darbojas”; „atstāj runāšanu kad spiež pogas ar šo pašu loģiku”. **Zarā** `claude/project-thread-wquo68` (0.80.0): programma klausās un arī pati saka „Uguni!” un „Stop!”; atpazīšana ierīcē, pārbaudīta tikai ar mākslīgu balsi.

@@ -676,6 +676,7 @@ const TEXTS = {
   'alert.targetHint': ['Redzu {n} no 4 stūra kodiem. Parādi kamerai visu lapu.', '{n} of 4 corner codes visible. Show the whole sheet to the camera.'],
   'alert.twin': ['Mērķi ir vienādi', 'Targets are the same'],
   'alert.twinHint': ['Divām lapām ir mērķa numurs {n}. Izdrukā vienu no tām ar citu numuru.', 'Two sheets have target number {n}. Print one of them with a different number.'],
+  'alert.twinPrint': ['Drukāt ar citu numuru', 'Print with another number'],
   'alert.movedHint': ['Noturi lapu mierā, un programma to atradīs no jauna.', 'Hold the sheet still and the app will find it again.'],
   'cam.retry': ['Atjaunot kameru', 'Reconnect camera'],
   'cam.noImage': ['Nav kameras attēla', 'No camera image'],

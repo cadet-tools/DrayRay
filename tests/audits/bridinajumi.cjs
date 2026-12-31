@@ -49,10 +49,12 @@ async function run(b, name, viewport, language) {
   await p.evaluate(() => { window.__sim.imgs = [window.__sim.page]; });
   ok(`${tag}: mērķis atkal redzams, paziņojums pazūd`, await calm());
 
-  // Divas lapas ar vienu numuru: kartīte; pašu noteikšanu pārbauda lapas.cjs.
-  await p.evaluate(() => { window.__sh.twinTarget = 2; });
+  // Divas lapas ar vienu numuru: kartīte ar saiti uz druku.
+  await p.evaluate(() => { const s = window.__sim; s.old = [s.imgs, s.pos]; s.pos = [{ x: 180, y: 60, w: 400 }, { x: 700, y: 60, w: 400 }]; s.imgs = [s.imgs[0], s.imgs[0]]; });
   await state('vienadi merki', 'twin');
-  await p.evaluate(() => { window.__sh.twinTarget = null; });
+  ok(`${tag}: druka ar brīvu numuru`, await p.isVisible('.va-print') && /from=2&/.test(await p.getAttribute('.va-print', 'href')), await p.getAttribute('.va-print', 'href'));
+  await p.evaluate(() => { [window.__sim.imgs, window.__sim.pos] = window.__sim.old; });
+  ok(`${tag}: viena lapa, paziņojums pazūd`, await calm());
 
   // Roka uz objektīva: attēls nav melns, bet malu nav; kameras troksnis paliek.
   await p.evaluate(() => {
