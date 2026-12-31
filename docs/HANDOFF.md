@@ -42,7 +42,7 @@ Testa vidē ir **0.81.0** (`ca97540`), publiski 0.49.3. Nākamā versija **0.81.
 
 **B-13 (roka nospiež vadības lapas pogas):** pēc Jāņa lēmuma poga nostrādā ar diviem trāpījumiem 3 s laikā (`controlSheet.js`, `AGAIN_MS`). Imitācijā viena rokas kustība pogu vairs nenospiež (0 no 288 tuvu kamerai, agrāk 11; pirksts 0 no 324); roku māj četras reizes pēc kārtas: 4 no 144; pirkstu uz pogas uzliek divreiz pēc kārtas: 34 no 324. Ar īstu kameru un lāzeru vēl jāpārbauda.
 
-**Nākamie soļi:** (1) sagaidīt `umzq6v` (poga ar diviem trāpījumiem, B-13) un `phb69s` (lapas veida kods) gala commitus un apvienot tos `wquo68`; (2) pilnais komplekts (`cd tests/audits && node visi.cjs`, ap 30 min) un ekrānu apskate datorā un telefona izmērā; vizuālajām atsaucēm viena dalībnieka skats mainās ar Jāņa vārdu; (3) CONTROL uzskaitē AP soļi no AP-150; (4) **vienreiz** prasīt Jāņa vārdu testa videi; (5) `wquo68` iesūtīt `claude/project-thread-r9jpnf` bez `[skip ci]` (PR 34) un pārbaudīt dzīvajā adresē. Aktīvas aprobācijas aizsardzību neapiet: Jāņa atļauja bija tikai 0.81.0.
+**Nākamie soļi:** (1) sagaidīt `phb69s` (lapas veida kods) gala commitu un apvienot to `wquo68`; (2) pilnais komplekts (`cd tests/audits && node visi.cjs`, ap 30 min) un ekrānu apskate datorā un telefona izmērā; vizuālajām atsaucēm viena dalībnieka skats mainās ar Jāņa vārdu; (3) CONTROL uzskaitē AP soļi no AP-150; (4) **vienreiz** prasīt Jāņa vārdu testa videi; (5) `wquo68` iesūtīt `claude/project-thread-r9jpnf` bez `[skip ci]` (PR 34) un pārbaudīt dzīvajā adresē. Aktīvas aprobācijas aizsardzību neapiet: Jāņa atļauja bija tikai 0.81.0.
 
 ## Tveršanas un vadības lapu pavediens: nodošana 30.12.2026.
 
