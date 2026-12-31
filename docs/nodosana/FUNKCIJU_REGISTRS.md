@@ -1,6 +1,6 @@
 # Funkcionalitātes un prasību reģistrs
 
-Ģenerēts ar [registri.py](registri.py) no CONTROL datiem (`progress/data.json`, 2026-12-31T03:30:00Z) un [CHANGELOG](../../CHANGELOG.md). Identifikatori ir tie paši, kas CONTROL panelī. Jāņa sākotnējie formulējumi un papildinājumu vēsture: [prasību reģistrs](../DRYRAY_PLANS.md#jāņa-prasību-reģistrs) un [uzdevumi](../uzdevumi/).
+Ģenerēts ar [registri.py](registri.py) no CONTROL datiem (`progress/data.json`, 2026-12-31T04:49:18Z) un [CHANGELOG](../../CHANGELOG.md). Identifikatori ir tie paši, kas CONTROL panelī. Jāņa sākotnējie formulējumi un papildinājumu vēsture: [prasību reģistrs](../DRYRAY_PLANS.md#jāņa-prasību-reģistrs) un [uzdevumi](../uzdevumi/).
 
 Kolonnas: U uzbūvēts, A automātiski pārbaudīts (imitācija), T testa vidē, Ap Jāņa praktiski apstiprināts, P publicēts.
 
@@ -131,8 +131,9 @@ Kolonnas: U uzbūvēts, A automātiski pārbaudīts (imitācija), T testa vidē,
 | 06-19 | Kontroles lapa dalībnieka logā: pārvietojams lodziņš, visos scenārijos, vairākas lapas (universāla vai vienam dalībniekam), tveršana ap mērķi to apiet | gaida aprobāciju | 0.69.0 | r9jpnf | jā | jā | jā | – | – | B-11 | – |
 | 06-20 | F01–F10: režīmu sakārtošana, rezultāti pa mērķiem (plāns: https://claude.ai/artifact/QjLXxy77Y9NJph9yNXBPB9) | gaida aprobāciju | 0.72.0 | r9jpnf | jā | jā | jā | – | – | – | – |
 | 06-21 | Vingrinājumi arī vadītāja nodarbībā (pēc 0.72.0, atsevišķs solis) | atcelts | 0.72.0 | r9jpnf | jā | jā | jā | – | – | – | Atkārto 05-06; uzskaita tur |
-| 06-22 | Vadības lapas lodziņš: maināms izmērs, ko atceras, stūru kodi, zils uztveres laukums un pogu krāsas (sākt zaļa, apturēt sarkana, notīrīt dzeltena) | queued | 0.77.1 | r9jpnf | jā | jā | – | – | – | – | Zarā umzq6v; pārbaudīts tikai ar imitāciju |
-| 06-23 | Rokturi starp dalībnieku logiem, kameru logiem un pie sānu paneļa: vienmēr redzami, ar līniju caur vidu | queued | 0.77.1 | r9jpnf | jā | jā | – | – | – | – | Zarā umzq6v; pārbaudīts tikai ar imitāciju |
+| 06-22 | Vadības lapas lodziņš: maināms izmērs, ko atceras, stūru kodi, zils uztveres laukums un pogu krāsas (sākt zaļa, apturēt sarkana, notīrīt dzeltena) | gaida aprobāciju | 0.81.0 | r9jpnf | jā | jā | jā | – | – | – | Testa vidē kopš 0.81.0; pārbaudīts tikai ar imitāciju, gaida tavu pārbaudi |
+| 06-23 | Rokturi starp dalībnieku logiem, kameru logiem un pie sānu paneļa: vienmēr redzami, ar līniju caur vidu | gaida aprobāciju | 0.81.0 | r9jpnf | jā | jā | jā | – | – | – | Testa vidē kopš 0.81.0; pārbaudīts tikai ar imitāciju, gaida tavu pārbaudi |
+| 06-24 | Vadības lapas uzraksti: lodziņā, kura lapa un ko tā vada, norāde par otru lapu; uz drukātās lapas liels „LAPA 2” vai „VISI”; sarkanā maska lodziņā pēc vadības lapas sliekšņa; starta atskaite 3, 2, 1 vienāda no lapas un ar pogu, arī precizitātes vingrinājumos (sākotnēji: Vadības lapas uzraksti: lodziņā, kura lapa un ko tā vada, norāde par otru lapu; uz drukātās lapas liels „LAPA 2” vai „VISI”) | gaida aprobāciju | 0.81.0 | r9jpnf | jā | jā | jā | – | – | – | Testa vidē kopš 0.81.0; pārbaudīts tikai ar imitāciju, gaida tavu pārbaudi |
 
 ## 07. DRYRAY Studio
 
@@ -185,7 +186,7 @@ Kolonnas: U uzbūvēts, A automātiski pārbaudīts (imitācija), T testa vidē,
 | 11-05 | K3: trāpījuma vieta nobīdīta | plānots | – | – | – | – | – | – | – | K3 | – |
 | 11-06 | K5: liels gaišs laukums tiek ieskaitīts | plānots | – | – | – | – | – | – | – | K5 | – |
 | 11-07 | K6: krāsu filtrs neietekmē galveno detektoru | plānots | – | – | – | – | – | – | – | K6 | – |
-| 11-08 | K17: lāzers pauzes laikā tiek iemācīts kā troksnis | plānots | – | – | – | – | – | – | – | K17 | – |
+| 11-08 | K17: lāzers pauzes laikā tiek iemācīts kā troksnis | plānots | – | – | – | – | – | – | – | K17 | Piesardzība pēc kustības un sarkanā maska ir ar nolūku pret viltus šāvieniem (īpašnieks 31.12.): saglabāt. Vērtē tikai to, ka par troksni iemācās pašu lāzeru |
 
 ## 12. Publicēšana un pārdošana
 
@@ -214,7 +215,7 @@ Kolonnas: U uzbūvēts, A automātiski pārbaudīts (imitācija), T testa vidē,
 | K-07 | Progresa lapu atjaunot pēc katra notikuma: obligāta prasība dokumentos | apvienots | – | main | jā | n/a | n/a | n/a | n/a | – | PR 36, galvenajā versijā |
 | K-08 | Ziņot, kad gatava jaunākā dokumentācija un kad gatava jauna versija, ar to, kas tajā ir | izstrādē | – | – | – | n/a | n/a | n/a | – | – | – |
 | K-09 | Progress lasāms arī AI (PROGRESS.md un data.json), saite dokumentos | apvienots | – | main | jā | n/a | n/a | n/a | n/a | – | PR 37, galvenajā versijā |
-| K-10 | Balss komandas: tu saki „Uguni!” vai „Stop!”, un programma izpilda; pie pogām programma tās pati izsauc (sākotnēji: Balss komandas: programma izsauc komandas balsī) | uzbūvēts | 0.80.0 | r9jpnf | jā | jā | – | – | – | – | „Uguni!” sāk vai turpina, „Stop!” aptur (tavs precizējums 31.12.). Atpazīst pašā ierīcē, skaņu nesūta; katru vārdu trīs reizes pasaki priekšā. Zarā, gaida tavu atļauju testa videi |
+| K-10 | Balss komandas: tu saki „Uguni!” vai „Stop!”, un programma izpilda; pie pogām programma tās pati izsauc (sākotnēji: Balss komandas: programma izsauc komandas balsī) | gaida aprobāciju | 0.81.0 | r9jpnf | jā | jā | jā | – | – | – | Testa vidē kopš 0.81.0; pārbaudīts tikai ar imitāciju, gaida tavu pārbaudi |
 | K-11 | Progresa lapas dizains: īstais logo, visa ekrāna platums, teksts nepārklājas | gaida aprobāciju | – | v2vjrk | jā | jā | jā | – | – | – | Testa vidē 0.61.0; pārbaudīts tikai ar imitāciju |
 | K-12 | Aprobāciju atzīmēt lapā ar komentāriem un attēliem, glabāt GitHub | gaida aprobāciju | – | v2vjrk | jā | jā | – | – | – | – | Pieslēgts privātajam repozitorijam; gaida tavu apstiprinājumu |
 | K-13 | Katrai jaunai testa versijai aprobācijas tabula un saite uz to progresa lapā (dara visi aģenti) | uzbūvēts | – | r9jpnf | jā | n/a | n/a | n/a | – | – | Sākot ar 0.61.0; ierakstīts norādēs aģentiem |
@@ -266,6 +267,17 @@ Katrs CHANGELOG ieraksts ar identifikatoru, no pirmās versijas. Ietver arī lab
 
 | ID | Versija | Ieraksts |
 |---|---|---|
+| V0.81.0-01 | 0.81.0 | Vadības lapas lodziņā rakstīts, kura lapa tā ir un ko tā vada: „Lapa 2 · Dalībnieks 2” vai „Universālā · Visi”. Ja kamera redz vēl kādu šī dalībnieka lapu, zem lodziņa tā nosaukta (piemēram, „Arī: Universālā · Visi”). |
+| V0.81.0-02 | 0.81.0 | Vadības lapas lodziņā ir tā pati sarkanā maska kā mērķiem, bet pēc lapas pašas sliekšņa: redzams, kur lāzeru tobrīd var neuztvert. Ja kamera lapas kodus neredz, sarkans ir viss laukums. |
+| V0.81.0-03 | 0.81.0 | Drukātajai vadības lapai liels uzraksts „LAPA 2” vai „VISI”. Jau izdrukātās lapas der arī turpmāk. |
+| V0.81.0-04 | 0.81.0 | Vingrinājumu sarakstā katrai kartītei ir vajadzīgās lapas attēls, nosaukums un skaits. |
+| V0.81.0-05 | 0.81.0 | „Atmiņa”: arī skatā „Grafiskais” visa lapa ir zilgani iekrāsota kā kameras attēlā, un iegaumējamās figūras izceltas atsevišķi. |
+| V0.81.0-06 | 0.81.0 | „Ķīlnieks” un „Ķīlnieka duelis”: pēc signāla iekrāsots uzbrucējs; ķīlnieks paliek neiekrāsots. |
+| V0.81.0-07 | 0.81.0 | Ja kamera redz divas lapas ar vienu numuru, programma to pasaka un neļauj sākt. Agrāk tā mērķi uzzīmēja starp abām lapām. |
+| V0.81.0-08 | 0.81.0 | Brīdinājumi dalībnieka logā ir animētas kartītes ar iemeslu un nākamo soli: „Kamera nav atrasta” (arī atvienota, aizņemta vai neatļauta), „Kamera ir aizsegta”, „Kamera nesūta attēlu”, „Mērķis nav atrasts” un „Mērķi ir vienādi” ar pogu „Drukāt ar citu numuru”. Mērķa kartītē redzams, kurus stūra kodus kamera redz. |
+| V0.81.0-09 | 0.81.0 | Aizsegtu kameru programma pamana arī tad, ja attēls nav melns (roka uz objektīva), un pasaka, ja kamera pārstāj sūtīt jaunus kadrus. Uztveršana nav mainīta. |
+| V0.81.0-10 | 0.81.0 | Pazudušam mērķim vecā vieta ir pulsējoši stūri, nevis raustīta līnija ar uzrakstu pāri attēlam. |
+| V0.81.0-11 | 0.81.0 | Vingrinājumi Grupēšana, Ieskaite, Bez kļūdas, Silueta zonas un Apļi uz silueta tagad sākas ar starta atskaiti 3, 2, 1 tāpat kā pārējās sērijas; agrāk tie sākās uzreiz. Starts no vadības lapas un ar pogu ir vienāds. Vingrinājumos ar nejaušu signālu paliek „Gaidi signālu”. |
 | V0.80.0-01 | 0.80.0 | Balss komandas (K-10): programma balsī saka „Sagatavoties”, „Uguni” (sākot un turpinot), „Stop”, „Pauze” un „Šaušana pabeigta”, latviski vai angliski. Sākumā izslēgtas; ieslēdz „Iestatījumos” vai treniņa iestatījumu cilnē „Skaņa”. |
 | V0.80.0-02 | 0.80.0 | Klausīšanās: tu saki „Uguni!”, un programma sāk vai turpina apturētu sēriju; saki „Stop!”, un tā aptur. Pogu darbība nav mainīta; nepareiza lapa vai neapstiprināta drošība neļauj sākt arī balsī. Sākumā izslēgta; katru vārdu trīs reizes pasaka programmai priekšā. |
 | V0.80.0-03 | 0.80.0 | Balsi atpazīst pašā ierīcē: skaņu neieraksta un nesūta, glabājas tikai vārdu izrunas pazīmes. Pārbaudīts ar mākslīgu balsi, ne ar cilvēka balsi un šautuves troksni. |

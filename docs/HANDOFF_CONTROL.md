@@ -18,7 +18,7 @@ Datu maiņa: `git pull`, labo `data.json` (`updated` vēlāks par iepriekšējo)
 
 ## Stāvoklis
 
-- CONTROL 1.6.1 ir izvietots. Testa vidē 0.77.0, publiski 0.49.3.
+- CONTROL 1.6.1 ir izvietots. Testa vidē 0.81.0, publiski 0.49.3.
 - Aprobācijas punkti ir līdz AP-83, piezīmes līdz PZ-223, kļūdas līdz B-06, lēmumi līdz L19, darbi līdz W18.
 - Nesaglabātu izmaiņu šim darbam nav.
 

@@ -17,7 +17,7 @@ GitHub `cadet-tools/DrayRay` ir **61 zars** (57 pirmajā auditā, `…2y0p9r`, `
 | `…fyarxz` | `3a976c2` 12-30 | integrētais aprobācijas režīms P16–P25 | 34 | testa zarā | kods iekļauts testa zarā un izvietots testa vidē (K-19) |
 | `…2y0p9r` | darba zars; `git log -1` | P14 pārbaude un audits A01–A09 | – | testa zarā | darba zars; saturs iekļauts `bpo023` |
 | `…bpo023` | `git log -1` 12-30 | pārņemšanas dokumentācija (P01–P15) | – | testa zarā | `r9jpnf` dokumentu kopija; atjauno tikai ar fast-forward |
-| `…r9jpnf` | `git log -1` 12-31 (programma `b6ce0a1`) | apvienotā testa versija | 34 atvērts (melnraksts) | testa zarā | **aktīvs**: jaunākais programmas kods (0.77.0) un spēkā esošie dokumenti; no tā sāk katru jaunu darbu; push to pārraksta |
+| `…r9jpnf` | `git log -1` 12-31 (programma `ca97540`) | apvienotā testa versija | 34 atvērts (melnraksts) | testa zarā | **aktīvs**: jaunākais programmas kods (0.81.0) un spēkā esošie dokumenti; no tā sāk katru jaunu darbu; push to pārraksta |
 | `…b66q7r-taktiskie` | `a549e22` 12-30 | vingrinājumi, dueļi, mērķu bibliotēka | – | nē (1 commit) | kods iekļauts testa zarā; tikai nodošanas piezīme virs tā |
 | `…pm6k14` | `4253f9b` 12-30 | Studio | – | nē (1 commit) | kods iekļauts testa zarā; tikai nodošanas piezīme |
 | `…v2vjrk` | `git log -1` 12-30 | DRYRAY CONTROL un progresa dati | – | nē | **aktīvs**: vienīgā CONTROL koda un `data.json` vieta; neapvienots, nedzēst |
@@ -80,7 +80,7 @@ GitHub `cadet-tools/DrayRay` ir **61 zars** (57 pirmajā auditā, `…2y0p9r`, `
 |---|---|---|---|
 | [28](https://github.com/cadet-tools/DrayRay/pull/28) | `my8vgu` → `main`, konflikti | viss zars ir testa zara vēsturē | neapvienot |
 | [29](https://github.com/cadet-tools/DrayRay/pull/29) | `b66q7r` → `main`, konflikti | viss zars ir testa zara vēsturē; vēlāk pārveidots jaunajā dizainā | neapvienot |
-| [34](https://github.com/cadet-tools/DrayRay/pull/34) | `r9jpnf` → `main`, bez konfliktiem, melnraksts | vienotā testa versija; 0.77.0; nosaukums un apraksts atjaunots 31.12. | aktuāls; apvieno tikai pēc aprobācijas un Jāņa vārda |
+| [34](https://github.com/cadet-tools/DrayRay/pull/34) | `r9jpnf` → `main`, bez konfliktiem, melnraksts | vienotā testa versija; 0.81.0; nosaukums un apraksts atjaunots 31.12. | aktuāls; apvieno tikai pēc aprobācijas un Jāņa vārda |
 | [40](https://github.com/cadet-tools/DrayRay/pull/40) | `km70vw` → `7yngji`, bez konfliktiem | kods ir testa zarā; atšķiras tikai dokumenti, un tie ir `bpo023` | neapvienot |
 
 28, 29 un 40 paliek atvērti, līdz Jānis izlemj tos aizvērt; aizvēršana neko nedzēstu.
@@ -108,6 +108,10 @@ GitHub `cadet-tools/DrayRay` ir **61 zars** (57 pirmajā auditā, `…2y0p9r`, `
 **Nav pārbaudīts:** īsta kamera, telefons, projektors; tas ir praktiskajā aprobācijā.
 
 **Kārtība turpmāk** (Jānis 31.12.): katru jaunu darbu sāk no `r9jpnf` jaunākā stāvokļa un pabeigtu uzreiz atgriež `r9jpnf` (izvietošana ar Jāņa piekrišanu). Bez vajadzības jaunu zaru neveido. Secību un šķēršļus uztur CONTROL `integration`.
+
+## 0.81.0 integrācija (31.12.2026.)
+
+`…wquo68` apvienoja `…y45ebm` (B-10), `…phb69s` (B-12), `…umzq6v` (B-11, rokturi) un `…zsey8e` (brīdinājumu kartītes) un atgriezts `…r9jpnf` kā `ca97540`; 167 no 167 grupām ar imitētu kameru. `…zsey8e` turpinās ar 0.81.1. Zari nav dzēsti.
 
 ## 0.77.0 integrācija (31.12.2026.)
 

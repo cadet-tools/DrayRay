@@ -2,7 +2,7 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
-## [0.81.0] – 2026-12-31 (zarā, nav testa vidē)
+## [0.81.0] – 2026-12-31 (testa vidē)
 
 Iekļauj arī 0.77.1–0.80.1; tie atsevišķi testa vidē nav bijuši.
 
@@ -57,7 +57,7 @@ Iekļauj arī 0.78.0 un 0.77.1.
 - Rokturi starp dalībnieku logiem, kameru logiem un pie sānu paneļa ir vienādi un vienmēr labi redzami: gaiši, ar līniju caur vidu, zem kursora zaļi; skārienekrānā lielāki. Četru logu skatā abi rokturi vairs nesakrīt vienā punktā.
 - Mērķu trāpījumu uztveršana un punkti nemainās. Pārbaudīts tikai ar imitāciju.
 
-## [0.77.0] – 2026-12-31 (testa vidē)
+## [0.77.0] – 2026-12-31 (bija testa vidē)
 
 - „Rezultāti” un „Mans progress”: poga „Saglabāt PDF”. Atveras pārlūka drukas logs, kur pārskatu saglabā kā PDF vai izdrukā (09-03).
 - Pārskatā ir atlasītās sērijas: kopsavilkums, vadītājam dalībnieku salīdzinājums, labākās sērijas mērķis ar trāpījumiem, punktiem un izklidi, un visu sēriju tabula. Izvēlētos filtrus nosauc pārskata augšā.

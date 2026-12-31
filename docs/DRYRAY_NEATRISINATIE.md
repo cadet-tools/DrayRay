@@ -4,8 +4,9 @@
 
 Šī sadaļa ir noteicošā; zemāk esošās atzīmes „zarā” un „testa vidē” par vecākām versijām ir vēsturiskas.
 
-- Testa vidē 0.77.0 gaida Jāņa aprobāciju ([CONTROL](https://dryray-control.cadet-latvia.workers.dev)).
-- Vadības lapas pogas slikti uztvēra īstu lāzeru (Jānis 31.12., 0.77.0; B-11): labojums 0.77.1 zarā `claude/project-thread-umzq6v`, pārbaudīts tikai ar imitāciju; testa vidē pēc Jāņa vārda.
+- Testa vidē 0.81.0 gaida Jāņa aprobāciju ([CONTROL](https://dryray-control.cadet-latvia.workers.dev)).
+- Vadības lapas pogas slikti uztvēra īstu lāzeru (Jānis 31.12., 0.77.0; B-11): labojums testa vidē ar 0.81.0, pārbaudīts tikai ar imitāciju.
+- Brīdinājumu kartītes 0.81.0: vienkrāsainu attēlu bez malām (tukša siena) sauc par aizsegtu kameru; labojums 0.81.1 zarā `claude/project-thread-zsey8e`, gaida Jāņa vārdu.
 - Balss klausīšanās (0.80.0) pārbaudīta tikai ar mākslīgu balsi; vajag pārbaudi ar cilvēku, īstu mikrofonu un šautuves troksni. Skaļā fonā vārdu var nesadzirdēt; ļoti līdzīgu vārdu („Uguns”) var sajaukt.
 - Ceļvedis: 0.74.1 labojumi testa vidē gaida aprobāciju; „Jaunums” atzīme un 2. soļa pārskatīšana vēl nav.
 - 0.72.0 vingrinājumi nodarbībā: dalībnieka telefona vēsturē ir šāvieni bez vingrinājuma noteikumu iznākuma (uzvarētājs, ieskaitīts); rezultātu tablo skaita punktus arī vingrinājumos, kur vērtē laiku; vingrinājuma laikā šāvienus nevar labot.

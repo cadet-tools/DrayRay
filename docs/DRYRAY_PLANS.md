@@ -12,7 +12,7 @@ Viens posms ir viens PR. Katrs beidzas ar versiju, ko Jānis var izmēģināt. V
 
 ## Secība un statuss
 
-**Stāvoklis 31.12.2026.** Publiskajā vidē un `main` ir **0.49.3** (īsta kamera). Testa vidē ir **0.77.0** (kopš 31.12.; PR 34, nav apvienots; gaida Jāņa aprobāciju). Pašreizējie lielie darbi: F01–F10, 1–8 pozīcijas, Studio ST01–ST16 ([nodošana](HANDOFF.md), [Zari un PR](#zari-un-pr)).
+**Stāvoklis 31.12.2026.** Publiskajā vidē un `main` ir **0.49.3** (īsta kamera). Testa vidē ir **0.81.0** (kopš 31.12.; PR 34, nav apvienots; gaida Jāņa aprobāciju). Pašreizējie lielie darbi: F01–F10, 1–8 pozīcijas, Studio ST01–ST16 ([nodošana](HANDOFF.md), [Zari un PR](#zari-un-pr)).
 
 Rindas ir izpildes secībā, ne numuru secībā; posmu numurus un uzdevumu failus nepārdēvē.
 
@@ -53,7 +53,7 @@ Jāņa lēmums L22: plānu turpina daļās, kas nav atkarīgas no neatrisinātie
 | 06-02, 06-03 kameras un trases | 06-02 gaida aprobāciju; trases (06-03) balstās uz to pašu vairāku ierīču darbu |
 | 07-01, 07-12 Studio | savietojamība ar vadītāja nodarbību izlabota 0.75.0; scenārija atvēršana sagatavošanā (ST10) maina sagatavošanas skatu, ko Jānis tagad aprobē, tāpēc pēc aprobācijas ([Studio](uzdevumi/07_studio.md)) |
 | **08-01, 08-02 izaicinājums un pamatkurss** | **jā; uzbūvēts 0.76.0**. Jānim jāapstiprina nodarbību teksti ([posms](uzdevumi/08_izaicinajumi_kurss.md)) |
-| **K-10 balss komandas** | **jā: lēmums L5 ir pieņemts, uztveršanu neskar; uzbūvēts 0.80.0**, nav testa vidē ([apraksts](DRYRAY_FUNKCIJAS.md#balss-komandas)) |
+| **K-10 balss komandas** | **jā: lēmums L5 ir pieņemts, uztveršanu neskar; uzbūvēts 0.80.0**, testa vidē ar 0.81.0 ([apraksts](DRYRAY_FUNKCIJAS.md#balss-komandas)) |
 | **09-03 rezultātu tabula PDF un CSV** | **jā: tikai lasa saglabātās sērijas; uzbūvēts 0.77.0** ([posms](uzdevumi/09_vaditajs.md)). CSV bija jau kopš 0.24.1 |
 
 ## Piezīmes par paveikto
@@ -269,25 +269,25 @@ Jāņa prasības vienuviet, lai nekas nepazūd. Agrākās pamatprasības (zīmol
 
 **28.12.2026. · Kameras.** Vajag gan telefonus, gan USB kameras, un jāplāno IP kameras nākotnē. **Prasīts.**
 
-**31.12.2026. · Brīdinājumi dalībnieka logā.** „jāuzlabo kad mērķi neredz to slikto uzraksta un robežas dizainu un ja neatrod kameru arī jābūt animācijai logā par neatrastu kameru un ja kamera ir aizsekta tad arī jārāda animāciju par neejošu kameru vai aizsegtu”; „animācijas pielāgo dizainam krāsas ja vajag” (ar četru kartīšu paraugu). **Zarā** `claude/project-thread-zsey8e`, nākamajai testa versijai: kartītes „Kamera nav atrasta”, „Kamera ir aizsegta”, „Mērķis nav atrasts”, „Mērķi ir vienādi” un papildus „Kamera nesūta attēlu” (`app/src/flow/viewAlert.js`). Pārbaudīts ar imitētu kameru, ne ar īstu; Jānis vēl nav aprobējis.
+**31.12.2026. · Brīdinājumi dalībnieka logā.** „jāuzlabo kad mērķi neredz to slikto uzraksta un robežas dizainu un ja neatrod kameru arī jābūt animācijai logā par neatrastu kameru un ja kamera ir aizsekta tad arī jārāda animāciju par neejošu kameru vai aizsegtu”; „animācijas pielāgo dizainam krāsas ja vajag” (ar četru kartīšu paraugu). **Testa vidē** ar 0.81.0 (precizējumi 0.81.1 zarā `zsey8e`): kartītes „Kamera nav atrasta”, „Kamera ir aizsegta”, „Mērķis nav atrasts”, „Mērķi ir vienādi” un papildus „Kamera nesūta attēlu” (`app/src/flow/viewAlert.js`). Pārbaudīts ar imitētu kameru, ne ar īstu; Jānis vēl nav aprobējis.
 
-**31.12.2026. · Vadības lapas pogas (B-11).** „pārbaudīt kapēc vadības lapu loti slikti uztver tieši lazera trapijumu pa lapas pogām man vairākas reizes jāspīdina lai paņemtu start stop” (0.77.0, īsts lāzers). **Zarā** `claude/project-thread-umzq6v` (0.77.1): cēloņi atkārtoti imitācijā un novērsti; ar īstu lāzeru nav pārbaudīts. Jāder gan īsam uzplaiksnījumam, gan lāzeram, kas deg, kamēr tur.
+**31.12.2026. · Vadības lapas pogas (B-11).** „pārbaudīt kapēc vadības lapu loti slikti uztver tieši lazera trapijumu pa lapas pogām man vairākas reizes jāspīdina lai paņemtu start stop” (0.77.0, īsts lāzers). **Testa vidē** ar 0.81.0 (0.77.1, `umzq6v`): cēloņi atkārtoti imitācijā un novērsti; ar īstu lāzeru nav pārbaudīts. Jāder gan īsam uzplaiksnījumam, gan lāzeram, kas deg, kamēr tur.
 
-**31.12.2026. · Balss komandas (K-10).** „Uguni! tad nostrādā start / Stop! tad nostrādā stop / kad saka atkal uguni! pēc nepabeigtas sērijas tad nostrādā turpināt / sobrīdējo loģiku nemaini kā pogas jau darbojas”; „atstāj runāšanu kad spiež pogas ar šo pašu loģiku”. **Zarā** `claude/project-thread-wquo68` (0.80.0): programma klausās un arī pati saka „Uguni!” un „Stop!”; atpazīšana ierīcē, pārbaudīta tikai ar mākslīgu balsi.
+**31.12.2026. · Balss komandas (K-10).** „Uguni! tad nostrādā start / Stop! tad nostrādā stop / kad saka atkal uguni! pēc nepabeigtas sērijas tad nostrādā turpināt / sobrīdējo loģiku nemaini kā pogas jau darbojas”; „atstāj runāšanu kad spiež pogas ar šo pašu loģiku”. **Testa vidē** ar 0.81.0 (0.80.0, `wquo68`): programma klausās un arī pati saka „Uguni!” un „Stop!”; atpazīšana ierīcē, pārbaudīta tikai ar mākslīgu balsi.
 
-**31.12.2026. · Vadības lapas uzraksti.** „vai vadības lapa tiek definēta arī lietotājam piemēram kautkur rāda kuru vadības lapu pielieto?”; uz priekšlikumu: „to taisīt”. **Zarā** `claude/project-thread-umzq6v` (0.80.1): lodziņā lapa un ko tā vada, norāde par otru redzamu lapu, uz drukātās lapas liels „LAPA 2” vai „VISI” (dalībnieku nedrukā, jo to var nomainīt).
+**31.12.2026. · Vadības lapas uzraksti.** „vai vadības lapa tiek definēta arī lietotājam piemēram kautkur rāda kuru vadības lapu pielieto?”; uz priekšlikumu: „to taisīt”. **Testa vidē** ar 0.81.0 (0.80.1, `umzq6v`): lodziņā lapa un ko tā vada, norāde par otru redzamu lapu, uz drukātās lapas liels „LAPA 2” vai „VISI” (dalībnieku nedrukā, jo to var nomainīt).
 
-**31.12.2026. · Mērķi vingrinājumos.** „Vingrinājumu sarakstā rādīt vajadzīgās lapas attēlu. jā”; „„Ķīlniekā” un „Ķīlnieka duelī” izcelt uzbrucēju. jā”; „atmiņas vingrinājumam jāiekrāso visa lapa kā visiem to dara un atsevišķi tās figūras”. **Zarā** `claude/project-thread-phb69s`, kopīgajai 0.81.0; pārbaudīts ar imitētu kameru.
+**31.12.2026. · Mērķi vingrinājumos.** „Vingrinājumu sarakstā rādīt vajadzīgās lapas attēlu. jā”; „„Ķīlniekā” un „Ķīlnieka duelī” izcelt uzbrucēju. jā”; „atmiņas vingrinājumam jāiekrāso visa lapa kā visiem to dara un atsevišķi tās figūras”. **Testa vidē** ar 0.81.0; pārbaudīts ar imitētu kameru.
 
-**31.12.2026. · Divas lapas ar vienu numuru.** Vispirms: „jāskatās dokumentācijā kā tas ietekmēs taktiskos uzdevumus”, pēc skaidrojuma: „ja”. Pārbaudīts: nevienam esošam vai plānotam uzdevumam (arī trasēm, 06) nevajag divas lapas ar vienu numuru vienā kamerā; vienu numuru jau tagad var turēt tikai viens dalībnieks. Katru kameru vērtē atsevišķi, tāpēc vairākas kameras var redzēt vienu lapu. **Zarā** `claude/project-thread-phb69s`.
+**31.12.2026. · Divas lapas ar vienu numuru.** Vispirms: „jāskatās dokumentācijā kā tas ietekmēs taktiskos uzdevumus”, pēc skaidrojuma: „ja”. Pārbaudīts: nevienam esošam vai plānotam uzdevumam (arī trasēm, 06) nevajag divas lapas ar vienu numuru vienā kamerā; vienu numuru jau tagad var turēt tikai viens dalībnieks. Katru kameru vērtē atsevišķi, tāpēc vairākas kameras var redzēt vienu lapu. **Testa vidē** ar 0.81.0.
 
-**31.12.2026. · Sarkanā maska vadības lapai.** „viņai arī vajag to masku lai saprastu kas notiek”. **Zarā** `claude/project-thread-umzq6v` (0.80.1): maska lodziņā pēc vadības lapas sliekšņa.
+**31.12.2026. · Sarkanā maska vadības lapai.** „viņai arī vajag to masku lai saprastu kas notiek”. **Testa vidē** ar 0.81.0 (0.80.1, `umzq6v`): maska lodziņā pēc vadības lapas sliekšņa.
 
-**31.12.2026. · Starta atskaite no vadības lapas.** „kontroles lapai arī jābūt ar starta atskaiti ka spiežot pogu”. **Zarā** `claude/project-thread-umzq6v` (0.80.1). Izmērīts 0.77.0: sērijās lapa un poga deva vienādu atskaiti, bet pieci precizitātes vingrinājumi sākās uzreiz abos gadījumos; tagad arī tiem ir 3, 2, 1. Nejaušā signāla vingrinājumi nemainīti.
+**31.12.2026. · Starta atskaite no vadības lapas.** „kontroles lapai arī jābūt ar starta atskaiti ka spiežot pogu”. **Testa vidē** ar 0.81.0 (0.80.1, `umzq6v`). Izmērīts 0.77.0: sērijās lapa un poga deva vienādu atskaiti, bet pieci precizitātes vingrinājumi sākās uzreiz abos gadījumos; tagad arī tiem ir 3, 2, 1. Nejaušā signāla vingrinājumi nemainīti.
 
-**31.12.2026. · Rokturi starp logiem.** „uzlabo rokturi tam jābūt redzmākam un ar līniju vertikāli caur roktura vidu tagad viņu vispār nevar saskatīt”. **Zarā** `claude/project-thread-umzq6v` (0.77.1): visi izmēra rokturi vienādi un vienmēr redzami.
+**31.12.2026. · Rokturi starp logiem.** „uzlabo rokturi tam jābūt redzmākam un ar līniju vertikāli caur roktura vidu tagad viņu vispār nevar saskatīt”. **Testa vidē** ar 0.81.0 (0.77.1, `umzq6v`): visi izmēra rokturi vienādi un vienmēr redzami.
 
-**31.12.2026. · Vadības lapas lodziņš.** Lodziņš sākumā divreiz lielāks, ar rokturiem izmēra maiņai, izmēru atceras; stūru kodi (pēc kopējā slēdža) un zils laukums kā mērķiem; poga zaļa, kad var sākt, sarkana, kad var apturēt, notīrīt dzeltens: „vajag lai viss ir skaidrs nevis rāda pliku lapu bez zonām”. **Zarā** `claude/project-thread-umzq6v` (0.77.1).
+**31.12.2026. · Vadības lapas lodziņš.** Lodziņš sākumā divreiz lielāks, ar rokturiem izmēra maiņai, izmēru atceras; stūru kodi (pēc kopējā slēdža) un zils laukums kā mērķiem; poga zaļa, kad var sākt, sarkana, kad var apturēt, notīrīt dzeltens: „vajag lai viss ir skaidrs nevis rāda pliku lapu bez zonām”. **Testa vidē** ar 0.81.0 (0.77.1, `umzq6v`).
 
 **29.12.2026. · Vadības lapas un Studio.** Vadības lapa jātver un jārāda katra dalībnieka logā atsevišķā pārbīdāmā lodziņā, jādarbojas visos scenārijos; vajag universālo un vairākas lapas ar norādītu darbības apgabalu (visi vai viens dalībnieks); tveršanas laukam ap mērķi vadības lapa jāapiet. Studio visu var koriģēt, uz to tiek no dalībnieka loga (rāda tā loga iestatījumus) vai no augšējās joslas (kopīgie), ar vizualizācijām un skaidrojumiem. **PR 34** (0.69.0: lodziņš, universālā un 4 lapas ar apgabalu, Studio sadaļa „Vadības lapas”; citus loga iestatījumus Studio vēl nerāda; ar īstu aprīkojumu nav pārbaudīts).
 
@@ -509,7 +509,7 @@ Jānim ir projektors un aizsargbrilles; pārbaude uz projektora vēl nav notikus
 
 | Zars | Versija | PR | Saturs | Stāvoklis |
 |---|---|---|---|---|
-| `r9jpnf` | 0.77.0 | 34 (melnraksts) | apvienotā testa versija: tveršana, kameras, vingrinājumi, Studio, projektors, „?” | testa vidē 0.77.0 |
+| `r9jpnf` | 0.81.0 | 34 (melnraksts) | apvienotā testa versija: tveršana, kameras, vingrinājumi, Studio, projektors, „?” | testa vidē 0.81.0 |
 | `km70vw` | 0.71.0 | 40 | vairākas kameras vadītājam, F01–F10, 8 pozīcijas | testa vidē (0.71.0) |
 | `pm6k14` | – | – | Studio scenāriju bibliotēka | testa vidē vēl nav |
 | `9p6pwo` | 0.74.0 | – | DRYRAY ceļvedis, interaktīvs | testa vidē (0.74.0), gaida aprobāciju |
