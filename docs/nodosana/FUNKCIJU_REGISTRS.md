@@ -1,6 +1,6 @@
 # Funkcionalitātes un prasību reģistrs
 
-Ģenerēts ar [registri.py](registri.py) no CONTROL datiem (`progress/data.json`, 2026-12-31T02:23:03Z) un [CHANGELOG](../../CHANGELOG.md). Identifikatori ir tie paši, kas CONTROL panelī. Jāņa sākotnējie formulējumi un papildinājumu vēsture: [prasību reģistrs](../DRYRAY_PLANS.md#jāņa-prasību-reģistrs) un [uzdevumi](../uzdevumi/).
+Ģenerēts ar [registri.py](registri.py) no CONTROL datiem (`progress/data.json`, 2026-12-31T02:58:31Z) un [CHANGELOG](../../CHANGELOG.md). Identifikatori ir tie paši, kas CONTROL panelī. Jāņa sākotnējie formulējumi un papildinājumu vēsture: [prasību reģistrs](../DRYRAY_PLANS.md#jāņa-prasību-reģistrs) un [uzdevumi](../uzdevumi/).
 
 Kolonnas: U uzbūvēts, A automātiski pārbaudīts (imitācija), T testa vidē, Ap Jāņa praktiski apstiprināts, P publicēts.
 
@@ -100,9 +100,9 @@ Kolonnas: U uzbūvēts, A automātiski pārbaudīts (imitācija), T testa vidē,
 | 05-01 | Individuālie veidi un seši dueļi | gaida aprobāciju | 0.57.0 | r9jpnf | jā | jā | jā | – | – | – | Testa vidē 0.61.0; pārbaudīts tikai ar imitāciju |
 | 05-02 | Taktiskie vingrinājumi ar laiku un signālu | gaida aprobāciju | 0.57.0 | r9jpnf | jā | jā | jā | – | – | – | Testa vidē 0.61.0; pārbaudīts tikai ar imitāciju |
 | 05-03 | Jauni mērķi: silueti, ķīlnieks, galva, figūras ar cipariem, punkti 1–10, sektoru disks, vadības lapa | gaida aprobāciju | 0.57.0 | r9jpnf | jā | jā | jā | – | – | – | Testa vidē 0.61.0; pārbaudīts tikai ar imitāciju |
-| 05-04 | Mērķu bibliotēka, komplekti pa 4 ar logo, drukāšana pēc vingrinājuma | gaida aprobāciju | 0.57.0 | r9jpnf | jā | jā | jā | – | – | – | Testa vidē 0.61.0; pārbaudīts tikai ar imitāciju |
-| 05-05 | Vingrinājumi arī individuālajā profilā | gaida aprobāciju | 0.57.0 | r9jpnf | jā | jā | jā | – | – | – | Testa vidē 0.61.0; pārbaudīts tikai ar imitāciju |
-| 05-06 | Vingrinājumi vadītāja nodarbībā | gaida aprobāciju | 0.72.0 | r9jpnf | jā | jā | jā | – | – | – | – |
+| 05-04 | Mērķu bibliotēka, komplekti pa 4 ar logo, drukāšana pēc vingrinājuma | gaida aprobāciju | 0.57.0 | r9jpnf | jā | jā | jā | – | – | B-12 | Testa vidē 0.61.0; pārbaudīts tikai ar imitāciju |
+| 05-05 | Vingrinājumi arī individuālajā profilā | gaida aprobāciju | 0.57.0 | r9jpnf | jā | jā | jā | – | – | B-10, B-12 | Testa vidē 0.61.0; pārbaudīts tikai ar imitāciju |
+| 05-06 | Vingrinājumi vadītāja nodarbībā | gaida aprobāciju | 0.72.0 | r9jpnf | jā | jā | jā | – | – | B-10, B-12 | – |
 | 05-07 | Projektora mērķis (duelējošais koks) jaunā logā, kalibrācija bez stūra kodiem | Jānis apstiprināja | 0.59.0 | r9jpnf | jā | jā | jā | jā | – | – | Provizoriski darbojas (tava pārbaude 28.12.); iespējami vēlāki uzlabojumi |
 | 05-08 | Citas projektora spēles: krītoši un kustīgi mērķi, ātrums, izsekošana, virtuāla šautuve | plānots | – | – | – | – | – | – | – | – | Pēc 1.0 (L18, 30.12.) |
 
@@ -153,7 +153,7 @@ Kolonnas: U uzbūvēts, A automātiski pārbaudīts (imitācija), T testa vidē,
 
 | ID | Prasība | Statuss | Versija | Zars | U | A | T | Ap | P | Defekti | Turpmāk / piezīme |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 08-01 | Dienas izaicinājums | gaida aprobāciju | 0.76.0 | r9jpnf | jā | jā | jā | – | – | – | Uzdevumu nosaka datums, sešu vingrinājumu saraksts; ieskaita dienas pirmo pilno sēriju. Testa vidē kopš 0.77.0 |
+| 08-01 | Dienas izaicinājums | gaida aprobāciju | 0.76.0 | r9jpnf | jā | jā | jā | – | – | B-10 | Uzdevumu nosaka datums, sešu vingrinājumu saraksts; ieskaita dienas pirmo pilno sēriju. Testa vidē kopš 0.77.0 |
 | 08-02 | Pamatkurss: drošība, stāja, satvēriens, tēmēšana, elpošana, mēlīte, sērija, ieskaite | gaida aprobāciju | 0.76.0 | r9jpnf | jā | jā | jā | – | – | – | Astoņas nodarbības ar skaidrojumu, paškontroli un vingrinājumu; teksti ir melnraksts, sliekšņi izslēgti līdz 11. posmam. Testa vidē kopš 0.77.0 |
 
 ## 09. Vadītāja vide
@@ -212,7 +212,7 @@ Kolonnas: U uzbūvēts, A automātiski pārbaudīts (imitācija), T testa vidē,
 | K-07 | Progresa lapu atjaunot pēc katra notikuma: obligāta prasība dokumentos | apvienots | – | main | jā | n/a | n/a | n/a | n/a | – | PR 36, galvenajā versijā |
 | K-08 | Ziņot, kad gatava jaunākā dokumentācija un kad gatava jauna versija, ar to, kas tajā ir | izstrādē | – | – | – | n/a | n/a | n/a | – | – | – |
 | K-09 | Progress lasāms arī AI (PROGRESS.md un data.json), saite dokumentos | apvienots | – | main | jā | n/a | n/a | n/a | n/a | – | PR 37, galvenajā versijā |
-| K-10 | Balss komandas: programma izsauc komandas balsī | plānots | – | – | – | – | – | – | – | – | Tu izlēmi ieviest |
+| K-10 | Balss komandas: programma izsauc komandas balsī | uzbūvēts | 0.80.0 | r9jpnf | jā | jā | – | – | – | – | Tu izlēmi ieviest. Pēc izvēles, ar ierīces balsi; ja latviešu balss nav, skan signāli vai izvēlas citu. Zarā, gaida tavu atļauju testa videi |
 | K-11 | Progresa lapas dizains: īstais logo, visa ekrāna platums, teksts nepārklājas | gaida aprobāciju | – | v2vjrk | jā | jā | jā | – | – | – | Testa vidē 0.61.0; pārbaudīts tikai ar imitāciju |
 | K-12 | Aprobāciju atzīmēt lapā ar komentāriem un attēliem, glabāt GitHub | gaida aprobāciju | – | v2vjrk | jā | jā | – | – | – | – | Pieslēgts privātajam repozitorijam; gaida tavu apstiprinājumu |
 | K-13 | Katrai jaunai testa versijai aprobācijas tabula un saite uz to progresa lapā (dara visi aģenti) | uzbūvēts | – | r9jpnf | jā | n/a | n/a | n/a | – | – | Sākot ar 0.61.0; ierakstīts norādēs aģentiem |
@@ -264,6 +264,10 @@ Katrs CHANGELOG ieraksts ar identifikatoru, no pirmās versijas. Ietver arī lab
 
 | ID | Versija | Ieraksts |
 |---|---|---|
+| V0.80.0-01 | 0.80.0 | Balss komandas (K-10): programma balsī saka „Sagatavoties”, „Stop! Pārtraukt šaušanu”, „Pauze”, „Turpināt” un „Šaušana pabeigta”, latviski vai angliski. Sākumā izslēgtas; ieslēdz „Iestatījumos” vai treniņa iestatījumu cilnē „Skaņa”. |
+| V0.80.0-02 | 0.80.0 | Startu joprojām dod pīkstiens; runa pie starta apklust un laikus neietekmē. |
+| V0.80.0-03 | 0.80.0 | Automātiski izmanto tikai ierīcē esošu balsi. Ja latviešu balss nav, programma to pasaka un skan signāli; sarakstā var izvēlēties citu, arī tiešsaistes balsi. |
+| V0.80.0-04 | 0.80.0 | Vairāku dalībnieku nodarbībā balsī izsauc tikai kopējās komandas, nevis viena loga pogas. |
 | V0.77.0-01 | 0.77.0 | „Rezultāti” un „Mans progress”: poga „Saglabāt PDF”. Atveras pārlūka drukas logs, kur pārskatu saglabā kā PDF vai izdrukā (09-03). |
 | V0.77.0-02 | 0.77.0 | Pārskatā ir atlasītās sērijas: kopsavilkums, vadītājam dalībnieku salīdzinājums, labākās sērijas mērķis ar trāpījumiem, punktiem un izklidi, un visu sēriju tabula. Izvēlētos filtrus nosauc pārskata augšā. |
 | V0.77.0-03 | 0.77.0 | Pārskatu veido ierīcē; neko nesūta un jaunus datus neglabā. |

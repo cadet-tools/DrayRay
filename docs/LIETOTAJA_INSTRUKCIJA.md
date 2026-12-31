@@ -163,6 +163,7 @@ Poga **Iestatījumi** treniņa ekrāna augšā:
 - **Kalibrēšana:** tiklīdz kamera redz mērķi, programma ekrāna vidū piedāvā kalibrēt gaismai. Tās laikā turi kameru un mērķi nekustīgi (telefonu noliec, netur rokā) un nešauj. Vari izvēlēties **Neveikt kalibrēšanu**.
 - **Kamera:** kameras izvēle, auto kalibrācija un ekspozīcija. Auto kalibrāciju palaid pēc kameras novietošanas; tās laikā nelieto lāzeru un nestāvi priekšā mērķim.
 - **Skaņa:** skaļums.
+- **Balss komandas** ieslēdz sadaļā **Iestatījumi** vai treniņa iestatījumu cilnē **Skaņa** (sākumā izslēgtas). Programma saka „Sagatavoties”, „Stop! Pārtraukt šaušanu”, „Pauze”, „Turpināt” un „Šaušana pabeigta”; startu vienmēr dod pīkstiens. Izmanto ierīces balsi; ja latviešu balss nav, skan tikai signāli, vai arī sarakstā izvēlies citu balsi un pārbaudi ar **Noklausīties**.
 - **Papildu:** uztveršanas sliekšņi. Maini tikai tad, ja šāvieni netiek ieskaitīti vai parādās viltus šāvieni.
 
 Izvēles saglabājas šajā pārlūkā. **Atjaunot kameras noklusējumu** atceļ kameras un papildu izmaiņas.
@@ -324,5 +325,4 @@ Vadītāja lapai nodarbības laikā jāpaliek atvērtai. Sadaļā „Nodarbības
 - **Otrs ekrāns:** „Atvērt jaunā logā” atver QR un kodu atsevišķā logā, ko var pārvilkt uz monitoru vai projektoru.
 - **Cita grupa:** mainot grupas nosaukumu, sākas jauna nodarbība ar jaunu kodu. Kas visu izpildījis, var spiest „Piedalīties vēlreiz”.
 - **Rezultāti telefonā:** ja ieslēgts „trāpījumus redz tikai pēc sērijas”, sērijas laikā redzams tikai šāvienu skaits. Vēsturē sēriju atver ar pieskārienu.
-- **Balss komandas** ieslēdz sadaļā **Iestatījumi** vai treniņa iestatījumu cilnē **Skaņa** (sākumā izslēgtas). Programma saka „Sagatavoties”, „Stop! Pārtraukt šaušanu”, „Pauze”, „Turpināt” un „Šaušana pabeigta”; startu vienmēr dod pīkstiens. Izmanto ierīces balsi; ja latviešu balss nav, skan tikai signāli, vai arī sarakstā izvēlies citu balsi un pārbaudi ar **Noklausīties**.
 - Telefona skaņas sāk darboties pēc pirmā pieskāriena; iPhone klusais režīms tās var apklusināt.

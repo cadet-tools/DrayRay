@@ -65,9 +65,9 @@ Punkta ID ir `APR-` + prasības ID. Komentārs, pierādījumi un datums tukši, 
 | APR-05-01 | Individuālie veidi un seši dueļi | Vingrinājumi, dueļi, mērķi, projektors | 0.57.0 | dators, web kamera (Logi C270), sarkans lāzers | jā | Nav pārbaudīts | – | – | – |
 | APR-05-02 | Taktiskie vingrinājumi ar laiku un signālu | Vingrinājumi, dueļi, mērķi, projektors | 0.57.0 | dators, web kamera (Logi C270), sarkans lāzers | jā | Nav pārbaudīts | – | – | – |
 | APR-05-03 | Jauni mērķi: silueti, ķīlnieks, galva, figūras ar cipariem, punkti 1–10, sektoru disks, vadības lapa | Vingrinājumi, dueļi, mērķi, projektors | 0.57.0 | dators, web kamera (Logi C270), sarkans lāzers | jā | Nav pārbaudīts | – | – | – |
-| APR-05-04 | Mērķu bibliotēka, komplekti pa 4 ar logo, drukāšana pēc vingrinājuma | Vingrinājumi, dueļi, mērķi, projektors | 0.57.0 | dators + papīra druka | jā | Nav pārbaudīts | – | – | – |
-| APR-05-05 | Vingrinājumi arī individuālajā profilā | Vingrinājumi, dueļi, mērķi, projektors | 0.57.0 | dators, web kamera (Logi C270), sarkans lāzers | jā | Nav pārbaudīts | – | – | – |
-| APR-05-06 | Vingrinājumi vadītāja nodarbībā | Vingrinājumi, dueļi, mērķi, projektors | 0.72.0 | dators, web kamera (Logi C270), sarkans lāzers | jā | Nav pārbaudīts | – | – | – |
+| APR-05-04 | Mērķu bibliotēka, komplekti pa 4 ar logo, drukāšana pēc vingrinājuma | Vingrinājumi, dueļi, mērķi, projektors | 0.57.0 | dators + papīra druka | jā | Nav pārbaudīts | – | B-12 | – |
+| APR-05-05 | Vingrinājumi arī individuālajā profilā | Vingrinājumi, dueļi, mērķi, projektors | 0.57.0 | dators, web kamera (Logi C270), sarkans lāzers | jā | Nav pārbaudīts | – | B-10, B-12 | – |
+| APR-05-06 | Vingrinājumi vadītāja nodarbībā | Vingrinājumi, dueļi, mērķi, projektors | 0.72.0 | dators, web kamera (Logi C270), sarkans lāzers | jā | Nav pārbaudīts | – | B-10, B-12 | – |
 | APR-05-07 | Projektora mērķis (duelējošais koks) jaunā logā, kalibrācija bez stūra kodiem | Vingrinājumi, dueļi, mērķi, projektors | 0.59.0 | projektors, sarkans lāzers | jā | Aprobēts | jā, pašreizējā versijā | – | 12-25 Provizoriski darbojas (tava pārbaude 28.12.); iespējami vēlāki uzlabojumi |
 | APR-05-08 | Citas projektora spēles: krītoši un kustīgi mērķi, ātrums, izsekošana, virtuāla šautuve | Vingrinājumi, dueļi, mērķi, projektors | vēl nav uzbūvēts | projektors, sarkans lāzers | – | Nav pārbaudīts | – | – | – |
 | APR-06-01 | Vairākas kameras: plāns apstiprināts un uzbūvēts | Trases un taktiskie uzdevumi | 0.64.0 | dators, web kamera (Logi C270), sarkans lāzers | jā | Nav pārbaudīts | – | – | – |
@@ -102,7 +102,7 @@ Punkta ID ir `APR-` + prasības ID. Komentārs, pierādījumi un datums tukši, 
 | APR-07-10 | Ceļvedis lietotājam, līdzīgs RouteMaster. Apstiprināts: divos soļos pēc lielo izmaiņu apvienošanas; vispirms sākuma ekrāns un «Pirmā iepazīšanās», pēc tavas pārbaudes pārējais. Ikona izvēlnē, sadaļas ceļvedis no sadaļas, kopējais progress, ritināšana telefonā, jaunumu atzīme | DRYRAY Studio | 0.74.0 | iPhone un Android + dators | jā | Nav pārbaudīts | – | B-06, B-07, B-08, B-09 | – |
 | APR-07-11 | Studio ST01–ST16, 1. solis: scenāriju bibliotēka, priekšskatījums, imports un eksports (zars claude/project-thread-pm6k14, docs/uzdevumi/07_studio.md) | DRYRAY Studio | 0.71.0 | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | – | – |
 | APR-07-12 | Studio ST01–ST16 pārējie soļi: atvēršana nodarbībā, rezultātu sasaiste, profili, aprīkojums, Drive | DRYRAY Studio | vēl nav uzbūvēts | dators un telefons, Chrome un Safari | – | Nav pārbaudīts | – | – | – |
-| APR-08-01 | Dienas izaicinājums | Izaicinājumi un pamatkurss | 0.76.0 | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | – | – |
+| APR-08-01 | Dienas izaicinājums | Izaicinājumi un pamatkurss | 0.76.0 | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | B-10 | – |
 | APR-08-02 | Pamatkurss: drošība, stāja, satvēriens, tēmēšana, elpošana, mēlīte, sērija, ieskaite | Izaicinājumi un pamatkurss | 0.76.0 | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | – | – |
 | APR-09-01 | Dalībnieku grupas un salīdzinājums (daļa izdarīta agrāk) | Vadītāja vide | – | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | – | – |
 | APR-09-02 | Nodarbība ar visiem uzdevumu veidiem, dueļiem un trasēm | Vadītāja vide | vēl nav uzbūvēts | dators un telefons, Chrome un Safari | – | Nav pārbaudīts | – | – | – |
@@ -122,7 +122,7 @@ Punkta ID ir `APR-` + prasības ID. Komentārs, pierādījumi un datums tukši, 
 | APR-13-01 | Arduino mērķis caur USB, skice un shēma | Sensoru mērķi | vēl nav uzbūvēts | dators un telefons, Chrome un Safari | – | Nav pārbaudīts | – | – | – |
 | APR-K-01 | Īsi «?» skaidrojumi pie izvēlēm visā rīkā (kā Dropbox) | Caurviju prasības | 0.58.0 | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | – | – |
 | APR-K-03 | Šī progresa un plāna lapa, atjaunota ar katru ideju | Caurviju prasības | – | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | – | – |
-| APR-K-10 | Balss komandas: programma izsauc komandas balsī | Caurviju prasības | vēl nav uzbūvēts | dators un telefons, Chrome un Safari | – | Nav pārbaudīts | – | – | – |
+| APR-K-10 | Balss komandas: programma izsauc komandas balsī | Caurviju prasības | 0.80.0 | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | – | – |
 | APR-K-11 | Progresa lapas dizains: īstais logo, visa ekrāna platums, teksts nepārklājas | Caurviju prasības | – | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | – | – |
 | APR-K-12 | Aprobāciju atzīmēt lapā ar komentāriem un attēliem, glabāt GitHub | Caurviju prasības | – | CONTROL datorā un telefonā | jā | Nav pārbaudīts | – | – | – |
 | APR-K-14 | DRYRAY CONTROL: privāts vadības sākuma ekrāns ar astoņām sadaļām, atsevišķa izvietošana | Caurviju prasības | – | CONTROL datorā un telefonā | jā | Nav pārbaudīts | – | – | – |
@@ -326,3 +326,5 @@ Defekts nav slēgts tikai tāpēc, ka labots: vajag atkārtotu pārbaudi un Jā�
 | B-07 | Ceļvedis: drošības solis pāriet tālāk, pirms atzīmēti visi drošības lauki | 0.74.0 | 0.74.1 | tehniski novērsts, gaida atkārtotu pārbaudi | 07-10 | AP-76, AP-134 | 920ee4c | – |
 | B-08 | Ceļvedis: solī „Dalībnieki” nav izskaidroti iestatījumi | 0.74.0 | 0.74.1 | tehniski novērsts, gaida atkārtotu pārbaudi | 07-10 | AP-76, AP-135 | 920ee4c | – |
 | B-09 | Ceļveža sadaļa: starp kartītēm ir tukši robi | 0.74.0 | 0.74.1 | tehniski novērsts, gaida atkārtotu pārbaudi | 07-10 | AP-76, AP-136 | 920ee4c | – |
+| B-10 | Pēc vingrinājuma redzami tikai skaitļi, bez mērķa, atskaņošanas un analīzes | 0.77.0 | 0.78.0 | testing | 05-05, 05-06, 08-01 | AP-139 | – | – |
+| B-12 | Vingrinājums pieņem jebkuru mērķa lapu; „Atmiņa” uz mērķa neko neiekrāso | 0.77.0 | 0.79.0 | testing | 05-04, 05-05, 05-06 | – | – | – |

@@ -102,7 +102,7 @@ Automātiskajai mērķa atrašanai pēc lapas atvēršanas bez interneta vēl va
 | K-01 | K | Īsi «?» skaidrojumi pie izvēlēm visā rīkā (kā Dropbox) | gaida aprobāciju |
 | K-03 | K | Šī progresa un plāna lapa, atjaunota ar katru ideju | gaida aprobāciju |
 | K-08 | K | Ziņot, kad gatava jaunākā dokumentācija un kad gatava jauna versija, ar to, kas tajā ir | izstrādē |
-| K-10 | K | Balss komandas: programma izsauc komandas balsī | plānots |
+| K-10 | K | Balss komandas: programma izsauc komandas balsī | uzbūvēts |
 | K-11 | K | Progresa lapas dizains: īstais logo, visa ekrāna platums, teksts nepārklājas | gaida aprobāciju |
 | K-12 | K | Aprobāciju atzīmēt lapā ar komentāriem un attēliem, glabāt GitHub | gaida aprobāciju |
 | K-13 | K | Katrai jaunai testa versijai aprobācijas tabula un saite uz to progresa lapā (dara visi aģenti) | uzbūvēts |

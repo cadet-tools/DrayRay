@@ -246,7 +246,7 @@ Lai saskarne nemaldinātu, K5 un K6 izvēles ir cilnē „Papildu” ar piezīmi
 | L1 | Vai Jāņa datora mapē ir kaut kas, kā nav arhīvā? |
 | L2 | Atbildēts: atvērtā licence pagaidām nav, visas tiesības aizsargātas. Pirms pārdošanas vajag komerciālos lietošanas noteikumus ([licences](DRYRAY_LICENCES.md)) |
 | L3 | Atbildēts: tekstā nosaukums ir DRYRAY (DR), logotipu rakstība paliek nemainīta |
-| L4 | Atbildēts: balss komandas ieviestas 0.78.0, spoguļošana 0.55.1; kustīgie mērķi pēc 1.0 ([izvērtējums](DRYRAY_FUNKCIJAS.md)). Latviešu balss ir atkarīga no ierīces |
+| L4 | Atbildēts: balss komandas ieviestas 0.80.0, spoguļošana 0.55.1; kustīgie mērķi pēc 1.0 ([izvērtējums](DRYRAY_FUNKCIJAS.md)). Latviešu balss ir atkarīga no ierīces |
 | L5 | Vai OpenCV.js iekļaut projektā, lai automātiskā noteikšana strādā bez interneta? Ieteikums: jā, pēc salīdzinājuma ar īstu kameru ([izvērtējums](DRYRAY_BEZSAISTE.md)) |
 | L6 | Logotipu autors apstiprināts: Jānis Eglis. Atlicis: SVG Repo bultiņas un Doppio One fonta licence; programmā tos nelieto ([licences](DRYRAY_LICENCES.md)) |
 | L7 | Izglītības režīms: vecums, ierīces, rezultātu glabāšana ([jautājumi I-1 līdz I-3](DRYRAY_IZGLITIBA.md)). Zīmols atbildēts |

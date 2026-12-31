@@ -29,7 +29,7 @@ Pilns saraksts ir [AGENTS.md](../../AGENTS.md). Papildus:
 | Kameras skats | gan kameras, gan grafiskais skats; noklusējums kamera; redesigns nedrīkst atņemt sākotnējās funkcijas |
 | Izglītība | spēļu sadaļa ir arhīvā un netiek atjaunota; vēsturiskajās versijās saglabāta |
 | Komandas un apmācība | šautuves komandu materiāla formulējumus un secību nepārstāsta; kļūdu analīzē nosauc kļūdu un ieteikumu, rādot tikai iespējamos cēloņus |
-| Balss komandas, spoguļošana | balss komandas ieviesīs (28.12., aizstāj agrāko „atlikts”; uzbūvētas 0.78.0); spoguļošana ieviesta |
+| Balss komandas, spoguļošana | balss komandas ieviesīs (28.12., aizstāj agrāko „atlikts”; uzbūvētas 0.80.0); spoguļošana ieviesta |
 | Darbs bez interneta | nav steidzams; pēc tiešsaistes funkcijām, bet līdz 1.0 ([vieta plānā](PLANS_1_0.md#darba-bez-interneta-vieta-10-plānā), 30.12.) |
 | Vairākas kameras, pozīcijas | līdz 12 mērķiem personai, telefoni un USB, vēlāk IP; līdz 8 pozīcijām (29.12.) |
 | Aprobācija | DRYRAY CONTROL (29.12.); kad gatavs K-19, arī panelis esošajā testa vidē, ar to pašu datu uzskaiti (30.12., L20) |
