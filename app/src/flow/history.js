@@ -171,6 +171,7 @@ function analysis(list) {
 }
 
 const CURVE_MAX = 30;
+const UNIT = { points: ['prog.title.points', 'prog.points'], mm: ['prog.title.mm', 'prog.mm'], seconds: ['prog.title.seconds', 'prog.seconds'] };
 
 // Viena vingrinājuma līkne: pēdējās sērijas un rekords no visām. own: tikai paša sērijas; dueļos un kopējos
 // treniņos vienā ierīcē ir vairāki cilvēki, tāpēc tās līknē nejauc.
@@ -181,17 +182,17 @@ function progress(own, chosen) {
   const { measure, series } = c;
   if (series.length < 2) return h('p', { class: 'hint progress-none' }, t('prog.more', { name: name(series[0].r) }));
   const digits = measure === 'seconds' ? 2 : 0;
-  const shown = (v) => t(`prog.${measure}`, { n: num(v, digits) });
+  const shown = (v) => t(UNIT[measure][1], { n: num(v, digits) });
   const limit = measure === 'points' ? max(series[0].r) : Infinity;
   const exName = measure === 'points' ? name(series[0].r) : exerciseName(exercise(series[0].r.exercise));
   const recent = series.slice(-CURVE_MAX);
   const last = recent[recent.length - 1], best = series[c.best];
-  const step = recent.map((x) => x.value);
-  return progressChart(t(`prog.title.${measure}`, { name: exName, max: limit }),
+  const values = recent.map((x) => x.value);
+  return progressChart(t(UNIT[measure][0], { name: exName, max: limit }),
     t('prog.summary', { day: day(last.r.time), last: shown(last.value), best: shown(best.value), bestDay: day(best.r.time) }),
     recent.map(({ r, value }) => ({ value, label: day(r.time), title: [when(r.time), shown(value), r.distance ? `${r.distance} m` : ''].filter(Boolean).join(' · ') })),
     { best: c.best - (series.length - recent.length), record: t('prog.record', { n: num(best.value, digits) }), limit,
-      axis: (v) => num(v, Math.max(...step) - Math.min(...step) < 3 && measure === 'seconds' ? 1 : 0) });
+      axis: (v) => num(v, Math.max(...values) - Math.min(...values) < 3 && measure === 'seconds' ? 1 : 0) });
 }
 
 function weeks(list) {
