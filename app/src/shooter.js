@@ -937,7 +937,8 @@ export class Shooter {
       this._moveTo = null;
       this._resetBackground();
     }
-    if (this._heldHit && (problem || now > this._heldHit.until)) this._settleHit(!!problem);
+    // Kodu nogludināšana kustību pamana vēlāk (lēnā ierīcē pēc 0,6–0,7 s), tāpēc beigās lapas vietu izmēra no jauna.
+    if (this._heldHit && (problem || now > this._heldHit.until)) this._settleHit(!!problem || this._turnShift() > MOVE_LIMIT);
     this._watchView(problem, now);
     // „Pazudis” gaida ilgāk, lai roka vai viens izlaists kadrs nemirgina.
     if (!problem) { this._problemSince = null; this.targetProblem = ''; return; }

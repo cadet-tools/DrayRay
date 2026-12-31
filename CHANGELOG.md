@@ -2,8 +2,10 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
-## [0.82.0] – 2026-12-31 (zarā, nav testa vidē)
+## [0.82.0] – 2026-12-31 (testa vidē)
 
+- Mērķa maiņa sērijas laikā: lēnā datorā, pagriežot kameru, vairs nerodas viltus trāpījums; pirms ieskaitīšanas lapas vietu izmēra no jauna. Citur uztveršana nav mainīta.
+- Jauktā vingrinājuma rezultātu tabula ietilpst telefonā.
 - Balss komandas atpazīst arī klusāk un no tālākas vietas. Mērīts ar īstu cilvēku ierakstiem un imitētu attālumu; ar īpašnieka mikrofonu vēl nav pārbaudīts. Agrāk mācītie vārdi jāiemāca no jauna.
 - Sākšanai un apturēšanai der savs vārds jebkurā valodā; katru var mācīt atsevišķi. Mācot daļu paraugu ņem no treniņa vietas, ar skaņas signālu par katru.
 - Skaņas stipruma josla, vērtējums (par klusu, laba, par skaļu, apkārt skaļi) un mikrofona izvēle. Mikrofonu var pārbaudīt arī bez mācīšanas.
@@ -18,7 +20,7 @@ Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](
 - Katram logam ir savas daļas lapa. Ja lapas noliktas otrādi, logi samainās paši; „Sākt” ir pieejams, kad katrā logā atpazīta vajadzīgā lapa.
 - Pagaidām tikai individuālajā vidē. Dueļus, kārtu vingrinājumus un tos, kam pašiem vajag vairākus mērķus, jauktajā likt nevar.
 
-## [0.81.1] – 2026-12-31 (zarā, nav testa vidē)
+## [0.81.1] – 2026-12-31 (iekļauts 0.82.0)
 
 Mērķa meklēšana (zars `claude/project-thread-tdnnrq`):
 
@@ -54,7 +56,7 @@ Brīdinājumu kartītes parādās tikai savā situācijā un tajā attēlā, uz 
 - Rezultātā ļoti zems mērķa attēls (četri logi un atvērti iestatījumi mazā ekrānā) vairs nerada paziņojumu „Negaidīta kļūda”.
 - Izmēra rokturiem starp logiem, kameru attēliem un pie sānu paneļa līnija ir visā robežas garumā, ne tikai rokturī (06-23).
 
-## [0.81.0] – 2026-12-31 (testa vidē)
+## [0.81.0] – 2026-12-31 (bija testa vidē)
 
 Iekļauj arī 0.77.1–0.80.1; tie atsevišķi testa vidē nav bijuši.
 
