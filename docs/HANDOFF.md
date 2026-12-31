@@ -15,10 +15,10 @@ Lapa ir projekta vadības centrs: paralēlie darbi, rinda uz testa vidi, aprobā
 | Kas | Vērtība |
 |---|---|
 | `main` un publiskā vide | 0.49.3: 0.49.2 funkcijas ar īstu kameru (Jānis 28.12.) |
-| Testa vide | **0.81.0**, zars `claude/project-thread-r9jpnf` commit `ca97540`, izvietota 31.12. 06:48 un pārbaudīta dzīvajā adresē (būve `5633b9e`), [PR 34](https://github.com/cadet-tools/DrayRay/pull/34) (melnraksts), gaida Jāņa aprobāciju. Kopīgā versija ar Jāņa vārdu „es gaidu ar visiem labojkumiem versiju” (31.12.): pilns rezultāts pēc katra vingrinājuma (B-10), vadības lapas pogas, lodziņš, uzraksti un atskaite (B-11), katram vingrinājumam savs mērķis (B-12), kameras un mērķa brīdinājumu kartītes, redzami rokturi (06-23), balss komandas un klausīšanās (K-10). Pilnais komplekts uz `ca97540`: 167 no 167 grupām, 3113 pārbaudes ar imitāciju ([darbs](https://github.com/cadet-tools/DrayRay/actions/runs/52899544208)); izvietošana aktīvas 0.77.0 aprobācijas laikā ar Jāņa vārdu „maini versiju”. Iepriekšējā: 0.77.0, commit `b6ce0a1` |
-| Aprobācijas soļi par jauno | AP-134 līdz AP-149; jāatkārto AP-54, AP-125, AP-128 un AP-139. Pamatkursa teksti ir melnraksts (CONTROL L24) |
-| Ceļā uz testa vidi | 0.81.1, pēc tam 0.82.0; Jāņa vārds saņemts: [stāvoklis](#0820-turpināt-no-šejienes-3112-1600) |
-| Jauktie vingrinājumi Studio | 0.82.0, zars `claude/project-thread-heaw0a`; uzbūvēts, nav testa vidē: [stāvoklis un nākamais solis](uzdevumi/15_jauktie_vingrinajumi.md) |
+| Testa vide | **0.82.0**, zars `claude/project-thread-r9jpnf` commit `23d1d23`, izvietota 31.12. 17:02 un pārbaudīta dzīvajā adresē, [PR 34](https://github.com/cadet-tools/DrayRay/pull/34) (melnraksts), gaida Jāņa aprobāciju. Kopīgā versija ar Jāņa vārdu „es gaidu ar visiem labojkumiem versiju” (31.12.): pilns rezultāts pēc katra vingrinājuma (B-10), vadības lapas pogas, lodziņš, uzraksti un atskaite (B-11), katram vingrinājumam savs mērķis (B-12), kameras un mērķa brīdinājumu kartītes, redzami rokturi (06-23), balss komandas un klausīšanās (K-10). Pilnais komplekts uz `ca97540`: 167 no 167 grupām, 3113 pārbaudes ar imitāciju ([darbs](https://github.com/cadet-tools/DrayRay/actions/runs/52899544208)); izvietošana aktīvas 0.77.0 aprobācijas laikā ar Jāņa vārdu „maini versiju”. Iepriekšējā: 0.77.0, commit `b6ce0a1` |
+| Aprobācijas soļi par jauno | AP-134 līdz AP-159; jāatkārto AP-54, AP-125, AP-128, AP-139, AP-143, AP-145 līdz AP-149. Pamatkursa teksti ir melnraksts (CONTROL L24) |
+| Ceļā uz testa vidi | nekas; 0.82.0 ir testa vidē: [stāvoklis](#0820-turpināt-no-šejienes-3112-1710) |
+| Jauktie vingrinājumi Studio | testa vidē kopš 0.82.0: [stāvoklis un nākamais solis](uzdevumi/15_jauktie_vingrinajumi.md) |
 | Nākamie plāna darbi | zars `claude/project-thread-wquo68`: [secība](DRYRAY_PLANS.md#paralēlā-izstrāde-kopš-31122026) |
 | Studio | scenāriju bibliotēka (ST 1. solis) ir testa vidē kopš 0.71.0 |
 | Aprobācijas režīms | P16–P25 integrētais aprobācijas režīms (CONTROL K-19), zars `claude/project-thread-fyarxz`; [makets](makets/aprobacijas-rezims/README.md); **testa vidē kopš 31.12.**; gaida īpašnieka praktisko pārbaudi (AP-133). Zaru konsolidācija (K-20) pabeigta 31.12.: [rezultāts](nodosana/ZARI.md#konsolidācija-k-20-rezultāts-31122026) |
@@ -30,25 +30,30 @@ Lapa ir projekta vadības centrs: paralēlie darbi, rinda uz testa vidi, aprobā
 
 Versijas testa vidē nonāk secīgi vienā zarā; pirms push uz PR 34 saskaņo ar citiem aktīvajiem darbiem (CONTROL „Paralēlie darbi”). Visi zari un PR: [plāns](DRYRAY_PLANS.md#zari-un-pr). Noteikumi: [AGENTS.md](../AGENTS.md).
 
-## 0.82.0: turpināt no šejienes (31.12. 16:00)
+## 0.82.0: turpināt no šejienes (31.12. 17:10)
 
-**Jāņa vārds testa videi ir** (31.12. 15:45): „es dodu jā tagad un kad atgriežos ir viss jau iekšā ar visiem jaunumiem”. 15:48: ja pārbaude neiztur, salabo, atkārto tikai to daļu un, ja viss kārtībā, liek iekšā; ja limits aptur, turpina pēc atjaunošanās.
+**Testa vidē ir 0.82.0** kopš 31.12. 17:02 (`r9jpnf` `23d1d23`, [izvietošana](https://github.com/cadet-tools/DrayRay/actions/runs/52986566878), ar Jāņa vārdu 15:45). Publiskā vide un `main`: 0.49.3, nemainīta. 0.81.1 atsevišķi neizvietoja; viss tās saturs ir 0.82.0.
 
-| Versija | Kur | Stāvoklis |
-|---|---|---|
-| 0.81.0 | testa vide, `ca97540` | darbojas |
-| 0.81.1 | `r9jpnf` `d1271b2` | GitHub [darbs 52975868550](https://github.com/cadet-tools/DrayRay/actions/runs/52975868550) pārbauda un izvieto pats. Pirmajā reizē (`80873aa`) 177 no 178: ļoti zems mērķa attēls rezultātā deva kļūdu, salabots `digitalTarget.js` |
-| 0.82.0 | `claude/project-thread-wquo68` | viss kopā: 0.81.1, vadības lapas iekrāsojums (`umzq6v`), balss (`avn2w8`), jauktie vingrinājumi (`heaw0a`); notiek pilnais komplekts lokāli |
+| Kas iekšā | No kurienes |
+|---|---|
+| Labojumi pēc 0.81.0 pārbaudes: „Nav īstais mērķis”, pazudis mērķis, vairāki mērķi, līnija rokturiem, vadības lapa visos vingrinājumos ar 2 vai 1 trāpījumu, lapas veida kods | 0.81.1 |
+| Vadības lapas iekrāsojums lielajā skatā, ciparu un punktu izmērs pēc lapas | `umzq6v` |
+| Balss apmācība, savi vārdi, sava balss, skaņas josla | `avn2w8` |
+| Jauktie vingrinājumi Studio (tikai individuālajā vidē) | `heaw0a`, [uzdevums](uzdevumi/15_jauktie_vingrinajumi.md) |
 
-**Nākamie soļi:** (1) `cd tests/audits && node visi.cjs` uz 0.82.0; neizturēto salabo un atkārto tikai to; (2) apskatīt jauktā vingrinājuma un balss ekrānus (`shots/jauktais-*.png`); (3) iesūtīt `r9jpnf` commit bez `[skip ci]`; ja pilnais komplekts lokāli izturēts uz tā paša koda, der `[sikums]`, citādi GitHub to laiž pats (ap 35 min); (4) dzīvā pārbaude: kājenē versija, mapē `tests/audits`: `TEST_PHRASE="$DRYRAY_TEST_PHRASE" node ../../cloudflare/smoke.cjs https://dryray-tests.cadet-latvia.workers.dev $(gh api repos/cadet-tools/drayray/pulls/34 -q .merge_commit_sha)`; (5) CONTROL: 0.82.0 izvietota, AP soļi no AP-150 (teksti šajā failā un `uzdevumi/15_jauktie_vingrinajumi.md`), `registri.py`; (6) ziņa Jānim.
+**Pārbaudīts (tikai imitācija):** pilnais komplekts lokāli 181 no 181 (`aae8e22`). GitHub 0.81.1 izpildē (177 no 178) atrasts viltus trāpījums: ar ieslēgtu „Mērķa maiņa sērijas laikā” lēns dators kameras pagriešanu pamanīja 0,6–0,7 s pēc šāviena, bet gaidīja 0,5 s. Tagad `shooter.js` `_watchTarget` beigās lapas vietu izmēra no jauna; pirms labojuma 4 no 12, pēc tā 0 no 18 atkārtojumiem ar noslogotu datoru. Pēc labojuma atkārtotas grupas `mekle.cjs` (visas sešas), `drilli.cjs jauktais` un punkti (10, 9, 8, 5, 0). Dzīvajā adresē `smoke.cjs` izturēts.
+
+**Nav pārbaudīts:** īsta kamera, lāzers, roka, mikrofons un drukātas jaunās lapas.
+
+**Gaida Jāni:** aprobācija, jaunie soļi AP-150 līdz AP-159; atkārtot AP-143, AP-145 līdz AP-149 (CONTROL). Agrāk mācītie balss vārdi jāiemāca no jauna. Vecās mērķu lapas der.
+
+**Nākamie soļi:** (1) aprobācijā atrastā labošana; (2) jauktie vingrinājumi vadītāja nodarbībā; (3) 13-01 Arduino mērķis; (4) pamatkursa teksti pēc Jāņa vārda (L24). Nākamais brīvais solis: AP-160. Jaunu testa versiju atkal tikai ar Jāņa vārdu.
 
 **Ja izvietošanu aptur aprobācijas aizsardzība** (panelī saglabāts pēdējās 30 min): neapiet, pēc 30 min `gh api -X POST repos/cadet-tools/drayray/actions/runs/<id>/rerun-failed-jobs`.
 
-**Jānim jāzina:** agrāk mācītie balss vārdi jāiemāca no jauna; vecās mērķu lapas der, jaunas ar piekto kodu var drukāt no testa vides.
-
 **B-13 (roka nospiež vadības lapas pogas):** pēc Jāņa lēmuma poga nostrādā ar diviem trāpījumiem 3 s laikā (`controlSheet.js`, `AGAIN_MS`). Imitācijā viena rokas kustība pogu vairs nenospiež (0 no 288 tuvu kamerai, agrāk 11; pirksts 0 no 324); roku māj četras reizes pēc kārtas: 4 no 144; pirkstu uz pogas uzliek divreiz pēc kārtas: 34 no 324. Ar īstu kameru un lāzeru vēl jāpārbauda. Skaitu maina Iestatījumos, „Vadības lapas poga”: 2 (sākumā) vai 1 (`ui.controlHits`); mērījumi attiecas uz 2.
 
-## Balss apmācība un uztveršana (nākamā versija pēc 0.81.1, zars `claude/project-thread-avn2w8`)
+## Balss apmācība un uztveršana (testa vidē ar 0.82.0, zars `claude/project-thread-avn2w8`)
 
 **Īpašnieka prasības 31.12. (15:03–15:10):** „bals apmācība jāuzlabo un jābūt iespējai ierakstīt savu balsi uz komandu lai nav tikai anglu”; „bals komandas mēdz neķert to jāpārbauda”; „mēdz neuztvert abas”; „pēc apmācības uztver bet pēctam paeeju nedaudz tālāk un netver un tur vajag ielikt indikātoru skaņas stiprumam kā tiešsaistes konferences sistēmām kad testē mikrofonu”.
 
@@ -56,7 +61,7 @@ Versijas testa vidē nonāk secīgi vienā zarā; pirms push uz PR 34 saskaņo a
 
 **Uzbūvēts (0.82.0):** kā strādā un mērījumi: [arhitektūra](DRYRAY_ARCHITECTURE.md), saturs: [CHANGELOG](../CHANGELOG.md). Vecie paraugi neder, vārdi jāiemāca no jauna.
 
-**Nākamie soļi:** (1) īpašnieka vārds testa videi; (2) pilnais komplekts, zaru apvieno `claude/project-thread-r9jpnf`; (3) CONTROL dati: 0.82.0, prasība un aprobācijas solis (vēl NAV ierakstīts).
+**Stāvoklis:** testa vidē; aprobācijas soļi AP-156 un AP-157 ir CONTROL.
 
 **Aprobācijas solis (LV):** Iestatījumi, „Balss komandas”. 1) „Pārbaudīt mikrofonu” vai „Izmēģināt”: runā no treniņa vietas, josla pārsniedz svītru. 2) „Iemācīt savus vārdus”: pasaki tos pie mikrofona un pēc atskaites no treniņa vietas. 3) Izmēģini no turienes katru vārdu desmit reizes; pieraksti, cik reižu nesaprata. 4) Treniņā ar vārdiem sāc, apturi un turpini. 5) Ieslēdz „Balss”, ieraksti „Uguni” un „Stop” savā balsī un sāc sēriju: skan tavs ieraksts, un pati programmas balss sēriju nesāk.
 **EN:** Settings, Voice commands. 1) Test the microphone (or Try it): speak from the training place, the bar goes past the line. 2) Teach your words at the microphone and, after the countdown, from the training place. 3) Try each word ten times from there and note the misses. 4) In training start, stop and continue with the words. 5) Turn the voice on, record “Fire” and “Stop” in your voice and start a series: your recording is heard and it does not start a series by itself.

@@ -1,6 +1,6 @@
 # 15. Jauktie vingrinājumi Studio
 
-Zars `claude/project-thread-heaw0a`, sākts no `r9jpnf` `80873aa` (0.81.1). Integrācija: pēc 0.81.1 izvietošanas un īpašnieka „jā” ieliet `claude/project-thread-r9jpnf`. PR neatver un r9jpnf neraksta, kamēr notiek izvietošana.
+**Testa vidē** ar 0.82.0 (31.12. 17:02, `r9jpnf` `23d1d23`); aprobācijas solis AP-158. Zars `claude/project-thread-heaw0a` ir iekļauts. Vēl nav: jauktie vingrinājumi vadītāja nodarbībā.
 
 ## Īpašnieka prasība (31.12.2026.)
 

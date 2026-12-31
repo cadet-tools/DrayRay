@@ -72,10 +72,10 @@ Automātiskajai mērķa atrašanai pēc lapas atvēršanas bez interneta vēl va
 | 06-22 | 06 | Vadības lapas lodziņš: maināms izmērs, ko atceras, stūru kodi, zils uztveres laukums un pogu krāsas (sākt zaļa, apturēt sarkana, notīrīt dzeltena) | gaida aprobāciju |
 | 06-23 | 06 | Rokturi starp dalībnieku logiem, kameru logiem un pie sānu paneļa: vienmēr redzami, ar līniju caur vidu | gaida aprobāciju |
 | 06-24 | 06 | Vadības lapas uzraksti: lodziņā, kura lapa un ko tā vada, norāde par otru lapu; uz drukātās lapas liels „LAPA 2” vai „VISI”; sarkanā maska lodziņā pēc vadības lapas sliekšņa; starta atskaite 3, 2, 1 vienāda no lapas un ar pogu, arī precizitātes vingrinājumos | gaida aprobāciju |
-| 06-25 | 06 | Vadības lapa der visos vingrinājumos (viens šāvējs vai vingrinājums: ar jebkuru numuru), pasaka iemeslu, ja sākt nevar; lodziņu velk līdz visām loga malām | queued |
-| 06-26 | 06 | Vadības lapa iekrāsota arī lielajā kameras skatā; kodu cipari, „AUGŠA” un trāpījumu punkti pielāgojas lapas izmēram kadrā | queued |
-| 06-27 | 06 | Pazudis mērķis: skats atiet un meklē citu lapu, par brīvu lapu jautā „Izmantot”; mērķa maiņa sērijas laikā ar slēdzi; „Netvert” pietuvina katru mērķi | queued |
-| 06-28 | 06 | Lapas veida kods (piektais kods) un nākamais drukas numurs; no divām lapām ar vienu numuru programma ņem derīgo | queued |
+| 06-25 | 06 | Vadības lapa der visos vingrinājumos (viens šāvējs vai vingrinājums: ar jebkuru numuru), pasaka iemeslu, ja sākt nevar; lodziņu velk līdz visām loga malām | gaida aprobāciju |
+| 06-26 | 06 | Vadības lapa iekrāsota arī lielajā kameras skatā; kodu cipari, „AUGŠA” un trāpījumu punkti pielāgojas lapas izmēram kadrā | gaida aprobāciju |
+| 06-27 | 06 | Pazudis mērķis: skats atiet un meklē citu lapu, par brīvu lapu jautā „Izmantot”; mērķa maiņa sērijas laikā ar slēdzi; „Netvert” pietuvina katru mērķi | gaida aprobāciju |
+| 06-28 | 06 | Lapas veida kods (piektais kods) un nākamais drukas numurs; no divām lapām ar vienu numuru programma ņem derīgo | gaida aprobāciju |
 | 07-01 | 07 | Veidot, izmēģināt, saglabāt, eksportēt un importēt savus uzdevumus | plānots |
 | 07-02 | 07 | Studio sāk būvēt jau tagad, paralēli pārējam | gaida aprobāciju |
 | 07-03 | 07 | Pirmais Studio rīks: izvēlies mērķi un skaitu, sagatavo drukāšanai ar dažādiem stūru kodiem (nevis vienkārši «drukāt visu») | gaida aprobāciju |
@@ -88,7 +88,7 @@ Automātiskajai mērķa atrašanai pēc lapas atvēršanas bez interneta vēl va
 | 07-10 | 07 | Ceļvedis lietotājam, līdzīgs RouteMaster. Apstiprināts: divos soļos pēc lielo izmaiņu apvienošanas; vispirms sākuma ekrāns un «Pirmā iepazīšanās», pēc tavas pārbaudes pārējais. Ikona izvēlnē, sadaļas ceļvedis no sadaļas, kopējais progress, ritināšana telefonā, jaunumu atzīme | gaida aprobāciju |
 | 07-11 | 07 | Studio ST01–ST16, 1. solis: scenāriju bibliotēka, priekšskatījums, imports un eksports (zars claude/project-thread-pm6k14, docs/uzdevumi/07_studio.md) | gaida aprobāciju |
 | 07-12 | 07 | Studio ST01–ST16 pārējie soļi: atvēršana nodarbībā, rezultātu sasaiste, profili, aprīkojums, Drive | plānots |
-| 07-13 | 07 | Jaukts vingrinājums Studio: pats izvēlies, kurus vingrinājumus un mērķus likt kopā (piemēram, figūras un gredzenus); punkti katrai lapai un kopā | queued |
+| 07-13 | 07 | Jaukts vingrinājums Studio: pats izvēlies, kurus vingrinājumus un mērķus likt kopā (piemēram, figūras un gredzenus); punkti katrai lapai un kopā | gaida aprobāciju |
 | 08-01 | 08 | Dienas izaicinājums | gaida aprobāciju |
 | 08-02 | 08 | Pamatkurss: drošība, stāja, satvēriens, tēmēšana, elpošana, mēlīte, sērija, ieskaite | gaida aprobāciju |
 | 09-02 | 09 | Nodarbība ar visiem uzdevumu veidiem, dueļiem un trasēm | plānots |
@@ -121,7 +121,7 @@ Automātiskajai mērķa atrašanai pēc lapas atvēršanas bez interneta vēl va
 | K-18 | K | DRYRAY CONTROL aprobācijā sadaļa «Piezīmes no Claude saziņas»: visas sarunā teiktās piezīmes ar stāvokli un atzīmēšanu | gaida aprobāciju |
 | K-19 | K | Integrētais aprobācijas režīms testa vidē (P16–P25): slēdzis, ceļvedis pa soļiem, notikumu un kļūdu fiksēšana, komentāri, progress, sinhronizācija ar CONTROL, vēsture | testa vidē |
 | K-20 | K | Visu izstrādes zaru konsolidācija vienā testa versijā | testa vidē |
-| K-21 | K | Balss: savi vārdi jebkurā valodā, mācīšana no treniņa vietas, skaņas stipruma josla, savā balsī ierakstītas komandas; uztver arī klusāk un no tālienes | queued |
+| K-21 | K | Balss: savi vārdi jebkurā valodā, mācīšana no treniņa vietas, skaņas stipruma josla, savā balsī ierakstītas komandas; uztver arī klusāk un no tālienes | gaida aprobāciju |
 
 ## Līdz 1.0: jau apvienots, publicēts vai apstiprināts (43)
 

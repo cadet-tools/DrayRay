@@ -1,6 +1,6 @@
 # Aprobācijas plāns
 
-Ģenerēts ar [registri.py](registri.py). Testa versija: **0.81.0**. Aprobāciju atzīmē tikai [DRYRAY CONTROL](https://dryray-control.cadet-latvia.workers.dev); šis ir pilnais saraksts, no kā veidot punktus, un pamats P16–P25 režīmam.
+Ģenerēts ar [registri.py](registri.py). Testa versija: **0.82.0**. Aprobāciju atzīmē tikai [DRYRAY CONTROL](https://dryray-control.cadet-latvia.workers.dev); šis ir pilnais saraksts, no kā veidot punktus, un pamats P16–P25 režīmam.
 
 Statusi: Nav pārbaudīts, Aprobācija uzsākta, Aprobēts, Aprobēts ar piezīmēm, Neizturēja pārbaudi, Gaida labojumu, Gaida atkārtotu aprobāciju, Bloķēts, Nav attiecināms (ar pamatojumu). Automātiska pārbaude nav aprobācija. Agrāks apstiprinājums neattiecas automātiski uz jaunu versiju: ja iespēja mainīta, statusu maina uz „Gaida atkārtotu aprobāciju” un veco ierakstu patur; nesaistīts labojums aprobāciju neanulē.
 
@@ -94,7 +94,7 @@ Punkta ID ir `APR-` + prasības ID. Komentārs, pierādījumi un datums tukši, 
 | APR-06-23 | Rokturi starp dalībnieku logiem, kameru logiem un pie sānu paneļa: vienmēr redzami, ar līniju caur vidu | Trases un taktiskie uzdevumi | 0.81.0 | dators, web kamera (Logi C270), sarkans lāzers | jā | Nav pārbaudīts | – | – | – |
 | APR-06-24 | Vadības lapas uzraksti: lodziņā, kura lapa un ko tā vada, norāde par otru lapu; uz drukātās lapas liels „LAPA 2” vai „VISI”; sarkanā maska lodziņā pēc vadības lapas sliekšņa; starta atskaite 3, 2, 1 vienāda no lapas un ar pogu, arī precizitātes vingrinājumos | Trases un taktiskie uzdevumi | 0.81.0 | dators + papīra druka | jā | Nav pārbaudīts | – | – | – |
 | APR-06-25 | Vadības lapa der visos vingrinājumos (viens šāvējs vai vingrinājums: ar jebkuru numuru), pasaka iemeslu, ja sākt nevar; lodziņu velk līdz visām loga malām | Trases un taktiskie uzdevumi | 0.81.1 | dators, web kamera (Logi C270), sarkans lāzers | jā | Nav pārbaudīts | – | – | – |
-| APR-06-26 | Vadības lapa iekrāsota arī lielajā kameras skatā; kodu cipari, „AUGŠA” un trāpījumu punkti pielāgojas lapas izmēram kadrā | Trases un taktiskie uzdevumi | 0.81.2 | dators, web kamera (Logi C270), sarkans lāzers | jā | Nav pārbaudīts | – | – | – |
+| APR-06-26 | Vadības lapa iekrāsota arī lielajā kameras skatā; kodu cipari, „AUGŠA” un trāpījumu punkti pielāgojas lapas izmēram kadrā | Trases un taktiskie uzdevumi | 0.82.0 | dators, web kamera (Logi C270), sarkans lāzers | jā | Nav pārbaudīts | – | – | – |
 | APR-06-27 | Pazudis mērķis: skats atiet un meklē citu lapu, par brīvu lapu jautā „Izmantot”; mērķa maiņa sērijas laikā ar slēdzi; „Netvert” pietuvina katru mērķi | Trases un taktiskie uzdevumi | 0.81.1 | dators, web kamera (Logi C270), sarkans lāzers | jā | Nav pārbaudīts | – | – | – |
 | APR-06-28 | Lapas veida kods (piektais kods) un nākamais drukas numurs; no divām lapām ar vienu numuru programma ņem derīgo | Trases un taktiskie uzdevumi | 0.81.1 | dators + papīra druka | jā | Nav pārbaudīts | – | – | – |
 | APR-07-01 | Veidot, izmēģināt, saglabāt, eksportēt un importēt savus uzdevumus | DRYRAY Studio | vēl nav uzbūvēts | dators un telefons, Chrome un Safari | – | Nav pārbaudīts | – | – | – |
@@ -287,13 +287,23 @@ Punkta ID ir `APR-` + prasības ID. Komentārs, pierādījumi un datums tukši, 
 | AP-140 | Pamatkurss un tā teksti | 0.77.0 | Nav pārbaudīts | – |
 | AP-141 | Rezultātu pārskats PDF failā | 0.77.0 | Nav pārbaudīts | – |
 | AP-142 | Pilns rezultāts pēc katra vingrinājuma | 0.81.0 | Nav pārbaudīts | – |
-| AP-143 | Vingrinājums pieņem tikai savu mērķa lapu | 0.81.0 | Nav pārbaudīts | – |
+| AP-143 | Vingrinājums pieņem tikai savu mērķa lapu | 0.81.0, 0.82.0 | Nav pārbaudīts | Atkārtot: sadaļa mainīta 0.82.0 |
 | AP-144 | „Atmiņa” un „Ķīlnieks”: iekrāsotās vietas | 0.81.0 | Nav pārbaudīts | – |
-| AP-145 | Vadības lapa ar īstu lāzeru | 0.81.0 | Nav pārbaudīts | – |
-| AP-146 | Balss: programma dzird „Uguni!” un „Stop!” | 0.81.0 | Nav pārbaudīts | – |
-| AP-147 | Balss: programma pie pogām saka „Uguni!” un „Stop!” | 0.81.0 | Nav pārbaudīts | – |
-| AP-148 | Rokturi starp logiem | 0.81.0 | Nav pārbaudīts | – |
-| AP-149 | Kameras un mērķa brīdinājumu kartītes | 0.81.0 | Nav pārbaudīts | – |
+| AP-145 | Vadības lapa ar īstu lāzeru | 0.81.0, 0.82.0 | Nav pārbaudīts | Atkārtot: sadaļa mainīta 0.82.0 |
+| AP-146 | Balss: programma dzird „Uguni!” un „Stop!” | 0.81.0, 0.82.0 | Nav pārbaudīts | Atkārtot: sadaļa mainīta 0.82.0 |
+| AP-147 | Balss: programma pie pogām saka „Uguni!” un „Stop!” | 0.81.0, 0.82.0 | Nav pārbaudīts | Atkārtot: sadaļa mainīta 0.82.0 |
+| AP-148 | Rokturi starp logiem | 0.81.0, 0.82.0 | Nav pārbaudīts | Atkārtot: sadaļa mainīta 0.82.0 |
+| AP-149 | Kameras un mērķa brīdinājumu kartītes | 0.81.0, 0.82.0 | Nav pārbaudīts | Atkārtot: sadaļa mainīta 0.82.0 |
+| AP-150 | „Nav īstais mērķis” un aizsegti stūri | 0.82.0 | Nav pārbaudīts | – |
+| AP-151 | Vairāki mērķi vienai personai | 0.82.0 | Nav pārbaudīts | – |
+| AP-152 | Pazudis mērķis: programma meklē citu | 0.82.0 | Nav pārbaudīts | – |
+| AP-153 | Mērķa maiņa sērijas laikā | 0.82.0 | Nav pārbaudīts | – |
+| AP-154 | Vadības lapa: divi vai viens trāpījums un visi vingrinājumi | 0.82.0 | Nav pārbaudīts | – |
+| AP-155 | Lapas ar vienu numuru un jaunais lapas kods | 0.82.0 | Nav pārbaudīts | – |
+| AP-156 | Balss: savi vārdi un skaņas stiprums no treniņa vietas | 0.82.0 | Nav pārbaudīts | – |
+| AP-157 | Balss: programma runā tavā balsī | 0.82.0 | Nav pārbaudīts | – |
+| AP-158 | Jaukts vingrinājums Studio | 0.82.0 | Nav pārbaudīts | – |
+| AP-159 | Vadības lapa un trāpījumu punkti lielajā skatā | 0.82.0 | Nav pārbaudīts | – |
 
 ## C. Agrākās aprobāciju kārtas (vēsture, neko nedzēst)
 
@@ -344,7 +354,7 @@ Defekts nav slēgts tikai tāpēc, ka labots: vajag atkārtotu pārbaudi un Jā�
 | B-08 | Ceļvedis: solī „Dalībnieki” nav izskaidroti iestatījumi | 0.74.0 | 0.74.1 | tehniski novērsts, gaida atkārtotu pārbaudi | 07-10 | AP-76, AP-135 | 920ee4c | – |
 | B-09 | Ceļveža sadaļa: starp kartītēm ir tukši robi | 0.74.0 | 0.74.1 | tehniski novērsts, gaida atkārtotu pārbaudi | 07-10 | AP-76, AP-136 | 920ee4c | – |
 | B-10 | Pēc vingrinājuma redzami tikai skaitļi, bez mērķa, atskaņošanas un analīzes | 0.77.0 | 0.81.0 | tehniski novērsts, gaida atkārtotu pārbaudi | 05-05, 05-06, 08-01 | AP-139, AP-142 | ca97540 | – |
-| B-13 | Rokas aizsardzība vadības lapai nedarbojas līdz galam | 0.81.0 | – | labojums izstrādē | 06-19 | AP-145 | – | iekļaut nākamajā testa versijā, pārbaude ar īstu kameru un lāzeru |
+| B-13 | Rokas aizsardzība vadības lapai nedarbojas līdz galam | 0.81.0 | 0.82.0 | tehniski novērsts, gaida atkārtotu pārbaudi | 06-19 | AP-154 | 23d1d23 | iekļaut nākamajā testa versijā, pārbaude ar īstu kameru un lāzeru |
 | B-12 | Vingrinājums pieņem jebkuru mērķa lapu; „Atmiņa” uz mērķa neko neiekrāso | 0.77.0 | 0.81.0 | tehniski novērsts, gaida atkārtotu pārbaudi | 05-04, 05-05, 05-06 | AP-143, AP-144 | ca97540 | – |
 | B-11 | Vadības lapas pogas slikti uztver lāzeru | 0.77.0 | 0.81.0 | tehniski novērsts, gaida atkārtotu pārbaudi | 06-19 | AP-54, AP-145 | e0be42d, 1a4fe21 | – |
 | K19 | Viltus trāpījumu filtrs nesalīdzina ar stūra koda vietu | 0.81.0 | – | atvērts | 11-01 | – | – | aprobācijas solis, labojums (plānots 11. posmā) |
