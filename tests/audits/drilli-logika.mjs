@@ -171,4 +171,41 @@ try { register([drill('exam'), drill('exam')]); } catch (_) { dup = true; }
 ok('divus vingrinājumus ar vienu id noraida', dup);
 ok('katram vingrinājumam ir reģistrēts noteikums ar aprēķinu', DRILLS.every((d) => typeof RULES[d.rule]?.evaluate === 'function' && typeof RULES[d.rule]?.key === 'function'));
 
+// ---------- Jauktais vingrinājums (Studio) ----------
+{
+  const { cleanMix, mixDrill, windowsOf, mixable } = await import('../../app/src/drills/mix.js');
+  const { result, plan, finished } = await import('../../app/src/drills/rules.js');
+  const store = await import('../../app/src/scenarios/store.js');
+  const run = (raw, shots, ctx = {}, random = () => 0) => { const d = mixDrill(cleanMix(raw), 'x'); const pl = plan(d, d.sheets.length, random); return { d, pl, r: result(d, shots(pl), { ...pl, aspect: 273 / 186, widthCm: 18.6, ...ctx }) }; };
+  const ring = (t, score, target = 1) => ({ t, u: 0.5, v: 0.7, score, target });
+  const figure = (id, t, target = 2) => ({ ...shapeZone(id, t), target });
+  const both = { order: 'together', parts: [{ exercise: 'custom', shots: 3 }, { exercise: 'memory', points: 10 }] };
+  const a = run(both, (pl) => [ring(1, 9), figure(pl.parts[1].zones[0], 2), ring(3, 7), figure(pl.parts[1].zones[1], 4), figure(pl.parts[1].zones[2], 5), ring(6, 10)], { now: 6 });
+  ok('jauktais: punkti katrai lapai un kopā', a.r.parts.map((p) => `${p.score}/${p.max}`).join() === '26/30,30/30' && a.r.score === 56 && a.r.max === 60 && a.r.done && finished(a.d, a.r), a.r);
+  ok('jauktais: ar „Atmiņu” sākas ar iegaumēšanu', a.d.memory && a.d.start === 'nejauss');
+  const wrong = sheetById('shapes').zones.find((z) => !a.pl.parts[1].zones.includes(z.id)).id;
+  const b = run(both, () => [figure(wrong, 1)], { now: 2 });
+  ok('jauktais: nepareiza figūra ir kļūda bez punktiem', b.r.parts[1].score === 0 && b.r.parts[1].result.errors === 1 && !b.r.over);
+  const more = run(both, () => [1, 2, 3, 4].map((t) => ring(t, 5)), { now: 5 });
+  ok('jauktais: liekus šāvienus pēc daļas beigām neskaita', more.r.parts[0].score === 15 && more.r.shots.length === 3);
+  const late = run({ ...both, parts: [{ exercise: 'custom', shots: 3, seconds: 5 }, both.parts[1]] }, () => [ring(2, 9), ring(7, 9)], { now: 8 });
+  ok('jauktais: daļas laiks beidzas arī bez šāviena', late.r.parts[0].state === 'late' && late.r.parts[0].score === 9 && late.r.parts[1].state === 'now', late.r.parts);
+
+  const turns = { order: 'turns', parts: [{ exercise: 'custom', shots: 2 }, { exercise: 'dots', points: 5, seconds: 20 }, { exercise: 'speed' }] };
+  const w = windowsOf(cleanMix(turns));
+  ok('jauktais pēc kārtas: vienai lapai viens mērķis', w.at.join() === '0,1,0' && w.sheets.length === 2, w);
+  ok('jauktais reizē: katrai daļai savs mērķis', windowsOf(cleanMix({ ...turns, order: 'together' })).sheets.length === 3);
+  const dot = (n, t) => ({ ...on('dots', t, ...(() => { const z = sheetById('dots').zones[n - 1]; return [12 + z.cx * 186, 12 + z.cy * 186]; })()), target: 2 });
+  const c = run(turns, () => [ring(1, 8), dot(1, 1.5), ring(2, 9), dot(1, 3), dot(2, 4), ring(5, 10), ring(23, 10)], { now: 24 });
+  ok('jauktais pēc kārtas: cita lapa pirms laika ir kļūda, nevis punkti', c.r.parts[0].score === 17 && c.r.parts[0].stray === 1 && c.r.parts[1].score === 10 && c.r.parts[1].stray === 1, c.r.parts);
+  ok('jauktais pēc kārtas: nākamā daļa sākas ar iepriekšējās beigām', c.r.parts[1].state === 'late' && c.r.parts[2].from === 22 && c.r.parts[2].score === 10 && c.r.active === 2, c.r.parts.map((p) => [p.from, p.end, p.state]));
+  const g = run({ order: 'together', parts: [{ exercise: 'countdown-301' }, { exercise: 'hostage' }] }, () => [on('sectors', 1, 105, 98), { ...on('hostage', 2, 132, 111), target: 2 }], { now: 3 });
+  ok('jauktais: atņemtie punkti un ķīlnieks', g.r.parts[0].score === 60 && g.r.parts[0].max === 301 && g.r.parts[1].score === 0 && g.r.parts[1].result.errors === 1, g.r.parts);
+  ok('jauktais: katru derīgo vingrinājumu var vērtēt', mixable().length >= 20 && mixable().every((id) => { const x = run({ parts: [{ exercise: id }, { exercise: 'custom', shots: 1 }] }, () => [ring(1, 5, 2)], { now: 1 }); return Number.isFinite(x.r.max) && x.r.score === 5; }), mixable());
+  ok('jauktais: dueļus, kārtas un vairākus mērķus neņem', !['duel-hostage', 'signal', 'call', 'choice', 'free'].some((id) => mixable().includes(id)));
+  const s = store.clean({ exercise: 'mix', name: 'x', modes: 'both', mix: { order: 'zz', parts: [{ exercise: 'p5', shots: 7, seconds: 9999 }, { exercise: 'signal' }, { exercise: 'find', points: 3 }] } });
+  ok('jauktais: nederīgu importu sakārto', s.modes === 'solo' && s.mix.order === 'together' && s.mix.parts.map((p) => `${p.exercise}:${p.shots}:${p.seconds}:${p.points}`).join() === 'custom:7:null:null,find:null:30:10' && s.targets.map((x) => x.id).join() === 'rings,shapes', s);
+  ok('jauktais: režīmi', store.obstacles(s, 'leader').join() === 'mix' && !store.obstacles(s, 'solo').length && store.obstacles(store.clean({ exercise: 'mix' }), 'solo').join() === 'parts' && store.same(s, store.clean(JSON.parse(JSON.stringify(s)))));
+}
+
 process.exit(bad ? 1 : 0);

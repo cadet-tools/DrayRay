@@ -42,8 +42,8 @@ export class DrillRun {
   _set(phase, note = null) { this.phase = phase; this.note = note; this.onChange(); }
   _later(ms, fn) { const token = this._token; setTimeout(() => { if (token === this._token) fn(); }, ms); }
 
-  // Visi vingrinājuma logi redz mērķi un kamera strādā.
-  get isReady() { return this.players.length >= (this.lesson ? this.minPlayers : 1) && this.players.every((p) => p.shooters.every((s) => ready(s) && !this.missingTargets(s))); }
+  // Visi vingrinājuma logi redz mērķi un kamera strādā. Jauktajā arī jāzina, ka katrā logā ir tā daļas lapa.
+  get isReady() { return this.players.length >= (this.lesson ? this.minPlayers : 1) && this.players.every((p) => p.shooters.every((s) => ready(s) && !this.missingTargets(s) && (!this.drill.parts || s.sheetKnown))); }
   missingTargets(s) { return this.lesson && this.targets > 1 && s.extras.length + 1 < this.targets; }
 
   start() {

@@ -84,6 +84,10 @@ async function done(p) {
     rows: await p.$$eval('#drillResult .drill-table tbody tr', (rows) => rows.map((r) => [...r.children].map((c) => c.textContent)))
   };
 }
+const fullMix = async (p, dots) => {
+  const list = await p.$$eval('#drillResult .drill-review', (all) => all.map((x) => [x.querySelectorAll('.dt-shot').length, x.querySelectorAll('.drill-shots tbody tr').length, !!x.querySelector('.drill-replay')]));
+  ok('katrai daļai mērķis, šāvieni un atskaņošana', JSON.stringify(list) === JSON.stringify(dots.map((n) => [n, n, true])), list);
+};
 const history = (p) => p.evaluate(() => JSON.parse(localStorage.getItem('dryray_results_v1') || '{"list":[]}').list);
 const noErrors = (p) => ok('nav JS kļūdu', !p.errs.length, p.errs);
 
@@ -617,6 +621,96 @@ const G = {
     noErrors(p);
   },
   // Katram vingrinājumam sava lapa: ar citu sākt nevar; ja kamerā ir arī derīgā, logs to paņem pats.
+  // Studio saliktais jauktais: gredzeni un figūras, punkti katrai lapai un kopā, rezultāts, vēsture.
+  async jauktais(b) {
+    for (const [width, height] of [[1366, 768], [390, 844]]) {
+      const p = await open(b, { sheets: 2, vp: { width, height } });
+      const fits = () => p.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
+      const shapes = (await printed(p.context(), 'shapes', 2))[1];
+      await p.bringToFront();
+      // Lapas ir otrādi: Mērķis 1 ir figūras, Mērķis 2 ir gredzeni; logiem tās jāsamaina pašiem.
+      const shapes1 = (await printed(p.context(), 'shapes', 1))[0];
+      await p.bringToFront();
+      const swapped = width > 600;
+      await p.evaluate(([u, pos]) => window.__sim.load(u, pos), [swapped ? [shapes1, L.sheets[1]] : [L.sheets[0], shapes], PLACES.slice(0, 2)]);
+      const [rings, figures] = swapped ? [1, 0] : [0, 1];
+      await p.evaluate(() => { location.hash = '#/studio'; });
+      await p.click('.studio [data-key=sc-mix]');
+      ok(`${width}: paraugā ir gredzeni un figūras`, (await p.$$('.mix-part')).length === 2 && await p.inputValue('[data-key=mix-exercise1]') === 'find');
+      await p.fill('[data-key=sc-name]', 'Gredzeni un atmiņa');
+      await p.fill('[data-key=mix-shots0]', '3'); await p.press('[data-key=mix-shots0]', 'Tab');
+      await p.selectOption('[data-key=mix-exercise1]', 'memory');
+      await p.selectOption('[data-key=mix-points1]', '5');
+      await p.click('[data-key=mix-add]');
+      ok(`${width}: pievieno trešo daļu`, (await p.$$('.mix-part')).length === 3);
+      await p.click('[data-key=mix-drop2]');
+      ok(`${width}: redaktors ietilpst platumā`, await fits());
+      await p.screenshot({ path: `shots/jauktais-redaktors-${width}.png`, fullPage: true });
+      await p.click('[data-key=sc-save]');
+      ok(`${width}: priekšskatījums pasaka sastāvu un režīmus`, (await text(p, '.sc-contents, .sc-preview')).includes('5 p. par pareizu') && await p.$('.sc-compat li[data-mode=leader].no') && await p.$('.sc-compat li[data-mode=solo].yes'));
+      await p.screenshot({ path: `shots/jauktais-studio-${width}.png`, fullPage: true });
+      await p.click('[data-key=sc-start]');
+      await p.click('#safetyOk');
+      await p.waitForFunction(() => document.querySelector('#drillStart') && !document.querySelector('#drillStart').disabled, null, { timeout: 40000 });
+      ok(`${width}: katram logam sava lapa`, (await p.$$eval('.target-select', (l) => l.slice(0, 2).map((x) => x.value))).join() === `${rings},${figures}`, await p.$$eval('.target-select', (l) => l.map((x) => x.value)));
+      await go(p);
+      const want = await p.evaluate(async () => (await import('/src/targets/catalog.js')).sheetById('shapes').zones.filter((z) => !z.noShoot).map((z) => z));
+      const order = await p.evaluate(async () => { const { plan } = await import('/src/drills/rules.js'); const { drill } = await import('/src/drills/catalog.js'); return plan(drill('memory'), 1, () => 0).zones; });
+      const mid = (id) => { const z = want.find((x) => x.id === id); const [u, v] = z.shape === 'circle' ? [z.cx, z.cy] : z.shape === 'rect' ? [z.x + z.w / 2, z.y + z.h / 2] : [z.points.reduce((a, q) => a + q[0], 0) / z.points.length, z.points.reduce((a, q) => a + q[1], 0) / z.points.length]; return [12 + u * 186, 12 + v * 186]; };
+      await shot(p, rings);
+      await at(p, figures, ...mid(order[0]));
+      await shot(p, rings, 0, 12);
+      await at(p, figures, ...mid(want.find((z) => !order.includes(z.id)).id));
+      await p.waitForFunction(() => /^5 /.test(document.querySelector('.drill-board [data-part="2"] span').textContent));
+      await p.screenshot({ path: `shots/jauktais-norise-${width}.png` });
+      ok(`${width}: norisē ietilpst platumā`, await fits());
+      await at(p, figures, ...mid(order[1]));
+      await at(p, figures, ...mid(order[2]));
+      await shot(p, rings);
+      await p.waitForSelector('#app[data-drill-done] #drillResult h2', { timeout: 40000 });
+      const rows = await p.$$eval('.mix-table tr', (l) => l.map((r) => [...r.children].map((c) => c.textContent)));
+      const ringPoints = Number(rows[1][2].split(' /')[0]);
+      ok(`${width}: punkti katrai lapai un kopā`, ringPoints >= 27 && ringPoints <= 30 && rows[2][2] === '15 / 15' && rows[2][4] === '1' && await text(p, '.drill-big') === `${ringPoints + 15} / 45`, rows);
+      await fullMix(p, [3, 4]);
+      ok(`${width}: rezultāts ietilpst platumā`, await fits());
+      await p.screenshot({ path: `shots/jauktais-rezultats-${width}.png` });
+      const kept = await history(p);
+      ok(`${width}: vēsturē viens ieraksts ar daļām`, kept.length === 1 && kept[0].exercise === 'mix' && kept[0].mix.name === 'Gredzeni un atmiņa' && kept[0].total === ringPoints + 15 && kept[0].scenarioId && kept[0].shots.every((s) => s.part), kept);
+      await p.click('#drillResult [data-route=studio]');
+      await p.waitForSelector('.studio [data-key=sc-start]');
+      await p.evaluate(() => { location.hash = '#/progress'; });
+      await p.click('.hist-item');
+      ok(`${width}: vēsturē katrai daļai savs mērķis`, (await p.$$eval('.hist-mix figure', (l) => l.map((f) => f.querySelectorAll('.dt-shot').length))).join() === '3,4' && (await text(p, '.hist-head b')) === `${ringPoints + 15} / 45`);
+      await p.screenshot({ path: `shots/jauktais-vesture-${width}.png` });
+      noErrors(p);
+      await p.context().close();
+    }
+  },
+  // Pēc kārtas: viena gredzenu lapa divām daļām, trešā daļa ar laika limitu; angliski.
+  async jauktaisKartas(b) {
+    const p = await open(b, { sheets: 1, lang: 'en' });
+    await p.evaluate(async () => {
+      const m = await import('/src/scenarios/store.js');
+      m.put(m.clean({ name: 'Two in a row', exercise: 'mix', mix: { order: 'turns', parts: [{ exercise: 'custom', shots: 2 }, { exercise: 'speed', shots: 2 }, { exercise: 'custom', shots: 5, seconds: 2 }] } }));
+      location.hash = '#/studio';
+    });
+    await p.locator('.sc-card', { hasText: 'Two in a row' }).click();
+    ok('angļu priekšskatījumā nav latviešu burtu', !/[āčēģīķļņšūž]/i.test(await text(p, '.sc-preview')), await text(p, '.sc-preview'));
+    await p.click('[data-key=sc-start]'); await p.click('#safetyOk');
+    await p.waitForFunction(() => document.querySelector('#drillStart') && !document.querySelector('#drillStart').disabled, null, { timeout: 40000 });
+    ok('vienai lapai viens logs', (await p.$$('#shooterGrid .shooter')).length === 1);
+    await p.click('#drillStart'); await phase(p, 'go'); await settle(p);
+    ok('pasaka, kura daļa tagad', (await text(p, '.drill-message')).startsWith('Now 1. Precision 2'), await text(p, '.drill-message'));
+    await volley(p, [[0], [0]]);
+    await p.waitForFunction(() => document.querySelector('.drill-message').textContent.startsWith('Now 2. Speed'));
+    await volley(p, [[0], [0]]);
+    await p.waitForSelector('#app[data-drill-done] #drillResult h2', { timeout: 15000 });
+    const rows = await p.$$eval('.mix-table tbody tr', (l) => l.map((r) => [...r.children].map((c) => c.textContent)));
+    ok('daļas beidzas pēc kārtas, trešā ar laiku', rows.map((r) => r[3]).join() === '2 / 2,2 / 2,0 / 0' && rows[2][2] === '0 / 50', rows);
+    ok('pārtrauc un sāk vēlreiz no nulles', await (async () => { await p.click('#drillResult button.go'); await phase(p, 'go'); return (await text(p, '.drill-board [data-part="1"] span')) .startsWith('0 /'); })());
+    await p.click('#drillStop'); await phase(p, 'ready');
+    noErrors(p);
+  },
   async nepareizaLapa(b) {
     const p = await open(b, { sheets: 1 });
     const c = p.context();

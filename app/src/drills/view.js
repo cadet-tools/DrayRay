@@ -277,7 +277,7 @@ export class DrillView {
     if (wrong) return run.drill.parts ? t('mix.needSheets') : t(sheetNeed(wrong.wrongSheet));
     if (this.lesson && run.players.length < run.minPlayers) return t('drill.needPlayers', { n: run.minPlayers });
     if (run.players.some((p) => p.shooters.some((s) => run.missingTargets(s)))) return t('drill.lessonTargets', { n: run.targets });
-    return t('drill.needTarget');
+    return t(run.drill.parts ? 'mix.needSheets' : 'drill.needTarget');
   }
 
   _done(summary) {

@@ -85,10 +85,13 @@ export function maxOf(part, partPlan, fired = 0) {
   return top * (d.rule === 'atrums' ? Math.max(d.shots, fired) : d.shots ?? fired);
 }
 
+// Šāviens, ar kuru beidzās iepriekšējā daļa, nākamajā vairs neskaitās.
+const since = (s, from) => s.t > from || (!from && s.t === 0);
+
 // Viena daļa: pa vienam šāvienam, līdz uzdevums izpildīts. Beidzas ar pēdējo šāvienu vai laika limitu.
 function runPart(part, shots, ctx, from, now) {
   const d = part.drill, until = d.timeLimit === null ? Infinity : from + d.timeLimit;
-  const list = shots.filter((s) => s.target === part.window + 1 && s.t >= from && s.t <= until).map((s) => ({ ...s, t: s.t - from }));
+  const list = shots.filter((s) => s.target === part.window + 1 && since(s, from) && s.t <= until).map((s) => ({ ...s, t: s.t - from }));
   let r = result(d, [], ctx), used = [], kept = [], done = false;
   for (const s of list) {
     used.push(s);
@@ -114,7 +117,7 @@ const mix = {
       const own = { ...ctx, ...ctx.parts[i] };
       const x = from === null ? { result: result(part.drill, [], own), shots: [], end: null, state: 'wait' } : runPart(part, list, own, from, now);
       // Pēc kārtas: šāvieni citās lapās, kamēr notiek šī daļa.
-      const stray = turns && from !== null ? list.filter((s) => s.target !== part.window + 1 && s.t >= from && s.t <= (x.end ?? now)).length : 0;
+      const stray = turns && from !== null ? list.filter((s) => s.target !== part.window + 1 && since(s, from) && s.t <= (x.end ?? now)).length : 0;
       const row = { ...x, from: from ?? 0, stray, score: x.shots.reduce((sum, s) => sum + s.score, 0), max: maxOf(part, own, x.shots.length),
         seconds: from === null || !x.shots.length ? null : (x.end ?? x.shots[x.shots.length - 1].t) - from };
       if (turns) from = x.end;
