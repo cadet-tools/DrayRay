@@ -40,7 +40,7 @@ Testa vidē ir **0.81.0** (`ca97540`), publiski 0.49.3. Nākamā versija **0.81.
 | Vadības lapa visos vingrinājumos, lodziņš līdz malai (06-25) | `claude/project-thread-umzq6v` `88689ef` | apvienots wquo68; tāpat |
 | Pazudis mērķis: rāda visu attēlu un meklē citu; mērķa maiņa sērijas laikā | `claude/project-thread-tdnnrq` `e7d125b` | **nav apvienots un nav pabeigts**; konflikts `app/src/shooter.js` ar zsey8e `04e3f88` |
 
-**Atvērts:** B-13, rokas aizsardzība vadības lapai ar īstu kameru nedarbojas līdz galam; Jānis lēma atstāt un testēt vēl.
+**Atvērts:** B-13, rokas aizsardzība vadības lapai ar īstu kameru nedarbojas līdz galam; Jānis lēma atstāt un testēt vēl. Risinājums (poga ar diviem trāpījumiem) ir sākts zarā `claude/project-thread-umzq6v`, commiti `ec30d48` un `ffcfeab`: **nepabeigts, vēl neapvienot**; derīgais stāvoklis ir `88689ef`.
 
 **Nākamie soļi:** (1) sagaidīt vai pabeigt `tdnnrq` un apvienot to `wquo68`; (2) pilnais komplekts (`cd tests/audits && node visi.cjs`, ap 30 min) un ekrānu apskate datorā un telefona izmērā; vizuālajām atsaucēm viena dalībnieka skats mainās ar Jāņa vārdu; (3) CONTROL uzskaitē AP soļi no AP-150; (4) **vienreiz** prasīt Jāņa vārdu testa videi; (5) `wquo68` iesūtīt `claude/project-thread-r9jpnf` bez `[skip ci]` (PR 34) un pārbaudīt dzīvajā adresē. Aktīvas aprobācijas aizsardzību neapiet: Jāņa atļauja bija tikai 0.81.0.
 
