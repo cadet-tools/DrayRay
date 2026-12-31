@@ -61,7 +61,44 @@ async function scenarios(c, p, width) {
   ok(transfer.conflict.added === 1 && transfer.conflict.renamed === 1 && transfer.after === 4, `${width}: imports nepārraksta`, transfer.conflict);
   ok(transfer.clean.added === 3 && transfer.foreign.error === 'foreign' && transfer.newer.error === 'newer', `${width}: eksportēto var importēt, svešu noraida`, transfer);
 
-  // Gatavo nevar rediģēt, tikai kopēt; vingrinājumu trases vadītāja režīmā neatļauj.
+  // Kopš 0.72.0 vingrinājumi un dueļi darbojas arī nodarbībā; duelim vajag divus dalībniekus.
+  const fit = await p.evaluate(async () => {
+    const m = await import('./src/scenarios/store.js');
+    const { DRILLS } = await import('./src/drills/catalog.js');
+    const all = m.ready((e) => e.id, () => 'x');
+    const duel = DRILLS.find((d) => d.duel).id, many = DRILLS.find((d) => !d.duel && d.targets.count === 3).id;
+    const sc = (x) => m.clean({ name: 'x', description: 'x', ...x });
+    const from = m.fromSettings({ setup: { exercise: many, shooterCount: 2, shotCount: 5, distance: 10, detectionMode: 'auto' } }, 'leader');
+    return {
+      blocked: all.filter((s) => m.obstacles(s, 'leader').length || m.obstacles(s, 'solo').length || m.gaps(s).length).map((s) => s.exercise), drills: all.filter((s) => DRILLS.some((d) => d.id === s.exercise)).length === DRILLS.length,
+      one: [m.obstacles(sc({ exercise: duel, positions: 1 }), 'leader'), m.obstacles(sc({ exercise: duel, positions: 1 }), 'solo'), m.obstacles(sc({ exercise: duel, positions: 2 }), 'leader')].map(String),
+      few: [m.gaps(sc({ exercise: many, positions: 2, targets: [{ id: 'rings', n: 5 }] })), m.gaps(sc({ exercise: many, positions: 2, targets: [{ id: 'rings', n: 6 }] }))].map(String),
+      from: [from.targets[0].n, m.gaps(from).includes('few')],
+      old: m.obstacles(sc({ exercise: many, modes: 'solo' }), 'leader').join()
+    };
+  });
+  ok(fit.drills && !fit.blocked.length, `${width}: visas gatavās konfigurācijas der abiem režīmiem`, fit.blocked);
+  ok(fit.one.join('|') === 'duel||', `${width}: duelim nodarbībā vajag divas pozīcijas`, fit.one);
+  ok(fit.few.join('|') === 'few|' && fit.from.join() === '6,false', `${width}: mērķu skaits atbilst pozīcijām un vingrinājumam`, fit);
+  ok(fit.old === 'declared', `${width}: agrāk saglabāta scenārija režīmu nemaina`, fit.old);
+
+  // Dueļa scenārijs redaktorā: iemesls redzams un pazūd ar otru pozīciju.
+  await p.click('.studio [data-key=tab-scenarios]');
+  if (await p.locator('.studio [data-key=sc-back]').count()) await p.click('.studio [data-key=sc-back]');
+  await p.selectOption('.studio [data-key=sc-mode]', 'leader');
+  await p.selectOption('.studio [data-key=sc-source]', 'ready');
+  await p.locator('.sc-card', { hasText: '101 duelis' }).first().click();
+  await p.click('.studio [data-key=sc-copy]');
+  await p.selectOption('.studio [data-key=sc-positions]', '1');
+  ok((await p.textContent('.sc-compat li[data-mode=leader].no')).includes('divas pozīcijas'), `${width}: dueļa iemesls redzams`);
+  await p.selectOption('.studio [data-key=sc-positions]', '3');
+  ok(await p.locator('.sc-compat li[data-mode=leader].yes').count() === 1 && (await p.textContent('.sc-gaps')).includes('3'), `${width}: trūkstošie mērķi pateikti`);
+  await p.screenshot({ path: `/tmp/studio-sc-duel-${width}.png`, fullPage: true });
+  await p.click('.studio [data-key=sc-discard]');
+  if (await p.locator('.sc-confirm').count()) await p.click('.sc-confirm button[value=ok]');
+  await p.selectOption('.studio [data-key=sc-mode]', 'all');
+
+  // Gatavo nevar rediģēt, tikai kopēt.
   await p.click('.studio [data-key=tab-scenarios]');
   if (await p.locator('.studio [data-key=sc-back]').count()) await p.click('.studio [data-key=sc-back]');
   await p.selectOption('.studio [data-key=sc-source]', 'ready');

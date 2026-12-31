@@ -73,7 +73,7 @@ Studio kods ir apvienotajā zarā `claude/project-thread-r9jpnf` (0.74.0, testa 
 **Izdarīts:** mērķu sagatavošana un druka (0.60.0), vadības lapas (0.69.0), scenāriju 1. solis (bibliotēka, priekšskatījums, saglabāšana, imports un eksports) un 8 pozīciju limits (testa vidē no 0.71.0). Iepriekš rakstītais „nav testa vidē” pie 1. soļa vairs nav spēkā.
 
 **Zināmas nepilnības (nav labotas):**
-- Scenāriju savietojamība ir novecojusi: kopš 0.72.0 vingrinājumi darbojas arī vadītāja nodarbībā, bet `scenarios/store.js` (`obstacles`, `ready`) tos joprojām rāda tikai individuālajam režīmam, un teksts `sc.why.drill` tā apgalvo. **Šis ir nākamais darbs**, kopā ar `tests/audits/studio.cjs`.
+- ~~Scenāriju savietojamība ir novecojusi~~ **Labots 31.12. (0.75.0, zarā `claude/project-thread-wquo68`, nav testa vidē):** gatavie vingrinājumi un dueļi der abiem režīmiem, duelim nodarbībā vajag divas pozīcijas, trūkstošo mērķu skaits redzams (`sheetsNeeded`). Kopijas, kas agrāk saglabātas kā individuālas, paliek tādas; režīmu maina redaktorā. **Nākamais Studio solis:** ST10, scenārija atvēršana sagatavošanā.
 - Augšējās joslas Studio poga ekrānā ≤1340 px ir paslēpta (citādi josla pārlūza). Jāņa prasība, ka Studio atverams no augšējā paneļa, tur nav izpildīta; vajag kompaktu vietu.
 - Studio nerāda un nemaina pārējos loga iestatījumus (zonas, lāzers u. c.), lai gan Jānis 29.12. minēja, ka tur visu var salabot.
 

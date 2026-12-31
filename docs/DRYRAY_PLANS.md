@@ -51,8 +51,8 @@ Jāņa lēmums L22: plānu turpina daļās, kas nav atkarīgas no neatrisinātie
 | 04-03, 04-04, 04-06 Google | nē: vajag Jāņa OAuth klientu |
 | **04-05 progresa līkne** | **jā: tikai lasa saglabātās sērijas; uzbūvēts 0.75.0** |
 | 06-02, 06-03 kameras un trases | 06-02 gaida aprobāciju; trases (06-03) balstās uz to pašu vairāku ierīču darbu |
-| 07-01, 07-12 Studio | daļēji: scenāriju savietojamība ar vadītāja nodarbību ir novecojusi ([Studio](uzdevumi/07_studio.md)); nākamais kandidāts |
-| 08-01, 08-02 izaicinājums un pamatkurss | jā, pēc Studio labojuma |
+| 07-01, 07-12 Studio | savietojamība ar vadītāja nodarbību izlabota 0.75.0; scenārija atvēršana sagatavošanā (ST10) maina sagatavošanas skatu, ko Jānis tagad aprobē, tāpēc pēc aprobācijas ([Studio](uzdevumi/07_studio.md)) |
+| 08-01, 08-02 izaicinājums un pamatkurss | jā, nākamais |
 
 ## Piezīmes par paveikto
 
