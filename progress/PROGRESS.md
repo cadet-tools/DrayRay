@@ -1,16 +1,16 @@
 # DRYRAY progress un plāns
 
-Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-31T03:06:01Z.
+Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-31T03:06:02Z.
 
 Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.77.0 (progresa līkne, dienas izaicinājums, pamatkurss un PDF pārskats; gaida tavu pārbaudi). Izvietošanā: nekas.
 
 ## Progress pēc prasību skaita
 
-- Uzbūvēts: 102/130 (78%), kods vai darbs ir gatavs
-- Automātiski pārbaudīts: 94/121 (78%), ar imitētu kameru
-- Testa vidē: 80/112 (71%), ir vai ir bijis testa vidē
-- Praktiski aprobēts: 9/119 (8%), Jānis, ar īstām ierīcēm
-- Publicēts: 32/118 (27%), programma izvietota publiskajā vidē
+- Uzbūvēts: 103/131 (79%), kods vai darbs ir gatavs
+- Automātiski pārbaudīts: 95/122 (78%), ar imitētu kameru
+- Testa vidē: 80/113 (71%), ir vai ir bijis testa vidē
+- Praktiski aprobēts: 9/120 (8%), Jānis, ar īstām ierīcēm
+- Publicēts: 32/119 (27%), programma izvietota publiskajā vidē
 
 Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. Tas nav darba stundu vai termiņa mērs.
 
@@ -655,6 +655,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 - B-09 · Ceļveža sadaļa: starp kartītēm ir tukši robi · «viss celvedis sadala ir ar robiem tukšumiem» (Tavi vārdi (aprobācijas panelis, AP-76)) · konstatēta 2026-12-31 0.74.0 · prioritāte nav noteikta · Claude · Gaida Jāņa aprobāciju · labota 0.74.1 · aprobācija: Nav pārbaudīts · https://dryray-control.cadet-latvia.workers.dev/#defekti
 - B-10 · Pēc vingrinājuma redzami tikai skaitļi, bez mērķa, atskaņošanas un analīzes · «kādēl izaicinājumā nerāda kā vajag visur grafisko mērķi rezultātus un atskaņošanu un analīzi pārbaudi visus vingrinājumus visut tam jābūt pēc izpildes» (Tavi vārdi (projekta saruna, ar attēlu)) · konstatēta 2026-12-31 0.77.0 · prioritāte augsta · Claude · Notiek automātiskās pārbaudes · labota 0.78.0 · aprobācija: Nav pārbaudīts · https://github.com/cadet-tools/DrayRay/tree/claude/project-thread-y45ebm
 - B-12 · Vingrinājums pieņem jebkuru mērķa lapu; „Atmiņa” uz mērķa neko neiekrāso · «izskatās ir problēma arī ar mērķa lasīšanu konkrētam uzdevumam un grafisko mērķa attelojumu; atmiņa es pieņemu jābūt mērķim ar figūrām kur iekrāsojas konkrētās figūras kad spiež start un tās pēc laika pazūd un vajag trāpīt tām kas bija iekrāsotas bet tā vietā uzver nepareizo mērķi vingrinājumam un neko nekrāso; nevajag tikai atmiņas labot vingrinājumu tam jābūt visiem pareizi vingrinājumiem katram der savi mērķi nevis jebkurš» (Tavi vārdi (projekta saruna, ar attēliem)) · konstatēta 2026-12-31 0.77.0 · prioritāte augsta · Claude · Notiek automātiskās pārbaudes · labota 0.79.0 · aprobācija: Nav pārbaudīts · https://github.com/cadet-tools/DrayRay/tree/claude/project-thread-phb69s
+- B-11 · Vadības lapas pogas slikti uztver lāzeru · «pārbaudīt kapēc vadības lapu loti slikti uztver tieši lazera trapijumu pa lapas pogām man vairākas reizes jāspīdina lai paņemtu start stop» (Tavi vārdi (projekta saruna, 31.12.)) · konstatēta 2026-12-31 0.77.0 · prioritāte nav noteikta · Claude · Gaida uz testa vidi · labota 0.77.1 · aprobācija: Nav pārbaudīts · https://dryray-control.cadet-latvia.workers.dev/#defekti
 
 ## Tagad notiek
 
@@ -775,6 +776,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 - 06-19 [Gaida Jāņa aprobāciju] Kontroles lapa dalībnieka logā: pārvietojams lodziņš, visos scenārijos, vairākas lapas (universāla vai vienam dalībniekam), tveršana ap mērķi to apiet · Claude · 0.69.0 · 2026-12-29 · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
 - 06-20 [Gaida Jāņa aprobāciju] F01–F10: režīmu sakārtošana, rezultāti pa mērķiem (plāns: https://claude.ai/artifact/QjLXxy77Y9NJph9yNXBPB9) · Claude · 0.72.0 · 2026-12-29 · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
 - 06-21 [Atcelts] Vingrinājumi arī vadītāja nodarbībā (pēc 0.72.0, atsevišķs solis) · Claude · 0.72.0 · 2026-12-29 · Atkārto 05-06; uzskaita tur · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
+- 06-22 [Gaida uz testa vidi] Vadības lapas lodziņš: maināms izmērs, ko atceras, stūru kodi, zils uztveres laukums un pogu krāsas (sākt zaļa, apturēt sarkana, notīrīt dzeltena) · Claude · 0.77.1 · 2026-12-31 · Zarā umzq6v; pārbaudīts tikai ar imitāciju · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 
 ## 07 · DRYRAY Studio
 
@@ -1094,6 +1096,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 
 ## Kas noticis
 
+- 2026-12-31: Vadības lapa: lāzera pogu labojums (B-11) un jaunais lodziņš ir gatavi zarā un pārbaudīti ar imitāciju; gaida testa vidi
 - 2026-12-31: 0.80.0 balss komandas (K-10) uzbūvētas zarā un pārbaudītas ar imitāciju; gaida atļauju testa videi
 - 2026-12-31: B-12: katram vingrinājumam der tikai sava mērķa lapa, „Atmiņa” ar iekrāsotām figūrām; uzbūvēts zarā (0.79.0), gaida tavu vārdu testa videi
 - 2026-12-31: B-10: pēc katra vingrinājuma mērķis ar trāpījumiem, atskaņošana un analīze; uzbūvēts zarā (0.78.0), gaida tavu vārdu testa videi

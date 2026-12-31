@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T03:06:01Z",
+ "updated": "2026-12-31T03:06:02Z",
  "versions": {
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
@@ -2005,6 +2005,27 @@
      "s": "later",
      "ver": "0.72.0",
      "n": "Atkārto 05-06; uzskaita tur"
+    },
+    {
+     "id": "06-22",
+     "t": "Vadības lapas lodziņš: maināms izmērs, ko atceras, stūru kodi, zils uztveres laukums un pogu krāsas (sākt zaļa, apturēt sarkana, notīrīt dzeltena)",
+     "d": "2026-12-31",
+     "st": "queued",
+     "facts": {
+      "built": true,
+      "auto": true
+     },
+     "na": [],
+     "agent": "Claude",
+     "ver": "0.77.1",
+     "history": [
+      [
+       "2026-12-31T03:00:18Z",
+       "queued"
+      ]
+     ],
+     "s": "built",
+     "n": "Zarā umzq6v; pārbaudīts tikai ar imitāciju"
     }
    ],
    "link": "https://github.com/cadet-tools/drayray/blob/claude/project-thread-r9jpnf/docs/uzdevumi/06_trases.md"
@@ -3677,6 +3698,10 @@
   }
  ],
  "log": [
+  [
+   "2026-12-31",
+   "Vadības lapa: lāzera pogu labojums (B-11) un jaunais lodziņš ir gatavi zarā un pārbaudīti ar imitāciju; gaida testa vidi"
+  ],
   [
    "2026-12-31",
    "0.80.0 balss komandas (K-10) uzbūvētas zarā un pārbaudītas ar imitāciju; gaida atļauju testa videi"
@@ -7293,6 +7318,35 @@
    "checks": [],
    "fix": [],
    "missing": []
+  },
+  {
+   "id": "B-11",
+   "title": "Vadības lapas pogas slikti uztver lāzeru",
+   "orig": "pārbaudīt kapēc vadības lapu loti slikti uztver tieši lazera trapijumu pa lapas pogām man vairākas reizes jāspīdina lai paņemtu start stop",
+   "source": "Tavi vārdi (projekta saruna, 31.12.)",
+   "found": "2026-12-31",
+   "foundIn": "0.77.0",
+   "prio": "nav noteikta",
+   "agent": "Claude",
+   "st": "queued",
+   "fixedIn": "0.77.1",
+   "approbation": "Nav pārbaudīts",
+   "link": "https://dryray-control.cadet-latvia.workers.dev/#defekti",
+   "history": [
+    "31.12.: cēloņi atkārtoti ar imitāciju: lāzers uzvests uz pogas no malas, brīdi nenolasīts stūra kods, blāvs punkts pie balta papīra, paliekošs gaismas laukums, kameras ekspozīcijas maiņa",
+    "31.12.: labojums zarā umzq6v (0.77.1), skartās pārbaudes izturētas ar imitāciju; ar īstu lāzeru nav pārbaudīts; gaida testa vidi"
+   ],
+   "items": [
+    "06-19"
+   ],
+   "checks": [
+    "AP-54"
+   ],
+   "fix": [
+    "e0be42d",
+    "1a4fe21"
+   ],
+   "missing": []
   }
  ],
  "restore": [
@@ -8778,7 +8832,8 @@
   "2026-12-31T02:23:03Z#304802",
   "2026-12-31T03:05:00Z#65066d",
   "2026-12-31T03:06:00Z#71d31c",
-  "2026-12-31T03:06:01Z#511243"
+  "2026-12-31T03:06:01Z#511243",
+  "2026-12-31T03:06:02Z#a29168"
  ],
  "notes": [
   {
