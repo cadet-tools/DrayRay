@@ -17,6 +17,9 @@ export class ExtraTarget {
     this.engine = new HitEngine(settings);
     this.H = null;
     this.Hinv = null;
+    this.problem = '';        // '' | 'lost' | 'moved', kā loga galvenajam mērķim (shooter._watchExtras)
+    this.problemSince = null;
+    this.moveTo = null;
   }
 
   get ids() { return targetSet(this.index + 1); }
@@ -28,5 +31,5 @@ export class ExtraTarget {
     this.Hinv = invert3x3(this.H);
   }
 
-  forget() { this.H = null; this.Hinv = null; this.engine.reset(); this.engine.resetBackground(); }
+  forget() { this.H = null; this.Hinv = null; this.problem = ''; this.problemSince = null; this.moveTo = null; this.engine.reset(); this.engine.resetBackground(); }
 }
