@@ -2781,7 +2781,7 @@ export class Shooter {
     }
     if (this.camera.frozen) return ['alert.frozen', 'bad'];
     if (this.camera.dark) return ['cam.blackShort', 'bad'];
-    if (this.camera.covered) return ['alert.covered', 'bad'];
+    if (this.camera.covered) return [this.camera.covered === 'hand' ? 'alert.covered' : 'alert.dim', 'bad'];
     if (this.targetProblem) return [this.targetProblem === 'moved' ? 'phase.moved' : 'phase.lost', 'bad'];
     switch (this.state) {
       case STATE.CALIBRATING: return ['phase.corner', 'warn', { n: this.calPts.length + 1 }];

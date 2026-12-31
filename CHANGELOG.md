@@ -2,6 +2,17 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
+## [0.81.1] – 2026-12-31 (zarā, nav testa vidē)
+
+Brīdinājumu kartītes parādās tikai savā situācijā un tajā attēlā, uz kuru tās attiecas.
+
+- Tukša, gaiša siena vairs nav „Kamera ir aizsegta”, bet „Mērķis nav redzams”. „Kamera ir aizsegta” ir tikai sarkanīgam attēlam bez malām (roka); ja attēls ir vienkārši tumšs, kartīte saka „Kamera aizsegta vai ir tumšs”, un melnam attēlam „Kameras attēls ir melns”.
+- Kamēr kamera redz kaut vienu mērķa kodu, to par aizsegtu nesauc, arī ja attēls ir ļoti tumšs (IR kamera).
+- Papildu kamerām kartīte ir to pašu attēlā, arī ar atjaunošanu. Agrāk tur bija tikai paraksts.
+- Ja kadrā ir cita numura lapa, padoms nosauc abus numurus.
+- Aizņemtai kamerai savs zīmējums, telefona kamerai savs padoms. Rezultātu skatā kartīšu nav.
+- Izmēra rokturiem starp logiem, kameru attēliem un pie sānu paneļa līnija ir visā robežas garumā, ne tikai rokturī (06-23).
+
 ## [0.81.0] – 2026-12-31 (testa vidē)
 
 Iekļauj arī 0.77.1–0.80.1; tie atsevišķi testa vidē nav bijuši.

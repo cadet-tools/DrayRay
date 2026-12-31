@@ -1,5 +1,5 @@
 // Paziņojumi dalībnieka logā: mērķi neredz, kamera nav atrasta, aizsegta vai apstājusies. IMITĒTA kamera.
-// Lietojums: node bridinajumi.cjs 8111
+// Lietojums: node bridinajumi.cjs 8111 [kartites|atskirt|kameras]
 const L = require('./lib.cjs');
 const port = process.argv[2] || 8111;
 let failed = 0;
@@ -94,14 +94,135 @@ async function run(b, name, viewport, language) {
   await c.close();
 }
 
+async function group(b, n, cams) {
+  const c = await L.ctx(b, { width: 1366, height: 768 });
+  const p = await c.newPage(); p.errs = []; p.on('pageerror', (e) => p.errs.push(e.message));
+  await p.goto(`http://127.0.0.1:${port}/`);
+  await p.waitForSelector('#intro', { state: 'detached' });
+  await L.enter(p);
+  await p.evaluate(async (sheets) => {
+    const { Shooter } = await import('/src/shooter.js');
+    const up = Shooter.prototype.update; window.__all = [];
+    Shooter.prototype.update = function (...a) { window.__all[this.index - 1] = this; return up.apply(this, a); };
+    await window.__sim.load([sheets[0]], [{ x: 440, y: 60, w: 400 }]);
+    window.__sheets = await Promise.all(sheets.map((u) => new Promise((r) => { const im = new Image(); im.onload = () => r(im); im.src = u; })));
+    // Aina vienai kamerai: scene(id, (g, trokšņa funkcija) => zīmē); attēlā vienmēr ir neliels troksnis kā īstai kamerai.
+    window.__scene = (id, fn) => {
+      const s = window.__sim, had = s.views[id], v = had?.canvas || Object.assign(document.createElement('canvas'), { width: 1280, height: 720 });
+      const g = v.getContext('2d'); const me = {}; v.__me = me;
+      (function paint() {
+        if (v.__me !== me) return;
+        fn(g);
+        g.fillStyle = `rgba(255,255,255,${Math.random() * 0.02})`; g.fillRect(0, 0, 1280, 720);
+        requestAnimationFrame(paint);
+      })();
+      s.views[id] = { canvas: v, dot: null };
+    };
+    window.__fill = (g, color) => { g.fillStyle = color; g.fillRect(0, 0, 1280, 720); };
+    window.__page = (g, k, x = 440, w = 400) => g.drawImage(window.__sheets[k], x, 60, w, w * 297 / 210);
+    for (const id of ['camA', 'camB']) window.__scene(id, (g) => { window.__fill(g, '#6a6a6a'); window.__page(g, id === 'camA' ? 0 : 1); });
+  }, L.sheets);
+  await L.pane(p, 'shooters');
+  await p.press(`#shooterChooser [data-n="${n}"]`, 'Enter');
+  if (cams > 1) { await L.pane(p, 'cameras'); await p.press(`#cameraChooser [data-n="${cams}"]`, 'Enter'); }
+  await L.start(p);
+  return p;
+}
+// Kas redzams k-tajā dalībnieka logā: '' vai kartītes teksts.
+const card = (p, k = 0, sel = '.view-target > .view-alert') => p.evaluate(([i, q]) => {
+  const box = document.querySelectorAll('.shooter')[i].querySelector(q);
+  return !box || box.classList.contains('hidden') ? '' : `${box.querySelector('.va-art').dataset.art}|${box.querySelector('.va-title').textContent}|${box.querySelector('.va-hint').textContent}`;
+}, [k, sel]);
+const settle = (p, want, k, sel) => p.waitForFunction(([w, i, q]) => {
+  const box = document.querySelectorAll('.shooter')[i].querySelector(q);
+  const now = !box || box.classList.contains('hidden') ? '' : `${box.querySelector('.va-art').dataset.art}|${box.querySelector('.va-title').textContent}`;
+  return w ? now.startsWith(w) : now === '';
+}, [want, k || 0, sel || '.view-target > .view-alert'], { timeout: 15000 }).then(() => true, () => false);
+
+// Līdzīgas situācijas nedrīkst sajaukt.
+async function atskirt(b) {
+  const p = await group(b, 1, 1);
+  const ready = () => p.waitForFunction(() => window.__all[0]?.H && !window.__all[0].targetProblem && window.__all[0].camera.markers.length >= 4, null, { timeout: 30000 });
+  const good = () => p.evaluate(() => window.__scene('camA', (g) => { window.__fill(g, '#6a6a6a'); window.__page(g, 0); }));
+  const say = async (name, scene, want) => {
+    await good(); await ready(); await settle(p, '');
+    await p.evaluate((code) => window.__scene('camA', new Function('g', code)), scene);
+    if (!want) await p.waitForTimeout(3500);
+    const right = await settle(p, want);
+    ok(name, right, await card(p) || 'kartītes nav');
+  };
+  await ready();
+  await say('tukša gaiša siena ir „mērķis nav redzams”, nevis aizsegta kamera', "window.__fill(g,'#b9b9b4')", 'target|Mērķis nav redzams');
+  await say('dzeltenīga siena lampas gaismā nav aizsegta kamera', "window.__fill(g,'#b4966e')", 'target|');
+  await say('roka uz objektīva: aizsegta', "window.__fill(g,'#5a2620')", 'covered|Kamera ir aizsegta');
+  await say('gaismā caurspīdīga roka: aizsegta', "window.__fill(g,'#d0503c')", 'covered|Kamera ir aizsegta');
+  await say('gandrīz tumša telpa: pasaka abas iespējas', "window.__fill(g,'#1e1e20')", 'covered|Kamera aizsegta vai ir tumšs');
+  await say('melns attēls', "window.__fill(g,'#000')", 'covered|Kameras attēls ir melns');
+  await say('roka pār malu, visi kodi redzami: kartītes nav', "window.__fill(g,'#6a6a6a');window.__page(g,0);g.fillStyle='#5a2620';g.fillRect(0,0,420,720)", '');
+  await say('roka pār pusi objektīva: mērķis nav redzams', "window.__fill(g,'#6a6a6a');window.__page(g,0);g.fillStyle='#5a2620';g.fillRect(0,0,1280,560);g.fillRect(0,0,700,720)", 'target|Mērķis nav redzams');
+  await say('kadrā cita numura lapa: nosauc abus numurus', "window.__fill(g,'#6a6a6a');window.__page(g,2)", 'target|');
+  ok('citas lapas padoms', /redz mērķi 3, bet šeit vajag mērķi 1/.test(await card(p)), await card(p));
+  await good(); await ready();
+  await p.evaluate(() => { const c = window.__all[0].camera; Object.defineProperty(c, 'dark', { configurable: true, get: () => true, set() {} }); });
+  await p.waitForTimeout(500);
+  ok('ļoti tumšs attēls, bet mērķa kodi redzami: kartītes nav', await card(p) === '', await card(p));
+  await p.evaluate(() => { delete window.__all[0].camera.dark; });
+  // Kameras kļūdas: katrai savs iemesls.
+  for (const [error, want] of [['NotFoundError', 'missing|Kamera nav atrasta'], ['NotReadableError', 'busy|Kamera ir aizņemta'], ['NotAllowedError', 'denied|Kamera nav atļauta'], ['TypeError', 'missing|Kameru neizdevās ieslēgt']]) {
+    await p.evaluate((name) => { window.__ask ||= navigator.mediaDevices.getUserMedia; navigator.mediaDevices.getUserMedia = async () => { throw new DOMException('x', name); }; const cam = window.__all[0].camera; cam.track.stop(); cam.track.dispatchEvent(new Event('ended')); window.__all[0].onRetryCamera(cam); }, error);
+    ok(`${error}`, await settle(p, want), await card(p));
+    await p.evaluate(() => { navigator.mediaDevices.getUserMedia = window.__ask; });
+    await p.click('.view-target .cam-retry'); await ready();
+  }
+  ok('nav JS kļūdu', !p.errs.length, p.errs.join());
+  await p.context().close();
+}
+
+// Katram logam sava kamera, un katrai papildu kamerai sava kartīte.
+async function kameras(b) {
+  const p = await group(b, 2, 2);
+  await p.waitForFunction(() => window.__all.length === 2 && window.__all.every((s) => s.H), null, { timeout: 40000 });
+  ok('divas kameras', await p.evaluate(() => window.__all[0].camera !== window.__all[1].camera));
+  await p.evaluate(() => window.__scene('camB', (g) => window.__fill(g, '#5a2620')));
+  ok('aizsegta 2. kamera: kartīte 2. logā', await settle(p, 'covered|', 1), await card(p, 1));
+  ok('1. logā kartītes nav', await card(p, 0) === '', await card(p, 0));
+  await p.evaluate(() => { const t = window.__all[0].camera.track; t.stop(); t.dispatchEvent(new Event('ended')); });
+  ok('atvienota 1. kamera: katram logam sava kartīte', await settle(p, 'missing|', 0) && await settle(p, 'covered|', 1), `${await card(p, 0)} / ${await card(p, 1)}`);
+  await p.screenshot({ path: `${__dirname}/shots/bridinajumi_divi_logi.png` });
+  ok('nav JS kļūdu', !p.errs.length, p.errs.join());
+  await p.context().close();
+
+  const q = await group(b, 1, 1);
+  await q.waitForFunction(() => window.__all[0]?.H, null, { timeout: 40000 });
+  await q.waitForSelector('.win-cam-add:not(.hidden)'); await q.click('.win-cam-add');
+  await q.waitForFunction(() => window.__all[0].posts.length === 1 && window.__all[0].posts[0].H, null, { timeout: 30000 });
+  const tile = '.win-tile .view-alert';
+  ok('papildu kamera redz mērķi: kartītes nav', await settle(q, '', 0, tile));
+  await q.evaluate(() => window.__scene('camB', (g) => window.__fill(g, '#5a2620')));
+  ok('aizsegta papildu kamera: kartīte tās attēlā', await settle(q, 'covered|', 0, tile) && await card(q) === '', await card(q, 0, tile));
+  await q.evaluate(() => window.__scene('camB', (g) => window.__fill(g, '#b9b9b4')));
+  ok('papildu kamera neredz mērķi', await settle(q, 'target|Mērķis nav redzams', 0, tile), await card(q, 0, tile));
+  await q.evaluate(() => { const t = window.__all[0].posts[0].camera.track; t.stop(); t.dispatchEvent(new Event('ended')); });
+  ok('atvienota papildu kamera', await settle(q, 'missing|', 0, tile) && await card(q) === '', await card(q, 0, tile));
+  await q.screenshot({ path: `${__dirname}/shots/bridinajumi_papildu.png` });
+  await q.evaluate(() => window.__scene('camB', (g) => { window.__fill(g, '#6a6a6a'); window.__page(g, 1); }));
+  await q.click('.win-tile');
+  ok('pieskāriens papildu kameru atjauno', await settle(q, '', 0, tile), await card(q, 0, tile));
+  ok('nav JS kļūdu (papildu)', !q.errs.length, q.errs.join());
+  await q.context().close();
+}
+
 (async () => {
   const b = await L.launch();
   try {
-    await Promise.all([
+    const only = process.argv[3];
+    if (!only || only === 'kartites') await Promise.all([
       run(b, 'dators', { width: 1366, height: 768 }, 'lv'),
       run(b, 'telefons', { width: 390, height: 844 }, 'lv'),
       run(b, 'telefons', { width: 390, height: 844 }, 'en')
     ]);
+    if (!only || only === 'atskirt') await atskirt(b);
+    if (!only || only === 'kameras') await kameras(b);
   } catch (e) { failed++; console.log('KĻŪDA', e.message.split('\n').slice(0, 4).join(' ')); }
   await b.close();
   process.exit(failed ? 1 : 0);

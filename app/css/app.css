@@ -386,12 +386,15 @@ textarea::placeholder{color:#8b9694}
   .view-alert .va-art{width:48px;height:48px}
   .view-alert [data-art=twin]{width:72px}
   .view-alert .va-hint{display:none}
+  .win-tile .view-alert:not(.small) .va-hint{display:block}
   /* Josla augšā: apakšā ir „Pievienot kameru” un gaismas rādītājs. */
   .small>.va-card{align-self:start;margin-top:8px}
   .view-alert :is(.cam-retry,.va-print){grid-column:1/-1;justify-self:center}
 }
 /* Bez kameras attēla „Pievienot kameru” ir loga iestatījumos; uz kartītes tā aizsegtu „Atjaunot kameru”. */
 .view-target:has(>.view-alert:not(.hidden,.small))>.win-cam-add{display:none}
+/* Mazā kartīte paliek virs pogas „Pievienot kameru”. */
+.view-target:has(>.win-cam-add)>.view-alert.small{padding-bottom:60px}
 @media (prefers-reduced-motion:reduce){.view-alert *{animation:none!important}.va-ring.late{display:none}.va-shutter{transform:translateY(-22px)}}
 .light-hud{position:absolute;left:0;bottom:0;display:none;flex-wrap:wrap;gap:2px 10px;max-width:100%;padding:4px 10px;background:rgba(10,13,14,.82);font-size:13px}
 .light-hud.show{display:flex;z-index:1;pointer-events:none}

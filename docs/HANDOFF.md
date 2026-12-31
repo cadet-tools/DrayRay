@@ -62,6 +62,13 @@ Zars `claude/project-thread-9p6pwo`. Nesaglabātu darbu nav.
 
 Agrākā nodošana (Codex audits, 0.45.0–0.49.2) ir [arhīvā](arhivs/HANDOFF_vesture_lidz_0.49.md). Versijas: [CHANGELOG](../CHANGELOG.md).
 
+## Aprobācijas solis brīdinājumu kartītēm (0.81.1, zars `zsey8e`)
+
+LV: Treniņā pa vienam: (1) atvieno kameru, (2) aizsedz objektīvu ar roku, (3) pavērs kameru pret tukšu, gaišu sienu, (4) izslēdz gaismu, (5) noliec cita numura lapu, (6) noliec divas lapas ar vienu numuru. Dažu sekunžu laikā kameras attēla vietā vai uz tā parādās tieši šīs situācijas kartīte un pēc novēršanas pazūd. Ar divām kamerām kartīte ir tikai tās kameras attēlā, kurai ir traucējums.
+EN: In training, one at a time: (1) unplug the camera, (2) cover the lens with your hand, (3) point the camera at an empty light wall, (4) turn off the light, (5) put up a sheet with another number, (6) put up two sheets with the same number. Within a few seconds the card for exactly that situation appears in or over the camera picture and disappears once fixed. With two cameras, the card is only in the picture of the camera that has the problem.
+
+Automātiski pārbaudīts tikai ar imitētu kameru: `bridinajumi.cjs` grupas kartites, atskirt, kameras.
+
 ## Aprobācijas solis vadības lapai (0.81.0)
 
 Ieraksta `steps[]` un versijas `approvals[].checks`, kad versija ir testa vidē (modulis `studio`, prasība 06-19, vajag drukāto lapu un lāzeru: `need` P, L).

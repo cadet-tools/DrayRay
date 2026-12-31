@@ -103,13 +103,19 @@ export function windowCams({ getSession, onChange }) {
   }
 
   // Pieskaroties kameras attēlam, to parāda visā logā; vēlreiz — atpakaļ.
-  function tile(w, post) {
+  function tile(w, post, shooter) {
     const node = h('button', 'win-tile');
     node.type = 'button';
     const view = h('canvas'), label = h('span', 'cam-label');
     node.append(view, label);
-    const x = { post, node, view, label, text: '' };
-    node.addEventListener('click', () => { audio.click(); w.big = w.big === post ? null : post; layout(w); });
+    const x = { post, node, view, label, text: '', tap: true };
+    node.addEventListener('click', () => {
+      audio.click();
+      // Flīze pati ir poga: kad kameras nav, spiediens to atjauno.
+      if (post.camera.error) { shooter.onRetryCamera?.(post.camera); return; }
+      w.big = w.big === post ? null : post;
+      layout(w);
+    });
     return x;
   }
 
@@ -127,7 +133,7 @@ export function windowCams({ getSession, onChange }) {
   function render(session, shooter, w) {
     const posts = shooter.posts;
     w.list.replaceChildren(...posts.map((post) => row(session, shooter, post)));
-    w.tiles = posts.map((post) => w.tiles.find((x) => x.post === post) || tile(w, post));
+    w.tiles = posts.map((post) => w.tiles.find((x) => x.post === post) || tile(w, post, shooter));
     w.strip.replaceChildren(...w.tiles.map((x) => x.node));
     const auto = shooter.mode === 'auto';
     w.add.disabled = shooter.isActive || !auto;
