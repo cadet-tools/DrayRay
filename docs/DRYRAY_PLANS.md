@@ -275,6 +275,8 @@ Jāņa prasības vienuviet, lai nekas nepazūd. Agrākās pamatprasības (zīmol
 
 **31.12.2026. · Vadības lapas uzraksti.** „vai vadības lapa tiek definēta arī lietotājam piemēram kautkur rāda kuru vadības lapu pielieto?”; uz priekšlikumu: „to taisīt”. **Zarā** `claude/project-thread-umzq6v` (0.80.1): lodziņā lapa un ko tā vada, norāde par otru redzamu lapu, uz drukātās lapas liels „LAPA 2” vai „VISI” (dalībnieku nedrukā, jo to var nomainīt).
 
+**31.12.2026. · Sarkanā maska vadības lapai.** „viņai arī vajag to masku lai saprastu kas notiek”. **Zarā** `claude/project-thread-umzq6v` (0.80.1): maska lodziņā pēc vadības lapas sliekšņa.
+
 **31.12.2026. · Rokturi starp logiem.** „uzlabo rokturi tam jābūt redzmākam un ar līniju vertikāli caur roktura vidu tagad viņu vispār nevar saskatīt”. **Zarā** `claude/project-thread-umzq6v` (0.77.1): visi izmēra rokturi vienādi un vienmēr redzami.
 
 **31.12.2026. · Vadības lapas lodziņš.** Lodziņš sākumā divreiz lielāks, ar rokturiem izmēra maiņai, izmēru atceras; stūru kodi (pēc kopējā slēdža) un zils laukums kā mērķiem; poga zaļa, kad var sākt, sarkana, kad var apturēt, notīrīt dzeltens: „vajag lai viss ir skaidrs nevis rāda pliku lapu bez zonām”. **Zarā** `claude/project-thread-umzq6v` (0.77.1).

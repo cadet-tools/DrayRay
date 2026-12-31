@@ -159,6 +159,21 @@ const G = {
     const off = await has(CODES);
     ok('stūru kodus lodziņā slēdz kopējais slēdzis', codes > 100 && off < codes / 4, `${codes} -> ${off}`);
     await p.evaluate(() => document.querySelector('#guidesBtn').click());
+    // Sarkanā maska: tumšākā skatā tās nav, pārgaismotā (lampa uz lapas) ir.
+    const reddish = () => p.$eval('.shooter .control-inset canvas', (c) => {
+      const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+      let n = 0;
+      for (let i = 0; i < d.length; i += 4) if (d[i] - d[i + 1] > 35 && d[i] - d[i + 2] > 10 && Math.abs(d[i + 1] - d[i + 2]) < 60) n++;
+      return n / (d.length / 4);
+    });
+    const calm = await reddish();
+    await p.evaluate(() => { const a = window.__sim.mm(1, 25, 75), z = window.__sim.mm(1, 185, 230); window.__sim.lamp = { x: a.x, y: a.y, w: z.x - a.x, h: z.y - a.y }; });
+    await p.waitForTimeout(1200);
+    const lit = await reddish();
+    await p.screenshot({ path: `${__dirname}/shots/vadibas-maska.png` });
+    ok('pārgaismota lapa lodziņā kļūst sarkana', lit > calm * 2 && lit > 0.2, `${calm} -> ${lit}`);
+    await p.evaluate(() => { window.__sim.lamp = null; });
+    await p.waitForTimeout(3500);
     const press = (mx, my) => p.evaluate(([x, y]) => window.__sim.shot(1, x, y, 200), [mx, my]);
     await press(62, 150);
     await phase('Šauj');

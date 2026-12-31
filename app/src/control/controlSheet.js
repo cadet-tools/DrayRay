@@ -43,12 +43,12 @@ export class ControlWatch {
   // Bez dalībnieka: visas lapas. Ar dalībnieku: tikai tās, kas darbojas uz viņu; viņa paša lapa pirmā.
   areas(camera, participant, now) { return this.sheets(camera, participant, now).map((s) => s.area); }
 
-  // Tas pats ar lapas numuru, vietu kadrā (Hinv) un pēdējo nospiesto pogu: lodziņa zīmējumam.
+  // Tas pats ar lapas numuru, vietu kadrā (Hinv) pēdējo nospiesto pogu, savu slieksni (deltaMin) un vai lapu tobrīd nelasa (blind): lodziņa zīmējumam.
   sheets(camera, participant, now = performance.now()) {
     const sheets = [...(this.cameras.get(camera) || [])]
       .filter(([k, s]) => s.area && now - s.seen <= KEEP_MS && (!participant || applies(k, participant)));
     if (participant) sheets.sort(([a], [b]) => (controlScope(a) === 'all') - (controlScope(b) === 'all'));
-    return sheets.map(([k, s]) => ({ k, area: s.area, Hinv: s.place, pressed: s.pressed }));
+    return sheets.map(([k, s]) => ({ k, area: s.area, Hinv: s.place, pressed: s.pressed, deltaMin: s.engine.deltaMin(), blind: !!s.blind || !s.Hinv }));
   }
 
   update(camera, now = performance.now()) {

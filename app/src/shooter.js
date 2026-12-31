@@ -2166,29 +2166,46 @@ export class Shooter {
     ctx.lineWidth = 2 * k;
     ctx.stroke();
     const state = this.controlState(sheet.k), now = performance.now();
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.lineJoin = 'round';
-    for (const z of CONTROL_ZONES) {
+    const zones = CONTROL_ZONES.map((z) => {
       const kind = z.id === 'clear' ? 'clear' : state;
       const pressed = sheet.pressed?.zone === z.id && now - sheet.pressed.t < 700;
       // Sērijas laikā notīrīt nevar: laukums paliek dzeltens, bet blāvāks.
-      ctx.globalAlpha = kind === 'clear' && state === 'stop' && !pressed ? 0.45 : 1;
+      return { z, kind, pressed, alpha: kind === 'clear' && state === 'stop' && !pressed ? 0.45 : 1 };
+    });
+    for (const { z, kind, pressed, alpha } of zones) {
+      ctx.globalAlpha = alpha;
       quad(z.x, z.y, z.w, z.h);
-      ctx.fillStyle = ZONE_COLORS[kind] + (pressed ? 'b0' : '38');
+      ctx.fillStyle = ZONE_COLORS[kind] + (pressed ? 'b0' : '28');
       ctx.fill();
-      ctx.strokeStyle = ZONE_COLORS[kind];
+    }
+    ctx.globalAlpha = 1;
+    // Tā pati sarkanā maska, kas mērķim, tikai ar vadības lapas slieksni: te lāzeru tobrīd var neuztvert.
+    if (sheet.blind) { quad(0, 0, 1, this._aspect); ctx.fillStyle = 'rgba(255,59,48,.35)'; ctx.fill(); }
+    else if (camera.frameData) {
+      const xs = sheet.area.map((p) => p.x), ys = sheet.area.map((p) => p.y);
+      drawDetectionMask({
+        imageData: camera.frameData, width: camera.processCanvas.width, height: camera.processCanvas.height, overlayCtx: ctx,
+        deltaMin: sheet.deltaMin, stride: 4, mapFn: map, cache: (this._insetMask ||= {}),
+        region: { x0: Math.min(...xs), y0: Math.min(...ys), x1: Math.max(...xs), y1: Math.max(...ys) }
+      });
+    }
+    // Pogas nosaukums ir pilnā krāsā, lai sarkano „APTURĒT” nesajauktu ar sarkano masku.
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    for (const { z, kind, alpha } of zones) {
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = ctx.strokeStyle = ZONE_COLORS[kind];
+      quad(z.x, z.y, z.w, z.h * 0.2);
+      ctx.fill();
+      quad(z.x, z.y, z.w, z.h);
       ctx.lineWidth = 3 * k;
       ctx.stroke();
       const text = t({ start: 'control.zoneStart', stop: 'control.zoneStop', wait: 'control.zoneWait', clear: 'control.zoneClear' }[kind]);
-      const p = at(z.x + z.w / 2, z.y + z.h * 0.13), a = at(z.x, z.y), b = at(z.x + z.w, z.y);
+      const p = at(z.x + z.w / 2, z.y + z.h * 0.1), a = at(z.x, z.y), b = at(z.x + z.w, z.y);
       ctx.font = `700 ${16 * k}px Inter, sans-serif`;
       const size = Math.min(16 * k, 16 * k * Math.hypot(a.x - b.x, a.y - b.y) * 0.88 / ctx.measureText(text).width);
       ctx.font = `700 ${size}px Inter, sans-serif`;
-      ctx.lineWidth = size / 4;
-      ctx.strokeStyle = 'rgba(5,10,12,.9)';
-      ctx.strokeText(text, p.x, p.y);
-      ctx.fillStyle = ZONE_COLORS[kind];
+      ctx.fillStyle = '#050a0c';
       ctx.fillText(text, p.x, p.y);
     }
     ctx.restore();
