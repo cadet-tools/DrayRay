@@ -133,7 +133,7 @@ Statuss visiem: testa vidē, automātiski pārbaudīts ar imitāciju; īpašniek
 | P24 | Drošība | testa vides frāze | atsevišķa īpašnieka frāze, atslēgas tikai serverī | testa frāze rakstīt neļauj (arī tiešsaistē) | `control/aprobacija.mjs` |
 | P25 | Pieņemšanas pārbaude | – | divi logi, pārtraukšana un turpināšana citā ierīcē | 6 grupas ar imitāciju; īsts telefons un divi monitori **nav** pārbaudīti | `tests/audits/aprobacijas-rezims.cjs` |
 
-Kopā: 119 aprobējamas prasības (9 apstiprinātas), 134 soļi (4 apstiprināti, 6 bloķēti līdz 11. posmam, 123 nepārbaudīti, 1 jāpārbauda vēlreiz: AP-76), 30 defekti (8 atvērti, 22 izlaboti un gaida pārbaudi). Versijas: publiskā 0.49.3, testa 0.74.1, CONTROL 1.6.1.
+Kopā: 119 aprobējamas prasības (9 apstiprinātas), 134 soļi (4 apstiprināti, 6 bloķēti līdz 11. posmam, 123 nepārbaudīti, 1 jāpārbauda vēlreiz: AP-76), 30 defekti (8 atvērti, 22 izlaboti un gaida pārbaudi). Versijas: publiskā 0.49.3, testa 0.77.0, CONTROL 1.6.1.
 
 ## Atlikušais un nākamais solis
 
