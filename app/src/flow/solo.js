@@ -6,6 +6,7 @@ import { el } from '../dom.js';
 import { num, put, putRaw, t } from '../i18n.js';
 import { groupStats } from '../scoring.js';
 import { audio } from '../audio.js';
+import { hasTargets, targetTable } from './targetSplit.js';
 import { analysisButton } from '../analysis/view.js';
 import { hoverOrTap, targetSvg } from './targetSvg.js';
 import { ALERT_BODY, alertOf, viewAlert } from './viewAlert.js';
@@ -195,6 +196,8 @@ export class SoloView {
     const missed = shots.filter((s) => !s.score).length;
     el('resultMissed').classList.toggle('hidden', !missed);
     if (missed) putRaw(el('resultMissed'), `${t('legend.missed', { n: missed })} · ○`);
+    const split = hasTargets(shots) && new Set(shots.map((s) => s.target)).size > 1;
+    el('resultSplit').replaceChildren(...(split ? [targetTable(shots)] : []));
     // Pārzīmē tikai jaunai sērijai, lai aizvērts bloks neatveras pats.
     const series = shots.map((x) => `${x.u},${x.v}`).join();
     if (series !== this.analysed) { this.analysed = series; el('resultAnalysis').replaceChildren(...[analysisButton(shots)].filter(Boolean)); }

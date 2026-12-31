@@ -568,6 +568,11 @@
       <button type="button" id="soloMaskAdd" data-i18n="win.maskAdd"></button>
       <p class="hint" data-i18n="win.maskHint"></p>
     </div>
+    <div class="around">
+      <h3 data-i18n="set.turn"></h3>
+      <div class="choices" id="turnSolo" role="group" data-i18n-attr="aria-label:set.turn"><button type="button" data-turn="on" data-i18n="set.turnOn"></button><button type="button" data-turn="off" data-i18n="set.turnOff"></button></div>
+      <p class="hint" data-i18n="set.turnHint"></p>
+    </div>
     <div class="together">
       <h3 data-i18n="solo.together"></h3>
       <div class="choices" id="soloTogether" role="group" data-i18n-attr="aria-label:solo.together"><button type="button" data-n="2">2</button><button type="button" data-n="3">3</button><button type="button" data-n="4">4</button><button type="button" data-n="5">5</button><button type="button" data-n="6">6</button><button type="button" data-n="7">7</button><button type="button" data-n="8">8</button></div>
@@ -603,6 +608,7 @@
       <p class="result-total"><b id="resultTotal">0</b> <span id="resultOf"></span></p>
       <p class="hint hidden" id="resultFree" data-i18n="solo.freeNote"></p>
       <table class="result-table"><thead><tr><th scope="col" data-i18n="score.shot"></th><th scope="col" id="resultTargetHead" class="hidden" data-i18n="solo.postsTarget"></th><th scope="col" id="resultPointsHead" data-i18n="score.points"></th><th scope="col" data-i18n="score.time"></th></tr></thead><tbody id="resultRows"></tbody></table>
+      <div id="resultSplit"></div>
       <div id="resultAnalysis"></div>
       <p id="resultTime"></p>
       <p id="resultDistance" class="hidden"></p>
@@ -650,6 +656,9 @@
         <h3 data-i18n="set.masks"></h3>
         <div class="choices" id="masksSet" role="group" data-i18n-attr="aria-label:set.masks"><button type="button" data-masks="on" data-i18n="win.maskOn"></button><button type="button" data-masks="off" data-i18n="win.maskOff"></button></div>
         <p class="hint" data-i18n="set.masksHint"></p>
+        <h3 data-i18n="set.turn"></h3>
+        <div class="choices" id="turnSet" role="group" data-i18n-attr="aria-label:set.turn"><button type="button" data-turn="on" data-i18n="set.turnOn"></button><button type="button" data-turn="off" data-i18n="set.turnOff"></button></div>
+        <p class="hint" data-i18n="set.turnHint"></p>
         <h3 data-i18n="feed.label"></h3>
         <div class="choices feed-choice" id="feedSet" role="group" data-i18n-attr="aria-label:feed.label"><button type="button" data-feed="camera" data-i18n="feed.camera"></button><button type="button" data-feed="graphic" data-i18n="feed.graphic"></button></div>
         <p class="hint" data-i18n="feed.hint"></p>

@@ -65,6 +65,8 @@ const ZONE_COLORS = { start: '#35c486', stop: '#ff4438', wait: '#a9b3b0', clear:
 const SEEN_CODES = 2;
 // Pēc pārkalibrēšanas tik ilgi turpina precizēt: kodu nogludināšana jauno vietu sasniedz pakāpeniski.
 const MOVE_REFINE_MS = 3000;
+const TURN_SHIFT = 0.002, TURN_CHECK_MS = 500; // skat. _dropSuspect
+const WIDE_CALM_MS = 1000; // tik ilgi daļēji redzamam mērķim jābūt mierīgam, pirms skatu atkal pietuvina
 
 const STATE = {
   IDLE: 'idle',
@@ -145,6 +147,10 @@ export class Shooter {
     this._countdownGen = 0;
     this.targetProblem = '';     // '' | 'lost' | 'moved'
     this._problemSince = null;
+    this.turned = false;         // sērijas laikā kamera pagriezta uz citu mērķi (turnTo): šāvieniem ir mērķa numurs
+    this.wide = false;           // mērķis pazudis: rāda visu kadru, līdz mērķis droši atrasts
+    this._calmSince = null;
+    this._wideOwn = false;       // tuvinājumu pēc pazušanas mainījis pats lietotājs
     this._refineUntil = 0;
     this._moveTo = null;        // pakustināta mērķa jaunā vieta, kamēr vēl nav pārliecības, ka tas stāv
     this.showTraces = true;
@@ -495,6 +501,29 @@ export class Shooter {
     this._updateSub();
   }
 
+  // Sērijas laikā kamera pagriezta uz citu mērķi (iestatījums „Mērķa maiņa sērijas laikā”). Iepriekšējie šāvieni
+  // paliek savam mērķim, jaunos skaita šim. Sērijas šāvienu skaits ir kopīgs.
+  turnTo(idx) {
+    const cal = calibrationFromMarkers(this.camera.markers, BASE_TARGETS[idx].ids, TARGET_CONFIG);
+    if (!cal || !(this.isLive || this.isPaused) || this.extras.length || this.targetOwner?.(idx)) return false;
+    for (const shot of [...this.shots, ...this.removed.map((r) => r.shot)]) shot.target ??= this.targetIndex + 1;
+    this.turned = true;
+    this._traceWindowUntil = 0; // iepriekšējā šāviena līniju jaunajā mērķī neturpina
+    this.targetIndex = idx;
+    this.targetSelect.value = String(idx);
+    this.target = BASE_TARGETS[idx];
+    this._placeAt(cal);
+    this.targetProblem = '';
+    this._problemSince = null;
+    this._updateSub();
+    this.render();
+    this._notify();
+    return true;
+  }
+
+  // Šī loga mērķa numurs šāvienam; undefined, ja sērijā ir tikai viens mērķis.
+  get _ownTag() { return this.extras.length || this.turned ? this.targetIndex + 1 : undefined; }
+
   // Aizmirst kalibrāciju un sērijas rezultātus (mainīts mērķis vai noteikšanas režīms).
   _recalibrate() {
     this.H = null; this.Hinv = null; this.calPts = []; this._resetCalibSmooth();
@@ -568,7 +597,7 @@ export class Shooter {
   }
 
   // Vai šāviens redzams loga kameras attēlā (citas kameras trāpījumi tur nav zīmējami).
-  _shownHere(shot) { return !this.extras.some((x) => x.camera && x.index === shot.target - 1); }
+  _shownHere(shot) { return !(this.turned && shot.target && shot.target !== this.targetIndex + 1) && !this.extras.some((x) => x.camera && x.index === shot.target - 1); }
 
   _tracesHere(shots) { return shots.map((s) => (this._shownHere(s) ? s : { ...s, trace: [] })); }
 
@@ -893,11 +922,41 @@ export class Shooter {
       this._moveTo = null;
       this._resetBackground();
     }
+    if (problem) this._dropSuspect(now);
+    this._watchView(problem, now);
     // „Pazudis” gaida ilgāk, lai roka vai viens izlaists kadrs nemirgina.
     if (!problem) { this._problemSince = null; this.targetProblem = ''; return; }
     this._problemSince ??= now;
     if (now - this._problemSince >= (problem === 'moved' ? MOVE_WARN_MS : 1500)) this.targetProblem = problem;
   }
+
+  // Ar mērķa maiņu sērijas laikā kameru groza tīšām. Kustības sākumā lapas mala var izskatīties pēc trāpījuma: ja lapa
+  // šāviena brīdī jau bija nobīdījusies un kamera tūlīt pēc tam kustas, to neskaita. Šāviens ar mierīgu kameru paliek.
+  _dropSuspect(now) {
+    const { shot, until } = this._suspect || {};
+    this._suspect = null;
+    if (!shot || now > until || !this.isLive || this.shots.at(-1) !== shot) return;
+    this.shots.pop();
+    this._lastShotRegisterTime = this.shots.length ? this._lastShotRegisterTime - shot.time * 1000 : null;
+    this._traceWindowUntil = 0;
+    this._renderScore();
+  }
+
+  // Pazudušu mērķi meklē visā attēlā, tāpēc arī rāda visu attēlu. Pietuvina atkal tad, kad redz visus četrus kodus
+  // vai mērķis kādu brīdi ir mierīgs (piemēram, viens kods paliek aizsegts). Uztveršanu tas nemaina.
+  _watchView(problem, now) {
+    // Aizsegta, bet redzama lapa ir turpat, tāpēc skatu nemaina.
+    const gone = this._idList().filter((id) => this.camera.markers.some((m) => m.id === id)).length < SEEN_CODES;
+    if (this.targetProblem === 'lost' && problem && gone) { this.wide = true; this._calmSince = null; return; }
+    if (!this.wide) return;
+    if (problem) { this._calmSince = null; return; }
+    this._calmSince ??= now;
+    const ids = this._idList(), all = ids.every((id) => this.camera.markers.some((m) => m.id === id));
+    if (all || !this.H || now - this._calmSince >= WIDE_CALM_MS) { this.wide = false; this._wideOwn = false; }
+  }
+
+  // Tuvinājums, ko tagad rāda: kamēr mērķis pazudis, bez paša lietotāja tuvinājuma (tas atgriežas ar mērķi).
+  get _zoomNow() { return this.wide && !this._wideOwn ? { ...this.zoom, z: 1, x: 0.5, y: 0.5, fill: false } : this.zoom; }
 
   _refineMove() {
     const cal = calibrationFromMarkers(this.camera.markers, this.target.ids, TARGET_CONFIG);
@@ -919,6 +978,12 @@ export class Shooter {
   // Jaunā mērķa vieta. Trāpījumi glabājas mērķa koordinātēs, tāpēc pārvietojas līdzi.
   // Fona atsauci ņem no jauna, lai pati kustība netiktu uztverta kā šāviens.
   _applyMove(cal) {
+    this._placeAt(cal);
+    // Ārpus sērijas paziņojums tikai aizsegtu kameras attēlu.
+    if (this.state !== STATE.IDLE && this.state !== STATE.READY) toast('toast.recalibrated', 'ok', { name: this._label });
+  }
+
+  _placeAt(cal) {
     this._resetCalibSmooth();
     this._smoothH = cal.H.slice();
     this.H = cal.H.slice();
@@ -927,8 +992,6 @@ export class Shooter {
     this._refineUntil = performance.now() + MOVE_REFINE_MS;
     // Arī iemācīto troksni aizmirst: citādi kustība vēl dažas sekundes neļautu ieskaitīt šāvienus.
     this._resetBackground();
-    // Ārpus sērijas paziņojums tikai aizsegtu kameras attēlu.
-    if (this.state !== STATE.IDLE && this.state !== STATE.READY) toast('toast.recalibrated', 'ok', { name: this._label });
   }
 
   // ---------- Uztveršanas dzinējs (engine/README.md) ----------
@@ -1220,11 +1283,12 @@ export class Shooter {
       if (this._onControl(on?.Hinv || geometry.Hinv, event.u, event.v)) return;
       if (on ? this._falseHit(event.u, event.v, on.Hinv, on.ids) : this._falseHit(event.u, event.v)) return;
       const at = !on && geometry.zone && applyHomography(geometry.Hinv, event.u, event.v);
-      const target = this.extras.length ? (on ? on.index : this.targetIndex) + 1 : undefined;
+      const target = on ? on.index + 1 : this._ownTag;
       this._registerShot(event.u, event.v, now, prep, !!at && nearSplit(geometry.zone, at.x, at.y), target);
+      this._suspect = this.settings.turning && !prep && !on && this.isLive && this._hitShift > TURN_SHIFT ? { shot: this.shots.at(-1), until: now + TURN_CHECK_MS } : null;
     }
     // Kustības līniju turpina tikai tajā mērķī, kurā trāpīts.
-    else if (event?.type === 'trace' && (this._traceTarget ?? null) === (on ? on.index + 1 : this.extras.length ? this.targetIndex + 1 : null)) this._appendTrace(event.u, event.v, now);
+    else if (event?.type === 'trace' && (this._traceTarget ?? null) === (on ? on.index + 1 : this._ownTag ?? null)) this._appendTrace(event.u, event.v, now);
   }
 
   // Mērķi ar savu kameru: katrai kamerai savs kadrs un savs „punkts vēl deg”. Šāvieni krājas tajā pašā sērijā.
@@ -1285,17 +1349,20 @@ export class Shooter {
     if (this.mode !== 'auto' || !camera.markersNow) return false;
     const model = markerModelCorners(TARGET_CONFIG);
     const squares = Object.values(model);
+    this._hitShift = 0;
     const inside = squares.some((q) => u >= q[0].u && u <= q[2].u && v >= q[0].v && v <= q[2].v);
     if (inside) return true;
         const seen = camera.markersNow().filter((m) => Object.values(ids).includes(m.id));
     if (seen.length < 2) return true;
     const cal = calibrationFromMarkers(seen, ids, TARGET_CONFIG);
-    if (cal) return this._cornerShift(Hinv, cal.Hinv) > MOVE_LIMIT;
+    if (cal) return (this._hitShift = this._cornerShift(Hinv, cal.Hinv)) > MOVE_LIMIT;
     // Redz tikai daļu kodu: salīdzina katra redzamā koda stūri ar tā gaidīto vietu.
     return seen.some((m) => {
       const key = Object.keys(ids).find((k) => ids[k] === m.id);
       const want = applyHomography(Hinv, model[key][0].u, model[key][0].v);
-      return Math.hypot(want.x - m.corners[0].x, want.y - m.corners[0].y) > MOVE_LIMIT * 2;
+      const shift = Math.hypot(want.x - m.corners[0].x, want.y - m.corners[0].y);
+      this._hitShift = Math.max(this._hitShift, shift);
+      return shift > MOVE_LIMIT * 2;
     });
   }
 
@@ -1800,6 +1867,7 @@ export class Shooter {
 
   _resetSession() {
     this.halted = false;
+    this.turned = false;
     this._countdownGen += 1;
     this.replaying = false;
     this.shots = [];
@@ -1861,7 +1929,7 @@ export class Shooter {
     const frameAspect = this.camera.aspect;
     let src, dst;
     // Ar „tvert ap mērķi” rāda visu, ko kamera redz.
-    if (this.H && !this.fullView) {
+    if (this.H && !this.fullView && !this.wide) {
       const A = this._aspect;
       const m = 0.22;
       src = unitRectInCamera(this.Hinv, -m, -m, 1 + m, A + m);
@@ -1878,7 +1946,7 @@ export class Shooter {
       this._smoothViewDst = null;
     }
     this.viewSrc = src;
-    this.viewDst = zoomedDst(dst, this.zoom, W, Hh);
+    this.viewDst = zoomedDst(dst, this._zoomNow, W, Hh);
   }
 
   setLaser(kind) {
@@ -1918,6 +1986,7 @@ export class Shooter {
 
   // Lietotāja maiņa: parāda un saglabā.
   _changeZoom(zoom) {
+    this._wideOwn = this.wide;
     this.setZoom(zoom);
     this.onWindowChoice?.('zoom', this.zoom);
     zoomBoxFor(this.root)?.sync();
@@ -1935,7 +2004,7 @@ export class Shooter {
       if (!this.camera.ready) return;
       e.preventDefault();
       const p = this._eventPoint(e);
-      this._changeZoom(zoomAt(this.zoom, this.viewDst, this.zoom.z * (e.deltaY < 0 ? 1.15 : 1 / 1.15), p.x, p.y, cv.width, cv.height));
+      this._changeZoom(zoomAt(this._zoomNow, this.viewDst, this._zoomNow.z * (e.deltaY < 0 ? 1.15 : 1 / 1.15), p.x, p.y, cv.width, cv.height));
     }, { passive: false });
     // Pārbīde ar peli vai pirkstu, ja nekas cits netiek vilkts.
     const movable = () => this.viewDst.w > cv.width + 1 || this.viewDst.h > cv.height + 1;
@@ -1951,7 +2020,9 @@ export class Shooter {
       // Neliela roka trīce ir klikšķis (mērķa stūra iezīmēšana), nevis pārbīde.
       if (!from.moved && Math.hypot(p.x - from.x, p.y - from.y) < 5 * p.scale) return;
       this._dragged = true;
-      this.setZoom(panBy(this.zoom, this.viewDst, p.x - from.x, p.y - from.y, cv.width, cv.height));
+      const zoom = this._zoomNow;
+      this._wideOwn = this.wide;
+      this.setZoom(panBy(zoom, this.viewDst, p.x - from.x, p.y - from.y, cv.width, cv.height));
       from = { ...p, moved: true };
     });
     const end = () => {

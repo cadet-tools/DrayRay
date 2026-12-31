@@ -19,6 +19,7 @@ import { SoloView } from './flow/solo.js';
 import { sheetsFor } from './targets/fits.js';
 import { initListening } from './listen/mic.js';
 import { watchSheets } from './targets/sheetWatch.js';
+import { watchLost } from './targets/retarget.js';
 import { watchGroup } from './flow/groupLive.js';
 import { initFeed } from './flow/feed.js';
 import { initSideWidth } from './flow/sideWidth.js';
@@ -385,6 +386,7 @@ const solo = new SoloView({
 });
 watchGroup(() => session);
 watchSheets({ getSession: () => session, busy: () => drillView.busy });
+watchLost({ getSession: () => session, busy: () => drillView.busy });
 const renderPosts = postPicks({
   getSession: () => session,
   onChange(list) { ((saved.solo ||= {}).windowPosts ||= [])[0] = list; store(); }
