@@ -146,10 +146,6 @@ div.ex-card.selected{border:3px solid var(--ink)}
 .settings-page .lang{justify-self:start}
 .settings-page .lang button{--edge:var(--line-2);min-width:64px}
 .settings-page .lang button.on{--fill:var(--ink);--edge:var(--ink);color:var(--bg)}
-.wip-page:not(.hidden){display:flex;align-items:center;justify-content:center;min-height:60vh}
-.wip-page>div{display:grid;gap:16px;justify-items:start;max-width:600px}
-.wip-page h2{font-size:30px}
-.wip-page p{font-size:16px}
 
 /* =====================================================
    TRENIŅA EKRĀNS: individuālais (starts, treniņš, rezultāts) un grupas
@@ -612,6 +608,7 @@ html.phone .rounds-table :is(th,td){padding:3px 5px}
 .chart .bar{fill:#35c6e8}
 .chart .hit{fill:transparent;cursor:pointer}
 .hist-week{grid-template-columns:repeat(3,minmax(0,1fr))}
+.hist-week:has(>:nth-child(4)){grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
 .chart-progress{border:1px solid var(--line);background:var(--surface);padding:var(--gap)}
 .chart-progress figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px var(--gap);margin-bottom:8px}
 .chart-progress figcaption small{font-size:14px;font-weight:400;color:var(--muted);font-variant-numeric:tabular-nums}
@@ -1658,3 +1655,38 @@ dialog.lesson-zoom[open]{box-sizing:border-box;position:fixed;inset:0;margin:0;w
 @media (max-width:1440px){#studioBtn span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 /* Šaurākā ekrānā augšējā joslā pogai nav vietas (josla pārlūztu); Studio atver no loga iestatījumiem. */
 @media (max-width:1340px){#studioBtn{display:none}}
+
+/* ---------- Dienas izaicinājums un pamatkurss (posms 08) ---------- */
+.day-card,.basic{align-self:stretch;min-width:0}
+.day-card{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:var(--panel-pad);background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--brand)}
+.day-card[data-done]{border-top-color:var(--go)}
+#infoBody .day-card h2{margin:0;font-size:28px}
+.day-result{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px}
+.day-result b{font-size:30px;font-variant-numeric:tabular-nums}
+.day-up{color:var(--go)}
+#infoBody .day-earlier{max-width:560px}
+.basic{display:flex;flex-direction:column;gap:14px}
+#infoBody .basic h2{margin:0;font-size:28px}
+#infoBody .basic h2:focus{outline:none}
+#infoBody .basic h3{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;margin:0;font-size:1.15em}
+.basic-sum{font-weight:600}
+#infoBody .basic-list{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+#infoBody .basic-list li{margin:0}
+.basic-list button{display:grid;grid-template-columns:36px minmax(0,1fr) auto;align-items:center;gap:0 12px;width:100%;min-height:64px;padding:10px 16px;text-align:left}
+.basic-list button>*{min-width:0;overflow-wrap:anywhere}
+.basic-no{grid-row:1/3;font:500 26px/1 var(--display)}
+.basic-list b{grid-column:2;font-size:18px}
+.basic-task{grid-column:2;color:var(--muted);font-weight:500;font-size:14px}
+.basic-list .basic-mark{grid-column:3;grid-row:1/3}
+.basic-list .next-one{--edge:var(--brand)}
+.basic-mark{font-size:14px;font-weight:600;color:var(--muted)}
+.basic-mark[data-ok]{color:var(--go)}
+.basic-head{display:grid;gap:4px}
+.basic-parts{display:grid;gap:12px}
+.basic-parts section{display:flex;flex-direction:column;gap:10px;min-width:0;padding:var(--panel-pad);background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--brand)}
+#infoBody .basic-parts ul{margin:0}
+#infoBody .basic-checks{padding:0;list-style:none}
+.basic-checks label{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px;min-height:44px;cursor:pointer}
+.basic-checks input{width:24px;height:24px;accent-color:var(--go)}
+.basic-done{font-weight:600;color:var(--go)}
+@media (max-width:480px){.basic-list button{grid-template-columns:28px minmax(0,1fr);padding:10px 12px}.basic-list .basic-mark{grid-column:2;grid-row:auto}}

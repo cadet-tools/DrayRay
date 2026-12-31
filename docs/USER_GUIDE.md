@@ -148,6 +148,8 @@ If a series is still running, the app asks before it deletes the results.
 
 - The app window must stay visible during a series. If you hide it, the series pauses by itself.
 - The individual home screen shows the sessions and shots of this week. All scored series are under **My progress** (for leaders **Results**): open a series to see the target and the points and time of each shot. **Export CSV** saves the selected series to a file (opens in Excel). History is never deleted automatically. It is kept only on this device and can be deleted there. At the top are the series and shots of this week and the weeks in a row, then the **progress curve** of the chosen exercise with its record; with no choice it shows the latest exercise with at least two series. Duels and shared practice are not counted in the curve.
+- **Daily challenge** (top cell of the home screen) gives one task every day. The first full series of the day counts and is compared with your own earlier attempts at the same task; after that you can train as much as you like.
+- **Basic course** has eight lessons. In each one read the explanation (or see it with pictures), tick the self-check and shoot the exercise. Progress is kept in this browser. The lesson texts are still a draft and scoring against a pass mark is not switched on.
 - History has charts (score over time, group size, series per day and time of day, points spread), filters and shot replay.
 - Leaders can save groups under **Participants** (one name per line) and rotate shooters with “Fill windows with next”; **Results** compares them.
 - The **Distance** choice on the start screen only records the distance with the result.

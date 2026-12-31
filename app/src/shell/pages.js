@@ -10,6 +10,8 @@ import ABOUT from '../content/about.js';
 import PRIVACY from '../content/privacy.js';
 import TERMS from '../content/terms.js';
 import DEMO from '../content/demo.js';
+import { challengeView } from '../challenge/view.js';
+import { basicCourseView } from '../course/basic.js';
 import { courseView } from '../course/course.js';
 import { historyView } from '../flow/history.js';
 import { connectView } from '../flow/connect.js';
@@ -33,7 +35,10 @@ const TEXT_PAGES = {
 // Valodas maiņa lapu pārzīmē; apmācība paliek tajā pašā solī.
 let course = null;
 const coursePage = () => { course ||= courseView(); queueMicrotask(() => course.resume()); return [course]; };
-const APP_PAGES = { apmaciba: coursePage, progress: () => historyView(false), rezultati: () => historyView(true), savienot: connectView, studio: studioView, merki: targetsView, projektors: projectorView, celvedis: tourView };
+// Izaicinājumu un kursa vingrinājumu palaiž app.js.
+let startTask = () => {};
+export const onStartTask = (fn) => { startTask = fn; };
+const APP_PAGES = { apmaciba: coursePage, izaicinajums: () => challengeView(startTask), pamatkurss: () => basicCourseView(startTask), progress: () => historyView(false), rezultati: () => historyView(true), savienot: connectView, studio: studioView, merki: targetsView, projektors: projectorView, celvedis: tourView };
 
 export const PAGE_ROUTES = [...Object.keys(TEXT_PAGES), ...Object.keys(VIEWS), ...Object.keys(APP_PAGES)];
 

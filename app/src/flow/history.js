@@ -11,6 +11,9 @@ import { groupStats } from '../scoring.js';
 import { h, link } from '../shell/dom.js';
 import { barChart, lineChart, progressChart } from './charts.js';
 import { exerciseName } from './home.js';
+import { courseTile } from '../course/basic.js';
+import { isDaily } from '../challenge/daily.js';
+import { valueText } from './valueText.js';
 import { curveOf, measureOf, weekStats } from './progress.js';
 import { compareView } from './rounds.js';
 import { hasTargets, targetTable } from './targetSplit.js';
@@ -35,7 +38,7 @@ const exKey = (r) => `${r.exercise}|${r.shots.length}`;
 const person = (r) => r.name || t('hist.participant', { n: r.participant });
 const lesson = (r) => !!(r.name || r.groupName);
 
-const title = (r) => [name(r), r.groupName, r.group ? person(r) : '', r.distance ? `${r.distance} m` : ''].filter(Boolean).join(' · ');
+const title = (r) => [name(r), isDaily(r) ? t('home.daily') : '', r.groupName, r.group ? person(r) : '', r.distance ? `${r.distance} m` : ''].filter(Boolean).join(' · ');
 
 // Viena sērija atsevišķā skatā: mērķis vidū, tabula, atskaņošana, iepriekšējā, nākamā un krustiņš.
 function openViewer(list, start, all) {
@@ -171,7 +174,7 @@ function analysis(list) {
 }
 
 const CURVE_MAX = 30;
-const UNIT = { points: ['prog.title.points', 'prog.points'], mm: ['prog.title.mm', 'prog.mm'], seconds: ['prog.title.seconds', 'prog.seconds'] };
+const UNIT = { points: 'prog.title.points', mm: 'prog.title.mm', seconds: 'prog.title.seconds' };
 
 // Viena vingrinājuma līkne: pēdējās sērijas un rekords no visām. own: tikai paša sērijas; dueļos un kopējos
 // treniņos vienā ierīcē ir vairāki cilvēki, tāpēc tās līknē nejauc.
@@ -182,13 +185,13 @@ function progress(own, chosen) {
   const { measure, series } = c;
   if (series.length < 2) return h('p', { class: 'hint progress-none' }, t('prog.more', { name: name(series[0].r) }));
   const digits = measure === 'seconds' ? 2 : 0;
-  const shown = (v) => t(UNIT[measure][1], { n: num(v, digits) });
+  const shown = (v) => valueText(measure, v);
   const limit = measure === 'points' ? max(series[0].r) : Infinity;
   const exName = measure === 'points' ? name(series[0].r) : exerciseName(exercise(series[0].r.exercise));
   const recent = series.slice(-CURVE_MAX);
   const last = recent[recent.length - 1], best = series[c.best];
   const values = recent.map((x) => x.value);
-  return progressChart(t(UNIT[measure][0], { name: exName, max: limit }),
+  return progressChart(t(UNIT[measure], { name: exName, max: limit }),
     t('prog.summary', { day: day(last.r.time), last: shown(last.value), best: shown(best.value), bestDay: day(best.r.time) }),
     recent.map(({ r, value }) => ({ value, label: day(r.time), title: [when(r.time), shown(value), r.distance ? `${r.distance} m` : ''].filter(Boolean).join(' · ') })),
     { best: c.best - (series.length - recent.length), record: t('prog.record', { n: num(best.value, digits) }), limit,
@@ -197,7 +200,9 @@ function progress(own, chosen) {
 
 function weeks(list) {
   const w = weekStats(list);
-  return h('div', { class: 'hist-tiles hist-week' }, tile(t('prog.weekSeries'), String(w.series)), tile(t('prog.weekShots'), String(w.shots)), tile(t('prog.weeks'), String(w.weeks)));
+  const course = courseTile();
+  return h('div', { class: 'hist-tiles hist-week' }, tile(t('prog.weekSeries'), String(w.series)), tile(t('prog.weekShots'), String(w.shots)), tile(t('prog.weeks'), String(w.weeks)),
+    course ? tile(t('crs.tile', { of: course.of }), course.value) : null);
 }
 
 // Vadītājam: katra dalībnieka sērijas, labākā, vidējā un pēdējā.

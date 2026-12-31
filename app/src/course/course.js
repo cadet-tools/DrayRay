@@ -384,22 +384,26 @@ const STEPS = [
   stance('standing'), stance('kneeling'), stance('prone'), aiming, eye, breathing, pause, placement, press, commands, errors, done
 ];
 
-// onDone: pēdējā soļa poga. Bez tā (individuālajā profilā) tā sāk no sākuma.
-export function courseView({ onDone = null, start = 0, onStep = null } = {}) {
-  const bar = h('div', { class: 'course-bar', 'aria-hidden': 'true' }, ...STEPS.map(() => h('i')));
+// Soļu grupas pamatkursa nodarbībām (course/lessons.js).
+const pickSteps = (from, to = from) => STEPS.slice(from, to + 1);
+export const STEP_SETS = { law: pickSteps(0, 3), quiz: pickSteps(4), stance: pickSteps(5, 7), aim: pickSteps(8, 9), breath: pickSteps(10, 11), trigger: pickSteps(12, 13), errors: pickSteps(15) };
+
+// steps: tikai daļa soļu; doneKey: pēdējās pogas teksts. onDone: pēdējā soļa poga. Bez tā (individuālajā profilā) tā sāk no sākuma.
+export function courseView({ onDone = null, start = 0, onStep = null, steps = STEPS, doneKey = 'course.done.go' } = {}) {
+  const bar = h('div', { class: 'course-bar', 'aria-hidden': 'true' }, ...steps.map(() => h('i')));
   const body = h('div', { class: 'course-body' });
   const back = line('button', 'common.back', {}, { type: 'button', class: 'course-back' });
   const next = h('button', { type: 'button', class: 'go course-next' });
   const node = h('div', { class: 'study' }, bar, body, h('div', { class: 'course-nav' }, back, next));
-  let at = Math.min(Math.max(0, start | 0), STEPS.length - 1);
+  let at = Math.min(Math.max(0, start | 0), steps.length - 1);
   let reached = at;                    // tālākais solis: izietos drīkst pāršķirstīt
   // Obligātā apmācībā (ir onDone) „Tālāk” atveras, kad soļa uzdevumi izpildīti.
   const check = () => {
     const open = onDone && at >= reached && !!body.querySelector('[data-need]:not([data-done])');
     next.disabled = open;
     // Skaidrojums pogā pašā, lai solim nevajag papildu rindu.
-    const last = at === STEPS.length - 1;
-    put(next, open ? 'course.todo' : last ? (onDone ? 'course.done.go' : 'course.done.again') : at < 4 ? 'me.understood' : 'course.next');
+    const last = at === steps.length - 1;
+    put(next, open ? 'course.todo' : last ? (onDone ? doneKey : 'course.done.again') : STEPS.indexOf(steps[at]) < 4 ? 'me.understood' : 'course.next');
   };
   node.addEventListener('course-done', check);
   // Solim jāietilpst ekrānā bez ritināšanas: zīmējumi saraujas paši, garāku tekstu nedaudz samazina.
@@ -414,7 +418,7 @@ export function courseView({ onDone = null, start = 0, onStep = null } = {}) {
   node.addEventListener('click', () => requestAnimationFrame(fit));
   window.addEventListener('resize', fit);
   const show = () => {
-    const nodes = STEPS[at]();
+    const nodes = steps[at]();
     node.dataset.step = String(at + 1);
     body.replaceChildren(...nodes);
     reached = Math.max(reached, at);
@@ -432,12 +436,12 @@ export function courseView({ onDone = null, start = 0, onStep = null } = {}) {
   };
   back.addEventListener('click', () => { at -= 1; show(); });
   next.addEventListener('click', () => {
-    if (at < STEPS.length - 1) at += 1;
+    if (at < steps.length - 1) at += 1;
     else if (onDone) { onDone(); return; } else at = 0;
     show();
   });
   show();
   // Pēc ievietošanas lapā: izmēri zināmi un animācija var sākties.
-  node.resume = () => { if (STEPS[at] === breathing) show(); else requestAnimationFrame(fit); };
+  node.resume = () => { if (steps[at] === breathing) show(); else requestAnimationFrame(fit); };
   return node;
 }

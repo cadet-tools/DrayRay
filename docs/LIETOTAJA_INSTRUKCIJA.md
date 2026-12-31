@@ -140,6 +140,8 @@ Ja sērija vēl notiek, programma pirms rezultātu dzēšanas pārjautā.
 
 - Kamēr sērija notiek, programmas logam jābūt redzamam. Ja to paslēpj, sērija pati apstājas pauzē.
 - Individuālā sākumlapā rāda, cik treniņu un šāvienu bijis šonedēļ. Visas sērijas ar punktiem ir sadaļā **Mans progress** (vadītājam **Rezultāti**): atver sēriju, lai redzētu mērķi un katra šāviena punktus un laiku. Ar **Eksportēt CSV** atlasītās sērijas saglabā failā (atver ar Excel). Vēsture netiek automātiski dzēsta. Vēsture glabājas tikai šajā ierīcē; to var izdzēst turpat. Augšā ir šīs nedēļas sērijas, šāvieni un nedēļas pēc kārtas, zem tām izvēlētā vingrinājuma **progresa līkne** ar rekordu; bez izvēles rāda pēdējo vingrinājumu, kuram ir vismaz divas sērijas. Dueļus un kopējos treniņus līknē neieskaita.
+- **Dienas izaicinājums** (sākuma augšējā šūna) katru dienu dod vienu uzdevumu. Ieskaita dienas pirmo pilno sēriju un salīdzina ar taviem agrākajiem mēģinājumiem tajā pašā uzdevumā; pēc tam vari trenēties, cik gribi.
+- **Pamatkurss** ir astoņas nodarbības. Katrā izlasi skaidrojumu (vai apskati to ar attēliem), atzīmē paškontroli un izšauj vingrinājumu. Progress saglabājas šajā pārlūkā. Nodarbību teksti vēl ir melnraksts, un vērtēšana ar punktu slieksni nav ieslēgta.
 - Vēsturē ir grafiki (rezultāts laikā, grupējums, sērijas pa dienām un diennakts laiku, punktu sadalījums), filtri un šāvienu atskaņošana.
 - Vadītājs sadaļā **Dalībnieki** var saglabāt grupas (vārdus pa rindām) un ar „Ielikt nākamos logos” mainīt šāvējus; **Rezultāti** tos salīdzina.
 - **Distance** izvēle sākuma ekrānā tikai pieraksta attālumu pie rezultāta.

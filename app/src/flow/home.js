@@ -1,12 +1,10 @@
-// Sākumlapu dzīvie paraksti, vingrinājumu kartītes un sadaļas „Izstrādē” (maketi 08, 09, 15, 32).
+// Sākumlapu dzīvie paraksti un vingrinājumu kartītes (maketi 08, 09, 15).
 import { el, icon, markChoice, onChoice } from '../dom.js';
 import { put, putRaw, t } from '../i18n.js';
 import { audio } from '../audio.js';
 import { EXERCISES, exercise } from '../exercises.js';
 import { readShotCount } from '../menu.js';
 import { h } from '../shell/dom.js';
-
-export const WIP_ROUTES = ['izaicinajums', 'pamatkurss'];
 
 export const exerciseName = (ex, shots) => t(`ex.${ex.id}`, { n: shots });
 
@@ -18,7 +16,9 @@ export class Home {
     onChoice('exFilter', 'f', (f) => { audio.click(); this.filter = f; this.renderExercises(); });
   }
 
-  render({ safetyDone }) {
+  render({ safetyDone, daily, course }) {
+    putRaw(el('dailySub'), daily);
+    putRaw(el('courseSub'), course);
     const s = this.state;
     const ex = exercise(s.exercise);
     putRaw(el('trainSub'), exerciseName(ex, s.shotCount));
@@ -69,10 +69,5 @@ export class Home {
     this.instructor = instructor;
     markChoice(el('exFilter'), 'f', this.filter);
     el('exList').replaceChildren(...this.cards(this.filter, { instructor }));
-  }
-
-  renderWip(route) {
-    put(el('wipTitle'), `wip.${route}`);
-    put(el('wipText'), `wip.${route}Text`);
   }
 }

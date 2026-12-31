@@ -170,6 +170,7 @@ Lai vēlāk mērķus rādītu ar projektoru: mērķa zīmējumu veido no tiem pa
 - `results.js` glabā sērijas pārlūka `localStorage` (`dryray_results_v1`) bez vārdiem; jauns neobligāts lauks `distance` (metri).
 - `flow/lanes.js` nosaka, vai pozīcijā drīkst sākt sēriju (brīva, izsaukts, gaida, atvienojies), un rāda to mērķa logā; sēriju aptur, ja dalībnieks pazūd. Vairāki telefoni kā kameras: `flow/connect.js` (savienojumi un nosaukumi) un `camera.js` (kameru saraksts).
 - `flow/progress.js` (0.75.0) no saglabātajām sērijām aprēķina progresa līkni un nedēļas pēc kārtas; zīmē `progressChart` failā `flow/charts.js`.
+- `challenge/daily.js` (0.76.0) no datuma nosaka izaicinājumu un no vēstures atrod ieskaitītos mēģinājumus: tie ir parastas sērijas ar lauku `task` (`day:GGGG-MM-DD`). `course/lessons.js`, `course/progress.js` un `course/basic.js` ir pamatkurss; tā progress ir `dryray_course_v1`, sērijām `task` ir `course:<nodarbība>`. Vingrinājumus abiem palaiž `startTask` failā `app.js`, lietotāja izvēlēto vingrinājumu nemainot.
 - `flow/history.js` rāda vēsturi adresēs `#/progress` un `#/rezultati`; `flow/rounds.js` rāda vairāku dalībnieku tabulu. Abi tikai lasa datus, punktus neskaita.
 - „Pielāgojas…” rāda, kamēr notiek auto kalibrācija vai mērķis tiek pārrēķināts.
 
