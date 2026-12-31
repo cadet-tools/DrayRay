@@ -1,6 +1,6 @@
 # DRYRAY progress un plāns
 
-Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-31T01:02:36Z.
+Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-31T01:22:13Z.
 
 Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.74.0 (interaktīvs ceļvedis un aprobācijas panelis atsevišķā logā; gaida tavu pārbaudi). Izvietošanā: nekas.
 
@@ -47,7 +47,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 ## Gaida uz testa vidi
 
 - 0.75.0 · Progresa līkne un Studio scenāriju savietojamība · Gaida Jāņa atļauju · Viena vingrinājuma līkne ar rekordu, sērijas un šāvieni šonedēļ, nedēļas pēc kārtas; Studio vingrinājumu un dueļu scenāriji der arī vadītāja nodarbībai · Claude · zars claude/project-thread-wquo68 · pārbaudes: Pilnais komplekts ar Studio labojumu lokāli 31.12.: 146 no 146 grupām izturētas, 2730 pārbaudes (imitācija), commit 6701818 · kārta 1 · atkarīgs no 0.74.0 · Testa vidē notiek aprobācija, tāpēc izvieto tikai ar tavu atļauju · mainīts 2026-12-31T01:02:36Z
-- 0.76.0 · Dienas izaicinājums un pamatkurss · Gaida Jāņa atļauju · Katru dienu viens uzdevums ar vienu ieskaitītu sēriju un salīdzinājumu ar agrākajiem; astoņu nodarbību kurss ar saglabātu progresu · Claude · zars claude/project-thread-wquo68 · pārbaudes: Jaunās pārbaudes izturētas (imitācija); pilnais komplekts vēl jāpalaiž · kārta 2 · atkarīgs no 0.75.0 · Testa vidē notiek aprobācija, tāpēc izvieto tikai ar tavu atļauju; nodarbību teksti ir melnraksts · mainīts 2026-12-31T00:46:59Z
+- 0.76.0 · Dienas izaicinājums un pamatkurss · Gaida Jāņa atļauju · Katru dienu viens uzdevums ar vienu ieskaitītu sēriju un salīdzinājumu ar agrākajiem; astoņu nodarbību kurss ar saglabātu progresu · Claude · zars claude/project-thread-wquo68 · pārbaudes: Pilnais komplekts lokāli 31.12.: 152 no 152 grupām izturētas, 2835 pārbaudes (imitācija), commit 53d3577 · kārta 2 · atkarīgs no 0.75.0 · Testa vidē notiek aprobācija, tāpēc izvieto tikai ar tavu atļauju; nodarbību teksti ir melnraksts · mainīts 2026-12-31T01:22:13Z
 
 ## Izvietotie no rindas
 
