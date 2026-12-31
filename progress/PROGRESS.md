@@ -1,13 +1,13 @@
 # DRYRAY progress un plāns
 
-Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-31T00:32:16Z.
+Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-31T00:46:59Z.
 
 Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.74.0 (interaktīvs ceļvedis un aprobācijas panelis atsevišķā logā; gaida tavu pārbaudi). Izvietošanā: nekas.
 
 ## Progress pēc prasību skaita
 
-- Uzbūvēts: 98/130 (75%), kods vai darbs ir gatavs
-- Automātiski pārbaudīts: 90/121 (74%), ar imitētu kameru
+- Uzbūvēts: 100/130 (77%), kods vai darbs ir gatavs
+- Automātiski pārbaudīts: 92/121 (76%), ar imitētu kameru
 - Testa vidē: 76/112 (68%), ir vai ir bijis testa vidē
 - Praktiski aprobēts: 9/119 (8%), Jānis, ar īstām ierīcēm
 - Publicēts: 32/118 (27%), programma izvietota publiskajā vidē
@@ -17,6 +17,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 ## Gaida Jāņa lēmumu
 
 - L1 · Cenas, licences veids, juridiskā persona un rekvizīti · prioritāte zema · nebloķē · apzināti atlikts · Vajag pirms pārdošanas (10. un 12. posms) · Pašreizējos darbus neietekmē
+- L24 · Vai pamatkursa astoņu nodarbību teksti der? · prioritāte vidēja · nebloķē · Plāns prasa tekstus atzīmēt kā melnrakstu, līdz tu tos apstiprini · Līdz tam kursā redzama norāde „Melnraksts”; izstrādi neaptur
 
 ## Lēmumu vēsture
 
@@ -46,6 +47,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 ## Gaida uz testa vidi
 
 - 0.75.0 · Progresa līkne un Studio scenāriju savietojamība · Gaida Jāņa atļauju · Viena vingrinājuma līkne ar rekordu, sērijas un šāvieni šonedēļ, nedēļas pēc kārtas; Studio vingrinājumu un dueļu scenāriji der arī vadītāja nodarbībai · Claude · zars claude/project-thread-wquo68 · pārbaudes: Pilnais komplekts lokāli 31.12.: 142 no 146 grupām izturētas pirmajā reizē, 4 pēc testa labojuma atkārtotas un izturētas (imitācija); pēc Studio labojuma atkārtotas tikai Studio, tekstu un versijas pārbaudes, izturētas · kārta 1 · atkarīgs no 0.74.0 · Testa vidē notiek aprobācija, tāpēc izvieto tikai ar tavu atļauju · mainīts 2026-12-31T00:32:16Z
+- 0.76.0 · Dienas izaicinājums un pamatkurss · Gaida Jāņa atļauju · Katru dienu viens uzdevums ar vienu ieskaitītu sēriju un salīdzinājumu ar agrākajiem; astoņu nodarbību kurss ar saglabātu progresu · Claude · zars claude/project-thread-wquo68 · pārbaudes: Jaunās pārbaudes izturētas (imitācija); pilnais komplekts vēl jāpalaiž · kārta 2 · atkarīgs no 0.75.0 · Testa vidē notiek aprobācija, tāpēc izvieto tikai ar tavu atļauju; nodarbību teksti ir melnraksts · mainīts 2026-12-31T00:46:59Z
 
 ## Izvietotie no rindas
 
@@ -60,7 +62,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 
 ## Paralēlie darbi
 
-- W20 · 13 posmu plāna turpināšana · Izstrāde paralēli tavai aprobācijai · posms 04 · Claude · zars claude/project-thread-wquo68 · versija 0.75.0 · sākts 2026-12-31 · pēdējā darbība 2026-12-31T00:32:16Z · Uzbūvēts · Testa videi vajag tavu atļauju · jāturpina no: docs/DRYRAY_PLANS.md zarā wquo68, sadaļa „Paralēlā izstrāde”: nākamais 08. posms (dienas izaicinājums, pamatkurss)
+- W20 · 13 posmu plāna turpināšana · Izstrāde paralēli tavai aprobācijai · posms 08 · Claude · zars claude/project-thread-wquo68 · versija 0.76.0 · sākts 2026-12-31 · pēdējā darbība 2026-12-31T00:46:59Z · Uzbūvēts · Testa videi vajag tavu atļauju · jāturpina no: docs/DRYRAY_PLANS.md zarā wquo68, sadaļa „Paralēlā izstrāde”
 - W19 · Zaru konsolidācija vienā testa versijā · Visa gatavā funkcionalitāte vienuviet · posms K · Claude · zars claude/project-thread-r9jpnf · https://github.com/cadet-tools/DrayRay/pull/34 · versija 0.74.0 · sākts 2026-12-31 · pēdējā darbība 2026-12-30T23:56:58Z · Testa vidē · Pabeigta; tālāk funkciju praktiskā aprobācija · jāturpina no: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-bpo023/docs/nodosana/ZARI.md
 - W18 · Integrētais aprobācijas režīms (P16–P25) · Aprobēt pa soļiem pašā testa vidē · posms K · Claude · zars claude/project-thread-fyarxz · 34 · versija 0.74.0 · sākts 2026-12-30 · pēdējā darbība 2026-12-30 · Gaida Jāņa aprobāciju · Nav · jāturpina no: docs/makets/aprobacijas-rezims/README.md: testa vidē; gaida īpašnieka praktisko pārbaudi (divi monitori, telefons)
 - W17 · Pārņemšanas pārbaude P14 un audits A01–A19 · Jebkurš autorizēts izstrādātājs var turpināt bez iepriekšējām sarunām · posms K · Claude · zars claude/project-thread-bpo023 · versija – · sākts 2026-12-30 · pēdējā darbība 2026-12-30 · Uzbūvēts · Pabeigts 30.12.; atlicis tikai tas, ka Jānis, ja var, atrod vecos materiālus · jāturpina no: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-bpo023/docs/nodosana/STATUSS.md
@@ -753,8 +755,8 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 
 ## 08 · Izaicinājumi un pamatkurss
 
-- 08-01 [Plānots] Dienas izaicinājums · Claude · 12-23 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
-- 08-02 [Plānots] Pamatkurss: drošība, stāja, satvēriens, tēmēšana, elpošana, mēlīte, sērija, ieskaite · Claude · 12-23 · Daļa apmācības satura jau ir 03. posmā · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- 08-01 [Uzbūvēts] Dienas izaicinājums · Claude · 0.76.0 · 12-23 · Uzdevumu nosaka datums, sešu vingrinājumu saraksts; ieskaita dienas pirmo pilno sēriju. Zarā, gaida tavu atļauju testa videi · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- 08-02 [Uzbūvēts] Pamatkurss: drošība, stāja, satvēriens, tēmēšana, elpošana, mēlīte, sērija, ieskaite · Claude · 0.76.0 · 12-23 · Astoņas nodarbības ar skaidrojumu, paškontroli un vingrinājumu; teksti ir melnraksts, sliekšņi izslēgti līdz 11. posmam. Zarā, gaida tavu atļauju testa videi · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 
 ## 09 · Vadītāja vide
 
@@ -969,7 +971,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 - claude/project-thread-bpo023 · 5374e8b · 2026-12-30 · Spēkā esošā dokumentācija un reģistri · programmas kods tāds pats kā testa versijai; dokumentus testa zarā iekļauj kopā ar nākamo darbu
 - main · bb6330f · 2026-12-30 · Publiskā programma 0.49.3 un sākumpunkts · push publicē (izņemot [skip ci]); divi jaunākie commit ir tikai dokumenti
 - claude/project-thread-r9jpnf · 3a976c2 · 2026-12-30 · Apvienotā testa versija 0.74.0, jaunākais programmas kods · PR 34 atvērts (melnraksts) · visa gatavā funkcionalitāte vienuviet (konsolidācija 31.12.); jaunu darbu sāk no šejienes un atgriež šeit; push pārraksta testa vidi
-- claude/project-thread-wquo68 · 09f0671 · 2026-12-31 · 13 posmu plāna turpināšana: 0.75.0 progresa līkne · sākts no r9jpnf un bpo023; ar tavu atļauju atgriež r9jpnf
+- claude/project-thread-wquo68 · 805de24 · 2026-12-31 · 13 posmu plāna turpināšana: 0.75.0 progresa līkne, 0.76.0 dienas izaicinājums un pamatkurss · sākts no r9jpnf un bpo023; ar tavu atļauju atgriež r9jpnf
 
 ## Zari: Gaida integrāciju
 
@@ -1052,6 +1054,7 @@ Pašlaik nekas.
 
 ## Kas noticis
 
+- 2026-12-31: 0.76.0 dienas izaicinājums (08-01) un pamatkurss (08-02) uzbūvēti zarā un pārbaudīti ar imitāciju; gaida atļauju testa videi, nodarbību teksti gaida apstiprinājumu
 - 2026-12-31: Studio: gatavie vingrinājumu un dueļu scenāriji der arī vadītāja nodarbībai (0.75.0 zarā, gaida atļauju testa videi)
 - 2026-12-31: 0.75.0 progresa līkne (04-05) uzbūvēta zarā un pārbaudīta ar imitāciju; gaida atļauju testa videi
 - 2026-12-31: Zaru konsolidācija (K-20) pabeigta: visa gatavā funkcionalitāte ir vienā versijā 0.74.0 testa vidē; pārbaudīts, ka apvienojot kods nav pazudis
