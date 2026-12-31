@@ -29,16 +29,15 @@ Lapa ir projekta vadības centrs: paralēlie darbi, rinda uz testa vidi, aprobā
 
 Versijas testa vidē nonāk secīgi vienā zarā; pirms push uz PR 34 saskaņo ar citiem aktīvajiem darbiem (CONTROL „Paralēlie darbi”). Visi zari un PR: [plāns](DRYRAY_PLANS.md#zari-un-pr). Noteikumi: [AGENTS.md](../AGENTS.md).
 
-## 0.81.1: turpināt no šejienes (31.12. 07:47)
+## 0.81.1: turpināt no šejienes (31.12. 11:50)
 
-Testa vidē ir **0.81.0** (`ca97540`), publiski 0.49.3. Nākamā versija **0.81.1 nav izvietota un nav pabeigta**.
+Testa vidē ir **0.81.0** (`ca97540`), publiski 0.49.3. **0.81.1 ir pabeigta zarā `claude/project-thread-wquo68`, NAV izvietota un gaida Jāņa vārdu.**
 
-| Daļa | Zars, commit | Stāvoklis |
-|---|---|---|
-| Robežas līnija visā augstumā (06-23), precīzākas brīdinājumu kartītes | `claude/project-thread-wquo68` `941c017` | apvienots; pilnais komplekts 169/169 grupas (imitācija) |
-| „Nav īstais mērķis” ar lodziņu „Atrasts/Vajag”; pilns zīmējums visiem personas mērķiem; attēla pogas virs attēla | `claude/project-thread-zsey8e` `04e3f88` | apvienots wquo68 `6f7615d`; izturētas skartās grupas, pilnais komplekts nav laists |
-| Vadības lapa visos vingrinājumos, lodziņš līdz malai (06-25) | `claude/project-thread-umzq6v` `88689ef` | apvienots wquo68; tāpat |
-| Pazudis mērķis: rāda visu attēlu un meklē citu; mērķa maiņa sērijas laikā | `claude/project-thread-tdnnrq` | apvienots wquo68 (gala commit `5b441fa`), instrukcijas uzrakstītas |
+Visi zari ir apvienoti: `zsey8e` (brīdinājumi, „Nav īstais mērķis”), `umzq6v` (vadības lapa visos vingrinājumos, divi trāpījumi), `tdnnrq` (pazuduša mērķa meklēšana), `phb69s` (lapas veida kods, nākamais drukas numurs).
+
+**Pārbaudes (tikai imitācija):** pilnais komplekts uz `fdfb006`: 176 no 178 grupām; `bridinajumi atskirt` un `apkart` gaidīja agrāko uzvedību (Jānis lūdza brīvu lapu ņemt pašam un „Netvert” pietuvināt katru mērķi), pārbaudes pielāgotas un izturētas. Pēc tam salabots tikai pazudušā papildu mērķa paraksts (`camGrid.js`), skartās grupas izturētas. Ekrāni apskatīti datorā un telefona izmērā.
+
+**Nākamie soļi:** (1) Jāņa vārds testa videi; (2) `wquo68` iesūtīt `claude/project-thread-r9jpnf` bez `[skip ci]` un bez `[sikums]` (GitHub laiž pilno komplektu, ap 35 min); (3) pārbaude dzīvajā adresē; (4) CONTROL: AP soļi no AP-150 (teksti zemāk), 06-23, 06-25 un B-13 uz „gaida aprobāciju”; (5) pateikt Jānim, ka jaunas mērķu lapas var drukāt no testa vides (vecās der). Aktīvas aprobācijas aizsardzību neapiet: atļauja bija tikai 0.81.0.
 
 **B-13 (roka nospiež vadības lapas pogas):** pēc Jāņa lēmuma poga nostrādā ar diviem trāpījumiem 3 s laikā (`controlSheet.js`, `AGAIN_MS`). Imitācijā viena rokas kustība pogu vairs nenospiež (0 no 288 tuvu kamerai, agrāk 11; pirksts 0 no 324); roku māj četras reizes pēc kārtas: 4 no 144; pirkstu uz pogas uzliek divreiz pēc kārtas: 34 no 324. Ar īstu kameru un lāzeru vēl jāpārbauda.
 

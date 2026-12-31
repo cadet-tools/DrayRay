@@ -61,7 +61,7 @@ export function drawPost(shooter, x) {
       shooter.shots.forEach((s, i) => { if (s.target === post.index + 1) dot(ctx, at(s.u, s.v), String(i + 1), s.score ? 'rgba(31,155,255,.92)' : 'rgba(255,107,53,.92)', r); });
     }
   }
-  const state = camera.error || (Hinv ? 'solo.postsFound' : 'solo.postsSearching');
+  const state = camera.error || (!Hinv ? 'solo.postsSearching' : post.problem === 'moved' ? 'phase.moved' : post.problem ? 'phase.lost' : 'solo.postsFound');
   const text = `${t('target.n', { n: post.index + 1 })} · ${t(state, { n: post.index + 1 })}`;
   if (text !== x.text) { x.text = text; x.label.textContent = text; }
 }

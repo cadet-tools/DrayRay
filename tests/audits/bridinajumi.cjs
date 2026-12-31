@@ -333,6 +333,8 @@ async function vairaki(b) {
   await p.waitForTimeout(500);
   await p.evaluate(() => { const s = window.__sim; s.pos[1] = { x: 800, y: 2000, w: 280 }; });
   ok('sērijā pazūd papildu mērķis: kartīte ar numuru', await says('MĒRĶIS 2 NAV REDZAMS') && (await p.textContent('.phase')) === 'Mērķis 2 nav redzams', await p.textContent('.phase'));
+  const names = await p.$$eval('.cam-label', (all) => all.map((n) => n.textContent).filter((x) => /Mērķis 2/.test(x)));
+  ok('pazudušā mērķa logā paraksts nesaka „atrasts”', names.length > 0 && names.every((x) => /nav redzams/.test(x)), names.join());
   await p.screenshot({ path: `${__dirname}/shots/bridinajumi_vairaki_pazudis.png` });
   await p.evaluate(() => { window.__sim.pos[1] = { x: 800, y: 120, w: 280 }; });
   ok('atgriežas: kartīte pazūd', await none());
