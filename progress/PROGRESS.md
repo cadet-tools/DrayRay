@@ -1,6 +1,6 @@
 # DRYRAY progress un plāns
 
-Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-31T03:35:06Z.
+Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-31T03:35:56Z.
 
 Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.77.0 (progresa līkne, dienas izaicinājums, pamatkurss un PDF pārskats; gaida tavu pārbaudi). Izvietošanā: nekas.
 
@@ -821,7 +821,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 - 11-05 [Plānots] K3: trāpījuma vieta nobīdīta · Claude · 12-22 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - 11-06 [Plānots] K5: liels gaišs laukums tiek ieskaitīts · Claude · 12-22 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - 11-07 [Plānots] K6: krāsu filtrs neietekmē galveno detektoru · Claude · 12-22 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
-- 11-08 [Plānots] K17: lāzers pauzes laikā tiek iemācīts kā troksnis · Claude · 12-23 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- 11-08 [Plānots] K17: lāzers pauzes laikā tiek iemācīts kā troksnis · Claude · 12-23 · Piesardzība pēc kustības un sarkanā maska ir ar nolūku pret viltus šāvieniem (īpašnieks 31.12.): saglabāt. Vērtē tikai to, ka par troksni iemācās pašu lāzeru · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 
 ## 12 · Publicēšana un pārdošana
 

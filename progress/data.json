@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T03:35:06Z",
+ "updated": "2026-12-31T03:35:56Z",
  "versions": {
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
@@ -2668,7 +2668,8 @@
        "2026-12-28T14:40:44Z",
        "planned"
       ]
-     ]
+     ],
+     "n": "Piesardzība pēc kustības un sarkanā maska ir ar nolūku pret viltus šāvieniem (īpašnieks 31.12.): saglabāt. Vērtē tikai to, ka par troksni iemācās pašu lāzeru"
     }
    ],
    "link": "https://github.com/cadet-tools/drayray/blob/claude/project-thread-r9jpnf/docs/DRYRAY_NEATRISINATIE.md"
@@ -7026,7 +7027,8 @@
    "link": "https://github.com/cadet-tools/DrayRay/blob/main/docs/DRYRAY_NEATRISINATIE.md",
    "history": [
     "30.12. sasaiste: prasība 11-08; aprobācijas punkts –; commit –; trūkst: konkrēts AP solis; labojums (plānots 11. posmā)",
-    "30.12.: aprobācijas solis AP-104"
+    "30.12.: aprobācijas solis AP-104",
+    "31.12.: tavi vārdi: „ta tas ir ieviests lai nebūtu viltus šāvienu un maska rāda kur nevar trāpīt”. Piesardzība pēc kustības un maska ir aizsardzība ar nolūku: 11. posmā to saglabā; dzinējs nav mainīts"
    ],
    "items": [
     "11-08"
@@ -8883,7 +8885,8 @@
   "2026-12-31T03:06:02Z#a29168",
   "2026-12-31T03:10:48Z#061931",
   "2026-12-31T03:30:00Z#f72875",
-  "2026-12-31T03:35:06Z#6852a0"
+  "2026-12-31T03:35:06Z#6852a0",
+  "2026-12-31T03:35:56Z#469ddb"
  ],
  "notes": [
   {
