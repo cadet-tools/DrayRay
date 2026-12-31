@@ -2,6 +2,14 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
+## [0.78.0] – 2026-12-31 (gatavs, gaida Jāņa vārdu testa videi)
+
+- Pēc katra vingrinājuma, dueļa un spēles rezultātā ir grafiskais mērķis ar numurētiem trāpījumiem, „Atskaņot šāvienus”, analīze (precizitāte, ātrākais un vidējais trāpījums, izkliede), poga „Analizēt” un visu šāvienu tabula. Agrāk 39 vingrinājumiem ar savu norisi (arī dienas izaicinājumā un pamatkursā) bija tikai skaitļi (B-10). Vairākiem dalībniekiem katram savs mērķis.
+- Zonu lapām un secībām kļūdu analīze mēra nobīdi no vietas, kurā bija jātrāpa, nevis no lapas centra; tāpat vēsturē un dalībnieka telefonā. Kur katrs šāviens ir uz citu vietu (mērķa puses, diska sektori), programma pasaka, ka kopīgas grupas analīzes nav.
+- Brīvajā treniņā arī ir „Analizēt”.
+- Projektora mērķis: pēc spēles skatuve ar katra šāviena vietu, atskaņošana, garām šāvieni un vidējais laiks starp trāpījumiem.
+- Uztveršana, punkti un saglabātie dati nav mainīti.
+
 ## [0.77.0] – 2026-12-31 (testa vidē)
 
 - „Rezultāti” un „Mans progress”: poga „Saglabāt PDF”. Atveras pārlūka drukas logs, kur pārskatu saglabā kā PDF vai izdrukā (09-03).

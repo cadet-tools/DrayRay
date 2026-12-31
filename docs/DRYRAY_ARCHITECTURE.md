@@ -149,6 +149,8 @@ Shēmai papildus uzdevuma laukiem ir `duel` (duelis), `rounds` (kārtu skaits) u
 | Jaunu noteikumu | fails `drills/rules/<nosaukums>.js`, rinda `rules/index.js`, jauni teksti `i18n.js` | norisi, rezultāta ekrānu, shēmu |
 | Mērķa lapu | ieraksts `app/src/targets/catalog.js` ar zīmējumu un zonām u/v koordinātēs; vingrinājums to nosauc ar `sheet` | dzinēju, noteikumus |
 
+Rezultātu pēc vingrinājuma katram dalībniekam zīmē `drills/review.js` (0.78.0), tāpēc jaunam vingrinājumam mērķis, atskaņošana un analīze ir uzreiz. No kuras vietas mērīt kļūdu, nosaka `analysis/aim.js`.
+
 Vingrinājuma nosaukums un apraksts abās valodās ir pašā ierakstā. Dublētu `id` un nepazīstamu lauku programma noraida ielādes brīdī, un to pārbauda `drilli-logika.mjs`. `id` pēc publicēšanas nemaina, jo tas ir vēsturē. Vingrinājums uz zonu lapas norāda `sheet` un `targets.kind: 'lapa'`; `pool` un `picks` apraksta nejaušu uzdevumu. Tad logam ir `shooter.sheet`: punktus dod zona (`targets/zoneHit.js`), un kameras skats, grafiskais mērķis, rezultāts un vēsture zīmē to pašu lapu (`targets/picture.js`). Bez `shooter.sheet` viss strādā kā līdz šim, pēc gredzeniem. Programma neatpazīst, kura lapa izdrukāta: stūra kodi visām lapām ir vienādi, tāpēc dialogs pasaka, kura jāizdrukā.
 
 `run.js` dzinēju un `shooter.js` uztveršanu nemaina: tas sāk un beidz dalībnieku logu sērijas un nolasa to šāvienus. Ar nejaušu signālu logs uztver jau pirms signāla, tāpēc viss, kas reģistrēts līdz signālam, ir priekšlaicīgs šāviens. Vairāku mērķu uzdevumā katram mērķim ir savs logs pie tās pašas kameras.
