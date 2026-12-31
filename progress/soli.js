@@ -93,7 +93,7 @@ const Soli = (() => {
       bugs: { total: found.length, open: found.filter((b) => b.group === 'open').length, fixed: found.filter((b) => b.group === 'fixed').length, again: found.filter((b) => b.group === 'again').length, closed: found.filter((b) => b.group === 'closed').length },
       records: { total: all.length, repeats: all.length - steps.filter((s) => s.records.length).length, noEvidence: all.filter((r) => r.result === 'ok' && !r.images.length).length },
       versions: vers.map((v) => ({ ver: v, records: inVer(v).length, ok: inVer(v).filter((r) => r.result === 'ok').length, fail: inVer(v).filter((r) => r.result === 'fail').length,
-        listed: ((data.approvals.find((a) => a.ver === v) || {}).checks || []).length, sessions: Object.values((docs[v] || {}).sessions || {}), decision: (docs[v] || {}).decision || '' }))
+        listed: ((data.approvals.find((a) => a.ver === v) || {}).checks || []).length, sessions: Object.values((docs[v] || {}).sessions || {}), notes: Object.entries((docs[v] || {}).notes || {}).filter(([, n]) => n.text).map(([id, n]) => ({ id, text: n.text, at: n.at })), decision: (docs[v] || {}).decision || '' }))
     };
   }
   // Pirmais solis, kas vēl jāizdara; vispirms neizdevušos un atkārtojamos, ja prasa `redo`.

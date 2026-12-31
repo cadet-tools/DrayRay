@@ -94,6 +94,12 @@ assert.deepStrictEqual(Object.keys(doc.tech), ['AP-76']);
 assert.deepStrictEqual(doc.sessions.s1.events, { sadala: 2 });
 doc = await (await call('/aprobacija/dati', { ver: '0.74.0', session: { id: 's1', step: 'AP-77', end: true }, tech: [{ id: 'AP-77', state: 'pass' }] })).json();
 assert(doc.sessions.s1.end && doc.sessions.s1.step === 'AP-77');
+// Komentārs bez vērtējuma saglabājas, rezultātu nemaina un pēc vērtējuma pazūd no neizvērtētajiem, bet paliek vēsturē.
+doc = await (await call('/aprobacija/dati', { ver: '0.74.0', session: { id: 's1', step: 'AP-77' }, notes: [{ id: 'AP-77', text: 'Pus' }] })).json();
+doc = await (await call('/aprobacija/dati', { ver: '0.74.0', session: { id: 's1', step: 'AP-77' }, notes: [{ id: 'AP-77', text: 'Pusteikums' }] })).json();
+assert(doc.notes['AP-77'].text === 'Pusteikums' && !doc.notes['AP-77'].history.length && !doc.checks['AP-77']);
+doc = await (await call('/aprobacija/dati', { ver: '0.74.0', session: { id: 's2', step: 'AP-77' }, notes: [{ id: 'AP-77', text: 'No citas ierīces' }] })).json();
+assert(doc.notes['AP-77'].history[0].text === 'Pusteikums');
 assert.strictEqual(doc.checks['AP-77'], undefined);
 // Defekti: īpašnieka ziņots, automātisks bez dublikātiem, atkārtots pēc novēršanas.
 const bug = (b) => call('/aprobacija/defekti', { bug: { ver: '0.74.0', check: 'AP-76', section: 'sakums', ...b } });
