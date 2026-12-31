@@ -85,7 +85,7 @@ const G = {
     ok('pirms atskaites „Sagatavoties”, pie starta balss apklust', first.filter((x) => x.text).map((x) => x.text).join() === 'Sagatavoties!' && first.at(-1).cancel, first);
     ok('skaļums kā signāliem', first.find((x) => x.text).volume === 0.9, first);
     await p.click('#trainPause'); await p.click('#trainPause');
-    ok('pauze un turpināt', (await said(p)).slice(1).join() === 'Pauze.,Turpināt.', await said(p));
+    ok('pauze un turpināt', (await said(p)).slice(1).join() === 'Pauze.,Uguni!', await said(p));
     await p.waitForTimeout(400);
     for (let i = 0; i < 5; i++) await shot(p);
     ok('beigās „Šaušana pabeigta”', await heard(p, 'Šaušana pabeigta.'), await said(p));
@@ -93,7 +93,7 @@ const G = {
     await p.context().close();
     const s = await run({});
     await s.click('#trainStop');
-    ok('apturot „Stop”', await heard(s, 'Stop! Pārtraukt šaušanu!'), await said(s));
+    ok('apturot „Stop”', await heard(s, 'Stop!'), await said(s));
     await s.context().close();
     for (const [name, opt] of [['izslēgta balss', { on: false }], ['izslēgta skaņa', { muted: true }], ['nav balss', { voices: [NET] }]]) {
       const q = await run(opt);
@@ -133,7 +133,7 @@ const G = {
     const log = await p.evaluate(() => window.__said);
     ok('„Uz signālu”: komanda vismaz 1,5 s pirms signāla, pie signāla klusums', log.filter((x) => x.text).map((x) => x.text).join() === 'Sagatavoties!' && log.at(-1).cancel && log.at(-1).at - log.find((x) => x.text).at > 1500, log);
     await p.click('#drillStop');
-    ok('apturot „Stop”', await heard(p, 'Stop! Pārtraukt šaušanu!'), await said(p));
+    ok('apturot „Stop”', await heard(p, 'Stop!'), await said(p));
     noErrors(p);
   }
 };

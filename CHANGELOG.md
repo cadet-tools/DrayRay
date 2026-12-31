@@ -6,7 +6,7 @@ Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](
 
 Iekļauj arī 0.77.1, 0.78.0 un 0.79.0.
 
-- Balss komandas (K-10): programma balsī saka „Sagatavoties”, „Stop! Pārtraukt šaušanu”, „Pauze”, „Turpināt” un „Šaušana pabeigta”, latviski vai angliski. Sākumā izslēgtas; ieslēdz „Iestatījumos” vai treniņa iestatījumu cilnē „Skaņa”.
+- Balss komandas (K-10): programma balsī saka „Sagatavoties”, „Stop”, „Pauze”, „Uguni” (turpinot pēc pauzes) un „Šaušana pabeigta”, latviski vai angliski. Sākumā izslēgtas; ieslēdz „Iestatījumos” vai treniņa iestatījumu cilnē „Skaņa”.
 - Startu joprojām dod pīkstiens; runa pie starta apklust un laikus neietekmē.
 - Automātiski izmanto tikai ierīcē esošu balsi. Ja latviešu balss nav, programma to pasaka un skan signāli; sarakstā var izvēlēties citu, arī tiešsaistes balsi.
 - Vairāku dalībnieku nodarbībā balsī izsauc tikai kopējās komandas, nevis viena loga pogas.
@@ -36,6 +36,7 @@ Iekļauj arī 0.78.0 un 0.77.1.
 - Pogai, uz kuru lāzeru uzved, punkts jāpatur ap ceturtdaļsekundi, tāpēc ceļā pāri „NOTĪRĪT” nekas netiek nospiests. Turēts lāzers pogu nospiež vienu reizi.
 - Vadības lapas lodziņš: sākumā divreiz lielāks, stūru rokturi izmēra maiņai; vietu un izmēru programma atceras, dubultklikšķis atjauno. Lapai zils uztveres laukums un stūru kodi kā mērķiem (kodus slēdz kopējais slēdzis).
 - Lodziņā poga ir zaļa, kad ar to var sākt, un sarkana, kad ar to var apturēt; „NOTĪRĪT” ir dzeltens, sērijas laikā blāvāks. Nospiestā poga uz brīdi iemirdzas.
+- Rokturi starp dalībnieku logiem, kameru logiem un pie sānu paneļa ir vienādi un vienmēr labi redzami: gaiši, ar līniju caur vidu, zem kursora zaļi; skārienekrānā lielāki. Četru logu skatā abi rokturi vairs nesakrīt vienā punktā.
 - Mērķu trāpījumu uztveršana un punkti nemainās. Pārbaudīts tikai ar imitāciju.
 
 ## [0.77.0] – 2026-12-31 (testa vidē)

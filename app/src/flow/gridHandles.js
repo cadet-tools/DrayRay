@@ -78,6 +78,8 @@ export function gridHandles({ key = KEY, min = MIN, rowFloor = 0, labels = {} } 
       const at = lists[axis].slice(0, i + 1).reduce((a, b) => a + b, 0) + gap * i + gap / 2;
       const other = axis === 'x' ? lists.y : lists.x;
       const length = other.reduce((a, b) => a + b, 0) + (parseFloat(style[AXES[axis === 'x' ? 'y' : 'x'].gap]) || 0) * Math.max(0, other.length - 1);
+      // Kad ir gan kolonnas, gan rindas, rokturi ir pirmās daļas vidū, citādi tie krustotos viens virs otra.
+      node.style.setProperty('--at', other.length > 1 ? `${other[0] / 2}px` : '50%');
       if (axis === 'x') { node.style.left = `${at}px`; node.style.height = `${length}px`; }
       else { node.style.top = `${at}px`; node.style.width = `${length}px`; }
     }

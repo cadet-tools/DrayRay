@@ -271,6 +271,8 @@ Jāņa prasības vienuviet, lai nekas nepazūd. Agrākās pamatprasības (zīmol
 
 **31.12.2026. · Vadības lapas pogas (B-11).** „pārbaudīt kapēc vadības lapu loti slikti uztver tieši lazera trapijumu pa lapas pogām man vairākas reizes jāspīdina lai paņemtu start stop” (0.77.0, īsts lāzers). **Zarā** `claude/project-thread-umzq6v` (0.77.1): cēloņi atkārtoti imitācijā un novērsti; ar īstu lāzeru nav pārbaudīts. Jāder gan īsam uzplaiksnījumam, gan lāzeram, kas deg, kamēr tur.
 
+**31.12.2026. · Rokturi starp logiem.** „uzlabo rokturi tam jābūt redzmākam un ar līniju vertikāli caur roktura vidu tagad viņu vispār nevar saskatīt”. **Zarā** `claude/project-thread-umzq6v` (0.77.1): visi izmēra rokturi vienādi un vienmēr redzami.
+
 **31.12.2026. · Vadības lapas lodziņš.** Lodziņš sākumā divreiz lielāks, ar rokturiem izmēra maiņai, izmēru atceras; stūru kodi (pēc kopējā slēdža) un zils laukums kā mērķiem; poga zaļa, kad var sākt, sarkana, kad var apturēt, notīrīt dzeltens: „vajag lai viss ir skaidrs nevis rāda pliku lapu bez zonām”. **Zarā** `claude/project-thread-umzq6v` (0.77.1).
 
 **29.12.2026. · Vadības lapas un Studio.** Vadības lapa jātver un jārāda katra dalībnieka logā atsevišķā pārbīdāmā lodziņā, jādarbojas visos scenārijos; vajag universālo un vairākas lapas ar norādītu darbības apgabalu (visi vai viens dalībnieks); tveršanas laukam ap mērķi vadības lapa jāapiet. Studio visu var koriģēt, uz to tiek no dalībnieka loga (rāda tā loga iestatījumus) vai no augšējās joslas (kopīgie), ar vizualizācijām un skaidrojumiem. **PR 34** (0.69.0: lodziņš, universālā un 4 lapas ar apgabalu, Studio sadaļa „Vadības lapas”; citus loga iestatījumus Studio vēl nerāda; ar īstu aprīkojumu nav pārbaudīts).
