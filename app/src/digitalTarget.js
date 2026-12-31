@@ -70,7 +70,7 @@ function _traceColors(hi, miss) {
 }
 
 export function drawShotTraces(ctx, shots, toPx, options = {}) {
-  const { highlightIndex = -1, onlyLast = false } = options;
+  const { highlightIndex = -1, onlyLast = false, scale = () => 1 } = options; // scale(shot): cik smalku zīmēt (maza lapa attēlā)
   if (!shots.length) return;
 
   ctx.save();
@@ -82,7 +82,7 @@ export function drawShotTraces(ctx, shots, toPx, options = {}) {
     const trace = shot.trace;
     if (!trace || !trace.length) return;
 
-    const hi = i === highlightIndex;
+    const hi = i === highlightIndex, k = scale(shot);
     ctx.globalAlpha = highlightIndex >= 0 && !hi ? 0.15 : 1;
     const miss = !shot.score;
     const col = _traceColors(hi, miss);
@@ -91,7 +91,7 @@ export function drawShotTraces(ctx, shots, toPx, options = {}) {
 
     if (trace.length >= 2) {
       ctx.strokeStyle = col.glow;
-      ctx.lineWidth = hi ? 9 : 7;
+      ctx.lineWidth = k * (hi ? 9 : 7);
       ctx.beginPath();
       trace.forEach((pt, j) => {
         const p = toPx(pt.u, pt.v, shot);
@@ -101,7 +101,7 @@ export function drawShotTraces(ctx, shots, toPx, options = {}) {
       ctx.stroke();
 
       ctx.strokeStyle = col.line;
-      ctx.lineWidth = hi ? 4 : 3;
+      ctx.lineWidth = k * (hi ? 4 : 3);
       ctx.beginPath();
       trace.forEach((pt, j) => {
         const p = toPx(pt.u, pt.v, shot);
@@ -110,9 +110,9 @@ export function drawShotTraces(ctx, shots, toPx, options = {}) {
       });
       ctx.stroke();
 
-      ctx.setLineDash([5, 4]);
+      ctx.setLineDash([5 * k, 4 * k]);
       ctx.strokeStyle = col.vec;
-      ctx.lineWidth = hi ? 2.5 : 2;
+      ctx.lineWidth = k * (hi ? 2.5 : 2);
       ctx.beginPath();
       ctx.moveTo(start.x, start.y);
       ctx.lineTo(end.x, end.y);
@@ -121,9 +121,9 @@ export function drawShotTraces(ctx, shots, toPx, options = {}) {
 
       const dx = end.x - start.x, dy = end.y - start.y;
       const len = Math.hypot(dx, dy);
-      if (len > 6) {
+      if (len > 6 * k) {
         const ux = dx / len, uy = dy / len;
-        const ah = hi ? 9 : 7;
+        const ah = k * (hi ? 9 : 7);
         ctx.fillStyle = col.line;
         ctx.beginPath();
         ctx.moveTo(end.x, end.y);
@@ -135,25 +135,25 @@ export function drawShotTraces(ctx, shots, toPx, options = {}) {
 
       const step = Math.max(1, Math.floor(trace.length / 20));
       for (let j = 0; j < trace.length; j += step) {
-        const p = toPx(trace[j].u, trace[j].v);
+        const p = toPx(trace[j].u, trace[j].v, shot);
         ctx.beginPath();
-        ctx.arc(p.x, p.y, hi ? 3.5 : 2.8, 0, Math.PI * 2);
+        ctx.arc(p.x, p.y, k * (hi ? 3.5 : 2.8), 0, Math.PI * 2);
         ctx.fillStyle = col.dot;
         ctx.fill();
         ctx.strokeStyle = '#fff';
-        ctx.lineWidth = 1;
+        ctx.lineWidth = k;
         ctx.stroke();
       }
     } else {
       ctx.beginPath();
-      ctx.arc(start.x, start.y, hi ? 14 : 11, 0, Math.PI * 2);
+      ctx.arc(start.x, start.y, k * (hi ? 14 : 11), 0, Math.PI * 2);
       ctx.strokeStyle = col.glow;
-      ctx.lineWidth = hi ? 8 : 6;
+      ctx.lineWidth = k * (hi ? 8 : 6);
       ctx.stroke();
       ctx.beginPath();
-      ctx.arc(start.x, start.y, hi ? 9 : 7, 0, Math.PI * 2);
+      ctx.arc(start.x, start.y, k * (hi ? 9 : 7), 0, Math.PI * 2);
       ctx.strokeStyle = col.line;
-      ctx.lineWidth = hi ? 3 : 2.5;
+      ctx.lineWidth = k * (hi ? 3 : 2.5);
       ctx.stroke();
     }
   });

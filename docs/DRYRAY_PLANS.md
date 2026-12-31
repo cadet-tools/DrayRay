@@ -293,7 +293,7 @@ Jāņa prasības vienuviet, lai nekas nepazūd. Agrākās pamatprasības (zīmol
 
 **31.12.2026. · Vadības lapa visos vingrinājumos; lodziņš līdz augšai.** „man vajadzēja lai viņu visos uzdevumos pieņem”; „kontrollapas logs arī neiet līdz loga pašai augšai”. **Zarā** `claude/project-thread-umzq6v`: visi 39 vingrinājumi ar trim vadības lapām pārbaudīti ar imitāciju. „Atmiņa” redzamu universālo lapu pieņēma jau 0.81.0; Jānis pieļauj, ka lapa bija aizsegta. Izņēmumu starp vingrinājumiem nav; vajag automātisko mērķa atrašanu.
 
-**31.12.2026. · Vadības lapa lielajā skatā.** „vienkārķi viņu neiekrāso to vajag salabot … arī lielaja logā to vajag iekrāsot un vēl tie kodu cipari ir milzīgi laikam nenotiek pielāgošanās”. **Zarā** `umzq6v` (0.81.2), pārbaudīts ar imitāciju.
+**31.12.2026. · Vadības lapa lielajā skatā.** „vienkārķi viņu neiekrāso to vajag salabot … arī lielaja logā to vajag iekrāsot un vēl tie kodu cipari ir milzīgi laikam nenotiek pielāgošanās”. Arī trāpījumu punkti pēc lapas izmēra: „jā”. **Zarā** `umzq6v` (0.81.2), pārbaudīts ar imitāciju.
 
 **31.12.2026. · Rokas aizsardzība vadības lapai (B-13).** „rokas aizsardzība nedarbojas tapēc nav jēga lai darbojas ka mērķim viss uztvērējs”, pēc tam: „tad atstāj bet fiksē ka nedarbojas līdz galam veiksim testus vairāk”. Spēkā ir pēdējais: uztveršana paliek kā 0.81.0, defekts atvērts, gaida testus. Precizējums: „roka nospiež pogas”. Lēmums: „vienkārši lai 2x dabon lazeri un to arī norādam”: divi trāpījumi vienā pogā. Papildinājums: „to var mainīt iestatījumos arī uz 1 trāpījumu”, un slēdzis jāiekļauj 0.81.1, pirms to liek testa vidē („kad ieliec slēdzi tad liec iekšā 81 testa vidē”). **Zarā** `umzq6v` (0.81.1), pārbaudīts ar imitāciju; sākumā 2.
 

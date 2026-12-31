@@ -2505,6 +2505,12 @@ export class Shooter {
     return Math.min(this.canvas.width, 4 * Math.hypot(a.x - b.x, a.y - b.y));
   }
 
+  // Šāviena punkta rādiuss: pēc tās lapas izmēra attēlā, kurā trāpīts.
+  _shotDot(shot) {
+    const fit = this._fitWidth((u, v) => this._unitToCanvas(u, v, shot));
+    return Math.max(fit < this.canvas.width ? 5 : 7, fit / 75);
+  }
+
   // Tveršanas lauks apiet vadības lapu. Šī loga lapas iekrāso _drawControlSheets, pārējās aptumšo.
   _drawControlCut(ctx) {
     const areas = this.controlAreas(this.camera);
@@ -2825,37 +2831,38 @@ export class Shooter {
     ctx.save();
     ctx.globalAlpha = Math.max(0.25, fade);
     ctx.strokeStyle = '#ff3b30';
-    ctx.lineWidth = Math.max(2, this.canvas.width / 220);
+    const fit = this.Hinv ? this._fitWidth((u, v) => this._unitToCanvas(u, v)) : this.canvas.width;
+    ctx.lineWidth = Math.max(2, fit / 220);
     ctx.beginPath();
-    ctx.arc(c.x, c.y, this.canvas.width / 40, 0, Math.PI * 2);
+    ctx.arc(c.x, c.y, Math.max(Math.min(10, this.canvas.width / 40), fit / 40), 0, Math.PI * 2);
     ctx.stroke();
     ctx.restore();
   }
 
   _drawShotTraces(ctx) {
     if (!this.showTraces) return;
-    const toPx = (u, v, shot) => this._unitToCanvas(u, v, shot);
+    const toPx = (u, v, shot) => this._unitToCanvas(u, v, shot), scale = (shot) => Math.min(1, this._shotDot(shot) / Math.min(10, Math.max(7, this.canvas.width / 75)));
     const live = this.state === STATE.LIVE || this.state === STATE.ARMED;
     if (this.prepShots.length) {
-      drawShotTraces(ctx, this._tracesHere(this.prepShots), toPx, { highlightIndex: -1, onlyLast: live });
+      drawShotTraces(ctx, this._tracesHere(this.prepShots), toPx, { highlightIndex: -1, onlyLast: live, scale });
     }
     if (this.shots.length) {
       drawShotTraces(ctx, this._tracesHere(this.shots), toPx, {
         highlightIndex: this._highlightShot,
-        onlyLast: live
+        onlyLast: live,
+        scale
       });
     }
   }
 
   _drawPrepShots(ctx) {
     if (!this.prepShots.length) return;
-    const dot = Math.max(7, this.canvas.width / 75);
     ctx.save();
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     this.prepShots.forEach((shot, i) => {
       if (!this._shownHere(shot)) return;
-      const c = this._unitToCanvas(shot.u, shot.v, shot);
+      const c = this._unitToCanvas(shot.u, shot.v, shot), dot = this._shotDot(shot);
       ctx.beginPath();
       ctx.arc(c.x, c.y, dot, 0, Math.PI * 2);
       ctx.fillStyle = 'rgba(255,176,32,.55)';
@@ -2872,7 +2879,7 @@ export class Shooter {
     ctx.font = `700 ${Math.round(dot * 1.3)}px Inter, sans-serif`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.lineWidth = 3;
+    ctx.lineWidth = Math.min(3, dot * 0.4);
     ctx.strokeStyle = 'rgba(5,16,20,.9)';
     ctx.strokeText(String(n), c.x, c.y);
     ctx.fillStyle = '#fff';
@@ -2880,12 +2887,11 @@ export class Shooter {
   }
 
   _drawShots(ctx) {
-    const dot = Math.max(7, this.canvas.width / 75);
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     this.shots.forEach((shot, i) => {
       if (!this._shownHere(shot)) return;
-      const c = this._unitToCanvas(shot.u, shot.v, shot);
+      const c = this._unitToCanvas(shot.u, shot.v, shot), dot = this._shotDot(shot);
       const miss = !shot.score;
       const r = miss ? dot * 1.2 : dot;
       ctx.beginPath();
