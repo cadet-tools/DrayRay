@@ -21,7 +21,7 @@ Iepriekšējie lēmumi paliek spēkā: darbs bez interneta nav steidzams, un to 
 
 Automātiskajai mērķa atrašanai pēc lapas atvēršanas bez interneta vēl vajag OpenCV.js failu projektā ([izvērtējums](../DRYRAY_BEZSAISTE.md)). 13 posmu uzdevumos tas nav atsevišķi prasīts, un Jāņa lēmuma par to nav; pirms tam vajag salīdzinājumu ar īstu kameru. Manuālā noteikšana bez interneta strādā.
 
-## Līdz 1.0: vēl jāizdara vai jāaprobē (88)
+## Līdz 1.0: vēl jāizdara vai jāaprobē (90)
 
 | ID | Posms | Prasība | Statuss |
 |---|---|---|---|
@@ -69,6 +69,8 @@ Automātiskajai mērķa atrašanai pēc lapas atvēršanas bez interneta vēl va
 | 06-18 | 06 | Līdz 8 vienlaicīgām pozīcijām (F09, Studio ST15; apstiprināts 29.12.) | gaida aprobāciju |
 | 06-19 | 06 | Kontroles lapa dalībnieka logā: pārvietojams lodziņš, visos scenārijos, vairākas lapas (universāla vai vienam dalībniekam), tveršana ap mērķi to apiet | gaida aprobāciju |
 | 06-20 | 06 | F01–F10: režīmu sakārtošana, rezultāti pa mērķiem (plāns: https://claude.ai/artifact/QjLXxy77Y9NJph9yNXBPB9) | gaida aprobāciju |
+| 06-22 | 06 | Vadības lapas lodziņš: maināms izmērs, ko atceras, stūru kodi, zils uztveres laukums un pogu krāsas (sākt zaļa, apturēt sarkana, notīrīt dzeltena) | queued |
+| 06-23 | 06 | Rokturi starp dalībnieku logiem, kameru logiem un pie sānu paneļa: vienmēr redzami, ar līniju caur vidu | queued |
 | 07-01 | 07 | Veidot, izmēģināt, saglabāt, eksportēt un importēt savus uzdevumus | plānots |
 | 07-02 | 07 | Studio sāk būvēt jau tagad, paralēli pārējam | gaida aprobāciju |
 | 07-03 | 07 | Pirmais Studio rīks: izvēlies mērķi un skaitu, sagatavo drukāšanai ar dažādiem stūru kodiem (nevis vienkārši «drukāt visu») | gaida aprobāciju |
@@ -102,7 +104,7 @@ Automātiskajai mērķa atrašanai pēc lapas atvēršanas bez interneta vēl va
 | K-01 | K | Īsi «?» skaidrojumi pie izvēlēm visā rīkā (kā Dropbox) | gaida aprobāciju |
 | K-03 | K | Šī progresa un plāna lapa, atjaunota ar katru ideju | gaida aprobāciju |
 | K-08 | K | Ziņot, kad gatava jaunākā dokumentācija un kad gatava jauna versija, ar to, kas tajā ir | izstrādē |
-| K-10 | K | Balss komandas: programma izsauc komandas balsī | uzbūvēts |
+| K-10 | K | Balss komandas: tu saki „Uguni!” vai „Stop!”, un programma izpilda; pie pogām programma tās pati izsauc | uzbūvēts |
 | K-11 | K | Progresa lapas dizains: īstais logo, visa ekrāna platums, teksts nepārklājas | gaida aprobāciju |
 | K-12 | K | Aprobāciju atzīmēt lapā ar komentāriem un attēliem, glabāt GitHub | gaida aprobāciju |
 | K-13 | K | Katrai jaunai testa versijai aprobācijas tabula un saite uz to progresa lapā (dara visi aģenti) | uzbūvēts |
