@@ -33,11 +33,13 @@ const pan = (p, dx, ms = 1200) => p.evaluate(([d, t]) => new Promise((r) => {
   (function step() { const k = Math.min(1, (performance.now() - t0) / t); window.__sim.pos = from.map((x) => ({ ...x, x: x.x + d * k })); if (k < 1) requestAnimationFrame(step); else r(); })();
 }), [dx, ms]);
 async function training(p, id) {
+  await p.evaluate(() => { if (window.__s?.isActive) { window.__s.stopEarly(); window.__s.finishHalted(); } });
   if (await p.isVisible('#backBtn')) await p.click('#backBtn');
   await p.evaluate(() => { location.hash = '#/vingrinajumi'; });
   await p.click(`#exList [data-ex=${id}]`);
   await p.waitForTimeout(500);
   if (await p.isVisible('#safetyOk')) await p.click('#safetyOk');
+  await is(p, () => !!window.__s);
 }
 const is = (p, f, arg, ms = 15000) => p.waitForFunction(f, arg, { timeout: ms }).then(() => true, () => false);
 const usesNow = (p, n, ms) => is(p, (k) => window.__s.targetIndex === k - 1 && !!window.__s.H && !window.__s.targetProblem, n, ms);
@@ -157,9 +159,20 @@ const G = {
     await p.screenshot({ path: 'shots/mekle-rezultats.png', fullPage: true });
     const kept = await p.evaluate(() => JSON.parse(localStorage.getItem('dryray_results_v1') || '{"list":[]}').list.at(-1)?.shots.map((x) => x.target));
     ok('vēsturē saglabāts mērķa numurs', JSON.stringify(kept) === '[1,1,2,2,1]', kept);
+    // Kustības sākums: neviens viltus trāpījums, arī pagriežot vairākas reizes; šāviens ar kustīgu lapu, bet bez pagriešanas, paliek.
+    await load(p, L.sheets.slice(0, 2), [A, far]); await training(p, 'free'); await usesNow(p, 1); await p.waitForTimeout(300);
+    await p.click('#soloStart'); await is(p, () => window.__s.state === 'live');
+    for (let i = 0; i < 8; i++) { await p.waitForTimeout(1800); await pan(p, i % 2 ? 1000 : -1000, 900); await usesNow(p, i % 2 ? 1 : 2, 9000); }
+    s = await state(p);
+    ok('astoņas pagriešanas, neviena viltus trāpījuma', s.shots.length === 0, s);
+    await p.waitForTimeout(1500);
+    await p.evaluate(() => { window.__s._turnShift = () => 0.005; });
+    await shot(0); await p.waitForTimeout(900);
+    s = await state(p);
+    ok('nedaudz pakustējusies lapa bez pagriešanas: šāviens ieskaitīts', s.shots.length === 1 && s.shots[0][1] === 10, s);
     // Roka priekšā savam mērķim, otrs visu laiku stāv blakus: tā nav pagriezta kamera.
     await load(p, L.sheets.slice(0, 2), [A, B]);
-    await training(p, 'p5'); await usesNow(p, 1); await p.waitForTimeout(300);
+    await training(p, 'p5'); await p.evaluate(() => { delete window.__s._turnShift; }); await usesNow(p, 1); await p.waitForTimeout(300);
     await p.click('#soloStart'); await is(p, () => window.__s.state === 'live'); await p.waitForTimeout(2000);
     await place(p, [OUT, B]); await p.waitForTimeout(5000);
     ok('aizsegts mērķis sērijā: uz blakus lapu nepāriet un nejautā', (await state(p)).target === 1 && !(await p.evaluate(() => document.querySelector('#confirmDlg').open)), await state(p));

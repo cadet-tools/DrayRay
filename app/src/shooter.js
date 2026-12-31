@@ -67,7 +67,8 @@ const SEEN_CODES = 2;
 const SEEN_BEFORE = 3;
 // Pēc pārkalibrēšanas tik ilgi turpina precizēt: kodu nogludināšana jauno vietu sasniedz pakāpeniski.
 const MOVE_REFINE_MS = 3000;
-const TURN_SHIFT = 0.002, TURN_CHECK_MS = 500; // skat. _dropSuspect
+const TURN_SHIFT = 0.003, TURN_EDGE = 0.15, TURN_CHECK_MS = 500; // skat. _settleHit
+const TURN_REST_MS = 1000; // pēc pagriešanas tik ilgi precizē jauno vietu un mācās fonu, pirms skaita
 const WIDE_CALM_MS = 1000; // tik ilgi daļēji redzamam mērķim jābūt mierīgam, pirms skatu atkal pietuvina
 
 const STATE = {
@@ -151,6 +152,8 @@ export class Shooter {
     this._countdownGen = 0;
     this.targetProblem = '';     // '' | 'lost' | 'moved'
     this._problemSince = null;
+    this._heldHit = null;        // šāviens, kas gaida, vai kamera nesāk kustēties (_settleHit)
+    this._restUntil = 0;
     this.turned = false;         // sērijas laikā kamera pagriezta uz citu mērķi (turnTo): šāvieniem ir mērķa numurs
     this.wide = false;           // mērķis pazudis: rāda visu kadru, līdz mērķis droši atrasts
     this._calmSince = null;
@@ -515,6 +518,7 @@ export class Shooter {
     this.targetSelect.value = String(idx);
     this.target = BASE_TARGETS[idx];
     this._placeAt(cal);
+    this._refineUntil = this._restUntil = performance.now() + TURN_REST_MS;
     this.targetProblem = '';
     this._problemSince = null;
     this._updateSub();
@@ -879,9 +883,11 @@ export class Shooter {
     // Lāzera detektēšana oficiālajā šaušanā vai sagatavošanās režīmā.
     // Ārpus šaušanas dzinējs tikai mācās fonu un mēra gaismu.
     const frame = this._engineFrame();
+    const resting = this._restUntil > performance.now();
+    if (this._restUntil && !resting) { this._restUntil = 0; this._resetBackground(); this._captureBackground(); }
     // Kamēr šablons nesakrīt ar mērķi, šāvienus neieskaita: punkti būtu nepareizi.
     const firing = this.state === STATE.LIVE || this.state === STATE.ARMED;
-    if (frame && !this._moveTo && firing && !this._away) this._processLaserFrame(frame);
+    if (frame && !this._moveTo && !resting && firing && !this._away) this._processLaserFrame(frame);
     else {
       this.engine.observe(frame, this._geometry);
       this.extras.forEach((x) => (x.camera && firing) || x.engine.observe(x.H ? (x.camera ? this._frameOf(x.camera) : frame) : null, { H: x.H, Hinv: x.Hinv, aspect: this._aspect }));
@@ -924,7 +930,7 @@ export class Shooter {
       this._moveTo = null;
       this._resetBackground();
     }
-    if (problem) this._dropSuspect(now);
+    if (this._heldHit && (problem || now > this._heldHit.until)) this._settleHit(!!problem);
     this._watchView(problem, now);
     // „Pazudis” gaida ilgāk, lai roka vai viens izlaists kadrs nemirgina.
     if (!problem) { this._problemSince = null; this.targetProblem = ''; return; }
@@ -932,16 +938,22 @@ export class Shooter {
     if (now - this._problemSince >= (problem === 'moved' ? MOVE_WARN_MS : 1500)) this.targetProblem = problem;
   }
 
-  // Ar mērķa maiņu sērijas laikā kameru groza tīšām. Kustības sākumā lapas mala var izskatīties pēc trāpījuma: ja lapa
-  // šāviena brīdī jau bija nobīdījusies un kamera tūlīt pēc tam kustas, to neskaita. Šāviens ar mierīgu kameru paliek.
-  _dropSuspect(now) {
-    const { shot, until } = this._suspect || {};
-    this._suspect = null;
-    if (!shot || now > until || !this.isLive || this.shots.at(-1) !== shot) return;
-    this.shots.pop();
-    this._lastShotRegisterTime = this.shots.length ? this._lastShotRegisterTime - shot.time * 1000 : null;
-    this._traceWindowUntil = 0;
-    this._renderScore();
+  // Cik tālu redzamie šī mērķa kodi šajā brīdī ir no savas vietas (kadra daļās); Infinity, ja redz mazāk par diviem.
+  _turnShift() {
+    const model = markerModelCorners(TARGET_CONFIG), { ids } = this.target, now = this.camera.markersNow();
+    const keys = Object.keys(ids).map((k) => [k, now.find((m) => m.id === ids[k])]).filter(([, m]) => m);
+    if (keys.length < SEEN_CODES) return Infinity;
+    return Math.max(...keys.flatMap(([k, m]) => m.corners.map((p, i) => { const want = applyHomography(this.Hinv, model[k][i].x, model[k][i].y); return Math.hypot(want.x - p.x, want.y - p.y); })));
+  }
+
+  // Ar mērķa maiņu sērijas laikā kameru groza tīšām, un kustības sākumā lapas mala vai kods var izskatīties pēc
+  // trāpījuma. Ja lapa šāviena brīdī jau nedaudz nobīdījusies vai trāpījums ir pie lapas malas, to ieskaita (ar īsto
+  // laiku) tikai pēc TURN_CHECK_MS, ja kamera pa to laiku nesāk kustēties. Pārējos ieskaita uzreiz.
+  _settleHit(moved) {
+    const hit = this._heldHit;
+    if (!hit) return;
+    this._heldHit = null;
+    if (!moved && this.state === STATE.LIVE) this._registerShot(...hit.args);
   }
 
   // Pazudušu mērķi meklē visā attēlā, tāpēc arī rāda visu attēlu. Pietuvina atkal tad, kad redz visus četrus kodus
@@ -1286,8 +1298,20 @@ export class Shooter {
       if (on ? this._falseHit(event.u, event.v, on.Hinv, on.ids) : this._falseHit(event.u, event.v)) return;
       const at = !on && geometry.zone && applyHomography(geometry.Hinv, event.u, event.v);
       const target = on ? on.index + 1 : this._ownTag;
-      this._registerShot(event.u, event.v, now, prep, !!at && nearSplit(geometry.zone, at.x, at.y), target);
-      this._suspect = this.settings.turning && !prep && !on && this.isLive && this._hitShift > TURN_SHIFT ? { shot: this.shots.at(-1), until: now + TURN_CHECK_MS } : null;
+      const args = [event.u, event.v, now, prep, !!at && nearSplit(geometry.zone, at.x, at.y), target];
+      if (this.settings.turning && !prep && !on && this.isLive) {
+        const shift = this._turnShift();
+        if (shift > MOVE_LIMIT || this.targetProblem) return;
+        this._settleHit(false);
+        if (!this.isLive) return;
+        const { u, v } = event, edge = u < TURN_EDGE || u > 1 - TURN_EDGE || v < TURN_EDGE || v > this._aspect - TURN_EDGE;
+        if (shift > TURN_SHIFT || edge) {
+          this._heldHit = { args, until: now + TURN_CHECK_MS };
+          this._traceWindowUntil = 0; // līniju neturpina iepriekšējam šāvienam
+          return;
+        }
+      }
+      this._registerShot(...args);
     }
     // Kustības līniju turpina tikai tajā mērķī, kurā trāpīts.
     else if (event?.type === 'trace' && (this._traceTarget ?? null) === (on ? on.index + 1 : this._ownTag ?? null)) this._appendTrace(event.u, event.v, now);
@@ -1351,20 +1375,17 @@ export class Shooter {
     if (this.mode !== 'auto' || !camera.markersNow) return false;
     const model = markerModelCorners(TARGET_CONFIG);
     const squares = Object.values(model);
-    this._hitShift = 0;
     const inside = squares.some((q) => u >= q[0].u && u <= q[2].u && v >= q[0].v && v <= q[2].v);
     if (inside) return true;
         const seen = camera.markersNow().filter((m) => Object.values(ids).includes(m.id));
     if (seen.length < 2) return true;
     const cal = calibrationFromMarkers(seen, ids, TARGET_CONFIG);
-    if (cal) return (this._hitShift = this._cornerShift(Hinv, cal.Hinv)) > MOVE_LIMIT;
+    if (cal) return this._cornerShift(Hinv, cal.Hinv) > MOVE_LIMIT;
     // Redz tikai daļu kodu: salīdzina katra redzamā koda stūri ar tā gaidīto vietu.
     return seen.some((m) => {
       const key = Object.keys(ids).find((k) => ids[k] === m.id);
       const want = applyHomography(Hinv, model[key][0].u, model[key][0].v);
-      const shift = Math.hypot(want.x - m.corners[0].x, want.y - m.corners[0].y);
-      this._hitShift = Math.max(this._hitShift, shift);
-      return shift > MOVE_LIMIT * 2;
+      return Math.hypot(want.x - m.corners[0].x, want.y - m.corners[0].y) > MOVE_LIMIT * 2;
     });
   }
 
@@ -1610,6 +1631,8 @@ export class Shooter {
   // ---------- Pauze ----------
   // Pauzes laikā trāpījumus neskaita un pulkstenis stāv.
   pause() {
+    if (this.state !== STATE.LIVE) return;
+    this._settleHit(false);
     if (this.state !== STATE.LIVE) return;
     this.state = STATE.PAUSED;
     this._pausedAt = performance.now();
@@ -1870,6 +1893,8 @@ export class Shooter {
   _resetSession() {
     this.halted = false;
     this.turned = false;
+    this._heldHit = null;
+    this._restUntil = 0;
     this._countdownGen += 1;
     this.replaying = false;
     this.shots = [];
