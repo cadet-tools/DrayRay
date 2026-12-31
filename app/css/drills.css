@@ -19,10 +19,30 @@
 .drill-actions button{min-width:120px;min-height:48px;font-size:16px}
 
 .drill-result{display:none}
-#app[data-drill-done] .drill-result{display:grid;gap:14px;width:min(100%,900px);margin:0 auto;padding:14px 0}
+#app[data-drill-done] .drill-result{display:grid;gap:14px 24px;width:min(100%,1240px);margin:0 auto;padding:14px 0}
+.drill-head,.drill-info,.drill-review{display:grid;gap:12px;align-content:start;min-width:0}
+.drill-review h3,.drill-info h4{margin:0;font:500 20px/1.2 var(--display)}
+.drill-reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px}
+.drill-review{align-content:start}
+.drill-target{display:grid;place-items:center;min-width:0}
+.drill-target .dtarget{width:min(100%,46dvh,420px);height:auto;aspect-ratio:1}
+.drill-tools{display:flex;gap:10px}
+.drill-tools button{flex:1 1 0;min-width:0;min-height:48px;margin:0}
+.drill-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px;margin:0}
+.drill-facts dt{color:var(--muted);font-size:14px}
+.drill-facts dd{margin:0;font:500 20px/1.2 var(--display);font-variant-numeric:tabular-nums}
+.drill-info .hint{margin:0}
+/* Viens dalībnieks: mērķis pa kreisi, iznākums un šāvieni pa labi. */
+@media (min-width:900px),(orientation:landscape) and (min-width:640px){
+  .drill-result.single{grid-template:"target head" auto "target info" 1fr / minmax(0,1.1fr) minmax(0,1fr)}
+  .drill-result.single>.drill-head{grid-area:head}
+  .drill-result.single>.drill-info{grid-area:info}
+  .drill-result.single>.drill-target{grid-area:target;align-self:start;position:sticky;top:0}
+  .drill-result.single>.drill-target .dtarget{width:min(100%,calc(100dvh - 130px),620px)}
+}
 #app[data-drill-done] :is(#shooterGrid,.drill-bar){display:none}
 .drill-result h2{margin:0;font:500 32px/1.2 var(--display)}
-.drill-big{margin:0;font:600 clamp(56px,14vw,112px)/1 var(--display);font-variant-numeric:tabular-nums}
+.drill-big{margin:0;font:600 clamp(56px,14dvh,96px)/1 var(--display);font-variant-numeric:tabular-nums}
 
 .drill-dialog h3{margin:14px 0 8px}
 .drill-names{display:grid;gap:8px;margin-top:8px}
@@ -36,6 +56,13 @@
   .drill-actions{grid-column:1;grid-row:auto}
   .drill-actions button{flex:1}
   .drill-result h2{font-size:26px}
+  /* Telefonā mērķis redzams uzreiz: skaitlis mazāks un pogas vienā rindā. */
+  #app[data-drill-done] .drill-result{padding:4px 0}
+  .drill-head{gap:8px}
+  .drill-big{font-size:48px}
+  .drill-result .stage-actions{gap:6px}
+  .drill-result .stage-actions>*{flex:1 1 30%;min-height:48px;padding-inline:4px;font-size:14px}
+  .drill-target .dtarget{width:min(100%,44dvh)}
 }
 /* Kopējā statusa rinda runā par grupas sēriju pogām; vingrinājumā rāda tikai kļūdas. */
 #app[data-drill] .statusbar--app:not(:has(.bad)){display:none}

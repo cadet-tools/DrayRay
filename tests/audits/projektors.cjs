@@ -152,6 +152,12 @@ const shot = async (p, x, y, extra = {}) => {
   for (let row = 0; row < 6; row++) await shot(p, X[row % 2], rowY(row));
   await p.waitForSelector('.proj-result table', { timeout: 5000 }).catch(() => {});
   ok('viens šāvējs: 6 trāpījumi no 7 šāvieniem', /6\/7/.test(await table()), await table());
+  ok('pārskatā skatuve ar visiem 7 šāvieniem, viens garām', (await p.$$('.proj-stage .ps-shot')).length === 7 && (await p.$$('.proj-stage .ps-shot.miss')).length === 1 && /Analīze/.test(await table()));
+  await p.locator('.proj-result').screenshot({ path: 'shots/projektors-parskats.png' });
+  await p.click('.proj-result [data-proj=replay]');
+  await p.waitForFunction(() => document.querySelectorAll('.proj-shots tr.hi').length === 1);
+  await p.waitForFunction(() => ![...document.querySelectorAll('.ps-shot')].some((x) => x.style.display === 'none') && !document.querySelector('.proj-shots tr.hi'), null, { timeout: 15000 });
+  ok('šāvienus var atskaņot', true);
 
   // Divi šāvēji: A šauj kreisās puses plāksnes; B vienu reizi trāpa un atsūta vienu atpakaļ.
   await p.click('.proj [data-players="2"]');

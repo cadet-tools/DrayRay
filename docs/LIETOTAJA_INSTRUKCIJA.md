@@ -103,7 +103,7 @@ Sadaļā **Vingrinājumi** individuālajā vidē ir arī grupēšana, ieskaite, 
 3. Šāviens pirms signāla kārtu sāk no jauna; atkārtotu neieskaita un kārtu šis dalībnieks zaudē.
 Vēl ir nosauktā vieta (pēc signāla trāpi tur, kur pateikts), atmiņa, laika norma, seši ātri, šāviena pulkstenis, bez kļūdas, pulkstenis un 101 (atņem punktus tieši līdz nullei).
 
-4. Beigās redzams rezultāts vai uzvarētājs. **Vēlreiz** sāk to pašu uzdevumu, **Apturēt** kārtu neieskaita.
+4. Beigās redzams rezultāts vai uzvarētājs un katram dalībniekam mērķis ar trāpījumiem, **Atskaņot šāvienus**, analīze un šāvienu tabula. **Vēlreiz** sāk to pašu uzdevumu, **Apturēt** kārtu neieskaita.
 
 ## 5. Grupas nodarbība
 

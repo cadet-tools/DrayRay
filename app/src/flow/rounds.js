@@ -1,5 +1,6 @@
 // Vairāku dalībnieku sērijas tabula: katra šāviena punkti un laiks, raunda un sērijas uzvarētājs,
 // ātrākais trāpījums. Tikai rāda jau saskaitītos datus.
+import { aimedShots } from '../analysis/aim.js';
 import { analysisButton } from '../analysis/view.js';
 import { el, icon } from '../dom.js';
 import { num, t } from '../i18n.js';
@@ -42,12 +43,13 @@ function table(people, scored) {
 }
 
 // Mērķi blakus un zem tiem tabula: to rāda pēc sērijas un vēsturē.
-export function compareView(people, scored, sheet = null) {
+export function compareView(people, scored, sheet = null, drill = null) {
   const targets = people.map((p) => {
     const svg = targetSvg(TARGET_CONFIG, '', sheet);
     svg.setShots(p.shots, { connect: scored });
     svg.zoomable();
-    return h('figure', {}, svg, h('figcaption', {}, p.name), scored ? analysisButton(p.shots, { remember: false }) : null);
+    const aimed = aimedShots(drill, p.shots);
+    return h('figure', {}, svg, h('figcaption', {}, p.name), aimed && analysisButton(aimed.shots, { remember: false, aimed: aimed.aimed }));
   });
   return h('div', {}, h('div', { class: 'compare-targets' }, ...targets), h('div', { class: 'hist-scroll' }, table(people, scored)));
 }

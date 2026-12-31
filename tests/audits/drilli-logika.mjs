@@ -5,6 +5,10 @@ import { DRILLS, drill, register } from '../../app/src/drills/catalog.js';
 import { RULES } from '../../app/src/drills/rules/index.js';
 import { counted, finished, groupSize, knockoutLoser, plan, reactionStandings, reactionWinner, result, winner, zoneOf } from '../../app/src/drills/rules.js';
 
+import { TARGET_CONFIG } from '../../app/src/config.js';
+import { aimedShots } from '../../app/src/analysis/aim.js';
+import { SHEETS } from '../../app/src/targets/catalog.js';
+
 let bad = 0;
 const ok = (name, pass, info = '') => { if (!pass) bad++; console.log(`${pass ? 'OK  ' : 'KĻŪDA'} drilli-logika | ${name}${pass ? '' : ' | ' + JSON.stringify(info)}`); };
 const s = (t, score = 10, target = 1, u = 0.5, v = 0.707) => ({ t, score, target, u, v });
@@ -22,6 +26,18 @@ ok('šāvienu skaits un laika limits', counted(drill('timed'), [s(1), s(2), s(3)
 ok('šāviens pirms signāla neskaitās', counted(drill('timed'), [s(-0.2), s(1)]).length === 1);
 ok('šāviena limits: novēlots šāviens ir 0', counted({ ...drill('timed'), shotTime: 2 }, [s(1), s(5)])[1].score === 0);
 
+// Kļūdu analīze: nobīdi mēra no vietas, kurā bija jātrāpa.
+{
+  const dots = SHEETS.find((x) => x.id === 'dots').zones;
+  const near = (list) => list.every((x) => Math.abs(x.u - 0.51) < 1e-6 && Math.abs(x.v - TARGET_CONFIG.targetAspect / 2) < 1e-6);
+  const on = (i, score = 1) => ({ u: dots[i].cx + 0.01, v: dots[i].cy, score, time: 1 });
+  ok('analīze: apļi pēc kārtas, katram sava vieta', near(aimedShots(drill('dots'), [on(0), on(1), on(2)]).shots));
+  const miss = aimedShots(drill('dots'), [on(0), { ...on(1), u: dots[1].cx + 0.3, v: dots[1].cy + 0.4, score: 0 }, on(1)]).shots;
+  ok('analīze: pēc kļūdas vieta paliek tā pati', near([miss[0], miss[2]]) && Math.abs(miss[1].u - 0.8) < 1e-6, miss);
+  ok('analīze: nejauša secība bez uzdevuma nav zināma', aimedShots(drill('random-dots'), [on(0)]) === null && near(aimedShots(drill('random-dots'), [on(3)], { order: ['dot-4'] }).shots));
+  ok('analīze: parasts mērķis paliek no centra', aimedShots(null, [on(0)]).aimed === false && aimedShots(drill('grouping'), [on(0)]).aimed === false);
+  ok('analīze: mērķa pusēm un diska sektoriem kopīgas vietas nav', ['call', 'around', 'sectors', 'countdown-301'].every((id) => aimedShots(drill(id), [on(0)]) === null));
+}
 ok('grupēšana mm', Math.abs(groupSize([{ u: 0.4, v: 0.7 }, { u: 0.5, v: 0.7 }], 21) - 21) < 0.001);
 ok('grupēšana: mazāka uzvar', Math.abs(R('grouping', [s(1), s(2, 8, 1, 0.6), s(3), s(4), s(5)]).mm - 21) < 0.001);
 ok('ieskaite: slieksnis 70', R('exam', Array.from({ length: 10 }, (_, i) => s(i, 7))).passed && !R('exam', Array.from({ length: 10 }, (_, i) => s(i, 6))).passed);
