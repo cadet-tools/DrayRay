@@ -480,6 +480,7 @@ async function launch(isSolo, friends = 0, task = null, assign = null) {
   const shotCount = task ? Infinity : assign?.shots ? assign.shots : isSolo || friends ? shotsFor(ex, state.shotCount) : state.shotCount;
   const common = {
     deviceIds, cameraLabels, shotCount, detectionMode, cameraProfile, openPhone: RELAY_URL ? openPhoneDialog : null,
+    controlState: (sheet) => controlState(current, sheet),
     onControl: (zone, sheet) => { if (session === current) controlAction(zone, sheet); },
     onFinish(shooter) {
       if (task) return; // vingrinājuma rezultātu saglabā drills/view.js
@@ -558,6 +559,16 @@ onChoice('soloTogether', 'n', async (n) => {
   } finally { launching = false; }
 });
 
+const seriesRuns = (shooter) => shooter.isCountdown || (shooter.isActive && !shooter.halted);
+
+// Ko lapas pirmā poga tagad darīs: 'start', 'stop' vai 'wait' (sākt vēl nevar). Rāda dalībnieka loga lodziņš.
+function controlState(s, sheet) {
+  const scope = controlScope(sheet);
+  if (scope !== 'all' && !drillView.run && !s.setup.solo) return s.shooters[scope - 1] && seriesRuns(s.shooters[scope - 1]) ? 'stop' : 'start';
+  if (drillView.run ? drillView.busy : s.isBusy) return 'stop';
+  return s.setup.solo && !el('soloSafe').checked ? 'wait' : 'start';
+}
+
 // Šāviens pa vadības lapu: tas pats, ko dara pogas, ar tiem pašiem priekšnoteikumiem.
 function controlAction(zone, sheet = 0) {
   const s = session;
@@ -592,7 +603,7 @@ function controlAction(zone, sheet = 0) {
 // Lapa, kas darbina tikai vienu dalībnieku: pārējo sērijas neaiztiek.
 function controlOne(shooter, zone, n) {
   if (!shooter) return;
-  const busy = shooter.isCountdown || (shooter.isActive && !shooter.halted);
+  const busy = seriesRuns(shooter);
   if (zone === 'clear') {
     if (busy) { toast('control.busy', 'warn'); return; }
     shooter.restart();

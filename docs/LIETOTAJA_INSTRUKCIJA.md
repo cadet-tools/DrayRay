@@ -68,7 +68,7 @@ DRYRAY galvenā daļa ir treniņš. Izglītības sadaļa ir saglabāta, bet izv�
 
 Programma punktus pagaidām skaita pēc 10 gredzeniem ap lapas centru, tāpēc precīzi rezultāti ir gredzenu mērķim un siluetam ar gredzeniem. Pārējo mērķu zonas vēl neskaita.
 
-**Vadības lapa.** Izdrukā to un novieto kamerai redzamā vietā, prom no mērķiem. Šāviens pa **SĀKT / APTURĒT** sāk vai aptur sēriju, pa **NOTĪRĪT** notīra rezultātu (tikai tad, kad sērija nenotiek). Ja lāzers iedegts blakus, uzved to uz pogas un brīdi paturi; pēc nospiešanas izslēdz. Nākamais spiediens der pēc 2,5 sekundēm. Vajag automātisko mērķa atrašanu. Individuālajā treniņā drošībai jābūt apstiprinātai.
+**Vadības lapa.** Izdrukā to un novieto kamerai redzamā vietā, prom no mērķiem. Šāviens pa **SĀKT / APTURĒT** sāk vai aptur sēriju, pa **NOTĪRĪT** notīra rezultātu (tikai tad, kad sērija nenotiek). Treniņa logā lapu rāda lodziņš: zaļa poga sāk, sarkana aptur, dzeltenā notīra. Lodziņu velk, izmēru maina ar stūru rokturiem, dubultklikšķis atjauno. Der gan īss uzplaiksnījums, gan lāzers, kas deg, kamēr tur. Ja lāzers iedegts blakus, uzved to uz pogas un brīdi paturi; pēc nospiešanas izslēdz. Nākamais spiediens der pēc 2,5 sekundēm. Vajag automātisko mērķa atrašanu. Individuālajā treniņā drošībai jābūt apstiprinātai.
 
 ## 3. Izvēlies, kas trenējas
 
