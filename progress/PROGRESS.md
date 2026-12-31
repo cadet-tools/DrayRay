@@ -1,6 +1,6 @@
 # DRYRAY progress un plāns
 
-Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-31T09:05:00Z.
+Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-31T09:47:53Z.
 
 Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.81.0 (visi 31.12. labojumi un balss komandas; gaida tavu pārbaudi). Izvietošanā: nekas.
 
@@ -65,7 +65,7 @@ Pašlaik nekas.
 
 ## Paralēlie darbi
 
-- W20 · 13 posmu plāna turpināšana · Izstrāde paralēli tavai aprobācijai · posms 09 · Claude · zars claude/project-thread-wquo68 · https://github.com/cadet-tools/DrayRay/pull/34 · versija 0.81.0 · sākts 2026-12-31 · pēdējā darbība 2026-12-31T05:46:03Z · Gaida Jāņa aprobāciju · 0.81.1 nav pabeigta: jāpievieno zars tdnnrq (jauna mērķa meklēšana) un jālaiž pilnais komplekts; testa vidē ir 0.81.0 · jāturpina no: docs/HANDOFF.md zarā wquo68, sadaļa „0.81.1: turpināt no šejienes”
+- W20 · 13 posmu plāna turpināšana · Izstrāde paralēli tavai aprobācijai · posms 09 · Claude · zars claude/project-thread-wquo68 · https://github.com/cadet-tools/DrayRay/pull/34 · versija 0.81.0 · sākts 2026-12-31 · pēdējā darbība 2026-12-31T09:47:53Z · Gaida Jāņa aprobāciju · 0.81.1 ir gatava zarā wquo68 un gaida tavu vārdu testa videi; testa vidē ir 0.81.0 · jāturpina no: docs/HANDOFF.md zarā wquo68, sadaļa „0.81.1: turpināt no šejienes”
 - W19 · Zaru konsolidācija vienā testa versijā · Visa gatavā funkcionalitāte vienuviet · posms K · Claude · zars claude/project-thread-r9jpnf · https://github.com/cadet-tools/DrayRay/pull/34 · versija 0.74.0 · sākts 2026-12-31 · pēdējā darbība 2026-12-30T23:56:58Z · Testa vidē · Pabeigta; tālāk funkciju praktiskā aprobācija · jāturpina no: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-bpo023/docs/nodosana/ZARI.md
 - W18 · Integrētais aprobācijas režīms (P16–P25) · Aprobēt pa soļiem pašā testa vidē · posms K · Claude · zars claude/project-thread-fyarxz · 34 · versija 0.74.0 · sākts 2026-12-30 · pēdējā darbība 2026-12-30 · Gaida Jāņa aprobāciju · Nav · jāturpina no: docs/makets/aprobacijas-rezims/README.md: testa vidē; gaida īpašnieka praktisko pārbaudi (divi monitori, telefons)
 - W17 · Pārņemšanas pārbaude P14 un audits A01–A19 · Jebkurš autorizēts izstrādātājs var turpināt bez iepriekšējām sarunām · posms K · Claude · zars claude/project-thread-bpo023 · versija – · sākts 2026-12-30 · pēdējā darbība 2026-12-30 · Uzbūvēts · Pabeigts 30.12.; atlicis tikai tas, ka Jānis, ja var, atrod vecos materiālus · jāturpina no: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-bpo023/docs/nodosana/STATUSS.md
@@ -1121,6 +1121,7 @@ Pašlaik nekas.
 
 ## Kas noticis
 
+- 2026-12-31: 0.81.1 pabeigta zarā wquo68: visi 0.81.0 pārbaudē atrastie labojumi; pārbaudīts ar imitāciju, gaida tavu atļauju testa videi
 - 2026-12-31: 0.81.1 daļēji apvienota zarā wquo68 (nepabeigta, nav izvietota); viss saglabāts, turpināt no docs/HANDOFF.md
 - 2026-12-31: 0.81.0 ir testa vidē: visi šodienas labojumi vienā versijā un balss komandas; pārbaudīts ar imitāciju un tiešsaistē
 - 2026-12-31: 0.80.0 gatava zarā wquo68: visi šodienas labojumi un balss komandas „Uguni!” un „Stop!”; gaida tavu atļauju testa videi
