@@ -14,7 +14,7 @@ Mērķa meklēšana (zars `claude/project-thread-tdnnrq`):
 Lapu kodi (zars `claude/project-thread-phb69s`):
 
 - Ja kamerā ir divas lapas ar vienu numuru, programma ņem vingrinājumam derīgo. Sākt neļauj tikai tad, ja der abas vai nav skaidrs, kura.
-- Jaunām mērķu lapām apakšā pa vidu ir piektais kods, kas pasaka lapas veidu. Stūru kodi nav mainīti: agrāk drukātās lapas der, tām veidu nosaka pēc zīmējuma. Vadības lapas nav mainītas.
+- Jaunām mērķu lapām apakšā pa vidu ir piektais kods, kas pasaka lapas veidu. Stūru kodi nav mainīti: agrāk drukātās lapas der, tām veidu nosaka pēc zīmējuma. Vadības lapām veida koda nav.
 - Drukājot programma piedāvā nākamo numuru (1–8), nevis vienmēr 1. Drukas lapā numuru var izvēlēties pats.
 
 Brīdinājumu kartītes parādās tikai savā situācijā un tajā attēlā, uz kuru tās attiecas.

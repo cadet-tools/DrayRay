@@ -102,7 +102,7 @@ Ieraksta CONTROL, kad versija ir testa vidē (vajag drukātas lapas un kameru).
 
 ## Lapu kodi pa veidiem (31.12.2026.)
 
-Zars `claude/project-thread-phb69s`, apvienots ar `wquo68` `2e821df`. Uzbūvēts; pārbaudīts tikai ar imitētu kameru; nav testa vidē un nav Jāņa apstiprināts. Kā strādā: [arhitektūra](DRYRAY_ARCHITECTURE.md).
+Zars `claude/project-thread-phb69s`, apvienots ar `wquo68`, tajā ir arī vadības lapas divi trāpījumi (B-13). Uzbūvēts; pārbaudīts tikai ar imitētu kameru; nav testa vidē un nav Jāņa apstiprināts. Kā strādā: [arhitektūra](DRYRAY_ARCHITECTURE.md).
 
 - **Atrasts:** īpašnieka divas lapas (vecā gredzenu un jaunā figūru) abas ir mērķis 1. Numuriem 1–48 un vadības lapām savā starpā kodi nesakrīt; numuru 1–4 kodi nav mainīti kopš agrākajām versijām.
 - **Kāpēc piektais kods, nevis citi stūru kodi:** 9 veidi × 8 numuri × 4 stūri = 288, bet vārdnīcā ir 250 kodi.
