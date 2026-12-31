@@ -1126,6 +1126,7 @@ export class Shooter {
     ctx.rect(this.viewDst.x, this.viewDst.y, this.viewDst.w, this.viewDst.h);
     ctx.clip();
     this._drawExtraTargets(ctx);
+    this._drawControlSheets(ctx);
     this._drawMarks(ctx);
     if (this.settings.showGuides && this.camera.markers.length) this._drawMyMarkers(ctx);
     this._drawShotTraces(ctx);
@@ -2230,6 +2231,7 @@ export class Shooter {
     if (this.H && !this.targetProblem && !wrong) this._drawTargetOverlay(ctx);
     if (this.H && (this.targetProblem || wrong)) this._drawStaleTarget(ctx, this.Hinv, wrong || this.targetProblem === 'lost');
     this._drawExtraTargets(ctx);
+    this._drawControlSheets(ctx);
     if (this.H && !this.targetProblem && !wrong) this._drawMarks(ctx);
     if (this.mode === 'auto' && this.settings.showGuides && this.camera.markers.length) this._drawMyMarkers(ctx);
     if (this.mode === 'manual') this._drawCalPoints(ctx);
@@ -2330,7 +2332,7 @@ export class Shooter {
   }
 
   // Ko kamera lapā nolasa: zils laukums un stūru kodi kā mērķiem, pogas ar krāsu pēc tā, ko tās tagad darīs.
-  _drawControlOverlay(ctx, k, sheet, camera, map) {
+  _drawControlOverlay(ctx, k, sheet, camera, map, mask = (this._insetMask ||= {})) {
     const at = (u, v) => map(applyHomography(sheet.Hinv, u, v));
     const quad = (x, y, w, h) => {
       ctx.beginPath();
@@ -2367,7 +2369,7 @@ export class Shooter {
       const xs = sheet.area.map((p) => p.x), ys = sheet.area.map((p) => p.y);
       drawDetectionMask({
         imageData: camera.frameData, width: camera.processCanvas.width, height: camera.processCanvas.height, overlayCtx: ctx,
-        deltaMin: sheet.deltaMin, stride: 4, mapFn: map, cache: (this._insetMask ||= {}),
+        deltaMin: sheet.deltaMin, stride: 4, mapFn: map, cache: mask,
         region: { x0: Math.min(...xs), y0: Math.min(...ys), x1: Math.max(...xs), y1: Math.max(...ys) }
       });
     }
@@ -2482,11 +2484,38 @@ export class Shooter {
     return box;
   }
 
-  // Tveršanas lauks apiet vadības lapu.
+  // Vadības lapa kameras attēlā: tas pats iekrāsojums kā lodziņā, izmērs pēc lapas lieluma attēlā.
+  _drawControlSheets(ctx) {
+    if (!this.camera.ready) return;
+    const d = this.viewDst, map = (p) => this._normToCanvas(p), scale = this.canvas.width / (this.canvas.clientWidth || this.canvas.width);
+    for (const sheet of this.controlSheets(this.camera)) {
+      const [a, b] = [0, 1].map((u) => map(applyHomography(sheet.Hinv, u, 0)));
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(d.x, d.y, d.w, d.h);
+      ctx.clip();
+      this._drawControlOverlay(ctx, Math.min(1.5 * scale, Math.hypot(a.x - b.x, a.y - b.y) / INSET_W), sheet, this.camera, map, (this._sheetMask ||= {}));
+      ctx.restore();
+    }
+  }
+
+  // Izmērs zīmējumam uz lapas: audekla platums, bet mazai lapai attēlā mazāks.
+  _fitWidth(at) {
+    const a = at(0, 0), b = at(1, 0);
+    return Math.min(this.canvas.width, 4 * Math.hypot(a.x - b.x, a.y - b.y));
+  }
+
+  // Šāviena punkta rādiuss: pēc tās lapas izmēra attēlā, kurā trāpīts.
+  _shotDot(shot) {
+    const fit = this._fitWidth((u, v) => this._unitToCanvas(u, v, shot));
+    return Math.max(fit < this.canvas.width ? 5 : 7, fit / 75);
+  }
+
+  // Tveršanas lauks apiet vadības lapu. Šī loga lapas iekrāso _drawControlSheets, pārējās aptumšo.
   _drawControlCut(ctx) {
     const areas = this.controlAreas(this.camera);
     if (!areas.length) return;
-    const d = this.viewDst;
+    const d = this.viewDst, mine = this.controlSheets(this.camera).map((s) => s.area);
     ctx.save();
     ctx.beginPath();
     ctx.rect(d.x, d.y, d.w, d.h);
@@ -2498,7 +2527,7 @@ export class Shooter {
     for (const area of areas) {
       ctx.beginPath();
       this._path(ctx, area);
-      ctx.fill();
+      if (!mine.includes(area)) ctx.fill();
       ctx.stroke();
     }
     ctx.restore();
@@ -2602,11 +2631,11 @@ export class Shooter {
   _drawMarks(ctx) {
     if (!this.marks.length) return;
     ctx.save();
-    ctx.lineWidth = Math.max(3, this.canvas.width / 200);
     ctx.lineJoin = 'round';
     for (const mark of this.marks) {
       // Mērķis citā kamerā šajā attēlā nav redzams.
       if (mark.target ? !this._shownHere(mark) : this._pane) continue;
+      ctx.lineWidth = Math.max(2, this._fitWidth((u, v) => this._unitToCanvas(u, v, mark)) / 200);
       ctx.beginPath();
       outline(mark).forEach(([u, v], i) => { const p = this._unitToCanvas(u, v, mark); if (i) ctx.lineTo(p.x, p.y); else ctx.moveTo(p.x, p.y); });
       ctx.closePath();
@@ -2662,7 +2691,8 @@ export class Shooter {
     ctx.fillStyle = 'rgba(40,130,255,.22)';
     ctx.fill();
     ctx.strokeStyle = this._accentRGBA(0.9);
-    ctx.lineWidth = Math.max(1.5, this.canvas.width / 300);
+    const fit = this._fitWidth(at);
+    ctx.lineWidth = Math.max(1.5, fit / 300);
     ctx.stroke();
     ctx.restore();
     this._drawOrientation(ctx, at);
@@ -2670,7 +2700,7 @@ export class Shooter {
     // Projicētie gredzeni (apļi ap mērķa centru 0.5, A/2) — šāvēja krāsā.
     ctx.save();
     ctx.strokeStyle = this._accentRGBA(0.45);
-    ctx.lineWidth = Math.max(1, this.canvas.width / 480);
+    ctx.lineWidth = Math.max(1, fit / 480);
     if (this.sheet && !this.sheetKnown && !this.isActive) { /* lapu vēl salīdzina */ }
     else if (this.sheet) strokeZones(ctx, this.sheet, at);
     else for (let s = this.settings.rings; s >= 1; s--) {
@@ -2742,10 +2772,11 @@ export class Shooter {
     ctx.fillStyle = 'rgba(150,200,255,.95)';
     shape([[0.5, A * 0.065], [0.56, A * 0.115], [0.44, A * 0.115]]);
     const p = at(0.5, A * 0.145);
-    ctx.font = `600 ${Math.max(10, this.canvas.width / 55)}px Inter, sans-serif`;
+    const size = Math.max(8, this._fitWidth(at) / 55);
+    ctx.font = `600 ${size}px Inter, sans-serif`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.lineWidth = 3;
+    ctx.lineWidth = Math.min(3, size * 0.3);
     ctx.strokeStyle = 'rgba(5,20,45,.85)';
     ctx.strokeText(t('win.top'), p.x, p.y);
     ctx.fillText(t('win.top'), p.x, p.y);
@@ -2800,37 +2831,38 @@ export class Shooter {
     ctx.save();
     ctx.globalAlpha = Math.max(0.25, fade);
     ctx.strokeStyle = '#ff3b30';
-    ctx.lineWidth = Math.max(2, this.canvas.width / 220);
+    const fit = this.Hinv ? this._fitWidth((u, v) => this._unitToCanvas(u, v)) : this.canvas.width;
+    ctx.lineWidth = Math.max(2, fit / 220);
     ctx.beginPath();
-    ctx.arc(c.x, c.y, this.canvas.width / 40, 0, Math.PI * 2);
+    ctx.arc(c.x, c.y, Math.max(Math.min(10, this.canvas.width / 40), fit / 40), 0, Math.PI * 2);
     ctx.stroke();
     ctx.restore();
   }
 
   _drawShotTraces(ctx) {
     if (!this.showTraces) return;
-    const toPx = (u, v, shot) => this._unitToCanvas(u, v, shot);
+    const toPx = (u, v, shot) => this._unitToCanvas(u, v, shot), scale = (shot) => Math.min(1, this._shotDot(shot) / Math.min(10, Math.max(7, this.canvas.width / 75)));
     const live = this.state === STATE.LIVE || this.state === STATE.ARMED;
     if (this.prepShots.length) {
-      drawShotTraces(ctx, this._tracesHere(this.prepShots), toPx, { highlightIndex: -1, onlyLast: live });
+      drawShotTraces(ctx, this._tracesHere(this.prepShots), toPx, { highlightIndex: -1, onlyLast: live, scale });
     }
     if (this.shots.length) {
       drawShotTraces(ctx, this._tracesHere(this.shots), toPx, {
         highlightIndex: this._highlightShot,
-        onlyLast: live
+        onlyLast: live,
+        scale
       });
     }
   }
 
   _drawPrepShots(ctx) {
     if (!this.prepShots.length) return;
-    const dot = Math.max(7, this.canvas.width / 75);
     ctx.save();
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     this.prepShots.forEach((shot, i) => {
       if (!this._shownHere(shot)) return;
-      const c = this._unitToCanvas(shot.u, shot.v, shot);
+      const c = this._unitToCanvas(shot.u, shot.v, shot), dot = this._shotDot(shot);
       ctx.beginPath();
       ctx.arc(c.x, c.y, dot, 0, Math.PI * 2);
       ctx.fillStyle = 'rgba(255,176,32,.55)';
@@ -2847,7 +2879,7 @@ export class Shooter {
     ctx.font = `700 ${Math.round(dot * 1.3)}px Inter, sans-serif`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.lineWidth = 3;
+    ctx.lineWidth = Math.min(3, dot * 0.4);
     ctx.strokeStyle = 'rgba(5,16,20,.9)';
     ctx.strokeText(String(n), c.x, c.y);
     ctx.fillStyle = '#fff';
@@ -2855,12 +2887,11 @@ export class Shooter {
   }
 
   _drawShots(ctx) {
-    const dot = Math.max(7, this.canvas.width / 75);
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     this.shots.forEach((shot, i) => {
       if (!this._shownHere(shot)) return;
-      const c = this._unitToCanvas(shot.u, shot.v, shot);
+      const c = this._unitToCanvas(shot.u, shot.v, shot), dot = this._shotDot(shot);
       const miss = !shot.score;
       const r = miss ? dot * 1.2 : dot;
       ctx.beginPath();

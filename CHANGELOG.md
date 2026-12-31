@@ -2,6 +2,11 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
+## [0.81.2] – 2026-12-31 (zarā, nav testa vidē)
+
+- Vadības lapa ir iekrāsota arī lielajā kameras skatā: zils laukums, stūru kodi un pogas krāsās, tāpat kā mazajā lodziņā. Agrāk lielajā skatā tā bija tikai aptumšota ar raustītu līniju un izskatījās neatrasta.
+- Kodu cipari, uzraksts „AUGŠA”, trāpījumu punkti ar numuriem, kustības līnija un līniju biezums pielāgojas lapas izmēram kameras attēlā; maza lapa vairs nav aizsegta.
+
 ## [0.81.1] – 2026-12-31 (zarā, nav testa vidē)
 
 Mērķa meklēšana (zars `claude/project-thread-tdnnrq`):

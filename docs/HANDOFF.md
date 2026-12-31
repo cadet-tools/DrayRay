@@ -49,6 +49,8 @@ Visi zari ir apvienoti: `zsey8e` (brīdinājumi, „Nav īstais mērķis”), `u
 
 Tāpat pēc 0.81.1: jauktie vingrinājumi Studio (0.82.0, 07-13), zars `claude/project-thread-heaw0a` `705cd1a`; ekrāni vēl jāapskata, pilnais komplekts nav laists ([apraksts](https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-heaw0a/docs/uzdevumi/15_jauktie_vingrinajumi.md)).
 
+**0.81.2 (zars `claude/project-thread-umzq6v`, virs 0.81.1 `30766c2`; nav testa vidē):** vadības lapa iekrāsota arī lielajā kameras skatā (`shooter.js` `_drawControlSheets`), kodu cipari, „AUGŠA”, trāpījumu punkti (`_shotDot`), kustības līnija un līniju biezums pielāgojas lapas izmēram kadrā (`_fitWidth`, `drawDetectedMarkers`). Kustības līnijas punktus papildu mērķim agrāk zīmēja pie pirmā mērķa; salabots (`digitalTarget.js`). Kods gatavs; `lapas.cjs vadiba` izturēta, skats apskatīts platā, 1366 un 390 px logā (imitācija). Izturētas arī mekle (mekle, dala, divi), bridinajumi (nepareizs, atskirt), drilli (lapas, atmina), kameras, studio, saskarne ekrani, valodas, versija; pilnais komplekts un vizuālās atsauces nav laistas. Nākamais solis: apvienot `wquo68`, pilnais komplekts, Jāņa vārds testa videi. Uztveršana nav mainīta.
+
 **B-13 (roka nospiež vadības lapas pogas):** pēc Jāņa lēmuma poga nostrādā ar diviem trāpījumiem 3 s laikā (`controlSheet.js`, `AGAIN_MS`). Imitācijā viena rokas kustība pogu vairs nenospiež (0 no 288 tuvu kamerai, agrāk 11; pirksts 0 no 324); roku māj četras reizes pēc kārtas: 4 no 144; pirkstu uz pogas uzliek divreiz pēc kārtas: 34 no 324. Ar īstu kameru un lāzeru vēl jāpārbauda. Skaitu maina Iestatījumos, „Vadības lapas poga”: 2 (sākumā) vai 1 (`ui.controlHits`); mērījumi attiecas uz 2.
 
 ## Tveršanas un vadības lapu pavediens: nodošana 30.12.2026.
