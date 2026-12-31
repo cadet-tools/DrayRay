@@ -625,26 +625,26 @@ const G = {
     await p.click('#exList [data-ex=memory]');
     await p.click('.drill-dialog button[value=ok]');
     await p.click('#safetyOk');
-    await p.waitForSelector('.sheet-note:not(.hidden)', { timeout: 30000 });
-    const note = await text(p, '.sheet-note p');
+    await p.waitForSelector('.view-target > .view-alert:not(.hidden) [data-art=wrong]', { timeout: 30000 });
+    const note = await text(p, '.view-target > .view-alert .va-hint');
     ok('nosauc redzamo un vajadzīgo lapu', note.includes('Gredzenu mērķis') && note.includes('Figūras un cipari'), note);
     ok('sākt nevar', await p.isDisabled('#drillStart'));
     await p.keyboard.press('Space'); await p.waitForTimeout(300);
     ok('arī ar taustiņu nesākas', (await p.getAttribute('.drill-message', 'data-phase')) === 'ready');
     await p.evaluate(([u, pos]) => window.__sim.load(u, pos), [[L.sheets[0], shapes2], PLACES.slice(0, 2)]);
     await p.waitForFunction(() => document.querySelector('.target-select').value === '1' && !document.querySelector('#drillStart').disabled, null, { timeout: 30000 });
-    ok('blakus esošo derīgo lapu izvēlas pats', await p.isHidden('.sheet-note'));
+    ok('blakus esošo derīgo lapu izvēlas pats', await p.isHidden('.view-target > .view-alert [data-art=wrong]'));
     // Precizitātes sērija ar figūru lapu.
     await p.click('#backBtn');
     await p.evaluate(([u, pos]) => window.__sim.load(u, pos), [[shapes], PLACES.slice(0, 1)]);
     await p.evaluate(() => { location.hash = '#/vingrinajumi'; });
     await p.click('#exList [data-ex=p5]');
     if (await p.isVisible('#safetyOk')) await p.click('#safetyOk');
-    await p.waitForSelector('.sheet-note:not(.hidden)', { timeout: 30000 });
+    await p.waitForSelector('.view-target > .view-alert:not(.hidden) [data-art=wrong]', { timeout: 30000 });
     ok('precizitātes sēriju ar figūru lapu sākt nevar', await p.isDisabled('#soloStart'));
     await p.evaluate(([u, pos]) => window.__sim.load(u, pos), [L.sheets.slice(0, 1), PLACES.slice(0, 1)]);
     await p.waitForFunction(() => !document.querySelector('#soloStart').disabled, null, { timeout: 30000 });
-    ok('ar gredzenu lapu var sākt', await p.isHidden('.sheet-note'));
+    ok('ar gredzenu lapu var sākt', await p.isHidden('.view-target > .view-alert [data-art=wrong]'));
     noErrors(p);
   },
   // Divas lapas ar vienu numuru: sākt nevar, kamēr viena nav noņemta. Arī brīvajā treniņā.
@@ -663,11 +663,11 @@ const G = {
       await p.waitForTimeout(800);
       if (await p.isVisible('#safetyOk')) await p.click('#safetyOk');
       await p.waitForFunction(() => !document.querySelector('#soloStart').disabled, null, { timeout: 30000 });
-      ok(`${id}: ar vienu lapu var sākt`, await p.isHidden('.sheet-note'));
+      ok(`${id}: ar vienu lapu var sākt`, await p.isHidden('.view-target > .view-alert [data-art=wrong]'));
       await both();
       await p.waitForFunction(() => document.querySelector('#soloStart').textContent.trim() === 'Divām lapām ir viens numurs', null, { timeout: 30000 });
       const twin = await p.evaluate(() => [window.__s.twinTarget, window.__s.twinPrint]);
-      ok(`${id}: kartītei zināms vienādais numurs un druka ar brīvu numuru`, twin[0] === 1 && /from=2&/.test(twin[1]) && await p.isHidden('.sheet-note'), twin);
+      ok(`${id}: kartītei zināms vienādais numurs un druka ar brīvu numuru`, twin[0] === 1 && /from=2&/.test(twin[1]) && await p.isHidden('.view-target > .view-alert [data-art=wrong]'), twin);
       ok(`${id}: sākt nevar`, await p.isDisabled('#soloStart') && (await text(p, '#soloStart')) === 'Divām lapām ir viens numurs', await text(p, '#soloStart'));
       await one();
       await p.waitForFunction(() => !document.querySelector('#soloStart').disabled, null, { timeout: 30000 });

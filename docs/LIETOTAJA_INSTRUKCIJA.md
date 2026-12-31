@@ -103,7 +103,7 @@ Sadaļā **Vingrinājumi** individuālajā vidē ir arī grupēšana, ieskaite, 
 3. Šāviens pirms signāla kārtu sāk no jauna; atkārtotu neieskaita un kārtu šis dalībnieks zaudē.
 Vēl ir nosauktā vieta (pēc signāla trāpi tur, kur pateikts), atmiņa (pēc **Sākt** iekrāsojas trīs figūras, signāla brīdī tās pazūd; trāpi tieši tajās, jebkurā secībā), laika norma, seši ātri, šāviena pulkstenis, bez kļūdas, pulkstenis un 101 (atņem punktus tieši līdz nullei).
 
-**Katram vingrinājumam savs mērķis.** Vajadzīgā lapa rakstīta vingrinājuma joslā. Ja kamerai priekšā ir cita lapa, logs to pasaka, piedāvā izdrukāt pareizo, un sākt nevar. Ja kamera redz arī pareizo lapu ar citu numuru, programma to izvēlas pati (nodarbībā mērķus piešķir vadītājs). Lapas attēls ir arī vingrinājumu sarakstā. Vienas kameras skatā neliec divas lapas ar vienu numuru: programma to pasaka un sākt neļauj; Studio drukā lapas ar dažādiem numuriem. Vieta, kurā jātrāpa, pēc signāla iekrāsojas uz mērķa ekrānā.
+**Katram vingrinājumam savs mērķis.** Vajadzīgā lapa rakstīta vingrinājuma joslā. Ja kamerai priekšā ir cita lapa, logā ir kartīte „Nav īstais mērķis”, lodziņš ar atrasto un vajadzīgo lapu un poga „Drukāt vajadzīgo lapu”, un sākt nevar. Pirms sērijas kamerai jāredz vismaz trīs no četriem lapas stūra kodiem. Ja kamera redz arī pareizo lapu ar citu numuru, programma to izvēlas pati (nodarbībā mērķus piešķir vadītājs). Lapas attēls ir arī vingrinājumu sarakstā. Vienas kameras skatā neliec divas lapas ar vienu numuru: programma to pasaka un sākt neļauj; Studio drukā lapas ar dažādiem numuriem. Vieta, kurā jātrāpa, pēc signāla iekrāsojas uz mērķa ekrānā.
 
 | Lapa | Vingrinājumi |
 |---|---|
