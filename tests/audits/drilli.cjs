@@ -657,7 +657,7 @@ const G = {
     const show = (...list) => p.evaluate(([u, pos]) => window.__sim.load(u, pos), [list, PLACES.slice(0, list.length)]);
     await p.evaluate(async () => { const { Shooter } = await import('./src/shooter.js'), up = Shooter.prototype.update; Shooter.prototype.update = function () { window.__s = this; return up.call(this); }; });
     // Loga mērķa centrs kadra daļās.
-    const centre = () => p.evaluate(async () => { const { applyHomography } = await import('./src/homography.js'); const s = window.__s; return s.Hinv ? applyHomography(s.Hinv, 0.5, 273 / 372).x : -1; });
+    const centre = () => p.evaluate(async () => { const { applyHomography } = await import('./src/homography.js'); const s = window.__s; return s?.Hinv ? applyHomography(s.Hinv, 0.5, 273 / 372).x : -1; });
     const inPlace = async (k) => Math.abs(await centre() - (PLACES[k].x + PLACES[k].w / 2) / 1280) < 0.02;
     const pick = async (id) => {
       if (await p.isVisible('#backBtn')) await p.click('#backBtn');
@@ -667,12 +667,13 @@ const G = {
       await p.waitForTimeout(800);
       if (await p.isVisible('#safetyOk')) await p.click('#safetyOk');
     };
-    const ready = (id) => p.waitForFunction((q) => !document.querySelector(q).disabled, id === 'memory' ? '#drillStart' : '#soloStart', { timeout: 30000 }).then(() => true, () => false);
+    const ready = (id) => p.waitForFunction((q) => document.querySelector(q)?.disabled === false, id === 'memory' ? '#drillStart' : '#soloStart', { timeout: 30000 }).then(() => true, () => false);
     for (const [name, first, second] of [['vecas lapas', old, oldShapes], ['vecā un jaunā', old, shapes], ['jaunas lapas', fresh, shapes]]) {
       for (const [id, k] of [['p5', 0], ['memory', 1]]) {
         await show(first, second);
         await pick(id);
         ok(`${name}, ${id}: var sākt`, await ready(id));
+        for (let i = 0; i < 20 && !(await inPlace(k)); i++) await p.waitForTimeout(300);
         await p.waitForTimeout(1500);
         ok(`${name}, ${id}: mērķis ir uz derīgās lapas`, await inPlace(k) && await p.evaluate(() => window.__s.twinTarget) === null, await centre());
       }
