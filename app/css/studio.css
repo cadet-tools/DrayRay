@@ -67,3 +67,12 @@
 @media (max-width:620px){
   #infoBody .studio ul.studio-range,.studio-range{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+/* Jauktā vingrinājuma sastāvs. */
+.mix-editor{display:flex;flex-direction:column;gap:12px;min-width:0}
+.mix-editor>button{align-self:flex-start}
+#infoBody .studio ol.mix-parts,.studio ol.mix-parts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px}
+.mix-part{display:flex;flex-direction:column;gap:8px;min-width:0;padding:10px;border:1px solid var(--line-2);border-left:4px solid var(--go)}
+.mix-part-head{display:flex;gap:4px;align-items:center}
+.mix-part-head b{flex:1;min-width:0;overflow-wrap:anywhere}
+.mix-part-head button{min-width:44px;min-height:44px;padding:0}
+.mix-numbers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:end}

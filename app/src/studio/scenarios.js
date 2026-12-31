@@ -10,6 +10,10 @@ import { sheetById } from '../targets/catalog.js';
 import { BASE_TARGETS } from '../targets/codes.js';
 import { PER_TARGET, PRINTABLE, nextNumber, orderQuery } from '../targets/order.js';
 import { sheetHtml } from '../targets/sheet.js';
+import { MIX_ID } from '../drills/mix.js';
+import { partName } from '../drills/mixView.js';
+import { mixEditor, mixFacts } from './mix.js';
+import { startMix } from './start.js';
 
 // Nākamais numurs, ja visas lapas ietilpst 1–8, citādi no sākuma.
 const startFor = (rows) => { const n = nextNumber(); return n - 1 + rows.reduce((sum, r) => sum + r.n, 0) <= BASE_TARGETS.length ? n : 1; };
@@ -19,7 +23,7 @@ const CAT_KEYS = { training: 'sc.cat.training', lesson: 'sc.cat.lesson', competi
 const SOURCE_KEYS = { all: 'sc.src.all', own: 'sc.src.own', ready: 'sc.src.ready', imported: 'sc.src.imported' };
 const REPORT_KEYS = { summary: 'sc.report.summary', shots: 'sc.report.shots' };
 const DETECT_KEYS = { auto: 'sc.detect.auto', manual: 'sc.detect.manual' };
-const WHY_KEYS = { declared: 'sc.why.declared', unknown: 'sc.why.unknown', duel: 'sc.why.duel', positions: 'sc.why.positions' };
+const WHY_KEYS = { declared: 'sc.why.declared', unknown: 'sc.why.unknown', duel: 'sc.why.duel', positions: 'sc.why.positions', mix: 'mix.why.leader', parts: 'mix.why.parts' };
 const GAP_KEYS = { name: 'sc.gap.name', targets: 'sc.gap.targets', few: 'sc.gap.few', description: 'sc.gap.description' };
 const IMPORT_KEYS = { foreign: 'sc.imp.foreign', newer: 'sc.imp.newer', large: 'sc.imp.large', full: 'sc.imp.full', storage: 'sc.imp.storage' };
 
@@ -38,6 +42,7 @@ const tag = (key, params) => tx('span', key, { class: 'sc-tag' }, params);
 
 const names = (e) => t(`ex.${e.id}`, { n: e.shots });
 const exerciseName = (s) => {
+  if (store.isMix(s)) return `${t('ex.mix')}: ${s.mix.parts.map((p) => partName(p.exercise, p.shots)).join(' + ')}`;
   const e = EXERCISES.find((x) => x.id === s.exercise);
   if (!e) return s.exercise;
   return t(`ex.${e.id}`, { n: e.id === 'custom' ? s.shots : e.shots });
@@ -117,6 +122,7 @@ function library(redraw) {
   const create = h('section', { class: 'studio-panel' }, tx('h2', 'sc.new'),
     h('div', { class: 'sc-actions' },
       button('sc.fromBlank', () => edit(store.blank(), true, redraw), { class: 'go', 'data-key': 'sc-blank' }),
+      button('mix.new', () => edit(store.blankMix(), true, redraw), { class: 'go', 'data-key': 'sc-mix' }),
       button('sc.fromSolo', () => edit(store.fromSettings(loadSaved(), 'solo'), true, redraw), { 'data-key': 'sc-fromSolo' }),
       button('sc.fromLeader', () => edit(store.fromSettings(loadSaved(), 'leader'), true, redraw), { 'data-key': 'sc-fromLeader' })),
     tx('p', 'sc.fromOther', { class: 'note' }));
@@ -177,6 +183,7 @@ function preview(s) {
     block('sc.contents', h('dl', {},
       ...fact('sc.exercise', exerciseName(s)),
       ...(about && about !== s.description ? fact('sc.how', about) : []),
+      ...(store.isMix(s) ? mixFacts(s.mix).flatMap(([key, value]) => fact(key, value)) : []),
       ...fact('sc.distance', `${s.distance} m`),
       ...fact('sc.detection', t(DETECT_KEYS[s.detection])),
       ...(s.modes === 'solo' ? [] : fact('sc.positions', String(s.positions))),
@@ -189,7 +196,7 @@ function preview(s) {
       h('ul', { class: 'sc-tags sc-columns' }, ...columns.map((c) => tx('li', c, { class: 'sc-tag' })))));
 }
 
-function details(redraw) {
+function details(redraw, dialog) {
   const s = find(view.id);
   if (!s) { view.page = 'list'; return library(redraw); }
   const isReady = s.origin === 'ready';
@@ -197,7 +204,8 @@ function details(redraw) {
   return [
     button('sc.back', () => { view.page = 'list'; view.message = null; redraw(); }, { class: 'sc-back', 'data-key': 'sc-back' }),
     h('div', { class: 'sc-actions' },
-      isReady ? button('sc.ownCopy', copy, { class: 'go', 'data-key': 'sc-copy' }) : button('sc.edit', () => edit(s, false, redraw), { class: 'go', 'data-key': 'sc-edit' }),
+      store.isMix(s) && !dialog ? button('sc.start', () => startMix(s), { class: 'go', 'data-key': 'sc-start', disabled: store.obstacles(s, 'solo').length > 0 }) : null,
+      isReady ? button('sc.ownCopy', copy, { class: 'go', 'data-key': 'sc-copy' }) : button('sc.edit', () => edit(s, false, redraw), { class: store.isMix(s) ? false : 'go', 'data-key': 'sc-edit' }),
       isReady ? null : button('sc.duplicate', () => {
         const saved = store.put(store.copyOf(s, t('sc.copyName', { name: s.name })));
         if (saved) { view.id = saved.id; say('sc.duplicated'); } else say('sc.imp.storage', {}, true);
@@ -212,7 +220,8 @@ function details(redraw) {
         say('sc.deleted');
         redraw();
       }, { 'data-key': 'sc-delete' }),
-      h('span', { class: 'sc-soon' }, tx('button', 'sc.use', { type: 'button', disabled: true }), tx('span', 'common.wip', { class: 'wip' }))),
+      store.isMix(s) ? null : h('span', { class: 'sc-soon' }, tx('button', 'sc.use', { type: 'button', disabled: true }), tx('span', 'common.wip', { class: 'wip' }))),
+    store.isMix(s) && dialog ? tx('p', 'mix.fromPage', { class: 'note' }) : null,
     isReady ? tx('p', 'sc.readyHint', { class: 'note' }) : tx('p', 'sc.dates', { class: 'note' }, { a: new Date(s.created).toLocaleDateString(getLang()), b: new Date(s.updated).toLocaleDateString(getLang()), v: s.rev }),
     preview(s)
   ];
@@ -222,6 +231,8 @@ function editor(redraw) {
   const d = store.draft();
   if (!d) { view.page = 'list'; return library(redraw); }
   const s = d.scenario;
+  // Izvēloties jaukto, sāk ar gatavu paraugu.
+  if (store.isMix(s) && !s.mix.parts.length) s.mix = store.blankMix().mix;
   const shown = h('div', {});
   const saved = d.isNew ? null : store.get(s.id);
   const state = h('p', { class: 'note', 'aria-live': 'polite' });
@@ -270,14 +281,15 @@ function editor(redraw) {
     field('sc.name', input('name', { maxlength: store.LIMITS.name })),
     field('sc.description', input('description', { maxlength: store.LIMITS.text }, true)),
     field('sc.category', pick('category', store.CATEGORIES, (v) => t(CAT_KEYS[v]))),
-    field('sc.modes', pick('modes', store.MODES, (v) => t(MODE_KEYS[v]), false, true)),
-    field('sc.exercise', pick('exercise', [...new Set([...exercises.map((e) => e.id), s.exercise])], (id) => (id === 'custom' ? t('sc.custom') : exercises.some((e) => e.id === id) ? names(exercise(id)) : id), false, true)),
+    store.isMix(s) ? null : field('sc.modes', pick('modes', store.MODES, (v) => t(MODE_KEYS[v]), false, true)),
+    field('sc.exercise', pick('exercise', [...new Set([MIX_ID, ...exercises.map((e) => e.id), s.exercise])], (id) => (id === MIX_ID ? t('ex.mix') : id === 'custom' ? t('sc.custom') : exercises.some((e) => e.id === id) ? names(exercise(id)) : id), false, true)),
+    store.isMix(s) ? mixEditor(s.mix, keep) : null,
     s.exercise === 'custom' ? field('sc.shots', pick('shots', Array.from({ length: 100 }, (_, i) => i + 1), String, true)) : null,
     field('sc.distance', pick('distance', DISTANCES, (v) => `${v} m`, true)),
     field('sc.detection', pick('detection', store.DETECTION, (v) => t(DETECT_KEYS[v]))),
-    s.modes === 'solo' ? null : field('sc.positions', pick('positions', Array.from({ length: store.MAX_POSITIONS }, (_, i) => i + 1), String, true)),
-    tx('h3', 'sc.targets'), rows,
-    button('studio.add', () => { s.targets.push({ id: (PRINTABLE.find((p) => !s.targets.some((r) => r.id === p.id)) || PRINTABLE[0]).id, n: 1 }); keep(`sc-target${s.targets.length - 1}`); }, { 'data-key': 'sc-addTarget', disabled: s.targets.length >= PRINTABLE.length }),
+    store.isMix(s) || s.modes === 'solo' ? null : field('sc.positions', pick('positions', Array.from({ length: store.MAX_POSITIONS }, (_, i) => i + 1), String, true)),
+    ...(store.isMix(s) ? [] : [tx('h3', 'sc.targets'), rows]),
+    store.isMix(s) ? null : button('studio.add', () => { s.targets.push({ id: (PRINTABLE.find((p) => !s.targets.some((r) => r.id === p.id)) || PRINTABLE[0]).id, n: 1 }); keep(`sc-target${s.targets.length - 1}`); }, { 'data-key': 'sc-addTarget', disabled: s.targets.length >= PRINTABLE.length }),
     tx('h3', 'sc.controls'), controls,
     tx('h3', 'sc.admin'),
     field('sc.place', input('place', { maxlength: store.LIMITS.short })),
@@ -306,9 +318,9 @@ function editor(redraw) {
   ];
 }
 
-export function scenarioPanel({ redraw }) {
+export function scenarioPanel({ redraw, dialog = false }) {
   const pages = { list: library, view: details, edit: editor };
-  const nodes = pages[view.page](redraw);
+  const nodes = pages[view.page](redraw, dialog);
   const m = view.message;
   const note = m && tx('p', m.key, { class: m.bad ? 'sc-msg bad' : 'sc-msg', role: 'status' }, m.params);
   view.message = null;

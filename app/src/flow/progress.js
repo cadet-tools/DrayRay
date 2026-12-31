@@ -30,7 +30,9 @@ export function valueOf(r) {
 }
 
 // Punktus salīdzina tikai starp vienāda garuma sērijām.
-const keyOf = (r) => (measureOf(r.exercise) === 'points' ? `${r.exercise}|${r.shots.length}` : r.exercise);
+// Jauktos salīdzina tikai ar tā paša sastāva mēģinājumiem.
+export const mixKey = (r) => `mix|${r.scenarioId || r.mix.name}|${r.scenarioRev || 0}`;
+const keyOf = (r) => (r.mix ? mixKey(r) : measureOf(r.exercise) === 'points' ? `${r.exercise}|${r.shots.length}` : r.exercise);
 
 // own: paša sērijas, vecākās pirmās. chosen: filtrā izvēlēta vingrinājuma sērija; bez tās ņem pēdējo vingrinājumu,
 // kuram jau ir vismaz divas sērijas. Atdod { measure, series: [{ r, value }], best } vai null.

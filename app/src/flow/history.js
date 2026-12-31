@@ -15,7 +15,8 @@ import { exerciseName } from './home.js';
 import { courseTile } from '../course/basic.js';
 import { isDaily } from '../challenge/daily.js';
 import { valueText } from './valueText.js';
-import { curveOf, measureOf, weekStats } from './progress.js';
+import { curveOf, measureOf, mixKey, weekStats } from './progress.js';
+import { recordParts, sheetFor } from '../drills/mixView.js';
 import { printReport } from './report.js';
 import { compareView } from './rounds.js';
 import { hasTargets, targetTable } from './targetSplit.js';
@@ -29,17 +30,25 @@ const locale = () => (getLang() === 'lv' ? 'lv-LV' : 'en-GB');
 const when = (time) => new Date(time).toLocaleString(locale(), { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
 const day = (time) => new Date(time).toLocaleDateString(locale(), { day: '2-digit', month: '2-digit' });
 // all: šāvienu skaits sērijā, ja analīzei atstāti tikai viena mērķa šāvieni.
-const name = (r) => (exercise(r.exercise) ? exerciseName(exercise(r.exercise), r.all ?? r.shots.length) : r.exercise);
+const name = (r) => (r.mix ? r.mix.name : exercise(r.exercise) ? exerciseName(exercise(r.exercise), r.all ?? r.shots.length) : r.exercise);
 // Zonu lapas sērijām augstākais rezultāts un zīmējums nāk no lapas, ne no gredzeniem.
 // „Atmiņa” līdz 0.77.0 bija uz gredzeniem: ja šāvienam ir vairāk punktu, nekā lapa dod, sēriju rāda uz gredzeniem.
 const sheetOf = (r) => { const id = drill(r.exercise)?.sheet, sheet = id ? sheetById(id) : null; return sheet && !r.shots.some((s) => s.score > zoneMax(sheet)) ? sheet : null; };
-const max = (r) => r.shots.length * (sheetOf(r) ? zoneMax(sheetOf(r)) : TARGET_CONFIG.rings);
+// Jauktajam griesti ir daļu summa; ar izvēlētu mērķi (only) tikai tā daļām.
+const max = (r) => (r.mix ? r.mix.parts.reduce((n, p) => n + (!r.only || p.target === r.only ? p.max : 0), 0) : r.shots.length * (sheetOf(r) ? zoneMax(sheetOf(r)) : TARGET_CONFIG.rings));
 const points = (r) => `${r.total} / ${max(r)}`;
-const percent = (r) => (r.total / max(r)) * 100;
+const percent = (r) => (r.total / (max(r) || 1)) * 100;
 const average = (list) => (list.length ? list.reduce((s, x) => s + x, 0) / list.length : 0);
-const exKey = (r) => `${r.exercise}|${r.shots.length}`;
+const exKey = (r) => (r.mix ? mixKey(r) : `${r.exercise}|${r.shots.length}`);
 const person = (r) => r.name || t('hist.participant', { n: r.participant });
 const lesson = (r) => !!(r.name || r.groupName);
+
+// Jauktais: katrai daļai savs mērķis ar tās trāpījumiem un punktiem.
+const mixTargets = (r) => h('div', { class: 'hist-mix' }, ...recordParts(r).map((p) => {
+  const svg = targetSvg(TARGET_CONFIG, p.name, sheetFor(drill(p.ex))).zoomable();
+  svg.setShots(p.list, { traces: true, connect: true });
+  return h('figure', {}, svg, h('figcaption', {}, h('b', {}, p.name), ` ${p.list.reduce((n, s) => n + s.score, 0)} / ${p.max}`));
+}));
 
 const title = (r) => [name(r), isDaily(r) ? t('home.daily') : '', r.groupName, r.group ? person(r) : '', r.distance ? `${r.distance} m` : ''].filter(Boolean).join(' · ');
 
@@ -80,8 +89,9 @@ function openViewer(list, start, all) {
     heading.replaceChildren(h('span', { class: 'hist-when' }, when(r.time)), h('span', { class: 'hist-name' }, title(r)), h('b', {}, points(r)));
     const table = h('table', { class: 'result-table' }, h('thead', {}, h('tr', {}, ...['score.shot', ...(many ? ['hist.target'] : []), 'score.points', 'score.time'].map((k) => h('th', { scope: 'col' }, t(k))))), h('tbody', {}, ...rows));
     const split = many ? targetTable(r.shots) : r.byTarget ? null : h('p', { class: 'hint hist-no-split' }, t('hist.noSplit'));
-    const aimed = aimedShots(drill(r.exercise), r.shots);
-    body.replaceChildren(...[svg, table, split, aimed && analysisButton(aimed.shots, { remember: !r.group, aimed: aimed.aimed })].filter(Boolean));
+    const aimed = r.mix ? null : aimedShots(drill(r.exercise), r.shots);
+    replay.hidden = !!r.mix;
+    body.replaceChildren(...[r.mix ? mixTargets(r) : svg, table, split, aimed && analysisButton(aimed.shots, { remember: !r.group, aimed: aimed.aimed })].filter(Boolean));
     // Kopā sāktās sērijas (duelis, maiņa): katram dalībniekam viena, jaunākā.
     const set = new Map();
     for (const x of all) if (r.set && x.set === r.set) set.set(x.participant, x);
@@ -165,7 +175,7 @@ function analysis(list) {
 
   const recent = list.slice(-30);
   const charts = [lineChart(t('hist.chartScore'), recent.map((r) => ({ value: percent(r), label: day(r.time), title: `${when(r.time)} · ${name(r)} · ${points(r)}` })), { max: 100, best: best - (list.length - recent.length) })];
-  const spread = list.filter((r) => r.shots.filter((s) => s.score).length >= 2)
+  const spread = list.filter((r) => !r.mix && r.shots.filter((s) => s.score).length >= 2)
     .map((r) => ({ r, mm: groupStats(r.shots, TARGET_CONFIG.calibrationWidthCm).mm })).slice(-30);
   if (spread.length > 1) charts.push(lineChart(t('hist.chartSpread'), spread.map((x) => ({ value: x.mm, label: day(x.r.time), title: `${when(x.r.time)} · ${num(x.mm, 0)} mm` }))));
 
@@ -173,7 +183,7 @@ function analysis(list) {
   const days = Array.from({ length: 14 }, (_, i) => new Date(today.getFullYear(), today.getMonth(), today.getDate() - 13 + i));
   charts.push(barChart(t('hist.chartDays'), days.map((d) => ({ label: day(d), value: list.filter((r) => new Date(r.time).toDateString() === d.toDateString()).length })), { every: 3 }));
   charts.push(barChart(t('hist.chartHours'), ['hist.night', 'hist.morning', 'hist.day', 'hist.evening'].map((k, i) => ({ label: t(k), value: list.filter((r) => Math.floor(new Date(r.time).getHours() / 6) === i).length }))));
-  charts.push(barChart(t('hist.chartPoints'), Array.from({ length: TARGET_CONFIG.rings + 1 }, (_, p) => ({ label: String(p), value: list.filter((r) => !sheetOf(r)).flatMap((r) => r.shots).filter((s) => s.score === p).length }))));
+  charts.push(barChart(t('hist.chartPoints'), Array.from({ length: TARGET_CONFIG.rings + 1 }, (_, p) => ({ label: String(p), value: list.filter((r) => !r.mix && !sheetOf(r)).flatMap((r) => r.shots).filter((s) => s.score === p).length }))));
   return [tiles, ...charts];
 }
 
@@ -262,7 +272,7 @@ function report(list, instructor, filters) {
       ...(instructor ? [[t('rep.people'), String(rows.length)]] : []),
       [t('hist.avg'), `${num(average(list.map(percent)), 0)} %`], [t('hist.tileHits'), `${num((shots.filter((s) => s.score).length / shots.length) * 100, 0)} %`]],
     people: instructor ? { head: PEOPLE_HEAD.map((k) => t(k)), rows: rows.map((x) => x.cells) } : null,
-    best: instructor ? rows.map(({ own, cells }) => figure(best(own), cells[0])) : records(list).map((r) => figure(r, name(r))),
+    best: instructor ? rows.map(({ own, cells }) => figure(best(own), cells[0])) : records(list).flatMap((r) => (r.mix ? recordParts(r).map((p) => ({ name: `${name(r)}: ${p.name}`, shots: p.list, sheet: sheetFor(drill(p.ex)), lines: [`${p.list.reduce((n, s) => n + s.score, 0)} / ${p.max}`, when(r.time)] })) : figure(r, name(r)))),
     series: { head: ['hist.csvTime', ...(instructor ? ['hist.person'] : []), 'hist.exercise', 'score.points', 'score.time'].map((k) => t(k)),
       rows: list.map((r) => [when(r.time), ...(instructor ? [[person(r), r.groupName].filter(Boolean).join(' · ')] : []),
         [name(r), r.distance ? `${r.distance} m` : ''].filter(Boolean).join(' · '), points(r), `${num(r.shots.reduce((s, x) => s + (x.time || 0), 0), 2)} s`]) },
@@ -302,7 +312,7 @@ export function historyView(instructor = false) {
       // Ar izvēlētu mērķi kopsavilkumā skaita tikai tā šāvienus; sērijas sarakstā paliek pilnas.
       const counted = !filter.target ? list : list.map((r) => {
         const own = r.shots.filter((s) => String(s.target) === filter.target);
-        return { ...r, all: r.shots.length, shots: own, total: own.reduce((sum, s) => sum + s.score, 0) };
+        return { ...r, all: r.shots.length, only: Number(filter.target), shots: own, total: own.reduce((sum, s) => sum + s.score, 0) };
       });
       const numbers = [...new Set(scope.flatMap((r) => r.shots.map((s) => s.target).filter(Boolean)))].sort((a, b) => a - b);
       if (numbers.length) filters.push(select('target', 'hist.target', numbers.map((n) => [String(n), String(n)])));

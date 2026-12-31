@@ -6,6 +6,7 @@ import { POSITIONS } from '../control/scope.js';
 import { MAX_POSITIONS } from '../config.js';
 import { DISTANCES, EXERCISES, exercise } from '../exercises.js';
 import { drill } from '../drills/catalog.js';
+import { MIX_ID, PARTS, cleanMix, windowsOf } from '../drills/mix.js';
 import { PER_TARGET, PRINTABLE } from '../targets/order.js';
 
 export const FORMAT = 'dryray-scenario';
@@ -31,11 +32,21 @@ const date = (v, other) => (typeof v === 'string' && !Number.isNaN(Date.parse(v)
 export const newId = () => `s-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
 
 export const blank = () => clean({ exercise: 'p10', targets: [{ id: 'rings', n: 1 }] });
+// Jauktais vingrinājums: gredzeni un figūras kā sākums, ko maina redaktorā.
+export const blankMix = () => clean({ exercise: MIX_ID, mix: { parts: [{ exercise: 'custom', shots: 5 }, { exercise: 'find' }] } });
+export const isMix = (s) => s.exercise === MIX_ID;
+
+// Jauktajam lapas izriet no daļām, un pagaidām to šauj viens cilvēks individuālajā vidē.
+function mixed(s, raw) {
+  const mix = cleanMix(raw), counts = new Map();
+  windowsOf(mix).sheets.forEach(([id]) => counts.set(id, (counts.get(id) || 0) + 1));
+  return { ...s, mix, modes: 'solo', positions: 1, targets: [...counts].map(([id, n]) => ({ id, n })) };
+}
 
 // Bojātus laukus aizstāj ar noklusējumu. Nezināmu vingrinājumu patur (citas versijas fails), to parāda savietojamība.
 export function clean(raw) {
   const s = obj(raw), now = new Date().toISOString();
-  return {
+  const out = {
     id: typeof s.id === 'string' && /^s-[a-z0-9-]{3,60}$/.test(s.id) ? s.id : newId(),
     rev: int(s.rev, 1, 1e6, 1),
     created: date(s.created, now),
@@ -59,11 +70,13 @@ export function clean(raw) {
     report: one(s.report, REPORTS),
     notes: text(s.notes, LIMITS.text)
   };
+  return isMix(out) ? mixed(out, s.mix) : out;
 }
 
 // Kāpēc scenāriju nevar lietot režīmā ('solo' | 'leader'). Tukšs saraksts: var.
 export function obstacles(s, mode) {
   const out = [];
+  if (isMix(s)) return mode === 'leader' ? ['mix'] : s.mix.parts.length < PARTS.min ? ['parts'] : [];
   if (s.modes !== 'both' && s.modes !== mode) out.push('declared');
   if (!EXERCISES.some((e) => e.id === s.exercise && !e.wip)) out.push('unknown');
   // Nodarbībā duelē tie, kas ir pozīcijās (drills/run.js minPlayers).
@@ -74,6 +87,7 @@ export function obstacles(s, mode) {
 
 // Cik mērķu lapu vajag vienlaikus: katrā pozīcijā tik, cik prasa vingrinājums. Individuālā duelī katram sava.
 export function sheetsNeeded(s) {
+  if (isMix(s)) return windowsOf(s.mix).sheets.length;
   const d = drill(s.exercise);
   return Math.max(s.modes === 'solo' ? 1 : s.positions, d?.duel ? 2 : 1) * (d?.targets.count || 1);
 }

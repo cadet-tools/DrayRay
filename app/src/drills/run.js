@@ -14,6 +14,8 @@ const IDLE_ROUNDS = 3;             // izslēgšanā tik kārtas bez neviena šā
 // Loga „Pārtraukt” (stopEarly) kopš 0.53.0 sēriju tikai aptur; vingrinājumam to vajag uzreiz pabeigt.
 const end = (s) => { s.stopEarly(); if (s.halted) s.finishHalted(); };
 // Vairāku kameru logam (0.56.0) gatavību pasaka pats logs.
+// Pirms signāla jāiegaumē iekrāsotās figūras („Atmiņa”, arī kā jauktā vingrinājuma daļa).
+const remembers = (d) => d.rule === 'atmina' || !!d.memory;
 const ready = (s) => s.targetsFound ?? (s.H && s.camera.ready && !s.targetProblem);
 
 export class DrillRun {
@@ -40,8 +42,8 @@ export class DrillRun {
   _set(phase, note = null) { this.phase = phase; this.note = note; this.onChange(); }
   _later(ms, fn) { const token = this._token; setTimeout(() => { if (token === this._token) fn(); }, ms); }
 
-  // Visi vingrinājuma logi redz mērķi un kamera strādā.
-  get isReady() { return this.players.length >= (this.lesson ? this.minPlayers : 1) && this.players.every((p) => p.shooters.every((s) => ready(s) && !this.missingTargets(s))); }
+  // Visi vingrinājuma logi redz mērķi un kamera strādā. Jauktajā arī jāzina, ka katrā logā ir tā daļas lapa.
+  get isReady() { return this.players.length >= (this.lesson ? this.minPlayers : 1) && this.players.every((p) => p.shooters.every((s) => ready(s) && !this.missingTargets(s) && (!this.drill.parts || s.sheetKnown))); }
   missingTargets(s) { return this.lesson && this.targets > 1 && s.extras.length + 1 < this.targets; }
 
   start() {
@@ -113,9 +115,9 @@ export class DrillRun {
     this._open();
     if (this.drill.start === 'uzreiz') { this.audio.countBeep(true); this._signal(false); return; }
     this.playing.forEach((s) => { s.countLabel = null; s.render(); });
-    this._set('wait', { key: this.drill.rule === 'atmina' ? 'drill.remember' : 'drill.wait' });
+    this._set('wait', { key: remembers(this.drill) ? 'drill.remember' : 'drill.wait' });
     this.audio.say?.('ready');
-    const [from, to] = this.drill.rule === 'atmina' ? MEMORY_DELAY : DELAY;
+    const [from, to] = remembers(this.drill) ? MEMORY_DELAY : DELAY;
     this._later(from + this.random() * (to - from), () => this._signal(true));
   }
 
@@ -155,7 +157,9 @@ export class DrillRun {
       const own = this.lesson && this.targets > 1 ? [s.targetIndex, ...s.extras.map((e) => e.index)].sort((a, b) => a - b) : null;
       for (const x of s.shots) {
         at += x.time || 0;
-        list.push({ ...(this.drill.sheet ? zoneInfo(sheetById(this.drill.sheet), x.u, x.v) : {}), u: x.u, v: x.v, score: x.score, trace: x.trace, target: own ? own.indexOf((x.target || s.targetIndex + 1) - 1) + 1 : s.targetIndex + 1, mark: x.target || s.targetIndex + 1, t: at - (this.delay || 0) });
+        // Jauktajā vingrinājumā katram logam sava lapa; mērķi numurē pēc logiem.
+        const sheet = this.drill.parts ? s.sheet : this.drill.sheet && sheetById(this.drill.sheet);
+        list.push({ ...(sheet ? zoneInfo(sheet, x.u, x.v) : {}), u: x.u, v: x.v, score: x.score, trace: x.trace, target: this.drill.parts ? p.shooters.indexOf(s) + 1 : own ? own.indexOf((x.target || s.targetIndex + 1) - 1) + 1 : s.targetIndex + 1, mark: x.target || s.targetIndex + 1, t: at - (this.delay || 0) });
       }
     }
     return list.sort((a, b) => a.t - b.t);
@@ -169,24 +173,36 @@ export class DrillRun {
       return;
     }
     if (this.phase !== 'go') return;
-    const ctx = { ...this.plan, aspect, widthCm: this.session.settings.calibrationWidthCm };
+    const now = (performance.now() - this.signalAt) / 1000;
+    const ctx = { ...this.plan, now, aspect, widthCm: this.session.settings.calibrationWidthCm };
     let changed = false;
     for (const i of this.alive) {
       if (this.forfeit.has(i)) continue;
       const p = this.players[i];
       const shots = this._shotsOf(p);
-      if (p.result && shots.length === p.shots.length) continue;
+      // Jauktajā daļa var beigties arī bez šāviena: ar savu laika limitu.
+      const expired = p.result?.parts?.some((x) => x.state === 'now' && now >= x.until);
+      if (p.result && shots.length === p.shots.length && !expired) continue;
+      const before = p.result?.active;
       p.shots = shots;
       p.result = result(this.drill, shots, ctx);
+      if (this.drill.parts) this._closeParts(p, before);
       if (finished(this.drill, p.result)) p.shooters.forEach((s) => end(s));
       changed = true;
     }
     const playing = this.alive.filter((i) => !this.forfeit.has(i)).map((i) => this.players[i]);
-    const late = this.drill.timeLimit !== null && (performance.now() - this.signalAt) / 1000 > this.drill.timeLimit;
+    const late = this.drill.timeLimit !== null && now > this.drill.timeLimit;
     const all = playing.every((p) => p.result && finished(this.drill, p.result));
     const first = firstWins(this.drill) && playing.some((p) => p.result?.done);
     if (late || all || first) this._endRound(ctx);
     else if (changed) this.onChange();
+  }
+
+  // Jauktais: logu, kura visas daļas beigušās, aptur; pēc kārtas nākamo daļu piesaka ar signālu.
+  _closeParts(p, before) {
+    const { parts, active } = p.result;
+    p.shooters.forEach((s, w) => { if (this.drill.parts.every((x, i) => x.window !== w || parts[i].end !== null)) end(s); });
+    if (before >= 0 && active >= 0 && active !== before) this.audio.countBeep(true);
   }
 
   // Pirmais priekšlaicīgais šāviens sāk kārtu no jauna; atkārtotu neieskaita un kārtu šis dalībnieks zaudē.

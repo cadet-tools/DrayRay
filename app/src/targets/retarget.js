@@ -13,6 +13,7 @@ import { confirmAction, toast } from '../ui.js';
 import { currentLesson } from '../flow/lesson.js';
 import { BASE_TARGETS } from './codes.js';
 import { sheetAt, MIN_MATCH, wrongSheet } from './sheetCheck.js';
+import { wantedFor } from './fits.js';
 import { sheetNames } from './sheetWatch.js';
 
 const TICK_MS = 200;
@@ -141,8 +142,9 @@ export function watchLost({ getSession, busy }) {
     const session = getSession(), now = performance.now();
     if (asking) watchQuestion(now);
     if (!session || document.hidden) return;
-    const { sheets: wanted, blockedBy } = session.setup, lesson = !!blockedBy && !!currentLesson();
+    const { blockedBy } = session.setup, lesson = !!blockedBy && !!currentLesson();
     for (const s of session.shooters) {
+      const wanted = wantedFor(session.setup, s);
       if (s.mode !== 'auto' || !s.camera.ready) continue;
       const st = stateOf(s);
       look(s, st, now);

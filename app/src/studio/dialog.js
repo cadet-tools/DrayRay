@@ -10,7 +10,7 @@ export function openStudio({ window: participant = 0 } = {}) {
   const title = h('h2', {});
   put(title, 'nav.studio');
   const dlg = h('dialog', { class: 'studio-dlg', 'aria-label': 'DRYRAY Studio' },
-    h('div', { class: 'studio-dlg-bar' }, title, close), h('div', { class: 'studio-dlg-body' }, ...studioView({ participant })));
+    h('div', { class: 'studio-dlg-bar' }, title, close), h('div', { class: 'studio-dlg-body' }, ...studioView({ participant, dialog: true })));
   close.addEventListener('click', () => dlg.close());
   dlg.addEventListener('close', () => dlg.remove());
   // Pilnekrānā logs jāliek pilnekrāna elementā, citādi to neredz.
