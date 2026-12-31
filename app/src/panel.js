@@ -4,6 +4,7 @@ import { el, markChoice, onChoice } from './dom.js';
 import { setStatus, toast } from './ui.js';
 import { put } from './i18n.js';
 import { audio } from './audio.js';
+import { initVoice } from './voice.js';
 import { bindShotInput, clearShotError } from './menu.js';
 
 const TABS = ['series', 'camera', 'sound', 'advanced'];
@@ -164,6 +165,7 @@ export class SettingsPanel {
       this._setRange('volume', 'volV', this.saved.ui.volume);
       audio.setVolume(this.saved.ui.volume / 100);
     }
+    initVoice({ saved: this.saved.ui, save: (key, value) => this._saveUi(key, value), click: () => audio.click(), say: (command) => audio.say(command) });
     this._bindRange('volume', 'volV', (v) => { audio.setVolume(v / 100); this._saveUi('volume', v); });
   }
 

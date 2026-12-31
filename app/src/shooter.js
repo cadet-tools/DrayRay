@@ -72,7 +72,7 @@ const STATE = {
 };
 
 export class Shooter {
-  constructor({ index, name, camera, target, settings, audio, onFinish, onState, onRetryCamera, onCorrect, neighbours }) {
+  constructor({ index, name, camera, target, settings, audio, onFinish, onCommand, onState, onRetryCamera, onCorrect, neighbours }) {
     this.index = index;
     this.name = name;              // dalībnieka vārds vai ''
     this.camera = camera;
@@ -82,6 +82,7 @@ export class Shooter {
     this.settings = this._settingsFor(() => this.camera?.profile); // kopīgie iestatījumi ar savas kameras veidu un savu lāzeru
     this.audio = audio;
     this.onFinish = onFinish;
+    this.onCommand = onCommand;
     this.onCorrect = onCorrect;
     this.removed = [];                  // vadītāja neieskaitītie šāvieni (B06)
     this.onState = onState;              // sesija atjauno kopējo statusu
@@ -332,6 +333,7 @@ export class Shooter {
     this.pauseBtn.addEventListener('click', () => {
       this.audio.click();
       if (this.isPaused) this.resume(); else this.pause();
+      this.onCommand?.(this.isPaused ? 'pause' : 'resume');
     });
     this.camRetryBtn.addEventListener('click', () => {
       this.audio.click();
@@ -1479,6 +1481,7 @@ export class Shooter {
     this.audio.click();
     if (this.state === STATE.LIVE || this.state === STATE.COUNTDOWN) {
       this.stopEarly();
+      this.onCommand?.('stop');
     } else {
       this.startSolo();
     }

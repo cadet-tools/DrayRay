@@ -53,6 +53,7 @@ Jāņa lēmums L22: plānu turpina daļās, kas nav atkarīgas no neatrisinātie
 | 06-02, 06-03 kameras un trases | 06-02 gaida aprobāciju; trases (06-03) balstās uz to pašu vairāku ierīču darbu |
 | 07-01, 07-12 Studio | savietojamība ar vadītāja nodarbību izlabota 0.75.0; scenārija atvēršana sagatavošanā (ST10) maina sagatavošanas skatu, ko Jānis tagad aprobē, tāpēc pēc aprobācijas ([Studio](uzdevumi/07_studio.md)) |
 | **08-01, 08-02 izaicinājums un pamatkurss** | **jā; uzbūvēts 0.76.0**. Jānim jāapstiprina nodarbību teksti ([posms](uzdevumi/08_izaicinajumi_kurss.md)) |
+| **K-10 balss komandas** | **jā: lēmums L5 ir pieņemts, uztveršanu neskar; uzbūvēts 0.78.0**, nav testa vidē ([apraksts](DRYRAY_FUNKCIJAS.md#balss-komandas)) |
 | **09-03 rezultātu tabula PDF un CSV** | **jā: tikai lasa saglabātās sērijas; uzbūvēts 0.77.0** ([posms](uzdevumi/09_vaditajs.md)). CSV bija jau kopš 0.24.1 |
 
 ## Piezīmes par paveikto

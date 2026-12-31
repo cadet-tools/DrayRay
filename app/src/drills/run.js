@@ -67,6 +67,7 @@ export class DrillRun {
 
   // „Apturēt”: kārtas un iznākumu neieskaita.
   stop() {
+    if (this.running) this.audio.say?.('stop');
     this._halt();
     this._resetMatch();
     this._set('ready');
@@ -112,6 +113,7 @@ export class DrillRun {
     if (this.drill.start === 'uzreiz') { this.audio.countBeep(true); this._signal(false); return; }
     this.playing.forEach((s) => { s.countLabel = null; s.render(); });
     this._set('wait', { key: 'drill.wait' });
+    this.audio.say?.('ready');
     this._later(DELAY[0] + this.random() * (DELAY[1] - DELAY[0]), () => this._signal(true));
   }
 
@@ -245,6 +247,7 @@ export class DrillRun {
   }
 
   _finish(extra) {
+    this.audio.say?.('done');
     this.summary = { drill: this.drill, plan: this.plan, rounds: this.rounds, players: this.players, ...extra };
     this._set('done');
     this.onDone(this.summary);

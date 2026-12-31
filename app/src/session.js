@@ -397,6 +397,8 @@ export class Session {
         settings: this.settings, // koplietots objekts globālajai sinhronizācijai
         audio,
         onFinish: (sh) => this._onShooterFinish(sh),
+        // Viena loga pogu izsauc balsī tikai, ja šauj viens: pārējiem dalībniekiem tā nav komanda.
+        onCommand: (command) => { if (this.shooters.length === 1) audio.say(command); },
         onCorrect: (sh, before) => this.setup.onCorrect?.(sh, before),
         onState: () => this.refreshStatus(),
         onRetryCamera: (cam) => this.retryCamera(cam),
@@ -486,7 +488,10 @@ export class Session {
     const anyActive = this.shooters.some((s) => s.isActive);
     if (!anyActive && !this.stopAnnounced) {
       this.stopAnnounced = true;
-      setTimeout(() => audio.stopAll(), 600);
+      setTimeout(() => {
+        audio.stopAll();
+        setTimeout(() => { if (!this._closed && !this.shooters.some((s) => s.isActive)) audio.say('done'); }, 1100); // pēc signāla
+      }, 600);
     }
   }
 
@@ -636,8 +641,8 @@ export class Session {
   // Aptur visus, kas šauj; ja visi jau pauzē, turpina.
   togglePauseAll() {
     const live = this.shooters.filter((s) => s.isLive);
-    if (live.length) live.forEach((s) => s.pause());
-    else this.shooters.filter((s) => s.isPaused).forEach((s) => s.resume());
+    if (live.length) { live.forEach((s) => s.pause()); audio.say('pause'); }
+    else { this.shooters.filter((s) => s.isPaused).forEach((s) => s.resume()); if (this.shooters.some((s) => s.isLive)) audio.say('resume'); }
   }
 
   // Neredzamā cilnē pārlūks aptur kadru apstrādi, un šāvieni pazustu nemanot.
@@ -659,6 +664,7 @@ export class Session {
     // Pirmais spiediens aptur visus, otrs pabeidz jau apturētos.
     const running = this.shooters.filter((s) => s.isCountdown || (s.isActive && !s.halted));
     (running.length ? running : this.shooters.filter((s) => s.halted)).forEach((s) => s.stopEarly());
+    if (running.length) audio.say('stop');
     if (running.some((s) => s.halted)) toast('toast.stopped', 'warn');
   }
 

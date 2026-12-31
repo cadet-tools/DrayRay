@@ -110,6 +110,8 @@ export function cleanSaved(raw) {
     ui: compact({
       volume: num(u.volume, 0, 100),
       muted: typeof u.muted === 'boolean' ? u.muted : undefined,
+      voice: typeof u.voice === 'boolean' ? u.voice : undefined,
+      voiceName: typeof u.voiceName === 'string' ? u.voiceName.slice(0, 200) : undefined,
       guides: typeof u.guides === 'boolean' ? u.guides : undefined,
       around: typeof u.around === 'boolean' ? u.around : undefined,
       masks: typeof u.masks === 'boolean' ? u.masks : undefined,

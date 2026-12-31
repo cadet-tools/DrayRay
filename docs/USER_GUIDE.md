@@ -168,7 +168,7 @@ The **Settings** button at the top of the training screen:
 - **Series:** number of shots, code guides, **Capture around the target** and the training view (**Camera / Graphic**).
 - **Capture around the target (Capture / Do not capture):** when on, misses around the sheet are recorded too (0 points) and you see everything the camera sees. The same switch is on the training start screen. Movement or flickering light in the room can cause false shots. With several targets in one camera, the area between them is split in the middle; a "?" next to a shot means it landed near that border.
 - **Camera:** camera choice, auto calibration and exposure. Run auto calibration after placing the camera; do not use the laser or stand in front of the target while it runs.
-- **Sound:** volume.
+- **Sound:** volume and **voice commands** (off at first; also on the **Settings** page). The app says “Stand by”, “Stop! Cease fire!”, “Pause”, “Continue” and “Shooting finished”; the start is always given by the beep. It uses a voice installed on the device. If there is none in your language, only the beeps are heard; you can choose another voice, including an online one, and hear it with **Listen**.
 - **Advanced:** detection thresholds. Change them only if shots are missed or false shots appear.
 
 Choices are saved in this browser. **Restore camera defaults** undoes the camera and advanced changes.

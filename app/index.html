@@ -312,6 +312,7 @@
     <section><h2 data-i18n="set.sound"></h2>
       <button type="button" data-mute><svg class="ic" aria-hidden="true"><use href="#ic-sound"/></svg><span class="mute-label"></span></button>
       <p class="hint" data-i18n="menu.volumeHint"></p></section>
+    <section class="voice-set" data-voice><h2 data-i18n="voice.title"></h2></section>
     <section><h2 data-i18n="menu.screen"></h2>
       <button type="button" id="pageFullBtn"><svg class="ic" aria-hidden="true"><use href="#ic-full"/></svg><span data-i18n="menu.fullscreen"></span></button></section>
     <section><h2 data-i18n="menu.data"></h2>
@@ -677,6 +678,7 @@
           <div class="field-top"><label for="volume" data-i18n="set.volume"></label><output for="volume"><span id="volV">90</span>%</output></div>
           <input type="range" id="volume" min="0" max="100" value="90" step="1">
         </div>
+        <div class="field voice-set" data-voice><b data-i18n="voice.title"></b></div>
       </section>
 
       <section role="tabpanel" id="set-advanced" aria-labelledby="tab-advanced">

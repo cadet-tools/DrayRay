@@ -1,5 +1,6 @@
 // Skaņas dzinējs. Visas skaņas tiek sintezētas ar Web Audio API —
-// bez ārējiem failiem un bez runas; tikai pīkstieni un signāli.
+// bez ārējiem failiem. Balss komandas pēc izvēles pievieno voice.js.
+import { quiet, speak } from './voice.js';
 
 export class AudioEngine {
   constructor() {
@@ -23,6 +24,7 @@ export class AudioEngine {
 
   setMuted(muted) {
     this.muted = muted;
+    if (muted) quiet();
     if (this.master) this.master.gain.value = muted ? 0 : this.volume;
   }
 
@@ -92,8 +94,12 @@ export class AudioEngine {
     this._tone({ freq: 160, type: 'square', dur: 0.06, gain: 0.2 });
   }
 
+  // Balss komanda (ready, stop, pause, resume, done), ja lietotājs tās ieslēdzis.
+  say(command) { if (!this.muted) speak(command, this.volume); }
+
   countBeep(isFinal = false) {
     this.resume();
+    if (isFinal) quiet(); // starta signālu balss neaizsedz
     if (isFinal) {
       this._tone({ freq: 880, type: 'square', dur: 0.45, gain: 0.35 });
     } else {
@@ -107,6 +113,7 @@ export class AudioEngine {
     this.resume();
     return new Promise((resolve) => {
       let n = from;
+      if (from > 0) this.say('ready');
       const step = () => {
         if (isCancelled && isCancelled()) { resolve(); return; }
         if (n > 0) {
