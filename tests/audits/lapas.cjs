@@ -175,9 +175,17 @@ const G = {
     await p.evaluate(() => { window.__sim.lamp = null; });
     await p.waitForTimeout(3500);
     const press = (mx, my) => p.evaluate(([x, y]) => window.__sim.shot(1, x, y, 200), [mx, my]);
+    const counts = () => p.evaluate(() => { // cipari, ko starts parāda dalībnieka logā
+      window.__phases = [];
+      clearInterval(window.__phaseTimer);
+      window.__phaseTimer = setInterval(() => { const x = document.querySelector('.phase').textContent; if (window.__phases.at(-1) !== x) window.__phases.push(x); }, 50);
+    });
+    await counts();
     await press(62, 150);
     await phase('Šauj');
     ok('šāviens pa „SĀKT” sāk sēriju', true);
+    const bySheet = (await p.evaluate(() => window.__phases)).join('|');
+    ok('pirms sērijas ir starta atskaite', /Atskaite/.test(bySheet), bySheet);
     await p.waitForTimeout(200);
     ok('sērijas laikā poga ir sarkana (apturēt)', await has(RED) > 200 && await has(GREEN) < 50, [await has(RED), await has(GREEN)]);
     await p.screenshot({ path: `${__dirname}/shots/vadibas-lodzins.png` });
@@ -246,6 +254,38 @@ const G = {
     ok('divas lapas: rāda savu un nosauc otru', both.join('|') === 'Lapa 2 · Dalībnieks 2|Arī: Universālā · Visi', both);
     await r.screenshot({ path: `${__dirname}/shots/vadibas-divas.png` });
     noErrors(r);
+
+    // Vingrinājums: starts no lapas un ar pogu ir viens un tas pats, ar atskaiti.
+    const c = await L.ctx(b, { width: 1366, height: 768 });
+    await c.addInitScript(() => localStorage.setItem('dryray_settings_v1', JSON.stringify({ role: 'solo', setup: {} })));
+    const d = await c.newPage();
+    d.errs = [];
+    d.on('pageerror', (e) => d.errs.push(e.message));
+    await d.goto(url('#/vingrinajumi')); await d.waitForSelector('#intro', { state: 'detached' });
+    await d.waitForFunction(() => window.cv && window.cv.Mat, null, { timeout: 40000 });
+    await d.evaluate(([x, y]) => window.__sim.load([x, y], [{ x: 60, y: 80, w: 380 }, { x: 600, y: 80, w: 380 }]), [L.sheets[0], control]);
+    await d.click('#exList [data-ex=grouping]'); await d.click('#safetyOk');
+    await d.waitForFunction(() => document.querySelector('#drillStart') && !document.querySelector('#drillStart').disabled, null, { timeout: 30000 });
+    await d.waitForSelector('.control-inset:not(.hidden)', { timeout: 20000 });
+    await d.evaluate(() => {
+      window.__steps = [];
+      new MutationObserver(() => { const x = document.querySelector('.drill-message').dataset.phase; if (window.__steps.at(-1) !== x) window.__steps.push(x); }).observe(document.querySelector('.drill-message'), { attributes: true });
+    });
+    const steps = async (act) => {
+      await d.waitForTimeout(3000);
+      await d.evaluate(() => { window.__steps.length = 0; });
+      const from = Date.now();
+      await act();
+      await d.waitForFunction(() => window.__steps.includes('go'), null, { timeout: 15000 });
+      const out = await d.evaluate(() => window.__steps.join('>')), ms = Date.now() - from;
+      await d.click('#drillStop');
+      return { out, ms };
+    };
+    const byButton = await steps(() => d.click('#drillStart'));
+    const bySheetDrill = await steps(() => d.evaluate(() => { window.__sim.shot(1, 62, 150, 200); }));
+    ok('vingrinājumu ar pogu sāk ar atskaiti', byButton.out === 'count>go' && byButton.ms > 2800, byButton);
+    ok('vingrinājumu no vadības lapas sāk ar to pašu atskaiti', bySheetDrill.out === byButton.out && bySheetDrill.ms > 2800, bySheetDrill);
+    noErrors(d);
   }
 };
 
