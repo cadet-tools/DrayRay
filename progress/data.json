@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T05:46:32Z",
+ "updated": "2026-12-31T09:05:00Z",
  "versions": {
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
@@ -7510,7 +7510,8 @@
     "31.12.: precizēts: „roka nospiež pogas”",
     "31.12.: atkārtots imitācijā (0.81.1): viens pirksts, kas gaišāks par pelēko pogu, to nospiež apmēram pusē mēģinājumu (52 no 108); visa roka vai četri pirksti imitācijā nenospiež (0 no 162). Iespējamais cēlonis: aizsardzība skatās tikai izmaiņas laukumu (līdz 40 šūnām), bet pirksta gals aizņem 2–6, lāzers 1–17. Tikai mazāka robeža nepalīdz: tā vispirms atsijā lāzeru. Ar īstu kameru cēlonis nav apstiprināts; uztveršana nav mainīta",
     "31.12.: precizēts: „es liku visu roku un tuvu kamerai”. Imitācijā atkārtots: 11 no 288 reizēm, kad vismaz divi stūra kodi palika redzami; 0 no 288, kad roka šķērsoja visu lapu. Iespējamais cēlonis: lēmumu pieņem pirmajā kadrā, kad redzama tikai rokas mala (9–37 šūnas; robeža 40). Ar īstu kameru nav apstiprināts; uztveršana nav mainīta",
-    "31.12.: tavs lēmums: poga nostrādā ar diviem lāzera trāpījumiem, un to parāda lietotājam. Zarā umzq6v (ec30d48) ir pati loģika (38 no 38 pārbaudēm ar imitāciju); nav izdarīts: norāde lodziņā, skaņa, teksti, drukas lapa, roku mērījums. Nākamais solis aprakstīts docs/HANDOFF.md"
+    "31.12.: tavs lēmums: poga nostrādā ar diviem lāzera trāpījumiem, un to parāda lietotājam. Zarā umzq6v (ec30d48) ir pati loģika (38 no 38 pārbaudēm ar imitāciju); nav izdarīts: norāde lodziņā, skaņa, teksti, drukas lapa, roku mērījums. Nākamais solis aprakstīts docs/HANDOFF.md",
+    "31.12.: divu trāpījumu poga uzbūvēta zarā umzq6v (05be744, 0.81.1, vēl nav testa vidē): „VĒL 1×” lodziņā, skaņa, teksti, drukas lapa. Tikai imitācijā: viena rokas kustība tuvu kamerai nospiež 0 no 288 (agrāk 11), pirksts 0 no 324; roku māj četras reizes pēc kārtas: 4 no 144; pirkstu uz pogas uzliek divreiz pēc kārtas: 34 no 324"
    ],
    "items": [
     "06-19"
@@ -7520,9 +7521,8 @@
    ],
    "fix": [],
    "missing": [
-    "norāde lietotājam par otro trāpījumu",
-    "roku mērījums ar diviem trāpījumiem",
-    "pārbaude ar īstu kameru"
+    "iekļaut nākamajā testa versijā",
+    "pārbaude ar īstu kameru un lāzeru"
    ]
   },
   {
@@ -9107,7 +9107,8 @@
   "2026-12-31T05:37:25Z#2b1d4d",
   "2026-12-31T05:37:25Z#f78bd3",
   "2026-12-31T05:46:03Z#62803a",
-  "2026-12-31T05:46:32Z#7551f1"
+  "2026-12-31T05:46:32Z#7551f1",
+  "2026-12-31T09:05:00Z#9cca9d"
  ],
  "notes": [
   {
