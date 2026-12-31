@@ -177,8 +177,6 @@ div.ex-card.selected{border:3px solid var(--ink)}
 #app[data-view=start] #soloSide{grid-area:side;display:flex;flex-direction:column;justify-content:safe center;gap:14px;min-height:0;overflow-y:auto}
 #app[data-view=start] #shooterGrid{--row:minmax(220px,1fr)}
 #app:is([data-view=start],[data-view=train]) .shooter:not(:fullscreen){border-width:1px}
-#app:is([data-view=start],[data-view=train]) .shooter:not(:fullscreen) .shooter-body{grid-template:"head" auto "view" minmax(0,1fr) / minmax(0,1fr)}
-#app:is([data-view=start],[data-view=train]) .shooter:not(:fullscreen) .shooter-head{justify-content:flex-end}
 #app:is([data-view=start],[data-view=train]) .shooter:not(:fullscreen) :is(.badge,.who,.side){display:none}
 #soloSide h2{font-size:30px}
 #soloSide p{font-size:16px}
@@ -251,11 +249,16 @@ div.ex-card.selected{border:3px solid var(--ink)}
 .dt-shot.miss circle{stroke-dasharray:8 6}
 .dt-banner{font:600 150px var(--display);fill:var(--go);stroke:#061014;stroke-width:8;paint-order:stroke;text-anchor:middle;dominant-baseline:central}
 
-/* Viena dalībnieka skats: loga pogas ir uz attēla. */
-#app:is([data-view=start],[data-view=train]) .shooter:not(:fullscreen) .shooter-body{position:relative;padding:0;gap:0;grid-template:"view" minmax(0,1fr) / minmax(0,1fr)}
-#app:is([data-view=start],[data-view=train]) .shooter:not(:fullscreen) .shooter-head{position:absolute;top:8px;right:8px;z-index:7}
-#app:is([data-view=start],[data-view=train]) .shooter:not(:fullscreen) .view-target>.lane-note{top:calc(16px + var(--btn-h))}
-#app:is([data-view=start],[data-view=train]) .shooter:not(:fullscreen) .details{padding-top:56px}
+/* Viena dalībnieka skats: loga pogas ir rindā virs attēla, kā vadītāja logos (Jānis 31.12.2026.). */
+#app:is([data-view=start],[data-view=train]) .shooter:not(:fullscreen) .shooter-body{position:relative;padding:0;gap:0;grid-template:"head" auto "view" minmax(0,1fr) / minmax(0,1fr)}
+#app:is([data-view=start],[data-view=train]) .shooter:not(:fullscreen) .shooter-head{flex-wrap:nowrap;padding:6px}
+#app:is([data-view=start],[data-view=train]) .shooter:not(:fullscreen) .shooter-head button.icon:not(.hidden){flex:1 1 0;width:auto;min-width:0;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 6px}
+@media (min-width:901px){@container (min-width:520px){html:not(.phone) #app:is([data-view=start],[data-view=train]) .shooter:not(:fullscreen) .shooter-head .cap{display:block;font-size:14px;white-space:nowrap}}}
+/* „Pievienot kameru” ir uz attēla, zem pogu rindas; nepareizā mērķa lodziņš ir zem tās. */
+#app:is([data-view=start],[data-view=train]) .shooter:not(:fullscreen)>.cam-actions{top:calc(var(--btn-h) + 20px)}
+.shooter:has(.details:not(.hidden))>.cam-actions{display:none}
+#app[data-view=start] .shooter:has(>.cam-actions) .va-found{top:60px}
+@media (max-width:600px){#app[data-view=start] .shooter:has(>.cam-actions) .va-found{top:8px;left:auto;right:8px}}
 .together,.around{display:grid;gap:8px;padding-top:12px;border-top:1px solid var(--line)}
 .together h3,.around h3{font-size:16px}
 .cam-loading{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:12px;width:min(320px,80%);color:var(--muted);font-size:16px;text-align:center}
@@ -1353,7 +1356,6 @@ html.phone .phone-extra{flex-flow:column;gap:4px;padding-top:10px}
 .details .lane-note{position:static;min-width:0;overflow-wrap:anywhere;z-index:auto}
 .details .field>*,.details dl{min-width:0;max-width:100%}
 .details:modal{position:fixed;inset:0;margin:auto;width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 32px);max-width:none;gap:14px;border-radius:12px}
-#app:is([data-view=start],[data-view=train]) .shooter:not(:fullscreen) .details:modal{padding-top:14px}
 .details:modal::backdrop{background:rgba(0,0,0,.76)}
 .details:modal .details-head{position:sticky;top:-14px;margin-top:-14px;padding-block:10px;background:var(--surface-2);z-index:2}
 .details:modal .field{grid-template-columns:minmax(0,1fr);gap:4px}
@@ -1587,6 +1589,7 @@ dialog.lesson-zoom[open]{box-sizing:border-box;position:fixed;inset:0;margin:0;w
 .cam-actions{position:absolute;top:8px;left:8px;z-index:8;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
 .cam-actions button{position:relative;top:auto;left:auto;background:rgba(10,13,14,.85);min-height:44px}
 #app:not([data-view=start]) .cam-add{display:none}
+@media (min-width:901px){#shooterGrid:is([data-tiles="3"],[data-tiles="4"]) .cam-focus{font-size:12px;min-height:32px;padding:4px 8px}}
 /* Daudz logu: pogas mazākas, lai neaizsedz attēlu. */
 #shooterGrid:is([data-tiles="5"],[data-tiles="6"],[data-tiles="7"],[data-tiles="8"],[data-tiles="9"],[data-tiles="10"],[data-tiles="11"],[data-tiles="12"]) :is(.cam-focus,.cam-add){font-size:12px;min-height:32px;padding:4px 8px}
 /* Mazā logā galvenes pogas ir augšā pa labi, kameru pogas zem tām, lai nepārklātos. */

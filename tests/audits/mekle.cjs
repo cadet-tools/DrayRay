@@ -38,6 +38,7 @@ async function training(p, id) {
   await p.evaluate(() => { location.hash = '#/vingrinajumi'; });
   await p.click(`#exList [data-ex=${id}]`);
   await p.waitForTimeout(500);
+  if (await p.$('.drill-dialog button[value=ok]')) { await p.click('.drill-dialog button[value=ok]'); await p.waitForTimeout(300); }
   if (await p.isVisible('#safetyOk')) await p.click('#safetyOk');
   await is(p, () => !!window.__s);
 }
@@ -217,9 +218,6 @@ const G = {
     const left = { x: 30, y: 200, w: 300 }, top = { x: 420, y: 60, w: 300 }, right = { x: 850, y: 200, w: 300 };
     await load(p, [L.sheets[1]], [left]);
     await training(p, 'memory');
-    if (await p.$('.drill-dialog button[value=ok]')) await p.click('.drill-dialog button[value=ok]');
-    await p.waitForTimeout(300);
-    if (await p.isVisible('#safetyOk')) await p.click('#safetyOk');
     ok('vecā lapa neder', await is(p, () => window.__s?.targetIndex === 1 && !!window.__s.wrongSheet), await state(p).catch(String));
     await load(p, [L.sheets[1], shapes, L.sheets[0]], [left, top, right]);
     ok('divas lapas ar numuru 1: to pasaka kartītē', await is(p, () => window.__s.twinTarget === 1 && !document.querySelector('.view-target .view-alert').classList.contains('hidden') && document.querySelector('.view-target .va-art').dataset.art === 'twin'), await state(p));

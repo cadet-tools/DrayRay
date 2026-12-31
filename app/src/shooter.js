@@ -883,6 +883,7 @@ export class Shooter {
     if (this.mode === 'auto' && (this.state === STATE.IDLE || this.state === STATE.READY)) this.extras.forEach((x) => { const cam = this._cameraOf(x); if (cam.ready) x.calibrate(cam.markers); });
     if (this._calibJump > 0.001) this._calibJump *= 0.9;
     this._watchTarget();
+    this._watchExtras();
     this._watchNeighbours();
     this._labelRelease();
 
@@ -977,6 +978,32 @@ export class Shooter {
 
   // Tuvinājums, ko tagad rāda: kamēr mērķis pazudis, bez paša lietotāja tuvinājuma (tas atgriežas ar mērķi).
   get _zoomNow() { return this.wide && !this._wideOwn ? { ...this.zoom, z: 1, x: 0.5, y: 0.5, fill: false } : this.zoom; }
+
+  // Papildu mērķi: tas pats brīdinājums. Kad pakustināta lapa nostājas, tās vietu pārņem kā galvenajam mērķim.
+  _watchExtras(now = performance.now()) {
+    for (const x of this.extras) {
+      const camera = this._cameraOf(x);
+      let problem = '';
+      if (this.mode === 'auto' && x.H && camera.ready) {
+        const seen = Object.values(x.ids).filter((id) => camera.markers.some((m) => m.id === id)).length;
+        if (seen < (this.isActive || this.isArmed ? SEEN_CODES : SEEN_BEFORE)) problem = 'lost';
+        else if (seen === 4) {
+          const cal = calibrationFromMarkers(camera.markers, x.ids, TARGET_CONFIG);
+          if (cal && this._cornerShift(x.Hinv, cal.Hinv) > MOVE_LIMIT) {
+            problem = 'moved';
+            if (!x.moveTo || this._cornerShift(x.moveTo.Hinv, cal.Hinv) > MOVE_STILL) x.moveTo = { Hinv: cal.Hinv, since: now };
+            else if (now - x.moveTo.since >= MOVE_SETTLE_MS) { x.calibrate(camera.markers); x.engine.resetBackground(); problem = ''; }
+          }
+        } else if (x.moveTo) problem = 'moved';
+      }
+      if (problem !== 'moved') x.moveTo = null;
+      if (!problem) { x.problemSince = null; x.problem = ''; continue; }
+      x.problemSince ??= now;
+      if (now - x.problemSince >= (problem === 'moved' ? MOVE_WARN_MS : 1500)) x.problem = problem;
+    }
+  }
+  // Pirmā problēma šīs kameras attēlā, arī papildu mērķiem.
+  get anyProblem() { return this.targetProblem || this._sameCamera.find((x) => x.problem)?.problem || ''; }
 
   _refineMove() {
     const cal = calibrationFromMarkers(this.camera.markers, this.target.ids, TARGET_CONFIG);
@@ -2579,34 +2606,42 @@ export class Shooter {
     ctx.restore();
   }
 
-  // Papildu mērķi: rāmis un numurs.
+  // Papildu mērķi tajā pašā kamerā: tas pats zīmējums kā galvenajam.
   _drawExtraTargets(ctx) {
-    const A = this._aspect, scale = this.canvas.width / (this.canvas.clientWidth || this.canvas.width);
     for (const x of this._sameCamera) {
       if (!x.Hinv || (this._only !== null && this._only !== x.index)) continue;
-      if (this.isWrongTarget(x.index)) { this._drawStaleTarget(ctx, x.Hinv, true); continue; }
-      const quad = [[0, 0], [1, 0], [1, A], [0, A]].map(([u, v]) => this._normToCanvas(applyHomography(x.Hinv, u, v)));
-      ctx.save();
-      ctx.strokeStyle = this._accentRGBA(0.9);
-      ctx.lineWidth = 2 * scale;
-      ctx.beginPath();
-      quad.forEach((p, i) => { if (i) ctx.lineTo(p.x, p.y); else ctx.moveTo(p.x, p.y); });
-      ctx.closePath();
-      ctx.stroke();
-      ctx.fillStyle = '#fff';
-      ctx.font = `700 ${Math.round(14 * scale)}px Inter, sans-serif`;
-      ctx.textAlign = 'left';
-      ctx.textBaseline = 'bottom';
-      ctx.fillText(t('target.n', { n: x.index + 1 }), quad[0].x, quad[0].y - 4 * scale);
-      ctx.restore();
+      const wrong = this.isWrongTarget(x.index);
+      if (wrong || x.problem) this._drawStaleTarget(ctx, x.Hinv, wrong || x.problem === 'lost');
+      else this._drawTargetOverlay(ctx, x.Hinv);
     }
+    // Papildu daļai nosaukums ir parakstā zem attēla.
+    if (this._sameCamera.length && !this._pane) for (const x of [{ index: this.targetIndex, Hinv: this.Hinv }, ...this._sameCamera]) if (x.Hinv && (this._only === null || this._only === x.index)) this._drawTargetName(ctx, x);
   }
 
-  _drawTargetOverlay(ctx) {
+  // Vairākiem mērķiem virs katra ir tā nosaukums.
+  _drawTargetName(ctx, { index, Hinv }) {
+    const scale = this.canvas.width / (this.canvas.clientWidth || this.canvas.width);
+    const [a, b] = [[0, 0], [1, 0]].map(([u, v]) => this._normToCanvas(applyHomography(Hinv, u, v)));
+    const text = t('target.n', { n: index + 1 }), x = (a.x + b.x) / 2, y = Math.min(a.y, b.y) - 8 * scale;
+    ctx.save();
+    ctx.font = `700 ${Math.round(14 * scale)}px Inter, sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'bottom';
+    ctx.lineJoin = 'round';
+    ctx.lineWidth = 4 * scale;
+    ctx.strokeStyle = 'rgba(10,13,14,.85)';
+    ctx.strokeText(text, x, y);
+    ctx.fillStyle = '#fff';
+    ctx.fillText(text, x, y);
+    ctx.restore();
+  }
+
+  _drawTargetOverlay(ctx, Hinv = this.Hinv) {
+    const at = (u, v) => this._normToCanvas(applyHomography(Hinv, u, v));
     const A = this._aspect;
     const cyN = A / 2;
     // Mērķa robeža (marķieru taisnstūris) — vienmēr redzama.
-    const quad = [[0, 0], [1, 0], [1, A], [0, A]].map(([u, v]) => this._unitToCanvas(u, v));
+    const quad = [[0, 0], [1, 0], [1, A], [0, A]].map(([u, v]) => at(u, v));
     ctx.save();
     ctx.beginPath();
     quad.forEach((p, i) => (i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)));
@@ -2618,20 +2653,20 @@ export class Shooter {
     ctx.lineWidth = Math.max(1.5, this.canvas.width / 300);
     ctx.stroke();
     ctx.restore();
-    this._drawOrientation(ctx);
+    this._drawOrientation(ctx, at);
 
     // Projicētie gredzeni (apļi ap mērķa centru 0.5, A/2) — šāvēja krāsā.
     ctx.save();
     ctx.strokeStyle = this._accentRGBA(0.45);
     ctx.lineWidth = Math.max(1, this.canvas.width / 480);
     if (this.sheet && !this.sheetKnown && !this.isActive) { /* lapu vēl salīdzina */ }
-    else if (this.sheet) strokeZones(ctx, this.sheet, (u, v) => this._unitToCanvas(u, v));
+    else if (this.sheet) strokeZones(ctx, this.sheet, at);
     else for (let s = this.settings.rings; s >= 1; s--) {
       const rr = this.settings.ringStep * (this.settings.rings - s + 1);
       ctx.beginPath();
       for (let a = 0; a <= 48; a++) {
         const t = a / 48 * Math.PI * 2;
-        const p = this._unitToCanvas(0.5 + rr * Math.cos(t), cyN + rr * Math.sin(t));
+        const p = at(0.5 + rr * Math.cos(t), cyN + rr * Math.sin(t));
         if (a) ctx.lineTo(p.x, p.y); else ctx.moveTo(p.x, p.y);
       }
       ctx.stroke();
@@ -2678,12 +2713,12 @@ export class Shooter {
   }
 
   // Kur kalibrētajam taisnstūrim ir augša: tumšāka josla, bulta un uzraksts.
-  _drawOrientation(ctx) {
+  _drawOrientation(ctx, at) {
     const A = this._aspect;
     const shape = (points) => {
       ctx.beginPath();
       points.forEach(([u, v], i) => {
-        const p = this._unitToCanvas(u, v);
+        const p = at(u, v);
         if (i) ctx.lineTo(p.x, p.y); else ctx.moveTo(p.x, p.y);
       });
       ctx.closePath();
@@ -2694,7 +2729,7 @@ export class Shooter {
     shape([[0, 0], [1, 0], [1, A * 0.05], [0, A * 0.05]]);
     ctx.fillStyle = 'rgba(150,200,255,.95)';
     shape([[0.5, A * 0.065], [0.56, A * 0.115], [0.44, A * 0.115]]);
-    const p = this._unitToCanvas(0.5, A * 0.145);
+    const p = at(0.5, A * 0.145);
     ctx.font = `600 ${Math.max(10, this.canvas.width / 55)}px Inter, sans-serif`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
@@ -2705,14 +2740,12 @@ export class Shooter {
     ctx.restore();
   }
 
+  // Katra šīs personas mērķa kodi; noteiktam mērķim tikai šī eksemplāra marķieri (tā robežkastē).
   _drawMyMarkers(ctx) {
-    const ids = this._idList();
-    let mine = this.camera.markers.filter((m) => ids.includes(m.id));
-    // Ja mērķis jau kalibrēts, rādām tikai šī eksemplāra marķierus (tā robežkastē).
-    if (this.Hinv) {
-      const bb = this._targetBBox(1.4);
-      mine = mine.filter((m) => m.center.x >= bb.x0 && m.center.x <= bb.x1 && m.center.y >= bb.y0 && m.center.y <= bb.y1);
-    }
+    const mine = [{ index: this.targetIndex, ids: this.target.ids, Hinv: this.Hinv }, ...this._sameCamera].filter((x) => this._only === null || this._only === x.index).flatMap(({ ids, Hinv }) => {
+      const own = Object.values(ids), bb = Hinv && targetRegion({ Hinv, aspect: this._aspect }, 1.4);
+      return this.camera.markers.filter((m) => own.includes(m.id) && (!bb || (m.center.x >= bb.x0 && m.center.x <= bb.x1 && m.center.y >= bb.y0 && m.center.y <= bb.y1)));
+    });
     if (mine.length) drawDetectedMarkers(ctx, mine, (p) => this._normToCanvas(p));
   }
 
@@ -2951,6 +2984,8 @@ export class Shooter {
     if (this.camera.covered) return [this.camera.covered === 'hand' ? 'alert.covered' : 'alert.dim', 'bad'];
     if (this.state === STATE.READY && wrongInView(this)) return ['sheet.short', 'bad'];
     if (this.targetProblem) return [this.targetProblem === 'moved' ? 'phase.moved' : 'phase.lost', 'bad'];
+    const extra = this._sameCamera.find((x) => x.problem);
+    if (extra) return [extra.problem === 'moved' ? 'alert.movedN' : 'alert.lostN', 'bad', { n: extra.index + 1 }];
     switch (this.state) {
       case STATE.CALIBRATING: return ['phase.corner', 'warn', { n: this.calPts.length + 1 }];
       case STATE.READY: if (this.wrongSheet) return [this.wrongSheet === SAME ? 'sheet.sameShort' : 'sheet.short', 'bad'];
