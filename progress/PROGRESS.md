@@ -1,16 +1,16 @@
 # DRYRAY progress un plāns
 
-Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-30T23:57:44Z.
+Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2026-12-31T00:29:31Z.
 
 Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.74.0 (interaktīvs ceļvedis un aprobācijas panelis atsevišķā logā; gaida tavu pārbaudi). Izvietošanā: nekas.
 
 ## Progress pēc prasību skaita
 
-- Uzbūvēts: 96/130 (74%), kods vai darbs ir gatavs
-- Automātiski pārbaudīts: 88/121 (73%), ar imitētu kameru
-- Testa vidē: 75/112 (67%), ir vai ir bijis testa vidē
+- Uzbūvēts: 98/130 (75%), kods vai darbs ir gatavs
+- Automātiski pārbaudīts: 90/121 (74%), ar imitētu kameru
+- Testa vidē: 76/112 (68%), ir vai ir bijis testa vidē
 - Praktiski aprobēts: 9/119 (8%), Jānis, ar īstām ierīcēm
-- Publicēts: 31/118 (26%), programma izvietota publiskajā vidē
+- Publicēts: 32/118 (27%), programma izvietota publiskajā vidē
 
 Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. Tas nav darba stundu vai termiņa mērs.
 
@@ -45,7 +45,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 
 ## Gaida uz testa vidi
 
-Pašlaik nekas.
+- 0.75.0 · Progresa līkne sadaļā „Mans progress” · Gaida Jāņa atļauju · Viena vingrinājuma līkne ar rekordu, sērijas un šāvieni šonedēļ, nedēļas pēc kārtas · Claude · zars claude/project-thread-wquo68 · pārbaudes: Pilnais komplekts lokāli 31.12.: 142 no 146 grupām izturētas pirmajā reizē, 4 pēc testa labojuma atkārtotas un izturētas (imitācija) · kārta 1 · atkarīgs no 0.74.0 · Testa vidē notiek aprobācija, tāpēc izvieto tikai ar tavu atļauju · mainīts 2026-12-31T00:29:31Z
 
 ## Izvietotie no rindas
 
@@ -60,6 +60,7 @@ Pašlaik nekas.
 
 ## Paralēlie darbi
 
+- W20 · 13 posmu plāna turpināšana · Izstrāde paralēli tavai aprobācijai · posms 04 · Claude · zars claude/project-thread-wquo68 · versija 0.75.0 · sākts 2026-12-31 · pēdējā darbība 2026-12-31T00:29:31Z · Uzbūvēts · Testa videi vajag tavu atļauju · jāturpina no: docs/DRYRAY_PLANS.md zarā wquo68, sadaļa „Paralēlā izstrāde”: nākamais Studio scenāriju savietojamība, tad 08. posms
 - W19 · Zaru konsolidācija vienā testa versijā · Visa gatavā funkcionalitāte vienuviet · posms K · Claude · zars claude/project-thread-r9jpnf · https://github.com/cadet-tools/DrayRay/pull/34 · versija 0.74.0 · sākts 2026-12-31 · pēdējā darbība 2026-12-30T23:56:58Z · Testa vidē · Pabeigta; tālāk funkciju praktiskā aprobācija · jāturpina no: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-bpo023/docs/nodosana/ZARI.md
 - W18 · Integrētais aprobācijas režīms (P16–P25) · Aprobēt pa soļiem pašā testa vidē · posms K · Claude · zars claude/project-thread-fyarxz · 34 · versija 0.74.0 · sākts 2026-12-30 · pēdējā darbība 2026-12-30 · Gaida Jāņa aprobāciju · Nav · jāturpina no: docs/makets/aprobacijas-rezims/README.md: testa vidē; gaida īpašnieka praktisko pārbaudi (divi monitori, telefons)
 - W17 · Pārņemšanas pārbaude P14 un audits A01–A19 · Jebkurš autorizēts izstrādātājs var turpināt bez iepriekšējām sarunām · posms K · Claude · zars claude/project-thread-bpo023 · versija – · sākts 2026-12-30 · pēdējā darbība 2026-12-30 · Uzbūvēts · Pabeigts 30.12.; atlicis tikai tas, ka Jānis, ja var, atrod vecos materiālus · jāturpina no: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-bpo023/docs/nodosana/STATUSS.md
@@ -647,7 +648,7 @@ Pašlaik nekas.
 - 02-03 [Publicēts] Jauna kājene, informācija par rīku, privātuma politika · Claude · 12-25 · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: jā
 - 02-04 [Publicēts] Codex dizaina audits un sakārtošana (0.46.x) · Codex · 0.46.0 · 12-27 · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: jā
 - 02-05 [Plānots] Pilna šāviena cikla animācija (ceļš līdz šāvienam) · Claude · 12-23 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
-- 02-06 [Plānots] Šāvienu animācija un analīze vadītāja grupas skatā · Claude · 12-23 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- 02-06 [Publicēts] Šāvienu animācija un analīze vadītāja grupas skatā · Claude · 0.43.0 · 12-23 · Jau bija izdarīts: atskaņošana 0.21.3, „Analizēt” 0.43.0, publicēts; uzskaitē bija palicis „plānots”. Praktiski nav aprobēts · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: jā
 
 ## CF · Testa un publiskā vide
 
@@ -697,7 +698,7 @@ Pašlaik nekas.
 - 04-02 [Publicēts] Sēriju vēsture ierīcē, grafiki, analīze, grupas, CSV eksports, bez limita (0.22.0–0.24.1) · Claude · 0.22.0 · 12-24 · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: jā
 - 04-03 [Plānots] Google pieslēgšanās klients tavā kontā · Claude · 12-23 · Tu izveidosi pēc visām pašreizējām izmaiņām, kad būs gatavs · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - 04-04 [Plānots] Pieslēgšanās ar Google un sinhronizācija ar Drive · Claude · 12-23 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
-- 04-05 [Plānots] Progresa līkne, datu lejupielāde un dzēšana · Claude · 12-23 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- 04-05 [Uzbūvēts] Progresa līkne, datu lejupielāde un dzēšana · Claude · 0.75.0 · 12-23 · Līkne ar rekordu un nedēļas pēc kārtas; datu lejupielāde un dzēšana jau bija. Zarā, gaida tavu atļauju testa videi · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - 04-06 [Plānots] Vēsturi saglabāt Google kontā (arī dalībniekam) · Claude · 12-25 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 
 ## 05 · Vingrinājumi, dueļi, mērķi, projektors
@@ -968,6 +969,7 @@ Pašlaik nekas.
 - claude/project-thread-bpo023 · 5374e8b · 2026-12-30 · Spēkā esošā dokumentācija un reģistri · programmas kods tāds pats kā testa versijai; dokumentus testa zarā iekļauj kopā ar nākamo darbu
 - main · bb6330f · 2026-12-30 · Publiskā programma 0.49.3 un sākumpunkts · push publicē (izņemot [skip ci]); divi jaunākie commit ir tikai dokumenti
 - claude/project-thread-r9jpnf · 3a976c2 · 2026-12-30 · Apvienotā testa versija 0.74.0, jaunākais programmas kods · PR 34 atvērts (melnraksts) · visa gatavā funkcionalitāte vienuviet (konsolidācija 31.12.); jaunu darbu sāk no šejienes un atgriež šeit; push pārraksta testa vidi
+- claude/project-thread-wquo68 · 794934b · 2026-12-31 · 13 posmu plāna turpināšana: 0.75.0 progresa līkne · sākts no r9jpnf un bpo023; ar tavu atļauju atgriež r9jpnf
 
 ## Zari: Gaida integrāciju
 
@@ -1050,6 +1052,7 @@ Pašlaik nekas.
 
 ## Kas noticis
 
+- 2026-12-31: 0.75.0 progresa līkne (04-05) uzbūvēta zarā un pārbaudīta ar imitāciju; gaida atļauju testa videi
 - 2026-12-31: Zaru konsolidācija (K-20) pabeigta: visa gatavā funkcionalitāte ir vienā versijā 0.74.0 testa vidē; pārbaudīts, ka apvienojot kods nav pazudis
 - 2026-12-31: Aprobācijas režīms (P16–P25) ir testa vidē; rezultātu saglabāšana pārbaudīta tiešsaistē ar pārbaudes versiju 0.0.0
 - 2026-12-30: P16–P25 precizējums: aprobācijas panelis atsevišķā logā un darbs ar diviem monitoriem; CONTROL 1.6.0 izvietots
