@@ -43,7 +43,7 @@ Lapa ir projekta vadības centrs: paralēlie darbi, rinda uz testa vidi, aprobā
 
 ## Jāņa konts
 
-**Pēdējais pabeigtais:** šajā kārtībā vēl nav sākts.
+**Pēdējais pabeigtais:** J1 (01.01.2027.), zars `claude/project-thread-i44km8`, **nav testa vidē**: Drive sinhronizācija (`app/src/sync/`, tests `drive.cjs`), [Google klienta instrukcija](GOOGLE_KLIENTS.md). Pārbaudīts tikai ar imitētu Google. Īstai pārbaudei vajag īpašnieka Client ID (ierakstīt `app/src/account/config.js`).
 
 **Nākamais:** soļi J1–J8: 04. un 10. posms, darbs bez interneta un pārējais ([plāns](nodosana/PARALELA_IZSTRADE.md#3-plāns-pa-soļiem)). Pirms darba izlasi [jau izdarīto](nodosana/PARALELA_IZSTRADE.md#2-jau-izdarīts-neuzdot-un-nebūvēt-vēlreiz).
 

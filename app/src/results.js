@@ -36,8 +36,32 @@ function read() {
 export const listResults = () => read().list;
 
 const write = (data) => {
-  try { localStorage.setItem(KEY, JSON.stringify(data)); pending = []; return true; } catch (_) { return false; }
+  try { localStorage.setItem(KEY, JSON.stringify(data)); pending = []; } catch (_) { return false; }
+  globalThis.dispatchEvent?.(new Event('dryray:data')); // sync/sync.js
+  return true;
 };
+
+export const deletedResults = () => read().deleted;
+
+// No citām ierīcēm: pievieno trūkstošās sērijas un izpilda dzēšanu. Esošās nemaina, izņemot kustības līniju papildinājumu.
+export function mergeResults(incoming, deleted) {
+  const data = read();
+  const gone = new Map(deleted.map((x) => [x.id, x]));
+  for (const x of data.deleted) gone.set(x.id, x);
+  const known = new Map(data.list.map((r) => [r.eventId, r]));
+  let changed = gone.size !== data.deleted.length;
+  for (const r of incoming) {
+    const old = known.get(r.eventId);
+    const traced = old && r.shots.some((s) => s.trace) && !old.shots.some((s) => s.trace);
+    if (!old || traced) { known.set(r.eventId, old ? { ...old, shots: r.shots } : r); changed = true; }
+  }
+  for (const id of gone.keys()) if (known.delete(id)) changed = true;
+  if (!changed) return true;
+  data.list = [...known.values()].sort((a, b) => a.time - b.time);
+  data.deleted = [...gone.values()].sort((a, b) => a.time - b.time).slice(-DELETED_MAX);
+  pending = pending.filter((r) => !gone.has(r.eventId));
+  return write(data);
+}
 
 export function clearResults(now = Date.now()) {
   const data = read();

@@ -119,14 +119,15 @@ Ieviesta versijā 0.14.0 un aprakstīta atsevišķi: [DRYRAY dizaina koncepcija]
 
 ```text
 account/google.js → account/auth.js → saskarne („Profils un konts”)
-results.js, data/profile.js → data/model.js (dokuments, merge) → vēlāk: Google Drive
+results.js, data/profile.js, course/progress.js → sync/local.js → data/model.js (merge) → sync/sync.js → sync/drive.js (Google Drive)
 access/entitlements.js (noteikumi; programma vēl neizmanto) → vēlāk: serveris (posms 10)
 ```
 
 - **Identitāte.** Google Identity Services, lietotāju atpazīst pēc `sub`. Pārlūks ID marķiera parakstu nepārbauda, tāpēc pieslēgšanās nedod nekādas tiesības un nav drošības mehānisms. Tiesības dos serveris, kas pats pārbauda parakstu, `aud`, `iss` un termiņu.
 - **Glabāšana.** Viss ir ierīcē (`localStorage`): rezultāti `dryray_results_v1` (nemainīgi ieraksti un dzēšanas atzīmes; skaita ierobežojuma nav, pilnā krātuvē nesaglabātais paliek atmiņā un lietotāju brīdina; CSV eksports vēsturē), profils `dryray_profile_v1`, privātuma izvēles `dryray_privacy_v1`, iestatījumi `dryray_settings_v1`. Marķieri un e-pastu neglabā.
-- **Sinhronizējamais dokuments** (`data/model.js`): profils, daļa iestatījumu (vingrinājums, šāvienu skaits), individuālās sērijas un dzēšanas atzīmes. Sērijas apvieno pēc `eventId`, profilam un iestatījumiem uzvar jaunākais. Kameras un kalibrācija paliek ierīcē. Grupas rezultāti un dalībnieku vārdi kodā arī vēl paliek ierīcē; pēc L37 (01.01.2027.) tos sinhronizēs vadītāja Drive (04-08). Ieraksti no versijām pirms 0.21.0 nav atzīmēti kā individuāli, tāpēc tos nesinhronizē.
-- **Vēl nav:** Drive `drive.appdata` pieprasījumi, atļaujas prasīšana, stāvokļi „Sinhronizēts / Gaida internetu / Jāpieslēdzas”, iestatījumu maiņas laiki, ierīces datu piesaiste kontam, progresa un rekordu ekrāns.
+- **Sinhronizējamais dokuments** (`data/model.js`): profils, daļa iestatījumu (vingrinājums, šāvienu skaits), individuālās sērijas, dzēšanas atzīmes un pamatkursa progress. Sērijas apvieno pēc `eventId`, profilam un iestatījumiem uzvar jaunākais. Kameras un kalibrācija paliek ierīcē. Grupas rezultāti un dalībnieku vārdi kodā arī vēl paliek ierīcē; pēc L37 (01.01.2027.) tos sinhronizēs vadītāja Drive (04-08). Ieraksti no versijām pirms 0.21.0 nav atzīmēti kā individuāli, tāpēc tos nesinhronizē.
+- **Sinhronizācija** (`sync/`, atsevišķs, nomaināms modulis, L37): katra ierīce raksta tikai savu failu `dryray-data-v1-<ierīce>.json` programmas slēptajā mapē un apvieno visus (kā RouteMaster „katra ierīce savu datni”). Šifrēšanas un paroles nav: te nav dalībnieku vārdu. Piekļuves marķieris ir atmiņā; pēc pārlādes pietiek ar vienu klikšķi. Pirmo reizi ieslēdzot, ierīce tiek piesaistīta Drive kontam (glabā tikai tā jaucējsummu); citu kontu noraida. Dzēšanas atzīmes: līdz 10 000. „Izdzēst datus šajā pārlūkā” Drive kopiju neaiztiek; tās dzēšana ir atsevišķa poga, un citas ieslēgtas ierīces to augšupielādēs no jauna.
+- **Vēl nav:** īsta Google pārbaude (vajag klienta ID), vadītāja nodarbību dati (04-08), Studio scenāriji (gaida O2), ceļveža, aktivitāšu bibliotēkas un balss ierakstu sinhronizācija.
 
 ### Google Cloud projekts (Jāņa soļi)
 

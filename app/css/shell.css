@@ -70,6 +70,8 @@ html.phone .foot{min-height:44px}
 #infoBody th{color:var(--muted);font-size:14px;font-weight:600}
 .row{display:flex;flex-wrap:wrap;gap:8px 18px}
 .account-form{display:grid;gap:14px;width:min(100%,420px)}
+#driveSync{display:grid;gap:12px}
+#driveSync:empty{display:none}
 .account-form button{min-height:48px}
 .field-row{display:grid;gap:6px}
 .field-row label{font-weight:600}

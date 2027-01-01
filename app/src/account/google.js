@@ -1,6 +1,8 @@
 // Google pieteikšanās (Google Identity Services). Skriptu ielādē tikai tad, kad lietotājs spiež „Pieteikties”.
 // ID marķiera parakstu pārlūkā nepārbauda: vārds un `sub` der datu atzīmēšanai, nevis tiesību piešķiršanai.
-// Marķieri un profilu neglabā; pēc lapas aizvēršanas jāpiesakās no jauna.
+// Marķierus un profilu neglabā; pēc lapas aizvēršanas jāpiesakās no jauna.
+// Drive atļauju prasa atsevišķi un tikai tad, kad lietotājs ieslēdz sinhronizāciju.
+import { DRIVE_SCOPE } from '../sync/drive.js';
 const GSI = 'https://accounts.google.com/gsi/client';
 const ISSUERS = ['accounts.google.com', 'https://accounts.google.com'];
 
@@ -42,6 +44,24 @@ export function googleProvider(clientId, { onChange, onError }) {
         }
       });
       window.google.accounts.id.renderButton(box, { type: 'standard', size: 'large', theme: 'outline' });
+    },
+    // Īslaicīgs piekļuves marķieris tikai programmas mapei Drive. Jāizsauc no klikšķa.
+    async driveToken(email = '') {
+      await loadGsi();
+      const oauth = window.google.accounts.oauth2;
+      return new Promise((resolve, reject) => {
+        const denied = (why) => reject(Object.assign(new Error(`drive token: ${why}`), { code: 'denied' }));
+        oauth.initTokenClient({
+          client_id: clientId,
+          scope: DRIVE_SCOPE,
+          ...(email ? { login_hint: email } : {}),
+          callback: (r) => {
+            if (!r.access_token || !oauth.hasGrantedAllScopes(r, DRIVE_SCOPE)) denied(r.error || 'scope');
+            else resolve({ value: r.access_token, seconds: Number(r.expires_in) || 3600 });
+          },
+          error_callback: (e) => denied(e?.type || 'popup')
+        }).requestAccessToken();
+      });
     },
     async signOut() {
       window.google?.accounts?.id?.disableAutoSelect();

@@ -2,6 +2,11 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
+## Nepublicēts (numuru dod, liekot testa vidē)
+
+- Sinhronizācija ar Google Drive (04-04, 04-06): profila segvārds, individuālie rezultāti un to dzēšana, vingrinājums, šāvienu skaits un pamatkursa progress starp viena lietotāja ierīcēm. Stāvoklis redzams konta lapā. Dalībnieku dati netiek sinhronizēti. Kamēr nav Google klienta ID, programmā nekas nemainās. Pārbaudīts tikai ar imitētu Google.
+- Privātuma politika un noteikumi papildināti.
+
 ## [0.82.0] – 2026-12-31 (testa vidē)
 
 - Mērķa maiņa sērijas laikā: lēnā datorā, pagriežot kameru, vairs nerodas viltus trāpījums; pirms ieskaitīšanas lapas vietu izmēra no jauna. Citur uztveršana nav mainīta.

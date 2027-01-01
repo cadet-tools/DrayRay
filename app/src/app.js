@@ -35,7 +35,7 @@ import { dailyShort } from './challenge/view.js';
 import { courseShort } from './course/basic.js';
 import { SettingsPanel } from './panel.js';
 import { calibPrompt } from './flow/calibPrompt.js';
-import { loadSaved, save } from './storage.js';
+import { cleanSaved, loadSaved, save } from './storage.js';
 import { loadOpenCv, retryOpenCv } from './aruco-opencv.js';
 import { Education } from './edu/education.js';
 import { Library } from './edu/library.js';
@@ -58,6 +58,7 @@ import { currentLesson, laneNames, loadQueue, queueActions, watchLesson, loadLes
 import { laneBlock, watchLanes } from './flow/lanes.js';
 import { startNotices } from './flow/notify.js';
 import { authChanged, onAuth, setAuthProvider } from './account/auth.js';
+import { initSync, onSync, syncState } from './sync/sync.js';
 import { GOOGLE_CLIENT_ID } from './account/config.js';
 import { googleProvider } from './account/google.js';
 import { anyIrCamera } from './cameraTypes.js';
@@ -927,6 +928,24 @@ const redraw = () => {
 };
 onLang(redraw);
 onAuth(() => { renderNav(); redraw(); });
+// Sinhronizējas tikai individuālā treniņa vingrinājums un šāvienu skaits (data/model.js SYNCED_SETTINGS).
+initSync({
+  get: () => Object.fromEntries(['exercise', 'shotCount'].filter((k) => saved.solo?.[k] !== undefined).map((k) => [k, saved.solo[k]])),
+  set(values) {
+    const { exercise: ex, shotCount } = cleanSaved({ solo: values }).solo;
+    saved.solo = { ...saved.solo, ...(ex ? { exercise: ex } : {}), ...(shotCount ? { shotCount } : {}) };
+    // Notiekošu treniņu nemaina: tur jaunās vērtības stājas spēkā nākamreiz.
+    if (ownRole === 'solo' && screen !== 'app') { ownRole = null; useRole('solo'); menu.sync(); }
+    store();
+  }
+});
+let lastShown = '';
+onSync(() => {
+  const now = syncState();
+  if (now === lastShown) return;
+  lastShown = now;
+  renderNav();
+});
 // Bez klienta ID sniedzēja nav: pieteikšanās poga ir izslēgta un Google neielādē.
 if (GOOGLE_CLIENT_ID) {
   setAuthProvider(googleProvider(GOOGLE_CLIENT_ID, {

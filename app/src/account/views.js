@@ -8,6 +8,8 @@ import { download } from '../edu/library.js';
 import { loadPrivacy, loadProfile, savePrivacy, saveProfile } from '../data/profile.js';
 import { PROFILE_NAME_MAX } from '../data/model.js';
 import { clearResults, listResults } from '../results.js';
+import { driveSection } from '../sync/view.js';
+import { forgetToken, syncEnabled } from '../sync/sync.js';
 import ACCESS from '../content/access.js';
 
 const t = (tag, key, attrs = {}) => { const n = h(tag, attrs); put(n, key); return n; };
@@ -15,6 +17,7 @@ const action = (key, href, cls = 'btn-link') => { const a = link(href, { class: 
 const links = () => h('div', { class: 'row' }, action('nav.kontsPrivatums', '#/konts-privatums'), action('nav.piekluve', '#/piekluve'));
 
 export async function signOut() {
+  forgetToken();
   await authProvider()?.signOut();
   authChanged();
 }
@@ -60,7 +63,7 @@ function localData() {
   });
   const clear = t('button', 'acc.resultsDelete', { type: 'button', id: 'resultsDelete' });
   clear.addEventListener('click', async () => {
-    if (!(await confirmAction({ title: 'dlg.resultsTitle', text: 'dlg.resultsText', ok: 'dlg.wipeOk' }))) return;
+    if (!(await confirmAction({ title: 'dlg.resultsTitle', text: syncEnabled() ? 'dlg.resultsSyncText' : 'dlg.resultsText', ok: 'dlg.wipeOk' }))) return;
     if (!clearResults()) toast('toast.noStorage', 'warn');
     counts();
   });
@@ -70,7 +73,7 @@ function localData() {
   });
   const wipe = t('button', 'acc.dataDelete', { type: 'button', id: 'dataDelete', class: 'danger' });
   wipe.addEventListener('click', async () => {
-    if (!(await confirmAction({ title: 'dlg.wipeTitle', text: 'dlg.wipeText', ok: 'dlg.wipeOk' }))) return;
+    if (!(await confirmAction({ title: 'dlg.wipeTitle', text: syncEnabled() ? 'dlg.wipeSyncText' : 'dlg.wipeText', ok: 'dlg.wipeOk' }))) return;
     try { localKeys().forEach((k) => localStorage.removeItem(k)); } catch (_) { toast('toast.noStorage', 'warn'); return; }
     location.reload();
   });
@@ -105,7 +108,7 @@ export const VIEWS = {
       h('div', { class: 'row' }, action('nav.noteikumi', '#/noteikumi', 'text-link'), action('nav.privatums', '#/privatums', 'text-link'))];
   },
   konts() {
-    return [...account(), ...profile(), links()];
+    return [...account(), ...driveSection(), ...profile(), links()];
   },
   'konts-privatums'() {
     return [...localData(), t('h2', 'acc.accountData'), t('p', 'acc.noServerData'), action('nav.privatums', '#/privatums', 'text-link')];

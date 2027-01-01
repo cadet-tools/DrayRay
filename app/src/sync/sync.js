@@ -1,0 +1,147 @@
+// Sinhronizācija starp viena lietotāja ierīcēm caur viņa Google Drive (posms 04). Šo mapi var nomainīt ar citu
+// sinhronizācijas veidu (lēmums L37): pārējā programma lieto tikai šeit eksportēto un notikumu `dryray:data`.
+// Piekļuves marķieris ir tikai atmiņā un ap stundu derīgs; jaunu var prasīt tikai pēc lietotāja klikšķa.
+import { authProvider } from '../account/auth.js';
+import { cleanDocument, merge } from '../data/model.js';
+import { applyDocument, localDocument } from './local.js';
+import { drive, fileName } from './drive.js';
+
+const KEY = 'dryray_sync_v1';
+const DELAY = 3000;
+let token = null; // { value, until }
+let status = 'off', running = null, again = false, timer = 0;
+const listeners = new Set();
+let settingsHooks = null;
+
+const read = () => {
+  try { return JSON.parse(localStorage.getItem(KEY) || 'null') || {}; } catch (_) { return {}; }
+};
+const write = (patch) => {
+  const next = { ...read(), ...patch };
+  try { localStorage.setItem(KEY, JSON.stringify(next)); } catch (_) { /* krātuve pilna: sinhronizācija šoreiz strādā tāpat */ }
+  return next;
+};
+const newDevice = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, '0')).join('');
+// Kontu atpazīst pēc Drive lietotāja numura; pašu numuru un e-pastu neglabā.
+const digest = async (text) => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text))), (b) => b.toString(16).padStart(2, '0')).join('');
+
+export const syncEnabled = () => read().on === true;
+export const lastSync = () => read().time || 0;
+const live = () => !!token && token.until > Date.now();
+export const connected = () => live();
+// 'off' | 'busy' | 'ok' | 'offline' | 'login' | 'account' | 'denied' | 'error'
+export function syncState() {
+  if (['busy', 'account', 'denied', 'error'].includes(status)) return status;
+  if (!syncEnabled()) return 'off';
+  return live() ? status : 'login';
+}
+export const onSync = (fn) => { listeners.add(fn); };
+const set = (next) => { status = next; listeners.forEach((fn) => fn()); };
+
+// Jāizsauc no klikšķa: Google atļaujas logs citādi tiek bloķēts.
+export async function connect(email = '') {
+  set('busy');
+  try {
+    const got = await authProvider().driveToken(email);
+    token = { value: got.value, until: Date.now() + Math.max(0, got.seconds - 60) * 1000 };
+  } catch (error) {
+    console.error(error);
+    set(error.code || 'denied');
+    return false;
+  }
+  return syncNow({ enable: true, email });
+}
+
+export function syncNow({ enable = false, email = '' } = {}) {
+  if (running) { again = true; return running; }
+  if (!enable && !syncEnabled()) return Promise.resolve(false);
+  if (!live()) { set(enable ? 'denied' : 'login'); return Promise.resolve(false); }
+  const work = async () => {
+    set('busy');
+    try {
+      const api = drive(token.value);
+      const account = await api.account();
+      const owner = await digest(account.id);
+      // Šīs ierīces dati jau piesaistīti citam kontam, vai atļauju deva ne tas konts, ar kuru pieteicās.
+      if ((read().owner && read().owner !== owner) || (email && account.email && email.toLowerCase() !== account.email.toLowerCase())) {
+        token = null;
+        set('account');
+        return false;
+      }
+      const state = write({ on: true, owner, device: read().device || newDevice() });
+      const files = await api.list();
+      const own = files.filter((f) => f.name === fileName(state.device));
+      let remote = cleanDocument(null), mine = null;
+      for (const file of files) {
+        const data = await api.read(file);
+        if (own[0]?.id === file.id) mine = data;
+        remote = merge(remote, data);
+      }
+      applyDocument(merge(localDocument(settingsHooks, read()), remote), settingsHooks, write);
+      // Pa to laiku pabeigta sērija paliek: augšupielādē vēlreiz nolasītos ierīces datus kopā ar Drive.
+      const upload = merge(remote, localDocument(settingsHooks, read()));
+      if (!own.length) await api.create(fileName(state.device), upload);
+      else if (JSON.stringify(cleanDocument(mine)) !== JSON.stringify(upload)) await api.update(own[0], upload);
+      write({ time: Date.now() });
+      set('ok');
+      return true;
+    } catch (error) {
+      console.error(error);
+      if (error.code === 'login') token = null;
+      set(error.code || 'error');
+      return false;
+    }
+  };
+  // Divas cilnes vienlaikus nesinhronizē.
+  running = (navigator.locks ? navigator.locks.request(KEY, work) : work()).finally(() => {
+    running = null;
+    if (again) { again = false; schedule(); }
+  });
+  return running;
+}
+
+// Datus Drive neaiztiek.
+export function disconnect() {
+  token = null;
+  clearTimeout(timer);
+  write({ on: false });
+  set('off');
+}
+
+// Izdzēš visu, ko programma ielikusi šī konta Drive, un izslēdz sinhronizāciju šajā ierīcē.
+export async function deleteRemote() {
+  if (!live()) { set('login'); return false; }
+  await running;
+  set('busy');
+  try {
+    const api = drive(token.value);
+    if ((await digest((await api.account()).id)) !== read().owner) { set('account'); return false; }
+    for (const file of await api.list()) await api.remove(file);
+    disconnect();
+    return true;
+  } catch (error) {
+    console.error(error);
+    set(error.code || 'error');
+    return false;
+  }
+}
+
+// Marķieri aizmirst (iziešana no konta); sinhronizācijas izvēle paliek.
+export function forgetToken() {
+  token = null;
+  set('off');
+}
+
+function schedule() {
+  if (!syncEnabled() || !live()) return;
+  clearTimeout(timer);
+  timer = setTimeout(() => { syncNow(); }, DELAY);
+}
+
+export function initSync(hooks) {
+  settingsHooks = hooks;
+  addEventListener('dryray:data', schedule);
+  addEventListener('online', () => { syncNow(); });
+  addEventListener('offline', () => { if (syncEnabled() && live()) set('offline'); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) schedule(); });
+}

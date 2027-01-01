@@ -1,6 +1,8 @@
 # 04. Google konts un progress
 
-**Atbild:** Jāņa Claude konts ([dalījums un sākumpunkts](../nodosana/PARALELA_IZSTRADE.md)). Nesākts: 04-03, 04-04, 04-06, 04-08.
+**Atbild:** Jāņa Claude konts ([dalījums un sākumpunkts](../nodosana/PARALELA_IZSTRADE.md)). Nesākts: 04-08. Gaida īpašnieku: 04-03 ([instrukcija](../GOOGLE_KLIENTS.md)).
+
+**J1, 01.01.2027. (zarā, nav testa vidē):** 04-04 un 04-06 sinhronizācija uzbūvēta (`app/src/sync/`) un pārbaudīta ar imitētu Google (`tests/audits/drive.cjs`); ar īstu Google kontu nav pārbaudīta.
 
 **Jāņa lēmumi 01.01.2027.:** reģistrācija un autentifikācija tikai ar Google kontu; lietotāja dati glabājas viņa Google Drive; arī izmēģinājumos iegūtie dati saglabājas. Cita veida reģistrācija ir pēc 1.0. Arī vadītāja nodarbību dati ar dalībnieku vārdiem sinhronizējas starp viņa ierīcēm caur Google Drive, kā RouteMaster (L37). Tā ir 1.0 kārtība; pēc tam Jānis veidu pārskatīs, tāpēc sinhronizāciju liek atsevišķā modulī, ko var nomainīt.
 
