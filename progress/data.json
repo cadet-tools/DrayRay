@@ -2449,36 +2449,48 @@
      ]
     },
     {
-     "s": "todo",
+     "s": "built",
      "t": "Uztveršana 5.–48. stūru kodu komplektam",
      "d": "12-28",
      "id": "07-07",
-     "st": "planned",
-     "facts": {},
+     "st": "built",
+     "facts": {
+      "built": true
+     },
      "agent": "Claude (Outland konts)",
      "history": [
       [
        "2026-12-28T14:40:44Z",
        "planned"
+      ],
+      [
+       "2027-01-01T23:46:12Z",
+       "built"
       ]
      ],
-     "n": "Daļēji ir: 1.–8. atpazīst kā pozīciju mērķus, līdz 12. kā personas papildu mērķus. Trūkst 13.–48."
+     "n": "Uzbūvēts zarā u4vne5: kamera atpazīst visus 48 numurus, vienam cilvēkam reizē līdz 12. Testa vidē vēl nav. Jāpārbauda ar īstu kameru un izdrukātu lapu"
     },
     {
-     "s": "todo",
+     "s": "built",
      "t": "Punkti pēc mērķa zonām",
      "d": "12-28",
      "id": "07-08",
-     "st": "planned",
-     "facts": {},
+     "st": "built",
+     "facts": {
+      "built": true
+     },
      "agent": "Claude (Outland konts)",
      "history": [
       [
        "2026-12-28T14:40:44Z",
        "planned"
+      ],
+      [
+       "2027-01-01T23:46:12Z",
+       "built"
       ]
      ],
-     "n": "Daļēji ir: zonu lapu vingrinājumos skaita zonas; brīvajā treniņā vēl gredzenus"
+     "n": "Uzbūvēts zarā u4vne5: brīvajā treniņā zonu lapai rāda punktus pēc zonām. Testa vidē vēl nav"
     },
     {
      "id": "07-09",
@@ -4197,6 +4209,10 @@
  "log": [
   [
    "2027-01-02",
+   "Zonu punkti brīvajā treniņā un mērķu kodi 13.–48. uzbūvēti zarā u4vne5; testa vide nav mainīta"
+  ],
+  [
+   "2027-01-02",
    "Studio: izmēģināšana bez saglabāšanas nodarbībā uzbūvēta zarā u4vne5; testa vide nav mainīta"
   ],
   [
@@ -4914,10 +4930,10 @@
    "pr": "https://github.com/cadet-tools/DrayRay/pull/34",
    "ver": "0.83.0",
    "started": "2027-01-01T19:57:00Z",
-   "last": "2027-01-01T23:22:41Z",
+   "last": "2027-01-01T23:46:12Z",
    "status": "approval",
-   "blockers": "Gaida tavu pārbaudi (AP-160 līdz AP-164); 07-07 un 07-08 tikai pēc tava „jā”",
-   "resume": "docs/uzdevumi/07_studio.md zarā claude/project-thread-u4vne5 (330cade): izmēģināšana nodarbībā, testa vidē vēl nav",
+   "blockers": "Gaida tavu pārbaudi (AP-160 līdz AP-164)",
+   "resume": "docs/uzdevumi/07_studio.md zarā claude/project-thread-u4vne5: izmēģināšana nodarbībā, zonu punkti, kodi 13.–48.; testa vidē vēl nav",
    "items": [
     "07-01",
     "07-07",
@@ -5857,6 +5873,17 @@
    "blocking": false,
    "later": false,
    "answer": "Cloudflare D1; atbild Jāņa konts",
+   "date": "2027-01-02"
+  },
+  {
+   "id": "L43",
+   "q": "Vai būvēt punktus pa zonām brīvajā treniņā un mērķu kodus 13.–48.?",
+   "why": "Abi skar punktus vai mērķa atpazīšanu",
+   "prio": "vidēja",
+   "impact": "07-07, 07-08",
+   "blocking": false,
+   "later": false,
+   "answer": "Abus",
    "date": "2027-01-02"
   }
  ],
@@ -10527,7 +10554,8 @@
   "2027-01-01T22:31:53Z#25265e",
   "2027-01-01T23:19:18Z#98dc84",
   "2027-01-01T23:22:28Z#88ea87",
-  "2027-01-01T23:22:41Z#31c6a6"
+  "2027-01-01T23:22:41Z#31c6a6",
+  "2027-01-01T23:22:41Z#c0a69f"
  ],
  "notes": [
   {
