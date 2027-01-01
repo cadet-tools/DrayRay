@@ -64,8 +64,18 @@
 </svg>
 
 <!-- Redzams tikai tad, ja programma neielādējas (piemēram, fails atvērts ar dubultklikšķi). -->
-<p id="boot" class="boot">Programma neielādējās. Palaid START_WINDOWS.bat un atver http://localhost:8000.<br>
-<span lang="en">The app did not load. Run START_WINDOWS.bat and open http://localhost:8000.</span></p>
+<p id="boot" class="boot">
+  <span data-s="load">Ielādē DRYRAY…<br><span lang="en">Loading DRYRAY…</span></span>
+  <span data-s="file" hidden>Programma neielādējās. Palaid START_WINDOWS.bat un atver http://localhost:8000.<br><span lang="en">The app did not load. Run START_WINDOWS.bat and open http://localhost:8000.</span></span>
+  <span data-s="slow" hidden>Ielāde aizkavējas. Pārbaudi internetu un pārlādē lapu.<br><span lang="en">Loading is taking long. Check the internet connection and reload the page.</span></span>
+</p>
+<script>
+  // Atvērtam ar dubultklikšķi moduļi nestrādā; citādi tikai gaida, un ilgas gaidīšanas gadījumā pasaka, ko darīt.
+  (function () {
+    function show(s) { var p = document.getElementById('boot'); if (p) p.querySelectorAll('[data-s]').forEach(function (x) { x.hidden = x.dataset.s !== s; }); }
+    if (location.protocol === 'file:') show('file'); else setTimeout(function () { show('slow'); }, 20000);
+  }());
+</script>
 
 <!-- BOOT: oriģinālais logotips, apmēram 3 s. Rāda tikai, atverot sākuma adresi. -->
 <div id="intro" class="intro hidden">

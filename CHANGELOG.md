@@ -6,6 +6,9 @@ Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](
 
 - Sinhronizācija ar Google Drive (04-04, 04-06): profila segvārds, individuālie rezultāti un to dzēšana, vingrinājums, šāvienu skaits un pamatkursa progress starp viena lietotāja ierīcēm. Stāvoklis redzams konta lapā. Dalībnieku dati netiek sinhronizēti. Ielikts īpašnieka Google klienta ID: poga „Pieteikties ar Google” ir ieslēgta. Pārbaudīts tikai ar imitētu Google.
 - Privātuma politika un noteikumi papildināti.
+- Testa un publiskās vides lapa pēc pirmās ielādes atveras bez interneta (03-15), ar mērķa atpazīšanas bibliotēku. Ar internetu vienmēr ielādē jaunāko versiju. Pārbaudīts tikai ar imitāciju.
+- Ielādes laikā vairs nerāda tekstu par START_WINDOWS.bat (B-14).
+- Bezmaksas izmēģinājumi ir divi, nevis trīs (10-05).
 
 ## [0.82.0] – 2026-12-31 (testa vidē)
 

@@ -26,6 +26,7 @@ const JOBS = [
   ...group('celi.cjs', ['individuali', 'kludas', 'atradumi', 'atsauksmes', 'uztversana', 'telefons', 'sarkanais', 'gulus', 'vesture', 'analize', 'krajums', 'vaditajs', 'sakumlapas']),
   { cmd: `konta.cjs ${PORT}` },
   { cmd: `drive.cjs ${PORT}` },
+  { cmd: `bezinterneta.cjs` },
   { cmd: `savienojums.cjs ${PORT}` },
   { cmd: `starpnieks.cjs ${PORT}` },
   // Divas pārlūka sesijas ar video plūsmu: noslogotā datorā 130 ms uzplaiksnījums pazūd (B-04), tāpēc skrien viena pati.

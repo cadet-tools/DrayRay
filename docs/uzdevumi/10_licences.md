@@ -16,7 +16,7 @@
 
 **Vēl jāatbild:** licenču veidi, termiņi un cenas (L1). Servera vieta apstiprinātajā plānā ir Apps Script ar Google tabulu (1. punkts); citu glabāšanu vispirms saskaņo ar īpašnieku.
 
-**Jau ir kodā:** `app/src/access/entitlements.js` (noteikumi, izslēgti ar `ENFORCE = false`), lapa `#/piekluve`. Tekstos un kodā vēl ir trīs izmēģinājumi: labo ar 10-05.
+**Jau ir kodā:** `app/src/access/entitlements.js` (noteikumi, izslēgti ar `ENFORCE = false`), lapa `#/piekluve`. Izmēģinājumu skaits kodā un tekstos ir divi (10-05, 01.01.).
 
 ## Darbi
 1. Apps Script licenču serveris ar Google tabulu: licences, vietas, kodi, izmēģinājumi, žurnāls.

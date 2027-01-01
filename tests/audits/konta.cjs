@@ -33,9 +33,9 @@ async function modules() {
   ok('ar maksu: bez pieslēgšanās nesāk', E.access({}, on).reason === 'signIn');
   let trials = [];
   for (const id of ['1', '2', '2', '3']) trials = E.useTrial(trials, id);
-  ok('viens eventId neskaitās divreiz', trials.length === 3);
+  ok('viens eventId neskaitās divreiz', trials.length === 3 && E.FREE_TRIALS === 2);
   const used = E.access({ user: { sub: '1' }, trials }, on);
-  ok('pēc trim izmēģinājumiem nesāk, bet rezultātus redz', !used.canStart && used.canViewResults && used.reason === 'trialsUsed', used);
+  ok('pēc diviem izmēģinājumiem nesāk, bet rezultātus redz', !used.canStart && used.canViewResults && used.reason === 'trialsUsed', used);
   ok('derīga licence ļauj, beigusies neļauj', E.access({ user: {}, trials, license: { until: 2000 } }, on).canStart && !E.access({ user: {}, trials, license: { until: 500 } }, on).canStart);
 
   const G = await load('account/google.js');

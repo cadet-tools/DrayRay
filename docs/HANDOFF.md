@@ -45,7 +45,9 @@ Lapa ir projekta vadības centrs: paralēlie darbi, rinda uz testa vidi, aprobā
 
 **Pēdējais pabeigtais:** J1 (01.01.2027.), zars `claude/project-thread-i44km8`, **nav testa vidē**: Drive sinhronizācija (`app/src/sync/`, tests `drive.cjs`), [Google klienta instrukcija](GOOGLE_KLIENTS.md). Pārbaudīts tikai ar imitētu Google. Īpašnieka Client ID ir `app/src/account/config.js` (01.01.). Ar īstu Google kontu vēl nav pārbaudīts; vajag testa versiju ar īpašnieka „jā”. Īpašnieks grib, lai Google strādā arī publiskajā versijā: tas pats klients, pirms publicēšanas Google konsolē „Publish app”.
 
-**Nākamais:** soļi J1–J8: 04. un 10. posms, darbs bez interneta un pārējais ([plāns](nodosana/PARALELA_IZSTRADE.md#3-plāns-pa-soļiem)). Pirms darba izlasi [jau izdarīto](nodosana/PARALELA_IZSTRADE.md#2-jau-izdarīts-neuzdot-un-nebūvēt-vēlreiz).
+**J3 (01.01.):** 2 izmēģinājumi (10-05), ielādes teksts (B-14), atvēršana bez interneta (03-15: `cloudflare/sw.js`, ko būvē `build-test.cjs`; tests `bezinterneta.cjs`). Nav testa vidē; bez interneta ar īstu ierīci nav pārbaudīts.
+
+**Nākamais:** soļi J2, J4–J8: 04. un 10. posms, darbs bez interneta un pārējais ([plāns](nodosana/PARALELA_IZSTRADE.md#3-plāns-pa-soļiem)). Pirms darba izlasi [jau izdarīto](nodosana/PARALELA_IZSTRADE.md#2-jau-izdarīts-neuzdot-un-nebūvēt-vēlreiz).
 
 ## Nepabeigts un spēkā no agrākajiem pavedieniem
 

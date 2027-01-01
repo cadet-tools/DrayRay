@@ -129,6 +129,10 @@ access/entitlements.js (noteikumi; programma vēl neizmanto) → vēlāk: server
 - **Sinhronizācija** (`sync/`, atsevišķs, nomaināms modulis, L37): katra ierīce raksta tikai savu failu `dryray-data-v1-<ierīce>.json` programmas slēptajā mapē un apvieno visus (kā RouteMaster „katra ierīce savu datni”). Šifrēšanas un paroles nav: te nav dalībnieku vārdu. Piekļuves marķieris ir atmiņā; pēc pārlādes pietiek ar vienu klikšķi. Pirmo reizi ieslēdzot, ierīce tiek piesaistīta Drive kontam (glabā tikai tā jaucējsummu); citu kontu noraida. Dzēšanas atzīmes: līdz 10 000. „Izdzēst datus šajā pārlūkā” Drive kopiju neaiztiek; tās dzēšana ir atsevišķa poga, un citas ieslēgtas ierīces to augšupielādēs no jauna.
 - **Vēl nav:** īsta Google pārbaude (vajag klienta ID), vadītāja nodarbību dati (04-08), Studio scenāriji (gaida O2), ceļveža, aktivitāšu bibliotēkas un balss ierakstu sinhronizācija.
 
+### Lapa bez interneta (03-15)
+
+Būvētajā vidē (`cloudflare/build-test.cjs`) `sw.js` saglabā pārlūkā visus programmas failus. Pieprasījumi vispirms iet tīklā, tāpēc jauna versija redzama uzreiz; saglabāto lieto tikai, ja tīkls neatbild. Palaižot `app/` lokāli, `sw.js` nav.
+
 ### Google Cloud projekts (Jāņa soļi)
 
 Soli pa solim: [GOOGLE_KLIENTS.md](GOOGLE_KLIENTS.md). Vajag tikai **Client ID**; client secret nevajag, to nesūta un repozitorijā neliek.

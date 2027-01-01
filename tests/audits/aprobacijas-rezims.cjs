@@ -173,7 +173,8 @@ const TESTS = {
   },
   // P22: nekas nepazūd, neizliekas par saglabātu, nedublējas un nepārraksta jaunāku.
   async bezsaiste(b) {
-    const p = await enter(await page(b));
+    // Jauno versiju imitē ar page.route, kas pakalpojuma strādnieka (sw.js) pieprasījumus neredz.
+    const p = await enter(await page(b, undefined, { serviceWorkers: 'block' }));
     await mock({ down: true });
     await rate(p, 'ok');
     await p.waitForFunction(() => document.querySelector('.ap-save').dataset.s === 'wait');
