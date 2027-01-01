@@ -136,10 +136,15 @@ function persist() {
 
 // Sagatavošanā redzams, no kura Studio scenārija ieliktas izvēles.
 const lessonScenario = () => (ownRole === 'instructor' && linkFits(saved.setup.scenario, state) ? saved.setup.scenario : null);
+// Nodarbības izmēģinājums: rezultātus nesaglabā, kamēr izvēlēts tas pats scenārijs. Pieteiktiem dalībniekiem saglabā vienmēr.
+// Atzīmi neglabā: pēc lapas pārlādes rezultātus atkal saglabā, lai nekas nepazūd nemanot.
+let lessonTrial = false;
+const isLessonTrial = () => lessonTrial && !currentLesson() && !!lessonScenario();
 function showPrepScenario() {
   if (document.body.dataset.view !== 'prep') return;
   const link = saved.setup.scenario || null;
-  prepBanner(el('prepScenario'), { link, fits: linkFits(link, state),
+  prepBanner(el('prepScenario'), { link, fits: linkFits(link, state), trial: isLessonTrial(), canTry: !currentLesson(),
+    onTrial(on) { audio.click(); lessonTrial = on; showPrepScenario(); },
     onRestore() {
       audio.click();
       menu.setExercise(link);
@@ -151,6 +156,7 @@ function showPrepScenario() {
       // Jauktais bez sava scenārija nepastāv: tad paliek parasta precizitātes sērija.
       if (link.mix && state.exercise === link.exercise) { state.exercise = 'p5'; state.shotCount = exercise('p5').shots; }
       delete saved.setup.scenario;
+      lessonTrial = false;
       menu.sync();
       renderPrepCards();
     } });
@@ -366,7 +372,7 @@ async function startDrill(drill, assign = null) {
 function lessonResult(shooter, shots) {
   const lane = currentLesson() ? loadQueue()?.lanes[shooter.index - 1] : null;
   if (lane?.stage === 'ready' && shooter.name === laneNames()[shooter.index - 1]) queueActions.seriesDone(lane.id);
-  if (shots.length) recordSeries(shooter.index, shooter.name, shots);
+  if (shots.length && !isLessonTrial()) recordSeries(shooter.index, shooter.name, shots);
 }
 
 // Individuālais treniņš: vispirms drošība, tad starts. „Vēlreiz” to neatkārto.
@@ -398,11 +404,13 @@ onStartTask(startTask);
 async function openScenario(scenario, { mode = 'solo', trial = false } = {}) {
   if (launching) return;
   if (mode === 'leader') {
+    if (trial && currentLesson()) { toast('sc.trialLesson', 'warn'); return; }
     if (currentLesson() && !(await confirmAction({ title: 'sc.lessonTitle', text: 'sc.lessonText', ok: 'sc.lessonOk' }))) return;
     audio.click();
     saved.role = 'instructor';
     useRole('instructor');
     saved.setup.scenario = linkOf(scenario) || undefined;
+    lessonTrial = trial;
     if (scenario.mix) saved.setup.exercise = undefined; // mērķus iedala no jauna, arī ja sastāvs mainīts
     menu.applyScenario(scenario);
     showDistance();
@@ -451,7 +459,7 @@ function applyProfile(v) {
 function showScenarioNote() {
   const note = el('scenarioNote');
   const link = session?.setup.lesson ? lessonScenario() : soloTask?.scenario;
-  const key = soloTask?.trial ? 'sc.trialNote' : link && link.name !== el('appTitle').textContent ? 'sc.note' : '';
+  const key = (session?.setup.lesson ? isLessonTrial() : soloTask?.trial) ? 'sc.trialNote' : link && link.name !== el('appTitle').textContent ? 'sc.note' : '';
   note.classList.toggle('hidden', !key);
   if (key) put(note, key, { name: link?.name || '' });
 }
@@ -504,6 +512,14 @@ const renderCameraPicks = cameraPicks({
     if (session) panel.showSettings(session.settings);
     renderPosts();
   }
+});
+// Pieteikšanās atver nodarbību, un tās rezultātus saglabā: izmēģinājums beidzas.
+el('regDlg').addEventListener('close', () => {
+  if (!lessonTrial || !currentLesson()) return;
+  lessonTrial = false;
+  toast('sc.trialEnded', 'ok');
+  showPrepScenario();
+  showScenarioNote();
 });
 initFeed({ saved, store });
 initSideWidth();
@@ -588,7 +604,8 @@ async function launch(isSolo, friends = 0, task = null, assign = null) {
   const scored = ex.scored;
   // Scenārijs, kuram pieder rezultāts. Nodarbībā to pārbauda brīdī, kad sērija beidzas: vingrinājumu varēja nomainīt.
   const link = () => (assign ? (soloTask === assign ? assign.scenario : null) : !isSolo && !friends ? lessonScenario() : null);
-  const trial = !!assign?.trial;
+  // Nodarbībā to pārbauda sērijas beigās: pa to laiku varēja pieteikties dalībnieki vai mainīties vingrinājums.
+  const trial = () => (assign ? !!assign.trial : !isSolo && !friends && isLessonTrial());
   const shotCount = task ? Infinity : assign?.shots ? assign.shots : isSolo || friends ? shotsFor(ex, state.shotCount) : state.shotCount;
   const common = {
     deviceIds, cameraLabels, shotCount, detectionMode, cameraProfile, sheets: task?.drill.sheets ? [...new Set(task.drill.sheets.flat())] : sheetsFor(ex.id), windowSheets: (!task?.lesson && task?.drill.sheets) || null, ownSheets: (task?.lesson && task.drill.sheets) || null, openPhone: RELAY_URL ? openPhoneDialog : null,
@@ -605,7 +622,7 @@ async function launch(isSolo, friends = 0, task = null, assign = null) {
       shooter.distance = state.distance || null;
       // Izaicinājumu un kursa sēriju ieskaita tikai pilnu.
       const whole = isSolo && soloTask === assign && assign && shooter.shots.length >= shotCount ? assign : null;
-      const kept = scored && !trial && shooter.shots.length ? addResult({ exercise: ex.id, participant: isSolo ? 0 : shooter.index, group: !isSolo, distance: shooter.distance, shots: shooter.shots, task: whole?.tag() || '',
+      const kept = scored && !trial() && shooter.shots.length ? addResult({ exercise: ex.id, participant: isSolo ? 0 : shooter.index, group: !isSolo, distance: shooter.distance, shots: shooter.shots, task: whole?.tag() || '',
         ...stamp(link()),
         set: isSolo ? '' : current.setId,
         // Logā var jau būt nākamais dalībnieks (names): rezultāts pieder tam, kas šāva.
@@ -613,12 +630,12 @@ async function launch(isSolo, friends = 0, task = null, assign = null) {
       shooter.resultId = kept?.eventId || null;
       if (kept?.unsaved) toast('toast.historyFull', 'warn');
       whole?.done(kept);
-      if (scored && !trial && !isSolo && shooter.shots.length) recordSeries(shooter.index, shooter.name, shooter.shots);
+      if (scored && !trial() && !isSolo && shooter.shots.length) recordSeries(shooter.index, shooter.name, shooter.shots);
     },
     // Vadītājs labojis beigtu sēriju: tāpat jālabo vēsture un rezultātu ekrāns.
     onCorrect(shooter, before) {
       if (shooter.resultId) shooter.resultId = replaceResult(shooter.resultId, shooter.shots);
-      if (scored && !isSolo) replaceSeries(shooter.index, before, shooter.shots);
+      if (scored && !trial() && !isSolo) replaceSeries(shooter.index, before, shooter.shots);
     }
   };
   const current = new Session(isSolo

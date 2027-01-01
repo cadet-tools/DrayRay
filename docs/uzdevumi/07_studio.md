@@ -19,7 +19,9 @@ Pilnais komplekts GitHub uz 0.83.0 (`0b0e2ba`): 188 no 188 grupām, 3501 pārbau
 | [Jauktie](15_jauktie_vingrinajumi.md) | Vadītāja nodarbībā: katram dalībniekam savi mērķi vienā logā, punkti pa daļām un kopā |
 | ST16 | 6., 7., 11., 13.: `tests/audits/scenariji.cjs`; 14.: pilnais komplekts |
 
-**Nav:** izmēģināšana vadītāja nodarbībā (tikai individuāli), savs „šaut / nešaut” treniņš, trases un pasākumi (06-03), zonu punkti brīvajā treniņā (07-08) un kodi 13.–48. (07-07; abi pēc īpašnieka „jā”), loga kameras un papildu mērķu maiņa Studio (paliek logā, jo vajag kameras attēlu), kameras uztveršanas slīdņi Studio (paliek treniņa iestatījumos; profils tos ietver).
+**Pēc 0.83.0 uzbūvēts zarā `claude/project-thread-u4vne5` (testa vidē nav):** izmēģināšana bez saglabāšanas vadītāja nodarbībā. Ieslēdz Studio vai sagatavošanas skatā; vēsturē un tablo neko neraksta. Ja notiek nodarbība ar pieteikšanos, rezultātus saglabā vienmēr; pēc lapas pārlādes izmēģinājums ir izslēgts. Pārbaude: `scenariji.cjs izmeginasana` un skartās blakus grupas izturētas (imitācija); pilnais komplekts pirms izvietošanas.
+
+**Nav:** savs „šaut / nešaut” treniņš, trases un pasākumi (06-03), zonu punkti brīvajā treniņā (07-08) un kodi 13.–48. (07-07; abi pēc īpašnieka „jā”), loga kameras un papildu mērķu maiņa Studio (paliek logā, jo vajag kameras attēlu), kameras uztveršanas slīdņi Studio (paliek treniņa iestatījumos; profils tos ietver).
 
 **Aprobācijas soļi** (CONTROL AP-160 līdz AP-164):
 

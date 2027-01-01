@@ -110,8 +110,8 @@ export class DrillView {
   // session jau palaista; options no drillOptions.
   // task: dienas izaicinājums vai kursa nodarbība (app.js launch): { tag(), done(record), route, back }.
   // lesson: { groupName(), onResult(shooter, shots) } — vadītāja nodarbība: dalībnieki ir tie, kas ir pozīcijās.
-  // scenario: saite uz Studio scenāriju (scenarios/link.js), kuram pieder rezultāts. trial: izmēģinājums, neko nesaglabā.
-  open({ drill, session, options, history, lesson = null, task = null, scenario = null, trial = false }) {
+  // scenario: saite uz Studio scenāriju (scenarios/link.js), kuram pieder rezultāts. trial(): vai tagad ir izmēģinājums, kura rezultātu nesaglabā.
+  open({ drill, session, options, history, lesson = null, task = null, scenario = null, trial = () => false }) {
     this.close();
     const d = options.minScore && drill.pass ? { ...drill, pass: { minScore: options.minScore } } : drill;
     Object.assign(this, { drill: d, session, options, history, lesson, task, scenario, trial });
@@ -286,7 +286,7 @@ export class DrillView {
     for (const p of players) {
       const shooter = p.shooters[0];
       const shots = this._split(p.all);
-      if (shots.length && !this.trial) {
+      if (shots.length && !this.trial()) {
         const kept = addResult({ exercise: drill.id, participant: this.lesson ? shooter.index : drill.duel ? p.n : 0, group: !!(drill.duel || this.lesson), distance: this.history.distance(), shots, task: this.task?.tag() || '',
           ...(drill.id === MIX_ID ? { mix: mixRecord(this.run, p) } : {}), ...stamp(this.scenario),
           set: drill.duel || this.lesson ? this.run.session.setId : '',

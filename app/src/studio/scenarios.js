@@ -200,10 +200,12 @@ function details(redraw, dialog) {
   const phone = document.documentElement.classList.contains('phone');
   const now = currentRole() === 'instructor' ? 'leader' : 'solo';
   const fits = [now, now === 'solo' ? 'leader' : 'solo'].filter((mode) => !store.obstacles(s, mode).length && !(phone && mode === 'leader'));
+  // Izmēģina tajā pašā vidē. Gatavajam nodarbībā saites nav (scenarios/link.js), tāpēc to izmēģina individuāli.
+  const tryIn = fits.find((mode) => mode === 'solo' || !isReady);
   const openers = dialog ? [] : [
     fits[0] ? button('sc.use', () => openScenario(s, { mode: fits[0] }), { class: 'go', 'data-key': 'sc-use' }) : tx('button', 'sc.use', { type: 'button', disabled: true, 'data-key': 'sc-use' }),
     fits[1] ? button(OPEN_KEYS[fits[1]], () => openScenario(s, { mode: fits[1] }), { 'data-key': 'sc-use2' }) : null,
-    fits.includes('solo') ? button('sc.try', () => openScenario(s, { mode: 'solo', trial: true }), { 'data-key': 'sc-try' }) : null];
+    tryIn ? button('sc.try', () => openScenario(s, { mode: tryIn, trial: true }), { 'data-key': 'sc-try' }) : null];
   const where = fits[0] ? (fits[0] === 'solo' ? 'sc.opensSolo' : 'sc.opensLeader') : null;
   const copy = () => edit(store.copyOf(s, t('sc.copyName', { name: s.name })), true, redraw);
   return [
