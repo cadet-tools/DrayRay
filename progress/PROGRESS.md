@@ -1,13 +1,13 @@
 # DRYRAY progress un plāns
 
-Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2027-01-01T21:25:12Z.
+Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2027-01-01T22:00:42Z.
 
 Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.82.0 (balss apmācība, jauktie vingrinājumi, vadības lapas zīmējums; gaida tavu pārbaudi). Izvietošanā: nekas.
 
 ## Progress pēc prasību skaita
 
-- Uzbūvēts: 119/145 (82%), kods vai darbs ir gatavs
-- Automātiski pārbaudīts: 109/135 (81%), ar imitētu kameru
+- Uzbūvēts: 120/145 (83%), kods vai darbs ir gatavs
+- Automātiski pārbaudīts: 110/135 (81%), ar imitētu kameru
 - Testa vidē: 90/126 (71%), ir vai ir bijis testa vidē
 - Praktiski aprobēts: 9/133 (7%), Jānis, ar īstām ierīcēm
 - Publicēts: 32/132 (24%), programma izvietota publiskajā vidē
@@ -86,7 +86,7 @@ Pašlaik nekas.
 - W32 · Darba plāns abiem kontiem · Kurš konts ko dara un kādā secībā; atbildes L35–L39 · posms K · Claude (Outland konts) · zars claude/project-thread-r9jpnf · versija – · sākts 2027-01-01 · pēdējā darbība 2027-01-01T19:53:58Z · Uzbūvēts · Gaida tavu apskati · jāturpina no: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-r9jpnf/docs/nodosana/PARALELA_IZSTRADE.md 3. sadaļa
 - W31 · Dokumentācija abiem Claude kontiem · Lai otrs konts var pārņemt un neatkārto izdarīto · posms K · Claude (Outland konts) · zars claude/project-thread-7r5tql · versija – · sākts 2027-01-01 · pēdējā darbība 2027-01-01T19:00:31Z · Uzbūvēts · Gaida tavu apskati · jāturpina no: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-r9jpnf/docs/nodosana/PARALELA_IZSTRADE.md
 - W30 · Licences un īpašnieka panelis · 10. posms · posms 10 · Claude (Jāņa konts) · zars  · versija – · sākts  · pēdējā darbība 2027-01-01T19:53:58Z · Plānots · Pēc W29, jo serveris pārbauda Google identitāti; licenču veidi un termiņi gaida L1 · jāturpina no: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-r9jpnf/docs/nodosana/PARALELA_IZSTRADE.md 3. sadaļa
-- W29 · Google pieslēgšanās, konti un Drive · 04. posms · posms 04 · Claude (Jāņa konts) · zars claude/project-thread-i44km8 · versija – · sākts 2027-01-01T20:47:14Z · pēdējā darbība 2027-01-01T20:47:14Z · Izstrādē · Testa versijai vajag tavu „jā”. Nesākts: 04-08 · jāturpina no: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-i44km8/docs/HANDOFF.md
+- W29 · Google pieslēgšanās, konti un Drive · 04. posms · posms 04 · Claude (Jāņa konts) · zars claude/project-thread-i44km8 · versija – · sākts 2027-01-01T20:47:14Z · pēdējā darbība 2027-01-01T22:00:42Z · Izstrādē · Testa versijai vajag tavu „jā”; jautājums par sinhronizācijas paroli · jāturpina no: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-i44km8/docs/HANDOFF.md
 - W28 · DRYRAY Studio pabeigšana · 07. posms un konfigurāciju pārvaldība abos režīmos · posms 07 · Claude (Outland konts) · zars claude/project-thread-u4vne5 · versija – · sākts 2027-01-01T19:57:00Z · pēdējā darbība 2027-01-01T20:50:33Z · Uzbūvēts · Gaida tavu „jā” jaunai testa versijai; 07-07 un 07-08 tikai pēc tava „jā” · jāturpina no: docs/uzdevumi/07_studio.md zarā claude/project-thread-u4vne5 (kods 52b64ee). O1–O4 uzbūvēti. Pilnais komplekts lokāli: 187 no 188 grupām, 3497 pārbaudes (imitācija); tekstu atslēgu kļūda izlabota, skartās grupas atkārtotas un izturētas.
 - W20 · 13 posmu plāna turpināšana · Izstrāde paralēli tavai aprobācijai · posms 09 · Claude · zars claude/project-thread-wquo68 · https://github.com/cadet-tools/DrayRay/pull/34 · versija 0.82.0 · sākts 2026-12-31 · pēdējā darbība 2026-12-31T15:02:32Z · Gaida Jāņa aprobāciju · Gaida tavu pārbaudi · jāturpina no: docs/HANDOFF.md zarā r9jpnf
 - W27 · Jauktie vingrinājumi Studio · Pats saliec vingrinājumu no daļām · posms 07 · Claude · zars claude/project-thread-heaw0a · https://github.com/cadet-tools/DrayRay/pull/34 · versija 0.82.0 · sākts 2026-12-31 · pēdējā darbība 2026-12-31T15:02:32Z · Gaida Jāņa aprobāciju · Gaida tavu pārbaudi; vadītāja nodarbībā vēl nav · jāturpina no: docs/arhivs/HANDOFF_vesture_lidz_0.82.md zarā r9jpnf
@@ -871,7 +871,7 @@ Pašlaik nekas.
 - 04-05 [Gaida Jāņa aprobāciju] Progresa līkne, datu lejupielāde un dzēšana · Claude · 0.75.0 · 12-23 · Līkne ar rekordu un nedēļas pēc kārtas; datu lejupielāde un dzēšana jau bija. Testa vidē kopš 0.77.0 · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
 - 04-06 [Izstrādē] Vēsturi saglabāt Google kontā (arī dalībniekam) · Claude (Jāņa konts) · 12-25 · Savi individuālie rezultāti sinhronizējas (zarā i44km8, imitācija). Dalībnieka „Saglabāt sev” ir 09-04 un vēl nav · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - 04-07 [Atlikts] Cita veida kontu reģistrācija, ne tikai Google · 2027-01-01 · Nākamajās versijās (L28, 01.01.) · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
-- 04-08 [Plānots] Vadītāja nodarbību dati ar dalībnieku vārdiem sinhronizējas starp viņa ierīcēm caur Google Drive · Claude (Jāņa konts) · 2027-01-01 · L37, 01.01.; kā RouteMaster; pēc 04-04, kopā ar privātuma politiku · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- 04-08 [Automātiskās pārbaudes izturētas] Vadītāja nodarbību dati ar dalībnieku vārdiem sinhronizējas starp viņa ierīcēm caur Google Drive · Claude (Jāņa konts) · 2027-01-01 · Uzbūvēts zarā i44km8 bez atsevišķas paroles (jautājums tev), pārbaudīts ar imitētu Google; nav testa vidē · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 
 ## 05 · Vingrinājumi, dueļi, mērķi, projektors
 
