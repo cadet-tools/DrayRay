@@ -1,17 +1,17 @@
 {
- "updated": "2027-01-01T22:31:53Z",
+ "updated": "2027-01-01T23:19:18Z",
  "versions": {
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
   "publicUrl": "https://dryray.cadet-latvia.workers.dev",
-  "test": "0.82.0",
-  "testNote": "balss apmācība, jauktie vingrinājumi, vadības lapas zīmējums; gaida tavu pārbaudi",
+  "test": "0.83.0",
+  "testNote": "Studio scenāriji nodarbībā, iestatījumu profili, jauktie vadītājam; gaida tavu pārbaudi",
   "testUrl": "https://dryray-tests.cadet-latvia.workers.dev",
   "deploying": []
  },
  "now": [
-  "0.82.0 ir testa vidē un gaida tavu pārbaudi.",
-  "0.83.0 ar Studio iet uz testa vidi: notiek pilnās pārbaudes."
+  "0.83.0 ir testa vidē un gaida tavu pārbaudi: Studio (AP-160 līdz AP-164) un iepriekšējie 0.82.0 soļi.",
+  "Jāņa konts: Google, Drive, konti un licences."
  ],
  "ask": [
   "Aprobē testa versiju 0.82.0 testa vidē ar slēdzi „Aprobācija”: 152 pārbaudes soļi. Jaunie ir AP-150 līdz AP-159; atkārto AP-143, AP-145 līdz AP-149",
@@ -2291,14 +2291,15 @@
    "goal": "Savi treniņi, trases un pasākumi.",
    "items": [
     {
-     "s": "built",
+     "s": "test",
      "t": "Veidot, izmēģināt, saglabāt, eksportēt un importēt savus uzdevumus",
      "d": "12-23",
      "id": "07-01",
-     "st": "built",
+     "st": "approval",
      "facts": {
       "built": true,
-      "auto": true
+      "auto": true,
+      "test": true
      },
      "agent": "Claude (Outland konts)",
      "history": [
@@ -2313,9 +2314,14 @@
       [
        "2027-01-01T20:50:33Z",
        "built"
+      ],
+      [
+       "2027-01-01T23:19:18Z",
+       "approval"
       ]
      ],
-     "n": "Uzbūvēts zarā u4vne5: scenārijs atveras sagatavošanā, izmēģināšana bez saglabāšanas (individuāli). Trases ir atsevišķs darbs (06-03)"
+     "n": "Testa vidē: Scenārijs atveras sagatavošanā, izmēģināšana bez saglabāšanas (individuāli). Trases ir atsevišķs darbs (06-03). Pārbaudīts tikai ar imitāciju, gaida tavu pārbaudi",
+     "ver": "0.83.0"
     },
     {
      "s": "test",
@@ -2478,10 +2484,11 @@
      "id": "07-09",
      "t": "Studio no loga atver tā loga iestatīšanu, no augšējā paneļa kopējo; vizualizācijas un skaidrojumi",
      "d": "2026-12-29",
-     "st": "built",
+     "st": "approval",
      "facts": {
       "built": true,
-      "auto": true
+      "auto": true,
+      "test": true
      },
      "na": [],
      "agent": "Claude (Outland konts)",
@@ -2497,10 +2504,15 @@
       [
        "2027-01-01T20:50:33Z",
        "built"
+      ],
+      [
+       "2027-01-01T23:19:18Z",
+       "approval"
       ]
      ],
-     "s": "built",
-     "n": "Uzbūvēts zarā u4vne5: no loga tikai šī loga iestatījumi, citur kopīgie; testa vidē vēl nav"
+     "s": "test",
+     "n": "Testa vidē: No loga tikai šī loga iestatījumi, citur kopīgie. Pārbaudīts tikai ar imitāciju, gaida tavu pārbaudi",
+     "ver": "0.83.0"
     },
     {
      "id": "07-10",
@@ -2569,10 +2581,11 @@
      "id": "07-12",
      "t": "Studio ST01–ST16 pārējie soļi: atvēršana nodarbībā, rezultātu sasaiste, profili, aprīkojums, Drive",
      "d": "2026-12-29",
-     "st": "built",
+     "st": "approval",
      "facts": {
       "built": true,
-      "auto": true
+      "auto": true,
+      "test": true
      },
      "na": [],
      "agent": "Claude (Outland konts)",
@@ -2588,10 +2601,15 @@
       [
        "2027-01-01T20:50:33Z",
        "built"
+      ],
+      [
+       "2027-01-01T23:19:18Z",
+       "approval"
       ]
      ],
-     "s": "built",
-     "n": "Uzbūvēts zarā u4vne5: atvēršana, rezultātu sasaiste, profili, aprīkojuma pārskats, dzēšanas atzīmes. Drive pieslēdz Jāņa konts (J2); testa vidē vēl nav"
+     "s": "test",
+     "n": "Testa vidē: Atvēršana, rezultātu sasaiste, profili, aprīkojuma pārskats, dzēšanas atzīmes. Drive pieslēdz Jāņa konts (J2). Pārbaudīts tikai ar imitāciju, gaida tavu pārbaudi",
+     "ver": "0.83.0"
     },
     {
      "id": "07-13",
@@ -2606,7 +2624,7 @@
      "na": [],
      "agent": "Claude",
      "ver": "0.82.0",
-     "n": "Testa vidē kopš 0.82.0 individuāli; pārbaudīts tikai ar imitāciju, gaida tavu pārbaudi. Vadītāja nodarbībā uzbūvēts zarā u4vne5, testa vidē vēl nav",
+     "n": "Testa vidē: Individuāli kopš 0.82.0, vadītāja nodarbībā kopš 0.83.0. Pārbaudīts tikai ar imitāciju, gaida tavu pārbaudi",
      "history": [
       [
        "2026-12-31T13:10:59Z",
@@ -4179,6 +4197,10 @@
  "log": [
   [
    "2027-01-02",
+   "0.83.0 ir testa vidē: Studio scenāriji nodarbībā, iestatījumu profili, jauktie vadītājam; pārbaudīts ar imitāciju un tiešsaistē"
+  ],
+  [
+   "2027-01-02",
    "Atļauta 0.83.0 (Studio) testa vidē; centrālā datubāze būs Cloudflare D1 (L40)"
   ],
   [
@@ -4506,9 +4528,7 @@
   "Atlikts: Cenas, licences veids, juridiskā persona un rekvizīti",
   "Vai pamatkursa astoņu nodarbību teksti der?"
  ],
- "queue": [
-  "0.83.0 Studio: scenāriji nodarbībā, iestatījumi, profili, jauktie vadītājam: gaida pārbaudes"
- ],
+ "queue": [],
  "deploy": [
   {
    "id": "D1",
@@ -4726,12 +4746,13 @@
    "agent": "Claude (Outland konts)",
    "branch": "claude/project-thread-u4vne5",
    "pr": "https://github.com/cadet-tools/DrayRay/pull/34",
-   "checks": "Lokāli 187 no 188 grupām, atlikusī izlabota un atkārtota (imitācija); pirms izvietošanas GitHub palaiž pilno komplektu",
+   "checks": "Pilnais komplekts GitHub: 188 no 188 grupām, 3501 pārbaude (imitācija); dzīvajā adresē pārbaudīta",
    "order": 9,
    "depends": "0.82.0",
    "why": "Tavs vārds 02.01. 00:30: „Atļauju izvietot jauno Studio versiju esošajā DRYRAY testa vidē pēc sekmīgām pārbaudēm”",
-   "state": "checks",
-   "changed": "2027-01-01T22:31:53Z"
+   "state": "ready",
+   "changed": "2027-01-01T23:19:18Z",
+   "done": true
   }
  ],
  "work": [
@@ -4869,13 +4890,13 @@
    "phase": "07",
    "agent": "Claude (Outland konts)",
    "branch": "claude/project-thread-u4vne5",
-   "pr": "",
-   "ver": "–",
+   "pr": "https://github.com/cadet-tools/DrayRay/pull/34",
+   "ver": "0.83.0",
    "started": "2027-01-01T19:57:00Z",
-   "last": "2027-01-01T22:31:53Z",
-   "status": "testing",
-   "blockers": "Notiek pārbaudes pirms testa vides; 07-07 un 07-08 tikai pēc tava „jā”",
-   "resume": "docs/uzdevumi/07_studio.md zarā claude/project-thread-u4vne5 (kods 52b64ee). O1–O4 uzbūvēti. Pilnais komplekts lokāli: 187 no 188 grupām, 3497 pārbaudes (imitācija); tekstu atslēgu kļūda izlabota, skartās grupas atkārtotas un izturētas.",
+   "last": "2027-01-01T23:19:18Z",
+   "status": "approval",
+   "blockers": "Gaida tavu pārbaudi (AP-160 līdz AP-164); 07-07 un 07-08 tikai pēc tava „jā”",
+   "resume": "docs/uzdevumi/07_studio.md zarā claude/project-thread-r9jpnf",
    "items": [
     "07-01",
     "07-07",
@@ -5819,6 +5840,94 @@
   }
  ],
  "approvals": [
+  {
+   "id": "A19",
+   "ver": "0.83.0",
+   "deployed": "2027-01-01T23:19:18Z",
+   "items": [
+    "07-01",
+    "07-09",
+    "07-12",
+    "07-13"
+   ],
+   "fixes": "Studio: scenārija atvēršana sagatavošanā, izmēģināšana bez saglabāšanas, scenārijs rezultātos, loga un kopīgie iestatījumi, profili, jauktie vingrinājumi vadītāja nodarbībā. Viss no 0.82.0 paliek",
+   "retests": "AP-55, AP-121, AP-128, AP-138 un AP-158, jo šīs sadaļas ir mainītas. 0.82.0 soļi un agrākie rezultāti paliek.",
+   "how": "Atver testa vidi, pārlādē, pārliecinies par versiju 0.83.0. Automātiski pārbaudīts tikai ar imitāciju.",
+   "decision": "",
+   "bugs": [],
+   "links": [
+    [
+     "Testa vide",
+     "https://dryray-tests.cadet-latvia.workers.dev"
+    ],
+    [
+     "PR 34",
+     "https://github.com/cadet-tools/DrayRay/pull/34"
+    ]
+   ],
+   "checks": [
+    {
+     "id": "AP-160",
+     "t": "Studio scenārijs nodarbībā",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-161",
+     "t": "Scenārijs individuāli un izmēģināšana bez saglabāšanas",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-162",
+     "t": "Studio no dalībnieka loga maina tikai šo logu",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-163",
+     "t": "Iestatījumu profils",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-164",
+     "t": "Jauktais vingrinājums nodarbībā",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-55",
+     "t": "Loga iestatījumos poga „Vadības lapas” atver Studio; ekrānā līdz 1340 px augšējā joslā Studio pogas nav",
+     "result": "none",
+     "note": "Atkārtot: sadaļa mainīta 0.83.0"
+    },
+    {
+     "id": "AP-121",
+     "t": "Iemesls pie neaktīvas pogas „Uz treniņu”",
+     "result": "none",
+     "note": "Atkārtot: sadaļa mainīta 0.83.0"
+    },
+    {
+     "id": "AP-128",
+     "t": "Studio scenāriju bibliotēka",
+     "result": "none",
+     "note": "Atkārtot: sadaļa mainīta 0.83.0"
+    },
+    {
+     "id": "AP-138",
+     "t": "Studio gatavie scenāriji vadītāja nodarbībai",
+     "result": "none",
+     "note": "Atkārtot: sadaļa mainīta 0.83.0"
+    },
+    {
+     "id": "AP-158",
+     "t": "Jaukts vingrinājums Studio",
+     "result": "none",
+     "note": "Atkārtot: sadaļa mainīta 0.83.0"
+    }
+   ]
+  },
   {
    "id": "A18",
    "ver": "0.82.0",
@@ -8805,6 +8914,27 @@
  ],
  "releases": [
   {
+   "v": "0.83.0",
+   "date": "2027-01-02",
+   "summary": "Studio: scenāriji nodarbībā, loga un kopīgie iestatījumi, profili, jauktie vingrinājumi vadītājam",
+   "agent": "Claude (Outland konts)",
+   "commit": "0b0e2ba",
+   "pr": "https://github.com/cadet-tools/DrayRay/pull/34",
+   "checks": "Pilnais komplekts GitHub: 188 no 188 grupām, 3501 pārbaude (imitācija); dzīvajā adresē pārbaudīta",
+   "env": "Testa vidē",
+   "approbation": "Nav pārbaudīts",
+   "published": false,
+   "table": "",
+   "tests": [
+    {
+     "type": "Pilnais komplekts GitHub, imitēta kamera",
+     "status": "passed",
+     "date": "2027-01-01T23:19:18Z",
+     "url": "https://github.com/cadet-tools/DrayRay/actions/runs/53209914035"
+    }
+   ]
+  },
+  {
    "v": "0.82.0",
    "date": "2026-12-31",
    "summary": "Labojumi pēc 0.81.0 pārbaudes, balss apmācība, jauktie vingrinājumi Studio, vadības lapas zīmējums",
@@ -10373,7 +10503,8 @@
   "2027-01-01T20:50:33Z#0a21f5",
   "2027-01-01T21:25:12Z#b2063d",
   "2027-01-01T22:00:42Z#f698e2",
-  "2027-01-01T22:31:53Z#25265e"
+  "2027-01-01T22:31:53Z#25265e",
+  "2027-01-01T23:19:18Z#98dc84"
  ],
  "notes": [
   {
@@ -16394,15 +16525,113 @@
    "todoEn": "Put a target and a control sheet in front of the camera, then move them further away. Shoot a series and look at the large camera view.",
    "expect": "Arī lielajā skatā vadības lapa ir iekrāsota. Kodu cipari, „AUGŠA” un trāpījumu punkti samazinās līdz ar lapu un nenosedz to.",
    "expectEn": "The control sheet is tinted in the large view too. The code numbers, “TOP” and the hit dots shrink with the sheet and do not cover it."
+  },
+  {
+   "id": "AP-160",
+   "m": "nodarbiba",
+   "at": [
+    "studio",
+    "nodarbiba"
+   ],
+   "req": [
+    "07-12",
+    "07-01"
+   ],
+   "need": [
+    "P",
+    "L"
+   ],
+   "t": "Studio scenārijs nodarbībā",
+   "en": "Studio scenario in a lesson",
+   "todo": "Studio, „Scenāriji”: atver scenāriju, kas der vadītājam, un spied „Atvērt sagatavošanā”. Izej sagatavošanas posmus, kaut ko nomaini un izšauj sēriju.",
+   "todoEn": "Studio, Scenarios: open a scenario that suits a leader and press Open in preparation. Go through the steps, change something and shoot a series.",
+   "expect": "Vingrinājums, attālums un pozīcijas jau ir ielikti, visu var mainīt, pats scenārijs paliek, kāds bija. Drošība jāapstiprina kā parasti. Rezultātos un vēsturē redzams scenārija nosaukums.",
+   "expectEn": "Exercise, distance and positions are already set and can be changed; the scenario itself stays as it was. Safety is confirmed as usual. Results and history show the scenario name."
+  },
+  {
+   "id": "AP-161",
+   "m": "studio",
+   "at": [
+    "studio"
+   ],
+   "req": [
+    "07-01"
+   ],
+   "need": [
+    "P",
+    "L"
+   ],
+   "t": "Scenārijs individuāli un izmēģināšana bez saglabāšanas",
+   "en": "Individual scenario and trial without saving",
+   "todo": "Studio atver savu scenāriju. Vispirms „Izmēģināt bez saglabāšanas” un izšauj sēriju, tad „Atvērt sagatavošanā” un izšauj vēlreiz.",
+   "todoEn": "Open your scenario in Studio. First Try without saving and shoot a series, then Open in preparation and shoot again.",
+   "expect": "Pēc izmēģinājuma vēsturē jauna ieraksta nav. Otrā sērija ir vēsturē ar scenārija nosaukumu un redzama arī scenārija skatā.",
+   "expectEn": "The trial adds nothing to history. The second series is in history with the scenario name and also in the scenario view."
+  },
+  {
+   "id": "AP-162",
+   "m": "studio",
+   "at": [
+    "studio",
+    "nodarbiba"
+   ],
+   "req": [
+    "07-09"
+   ],
+   "need": [],
+   "t": "Studio no dalībnieka loga maina tikai šo logu",
+   "en": "Studio from a participant window changes only that window",
+   "todo": "Nodarbībā ar diviem dalībniekiem no 2. dalībnieka loga atver Studio, cilni „Iestatījumi”, un maini „Tvert ap mērķi”. Tad Studio atver no augšējās joslas vai treniņa iestatījumiem.",
+   "todoEn": "In a lesson with two participants open Studio from window 2, Settings tab, and change Capture around the target. Then open Studio from the top bar or the training settings.",
+   "expect": "No loga mainās tikai 2. dalībnieks un virsrakstā redzams, kurš logs atvērts. No augšas atveras kopīgie iestatījumi.",
+   "expectEn": "From the window only participant 2 changes and the heading says which window is open. From the top the common settings open."
+  },
+  {
+   "id": "AP-163",
+   "m": "studio",
+   "at": [
+    "studio"
+   ],
+   "req": [
+    "07-12"
+   ],
+   "need": [],
+   "t": "Iestatījumu profils",
+   "en": "Settings profile",
+   "todo": "Studio, „Iestatījumi”: saglabā pašreizējos iestatījumus ar nosaukumu, nomaini dažus slēdžus un spied „Ielikt”.",
+   "todoEn": "Studio, Settings: save the current settings under a name, change a few switches and press Apply.",
+   "expect": "Iestatījumi atgriežas tādi, kādi bija saglabāti; kalibrācija un mērķu vietas nemainās.",
+   "expectEn": "The settings return to what was saved; calibration and target places do not change."
+  },
+  {
+   "id": "AP-164",
+   "m": "vingrinajumi",
+   "at": [
+    "studio",
+    "vingrinajumi"
+   ],
+   "req": [
+    "07-13"
+   ],
+   "need": [
+    "P",
+    "L"
+   ],
+   "t": "Jauktais vingrinājums nodarbībā",
+   "en": "Mixed exercise in a lesson",
+   "todo": "Studio saliec jaukto no divām daļām, spied „Atvērt sagatavošanā” nodarbībai ar diviem dalībniekiem. Izdrukā četras lapas ar dažādiem numuriem, noliec tās un izšauj.",
+   "todoEn": "In Studio build a mix of two parts and open it in preparation for a lesson with two participants. Print four sheets with different numbers, place them and shoot.",
+   "expect": "Katram dalībniekam savas lapas ir vienā logā, punkti redzami pa daļām un kopā. Par nepareizu lapu programma brīdina.",
+   "expectEn": "Each participant has their own sheets in one window, points are shown per part and in total. The app warns about a wrong sheet."
   }
  ],
  "branches": [
   {
    "ref": "claude/project-thread-u4vne5",
    "kind": "active",
-   "commit": "52b64ee",
+   "commit": "0b0e2ba",
    "what": "Studio O1–O4 (07. posms)",
-   "n": "no r9jpnf aec88be; atgriežas r9jpnf ar nākamo testa versiju pēc tava „jā”",
+   "n": "Viss ir r9jpnf un testa vidē ar 0.83.0",
    "date": "2027-01-01"
   },
   {
@@ -16505,10 +16734,10 @@
   {
    "ref": "claude/project-thread-r9jpnf",
    "kind": "active",
-   "commit": "23d1d23",
-   "date": "2026-12-31",
-   "what": "Vienotā testa versija 0.82.0: jaunākais kods un spēkā esošie dokumenti",
-   "n": "visa gatavā funkcionalitāte vienuviet (konsolidācija 31.12.); pēc 23d1d23 tikai dokumenti; jaunu darbu sāk no šejienes un atgriež šeit; push pārraksta testa vidi",
+   "commit": "0b0e2ba",
+   "date": "2027-01-02",
+   "what": "Vienotā testa versija 0.83.0: jaunākais kods un spēkā esošie dokumenti",
+   "n": "visa gatavā funkcionalitāte vienuviet (konsolidācija 31.12.); pēc 0b0e2ba tikai dokumenti; jaunu darbu sāk no šejienes un atgriež šeit; push pārraksta testa vidi",
    "pr": "34 atvērts (melnraksts)"
   },
   {
@@ -16989,7 +17218,7 @@
   }
  ],
  "integration": {
-  "status": "Gatava: visa gatavā funkcionalitāte ir vienā versijā 0.82.0 (zars r9jpnf, 23d1d23), un tā ir testa vidē; pārbaudes ar imitāciju",
+  "status": "Visa gatavā funkcionalitāte ir vienā versijā 0.83.0 (zars r9jpnf, 0b0e2ba), un tā ir testa vidē; pārbaudes ar imitāciju. Jāņa konta zars i44km8 vēl nav ieliets",
   "order": [
    "Izdarīts: dokumentācija, aprobācijas režīms un CONTROL iekļauti testa versijā; pilnās pārbaudes izturētas; izvietots testa vidē",
    "Tagad: tava praktiskā aprobācija testa vidē ar slēdzi «Aprobācija»",
@@ -17000,9 +17229,8 @@
   ],
   "blockers": [
    "Testa vide ir viena: katrs push zarā r9jpnf vai PR to pārraksta, tāpēc vajag Jāņa piekrišanu",
-   "0.50.0–0.82.0 pārbaudīts galvenokārt ar imitāciju; publicēšanai vajag praktisko aprobāciju",
-   "mwjxn4-03f konfliktē ar testa zaru 14 failos",
-   "Pilnais pārbaužu komplekts GitHub uz 0.82.0 commit vēl nav izturēts (bija īsā pārbaude); obligāts pirms publicēšanas"
+   "0.50.0–0.83.0 pārbaudīts galvenokārt ar imitāciju; publicēšanai vajag praktisko aprobāciju",
+   "mwjxn4-03f konfliktē ar testa zaru 14 failos"
   ],
   "prs": [
    {
@@ -17015,7 +17243,7 @@
    },
    {
     "n": 34,
-    "t": "Vienotā testa versija 0.82.0 (r9jpnf), melnraksts. Apvieno tikai pēc aprobācijas un Jāņa vārda"
+    "t": "Vienotā testa versija 0.83.0 (r9jpnf), melnraksts. Apvieno tikai pēc aprobācijas un Jāņa vārda"
    },
    {
     "n": 40,
