@@ -11,10 +11,13 @@ import { clearResults, listResults } from '../results.js';
 import { driveSection } from '../sync/view.js';
 import { forgetToken, syncEnabled } from '../sync/sync.js';
 import ACCESS from '../content/access.js';
+import { licenceReady } from '../access/licence.js';
+import { LICENCE_VIEWS } from '../access/views.js';
 
 const t = (tag, key, attrs = {}) => { const n = h(tag, attrs); put(n, key); return n; };
 const action = (key, href, cls = 'btn-link') => { const a = link(href, { class: cls }); put(a, key); return a; };
-const links = () => h('div', { class: 'row' }, action('nav.kontsPrivatums', '#/konts-privatums'), action('nav.piekluve', '#/piekluve'));
+const links = () => h('div', { class: 'row' }, action('nav.kontsPrivatums', '#/konts-privatums'), action('nav.piekluve', '#/piekluve'),
+  licenceReady() ? action('nav.licence', '#/licence') : null);
 
 export async function signOut() {
   forgetToken();
@@ -86,6 +89,7 @@ function localData() {
 }
 
 export const VIEWS = {
+  ...LICENCE_VIEWS,
   pieteikties() {
     if (currentUser()) return [t('p', 'acc.signedInAlready'), action('nav.konts', '#/konts')];
     const provider = authProvider();

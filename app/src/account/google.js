@@ -31,16 +31,18 @@ const loadGsi = () => {
 };
 
 export function googleProvider(clientId, { onChange, onError }) {
-  let user = null;
+  let user = null, idToken = '';
   return {
     user: () => user,
+    // Pašu marķieri pārbauda licenču serveris; tikai atmiņā, derīgs ap stundu.
+    idToken: () => idToken,
     // Ielādē Google un tā pogu ieliek norādītajā vietā; pašu pieteikšanos veic Google logs.
     async signIn(box) {
       await loadGsi();
       window.google.accounts.id.initialize({
         client_id: clientId,
         callback: ({ credential }) => {
-          try { user = readIdToken(credential, clientId); onChange(); } catch (error) { onError(error); }
+          try { user = readIdToken(credential, clientId); idToken = credential; onChange(); } catch (error) { onError(error); }
         }
       });
       window.google.accounts.id.renderButton(box, { type: 'standard', size: 'large', theme: 'outline' });
@@ -66,6 +68,7 @@ export function googleProvider(clientId, { onChange, onError }) {
     async signOut() {
       window.google?.accounts?.id?.disableAutoSelect();
       user = null;
+      idToken = '';
     }
   };
 }

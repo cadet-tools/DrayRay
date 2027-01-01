@@ -1,0 +1,13 @@
+{
+  "name": "dryray-api-test",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": false },
+  "vars": {
+    "GOOGLE_CLIENT_ID": "380877993224-tk5i524uqj3v230mng4g8cmrj5nos7rr.apps.googleusercontent.com",
+    "ALLOWED_ORIGINS": "https://dryray-tests.cadet-latvia.workers.dev"
+  },
+  "d1_databases": [{ "binding": "DB", "database_name": "dryray-test", "database_id": "6c4b4a3c-7240-4f47-b5ee-42336184410b", "migrations_dir": "migrations" }]
+}

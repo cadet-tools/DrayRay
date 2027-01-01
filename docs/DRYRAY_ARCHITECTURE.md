@@ -243,4 +243,4 @@ Jāņa prasība, 2026-12-25: jaunus mērķus un vingrinājumus var pievienot vē
 
 ## Centrālais serveris (posms 10)
 
-Licences, lietotāju reģistrs un statistika: Cloudflare Workers + D1, [plāns](CLOUDFLARE_D1.md) (L40, L42). Nav būvēts.
+Licences, lietotāju reģistrs un statistika: Cloudflare Workers + D1, [apraksts](CLOUDFLARE_D1.md) (L40, L42). Testa videi uzbūvēts, publiskajai nav.

@@ -99,9 +99,9 @@ Posmi 01–09 ir pirmās pārdodamās versijas saturs; 10–12 to padara pārdod
 | Reģistrācija un autentifikācija tikai ar Google kontu | 04-04, uzbūvēts zarā 01.01., nav testa vidē (L28) |
 | Studio: scenāriji atveras pareizajā sadaļā, rezultāti saistīti ar tiem, profili, aprīkojuma pārskats, iestatījumi no loga un kopīgie („sāc”, 01.01. 21:57) | uzbūvēts zarā `claude/project-thread-u4vne5`, testa vidē nav ([07. posms](uzdevumi/07_studio.md)) |
 | Lietotāja dati glabājas viņa Google Drive | 04-04, uzbūvēts zarā 01.01., nav testa vidē (L29) |
-| Divi bezmaksas izmēģinājumi; to dati saglabājas arī pēc beigām | 10-01 nesākts, pārplānots uz D1 (L30, L40); tekstos divi (10-05) |
-| Licences izsniedz manuāli; īpašnieka panelī kodi, atlaides, bezmaksas licences | 10-03 nesākts, D1 (L31) |
-| Bezsaistes licences apliecība uz 30 dienām | 10-04 nesākts, D1 (L32) |
+| Divi bezmaksas izmēģinājumi; to dati saglabājas arī pēc beigām | 10-01 uzbūvēts uz D1, nav izvietots (L30, L40); tekstos divi (10-05) |
+| Licences izsniedz manuāli; īpašnieka panelī kodi, atlaides, bezmaksas licences | 10-03 uzbūvēts (DRYRAY ADMIN), nav izvietots (L31) |
+| Bezsaistes licences apliecība uz 30 dienām | 10-04 uzbūvēts, vajag atslēgu pāri (L32) |
 | Arduino un citu ārējo mērķu integrācija pēc 1.0 | 13-01 atlikts (L33) |
 | Cita veida reģistrācija un automatizēta licenču pārdošana nākamajās versijās | 04-07, 10-07 atlikti (L28, L31) |
 | 1.0 iespējami drīz, ap janvāra vidu, neizlaižot vajadzīgās pārbaudes | spēkā |
@@ -114,7 +114,7 @@ Posmi 01–09 ir pirmās pārdodamās versijas saturs; 10–12 to padara pārdod
 | Trases Outland kontam pēc Studio, pārējo sadala Jāņa konts; Studio drīkst mainīt sagatavošanas skatu | spēkā (L38, L39) |
 | Centrālā produkta datubāze ir Cloudflare D1, atbild Jāņa konts | spēkā (L40, 02.01.2027.); plāns [D1](CLOUDFLARE_D1.md), nav būvēts |
 | Dalībnieku personas datu sinhronizācija šifrēta ar atsevišķu paroli; lietotājam paskaidrot atjaunošanas ierobežojumus (01.01. 22:31) | 04-08, uzbūvēts zarā (L41) |
-| Licenču serveris, lietotāju reģistrs un produkta statistika: Cloudflare Workers + D1 esošajā 5 USD plānā, ne Google tabula vai Supabase; īpašnieka ADMIN panelis, licences, aktivizācijas kodi, lietotāju uzskaite, funkciju lietojums | [D1 plāns](CLOUDFLARE_D1.md) (L40, L42); gaida Cloudflare soļus |
+| Licenču serveris, lietotāju reģistrs un produkta statistika: Cloudflare Workers + D1 esošajā 5 USD plānā, ne Google tabula vai Supabase; īpašnieka ADMIN panelis, licences, aktivizācijas kodi, lietotāju uzskaite, funkciju lietojums | [D1](CLOUDFLARE_D1.md) (L40, L42); uzbūvēts zarā, nav izvietots |
 | Arī Outland konts drīkst likt versijas testa vidē | spēkā ([kārtība](nodosana/PARALELA_IZSTRADE.md#7-zari-integrācija-un-testa-vide)) |
 | „sagatavo man plānu ko darīs jāņa konts un ko tu tagad” | izdarīts 01.01. ([plāns pa soļiem](nodosana/PARALELA_IZSTRADE.md#3-plāns-pa-soļiem)) |
 

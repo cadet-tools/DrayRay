@@ -70,6 +70,9 @@ html.phone .foot{min-height:44px}
 #infoBody th{color:var(--muted);font-size:14px;font-weight:600}
 .row{display:flex;flex-wrap:wrap;gap:8px 18px}
 .account-form{display:grid;gap:14px;width:min(100%,420px)}
+.licence-row{display:grid;gap:6px;padding:12px 0;border-top:1px solid var(--line-2);overflow-wrap:anywhere}
+.licence-facts{display:flex;flex-wrap:wrap;gap:4px 14px;color:var(--muted)}
+#createForm select{min-height:var(--btn-h);padding:0 12px;background:var(--bg);border:1px solid var(--line-2);font:inherit;color:inherit}
 #driveSync{display:grid;gap:12px}
 #driveSync:empty{display:none}
 .account-form button{min-height:48px}
@@ -204,3 +207,15 @@ html.phone #roleLink,html.phone [data-role=instructor]{display:none}
 #driveSync h3{margin-top:12px}
 #driveSync .check{display:flex;gap:10px;align-items:center;min-height:44px}
 #driveSync .check input{width:20px;height:20px;flex:none;accent-color:var(--go)}
+#adminBody{display:grid;gap:12px}
+#adminBody.hidden{display:none}
+#adminBody h2{margin-top:20px}
+.usage{border-collapse:collapse;width:100%;max-width:520px}
+.usage th,.usage td{padding:6px 8px;border-bottom:1px solid var(--line,#2a3032);text-align:right}
+.usage th:first-child,.usage td:first-child{text-align:left}
+/* Lietojuma tabula arī telefonā paliek tabula (app.css šaurā ekrānā tabulas saliek kartītēs). */
+#usageList .usage thead{display:table-header-group;position:static;width:auto;height:auto;overflow:visible;clip-path:none}
+#usageList .usage tr{display:table-row;border:0;padding:0}
+#usageList .usage th,#usageList .usage td{display:table-cell;padding:6px 8px;text-align:right}
+#usageList .usage th:first-child,#usageList .usage td:first-child{text-align:left;font-weight:400}
+#usageList .usage td::before{content:none}

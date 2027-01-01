@@ -1,6 +1,6 @@
 # 10. Licences un maksa
 
-**Atbild:** Jāņa Claude konts ([dalījums un sākumpunkts](../nodosana/PARALELA_IZSTRADE.md)). Nav būvēts uz D1. Balstās uz 04. posma Google identitāti. **Spēkā esošais serveris un plāns: [Cloudflare D1](../CLOUDFLARE_D1.md)** (L40, L42).
+**Atbild:** Jāņa Claude konts ([dalījums un sākumpunkts](../nodosana/PARALELA_IZSTRADE.md)). Uzbūvēts uz D1 zarā (02.01.), nav izvietots. Balstās uz 04. posma Google identitāti. **Spēkā esošais serveris un plāns: [Cloudflare D1](../CLOUDFLARE_D1.md)** (L40, L42).
 
 **Jāņa lēmumi 01.01.2027. (aizstāj zemāk rakstīto, kur atšķiras):**
 

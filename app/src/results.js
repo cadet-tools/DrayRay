@@ -106,6 +106,7 @@ export function addResult({ exercise, participant, group = false, distance = nul
     // paths: dalībnieka telefons patur arī retinātās kustības līnijas, lai atskaņošana ir tāda kā vadītājam.
     shots: shots.map((s) => keptShot(s, paths))
   };
+  globalThis.dispatchEvent?.(new Event('dryray:series')); // access/stats.js
   if (!loadPrivacy().keepResults) return record;
   data.list = [...data.list, record];
   if (write(data)) return record;

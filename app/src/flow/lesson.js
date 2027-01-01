@@ -64,6 +64,7 @@ export function openLesson() {
     lost.clear();
     clearQueue();
     listen(lesson);
+    globalThis.dispatchEvent?.(new Event('dryray:lesson')); // access/stats.js
   }
   changed();
   return lesson;
