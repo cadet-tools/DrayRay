@@ -55,7 +55,7 @@ Secību ieteica aģents pēc atkarībām; īpašnieks var mainīt. Abi sāk tika
 | J1 | [04](../uzdevumi/04_google_progress.md): pieteikšanās un sinhronizācija ar Drive (04-04, 04-06) uz esošā `data/model.js` un `account/`. Kodu un testus ar imitētu Google var rakstīt uzreiz | īstai pārbaudei īpašnieka [OAuth klients](../DRYRAY_ARCHITECTURE.md#google-cloud-projekts-jāņa-soļi) (04-03) |
 | J2 | Vadītāja nodarbību dati ar dalībnieku vārdiem Drive (04-08, L37), kopā ar privātuma politiku; tad Studio scenāriji no O2 | J1; O2 |
 | J3 | Mazie darbi, kamēr gaida klientu: „2 izmēģinājumi” kodā un tekstos (10-05: `access/entitlements.js`, `content/access.js`, tests `konta.cjs`), ielādes teksts (B-14), lapas atvēršana bez interneta (03-15) | – |
-| J4 | [10](../uzdevumi/10_licences.md): licenču serveris un kodi (10-01), īpašnieka panelis (10-03), 30 dienu apliecība (10-04). Katram vadītājam sava licence (L35) | J1; licenču veidi un termiņi (L1) pirms paneļa pabeigšanas |
+| J4 | [10](../uzdevumi/10_licences.md) uz [Cloudflare D1](../CLOUDFLARE_D1.md): licenču serveris un kodi (10-01), īpašnieka panelis (10-03), 30 dienu apliecība (10-04). Katram vadītājam sava licence (L35) | J1; licenču veidi un termiņi (L1) pirms paneļa pabeigšanas |
 | J5 | Savienojums bez interneta ar QR abos virzienos (03-14), no zara `mwjxn4-03f` pārnests uz jauno kodu | tiešsaistes daļa pabeigta (L18) |
 | J6 | Trāpījumi telefonā (T-13, risinājumu vispirms izskaidro īpašniekam), šāviena ceļš (02-05), uztveršanas kļūdas un [11. posms](../uzdevumi/11_testesana.md) | īpašnieka „jā” uztveršanas izmaiņām un pārbaudes ar īstu aprīkojumu |
 | J7 | Nodarbība ar visiem uzdevumu veidiem (09-02), dalībnieka „Saglabāt sev” (09-04) | O5 trases; J1 |

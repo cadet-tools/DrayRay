@@ -143,8 +143,8 @@ const G = {
     ok('piekļuves statuss bez konta', /bez konta/.test(await text(p, '#accessNow')) && await p.$$eval('#infoBody tbody tr', (l) => l.length) === 6);
     await p.evaluate(() => { location.hash = '#/konts'; }); await page(p, 'konts');
 
-    // Pieteikta lietotāja skatu pārbauda ar testa sniedzēju. Programmā sniedzēja nav.
-    ok('programmā nav pieteikšanās sniedzēja', await p.evaluate(async () => (await import('/src/account/auth.js')).authProvider() === null));
+    // Pieteikta lietotāja skatu pārbauda ar testa sniedzēju. Programmā ir Google sniedzējs, bet neviens nav pieteicies.
+    ok('programmā ir Google sniedzējs, neviens nav pieteicies', await p.evaluate(async () => { const a = (await import('/src/account/auth.js')); return !!a.authProvider()?.driveToken && a.currentUser() === null; }));
     await p.evaluate(async () => {
       let user = { name: '<b>Testa lietotājs</b>', email: 'tests@example.com' };
       (await import('/src/account/auth.js')).setAuthProvider({ user: () => user, signOut: async () => { user = null; } });

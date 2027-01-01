@@ -5,6 +5,16 @@ Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](
 ## Nākamā versija (uzbūvēta, testa vidē vēl nav)
 
 - Scenāriju bez saglabāšanas var izmēģināt arī vadītāja nodarbībā: to ieslēdz Studio vai sagatavošanas skatā, un vēsturē un tablo nekas netiek ierakstīts. Nodarbībai ar pieteiktiem dalībniekiem rezultātus saglabā vienmēr.
+- Brīvajā treniņā lapai ar zonām rāda punktus pēc tās zonām, arī rezultātā (07-08). Gredzenu lapai brīvajā treniņā punktu nav, tāpat kā līdz šim; brīvo treniņu nesaglabā.
+- Kamera atpazīst lapas ar visiem numuriem 1–48 (07-07). Vienam cilvēkam reizē ir līdz 12 mērķiem; izvēlē 13–48 atver atsevišķa poga. Pārbaudīts tikai ar imitētu kameru.
+
+## [0.84.0] – 2027-01-02 (testa vidē)
+
+- Sinhronizācija ar Google Drive (04-04, 04-06): profila segvārds, individuālie rezultāti un to dzēšana, vingrinājums, šāvienu skaits un pamatkursa progress starp viena lietotāja ierīcēm. Stāvoklis redzams konta lapā. Vadītāja grupas, dalībnieki ar vārdiem un nodarbību rezultāti sinhronizējas arī, ar dzēšanu (04-08), bet tikai šifrēti ar atsevišķu vismaz 12 zīmju paroli; paroli atjaunot nevar. Ielikts īpašnieka Google klienta ID: poga „Pieteikties ar Google” ir ieslēgta. Pārbaudīts tikai ar imitētu Google.
+- Privātuma politika un noteikumi papildināti.
+- Testa un publiskās vides lapa pēc pirmās ielādes atveras bez interneta (03-15), ar mērķa atpazīšanas bibliotēku. Ar internetu vienmēr ielādē jaunāko versiju. Pārbaudīts tikai ar imitāciju.
+- Ielādes laikā vairs nerāda tekstu par START_WINDOWS.bat (B-14).
+- Bezmaksas izmēģinājumi ir divi, nevis trīs (10-05).
 
 ## [0.83.0] – 2027-01-02 (testa vidē)
 

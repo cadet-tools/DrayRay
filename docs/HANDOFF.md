@@ -44,16 +44,17 @@ Lapa ir projekta vadības centrs: paralēlie darbi, rinda uz testa vidi, aprobā
 
 ## Jāņa konts
 
-**Pēdējais pabeigtais:** šajā kārtībā vēl nav sākts.
+**01.01.2027.:** J1 (Google un Drive sinhronizācija), J3 (2 izmēģinājumi, ielādes teksts, atvēršana bez interneta) un J2 (vadītāja dati) ar dalībnieku datu šifrēšanu ar atsevišķu paroli (L41) ir testa vidē kā 0.84.0 (pēc Studio 0.83.0). Zars `claude/project-thread-i44km8`. Pārbaudīts tikai ar imitētu Google; ar īstu kontu un īstu ierīci bez interneta nav. [Google klients](GOOGLE_KLIENTS.md); publiskajai videi pirms publicēšanas Google konsolē „Publish app”.
 
-**Nākamais:** soļi J1–J8: 04. un 10. posms, darbs bez interneta un pārējais ([plāns](nodosana/PARALELA_IZSTRADE.md#3-plāns-pa-soļiem)). Pirms darba izlasi [jau izdarīto](nodosana/PARALELA_IZSTRADE.md#2-jau-izdarīts-neuzdot-un-nebūvēt-vēlreiz).
+**J4:** serveris pārcelts uz [Cloudflare D1](CLOUDFLARE_D1.md) (L40, L42). Apps Script versija atcelta (`68dc6fb` vēsturē), nav izvietojama. Gaida īpašnieka Cloudflare soļus un atļauju mainīt darbplūsmu.
+
+**Nākamais:** J4 uz D1, tad J5–J8 ([plāns](nodosana/PARALELA_IZSTRADE.md#3-plāns-pa-soļiem)). Pirms darba izlasi [jau izdarīto](nodosana/PARALELA_IZSTRADE.md#2-jau-izdarīts-neuzdot-un-nebūvēt-vēlreiz).
 
 ## Nepabeigts un spēkā no agrākajiem pavedieniem
 
-- **B-14:** kamēr lapa ielādējas, tiešsaistē redzams teksts par START_WINDOWS.bat (`app/index.html`, `#boot`). Reģistrēts, nav labots.
 - **B-13:** vadības lapas poga nostrādā ar diviem trāpījumiem (Iestatījumos var izvēlēties vienu). Imitācijā roka, kas māj četras reizes, to vēl nospiež 4 no 144 reizēm. Jāpārbauda ar īstu kameru.
 - **T-13:** trāpījumu īsa glabāšana telefonā nav sākta; risinājumu vispirms izskaidro īpašniekam.
-- **Darbs bez interneta (03-14, 03-15):** 1.0 obligāts (L36); nepabeigts zarā `mwjxn4-03f`; jāpārnes uz jauno kodu.
+- **Darbs bez interneta:** 1.0 obligāts (L36). Lapas atvēršana (03-15) uzbūvēta; pārējais (03-14, zars `mwjxn4-03f`) nav pārnests.
 - Ceļveža „Jaunums” atzīme nav uzbūvēta.
 - Mērķa atpazīšanas slieksni un paziņojumu „Mērķis nav redzams” nemaina. Kopīgo iestatījumu „Ja blakus mērķi neredz” bez īpašnieka „jā” nebūvē.
 - Pirms 0.82.0 mācītie balss vārdi jāiemāca no jauna; vecās mērķu lapas der.

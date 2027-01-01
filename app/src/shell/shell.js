@@ -3,6 +3,7 @@ import { el, icon } from '../dom.js';
 import { put } from '../i18n.js';
 import { h, link } from './dom.js';
 import { currentUser } from '../account/auth.js';
+import { syncState } from '../sync/sync.js';
 import { PAGE_ROUTES } from './pages.js';
 
 export const PREP_ROUTES = { dalibnieki: 'list', aprikojums: 'equip', drosiba: 'safety' };
@@ -66,7 +67,7 @@ export function renderNav(next = role) {
   };
   const group = (key, list) => { const title = h('h3'); put(title, key); return [title, h('ul', {}, ...list.map(item))]; };
   const [key, list] = MENU[role];
-  const account = currentUser() ? 'menu.signedIn' : 'menu.noAccount';
+  const account = syncState() === 'login' ? 'menu.syncLogin' : currentUser() ? 'menu.signedIn' : 'menu.noAccount';
   // Ceļvedis ir pirmais abās vidēs, ar savu ikonu.
   const tour = item(['celvedis', 'nav.celvedis', 'menu.guideSub']);
   tour.firstChild.insertAdjacentHTML('afterbegin', icon('guide'));

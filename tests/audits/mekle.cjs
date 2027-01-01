@@ -55,7 +55,7 @@ const shapesSheet = (p, n) => printedSheet(p, 'shapes', n, n - 1);
 const printedSheet = async (p, id, n, at = 0) => {
   const q = await p.context().newPage();
   await q.setViewportSize({ width: 1000, height: 1300 });
-  await q.goto(`${URL}targets/generator.html?${typeof id === 'string' ? `t=${id}&n=${n}` : `p=${id.id}.1&from=${n}`}`);
+  await q.goto(`${URL}targets/generator.html?${typeof id === 'string' ? `t=${id}&n=${n}` : `s=${id.id}:1&from=${n}`}`);
   await q.waitForSelector('.sheet image');
   await q.addStyleTag({ content: '.bar{display:none}' });
   await q.waitForTimeout(400);
@@ -240,16 +240,15 @@ const G = {
       await training(p, 'free');
       ok(`${name}: zonu lapa atpazīta`, await usesNow(p, 1) && await is(p, () => window.__s.sheetFor()?.id === 'silhouette-zones'), [await sheet(), await state(p)]);
       const before = await saved();
-      const want = await p.evaluate(async () => { const { zoneAt } = await import('/src/targets/zones.js'), sh = window.__s.sheetFor(), { TARGET_CONFIG: T } = await import('/src/config.js'); window.__zoneAt = (x, y) => zoneAt(sh, x / 210, y / 297)?.score || 0; return T && [window.__zoneAt(105, 150), window.__zoneAt(20, 60)]; });
       await p.click('#soloStart'); await is(p, () => window.__s.isActive && window.__s.state === 'active', null, 20000); await p.waitForTimeout(900);
       await p.evaluate(() => window.__sim.shot(0, 105, 150)); await p.evaluate(() => window.__sim.shot(0, 20, 60));
-      const got = await p.evaluate(() => window.__s.shots.map((x) => x.score));
-      ok(`${name}: punkti pēc zonām`, want[0] > 0 && JSON.stringify(got) === JSON.stringify(want), { got, want });
+      const got = await p.evaluate(async () => { const { zoneAt } = await import('/src/targets/zoneHit.js'), sh = window.__s.sheetFor(); return window.__s.shots.map((x) => [x.score, zoneAt(sh, x.u, x.v)?.score || 0]); });
+      ok(`${name}: punkti pēc zonām`, got.length === 2 && got[0][0] > 0 && got[1][0] === 0 && got.every(([x, y]) => x === y), got);
       await p.screenshot({ path: `shots/mekle-zonas-${name}-treniņš.png` });
       await p.evaluate(() => { window.__s.stopEarly(); window.__s.finishHalted(); });
       ok(`${name}: rezultātā summa un lielākais iespējamais`, await is(p, () => window.__s.isDone), await state(p));
       await p.waitForTimeout(600);
-      const shown = await p.evaluate(() => ({ total: document.querySelector('[data-el=resultTotal], #soloResultTotal')?.textContent, text: document.querySelector('#solo, .solo')?.innerText || '', max: window.__s.maxPoints(window.__s.shots) }));
+      const shown = await p.evaluate(() => ({ text: document.querySelector('#resultOf')?.innerText || '', max: window.__s.maxPoints(window.__s.shots) }));
       ok(`${name}: punkti redzami rezultātā`, shown.text.includes(String(shown.max)), shown);
       ok(`${name}: brīvo treniņu nesaglabā`, await saved() === before);
       await p.screenshot({ path: `shots/mekle-zonas-${name}-rezultāts.png` });
@@ -268,7 +267,7 @@ const G = {
   // 13.–48. koda lapas: kamera atrod, šāvienu ieskaita, izvēlē tās atver pēc pieprasījuma.
   async kodi(b) {
     const p = await page(b), list = await Promise.all([13, 30, 48].map((n) => printedSheet(p, { id: 'rings' }, n)));
-    await load(p, [list[0], OUT && list[1]], [A, OUT]);
+    await load(p, [list[0], list[1]], [A, OUT]);
     await training(p, 'p5');
     ok('13. mērķi paņem pats', await usesNow(p, 13), await state(p));
     await load(p, [list[2]], [A]);
@@ -284,6 +283,7 @@ const G = {
     ok('izvēlē sākumā 1–12 un lietotais', await count() === 13, await count());
     await box.evaluate((x) => x.querySelector('.multi-more').click());
     ok('pēc pieprasījuma visi 48', await count() === 48, await count());
+    await p.evaluate(() => [...document.querySelectorAll('.multi-box')].forEach((x) => x.querySelector('.multi-more').scrollIntoView({ block: 'end' })));
     await p.screenshot({ path: 'shots/mekle-kodi.png' });
     await box.evaluate((x) => x.querySelector('[data-t="29"]').click());
     ok('30. kā otrs mērķis tiek atrasts', await is(p, () => window.__s.extras.length === 1 && window.__s.extras[0].index === 29 && !!window.__s.extras[0].Hinv), await state(p));

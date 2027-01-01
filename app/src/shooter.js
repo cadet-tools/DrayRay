@@ -775,7 +775,7 @@ export class Shooter {
       this.multiShown = e.target.checked;
       if (!e.target.checked) this._chooseExtras([]); else this._labelMulti();
     });
-    box.querySelector('.multi-more').addEventListener('click', () => { this.audio.click(); box.dataset.more = box.dataset.more === '1' ? '' : '1'; this._labelMulti(); });
+    box.querySelector('.multi-more').addEventListener('click', () => { this.audio.click(); this.multiMore = !this.multiMore; this._labelMulti(); });
     box.querySelectorAll('[data-t]').forEach((b) => b.addEventListener('click', () => {
       this.audio.click();
       const i = Number(b.dataset.t), have = this._sameCamera.map((x) => x.index);
@@ -820,12 +820,12 @@ export class Shooter {
       });
       const more = box.querySelector('.multi-more'), full = this.extras.length >= PERSON_TARGETS - 1;
       more.classList.toggle('hidden', !this.multiShown);
-      more.setAttribute('aria-expanded', String(box.dataset.more === '1'));
-      put(more, box.dataset.more === '1' ? 'win.multiLess' : 'win.multiMore', { a: PERSON_TARGETS + 1, b: MAX_SETS });
+      more.setAttribute('aria-expanded', String(!!this.multiMore));
+      put(more, this.multiMore ? 'win.multiLess' : 'win.multiMore', { a: PERSON_TARGETS + 1, b: MAX_SETS });
       box.querySelectorAll('[data-t]').forEach((b) => {
         const i = Number(b.dataset.t), on = this.holds(i);
         // Augstākos numurus rāda pēc pieprasījuma; izvēlētie redzami vienmēr.
-        b.classList.toggle('hidden', i >= PERSON_TARGETS && box.dataset.more !== '1' && !on);
+        b.classList.toggle('hidden', i >= PERSON_TARGETS && !this.multiMore && !on);
         b.classList.toggle('on', on);
         b.setAttribute('aria-pressed', String(on));
         const label = `${t('target.n', { n: i + 1 })}`;

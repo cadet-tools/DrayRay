@@ -1,5 +1,6 @@
 // Pamatkursa progress šajā pārlūkā: kas izlasīts, atzīmēts un izšauts. Rezultātus glabā vēsture (results.js), ne šis.
 import { loadPrivacy } from '../data/profile.js';
+import { mergeLessons } from '../data/model.js';
 import { LESSONS } from './lessons.js';
 
 const KEY = 'dryray_course_v1';
@@ -37,7 +38,16 @@ export function update(lesson, patch, checks, now = Date.now()) {
   if (loadPrivacy().keepResults) {
     try { localStorage.setItem(KEY, JSON.stringify({ lessons })); memory = null; } catch (_) { /* paliek atmiņā */ }
   }
+  globalThis.dispatchEvent?.(new Event('dryray:data')); // sync/sync.js
   return next;
+}
+
+export const courseLessons = () => load();
+// Progress no citām ierīcēm; notikumu neizsauc.
+export function mergeCourse(other) {
+  const lessons = mergeLessons(load(), other);
+  if (!Object.keys(lessons).length) return;
+  try { localStorage.setItem(KEY, JSON.stringify({ lessons })); memory = null; } catch (_) { memory = lessons; }
 }
 
 export const doneCount = () => LESSONS.filter((l) => lessonState(l.id).done).length;

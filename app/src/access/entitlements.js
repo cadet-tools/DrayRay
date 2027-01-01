@@ -2,7 +2,7 @@
 // Programma tos vēl NEIZMANTO un neko neierobežo. Pārlūkā tos var apiet, tāpēc īstā pārbaude
 // (identitāte, izmēģinājumu skaits, licences paraksts) notiks serverī.
 export const ENFORCE = false; // vienīgais slēdzis: izstrādē viss atvērts bez maksas
-export const FREE_TRIALS = 3;
+export const FREE_TRIALS = 2;
 
 // license: { until } | null (until: ms vai null bez termiņa); trials: pabeigto sēriju vai nodarbību eventId.
 export function access({ user = null, license = null, trials = [] } = {}, { enforce = ENFORCE, now = Date.now() } = {}) {

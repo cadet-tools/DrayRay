@@ -1,6 +1,6 @@
 # 10. Licences un maksa
 
-**Atbild:** Jāņa Claude konts ([dalījums un sākumpunkts](../nodosana/PARALELA_IZSTRADE.md)). Nav sākts. Balstās uz 04. posma Google identitāti.
+**Atbild:** Jāņa Claude konts ([dalījums un sākumpunkts](../nodosana/PARALELA_IZSTRADE.md)). Nav būvēts uz D1. Balstās uz 04. posma Google identitāti. **Spēkā esošais serveris un plāns: [Cloudflare D1](../CLOUDFLARE_D1.md)** (L40, L42).
 
 **Jāņa lēmumi 01.01.2027. (aizstāj zemāk rakstīto, kur atšķiras):**
 
@@ -16,7 +16,7 @@
 
 **Vēl jāatbild:** licenču veidi, termiņi un cenas (L1). **Centrālā datubāze ir Cloudflare D1** (L40, 02.01.2027.; atbild Jāņa konts); 1. un 5. punktā minētais Apps Script ar Google tabulu vairs nav spēkā.
 
-**Jau ir kodā:** `app/src/access/entitlements.js` (noteikumi, izslēgti ar `ENFORCE = false`), lapa `#/piekluve`. Tekstos un kodā vēl ir trīs izmēģinājumi: labo ar 10-05.
+**Jau ir kodā:** `app/src/access/entitlements.js` (noteikumi, izslēgti ar `ENFORCE = false`), lapa `#/piekluve`. Izmēģinājumu skaits kodā un tekstos ir divi (10-05, 01.01.).
 
 ## Darbi
 1. Apps Script licenču serveris ar Google tabulu: licences, vietas, kodi, izmēģinājumi, žurnāls.

@@ -16,6 +16,8 @@ Testa vide ir viena: tajā ir pēdējais izvietotais PR vai `main`. Augšā cent
 
 Ja atvērti vairāki PR, testa vide rāda to, kura „Testa vide” darbs beidzies pēdējais. Kura versija tur ir, rāda zīme augšā centrā.
 
+Plānots atsevišķs servera Worker ar D1 datubāzi (licences, lietotāji, statistika): [CLOUDFLARE_D1.md](CLOUDFLARE_D1.md).
+
 ## Kas un kad publicē
 
 | Darbība | Testa vide | Publiskā vide |

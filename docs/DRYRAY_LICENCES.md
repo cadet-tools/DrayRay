@@ -31,7 +31,8 @@ Stāvoklis 2026-12-22. Saraksta pilnīgumu pārbauda `tests/audits/licences.cjs`
 | Skaņas | `app/src/audio.js` | Rada programma; audio failu nav | Projekta īpašums | – |
 | Izglītības uzdevumi un jautājumi | `app/src/edu/` | Sastādīti šim projektam | Projekta īpašums | Faktus pirms lietošanas skolā pārskata skolotājs |
 | Mērķu stūru kodi | `app/src/targets/markers.js`, `app/targets/` | Raksti no OpenCV vārdnīcas `DICT_4X4_250` | Apache-2.0 | Drukātajām lapām papildu prasību neesam atraduši |
-| Google Identity Services | Ielādē no `https://accounts.google.com` tikai pēc pogas „Pieteikties ar Google”; pašlaik izslēgts, projektā nav | Google | [Google API noteikumi](https://developers.google.com/terms) | Jāievēro Google pogas noformējums un privātuma politikā jāapraksta |
+| Google Identity Services | Ielādē no `https://accounts.google.com` tikai pēc pogas „Pieteikties ar Google” vai sinhronizācijas pogas; projektā nav | Google | [Google API noteikumi](https://developers.google.com/terms) | Jāievēro Google pogas noformējums un privātuma politikā jāapraksta |
+| Google Drive API | `https://www.googleapis.com`, tikai programmas slēptā mape, kad lietotājs ieslēdz sinhronizāciju; `https://myaccount.google.com` ir saite uz atļaujas atsaukšanu | Google | [Google API noteikumi](https://developers.google.com/terms) | Aprakstīts privātuma politikā |
 
 Sadaļā „Demonstrācija” ir saite uz publisko demonstrāciju `https://dryray.cadet-latvia.workers.dev/`; programma no turienes neko neielādē.
 
