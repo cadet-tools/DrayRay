@@ -10,7 +10,7 @@ import { currentLesson } from '../flow/lesson.js';
 import { BASE_TARGETS, targetSet } from './codes.js';
 import { SAME, wantedAt, wantedFor } from './fits.js';
 import { orderQuery } from './order.js';
-import { sheetAt, wrongSheet } from './sheetCheck.js';
+import { sheetAt, wrongSheet, zoneSheetAt } from './sheetCheck.js';
 
 const CHECK_MS = 600;
 const AGREE = 3; // tik reižu pēc kārtas vienāds iznākums, pirms tam tic
@@ -99,6 +99,23 @@ function check(s, wanted, fixed, swap, wantedOf = () => wanted) {
   }
 }
 
+// Brīvajā treniņā der jebkura lapa: ja tā ir zonu lapa, punktus skaita pēc zonām (shooter.sheetFor).
+// Sērijas laikā un rezultātā lapu vairs nemaina.
+const learned = new WeakMap(); // logs -> Map(mērķis -> { sheet, n })
+function learn(s) {
+  if (!learned.has(s)) learned.set(s, new Map());
+  const last = learned.get(s);
+  for (const { camera, Hinv, index } of [{ camera: s.camera, Hinv: s.Hinv, index: s.targetIndex }, ...s.extras.map((x) => ({ camera: x.camera || s.camera, Hinv: x.Hinv, index: x.index }))]) {
+    if (!Hinv || !camera.ready || (index === s.targetIndex && s.targetProblem)) continue;
+    if (s.mode === 'auto' && !Object.values(targetSet(index + 1)).every((id) => camera.markers.some((m) => m.id === id))) continue;
+    const sheet = zoneSheetAt(camera, Hinv);
+    if (sheet === undefined) continue;
+    const old = last.get(index), n = old?.sheet === sheet ? old.n + 1 : 1;
+    last.set(index, { sheet, n });
+    if (n >= AGREE) s.knowSheet(index, sheet);
+  }
+}
+
 // getSession: aktīvā sesija; session.setup.sheets — derīgās lapas (fits.js) vai null. busy: vai notiek vingrinājums.
 export function watchSheets({ getSession, busy }) {
   setInterval(() => {
@@ -109,6 +126,7 @@ export function watchSheets({ getSession, busy }) {
     for (const s of session.shooters) {
       const wanted = wantedFor(session.setup, s), mixed = !!session.setup.ownSheets;
       if (!busy() && !s.isActive && !s.isArmed) check(s, wanted, !!blockedBy && !!currentLesson(), !!windowSheets, (index) => wantedAt(session.setup, s, index));
+      if (!busy() && !s.isActive && !s.isDone) { if (session.setup.sheets) s.forgetSheets(); else learn(s); }
       // Pēc pārbaudes: brīdinājumam vajag to lapu, kas pienākas nederīgajam mērķim.
       const at = s.wrongIndex ?? s.targetIndex, need = mixed ? wantedAt(session.setup, s, at) : wanted;
       s.sheetWanted = need;

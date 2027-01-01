@@ -1,5 +1,5 @@
 // Vairāki mērķi vienai personai: katram papildu mērķim sava kalibrācija un savs HitEngine.
-// Vienai personai līdz PERSON_TARGETS mērķiem; 5. un tālāko lapu kodi ir targets/codes.js.
+// Vienai personai reizē līdz PERSON_TARGETS mērķiem; to numuri var būt jebkuri no targets/codes.js.
 // Pirmais (galvenais) mērķis paliek dalībnieka logā, tā uzvedība nemainās.
 import { TARGET_CONFIG } from '../config.js';
 import { targetSet } from '../targets/codes.js';

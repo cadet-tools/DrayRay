@@ -182,6 +182,8 @@ const panel = new SettingsPanel({
     state.exercise = byShots(n);
     menu.sync();
     if (!session) return;
+    // No brīvā treniņa uz sēriju ar punktiem: no šī brīža vajag gredzenu lapu, zonu punktus tajā neskaita.
+    if (!session.setup.sheets) session.setup.sheets = sheetsFor(state.exercise);
     // Cits šāvienu skaits vairs nav izaicinājums, kursa vingrinājums vai scenārijs; uz Studio atgriezties un izmēģināt var tāpat.
     soloTask = soloTask?.route === 'studio' ? { ...soloTask, ex: state.exercise, shots: n, scenario: null } : null;
     showScenarioNote();

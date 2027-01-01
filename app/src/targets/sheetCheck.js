@@ -102,6 +102,13 @@ export function sheetAt(camera, Hinv) {
 // Veids, par kuru nav šaubu, vai ''.
 export const sureKind = (list) => (list && list[0].score >= MIN_MATCH && list[0].score - list[1].score >= MIN_LEAD ? list[0].id : '');
 
+// Zonu lapa šajā vietā; null — lapa ar gredzeniem; undefined — nav skaidrs.
+export function zoneSheetAt(camera, Hinv) {
+  const id = sureKind(sheetAt(camera, Hinv));
+  const sheet = id ? SHEETS.find((s) => s.id === id) : undefined;
+  return sheet && (sheet.scoring === 'zones' ? sheet : null);
+}
+
 // Citas lapas id, ja tā pārliecinoši līdzīgāka par visām derīgajām; '' — viss kārtībā vai nav pārliecības.
 export function wrongSheet(list, wanted) {
   if (!list?.length) return '';

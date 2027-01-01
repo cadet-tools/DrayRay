@@ -9,7 +9,7 @@ import { AGAIN_MS, CONTROL_ZONES } from './control/controlSheet.js';
 import { HitEngine } from './engine/hitEngine.js';
 import { AroundEngine } from './engine/aroundEngine.js';
 import { ExtraTarget, PERSON_TARGETS } from './engine/extraTarget.js';
-import { BASE_TARGETS, controlSet } from './targets/codes.js';
+import { BASE_TARGETS, MAX_SETS, controlSet } from './targets/codes.js';
 import { MASKS_MAX, blank, corners, inside, maskSpans, within } from './engine/zones.js';
 import { AROUND_MARGIN, nearSplit, targetRegion, unitRectInCamera, zoneFor } from './engine/geometry.js';
 import { scoreOf, groupStats, seriesSummary } from './scoring.js';
@@ -104,6 +104,7 @@ export class Shooter {
     this.twinPrint = '';                // saite: izdrukāt lapu ar brīvu numuru
     this.wrongSheet = '';                // kamerā redzamās nederīgās lapas id (targets/sheetWatch.js)
     this.wrongIndex = null;              // kuram šī loga mērķim lapa neder
+    this.freeSheets = new Map();         // brīvajā treniņā: mērķis → redzētā zonu lapa (targets/sheetWatch.js)
     this.sheetKnown = false;             // lapa ir salīdzināta; līdz tam zīmējuma figūras nerāda
     this.marks = [];                     // vingrinājuma iekrāsotās vietas (drills/marks.js)
     this.waitSignal = false;             // vingrinājumā līdz signālam: vēl nav jāšauj
@@ -711,13 +712,30 @@ export class Shooter {
 
   _settingsFor(type) { return laserSettings(typedSettings(this.baseSettings, type), () => this.laserOwn); }
 
+  // Lapa, pēc kuras zonām skaita šī mērķa punktus; null — pēc gredzeniem. Vingrinājumā to nosaka vingrinājums.
+  sheetFor(index = this.targetIndex) { return this.sheet || this.freeSheets.get(index) || null; }
+
+  knowSheet(index, sheet) {
+    if (sheet === undefined || (this.freeSheets.get(index) || null) === sheet) return;
+    if (sheet) this.freeSheets.set(index, sheet); else this.freeSheets.delete(index);
+    this.render();
+  }
+
+  forgetSheets() { if (this.freeSheets.size) { this.freeSheets.clear(); this.render(); } }
+
+  // Lielākais punktu skaits par šiem šāvieniem un vēl `left` šāvieniem galvenajā mērķī.
+  maxPoints(shots, left = 0) {
+    const top = (index) => { const sheet = this.sheetFor(index); return sheet ? zoneMax(sheet) : TARGET_CONFIG.rings; };
+    return shots.reduce((sum, s) => sum + top(s.target ? s.target - 1 : undefined), left * top());
+  }
+
   holds(index) { return this.targetIndex === index || this.extras.some((x) => x.index === index); }
 
   // Papildu mērķi: tikai auto noteikšanā, un tikai tie, ko neviens cits nelieto.
   setExtras(list) {
     if (this.isActive) return;
     const posts = this.extras.filter((x) => x.camera);
-    const want = (list || []).filter((i) => i !== this.targetIndex && i >= 0 && i < PERSON_TARGETS && !this.targetOwner?.(i) && !posts.some((x) => x.index === i));
+    const want = (list || []).filter((i) => i !== this.targetIndex && i >= 0 && i < MAX_SETS && !this.targetOwner?.(i) && !posts.some((x) => x.index === i)).slice(0, PERSON_TARGETS - 1 - posts.length);
     this.extras = [...want.map((i) => this._sameCamera.find((x) => x.index === i) || new ExtraTarget(i, this.settings)), ...posts];
     if (this._sameCamera.length) this.multiShown = true;
     this._resetEngines();
@@ -730,7 +748,7 @@ export class Shooter {
   // Mērķis ar savu kameru (camera: CameraController; null — noņemt).
   setPost(index, camera) {
     if (this.isActive) return false;
-    if (camera && (index === this.targetIndex || !(index >= 0 && index < PERSON_TARGETS) || this.targetOwner?.(index))) return false;
+    if (camera && (index === this.targetIndex || !(index >= 0 && index < MAX_SETS) || this.extras.filter((x) => x.index !== index).length >= PERSON_TARGETS - 1 || this.targetOwner?.(index))) return false;
     this.extras = this.extras.filter((x) => x.index !== index);
     if (camera) this.extras.push(new ExtraTarget(index, this._settingsFor(() => camera.profile), camera));
     this._resetEngines();
@@ -747,7 +765,8 @@ export class Shooter {
   // Ķeksis „vairāki mērķi” un mērķu atlase: loga iestatījumos, individuālajā treniņā arī sānu panelī.
   addMultiBox(box) {
     box.innerHTML = `<label class="safe-check multi-check"><input type="checkbox"><span data-i18n="win.multi"></span></label>
-      <div class="choices multi-targets" role="group" data-i18n-attr="aria-label:win.multiPick">${Array.from({ length: PERSON_TARGETS }, (_, i) => `<button type="button" data-t="${i}">${i + 1}</button>`).join('')}</div>
+      <div class="choices multi-targets" role="group" data-i18n-attr="aria-label:win.multiPick">${Array.from({ length: MAX_SETS }, (_, i) => `<button type="button" data-t="${i}">${i + 1}</button>`).join('')}</div>
+      <button type="button" class="multi-more" aria-expanded="false"></button>
       <div class="choices multi-count" role="group" data-i18n-attr="aria-label:win.multiCount"><button type="button" data-per="0" data-i18n="win.multiShared"></button><button type="button" data-per="1" data-i18n="win.multiEach"></button></div>
       <p class="hint multi-hint" data-i18n="win.multiHint"></p>`;
     translate(box);
@@ -756,6 +775,7 @@ export class Shooter {
       this.multiShown = e.target.checked;
       if (!e.target.checked) this._chooseExtras([]); else this._labelMulti();
     });
+    box.querySelector('.multi-more').addEventListener('click', () => { this.audio.click(); box.dataset.more = box.dataset.more === '1' ? '' : '1'; this._labelMulti(); });
     box.querySelectorAll('[data-t]').forEach((b) => b.addEventListener('click', () => {
       this.audio.click();
       const i = Number(b.dataset.t), have = this._sameCamera.map((x) => x.index);
@@ -798,13 +818,19 @@ export class Shooter {
         b.setAttribute('aria-pressed', String(on));
         b.disabled = this.isActive;
       });
+      const more = box.querySelector('.multi-more'), full = this.extras.length >= PERSON_TARGETS - 1;
+      more.classList.toggle('hidden', !this.multiShown);
+      more.setAttribute('aria-expanded', String(box.dataset.more === '1'));
+      put(more, box.dataset.more === '1' ? 'win.multiLess' : 'win.multiMore', { a: PERSON_TARGETS + 1, b: MAX_SETS });
       box.querySelectorAll('[data-t]').forEach((b) => {
         const i = Number(b.dataset.t), on = this.holds(i);
+        // Augstākos numurus rāda pēc pieprasījuma; izvēlētie redzami vienmēr.
+        b.classList.toggle('hidden', i >= PERSON_TARGETS && box.dataset.more !== '1' && !on);
         b.classList.toggle('on', on);
         b.setAttribute('aria-pressed', String(on));
         const label = `${t('target.n', { n: i + 1 })}`;
         b.setAttribute('aria-label', label);
-        b.disabled = off || i === this.targetIndex || (!on && !!this.targetOwner?.(i)) || this.posts.some((x) => x.index === i);
+        b.disabled = off || i === this.targetIndex || (!on && (full || !!this.targetOwner?.(i))) || this.posts.some((x) => x.index === i);
       });
     }
   }
@@ -1526,8 +1552,9 @@ export class Shooter {
   _registerShot(u, v, now = performance.now(), prep = false, unsure = false, target = undefined) {
     // Sērija katrā mērķī: pilnā mērķī vairs neskaita.
     if (!prep && target && this.perTarget && this.shots.filter((s) => s.target === target).length >= this._perSeries) return;
-    // Vingrinājums ar zonu lapu (this.sheet) punktus ņem no zonas, citādi no gredzeniem.
-    const score = this.sheet ? zoneAt(this.sheet, u, v)?.score || 0 : scoreOf(u, v, this.settings);
+    // Zonu lapai punktus ņem no zonas, citādi no gredzeniem.
+    const sheet = this.sheetFor(target ? target - 1 : undefined);
+    const score = sheet ? zoneAt(sheet, u, v)?.score || 0 : scoreOf(u, v, this.settings);
     const shot = { u, v, score, time: 0, trace: [{ u, v, t: 0 }] };
     if (unsure) shot.unsure = true; // pie zonu robežas: varēja būt blakus šāvēja
     if (target) shot.target = target; // kurā no personas mērķiem trāpīts
@@ -1691,7 +1718,7 @@ export class Shooter {
     this.modeBtn.disabled = active;
     this.aroundBtn.disabled = active;
     this.masksBtn.disabled = active;
-    const multi = [active, this.isActive, this.mode, this.targetIndex, this.multiShown, this.perTarget, this.extras.map((x) => x.index), Array.from({ length: PERSON_TARGETS }, (_, i) => !!this.targetOwner?.(i))].join();
+    const multi = [active, this.isActive, this.mode, this.targetIndex, this.multiShown, this.perTarget, this.extras.map((x) => x.index), Array.from({ length: MAX_SETS }, (_, i) => !!this.targetOwner?.(i))].join();
     if (this._multiState !== multi) { this._multiState = multi; this._labelMulti(); this.viewBtn.classList.toggle('hidden', !!this._sameCamera.length); }
     this._labelViewToggle();
     this._labelAround();
@@ -1840,7 +1867,7 @@ export class Shooter {
     this.elTotal.textContent = sum.total;
     // Punkti kontekstā: „12 / 50”, tāpat kā dalībniekam un vēsturē.
     const of = Math.max(Number.isFinite(this.shotCount) ? this.shotCount : 0, n);
-    if (of) this.elTotal.dataset.max = ` / ${of * (this.sheet ? zoneMax(this.sheet) : TARGET_CONFIG.rings)}`; else delete this.elTotal.dataset.max;
+    if (of) this.elTotal.dataset.max = ` / ${this.maxPoints(shots, of - n)}`; else delete this.elTotal.dataset.max;
     this.elLast.textContent = n ? shots[n - 1].score : '—';
     this.elBest.textContent = n ? sum.best : '—';
     this.elAvg.textContent = n ? num(sum.average, 1) : '—';
@@ -2654,7 +2681,7 @@ export class Shooter {
       if (!x.Hinv || (this._only !== null && this._only !== x.index)) continue;
       const wrong = this.isWrongTarget(x.index);
       if (wrong || x.problem) this._drawStaleTarget(ctx, x.Hinv, wrong || x.problem === 'lost');
-      else this._drawTargetOverlay(ctx, x.Hinv);
+      else this._drawTargetOverlay(ctx, x.Hinv, x.index);
     }
     // Papildu daļai nosaukums ir parakstā zem attēla.
     if (this._sameCamera.length && !this._pane) for (const x of [{ index: this.targetIndex, Hinv: this.Hinv }, ...this._sameCamera]) if (x.Hinv && (this._only === null || this._only === x.index)) this._drawTargetName(ctx, x);
@@ -2678,7 +2705,8 @@ export class Shooter {
     ctx.restore();
   }
 
-  _drawTargetOverlay(ctx, Hinv = this.Hinv) {
+  _drawTargetOverlay(ctx, Hinv = this.Hinv, index = this.targetIndex) {
+    const sheet = this.sheetFor(index);
     const at = (u, v) => this._normToCanvas(applyHomography(Hinv, u, v));
     const A = this._aspect;
     const cyN = A / 2;
@@ -2703,7 +2731,7 @@ export class Shooter {
     ctx.strokeStyle = this._accentRGBA(0.45);
     ctx.lineWidth = Math.max(1, fit / 480);
     if (this.sheet && !this.sheetKnown && !this.isActive) { /* lapu vēl salīdzina */ }
-    else if (this.sheet) strokeZones(ctx, this.sheet, at);
+    else if (sheet) strokeZones(ctx, sheet, at);
     else for (let s = this.settings.rings; s >= 1; s--) {
       const rr = this.settings.ringStep * (this.settings.rings - s + 1);
       ctx.beginPath();
@@ -2936,7 +2964,7 @@ export class Shooter {
     this.stripEl.classList.add('hidden');
     // render() tiek saukts katrā kadrā; pārzīmē tikai tad, ja kaut kas mainījies.
     this._syncCanvasSize();
-    const key = [this.canvas.width, this.canvas.height, this.shots.length, this._highlightShot, this.showTraces, document.documentElement.lang, this.sheet?.id].join('|');
+    const key = [this.canvas.width, this.canvas.height, this.shots.length, this._highlightShot, this.showTraces, document.documentElement.lang, this.sheetFor()?.id].join('|');
     if (key === this._resultKey) return;
     if (!this._resultKey) this._renderCatalog();
     this._resultKey = key;
@@ -2944,7 +2972,8 @@ export class Shooter {
   }
 
   _drawResultTarget() {
-    const picture = this.sheet ? sheetImage(this.sheet, () => { this._resultKey = null; this.render(); }) : null;
+    const sheet = this.sheetFor();
+    const picture = sheet ? sheetImage(sheet, () => { this._resultKey = null; this.render(); }) : null;
     this._shotHitAreas = drawDigitalTarget(this.ctx, this.canvas, this.shots, this.settings, {
       picture,
       showOrder: true,
@@ -2977,7 +3006,7 @@ export class Shooter {
     });
     // Vadītājam un šāvējam: kļūdu analīze par beigtu sēriju.
     // Zonu lapām nobīde no mērķa centra neko nepasaka; to analizē vingrinājuma rezultāts.
-    const analyse = this.sheet ? null : analysisButton(this.shots, { remember: false });
+    const analyse = this.sheetFor() ? null : analysisButton(this.shots, { remember: false });
     this.root.querySelector('.shot-analysis').replaceChildren(...(analyse ? [analyse] : []));
   }
 

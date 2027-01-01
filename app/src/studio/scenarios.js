@@ -7,7 +7,6 @@ import * as store from '../scenarios/store.js';
 import { h } from '../shell/dom.js';
 import { loadSaved } from '../storage.js';
 import { sheetById } from '../targets/catalog.js';
-import { BASE_TARGETS } from '../targets/codes.js';
 import { PER_TARGET, PRINTABLE, nextNumber, orderQuery } from '../targets/order.js';
 import { sheetHtml } from '../targets/sheet.js';
 import { MIX_ID } from '../drills/mix.js';
@@ -19,7 +18,7 @@ import { scenarioResults } from './results.js';
 
 // Nākamais numurs, ja visas lapas ietilpst 1–8, citādi no sākuma.
 // Jauktajam numuri vienmēr no 1: pēc tiem programma zina, kura lapa kurai daļai un dalībniekam.
-const startFor = (rows, mix) => { if (mix) return 1; const n = nextNumber(); return n - 1 + rows.reduce((sum, r) => sum + r.n, 0) <= BASE_TARGETS.length ? n : 1; };
+const startFor = (rows, mix) => { if (mix) return 1; const n = nextNumber(); return n - 1 + rows.reduce((sum, r) => sum + r.n, 0) <= store.MAX_POSITIONS ? n : 1; };
 
 const MODE_KEYS = { both: 'sc.mode.both', solo: 'sc.mode.solo', leader: 'sc.mode.leader' };
 const CAT_KEYS = { training: 'sc.cat.training', lesson: 'sc.cat.lesson', competition: 'sc.cat.competition', check: 'sc.cat.check', other: 'sc.cat.other' };
