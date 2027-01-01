@@ -6,7 +6,7 @@ import { POSITIONS } from '../control/scope.js';
 import { MAX_POSITIONS } from '../config.js';
 import { DISTANCES, EXERCISES, exercise } from '../exercises.js';
 import { drill } from '../drills/catalog.js';
-import { MIX_ID, PARTS, cleanMix, windowsOf } from '../drills/mix.js';
+import { LANE_TARGETS, MIX_ID, PARTS, cleanMix, windowsOf } from '../drills/mix.js';
 import { PER_TARGET, PRINTABLE } from '../targets/order.js';
 import { collection } from './collection.js';
 
@@ -36,11 +36,15 @@ export const blank = () => clean({ exercise: 'p10', targets: [{ id: 'rings', n: 
 export const blankMix = () => clean({ exercise: MIX_ID, mix: { parts: [{ exercise: 'custom', shots: 5 }, { exercise: 'find' }] } });
 export const isMix = (s) => s.exercise === MIX_ID;
 
-// Jauktajam lapas izriet no daļām, un pagaidām to šauj viens cilvēks individuālajā vidē.
+// Jauktajam lapas izriet no daļām un pozīciju skaita; secība ir tā pati, kurā mērķus numurē (drills/mix.js laneTargets).
+// Der abos režīmos: līdz 0.82.0 tam bija tikai individuālais, tāpēc ierakstīto režīmu neņem vērā.
 function mixed(s, raw) {
-  const mix = cleanMix(raw), counts = new Map();
-  windowsOf(mix).sheets.forEach(([id]) => counts.set(id, (counts.get(id) || 0) + 1));
-  return { ...s, mix, modes: 'solo', positions: 1, targets: [...counts].map(([id, n]) => ({ id, n })) };
+  const mix = cleanMix(raw), targets = [];
+  for (const [id] of windowsOf(mix).sheets) {
+    const last = targets[targets.length - 1];
+    if (last?.id === id) last.n += s.positions; else targets.push({ id, n: s.positions });
+  }
+  return { ...s, mix, modes: 'both', targets };
 }
 
 // Bojātus laukus aizstāj ar noklusējumu. Nezināmu vingrinājumu patur (citas versijas fails), to parāda savietojamība.
@@ -76,7 +80,7 @@ export function clean(raw) {
 // Kāpēc scenāriju nevar lietot režīmā ('solo' | 'leader'). Tukšs saraksts: var.
 export function obstacles(s, mode) {
   const out = [];
-  if (isMix(s)) return mode === 'leader' ? ['mix'] : s.mix.parts.length < PARTS.min ? ['parts'] : [];
+  if (isMix(s)) return s.mix.parts.length < PARTS.min ? ['parts'] : mode === 'leader' && sheetsNeeded(s) > LANE_TARGETS ? ['mix'] : [];
   if (s.modes !== 'both' && s.modes !== mode) out.push('declared');
   if (!EXERCISES.some((e) => e.id === s.exercise && !e.wip)) out.push('unknown');
   // Nodarbībā duelē tie, kas ir pozīcijās (drills/run.js minPlayers).
@@ -87,7 +91,7 @@ export function obstacles(s, mode) {
 
 // Cik mērķu lapu vajag vienlaikus: katrā pozīcijā tik, cik prasa vingrinājums. Individuālā duelī katram sava.
 export function sheetsNeeded(s) {
-  if (isMix(s)) return windowsOf(s.mix).sheets.length;
+  if (isMix(s)) return windowsOf(s.mix).sheets.length * s.positions;
   const d = drill(s.exercise);
   return Math.max(s.modes === 'solo' ? 1 : s.positions, d?.duel ? 2 : 1) * (d?.targets.count || 1);
 }

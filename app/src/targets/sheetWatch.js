@@ -8,7 +8,7 @@ import { toast } from '../ui.js';
 import { sheetById } from './catalog.js';
 import { currentLesson } from '../flow/lesson.js';
 import { BASE_TARGETS, targetSet } from './codes.js';
-import { SAME, wantedFor } from './fits.js';
+import { SAME, wantedAt, wantedFor } from './fits.js';
 import { orderQuery } from './order.js';
 import { sheetAt, wrongSheet } from './sheetCheck.js';
 
@@ -52,15 +52,16 @@ function verdict(s, { camera, Hinv, index }, wanted) {
 
 const clear = (s) => { s.wrongSheet = ''; s.wrongIndex = null; s.twinTarget = null; s.twinPrint = ''; };
 
-function check(s, wanted, fixed, swap) {
+// wantedOf(numurs): derīgās lapas šim loga mērķim; jauktajā vingrinājumā nodarbībā katram savas.
+function check(s, wanted, fixed, swap, wantedOf = () => wanted) {
   // Visi šī dalībnieka mērķi, arī papildu un citās kamerās.
   const views = [{ camera: s.camera, Hinv: s.Hinv, index: s.targetIndex }, ...s.extras.map((x) => ({ camera: x.camera || s.camera, Hinv: x.Hinv, index: x.index }))];
   const same = s.mode === 'auto' && views.find(({ camera, index }) => twice(camera, index));
   s.sheetKnown = !!s.H && (!wanted || s.sheetKnown);
-  if (!same && (!wanted || !s.H || wanted.includes(s.wrongSheet))) { clear(s); seen.delete(s); return; }
+  if (!same && (!wanted || !s.H || wantedOf(s.wrongIndex ?? s.targetIndex).includes(s.wrongSheet))) { clear(s); seen.delete(s); return; }
   let id = SAME, at = null;
   if (!same) {
-    const all = views.map((v) => verdict(s, v, wanted)), k = all.findIndex((x) => x && x !== RIGHT && x !== UNSURE);
+    const all = views.map((v) => verdict(s, v, wantedOf(v.index))), k = all.findIndex((x) => x && x !== RIGHT && x !== UNSURE);
     if (k >= 0) { id = all[k]; at = views[k].index; }
     else if (all.includes(null)) id = s.wrongSheet === SAME ? UNSURE : null;
     else id = all.includes(UNSURE) ? UNSURE : RIGHT;
@@ -106,12 +107,14 @@ export function watchSheets({ getSession, busy }) {
     const { windowSheets, blockedBy } = session.setup;
     // Nodarbībā mērķus pozīcijām piešķir vadītājs, tāpēc tos nemaina.
     for (const s of session.shooters) {
-      const wanted = wantedFor(session.setup, s);
-      s.sheetWanted = wanted;
+      const wanted = wantedFor(session.setup, s), mixed = !!session.setup.ownSheets;
+      if (!busy() && !s.isActive && !s.isArmed) check(s, wanted, !!blockedBy && !!currentLesson(), !!windowSheets, (index) => wantedAt(session.setup, s, index));
+      // Pēc pārbaudes: brīdinājumam vajag to lapu, kas pienākas nederīgajam mērķim.
+      const at = s.wrongIndex ?? s.targetIndex, need = mixed ? wantedAt(session.setup, s, at) : wanted;
+      s.sheetWanted = need;
       s.cameras.forEach((c) => c.twins?.setWanted(session.setup.sheets));
-      s.sheetPrint = !wanted ? '' : windowSheets ? `targets/generator.html?${orderQuery([{ id: wanted[0], n: 1 }], s.targetIndex + 1)}&print=1`
+      s.sheetPrint = !wanted ? '' : mixed ? `targets/generator.html?${orderQuery([{ id: need[0], n: 1 }], at + 1)}&print=1` : windowSheets ? `targets/generator.html?${orderQuery([{ id: wanted[0], n: 1 }], s.targetIndex + 1)}&print=1`
         : `targets/generator.html?t=${wanted[0]}&n=${session.shooters.length}&print=1`;
-      if (!busy() && !s.isActive && !s.isArmed) check(s, wanted, !!blockedBy && !!currentLesson(), !!windowSheets);
     }
   }, CHECK_MS);
 }

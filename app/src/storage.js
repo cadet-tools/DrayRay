@@ -74,11 +74,13 @@ function cleanPanel(p) {
 
 // Bojātas vai vecas vērtības izlaiž, lai tās nevar sabojāt palaišanu.
 export function cleanSaved(raw) {
+  const scenario = cleanLink(obj(obj(raw).setup).scenario);
   const r = obj(raw), s = obj(r.setup), u = obj(r.ui), p = obj(r.panel), e = obj(r.edu);
   return {
     ...compact({ role: one(r.role, ['solo', 'instructor']) }),
     setup: compact({
-      exercise: one(s.exercise, EXERCISE_IDS),
+      // Jauktā vingrinājuma sastāvs ir tikai scenārijā, tāpēc bez tā šādas izvēles nav.
+      exercise: one(s.exercise, scenario?.mix ? [...EXERCISE_IDS, scenario.exercise] : EXERCISE_IDS),
       distance: one(s.distance, DISTANCES),
       groupName: cleanName(s.groupName) || undefined,
       shooterCount: int(s.shooterCount, 1, MAX_POSITIONS),
@@ -92,7 +94,7 @@ export function cleanSaved(raw) {
       cameraLabels: Array.isArray(s.cameraLabels)
         ? s.cameraLabels.slice(0, 4).map((d) => (typeof d === 'string' ? d.slice(0, 120) : ''))
         : undefined,
-      scenario: cleanLink(s.scenario), // Studio scenārijs, no kura sagatavota nodarbība
+      scenario, // Studio scenārijs, no kura sagatavota nodarbība
       names: Array.isArray(s.names) ? s.names.slice(0, MAX_POSITIONS).map(cleanName) : undefined,
       // Katra loga kamera, mērķis un noteikšana.
       windowCameras: Array.isArray(s.windowCameras) ? s.windowCameras.slice(0, MAX_POSITIONS).map((d) => (typeof d === 'string' ? d : null)) : undefined,

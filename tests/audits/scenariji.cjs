@@ -54,7 +54,110 @@ async function drillGo(p) {
   await p.waitForTimeout(350);
 }
 
+// Programmas drukas lapa attēlā (kā drilli.cjs).
+async function printed(c, query) {
+  const p = await c.newPage();
+  await p.setViewportSize({ width: 1000, height: 1300 });
+  await p.goto(`${URL}targets/generator.html?${query}`);
+  await p.waitForSelector('.sheet image');
+  await p.addStyleTag({ content: '.bar{display:none}' });
+  await p.waitForTimeout(400);
+  const list = [];
+  for (const node of await p.$$('.sheet')) list.push(`data:image/png;base64,${(await node.screenshot()).toString('base64')}`);
+  await p.close();
+  return list;
+}
+
 const G = {
+  // Jauktais vadītāja nodarbībā: divi dalībnieki, katram gredzeni un figūras; punkti pa daļām, rezultāts, vēsture, pēc kārtas.
+  async jauktais(b) {
+    const mix = { order: 'together', start: 'signals', parts: [{ exercise: 'custom', shots: 2 }, { exercise: 'find', points: 5 }] };
+    const p = await open(b, { role: 'instructor', scenarios: [S('Gredzeni un figūras', { id: 's-jaukts', exercise: 'mix', mix, modes: 'solo', positions: 2 }), S('Kārtas', { id: 's-kartas', exercise: 'mix', mix: { ...mix, order: 'turns' }, positions: 2 }), S('Parasts', { id: 's-parasts' })] });
+    await card(p, 'Gredzeni un figūras');
+    const href = await p.$eval('.sc-preview a.btn-link', (a) => a.getAttribute('href'));
+    ok('druka: numuri pa lapām no 1', href.includes('s=rings:2,shapes:2&from=1'), href);
+    const sheets = await printed(p.context(), href.split('?')[1].replace('&print=1', ''));
+    await p.bringToFront();
+    await p.click('[data-key=sc-use]');
+    await p.waitForSelector('#prepScenario:not(.hidden)');
+    let s = (await saved(p)).setup;
+    ok('mērķi iedalīti paši', s.exercise === 'mix' && s.windowTargets.join() === '0,1' && JSON.stringify(s.windowExtra) === '[[2],[3]]', [s.exercise, s.windowTargets, s.windowExtra]);
+    await p.reload();
+    await p.waitForSelector('#prepScenario:not(.hidden)');
+    ok('pēc pārlādes jauktais paliek', (await saved(p)).setup.exercise === 'mix' && !(await p.$('[data-key=prep-restore]')));
+    await p.click('#prepExList [data-ex=p10]');
+    await p.waitForSelector('[data-key=prep-restore]');
+    ok('citam vingrinājumam atkal viens mērķis', !(await saved(p)).setup.windowExtra.some((x) => x?.length));
+    await p.click('[data-key=prep-restore]');
+    s = (await saved(p)).setup;
+    ok('atjaunojot mērķi atgriežas', s.exercise === 'mix' && JSON.stringify(s.windowExtra) === '[[2],[3]]', s.windowExtra);
+    await p.waitForFunction(() => window.cv?.Mat, null, { timeout: 40000 });
+    // Sākumā 2. dalībnieka figūru lapas vietā ir gredzeni ar to pašu numuru: pasaka, kas nav kārtībā.
+    const [wrong] = await printed(p.context(), 's=rings:1&from=4');
+    await p.bringToFront();
+    const load = (list) => p.evaluate(([u, pos]) => window.__sim.load(u, pos), [list, PLACES]);
+    await load([...sheets.slice(0, 3), wrong]);
+    await p.evaluate(() => { Math.random = () => 0; });
+    await L.start(p);
+    await p.waitForSelector('.shooter:nth-of-type(2) .view-alert:not(.hidden) [data-art=wrong]', { timeout: 40000 });
+    const said = (await p.$$eval('.shooter:nth-of-type(2) .view-alert:not(.hidden)', (x) => x.map((n) => `${n.textContent} ${n.querySelector('a')?.getAttribute('href') || ''}`))).join(' | ');
+    ok('nepareizu lapu nosauc, sākt nevar', await p.isDisabled('#drillStart') && /vajag: Figūras/.test(said) && /s=shapes:1&from=4/.test(said), [await p.isDisabled('#drillStart'), said]);
+    await p.screenshot({ path: 'shots/jaukts-nodarbiba-nepareiza.png' });
+    await load(sheets);
+    await drillReady(p);
+    ok('augšā: kura lapa kurai daļai', /Mērķi 1, 2/.test(await text(p, '.drill-about')) && /Mērķi 3, 4/.test(await text(p, '.drill-about')), await text(p, '.drill-about'));
+    await p.waitForTimeout(800);
+    await p.screenshot({ path: 'shots/jaukts-nodarbiba-gatavs.png' });
+    const spots = await p.evaluate(async () => { const { plan } = await import('/src/drills/rules.js'); const { drill } = await import('/src/drills/catalog.js'); const { sheetById } = await import('/src/targets/catalog.js'); const { matches } = await import('/src/targets/zoneHit.js');
+      const pl = plan(drill('find'), 1, () => 0); const mid = (z) => { const [u, v] = z.shape === 'circle' ? [z.cx, z.cy] : z.shape === 'rect' ? [z.x + z.w / 2, z.y + z.h / 2] : [0, 1].map((k) => z.points.reduce((a, q) => a + q[k], 0) / z.points.length); return [12 + u * 186, 12 + v * 186]; };
+      const want = pl.find, zones = sheetById('shapes').zones.filter((z) => !z.noShoot);
+      const right = zones.filter((z) => z.color === want.color && (want.kind ? z.kind === want.kind : String(z.number) === String(want.number)));
+      return { right: right.map(mid), wrong: mid(zones.find((z) => !right.includes(z))), all: right.length, want }; });
+    const at = (k, [x, y]) => shot(p, k, x - 105, y - 148.5);
+    const play = async (gap) => {
+      await p.click('#drillStart');
+      await p.waitForFunction(() => document.querySelector('.drill-message')?.dataset.phase === 'go', null, { timeout: 20000 });
+      await p.waitForTimeout(350);
+      await shot(p, 0); await shot(p, 1);
+      await shot(p, 0);
+      if (gap) await gap();
+      await shot(p, 1, 0, 30);
+      await at(2, spots.right[0]); await at(3, spots.wrong);
+      for (const x of spots.right.slice(1)) await at(2, x);
+      for (const x of spots.right) await at(3, x);
+      await p.waitForSelector('#app[data-drill-done] #drillResult h2', { timeout: 45000 });
+      return p.$$eval('.mix-lanes tbody tr', (l) => l.map((r) => [...r.children].map((c) => c.textContent)));
+    };
+    const rows = await play(async () => { await p.waitForTimeout(300); await p.screenshot({ path: 'shots/jaukts-nodarbiba-norise.png' }); });
+    const max = `${5 * spots.all}`;
+    ok('katram dalībniekam punkti pa daļām', rows.length === 2 && rows.every((r) => r[2] === `${max} / ${max}`) && parseInt(rows[0][1], 10) >= 18 && parseInt(rows[1][1], 10) < parseInt(rows[0][1], 10), [rows, spots]);
+    await p.screenshot({ path: 'shots/jaukts-nodarbiba-rezultats.png' });
+    await p.click('.mix-lane[data-lane="2"] summary');
+    ok('dalībnieka daļas ar mērķiem', (await p.$$('.mix-lane[data-lane="2"] .drill-review .drill-target')).length === 2 && (await p.$$eval('.mix-lane[data-lane="2"] .mix-table tbody td:nth-child(2)', (x) => x.map((n) => n.textContent).join())) === '2,4');
+    await p.screenshot({ path: 'shots/jaukts-nodarbiba-dalibnieks.png', fullPage: true });
+    const kept = await results(p);
+    ok('vēsturē katram savs ieraksts ar scenāriju un daļām', kept.length === 2 && kept.every((r) => r.exercise === 'mix' && r.group && r.scenarioId === 's-jaukts' && r.mix.parts.length === 2 && r.shots.every((x) => x.part && x.target)) && kept.some((r) => r.mix.parts.map((x) => x.target).join() === '2,4'), kept);
+    await p.click('#backBtn');
+    await p.evaluate(() => { location.hash = '#/rezultati'; });
+    await p.waitForSelector('.hist-name');
+    await p.screenshot({ path: 'shots/jaukts-nodarbiba-vesture.png' });
+    // Pēc kārtas: katrs savā daļā; rindā redzams, kura daļa tagad.
+    await p.evaluate(() => { location.hash = '#/studio'; });
+    await p.waitForSelector('.studio');
+    await card(p, 'Kārtas');
+    await p.click('[data-key=sc-use]');
+    await p.waitForSelector('#prepScenario:not(.hidden)');
+    await L.start(p);
+    await drillReady(p);
+    const turns = await play(async () => {
+      await p.waitForFunction(() => /2\./.test(document.querySelector('.drill-board [data-lane="1"] span')?.textContent.split('Tagad')[1] || ''), null, { timeout: 5000 });
+      ok('pēc kārtas katram sava daļa', /Tagad 1\./.test(await text(p, '.drill-board [data-lane="2"] span')), await text(p, '.drill-board'));
+      await p.screenshot({ path: 'shots/jaukts-nodarbiba-kartas.png' });
+    });
+    ok('logā tie paši punkti', (await p.$$eval('.shooter', (x) => x.map((n) => parseInt(n.querySelector('.total,.s-total')?.textContent, 10)))).every((n, i) => Number.isNaN(n) || n === parseInt(turns[i][3], 10)));
+    ok('pēc kārtas punkti', turns.length === 2 && turns.every((r) => r[2] === `${max} / ${max}`), turns);
+    noErrors(p);
+  },
   // Individuāli: sērija ar scenāriju, atgriešanās Studio, rezultāti tā skatā, izmēģinājums bez saglabāšanas.
   async individuali(b) {
     for (const vp of [WIDE, SMALL]) {

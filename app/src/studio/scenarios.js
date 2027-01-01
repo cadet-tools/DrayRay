@@ -18,7 +18,8 @@ import { currentRole, openScenario } from './start.js';
 import { scenarioResults } from './results.js';
 
 // Nākamais numurs, ja visas lapas ietilpst 1–8, citādi no sākuma.
-const startFor = (rows) => { const n = nextNumber(); return n - 1 + rows.reduce((sum, r) => sum + r.n, 0) <= BASE_TARGETS.length ? n : 1; };
+// Jauktajam numuri vienmēr no 1: pēc tiem programma zina, kura lapa kurai daļai un dalībniekam.
+const startFor = (rows, mix) => { if (mix) return 1; const n = nextNumber(); return n - 1 + rows.reduce((sum, r) => sum + r.n, 0) <= BASE_TARGETS.length ? n : 1; };
 
 const MODE_KEYS = { both: 'sc.mode.both', solo: 'sc.mode.solo', leader: 'sc.mode.leader' };
 const CAT_KEYS = { training: 'sc.cat.training', lesson: 'sc.cat.lesson', competition: 'sc.cat.competition', check: 'sc.cat.check', other: 'sc.cat.other' };
@@ -165,7 +166,7 @@ function preview(s) {
     return h('li', {}, picture, h('span', {}, `${row.n} × ${sheet.name[lang]}`));
   }));
   const printLinks = [
-    s.targets.length && h('a', { class: 'btn-link', href: `targets/generator.html?${orderQuery(s.targets, startFor(s.targets))}&print=1`, target: '_blank', rel: 'noopener' }, t('sc.printTargets')),
+    s.targets.length && h('a', { class: 'btn-link', href: `targets/generator.html?${orderQuery(s.targets, startFor(s.targets, store.isMix(s)))}&print=1`, target: '_blank', rel: 'noopener' }, t('sc.printTargets')),
     s.controlSheets.length && h('a', { class: 'btn-link', href: `targets/generator.html?c=${s.controlSheets.join(',')}&print=1`, target: '_blank', rel: 'noopener' }, t('sc.printControl'))
   ];
   const columns = s.report === 'shots' ? ['sc.col.who', 'sc.col.shot', 'sc.col.points', 'sc.col.time'] : ['sc.col.who', 'sc.col.shots', 'sc.col.points'];
@@ -291,7 +292,7 @@ function editor(redraw) {
     s.exercise === 'custom' ? field('sc.shots', pick('shots', Array.from({ length: 100 }, (_, i) => i + 1), String, true)) : null,
     field('sc.distance', pick('distance', DISTANCES, (v) => `${v} m`, true)),
     field('sc.detection', pick('detection', store.DETECTION, (v) => t(DETECT_KEYS[v]))),
-    store.isMix(s) || s.modes === 'solo' ? null : field('sc.positions', pick('positions', Array.from({ length: store.MAX_POSITIONS }, (_, i) => i + 1), String, true)),
+    !store.isMix(s) && s.modes === 'solo' ? null : field(store.isMix(s) ? 'mix.positions' : 'sc.positions', pick('positions', Array.from({ length: store.MAX_POSITIONS }, (_, i) => i + 1), String, true, store.isMix(s))),
     ...(store.isMix(s) ? [] : [tx('h3', 'sc.targets'), rows]),
     store.isMix(s) ? null : button('studio.add', () => { s.targets.push({ id: (PRINTABLE.find((p) => !s.targets.some((r) => r.id === p.id)) || PRINTABLE[0]).id, n: 1 }); keep(`sc-target${s.targets.length - 1}`); }, { 'data-key': 'sc-addTarget', disabled: s.targets.length >= PRINTABLE.length }),
     tx('h3', 'sc.controls'), controls,

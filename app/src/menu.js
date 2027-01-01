@@ -15,6 +15,7 @@ import { groupPanel } from './flow/groups.js';
 import { registrationPanel } from './flow/register.js';
 import { loadPeople } from './data/people.js';
 import { BASE_TARGETS } from './targets/codes.js';
+import { MIX_ID, laneTargets, windowsOf } from './drills/mix.js';
 import { fillType, setCameraType, typeSelect } from './cameraTypes.js';
 
 export const STEPS = ['exercise', 'shooters', 'equip', 'form', 'safety', 'list'];
@@ -121,6 +122,18 @@ export class Menu {
   // Citam pozīciju vai kameru skaitam logos agrāk mainītais vairs neder.
   forgetWindows() {
     for (const key of ['windowTargets', 'windowCameras', 'windowAround', 'windowView', 'windowZones', 'windowMasks', 'windowMasksOn', 'windowExtra', 'windowPerTarget', 'windowZoom', 'windowLaser']) this.state[key] = [];
+  }
+
+  // Jauktajā vingrinājumā dalībniekam vajag vairākus mērķus; tos iedala programma. Vadītāja paša mainītos neaiztiek,
+  // un, izvēloties citu vingrinājumu, katram atkal ir viens mērķis. before: vingrinājums līdz šim.
+  fitMix(before, link) {
+    const { state } = this;
+    if (state.exercise !== MIX_ID) { if (before === MIX_ID) this.forgetWindows(); return; }
+    if (!link?.mix || (before === MIX_ID && state.windowExtra?.some((x) => x?.length))) return;
+    const lanes = laneTargets(windowsOf(link.mix).sheets.length, state.shooterCount);
+    this.forgetWindows();
+    state.windowTargets = lanes.map((x) => x[0]);
+    state.windowExtra = lanes.map((x) => x.slice(1));
   }
 
   // Vingrinājums ar tā šāvienu skaitu; „savs skaits” ņem scenārijā ierakstīto.

@@ -4,6 +4,9 @@
 import { TARGET_CONFIG } from '../config.js';
 import { sheetById } from '../targets/catalog.js';
 import { zoneInfo } from '../targets/zoneHit.js';
+import { scoreOf } from '../scoring.js';
+import { zoneAt } from '../targets/zoneHit.js';
+import { ownTargets, sheetIdOf } from './mix.js';
 import { finished, firstWins, knockoutLoser, plan, reactionStandings, reactionWinner, result, ruleOf, winner } from './rules.js';
 
 export const DELAY = [2000, 5000]; // nejaušais signāls, ms
@@ -155,14 +158,30 @@ export class DrillRun {
       let at = 0;
       // Nodarbībā dalībnieka mērķus numurē pēc kārtas: 1, 2, 3, lai kādi mērķi būtu pozīcijā.
       const own = this.lesson && this.targets > 1 ? [s.targetIndex, ...s.extras.map((e) => e.index)].sort((a, b) => a - b) : null;
+      const mixed = this.lesson && this.drill.parts ? ownTargets(s) : null;
       for (const x of s.shots) {
         at += x.time || 0;
+        if (mixed) { list.push(this._mixedShot(s, x, mixed, at)); continue; }
         // Jauktajā vingrinājumā katram logam sava lapa; mērķi numurē pēc logiem.
         const sheet = this.drill.parts ? s.sheet : this.drill.sheet && sheetById(this.drill.sheet);
         list.push({ ...(sheet ? zoneInfo(sheet, x.u, x.v) : {}), u: x.u, v: x.v, score: x.score, trace: x.trace, target: this.drill.parts ? p.shooters.indexOf(s) + 1 : own ? own.indexOf((x.target || s.targetIndex + 1) - 1) + 1 : s.targetIndex + 1, mark: x.target || s.targetIndex + 1, t: at - (this.delay || 0) });
       }
     }
     return list.sort((a, b) => a.t - b.t);
+  }
+
+  // Jauktais nodarbībā: vienā logā vairākas lapas, tāpēc punktus nosaka pēc tās lapas, kurā trāpīts.
+  _mixedShot(s, x, own, at) {
+    const w = own.indexOf((x.target || s.targetIndex + 1) - 1), id = sheetIdOf(this.drill, w), sheet = id ? sheetById(id) : null;
+    const score = x.own ??= sheet ? zoneAt(sheet, x.u, x.v)?.score || 0 : scoreOf(x.u, x.v, this.session.settings);
+    return { shot: x, ...(sheet ? zoneInfo(sheet, x.u, x.v) : {}), u: x.u, v: x.v, score, trace: x.trace, target: w + 1, mark: own[w] + 1, t: at - (this.delay || 0) };
+  }
+
+  // Logā redzamie punkti ir tie paši, ko ieskaita daļa; neieskaitītam šāvienam 0.
+  _showMixed(p) {
+    const given = new Map(p.result.shots.map((x) => [x.shot, x.score]));
+    p.shots.forEach((x) => { x.shot.score = given.get(x.shot) || 0; });
+    p.shooters[0]._refreshScore();
   }
 
   _read() {
@@ -186,6 +205,7 @@ export class DrillRun {
       const before = p.result?.active;
       p.shots = shots;
       p.result = result(this.drill, shots, ctx);
+      if (this.drill.parts && this.lesson) this._showMixed(p);
       if (this.drill.parts) this._closeParts(p, before);
       if (finished(this.drill, p.result)) p.shooters.forEach((s) => end(s));
       changed = true;
@@ -201,8 +221,9 @@ export class DrillRun {
   // Jauktais: logu, kura visas daļas beigušās, aptur; pēc kārtas nākamo daļu piesaka ar signālu.
   _closeParts(p, before) {
     const { parts, active } = p.result;
-    p.shooters.forEach((s, w) => { if (this.drill.parts.every((x, i) => x.window !== w || parts[i].end !== null)) end(s); });
-    if (before >= 0 && active >= 0 && active !== before) this.audio.countBeep(true);
+    // Nodarbībā visas daļas ir vienā logā, un dalībnieki ir katrs savā daļā.
+    if (!this.lesson) p.shooters.forEach((s, w) => { if (this.drill.parts.every((x, i) => x.window !== w || parts[i].end !== null)) end(s); });
+    if (before >= 0 && active >= 0 && active !== before && this.players.length === 1) this.audio.countBeep(true);
   }
 
   // Pirmais priekšlaicīgais šāviens sāk kārtu no jauna; atkārtotu neieskaita un kārtu šis dalībnieks zaudē.

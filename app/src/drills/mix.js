@@ -63,6 +63,16 @@ export function windowsOf(mix) {
   return { at, sheets: list };
 }
 
+// Nodarbībā visi dalībnieka mērķi ir viņa logā. Numuri (no 0) iet pa lapām, tāpat kā drukā: vispirms visu pozīciju pirmā lapa,
+// tad otrā utt. Dalībnieka i mērķi: i, positions + i, 2 × positions + i. Kopā der tik, cik vienai personai ir mērķu.
+export const LANE_TARGETS = 12;
+export const laneTargets = (sheets, positions) => Array.from({ length: positions }, (_, i) => Array.from({ length: sheets }, (__, w) => w * positions + i).filter((n) => n < LANE_TARGETS));
+// Loga mērķu numuri pēc kārtas; w-tais ir jauktā w-tais mērķis.
+export const ownTargets = (s) => [s.targetIndex, ...s.extras.map((e) => e.index)].sort((a, b) => a - b);
+export const sheetIdOf = (d, w) => d.parts.find((p) => p.window === w)?.drill.sheet || null;
+// Loga „lapa”, kad tajā ir vairākas dažādas: kontūru nezīmē un punktus nosaka norise (run.js) katrai lapai atsevišķi.
+export const MIXED_SHEET = { id: MIX_ID, name: { lv: '', en: '' }, scoring: 'zones', art: () => '', zones: [{ id: '', shape: 'poly', points: [], score: TARGET_CONFIG.rings }] };
+
 // Vingrinājums norisei (run.js) no saglabātā jauktā. Pirms signāla iekrāsotām figūrām vajag gaidīšanas brīdi.
 export function mixDrill(mix, name) {
   const { at, sheets } = windowsOf(mix);

@@ -91,7 +91,7 @@ export function studioView({ participant = 0, dialog = false } = {}) {
       tx('p', 'studio.hint', { class: 'note' }),
       wraps && tx('p', 'studio.repeats', { class: 'note' }),
       pages.some((p) => p.n > KNOWN) && wip('studio.over', { n: KNOWN }),
-      pages.some((p) => sheetById(p.id).scoring === 'zones') && wip('studio.zones')
+      pages.some((p) => sheetById(p.id).scoring === 'zones') && tx('p', 'studio.zones', { class: 'note' })
     ].filter(Boolean);
 
     const preview = h('ul', { class: 'studio-preview' }, ...pages.map((p) => {

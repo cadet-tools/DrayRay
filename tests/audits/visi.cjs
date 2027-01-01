@@ -35,6 +35,7 @@ const JOBS = [
   { cmd: `ekrans.cjs ${PORT}` },
   { cmd: `merki.cjs ${PORT}` },
   { cmd: `studio.cjs ${PORT}` },
+  ...group('scenariji.cjs', ['individuali', 'vingrinajums', 'vaditajs', 'rezimi', 'iestatijumi', 'datori', 'jauktais']),
   // Abas uz GitHub ilgst 140–160 s (180 s ir par maz rezervei); pārbaudes tās pašas.
   { cmd: `kameras.cjs ${PORT}`, limit: 300000 },
   { cmd: `kameras.cjs ${PORT} nodarbiba` },

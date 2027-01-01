@@ -12,7 +12,7 @@ import { sheetById } from '../targets/catalog.js';
 import { sheetNeed, sheetsFor } from '../targets/fits.js';
 import { sheetNames } from '../targets/sheetWatch.js';
 import { zoneMax } from '../targets/zoneHit.js';
-import { MIX_ID } from './mix.js';
+import { MIXED_SHEET, MIX_ID, sheetIdOf } from './mix.js';
 import { mixBoard, mixMarks, mixMessage, mixRecord, mixResult, mixSheets } from './mixView.js';
 import { ruleOf } from './rules.js';
 import { stamp } from '../scenarios/link.js';
@@ -118,7 +118,7 @@ export class DrillView {
     el('shooterGrid').before(this.bar, this.sheet);
     el('app').dataset.drill = d.id;
     // Zonu lapas vingrinājumā logi punktus skaita un mērķi zīmē pēc lapas.
-    session.shooters.forEach((s, w) => { const id = d.parts ? d.parts.find((x) => x.window === w)?.drill.sheet : d.sheet; s.sheet = id ? sheetById(id) : null; });
+    session.shooters.forEach((s, w) => { const id = d.parts ? sheetIdOf(d, w) : d.sheet; s.sheet = d.parts && lesson ? MIXED_SHEET : id ? sheetById(id) : null; });
     this._build();
     const watch = () => {
       if (!this.run) return;
@@ -275,10 +275,10 @@ export class DrillView {
     const run = this.run;
     if (run.isReady) return t('drill.ready');
     const wrong = run.players.flatMap((p) => p.shooters).find((s) => s.wrongSheet);
-    if (wrong) return run.drill.parts ? t('mix.needSheets') : t(sheetNeed(wrong.wrongSheet));
+    if (wrong) return run.drill.parts && !this.lesson ? t('mix.needSheets') : t(sheetNeed(wrong.wrongSheet));
     if (this.lesson && run.players.length < run.minPlayers) return t('drill.needPlayers', { n: run.minPlayers });
     if (run.players.some((p) => p.shooters.some((s) => run.missingTargets(s)))) return t('drill.lessonTargets', { n: run.targets });
-    return t(run.drill.parts ? 'mix.needSheets' : 'drill.needTarget');
+    return t(run.drill.parts ? (this.lesson ? 'mix.needLane' : 'mix.needSheets') : 'drill.needTarget');
   }
 
   _done(summary) {
@@ -288,7 +288,7 @@ export class DrillView {
       const shots = this._split(p.all);
       if (shots.length && !this.trial) {
         const kept = addResult({ exercise: drill.id, participant: this.lesson ? shooter.index : drill.duel ? p.n : 0, group: !!(drill.duel || this.lesson), distance: this.history.distance(), shots, task: this.task?.tag() || '',
-          ...(drill.id === MIX_ID ? { mix: mixRecord(this.run) } : {}), ...stamp(this.scenario),
+          ...(drill.id === MIX_ID ? { mix: mixRecord(this.run, p) } : {}), ...stamp(this.scenario),
           set: drill.duel || this.lesson ? this.run.session.setId : '',
           ...(this.lesson ? { name: shooter.name || '', groupName: this.lesson.groupName() } : {}) });
         if (kept?.unsaved) toast('toast.historyFull', 'warn');
@@ -347,10 +347,11 @@ export class DrillView {
   _mixResult() {
     const actions = h('div', { class: 'stage-actions' },
       h('button', { type: 'button', class: 'go' }, t('drill.again')),
-      h('a', { class: 'btn-link', href: '#/studio', 'data-route': 'studio' }, t('mix.back')),
+      this.lesson ? h('button', { type: 'button', class: 'drill-lanes' }, t('drill.toLanes')) : h('a', { class: 'btn-link', href: '#/studio', 'data-route': 'studio' }, t('mix.back')),
       h('a', { class: 'btn-link', href: '#/', 'data-route': '' }, t('common.toStart')));
     this.sheet.classList.remove('single');
     this.sheet.replaceChildren(...mixResult(this.run, actions));
     this.sheet.querySelector('button.go').addEventListener('click', () => { audio.click(); this.start(); });
+    this.sheet.querySelector('.drill-lanes')?.addEventListener('click', () => { audio.click(); this._build(); });
   }
 }

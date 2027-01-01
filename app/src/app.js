@@ -116,6 +116,7 @@ const soloAreas = () => Object.fromEntries(Object.values(AREA_LISTS).map((list) 
 function persist() {
   const solo_ = ownRole === 'solo';
   const kept = saved.setup || {};
+  if (!solo_ && ownRole) menu.fitMix(kept.exercise, kept.scenario);
   const { shooterCount, cameraCount, shotCount, detectionMode, cameraProfile, deviceIds, names, exercise: ex, cameraLabels, distance, groupName, windowCameras } = state;
   if (solo_) saved.solo = { ...saved.solo, exercise: ex, shotCount, distance };
   saved.setup = {
@@ -145,7 +146,14 @@ function showPrepScenario() {
       menu.sync();
       renderPrepCards();
     },
-    onDrop() { audio.click(); delete saved.setup.scenario; persist(); } });
+    onDrop() {
+      audio.click();
+      // Jauktais bez sava scenārija nepastāv: tad paliek parasta precizitātes sērija.
+      if (link.mix && state.exercise === link.exercise) { state.exercise = 'p5'; state.shotCount = exercise('p5').shots; }
+      delete saved.setup.scenario;
+      menu.sync();
+      renderPrepCards();
+    } });
 }
 
 const menu = new Menu(state, persist, {
@@ -395,6 +403,7 @@ async function openScenario(scenario, { mode = 'solo', trial = false } = {}) {
     saved.role = 'instructor';
     useRole('instructor');
     saved.setup.scenario = linkOf(scenario) || undefined;
+    if (scenario.mix) saved.setup.exercise = undefined; // mērķus iedala no jauna, arī ja sastāvs mainīts
     menu.applyScenario(scenario);
     showDistance();
     await go('nodarbiba');
@@ -549,8 +558,9 @@ async function launch(isSolo, friends = 0, task = null, assign = null) {
   drillView.close();
   // Vingrinājums vadītāja nodarbībā: tie paši logi un rinda, tikai norisi vada vingrinājums.
   if (!task && !isSolo && !friends && ex.drill) {
-    const drill = drillById(ex.id);
-    task = { drill, options: { names: [], minScore: passMarkFor(drill, saved.drills?.minScore) }, lesson: { groupName: () => state.groupName || '', onResult: lessonResult } };
+    const mixed = lessonScenario()?.mix ? lessonScenario() : null;
+    const drill = mixed ? mixDrill(mixed.mix, mixed.name) : drillById(ex.id);
+    task = { ...(mixed ? { mixed } : {}), drill, options: { names: [], minScore: passMarkFor(drill, saved.drills?.minScore) }, lesson: { groupName: () => state.groupName || '', onResult: lessonResult } };
   }
   el('app').dataset.view = isSolo ? 'start' : 'group';
   showScreen('app', false);
@@ -581,7 +591,7 @@ async function launch(isSolo, friends = 0, task = null, assign = null) {
   const trial = !!assign?.trial;
   const shotCount = task ? Infinity : assign?.shots ? assign.shots : isSolo || friends ? shotsFor(ex, state.shotCount) : state.shotCount;
   const common = {
-    deviceIds, cameraLabels, shotCount, detectionMode, cameraProfile, sheets: task?.drill.sheets ? [...new Set(task.drill.sheets.flat())] : sheetsFor(ex.id), windowSheets: task?.drill.sheets || null, openPhone: RELAY_URL ? openPhoneDialog : null,
+    deviceIds, cameraLabels, shotCount, detectionMode, cameraProfile, sheets: task?.drill.sheets ? [...new Set(task.drill.sheets.flat())] : sheetsFor(ex.id), windowSheets: (!task?.lesson && task?.drill.sheets) || null, ownSheets: (task?.lesson && task.drill.sheets) || null, openPhone: RELAY_URL ? openPhoneDialog : null,
     controlTarget: (sheet) => (controlShared(current) ? 'all' : controlScope(sheet)),
     controlShared: () => controlShared(current),
     controlState: (sheet) => controlState(current, sheet),
