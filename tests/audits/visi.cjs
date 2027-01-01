@@ -26,7 +26,6 @@ const JOBS = [
   ...group('celi.cjs', ['individuali', 'kludas', 'atradumi', 'atsauksmes', 'uztversana', 'telefons', 'sarkanais', 'gulus', 'vesture', 'analize', 'krajums', 'vaditajs', 'sakumlapas']),
   { cmd: `konta.cjs ${PORT}` },
   { cmd: `drive.cjs ${PORT}` },
-  { cmd: `licences-serveris.cjs ${PORT}` },
   { cmd: `bezinterneta.cjs` },
   { cmd: `savienojums.cjs ${PORT}` },
   { cmd: `starpnieks.cjs ${PORT}` },

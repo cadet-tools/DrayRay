@@ -241,8 +241,3 @@ Jāņa prasība, 2026-12-25: jaunus mērķus un vingrinājumus var pievienot vē
 - `app/src/control/controlSheet.js`: ja kamera redz vadības lapu (kodi 170–200), tai strādā atsevišķs `HitEngine`; dalībnieku logu uztveršana nemainās. Pēc darbības 2,5 s pauze; kustības laikā neko neizpilda. Kopš 0.77.1 seko punktam: jauns punkts pogā der uzreiz, no malas ieslīdējis pēc 250 ms; viens punkts nospiež vienu reizi. Ja kāds kods nav nolasīts, līdz 3 s turpina zināmajā vietā, kamēr vismaz divi kodi ir savās vietās. 3 s nepazudušu punktu iemācās par fonu. Pogu nosaka pēc izmaiņas pret fonu (`HitEngine.changeAt`), ne pēc spožākā pikseļa. Lodziņu ar zonām zīmē `shooter.js` (`_drawControlOverlay`); pogas stāvokli dod `controlState` (`app.js`), vietu un platumu glabā `controlPos` `{ x, y, w }`.
 - Uz drukas lapām nedrīkst būt sarkanu laukumu: `detectLaserInRegion` režīmā `red` tos pieņem par punktu, un pēc tam īstos šāvienus neieskaita.
 
-## Licences (posms 10, 01.01.2027.)
-
-- Serveris: Google Apps Script ar tabulu (`licences/Code.gs`), viena adrese ar `a` darbību. Identitāti pārbauda pats (Google `tokeninfo`: `aud`, `iss`, termiņš). Īpašnieku nosaka `OWNER_EMAIL`, ne programma.
-- Apliecība: RSA-SHA256 parakstīts JSON (`sub`, loma, `until` līdz 30 dienām un ne ilgāk par licenci). Programma to pārbauda ar WebCrypto un publisko atslēgu (`app/src/access/config.js`); privātā atslēga ir tikai servera īpašībās.
-- Noteikumi paliek `access/entitlements.js`; `access/licence.js` tikai sagādā tiem datus.
