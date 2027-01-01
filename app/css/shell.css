@@ -70,6 +70,8 @@ html.phone .foot{min-height:44px}
 #infoBody th{color:var(--muted);font-size:14px;font-weight:600}
 .row{display:flex;flex-wrap:wrap;gap:8px 18px}
 .account-form{display:grid;gap:14px;width:min(100%,420px)}
+#driveSync{display:grid;gap:12px}
+#driveSync:empty{display:none}
 .account-form button{min-height:48px}
 .field-row{display:grid;gap:6px}
 .field-row label{font-weight:600}
@@ -199,3 +201,6 @@ html.phone #roleLink,html.phone [data-role=instructor]{display:none}
   .studio-rows select{grid-column:1/-1}
   .studio-panel>.go,.studio-panel>[data-key=printAll]{align-self:stretch}
 }
+#driveSync h3{margin-top:12px}
+#driveSync .check{display:flex;gap:10px;align-items:center;min-height:44px}
+#driveSync .check input{width:20px;height:20px;flex:none;accent-color:var(--go)}

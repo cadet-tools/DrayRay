@@ -119,21 +119,23 @@ Ieviesta versijā 0.14.0 un aprakstīta atsevišķi: [DRYRAY dizaina koncepcija]
 
 ```text
 account/google.js → account/auth.js → saskarne („Profils un konts”)
-results.js, data/profile.js → data/model.js (dokuments, merge) → vēlāk: Google Drive
-access/entitlements.js (noteikumi; programma vēl neizmanto) → vēlāk: serveris (posms 10)
+results.js, data/profile.js, course/progress.js → sync/local.js → data/model.js (merge) → sync/sync.js → sync/drive.js (Google Drive)
+access/entitlements.js (noteikumi; programma vēl neizmanto) → vēlāk: Cloudflare Workers + D1 (posms 10, CLOUDFLARE_D1.md)
 ```
 
 - **Identitāte.** Google Identity Services, lietotāju atpazīst pēc `sub`. Pārlūks ID marķiera parakstu nepārbauda, tāpēc pieslēgšanās nedod nekādas tiesības un nav drošības mehānisms. Tiesības dos serveris, kas pats pārbauda parakstu, `aud`, `iss` un termiņu.
 - **Glabāšana.** Viss ir ierīcē (`localStorage`): rezultāti `dryray_results_v1` (nemainīgi ieraksti un dzēšanas atzīmes; skaita ierobežojuma nav, pilnā krātuvē nesaglabātais paliek atmiņā un lietotāju brīdina; CSV eksports vēsturē), profils `dryray_profile_v1`, privātuma izvēles `dryray_privacy_v1`, iestatījumi `dryray_settings_v1`. Marķieri un e-pastu neglabā.
-- **Sinhronizējamais dokuments** (`data/model.js`): profils, daļa iestatījumu (vingrinājums, šāvienu skaits), individuālās sērijas un dzēšanas atzīmes. Sērijas apvieno pēc `eventId`, profilam un iestatījumiem uzvar jaunākais. Kameras un kalibrācija paliek ierīcē. Grupas rezultāti un dalībnieku vārdi kodā arī vēl paliek ierīcē; pēc L37 (01.01.2027.) tos sinhronizēs vadītāja Drive (04-08). Ieraksti no versijām pirms 0.21.0 nav atzīmēti kā individuāli, tāpēc tos nesinhronizē.
-- **Vēl nav:** Drive `drive.appdata` pieprasījumi, atļaujas prasīšana, stāvokļi „Sinhronizēts / Gaida internetu / Jāpieslēdzas”, iestatījumu maiņas laiki, ierīces datu piesaiste kontam, progresa un rekordu ekrāns.
+- **Sinhronizējamais dokuments** (`data/model.js`): profils, daļa iestatījumu (vingrinājums, šāvienu skaits), individuālās sērijas, dzēšanas atzīmes un pamatkursa progress. Sērijas apvieno pēc `eventId`, profilam un iestatījumiem uzvar jaunākais. Kameras un kalibrācija paliek ierīcē. Grupas rezultātus un dalībnieku vārdus sinhronizē vadītāja paša Drive (L37, 04-08). Ieraksti no versijām pirms 0.21.0 nav atzīmēti kā individuāli, tāpēc tos nesinhronizē.
+- **Sinhronizācija** (`sync/`, atsevišķs, nomaināms modulis, L37): katra ierīce raksta tikai savu failu `dryray-data-v1-<ierīce>.json` programmas slēptajā mapē un apvieno visus (kā RouteMaster „katra ierīce savu datni”). Vadītāja grupas, dalībnieki un nodarbību rezultāti ar vārdiem (04-08, L41) ir faila laukā `leader`, šifrēti ar AES-256-GCM (`sync/lock.js`; atslēga no atsevišķas paroles ar PBKDF2-SHA-256, 600 000 iterācijas). Bez paroles tie paliek ierīcē; ar nepareizu paroli tos ne lasa, ne pārraksta. Paroli atjaunot nevar: „Aizmirsu paroli” izdzēš šifrētos blokus, un ierīces tos augšupielādē ar jaunu paroli. Pārējie dati paliek nešifrēti, lai individuālam lietotājam parole nav vajadzīga. Grupām un dalībniekiem maiņas laiku un dzēšanas atzīmes atvasina `sync/local.js`, salīdzinot ar pēdējo zināmo stāvokli; uzvar jaunākais. Notiekošas nodarbības dalībnieku sarakstu no citas ierīces nemaina. RouteMaster atšķiras: šifrē visu ar paroli, glabā visu darba vidi kā momentuzņēmumu un abpusēju labojumu gadījumā jautā. Piekļuves marķieris ir atmiņā; pēc pārlādes pietiek ar vienu klikšķi. Pirmo reizi ieslēdzot, ierīce tiek piesaistīta Drive kontam (glabā tikai tā jaucējsummu); citu kontu noraida. Dzēšanas atzīmes: līdz 10 000. „Izdzēst datus šajā pārlūkā” Drive kopiju neaiztiek; tās dzēšana ir atsevišķa poga, un citas ieslēgtas ierīces to augšupielādēs no jauna.
+- **Vēl nav:** īsta Google pārbaude (vajag klienta ID), Studio scenāriji (gaida O2), ceļveža, aktivitāšu bibliotēkas un balss ierakstu sinhronizācija.
+
+### Lapa bez interneta (03-15)
+
+Būvētajā vidē (`cloudflare/build-test.cjs`) `sw.js` saglabā pārlūkā visus programmas failus. Pieprasījumi vispirms iet tīklā, tāpēc jauna versija redzama uzreiz; saglabāto lieto tikai, ja tīkls neatbild. Palaižot `app/` lokāli, `sw.js` nav.
 
 ### Google Cloud projekts (Jāņa soļi)
 
-1. [Google Cloud konsolē](https://console.cloud.google.com/) izveido projektu `DRYRAY` un ieslēdz **Google Drive API**. Maksas norēķinus neieslēdz.
-2. „Google Auth Platform”: nosaukums DRYRAY, saziņa cadet.latvia@gmail.com, privātuma politika `https://dryray.cadet-latvia.workers.dev/#/privatums`; pievieno savus testa lietotājus.
-3. Izveido **Web application** OAuth klientu ar „Authorized JavaScript origins”: `http://localhost:8000`, `https://dryray-tests.cadet-latvia.workers.dev`, `https://dryray.cadet-latvia.workers.dev`.
-4. Iedod aģentam **Client ID**. Client secret nevajag; to nesūti un repozitorijā neliec.
+Soli pa solim: [GOOGLE_KLIENTS.md](GOOGLE_KLIENTS.md). Vajag tikai **Client ID**; client secret nevajag, to nesūta un repozitorijā neliek.
 
 ## Vingrinājumi un dueļi (0.32.0)
 
@@ -239,3 +241,6 @@ Jāņa prasība, 2026-12-25: jaunus mērķus un vingrinājumus var pievienot vē
 - `app/src/control/controlSheet.js`: ja kamera redz vadības lapu (kodi 170–200), tai strādā atsevišķs `HitEngine`; dalībnieku logu uztveršana nemainās. Pēc darbības 2,5 s pauze; kustības laikā neko neizpilda. Kopš 0.77.1 seko punktam: jauns punkts pogā der uzreiz, no malas ieslīdējis pēc 250 ms; viens punkts nospiež vienu reizi. Ja kāds kods nav nolasīts, līdz 3 s turpina zināmajā vietā, kamēr vismaz divi kodi ir savās vietās. 3 s nepazudušu punktu iemācās par fonu. Pogu nosaka pēc izmaiņas pret fonu (`HitEngine.changeAt`), ne pēc spožākā pikseļa. Lodziņu ar zonām zīmē `shooter.js` (`_drawControlOverlay`); pogas stāvokli dod `controlState` (`app.js`), vietu un platumu glabā `controlPos` `{ x, y, w }`.
 - Uz drukas lapām nedrīkst būt sarkanu laukumu: `detectLaserInRegion` režīmā `red` tos pieņem par punktu, un pēc tam īstos šāvienus neieskaita.
 
+## Centrālais serveris (posms 10)
+
+Licences, lietotāju reģistrs un statistika: Cloudflare Workers + D1, [plāns](CLOUDFLARE_D1.md) (L40, L42). Nav būvēts.

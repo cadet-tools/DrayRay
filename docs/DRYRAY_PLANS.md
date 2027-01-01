@@ -27,7 +27,7 @@ Rindas ir izpildes secībā, ne numuru secībā; posmu numurus un uzdevumu failu
 | 7 | 04.a Sēriju vēsture ierīcē un šāvienu tabula (dalībnieku uzvarētājs, distance, „Pielāgojas…”) | 0.22.0–0.23.1, apvienots (arī grafiki, analīze, atskaņošana, vadītāja grupas, obligāts vārds un uzvārds) |
 | 8 | Trāpījumi ap mērķi (skat. zemāk) | Testa vidē (0.69.0, ar vadības lapu apiešanu); gaida Jāņa aprobāciju; nav publicēts |
 | 9 | 03 [Savienojums starp ierīcēm](uzdevumi/03_savienojums.md), arī „Savienot ar datoru”, dalībnieka telefons un QR dalībnieku anketa | 03.a–03.e, [dalībnieka vide](uzdevumi/03_dalibnieka_vide.md), [nodarbības gaita](uzdevumi/03_nodarbibas_gaita.md), rezultātu ekrāns, apmācība un aprobāciju labojumi ir publicēti (0.49.2); 03.f (darbs bez interneta) nepabeigts atsevišķā zarā, nav steidzams |
-| 10 | 04 [Google konts un sinhronizācija](uzdevumi/04_google_progress.md) | Progresa līkne (04-05) 0.75.0 testa vidē (ar 0.77.0); pieslēgšanās un sinhronizācija nav sākta (pamats ir kopš 0.21.0; vajag Jāņa Google OAuth klientu). **Jāņa konts** |
+| 10 | 04 [Google konts un sinhronizācija](uzdevumi/04_google_progress.md) | Progresa līkne (04-05) 0.75.0 testa vidē (ar 0.77.0); pieslēgšanās un sinhronizācija uzbūvēta zarā `claude/project-thread-i44km8` (01.01.), Jāņa klienta ID ielikts; nav testa vidē, ar īstu Google nav pārbaudīta. **Jāņa konts** |
 | 11 | 05 [Vingrinājumi un dueļi](uzdevumi/05_vingrinajumi_duelji.md) | Testa vidē (0.57.0), gaida aprobāciju; vadītāja nodarbībā 0.72.0 |
 | 12 | 06 [Trases un taktiskie uzdevumi](uzdevumi/06_trases.md) | Nav sākts. **Outland konts** pēc Studio |
 | 13 | 07 [DRYRAY Studio](uzdevumi/07_studio.md) | Testa vidē: mērķu druka (0.60.0), vadības lapas (0.69.0), scenāriju bibliotēka (0.71.0), jauktie vingrinājumi individuāli (0.82.0), scenāriji nodarbībā, profili un jauktie vadītājam (0.83.0); [atlikušais](uzdevumi/07_studio.md). **Outland konts** |
@@ -54,7 +54,7 @@ Jāņa lēmums L22: plānu turpina daļās, kas nav atkarīgas no neatrisinātie
 | 02-06 animācija un analīze vadītāja skatā | jau ir: atskaņošana kopš 0.21.3, „Analizēt” kopš 0.43.0, publicēts 0.49.3; uzskaitē bija palicis „plānots” |
 | T-13 trāpījumu glabāšana telefonā | nē: atkarīgs no B-02 un tā soļa AP-08 ar īstu telefonu; risinājumu vispirms izskaidro Jānim |
 | 03-14 darbs bez interneta | vēlāk: pēc tiešsaistes daļas (L18); 1.0 obligāts (L36) |
-| 04-03, 04-04, 04-06 Google | nē: vajag Jāņa OAuth klientu |
+| 04-03, 04-04, 04-06 Google | klients ir; uzbūvēts zarā, gaida testa versiju |
 | **04-05 progresa līkne** | **jā: tikai lasa saglabātās sērijas; uzbūvēts 0.75.0** |
 | 06-02, 06-03 kameras un trases | 06-02 gaida aprobāciju; trases (06-03) balstās uz to pašu vairāku ierīču darbu |
 | 07-01, 07-12 Studio | savietojamība ar vadītāja nodarbību izlabota 0.75.0; pārējie soļi testa vidē kopš 0.83.0, gaida aprobāciju ([Studio](uzdevumi/07_studio.md)) |
@@ -96,12 +96,12 @@ Posmi 01–09 ir pirmās pārdodamās versijas saturs; 10–12 to padara pārdod
 |---|---|
 | Sakārtot visu dokumentāciju pēc faktiskā koda; Outland izdarīto neuzdot Jāņa kontam vēlreiz; saglabāt prasības, lēmumus, aprobāciju un vēsturi | izdarīts 01.01. ([jau izdarītais](nodosana/PARALELA_IZSTRADE.md#2-jau-izdarīts-neuzdot-un-nebūvēt-vēlreiz), [pārņemšanas pārbaude](nodosana/STATUSS.md#pārņemšanas-pārbaude-01012027)) |
 | Divi konti paralēli: Jāņa konts 04. un 10. posms, koordinēšana, integrācija; Outland konts 07. posms un Studio konfigurācijas abos režīmos; viena dokumentācija un viens CONTROL | spēkā ([kārtība](nodosana/PARALELA_IZSTRADE.md), L34) |
-| Reģistrācija un autentifikācija tikai ar Google kontu | 04-04, nesākts (L28) |
+| Reģistrācija un autentifikācija tikai ar Google kontu | 04-04, uzbūvēts zarā 01.01., nav testa vidē (L28) |
 | Studio: scenāriji atveras pareizajā sadaļā, rezultāti saistīti ar tiem, profili, aprīkojuma pārskats, iestatījumi no loga un kopīgie („sāc”, 01.01. 21:57) | uzbūvēts zarā `claude/project-thread-u4vne5`, testa vidē nav ([07. posms](uzdevumi/07_studio.md)) |
-| Lietotāja dati glabājas viņa Google Drive | 04-04, nesākts (L29) |
-| Divi bezmaksas izmēģinājumi; to dati saglabājas arī pēc beigām | 10-01, nesākts (L30); programmas tekstos vēl trīs (10-05) |
-| Licences izsniedz manuāli; īpašnieka panelī kodi, atlaides, bezmaksas licences | 10-03, nesākts (L31) |
-| Bezsaistes licences apliecība uz 30 dienām | 10-04, nesākts (L32) |
+| Lietotāja dati glabājas viņa Google Drive | 04-04, uzbūvēts zarā 01.01., nav testa vidē (L29) |
+| Divi bezmaksas izmēģinājumi; to dati saglabājas arī pēc beigām | 10-01 nesākts, pārplānots uz D1 (L30, L40); tekstos divi (10-05) |
+| Licences izsniedz manuāli; īpašnieka panelī kodi, atlaides, bezmaksas licences | 10-03 nesākts, D1 (L31) |
+| Bezsaistes licences apliecība uz 30 dienām | 10-04 nesākts, D1 (L32) |
 | Arduino un citu ārējo mērķu integrācija pēc 1.0 | 13-01 atlikts (L33) |
 | Cita veida reģistrācija un automatizēta licenču pārdošana nākamajās versijās | 04-07, 10-07 atlikti (L28, L31) |
 | 1.0 iespējami drīz, ap janvāra vidu, neizlaižot vajadzīgās pārbaudes | spēkā |
@@ -109,9 +109,12 @@ Posmi 01–09 ir pirmās pārdodamās versijas saturs; 10–12 to padara pārdod
 | Neatrisinātos jautājumus uzrādīt atsevišķi | [L1, L24](DRYRAY_NEATRISINATIE.md#jautājumi-īpašniekam-01012027); L35–L39 [atbildēti](DRYRAY_DECISIONS.md#01012027-vakarā-atbildes-l35l39) |
 | Katram vadītājam šobrīd sava licence | 10-01, nesākts (L35); 10-06 pēc 1.0 |
 | Visam jāstrādā bez interneta, arī lāzera uztveršanai | 03-15 un 03-14, nesākti (L36) |
-| Nodarbību dati sinhronizējas starp ierīcēm caur Google Drive, kā RouteMaster; veidu pēc 1.0 pārskatīs | 04-08, nesākts (L37) |
+| Nodarbību dati sinhronizējas starp ierīcēm caur Google Drive, kā RouteMaster; veidu pēc 1.0 pārskatīs | 04-08 uzbūvēts zarā 01.01., šifrēts ar atsevišķu paroli (L37, L41) |
+| „vajag lai google pēctam darbojas arī uz publisko versiju” (01.01.) | 04-03: tas pats klients ar publisko adresi; darbosies ar nākamo publicēšanu, pirms tās Google konsolē „Publish app” |
 | Trases Outland kontam pēc Studio, pārējo sadala Jāņa konts; Studio drīkst mainīt sagatavošanas skatu | spēkā (L38, L39) |
-| Centrālā produkta datubāze ir Cloudflare D1, atbild Jāņa konts | spēkā (L40, 02.01.2027.); nesākts |
+| Centrālā produkta datubāze ir Cloudflare D1, atbild Jāņa konts | spēkā (L40, 02.01.2027.); plāns [D1](CLOUDFLARE_D1.md), nav būvēts |
+| Dalībnieku personas datu sinhronizācija šifrēta ar atsevišķu paroli; lietotājam paskaidrot atjaunošanas ierobežojumus (01.01. 22:31) | 04-08, uzbūvēts zarā (L41) |
+| Licenču serveris, lietotāju reģistrs un produkta statistika: Cloudflare Workers + D1 esošajā 5 USD plānā, ne Google tabula vai Supabase; īpašnieka ADMIN panelis, licences, aktivizācijas kodi, lietotāju uzskaite, funkciju lietojums | [D1 plāns](CLOUDFLARE_D1.md) (L40, L42); gaida Cloudflare soļus |
 | Arī Outland konts drīkst likt versijas testa vidē | spēkā ([kārtība](nodosana/PARALELA_IZSTRADE.md#7-zari-integrācija-un-testa-vide)) |
 | „sagatavo man plānu ko darīs jāņa konts un ko tu tagad” | izdarīts 01.01. ([plāns pa soļiem](nodosana/PARALELA_IZSTRADE.md#3-plāns-pa-soļiem)) |
 
