@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T19:00:31Z",
+ "updated": "2027-01-01T19:53:58Z",
  "versions": {
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
@@ -11,19 +11,18 @@
  },
  "now": [
   "0.82.0 ir testa vidē un gaida tavu pārbaudi.",
-  "Dokumentācija sakārtota diviem Claude kontiem; gaida tavu nākamo uzdevumu."
+  "Darba plāns abiem Claude kontiem gatavs; gaida tavu nākamo uzdevumu."
  ],
  "ask": [
   "Aprobē testa versiju 0.82.0 testa vidē ar slēdzi „Aprobācija”: 152 pārbaudes soļi. Jaunie ir AP-150 līdz AP-159; atkārto AP-143, AP-145 līdz AP-149",
   "Fiziskie testi: notiek; vēl jāpārbauda ar global shutter kameru un IR lāzeru (arī projektors).",
-  "Atbildi uz jaunajiem jautājumiem L35 līdz L39 un, kad vari, izveido Google OAuth klientu (04-03)."
+  "Kad vari, izveido Google OAuth klientu (04-03); bez tā pieteikšanos un Drive nevar pārbaudīt pa īstam."
  ],
  "next": [
   "Tava praktiskā aprobācija vienotajā testa versijā",
-  "Studio pabeigšana (Outland konts)",
-  "Google pieslēgšanās un Drive (Jāņa konts)",
-  "Licences un īpašnieka panelis (Jāņa konts)",
-  "Nesadalītie 1.0 darbi pēc L38: trases, trāpījumi telefonā, darbs bez interneta, uztveršanas kļūdas"
+  "Outland konts: Studio pabeigšana, pēc tam trases",
+  "Jāņa konts: Google pieslēgšanās un Drive, tad licences un īpašnieka panelis",
+  "Jāņa konts: darbs bez interneta un pārējie 1.0 darbi"
  ],
  "phases": [
   {
@@ -351,7 +350,7 @@
      "id": "02-05",
      "st": "planned",
      "facts": {},
-     "agent": "Claude",
+     "agent": "Claude (Jāņa konts)",
      "history": [
       [
        "2026-12-28T14:40:44Z",
@@ -729,7 +728,7 @@
      "id": "T-13",
      "st": "planned",
      "facts": {},
-     "agent": "Claude",
+     "agent": "Claude (Jāņa konts)",
      "history": [
       [
        "2026-12-28T14:40:44Z",
@@ -1097,20 +1096,41 @@
      ]
     },
     {
-     "s": "later",
+     "s": "todo",
      "t": "Darbs bez interneta (03.f), QR abos virzienos",
      "d": "12-28",
-     "n": "1.0 daļa, bet pēc tiešsaistes funkcijām; nav steidzams (L18, 30.12.). Nepabeigts atsevišķā zarā; pēc pārējiem zariem",
+     "n": "1.0 obligāts (L36, 01.01.), pēc tiešsaistes funkcijām (L18). Nepabeigts zarā mwjxn4-03f; jāpārnes uz jauno kodu",
      "id": "03-14",
-     "st": "later",
+     "st": "planned",
      "facts": {},
-     "agent": "Claude",
+     "agent": "Claude (Jāņa konts)",
      "history": [
       [
        "2026-12-28T14:40:44Z",
        "later"
+      ],
+      [
+       "2027-01-01T19:53:58Z",
+       "planned"
       ]
      ]
+    },
+    {
+     "id": "03-15",
+     "t": "Lapa atveras bez interneta, un tajā strādā mērķa atrašana un lāzera uztveršana",
+     "d": "2027-01-01",
+     "st": "planned",
+     "facts": {},
+     "na": [],
+     "agent": "Claude (Jāņa konts)",
+     "n": "L36, 01.01. Atvērtā lapā tas jau strādā; trūkst atvēršanas un pārlādes bez interneta. Sākums zarā mwjxn4-03f (34b9fab)",
+     "history": [
+      [
+       "2027-01-01T19:53:58Z",
+       "planned"
+      ]
+     ],
+     "s": "todo"
     }
    ],
    "link": "https://github.com/cadet-tools/drayray/blob/claude/project-thread-r9jpnf/docs/uzdevumi/03_savienojums.md"
@@ -1237,7 +1257,7 @@
        "planned"
       ]
      ],
-     "n": "Dalībnieku datu vieta gaida L37"
+     "n": "Savi rezultāti; vadītāja nodarbību dati ir atsevišķi: 04-08"
     },
     {
      "id": "04-07",
@@ -1255,6 +1275,23 @@
       ]
      ],
      "s": "later"
+    },
+    {
+     "id": "04-08",
+     "t": "Vadītāja nodarbību dati ar dalībnieku vārdiem sinhronizējas starp viņa ierīcēm caur Google Drive",
+     "d": "2027-01-01",
+     "st": "planned",
+     "facts": {},
+     "na": [],
+     "agent": "Claude (Jāņa konts)",
+     "n": "L37, 01.01.; kā RouteMaster; pēc 04-04, kopā ar privātuma politiku",
+     "history": [
+      [
+       "2027-01-01T19:53:58Z",
+       "planned"
+      ]
+     ],
+     "s": "todo"
     }
    ],
    "link": "https://github.com/cadet-tools/drayray/blob/claude/project-thread-r9jpnf/docs/uzdevumi/04_google_progress.md"
@@ -1520,13 +1557,14 @@
      "id": "06-03",
      "st": "planned",
      "facts": {},
-     "agent": "Claude",
+     "agent": "Claude (Outland konts)",
      "history": [
       [
        "2026-12-28T14:40:44Z",
        "planned"
       ]
-     ]
+     ],
+     "n": "Pēc Studio (L38, 01.01.)"
     },
     {
      "s": "test",
@@ -2489,7 +2527,7 @@
       ]
      ],
      "s": "todo",
-     "n": "Atvēršana sagatavošanā (ST10) gaida L39; Drive daļa gaida 04-04"
+     "n": "Atvēršana sagatavošanā (ST10) ir pirmais darbs, skatu drīkst mainīt (L39); Drive daļa gaida 04-04"
     },
     {
      "id": "07-13",
@@ -2618,7 +2656,7 @@
      "id": "09-02",
      "st": "planned",
      "facts": {},
-     "agent": "Claude",
+     "agent": "Claude (Jāņa konts)",
      "history": [
       [
        "2026-12-28T14:40:44Z",
@@ -2658,7 +2696,7 @@
      "id": "09-04",
      "st": "planned",
      "facts": {},
-     "agent": "Claude",
+     "agent": "Claude (Jāņa konts)",
      "history": [
       [
        "2026-12-28T14:40:44Z",
@@ -2762,18 +2800,22 @@
      "id": "10-06",
      "t": "Organizāciju vietas: viena licence vairākiem vadītājiem",
      "d": "2027-01-01",
-     "st": "planned",
+     "st": "later",
      "facts": {},
      "na": [],
      "agent": "",
-     "n": "Vai vajag 1.0, gaida L35",
+     "n": "Pēc 1.0: šobrīd katram vadītājam sava licence (L35, 01.01.)",
      "history": [
       [
        "2027-01-01T19:00:31Z",
        "planned"
+      ],
+      [
+       "2027-01-01T19:53:58Z",
+       "later"
       ]
      ],
-     "s": "todo"
+     "s": "later"
     },
     {
      "id": "10-07",
@@ -2808,7 +2850,7 @@
      "id": "11-01",
      "st": "doing",
      "facts": {},
-     "agent": "Claude",
+     "agent": "Claude (Jāņa konts)",
      "history": [
       [
        "2026-12-28T14:40:44Z",
@@ -2849,7 +2891,7 @@
      "id": "11-03",
      "st": "planned",
      "facts": {},
-     "agent": "Claude",
+     "agent": "Claude (Jāņa konts)",
      "history": [
       [
        "2026-12-28T14:40:44Z",
@@ -2864,7 +2906,7 @@
      "id": "11-04",
      "st": "planned",
      "facts": {},
-     "agent": "Claude",
+     "agent": "Claude (Jāņa konts)",
      "history": [
       [
        "2026-12-28T14:40:44Z",
@@ -2879,7 +2921,7 @@
      "id": "11-05",
      "st": "planned",
      "facts": {},
-     "agent": "Claude",
+     "agent": "Claude (Jāņa konts)",
      "history": [
       [
        "2026-12-28T14:40:44Z",
@@ -2894,7 +2936,7 @@
      "id": "11-06",
      "st": "planned",
      "facts": {},
-     "agent": "Claude",
+     "agent": "Claude (Jāņa konts)",
      "history": [
       [
        "2026-12-28T14:40:44Z",
@@ -2909,7 +2951,7 @@
      "id": "11-07",
      "st": "planned",
      "facts": {},
-     "agent": "Claude",
+     "agent": "Claude (Jāņa konts)",
      "history": [
       [
        "2026-12-28T14:40:44Z",
@@ -2924,7 +2966,7 @@
      "id": "11-08",
      "st": "planned",
      "facts": {},
-     "agent": "Claude",
+     "agent": "Claude (Jāņa konts)",
      "history": [
       [
        "2026-12-28T14:40:44Z",
@@ -2948,7 +2990,7 @@
      "id": "12-01",
      "st": "planned",
      "facts": {},
-     "agent": "Claude",
+     "agent": "Claude (Jāņa konts)",
      "history": [
       [
        "2026-12-28T14:40:44Z",
@@ -2979,7 +3021,7 @@
      "id": "12-03",
      "st": "planned",
      "facts": {},
-     "agent": "Claude",
+     "agent": "Claude (Jāņa konts)",
      "history": [
       [
        "2026-12-28T14:40:44Z",
@@ -4066,6 +4108,10 @@
  "log": [
   [
    "2027-01-01",
+   "Tavas atbildes L35–L39 ierakstītas; darba plāns abiem Claude kontiem gatavs. Programma nav mainīta"
+  ],
+  [
+   "2027-01-01",
    "Tavi lēmumi par 1.0: Google konts un Drive, divi izmēģinājumi, manuālas licences, Arduino pēc 1.0; darbs sadalīts diviem Claude kontiem"
   ],
   [
@@ -4375,12 +4421,7 @@
  ],
  "decide": [
   "Atlikts: Cenas, licences veids, juridiskā persona un rekvizīti",
-  "Vai pamatkursa astoņu nodarbību teksti der?",
-  "Vai organizāciju vietas (viena licence vairākiem vadītājiem) vajag jau 1.0?",
-  "Vai automātiskajai mērķa atrašanai jāstrādā bez interneta jau 1.0?",
-  "Kur glabāt vadītāja nodarbību datus ar dalībnieku vārdiem?",
-  "Kurš konts dara vēl nesadalītos 1.0 darbus?",
-  "Vai Studio drīkst mainīt sagatavošanas skatu, kamēr tu to aprobē?"
+  "Vai pamatkursa astoņu nodarbību teksti der?"
  ],
  "queue": [],
  "deploy": [
@@ -4595,6 +4636,73 @@
  ],
  "work": [
   {
+   "id": "W34",
+   "name": "Pārējie 1.0 darbi",
+   "goal": "Darbs bez interneta, trāpījumi telefonā, uztveršanas kļūdas, nodarbības, publicēšana",
+   "phase": "11",
+   "agent": "Claude (Jāņa konts)",
+   "branch": "",
+   "pr": "",
+   "ver": "–",
+   "started": "",
+   "last": "2027-01-01T19:53:58Z",
+   "status": "planned",
+   "blockers": "Gaida tavu uzdevumu; uztveršanas izmaiņām vajag tavu „jā” un pārbaudi ar īstu aprīkojumu",
+   "resume": "https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-r9jpnf/docs/nodosana/PARALELA_IZSTRADE.md 3. sadaļa",
+   "items": [
+    "03-14",
+    "03-15",
+    "T-13",
+    "02-05",
+    "09-02",
+    "09-04",
+    "11-03",
+    "11-04",
+    "11-05",
+    "11-06",
+    "11-07",
+    "11-08",
+    "12-01",
+    "12-03"
+   ]
+  },
+  {
+   "id": "W33",
+   "name": "Trases",
+   "goal": "06-03 pēc Studio pabeigšanas",
+   "phase": "06",
+   "agent": "Claude (Outland konts)",
+   "branch": "",
+   "pr": "",
+   "ver": "–",
+   "started": "",
+   "last": "2027-01-01T19:53:58Z",
+   "status": "planned",
+   "blockers": "Pēc W28; kameru darbs 06-02 gaida tavu aprobāciju",
+   "resume": "https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-r9jpnf/docs/nodosana/PARALELA_IZSTRADE.md 3. sadaļa",
+   "items": [
+    "06-03"
+   ]
+  },
+  {
+   "id": "W32",
+   "name": "Darba plāns abiem kontiem",
+   "goal": "Kurš konts ko dara un kādā secībā; atbildes L35–L39",
+   "phase": "K",
+   "agent": "Claude (Outland konts)",
+   "branch": "claude/project-thread-r9jpnf",
+   "pr": "",
+   "ver": "–",
+   "started": "2027-01-01",
+   "last": "2027-01-01T19:53:58Z",
+   "status": "built",
+   "blockers": "Gaida tavu apskati",
+   "resume": "https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-r9jpnf/docs/nodosana/PARALELA_IZSTRADE.md 3. sadaļa",
+   "items": [
+    "K-22"
+   ]
+  },
+  {
    "id": "W31",
    "name": "Dokumentācija abiem Claude kontiem",
    "goal": "Lai otrs konts var pārņemt un neatkārto izdarīto",
@@ -4622,9 +4730,9 @@
    "pr": "",
    "ver": "–",
    "started": "",
-   "last": "2027-01-01T19:00:31Z",
+   "last": "2027-01-01T19:53:58Z",
    "status": "planned",
-   "blockers": "Pēc W29, jo serveris pārbauda Google identitāti; apjoms gaida L1 un L35",
+   "blockers": "Pēc W29, jo serveris pārbauda Google identitāti; licenču veidi un termiņi gaida L1",
    "resume": "https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-r9jpnf/docs/nodosana/PARALELA_IZSTRADE.md 3. sadaļa",
    "items": [
     "10-01",
@@ -4643,14 +4751,15 @@
    "pr": "",
    "ver": "–",
    "started": "",
-   "last": "2027-01-01T19:00:31Z",
+   "last": "2027-01-01T19:53:58Z",
    "status": "planned",
    "blockers": "Gaida tavu uzdevumu; īstai pārbaudei vajag tavu Google OAuth klientu (04-03)",
    "resume": "https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-r9jpnf/docs/nodosana/PARALELA_IZSTRADE.md 3. sadaļa",
    "items": [
     "04-03",
     "04-04",
-    "04-06"
+    "04-06",
+    "04-08"
    ]
   },
   {
@@ -4663,9 +4772,9 @@
    "pr": "",
    "ver": "–",
    "started": "",
-   "last": "2027-01-01T19:00:31Z",
+   "last": "2027-01-01T19:53:58Z",
    "status": "planned",
-   "blockers": "Gaida tavu uzdevumu; ST10 gaida L39",
+   "blockers": "Gaida tavu uzdevumu. Secība O1–O4",
    "resume": "https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-r9jpnf/docs/nodosana/PARALELA_IZSTRADE.md 3. sadaļa",
    "items": [
     "07-01",
@@ -5539,7 +5648,7 @@
    "impact": "Darba kārtība",
    "blocking": false,
    "later": false,
-   "answer": "Jāņa konts: 04. un 10. posms, koordinēšana un integrācija. Outland konts: 07. posms un Studio konfigurācijas abos režīmos. Viena dokumentācija un viens CONTROL",
+   "answer": "Jāņa konts: 04. un 10. posms, koordinēšana un integrācija. Outland konts: 07. posms un Studio konfigurācijas abos režīmos. Viena dokumentācija un viens CONTROL. Precizēts 01.01. vakarā: versijas testa vidē drīkst likt arī Outland konts, kā līdz šim",
    "date": "2027-01-01"
   },
   {
@@ -5550,8 +5659,8 @@
    "impact": "10. posma apjoms",
    "blocking": false,
    "later": false,
-   "answer": "",
-   "date": ""
+   "answer": "Katram vadītājam šobrīd sava licence; viena licence vairākiem pēc 1.0",
+   "date": "2027-01-01"
   },
   {
    "id": "L36",
@@ -5561,8 +5670,8 @@
    "impact": "Bezsaistes apjoms",
    "blocking": false,
    "later": false,
-   "answer": "",
-   "date": ""
+   "answer": "Jā, un principā visam jāstrādā bez interneta, arī lāzera uztveršanai",
+   "date": "2027-01-01"
   },
   {
    "id": "L37",
@@ -5572,8 +5681,8 @@
    "impact": "04. posma apjoms un privātuma politika",
    "blocking": false,
    "later": false,
-   "answer": "",
-   "date": ""
+   "answer": "Google Drive sinhronizācija starp ierīcēm, kā RouteMaster. Tā ir 1.0 kārtība; vēlāk izvērtēsi, kā darīt pareizāk",
+   "date": "2027-01-01"
   },
   {
    "id": "L38",
@@ -5583,8 +5692,8 @@
    "impact": "Līdz atbildei šos darbus neviens nesāk",
    "blocking": false,
    "later": false,
-   "answer": "",
-   "date": ""
+   "answer": "Apstiprināts: trases Outland kontam pēc Studio, pārējo sadala Jāņa konts",
+   "date": "2027-01-01"
   },
   {
    "id": "L39",
@@ -5594,8 +5703,8 @@
    "impact": "Pirmais Studio darbs",
    "blocking": false,
    "later": false,
-   "answer": "",
-   "date": ""
+   "answer": "Drīkst, jo vēl nav aprobēts",
+   "date": "2027-01-01"
   }
  ],
  "approvals": [
@@ -8470,7 +8579,7 @@
    "found": "2027-01-01",
    "foundIn": "0.82.0",
    "prio": "nav noteikta",
-   "agent": "",
+   "agent": "Claude (Jāņa konts)",
    "st": "planned",
    "fixedIn": "",
    "approbation": "Nav pārbaudīts",
@@ -10145,7 +10254,8 @@
   "2026-12-31T13:53:47Z#81627d",
   "2026-12-31T15:02:32Z#9eab4a",
   "2027-01-01T19:00:31Z#14761d",
-  "2027-01-01T19:00:31Z#3c4c1b"
+  "2027-01-01T19:00:31Z#3c4c1b",
+  "2027-01-01T19:53:58Z#0d6526"
  ],
  "notes": [
   {
@@ -12267,6 +12377,54 @@
    "t": "1.0 iespējami drīz, ap janvāra vidu, neizlaižot pārbaudes",
    "st": "open",
    "e": "docs/nodosana/PLANS_1_0.md"
+  },
+  {
+   "id": "PZ-266",
+   "d": "01-01",
+   "g": "Konts un turpmākie posmi",
+   "t": "Katram vadītājam šobrīd sava licence",
+   "st": "open",
+   "e": "Lēmums L35; 10. posms nav uzbūvēts"
+  },
+  {
+   "id": "PZ-267",
+   "d": "01-01",
+   "g": "Konts un turpmākie posmi",
+   "t": "Visam jāstrādā bez interneta, arī lāzera uztveršanai",
+   "st": "open",
+   "e": "Lēmums L36; prasības 03-15 un 03-14"
+  },
+  {
+   "id": "PZ-268",
+   "d": "01-01",
+   "g": "Konts un turpmākie posmi",
+   "t": "Nodarbību dati starp ierīcēm caur Google Drive, kā RouteMaster; 1.0 versijai, vēlāk pārdomās",
+   "st": "open",
+   "e": "Lēmums L37; prasība 04-08"
+  },
+  {
+   "id": "PZ-269",
+   "d": "01-01",
+   "g": "Darba kārtība un projekta noteikumi",
+   "t": "Trases Outland kontam pēc Studio, pārējo sadala Jāņa konts; Studio drīkst mainīt sagatavošanas skatu",
+   "st": "done",
+   "e": "Lēmumi L38, L39; ierakstīts darba plānā"
+  },
+  {
+   "id": "PZ-270",
+   "d": "01-01",
+   "g": "Darba kārtība un projekta noteikumi",
+   "t": "Arī Outland konts drīkst likt versijas testa vidē, kā līdz šim",
+   "st": "done",
+   "e": "https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-r9jpnf/docs/nodosana/PARALELA_IZSTRADE.md 7. sadaļa"
+  },
+  {
+   "id": "PZ-271",
+   "d": "01-01",
+   "g": "Darba kārtība un projekta noteikumi",
+   "t": "Sagatavot plānu, ko dara Jāņa konts un ko Outland konts",
+   "st": "done",
+   "e": "https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-r9jpnf/docs/nodosana/PARALELA_IZSTRADE.md 3. sadaļa"
   }
  ],
  "modules": [
@@ -16689,7 +16847,7 @@
   },
   {
    "ref": "claude/project-thread-7r5tql",
-   "kind": "active",
+   "kind": "integrated",
    "commit": "bda17c5",
    "date": "2027-01-01",
    "what": "Dokumentācija diviem Claude kontiem (W31)",
@@ -16702,7 +16860,7 @@
    "Izdarīts: dokumentācija, aprobācijas režīms un CONTROL iekļauti testa versijā; pilnās pārbaudes izturētas; izvietots testa vidē",
    "Tagad: tava praktiskā aprobācija testa vidē ar slēdzi «Aprobācija»",
    "Katru jaunu darbu sāk no r9jpnf jaunākā stāvokļa un pabeigtu tajā atgriež (tavs vārds 31.12.)",
-   "Paralēlais darbs (01.01.): katrs konts savā zarā no r9jpnf; kodu r9jpnf ieliek Jāņa konts pa vienam zaram",
+   "Paralēlais darbs (01.01.): katrs konts savā zarā no r9jpnf; testa vidē liek abi, pa vienam, katru versiju ar tavu „jā”; pirms tam ieraksta rindu „uz testa vidi”",
    "Atsevišķi: mwjxn4-03f (darbs bez interneta), pārnesot uz jauno kodu, pēc tiešsaistes daļas aprobācijas (L18)",
    "Apstiprinātās daļas uz publisko vidi (main) pēc Jāņa vārda un pilnām pārbaudēm; pirms tam atjaunošanas punkts"
   ],

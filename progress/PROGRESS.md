@@ -1,16 +1,16 @@
 # DRYRAY progress un plāns
 
-Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2027-01-01T19:00:31Z.
+Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2027-01-01T19:53:58Z.
 
 Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.82.0 (balss apmācība, jauktie vingrinājumi, vadības lapas zīmējums; gaida tavu pārbaudi). Izvietošanā: nekas.
 
 ## Progress pēc prasību skaita
 
-- Uzbūvēts: 112/143 (78%), kods vai darbs ir gatavs
-- Automātiski pārbaudīts: 103/133 (77%), ar imitētu kameru
-- Testa vidē: 90/124 (73%), ir vai ir bijis testa vidē
-- Praktiski aprobēts: 9/131 (7%), Jānis, ar īstām ierīcēm
-- Publicēts: 32/130 (25%), programma izvietota publiskajā vidē
+- Uzbūvēts: 112/145 (77%), kods vai darbs ir gatavs
+- Automātiski pārbaudīts: 103/135 (76%), ar imitētu kameru
+- Testa vidē: 90/126 (71%), ir vai ir bijis testa vidē
+- Praktiski aprobēts: 9/133 (7%), Jānis, ar īstām ierīcēm
+- Publicēts: 32/132 (24%), programma izvietota publiskajā vidē
 
 Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. Tas nav darba stundu vai termiņa mērs.
 
@@ -18,11 +18,6 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 
 - L1 · Cenas, licences veids, juridiskā persona un rekvizīti · prioritāte zema · nebloķē · apzināti atlikts · Vajag pirms pārdošanas (10. un 12. posms) · Licenču veidi un termiņi vajadzīgi pirms 10. posma pabeigšanas; cenas un juridiskā persona pirms pārdošanas
 - L24 · Vai pamatkursa astoņu nodarbību teksti der? · prioritāte vidēja · nebloķē · Plāns prasa tekstus atzīmēt kā melnrakstu, līdz tu tos apstiprini · Līdz tam kursā redzama norāde „Melnraksts”; izstrādi neaptur
-- L35 · Vai organizāciju vietas (viena licence vairākiem vadītājiem) vajag jau 1.0? · prioritāte vidēja · nebloķē · Agrāk bija plānā, 01.01. lēmumos nav minētas. Ieteikums: pēc 1.0 · 10. posma apjoms
-- L36 · Vai automātiskajai mērķa atrašanai jāstrādā bez interneta jau 1.0? · prioritāte vidēja · nebloķē · Tagad bez interneta strādā tikai manuālā. Ieteikums: jā, pēc salīdzinājuma ar īstu kameru · Bezsaistes apjoms
-- L37 · Kur glabāt vadītāja nodarbību datus ar dalībnieku vārdiem? · prioritāte augsta · nebloķē · Tagad tie paliek vadītāja ierīcē. Ieteikums: atstāt ierīcē, Drive glabāt tikai paša lietotāja rezultātus · 04. posma apjoms un privātuma politika
-- L38 · Kurš konts dara vēl nesadalītos 1.0 darbus? · prioritāte augsta · nebloķē · Trases, trāpījumi telefonā, darbs bez interneta, uztveršanas kļūdas, publicēšana, B-14. Ieteikums: trases pēc Studio Outland kontam, pārējo sadala Jāņa konts · Līdz atbildei šos darbus neviens nesāk
-- L39 · Vai Studio drīkst mainīt sagatavošanas skatu, kamēr tu to aprobē? · prioritāte augsta · nebloķē · Scenārija atvēršana sagatavošanā (ST10). Ieteikums: jā, pēc tam atkārtot tikai skartos soļus · Pirmais Studio darbs
 
 ## Lēmumu vēsture
 
@@ -57,7 +52,12 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 - L31 · 2027-01-01 · Kā izsniedz licences? · atbilde: Manuāli. Īpašnieka panelī licenču kodi, atlaides un bezmaksas licences. Automatizēta pārdošana nākamajās versijās
 - L32 · 2027-01-01 · Vai bezsaistes licences apliecība ir 1.0? · atbilde: Jā, uz 30 dienām
 - L33 · 2027-01-01 · Vai Arduino un citi ārējie mērķi ir 1.0? · atbilde: Nē, pēc 1.0. Pārējās apstiprinātās prasības paliek spēkā; 1.0 mērķis ap janvāra vidu, neizlaižot pārbaudes
-- L34 · 2027-01-01 · Kā darbu dala divi Claude konti? · atbilde: Jāņa konts: 04. un 10. posms, koordinēšana un integrācija. Outland konts: 07. posms un Studio konfigurācijas abos režīmos. Viena dokumentācija un viens CONTROL
+- L34 · 2027-01-01 · Kā darbu dala divi Claude konti? · atbilde: Jāņa konts: 04. un 10. posms, koordinēšana un integrācija. Outland konts: 07. posms un Studio konfigurācijas abos režīmos. Viena dokumentācija un viens CONTROL. Precizēts 01.01. vakarā: versijas testa vidē drīkst likt arī Outland konts, kā līdz šim
+- L35 · 2027-01-01 · Vai organizāciju vietas (viena licence vairākiem vadītājiem) vajag jau 1.0? · atbilde: Katram vadītājam šobrīd sava licence; viena licence vairākiem pēc 1.0
+- L36 · 2027-01-01 · Vai automātiskajai mērķa atrašanai jāstrādā bez interneta jau 1.0? · atbilde: Jā, un principā visam jāstrādā bez interneta, arī lāzera uztveršanai
+- L37 · 2027-01-01 · Kur glabāt vadītāja nodarbību datus ar dalībnieku vārdiem? · atbilde: Google Drive sinhronizācija starp ierīcēm, kā RouteMaster. Tā ir 1.0 kārtība; vēlāk izvērtēsi, kā darīt pareizāk
+- L38 · 2027-01-01 · Kurš konts dara vēl nesadalītos 1.0 darbus? · atbilde: Apstiprināts: trases Outland kontam pēc Studio, pārējo sadala Jāņa konts
+- L39 · 2027-01-01 · Vai Studio drīkst mainīt sagatavošanas skatu, kamēr tu to aprobē? · atbilde: Drīkst, jo vēl nav aprobēts
 
 ## Gaida uz testa vidi
 
@@ -81,10 +81,13 @@ Pašlaik nekas.
 
 ## Paralēlie darbi
 
+- W34 · Pārējie 1.0 darbi · Darbs bez interneta, trāpījumi telefonā, uztveršanas kļūdas, nodarbības, publicēšana · posms 11 · Claude (Jāņa konts) · zars  · versija – · sākts  · pēdējā darbība 2027-01-01T19:53:58Z · Plānots · Gaida tavu uzdevumu; uztveršanas izmaiņām vajag tavu „jā” un pārbaudi ar īstu aprīkojumu · jāturpina no: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-r9jpnf/docs/nodosana/PARALELA_IZSTRADE.md 3. sadaļa
+- W33 · Trases · 06-03 pēc Studio pabeigšanas · posms 06 · Claude (Outland konts) · zars  · versija – · sākts  · pēdējā darbība 2027-01-01T19:53:58Z · Plānots · Pēc W28; kameru darbs 06-02 gaida tavu aprobāciju · jāturpina no: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-r9jpnf/docs/nodosana/PARALELA_IZSTRADE.md 3. sadaļa
+- W32 · Darba plāns abiem kontiem · Kurš konts ko dara un kādā secībā; atbildes L35–L39 · posms K · Claude (Outland konts) · zars claude/project-thread-r9jpnf · versija – · sākts 2027-01-01 · pēdējā darbība 2027-01-01T19:53:58Z · Uzbūvēts · Gaida tavu apskati · jāturpina no: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-r9jpnf/docs/nodosana/PARALELA_IZSTRADE.md 3. sadaļa
 - W31 · Dokumentācija abiem Claude kontiem · Lai otrs konts var pārņemt un neatkārto izdarīto · posms K · Claude (Outland konts) · zars claude/project-thread-7r5tql · versija – · sākts 2027-01-01 · pēdējā darbība 2027-01-01T19:00:31Z · Uzbūvēts · Gaida tavu apskati · jāturpina no: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-r9jpnf/docs/nodosana/PARALELA_IZSTRADE.md
-- W30 · Licences un īpašnieka panelis · 10. posms · posms 10 · Claude (Jāņa konts) · zars  · versija – · sākts  · pēdējā darbība 2027-01-01T19:00:31Z · Plānots · Pēc W29, jo serveris pārbauda Google identitāti; apjoms gaida L1 un L35 · jāturpina no: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-r9jpnf/docs/nodosana/PARALELA_IZSTRADE.md 3. sadaļa
-- W29 · Google pieslēgšanās, konti un Drive · 04. posms · posms 04 · Claude (Jāņa konts) · zars  · versija – · sākts  · pēdējā darbība 2027-01-01T19:00:31Z · Plānots · Gaida tavu uzdevumu; īstai pārbaudei vajag tavu Google OAuth klientu (04-03) · jāturpina no: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-r9jpnf/docs/nodosana/PARALELA_IZSTRADE.md 3. sadaļa
-- W28 · DRYRAY Studio pabeigšana · 07. posms un konfigurāciju pārvaldība abos režīmos · posms 07 · Claude (Outland konts) · zars  · versija – · sākts  · pēdējā darbība 2027-01-01T19:00:31Z · Plānots · Gaida tavu uzdevumu; ST10 gaida L39 · jāturpina no: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-r9jpnf/docs/nodosana/PARALELA_IZSTRADE.md 3. sadaļa
+- W30 · Licences un īpašnieka panelis · 10. posms · posms 10 · Claude (Jāņa konts) · zars  · versija – · sākts  · pēdējā darbība 2027-01-01T19:53:58Z · Plānots · Pēc W29, jo serveris pārbauda Google identitāti; licenču veidi un termiņi gaida L1 · jāturpina no: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-r9jpnf/docs/nodosana/PARALELA_IZSTRADE.md 3. sadaļa
+- W29 · Google pieslēgšanās, konti un Drive · 04. posms · posms 04 · Claude (Jāņa konts) · zars  · versija – · sākts  · pēdējā darbība 2027-01-01T19:53:58Z · Plānots · Gaida tavu uzdevumu; īstai pārbaudei vajag tavu Google OAuth klientu (04-03) · jāturpina no: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-r9jpnf/docs/nodosana/PARALELA_IZSTRADE.md 3. sadaļa
+- W28 · DRYRAY Studio pabeigšana · 07. posms un konfigurāciju pārvaldība abos režīmos · posms 07 · Claude (Outland konts) · zars  · versija – · sākts  · pēdējā darbība 2027-01-01T19:53:58Z · Plānots · Gaida tavu uzdevumu. Secība O1–O4 · jāturpina no: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-r9jpnf/docs/nodosana/PARALELA_IZSTRADE.md 3. sadaļa
 - W20 · 13 posmu plāna turpināšana · Izstrāde paralēli tavai aprobācijai · posms 09 · Claude · zars claude/project-thread-wquo68 · https://github.com/cadet-tools/DrayRay/pull/34 · versija 0.82.0 · sākts 2026-12-31 · pēdējā darbība 2026-12-31T15:02:32Z · Gaida Jāņa aprobāciju · Gaida tavu pārbaudi · jāturpina no: docs/HANDOFF.md zarā r9jpnf
 - W27 · Jauktie vingrinājumi Studio · Pats saliec vingrinājumu no daļām · posms 07 · Claude · zars claude/project-thread-heaw0a · https://github.com/cadet-tools/DrayRay/pull/34 · versija 0.82.0 · sākts 2026-12-31 · pēdējā darbība 2026-12-31T15:02:32Z · Gaida Jāņa aprobāciju · Gaida tavu pārbaudi; vadītāja nodarbībā vēl nav · jāturpina no: docs/arhivs/HANDOFF_vesture_lidz_0.82.md zarā r9jpnf
 - W26 · Balss apmācība un sava balss · Komandas jebkurā valodā un no attāluma · posms K · Claude · zars claude/project-thread-avn2w8 · https://github.com/cadet-tools/DrayRay/pull/34 · versija 0.82.0 · sākts 2026-12-31 · pēdējā darbība 2026-12-31T15:02:32Z · Gaida Jāņa aprobāciju · Gaida tavu pārbaudi · jāturpina no: docs/arhivs/HANDOFF_vesture_lidz_0.82.md zarā r9jpnf
@@ -117,7 +120,7 @@ Pašlaik nekas.
 
 - Aprobē testa versiju 0.82.0 testa vidē ar slēdzi „Aprobācija”: 152 pārbaudes soļi. Jaunie ir AP-150 līdz AP-159; atkārto AP-143, AP-145 līdz AP-149
 - Fiziskie testi: notiek; vēl jāpārbauda ar global shutter kameru un IR lāzeru (arī projektors).
-- Atbildi uz jaunajiem jautājumiem L35 līdz L39 un, kad vari, izveido Google OAuth klientu (04-03).
+- Kad vari, izveido Google OAuth klientu (04-03); bez tā pieteikšanos un Drive nevar pārbaudīt pa īstam.
 
 ## Aprobācija 0.82.0 (izvietota 2026-12-31T15:02:32Z)
 
@@ -733,6 +736,12 @@ Pašlaik nekas.
 - PZ-263 · 01-01 · Konts un turpmākie posmi · Divi izmēģinājumi, dati pēc tiem saglabājas; licences manuāli no īpašnieka paneļa; apliecība 30 dienas · vēl nav izdarīts · Lēmumi L30–L32; 10. posms nav uzbūvēts
 - PZ-264 · 01-01 · Konts un turpmākie posmi · Arduino un citi ārējie mērķi pēc 1.0 · vēl nav izdarīts · Lēmums L33; plāns atjaunots
 - PZ-265 · 01-01 · Darba kārtība un projekta noteikumi · 1.0 iespējami drīz, ap janvāra vidu, neizlaižot pārbaudes · vēl nav izdarīts · docs/nodosana/PLANS_1_0.md
+- PZ-266 · 01-01 · Konts un turpmākie posmi · Katram vadītājam šobrīd sava licence · vēl nav izdarīts · Lēmums L35; 10. posms nav uzbūvēts
+- PZ-267 · 01-01 · Konts un turpmākie posmi · Visam jāstrādā bez interneta, arī lāzera uztveršanai · vēl nav izdarīts · Lēmums L36; prasības 03-15 un 03-14
+- PZ-268 · 01-01 · Konts un turpmākie posmi · Nodarbību dati starp ierīcēm caur Google Drive, kā RouteMaster; 1.0 versijai, vēlāk pārdomās · vēl nav izdarīts · Lēmums L37; prasība 04-08
+- PZ-269 · 01-01 · Darba kārtība un projekta noteikumi · Trases Outland kontam pēc Studio, pārējo sadala Jāņa konts; Studio drīkst mainīt sagatavošanas skatu · izdarīts · Lēmumi L38, L39; ierakstīts darba plānā
+- PZ-270 · 01-01 · Darba kārtība un projekta noteikumi · Arī Outland konts drīkst likt versijas testa vidē, kā līdz šim · izdarīts · https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-r9jpnf/docs/nodosana/PARALELA_IZSTRADE.md 7. sadaļa
+- PZ-271 · 01-01 · Darba kārtība un projekta noteikumi · Sagatavot plānu, ko dara Jāņa konts un ko Outland konts · izdarīts · https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-r9jpnf/docs/nodosana/PARALELA_IZSTRADE.md 3. sadaļa
 
 ## Kļūdas
 
@@ -771,20 +780,19 @@ Pašlaik nekas.
 - B-12 · Vingrinājums pieņem jebkuru mērķa lapu; „Atmiņa” uz mērķa neko neiekrāso · «izskatās ir problēma arī ar mērķa lasīšanu konkrētam uzdevumam un grafisko mērķa attelojumu; atmiņa es pieņemu jābūt mērķim ar figūrām kur iekrāsojas konkrētās figūras kad spiež start un tās pēc laika pazūd un vajag trāpīt tām kas bija iekrāsotas bet tā vietā uzver nepareizo mērķi vingrinājumam un neko nekrāso; nevajag tikai atmiņas labot vingrinājumu tam jābūt visiem pareizi vingrinājumiem katram der savi mērķi nevis jebkurš» (Tavi vārdi (projekta saruna, ar attēliem)) · konstatēta 2026-12-31 0.77.0 · prioritāte augsta · Claude · Gaida Jāņa aprobāciju · labota 0.81.0 · aprobācija: Nav pārbaudīts · https://github.com/cadet-tools/DrayRay/tree/claude/project-thread-phb69s
 - B-11 · Vadības lapas pogas slikti uztver lāzeru · «pārbaudīt kapēc vadības lapu loti slikti uztver tieši lazera trapijumu pa lapas pogām man vairākas reizes jāspīdina lai paņemtu start stop» (Tavi vārdi (projekta saruna, 31.12.)) · konstatēta 2026-12-31 0.77.0 · prioritāte nav noteikta · Claude · Gaida Jāņa aprobāciju · labota 0.81.0 · aprobācija: Nav pārbaudīts · https://dryray-control.cadet-latvia.workers.dev/#defekti
 - K19 · Viltus trāpījumu filtrs nesalīdzina ar stūra koda vietu · «Viltus trāpījumu filtrs nesalīdzina ar koda vietu» (Koda pārbaudes formulējums, ne tavs) · konstatēta 2026-12-31 0.81.0 · prioritāte nav noteikta · Claude · Plānots · aprobācija: Nav pārbaudīts · https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-r9jpnf/docs/DRYRAY_NEATRISINATIE.md
-- B-14 · Kamēr lapa ielādējas, redzams nepareizs teksts par START_WINDOWS.bat · «tas notiek kad neielādē un tur ir nepareizs info» (Tavi vārdi un ekrānuzņēmums (projekta saruna, 01.01.)) · konstatēta 2027-01-01 0.82.0 · prioritāte nav noteikta · Plānots · aprobācija: Nav pārbaudīts · https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-r9jpnf/app/index.html
+- B-14 · Kamēr lapa ielādējas, redzams nepareizs teksts par START_WINDOWS.bat · «tas notiek kad neielādē un tur ir nepareizs info» (Tavi vārdi un ekrānuzņēmums (projekta saruna, 01.01.)) · konstatēta 2027-01-01 0.82.0 · prioritāte nav noteikta · Claude (Jāņa konts) · Plānots · aprobācija: Nav pārbaudīts · https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-r9jpnf/app/index.html
 
 ## Tagad notiek
 
 - 0.82.0 ir testa vidē un gaida tavu pārbaudi.
-- Dokumentācija sakārtota diviem Claude kontiem; gaida tavu nākamo uzdevumu.
+- Darba plāns abiem Claude kontiem gatavs; gaida tavu nākamo uzdevumu.
 
 ## Nākamais
 
 - Tava praktiskā aprobācija vienotajā testa versijā
-- Studio pabeigšana (Outland konts)
-- Google pieslēgšanās un Drive (Jāņa konts)
-- Licences un īpašnieka panelis (Jāņa konts)
-- Nesadalītie 1.0 darbi pēc L38: trases, trāpījumi telefonā, darbs bez interneta, uztveršanas kļūdas
+- Outland konts: Studio pabeigšana, pēc tam trases
+- Jāņa konts: Google pieslēgšanās un Drive, tad licences un īpašnieka panelis
+- Jāņa konts: darbs bez interneta un pārējie 1.0 darbi
 
 ## 00 · Pārņemšana un pamats
 
@@ -807,7 +815,7 @@ Pašlaik nekas.
 - 02-02 [Publicēts] Kameras skats treniņā, izvēle «Kamera / Grafiskais», BOOT, telefona labojumi (0.21.1–0.21.3) · Claude · 0.21.1 · 12-23 · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: jā
 - 02-03 [Publicēts] Jauna kājene, informācija par rīku, privātuma politika · Claude · 12-25 · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: jā
 - 02-04 [Publicēts] Codex dizaina audits un sakārtošana (0.46.x) · Codex · 0.46.0 · 12-27 · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: jā
-- 02-05 [Plānots] Pilna šāviena cikla animācija (ceļš līdz šāvienam) · Claude · 12-23 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- 02-05 [Plānots] Pilna šāviena cikla animācija (ceļš līdz šāvienam) · Claude (Jāņa konts) · 12-23 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - 02-06 [Publicēts] Šāvienu animācija un analīze vadītāja grupas skatā · Claude · 0.43.0 · 12-23 · Jau bija izdarīts: atskaņošana 0.21.3, „Analizēt” 0.43.0, publicēts; uzskaitē bija palicis „plānots”. Praktiski nav aprobēts · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: jā
 
 ## CF · Testa un publiskā vide
@@ -830,7 +838,7 @@ Pašlaik nekas.
 - T-10 [Gaida Jāņa aprobāciju] Tuvināšana mērķa logā (0.55.0) · Claude · 0.55.0 · 12-28 · 0.55.0 testa vidē, gaida tavu pārbaudi · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
 - T-11 [Gaida Jāņa aprobāciju] Katram dalībniekam sava lāzera krāsa un savs netveršanas lauks; vēlāk IR filtri un citas kameras · Claude · 0.55.0 · 12-28 · 0.55.0 testa vidē, gaida tavu pārbaudi · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
 - T-12 [Gaida Jāņa aprobāciju] Telefona kadru skaita rādītājs un brīdinājums · Claude · 0.55.0 · 12-28 · 0.55.0 testa vidē, gaida tavu pārbaudi · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
-- T-13 [Plānots] Telefons īsi glabā trāpījumus, līdz dators apstiprina · Claude · 12-28 · Atrasts: ar maz kadriem īsi uzliesmojumi nepienāk (25 no 30 pazuda) · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- T-13 [Plānots] Telefons īsi glabā trāpījumus, līdz dators apstiprina · Claude (Jāņa konts) · 12-28 · Atrasts: ar maz kadriem īsi uzliesmojumi nepienāk (25 no 30 pazuda) · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - T-14 [Gaida Jāņa aprobāciju] Tuvināšanas lodziņā izvēle «nemainīt loga izmēru, mainīt skatu» · Claude · 12-28 · Testa vidē 0.61.0; pārbaudīts tikai ar imitāciju · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
 - T-15 [Gaida Jāņa aprobāciju] 10 sekunžu atskaite tveršanas laukumam · Claude · 0.65.0 · 12-28 · Testa vidē kopš 0.65.0, labots 0.66.1 (B-05) · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
 - T-16 [Gaida Jāņa aprobāciju] Tuvināšanas poga loga augšējā pogu rindā, nevis kameras attēla vidū · Claude · 0.61.1 · 12-28 · Testa vidē 0.61.1; pārbaudīts tikai ar imitāciju · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
@@ -850,7 +858,8 @@ Pašlaik nekas.
 - 03-11 [Publicēts] Iemesls pie neaktīvas pogas «Uz treniņu» (0.49.1–0.49.2) · Claude · 0.49.1 · 12-28 · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: jā
 - 03-12 [Publicēts] Rezultātu un rindas ekrāns otram displejam vai projektoram · Claude · 12-25 · Ar projektoru nav pārbaudīts · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: jā
 - 03-13 [Publicēts] Izstrādātāja režīms ar darbību žurnālu · Claude · 12-25 · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: jā
-- 03-14 [Atlikts] Darbs bez interneta (03.f), QR abos virzienos · Claude · 12-28 · 1.0 daļa, bet pēc tiešsaistes funkcijām; nav steidzams (L18, 30.12.). Nepabeigts atsevišķā zarā; pēc pārējiem zariem · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- 03-14 [Plānots] Darbs bez interneta (03.f), QR abos virzienos · Claude (Jāņa konts) · 12-28 · 1.0 obligāts (L36, 01.01.), pēc tiešsaistes funkcijām (L18). Nepabeigts zarā mwjxn4-03f; jāpārnes uz jauno kodu · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- 03-15 [Plānots] Lapa atveras bez interneta, un tajā strādā mērķa atrašana un lāzera uztveršana · Claude (Jāņa konts) · 2027-01-01 · L36, 01.01. Atvērtā lapā tas jau strādā; trūkst atvēršanas un pārlādes bez interneta. Sākums zarā mwjxn4-03f (34b9fab) · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 
 ## 04 · Google konts un sinhronizācija
 
@@ -859,8 +868,9 @@ Pašlaik nekas.
 - 04-03 [Plānots] Google pieslēgšanās klients tavā kontā · Claude (Jāņa konts) · 12-23 · Tu izveidosi pēc visām pašreizējām izmaiņām, kad būs gatavs · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - 04-04 [Plānots] Pieslēgšanās ar Google un sinhronizācija ar Drive · Claude (Jāņa konts) · 12-23 · Tikai Google konts; dati tavā Google Drive (L28, L29, 01.01.). Pamats jau ir kopš 0.21.0: pieteikšanās poga, profils, datu formāts un apvienošana; trūkst klienta ID un pašas sinhronizācijas · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - 04-05 [Gaida Jāņa aprobāciju] Progresa līkne, datu lejupielāde un dzēšana · Claude · 0.75.0 · 12-23 · Līkne ar rekordu un nedēļas pēc kārtas; datu lejupielāde un dzēšana jau bija. Testa vidē kopš 0.77.0 · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
-- 04-06 [Plānots] Vēsturi saglabāt Google kontā (arī dalībniekam) · Claude (Jāņa konts) · 12-25 · Dalībnieku datu vieta gaida L37 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- 04-06 [Plānots] Vēsturi saglabāt Google kontā (arī dalībniekam) · Claude (Jāņa konts) · 12-25 · Savi rezultāti; vadītāja nodarbību dati ir atsevišķi: 04-08 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - 04-07 [Atlikts] Cita veida kontu reģistrācija, ne tikai Google · 2027-01-01 · Nākamajās versijās (L28, 01.01.) · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- 04-08 [Plānots] Vadītāja nodarbību dati ar dalībnieku vārdiem sinhronizējas starp viņa ierīcēm caur Google Drive · Claude (Jāņa konts) · 2027-01-01 · L37, 01.01.; kā RouteMaster; pēc 04-04, kopā ar privātuma politiku · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 
 ## 05 · Vingrinājumi, dueļi, mērķi, projektors
 
@@ -877,7 +887,7 @@ Pašlaik nekas.
 
 - 06-01 [Gaida Jāņa aprobāciju] Vairākas kameras: plāns apstiprināts un uzbūvēts · Claude · 0.64.0 · 12-28 · 0.56.0–0.64.0, testa vidē · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
 - 06-02 [Izstrādē] Vairākas kameras individuālajā un vadītāja režīmā, vingrinājumi pa kamerām · Claude · 12-28 · Uzbūvēts pa daļām un ir testa vidē: 06-01, 06-04, 06-14, 05-06. Atliek pārbaude ar īstām kamerām; trases ir 06-03 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
-- 06-03 [Plānots] Trases ar stacijām, laiks starp tām, «šaut / nešaut» un secība · Claude · 12-23 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- 06-03 [Plānots] Trases ar stacijām, laiks starp tām, «šaut / nešaut» un secība · Claude (Outland konts) · 12-23 · Pēc Studio (L38, 01.01.) · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - 06-04 [Gaida Jāņa aprobāciju] Vairākām kamerām der gan telefoni, gan USB kameras · Claude · 0.64.0 · 12-28 · USB kameras un telefoni, testa vidē; ar īstu aprīkojumu vēl jāpārbauda · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
 - 06-05 [Plānots] IP kameras (ieplānot, vēlāk) · Claude · 12-28 · Pēc 1.0 (L18, 30.12.) · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - 06-06 [Gaida Jāņa aprobāciju] Līdz 12 mērķiem katrai personai, ar atšķirīgiem stūru kodiem · Claude · 0.62.0 · 12-28 · Testa vidē 0.61.0; pārbaudīts tikai ar imitāciju · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
@@ -917,7 +927,7 @@ Pašlaik nekas.
 - 07-09 [Plānots] Studio no loga atver tā loga iestatīšanu, no augšējā paneļa kopējo; vizualizācijas un skaidrojumi · Claude (Outland konts) · 2026-12-29 · Daļēji ir (0.69.0): logs atver savu Studio skatu, bet tajā ir tikai vadības lapas · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - 07-10 [Gaida Jāņa aprobāciju] Ceļvedis lietotājam, līdzīgs RouteMaster. Apstiprināts: divos soļos pēc lielo izmaiņu apvienošanas; vispirms sākuma ekrāns un «Pirmā iepazīšanās», pēc tavas pārbaudes pārējais. Ikona izvēlnē, sadaļas ceļvedis no sadaļas, kopējais progress, ritināšana telefonā, jaunumu atzīme · Claude · 0.74.0 · 2026-12-29 · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
 - 07-11 [Gaida Jāņa aprobāciju] Studio ST01–ST16, 1. solis: scenāriju bibliotēka, priekšskatījums, imports un eksports (zars claude/project-thread-pm6k14, docs/uzdevumi/07_studio.md) · Claude · 0.71.0 · 2026-12-29 · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
-- 07-12 [Plānots] Studio ST01–ST16 pārējie soļi: atvēršana nodarbībā, rezultātu sasaiste, profili, aprīkojums, Drive · Claude (Outland konts) · 2026-12-29 · Atvēršana sagatavošanā (ST10) gaida L39; Drive daļa gaida 04-04 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- 07-12 [Plānots] Studio ST01–ST16 pārējie soļi: atvēršana nodarbībā, rezultātu sasaiste, profili, aprīkojums, Drive · Claude (Outland konts) · 2026-12-29 · Atvēršana sagatavošanā (ST10) ir pirmais darbs, skatu drīkst mainīt (L39); Drive daļa gaida 04-04 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - 07-13 [Gaida Jāņa aprobāciju] Jaukts vingrinājums Studio: pats izvēlies, kurus vingrinājumus un mērķus likt kopā (piemēram, figūras un gredzenus); punkti katrai lapai un kopā · Claude · 0.82.0 · 2026-12-31 · Testa vidē kopš 0.82.0; pārbaudīts tikai ar imitāciju, gaida tavu pārbaudi. Pagaidām tikai individuālajā vidē · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
 
 ## 08 · Izaicinājumi un pamatkurss
@@ -928,9 +938,9 @@ Pašlaik nekas.
 ## 09 · Vadītāja vide
 
 - 09-01 [Publicēts] Dalībnieku grupas un salīdzinājums (daļa izdarīta agrāk) · Claude · 12-24 · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: jā
-- 09-02 [Plānots] Nodarbība ar visiem uzdevumu veidiem, dueļiem un trasēm · Claude · 12-23 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- 09-02 [Plānots] Nodarbība ar visiem uzdevumu veidiem, dueļiem un trasēm · Claude (Jāņa konts) · 12-23 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - 09-03 [Gaida Jāņa aprobāciju] Rezultātu tabula PDF un CSV · Claude · 0.77.0 · 12-23 · Poga „Saglabāt PDF” sadaļās „Rezultāti” un „Mans progress”; CSV jau bija · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
-- 09-04 [Plānots] Dalībnieka QR uz savu pārskatu ar «Saglabāt sev» · Claude · 12-23 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- 09-04 [Plānots] Dalībnieka QR uz savu pārskatu ar «Saglabāt sev» · Claude (Jāņa konts) · 12-23 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 
 ## 10 · Licences un maksa
 
@@ -939,25 +949,25 @@ Pašlaik nekas.
 - 10-03 [Plānots] Īpašnieka panelis: licenču kodi, atlaides un bezmaksas licences; licences izsniedz manuāli · Claude (Jāņa konts) · 2027-01-01 · L31, 01.01.; pēc 10-01. Termiņš, pagarināšana, atsaukšana un maksājuma atzīme pēc 01.01. uzdevuma · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - 10-04 [Plānots] Licences apliecība darbam bez interneta uz 30 dienām · Claude (Jāņa konts) · 2027-01-01 · L32, 01.01.; kopā ar 10-01 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - 10-05 [Plānots] Programmas tekstos un noteikumos divi izmēģinājumi, nevis trīs (LV un EN) · Claude (Jāņa konts) · 2027-01-01 · Tagad kodā un tekstos vēl ir trīs: access/entitlements.js, content/access.js, tests konta.cjs · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
-- 10-06 [Plānots] Organizāciju vietas: viena licence vairākiem vadītājiem · 2027-01-01 · Vai vajag 1.0, gaida L35 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- 10-06 [Atlikts] Organizāciju vietas: viena licence vairākiem vadītājiem · 2027-01-01 · Pēc 1.0: šobrīd katram vadītājam sava licence (L35, 01.01.) · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - 10-07 [Atlikts] Automatizēta licenču pārdošana · 2027-01-01 · Nākamajās versijās (L31, 01.01.) · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 
 ## 11 · Testēšana ar īstu aprīkojumu un dzinēja kļūdas
 
-- 11-01 [Izstrādē] Praktiskā sistēmas un drošības pārbaude ar īstu aprīkojumu · Claude · 12-22 · 28.12. ar īstu lāzeri un mērķi trāpījumi tiek tverti; pārējais vēl nav apstiprināts, arī global shutter kamera un IR lāzers · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- 11-01 [Izstrādē] Praktiskā sistēmas un drošības pārbaude ar īstu aprīkojumu · Claude (Jāņa konts) · 12-22 · 28.12. ar īstu lāzeri un mērķi trāpījumi tiek tverti; pārējais vēl nav apstiprināts, arī global shutter kamera un IR lāzers · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - 11-02 [Publicēts] K4: auto kalibrācijas fona vērtība izlabota, jāpārbauda ar aprīkojumu · Claude · 0.21.4 · 12-23 · Labojums be3d204 ir publiskajā 0.49.3 un testa 0.74.0; automātiski pārbaudīts ar imitāciju. Ar īstu aprīkojumu vēl jāpārbauda · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: jā
-- 11-03 [Plānots] K1: nekustīgs gaišs laukums bloķē trāpījumus · Claude · 12-22 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
-- 11-04 [Plānots] K2: IR profils bez manuālas ekspozīcijas neieskaita · Claude · 12-22 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
-- 11-05 [Plānots] K3: trāpījuma vieta nobīdīta · Claude · 12-22 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
-- 11-06 [Plānots] K5: liels gaišs laukums tiek ieskaitīts · Claude · 12-22 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
-- 11-07 [Plānots] K6: krāsu filtrs neietekmē galveno detektoru · Claude · 12-22 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
-- 11-08 [Plānots] K17: lāzers pauzes laikā tiek iemācīts kā troksnis · Claude · 12-23 · Piesardzība pēc kustības un sarkanā maska ir ar nolūku pret viltus šāvieniem (īpašnieks 31.12.): saglabāt. Vērtē tikai to, ka par troksni iemācās pašu lāzeru · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- 11-03 [Plānots] K1: nekustīgs gaišs laukums bloķē trāpījumus · Claude (Jāņa konts) · 12-22 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- 11-04 [Plānots] K2: IR profils bez manuālas ekspozīcijas neieskaita · Claude (Jāņa konts) · 12-22 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- 11-05 [Plānots] K3: trāpījuma vieta nobīdīta · Claude (Jāņa konts) · 12-22 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- 11-06 [Plānots] K5: liels gaišs laukums tiek ieskaitīts · Claude (Jāņa konts) · 12-22 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- 11-07 [Plānots] K6: krāsu filtrs neietekmē galveno detektoru · Claude (Jāņa konts) · 12-22 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- 11-08 [Plānots] K17: lāzers pauzes laikā tiek iemācīts kā troksnis · Claude (Jāņa konts) · 12-23 · Piesardzība pēc kustības un sarkanā maska ir ar nolūku pret viltus šāvieniem (īpašnieks 31.12.): saglabāt. Vērtē tikai to, ka par troksni iemācās pašu lāzeru · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 
 ## 12 · Publicēšana un pārdošana
 
-- 12-01 [Plānots] Privāts repozitorijs un domēns dryray.lv (pieejamība jāpārbauda) · Claude · 12-23 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- 12-01 [Plānots] Privāts repozitorijs un domēns dryray.lv (pieejamība jāpārbauda) · Claude (Jāņa konts) · 12-23 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - 12-02 [Atlikts] Juridiskā persona, rekvizīti un juridiskā pārbaude · Claude · 12-23 · Vajag līdz 1.0 (L16, 30.12.); lēmums pagaidām atlikts (L1) · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
-- 12-03 [Plānots] Sākumlapa, privātuma politika, pārdošanas noteikumi · Claude · 12-23 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- 12-03 [Plānots] Sākumlapa, privātuma politika, pārdošanas noteikumi · Claude (Jāņa konts) · 12-23 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 
 ## 13 · Sensoru mērķi
 
@@ -1139,7 +1149,7 @@ Pašlaik nekas.
 - Secība 1: Izdarīts: dokumentācija, aprobācijas režīms un CONTROL iekļauti testa versijā; pilnās pārbaudes izturētas; izvietots testa vidē
 - Secība 2: Tagad: tava praktiskā aprobācija testa vidē ar slēdzi «Aprobācija»
 - Secība 3: Katru jaunu darbu sāk no r9jpnf jaunākā stāvokļa un pabeigtu tajā atgriež (tavs vārds 31.12.)
-- Secība 4: Paralēlais darbs (01.01.): katrs konts savā zarā no r9jpnf; kodu r9jpnf ieliek Jāņa konts pa vienam zaram
+- Secība 4: Paralēlais darbs (01.01.): katrs konts savā zarā no r9jpnf; testa vidē liek abi, pa vienam, katru versiju ar tavu „jā”; pirms tam ieraksta rindu „uz testa vidi”
 - Secība 5: Atsevišķi: mwjxn4-03f (darbs bez interneta), pārnesot uz jauno kodu, pēc tiešsaistes daļas aprobācijas (L18)
 - Secība 6: Apstiprinātās daļas uz publisko vidi (main) pēc Jāņa vārda un pilnām pārbaudēm; pirms tam atjaunošanas punkts
 - Šķērslis: Testa vide ir viena: katrs push zarā r9jpnf vai PR to pārraksta, tāpēc vajag Jāņa piekrišanu
@@ -1156,7 +1166,6 @@ Pašlaik nekas.
 - claude/project-thread-v2vjrk · ecc024b · 2027-01-01 · DRYRAY CONTROL kods un data.json · vienīgā CONTROL vieta; izvieto atsevišķi no programmas
 - main · bb6330f · 2026-12-30 · Publiskā programma 0.49.3 un sākumpunkts · push publicē (izņemot [skip ci]); divi jaunākie commit ir tikai dokumenti
 - claude/project-thread-r9jpnf · 23d1d23 · 2026-12-31 · Vienotā testa versija 0.82.0: jaunākais kods un spēkā esošie dokumenti · PR 34 atvērts (melnraksts) · visa gatavā funkcionalitāte vienuviet (konsolidācija 31.12.); pēc 23d1d23 tikai dokumenti; jaunu darbu sāk no šejienes un atgriež šeit; push pārraksta testa vidi
-- claude/project-thread-7r5tql · bda17c5 · 2027-01-01 · Dokumentācija diviem Claude kontiem (W31) · tikai dokumenti; saturs ir r9jpnf
 
 ## Zari: Gaida integrāciju
 
@@ -1219,6 +1228,7 @@ Pašlaik nekas.
 - claude/project-thread-55awcy · 240e7fb · 2026-12-23 · 0.14.0–0.17.0 · PR 1–6 apvienoti · ir publiskajā versijā un testa versijā
 - claude/project-thread-wquo68 · 02782fb · 2026-12-31 · 13 posmu plāns un nākamā testa versija 0.82.0 · viss iekļauts r9jpnf; jaunu darbu sāk no r9jpnf
 - claude/project-thread-y45ebm · f574e1b · 2026-12-31 · Pilns rezultāts pēc katra vingrinājuma (B-10) · testa vidē kopš 0.81.0
+- claude/project-thread-7r5tql · bda17c5 · 2027-01-01 · Dokumentācija diviem Claude kontiem (W31) · tikai dokumenti; saturs ir r9jpnf
 
 ## Zari: Vēsturiskie un aizstātie
 
@@ -1249,6 +1259,7 @@ Pašlaik nekas.
 
 ## Kas noticis
 
+- 2027-01-01: Tavas atbildes L35–L39 ierakstītas; darba plāns abiem Claude kontiem gatavs. Programma nav mainīta
 - 2027-01-01: Tavi lēmumi par 1.0: Google konts un Drive, divi izmēģinājumi, manuālas licences, Arduino pēc 1.0; darbs sadalīts diviem Claude kontiem
 - 2027-01-01: Dokumentācija pārbaudīta pret faktisko kodu un vidēm; programma un vides nav mainītas
 - 2026-12-31: 0.82.0 ir testa vidē: balss apmācība, jauktie vingrinājumi, vadības lapas zīmējums; pārbaudīts ar imitāciju un tiešsaistē
