@@ -191,6 +191,116 @@ const G = {
     await card(q, 'Grupai');
     ok('telefonā vadītāja scenāriju neatver', await q.isDisabled('[data-key=sc-use]'));
     noErrors(q);
+  },
+  // Studio „Iestatījumi”: kopīgie, profili un līmeņi lapā; viena loga iestatījumi no treniņa.
+  async iestatijumi(b) {
+    for (const vp of [WIDE, SMALL]) {
+      const w = vp.width;
+      const p = await open(b, { vp });
+      await p.click('[data-key=tab-settings]');
+      ok(`${w}: kopīgais skats un vide`, (await text(p, '.studio-context')).startsWith('Individuālais treniņš. Kopīgie'));
+      await p.fill('[data-key=st-name]', 'Zāle A');
+      await p.click('[data-key=st-save]');
+      ok(`${w}: profils saglabāts un ielikts`, (await p.$$('.st-list li.on')).length === 1 && await p.isDisabled('.st-list [data-key^=st-apply]'));
+      await p.click('[data-key=aroundSet0]');
+      await p.waitForFunction(() => document.querySelector('[data-key=aroundSet0]').classList.contains('on'));
+      await p.click('[data-key=ctlHitsSet1]');
+      await p.waitForFunction(() => document.querySelector('[data-key=ctlHitsSet1]').classList.contains('on') && !document.querySelector('.st-list li.on'));
+      const s = (await saved(p)).ui;
+      ok(`${w}: kopīgais slēdzis saglabājas`, s.around === true && s.controlHits === 1, s);
+      await p.fill('[data-key=st-name]', 'zāle a');
+      await p.click('[data-key=st-save]');
+      ok(`${w}: vienādu nosaukumu nepieņem`, (await p.$$('.st-list li')).length === 1 && !!(await p.$('.sc-msg.bad')));
+      await p.fill('[data-key=st-name]', 'Zāle B');
+      await p.click('[data-key=st-save]');
+      await p.click('.st-list li:not(.on) [data-key^=st-apply]');
+      const back = await saved(p);
+      ok(`${w}: profils atjauno iestatījumus`, back.ui.around === false && back.ui.controlHits === 2 && back.ui.masks === true, back.ui);
+      ok(`${w}: slēdži rāda ielikto`, await p.$eval('#aroundSolo [data-around=off]', (e) => e.classList.contains('on')) && await p.$eval('[data-key=aroundSet1]', (e) => e.classList.contains('on')));
+      await p.click('.st-levels summary');
+      ok(`${w}: pieci līmeņi, iezīmēts kopīgais`, (await p.$$('.st-levels li')).length === 5 && (await text(p, '.st-levels li.on')).includes('Programma'));
+      ok(`${w}: ietilpst platumā`, await fits(p));
+      await p.screenshot({ path: `shots/studio-iestatijumi-${w}.png`, fullPage: true });
+      await p.click('.st-list li:not(.on) [data-key^=st-delete]');
+      await p.click('.sc-confirm button[value=ok]');
+      await p.waitForFunction(() => document.querySelectorAll('.st-list li').length === 1);
+      await p.reload();
+      await p.waitForSelector('.studio');
+      await p.click('[data-key=tab-settings]');
+      const kept = await p.evaluate(() => JSON.parse(localStorage.getItem('dryray_profiles_v1')));
+      ok(`${w}: profils pēc pārlādes, dzēstajam atzīme`, (await p.$$('.st-list li')).length === 1 && kept.profiles.length === 1 && kept.deleted.length === 1, kept);
+      if (w === 1366) { await L.lang(p, 'en'); ok('angliski', (await text(p, '.st-profiles h2')) === 'Settings profiles' && (await text(p, '[data-key=aroundSet0]')) === 'Capture', await text(p, '[data-key=aroundSet0]')); }
+      noErrors(p);
+      await p.context().close();
+    }
+    // Treniņā: 2. loga iestatījumi, pārējie nemainās; no kopīgā skata var atgriezties.
+    const p = await open(b, { role: 'instructor', scenarios: [S('Pāris', { id: 's-paris' })] });
+    await card(p, 'Pāris');
+    await p.click('[data-key=sc-use]');
+    await p.waitForSelector('#prepScenario:not(.hidden)');
+    await L.start(p);
+    await p.waitForFunction(() => !document.querySelector('#startAllBtn').disabled && document.querySelectorAll('.shooter').length === 2, null, { timeout: 40000 });
+    await p.evaluate(() => document.querySelectorAll('.shooter')[1].querySelector('.control-sheets').click());
+    await p.waitForSelector('.studio-dlg .st-window');
+    ok('no loga: šī loga iestatījumi', (await text(p, '.studio-dlg .studio-context')).includes('dalībnieks 2') && (await text(p, '.st-window h2')).includes('2'));
+    await p.click('.studio-dlg [data-key=win-around-toggle]');
+    await p.waitForFunction(() => document.querySelector('.studio-dlg [data-key=win-around-toggle]').classList.contains('on'));
+    const st = (await saved(p)).setup;
+    ok('mainās tikai 2. logs', st.windowAround[1] === true && !st.windowAround[0] && (await saved(p)).ui.around !== true && await p.$$eval('.shooter', (x) => x.map((n) => n.querySelector('.around-toggle').classList.contains('on')).join()) === 'false,true', st.windowAround);
+    await p.screenshot({ path: 'shots/studio-logs-1366.png' });
+    await p.click('[data-key=st-scope]');
+    ok('kopīgais skats treniņā: profilu ielikt nevar', !!(await p.$('.studio-dlg .st-profiles')) && (await text(p, '[data-key=st-scope]')).includes('2'));
+    await p.click('[data-key=st-scope]');
+    await p.click('[data-key=st-control]');
+    ok('no loga uz vadības lapām', (await text(p, '.studio-dlg .studio-context')).includes('2') && (await p.$$('.studio-dlg .studio-ctl')).length === 1);
+    await p.click('.studio-close');
+    // Ekrānā, kur joslā Studio pogai nav vietas, tā ir treniņa iestatījumu galvenē.
+    await p.setViewportSize({ width: 1280, height: 720 });
+    await p.click('#settingsToggle');
+    await p.click('[data-studio]');
+    ok('1280: Studio no iestatījumiem, kopīgais skats', await p.isVisible('.studio-dlg') && !(await p.$('.studio-dlg .st-window')));
+    noErrors(p);
+  },
+  // Dzēšanas atzīmes un divu ierīču apvienošana (sinhronizācijai ar Drive).
+  async datori(b) {
+    const p = await open(b, { scenarios: [S('A', { id: 's-aaa' }), S('B', { id: 's-bbb' })] });
+    const r = await p.evaluate(async () => {
+      const store = await import('./src/scenarios/store.js');
+      const { mergeLibrary } = await import('./src/scenarios/collection.js');
+      const KEY = 'dryray_scenarios_v1';
+      const device = (text, fn) => { const keep = localStorage.getItem(KEY); localStorage.setItem(KEY, text); const out = fn(); const now = localStorage.getItem(KEY); localStorage.setItem(KEY, keep); return [now, out]; };
+      const start = localStorage.getItem(KEY), out = {};
+      const names = (x) => x.scenarios.map((s) => s.name).sort().join();
+      // 1. ierīcē izdzēš A, 2. ierīcē izlabo B: abās paliek tikai izlabotais B.
+      const [one] = device(start, () => store.remove('s-aaa'));
+      const [two] = device(start, () => store.put({ ...store.get('s-bbb'), name: 'B2' }));
+      const [m1] = device(one, () => store.library.absorb(JSON.parse(two)));
+      const [m2] = device(two, () => store.library.absorb(JSON.parse(one)));
+      out.same = m1 === m2; out.gone = names(JSON.parse(m1)); out.rev = JSON.parse(m1).scenarios[0].rev;
+      const [again] = device(m1, () => store.library.absorb(JSON.parse(m1)));
+      out.idempotent = again === m1;
+      // Vecs fails atkal atnestais A neatgriežas; labots pēc dzēšanas atgriežas.
+      out.old = names(JSON.parse(device(m1, () => store.library.absorb(JSON.parse(start)))[0]));
+      const late = JSON.parse(start); late.scenarios[0].updated = new Date(Date.now() + 60000).toISOString(); late.scenarios[0].name = 'A-jauns';
+      out.late = names(JSON.parse(device(m1, () => store.library.absorb(late))[0]));
+      // Divi dažādi labojumi vienam: paliek vēlākais, versija lielāka par abām.
+      const x = { ...store.get('s-aaa'), name: 'X', rev: 5, updated: '2027-01-02T00:00:00.000Z' }, y = { ...x, name: 'Y', rev: 4, updated: '2027-01-03T00:00:00.000Z' };
+      const w = [[x, y], [y, x]].map(([a, c]) => mergeLibrary({ items: [a], deleted: [] }, { items: [c], deleted: [] }, store.same).items[0]);
+      out.conflict = w.map((z) => z.name + z.rev).join();
+      // Izdzēsta scenārija imports dod jaunu id.
+      const file = store.exportText([store.get('s-aaa')]);
+      const [imp, res] = device(one, () => store.importText(file));
+      out.imported = res.added === 1 && !JSON.parse(imp).scenarios.some((s) => s.id === 's-aaa') && names(JSON.parse(imp)) === 'A,B';
+      out.foreign = device(start, () => store.library.absorb({ format: 'cits', version: 1, scenarios: [] }))[1] === null && device(start, () => store.library.absorb({ format: 'dryray-scenario', version: 99, scenarios: [] }))[1] === null;
+      return out;
+    });
+    ok('abās ierīcēs vienāds rezultāts', r.same && r.idempotent, r);
+    ok('dzēstais neatgriežas', r.gone === 'B2' && r.old === 'B2' && r.rev === 4, r);
+    ok('pēc dzēšanas labotais atgriežas', r.late === 'A-jauns,B2', r);
+    ok('divi labojumi: paliek vēlākais', r.conflict === 'Y6,Y6', r);
+    ok('izdzēstā imports ar jaunu id', r.imported, r);
+    ok('svešus un jaunākus datus nepieņem', r.foreign, r);
+    noErrors(p);
   }
 };
 

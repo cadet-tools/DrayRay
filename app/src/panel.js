@@ -156,6 +156,11 @@ export class SettingsPanel {
       this._saveUi('controlHits', Number(value));
       this.getSession()?.setControlHits(Number(value));
     }));
+    // Studio iestatījumu profils nomaina visus kopīgos slēdžus reizē.
+    this.showCommon = () => {
+      const { ui } = this.saved;
+      show(ui.guides ?? true); showAround(ui.around ?? false); showMasks(ui.masks ?? true); showTurn(ui.turning ?? false); showHits(ui.controlHits ?? 2);
+    };
     el('soloMaskAdd').addEventListener('click', () => { audio.click(); this.getSession()?.shooters[0]?.addMask(); });
   }
 

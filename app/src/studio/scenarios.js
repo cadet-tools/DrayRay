@@ -13,6 +13,7 @@ import { sheetHtml } from '../targets/sheet.js';
 import { MIX_ID } from '../drills/mix.js';
 import { partName } from '../drills/mixView.js';
 import { mixEditor, mixFacts } from './mix.js';
+import { confirmBox } from './confirm.js';
 import { currentRole, openScenario } from './start.js';
 import { scenarioResults } from './results.js';
 
@@ -51,14 +52,6 @@ const exerciseName = (s) => {
 };
 const readyList = () => store.ready(names, (e) => (e.drill ? t(`ex.${e.id}About`) : ''));
 const find = (id) => readyList().find((s) => s.id === id) || store.get(id);
-
-function confirmBox(key, okKey, params) {
-  const dlg = h('dialog', { class: 'dialog sc-confirm' }, h('form', { method: 'dialog' }, tx('p', key, {}, params),
-    h('div', { class: 'dialog-actions' }, tx('button', 'common.cancel', { value: '' }), tx('button', okKey, { value: 'ok', class: 'go' }))));
-  (document.fullscreenElement || document.body).append(dlg);
-  dlg.showModal();
-  return new Promise((resolve) => dlg.addEventListener('close', () => { const ok = dlg.returnValue === 'ok'; dlg.remove(); resolve(ok); }, { once: true }));
-}
 
 const say = (key, params, bad = false) => { view.message = { key, params, bad }; };
 
@@ -231,7 +224,7 @@ function details(redraw, dialog) {
         say('sc.deleted');
         redraw();
       }, { 'data-key': 'sc-delete' })),
-    dialog ? tx('p', 'mix.fromPage', { class: 'note' }) : where ? tx('p', where, { class: 'note' }) : null,
+    dialog ? tx('p', 'mix.fromPage', { class: 'note' }) : where ? tx('p', where, { class: 'hint' }) : null,
     isReady ? tx('p', 'sc.readyHint', { class: 'note' }) : tx('p', 'sc.dates', { class: 'note' }, { a: new Date(s.created).toLocaleDateString(getLang()), b: new Date(s.updated).toLocaleDateString(getLang()), v: s.rev }),
     preview(s),
     isReady ? null : scenarioResults(s)

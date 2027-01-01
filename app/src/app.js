@@ -141,8 +141,7 @@ function showPrepScenario() {
   prepBanner(el('prepScenario'), { link, fits: linkFits(link, state),
     onRestore() {
       audio.click();
-      state.exercise = link.exercise;
-      if (link.exercise === 'custom') state.shotCount = link.shots;
+      menu.setExercise(link);
       menu.sync();
       renderPrepCards();
     },
@@ -424,7 +423,20 @@ async function startMix(scenario, assign) {
   } finally { launching = false; }
 }
 onOpenScenario(openScenario);
-onStudioContext({ session: () => session, role: () => role() || 'solo' });
+onStudioContext({ session: () => session, role: () => role() || 'solo', apply: applyProfile });
+
+// Studio iestatījumu profils: kopīgie slēdži, kamera, noteikšana un uztveršanas slīdņi. Loga izvēles, kas tos pārrakstītu, atmet.
+function applyProfile(v) {
+  if (session) return;
+  Object.assign(saved.ui, v.ui);
+  saved.panel = structuredClone(v.panel);
+  state.detectionMode = v.detectionMode;
+  if (!phone) state.cameraProfile = v.cameraProfile;
+  for (const list of ['windowModes', 'windowAround', 'windowMasksOn']) state[list] = [];
+  saved.solo = { ...saved.solo, mode: v.detectionMode, windowAround: [], windowMasksOn: [] };
+  panel.showCommon();
+  menu.sync();
+}
 
 // Treniņa ekrāna virsrakstā: scenārijs, kuram pieder rezultāts, un vai to saglabā.
 function showScenarioNote() {

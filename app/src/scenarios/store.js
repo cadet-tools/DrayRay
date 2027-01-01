@@ -8,6 +8,7 @@ import { DISTANCES, EXERCISES, exercise } from '../exercises.js';
 import { drill } from '../drills/catalog.js';
 import { MIX_ID, PARTS, cleanMix, windowsOf } from '../drills/mix.js';
 import { PER_TARGET, PRINTABLE } from '../targets/order.js';
+import { collection } from './collection.js';
 
 export const FORMAT = 'dryray-scenario';
 export const FORMAT_VERSION = 1;
@@ -20,7 +21,6 @@ export const DETECTION = ['auto', 'manual'];
 export const LIMITS = { count: 200, name: 60, text: 600, short: 80, file: 1_000_000 };
 
 const KEY = 'dryray_scenarios_v1';
-const BROKEN_KEY = 'dryray_scenarios_v1_bojats';
 const DRAFT_KEY = 'dryray_scenario_draft_v1';
 
 const obj = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? v : {});
@@ -102,56 +102,16 @@ export function gaps(s) {
 const content = ({ id, rev, created, updated, origin, ...rest }) => JSON.stringify(rest);
 export const same = (a, b) => content(a) === content(b);
 
-function read(key) {
-  try { return localStorage.getItem(key); } catch (_) { return null; }
-}
+const read = (key) => { try { return localStorage.getItem(key); } catch (_) { return null; } };
 
-export function list() {
-  const raw = read(KEY);
-  if (!raw) return [];
-  try {
-    const data = JSON.parse(raw);
-    if (data.format !== FORMAT || !Array.isArray(data.scenarios)) throw new Error('foreign');
-    return data.scenarios.map(clean);
-  } catch (_) {
-    try { localStorage.setItem(BROKEN_KEY, raw); } catch (__) { /* krātuve pilna */ }
-    return [];
-  }
-}
-
-function write(scenarios) {
-  try {
-    localStorage.setItem(KEY, JSON.stringify({ format: FORMAT, version: FORMAT_VERSION, scenarios }));
-    return true;
-  } catch (_) {
-    return false;
-  }
-}
-
-export const get = (id) => list().find((s) => s.id === id) || null;
-
-// Saglabā jaunu vai esošu; saturam mainoties, pieaug rev. Atgriež saglabāto vai null.
-export function put(scenario) {
-  const all = list();
-  const i = all.findIndex((s) => s.id === scenario.id);
-  const next = clean(scenario);
-  if (i < 0 && all.length >= LIMITS.count) return null;
-  if (i >= 0) {
-    if (same(all[i], next)) return all[i];
-    Object.assign(next, { rev: all[i].rev + 1, created: all[i].created, updated: new Date().toISOString() });
-    all[i] = next;
-  } else {
-    all.push(next);
-  }
-  return write(all) ? next : null;
-}
+// Bibliotēka ar dzēšanas atzīmēm; snapshot() un absorb() ir sinhronizācijai starp ierīcēm (collection.js).
+export const library = collection({ key: KEY, format: FORMAT, version: FORMAT_VERSION, field: 'scenarios', clean, same, max: LIMITS.count });
+export const { list, get, put, remove } = library;
 
 export function copyOf(scenario, name) {
   const now = new Date().toISOString();
   return clean({ ...scenario, id: newId(), rev: 1, created: now, updated: now, origin: 'own', name });
 }
-
-export const remove = (id) => write(list().filter((s) => s.id !== id));
 
 // Nesaglabātais melnraksts pārdzīvo lapas pārlādi: { scenario, isNew }.
 export function draft() {
@@ -178,7 +138,7 @@ export function importText(source, renamedName = (n) => n) {
   try { data = JSON.parse(source); } catch (_) { return { error: 'foreign' }; }
   if (data?.format !== FORMAT || !Array.isArray(data.scenarios) || !data.scenarios.length) return { error: 'foreign' };
   if (!(data.version <= FORMAT_VERSION)) return { error: 'newer' };
-  const all = list();
+  const stored = library.load(), all = stored.items;
   const result = { added: 0, renamed: 0, skipped: 0 };
   for (const raw of data.scenarios) {
     if (!line(obj(raw).name, LIMITS.name)) { result.skipped++; continue; }
@@ -186,11 +146,13 @@ export function importText(source, renamedName = (n) => n) {
     const old = all.find((s) => s.id === next.id);
     if (all.some((s) => same(s, next))) { result.skipped++; continue; }
     if (old) Object.assign(next, { id: newId(), name: line(renamedName(next.name), LIMITS.name) }), result.renamed++;
+    // Agrāk izdzēstu atgriež ar jaunu id, citādi sinhronizācija to izdzēstu vēlreiz.
+    else if (stored.deleted.some((x) => x.id === next.id)) next.id = newId();
     if (all.length >= LIMITS.count) return { error: 'full' };
     all.push(next);
     result.added++;
   }
-  return write(all) ? result : { error: 'storage' };
+  return library.write(stored) ? result : { error: 'storage' };
 }
 
 // Gatavās konfigurācijas: viena no katra programmas vingrinājuma. Tās nevar pārrakstīt, tikai kopēt.

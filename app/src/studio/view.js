@@ -4,6 +4,7 @@ import { getLang, put, t } from '../i18n.js';
 import { h } from '../shell/dom.js';
 import { controlPanel } from './control.js';
 import { scenarioPanel } from './scenarios.js';
+import { settingsPanel, windowOf } from './settings.js';
 import { BASE_TARGETS, MAX_SETS } from '../targets/codes.js';
 import { sheetById } from '../targets/catalog.js';
 import { PER_TARGET, PRINTABLE, clamp, libraryRows, nextNumber, orderPages, orderQuery } from '../targets/order.js';
@@ -34,7 +35,9 @@ function fit() {
 export function studioView({ participant = 0, dialog = false } = {}) {
   const root = h('div', { class: 'studio' });
   const lang = getLang();
-  if (participant) tab = 'control';
+  // No treniņa loga vispirms rāda šī loga iestatījumus.
+  if (participant) tab = windowOf(participant) ? 'settings' : 'control';
+  let scope = 'window';
 
   // Pēc izmaiņas pārzīmē un atgriež fokusu uz to pašu vadīklu.
   const draw = (focus) => {
@@ -100,7 +103,7 @@ export function studioView({ participant = 0, dialog = false } = {}) {
 
     const soon = h('ul', { class: 'studio-soon' }, ...['studio.drills', 'studio.courses', 'studio.events'].map((key) => h('li', {}, tx('span', key), tx('span', 'common.wip', { class: 'wip' }))));
 
-    const tabs = h('div', { class: 'choices studio-tabs', role: 'group', 'aria-label': t('studio.sections') }, ...[['scenarios', 'studio.tabScenarios'], ['targets', 'studio.tabTargets'], ['control', 'studio.tabControl']].map(([name, key]) => {
+    const tabs = h('div', { class: 'choices studio-tabs', role: 'group', 'aria-label': t('studio.sections') }, ...[['scenarios', 'studio.tabScenarios'], ['targets', 'studio.tabTargets'], ['control', 'studio.tabControl'], ['settings', 'studio.tabSettings']].map(([name, key]) => {
       const b = tx('button', key, { type: 'button', 'data-key': `tab-${name}`, 'aria-pressed': String(tab === name), class: tab === name ? 'on' : false });
       b.addEventListener('click', () => { tab = name; draw(`tab-${name}`); });
       return b;
@@ -112,6 +115,12 @@ export function studioView({ participant = 0, dialog = false } = {}) {
     }
     if (tab === 'control') {
       root.replaceChildren(tabs, ...controlPanel({ participant, redraw: draw }));
+      focusKey(focus);
+      return;
+    }
+
+    if (tab === 'settings') {
+      root.replaceChildren(tabs, ...settingsPanel({ participant, scope, dialog, redraw: draw, setScope: (v) => { scope = v; }, toControl: () => { tab = 'control'; draw('tab-control'); } }));
       focusKey(focus);
       return;
     }

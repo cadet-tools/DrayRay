@@ -123,12 +123,17 @@ export class Menu {
     for (const key of ['windowTargets', 'windowCameras', 'windowAround', 'windowView', 'windowZones', 'windowMasks', 'windowMasksOn', 'windowExtra', 'windowPerTarget', 'windowZoom', 'windowLaser']) this.state[key] = [];
   }
 
+  // Vingrinājums ar tā šāvienu skaitu; „savs skaits” ņem scenārijā ierakstīto.
+  setExercise(s) {
+    this.state.exercise = s.exercise;
+    const own = exercise(s.exercise).shots;
+    if (own === null) this.state.shotCount = s.shots; else if (Number.isFinite(own)) this.state.shotCount = own;
+  }
+
   // Studio scenārija izvēles sagatavošanā. Loga iestatījumus atmet tikai tad, ja mainās tas, no kā tie atkarīgi.
   applyScenario(s) {
     const { state } = this;
-    state.exercise = s.exercise;
-    const own = exercise(s.exercise).shots;
-    if (own === null) state.shotCount = s.shots; else if (Number.isFinite(own)) state.shotCount = own;
+    this.setExercise(s);
     state.distance = s.distance;
     if (state.shooterCount !== s.positions) { this.setPositions(s.positions); this.forgetWindows(); }
     if (state.detectionMode !== s.detection) { state.detectionMode = s.detection; state.windowModes = []; }
