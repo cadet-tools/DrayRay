@@ -7,7 +7,7 @@ Jāņa prasība (28.12.2026.): viens projekta vadības centrs Jānim un aģentie
 - **Datu avots ir tikai `data.json`.** Lapa to lasa no GitHub zara `claude/project-thread-v2vjrk`, tāpēc datu atjaunošanai nevajag ne PR, ne izvietošanu: pietiek ar push uz šo zaru (kešs līdz 5 min). Repozitorijs ir publisks: neko privātu tur neraksta.
 - Lapa neko neizvieto un nemaina statusus; pārlūka kodā nav un nedrīkst būt GitHub atslēgu.
 - **Aprobācija lapā:** rezultātu, komentāru, attēlus un lēmumu saglabā paneļa serveris (`control/aprobacija.mjs`, aiz piekļuves frāzes) repozitorijā `APROBACIJA_REPO` mapē `aprobacija/`. Vajag GitHub secret `APROBACIJA_GITHUB_TOKEN` (tikai šim repozitorijam, Contents: read and write). Bez tā lapā rakstīts, ka atzīmēšana nav pieslēgta. Pārbaude: `node control/test.mjs`. Kad Jānis raksta „aprobācija pabeigta”, aģents nolasa `aprobacija/<versija>.json` un attēlus un atjauno `data.json`.
-- Kas raksta: pavediens „Izveidot izstrādes progresa un plāna lapu”. Citi aģenti par katru notikumu nosūta tam īsu ziņu: ko, kurš posms un versija, statuss, zars, PR.
+- Kas raksta: pats darba darītājs, jebkurš konts vai aģents, tajā pašā darbā (30.12.2026.; agrāk to darīja viens pavediens).
 
 ## Aprobācijas uzskaite
 
@@ -18,7 +18,7 @@ Obligāti katrai jaunai testa versijai (Jāņa prasība 28.12.2026., precizēta 
 
 ### Piezīmes no Claude saziņas
 
-Jāņa pastāvīga prasība (29.12.2026.): punktus, ko viņš pasaka projekta sarunā, ieliek panelī ar parakstu „No Claude saziņas”. Dara progresa lapas pavediens; citi pavedieni ziņo tam.
+Jāņa pastāvīga prasība (29.12.2026.): punktus, ko viņš pasaka projekta sarunā, ieliek panelī ar parakstu „No Claude saziņas”. Dara tas, kurš saņēma ziņu.
 
 - `data.json` `notes[]`: `{id: "PZ-204", d: "MM-DD", g: tēma, t: piezīme īsi, st: "done" | "open" | "unknown", e: pierādījums}`. Nākamais brīvais numurs; ierakstus nedzēš un numurus nemaina.
 - `done` tikai tad, ja ir testa vai publiskajā vidē; `e` pasaka kur. Tas nenozīmē, ka Jānis apstiprinājis. `open`: nav testa vidē. `unknown`: nav pierādījuma.

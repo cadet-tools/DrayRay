@@ -12,8 +12,10 @@ Pašreizējais stāvoklis, zari un kurš drīkst ko darīt: **[docs/HANDOFF.md](
 
 **Kas šobrīd notiek ar DRYRAY** (plāns pa posmiem, progress, idejas, gaidāmie lēmumi), mašīnlasāmi: [progress/data.json](https://raw.githubusercontent.com/cadet-tools/DrayRay/claude/project-thread-v2vjrk/progress/data.json). Lasīšanas un atjaunošanas kārtība: [progress/README.md](https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-v2vjrk/progress/README.md). Cilvēkam to rāda testa vides lapa `#/izstrades-progress-un-plans`. Kamēr lapa nav `main`, abi faili ir zarā `claude/project-thread-v2vjrk`.
 
-## Pašreizējā fāze (31.12.2026.): publiski 0.49.3, testa vidē apvienotā versija
+## Pašreizējā fāze (01.01.2027.): publiski 0.49.3, testa vidē 0.82.0
 
+- **Paralēli strādā divi Claude konti** (Jānis 01.01.2027.): Jāņa konts ir galvenais un integrē; tam ir 04. un 10. posms. Outland kontam ir 07. posms (Studio). Pirms darba izlasi [dalījumu, jau izdarīto un kopīgos failus](docs/nodosana/PARALELA_IZSTRADE.md). Programmas kodu testa zarā ieliek tikai integrators; cita konta uzdevumu un failus neaiztiek.
+- 1.0 mērķis: ap 2027. gada janvāra vidu, neizlaižot pārbaudes ([apjoms](docs/nodosana/PLANS_1_0.md)).
 - Codex dizaina audits ir pabeigts; Codex veikto dizainu nesabojā. Pamats: [dizaina dokuments](docs/DRYRAY_DIZAINS.md) un [ekrānu saraksts](docs/DRYRAY_EKRANI.md).
 - Testa vidē ir apvienotais zars (PR 34); jaunas versijas tajā liek secīgi, saskaņojot starp darbiem. Kas kurā zarā: [nodošana](docs/HANDOFF.md).
 - Aprobāciju atzīmē tikai [DRYRAY CONTROL](https://dryray-control.cadet-latvia.workers.dev); kopš 31.12. arī integrētā aprobācijas režīma (K-19) panelī esošajā testa vidē, ar to pašu datu uzskaiti. Jaunas testa vai aprobācijas vides neveido (Jānis 30.12.).

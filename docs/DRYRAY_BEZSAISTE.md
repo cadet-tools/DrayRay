@@ -2,6 +2,8 @@
 
 Izvērtēts 2026-12-22 versijai 0.15.0, papildināts versijai 0.17.0. Tabulas rindas pārbauda `tests/audits/stabilitate.cjs … bezsaiste` ar atslēgtu internetu un imitētu kameru.
 
+> Izvērtējums ir no 0.17.0. Kopš tā: sēriju vēsture ierīcē ir (0.22.0), izglītības sadaļa ir arhīvā. 01.01.2027.: licences apliecība bez interneta uz 30 dienām ir 1.0; par automātisko mērķa atrašanu bez interneta vajag īpašnieka atbildi (CONTROL L36).
+
 ## Īsā atbilde
 
 **Izglītības režīms** bez interneta strādā pilnībā: tas neko neielādē no ārpuses.

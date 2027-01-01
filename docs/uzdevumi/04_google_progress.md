@@ -1,5 +1,11 @@
 # 04. Google konts un progress
 
+**Atbild:** Jāņa Claude konts ([dalījums un sākumpunkts](../nodosana/PARALELA_IZSTRADE.md)). Nesākts: 04-03, 04-04, 04-06.
+
+**Jāņa lēmumi 01.01.2027.:** reģistrācija un autentifikācija tikai ar Google kontu; lietotāja dati glabājas viņa Google Drive; arī izmēģinājumos iegūtie dati saglabājas. Cita veida reģistrācija ir pēc 1.0. Kur glabāt nodarbību datus ar dalībnieku vārdiem, vēl jāatbild (CONTROL L37); līdz tam spēkā „paliek ierīcē”.
+
+**Jau ir kodā, nebūvēt no jauna (0.21.0):** `app/src/account/` (Google poga, sesija, konta lapas; izslēgts, kamēr `GOOGLE_CLIENT_ID` ir tukšs), `app/src/data/model.js` (Drive dokumenta formāts un apvienošana), `app/src/data/profile.js`. Trūkst: klienta ID, atļaujas prasīšana, lasīšana un rakstīšana Drive, stāvokļa rādīšana.
+
 ## Darbi
 1. Pieslēgšanās ar Google; lietotāju identificē ar `sub`, nevis e-pastu. Izstrādē pieslēgšanās nav obligāta.
 2. Sinhronizācija Drive `drive.appdata`; atļauju prasa, ieslēdzot sinhronizāciju.

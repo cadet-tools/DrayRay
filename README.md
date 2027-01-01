@@ -1,6 +1,6 @@
 # DRYRAY
 
-Pārlūkā darbināms lāzera šaušanas treniņu simulators: kamera atrod mērķi un lāzera punktu, programma skaita punktus. Vienlaikus 1–4 dalībnieki.
+Pārlūkā darbināms lāzera šaušanas treniņu simulators: kamera atrod mērķi un lāzera punktu, programma skaita punktus. Vienlaikus 1–4 dalībnieki (testa versijā 1–8).
 
 **[Atvērt DRYRAY](https://dryray.cadet-latvia.workers.dev/)** pārlūkā vai telefonā. Publiskā izstrādes versija strādā ar īstu kameru; treniņam vajag treniņu lāzeru un drukātu mērķi.
 
@@ -8,9 +8,9 @@ Autors: Jānis Eglis. © 2025–2026 Jānis Eglis. Visas tiesības aizsargātas.
 
 **Aktīvā versija: 0.82.0 (jauktie vingrinājumi un balss komandas savā valodā)**, mape [`app/`](app/). Tā balstās uz D3, ko Jānis 2026-12-22 apstiprināja par pamatversiju. Izstrāde notiek tikai šajā mapē; `legacy/` ir nemainīts atsauces materiāls.
 
-**Pārņem darbu (cilvēks vai AI): sāc ar [docs/SAKT_SEIT.md](docs/SAKT_SEIT.md).** Stāvoklis: [docs/HANDOFF.md](docs/HANDOFF.md). Noteikumi aģentiem: [AGENTS.md](AGENTS.md).
+**Pārņem darbu (cilvēks vai AI): sāc ar [docs/SAKT_SEIT.md](docs/SAKT_SEIT.md).** Stāvoklis: [docs/HANDOFF.md](docs/HANDOFF.md). Noteikumi aģentiem: [AGENTS.md](AGENTS.md). Divu kontu darba dalījums: [PARALELA_IZSTRADE](docs/nodosana/PARALELA_IZSTRADE.md).
 
-**Stāvoklis (2026-12-31):** publiskajā vidē ir 0.49.3 (īsta kamera); testa vidē aprobāciju gaida 0.82.0. Kur ir katrs modulis, rāda [plāns](docs/DRYRAY_PLANS.md#zari-un-pr). Lāzera treniņā trāpījumu reģistrācijas kļūdas K1–K6 vēl nav labotas, un **fiziskā simulatora gatavība nav apstiprināta**: testi notiek ar imitētu kameru un pārlūka emulāciju. Viss atliktais ir [neatrisināto jautājumu sarakstā](docs/DRYRAY_NEATRISINATIE.md).
+**Stāvoklis (2027-01-01):** publiskajā vidē ir 0.49.3 (īsta kamera); testa vidē aprobāciju gaida 0.82.0. Kur ir katrs modulis, rāda [plāns](docs/DRYRAY_PLANS.md#zari-un-pr). Lāzera treniņā trāpījumu reģistrācijas kļūdas K1, K2, K3, K5, K6, K17 un K19 vēl nav labotas, un **fiziskā simulatora gatavība nav apstiprināta**: testi notiek ar imitētu kameru un pārlūka emulāciju. Viss atliktais ir [neatrisināto jautājumu sarakstā](docs/DRYRAY_NEATRISINATIE.md).
 
 ![Individuālā sākumlapa](docs/ekranuznemumi/0.20_sakums_individuali.jpg)
 

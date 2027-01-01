@@ -1,4 +1,4 @@
-# DRYRAY CONTROL un progresa uzskaites nodošana (30.12.2026.)
+# DRYRAY CONTROL un progresa uzskaites nodošana (pārskatīts 01.01.2027.)
 
 Šis papildina [HANDOFF.md](HANDOFF.md). Sākumpunkts visam projektam ir `docs/SAKT_SEIT.md` (zarā `claude/project-thread-r9jpnf` un `main`).
 
@@ -12,14 +12,15 @@
 | Kārtība | [progress/README.md](../progress/README.md), [control/README.md](../control/README.md) |
 | Izvietošana | `.github/workflows/control.yml`; neaiztiek testa un publisko vidi |
 | Aprobācijas atzīmes | privātais repozitorijs `cadet-tools/dryray-aprobacija`, `aprobacija/<versija>.json` un attēli; sarunas piezīmēm `aprobacija/piezimes.json`; `0.0.0` ir automātiskās pārbaudes testa dati |
-| GitHub Actions noslēpumi (vērtības nekur neraksta) | `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `TEST_PHRASE`, `APROBACIJA_GITHUB_TOKEN` |
+| GitHub Actions noslēpumi (vērtības nekur neraksta) | `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `TEST_PHRASE`, `APROBACIJA_GITHUB_TOKEN`, `APROBACIJA_PHRASE` |
 
 Datu maiņa: `git pull`, labo `data.json` (`updated` vēlāks par iepriekšējo), `node progress/check.cjs && node progress/test.cjs`, commit ar `[skip ci]`, push.
 
 ## Stāvoklis
 
-- CONTROL 1.6.1 ir izvietots. Testa vidē 0.81.0, publiski 0.49.3.
-- Aprobācijas punkti ir līdz AP-83, piezīmes līdz PZ-223, kļūdas līdz B-06, lēmumi līdz L19, darbi līdz W18.
+- CONTROL 1.6.1 ir izvietots (31.12. plkst. 02:44). Testa vidē 0.82.0, publiski 0.49.3.
+- 01.01.2027.: aprobācijas punkti līdz AP-159, piezīmes līdz PZ-265, kļūdas līdz B-14, lēmumi līdz L39, darbi līdz W31. Jaunu numuru ņem tikai pēc `git fetch`.
+- Datus raksta abi Claude konti ([kārtība](nodosana/PARALELA_IZSTRADE.md#8-viena-dokumentācija-un-viens-control)).
 - Nesaglabātu izmaiņu šim darbam nav.
 
 ## Īpašnieka lēmumi par paneli
@@ -41,7 +42,7 @@ Datu maiņa: `git pull`, labo `data.json` (`updated` vēlāks par iepriekšējo)
 
 - Panelis uz īsta telefona.
 - Codex piekļuve privātajam aprobāciju repozitorijam.
-- Privātais repozitorijs izlasīts 30.12.: `main` ir tikai automātiskās pārbaudes dati `0.0.0`, Jāņa atzīmju nav.
+- Privātais repozitorijs izlasīts 01.01.2027.: `aprobacija/` ir 0.0.0 (automātiskā pārbaude), 0.74.0, 0.77.0 un 0.81.0; 0.82.0 faila vēl nav. Vienīgais īpašnieka vērtējums ir AP-76 „nedarbojas” (0.74.0), izlabots 0.74.1.
 
 ## Nākamais solis
 

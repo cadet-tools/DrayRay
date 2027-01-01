@@ -26,7 +26,7 @@ Saprasts: Studio pats saliek jauktu vingrinājumu no esošajiem vingrinājumiem 
 
 ## Stāvoklis (31.12.2026., 0.82.0)
 
-Uzbūvēts zarā un pārbaudīts tikai ar imitētu kameru. Nav testa vidē, nav publicēts, īpašnieks nav pārbaudījis.
+Testa vidē kopš 31.12. 17:02, pārbaudīts tikai ar imitētu kameru. Nav publicēts, īpašnieks nav pārbaudījis. Turpina Outland konts ([dalījums](../nodosana/PARALELA_IZSTRADE.md)).
 
 - [x] Daļu vērtēšana `drills/mix.js`, norise `drills/run.js`, ekrāns `drills/mixView.js`
 - [x] Lapa katram logam: `session.setup.windowSheets`, `targets/fits.js` `wantedFor`; otrādi noliktas lapas samaina `sheetWatch.js`
@@ -34,11 +34,11 @@ Uzbūvēts zarā un pārbaudīts tikai ar imitētu kameru. Nav testa vidē, nav 
 - [x] Rezultāts un vēsture pa daļām; līkne tikai tā paša sastāva mēģinājumiem (`scenarioId`, `scenarioRev`)
 - [x] Pārbaudes: `drilli-logika.mjs` (jauktais), `drilli.cjs` grupas `jauktais`, `jauktaisKartas`; redaktora izmēri 1366, 768, 390, 320 abās valodās
 - [ ] Ekrānus vēl nav apskatījis cilvēks vai aģents: attēlu atvēršana šajā sesijā bija bloķēta, pārbaudīti tikai izmēri un pārklāšanās. Pirms izvietošanas jāapskata (`tests/audits/shots/jauktais-*.png`)
-- [ ] Pilnais komplekts pēc apvienošanas ar pārējiem darbiem
-- [ ] Īpašnieka „jā” testa videi, tad AP soļi CONTROL
+- [x] Pilnais komplekts pēc apvienošanas: 181 no 181 lokāli uz `aae8e22`, pēc tam skartās grupas
+- [x] Īpašnieka „jā” testa videi; solis AP-158 CONTROL
 - [ ] Vadītāja nodarbība: katram papildu mērķim sava lapa vienā logā (nav sākts)
 
-Nākamais solis: ieliet kopīgajā nākamajā versijā (13 posmu pavediens).
+Nākamais solis: īpašnieka pārbaude (AP-158), tad vadītāja nodarbība.
 
 ## Aprobācijas solis
 

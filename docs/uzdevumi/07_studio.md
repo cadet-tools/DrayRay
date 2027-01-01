@@ -2,7 +2,27 @@
 
 Adrese `#/studio`. Abās vidēs.
 
-## Uzbūvēts (0.60.0, zarā, nav testa vidē)
+## Stāvoklis 01.01.2027. (0.82.0, pārbaudīts kodā; noteicošais, zemāk ir vēsture)
+
+**Atbild:** Outland Claude konts ([dalījums, sākumpunkts un kopīgie faili](../nodosana/PARALELA_IZSTRADE.md)). Viss uzbūvētais ir testa vidē, gaida īpašnieka aprobāciju; publiski Studio nav.
+
+| Punkts | Stāvoklis | Kas atlicis |
+|---|---|---|
+| ST01 | daļēji | iestatījumu profili, aprīkojuma pārskats |
+| ST02 | daļēji | režīma konteksts; loga skatā ir tikai vadības lapas; augšējās joslas poga paslēpta ekrānā līdz 1340 px |
+| ST03, ST05, ST06, ST07, ST12 | uzbūvēts | aprobācija |
+| ST04 | uzbūvēts | jauktie vingrinājumi vadītāja nodarbībā |
+| ST08 | daļēji | redzami iestatījumu līmeņi, pārējie loga iestatījumi |
+| ST09 | uzbūvēts | druka uz papīra; kodu komplekti 13.–48. (07-07); uzraksts par zonu punktiem novecojis (07-08) |
+| ST10 | nav | poga „Atvērt sagatavošanā” ir izslēgta ar žetonu „Izstrādē”; gaida CONTROL L39 |
+| ST11 | daļēji | `scenarioId` un `scenarioRev` aizpilda tikai jauktie vingrinājumi |
+| ST13 | vietējā glabāšana ir | Drive pēc 04-04; vajag dzēšanas atzīmes |
+| ST14 | daļēji | planšete, skaidrojumi scenārijiem |
+| ST16 | daļēji | kritēriji 6, 7, 11, 13, 14 |
+| [Jauktie vingrinājumi](15_jauktie_vingrinajumi.md) | individuāli uzbūvēts | vadītāja nodarbība |
+| Sākotnējais uzdevums | daļēji | savs „šaut / nešaut” treniņš, izmēģināšana bez saglabāšanas; trases un pasākumi pēc 06-03 |
+
+## Uzbūvēts (0.60.0; testa vidē kopš 0.61.0)
 
 Mērķu sagatavošana drukai: mērķis, daudzums (līdz 12 katram), sākuma numurs, visa bibliotēka ar izvēlētu daudzumu, līdz 48 stūru kodu komplektiem (`app/src/targets/codes.js`, vienīgais saraksts drukai un uztveršanai). Vadības lapu nepiedāvā, kamēr tā programmā nedarbojas. Kameras atpazīst 1.–4. komplektu; zonu punktus vēl neskaita.
 
@@ -51,7 +71,7 @@ Jāņa uzdevums. Tas papildina iepriekš rakstīto, neko neaizstāj: esošās pr
 
 Treniņu „šaut / nešaut” veidotājs un trases no sākotnējā uzdevuma ir atsevišķs solis pēc 1.–3.: scenārijs atsaucas uz esošiem vingrinājumiem un jaunu izpildes dzinēju neveido.
 
-## 1. solis: uzbūvēts (zarā, nav testa vidē)
+## 1. solis: uzbūvēts (testa vidē kopš 0.71.0)
 
 `app/src/scenarios/store.js` (modelis, saglabāšana, imports un eksports, savietojamība), `app/src/studio/scenarios.js` (bibliotēka, redaktors, priekšskatījums). Formāts `dryray-scenario` v1; `id` un `rev` (pieaug, mainoties saturam) ir rezultātu sasaistei (`scenarioId`, `scenarioRev`, ST11).
 
@@ -73,7 +93,7 @@ Studio kods ir apvienotajā zarā `claude/project-thread-r9jpnf` (0.74.0, testa 
 **Izdarīts:** mērķu sagatavošana un druka (0.60.0), vadības lapas (0.69.0), scenāriju 1. solis (bibliotēka, priekšskatījums, saglabāšana, imports un eksports) un 8 pozīciju limits (testa vidē no 0.71.0). Iepriekš rakstītais „nav testa vidē” pie 1. soļa vairs nav spēkā.
 
 **Zināmas nepilnības (nav labotas):**
-- ~~Scenāriju savietojamība ir novecojusi~~ **Labots 31.12. (0.75.0, zarā `claude/project-thread-wquo68`, nav testa vidē):** gatavie vingrinājumi un dueļi der abiem režīmiem, duelim nodarbībā vajag divas pozīcijas, trūkstošo mērķu skaits redzams (`sheetsNeeded`). Kopijas, kas agrāk saglabātas kā individuālas, paliek tādas; režīmu maina redaktorā. **Nākamais Studio solis:** ST10, scenārija atvēršana sagatavošanā.
+- ~~Scenāriju savietojamība ir novecojusi~~ **Labots 31.12. (0.75.0, testa vidē kopš 0.77.0):** gatavie vingrinājumi un dueļi der abiem režīmiem, duelim nodarbībā vajag divas pozīcijas, trūkstošo mērķu skaits redzams (`sheetsNeeded`). Kopijas, kas agrāk saglabātas kā individuālas, paliek tādas; režīmu maina redaktorā. **Nākamais Studio solis:** ST10, scenārija atvēršana sagatavošanā.
 - Augšējās joslas Studio poga ekrānā ≤1340 px ir paslēpta (citādi josla pārlūza). Jāņa prasība, ka Studio atverams no augšējā paneļa, tur nav izpildīta; vajag kompaktu vietu.
 - Studio nerāda un nemaina pārējos loga iestatījumus (zonas, lāzers u. c.), lai gan Jānis 29.12. minēja, ka tur visu var salabot.
 

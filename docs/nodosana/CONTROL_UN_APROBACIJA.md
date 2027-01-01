@@ -6,18 +6,18 @@ Pārbaudīts 30.12.2026., lasot kodu (`progress/page.js`, `control/aprobacija.mj
 
 Viens aprēķins `progress/soli.js` CONTROL panelim (no 1.6.0), testa vides panelim un pārbaudēm (`progress/test.cjs`).
 
-| Jēdziens | Definīcija | Tagad |
+| Jēdziens | Definīcija | 01.01.2027. |
 |---|---|---|
-| Aprobējama prasība | unikāls `phases[].items[]`, nav atlikts vai atcelts un aprobācija uz to attiecas (`na` nesatur `ok`) | 119 |
+| Aprobējama prasība | unikāls `phases[].items[]`, nav atlikts vai atcelts un aprobācija uz to attiecas (`na` nesatur `ok`) | 131 |
 | Apstiprināta prasība | ir īpašnieka apstiprinājums (`facts.ok` vai arhīvs) vai apstiprināti visi tās soļi; ja kāds solis neizdodas, neskaita | 9 |
-| Aprobācijas solis | unikāls `AP-nn` no `steps[]`; skaitās vienreiz neatkarīgi no versiju skaita | 134 (0.77.0) |
+| Aprobācijas solis | unikāls `AP-nn` no `steps[]`; skaitās vienreiz neatkarīgi no versiju skaita | 152 (0.82.0) |
 | Apstiprināts solis | pēdējais īpašnieka rezultāts ir „darbojas” un jaunāka versija to nav likusi atkārtot | 4 (visi agrākās versijās, 0 šajā versijā) |
-| Jāpārbauda atkārtoti | agrāk bija rezultāts, un jaunākas versijas sarakstā solis ir atkal | 0 |
+| Jāpārbauda atkārtoti | agrāk bija rezultāts, un jaunākas versijas sarakstā solis ir atkal | rāda CONTROL |
 | Bloķēts, atlikts | `wait` vai īpašnieka rezultāts | 6 bloķēti (gaida 11. posmu) |
 | Neattiecas | procentu apjomā neskaita | 0 aktīvu; AP-69–AP-75 ir vēsturiski |
 | Vēsturisks ieraksts | viens rezultāts vienā versijā; procentus neietekmē | 5 |
-| Tehniski pārbaudīts | programma konstatēja kritēriju; atsevišķs skaits, nekad nav apstiprinājums | 0 |
-| Defekts | `bugs[]` un `aprobacija/defekti.json`; novērsts ≠ slēgts: slēdz tikai īpašnieka apstiprināti soļi | 27: 8 atvērti, 19 novērsti un gaida pārbaudi |
+| Tehniski pārbaudīts | programma konstatēja kritēriju; atsevišķs skaits, nekad nav apstiprinājums | rāda CONTROL |
+| Defekts | `bugs[]` un `aprobacija/defekti.json`; novērsts ≠ slēgts: slēdz tikai īpašnieka apstiprināti soļi | 36: 10 atvērti, 26 novērsti un gaida pārbaudi |
 
 Procenti = apstiprinātie / (visi − neattiecināmie). Kopš audita: 106 → 126 aktīvi soļi: atņemti 7 vēsturiskie, pielikti 27 (AP-107–AP-133) uzbūvētām prasībām bez soļa. Pārbaudes rindu ir vairāk nekā soļu, jo 9 ID ir vairākās versijās; neviena rinda nav dzēsta.
 
@@ -38,7 +38,7 @@ Procenti = apstiprinātie / (visi − neattiecināmie). Kopš audita: 106 → 12
 
 ## Stāvoklis pirms aprobācijas režīma
 
-Zemāk ir 30.12. pārņemšanas pārbaudes ieraksts (P07–P11); skaitļi augšā ir jaunāki.
+Zemāk ir 30.12. pārņemšanas pārbaudes ieraksts (P07–P11), vēsture. Jaunākie skaitļi vienmēr ir CONTROL; augšējā tabulā ir 01.01.2027. stāvoklis.
 
 ## Kas darbojas un kā trūkst (P07)
 

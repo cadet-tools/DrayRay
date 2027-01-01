@@ -1,23 +1,31 @@
-# Zaru karte (31.12.2026., pēc konsolidācijas)
+# Zaru karte (01.01.2027.)
 
-GitHub `cadet-tools/DrayRay` ir **61 zars** (57 pirmajā auditā, `…2y0p9r`, `…fyarxz`, `…q7vp8g` un `…wquo68`), tagu nav. **Visa gatavā funkcionalitāte ir vienā versijā `…r9jpnf`; [rezultāts](#konsolidācija-k-20-rezultāts-31122026)**. `…` nozīmē `claude/project-thread-`. Tabula ir momentuzņēmums; pirms rīkojies, pārbaudi ar `git fetch --all`.
+GitHub `cadet-tools/DrayRay` ir **69 zari** (61 līdz 31.12. rītam, septiņi 31.12. labojumu zari un `…7r5tql`), tagu nav. **Visa gatavā funkcionalitāte ir vienā versijā `…r9jpnf`; [rezultāts](#konsolidācija-k-20-rezultāts-31122026)**. `…` nozīmē `claude/project-thread-`. Tabula ir momentuzņēmums; pirms rīkojies, pārbaudi ar `git fetch --all`.
 
 - „Commit ir zara vēsturē” **nepierāda**, ka iespēja pašreizējā versijā darbojas; to rāda [aprobācijas plāns](APROBACIJAS_PLANS.md) un testi.
 - Zarus nedzēš un neapvieno skaita mazināšanai.
-- PR 31 ir apvienots (28.12.). Atvērtie PR: [zemāk](#atvērtie-pr-pārskatīti-3012-a18).
-- **Pēc veida:** 6 aktīvi, 0 gaida integrāciju, 1 nepabeigts, 41 jau integrēts, 2 vēsturiski vai aizstāti, 11 atjaunošanas punkti. To pašu dalījumu, integrācijas secību un šķēršļus rāda CONTROL „Paralēlie darbi” (`branches[]`, `integration`).
+- PR 31 ir apvienots (28.12.). Atvērtie PR: [zemāk](#atvērtie-pr-pārskatīti-01012027).
+- **Pēc veida:** 4 aktīvi, 0 gaida integrāciju, 1 nepabeigts, 51 jau integrēts, 2 vēsturiski vai aizstāti, 11 atjaunošanas punkti. To pašu dalījumu, integrācijas secību un šķēršļus rāda CONTROL „Paralēlie darbi” (`branches[]`, `integration`).
 - **Unikāls darbs ārpus testa zara:** `…mwjxn4-03f` (bezsaiste); atcelti vai aizstāti: `…mwjxn4-041`, `codex/v0461-testi`. `…mwjxn4-030` un `…03e` ir gan `main`, gan testa zara vēsturē (iepriekš kļūdaini rakstīts, ka nav: pārbaude bija nepilnā klonā).
 - **Pirms skaiti commit vai meklē „vēsturē”, izpildi `git fetch --unshallow`.** Mākoņa sesijas klons var būt nepilns, un tad atbildes ir nepareizas.
 - Iepriekšējā auditā (57 zari: 45 testa zara vēsturē, 2 identiski, 1 jaunāks, 9 atšķirīgi) skaitļi kopš tā mainījušies ar nodošanas commit.
 
 | Zars | Pēdējais commit | Uzdevums | PR | Vēsturē | Stāvoklis un kāpēc saglabāt |
 |---|---|---|---|---|---|
-| `…wquo68` | `git log -1` 12-31 | 13 posmu plāna turpināšana paralēli aprobācijai: 0.75.0 progresa līkne (04-05), 0.76.0 izaicinājums un pamatkurss (08-01, 08-02), 0.77.0 PDF pārskats (09-03) | – | testa zarā | **aktīvs**; viss līdz 0.77.0 atgriezts `r9jpnf`; tālāk no `r9jpnf` `d21933f`: 0.80.0 balss komandas (K-10), gaida atļauju |
-| `…q7vp8g` | `git log -1` 12-30 | aprobācijas paneļa pārbaude tiešsaistē | – | nē | **aktīvs**; līdz šim tikai dokumenti, tie ir `bpo023` |
+| `…7r5tql` | `git log -1` 01-01 | dokumentācija diviem Claude kontiem (CONTROL W31) | – | tas pats, kas `r9jpnf` | tikai dokumenti |
+| `…y45ebm` | `f574e1b` 12-31 | pilns rezultāts pēc katra vingrinājuma (B-10) | – | testa zarā | kods iekļauts testa zarā (0.81.0) |
+| `…phb69s` | `fdfb006` 12-31 | katram vingrinājumam savs mērķis un lapas kods (B-12) | – | testa zarā | kods iekļauts testa zarā (0.81.0, 0.82.0) |
+| `…zsey8e` | `0d23329` 12-31 | kameras un mērķa brīdinājumu kartītes | – | nē (1 commit) | kods iekļauts testa zarā (0.81.0, 0.82.0); ārpusē tikai nodošanas piezīme |
+| `…tdnnrq` | `5b441fa` 12-31 | pazudis mērķis un mērķa maiņa | – | testa zarā | kods iekļauts testa zarā (0.82.0) |
+| `…umzq6v` | `a0abbf8` 12-31 | vadības lapa un divi trāpījumi pogai (B-11, B-13) | – | testa zarā | kods iekļauts testa zarā (0.81.0, 0.82.0) |
+| `…avn2w8` | `adeff2e` 12-31 | balss apmācība un sava balss | – | testa zarā | kods iekļauts testa zarā (0.82.0) |
+| `…heaw0a` | `705cd1a` 12-31 | jauktie vingrinājumi Studio | – | testa zarā | kods iekļauts testa zarā (0.82.0) |
+| `…wquo68` | `02782fb` 12-31 | 13 posmu plāna turpināšana paralēli aprobācijai: 0.75.0 progresa līkne (04-05), 0.76.0 izaicinājums un pamatkurss (08-01, 08-02), 0.77.0 PDF pārskats (09-03) | – | testa zarā | viss līdz 0.82.0 atgriezts `r9jpnf`; jaunu darbu te nesāk |
+| `…q7vp8g` | `git log -1` 12-30 | aprobācijas paneļa pārbaude tiešsaistē | – | nē | tikai dokumenti, tie ir `r9jpnf` |
 | `…fyarxz` | `3a976c2` 12-30 | integrētais aprobācijas režīms P16–P25 | 34 | testa zarā | kods iekļauts testa zarā un izvietots testa vidē (K-19) |
 | `…2y0p9r` | darba zars; `git log -1` | P14 pārbaude un audits A01–A09 | – | testa zarā | darba zars; saturs iekļauts `bpo023` |
 | `…bpo023` | `git log -1` 12-30 | pārņemšanas dokumentācija (P01–P15) | – | testa zarā | `r9jpnf` dokumentu kopija; atjauno tikai ar fast-forward |
-| `…r9jpnf` | `git log -1` 12-31 (programma `ca97540`) | apvienotā testa versija | 34 atvērts (melnraksts) | testa zarā | **aktīvs**: jaunākais programmas kods (0.81.0) un spēkā esošie dokumenti; no tā sāk katru jaunu darbu; push to pārraksta |
+| `…r9jpnf` | `git log -1` 01-01 (programma `23d1d23`) | apvienotā testa versija | 34 atvērts (melnraksts) | testa zarā | **aktīvs**: jaunākais programmas kods (0.82.0) un spēkā esošie dokumenti; no tā sāk katru jaunu darbu; push to pārraksta |
 | `…b66q7r-taktiskie` | `a549e22` 12-30 | vingrinājumi, dueļi, mērķu bibliotēka | – | nē (1 commit) | kods iekļauts testa zarā; tikai nodošanas piezīme virs tā |
 | `…pm6k14` | `4253f9b` 12-30 | Studio | – | nē (1 commit) | kods iekļauts testa zarā; tikai nodošanas piezīme |
 | `…v2vjrk` | `git log -1` 12-30 | DRYRAY CONTROL un progresa dati | – | nē | **aktīvs**: vienīgā CONTROL koda un `data.json` vieta; neapvienots, nedzēst |
@@ -74,13 +82,13 @@ GitHub `cadet-tools/DrayRay` ir **61 zars** (57 pirmajā auditā, `…2y0p9r`, `
 | `atjaunosana-v0.13.0` | `8679b2c` 12-22 | **atjaunošanas punkts**: pirms saskarnes maiņas | – | main | nedzēst |
 | `audits-sakumstavoklis-2026-12-22` | `06afeb9` 12-22 | **atjaunošanas punkts**: neskarta sākotnējā versija D3 | – | main | nedzēst |
 
-## Atvērtie PR (pārskatīti 30.12., A18)
+## Atvērtie PR (pārskatīti 01.01.2027.)
 
 | PR | Zars → mērķis | Faktiskais saturs | Rīcība |
 |---|---|---|---|
 | [28](https://github.com/cadet-tools/DrayRay/pull/28) | `my8vgu` → `main`, konflikti | viss zars ir testa zara vēsturē | neapvienot |
 | [29](https://github.com/cadet-tools/DrayRay/pull/29) | `b66q7r` → `main`, konflikti | viss zars ir testa zara vēsturē; vēlāk pārveidots jaunajā dizainā | neapvienot |
-| [34](https://github.com/cadet-tools/DrayRay/pull/34) | `r9jpnf` → `main`, bez konfliktiem, melnraksts | vienotā testa versija; 0.81.0; nosaukums un apraksts atjaunots 31.12. | aktuāls; apvieno tikai pēc aprobācijas un Jāņa vārda |
+| [34](https://github.com/cadet-tools/DrayRay/pull/34) | `r9jpnf` → `main`, bez konfliktiem, melnraksts | vienotā testa versija 0.82.0 | aktuāls; apvieno tikai pēc aprobācijas un Jāņa vārda |
 | [40](https://github.com/cadet-tools/DrayRay/pull/40) | `km70vw` → `7yngji`, bez konfliktiem | kods ir testa zarā; atšķiras tikai dokumenti, un tie ir `bpo023` | neapvienot |
 
 28, 29 un 40 paliek atvērti, līdz Jānis izlemj tos aizvērt; aizvēršana neko nedzēstu.
@@ -109,6 +117,10 @@ GitHub `cadet-tools/DrayRay` ir **61 zars** (57 pirmajā auditā, `…2y0p9r`, `
 
 **Kārtība turpmāk** (Jānis 31.12.): katru jaunu darbu sāk no `r9jpnf` jaunākā stāvokļa un pabeigtu uzreiz atgriež `r9jpnf` (izvietošana ar Jāņa piekrišanu). Bez vajadzības jaunu zaru neveido. Secību un šķēršļus uztur CONTROL `integration`.
 
+## 0.82.0 integrācija (31.12.2026.)
+
+`…wquo68` apvienoja `…tdnnrq`, `…zsey8e` (0.81.1), `…umzq6v`, `…avn2w8`, `…heaw0a` un atgriezts `…r9jpnf` kā `23d1d23`. Pārbaudes: [HANDOFF](../HANDOFF.md#pārbaužu-stāvoklis).
+
 ## 0.81.0 integrācija (31.12.2026.)
 
 `…wquo68` apvienoja `…y45ebm` (B-10), `…phb69s` (B-12), `…umzq6v` (B-11, rokturi) un `…zsey8e` (brīdinājumu kartītes) un atgriezts `…r9jpnf` kā `ca97540`; 167 no 167 grupām ar imitētu kameru. `…zsey8e` turpinās ar 0.81.1. Zari nav dzēsti.
@@ -129,6 +141,6 @@ Tas ir pārbaudīts ar imitētu kameru, ne ar īstu aprīkojumu.
 
 | Zars | Pēdējais commit | Saturs |
 |---|---|---|
-| `main` | `b22b706` 12-29 | CONTROL atzīmes; pagaidām tikai automātiskās pārbaudes `0.0.0` dati |
+| `main` | `git log -1` | CONTROL atzīmes (`552eca4` 31.12.): 0.0.0, 0.74.0, 0.77.0, 0.81.0; 0.82.0 vēl nav |
 | `…bpo023` | `999745b` 12-30 | `main` + `claude-nodosana-2026-12-30/` (nodošanas arhīvs) |
 | `…2y0p9r` | `6d07ee3` 12-30 | `bpo023` + `aprobacija/agrakie-apstiprinajumi.json` (A04) |

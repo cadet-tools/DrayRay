@@ -18,7 +18,7 @@ Punkta ID ir `APR-` + prasības ID. Komentārs, pierādījumi un datums tukši, 
 | APR-00-06 | Produkta platforma (0.18.0) | Pārņemšana un pamats | 0.18.0 | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | – | – |
 | APR-00-07 | Spoguļošana: kameras attēls apgriezts pa kreisi un pa labi | Pārņemšana un pamats | 0.55.1 | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | – | – |
 | APR-01-01 | Uztveršanas dzinējs atdalīts, uzvedība nemainīta (0.19.0) | Dzinēja atdalīšana | 0.19.0 | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | – | – |
-| APR-02-01 | Jaunā saskarne, DRYRAY nosaukums, drošības animācijas (0.20.0–0.20.1) | Lietotāja ceļš, DRYRAY nosaukums, drošība | 0.20.0 | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | – | – |
+| APR-02-01 | Jaunā saskarne, DRYRAY nosaukums, drošības animācijas (0.20.0–0.20.1) | Lietotāja ceļš, DRYRAY nosaukums, drošība | 0.20.0 | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | B-14 | – |
 | APR-02-02 | Kameras skats treniņā, izvēle «Kamera / Grafiskais», BOOT, telefona labojumi (0.21.1–0.21.3) | Lietotāja ceļš, DRYRAY nosaukums, drošība | 0.21.1 | iPhone un Android + dators | jā | Nav pārbaudīts | – | – | – |
 | APR-02-03 | Jauna kājene, informācija par rīku, privātuma politika | Lietotāja ceļš, DRYRAY nosaukums, drošība | – | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | – | – |
 | APR-02-04 | Codex dizaina audits un sakārtošana (0.46.x) | Lietotāja ceļš, DRYRAY nosaukums, drošība | 0.46.0 | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | B-03 | – |
@@ -116,7 +116,11 @@ Punkta ID ir `APR-` + prasības ID. Komentārs, pierādījumi un datums tukši, 
 | APR-09-02 | Nodarbība ar visiem uzdevumu veidiem, dueļiem un trasēm | Vadītāja vide | vēl nav uzbūvēts | dators un telefons, Chrome un Safari | – | Nav pārbaudīts | – | – | – |
 | APR-09-03 | Rezultātu tabula PDF un CSV | Vadītāja vide | 0.77.0 | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | – | – |
 | APR-09-04 | Dalībnieka QR uz savu pārskatu ar «Saglabāt sev» | Vadītāja vide | vēl nav uzbūvēts | dators un telefons, Chrome un Safari | – | Nav pārbaudīts | – | – | – |
-| APR-10-01 | Licenču serveris, izmēģinājumi, organizāciju vietas, kodi | Licences un maksa | vēl nav uzbūvēts | dators un telefons, Chrome un Safari | – | Nav pārbaudīts | – | – | – |
+| APR-10-01 | Licenču serveris: divi izmēģinājumi kontam, licenču kodi, pārbaude serverī; izmēģinājumu dati saglabājas | Licences un maksa | vēl nav uzbūvēts | dators un telefons, Chrome un Safari | – | Nav pārbaudīts | – | – | – |
+| APR-10-03 | Īpašnieka panelis: licenču kodi, atlaides un bezmaksas licences; licences izsniedz manuāli | Licences un maksa | vēl nav uzbūvēts | dators un telefons, Chrome un Safari | – | Nav pārbaudīts | – | – | – |
+| APR-10-04 | Licences apliecība darbam bez interneta uz 30 dienām | Licences un maksa | vēl nav uzbūvēts | dators un telefons, Chrome un Safari | – | Nav pārbaudīts | – | – | – |
+| APR-10-05 | Programmas tekstos un noteikumos divi izmēģinājumi, nevis trīs (LV un EN) | Licences un maksa | vēl nav uzbūvēts | dators un telefons, Chrome un Safari | – | Nav pārbaudīts | – | – | – |
+| APR-10-06 | Organizāciju vietas: viena licence vairākiem vadītājiem | Licences un maksa | vēl nav uzbūvēts | dators un telefons, Chrome un Safari | – | Nav pārbaudīts | – | – | – |
 | APR-11-01 | Praktiskā sistēmas un drošības pārbaude ar īstu aprīkojumu | Testēšana ar īstu aprīkojumu un dzinēja kļūdas | vēl nav uzbūvēts | dators, web kamera (Logi C270), sarkans lāzers | – | Nav pārbaudīts | – | K19 | – |
 | APR-11-02 | K4: auto kalibrācijas fona vērtība izlabota, jāpārbauda ar aprīkojumu | Testēšana ar īstu aprīkojumu un dzinēja kļūdas | 0.21.4 | dators, web kamera (Logi C270), sarkans lāzers | jā | Nav pārbaudīts | – | K4 | – |
 | APR-11-03 | K1: nekustīgs gaišs laukums bloķē trāpījumus | Testēšana ar īstu aprīkojumu un dzinēja kļūdas | vēl nav uzbūvēts | dators, web kamera (Logi C270), sarkans lāzers | – | Nav pārbaudīts | – | K1 | – |
@@ -127,7 +131,6 @@ Punkta ID ir `APR-` + prasības ID. Komentārs, pierādījumi un datums tukši, 
 | APR-11-08 | K17: lāzers pauzes laikā tiek iemācīts kā troksnis | Testēšana ar īstu aprīkojumu un dzinēja kļūdas | vēl nav uzbūvēts | dators, web kamera (Logi C270), sarkans lāzers | – | Nav pārbaudīts | – | K17 | – |
 | APR-12-01 | Privāts repozitorijs un domēns dryray.lv (pieejamība jāpārbauda) | Publicēšana un pārdošana | vēl nav uzbūvēts | dators un telefons, Chrome un Safari | – | Nav pārbaudīts | – | – | – |
 | APR-12-03 | Sākumlapa, privātuma politika, pārdošanas noteikumi | Publicēšana un pārdošana | vēl nav uzbūvēts | dators un telefons, Chrome un Safari | – | Nav pārbaudīts | – | – | – |
-| APR-13-01 | Arduino mērķis caur USB, skice un shēma | Sensoru mērķi | vēl nav uzbūvēts | dators un telefons, Chrome un Safari | – | Nav pārbaudīts | – | – | – |
 | APR-K-01 | Īsi «?» skaidrojumi pie izvēlēm visā rīkā (kā Dropbox) | Caurviju prasības | 0.58.0 | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | – | – |
 | APR-K-03 | Šī progresa un plāna lapa, atjaunota ar katru ideju | Caurviju prasības | – | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | – | – |
 | APR-K-10 | Balss komandas: tu saki „Uguni!” vai „Stop!”, un programma izpilda; pie pogām programma tās pati izsauc | Caurviju prasības | 0.81.0 | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | – | – |
@@ -358,3 +361,4 @@ Defekts nav slēgts tikai tāpēc, ka labots: vajag atkārtotu pārbaudi un Jā�
 | B-12 | Vingrinājums pieņem jebkuru mērķa lapu; „Atmiņa” uz mērķa neko neiekrāso | 0.77.0 | 0.81.0 | tehniski novērsts, gaida atkārtotu pārbaudi | 05-04, 05-05, 05-06 | AP-143, AP-144 | ca97540 | – |
 | B-11 | Vadības lapas pogas slikti uztver lāzeru | 0.77.0 | 0.81.0 | tehniski novērsts, gaida atkārtotu pārbaudi | 06-19 | AP-54, AP-145 | e0be42d, 1a4fe21 | – |
 | K19 | Viltus trāpījumu filtrs nesalīdzina ar stūra koda vietu | 0.81.0 | – | atvērts | 11-01 | – | – | aprobācijas solis, labojums (plānots 11. posmā) |
+| B-14 | Kamēr lapa ielādējas, redzams nepareizs teksts par START_WINDOWS.bat | 0.82.0 | – | atvērts | 02-01 | – | – | aprobācijas solis, labojums |

@@ -9,7 +9,7 @@
 | Pamats | Dators, web kamera, sarkanais lāzers, drukāti mērķi |
 | Ieteicams | Speciāla kamera (global shutter) un IR lāzers |
 | Trasei | Telefoni kā papildu stacijas ar sarkano lāzeru |
-| Vēlāk | Arduino un citi sensoru mērķi |
+| Pēc 1.0 (Jāņa lēmums 01.01.2027.) | Arduino un citi sensoru mērķi |
 
 Sākumā pārdod programmu; aprīkojumu izvērtēs vēlāk.
 
@@ -56,7 +56,7 @@ Vēl: **DRYRAY Studio** (savi treniņi, trases un pasākumi, arī ar draugiem), 
 
 ### Vadītāja
 
-Vienlaicīgās pozīcijas: 1–8 (Jāņa lēmums 29.12.2026.; programmā vēl līdz 4).
+Vienlaicīgās pozīcijas: 1–8 (Jāņa lēmums 29.12.2026.; testa vidē kopš 0.71.0).
 
 Viss tas pats grupai, un: dalībnieki un grupas, nodarbības, trases, rezultātu tabula, PDF un CSV. Dalībniekam kontu neprasa. Pēc nodarbības viņš noskenē savu QR, redz pārskatu un, ja viņam ir konts, saglabā sev.
 
@@ -113,10 +113,15 @@ Sīkāk [05. uzdevumā](uzdevumi/05_vingrinajumi_duelji.md), stāvoklis [prasīb
 
 ## 6. Konti un maksa
 
-- Privātie pieslēdzas ar Google; organizācijas ar oficiālajiem e-pastiem.
-- Vadītāja vidi atver organizācijas vieta vai paša pirkta vadītāja licence.
-- Viss ir maksas. **3 bezmaksas izmēģinājumi**: viens pabeigts treniņš individuāli vai viena nodarbība organizācijai. Izmēģinājumam jāpieslēdzas.
-- Pēc izmēģinājumiem vecos rezultātus var apskatīt, jaunus treniņus sākt nevar.
+Jāņa lēmumi 01.01.2027. (CONTROL L28–L32) aizstāj agrākos par reģistrāciju un trim izmēģinājumiem.
+
+- Reģistrācija un pieslēgšanās 1.0 versijā tikai ar Google kontu. Cita veida reģistrācija (arī ar organizācijas e-pastu) ir nākamajās versijās.
+- Lietotāja dati glabājas viņa paša Google Drive.
+- Vadītāja vidi atver vadītāja licence. Vai 1.0 vajag arī organizācijas vietas, vēl nav izlemts (L35).
+- Licences izsniedz manuāli. Īpašnieka panelī var izsniegt licenču kodus, atlaides un bezmaksas licences. Automatizēta pārdošana ir nākamajās versijās.
+- Darbam bez interneta ir licences apliecība uz 30 dienām.
+- Viss ir maksas. **2 bezmaksas izmēģinājumi** kontam: viens izmēģinājums ir pabeigts treniņš vai nodarbība. Izmēģinājumam jāpieslēdzas.
+- Izmēģinājumos iegūtie dati saglabājas arī pēc to beigām: rezultātus var apskatīt, jaunus treniņus sākt nevar.
 - Grupas dalībnieki nemaksā.
 - Izstrādes laikā viss ir atvērts bez maksas un bez pieslēgšanās.
 - Dalībniekiem vecuma ierobežojuma nav. Bērna kontam līdz 13 gadiem vajag vecāku piekrišanu, ja datus apstrādā uz piekrišanas pamata (Latvijas prasība; pirms pārdošanas pārbauda jurists).

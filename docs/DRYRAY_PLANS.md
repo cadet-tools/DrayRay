@@ -12,7 +12,7 @@ Viens posms ir viens PR. Katrs beidzas ar versiju, ko Jānis var izmēģināt. V
 
 ## Secība un statuss
 
-**Stāvoklis 31.12.2026.** Publiskajā vidē un `main` ir **0.49.3** (īsta kamera). Testa vidē ir **0.82.0** (kopš 31.12. 17:02; PR 34, nav apvienots; gaida Jāņa aprobāciju). Pašreizējie lielie darbi: F01–F10, 1–8 pozīcijas, Studio ST01–ST16 ([nodošana](HANDOFF.md), [Zari un PR](#zari-un-pr)).
+**Stāvoklis 01.01.2027.** Publiskajā vidē un `main` ir **0.49.3** (īsta kamera). Testa vidē ir **0.82.0** (kopš 31.12. 17:02; PR 34, nav apvienots; gaida Jāņa aprobāciju). Tālāk paralēli strādā divi Claude konti: Jāņa konts 04. un 10. posmu un integrāciju, Outland konts 07. posmu ([dalījums un jau izdarītais](nodosana/PARALELA_IZSTRADE.md)). 1.0 mērķis: ap janvāra vidu, neizlaižot pārbaudes ([apjoms](nodosana/PLANS_1_0.md)).
 
 Rindas ir izpildes secībā, ne numuru secībā; posmu numurus un uzdevumu failus nepārdēvē.
 
@@ -27,22 +27,24 @@ Rindas ir izpildes secībā, ne numuru secībā; posmu numurus un uzdevumu failu
 | 7 | 04.a Sēriju vēsture ierīcē un šāvienu tabula (dalībnieku uzvarētājs, distance, „Pielāgojas…”) | 0.22.0–0.23.1, apvienots (arī grafiki, analīze, atskaņošana, vadītāja grupas, obligāts vārds un uzvārds) |
 | 8 | Trāpījumi ap mērķi (skat. zemāk) | Testa vidē (0.69.0, ar vadības lapu apiešanu); gaida Jāņa aprobāciju; nav publicēts |
 | 9 | 03 [Savienojums starp ierīcēm](uzdevumi/03_savienojums.md), arī „Savienot ar datoru”, dalībnieka telefons un QR dalībnieku anketa | 03.a–03.e, [dalībnieka vide](uzdevumi/03_dalibnieka_vide.md), [nodarbības gaita](uzdevumi/03_nodarbibas_gaita.md), rezultātu ekrāns, apmācība un aprobāciju labojumi ir publicēti (0.49.2); 03.f (darbs bez interneta) nepabeigts atsevišķā zarā, nav steidzams |
-| 10 | 04 [Google konts un sinhronizācija](uzdevumi/04_google_progress.md) | Progresa līkne (04-05) 0.75.0 testa vidē (ar 0.77.0); pieslēgšanās un sinhronizācija nav sākta (vajag Jāņa Google OAuth klientu) |
+| 10 | 04 [Google konts un sinhronizācija](uzdevumi/04_google_progress.md) | Progresa līkne (04-05) 0.75.0 testa vidē (ar 0.77.0); pieslēgšanās un sinhronizācija nav sākta (pamats ir kopš 0.21.0; vajag Jāņa Google OAuth klientu). **Jāņa konts** |
 | 11 | 05 [Vingrinājumi un dueļi](uzdevumi/05_vingrinajumi_duelji.md) | Testa vidē (0.57.0), gaida aprobāciju; vadītāja nodarbībā 0.72.0 |
 | 12 | 06 [Trases un taktiskie uzdevumi](uzdevumi/06_trases.md) | Nav sākts |
-| 13 | 07 [DRYRAY Studio](uzdevumi/07_studio.md) | Mērķu druka testa vidē (0.60.0); un vadības lapas (0.69.0) testa vidē; scenāriju bibliotēka zarā; [ST01–ST16](uzdevumi/07_studio.md) |
+| 13 | 07 [DRYRAY Studio](uzdevumi/07_studio.md) | Testa vidē: mērķu druka (0.60.0), vadības lapas (0.69.0), scenāriju bibliotēka (0.71.0), jauktie vingrinājumi individuāli (0.82.0); [atlikušais](uzdevumi/07_studio.md). **Outland konts** |
 | 14 | 08 [Izaicinājumi un pamatkurss](uzdevumi/08_izaicinajumi_kurss.md) | 0.76.0 testa vidē (ar 0.77.0), gaida aprobāciju; nodarbību teksti ir melnraksts, sliekšņi izslēgti līdz 11. posmam |
-| 15 | 09 [Vadītāja vide](uzdevumi/09_vaditajs.md) | [F01–F10](uzdevumi/14_rezimi_un_8_pozicijas.md) un 1–8 pozīcijas sākti kā atsevišķs darbs; rezultātu tabula PDF un CSV (09-03) 0.77.0 testa vidē, gaida aprobāciju; pārējais nav sākts |
-| 16 | 10 [Licences un maksa](uzdevumi/10_licences.md) | Nav sākts |
+| 15 | 09 [Vadītāja vide](uzdevumi/09_vaditajs.md) | [F01–F10](uzdevumi/14_rezimi_un_8_pozicijas.md), 1–8 pozīcijas un vingrinājumi nodarbībā testa vidē (0.70.0–0.72.0); rezultātu tabula PDF un CSV (09-03) 0.77.0 testa vidē, gaida aprobāciju; pārējais nav sākts |
+| 16 | 10 [Licences un maksa](uzdevumi/10_licences.md) | Nav sākts; 2 izmēģinājumi, manuālas licences, īpašnieka panelis (01.01.2027.). **Jāņa konts** |
 | 17 | 11 [Testēšana un dzinēja uzlabojumi](uzdevumi/11_testesana.md) | Nav sākts |
 | 18 | 12 [Publicēšana un pārdošana](uzdevumi/12_publicesana.md) | Nav sākts |
-| 19 | 13 [Sensoru mērķi](uzdevumi/13_sensori.md) | Nav sākts |
+| 19 | 13 [Sensoru mērķi](uzdevumi/13_sensori.md) | **Pēc 1.0** (Jāņa lēmums 01.01.2027.) |
 
-**31.12.2026. · Mērķa meklēšana un maiņa.** „vajag tā kad mērķis pazūd atiet no zoom un meklē citu ja atrod un to neviens neizmanto parāda popup rīka stilā ka atrasts mērķis vai izmantot opcijas ir izmantot vai neizmantot un ja parādas jauns kas nav bijis kamerā tad to pieņem automātiski vai arī pieņem veco kas bija uztverts ja tas atkal redzams”; „varētu saglabāt iepriekšējos trāpījumus tad kāds ar motoru pagriež kameru un tad atkal jauns mērķis un to skaita ka trapijumus otrā mērķī”; „bet to ir jāieslēdz nevis tas ir automātiski vajag iestatījumos pogu ar skaidrojumu”; „kad izslēdz tvert ap mērķi vajag lai pietuvina katru mērķi”; „uzliku jaunu mērķi un to neņem kas atbilst vingrinājumam bet sēž uz vecā”. **Testa vidē** ar 0.82.0, `claude/project-thread-tdnnrq` (0.81.1), pārbaudīts tikai ar imitētu kameru (`tests/audits/mekle.cjs`), testa vidē ar 0.82.0, Jānis nav aprobējis. Aģenta izvēlētie noklusējumi (Jānis var mainīt): maiņa sērijā tikai ar ieslēgtu slēdzi un tikai tad, ja kamera tiešām pagriezta (roka mērķa priekšā to nemaina); pēc pagriešanas ap 1 s trāpījumus neskaita; sērijas laikā nejautā; noraidītu lapu otrreiz nepiedāvā; jaunu, bet vingrinājumam nederīgu lapu rāda kā „Nav īstais mērķis” un sākt neļauj; ja izvēlēti vairāki mērķi, lapas pati nemaina.
+**31.12.2026. · Mērķa meklēšana un maiņa.** „vajag tā kad mērķis pazūd atiet no zoom un meklē citu ja atrod un to neviens neizmanto parāda popup rīka stilā ka atrasts mērķis vai izmantot opcijas ir izmantot vai neizmantot un ja parādas jauns kas nav bijis kamerā tad to pieņem automātiski vai arī pieņem veco kas bija uztverts ja tas atkal redzams”; „varētu saglabāt iepriekšējos trāpījumus tad kāds ar motoru pagriež kameru un tad atkal jauns mērķis un to skaita ka trapijumus otrā mērķī”; „bet to ir jāieslēdz nevis tas ir automātiski vajag iestatījumos pogu ar skaidrojumu”; „kad izslēdz tvert ap mērķi vajag lai pietuvina katru mērķi”; „uzliku jaunu mērķi un to neņem kas atbilst vingrinājumam bet sēž uz vecā”. **Testa vidē** ar 0.82.0, zars `claude/project-thread-tdnnrq` (0.81.1), pārbaudīts tikai ar imitētu kameru (`tests/audits/mekle.cjs`), Jānis nav aprobējis. Aģenta izvēlētie noklusējumi (Jānis var mainīt): maiņa sērijā tikai ar ieslēgtu slēdzi un tikai tad, ja kamera tiešām pagriezta (roka mērķa priekšā to nemaina); pēc pagriešanas ap 1 s trāpījumus neskaita; sērijas laikā nejautā; noraidītu lapu otrreiz nepiedāvā; jaunu, bet vingrinājumam nederīgu lapu rāda kā „Nav īstais mērķis” un sākt neļauj; ja izvēlēti vairāki mērķi, lapas pati nemaina.
 
 **Vēlāk · taktiskie vingrinājumi ar grozāmu kameru** (tā paša Jāņa ierosinājuma lielākā daļa, nav sākta): vingrinājumi, kas veidoti kameras pagriešanai starp mērķiem; atsevišķs rezultātu attēls un grupas izmērs katram mērķim (tagad visi trāpījumi ir vienā attēlā un grupas izmērs ir kopīgs); mērķa maiņa vadītāja nodarbībā un vingrinājumos (tagad tikai brīvajā treniņā un precizitātes sērijās). Motora vadība no programmas nav prasīta.
 
 ## Paralēlā izstrāde (kopš 31.12.2026.)
+
+**No 01.01.2027. darbu dala divi Claude konti: [kārtība](nodosana/PARALELA_IZSTRADE.md).** Zemāk ir 31.12. izvērtējums, kurus darbus var darīt aprobācijas laikā.
 
 Jāņa lēmums L22: plānu turpina daļās, kas nav atkarīgas no neatrisinātiem aprobācijas rezultātiem. Pārskatīts plāna secībā; izvēli veica aģents, Jānis to var mainīt.
 
@@ -82,11 +84,28 @@ Versijā 0.21.2 tajā pašā PR salaboti saskarnes atradumi no pārbaudes ar web
 
 **Obligāts nosacījums:** pirms produktu nodod reālai lietošanai, jābūt veiktām fiziskās darbības un drošības pārbaudēm ar īstu aprīkojumu.
 
-Posmi 01–09 ir pirmās pārdodamās versijas saturs; 10–12 to padara pārdodamu; 13 ir vēlāk.
+Posmi 01–09 ir pirmās pārdodamās versijas saturs; 10–12 to padara pārdodamu; 13 ir pēc 1.0.
 
 **Pieņemtais risks:** īstā aprīkojuma pārbaude ir posmā 11. Ja telefons vai kamera uztvers slikti, trasēm un ātruma dueļiem var vajadzēt papildu darbu.
 
 ## Jāņa prasību reģistrs
+
+### 01.01.2027. · 1.0 apjoms un divi Claude konti
+
+| Jāņa prasība (saīsināti) | Stāvoklis |
+|---|---|
+| Sakārtot visu dokumentāciju pēc faktiskā koda; Outland izdarīto neuzdot Jāņa kontam vēlreiz; saglabāt prasības, lēmumus, aprobāciju un vēsturi | izdarīts 01.01. ([jau izdarītais](nodosana/PARALELA_IZSTRADE.md#2-jau-izdarīts-neuzdot-un-nebūvēt-vēlreiz), [pārņemšanas pārbaude](nodosana/STATUSS.md#pārņemšanas-pārbaude-01012027)) |
+| Divi konti paralēli: Jāņa konts 04. un 10. posms, koordinēšana, integrācija; Outland konts 07. posms un Studio konfigurācijas abos režīmos; viena dokumentācija un viens CONTROL | spēkā ([kārtība](nodosana/PARALELA_IZSTRADE.md), L34) |
+| Reģistrācija un autentifikācija tikai ar Google kontu | 04-04, nesākts (L28) |
+| Lietotāja dati glabājas viņa Google Drive | 04-04, nesākts (L29) |
+| Divi bezmaksas izmēģinājumi; to dati saglabājas arī pēc beigām | 10-01, nesākts (L30); programmas tekstos vēl trīs (10-05) |
+| Licences izsniedz manuāli; īpašnieka panelī kodi, atlaides, bezmaksas licences | 10-03, nesākts (L31) |
+| Bezsaistes licences apliecība uz 30 dienām | 10-04, nesākts (L32) |
+| Arduino un citu ārējo mērķu integrācija pēc 1.0 | 13-01 atlikts (L33) |
+| Cita veida reģistrācija un automatizēta licenču pārdošana nākamajās versijās | 04-07, 10-07 atlikti (L28, L31) |
+| 1.0 iespējami drīz, ap janvāra vidu, neizlaižot vajadzīgās pārbaudes | spēkā |
+| „tas notiek kad neielādē un tur ir nepareizs info” (ekrānuzņēmums: START_WINDOWS.bat teksts tiešsaistē) | reģistrēts B-14, nav labots |
+| Neatrisinātos jautājumus uzrādīt atsevišķi | [L35–L39](DRYRAY_NEATRISINATIE.md#jautājumi-īpašniekam-01012027) |
 
 ### 30.12.2026. · pārņemšana
 
@@ -116,7 +135,7 @@ Posmi 01–09 ir pirmās pārdodamās versijas saturs; 10–12 to padara pārdod
 | 0.77.0 nodošana (31.12.): CONTROL versija un dati saskaņoti ar testa zaru, PR 34 teksts, integrācijas pārbaude, zaru karte un pārņemšanas dokumenti; jaunus darbus balsta uz vienoto testa zaru; vēsturiskos zarus un atjaunošanas punktus saglabā | izdarīts 31.12. ([pārbaude](nodosana/ZARI.md#0770-integrācija-31122026)) |
 | Katram vingrinājumam der savi mērķi, nevis jebkurš; „Atmiņa”: pēc „Sākt” iekrāsojas konkrētas figūras, pēc laika pazūd, un jātrāpa tieši tajās (Jānis 31.12.: „tam jābūt visiem pareizi vingrinājumiem katram der savi mērķi nevis jebkurš”) | 0.79.0, zars `claude/project-thread-phb69s`, pārbaudīts ar imitāciju (B-12); testa vidē ar 0.81.0, gaida aprobāciju |
 | Pēc katra vingrinājuma, visur, redzams grafiskais mērķis ar trāpījumiem, atskaņošana, analīze un pārējie rezultāti (Jānis 31.12.: „visus vingrinājumus visur tam jābūt pēc izpildes”) | uzbūvēts 0.78.0 zarā `claude/project-thread-y45ebm`, pārbaudīts ar imitāciju; testa vidē ar 0.81.0, gaida aprobāciju (B-10) |
-| Studio pats saliek jauktu vingrinājumu: kurus vingrinājumus un lapas (piemēram, figūras un gredzenus) likt kopā, regulējams, punkti katrai lapai un kopā (Jānis 31.12.: „jātaisa jaukto ko var regulēt kādus salikt kopā vingrinājumus utt un tas jau uz studio”) | uzbūvēts 0.82.0 zarā `claude/project-thread-heaw0a`, pārbaudīts ar imitāciju, individuālajā vidē; testa vidē ar 0.82.0; gaida īpašnieka vārdu testa videi ([uzdevums](uzdevumi/15_jauktie_vingrinajumi.md)) |
+| Studio pats saliek jauktu vingrinājumu: kurus vingrinājumus un lapas (piemēram, figūras un gredzenus) likt kopā, regulējams, punkti katrai lapai un kopā (Jānis 31.12.: „jātaisa jaukto ko var regulēt kādus salikt kopā vingrinājumus utt un tas jau uz studio”) | uzbūvēts 0.82.0 zarā `claude/project-thread-heaw0a`, pārbaudīts ar imitāciju, individuālajā vidē; testa vidē ar 0.82.0, gaida aprobāciju ([uzdevums](uzdevumi/15_jauktie_vingrinajumi.md)) |
 | Izstrāde paralēli aprobācijai; atkārto tikai izmaiņu skartās pārbaudes | spēkā (L22); sākts 31.12. ar 04-05, [secība](#paralēlā-izstrāde-kopš-31122026) |
 | Pakāpeniska publicēšana esošajā adresē pēc apstiprinājuma | spēkā (L23) |
 | Pārbaudes: sīkiem labojumiem mērķētas, būtiskām izmaiņām, integrācijai un publicēšanai pilnās | spēkā ([AGENTS.md](../AGENTS.md)) |
@@ -288,7 +307,7 @@ Jāņa prasības vienuviet, lai nekas nepazūd. Agrākās pamatprasības (zīmol
 
 **31.12.2026. · Mērķi vingrinājumos.** „Vingrinājumu sarakstā rādīt vajadzīgās lapas attēlu. jā”; „„Ķīlniekā” un „Ķīlnieka duelī” izcelt uzbrucēju. jā”; „atmiņas vingrinājumam jāiekrāso visa lapa kā visiem to dara un atsevišķi tās figūras”. **Testa vidē** ar 0.81.0; pārbaudīts ar imitētu kameru.
 
-**31.12.2026. · Lapu kodi pa veidiem (pārbaudīts imitācijā; testa vidē ar 0.82.0).** Uz priekšlikumu „1. no divām lapām ar vienu numuru paņem derīgo; 2. drukājot piedāvā nākamo numuru”: „ievies bet vai zīmējumu lasīšana nebūs sarežģīta un neuzticama? varbūt kodus vajag pārlikt izprintēšu citas lapas”. Izvēlētais: piektais kods uz jaunām lapām, vecās der tālāk. Apraksts: [nodošana](HANDOFF.md#lapu-kodi-pa-veidiem-31122026).
+**31.12.2026. · Lapu kodi pa veidiem (pārbaudīts imitācijā; testa vidē ar 0.82.0).** Uz priekšlikumu „1. no divām lapām ar vienu numuru paņem derīgo; 2. drukājot piedāvā nākamo numuru”: „ievies bet vai zīmējumu lasīšana nebūs sarežģīta un neuzticama? varbūt kodus vajag pārlikt izprintēšu citas lapas”. Izvēlētais: piektais kods uz jaunām lapām, vecās der tālāk. Apraksts: [nodošana](arhivs/HANDOFF_vesture_lidz_0.82.md#lapu-kodi-pa-veidiem-31122026).
 
 **31.12.2026. · Divas lapas ar vienu numuru.** Vispirms: „jāskatās dokumentācijā kā tas ietekmēs taktiskos uzdevumus”, pēc skaidrojuma: „ja”. Pārbaudīts: nevienam esošam vai plānotam uzdevumam (arī trasēm, 06) nevajag divas lapas ar vienu numuru vienā kamerā; vienu numuru jau tagad var turēt tikai viens dalībnieks. Katru kameru vērtē atsevišķi, tāpēc vairākas kameras var redzēt vienu lapu. **Testa vidē** ar 0.81.0.
 
@@ -520,7 +539,7 @@ Jānim ir projektors un aizsargbrilles; pārbaude uz projektora vēl nav notikus
 
 ## Zari un PR
 
-**Aktuālā karte (30.12.): [ZARI](nodosana/ZARI.md) un CONTROL „Paralēlie darbi”.** Zemāk stāvoklis 29.12.2026. Zaru nosaukumi sākas ar `claude/project-thread-`. Zarus nedzēš.
+**Aktuālā karte (01.01.2027.): [ZARI](nodosana/ZARI.md) un CONTROL „Paralēlie darbi”.** Zemāk ir vēsture, stāvoklis 29.12.2026.; visi šie zari, izņemot `mwjxn4-03f` un `mwjxn4-041`, jau ir `r9jpnf`. Zaru nosaukumi sākas ar `claude/project-thread-`. Zarus nedzēš.
 
 **Vēl nav `main`:**
 

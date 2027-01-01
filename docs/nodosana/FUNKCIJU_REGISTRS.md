@@ -1,6 +1,6 @@
 # Funkcionalitātes un prasību reģistrs
 
-Ģenerēts ar [registri.py](registri.py) no CONTROL datiem (`progress/data.json`, 2026-12-31T15:02:32Z) un [CHANGELOG](../../CHANGELOG.md). Identifikatori ir tie paši, kas CONTROL panelī. Jāņa sākotnējie formulējumi un papildinājumu vēsture: [prasību reģistrs](../DRYRAY_PLANS.md#jāņa-prasību-reģistrs) un [uzdevumi](../uzdevumi/).
+Ģenerēts ar [registri.py](registri.py) no CONTROL datiem (`progress/data.json`, 2027-01-01T19:00:31Z) un [CHANGELOG](../../CHANGELOG.md). Identifikatori ir tie paši, kas CONTROL panelī. Jāņa sākotnējie formulējumi un papildinājumu vēsture: [prasību reģistrs](../DRYRAY_PLANS.md#jāņa-prasību-reģistrs) un [uzdevumi](../uzdevumi/).
 
 Kolonnas: U uzbūvēts, A automātiski pārbaudīts (imitācija), T testa vidē, Ap Jāņa praktiski apstiprināts, P publicēts.
 
@@ -27,7 +27,7 @@ Kolonnas: U uzbūvēts, A automātiski pārbaudīts (imitācija), T testa vidē,
 
 | ID | Prasība | Statuss | Versija | Zars | U | A | T | Ap | P | Defekti | Turpmāk / piezīme |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 02-01 | Jaunā saskarne, DRYRAY nosaukums, drošības animācijas (0.20.0–0.20.1) | publicēts | 0.20.0 | main | jā | jā | jā | – | jā | – | – |
+| 02-01 | Jaunā saskarne, DRYRAY nosaukums, drošības animācijas (0.20.0–0.20.1) | publicēts | 0.20.0 | main | jā | jā | jā | – | jā | B-14 | – |
 | 02-02 | Kameras skats treniņā, izvēle «Kamera / Grafiskais», BOOT, telefona labojumi (0.21.1–0.21.3) | publicēts | 0.21.1 | main | jā | jā | jā | – | jā | – | – |
 | 02-03 | Jauna kājene, informācija par rīku, privātuma politika | publicēts | – | main | jā | jā | jā | – | jā | – | – |
 | 02-04 | Codex dizaina audits un sakārtošana (0.46.x) | publicēts | 0.46.0 | main | jā | jā | jā | – | jā | B-03 | – |
@@ -89,9 +89,10 @@ Kolonnas: U uzbūvēts, A automātiski pārbaudīts (imitācija), T testa vidē,
 | 04-01 | Konta, datu un privātuma pamati (0.21.0) | publicēts | 0.21.0 | main | jā | jā | jā | – | jā | – | – |
 | 04-02 | Sēriju vēsture ierīcē, grafiki, analīze, grupas, CSV eksports, bez limita (0.22.0–0.24.1) | publicēts | 0.22.0 | main | jā | jā | jā | – | jā | – | – |
 | 04-03 | Google pieslēgšanās klients tavā kontā | plānots | – | – | – | – | – | – | – | – | Tu izveidosi pēc visām pašreizējām izmaiņām, kad būs gatavs |
-| 04-04 | Pieslēgšanās ar Google un sinhronizācija ar Drive | plānots | – | – | – | – | – | – | – | – | – |
+| 04-04 | Pieslēgšanās ar Google un sinhronizācija ar Drive | plānots | – | – | – | – | – | – | – | – | Tikai Google konts; dati tavā Google Drive (L28, L29, 01.01.). Pamats jau ir kopš 0.21.0: pieteikšanās poga, profils, datu formāts un apvienošana; trūkst klienta ID un pašas sinhronizācijas |
 | 04-05 | Progresa līkne, datu lejupielāde un dzēšana | gaida aprobāciju | 0.75.0 | r9jpnf | jā | jā | jā | – | – | – | Līkne ar rekordu un nedēļas pēc kārtas; datu lejupielāde un dzēšana jau bija. Testa vidē kopš 0.77.0 |
-| 04-06 | Vēsturi saglabāt Google kontā (arī dalībniekam) | plānots | – | – | – | – | – | – | – | – | – |
+| 04-06 | Vēsturi saglabāt Google kontā (arī dalībniekam) | plānots | – | – | – | – | – | – | – | – | Dalībnieku datu vieta gaida L37 |
+| 04-07 | Cita veida kontu reģistrācija, ne tikai Google | atlikts | – | – | – | – | – | – | – | – | Nākamajās versijās (L28, 01.01.) |
 
 ## 05. Vingrinājumi, dueļi, mērķi, projektors
 
@@ -143,18 +144,18 @@ Kolonnas: U uzbūvēts, A automātiski pārbaudīts (imitācija), T testa vidē,
 
 | ID | Prasība | Statuss | Versija | Zars | U | A | T | Ap | P | Defekti | Turpmāk / piezīme |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 07-01 | Veidot, izmēģināt, saglabāt, eksportēt un importēt savus uzdevumus | plānots | – | – | – | – | – | – | – | – | – |
+| 07-01 | Veidot, izmēģināt, saglabāt, eksportēt un importēt savus uzdevumus | plānots | – | – | – | – | – | – | – | – | Daļēji ir: izveide, saglabāšana, eksports un imports (07-11). Trūkst atvēršanas sagatavošanā, izmēģināšanas un trašu |
 | 07-02 | Studio sāk būvēt jau tagad, paralēli pārējam | gaida aprobāciju | 0.60.0 | r9jpnf | jā | jā | jā | – | – | – | Testa vidē 0.61.0; pārbaudīts tikai ar imitāciju, uz papīra nē |
 | 07-03 | Pirmais Studio rīks: izvēlies mērķi un skaitu, sagatavo drukāšanai ar dažādiem stūru kodiem (nevis vienkārši «drukāt visu») | gaida aprobāciju | 0.60.0 | r9jpnf | jā | jā | jā | – | – | – | Testa vidē 0.61.0; pārbaudīts tikai ar imitāciju, uz papīra nē |
 | 07-04 | Studio ir sava ieeja rīkā | gaida aprobāciju | 0.60.0 | r9jpnf | jā | jā | jā | – | – | – | Testa vidē 0.61.0; pārbaudīts tikai ar imitāciju, uz papīra nē |
 | 07-05 | Poga «drukāt visu bibliotēku» | gaida aprobāciju | 0.60.0 | r9jpnf | jā | jā | jā | – | – | – | Testa vidē 0.61.0; pārbaudīts tikai ar imitāciju, uz papīra nē |
 | 07-06 | Drukājot visu komplektu, var izvēlēties, cik mērķus ar atšķirīgiem kodiem drukāt (ne obligāti 12 no katra) | gaida aprobāciju | 0.60.0 | r9jpnf | jā | jā | jā | – | – | – | Testa vidē 0.61.0; pārbaudīts tikai ar imitāciju, uz papīra nē |
-| 07-07 | Uztveršana 5.–48. stūru kodu komplektam | plānots | – | – | – | – | – | – | – | – | – |
-| 07-08 | Punkti pēc mērķa zonām | plānots | – | – | – | – | – | – | – | – | – |
-| 07-09 | Studio no loga atver tā loga iestatīšanu, no augšējā paneļa kopējo; vizualizācijas un skaidrojumi | plānots | – | – | – | – | – | – | – | – | – |
+| 07-07 | Uztveršana 5.–48. stūru kodu komplektam | plānots | – | – | – | – | – | – | – | – | Daļēji ir: 1.–8. atpazīst kā pozīciju mērķus, līdz 12. kā personas papildu mērķus. Trūkst 13.–48. |
+| 07-08 | Punkti pēc mērķa zonām | plānots | – | – | – | – | – | – | – | – | Daļēji ir: zonu lapu vingrinājumos skaita zonas; brīvajā treniņā vēl gredzenus |
+| 07-09 | Studio no loga atver tā loga iestatīšanu, no augšējā paneļa kopējo; vizualizācijas un skaidrojumi | plānots | – | – | – | – | – | – | – | – | Daļēji ir (0.69.0): logs atver savu Studio skatu, bet tajā ir tikai vadības lapas |
 | 07-10 | Ceļvedis lietotājam, līdzīgs RouteMaster. Apstiprināts: divos soļos pēc lielo izmaiņu apvienošanas; vispirms sākuma ekrāns un «Pirmā iepazīšanās», pēc tavas pārbaudes pārējais. Ikona izvēlnē, sadaļas ceļvedis no sadaļas, kopējais progress, ritināšana telefonā, jaunumu atzīme (sākotnēji: Ceļvedis lietotājam, līdzīgs RouteMaster (priekšlikums ar maketu, gaida apstiprinājumu)) | gaida aprobāciju | 0.74.0 | r9jpnf | jā | jā | jā | – | – | B-06, B-07, B-08, B-09 | – |
 | 07-11 | Studio ST01–ST16, 1. solis: scenāriju bibliotēka, priekšskatījums, imports un eksports (zars claude/project-thread-pm6k14, docs/uzdevumi/07_studio.md) | gaida aprobāciju | 0.71.0 | r9jpnf | jā | jā | jā | – | – | – | – |
-| 07-12 | Studio ST01–ST16 pārējie soļi: atvēršana nodarbībā, rezultātu sasaiste, profili, aprīkojums, Drive | plānots | – | – | – | – | – | – | – | – | – |
+| 07-12 | Studio ST01–ST16 pārējie soļi: atvēršana nodarbībā, rezultātu sasaiste, profili, aprīkojums, Drive | plānots | – | – | – | – | – | – | – | – | Atvēršana sagatavošanā (ST10) gaida L39; Drive daļa gaida 04-04 |
 | 07-13 | Jaukts vingrinājums Studio: pats izvēlies, kurus vingrinājumus un mērķus likt kopā (piemēram, figūras un gredzenus); punkti katrai lapai un kopā | gaida aprobāciju | 0.82.0 | r9jpnf | jā | jā | jā | – | – | – | Testa vidē kopš 0.82.0; pārbaudīts tikai ar imitāciju, gaida tavu pārbaudi. Pagaidām tikai individuālajā vidē |
 
 ## 08. Izaicinājumi un pamatkurss
@@ -177,8 +178,13 @@ Kolonnas: U uzbūvēts, A automātiski pārbaudīts (imitācija), T testa vidē,
 
 | ID | Prasība | Statuss | Versija | Zars | U | A | T | Ap | P | Defekti | Turpmāk / piezīme |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 10-01 | Licenču serveris, izmēģinājumi, organizāciju vietas, kodi | plānots | – | – | – | – | – | – | – | – | – |
+| 10-01 | Licenču serveris: divi izmēģinājumi kontam, licenču kodi, pārbaude serverī; izmēģinājumu dati saglabājas (sākotnēji: Licenču serveris, izmēģinājumi, organizāciju vietas, kodi) | plānots | – | – | – | – | – | – | – | – | Agrāk trīs izmēģinājumi un organizāciju vietas; tagad divi (L30). Organizāciju vietas ir atsevišķi: 10-06 |
 | 10-02 | Cenas un licences veids (tavs lēmums) | atlikts | – | – | – | – | – | – | – | – | Vajag līdz 1.0 (L16, 30.12.); lēmums pagaidām atlikts (L1) |
+| 10-03 | Īpašnieka panelis: licenču kodi, atlaides un bezmaksas licences; licences izsniedz manuāli | plānots | – | – | – | – | – | – | – | – | L31, 01.01.; pēc 10-01. Termiņš, pagarināšana, atsaukšana un maksājuma atzīme pēc 01.01. uzdevuma |
+| 10-04 | Licences apliecība darbam bez interneta uz 30 dienām | plānots | – | – | – | – | – | – | – | – | L32, 01.01.; kopā ar 10-01 |
+| 10-05 | Programmas tekstos un noteikumos divi izmēģinājumi, nevis trīs (LV un EN) | plānots | – | – | – | – | – | – | – | – | Tagad kodā un tekstos vēl ir trīs: access/entitlements.js, content/access.js, tests konta.cjs |
+| 10-06 | Organizāciju vietas: viena licence vairākiem vadītājiem | plānots | – | – | – | – | – | – | – | – | Vai vajag 1.0, gaida L35 |
+| 10-07 | Automatizēta licenču pārdošana | atlikts | – | – | – | – | – | – | – | – | Nākamajās versijās (L31, 01.01.) |
 
 ## 11. Testēšana ar īstu aprīkojumu un dzinēja kļūdas
 
@@ -205,7 +211,7 @@ Kolonnas: U uzbūvēts, A automātiski pārbaudīts (imitācija), T testa vidē,
 
 | ID | Prasība | Statuss | Versija | Zars | U | A | T | Ap | P | Defekti | Turpmāk / piezīme |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 13-01 | Arduino mērķis caur USB, skice un shēma | plānots | – | – | – | – | – | – | – | – | – |
+| 13-01 | Arduino mērķis caur USB, skice un shēma | atlikts | – | – | – | – | – | – | – | – | Pēc 1.0 (L33, 01.01.2027.) |
 
 ## K. Caurviju prasības
 
@@ -232,6 +238,7 @@ Kolonnas: U uzbūvēts, A automātiski pārbaudīts (imitācija), T testa vidē,
 | K-19 | Integrētais aprobācijas režīms testa vidē (P16–P25): slēdzis, ceļvedis pa soļiem, notikumu un kļūdu fiksēšana, komentāri, progress, sinhronizācija ar CONTROL, vēsture | testa vidē | – | v2vjrk | jā | jā | jā | – | – | – | 30.12.: testa vidē ar 0.74.0 (būve c578ef9). Panelis atsevišķā pārlūka logā, DRYRAY ekrānā tikai slēdzis. Jāpārbauda īpašniekam: divi monitori, telefons |
 | K-20 | Visu izstrādes zaru konsolidācija vienā testa versijā | testa vidē | – | r9jpnf | jā | jā | jā | n/a | n/a | – | Pabeigta 31.12.: viss gatavais ir vienā zarā un testa vidē; jaunais tur nāk klāt pa versijām. Ārpusē darbs bez interneta (03-14) un divi atcelti vai aizstāti zari. Praktiski aprobē pašas funkcijas, nevis apvienošanu |
 | K-21 | Balss: savi vārdi jebkurā valodā, mācīšana no treniņa vietas, skaņas stipruma josla, savā balsī ierakstītas komandas; uztver arī klusāk un no tālienes | gaida aprobāciju | 0.82.0 | r9jpnf | jā | jā | jā | – | – | – | Testa vidē kopš 0.82.0; pārbaudīts tikai ar imitāciju, gaida tavu pārbaudi |
+| K-22 | Divi Claude konti strādā paralēli ar vienu dokumentāciju un vienu CONTROL | uzbūvēts | – | r9jpnf | jā | n/a | n/a | n/a | n/a | – | Darba dalījums, jau izdarītais, kopīgie faili un integrācija: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-r9jpnf/docs/nodosana/PARALELA_IZSTRADE.md |
 
 ## NA. Neapstiprinātas nākotnes idejas
 

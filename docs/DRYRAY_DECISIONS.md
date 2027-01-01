@@ -110,6 +110,23 @@ Divas acu attēlu virknes pārslēdz kopā. Trīs kļūdu jautājumu vietā vien
 | 2026-12-25 | Projektora mērķim ir savs sarkanuma detektors; divatā šāvējs tiek noteikts pēc ekrāna puses | Aina kustas; kamera divus lāzerus neatšķir | Izstrāde |
 | 2026-12-25 | Projektoru kalibrē ar sākuma ekrānu, bez stūra kodiem | Jāņa prasība | Jānis |
 
+## 01.01.2027: 1.0 apjoms, konti, licences un divi izstrādes konti
+
+Jāņa lēmumi; CONTROL L28–L34. Aizstāj agrākos, kur tie atšķiras; pārējās apstiprinātās prasības paliek spēkā.
+
+| Lēmums | Ko maina |
+|---|---|
+| Reģistrācija un autentifikācija tikai ar Google kontu | agrāk plānā arī organizācijas ar oficiālo e-pastu un sešu ciparu kodu; tas ir pēc 1.0 |
+| Lietotāja dati glabājas viņa Google Drive | apstiprina 04. posma plānu |
+| Divi bezmaksas izmēģinājumi | agrāk trīs |
+| Izmēģinājumos iegūtie dati saglabājas arī pēc izmēģinājumu beigām | apstiprina un paplašina „vecos rezultātus var apskatīt” |
+| Licences izsniedz manuāli; īpašnieka panelī licenču kodi, atlaides un bezmaksas licences | jauns: īpašnieka panelis |
+| Bezsaistes licences apliecība uz 30 dienām | paliek 1.0 |
+| Arduino un citu ārējo mērķu integrācija pēc 1.0 | groza L16 un L17: 13. posms vairs nav 1.0 daļa |
+| Cita veida kontu reģistrācija un automatizēta licenču pārdošana nākamajās versijās | pēc 1.0 |
+| Divi Claude konti: Jāņa konts 04. un 10. posms un integrācija, Outland konts 07. posms | [darba kārtība](nodosana/PARALELA_IZSTRADE.md) |
+| 1.0 mērķis ap janvāra vidu, neizlaižot pārbaudes | termiņš |
+
 ## Neatrisinātie jautājumi
 
 Visi ir vienā vietā: [neatrisināto jautājumu saraksts](DRYRAY_NEATRISINATIE.md).
