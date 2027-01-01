@@ -47,10 +47,10 @@ function windowSection(participant, shooter, redraw, toControl) {
     return label ? h('label', { class: 'sc-field', for: `stWin${i}` }, raw('span', label), (control.id = `stWin${i}`, control)) : control;
   });
   const sheets = CONTROL_SHEETS.filter((k) => applies(k, participant)).map((k) => (k ? t('studio.ctl.sheet', { n: k }) : t('studio.ctl.universal')));
-  return h('section', { class: 'studio-panel st-window' }, tx('h2', 'st.window', {}, { n: participant }),
+  return h('section', { class: 'studio-panel st-window' }, tx('h2', 'studio.set.window', {}, { n: participant }),
     shooter.isActive ? tx('p', 'win.locked', { class: 'note' }) : null,
     h('div', { class: 'st-grid' }, ...rows),
-    tx('p', 'st.windowMore', { class: 'note' }),
+    tx('p', 'studio.set.windowMore', { class: 'note' }),
     h('p', {}, tx('b', 'win.controlSheetsHere'), ' ', raw('span', sheets.join(', '))),
     button('studio.tabControl', toControl, { 'data-key': 'st-control' }));
 }
@@ -59,7 +59,7 @@ function windowSection(participant, shooter, redraw, toControl) {
 const GROUPS = [['aroundSet', 'set.around', 'set.aroundHint'], ['masksSet', 'set.masks', 'set.masksHint'], ['turnSet', 'set.turn', 'set.turnHint'], ['ctlHitsSet', 'set.ctlHits', 'set.ctlHitsHint']];
 
 function commonSection(redraw) {
-  return h('section', { class: 'studio-panel' }, tx('h2', 'st.common'), tx('p', 'st.commonHint', { class: 'note' }),
+  return h('section', { class: 'studio-panel' }, tx('h2', 'studio.set.common'), tx('p', 'studio.set.commonHint', { class: 'note' }),
     h('div', { class: 'st-grid' },
       ...GROUPS.map(([id, label, hint]) => h('div', { class: 'sc-field' }, tx('span', label),
         h('div', { class: 'choices', role: 'group', 'aria-label': t(label) }, ...[...el(id).children].map((b, i) => mirror(b, `${id}${i}`, redraw))),
@@ -68,11 +68,13 @@ function commonSection(redraw) {
 }
 
 // ---------- Kas ko nosaka ----------
+const LEVELS = [['program', 'studio.set.lv.program', 'studio.set.lv.programAbout'], ['mode', 'studio.set.lv.mode', 'studio.set.lv.modeAbout'], ['scenario', 'studio.set.lv.scenario', 'studio.set.lv.scenarioAbout'],
+  ['lesson', 'studio.set.lv.lesson', 'studio.set.lv.lessonAbout'], ['window', 'studio.set.lv.window', 'studio.set.lv.windowAbout']];
 // here: līmenis, kuru šajā skatā maina.
 function levelsSection(here) {
-  const rows = ['program', 'mode', 'scenario', 'lesson', 'window'].map((id, i) => h('li', { class: id === here ? 'on' : false },
-    h('b', {}, `${i + 1}. `, tx('span', `st.lv.${id}`)), tx('span', `st.lv.${id}About`), id === here ? tx('span', 'st.lv.here', { class: 'sc-tag' }) : null));
-  return h('details', { class: 'studio-panel st-levels' }, tx('summary', 'st.levels'), h('ol', {}, ...rows), tx('p', 'st.levelsRule', { class: 'note' }));
+  const rows = LEVELS.map(([id, name, about], i) => h('li', { class: id === here ? 'on' : false },
+    h('b', {}, `${i + 1}. `, tx('span', name)), tx('span', about), id === here ? tx('span', 'studio.set.lv.here', { class: 'sc-tag' }) : null));
+  return h('details', { class: 'studio-panel st-levels' }, tx('summary', 'studio.set.levels'), h('ol', {}, ...rows), tx('p', 'studio.set.levelsRule', { class: 'note' }));
 }
 
 // ---------- Aprīkojums ----------
@@ -85,14 +87,14 @@ function equipmentSection(dialog) {
   const cameras = used ? session.cameras?.length || used.cameraCount || 1 : leader ? setup.cameraCount || 1 : 1;
   const own = CONTROL_SHEETS.slice(1, positions + 1);
   const rows = [
-    ['st.eq.cameras', `${cameras} · ${cameraType(used?.cameraProfile || setup.cameraProfile)}`],
-    ['st.eq.positions', String(positions)],
-    ['st.eq.detection', t((used?.detectionMode || setup.detectionMode) === 'manual' ? 'sc.detect.manual' : 'sc.detect.auto')],
-    ['st.eq.sheets', t('st.eq.sheetsValue', { a: own[0], b: own[own.length - 1], n: own.length })],
-    ['st.eq.hits', String(controlHits())]
+    ['studio.set.eq.cameras', `${cameras} · ${cameraType(used?.cameraProfile || setup.cameraProfile)}`],
+    ['studio.set.eq.positions', String(positions)],
+    ['studio.set.eq.detection', t((used?.detectionMode || setup.detectionMode) === 'manual' ? 'sc.detect.manual' : 'sc.detect.auto')],
+    ['studio.set.eq.sheets', t('studio.set.eq.sheetsValue', { a: own[0], b: own[own.length - 1], n: own.length })],
+    ['studio.set.eq.hits', String(controlHits())]
   ];
-  const go = !dialog && leader ? h('a', { class: 'btn', href: '#/aprikojums' }, tx('span', 'st.eq.change')) : null;
-  return h('section', { class: 'studio-panel sc-results' }, tx('h2', 'st.equipment'), tx('p', used ? 'st.eq.now' : 'st.eq.next', { class: 'note' }),
+  const go = !dialog && leader ? h('a', { class: 'btn', href: '#/aprikojums' }, tx('span', 'studio.set.eq.change')) : null;
+  return h('section', { class: 'studio-panel sc-results' }, tx('h2', 'studio.set.equipment'), tx('p', used ? 'studio.set.eq.now' : 'studio.set.eq.next', { class: 'note' }),
     h('dl', {}, ...rows.flatMap(([key, value]) => [tx('dt', key), raw('dd', value)])), go);
 }
 
@@ -109,40 +111,40 @@ function profileSection(redraw) {
   name.addEventListener('input', () => { view.name = name.value; });
   const store = (profile, done) => {
     const saved = profiles.put(profile);
-    say(saved ? done : all.length >= PROFILE_MAX ? 'st.pr.full' : 'sc.imp.storage', { name: profile.name, n: PROFILE_MAX }, !saved);
+    say(saved ? done : all.length >= PROFILE_MAX ? 'studio.set.pr.full' : 'sc.imp.storage', { name: profile.name, n: PROFILE_MAX }, !saved);
     return saved;
   };
-  const add = button('st.pr.save', () => {
+  const add = button('studio.set.pr.save', () => {
     const profile = cleanProfile({ name: name.value, values: now });
-    if (!profile.name) say('st.pr.needName', {}, true);
-    else if (all.some((p) => p.name.toLowerCase() === profile.name.toLowerCase())) say('st.pr.sameName', { name: profile.name }, true);
-    else if (store(profile, 'st.pr.saved')) view.name = '';
+    if (!profile.name) say('studio.set.pr.needName', {}, true);
+    else if (all.some((p) => p.name.toLowerCase() === profile.name.toLowerCase())) say('studio.set.pr.sameName', { name: profile.name }, true);
+    else if (store(profile, 'studio.set.pr.saved')) view.name = '';
     redraw('st-name');
   }, { 'data-key': 'st-save', class: 'go' });
 
   const rows = all.map((p) => {
     const active = sameValues(p.values, now);
     return h('li', { class: active ? 'on' : false, 'data-profile': p.id },
-      h('b', {}, p.name), active ? tx('span', 'st.pr.active', { class: 'sc-tag' }) : null,
+      h('b', {}, p.name), active ? tx('span', 'studio.set.pr.active', { class: 'sc-tag' }) : null,
       raw('span', [cameraType(p.values.cameraProfile), t(p.values.detectionMode === 'manual' ? 'sc.detect.manual' : 'sc.detect.auto'),
         `${t('set.around')}: ${t(p.values.ui.around ? 'set.aroundOn' : 'set.aroundOff')}`].join(' · '), { class: 'sc-sub' }),
       h('div', { class: 'sc-actions' },
-        button('st.pr.apply', () => { applyProfile(p.values); say('st.pr.applied', { name: p.name }); redraw(`st-apply-${p.id}`); }, { 'data-key': `st-apply-${p.id}`, disabled: busy || active }),
-        button('st.pr.update', async () => {
-          if (!await confirmBox('st.pr.updateAsk', 'st.pr.update', { name: p.name })) return;
-          store({ ...p, values: now }, 'st.pr.saved');
+        button('studio.set.pr.apply', () => { applyProfile(p.values); say('studio.set.pr.applied', { name: p.name }); redraw(`st-apply-${p.id}`); }, { 'data-key': `st-apply-${p.id}`, disabled: busy || active }),
+        button('studio.set.pr.update', async () => {
+          if (!await confirmBox('studio.set.pr.updateAsk', 'studio.set.pr.update', { name: p.name })) return;
+          store({ ...p, values: now }, 'studio.set.pr.saved');
           redraw(`st-update-${p.id}`);
         }, { 'data-key': `st-update-${p.id}`, disabled: active }),
         button('sc.delete', async () => {
-          if (!await confirmBox('st.pr.deleteAsk', 'sc.delete', { name: p.name })) return;
-          if (profiles.remove(p.id)) say('st.pr.deleted', { name: p.name }); else say('sc.imp.storage', {}, true);
+          if (!await confirmBox('studio.set.pr.deleteAsk', 'sc.delete', { name: p.name })) return;
+          if (profiles.remove(p.id)) say('studio.set.pr.deleted', { name: p.name }); else say('sc.imp.storage', {}, true);
           redraw('st-name');
         }, { 'data-key': `st-delete-${p.id}` })));
   });
-  return h('section', { class: 'studio-panel st-profiles' }, tx('h2', 'st.profiles'), tx('p', 'st.pr.hint', { class: 'note' }), message,
-    rows.length ? h('ul', { class: 'st-list' }, ...rows) : tx('p', 'st.pr.none'),
-    busy && rows.length ? tx('p', 'st.pr.busy', { class: 'note' }) : null,
-    h('div', { class: 'sc-filters' }, h('label', { class: 'sc-field' }, tx('span', 'st.pr.name'), name), add));
+  return h('section', { class: 'studio-panel st-profiles' }, tx('h2', 'studio.set.profiles'), tx('p', 'studio.set.pr.hint', { class: 'note' }), message,
+    rows.length ? h('ul', { class: 'st-list' }, ...rows) : tx('p', 'studio.set.pr.none'),
+    busy && rows.length ? tx('p', 'studio.set.pr.busy', { class: 'note' }) : null,
+    h('div', { class: 'sc-filters' }, h('label', { class: 'sc-field' }, tx('span', 'studio.set.pr.name'), name), add));
 }
 
 // participant: loga numurs; bez tā kopīgais skats. scope ļauj no loga skata pāriet uz kopīgo un atpakaļ.
@@ -150,9 +152,9 @@ export function settingsPanel({ participant, scope, setScope, redraw, dialog, to
   const shooter = windowOf(participant);
   const own = shooter && scope !== 'common';
   const context = h('div', { class: 'st-context' },
-    own ? tx('p', 'st.fromWindow', { class: 'studio-context' }, { n: participant }) : tx('p', currentRole() === 'instructor' ? 'st.fromLeader' : 'st.fromSolo', { class: 'studio-context' }),
-    shooter ? button(own ? 'st.showCommon' : 'st.showWindow', () => { setScope(own ? 'common' : 'window'); redraw('st-scope'); }, { 'data-key': 'st-scope' }) : null);
-  if (shooter && !own) put(context.lastChild, 'st.showWindow', { n: participant });
+    own ? tx('p', 'studio.set.fromWindow', { class: 'studio-context' }, { n: participant }) : tx('p', currentRole() === 'instructor' ? 'studio.set.fromLeader' : 'studio.set.fromSolo', { class: 'studio-context' }),
+    shooter ? button(own ? 'studio.set.showCommon' : 'studio.set.showWindow', () => { setScope(own ? 'common' : 'window'); redraw('st-scope'); }, { 'data-key': 'st-scope' }) : null);
+  if (shooter && !own) put(context.lastChild, 'studio.set.showWindow', { n: participant });
   return own
     ? [context, windowSection(participant, shooter, redraw, toControl), levelsSection('window')]
     : [context, commonSection(redraw), profileSection(redraw), equipmentSection(dialog), levelsSection('program')];

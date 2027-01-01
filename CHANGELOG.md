@@ -2,6 +2,18 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
+## Nākamā versija (uzbūvēta, testa vidē vēl nav)
+
+- Studio scenāriju var atvērt sagatavošanā: vadītāja nodarbībai vai individuāli. Vingrinājums, attālums, pozīcijas un noteikšana jau ir ielikti, un pirms sākuma visu var mainīt.
+- „Izmēģināt bez saglabāšanas”: individuāli izšauj scenāriju, neko neierakstot vēsturē.
+- Rezultātos, vēsturē un CSV redzams scenārijs; vēsturi var filtrēt pēc tā, un scenārija skatā ir ar to šautās sērijas.
+- Studio jauna cilne „Iestatījumi”: no dalībnieka loga tā maina tikai šo logu, citur kopīgos iestatījumus. Tur ir arī aprīkojuma pārskats un skaidrojums, kurš iestatījums ko nosaka.
+- Iestatījumu profili: saglabā iestatījumus ar nosaukumu un ieliek ar vienu pogu.
+- Jauktos vingrinājumus var šaut vadītāja nodarbībā: programma katram dalībniekam iedala mērķus, punktus skaita katrai daļai un kopā.
+- Šaurākā ekrānā Studio atver arī no treniņa iestatījumiem.
+- Izdzēsts scenārijs vai profils atstāj atzīmi, lai tas neatgrieztos, kad būs sinhronizācija ar Google Drive.
+- Labots novecojis Studio teksts par punktiem pēc zonām.
+
 ## [0.82.0] – 2026-12-31 (testa vidē)
 
 - Mērķa maiņa sērijas laikā: lēnā datorā, pagriežot kameru, vairs nerodas viltus trāpījums; pirms ieskaitīšanas lapas vietu izmēra no jauna. Citur uztveršana nav mainīta.

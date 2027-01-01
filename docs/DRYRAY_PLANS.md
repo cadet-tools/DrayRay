@@ -57,7 +57,7 @@ Jāņa lēmums L22: plānu turpina daļās, kas nav atkarīgas no neatrisinātie
 | 04-03, 04-04, 04-06 Google | nē: vajag Jāņa OAuth klientu |
 | **04-05 progresa līkne** | **jā: tikai lasa saglabātās sērijas; uzbūvēts 0.75.0** |
 | 06-02, 06-03 kameras un trases | 06-02 gaida aprobāciju; trases (06-03) balstās uz to pašu vairāku ierīču darbu |
-| 07-01, 07-12 Studio | savietojamība ar vadītāja nodarbību izlabota 0.75.0; scenārija atvēršana sagatavošanā (ST10) maina sagatavošanas skatu, ko Jānis tagad aprobē, tāpēc pēc aprobācijas ([Studio](uzdevumi/07_studio.md)) |
+| 07-01, 07-12 Studio | savietojamība ar vadītāja nodarbību izlabota 0.75.0; pārējie soļi uzbūvēti pēc 0.82.0, testa vidē vēl nav ([Studio](uzdevumi/07_studio.md)) |
 | **08-01, 08-02 izaicinājums un pamatkurss** | **jā; uzbūvēts 0.76.0**. Jānim jāapstiprina nodarbību teksti ([posms](uzdevumi/08_izaicinajumi_kurss.md)) |
 | **K-10 balss komandas** | **jā: lēmums L5 ir pieņemts, uztveršanu neskar; uzbūvēts 0.80.0**, testa vidē ar 0.81.0 ([apraksts](DRYRAY_FUNKCIJAS.md#balss-komandas)) |
 | **09-03 rezultātu tabula PDF un CSV** | **jā: tikai lasa saglabātās sērijas; uzbūvēts 0.77.0** ([posms](uzdevumi/09_vaditajs.md)). CSV bija jau kopš 0.24.1 |
@@ -97,6 +97,7 @@ Posmi 01–09 ir pirmās pārdodamās versijas saturs; 10–12 to padara pārdod
 | Sakārtot visu dokumentāciju pēc faktiskā koda; Outland izdarīto neuzdot Jāņa kontam vēlreiz; saglabāt prasības, lēmumus, aprobāciju un vēsturi | izdarīts 01.01. ([jau izdarītais](nodosana/PARALELA_IZSTRADE.md#2-jau-izdarīts-neuzdot-un-nebūvēt-vēlreiz), [pārņemšanas pārbaude](nodosana/STATUSS.md#pārņemšanas-pārbaude-01012027)) |
 | Divi konti paralēli: Jāņa konts 04. un 10. posms, koordinēšana, integrācija; Outland konts 07. posms un Studio konfigurācijas abos režīmos; viena dokumentācija un viens CONTROL | spēkā ([kārtība](nodosana/PARALELA_IZSTRADE.md), L34) |
 | Reģistrācija un autentifikācija tikai ar Google kontu | 04-04, nesākts (L28) |
+| Studio: scenāriji atveras pareizajā sadaļā, rezultāti saistīti ar tiem, profili, aprīkojuma pārskats, iestatījumi no loga un kopīgie („sāc”, 01.01. 21:57) | uzbūvēts zarā `claude/project-thread-u4vne5`, testa vidē nav ([07. posms](uzdevumi/07_studio.md)) |
 | Lietotāja dati glabājas viņa Google Drive | 04-04, nesākts (L29) |
 | Divi bezmaksas izmēģinājumi; to dati saglabājas arī pēc beigām | 10-01, nesākts (L30); programmas tekstos vēl trīs (10-05) |
 | Licences izsniedz manuāli; īpašnieka panelī kodi, atlaides, bezmaksas licences | 10-03, nesākts (L31) |

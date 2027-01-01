@@ -39,7 +39,9 @@ Lapa ir projekta vadības centrs: paralēlie darbi, rinda uz testa vidi, aprobā
 
 **01.01. vakarā:** ierakstītas īpašnieka atbildes L35–L39 un abu kontu plāns; programma nav mainīta.
 
-**Nākamais:** Studio soļi O1–O4, pēc tam trases O5 ([plāns](nodosana/PARALELA_IZSTRADE.md#3-plāns-pa-soļiem)). Nesāk, līdz īpašnieks dod uzdevumu.
+**Sākts 01.01. 21:57 (īpašnieka vārds „sāc”):** soļi O1–O4 uzbūvēti zarā `claude/project-thread-u4vne5`, pārbaudīti tikai ar imitāciju, **testa vidē nav**. Kas uzbūvēts, kas nav un aprobācijas soļi: [07. posms](uzdevumi/07_studio.md). Datu saskarne Jāņa kontam (J2) ir gatava: [kopīgie dati](nodosana/PARALELA_IZSTRADE.md#6-kopīgie-dati).
+
+**Nākamais:** īpašnieka „jā” jaunai testa versijai; tad ieliet jaunāko `r9jpnf`, dot numuru un izvietot ([kārtība](nodosana/PARALELA_IZSTRADE.md#7-zari-integrācija-un-testa-vide)). Zonu punktus brīvajā treniņā (07-08) un kodus 13.–48. (07-07) nesāk bez īpašnieka „jā”. Pēc Studio aprobācijas trases O5.
 
 ## Jāņa konts
 
