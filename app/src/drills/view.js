@@ -121,6 +121,7 @@ export class DrillView {
     // Zonu lapas vingrinājumā logi punktus skaita un mērķi zīmē pēc lapas.
     session.shooters.forEach((s, w) => { const id = d.parts ? sheetIdOf(d, w) : d.sheet; s.sheet = d.parts && lesson ? MIXED_SHEET : id ? sheetById(id) : null; });
     // Trase: katrai stacijai savu kameru vai telefonu izvēlas tepat, pirms sākuma.
+    if (isCourse(d) && !lesson) session.shooters.forEach((s) => s.setTitleKey('trase.station'));
     this.picks = isCourse(d) ? stationPicks({ session, drill: d, lesson: !!lesson }) : null;
     if (this.picks) this.bar.append(this.picks.node);
     this._build();
@@ -204,7 +205,7 @@ export class DrillView {
 
   close() {
     cancelAnimationFrame(this._watch);
-    this.session?.shooters.forEach((s) => { s.drillBoard = null; s.root.classList.remove('mix-now'); s.marks = []; s.tintSheet = false; s.waitSignal = false; });
+    this.session?.shooters.forEach((s) => { s.drillBoard = null; s.root.classList.remove('mix-now'); s.marks = []; s.tintSheet = false; s.waitSignal = false; s.setTitleKey('person.n'); });
     this.session = null;
     this.lesson = null;
     this.task = null;

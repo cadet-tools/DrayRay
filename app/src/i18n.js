@@ -222,6 +222,8 @@ const TEXTS = {
   'trase.col': ['Stacija', 'Station'],
   'trase.add': ['Pievienot staciju', 'Add a station'],
   'trase.penaltyEach': ['Sods par kļūdu (sekundes)', 'Penalty per error (seconds)'],
+  'trase.perError': ['{s} s par kļūdu', '{s} s per error'],
+  'trase.turn': ['Gaida savu kārtu', 'Waits for its turn'],
   'trase.seconds': ['Laiks kopā ar pāreju (sekundes)', 'Time including moving (seconds)'],
   'trase.cameras': ['Staciju kameras', 'Station cameras'],
   'trase.phone': ['Pievienot telefonu', 'Add a phone'],

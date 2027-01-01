@@ -34,7 +34,9 @@ export function mixMarks(run) {
       s.marks = run.lesson ? own.flatMap((x) => { const n = number(run, p, x.part.window); return marks([x], n).map((m) => ({ ...m, target: n })); }) : marks(own, s.targetIndex + 1);
       const memory = own.some((x) => x.part.drill.rule === 'atmina');
       s.tintSheet = memory && !run.lesson;
-      s.waitSignal = run.phase === 'wait' && memory;
+      // Trasē katrs logs ir stacija: citā stacijā tagad nešauj.
+      const turn = isCourse(run.drill) && !run.lesson && run.phase === 'go' && !own.some((x) => now(x.i));
+      s.waitSignal = (run.phase === 'wait' && memory) || (turn && 'trase.turn');
       s.root.classList.toggle('mix-now', !run.lesson && run.phase === 'go' && run.drill.order !== 'together' && run.playing.length > 1 && own.some((x) => now(x.i)));
     });
   }

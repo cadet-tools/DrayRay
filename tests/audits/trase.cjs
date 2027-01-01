@@ -125,6 +125,7 @@ const G = {
     await p.screenshot({ path: 'shots/trase-gatavs-1366.png' });
     await p.click('#drillStart'); await phase(p, 'go'); await p.waitForTimeout(400);
     ok('pasaka pirmo staciju', /^1\. stacija, mērķis 1/.test(await text(p, '.drill-message')), await text(p, '.drill-message'));
+    ok('logi nosaukti par stacijām, pārējās gaida', (await p.$$eval('.shooter .name', (l) => l.map((x) => x.textContent).join())) === '1. stacija,2. stacija,3. stacija' && (await p.$$eval('.shooter .phase', (l) => l.map((x) => /Gaida savu/.test(x.textContent)).join())) === 'false,true,true', await p.$$eval('.shooter .phase', (l) => l.map((x) => x.textContent)));
     ok('kameru izvēle norises laikā paslēpta', await p.isHidden('.trase-picks'));
     await shot(p, 'camA'); await message(p, '^Šauj: 1');
     await shot(p, 'camB'); // cita stacija pirms laika

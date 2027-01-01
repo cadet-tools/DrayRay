@@ -106,7 +106,8 @@ export class Shooter {
     this.wrongIndex = null;              // kuram šī loga mērķim lapa neder
     this.sheetKnown = false;             // lapa ir salīdzināta; līdz tam zīmējuma figūras nerāda
     this.marks = [];                     // vingrinājuma iekrāsotās vietas (drills/marks.js)
-    this.waitSignal = false;             // vingrinājumā līdz signālam: vēl nav jāšauj
+    this.waitSignal = false;             // vingrinājumā līdz signālam: vēl nav jāšauj; teksta atslēga, ja iemesls ir cits
+    this.titleKey = 'person.n';          // loga virsraksts bez vārda; trasē logs ir stacija
     this.halted = false;                 // „Pārtraukt”: sēriju var turpināt vai pabeigt
     this.controlPos = null;       // vadības lapas lodziņš logā: { x, y } vieta daļās, w lietotāja izvēlētais platums px; null = augšā pa labi
     this.controlSheets = () => []; // vadības lapas ar vietu kadrā (kamera -> lapas); piešķir sesija
@@ -299,7 +300,7 @@ export class Shooter {
     this.elBest = root.querySelector('.s-best');
     this.elAvg = root.querySelector('.s-avg');
 
-    if (this.name) putRaw(this.nameEl, this.name); else put(this.nameEl, 'person.n', { n: this.index });
+    if (this.name) putRaw(this.nameEl, this.name); else put(this.nameEl, this.titleKey, { n: this.index });
     this._labelView();
     BASE_TARGETS.forEach((_, i) => {
       const o = document.createElement('option');
@@ -336,7 +337,8 @@ export class Shooter {
     if (name) putRaw(this.nameEl, name); else put(this.nameEl, 'queue.free');
   }
 
-  get _label() { return this.name || t('person.n', { n: this.index }); }
+  get _label() { return this.name || t(this.titleKey, { n: this.index }); }
+  setTitleKey(key) { this.titleKey = key; if (!this.name) put(this.nameEl, key, { n: this.index }); }
 
   _labelView() { putAttr(this.canvas, 'aria-label', 'win.view', { name: this._label }); }
 
@@ -3036,7 +3038,7 @@ export class Shooter {
         return this.blockedBy() ? ['phase.waitPerson', 'warn'] : ['phase.ready', 'ok'];
       case STATE.ARMED: return ['phase.test', '', { n: this.prepShots.length }];
       case STATE.COUNTDOWN: return ['phase.countdown', 'live'];
-      case STATE.LIVE: if (this.waitSignal) return ['drill.wait', 'warn'];
+      case STATE.LIVE: if (this.waitSignal) return [this.waitSignal === true ? 'drill.wait' : this.waitSignal, 'warn'];
         return ['phase.live', 'live', { n, of }];
       case STATE.PAUSED: return ['phase.paused', 'warn', { n, of }];
       default: {

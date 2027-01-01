@@ -68,6 +68,7 @@ const JOBS = [
   { cmd: `projektors.cjs ${PORT}` },
   // Uztveršanas etalons: tie paši kadri, tie paši notikumi.
   { cmd: `dzinejs.cjs ${PORT}` },
+  ...group('trase.cjs', ['redaktors', 'stacijas', 'parravums', 'vaditajs']),
   ...group('lapas.cjs', ['katalogs', 'druka', 'biblioteka', 'vadiba']),
   // Uztveršanas pamats: imitēti punkti zināmās vietās. K1–K6 šeit netiek vērtētas.
   { cmd: `suite.cjs app ${PORT} score`, expect: '[[10,9,8,5,0]]' }

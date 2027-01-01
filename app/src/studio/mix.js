@@ -74,7 +74,7 @@ export function mixEditor(mix, keep) {
 // Priekšskatījumam: [teksta atslēga, vērtība].
 export function mixFacts(mix) {
   const course = isCourse(mix);
-  return [['mix.order', t(ORDER_KEYS[mix.order])], ...(course ? [['trase.penaltyEach', `${mix.penalty} s`]] : []), ['mix.start', t(hasMemory(mix) ? 'mix.start.memory' : START_KEYS[mix.start])],
+  return [['mix.order', t(ORDER_KEYS[mix.order])], ...(course ? [['trase.penalty', t('trase.perError', { s: mix.penalty })]] : []), ['mix.start', t(hasMemory(mix) ? 'mix.start.memory' : START_KEYS[mix.start])],
     [course ? 'trase.stations' : 'mix.parts', mix.parts.map((p, i) => `${i + 1}. ${[partName(p.exercise, p.shots), p.shots && p.exercise !== 'custom' ? t('mix.shotsN', { n: p.shots }) : '',
       p.points ? t('mix.eachN', { n: p.points }) : '', p.seconds ? `${p.seconds} s` : t('mix.noLimit')].filter(Boolean).join(' · ')}`).join('\n')]];
 }
