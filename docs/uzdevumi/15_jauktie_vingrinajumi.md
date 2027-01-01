@@ -1,6 +1,6 @@
 # 15. Jauktie vingrinājumi Studio
 
-**Testa vidē** ar 0.82.0 (31.12. 17:02, `r9jpnf` `23d1d23`); aprobācijas solis AP-158. Zars `claude/project-thread-heaw0a` ir iekļauts. Vadītāja nodarbība uzbūvēta zarā `claude/project-thread-u4vne5` (testa vidē vēl nav).
+**Testa vidē** ar 0.82.0 (31.12. 17:02, `r9jpnf` `23d1d23`); aprobācijas solis AP-158. Zars `claude/project-thread-heaw0a` ir iekļauts. Vadītāja nodarbība testa vidē ar 0.83.0 (AP-164).
 
 ## Īpašnieka prasība (31.12.2026.)
 
@@ -36,7 +36,7 @@ Testa vidē kopš 31.12. 17:02, pārbaudīts tikai ar imitētu kameru. Nav publi
 - [ ] Ekrānus vēl nav apskatījis cilvēks vai aģents: attēlu atvēršana šajā sesijā bija bloķēta, pārbaudīti tikai izmēri un pārklāšanās. Pirms izvietošanas jāapskata (`tests/audits/shots/jauktais-*.png`)
 - [x] Pilnais komplekts pēc apvienošanas: 181 no 181 lokāli uz `aae8e22`, pēc tam skartās grupas
 - [x] Īpašnieka „jā” testa videi; solis AP-158 CONTROL
-- [x] Vadītāja nodarbība (pēc 0.82.0, testa vidē nav): numuri iet pa lapām kā drukā (divām pozīcijām 1. un 2. ir pirmā lapa, 3. un 4. otrā), programma tos iedala pati (`laneTargets`); punktus katrā lapā nosaka `drills/run.js`, uztveršana nav mainīta; visiem kopā līdz 12 mērķiem. Pārbaude: `scenariji.cjs jauktais`
+- [x] Vadītāja nodarbība (testa vidē ar 0.83.0): numuri iet pa lapām kā drukā (divām pozīcijām 1. un 2. ir pirmā lapa, 3. un 4. otrā), programma tos iedala pati (`laneTargets`); punktus katrā lapā nosaka `drills/run.js`, uztveršana nav mainīta; visiem kopā līdz 12 mērķiem. Pārbaude: `scenariji.cjs jauktais`
 
 Nākamais solis: īpašnieka pārbaude (AP-158 un nodarbība).
 
