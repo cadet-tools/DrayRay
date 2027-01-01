@@ -1,5 +1,7 @@
 # Google klienta izveide (04-03)
 
+**Izdarīts 01.01.2027.:** Client ID ir `app/src/account/config.js`. Atlicis tikai „Publish app” pirms publicēšanas.
+
 Dara īpašnieks vienreiz. Maksas norēķinus neieslēdz. Client ID nav noslēpums; **Client secret un lejupielādēto JSON nesūta un repozitorijā neliek**. Google ekrānu nosaukumi pārbaudīti Google dokumentācijā 01.01.2027.; konsole mēdz tos mainīt.
 
 1. Atver [Google Cloud konsoli](https://console.cloud.google.com/) ar to Google kontu, kuram projekts piederēs (piemēram, cadet.latvia@gmail.com).

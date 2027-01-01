@@ -1,6 +1,6 @@
 # 04. Google konts un progress
 
-**Atbild:** Jāņa Claude konts ([dalījums un sākumpunkts](../nodosana/PARALELA_IZSTRADE.md)). Nesākts: 04-08. Gaida īpašnieku: 04-03 ([instrukcija](../GOOGLE_KLIENTS.md)).
+**Atbild:** Jāņa Claude konts ([dalījums un sākumpunkts](../nodosana/PARALELA_IZSTRADE.md)). Nesākts: 04-08. 04-03 klients izveidots 01.01. ([instrukcija](../GOOGLE_KLIENTS.md)).
 
 **J1, 01.01.2027. (zarā, nav testa vidē):** 04-04 un 04-06 sinhronizācija uzbūvēta (`app/src/sync/`) un pārbaudīta ar imitētu Google (`tests/audits/drive.cjs`); ar īstu Google kontu nav pārbaudīta.
 

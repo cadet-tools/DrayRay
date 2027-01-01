@@ -4,7 +4,7 @@ Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](
 
 ## Nepublicēts (numuru dod, liekot testa vidē)
 
-- Sinhronizācija ar Google Drive (04-04, 04-06): profila segvārds, individuālie rezultāti un to dzēšana, vingrinājums, šāvienu skaits un pamatkursa progress starp viena lietotāja ierīcēm. Stāvoklis redzams konta lapā. Dalībnieku dati netiek sinhronizēti. Kamēr nav Google klienta ID, programmā nekas nemainās. Pārbaudīts tikai ar imitētu Google.
+- Sinhronizācija ar Google Drive (04-04, 04-06): profila segvārds, individuālie rezultāti un to dzēšana, vingrinājums, šāvienu skaits un pamatkursa progress starp viena lietotāja ierīcēm. Stāvoklis redzams konta lapā. Dalībnieku dati netiek sinhronizēti. Ielikts īpašnieka Google klienta ID: poga „Pieteikties ar Google” ir ieslēgta. Pārbaudīts tikai ar imitētu Google.
 - Privātuma politika un noteikumi papildināti.
 
 ## [0.82.0] – 2026-12-31 (testa vidē)

@@ -59,7 +59,10 @@ async function browser() {
   const go = async (route) => { await p.evaluate((r) => { location.hash = `#/${r}`; }, route); await p.waitForSelector(`#info[data-route="${route}"]`, { state: 'visible' }); };
   await p.goto(`${base}#/pieteikties`);
   await p.waitForSelector('#signIn');
-  ok('bez klienta ID poga ir izslēgta, ar žetonu „Izstrādē”', await p.isDisabled('#signIn') && await p.isVisible('#infoBody .wip'));
+  ok('poga ir ieslēgta un pirms nospiešanas Google neielādē', await p.isEnabled('#signIn') && !outside.some((u) => u.includes('google')), outside);
+  await p.evaluate(async () => (await import('/src/account/auth.js')).setAuthProvider(null));
+  await p.waitForSelector('#signIn:disabled');
+  ok('bez klienta ID poga ir izslēgta, ar žetonu „Izstrādē”', await p.isVisible('#infoBody .wip'));
   ok('paroles lauku nav', !(await p.$('#infoBody input[type=password]')));
 
   await p.evaluate(async () => {
