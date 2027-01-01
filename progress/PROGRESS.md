@@ -1,13 +1,13 @@
 # DRYRAY progress un plāns
 
-Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2027-01-01T20:50:33Z.
+Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2027-01-01T21:25:12Z.
 
 Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.82.0 (balss apmācība, jauktie vingrinājumi, vadības lapas zīmējums; gaida tavu pārbaudi). Izvietošanā: nekas.
 
 ## Progress pēc prasību skaita
 
-- Uzbūvēts: 117/145 (81%), kods vai darbs ir gatavs
-- Automātiski pārbaudīts: 107/135 (79%), ar imitētu kameru
+- Uzbūvēts: 119/145 (82%), kods vai darbs ir gatavs
+- Automātiski pārbaudīts: 109/135 (81%), ar imitētu kameru
 - Testa vidē: 90/126 (71%), ir vai ir bijis testa vidē
 - Praktiski aprobēts: 9/133 (7%), Jānis, ar īstām ierīcēm
 - Publicēts: 32/132 (24%), programma izvietota publiskajā vidē
@@ -781,7 +781,7 @@ Pašlaik nekas.
 - B-12 · Vingrinājums pieņem jebkuru mērķa lapu; „Atmiņa” uz mērķa neko neiekrāso · «izskatās ir problēma arī ar mērķa lasīšanu konkrētam uzdevumam un grafisko mērķa attelojumu; atmiņa es pieņemu jābūt mērķim ar figūrām kur iekrāsojas konkrētās figūras kad spiež start un tās pēc laika pazūd un vajag trāpīt tām kas bija iekrāsotas bet tā vietā uzver nepareizo mērķi vingrinājumam un neko nekrāso; nevajag tikai atmiņas labot vingrinājumu tam jābūt visiem pareizi vingrinājumiem katram der savi mērķi nevis jebkurš» (Tavi vārdi (projekta saruna, ar attēliem)) · konstatēta 2026-12-31 0.77.0 · prioritāte augsta · Claude · Gaida Jāņa aprobāciju · labota 0.81.0 · aprobācija: Nav pārbaudīts · https://github.com/cadet-tools/DrayRay/tree/claude/project-thread-phb69s
 - B-11 · Vadības lapas pogas slikti uztver lāzeru · «pārbaudīt kapēc vadības lapu loti slikti uztver tieši lazera trapijumu pa lapas pogām man vairākas reizes jāspīdina lai paņemtu start stop» (Tavi vārdi (projekta saruna, 31.12.)) · konstatēta 2026-12-31 0.77.0 · prioritāte nav noteikta · Claude · Gaida Jāņa aprobāciju · labota 0.81.0 · aprobācija: Nav pārbaudīts · https://dryray-control.cadet-latvia.workers.dev/#defekti
 - K19 · Viltus trāpījumu filtrs nesalīdzina ar stūra koda vietu · «Viltus trāpījumu filtrs nesalīdzina ar koda vietu» (Koda pārbaudes formulējums, ne tavs) · konstatēta 2026-12-31 0.81.0 · prioritāte nav noteikta · Claude · Plānots · aprobācija: Nav pārbaudīts · https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-r9jpnf/docs/DRYRAY_NEATRISINATIE.md
-- B-14 · Kamēr lapa ielādējas, redzams nepareizs teksts par START_WINDOWS.bat · «tas notiek kad neielādē un tur ir nepareizs info» (Tavi vārdi un ekrānuzņēmums (projekta saruna, 01.01.)) · konstatēta 2027-01-01 0.82.0 · prioritāte nav noteikta · Claude (Jāņa konts) · Plānots · aprobācija: Nav pārbaudīts · https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-r9jpnf/app/index.html
+- B-14 · Kamēr lapa ielādējas, redzams nepareizs teksts par START_WINDOWS.bat · «tas notiek kad neielādē un tur ir nepareizs info» (Tavi vārdi un ekrānuzņēmums (projekta saruna, 01.01.)) · konstatēta 2027-01-01 0.82.0 · prioritāte nav noteikta · Claude (Jāņa konts) · Uzbūvēts · aprobācija: Nav pārbaudīts · https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-r9jpnf/app/index.html
 
 ## Tagad notiek
 
@@ -860,7 +860,7 @@ Pašlaik nekas.
 - 03-12 [Publicēts] Rezultātu un rindas ekrāns otram displejam vai projektoram · Claude · 12-25 · Ar projektoru nav pārbaudīts · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: jā
 - 03-13 [Publicēts] Izstrādātāja režīms ar darbību žurnālu · Claude · 12-25 · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: jā
 - 03-14 [Plānots] Darbs bez interneta (03.f), QR abos virzienos · Claude (Jāņa konts) · 12-28 · 1.0 obligāts (L36, 01.01.), pēc tiešsaistes funkcijām (L18). Nepabeigts zarā mwjxn4-03f; jāpārnes uz jauno kodu · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
-- 03-15 [Plānots] Lapa atveras bez interneta, un tajā strādā mērķa atrašana un lāzera uztveršana · Claude (Jāņa konts) · 2027-01-01 · L36, 01.01. Atvērtā lapā tas jau strādā; trūkst atvēršanas un pārlādes bez interneta. Sākums zarā mwjxn4-03f (34b9fab) · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- 03-15 [Automātiskās pārbaudes izturētas] Lapa atveras bez interneta, un tajā strādā mērķa atrašana un lāzera uztveršana · Claude (Jāņa konts) · 2027-01-01 · Uzbūvēts zarā i44km8 (sw.js būvētajā vidē), pārbaudīts ar imitāciju; nav testa vidē, ar īstu ierīci nav pārbaudīts · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 
 ## 04 · Google konts un sinhronizācija
 
@@ -949,7 +949,7 @@ Pašlaik nekas.
 - 10-02 [Atlikts] Cenas un licences veids (tavs lēmums) · Claude · 12-23 · Vajag līdz 1.0 (L16, 30.12.); lēmums pagaidām atlikts (L1) · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - 10-03 [Plānots] Īpašnieka panelis: licenču kodi, atlaides un bezmaksas licences; licences izsniedz manuāli · Claude (Jāņa konts) · 2027-01-01 · L31, 01.01.; pēc 10-01. Termiņš, pagarināšana, atsaukšana un maksājuma atzīme pēc 01.01. uzdevuma · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - 10-04 [Plānots] Licences apliecība darbam bez interneta uz 30 dienām · Claude (Jāņa konts) · 2027-01-01 · L32, 01.01.; kopā ar 10-01 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
-- 10-05 [Plānots] Programmas tekstos un noteikumos divi izmēģinājumi, nevis trīs (LV un EN) · Claude (Jāņa konts) · 2027-01-01 · Tagad kodā un tekstos vēl ir trīs: access/entitlements.js, content/access.js, tests konta.cjs · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- 10-05 [Automātiskās pārbaudes izturētas] Programmas tekstos un noteikumos divi izmēģinājumi, nevis trīs (LV un EN) · Claude (Jāņa konts) · 2027-01-01 · Divi izmēģinājumi kodā un tekstos (zarā i44km8); nav testa vidē · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - 10-06 [Atlikts] Organizāciju vietas: viena licence vairākiem vadītājiem · 2027-01-01 · Pēc 1.0: šobrīd katram vadītājam sava licence (L35, 01.01.) · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - 10-07 [Atlikts] Automatizēta licenču pārdošana · 2027-01-01 · Nākamajās versijās (L31, 01.01.) · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 
