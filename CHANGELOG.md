@@ -2,6 +2,11 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
+## Nav izlaists: trases (zars p5tgyi, testa vidē nav)
+
+- Trases ar stacijām (06-03): Studio „Jauna trase” saliek 2–8 stacijas, katrai savs uzdevums, mērķis un kamera vai telefons. Rezultātā pārejas un šaušanas laiks katrā stacijā, kļūdas un kopējais laiks ar sodu (parasti 5 s par kļūdu). Darbojas individuāli un vadītāja nodarbībā.
+- Ja trases vidū pazūd tās stacijas kamera, kurā šauj, pulkstenis apstājas un pēc atjaunošanas trasi var turpināt.
+
 ## [0.84.0] – 2027-01-02 (testa vidē)
 
 - Sinhronizācija ar Google Drive (04-04, 04-06): profila segvārds, individuālie rezultāti un to dzēšana, vingrinājums, šāvienu skaits un pamatkursa progress starp viena lietotāja ierīcēm. Stāvoklis redzams konta lapā. Vadītāja grupas, dalībnieki ar vārdiem un nodarbību rezultāti sinhronizējas arī, ar dzēšanu (04-08), bet tikai šifrēti ar atsevišķu vismaz 12 zīmju paroli; paroli atjaunot nevar. Ielikts īpašnieka Google klienta ID: poga „Pieteikties ar Google” ir ieslēgta. Pārbaudīts tikai ar imitētu Google.
