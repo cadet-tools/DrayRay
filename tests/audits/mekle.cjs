@@ -259,6 +259,9 @@ const G = {
       // No brīvā treniņa uz precizitātes sēriju: zonu lapa vairs neder.
       await place(p, [A, OUT]);
       await usesNow(p, 1); await is(p, () => !!window.__s.sheetFor());
+      // Brīvajā treniņā izvēlas 5 šāvienus: tā jau ir precizitātes sērija.
+      await p.evaluate(() => document.querySelector('#shotPresets [data-n="5"]').click());
+      ok(`${name}: mainot uz 5 šāvieniem, vajag gredzenu lapu`, await is(p, () => !window.__s.sheetFor() && window.__s.wrongSheet === 'silhouette-zones'), await state(p));
       await training(p, 'p5');
       ok(`${name}: precizitātes sērijā zonas neskaita un lapa neder`, await is(p, () => !window.__s.sheetFor() && window.__s.wrongSheet === 'silhouette-zones'), await state(p));
       noErrors(p); await p.context().close();
