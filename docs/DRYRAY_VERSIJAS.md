@@ -2,7 +2,7 @@
 
 ## Aktīvā versija
 
-Testa vidē: **0.82.0**. Publiskajā vidē un `main`: **0.49.3** (01.01.2027.). Šis fails ar 0.52.0 vairs netiek papildināts; visas versijas ir [CHANGELOG](../CHANGELOG.md).
+Testa vidē: **0.84.0**. Publiskajā vidē un `main`: **0.49.3** (02.01.2027.). Šis fails ar 0.52.0 vairs netiek papildināts; visas versijas ir [CHANGELOG](../CHANGELOG.md).
 
 ## 0.52.0
 

@@ -19,7 +19,7 @@ Pārējos darbus sadala Jāņa konts: dara pats vai, ierakstot to CONTROL darba 
 
 ## 2. Jau izdarīts: neuzdot un nebūvēt vēlreiz
 
-Viss zemāk ir zarā `claude/project-thread-r9jpnf` un testa vidē 0.82.0, pārbaudīts tikai ar imitāciju; īpašnieka praktiskā aprobācija vēl notiek. Pilns saraksts: [funkciju reģistrs](FUNKCIJU_REGISTRS.md) un [CHANGELOG](../../CHANGELOG.md).
+Viss zemāk ir zarā `claude/project-thread-r9jpnf` un testa vidē 0.83.0, pārbaudīts tikai ar imitāciju; īpašnieka praktiskā aprobācija vēl notiek. Pilns saraksts: [funkciju reģistrs](FUNKCIJU_REGISTRS.md) un [CHANGELOG](../../CHANGELOG.md).
 
 | Darbs | Versija | Kur kodā |
 |---|---|---|
