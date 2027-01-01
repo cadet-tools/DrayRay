@@ -20,3 +20,5 @@ export function openStudio({ window: participant = 0 } = {}) {
 
 // Augšējā josla treniņa ekrānā: kopīgais skats.
 document.getElementById('studioBtn')?.addEventListener('click', () => openStudio());
+// Šaurā ekrānā joslā tai nav vietas: tā pati poga ir treniņa iestatījumu galvenē.
+document.querySelector('[data-studio]')?.addEventListener('click', () => openStudio());

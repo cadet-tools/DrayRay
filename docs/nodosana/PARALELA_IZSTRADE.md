@@ -104,8 +104,11 @@ Visbiežāk konfliktē `CHANGELOG.md`, `i18n.js`, `app.js`, `index.html` un `con
 ## 6. Kopīgie dati
 
 - **Drive dokuments** (`dryray-data` v1, `data/model.js`): profils, iestatījumi, rezultāti pēc `eventId`, dzēšanas atzīmes. Grupu rezultāti (`group: true`, `syncable()`) kodā tajā vēl nenonāk; pēc L37 Jāņa konts tos pievieno ar 04-08: tikai paša vadītāja Google kontā, starp viņa ierīcēm, ar dzēšanas atzīmēm, lai izdzēsts dalībnieks neatgriežas no citas ierīces.
-- **Scenārijs** (`dryray-scenario` v1, `scenarios/store.js`): `id`, `rev`, `updated`. Sinhronizācijai vēl vajag dzēšanas atzīmes: tās pievieno Outland, pirms Jāņa konts iekļauj scenārijus Drive dokumentā (O2, J2). Līdz tam scenāriji paliek ierīcē.
-- **Rezultāts** (`dryray-results`, `results.js`): `scenarioId` un `scenarioRev` ir saite uz scenāriju. Vecu ierakstu nepārrēķina.
+- **Scenārijs** (`dryray-scenario` v1, `scenarios/store.js`): `id`, `rev`, `updated`; krātuvē kopš O2 arī `deleted: [{ id, time }]` (tāda pati uzbūve un `DELETED_MAX` kā `data/model.js`). Vecos datus bez `deleted` lasa kā līdz šim; eksporta failā atzīmju nav.
+- **Iestatījumu profils** (`dryray-profile` v1, atslēga `dryray_profiles_v1`, `scenarios/profiles.js`): `id` (`p-…`), `rev`, `created`, `updated`, `name`, `values: { ui, cameraProfile, detectionMode, panel }`, un `deleted`. Ierīču identifikatoru, kalibrācijas, vietu, laukumu un vārdu tajā nav.
+- **Drive savienošanai (J2)** abām bibliotēkām ir viena saskarne (`scenarios/collection.js`), tīkla tajā nav: `library` no `store.js` un `profiles` no `profiles.js`. `snapshot()` dod visu šīs ierīces saturu, `absorb(otrs)` pievieno otras ierīces saturu un atgriež apvienoto (`null`: svešs vai jaunāks formāts, vai nav vietas). Rezultāts nav atkarīgs no secības; dzēstais neatgriežas, ja vien pēc dzēšanas nav labots; no diviem labojumiem paliek vēlākais ar lielāku `rev`. Pārbaude: `scenariji.cjs datori`.
+- **Nodarbības saite uz scenāriju** (`setup.scenario`, `scenarios/link.js`): `{ id, rev, name, exercise, shots, mix? }`, momentuzņēmums. Jauktajam sastāvs ir saitē, tāpēc `setup.exercise: 'mix'` der tikai kopā ar to.
+- **Rezultāts** (`dryray-results`, `results.js`): `scenarioId`, `scenarioRev` un `scenarioName` ir saite uz scenāriju (kopš O1 visiem vingrinājumiem; pirms tam tikai jauktajiem). Vecu ierakstu nepārrēķina.
 - **Pārlūka krātuve:** esošās atslēgas `dryray_…` nepārdēvē. Jaunai atslēgai prefikss `dryray_` un versija beigās, lai „Mani dati” to atrod, lejupielādē un izdzēš. Pieteikšanās žetonus krātuvē neglabā, kā līdz šim.
 - **Izmēģinājumi:** skaita serverī pēc `eventId`; vienu sēriju divreiz neskaita.
 

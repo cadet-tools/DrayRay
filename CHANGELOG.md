@@ -4,11 +4,23 @@ Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](
 
 ## Nepublicēts (numuru dod, liekot testa vidē)
 
-- Sinhronizācija ar Google Drive (04-04, 04-06): profila segvārds, individuālie rezultāti un to dzēšana, vingrinājums, šāvienu skaits un pamatkursa progress starp viena lietotāja ierīcēm. Stāvoklis redzams konta lapā. Vadītājam sinhronizējas arī grupas, dalībnieki ar vārdiem un nodarbību rezultāti, arī dzēšana (04-08); atsevišķas paroles un šifrēšanas nav. Ielikts īpašnieka Google klienta ID: poga „Pieteikties ar Google” ir ieslēgta. Pārbaudīts tikai ar imitētu Google.
+- Sinhronizācija ar Google Drive (04-04, 04-06): profila segvārds, individuālie rezultāti un to dzēšana, vingrinājums, šāvienu skaits un pamatkursa progress starp viena lietotāja ierīcēm. Stāvoklis redzams konta lapā. Vadītāja grupas, dalībnieki ar vārdiem un nodarbību rezultāti sinhronizējas arī, ar dzēšanu (04-08), bet tikai šifrēti ar atsevišķu vismaz 12 zīmju paroli; paroli atjaunot nevar. Ielikts īpašnieka Google klienta ID: poga „Pieteikties ar Google” ir ieslēgta. Pārbaudīts tikai ar imitētu Google.
 - Privātuma politika un noteikumi papildināti.
 - Testa un publiskās vides lapa pēc pirmās ielādes atveras bez interneta (03-15), ar mērķa atpazīšanas bibliotēku. Ar internetu vienmēr ielādē jaunāko versiju. Pārbaudīts tikai ar imitāciju.
 - Ielādes laikā vairs nerāda tekstu par START_WINDOWS.bat (B-14).
 - Bezmaksas izmēģinājumi ir divi, nevis trīs (10-05).
+
+## [0.83.0] – 2027-01-02 (testa vidē)
+
+- Studio scenāriju var atvērt sagatavošanā: vadītāja nodarbībai vai individuāli. Vingrinājums, attālums, pozīcijas un noteikšana jau ir ielikti, un pirms sākuma visu var mainīt.
+- „Izmēģināt bez saglabāšanas”: individuāli izšauj scenāriju, neko neierakstot vēsturē.
+- Rezultātos, vēsturē un CSV redzams scenārijs; vēsturi var filtrēt pēc tā, un scenārija skatā ir ar to šautās sērijas.
+- Studio jauna cilne „Iestatījumi”: no dalībnieka loga tā maina tikai šo logu, citur kopīgos iestatījumus. Tur ir arī aprīkojuma pārskats un skaidrojums, kurš iestatījums ko nosaka.
+- Iestatījumu profili: saglabā iestatījumus ar nosaukumu un ieliek ar vienu pogu.
+- Jauktos vingrinājumus var šaut vadītāja nodarbībā: programma katram dalībniekam iedala mērķus, punktus skaita katrai daļai un kopā.
+- Šaurākā ekrānā Studio atver arī no treniņa iestatījumiem.
+- Izdzēsts scenārijs vai profils atstāj atzīmi, lai tas neatgrieztos, kad būs sinhronizācija ar Google Drive.
+- Labots novecojis Studio teksts par punktiem pēc zonām.
 
 ## [0.82.0] – 2026-12-31 (testa vidē)
 

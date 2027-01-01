@@ -2,7 +2,36 @@
 
 Adrese `#/studio`. Abās vidēs.
 
-## Stāvoklis 01.01.2027. (0.82.0, pārbaudīts kodā; noteicošais, zemāk ir vēsture)
+## Uzbūvēts pēc 0.82.0 (zars `claude/project-thread-u4vne5`; noteicošais)
+
+Pārbaudīts tikai ar imitētu kameru. Testa vidē nav: vajag īpašnieka „jā”.
+
+Pilnais komplekts 01.01.2027. uz `4e1195f`: 187 no 188 grupām, 3497 pārbaudes. Neizturēja `valodas.cjs` (tekstu atslēgu nosaukumi); izlabots `a6932f6` un atkārtotas skartās grupas: `valodas.cjs`, `studio.cjs`, `scenariji.cjs` individuali un iestatijumi, visas izturētas. Sākuma stāvoklis pirms darba atsevišķi nav palaists (0.82.0: 181 no 181).
+
+| Punkts | Kas uzbūvēts |
+|---|---|
+| ST10 | „Atvērt sagatavošanā”: nodarbībā ieliek vingrinājumu, šāvienus, attālumu, pozīcijas un noteikšanu; individuāli atver treniņa sākuma skatu. Pirms sākuma visu var mainīt; sagatavošanā redzams, no kura scenārija, un var to atjaunot vai turpināt bez tā. Drošības apstiprinājums paliek |
+| ST11 | Rezultātā, vēsturē, filtrā un CSV scenārijs; scenārija skatā „Rezultāti ar šo scenāriju”. Vēlāks labojums vēsturi nemaina |
+| 07-01 | „Izmēģināt bez saglabāšanas” (individuāli): neko neraksta vēsturē un tablo |
+| ST02, ST08, 07-09 | Cilne „Iestatījumi”: no dalībnieka loga tikai šis logs, citur kopīgie; kurš līmenis ko nosaka. Ekrānā līdz 1340 px Studio poga ir treniņa iestatījumu galvenē |
+| ST01 | Iestatījumu profili un aprīkojuma pārskats (tas, kas sagatavots vai darbojas; NA19 ierīču reģistrs nav sākts) |
+| ST13 | Dzēšanas atzīmes un divu ierīču apvienošana scenārijiem un profiliem; Drive pieslēdz Jāņa konts (J2) |
+| [Jauktie](15_jauktie_vingrinajumi.md) | Vadītāja nodarbībā: katram dalībniekam savi mērķi vienā logā, punkti pa daļām un kopā |
+| ST16 | 6., 7., 11., 13.: `tests/audits/scenariji.cjs`; 14.: pilnais komplekts |
+
+**Nav:** izmēģināšana vadītāja nodarbībā (tikai individuāli), savs „šaut / nešaut” treniņš, trases un pasākumi (06-03), zonu punkti brīvajā treniņā (07-08) un kodi 13.–48. (07-07; abi pēc īpašnieka „jā”), loga kameras un papildu mērķu maiņa Studio (paliek logā, jo vajag kameras attēlu), kameras uztveršanas slīdņi Studio (paliek treniņa iestatījumos; profils tos ietver).
+
+**Aprobācijas soļi, ko ierakstīt CONTROL kopā ar versiju** (numurus dod tad):
+
+1. Scenārijs nodarbībā: Studio atver savu scenāriju, „Atvērt sagatavošanā”, izej posmus, izšauj sēriju. Jānotiek: viss ielikts, rezultātos redzams scenārijs.
+2. Scenārijs individuāli un „Izmēģināt bez saglabāšanas”. Jānotiek: pēc izmēģinājuma vēsturē jauna ieraksta nav.
+3. Studio no 2. dalībnieka loga: maini „Tvert ap mērķi”. Jānotiek: mainās tikai šis logs.
+4. Iestatījumu profils: saglabā, nomaini iestatījumus, ieliec profilu. Jānotiek: iestatījumi atgriežas.
+5. Jauktais vadītāja nodarbībā ar diviem dalībniekiem un četrām lapām. Jānotiek: katram punkti pa daļām un kopā.
+
+Jāatkārto: AP-128, AP-138, AP-158 un sagatavošanas skata soļi.
+
+## Stāvoklis 01.01.2027. (0.82.0, pirms tā; zemāk ir vēsture)
 
 **Atbild:** Outland Claude konts ([dalījums, sākumpunkts un kopīgie faili](../nodosana/PARALELA_IZSTRADE.md)). Viss uzbūvētais ir testa vidē, gaida īpašnieka aprobāciju; publiski Studio nav.
 

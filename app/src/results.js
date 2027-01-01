@@ -76,13 +76,13 @@ export function clearResults(now = Date.now()) {
 // event, eventName: nodarbība, kurā sērija šauta (dalībnieka telefonā), lai vēsturi var dalīt pa nodarbībām.
 // entry: { exercise, participant, group, distance, set, name, groupName, event, eventName, shots: [{ u, v, score, time, target? }] }
 // target: mērķa numurs, ja logā bija vairāki mērķi vai vingrinājums to zina. byTarget atzīmē ierakstus, kas to saglabā;
-// vecākiem ierakstiem dalījumu pa mērķiem neizdomā. scenarioId, scenarioRev: Studio scenārija momentuzņēmums.
+// vecākiem ierakstiem dalījumu pa mērķiem neizdomā. scenarioId, scenarioRev, scenarioName: Studio scenārija momentuzņēmums.
 // task: ieskaitīts dienas izaicinājums (`day:GGGG-MM-DD`) vai pamatkursa nodarbība (`course:id`).
 // mix: jauktā vingrinājuma nosaukums un daļas (drills/mixView.js mixRecord); šāvienam tad ir part.
 // Ja rezultātu glabāšana privātuma iestatījumos ir izslēgta, neko neraksta.
 const keptShot = (s, paths) => ({ u: s.u, v: s.v, score: s.score, time: s.time, ...(s.target ? { target: s.target } : {}), ...(s.part ? { part: s.part } : {}), ...(paths && s.trace?.length ? { trace: s.trace } : {}) });
 
-export function addResult({ exercise, participant, group = false, distance = null, set = '', name = '', groupName = '', event = '', eventName = '', self = '', scenarioId = '', scenarioRev = 0, task = '', mix = null, shots, paths = false }, now = Date.now()) {
+export function addResult({ exercise, participant, group = false, distance = null, set = '', name = '', groupName = '', event = '', eventName = '', self = '', scenarioId = '', scenarioRev = 0, scenarioName = '', task = '', mix = null, shots, paths = false }, now = Date.now()) {
   const data = read();
   const record = {
     eventId: newId(),
@@ -98,7 +98,7 @@ export function addResult({ exercise, participant, group = false, distance = nul
     ...(event ? { event } : {}),
     ...(eventName ? { eventName } : {}),
     ...(self ? { self } : {}),
-    ...(scenarioId ? { scenarioId, scenarioRev } : {}),
+    ...(scenarioId ? { scenarioId, scenarioRev, ...(scenarioName ? { scenarioName } : {}) } : {}),
     ...(task ? { task } : {}),
     ...(mix ? { mix } : {}),
     byTarget: true,

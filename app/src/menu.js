@@ -15,6 +15,7 @@ import { groupPanel } from './flow/groups.js';
 import { registrationPanel } from './flow/register.js';
 import { loadPeople } from './data/people.js';
 import { BASE_TARGETS } from './targets/codes.js';
+import { MIX_ID, laneTargets, windowsOf } from './drills/mix.js';
 import { fillType, setCameraType, typeSelect } from './cameraTypes.js';
 
 export const STEPS = ['exercise', 'shooters', 'equip', 'form', 'safety', 'list'];
@@ -91,11 +92,11 @@ export class Menu {
     this.registration = registrationPanel({ onNames: fillNames, shiftSize: () => this.shiftSize, onChange: () => this._renderSteps() });
     // Maiņas lielums ir vadītāja izvēle; nepilna pēdējā maiņa to nemaina.
     this.shiftSize = state.shooterCount;
-    onChoice('shooterChooser', 'n', (v) => { audio.click(); state.shooterCount = Number(v); this.shiftSize = state.shooterCount; this.sync(); });
+    onChoice('shooterChooser', 'n', (v) => { audio.click(); this.setPositions(Number(v)); this.sync(); });
     pick('cameraChooser', 'n', 'cameraCount');
     // Jauna noteikšanas vai pozīciju izvēle atceļ logos agrāk mainīto.
     el('setupModeSeg').addEventListener('click', () => { state.windowModes = []; this.onChange(); });
-    for (const id of ['shooterChooser', 'cameraChooser']) el(id).addEventListener('click', () => { state.windowTargets = []; state.windowCameras = []; state.windowAround = []; state.windowView = []; state.windowZones = []; state.windowMasks = []; state.windowMasksOn = []; state.windowExtra = []; state.windowPerTarget = []; state.windowZoom = []; state.windowLaser = []; this.onChange(); });
+    for (const id of ['shooterChooser', 'cameraChooser']) el(id).addEventListener('click', () => { this.forgetWindows(); this.onChange(); });
     onChoice('setupShotPresets', 'n', (v) => { audio.click(); this.setShots(Number(v)); });
     pick('setupModeSeg', 'm', 'detectionMode', String);
     pick('setupCamProfileSeg', 'p', 'cameraProfile', String);
@@ -114,6 +115,42 @@ export class Menu {
         this.sync();
       });
     }
+  }
+
+  setPositions(n) { this.state.shooterCount = n; this.shiftSize = n; }
+
+  // Citam pozīciju vai kameru skaitam logos agrāk mainītais vairs neder.
+  forgetWindows() {
+    for (const key of ['windowTargets', 'windowCameras', 'windowAround', 'windowView', 'windowZones', 'windowMasks', 'windowMasksOn', 'windowExtra', 'windowPerTarget', 'windowZoom', 'windowLaser']) this.state[key] = [];
+  }
+
+  // Jauktajā vingrinājumā dalībniekam vajag vairākus mērķus; tos iedala programma. Vadītāja paša mainītos neaiztiek,
+  // un, izvēloties citu vingrinājumu, katram atkal ir viens mērķis. before: vingrinājums līdz šim.
+  fitMix(before, link) {
+    const { state } = this;
+    if (state.exercise !== MIX_ID) { if (before === MIX_ID) this.forgetWindows(); return; }
+    if (!link?.mix || (before === MIX_ID && state.windowExtra?.some((x) => x?.length))) return;
+    const lanes = laneTargets(windowsOf(link.mix).sheets.length, state.shooterCount);
+    this.forgetWindows();
+    state.windowTargets = lanes.map((x) => x[0]);
+    state.windowExtra = lanes.map((x) => x.slice(1));
+  }
+
+  // Vingrinājums ar tā šāvienu skaitu; „savs skaits” ņem scenārijā ierakstīto.
+  setExercise(s) {
+    this.state.exercise = s.exercise;
+    const own = exercise(s.exercise).shots;
+    if (own === null) this.state.shotCount = s.shots; else if (Number.isFinite(own)) this.state.shotCount = own;
+  }
+
+  // Studio scenārija izvēles sagatavošanā. Loga iestatījumus atmet tikai tad, ja mainās tas, no kā tie atkarīgi.
+  applyScenario(s) {
+    const { state } = this;
+    this.setExercise(s);
+    state.distance = s.distance;
+    if (state.shooterCount !== s.positions) { this.setPositions(s.positions); this.forgetWindows(); }
+    if (state.detectionMode !== s.detection) { state.detectionMode = s.detection; state.windowModes = []; }
+    this.sync();
   }
 
   setShots(n) {

@@ -173,7 +173,7 @@ ok('katram vingrinājumam ir reģistrēts noteikums ar aprēķinu', DRILLS.every
 
 // ---------- Jauktais vingrinājums (Studio) ----------
 {
-  const { cleanMix, mixDrill, windowsOf, mixable } = await import('../../app/src/drills/mix.js');
+  const { cleanMix, mixDrill, laneTargets, windowsOf, mixable } = await import('../../app/src/drills/mix.js');
   const { result, plan, finished } = await import('../../app/src/drills/rules.js');
   const store = await import('../../app/src/scenarios/store.js');
   const run = (raw, shots, ctx = {}, random = () => 0) => { const d = mixDrill(cleanMix(raw), 'x'); const pl = plan(d, d.sheets.length, random); return { d, pl, r: result(d, shots(pl), { ...pl, aspect: 273 / 186, widthCm: 18.6, ...ctx }) }; };
@@ -204,8 +204,10 @@ ok('katram vingrinājumam ir reģistrēts noteikums ar aprēķinu', DRILLS.every
   ok('jauktais: katru derīgo vingrinājumu var vērtēt', mixable().length >= 20 && mixable().every((id) => { const x = run({ parts: [{ exercise: id }, { exercise: 'custom', shots: 1 }] }, () => [ring(1, 5, 2)], { now: 1 }); return Number.isFinite(x.r.max) && x.r.score === 5; }), mixable());
   ok('jauktais: dueļus, kārtas un vairākus mērķus neņem', !['duel-hostage', 'signal', 'call', 'choice', 'free'].some((id) => mixable().includes(id)));
   const s = store.clean({ exercise: 'mix', name: 'x', modes: 'both', mix: { order: 'zz', parts: [{ exercise: 'p5', shots: 7, seconds: 9999 }, { exercise: 'signal' }, { exercise: 'find', points: 3 }] } });
-  ok('jauktais: nederīgu importu sakārto', s.modes === 'solo' && s.mix.order === 'together' && s.mix.parts.map((p) => `${p.exercise}:${p.shots}:${p.seconds}:${p.points}`).join() === 'custom:7:null:null,find:null:30:10' && s.targets.map((x) => x.id).join() === 'rings,shapes', s);
-  ok('jauktais: režīmi', store.obstacles(s, 'leader').join() === 'mix' && !store.obstacles(s, 'solo').length && store.obstacles(store.clean({ exercise: 'mix' }), 'solo').join() === 'parts' && store.same(s, store.clean(JSON.parse(JSON.stringify(s)))));
+  ok('jauktais: nederīgu importu sakārto', s.modes === 'both' && s.mix.order === 'together' && s.mix.parts.map((p) => `${p.exercise}:${p.shots}:${p.seconds}:${p.points}`).join() === 'custom:7:null:null,find:null:30:10' && s.targets.map((x) => x.id).join() === 'rings,shapes', s);
+  const two = store.clean({ ...s, positions: 2 });
+  ok('jauktais nodarbībā: numuri iet pa lapām, tāpat kā drukā', JSON.stringify(laneTargets(2, 2)) === '[[0,2],[1,3]]' && laneTargets(3, 8)[7].join() === '7' && two.targets.map((x) => x.id + x.n).join() === 'rings2,shapes2', two.targets);
+  ok('jauktais: režīmi', !store.obstacles(s, 'leader').length && store.obstacles({ ...s, positions: 7 }, 'leader').join() === 'mix' && !store.obstacles(s, 'solo').length && store.obstacles(store.clean({ exercise: 'mix' }), 'solo').join() === 'parts' && store.same(s, store.clean(JSON.parse(JSON.stringify(s)))));
 }
 
 process.exit(bad ? 1 : 0);

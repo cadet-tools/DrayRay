@@ -647,9 +647,9 @@ const G = {
       ok(`${width}: redaktors ietilpst platumā`, await fits());
       await p.screenshot({ path: `shots/jauktais-redaktors-${width}.png`, fullPage: true });
       await p.click('[data-key=sc-save]');
-      ok(`${width}: priekšskatījums pasaka sastāvu un režīmus`, (await text(p, '.sc-contents, .sc-preview')).includes('5 p. par pareizu') && await p.$('.sc-compat li[data-mode=leader].no') && await p.$('.sc-compat li[data-mode=solo].yes'));
+      ok(`${width}: priekšskatījums pasaka sastāvu un režīmus`, (await text(p, '.sc-contents, .sc-preview')).includes('5 p. par pareizu') && await p.$('.sc-compat li[data-mode=leader].yes') && await p.$('.sc-compat li[data-mode=solo].yes'));
       await p.screenshot({ path: `shots/jauktais-studio-${width}.png`, fullPage: true });
-      await p.click('[data-key=sc-start]');
+      await p.click('[data-key=sc-use]');
       await p.click('#safetyOk');
       await p.waitForFunction(() => document.querySelector('#drillStart') && !document.querySelector('#drillStart').disabled, null, { timeout: 40000 });
       ok(`${width}: katram logam sava lapa`, (await p.$$eval('.target-select', (l) => l.slice(0, 2).map((x) => x.value))).join() === `${rings},${figures}`, await p.$$eval('.target-select', (l) => l.map((x) => x.value)));
@@ -677,7 +677,7 @@ const G = {
       const kept = await history(p);
       ok(`${width}: vēsturē viens ieraksts ar daļām`, kept.length === 1 && kept[0].exercise === 'mix' && kept[0].mix.name === 'Gredzeni un atmiņa' && kept[0].total === ringPoints + 15 && kept[0].scenarioId && kept[0].shots.every((s) => s.part), kept);
       await p.click('#drillResult [data-route=studio]');
-      await p.waitForSelector('.studio [data-key=sc-start]');
+      await p.waitForSelector('.studio [data-key=sc-use]');
       await p.evaluate(() => { location.hash = '#/progress'; });
       await p.click('.hist-item');
       ok(`${width}: vēsturē katrai daļai savs mērķis`, (await p.$$eval('.hist-mix figure', (l) => l.map((f) => f.querySelectorAll('.dt-shot').length))).join() === '3,4' && (await text(p, '.hist-head b')) === `${ringPoints + 15} / 45`);
@@ -696,7 +696,7 @@ const G = {
     });
     await p.locator('.sc-card', { hasText: 'Two in a row' }).click();
     ok('angļu priekšskatījumā nav latviešu burtu', !/[āčēģīķļņšūž]/i.test(await text(p, '.sc-preview')), await text(p, '.sc-preview'));
-    await p.click('[data-key=sc-start]'); await p.click('#safetyOk');
+    await p.click('[data-key=sc-use]'); await p.click('#safetyOk');
     await p.waitForFunction(() => document.querySelector('#drillStart') && !document.querySelector('#drillStart').disabled, null, { timeout: 40000 });
     ok('vienai lapai viens logs', (await p.$$('#shooterGrid .shooter')).length === 1);
     await p.click('#drillStart'); await phase(p, 'go'); await settle(p);

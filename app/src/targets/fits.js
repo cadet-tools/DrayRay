@@ -20,3 +20,10 @@ export function sheetsFor(id) {
 
 // Derīgās lapas šim logam: jauktajā vingrinājumā katram logam savas (setup.windowSheets), citur visiem vienas.
 export const wantedFor = (setup, shooter) => setup.windowSheets?.[shooter.index - 1] || setup.sheets;
+
+// Nodarbībā jauktā vingrinājuma lapas ir vienā logā (setup.ownSheets): zemākajam dalībnieka mērķa numuram pirmā lapa utt.
+export function wantedAt(setup, shooter, index) {
+  if (!setup.ownSheets) return wantedFor(setup, shooter);
+  const own = [shooter.targetIndex, ...shooter.extras.map((x) => x.index)].sort((a, b) => a - b);
+  return setup.ownSheets[own.indexOf(index)] || setup.sheets;
+}

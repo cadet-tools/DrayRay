@@ -372,7 +372,7 @@ div.ex-card.selected{border:3px solid var(--ink)}
   #app .apphead .brand{grid-area:1/1;justify-self:start;min-width:0}
   #app .apphead .brand .brand-full{display:block;height:24px;max-width:100%;object-fit:contain}
   #app .apphead .brand .brand-mark{display:none}
-  #app .apphead h1{grid-area:2/1/auto/-1}
+  #app .app-title{grid-area:2/1/auto/-1}
   #app .actions{grid-area:1/2}
 }
 @media (max-width:360px){
@@ -1678,8 +1678,9 @@ dialog.lesson-zoom[open]{box-sizing:border-box;position:fixed;inset:0;margin:0;w
 .hist-event > .target-split{padding-inline:10px}
 
 @media (max-width:1440px){#studioBtn span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
-/* Šaurākā ekrānā augšējā joslā pogai nav vietas (josla pārlūztu); Studio atver no loga iestatījumiem. */
-@media (max-width:1340px){#studioBtn{display:none}}
+/* Šaurākā ekrānā augšējā joslā pogai nav vietas (josla pārlūztu); tad tā ir treniņa iestatījumu galvenē. */
+.studio-more{display:none}
+@media (max-width:1340px){#studioBtn{display:none}.studio-more{display:inline-flex;align-items:center;gap:6px;margin-left:auto}}
 
 /* ---------- Dienas izaicinājums un pamatkurss (posms 08) ---------- */
 .day-card,.basic{align-self:stretch;min-width:0}
