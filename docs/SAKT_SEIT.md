@@ -19,7 +19,7 @@
 | 9. Gaida testa vidi | nekas |
 | 10. Gaida aprobāciju | skaitu rāda CONTROL (152 soļi, versijas 0.55.0–0.82.0); [skaitīšana](nodosana/CONTROL_UN_APROBACIJA.md), [aprobācijas plāns](nodosana/APROBACIJAS_PLANS.md) |
 | 11. Defekti, kas gaida labojumu | B-02 (labojumā), B-04, B-14, K1, K2, K3, K5, K6, K17, K19; pārējie gaida atkārtotu pārbaudi ([saraksts](nodosana/APROBACIJAS_PLANS.md#d-defekti)) |
-| 12. Gaida īpašnieka lēmumu | CONTROL L1, L24, L35 līdz L39 ([jautājumi](DRYRAY_NEATRISINATIE.md#jautājumi-īpašniekam-01012027)) |
+| 12. Gaida īpašnieka lēmumu | CONTROL L1, L24 ([jautājumi](DRYRAY_NEATRISINATIE.md#jautājumi-īpašniekam-01012027)) |
 | 13. Vajadzīgās piekļuves | 7. sadaļa |
 | 14. Testi un izvietošana | 6. sadaļa |
 | 15. Iepriekšējas versijas atjaunošana | 8. sadaļa |
@@ -96,8 +96,8 @@ Ar īstu aprīkojumu nav pārbaudīts: global shutter kamera ar IR lāzeru, vair
 ## 5. Atvērtie darbi
 
 - **Gaida īpašnieku:** testa versijas aprobācija CONTROL panelī; praktiskie testi ar IR aprīkojumu; Google OAuth klients; [atklātie jautājumi](DRYRAY_NEATRISINATIE.md#jautājumi-īpašniekam-01012027).
-- **Sadalīts:** 04. un 10. posms Jāņa kontam, 07. posms Outland kontam ([sākumpunkti](nodosana/PARALELA_IZSTRADE.md#3-sākumpunkti)).
-- **Vēl nesadalīts 1.0 apjomā:** trases (06-03), trāpījumu glabāšana telefonā (T-13), darbs bez interneta (03-14), šāviena ceļš (02-05), 09-02, 09-04, 11. posms ar K1, K2, K3, K5, K6, K17 un K19, 12. posms, B-14.
+- **Sadalīts:** Outland kontam 07. posms, pēc tam trases (06-03); Jāņa kontam 04. un 10. posms un viss pārējais ([plāns pa soļiem](nodosana/PARALELA_IZSTRADE.md#3-plāns-pa-soļiem)).
+- **Pārējais 1.0 apjomā (sadala Jāņa konts):** trāpījumu glabāšana telefonā (T-13), darbs bez interneta (03-14, 03-15), šāviena ceļš (02-05), 09-02, 09-04, 11. posms ar K1, K2, K3, K5, K6, K17 un K19, 12. posms, B-14.
 - **Pēc 1.0:** Arduino un citi ārējie mērķi, cita veida reģistrācija, automātiska licenču pārdošana, citas projektora spēles, IP kameras. Pilnais saraksts: [1.0 apjoms](nodosana/PLANS_1_0.md).
 - Publicēšana: tikai pēc Jāņa vārda; vispirms atjaunošanas zars no `main`. `main` commit ziņā `[tikai publiska]` publicē, neaiztiekot testa vidi.
 

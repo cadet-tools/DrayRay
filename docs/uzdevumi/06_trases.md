@@ -1,5 +1,7 @@
 # 06. Trases un taktiskie uzdevumi
 
+**Atbild:** Outland Claude konts, pēc Studio (L38, [plāns](../nodosana/PARALELA_IZSTRADE.md#3-plāns-pa-soļiem)).
+
 ## Darbi
 1. Trase: stacijas, katrai uzdevums un secība. Dators arī ir stacija.
 2. Ceļš: datorā izvēlas trasi → telefons noskenē QR → aiznes telefonu → dators tver savus mērķus, telefons savus → kopējs rezultāts.

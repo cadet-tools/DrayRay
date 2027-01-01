@@ -1,6 +1,6 @@
 # Sākotnējais 13 posmu plāns un DRYRAY 1.0
 
-Jāņa virziens: **līdz 1.0 jāizpilda sākotnējais 13 posmu plāns** (30.12.2026.), **izņemot 13. posmu** (01.01.2027.). Mērķis: ap 2027. gada janvāra vidu, neizlaižot pārbaudes. Plāns: [DRYRAY_PLANS](../DRYRAY_PLANS.md) un [uzdevumi 01–13](../uzdevumi/); sākotnējā redakcija [arhīvā](../arhivs/DRYRAY_PLANS_sakotnejais.md). Papildinājumi, kas pieskaitīti posmiem: [F01–F10](../uzdevumi/14_rezimi_un_8_pozicijas.md) un 8 pozīcijas (06, 09), [ST01–ST16](../uzdevumi/07_studio_ST_uzdevums.md) (07), ceļvedis (07-10), sadaļas T (uztveršana), CF (vides), K (caurviju prasības). Apjomu Jānis noteica 30.12.2026. (CONTROL L16–L18) un 01.01.2027. (L28–L33); prasību sadalījumu pa rindām pēc šiem lēmumiem veica aģents.
+Jāņa virziens: **līdz 1.0 jāizpilda sākotnējais 13 posmu plāns** (30.12.2026.), **izņemot 13. posmu** (01.01.2027.). Mērķis: ap 2027. gada janvāra vidu, neizlaižot pārbaudes. Plāns: [DRYRAY_PLANS](../DRYRAY_PLANS.md) un [uzdevumi 01–13](../uzdevumi/); sākotnējā redakcija [arhīvā](../arhivs/DRYRAY_PLANS_sakotnejais.md). Papildinājumi, kas pieskaitīti posmiem: [F01–F10](../uzdevumi/14_rezimi_un_8_pozicijas.md) un 8 pozīcijas (06, 09), [ST01–ST16](../uzdevumi/07_studio_ST_uzdevums.md) (07), ceļvedis (07-10), sadaļas T (uztveršana), CF (vides), K (caurviju prasības). Apjomu Jānis noteica 30.12.2026. (CONTROL L16–L18) un 01.01.2027. (L28–L33, L35–L37); prasību sadalījumu pa rindām pēc šiem lēmumiem veica aģents.
 
 ## Īpašnieka lēmumi par apjomu (01.01.2027.)
 
@@ -12,8 +12,11 @@ Jaunākie; kur atšķiras no 30.12., spēkā ir šie.
 - **L31.** Licences izsniedz manuāli; īpašnieka panelī kodi, atlaides un bezmaksas licences. Automatizēta pārdošana pēc 1.0.
 - **L32.** Bezsaistes licences apliecība uz 30 dienām ir 1.0.
 - **L33.** Arduino un citu ārējo mērķu integrācija pēc 1.0; 13. posms vairs nav 1.0 daļa.
+- **L35.** Katram vadītājam sava licence; viena licence vairākiem vadītājiem pēc 1.0.
+- **L36.** Bez interneta strādā viss treniņš, arī mērķa atrašana un lāzera uztveršana.
+- **L37.** Nodarbību dati ar dalībnieku vārdiem sinhronizējas vadītāja Google Drive starp viņa ierīcēm; pēc 1.0 veidu pārskatīs.
 
-Kurš Claude konts ko dara: [paralēlais darbs](PARALELA_IZSTRADE.md). Vēl neatbildēti jautājumi, kas ietekmē apjomu: [L35–L39](../DRYRAY_NEATRISINATIE.md#jautājumi-īpašniekam-01012027).
+Kurš Claude konts ko dara: [paralēlais darbs](PARALELA_IZSTRADE.md). Vēl neatbildēts, kas ietekmē apjomu: [L1](../DRYRAY_NEATRISINATIE.md#jautājumi-īpašniekam-01012027).
 
 ## Īpašnieka lēmumi par apjomu (30.12.2026.)
 
@@ -23,18 +26,19 @@ Kurš Claude konts ko dara: [paralēlais darbs](PARALELA_IZSTRADE.md). Vēl neat
 
 ### Darba bez interneta vieta 1.0 plānā
 
-Iepriekšējie lēmumi paliek spēkā: darbs bez interneta nav steidzams, un to realizē pēc tiešsaistes funkcijām ([03. posma L5](../uzdevumi/03_savienojums.md)). Tas ir 13 posmu plāna daļa, tāpēc jāizdara līdz 1.0.
+L36 (01.01.2027.): bez interneta jāstrādā visam treniņam. Savienojumu bez interneta joprojām realizē pēc tiešsaistes funkcijām ([03. posma L5](../uzdevumi/03_savienojums.md)). Tas ir 13 posmu plāna daļa, tāpēc jāizdara līdz 1.0.
 
 | Kas jāstrādā bez interneta | Posms | Kad |
 |---|---|---|
 | Datora un telefona savienojums ar QR abos virzienos, lapas atvēršana, rezultāta QR (03-14) | [03.f](../uzdevumi/03_savienojums.md) | pēc 03. posma tiešsaistes daļas aprobācijas; darbs sākts zarā `mwjxn4-03f`, jāpārnes uz jauno kodu |
+| Lapas atvēršana bez interneta un automātiskā mērķa atrašana (03-15, L36) | [izvērtējums](../DRYRAY_BEZSAISTE.md) | var sākt uzreiz; sākums zarā `mwjxn4-03f` (`34b9fab`) |
 | Treniņš bez interneta, vēlāk progress sinhronizējas | [04](../uzdevumi/04_google_progress.md) | kopā ar Google sinhronizāciju |
 | Trase ar trim stacijām bez interneta un ar pārrāvumu | [06](../uzdevumi/06_trases.md) | pēc 03.f |
 | Licences apliecība uz 30 dienām | [10](../uzdevumi/10_licences.md) | kopā ar licencēm |
 
-Automātiskajai mērķa atrašanai pēc lapas atvēršanas bez interneta vēl vajag OpenCV.js failu projektā ([izvērtējums](../DRYRAY_BEZSAISTE.md)). 13 posmu uzdevumos tas nav atsevišķi prasīts, un Jāņa lēmuma par to nav (jautājums L36); pirms tam vajag salīdzinājumu ar īstu kameru. Manuālā noteikšana bez interneta strādā.
+Testa un publiskajā vidē mērķa atrašanas bibliotēka jau ir vietnes pašas fails; trūkst lapas atvēršanas bez interneta ([izvērtējums](../DRYRAY_BEZSAISTE.md)).
 
-## Līdz 1.0: vēl jāizdara vai jāaprobē (101)
+## Līdz 1.0: vēl jāizdara vai jāaprobē (102)
 
 | ID | Posms | Prasība | Statuss |
 |---|---|---|---|
@@ -52,11 +56,13 @@ Automātiskajai mērķa atrašanai pēc lapas atvēršanas bez interneta vēl va
 | T-14 | T | Tuvināšanas lodziņā izvēle «nemainīt loga izmēru, mainīt skatu» | gaida aprobāciju |
 | T-15 | T | 10 sekunžu atskaite tveršanas laukumam | gaida aprobāciju |
 | T-16 | T | Tuvināšanas poga loga augšējā pogu rindā, nevis kameras attēla vidū | gaida aprobāciju |
-| 03-14 | 03 | Darbs bez interneta (03.f), QR abos virzienos | atlikts: pēc tiešsaistes funkcijām; vieta plānā augstāk |
+| 03-14 | 03 | Darbs bez interneta (03.f), QR abos virzienos | plānots: pēc tiešsaistes funkcijām; vieta plānā augstāk |
+| 03-15 | 03 | Lapa atveras bez interneta, un tajā strādā mērķa atrašana un lāzera uztveršana | plānots |
 | 04-03 | 04 | Google pieslēgšanās klients tavā kontā | plānots |
 | 04-04 | 04 | Pieslēgšanās ar Google un sinhronizācija ar Drive | plānots |
 | 04-05 | 04 | Progresa līkne, datu lejupielāde un dzēšana | gaida aprobāciju |
 | 04-06 | 04 | Vēsturi saglabāt Google kontā (arī dalībniekam) | plānots |
+| 04-08 | 04 | Vadītāja nodarbību dati ar dalībnieku vārdiem sinhronizējas starp viņa ierīcēm caur Google Drive | plānots |
 | 05-01 | 05 | Individuālie veidi un seši dueļi | gaida aprobāciju |
 | 05-02 | 05 | Taktiskie vingrinājumi ar laiku un signālu | gaida aprobāciju |
 | 05-03 | 05 | Jauni mērķi: silueti, ķīlnieks, galva, figūras ar cipariem, punkti 1–10, sektoru disks, vadības lapa | gaida aprobāciju |
@@ -112,7 +118,6 @@ Automātiskajai mērķa atrašanai pēc lapas atvēršanas bez interneta vēl va
 | 10-03 | 10 | Īpašnieka panelis: licenču kodi, atlaides un bezmaksas licences; licences izsniedz manuāli | plānots |
 | 10-04 | 10 | Licences apliecība darbam bez interneta uz 30 dienām | plānots |
 | 10-05 | 10 | Programmas tekstos un noteikumos divi izmēģinājumi, nevis trīs (LV un EN) | plānots |
-| 10-06 | 10 | Organizāciju vietas: viena licence vairākiem vadītājiem | plānots |
 | 11-01 | 11 | Praktiskā sistēmas un drošības pārbaude ar īstu aprīkojumu | izstrādē |
 | 11-03 | 11 | K1: nekustīgs gaišs laukums bloķē trāpījumus | plānots |
 | 11-04 | 11 | K2: IR profils bez manuālas ekspozīcijas neieskaita | plānots |
@@ -190,15 +195,16 @@ Publicēts nenozīmē praktiski aprobēts; skat. aprobācijas plānu.
 | K-07 | K | Progresa lapu atjaunot pēc katra notikuma: obligāta prasība dokumentos | apvienots |
 | K-09 | K | Progress lasāms arī AI (PROGRESS.md un data.json), saite dokumentos | apvienots |
 
-## Apstiprināts, bet pēc 1.0 (5)
+## Apstiprināts, bet pēc 1.0 (6)
 
-Jāņa lēmumi L18, L28, L31 un L33.
+Jāņa lēmumi L18, L28, L31, L33 un L35.
 
 | ID | Posms | Prasība | Statuss |
 |---|---|---|---|
 | 04-07 | 04 | Cita veida kontu reģistrācija, ne tikai Google | atlikts |
 | 05-08 | 05 | Citas projektora spēles: krītoši un kustīgi mērķi, ātrums, izsekošana, virtuāla šautuve | plānots |
 | 06-05 | 06 | IP kameras (ieplānot, vēlāk) | plānots |
+| 10-06 | 10 | Organizāciju vietas: viena licence vairākiem vadītājiem | atlikts |
 | 10-07 | 10 | Automatizēta licenču pārdošana | atlikts |
 | 13-01 | 13 | Arduino mērķis caur USB, skice un shēma | atlikts |
 

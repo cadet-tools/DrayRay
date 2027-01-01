@@ -14,7 +14,7 @@ Adrese `#/studio`. Abās vidēs.
 | ST04 | uzbūvēts | jauktie vingrinājumi vadītāja nodarbībā |
 | ST08 | daļēji | redzami iestatījumu līmeņi, pārējie loga iestatījumi |
 | ST09 | uzbūvēts | druka uz papīra; kodu komplekti 13.–48. (07-07); uzraksts par zonu punktiem novecojis (07-08) |
-| ST10 | nav | poga „Atvērt sagatavošanā” ir izslēgta ar žetonu „Izstrādē”; gaida CONTROL L39 |
+| ST10 | nav | poga „Atvērt sagatavošanā” ir izslēgta ar žetonu „Izstrādē”; pirmais darbs, sagatavošanas skatu drīkst mainīt (L39) |
 | ST11 | daļēji | `scenarioId` un `scenarioRev` aizpilda tikai jauktie vingrinājumi |
 | ST13 | vietējā glabāšana ir | Drive pēc 04-04; vajag dzēšanas atzīmes |
 | ST14 | daļēji | planšete, skaidrojumi scenārijiem |

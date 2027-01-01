@@ -8,11 +8,8 @@ Uz šiem jautājumiem dokumentos atbildes nav. Atbildes ieraksta CONTROL lēmumo
 |---|---|---|---|
 | L1 | Cenas, licenču veidi un termiņi, juridiskā persona | kodu un atlaižu sistēmu var būvēt bez cenām; veidi un termiņi vajadzīgi pirms paneļa pabeigšanas | 10. un 12. posma pabeigšanu |
 | L24 | Vai pamatkursa astoņu nodarbību teksti der? | apskatīt testa vidē | tikai norādi „Melnraksts” |
-| L35 | Vai organizāciju vietas (viena licence vairākiem vadītājiem) vajag 1.0? 01.01. lēmumos tās nav minētas; agrāk tās bija plānā ar oficiālo e-pastu, bet tagad reģistrācija ir tikai ar Google | pēc 1.0; 1.0 pietiek ar personīgo un vadītāja licenci | 10. posma apjomu |
-| L36 | Vai automātiskajai mērķa atrašanai jāstrādā arī bez interneta jau 1.0? | jā, pievienojot OpenCV failu projektā (ap 10 MB); pirms tam salīdzināt ar īstu kameru | bezsaistes apjomu |
-| L37 | Kur glabāt vadītāja nodarbību datus ar dalībnieku vārdiem? Tagad tie paliek vadītāja ierīcē; lēmums „dati lietotāja Google Drive” to neprecizē | atstāt ierīcē; Drive glabā paša lietotāja rezultātus | 04. posma apjomu |
-| L38 | Kurš konts dara nesadalītos 1.0 darbus: trases, trāpījumi telefonā, darbs bez interneta, trāpījumu reģistrācijas kļūdas, publicēšanas sagatavošana, B-14 | pēc Studio trases Outland kontam; pārējo sadala Jāņa konts kā koordinators | šo darbu sākšanu |
-| L39 | Vai Studio drīkst mainīt sagatavošanas skatu, kamēr to aprobē (scenārija atvēršana, ST10)? | jā; pēc tam atkārtot tikai skartos soļus | pirmo Studio darbu |
+
+L35–L39 atbildēti 01.01.2027. vakarā: [lēmumi](DRYRAY_DECISIONS.md#01012027-vakarā-atbildes-l35l39).
 
 **Vajag īpašnieka darbību, ne lēmumu:** izveidot Google OAuth klientu ([soļi](DRYRAY_ARCHITECTURE.md#google-cloud-projekts-jāņa-soļi)); praktiskā aprobācija CONTROL; pārbaudes ar IR aprīkojumu. Pirms pārdošanas: domēns dryray.lv, repozitorija privātums, juridiskā pārbaude, arī par bērnu kontiem.
 
@@ -26,7 +23,7 @@ Uz šiem jautājumiem dokumentos atbildes nav. Atbildes ieraksta CONTROL lēmumo
 - Brīdinājumu kartītes 0.81.0: vienkrāsainu attēlu bez malām (tukša siena) sauc par aizsegtu kameru; labojums testa vidē ar 0.82.0, gaida aprobāciju.
 - Balss klausīšanās (0.82.0) mērīta ar īstu cilvēku angļu vārdu ierakstiem un imitētu attālumu, pārlūkā pārbaudīta ar mākslīgu balsi; vajag pārbaudi ar cilvēku, īstu mikrofonu un šautuves troksni. Skaļā fonā vārdu var nesadzirdēt; ļoti līdzīgu vārdu („Uguns”) var sajaukt.
 - Ielādes laikā tiešsaistē redzams nepareizs teksts par START_WINDOWS.bat (Jānis 01.01., B-14): „tas notiek kad neielādē un tur ir nepareizs info”. `app/index.html` `#boot`. Nav labots; priekšlikums: vispirms „Ielādē…”, pēc brīža „Pārlādē lapu”, START_WINDOWS.bat tikai vietējā adresē.
-- Programmā vēl rakstīts „3 izmēģinājumi”; pēc 01.01. lēmuma tie ir 2. Labo kopā ar 04. un 10. posmu ([vietas](nodosana/PARALELA_IZSTRADE.md#3-sākumpunkti)).
+- Programmā vēl rakstīts „3 izmēģinājumi”; pēc 01.01. lēmuma tie ir 2. Labo kopā ar 04. un 10. posmu ([vietas](nodosana/PARALELA_IZSTRADE.md#3-plāns-pa-soļiem)).
 - Pilnais pārbaužu komplekts GitHub uz precīzā 0.82.0 commit nav izturēts; obligāts pirms publicēšanas ([stāvoklis](HANDOFF.md#pārbaužu-stāvoklis)).
 - K19: viltus trāpījumu filtrs nesalīdzina ar stūra koda vietu; labo 11. posmā.
 - Ceļvedis: 0.74.1 labojumi testa vidē gaida aprobāciju; „Jaunums” atzīme un 2. soļa pārskatīšana vēl nav.

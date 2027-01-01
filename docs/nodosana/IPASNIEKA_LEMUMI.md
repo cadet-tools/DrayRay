@@ -30,15 +30,16 @@ Pilns saraksts ir [AGENTS.md](../../AGENTS.md). Papildus:
 | Izglītība | spēļu sadaļa ir arhīvā un netiek atjaunota; vēsturiskajās versijās saglabāta |
 | Komandas un apmācība | šautuves komandu materiāla formulējumus un secību nepārstāsta; kļūdu analīzē nosauc kļūdu un ieteikumu, rādot tikai iespējamos cēloņus |
 | Balss komandas, spoguļošana | balss komandas ieviesīs (28.12., aizstāj agrāko „atlikts”; uzbūvētas 0.80.0); spoguļošana ieviesta |
-| Darbs bez interneta | nav steidzams; pēc tiešsaistes funkcijām, bet līdz 1.0 ([vieta plānā](PLANS_1_0.md#darba-bez-interneta-vieta-10-plānā), 30.12.) |
+| Darbs bez interneta | 1.0 versijā bez interneta strādā viss treniņš, arī lāzera uztveršana (01.01.2027., L36); savienojums bez interneta pēc tiešsaistes funkcijām ([vieta plānā](PLANS_1_0.md#darba-bez-interneta-vieta-10-plānā), 30.12.) |
 | Vairākas kameras, pozīcijas | līdz 12 mērķiem personai, telefoni un USB, vēlāk IP; līdz 8 pozīcijām (29.12.) |
 | Aprobācija | DRYRAY CONTROL (29.12.); kad gatavs K-19, arī panelis esošajā testa vidē, ar to pašu datu uzskaiti (30.12., L20) |
 | Zaru konsolidācija, paralēla izstrāde, publicēšana | pēc P16–P25 viena testa versija; izstrāde turpinās paralēli aprobācijai; publiski pakāpeniski pēc apstiprinājuma (30.12., L21–L23) |
 | Testu apjoms | pilnie testi nopietnām izmaiņām un publiskajai videi; sīki labojumi ar `[sikums]` (28.12.) |
-| Izmēģinājumi un licences | 2 bezmaksas izmēģinājumi, dati pēc tiem saglabājas; licences izsniedz manuāli, īpašnieka panelī kodi, atlaides un bezmaksas licences; apliecība bez interneta 30 dienas; automātiska pārdošana pēc 1.0 (01.01.2027., CONTROL L30–L32) |
+| Nodarbību dati | ar dalībnieku vārdiem sinhronizējas vadītāja Google Drive starp viņa ierīcēm, kā RouteMaster; 1.0 kārtība, vēlāk pārskatīs (01.01.2027., L37) |
+| Izmēģinājumi un licences | 2 bezmaksas izmēģinājumi, dati pēc tiem saglabājas; licences izsniedz manuāli, īpašnieka panelī kodi, atlaides un bezmaksas licences; katram vadītājam sava (L35); apliecība bez interneta 30 dienas; automātiska pārdošana pēc 1.0 (01.01.2027., CONTROL L30–L32) |
 | DRYRAY 1.0 | mērķis ap 2027. gada janvāra vidu. **Grozīts 01.01.2027. (L33): Arduino un citi ārējie mērķi, tātad 13. posms, ir pēc 1.0.** Pārējais spēkā: līdz 1.0 jāizpilda sākotnējais 13 posmu plāns, ieskaitot vajadzīgās praktiskās pārbaudes; NA17–NA23, citas projektora spēles un IP kameras pēc 1.0 (30.12., CONTROL L16–L18) |
 | Rezerves kopija | Jāņa datorā vai ārējā diskā, bez maksas pakalpojumiem (30.12., CONTROL L19); pirmā kopija izveidota un pārbaudīta 30.12. plkst. 23.41 |
-| Izstrādātāji | no 01.01.2027. paralēli Jāņa konts (galvenais, integrē) un Outland konts ([dalījums](PARALELA_IZSTRADE.md), L34); nākamo aģentu katram darbam izvēlas Jānis |
+| Izstrādātāji | no 01.01.2027. paralēli Jāņa konts (galvenais, koordinē) un Outland konts; testa vidē versijas liek abi ar Jāņa „jā” ([dalījums un plāns](PARALELA_IZSTRADE.md), L34, L38); nākamo aģentu katram darbam izvēlas Jānis |
 | Pārņemšana | universāla: jebkurš autorizēts AI, konts vai cilvēks, arī iepriekšējais pēc atgriešanās; viena uzskaites sistēma; Outland ir tikai pašlaik paredzētais (30.12.) |
 
 ## Novērstās pretrunas

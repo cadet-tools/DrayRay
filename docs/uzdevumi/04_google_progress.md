@@ -1,8 +1,15 @@
 # 04. Google konts un progress
 
-**Atbild:** Jāņa Claude konts ([dalījums un sākumpunkts](../nodosana/PARALELA_IZSTRADE.md)). Nesākts: 04-03, 04-04, 04-06.
+**Atbild:** Jāņa Claude konts ([dalījums un sākumpunkts](../nodosana/PARALELA_IZSTRADE.md)). Nesākts: 04-03, 04-04, 04-06, 04-08.
 
-**Jāņa lēmumi 01.01.2027.:** reģistrācija un autentifikācija tikai ar Google kontu; lietotāja dati glabājas viņa Google Drive; arī izmēģinājumos iegūtie dati saglabājas. Cita veida reģistrācija ir pēc 1.0. Kur glabāt nodarbību datus ar dalībnieku vārdiem, vēl jāatbild (CONTROL L37); līdz tam spēkā „paliek ierīcē”.
+**Jāņa lēmumi 01.01.2027.:** reģistrācija un autentifikācija tikai ar Google kontu; lietotāja dati glabājas viņa Google Drive; arī izmēģinājumos iegūtie dati saglabājas. Cita veida reģistrācija ir pēc 1.0. Arī vadītāja nodarbību dati ar dalībnieku vārdiem sinhronizējas starp viņa ierīcēm caur Google Drive, kā RouteMaster (L37). Tā ir 1.0 kārtība; pēc tam Jānis veidu pārskatīs, tāpēc sinhronizāciju liek atsevišķā modulī, ko var nomainīt.
+
+**04-08, nodarbību dati (precizē aģents pēc L37):**
+- grupas, dalībnieki un nodarbību rezultāti nonāk tikai tā vadītāja Drive, kurš pieteicies; DRYRAY serverī tos neglabā un citiem kontiem nerāda;
+- bez pieteikšanās viss paliek ierīcē, kā līdz šim; bez interneta treniņš strādā un sinhronizējas vēlāk;
+- izdzēsts dalībnieks vai grupa pazūd visās ierīcēs (dzēšanas atzīmes); eksports un labošana paliek;
+- tajā pašā darbā maina privātuma politiku un lietošanas noteikumus (LV un EN); jautājums par bērnu datiem paliek juridiskajai pārbaudei pirms pārdošanas;
+- RouteMaster koda šajā repozitorijā nav. Jāņa kontam, kam tas pieejams, pirms būves jāsalīdzina, vai tur lieto to pašu slēpto programmas mapi (`drive.appdata`); šeit spēkā ir apstiprinātais `drive.appdata`.
 
 **Jau ir kodā, nebūvēt no jauna (0.21.0):** `app/src/account/` (Google poga, sesija, konta lapas; izslēgts, kamēr `GOOGLE_CLIENT_ID` ir tukšs), `app/src/data/model.js` (Drive dokumenta formāts un apvienošana), `app/src/data/profile.js`. Trūkst: klienta ID, atļaujas prasīšana, lasīšana un rakstīšana Drive, stāvokļa rādīšana.
 

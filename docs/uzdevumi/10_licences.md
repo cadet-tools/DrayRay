@@ -12,7 +12,9 @@
 
 **Panelim no īpašnieka 01.01. uzdevuma:** kods ir vienreizējs un piesaistīts kontam; termiņš; maksas, bezmaksas un atlaides licence; pagarināšana un atsaukšana; maksājumu atzīmē ar roku; pārbauda serverī; nodarbības dalībniekiem licenci nevajag.
 
-**Vēl jāatbild:** organizāciju vietas (CONTROL L35); licenču veidi, termiņi un cenas (L1). Servera vieta apstiprinātajā plānā ir Apps Script ar Google tabulu (1. punkts); citu glabāšanu vispirms saskaņo ar īpašnieku.
+**Katram vadītājam sava licence** (L35); organizāciju vietas 1., 4. un 6. punktā ir pēc 1.0 (10-06).
+
+**Vēl jāatbild:** licenču veidi, termiņi un cenas (L1). Servera vieta apstiprinātajā plānā ir Apps Script ar Google tabulu (1. punkts); citu glabāšanu vispirms saskaņo ar īpašnieku.
 
 **Jau ir kodā:** `app/src/access/entitlements.js` (noteikumi, izslēgti ar `ENFORCE = false`), lapa `#/piekluve`. Tekstos un kodā vēl ir trīs izmēģinājumi: labo ar 10-05.
 

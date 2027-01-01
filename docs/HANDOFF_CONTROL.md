@@ -19,7 +19,7 @@ Datu maiņa: `git pull`, labo `data.json` (`updated` vēlāks par iepriekšējo)
 ## Stāvoklis
 
 - CONTROL 1.6.1 ir izvietots (31.12. plkst. 02:44). Testa vidē 0.82.0, publiski 0.49.3.
-- 01.01.2027.: aprobācijas punkti līdz AP-159, piezīmes līdz PZ-265, kļūdas līdz B-14, lēmumi līdz L39, darbi līdz W31. Jaunu numuru ņem tikai pēc `git fetch`.
+- 01.01.2027.: aprobācijas punkti līdz AP-159, piezīmes līdz PZ-271, kļūdas līdz B-14, lēmumi līdz L39, darbi līdz W34. Jaunu numuru ņem tikai pēc `git fetch`.
 - Datus raksta abi Claude konti ([kārtība](nodosana/PARALELA_IZSTRADE.md#8-viena-dokumentācija-un-viens-control)).
 - Nesaglabātu izmaiņu šim darbam nav.
 

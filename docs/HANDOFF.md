@@ -37,20 +37,22 @@ Lapa ir projekta vadības centrs: paralēlie darbi, rinda uz testa vidi, aprobā
 
 **Pēdējais pabeigtais:** 0.82.0 testa vidē (31.12.) un šī dokumentācijas sakārtošana (01.01., programmas kods nav mainīts). Nesaglabāta darba nav.
 
-**Nākamais:** 07. posms, [sākumpunkts](nodosana/PARALELA_IZSTRADE.md#3-sākumpunkti). Nesāk, līdz īpašnieks dod uzdevumu.
+**01.01. vakarā:** ierakstītas īpašnieka atbildes L35–L39 un abu kontu plāns; programma nav mainīta.
+
+**Nākamais:** Studio soļi O1–O4, pēc tam trases O5 ([plāns](nodosana/PARALELA_IZSTRADE.md#3-plāns-pa-soļiem)). Nesāk, līdz īpašnieks dod uzdevumu.
 
 ## Jāņa konts
 
 **Pēdējais pabeigtais:** šajā kārtībā vēl nav sākts.
 
-**Nākamais:** 04. un 10. posms, kopējā integrācija, [sākumpunkts](nodosana/PARALELA_IZSTRADE.md#3-sākumpunkti). Pirms darba izlasi [jau izdarīto](nodosana/PARALELA_IZSTRADE.md#2-jau-izdarīts-neuzdot-un-nebūvēt-vēlreiz).
+**Nākamais:** soļi J1–J8: 04. un 10. posms, darbs bez interneta un pārējais ([plāns](nodosana/PARALELA_IZSTRADE.md#3-plāns-pa-soļiem)). Pirms darba izlasi [jau izdarīto](nodosana/PARALELA_IZSTRADE.md#2-jau-izdarīts-neuzdot-un-nebūvēt-vēlreiz).
 
 ## Nepabeigts un spēkā no agrākajiem pavedieniem
 
 - **B-14:** kamēr lapa ielādējas, tiešsaistē redzams teksts par START_WINDOWS.bat (`app/index.html`, `#boot`). Reģistrēts, nav labots.
 - **B-13:** vadības lapas poga nostrādā ar diviem trāpījumiem (Iestatījumos var izvēlēties vienu). Imitācijā roka, kas māj četras reizes, to vēl nospiež 4 no 144 reizēm. Jāpārbauda ar īstu kameru.
 - **T-13:** trāpījumu īsa glabāšana telefonā nav sākta; risinājumu vispirms izskaidro īpašniekam.
-- **Darbs bez interneta (03-14):** nepabeigts zarā `mwjxn4-03f`; jāpārnes uz jauno kodu.
+- **Darbs bez interneta (03-14, 03-15):** 1.0 obligāts (L36); nepabeigts zarā `mwjxn4-03f`; jāpārnes uz jauno kodu.
 - Ceļveža „Jaunums” atzīme nav uzbūvēta.
 - Mērķa atpazīšanas slieksni un paziņojumu „Mērķis nav redzams” nemaina. Kopīgo iestatījumu „Ja blakus mērķi neredz” bez īpašnieka „jā” nebūvē.
 - Pirms 0.82.0 mācītie balss vārdi jāiemāca no jauna; vecās mērķu lapas der.

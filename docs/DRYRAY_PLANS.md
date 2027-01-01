@@ -12,7 +12,7 @@ Viens posms ir viens PR. Katrs beidzas ar versiju, ko Jānis var izmēģināt. V
 
 ## Secība un statuss
 
-**Stāvoklis 01.01.2027.** Publiskajā vidē un `main` ir **0.49.3** (īsta kamera). Testa vidē ir **0.82.0** (kopš 31.12. 17:02; PR 34, nav apvienots; gaida Jāņa aprobāciju). Tālāk paralēli strādā divi Claude konti: Jāņa konts 04. un 10. posmu un integrāciju, Outland konts 07. posmu ([dalījums un jau izdarītais](nodosana/PARALELA_IZSTRADE.md)). 1.0 mērķis: ap janvāra vidu, neizlaižot pārbaudes ([apjoms](nodosana/PLANS_1_0.md)).
+**Stāvoklis 01.01.2027.** Publiskajā vidē un `main` ir **0.49.3** (īsta kamera). Testa vidē ir **0.82.0** (kopš 31.12. 17:02; PR 34, nav apvienots; gaida Jāņa aprobāciju). Tālāk paralēli strādā divi Claude konti: Jāņa konts 04. un 10. posmu un pārējos 1.0 darbus, Outland konts 07. posmu un pēc tam trases ([plāns, dalījums un jau izdarītais](nodosana/PARALELA_IZSTRADE.md)). 1.0 mērķis: ap janvāra vidu, neizlaižot pārbaudes ([apjoms](nodosana/PLANS_1_0.md)).
 
 Rindas ir izpildes secībā, ne numuru secībā; posmu numurus un uzdevumu failus nepārdēvē.
 
@@ -29,7 +29,7 @@ Rindas ir izpildes secībā, ne numuru secībā; posmu numurus un uzdevumu failu
 | 9 | 03 [Savienojums starp ierīcēm](uzdevumi/03_savienojums.md), arī „Savienot ar datoru”, dalībnieka telefons un QR dalībnieku anketa | 03.a–03.e, [dalībnieka vide](uzdevumi/03_dalibnieka_vide.md), [nodarbības gaita](uzdevumi/03_nodarbibas_gaita.md), rezultātu ekrāns, apmācība un aprobāciju labojumi ir publicēti (0.49.2); 03.f (darbs bez interneta) nepabeigts atsevišķā zarā, nav steidzams |
 | 10 | 04 [Google konts un sinhronizācija](uzdevumi/04_google_progress.md) | Progresa līkne (04-05) 0.75.0 testa vidē (ar 0.77.0); pieslēgšanās un sinhronizācija nav sākta (pamats ir kopš 0.21.0; vajag Jāņa Google OAuth klientu). **Jāņa konts** |
 | 11 | 05 [Vingrinājumi un dueļi](uzdevumi/05_vingrinajumi_duelji.md) | Testa vidē (0.57.0), gaida aprobāciju; vadītāja nodarbībā 0.72.0 |
-| 12 | 06 [Trases un taktiskie uzdevumi](uzdevumi/06_trases.md) | Nav sākts |
+| 12 | 06 [Trases un taktiskie uzdevumi](uzdevumi/06_trases.md) | Nav sākts. **Outland konts** pēc Studio |
 | 13 | 07 [DRYRAY Studio](uzdevumi/07_studio.md) | Testa vidē: mērķu druka (0.60.0), vadības lapas (0.69.0), scenāriju bibliotēka (0.71.0), jauktie vingrinājumi individuāli (0.82.0); [atlikušais](uzdevumi/07_studio.md). **Outland konts** |
 | 14 | 08 [Izaicinājumi un pamatkurss](uzdevumi/08_izaicinajumi_kurss.md) | 0.76.0 testa vidē (ar 0.77.0), gaida aprobāciju; nodarbību teksti ir melnraksts, sliekšņi izslēgti līdz 11. posmam |
 | 15 | 09 [Vadītāja vide](uzdevumi/09_vaditajs.md) | [F01–F10](uzdevumi/14_rezimi_un_8_pozicijas.md), 1–8 pozīcijas un vingrinājumi nodarbībā testa vidē (0.70.0–0.72.0); rezultātu tabula PDF un CSV (09-03) 0.77.0 testa vidē, gaida aprobāciju; pārējais nav sākts |
@@ -53,7 +53,7 @@ Jāņa lēmums L22: plānu turpina daļās, kas nav atkarīgas no neatrisinātie
 | 02-05 šāviena ceļš līdz trāpījumam | nē: maina uztveršanas dzinēju, un ar impulsa lāzeru ceļa nav; vajag pārbaudi ar īstu aprīkojumu |
 | 02-06 animācija un analīze vadītāja skatā | jau ir: atskaņošana kopš 0.21.3, „Analizēt” kopš 0.43.0, publicēts 0.49.3; uzskaitē bija palicis „plānots” |
 | T-13 trāpījumu glabāšana telefonā | nē: atkarīgs no B-02 un tā soļa AP-08 ar īstu telefonu; risinājumu vispirms izskaidro Jānim |
-| 03-14 darbs bez interneta | vēlāk: pēc tiešsaistes daļas (L18) |
+| 03-14 darbs bez interneta | vēlāk: pēc tiešsaistes daļas (L18); 1.0 obligāts (L36) |
 | 04-03, 04-04, 04-06 Google | nē: vajag Jāņa OAuth klientu |
 | **04-05 progresa līkne** | **jā: tikai lasa saglabātās sērijas; uzbūvēts 0.75.0** |
 | 06-02, 06-03 kameras un trases | 06-02 gaida aprobāciju; trases (06-03) balstās uz to pašu vairāku ierīču darbu |
@@ -105,7 +105,13 @@ Posmi 01–09 ir pirmās pārdodamās versijas saturs; 10–12 to padara pārdod
 | Cita veida reģistrācija un automatizēta licenču pārdošana nākamajās versijās | 04-07, 10-07 atlikti (L28, L31) |
 | 1.0 iespējami drīz, ap janvāra vidu, neizlaižot vajadzīgās pārbaudes | spēkā |
 | „tas notiek kad neielādē un tur ir nepareizs info” (ekrānuzņēmums: START_WINDOWS.bat teksts tiešsaistē) | reģistrēts B-14, nav labots |
-| Neatrisinātos jautājumus uzrādīt atsevišķi | [L35–L39](DRYRAY_NEATRISINATIE.md#jautājumi-īpašniekam-01012027) |
+| Neatrisinātos jautājumus uzrādīt atsevišķi | [L1, L24](DRYRAY_NEATRISINATIE.md#jautājumi-īpašniekam-01012027); L35–L39 [atbildēti](DRYRAY_DECISIONS.md#01012027-vakarā-atbildes-l35l39) |
+| Katram vadītājam šobrīd sava licence | 10-01, nesākts (L35); 10-06 pēc 1.0 |
+| Visam jāstrādā bez interneta, arī lāzera uztveršanai | 03-15 un 03-14, nesākti (L36) |
+| Nodarbību dati sinhronizējas starp ierīcēm caur Google Drive, kā RouteMaster; veidu pēc 1.0 pārskatīs | 04-08, nesākts (L37) |
+| Trases Outland kontam pēc Studio, pārējo sadala Jāņa konts; Studio drīkst mainīt sagatavošanas skatu | spēkā (L38, L39) |
+| Arī Outland konts drīkst likt versijas testa vidē | spēkā ([kārtība](nodosana/PARALELA_IZSTRADE.md#7-zari-integrācija-un-testa-vide)) |
+| „sagatavo man plānu ko darīs jāņa konts un ko tu tagad” | izdarīts 01.01. ([plāns pa soļiem](nodosana/PARALELA_IZSTRADE.md#3-plāns-pa-soļiem)) |
 
 ### 30.12.2026. · pārņemšana
 

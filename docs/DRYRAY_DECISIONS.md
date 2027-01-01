@@ -66,7 +66,7 @@ Divas acu attēlu virknes pārslēdz kopā. Trīs kļūdu jautājumu vietā vien
 | 2026-12-23 | Repozitoriju pagaidām neprivatizē; fizisko pārbaudi neuzskata par veiksmīgu | Praktiskā pārbaude testa vidē atrada nepilnības | Jānis |
 | 2026-12-23 | Melnam attēlam atgriež automātisko ekspozīciju tikai web kamerai un tikai, kad attēls ir melns un sērija nenotiek | Parastā web kameras uzvedība nemainās; melnā attēlā uztveršana tāpat nestrādā | Izstrāde |
 | 2026-12-23 | Pieslēgšanās tikai ar Google; e-pasta un paroles formas noņemtas | [Produkts](DRYRAY_PRODUKTS.md) 6. sadaļa un 04. posms; programma paroles nesaņem | Izstrāde, pēc produkta apraksta |
-| 2026-12-23 | Grupas rezultātus un dalībnieku vārdus nesinhronizē | 09. posma noteikums | Izstrāde |
+| 2026-12-23 | Grupas rezultātus un dalībnieku vārdus nesinhronizē (**aizstāts 01.01.2027., L37**) | 09. posma noteikums | Izstrāde |
 | 2026-12-23 | Individuālajā treniņā var trenēties ar draugu (2–4, viena kamera); tas atver grupas skatu | Jāņa praktiskā pārbaude | Jānis, risinājums: izstrāde |
 | 2026-12-23 | Pazudušu vai pakustinātu mērķi tikai parāda; kalibrāciju nemaina | Pārrēķins maina uztveršanu un gaida lēmumu | Izstrāde |
 | 2026-12-23 | „Atskaņot šāvienus” arī grupas rezultātā; BOOT bez „Izlaist” pogas, bet pieskāriens un taustiņi to joprojām izlaiž | Jāņa prasība | Jānis |
@@ -126,6 +126,17 @@ Jāņa lēmumi; CONTROL L28–L34. Aizstāj agrākos, kur tie atšķiras; pārē
 | Cita veida kontu reģistrācija un automatizēta licenču pārdošana nākamajās versijās | pēc 1.0 |
 | Divi Claude konti: Jāņa konts 04. un 10. posms un integrācija, Outland konts 07. posms | [darba kārtība](nodosana/PARALELA_IZSTRADE.md) |
 | 1.0 mērķis ap janvāra vidu, neizlaižot pārbaudes | termiņš |
+
+### 01.01.2027. vakarā: atbildes L35–L39
+
+| Nr. | Jāņa vārdi | Ko tas nozīmē |
+|---|---|---|
+| L35 | „katram savu licensi izdot šobrīd” | katram vadītājam sava licence; viena licence vairākiem vadītājiem (10-06) pēc 1.0 |
+| L36 | „jā un principā visam jāstrādā bez interneta piemēram rāzera uztveršanai utt” | 1.0 versijā bez interneta strādā viss treniņš: lapas atvēršana, mērķa atrašana, lāzera uztveršana, rezultāti ([kas trūkst](DRYRAY_BEZSAISTE.md)). Secība no L18 paliek: savienojums bez interneta pēc tiešsaistes funkcijām |
+| L37 | „slēgsim klāt google drive sinhronizāciju starp ierīcēm kā tas ir routemaster”; „šis sinhronizācijas veids būs 1.0 versijai tālāk domās ko darīt pareizāk” | arī nodarbību dati ar dalībnieku vārdiem sinhronizējas vadītāja Google Drive, starp viņa ierīcēm. Aizstāj 09. posma noteikumu, ka grupu dati paliek tikai ierīcē. Pēc 1.0 Jānis veidu pārskatīs |
+| L38 | „apstiprinu” | trases Outland kontam pēc Studio; pārējos nesadalītos darbus sadala Jāņa konts |
+| L39 | „drīgst jo vēl neaprobēju” | Studio drīkst mainīt sagatavošanas skatu |
+| L34 papildinājums | „tu arī vari likt testa vidē kā līdz šim” | testa vidē versijas liek abi konti, katrai ar Jāņa „jā” ([kārtība](nodosana/PARALELA_IZSTRADE.md#7-zari-integrācija-un-testa-vide)) |
 
 ## Neatrisinātie jautājumi
 

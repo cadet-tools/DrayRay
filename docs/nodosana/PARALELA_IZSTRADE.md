@@ -1,6 +1,6 @@
 # Divu Claude kontu paralēlais darbs (no 01.01.2027.)
 
-Īpašnieka lēmums 01.01.2027. (CONTROL L34). Šī ir vienīgā vieta, kur aprakstīts darba dalījums. Prasību un defektu statusi ir tikai [DRYRAY CONTROL](https://dryray-control.cadet-latvia.workers.dev) datos; šeit tos nedublē.
+Īpašnieka lēmumi 01.01.2027. (CONTROL L34, L38, L39). Šī ir vienīgā vieta, kur aprakstīts darba dalījums un abu kontu plāns. Prasību un defektu statusi ir tikai [DRYRAY CONTROL](https://dryray-control.cadet-latvia.workers.dev) datos; šeit tos nedublē.
 
 „Jāņa konts” un „Outland konts” šeit ir divi Claude konti. „Īpašnieks” ir Jānis Eglis.
 
@@ -9,13 +9,13 @@
 | | Jāņa konts (galvenais) | Outland konts |
 |---|---|---|
 | Posmi | [04](../uzdevumi/04_google_progress.md) Google pieteikšanās, lietotāju konti, Drive; [10](../uzdevumi/10_licences.md) licences un īpašnieka panelis | [07](../uzdevumi/07_studio.md) DRYRAY Studio |
-| Papildus | kopējās izstrādes koordinēšana un integrācija | Studio konfigurāciju pārvaldība abos režīmos |
-| CONTROL prasības | 04-03, 04-04, 04-06, 10-01, 10-03, 10-04, 10-05 | 07-01, 07-07, 07-08, 07-09, 07-12 |
-| CONTROL darbi | W29, W30 | W28 |
+| Papildus | kopējās izstrādes koordinēšana un integrācija; visi pārējie 1.0 darbi (L38) | Studio konfigurāciju pārvaldība abos režīmos; pēc Studio [trases](../uzdevumi/06_trases.md) (L38) |
+| CONTROL prasības | 04-03, 04-04, 04-06, 04-08, 10-01, 10-03, 10-04, 10-05; pārējie: 02-05, T-13, 03-14, 03-15, 09-02, 09-04, 11. un 12. posms, B-14 | 07-01, 07-07, 07-08, 07-09, 07-12, pēc tam 06-03 |
+| CONTROL darbi | W29, W30, W34 | W28, W33 |
 
 Abi dokumentē un saglabā savu darbu paši. Citu konta uzdevumu nesāk bez īpašnieka vārda.
 
-**Vēl nesadalīts (1.0 apjomā):** 02-05 šāviena ceļš, T-13 trāpījumi telefonā (B-02), 03-14 darbs bez interneta, 06-03 trases, 09-02 un 09-04, 11. posms, 12. posms, B-14. Līdz īpašnieka atbildei (CONTROL L38) neviens konts tos nesāk pats.
+Pārējos darbus sadala Jāņa konts: dara pats vai, ierakstot to CONTROL darba laukā `agent`, nodod Outland kontam. Kamēr nav nodots, Outland tos nesāk.
 
 ## 2. Jau izdarīts: neuzdot un nebūvēt vēlreiz
 
@@ -44,22 +44,32 @@ Uzmanību, daļēji gatavs (pabeidz, nevis būvē no jauna):
 - **07-09** (Studio no loga): loga skats ir, bet tajā ir tikai vadības lapas.
 - **Rezultātu sasaiste (ST11):** lauki `scenarioId` un `scenarioRev` ir; tos aizpilda tikai jauktie vingrinājumi.
 
-## 3. Sākumpunkti
+## 3. Plāns pa soļiem
+
+Secību ieteica aģents pēc atkarībām; īpašnieks var mainīt. Abi sāk tikai pēc īpašnieka uzdevuma. Vispirms [SAKT_SEIT](../SAKT_SEIT.md) un šis fails.
 
 **Jāņa konts**
 
-1. [SAKT_SEIT](../SAKT_SEIT.md), tad šis fails, [04. uzdevums](../uzdevumi/04_google_progress.md) un [arhitektūras 9. sadaļa](../DRYRAY_ARCHITECTURE.md).
-2. Pirmais darbs: 04-04, sinhronizācija ar Drive, uz esošā `data/model.js` un `account/`. Kodu un testus ar imitētu Google var rakstīt uzreiz; īstai pārbaudei vajag īpašnieka izveidotu OAuth klientu (04-03, [soļi](../DRYRAY_ARCHITECTURE.md#google-cloud-projekts-jāņa-soļi)).
-3. Kopā ar 04 vienreiz salabo programmas tekstus un skaitli „3 izmēģinājumi” uz 2: `app/src/access/entitlements.js`, `app/src/content/access.js` (LV un EN), tests `konta.cjs`.
-4. Pēc 04-04: 10. posms. Serveris pārbauda Google identitāti, tāpēc 10 balstās uz 04.
+| Solis | Darbs | Vajag pirms tam |
+|---|---|---|
+| J1 | [04](../uzdevumi/04_google_progress.md): pieteikšanās un sinhronizācija ar Drive (04-04, 04-06) uz esošā `data/model.js` un `account/`. Kodu un testus ar imitētu Google var rakstīt uzreiz | īstai pārbaudei īpašnieka [OAuth klients](../DRYRAY_ARCHITECTURE.md#google-cloud-projekts-jāņa-soļi) (04-03) |
+| J2 | Vadītāja nodarbību dati ar dalībnieku vārdiem Drive (04-08, L37), kopā ar privātuma politiku; tad Studio scenāriji no O2 | J1; O2 |
+| J3 | Mazie darbi, kamēr gaida klientu: „2 izmēģinājumi” kodā un tekstos (10-05: `access/entitlements.js`, `content/access.js`, tests `konta.cjs`), ielādes teksts (B-14), lapas atvēršana bez interneta (03-15) | – |
+| J4 | [10](../uzdevumi/10_licences.md): licenču serveris un kodi (10-01), īpašnieka panelis (10-03), 30 dienu apliecība (10-04). Katram vadītājam sava licence (L35) | J1; licenču veidi un termiņi (L1) pirms paneļa pabeigšanas |
+| J5 | Savienojums bez interneta ar QR abos virzienos (03-14), no zara `mwjxn4-03f` pārnests uz jauno kodu | tiešsaistes daļa pabeigta (L18) |
+| J6 | Trāpījumi telefonā (T-13, risinājumu vispirms izskaidro īpašniekam), šāviena ceļš (02-05), uztveršanas kļūdas un [11. posms](../uzdevumi/11_testesana.md) | īpašnieka „jā” uztveršanas izmaiņām un pārbaudes ar īstu aprīkojumu |
+| J7 | Nodarbība ar visiem uzdevumu veidiem (09-02), dalībnieka „Saglabāt sev” (09-04) | O5 trases; J1 |
+| J8 | [12](../uzdevumi/12_publicesana.md): pilnais komplekts, publicēšana | viss iepriekšējais, īpašnieka aprobācija un vārds |
 
 **Outland konts**
 
-1. [SAKT_SEIT](../SAKT_SEIT.md), tad šis fails un [07. uzdevums](../uzdevumi/07_studio.md).
-2. Pirmais darbs: scenārija atvēršana sagatavošanā abos režīmos (ST10) ar režīma un loga kontekstu (ST02, ST08). Tas maina sagatavošanas skatu, ko īpašnieks tagad aprobē: vajag atbildi CONTROL L39. Kamēr tās nav, sāk ar 2. sadaļas daļēji gatavajiem 07-07 līdz 07-09 un ST11.
-3. Tad jauktie vingrinājumi vadītāja nodarbībā, profili un aprīkojuma pārskats (ST01), ST16 kritēriji 6, 7, 11, 13, 14.
-
-Abi sāk tikai pēc īpašnieka nākamā uzdevuma.
+| Solis | Darbs | Vajag pirms tam |
+|---|---|---|
+| O1 | Scenārija atvēršana sagatavošanā abos režīmos (ST10), režīma un loga konteksts (ST02, ST08), scenārija norāde rezultātos (ST11). Sagatavošanas skatu drīkst mainīt (L39); skartos aprobācijas soļus atzīmē atkārtošanai | – |
+| O2 | Dzēšanas atzīmes scenārijiem un profilu datu formāts (ST13, ST01) | –. Dara agri, jo to gaida J2 |
+| O3 | Izmēģināšana bez saglabāšanas (07-01), jauktie vingrinājumi vadītāja nodarbībā, Studio no loga (07-09), zonu punkti brīvajā treniņā (07-08), kodi 13.–48. (07-07) | 07-07 un 07-08 skar uztveršanu vai punktus: īpašnieka „jā” un pilnais komplekts |
+| O4 | Aprīkojuma pārskats, ST16 kritēriji 6, 7, 11, 13, 14; Studio versija testa vidē | O1–O3; īpašnieka „jā” versijai |
+| O5 | [Trases](../uzdevumi/06_trases.md) (06-03) un trašu veidošana Studio | O4; kameru darba 06-02 aprobācija; trasei bez interneta J5 |
 
 ## 4. Atkarības
 
@@ -70,6 +80,9 @@ Abi sāk tikai pēc īpašnieka nākamā uzdevuma.
 | Īpašnieka panelis (10-03) | 10-01 serveris | pēc servera |
 | 30 dienu apliecība (10-04) | 10-01 | kopā ar licencēm |
 | Dalībnieka „Saglabāt sev” (09-04, 04-06) | 04-04 | pēc 04 |
+| Nodarbība ar trasēm (09-02) | 06-03 | pēc Outland trasēm |
+| Trase bez interneta (06-03) | 03-14, 03-15 | tiešsaistes trase pirms tam |
+| Sagatavošanas skats | Studio ST10 un licences pārbaude maina vienu starta ceļu | Outland pirmais (O1); Jāņa konts licences pārbaudi pieliek pēc tam |
 | Trases Studio (07-01) | 06-03 | pēc 06-03 |
 | Privātuma politika un noteikumi | 04, 10 | maina tas, kura darbs maina datus, tajā pašā darbā |
 
@@ -83,15 +96,15 @@ Abi sāk tikai pēc īpašnieka nākamā uzdevuma.
 | `app/src/app.js`, `app/index.html`, `app/src/shell/` | kopīgs | mazas, atsevišķas izmaiņas; loģiku liek savā modulī |
 | `app/src/i18n.js` | kopīgs | jaunas atslēgas tikai savā grupā: Outland `sc.`, `mix.`, `studio.`; Jāņa konts `acc.`, `lic.`, `drive.` |
 | `app/src/content/` (`privacy.js`, `terms.js`, `guide.js`) | kopīgs | tikai savas funkcijas rindkopas |
-| `version.js`, `package.json`, `package-lock.json`, `README.md` versija, `CHANGELOG.md` numurs | Jāņa konts integrācijā | savā zarā numuru nemaina; aprakstu raksta HANDOFF sava darba sadaļā |
+| `version.js`, `package.json`, `package-lock.json`, `README.md` versija, `CHANGELOG.md` numurs | tas konts, kurš liek versiju testa vidē | savā zarā numuru nemaina; to dod tikai 7. sadaļas 5. solī |
 | Uztveršana: `engine/`, `shooter.js`, `camera.js`, `laser*.js`, `autoCalib.js` | neviens | tikai ar atsevišķu īpašnieka uzdevumu |
 
 Visbiežāk konfliktē `CHANGELOG.md`, `i18n.js`, `app.js`, `index.html` un `content/guide.js`.
 
 ## 6. Kopīgie dati
 
-- **Drive dokuments** (`dryray-data` v1, `data/model.js`): profils, iestatījumi, rezultāti pēc `eventId`, dzēšanas atzīmes. Grupu rezultāti (`group: true`) tajā nenonāk.
-- **Scenārijs** (`dryray-scenario` v1, `scenarios/store.js`): `id`, `rev`, `updated`. Sinhronizācijai vēl vajag dzēšanas atzīmes: tās pievieno Outland, pirms Jāņa konts iekļauj scenārijus Drive dokumentā. Līdz tam scenāriji paliek ierīcē.
+- **Drive dokuments** (`dryray-data` v1, `data/model.js`): profils, iestatījumi, rezultāti pēc `eventId`, dzēšanas atzīmes. Grupu rezultāti (`group: true`, `syncable()`) kodā tajā vēl nenonāk; pēc L37 Jāņa konts tos pievieno ar 04-08: tikai paša vadītāja Google kontā, starp viņa ierīcēm, ar dzēšanas atzīmēm, lai izdzēsts dalībnieks neatgriežas no citas ierīces.
+- **Scenārijs** (`dryray-scenario` v1, `scenarios/store.js`): `id`, `rev`, `updated`. Sinhronizācijai vēl vajag dzēšanas atzīmes: tās pievieno Outland, pirms Jāņa konts iekļauj scenārijus Drive dokumentā (O2, J2). Līdz tam scenāriji paliek ierīcē.
 - **Rezultāts** (`dryray-results`, `results.js`): `scenarioId` un `scenarioRev` ir saite uz scenāriju. Vecu ierakstu nepārrēķina.
 - **Pārlūka krātuve:** esošās atslēgas `dryray_…` nepārdēvē. Jaunai atslēgai prefikss `dryray_` un versija beigās, lai „Mani dati” to atrod, lejupielādē un izdzēš. Pieteikšanās žetonus krātuvē neglabā, kā līdz šim.
 - **Izmēģinājumi:** skaita serverī pēc `eventId`; vienu sēriju divreiz neskaita.
@@ -102,9 +115,17 @@ Formāta maiņu vispirms pieraksta šeit un CONTROL, tad maina kodu. Vecos datus
 
 1. Katrs darbs sākas no jaunākā `claude/project-thread-r9jpnf` (`git fetch`) savā zarā ar skaidru mērķi; zaru ieraksta CONTROL.
 2. Bieži saglabā savā zarā un vismaz reizi dienā ielej tajā jaunāko `r9jpnf`.
-3. Pabeigts darbs: skartie testi izturēti, ekrāni apskatīti, HANDOFF sadaļa uzrakstīta. Darba konts atzīmē CONTROL, ka zars gatavs.
-4. **Programmas kodu `r9jpnf` ieliek Jāņa konts:** pa vienam zaram, ar pilno pārbaužu komplektu kopīgajai versijai, tad dod versijas numuru. Force push nelieto, zarus nedzēš.
-5. Testa vide ir viena. To izvieto integrators ar īpašnieka vārdu par konkrēto versiju. Ja īpašnieks pēdējās 30 minūtēs saglabājis aprobāciju, izvietošana apstājas pati; to neapiet.
+3. Pabeigts darbs: skartie testi izturēti, ekrāni apskatīti, HANDOFF sadaļa uzrakstīta.
+4. **Programmas kodu `r9jpnf` un testa vidē drīkst ielikt abi konti** (īpašnieks 01.01.2027.: „tu arī vari likt testa vidē kā līdz šim”). Katrai jaunai versijai vajag īpašnieka „jā”. Jāņa konts pārzina kopējo secību un risina konfliktus.
+5. Lai viens otru nepārraksta, katrs liek šādi:
+   1. `git fetch`; CONTROL `deploy[]` pārbauda, vai otrs konts neko neliek (`checks`, `merge` vai `deploying` bez `done`). Ja liek, gaida, līdz tas pabeidz.
+   2. Ieraksta savu rindu `deploy[]` ar stāvokli `checks` un saglabā CONTROL datus ar push. Tad vēlreiz `git fetch`: ja rindu ielikuši abi, pirmais ir tas, kura commit ir agrāk, otrs gaida.
+   3. Ielej savā zarā jaunāko `r9jpnf`, pārbauda apvienoto kodu: nopietnai izmaiņai pilnais komplekts.
+   4. Dod nākamo brīvo versijas numuru (skatās `r9jpnf`, ne savu zaru) un papildina `CHANGELOG.md`.
+   5. Vēlreiz `git fetch`. Ja `r9jpnf` kods mainījies, atkārto no 3. Tad push uz `r9jpnf` bez force un [pārbaude tiešsaistē](../SAKT_SEIT.md#pārbaude-tiešsaistē).
+   6. CONTROL: versija, aprobācijas soļi, `done: true`. Tikai tad rinda ir brīva.
+
+   Kamēr GitHub izvieto, otrs `r9jpnf` raksta tikai ar `[skip ci]`: cits push pārtrauc iesākto izvietošanu. Ja īpašnieks pēdējās 30 minūtēs saglabājis aprobāciju, izvietošana apstājas pati; to neapiet. Force push nelieto, zarus nedzēš.
 6. PR uz jebkuru zaru šajā repozitorijā arī izvieto testa vidi, tāpēc jaunu PR neatver bez īpašnieka vārda.
 7. Dokumentus un CONTROL datus drīkst atjaunot abi, vienmēr ar `[skip ci]` pēdējā commit ziņā.
 

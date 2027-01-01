@@ -1,6 +1,6 @@
 # Funkcionalitātes un prasību reģistrs
 
-Ģenerēts ar [registri.py](registri.py) no CONTROL datiem (`progress/data.json`, 2027-01-01T19:00:31Z) un [CHANGELOG](../../CHANGELOG.md). Identifikatori ir tie paši, kas CONTROL panelī. Jāņa sākotnējie formulējumi un papildinājumu vēsture: [prasību reģistrs](../DRYRAY_PLANS.md#jāņa-prasību-reģistrs) un [uzdevumi](../uzdevumi/).
+Ģenerēts ar [registri.py](registri.py) no CONTROL datiem (`progress/data.json`, 2027-01-01T19:53:58Z) un [CHANGELOG](../../CHANGELOG.md). Identifikatori ir tie paši, kas CONTROL panelī. Jāņa sākotnējie formulējumi un papildinājumu vēsture: [prasību reģistrs](../DRYRAY_PLANS.md#jāņa-prasību-reģistrs) un [uzdevumi](../uzdevumi/).
 
 Kolonnas: U uzbūvēts, A automātiski pārbaudīts (imitācija), T testa vidē, Ap Jāņa praktiski apstiprināts, P publicēts.
 
@@ -80,7 +80,8 @@ Kolonnas: U uzbūvēts, A automātiski pārbaudīts (imitācija), T testa vidē,
 | 03-11 | Iemesls pie neaktīvas pogas «Uz treniņu» (0.49.1–0.49.2) | publicēts | 0.49.1 | main | jā | jā | jā | – | jā | – | – |
 | 03-12 | Rezultātu un rindas ekrāns otram displejam vai projektoram | publicēts | – | main | jā | jā | jā | – | jā | – | Ar projektoru nav pārbaudīts |
 | 03-13 | Izstrādātāja režīms ar darbību žurnālu | publicēts | – | main | jā | jā | jā | – | jā | – | – |
-| 03-14 | Darbs bez interneta (03.f), QR abos virzienos | atlikts | – | mwjxn4-03f | – | – | – | – | – | – | 1.0 daļa, bet pēc tiešsaistes funkcijām; nav steidzams (L18, 30.12.). Nepabeigts atsevišķā zarā; pēc pārējiem zariem |
+| 03-14 | Darbs bez interneta (03.f), QR abos virzienos | plānots | – | mwjxn4-03f | – | – | – | – | – | – | 1.0 obligāts (L36, 01.01.), pēc tiešsaistes funkcijām (L18). Nepabeigts zarā mwjxn4-03f; jāpārnes uz jauno kodu |
+| 03-15 | Lapa atveras bez interneta, un tajā strādā mērķa atrašana un lāzera uztveršana | plānots | – | – | – | – | – | – | – | – | L36, 01.01. Atvērtā lapā tas jau strādā; trūkst atvēršanas un pārlādes bez interneta. Sākums zarā mwjxn4-03f (34b9fab) |
 
 ## 04. Google konts un sinhronizācija
 
@@ -91,8 +92,9 @@ Kolonnas: U uzbūvēts, A automātiski pārbaudīts (imitācija), T testa vidē,
 | 04-03 | Google pieslēgšanās klients tavā kontā | plānots | – | – | – | – | – | – | – | – | Tu izveidosi pēc visām pašreizējām izmaiņām, kad būs gatavs |
 | 04-04 | Pieslēgšanās ar Google un sinhronizācija ar Drive | plānots | – | – | – | – | – | – | – | – | Tikai Google konts; dati tavā Google Drive (L28, L29, 01.01.). Pamats jau ir kopš 0.21.0: pieteikšanās poga, profils, datu formāts un apvienošana; trūkst klienta ID un pašas sinhronizācijas |
 | 04-05 | Progresa līkne, datu lejupielāde un dzēšana | gaida aprobāciju | 0.75.0 | r9jpnf | jā | jā | jā | – | – | – | Līkne ar rekordu un nedēļas pēc kārtas; datu lejupielāde un dzēšana jau bija. Testa vidē kopš 0.77.0 |
-| 04-06 | Vēsturi saglabāt Google kontā (arī dalībniekam) | plānots | – | – | – | – | – | – | – | – | Dalībnieku datu vieta gaida L37 |
+| 04-06 | Vēsturi saglabāt Google kontā (arī dalībniekam) | plānots | – | – | – | – | – | – | – | – | Savi rezultāti; vadītāja nodarbību dati ir atsevišķi: 04-08 |
 | 04-07 | Cita veida kontu reģistrācija, ne tikai Google | atlikts | – | – | – | – | – | – | – | – | Nākamajās versijās (L28, 01.01.) |
+| 04-08 | Vadītāja nodarbību dati ar dalībnieku vārdiem sinhronizējas starp viņa ierīcēm caur Google Drive | plānots | – | – | – | – | – | – | – | – | L37, 01.01.; kā RouteMaster; pēc 04-04, kopā ar privātuma politiku |
 
 ## 05. Vingrinājumi, dueļi, mērķi, projektors
 
@@ -113,7 +115,7 @@ Kolonnas: U uzbūvēts, A automātiski pārbaudīts (imitācija), T testa vidē,
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 06-01 | Vairākas kameras: plāns apstiprināts un uzbūvēts (sākotnēji: Vairākas kameras: plāns apstiprināts, vēl nav uzbūvēts) | gaida aprobāciju | 0.64.0 | r9jpnf | jā | jā | jā | – | – | – | 0.56.0–0.64.0, testa vidē |
 | 06-02 | Vairākas kameras individuālajā un vadītāja režīmā, vingrinājumi pa kamerām | izstrādē | – | – | – | – | – | – | – | – | Uzbūvēts pa daļām un ir testa vidē: 06-01, 06-04, 06-14, 05-06. Atliek pārbaude ar īstām kamerām; trases ir 06-03 |
-| 06-03 | Trases ar stacijām, laiks starp tām, «šaut / nešaut» un secība | plānots | – | – | – | – | – | – | – | – | – |
+| 06-03 | Trases ar stacijām, laiks starp tām, «šaut / nešaut» un secība | plānots | – | – | – | – | – | – | – | – | Pēc Studio (L38, 01.01.) |
 | 06-04 | Vairākām kamerām der gan telefoni, gan USB kameras | gaida aprobāciju | 0.64.0 | r9jpnf | jā | jā | jā | – | – | – | USB kameras un telefoni, testa vidē; ar īstu aprīkojumu vēl jāpārbauda |
 | 06-05 | IP kameras (ieplānot, vēlāk) | plānots | – | – | – | – | – | – | – | – | Pēc 1.0 (L18, 30.12.) |
 | 06-06 | Līdz 12 mērķiem katrai personai, ar atšķirīgiem stūru kodiem | gaida aprobāciju | 0.62.0 | r9jpnf | jā | jā | jā | – | – | – | Testa vidē 0.61.0; pārbaudīts tikai ar imitāciju |
@@ -155,7 +157,7 @@ Kolonnas: U uzbūvēts, A automātiski pārbaudīts (imitācija), T testa vidē,
 | 07-09 | Studio no loga atver tā loga iestatīšanu, no augšējā paneļa kopējo; vizualizācijas un skaidrojumi | plānots | – | – | – | – | – | – | – | – | Daļēji ir (0.69.0): logs atver savu Studio skatu, bet tajā ir tikai vadības lapas |
 | 07-10 | Ceļvedis lietotājam, līdzīgs RouteMaster. Apstiprināts: divos soļos pēc lielo izmaiņu apvienošanas; vispirms sākuma ekrāns un «Pirmā iepazīšanās», pēc tavas pārbaudes pārējais. Ikona izvēlnē, sadaļas ceļvedis no sadaļas, kopējais progress, ritināšana telefonā, jaunumu atzīme (sākotnēji: Ceļvedis lietotājam, līdzīgs RouteMaster (priekšlikums ar maketu, gaida apstiprinājumu)) | gaida aprobāciju | 0.74.0 | r9jpnf | jā | jā | jā | – | – | B-06, B-07, B-08, B-09 | – |
 | 07-11 | Studio ST01–ST16, 1. solis: scenāriju bibliotēka, priekšskatījums, imports un eksports (zars claude/project-thread-pm6k14, docs/uzdevumi/07_studio.md) | gaida aprobāciju | 0.71.0 | r9jpnf | jā | jā | jā | – | – | – | – |
-| 07-12 | Studio ST01–ST16 pārējie soļi: atvēršana nodarbībā, rezultātu sasaiste, profili, aprīkojums, Drive | plānots | – | – | – | – | – | – | – | – | Atvēršana sagatavošanā (ST10) gaida L39; Drive daļa gaida 04-04 |
+| 07-12 | Studio ST01–ST16 pārējie soļi: atvēršana nodarbībā, rezultātu sasaiste, profili, aprīkojums, Drive | plānots | – | – | – | – | – | – | – | – | Atvēršana sagatavošanā (ST10) ir pirmais darbs, skatu drīkst mainīt (L39); Drive daļa gaida 04-04 |
 | 07-13 | Jaukts vingrinājums Studio: pats izvēlies, kurus vingrinājumus un mērķus likt kopā (piemēram, figūras un gredzenus); punkti katrai lapai un kopā | gaida aprobāciju | 0.82.0 | r9jpnf | jā | jā | jā | – | – | – | Testa vidē kopš 0.82.0; pārbaudīts tikai ar imitāciju, gaida tavu pārbaudi. Pagaidām tikai individuālajā vidē |
 
 ## 08. Izaicinājumi un pamatkurss
@@ -183,7 +185,7 @@ Kolonnas: U uzbūvēts, A automātiski pārbaudīts (imitācija), T testa vidē,
 | 10-03 | Īpašnieka panelis: licenču kodi, atlaides un bezmaksas licences; licences izsniedz manuāli | plānots | – | – | – | – | – | – | – | – | L31, 01.01.; pēc 10-01. Termiņš, pagarināšana, atsaukšana un maksājuma atzīme pēc 01.01. uzdevuma |
 | 10-04 | Licences apliecība darbam bez interneta uz 30 dienām | plānots | – | – | – | – | – | – | – | – | L32, 01.01.; kopā ar 10-01 |
 | 10-05 | Programmas tekstos un noteikumos divi izmēģinājumi, nevis trīs (LV un EN) | plānots | – | – | – | – | – | – | – | – | Tagad kodā un tekstos vēl ir trīs: access/entitlements.js, content/access.js, tests konta.cjs |
-| 10-06 | Organizāciju vietas: viena licence vairākiem vadītājiem | plānots | – | – | – | – | – | – | – | – | Vai vajag 1.0, gaida L35 |
+| 10-06 | Organizāciju vietas: viena licence vairākiem vadītājiem | atlikts | – | – | – | – | – | – | – | – | Pēc 1.0: šobrīd katram vadītājam sava licence (L35, 01.01.) |
 | 10-07 | Automatizēta licenču pārdošana | atlikts | – | – | – | – | – | – | – | – | Nākamajās versijās (L31, 01.01.) |
 
 ## 11. Testēšana ar īstu aprīkojumu un dzinēja kļūdas

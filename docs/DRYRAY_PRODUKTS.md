@@ -107,7 +107,8 @@ Sīkāk [05. uzdevumā](uzdevumi/05_vingrinajumi_duelji.md), stāvoklis [prasīb
 | Wi-Fi bez interneta | QR abos virzienos, tiešs savienojums |
 | Savienojums pazudis | Rezultāti gaida ierīcē un aiziet vēlāk vai pāriet ar QR |
 
-- Google Drive (`drive.appdata`): progress visās ierīcēs.
+- Google Drive (`drive.appdata`): progress visās ierīcēs; vadītājam arī nodarbību dati ar dalībnieku vārdiem, viņa paša Drive (L37, 01.01.2027.).
+- Viss treniņš, arī mērķa atrašana un lāzera uztveršana, strādā bez interneta (L36).
 - Apps Script: sākuma serveris (savienošana, licences, izmēģinājumi). Cits serveris, kad ar to nepietiek.
 - Video neieraksta un serverī neglabā. Telefona kā kameras tiešraide iet tieši starp lietotāja ierīcēm (Jānis, 2026-12-24).
 
@@ -117,7 +118,7 @@ Jāņa lēmumi 01.01.2027. (CONTROL L28–L32) aizstāj agrākos par reģistrāc
 
 - Reģistrācija un pieslēgšanās 1.0 versijā tikai ar Google kontu. Cita veida reģistrācija (arī ar organizācijas e-pastu) ir nākamajās versijās.
 - Lietotāja dati glabājas viņa paša Google Drive.
-- Vadītāja vidi atver vadītāja licence. Vai 1.0 vajag arī organizācijas vietas, vēl nav izlemts (L35).
+- Vadītāja vidi atver vadītāja licence; katram vadītājam ir sava (L35). Viena licence vairākiem vadītājiem ir pēc 1.0.
 - Licences izsniedz manuāli. Īpašnieka panelī var izsniegt licenču kodus, atlaides un bezmaksas licences. Automatizēta pārdošana ir nākamajās versijās.
 - Darbam bez interneta ir licences apliecība uz 30 dienām.
 - Viss ir maksas. **2 bezmaksas izmēģinājumi** kontam: viens izmēģinājums ir pabeigts treniņš vai nodarbība. Izmēģinājumam jāpieslēdzas.

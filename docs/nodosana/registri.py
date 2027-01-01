@@ -87,9 +87,9 @@ for block in re.split(r'^## ', log, flags=re.M)[1:]:
 open('docs/nodosana/FUNKCIJU_REGISTRS.md', 'w', encoding='utf-8').write('\n'.join(out) + '\n')
 
 # 1.0 apjoms
-AFTER = {'13-01': 'Arduino un citi ārējie mērķi (L33)', '04-07': 'cita veida reģistrācija (L28)', '10-07': 'automatizēta licenču pārdošana (L31)', '05-08': 'citas projektora spēles', '06-05': 'IP kameras („ieplānot, vēlāk”)'}
+AFTER = {'13-01': 'Arduino un citi ārējie mērķi (L33)', '04-07': 'cita veida reģistrācija (L28)', '10-06': 'viena licence vairākiem vadītājiem (L35)', '10-07': 'automatizēta licenču pārdošana (L31)', '05-08': 'citas projektora spēles', '06-05': 'IP kameras („ieplānot, vēlāk”)'}
 NOTE = {'10-02': 'atlikts (CONTROL L1), bet vajadzīgs līdz 1.0', '12-02': 'atlikts (CONTROL L1), bet vajadzīgs līdz 1.0',
-        '03-14': 'atlikts: pēc tiešsaistes funkcijām; vieta plānā augstāk'}
+        '03-14': 'plānots: pēc tiešsaistes funkcijām; vieta plānā augstāk'}
 done, need, after, dropped = [], [], [], []
 for i in work:
     if i['id'] == '00-08' or i['st'] == 'cancelled':
@@ -103,7 +103,7 @@ for i in work:
 out = ['# Sākotnējais 13 posmu plāns un DRYRAY 1.0', '',
        'Jāņa virziens: **līdz 1.0 jāizpilda sākotnējais 13 posmu plāns** (30.12.2026.), **izņemot 13. posmu** (01.01.2027.). Mērķis: ap 2027. gada janvāra vidu, neizlaižot pārbaudes. Plāns: [DRYRAY_PLANS](../DRYRAY_PLANS.md) un [uzdevumi 01–13](../uzdevumi/); sākotnējā redakcija [arhīvā](../arhivs/DRYRAY_PLANS_sakotnejais.md). '
        'Papildinājumi, kas pieskaitīti posmiem: [F01–F10](../uzdevumi/14_rezimi_un_8_pozicijas.md) un 8 pozīcijas (06, 09), [ST01–ST16](../uzdevumi/07_studio_ST_uzdevums.md) (07), ceļvedis (07-10), sadaļas T (uztveršana), CF (vides), K (caurviju prasības). '
-       'Apjomu Jānis noteica 30.12.2026. (CONTROL L16–L18) un 01.01.2027. (L28–L33); prasību sadalījumu pa rindām pēc šiem lēmumiem veica aģents.', '',
+       'Apjomu Jānis noteica 30.12.2026. (CONTROL L16–L18) un 01.01.2027. (L28–L33, L35–L37); prasību sadalījumu pa rindām pēc šiem lēmumiem veica aģents.', '',
        '## Īpašnieka lēmumi par apjomu (01.01.2027.)', '',
        'Jaunākie; kur atšķiras no 30.12., spēkā ir šie.', '',
        '- **L28.** Reģistrācija un pieslēgšanās tikai ar Google kontu. Cita veida reģistrācija pēc 1.0.',
@@ -111,22 +111,26 @@ out = ['# Sākotnējais 13 posmu plāns un DRYRAY 1.0', '',
        '- **L30.** Divi bezmaksas izmēģinājumi (agrāk trīs); to dati saglabājas arī pēc izmēģinājumu beigām.',
        '- **L31.** Licences izsniedz manuāli; īpašnieka panelī kodi, atlaides un bezmaksas licences. Automatizēta pārdošana pēc 1.0.',
        '- **L32.** Bezsaistes licences apliecība uz 30 dienām ir 1.0.',
-       '- **L33.** Arduino un citu ārējo mērķu integrācija pēc 1.0; 13. posms vairs nav 1.0 daļa.', '',
-       'Kurš Claude konts ko dara: [paralēlais darbs](PARALELA_IZSTRADE.md). Vēl neatbildēti jautājumi, kas ietekmē apjomu: [L35–L39](../DRYRAY_NEATRISINATIE.md#jautājumi-īpašniekam-01012027).', '',
+       '- **L33.** Arduino un citu ārējo mērķu integrācija pēc 1.0; 13. posms vairs nav 1.0 daļa.',
+       '- **L35.** Katram vadītājam sava licence; viena licence vairākiem vadītājiem pēc 1.0.',
+       '- **L36.** Bez interneta strādā viss treniņš, arī mērķa atrašana un lāzera uztveršana.',
+       '- **L37.** Nodarbību dati ar dalībnieku vārdiem sinhronizējas vadītāja Google Drive starp viņa ierīcēm; pēc 1.0 veidu pārskatīs.', '',
+       'Kurš Claude konts ko dara: [paralēlais darbs](PARALELA_IZSTRADE.md). Vēl neatbildēts, kas ietekmē apjomu: [L1](../DRYRAY_NEATRISINATIE.md#jautājumi-īpašniekam-01012027).', '',
        '## Īpašnieka lēmumi par apjomu (30.12.2026.)', '',
        '- **L16.** (grozīts ar L33) 1.0 ir viss 13 posmu plāns, ieskaitot vajadzīgās praktiskās pārbaudes. Automātiska pārbaude to neaizstāj.',
        '- **L17.** (grozīts ar L33: arī 13-01 ir pēc 1.0) NA17–NA23 paliek pēc 1.0, ja tās nav sākotnējā plāna obligātās prasības. Pārbaudīts pret sākotnējo plānu un [13. posma uzdevumu](../uzdevumi/13_sensori.md): neviena nav. 30.12. obligāts bija uzdevumā rakstītais: savs Arduino mērķis caur USB (13-01).',
        '- **L18.** Citas projektora spēles (05-08) un IP kameras (06-05) paliek pēc 1.0. Tās nav atceltas.', '',
        '### Darba bez interneta vieta 1.0 plānā', '',
-       'Iepriekšējie lēmumi paliek spēkā: darbs bez interneta nav steidzams, un to realizē pēc tiešsaistes funkcijām ([03. posma L5](../uzdevumi/03_savienojums.md)). Tas ir 13 posmu plāna daļa, tāpēc jāizdara līdz 1.0.', '',
+       'L36 (01.01.2027.): bez interneta jāstrādā visam treniņam. Savienojumu bez interneta joprojām realizē pēc tiešsaistes funkcijām ([03. posma L5](../uzdevumi/03_savienojums.md)). Tas ir 13 posmu plāna daļa, tāpēc jāizdara līdz 1.0.', '',
        '| Kas jāstrādā bez interneta | Posms | Kad |', '|---|---|---|',
        '| Datora un telefona savienojums ar QR abos virzienos, lapas atvēršana, rezultāta QR (03-14) | [03.f](../uzdevumi/03_savienojums.md) | pēc 03. posma tiešsaistes daļas aprobācijas; darbs sākts zarā `mwjxn4-03f`, jāpārnes uz jauno kodu |',
+       '| Lapas atvēršana bez interneta un automātiskā mērķa atrašana (03-15, L36) | [izvērtējums](../DRYRAY_BEZSAISTE.md) | var sākt uzreiz; sākums zarā `mwjxn4-03f` (`34b9fab`) |',
        '| Treniņš bez interneta, vēlāk progress sinhronizējas | [04](../uzdevumi/04_google_progress.md) | kopā ar Google sinhronizāciju |',
        '| Trase ar trim stacijām bez interneta un ar pārrāvumu | [06](../uzdevumi/06_trases.md) | pēc 03.f |',
        '| Licences apliecība uz 30 dienām | [10](../uzdevumi/10_licences.md) | kopā ar licencēm |', '',
-       'Automātiskajai mērķa atrašanai pēc lapas atvēršanas bez interneta vēl vajag OpenCV.js failu projektā ([izvērtējums](../DRYRAY_BEZSAISTE.md)). 13 posmu uzdevumos tas nav atsevišķi prasīts, un Jāņa lēmuma par to nav (jautājums L36); pirms tam vajag salīdzinājumu ar īstu kameru. Manuālā noteikšana bez interneta strādā.', '']
+       'Testa un publiskajā vidē mērķa atrašanas bibliotēka jau ir vietnes pašas fails; trūkst lapas atvēršanas bez interneta ([izvērtējums](../DRYRAY_BEZSAISTE.md)).', '']
 for title, lst, note in [('Līdz 1.0: vēl jāizdara vai jāaprobē', need, ''), ('Līdz 1.0: jau apvienots, publicēts vai apstiprināts', done, 'Publicēts nenozīmē praktiski aprobēts; skat. aprobācijas plānu.'),
-                         ('Apstiprināts, bet pēc 1.0', after, 'Jāņa lēmumi L18, L28, L31 un L33.'), ('Atcelts vai arhīvā', dropped, '')]:
+                         ('Apstiprināts, bet pēc 1.0', after, 'Jāņa lēmumi L18, L28, L31, L33 un L35.'), ('Atcelts vai arhīvā', dropped, '')]:
     out += ['## %s (%d)' % (title, len(lst)), ''] + ([note, ''] if note else []) + ['| ID | Posms | Prasība | Statuss |', '|---|---|---|---|']
     out += ['| %s | %s | %s | %s |' % (i['id'], i['phase'], cell(i['t']), NOTE.get(i['id']) or ST.get(i['st'], i['st'])) for i in lst] + ['']
 out += ['## Neapstiprinātas idejas (%d)' % len(ideas), '', 'NA01–NA27, 1.0 apjomā neietilpst. Skat. [reģistru](FUNKCIJU_REGISTRS.md).', '']
