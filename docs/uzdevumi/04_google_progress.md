@@ -2,7 +2,7 @@
 
 **Atbild:** Jāņa Claude konts ([dalījums un sākumpunkts](../nodosana/PARALELA_IZSTRADE.md)). 04-03 klients izveidots 01.01. ([instrukcija](../GOOGLE_KLIENTS.md)).
 
-**J1, 01.01.2027. (zarā, nav testa vidē):** 04-04 un 04-06 sinhronizācija uzbūvēta (`app/src/sync/`) un pārbaudīta ar imitētu Google (`tests/audits/drive.cjs`); ar īstu Google kontu nav pārbaudīta. Tāpat uzbūvēts 04-08 (vadītāja dati). RouteMaster salīdzinājums: [arhitektūras 9. sadaļa](../DRYRAY_ARCHITECTURE.md#9-konts-dati-un-licences-posma-04-pamati-0210).
+**J1, 01.01.2027. (zarā, nav testa vidē):** 04-04 un 04-06 sinhronizācija uzbūvēta (`app/src/sync/`) un pārbaudīta ar imitētu Google (`tests/audits/drive.cjs`); ar īstu Google kontu nav pārbaudīta. Tāpat uzbūvēts 04-08 (vadītāja dati). Dalībnieku dati Drive ir šifrēti ar atsevišķu paroli (L41). RouteMaster salīdzinājums: [arhitektūras 9. sadaļa](../DRYRAY_ARCHITECTURE.md#9-konts-dati-un-licences-posma-04-pamati-0210).
 
 **Jāņa lēmumi 01.01.2027.:** reģistrācija un autentifikācija tikai ar Google kontu; lietotāja dati glabājas viņa Google Drive; arī izmēģinājumos iegūtie dati saglabājas. Cita veida reģistrācija ir pēc 1.0. Arī vadītāja nodarbību dati ar dalībnieku vārdiem sinhronizējas starp viņa ierīcēm caur Google Drive, kā RouteMaster (L37). Tā ir 1.0 kārtība; pēc tam Jānis veidu pārskatīs, tāpēc sinhronizāciju liek atsevišķā modulī, ko var nomainīt.
 
