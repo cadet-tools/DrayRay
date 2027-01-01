@@ -6,6 +6,8 @@ Adrese `#/studio`. Abās vidēs.
 
 Pārbaudīts tikai ar imitētu kameru. Testa vidē nav: vajag īpašnieka „jā”.
 
+Pilnais komplekts 01.01.2027. uz `4e1195f`: 187 no 188 grupām, 3497 pārbaudes. Neizturēja `valodas.cjs` (tekstu atslēgu nosaukumi); izlabots `a6932f6` un atkārtotas skartās grupas: `valodas.cjs`, `studio.cjs`, `scenariji.cjs` individuali un iestatijumi, visas izturētas. Sākuma stāvoklis pirms darba atsevišķi nav palaists (0.82.0: 181 no 181).
+
 | Punkts | Kas uzbūvēts |
 |---|---|
 | ST10 | „Atvērt sagatavošanā”: nodarbībā ieliek vingrinājumu, šāvienus, attālumu, pozīcijas un noteikšanu; individuāli atver treniņa sākuma skatu. Pirms sākuma visu var mainīt; sagatavošanā redzams, no kura scenārija, un var to atjaunot vai turpināt bez tā. Drošības apstiprinājums paliek |

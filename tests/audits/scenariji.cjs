@@ -182,6 +182,12 @@ const G = {
       await p.click('#resultOther');
       await p.waitForSelector('.sc-results dl');
       ok(`${w}: atgriežas pie scenārija, redzama sērija`, (await text(p, '.sc-results')).includes('20 ('), await text(p, '.sc-results'));
+      // Scenāriju pārdēvē: saglabātais rezultāts nemainās.
+      const before = await p.evaluate(() => localStorage.getItem('dryray_results_v1'));
+      await p.click('[data-key=sc-edit]');
+      await p.fill('[data-key=sc-name]', 'Vakara sērija');
+      await p.click('[data-key=sc-save]');
+      ok(`${w}: scenārija labojums rezultātu nemaina`, before === await p.evaluate(() => localStorage.getItem('dryray_results_v1')) && (await text(p, '.sc-results')).includes('20 ('));
 
       await p.click('[data-key=sc-try]');
       await p.click('#safetyOk');
@@ -332,6 +338,7 @@ const G = {
       await p.click('[data-key=tab-settings]');
       const kept = await p.evaluate(() => JSON.parse(localStorage.getItem('dryray_profiles_v1')));
       ok(`${w}: profils pēc pārlādes, dzēstajam atzīme`, (await p.$$('.st-list li')).length === 1 && kept.profiles.length === 1 && kept.deleted.length === 1, kept);
+      if (w === 390) { await L.lang(p, 'en'); await p.evaluate(() => scrollTo(0, 0)); await p.screenshot({ path: 'shots/studio-iestatijumi-en-390.png' }); ok('390 angliski ietilpst', await fits(p)); }
       if (w === 1366) { await L.lang(p, 'en'); ok('angliski', (await text(p, '.st-profiles h2')) === 'Settings profiles' && (await text(p, '[data-key=aroundSet0]')) === 'Capture', await text(p, '[data-key=aroundSet0]')); }
       noErrors(p);
       await p.context().close();
@@ -361,6 +368,7 @@ const G = {
     await p.setViewportSize({ width: 1280, height: 720 });
     await p.click('#settingsToggle');
     await p.click('[data-studio]');
+    await p.screenshot({ path: 'shots/studio-no-iestatijumiem-1280.png' });
     ok('1280: Studio no iestatījumiem, kopīgais skats', await p.isVisible('.studio-dlg') && !(await p.$('.studio-dlg .st-window')));
     noErrors(p);
   },
