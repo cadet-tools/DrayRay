@@ -142,3 +142,15 @@ Kopā: 119 aprobējamas prasības (9 apstiprinātas), 134 soļi (4 apstiprināti
 3. Defektu saites (A16): visiem, izņemot B-04 (testa kļūda), ir aprobācijas solis; 6 soļi gaida labojumu 11. posmā.
 
 **Zari:** kods un dokumenti `claude/project-thread-r9jpnf` (kopš 31.12.; `bpo023` ir kopija); CONTROL dati `claude/project-thread-v2vjrk`; privātais repo `claude/project-thread-2y0p9r`. **Versijas:** publiskā 0.49.3, testa 0.82.0, CONTROL 1.6.1 (31.12.). **Testi:** programmas testi nav laisti (mainīti tikai dokumenti un dati); `progress/check.cjs`, `progress/test.cjs` un `control/test.mjs` izturēti.
+
+## Īpašnieka praktiskie novērojumi — 01.01.2027., testa versija 0.82.0
+
+Avots: Jāņa Egļa ziņa ChatGPT sarunā; pēc viņa tieša lūguma saglabāts dokumentācijā. Īpašnieka formulējumi:
+
+- „notestēju balss komandas un tās strādā diezgan labi kopumā”;
+- „darbojas arī lazers sarkanais”;
+- „darbojas netveršanas zona”.
+
+Statuss: pozitīvi praktiskie novērojumi. Nav norādīts pilns pārbaudes scenārijs, ierīču komplekts, mērījumi vai konkrētu AP soļu gala apstiprinājumi. Neatzīmēt visus saistītos soļus kā izturētus un nemainīt defektu slēgšanas statusus tikai no šīs ziņas. Saglabāt arī iepriekšējos aprobācijas ierakstus. Outland: pārnest šo piezīmi uz aktuālo vienoto dokumentāciju un CONTROL kā īpašnieka novērojumu, nedublējot ierakstu un nezaudējot versijas piesaisti.
+
+Pārnests 01.01.2027.: vienotajā dokumentācijā (šeit) un CONTROL piezīmēs PZ-257 līdz PZ-259 ar versiju 0.82.0. Neviens AP solis un neviens defekts nav mainīts.
