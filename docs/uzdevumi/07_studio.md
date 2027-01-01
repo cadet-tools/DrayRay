@@ -21,7 +21,13 @@ Pilnais komplekts GitHub uz 0.83.0 (`0b0e2ba`): 188 no 188 grupām, 3501 pārbau
 
 **Pēc 0.83.0 uzbūvēts zarā `claude/project-thread-u4vne5` (testa vidē nav):** izmēģināšana bez saglabāšanas vadītāja nodarbībā. Ieslēdz Studio vai sagatavošanas skatā; vēsturē un tablo neko neraksta. Ja notiek nodarbība ar pieteikšanos, rezultātus saglabā vienmēr; pēc lapas pārlādes izmēģinājums ir izslēgts. Pārbaude: `scenariji.cjs izmeginasana` un skartās blakus grupas izturētas (imitācija); pilnais komplekts pirms izvietošanas.
 
-**Nav:** savs „šaut / nešaut” treniņš, trases un pasākumi (06-03), zonu punkti brīvajā treniņā (07-08) un kodi 13.–48. (07-07; abi pēc īpašnieka „jā”), loga kameras un papildu mērķu maiņa Studio (paliek logā, jo vajag kameras attēlu), kameras uztveršanas slīdņi Studio (paliek treniņa iestatījumos; profils tos ietver).
+**Zonu punkti un kodi (L43, īpašnieks 02.01. izvēlējās abus), tajā pašā zarā, testa vidē nav:**
+
+- 07-08: brīvajā treniņā lapai ar zonām rāda punktus pēc zonām (`shooter.sheetFor`, lapu nosaka `targets/sheetWatch.js` pirms sērijas pēc zīmējuma un veida koda). Gredzenu lapai punktu nav, kā līdz šim; brīvo treniņu nesaglabā. Precizitātes sērijām joprojām vajag gredzenu lapu.
+- 07-07: logs atpazīst visus 48 kodu komplektus (`BASE_TARGETS`). Vienam cilvēkam reizē līdz 12 mērķiem; 13–48 izvēlē atver atsevišķa poga. Lāzera uztveršanas kods nav mainīts.
+- Pārbaude: `mekle.cjs zonas`, `mekle.cjs kodi` (imitēta kamera). **Ar īstu kameru un izdrukātu 13.–48. lapu nav pārbaudīts.**
+
+**Nav:** savs „šaut / nešaut” treniņš, trases un pasākumi (06-03), loga kameras un papildu mērķu maiņa Studio (paliek logā, jo vajag kameras attēlu), kameras uztveršanas slīdņi Studio (paliek treniņa iestatījumos; profils tos ietver).
 
 **Aprobācijas soļi** (CONTROL AP-160 līdz AP-164):
 
@@ -44,7 +50,7 @@ Jāatkārto: AP-55, AP-121, AP-128, AP-138 un AP-158.
 | ST03, ST05, ST06, ST07, ST12 | uzbūvēts | aprobācija |
 | ST04 | uzbūvēts | jauktie vingrinājumi vadītāja nodarbībā |
 | ST08 | daļēji | redzami iestatījumu līmeņi, pārējie loga iestatījumi |
-| ST09 | uzbūvēts | druka uz papīra; kodu komplekti 13.–48. (07-07); uzraksts par zonu punktiem novecojis (07-08) |
+| ST09 | uzbūvēts | druka uz papīra; 13.–48. lapas ar īstu kameru |
 | ST10 | nav | poga „Atvērt sagatavošanā” ir izslēgta ar žetonu „Izstrādē”; pirmais darbs, sagatavošanas skatu drīkst mainīt (L39) |
 | ST11 | daļēji | `scenarioId` un `scenarioRev` aizpilda tikai jauktie vingrinājumi |
 | ST13 | vietējā glabāšana ir | Drive pēc 04-04; vajag dzēšanas atzīmes |

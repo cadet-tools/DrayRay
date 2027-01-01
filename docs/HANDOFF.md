@@ -38,9 +38,9 @@ Lapa ir projekta vadības centrs: paralēlie darbi, rinda uz testa vidi, aprobā
 
 **Jāņa kontam:** ielej `r9jpnf` savā zarā `i44km8`; izmēģinājuma apvienojumā sadūrās tikai `CHANGELOG.md` un `docs/DRYRAY_PLANS.md`. Studio datu saskarne J2 ir gatava: [kopīgie dati](nodosana/PARALELA_IZSTRADE.md#6-kopīgie-dati). Centrālā datubāze ir Cloudflare D1 (L40), nevis Google tabula.
 
-**Zarā `claude/project-thread-u4vne5`, testa vidē nav:** izmēģināšana bez saglabāšanas vadītāja nodarbībā ([sīkāk](uzdevumi/07_studio.md)); nākamajai testa versijai vajag īpašnieka „jā”.
+**Zarā `claude/project-thread-u4vne5`, testa vidē nav:** izmēģināšana bez saglabāšanas vadītāja nodarbībā, zonu punkti brīvajā treniņā (07-08) un kodi 13.–48. (07-07) ([sīkāk](uzdevumi/07_studio.md)); tajā ir ieliets `r9jpnf` ar 0.84.0; nākamajai testa versijai vajag īpašnieka „jā”.
 
-**Nākamais:** Studio atlikušais ([saraksts „Nav”](uzdevumi/07_studio.md)), pēc tam trases O5 atsevišķā pavedienā. Zonu punktus brīvajā treniņā (07-08) un kodus 13.–48. (07-07) nesāk bez īpašnieka „jā”.
+**Nākamais:** Studio atlikušais ([saraksts „Nav”](uzdevumi/07_studio.md)), pēc tam trases O5 atsevišķā pavedienā.
 
 ## Jāņa konts
 
@@ -58,7 +58,7 @@ Lapa ir projekta vadības centrs: paralēlie darbi, rinda uz testa vidi, aprobā
 - Ceļveža „Jaunums” atzīme nav uzbūvēta.
 - Mērķa atpazīšanas slieksni un paziņojumu „Mērķis nav redzams” nemaina. Kopīgo iestatījumu „Ja blakus mērķi neredz” bez īpašnieka „jā” nebūvē.
 - Pirms 0.82.0 mācītie balss vārdi jāiemāca no jauna; vecās mērķu lapas der.
-- Nākamie brīvie numuri CONTROL: AP-165, L41; pārējos skaties datos pēc `git fetch`.
+- Nākamie brīvie numuri CONTROL: AP-165, L44 (L41–L43 ir dokumentos); pārējos skaties datos pēc `git fetch`.
 
 ## Ja izvietošanu aptur aprobācijas aizsardzība
 
