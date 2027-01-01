@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T23:19:18Z",
+ "updated": "2027-01-01T23:22:28Z",
  "versions": {
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
@@ -4528,7 +4528,9 @@
   "Atlikts: Cenas, licences veids, juridiskā persona un rekvizīti",
   "Vai pamatkursa astoņu nodarbību teksti der?"
  ],
- "queue": [],
+ "queue": [
+  "0.84.0 Google sinhronizācija, dalībnieku datu parole, darbs bez interneta, 2 izmēģinājumi: gaida pārbaudes"
+ ],
  "deploy": [
   {
    "id": "D1",
@@ -4753,6 +4755,21 @@
    "state": "ready",
    "changed": "2027-01-01T23:19:18Z",
    "done": true
+  },
+  {
+   "id": "D15",
+   "ver": "0.84.0",
+   "name": "Google sinhronizācija, dalībnieku datu parole, darbs bez interneta, 2 izmēģinājumi",
+   "summary": "Pieteikšanās ar Google un sinhronizācija ar tavu Drive; dalībnieku dati šifrēti ar atsevišķu paroli; lapa atveras bez interneta; ielādes teksts labots",
+   "agent": "Claude (Jāņa konts)",
+   "branch": "claude/project-thread-i44km8",
+   "pr": "https://github.com/cadet-tools/DrayRay/pull/34",
+   "checks": "Lokāli 190 no 190 grupām, 3548 pārbaudes (imitācija)",
+   "order": 9,
+   "depends": "0.83.0",
+   "why": "Tavs vārds 01.01. 22:31: „Atļauju pēc sekmīgām pārbaudēm izvietot J1, J2 un J3 funkcionalitāti esošajā DRYRAY testa vidē.”",
+   "state": "checks",
+   "changed": "2027-01-01T23:22:28Z"
   }
  ],
  "work": [
@@ -10504,7 +10521,8 @@
   "2027-01-01T21:25:12Z#b2063d",
   "2027-01-01T22:00:42Z#f698e2",
   "2027-01-01T22:31:53Z#25265e",
-  "2027-01-01T23:19:18Z#98dc84"
+  "2027-01-01T23:19:18Z#98dc84",
+  "2027-01-01T23:22:28Z#88ea87"
  ],
  "notes": [
   {

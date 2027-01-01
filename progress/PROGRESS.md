@@ -1,6 +1,6 @@
 # DRYRAY progress un plāns
 
-Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2027-01-01T23:19:18Z.
+Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2027-01-01T23:22:28Z.
 
 Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.83.0 (Studio scenāriji nodarbībā, iestatījumu profili, jauktie vadītājam; gaida tavu pārbaudi). Izvietošanā: nekas.
 
@@ -62,7 +62,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 
 ## Gaida uz testa vidi
 
-Pašlaik nekas.
+- 0.84.0 · Google sinhronizācija, dalībnieku datu parole, darbs bez interneta, 2 izmēģinājumi · Gaida pārbaudes · Pieteikšanās ar Google un sinhronizācija ar tavu Drive; dalībnieku dati šifrēti ar atsevišķu paroli; lapa atveras bez interneta; ielādes teksts labots · Claude (Jāņa konts) · zars claude/project-thread-i44km8 · https://github.com/cadet-tools/DrayRay/pull/34 · pārbaudes: Lokāli 190 no 190 grupām, 3548 pārbaudes (imitācija) · kārta 9 · atkarīgs no 0.83.0 · Tavs vārds 01.01. 22:31: „Atļauju pēc sekmīgām pārbaudēm izvietot J1, J2 un J3 funkcionalitāti esošajā DRYRAY testa vidē.” · mainīts 2027-01-01T23:22:28Z
 
 ## Izvietotie no rindas
 
