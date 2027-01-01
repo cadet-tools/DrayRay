@@ -9,6 +9,7 @@ import { MASKS_MAX } from './engine/zones.js';
 import { TASK_IDS } from './edu/tasks.js';
 import { OWN_MAX } from './edu/questions.js';
 import { DISTANCES, EXERCISES } from './exercises.js';
+import { cleanLink } from './scenarios/link.js';
 
 const EXERCISE_IDS = EXERCISES.filter((x) => !x.wip).map((x) => x.id);
 
@@ -91,6 +92,7 @@ export function cleanSaved(raw) {
       cameraLabels: Array.isArray(s.cameraLabels)
         ? s.cameraLabels.slice(0, 4).map((d) => (typeof d === 'string' ? d.slice(0, 120) : ''))
         : undefined,
+      scenario: cleanLink(s.scenario), // Studio scenārijs, no kura sagatavota nodarbība
       names: Array.isArray(s.names) ? s.names.slice(0, MAX_POSITIONS).map(cleanName) : undefined,
       // Katra loga kamera, mērķis un noteikšana.
       windowCameras: Array.isArray(s.windowCameras) ? s.windowCameras.slice(0, MAX_POSITIONS).map((d) => (typeof d === 'string' ? d : null)) : undefined,

@@ -50,7 +50,7 @@ const mixTargets = (r) => h('div', { class: 'hist-mix' }, ...recordParts(r).map(
   return h('figure', {}, svg, h('figcaption', {}, h('b', {}, p.name), ` ${p.list.reduce((n, s) => n + s.score, 0)} / ${p.max}`));
 }));
 
-const title = (r) => [name(r), isDaily(r) ? t('home.daily') : '', r.groupName, r.group ? person(r) : '', r.distance ? `${r.distance} m` : ''].filter(Boolean).join(' · ');
+const title = (r) => [name(r), isDaily(r) ? t('home.daily') : '', r.scenarioName && !r.mix ? t('sc.note', { name: r.scenarioName }) : '', r.groupName, r.group ? person(r) : '', r.distance ? `${r.distance} m` : ''].filter(Boolean).join(' · ');
 
 // Viena sērija atsevišķā skatā: mērķis vidū, tabula, atskaņošana, iepriekšējā, nākamā un krustiņš.
 function openViewer(list, start, all) {
@@ -250,8 +250,8 @@ function csv(list) {
   const head = ['hist.csvTime', 'hist.exercise', 'hist.group', 'hist.person', 'hist.csvDistance', 'score.shot', 'score.points', 'score.time'].map((k) => t(k));
   // Jaunās kolonnas pievieno beigās, lai agrākās paliek savās vietās.
   const scenario = list.some((r) => r.scenarioId);
-  const rows = list.flatMap((r) => r.shots.map((s, i) => [when(r.time), name(r), r.groupName || r.eventName || '', r.group ? person(r) : r.self || '', r.distance || '', i + 1, s.score, num(s.time || 0, 2), s.u, s.v, r.eventId, s.target || '', ...(scenario ? [r.scenarioId || '', r.scenarioRev ?? ''] : [])]));
-  return `\uFEFF${[[...head, 'u', 'v', 'ID', t('hist.target'), ...(scenario ? ['scenarioId', 'scenarioRev'] : [])], ...rows].map((row) => row.map(csvCell).join(';')).join('\r\n')}\r\n`;
+  const rows = list.flatMap((r) => r.shots.map((s, i) => [when(r.time), name(r), r.groupName || r.eventName || '', r.group ? person(r) : r.self || '', r.distance || '', i + 1, s.score, num(s.time || 0, 2), s.u, s.v, r.eventId, s.target || '', ...(scenario ? [r.scenarioId || '', r.scenarioRev ?? '', r.scenarioName || r.mix?.name || ''] : [])]));
+  return `\uFEFF${[[...head, 'u', 'v', 'ID', t('hist.target'), ...(scenario ? ['scenarioId', 'scenarioRev', t('hist.scenario')] : [])], ...rows].map((row) => row.map(csvCell).join(';')).join('\r\n')}\r\n`;
 }
 
 // Atlasītās sērijas PDF pārskatā. list: vecākās pirmās, ar izvēlētu mērķi tikai tā šāvieni; filters: izvēlēto filtru teksti.
@@ -282,7 +282,7 @@ function report(list, instructor, filters) {
 
 export function historyView(instructor = false) {
   const box = h('div', { class: 'history' });
-  const filter = { ex: '', group: '', person: '', target: '' };
+  const filter = { ex: '', scenario: '', group: '', person: '', target: '' };
   const openKeys = new Map();
   let shown = PAGE;
 
@@ -304,11 +304,14 @@ export function historyView(instructor = false) {
     else {
       const uniq = (pairs) => [...new Map(pairs).entries()];
       const filters = [select('ex', 'hist.exercise', uniq(scope.map((r) => [exKey(r), name(r)])))];
+      // Scenārija nosaukumu rāda tādu, kāds tas bija jaunākajā sērijā.
+      const scenarios = uniq(scope.filter((r) => r.scenarioId && r.scenarioName).map((r) => [r.scenarioId, r.scenarioName]));
+      if (scenarios.length) filters.push(select('scenario', 'hist.scenario', scenarios));
       if (instructor) {
         filters.push(select('group', 'hist.group', uniq(scope.filter((r) => r.groupName).map((r) => [r.groupName, r.groupName]))));
         filters.push(select('person', 'hist.person', uniq(scope.filter((r) => !filter.group || r.groupName === filter.group).map((r) => [person(r), person(r)]))));
       }
-      const list = scope.filter((r) => (!filter.ex || exKey(r) === filter.ex) && (!filter.group || r.groupName === filter.group) && (!filter.person || person(r) === filter.person) && (!filter.target || r.shots.some((s) => String(s.target) === filter.target)));
+      const list = scope.filter((r) => (!filter.ex || exKey(r) === filter.ex) && (!filter.scenario || r.scenarioId === filter.scenario) && (!filter.group || r.groupName === filter.group) && (!filter.person || person(r) === filter.person) && (!filter.target || r.shots.some((s) => String(s.target) === filter.target)));
       // Ar izvēlētu mērķi kopsavilkumā skaita tikai tā šāvienus; sērijas sarakstā paliek pilnas.
       const counted = !filter.target ? list : list.map((r) => {
         const own = r.shots.filter((s) => String(s.target) === filter.target);

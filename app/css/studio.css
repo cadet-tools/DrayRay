@@ -58,7 +58,6 @@
 .sc-compat li.no span{color:var(--muted)}
 .studio ul.sc-gaps{list-style:disc;padding-left:22px;color:var(--muted)}
 .studio ul.sc-columns{display:flex}
-.sc-soon{display:flex;gap:6px;align-items:center}
 .sc-msg{margin:0;padding:8px 12px;border:2px solid var(--go)}
 .sc-msg.bad{border-color:var(--brand)}
 .sc-draft{display:flex;flex-wrap:wrap;gap:8px;align-items:center;align-self:stretch;padding:8px 12px;border:2px solid var(--line-2)}
@@ -76,3 +75,16 @@
 .mix-part-head b{flex:1;min-width:0;overflow-wrap:anywhere}
 .mix-part-head button{min-width:44px;min-height:44px;padding:0}
 .mix-numbers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:end}
+.sc-results dl{display:grid;grid-template-columns:minmax(100px,max-content) minmax(0,1fr);gap:4px 16px;margin:0}
+.sc-results dt{color:var(--muted)}
+.sc-results dd{margin:0}
+.studio .sc-results :is(h3,p){margin:0}
+/* Sagatavošana no scenārija un piezīme treniņa virsrakstā. */
+.prep-scenario{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:8px 12px;border:2px solid var(--go)}
+.prep:has(>.prep-scenario:not(.hidden)){grid-template-rows:auto 1fr auto}
+.prep-scenario.hidden{display:none}
+.prep-scenario.off{border-color:var(--warn)}
+.prep-scenario p{flex:1 1 260px;margin:0;overflow-wrap:anywhere}
+.app-title{min-width:0}
+.app-title small{display:block;max-width:100%;color:var(--muted);font-size:13px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.app-title small.hidden{display:none}

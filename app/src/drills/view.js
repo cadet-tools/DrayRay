@@ -15,6 +15,7 @@ import { zoneMax } from '../targets/zoneHit.js';
 import { MIX_ID } from './mix.js';
 import { mixBoard, mixMarks, mixMessage, mixRecord, mixResult, mixSheets } from './mixView.js';
 import { ruleOf } from './rules.js';
+import { stamp } from '../scenarios/link.js';
 
 export const PASS_MARKS = [50, 60, 70, 80, 90];
 const needsOptions = (d) => d.duel || d.pass || d.targets.count > 1 || d.sheet;
@@ -109,11 +110,11 @@ export class DrillView {
   // session jau palaista; options no drillOptions.
   // task: dienas izaicinājums vai kursa nodarbība (app.js launch): { tag(), done(record), route, back }.
   // lesson: { groupName(), onResult(shooter, shots) } — vadītāja nodarbība: dalībnieki ir tie, kas ir pozīcijās.
-  // scenario: Studio scenārijs, no kura salikts jauktais vingrinājums.
-  open({ drill, session, options, history, lesson = null, task = null, scenario = null }) {
+  // scenario: saite uz Studio scenāriju (scenarios/link.js), kuram pieder rezultāts. trial: izmēģinājums, neko nesaglabā.
+  open({ drill, session, options, history, lesson = null, task = null, scenario = null, trial = false }) {
     this.close();
     const d = options.minScore && drill.pass ? { ...drill, pass: { minScore: options.minScore } } : drill;
-    Object.assign(this, { drill: d, session, options, history, lesson, task, scenario });
+    Object.assign(this, { drill: d, session, options, history, lesson, task, scenario, trial });
     el('shooterGrid').before(this.bar, this.sheet);
     el('app').dataset.drill = d.id;
     // Zonu lapas vingrinājumā logi punktus skaita un mērķi zīmē pēc lapas.
@@ -285,9 +286,9 @@ export class DrillView {
     for (const p of players) {
       const shooter = p.shooters[0];
       const shots = this._split(p.all);
-      if (shots.length) {
+      if (shots.length && !this.trial) {
         const kept = addResult({ exercise: drill.id, participant: this.lesson ? shooter.index : drill.duel ? p.n : 0, group: !!(drill.duel || this.lesson), distance: this.history.distance(), shots, task: this.task?.tag() || '',
-          ...(drill.id === MIX_ID ? { mix: mixRecord(this.run, this.scenario), scenarioId: this.scenario?.id, scenarioRev: this.scenario?.rev } : {}),
+          ...(drill.id === MIX_ID ? { mix: mixRecord(this.run) } : {}), ...stamp(this.scenario),
           set: drill.duel || this.lesson ? this.run.session.setId : '',
           ...(this.lesson ? { name: shooter.name || '', groupName: this.lesson.groupName() } : {}) });
         if (kept?.unsaved) toast('toast.historyFull', 'warn');

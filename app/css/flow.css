@@ -372,7 +372,7 @@ div.ex-card.selected{border:3px solid var(--ink)}
   #app .apphead .brand{grid-area:1/1;justify-self:start;min-width:0}
   #app .apphead .brand .brand-full{display:block;height:24px;max-width:100%;object-fit:contain}
   #app .apphead .brand .brand-mark{display:none}
-  #app .apphead h1{grid-area:2/1/auto/-1}
+  #app .app-title{grid-area:2/1/auto/-1}
   #app .actions{grid-area:1/2}
 }
 @media (max-width:360px){

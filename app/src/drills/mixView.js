@@ -74,9 +74,9 @@ export function mixResult(run, actions) {
 }
 
 // Vēsturei: sastāvs un griesti, lai rezultātu var parādīt arī tad, ja scenārijs vēlāk mainīts vai izdzēsts.
-export function mixRecord(run, scenario) {
+export function mixRecord(run) {
   const r = player(run).result;
-  return { name: scenario?.name || run.drill.name.lv, order: run.drill.order,
+  return { name: run.drill.name.lv, order: run.drill.order,
     parts: run.drill.parts.map((part, i) => ({ ex: part.exercise, target: number(run, part.window), max: r.parts[i].max, ...(part.drill.shots ? { shots: part.drill.shots } : {}) })) };
 }
 

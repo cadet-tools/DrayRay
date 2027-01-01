@@ -13,7 +13,8 @@ import { sheetHtml } from '../targets/sheet.js';
 import { MIX_ID } from '../drills/mix.js';
 import { partName } from '../drills/mixView.js';
 import { mixEditor, mixFacts } from './mix.js';
-import { startMix } from './start.js';
+import { currentRole, openScenario } from './start.js';
+import { scenarioResults } from './results.js';
 
 // Nākamais numurs, ja visas lapas ietilpst 1–8, citādi no sākuma.
 const startFor = (rows) => { const n = nextNumber(); return n - 1 + rows.reduce((sum, r) => sum + r.n, 0) <= BASE_TARGETS.length ? n : 1; };
@@ -25,6 +26,7 @@ const REPORT_KEYS = { summary: 'sc.report.summary', shots: 'sc.report.shots' };
 const DETECT_KEYS = { auto: 'sc.detect.auto', manual: 'sc.detect.manual' };
 const WHY_KEYS = { declared: 'sc.why.declared', unknown: 'sc.why.unknown', duel: 'sc.why.duel', positions: 'sc.why.positions', mix: 'mix.why.leader', parts: 'mix.why.parts' };
 const GAP_KEYS = { name: 'sc.gap.name', targets: 'sc.gap.targets', few: 'sc.gap.few', description: 'sc.gap.description' };
+const OPEN_KEYS = { solo: 'sc.useSolo', leader: 'sc.useLeader' };
 const IMPORT_KEYS = { foreign: 'sc.imp.foreign', newer: 'sc.imp.newer', large: 'sc.imp.large', full: 'sc.imp.full', storage: 'sc.imp.storage' };
 
 // Skats un filtri paliek, kamēr programma atvērta.
@@ -200,12 +202,21 @@ function details(redraw, dialog) {
   const s = find(view.id);
   if (!s) { view.page = 'list'; return library(redraw); }
   const isReady = s.origin === 'ready';
+  // Režīmi, kuros scenāriju var atvērt; pirmais ir tas, kurā programma ir tagad. Telefonā vadītāja vides nav.
+  const phone = document.documentElement.classList.contains('phone');
+  const now = currentRole() === 'instructor' ? 'leader' : 'solo';
+  const fits = [now, now === 'solo' ? 'leader' : 'solo'].filter((mode) => !store.obstacles(s, mode).length && !(phone && mode === 'leader'));
+  const openers = dialog ? [] : [
+    fits[0] ? button('sc.use', () => openScenario(s, { mode: fits[0] }), { class: 'go', 'data-key': 'sc-use' }) : tx('button', 'sc.use', { type: 'button', disabled: true, 'data-key': 'sc-use' }),
+    fits[1] ? button(OPEN_KEYS[fits[1]], () => openScenario(s, { mode: fits[1] }), { 'data-key': 'sc-use2' }) : null,
+    fits.includes('solo') ? button('sc.try', () => openScenario(s, { mode: 'solo', trial: true }), { 'data-key': 'sc-try' }) : null];
+  const where = fits[0] ? (fits[0] === 'solo' ? 'sc.opensSolo' : 'sc.opensLeader') : null;
   const copy = () => edit(store.copyOf(s, t('sc.copyName', { name: s.name })), true, redraw);
   return [
     button('sc.back', () => { view.page = 'list'; view.message = null; redraw(); }, { class: 'sc-back', 'data-key': 'sc-back' }),
     h('div', { class: 'sc-actions' },
-      store.isMix(s) && !dialog ? button('sc.start', () => startMix(s), { class: 'go', 'data-key': 'sc-start', disabled: store.obstacles(s, 'solo').length > 0 }) : null,
-      isReady ? button('sc.ownCopy', copy, { class: 'go', 'data-key': 'sc-copy' }) : button('sc.edit', () => edit(s, false, redraw), { class: store.isMix(s) ? false : 'go', 'data-key': 'sc-edit' }),
+      ...openers.filter(Boolean),
+      isReady ? button('sc.ownCopy', copy, { 'data-key': 'sc-copy' }) : button('sc.edit', () => edit(s, false, redraw), { 'data-key': 'sc-edit' }),
       isReady ? null : button('sc.duplicate', () => {
         const saved = store.put(store.copyOf(s, t('sc.copyName', { name: s.name })));
         if (saved) { view.id = saved.id; say('sc.duplicated'); } else say('sc.imp.storage', {}, true);
@@ -219,11 +230,11 @@ function details(redraw, dialog) {
         view.page = 'list';
         say('sc.deleted');
         redraw();
-      }, { 'data-key': 'sc-delete' }),
-      store.isMix(s) ? null : h('span', { class: 'sc-soon' }, tx('button', 'sc.use', { type: 'button', disabled: true }), tx('span', 'common.wip', { class: 'wip' }))),
-    store.isMix(s) && dialog ? tx('p', 'mix.fromPage', { class: 'note' }) : null,
+      }, { 'data-key': 'sc-delete' })),
+    dialog ? tx('p', 'mix.fromPage', { class: 'note' }) : where ? tx('p', where, { class: 'note' }) : null,
     isReady ? tx('p', 'sc.readyHint', { class: 'note' }) : tx('p', 'sc.dates', { class: 'note' }, { a: new Date(s.created).toLocaleDateString(getLang()), b: new Date(s.updated).toLocaleDateString(getLang()), v: s.rev }),
-    preview(s)
+    preview(s),
+    isReady ? null : scenarioResults(s)
   ];
 }
 
