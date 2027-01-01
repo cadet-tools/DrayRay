@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T23:22:28Z",
+ "updated": "2027-01-01T23:22:41Z",
  "versions": {
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
@@ -2320,7 +2320,7 @@
        "approval"
       ]
      ],
-     "n": "Testa vidē: Scenārijs atveras sagatavošanā, izmēģināšana bez saglabāšanas (individuāli). Trases ir atsevišķs darbs (06-03). Pārbaudīts tikai ar imitāciju, gaida tavu pārbaudi",
+     "n": "Testa vidē: Scenārijs atveras sagatavošanā, izmēģināšana bez saglabāšanas (individuāli). Trases ir atsevišķs darbs (06-03). Pārbaudīts tikai ar imitāciju, gaida tavu pārbaudi. Izmēģināšana nodarbībā uzbūvēta zarā u4vne5, testa vidē vēl nav",
      "ver": "0.83.0"
     },
     {
@@ -4197,6 +4197,10 @@
  "log": [
   [
    "2027-01-02",
+   "Studio: izmēģināšana bez saglabāšanas nodarbībā uzbūvēta zarā u4vne5; testa vide nav mainīta"
+  ],
+  [
+   "2027-01-02",
    "0.83.0 ir testa vidē: Studio scenāriji nodarbībā, iestatījumu profili, jauktie vadītājam; pārbaudīts ar imitāciju un tiešsaistē"
   ],
   [
@@ -4910,10 +4914,10 @@
    "pr": "https://github.com/cadet-tools/DrayRay/pull/34",
    "ver": "0.83.0",
    "started": "2027-01-01T19:57:00Z",
-   "last": "2027-01-01T23:19:18Z",
+   "last": "2027-01-01T23:22:41Z",
    "status": "approval",
    "blockers": "Gaida tavu pārbaudi (AP-160 līdz AP-164); 07-07 un 07-08 tikai pēc tava „jā”",
-   "resume": "docs/uzdevumi/07_studio.md zarā claude/project-thread-r9jpnf",
+   "resume": "docs/uzdevumi/07_studio.md zarā claude/project-thread-u4vne5 (330cade): izmēģināšana nodarbībā, testa vidē vēl nav",
    "items": [
     "07-01",
     "07-07",
@@ -10522,7 +10526,8 @@
   "2027-01-01T22:00:42Z#f698e2",
   "2027-01-01T22:31:53Z#25265e",
   "2027-01-01T23:19:18Z#98dc84",
-  "2027-01-01T23:22:28Z#88ea87"
+  "2027-01-01T23:22:28Z#88ea87",
+  "2027-01-01T23:22:41Z#31c6a6"
  ],
  "notes": [
   {
@@ -16647,9 +16652,9 @@
   {
    "ref": "claude/project-thread-u4vne5",
    "kind": "active",
-   "commit": "0b0e2ba",
+   "commit": "330cade",
    "what": "Studio O1–O4 (07. posms)",
-   "n": "Viss ir r9jpnf un testa vidē ar 0.83.0",
+   "n": "0.83.0 ir r9jpnf un testa vidē; pēc tam uzbūvēta izmēģināšana nodarbībā, gaida nākamo testa versiju",
    "date": "2027-01-01"
   },
   {
