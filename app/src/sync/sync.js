@@ -5,6 +5,9 @@ import { authProvider } from '../account/auth.js';
 import { cleanDocument, merge } from '../data/model.js';
 import { applyDocument, localDocument } from './local.js';
 import { drive, fileName } from './drive.js';
+import { PASSWORD_MIN, derive, hasSecret, isBlock, newSalt, open, seal, split } from './lock.js';
+
+export { PASSWORD_MIN };
 
 const KEY = 'dryray_sync_v1';
 const DELAY = 3000;
@@ -12,6 +15,10 @@ let token = null; // { value, until }
 let status = 'off', running = null, again = false, timer = 0;
 const listeners = new Set();
 let settingsHooks = null;
+// Dalībnieku datu atslēgas: { sāls: atslēga }. Atmiņā; localStorage tikai ar „Atcerēties šajā ierīcē”.
+let keys = {};
+// 'none' nav ko šifrēt | 'new' dati ir, paroles vēl nav | 'locked' Drive ir šifrēti dati, ko nevar atvērt | 'open'
+let leader = 'none';
 
 const read = () => {
   try { return JSON.parse(localStorage.getItem(KEY) || 'null') || {}; } catch (_) { return {}; }
@@ -35,6 +42,9 @@ export function syncState() {
   if (!syncEnabled()) return 'off';
   return live() ? status : 'login';
 }
+export const leaderState = () => leader;
+export const remembered = () => !!read().keys;
+const forgetKeys = () => { keys = {}; leader = 'none'; if (read().keys) write({ keys: null }); };
 export const onSync = (fn) => { listeners.add(fn); };
 const set = (next) => { status = next; listeners.forEach((fn) => fn()); };
 
@@ -72,22 +82,42 @@ export function syncNow({ enable = false, email = '' } = {}) {
       const files = await api.list();
       const own = files.filter((f) => f.name === fileName(state.device));
       let remote = cleanDocument(null), mine = null;
+      const blocks = [];
       for (const file of files) {
         const data = await api.read(file);
         if (own[0]?.id === file.id) mine = data;
         remote = merge(remote, data);
+        if (isBlock(data?.leader)) blocks.push(data.leader);
       }
+      keys = { ...read().keys, ...keys };
+      const opened = await Promise.all(blocks.map((b) => open(b, keys, owner)));
+      // Ja kaut viens bloks neatveras, dalībnieku datus neaiztiek: ne lasa, ne pārraksta.
+      const locked = opened.includes(null);
+      if (!locked) for (const part of opened) remote = merge(remote, { format: remote.format, version: remote.version, ...part });
       const local = localDocument(settingsHooks, read(), write);
       // Ierīcē jau bijis ieraksts, kas kontā agrāk dzēsts, pirms tā pirmo reizi sinhronizēja: to uzskata par pievienotu no jauna.
-      for (const [kind, key] of [['groups', 'name'], ['people', 'id']]) {
+      if (!read().joined) for (const [kind, key] of [['groups', 'name'], ['people', 'id']]) {
         const gone = new Set(remote[kind].filter((x) => x.gone).map((x) => x[key]));
         local[kind] = local[kind].map((x) => (x.at === 0 && gone.has(x[key]) ? { ...x, at: Date.now() } : x));
       }
       applyDocument(merge(local, remote), settingsHooks, write, read());
       // Pa to laiku pabeigta sērija paliek: augšupielādē vēlreiz nolasītos ierīces datus kopā ar Drive.
       const upload = merge(remote, localDocument(settingsHooks, read(), write));
-      if (!own.length) await api.create(fileName(state.device), upload);
-      else if (JSON.stringify(cleanDocument(mine)) !== JSON.stringify(upload)) await api.update(own[0], upload);
+      // Raksta ar mazāko sāli, lai visas ierīces nonāk pie vienas.
+      const salt = Object.keys(keys).filter((k) => !blocks.length || blocks.some((b) => b.salt === k)).sort()[0];
+      leader = locked ? 'locked' : salt ? 'open' : hasSecret(upload) ? 'new' : 'none';
+      const { plain, secret } = split(upload);
+      // Vai savā failā kas mainījies, salīdzina atšifrētu: šifrējums katru reizi ir cits.
+      const kept = isBlock(mine?.leader) ? mine.leader : null;
+      const before = mine && JSON.stringify([cleanDocument(mine), kept && await open(kept, keys, owner)]);
+      let block = kept;
+      if (leader === 'open') block = await seal(secret, salt, keys[salt], owner);
+      const same = !!mine && before === JSON.stringify([plain, leader === 'open' ? secret : kept && await open(kept, keys, owner)])
+        && (kept?.salt || null) === (block?.salt || null);
+      const body = block ? { ...plain, leader: block } : plain;
+      if (!own.length) await api.create(fileName(state.device), body);
+      else if (!same) await api.update(own[0], body);
+      if (leader === 'open') write({ joined: true });
       write({ time: Date.now(), ready: true });
       set('ok');
       return true;
@@ -109,9 +139,64 @@ export function syncNow({ enable = false, email = '' } = {}) {
 // Datus Drive neaiztiek.
 export function disconnect() {
   token = null;
+  forgetKeys();
   clearTimeout(timer);
   write({ on: false });
   set('off');
+}
+
+// Iestata vai ievada dalībnieku datu paroli. Atgriež false, ja parole neder. Jāizsauc, kad pieslēgts.
+export async function unlock(password, remember = false) {
+  if (!live()) { set('login'); return false; }
+  if (password.length < PASSWORD_MIN) return false;
+  await running;
+  set('busy');
+  try {
+    const api = drive(token.value);
+    const owner = await digest((await api.account()).id);
+    if (owner !== read().owner) { set('account'); return false; }
+    const blocks = [];
+    for (const file of await api.list()) {
+      const data = await api.read(file);
+      if (isBlock(data?.leader)) blocks.push(data.leader);
+    }
+    const found = {};
+    for (const salt of new Set(blocks.length ? blocks.map((b) => b.salt) : [newSalt()])) found[salt] = await derive(password, salt);
+    if ((await Promise.all(blocks.map((b) => open(b, found, owner)))).includes(null)) { set('ok'); return false; }
+    keys = found;
+    write({ keys: remember ? found : null });
+    set('ok');
+  } catch (error) {
+    console.error(error);
+    set(error.code || 'error');
+    return false;
+  }
+  await syncNow();
+  return true;
+}
+
+// Aizmirsta parole: Drive šifrētos datus izdzēš. Ierīcēs esošie paliek un pēc jaunas paroles nonāk Drive no jauna.
+export async function resetPassword() {
+  if (!live()) { set('login'); return false; }
+  await running;
+  set('busy');
+  try {
+    const api = drive(token.value);
+    if ((await digest((await api.account()).id)) !== read().owner) { set('account'); return false; }
+    for (const file of await api.list()) {
+      const data = await api.read(file);
+      if (!data?.leader) continue;
+      delete data.leader;
+      await api.update(file, data);
+    }
+    forgetKeys();
+  } catch (error) {
+    console.error(error);
+    set(error.code || 'error');
+    return false;
+  }
+  await syncNow();
+  return true;
 }
 
 // Izdzēš visu, ko programma ielikusi šī konta Drive, un izslēdz sinhronizāciju šajā ierīcē.
@@ -135,6 +220,7 @@ export async function deleteRemote() {
 // Marķieri aizmirst (iziešana no konta); sinhronizācijas izvēle paliek.
 export function forgetToken() {
   token = null;
+  forgetKeys();
   set('off');
 }
 

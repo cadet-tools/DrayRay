@@ -201,3 +201,6 @@ html.phone #roleLink,html.phone [data-role=instructor]{display:none}
   .studio-rows select{grid-column:1/-1}
   .studio-panel>.go,.studio-panel>[data-key=printAll]{align-self:stretch}
 }
+#driveSync h3{margin-top:12px}
+#driveSync .check{display:flex;gap:10px;align-items:center;min-height:44px}
+#driveSync .check input{width:20px;height:20px;flex:none;accent-color:var(--go)}

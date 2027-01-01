@@ -107,7 +107,25 @@ async function lessons() {
   await p.click('#driveOn'); await state(p, 'ok');
   ok('prasa tikai programmas mapes atļauju', (await p.evaluate(() => window.__asked.scope)) === 'https://www.googleapis.com/auth/drive.appdata');
   ok('viens fails ar individuālo sēriju un segvārdu', stores.a.size === 1 && remoteText('a').includes('"total":7') && remoteText('a').includes('Anna'), remoteText('a'));
-  ok('nodarbības sērija ar vārdu nonāk vadītāja Drive', remoteText('a').includes('"total":99') && remoteText('a').includes('Grupas Dalībnieks'), remoteText('a'));
+  ok('bez paroles nodarbības sērija ar vārdu Drive nenonāk', !remoteText('a').includes('"total":99') && !remoteText('a').includes('Grupas Dalībnieks') && (await p.getAttribute('#leaderStatus', 'data-state')) === 'new', remoteText('a'));
+  const password = async (d, value, repeat, remember = false) => {
+    await d.fill('#leaderPassword', value);
+    if (repeat !== undefined) await d.fill('#leaderRepeat', repeat);
+    if (remember) await d.check('#leaderRemember');
+    await d.click('#leaderForm button');
+  };
+  const leaderIs = (d, want) => d.waitForSelector(`#leaderStatus[data-state="${want}"]`, { timeout: 20000 });
+  await p.fill('#leaderPassword', 'pusē ierakstīta'); await sync(p);
+  ok('sinhronizācija neizdzēš pusē ierakstītu paroli', (await p.inputValue('#leaderPassword')) === 'pusē ierakstīta');
+  await password(p, 'isa', 'isa');
+  ok('īsu paroli nepieņem', /12/.test(await p.textContent('#leaderError')));
+  await password(p, 'ļoti-gara-parole-1', 'ļoti-gara-parole-2');
+  ok('nesakrītošas nepieņem', (await p.textContent('#leaderError')) !== '' && !remoteText('a').includes('"leader"'));
+  ok('pasaka, ka paroli nevar atjaunot', /nevar atjaunot/.test(await p.textContent('#driveSync')));
+  await password(p, 'ļoti-gara-parole-1', 'ļoti-gara-parole-1');
+  await leaderIs(p, 'open');
+  ok('ar paroli dalībnieku dati Drive ir tikai šifrēti', remoteText('a').includes('"leader"') && !remoteText('a').includes('Grupas Dalībnieks') && !remoteText('a').includes('"total":99'), remoteText('a'));
+  ok('paroli un atslēgu bez „Atcerēties” neglabā', await p.evaluate(() => !JSON.stringify({ ...localStorage, ...sessionStorage }).includes('gara-parole') && !JSON.parse(localStorage.getItem('dryray_sync_v1')).keys));
   ok('ne marķieri, ne e-pastu, ne Google numuru neglabā', await p.evaluate(() => !/token-a|a@example|p-111|"111"/.test(JSON.stringify({ ...localStorage, ...sessionStorage }))));
   const before = uploads;
   await sync(p);
@@ -120,6 +138,14 @@ async function lessons() {
   await q.click('#driveOn'); await state(q, 'ok');
   ok('otra ierīce saņem pirmās sēriju un segvārdu', (await totals(q)) === '5,7' && (await q.inputValue('#profileName')) === 'Anna', [await totals(q), await q.inputValue('#profileName')]);
   ok('katrai ierīcei savs fails', stores.a.size === 2);
+  await leaderIs(q, 'locked');
+  await password(q, 'nepareiza-parole-1');
+  await q.waitForFunction(() => document.getElementById('leaderError')?.textContent);
+  const leaderHidden = () => q.evaluate(async () => (await import('/src/results.js')).listResults().filter((r) => r.group).length);
+  ok('ar nepareizu paroli datus neatver un Drive neaiztiek', (await leaderHidden()) === 0 && remoteText('a').includes('"leader"'));
+  await password(q, 'ļoti-gara-parole-1', undefined, true);
+  await leaderIs(q, 'open');
+  ok('ar pareizo paroli otra ierīce saņem nodarbības sēriju', (await leaderHidden()) === 1);
   await sync(p);
   ok('pirmā ierīce saņem otrās sēriju', (await totals(p)) === '5,7', await totals(p));
   ok('telefonā lapa nav platāka par ekrānu', await q.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
@@ -159,6 +185,17 @@ async function lessons() {
   await p.click('#driveNow'); await state(p, 'ok');
   ok('atteikta atļauja neko nesalauž', true);
 
+  ok('pēc pārlādes bez „Atcerēties” prasa paroli', (await p.getAttribute('#leaderStatus', 'data-state').catch(() => null)) !== 'open');
+  await sync(p);
+  if (await p.$('#leaderForm')) await password(p, 'ļoti-gara-parole-1');
+  const exported = async (d) => {
+    await go(d, 'konts-privatums');
+    const [file] = await Promise.all([d.waitForEvent('download'), d.click('#dataExport')]);
+    const text = require('fs').readFileSync(await file.path(), 'utf8');
+    await go(d, 'konts');
+    return text;
+  };
+  ok('atcerētā atslēga lejupielādētajos datos nenonāk', (await q.evaluate(() => !!JSON.parse(localStorage.getItem('dryray_sync_v1')).keys)) && !(await exported(q)).includes('keys'));
   // 04-08: grupas un dalībnieki starp vadītāja ierīcēm, arī dzēšana.
   const groups = (d, list) => d.evaluate(async (list) => (await import('/src/flow/groups.js')).writeGroups(list), list);
   const names = (d) => d.evaluate(async () => [
@@ -177,7 +214,22 @@ async function lessons() {
   ok('dzēsta grupa neatgriežas', (await names(p)) === ' | Eva Koks' && (await names(q)) === ' | Eva Koks', [await names(p), await names(q)]);
   await groups(q, [{ name: '7.a', members: ['Jauns Koks'] }]); await sync(q); await sync(p);
   ok('grupu ar to pašu nosaukumu var izveidot no jauna', (await names(p)).startsWith('7.a:Jauns Koks'), await names(p));
-  ok('dzēstā dalībnieka vārds Drive vairs nav', !remoteText('a').includes('Ivo') && !remoteText('a').includes('Juris'), remoteText('a'));
+  ok('dalībnieku vārdi Drive nav lasāmi', !['Ivo', 'Eva', 'Juris', 'Jauns', '7.a'].some((n) => remoteText('a').includes(n)), remoteText('a'));
+  await person(p, 'id3', 'Pirmais'); await sync(p); await sync(q);
+  await q.evaluate(async () => { const P = await import('/src/data/people.js'); const data = P.loadPeople(); data.list = data.list.filter((x) => x.id !== 'id1'); P.savePeople(data); });
+  await sync(q); await sync(p); await sync(p);
+  ok('pirmajā reizē sinhronizēts dalībnieks pēc dzēšanas citā ierīcē neatgriežas', (await names(p)).endsWith('Pirmais Koks') && !(await names(p)).includes('Eva'), await names(p));
+
+  // Aizmirsta parole: trešā ierīce to nezina, dzēš šifrēto kopiju, ierīcēs dati paliek.
+  const three = await device(browser, 'a');
+  await signIn(three.p);
+  await three.p.click('#driveOn'); await leaderIs(three.p, 'locked');
+  await three.p.click('#leaderReset'); await three.p.click('#confirmOk');
+  await three.p.waitForSelector('#leaderReset', { state: 'detached', timeout: 20000 });
+  ok('„Aizmirsu paroli” izdzēš šifrēto kopiju', !remoteText('a').includes('"leader"'));
+  await sync(p);
+  ok('ierīcē dati paliek un ar veco atslēgu šifrējas no jauna vai prasa paroli', (await names(p)).includes('Pirmais Koks'), await names(p));
+  await three.c.close();
 
   await p.click('#driveDelete'); await p.click('#confirmOk');
   await p.waitForFunction(() => !document.querySelector('#driveDelete'));

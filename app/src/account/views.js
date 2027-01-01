@@ -47,6 +47,8 @@ function profile() {
   return [t('h2', 'acc.profile'), t('p', 'acc.profileHint'), form];
 }
 
+// Atcerētā dalībnieku datu atslēga lejupielādētajā failā nenonāk.
+const withoutKeys = (v) => { try { const { keys, ...rest } = JSON.parse(v); return JSON.stringify(rest); } catch (_) { return v; } };
 const localKeys = () => Object.keys(localStorage).filter((k) => k.startsWith('dryray'));
 
 function localData() {
@@ -69,7 +71,7 @@ function localData() {
   });
   const save = t('button', 'acc.dataExport', { type: 'button', id: 'dataExport' });
   save.addEventListener('click', () => {
-    download('dryray-mani-dati.json', JSON.stringify(Object.fromEntries(localKeys().map((k) => [k, localStorage.getItem(k)])), null, 2));
+    download('dryray-mani-dati.json', JSON.stringify(Object.fromEntries(localKeys().map((k) => [k, k === 'dryray_sync_v1' ? withoutKeys(localStorage.getItem(k)) : localStorage.getItem(k)])), null, 2));
   });
   const wipe = t('button', 'acc.dataDelete', { type: 'button', id: 'dataDelete', class: 'danger' });
   wipe.addEventListener('click', async () => {
