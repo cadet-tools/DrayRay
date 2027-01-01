@@ -70,6 +70,9 @@ html.phone .foot{min-height:44px}
 #infoBody th{color:var(--muted);font-size:14px;font-weight:600}
 .row{display:flex;flex-wrap:wrap;gap:8px 18px}
 .account-form{display:grid;gap:14px;width:min(100%,420px)}
+.licence-row{display:grid;gap:6px;padding:12px 0;border-top:1px solid var(--line-2);overflow-wrap:anywhere}
+.licence-facts{display:flex;flex-wrap:wrap;gap:4px 14px;color:var(--muted)}
+#createForm select{min-height:var(--btn-h);padding:0 12px;background:var(--bg);border:1px solid var(--line-2);font:inherit;color:inherit}
 #driveSync{display:grid;gap:12px}
 #driveSync:empty{display:none}
 .account-form button{min-height:48px}

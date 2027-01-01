@@ -98,15 +98,15 @@ Posmi 01–09 ir pirmās pārdodamās versijas saturs; 10–12 to padara pārdod
 | Divi konti paralēli: Jāņa konts 04. un 10. posms, koordinēšana, integrācija; Outland konts 07. posms un Studio konfigurācijas abos režīmos; viena dokumentācija un viens CONTROL | spēkā ([kārtība](nodosana/PARALELA_IZSTRADE.md), L34) |
 | Reģistrācija un autentifikācija tikai ar Google kontu | 04-04, uzbūvēts zarā 01.01., nav testa vidē (L28) |
 | Lietotāja dati glabājas viņa Google Drive | 04-04, uzbūvēts zarā 01.01., nav testa vidē (L29) |
-| Divi bezmaksas izmēģinājumi; to dati saglabājas arī pēc beigām | 10-01, nesākts (L30); programmas tekstos vēl trīs (10-05) |
-| Licences izsniedz manuāli; īpašnieka panelī kodi, atlaides, bezmaksas licences | 10-03, nesākts (L31) |
-| Bezsaistes licences apliecība uz 30 dienām | 10-04, nesākts (L32) |
+| Divi bezmaksas izmēģinājumi; to dati saglabājas arī pēc beigām | 10-01 uzbūvēts zarā, imitēts serveris, nav izvietots (L30); tekstos divi (10-05) |
+| Licences izsniedz manuāli; īpašnieka panelī kodi, atlaides, bezmaksas licences | 10-03 uzbūvēts zarā, gaida servera izvietošanu (L31) |
+| Bezsaistes licences apliecība uz 30 dienām | 10-04 uzbūvēts zarā, pārbaudīts tikai imitēti (L32) |
 | Arduino un citu ārējo mērķu integrācija pēc 1.0 | 13-01 atlikts (L33) |
 | Cita veida reģistrācija un automatizēta licenču pārdošana nākamajās versijās | 04-07, 10-07 atlikti (L28, L31) |
 | 1.0 iespējami drīz, ap janvāra vidu, neizlaižot vajadzīgās pārbaudes | spēkā |
 | „tas notiek kad neielādē un tur ir nepareizs info” (ekrānuzņēmums: START_WINDOWS.bat teksts tiešsaistē) | reģistrēts B-14, nav labots |
 | Neatrisinātos jautājumus uzrādīt atsevišķi | [L1, L24](DRYRAY_NEATRISINATIE.md#jautājumi-īpašniekam-01012027); L35–L39 [atbildēti](DRYRAY_DECISIONS.md#01012027-vakarā-atbildes-l35l39) |
-| Katram vadītājam šobrīd sava licence | 10-01, nesākts (L35); 10-06 pēc 1.0 |
+| Katram vadītājam šobrīd sava licence | 10-01 uzbūvēts zarā (L35); 10-06 pēc 1.0 |
 | Visam jāstrādā bez interneta, arī lāzera uztveršanai | 03-15 un 03-14, nesākti (L36) |
 | Nodarbību dati sinhronizējas starp ierīcēm caur Google Drive, kā RouteMaster; veidu pēc 1.0 pārskatīs | 04-08, nesākts (L37) |
 | „vajag lai google pēctam darbojas arī uz publisko versiju” (01.01.) | 04-03: tas pats klients ar publisko adresi; darbosies ar nākamo publicēšanu, pirms tās Google konsolē „Publish app” |

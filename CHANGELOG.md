@@ -9,6 +9,7 @@ Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](
 - Testa un publiskās vides lapa pēc pirmās ielādes atveras bez interneta (03-15), ar mērķa atpazīšanas bibliotēku. Ar internetu vienmēr ielādē jaunāko versiju. Pārbaudīts tikai ar imitāciju.
 - Ielādes laikā vairs nerāda tekstu par START_WINDOWS.bat (B-14).
 - Bezmaksas izmēģinājumi ir divi, nevis trīs (10-05).
+- Licences (10-01, 10-03, 10-04): licenču serveris (`licences/Code.gs`), īpašnieka panelis, vienreizēji kodi un 30 dienu apliecība darbam bez interneta. Programmā ieslēgsies, kad serveris būs izvietots; sākšanu vēl nebloķē. Privātuma politikā sadaļa par licencēm. Pārbaudīts tikai ar imitāciju.
 
 ## [0.82.0] – 2026-12-31 (testa vidē)
 
