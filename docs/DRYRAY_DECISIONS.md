@@ -138,6 +138,13 @@ Jāņa lēmumi; CONTROL L28–L34. Aizstāj agrākos, kur tie atšķiras; pārē
 | L39 | „drīgst jo vēl neaprobēju” | Studio drīkst mainīt sagatavošanas skatu |
 | L34 papildinājums | „tu arī vari likt testa vidē kā līdz šim” | testa vidē versijas liek abi konti, katrai ar Jāņa „jā” ([kārtība](nodosana/PARALELA_IZSTRADE.md#7-zari-integrācija-un-testa-vide)) |
 
+### 02.01.2027.: Studio testa vidē un centrālā datubāze
+
+| Nr. | Jāņa vārdi | Ko tas nozīmē |
+|---|---|---|
+| L40 | „Centrālajai produkta datubāzei esam izvēlējušies Cloudflare D1, par kuru atbildēs Jāņa konts.” | konti, licences un citi centrālie dati ir Cloudflare D1; 10. posma plānā aizstāj Apps Script licenču serveri ar Google tabulu. Lietotāja treniņu dati paliek viņa Google Drive (L37); telefona savienojuma starpnieks nemainās |
+| 0.83.0 | „Atļauju izvietot jauno Studio versiju esošajā DRYRAY testa vidē pēc sekmīgām pārbaudēm.” | atļauja šai versijai; zonu punkti brīvajā treniņā (07-08) un kodi 13.–48. (07-07) tajā nav un gaida atsevišķu „jā” |
+
 ## Neatrisinātie jautājumi
 
 Visi ir vienā vietā: [neatrisināto jautājumu saraksts](DRYRAY_NEATRISINATIE.md).

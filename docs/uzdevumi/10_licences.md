@@ -14,7 +14,7 @@
 
 **Katram vadītājam sava licence** (L35); organizāciju vietas 1., 4. un 6. punktā ir pēc 1.0 (10-06).
 
-**Vēl jāatbild:** licenču veidi, termiņi un cenas (L1). Servera vieta apstiprinātajā plānā ir Apps Script ar Google tabulu (1. punkts); citu glabāšanu vispirms saskaņo ar īpašnieku.
+**Vēl jāatbild:** licenču veidi, termiņi un cenas (L1). **Centrālā datubāze ir Cloudflare D1** (L40, 02.01.2027.; atbild Jāņa konts); 1. un 5. punktā minētais Apps Script ar Google tabulu vairs nav spēkā.
 
 **Jau ir kodā:** `app/src/access/entitlements.js` (noteikumi, izslēgti ar `ENFORCE = false`), lapa `#/piekluve`. Tekstos un kodā vēl ir trīs izmēģinājumi: labo ar 10-05.
 
