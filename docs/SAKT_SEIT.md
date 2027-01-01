@@ -10,14 +10,14 @@
 |---|---|
 | 1. Mērķis un uzbūve | lāzera treniņu simulators pārlūkā; `app/` programma, `progress/` un `control/` panelis, `starpnieks/` savienošana, `cloudflare/` izvietošana, `tests/audits/` pārbaudes, `legacy/` vēsture |
 | 2. Publiskā versija | 0.49.3 (`main`, commit `dc7840d`) |
-| 3. Testa versija | 0.82.0 (zars `r9jpnf` commit `23d1d23`, PR 34) |
+| 3. Testa versija | 0.83.0 (zars `r9jpnf` commit `0b0e2ba`, PR 34) |
 | 4. CONTROL versija | 1.6.1 (`v2vjrk`, izvietota 31.12. plkst. 02:44) |
 | 5. Jaunākais kods | `claude/project-thread-r9jpnf`: visa gatavā funkcionalitāte vienuviet ([konsolidācija](nodosana/ZARI.md#konsolidācija-k-20-rezultāts-31122026)) |
 | 6. Spēkā esošā dokumentācija | `claude/project-thread-r9jpnf`, kopā ar kodu (kopš 31.12.); `bpo023` ir tās kopija |
 | 7. CONTROL un tā dati | `claude/project-thread-v2vjrk` |
 | 8. Nepabeigts darbs zaros | `mwjxn4-03f` (bez interneta); PR 40, 29, 28 atvērti, saturs jau `r9jpnf`; pārējais [zaru kartē](nodosana/ZARI.md) |
 | 9. Gaida testa vidi | nekas |
-| 10. Gaida aprobāciju | skaitu rāda CONTROL (152 soļi, versijas 0.55.0–0.82.0); [skaitīšana](nodosana/CONTROL_UN_APROBACIJA.md), [aprobācijas plāns](nodosana/APROBACIJAS_PLANS.md) |
+| 10. Gaida aprobāciju | skaitu rāda CONTROL (157 soļi, versijas 0.55.0–0.83.0); [skaitīšana](nodosana/CONTROL_UN_APROBACIJA.md), [aprobācijas plāns](nodosana/APROBACIJAS_PLANS.md) |
 | 11. Defekti, kas gaida labojumu | B-02 (labojumā), B-04, B-14, K1, K2, K3, K5, K6, K17, K19; pārējie gaida atkārtotu pārbaudi ([saraksts](nodosana/APROBACIJAS_PLANS.md#d-defekti)) |
 | 12. Gaida īpašnieka lēmumu | CONTROL L1, L24 ([jautājumi](DRYRAY_NEATRISINATIE.md#jautājumi-īpašniekam-01012027)) |
 | 13. Vajadzīgās piekļuves | 7. sadaļa |
@@ -49,7 +49,7 @@
 | Zars (`claude/project-thread-…`) | Kas tajā ir | Kas notiek, ja tajā raksta |
 |---|---|---|
 | `main` | publiskā programma 0.49.3 | push vai apvienošana **publicē publisko vidi** |
-| `r9jpnf` (PR 34, melnraksts) | apvienotā testa versija 0.82.0; jaunākais kods **un spēkā esošā dokumentācija**; no tā sāk katru jaunu darbu | push **pārraksta testa vidi** |
+| `r9jpnf` (PR 34, melnraksts) | apvienotā testa versija 0.83.0; jaunākais kods **un spēkā esošā dokumentācija**; no tā sāk katru jaunu darbu | push **pārraksta testa vidi** |
 | `v2vjrk` | DRYRAY CONTROL un progresa dati | koda push izvieto CONTROL; `data.json` maiņa neko neizvieto |
 | `bpo023` | `r9jpnf` dokumentu kopija (līdz 31.12. noteicošais dokumentu zars); atjauno tikai ar fast-forward | neko neizvieto, kamēr nav PR |
 | `2y0p9r` | darba zars, kurā P14 un A01–A09 tapa; saturs iekļauts `bpo023` | neko neizvieto, kamēr nav PR |
@@ -89,7 +89,7 @@ Pārējie zari ir jau iekļauti vai vēsture. Zarus un PR nedzēš. PR 28, 29 un
 | Kas | Uzbūvēts | Automātiski pārbaudīts | Testa vidē | Publicēts | Jāņa praktiski apstiprināts |
 |---|---|---|---|---|---|
 | 0.49.3 (pamats ar īstu kameru) | jā | jā | jā | **jā** | daļēji (telefons, QR, savienojumi) |
-| 0.50.0–0.82.0 (tveršana ap mērķi, vairākas kameras, 1–8 pozīcijas, vingrinājumi, Studio, projektors, „?”, ceļvedis, progress, kurss, balss, jauktie vingrinājumi) | jā | jā (tikai imitācija) | jā, 0.82.0 | nē | nē, gaida aprobāciju. Jānis 01.01. novēroja, ka balss, sarkanais lāzers un netveršanas zona darbojas ([novērojumi](nodosana/STATUSS.md)) |
+| 0.50.0–0.83.0 (tveršana ap mērķi, vairākas kameras, 1–8 pozīcijas, vingrinājumi, Studio, projektors, „?”, ceļvedis, progress, kurss, balss, jauktie vingrinājumi) | jā | jā (tikai imitācija) | jā, 0.83.0 | nē | nē, gaida aprobāciju. Jānis 01.01. novēroja, ka balss, sarkanais lāzers un netveršanas zona darbojas ([novērojumi](nodosana/STATUSS.md)) |
 
 Ar īstu aprīkojumu nav pārbaudīts: global shutter kamera ar IR lāzeru, vairākas īstas kameras, projektors, drukātās un vadības lapas. Ar Logi C270 un sarkanu lāzeru pārbaudīts agrīnā versijā (0.21.x).
 
@@ -183,7 +183,8 @@ Vecākie pārskati `claude.ai/artifact/…` ir Jāņa kontā un citam AI var neb
 | 0.13.0, 0.28.0, 0.45.0, 0.46.0, 0.46.3, 0.49.2, 0.69.0 | `atjaunosana-v<versija>` |
 | CONTROL un progresa lapa | `atjaunosana-control-v1.0.0`, `atjaunosana-progresa-lapa-v1`, `-v2` |
 | 0.49.3 (publiskā) | commit `dc7840d` zarā `main`; atsevišķa zara nav, to izveido pirms nākamās publicēšanas |
-| 0.82.0 (tagad testa vidē) | commit `23d1d23` zarā `r9jpnf`; atsevišķa zara nav |
+| 0.83.0 (tagad testa vidē) | commit `0b0e2ba` zarā `r9jpnf`; atsevišķa zara nav |
+| 0.82.0 | commit `23d1d23` zarā `r9jpnf`; atsevišķa zara nav |
 | 0.81.0 (iepriekšējā testa) | commit `ca97540` zarā `r9jpnf` |
 | 0.77.0 | commit `b6ce0a1` zarā `r9jpnf`; atsevišķa zara nav |
 | 0.74.1 | commit `920ee4c` zarā `r9jpnf`; atsevišķa zara nav |

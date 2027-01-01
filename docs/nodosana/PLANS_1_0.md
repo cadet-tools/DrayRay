@@ -57,12 +57,12 @@ Testa un publiskajā vidē mērķa atrašanas bibliotēka jau ir vietnes pašas 
 | T-15 | T | 10 sekunžu atskaite tveršanas laukumam | gaida aprobāciju |
 | T-16 | T | Tuvināšanas poga loga augšējā pogu rindā, nevis kameras attēla vidū | gaida aprobāciju |
 | 03-14 | 03 | Darbs bez interneta (03.f), QR abos virzienos | plānots: pēc tiešsaistes funkcijām; vieta plānā augstāk |
-| 03-15 | 03 | Lapa atveras bez interneta, un tajā strādā mērķa atrašana un lāzera uztveršana | plānots |
-| 04-03 | 04 | Google pieslēgšanās klients tavā kontā | plānots |
-| 04-04 | 04 | Pieslēgšanās ar Google un sinhronizācija ar Drive | plānots |
+| 03-15 | 03 | Lapa atveras bez interneta, un tajā strādā mērķa atrašana un lāzera uztveršana | passed |
+| 04-03 | 04 | Google pieslēgšanās klients tavā kontā | uzbūvēts |
+| 04-04 | 04 | Pieslēgšanās ar Google un sinhronizācija ar Drive | passed |
 | 04-05 | 04 | Progresa līkne, datu lejupielāde un dzēšana | gaida aprobāciju |
-| 04-06 | 04 | Vēsturi saglabāt Google kontā (arī dalībniekam) | plānots |
-| 04-08 | 04 | Vadītāja nodarbību dati ar dalībnieku vārdiem sinhronizējas starp viņa ierīcēm caur Google Drive | plānots |
+| 04-06 | 04 | Vēsturi saglabāt Google kontā (arī dalībniekam) | izstrādē |
+| 04-08 | 04 | Vadītāja nodarbību dati ar dalībnieku vārdiem sinhronizējas starp viņa ierīcēm caur Google Drive | passed |
 | 05-01 | 05 | Individuālie veidi un seši dueļi | gaida aprobāciju |
 | 05-02 | 05 | Taktiskie vingrinājumi ar laiku un signālu | gaida aprobāciju |
 | 05-03 | 05 | Jauni mērķi: silueti, ķīlnieks, galva, figūras ar cipariem, punkti 1–10, sektoru disks, vadības lapa | gaida aprobāciju |
@@ -95,7 +95,7 @@ Testa un publiskajā vidē mērķa atrašanas bibliotēka jau ir vietnes pašas 
 | 06-26 | 06 | Vadības lapa iekrāsota arī lielajā kameras skatā; kodu cipari, „AUGŠA” un trāpījumu punkti pielāgojas lapas izmēram kadrā | gaida aprobāciju |
 | 06-27 | 06 | Pazudis mērķis: skats atiet un meklē citu lapu, par brīvu lapu jautā „Izmantot”; mērķa maiņa sērijas laikā ar slēdzi; „Netvert” pietuvina katru mērķi | gaida aprobāciju |
 | 06-28 | 06 | Lapas veida kods (piektais kods) un nākamais drukas numurs; no divām lapām ar vienu numuru programma ņem derīgo | gaida aprobāciju |
-| 07-01 | 07 | Veidot, izmēģināt, saglabāt, eksportēt un importēt savus uzdevumus | plānots |
+| 07-01 | 07 | Veidot, izmēģināt, saglabāt, eksportēt un importēt savus uzdevumus | gaida aprobāciju |
 | 07-02 | 07 | Studio sāk būvēt jau tagad, paralēli pārējam | gaida aprobāciju |
 | 07-03 | 07 | Pirmais Studio rīks: izvēlies mērķi un skaitu, sagatavo drukāšanai ar dažādiem stūru kodiem (nevis vienkārši «drukāt visu») | gaida aprobāciju |
 | 07-04 | 07 | Studio ir sava ieeja rīkā | gaida aprobāciju |
@@ -103,10 +103,10 @@ Testa un publiskajā vidē mērķa atrašanas bibliotēka jau ir vietnes pašas 
 | 07-06 | 07 | Drukājot visu komplektu, var izvēlēties, cik mērķus ar atšķirīgiem kodiem drukāt (ne obligāti 12 no katra) | gaida aprobāciju |
 | 07-07 | 07 | Uztveršana 5.–48. stūru kodu komplektam | plānots |
 | 07-08 | 07 | Punkti pēc mērķa zonām | plānots |
-| 07-09 | 07 | Studio no loga atver tā loga iestatīšanu, no augšējā paneļa kopējo; vizualizācijas un skaidrojumi | plānots |
+| 07-09 | 07 | Studio no loga atver tā loga iestatīšanu, no augšējā paneļa kopējo; vizualizācijas un skaidrojumi | gaida aprobāciju |
 | 07-10 | 07 | Ceļvedis lietotājam, līdzīgs RouteMaster. Apstiprināts: divos soļos pēc lielo izmaiņu apvienošanas; vispirms sākuma ekrāns un «Pirmā iepazīšanās», pēc tavas pārbaudes pārējais. Ikona izvēlnē, sadaļas ceļvedis no sadaļas, kopējais progress, ritināšana telefonā, jaunumu atzīme | gaida aprobāciju |
 | 07-11 | 07 | Studio ST01–ST16, 1. solis: scenāriju bibliotēka, priekšskatījums, imports un eksports (zars claude/project-thread-pm6k14, docs/uzdevumi/07_studio.md) | gaida aprobāciju |
-| 07-12 | 07 | Studio ST01–ST16 pārējie soļi: atvēršana nodarbībā, rezultātu sasaiste, profili, aprīkojums, Drive | plānots |
+| 07-12 | 07 | Studio ST01–ST16 pārējie soļi: atvēršana nodarbībā, rezultātu sasaiste, profili, aprīkojums, Drive | gaida aprobāciju |
 | 07-13 | 07 | Jaukts vingrinājums Studio: pats izvēlies, kurus vingrinājumus un mērķus likt kopā (piemēram, figūras un gredzenus); punkti katrai lapai un kopā | gaida aprobāciju |
 | 08-01 | 08 | Dienas izaicinājums | gaida aprobāciju |
 | 08-02 | 08 | Pamatkurss: drošība, stāja, satvēriens, tēmēšana, elpošana, mēlīte, sērija, ieskaite | gaida aprobāciju |
@@ -117,7 +117,7 @@ Testa un publiskajā vidē mērķa atrašanas bibliotēka jau ir vietnes pašas 
 | 10-02 | 10 | Cenas un licences veids (tavs lēmums) | atlikts (CONTROL L1), bet vajadzīgs līdz 1.0 |
 | 10-03 | 10 | Īpašnieka panelis: licenču kodi, atlaides un bezmaksas licences; licences izsniedz manuāli | plānots |
 | 10-04 | 10 | Licences apliecība darbam bez interneta uz 30 dienām | plānots |
-| 10-05 | 10 | Programmas tekstos un noteikumos divi izmēģinājumi, nevis trīs (LV un EN) | plānots |
+| 10-05 | 10 | Programmas tekstos un noteikumos divi izmēģinājumi, nevis trīs (LV un EN) | passed |
 | 11-01 | 11 | Praktiskā sistēmas un drošības pārbaude ar īstu aprīkojumu | izstrādē |
 | 11-03 | 11 | K1: nekustīgs gaišs laukums bloķē trāpījumus | plānots |
 | 11-04 | 11 | K2: IR profils bez manuālas ekspozīcijas neieskaita | plānots |

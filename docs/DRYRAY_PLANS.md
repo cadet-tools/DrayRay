@@ -12,7 +12,7 @@ Viens posms ir viens PR. Katrs beidzas ar versiju, ko Jānis var izmēģināt. V
 
 ## Secība un statuss
 
-**Stāvoklis 01.01.2027.** Publiskajā vidē un `main` ir **0.49.3** (īsta kamera). Testa vidē ir **0.82.0** (kopš 31.12. 17:02; PR 34, nav apvienots; gaida Jāņa aprobāciju). Tālāk paralēli strādā divi Claude konti: Jāņa konts 04. un 10. posmu un pārējos 1.0 darbus, Outland konts 07. posmu un pēc tam trases ([plāns, dalījums un jau izdarītais](nodosana/PARALELA_IZSTRADE.md)). 1.0 mērķis: ap janvāra vidu, neizlaižot pārbaudes ([apjoms](nodosana/PLANS_1_0.md)).
+**Stāvoklis 02.01.2027.** Publiskajā vidē un `main` ir **0.49.3** (īsta kamera). Testa vidē ir **0.83.0** (kopš 02.01.; PR 34, nav apvienots; gaida Jāņa aprobāciju). Tālāk paralēli strādā divi Claude konti: Jāņa konts 04. un 10. posmu un pārējos 1.0 darbus, Outland konts 07. posmu un pēc tam trases ([plāns, dalījums un jau izdarītais](nodosana/PARALELA_IZSTRADE.md)). 1.0 mērķis: ap janvāra vidu, neizlaižot pārbaudes ([apjoms](nodosana/PLANS_1_0.md)).
 
 Rindas ir izpildes secībā, ne numuru secībā; posmu numurus un uzdevumu failus nepārdēvē.
 
@@ -30,7 +30,7 @@ Rindas ir izpildes secībā, ne numuru secībā; posmu numurus un uzdevumu failu
 | 10 | 04 [Google konts un sinhronizācija](uzdevumi/04_google_progress.md) | Progresa līkne (04-05) 0.75.0 testa vidē (ar 0.77.0); pieslēgšanās un sinhronizācija uzbūvēta zarā `claude/project-thread-i44km8` (01.01.), Jāņa klienta ID ielikts; nav testa vidē, ar īstu Google nav pārbaudīta. **Jāņa konts** |
 | 11 | 05 [Vingrinājumi un dueļi](uzdevumi/05_vingrinajumi_duelji.md) | Testa vidē (0.57.0), gaida aprobāciju; vadītāja nodarbībā 0.72.0 |
 | 12 | 06 [Trases un taktiskie uzdevumi](uzdevumi/06_trases.md) | Nav sākts. **Outland konts** pēc Studio |
-| 13 | 07 [DRYRAY Studio](uzdevumi/07_studio.md) | Testa vidē: mērķu druka (0.60.0), vadības lapas (0.69.0), scenāriju bibliotēka (0.71.0), jauktie vingrinājumi individuāli (0.82.0); [atlikušais](uzdevumi/07_studio.md). **Outland konts** |
+| 13 | 07 [DRYRAY Studio](uzdevumi/07_studio.md) | Testa vidē: mērķu druka (0.60.0), vadības lapas (0.69.0), scenāriju bibliotēka (0.71.0), jauktie vingrinājumi individuāli (0.82.0), scenāriji nodarbībā, profili un jauktie vadītājam (0.83.0); [atlikušais](uzdevumi/07_studio.md). **Outland konts** |
 | 14 | 08 [Izaicinājumi un pamatkurss](uzdevumi/08_izaicinajumi_kurss.md) | 0.76.0 testa vidē (ar 0.77.0), gaida aprobāciju; nodarbību teksti ir melnraksts, sliekšņi izslēgti līdz 11. posmam |
 | 15 | 09 [Vadītāja vide](uzdevumi/09_vaditajs.md) | [F01–F10](uzdevumi/14_rezimi_un_8_pozicijas.md), 1–8 pozīcijas un vingrinājumi nodarbībā testa vidē (0.70.0–0.72.0); rezultātu tabula PDF un CSV (09-03) 0.77.0 testa vidē, gaida aprobāciju; pārējais nav sākts |
 | 16 | 10 [Licences un maksa](uzdevumi/10_licences.md) | Nav sākts; 2 izmēģinājumi, manuālas licences, īpašnieka panelis (01.01.2027.). **Jāņa konts** |
@@ -57,7 +57,7 @@ Jāņa lēmums L22: plānu turpina daļās, kas nav atkarīgas no neatrisinātie
 | 04-03, 04-04, 04-06 Google | klients ir; uzbūvēts zarā, gaida testa versiju |
 | **04-05 progresa līkne** | **jā: tikai lasa saglabātās sērijas; uzbūvēts 0.75.0** |
 | 06-02, 06-03 kameras un trases | 06-02 gaida aprobāciju; trases (06-03) balstās uz to pašu vairāku ierīču darbu |
-| 07-01, 07-12 Studio | savietojamība ar vadītāja nodarbību izlabota 0.75.0; pārējie soļi uzbūvēti pēc 0.82.0, testa vidē vēl nav ([Studio](uzdevumi/07_studio.md)) |
+| 07-01, 07-12 Studio | savietojamība ar vadītāja nodarbību izlabota 0.75.0; pārējie soļi testa vidē kopš 0.83.0, gaida aprobāciju ([Studio](uzdevumi/07_studio.md)) |
 | **08-01, 08-02 izaicinājums un pamatkurss** | **jā; uzbūvēts 0.76.0**. Jānim jāapstiprina nodarbību teksti ([posms](uzdevumi/08_izaicinajumi_kurss.md)) |
 | **K-10 balss komandas** | **jā: lēmums L5 ir pieņemts, uztveršanu neskar; uzbūvēts 0.80.0**, testa vidē ar 0.81.0 ([apraksts](DRYRAY_FUNKCIJAS.md#balss-komandas)) |
 | **09-03 rezultātu tabula PDF un CSV** | **jā: tikai lasa saglabātās sērijas; uzbūvēts 0.77.0** ([posms](uzdevumi/09_vaditajs.md)). CSV bija jau kopš 0.24.1 |

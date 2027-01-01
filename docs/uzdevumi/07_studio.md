@@ -2,11 +2,11 @@
 
 Adrese `#/studio`. Abās vidēs.
 
-## Uzbūvēts pēc 0.82.0 (zars `claude/project-thread-u4vne5`; noteicošais)
+## Testa vidē ar 0.83.0 (02.01.2027.; noteicošais)
 
-Pārbaudīts tikai ar imitētu kameru. Testa vidē nav: vajag īpašnieka „jā”.
+Pārbaudīts tikai ar imitētu kameru. Gaida īpašnieka aprobāciju; publiski Studio nav.
 
-Pilnais komplekts 01.01.2027. uz `4e1195f`: 187 no 188 grupām, 3497 pārbaudes. Neizturēja `valodas.cjs` (tekstu atslēgu nosaukumi); izlabots `a6932f6` un atkārtotas skartās grupas: `valodas.cjs`, `studio.cjs`, `scenariji.cjs` individuali un iestatijumi, visas izturētas. Sākuma stāvoklis pirms darba atsevišķi nav palaists (0.82.0: 181 no 181).
+Pilnais komplekts GitHub uz 0.83.0 (`0b0e2ba`): 188 no 188 grupām, 3501 pārbaude. Pirms tam lokāli uz `4e1195f`: 187 no 188 grupām, 3497 pārbaudes. Neizturēja `valodas.cjs` (tekstu atslēgu nosaukumi); izlabots `a6932f6` un atkārtotas skartās grupas: `valodas.cjs`, `studio.cjs`, `scenariji.cjs` individuali un iestatijumi, visas izturētas. Sākuma stāvoklis pirms darba atsevišķi nav palaists (0.82.0: 181 no 181).
 
 | Punkts | Kas uzbūvēts |
 |---|---|
@@ -21,7 +21,7 @@ Pilnais komplekts 01.01.2027. uz `4e1195f`: 187 no 188 grupām, 3497 pārbaudes.
 
 **Nav:** izmēģināšana vadītāja nodarbībā (tikai individuāli), savs „šaut / nešaut” treniņš, trases un pasākumi (06-03), zonu punkti brīvajā treniņā (07-08) un kodi 13.–48. (07-07; abi pēc īpašnieka „jā”), loga kameras un papildu mērķu maiņa Studio (paliek logā, jo vajag kameras attēlu), kameras uztveršanas slīdņi Studio (paliek treniņa iestatījumos; profils tos ietver).
 
-**Aprobācijas soļi, ko ierakstīt CONTROL kopā ar versiju** (numurus dod tad):
+**Aprobācijas soļi** (CONTROL AP-160 līdz AP-164):
 
 1. Scenārijs nodarbībā: Studio atver savu scenāriju, „Atvērt sagatavošanā”, izej posmus, izšauj sēriju. Jānotiek: viss ielikts, rezultātos redzams scenārijs.
 2. Scenārijs individuāli un „Izmēģināt bez saglabāšanas”. Jānotiek: pēc izmēģinājuma vēsturē jauna ieraksta nav.
@@ -29,7 +29,7 @@ Pilnais komplekts 01.01.2027. uz `4e1195f`: 187 no 188 grupām, 3497 pārbaudes.
 4. Iestatījumu profils: saglabā, nomaini iestatījumus, ieliec profilu. Jānotiek: iestatījumi atgriežas.
 5. Jauktais vadītāja nodarbībā ar diviem dalībniekiem un četrām lapām. Jānotiek: katram punkti pa daļām un kopā.
 
-Jāatkārto: AP-128, AP-138, AP-158 un sagatavošanas skata soļi.
+Jāatkārto: AP-55, AP-121, AP-128, AP-138 un AP-158.
 
 ## Stāvoklis 01.01.2027. (0.82.0, pirms tā; zemāk ir vēsture)
 
