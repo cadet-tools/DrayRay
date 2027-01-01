@@ -101,7 +101,7 @@ export function studioView({ participant = 0, dialog = false } = {}) {
       return h('li', {}, sheet, h('span', {}, `${p.n}. ${sheetById(p.id).name[lang]}`));
     }));
 
-    const soon = h('ul', { class: 'studio-soon' }, ...['studio.drills', 'studio.courses', 'studio.events'].map((key) => h('li', {}, tx('span', key), tx('span', 'common.wip', { class: 'wip' }))));
+    const soon = h('ul', { class: 'studio-soon' }, ...['studio.drills', 'studio.events'].map((key) => h('li', {}, tx('span', key), tx('span', 'common.wip', { class: 'wip' }))));
 
     const tabs = h('div', { class: 'choices studio-tabs', role: 'group', 'aria-label': t('studio.sections') }, ...[['scenarios', 'studio.tabScenarios'], ['targets', 'studio.tabTargets'], ['control', 'studio.tabControl'], ['settings', 'studio.tabSettings']].map(([name, key]) => {
       const b = tx('button', key, { type: 'button', 'data-key': `tab-${name}`, 'aria-pressed': String(tab === name), class: tab === name ? 'on' : false });

@@ -6,7 +6,8 @@ import { POSITIONS } from '../control/scope.js';
 import { MAX_POSITIONS } from '../config.js';
 import { DISTANCES, EXERCISES, exercise } from '../exercises.js';
 import { drill } from '../drills/catalog.js';
-import { LANE_TARGETS, MIX_ID, PARTS, cleanMix, windowsOf } from '../drills/mix.js';
+import { LANE_TARGETS, MIX_ID, PARTS, cleanMix, isCourse, windowsOf } from '../drills/mix.js';
+import { COURSE } from '../drills/trase.js';
 import { PER_TARGET, PRINTABLE } from '../targets/order.js';
 import { collection } from './collection.js';
 
@@ -34,7 +35,10 @@ export const newId = () => `s-${Date.now().toString(36)}-${Math.random().toStrin
 export const blank = () => clean({ exercise: 'p10', targets: [{ id: 'rings', n: 1 }] });
 // Jauktais vingrinājums: gredzeni un figūras kā sākums, ko maina redaktorā.
 export const blankMix = () => clean({ exercise: MIX_ID, mix: { parts: [{ exercise: 'custom', shots: 5 }, { exercise: 'find' }] } });
+// Trase: trīs stacijas kā sākums. Laika limita nav: to ieliek redaktorā, jo tajā ietilpst arī pāreja.
+export const blankCourse = () => clean({ exercise: MIX_ID, mix: { order: COURSE, parts: [{ exercise: 'custom', shots: 3, seconds: null }, { exercise: 'hostage', seconds: null }, { exercise: 'shape-order', seconds: null }] } });
 export const isMix = (s) => s.exercise === MIX_ID;
+export const isTrase = (s) => isMix(s) && isCourse(s.mix);
 
 // Jauktajam lapas izriet no daļām un pozīciju skaita; secība ir tā pati, kurā mērķus numurē (drills/mix.js laneTargets).
 // Der abos režīmos: līdz 0.82.0 tam bija tikai individuālais, tāpēc ierakstīto režīmu neņem vērā.

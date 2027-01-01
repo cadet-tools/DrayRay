@@ -15,6 +15,7 @@ export function measureOf(id) {
 
 // Sērijas vērtība vai null, ja sērija nav pabeigta un salīdzināt nevar.
 export function valueOf(r) {
+  if (r.mix?.course) return r.mix.course.final; // trase: laiks kopā ar sodu
   const d = drill(r.exercise);
   switch (measureOf(r.exercise)) {
     case 'points': return r.total;
@@ -49,7 +50,7 @@ export function curveOf(own, chosen = null) {
   }
   const series = chosen ? by.get(keyOf(chosen)) : [...by.values()].reverse().find((s) => s.length > 1) || [...by.values()].pop();
   if (!series) return null;
-  const measure = measureOf(series[0].r.exercise);
+  const measure = series[0].r.mix?.course ? 'seconds' : measureOf(series[0].r.exercise);
   const better = measure === 'points' ? (a, b) => a > b : (a, b) => a < b;
   return { measure, series, best: series.reduce((b, x, i) => (better(x.value, series[b].value) ? i : b), 0) };
 }

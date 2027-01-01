@@ -171,6 +171,39 @@ try { register([drill('exam'), drill('exam')]); } catch (_) { dup = true; }
 ok('divus vingrinājumus ar vienu id noraida', dup);
 ok('katram vingrinājumam ir reģistrēts noteikums ar aprēķinu', DRILLS.every((d) => typeof RULES[d.rule]?.evaluate === 'function' && typeof RULES[d.rule]?.key === 'function'));
 
+// ---------- Trase (Studio) ----------
+{
+  const { cleanMix, mixDrill, windowsOf } = await import('../../app/src/drills/mix.js');
+  const { result, finished } = await import('../../app/src/drills/rules.js');
+  const near = (a, b) => Math.abs(a - b) < 1e-9;
+  const ring = (t, score, target = 1, more = {}) => ({ t, u: 0.5, v: 0.7, score, target, ...more });
+  const course = { order: 'course', parts: [{ exercise: 'custom', shots: 2, seconds: null }, { exercise: 'hostage', seconds: null }, { exercise: 'custom', shots: 3, seconds: 10 }] };
+  const d = mixDrill(cleanMix(course), 'x');
+  const run = (shots, now, drill = d) => result(drill, shots, { parts: [{}, {}, {}], now, aspect: 273 / 186, widthCm: 18.6 });
+  ok('trase: katrai stacijai savs mērķis arī ar vienādu lapu', windowsOf(cleanMix(course)).at.join() === '0,1,2');
+  ok('trase: sods noklusējumā 5 s, savs saglabājas, nederīgu neņem', [undefined, 3, 0, 99, 'x'].map((penalty) => cleanMix({ ...course, penalty }).penalty).join() === '5,3,0,5,5');
+  ok('trase: līdz 8 stacijām, jauktajam līdz 4', cleanMix({ order: 'course', parts: Array(12).fill({ exercise: 'custom' }) }).parts.length === 8 && cleanMix({ order: 'turns', parts: Array(12).fill({ exercise: 'custom' }) }).parts.length === 4);
+  ok('jauktajam soda lauka nav', !('penalty' in cleanMix({ order: 'turns', parts: [] })));
+  // 1. stacija 1–2 s; 2. stacija pēc 4 s pārejas, viens ķīlniekā; 3. stacijā viens garām un laiks beidzas.
+  const shots = [ring(1, 9), ring(2, 8), ring(6, 5, 2), ring(7, 0, 2, { noShoot: true }), ring(8, 5, 2), ring(12, 10, 3), ring(13, 0, 3)];
+  const mid = run(shots.slice(0, 2), 3);
+  ok('trase: pēc 1. stacijas notiek 2., iznākuma vēl nav', mid.active === 1 && !mid.over && mid.time === null && mid.final === null);
+  const r = run(shots, 18.5);
+  ok('trase: pāreja un šaušana katrā stacijā', [[1, 1], [4, 2], [4, 6]].every(([m, s], i) => near(r.parts[i].move, m) && near(r.parts[i].shoot, s)), r.parts);
+  ok('trase: kļūdas — ķīlnieks, garām un neizšautais', r.parts.map((p) => p.errors).join() === '0,1,2' && r.parts[2].state === 'late', r.parts.map((p) => p.errors));
+  ok('trase: laiks, sods un kopā', finished(d, r) && near(r.time, 18) && r.penalty === 15 && near(r.final, 33), [r.time, r.penalty, r.final]);
+  ok('trase: šāviens citā stacijā ir kļūda', run([ring(1, 9), ring(1.5, 9, 3), ring(2, 8)], 3).parts[0].errors === 1);
+  ok('trase: bez neviena šāviena stacijas laiks beidzas, viss neizšautais ir kļūda', (() => { const x = run(shots.slice(0, 5), 30); return x.over && x.parts[2].errors === 3 && x.parts[2].move === null && near(x.parts[2].total, 10); })());
+  // Uzdevumam ar savu šāviena laiku pāreja neskaitās.
+  const clock = mixDrill(cleanMix({ order: 'course', parts: [{ exercise: 'custom', shots: 1, seconds: null }, { exercise: 'shot-clock', seconds: null }] }), 'x');
+  const c = run([ring(1, 9), ...[20, 22, 24, 26, 28].map((t) => ring(t, 10, 2))], 29, clock);
+  ok('trase: pāreja netērē šāviena pulksteni', c.parts[1].score === 50 && c.parts[1].errors === 0, c.parts[1]);
+  const { curveOf } = await import('../../app/src/flow/progress.js');
+  const rec = (final, total) => ({ exercise: 'mix', time: 1, total, shots: [], scenarioId: 's-1', scenarioRev: 1, mix: { name: 'x', parts: [], course: { final } } });
+  const curve = curveOf([rec(40, 90), rec(30, 50)]);
+  ok('trase: progresā laiks ar sodu, īsāks ir labāks', curve.measure === 'seconds' && curve.series[curve.best].value === 30, curve);
+}
+
 // ---------- Jauktais vingrinājums (Studio) ----------
 {
   const { cleanMix, mixDrill, laneTargets, windowsOf, mixable } = await import('../../app/src/drills/mix.js');

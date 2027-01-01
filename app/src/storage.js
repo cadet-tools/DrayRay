@@ -109,6 +109,7 @@ export function cleanSaved(raw) {
       distance: one(obj(r.solo).distance, DISTANCES),
       target: int(obj(r.solo).target, 0, MAX_POSITIONS - 1),
       mode: one(obj(r.solo).mode, ['auto', 'manual']),
+      stationCameras: cleanList(obj(r.solo).stationCameras, (v) => (typeof v === 'string' ? v.slice(0, 300) : undefined)), // trases stacijām
       ...cleanAreas(obj(r.solo))
     }),
     ui: compact({

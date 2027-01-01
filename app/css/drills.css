@@ -96,3 +96,14 @@
 .mix-lane summary::before{content:'▸';margin-right:8px}
 .mix-lane[open] summary::before{content:'▾'}
 .mix-lane .drill-reviews{margin-top:12px}
+/* Trase: staciju kameras pirms sākuma un laiki. */
+.trase-picks{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:end}
+.trase-picks.hidden{display:none}
+.trase-picks>strong{flex:1 0 100%}
+.trase-cams{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px;flex:1 1 320px;min-width:0}
+.trase-cam{display:flex;flex-direction:column;gap:4px;min-width:0}
+.trase-cam span{color:var(--muted);overflow-wrap:anywhere}
+.trase-cam select{width:100%;min-width:0;min-height:var(--btn-h)}
+.trase-picks button{min-height:var(--btn-h)}
+.trase-sum{margin:0;font-variant-numeric:tabular-nums}
+.hist-station{display:block;color:var(--muted)}

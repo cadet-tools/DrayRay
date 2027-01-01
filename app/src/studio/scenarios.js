@@ -46,7 +46,7 @@ const tag = (key, params) => tx('span', key, { class: 'sc-tag' }, params);
 
 const names = (e) => t(`ex.${e.id}`, { n: e.shots });
 const exerciseName = (s) => {
-  if (store.isMix(s)) return `${t('ex.mix')}: ${s.mix.parts.map((p) => partName(p.exercise, p.shots)).join(' + ')}`;
+  if (store.isMix(s)) return `${t(store.isTrase(s) ? 'trase.order' : 'ex.mix')}: ${s.mix.parts.map((p) => partName(p.exercise, p.shots)).join(' + ')}`;
   const e = EXERCISES.find((x) => x.id === s.exercise);
   if (!e) return s.exercise;
   return t(`ex.${e.id}`, { n: e.id === 'custom' ? s.shots : e.shots });
@@ -119,6 +119,7 @@ function library(redraw) {
     h('div', { class: 'sc-actions' },
       button('sc.fromBlank', () => edit(store.blank(), true, redraw), { class: 'go', 'data-key': 'sc-blank' }),
       button('mix.new', () => edit(store.blankMix(), true, redraw), { class: 'go', 'data-key': 'sc-mix' }),
+      button('trase.new', () => edit(store.blankCourse(), true, redraw), { class: 'go', 'data-key': 'sc-course' }),
       button('sc.fromSolo', () => edit(store.fromSettings(loadSaved(), 'solo'), true, redraw), { 'data-key': 'sc-fromSolo' }),
       button('sc.fromLeader', () => edit(store.fromSettings(loadSaved(), 'leader'), true, redraw), { 'data-key': 'sc-fromLeader' })),
     tx('p', 'sc.fromOther', { class: 'note' }));

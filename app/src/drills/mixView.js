@@ -5,18 +5,20 @@ import { h } from '../shell/dom.js';
 import { sheetById } from '../targets/catalog.js';
 import { sheetNames } from '../targets/sheetWatch.js';
 import { marksFor } from './marks.js';
-import { ownTargets } from './mix.js';
+import { isCourse, ownTargets } from './mix.js';
 import { reviewView } from './review.js';
+import { courseLane, courseMessage, courseRecord, courseResult, courseStatus, stationName } from './traseView.js';
 
 export const partName = (id, shots) => (id === 'custom' ? t('mix.precision', { n: shots }) : t(`ex.${id}`));
 const named = (part, i) => `${i + 1}. ${partName(part.exercise, part.drill.shots)}`;
+const titled = (run, part, i) => (isCourse(run.drill) ? `${stationName(i)}, ${partName(part.exercise, part.drill.shots)}` : named(part, i));
 const seconds = (s) => (s === null || s === undefined ? '—' : `${num(s, 2)} s`);
 // Mērķa numurs, kurā ir w-tā lapa: individuāli katra savā logā, nodarbībā visas dalībnieka logā.
 const number = (run, p, w) => (run.lesson ? (ownTargets(p.shooters[0])[w] ?? -1) : p.shooters[w].targetIndex) + 1;
 const numbers = (run, w) => run.players.map((p) => number(run, p, w)).filter(Boolean).join(', ');
 
 // „1. Precizitāte 5: Mērķis 1, Gredzenu mērķis · 2. Atmiņa: …”
-export const mixSheets = (run) => run.drill.parts.map((part, i) => `${named(part, i)}: ${t(run.players.length > 1 ? 'mix.targets' : 'target.n', { n: numbers(run, part.window) })}, ${sheetNames(run.drill.sheets[part.window])}`).join(' · ');
+export const mixSheets = (run) => run.drill.parts.map((part, i) => `${titled(run, part, i)}: ${t(run.players.length > 1 ? 'mix.targets' : 'target.n', { n: numbers(run, part.window) })}, ${sheetNames(run.drill.sheets[part.window])}`).join(' · ');
 
 // Kuras vietas iekrāsot katrā logā; pēc kārtas tikai tās daļas, kura notiek. Pirms signāla — viss, kas jāiegaumē.
 export function mixMarks(run) {
@@ -33,13 +35,14 @@ export function mixMarks(run) {
       const memory = own.some((x) => x.part.drill.rule === 'atmina');
       s.tintSheet = memory && !run.lesson;
       s.waitSignal = run.phase === 'wait' && memory;
-      s.root.classList.toggle('mix-now', !run.lesson && run.phase === 'go' && run.drill.order === 'turns' && run.playing.length > 1 && own.some((x) => now(x.i)));
+      s.root.classList.toggle('mix-now', !run.lesson && run.phase === 'go' && run.drill.order !== 'together' && run.playing.length > 1 && own.some((x) => now(x.i)));
     });
   }
 }
 
 // task: funkcija, kas daļas uzdevumu pasaka vārdos.
 export function mixMessage(run, task) {
+  if (isCourse(run.drill)) return courseMessage(run, task, partName, number);
   const { parts } = run.drill, p = run.players[0], many = run.players.length > 1, r = many ? null : p.result;
   const line = (part, i) => [named(part, i), task(run.plan.parts[i])].filter(Boolean).join(': ');
   // Vairākiem dalībniekiem katram ir sava daļa; kura, redzams viņa rindā.
@@ -54,8 +57,8 @@ export function mixMessage(run, task) {
 
 // Vairākiem dalībniekiem katram viena rinda: punkti kopā un pa daļām, pēc kārtas arī tā daļa, kas notiek.
 function laneRow(run, p) {
-  const r = p.result, now = run.phase === 'go' && run.drill.order === 'turns' ? r ? r.active : 0 : -1;
-  const text = !r ? '—' : [`${r.score} / ${r.max}`, r.parts.map((x) => x.score).join(' + ')].join(' = ');
+  const r = p.result, now = run.phase === 'go' && run.drill.order !== 'together' ? r ? r.active : 0 : -1;
+  const text = !r ? '—' : isCourse(run.drill) ? courseLane(r) : [`${r.score} / ${r.max}`, r.parts.map((x) => x.score).join(' + ')].join(' = ');
   return h('li', { class: r?.over ? 'done' : null, 'data-lane': p.n, style: `--sh:${p.shooters[0].color}` }, h('b', {}, p.name),
     h('span', {}, now < 0 ? text : `${text} · ${t('mix.now', { part: named(run.drill.parts[now], now), n: number(run, p, run.drill.parts[now].window) })}`));
 }
@@ -67,9 +70,9 @@ export function mixBoard(run) {
   const rows = run.drill.parts.map((part, i) => {
     const x = r?.parts?.[i], ended = !!x && x.end !== null;
     return h('li', { class: ended ? 'done' : null, 'data-part': i + 1, style: `--sh:${p.shooters[run.lesson ? 0 : part.window].color}` },
-      h('b', {}, named(part, i)), h('span', {}, x ? `${x.score} / ${x.max}${ended ? ` · ${t(x.state === 'done' ? 'mix.partDone' : 'mix.partLate')}` : ''}` : '—'));
+      h('b', {}, named(part, i)), h('span', {}, x && isCourse(run.drill) ? courseStatus(x) : x ? `${x.score} / ${x.max}${ended ? ` · ${t(x.state === 'done' ? 'mix.partDone' : 'mix.partLate')}` : ''}` : '—'));
   });
-  return [...rows, h('li', { class: 'total', 'data-part': 'all' }, h('b', {}, t('hist.total')), h('span', {}, r ? `${r.score} / ${r.max}` : '—'))];
+  return [...rows, h('li', { class: 'total', 'data-part': 'all' }, h('b', {}, t('hist.total')), h('span', {}, !r ? '—' : isCourse(run.drill) ? courseLane(r) : `${r.score} / ${r.max}`))];
 }
 
 // Šāvieni ar starplaikiem daļas iekšienē.
@@ -98,6 +101,7 @@ const stray = (r) => (r.parts.some((x) => x.stray) ? h('p', { class: 'hint' }, t
 
 export function mixResult(run, actions) {
   const { drill, players } = run;
+  if (isCourse(drill)) return courseResult(run, actions, { partName, number, reviews: (p) => partReviews(run, p) });
   const title = h('h2', { tabindex: -1 }, `${drill.name.lv}: ${t('mix.total')}`);
   if (players.length === 1) {
     const r = players[0].result;
@@ -114,6 +118,7 @@ export function mixResult(run, actions) {
 // Vēsturei: sastāvs un griesti, lai rezultātu var parādīt arī tad, ja scenārijs vēlāk mainīts vai izdzēsts.
 export function mixRecord(run, p) {
   return { name: run.drill.name.lv, order: run.drill.order,
+    ...(isCourse(run.drill) ? { course: courseRecord(p.result, run.drill) } : {}),
     parts: run.drill.parts.map((part, i) => ({ ex: part.exercise, target: number(run, p, part.window), max: p.result.parts[i].max, ...(part.drill.shots ? { shots: part.drill.shots } : {}) })) };
 }
 
