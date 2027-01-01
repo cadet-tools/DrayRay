@@ -6,13 +6,16 @@
 //     settings: { values, updatedAt } | null,   // tikai SYNCED_SETTINGS
 //     results:  [ { eventId, deviceId, time, group, exercise, participant, total, shots } ],
 //     deleted:  [ { id, time } ],               // dzēšanas atzīmes, lai dzēstais neatgriežas
-//     course:   { nodarbība: { read, quiz, checks, series, done } } }  // pamatkursa progress
+//     course:   { nodarbība: { read, quiz, checks, series, done } },    // pamatkursa progress
+//     groups:   [ { name, members, at } | { name, at, gone } ],          // vadītāja grupas
+//     people:   [ { id, name, surname, values, time, at } | { id, at, gone } ] } // vadītāja dalībnieki
+// at: kad ieraksts pēdējoreiz mainīts; gone: dzēsts. Uzvar jaunākais, tāpēc pievienotu no jauna var.
 export const FORMAT = 'dryray-data';
 export const VERSION = 1;
 // Dzēšanas atzīmēm jāpietiek visai vēsturei, citādi dzēstais atgriežas no citas ierīces.
 export const DELETED_MAX = 10000;
 export const PROFILE_NAME_MAX = 40;
-// Kameras, kalibrācija, dalībnieku vārdi un valoda paliek ierīcē.
+// Kameras, kalibrācija un valoda paliek ierīcē.
 export const SYNCED_SETTINGS = ['exercise', 'shotCount'];
 
 const list = (v) => (Array.isArray(v) ? v : []);
@@ -26,8 +29,8 @@ const cleanSettings = (s) => (s && s.values && typeof s.values === 'object' ? {
   updatedAt: time(s.updatedAt)
 } : null);
 
-// Grupas rezultāti un vecie ieraksti bez atzīmes paliek ierīcē (vadītāja privātajā Drive grupu datus neglabā).
-export const syncable = (r) => r.group === false;
+// Vecie ieraksti bez atzīmes paliek ierīcē. Nodarbību rezultātus ar vārdiem sinhronizē tikai paša vadītāja Drive (L37).
+export const syncable = (r) => r.group === false || r.group === true;
 
 const count = (v) => (Number.isInteger(v) && v > 0 ? v : 0);
 const checks = (v) => [...new Set(list(v).filter((n) => Number.isInteger(n) && n >= 0 && n < 20))].sort((a, b) => a - b);
@@ -42,6 +45,18 @@ export function mergeLessons(one, two) {
   })));
 }
 
+// Ieraksti ar atslēgu (grupa pēc nosaukuma, dalībnieks pēc ID): vienai atslēgai paliek jaunākais, vienādā laikā dzēšana.
+const rank = (x) => `${String(x.at).padStart(16, '0')}${x.gone ? 1 : 0}${JSON.stringify(x)}`;
+function keyed(key, ...lists) {
+  const out = new Map();
+  for (const x of lists.flatMap(list)) {
+    if (!x || !text(x[key])) continue;
+    const entry = x.gone ? { [key]: x[key], at: time(x.at), gone: true } : { ...x, at: time(x.at) };
+    if (!out.has(entry[key]) || rank(entry) > rank(out.get(entry[key]))) out.set(entry[key], entry);
+  }
+  return [...out.values()].sort((a, b) => a[key].localeCompare(b[key]));
+}
+
 export function cleanDocument(raw) {
   const d = raw && raw.format === FORMAT && raw.version === VERSION ? raw : {};
   return {
@@ -51,7 +66,9 @@ export function cleanDocument(raw) {
     settings: cleanSettings(d.settings),
     results: list(d.results).filter((r) => r && text(r.eventId) && Array.isArray(r.shots)),
     deleted: list(d.deleted).filter((x) => x && text(x.id)).map((x) => ({ id: x.id, time: time(x.time) })),
-    course: cleanCourse(d.course)
+    course: cleanCourse(d.course),
+    groups: keyed('name', d.groups),
+    people: keyed('id', d.people)
   };
 }
 
@@ -73,6 +90,8 @@ export function merge(one, two) {
     settings: newer(a.settings, b.settings),
     results: [...results.values()].sort((x, y) => x.time - y.time || x.eventId.localeCompare(y.eventId)),
     deleted: [...gone].map(([id, at]) => ({ id, time: at })).sort((x, y) => x.time - y.time || x.id.localeCompare(y.id)).slice(-DELETED_MAX),
-    course: mergeLessons(a.course, b.course)
+    course: mergeLessons(a.course, b.course),
+    groups: keyed('name', a.groups, b.groups),
+    people: keyed('id', a.people, b.people)
   };
 }

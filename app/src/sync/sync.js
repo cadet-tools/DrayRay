@@ -77,12 +77,18 @@ export function syncNow({ enable = false, email = '' } = {}) {
         if (own[0]?.id === file.id) mine = data;
         remote = merge(remote, data);
       }
-      applyDocument(merge(localDocument(settingsHooks, read()), remote), settingsHooks, write);
+      const local = localDocument(settingsHooks, read(), write);
+      // Ierīcē jau bijis ieraksts, kas kontā agrāk dzēsts, pirms tā pirmo reizi sinhronizēja: to uzskata par pievienotu no jauna.
+      for (const [kind, key] of [['groups', 'name'], ['people', 'id']]) {
+        const gone = new Set(remote[kind].filter((x) => x.gone).map((x) => x[key]));
+        local[kind] = local[kind].map((x) => (x.at === 0 && gone.has(x[key]) ? { ...x, at: Date.now() } : x));
+      }
+      applyDocument(merge(local, remote), settingsHooks, write, read());
       // Pa to laiku pabeigta sērija paliek: augšupielādē vēlreiz nolasītos ierīces datus kopā ar Drive.
-      const upload = merge(remote, localDocument(settingsHooks, read()));
+      const upload = merge(remote, localDocument(settingsHooks, read(), write));
       if (!own.length) await api.create(fileName(state.device), upload);
       else if (JSON.stringify(cleanDocument(mine)) !== JSON.stringify(upload)) await api.update(own[0], upload);
-      write({ time: Date.now() });
+      write({ time: Date.now(), ready: true });
       set('ok');
       return true;
     } catch (error) {
@@ -140,7 +146,11 @@ function schedule() {
 
 export function initSync(hooks) {
   settingsHooks = hooks;
-  addEventListener('dryray:data', schedule);
+  addEventListener('dryray:data', () => {
+    // Maiņas laiku atzīmē uzreiz, arī bez interneta; sūta pēc brīža.
+    if (syncEnabled() && read().ready) localDocument(settingsHooks, read(), write);
+    schedule();
+  });
   addEventListener('online', () => { syncNow(); });
   addEventListener('offline', () => { if (syncEnabled() && live()) set('offline'); });
   document.addEventListener('visibilitychange', () => { if (!document.hidden) schedule(); });

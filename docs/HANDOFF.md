@@ -47,7 +47,9 @@ Lapa ir projekta vadības centrs: paralēlie darbi, rinda uz testa vidi, aprobā
 
 **J3 (01.01.):** 2 izmēģinājumi (10-05), ielādes teksts (B-14), atvēršana bez interneta (03-15: `cloudflare/sw.js`, ko būvē `build-test.cjs`; tests `bezinterneta.cjs`). Nav testa vidē; bez interneta ar īstu ierīci nav pārbaudīts.
 
-**Nākamais:** soļi J2, J4–J8: 04. un 10. posms, darbs bez interneta un pārējais ([plāns](nodosana/PARALELA_IZSTRADE.md#3-plāns-pa-soļiem)). Pirms darba izlasi [jau izdarīto](nodosana/PARALELA_IZSTRADE.md#2-jau-izdarīts-neuzdot-un-nebūvēt-vēlreiz).
+**J2 (01.01.):** vadītāja grupas, dalībnieki un nodarbību rezultāti sinhronizējas (`sync/local.js`, tests `drive.cjs`). Nav testa vidē. Gaida īpašnieka atbildi par paroli (uzbūvēts bez tās). Studio scenāriji gaida O2.
+
+**Nākamais:** J4–J8: 04. un 10. posms, darbs bez interneta un pārējais ([plāns](nodosana/PARALELA_IZSTRADE.md#3-plāns-pa-soļiem)). Pirms darba izlasi [jau izdarīto](nodosana/PARALELA_IZSTRADE.md#2-jau-izdarīts-neuzdot-un-nebūvēt-vēlreiz).
 
 ## Nepabeigts un spēkā no agrākajiem pavedieniem
 

@@ -551,7 +551,7 @@ const TEXTS = {
   'acc.dataExport': ['Lejupielādēt manus datus', 'Download my data'],
   'acc.dataDelete': ['Izdzēst datus šajā pārlūkā', 'Delete the data in this browser'],
   'drive.title': ['Sinhronizācija ar Google Drive', 'Sync with Google Drive'],
-  'drive.hint': ['Profils, individuālie rezultāti un kursa progress glabājas arī tavā Google Drive, programmas slēptajā mapē. Pārējos Drive failus DRYRAY neredz. Dalībnieku vārdi, kameras un kalibrācija paliek šajā ierīcē.', 'Your profile, individual results and course progress are also kept in your Google Drive, in the app’s hidden folder. DRYRAY cannot see your other Drive files. Participant names, cameras and calibration stay on this device.'],
+  'drive.hint': ['Profils, rezultāti, kursa progress un vadītāja grupas un dalībnieki ar vārdiem glabājas arī tavā Google Drive, programmas slēptajā mapē. Pārējos Drive failus DRYRAY neredz. Kameras un kalibrācija paliek šajā ierīcē.', 'Your profile, results, course progress and a leader’s groups and participants with their names are also kept in your Google Drive, in the app’s hidden folder. DRYRAY cannot see your other Drive files. Cameras and calibration stay on this device.'],
   'drive.on': ['Ieslēgt sinhronizāciju', 'Turn sync on'],
   'drive.off': ['Izslēgt šajā ierīcē', 'Turn off on this device'],
   'drive.now': ['Sinhronizēt tagad', 'Sync now'],

@@ -107,7 +107,7 @@ async function lessons() {
   await p.click('#driveOn'); await state(p, 'ok');
   ok('prasa tikai programmas mapes atļauju', (await p.evaluate(() => window.__asked.scope)) === 'https://www.googleapis.com/auth/drive.appdata');
   ok('viens fails ar individuālo sēriju un segvārdu', stores.a.size === 1 && remoteText('a').includes('"total":7') && remoteText('a').includes('Anna'), remoteText('a'));
-  ok('grupas sērija un vārds uz Drive nenonāk', !remoteText('a').includes('"total":99') && !remoteText('a').includes('Grupas'), remoteText('a'));
+  ok('nodarbības sērija ar vārdu nonāk vadītāja Drive', remoteText('a').includes('"total":99') && remoteText('a').includes('Grupas Dalībnieks'), remoteText('a'));
   ok('ne marķieri, ne e-pastu, ne Google numuru neglabā', await p.evaluate(() => !/token-a|a@example|p-111|"111"/.test(JSON.stringify({ ...localStorage, ...sessionStorage }))));
   const before = uploads;
   await sync(p);
@@ -158,6 +158,26 @@ async function lessons() {
   await p.evaluate(() => { window.__deny = false; });
   await p.click('#driveNow'); await state(p, 'ok');
   ok('atteikta atļauja neko nesalauž', true);
+
+  // 04-08: grupas un dalībnieki starp vadītāja ierīcēm, arī dzēšana.
+  const groups = (d, list) => d.evaluate(async (list) => (await import('/src/flow/groups.js')).writeGroups(list), list);
+  const names = (d) => d.evaluate(async () => [
+    (await import('/src/flow/groups.js')).listGroups().map((g) => `${g.name}:${g.members.join('+')}`).sort().join(),
+    (await import('/src/data/people.js')).loadPeople().list.map((x) => `${x.name} ${x.surname}`).sort().join()].join(' | '));
+  const person = (d, id, name) => d.evaluate(async ({ id, name }) => (await import('/src/data/people.js')).upsertPerson({ id, name, surname: 'Koks', values: {}, time: 1 }), { id, name });
+  await groups(p, [{ name: '7.a', members: ['Anna Kalns', 'Juris Ozols'] }]);
+  await person(p, 'id1', 'Eva'); await person(p, 'id2', 'Ivo');
+  await sync(p); await sync(q);
+  ok('grupas un dalībnieki nonāk otrā ierīcē', (await names(q)) === '7.a:Anna Kalns+Juris Ozols | Eva Koks,Ivo Koks', await names(q));
+  await groups(q, [{ name: '7.a', members: ['Anna Kalns'] }]);
+  await q.evaluate(async () => { const P = await import('/src/data/people.js'); const data = P.loadPeople(); data.list = data.list.filter((x) => x.id !== 'id2'); P.savePeople(data); });
+  await sync(q); await sync(p);
+  ok('labota grupa un dzēsts dalībnieks mainās arī pirmajā', (await names(p)) === '7.a:Anna Kalns | Eva Koks', await names(p));
+  await groups(p, []); await sync(p); await sync(q); await sync(p);
+  ok('dzēsta grupa neatgriežas', (await names(p)) === ' | Eva Koks' && (await names(q)) === ' | Eva Koks', [await names(p), await names(q)]);
+  await groups(q, [{ name: '7.a', members: ['Jauns Koks'] }]); await sync(q); await sync(p);
+  ok('grupu ar to pašu nosaukumu var izveidot no jauna', (await names(p)).startsWith('7.a:Jauns Koks'), await names(p));
+  ok('dzēstā dalībnieka vārds Drive vairs nav', !remoteText('a').includes('Ivo') && !remoteText('a').includes('Juris'), remoteText('a'));
 
   await p.click('#driveDelete'); await p.click('#confirmOk');
   await p.waitForFunction(() => !document.querySelector('#driveDelete'));

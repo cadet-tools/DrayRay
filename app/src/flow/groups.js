@@ -1,4 +1,4 @@
-// Dalībnieku grupas vadītājam. Glabā tikai šajā pārlūkā; nekur nesūta un nesinhronizē.
+// Dalībnieku grupas vadītājam. Glabā šajā pārlūkā; ar ieslēgtu sinhronizāciju arī viņa Google Drive (sync/).
 import { el } from '../dom.js';
 import { t } from '../i18n.js';
 import { cleanName, isFullName } from '../storage.js';
@@ -13,8 +13,10 @@ export function listGroups() {
   } catch (_) { return []; }
 }
 
-const write = (list) => {
-  try { localStorage.setItem(KEY, JSON.stringify(list)); return true; } catch (_) { return false; }
+export const writeGroups = (list) => {
+  try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (_) { return false; }
+  globalThis.dispatchEvent?.(new Event('dryray:data')); // sync/sync.js
+  return true;
 };
 const names = (text) => text.split('\n').map(cleanName).filter(Boolean);
 
@@ -50,7 +52,7 @@ export function groupPanel({ state, onNames }) {
       if (short) { status.textContent = t('grp.needFull', { name: short }); return; }
       const rest = listGroups().filter((g) => g.name !== title && g.name !== current?.name);
       state.groupName = title;
-      write([...rest, { name: title, members: list }]);
+      writeGroups([...rest, { name: title, members: list }]);
       draw(t('grp.saved'));
     };
 
@@ -81,7 +83,7 @@ export function groupPanel({ state, onNames }) {
         ...(current ? [button('groupFill', 'grp.fill', fill),
           button('groupDelete', 'grp.delete', (b) => {
             if (!b.dataset.sure) { b.dataset.sure = '1'; b.textContent = t('grp.deleteSure'); return; }
-            write(listGroups().filter((g) => g.name !== current.name));
+            writeGroups(listGroups().filter((g) => g.name !== current.name));
             state.groupName = '';
             draw();
           }, 'danger')] : [])),

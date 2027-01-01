@@ -24,7 +24,7 @@ async function modules() {
   ok('secība nemaina rezultātu, atkārtota apvienošana neko nemaina', JSON.stringify(M.merge(b, a)) === JSON.stringify(m) && JSON.stringify(M.merge(m, m)) === JSON.stringify(m));
   const del = M.merge(m, doc({ deleted: [{ id: 'b', time: 7 }] }));
   ok('dzēstā sērija neatgriežas', M.merge(del, a).results.map((r) => r.eventId).join() === 'a,c', M.merge(del, a).results);
-  ok('grupas un neatzīmētus ierakstus nesinhronizē', [rec('g', 1, { group: true }), rec('o', 1, { group: undefined }), rec('s', 1)].filter(M.syncable).map((r) => r.eventId).join() === 's');
+  ok('sinhronizē individuālos un nodarbību ierakstus, neatzīmētus ne', [rec('g', 1, { group: true }), rec('o', 1, { group: undefined }), rec('s', 1)].filter(M.syncable).map((r) => r.eventId).join() === 'g,s');
   ok('bojātu vai svešu dokumentu neņem vērā', M.merge({ format: 'cits', results: [rec('z', 1)] }, null).results.length === 0 && M.merge(a, 'x').results.length === 2);
 
   const E = await load('access/entitlements.js');
