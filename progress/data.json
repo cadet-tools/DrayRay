@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T20:47:14Z",
+ "updated": "2027-01-01T20:50:33Z",
  "versions": {
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
@@ -11,7 +11,7 @@
  },
  "now": [
   "0.82.0 ir testa vidē un gaida tavu pārbaudi.",
-  "Studio pabeigšana (Outland konts): uzbūvēts, notiek pārbaudes."
+  "Studio pabeigšana (Outland konts): uzbūvēts, gaida tavu „jā” testa videi."
  ],
  "ask": [
   "Aprobē testa versiju 0.82.0 testa vidē ar slēdzi „Aprobācija”: 152 pārbaudes soļi. Jaunie ir AP-150 līdz AP-159; atkārto AP-143, AP-145 līdz AP-149",
@@ -2277,13 +2277,14 @@
    "goal": "Savi treniņi, trases un pasākumi.",
    "items": [
     {
-     "s": "doing",
+     "s": "built",
      "t": "Veidot, izmēģināt, saglabāt, eksportēt un importēt savus uzdevumus",
      "d": "12-23",
      "id": "07-01",
-     "st": "testing",
+     "st": "built",
      "facts": {
-      "built": true
+      "built": true,
+      "auto": true
      },
      "agent": "Claude (Outland konts)",
      "history": [
@@ -2294,6 +2295,10 @@
       [
        "2027-01-01T20:17:33Z",
        "testing"
+      ],
+      [
+       "2027-01-01T20:50:33Z",
+       "built"
       ]
      ],
      "n": "Uzbūvēts zarā u4vne5: scenārijs atveras sagatavošanā, izmēģināšana bez saglabāšanas (individuāli). Trases ir atsevišķs darbs (06-03)"
@@ -2459,9 +2464,10 @@
      "id": "07-09",
      "t": "Studio no loga atver tā loga iestatīšanu, no augšējā paneļa kopējo; vizualizācijas un skaidrojumi",
      "d": "2026-12-29",
-     "st": "testing",
+     "st": "built",
      "facts": {
-      "built": true
+      "built": true,
+      "auto": true
      },
      "na": [],
      "agent": "Claude (Outland konts)",
@@ -2473,9 +2479,13 @@
       [
        "2027-01-01T20:17:33Z",
        "testing"
+      ],
+      [
+       "2027-01-01T20:50:33Z",
+       "built"
       ]
      ],
-     "s": "doing",
+     "s": "built",
      "n": "Uzbūvēts zarā u4vne5: no loga tikai šī loga iestatījumi, citur kopīgie; testa vidē vēl nav"
     },
     {
@@ -2545,9 +2555,10 @@
      "id": "07-12",
      "t": "Studio ST01–ST16 pārējie soļi: atvēršana nodarbībā, rezultātu sasaiste, profili, aprīkojums, Drive",
      "d": "2026-12-29",
-     "st": "testing",
+     "st": "built",
      "facts": {
-      "built": true
+      "built": true,
+      "auto": true
      },
      "na": [],
      "agent": "Claude (Outland konts)",
@@ -2559,9 +2570,13 @@
       [
        "2027-01-01T20:17:33Z",
        "testing"
+      ],
+      [
+       "2027-01-01T20:50:33Z",
+       "built"
       ]
      ],
-     "s": "doing",
+     "s": "built",
      "n": "Uzbūvēts zarā u4vne5: atvēršana, rezultātu sasaiste, profili, aprīkojuma pārskats, dzēšanas atzīmes. Drive pieslēdz Jāņa konts (J2); testa vidē vēl nav"
     },
     {
@@ -4143,6 +4158,10 @@
  "log": [
   [
    "2027-01-01",
+   "Studio O1–O4: Pilnais komplekts lokāli: 187 no 188 grupām, 3497 pārbaudes (imitācija); tekstu atslēgu kļūda izlabota, skartās grupas atkārtotas un izturētas. Testa vide nav mainīta"
+  ],
+  [
+   "2027-01-01",
    "Studio: scenārija atvēršana, loga un kopīgie iestatījumi, profili, dzēšanas atzīmes, jauktie nodarbībā uzbūvēti zarā u4vne5; testa vide nav mainīta"
   ],
   [
@@ -4811,10 +4830,10 @@
    "pr": "",
    "ver": "–",
    "started": "2027-01-01T19:57:00Z",
-   "last": "2027-01-01T20:17:33Z",
-   "status": "testing",
-   "blockers": "07-07 un 07-08 tikai pēc tava „jā”",
-   "resume": "docs/uzdevumi/07_studio.md zarā claude/project-thread-u4vne5 (kods a6932f6). O1–O4 uzbūvēti. Pilnais komplekts notiek.",
+   "last": "2027-01-01T20:50:33Z",
+   "status": "built",
+   "blockers": "Gaida tavu „jā” jaunai testa versijai; 07-07 un 07-08 tikai pēc tava „jā”",
+   "resume": "docs/uzdevumi/07_studio.md zarā claude/project-thread-u4vne5 (kods 52b64ee). O1–O4 uzbūvēti. Pilnais komplekts lokāli: 187 no 188 grupām, 3497 pārbaudes (imitācija); tekstu atslēgu kļūda izlabota, skartās grupas atkārtotas un izturētas.",
    "items": [
     "07-01",
     "07-07",
@@ -10296,7 +10315,8 @@
   "2027-01-01T19:00:31Z#3c4c1b",
   "2027-01-01T19:53:58Z#0d6526",
   "2027-01-01T20:17:33Z#68e632",
-  "2027-01-01T20:47:14Z#1846d7"
+  "2027-01-01T20:47:14Z#1846d7",
+  "2027-01-01T20:50:33Z#0a21f5"
  ],
  "notes": [
   {
@@ -16323,7 +16343,7 @@
   {
    "ref": "claude/project-thread-u4vne5",
    "kind": "active",
-   "commit": "a6932f6",
+   "commit": "52b64ee",
    "what": "Studio O1–O4 (07. posms)",
    "n": "no r9jpnf aec88be; atgriežas r9jpnf ar nākamo testa versiju pēc tava „jā”",
    "date": "2027-01-01"
