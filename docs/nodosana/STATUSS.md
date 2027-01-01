@@ -154,3 +154,22 @@ Avots: Jāņa Egļa ziņa ChatGPT sarunā; pēc viņa tieša lūguma saglabāts 
 Statuss: pozitīvi praktiskie novērojumi. Nav norādīts pilns pārbaudes scenārijs, ierīču komplekts, mērījumi vai konkrētu AP soļu gala apstiprinājumi. Neatzīmēt visus saistītos soļus kā izturētus un nemainīt defektu slēgšanas statusus tikai no šīs ziņas. Saglabāt arī iepriekšējos aprobācijas ierakstus. Outland: pārnest šo piezīmi uz aktuālo vienoto dokumentāciju un CONTROL kā īpašnieka novērojumu, nedublējot ierakstu un nezaudējot versijas piesaisti.
 
 Pārnests 01.01.2027.: vienotajā dokumentācijā (šeit) un CONTROL piezīmēs PZ-257 līdz PZ-259 ar versiju 0.82.0. Neviens AP solis un neviens defekts nav mainīts.
+
+## Pārņemšanas pārbaude 01.01.2027.
+
+Pēc dokumentācijas sakārtošanas diviem Claude kontiem. Darīts no jauna, atsevišķa klona, tikai ar repozitorijā esošo:
+
+| Pārbaude | Rezultāts |
+|---|---|
+| Iekšējās saites un enkuri visos dokumentos | kārtībā, izņemot 13 saites arhīva failā `DRYRAY_PLANS_sakotnejais.md` (vēsture, nemaina) |
+| SAKT_SEIT 15 īsās atbildes pret kodu, vidēm un CONTROL datiem | sakrīt |
+| Abu kontu sākumpunkts, jau izdarītais, kopīgie faili | ir vienā [failā](PARALELA_IZSTRADE.md); tajā minētie faili un mapes kodā eksistē |
+| Atjaunošanas commit no SAKT_SEIT 8. sadaļas | sešas pārbaudītās versijas ir klonā |
+| Programma startējas no klona | vietējais serveris atbild, versija 0.82.0 |
+| Testa vide un CONTROL ar frāzi, publiskā bez | atveras; 0.82.0, 1.6.1, 0.49.3; `cloudflare/smoke.cjs` 15 no 15 |
+
+**Secinājums:** dokumentos ir viss, lai otrs konts turpinātu bez sarunu vēstures. **Robeža:** pārbaudi veica tas pats Outland konts, kas dokumentus sakārtoja, tātad tā nav neatkarīga. Neatkarīgi to apstiprinās Jāņa konta pirmā sesija.
+
+**Jāņa kontam pirms darba vajag** (no šejienes pārbaudīt nevar): rakstīšanu abos repozitorijos ar Claude GitHub lietotni, mākoņvidi ar trim domēniem un mainīgo `DRYRAY_TEST_PHRASE` ([kā](../SAKT_SEIT.md#mākoņvide)), 04. posma īstajai pārbaudei Google OAuth klientu.
+
+Programmas testi šajā darbā nav laisti, jo programmas kods nav mainīts.
