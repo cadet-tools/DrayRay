@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T19:53:58Z",
+ "updated": "2027-01-01T20:17:33Z",
  "versions": {
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
@@ -11,7 +11,7 @@
  },
  "now": [
   "0.82.0 ir testa vidē un gaida tavu pārbaudi.",
-  "Darba plāns abiem Claude kontiem gatavs; gaida tavu nākamo uzdevumu."
+  "Studio pabeigšana (Outland konts): uzbūvēts, notiek pārbaudes."
  ],
  "ask": [
   "Aprobē testa versiju 0.82.0 testa vidē ar slēdzi „Aprobācija”: 152 pārbaudes soļi. Jaunie ir AP-150 līdz AP-159; atkārto AP-143, AP-145 līdz AP-149",
@@ -2260,20 +2260,26 @@
    "goal": "Savi treniņi, trases un pasākumi.",
    "items": [
     {
-     "s": "todo",
+     "s": "doing",
      "t": "Veidot, izmēģināt, saglabāt, eksportēt un importēt savus uzdevumus",
      "d": "12-23",
      "id": "07-01",
-     "st": "planned",
-     "facts": {},
+     "st": "testing",
+     "facts": {
+      "built": true
+     },
      "agent": "Claude (Outland konts)",
      "history": [
       [
        "2026-12-28T14:40:44Z",
        "planned"
+      ],
+      [
+       "2027-01-01T20:17:33Z",
+       "testing"
       ]
      ],
-     "n": "Daļēji ir: izveide, saglabāšana, eksports un imports (07-11). Trūkst atvēršanas sagatavošanā, izmēģināšanas un trašu"
+     "n": "Uzbūvēts zarā u4vne5: scenārijs atveras sagatavošanā, izmēģināšana bez saglabāšanas (individuāli). Trases ir atsevišķs darbs (06-03)"
     },
     {
      "s": "test",
@@ -2436,18 +2442,24 @@
      "id": "07-09",
      "t": "Studio no loga atver tā loga iestatīšanu, no augšējā paneļa kopējo; vizualizācijas un skaidrojumi",
      "d": "2026-12-29",
-     "st": "planned",
-     "facts": {},
+     "st": "testing",
+     "facts": {
+      "built": true
+     },
      "na": [],
      "agent": "Claude (Outland konts)",
      "history": [
       [
        "2026-12-29T07:50:00Z",
        "planned"
+      ],
+      [
+       "2027-01-01T20:17:33Z",
+       "testing"
       ]
      ],
-     "s": "todo",
-     "n": "Daļēji ir (0.69.0): logs atver savu Studio skatu, bet tajā ir tikai vadības lapas"
+     "s": "doing",
+     "n": "Uzbūvēts zarā u4vne5: no loga tikai šī loga iestatījumi, citur kopīgie; testa vidē vēl nav"
     },
     {
      "id": "07-10",
@@ -2516,18 +2528,24 @@
      "id": "07-12",
      "t": "Studio ST01–ST16 pārējie soļi: atvēršana nodarbībā, rezultātu sasaiste, profili, aprīkojums, Drive",
      "d": "2026-12-29",
-     "st": "planned",
-     "facts": {},
+     "st": "testing",
+     "facts": {
+      "built": true
+     },
      "na": [],
      "agent": "Claude (Outland konts)",
      "history": [
       [
        "2026-12-29T08:40:00Z",
        "planned"
+      ],
+      [
+       "2027-01-01T20:17:33Z",
+       "testing"
       ]
      ],
-     "s": "todo",
-     "n": "Atvēršana sagatavošanā (ST10) ir pirmais darbs, skatu drīkst mainīt (L39); Drive daļa gaida 04-04"
+     "s": "doing",
+     "n": "Uzbūvēts zarā u4vne5: atvēršana, rezultātu sasaiste, profili, aprīkojuma pārskats, dzēšanas atzīmes. Drive pieslēdz Jāņa konts (J2); testa vidē vēl nav"
     },
     {
      "id": "07-13",
@@ -2542,7 +2560,7 @@
      "na": [],
      "agent": "Claude",
      "ver": "0.82.0",
-     "n": "Testa vidē kopš 0.82.0; pārbaudīts tikai ar imitāciju, gaida tavu pārbaudi. Pagaidām tikai individuālajā vidē",
+     "n": "Testa vidē kopš 0.82.0 individuāli; pārbaudīts tikai ar imitāciju, gaida tavu pārbaudi. Vadītāja nodarbībā uzbūvēts zarā u4vne5, testa vidē vēl nav",
      "history": [
       [
        "2026-12-31T13:10:59Z",
@@ -4108,6 +4126,10 @@
  "log": [
   [
    "2027-01-01",
+   "Studio: scenārija atvēršana, loga un kopīgie iestatījumi, profili, dzēšanas atzīmes, jauktie nodarbībā uzbūvēti zarā u4vne5; testa vide nav mainīta"
+  ],
+  [
+   "2027-01-01",
    "Tavas atbildes L35–L39 ierakstītas; darba plāns abiem Claude kontiem gatavs. Programma nav mainīta"
   ],
   [
@@ -4768,14 +4790,14 @@
    "goal": "07. posms un konfigurāciju pārvaldība abos režīmos",
    "phase": "07",
    "agent": "Claude (Outland konts)",
-   "branch": "",
+   "branch": "claude/project-thread-u4vne5",
    "pr": "",
    "ver": "–",
-   "started": "",
-   "last": "2027-01-01T19:53:58Z",
-   "status": "planned",
-   "blockers": "Gaida tavu uzdevumu. Secība O1–O4",
-   "resume": "https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-r9jpnf/docs/nodosana/PARALELA_IZSTRADE.md 3. sadaļa",
+   "started": "2027-01-01T19:57:00Z",
+   "last": "2027-01-01T20:17:33Z",
+   "status": "testing",
+   "blockers": "07-07 un 07-08 tikai pēc tava „jā”",
+   "resume": "docs/uzdevumi/07_studio.md zarā claude/project-thread-u4vne5 (kods a6932f6). O1–O4 uzbūvēti. Pilnais komplekts notiek.",
    "items": [
     "07-01",
     "07-07",
@@ -10255,7 +10277,8 @@
   "2026-12-31T15:02:32Z#9eab4a",
   "2027-01-01T19:00:31Z#14761d",
   "2027-01-01T19:00:31Z#3c4c1b",
-  "2027-01-01T19:53:58Z#0d6526"
+  "2027-01-01T19:53:58Z#0d6526",
+  "2027-01-01T20:17:33Z#68e632"
  ],
  "notes": [
   {
@@ -16271,6 +16294,14 @@
   }
  ],
  "branches": [
+  {
+   "ref": "claude/project-thread-u4vne5",
+   "kind": "active",
+   "commit": "a6932f6",
+   "what": "Studio O1–O4 (07. posms)",
+   "n": "no r9jpnf aec88be; atgriežas r9jpnf ar nākamo testa versiju pēc tava „jā”",
+   "date": "2027-01-01"
+  },
   {
    "ref": "claude/project-thread-zsey8e",
    "kind": "integrated",
