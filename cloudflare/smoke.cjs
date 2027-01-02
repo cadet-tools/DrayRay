@@ -5,6 +5,8 @@ const pw = require(path.join(__dirname, '../tests/audits/node_modules/playwright
 
 const site = process.argv[2].replace(/\/?$/, '/');
 const commit = (process.argv[3] || '').slice(0, 7);
+// Vienīgā atļautā cita vietne: testa vides DRYRAY API (licences un anonīmie lietojuma skaitītāji).
+const API = 'dryray-api-test.cadet-latvia.workers.dev';
 let bad = 0;
 const ok = (name, pass, info = '') => { if (!pass) bad++; console.log(`${pass ? 'OK  ' : 'KĻŪDA'} testa vide | ${name}${pass ? '' : ' | ' + JSON.stringify(info)}`); };
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -44,7 +46,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const problems = [];
   page.on('pageerror', (e) => problems.push(e.message));
   page.on('response', (r) => { if (r.status() >= 400 && !r.url().endsWith('/favicon.ico')) problems.push(`${r.status()} ${r.url()}`); });
-  page.on('request', (r) => { if (/^http/.test(r.url()) && new URL(r.url()).host !== new URL(site).host) problems.push(`cita vietne ${r.url()}`); });
+  page.on('request', (r) => { if (/^http/.test(r.url()) && ![new URL(site).host, API].includes(new URL(r.url()).host)) problems.push(`cita vietne ${r.url()}`); });
   // Uzreiz pēc izvietošanas Cloudflare brīdi var atbildēt ar divu versiju failiem (testa vidē iepriekšējais ir cits PR).
   // Tāpēc lapu ielādē vēlreiz; kļūda, kas paliek pēc minūtes, ir īsta.
   let seen, opened;
