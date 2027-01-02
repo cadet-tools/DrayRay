@@ -1,6 +1,6 @@
 # DRYRAY progress un plāns
 
-Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2027-01-02T16:46:49Z.
+Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2027-01-02T16:47:39Z.
 
 Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.91.0 (0.91.0 ADMIN savā adresē aiz Cloudflare Access; gaida tavu pārbaudi (AP-204–AP-207)). Izvietošanā: nekas.
 
@@ -73,7 +73,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 - L51 · 2027-01-02 · CADET.LV Accounts & Licensing Standard V1.2 · atbilde: „1.2 paņem lai vienoti”; aizstāj V1.1 (L49), DRYRAY uzvedību nemaina
 - L52 · 2027-01-02 · Kur atrodas DRYRAY ADMIN? · atbilde: Atsevišķā Worker ar savu adresi, aiz Cloudflare Access ar politiku CADET ADMIN MFA; tikai testa vidē
 - L53 · 2027-01-02 · BOOT, sākuma ekrāns un „Mans konts” · atbilde: Pēc apstiprinātajiem maketiem (docs/dizaina-atsauces) un V1.2; aizstāj agrāko konta lapu
-- L55 · 2027-01-02 · Vai 1.0 apjomu samazināt, pārceļot četrus darbus uz laiku pēc 1.0? · atbilde: Atstāt pilnu apjomu: viss paliek 1.0, arī ja publicēšana janvāra vidū nav reāla (izvēlēts lēmuma kartītē 02.01. 18:46)
+- L55 · 2027-01-02 · Vai 1.0 apjomu samazināt, pārceļot četrus darbus uz laiku pēc 1.0? · atbilde: Atstāt pilnu apjomu (kartīte 02.01. 18:46). Tavi vārdi 02.01.: „Saglabāt visu iepriekš apstiprināto DRYRAY 1.0 apjomu. Prasības nesamazināt. Ja nepieciešams, pārskatīt publicēšanas termiņu, nevis produkta funkcionalitāti.”
 
 ## Gaida uz testa vidi
 
@@ -145,7 +145,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 
 ## Gaida Jāņa pārbaudi
 
-- Aprobē 1. prioritātes soļus: tagad lāzers, mērķi un telefoni; Google, licences un ADMIN pēc 0.92.0 ielikšanas (saraksts: docs/nodosana/APROBACIJAS_PLANS.md)
+- Tagad aprobē soļus bez lāzera (piemēram, AP-108, AP-111, AP-121, AP-168). Lāzera soļus vienreiz pēc uztveršanas labojumiem, Google un ADMIN pēc 0.92.0
 - Fiziskie testi: notiek; vēl jāpārbauda ar global shutter kameru un IR lāzeru (arī projektors).
 - Aprobē 0.90.0 ar īstu Google kontu: sākuma ekrāns, izmēģinājumi, vēsture, vides žetons (AP-199–AP-203; arī AP-187–198).
 - Apstiprini vai labo jauno DRYRAY ADMIN maketu (būve tikai pēc apstiprinājuma).
@@ -974,10 +974,13 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 
 ## Nākamais
 
-- Tava praktiskā aprobācija vienotajā testa versijā
-- Outland konts: Studio atlikušie darbi
-- Jāņa konts: 0.92.0 ar kvalitātes labojumiem, tad P0: ADMIN drošība, apliecības, rezerves kopijas, datu dzēšana, publiskais serveris
-- Jāņa konts: darbs bez interneta un pārējie 1.0 darbi
+- 1. Vienota bāze testa vidē
+- 2. Uztveršanas defekti
+- 3. Konts, ADMIN un datu drošība
+- 4. Trūkstošās funkcijas
+- 5. Pilnā praktiskā aprobācija
+- 6. Publiskā vide un juridiskie teksti
+- 7. Publicēšana
 
 ## 00 · Pārņemšana un pamats
 
@@ -1371,7 +1374,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 
 ## Zari: Gaida integrāciju
 
-- claude/project-thread-huyjps · 1377bec · 2027-01-02 · Gatavības audits pirms 1.0 (W36): tikai dokumenti · Otrais commit ir audita izmaiņas; Jāņa konts pēc n9j6ui ielikšanas to pārņem ar cherry-pick. Programmas kods nav mainīts
+- claude/project-thread-huyjps · 8a3769f · 2027-01-02 · Gatavības audits pirms 1.0 (W36): tikai dokumenti · Visi commit pēc 17221a0 ir audita izmaiņas; Jāņa konts pēc n9j6ui ielikšanas tos pārņem ar cherry-pick 17221a0..8a3769f. Programmas kods nav mainīts
 
 ## Zari: Nepabeigtie darbi
 
@@ -1463,6 +1466,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 
 ## Kas noticis
 
+- 2027-01-02: Noslēguma darbu secība septiņos soļos pilnam 1.0 apjomam; janvāra vidus vairs nav mērķis, datumu nosaka pēc 3. soļa
 - 2027-01-02: L55: 1.0 apjoms paliek pilns; 03-14, T-13, 02-05 un 09-04 jāpabeidz pirms 1.0
 - 2027-01-02: Gatavības audits pirms 1.0 (W36): uzbūvēti 130 no 153, praktiski apstiprināti 9 no 141; plāns P0–P3, prioritātes aprobācijai, jauni defekti B-24 un B-25; programmas kods un vides nav mainītas
 - 2027-01-02: 0.86.0 ir testa vidē: trases ar stacijām, izmēģināšana nodarbībā, zonu punkti brīvajā treniņā, mērķu kodi 13–48; pārbaudīts ar imitāciju un tiešsaistē
