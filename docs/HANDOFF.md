@@ -72,7 +72,7 @@ Zināmi ierobežojumi: pārdēvējot dalībnieku, jau saglabāto sēriju vārds 
 
 **ADMIN pēc Access piesaistes (02.01.):** Jānis Cloudflare Access ar MFA piesaistīja un praktiski pieslēdzās; `ACCESS_AUD` ir viņa Worker iestatījumos, repozitorijā to neraksta (`keep_vars`, lai izvietošana to nenodzēš). Nākamais uzdevums: ADMIN dizaina un drošības pabeigšana (septiņas sadaļas, ADMIN sesijas, audita žurnāls, rezerves kopiju statuss). Dizainu būvē tikai pēc Jāņa apstiprināta maketa (nosūtīts 02.01.). RouteMaster ADMIN kods nebija atrodams. Standarta kopija RouteMaster zarā `claude/project-thread-91jgl6` ir identiska.
 
-**0.93.0, jaunais ADMIN (L55), zars `claude/project-thread-i44km8`, NAV testa vidē:** `app/src/admin/`, sesijas un darbību žurnāls, migrācija `0007`. Testa vidē tikai ar īpašnieka „jā” (push uz `r9jpnf`). Vēl nav: rezerves kopijas (S16), publiskās vides beta piekļuve (S12).
+**0.93.0, jaunais ADMIN (L57), zars `claude/project-thread-i44km8`, NAV testa vidē:** `app/src/admin/`, sesijas un darbību žurnāls, migrācija `0007`. Testa vidē tikai ar īpašnieka „jā” (push uz `r9jpnf`). Vēl nav: rezerves kopijas (S16), publiskās vides beta piekļuve (S12).
 
 **0.92.0 (L53, L54), abu kontu darbs vienā versijā:** bez vides žetoniem pie logotipa, testa zīme augšā; sākuma ekrāns un „Mans konts” pēc [apstiprinātajiem maketiem](dizaina-atsauces/README.md) (`app/src/account/hub.js`); katra konta dati vienā pārlūkā nodalīti (`app/src/data/accounts.js`, pārbaude `konti-dati.cjs`). Vēl nav: demonstrācija bez konta (S11, 10-14), atsevišķa testa un publiskās vides beta piekļuve (S12); [V1.2 pārskats](uzdevumi/10_licences.md#v12-atbilstības-pārskats-0920-02012027).
 

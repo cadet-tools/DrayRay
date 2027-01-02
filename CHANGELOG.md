@@ -4,7 +4,7 @@ Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](
 
 ## [0.93.0] – 2027-01-02 (sagatavota, vēl nav testa vidē)
 
-- DRYRAY ADMIN savā adresē pārbūvēts pēc apstiprinātā maketa (L55): galvene ar versiju, valodu un konta izvēlni, sānu navigācija (Pārskats, Lietotāji, Licences, Izmēģinājumi, Beta testētāji, Statistika, Sistēma un audits), kartītes, tabulas, telefonā bloki. Ielādējot nerāda nulles; servera kļūdā ir paziņojums un „Mēģināt vēlreiz”.
+- DRYRAY ADMIN savā adresē pārbūvēts pēc apstiprinātā maketa (L57): galvene ar versiju, valodu un konta izvēlni, sānu navigācija (Pārskats, Lietotāji, Licences, Izmēģinājumi, Beta testētāji, Statistika, Sistēma un audits), kartītes, tabulas, telefonā bloki. Ielādējot nerāda nulles; servera kļūdā ir paziņojums un „Mēģināt vēlreiz”.
 - Jauns: licences, kas drīz beidzas, licenču stāvokļi, anketu iesniegumi, darbību žurnāls, ADMIN sesijas ar anulēšanu; „Iziet” anulē sesiju serverī (migrācija `0007`).
 - Publiskās vides kolonna un rezerves kopiju statuss godīgi rāda, ka to vēl nav. Pārbaudīts tikai imitēti.
 

@@ -104,7 +104,7 @@ Automātisku maksājumu 1.0 nav.
 - API sasniedz caur servisa saiti uz `dryray-api-test` ieejas punktu `AdminEntry` (`server/index.mjs`), kas no interneta nav sasniedzams. Tur vēlreiz pārbauda, ka Access identitāte ir `OWNER_EMAIL`.
 - Pirmā sekmīgā ieeja ieraksta `settings.adminSeparate = 1`: kopš tā brīža publiskais API īpašnieka darbības noraida (`adminMoved`). Līdz tam ADMIN programmā darbojas kā līdz šim.
 - Sesiju ilgums un MFA: Access politika CADET ADMIN MFA (8 h). Katru Access apliecību serveris pieraksta kā sesiju (tabula `admin_sessions`, glabā tikai jaucējvērtību; migrācija `0007`). Sesiju var anulēt sadaļā „Sistēma un audits”; „Iziet” vispirms anulē savu sesiju, tad `/cdn-cgi/access/logout`. Anulētu vai beigušos apliecību serveris noraida.
-- Sadaļas (0.93.0, L55): Pārskats, Lietotāji, Licences, Izmēģinājumi, Beta testētāji, Statistika, Sistēma un audits (`app/src/admin/`). Rezerves kopiju un atjaunošanas pārbaudes vēl nav (S16).
+- Sadaļas (0.93.0, L57): Pārskats, Lietotāji, Licences, Izmēģinājumi, Beta testētāji, Statistika, Sistēma un audits (`app/src/admin/`). Rezerves kopiju un atjaunošanas pārbaudes vēl nav (S16).
 - Publiskajai ADMIN videi vajag atsevišķu Worker, Access lietotni ar savu AUD, D1 datubāzi un atslēgu pāri; neko no testa vides nepārnes. Ieviest tikai ar īpašnieka vārdu.
 
 **Īpašnieka soļi (vienreiz):**
