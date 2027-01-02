@@ -1,6 +1,6 @@
 # DRYRAY progress un plāns
 
-Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2027-01-02T18:35:00Z.
+Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2027-01-02T18:49:14Z.
 
 Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.93.0 (0.93.0 jaunais ADMIN un „bez pieslēgšanās viss slēgts”; gaida tavu pārbaudi (AP-221–AP-225)). Izvietošanā: nekas.
 
@@ -77,6 +77,8 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 - L56 · 2027-01-02 · Vai drīkst labot uztveršanas defektus (11-03 līdz 11-08, K19)? · atbilde: Nē, kamēr nav atsevišķa „jā”. Tavi vārdi: „Es praktiskajā aprobācijā neesmu konstatējis minētos uztveršanas defektus. […] Bez mana atsevišķa apstiprinājuma uztveršanas sistēmu nemaini. Neatzīmē teorētiski identificētu problēmu kā praktiski apstiprinātu defektu.”
 - L57 · 2027-01-02 · Apstiprināt jauno DRYRAY ADMIN maketu būvēšanai? · atbilde: Apstiprinu, būvē. Testa vidē tikai ar atsevišķu „jā”
 - L58 · 2027-01-02 · Vai likt testa vidē aizslēgšanu bez pieslēgšanās? · atbilde: „Likt iekšā ar ADMIN”
+- L59 · 2027-01-02 · Kas 1.0 ir šāviena animācijā (02-05)? · atbilde: Atskaņošanai divi veidi: „Šāviena brīdis” (pašreizējais) un „Šāviena laika josla”; telefonā pogas lejā un zema kājene. Ceļš līdz šāvienam nav 1.0: nākotnē atsevišķs IR lāzers, žiroskops vai līdzīgs sensors, cita ražotāja ierīce (Mantix) vai mēlītes sensors. Tavi vārdi: „līdz 1.0 tas netiek ieviests”
+- L60 · 2027-01-02 · Kā nodarbībā nodala uzdevumu un vingrinājumu (09-02)? · atbilde: Divas skaidri nosauktas izvēles: „Vingrinājums” (viens, kā tagad) un „Uzdevums” (vairāki vingrinājumi pēc kārtas). Uzdevumā katrs dalībnieks iet savā tempā, logi pārslēdzas automātiski, mērķis ekrānā ir svarīgākais. Rezultātu ekrānu tikai papildina: pozīcijas un tie, kas gatavojas, paliek. Vietas ir arī dueļos, pēc precizitātes, laika un citiem datiem
 
 ## Gaida uz testa vidi
 
@@ -111,7 +113,7 @@ Pašlaik nekas.
 
 ## Paralēlie darbi
 
-- W37 · Aprobācijas secība un darbu sadalījums pēc 0.92.0 · Soļi, ko var pārbaudīt tagad, un soļi, kas gaida; darbs abiem kontiem bez kopīgiem failiem · posms 11 · Claude (Outland konts) · zars claude/project-thread-huyjps · versija – · sākts 2027-01-02T16:51:31Z · pēdējā darbība 2027-01-02T17:27:57Z · Uzbūvēts · Jāņa kontam: 09-02 un 02-05 nenodod, atbilde nav vajadzīga; abus izlemj īpašnieks. Liekot 0.93.0, noņem gaidīšanu „0.93.0” 11 soļiem. B-26 (pieeja bez pieslēgšanās) ir ierakstīts; pēc labojuma noņem gaidīšanu „B-26” soļiem AP-110 un AP-199 · jāturpina no: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-huyjps/docs/nodosana/PARALELA_IZSTRADE.md
+- W37 · Aprobācijas secība un darbu sadalījums pēc 0.92.0 · Soļi, ko var pārbaudīt tagad, un soļi, kas gaida; darbs abiem kontiem bez kopīgiem failiem · posms 11 · Claude (Outland konts) · zars claude/project-thread-huyjps · versija – · sākts 2027-01-02T16:51:31Z · pēdējā darbība 2027-01-02T18:49:14Z · Uzbūvēts · 09-02 un 02-05: saturs noteikts (L59, L60), izstrādes sākšana gaida īpašnieka „jā” · jāturpina no: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-huyjps/docs/nodosana/PARALELA_IZSTRADE.md
 - W36 · Gatavības audits pirms 1.0 · Faktiskais progress, publicēšanas gatavība, S01–S18, noslēguma plāns P0–P3 un aprobācijas prioritātes · posms 11 · Claude (Outland konts) · zars claude/project-thread-huyjps · versija – · sākts 2027-01-02T16:25:46Z · pēdējā darbība 2027-01-02T16:46:49Z · Uzbūvēts · jāturpina no: Plāns: docs/nodosana/PLANS_1_0.md; aprobācija: docs/nodosana/APROBACIJAS_PLANS.md; S01–S18: docs/HANDOFF.md (zars huyjps)
 - W35 · Kvalitātes pārbaude pirms 1.0 · Dalībnieku dati, administratīvie ekrāni, dokumentācija un atlikušās aprobācijas saraksts · posms 11 · Claude (Outland konts) · zars claude/project-thread-n9j6ui · versija – · sākts 2027-01-02T15:50:00Z · pēdējā darbība 2027-01-02T16:07:27Z · Uzbūvēts · jāturpina no: Viss ir testa vidē 0.92.0
 - W34 · Pārējie 1.0 darbi · Darbs bez interneta, trāpījumi telefonā, uztveršanas kļūdas, nodarbības, publicēšana · posms 11 · Claude (Jāņa konts) · zars  · versija – · sākts  · pēdējā darbība 2027-01-01T19:53:58Z · Plānots · Gaida tavu uzdevumu; uztveršanas izmaiņām vajag tavu „jā” un pārbaudi ar īstu aprīkojumu · jāturpina no: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-r9jpnf/docs/nodosana/PARALELA_IZSTRADE.md 3. sadaļa
@@ -151,9 +153,8 @@ Pašlaik nekas.
 
 ## Gaida Jāņa pārbaudi
 
-- Aprobē 0.92.0: 176 soļi pārbaudāmi tagad, no tiem 43 ir 1. prioritāte. Darbība, rezultāts un aprīkojums: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-huyjps/docs/nodosana/APROBACIJAS_PLANS.md#aprobācijas-secība
+- Aprobē 0.93.0: 201 soļi pārbaudāmi tagad, no tiem 67 ir 1. prioritāte. Darbība, rezultāts un aprīkojums: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-huyjps/docs/nodosana/APROBACIJAS_PLANS.md#aprobācijas-secība
 - Fiziskie testi: notiek; vēl jāpārbauda ar global shutter kameru un IR lāzeru (arī projektors).
-- Apstiprini vai labo jauno DRYRAY ADMIN maketu (būve tikai pēc apstiprinājuma).
 
 ## Aprobācija 0.93.0 (izvietota 2027-01-02T18:08:00Z)
 
@@ -1418,7 +1419,7 @@ Pašlaik nekas.
 
 ## Zari: Gaida integrāciju
 
-- claude/project-thread-huyjps · a90491e · 2027-01-02 · Gatavības audits, aprobācijas secība un darbu sadalījums (W36, W37): tikai dokumenti · Ieliets r9jpnf 38d605a; pēc 0.92.0 izvietošanas dokumentus var atgriezt r9jpnf ar parastu ieliešanu. Programmas kods nav mainīts
+- claude/project-thread-huyjps · 9af3377 · 2027-01-02 · Gatavības audits, aprobācijas secība un darbu sadalījums (W36, W37): tikai dokumenti · Ieliets r9jpnf 24f4e17; dokumentus var atgriezt r9jpnf ar parastu ieliešanu. Programmas kods nav mainīts
 
 ## Zari: Nepabeigtie darbi
 
@@ -1510,6 +1511,7 @@ Pašlaik nekas.
 
 ## Kas noticis
 
+- 2027-01-02: L59 un L60: noteikts 02-05 un 09-02 saturs; izstrāde vēl nav apstiprināta. 0.93.0 aprobācijā tagad pārbaudāmi 201 soļi; B-26 labojums dzīvajā lapā pārbaudīts (10 adreses)
 - 2027-01-02: Jauna prasība: sākuma lapa pirms pieslēgšanās un abonementu kartītes (makets, gaida lēmumu)
 - 2027-01-02: B-26: bez pieslēgšanās var atvērt Apmācību un vēl četras sadaļas; labo Jāņa konts. AP-110 un AP-199 gaida labojumu
 - 2027-01-02: Aprobācijas secība pēc 0.92.0: dzīvās lapas pārbaude izturēta (būve 93dae43). Tagad pārbaudāmi 178 soļi; 11 ADMIN soļi gaida 0.93.0

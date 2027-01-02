@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T18:35:00Z",
+ "updated": "2027-01-02T18:49:14Z",
  "versions": {
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
@@ -13,9 +13,8 @@
   "0.93.0 ir testa vidē un gaida tavu pārbaudi (AP-221–AP-225, arī AP-208–AP-220). Publiskā vide 0.49.3 nav mainīta."
  ],
  "ask": [
-  "Aprobē 0.92.0: 176 soļi pārbaudāmi tagad, no tiem 43 ir 1. prioritāte. Darbība, rezultāts un aprīkojums: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-huyjps/docs/nodosana/APROBACIJAS_PLANS.md#aprobācijas-secība",
-  "Fiziskie testi: notiek; vēl jāpārbauda ar global shutter kameru un IR lāzeru (arī projektors).",
-  "Apstiprini vai labo jauno DRYRAY ADMIN maketu (būve tikai pēc apstiprinājuma)."
+  "Aprobē 0.93.0: 201 soļi pārbaudāmi tagad, no tiem 67 ir 1. prioritāte. Darbība, rezultāts un aprīkojums: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-huyjps/docs/nodosana/APROBACIJAS_PLANS.md#aprobācijas-secība",
+  "Fiziskie testi: notiek; vēl jāpārbauda ar global shutter kameru un IR lāzeru (arī projektors)."
  ],
  "next": [
   "1. Vienota bāze testa vidē",
@@ -363,7 +362,7 @@
       "p": "P1",
       "who": "īpašnieks (izlemj)",
       "size": "M",
-      "dep": "Trūkst ceļa līdz šāvienam; tam vajag izmaiņas uztveršanā, kas nav atļautas (L56). Piedāvātais makets prasību neizpilda. Neizstrādā bez īpašnieka „jā”. Salīdzinājums: https://claude.ai/artifact/Rgs1z7Afd1tB8qTDMiQcSY",
+      "dep": "Saturu noteica L59: „Šāviena brīdis” un „Šāviena laika josla”; ceļš līdz šāvienam pēc 1.0. Uztveršanu nemaina. Izstrādes sākšana vēl nav apstiprināta. Maketi: https://claude.ai/artifact/Rgs1z7Afd1tB8qTDMiQcSY",
       "seq": 4
      }
     },
@@ -2887,7 +2886,7 @@
       "p": "P1",
       "who": "īpašnieks (izlemj)",
       "size": "M",
-      "dep": "Prasība: virsraksts un docs/uzdevumi/09_vaditajs.md 2. darbs. Visi nosauktie veidi nodarbībā strādā pa vienam (kods un imitācija). Vai vajag vairākus uzdevumus pēc kārtas, prasība nenosaka. Neizstrādā bez īpašnieka „jā”. Salīdzinājums: https://claude.ai/artifact/Rgs1z7Afd1tB8qTDMiQcSY",
+      "dep": "Saturu noteica L60: „Vingrinājums” un „Uzdevums” atsevišķi, katrs savā tempā, vietas arī dueļos. Izstrādes sākšana vēl nav apstiprināta. Maketi: https://claude.ai/artifact/Rgs1z7Afd1tB8qTDMiQcSY",
       "seq": 4
      }
     },
@@ -4702,6 +4701,10 @@
  "log": [
   [
    "2027-01-02",
+   "L59 un L60: noteikts 02-05 un 09-02 saturs; izstrāde vēl nav apstiprināta. 0.93.0 aprobācijā tagad pārbaudāmi 201 soļi; B-26 labojums dzīvajā lapā pārbaudīts (10 adreses)"
+  ],
+  [
+   "2027-01-02",
    "Jauna prasība: sākuma lapa pirms pieslēgšanās un abonementu kartītes (makets, gaida lēmumu)"
   ],
   [
@@ -5581,9 +5584,9 @@
    "pr": "",
    "ver": "–",
    "started": "2027-01-02T16:51:31Z",
-   "last": "2027-01-02T17:27:57Z",
+   "last": "2027-01-02T18:49:14Z",
    "status": "built",
-   "blockers": "Jāņa kontam: 09-02 un 02-05 nenodod, atbilde nav vajadzīga; abus izlemj īpašnieks. Liekot 0.93.0, noņem gaidīšanu „0.93.0” 11 soļiem. B-26 (pieeja bez pieslēgšanās) ir ierakstīts; pēc labojuma noņem gaidīšanu „B-26” soļiem AP-110 un AP-199",
+   "blockers": "09-02 un 02-05: saturs noteikts (L59, L60), izstrādes sākšana gaida īpašnieka „jā”",
    "resume": "https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-huyjps/docs/nodosana/PARALELA_IZSTRADE.md",
    "items": [
     "11-01"
@@ -6912,6 +6915,28 @@
    "later": false,
    "answer": "„Likt iekšā ar ADMIN”",
    "date": "2027-01-02"
+  },
+  {
+   "id": "L59",
+   "q": "Kas 1.0 ir šāviena animācijā (02-05)?",
+   "why": "Ceļam līdz šāvienam vajag atsevišķu sensoru",
+   "prio": "augsta",
+   "impact": "02-05",
+   "blocking": false,
+   "later": false,
+   "date": "2027-01-02",
+   "answer": "Atskaņošanai divi veidi: „Šāviena brīdis” (pašreizējais) un „Šāviena laika josla”; telefonā pogas lejā un zema kājene. Ceļš līdz šāvienam nav 1.0: nākotnē atsevišķs IR lāzers, žiroskops vai līdzīgs sensors, cita ražotāja ierīce (Mantix) vai mēlītes sensors. Tavi vārdi: „līdz 1.0 tas netiek ieviests”"
+  },
+  {
+   "id": "L60",
+   "q": "Kā nodarbībā nodala uzdevumu un vingrinājumu (09-02)?",
+   "why": "Prasība nenoteica vairākus uzdevumus pēc kārtas",
+   "prio": "augsta",
+   "impact": "09-02",
+   "blocking": false,
+   "later": false,
+   "date": "2027-01-02",
+   "answer": "Divas skaidri nosauktas izvēles: „Vingrinājums” (viens, kā tagad) un „Uzdevums” (vairāki vingrinājumi pēc kārtas). Uzdevumā katrs dalībnieks iet savā tempā, logi pārslēdzas automātiski, mērķis ekrānā ir svarīgākais. Rezultātu ekrānu tikai papildina: pozīcijas un tie, kas gatavojas, paliek. Vietas ir arī dueļos, pēc precizitātes, laika un citiem datiem"
   }
  ],
  "approvals": [
@@ -12820,7 +12845,8 @@
   "2027-01-02T17:27:57Z#91b07a",
   "2027-01-02T17:34:09Z#11ca75",
   "2027-01-02T18:23:08Z#f7d9df",
-  "2027-01-02T18:35:00Z#fff4b4"
+  "2027-01-02T18:35:00Z#fff4b4",
+  "2027-01-02T18:49:14Z#ebbfba"
  ],
  "notes": [
   {
@@ -15579,8 +15605,7 @@
     }
    ],
    "plan": {
-    "w": 2,
-    "wait": "B-26"
+    "w": 2
    }
   },
   {
@@ -19671,7 +19696,6 @@
    "expectEn": "The code is shown once; the list shows only its ending.",
    "plan": {
     "w": 1,
-    "wait": "10-12",
     "gear": "Access un autentifikators"
    }
   },
@@ -19692,7 +19716,6 @@
    "expectEn": "A licence with the right end date; no ADMIN.",
    "plan": {
     "w": 1,
-    "wait": "0.93.0",
     "gear": "īpašnieka un otrs Google konts, ADMIN"
    }
   },
@@ -19713,7 +19736,6 @@
    "expectEn": "The tester shows in the filter; after revoking the licence no longer works.",
    "plan": {
     "w": 1,
-    "wait": "0.93.0",
     "gear": "īpašnieka un otrs Google konts, ADMIN"
    }
   },
@@ -19943,7 +19965,6 @@
    "expectEn": "The programme terms show first; the licence appears only after agreeing.",
    "plan": {
     "w": 1,
-    "wait": "0.93.0",
     "gear": "īpašnieka un otrs Google konts, ADMIN"
    }
   },
@@ -19964,7 +19985,6 @@
    "expectEn": "A new training cannot start until the survey is sent; after that it can.",
    "plan": {
     "w": 1,
-    "wait": "10-12",
     "gear": "īpašnieka un otrs Google konts, ADMIN"
    }
   },
@@ -19985,7 +20005,6 @@
    "expectEn": "The lesson goes on; the answer reaches ADMIN after reconnecting.",
    "plan": {
     "w": 1,
-    "wait": "0.93.0",
     "gear": "īpašnieka un otrs Google konts, ADMIN"
    }
   },
@@ -20006,7 +20025,6 @@
    "expectEn": "The tester, ratings and comments show; the CSV opens; a paused licence does not work.",
    "plan": {
     "w": 1,
-    "wait": "10-12",
     "gear": "īpašnieka un otrs Google konts, ADMIN"
    }
   },
@@ -20070,7 +20088,6 @@
    "expectEn": "Licence and term shown in the account; training starts.",
    "plan": {
     "w": 1,
-    "wait": "0.93.0",
     "gear": "īpašnieka un otrs Google konts, ADMIN"
    }
   },
@@ -20092,7 +20109,6 @@
    "expectEn": "The first activation works, the second is refused.",
    "plan": {
     "w": 1,
-    "wait": "0.93.0",
     "gear": "īpašnieka un otrs Google konts, ADMIN"
    }
   },
@@ -20114,7 +20130,6 @@
    "plan": {
     "w": 1,
     "with": "AP-173",
-    "wait": "0.93.0",
     "gear": "īpašnieka un otrs Google konts, ADMIN"
    }
   },
@@ -20157,7 +20172,6 @@
    "plan": {
     "w": 1,
     "with": "AP-205",
-    "wait": "10-12",
     "gear": "telefons, Access un autentifikators"
    }
   },
@@ -20198,7 +20212,6 @@
    "expectEn": "The code counts from activation; the future period is not valid yet and the user sees it is waiting.",
    "plan": {
     "w": 1,
-    "wait": "0.93.0",
     "gear": "īpašnieka un otrs Google konts, ADMIN"
    }
   },
@@ -20219,7 +20232,6 @@
    "expectEn": "The licence is valid after sign-in without a code.",
    "plan": {
     "w": 1,
-    "wait": "0.93.0",
     "gear": "īpašnieka un otrs Google konts, ADMIN"
    }
   },
@@ -20234,14 +20246,13 @@
    ],
    "t": "Izmēģinājumu noteikumi",
    "en": "Trial rules",
-   "todo": "ADMIN Licences apakšā nomaini reižu skaitu; lietotāju sarakstā vienam kontam pievieno izmēģinājumus.",
+   "todo": "ADMIN sadaļā „Izmēģinājumi” nomaini reižu skaitu; lietotāju sarakstā vienam kontam pievieno izmēģinājumus.",
    "todoEn": "Change the number of trials under ADMIN Licences; add trials to one account in Users.",
    "expect": "Jaunam kontam ir jaunais skaits; izvēlētajam kontam atlikums palielinās.",
    "expectEn": "A new account gets the new number; the chosen account gains trials.",
    "plan": {
     "w": 1,
     "with": "AP-188",
-    "wait": "0.93.0",
     "gear": "īpašnieka un otrs Google konts, ADMIN"
    }
   },
@@ -20263,7 +20274,6 @@
    "plan": {
     "w": 1,
     "with": "AP-173",
-    "wait": "0.93.0",
     "gear": "īpašnieka un otrs Google konts, ADMIN"
    }
   },
@@ -20280,12 +20290,12 @@
    "en": "Sign-in comes first",
    "todo": "Izraksties un atver testa vidi datorā un telefonā.",
    "todoEn": "Sign out and open the test site on a computer and a phone.",
-   "expect": "Redzamas divas kartītes: „Pieslēgties ar Google” un „Pievienoties nodarbībai, Bez konta”; augšā palīdzība un izvēlne. Treniņa izvēle parādās tikai pēc pieslēgšanās.",
-   "expectEn": "Two cards: Google sign-in and joining a lesson without an account; help and menu on top. Training choices appear only after sign-in.",
+   "expect": "Redzamas divas kartītes: „Pieslēgties ar Google” un „Pievienoties nodarbībai, Bez konta”. Treniņa izvēle un izvēlne parādās tikai pēc pieslēgšanās.",
+   "expectEn": "Two cards: Google sign-in and joining a lesson without an account. Training choices and the menu appear only after sign-in.",
    "plan": {
     "w": 1,
     "gear": "telefons un Google konts",
-    "wait": "B-26"
+    "with": "AP-165"
    }
   },
   {
@@ -20387,7 +20397,6 @@
    "plan": {
     "w": 1,
     "with": "AP-205",
-    "wait": "10-12",
     "gear": "privāts pārlūka logs"
    }
   },
@@ -20404,11 +20413,10 @@
    "en": "Sign in with Access and authenticator",
    "todo": "Pieslēdzies ar administratora kontu un autentifikatora kodu.",
    "todoEn": "Sign in with the admin account and authenticator code.",
-   "expect": "Atveras ADMIN panelis ar tām pašām sadaļām.",
+   "expect": "Atveras ADMIN panelis.",
    "expectEn": "The ADMIN panel opens.",
    "plan": {
     "w": 1,
-    "wait": "10-12",
     "gear": "Access un autentifikators"
    }
   },
@@ -20430,7 +20438,6 @@
    "plan": {
     "w": 1,
     "with": "AP-205",
-    "wait": "10-12",
     "gear": "Access un autentifikators"
    }
   },
@@ -20761,7 +20768,8 @@
    "expectEn": "Only sign-in, join by code and how to get a licence.",
    "plan": {
     "w": 1,
-    "wait": "0.93.0"
+    "with": "AP-165",
+    "gear": "telefons un privāts logs"
    }
   },
   {
@@ -20781,7 +20789,7 @@
    "expectEn": "Each one shows the start screen.",
    "plan": {
     "w": 1,
-    "wait": "0.93.0"
+    "with": "AP-165"
    }
   },
   {
@@ -20801,8 +20809,11 @@
    "expectEn": "The participant joins.",
    "plan": {
     "w": 1,
-    "wait": "0.93.0"
-   }
+    "with": "AP-89"
+   },
+   "need": [
+    "T"
+   ]
   },
   {
    "id": "AP-224",
@@ -20821,7 +20832,8 @@
    "expectEn": "Matches the mock-up; numbers match test data.",
    "plan": {
     "w": 1,
-    "wait": "0.93.0"
+    "with": "AP-205",
+    "gear": "Access un autentifikators"
    }
   },
   {
@@ -20841,7 +20853,8 @@
    "expectEn": "The session and actions are listed; after sign-out the panel asks to sign in again.",
    "plan": {
     "w": 1,
-    "wait": "0.93.0"
+    "with": "AP-205",
+    "gear": "Access un autentifikators"
    }
   }
  ],
@@ -20849,10 +20862,10 @@
   {
    "ref": "claude/project-thread-huyjps",
    "kind": "waiting",
-   "commit": "a90491e",
+   "commit": "9af3377",
    "date": "2027-01-02",
    "what": "Gatavības audits, aprobācijas secība un darbu sadalījums (W36, W37): tikai dokumenti",
-   "n": "Ieliets r9jpnf 38d605a; pēc 0.92.0 izvietošanas dokumentus var atgriezt r9jpnf ar parastu ieliešanu. Programmas kods nav mainīts"
+   "n": "Ieliets r9jpnf 24f4e17; dokumentus var atgriezt r9jpnf ar parastu ieliešanu. Programmas kods nav mainīts"
   },
   {
    "ref": "claude/project-thread-n9j6ui",
@@ -21548,9 +21561,6 @@
  ],
  "waits": {
   "11": "Vai teorētiski atrastās uztveršanas problēmas vispār pastāv: var pārbaudīt tagad; neko nelabo bez īpašnieka „jā”",
-  "B-26": "Pēc B-26 labojuma: sadaļas bez pieslēgšanās vairs nevar atvērt",
-  "0.93.0": "Pēc 0.93.0 ielikšanas: tā maina ADMIN, ar kuru izsniedz kodus un licences",
-  "10-12": "Pēc ADMIN pabeigšanas (10-12): jaunais dizains, sesijas un žurnāls",
   "10-04": "Pēc apliecības atslēgu maiņas (10-04)",
   "T-13": "Pēc trāpījumu glabāšanas telefonā (T-13)",
   "12-03": "Pēc privātuma politikas pabeigšanas (12-03)",
