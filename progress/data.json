@@ -4,24 +4,24 @@
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
   "publicUrl": "https://dryray.cadet-latvia.workers.dev",
-  "test": "0.85.0",
-  "testNote": "licenču serveris (Cloudflare D1), DRYRAY ADMIN, beta testētāju licences; vajag tavus divus Cloudflare Secret; gaida tavu pārbaudi",
+  "test": "0.86.0",
+  "testNote": "Trases ar stacijām un Studio jauninājumi; gaida tavu pārbaudi",
   "testUrl": "https://dryray-tests.cadet-latvia.workers.dev",
   "deploying": []
  },
  "now": [
-  "0.83.0 ir testa vidē un gaida tavu pārbaudi: Studio (AP-160 līdz AP-164) un iepriekšējie 0.82.0 soļi.",
+  "0.86.0 ir testa vidē un gaida tavu pārbaudi: trases un Studio jauninājumi (AP-174 līdz AP-181) un agrāko versiju soļi.",
   "Jāņa konts: Google, Drive, konti un licences."
  ],
  "ask": [
-  "Aprobē testa versiju 0.82.0 testa vidē ar slēdzi „Aprobācija”: 152 pārbaudes soļi. Jaunie ir AP-150 līdz AP-159; atkārto AP-143, AP-145 līdz AP-149",
+  "Aprobē testa versiju 0.86.0 testa vidē ar slēdzi „Aprobācija”. Jaunie soļi ir AP-174 līdz AP-181; lapām ar numuriem 13–48 vajag īstu kameru. Gaida arī 0.82.0–0.85.0 soļi",
   "Fiziskie testi: notiek; vēl jāpārbauda ar global shutter kameru un IR lāzeru (arī projektors).",
   "Kad vari, izveido Google OAuth klientu (04-03); bez tā pieteikšanos un Drive nevar pārbaudīt pa īstam.",
   "Licences (0.85.0): Cloudflare → dryray-api-test pievieno Secret OWNER_EMAIL un LICENCE_PRIVATE_KEY un atsūti publisko atslēgu."
  ],
  "next": [
   "Tava praktiskā aprobācija vienotajā testa versijā",
-  "Outland konts: Studio pabeigšana, pēc tam trases",
+  "Outland konts: Studio atlikušie darbi",
   "Jāņa konts: Google pieslēgšanās un Drive, tad licences un īpašnieka panelis",
   "Jāņa konts: darbs bez interneta un pārējie 1.0 darbi"
  ],
@@ -1604,14 +1604,15 @@
      ]
     },
     {
-     "s": "built",
+     "s": "test",
      "t": "Trases ar stacijām, laiks starp tām, «šaut / nešaut» un secība",
      "d": "12-23",
      "id": "06-03",
-     "st": "built",
+     "st": "approval",
      "facts": {
       "built": true,
-      "auto": true
+      "auto": true,
+      "test": true
      },
      "agent": "Claude (Outland konts)",
      "history": [
@@ -1622,9 +1623,14 @@
       [
        "2027-01-01T23:22:41Z",
        "built"
+      ],
+      [
+       "2027-01-02T03:26:22Z",
+       "approval"
       ]
      ],
-     "n": "Uzbūvēts zarā p5tgyi: 2–8 stacijas ar savu uzdevumu un kameru, pārejas laiks, sods par kļūdu, pārrāvums vidū, individuāli un nodarbībā. Pilnais komplekts izturēts (imitācija). Testa vidē nav. Telefonu pievienot bez interneta vēl nevar (03-14)"
+     "n": "Testa vidē: 2–8 stacijas ar savu uzdevumu un kameru, pārejas laiks, sods, pārrāvums vidū, individuāli un nodarbībā. Pārbaudīts tikai ar imitāciju. Telefonu pievienot bez interneta vēl nevar (03-14)",
+     "ver": "0.86.0"
     },
     {
      "s": "test",
@@ -2349,8 +2355,8 @@
        "approval"
       ]
      ],
-     "n": "Testa vidē: Scenārijs atveras sagatavošanā, izmēģināšana bez saglabāšanas (individuāli). Trases ir atsevišķs darbs (06-03). Pārbaudīts tikai ar imitāciju, gaida tavu pārbaudi. Izmēģināšana nodarbībā uzbūvēta zarā u4vne5, testa vidē vēl nav",
-     "ver": "0.83.0"
+     "n": "Testa vidē, arī izmēģināšana bez saglabāšanas nodarbībā. Pārbaudīts tikai ar imitāciju, gaida tavu pārbaudi",
+     "ver": "0.86.0"
     },
     {
      "s": "test",
@@ -2478,13 +2484,15 @@
      ]
     },
     {
-     "s": "built",
+     "s": "test",
      "t": "Uztveršana 5.–48. stūru kodu komplektam",
      "d": "12-28",
      "id": "07-07",
-     "st": "built",
+     "st": "approval",
      "facts": {
-      "built": true
+      "built": true,
+      "auto": true,
+      "test": true
      },
      "agent": "Claude (Outland konts)",
      "history": [
@@ -2495,18 +2503,25 @@
       [
        "2027-01-01T23:46:12Z",
        "built"
+      ],
+      [
+       "2027-01-02T03:26:22Z",
+       "approval"
       ]
      ],
-     "n": "Uzbūvēts zarā u4vne5: kamera atpazīst visus 48 numurus, vienam cilvēkam reizē līdz 12. Testa vidē vēl nav. Jāpārbauda ar īstu kameru un izdrukātu lapu"
+     "n": "Testa vidē: atpazīst lapas 1–48, vienam cilvēkam līdz 12 mērķiem. Ar īstu kameru 13–48 nav pārbaudīts",
+     "ver": "0.86.0"
     },
     {
-     "s": "built",
+     "s": "test",
      "t": "Punkti pēc mērķa zonām",
      "d": "12-28",
      "id": "07-08",
-     "st": "built",
+     "st": "approval",
      "facts": {
-      "built": true
+      "built": true,
+      "auto": true,
+      "test": true
      },
      "agent": "Claude (Outland konts)",
      "history": [
@@ -2517,9 +2532,14 @@
       [
        "2027-01-01T23:46:12Z",
        "built"
+      ],
+      [
+       "2027-01-02T03:26:22Z",
+       "approval"
       ]
      ],
-     "n": "Uzbūvēts zarā u4vne5: brīvajā treniņā zonu lapai rāda punktus pēc zonām. Testa vidē vēl nav"
+     "n": "Testa vidē: arī brīvajā treniņā punkti pa zonām. Pārbaudīts tikai ar imitāciju",
+     "ver": "0.86.0"
     },
     {
      "id": "07-09",
@@ -4259,6 +4279,10 @@
  "log": [
   [
    "2027-01-02",
+   "0.86.0 ir testa vidē: trases ar stacijām, izmēģināšana nodarbībā, zonu punkti brīvajā treniņā, mērķu kodi 13–48; pārbaudīts ar imitāciju un tiešsaistē"
+  ],
+  [
+   "2027-01-02",
    "0.85.0 testa vidē: licences (D1), DRYRAY ADMIN, beta testētāji. Beta anketas uzbūvētas zarā, nav testa vidē."
   ],
   [
@@ -4610,9 +4634,7 @@
   "Atlikts: Cenas, licences veids, juridiskā persona un rekvizīti",
   "Vai pamatkursa astoņu nodarbību teksti der?"
  ],
- "queue": [
-  "0.86.0 Trases ar stacijām un Studio jauninājumi: gaida pārbaudes"
- ],
+ "queue": [],
  "deploy": [
   {
    "id": "D1",
@@ -4862,12 +4884,13 @@
    "agent": "Claude (Outland konts)",
    "branch": "claude/project-thread-p5tgyi",
    "pr": "https://github.com/cadet-tools/DrayRay/pull/34",
-   "checks": "Lokāli 198 no 198 grupām, 3681 pārbaude (imitācija), ar 0.85.0 iekšā; GitHub palaiž pilno komplektu",
+   "checks": "Pilnais komplekts GitHub: 198 no 198 grupām, 3681 pārbaude (imitācija); dzīvajā adresē pārbaudīta",
    "order": 11,
    "depends": "0.85.0 (Jāņa konts: licences un ADMIN)",
    "why": "Tavs vārds 02.01. 02:37: „Atļauju pēc sekmīgām pārbaudēm izvietot pabeigtos darbus vienotajā testa vidē”; 0.85.0 atstāta Jāņa kontam",
-   "state": "checks",
-   "changed": "2027-01-02T03:30:15Z"
+   "state": "ready",
+   "changed": "2027-01-02T04:11:49Z",
+   "done": true
   },
   {
    "id": "D17",
@@ -4925,13 +4948,13 @@
    "phase": "06",
    "agent": "Claude (Outland konts)",
    "branch": "claude/project-thread-p5tgyi",
-   "pr": "",
+   "pr": "https://github.com/cadet-tools/DrayRay/pull/34",
    "ver": "0.86.0",
    "started": "2027-01-01T22:32:00Z",
-   "last": "2027-01-02T03:30:15Z",
-   "status": "built",
-   "blockers": "0.86.0 iet uz testa vidi pēc 0.85.0 izvietošanas (izdevusies 03:26Z). Jāņa kontam: līdz D16 ir done, r9jpnf raksti tikai ar [skip ci]",
-   "resume": "docs/HANDOFF.md zarā claude/project-thread-p5tgyi: apvienots ar u4vne5, atliek ieliet 0.85.0, pilnais komplekts un push uz r9jpnf",
+   "last": "2027-01-02T04:11:49Z",
+   "status": "approval",
+   "blockers": "Gaida tavu pārbaudi (AP-174 līdz AP-181); savienojums bez interneta gaida 03-14",
+   "resume": "docs/uzdevumi/06_trases.md zarā r9jpnf",
    "items": [
     "06-03"
    ]
@@ -5022,12 +5045,12 @@
    "agent": "Claude (Outland konts)",
    "branch": "claude/project-thread-u4vne5",
    "pr": "https://github.com/cadet-tools/DrayRay/pull/34",
-   "ver": "0.83.0",
+   "ver": "0.86.0",
    "started": "2027-01-01T19:57:00Z",
-   "last": "2027-01-01T23:46:12Z",
+   "last": "2027-01-02T04:11:49Z",
    "status": "approval",
-   "blockers": "Gaida tavu pārbaudi (AP-160 līdz AP-164)",
-   "resume": "docs/uzdevumi/07_studio.md zarā claude/project-thread-u4vne5: izmēģināšana nodarbībā, zonu punkti, kodi 13.–48.; testa vidē vēl nav",
+   "blockers": "Gaida tavu pārbaudi (0.83.0 un 0.86.0 soļi)",
+   "resume": "docs/uzdevumi/07_studio.md zarā r9jpnf, saraksts „Nav”",
    "items": [
     "07-01",
     "07-07",
@@ -5982,6 +6005,107 @@
   }
  ],
  "approvals": [
+  {
+   "id": "A22",
+   "ver": "0.86.0",
+   "deployed": "2027-01-02T04:11:49Z",
+   "items": [
+    "06-03",
+    "07-01",
+    "07-07",
+    "07-08"
+   ],
+   "fixes": "Trases ar stacijām; izmēģināšana bez saglabāšanas nodarbībā; zonu punkti brīvajā treniņā; mērķu kodi 13–48. Viss no 0.85.0 paliek",
+   "retests": "AP-128, AP-158, AP-161 un AP-164, jo šīs sadaļas ir mainītas. Agrāko versiju soļi un rezultāti paliek.",
+   "how": "Atver testa vidi, pārlādē, pārliecinies par versiju 0.86.0. Automātiski pārbaudīts tikai ar imitāciju.",
+   "decision": "",
+   "bugs": [],
+   "links": [
+    [
+     "Testa vide",
+     "https://dryray-tests.cadet-latvia.workers.dev"
+    ],
+    [
+     "PR 34",
+     "https://github.com/cadet-tools/DrayRay/pull/34"
+    ]
+   ],
+   "checks": [
+    {
+     "id": "AP-174",
+     "t": "Trases izveide Studio",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-175",
+     "t": "Trase ar trim stacijām",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-176",
+     "t": "Trases kļūdas un sods",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-177",
+     "t": "Kamera pazūd trases vidū",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-178",
+     "t": "Trase vadītāja nodarbībā",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-179",
+     "t": "Izmēģināšana bez saglabāšanas nodarbībā",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-180",
+     "t": "Punkti pa zonām brīvajā treniņā",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-181",
+     "t": "Lapas ar numuriem 13–48",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-128",
+     "t": "Studio scenāriju bibliotēka",
+     "result": "none",
+     "note": "Atkārtot: sadaļa mainīta 0.86.0"
+    },
+    {
+     "id": "AP-158",
+     "t": "Jaukts vingrinājums Studio",
+     "result": "none",
+     "note": "Atkārtot: sadaļa mainīta 0.86.0"
+    },
+    {
+     "id": "AP-161",
+     "t": "Scenārijs individuāli un izmēģināšana bez saglabāšanas",
+     "result": "none",
+     "note": "Atkārtot: sadaļa mainīta 0.86.0"
+    },
+    {
+     "id": "AP-164",
+     "t": "Jauktais vingrinājums nodarbībā",
+     "result": "none",
+     "note": "Atkārtot: sadaļa mainīta 0.86.0"
+    }
+   ],
+   "table": ""
+  },
   {
    "id": "A21",
    "ver": "0.85.0",
@@ -9167,6 +9291,27 @@
  ],
  "releases": [
   {
+   "v": "0.86.0",
+   "date": "2027-01-02",
+   "summary": "Trases ar stacijām; izmēģināšana nodarbībā; zonu punkti brīvajā treniņā; mērķu kodi 13–48",
+   "agent": "Claude (Outland konts)",
+   "commit": "a27090c",
+   "pr": "https://github.com/cadet-tools/DrayRay/pull/34",
+   "checks": "Pilnais komplekts GitHub: 198 no 198 grupām, 3681 pārbaude (imitācija); dzīvajā adresē pārbaudīta",
+   "env": "Testa vidē",
+   "approbation": "Nav pārbaudīts",
+   "published": false,
+   "table": "",
+   "tests": [
+    {
+     "type": "Pilnais komplekts GitHub, imitēta kamera",
+     "status": "passed",
+     "date": "2027-01-02T04:11:49Z",
+     "url": "https://github.com/cadet-tools/DrayRay/actions/runs/53242325870"
+    }
+   ]
+  },
+  {
    "v": "0.83.0",
    "date": "2027-01-02",
    "summary": "Studio: scenāriji nodarbībā, loga un kopīgie iestatījumi, profili, jauktie vingrinājumi vadītājam",
@@ -10769,7 +10914,9 @@
   "2027-01-02T01:24:23Z#3da0b2",
   "2027-01-02T01:24:23Z#f4532a",
   "2027-01-02T01:24:23Z#10cf2c",
-  "2027-01-02T03:26:22Z#5ccecc"
+  "2027-01-02T03:26:22Z#5ccecc",
+  "2027-01-02T03:26:22Z#307544",
+  "2027-01-02T03:26:22Z#dce6b9"
  ],
  "notes": [
   {
@@ -17051,23 +17198,184 @@
    "todoEn": "Issue a beta licence, activate it, turn on Beta testers only, then revoke it.",
    "expect": "Testētājs redzams filtrā; pēc atsaukšanas licence neder.",
    "expectEn": "The tester shows in the filter; after revoking the licence no longer works."
+  },
+  {
+   "id": "AP-174",
+   "m": "studio",
+   "at": [
+    "studio"
+   ],
+   "req": [
+    "06-03"
+   ],
+   "need": [
+    "P"
+   ],
+   "t": "Trases izveide Studio",
+   "en": "Building a course in Studio",
+   "todo": "Studio sadaļā „Scenāriji” spied „Jauna trase”. Saliec trīs stacijas, piemēram, precizitāti, ķīlnieku un figūru secību, ieraksti sodu, saglabā un izdrukā mērķus.",
+   "todoEn": "In Studio, under Scenarios, press “New course”. Put together three stations, for example precision, hostage and shape order, set the penalty, save and print the targets.",
+   "expect": "Katrai stacijai ir savs uzdevums un savs mērķa numurs. Saglabātajā trasē redzamas stacijas un sods par kļūdu.",
+   "expectEn": "Each station has its own task and target number. The saved course shows the stations and the penalty per error."
+  },
+  {
+   "id": "AP-175",
+   "m": "vingrinajumi",
+   "at": [
+    "studio"
+   ],
+   "req": [
+    "06-03"
+   ],
+   "need": [
+    "T",
+    "P",
+    "L"
+   ],
+   "t": "Trase ar trim stacijām",
+   "en": "Course with three stations",
+   "todo": "Atver trasi sagatavošanā individuāli. Katrai stacijai izvēlies kameru; vismaz vienai „Pievienot telefonu” un telefonu noliec uz statīva. Spied „Sākt”, izšauj visas stacijas un laiku reizē mēri ar hronometru.",
+   "todoEn": "Open the course in preparation for individual training. Choose a camera for each station; for at least one use “Add a phone” and put the phone on a tripod. Press “Start”, shoot all stations and time it with a stopwatch.",
+   "expect": "Signāls un teksts pasaka, kad iet uz nākamo staciju. Rezultātā katrai stacijai ir pārejas un šaušanas laiks, un kopējais laiks sakrīt ar hronometru.",
+   "expectEn": "A signal and text tell you when to move on. The result shows moving and shooting time per station, and the total matches the stopwatch."
+  },
+  {
+   "id": "AP-176",
+   "m": "vingrinajumi",
+   "at": [
+    "studio"
+   ],
+   "req": [
+    "06-03"
+   ],
+   "need": [
+    "P",
+    "L"
+   ],
+   "t": "Trases kļūdas un sods",
+   "en": "Course errors and penalty",
+   "todo": "Tajā pašā trasē tīši iešauj citas stacijas mērķī un vienreiz nepareizā figūrā.",
+   "todoEn": "In the same course shoot the target of another station on purpose and hit one wrong shape.",
+   "expect": "Rezultātā pie stacijas redzamas kļūdas, un par katru pieskaitīts sods (parasti 5 s).",
+   "expectEn": "The result shows the errors at the station and adds the penalty for each (usually 5 s)."
+  },
+  {
+   "id": "AP-177",
+   "m": "vingrinajumi",
+   "at": [
+    "studio"
+   ],
+   "req": [
+    "06-03"
+   ],
+   "need": [
+    "P",
+    "L"
+   ],
+   "t": "Kamera pazūd trases vidū",
+   "en": "Camera lost during a course",
+   "todo": "Trases laikā atvieno kameru vai telefonu tajā stacijā, kurā šauj. Atjauno to un spied „Turpināt”.",
+   "todoEn": "During the course disconnect the camera or phone of the station you are shooting at. Restore it and press “Resume”.",
+   "expect": "Trase apstājas un laiks stāv, līdz spied „Turpināt”. Ja pazūd citas stacijas kamera, trase turpinās.",
+   "expectEn": "The course pauses and the clock stops until you press “Resume”. If the camera of another station is lost, the course goes on."
+  },
+  {
+   "id": "AP-178",
+   "m": "nodarbiba",
+   "at": [
+    "studio"
+   ],
+   "req": [
+    "06-03"
+   ],
+   "need": [
+    "P",
+    "L"
+   ],
+   "t": "Trase vadītāja nodarbībā",
+   "en": "Course in a leader lesson",
+   "todo": "Atver trasi sagatavošanā nodarbībai ar diviem dalībniekiem, katram noliec savas lapas un izšauj.",
+   "todoEn": "Open the course in preparation for a lesson with two participants, place the sheets of each one and shoot.",
+   "expect": "Katra dalībnieka stacijas ir viņa logā. Vietas sakārtotas pēc laika ar sodu, un rezultāts ir vēsturē ar vārdu.",
+   "expectEn": "The stations of each participant are in their window. Places follow the time with penalty, and the result is in the history with the name."
+  },
+  {
+   "id": "AP-179",
+   "m": "studio",
+   "at": [
+    "studio"
+   ],
+   "req": [
+    "07-01"
+   ],
+   "need": [
+    "P",
+    "L"
+   ],
+   "t": "Izmēģināšana bez saglabāšanas nodarbībā",
+   "en": "Trying without saving in a lesson",
+   "todo": "Studio atver scenāriju nodarbībai un ieslēdz „Izmēģināt bez saglabāšanas”. Izšauj sēriju un atver vēsturi.",
+   "todoEn": "In Studio open a scenario for a lesson and turn on “Try without saving”. Shoot a series and open the history.",
+   "expect": "Ekrānā redzams, ka tas ir izmēģinājums, un vēsturē sērijas nav.",
+   "expectEn": "The screen says it is a trial, and the series is not in the history."
+  },
+  {
+   "id": "AP-180",
+   "m": "vingrinajumi",
+   "at": [
+    "vingrinajumi"
+   ],
+   "req": [
+    "07-08"
+   ],
+   "need": [
+    "P",
+    "L"
+   ],
+   "t": "Punkti pa zonām brīvajā treniņā",
+   "en": "Zone points in free training",
+   "todo": "Izvēlies brīvo treniņu, noliec silueta lapu ar zonām un izšauj dažādās zonās.",
+   "todoEn": "Choose free training, place the silhouette sheet with zones and shoot different zones.",
+   "expect": "Par katru šāvienu ir tās zonas punkti, arī rezultātā. Gredzenu lapai brīvajā treniņā punktu nav, kā līdz šim.",
+   "expectEn": "Each shot gets the points of its zone, also in the result. The ring sheet has no points in free training, as before."
+  },
+  {
+   "id": "AP-181",
+   "m": "tversana",
+   "at": [
+    "studio",
+    "merki"
+   ],
+   "req": [
+    "07-07"
+   ],
+   "need": [
+    "P",
+    "L"
+   ],
+   "t": "Lapas ar numuriem 13–48",
+   "en": "Sheets with numbers 13–48",
+   "todo": "Izdrukā Studio dažas lapas ar numuriem starp 13 un 48, loga iestatījumos izvēlies tās un izšauj ar īstu kameru.",
+   "todoEn": "In Studio print a few sheets with numbers between 13 and 48, choose them in the window settings and shoot with a real camera.",
+   "expect": "Kamera atrod pareizo numuru, un trāpījumi ir pareizajā vietā. Ar īstu kameru tas vēl nav pārbaudīts.",
+   "expectEn": "The camera finds the right number, and hits are in the right place. This has not been checked with a real camera yet."
   }
  ],
  "branches": [
   {
    "ref": "claude/project-thread-u4vne5",
-   "kind": "active",
+   "kind": "integrated",
    "commit": "330cade",
    "what": "Studio O1–O4 (07. posms)",
-   "n": "0.83.0 ir r9jpnf un testa vidē; pēc tam uzbūvēta izmēģināšana nodarbībā, gaida nākamo testa versiju",
-   "date": "2027-01-01"
+   "n": "Ieliets r9jpnf, testa vidē ar 0.86.0",
+   "date": "2027-01-02"
   },
   {
    "ref": "claude/project-thread-p5tgyi",
-   "kind": "active",
-   "commit": "48f4fc0",
+   "kind": "integrated",
+   "commit": "a27090c",
    "what": "Trases ar stacijām (06-03)",
-   "n": "Uz 0.84.0 pamata; gaida īpašnieka „jā” nākamajai testa versijai, tad ieliet r9jpnf",
+   "n": "Ieliets r9jpnf, testa vidē ar 0.86.0",
    "date": "2027-01-02"
   },
   {
@@ -17654,7 +17962,7 @@
   }
  ],
  "integration": {
-  "status": "Visa gatavā funkcionalitāte ir vienā versijā 0.83.0 (zars r9jpnf, 0b0e2ba), un tā ir testa vidē; pārbaudes ar imitāciju. Jāņa konta zars i44km8 vēl nav ieliets",
+  "status": "Visa gatavā funkcionalitāte ir vienā versijā 0.86.0 (zars r9jpnf, a27090c), un tā ir testa vidē; pārbaudes ar imitāciju",
   "order": [
    "Izdarīts: dokumentācija, aprobācijas režīms un CONTROL iekļauti testa versijā; pilnās pārbaudes izturētas; izvietots testa vidē",
    "Tagad: tava praktiskā aprobācija testa vidē ar slēdzi «Aprobācija»",

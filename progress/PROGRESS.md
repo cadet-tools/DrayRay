@@ -2,13 +2,13 @@
 
 Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2027-01-02T03:26:22Z.
 
-Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.85.0 (licenču serveris (Cloudflare D1), DRYRAY ADMIN, beta testētāju licences; vajag tavus divus Cloudflare Secret; gaida tavu pārbaudi). Izvietošanā: nekas.
+Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.86.0 (Trases ar stacijām un Studio jauninājumi; gaida tavu pārbaudi). Izvietošanā: nekas.
 
 ## Progress pēc prasību skaita
 
 - Uzbūvēts: 125/145 (86%), kods vai darbs ir gatavs
-- Automātiski pārbaudīts: 114/135 (84%), ar imitētu kameru
-- Testa vidē: 100/126 (79%), ir vai ir bijis testa vidē
+- Automātiski pārbaudīts: 116/135 (86%), ar imitētu kameru
+- Testa vidē: 103/126 (82%), ir vai ir bijis testa vidē
 - Praktiski aprobēts: 9/133 (7%), Jānis, ar īstām ierīcēm
 - Publicēts: 32/132 (24%), programma izvietota publiskajā vidē
 
@@ -63,7 +63,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 
 ## Gaida uz testa vidi
 
-- 0.86.0 · Trases ar stacijām un Studio jauninājumi · Gaida pārbaudes · Trases (06-03); izmēģināšana bez saglabāšanas nodarbībā; zonu punkti brīvajā treniņā (07-08); kodi 13.–48. (07-07) · Claude (Outland konts) · zars claude/project-thread-p5tgyi · https://github.com/cadet-tools/DrayRay/pull/34 · pārbaudes: Lokāli 198 no 198 grupām, 3681 pārbaude (imitācija), ar 0.85.0 iekšā; GitHub palaiž pilno komplektu · kārta 11 · atkarīgs no 0.85.0 (Jāņa konts: licences un ADMIN) · Tavs vārds 02.01. 02:37: „Atļauju pēc sekmīgām pārbaudēm izvietot pabeigtos darbus vienotajā testa vidē”; 0.85.0 atstāta Jāņa kontam · mainīts 2027-01-02T03:30:15Z
+Pašlaik nekas.
 
 ## Izvietotie no rindas
 
@@ -82,17 +82,18 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 - 0.82.0 · Labojumi pēc 0.81.0, balss, jauktie vingrinājumi · Robežas līnijas, brīdinājumi, mērķa meklēšana, vairāki mērķi, vadības lapa visos vingrinājumos, 2 vai 1 trāpījums, lapas veida kods; Savi vārdi un sava balss (K-21), jauktie vingrinājumi Studio (07-13), vadības lapas iekrāsojums un punktu izmērs (06-26)
 - 0.83.0 · Studio: scenāriji nodarbībā, iestatījumi, profili, jauktie vadītājam · Scenārija atvēršana sagatavošanā, izmēģināšana bez saglabāšanas, scenārijs rezultātos, loga un kopīgie iestatījumi, iestatījumu profili, jauktie vingrinājumi vadītāja nodarbībā
 - 0.84.0 · Google sinhronizācija, dalībnieku datu parole, darbs bez interneta, 2 izmēģinājumi · Pieteikšanās ar Google un sinhronizācija ar tavu Drive; dalībnieku dati šifrēti ar atsevišķu paroli; lapa atveras bez interneta; ielādes teksts labots
+- 0.86.0 · Trases ar stacijām un Studio jauninājumi · Trases (06-03); izmēģināšana bez saglabāšanas nodarbībā; zonu punkti brīvajā treniņā (07-08); kodi 13.–48. (07-07)
 - 0.85.0 · Licences (Cloudflare D1), DRYRAY ADMIN, beta testētāji · API Worker testa videi, aktivizācijas kodi, lietotāju reģistrs, beta statuss un licence, lietojuma statistika
 
 ## Paralēlie darbi
 
 - W34 · Pārējie 1.0 darbi · Darbs bez interneta, trāpījumi telefonā, uztveršanas kļūdas, nodarbības, publicēšana · posms 11 · Claude (Jāņa konts) · zars  · versija – · sākts  · pēdējā darbība 2027-01-01T19:53:58Z · Plānots · Gaida tavu uzdevumu; uztveršanas izmaiņām vajag tavu „jā” un pārbaudi ar īstu aprīkojumu · jāturpina no: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-r9jpnf/docs/nodosana/PARALELA_IZSTRADE.md 3. sadaļa
-- W33 · Trases ar stacijām · 06-03 pēc Studio pabeigšanas · posms 06 · Claude (Outland konts) · zars claude/project-thread-p5tgyi · versija 0.86.0 · sākts 2027-01-01T22:32:00Z · pēdējā darbība 2027-01-02T03:30:15Z · Uzbūvēts · 0.86.0 iet uz testa vidi pēc 0.85.0 izvietošanas (izdevusies 03:26Z). Jāņa kontam: līdz D16 ir done, r9jpnf raksti tikai ar [skip ci] · jāturpina no: docs/HANDOFF.md zarā claude/project-thread-p5tgyi: apvienots ar u4vne5, atliek ieliet 0.85.0, pilnais komplekts un push uz r9jpnf
+- W33 · Trases ar stacijām · 06-03 pēc Studio pabeigšanas · posms 06 · Claude (Outland konts) · zars claude/project-thread-p5tgyi · https://github.com/cadet-tools/DrayRay/pull/34 · versija 0.86.0 · sākts 2027-01-01T22:32:00Z · pēdējā darbība 2027-01-02T04:11:49Z · Gaida Jāņa aprobāciju · Gaida tavu pārbaudi (AP-174 līdz AP-181); savienojums bez interneta gaida 03-14 · jāturpina no: docs/uzdevumi/06_trases.md zarā r9jpnf
 - W32 · Darba plāns abiem kontiem · Kurš konts ko dara un kādā secībā; atbildes L35–L39 · posms K · Claude (Outland konts) · zars claude/project-thread-r9jpnf · versija – · sākts 2027-01-01 · pēdējā darbība 2027-01-01T19:53:58Z · Uzbūvēts · Gaida tavu apskati · jāturpina no: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-r9jpnf/docs/nodosana/PARALELA_IZSTRADE.md 3. sadaļa
 - W31 · Dokumentācija abiem Claude kontiem · Lai otrs konts var pārņemt un neatkārto izdarīto · posms K · Claude (Outland konts) · zars claude/project-thread-7r5tql · versija – · sākts 2027-01-01 · pēdējā darbība 2027-01-01T19:00:31Z · Uzbūvēts · Gaida tavu apskati · jāturpina no: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-r9jpnf/docs/nodosana/PARALELA_IZSTRADE.md
 - W30 · Licences un īpašnieka panelis · 10. posms · posms 10 · Claude (Jāņa konts) · zars claude/project-thread-i44km8 · versija 0.85.0 · sākts  · pēdējā darbība 2027-01-02T03:26:22Z · Izstrādē · 0.85.0 testa vidē; vajag īpašnieka Secret OWNER_EMAIL un LICENCE_PRIVATE_KEY un publisko atslēgu. Beta anketas uzbūvētas zarā i44km8 (imitēti), testa vidē vajag īpašnieka „jā” · jāturpina no: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-i44km8/docs/BETA_PROGRAMMA.md
 - W29 · Google pieslēgšanās, konti un Drive · 04. posms · posms 04 · Claude (Jāņa konts) · zars claude/project-thread-i44km8 · versija 0.84.0 · sākts 2027-01-01T20:47:14Z · pēdējā darbība 2027-01-02T00:38:31Z · Gaida Jāņa aprobāciju · Testa vidē 0.84.0; gaida tavu pārbaudi ar īstu Google kontu (AP-165–AP-169) · jāturpina no: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-i44km8/docs/HANDOFF.md
-- W28 · DRYRAY Studio pabeigšana · 07. posms un konfigurāciju pārvaldība abos režīmos · posms 07 · Claude (Outland konts) · zars claude/project-thread-u4vne5 · https://github.com/cadet-tools/DrayRay/pull/34 · versija 0.83.0 · sākts 2027-01-01T19:57:00Z · pēdējā darbība 2027-01-01T23:46:12Z · Gaida Jāņa aprobāciju · Gaida tavu pārbaudi (AP-160 līdz AP-164) · jāturpina no: docs/uzdevumi/07_studio.md zarā claude/project-thread-u4vne5: izmēģināšana nodarbībā, zonu punkti, kodi 13.–48.; testa vidē vēl nav
+- W28 · DRYRAY Studio pabeigšana · 07. posms un konfigurāciju pārvaldība abos režīmos · posms 07 · Claude (Outland konts) · zars claude/project-thread-u4vne5 · https://github.com/cadet-tools/DrayRay/pull/34 · versija 0.86.0 · sākts 2027-01-01T19:57:00Z · pēdējā darbība 2027-01-02T04:11:49Z · Gaida Jāņa aprobāciju · Gaida tavu pārbaudi (0.83.0 un 0.86.0 soļi) · jāturpina no: docs/uzdevumi/07_studio.md zarā r9jpnf, saraksts „Nav”
 - W20 · 13 posmu plāna turpināšana · Izstrāde paralēli tavai aprobācijai · posms 09 · Claude · zars claude/project-thread-wquo68 · https://github.com/cadet-tools/DrayRay/pull/34 · versija 0.82.0 · sākts 2026-12-31 · pēdējā darbība 2026-12-31T15:02:32Z · Gaida Jāņa aprobāciju · Gaida tavu pārbaudi · jāturpina no: docs/HANDOFF.md zarā r9jpnf
 - W27 · Jauktie vingrinājumi Studio · Pats saliec vingrinājumu no daļām · posms 07 · Claude · zars claude/project-thread-heaw0a · https://github.com/cadet-tools/DrayRay/pull/34 · versija 0.82.0 · sākts 2026-12-31 · pēdējā darbība 2026-12-31T15:02:32Z · Gaida Jāņa aprobāciju · Gaida tavu pārbaudi; vadītāja nodarbībā vēl nav · jāturpina no: docs/arhivs/HANDOFF_vesture_lidz_0.82.md zarā r9jpnf
 - W26 · Balss apmācība un sava balss · Komandas jebkurā valodā un no attāluma · posms K · Claude · zars claude/project-thread-avn2w8 · https://github.com/cadet-tools/DrayRay/pull/34 · versija 0.82.0 · sākts 2026-12-31 · pēdējā darbība 2026-12-31T15:02:32Z · Gaida Jāņa aprobāciju · Gaida tavu pārbaudi · jāturpina no: docs/arhivs/HANDOFF_vesture_lidz_0.82.md zarā r9jpnf
@@ -123,10 +124,31 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 
 ## Gaida Jāņa pārbaudi
 
-- Aprobē testa versiju 0.82.0 testa vidē ar slēdzi „Aprobācija”: 152 pārbaudes soļi. Jaunie ir AP-150 līdz AP-159; atkārto AP-143, AP-145 līdz AP-149
+- Aprobē testa versiju 0.86.0 testa vidē ar slēdzi „Aprobācija”. Jaunie soļi ir AP-174 līdz AP-181; lapām ar numuriem 13–48 vajag īstu kameru. Gaida arī 0.82.0–0.85.0 soļi
 - Fiziskie testi: notiek; vēl jāpārbauda ar global shutter kameru un IR lāzeru (arī projektors).
 - Kad vari, izveido Google OAuth klientu (04-03); bez tā pieteikšanos un Drive nevar pārbaudīt pa īstam.
 - Licences (0.85.0): Cloudflare → dryray-api-test pievieno Secret OWNER_EMAIL un LICENCE_PRIVATE_KEY un atsūti publisko atslēgu.
+
+## Aprobācija 0.86.0 (izvietota 2027-01-02T04:11:49Z)
+
+- Iekļauts: Trases ar stacijām; izmēģināšana bez saglabāšanas nodarbībā; zonu punkti brīvajā treniņā; mērķu kodi 13–48. Viss no 0.85.0 paliek
+- Atkārtotās pārbaudes: AP-128, AP-158, AP-161 un AP-164, jo šīs sadaļas ir mainītas. Agrāko versiju soļi un rezultāti paliek.
+- Kā pārbaudīt: Atver testa vidi, pārlādē, pārliecinies par versiju 0.86.0. Automātiski pārbaudīts tikai ar imitāciju.
+- Jāņa gala apstiprinājums: nav
+- Aprobācijas tabula: nav
+- Trases izveide Studio · Nav pārbaudīts
+- Trase ar trim stacijām · Nav pārbaudīts
+- Trases kļūdas un sods · Nav pārbaudīts
+- Kamera pazūd trases vidū · Nav pārbaudīts
+- Trase vadītāja nodarbībā · Nav pārbaudīts
+- Izmēģināšana bez saglabāšanas nodarbībā · Nav pārbaudīts
+- Punkti pa zonām brīvajā treniņā · Nav pārbaudīts
+- Lapas ar numuriem 13–48 · Nav pārbaudīts
+- Studio scenāriju bibliotēka · Nav pārbaudīts · Atkārtot: sadaļa mainīta 0.86.0
+- Jaukts vingrinājums Studio · Nav pārbaudīts · Atkārtot: sadaļa mainīta 0.86.0
+- Scenārijs individuāli un izmēģināšana bez saglabāšanas · Nav pārbaudīts · Atkārtot: sadaļa mainīta 0.86.0
+- Jauktais vingrinājums nodarbībā · Nav pārbaudīts · Atkārtot: sadaļa mainīta 0.86.0
+- Prasības: 06-03, 07-01, 07-07, 07-08
 
 ## Aprobācija 0.85.0 (izvietota 2027-01-02T03:26:22Z)
 
@@ -839,13 +861,13 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 
 ## Tagad notiek
 
-- 0.83.0 ir testa vidē un gaida tavu pārbaudi: Studio (AP-160 līdz AP-164) un iepriekšējie 0.82.0 soļi.
+- 0.86.0 ir testa vidē un gaida tavu pārbaudi: trases un Studio jauninājumi (AP-174 līdz AP-181) un agrāko versiju soļi.
 - Jāņa konts: Google, Drive, konti un licences.
 
 ## Nākamais
 
 - Tava praktiskā aprobācija vienotajā testa versijā
-- Outland konts: Studio pabeigšana, pēc tam trases
+- Outland konts: Studio atlikušie darbi
 - Jāņa konts: Google pieslēgšanās un Drive, tad licences un īpašnieka panelis
 - Jāņa konts: darbs bez interneta un pārējie 1.0 darbi
 
@@ -942,7 +964,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 
 - 06-01 [Gaida Jāņa aprobāciju] Vairākas kameras: plāns apstiprināts un uzbūvēts · Claude · 0.64.0 · 12-28 · 0.56.0–0.64.0, testa vidē · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
 - 06-02 [Izstrādē] Vairākas kameras individuālajā un vadītāja režīmā, vingrinājumi pa kamerām · Claude · 12-28 · Uzbūvēts pa daļām un ir testa vidē: 06-01, 06-04, 06-14, 05-06. Atliek pārbaude ar īstām kamerām; trases ir 06-03 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
-- 06-03 [Uzbūvēts] Trases ar stacijām, laiks starp tām, «šaut / nešaut» un secība · Claude (Outland konts) · 12-23 · Uzbūvēts zarā p5tgyi: 2–8 stacijas ar savu uzdevumu un kameru, pārejas laiks, sods par kļūdu, pārrāvums vidū, individuāli un nodarbībā. Pilnais komplekts izturēts (imitācija). Testa vidē nav. Telefonu pievienot bez interneta vēl nevar (03-14) · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- 06-03 [Gaida Jāņa aprobāciju] Trases ar stacijām, laiks starp tām, «šaut / nešaut» un secība · Claude (Outland konts) · 0.86.0 · 12-23 · Testa vidē: 2–8 stacijas ar savu uzdevumu un kameru, pārejas laiks, sods, pārrāvums vidū, individuāli un nodarbībā. Pārbaudīts tikai ar imitāciju. Telefonu pievienot bez interneta vēl nevar (03-14) · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
 - 06-04 [Gaida Jāņa aprobāciju] Vairākām kamerām der gan telefoni, gan USB kameras · Claude · 0.64.0 · 12-28 · USB kameras un telefoni, testa vidē; ar īstu aprīkojumu vēl jāpārbauda · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
 - 06-05 [Plānots] IP kameras (ieplānot, vēlāk) · Claude · 12-28 · Pēc 1.0 (L18, 30.12.) · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - 06-06 [Gaida Jāņa aprobāciju] Līdz 12 mērķiem katrai personai, ar atšķirīgiem stūru kodiem · Claude · 0.62.0 · 12-28 · Testa vidē 0.61.0; pārbaudīts tikai ar imitāciju · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
@@ -971,14 +993,14 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 
 ## 07 · DRYRAY Studio
 
-- 07-01 [Gaida Jāņa aprobāciju] Veidot, izmēģināt, saglabāt, eksportēt un importēt savus uzdevumus · Claude (Outland konts) · 0.83.0 · 12-23 · Testa vidē: Scenārijs atveras sagatavošanā, izmēģināšana bez saglabāšanas (individuāli). Trases ir atsevišķs darbs (06-03). Pārbaudīts tikai ar imitāciju, gaida tavu pārbaudi. Izmēģināšana nodarbībā uzbūvēta zarā u4vne5, testa vidē vēl nav · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
+- 07-01 [Gaida Jāņa aprobāciju] Veidot, izmēģināt, saglabāt, eksportēt un importēt savus uzdevumus · Claude (Outland konts) · 0.86.0 · 12-23 · Testa vidē, arī izmēģināšana bez saglabāšanas nodarbībā. Pārbaudīts tikai ar imitāciju, gaida tavu pārbaudi · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
 - 07-02 [Gaida Jāņa aprobāciju] Studio sāk būvēt jau tagad, paralēli pārējam · Claude · 0.60.0 · 12-28 · Testa vidē 0.61.0; pārbaudīts tikai ar imitāciju, uz papīra nē · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
 - 07-03 [Gaida Jāņa aprobāciju] Pirmais Studio rīks: izvēlies mērķi un skaitu, sagatavo drukāšanai ar dažādiem stūru kodiem (nevis vienkārši «drukāt visu») · Claude · 0.60.0 · 12-28 · Testa vidē 0.61.0; pārbaudīts tikai ar imitāciju, uz papīra nē · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
 - 07-04 [Gaida Jāņa aprobāciju] Studio ir sava ieeja rīkā · Claude · 0.60.0 · 12-28 · Testa vidē 0.61.0; pārbaudīts tikai ar imitāciju, uz papīra nē · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
 - 07-05 [Gaida Jāņa aprobāciju] Poga «drukāt visu bibliotēku» · Claude · 0.60.0 · 12-28 · Testa vidē 0.61.0; pārbaudīts tikai ar imitāciju, uz papīra nē · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
 - 07-06 [Gaida Jāņa aprobāciju] Drukājot visu komplektu, var izvēlēties, cik mērķus ar atšķirīgiem kodiem drukāt (ne obligāti 12 no katra) · Claude · 0.60.0 · 12-28 · Testa vidē 0.61.0; pārbaudīts tikai ar imitāciju, uz papīra nē · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
-- 07-07 [Uzbūvēts] Uztveršana 5.–48. stūru kodu komplektam · Claude (Outland konts) · 12-28 · Uzbūvēts zarā u4vne5: kamera atpazīst visus 48 numurus, vienam cilvēkam reizē līdz 12. Testa vidē vēl nav. Jāpārbauda ar īstu kameru un izdrukātu lapu · Uzbūvēts: jā; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
-- 07-08 [Uzbūvēts] Punkti pēc mērķa zonām · Claude (Outland konts) · 12-28 · Uzbūvēts zarā u4vne5: brīvajā treniņā zonu lapai rāda punktus pēc zonām. Testa vidē vēl nav · Uzbūvēts: jā; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- 07-07 [Gaida Jāņa aprobāciju] Uztveršana 5.–48. stūru kodu komplektam · Claude (Outland konts) · 0.86.0 · 12-28 · Testa vidē: atpazīst lapas 1–48, vienam cilvēkam līdz 12 mērķiem. Ar īstu kameru 13–48 nav pārbaudīts · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
+- 07-08 [Gaida Jāņa aprobāciju] Punkti pēc mērķa zonām · Claude (Outland konts) · 0.86.0 · 12-28 · Testa vidē: arī brīvajā treniņā punkti pa zonām. Pārbaudīts tikai ar imitāciju · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
 - 07-09 [Gaida Jāņa aprobāciju] Studio no loga atver tā loga iestatīšanu, no augšējā paneļa kopējo; vizualizācijas un skaidrojumi · Claude (Outland konts) · 0.83.0 · 2026-12-29 · Testa vidē: No loga tikai šī loga iestatījumi, citur kopīgie. Pārbaudīts tikai ar imitāciju, gaida tavu pārbaudi · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
 - 07-10 [Gaida Jāņa aprobāciju] Ceļvedis lietotājam, līdzīgs RouteMaster. Apstiprināts: divos soļos pēc lielo izmaiņu apvienošanas; vispirms sākuma ekrāns un «Pirmā iepazīšanās», pēc tavas pārbaudes pārējais. Ikona izvēlnē, sadaļas ceļvedis no sadaļas, kopējais progress, ritināšana telefonā, jaunumu atzīme · Claude · 0.74.0 · 2026-12-29 · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
 - 07-11 [Gaida Jāņa aprobāciju] Studio ST01–ST16, 1. solis: scenāriju bibliotēka, priekšskatījums, imports un eksports (zars claude/project-thread-pm6k14, docs/uzdevumi/07_studio.md) · Claude · 0.71.0 · 2026-12-29 · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
@@ -1085,6 +1107,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 
 ## Versiju vēsture
 
+- 0.86.0 · 2027-01-02 · Trases ar stacijām; izmēģināšana nodarbībā; zonu punkti brīvajā treniņā; mērķu kodi 13–48 · Claude (Outland konts) · commit a27090c · https://github.com/cadet-tools/DrayRay/pull/34 · pārbaudes: Pilnais komplekts GitHub: 198 no 198 grupām, 3681 pārbaude (imitācija); dzīvajā adresē pārbaudīta · Testa vidē · aprobācija: Nav pārbaudīts · nav publicēta
 - 0.83.0 · 2027-01-02 · Studio: scenāriji nodarbībā, loga un kopīgie iestatījumi, profili, jauktie vingrinājumi vadītājam · Claude (Outland konts) · commit 0b0e2ba · https://github.com/cadet-tools/DrayRay/pull/34 · pārbaudes: Pilnais komplekts GitHub: 188 no 188 grupām, 3501 pārbaude (imitācija); dzīvajā adresē pārbaudīta · Testa vidē · aprobācija: Nav pārbaudīts · nav publicēta
 - 0.82.0 · 2026-12-31 · Labojumi pēc 0.81.0 pārbaudes, balss apmācība, jauktie vingrinājumi Studio, vadības lapas zīmējums · Claude · commit 23d1d23 · https://github.com/cadet-tools/DrayRay/pull/34 · pārbaudes: Pilnais komplekts lokāli: 181 no 181 grupām, 3402 pārbaudes (imitācija); pēc tam viltus trāpījuma labojums, atkārtotas tikai skartās grupas; dzīvajā adresē pārbaudīta · Testa vidē · aprobācija: Nav pārbaudīts · nav publicēta
 - 0.81.1 · 2026-12-31 · Labojumi pēc 0.81.0 pārbaudes ar īstu kameru · Claude · commit d1271b2 · https://github.com/cadet-tools/DrayRay/pull/34 · pārbaudes: GitHub 177 no 178 grupām; atrastā kļūda (viltus trāpījums, pagriežot kameru) salabota 0.82.0. Atsevišķi nav izvietota · Testa vidē (kopā ar 0.82.0) · aprobācija: Nav pārbaudīts · nav publicēta
@@ -1201,7 +1224,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 
 ## Integrācija: nākamā vienotā testa versija
 
-- Statuss: Visa gatavā funkcionalitāte ir vienā versijā 0.83.0 (zars r9jpnf, 0b0e2ba), un tā ir testa vidē; pārbaudes ar imitāciju. Jāņa konta zars i44km8 vēl nav ieliets
+- Statuss: Visa gatavā funkcionalitāte ir vienā versijā 0.86.0 (zars r9jpnf, a27090c), un tā ir testa vidē; pārbaudes ar imitāciju
 - Secība 1: Izdarīts: dokumentācija, aprobācijas režīms un CONTROL iekļauti testa versijā; pilnās pārbaudes izturētas; izvietots testa vidē
 - Secība 2: Tagad: tava praktiskā aprobācija testa vidē ar slēdzi «Aprobācija»
 - Secība 3: Katru jaunu darbu sāk no r9jpnf jaunākā stāvokļa un pabeigtu tajā atgriež (tavs vārds 31.12.)
@@ -1218,8 +1241,6 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 
 ## Zari: Aktīvie izstrādes zari
 
-- claude/project-thread-u4vne5 · 330cade · 2027-01-01 · Studio O1–O4 (07. posms) · 0.83.0 ir r9jpnf un testa vidē; pēc tam uzbūvēta izmēģināšana nodarbībā, gaida nākamo testa versiju
-- claude/project-thread-p5tgyi · 48f4fc0 · 2027-01-02 · Trases ar stacijām (06-03) · Uz 0.84.0 pamata; gaida īpašnieka „jā” nākamajai testa versijai, tad ieliet r9jpnf
 - claude/project-thread-v2vjrk · ecc024b · 2027-01-01 · DRYRAY CONTROL kods un data.json · vienīgā CONTROL vieta; izvieto atsevišķi no programmas
 - main · bb6330f · 2026-12-30 · Publiskā programma 0.49.3 un sākumpunkts · push publicē (izņemot [skip ci]); divi jaunākie commit ir tikai dokumenti
 - claude/project-thread-r9jpnf · 0b0e2ba · 2027-01-02 · Vienotā testa versija 0.83.0: jaunākais kods un spēkā esošie dokumenti · PR 34 atvērts (melnraksts) · visa gatavā funkcionalitāte vienuviet (konsolidācija 31.12.); pēc 0b0e2ba tikai dokumenti; jaunu darbu sāk no šejienes un atgriež šeit; push pārraksta testa vidi
@@ -1234,6 +1255,8 @@ Pašlaik nekas.
 
 ## Zari: Jau integrētie
 
+- claude/project-thread-u4vne5 · 330cade · 2027-01-02 · Studio O1–O4 (07. posms) · Ieliets r9jpnf, testa vidē ar 0.86.0
+- claude/project-thread-p5tgyi · a27090c · 2027-01-02 · Trases ar stacijām (06-03) · Ieliets r9jpnf, testa vidē ar 0.86.0
 - claude/project-thread-zsey8e · 0d23329 · 2026-12-31 · Kameras un mērķa brīdinājumu kartītes · kods iekļauts r9jpnf; ārpusē tikai viena nodošanas piezīme
 - claude/project-thread-tdnnrq · 5b441fa · 2026-12-31 · Pazudis mērķis un mērķa maiņa (06-27) · iekļauts r9jpnf
 - claude/project-thread-phb69s · fdfb006 · 2026-12-31 · Katram vingrinājumam savs mērķis (B-12), lapas veida kods (06-28) · iekļauts r9jpnf
@@ -1316,6 +1339,7 @@ Pašlaik nekas.
 
 ## Kas noticis
 
+- 2027-01-02: 0.86.0 ir testa vidē: trases ar stacijām, izmēģināšana nodarbībā, zonu punkti brīvajā treniņā, mērķu kodi 13–48; pārbaudīts ar imitāciju un tiešsaistē
 - 2027-01-02: 0.85.0 testa vidē: licences (D1), DRYRAY ADMIN, beta testētāji. Beta anketas uzbūvētas zarā, nav testa vidē.
 - 2027-01-02: Atļauta nākamā testa versija 0.86.0 (trases un Studio jauninājumi); liek pēc Jāņa konta 0.85.0
 - 2027-01-02: Trases ar stacijām uzbūvētas zarā p5tgyi, pilnais komplekts izturēts (imitācija); testa vide nav mainīta
