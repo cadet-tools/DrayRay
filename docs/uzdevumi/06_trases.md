@@ -33,6 +33,8 @@ Trīs staciju trase (imitētas ierīces) strādā tiešsaistē, bez interneta un
 
 **Kods:** `app/src/drills/trase.js` (aprēķins), `traseView.js` (ekrāni un ieraksts), `stationPicks.js` (kameru izvēle), `run.js` (pauze `hold`), `app/src/studio/mix.js`. Dati: [kopīgie dati](../nodosana/PARALELA_IZSTRADE.md#6-kopīgie-dati). `shooter.js` mainīts tikai loga virsraksts un gaidīšanas teksts; uztveršana nav aiztikta.
 
+**Pilnais komplekts** uz `93f7ca9` (0.84.0 un trases): 194 no 194 grupām, 3604 pārbaudes, imitācija (02.01.2027.).
+
 **Testi:** `tests/audits/trase.cjs` (`redaktors`, `stacijas`, `parravums`, `vaditajs`) un aprēķins `drilli-logika.mjs`.
 
 **Aprobācijas soļi** (CONTROL ieraksta, kad versija ir testa vidē):
