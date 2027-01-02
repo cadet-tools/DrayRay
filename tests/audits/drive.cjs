@@ -54,7 +54,8 @@ const gsi = `
 async function device(browser, who, viewport = { width: 1366, height: 768 }) {
   const c = await L.ctx(browser, viewport);
   await c.route('https://accounts.google.com/gsi/client', (r) => r.fulfill({ contentType: 'text/javascript', body: gsi }));
-  await c.route('https://www.googleapis.com/**', serveDrive);
+  // Pārtvertie pieprasījumi setOffline neievēro: bez interneta tos pārtrauc pašu.
+  await c.route('https://www.googleapis.com/**', (r) => (c.down ? r.abort('internetdisconnected') : serveDrive(r)));
   const p = await c.newPage();
   p.errors = [];
   p.on('pageerror', (e) => p.errors.push(e.message));
@@ -160,10 +161,12 @@ async function lessons() {
   await go(p, 'konts'); await sync(p); await sync(q);
   ok('dzēstais pazūd arī otrā ierīcē un neatgriežas', (await totals(q)) === '' && (await totals(p)) === '', [await totals(p), await totals(q)]);
 
+  two.c.down = true;
   await q.context().setOffline(true);
   await add(q, 3);
   await q.click('#driveNow'); await state(q, 'offline');
   ok('bez interneta sērija paliek ierīcē un stāvoklis to pasaka', (await totals(q)) === '3');
+  two.c.down = false;
   await q.context().setOffline(false);
   await state(q, 'ok');
   ok('atjaunojoties internetam sinhronizē pati', remoteText('a').includes('"total":3'));
