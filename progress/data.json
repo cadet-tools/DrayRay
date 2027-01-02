@@ -1,11 +1,11 @@
 {
- "updated": "2027-01-02T11:38:30Z",
+ "updated": "2027-01-02T12:20:45Z",
  "versions": {
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
   "publicUrl": "https://dryray.cadet-latvia.workers.dev",
-  "test": "0.88.0",
-  "testNote": "konts, licences un DRYRAY ADMIN, licences kontrole ieslēgta; gaida tavu pārbaudi ar īstu Google kontu",
+  "test": "0.89.0",
+  "testNote": "viena pilna licence, izmēģinājumi regulējami ADMIN, testa servera dati dzēsti; gaida tavu pārbaudi ar īstu Google kontu",
   "testUrl": "https://dryray-tests.cadet-latvia.workers.dev",
   "deploying": []
  },
@@ -16,7 +16,7 @@
  "ask": [
   "Aprobē testa versiju 0.86.0 testa vidē ar slēdzi „Aprobācija”. Jaunie soļi ir AP-174 līdz AP-181; lapām ar numuriem 13–48 vajag īstu kameru. Gaida arī 0.82.0–0.85.0 soļi",
   "Fiziskie testi: notiek; vēl jāpārbauda ar global shutter kameru un IR lāzeru (arī projektors).",
-  "Aprobē 0.88.0 ar īstu Google kontu: konts, licences un ADMIN (AP-187–AP-193; arī AP-170–173, AP-182–186)."
+  "Aprobē 0.89.0 ar īstu Google kontu: konts, licences, izmēģinājumi un ADMIN (AP-194–AP-198; arī AP-187–193)."
  ],
  "next": [
   "Tava praktiskā aprobācija vienotajā testa versijā",
@@ -3066,14 +3066,15 @@
      "id": "10-10",
      "t": "Viena pilna licence; piešķiršana arī pēc e-pasta pirms reģistrācijas; fiksēts, no aktivizācijas skaitīts un beztermiņa termiņš; brīdinājumi 30, 7 un 1 dienu iepriekš; pēctermiņa nav",
      "d": "2027-01-02",
-     "st": "built",
+     "st": "approval",
      "facts": {
       "built": true,
-      "auto": true
+      "auto": true,
+      "test": true
      },
      "na": [],
      "agent": "Claude (Jāņa konts)",
-     "n": "Uzbūvēts zarā i44km8 (migrācija 0004), pārbaudīts tikai imitēti; nav testa vidē · Standarts S08, S09, S10, S14",
+     "n": "0.89.0 testa vidē; pārbaudīts tikai imitēti · Standarts S08, S09, S10, S14",
      "history": [
       [
        "2027-01-02T10:30:33Z",
@@ -3082,26 +3083,40 @@
       [
        "2027-01-02T11:13:51Z",
        "built"
+      ],
+      [
+       "2027-01-02T12:20:45Z",
+       "approval"
       ]
      ],
-     "s": "built"
+     "s": "test",
+     "ver": "0.89.0"
     },
     {
      "id": "10-11",
      "t": "Izmēģinājumu skaits un termiņš regulējams ADMIN, papildu izmēģinājumi lietotājam",
      "d": "2027-01-02",
-     "st": "planned",
-     "facts": {},
+     "st": "approval",
+     "facts": {
+      "built": true,
+      "auto": true,
+      "test": true
+     },
      "na": [],
      "agent": "Claude (Jāņa konts)",
-     "n": "Audits: docs/uzdevumi/10_licences.md (zars i44km8) · Standarts S11",
+     "n": "0.89.0 testa vidē; pārbaudīts tikai imitēti · Standarts S11",
      "history": [
       [
        "2027-01-02T10:30:33Z",
        "planned"
+      ],
+      [
+       "2027-01-02T12:20:45Z",
+       "approval"
       ]
      ],
-     "s": "todo"
+     "s": "test",
+     "ver": "0.89.0"
     },
     {
      "id": "10-12",
@@ -4826,15 +4841,17 @@
   [
    "2027-01-02",
    "L48: pārejas perioda nav; testa servera dati tiks dzēsti ar 0.89.0."
+  ],
+  [
+   "2027-01-02",
+   "0.89.0 testa vidē: viena pilna licence, izmēģinājumi ADMIN, testa dati dzēsti."
   ]
  ],
  "decide": [
   "Atlikts: Cenas, licences veids, juridiskā persona un rekvizīti",
   "Vai pamatkursa astoņu nodarbību teksti der?"
  ],
- "queue": [
-  "0.89.0 Viena pilna licence un regulējami izmēģinājumi: gaida pārbaudes"
- ],
+ "queue": [],
  "deploy": [
   {
    "id": "D1",
@@ -5148,13 +5165,13 @@
    "agent": "Claude (Jāņa konts)",
    "branch": "claude/project-thread-i44km8",
    "pr": "https://github.com/cadet-tools/DrayRay/pull/34",
-   "checks": "Saistītās pārbaudes izturētas (imitācija); gaida GitHub pilno komplektu",
+   "checks": "GitHub pilnais komplekts izturēts; testa vides un API dzīvā pārbaude izturēta, migrācijas 0004 un 0005 izpildītas, būve 357dfe0 (imitācija, ne īsts Google)",
    "order": 13,
    "depends": "0.87.0",
-   "why": "Jānis atļāva 02.01.",
-   "state": "checks",
-   "changed": "2027-01-02T11:38:30Z",
-   "done": false
+   "why": "Jānis atļāva 02.01.; izvietots",
+   "state": "ready",
+   "changed": "2027-01-02T12:20:45Z",
+   "done": true
   }
  ],
  "work": [
@@ -6291,9 +6308,72 @@
    "later": false,
    "answer": "Saglabāts docs/CADET-ACCOUNTS-LICENSING-STANDARD.md (SHA-256 7ba8a9d96c34b3179a3e9d1949fc0304cbb054a58171eceb5b695a327f0fad26)",
    "date": "2027-01-02"
+  },
+  {
+   "id": "L50",
+   "q": "Kā neļaut atkārtot izmēģinājumus ar jauniem kontiem un jaukt vēsturi starp kontiem?",
+   "why": "Jānis 02.01.",
+   "prio": "augsta",
+   "impact": "10. posms",
+   "blocking": false,
+   "later": false,
+   "answer": "Rezultāti piesaistīti konta ID un citam kontam neredzami; Drive kopija un eksports tikai tajā pašā kontā; bez licences vēsturi neglabā; pārlūkā ierīces atzīme, izmēģinājumus skaita arī ierīcei. Uzbūve zarā i44km8, vēl nav testa vidē",
+   "date": "2027-01-02"
   }
  ],
  "approvals": [
+  {
+   "id": "A25",
+   "ver": "0.89.0",
+   "deployed": "2027-01-02T12:20:45Z",
+   "items": [
+    "10-10",
+    "10-11"
+   ],
+   "fixes": "Viena pilna licence (atsevišķu individuālās un vadītāja licences vairs nav), trīs termiņa veidi, piešķiršana pēc e-pasta, brīdinājums par beigām, izmēģinājumi regulējami ADMIN, testa servera vecie dati dzēsti",
+   "retests": "AP-187 līdz AP-193 (0.88.0), AP-170 līdz AP-173 un AP-182 līdz AP-186 pārbauda šajā versijā",
+   "how": "Vajag īpašnieka Google kontu un vēl vienu vai divus citus. Ja gribi sākt pilnīgi tīri: Profils un konts, vispirms „Izdzēst kopiju Google Drive”, tad „Izdzēst datus šajā pārlūkā”.",
+   "decision": "",
+   "bugs": [],
+   "links": [
+    [
+     "Testa vide",
+     "https://dryray-tests.cadet-latvia.workers.dev"
+    ]
+   ],
+   "checks": [
+    {
+     "id": "AP-194",
+     "t": "Sākšana no nulles",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-195",
+     "t": "Licences termiņu veidi",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-196",
+     "t": "Licence pēc e-pasta pirms reģistrācijas",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-197",
+     "t": "Izmēģinājumu noteikumi",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-198",
+     "t": "Atsaukšana ar iemeslu",
+     "result": "none",
+     "note": ""
+    }
+   ]
+  },
   {
    "id": "A24",
    "ver": "0.88.0",
@@ -11342,7 +11422,8 @@
   "2027-01-02T10:52:59Z#38e2e7",
   "2027-01-02T11:13:51Z#bae9eb",
   "2027-01-02T11:28:27Z#a024fc",
-  "2027-01-02T11:38:30Z#900349"
+  "2027-01-02T11:38:30Z#900349",
+  "2027-01-02T12:20:45Z#95635d"
  ],
  "notes": [
   {
@@ -13560,6 +13641,14 @@
    "t": "Konsolidētais uzdevums pēc CADET.LV Accounts & Licensing Standard V1.0 (S01–S18); 14 dienu licences pēctermiņš atcelts",
    "st": "open",
    "e": "Standarts V1.1 saglabāts; atbilstība docs/uzdevumi/10_licences.md"
+  },
+  {
+   "id": "PZ-278",
+   "d": "01-02",
+   "g": "Licences",
+   "t": "Vēlāk, kad būs automātiskie maksājumi: maksājumu sniedzēja kartes nospiedums un 3-D Secure pret atkārtotiem izmēģinājumiem. Karte nedod pārbaudītus personas datus; identitātes pārbaude būtu atsevišķs maksas pakalpojums",
+   "st": "open",
+   "e": "Tikai ideja, nekas nav jābūvē"
   }
  ],
  "modules": [
@@ -18005,6 +18094,86 @@
    "todoEn": "On a phone go through the four ADMIN sections as owner; check a normal account has no ADMIN.",
    "expect": "Sadaļas lasāmas un nav platākas par ekrānu; parastam lietotājam ADMIN nav pieejams.",
    "expectEn": "Sections are readable and fit; a normal user has no ADMIN."
+  },
+  {
+   "id": "AP-194",
+   "m": "pamats",
+   "at": [
+    "konts"
+   ],
+   "req": [
+    "10-10"
+   ],
+   "t": "Sākšana no nulles",
+   "en": "A fresh start",
+   "todo": "Pieslēdzies ar īpašnieka Google kontu un atver DRYRAY ADMIN, Lietotāji un Licences.",
+   "todoEn": "Sign in as owner and open DRYRAY ADMIN, Users and Licences.",
+   "expect": "Veco lietotāju, licenču un kodu nav.",
+   "expectEn": "No old users, licences or codes."
+  },
+  {
+   "id": "AP-195",
+   "m": "pamats",
+   "at": [
+    "konts"
+   ],
+   "req": [
+    "10-10"
+   ],
+   "t": "Licences termiņu veidi",
+   "en": "Kinds of licence term",
+   "todo": "ADMIN sadaļā Licences izsniedz kodu „Dienas no pirmās aktivizācijas” un licenci ar „Fiksēts periods” nākotnē.",
+   "todoEn": "In ADMIN, Licences, issue a code counted from activation and a licence with a fixed period in the future.",
+   "expect": "Aktivizētajam kodam termiņš skaitās no aktivizēšanas; nākotnes periods vēl neder un lietotājs redz, ka licence gaida sākumu.",
+   "expectEn": "The code counts from activation; the future period is not valid yet and the user sees it is waiting."
+  },
+  {
+   "id": "AP-196",
+   "m": "pamats",
+   "at": [
+    "konts"
+   ],
+   "req": [
+    "10-10"
+   ],
+   "t": "Licence pēc e-pasta pirms reģistrācijas",
+   "en": "Licence by email before registration",
+   "todo": "Laukā E-pasts ieraksti vēl nereģistrētu Google adresi un izsniedz licenci; tad pieslēdzies ar to.",
+   "todoEn": "Type an unregistered Google address in the Email field, issue, then sign in with it.",
+   "expect": "Pēc pieslēgšanās licence ir spēkā bez koda.",
+   "expectEn": "The licence is valid after sign-in without a code."
+  },
+  {
+   "id": "AP-197",
+   "m": "pamats",
+   "at": [
+    "konts"
+   ],
+   "req": [
+    "10-11"
+   ],
+   "t": "Izmēģinājumu noteikumi",
+   "en": "Trial rules",
+   "todo": "ADMIN Licences apakšā nomaini reižu skaitu; lietotāju sarakstā vienam kontam pievieno izmēģinājumus.",
+   "todoEn": "Change the number of trials under ADMIN Licences; add trials to one account in Users.",
+   "expect": "Jaunam kontam ir jaunais skaits; izvēlētajam kontam atlikums palielinās.",
+   "expectEn": "A new account gets the new number; the chosen account gains trials."
+  },
+  {
+   "id": "AP-198",
+   "m": "pamats",
+   "at": [
+    "konts"
+   ],
+   "req": [
+    "10-10"
+   ],
+   "t": "Atsaukšana ar iemeslu",
+   "en": "Revoking with a reason",
+   "todo": "Mēģini atsaukt licenci bez iemesla, tad ar iemeslu.",
+   "todoEn": "Try revoking without a reason, then with one.",
+   "expect": "Bez iemesla neatsauc; ar iemeslu atsauc un lietotājs redz, ka licence atsaukta.",
+   "expectEn": "No revoke without a reason; with one the user sees it is revoked."
   }
  ],
  "branches": [

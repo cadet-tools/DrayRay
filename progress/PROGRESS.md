@@ -1,14 +1,14 @@
 # DRYRAY progress un plāns
 
-Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2027-01-02T11:38:30Z.
+Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2027-01-02T12:20:45Z.
 
-Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.88.0 (konts, licences un DRYRAY ADMIN, licences kontrole ieslēgta; gaida tavu pārbaudi ar īstu Google kontu). Izvietošanā: nekas.
+Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.89.0 (viena pilna licence, izmēģinājumi regulējami ADMIN, testa servera dati dzēsti; gaida tavu pārbaudi ar īstu Google kontu). Izvietošanā: nekas.
 
 ## Progress pēc prasību skaita
 
-- Uzbūvēts: 129/153 (84%), kods vai darbs ir gatavs
-- Automātiski pārbaudīts: 120/143 (84%), ar imitētu kameru
-- Testa vidē: 106/134 (79%), ir vai ir bijis testa vidē
+- Uzbūvēts: 130/153 (85%), kods vai darbs ir gatavs
+- Automātiski pārbaudīts: 121/143 (85%), ar imitētu kameru
+- Testa vidē: 108/134 (81%), ir vai ir bijis testa vidē
 - Praktiski aprobēts: 9/141 (6%), Jānis, ar īstām ierīcēm
 - Publicēts: 32/140 (23%), programma izvietota publiskajā vidē
 
@@ -63,10 +63,11 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 - L47 · 2027-01-02 · CADET.LV Accounts & Licensing Standard V1.0 · atbilde: Apstiprināts ar jaunākajiem lēmumiem; docs/CADET-ACCOUNTS-LICENSING-STANDARD.md
 - L48 · 2027-01-02 · Vai DRYRAY esošajiem lietotājiem vajag pārejas periodu, kad licences kontroli ieslēgs publiski? · atbilde: Pārejas perioda nav; testa dati dzēsti, sāk no nulles (Jānis)
 - L49 · 2027-01-02 · CADET.LV Accounts & Licensing Standard V1.1 · atbilde: Saglabāts docs/CADET-ACCOUNTS-LICENSING-STANDARD.md (SHA-256 7ba8a9d96c34b3179a3e9d1949fc0304cbb054a58171eceb5b695a327f0fad26)
+- L50 · 2027-01-02 · Kā neļaut atkārtot izmēģinājumus ar jauniem kontiem un jaukt vēsturi starp kontiem? · atbilde: Rezultāti piesaistīti konta ID un citam kontam neredzami; Drive kopija un eksports tikai tajā pašā kontā; bez licences vēsturi neglabā; pārlūkā ierīces atzīme, izmēģinājumus skaita arī ierīcei. Uzbūve zarā i44km8, vēl nav testa vidē
 
 ## Gaida uz testa vidi
 
-- 0.89.0 · Viena pilna licence un regulējami izmēģinājumi · Gaida pārbaudes · Viena licence ar trīs termiņa veidiem, piešķiršana pēc e-pasta, izmēģinājumu noteikumi ADMIN panelī (migrācija 0004); testa servera vecie dati dzēsti (migrācija 0005, L48) · Claude (Jāņa konts) · zars claude/project-thread-i44km8 · https://github.com/cadet-tools/DrayRay/pull/34 · pārbaudes: Saistītās pārbaudes izturētas (imitācija); gaida GitHub pilno komplektu · kārta 13 · atkarīgs no 0.87.0 · Jānis atļāva 02.01. · mainīts 2027-01-02T11:38:30Z
+Pašlaik nekas.
 
 ## Izvietotie no rindas
 
@@ -89,6 +90,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 - 0.85.0 · Licences (Cloudflare D1), DRYRAY ADMIN, beta testētāji · API Worker testa videi, aktivizācijas kodi, lietotāju reģistrs, beta statuss un licence, lietojuma statistika
 - 0.87.0 · Beta testētāju anketas un ADMIN sadaļa „Beta testētāji” · Programmas nosacījumi, anketas ar veidotāju, testētāju saraksts, kopsavilkums, CSV, licences apturēšana un pārveidošana
 - 0.88.0 · Konta, licenču un ADMIN integrācija · Iekšējais lietotāja ID (migrācija 0003), licences kontrole testa vidē, konta ceļš sākuma ekrānā, DRYRAY ADMIN četrās sadaļās
+- 0.89.0 · Viena pilna licence un regulējami izmēģinājumi · Viena licence ar trīs termiņa veidiem, piešķiršana pēc e-pasta, izmēģinājumu noteikumi ADMIN panelī (migrācija 0004); testa servera vecie dati dzēsti (migrācija 0005, L48)
 
 ## Paralēlie darbi
 
@@ -131,7 +133,21 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 
 - Aprobē testa versiju 0.86.0 testa vidē ar slēdzi „Aprobācija”. Jaunie soļi ir AP-174 līdz AP-181; lapām ar numuriem 13–48 vajag īstu kameru. Gaida arī 0.82.0–0.85.0 soļi
 - Fiziskie testi: notiek; vēl jāpārbauda ar global shutter kameru un IR lāzeru (arī projektors).
-- Aprobē 0.88.0 ar īstu Google kontu: konts, licences un ADMIN (AP-187–AP-193; arī AP-170–173, AP-182–186).
+- Aprobē 0.89.0 ar īstu Google kontu: konts, licences, izmēģinājumi un ADMIN (AP-194–AP-198; arī AP-187–193).
+
+## Aprobācija 0.89.0 (izvietota 2027-01-02T12:20:45Z)
+
+- Iekļauts: Viena pilna licence (atsevišķu individuālās un vadītāja licences vairs nav), trīs termiņa veidi, piešķiršana pēc e-pasta, brīdinājums par beigām, izmēģinājumi regulējami ADMIN, testa servera vecie dati dzēsti
+- Atkārtotās pārbaudes: AP-187 līdz AP-193 (0.88.0), AP-170 līdz AP-173 un AP-182 līdz AP-186 pārbauda šajā versijā
+- Kā pārbaudīt: Vajag īpašnieka Google kontu un vēl vienu vai divus citus. Ja gribi sākt pilnīgi tīri: Profils un konts, vispirms „Izdzēst kopiju Google Drive”, tad „Izdzēst datus šajā pārlūkā”.
+- Jāņa gala apstiprinājums: nav
+- Aprobācijas tabula: nav
+- Sākšana no nulles · Nav pārbaudīts
+- Licences termiņu veidi · Nav pārbaudīts
+- Licence pēc e-pasta pirms reģistrācijas · Nav pārbaudīts
+- Izmēģinājumu noteikumi · Nav pārbaudīts
+- Atsaukšana ar iemeslu · Nav pārbaudīts
+- Prasības: 10-10, 10-11
 
 ## Aprobācija 0.88.0 (izvietota 2027-01-02T10:52:59Z)
 
@@ -856,6 +872,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 - PZ-275 · 01-02 · Licences · Lietotāju uzskaite pie iekšējā DRYRAY ID, ne Google; vēlāk citi pieteikšanās veidi bez automātiskas apvienošanas pēc e-pasta (L45) · izdarīts · Testa vidē 0.88.0; nav aprobēts
 - PZ-276 · 01-02 · Licences · Vienots Google konta, 2 izmēģinājumu, licences un ADMIN ceļš; kontrole ieslēgta pēc pārbaudēm (L46) · izdarīts · Testa vidē 0.88.0; nav aprobēts
 - PZ-277 · 01-02 · Licences · Konsolidētais uzdevums pēc CADET.LV Accounts & Licensing Standard V1.0 (S01–S18); 14 dienu licences pēctermiņš atcelts · vēl nav izdarīts · Standarts V1.1 saglabāts; atbilstība docs/uzdevumi/10_licences.md
+- PZ-278 · 01-02 · Licences · Vēlāk, kad būs automātiskie maksājumi: maksājumu sniedzēja kartes nospiedums un 3-D Secure pret atkārtotiem izmēģinājumiem. Karte nedod pārbaudītus personas datus; identitātes pārbaude būtu atsevišķs maksas pakalpojums · vēl nav izdarīts · Tikai ideja, nekas nav jābūvē
 
 ## Kļūdas
 
@@ -1067,8 +1084,8 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 - 10-07 [Atlikts] Automatizēta licenču pārdošana · 2027-01-01 · Nākamajās versijās (L31, 01.01.) · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - 10-08 [Gaida Jāņa aprobāciju] Licences, izmēģinājumi, beta un lietotāji pie iekšējā DRYRAY ID; vēlāk vairāki pieteikšanās veidi bez apvienošanas pēc e-pasta · Claude (Jāņa konts) · 2027-01-02 · L45, 02.01. 0.88.0 testa vidē (migrācija 0003); pārbaudīts tikai imitēti · Standarts S03 · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
 - 10-09 [Gaida Jāņa aprobāciju] Vienots konta ceļš sākuma ekrānā, ieslēgta licences kontrole testa vidē un DRYRAY ADMIN četrās sadaļās · Claude (Jāņa konts) · 2027-01-02 · L46, 02.01. 0.88.0 testa vidē; pārbaudīts tikai imitēti; gaida tavu pārbaudi · Standarts S01, S04, S05, S13, S17, S18 · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
-- 10-10 [Uzbūvēts] Viena pilna licence; piešķiršana arī pēc e-pasta pirms reģistrācijas; fiksēts, no aktivizācijas skaitīts un beztermiņa termiņš; brīdinājumi 30, 7 un 1 dienu iepriekš; pēctermiņa nav · Claude (Jāņa konts) · 2027-01-02 · Uzbūvēts zarā i44km8 (migrācija 0004), pārbaudīts tikai imitēti; nav testa vidē · Standarts S08, S09, S10, S14 · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
-- 10-11 [Plānots] Izmēģinājumu skaits un termiņš regulējams ADMIN, papildu izmēģinājumi lietotājam · Claude (Jāņa konts) · 2027-01-02 · Audits: docs/uzdevumi/10_licences.md (zars i44km8) · Standarts S11 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- 10-10 [Gaida Jāņa aprobāciju] Viena pilna licence; piešķiršana arī pēc e-pasta pirms reģistrācijas; fiksēts, no aktivizācijas skaitīts un beztermiņa termiņš; brīdinājumi 30, 7 un 1 dienu iepriekš; pēctermiņa nav · Claude (Jāņa konts) · 0.89.0 · 2027-01-02 · 0.89.0 testa vidē; pārbaudīts tikai imitēti · Standarts S08, S09, S10, S14 · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
+- 10-11 [Gaida Jāņa aprobāciju] Izmēģinājumu skaits un termiņš regulējams ADMIN, papildu izmēģinājumi lietotājam · Claude (Jāņa konts) · 0.89.0 · 2027-01-02 · 0.89.0 testa vidē; pārbaudīts tikai imitēti · Standarts S11 · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
 - 10-12 [Plānots] ADMIN savā adresē ar Cloudflare Access un divpakāpju apstiprinājumu; darbību žurnāls, sesijas · Claude (Jāņa konts) · 2027-01-02 · Audits: docs/uzdevumi/10_licences.md (zars i44km8) · Standarts S06, S07 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - 10-13 [Plānots] D1 ikdienas rezerves kopijas atsevišķi, atjaunošanas pārbaude un statuss ADMIN · Claude (Jāņa konts) · 2027-01-02 · Audits: docs/uzdevumi/10_licences.md (zars i44km8) · Standarts S16 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - 10-14 [Plānots] Demonstrācija bez konta ar izdomātiem datiem · Claude (Jāņa konts) · 2027-01-02 · Audits: docs/uzdevumi/10_licences.md (zars i44km8) · Standarts S11 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
@@ -1480,3 +1497,4 @@ Pašlaik nekas.
 - 2027-01-02: 0.88.0 testa vidē (konts, licences, DRYRAY ADMIN); saglabāts CADET.LV standarts V1.1 (L49).
 - 2027-01-02: Uzbūvēta viena pilna licence un trīs termiņa veidi (zarā, nav testa vidē).
 - 2027-01-02: L48: pārejas perioda nav; testa servera dati tiks dzēsti ar 0.89.0.
+- 2027-01-02: 0.89.0 testa vidē: viena pilna licence, izmēģinājumi ADMIN, testa dati dzēsti.
