@@ -129,6 +129,13 @@ async function identities() {
   old.db.exec(fs.readFileSync(path.join(root, 'server/migrations/0003_identity.sql'), 'utf8'));
   old.db.exec(fs.readFileSync(path.join(root, 'server/migrations/0004_licence_terms.sql'), 'utf8'));
   const moved = old.db.prepare('SELECT term, activated, until FROM licences').get();
+  const fresh = d1();
+  ok('jaunā datubāzē sākuma tīrīšana neatstāj ierakstus', !fresh.db.prepare('SELECT COUNT(*) AS n FROM audit').get().n);
+  const used = d1(fs.readdirSync(path.join(root, 'server/migrations')).sort().filter((f) => f < '0005'));
+  used.db.exec("INSERT INTO users (id, email, created, seen) VALUES ('u_1', 'one@example.com', 1, 1); INSERT INTO licences (code_hash, code_hint, user_id, role, billing, days, created) VALUES ('h', 'ABCD', 'u_1', 'leader', 'paid', 5, 1); INSERT INTO trials VALUES ('u_1', 'event-001', 1); INSERT INTO settings VALUES ('retention', '30')");
+  used.db.exec(fs.readFileSync(path.join(root, 'server/migrations/0005_fresh_start.sql'), 'utf8'));
+  const count = (table) => used.db.prepare(`SELECT COUNT(*) AS n FROM ${table}`).get().n;
+  ok('sākuma tīrīšana dzēš kontus, licences un izmēģinājumus; iestatījumi un žurnāls paliek', ['users', 'identities', 'licences', 'trials', 'responses'].every((x) => !count(x)) && count('settings') === 1 && count('audit') === 1);
   ok('migrācija: esošais termiņš nemainās un netiek pārstartēts', moved.term === 'activation' && moved.activated === 1 && moved.until === 9999999999999, moved);
   const s = await server(old);
   const me = await s.as('one', 'me'), id = uid(s, 'one');

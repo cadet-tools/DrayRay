@@ -9,6 +9,7 @@ Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](
 - Licenci var piešķirt pēc e-pasta pirms pirmās pieslēgšanās; atsaukšanai vajag iemeslu; neizmantotu kodu var anulēt.
 - Lietotājs redz, vai licence gaida sākumu, ir apturēta, atsaukta vai beigusies, un no 30 dienām pirms beigām atlikušo laiku.
 - Izmēģinājumus regulē ADMIN (S11): reižu skaits, dienas no pirmās reizes un papildu izmēģinājumi vienam lietotājam; sāktos maiņa nesaīsina. Pārbaudīts tikai imitēti.
+- Testa servera vecie dati dzēsti, lai pārbaude sāktos no nulles (migrācija 0005, L48); pārejas perioda nav. Pirms migrācijām darbplūsma pieraksta D1 atjaunošanas punktu.
 
 ## [0.88.0] – 2027-01-02 (testa vidē)
 

@@ -53,6 +53,10 @@ Kodu rāda tikai vienreiz, izsniedzot; vēlāk redzamas tā pēdējās 4 zīmes.
 - Izmēģinājumi: noteikumi `settings` (`trials`, `trialDays`); pirmajā reizē limitu un beigas ieraksta pie lietotāja (`trial_limit`, `trial_ends`), papildinājumus `trial_extra`. Publiska darbība `offer` atdod noteikumus.
 - Atbildē `state`: `active`, `pending`, `paused`, `revoked`, `expired`, `none`.
 
+## Sākums no nulles un atjaunošana (L48)
+
+Migrācija `0005` vienreiz izdzēš testa datubāzes kontus, identitātes, licences, kodus, izmēģinājumus, anketu atbildes un lietojuma skaitītājus; anketas, iestatījumi un žurnāls paliek. Publiskajai videi datubāzes nav. Darbplūsma pirms migrācijām izdrukā D1 Time Travel grāmatzīmi; atjaunošana (dati un migrāciju uzskaite atgriežas, tāpēc nākamā izvietošana `0005` palaistu vēlreiz): `npx wrangler d1 time-travel restore DB --bookmark=<grāmatzīme> --config server/wrangler.test.json`.
+
 ## Piekļuves kontrole (L46)
 
 - Ieslēgta tikai testa būvē (`LICENCE_ENFORCE`, ieliek `cloudflare/build-test.cjs`); publiskajā būvē izslēgta.

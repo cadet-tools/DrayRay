@@ -53,7 +53,7 @@ Spēkā esošais [standarts V1.1](../CADET-ACCOUNTS-LICENSING-STANDARD.md) (L49,
 | 11 demo un izmēģinājumi | 10-05, 10-11, 10-14 | 2 izmēģinājumi serverī pēc notikuma ID | demonstrācija bez konta; skaits, ilgums un papildu izmēģinājumi ADMIN ar auditu |
 | 12 beta | 10-03, 10-15 | statuss atsevišķi, anketas pilnas | testa un publiskās vides beta piekļuve katra atsevišķi ar savu termiņu, testa vide ar Google, pēc e-pasta, vides ID apliecībās |
 | 13 dalībnieki | 10-09 | licenci nevajag | regresija pēc izmaiņām |
-| 14 beigas un dati | 10-10 | pēctermiņa nav, dati paliek | brīdinājumi 30, 7, 1; 14 dienu beta datu eksporta periods; DRYRAY pārejas periods nav apstiprināts (L48) |
+| 14 beigas un dati | 10-10 | pēctermiņa nav, dati paliek | brīdinājumi 30, 7, 1; 14 dienu beta datu eksporta periods; pārejas perioda nav (L48, Jānis 02.01.); testa dati dzēsti ar migrāciju 0005 |
 | 15 apliecības | 10-04 | paraksts, 30 dienas, ne ilgāk par licenci | produkta un vides ID, atslēgas numurs un nomaiņa; veco apliecību pāreja pirms publiskas ieslēgšanas |
 | 16 D1 kopijas | 10-13 | numurētas migrācijas | dienas kopijas atsevišķi, atjaunošanas pārbaude; krātuves izmaksas jāpārbauda |
 | 17 pārbaudes | 10-09 | imitēti testi `licences-serveris`, `konta`, `drive` | īsti Google konti |
