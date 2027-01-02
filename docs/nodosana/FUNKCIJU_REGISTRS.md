@@ -1,6 +1,6 @@
 # Funkcionalitātes un prasību reģistrs
 
-Ģenerēts ar [registri.py](registri.py) no CONTROL datiem (`progress/data.json`, 2027-01-01T23:19:18Z) un [CHANGELOG](../../CHANGELOG.md). Identifikatori ir tie paši, kas CONTROL panelī. Jāņa sākotnējie formulējumi un papildinājumu vēsture: [prasību reģistrs](../DRYRAY_PLANS.md#jāņa-prasību-reģistrs) un [uzdevumi](../uzdevumi/).
+Ģenerēts ar [registri.py](registri.py) no CONTROL datiem (`progress/data.json`, 2027-01-02T15:50:00Z) un [CHANGELOG](../../CHANGELOG.md). Identifikatori ir tie paši, kas CONTROL panelī. Jāņa sākotnējie formulējumi un papildinājumu vēsture: [prasību reģistrs](../DRYRAY_PLANS.md#jāņa-prasību-reģistrs) un [uzdevumi](../uzdevumi/).
 
 Kolonnas: U uzbūvēts, A automātiski pārbaudīts (imitācija), T testa vidē, Ap Jāņa praktiski apstiprināts, P publicēts.
 
@@ -81,7 +81,7 @@ Kolonnas: U uzbūvēts, A automātiski pārbaudīts (imitācija), T testa vidē,
 | 03-12 | Rezultātu un rindas ekrāns otram displejam vai projektoram | publicēts | – | main | jā | jā | jā | – | jā | – | Ar projektoru nav pārbaudīts |
 | 03-13 | Izstrādātāja režīms ar darbību žurnālu | publicēts | – | main | jā | jā | jā | – | jā | – | – |
 | 03-14 | Darbs bez interneta (03.f), QR abos virzienos | plānots | – | mwjxn4-03f | – | – | – | – | – | – | 1.0 obligāts (L36, 01.01.), pēc tiešsaistes funkcijām (L18). Nepabeigts zarā mwjxn4-03f; jāpārnes uz jauno kodu |
-| 03-15 | Lapa atveras bez interneta, un tajā strādā mērķa atrašana un lāzera uztveršana | passed | – | r9jpnf | jā | jā | – | – | – | – | Uzbūvēts zarā i44km8 (sw.js būvētajā vidē), pārbaudīts ar imitāciju; nav testa vidē, ar īstu ierīci nav pārbaudīts |
+| 03-15 | Lapa atveras bez interneta, un tajā strādā mērķa atrašana un lāzera uztveršana | gaida aprobāciju | – | r9jpnf | jā | jā | jā | – | – | – | Uzbūvēts zarā i44km8 (sw.js būvētajā vidē), pārbaudīts ar imitāciju; nav testa vidē, ar īstu ierīci nav pārbaudīts |
 
 ## 04. Google konts un sinhronizācija
 
@@ -89,12 +89,12 @@ Kolonnas: U uzbūvēts, A automātiski pārbaudīts (imitācija), T testa vidē,
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 04-01 | Konta, datu un privātuma pamati (0.21.0) | publicēts | 0.21.0 | main | jā | jā | jā | – | jā | – | – |
 | 04-02 | Sēriju vēsture ierīcē, grafiki, analīze, grupas, CSV eksports, bez limita (0.22.0–0.24.1) | publicēts | 0.22.0 | main | jā | jā | jā | – | jā | – | – |
-| 04-03 | Google pieslēgšanās klients tavā kontā | uzbūvēts | – | r9jpnf | jā | – | – | – | – | – | Klientu tu izveidoji 01.01.; Client ID ielikts programmā (zars i44km8). Ar īstu Google kontu vēl nav pārbaudīts. Pirms publicēšanas Google konsolē „Publish app” |
-| 04-04 | Pieslēgšanās ar Google un sinhronizācija ar Drive | passed | – | r9jpnf | jā | jā | – | – | – | – | Uzbūvēts zarā i44km8, pārbaudīts tikai ar imitētu Google; nav testa vidē |
+| 04-03 | Google pieslēgšanās klients tavā kontā | gaida aprobāciju | – | r9jpnf | jā | jā | jā | – | – | – | Klientu tu izveidoji 01.01.; Client ID ielikts programmā (zars i44km8). Ar īstu Google kontu vēl nav pārbaudīts. Pirms publicēšanas Google konsolē „Publish app” · Standarts S04 |
+| 04-04 | Pieslēgšanās ar Google un sinhronizācija ar Drive | gaida aprobāciju | – | r9jpnf | jā | jā | jā | – | – | – | Uzbūvēts zarā i44km8, pārbaudīts tikai ar imitētu Google; nav testa vidē · Standarts S04 |
 | 04-05 | Progresa līkne, datu lejupielāde un dzēšana | gaida aprobāciju | 0.75.0 | r9jpnf | jā | jā | jā | – | – | – | Līkne ar rekordu un nedēļas pēc kārtas; datu lejupielāde un dzēšana jau bija. Testa vidē kopš 0.77.0 |
 | 04-06 | Vēsturi saglabāt Google kontā (arī dalībniekam) | izstrādē | – | – | – | – | – | – | – | – | Savi individuālie rezultāti sinhronizējas (zarā i44km8, imitācija). Dalībnieka „Saglabāt sev” ir 09-04 un vēl nav |
 | 04-07 | Cita veida kontu reģistrācija, ne tikai Google | atlikts | – | – | – | – | – | – | – | – | Nākamajās versijās (L28, 01.01.) |
-| 04-08 | Vadītāja nodarbību dati ar dalībnieku vārdiem sinhronizējas starp viņa ierīcēm caur Google Drive | passed | – | r9jpnf | jā | jā | – | – | – | – | Uzbūvēts zarā i44km8 bez atsevišķas paroles (jautājums tev), pārbaudīts ar imitētu Google; nav testa vidē |
+| 04-08 | Vadītāja nodarbību dati ar dalībnieku vārdiem sinhronizējas starp viņa ierīcēm caur Google Drive | gaida aprobāciju | – | r9jpnf | jā | jā | jā | – | – | – | Uzbūvēts zarā i44km8 bez atsevišķas paroles (jautājums tev), pārbaudīts ar imitētu Google; nav testa vidē |
 
 ## 05. Vingrinājumi, dueļi, mērķi, projektors
 
@@ -115,7 +115,7 @@ Kolonnas: U uzbūvēts, A automātiski pārbaudīts (imitācija), T testa vidē,
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 06-01 | Vairākas kameras: plāns apstiprināts un uzbūvēts (sākotnēji: Vairākas kameras: plāns apstiprināts, vēl nav uzbūvēts) | gaida aprobāciju | 0.64.0 | r9jpnf | jā | jā | jā | – | – | – | 0.56.0–0.64.0, testa vidē |
 | 06-02 | Vairākas kameras individuālajā un vadītāja režīmā, vingrinājumi pa kamerām | izstrādē | – | – | – | – | – | – | – | – | Uzbūvēts pa daļām un ir testa vidē: 06-01, 06-04, 06-14, 05-06. Atliek pārbaude ar īstām kamerām; trases ir 06-03 |
-| 06-03 | Trases ar stacijām, laiks starp tām, «šaut / nešaut» un secība | plānots | – | – | – | – | – | – | – | – | Pēc Studio (L38, 01.01.) |
+| 06-03 | Trases ar stacijām, laiks starp tām, «šaut / nešaut» un secība | gaida aprobāciju | 0.86.0 | r9jpnf | jā | jā | jā | – | – | – | Testa vidē: 2–8 stacijas ar savu uzdevumu un kameru, pārejas laiks, sods, pārrāvums vidū, individuāli un nodarbībā. Pārbaudīts tikai ar imitāciju. Telefonu pievienot bez interneta vēl nevar (03-14) |
 | 06-04 | Vairākām kamerām der gan telefoni, gan USB kameras | gaida aprobāciju | 0.64.0 | r9jpnf | jā | jā | jā | – | – | – | USB kameras un telefoni, testa vidē; ar īstu aprīkojumu vēl jāpārbauda |
 | 06-05 | IP kameras (ieplānot, vēlāk) | plānots | – | – | – | – | – | – | – | – | Pēc 1.0 (L18, 30.12.) |
 | 06-06 | Līdz 12 mērķiem katrai personai, ar atšķirīgiem stūru kodiem | gaida aprobāciju | 0.62.0 | r9jpnf | jā | jā | jā | – | – | – | Testa vidē 0.61.0; pārbaudīts tikai ar imitāciju |
@@ -146,14 +146,14 @@ Kolonnas: U uzbūvēts, A automātiski pārbaudīts (imitācija), T testa vidē,
 
 | ID | Prasība | Statuss | Versija | Zars | U | A | T | Ap | P | Defekti | Turpmāk / piezīme |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 07-01 | Veidot, izmēģināt, saglabāt, eksportēt un importēt savus uzdevumus | gaida aprobāciju | 0.83.0 | r9jpnf | jā | jā | jā | – | – | – | Testa vidē: Scenārijs atveras sagatavošanā, izmēģināšana bez saglabāšanas (individuāli). Trases ir atsevišķs darbs (06-03). Pārbaudīts tikai ar imitāciju, gaida tavu pārbaudi |
+| 07-01 | Veidot, izmēģināt, saglabāt, eksportēt un importēt savus uzdevumus | gaida aprobāciju | 0.86.0 | r9jpnf | jā | jā | jā | – | – | – | Testa vidē, arī izmēģināšana bez saglabāšanas nodarbībā. Pārbaudīts tikai ar imitāciju, gaida tavu pārbaudi |
 | 07-02 | Studio sāk būvēt jau tagad, paralēli pārējam | gaida aprobāciju | 0.60.0 | r9jpnf | jā | jā | jā | – | – | – | Testa vidē 0.61.0; pārbaudīts tikai ar imitāciju, uz papīra nē |
 | 07-03 | Pirmais Studio rīks: izvēlies mērķi un skaitu, sagatavo drukāšanai ar dažādiem stūru kodiem (nevis vienkārši «drukāt visu») | gaida aprobāciju | 0.60.0 | r9jpnf | jā | jā | jā | – | – | – | Testa vidē 0.61.0; pārbaudīts tikai ar imitāciju, uz papīra nē |
 | 07-04 | Studio ir sava ieeja rīkā | gaida aprobāciju | 0.60.0 | r9jpnf | jā | jā | jā | – | – | – | Testa vidē 0.61.0; pārbaudīts tikai ar imitāciju, uz papīra nē |
 | 07-05 | Poga «drukāt visu bibliotēku» | gaida aprobāciju | 0.60.0 | r9jpnf | jā | jā | jā | – | – | – | Testa vidē 0.61.0; pārbaudīts tikai ar imitāciju, uz papīra nē |
 | 07-06 | Drukājot visu komplektu, var izvēlēties, cik mērķus ar atšķirīgiem kodiem drukāt (ne obligāti 12 no katra) | gaida aprobāciju | 0.60.0 | r9jpnf | jā | jā | jā | – | – | – | Testa vidē 0.61.0; pārbaudīts tikai ar imitāciju, uz papīra nē |
-| 07-07 | Uztveršana 5.–48. stūru kodu komplektam | plānots | – | – | – | – | – | – | – | – | Daļēji ir: 1.–8. atpazīst kā pozīciju mērķus, līdz 12. kā personas papildu mērķus. Trūkst 13.–48. |
-| 07-08 | Punkti pēc mērķa zonām | plānots | – | – | – | – | – | – | – | – | Daļēji ir: zonu lapu vingrinājumos skaita zonas; brīvajā treniņā vēl gredzenus |
+| 07-07 | Uztveršana 5.–48. stūru kodu komplektam | gaida aprobāciju | 0.86.0 | r9jpnf | jā | jā | jā | – | – | – | Testa vidē: atpazīst lapas 1–48, vienam cilvēkam līdz 12 mērķiem. Ar īstu kameru 13–48 nav pārbaudīts |
+| 07-08 | Punkti pēc mērķa zonām | gaida aprobāciju | 0.86.0 | r9jpnf | jā | jā | jā | – | – | – | Testa vidē: arī brīvajā treniņā punkti pa zonām. Pārbaudīts tikai ar imitāciju |
 | 07-09 | Studio no loga atver tā loga iestatīšanu, no augšējā paneļa kopējo; vizualizācijas un skaidrojumi | gaida aprobāciju | 0.83.0 | r9jpnf | jā | jā | jā | – | – | – | Testa vidē: No loga tikai šī loga iestatījumi, citur kopīgie. Pārbaudīts tikai ar imitāciju, gaida tavu pārbaudi |
 | 07-10 | Ceļvedis lietotājam, līdzīgs RouteMaster. Apstiprināts: divos soļos pēc lielo izmaiņu apvienošanas; vispirms sākuma ekrāns un «Pirmā iepazīšanās», pēc tavas pārbaudes pārējais. Ikona izvēlnē, sadaļas ceļvedis no sadaļas, kopējais progress, ritināšana telefonā, jaunumu atzīme (sākotnēji: Ceļvedis lietotājam, līdzīgs RouteMaster (priekšlikums ar maketu, gaida apstiprinājumu)) | gaida aprobāciju | 0.74.0 | r9jpnf | jā | jā | jā | – | – | B-06, B-07, B-08, B-09 | – |
 | 07-11 | Studio ST01–ST16, 1. solis: scenāriju bibliotēka, priekšskatījums, imports un eksports (zars claude/project-thread-pm6k14, docs/uzdevumi/07_studio.md) | gaida aprobāciju | 0.71.0 | r9jpnf | jā | jā | jā | – | – | – | – |
@@ -180,13 +180,21 @@ Kolonnas: U uzbūvēts, A automātiski pārbaudīts (imitācija), T testa vidē,
 
 | ID | Prasība | Statuss | Versija | Zars | U | A | T | Ap | P | Defekti | Turpmāk / piezīme |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 10-01 | Licenču serveris: divi izmēģinājumi kontam, licenču kodi, pārbaude serverī; izmēģinājumu dati saglabājas (sākotnēji: Licenču serveris, izmēģinājumi, organizāciju vietas, kodi) | plānots | – | – | – | – | – | – | – | – | Agrāk trīs izmēģinājumi un organizāciju vietas; tagad divi (L30). Organizāciju vietas ir atsevišķi: 10-06 |
+| 10-01 | Licenču serveris: divi izmēģinājumi kontam, licenču kodi, pārbaude serverī; izmēģinājumu dati saglabājas (sākotnēji: Licenču serveris, izmēģinājumi, organizāciju vietas, kodi) | gaida aprobāciju | – | r9jpnf | jā | jā | jā | – | – | – | Agrāk trīs izmēģinājumi un organizāciju vietas; tagad divi (L30). Organizāciju vietas ir atsevišķi: 10-06 · Standarts S02 |
 | 10-02 | Cenas un licences veids (tavs lēmums) | atlikts | – | – | – | – | – | – | – | – | Vajag līdz 1.0 (L16, 30.12.); lēmums pagaidām atlikts (L1) |
-| 10-03 | Īpašnieka panelis: licenču kodi, atlaides un bezmaksas licences; licences izsniedz manuāli | plānots | – | – | – | – | – | – | – | – | L31, 01.01.; pēc 10-01. Termiņš, pagarināšana, atsaukšana un maksājuma atzīme pēc 01.01. uzdevuma |
-| 10-04 | Licences apliecība darbam bez interneta uz 30 dienām | plānots | – | – | – | – | – | – | – | – | L32, 01.01.; kopā ar 10-01 |
-| 10-05 | Programmas tekstos un noteikumos divi izmēģinājumi, nevis trīs (LV un EN) | passed | – | r9jpnf | jā | jā | – | – | – | – | Divi izmēģinājumi kodā un tekstos (zarā i44km8); nav testa vidē |
+| 10-03 | Īpašnieka panelis: licenču kodi, atlaides un bezmaksas licences; licences izsniedz manuāli | gaida aprobāciju | – | r9jpnf | jā | jā | jā | – | – | – | L31, 01.01.; pēc 10-01. Termiņš, pagarināšana, atsaukšana un maksājuma atzīme pēc 01.01. uzdevuma · Standarts S05, S06, S08, S12 |
+| 10-04 | Licences apliecība darbam bez interneta uz 30 dienām | gaida aprobāciju | – | r9jpnf | jā | jā | jā | – | – | – | L32, 01.01.; kopā ar 10-01 · Standarts S15 |
+| 10-05 | Programmas tekstos un noteikumos divi izmēģinājumi, nevis trīs (LV un EN) | gaida aprobāciju | – | r9jpnf | jā | jā | jā | – | – | – | Divi izmēģinājumi kodā un tekstos (zarā i44km8); nav testa vidē · Standarts S11 |
 | 10-06 | Organizāciju vietas: viena licence vairākiem vadītājiem | atlikts | – | – | – | – | – | – | – | – | Pēc 1.0: šobrīd katram vadītājam sava licence (L35, 01.01.) |
 | 10-07 | Automatizēta licenču pārdošana | atlikts | – | – | – | – | – | – | – | – | Nākamajās versijās (L31, 01.01.) |
+| 10-08 | Licences, izmēģinājumi, beta un lietotāji pie iekšējā DRYRAY ID; vēlāk vairāki pieteikšanās veidi bez apvienošanas pēc e-pasta | gaida aprobāciju | – | r9jpnf | jā | jā | jā | – | – | – | L45, 02.01. 0.88.0 testa vidē (migrācija 0003); pārbaudīts tikai imitēti · Standarts S03 |
+| 10-09 | Vienots konta ceļš sākuma ekrānā, ieslēgta licences kontrole testa vidē un DRYRAY ADMIN četrās sadaļās | gaida aprobāciju | – | r9jpnf | jā | jā | jā | – | – | – | L46, 02.01. 0.88.0 testa vidē; pārbaudīts tikai imitēti; gaida tavu pārbaudi · Standarts S01, S04, S05, S13, S17, S18 |
+| 10-10 | Viena pilna licence; piešķiršana arī pēc e-pasta pirms reģistrācijas; fiksēts, no aktivizācijas skaitīts un beztermiņa termiņš; brīdinājumi 30, 7 un 1 dienu iepriekš; pēctermiņa nav | gaida aprobāciju | 0.89.0 | r9jpnf | jā | jā | jā | – | – | – | 0.89.0 testa vidē; pārbaudīts tikai imitēti · Standarts S08, S09, S10, S14 |
+| 10-11 | Izmēģinājumu skaits un termiņš regulējams ADMIN, papildu izmēģinājumi lietotājam | gaida aprobāciju | 0.89.0 | r9jpnf | jā | jā | jā | – | – | – | 0.89.0 testa vidē; pārbaudīts tikai imitēti · Standarts S11 |
+| 10-12 | ADMIN savā adresē ar Cloudflare Access un divpakāpju apstiprinājumu; darbību žurnāls, sesijas | plānots | – | – | – | – | – | – | – | – | Audits: docs/uzdevumi/10_licences.md (zars i44km8) · Standarts S06, S07 |
+| 10-13 | D1 ikdienas rezerves kopijas atsevišķi, atjaunošanas pārbaude un statuss ADMIN | plānots | – | – | – | – | – | – | – | – | Audits: docs/uzdevumi/10_licences.md (zars i44km8) · Standarts S16 |
+| 10-14 | Demonstrācija bez konta ar izdomātiem datiem | plānots | – | – | – | – | – | – | – | – | Audits: docs/uzdevumi/10_licences.md (zars i44km8) · Standarts S11 |
+| 10-15 | Beta testētāji testa vidē pieslēdzas ar Google, ne kopīgo frāzi | plānots | – | – | – | – | – | – | – | – | Audits: docs/uzdevumi/10_licences.md (zars i44km8) · Standarts S12 |
 
 ## 11. Testēšana ar īstu aprīkojumu un dzinēja kļūdas
 
@@ -282,6 +290,37 @@ Katrs CHANGELOG ieraksts ar identifikatoru, no pirmās versijas. Ietver arī lab
 
 | ID | Versija | Ieraksts |
 |---|---|---|
+| V0.91.0-01 | 0.91.0 | Testa vidē DRYRAY ADMIN ir savā adresē `dryray-admin-test.cadet-latvia.workers.dev` (Worker `dryray-admin-test`) aiz Cloudflare Access: serveris pārbauda Access parakstu un to, ka identitāte ir īpašnieks (standarts S06, S07). Kamēr Access nav piesaistīts, adrese ir slēgta un ADMIN darbojas programmā kā līdz šim. |
+| V0.91.0-02 | 0.91.0 | Pēc pirmās sekmīgās ieejas jaunajā adresē publiskais API īpašnieka darbības vairs nepieņem; programmā paliek saite uz ADMIN. Lietotājiem, beta testētājiem un dalībniekiem nekas nemainās. Pārbaudīts tikai imitēti. |
+| V0.90.0-01 | 0.90.0 | Pie logotipa ir vides žetons (publiskā, testa vai lokālā vide). |
+| V0.90.0-02 | 0.90.0 | Testa vidē viss sākas ar pieslēgšanos: bez tās sākuma ekrānā nav izvēles „Individuāli / Vadītājs” (izņemot derīgu apliecību šajā pārlūkā un aprobācijas režīma īpašnieku). Pievienošanās nodarbībai paliek bez konta. |
+| V0.90.0-03 | 0.90.0 | Sākuma ekrānā ir tā pati galvene kā pārējā programmā: konts, Studio, ceļvedis un izvēlne. |
+| V0.90.0-04 | 0.90.0 | Izmēģinājumus skaita arī ierīcei (nejauša atzīme pārlūkā, migrācija 0006): jauns konts tajā pašā pārlūkā jaunus nedod; īpašnieks var piešķirt papildu. Cita ierīce vai notīrīts pārlūks to apiet. |
+| V0.90.0-05 | 0.90.0 | Treniņu vēsture pieder kontam: citam kontam to nerāda, eksportā un Drive kopijā ir tikai sava; bez licences jaunu vēsturi neglabā. Dalībnieku un grupu saraksti kontam vēl nav piesaistīti. Pārbaudīts tikai imitēti. |
+| V0.89.0-01 | 0.89.0 | Viena pilna DRYRAY licence (standarts V1.1, S08): atsevišķas personīgās un vadītāja licences vairs neveido; esošās licences, termiņi un vēsture saglabāti (migrācija 0004). |
+| V0.89.0-02 | 0.89.0 | Trīs termiņa veidi (S09): dienas no pirmās aktivizācijas, fiksēts periods, bez termiņa. Beztermiņa jāizvēlas nepārprotami. |
+| V0.89.0-03 | 0.89.0 | Licenci var piešķirt pēc e-pasta pirms pirmās pieslēgšanās; atsaukšanai vajag iemeslu; neizmantotu kodu var anulēt. |
+| V0.89.0-04 | 0.89.0 | Lietotājs redz, vai licence gaida sākumu, ir apturēta, atsaukta vai beigusies, un no 30 dienām pirms beigām atlikušo laiku. |
+| V0.89.0-05 | 0.89.0 | Izmēģinājumus regulē ADMIN (S11): reižu skaits, dienas no pirmās reizes un papildu izmēģinājumi vienam lietotājam; sāktos maiņa nesaīsina. Pārbaudīts tikai imitēti. |
+| V0.89.0-06 | 0.89.0 | Testa servera vecie dati dzēsti, lai pārbaude sāktos no nulles (migrācija 0005, L48); pārejas perioda nav. Pirms migrācijām darbplūsma pieraksta D1 atjaunošanas punktu. |
+| V0.88.0-01 | 0.88.0 | Sākuma ekrānā redzami 2 bezmaksas izmēģinājumi, Google pieslēgšanās un licences stāvoklis; konta lapā licence un koda aktivizēšana (L46). |
+| V0.88.0-02 | 0.88.0 | Testa vidē ieslēgta piekļuves kontrole: bez izmēģinājuma vai licences nevar sākt jaunu treniņu vai nodarbību; iesāktu neaptur, rezultāti paliek pieejami. |
+| V0.88.0-03 | 0.88.0 | DRYRAY ADMIN: Pārskats, Lietotāji, Licences, Statistika un sistēma; licenci var izsniegt tieši no lietotāju saraksta. |
+| V0.88.0-04 | 0.88.0 | Licences, izmēģinājumi un beta statuss piesaistīti iekšējam DRYRAY lietotāja ID (migrācija 0003, L45). Pārbaudīts tikai imitēti. |
+| V0.87.0-01 | 0.87.0 | Beta testētāju programma (L44, 10. posms): programmas nosacījumi pirms beta licences aktivizēšanas; atgriezeniskās saites anketas (#/anketa), kas gaida arī bez interneta; neaizpildīta obligātā anketa liedz sākt tikai jaunu sesiju. |
+| V0.87.0-02 | 0.87.0 | DRYRAY ADMIN: sadaļa „Beta testētāji” ar anketu veidotāju, testētāju sarakstu, atbildēm, kopsavilkumu, filtriem un CSV; licenci var apturēt un beta licenci pārveidot. |
+| V0.87.0-03 | 0.87.0 | Datubāzes migrācija 0002; privātuma politika un noteikumi papildināti. Pārbaudīts tikai imitēti. |
+| V0.86.0-01 | 0.86.0 | Trases ar stacijām (06-03): Studio „Jauna trase” saliek 2–8 stacijas, katrai savs uzdevums, mērķis un kamera vai telefons. Rezultātā pārejas un šaušanas laiks katrā stacijā, kļūdas un kopējais laiks ar sodu (parasti 5 s par kļūdu). Darbojas individuāli un vadītāja nodarbībā. |
+| V0.86.0-02 | 0.86.0 | Ja trases vidū pazūd tās stacijas kamera, kurā šauj, pulkstenis apstājas un pēc atjaunošanas trasi var turpināt. |
+| V0.86.0-03 | 0.86.0 | Scenāriju bez saglabāšanas var izmēģināt arī vadītāja nodarbībā: to ieslēdz Studio vai sagatavošanas skatā, un vēsturē un tablo nekas netiek ierakstīts. Nodarbībai ar pieteiktiem dalībniekiem rezultātus saglabā vienmēr. |
+| V0.86.0-04 | 0.86.0 | Brīvajā treniņā lapai ar zonām rāda punktus pēc tās zonām, arī rezultātā (07-08). Gredzenu lapai brīvajā treniņā punktu nav, tāpat kā līdz šim; brīvo treniņu nesaglabā. |
+| V0.86.0-05 | 0.86.0 | Kamera atpazīst lapas ar visiem numuriem 1–48 (07-07). Vienam cilvēkam reizē ir līdz 12 mērķiem; izvēlē 13–48 atver atsevišķa poga. Pārbaudīts tikai ar imitētu kameru. |
+| V0.85.0-01 | 0.85.0 | Licences (10-01, 10-03, 10-04), tikai testa videi: DRYRAY API uz Cloudflare Workers un D1 (lietotāju reģistrs, aktivizācijas kodi, 30 dienu apliecība, dienas lietojuma skaitītāji) un īpašnieka panelis DRYRAY ADMIN. Beta testētāja statuss un terminēta bezmaksas licence ar filtru un statistiku. Sākšanu vēl nebloķē. Privātuma politika papildināta. |
+| V0.84.0-01 | 0.84.0 | Sinhronizācija ar Google Drive (04-04, 04-06): profila segvārds, individuālie rezultāti un to dzēšana, vingrinājums, šāvienu skaits un pamatkursa progress starp viena lietotāja ierīcēm. Stāvoklis redzams konta lapā. Vadītāja grupas, dalībnieki ar vārdiem un nodarbību rezultāti sinhronizējas arī, ar dzēšanu (04-08), bet tikai šifrēti ar atsevišķu vismaz 12 zīmju paroli; paroli atjaunot nevar. Ielikts īpašnieka Google klienta ID: poga „Pieteikties ar Google” ir ieslēgta. Pārbaudīts tikai ar imitētu Google. |
+| V0.84.0-02 | 0.84.0 | Privātuma politika un noteikumi papildināti. |
+| V0.84.0-03 | 0.84.0 | Testa un publiskās vides lapa pēc pirmās ielādes atveras bez interneta (03-15), ar mērķa atpazīšanas bibliotēku. Ar internetu vienmēr ielādē jaunāko versiju. Pārbaudīts tikai ar imitāciju. |
+| V0.84.0-04 | 0.84.0 | Ielādes laikā vairs nerāda tekstu par START_WINDOWS.bat (B-14). |
+| V0.84.0-05 | 0.84.0 | Bezmaksas izmēģinājumi ir divi, nevis trīs (10-05). |
 | V0.83.0-01 | 0.83.0 | Studio scenāriju var atvērt sagatavošanā: vadītāja nodarbībai vai individuāli. Vingrinājums, attālums, pozīcijas un noteikšana jau ir ielikti, un pirms sākuma visu var mainīt. |
 | V0.83.0-02 | 0.83.0 | „Izmēģināt bez saglabāšanas”: individuāli izšauj scenāriju, neko neierakstot vēsturē. |
 | V0.83.0-03 | 0.83.0 | Rezultātos, vēsturē un CSV redzams scenārijs; vēsturi var filtrēt pēc tā, un scenārija skatā ir ar to šautās sērijas. |

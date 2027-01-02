@@ -19,13 +19,15 @@ Pārējos darbus sadala Jāņa konts: dara pats vai, ierakstot to CONTROL darba 
 
 ## 2. Jau izdarīts: neuzdot un nebūvēt vēlreiz
 
-Viss zemāk ir zarā `claude/project-thread-r9jpnf` un testa vidē 0.86.0, pārbaudīts tikai ar imitāciju; īpašnieka praktiskā aprobācija vēl notiek. Pilns saraksts: [funkciju reģistrs](FUNKCIJU_REGISTRS.md) un [CHANGELOG](../../CHANGELOG.md).
+Viss zemāk ir zarā `claude/project-thread-r9jpnf` un testa vidē 0.91.0, pārbaudīts tikai ar imitāciju; īpašnieka praktiskā aprobācija vēl notiek. Pilns saraksts: [funkciju reģistrs](FUNKCIJU_REGISTRS.md) un [CHANGELOG](../../CHANGELOG.md).
 
 | Darbs | Versija | Kur kodā |
 |---|---|---|
-| Konta pamats: Google poga, sesija, profils, privātuma izvēles, datu lejupielāde un dzēšana. Izslēgts, jo nav klienta ID | 0.21.0 | `app/src/account/`, `app/src/data/profile.js` |
+| Konti: Google pieslēgšanās, sesija, profils, privātuma izvēles, datu lejupielāde un dzēšana; sinhronizācija ar Drive | 0.21.0, 0.84.0, 0.88.0, 0.90.0 | `app/src/account/`, `app/src/sync/`, `app/src/data/profile.js` |
 | Drive dokumenta formāts un divu ierīču datu apvienošana (bez tīkla) | 0.21.0 | `app/src/data/model.js` |
-| Licences noteikumu pamats (izslēgts) | 0.21.0 | `app/src/access/entitlements.js` |
+| Licences, izmēģinājumi, beta anketas un ADMIN (ADMIN savā adresē) | 0.85.0, 0.87.0–0.91.0 | `app/src/access/`, `server/` |
+| Lapa un mērķa atrašana bez interneta (03-15) | 0.84.0 | `cloudflare/build-test.cjs` (`sw.js`) |
+| Trases, izmēģināšana nodarbībā, zonu punkti, kodi 13–48 | 0.86.0 | `app/src/drills/trase*.js`, `app/src/targets/` |
 | Progresa līkne un nedēļas pēc kārtas (04-05) | 0.75.0 | `app/src/flow/progress.js` |
 | Izaicinājums un pamatkurss (08. posms) | 0.76.0 | `app/src/course/`, `app/src/challenge/` |
 | Rezultātu PDF un CSV (09-03) | 0.77.0, 0.24.1 | `app/src/flow/report.js`, `history.js` |
@@ -46,7 +48,7 @@ Uzmanību, daļēji gatavs (pabeidz, nevis būvē no jauna):
 
 ## 3. Plāns pa soļiem
 
-Secību ieteica aģents pēc atkarībām; īpašnieks var mainīt. Abi sāk tikai pēc īpašnieka uzdevuma. Vispirms [SAKT_SEIT](../SAKT_SEIT.md) un šis fails.
+Secību ieteica aģents pēc atkarībām; īpašnieks var mainīt. **Izdarīts un testa vidē (02.01.):** J1, J2, J3, O1–O3, O5; J4 pamatā (atlikums: [10. posms](../uzdevumi/10_licences.md)). Abi sāk tikai pēc īpašnieka uzdevuma. Vispirms [SAKT_SEIT](../SAKT_SEIT.md) un šis fails.
 
 **Jāņa konts**
 
@@ -92,7 +94,7 @@ Secību ieteica aģents pēc atkarībām; īpašnieks var mainīt. Abi sāk tika
 |---|---|---|
 | `app/src/studio/`, `app/src/scenarios/`, `app/src/drills/mix*.js`, `trase*.js`, `stationPicks.js`, `app/css/studio.css`, `tests/audits/studio.cjs` | Outland | nemaina; raksta prasību CONTROL |
 | `app/src/account/`, `app/src/access/`, `app/src/data/model.js`, `app/src/data/profile.js`, `content/access.js`, testi `konta.cjs`, licenču serveris un panelis | Jāņa konts | nemaina; raksta prasību CONTROL |
-| `app/src/results.js`, `storage.js`, `config.js`, `session.js` | Jāņa konts | drīkst pievienot lauku; esošu nozīmi nemaina bez saskaņošanas |
+| `app/src/results.js`, `storage.js`, `config.js`, `session.js` | Jāņa konts | drīkst pievienot lauku; esošu nozīmi nemaina bez saskaņošanas. 02.01. pievienots `deleteResults(ids)` failā `results.js` (B-18, zars `n9j6ui`) |
 | `app/src/app.js`, `app/index.html`, `app/src/shell/` | kopīgs | mazas, atsevišķas izmaiņas; loģiku liek savā modulī |
 | `app/src/i18n.js` | kopīgs | jaunas atslēgas tikai savā grupā: Outland `sc.`, `mix.`, `studio.`, `trase.`; Jāņa konts `acc.`, `lic.`, `drive.` |
 | `app/src/content/` (`privacy.js`, `terms.js`, `guide.js`) | kopīgs | tikai savas funkcijas rindkopas |

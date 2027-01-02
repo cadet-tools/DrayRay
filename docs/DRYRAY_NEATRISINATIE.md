@@ -11,25 +11,25 @@ Uz šiem jautājumiem dokumentos atbildes nav. Atbildes ieraksta CONTROL lēmumo
 
 L35–L39 atbildēti 01.01.2027. vakarā: [lēmumi](DRYRAY_DECISIONS.md#01012027-vakarā-atbildes-l35l39).
 
-**Vajag īpašnieka darbību, ne lēmumu:** izveidot Google OAuth klientu ([soļi](DRYRAY_ARCHITECTURE.md#google-cloud-projekts-jāņa-soļi)); praktiskā aprobācija CONTROL; pārbaudes ar IR aprīkojumu. Pirms pārdošanas: domēns dryray.lv, repozitorija privātums, juridiskā pārbaude, arī par bērnu kontiem.
+**Vajag īpašnieka darbību, ne lēmumu:** praktiskā aprobācija CONTROL ([īsais saraksts](nodosana/APROBACIJAS_PLANS.md#īsais-saraksts-atlikusī-10-aprobācija)); pirms publicēšanas Google konsolē „Publish app”; pārbaudes ar IR aprīkojumu. Pirms pārdošanas: domēns dryray.lv, repozitorija privātums, juridiskā pārbaude, arī par bērnu kontiem.
 
-## Atvērtais 01.01.2027.
+## Atvērtais 02.01.2027.
 
 Šī sadaļa ir noteicošā; zemāk esošās atzīmes „zarā” un „testa vidē” par vecākām versijām ir vēsturiskas.
 
-- Testa vidē 0.83.0 gaida Jāņa aprobāciju ([CONTROL](https://dryray-control.cadet-latvia.workers.dev)).
+- Testa vidē 0.91.0 gaida Jāņa aprobāciju ([CONTROL](https://dryray-control.cadet-latvia.workers.dev)).
 - Vadības lapas pogas slikti uztvēra īstu lāzeru (Jānis 31.12., 0.77.0; B-11): labojums testa vidē ar 0.81.0, pārbaudīts tikai ar imitāciju.
 - Rokas aizsardzība vadības lapai nedarbojas līdz galam (Jānis 31.12., 0.81.0, īsta kamera; B-13, labojums testa vidē ar 0.82.0). „Roka nospiež pogas.” Imitācijā viens pirksts, kas gaišāks par pelēko pogu, to nospiež apmēram pusē mēģinājumu; visa roka nenospiež. Iespējamais cēlonis: `DOT_CELLS` (`controlSheet.js`) skatās tikai izmaiņas laukumu, bet pirksta gals (2–6 šūnas) ir tikpat mazs kā lāzera punkts (1–17), tāpēc ar mazāku robežu vien nepietiek. Visa roka tuvu kamerai (Jāņa gadījums) imitācijā nospieda 11 no 288 reizēm, kad vismaz divi kodi palika redzami, un 0 no 288, kad roka šķērsoja visu lapu: lēmumu pieņem pirmajā kadrā, kad redzama tikai rokas mala (9–37 šūnas); vajag citu pazīmi, piemēram, krāsu vai formu. Ar īstu kameru nav apstiprināts. Aizsardzību atstāj, kā ir; testēs vairāk, un uztveršanu maina tikai ar Jāņa vārdu. **Jāņa lēmums 31.12.:** poga nostrādā ar diviem lāzera trāpījumiem, un to parāda lietotājam. Testa vidē ar 0.82.0, pārbaudīts ar imitāciju; atliek pārbaude ar īstu kameru. Mērījumi: [HANDOFF arhīvs](arhivs/HANDOFF_vesture_lidz_0.82.md).
 - Brīdinājumu kartītes 0.81.0: vienkrāsainu attēlu bez malām (tukša siena) sauc par aizsegtu kameru; labojums testa vidē ar 0.82.0, gaida aprobāciju.
 - Balss klausīšanās (0.82.0) mērīta ar īstu cilvēku angļu vārdu ierakstiem un imitētu attālumu, pārlūkā pārbaudīta ar mākslīgu balsi; vajag pārbaudi ar cilvēku, īstu mikrofonu un šautuves troksni. Skaļā fonā vārdu var nesadzirdēt; ļoti līdzīgu vārdu („Uguns”) var sajaukt.
-- Ielādes laikā tiešsaistē redzams nepareizs teksts par START_WINDOWS.bat (Jānis 01.01., B-14): „tas notiek kad neielādē un tur ir nepareizs info”. `app/index.html` `#boot`. Nav labots; priekšlikums: vispirms „Ielādē…”, pēc brīža „Pārlādē lapu”, START_WINDOWS.bat tikai vietējā adresē.
-- Programmā vēl rakstīts „3 izmēģinājumi”; pēc 01.01. lēmuma tie ir 2. Labo kopā ar 04. un 10. posmu ([vietas](nodosana/PARALELA_IZSTRADE.md#3-plāns-pa-soļiem)).
-- Pirms publicēšanas pilnais pārbaužu komplekts GitHub jāiztur uz precīzā publicējamā commit; 0.83.0 (`0b0e2ba`) to izturēja ([stāvoklis](HANDOFF.md#pārbaužu-stāvoklis)).
+- Ielādes teksts par START_WINDOWS.bat tiešsaistē (B-14): labots, testa vidē ar 0.84.0, gaida aprobāciju (AP-168).
+- Dalībnieki, grupas, profils un kursa progress nav piesaistīti kontam: kopīgā datorā otrs konts tos redz (B-21, Jāņa konts). Rezultātu vēsture ir piesaistīta kopš 0.90.0.
+- Pirms publicēšanas pilnais pārbaužu komplekts GitHub jāiztur uz precīzā publicējamā commit; 0.91.0 (`46ed6c0`) to izturēja ([stāvoklis](HANDOFF.md#pārbaužu-stāvoklis)).
 - K19: viltus trāpījumu filtrs nesalīdzina ar stūra koda vietu; labo 11. posmā.
 - Ceļvedis: 0.74.1 labojumi testa vidē gaida aprobāciju; „Jaunums” atzīme un 2. soļa pārskatīšana vēl nav.
 - 0.72.0 vingrinājumi nodarbībā: dalībnieka telefona vēsturē ir šāvieni bez vingrinājuma noteikumu iznākuma (uzvarētājs, ieskaitīts); rezultātu tablo skaita punktus arī vingrinājumos, kur vērtē laiku; vingrinājuma laikā šāvienus nevar labot.
 - Ierobežojumi 0.71.0: kopīgo kameru skaits sagatavošanā ir 1–4 (vēl kameras pievieno dalībnieka logā); iestatījumu slīdņi un auto kalibrācija darbojas tikai uz galvenā veida kamerām; duelīšu vārdus vēsturē nesaglabā; rezultātu tablo ir bez dalījuma pa mērķiem.
-- Nepabeigts: [F01–F10](uzdevumi/14_rezimi_un_8_pozicijas.md), [Studio ST01–ST16](uzdevumi/07_studio.md), trāpījumu saglabāšana telefonā, darbs bez interneta (03.f).
+- Nepabeigts: [F01–F10](uzdevumi/14_rezimi_un_8_pozicijas.md), [Studio ST01–ST16](uzdevumi/07_studio.md), trāpījumu saglabāšana telefonā, savienojums bez interneta (03.f); lapa un mērķa atrašana bez interneta ir testa vidē kopš 0.84.0.
 - Ar īstu aprīkojumu nav pārbaudīts: global shutter kamera ar IR lāzeru, vairākas īstas kameras, projektors, drukātās lapas un vadības lapas.
 - 8 pozīcijām jānoskaidro kameru koplietošanas un datora noslodzes faktiskie ierobežojumi.
 
