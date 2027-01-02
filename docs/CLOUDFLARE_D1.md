@@ -57,7 +57,7 @@ Kodu rāda tikai vienreiz, izsniedzot; vēlāk redzamas tā pēdējās 4 zīmes.
 
 Migrācija `0005` vienreiz izdzēš testa datubāzes kontus, identitātes, licences, kodus, izmēģinājumus, anketu atbildes un lietojuma skaitītājus; anketas, iestatījumi un žurnāls paliek. Publiskajai videi datubāzes nav. Darbplūsma pirms migrācijām izdrukā D1 Time Travel grāmatzīmi; atjaunošana (dati un migrāciju uzskaite atgriežas, tāpēc nākamā izvietošana `0005` palaistu vēlreiz): `npx wrangler d1 time-travel restore DB --bookmark=<grāmatzīme> --config server/wrangler.test.json`.
 
-## Izmēģinājumi pa ierīcēm un konta vēsture (L50; vēl nav testa vidē)
+## Izmēģinājumi pa ierīcēm un konta vēsture (L50)
 
 - Pārlūks glabā nejaušu atzīmi `dr_device` (datu dzēšanas poga to neaiztiek) un sūta ar pieprasījumiem; `trials.device` (migrācija `0006`). Atlikums: lielākais no konta un ierīces izmantotā.
 - Rezultātu ierakstā `owner` (Google konta numurs); rāda, eksportē un sinhronizē tikai savus. Bez licences (un bez derīgas apliecības) jaunu vēsturi neglabā; dalībnieka telefona ieraksti paliek.

@@ -50,7 +50,7 @@ Lapa ir projekta vadības centrs: paralēlie darbi, rinda uz testa vidi, aprobā
 
 **Nākamais pēc 0.88.0 (L49):** [CADET.LV standarts V1.1](CADET-ACCOUNTS-LICENSING-STANDARD.md), atbilstība pa S01–S18 un trūkumi ir [10. posma uzdevumā](uzdevumi/10_licences.md#cadetlv-standarts-atbilstība). Secība: viena pilna licence un termiņi, piekļuves stāvokļi un apliecības, ADMIN adrese un Access, beta piekļuve, demonstrācija un rezerves kopijas.
 
-**Pēc 0.89.0, uzbūvēts zarā `claude/project-thread-i44km8`, nav testa vidē (L50):** pieteikšanās pirmā sākuma ekrānā, galvene arī tur, ierīces atzīme izmēģinājumiem (migrācija `0006`), vēsture piesaistīta kontam (`app/src/access/history.js`). Pirms izvietošanas: CHANGELOG „Nākamā versija” pārsauc un paceļ versiju uz 0.90.0, sapludina vides žetona pavediena 0.89.1 no `r9jpnf`, vajag Jāņa atļauju. Ideja vēlākam (PZ-278): maksājumu kartes nospiedums pret atkārtotiem izmēģinājumiem.
+**0.90.0, testa vidē ar Jāņa atļauju 02.01. (L50, ar vides žetonu):** pieteikšanās pirmā sākuma ekrānā, galvene arī tur, ierīces atzīme izmēģinājumiem (migrācija `0006`), vēsture piesaistīta kontam (`app/src/access/history.js`). Ideja vēlākam (PZ-278): maksājumu kartes nospiedums pret atkārtotiem izmēģinājumiem.
 
 **0.89.0, pārņemšanas punkts:** viena pilna licence, trīs termiņa veidi un regulējami izmēģinājumi ([apraksts](CLOUDFLARE_D1.md#licence-un-termiņi-s08-s09-s11-migrācija-0004)); testa vidē ar Jāņa atļauju 02.01. Izturēts imitēti: `licences`, `valodas`, `konta`, `platforma`, `aprobacijas-rezims`, `saskarne`. Tālāk: apliecības lauki un atslēgu maiņa (S15), ADMIN adrese un Access (S06, S07).
 

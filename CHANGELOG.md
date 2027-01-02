@@ -2,8 +2,9 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
-## [Nākamā versija] – uzbūvēts zarā, vēl nav testa vidē
+## [0.90.0] – 2027-01-02 (testa vidē)
 
+- Pie logotipa ir vides žetons (publiskā, testa vai lokālā vide).
 - Testa vidē viss sākas ar pieslēgšanos: bez tās sākuma ekrānā nav izvēles „Individuāli / Vadītājs” (izņemot derīgu apliecību šajā pārlūkā un aprobācijas režīma īpašnieku). Pievienošanās nodarbībai paliek bez konta.
 - Sākuma ekrānā ir tā pati galvene kā pārējā programmā: konts, Studio, ceļvedis un izvēlne.
 - Izmēģinājumus skaita arī ierīcei (nejauša atzīme pārlūkā, migrācija 0006): jauns konts tajā pašā pārlūkā jaunus nedod; īpašnieks var piešķirt papildu. Cita ierīce vai notīrīts pārlūks to apiet.
