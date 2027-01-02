@@ -8,7 +8,7 @@ Jaunākie; kur atšķiras no 30.12., spēkā ir šie.
 
 - **L28.** Reģistrācija un pieslēgšanās tikai ar Google kontu. Cita veida reģistrācija pēc 1.0.
 - **L29.** Lietotāja dati glabājas viņa Google Drive.
-- **L30.** Divi bezmaksas izmēģinājumi (agrāk trīs); to dati saglabājas arī pēc izmēģinājumu beigām.
+- **L30.** Divi bezmaksas izmēģinājumi (agrāk trīs). To datu saglabāšanu groza jaunākais L50 (02.01.): bez licences vēsturi neglabā.
 - **L31.** Licences izsniedz manuāli; īpašnieka panelī kodi, atlaides un bezmaksas licences. Automatizēta pārdošana pēc 1.0.
 - **L32.** Bezsaistes licences apliecība uz 30 dienām ir 1.0.
 - **L33.** Arduino un citu ārējo mērķu integrācija pēc 1.0; 13. posms vairs nav 1.0 daļa.
@@ -36,7 +36,76 @@ L36 (01.01.2027.): bez interneta jāstrādā visam treniņam. Savienojumu bez in
 | Trase ar trim stacijām bez interneta un ar pārrāvumu | [06](../uzdevumi/06_trases.md) | pēc 03.f |
 | Licences apliecība uz 30 dienām | [10](../uzdevumi/10_licences.md) | kopā ar licencēm |
 
-Testa un publiskajā vidē mērķa atrašanas bibliotēka jau ir vietnes pašas fails; trūkst lapas atvēršanas bez interneta ([izvērtējums](../DRYRAY_BEZSAISTE.md)).
+Lapas atvēršana bez interneta (03-15) testa vidē ir kopš 0.84.0.
+
+## Noslēguma plāns P0–P3
+
+Avots: CONTROL lauks `plan`. Apjoms: S viena vieta, M vairāki moduļi ar testiem, L serveris un programma ar savu izvietošanu; „–” nozīmē lēmumu vai pārbaudi, ne izstrādi. Ieteikto apjoma samazinājumu izlemj īpašnieks (L55).
+
+### P0: kritiski šķēršļi publicēšanai (13)
+
+| ID | Darbs | Atbildīgais | Statuss | Apjoms | Atkarības un piezīmes |
+|---|---|---|---|---|---|
+| D23 (0.92.0) | BOOT, sākuma ekrāns un „Mans konts” pēc apstiprinātajiem maketiem | Jāņa konts | gatavs izvietošanai | S | Gatavs: 0.92.0 kopā ar n9j6ui (L54). Vajag pilno pārbaužu komplektu; GitHub komplekts uz e98fb75 tika atcelts, nevis izturēts |
+| 04-03 | Google pieslēgšanās klients tavā kontā | īpašnieks | gaida aprobāciju | S | Google konsolē „Publish app”, kad gatava publiskā vide un 12-03 teksti |
+| 10-01 | Licenču serveris: divi izmēģinājumi kontam, licenču kodi, pārbaude serverī; izmēģinājumu dati saglabājas | Jāņa konts | gaida aprobāciju | L | Publiskā vide (S02): savs API Worker, D1, atslēgas un ADMIN ar Access. Pēc 10-04, 10-12, 10-13 un B-24 |
+| 10-04 | Licences apliecība darbam bez interneta uz 30 dienām | Jāņa konts | gaida aprobāciju | M | S15: apliecībā nav produkta, vides un atslēgas numura, nav atslēgu maiņas. Jāizdara pirms pirmās publiskās apliecības |
+| 10-12 | ADMIN savā adresē ar Cloudflare Access un divpakāpju apstiprinājumu; darbību žurnāls, sesijas | Jāņa konts | daļēji | M | Adrese un MFA darbojas. Trūkst nelabojama žurnāla skata, sesiju saraksta, pieprasījumu limita; īpašnieku atpazīst pēc e-pasta, ne pastāvīgā ID (S05, S06). Gaida tavu „jā” ADMIN maketam |
+| 10-13 | D1 ikdienas rezerves kopijas atsevišķi, atjaunošanas pārbaude un statuss ADMIN | Jāņa konts | plānots | M | S16: nav nevienas automātiskas kopijas un atjaunošanas pārbaudes. Pirms publiskās D1 |
+| 11-01 | Praktiskā sistēmas un drošības pārbaude ar īstu aprīkojumu | īpašnieks (pārbauda), abi konti (labo) | daļēji | L | Praktiskā aprobācija pa prioritātēm: APROBACIJAS_PLANS.md. Publicēšanai vajag visu 1. prioritāti; 1.0 pilnai aprobācijai arī 2. |
+| 12-02 | Juridiskā persona, rekvizīti un juridiskā pārbaude | īpašnieks | atlikts | – | L1: kas ir datu pārzinis un ar kādiem rekvizītiem. Publicēšanai ar kontiem vajag pārzini; pārdošanai arī juridisku pārbaudi |
+| 12-03 | Sākumlapa, privātuma politika, pārdošanas noteikumi | Jāņa konts (teksti), īpašnieks (apstiprina) | plānots | M | Privātuma politika un noteikumi ir melnraksti. Pēc 12-02 un B-24, B-25 |
+| B-21 | Dalībnieki, grupas, profils un kursa progress nav piesaistīti kontam | Jāņa konts | atvērts | M | S04, S14. Ierīcē ar diviem kontiem otrs lietotājs redz pirmā dalībniekus. Pēc 0.92.0 |
+| B-22 | Iestatījumos un privātuma iestatījumos teksts „tikai šajā pārlūkā” neatbilst sinhronizācijai | Jāņa konts | atvērts | S | Kopā ar B-25 |
+| B-24 | Lietotājs nevar izdzēst savu kontu un tā datus no licenču servera | Jāņa konts | atvērts | M | Dzēšana serverī un poga „Mans konts”. Pēc 0.92.0 |
+| B-25 | Privātuma politikas sākums saka „neglabā tavus datus savā serverī”, bet licenču serveris glabā kontu | Jāņa konts | atvērts | S | Teksts; kopā ar 12-03 |
+
+### P1: obligāti pirms 1.0 (19)
+
+| ID | Darbs | Atbildīgais | Statuss | Apjoms | Atkarības un piezīmes |
+|---|---|---|---|---|---|
+| 02-05 | Pilna šāviena cikla animācija (ceļš līdz šāvienam) | Jāņa konts | plānots | M | Atkarību nav. L55 iesaka pēc 1.0 |
+| T-13 | Telefons īsi glabā trāpījumus, līdz dators apstiprina | Jāņa konts | plānots | M | Kopā ar B-02. Risinājumu vispirms izskaidro tev. L55 iesaka pēc 1.0 |
+| 03-14 | Darbs bez interneta (03.f), QR abos virzienos | Jāņa konts | plānots | L | L36. Zars mwjxn4-03f konfliktē ar tagadējo kodu, jāpārnes. L55 iesaka pēc 1.0 |
+| 04-06 | Vēsturi saglabāt Google kontā (arī dalībniekam) | Jāņa konts | daļēji | S | Savi rezultāti jau sinhronizējas; atlikusī dalībnieka daļa ir 09-04 |
+| 06-02 | Vairākas kameras individuālajā un vadītāja režīmā, vingrinājumi pa kamerām | īpašnieks | daļēji | – | Daļas uzbūvētas; atliek pārbaude ar vairākām īstām kamerām (soļi AP-11 līdz AP-32) |
+| 09-02 | Nodarbība ar visiem uzdevumu veidiem, dueļiem un trasēm | Jāņa konts | plānots | M | Dueļi un trases nodarbībā atsevišķi jau ir; jāsaliek vienā nodarbībā |
+| 09-04 | Dalībnieka QR uz savu pārskatu ar «Saglabāt sev» | Jāņa konts | plānots | M | Kopā ar 04-06 dalībnieka daļu. L55 iesaka pēc 1.0 |
+| 10-02 | Cenas un licences veids (tavs lēmums) | īpašnieks | atlikts | – | L1: cenas. Vajag pirms pārdošanas, ne pirms bezmaksas publicēšanas |
+| 10-14 | Demonstrācija bez konta ar izdomātiem datiem | Jāņa konts | plānots | M | S11. Demonstrācija bez konta. Pēc 0.92.0 (tas pats sākuma ekrāns) |
+| 10-15 | Beta testētāji testa vidē pieslēdzas ar Google, ne kopīgo frāzi | Jāņa konts | plānots | M | S12. Beta piekļuve katrai videi atsevišķi. Kopā ar publisko serveri (10-01) |
+| 11-03 | K1: nekustīgs gaišs laukums bloķē trāpījumus | Jāņa konts | plānots | M | K1. Vajag tavu „jā” uztveršanas izmaiņai un īstu lāzeru |
+| 11-04 | K2: IR profils bez manuālas ekspozīcijas neieskaita | Jāņa konts | plānots | M | K2. Vajag tavu „jā”, global shutter kameru un IR lāzeru |
+| 11-05 | K3: trāpījuma vieta nobīdīta | Jāņa konts | plānots | M | K3. Vajag tavu „jā” un īstu lāzeru |
+| 11-06 | K5: liels gaišs laukums tiek ieskaitīts | Jāņa konts | plānots | M | K5. Kopā ar 11-03 |
+| 11-07 | K6: krāsu filtrs neietekmē galveno detektoru | Jāņa konts | plānots | S | K6. Kopā ar 11-03 |
+| 11-08 | K17: lāzers pauzes laikā tiek iemācīts kā troksnis | Jāņa konts | plānots | M | K17. Aizsardzību pret viltus šāvieniem saglabā |
+| 12-01 | Privāts repozitorijs un domēns dryray.lv (pieejamība jāpārbauda) | īpašnieks, Jāņa konts | plānots | S | Kods tagad ir publiskā repozitorijā. Privātu vajag pirms pārdošanas; domēna pieejamība nav pārbaudīta |
+| B-02 | Telefons kā kamera pazaudē šāvienus pie maza kadru skaita | Jāņa konts | daļēji | M | Brīdinājums (T-12) ir; atlikušais ir T-13 |
+| K19 | Viltus trāpījumu filtrs nesalīdzina ar stūra koda vietu | Jāņa konts | atvērts | S | Kopā ar 11-03 |
+
+### P2: neobligāti uzlabojumi (3)
+
+| ID | Darbs | Atbildīgais | Statuss | Apjoms | Atkarības un piezīmes |
+|---|---|---|---|---|---|
+| B-04 | Automātiskā telefona šāvienu skaita pārbaude ir nestabila | Jāņa konts | atvērts | S | Nestabila automātiskā pārbaude, lietotāju neskar |
+| B-23 | Telefonā vadītāja adreses rāda sākumu, bet lapas nosaukums ir cits | Jāņa konts | atvērts | S | Atkarību nav |
+| PZ-216 | Studio papildinājums ST01–ST16: scenāriju un konfigurāciju vide | Outland konts | daļēji | M | Atlikušais no saraksta „Nav” docs/uzdevumi/07_studio.md. 07. posma prasības ir uzbūvētas; 1.0 tas netur |
+
+### P3: pēc 1.0 (6)
+
+| ID | Darbs | Atbildīgais | Statuss | Apjoms | Atkarības un piezīmes |
+|---|---|---|---|---|---|
+| 04-07 | Cita veida kontu reģistrācija, ne tikai Google | Jāņa konts | atlikts | L | L28 |
+| 05-08 | Citas projektora spēles: krītoši un kustīgi mērķi, ātrums, izsekošana, virtuāla šautuve | nav piešķirts | plānots | L | L18 |
+| 06-05 | IP kameras (ieplānot, vēlāk) | nav piešķirts | plānots | L | L18 |
+| 10-06 | Organizāciju vietas: viena licence vairākiem vadītājiem | Jāņa konts | atlikts | M | L35 |
+| 10-07 | Automatizēta licenču pārdošana | Jāņa konts | atlikts | L | L31; kopā ar PZ-278 |
+| 13-01 | Arduino mērķis caur USB, skice un shēma | nav piešķirts | atlikts | L | L33 |
+
+**Pēdējais solis:** jauna abu repozitoriju kopija un atjaunošanas punkts ([kārtība](../SAKT_SEIT.md#rezerves-kopijas)), pilns pārbaužu komplekts, īpašnieka „jā”, tad `main`.
+
+Idejas NA01–NA27 un PZ-278 arī ir pēc 1.0; to izstrāde nav apstiprināta.
 
 ## Līdz 1.0: vēl jāizdara vai jāaprobē (110)
 
@@ -122,7 +191,7 @@ Testa un publiskajā vidē mērķa atrašanas bibliotēka jau ir vietnes pašas 
 | 10-09 | 10 | Vienots konta ceļš sākuma ekrānā, ieslēgta licences kontrole testa vidē un DRYRAY ADMIN četrās sadaļās | gaida aprobāciju |
 | 10-10 | 10 | Viena pilna licence; piešķiršana arī pēc e-pasta pirms reģistrācijas; fiksēts, no aktivizācijas skaitīts un beztermiņa termiņš; brīdinājumi 30, 7 un 1 dienu iepriekš; pēctermiņa nav | gaida aprobāciju |
 | 10-11 | 10 | Izmēģinājumu skaits un termiņš regulējams ADMIN, papildu izmēģinājumi lietotājam | gaida aprobāciju |
-| 10-12 | 10 | ADMIN savā adresē ar Cloudflare Access un divpakāpju apstiprinājumu; darbību žurnāls, sesijas | plānots |
+| 10-12 | 10 | ADMIN savā adresē ar Cloudflare Access un divpakāpju apstiprinājumu; darbību žurnāls, sesijas | izstrādē |
 | 10-13 | 10 | D1 ikdienas rezerves kopijas atsevišķi, atjaunošanas pārbaude un statuss ADMIN | plānots |
 | 10-14 | 10 | Demonstrācija bez konta ar izdomātiem datiem | plānots |
 | 10-15 | 10 | Beta testētāji testa vidē pieslēdzas ar Google, ne kopīgo frāzi | plānots |

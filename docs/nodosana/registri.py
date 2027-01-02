@@ -108,7 +108,7 @@ out = ['# Sākotnējais 13 posmu plāns un DRYRAY 1.0', '',
        'Jaunākie; kur atšķiras no 30.12., spēkā ir šie.', '',
        '- **L28.** Reģistrācija un pieslēgšanās tikai ar Google kontu. Cita veida reģistrācija pēc 1.0.',
        '- **L29.** Lietotāja dati glabājas viņa Google Drive.',
-       '- **L30.** Divi bezmaksas izmēģinājumi (agrāk trīs); to dati saglabājas arī pēc izmēģinājumu beigām.',
+       '- **L30.** Divi bezmaksas izmēģinājumi (agrāk trīs). To datu saglabāšanu groza jaunākais L50 (02.01.): bez licences vēsturi neglabā.',
        '- **L31.** Licences izsniedz manuāli; īpašnieka panelī kodi, atlaides un bezmaksas licences. Automatizēta pārdošana pēc 1.0.',
        '- **L32.** Bezsaistes licences apliecība uz 30 dienām ir 1.0.',
        '- **L33.** Arduino un citu ārējo mērķu integrācija pēc 1.0; 13. posms vairs nav 1.0 daļa.',
@@ -128,7 +128,21 @@ out = ['# Sākotnējais 13 posmu plāns un DRYRAY 1.0', '',
        '| Treniņš bez interneta, vēlāk progress sinhronizējas | [04](../uzdevumi/04_google_progress.md) | kopā ar Google sinhronizāciju |',
        '| Trase ar trim stacijām bez interneta un ar pārrāvumu | [06](../uzdevumi/06_trases.md) | pēc 03.f |',
        '| Licences apliecība uz 30 dienām | [10](../uzdevumi/10_licences.md) | kopā ar licencēm |', '',
-       'Testa un publiskajā vidē mērķa atrašanas bibliotēka jau ir vietnes pašas fails; trūkst lapas atvēršanas bez interneta ([izvērtējums](../DRYRAY_BEZSAISTE.md)).', '']
+       'Lapas atvēršana bez interneta (03-15) testa vidē ir kopš 0.84.0.', '']
+# Noslēguma plāns: lauks plan {p, who, size, dep} prasībām, defektiem un rindai uz testa vidi CONTROL datos.
+PR = {'P0': 'P0: kritiski šķēršļi publicēšanai', 'P1': 'P1: obligāti pirms 1.0', 'P2': 'P2: neobligāti uzlabojumi', 'P3': 'P3: pēc 1.0'}
+BP = {'approval': 'salabots, gaida pārbaudi', 'doing': 'daļēji', 'planned': 'atvērts', 'ok': 'apstiprināts', 'later': 'atlikts'}
+rows = [(q['plan'], '%s (%s)' % (q['id'], q['ver']), q['name'], 'gatavs izvietošanai' if q['state'] == 'ready' else q['state']) for q in d['deploy'] if q.get('plan') and not q.get('done')]
+rows += [(i['plan'], i['id'], i['t'], 'daļēji' if i['st'] == 'doing' else ST.get(i['st'], i['st'])) for i in work if i.get('plan')]
+rows += [(b['plan'], b['id'], b['title'], BP.get(b['st'], b['st'])) for b in d['bugs'] if b.get('plan')]
+rows += [(n['plan'], n['id'], n['t'], 'daļēji') for n in d['notes'] if n.get('plan')]
+out += ['## Noslēguma plāns P0–P3', '', 'Avots: CONTROL lauks `plan`. Apjoms: S viena vieta, M vairāki moduļi ar testiem, L serveris un programma ar savu izvietošanu; „–” nozīmē lēmumu vai pārbaudi, ne izstrādi. Ieteikto apjoma samazinājumu izlemj īpašnieks (L55).', '']
+for k, title in PR.items():
+    l = [x for x in rows if x[0]['p'] == k]
+    out += ['### %s (%d)' % (title, len(l)), '', '| ID | Darbs | Atbildīgais | Statuss | Apjoms | Atkarības un piezīmes |', '|---|---|---|---|---|---|']
+    out += ['| %s | %s | %s | %s | %s | %s |' % (i, cell(t), cell(a['who']), st, a['size'], cell(a['dep'])) for a, i, t, st in l] + ['']
+out += ['**Pēdējais solis:** jauna abu repozitoriju kopija un atjaunošanas punkts ([kārtība](../SAKT_SEIT.md#rezerves-kopijas)), pilns pārbaužu komplekts, īpašnieka „jā”, tad `main`.', '']
+out += ['Idejas NA01–NA27 un PZ-278 arī ir pēc 1.0; to izstrāde nav apstiprināta.', '']
 for title, lst, note in [('Līdz 1.0: vēl jāizdara vai jāaprobē', need, ''), ('Līdz 1.0: jau apvienots, publicēts vai apstiprināts', done, 'Publicēts nenozīmē praktiski aprobēts; skat. aprobācijas plānu.'),
                          ('Apstiprināts, bet pēc 1.0', after, 'Jāņa lēmumi L18, L28, L31, L33 un L35.'), ('Atcelts vai arhīvā', dropped, '')]:
     out += ['## %s (%d)' % (title, len(lst)), ''] + ([note, ''] if note else []) + ['| ID | Posms | Prasība | Statuss |', '|---|---|---|---|']
@@ -174,7 +188,7 @@ for i in items:
 # Atlikusī 1.0 aprobācija: unikāli soļi bez īpašnieka „strādā”, sadalīti pēc tā, kas pārbaudei vajadzīgs (data.steps[].need).
 NEED = {'L': 'lāzers', 'P': 'izdrukāti mērķi', 'T': 'telefons', 'K': 'vairākas kameras', 'I': 'IR aprīkojums', 'J': 'projektors'}
 byid = {i['id']: i for i in work}
-open_bugs = {r for b in d['bugs'] if b['st'] == 'planned' for r in b.get('items', []) if r != '11-01'}
+open_bugs = {r for b in d['bugs'] if b['st'] == 'planned' for r in b.get('items', []) if r.startswith('11-') and r != '11-01'}
 left = [x for x in d['steps'] if checks.get(x['id'], {}).get('result') != 'ok']
 blocked = [x for x in left if open_bugs & set(x['req'])]
 def grp(x):
@@ -197,8 +211,35 @@ short = ['', '## Īsais saraksts: atlikusī 1.0 aprobācija', '',
 for g, title in enumerate(GR):
     l = [x for x in left if grp(x) == g and x not in blocked]
     short.append('| %s | %d | %d | %s |' % (title, len(l), autoc(l), rng([x['id'] for x in l])))
-short += ['| Vēl nepārbaudi: gaida uztveršanas labojumus (11. posms) | %d | – | %s |' % (len(blocked), rng([x['id'] for x in blocked])), '',
-          '**Ieteicamā secība:** 1) dators un pārlūks; 2) Google un licences; 3) lāzers un mērķi; 4) telefoni; 5) vairākas kameras; 6) IR un projektors.', '',
+short += ['| Vēl nepārbaudi: gaida uztveršanas labojumus (11. posms) | %d | – | %s |' % (len(blocked), rng([x['id'] for x in blocked])), '']
+# Prioritātes: lauks plan {w, with, after, old} CONTROL datos.
+pl = lambda x: x.get('plan') or {'w': 2}
+wait = [x for x in left if pl(x).get('old')]
+ready = [x for x in left if x not in blocked and x not in wait]
+W = {1: '1. prioritāte: bez šī nepublicē', 2: '2. prioritāte: pirms 1.0 pilnas aprobācijas', 3: '3. prioritāte: ērtības un iekšējie rīki, publicēšanu netur'}
+short += ['### Prioritātes', '', 'Tie paši soļi pēc svarīguma. Iekavās aiz soļa ir tie, kurus pārbauda tajā pašā reizē; katram atzīmi liek atsevišķi. '
+          '**Pēc 0.92.0** nozīmē: šos ekrānus nākamā versija maina, tāpēc tagad tos pārbaudīt nav vērts.', '']
+for w, title in W.items():
+    l = [x for x in ready if pl(x)['w'] == w]
+    short += ['**%s (%d soļi)**' % (title, len(l)), '', '| Kas vajadzīgs | Tagad | Pēc 0.92.0 ielikšanas |', '|---|---|---|']
+    seen = {x['id'] for x in l}
+    def show(part):
+        res = []
+        for x in sorted(part, key=lambda x: int(x['id'].split('-')[1])):
+            if pl(x).get('with') in seen:
+                continue
+            k = [y['id'] for y in l if pl(y).get('with') == x['id']]
+            note = ' (publicējot)' if 'public' in str(pl(x).get('after')) else ''
+            res.append('%s %s%s%s' % (x['id'], cell(x['t']), note, ' (+ %s)' % rng(k) if k else ''))
+        return '; '.join(res) or '–'
+    for g, name in enumerate(GR):
+        m = [x for x in l if grp(x) == g]
+        # Kopīgu reizi rāda pie tās galvenā soļa.
+        now = [x for x in m if not pl(x).get('after')]
+        if m and (show(m) != '–'):
+            short.append('| %s | %s | %s |' % (name, show(now), show([x for x in m if pl(x).get('after')])))
+    short.append('')
+short += ['**Novecojuši:** ' + ('; '.join('%s %s (%s)' % (x['id'], cell(x['t']), pl(x)['old']) for x in wait) or 'nav') + '. Rezultāts nav mainīts; par „nav attiecināms” izlemj īpašnieks.', '',
           '**Vēl nav uzbūvēts, tāpēc soļu nav** (arī tas vajadzīgs līdz 1.0):', '']
 short += ['- %s %s%s' % (i['id'], cell(i['t']), ' (uzbūvēts pa daļām)' if i['st'] == 'doing' else '') for i in need if not i.get('facts', {}).get('built') and 'built' not in i.get('na', [])
           and not any(i['id'] in x['req'] for x in d['steps']) and i['id'] not in ('11-01', 'K-08')]

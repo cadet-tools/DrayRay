@@ -96,12 +96,12 @@ Posmi 01–09 ir pirmās pārdodamās versijas saturs; 10–12 to padara pārdod
 |---|---|
 | Sakārtot visu dokumentāciju pēc faktiskā koda; Outland izdarīto neuzdot Jāņa kontam vēlreiz; saglabāt prasības, lēmumus, aprobāciju un vēsturi | izdarīts 01.01. ([jau izdarītais](nodosana/PARALELA_IZSTRADE.md#2-jau-izdarīts-neuzdot-un-nebūvēt-vēlreiz), [pārņemšanas pārbaude](nodosana/STATUSS.md#pārņemšanas-pārbaude-01012027)) |
 | Divi konti paralēli: Jāņa konts 04. un 10. posms, koordinēšana, integrācija; Outland konts 07. posms un Studio konfigurācijas abos režīmos; viena dokumentācija un viens CONTROL | spēkā ([kārtība](nodosana/PARALELA_IZSTRADE.md), L34) |
-| Reģistrācija un autentifikācija tikai ar Google kontu | 04-04, uzbūvēts zarā 01.01., nav testa vidē (L28) |
+| Reģistrācija un autentifikācija tikai ar Google kontu | 04-04, testa vidē kopš 0.84.0, gaida aprobāciju (L28) |
 | Studio: scenāriji atveras pareizajā sadaļā, rezultāti saistīti ar tiem, profili, aprīkojuma pārskats, iestatījumi no loga un kopīgie („sāc”, 01.01. 21:57) | testa vidē kopš 0.83.0 ([07. posms](uzdevumi/07_studio.md)) |
-| Lietotāja dati glabājas viņa Google Drive | 04-04, uzbūvēts zarā 01.01., nav testa vidē (L29) |
-| Divi bezmaksas izmēģinājumi; to dati saglabājas arī pēc beigām | 10-01 uzbūvēts uz D1, nav izvietots (L30, L40); tekstos divi (10-05) |
-| Licences izsniedz manuāli; īpašnieka panelī kodi, atlaides, bezmaksas licences | 10-03 uzbūvēts (DRYRAY ADMIN), nav izvietots (L31) |
-| Bezsaistes licences apliecība uz 30 dienām | 10-04 uzbūvēts, vajag atslēgu pāri (L32) |
+| Lietotāja dati glabājas viņa Google Drive | 04-04, testa vidē kopš 0.84.0, gaida aprobāciju (L29) |
+| Divi bezmaksas izmēģinājumi; to dati saglabājas arī pēc beigām | 10-01 testa vidē kopš 0.85.0 (L30, L40), tekstos divi (10-05); datu saglabāšanu groza L50: bez licences vēsturi neglabā |
+| Licences izsniedz manuāli; īpašnieka panelī kodi, atlaides, bezmaksas licences | 10-03 testa vidē kopš 0.85.0, savā adresē kopš 0.91.0 (L31) |
+| Bezsaistes licences apliecība uz 30 dienām | 10-04 testa vidē kopš 0.85.0 (L32); trūkst atslēgu maiņas (S15) |
 | Arduino un citu ārējo mērķu integrācija pēc 1.0 | 13-01 atlikts (L33) |
 | Cita veida reģistrācija un automatizēta licenču pārdošana nākamajās versijās | 04-07, 10-07 atlikti (L28, L31) |
 | 1.0 iespējami drīz, ap janvāra vidu, neizlaižot vajadzīgās pārbaudes | spēkā |
@@ -118,6 +118,7 @@ Posmi 01–09 ir pirmās pārdodamās versijas saturs; 10–12 to padara pārdod
 | Beta testētāja statuss un terminēta bezmaksas licence; ADMIN izsniegšana, pagarināšana, atsaukšana, filtrs, statistika; nodalīts no administratora tiesībām un testa vides piekļuves (02.01.) | [L43](CLOUDFLARE_D1.md#beta-testētāji-l43), testa vidē ar 0.85.0 |
 | Beta testētāju pārvaldība un obligātās anketas ar veidotāju, statistiku un CSV; 1.0 apjomā (02.01.) | [L44](BETA_PROGRAMMA.md), testa vidē ar 0.87.0; pārbaudīts imitēti |
 | Punkti pa zonām brīvajā treniņā un mērķu kodi 13.–48. (02.01. 01:38, abi) | 07-08, 07-07, testa vidē ar 0.86.0 (L43); kodi jāpārbauda ar īstu kameru |
+| „DRYRAY — pilns gatavības audits pirms 1.0 publicēšanas […] Mērķis ir pabeigt esošo produktu, nevis nepārtraukti paplašināt tā apjomu.” (02.01. 18:25) | izdarīts ([rezultāts](HANDOFF.md#gatavības-audits-pirms-10-w36-02012027-vakarā), [plāns P0–P3](nodosana/PLANS_1_0.md#noslēguma-plāns-p0p3)); gaida L55 |
 | Arī Outland konts drīkst likt versijas testa vidē | spēkā ([kārtība](nodosana/PARALELA_IZSTRADE.md#7-zari-integrācija-un-testa-vide)) |
 | „sagatavo man plānu ko darīs jāņa konts un ko tu tagad” | izdarīts 01.01. ([plāns pa soļiem](nodosana/PARALELA_IZSTRADE.md#3-plāns-pa-soļiem)) |
 

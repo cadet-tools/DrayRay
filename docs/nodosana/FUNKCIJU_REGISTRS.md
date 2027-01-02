@@ -1,6 +1,6 @@
 # Funkcionalitātes un prasību reģistrs
 
-Ģenerēts ar [registri.py](registri.py) no CONTROL datiem (`progress/data.json`, 2027-01-02T16:03:34Z) un [CHANGELOG](../../CHANGELOG.md). Identifikatori ir tie paši, kas CONTROL panelī. Jāņa sākotnējie formulējumi un papildinājumu vēsture: [prasību reģistrs](../DRYRAY_PLANS.md#jāņa-prasību-reģistrs) un [uzdevumi](../uzdevumi/).
+Ģenerēts ar [registri.py](registri.py) no CONTROL datiem (`progress/data.json`, 2027-01-02T16:34:26Z) un [CHANGELOG](../../CHANGELOG.md). Identifikatori ir tie paši, kas CONTROL panelī. Jāņa sākotnējie formulējumi un papildinājumu vēsture: [prasību reģistrs](../DRYRAY_PLANS.md#jāņa-prasību-reģistrs) un [uzdevumi](../uzdevumi/).
 
 Kolonnas: U uzbūvēts, A automātiski pārbaudīts (imitācija), T testa vidē, Ap Jāņa praktiski apstiprināts, P publicēts.
 
@@ -81,7 +81,7 @@ Kolonnas: U uzbūvēts, A automātiski pārbaudīts (imitācija), T testa vidē,
 | 03-12 | Rezultātu un rindas ekrāns otram displejam vai projektoram | publicēts | – | main | jā | jā | jā | – | jā | – | Ar projektoru nav pārbaudīts |
 | 03-13 | Izstrādātāja režīms ar darbību žurnālu | publicēts | – | main | jā | jā | jā | – | jā | – | – |
 | 03-14 | Darbs bez interneta (03.f), QR abos virzienos | plānots | – | mwjxn4-03f | – | – | – | – | – | – | 1.0 obligāts (L36, 01.01.), pēc tiešsaistes funkcijām (L18). Nepabeigts zarā mwjxn4-03f; jāpārnes uz jauno kodu |
-| 03-15 | Lapa atveras bez interneta, un tajā strādā mērķa atrašana un lāzera uztveršana | gaida aprobāciju | – | r9jpnf | jā | jā | jā | – | – | – | Uzbūvēts zarā i44km8 (sw.js būvētajā vidē), pārbaudīts ar imitāciju; nav testa vidē, ar īstu ierīci nav pārbaudīts |
+| 03-15 | Lapa atveras bez interneta, un tajā strādā mērķa atrašana un lāzera uztveršana | gaida aprobāciju | – | r9jpnf | jā | jā | jā | – | – | – | Testa vidē kopš 0.84.0 (sw.js), pārbaudīts ar imitāciju; ar īstu ierīci nav pārbaudīts |
 
 ## 04. Google konts un sinhronizācija
 
@@ -89,12 +89,12 @@ Kolonnas: U uzbūvēts, A automātiski pārbaudīts (imitācija), T testa vidē,
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 04-01 | Konta, datu un privātuma pamati (0.21.0) | publicēts | 0.21.0 | main | jā | jā | jā | – | jā | – | – |
 | 04-02 | Sēriju vēsture ierīcē, grafiki, analīze, grupas, CSV eksports, bez limita (0.22.0–0.24.1) | publicēts | 0.22.0 | main | jā | jā | jā | – | jā | B-15, B-18 | – |
-| 04-03 | Google pieslēgšanās klients tavā kontā | gaida aprobāciju | – | r9jpnf | jā | jā | jā | – | – | – | Klientu tu izveidoji 01.01.; Client ID ielikts programmā (zars i44km8). Ar īstu Google kontu vēl nav pārbaudīts. Pirms publicēšanas Google konsolē „Publish app” · Standarts S04 |
-| 04-04 | Pieslēgšanās ar Google un sinhronizācija ar Drive | gaida aprobāciju | – | r9jpnf | jā | jā | jā | – | – | – | Uzbūvēts zarā i44km8, pārbaudīts tikai ar imitētu Google; nav testa vidē · Standarts S04 |
+| 04-03 | Google pieslēgšanās klients tavā kontā | gaida aprobāciju | – | r9jpnf | jā | jā | jā | – | – | – | Klientu tu izveidoji 01.01.; Client ID ielikts programmā (testa vidē kopš 0.84.0). Ar īstu Google kontu vēl nav pārbaudīts. Pirms publicēšanas Google konsolē „Publish app” · Standarts S04 |
+| 04-04 | Pieslēgšanās ar Google un sinhronizācija ar Drive | gaida aprobāciju | – | r9jpnf | jā | jā | jā | – | – | – | Testa vidē kopš 0.84.0, pārbaudīts tikai ar imitētu Google · Standarts S04 |
 | 04-05 | Progresa līkne, datu lejupielāde un dzēšana | gaida aprobāciju | 0.75.0 | r9jpnf | jā | jā | jā | – | – | – | Līkne ar rekordu un nedēļas pēc kārtas; datu lejupielāde un dzēšana jau bija. Testa vidē kopš 0.77.0 |
-| 04-06 | Vēsturi saglabāt Google kontā (arī dalībniekam) | izstrādē | – | – | – | – | – | – | – | – | Savi individuālie rezultāti sinhronizējas (zarā i44km8, imitācija). Dalībnieka „Saglabāt sev” ir 09-04 un vēl nav |
+| 04-06 | Vēsturi saglabāt Google kontā (arī dalībniekam) | izstrādē | – | – | – | – | – | – | – | – | Savi individuālie rezultāti sinhronizējas (testa vidē kopš 0.84.0, imitācija). Dalībnieka „Saglabāt sev” ir 09-04 un vēl nav |
 | 04-07 | Cita veida kontu reģistrācija, ne tikai Google | atlikts | – | – | – | – | – | – | – | – | Nākamajās versijās (L28, 01.01.) |
-| 04-08 | Vadītāja nodarbību dati ar dalībnieku vārdiem sinhronizējas starp viņa ierīcēm caur Google Drive | gaida aprobāciju | – | r9jpnf | jā | jā | jā | – | – | B-20, B-21, B-22 | Uzbūvēts zarā i44km8 bez atsevišķas paroles (jautājums tev), pārbaudīts ar imitētu Google; nav testa vidē |
+| 04-08 | Vadītāja nodarbību dati ar dalībnieku vārdiem sinhronizējas starp viņa ierīcēm caur Google Drive | gaida aprobāciju | – | r9jpnf | jā | jā | jā | – | – | B-20, B-21, B-22 | Testa vidē kopš 0.84.0 ar atsevišķu paroli (L41), pārbaudīts tikai ar imitētu Google |
 
 ## 05. Vingrinājumi, dueļi, mērķi, projektors
 
@@ -180,18 +180,18 @@ Kolonnas: U uzbūvēts, A automātiski pārbaudīts (imitācija), T testa vidē,
 
 | ID | Prasība | Statuss | Versija | Zars | U | A | T | Ap | P | Defekti | Turpmāk / piezīme |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 10-01 | Licenču serveris: divi izmēģinājumi kontam, licenču kodi, pārbaude serverī; izmēģinājumu dati saglabājas (sākotnēji: Licenču serveris, izmēģinājumi, organizāciju vietas, kodi) | gaida aprobāciju | – | r9jpnf | jā | jā | jā | – | – | – | Agrāk trīs izmēģinājumi un organizāciju vietas; tagad divi (L30). Organizāciju vietas ir atsevišķi: 10-06 · Standarts S02 |
+| 10-01 | Licenču serveris: divi izmēģinājumi kontam, licenču kodi, pārbaude serverī; izmēģinājumu dati saglabājas (sākotnēji: Licenču serveris, izmēģinājumi, organizāciju vietas, kodi) | gaida aprobāciju | – | r9jpnf | jā | jā | jā | – | – | B-24 | Agrāk trīs izmēģinājumi un organizāciju vietas; tagad divi (L30). Organizāciju vietas ir atsevišķi: 10-06 · Standarts S02 · Izmēģinājumu dati: jaunākais lēmums L50 (bez licences vēsturi neglabā) groza L30 |
 | 10-02 | Cenas un licences veids (tavs lēmums) | atlikts | – | – | – | – | – | – | – | – | Vajag līdz 1.0 (L16, 30.12.); lēmums pagaidām atlikts (L1) |
 | 10-03 | Īpašnieka panelis: licenču kodi, atlaides un bezmaksas licences; licences izsniedz manuāli | gaida aprobāciju | – | r9jpnf | jā | jā | jā | – | – | – | L31, 01.01.; pēc 10-01. Termiņš, pagarināšana, atsaukšana un maksājuma atzīme pēc 01.01. uzdevuma · Standarts S05, S06, S08, S12 |
 | 10-04 | Licences apliecība darbam bez interneta uz 30 dienām | gaida aprobāciju | – | r9jpnf | jā | jā | jā | – | – | – | L32, 01.01.; kopā ar 10-01 · Standarts S15 |
-| 10-05 | Programmas tekstos un noteikumos divi izmēģinājumi, nevis trīs (LV un EN) | gaida aprobāciju | – | r9jpnf | jā | jā | jā | – | – | – | Divi izmēģinājumi kodā un tekstos (zarā i44km8); nav testa vidē · Standarts S11 |
+| 10-05 | Programmas tekstos un noteikumos divi izmēģinājumi, nevis trīs (LV un EN) | gaida aprobāciju | – | r9jpnf | jā | jā | jā | – | – | – | Divi izmēģinājumi kodā un tekstos (testa vidē kopš 0.84.0) · Standarts S11 |
 | 10-06 | Organizāciju vietas: viena licence vairākiem vadītājiem | atlikts | – | – | – | – | – | – | – | – | Pēc 1.0: šobrīd katram vadītājam sava licence (L35, 01.01.) |
 | 10-07 | Automatizēta licenču pārdošana | atlikts | – | – | – | – | – | – | – | – | Nākamajās versijās (L31, 01.01.) |
 | 10-08 | Licences, izmēģinājumi, beta un lietotāji pie iekšējā DRYRAY ID; vēlāk vairāki pieteikšanās veidi bez apvienošanas pēc e-pasta | gaida aprobāciju | – | r9jpnf | jā | jā | jā | – | – | – | L45, 02.01. 0.88.0 testa vidē (migrācija 0003); pārbaudīts tikai imitēti · Standarts S03 |
 | 10-09 | Vienots konta ceļš sākuma ekrānā, ieslēgta licences kontrole testa vidē un DRYRAY ADMIN četrās sadaļās | gaida aprobāciju | – | r9jpnf | jā | jā | jā | – | – | – | L46, 02.01. 0.88.0 testa vidē; pārbaudīts tikai imitēti; gaida tavu pārbaudi · Standarts S01, S04, S05, S13, S17, S18 |
 | 10-10 | Viena pilna licence; piešķiršana arī pēc e-pasta pirms reģistrācijas; fiksēts, no aktivizācijas skaitīts un beztermiņa termiņš; brīdinājumi 30, 7 un 1 dienu iepriekš; pēctermiņa nav | gaida aprobāciju | 0.89.0 | r9jpnf | jā | jā | jā | – | – | – | 0.89.0 testa vidē; pārbaudīts tikai imitēti · Standarts S08, S09, S10, S14 |
 | 10-11 | Izmēģinājumu skaits un termiņš regulējams ADMIN, papildu izmēģinājumi lietotājam | gaida aprobāciju | 0.89.0 | r9jpnf | jā | jā | jā | – | – | – | 0.89.0 testa vidē; pārbaudīts tikai imitēti · Standarts S11 |
-| 10-12 | ADMIN savā adresē ar Cloudflare Access un divpakāpju apstiprinājumu; darbību žurnāls, sesijas | plānots | – | – | – | – | – | – | – | – | Audits: docs/uzdevumi/10_licences.md (zars i44km8) · Standarts S06, S07 |
+| 10-12 | ADMIN savā adresē ar Cloudflare Access un divpakāpju apstiprinājumu; darbību žurnāls, sesijas | izstrādē | 0.91.0 | – | – | – | – | – | – | – | Daļēji: savā adresē testa vidē kopš 0.91.0, Access un īpašnieka pārbaude serverī; CI pārbaude izturēta, tava pirmā ieeja pierakstīta HANDOFF, soļi AP-204 līdz AP-207 nav atzīmēti. Nav: žurnāla skats, sesijas, pieprasījumu limits · Standarts S06, S07 |
 | 10-13 | D1 ikdienas rezerves kopijas atsevišķi, atjaunošanas pārbaude un statuss ADMIN | plānots | – | – | – | – | – | – | – | – | Audits: docs/uzdevumi/10_licences.md (zars i44km8) · Standarts S16 |
 | 10-14 | Demonstrācija bez konta ar izdomātiem datiem | plānots | – | – | – | – | – | – | – | – | Audits: docs/uzdevumi/10_licences.md (zars i44km8) · Standarts S11 |
 | 10-15 | Beta testētāji testa vidē pieslēdzas ar Google, ne kopīgo frāzi | plānots | – | – | – | – | – | – | – | – | Audits: docs/uzdevumi/10_licences.md (zars i44km8) · Standarts S12 |
@@ -215,7 +215,7 @@ Kolonnas: U uzbūvēts, A automātiski pārbaudīts (imitācija), T testa vidē,
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 12-01 | Privāts repozitorijs un domēns dryray.lv (pieejamība jāpārbauda) | plānots | – | – | – | – | – | – | – | – | – |
 | 12-02 | Juridiskā persona, rekvizīti un juridiskā pārbaude | atlikts | – | – | – | – | – | – | – | – | Vajag līdz 1.0 (L16, 30.12.); lēmums pagaidām atlikts (L1) |
-| 12-03 | Sākumlapa, privātuma politika, pārdošanas noteikumi | plānots | – | – | – | – | – | – | – | – | – |
+| 12-03 | Sākumlapa, privātuma politika, pārdošanas noteikumi | plānots | – | – | – | – | – | – | – | B-24, B-25 | – |
 
 ## 13. Sensoru mērķi
 

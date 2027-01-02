@@ -37,6 +37,53 @@ Lapa ir projekta vadības centrs: paralēlie darbi, rinda uz testa vidi, aprobā
 
 ## Outland konts
 
+### Gatavības audits pirms 1.0 (W36, 02.01.2027. vakarā)
+
+Zars `claude/project-thread-huyjps`, tikai dokumenti; programmas kods, citi zari un vides nav mainītas. Neatkarīgi pārbaudīts: abu kontu zari un kods (0.91.0 un 0.92.0), CONTROL, standarts V1.2, publiskā un testa vide. Darbu saraksts ir [noslēguma plāns P0–P3](nodosana/PLANS_1_0.md#noslēguma-plāns-p0p3), aprobācija: [prioritātes](nodosana/APROBACIJAS_PLANS.md#prioritātes). Abus ģenerē no CONTROL laukiem `plan`; šeit tos nedublē.
+
+**Izstrādes progress nav publicēšanas gatavība.**
+
+| Rādītājs (1.0 apjoms: 153 prasības) | Skaits |
+|---|---|
+| Uzbūvēts | 130 no 153 (85 %) |
+| Automātiski pārbaudīts (imitācija) | 121 no 143 attiecināmajām |
+| Testa vidē | 108 no 134 attiecināmajām |
+| Publicēts | 32 no 140 attiecināmajām |
+| Īpašnieks praktiski apstiprinājis | 9 no 141 (6 %), visi agrākās versijās |
+| Nav pabeigts | 23 |
+| Pēc 1.0 | 6 (idejas NA01–NA27 atsevišķi) |
+| Aprobācijas soļi | 4 no 200 „strādā” |
+
+**Secinājums: publicēšanai nav gatavs.** Šķēršļi: publiskā servera, D1 un ADMIN nav; nav D1 kopiju; konta datus nevar izdzēst; privātuma teksts ir pretrunīgs; datu pārzinis nav noteikts; galvenie ceļi ar īstu aprīkojumu un Google kontu nav aprobēti.
+
+**Standarts V1.2 pret 0.92.0 kodu** (10. posma tabula apraksta 0.88.0; šī ir audita aina, prasību statusi paliek CONTROL):
+
+| S | Stāvoklis | Trūkst |
+|---|---|---|
+| S01 | Izpildīts | – |
+| S02 | Tikai testa vidē | Publiskais Worker, D1, atslēgas, ADMIN (10-01) |
+| S03 | Izpildīts, imitācija | Īsts Google konts |
+| S04 | Daļēji | Dalībnieki, grupas, profils un kurss nav kontam (B-21) |
+| S05 | Daļēji | Īpašnieku atpazīst pēc verificēta e-pasta, ne pastāvīgā ID (10-12) |
+| S06 | Daļēji | Žurnāla skats, nelabojams žurnāls, sesijas, kopiju statuss; mēģinājumu limits tikai kodiem (10-12, 10-13) |
+| S07 | Uzbūvēts testa vidē | AP-204 līdz AP-207 nav atzīmēti |
+| S08, S09 | Izpildīts, imitācija | Aprobācija (AP-195, AP-196, AP-198) |
+| S10 | Daļēji | Stāvokļi „Demonstrācija” un „Nepieciešama licences pārbaude” |
+| S11 | Daļēji | Demonstrācija bez konta (10-14) |
+| S12 | Daļēji | Testa un publiskās vides beta piekļuve atsevišķi (10-15) |
+| S13 | Izpildīts, imitācija | Regresija pēc 0.92.0 |
+| S14 | Gandrīz | Beta 14 dienu eksporta periods nav parādīts atsevišķi; B-21 |
+| S15 | Daļēji | Produkta, vides un atslēgas numurs apliecībā, atslēgu maiņa (10-04) |
+| S16 | Nav | Dienas kopijas, atjaunošanas pārbaude, statuss (10-13); ir tikai D1 atjaunošanas punkts pirms migrācijām |
+| S17 | Tikai imitācija | Īsti Google konti |
+| S18 | Fails identisks (SHA-256 sakrīt) | 10. posma S tabula jāatjauno uz 0.92.0 |
+
+**Integrācija:** `r9jpnf` galā jau ir 0.92.0 kods, bet testa vidē ir 0.91.0; GitHub pilnais komplekts uz `e98fb75` tika atcelts, nevis izturēts. Push uz `r9jpnf` bez `[skip ci]` to izvietotu. Izmēģinājuma apvienojums `r9jpnf` + `n9j6ui` (tikai lokāli) ir bez konfliktiem; uz tā izturētas pārbaudes `licences-serveris` (139), `konta`, `drive`, `dalibnieku-dati`, `versija`, `bezinterneta`. Pilnais komplekts nav laists.
+
+**Jāņa kontam:** pēc `n9j6ui` ielikšanas pārņem šo commit ar `git cherry-pick`, tad vēlreiz palaid `registri.py` ar jaunāko data.json. Jauni defekti B-24 un B-25. L43 dokumentos un CONTROL nozīmē divus dažādus lēmumus (beta statuss; zonu punkti un kodi).
+
+**Gaida īpašnieku:** L55 (1.0 apjoms), L1, ADMIN makets, aprobācija.
+
 **Kvalitātes pārbaude pirms 1.0 (W35, 02.01.), zars `claude/project-thread-n9j6ui`, NAV testa vidē.** Īpašnieks 02.01. atļāva (L54): Jāņa konts to ielej 0.92.0, izpilda pilno komplektu un izvieto kopā. No `r9jpnf` 0.91.0; versijas numurs nav mainīts. Saplūst bez konfliktiem ar `i44km8` 0.92.0 (izmēģināts, nav saglabāts).
 
 Salabots (CONTROL B-15 līdz B-20), pārbaudīts tikai ar imitāciju:
