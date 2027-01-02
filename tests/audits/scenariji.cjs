@@ -278,7 +278,10 @@ const G = {
       await p.click('#startAllBtn');
       await p.waitForTimeout(5000);
       for (let i = 0; i < 5; i++) { await shot(p, 0); await shot(p, 1); }
+      // Noslogotā datorā īss uzplaiksnījums var pazust: nepabeigtu sēriju pabeidz ar vēl vienu šāvienu.
+      const open = () => p.$$eval('.shooter', (l) => l.map((e, k) => (e.textContent.includes('50') ? -1 : k)).filter((k) => k >= 0));
       await p.waitForTimeout(2500);
+      for (let i = 0, left = await open(); i < 3 && left.length; i++, left = await open()) { for (const k of left) await shot(p, k); await p.waitForTimeout(1500); }
       return head;
     };
     await card(p, 'Otrdienas grupa');
