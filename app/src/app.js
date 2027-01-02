@@ -60,11 +60,12 @@ import { showLessonQr } from './flow/register.js';
 import { currentLesson, laneNames, loadQueue, queueActions, watchLesson, loadLesson } from './flow/lesson.js';
 import { laneBlock, watchLanes } from './flow/lanes.js';
 import { startNotices } from './flow/notify.js';
-import { authChanged, onAuth, setAuthProvider } from './account/auth.js';
+import { authChanged, currentUser, onAuth, setAuthProvider } from './account/auth.js';
+import { enforced } from './access/licence.js';
 import { initSync, onSync, syncState } from './sync/sync.js';
 import { initStats } from './access/stats.js';
 import { initSurveys } from './access/survey.js';
-import { admit, initGate } from './access/gate.js';
+import { admit, initGate, needSignIn, watchEntry } from './access/gate.js';
 import { initAccessHome } from './access/home.js';
 import { GOOGLE_CLIENT_ID } from './account/config.js';
 import { googleProvider } from './account/google.js';
@@ -228,8 +229,19 @@ const TITLES = { vingrinajumi: 'home.exercises', duelis: 'home.duel', nodarbiba:
 function setAppbar() {
   const route = currentRoute();
   const view = document.body.dataset.view;
-  const isHome = screen === 'setup' && (view === 'solo' || view === 'instructor');
+  const isWho = screen === 'setup' && view === 'who';
+  const isHome = isWho || (screen === 'setup' && (view === 'solo' || view === 'instructor'));
   el('appbar').dataset.mode = isHome ? 'home' : 'page';
+  // Sākuma ekrānā vides vēl nav: tās vietā galvenē ir konts.
+  const account = el('roleLink');
+  account.href = isWho ? '#/konts' : '#/kas';
+  account.dataset.route = isWho ? 'konts' : 'kas';
+  account.title = t(isWho ? 'menu.account' : 'menu.switch');
+  account.dataset.i18nAttr = `title:${isWho ? 'menu.account' : 'menu.switch'}`;
+  if (isWho) put(el('roleName'), 'bar.account');
+  el('whoTitle').dataset.i18n = needSignIn() ? 'who.signInTitle' : 'who.title';
+  put(el('whoTitle'), el('whoTitle').dataset.i18n);
+  document.querySelector('#setup .who-cards').classList.toggle('hidden', needSignIn());
   const key = screen === 'info' ? `nav.${route === 'konts-privatums' ? 'kontsPrivatums' : route}`
     : screen !== 'setup' ? null : TITLES[route];
   if (key) put(el('pageTitle'), key); else putRaw(el('pageTitle'), screen === 'setup' ? 'DRYRAY' : '');
@@ -249,7 +261,7 @@ const role = () => (phone ? 'solo' : saved.role);
 
 function viewFor(route) {
   if (route === 'izglitiba') return 'edu';
-  if (!phone && (route === 'kas' || !role())) return 'who';
+  if (needSignIn() || (!phone && (route === 'kas' || !role()))) return 'who';
   if (route === 'kas') return 'solo';
   if (phone && (route === 'nodarbiba' || route === 'dalibnieki')) return 'solo';
   if (route === 'vingrinajumi' || route === 'duelis') return 'exercises';
@@ -1053,6 +1065,8 @@ initStats();
 initSurveys();
 initGate(currentLesson);
 initAccessHome();
+watchEntry(() => { if (screen === 'setup') render(false); });
+onAuth(() => { if (currentRoute() === 'pieteikties' && currentUser() && enforced()) go(''); });
 initSync({
   get: () => Object.fromEntries(['exercise', 'shotCount'].filter((k) => saved.solo?.[k] !== undefined).map((k) => [k, saved.solo[k]])),
   set(values) {

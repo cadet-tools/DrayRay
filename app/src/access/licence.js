@@ -58,6 +58,9 @@ const stored = () => {
   try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (_) { return null; }
 };
 
+// Šajā pārlūkā ir derīga apliecība (licencēts darbs bez pieteikšanās un bez interneta).
+export const hasCertificate = async () => !!(await readCertificate(stored()));
+
 // Saņem stāvokli no servera un atjauno apliecību. Atsauktas licences apliecību izmet.
 export async function refresh(action = 'me', extra = {}) {
   const reply = await call(action, extra);

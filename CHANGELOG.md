@@ -2,6 +2,11 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
+## [Nākamā versija] – uzbūvēts zarā, vēl nav testa vidē
+
+- Testa vidē viss sākas ar pieslēgšanos: bez tās sākuma ekrānā nav izvēles „Individuāli / Vadītājs” (izņemot derīgu apliecību šajā pārlūkā un aprobācijas režīma īpašnieku). Pievienošanās nodarbībai paliek bez konta.
+- Sākuma ekrānā ir tā pati galvene kā pārējā programmā: konts, Studio, ceļvedis un izvēlne.
+
 ## [0.89.0] – 2027-01-02 (testa vidē)
 
 - Viena pilna DRYRAY licence (standarts V1.1, S08): atsevišķas personīgās un vadītāja licences vairs neveido; esošās licences, termiņi un vēsture saglabāti (migrācija 0004).

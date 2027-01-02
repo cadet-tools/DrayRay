@@ -792,6 +792,8 @@ const TEXTS = {
   'srv.q.bugs': ['Apraksti konstatētās problēmas.', 'Describe the problems you found.'],
   'srv.q.ideas': ['Ko uzlabot vai pievienot?', 'What should be improved or added?'],
   'nav.beta': ['Beta testētāji', 'Beta testers'],
+  'who.signInTitle': ['Sāc ar pieslēgšanos', 'Start by signing in'],
+  'bar.account': ['Konts', 'Account'],
   'who.trials': [{ zero: 'Izmēģini DRYRAY bez maksas: {n} reizes.', one: 'Izmēģini DRYRAY bez maksas: {n} reize.', other: 'Izmēģini DRYRAY bez maksas: {n} reizes.' }, { one: 'Try DRYRAY free of charge: {n} time.', other: 'Try DRYRAY free of charge: {n} times.' }],
   'who.afterTrials': ['Pēc izmēģinājumiem vajag licenci. Licences kodu izsniedz programmas īpašnieks.', 'After the trials you need a licence. The owner of the app issues licence codes.'],
   'who.how': ['Kā iegūt piekļuvi', 'How to get access'],

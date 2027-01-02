@@ -2,7 +2,7 @@
 // var apskatīt un eksportēt vienmēr. Izmēģinājumu skaita serveris; tas ir izmantots, kad pabeigta pirmā sērija.
 import { currentUser, onAuth } from '../account/auth.js';
 import { toast } from '../ui.js';
-import { enforced, mayStart, useTrialOnServer } from './licence.js';
+import { enforced, hasCertificate, mayStart, onLicence, useTrialOnServer } from './licence.js';
 import { gateNewSession } from './survey.js';
 
 const PASS = 'dryray_pass_v1'; // atļautā nodarbība
@@ -21,6 +21,21 @@ export const queuedTrials = (sub) => read(QUEUE, []).filter((x) => x.sub === sub
 // Testa vidē īpašnieks, kas ienācis aprobācijas režīmā (to pārbauda testa vides serveris), drīkst pārbaudīt programmu
 // arī bez Google pieteikšanās. Pieteiktam kontam noteikumi ir parastie. Publiskajā vidē šādas adreses nav.
 const approver = () => fetch('./aprobacija/es', { cache: 'no-store' }).then((r) => r.json()).then((r) => r.owner === true, () => false);
+
+// Viss sākas ar pieteikšanos: bez tās sākuma ekrānā nav vides izvēles. Izņēmumi: derīga apliecība šajā pārlūkā
+// un aprobācijas režīma īpašnieks. Kur licences kontroles nav, ekrāns ir kā agrāk.
+let pass = false;
+export const needSignIn = () => enforced() && !currentUser() && !pass;
+export function watchEntry(changed) {
+  let shown = needSignIn();
+  const check = async () => {
+    pass = enforced() && !currentUser() && (await hasCertificate() || await approver());
+    if (needSignIn() !== shown) { shown = !shown; changed(); }
+  };
+  onAuth(check);
+  onLicence(check);
+  check();
+}
 
 // session: treniņa logs jau atvērts. Nodarbību par iesāktu uzskata tikai, ja tā ir atļauta pēdējās 12 stundās.
 export async function admit(session = null) {
