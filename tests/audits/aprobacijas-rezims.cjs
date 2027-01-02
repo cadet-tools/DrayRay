@@ -304,7 +304,7 @@ const TESTS = {
 const norm = (d) => spawnSync('diff', ['-rq', '--exclude=config.js', path.join(d, 'src'), path.join(pub, 'src')], { encoding: 'utf8' }).stdout.trim();
     ok(!norm(path.join(dir, 'site')), 'programmas kods testa un publiskajā būvē ir viens un tas pats');
     const config = (d) => fs.readFileSync(path.join(d, 'src/access/config.js'), 'utf8');
-    ok(!/https?:/.test(config(pub)) && /dryray-api-test\./.test(config(path.join(dir, 'site'))) && !/dryray-api/.test(fs.readFileSync(path.join(pub, 'sw.js'), 'utf8')), 'licenču serveris ir tikai testa būvē');
+    ok(!/https?:/.test(config(pub)) && /dryray-api-test\./.test(config(path.join(dir, 'site'))) && /LICENCE_PUBLIC_KEY = ''/.test(config(pub)) && /LICENCE_PUBLIC_KEY = 'MII/.test(config(path.join(dir, 'site'))) && !/dryray-api/.test(fs.readFileSync(path.join(pub, 'sw.js'), 'utf8')), 'licenču serveris ir tikai testa būvē');
   }
 };
 (async () => {

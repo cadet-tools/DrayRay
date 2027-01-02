@@ -63,7 +63,7 @@ Izvietošana: „Testa vide” darbs `cloudflare.yml` pēc programmas izpilda mi
 ## Vēl nav
 
 - Pārbaude pirms sākšanas (`mayStart`) un izmēģinājuma pieraksts pēc sērijas nav pieslēgti; `ENFORCE = false`.
-- Apliecību darbam bez interneta neizsniedz, kamēr nav `LICENCE_PRIVATE_KEY` un programmā nav publiskās atslēgas.
+- Apliecību darbam bez interneta neizsniedz, kamēr Worker nav `LICENCE_PRIVATE_KEY`. Testa vides publiskā atslēga ir būvē (`cloudflare/build-test.cjs`, no 0.87.0).
 
 ## Kas jāizdara īpašniekam (pēc pirmās izvietošanas)
 

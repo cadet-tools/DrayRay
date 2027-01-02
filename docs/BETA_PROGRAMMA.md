@@ -23,4 +23,4 @@ Viss zemāk ir uzbūvēts un pārbaudīts **tikai imitēti** (`tests/audits/lice
 
 ## Turpināšanas punkts
 
-Atlicis: īpašnieka Cloudflare Secret `OWNER_EMAIL` un `LICENCE_PRIVATE_KEY`, publiskā atslēga programmā, aprobācija (CONTROL) un pārbaude ar īstu Cloudflare un Google.
+Atlicis: īpašnieka Cloudflare Secret `OWNER_EMAIL` un `LICENCE_PRIVATE_KEY`, aprobācija (CONTROL) un pārbaude ar īstu Cloudflare un Google.
