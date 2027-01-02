@@ -1,11 +1,11 @@
 {
- "updated": "2027-01-02T10:37:29Z",
+ "updated": "2027-01-02T10:52:59Z",
  "versions": {
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
   "publicUrl": "https://dryray.cadet-latvia.workers.dev",
-  "test": "0.87.0",
-  "testNote": "licences ar īsto testa serveri, DRYRAY ADMIN, beta testētāju anketas; gaida tavu pārbaudi ar īstu Google kontu",
+  "test": "0.88.0",
+  "testNote": "konts, licences un DRYRAY ADMIN, licences kontrole ieslēgta; gaida tavu pārbaudi ar īstu Google kontu",
   "testUrl": "https://dryray-tests.cadet-latvia.workers.dev",
   "deploying": []
  },
@@ -16,7 +16,7 @@
  "ask": [
   "Aprobē testa versiju 0.86.0 testa vidē ar slēdzi „Aprobācija”. Jaunie soļi ir AP-174 līdz AP-181; lapām ar numuriem 13–48 vajag īstu kameru. Gaida arī 0.82.0–0.85.0 soļi",
   "Fiziskie testi: notiek; vēl jāpārbauda ar global shutter kameru un IR lāzeru (arī projektors).",
-  "Aprobē 0.87.0 ar īstu Google kontu: licences un beta anketas (AP-170–173, AP-182–186)."
+  "Aprobē 0.88.0 ar īstu Google kontu: konts, licences un ADMIN (AP-187–AP-193; arī AP-170–173, AP-182–186)."
  ],
  "next": [
   "Tava praktiskā aprobācija vienotajā testa versijā",
@@ -3016,41 +3016,51 @@
      "id": "10-08",
      "t": "Licences, izmēģinājumi, beta un lietotāji pie iekšējā DRYRAY ID; vēlāk vairāki pieteikšanās veidi bez apvienošanas pēc e-pasta",
      "d": "2027-01-02",
-     "st": "built",
+     "st": "approval",
      "facts": {
       "built": true,
-      "auto": true
+      "auto": true,
+      "test": true
      },
      "na": [],
      "agent": "Claude (Jāņa konts)",
-     "n": "L45, 02.01. 0.88.0 zarā i44km8 (migrācija 0003); pārbaudīts tikai imitēti; nav testa vidē · Standarts S03",
+     "n": "L45, 02.01. 0.88.0 testa vidē (migrācija 0003); pārbaudīts tikai imitēti · Standarts S03",
      "history": [
       [
        "2027-01-02T10:06:23Z",
        "built"
+      ],
+      [
+       "2027-01-02T10:52:59Z",
+       "approval"
       ]
      ],
-     "s": "built"
+     "s": "test"
     },
     {
      "id": "10-09",
      "t": "Vienots konta ceļš sākuma ekrānā, ieslēgta licences kontrole testa vidē un DRYRAY ADMIN četrās sadaļās",
      "d": "2027-01-02",
-     "st": "built",
+     "st": "approval",
      "facts": {
       "built": true,
-      "auto": true
+      "auto": true,
+      "test": true
      },
      "na": [],
      "agent": "Claude (Jāņa konts)",
-     "n": "L46, 02.01. 0.88.0 zarā i44km8; pārbaudīts tikai imitēti; gaida tavu apstiprinājumu testa videi · Standarts S01, S04, S05, S13, S17, S18",
+     "n": "L46, 02.01. 0.88.0 testa vidē; pārbaudīts tikai imitēti; gaida tavu pārbaudi · Standarts S01, S04, S05, S13, S17, S18",
      "history": [
       [
        "2027-01-02T10:06:23Z",
        "built"
+      ],
+      [
+       "2027-01-02T10:52:59Z",
+       "approval"
       ]
      ],
-     "s": "built"
+     "s": "test"
     },
     {
      "id": "10-10",
@@ -4797,6 +4807,10 @@
   [
    "2027-01-02",
    "Jānis: gaidīt CADET.LV standarta 1.1 redakciju; no standarta atkarīgā izstrāde apturēta."
+  ],
+  [
+   "2027-01-02",
+   "0.88.0 testa vidē (konts, licences, DRYRAY ADMIN); saglabāts CADET.LV standarts V1.1 (L49)."
   ]
  ],
  "decide": [
@@ -4804,9 +4818,7 @@
   "Vai pamatkursa astoņu nodarbību teksti der?",
   "Vai DRYRAY esošajiem lietotājiem vajag pārejas periodu, kad licences kontroli ieslēgs publiski?"
  ],
- "queue": [
-  "0.88.0 Konta, licenču un ADMIN integrācija: gaida pārbaudes"
- ],
+ "queue": [],
  "deploy": [
   {
    "id": "D1",
@@ -5104,12 +5116,13 @@
    "agent": "Claude (Jāņa konts)",
    "branch": "claude/project-thread-i44km8",
    "pr": "https://github.com/cadet-tools/DrayRay/pull/34",
-   "checks": "Skartās grupas un vizuālā pārbaude lokāli (imitācija); pilnais komplekts GitHub iet",
+   "checks": "GitHub pilnais komplekts izturēts; testa vides un testa API dzīvā pārbaude izturēta, migrācija 0003 izpildīta, būve b4065ad (imitācija, ne īsts Google)",
    "order": 13,
    "depends": "0.87.0",
    "why": "Tavs vārds 02.01.: kartītē „Jā, liec” par 0.88.0 testa vidē",
-   "state": "checks",
-   "changed": "2027-01-02T10:08:29Z"
+   "state": "ready",
+   "changed": "2027-01-02T10:52:59Z",
+   "done": true
   }
  ],
  "work": [
@@ -5206,11 +5219,11 @@
    "agent": "Claude (Jāņa konts)",
    "branch": "claude/project-thread-i44km8",
    "pr": "",
-   "ver": "0.87.0",
+   "ver": "0.88.0",
    "started": "",
-   "last": "2027-01-02T10:06:23Z",
+   "last": "2027-01-02T10:52:59Z",
    "status": "doing",
-   "blockers": "0.88.0 gatava zarā i44km8, gaida apstiprinājumu testa videi; 0.87.0 aprobācija ar īstu Google kontu (AP-170–173, AP-182–186)",
+   "blockers": "0.88.0 testa vidē; gaida īpašnieka aprobāciju ar īstu Google kontu (AP-187–193, AP-170–173, AP-182–186)",
    "resume": "https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-i44km8/docs/HANDOFF.md",
    "items": [
     "10-01",
@@ -6235,9 +6248,88 @@
    "later": false,
    "answer": "",
    "date": ""
+  },
+  {
+   "id": "L49",
+   "q": "CADET.LV Accounts & Licensing Standard V1.1",
+   "why": "Galīgā redakcija abiem produktiem; aizstāj L47 (V1.0)",
+   "prio": "augsta",
+   "impact": "10. posms; S01–S18 statuss: docs/uzdevumi/10_licences.md",
+   "blocking": false,
+   "later": false,
+   "answer": "Saglabāts docs/CADET-ACCOUNTS-LICENSING-STANDARD.md (SHA-256 7ba8a9d96c34b3179a3e9d1949fc0304cbb054a58171eceb5b695a327f0fad26)",
+   "date": "2027-01-02"
   }
  ],
  "approvals": [
+  {
+   "id": "A24",
+   "ver": "0.88.0",
+   "deployed": "2027-01-02T10:52:59Z",
+   "items": [
+    "10-01",
+    "10-03",
+    "10-04",
+    "10-08",
+    "10-09"
+   ],
+   "fixes": "Konts sākuma ekrānā, 2 izmēģinājumi, ieslēgta licences kontrole, DRYRAY ADMIN četrās sadaļās, iekšējais lietotāja ID. Viss no 0.87.0 paliek",
+   "retests": "AP-170 līdz AP-173 un AP-182 līdz AP-186 pārbauda šajā versijā",
+   "how": "Vajag īpašnieka Google kontu un vēl vienu Google kontu. Pirmais solis ir pieslēgšanās: ja tā neizdodas, Google Cloud konsolē pievieno kontus pie „Test users”. Individuālā un vadītāja licence vēl ir atsevišķas; viena pilna licence pēc standarta V1.1 nāk vēlāk.",
+   "decision": "",
+   "bugs": [],
+   "links": [
+    [
+     "Testa vide",
+     "https://dryray-tests.cadet-latvia.workers.dev"
+    ]
+   ],
+   "checks": [
+    {
+     "id": "AP-187",
+     "t": "Sākuma ekrāns un pieslēgšanās ar Google",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-188",
+     "t": "Divi izmēģinājumi, trešais neatļauts",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-189",
+     "t": "Licence no lietotāju saraksta",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-190",
+     "t": "Aktivizācijas kods citā kontā",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-191",
+     "t": "Apturēta licence",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-192",
+     "t": "Licencēts darbs bez interneta",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-193",
+     "t": "DRYRAY ADMIN telefonā un parastam lietotājam",
+     "result": "none",
+     "note": ""
+    }
+   ],
+   "table": ""
+  },
   {
    "id": "A23",
    "ver": "0.87.0",
@@ -11214,7 +11306,8 @@
   "2027-01-02T10:08:29Z#c8d687",
   "2027-01-02T10:30:33Z#80fce9",
   "2027-01-02T10:33:13Z#e597d9",
-  "2027-01-02T10:37:29Z#2cb46a"
+  "2027-01-02T10:37:29Z#2cb46a",
+  "2027-01-02T10:52:59Z#38e2e7"
  ],
  "notes": [
   {
@@ -13414,16 +13507,16 @@
    "d": "01-02",
    "g": "Licences",
    "t": "Lietotāju uzskaite pie iekšējā DRYRAY ID, ne Google; vēlāk citi pieteikšanās veidi bez automātiskas apvienošanas pēc e-pasta (L45)",
-   "st": "open",
-   "e": "0.88.0 zarā i44km8, nav testa vidē"
+   "st": "done",
+   "e": "Testa vidē 0.88.0; nav aprobēts"
   },
   {
    "id": "PZ-276",
    "d": "01-02",
    "g": "Licences",
    "t": "Vienots Google konta, 2 izmēģinājumu, licences un ADMIN ceļš; kontrole ieslēgta pēc pārbaudēm (L46)",
-   "st": "open",
-   "e": "0.88.0 zarā i44km8, nav testa vidē"
+   "st": "done",
+   "e": "Testa vidē 0.88.0; nav aprobēts"
   },
   {
    "id": "PZ-277",
@@ -13431,7 +13524,7 @@
    "g": "Licences",
    "t": "Konsolidētais uzdevums pēc CADET.LV Accounts & Licensing Standard V1.0 (S01–S18); 14 dienu licences pēctermiņš atcelts",
    "st": "open",
-   "e": "Standarts saglabāts DrayRay zarā i44km8, atbilstība docs/uzdevumi/10_licences.md"
+   "e": "Standarts V1.1 saglabāts; atbilstība docs/uzdevumi/10_licences.md"
   }
  ],
  "modules": [
@@ -17762,6 +17855,121 @@
    "todoEn": "ADMIN → Beta testers: view the list and answers, download the CSV; pause and resume the beta licence.",
    "expect": "Testētājs, vērtējumi un komentāri redzami; CSV atveras; apturēta licence neder.",
    "expectEn": "The tester, ratings and comments show; the CSV opens; a paused licence does not work."
+  },
+  {
+   "id": "AP-187",
+   "m": "pamats",
+   "at": [
+    "konts"
+   ],
+   "req": [
+    "10-09"
+   ],
+   "t": "Sākuma ekrāns un pieslēgšanās ar Google",
+   "en": "Start screen and Google sign-in",
+   "todo": "Atver testa vidi privātā logā, apskati sākuma ekrānu un pieslēdzies ar īpašnieka Google kontu.",
+   "todoEn": "Open the test site in a private window, check the start screen and sign in with the owner Google account.",
+   "expect": "Pirms pieslēgšanās redzami 2 izmēģinājumi un Google poga; pēc tam konts, „Īpašnieks: pilna piekļuve” un DRYRAY ADMIN.",
+   "expectEn": "Before sign-in: 2 trials and the Google button; after: account, owner full access and DRYRAY ADMIN."
+  },
+  {
+   "id": "AP-188",
+   "m": "pamats",
+   "at": [
+    "konts"
+   ],
+   "req": [
+    "10-09",
+    "10-01"
+   ],
+   "t": "Divi izmēģinājumi, trešais neatļauts",
+   "en": "Two trials, the third refused",
+   "todo": "Ar citu Google kontu pabeidz divas sērijas, tad mēģini sākt trešo; atkārto citā ierīcē.",
+   "todoEn": "With another Google account finish two series, then try a third; repeat on another device.",
+   "expect": "Trešo nevar sākt arī citā ierīcē; rezultāti paliek apskatāmi; iesākta sērija netiek pārtraukta.",
+   "expectEn": "The third cannot start, also on another device; results stay visible; a running series is not interrupted."
+  },
+  {
+   "id": "AP-189",
+   "m": "pamats",
+   "at": [
+    "konts"
+   ],
+   "req": [
+    "10-09",
+    "10-03"
+   ],
+   "t": "Licence no lietotāju saraksta",
+   "en": "Licence from the user list",
+   "todo": "ADMIN → Lietotāji: izsniedz licenci testētāja kontam; tad tajā kontā sāc treniņu.",
+   "todoEn": "ADMIN → Users: grant a licence to the tester; then start training in that account.",
+   "expect": "Licence un termiņš redzami kontā; treniņu var sākt.",
+   "expectEn": "Licence and term shown in the account; training starts."
+  },
+  {
+   "id": "AP-190",
+   "m": "pamats",
+   "at": [
+    "konts"
+   ],
+   "req": [
+    "10-01",
+    "10-03"
+   ],
+   "t": "Aktivizācijas kods citā kontā",
+   "en": "Activation code in another account",
+   "todo": "ADMIN → Licences: izveido kodu, aktivizē to citā Google kontā; mēģini to pašu kodu vēlreiz.",
+   "todoEn": "ADMIN → Licences: create a code, activate it in another Google account; try the same code again.",
+   "expect": "Pirmoreiz licence aktivizējas, otrreiz kodu noraida.",
+   "expectEn": "The first activation works, the second is refused."
+  },
+  {
+   "id": "AP-191",
+   "m": "pamats",
+   "at": [
+    "konts"
+   ],
+   "req": [
+    "10-03"
+   ],
+   "t": "Apturēta licence",
+   "en": "Paused licence",
+   "todo": "ADMIN aptur testētāja licenci; testētājs pārlādē lapu, pieslēdzas un mēģina sākt treniņu.",
+   "todoEn": "Pause the tester licence in ADMIN; the tester reloads, signs in and tries to start.",
+   "expect": "Jaunu treniņu nevar sākt; savi dati paliek apskatāmi; pēc atjaunošanas var.",
+   "expectEn": "No new training; own data stays visible; after resuming it starts."
+  },
+  {
+   "id": "AP-192",
+   "m": "pamats",
+   "at": [
+    "konts"
+   ],
+   "req": [
+    "10-04"
+   ],
+   "t": "Licencēts darbs bez interneta",
+   "en": "Licensed work offline",
+   "todo": "Pieslēdzies ar licencētu kontu, tad atslēdz internetu, pārlādē lapu un sāc treniņu.",
+   "todoEn": "Sign in with a licensed account, go offline, reload and start training.",
+   "expect": "Treniņu var sākt bez interneta.",
+   "expectEn": "Training starts offline."
+  },
+  {
+   "id": "AP-193",
+   "m": "pamats",
+   "at": [
+    "konts"
+   ],
+   "req": [
+    "10-09"
+   ],
+   "t": "DRYRAY ADMIN telefonā un parastam lietotājam",
+   "en": "DRYRAY ADMIN on a phone and for a normal user",
+   "todo": "Īpašnieka kontā telefonā izej četras ADMIN sadaļas; parastā kontā pārbaudi, ka ADMIN nav.",
+   "todoEn": "On a phone go through the four ADMIN sections as owner; check a normal account has no ADMIN.",
+   "expect": "Sadaļas lasāmas un nav platākas par ekrānu; parastam lietotājam ADMIN nav pieejams.",
+   "expectEn": "Sections are readable and fit; a normal user has no ADMIN."
   }
  ],
  "branches": [
