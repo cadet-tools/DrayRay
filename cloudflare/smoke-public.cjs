@@ -36,7 +36,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     }
     ok(`${name}: programma atveras bez frāzes`, opened, problems);
     ok(`${name}: versija ${version}`, foot.includes(version), foot);
-    ok(`${name}: nav imitācijas joslas un testa zīmes`, !await page.$('.demo-bar, #testBadge') && await page.getAttribute('html', 'data-env') === 'public');
+    ok(`${name}: nav imitācijas joslas un testa zīmes`, !await page.$('.demo-bar, #testBadge'));
     await page.evaluate(() => { location.hash = '#/kas'; });
     if (await page.isVisible('[data-role=solo]')) await page.click('[data-role=solo]');
     await page.click('#trainBtn');

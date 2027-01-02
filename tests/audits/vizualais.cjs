@@ -198,10 +198,11 @@ async function run() {
         await p.route(base+'test-build.html', r=>r.fulfill({path:path.join(build,'index.html'),contentType:'text/html'}));
         await p.route(base+'vendor/opencv.js', r=>r.fulfill({path:path.join(build,'vendor/opencv.js'),contentType:'text/javascript'}));
         await p.goto(base+'test-build.html#/iestatijumi');
+        await p.waitForSelector('#testBadge');
         await p.waitForSelector('#intro',{state:'hidden'});
-        const badge=await p.locator('.env-badge:visible').first().boundingBox().catch(()=>null);
-        if (await p.getAttribute('html','data-env')!=='test' || !badge || badge.x<0 || badge.x+badge.width>width) fail(key,'testa zīme');
-        await p.screenshot({path:path.join(out,key+'-envBadge.png'),animations:'disabled'});
+        const badge=await p.locator('#testBadge').boundingBox();
+        if (!badge || Math.abs(badge.x+badge.width/2-width/2)>1 || badge.y>1 || badge.height>16) fail(key,'testa zīme');
+        await p.screenshot({path:path.join(out,key+'-testBadge.png'),animations:'disabled'});
         if (width===1366) {
           await p.goto(base+'targets/generator.html');
           await p.emulateMedia({media:'print'});

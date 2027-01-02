@@ -179,6 +179,7 @@ Jāņa lēmumi; CONTROL L28–L34. Aizstāj agrākos, kur tie atšķiras; pārē
 | L51 | „1.2 paņem lai vienoti” | [Standarts V1.2](CADET-ACCOUNTS-LICENSING-STANDARD.md) saglabāts nemainītā veidā un aizstāj V1.1 (L49); abiem produktiem viena redakcija. DRYRAY uzvedību nemaina | 02.01.2027. |
 | L52 | „Pabeigt ADMIN nodalīšanu atsevišķā Worker `dryray-admin-test` ar neatkarīgu adresi […] Nodrošināt servera pusē Cloudflare Access identitātes un administratora tiesību pārbaudi […] Darbus veikt tikai testa vidē”; „Izmanto esošo politiku CADET ADMIN MFA” | 0.91.0: ADMIN savā adresē, Access un īpašnieka pārbaude serverī; vecais ceļš aizveras pēc pirmās ieejas | 02.01.2027. |
 | L53 | „DRYRAY saskarnei jābūt profesionālai, konsekventai un intuitīvi saprotamai bez liekiem paskaidrojumiem, ievērojot īpašnieka apstiprinātos maketus un V1.2 standartu.” BOOT, sākuma ekrāns un „Mans konts” ar sānu navigāciju pēc maketiem; tie aizstāj agrāko konta lapu (02.01.2027.) | Īpašnieka 0.90.0 aprobācijā konstatētie defekti; [maketi](dizaina-atsauces/README.md) | 10. posms |
+| L54 | „Tajā vietā nevajag žetonus. Žetoni ir tikai, lai lietotājs saprastu savu licenci, tas nav visur jābāž. Testa vide uzliec atpakaļ augšā, tas ir neatkarīgs” (02.01.2027.). Aizstāj 0.90.0 vides žetonu pie logotipa (A variantu) | Vides zīme ir tikai testa videi, augšā centrā; publiskajā vidē tās nav |
 
 ## Neatrisinātie jautājumi
 

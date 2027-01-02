@@ -4,8 +4,8 @@ Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](
 
 ## [0.92.0] – 2027-01-02 (sagatavota, vēl nav testa vidē)
 
-- BOOT ekrānā ir tikai logotips un sarkanā josla (vides žetona vairs nav).
-- Sākuma ekrāns pēc apstiprinātā maketa: „Pieslēgties ar Google” (izmēģinājumu skaits no ADMIN iestatījumiem) un „Pievienoties nodarbībai, Bez konta” kā divas vienādas kartītes; zem tām „Demonstrācija” (Izstrādē) un „Kā iegūt licenci”; galvenē vides žetons, ceļvedis un izvēlne.
+- Vides žetonu pie logotipa vairs nav nekur; testa vidē atgriezta agrākā mazā zīme augšā centrā „TESTA VIDE · versija” (arī ADMIN adresē), publiskajā vidē zīmes nav (L54).
+- Sākuma ekrāns pēc apstiprinātā maketa: „Pieslēgties ar Google” (izmēģinājumu skaits no ADMIN iestatījumiem) un „Pievienoties nodarbībai, Bez konta” kā divas vienādas kartītes; zem tām „Demonstrācija” (Izstrādē) un „Kā iegūt licenci”; galvenē ceļvedis un izvēlne.
 - „Mans konts” pēc maketa: sānu navigācija (Pārskats, Licence un izmēģinājumi, Beta programma, Dati un sinhronizācija, Privātums); licences statuss, termiņš un brīdinājumi, licenču vēsture, izmēģinājumu limits un atlikums, bezsaistes apliecības statuss, Google Drive. Nepieslēgtam tās vietā ir pieslēgšanās; izrakstīšanās atgriež sākumā.
 - Testa serveris paša konta atbildē pievieno izmēģinājumu limitu, licenču vēsturi, iesniegtās anketas un atbrīvojumus (bez kodiem un piezīmēm, bez jaunas datu glabāšanas).
 - Pārbaudīts tikai imitēti.

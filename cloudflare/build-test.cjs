@@ -31,12 +31,10 @@ fs.copyFileSync(path.join(cv, 'dist/opencv.js'), path.join(out, 'vendor/opencv.j
 fs.copyFileSync(path.join(cv, 'LICENSE'), path.join(out, 'vendor/opencv-LICENSE.txt'));
 edit('src/aruco-opencv.js', 'https://docs.opencv.org/4.x/opencv.js', './vendor/opencv.js');
 
-// Vides žetons pie logo (app/css/env.css): vidi ieraksta būve, pirmkodā tās nav (lokālā). Testa vidē paliek arī neredzams
-// #testBadge ar versiju un commit: to lasa aprobācija, izstrādātāja režīms un izvietošanas pārbaude.
+// Maza zīme augšā centrā, lai testa vidi nesajauc ar publisko. Tā neko neaizsedz un klikšķus netver.
 const version = fs.readFileSync(path.join(root, 'app/src/version.js'), 'utf8').match(/APP_VERSION = '([^']+)'/)[1];
 const commit = (process.env.GITHUB_SHA || 'local').slice(0, 7);
-for (const page of ['index.html', 'projector.html', 'results.html']) edit(page, '<html lang="lv"', `<html data-env="${publiska ? 'public' : 'test'}" lang="lv"`);
-for (const page of publiska ? [] : ['index.html', 'results.html']) edit(page, '</body>', `<div id="testBadge" data-commit="${commit}" hidden>TESTA VIDE · ${version}</div>\n</body>`);
+for (const page of publiska ? [] : ['index.html', 'results.html']) edit(page, '</body>', `<div id="testBadge" data-commit="${commit}" style="position:fixed;left:50%;transform:translateX(-50%);top:env(safe-area-inset-top,0px);z-index:99;pointer-events:none;white-space:nowrap;font:600 9px/13px Arial,sans-serif;color:#0a0d0e;background:#ffb020;border-radius:0 0 7px 7px;padding:0 8px">TESTA VIDE · ${version}</div>\n</body>`);
 // DRYRAY API (10. posms): tikai testa vidē testa serveris un tā publiskā atslēga (nav noslēpums). Publiskajā būvē abi paliek tukši.
 if (!publiska) edit('src/access/config.js', "LICENCE_URL = ''", "LICENCE_URL = 'https://dryray-api-test.cadet-latvia.workers.dev/api'");
 if (!publiska) edit('src/access/config.js', "LICENCE_PUBLIC_KEY = ''", "LICENCE_PUBLIC_KEY = 'MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA1GdHyhBYiw/iNjuCLj1FLIrwaO8zJxpnA7B/4vDkg0P+Hl3jyFbBSKu0PANZT+M+zq35r3a/vPtIZXKQX3ZjtS1m1QZNNIw6e+icvF0GuAABb4m0xOKScqLVIOyZQHfPAr+bIDx2K84L1xUpTv4iQaSG/qwxe/wcfd2SGbfu1ejj6GFdRF2qslQOT85ON7x4+gaogztoawCbJ+bDaJV/7hDWisTDYSpS3JZFPEQMS0XOrWXF0XUbhlIJyZD720yUNVE4kg1WbFuDJE+SAMWSRT+7FfcJ0O3vZRQt4Ln83oLhHZGYPtiX/LaZLiE7qw+kNvKpnm5TnyFhoZfL/iwhuwIDAQAB'");

@@ -43,7 +43,7 @@ function fillScreen() {
 }
 // Logo augšā, QR pa kreisi, soļi un īsais kods pa labi, kājene apakšā: tas pats dizains, kas programmā.
 function screenView(lesson) {
-  const top = h('header', { class: 'qs-top' }, h('img', { src: new URL('./assets/dryray-logo.png', location.href).href, alt: 'DRYRAY' }), h('span', { class: 'env-badge' }));
+  const top = h('header', { class: 'qs-top' }, h('img', { src: new URL('./assets/dryray-logo.png', location.href).href, alt: 'DRYRAY' }));
   const foot = h('footer', { class: 'qs-foot' }, 'CADET.LV · DRYRAY');
   if (!lesson) return [top, h('main', { class: 'qs-main off' }, text('reg.closed', 'h1')), foot];
   const { group } = loadPeople();

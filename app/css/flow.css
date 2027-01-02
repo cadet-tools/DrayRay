@@ -5,9 +5,8 @@
 /* ---------- Augšējā josla ---------- */
 body[data-screen=app]{--bar-h:0px}
 body[data-screen=app] .appbar{display:none}
-/* Sākuma ekrānā lielais logotips ir vidū: galvenē kreisajā pusē vides žetons, labajā navigācija. */
-body[data-view=who] .appbar .brand img{display:none}
-body[data-view=who] .appbar .brand .env-badge{font-size:11px;line-height:1;padding:6px 12px}
+/* Sākuma ekrānā lielais logotips ir vidū: galvenē tikai navigācija. */
+body[data-view=who] .appbar .brand{display:none}
 body[data-view=who] .appbar-end{margin-left:auto}
 html.phone body[data-view=who]:not(.entry) #roleLink{display:flex}
 body[data-view=who] .whoscreen .foot-notice{display:none}
