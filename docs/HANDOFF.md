@@ -38,7 +38,7 @@ Lapa ir projekta vadības centrs: paralēlie darbi, rinda uz testa vidi, aprobā
 
 **Jāņa kontam:** ielej `r9jpnf` savā zarā `i44km8`; izmēģinājuma apvienojumā sadūrās tikai `CHANGELOG.md` un `docs/DRYRAY_PLANS.md`. Studio datu saskarne J2 ir gatava: [kopīgie dati](nodosana/PARALELA_IZSTRADE.md#6-kopīgie-dati). Centrālā datubāze ir Cloudflare D1 (L40), nevis Google tabula.
 
-**Kopā vienā versijā 0.85.0** (zars `claude/project-thread-p5tgyi`; īpašnieka „Jā, kopā ar Studio jauninājumiem” 02.01. 02:36): trases O5 (06-03, [06. posms](uzdevumi/06_trases.md)), izmēģināšana bez saglabāšanas vadītāja nodarbībā, zonu punkti brīvajā treniņā (07-08) un kodi 13.–48. (07-07) ([07. posms](uzdevumi/07_studio.md)).
+**Kopā vienā versijā 0.86.0** (zars `claude/project-thread-p5tgyi`; īpašnieka „Jā, kopā ar Studio jauninājumiem” 02.01. 02:36; liek pēc Jāņa konta 0.85.0 ar licencēm un ADMIN, lai numuri un kārtība sakristu): trases O5 (06-03, [06. posms](uzdevumi/06_trases.md)), izmēģināšana bez saglabāšanas vadītāja nodarbībā, zonu punkti brīvajā treniņā (07-08) un kodi 13.–48. (07-07) ([07. posms](uzdevumi/07_studio.md)).
 
 **Nākamais:** Studio atlikušais ([saraksts „Nav”](uzdevumi/07_studio.md)).
 
