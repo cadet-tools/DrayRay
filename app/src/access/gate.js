@@ -5,6 +5,7 @@ import { toast } from '../ui.js';
 import { certificateClaims, enforced, licenceState, mayStart, onLicence, useTrialOnServer } from './licence.js';
 import { setHistoryRule } from './history.js';
 import { claimResults } from '../results.js';
+import { holdSignedIn, signedInElsewhere, useOwner } from '../data/accounts.js';
 import { gateNewSession } from './survey.js';
 
 const PASS = 'dryray_pass_v1'; // atļautā nodarbība
@@ -46,7 +47,15 @@ export function watchEntry(changed) {
     certificate = enforced() ? await certificateClaims() : null;
     approved = enforced() && !currentUser() && await approver();
     pass = !!certificate || approved;
-    if (enforced() && !approved) claimResults(currentUser()?.sub ?? certificate?.sub);
+    const user = currentUser()?.sub;
+    holdSignedIn(!!user);
+    const owner = user ?? (enforced() ? certificate?.sub : undefined);
+    if (!approved && owner) {
+      await useOwner(owner);
+      if (enforced()) claimResults(owner);
+    } else if (!approved && enforced() && !(await signedInElsewhere()) && !currentUser()) {
+      await useOwner(''); // bez konta cita cilvēka datus nerāda
+    }
     if (needSignIn() !== shown) { shown = !shown; changed(); }
   };
   onAuth(check);

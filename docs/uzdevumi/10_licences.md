@@ -36,7 +36,7 @@ Testi: divi izmēģinājumi, trešais bloķēts, vecie rezultāti redzami; kods,
 
 ## CADET.LV standarts: atbilstība
 
-Spēkā esošais [standarts V1.2](../CADET-ACCOUNTS-LICENSING-STANDARD.md) (L51, 02.01.; aizstāj V1.1). V1.2 maina RouteMaster nosacījumus (pārejas periods atcelts, vadītāja videi vajag kontu un tiesības); DRYRAY prasības nemainās. Tas aizstāj šajā failā agrāk rakstīto par individuālo un vadītāja licenci (DRYRAY ir **viena pilna licence**, S08) un pēctermiņu (**nav**). Atbildīgais: Jāņa konts. Stāvoklis: 0.88.0 testa vidē, pārbaudīts tikai ar imitāciju; nav aprobēts ar īstiem Google kontiem un nav publicēts. S08, S09 un daļa no S10, S14 (viena licence, termiņi, e-pasta piešķiršana, stāvokļi, brīdinājums) un S11 izmēģinājumu regulēšana ir 0.89.0 (pārbaudīts tikai imitēti); zemāk tabulā aprakstīts 0.88.0 stāvoklis.
+Spēkā esošais [standarts V1.2](../CADET-ACCOUNTS-LICENSING-STANDARD.md) (L51, 02.01.; aizstāj V1.1). V1.2 maina RouteMaster nosacījumus (pārejas periods atcelts, vadītāja videi vajag kontu un tiesības); DRYRAY prasības nemainās. Tas aizstāj šajā failā agrāk rakstīto par individuālo un vadītāja licenci (DRYRAY ir **viena pilna licence**, S08) un pēctermiņu (**nav**). Atbildīgais: Jāņa konts. Stāvoklis 0.92.0 (02.01.): [V1.2 atbilstības pārskats](#v12-atbilstības-pārskats-0920-02012027); testa vidē, pārbaudīts tikai ar imitāciju; nav aprobēts ar īstiem Google kontiem un nav publicēts. S08, S09 un daļa no S10, S14 (viena licence, termiņi, e-pasta piešķiršana, stāvokļi, brīdinājums) un S11 izmēģinājumu regulēšana ir 0.89.0 (pārbaudīts tikai imitēti); zemāk tabulā aprakstīts 0.88.0 stāvoklis.
 
 | S | CONTROL | Ir | Trūkst vai risks |
 |---|---|---|---|
@@ -74,3 +74,23 @@ Zars `claude/project-thread-i44km8`, commit `882fa88`, Claude (Jāņa konts). P�
 | 17–20 Dizaina konsekvence un hierarhija | S13 | 10-09 | Novērsts; gaida Jāņa vērtējumu |
 
 Vēl nav: demonstrācija bez konta (S11, 10-14; poga rādīta izslēgta ar „Izstrādē”); atsevišķa vides beta piekļuve (S12); apliecības vides un produkta lauki un atslēgu maiņa (S15).
+
+## V1.2 atbilstības pārskats (0.92.0, 02.01.2027.)
+
+Šis pārskats aizstāj augstāk esošo 0.88.0 tabulu tur, kur tās atšķiras. Pārbaudīts tikai ar imitāciju; ar īstiem Google kontiem nav aprobēts; publiskajā vidē nav.
+
+| S | Stāvoklis | Vēl trūkst vai risks |
+|---|---|---|
+| 01, 02 | Izpildīts testa vidē: apstiprinātais saglabāts; savs Worker, D1, API, ADMIN un atslēgas | publiskās vides servera vēl nav |
+| 03, 05 | Iekšējais ID; īpašnieka pilna piekļuve pēc `OWNER_EMAIL` | īpašnieka tiesības vēl nav piesaistītas pastāvīgajam ID |
+| 04 | Google, izmēģinājumi, licence, izrakstīšanās, konta maiņa, Drive atsevišķi; katra konta dati vienā pārlūkā nodalīti (B-21) | nodalīšana ir programmā, ne šifrēšana |
+| 06, 07 | ADMIN savā adresē aiz Cloudflare Access ar MFA; īpašnieks pieslēdzies | darbību žurnāla skats, sesiju saraksts, kopiju statuss; jaunais ADMIN dizains gaida maketa apstiprinājumu |
+| 08–10 | Viena pilna licence, e-pasta piešķiršana, termiņi, stāvokļi, vēsture | praktiska pārbaude |
+| 11 | Izmēģinājumu skaits no ADMIN, arī ierīcei | demonstrācija bez konta |
+| 12 | Beta statuss un anketas atsevišķi | testa un publiskās vides beta piekļuve katra atsevišķi ar savu termiņu |
+| 13 | Dalībniekiem licenci nevajag | |
+| 14 | Pēctermiņa nav; brīdinājumi 30, 7, 1; dati paliek | 14 dienu beta datu eksporta periods |
+| 15 | Paraksts, 30 dienas, ne ilgāk par licenci | produkta un vides ID, atslēgas numurs un nomaiņa |
+| 16 | Numurētas migrācijas, D1 atjaunošanas punkts pirms tām | dienas kopijas atsevišķi, atjaunošanas pārbaude |
+| 17, 18 | Imitēti testi; standarts abos repozitorijos | īsti Google konti |
+

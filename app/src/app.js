@@ -318,6 +318,8 @@ function render(focus = true) {
   takeCode();
   // Kamēr dalība nodarbībā nav pabeigta, „Atpakaļ” un sākuma adrese paliek dalībnieka ekrānā.
   if (participantActive() && !['savienot', 'privatums'].includes(currentRoute())) history.replaceState(history.state, '', urlFor('savienot'));
+  // Telefonā vadītāja lapu nav: adresei un nosaukumam jāatbilst redzamajam sākumam (B-23).
+  if (phone && ['nodarbiba', 'dalibnieki'].includes(currentRoute())) history.replaceState(history.state, '', urlFor(''));
   const route = currentRoute();
   markRoute(route);
   renderNav(role() || 'solo');
@@ -1068,6 +1070,15 @@ initSurveys();
 initGate(currentLesson);
 initAccessHome();
 watchEntry(() => { if (screen === 'setup') render(false); });
+// Cits konts: vārdi un grupa no iepriekšējā nepaliek atmiņā, un ekrānu pārzīmē.
+addEventListener('dryray:owner', () => {
+  const now = loadSaved(), kept = now.setup;
+  state.names = kept.names || [];
+  state.groupName = kept.groupName;
+  saved.setup = { ...saved.setup, names: kept.names, groupName: kept.groupName };
+  saved.drills = { ...saved.drills, names: now.drills?.names };
+  redraw();
+});
 onAuth(() => { if (currentRoute() === 'pieteikties' && currentUser() && enforced()) go(''); });
 initSync({
   get: () => Object.fromEntries(['exercise', 'shotCount'].filter((k) => saved.solo?.[k] !== undefined).map((k) => [k, saved.solo[k]])),

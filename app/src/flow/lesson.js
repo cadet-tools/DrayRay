@@ -28,6 +28,15 @@ const saveLesson = (l) => { try { localStorage.setItem(KEY, JSON.stringify(l)); 
 
 let lesson = loadLesson();
 const links = new Map(); // dalībnieka id → { link, sentAt, sent, since, seen }
+// Cits konts šajā pārlūkā: iepriekšējā nodarbība un tās savienojumi tam nepieder (data/accounts.js).
+addEventListener('dryray:owner', () => {
+  for (const c of links.values()) c.link.close();
+  links.clear();
+  everLinked.clear();
+  lost.clear();
+  lesson = loadLesson();
+  changed();
+});
 // Telefoni, kas šajā nodarbībā bijuši savienoti: tikai tiem pazudis savienojums ir ziņojams.
 const everLinked = new Set();
 const PING_MS = 3000, SILENT_MS = 12000;

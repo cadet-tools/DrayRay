@@ -12,6 +12,10 @@ export function cleanClips(raw) {
 let clips = {};
 try { clips = cleanClips(JSON.parse(localStorage.getItem(KEY))); } catch (_) { /* nav ierakstu */ }
 let ready = {}; // atšifrētā skaņa
+addEventListener('dryray:owner', () => {
+  try { clips = cleanClips(JSON.parse(localStorage.getItem(KEY))); } catch (_) { clips = {}; }
+  ready = {};
+});
 
 export const hasClip = (key) => !!clips[key];
 // Atgriež false, ja pārlūka krātuve ir pilna; tad paliek iepriekšējais.

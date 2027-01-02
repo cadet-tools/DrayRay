@@ -2,8 +2,11 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
-## [0.92.0] – 2027-01-02 (sagatavota, vēl nav testa vidē)
+## [0.92.0] – 2027-01-02 (testa vidē)
 
+- Vienā pārlūkā vairākiem kontiem katram ir savi dalībnieki, grupas, profils, kursa progress, nodarbība, rezultāti, scenāriji un sinhronizācijas izvēle; izrakstoties konta datus nerāda, atkal pieslēdzoties tie ir vietā. Eksports un „Izdzēst datus” skar tikai savu kontu (B-21). Tā ir nodalīšana programmā, ne šifrēšana.
+- Iestatījumu un privātuma lapas teksts atbilst sinhronizācijai (B-22); telefonā vadītāja adreses pārvēršas par sākumu ar atbilstošu nosaukumu (B-23).
+- Saglabājot grupu ar esošu nosaukumu, prasa apstiprinājumu; pārdēvēta vai noņemta anketas lauka dati nepazūd; vadītāja iesāktais teksts nepazūd, kad piesakās cits; „Dzēst vēsturi” dzēš tikai redzamās sērijas; pārlūka „Atpakaļ” aizver atvērtu logu; teksti par datu glabāšanu atbilst sinhronizācijai; atjaunota palīdzība un instrukcijas (B-15 līdz B-20, Outland konts).
 - Vides žetonu pie logotipa vairs nav nekur; testa vidē atgriezta agrākā mazā zīme augšā centrā „TESTA VIDE · versija” (arī ADMIN adresē), publiskajā vidē zīmes nav (L54).
 - Sākuma ekrāns pēc apstiprinātā maketa: „Pieslēgties ar Google” (izmēģinājumu skaits no ADMIN iestatījumiem) un „Pievienoties nodarbībai, Bez konta” kā divas vienādas kartītes; zem tām „Demonstrācija” (Izstrādē) un „Kā iegūt licenci”; galvenē ceļvedis un izvēlne.
 - „Mans konts” pēc maketa: sānu navigācija (Pārskats, Licence un izmēģinājumi, Beta programma, Dati un sinhronizācija, Privātums); licences statuss, termiņš un brīdinājumi, licenču vēsture, izmēģinājumu limits un atlikums, bezsaistes apliecības statuss, Google Drive. Nepieslēgtam tās vietā ir pieslēgšanās; izrakstīšanās atgriež sākumā.

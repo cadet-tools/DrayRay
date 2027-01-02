@@ -32,6 +32,7 @@ let on = false, words = null, limit = null, stale = false, teaching = null, tryi
 let store = () => {}, active = () => false, act = () => false, tone = () => {};
 let mic = null, starting = false, gen = 0, deaf = 0, device = '', devices = [], strength = '', recording = null, lastMiss = -Infinity;
 const views = [], meters = [];
+addEventListener('dryray:owner', () => { words = load(); limit = words && limits(words); });
 
 export const micSupported = () => !!(navigator.mediaDevices?.getUserMedia && window.AudioWorkletNode);
 const wanted = () => !document.hidden && (!!recording || !!teaching || trying || (on && !!words && active()));

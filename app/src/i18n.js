@@ -650,6 +650,7 @@ const TEXTS = {
   'acc.resultsDelete': ['Izdzēst rezultātus', 'Delete the results'],
   'acc.localData': ['Dati šajā pārlūkā', 'Data in this browser'],
   'acc.localDataHint': ['Vārdi, iestatījumi, valoda, rezultāti un aktivitātes glabājas tikai šajā pārlūkā.', 'Names, settings, language, results and activities are stored only in this browser.'],
+  'acc.localDataSync': ['Vārdi, iestatījumi, valoda, rezultāti un aktivitātes glabājas šajā pārlūkā; ieslēgtā sinhronizācija daļu no tiem glabā arī tavā Google Drive.', 'Names, settings, language, results and activities are stored in this browser; with sync turned on, part of them is also kept in your Google Drive.'],
   'acc.dataCount': [{ zero: 'Saglabāti {n} datu ieraksti.', one: 'Saglabāts {n} datu ieraksts.', other: 'Saglabāti {n} datu ieraksti.' }, { one: '{n} data entry is stored.', other: '{n} data entries are stored.' }],
   'acc.dataExport': ['Lejupielādēt manus datus', 'Download my data'],
   'acc.dataDelete': ['Izdzēst datus šajā pārlūkā', 'Delete the data in this browser'],

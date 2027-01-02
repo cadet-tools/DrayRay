@@ -1,5 +1,6 @@
 // Konta saskarne: Google pieteikšanās, profils, privātuma iestatījumi un piekļuves statuss.
 // Paroļu un reģistrācijas formu nav: programma paroles nesaņem.
+import { holdSignedIn, ownerKey, useOwner } from '../data/accounts.js';
 import { authChanged, authProvider, currentUser, takeSignInWish } from './auth.js';
 import { h, link, blocks } from '../shell/dom.js';
 import { getLang, put, putRaw } from '../i18n.js';
@@ -7,7 +8,7 @@ import { confirmAction, setStatus, toast } from '../ui.js';
 import { download } from '../edu/library.js';
 import { loadPrivacy, loadProfile, savePrivacy, saveProfile } from '../data/profile.js';
 import { PROFILE_NAME_MAX } from '../data/model.js';
-import { clearResults, listResults } from '../results.js';
+import { clearResults, listResults, purgeResults } from '../results.js';
 import { driveSection } from '../sync/view.js';
 import { betaPage, dataPage, layout, licencePage, overview } from './hub.js';
 import { forgetToken, syncEnabled } from '../sync/sync.js';
@@ -22,6 +23,8 @@ export async function signOut() {
   forgetToken();
   forgetLicence();
   await authProvider()?.signOut();
+  holdSignedIn(false);
+  await useOwner('');
   authChanged();
 }
 
@@ -42,7 +45,8 @@ function profile() {
 
 // Atcerētā dalībnieku datu atslēga lejupielādētajā failā nenonāk.
 const withoutKeys = (v) => { try { const { keys, ...rest } = JSON.parse(v); return JSON.stringify(rest); } catch (_) { return v; } };
-const localKeys = () => Object.keys(localStorage).filter((k) => k.startsWith('dryray'));
+// Tikai pašreizējā konta dati: citu kontu noliktie paliek neskarti (data/accounts.js).
+const localKeys = () => Object.keys(localStorage).filter((k) => k.startsWith('dryray') && !ownerKey(k) && k !== 'dryray_results_v1_bojats');
 
 function localData() {
   const count = h('p', { id: 'dataCount' });
@@ -67,18 +71,18 @@ function localData() {
     // Eksportā ir tikai sava konta rezultāti; katrā ierakstā ir konta numurs.
     const mine = (k) => (k === 'dryray_results_v1' ? JSON.stringify({ ...JSON.parse(localStorage.getItem(k)), list: listResults() })
       : k === 'dryray_sync_v1' ? withoutKeys(localStorage.getItem(k)) : localStorage.getItem(k));
-    download('dryray-mani-dati.json', JSON.stringify(Object.fromEntries(localKeys().filter((k) => k !== 'dryray_results_v1_bojats').map((k) => [k, mine(k)])), null, 2));
+    download('dryray-mani-dati.json', JSON.stringify(Object.fromEntries(localKeys().map((k) => [k, mine(k)])), null, 2));
   });
   const wipe = t('button', 'acc.dataDelete', { type: 'button', id: 'dataDelete', class: 'danger' });
   wipe.addEventListener('click', async () => {
     if (!(await confirmAction({ title: 'dlg.wipeTitle', text: syncEnabled() ? 'dlg.wipeSyncText' : 'dlg.wipeText', ok: 'dlg.wipeOk' }))) return;
-    try { localKeys().forEach((k) => localStorage.removeItem(k)); } catch (_) { toast('toast.noStorage', 'warn'); return; }
+    try { localKeys().filter((k) => k !== 'dryray_results_v1').forEach((k) => localStorage.removeItem(k)); purgeResults(); } catch (_) { toast('toast.noStorage', 'warn'); return; }
     location.reload();
   });
   return [t('h2', 'acc.privacyChoices'),
     h('div', { class: 'account-form' }, h('div', { class: 'field-row field-check' }, keep, t('label', 'acc.keepResults', { for: 'keepResults' }))),
     results, h('div', { class: 'row' }, clear),
-    t('h2', 'acc.localData'), t('p', 'acc.localDataHint'), count, h('div', { class: 'row' }, save, wipe)];
+    t('h2', 'acc.localData'), t('p', syncEnabled() ? 'acc.localDataSync' : 'acc.localDataHint'), count, h('div', { class: 'row' }, save, wipe)];
 }
 
 const signInPage = () => [...VIEWS.pieteikties(), h('div', { class: 'row signin-links' }, action('nav.kontsPrivatums', '#/konts-privatums', 'text-link'), action('start.licence', '#/piekluve', 'text-link')),

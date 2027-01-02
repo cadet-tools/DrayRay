@@ -82,6 +82,15 @@ export function clearResults(now = Date.now()) {
   return write(data);
 }
 
+// „Dzēst datus šajā ierīcē”: noņem šī konta sērijas bez dzēšanas atzīmēm (Drive kopiju neskar); citu kontu sērijas paliek.
+export function purgeResults() {
+  const data = read();
+  const others = data.list.filter((r) => !ownRecord(r));
+  pending = [];
+  if (!others.length) { localStorage.removeItem(KEY); return; }
+  write({ ...data, list: others });
+}
+
 // Dzēš tikai norādītās sērijas; dzēšanas atzīmes paliek, lai tās neatgriežas no citas ierīces.
 export function deleteResults(ids, now = Date.now()) {
   const gone = new Set(ids);
