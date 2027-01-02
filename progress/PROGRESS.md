@@ -1,6 +1,6 @@
 # DRYRAY progress un plāns
 
-Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2027-01-02T17:06:15Z.
+Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2027-01-02T17:07:49Z.
 
 Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.91.0 (0.91.0 ADMIN savā adresē aiz Cloudflare Access; gaida tavu pārbaudi (AP-204–AP-207)). Izvietošanā: nekas.
 
@@ -80,7 +80,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 ## Gaida uz testa vidi
 
 - 0.92.0 · BOOT, sākuma ekrāns un „Mans konts” pēc apstiprinātajiem maketiem · Gatavs izvietošanai · Divas sākuma kartītes; „Mans konts” ar piecām sadaļām; licences, izmēģinājumu, beta, bezsaistes un Drive stāvokļi; BOOT bez žetona. Vēl nav demonstrācija (S11) un atsevišķa vides beta piekļuve (S12) · Claude (Jāņa konts) · zars claude/project-thread-i44km8 · https://github.com/cadet-tools/DrayRay/pull/34 · pārbaudes: Pilnais komplekts datorā: 196 no 198 grupām uzreiz, 2 (pieteiksanas, mekle kodi) izturētas atkārtojot; imitācija. Testa vidē nav · kārta 16 · atkarīgs no 0.91.0; kopā ar zaru n9j6ui (W35, L54) · Jāņa uzdevums 02.01. (L53); testa vidē tikai ar Jāņa atļauju · mainīts 2027-01-02T16:07:27Z
-- 0.93.0 · Jaunais DRYRAY ADMIN pēc apstiprinātā maketa · Gatavs izvietošanai · Septiņas sadaļas, pārskats ar īstiem datiem, darbību žurnāls, ADMIN sesijas ar anulēšanu (migrācija 0007). Rezerves kopiju vēl nav · Claude (Jāņa konts) · zars claude/project-thread-i44km8 · pārbaudes: Mērķētās pārbaudes ar imitāciju (licences-serveris 149, valodas); pilnais komplekts vēl nav. Testa vidē nav · kārta 17 · atkarīgs no 0.92.0 · L57; testa vidē tikai ar Jāņa atsevišķu „jā” · mainīts 2027-01-02T17:06:15Z
+- 0.93.0 · Jaunais DRYRAY ADMIN pēc apstiprinātā maketa · Gatavs izvietošanai · Septiņas sadaļas, pārskats ar īstiem datiem, darbību žurnāls, ADMIN sesijas ar anulēšanu (migrācija 0007). Rezerves kopiju vēl nav · Claude (Jāņa konts) · zars claude/project-thread-i44km8 · pārbaudes: Mērķētās pārbaudes ar imitāciju (licences-serveris 149, valodas); pilnais komplekts vēl nav. Testa vidē nav · kārta 17 · atkarīgs no 0.92.0 · L57; Jāņa „Jā, liec” 02.01. (kartīte): testa vidē pēc 0.92.0, ja pilnās pārbaudes izturētas · mainīts 2027-01-02T17:07:49Z
 
 ## Izvietotie no rindas
 
