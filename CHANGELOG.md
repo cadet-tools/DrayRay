@@ -4,6 +4,7 @@ Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](
 
 ## [0.93.0] – 2027-01-02 (testa videi)
 
+- B-26: kur ir licences kontrole (testa vidē), bez pieslēgšanās nav pieejama ne izvēlne, ne ceļvedis, ne kāda sadaļa pēc adreses, ne mērķu drukas, projektora un izstrādātāja lapas. Paliek pieslēgšanās, pievienošanās nodarbībai ar kodu vai QR, „Kā iegūt licenci”, privātuma politika un noteikumi. Tā ir saskarnes slēdzene; datus un tiesības sargā serveris.
 - DRYRAY ADMIN savā adresē pārbūvēts pēc apstiprinātā maketa (L57): galvene ar versiju, valodu un konta izvēlni, sānu navigācija (Pārskats, Lietotāji, Licences, Izmēģinājumi, Beta testētāji, Statistika, Sistēma un audits), kartītes, tabulas, telefonā bloki. Ielādējot nerāda nulles; servera kļūdā ir paziņojums un „Mēģināt vēlreiz”.
 - Jauns: licences, kas drīz beidzas, licenču stāvokļi, anketu iesniegumi, darbību žurnāls, ADMIN sesijas ar anulēšanu; „Iziet” anulē sesiju serverī (migrācija `0007`).
 - Publiskās vides kolonna un rezerves kopiju statuss godīgi rāda, ka to vēl nav. Pārbaudīts tikai imitēti.

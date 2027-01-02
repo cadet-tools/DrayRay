@@ -790,3 +790,4 @@ CONTROL paliek neatkarīga, privāta izstrādes, aprobācijas un kvalitātes vid
 | L53: vienota BOOT, sākuma, konta un licenču saskarne pēc apstiprinātajiem maketiem (10-09) | 0.92.0 uzbūvēta, pārbaudīta tikai imitēti; nav testa vidē; vēl nav demonstrācija (10-14) un atsevišķa vides beta piekļuve (S12) |
 | L54: bez žetoniem pie logotipa; testa vides zīme augšā centrā; žetoni tikai lietotāja licences statusam | 0.92.0 |
 | L57: jaunais ADMIN pēc maketa, sesijas, darbību žurnāls | 0.93.0 uzbūvēta, pārbaudīta tikai imitēti; nav testa vidē |
+| L58: bez pieslēgšanās viss slēgts (B-26) | 0.93.0, pārbaudīts imitēti; testa videi kopā ar ADMIN |

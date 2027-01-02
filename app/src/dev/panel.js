@@ -3,7 +3,10 @@ import { el } from '../dom.js';
 import { getLang, initLang, onLang, put, t } from '../i18n.js';
 import { h } from '../shell/dom.js';
 import { APP_VERSION } from '../version.js';
+import { guardPage } from '../access/pageGuard.js';
 import { LIMIT, LOG_KEY, ON_KEY, clearLog, isOn, readFlags, readLog, setFlag, setOn } from './store.js';
+
+await guardPage();
 
 const LEVELS = ['E', 'W', 'A', 'N', 'I'];
 const SHOW = 600;

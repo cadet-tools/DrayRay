@@ -79,6 +79,8 @@
 <main class="sheets" id="sheets"></main>
 
 <script type="module">
+import { guardPage } from '../src/access/pageGuard.js';
+await guardPage('../');
 // Tikai priekšskatījums. A4 fiziskie izmēri drukā nemainās.
 new ResizeObserver(([entry]) => {
   entry.target.style.setProperty('--paper-scale', Math.min(1, entry.contentRect.width / (210 * 96 / 25.4)));
