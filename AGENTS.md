@@ -27,6 +27,8 @@ Pašreizējais stāvoklis, zari un kurš drīkst ko darīt: **[docs/HANDOFF.md](
 
 ## Dokumenti
 
+Konti, licences, ADMIN un beta: [CADET.LV standarts](docs/CADET-ACCOUNTS-LICENSING-STANDARD.md) (S01–S18). To nemaina bez īpašnieka apstiprinājuma; kopijai jābūt identiskai RouteMaster repozitorijā.
+
 Lasi šādā secībā: [pārņemšana](docs/SAKT_SEIT.md), [produkts](docs/DRYRAY_PRODUKTS.md), [plāns](docs/DRYRAY_PLANS.md), kārtējā posma uzdevums mapē `docs/uzdevumi/`.
 
 Ja dokumenti ir pretrunā: jaunākais Jāņa lēmums, tad `DRYRAY_PRODUKTS.md`, tad posma uzdevums. Mapē `docs/arhivs/` esošais nav spēkā.

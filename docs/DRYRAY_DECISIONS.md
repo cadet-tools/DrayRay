@@ -168,6 +168,12 @@ Jāņa lēmumi; CONTROL L28–L34. Aizstāj agrākos, kur tie atšķiras; pārē
 | L45 | „licences, izmēģinājumi, beta statuss un lietotāju uzskaite būtu piesaistīti neatkarīgam DRYRAY iekšējam lietotāja ID, nevis tieši Google identifikatoram vai e-pastam […] nepieļaujot automātisku kontu apvienošanu tikai pēc e-pasta sakritības” | 1.0 tikai Google; datu modelis atļauj vēlāk pievienot citus veidus ([apraksts](CLOUDFLARE_D1.md#lietotājs-un-identitātes-l45)). Citus veidus tagad nebūvē |
 | L46 | „DRYRAY — pabeigt Google kontu, licenču sistēmas un ADMIN integrāciju pēc 0.87.0 […] Piekļuves kontroli aktivizē pēc sekmīgām pārbaudēm, saglabājot īpašnieka iespēju veikt aprobāciju” | viens konta ceļš no sākuma ekrāna, 2 izmēģinājumi, licences, ADMIN pēc RouteMaster koncepcijas; testa vidē tikai ar atsevišķu apstiprinājumu ([kontrole](CLOUDFLARE_D1.md#piekļuves-kontrole-l46)) |
 
+### 02.01.2027.: CADET.LV standarts
+
+| Nr. | Īpašnieka vārdi | Ko tas nozīmē |
+|---|---|---|
+| L47 | „Aktualizē standartu atbilstoši maniem jaunākajiem apstiprinātajiem lēmumiem, tostarp vienai pilnai licencei un 14 dienu licences pēctermiņa atcelšanai.” | spēkā [standarts V1.0](CADET-ACCOUNTS-LICENSING-STANDARD.md); DRYRAY individuālā un vadītāja licence (L35) kļūst par vienu pilnu licenci katram kontam; pēctermiņa nav |
+
 ## Neatrisinātie jautājumi
 
 Visi ir vienā vietā: [neatrisināto jautājumu saraksts](DRYRAY_NEATRISINATIE.md).

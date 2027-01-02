@@ -34,26 +34,27 @@
 ## Gatavs, kad
 Testi: divi izmēģinājumi, trešais bloķēts, vecie rezultāti redzami; kods, vietas noņemšana, termiņa beigas, darbs bez interneta.
 
-## Konsolidētais uzdevums (02.01. 13:28): audits pret 0.88.0
+## CADET.LV standarts V1.0: atbilstība
 
-Īpašnieka uzdevums „DRYRAY — kontu un licencēšanas sistēmas pabeigšana” pēc CADET.LV Accounts & Licensing Standard V1.0 (S01–S18). **14 dienu pēctermiņa nav** (jaunākais precizējums tajā pašā ziņā aizstāj uzdevuma 5., 13.–15. un 22. punkta tekstu par to). Standarta teksts vēl nav pieejams, tāpēc atbilstība pa S numuriem nav vērtēta; tabula ir pa uzdevuma punktiem.
+Spēkā esošais [standarts](../CADET-ACCOUNTS-LICENSING-STANDARD.md) (L47, 02.01.). Tas aizstāj šajā failā agrāk rakstīto par individuālo un vadītāja licenci (DRYRAY ir **viena pilna licence**, S08) un pēctermiņu (**nav**). Atbildīgais: Jāņa konts. Stāvoklis: 0.88.0, zars `claude/project-thread-i44km8`, pārbaudīts tikai ar imitāciju; nav aprobēts ar īstiem Google kontiem un nav publicēts.
 
-| Punkts | Ir 0.88.0 | Trūkst |
-|---|---|---|
-| 6 identitāte | iekšējais ID, migrācija 0003 | atjaunošanas punkts pirms migrācijas (D1 Time Travel) dokumentēts un pārbaudīts |
-| 7 sākuma ekrāns | Google, izmēģinājumi, licence, izrakstīšanās, Drive | saite uz demonstrāciju, konta maiņa, noteikumi no servera |
-| 8 demonstrācija | nav: publiskā imitētā demonstrācija noņemta, `demo/build.cjs` ir tikai testiem | demonstrācija bez konta ar izdomātiem datiem, nodalīta no lietotāja datiem |
-| 9 izmēģinājumi | 2, skaita serverī pēc notikuma ID | skaits un termiņš ADMIN, papildu izmēģinājumi lietotājam |
-| 10 viena licence | maksas, bezmaksas, atlaide, beta | personal/leader apvienot vienā pilnā, vēsturi saglabājot |
-| 11 izsniegšana | lietotājam un ar kodu | pēc e-pasta pirms reģistrācijas |
-| 12 termiņi | dienas no aktivizācijas, beztermiņa | fiksēts sākums un beigas, gaidoša licence nesākas, kamēr der cita, nepārprotams beztermiņš, vēsture |
-| 13 stāvokļi | nav, aktīva, apturēta, atsaukta, beigusies | gaida sākumu, vienota terminoloģija, „vajag pārbaudi” |
-| 14 beigas | pēctermiņa nav; dati paliek | brīdinājumi 30, 7 un 1 dienu iepriekš |
-| 15 bez interneta | paraksts, 30 dienas, ne ilgāk par licenci | produkta un vides ID, atslēgas numurs un nomaiņa |
-| 16 beta | statuss atsevišķi no licences | testa vides piekļuve ar Google katram testētājam |
-| 17 anketas | pilnas, ar izņēmumiem | regresija pēc izmaiņām |
-| 18 dalībnieki | licenci nevajag | regresija pēc izmaiņām |
-| 19 ADMIN | pārskats, lietotāji, licences, beta, statistika | izmēģinājumi, darbību žurnāls, sesijas, kopiju statuss, konta josla, īpašnieks pie pastāvīga ID |
-| 20 ADMIN drošība | servera pārbaude | atsevišķa adrese, Cloudflare Access ar divpakāpju apstiprinājumu (vajag īpašnieka soļus) |
-| 21 rezerves kopijas | nav savu | dienas kopijas atsevišķi, brīdinājumi, atjaunošanas pārbaude; krātuves izmaksas jāpārbauda |
-
+| S | CONTROL | Ir | Trūkst vai risks |
+|---|---|---|---|
+| 01 saglabāt apstiprināto | 10-09 | audits, nekas nav dzēsts | |
+| 02 neatkarība | 10-01 | savs Worker, D1, API, ADMIN, atslēga | publiskās vides servera vēl nav |
+| 03 identitāte | 10-08 | iekšējais ID, migrācija 0003 | |
+| 04 pieslēgšanās un Drive | 04-03, 04-04, 10-09 | Google, izmēģinājumi, licence, izrakstīšanās, Drive atsevišķi | konta maiņas poga, pārbaude |
+| 05 īpašnieks | 10-03, 10-09 | `OWNER_EMAIL`, pilna piekļuve | tiesības vēl nav piesaistītas pastāvīgajam ID |
+| 06 ADMIN | 10-03, 10-12 | pārskats, lietotāji, licences, beta, anketas, statistika | savā adresē; izmēģinājumi, žurnāls, sesijas, kopiju statuss |
+| 07 Access un MFA | 10-12 | nav | vajag īpašnieka soļus Cloudflare |
+| 08 piešķiršana | 10-03, 10-10 | lietotājam un ar kodu, apturēt, atsaukt, apmaksa | pēc e-pasta pirms reģistrācijas, atsaukšanas iemesls, viena pilna licence |
+| 09 termiņi | 10-10 | dienas no aktivizācijas koda; beztermiņa ar 0 dienām | fiksēts periods, gaidoša licence, nepārprotams beztermiņš, vēsture |
+| 10 stāvokļi | 10-10 | nav, aktīva, apturēta, atsaukta, beigusies | gaida sākumu, vienoti nosaukumi, „vajag pārbaudi” |
+| 11 demo un izmēģinājumi | 10-05, 10-11, 10-14 | 2 izmēģinājumi serverī pēc notikuma ID | demonstrācija bez konta; skaits un papildu izmēģinājumi ADMIN |
+| 12 beta | 10-03, 10-15 | statuss atsevišķi, anketas pilnas | testa vide ar Google katram testētājam, pēc e-pasta, piekļuves termiņš |
+| 13 dalībnieki | 10-09 | licenci nevajag | regresija pēc izmaiņām |
+| 14 beigas un dati | 10-10 | pēctermiņa nav, dati paliek | brīdinājumi 30, 7, 1; DRYRAY pārejas periods nav apstiprināts (L48) |
+| 15 apliecības | 10-04 | paraksts, 30 dienas, ne ilgāk par licenci | produkta un vides ID, atslēgas numurs un nomaiņa |
+| 16 D1 kopijas | 10-13 | numurētas migrācijas | dienas kopijas atsevišķi, atjaunošanas pārbaude; krātuves izmaksas jāpārbauda |
+| 17 pārbaudes | 10-09 | imitēti testi `licences-serveris`, `konta`, `drive` | īsti Google konti |
+| 18 dokuments | 10-09 | standarts abos repozitorijos | atsauce RouteMaster `AGENTS.md` jāieliek tā izstrādātājam |
