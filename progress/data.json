@@ -1,11 +1,11 @@
 {
- "updated": "2027-01-02T00:33:39Z",
+ "updated": "2027-01-02T00:38:31Z",
  "versions": {
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
   "publicUrl": "https://dryray.cadet-latvia.workers.dev",
-  "test": "0.83.0",
-  "testNote": "Studio scenāriji nodarbībā, iestatījumu profili, jauktie vadītājam; gaida tavu pārbaudi",
+  "test": "0.84.0",
+  "testNote": "Google sinhronizācija, dalībnieku datu parole, atvēršana bez interneta, Studio no 0.83.0; gaida tavu pārbaudi",
   "testUrl": "https://dryray-tests.cadet-latvia.workers.dev",
   "deploying": []
  },
@@ -1119,10 +1119,11 @@
      "id": "03-15",
      "t": "Lapa atveras bez interneta, un tajā strādā mērķa atrašana un lāzera uztveršana",
      "d": "2027-01-01",
-     "st": "passed",
+     "st": "approval",
      "facts": {
       "built": true,
-      "auto": true
+      "auto": true,
+      "test": true
      },
      "na": [],
      "agent": "Claude (Jāņa konts)",
@@ -1135,9 +1136,13 @@
       [
        "2027-01-01T21:25:12Z",
        "passed"
+      ],
+      [
+       "2027-01-02T00:38:31Z",
+       "approval"
       ]
      ],
-     "s": "built"
+     "s": "test"
     }
    ],
    "link": "https://github.com/cadet-tools/drayray/blob/claude/project-thread-r9jpnf/docs/uzdevumi/03_savienojums.md"
@@ -1190,14 +1195,16 @@
      ]
     },
     {
-     "s": "built",
+     "s": "test",
      "t": "Google pieslēgšanās klients tavā kontā",
      "d": "12-23",
      "n": "Klientu tu izveidoji 01.01.; Client ID ielikts programmā (zars i44km8). Ar īstu Google kontu vēl nav pārbaudīts. Pirms publicēšanas Google konsolē „Publish app”",
      "id": "04-03",
-     "st": "built",
+     "st": "approval",
      "facts": {
-      "built": true
+      "built": true,
+      "auto": true,
+      "test": true
      },
      "agent": "Claude (Jāņa konts)",
      "history": [
@@ -1208,18 +1215,23 @@
       [
        "2027-01-01T20:47:14Z",
        "built"
+      ],
+      [
+       "2027-01-02T00:38:31Z",
+       "approval"
       ]
      ]
     },
     {
-     "s": "built",
+     "s": "test",
      "t": "Pieslēgšanās ar Google un sinhronizācija ar Drive",
      "d": "12-23",
      "id": "04-04",
-     "st": "passed",
+     "st": "approval",
      "facts": {
       "built": true,
-      "auto": true
+      "auto": true,
+      "test": true
      },
      "agent": "Claude (Jāņa konts)",
      "history": [
@@ -1230,6 +1242,10 @@
       [
        "2027-01-01T20:47:14Z",
        "passed"
+      ],
+      [
+       "2027-01-02T00:38:31Z",
+       "approval"
       ]
      ],
      "n": "Uzbūvēts zarā i44km8, pārbaudīts tikai ar imitētu Google; nav testa vidē"
@@ -1304,10 +1320,11 @@
      "id": "04-08",
      "t": "Vadītāja nodarbību dati ar dalībnieku vārdiem sinhronizējas starp viņa ierīcēm caur Google Drive",
      "d": "2027-01-01",
-     "st": "passed",
+     "st": "approval",
      "facts": {
       "built": true,
-      "auto": true
+      "auto": true,
+      "test": true
      },
      "na": [],
      "agent": "Claude (Jāņa konts)",
@@ -1320,9 +1337,13 @@
       [
        "2027-01-01T22:00:42Z",
        "passed"
+      ],
+      [
+       "2027-01-02T00:38:31Z",
+       "approval"
       ]
      ],
-     "s": "built"
+     "s": "test"
     }
    ],
    "link": "https://github.com/cadet-tools/drayray/blob/claude/project-thread-r9jpnf/docs/uzdevumi/04_google_progress.md"
@@ -2884,10 +2905,11 @@
      "id": "10-05",
      "t": "Programmas tekstos un noteikumos divi izmēģinājumi, nevis trīs (LV un EN)",
      "d": "2027-01-01",
-     "st": "passed",
+     "st": "approval",
      "facts": {
       "built": true,
-      "auto": true
+      "auto": true,
+      "test": true
      },
      "na": [],
      "agent": "Claude (Jāņa konts)",
@@ -2900,9 +2922,13 @@
       [
        "2027-01-01T21:25:12Z",
        "passed"
+      ],
+      [
+       "2027-01-02T00:38:31Z",
+       "approval"
       ]
      ],
-     "s": "built"
+     "s": "test"
     },
     {
      "id": "10-06",
@@ -4564,7 +4590,6 @@
   "Vai pamatkursa astoņu nodarbību teksti der?"
  ],
  "queue": [
-  "0.84.0 Google sinhronizācija, dalībnieku datu parole, darbs bez interneta, 2 izmēģinājumi: gaida pārbaudes",
   "0.86.0 Trases ar stacijām un Studio jauninājumi: gatavs izvietošanai"
  ],
  "deploy": [
@@ -4800,12 +4825,13 @@
    "agent": "Claude (Jāņa konts)",
    "branch": "claude/project-thread-i44km8",
    "pr": "https://github.com/cadet-tools/DrayRay/pull/34",
-   "checks": "Lokāli 190 no 190 grupām, 3548 pārbaudes (imitācija)",
+   "checks": "GitHub pilnais komplekts izturēts (imitācija); dzīvajā adresē darbplūsmas pārbaude izturēta, būve 76ae6b3",
    "order": 9,
    "depends": "0.83.0",
    "why": "Tavs vārds 01.01. 22:31: „Atļauju pēc sekmīgām pārbaudēm izvietot J1, J2 un J3 funkcionalitāti esošajā DRYRAY testa vidē.”",
-   "state": "checks",
-   "changed": "2027-01-01T23:22:28Z"
+   "state": "ready",
+   "changed": "2027-01-02T00:38:31Z",
+   "done": true
   },
   {
    "id": "D16",
@@ -4938,11 +4964,11 @@
    "agent": "Claude (Jāņa konts)",
    "branch": "claude/project-thread-i44km8",
    "pr": "",
-   "ver": "–",
+   "ver": "0.84.0",
    "started": "2027-01-01T20:47:14Z",
-   "last": "2027-01-01T22:00:42Z",
-   "status": "doing",
-   "blockers": "Testa versijai vajag tavu „jā”; jautājums par sinhronizācijas paroli. Jāņa kontam: 0.83.0 (Studio) liek Outland konts (D14); pēc tam ielej r9jpnf savā zarā, izmēģinājuma apvienojumā sadūrās tikai CHANGELOG.md un DRYRAY_PLANS.md",
+   "last": "2027-01-02T00:38:31Z",
+   "status": "approval",
+   "blockers": "Testa vidē 0.84.0; gaida tavu pārbaudi ar īstu Google kontu (AP-165–AP-169)",
    "resume": "https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-i44km8/docs/HANDOFF.md",
    "items": [
     "04-03",
@@ -5919,6 +5945,66 @@
   }
  ],
  "approvals": [
+  {
+   "id": "A20",
+   "ver": "0.84.0",
+   "deployed": "2027-01-02T00:41:00Z",
+   "items": [
+    "04-03",
+    "04-04",
+    "04-08",
+    "03-15",
+    "10-05"
+   ],
+   "fixes": "Pieteikšanās ar Google un sinhronizācija ar Drive; dalībnieku dati šifrēti ar atsevišķu paroli; lapa atveras bez interneta; ielādes teksts; divi izmēģinājumi. Viss no 0.83.0 paliek",
+   "retests": "",
+   "how": "Atver testa vidi, pārlādē, pārliecinies par versiju 0.84.0. Pārbaudīts tikai ar imitētu Google; ar īstu Google kontu vēl nav.",
+   "decision": "",
+   "bugs": [],
+   "links": [
+    [
+     "Testa vide",
+     "https://dryray-tests.cadet-latvia.workers.dev"
+    ],
+    [
+     "PR 34",
+     "https://github.com/cadet-tools/DrayRay/pull/34"
+    ]
+   ],
+   "checks": [
+    {
+     "id": "AP-165",
+     "t": "Pieteikšanās ar Google",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-166",
+     "t": "Sinhronizācija divās ierīcēs",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-167",
+     "t": "Dalībnieku datu parole",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-168",
+     "t": "Atvēršana bez interneta",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-169",
+     "t": "Divi bezmaksas izmēģinājumi",
+     "result": "none",
+     "note": ""
+    }
+   ],
+   "table": ""
+  },
   {
    "id": "A19",
    "ver": "0.83.0",
@@ -8879,7 +8965,7 @@
    "foundIn": "0.82.0",
    "prio": "nav noteikta",
    "agent": "Claude (Jāņa konts)",
-   "st": "built",
+   "st": "approval",
    "fixedIn": "",
    "approbation": "Nav pārbaudīts",
    "link": "https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-r9jpnf/app/index.html",
@@ -10590,7 +10676,8 @@
   "2027-01-01T23:22:41Z#69af42",
   "2027-01-02T00:31:32Z#2c0d84",
   "2027-01-02T00:33:39Z#4a49af",
-  "2027-01-02T00:33:39Z#7895ea"
+  "2027-01-02T00:33:39Z#7895ea",
+  "2027-01-02T00:38:31Z#c46b34"
  ],
  "notes": [
   {
@@ -16725,6 +16812,89 @@
    "todoEn": "In Studio build a mix of two parts and open it in preparation for a lesson with two participants. Print four sheets with different numbers, place them and shoot.",
    "expect": "Katram dalībniekam savas lapas ir vienā logā, punkti redzami pa daļām un kopā. Par nepareizu lapu programma brīdina.",
    "expectEn": "Each participant has their own sheets in one window, points are shown per part and in total. The app warns about a wrong sheet."
+  },
+  {
+   "id": "AP-165",
+   "m": "pamats",
+   "at": [
+    "konts"
+   ],
+   "req": [
+    "04-03",
+    "04-04"
+   ],
+   "t": "Pieteikšanās ar Google",
+   "en": "Sign in with Google",
+   "todo": "Konta lapā spied „Pieteikties”, izvēlies savu Google kontu, tad „Ieslēgt sinhronizāciju”.",
+   "todoEn": "On the account page press Sign in, pick your Google account, then Turn sync on.",
+   "expect": "Redzi savu vārdu un „Sinhronizēts”.",
+   "expectEn": "Your name and “Synced” are shown."
+  },
+  {
+   "id": "AP-166",
+   "m": "pamats",
+   "at": [
+    "konts",
+    "rezultati"
+   ],
+   "req": [
+    "04-04"
+   ],
+   "t": "Sinhronizācija divās ierīcēs",
+   "en": "Sync on two devices",
+   "todo": "Datorā izšauj individuālu sēriju, telefonā pieslēdzies ar to pašu kontu un sinhronizē. Tad izdzēs rezultātus vienā ierīcē un sinhronizē abas.",
+   "todoEn": "Shoot an individual series on the computer, sign in on the phone with the same account and sync. Then delete the results on one device and sync both.",
+   "expect": "Sērija parādās otrā ierīcē; izdzēstais neatgriežas.",
+   "expectEn": "The series appears on the other device; deleted results do not return."
+  },
+  {
+   "id": "AP-167",
+   "m": "pamats",
+   "at": [
+    "konts",
+    "dalibnieki"
+   ],
+   "req": [
+    "04-08"
+   ],
+   "t": "Dalībnieku datu parole",
+   "en": "Participant data password",
+   "todo": "Ar grupu un dalībniekiem iestati sinhronizācijas paroli, otrā ierīcē ievadi to pašu. Pamēģini arī nepareizu.",
+   "todoEn": "With a group and participants, set the sync password and enter it on the other device. Also try a wrong one.",
+   "expect": "Dati parādās tikai pēc pareizas paroles; paskaidrots, ka paroli atjaunot nevar.",
+   "expectEn": "Data appears only after the right password; it says the password cannot be recovered."
+  },
+  {
+   "id": "AP-168",
+   "m": "pamats",
+   "at": [
+    "sakums"
+   ],
+   "req": [
+    "03-15"
+   ],
+   "t": "Atvēršana bez interneta",
+   "en": "Opening without internet",
+   "todo": "Atver testa vidi ar internetu, uzgaidi, atslēdz internetu un pārlādē. Skaties arī ielādes tekstu.",
+   "todoEn": "Open the test site online, wait, go offline and reload. Also watch the loading text.",
+   "expect": "Lapa atveras bez interneta; START_WINDOWS.bat netiek pieminēts.",
+   "expectEn": "The page opens offline; START_WINDOWS.bat is not mentioned."
+  },
+  {
+   "id": "AP-169",
+   "m": "pamats",
+   "at": [
+    "konts"
+   ],
+   "req": [
+    "10-05"
+   ],
+   "t": "Divi bezmaksas izmēģinājumi",
+   "en": "Two free trials",
+   "todo": "Konta lapā atver „Piekļuves statuss” un noteikumus.",
+   "todoEn": "On the account page open Access status and the terms.",
+   "expect": "Visur rakstīts par diviem izmēģinājumiem.",
+   "expectEn": "Two trials are mentioned everywhere."
   }
  ],
  "branches": [
