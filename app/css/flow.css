@@ -1914,4 +1914,6 @@ dialog.lesson-zoom[open]{box-sizing:border-box;position:fixed;inset:0;margin:0;w
 .board-task{flex:1;min-width:0;text-align:center;font:600 18px/1.1 var(--display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .board-bar:has(.board-task) :is(.conn-status,.board-time){flex:none}
 .board-next{flex:0 1 auto;min-width:0;max-width:55%;color:var(--muted);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.board-head:has(.board-next) h1{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.board-head:has(.board-next) h1{flex:1;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Šaurā logā uzdevuma josliņai un nosaukumam vajag savu rindu; pogas ir zem tās. */
+@media (max-width:900px){@container (max-width:430px){.shooter:not(:fullscreen) .shooter-head .who.tasked{flex:1 1 calc(100% - 56px)}}}
