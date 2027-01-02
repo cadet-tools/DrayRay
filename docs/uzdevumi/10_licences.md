@@ -33,3 +33,27 @@
 
 ## Gatavs, kad
 Testi: divi izmēģinājumi, trešais bloķēts, vecie rezultāti redzami; kods, vietas noņemšana, termiņa beigas, darbs bez interneta.
+
+## Konsolidētais uzdevums (02.01. 13:28): audits pret 0.88.0
+
+Īpašnieka uzdevums „DRYRAY — kontu un licencēšanas sistēmas pabeigšana” pēc CADET.LV Accounts & Licensing Standard V1.0 (S01–S18). **14 dienu pēctermiņa nav** (jaunākais precizējums tajā pašā ziņā aizstāj uzdevuma 5., 13.–15. un 22. punkta tekstu par to). Standarta teksts vēl nav pieejams, tāpēc atbilstība pa S numuriem nav vērtēta; tabula ir pa uzdevuma punktiem.
+
+| Punkts | Ir 0.88.0 | Trūkst |
+|---|---|---|
+| 6 identitāte | iekšējais ID, migrācija 0003 | atjaunošanas punkts pirms migrācijas (D1 Time Travel) dokumentēts un pārbaudīts |
+| 7 sākuma ekrāns | Google, izmēģinājumi, licence, izrakstīšanās, Drive | saite uz demonstrāciju, konta maiņa, noteikumi no servera |
+| 8 demonstrācija | saturs `content/demo.js` | jāpārbauda pilnīga datu nodalīšana un pieejamība bez konta |
+| 9 izmēģinājumi | 2, skaita serverī pēc notikuma ID | skaits un termiņš ADMIN, papildu izmēģinājumi lietotājam |
+| 10 viena licence | maksas, bezmaksas, atlaide, beta | personal/leader apvienot vienā pilnā, vēsturi saglabājot |
+| 11 izsniegšana | lietotājam un ar kodu | pēc e-pasta pirms reģistrācijas |
+| 12 termiņi | dienas no aktivizācijas, beztermiņa | fiksēts sākums un beigas, gaidoša licence nesākas, kamēr der cita, nepārprotams beztermiņš, vēsture |
+| 13 stāvokļi | nav, aktīva, apturēta, atsaukta, beigusies | gaida sākumu, vienota terminoloģija, „vajag pārbaudi” |
+| 14 beigas | pēctermiņa nav; dati paliek | brīdinājumi 30, 7 un 1 dienu iepriekš |
+| 15 bez interneta | paraksts, 30 dienas, ne ilgāk par licenci | produkta un vides ID, atslēgas numurs un nomaiņa |
+| 16 beta | statuss atsevišķi no licences | testa vides piekļuve ar Google katram testētājam |
+| 17 anketas | pilnas, ar izņēmumiem | regresija pēc izmaiņām |
+| 18 dalībnieki | licenci nevajag | regresija pēc izmaiņām |
+| 19 ADMIN | pārskats, lietotāji, licences, beta, statistika | izmēģinājumi, darbību žurnāls, sesijas, kopiju statuss, konta josla, īpašnieks pie pastāvīga ID |
+| 20 ADMIN drošība | servera pārbaude | atsevišķa adrese, Cloudflare Access ar divpakāpju apstiprinājumu (vajag īpašnieka soļus) |
+| 21 rezerves kopijas | nav savu | dienas kopijas atsevišķi, brīdinājumi, atjaunošanas pārbaude; krātuves izmaksas jāpārbauda |
+
