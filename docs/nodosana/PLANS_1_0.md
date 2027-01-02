@@ -48,7 +48,7 @@ Soli pabeidz, kad izpildīts tā nosacījums; neatkarīgus darbus drīkst sākt 
 
 | Solis | Darbi | Pabeigts, kad | Īpašnieks tajā laikā |
 |---|---|---|---|
-| 1. Vienota bāze testa vidē | B-25 | Pilnais pārbaužu komplekts izturēts, 0.92.0 ar Outland labojumiem ir testa vidē | Soļi, ko var pārbaudīt jau tagad; ADMIN makets |
+| 1. Vienota bāze testa vidē | B-25, B-26 | Pilnais pārbaužu komplekts izturēts, 0.92.0 ar Outland labojumiem ir testa vidē | Soļi, ko var pārbaudīt jau tagad; ADMIN makets |
 | 2. Uztveršanas pārbaude ar īstu aprīkojumu | D24 (0.93.0), 11-03, 11-04, 11-05, 11-06, 11-07, 11-08, K19 | Par katru no septiņiem ierakstiem zināms, vai tas praktiski pastāv; labo tikai ar atsevišķu „jā” | Lāzera soļi un IR aprīkojums; lēmums par katru ierakstu |
 | 3. Konts, ADMIN un datu drošība | 10-04, 10-12, 10-13, B-24 | Kopija atjaunota izmēģinājumā; kontu var izdzēst no servera; ADMIN pabeigts | Google, licenču un ADMIN soļi; datu pārzinis (L1) |
 | 4. Trūkstošās funkcijas | 02-05, T-13, 03-14, 04-06, 09-02, 09-04, 10-14, 10-15, B-02 | Visas 1.0 prasības uzbūvētas un testa vidē; jaunas funkcijas vairs nepievieno | T-13 risinājuma izvēle |
@@ -58,7 +58,7 @@ Soli pabeidz, kad izpildīts tā nosacījums; neatkarīgus darbus drīkst sākt 
 
 Uztveršanu nemaina bez īpašnieka atsevišķa „jā” (L56).
 
-### P0: kritiski šķēršļi publicēšanai (10)
+### P0: kritiski šķēršļi publicēšanai (11)
 
 | ID | Darbs | Atbildīgais | Statuss | Apjoms | Atkarības un piezīmes |
 |---|---|---|---|---|---|
@@ -72,6 +72,7 @@ Uztveršanu nemaina bez īpašnieka atsevišķa „jā” (L56).
 | 12-03 | Sākumlapa, privātuma politika, pārdošanas noteikumi | Jāņa konts (teksti), īpašnieks (apstiprina) | plānots | M | Privātuma politika un noteikumi ir melnraksti. Pēc 12-02 un B-24, B-25 |
 | B-24 | Lietotājs nevar izdzēst savu kontu un tā datus no licenču servera | Jāņa konts | atvērts | M | Dzēšana serverī un poga „Mans konts”. Pēc 0.92.0 |
 | B-25 | Privātuma politikas sākums saka „neglabā tavus datus savā serverī”, bet licenču serveris glabā kontu | Jāņa konts | atvērts | S | Teksts; kopā ar 12-03 |
+| B-26 | Bez pieslēgšanās var atvērt sadaļas, piemēram, lasīt materiālus Apmācībā | Jāņa konts | atvērts | S | Uzdots 02.01. Dalībniekam bez konta pievienošanās nodarbībai jāpaliek iespējamai |
 
 ### P1: obligāti pirms 1.0 (20)
 

@@ -25,11 +25,11 @@ Soļi, kuriem CONTROL reģistrā vēl nav tava „strādā”: **209 no 213**. P
 
 Pr. ir prioritāte: 1 bez šī nepublicē, 2 vajag pilnai 1.0 aprobācijai, 3 ērtības un iekšējie rīki. Atzīmi katram solim liek CONTROL vai testa vides panelī „Aprobācija”, kā līdz šim.
 
-#### A. Var pārbaudīt tagad (178)
+#### A. Var pārbaudīt tagad (176)
 
 Testa vidē ir 0.92.0; gaidāmā 0.93.0 maina tikai ADMIN (salīdzināti faili), tāpēc atkārtot nevajadzēs, ja vien pārbaudē neatrod kļūdu. Treniņam un iestatījumiem vispirms jāpieslēdzas ar Google.
 
-**A1. Dators un viena kamera, bez mērķa (72)**
+**A1. Dators un viena kamera, bez mērķa (70)**
 
 | AP | Pr. | Darbība | Sagaidāmais rezultāts | Vajag |
 |---|---|---|---|---|
@@ -46,7 +46,6 @@ Testa vidē ir 0.92.0; gaidāmā 0.93.0 maina tikai ADMIN (salīdzināti faili),
 | AP-170 (kopā ar AP-165) | 1 | **Mana licence.** Pēc Cloudflare Secret pievienošanas pieslēdzies ar Google un atver „Mana licence”. | Redzams licences stāvoklis vai atlikušie divi izmēģinājumi, bez kļūdas. | dators ar kameru, īpašnieka Google konts |
 | AP-182 (kopā ar AP-165) | 1 | **Īsta Google pieteikšanās un „Mana licence”.** Testa vidē pieslēdzies ar īpašnieka Google kontu un atver „Mana licence”. | Licences stāvoklis bez kļūdas; redzama poga „DRYRAY ADMIN”. | dators ar kameru, īpašnieka Google konts |
 | AP-187 (kopā ar AP-165) | 1 | **Sākuma ekrāns un pieslēgšanās ar Google.** Atver testa vidi privātā logā, apskati sākuma ekrānu un pieslēdzies ar īpašnieka Google kontu. | Pirms pieslēgšanās redzami 2 izmēģinājumi un Google poga; pēc tam konts, „Īpašnieks: pilna piekļuve” un DRYRAY ADMIN. | dators ar kameru, īpašnieka Google konts |
-| AP-199 (kopā ar AP-165) | 1 | **Viss sākas ar pieslēgšanos.** Izraksties un atver testa vidi datorā un telefonā. | Redzamas divas kartītes: „Pieslēgties ar Google” un „Pievienoties nodarbībai, Bez konta”; augšā palīdzība un izvēlne. Treniņa izvēle parādās tikai pēc pieslēgšanās. | dators ar kameru, telefons un Google konts |
 | AP-208 (kopā ar AP-165) | 1 | **BOOT un sākuma ekrāns: divas kartītes, augšā „TESTA VIDE · 0.92.0”, pie logotipa žetona nav.** Atver testa vidi datorā un telefonā. | Divas sākuma kartītes, augšā testa vides zīme ar versiju, pie logotipa žetona nav. | dators ar kameru |
 | AP-209 (kopā ar AP-165) | 1 | **„Mans konts”: piecas sadaļas datorā un telefonā; licences žetons rāda tikai tavu licenci.** Pieslēdzies un atver „Mans konts”, apskati visas piecas sadaļas. | Sadaļas ir sakārtotas; licences žetons rāda tikai tavu licenci. | dators ar kameru, Google konts un telefons |
 | AP-166 | 1 | **Sinhronizācija divās ierīcēs.** Datorā izšauj individuālu sēriju, telefonā pieslēdzies ar to pašu kontu un sinhronizē. Tad izdzēs rezultātus vienā ierīcē un sinhronizē abas. | Sērija parādās otrā ierīcē; izdzēstais neatgriežas. | dators ar kameru, viens Google konts, divas ierīces |
@@ -74,7 +73,6 @@ Testa vidē ir 0.92.0; gaidāmā 0.93.0 maina tikai ADMIN (salīdzināti faili),
 | AP-88 | 2 | **Mēlītes nospiediena vingrinājums kustas pareizi.** Apmācībā atver mēlītes vingrinājumu, lēni spied un atlaid. | Mēlīte kustas pareizajā virzienā un nestiepjas; izskats saskan ar programmu. | dators ar kameru |
 | AP-107 | 2 | **Pauze vienam un visiem.** Sērijas laikā nospied pauzi vienam dalībniekam, tad „Pauze visiem” un taustiņu P. | Laiks apstājas un turpinās no tās pašas vietas. | dators ar kameru |
 | AP-109 | 2 | **Iestatījumi paliek pēc pārlādes.** Nomaini valodu un šāvienu skaitu, tad pārlādē lapu. | Abas izvēles ir saglabātas un programma atveras bez kļūdām. | dators ar kameru |
-| AP-110 | 2 | **Sākuma ekrāns un izvēlne atver visas sadaļas.** Atver katru sākuma šūnu un pēc tam katru izvēlnes rindu. | Katra sadaļa atveras; „Uz sākumu” vienmēr atved atpakaļ. | dators ar kameru |
 | AP-112 | 2 | **Izvēle „Kamera / Grafiskais”.** Treniņā pārslēdz „Kamera” un „Grafiskais”. | Attēls mainās, trāpījumi un punkti paliek. | dators ar kameru |
 | AP-122 | 2 | **Rezultātu ekrāns otram monitoram.** Treniņā spied „Ekrāns” un atver rezultātu logu otrā monitorā. | Logā redzami rezultāti un rinda, un tie mainās līdzi nodarbībai. | dators ar kameru, otrs monitors |
 | AP-128 | 2 | **Studio scenāriju bibliotēka.** Studio atver scenārijus, apskati vienu, eksportē un importē to atpakaļ. | Priekšskatījums saprotams; importētais scenārijs ir sarakstā. | dators ar kameru |
@@ -243,7 +241,14 @@ Testa vidē ir 0.92.0; gaidāmā 0.93.0 maina tikai ADMIN (salīdzināti faili),
 | AP-103 | 2 | **Krāsu filtrs ietekmē uztveršanu.** Izvēlies lāzera krāsu un šauj ar citas krāsas lāzeri, tad ar izvēlēto. | Ieskaita tikai izvēlēto krāsu. | dators ar kameru, lāzers, mērķa lapa |
 | AP-104 | 2 | **Lāzers pauzes laikā nekļūst par fona troksni.** Pauzē turi lāzeru uz mērķa, turpini sēriju un šauj tajā pašā vietā. | Trāpījumu uztver. | dators ar kameru, lāzers, mērķa lapa |
 
-#### C. Pēc 0.93.0 ielikšanas: tā maina ADMIN, ar kuru izsniedz kodus un licences (11)
+#### C. Pēc B-26 labojuma: sadaļas bez pieslēgšanās vairs nevar atvērt (2)
+
+| AP | Pr. | Darbība | Sagaidāmais rezultāts | Vajag |
+|---|---|---|---|---|
+| AP-199 | 1 | **Viss sākas ar pieslēgšanos.** Izraksties un atver testa vidi datorā un telefonā. | Redzamas divas kartītes: „Pieslēgties ar Google” un „Pievienoties nodarbībai, Bez konta”; augšā palīdzība un izvēlne. Treniņa izvēle parādās tikai pēc pieslēgšanās. | dators ar kameru, telefons un Google konts |
+| AP-110 | 2 | **Sākuma ekrāns un izvēlne atver visas sadaļas.** Atver katru sākuma šūnu un pēc tam katru izvēlnes rindu. | Katra sadaļa atveras; „Uz sākumu” vienmēr atved atpakaļ. | dators ar kameru |
+
+#### D. Pēc 0.93.0 ielikšanas: tā maina ADMIN, ar kuru izsniedz kodus un licences (11)
 
 | AP | Pr. | Darbība | Sagaidāmais rezultāts | Vajag |
 |---|---|---|---|---|
@@ -259,7 +264,7 @@ Testa vidē ir 0.92.0; gaidāmā 0.93.0 maina tikai ADMIN (salīdzināti faili),
 | AP-196 | 1 | **Licence pēc e-pasta pirms reģistrācijas.** Laukā E-pasts ieraksti vēl nereģistrētu Google adresi un izsniedz licenci; tad pieslēdzies ar to. | Pēc pieslēgšanās licence ir spēkā bez koda. | dators ar kameru, īpašnieka un otrs Google konts, ADMIN |
 | AP-197 | 1 | **Izmēģinājumu noteikumi.** ADMIN Licences apakšā nomaini reižu skaitu; lietotāju sarakstā vienam kontam pievieno izmēģinājumus. | Jaunam kontam ir jaunais skaits; izvēlētajam kontam atlikums palielinās. | dators ar kameru, īpašnieka un otrs Google konts, ADMIN |
 
-#### D. Pēc ADMIN pabeigšanas (10-12): jaunais dizains, sesijas un žurnāls (7)
+#### E. Pēc ADMIN pabeigšanas (10-12): jaunais dizains, sesijas un žurnāls (7)
 
 | AP | Pr. | Darbība | Sagaidāmais rezultāts | Vajag |
 |---|---|---|---|---|
@@ -271,26 +276,26 @@ Testa vidē ir 0.92.0; gaidāmā 0.93.0 maina tikai ADMIN (salīdzināti faili),
 | AP-204 (kopā ar AP-205) | 1 | **ADMIN bez Access nav pieejams.** Privātā logā atver ADMIN adresi, nepieslēdzoties Cloudflare. | Redzi Cloudflare pieteikšanos (vai paziņojumu, ka nav pieslēgts), nevis paneli. | dators ar kameru, privāts pārlūka logs |
 | AP-206 (kopā ar AP-205) | 1 | **Vecais ADMIN programmā pāriet uz jauno adresi.** Pēc pirmās ieejas atver programmā ADMIN paneli. | Programmā ir tikai saite uz ADMIN adresi. | dators ar kameru, Access un autentifikators |
 
-#### E. Pēc apliecības atslēgu maiņas (10-04) (1)
+#### F. Pēc apliecības atslēgu maiņas (10-04) (1)
 
 | AP | Pr. | Darbība | Sagaidāmais rezultāts | Vajag |
 |---|---|---|---|---|
 | AP-192 | 1 | **Licencēts darbs bez interneta.** Pieslēdzies ar licencētu kontu, tad atslēdz internetu, pārlādē lapu un sāc treniņu. | Treniņu var sākt bez interneta. | dators ar kameru, īpašnieka un otrs Google konts, ADMIN |
 
-#### F. Pēc trāpījumu glabāšanas telefonā (T-13) (2)
+#### G. Pēc trāpījumu glabāšanas telefonā (T-13) (2)
 
 | AP | Pr. | Darbība | Sagaidāmais rezultāts | Vajag |
 |---|---|---|---|---|
 | AP-08 | 1 | **Telefona kadru skaita rādītājs un brīdinājums.** Pieslēdz telefonu kā kameru un vēro kadru skaitu; tad aizklāj gaismu vai attālinies no Wi-Fi. | Skaits ir redzams, un pie zema skaita parādās brīdinājums. | dators ar kameru, telefons |
 | AP-175 | 1 | **Trase ar trim stacijām.** Atver trasi sagatavošanā individuāli. Katrai stacijai izvēlies kameru; vismaz vienai „Pievienot telefonu” un telefonu noliec uz statīva. Spied „Sākt”, izšauj visas stacijas un laiku reizē mēri ar hronometru. | Signāls un teksts pasaka, kad iet uz nākamo staciju. Rezultātā katrai stacijai ir pārejas un šaušanas laiks, un kopējais laiks sakrīt ar hronometru. | dators ar kameru, telefons, izdrukāti mērķi, lāzers |
 
-#### G. Pēc privātuma politikas pabeigšanas (12-03) (1)
+#### H. Pēc privātuma politikas pabeigšanas (12-03) (1)
 
 | AP | Pr. | Darbība | Sagaidāmais rezultāts | Vajag |
 |---|---|---|---|---|
 | AP-113 | 1 | **Kājene un privātuma politika.** Apskati kājeni datorā un telefonā un atver „Privātuma politika”. | Kājene ir vienā rindā: CADET.LV, DRYRAY, versija un privātuma politika; teksts atveras. | dators ar kameru |
 
-#### H. Publicējot 1.0 (1)
+#### I. Publicējot 1.0 (1)
 
 | AP | Pr. | Darbība | Sagaidāmais rezultāts | Vajag |
 |---|---|---|---|---|
@@ -432,7 +437,7 @@ Punkta ID ir `APR-` + prasības ID. Komentārs, pierādījumi un datums tukši, 
 | APR-10-04 | Licences apliecība darbam bez interneta uz 30 dienām | Licences un maksa | – | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | – | – |
 | APR-10-05 | Programmas tekstos un noteikumos divi izmēģinājumi, nevis trīs (LV un EN) | Licences un maksa | – | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | – | – |
 | APR-10-08 | Licences, izmēģinājumi, beta un lietotāji pie iekšējā DRYRAY ID; vēlāk vairāki pieteikšanās veidi bez apvienošanas pēc e-pasta | Licences un maksa | – | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | – | – |
-| APR-10-09 | Vienots konta ceļš sākuma ekrānā, ieslēgta licences kontrole testa vidē un DRYRAY ADMIN četrās sadaļās | Licences un maksa | – | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | – | – |
+| APR-10-09 | Vienots konta ceļš sākuma ekrānā, ieslēgta licences kontrole testa vidē un DRYRAY ADMIN četrās sadaļās | Licences un maksa | – | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | B-26 | – |
 | APR-10-10 | Viena pilna licence; piešķiršana arī pēc e-pasta pirms reģistrācijas; fiksēts, no aktivizācijas skaitīts un beztermiņa termiņš; brīdinājumi 30, 7 un 1 dienu iepriekš; pēctermiņa nav | Licences un maksa | 0.89.0 | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | – | – |
 | APR-10-11 | Izmēģinājumu skaits un termiņš regulējams ADMIN, papildu izmēģinājumi lietotājam | Licences un maksa | 0.89.0 | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | – | – |
 | APR-10-12 | ADMIN savā adresē ar Cloudflare Access un divpakāpju apstiprinājumu; darbību žurnāls, sesijas | Licences un maksa | 0.91.0 | dators un telefons, Chrome un Safari | – | Nav pārbaudīts | – | – | – |
@@ -752,3 +757,4 @@ Defekts nav slēgts tikai tāpēc, ka labots: vajag atkārtotu pārbaudi un Jā�
 | B-23 | Telefonā vadītāja adreses rāda sākumu, bet lapas nosaukums ir cits | 0.91.0 | 0.92.0 | tehniski novērsts, gaida atkārtotu pārbaudi | 02-01 | AP-212 | 38d605a | – |
 | B-24 | Lietotājs nevar izdzēst savu kontu un tā datus no licenču servera | 0.91.0 | – | atvērts | 10-01, 12-03 | – | – | aprobācijas solis, labojums |
 | B-25 | Privātuma politikas sākums saka „neglabā tavus datus savā serverī”, bet licenču serveris glabā kontu | 0.91.0 | – | atvērts | 12-03 | – | – | aprobācijas solis, labojums |
+| B-26 | Bez pieslēgšanās var atvērt sadaļas, piemēram, lasīt materiālus Apmācībā | 0.92.0 | – | atvērts | 10-09 | – | – | aprobācijas solis, labojums |

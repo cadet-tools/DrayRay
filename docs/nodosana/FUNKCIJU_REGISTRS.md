@@ -1,6 +1,6 @@
 # Funkcionalitātes un prasību reģistrs
 
-Ģenerēts ar [registri.py](registri.py) no CONTROL datiem (`progress/data.json`, 2027-01-02T17:24:08Z) un [CHANGELOG](../../CHANGELOG.md). Identifikatori ir tie paši, kas CONTROL panelī. Jāņa sākotnējie formulējumi un papildinājumu vēsture: [prasību reģistrs](../DRYRAY_PLANS.md#jāņa-prasību-reģistrs) un [uzdevumi](../uzdevumi/).
+Ģenerēts ar [registri.py](registri.py) no CONTROL datiem (`progress/data.json`, 2027-01-02T17:27:57Z) un [CHANGELOG](../../CHANGELOG.md). Identifikatori ir tie paši, kas CONTROL panelī. Jāņa sākotnējie formulējumi un papildinājumu vēsture: [prasību reģistrs](../DRYRAY_PLANS.md#jāņa-prasību-reģistrs) un [uzdevumi](../uzdevumi/).
 
 Kolonnas: U uzbūvēts, A automātiski pārbaudīts (imitācija), T testa vidē, Ap Jāņa praktiski apstiprināts, P publicēts.
 
@@ -188,7 +188,7 @@ Kolonnas: U uzbūvēts, A automātiski pārbaudīts (imitācija), T testa vidē,
 | 10-06 | Organizāciju vietas: viena licence vairākiem vadītājiem | atlikts | – | – | – | – | – | – | – | – | Pēc 1.0: šobrīd katram vadītājam sava licence (L35, 01.01.) |
 | 10-07 | Automatizēta licenču pārdošana | atlikts | – | – | – | – | – | – | – | – | Nākamajās versijās (L31, 01.01.) |
 | 10-08 | Licences, izmēģinājumi, beta un lietotāji pie iekšējā DRYRAY ID; vēlāk vairāki pieteikšanās veidi bez apvienošanas pēc e-pasta | gaida aprobāciju | – | r9jpnf | jā | jā | jā | – | – | – | L45, 02.01. 0.88.0 testa vidē (migrācija 0003); pārbaudīts tikai imitēti · Standarts S03 |
-| 10-09 | Vienots konta ceļš sākuma ekrānā, ieslēgta licences kontrole testa vidē un DRYRAY ADMIN četrās sadaļās | gaida aprobāciju | – | r9jpnf | jā | jā | jā | – | – | – | L46, 02.01. 0.88.0 testa vidē; pārbaudīts tikai imitēti; gaida tavu pārbaudi · Standarts S01, S04, S05, S13, S17, S18 |
+| 10-09 | Vienots konta ceļš sākuma ekrānā, ieslēgta licences kontrole testa vidē un DRYRAY ADMIN četrās sadaļās | gaida aprobāciju | – | r9jpnf | jā | jā | jā | – | – | B-26 | L46, 02.01. 0.88.0 testa vidē; pārbaudīts tikai imitēti; gaida tavu pārbaudi · Standarts S01, S04, S05, S13, S17, S18 |
 | 10-10 | Viena pilna licence; piešķiršana arī pēc e-pasta pirms reģistrācijas; fiksēts, no aktivizācijas skaitīts un beztermiņa termiņš; brīdinājumi 30, 7 un 1 dienu iepriekš; pēctermiņa nav | gaida aprobāciju | 0.89.0 | r9jpnf | jā | jā | jā | – | – | – | 0.89.0 testa vidē; pārbaudīts tikai imitēti · Standarts S08, S09, S10, S14 |
 | 10-11 | Izmēģinājumu skaits un termiņš regulējams ADMIN, papildu izmēģinājumi lietotājam | gaida aprobāciju | 0.89.0 | r9jpnf | jā | jā | jā | – | – | – | 0.89.0 testa vidē; pārbaudīts tikai imitēti · Standarts S11 |
 | 10-12 | ADMIN savā adresē ar Cloudflare Access un divpakāpju apstiprinājumu; darbību žurnāls, sesijas | izstrādē | 0.91.0 | – | – | – | – | – | – | – | Daļēji: savā adresē testa vidē kopš 0.91.0, Access un īpašnieka pārbaude serverī; CI pārbaude izturēta, tava pirmā ieeja pierakstīta HANDOFF, soļi AP-204 līdz AP-207 nav atzīmēti. Nav: žurnāla skats, sesijas, pieprasījumu limits · Standarts S06, S07 |

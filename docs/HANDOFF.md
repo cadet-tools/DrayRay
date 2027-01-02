@@ -84,7 +84,7 @@ Zars `claude/project-thread-huyjps`, tikai dokumenti; programmas kods, citi zari
 
 **Darbu sadalījums:** [priekšlikums pēc 0.92.0](nodosana/PARALELA_IZSTRADE.md#sadalījums-pēc-0920-priekšlikums-02012027). Uztveršanu nelabo neviens konts bez īpašnieka atsevišķa „jā” (L56): septiņi ieraksti (11-03 līdz 11-08, K19) praktiski nav apstiprināti. Arī 09-02 un 02-05 nav piešķirti; tos izlemj īpašnieks.
 
-**Jāņa kontam:** jauni defekti B-24 un B-25. L43 un L54 dokumentos un CONTROL nozīmē dažādus lēmumus (L43: beta statuss / zonu punkti un kodi; L54: vides žetoni / kvalitātes labojumi). Liekot 0.93.0, CONTROL jānoņem `plan.wait` „0.93.0” 11 soļiem.
+**Jāņa kontam:** jauni defekti B-24, B-25 un B-26 (sadaļas atveras bez pieslēgšanās; uzdevis īpašnieks 02.01.). Pēc B-26 labojuma noņem gaidīšanu soļiem AP-110 un AP-199. L43 un L54 dokumentos un CONTROL nozīmē dažādus lēmumus (L43: beta statuss / zonu punkti un kodi; L54: vides žetoni / kvalitātes labojumi). Liekot 0.93.0, CONTROL jānoņem `plan.wait` „0.93.0” 11 soļiem.
 
 **L55 (02.01.):** 1.0 apjoms paliek pilns, arī 03-14, T-13, 02-05 un 09-04; pārskata termiņu, ne funkcionalitāti. [Darbu secība](nodosana/PLANS_1_0.md#darbu-secība) ir septiņos soļos; datumu nosaka pēc 3. soļa.
 
