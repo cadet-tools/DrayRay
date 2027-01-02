@@ -44,12 +44,13 @@ Kodu rāda tikai vienreiz, izsniedzot; vēlāk redzamas tā pēdējās 4 zīmes.
 - Google Drive sinhronizācija ir atsevišķs pakalpojums ar savu piekrišanu un nav atkarīga no šīm tabulām.
 - Migrācija `0003` pārceļ esošos ierakstus uz iekšējo ID, neko nedzēšot. Izvietojot serveri un datubāzi, vecais Worker dažas sekundes starp migrāciju un izvietošanu atbild ar kļūdu.
 
-## Licence un termiņi (S08, S09; migrācija `0004`, vēl nav testa vidē)
+## Licence un termiņi (S08, S09, S11; migrācija `0004`)
 
 - Licence ir viena un pilna; kolonna `role` paliek tikai kā vēsture. API 3.
 - `term`: `activation` (`days` no pirmās saņemšanas; `activated` ieraksta vienreiz; nesāk, kamēr ir cita spēkā esoša), `fixed` (`starts`–`until`), `forever`. Tukšs vai kļūdains termiņš licenci nerada.
 - `email`: gaidoša licence pirms reģistrācijas; piesaista tikai ar Google pārbaudītu adresi un tikai nevienam nepiesaistītu. Arī beta licenci šādi piešķirtu aktivizē bez atsevišķas nosacījumu pieņemšanas (tāpat kā izsniedzot no lietotāju saraksta).
 - `revoke_reason`: atsaukšanai iemesls ir obligāts. Apturēšana termiņu nepagarina.
+- Izmēģinājumi: noteikumi `settings` (`trials`, `trialDays`); pirmajā reizē limitu un beigas ieraksta pie lietotāja (`trial_limit`, `trial_ends`), papildinājumus `trial_extra`. Publiska darbība `offer` atdod noteikumus.
 - Atbildē `state`: `active`, `pending`, `paused`, `revoked`, `expired`, `none`.
 
 ## Piekļuves kontrole (L46)

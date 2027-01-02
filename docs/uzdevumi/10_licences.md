@@ -36,7 +36,7 @@ Testi: divi izmēģinājumi, trešais bloķēts, vecie rezultāti redzami; kods,
 
 ## CADET.LV standarts: atbilstība
 
-Spēkā esošais [standarts V1.1](../CADET-ACCOUNTS-LICENSING-STANDARD.md) (L49, 02.01.; aizstāj V1.0). Tas aizstāj šajā failā agrāk rakstīto par individuālo un vadītāja licenci (DRYRAY ir **viena pilna licence**, S08) un pēctermiņu (**nav**). Atbildīgais: Jāņa konts. Stāvoklis: 0.88.0 testa vidē, pārbaudīts tikai ar imitāciju; nav aprobēts ar īstiem Google kontiem un nav publicēts. S08, S09 un daļa no S10, S14 (viena licence, termiņi, e-pasta piešķiršana, stāvokļi, brīdinājums) uzbūvēta zarā `claude/project-thread-i44km8`, vēl nav testa vidē; zemāk tabulā aprakstīts 0.88.0 stāvoklis.
+Spēkā esošais [standarts V1.1](../CADET-ACCOUNTS-LICENSING-STANDARD.md) (L49, 02.01.; aizstāj V1.0). Tas aizstāj šajā failā agrāk rakstīto par individuālo un vadītāja licenci (DRYRAY ir **viena pilna licence**, S08) un pēctermiņu (**nav**). Atbildīgais: Jāņa konts. Stāvoklis: 0.88.0 testa vidē, pārbaudīts tikai ar imitāciju; nav aprobēts ar īstiem Google kontiem un nav publicēts. S08, S09 un daļa no S10, S14 (viena licence, termiņi, e-pasta piešķiršana, stāvokļi, brīdinājums) un S11 izmēģinājumu regulēšana ir 0.89.0 (pārbaudīts tikai imitēti); zemāk tabulā aprakstīts 0.88.0 stāvoklis.
 
 | S | CONTROL | Ir | Trūkst vai risks |
 |---|---|---|---|
