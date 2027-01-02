@@ -777,6 +777,22 @@ CONTROL paliek neatkarīga, privāta izstrādes, aprobācijas un kvalitātes vid
 | Pārskatāms atlikušās 1.0 aprobācijas saraksts, automātiski pārbaudīto nošķirot no īpašnieka praktiskās pārbaudes | [īsais saraksts](nodosana/APROBACIJAS_PLANS.md#īsais-saraksts-atlikusī-10-aprobācija), ģenerē no CONTROL datiem |
 | BOOT, sākuma, konta, licences un ADMIN ekrānus un licenču kodu neaiztikt; testa vidē neliek bez saskaņošanas; jaunu standartu vai otru CONTROL neveidot | ievērots |
 
+### 02.01.2027. · nodarbības uzdevums (09-02) un atskaņošana (02-05)
+
+Maketi apstiprināti un izstrāde atļauta 02.01. 20:54 (L59, L60); būvēts atsevišķā zarā `claude/project-thread-q9c6ho`, nav testa vidē. Viss pārbaudīts tikai ar imitāciju.
+
+| Prasība | Stāvoklis |
+|---|---|
+| „Viens vingrinājums” un „Uzdevums” ir atsevišķas izvēles ar savu skatu; viena vingrinājuma izvēle paliek; veida žetoni sakārtoti | uzbūvēts |
+| Katrs dalībnieks iet savā tempā, grupu negaida; pāreja uz nākamā vingrinājuma mērķi automātiska, ar norādi par lapu maiņu | uzbūvēts |
+| Mērķis ir svarīgākais: josliņa pie vārda, papildu joslu nav | uzbūvēts |
+| Duelī viena kopīga josliņa; pēc dueļa „Tālāk”, esošās pogas paliek | uzbūvēts |
+| Rezultātu ekrānu tikai papildina: pozīcijas, kas gatavojas un rinda paliek; vietas arī duelī (precizitāte, laiks); „Nākamie” sakārtoti | uzbūvēts |
+| Telefonā uzdevuma uzraksts starp „Sērija notiek” un laiku, neko nenobīda | uzbūvēts |
+| Atskaņošana „Šāviena brīdis” un „Šāviena laika josla”; telefonā pogas apakšā, kājene pašā apakšā | uzbūvēts |
+| Ceļš līdz šāvienam | pēc 1.0: vajag atsevišķu IR lāzeru, žiroskopu, citu ražotāju ierīci (piemēram, Mantis) vai mēlītes sensoru |
+| Uztveršanas sistēmu nemainīt | ievērots |
+
 ### 02.01.2027. · konts, licences un ADMIN
 
 | Prasība | Stāvoklis |

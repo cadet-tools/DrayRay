@@ -145,7 +145,7 @@ ok('paziņojums ir virs pilnekrāna loga', await p.evaluate(() => document.query
     }));
     // Viss treniņš tikai ar tastatūru (automātiskā noteikšana): sākumlapa, četri soļi, drošība, treniņš.
     const k = await open(b);
-    const tab = async (sel) => { for (let i = 0; i < 60; i++) { if (await k.evaluate((s) => document.activeElement.matches(s), sel)) return true; await k.keyboard.press('Tab'); } return false; };
+    const tab = async (sel) => { for (let i = 0; i < 80; i++) { if (await k.evaluate((s) => document.activeElement.matches(s), sel)) return true; await k.keyboard.press('Tab'); } return false; };
     await count(k, 1); await k.evaluate(() => document.activeElement.blur());
     ok('tastatūra: „Sākt nodarbību” sasniedzams', await tab('#homeInstr .hex--go')); await k.keyboard.press('Enter');
     let steps = true;

@@ -348,7 +348,9 @@ export class Session {
     const g = this.setup.shooterCount > 1 ? 'all' : 'one';
     const live = this.shooters.some((s) => s.isLive && !s.lead?.running);
     const paused = this.shooters.some((s) => s.isPaused);
-    put(el('startAllBtn'), `${g}.start`);
+    // Vienīgajam logam savas pogas nav: kopīgā poga saka to pašu („Tālāk: 2. Ātrums”, plan/run.js).
+    const only = this.shooters.length === 1 ? this.shooters[0].lead?.button() : null;
+    put(el('startAllBtn'), only?.key || `${g}.start`, only?.params);
     // Kad viss apturēts, tā pati poga sēriju pabeidz.
     const halted = this.shooters.some((s) => s.halted) && !this.shooters.some((s) => s.isCountdown || (s.isActive && !s.halted));
     put(el('stopAllBtn'), `${g}.${halted ? 'finish' : 'stop'}`);

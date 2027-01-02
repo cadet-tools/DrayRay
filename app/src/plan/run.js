@@ -362,6 +362,7 @@ export class PlanRun {
   // „Sākt visiem”: katrs sāk savu vingrinājumu. true: parastās sērijas lai sāk session.startAll.
   startAll() {
     if (this.shared && !this.view.busy && this._shared().length === this.present.length) { this.view.start(); return false; }
+    if (this.lanes.length === 1 && this.lanes[0].parked && !this.lanes[0].active) { this.next(this.lanes[0]); return false; }
     const idle = this.present.filter((l) => !l.active && !l.shared && !l.shooter.halted);
     // Kāda loga lapa vēl jāpārbauda: visi sāks kopā, tiklīdz tas izdarīts (tick).
     if (idle.some((l) => !l.parked && !l.sheetsReady)) { this.want = true; toast('plan.wait', 'ok'); return false; }
@@ -412,6 +413,9 @@ export class PlanRun {
       lane.draw();
     }
     if (this.want && !this.present.some((l) => !l.parked && !l.active && !l.sheetsReady)) { this.want = false; this.session.startAll(); }
+    // Kopīgās pogas seko tam, ko katrs logs tagad var.
+    const can = this.lanes.map((l) => `${l.button()?.key}${l.noStart}`).join();
+    if (can !== this._can) { this._can = can; this.session.refreshStatus(); this.lanes.forEach((l) => l.shooter.render()); }
     // Duelis paliek bez dalībniekiem: joslu aizver, lai logi atkal brīvi.
     if (this.shared && !this.view.run) this.shared = null;
   }

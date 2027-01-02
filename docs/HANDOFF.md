@@ -37,6 +37,8 @@ Lapa ir projekta vadības centrs: paralēlie darbi, rinda uz testa vidi, aprobā
 
 ## Outland konts
 
+**09-02 un 02-05 (02.01. vakars):** uzbūvēts zarā `claude/project-thread-q9c6ho` no `r9jpnf` 24f4e17 (0.93.0), nav testa vidē un nav PR. Apjoms: [prasības](DRYRAY_PLANS.md#02012027--nodarbības-uzdevums-09-02-un-atskaņošana-02-05), [kā strādā](uzdevumi/09_vaditajs.md). Pirms testa vides: īpašnieka „jā”, `git fetch` un jaunākais `r9jpnf`, **versijas numurs jāpārbauda no jauna** (Jāņa konts var paņemt nākamo pirmais; īpašnieks 21:36), CONTROL aprobācijas soļi. Skartie kopīgie faili: `app.js`, `session.js`, `shooter.js`, `drills/view.js`, `flow/scoreboard.js`, `flow/boards.js`, `targets/`, `i18n.js`. Aprobējams: uzdevums ar 2 dalībniekiem savā tempā, lapu maiņa, duelis, rezultātu ekrāns, telefons, abi atskaņošanas veidi.
+
 **Kvalitātes pārbaude pirms 1.0 (W35, 02.01.):** zars `claude/project-thread-n9j6ui` ieliets 0.92.0 (L54). No `r9jpnf` 0.91.0.
 
 Salabots (CONTROL B-15 līdz B-20), pārbaudīts tikai ar imitāciju:

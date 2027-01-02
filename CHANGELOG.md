@@ -2,6 +2,15 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
+## [Nākamā] (zarā `claude/project-thread-q9c6ho`, nav testa vidē; numuru piešķir pirms izvietošanas)
+
+- 09-02: vadītāja nodarbībā atsevišķi izvēlas „Viens vingrinājums” (kā līdz šim) vai „Uzdevums”: līdz 8 vingrinājumi pēc kārtas, arī dueļi, jauktie un trases; uzdevumu var saglabāt. Temps: katrs savā vai visi kopā.
+- Uzdevumā katrā logā ir josliņa ar vingrinājumiem; pabeidzis spied „Tālāk”, logs pāriet uz nākamo mērķi un pasaka, ja jāmaina lapa. Duelim ir kopīga zema josla; kamēr pretinieka nav, piedāvā nākamo vingrinājumu.
+- Rezultātu ekrānā uzdevumam ir rezultāts un vieta katrā vingrinājumā (arī duelī) un vietu punkti kopā; pie pozīcijām un „Nākamie” redzams vingrinājums. Viena vingrinājuma nodarbībai tabula nemainās.
+- Dalībnieka telefonā vingrinājums ir starp statusu un laiku, nākamais blakus vārdam.
+- 02-05: atskaņošanai divi veidi, „Šāviena brīdis” un „Šāviena laika josla”; arī pēdējam šāvienam ir kustība pēc trāpījuma. Uztveršana un punkti nav mainīti.
+- Pārbaudīts tikai ar imitētu kameru un telefonu.
+
 ## [0.93.0] – 2027-01-02 (testa vidē)
 
 - B-26: kur ir licences kontrole (testa vidē), bez pieslēgšanās nav pieejama ne izvēlne, ne ceļvedis, ne kāda sadaļa pēc adreses, ne mērķu drukas, projektora un izstrādātāja lapas. Paliek pieslēgšanās, pievienošanās nodarbībai ar kodu vai QR, „Kā iegūt licenci”, privātuma politika un noteikumi. Tā ir saskarnes slēdzene; datus un tiesības sargā serveris.

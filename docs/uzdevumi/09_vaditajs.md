@@ -13,5 +13,13 @@
 ## Izdarīts: 0.77.0 (31.12.2026., testa vidē)
 4. darbs: poga „Saglabāt PDF” sadaļās „Rezultāti” un „Mans progress” (`app/src/flow/report.js`, tests `parskats.cjs`). PDF veido pārlūka drukas logs, bez bibliotēkas. Maketa 18 kolonna „Vieta” nav pārņemta: dalībnieki var būt šāvuši dažādus vingrinājumus, tāpēc tabulu kārto pēc vidējā rezultāta procentos un vietas nepiešķir. Īsts drukas logs telefonā un printeris nav pārbaudīts.
 
+## Uzbūvēts zarā `claude/project-thread-q9c6ho` (02.01.2027., nav testa vidē)
+2. darbs (09-02): uzdevums no vairākiem vingrinājumiem. Kods `app/src/plan/`: `model.js` dati, `prep.js` sagatavošana, `run.js` norise, `points.js` vietas; tests `uzdevums.cjs`.
+
+- Dalībnieks pozīcijā paliek uz visu uzdevumu, ja vadītājs nav izvēlējies vairākus piegājienus; izpildīto atceras `dryray_plan_run_v1` arī pēc lapas pārlādes.
+- Duelis gaida pretinieku, kas brīvs un iepriekšējo izšāvis; ja tāda vairs nebūs, to var izlaist.
+- Vietas: katrā vingrinājumā 1. vieta dod tik punktu, cik dalībnieku, pēdējā 1; vienādiem desmitnieki, tad laiks. Atkārtotam vingrinājumam ieskaita pēdējo.
+- Nav pārbaudīts ar īstu kameru, lāzeru un telefonu. Trases stacijas uz atsevišķām kamerām uzdevumā nav: visi mērķi ir viena loga kamerā.
+
 ## Gatavs, kad
 Nodarbība ar trim ierīcēm iziet līdz tabulai; dalībnieks atver pārskatu un saglabā kontā.
