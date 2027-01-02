@@ -1,6 +1,6 @@
 # DRYRAY progress un plāns
 
-Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2027-01-02T17:22:30Z.
+Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2027-01-02T17:24:08Z.
 
 Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.92.0 (0.92.0 jaunais sākuma ekrāns un „Mans konts”; gaida tavu pārbaudi (AP-208–AP-220)). Izvietošanā: nekas.
 
@@ -109,9 +109,9 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 
 ## Paralēlie darbi
 
-- W37 · Aprobācijas secība un darbu sadalījums pēc 0.92.0 · Soļi, ko var pārbaudīt tagad, un soļi, kas gaida; darbs abiem kontiem bez kopīgiem failiem · posms 11 · Claude (Outland konts) · zars claude/project-thread-huyjps · versija – · sākts 2027-01-02T16:51:31Z · pēdējā darbība 2027-01-02T17:10:16Z · Izstrādē · 09-02 un 02-05: īpašnieks izlemj pēc maketa (https://claude.ai/artifact/Rgs1z7Afd1tB8qTDMiQcSY), līdz tam neizstrādā. Jāņa kontam: vai piekrīti nodot Outland 09-02 un 02-05? Atbildi ieraksti šeit. Uztveršanu nelabo neviens konts (L56). Liekot 0.92.0, lūdzu, pievieno A ierakstu un soļus B-15 līdz B-23 · jāturpina no: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-huyjps/docs/nodosana/PARALELA_IZSTRADE.md
+- W37 · Aprobācijas secība un darbu sadalījums pēc 0.92.0 · Soļi, ko var pārbaudīt tagad, un soļi, kas gaida; darbs abiem kontiem bez kopīgiem failiem · posms 11 · Claude (Outland konts) · zars claude/project-thread-huyjps · versija – · sākts 2027-01-02T16:51:31Z · pēdējā darbība 2027-01-02T17:24:08Z · Uzbūvēts · Jāņa kontam: 09-02 un 02-05 nenodod, atbilde nav vajadzīga; abus izlemj īpašnieks. Liekot 0.93.0, noņem gaidīšanu „0.93.0” 11 soļiem · jāturpina no: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-huyjps/docs/nodosana/PARALELA_IZSTRADE.md
 - W36 · Gatavības audits pirms 1.0 · Faktiskais progress, publicēšanas gatavība, S01–S18, noslēguma plāns P0–P3 un aprobācijas prioritātes · posms 11 · Claude (Outland konts) · zars claude/project-thread-huyjps · versija – · sākts 2027-01-02T16:25:46Z · pēdējā darbība 2027-01-02T16:46:49Z · Uzbūvēts · jāturpina no: Plāns: docs/nodosana/PLANS_1_0.md; aprobācija: docs/nodosana/APROBACIJAS_PLANS.md; S01–S18: docs/HANDOFF.md (zars huyjps)
-- W35 · Kvalitātes pārbaude pirms 1.0 · Dalībnieku dati, administratīvie ekrāni, dokumentācija un atlikušās aprobācijas saraksts · posms 11 · Claude (Outland konts) · zars claude/project-thread-n9j6ui · versija – · sākts 2027-01-02T15:50:00Z · pēdējā darbība 2027-01-02T16:07:27Z · Uzbūvēts · Jāņa kontam: B-21, B-22, B-23; ielikšana kopā ar 0.92.0 (L54) · jāturpina no: L54: Jāņa konts ielej zaru n9j6ui savā 0.92.0, izpilda pilno komplektu un izvieto kopā. CHANGELOG teksts un aprobācijas soļi: docs/HANDOFF.md zarā n9j6ui
+- W35 · Kvalitātes pārbaude pirms 1.0 · Dalībnieku dati, administratīvie ekrāni, dokumentācija un atlikušās aprobācijas saraksts · posms 11 · Claude (Outland konts) · zars claude/project-thread-n9j6ui · versija – · sākts 2027-01-02T15:50:00Z · pēdējā darbība 2027-01-02T16:07:27Z · Uzbūvēts · jāturpina no: Viss ir testa vidē 0.92.0
 - W34 · Pārējie 1.0 darbi · Darbs bez interneta, trāpījumi telefonā, uztveršanas kļūdas, nodarbības, publicēšana · posms 11 · Claude (Jāņa konts) · zars  · versija – · sākts  · pēdējā darbība 2027-01-01T19:53:58Z · Plānots · Gaida tavu uzdevumu; uztveršanas izmaiņām vajag tavu „jā” un pārbaudi ar īstu aprīkojumu · jāturpina no: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-r9jpnf/docs/nodosana/PARALELA_IZSTRADE.md 3. sadaļa
 - W33 · Trases ar stacijām · 06-03 pēc Studio pabeigšanas · posms 06 · Claude (Outland konts) · zars claude/project-thread-p5tgyi · https://github.com/cadet-tools/DrayRay/pull/34 · versija 0.86.0 · sākts 2027-01-01T22:32:00Z · pēdējā darbība 2027-01-02T04:11:49Z · Gaida Jāņa aprobāciju · Gaida tavu pārbaudi (AP-174 līdz AP-181); savienojums bez interneta gaida 03-14 · jāturpina no: docs/uzdevumi/06_trases.md zarā r9jpnf
 - W32 · Darba plāns abiem kontiem · Kurš konts ko dara un kādā secībā; atbildes L35–L39 · posms K · Claude (Outland konts) · zars claude/project-thread-r9jpnf · versija – · sākts 2027-01-01 · pēdējā darbība 2027-01-01T19:53:58Z · Uzbūvēts · Gaida tavu apskati · jāturpina no: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-r9jpnf/docs/nodosana/PARALELA_IZSTRADE.md 3. sadaļa
@@ -149,9 +149,8 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 
 ## Gaida Jāņa pārbaudi
 
-- Aprobē 119 soļus, kurus 0.92.0 nemaina: dators (39), izdrukāti mērķi (23), lāzers (27), telefoni (15), vairākas kameras (15). Darbība, rezultāts un aprīkojums: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-huyjps/docs/nodosana/APROBACIJAS_PLANS.md#aprobācijas-secība
+- Aprobē 0.92.0: 178 soļi pārbaudāmi tagad, no tiem 44 ir 1. prioritāte. Darbība, rezultāts un aprīkojums: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-huyjps/docs/nodosana/APROBACIJAS_PLANS.md#aprobācijas-secība
 - Fiziskie testi: notiek; vēl jāpārbauda ar global shutter kameru un IR lāzeru (arī projektors).
-- Aprobē 0.90.0 ar īstu Google kontu: sākuma ekrāns, izmēģinājumi, vēsture, vides žetons (AP-199–AP-203; arī AP-187–198).
 - Apstiprini vai labo jauno DRYRAY ADMIN maketu (būve tikai pēc apstiprinājuma).
 
 ## Aprobācija 0.92.0 (izvietota 2027-01-02T17:12:00Z)
@@ -1400,7 +1399,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 
 ## Zari: Gaida integrāciju
 
-- claude/project-thread-huyjps · 99272a2 · 2027-01-02 · Gatavības audits, aprobācijas secība un darbu sadalījums (W36, W37): tikai dokumenti · Ieliets r9jpnf 38d605a; pēc 0.92.0 izvietošanas dokumentus var atgriezt r9jpnf ar parastu ieliešanu. Programmas kods nav mainīts
+- claude/project-thread-huyjps · 02a3df5 · 2027-01-02 · Gatavības audits, aprobācijas secība un darbu sadalījums (W36, W37): tikai dokumenti · Ieliets r9jpnf 38d605a; pēc 0.92.0 izvietošanas dokumentus var atgriezt r9jpnf ar parastu ieliešanu. Programmas kods nav mainīts
 
 ## Zari: Nepabeigtie darbi
 
@@ -1492,6 +1491,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 
 ## Kas noticis
 
+- 2027-01-02: Aprobācijas secība pēc 0.92.0: dzīvās lapas pārbaude izturēta (būve 93dae43). Tagad pārbaudāmi 178 soļi; 11 ADMIN soļi gaida 0.93.0
 - 2027-01-02: Maketi „šobrīd” un „pēc tam” punktiem 09-02 un 02-05 iesniegti īpašniekam; izstrāde gaida apstiprinājumu
 - 2027-01-02: Septiņiem uztveršanas ierakstiem (K1, K2, K3, K5, K6, K17, K19) pierakstīta izcelsme un stāvoklis 0.91.0. Visi atrasti kodā vai imitācijā, neviens ar īstu aprīkojumu; uztveršana nav mainīta.
 - 2027-01-02: L56: uztveršanu nelabo bez atsevišķa „jā”; septiņi ieraksti nav praktiski apstiprināti. Lāzera soļus vairs neattur: tagad pārbaudāmi 119 soļi
