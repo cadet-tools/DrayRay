@@ -10,17 +10,17 @@ Lapa ir projekta vadības centrs: paralēlie darbi, rinda uz testa vidi, aprobā
 
 **DRYRAY CONTROL 1.6.1** ([control/README.md](../control/README.md)): izvietots 31.12. plkst. 02:44, aprobācijas glabātuve `cadet-tools/dryray-aprobacija` pieslēgta. Jāņa atzīmes pirms darba nolasa no turienes (`aprobacija/<versija>.json`; `checks` un komentāri bez vērtējuma `notes`) un izvērtēto atzīmē ar `seen`.
 
-**Stāvoklis 02.01.2027.** Testa vidē ir 0.86.0: trases un Studio jauninājumi (Outland konts) un Jāņa konta 0.84.0 un 0.85.0.
+**Stāvoklis 02.01.2027.** Testa vidē ir 0.87.0: Jāņa konta licences un beta testētāju anketas, ar Outland 0.86.0 (trases, Studio).
 
 **Divi Claude konti strādā paralēli** (īpašnieka lēmums 01.01.2027.): [kas ko dara, kas jau izdarīts, kopīgie faili un integrācija](nodosana/PARALELA_IZSTRADE.md).
 
 | Kas | Vērtība |
 |---|---|
 | `main` un publiskā vide | 0.49.3 (programma `dc7840d`) |
-| Testa vide | **0.86.0**, zars `claude/project-thread-r9jpnf` programma `a27090c`, izvietota 02.01. 06:04 un pārbaudīta tiešsaistē ([darbs](https://github.com/cadet-tools/DrayRay/actions/runs/53242325870)), [PR 34](https://github.com/cadet-tools/DrayRay/pull/34) (melnraksts). Iepriekšējās: 0.85.0 `65b0b5a`, 0.84.0 `8a11446`, 0.83.0 `0b0e2ba` |
+| Testa vide | **0.87.0**, zars `claude/project-thread-r9jpnf` programma `8aecb49`, izvietota 02.01. un pārbaudīta tiešsaistē ([darbs](https://github.com/cadet-tools/DrayRay/actions/runs/53269017548)), [PR 34](https://github.com/cadet-tools/DrayRay/pull/34) (melnraksts); testa API `dryray-api-test` ar D1 `dryray-test` |
 | Ceļā uz testa vidi | nekas |
 | CONTROL | 1.6.1, zars `claude/project-thread-v2vjrk` |
-| Aprobācija | jaunākie soļi AP-174 līdz AP-181 (0.86.0), AP-170 līdz AP-173 (0.85.0), AP-165 līdz AP-169 (0.84.0), AP-160 līdz AP-164 (0.83.0), AP-150 līdz AP-159 (0.82.0); pilnu sarakstu, arī atkārtojamos, rāda CONTROL. Agrāk „nedarbojas” un izlabots: AP-76 (pārbauda ar AP-134 līdz AP-136) |
+| Aprobācija | jaunākie soļi AP-182 līdz AP-186 (0.87.0), AP-174 līdz AP-181 (0.86.0), AP-170 līdz AP-173 (0.85.0), AP-165 līdz AP-169 (0.84.0), AP-160 līdz AP-164 (0.83.0), AP-150 līdz AP-159 (0.82.0); pilnu sarakstu, arī atkārtojamos, rāda CONTROL. Agrāk „nedarbojas” un izlabots: AP-76 (pārbauda ar AP-134 līdz AP-136) |
 | Īpašnieka novērojumi 01.01. | balss komandas strādā „diezgan labi kopumā”, darbojas sarkanais lāzers un netveršanas zona; tie ir novērojumi, ne soļu apstiprinājumi ([STATUSS](nodosana/STATUSS.md)) |
 | 1.0 | [apjoms](nodosana/PLANS_1_0.md), mērķis: ap 2027. gada janvāra vidu, neizlaižot pārbaudes |
 | Gaida īpašnieku | [atklātie jautājumi](DRYRAY_NEATRISINATIE.md#jautājumi-īpašniekam-01012027) un aprobācija |
@@ -28,6 +28,7 @@ Lapa ir projekta vadības centrs: paralēlie darbi, rinda uz testa vidi, aprobā
 
 ## Pārbaužu stāvoklis
 
+- 0.87.0 (`8aecb49`) pilnais komplekts GitHub izturēts; testa API un lapas pārbaude tiešsaistē izturēta. Ar īstu Google kontu licences un anketas nav pārbaudītas.
 - 0.86.0 (ar 0.85.0) (`a27090c`) pilnais komplekts GitHub un lokāli: 198 no 198 grupām, 3681 pārbaude (imitācija).
 - 0.83.0 (`0b0e2ba`) pilnais komplekts GitHub izturēts: 188 no 188 grupām, 3501 pārbaude (imitācija) ([darbs](https://github.com/cadet-tools/DrayRay/actions/runs/53209914035)).
 - Viss ir pārbaudīts ar imitāciju. Ar īstu aprīkojumu nav pārbaudīts: global shutter ar IR lāzeru, vairākas īstas kameras, projektors, jaunās drukātās lapas, vadības lapas ar divu trāpījumu pogu.
@@ -44,9 +45,9 @@ Lapa ir projekta vadības centrs: paralēlie darbi, rinda uz testa vidi, aprobā
 
 **01.01.2027.:** J1 (Google un Drive sinhronizācija), J3 (2 izmēģinājumi, ielādes teksts, atvēršana bez interneta) un J2 (vadītāja dati) ar dalībnieku datu šifrēšanu ar atsevišķu paroli (L41) ir testa vidē kā 0.84.0 (pēc Studio 0.83.0). Zars `claude/project-thread-i44km8`. Pārbaudīts tikai ar imitētu Google; ar īstu kontu un īstu ierīci bez interneta nav. [Google klients](GOOGLE_KLIENTS.md); publiskajai videi pirms publicēšanas Google konsolē „Publish app”.
 
-**J4:** uzbūvēts uz [Cloudflare D1](CLOUDFLARE_D1.md) (L40, L42): `server/`, ADMIN panelis, darbplūsmas soļi. Ar beta testētājiem (L43). Nav izvietots; testa vidē apstiprināts kā nākamā versija pēc 0.84.0, tad īpašnieka secrets.
+**J4:** testa vidē (0.85.0, 0.87.0) uz [Cloudflare D1](CLOUDFLARE_D1.md) (L40, L42–L44). Īpašnieks 02.01. pievienoja Worker secret `OWNER_EMAIL` un `LICENCE_PRIVATE_KEY`; publiskā atslēga ir testa būvē. Gaida aprobāciju ar īstu Google kontu (AP-170–173, AP-182–186). Atklāts: `mayStart` un izmēģinājumu pieraksts nav pieslēgti (`ENFORCE = false`); publiskajai videi servera nav.
 
-**Beta programma (L44, 1.0):** testa vidē ar 0.87.0 (anketas, veidotājs, sadaļa „Beta testētāji”), pārbaudīta tikai imitēti; gaida īpašnieka Cloudflare Secret un aprobāciju. [Stāvoklis](BETA_PROGRAMMA.md).
+**Beta programma (L44, 1.0):** testa vidē ar 0.87.0 (anketas, veidotājs, sadaļa „Beta testētāji”), pārbaudīta tikai imitēti; gaida īpašnieka aprobāciju. [Stāvoklis](BETA_PROGRAMMA.md).
 
 **Nākamais:** J4 uz D1, tad J5–J8 ([plāns](nodosana/PARALELA_IZSTRADE.md#3-plāns-pa-soļiem)). Pirms darba izlasi [jau izdarīto](nodosana/PARALELA_IZSTRADE.md#2-jau-izdarīts-neuzdot-un-nebūvēt-vēlreiz).
 

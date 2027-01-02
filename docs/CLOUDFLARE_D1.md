@@ -2,7 +2,7 @@
 
 Īpašnieka lēmumi L40 un L42 (01.01.2027.): licences, lietotāju reģistrs un produkta statistika ir Cloudflare D1 esošajā 5 USD plānā. Google tabulu un Supabase nelieto. Lietotāja treniņu un dalībnieku dati paliek viņa Google Drive. Telefona savienojuma starpnieks (Apps Script) nemainās.
 
-**Stāvoklis 02.01.2027.:** testa vides serveris, datubāzes migrācija, klients un DRYRAY ADMIN uzbūvēti (`server/`, `app/src/access/`, tests `licences-serveris.cjs`). Pārbaudīts ar imitētu Google un vietējo `wrangler dev` ar D1. Cloudflare vēl nav izvietots. Publiskajai videi servera nav.
+**Stāvoklis 02.01.2027.:** testa vides serveris `dryray-api-test` un D1 izvietoti (migrācijas `0001`, `0002`), programma un DRYRAY ADMIN testa vidē 0.87.0. Īpašnieka secrets pievienoti. Serveris tiešsaistē atbild un raksta datubāzē; ar īstu Google kontu vēl nav pārbaudīts. Publiskajai videi servera nav.
 
 ## Uzbūve
 
@@ -30,7 +30,7 @@ Migrācijas: `server/migrations/`. Jaunu izmaiņu pievieno ar nākamo numuru; iz
 | `surveys`, `responses` | anketas ar versijām un atbildes; migrācija `0002` |
 | `exemptions`, `settings` | individuālie atbrīvojumi; atbilžu glabāšanas termiņš |
 
-Migrācija `0002` pievieno arī `licences.paused` un `users.terms` (beta nosacījumu pieņemšanas laiks). Tā vēl nav izvietota.
+Migrācija `0002` pievieno arī `licences.paused` un `users.terms` (beta nosacījumu pieņemšanas laiks).
 
 Kodu rāda tikai vienreiz, izsniedzot; vēlāk redzamas tā pēdējās 4 zīmes.
 
@@ -65,13 +65,9 @@ Izvietošana: „Testa vide” darbs `cloudflare.yml` pēc programmas izpilda mi
 - Pārbaude pirms sākšanas (`mayStart`) un izmēģinājuma pieraksts pēc sērijas nav pieslēgti; `ENFORCE = false`.
 - Apliecību darbam bez interneta neizsniedz, kamēr Worker nav `LICENCE_PRIVATE_KEY`. Testa vides publiskā atslēga ir būvē (`cloudflare/build-test.cjs`, no 0.87.0).
 
-## Kas jāizdara īpašniekam (pēc pirmās izvietošanas)
+## Īpašnieka soļi
 
-Jau izdarīts 01.01.: D1 tiesība izvietošanas atslēgai, datubāze `dryray-test`, atļauja mainīt darbplūsmu.
-
-1. Atver [atslega.html](../server/atslega.html) savā datorā (lejupielādē un atver), spied „Izveidot atslēgu”.
-2. Cloudflare: **Workers & Pages → dryray-api-test → Settings → Variables and Secrets → Add**, tips **Secret**: `OWNER_EMAIL` (tavs Google e-pasts) un `LICENCE_PRIVATE_KEY` (pirmais lauks).
-3. Atsūta aģentam **publisko** atslēgu (otrais lauks).
+Izdarīts 02.01.: D1 tiesība, datubāze `dryray-test`, Worker secrets `OWNER_EMAIL` un `LICENCE_PRIVATE_KEY`, publiskā atslēga. Jaunai atslēgai: [atslega.html](../server/atslega.html), privāto ieliek Worker secret, publisko `cloudflare/build-test.cjs`. Atlicis: aprobācija ar īstu Google kontu; ja pieteikšanos atsaka, Google Cloud OAuth piekrišanas ekrānā pievieno kontu pie „Test users”.
 
 ## Izmaksas
 
