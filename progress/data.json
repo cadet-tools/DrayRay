@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T18:23:08Z",
+ "updated": "2027-01-02T18:35:00Z",
  "versions": {
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
@@ -1387,6 +1387,22 @@
       ]
      ],
      "s": "test"
+    },
+    {
+     "id": "04-09",
+     "t": "Sākuma lapa pirms pieslēgšanās: informācija par rīku, Google poga dizainā, interaktīvs šūnu fons, abonementu kartītes individuāli un organizācijai (makets, gaida lēmumu)",
+     "d": "2027-01-02",
+     "st": "waiting",
+     "facts": {},
+     "na": [],
+     "agent": "Claude",
+     "history": [
+      [
+       "2027-01-02T18:35:00Z",
+       "waiting"
+      ]
+     ],
+     "s": "todo"
     }
    ],
    "link": "https://github.com/cadet-tools/drayray/blob/claude/project-thread-r9jpnf/docs/uzdevumi/04_google_progress.md"
@@ -4684,6 +4700,10 @@
   }
  ],
  "log": [
+  [
+   "2027-01-02",
+   "Jauna prasība: sākuma lapa pirms pieslēgšanās un abonementu kartītes (makets, gaida lēmumu)"
+  ],
   [
    "2027-01-02",
    "B-26: bez pieslēgšanās var atvērt Apmācību un vēl četras sadaļas; labo Jāņa konts. AP-110 un AP-199 gaida labojumu"
@@ -12799,7 +12819,8 @@
   "2027-01-02T17:24:08Z#4c27a4",
   "2027-01-02T17:27:57Z#91b07a",
   "2027-01-02T17:34:09Z#11ca75",
-  "2027-01-02T18:23:08Z#f7d9df"
+  "2027-01-02T18:23:08Z#f7d9df",
+  "2027-01-02T18:35:00Z#fff4b4"
  ],
  "notes": [
   {
@@ -15031,6 +15052,14 @@
    "t": "Vēlāk, kad būs automātiskie maksājumi: maksājumu sniedzēja kartes nospiedums un 3-D Secure pret atkārtotiem izmēģinājumiem. Karte nedod pārbaudītus personas datus; identitātes pārbaude būtu atsevišķs maksas pakalpojums",
    "st": "open",
    "e": "Tikai ideja, nekas nav jābūvē"
+  },
+  {
+   "id": "PZ-279",
+   "d": "01-02",
+   "g": "Sākuma ekrāns, dizains un saskarne",
+   "t": "Pirms pieslēgšanās sadaļa ar informāciju par rīku, Google poga sākuma lapas dizainā, interaktīvs šūnu fons, abonementu kartītes (individuālā un organizācijas)",
+   "st": "open",
+   "e": "Tikai makets, gaida tavu lēmumu; nekas nav būvēts; reģistrs zarā claude/project-thread-2t884f"
   }
  ],
  "modules": [

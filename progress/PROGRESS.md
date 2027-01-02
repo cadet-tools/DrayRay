@@ -1,16 +1,16 @@
 # DRYRAY progress un plāns
 
-Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2027-01-02T18:23:08Z.
+Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2027-01-02T18:35:00Z.
 
 Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.93.0 (0.93.0 jaunais ADMIN un „bez pieslēgšanās viss slēgts”; gaida tavu pārbaudi (AP-221–AP-225)). Izvietošanā: nekas.
 
 ## Progress pēc prasību skaita
 
-- Uzbūvēts: 131/153 (86%), kods vai darbs ir gatavs
-- Automātiski pārbaudīts: 122/143 (85%), ar imitētu kameru
-- Testa vidē: 109/134 (81%), ir vai ir bijis testa vidē
-- Praktiski aprobēts: 9/141 (6%), Jānis, ar īstām ierīcēm
-- Publicēts: 32/140 (23%), programma izvietota publiskajā vidē
+- Uzbūvēts: 131/154 (85%), kods vai darbs ir gatavs
+- Automātiski pārbaudīts: 122/144 (85%), ar imitētu kameru
+- Testa vidē: 109/135 (81%), ir vai ir bijis testa vidē
+- Praktiski aprobēts: 9/142 (6%), Jānis, ar īstām ierīcēm
+- Publicēts: 32/141 (23%), programma izvietota publiskajā vidē
 
 Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. Tas nav darba stundu vai termiņa mērs.
 
@@ -956,6 +956,7 @@ Pašlaik nekas.
 - PZ-276 · 01-02 · Licences · Vienots Google konta, 2 izmēģinājumu, licences un ADMIN ceļš; kontrole ieslēgta pēc pārbaudēm (L46) · izdarīts · Testa vidē 0.88.0; nav aprobēts
 - PZ-277 · 01-02 · Licences · Konsolidētais uzdevums pēc CADET.LV Accounts & Licensing Standard V1.0 (S01–S18); 14 dienu licences pēctermiņš atcelts · vēl nav izdarīts · Spēkā V1.2 (L51). Atlikušais pa S01–S18: audits 02.01., https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-huyjps/docs/HANDOFF.md
 - PZ-278 · 01-02 · Licences · Vēlāk, kad būs automātiskie maksājumi: maksājumu sniedzēja kartes nospiedums un 3-D Secure pret atkārtotiem izmēģinājumiem. Karte nedod pārbaudītus personas datus; identitātes pārbaude būtu atsevišķs maksas pakalpojums · vēl nav izdarīts · Tikai ideja, nekas nav jābūvē
+- PZ-279 · 01-02 · Sākuma ekrāns, dizains un saskarne · Pirms pieslēgšanās sadaļa ar informāciju par rīku, Google poga sākuma lapas dizainā, interaktīvs šūnu fons, abonementu kartītes (individuālā un organizācijas) · vēl nav izdarīts · Tikai makets, gaida tavu lēmumu; nekas nav būvēts; reģistrs zarā claude/project-thread-2t884f
 
 ## Kļūdas
 
@@ -1099,6 +1100,7 @@ Pašlaik nekas.
 - 04-06 [Izstrādē] Vēsturi saglabāt Google kontā (arī dalībniekam) · Claude (Jāņa konts) · 12-25 · Savi individuālie rezultāti sinhronizējas (testa vidē kopš 0.84.0, imitācija). Dalībnieka „Saglabāt sev” ir 09-04 un vēl nav · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - 04-07 [Atlikts] Cita veida kontu reģistrācija, ne tikai Google · 2027-01-01 · Nākamajās versijās (L28, 01.01.) · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - 04-08 [Gaida Jāņa aprobāciju] Vadītāja nodarbību dati ar dalībnieku vārdiem sinhronizējas starp viņa ierīcēm caur Google Drive · Claude (Jāņa konts) · 2027-01-01 · Testa vidē kopš 0.84.0 ar atsevišķu paroli (L41), pārbaudīts tikai ar imitētu Google · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
+- 04-09 [Gaida izstrādi] Sākuma lapa pirms pieslēgšanās: informācija par rīku, Google poga dizainā, interaktīvs šūnu fons, abonementu kartītes individuāli un organizācijai (makets, gaida lēmumu) · Claude · 2027-01-02 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 
 ## 05 · Vingrinājumi, dueļi, mērķi, projektors
 
@@ -1508,6 +1510,7 @@ Pašlaik nekas.
 
 ## Kas noticis
 
+- 2027-01-02: Jauna prasība: sākuma lapa pirms pieslēgšanās un abonementu kartītes (makets, gaida lēmumu)
 - 2027-01-02: B-26: bez pieslēgšanās var atvērt Apmācību un vēl četras sadaļas; labo Jāņa konts. AP-110 un AP-199 gaida labojumu
 - 2027-01-02: Aprobācijas secība pēc 0.92.0: dzīvās lapas pārbaude izturēta (būve 93dae43). Tagad pārbaudāmi 178 soļi; 11 ADMIN soļi gaida 0.93.0
 - 2027-01-02: Maketi „šobrīd” un „pēc tam” punktiem 09-02 un 02-05 iesniegti īpašniekam; izstrāde gaida apstiprinājumu
