@@ -10,7 +10,7 @@ import { Session } from './session.js';
 import { Menu, STEPS } from './menu.js';
 import { byShots, exercise, shotsFor, DISTANCES } from './exercises.js';
 import { addResult, replaceResult } from './results.js';
-import { initScoreboard, recordSeries, replaceSeries } from './flow/scoreboard.js';
+import { initScoreboard, lastSeries, recordSeries, replaceSeries } from './flow/scoreboard.js';
 import { watchRounds } from './flow/rounds.js';
 import { DrillView, drillOptions, passMarkFor } from './drills/view.js';
 import { drill as drillById } from './drills/catalog.js';
@@ -35,7 +35,7 @@ import { postPicks } from './flow/posts.js';
 import { windowCams } from './flow/windowCams.js';
 import { Home, exerciseName } from './flow/home.js';
 import { planPrep } from './plan/prep.js';
-import { PlanRun } from './plan/run.js';
+import { PlanRun, lastBoard } from './plan/run.js';
 import { countText, queueFor } from './plan/model.js';
 import { dailyShort } from './challenge/view.js';
 import { courseShort } from './course/basic.js';
@@ -1041,10 +1041,12 @@ watchBoards({ getSession: () => session, isScored, openLessonQr: showLessonQr })
 // Pozīciju rinda: logos tie, kas tagad ir pozīcijās; brīvas un nepieejamas pozīcijas redzamas uz mērķa.
 watchLanes({ getSession: () => session, state, ensureDraw: () => menu.registration.ensureDraw() });
 startNotices();
+// Kamēr nenotiek cita norise, rezultātu ekrānā paliek pēdējais uzdevums.
+const planBoard = () => planRun?.board || (!session && lastSeries()?.step ? lastBoard(currentLesson() ? String(currentLesson().started) : null) : null);
 initScoreboard(() => ({
   shooters: session && !session.setup.solo ? session.shooters : [],
   exercise: exerciseName(exercise(state.exercise), shotsFor(exercise(state.exercise), state.shotCount)),
-  groupName: state.groupName, distance: state.distance, plan: planRun?.board || null
+  groupName: state.groupName, distance: state.distance, plan: planBoard()
 }), () => String(loadLesson()?.open ? loadLesson().started : 'free'));
 watchLesson({
   getExercise: () => exercise(state.exercise).id,

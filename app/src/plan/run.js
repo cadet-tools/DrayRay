@@ -23,6 +23,15 @@ const load = (key) => { try { const d = JSON.parse(localStorage.getItem(KEY) || 
 let store = { key: '', done: {} };
 addEventListener('dryray:owner', () => { store = { key: '', done: {} }; });
 
+// Uzdevuma rezultāti paliek rezultātu ekrānā arī pēc iziešanas no norises. key: nodarbība; null — bez nodarbības.
+export function lastBoard(key) {
+  if (key && store.key !== key) store = load(key);
+  if (!store.steps || (!key && !store.key.startsWith('f'))) return null;
+  const left = (who) => store.steps.findIndex((x) => !(store.done[who] || []).includes(x.k));
+  return boardOf(store.key, store.steps, store.pace, (who) => { const i = left(who); return i < 0 ? '' : `${i + 1}/${store.steps.length} ${stepName(store.steps[i])}`; });
+}
+const boardOf = (run, steps, pace, stepOf) => ({ run, name: store.name || '', steps: steps.map((x) => x.k), names: steps.map(stepName), pace, stepOf });
+
 const silent = (audio) => Object.assign(Object.create(audio), { say() {} });
 
 class Lane {
@@ -217,6 +226,7 @@ export class PlanRun {
     // Bez nodarbības (vārdi ierakstīti ar roku) katra palaišana ir jauns uzdevums.
     this.key = deps.lessonKey() || `f${Date.now().toString(36)}`;
     if (store.key !== this.key) store = load(this.key);
+    Object.assign(store, { steps: plan.steps, pace: plan.pace, name: plan.name });
     this.lanes = session.shooters.map((s) => (s.lead = new Lane(this, s)));
     this.timer = setInterval(() => this.tick(), TICK_MS);
     this.tick();
@@ -284,11 +294,10 @@ export class PlanRun {
     const step = this.steps[at], shooters = lanes.map((l) => l.shooter);
     lanes.forEach((l) => l.set(at));
     this.shared = { at, lanes: shooters };
-    const strip = h('div', { class: 'stp' });
     this.view.open({ drill: drillOf(step), session: this.session, options: { names: [], minScore: null }, history: { distance: this.deps.distance }, scenario: step.link || null, trial: this.deps.trial,
       lesson: { groupName: this.deps.groupName, onResult: (s, shots, summary, p) => this.sharedDone(s, shots, summary, p) },
       step: { lanes: shooters,
-        strip: () => { fillStrip(strip, this.steps, this._shared().flatMap((l) => this.doneOf(l.who)).filter((k, _, all) => all.filter((x) => x === k).length === this._shared().length), this.view.run?.phase === 'done' ? -1 : at, -1); return h('div', { class: 'stp-n' }, strip, h('span', {}, `${at + 1}/${this.steps.length}`)); },
+        strip: () => { const strip = h('div', { class: 'stp' }); fillStrip(strip, this.steps, this._shared().flatMap((l) => this.doneOf(l.who)).filter((k, _, all) => all.filter((x) => x === k).length === this._shared().length), this.view.run?.phase === 'done' ? -1 : at, -1); return h('div', { class: 'stp-n' }, strip, h('span', {}, `${at + 1}/${this.steps.length}`)); },
         aside: () => this.lanes.some((l) => l.who && !l.shared),
         next: () => { const go = this._after(); return !go.length ? null : go.every((x) => x === go[0]) ? t('plan.next', { n: go[0] + 1, name: stepName(this.steps[go[0]]) }) : t('plan.nextEach'); },
         note: () => { const go = this._after(); const list = [...new Set(go)].filter((i) => !sameSheets(step, this.steps[i])).map((i) => sheetText(this.sheets[i])); return list.length ? t('plan.changeFirst', { list: list.join(' · ') }) : ''; },
@@ -377,7 +386,7 @@ export class PlanRun {
     return i === undefined ? '' : `${i + 1}/${this.steps.length} ${stepName(this.steps[i])}`;
   }
   get board() {
-    return { run: this.key, steps: this.steps.map((x) => x.k), names: this.steps.map(stepName), pace: this.pace, stepOf: (who) => this.stepOf(who), at: (i) => { const l = this.lanes[i]; return l?.who ? this.stepOf(l.who) : ''; } };
+    return boardOf(this.key, this.steps, this.pace, (who) => this.stepOf(who));
   }
 
   sheetsFor(shooter) {

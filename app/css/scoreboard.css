@@ -84,3 +84,44 @@ body.results-screen{font-size:min(1vw,1.78vh);height:100vh;overflow:hidden;displ
 .rs-signed-title{margin:1em 0 .5em;font-size:1.3em;color:var(--muted)}
 .rs-signed{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,14em),1fr));gap:.5em;margin:0;padding:0;list-style:none;overflow:hidden}
 .rs-signed li{min-width:0;padding:.5em .8em;background:var(--surface);font-size:1.3em;font-weight:600;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+/* Uzdevums (09-02): vingrinājumu ailes ar vietu katrā; pozīcijās un rindā — kurš vingrinājums. */
+.rs-plan .rs-rule{margin-top:.9em;font-size:1.15em;color:var(--muted)}
+.rs-cell small{display:block;margin-top:.25em;font-size:.6em;color:var(--muted)}
+.rs-results .rs-plan td.rs-cell{line-height:1.05;color:var(--ink)}
+.rs-results .rs-plan td.rs-none{color:var(--muted)}
+.rs-results .rs-plan td.best,.rs-plan .best small{color:var(--go)}
+.rs-task{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:1.2em;line-height:1.3}
+.rs-lane:has(.rs-task){min-height:7.4em}
+.rs-lane:has(.rs-task) .rs-state{padding-bottom:.35em}
+.rs-next li:has(.rs-task){min-height:4.8em;padding:.45em .9em}
+.rs-next li>.rs-no{flex:none;margin:0;font-size:1.7em}
+.rs-next li.one>.rs-no{font-size:1.7em}
+.rs-two-line{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:.1em}
+.rs-next .rs-two-line .rs-who{line-height:1.2}
+.rs-next li.one .rs-two-line .rs-who{font-size:1.7em}
+.rs-next li:not(.one) .rs-task{color:var(--muted)}
+@media (orientation:landscape){
+  .results-screen main.rs-tasks{grid-template-columns:minmax(0,1fr) 27em;gap:1.6em}
+  .rs-results .rs-plan th{white-space:normal;vertical-align:bottom;line-height:1.2;font-size:1em;padding:0 .35em .4em}
+  .rs-results .rs-plan td{padding:0 .35em}
+  .rs-results .rs-plan td.l{width:auto;max-width:none}
+  .rs-results .rs-plan td.l .rs-who{font-size:1.45em;max-width:11.5em}
+  .rs-results .rs-plan td.rs-s{font-size:1.45em;min-width:0}
+  .rs-results .rs-plan td.rs-place{min-width:1.6em}
+  .rs-results .rs-plan td.rs-sum{min-width:1.8em}
+  .rs-results .rs-many th{font-size:.78em}
+  .rs-results .rs-many td.l .rs-who{font-size:1.15em;max-width:9.5em}
+  .rs-results .rs-many td.rs-s{font-size:1.15em}
+}
+/* Telefonā vingrinājumi ir otrajā rindā zem dalībnieka, kopsumma paliek redzama. */
+@media (orientation:portrait){
+  .rs-plan thead{display:none}
+  .rs-results .rs-plan tr{display:flex;flex-wrap:wrap;align-items:center;padding:.5em 0;border-bottom:1px solid var(--line)}
+  .rs-results .rs-plan tr.top{background:var(--surface)}
+  .rs-results .rs-plan td{height:auto;border:0;background:none}
+  .rs-results .rs-plan td.l{flex:1 1 60%;width:auto;max-width:none}
+  .rs-results .rs-plan td.rs-place{min-width:2em;padding-left:.5em}
+  .rs-results .rs-plan td.rs-sum{order:1}
+  .rs-results .rs-plan td.rs-cell{order:2;flex:0 0 20%;min-width:0;padding:.2em 0;text-align:center;font-size:1.25em}
+  .rs-results .rs-plan td.rs-cell::before{content:attr(data-n);display:block;font-size:.7em;color:var(--muted)}
+}

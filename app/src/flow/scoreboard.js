@@ -7,6 +7,8 @@ import { cleanName } from '../storage.js';
 import { loadPrivacy } from '../data/profile.js';
 import { fullName, loadPeople } from '../data/people.js';
 import { loadQueue } from './queue.js';
+import { planStandings } from '../plan/points.js';
+import { countText } from '../plan/model.js';
 import { toast } from '../ui.js';
 
 export const SERIES_KEY = 'dryray_scoreboard_v1';
@@ -47,12 +49,13 @@ export function numberOf(id) {
 const nameOf = (p) => cleanName(fullName(p));
 
 // Pabeigta sērija grupas treniņā. position: loga numurs (1…4); name: vārds logā.
-export function recordSeries(position, name, shots) {
+// extra: nodarbības uzdevumā { step, run, time, out } (plan/run.js); tādas sērijas vērtē pa vingrinājumiem.
+export function recordSeries(position, name, shots, extra = {}) {
   const { list } = loadPeople();
   const lane = loadQueue()?.lanes[position - 1];
   const person = list.find((p) => p.id === lane?.id && nameOf(p) === name) || (name ? list.find((p) => nameOf(p) === name) : null);
   const who = person?.id || (name ? `n:${name}` : `p:${position}`);
-  saveSeries([...seriesList(), { key: lessonKey(), who, name, position, scores: shots.map((s) => s.score) }]);
+  saveSeries([...seriesList(), { key: lessonKey(), who, name, position, scores: shots.map((s) => s.score), ...extra }]);
 }
 
 // Labota sērija: aizstāj pēdējo šīs pozīcijas ierakstu ar tiem pašiem punktiem.
@@ -61,10 +64,16 @@ export function replaceSeries(position, before, shots) {
   const scores = JSON.stringify(before.map((s) => s.score));
   const at = list.findLastIndex((s) => s.position === position && JSON.stringify(s.scores) === scores);
   if (at < 0) return;
+  const sum = (xs) => xs.reduce((n, s) => n + s.score, 0), { out } = list[at], points = out?.show?.points;
   list[at] = { ...list[at], scores: shots.map((s) => s.score) };
+  if (points !== undefined) {
+    const now = points + sum(shots) - sum(before);
+    list[at].out = { key: out.key.map((k) => (k === -points ? -now : k)), show: { points: now } };
+  }
   saveSeries(list);
 }
 export const undoSeries = () => saveSeries(seriesList().slice(0, -1));
+export const lastSeries = () => seriesList().at(-1) || null;
 export const clearSeries = () => saveSeries([]);
 
 const options = () => ({ names: true, results: true, call: true, ...read(OPTIONS_KEY) });
@@ -73,6 +82,7 @@ const options = () => ({ names: true, results: true, call: true, ...read(OPTIONS
 export function standings() {
   const byWho = new Map();
   for (const s of seriesList()) {
+    if (s.step) continue; // uzdevuma vingrinājumus vērtē atsevišķi
     const row = byWho.get(s.who) || { who: s.who, name: s.name, position: s.position, series: [], total: 0, tens: 0 };
     const sum = s.scores.reduce((a, b) => a + b, 0);
     row.series.push(sum);
@@ -119,7 +129,7 @@ function positions(q, label) {
   const item = (i, who, s, stage) => {
     const [key, tone] = state(s, stage);
     const count = key === 'res.shooting' && Number.isFinite(s.shotCount) ? ` · ${t('res.ofShots', { n: s.shots.length, of: s.shotCount })}` : '';
-    return { position: i + 1, ...(who ? label(who, i + 1, s?.name) : { no: '', name: '' }), free: !who, text: who ? t(key) + count : t('res.free'), tone: who ? tone : '' };
+    return { position: i + 1, ...(who ? label(who, i + 1, s?.name) : { no: '', name: '' }), free: !who, task: who ? source().plan?.stepOf(who) || '' : '', text: who ? t(key) + count : t('res.free'), tone: who ? tone : '' };
   };
   if (q) return q.lanes.map((lane, i) => item(i, lane?.id, shooters[i], lane?.stage));
   return shooters.map((s, i) => item(i, s.name ? `n:${s.name}` : `p:${i + 1}`, s, ''));
@@ -129,19 +139,22 @@ function view() {
   const q = loadQueue();
   const data = loadPeople();
   const label = labels();
-  const { exercise, groupName, distance } = source();
-  const rows = standings().map((r) => ({ ...r, ...label(r.who, r.position, r.name) }));
+  const { exercise, groupName, distance, plan, shooters } = source();
+  const signed = data.list.filter((p) => !p.past && !p.left);
+  const task = plan ? planStandings(seriesList().filter((s) => s.run === plan.run), plan.steps, q ? signed.length : shooters.filter((s) => !s.blockedBy()).length) : null;
+  const rows = (task ? task.rows : standings()).map((r) => ({ ...r, ...label(r.who, r.position, r.name) }));
   return {
     lang: getLang(),
     opts: options(),
     group: data.group || groupName || '',
-    sub: [exercise, distance ? `${distance} m` : '', q && q.series * q.passes > 1 ? t('res.seriesPlan', { n: q.series * q.passes }) : ''].filter(Boolean).join(' · '),
+    task: task ? { names: plan.names, open: task.open } : null,
+    sub: plan ? [plan.name || t('plan.task'), countText(plan.steps.length), t(`plan.sub.${plan.pace}`), distance ? `${distance} m` : ''].filter(Boolean).join(' · ') : [exercise, distance ? `${distance} m` : '', q && q.series * q.passes > 1 ? t('res.seriesPlan', { n: q.series * q.passes }) : ''].filter(Boolean).join(' · '),
     planned: q ? q.series * q.passes : 0,
     rows,
     lanes: positions(q, label),
     // Pirms pirmajiem rezultātiem rāda, kas ir pieteikušies.
-    people: data.list.filter((p) => !p.past && !p.left).map((p) => label(p.id, 0, nameOf(p))),
-    next: q ? q.queue.map((id) => label(id, 0)) : []
+    people: signed.map((p) => label(p.id, 0, nameOf(p))),
+    next: q ? q.queue.map((id) => ({ ...label(id, 0), task: plan?.stepOf(id) || '' })) : []
   };
 }
 
@@ -164,6 +177,18 @@ const tag = (doc, name, cls, ...children) => {
   n.append(...children.filter((c) => c !== null && c !== ''));
   return n;
 };
+
+// Uzdevums: sēriju vietā vingrinājumi ar rezultātu un vietu katrā; pārējās ailes tās pašas.
+function taskTable(d, v, page, who) {
+  const th = (text, cls = '') => d('th', cls, text), num = (x) => x.toLocaleString(getLang() === 'en' ? 'en' : 'lv', { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: false });
+  const value = ({ show }) => (show.seconds !== undefined ? `${num(show.seconds)} s` : String(show.text ?? show.points));
+  return d('div', 'rs-plan', d('table', `${v.opts.names ? '' : 'rs-anon'} ${v.task.names.length > 5 ? 'rs-many' : ''}`,
+    d('thead', '', d('tr', '', th(t('res.place'), 'l'), th(t('res.who'), 'l'), ...v.task.names.map((n, i) => th(`${i + 1}. ${n}`, 'rs-ex')), th(t('res.tens'), 'rs-tens'), th(t('res.total')))),
+    d('tbody', '', ...v.rows.slice(page * ROWS, (page + 1) * ROWS).map((r) => d('tr', r.place <= 3 ? 'top' : '', d('td', 'rs-place', `${r.place}.`), d('td', 'l', who(r)),
+      ...r.cells.map((c, i) => { const cell = c ? d('td', `rs-s rs-cell ${c.place === 1 ? 'best' : ''}`, value(c), d('small', '', t('plan.place', { n: c.place }))) : d('td', 'rs-s rs-cell rs-none', '–'); cell.dataset.n = `${i + 1}.`; return cell; }),
+      d('td', 'rs-s rs-tens', String(r.tens)), d('td', 'rs-sum', String(r.total)))))),
+  d('p', 'rs-rule', [t('plan.rule'), v.task.open ? t('plan.interim') : ''].filter(Boolean).join(' ')));
+}
 
 function draw() {
   const doc = win.document;
@@ -200,31 +225,31 @@ function draw() {
   } else {
     const panels = [];
     if (v.opts.results) {
-      const most = Math.max(v.planned, ...v.rows.map((r) => r.series.length), 1);
+      const most = v.task ? 0 : Math.max(v.planned, ...v.rows.map((r) => r.series.length), 1);
       const cols = most > COLS_MAX ? 0 : most;
       const th = (text, cls = '') => d('th', cls, text);
       const table = d('table', v.opts.names ? '' : 'rs-anon', d('thead', '', d('tr', '', th(t('res.place'), 'l'), th(t('res.who'), 'l'),
         ...(cols ? Array.from({ length: cols }, (_, i) => th(t('res.seriesNo', { n: i + 1 }))) : [th(t('res.seriesCount'))]), th(t('res.tens'), 'rs-tens'), th(t('res.total')))),
       d('tbody', '', ...v.rows.slice(page * ROWS, (page + 1) * ROWS).map((r) => d('tr', r.place <= 3 ? 'top' : '', d('td', 'rs-place', `${r.place}.`), d('td', 'l', who(r)),
-        ...(cols ? Array.from({ length: cols }, (_, i) => d('td', 'rs-s', String(r.series[i] ?? '–'))) : [d('td', 'rs-s', String(r.series.length))]),
+        ...(cols ? Array.from({ length: cols }, (_, i) => d('td', 'rs-s', String(r.series[i] ?? '–'))) : [d('td', 'rs-s', String(r.series?.length))]),
         d('td', 'rs-s rs-tens', String(r.tens)), d('td', 'rs-sum', String(r.total))))));
       const pages = Math.ceil(v.rows.length / ROWS);
       panels.push(d('section', 'rs-results', d('h2', '', t('res.results') + (pages > 1 ? ` · ${page + 1}/${pages}` : '')),
-        v.rows.length ? table : d('p', 'rs-empty', t('res.empty')),
+        v.rows.length ? (v.task ? taskTable(d, v, page, who) : table) : d('p', 'rs-empty', t('res.empty')),
         !v.rows.length && v.people.length ? d('h3', 'rs-signed-title', t('res.signed', { n: v.people.length })) : null,
         !v.rows.length && v.people.length ? d('ul', 'rs-signed', ...v.people.slice(0, 40).map((x) => d('li', '', who(x)))) : null,
         !v.rows.length && v.people.length > 40 ? d('p', 'rs-more', t('res.more', { n: v.people.length - 40 })) : null));
     }
     if (v.lanes.length || v.next.length) {
       const lanes = v.lanes.map((l) => d('div', `rs-lane ${l.free ? 'free' : ''}`, d('div', 'rs-pos', d('small', '', t('res.position')), d('b', '', String(l.position))),
-        d('div', 'rs-state', l.free ? null : who(l), d('span', `rs-st ${l.tone}`, l.text))));
-      const next = v.next.slice(0, NEXT).map((n, i) => d('li', i ? '' : 'one', who(n), d('em', '', i ? t('res.inLine', { n: i + 1 }) : t('res.ready'))));
+        d('div', 'rs-state', l.free ? null : who(l), d('span', `rs-st ${l.tone}`, l.text), l.task ? d('span', 'rs-task', l.task) : null)));
+      const next = v.next.slice(0, NEXT).map((n, i) => d('li', i ? '' : 'one', n.no && n.task ? d('span', 'rs-no', n.no) : null, n.task ? d('span', 'rs-two-line', who(n.no ? { ...n, no: '' } : n), d('span', 'rs-task', n.task)) : who(n), d('em', '', i ? t('res.inLine', { n: i + 1 }) : t('res.ready'))));
       panels.push(d('section', 'rs-places', v.lanes.length ? d('h2', '', t('res.now')) : null, ...lanes,
         next.length ? d('h2', '', t('res.next')) : null, next.length ? d('ol', 'rs-next', ...next) : null,
         v.next.length > NEXT ? d('p', 'rs-more', t('res.more', { n: v.next.length - NEXT })) : null));
     }
     if (!panels.length) panels.push(d('p', 'rs-empty', t('res.empty')));
-    main = d('main', panels.length > 1 ? 'rs-two' : '', ...panels);
+    main = d('main', panels.length > 1 ? `rs-two ${v.task ? 'rs-tasks' : ''}` : '', ...panels);
   }
   doc.documentElement.lang = v.lang;
   doc.title = `DRYRAY · ${t('res.title')}`;
