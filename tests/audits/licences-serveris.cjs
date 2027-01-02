@@ -462,27 +462,63 @@ async function adminAddress() {
   ok('pēc pirmās ieejas vecais ceļš caur publisko API ir slēgts; programma dod saiti', old.every((r) => r.error === 'adminMoved' && r.status === 403) && me.owner && me.adminUrl === 'https://admin.test/' && (await s.as('one', 'me')).adminUrl === null, { old: old.map((r) => r.error), me: me.adminUrl });
   ok('lietotājam pieeja nemainās un pāreja ir žurnālā', (await s.as('one', 'trial', { eventId: 'event-001' })).ok && s.db.prepare("SELECT COUNT(*) AS n FROM audit WHERE action = 'adminSeparated'").get().n === 1);
 
+  // Sesijas (S07): katra Access apliecība ir viena sesija; anulētu serveris vairs nepieņem.
+  const second = token({ iat: 2 });
+  const listed = (await ask(second, { a: 'whoami' })).ok && (await ask(token(), { a: 'sessions' })).sessions;
+  ok('sesijas ir sarakstā, sava atzīmēta, pati apliecība datubāzē nav', listed.length === 2 && listed.filter((x) => x.current).length === 1 && !JSON.stringify(s.db.prepare('SELECT * FROM admin_sessions').all()).includes(second.split('.')[2]), listed);
+  await ask(token(), { a: 'revokeSession', id: listed.find((x) => !x.current).id });
+  ok('anulēta sesija vairs neko nedabū, savējā strādā', (await ask(second, { a: 'overview' })).error === 'session' && (await ask(second, { a: 'whoami' })).status === 401 && (await ask(token(), { a: 'overview' })).ok);
+  const out = token({ iat: 3 });
+  await ask(out, { a: 'whoami' }); await ask(out, { a: 'revokeSession', current: true });
+  ok('pēc „Iziet” tā pati Access apliecība ADMIN neatjauno', (await ask(out, { a: 'whoami' })).error === 'session');
+  ok('sesiju un žurnālu nedod publiskais API', (await s.as('owner', 'sessions')).error === 'adminMoved' && (await s.as('one', 'auditLog')).error === 'forbidden');
+
+  await s.as('two', 'me'); await s.as('two', 'trial', { eventId: 'event-002' });
+  await ask(token(), { a: 'create', term: 'activation', days: 20, billing: 'beta', email: 'two@example.com' });
+  await s.as('two', 'me');
+  const dash = await ask(token(), { a: 'dashboard' });
+  ok('pārskatā ir licences, kas drīz beidzas, stāvokļi un jaunie konti', dash.ok && dash.ending.length === 1 && dash.status.active === 1 && dash.newUsers >= 2, dash);
+  const log = (await ask(token(), { a: 'auditLog' })).entries.map((e) => e.action);
+  ok('darbību žurnālā ir pieslēgšanās, sesijas anulēšana un licence', ['adminLogin', 'revokeSession', 'reserve'].every((x) => log.includes(x)), log.slice(0, 12));
+
   const b = await L.launch();
   for (const [width, height] of [[1366, 768], [390, 844]]) {
     const c = await L.ctx(b, { width, height });
     const p = await c.newPage(); const errors = []; p.on('pageerror', (e) => errors.push(e.message));
+    let broken = false;
     await p.route('**/api', async (r) => {
+      if (broken && !r.request().postData().includes('whoami')) return r.fulfill({ status: 500, contentType: 'application/json', body: '{"ok":false,"error":"server"}' });
       const response = await serve(new Request(r.request().url(), { method: 'POST', headers: { 'cf-access-jwt-assertion': token() }, body: r.request().postData() }), env, { fetcher });
       await r.fulfill({ status: response.status, contentType: 'application/json', body: await response.text() });
     });
+    const shot = (name) => (process.env.SHOTS ? p.screenshot({ path: path.join(process.env.SHOTS, `admin-${name}-${width}.png`), fullPage: true }) : null);
+    const open = async (name, ready) => { await p.evaluate((n) => { location.hash = `#/${n}`; }, name); await p.waitForSelector(`#adminBody[data-page="${name}"] ${ready}`); };
+    const wide = [];
+    const narrow = async () => { if (await p.evaluate(() => document.documentElement.scrollWidth - innerWidth) > 0) wide.push(await p.evaluate(() => location.hash)); };
     await p.goto(`http://127.0.0.1:${port}/admin.html`);
-    await p.waitForSelector('#adminBody:not(.hidden)');
-    await p.click('[data-tab=licences]');
+    await p.waitForSelector('#overviewFigures');
+    await narrow(); await shot('parskats');
+    for (const [name, ready] of [['lietotaji', '#userList'], ['licences', '#licenceList'], ['izmeginajumi', '#trialList'], ['beta', '#testerList'], ['statistika', '#userStats'], ['sistema', '#auditList']]) {
+      await open(name, ready); await narrow(); await shot(name);
+    }
+    ok(`${width}px: visas septiņas sadaļas atveras un nav platākas par ekrānu`, !wide.length && (await p.textContent('#adminWho')) === 'owner@example.com', wide);
+    await open('licences', '#createForm');
     await p.click('#createForm button[type=submit]');
     await p.waitForSelector('#panelStatus.ok');
-    await p.click('[data-tab=overview]'); await p.click('#betaLink');
-    await p.waitForSelector('#svSample');
-    if (process.env.SHOTS) await p.screenshot({ path: path.join(process.env.SHOTS, `admin-site-beta-${width}.png`) });
-    await p.evaluate(() => { location.hash = '#/panelis'; });
-    await p.waitForSelector('#adminBody:not(.hidden) [data-tab=overview]');
-    if (process.env.SHOTS) await p.screenshot({ path: path.join(process.env.SHOTS, `admin-site-${width}.png`) });
-    const wide = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
-    ok(`${width}px: ADMIN lapā strādā panelis un beta sadaļa, bez kļūdām un nav platāka par ekrānu`, !errors.length && wide <= 0 && (await p.textContent('#adminWho')) === 'owner@example.com', { errors, wide });
+    await p.click('#licenceList .a-open'); await p.waitForSelector('#licenceList .a-detail:not(.hidden) button.revoke');
+    await narrow(); await shot('licence-atverta');
+    await open('lietotaji', '#userList');
+    await p.click('#userList .a-open'); await p.click('#userList .a-detail:not(.hidden) .grant'); await p.waitForSelector('#grantForm');
+    await narrow(); await shot('lietotajs-atverts');
+    await p.click('[data-lang-set=en]');
+    await p.waitForSelector('#userList');
+    ok(`${width}px: licences kods, atvērta rinda un angļu valoda bez kļūdām`, !errors.length && !wide.length && (await p.textContent('.a-head h1')) === 'Users', { errors, wide });
+    await p.click('[data-lang-set=lv]');
+    broken = true;
+    await open('parskats', '[role=alert]');
+    ok(`${width}px: servera kļūdā nav nuļļu, ir paziņojums un „Mēģināt vēlreiz”`, !(await p.$('#overviewFigures')) && await p.isVisible('#adminBody button'));
+    broken = false;
+    await p.click('#adminBody button'); await p.waitForSelector('#overviewFigures');
     await c.close();
   }
   await b.close();

@@ -56,12 +56,13 @@ export function toCsv(responses) {
   return `\ufeff${rows.map((row) => row.map(cell).join(',')).join('\r\n')}\r\n`;
 }
 
-export function betaAdmin(status, fail) {
+// testerList: false, ja testētāju tabulu rāda pats izsaucējs (ADMIN adrese).
+export function betaAdmin(status, fail, { testerList = true, changed = () => {} } = {}) {
   const testers = h('div', { id: 'testerList' }), surveys = h('div', { id: 'surveyList' }), editor = h('div', { id: 'surveyEditor' });
   const summary = h('div', { id: 'surveySummary' });
   let all = [], shown = [];
   const run = async (action, data) => {
-    try { await call(action, data); setStatus(status, 'lic.saved', 'ok'); await load(); return true; } catch (error) { fail(status, error); return false; }
+    try { await call(action, data); setStatus(status, 'lic.saved', 'ok'); await load(); changed(); return true; } catch (error) { fail(status, error); return false; }
   };
 
   const testerRow = (u) => h('section', { class: 'licence-row' }, raw('b', u.email || u.id),
@@ -148,7 +149,7 @@ export function betaAdmin(status, fail) {
 
   async function load() {
     try {
-      const [people, list, answers, kept] = await Promise.all([call('testers'), call('surveys'), call('responses'), call('retention')]);
+      const [people, list, answers, kept] = await Promise.all([testerList ? call('testers') : { testers: [] }, call('surveys'), call('responses'), call('retention')]);
       testers.replaceChildren(...(people.testers.length ? people.testers.map(testerRow) : [t('p', 'adm.none', { class: 'note' })]));
       surveys.replaceChildren(...(list.surveys.length ? list.surveys.map(surveyRow) : [t('p', 'adm.none', { class: 'note' })]));
       const families = new Map(list.surveys.map((s) => [s.family, s.title]));
@@ -162,7 +163,7 @@ export function betaAdmin(status, fail) {
   }
   load();
 
-  return [t('h2', 'adm.testerTitle'), testers,
+  return [...(testerList ? [t('h2', 'adm.testerTitle'), testers] : []),
     t('h2', 'adm.surveys'), surveys, h('div', { class: 'row' },
       button('adm.newSurvey', () => edit({ ...sampleSurvey(), title: '', questions: [{ id: 'q1', type: 'scale', text: '', required: true }] }), null, { id: 'svNew' }),
       button('adm.sample', () => edit(sampleSurvey()), null, { id: 'svSample' })), editor,

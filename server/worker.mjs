@@ -400,7 +400,70 @@ const ACTIONS = {
     return { usage: results };
   }
 };
-const OWNER_ONLY = new Set(['create', 'grant', 'overview', 'list', 'change', 'users', 'block', 'usage', 'beta', 'betaStats', 'trialSettings', 'trialGrant']);
+// ADMIN sadaļām. Šīs darbības pieejamas tikai īpašniekam (OWNER_ONLY).
+Object.assign(ACTIONS, {
+  // Pārskata papildinājums: licences, kurām tuvojas beigas, stāvokļi, jauni konti un anketas.
+  async dashboard({ env, now }) {
+    const db = env.DB;
+    const count = async (sql, ...args) => (await db.prepare(sql).bind(...args).first()).n;
+    const { results: ending } = await db.prepare(`SELECT l.id, l.billing, l.until, u.email, l.email AS reserved FROM licences l LEFT JOIN users u ON u.id = l.user_id
+      WHERE l.revoked = 0 AND l.paused = 0 AND l.used IS NOT NULL AND l.until > ?1 AND l.until <= ?2 ORDER BY l.until LIMIT 50`).bind(now, now + 30 * DAY).all();
+    const status = await db.prepare(`SELECT
+      COALESCE(SUM(revoked = 0 AND paused = 0 AND used IS NOT NULL AND (term = 'forever' OR (until > ?1 AND (term <> 'fixed' OR starts <= ?1)))), 0) AS active,
+      COALESCE(SUM(revoked = 0 AND paused = 0 AND used IS NOT NULL AND ((term = 'fixed' AND starts > ?1) OR (term = 'activation' AND activated IS NULL))), 0) AS pending,
+      COALESCE(SUM(revoked = 0 AND paused = 1), 0) AS paused,
+      COALESCE(SUM(revoked = 0 AND paused = 0 AND used IS NOT NULL AND until <= ?1), 0) AS expired,
+      COALESCE(SUM(revoked = 1), 0) AS revoked,
+      COALESCE(SUM(revoked = 0 AND paused = 0 AND used IS NULL), 0) AS unused
+      FROM licences`).bind(now).first();
+    const { results: surveys } = await db.prepare('SELECT s.family, s.title, (SELECT COUNT(*) FROM responses r WHERE r.family = s.family) AS answers FROM surveys s WHERE s.active = 1 ORDER BY s.family').all();
+    const { results: testers } = await db.prepare('SELECT id FROM users WHERE beta = 1 AND blocked = 0 LIMIT 200').all();
+    const waiting = new Map();
+    for (const u of testers) {
+      const kind = await db.prepare(`SELECT ${STATUS('?1', now)} AS s`).bind(u.id).first();
+      for (const s of await userSurveys(db, u.id, kind.s === 'beta' ? 'beta' : kind.s === 'other' ? 'paid' : 'none', now)) waiting.set(s.family, (waiting.get(s.family) || 0) + 1);
+    }
+    return {
+      newUsers: await count('SELECT COUNT(*) AS n FROM users WHERE created > ?1', now - 7 * DAY),
+      ending, status,
+      surveys: surveys.map((s) => ({ title: s.title, answers: s.answers, waiting: waiting.get(s.family) || 0 }))
+    };
+  },
+
+  // Administratora darbību žurnāls: jaunākie ieraksti; lietotāja numuram pievieno e-pastu, ja tāds ir.
+  async auditLog({ env }) {
+    const { results } = await env.DB.prepare(`SELECT a.at, a.action, a.target, u.email FROM audit a LEFT JOIN users u ON u.id = substr(a.target, 1, 34) ORDER BY a.id DESC LIMIT 200`).all();
+    return { entries: results };
+  },
+
+  // Sesijas: sava atzīmēta ar current. Anulēt var jebkuru, arī savu.
+  async sessions({ env, user, now }) {
+    const { results } = await env.DB.prepare('SELECT id, email, created, seen, expires, revoked FROM admin_sessions WHERE expires > ?1 ORDER BY seen DESC LIMIT 50').bind(now - 30 * DAY).all();
+    return { sessions: results.map(({ id, ...s }) => ({ ...s, id: id.slice(0, 16), current: id === user.session })) };
+  },
+
+  async revokeSession({ env, user, body, now }) {
+    const id = body.current ? user.session : String(body.id || '');
+    if (!/^[0-9a-f]{16,64}$/.test(id || '')) throw fail('request');
+    const done = await env.DB.prepare('UPDATE admin_sessions SET revoked = ?2 WHERE substr(id, 1, ?3) = ?1 AND revoked IS NULL').bind(id, now, id.length).run();
+    if (done.meta.changes) await audit(env.DB, now, 'revokeSession', id.slice(0, 16));
+    return {};
+  }
+});
+
+// Access apliecība = viena ADMIN sesija. Anulētu vai beigušos nepieņem.
+async function session(db, email, id, expires, now) {
+  if (!/^[0-9a-f]{64}$/.test(id) || !(expires > now)) throw fail('session', 401);
+  const row = await db.prepare('SELECT revoked FROM admin_sessions WHERE id = ?1').bind(id).first();
+  if (row?.revoked) throw fail('session', 401);
+  if (row) await db.prepare('UPDATE admin_sessions SET seen = ?2 WHERE id = ?1').bind(id, now).run();
+  else {
+    await db.prepare('INSERT OR IGNORE INTO admin_sessions (id, email, created, seen, expires) VALUES (?1, ?2, ?3, ?3, ?4)').bind(id, email, now, expires).run();
+    await audit(db, now, 'adminLogin', id.slice(0, 16));
+  }
+}
+
+const OWNER_ONLY = new Set(['dashboard', 'auditLog', 'sessions', 'revokeSession', 'create', 'grant', 'overview', 'list', 'change', 'users', 'block', 'usage', 'beta', 'betaStats', 'trialSettings', 'trialGrant']);
 
 // ADMIN sava adrese (standarts S06, S07). ADMIN kanālu sasniedz tikai cloudflare/admin.mjs caur servisa saiti
 // (server/index.mjs), pēc tam kad tas pārbaudījis Cloudflare Access parakstu; publiskais API šo kanālu neieslēdz.
@@ -451,8 +514,10 @@ export async function handle(request, env, { fetcher = (...a) => fetch(...a), no
       const email = String(request.headers.get('x-access-email') || '').toLowerCase();
       if (!email || !env.OWNER_EMAIL || email !== env.OWNER_EMAIL.trim().toLowerCase()) throw fail('forbidden', 403);
       if (body.a !== 'whoami' && !(action && ownerAction(body.a))) throw fail('request');
+      const id = String(request.headers.get('x-access-session') || '');
+      await session(env.DB, email, id, Number(request.headers.get('x-access-expires')), now);
       await separate(env.DB, now);
-      return body.a === 'whoami' ? reply({ ok: true, email }) : await run({ id: 'owner', email });
+      return body.a === 'whoami' ? reply({ ok: true, email }) : await run({ id: 'owner', email, session: id });
     }
     if (body.a === 'offer') return reply({ ok: true, ...(await offer(env)) });
     if (body.a === 'stat') return reply({ ok: true, ...(await stat(env, body, now)) });

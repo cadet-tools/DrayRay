@@ -1,0 +1,84 @@
+/* DRYRAY ADMIN savā adresē (app/admin.html). Krāsas un fonti no app.css; izkārtojums pēc apstiprinātā maketa. */
+/* Kartītes ar nošķeltiem stūriem: tā pati forma kā pogām. */
+.a-card,.a-figure,.a-nav{--cut:12px;--shape:polygon(var(--cut) 0,calc(100% - var(--cut)) 0,100% var(--cut),100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,var(--cut) 100%,0 calc(100% - var(--cut)),0 var(--cut));position:relative;isolation:isolate}
+.a-card::before,.a-card::after,.a-figure::before,.a-figure::after,.a-nav::before,.a-nav::after{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;background:var(--line-2);clip-path:var(--shape)}
+.a-card::after,.a-figure::after,.a-nav::after{inset:1px;z-index:-1;background:var(--surface)}
+body.admin-site{overflow:auto}
+.admin-site .a-bar-top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:14px;flex-wrap:nowrap}
+.admin-site .a-product{margin:0;padding-left:14px;border-left:2px solid var(--brand);font-family:Oswald,Inter,sans-serif;font-size:22px;letter-spacing:.08em}
+.admin-site .appbar-end{margin-left:auto;display:flex;align-items:center;gap:12px;min-width:0}
+.admin-site .appbar-lang{display:flex}
+.a-account{position:relative;min-width:0}
+.a-account summary{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line);cursor:pointer;list-style:none;font-weight:700}
+.a-account summary::after{content:"▾"}
+.a-account summary span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:260px}
+.a-menu{position:absolute;right:0;top:calc(100% + 6px);z-index:6;display:grid;gap:8px;padding:10px;min-width:180px;background:var(--bg);border:1px solid var(--line)}
+.a-shell{display:grid;grid-template-columns:240px minmax(0,1fr);gap:20px;padding:20px;align-items:start}
+.a-nav{display:grid;gap:2px;padding:8px 0;position:sticky;top:80px}
+.a-nav:empty{display:none}
+.a-nav a{display:flex;align-items:center;gap:14px;min-height:48px;padding:0 18px;color:var(--ink);text-decoration:none;font-weight:700;border-left:3px solid transparent}
+.a-nav a[aria-current=page]{border-left-color:var(--brand);background:rgba(255,255,255,.06)}
+.a-nav .ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8}
+.admin-site #adminMain{display:grid;gap:14px;min-width:0;align-content:start}
+.a-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.a-head h1{margin:0;font-size:30px}
+.admin-site .a-quick .btn-link.go{--edge:var(--brand)}
+.a-body{display:grid;gap:14px;min-width:0}
+.a-card{padding:16px 18px;min-width:0;display:grid;gap:10px;align-content:start}
+.admin-site .a-card h2,.admin-site #adminBody .a-card h2{margin:0;font-size:20px}
+.admin-site .a-card .account-form{width:100%;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));align-items:end}
+.admin-site .a-card .account-form>button{grid-column:1/-1;justify-self:start;min-width:220px}
+.a-figures{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.a-figures.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.a-figure{padding:16px 18px;display:grid;gap:4px;align-content:start}
+.a-figure b{font-family:Oswald,Inter,sans-serif;font-size:46px;line-height:1.1}
+.a-figure small{color:var(--muted)}
+.a-cols{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px}
+.a-cols.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.a-filters{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+.a-filters>.field-row{flex:1 1 240px;max-width:360px}
+.a-filters .check{display:flex;gap:10px;align-items:center;min-height:44px}
+.a-table{width:100%;border-collapse:collapse}
+.a-table th{text-align:left;padding:8px;border-bottom:1px solid var(--line);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.a-table td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle;overflow-wrap:anywhere}
+.a-table td small{display:block;color:var(--muted)}
+.a-table td.a-act{text-align:right;width:1%;white-space:nowrap}
+.a-table .a-who{display:block;font-weight:600}
+.a-table .a-label{display:none}
+.a-table tr.a-detail.hidden{display:none}
+.a-detail td>*+*{margin-top:10px}
+.a-sub .account-form{margin-top:10px}
+.a-chip{display:inline-block;padding:3px 9px;border:1px solid var(--line);font-size:13px;font-weight:700;margin-right:4px}
+.a-chip.ok{border-color:#35c98a;color:#35c98a}
+.a-chip.warn{border-color:#ffb020;color:#ffb020}
+.a-chip.bad{border-color:#ff6259;color:#ff6259}
+.a-bars{display:grid;gap:10px}
+.a-bar{display:grid;grid-template-columns:minmax(0,130px) minmax(0,1fr) auto;gap:10px;align-items:center}
+.a-bar i{display:block;height:10px;background:rgba(255,255,255,.1)}
+.a-bar u{display:block;height:100%;background:var(--muted)}
+.a-bar u.ok{background:#35c98a}
+.a-bar u.warn{background:#ffb020}
+.a-bar u.bad{background:#ff6259}
+.a-row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+@media (max-width:1200px){.a-cols,.a-cols.three{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:900px){
+  .a-shell{grid-template-columns:minmax(0,1fr);padding:10px;gap:12px}
+  .a-nav{position:relative;top:0;grid-template-columns:1fr 1fr}
+  .a-nav a{padding:0 10px;gap:10px}
+  .a-figures,.a-figures.three{grid-template-columns:1fr 1fr}
+}
+@media (max-width:700px){
+  .admin-site .a-bar-top{gap:8px}
+  .admin-site .brand-full,.admin-site #adminVersion{display:none}
+  .admin-site .brand .brand-mark{display:block}
+  .admin-site .a-product{font-size:18px;padding-left:8px}
+  .a-account summary span{display:none}
+  .a-account summary::before{content:"●";font-size:10px}
+  .a-table thead{display:none}
+  .a-table,.a-table tbody,.a-table tr,.a-table td{display:block;width:auto}
+  .a-table tr{border-bottom:1px solid var(--line);padding:8px 0}
+  .a-table td{border:0;padding:3px 0}
+  .a-table td:empty{display:none}
+  .a-table td .a-label{display:inline-block;min-width:120px;margin-right:8px;color:var(--muted);font-size:13px}
+  .a-table td.a-act{text-align:left;width:auto}
+}
