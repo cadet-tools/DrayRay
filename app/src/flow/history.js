@@ -7,7 +7,9 @@ import { exercise } from '../exercises.js';
 import { getLang, num, t } from '../i18n.js';
 import { loadPrivacy } from '../data/profile.js';
 import { download } from '../edu/library.js';
-import { clearResults, listResults, unsavedCount } from '../results.js';
+import { deleteResults, listResults, unsavedCount } from '../results.js';
+import { syncEnabled } from '../sync/sync.js';
+import { confirmAction, toast } from '../ui.js';
 import { historyKept } from '../access/history.js';
 import { groupStats } from '../scoring.js';
 import { h, link } from '../shell/dom.js';
@@ -345,10 +347,14 @@ export function historyView(instructor = false) {
           parts.push(more);
         }
       }
-      const clear = h('button', { type: 'button', class: 'danger', id: 'histClear' }, t('hist.clear'));
-      clear.addEventListener('click', () => {
-        if (!clear.dataset.sure) { clear.dataset.sure = '1'; clear.textContent = t('hist.clearSure'); return; }
-        clearResults();
+      // Dzēš tieši to, kas atlasīts: viena dalībnieka sērijas var izdzēst pēc viņa lūguma, pārējās paliek.
+      const some = list.length < scope.length;
+      const clear = h('button', { type: 'button', class: 'danger', id: 'histClear' }, t(some ? 'hist.clearSome' : 'hist.clear', { n: list.length }));
+      clear.disabled = !list.length;
+      clear.addEventListener('click', async () => {
+        if (!(await confirmAction({ title: 'hist.delTitle', text: syncEnabled() ? 'hist.delSyncText' : 'hist.delText', ok: 'dlg.wipeOk', params: { n: list.length } }))) return;
+        if (!deleteResults(list.map((r) => r.eventId))) toast('toast.noStorage', 'warn');
+        for (const k of Object.keys(filter)) filter[k] = '';
         draw();
       });
       const save = h('button', { type: 'button', id: 'histExport' }, t('hist.export'));

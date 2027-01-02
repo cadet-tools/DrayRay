@@ -3,6 +3,7 @@ import { el } from '../dom.js';
 import { t } from '../i18n.js';
 import { cleanName, isFullName } from '../storage.js';
 import { h } from '../shell/dom.js';
+import { confirmAction } from '../ui.js';
 
 const KEY = 'dryray_groups_v1';
 
@@ -18,7 +19,7 @@ export const writeGroups = (list) => {
   globalThis.dispatchEvent?.(new Event('dryray:data')); // sync/sync.js
   return true;
 };
-const names = (text) => text.split('\n').map(cleanName).filter(Boolean);
+const names = (text) => [...new Set(text.split('\n').map(cleanName).filter(Boolean))];
 
 // state.groupName: izvēlētā grupa; to pieraksta pie nodarbības rezultātiem.
 export function groupPanel({ state, onNames }) {
@@ -45,11 +46,14 @@ export function groupPanel({ state, onNames }) {
       b.addEventListener('click', () => fn(b));
       return b;
     };
-    const save = (list) => {
+    const save = async (list) => {
       const title = cleanName(name.value);
       if (!title) { status.textContent = t('grp.needName'); return; }
       const short = list.find((n) => !isFullName(n));
       if (short) { status.textContent = t('grp.needFull', { name: short }); return; }
+      // Citu grupu ar šādu nosaukumu bez jautājuma nepārraksta.
+      if (title !== current?.name && listGroups().some((g) => g.name === title)
+        && !(await confirmAction({ title: 'grp.replaceTitle', text: 'grp.replaceText', ok: 'grp.replaceOk', params: { name: title } }))) return;
       const rest = listGroups().filter((g) => g.name !== title && g.name !== current?.name);
       state.groupName = title;
       writeGroups([...rest, { name: title, members: list }]);

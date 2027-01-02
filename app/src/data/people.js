@@ -15,6 +15,18 @@ const letters = (v) => /\p{L}/u.test(v);
 
 export const cleanFields = (list) => [...new Set((Array.isArray(list) ? list : []).map((v) => clip(v, LABEL_MAX)).filter(Boolean))].slice(0, FIELDS_MAX);
 
+// Lauki, kas jārāda un jāeksportē: pašreizējie un tie, kuros dalībniekam jau ir dati (lauks noņemts vai cits profils).
+export const fieldsOf = (fields, people) => [...new Set([...fields, ...people.flatMap((p) => Object.keys(p.values).filter((k) => p.values[k]))])];
+
+// Anketas lauka jauns nosaukums: dalībnieku ierakstītais paliek.
+export function renameField(list, from, to) {
+  for (const p of list) {
+    if (!p.values[from]) continue;
+    if (!p.values[to]) p.values[to] = p.values[from];
+    delete p.values[from];
+  }
+}
+
 // Anketa no telefona vai labojums. null, ja trūkst vārda vai uzvārda.
 export function cleanPerson(raw, fields) {
   if (!raw || typeof raw !== 'object') return null;

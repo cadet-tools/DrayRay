@@ -82,6 +82,24 @@ export function clearResults(now = Date.now()) {
   return write(data);
 }
 
+// Dzēš tikai norādītās sērijas; dzēšanas atzīmes paliek, lai tās neatgriežas no citas ierīces.
+export function deleteResults(ids, now = Date.now()) {
+  const gone = new Set(ids);
+  const data = read();
+  const mine = data.list.filter((r) => gone.has(r.eventId) && ownRecord(r));
+  const own = new Set(mine.map((r) => r.eventId));
+  data.deleted = [...data.deleted, ...mine.map((r) => ({ id: r.eventId, time: now }))].slice(-DELETED_MAX);
+  data.list = data.list.filter((r) => !own.has(r.eventId));
+  // Nodarbību rezultātu vairs nav: arī rezultātu ekrāna vārdi un punkti nav vajadzīgi.
+  if (mine.some((r) => r.group) && !data.list.some((r) => r.group)) {
+    try { localStorage.removeItem('dryray_scoreboard_v1'); } catch (_) { /* privātais režīms */ } // flow/scoreboard.js
+  }
+  const left = pending.filter((r) => !own.has(r.eventId));
+  const saved = write(data);
+  if (!saved) pending = left;
+  return saved;
+}
+
 // set: kopā sāktās sērijas; name un groupName tikai nodarbībā (paliek ierīcē).
 // event, eventName: nodarbība, kurā sērija šauta (dalībnieka telefonā), lai vēsturi var dalīt pa nodarbībām.
 // entry: { exercise, participant, group, distance, set, name, groupName, event, eventName, shots: [{ u, v, score, time, target? }] }
