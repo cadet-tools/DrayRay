@@ -19,9 +19,9 @@ Pilnais komplekts GitHub uz 0.83.0 (`0b0e2ba`): 188 no 188 grupām, 3501 pārbau
 | [Jauktie](15_jauktie_vingrinajumi.md) | Vadītāja nodarbībā: katram dalībniekam savi mērķi vienā logā, punkti pa daļām un kopā |
 | ST16 | 6., 7., 11., 13.: `tests/audits/scenariji.cjs`; 14.: pilnais komplekts |
 
-**Testa vidē ar 0.86.0:** izmēģināšana bez saglabāšanas vadītāja nodarbībā. Ieslēdz Studio vai sagatavošanas skatā; vēsturē un tablo neko neraksta. Ja notiek nodarbība ar pieteikšanos, rezultātus saglabā vienmēr; pēc lapas pārlādes izmēģinājums ir izslēgts. Pārbaude: `scenariji.cjs izmeginasana` un skartās blakus grupas izturētas (imitācija); pilnais komplekts pirms izvietošanas.
+**Testa vidē ar 0.86.0 (AP-179):** izmēģināšana bez saglabāšanas vadītāja nodarbībā. Ieslēdz Studio vai sagatavošanas skatā; vēsturē un tablo neko neraksta. Ja notiek nodarbība ar pieteikšanos, rezultātus saglabā vienmēr; pēc lapas pārlādes izmēģinājums ir izslēgts. Pārbaude: `scenariji.cjs izmeginasana` un skartās blakus grupas izturētas (imitācija); pilnais komplekts pirms izvietošanas.
 
-**Zonu punkti un kodi (L43, īpašnieks 02.01. izvēlējās abus; testa vidē ar 0.86.0):**
+**Zonu punkti un kodi (L43, īpašnieks 02.01. izvēlējās abus; testa vidē ar 0.86.0, AP-180 un AP-181):**
 
 - 07-08: brīvajā treniņā lapai ar zonām rāda punktus pēc zonām (`shooter.sheetFor`, lapu nosaka `targets/sheetWatch.js` pirms sērijas pēc zīmējuma un veida koda). Gredzenu lapai punktu nav, kā līdz šim; brīvo treniņu nesaglabā. Precizitātes sērijām joprojām vajag gredzenu lapu.
 - 07-07: logs atpazīst visus 48 kodu komplektus (`BASE_TARGETS`). Vienam cilvēkam reizē līdz 12 mērķiem; 13–48 izvēlē atver atsevišķa poga. Lāzera uztveršanas kods nav mainīts.

@@ -37,7 +37,7 @@ Trīs staciju trase (imitētas ierīces) strādā tiešsaistē, bez interneta un
 
 **Testi:** `tests/audits/trase.cjs` (`redaktors`, `stacijas`, `parravums`, `vaditajs`) un aprēķins `drilli-logika.mjs`.
 
-**Aprobācijas soļi** (CONTROL, versija 0.86.0):
+**Aprobācijas soļi** (CONTROL AP-174 līdz AP-178):
 1. Studio izveido trasi ar trim stacijām, saglabā un izdrukā lapas.
 2. Individuāli: katrai stacijai sava kamera, vismaz viena no tām telefons uz statīva; izšauj un salīdzina laiku ar hronometru.
 3. Tīši kļūdies (cits mērķis, cita stacija): sods pieskaitīts.

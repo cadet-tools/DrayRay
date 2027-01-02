@@ -17,10 +17,10 @@ Lapa ir projekta vadības centrs: paralēlie darbi, rinda uz testa vidi, aprobā
 | Kas | Vērtība |
 |---|---|
 | `main` un publiskā vide | 0.49.3 (programma `dc7840d`) |
-| Testa vide | **0.86.0**, zars `claude/project-thread-r9jpnf` (būves commit un GitHub darbs: CONTROL „Versijas”), [PR 34](https://github.com/cadet-tools/DrayRay/pull/34) (melnraksts). Iepriekšējās: 0.85.0 `65b0b5a`, 0.84.0 `8a11446`, 0.83.0 `0b0e2ba` |
+| Testa vide | **0.86.0**, zars `claude/project-thread-r9jpnf` programma `a27090c`, izvietota 02.01. 06:04 un pārbaudīta tiešsaistē ([darbs](https://github.com/cadet-tools/DrayRay/actions/runs/53242325870)), [PR 34](https://github.com/cadet-tools/DrayRay/pull/34) (melnraksts). Iepriekšējās: 0.85.0 `65b0b5a`, 0.84.0 `8a11446`, 0.83.0 `0b0e2ba` |
 | Ceļā uz testa vidi | nekas |
 | CONTROL | 1.6.1, zars `claude/project-thread-v2vjrk` |
-| Aprobācija | jaunākie soļi ir 0.86.0 un 0.85.0 sarakstos CONTROL, pirms tam AP-165 līdz AP-169 (0.84.0), AP-160 līdz AP-164 (0.83.0), AP-150 līdz AP-159 (0.82.0); pilnu sarakstu, arī atkārtojamos, rāda CONTROL. Agrāk „nedarbojas” un izlabots: AP-76 (pārbauda ar AP-134 līdz AP-136) |
+| Aprobācija | jaunākie soļi AP-174 līdz AP-181 (0.86.0), AP-170 līdz AP-173 (0.85.0), AP-165 līdz AP-169 (0.84.0), AP-160 līdz AP-164 (0.83.0), AP-150 līdz AP-159 (0.82.0); pilnu sarakstu, arī atkārtojamos, rāda CONTROL. Agrāk „nedarbojas” un izlabots: AP-76 (pārbauda ar AP-134 līdz AP-136) |
 | Īpašnieka novērojumi 01.01. | balss komandas strādā „diezgan labi kopumā”, darbojas sarkanais lāzers un netveršanas zona; tie ir novērojumi, ne soļu apstiprinājumi ([STATUSS](nodosana/STATUSS.md)) |
 | 1.0 | [apjoms](nodosana/PLANS_1_0.md), mērķis: ap 2027. gada janvāra vidu, neizlaižot pārbaudes |
 | Gaida īpašnieku | [atklātie jautājumi](DRYRAY_NEATRISINATIE.md#jautājumi-īpašniekam-01012027) un aprobācija |
@@ -28,7 +28,7 @@ Lapa ir projekta vadības centrs: paralēlie darbi, rinda uz testa vidi, aprobā
 
 ## Pārbaužu stāvoklis
 
-- 0.86.0 (ar 0.85.0) pilnais komplekts lokāli: 198 no 198 grupām, 3681 pārbaude (imitācija). Izvietošanu GitHub atļauj tikai pēc tāda paša komplekta.
+- 0.86.0 (ar 0.85.0) (`a27090c`) pilnais komplekts GitHub un lokāli: 198 no 198 grupām, 3681 pārbaude (imitācija).
 - 0.83.0 (`0b0e2ba`) pilnais komplekts GitHub izturēts: 188 no 188 grupām, 3501 pārbaude (imitācija) ([darbs](https://github.com/cadet-tools/DrayRay/actions/runs/53209914035)).
 - Viss ir pārbaudīts ar imitāciju. Ar īstu aprīkojumu nav pārbaudīts: global shutter ar IR lāzeru, vairākas īstas kameras, projektors, jaunās drukātās lapas, vadības lapas ar divu trāpījumu pogu.
 
@@ -58,7 +58,7 @@ Lapa ir projekta vadības centrs: paralēlie darbi, rinda uz testa vidi, aprobā
 - Ceļveža „Jaunums” atzīme nav uzbūvēta.
 - Mērķa atpazīšanas slieksni un paziņojumu „Mērķis nav redzams” nemaina. Kopīgo iestatījumu „Ja blakus mērķi neredz” bez īpašnieka „jā” nebūvē.
 - Pirms 0.82.0 mācītie balss vārdi jāiemāca no jauna; vecās mērķu lapas der.
-- Nākamie brīvie numuri: skaties CONTROL datos pēc `git fetch` (L41–L44 aizņemti dokumentos) (L41–L43 ir dokumentos); pārējos skaties datos pēc `git fetch`.
+- Nākamie brīvie numuri: skaties CONTROL datos pēc `git fetch` (L41–L44 aizņemti dokumentos).
 
 ## Ja izvietošanu aptur aprobācijas aizsardzība
 
