@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T17:24:08Z",
+ "updated": "2027-01-02T17:27:57Z",
  "versions": {
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
@@ -14,7 +14,7 @@
   "Jāņa konts: liek testa vidē 0.93.0 (jaunais ADMIN)."
  ],
  "ask": [
-  "Aprobē 0.92.0: 178 soļi pārbaudāmi tagad, no tiem 44 ir 1. prioritāte. Darbība, rezultāts un aprīkojums: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-huyjps/docs/nodosana/APROBACIJAS_PLANS.md#aprobācijas-secība",
+  "Aprobē 0.92.0: 176 soļi pārbaudāmi tagad, no tiem 43 ir 1. prioritāte. Darbība, rezultāts un aprīkojums: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-huyjps/docs/nodosana/APROBACIJAS_PLANS.md#aprobācijas-secība",
   "Fiziskie testi: notiek; vēl jāpārbauda ar global shutter kameru un IR lāzeru (arī projektors).",
   "Apstiprini vai labo jauno DRYRAY ADMIN maketu (būve tikai pēc apstiprinājuma)."
  ],
@@ -4679,6 +4679,10 @@
  "log": [
   [
    "2027-01-02",
+   "B-26: bez pieslēgšanās var atvērt Apmācību un vēl četras sadaļas; labo Jāņa konts. AP-110 un AP-199 gaida labojumu"
+  ],
+  [
+   "2027-01-02",
    "Aprobācijas secība pēc 0.92.0: dzīvās lapas pārbaude izturēta (būve 93dae43). Tagad pārbaudāmi 178 soļi; 11 ADMIN soļi gaida 0.93.0"
   ],
   [
@@ -5548,9 +5552,9 @@
    "pr": "",
    "ver": "–",
    "started": "2027-01-02T16:51:31Z",
-   "last": "2027-01-02T17:24:08Z",
+   "last": "2027-01-02T17:27:57Z",
    "status": "built",
-   "blockers": "Jāņa kontam: 09-02 un 02-05 nenodod, atbilde nav vajadzīga; abus izlemj īpašnieks. Liekot 0.93.0, noņem gaidīšanu „0.93.0” 11 soļiem",
+   "blockers": "Jāņa kontam: 09-02 un 02-05 nenodod, atbilde nav vajadzīga; abus izlemj īpašnieks. Liekot 0.93.0, noņem gaidīšanu „0.93.0” 11 soļiem. B-26 (pieeja bez pieslēgšanās) ir ierakstīts; pēc labojuma noņem gaidīšanu „B-26” soļiem AP-110 un AP-199",
    "resume": "https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-huyjps/docs/nodosana/PARALELA_IZSTRADE.md",
    "items": [
     "11-01"
@@ -10806,6 +10810,40 @@
     "dep": "Teksts; kopā ar 12-03",
     "seq": 1
    }
+  },
+  {
+   "id": "B-26",
+   "title": "Bez pieslēgšanās var atvērt sadaļas, piemēram, lasīt materiālus Apmācībā",
+   "orig": "CAURUMU KA VAR AIZIET KAUTKUR BEZ LOGIN UN PIEMĒRAM LASĪT MATERIĀLUS APMĀCĪBĀ",
+   "source": "Tu, 02.01.2027. 19:26; uzdots Jāņa kontam",
+   "found": "2027-01-02",
+   "foundIn": "0.92.0",
+   "prio": "nav noteikta",
+   "agent": "Claude (Jāņa konts)",
+   "st": "planned",
+   "fixedIn": "",
+   "approbation": "Nav pārbaudīts",
+   "link": "",
+   "history": [
+    "02.01.: tu uzdevi Jāņa kontam labot",
+    "02.01.: atkārtots dzīvajā 0.92.0 lapā bez pieslēgšanās: no izvēlnes vai pēc adreses atveras Apmācība, Studio, Mērķu bibliotēka, Mans progress un Rezultāti; Vingrinājumi, Treniņš, Dalībnieki, Palīdzība un Iestatījumi rāda pieslēgšanos"
+   ],
+   "items": [
+    "10-09"
+   ],
+   "checks": [],
+   "fix": [],
+   "missing": [
+    "aprobācijas solis",
+    "labojums"
+   ],
+   "plan": {
+    "p": "P0",
+    "who": "Jāņa konts",
+    "size": "S",
+    "dep": "Uzdots 02.01. Dalībniekam bez konta pievienošanās nodarbībai jāpaliek iespējamai",
+    "seq": 1
+   }
   }
  ],
  "restore": [
@@ -12661,7 +12699,8 @@
   "2027-01-02T17:10:16Z#fd0205",
   "2027-01-02T17:22:30Z#4027ed",
   "2027-01-02T17:24:08Z#1ad9d3",
-  "2027-01-02T17:24:08Z#4c27a4"
+  "2027-01-02T17:24:08Z#4c27a4",
+  "2027-01-02T17:27:57Z#91b07a"
  ],
  "notes": [
   {
@@ -15412,7 +15451,8 @@
     }
    ],
    "plan": {
-    "w": 2
+    "w": 2,
+    "wait": "B-26"
    }
   },
   {
@@ -20116,8 +20156,8 @@
    "expectEn": "Two cards: Google sign-in and joining a lesson without an account; help and menu on top. Training choices appear only after sign-in.",
    "plan": {
     "w": 1,
-    "with": "AP-165",
-    "gear": "telefons un Google konts"
+    "gear": "telefons un Google konts",
+    "wait": "B-26"
    }
   },
   {
@@ -20581,7 +20621,7 @@
   {
    "ref": "claude/project-thread-huyjps",
    "kind": "waiting",
-   "commit": "02a3df5",
+   "commit": "a90491e",
    "date": "2027-01-02",
    "what": "Gatavības audits, aprobācijas secība un darbu sadalījums (W36, W37): tikai dokumenti",
    "n": "Ieliets r9jpnf 38d605a; pēc 0.92.0 izvietošanas dokumentus var atgriezt r9jpnf ar parastu ieliešanu. Programmas kods nav mainīts"
@@ -21280,6 +21320,7 @@
  ],
  "waits": {
   "11": "Vai teorētiski atrastās uztveršanas problēmas vispār pastāv: var pārbaudīt tagad; neko nelabo bez īpašnieka „jā”",
+  "B-26": "Pēc B-26 labojuma: sadaļas bez pieslēgšanās vairs nevar atvērt",
   "0.93.0": "Pēc 0.93.0 ielikšanas: tā maina ADMIN, ar kuru izsniedz kodus un licences",
   "10-12": "Pēc ADMIN pabeigšanas (10-12): jaunais dizains, sesijas un žurnāls",
   "10-04": "Pēc apliecības atslēgu maiņas (10-04)",
