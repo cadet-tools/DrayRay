@@ -45,6 +45,10 @@ Daļēji (✅ skaits, filtrs, aktivitāte, licenču stāvokļu skaiti). ⬜ Sara
 | Anketu datu glabāšanas termiņš un dzēšana | ⬜ |
 | Privātuma politika un lietošanas noteikumi | ⬜ anketām (licencēm un statusam ✅ politikā) |
 
+## Serveris (uzbūvēts, nav izvietots)
+
+Migrācija `server/migrations/0002_beta_surveys.sql`, loģika `server/surveys.mjs`, testi `licences-serveris.cjs`. Gatavs serverī: reižu skaitīšana (`use`), obligātas un brīvprātīgas anketas, termiņš, atkārtošana, izņēmumi, versijas, kopija, atbildes ar filtriem, dzēšana, glabāšanas termiņš, licences apturēšana un pārveidošana, beta kodu aktivizē tikai ar `accept`. **Programmā un ADMIN vēl nekas no tā nav**, tāpēc 0.85.0 klients beta kodu aktivizēt nevarēs, ja serverī būs šī versija: klientu un serveri izvieto kopā.
+
 ## Pārbaudes (pirms nodošanas)
 
 Beta licences aktivizēšana un termiņa beigas; obligātas un brīvprātīgas anketas; aizpildīšana un piekļuves atjaunošana; iesāktas sesijas nepārtraukšana; bezsaiste; administratora tiesības; anketu versiju un iepriekšējo atbilžu saglabāšana; pāreja no beta uz maksas licenci. Saglabā apstiprināto dizainu, esošo funkcionalitāti un aprobācijas vēsturi; saskaņo ar Studio darbu.

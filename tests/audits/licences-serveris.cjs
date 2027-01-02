@@ -55,7 +55,7 @@ async function logic() {
   const bad = [null, 'xx', jwt('one', { aud: 'cits' }), jwt('one', { exp: 1 }), jwt('one', { iss: 'https://evil.example' }), jwt('one', {}, stranger.privateKey)];
   ok('bez derīga Google paraksta, adresāta un termiņa neatbild', (await Promise.all(bad.map((token) => s.send({ a: 'me', token })))).every((r) => r.error === 'signIn' && r.status === 401));
   ok('sveša lapa noraidīta, sava saņem CORS galveni', (await s.send({ a: 'me', token: jwt('one') }, { origin: 'https://evil.example' })).status === 403 && (await s.send({ a: 'me', token: jwt('one') })).cors === 'https://app.test');
-  ok('par lielu vai bojātu pieprasījumu un nezināmu darbību noraida', (await Promise.all([s.send(null, { raw: 'x'.repeat(5000) }), s.send(null, { raw: '{' }), s.as('one', 'constructor')])).every((r) => r.error === 'request'));
+  ok('par lielu vai bojātu pieprasījumu un nezināmu darbību noraida', (await Promise.all([s.send(null, { raw: 'x'.repeat(40000) }), s.send(null, { raw: '{' }), s.as('one', 'constructor')])).every((r) => r.error === 'request'));
   const denied = await Promise.all(['create', 'list', 'change', 'users', 'block', 'usage'].map((a) => s.as('one', a)));
   ok('ne īpašnieks admin darbības nedabū; nepārbaudīts e-pasts nav īpašnieks', denied.every((r) => r.error === 'forbidden') && (await s.send({ a: 'list', token: jwt('owner', { email_verified: false }) })).error === 'forbidden');
   const trials = [];
@@ -97,7 +97,7 @@ async function logic() {
   const beta = await s.as('owner', 'create', { role: 'leader', billing: 'beta', days: 90 });
   await s.as('two', 'me');
   s.db.prepare('DELETE FROM attempts').run();
-  const got = await s.as('two', 'redeem', { code: beta.code });
+  const got = await s.as('two', 'redeem', { code: beta.code, accept: true });
   ok('beta kods dod statusu un terminētu bezmaksas licenci, ne admin tiesības', got.beta && got.licence.beta && got.licence.until === s.now() + 90 * 86400000 && !got.owner && (await s.as('two', 'list')).error === 'forbidden', got);
   const only = (await s.as('owner', 'list', { beta: true })).licences, testers = (await s.as('owner', 'users', { beta: true })).users;
   ok('filtrē beta licences un testētājus', only.length === 1 && only[0].billing === 'beta' && testers.length === 1 && testers[0].id === '102', [only, testers]);
@@ -112,6 +112,53 @@ async function logic() {
   ok('atsaukta beta licence neder, statuss paliek atsevišķi', left.licence === null && left.beta && stats.licences.active === 0 && stats.licences.revoked === 1, [left, stats]);
   await s.as('owner', 'beta', { id: '102', value: false });
   ok('statusu var noņemt', !(await s.as('two', 'me')).beta && (await s.as('one', 'beta', { id: '101', value: true })).error === 'forbidden');
+}
+
+async function surveys() {
+  const s = await server();
+  const q = [{ id: 'ease', type: 'scale', text: 'Lietošanas ērtums', required: true }, { id: 'bug', type: 'text', text: 'Problēmas' }, { id: 'parts', type: 'many', text: 'Ko lieto', options: ['Treniņu', 'Nodarbību'] }];
+  const survey = { title: 'Beta anketa', questions: q, audience: 'beta', required: true, blocks: true, first_uses: 2, repeat_days: 14, active: true };
+  ok('anketu veido tikai īpašnieks un pārbauda jautājumus', (await s.as('one', 'saveSurvey', survey)).error === 'forbidden' && (await s.as('owner', 'saveSurvey', { ...survey, questions: [{ type: 'one', text: 'x', options: ['a'] }] })).error === 'questions');
+  const { id } = await s.as('owner', 'saveSurvey', survey);
+  const beta = await s.as('owner', 'create', { role: 'leader', billing: 'beta', days: 90 });
+  ok('beta kodu neaktivizē bez nosacījumu pieņemšanas', (await s.as('one', 'redeem', { code: beta.code })).error === 'terms');
+  ok('pieņemot aktivizē', (await s.as('one', 'redeem', { code: beta.code, accept: true })).licence.beta);
+  await s.as('one', 'use', { eventId: 'use-0001' }); await s.as('one', 'use', { eventId: 'use-0001' });
+  ok('pirms noteiktā reižu skaita anketas nav', !(await s.as('one', 'me')).surveys.length);
+  await s.as('one', 'use', { eventId: 'use-0002' });
+  let me = await s.as('one', 'me');
+  ok('pēc reižu skaita obligāta anketa ierobežo, licence un dati paliek', me.surveys.length === 1 && me.surveyBlock && !!me.licence, me);
+  ok('bez obligātās atbildes nepieņem', (await s.as('one', 'answer', { survey: id, client: 'client-0001', answers: { bug: 'x' } })).error === 'answers');
+  const send = () => s.as('one', 'answer', { survey: id, client: 'client-0001', version: '0.86.0', answers: { ease: 4, bug: 'Nav', parts: ['Treniņu', 'Svešs'], extra: 1 } });
+  await send(); await send();
+  me = await s.as('one', 'me');
+  const got = (await s.as('owner', 'responses', {})).responses;
+  ok('pēc aizpildīšanas piekļuve atjaunojas; atkārtota sūtīšana nedubulto', !me.surveyBlock && got.length === 1 && JSON.stringify(got[0].answers) === '{"ease":4,"bug":"Nav","parts":["Treniņu"]}', got);
+  ok('citu atbildes lietotājs neredz', (await s.as('one', 'responses', {})).error === 'forbidden' && (await s.as('two', 'surveys')).error === 'forbidden' && !JSON.stringify(await s.as('one', 'me')).includes('Nav'));
+  s.later(15);
+  ok('pēc noteiktām dienām prasa nākamo', (await s.as('one', 'me')).surveyBlock);
+  await s.as('owner', 'exempt', { id: '101' });
+  me = await s.as('one', 'me');
+  ok('individuāls izņēmums: anketa brīvprātīga', !me.surveyBlock && me.surveys.length === 1 && !me.surveys[0].required);
+  await s.as('owner', 'exempt', { id: '101', value: false });
+  const next = await s.as('owner', 'saveSurvey', { ...survey, id, questions: [{ id: 'ease', type: 'scale', text: 'Vai ērti?', required: true }], deadline: s.now() + 86400000 });
+  const list = (await s.as('owner', 'surveys')).surveys;
+  ok('atbildēta anketa saglabā veco versiju un atbildes', next.id !== id && list.length === 2 && list.filter((x) => x.active).length === 1 && list.find((x) => x.id === id).answers === 1 && (await s.as('owner', 'responses', {})).responses[0].questions[0].text === 'Lietošanas ērtums', list);
+  ok('līdz termiņam neierobežo', !(await s.as('one', 'me')).surveyBlock);
+  s.later(2);
+  ok('pēc termiņa ierobežo', (await s.as('one', 'me')).surveyBlock);
+  await s.as('owner', 'saveSurvey', { ...survey, id: next.id, copy: true });
+  ok('kopija ir atsevišķa un neaktīva', (await s.as('owner', 'surveys')).surveys.filter((x) => x.family === 2 && !x.active && x.version === 1).length === 1);
+  const [row] = (await s.as('owner', 'list', {})).licences;
+  await s.as('owner', 'change', { id: row.id, what: 'pause', value: true });
+  ok('apturēta licence neder', (await s.as('one', 'me')).licence === null);
+  await s.as('owner', 'change', { id: row.id, what: 'pause', value: false });
+  await s.as('owner', 'change', { id: row.id, what: 'convert', value: 'paid', days: 365 });
+  me = await s.as('one', 'me');
+  ok('beta pārveido par maksas: anketas vairs neierobežo, atbildes un statuss paliek', !me.licence.beta && me.licence.until === s.now() + 365 * 86400000 && !me.surveyBlock && me.beta && (await s.as('owner', 'responses', {})).responses.length === 1, me);
+  await s.as('owner', 'retention', { days: 1 });
+  s.later(2);
+  ok('glabāšanas termiņš izdzēš vecās atbildes', !(await s.as('owner', 'responses', {})).responses.length || (await s.as('owner', 'me'), !(await s.as('owner', 'responses', {})).responses.length));
 }
 
 async function browser() {
@@ -190,6 +237,7 @@ async function browser() {
 
 (async () => {
   await logic();
+  await surveys();
   await browser();
   process.exit(bad ? 1 : 0);
 })().catch((e) => { console.log(`KĻŪDA ${e.stack}`); process.exit(1); });
