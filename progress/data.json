@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T16:34:26Z",
+ "updated": "2027-01-02T16:46:49Z",
  "versions": {
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
@@ -14,7 +14,6 @@
   "Jāņa konts: 0.92.0 (BOOT, sākums, „Mans konts”) gatava zarā; ADMIN pabeigšana."
  ],
  "ask": [
-  "Izlem L55: vai 1.0 apjomu samazināt, pārceļot četrus darbus pēc 1.0.",
   "Aprobē 1. prioritātes soļus: tagad lāzers, mērķi un telefoni; Google, licences un ADMIN pēc 0.92.0 ielikšanas (saraksts: docs/nodosana/APROBACIJAS_PLANS.md)",
   "Fiziskie testi: notiek; vēl jāpārbauda ar global shutter kameru un IR lāzeru (arī projektors).",
   "Aprobē 0.90.0 ar īstu Google kontu: sākuma ekrāns, izmēģinājumi, vēsture, vides žetons (AP-199–AP-203; arī AP-187–198).",
@@ -364,7 +363,7 @@
       "p": "P1",
       "who": "Jāņa konts",
       "size": "M",
-      "dep": "Atkarību nav. L55 iesaka pēc 1.0"
+      "dep": "Atkarību nav. Paliek 1.0 (L55)"
      }
     },
     {
@@ -748,7 +747,7 @@
       "p": "P1",
       "who": "Jāņa konts",
       "size": "M",
-      "dep": "Kopā ar B-02. Risinājumu vispirms izskaidro tev. L55 iesaka pēc 1.0"
+      "dep": "Kopā ar B-02. Risinājumu vispirms izskaidro tev. Paliek 1.0 (L55)"
      }
     },
     {
@@ -1133,7 +1132,7 @@
       "p": "P1",
       "who": "Jāņa konts",
       "size": "L",
-      "dep": "L36. Zars mwjxn4-03f konfliktē ar tagadējo kodu, jāpārnes. L55 iesaka pēc 1.0"
+      "dep": "L36. Zars mwjxn4-03f konfliktē ar tagadējo kodu, jāpārnes. Paliek 1.0 (L55)"
      }
     },
     {
@@ -2912,7 +2911,7 @@
       "p": "P1",
       "who": "Jāņa konts",
       "size": "M",
-      "dep": "Kopā ar 04-06 dalībnieka daļu. L55 iesaka pēc 1.0"
+      "dep": "Kopā ar 04-06 dalībnieka daļu. Paliek 1.0 (L55)"
      }
     }
    ],
@@ -4654,6 +4653,10 @@
  "log": [
   [
    "2027-01-02",
+   "L55: 1.0 apjoms paliek pilns; 03-14, T-13, 02-05 un 09-04 jāpabeidz pirms 1.0"
+  ],
+  [
+   "2027-01-02",
    "Gatavības audits pirms 1.0 (W36): uzbūvēti 130 no 153, praktiski apstiprināti 9 no 141; plāns P0–P3, prioritātes aprobācijai, jauni defekti B-24 un B-25; programmas kods un vides nav mainītas"
   ],
   [
@@ -5071,8 +5074,7 @@
  ],
  "decide": [
   "Atlikts: Cenas, licences veids, juridiskā persona un rekvizīti",
-  "Vai pamatkursa astoņu nodarbību teksti der?",
-  "Vai 1.0 apjomu samazināt, pārceļot četrus darbus uz laiku pēc 1.0?"
+  "Vai pamatkursa astoņu nodarbību teksti der?"
  ],
  "queue": [
   "0.92.0 BOOT, sākuma ekrāns un „Mans konts” pēc apstiprinātajiem maketiem: gatavs izvietošanai"
@@ -5464,9 +5466,9 @@
    "pr": "",
    "ver": "–",
    "started": "2027-01-02T16:25:46Z",
-   "last": "2027-01-02T16:34:26Z",
+   "last": "2027-01-02T16:46:49Z",
    "status": "built",
-   "blockers": "Gaida lēmumu L55",
+   "blockers": "",
    "resume": "Plāns: docs/nodosana/PLANS_1_0.md; aprobācija: docs/nodosana/APROBACIJAS_PLANS.md; S01–S18: docs/HANDOFF.md (zars huyjps)",
    "items": [
     "11-01"
@@ -6742,8 +6744,8 @@
    "impact": "03-14, T-13, 02-05, 09-04, 04-06; groza L16 un L36 daļu",
    "blocking": false,
    "later": false,
-   "answer": "",
-   "date": ""
+   "answer": "Atstāt pilnu apjomu: viss paliek 1.0, arī ja publicēšana janvāra vidū nav reāla (izvēlēts lēmuma kartītē 02.01. 18:46)",
+   "date": "2027-01-02"
   }
  ],
  "approvals": [
@@ -12397,7 +12399,8 @@
   "2027-01-02T16:34:26Z#29a9aa",
   "2027-01-02T16:34:26Z#e9ad92",
   "2027-01-02T16:34:26Z#b93817",
-  "2027-01-02T16:34:26Z#039093"
+  "2027-01-02T16:34:26Z#039093",
+  "2027-01-02T16:46:49Z#976d5b"
  ],
  "notes": [
   {

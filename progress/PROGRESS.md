@@ -1,6 +1,6 @@
 # DRYRAY progress un plāns
 
-Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2027-01-02T16:34:26Z.
+Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2027-01-02T16:46:49Z.
 
 Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.91.0 (0.91.0 ADMIN savā adresē aiz Cloudflare Access; gaida tavu pārbaudi (AP-204–AP-207)). Izvietošanā: nekas.
 
@@ -18,7 +18,6 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 
 - L1 · Cenas, licences veids, juridiskā persona un rekvizīti · prioritāte zema · nebloķē · apzināti atlikts · Vajag pirms pārdošanas (10. un 12. posms) · Licenču veidi un termiņi vajadzīgi pirms 10. posma pabeigšanas; cenas un juridiskā persona pirms pārdošanas
 - L24 · Vai pamatkursa astoņu nodarbību teksti der? · prioritāte vidēja · nebloķē · Plāns prasa tekstus atzīmēt kā melnrakstu, līdz tu tos apstiprini · Līdz tam kursā redzama norāde „Melnraksts”; izstrādi neaptur
-- L55 · Vai 1.0 apjomu samazināt, pārceļot četrus darbus uz laiku pēc 1.0? · prioritāte augsta · nebloķē · Gatavības audits 02.01.: ar pilnu apjomu janvāra vidus nav reāls. Ieteikums pārcelt: 03-14 telefona savienojums bez interneta, T-13 trāpījumu glabāšana telefonā, 02-05 šāviena cikla animācija, 09-04 dalībnieka „Saglabāt sev”. Treniņš bez interneta (L36) paliek · 03-14, T-13, 02-05, 09-04, 04-06; groza L16 un L36 daļu
 
 ## Lēmumu vēsture
 
@@ -74,6 +73,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 - L51 · 2027-01-02 · CADET.LV Accounts & Licensing Standard V1.2 · atbilde: „1.2 paņem lai vienoti”; aizstāj V1.1 (L49), DRYRAY uzvedību nemaina
 - L52 · 2027-01-02 · Kur atrodas DRYRAY ADMIN? · atbilde: Atsevišķā Worker ar savu adresi, aiz Cloudflare Access ar politiku CADET ADMIN MFA; tikai testa vidē
 - L53 · 2027-01-02 · BOOT, sākuma ekrāns un „Mans konts” · atbilde: Pēc apstiprinātajiem maketiem (docs/dizaina-atsauces) un V1.2; aizstāj agrāko konta lapu
+- L55 · 2027-01-02 · Vai 1.0 apjomu samazināt, pārceļot četrus darbus uz laiku pēc 1.0? · atbilde: Atstāt pilnu apjomu: viss paliek 1.0, arī ja publicēšana janvāra vidū nav reāla (izvēlēts lēmuma kartītē 02.01. 18:46)
 
 ## Gaida uz testa vidi
 
@@ -106,7 +106,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 
 ## Paralēlie darbi
 
-- W36 · Gatavības audits pirms 1.0 · Faktiskais progress, publicēšanas gatavība, S01–S18, noslēguma plāns P0–P3 un aprobācijas prioritātes · posms 11 · Claude (Outland konts) · zars claude/project-thread-huyjps · versija – · sākts 2027-01-02T16:25:46Z · pēdējā darbība 2027-01-02T16:34:26Z · Uzbūvēts · Gaida lēmumu L55 · jāturpina no: Plāns: docs/nodosana/PLANS_1_0.md; aprobācija: docs/nodosana/APROBACIJAS_PLANS.md; S01–S18: docs/HANDOFF.md (zars huyjps)
+- W36 · Gatavības audits pirms 1.0 · Faktiskais progress, publicēšanas gatavība, S01–S18, noslēguma plāns P0–P3 un aprobācijas prioritātes · posms 11 · Claude (Outland konts) · zars claude/project-thread-huyjps · versija – · sākts 2027-01-02T16:25:46Z · pēdējā darbība 2027-01-02T16:46:49Z · Uzbūvēts · jāturpina no: Plāns: docs/nodosana/PLANS_1_0.md; aprobācija: docs/nodosana/APROBACIJAS_PLANS.md; S01–S18: docs/HANDOFF.md (zars huyjps)
 - W35 · Kvalitātes pārbaude pirms 1.0 · Dalībnieku dati, administratīvie ekrāni, dokumentācija un atlikušās aprobācijas saraksts · posms 11 · Claude (Outland konts) · zars claude/project-thread-n9j6ui · versija – · sākts 2027-01-02T15:50:00Z · pēdējā darbība 2027-01-02T16:07:27Z · Uzbūvēts · Jāņa kontam: B-21, B-22, B-23; ielikšana kopā ar 0.92.0 (L54) · jāturpina no: L54: Jāņa konts ielej zaru n9j6ui savā 0.92.0, izpilda pilno komplektu un izvieto kopā. CHANGELOG teksts un aprobācijas soļi: docs/HANDOFF.md zarā n9j6ui
 - W34 · Pārējie 1.0 darbi · Darbs bez interneta, trāpījumi telefonā, uztveršanas kļūdas, nodarbības, publicēšana · posms 11 · Claude (Jāņa konts) · zars  · versija – · sākts  · pēdējā darbība 2027-01-01T19:53:58Z · Plānots · Gaida tavu uzdevumu; uztveršanas izmaiņām vajag tavu „jā” un pārbaudi ar īstu aprīkojumu · jāturpina no: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-r9jpnf/docs/nodosana/PARALELA_IZSTRADE.md 3. sadaļa
 - W33 · Trases ar stacijām · 06-03 pēc Studio pabeigšanas · posms 06 · Claude (Outland konts) · zars claude/project-thread-p5tgyi · https://github.com/cadet-tools/DrayRay/pull/34 · versija 0.86.0 · sākts 2027-01-01T22:32:00Z · pēdējā darbība 2027-01-02T04:11:49Z · Gaida Jāņa aprobāciju · Gaida tavu pārbaudi (AP-174 līdz AP-181); savienojums bez interneta gaida 03-14 · jāturpina no: docs/uzdevumi/06_trases.md zarā r9jpnf
@@ -145,7 +145,6 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 
 ## Gaida Jāņa pārbaudi
 
-- Izlem L55: vai 1.0 apjomu samazināt, pārceļot četrus darbus pēc 1.0.
 - Aprobē 1. prioritātes soļus: tagad lāzers, mērķi un telefoni; Google, licences un ADMIN pēc 0.92.0 ielikšanas (saraksts: docs/nodosana/APROBACIJAS_PLANS.md)
 - Fiziskie testi: notiek; vēl jāpārbauda ar global shutter kameru un IR lāzeru (arī projektors).
 - Aprobē 0.90.0 ar īstu Google kontu: sākuma ekrāns, izmēģinājumi, vēsture, vides žetons (AP-199–AP-203; arī AP-187–198).
@@ -1464,6 +1463,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 
 ## Kas noticis
 
+- 2027-01-02: L55: 1.0 apjoms paliek pilns; 03-14, T-13, 02-05 un 09-04 jāpabeidz pirms 1.0
 - 2027-01-02: Gatavības audits pirms 1.0 (W36): uzbūvēti 130 no 153, praktiski apstiprināti 9 no 141; plāns P0–P3, prioritātes aprobācijai, jauni defekti B-24 un B-25; programmas kods un vides nav mainītas
 - 2027-01-02: 0.86.0 ir testa vidē: trases ar stacijām, izmēģināšana nodarbībā, zonu punkti brīvajā treniņā, mērķu kodi 13–48; pārbaudīts ar imitāciju un tiešsaistē
 - 2027-01-02: 0.85.0 testa vidē: licences (D1), DRYRAY ADMIN, beta testētāji. Beta anketas uzbūvētas zarā, nav testa vidē.
