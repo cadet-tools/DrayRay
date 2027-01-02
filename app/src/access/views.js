@@ -4,7 +4,8 @@ import { currentUser } from '../account/auth.js';
 import { h, link } from '../shell/dom.js';
 import { put } from '../i18n.js';
 import { setStatus } from '../ui.js';
-import { call, licenceReady, refresh } from './licence.js';
+import { licenceReady, licenceState, refresh } from './licence.js';
+import { fail } from './fail.js';
 import { pending } from './survey.js';
 import { surveyPage } from './surveyView.js';
 import { betaAdmin } from './betaAdmin.js';
@@ -13,8 +14,12 @@ import { adminPanel } from './admin.js';
 
 const t = (tag, key, attrs = {}, params) => { const n = h(tag, attrs); put(n, key, params); return n; };
 const action = (key, href) => { const a = link(href, { class: 'btn-link' }); put(a, key); return a; };
-const KNOWN = ['signIn', 'offline', 'code', 'wait', 'forbidden', 'term', 'terms', 'email', 'reason', 'trialValue'];
-const fail = (status, error) => setStatus(status, `lic.err.${KNOWN.includes(error.code) ? error.code : 'server'}`, 'bad');
+// Pēc ADMIN nodalīšanas programmā paliek tikai saite uz tā adresi.
+const adminLink = (url) => { const a = h('a', { class: 'btn-link', id: 'adminLink', href: url, target: '_blank', rel: 'noopener' }); put(a, 'nav.panelis'); return a; };
+const moved = (page) => () => {
+  const url = licenceState()?.adminUrl;
+  return url ? [t('p', 'adm.moved', { class: 'note', id: 'adminMoved' }), h('div', { class: 'row' }, adminLink(url))] : page();
+};
 
 // Lapas, kam vajag serveri un pieteikšanos.
 const guard = (page) => () => {
@@ -33,7 +38,7 @@ function mine() {
     licenceLine(info, state);
     tester.classList.toggle('hidden', !state.beta);
     surveys.replaceChildren(...(pending().length ? [action('nav.anketa', '#/anketa')] : []));
-    owner.replaceChildren(...(state.owner ? [action('nav.panelis', '#/panelis')] : []));
+    owner.replaceChildren(...(state.owner ? [state.adminUrl ? adminLink(state.adminUrl) : action('nav.panelis', '#/panelis')] : []));
   };
   const input = h('input', { id: 'licenceCode', type: 'text', maxlength: 24, autocomplete: 'off', spellcheck: 'false' });
   const form = h('form', { class: 'account-form', id: 'redeemForm' },
@@ -71,4 +76,4 @@ function testers() {
 // Konta lapā tas pats licences bloks.
 export const licenceBlock = () => { const h2 = t('h2', 'nav.licence'); return [h2, ...mine()]; };
 
-export const LICENCE_VIEWS = { licence: guard(mine), panelis: guard(() => adminPanel(fail)), beta: guard(testers), anketa: surveyPage };
+export const LICENCE_VIEWS = { licence: guard(mine), panelis: guard(moved(() => adminPanel(fail))), beta: guard(moved(testers)), anketa: surveyPage };

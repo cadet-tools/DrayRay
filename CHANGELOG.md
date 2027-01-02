@@ -2,6 +2,11 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
+## [0.91.0] – 2027-01-02 (testa vidē)
+
+- Testa vidē DRYRAY ADMIN ir savā adresē `dryray-admin-test.cadet-latvia.workers.dev` (Worker `dryray-admin-test`) aiz Cloudflare Access: serveris pārbauda Access parakstu un to, ka identitāte ir īpašnieks (standarts S06, S07). Kamēr Access nav piesaistīts, adrese ir slēgta un ADMIN darbojas programmā kā līdz šim.
+- Pēc pirmās sekmīgās ieejas jaunajā adresē publiskais API īpašnieka darbības vairs nepieņem; programmā paliek saite uz ADMIN. Lietotājiem, beta testētājiem un dalībniekiem nekas nemainās. Pārbaudīts tikai imitēti.
+
 ## [0.90.0] – 2027-01-02 (testa vidē)
 
 - Pie logotipa ir vides žetons (publiskā, testa vai lokālā vide).

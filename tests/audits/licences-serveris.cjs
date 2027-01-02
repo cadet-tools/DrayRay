@@ -418,6 +418,69 @@ async function accessFlow(s, admin, open, { go, narrow, shot, setDown }) {
   await shot(admin, 'overview-768.png');
 }
 
+// ADMIN savā adresē (S06, S07): Access pārbaude, administratora tiesības un vecā ceļa aizvēršana.
+async function adminAddress() {
+  const s = await server();
+  const { handle } = await import(pathToFileURL(path.join(root, 'server/worker.mjs')).href);
+  const { serve } = await import(pathToFileURL(path.join(root, 'cloudflare/admin.mjs')).href);
+  const access = crypto.generateKeyPairSync('rsa', { modulusLength: 2048 });
+  const team = 'team.example';
+  const token = (extra = {}, key = access.privateKey) => {
+    const body = `${part({ alg: 'RS256', kid: 'a1' })}.${part({ iss: `https://${team}`, aud: ['aud-1'], exp: 4102444800, email: 'owner@example.com', ...extra })}`;
+    return `${body}.${crypto.sign('sha256', Buffer.from(body), key).toString('base64url')}`;
+  };
+  const fetcher = async () => new Response(JSON.stringify({ keys: [{ ...access.publicKey.export({ format: 'jwk' }), kid: 'a1', alg: 'RS256' }] }));
+  const env = { ACCESS_TEAM: team, ACCESS_AUD: 'aud-1', API: { fetch: (request) => handle(request, { ...s.env, ADMIN_CHANNEL: true }) }, ASSETS: { fetch: async () => new Response('lapa') } };
+  const ask = async (jwtToken, body, { headers = {}, settings = env, at = '/api' } = {}) => {
+    const response = await serve(new Request(`https://admin.test${at}`, { method: body ? 'POST' : 'GET', headers: { ...(jwtToken ? { 'cf-access-jwt-assertion': jwtToken } : {}), ...headers }, body: body ? JSON.stringify(body) : undefined }), settings, { fetcher });
+    const text = await response.text();
+    try { return { status: response.status, ...JSON.parse(text) }; } catch (_) { return { status: response.status, text }; }
+  };
+  const denied = await Promise.all([
+    ask(null, null, { at: '/' }), ask(null, { a: 'overview' }), ask(null, { a: 'overview' }, { headers: { 'x-access-email': 'owner@example.com' } }),
+    ask(token({}, stranger.privateKey), { a: 'overview' }), ask(token({ aud: ['cita'] }), { a: 'overview' }), ask(token({ iss: 'https://evil.example' }), { a: 'overview' }), ask(token({ exp: 1 }), null, { at: '/src/adminMain.js' })
+  ]);
+  ok('ADMIN adrese bez derīga Access paraksta neko nedod, arī ar viltotu galveni', denied.every((r) => r.status === 403 && !r.ok), denied.map((r) => r.status));
+  ok('bez ACCESS_AUD viss slēgts', (await ask(token(), null, { at: '/', settings: { ...env, ACCESS_AUD: undefined } })).status === 503);
+  ok('Access vien nepietiek: ne īpašnieks administratora darbības nedabū', (await ask(token({ email: 'one@example.com' }), { a: 'overview' })).error === 'forbidden' && (await ask(token(), { a: 'overview' }, { headers: { origin: 'https://evil.example' } })).status === 403);
+  ok('publiskais API ADMIN kanālu neieslēdz ar galveni', (await s.send({ a: 'overview' }, {})).error === 'signIn' && (await s.as('owner', 'overview')).ok && (await s.as('owner', 'me')).adminUrl === null);
+  const page = await ask(token(), null, { at: '/' });
+  ok('īpašniekam lapa atveras', page.status === 200 && page.text === 'lapa', page);
+  s.env.ADMIN_URL = 'https://admin.test/';
+  const who = await ask(token(), { a: 'whoami' });
+  const stats = await ask(token(), { a: 'overview' });
+  ok('jaunajā adresē darbojas panelis; parasto darbību tur nav', who.email === 'owner@example.com' && stats.ok && stats.database === 'ok' && (await ask(token(), { a: 'me' })).error === 'request' && (await ask(token(), { a: 'surveys' })).ok, { who, stats });
+  const old = await Promise.all(['overview', 'users', 'create', 'surveys', 'testers'].map((a) => s.as('owner', a)));
+  const me = await s.as('owner', 'me');
+  ok('pēc pirmās ieejas vecais ceļš caur publisko API ir slēgts; programma dod saiti', old.every((r) => r.error === 'adminMoved' && r.status === 403) && me.owner && me.adminUrl === 'https://admin.test/' && (await s.as('one', 'me')).adminUrl === null, { old: old.map((r) => r.error), me: me.adminUrl });
+  ok('lietotājam pieeja nemainās un pāreja ir žurnālā', (await s.as('one', 'trial', { eventId: 'event-001' })).ok && s.db.prepare("SELECT COUNT(*) AS n FROM audit WHERE action = 'adminSeparated'").get().n === 1);
+
+  const b = await L.launch();
+  for (const [width, height] of [[1366, 768], [390, 844]]) {
+    const c = await L.ctx(b, { width, height });
+    const p = await c.newPage(); const errors = []; p.on('pageerror', (e) => errors.push(e.message));
+    await p.route('**/api', async (r) => {
+      const response = await serve(new Request(r.request().url(), { method: 'POST', headers: { 'cf-access-jwt-assertion': token() }, body: r.request().postData() }), env, { fetcher });
+      await r.fulfill({ status: response.status, contentType: 'application/json', body: await response.text() });
+    });
+    await p.goto(`http://127.0.0.1:${port}/admin.html`);
+    await p.waitForSelector('#adminBody:not(.hidden)');
+    await p.click('[data-tab=licences]');
+    await p.click('#createForm button[type=submit]');
+    await p.waitForSelector('#panelStatus.ok');
+    await p.click('[data-tab=overview]'); await p.click('#betaLink');
+    await p.waitForSelector('#svSample');
+    if (process.env.SHOTS) await p.screenshot({ path: path.join(process.env.SHOTS, `admin-site-beta-${width}.png`) });
+    await p.evaluate(() => { location.hash = '#/panelis'; });
+    await p.waitForSelector('#adminBody:not(.hidden) [data-tab=overview]');
+    if (process.env.SHOTS) await p.screenshot({ path: path.join(process.env.SHOTS, `admin-site-${width}.png`) });
+    const wide = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+    ok(`${width}px: ADMIN lapā strādā panelis un beta sadaļa, bez kļūdām un nav platāka par ekrānu`, !errors.length && wide <= 0 && (await p.textContent('#adminWho')) === 'owner@example.com', { errors, wide });
+    await c.close();
+  }
+  await b.close();
+}
+
 async function browser() {
   const s = await server();
   const b = await L.launch();
@@ -523,6 +586,7 @@ async function browser() {
   await logic();
   await identities(); await termModels(); await trialRules(); await devices();
   await surveys();
+  await adminAddress();
   await browser();
   process.exit(bad ? 1 : 0);
 })().catch((e) => { console.log(`KĻŪDA ${e.stack}`); process.exit(1); });

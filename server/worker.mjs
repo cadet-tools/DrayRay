@@ -156,6 +156,7 @@ async function account(env, user, now, device = null) {
     trialEnds: row?.trial_ends ?? null,
     blocked,
     owner,
+    adminUrl: owner && env.ADMIN_URL && (await separated(db)) ? env.ADMIN_URL : null,
     // Īpašniekam licences ierobežojumu nav, arī bez interneta.
     certificate: await certificate(env, user, licence || (owner ? { until: null } : null), now)
   };
@@ -384,6 +385,17 @@ const ACTIONS = {
 };
 const OWNER_ONLY = new Set(['create', 'grant', 'overview', 'list', 'change', 'users', 'block', 'usage', 'beta', 'betaStats', 'trialSettings', 'trialGrant']);
 
+// ADMIN sava adrese (standarts S06, S07). ADMIN kanālu sasniedz tikai cloudflare/admin.mjs caur servisa saiti
+// (server/index.mjs), pēc tam kad tas pārbaudījis Cloudflare Access parakstu; publiskais API šo kanālu neieslēdz.
+// Šeit atsevišķi pārbauda produkta administratora tiesības: Access identitātei jābūt īpašniekam.
+const ownerAction = (name) => OWNER_ONLY.has(name) || Object.hasOwn(SURVEY_OWNER_ACTIONS, name);
+const separated = async (db) => (await db.prepare("SELECT value FROM settings WHERE key = 'adminSeparate'").first())?.value === '1';
+// Pirmā sekmīgā ieeja jaunajā adresē apliecina, ka īpašnieks tiek klāt; tad vecais ceļš caur publisko API aizveras.
+async function separate(db, now) {
+  const done = await db.prepare("INSERT OR IGNORE INTO settings (key, value) VALUES ('adminSeparate', '1')").run();
+  if (done.meta.changes) await audit(db, now, 'adminSeparated', '');
+}
+
 // Publiski izmēģinājumu noteikumi, ko rāda pirms pieteikšanās.
 const offer = async (env) => trialRules(env.DB);
 
@@ -402,6 +414,7 @@ export async function handle(request, env, { fetcher = (...a) => fetch(...a), no
   const reply = (data, status = 200) => Response.json(data, { status, headers: cors });
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: { ...cors, 'access-control-allow-methods': 'POST', 'access-control-allow-headers': 'content-type' } });
   if (request.method !== 'POST' || new URL(request.url).pathname !== '/api') return reply({ ok: false, error: 'request' }, 404);
+  const admin = env.ADMIN_CHANNEL === true;
   // Svešas lapas pieprasījumu neizpilda.
   if (origin && !allowed) return reply({ ok: false, error: 'forbidden' }, 403);
   try {
@@ -409,22 +422,33 @@ export async function handle(request, env, { fetcher = (...a) => fetch(...a), no
     let body;
     try { body = text.length <= BODY_MAX ? JSON.parse(text) : null; } catch (_) { body = null; }
     if (!body || typeof body !== 'object') throw fail('request');
-    if (body.a === 'offer') return reply({ ok: true, ...(await offer(env)) });
-    if (body.a === 'stat') return reply({ ok: true, ...(await stat(env, body, now)) });
     const all = { ...ACTIONS, ...SURVEY_ACTIONS, ...SURVEY_OWNER_ACTIONS };
     const action = Object.hasOwn(all, body.a) ? all[body.a] : null;
+    const run = async (user) => {
+      const result = await action({ env, user, body, now });
+      // Īpašnieka anketu darbības žurnālā (bez atbilžu satura).
+      if (['saveSurvey', 'exempt', 'removeResponses', 'retention'].includes(body.a)) await audit(env.DB, now, body.a, result.id ?? body.id ?? body.user ?? body.days ?? '');
+      return reply({ ok: true, ...result });
+    };
+    if (admin) {
+      const email = String(request.headers.get('x-access-email') || '').toLowerCase();
+      if (!email || !env.OWNER_EMAIL || email !== env.OWNER_EMAIL.trim().toLowerCase()) throw fail('forbidden', 403);
+      if (body.a !== 'whoami' && !(action && ownerAction(body.a))) throw fail('request');
+      await separate(env.DB, now);
+      return body.a === 'whoami' ? reply({ ok: true, email }) : await run({ id: 'owner', email });
+    }
+    if (body.a === 'offer') return reply({ ok: true, ...(await offer(env)) });
+    if (body.a === 'stat') return reply({ ok: true, ...(await stat(env, body, now)) });
     if (!action) throw fail('request');
     const who = await identity(body.token, env, fetcher, now);
-    if ((OWNER_ONLY.has(body.a) || Object.hasOwn(SURVEY_OWNER_ACTIONS, body.a)) && !isOwner(who, env)) throw fail('forbidden', 403);
-    const user = { ...who, id: await userId(env.DB, who, now) };
-    const result = await action({ env, user, body, now });
-    // Īpašnieka anketu darbības žurnālā (bez atbilžu satura).
-    if (['saveSurvey', 'exempt', 'removeResponses', 'retention'].includes(body.a)) await audit(env.DB, now, body.a, result.id ?? body.id ?? body.user ?? body.days ?? '');
-    return reply({ ok: true, ...result });
+    if (ownerAction(body.a)) {
+      if (!isOwner(who, env)) throw fail('forbidden', 403);
+      if (await separated(env.DB)) throw fail('adminMoved', 403);
+    }
+    return await run({ ...who, id: await userId(env.DB, who, now) });
   } catch (error) {
     if (!error.status) console.error(error);
     return reply({ ok: false, error: error.status ? error.code : 'server' }, error.status || 500);
   }
 }
 
-export default { fetch: (request, env) => handle(request, env) };

@@ -8,6 +8,8 @@ import { FREE_TRIALS, ENFORCE, access } from './entitlements.js';
 const KEY = 'dryray_licence_v1';
 let url = LICENCE_URL, publicKey = LICENCE_PUBLIC_KEY, enforce = ENFORCE;
 let known = null; // pēdējā servera atbilde šim kontam
+let channel = ''; // ADMIN lapā: tās pašas adreses API; identitāti tur apliecina Cloudflare Access, ne Google marķieris
+export const useAdminChannel = (next) => { channel = next; };
 
 // Pārbaudēm ar imitētu serveri.
 export function configureLicence(next, key, options = {}) { url = next; publicKey = key; known = null; enforce = options.enforce ?? enforce; changed(); }
@@ -40,12 +42,12 @@ export function deviceId() {
 }
 
 export async function call(action, extra = {}) {
-  const token = authProvider()?.idToken?.();
-  if (!token) throw Object.assign(new Error('licence: signIn'), { code: 'signIn' });
+  const token = channel ? undefined : authProvider()?.idToken?.();
+  if (!channel && !token) throw Object.assign(new Error('licence: signIn'), { code: 'signIn' });
   let reply;
   try {
     // text/plain: bez CORS priekšpieprasījuma.
-    const response = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ a: action, token, device: deviceId(), ...extra }), signal: AbortSignal.timeout(8000) });
+    const response = await fetch(channel || url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(channel ? { a: action, ...extra } : { a: action, token, device: deviceId(), ...extra }), signal: AbortSignal.timeout(8000) });
     reply = await response.json();
   } catch (_) {
     throw Object.assign(new Error('licence: network'), { code: 'offline' });

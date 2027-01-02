@@ -27,5 +27,6 @@ tests/audits/sheet*.png
 *.zip
 _site/
 dist-test/
+dist-admin/
 .wrangler/
 progress/build.json

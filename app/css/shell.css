@@ -249,3 +249,12 @@ html.phone #roleLink,html.phone [data-role=instructor]{display:none}
 .admin-pane.hidden,#adminFilter.hidden{display:none}
 .licence-note{flex:1 1 220px;min-width:0}
 .who-account .btn-link.go{--fill:var(--go);--edge:var(--go);color:var(--go-ink)}
+
+/* ADMIN savā adresē (app/admin.html): ritinās saturs, josla paliek. */
+body.admin-site{overflow:auto}
+.admin-site .page>main{width:min(100%,1000px);gap:14px}
+.admin-site .appbar-lang{display:flex}
+.admin-site #adminWho{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+@media (max-width:600px){.admin-site #adminWho{display:none}}
+.admin-site .appbar-title,.admin-site .appbar-end .btn-link{white-space:nowrap}
+@media (max-width:600px){.admin-site .brand-full{display:none}.admin-site .brand .brand-mark{display:block}}

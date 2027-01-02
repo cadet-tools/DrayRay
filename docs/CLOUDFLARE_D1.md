@@ -98,6 +98,22 @@ Anketas un pārējā beta programma: [BETA_PROGRAMMA.md](BETA_PROGRAMMA.md).
 
 Automātisku maksājumu 1.0 nav.
 
+## ADMIN savā adresē (S06, S07)
+
+- Worker `dryray-admin-test` (`cloudflare/admin.mjs`, `cloudflare/wrangler.admin.json`): https://dryray-admin-test.cadet-latvia.workers.dev. Lapu, failus un `/api` dod tikai pēc `Cf-Access-Jwt-Assertion` pārbaudes (paraksts, izdevējs, AUD, termiņš); bez `ACCESS_AUD` viss slēgts. Priekšskatījuma adrešu nav.
+- API sasniedz caur servisa saiti uz `dryray-api-test` ieejas punktu `AdminEntry` (`server/index.mjs`), kas no interneta nav sasniedzams. Tur vēlreiz pārbauda, ka Access identitāte ir `OWNER_EMAIL`.
+- Pirmā sekmīgā ieeja ieraksta `settings.adminSeparate = 1`: kopš tā brīža publiskais API īpašnieka darbības noraida (`adminMoved`). Līdz tam ADMIN programmā darbojas kā līdz šim.
+- Sesiju ilgums un MFA: Access politika CADET ADMIN MFA (8 h). Iziešana: poga „Iziet” (`/cdn-cgi/access/logout`). Citas sesijas anulē Cloudflare Zero Trust panelī.
+
+**Īpašnieka soļi (vienreiz):**
+
+1. Cloudflare panelis → Workers & Pages → `dryray-admin-test` → cilne **Access** → **Protect this Worker behind Access** → **All traffic** → esošā politika **CADET ADMIN MFA** → **Apply Access**.
+2. Zero Trust → Access controls → Applications → šī lietotne → Edit → Additional settings → nokopē **Application Audience (AUD) Tag**.
+3. Workers & Pages → `dryray-admin-test` → Settings → Variables and Secrets → Add → tips **Secret**, nosaukums `ACCESS_AUD`, vērtība no 2. soļa → Deploy.
+4. Atver adresi un pieslēdzies ar administratora kontu un autentifikatoru.
+
+**Ja jaunajā adresē vairs nevar tikt** (pazaudēts autentifikators vai kļūda iestatījumos): vispirms labo Access politiku Cloudflare panelī. Galējā gadījumā veco ceļu atjauno D1 konsolē: `DELETE FROM settings WHERE key = 'adminSeparate';`.
+
 ## Testa un publiskā vide
 
 Testa serveris `dryray-api-test` ar datubāzi `dryray-test` (`server/wrangler.test.json`) pieņem pieprasījumus tikai no testa lapas. Tā adresi ieliek tikai testa būve (`cloudflare/build-test.cjs`); publiskajā būvē adrese ir tukša un licenču daļa rāda „Izstrādē”. Publiskajai videi vēlāk vajag savu Worker, datubāzi un atslēgu pāri.

@@ -81,6 +81,15 @@ jobs:
       - name: API pārbaude tiešsaistē
         if: steps.ready.outputs.yes
         run: node server/smoke.cjs https://dryray-api-test.cadet-latvia.workers.dev/api "$SITE"
+      # ADMIN savā adresē (cloudflare/admin.mjs): aiz Cloudflare Access, ar servisa saiti uz API. Slēgts, līdz iestatīts ACCESS_AUD.
+      - name: ADMIN adrese
+        if: steps.ready.outputs.yes
+        run: |
+          export CLOUDFLARE_ACCOUNT_ID="$(printf %s "$CLOUDFLARE_ACCOUNT_ID" | tr -d '[:space:]')" CLOUDFLARE_API_TOKEN="$(printf %s "$CLOUDFLARE_API_TOKEN" | tr -d '[:space:]')"
+          node cloudflare/build-admin.cjs
+          npx --yes "$WRANGLER" deploy --config cloudflare/wrangler.admin.json
+          echo "Testa ADMIN: https://dryray-admin-test.cadet-latvia.workers.dev" >> "$GITHUB_STEP_SUMMARY"
+          node cloudflare/smoke-admin.cjs https://dryray-admin-test.cadet-latvia.workers.dev
       # Programmu pārbauda pēc API izvietošanas: atverot lapu, tā to jau sauc.
       - name: Pārbaude tiešsaistē
         if: steps.ready.outputs.yes

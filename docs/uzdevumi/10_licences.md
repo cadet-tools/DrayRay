@@ -45,8 +45,8 @@ Spēkā esošais [standarts V1.2](../CADET-ACCOUNTS-LICENSING-STANDARD.md) (L51,
 | 03 identitāte | 10-08 | iekšējais ID, migrācija 0003 | |
 | 04 pieslēgšanās un Drive | 04-03, 04-04, 10-09 | Google, izmēģinājumi, licence, izrakstīšanās, Drive atsevišķi | konta maiņas poga, pārbaude |
 | 05 īpašnieks | 10-03, 10-09 | `OWNER_EMAIL`, pilna piekļuve | tiesības vēl nav piesaistītas pastāvīgajam ID |
-| 06 ADMIN | 10-03, 10-12 | pārskats, lietotāji, licences, beta, anketas, statistika | savā adresē; izmēģinājumi, žurnāls, sesijas, kopiju statuss |
-| 07 Access un MFA | 10-12 | nav | vajag īpašnieka soļus Cloudflare |
+| 06 ADMIN | 10-03, 10-12 | pārskats, lietotāji, licences, beta, anketas, statistika; savā adresē (0.91.0) | žurnāla skats, sesiju saraksts, kopiju statuss |
+| 07 Access un MFA | 10-12 | Access paraksta un īpašnieka pārbaude serverī; vecais ceļš aizveras pēc pirmās ieejas | Jāņa soļi: politikas piesaiste un `ACCESS_AUD`; praktiska pārbaude |
 | 08 piešķiršana | 10-03, 10-10 | lietotājam un ar kodu, apturēt, atsaukt, apmaksa; koda jaucējvērtība, vienreizēja atomāra izpirkšana, mēģinājumu limits | pēc e-pasta pirms reģistrācijas, atsaukšanas iemesls, viena pilna licence (esošās pārveidot, neko nepārstartējot), izpirkšana auditā, atkārtota pieprasījuma pārbaude |
 | 09 termiņi | 10-10 | dienas no aktivizācijas koda; beztermiņa ar 0 dienām | fiksēts periods, gaidoša licence, nepārprotams beztermiņš, vēsture |
 | 10 stāvokļi | 10-10 | nav, aktīva, apturēta, atsaukta, beigusies | gaida sākumu, vienoti nosaukumi, „vajag pārbaudi” |

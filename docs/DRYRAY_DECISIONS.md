@@ -177,6 +177,7 @@ Jāņa lēmumi; CONTROL L28–L34. Aizstāj agrākos, kur tie atšķiras; pārē
 | L49 | „Pievienoju galīgo CADET.LV Accounts & Licensing Standard V1.1 dokumentu. […] Saglabā to nemainītā veidā” | [V1.1](CADET-ACCOUNTS-LICENSING-STANDARD.md) aizstāj V1.0; testa un publiskās vides beta piekļuve neatkarīga, aktivizācijas kodi abos produktos |
 | L50 | „tā daram […] varbūt to ieraksta pašā pārlūkā ka bija izmantots izmēģinājums” | Vēsture piesaistīta kontam; Drive kopija un eksports tikai savā kontā; bez licences vēsturi neglabā; izmēģinājumus skaita arī ierīcei |
 | L51 | „1.2 paņem lai vienoti” | [Standarts V1.2](CADET-ACCOUNTS-LICENSING-STANDARD.md) saglabāts nemainītā veidā un aizstāj V1.1 (L49); abiem produktiem viena redakcija. DRYRAY uzvedību nemaina | 02.01.2027. |
+| L52 | „Pabeigt ADMIN nodalīšanu atsevišķā Worker `dryray-admin-test` ar neatkarīgu adresi […] Nodrošināt servera pusē Cloudflare Access identitātes un administratora tiesību pārbaudi […] Darbus veikt tikai testa vidē”; „Izmanto esošo politiku CADET ADMIN MFA” | 0.91.0: ADMIN savā adresē, Access un īpašnieka pārbaude serverī; vecais ceļš aizveras pēc pirmās ieejas | 02.01.2027. |
 
 ## Neatrisinātie jautājumi
 
