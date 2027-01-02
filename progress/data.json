@@ -1,20 +1,21 @@
 {
- "updated": "2027-01-02T16:07:27Z",
+ "updated": "2027-01-02T16:34:26Z",
  "versions": {
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
   "publicUrl": "https://dryray.cadet-latvia.workers.dev",
   "test": "0.91.0",
-  "testNote": "0.91.0 ADMIN savā adresē aiz Cloudflare Access; gaida tavu Access piesaisti un pārbaudi",
+  "testNote": "0.91.0 ADMIN savā adresē aiz Cloudflare Access; gaida tavu pārbaudi (AP-204–AP-207)",
   "testUrl": "https://dryray-tests.cadet-latvia.workers.dev",
   "deploying": []
  },
  "now": [
-  "0.91.0 ir testa vidē un gaida tavu pārbaudi. Kvalitātes pārbaude pirms 1.0 pabeigta: 6 defekti salaboti zarā, 3 nodoti Jāņa kontam.",
+  "0.91.0 ir testa vidē un gaida tavu pārbaudi. Gatavības audits pirms 1.0 pabeigts: plāns P0–P3 un aprobācijas prioritātes ierakstītas.",
   "Jāņa konts: 0.92.0 (BOOT, sākums, „Mans konts”) gatava zarā; ADMIN pabeigšana."
  ],
  "ask": [
-  "Aprobē testa versiju 0.91.0 pa grupām: dators, Google un licences, lāzers un mērķi, telefoni, vairākas kameras, IR (saraksts: docs/nodosana/APROBACIJAS_PLANS.md)",
+  "Izlem L55: vai 1.0 apjomu samazināt, pārceļot četrus darbus pēc 1.0.",
+  "Aprobē 1. prioritātes soļus: tagad lāzers, mērķi un telefoni; Google, licences un ADMIN pēc 0.92.0 ielikšanas (saraksts: docs/nodosana/APROBACIJAS_PLANS.md)",
   "Fiziskie testi: notiek; vēl jāpārbauda ar global shutter kameru un IR lāzeru (arī projektors).",
   "Aprobē 0.90.0 ar īstu Google kontu: sākuma ekrāns, izmēģinājumi, vēsture, vides žetons (AP-199–AP-203; arī AP-187–198).",
   "Apstiprini vai labo jauno DRYRAY ADMIN maketu (būve tikai pēc apstiprinājuma).",
@@ -23,7 +24,7 @@
  "next": [
   "Tava praktiskā aprobācija vienotajā testa versijā",
   "Outland konts: Studio atlikušie darbi",
-  "Jāņa konts: ADMIN, demonstrācija, beta piekļuve, rezerves kopijas",
+  "Jāņa konts: 0.92.0 ar kvalitātes labojumiem, tad P0: ADMIN drošība, apliecības, rezerves kopijas, datu dzēšana, publiskais serveris",
   "Jāņa konts: darbs bez interneta un pārējie 1.0 darbi"
  ],
  "phases": [
@@ -358,7 +359,13 @@
        "2026-12-28T14:40:44Z",
        "planned"
       ]
-     ]
+     ],
+     "plan": {
+      "p": "P1",
+      "who": "Jāņa konts",
+      "size": "M",
+      "dep": "Atkarību nav. L55 iesaka pēc 1.0"
+     }
     },
     {
      "s": "pub",
@@ -736,7 +743,13 @@
        "2026-12-28T14:40:44Z",
        "planned"
       ]
-     ]
+     ],
+     "plan": {
+      "p": "P1",
+      "who": "Jāņa konts",
+      "size": "M",
+      "dep": "Kopā ar B-02. Risinājumu vispirms izskaidro tev. L55 iesaka pēc 1.0"
+     }
     },
     {
      "id": "T-14",
@@ -1115,7 +1128,13 @@
        "2027-01-01T19:53:58Z",
        "planned"
       ]
-     ]
+     ],
+     "plan": {
+      "p": "P1",
+      "who": "Jāņa konts",
+      "size": "L",
+      "dep": "L36. Zars mwjxn4-03f konfliktē ar tagadējo kodu, jāpārnes. L55 iesaka pēc 1.0"
+     }
     },
     {
      "id": "03-15",
@@ -1129,7 +1148,7 @@
      },
      "na": [],
      "agent": "Claude (Jāņa konts)",
-     "n": "Uzbūvēts zarā i44km8 (sw.js būvētajā vidē), pārbaudīts ar imitāciju; nav testa vidē, ar īstu ierīci nav pārbaudīts",
+     "n": "Testa vidē kopš 0.84.0 (sw.js), pārbaudīts ar imitāciju; ar īstu ierīci nav pārbaudīts",
      "history": [
       [
        "2027-01-01T19:53:58Z",
@@ -1200,7 +1219,7 @@
      "s": "test",
      "t": "Google pieslēgšanās klients tavā kontā",
      "d": "12-23",
-     "n": "Klientu tu izveidoji 01.01.; Client ID ielikts programmā (zars i44km8). Ar īstu Google kontu vēl nav pārbaudīts. Pirms publicēšanas Google konsolē „Publish app” · Standarts S04",
+     "n": "Klientu tu izveidoji 01.01.; Client ID ielikts programmā (testa vidē kopš 0.84.0). Ar īstu Google kontu vēl nav pārbaudīts. Pirms publicēšanas Google konsolē „Publish app” · Standarts S04",
      "id": "04-03",
      "st": "approval",
      "facts": {
@@ -1222,7 +1241,13 @@
        "2027-01-02T00:38:31Z",
        "approval"
       ]
-     ]
+     ],
+     "plan": {
+      "p": "P0",
+      "who": "īpašnieks",
+      "size": "S",
+      "dep": "Google konsolē „Publish app”, kad gatava publiskā vide un 12-03 teksti"
+     }
     },
     {
      "s": "test",
@@ -1250,7 +1275,7 @@
        "approval"
       ]
      ],
-     "n": "Uzbūvēts zarā i44km8, pārbaudīts tikai ar imitētu Google; nav testa vidē · Standarts S04"
+     "n": "Testa vidē kopš 0.84.0, pārbaudīts tikai ar imitētu Google · Standarts S04"
     },
     {
      "s": "test",
@@ -1299,7 +1324,13 @@
        "doing"
       ]
      ],
-     "n": "Savi individuālie rezultāti sinhronizējas (zarā i44km8, imitācija). Dalībnieka „Saglabāt sev” ir 09-04 un vēl nav"
+     "n": "Savi individuālie rezultāti sinhronizējas (testa vidē kopš 0.84.0, imitācija). Dalībnieka „Saglabāt sev” ir 09-04 un vēl nav",
+     "plan": {
+      "p": "P1",
+      "who": "Jāņa konts",
+      "size": "S",
+      "dep": "Savi rezultāti jau sinhronizējas; atlikusī dalībnieka daļa ir 09-04"
+     }
     },
     {
      "id": "04-07",
@@ -1316,7 +1347,13 @@
        "later"
       ]
      ],
-     "s": "later"
+     "s": "later",
+     "plan": {
+      "p": "P3",
+      "who": "Jāņa konts",
+      "size": "L",
+      "dep": "L28"
+     }
     },
     {
      "id": "04-08",
@@ -1330,7 +1367,7 @@
      },
      "na": [],
      "agent": "Claude (Jāņa konts)",
-     "n": "Uzbūvēts zarā i44km8 bez atsevišķas paroles (jautājums tev), pārbaudīts ar imitētu Google; nav testa vidē",
+     "n": "Testa vidē kopš 0.84.0 ar atsevišķu paroli (L41), pārbaudīts tikai ar imitētu Google",
      "history": [
       [
        "2027-01-01T19:53:58Z",
@@ -1552,7 +1589,13 @@
        "planned"
       ]
      ],
-     "n": "Pēc 1.0 (L18, 30.12.)"
+     "n": "Pēc 1.0 (L18, 30.12.)",
+     "plan": {
+      "p": "P3",
+      "who": "nav piešķirts",
+      "size": "L",
+      "dep": "L18"
+     }
     }
    ],
    "link": "https://github.com/cadet-tools/drayray/blob/claude/project-thread-r9jpnf/docs/uzdevumi/05_vingrinajumi_duelji.md"
@@ -1602,7 +1645,13 @@
        "2026-12-28T14:40:44Z",
        "doing"
       ]
-     ]
+     ],
+     "plan": {
+      "p": "P1",
+      "who": "īpašnieks",
+      "size": "–",
+      "dep": "Daļas uzbūvētas; atliek pārbaude ar vairākām īstām kamerām (soļi AP-11 līdz AP-32)"
+     }
     },
     {
      "s": "test",
@@ -1672,7 +1721,13 @@
        "planned"
       ]
      ],
-     "n": "Pēc 1.0 (L18, 30.12.)"
+     "n": "Pēc 1.0 (L18, 30.12.)",
+     "plan": {
+      "p": "P3",
+      "who": "nav piešķirts",
+      "size": "L",
+      "dep": "L18"
+     }
     },
     {
      "s": "test",
@@ -2806,7 +2861,13 @@
        "2026-12-28T14:40:44Z",
        "planned"
       ]
-     ]
+     ],
+     "plan": {
+      "p": "P1",
+      "who": "Jāņa konts",
+      "size": "M",
+      "dep": "Dueļi un trases nodarbībā atsevišķi jau ir; jāsaliek vienā nodarbībā"
+     }
     },
     {
      "s": "test",
@@ -2846,7 +2907,13 @@
        "2026-12-28T14:40:44Z",
        "planned"
       ]
-     ]
+     ],
+     "plan": {
+      "p": "P1",
+      "who": "Jāņa konts",
+      "size": "M",
+      "dep": "Kopā ar 04-06 dalībnieka daļu. L55 iesaka pēc 1.0"
+     }
     }
    ],
    "link": "https://github.com/cadet-tools/drayray/blob/claude/project-thread-r9jpnf/docs/uzdevumi/09_vaditajs.md"
@@ -2878,8 +2945,14 @@
        "approval"
       ]
      ],
-     "n": "Agrāk trīs izmēģinājumi un organizāciju vietas; tagad divi (L30). Organizāciju vietas ir atsevišķi: 10-06 · Standarts S02",
-     "orig": "Licenču serveris, izmēģinājumi, organizāciju vietas, kodi"
+     "n": "Agrāk trīs izmēģinājumi un organizāciju vietas; tagad divi (L30). Organizāciju vietas ir atsevišķi: 10-06 · Standarts S02 · Izmēģinājumu dati: jaunākais lēmums L50 (bez licences vēsturi neglabā) groza L30",
+     "orig": "Licenču serveris, izmēģinājumi, organizāciju vietas, kodi",
+     "plan": {
+      "p": "P0",
+      "who": "Jāņa konts",
+      "size": "L",
+      "dep": "Publiskā vide (S02): savs API Worker, D1, atslēgas un ADMIN ar Access. Pēc 10-04, 10-12, 10-13 un B-24"
+     }
     },
     {
      "s": "later",
@@ -2895,7 +2968,13 @@
        "2026-12-28T14:40:44Z",
        "later"
       ]
-     ]
+     ],
+     "plan": {
+      "p": "P1",
+      "who": "īpašnieks",
+      "size": "–",
+      "dep": "L1: cenas. Vajag pirms pārdošanas, ne pirms bezmaksas publicēšanas"
+     }
     },
     {
      "id": "10-03",
@@ -2945,7 +3024,13 @@
        "approval"
       ]
      ],
-     "s": "test"
+     "s": "test",
+     "plan": {
+      "p": "P0",
+      "who": "Jāņa konts",
+      "size": "M",
+      "dep": "S15: apliecībā nav produkta, vides un atslēgas numura, nav atslēgu maiņas. Jāizdara pirms pirmās publiskās apliecības"
+     }
     },
     {
      "id": "10-05",
@@ -2959,7 +3044,7 @@
      },
      "na": [],
      "agent": "Claude (Jāņa konts)",
-     "n": "Divi izmēģinājumi kodā un tekstos (zarā i44km8); nav testa vidē · Standarts S11",
+     "n": "Divi izmēģinājumi kodā un tekstos (testa vidē kopš 0.84.0) · Standarts S11",
      "history": [
       [
        "2027-01-01T19:00:31Z",
@@ -2995,7 +3080,13 @@
        "later"
       ]
      ],
-     "s": "later"
+     "s": "later",
+     "plan": {
+      "p": "P3",
+      "who": "Jāņa konts",
+      "size": "M",
+      "dep": "L35"
+     }
     },
     {
      "id": "10-07",
@@ -3012,7 +3103,13 @@
        "later"
       ]
      ],
-     "s": "later"
+     "s": "later",
+     "plan": {
+      "p": "P3",
+      "who": "Jāņa konts",
+      "size": "L",
+      "dep": "L31; kopā ar PZ-278"
+     }
     },
     {
      "id": "10-08",
@@ -3124,18 +3221,29 @@
      "id": "10-12",
      "t": "ADMIN savā adresē ar Cloudflare Access un divpakāpju apstiprinājumu; darbību žurnāls, sesijas",
      "d": "2027-01-02",
-     "st": "planned",
+     "st": "doing",
      "facts": {},
      "na": [],
      "agent": "Claude (Jāņa konts)",
-     "n": "Audits: docs/uzdevumi/10_licences.md (zars i44km8) · Standarts S06, S07",
+     "n": "Daļēji: savā adresē testa vidē kopš 0.91.0, Access un īpašnieka pārbaude serverī; CI pārbaude izturēta, tava pirmā ieeja pierakstīta HANDOFF, soļi AP-204 līdz AP-207 nav atzīmēti. Nav: žurnāla skats, sesijas, pieprasījumu limits · Standarts S06, S07",
      "history": [
       [
        "2027-01-02T10:30:33Z",
        "planned"
+      ],
+      [
+       "2027-01-02T16:34:26Z",
+       "doing"
       ]
      ],
-     "s": "todo"
+     "s": "doing",
+     "plan": {
+      "p": "P0",
+      "who": "Jāņa konts",
+      "size": "M",
+      "dep": "Adrese un MFA darbojas. Trūkst nelabojama žurnāla skata, sesiju saraksta, pieprasījumu limita; īpašnieku atpazīst pēc e-pasta, ne pastāvīgā ID (S05, S06). Gaida tavu „jā” ADMIN maketam"
+     },
+     "ver": "0.91.0"
     },
     {
      "id": "10-13",
@@ -3152,7 +3260,13 @@
        "planned"
       ]
      ],
-     "s": "todo"
+     "s": "todo",
+     "plan": {
+      "p": "P0",
+      "who": "Jāņa konts",
+      "size": "M",
+      "dep": "S16: nav nevienas automātiskas kopijas un atjaunošanas pārbaudes. Pirms publiskās D1"
+     }
     },
     {
      "id": "10-14",
@@ -3169,7 +3283,13 @@
        "planned"
       ]
      ],
-     "s": "todo"
+     "s": "todo",
+     "plan": {
+      "p": "P1",
+      "who": "Jāņa konts",
+      "size": "M",
+      "dep": "S11. Demonstrācija bez konta. Pēc 0.92.0 (tas pats sākuma ekrāns)"
+     }
     },
     {
      "id": "10-15",
@@ -3186,7 +3306,13 @@
        "planned"
       ]
      ],
-     "s": "todo"
+     "s": "todo",
+     "plan": {
+      "p": "P1",
+      "who": "Jāņa konts",
+      "size": "M",
+      "dep": "S12. Beta piekļuve katrai videi atsevišķi. Kopā ar publisko serveri (10-01)"
+     }
     }
    ],
    "link": "https://github.com/cadet-tools/drayray/blob/claude/project-thread-r9jpnf/docs/uzdevumi/10_licences.md"
@@ -3210,7 +3336,13 @@
        "2026-12-28T14:40:44Z",
        "doing"
       ]
-     ]
+     ],
+     "plan": {
+      "p": "P0",
+      "who": "īpašnieks (pārbauda), abi konti (labo)",
+      "size": "L",
+      "dep": "Praktiskā aprobācija pa prioritātēm: APROBACIJAS_PLANS.md. Publicēšanai vajag visu 1. prioritāti; 1.0 pilnai aprobācijai arī 2."
+     }
     },
     {
      "s": "pub",
@@ -3251,7 +3383,13 @@
        "2026-12-28T14:40:44Z",
        "planned"
       ]
-     ]
+     ],
+     "plan": {
+      "p": "P1",
+      "who": "Jāņa konts",
+      "size": "M",
+      "dep": "K1. Vajag tavu „jā” uztveršanas izmaiņai un īstu lāzeru"
+     }
     },
     {
      "s": "todo",
@@ -3266,7 +3404,13 @@
        "2026-12-28T14:40:44Z",
        "planned"
       ]
-     ]
+     ],
+     "plan": {
+      "p": "P1",
+      "who": "Jāņa konts",
+      "size": "M",
+      "dep": "K2. Vajag tavu „jā”, global shutter kameru un IR lāzeru"
+     }
     },
     {
      "s": "todo",
@@ -3281,7 +3425,13 @@
        "2026-12-28T14:40:44Z",
        "planned"
       ]
-     ]
+     ],
+     "plan": {
+      "p": "P1",
+      "who": "Jāņa konts",
+      "size": "M",
+      "dep": "K3. Vajag tavu „jā” un īstu lāzeru"
+     }
     },
     {
      "s": "todo",
@@ -3296,7 +3446,13 @@
        "2026-12-28T14:40:44Z",
        "planned"
       ]
-     ]
+     ],
+     "plan": {
+      "p": "P1",
+      "who": "Jāņa konts",
+      "size": "M",
+      "dep": "K5. Kopā ar 11-03"
+     }
     },
     {
      "s": "todo",
@@ -3311,7 +3467,13 @@
        "2026-12-28T14:40:44Z",
        "planned"
       ]
-     ]
+     ],
+     "plan": {
+      "p": "P1",
+      "who": "Jāņa konts",
+      "size": "S",
+      "dep": "K6. Kopā ar 11-03"
+     }
     },
     {
      "s": "todo",
@@ -3327,7 +3489,13 @@
        "planned"
       ]
      ],
-     "n": "Piesardzība pēc kustības un sarkanā maska ir ar nolūku pret viltus šāvieniem (īpašnieks 31.12.): saglabāt. Vērtē tikai to, ka par troksni iemācās pašu lāzeru"
+     "n": "Piesardzība pēc kustības un sarkanā maska ir ar nolūku pret viltus šāvieniem (īpašnieks 31.12.): saglabāt. Vērtē tikai to, ka par troksni iemācās pašu lāzeru",
+     "plan": {
+      "p": "P1",
+      "who": "Jāņa konts",
+      "size": "M",
+      "dep": "K17. Aizsardzību pret viltus šāvieniem saglabā"
+     }
     }
    ],
    "link": "https://github.com/cadet-tools/drayray/blob/claude/project-thread-r9jpnf/docs/DRYRAY_NEATRISINATIE.md"
@@ -3350,7 +3518,13 @@
        "2026-12-28T14:40:44Z",
        "planned"
       ]
-     ]
+     ],
+     "plan": {
+      "p": "P1",
+      "who": "īpašnieks, Jāņa konts",
+      "size": "S",
+      "dep": "Kods tagad ir publiskā repozitorijā. Privātu vajag pirms pārdošanas; domēna pieejamība nav pārbaudīta"
+     }
     },
     {
      "s": "later",
@@ -3366,7 +3540,13 @@
        "2026-12-28T14:40:44Z",
        "later"
       ]
-     ]
+     ],
+     "plan": {
+      "p": "P0",
+      "who": "īpašnieks",
+      "size": "–",
+      "dep": "L1: kas ir datu pārzinis un ar kādiem rekvizītiem. Publicēšanai ar kontiem vajag pārzini; pārdošanai arī juridisku pārbaudi"
+     }
     },
     {
      "s": "todo",
@@ -3381,7 +3561,13 @@
        "2026-12-28T14:40:44Z",
        "planned"
       ]
-     ]
+     ],
+     "plan": {
+      "p": "P0",
+      "who": "Jāņa konts (teksti), īpašnieks (apstiprina)",
+      "size": "M",
+      "dep": "Privātuma politika un noteikumi ir melnraksti. Pēc 12-02 un B-24, B-25"
+     }
     }
    ],
    "link": "https://github.com/cadet-tools/drayray/blob/claude/project-thread-r9jpnf/docs/uzdevumi/12_publicesana.md"
@@ -3409,7 +3595,13 @@
        "later"
       ]
      ],
-     "n": "Pēc 1.0 (L33, 01.01.2027.)"
+     "n": "Pēc 1.0 (L33, 01.01.2027.)",
+     "plan": {
+      "p": "P3",
+      "who": "nav piešķirts",
+      "size": "L",
+      "dep": "L33"
+     }
     }
    ],
    "link": "https://github.com/cadet-tools/drayray/blob/claude/project-thread-r9jpnf/docs/uzdevumi/13_sensori.md"
@@ -4462,6 +4654,10 @@
  "log": [
   [
    "2027-01-02",
+   "Gatavības audits pirms 1.0 (W36): uzbūvēti 130 no 153, praktiski apstiprināti 9 no 141; plāns P0–P3, prioritātes aprobācijai, jauni defekti B-24 un B-25; programmas kods un vides nav mainītas"
+  ],
+  [
+   "2027-01-02",
    "0.86.0 ir testa vidē: trases ar stacijām, izmēģināšana nodarbībā, zonu punkti brīvajā treniņā, mērķu kodi 13–48; pārbaudīts ar imitāciju un tiešsaistē"
   ],
   [
@@ -4875,7 +5071,8 @@
  ],
  "decide": [
   "Atlikts: Cenas, licences veids, juridiskā persona un rekvizīti",
-  "Vai pamatkursa astoņu nodarbību teksti der?"
+  "Vai pamatkursa astoņu nodarbību teksti der?",
+  "Vai 1.0 apjomu samazināt, pārceļot četrus darbus uz laiku pēc 1.0?"
  ],
  "queue": [
   "0.92.0 BOOT, sākuma ekrāns un „Mans konts” pēc apstiprinātajiem maketiem: gatavs izvietošanai"
@@ -5247,10 +5444,34 @@
    "why": "Jāņa uzdevums 02.01. (L53); testa vidē tikai ar Jāņa atļauju",
    "state": "ready",
    "changed": "2027-01-02T16:07:27Z",
-   "done": false
+   "done": false,
+   "plan": {
+    "p": "P0",
+    "who": "Jāņa konts",
+    "size": "S",
+    "dep": "Gatavs: 0.92.0 kopā ar n9j6ui (L54). Vajag pilno pārbaužu komplektu; GitHub komplekts uz e98fb75 tika atcelts, nevis izturēts"
+   }
   }
  ],
  "work": [
+  {
+   "id": "W36",
+   "name": "Gatavības audits pirms 1.0",
+   "goal": "Faktiskais progress, publicēšanas gatavība, S01–S18, noslēguma plāns P0–P3 un aprobācijas prioritātes",
+   "phase": "11",
+   "agent": "Claude (Outland konts)",
+   "branch": "claude/project-thread-huyjps",
+   "pr": "",
+   "ver": "–",
+   "started": "2027-01-02T16:25:46Z",
+   "last": "2027-01-02T16:34:26Z",
+   "status": "built",
+   "blockers": "Gaida lēmumu L55",
+   "resume": "Plāns: docs/nodosana/PLANS_1_0.md; aprobācija: docs/nodosana/APROBACIJAS_PLANS.md; S01–S18: docs/HANDOFF.md (zars huyjps)",
+   "items": [
+    "11-01"
+   ]
+  },
   {
    "id": "W35",
    "name": "Kvalitātes pārbaude pirms 1.0",
@@ -5263,7 +5484,7 @@
    "started": "2027-01-02T15:50:00Z",
    "last": "2027-01-02T16:07:27Z",
    "status": "built",
-   "blockers": "Jāņa kontam: B-21, B-22, B-23; 10-12 statuss un S01–S18 tabula 10_licences.md ir novecojuši",
+   "blockers": "Jāņa kontam: B-21, B-22, B-23; ielikšana kopā ar 0.92.0 (L54)",
    "resume": "L54: Jāņa konts ielej zaru n9j6ui savā 0.92.0, izpilda pilno komplektu un izvieto kopā. CHANGELOG teksts un aprobācijas soļi: docs/HANDOFF.md zarā n9j6ui",
    "items": [
     "11-01"
@@ -5362,11 +5583,11 @@
    "agent": "Claude (Jāņa konts)",
    "branch": "claude/project-thread-i44km8",
    "pr": "",
-   "ver": "0.88.0",
+   "ver": "0.91.0",
    "started": "",
    "last": "2027-01-02T10:52:59Z",
    "status": "doing",
-   "blockers": "0.88.0 testa vidē; gaida īpašnieka aprobāciju ar īstu Google kontu (AP-187–193, AP-170–173, AP-182–186)",
+   "blockers": "Testa vidē 0.91.0, gatava 0.92.0; gaida aprobāciju ar īstu Google kontu. Līdz 1.0: 10-04 (S15), 10-12, 10-13, 10-14, 10-15, publiskais serveris",
    "resume": "https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-i44km8/docs/HANDOFF.md",
    "items": [
     "10-01",
@@ -6362,7 +6583,7 @@
   {
    "id": "L43",
    "q": "Vai būvēt punktus pa zonām brīvajā treniņā un mērķu kodus 13.–48.?",
-   "why": "Abi skar punktus vai mērķa atpazīšanu",
+   "why": "Abi skar punktus vai mērķa atpazīšanu. Dokumentos ar to pašu numuru ir arī beta testētāja statusa lēmums (šeit PZ-273)",
    "prio": "vidēja",
    "impact": "07-07, 07-08",
    "blocking": false,
@@ -6424,6 +6645,105 @@
    "later": false,
    "answer": "Jā, kopā ar 0.92.0: Jāņa konts abus darbus apvieno, izpilda pilno pārbaužu komplektu un izvieto vienā versijā (izvēlēts lēmuma kartītē 02.01. 18:07)",
    "date": "2027-01-02"
+  },
+  {
+   "id": "L41",
+   "q": "Vai dalībnieku dati Google Drive jāšifrē?",
+   "why": "Jāņa konts pierakstīja docs/DRYRAY_DECISIONS.md; CONTROL papildināts auditā 02.01.",
+   "prio": "augsta",
+   "impact": "04-08",
+   "blocking": false,
+   "later": false,
+   "answer": "Jā, ar atsevišķu paroli, līdzīgi kā RouteMaster; papildina L37",
+   "date": "2027-01-01"
+  },
+  {
+   "id": "L42",
+   "q": "Kur glabāt licences, lietotāju reģistru un statistiku?",
+   "why": "Jāņa konts pierakstīja docs/DRYRAY_DECISIONS.md; CONTROL papildināts auditā 02.01.",
+   "prio": "augsta",
+   "impact": "10-01",
+   "blocking": false,
+   "later": false,
+   "answer": "Cloudflare Workers + D1 esošajā 5 USD abonementā, ne Google tabulā vai Supabase",
+   "date": "2027-01-02"
+  },
+  {
+   "id": "L44",
+   "q": "Vai beta testētāju programma ar obligātām anketām ir 1.0?",
+   "why": "Jāņa konts pierakstīja docs/DRYRAY_DECISIONS.md; CONTROL papildināts auditā 02.01.",
+   "prio": "augsta",
+   "impact": "10-03",
+   "blocking": false,
+   "later": false,
+   "answer": "Jā, iekļaut DRYRAY 1.0 apjomā",
+   "date": "2027-01-02"
+  },
+  {
+   "id": "L45",
+   "q": "Kam piesaistīt licences un izmēģinājumus?",
+   "why": "Jāņa konts pierakstīja docs/DRYRAY_DECISIONS.md; CONTROL papildināts auditā 02.01.",
+   "prio": "augsta",
+   "impact": "10-08",
+   "blocking": false,
+   "later": false,
+   "answer": "Iekšējam DRYRAY lietotāja ID, ne Google ID vai e-pastam; kontus neapvieno tikai pēc e-pasta",
+   "date": "2027-01-02"
+  },
+  {
+   "id": "L46",
+   "q": "Google konta, licenču un ADMIN integrācija pēc 0.87.0",
+   "why": "Jāņa konts pierakstīja docs/DRYRAY_DECISIONS.md; CONTROL papildināts auditā 02.01.",
+   "prio": "augsta",
+   "impact": "10-09",
+   "blocking": false,
+   "later": false,
+   "answer": "Viens konta ceļš no sākuma ekrāna; piekļuves kontroli ieslēdz pēc sekmīgām pārbaudēm",
+   "date": "2027-01-02"
+  },
+  {
+   "id": "L51",
+   "q": "CADET.LV Accounts & Licensing Standard V1.2",
+   "why": "Jāņa konts pierakstīja docs/DRYRAY_DECISIONS.md; CONTROL papildināts auditā 02.01.",
+   "prio": "augsta",
+   "impact": "10. posms",
+   "blocking": false,
+   "later": false,
+   "answer": "„1.2 paņem lai vienoti”; aizstāj V1.1 (L49), DRYRAY uzvedību nemaina",
+   "date": "2027-01-02"
+  },
+  {
+   "id": "L52",
+   "q": "Kur atrodas DRYRAY ADMIN?",
+   "why": "Jāņa konts pierakstīja docs/DRYRAY_DECISIONS.md; CONTROL papildināts auditā 02.01.",
+   "prio": "augsta",
+   "impact": "10-12",
+   "blocking": false,
+   "later": false,
+   "answer": "Atsevišķā Worker ar savu adresi, aiz Cloudflare Access ar politiku CADET ADMIN MFA; tikai testa vidē",
+   "date": "2027-01-02"
+  },
+  {
+   "id": "L53",
+   "q": "BOOT, sākuma ekrāns un „Mans konts”",
+   "why": "Jāņa konts pierakstīja docs/DRYRAY_DECISIONS.md; CONTROL papildināts auditā 02.01.",
+   "prio": "augsta",
+   "impact": "10-09",
+   "blocking": false,
+   "later": false,
+   "answer": "Pēc apstiprinātajiem maketiem (docs/dizaina-atsauces) un V1.2; aizstāj agrāko konta lapu",
+   "date": "2027-01-02"
+  },
+  {
+   "id": "L55",
+   "q": "Vai 1.0 apjomu samazināt, pārceļot četrus darbus uz laiku pēc 1.0?",
+   "why": "Gatavības audits 02.01.: ar pilnu apjomu janvāra vidus nav reāls. Ieteikums pārcelt: 03-14 telefona savienojums bez interneta, T-13 trāpījumu glabāšana telefonā, 02-05 šāviena cikla animācija, 09-04 dalībnieka „Saglabāt sev”. Treniņš bez interneta (L36) paliek",
+   "prio": "augsta",
+   "impact": "03-14, T-13, 02-05, 09-04, 04-06; groza L16 un L36 daļu",
+   "blocking": false,
+   "later": false,
+   "answer": "",
+   "date": ""
   }
  ],
  "approvals": [
@@ -9495,7 +9815,13 @@
    ],
    "missing": [
     "labojums: 77a5312 un AP-08 ir tikai brīdinājums; T-13 nav sākts"
-   ]
+   ],
+   "plan": {
+    "p": "P1",
+    "who": "Jāņa konts",
+    "size": "M",
+    "dep": "Brīdinājums (T-12) ir; atlikušais ir T-13"
+   }
   },
   {
    "id": "B-03",
@@ -9551,7 +9877,13 @@
    "missing": [
     "prasība un aprobācijas punkts neattiecas (testa kļūda)",
     "labojums"
-   ]
+   ],
+   "plan": {
+    "p": "P2",
+    "who": "Jāņa konts",
+    "size": "S",
+    "dep": "Nestabila automātiskā pārbaude, lietotāju neskar"
+   }
   },
   {
    "id": "B-05",
@@ -9868,7 +10200,13 @@
    "missing": [
     "aprobācijas solis",
     "labojums (plānots 11. posmā)"
-   ]
+   ],
+   "plan": {
+    "p": "P1",
+    "who": "Jāņa konts",
+    "size": "S",
+    "dep": "Kopā ar 11-03"
+   }
   },
   {
    "id": "B-14",
@@ -10092,7 +10430,13 @@
    "missing": [
     "aprobācijas solis",
     "labojums"
-   ]
+   ],
+   "plan": {
+    "p": "P0",
+    "who": "Jāņa konts",
+    "size": "M",
+    "dep": "S04, S14. Ierīcē ar diviem kontiem otrs lietotājs redz pirmā dalībniekus. Pēc 0.92.0"
+   }
   },
   {
    "id": "B-22",
@@ -10118,7 +10462,13 @@
    "missing": [
     "aprobācijas solis",
     "labojums"
-   ]
+   ],
+   "plan": {
+    "p": "P0",
+    "who": "Jāņa konts",
+    "size": "S",
+    "dep": "Kopā ar B-25"
+   }
   },
   {
    "id": "B-23",
@@ -10144,7 +10494,78 @@
    "missing": [
     "aprobācijas solis",
     "labojums"
-   ]
+   ],
+   "plan": {
+    "p": "P2",
+    "who": "Jāņa konts",
+    "size": "S",
+    "dep": "Atkarību nav"
+   }
+  },
+  {
+   "id": "B-24",
+   "title": "Lietotājs nevar izdzēst savu kontu un tā datus no licenču servera",
+   "orig": "Lietotājs nevar izdzēst savu kontu un tā datus no licenču servera",
+   "source": "Atrasts gatavības auditā pēc tava uzdevuma 02.01.; formulējums aģenta, ne tavs",
+   "found": "2027-01-02",
+   "foundIn": "0.91.0",
+   "prio": "nav noteikta",
+   "agent": "Claude (Jāņa konts)",
+   "st": "planned",
+   "fixedIn": "",
+   "approbation": "Nav pārbaudīts",
+   "link": "https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-huyjps/docs/HANDOFF.md",
+   "history": [
+    "02.01.: server/worker.mjs un surveys.mjs (0.92.0 kods) nav darbības, kas dzēš lietotāju; dzēst var tikai anketu atbildes un tikai īpašnieks. Atrasts, lasot kodu"
+   ],
+   "items": [
+    "10-01",
+    "12-03"
+   ],
+   "checks": [],
+   "fix": [],
+   "missing": [
+    "aprobācijas solis",
+    "labojums"
+   ],
+   "plan": {
+    "p": "P0",
+    "who": "Jāņa konts",
+    "size": "M",
+    "dep": "Dzēšana serverī un poga „Mans konts”. Pēc 0.92.0"
+   }
+  },
+  {
+   "id": "B-25",
+   "title": "Privātuma politikas sākums saka „neglabā tavus datus savā serverī”, bet licenču serveris glabā kontu",
+   "orig": "Privātuma politikas sākums saka „neglabā tavus datus savā serverī”, bet licenču serveris glabā kontu",
+   "source": "Atrasts gatavības auditā pēc tava uzdevuma 02.01.; formulējums aģenta, ne tavs",
+   "found": "2027-01-02",
+   "foundIn": "0.91.0",
+   "prio": "nav noteikta",
+   "agent": "Claude (Jāņa konts)",
+   "st": "planned",
+   "fixedIn": "",
+   "approbation": "Nav pārbaudīts",
+   "link": "https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-huyjps/docs/HANDOFF.md",
+   "history": [
+    "02.01.: app/src/content/privacy.js pirmais teikums ir pretrunā ar sadaļu par licenču serveri tajā pašā tekstā"
+   ],
+   "items": [
+    "12-03"
+   ],
+   "checks": [],
+   "fix": [],
+   "missing": [
+    "aprobācijas solis",
+    "labojums"
+   ],
+   "plan": {
+    "p": "P0",
+    "who": "Jāņa konts",
+    "size": "S",
+    "dep": "Teksts; kopā ar 12-03"
+   }
   }
  ],
  "restore": [
@@ -10241,6 +10662,66 @@
  ],
  "releases": [
   {
+   "v": "0.91.0",
+   "date": "2027-01-02",
+   "summary": "DRYRAY ADMIN savā adresē aiz Cloudflare Access",
+   "agent": "Claude (Jāņa konts)",
+   "commit": "46ed6c0",
+   "pr": "https://github.com/cadet-tools/DrayRay/pull/34",
+   "checks": "Pilnais komplekts GitHub izturēts (imitācija)",
+   "env": "Testa vidē",
+   "approbation": "Nav pārbaudīts",
+   "published": false
+  },
+  {
+   "v": "0.90.0",
+   "date": "2027-01-02",
+   "summary": "Pieslēgšanās pirmā, izmēģinājumi arī ierīcei, vēsture pieder kontam, vides žetons",
+   "agent": "Claude (Jāņa konts)",
+   "commit": "17112e1",
+   "pr": "https://github.com/cadet-tools/DrayRay/pull/34",
+   "checks": "Pilnais komplekts GitHub izturēts (imitācija)",
+   "env": "Bija testa vidē; iekļauta 0.91.0",
+   "approbation": "Nav pārbaudīts",
+   "published": false
+  },
+  {
+   "v": "0.89.0",
+   "date": "2027-01-02",
+   "summary": "Viena pilna licence, trīs termiņa veidi, regulējami izmēģinājumi",
+   "agent": "Claude (Jāņa konts)",
+   "commit": "357dfe0",
+   "pr": "https://github.com/cadet-tools/DrayRay/pull/34",
+   "checks": "Sīkāk: CHANGELOG.md un docs/HANDOFF.md zarā r9jpnf",
+   "env": "Bija testa vidē; iekļauta 0.91.0",
+   "approbation": "Nav pārbaudīts",
+   "published": false
+  },
+  {
+   "v": "0.88.0",
+   "date": "2027-01-02",
+   "summary": "Iekšējais lietotāja ID, piekļuves kontrole, ADMIN četras sadaļas",
+   "agent": "Claude (Jāņa konts)",
+   "commit": "b4065ad",
+   "pr": "https://github.com/cadet-tools/DrayRay/pull/34",
+   "checks": "Pilnais komplekts GitHub izturēts (imitācija)",
+   "env": "Bija testa vidē; iekļauta 0.91.0",
+   "approbation": "Nav pārbaudīts",
+   "published": false
+  },
+  {
+   "v": "0.87.0",
+   "date": "2027-01-02",
+   "summary": "Beta testētāju programma un anketas",
+   "agent": "Claude (Jāņa konts)",
+   "commit": "8aecb49",
+   "pr": "https://github.com/cadet-tools/DrayRay/pull/34",
+   "checks": "Pilnais komplekts GitHub izturēts (imitācija)",
+   "env": "Bija testa vidē; iekļauta 0.91.0",
+   "approbation": "Nav pārbaudīts",
+   "published": false
+  },
+  {
    "v": "0.86.0",
    "date": "2027-01-02",
    "summary": "Trases ar stacijām; izmēģināšana nodarbībā; zonu punkti brīvajā treniņā; mērķu kodi 13–48",
@@ -10248,7 +10729,7 @@
    "commit": "a27090c",
    "pr": "https://github.com/cadet-tools/DrayRay/pull/34",
    "checks": "Pilnais komplekts GitHub: 198 no 198 grupām, 3681 pārbaude (imitācija); dzīvajā adresē pārbaudīta",
-   "env": "Testa vidē",
+   "env": "Bija testa vidē; iekļauta 0.91.0",
    "approbation": "Nav pārbaudīts",
    "published": false,
    "table": "",
@@ -10260,6 +10741,30 @@
      "url": "https://github.com/cadet-tools/DrayRay/actions/runs/53242325870"
     }
    ]
+  },
+  {
+   "v": "0.85.0",
+   "date": "2027-01-02",
+   "summary": "Licences uz Cloudflare D1, DRYRAY ADMIN, beta statuss",
+   "agent": "Claude (Jāņa konts)",
+   "commit": "65b0b5a",
+   "pr": "https://github.com/cadet-tools/DrayRay/pull/34",
+   "checks": "Sīkāk: CHANGELOG.md un docs/HANDOFF.md zarā r9jpnf",
+   "env": "Bija testa vidē; iekļauta 0.91.0",
+   "approbation": "Nav pārbaudīts",
+   "published": false
+  },
+  {
+   "v": "0.84.0",
+   "date": "2027-01-02",
+   "summary": "Google Drive sinhronizācija, atvēršana bez interneta, divi izmēģinājumi",
+   "agent": "Claude (Jāņa konts)",
+   "commit": "8a11446",
+   "pr": "https://github.com/cadet-tools/DrayRay/pull/34",
+   "checks": "Sīkāk: CHANGELOG.md un docs/HANDOFF.md zarā r9jpnf",
+   "env": "Bija testa vidē; iekļauta 0.91.0",
+   "approbation": "Nav pārbaudīts",
+   "published": false
   },
   {
    "v": "0.83.0",
@@ -11888,7 +12393,11 @@
   "2027-01-02T15:50:00Z#bf2c02",
   "2027-01-02T15:50:00Z#bafd32",
   "2027-01-02T16:03:34Z#161ec7",
-  "2027-01-02T16:07:27Z#0a1a9f"
+  "2027-01-02T16:07:27Z#0a1a9f",
+  "2027-01-02T16:34:26Z#29a9aa",
+  "2027-01-02T16:34:26Z#e9ad92",
+  "2027-01-02T16:34:26Z#b93817",
+  "2027-01-02T16:34:26Z#039093"
  ],
  "notes": [
   {
@@ -13009,7 +13518,7 @@
    "g": "Darba kārtība un projekta noteikumi",
    "t": "Lietotāja instrukcijas atbilstoši jaunajām funkcijām",
    "st": "open",
-   "e": "Prasību reģistrā: instrukcijas vēl nav pārrakstītas"
+   "e": "Abas instrukcijas salīdzinātas un atjaunotas zarā n9j6ui; testa vidē nonāk kopā ar 0.92.0"
   },
   {
    "id": "PZ-141",
@@ -13320,8 +13829,8 @@
    "d": "12-28",
    "g": "Vingrinājumi, projektors un Studio",
    "t": "Kamera atpazīst arī 5.–48. kodu komplektu un skaita punktus pēc zonām",
-   "st": "open",
-   "e": "Nav būvēts (plānā)"
+   "st": "done",
+   "e": "07-07, 07-08: testa vidē kopš 0.86.0 (imitācija); gaida AP-180, AP-181"
   },
   {
    "id": "PZ-180",
@@ -13344,8 +13853,8 @@
    "d": "12-28",
    "g": "Konts un turpmākie posmi",
    "t": "Google pieslēgšanos izveidošu pēc pašreizējām izmaiņām",
-   "st": "open",
-   "e": "Gaida tevi un 04. posmu"
+   "st": "done",
+   "e": "04-03, 04-04: testa vidē kopš 0.84.0; gaida AP-165, AP-166"
   },
   {
    "id": "PZ-183",
@@ -13585,7 +14094,7 @@
    "g": "Vingrinājumi, projektors un Studio",
    "t": "Jāuzlabo Studio, lai tur visu var sakoriģēt; uz Studio daļām tikt uzreiz no logiem, un Studio saprot, kurš logs to atver, un rāda tā loga iestatīšanu; no augšējā paneļa atveras kopējais Studio",
    "st": "open",
-   "e": "Daļa (vadības lapas, skats no loga) 0.69.0 testa vidē; pārējais nav būvēts"
+   "e": "07-09, 07-12 testa vidē kopš 0.83.0; atlikušais: saraksts „Nav” docs/uzdevumi/07_studio.md"
   },
   {
    "id": "PZ-213",
@@ -13593,7 +14102,7 @@
    "g": "Vingrinājumi, projektors un Studio",
    "t": "Studio vajag vizualizācijas un skaidrojumus, kā tas darbosies",
    "st": "open",
-   "e": "Nodots Studio pavedienam, nav būvēts"
+   "e": "Priekšskatījums un skaidrojumi Studio ir kopš 0.71.0–0.83.0; vai ar to pietiek, pasaki, pārbaudot AP-160 līdz AP-163"
   },
   {
    "id": "PZ-214",
@@ -13617,7 +14126,13 @@
    "g": "Vingrinājumi, projektors un Studio",
    "t": "Studio papildinājums ST01–ST16: scenāriju un konfigurāciju vide",
    "st": "open",
-   "e": "1. solis (bibliotēka, priekšskatījums, imports, eksports) 0.71.0 testa vidē; pārējais nav būvēts"
+   "e": "Scenāriji, profili, jauktie vingrinājumi un trases testa vidē (0.71.0–0.86.0); atlikušais: saraksts „Nav” docs/uzdevumi/07_studio.md",
+   "plan": {
+    "p": "P2",
+    "who": "Outland konts",
+    "size": "M",
+    "dep": "Atlikušais no saraksta „Nav” docs/uzdevumi/07_studio.md. 07. posma prasības ir uzbūvētas; 1.0 tas netur"
+   }
   },
   {
    "id": "PZ-217",
@@ -13968,8 +14483,8 @@
    "d": "01-01",
    "g": "Sākuma ekrāns, dizains un saskarne",
    "t": "Kamēr programma neielādējas, rāda nepareizu informāciju",
-   "st": "open",
-   "e": "Reģistrēts kā B-14, nav labots"
+   "st": "done",
+   "e": "B-14 labots 0.84.0; gaida tavu pārbaudi"
   },
   {
    "id": "PZ-261",
@@ -13984,16 +14499,16 @@
    "d": "01-01",
    "g": "Konts un turpmākie posmi",
    "t": "Reģistrācija tikai ar Google; dati lietotāja Google Drive",
-   "st": "open",
-   "e": "Lēmumi L28, L29; 04. posms nav uzbūvēts"
+   "st": "done",
+   "e": "L28, L29: 04. posms testa vidē kopš 0.84.0; gaida aprobāciju"
   },
   {
    "id": "PZ-263",
    "d": "01-01",
    "g": "Konts un turpmākie posmi",
    "t": "Divi izmēģinājumi, dati pēc tiem saglabājas; licences manuāli no īpašnieka paneļa; apliecība 30 dienas",
-   "st": "open",
-   "e": "Lēmumi L30–L32; 10. posms nav uzbūvēts"
+   "st": "done",
+   "e": "L30–L32: 10-01, 10-03, 10-04 testa vidē no 0.85.0; izmēģinājumu datus groza L50; gaida aprobāciju"
   },
   {
    "id": "PZ-264",
@@ -14016,8 +14531,8 @@
    "d": "01-01",
    "g": "Konts un turpmākie posmi",
    "t": "Katram vadītājam šobrīd sava licence",
-   "st": "open",
-   "e": "Lēmums L35; 10. posms nav uzbūvēts"
+   "st": "done",
+   "e": "L35: 0.85.0; kopš 0.89.0 viena pilna licence katram kontam"
   },
   {
    "id": "PZ-267",
@@ -14032,8 +14547,8 @@
    "d": "01-01",
    "g": "Konts un turpmākie posmi",
    "t": "Nodarbību dati starp ierīcēm caur Google Drive, kā RouteMaster; 1.0 versijai, vēlāk pārdomās",
-   "st": "open",
-   "e": "Lēmums L37; prasība 04-08"
+   "st": "done",
+   "e": "04-08 testa vidē kopš 0.84.0; gaida aprobāciju"
   },
   {
    "id": "PZ-269",
@@ -14072,16 +14587,16 @@
    "d": "01-02",
    "g": "Licences",
    "t": "Beta testētāja statuss un terminēta bezmaksas licence; ADMIN: izsniegšana, pagarināšana, atsaukšana, filtrs, statistika; nodalīts no administratora tiesībām un testa vides piekļuves (L43)",
-   "st": "open",
-   "e": "Uzbūvēts zarā i44km8 (10. posms), nav izvietots"
+   "st": "done",
+   "e": "10-03 testa vidē kopš 0.85.0; gaida AP-173"
   },
   {
    "id": "PZ-274",
    "d": "01-02",
    "g": "Licences",
    "t": "Beta testētāju programma 1.0: obligātās anketas ar ADMIN veidotāju, ierobežo tikai jaunu sesiju, bezsaistes nosūtīšana, statistika un CSV, nosacījumi pirms aktivizēšanas, beta licences apturēšana un pārveidošana (L44)",
-   "st": "open",
-   "e": "Prasība un turpināšanas punkts docs/BETA_PROGRAMMA.md zarā i44km8; anketas nav sāktas"
+   "st": "done",
+   "e": "Testa vidē kopš 0.87.0; gaida AP-183 līdz AP-186"
   },
   {
    "id": "PZ-275",
@@ -14105,7 +14620,7 @@
    "g": "Licences",
    "t": "Konsolidētais uzdevums pēc CADET.LV Accounts & Licensing Standard V1.0 (S01–S18); 14 dienu licences pēctermiņš atcelts",
    "st": "open",
-   "e": "Standarts V1.1 saglabāts; atbilstība docs/uzdevumi/10_licences.md"
+   "e": "Spēkā V1.2 (L51). Atlikušais pa S01–S18: audits 02.01., https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-huyjps/docs/HANDOFF.md"
   },
   {
    "id": "PZ-278",
@@ -14294,7 +14809,10 @@
      "t": "Ceļveža logs atveras",
      "en": "The guide window opens"
     }
-   ]
+   ],
+   "plan": {
+    "w": 2
+   }
   },
   {
    "id": "AP-77",
@@ -14319,7 +14837,10 @@
      "t": "Scenārijs atrasts",
      "en": "A scenario was found"
     }
-   ]
+   ],
+   "plan": {
+    "w": 2
+   }
   },
   {
    "id": "AP-78",
@@ -14350,7 +14871,10 @@
      "t": "Trīs soļi izieti",
      "en": "Three steps done"
     }
-   ]
+   ],
+   "plan": {
+    "w": 2
+   }
   },
   {
    "id": "AP-79",
@@ -14378,7 +14902,10 @@
      "t": "Ceļveža kartīte parādās",
      "en": "The guide card appears"
     }
-   ]
+   ],
+   "plan": {
+    "w": 2
+   }
   },
   {
    "id": "AP-80",
@@ -14403,7 +14930,10 @@
      "t": "Ceļveža kartīte parādās",
      "en": "The guide card appears"
     }
-   ]
+   ],
+   "plan": {
+    "w": 3
+   }
   },
   {
    "id": "AP-81",
@@ -14428,7 +14958,10 @@
      "t": "Ceļveža kartīte parādās",
      "en": "The guide card appears"
     }
-   ]
+   ],
+   "plan": {
+    "w": 3
+   }
   },
   {
    "id": "AP-82",
@@ -14453,7 +14986,10 @@
      "t": "Ceļveža kartīte parādās",
      "en": "The guide card appears"
     }
-   ]
+   ],
+   "plan": {
+    "w": 3
+   }
   },
   {
    "id": "AP-134",
@@ -14478,7 +15014,10 @@
      "t": "Ceļveža kartīte parādās",
      "en": "The guide card appears"
     }
-   ]
+   ],
+   "plan": {
+    "w": 2
+   }
   },
   {
    "id": "AP-135",
@@ -14503,7 +15042,10 @@
      "t": "Ceļveža kartīte parādās",
      "en": "The guide card appears"
     }
-   ]
+   ],
+   "plan": {
+    "w": 2
+   }
   },
   {
    "id": "AP-136",
@@ -14520,7 +15062,10 @@
    "todo": "Atver sadaļu „Ceļvedis” datorā un telefonā.",
    "todoEn": "Open the “Guide” section on a computer and a phone.",
    "expect": "Kartītes ir cita zem citas bez tukšām vietām starp tām.",
-   "expectEn": "The cards sit one below another with no gaps between them."
+   "expectEn": "The cards sit one below another with no gaps between them.",
+   "plan": {
+    "w": 3
+   }
   },
   {
    "id": "AP-10",
@@ -14542,7 +15087,10 @@
    "todo": "Atver dažus „?” pie izvēlēm datorā un telefonā.",
    "todoEn": "Open a few “?” next to options on computer and phone.",
    "expect": "Teksts ir saprotams un neko neaizsedz.",
-   "expectEn": "The text is clear and covers nothing."
+   "expectEn": "The text is clear and covers nothing.",
+   "plan": {
+    "w": 3
+   }
   },
   {
    "id": "AP-108",
@@ -14568,7 +15116,10 @@
      "t": "Valoda pārslēgta uz EN",
      "en": "Language switched to EN"
     }
-   ]
+   ],
+   "plan": {
+    "w": 1
+   }
   },
   {
    "id": "AP-110",
@@ -14595,7 +15146,11 @@
      "t": "Izvēlne atveras",
      "en": "The menu opens"
     }
-   ]
+   ],
+   "plan": {
+    "w": 2,
+    "after": "0.92.0"
+   }
   },
   {
    "id": "AP-109",
@@ -14613,7 +15168,10 @@
    "todo": "Nomaini valodu un šāvienu skaitu, tad pārlādē lapu.",
    "todoEn": "Change the language and the number of shots, then reload the page.",
    "expect": "Abas izvēles ir saglabātas un programma atveras bez kļūdām.",
-   "expectEn": "Both choices are kept and the app opens without errors."
+   "expectEn": "Both choices are kept and the app opens without errors.",
+   "plan": {
+    "w": 2
+   }
   },
   {
    "id": "AP-113",
@@ -14639,7 +15197,11 @@
      "t": "Privātuma politika atvērta",
      "en": "Privacy policy is open"
     }
-   ]
+   ],
+   "plan": {
+    "w": 1,
+    "after": "0.92.0"
+   }
   },
   {
    "id": "AP-111",
@@ -14664,7 +15226,10 @@
      "t": "Drošības logs parādās",
      "en": "The safety window appears"
     }
-   ]
+   ],
+   "plan": {
+    "w": 1
+   }
   },
   {
    "id": "AP-89",
@@ -14683,7 +15248,10 @@
    "todo": "Telefonā atver sākumekrānu un spied „Pievienoties nodarbībai”.",
    "todoEn": "On the phone open the start screen and press “Join a lesson”.",
    "expect": "Poga ir zem valodas izvēles; var ievadīt īso kodu un skenēt QR.",
-   "expectEn": "The button is below the language choice; you can type the short code or scan a QR code."
+   "expectEn": "The button is below the language choice; you can type the short code or scan a QR code.",
+   "plan": {
+    "w": 1
+   }
   },
   {
    "id": "AP-90",
@@ -14705,7 +15273,10 @@
    "todo": "Telefonā atver QR skeneri no katras vietas, kur tas ir.",
    "todoEn": "On the phone open the QR scanner everywhere it is offered.",
    "expect": "Visur vienāds pilnekrāna skats; sarkanai līnijai seko ēna pretējā pusē.",
-   "expectEn": "The same full screen everywhere; a shadow follows the red line on the opposite side."
+   "expectEn": "The same full screen everywhere; a shadow follows the red line on the opposite side.",
+   "plan": {
+    "w": 1
+   }
   },
   {
    "id": "AP-97",
@@ -14725,7 +15296,10 @@
    "todo": "Telefonā pabeidz dalību.",
    "todoEn": "Finish taking part on the phone.",
    "expect": "Blakus īsajam kodam ir poga QR skenerim, un ar to var pievienoties jaunai nodarbībai.",
-   "expectEn": "Next to the short code there is a QR scanner button, and you can join a new lesson with it."
+   "expectEn": "Next to the short code there is a QR scanner button, and you can join a new lesson with it.",
+   "plan": {
+    "w": 2
+   }
   },
   {
    "id": "AP-86",
@@ -14742,7 +15316,10 @@
    "todo": "Apmācībā atver komandas un sameklē „Pie mērķiem!”.",
    "todoEn": "In training lessons open the commands and find “To the targets!”.",
    "expect": "Aprakstīts, kā doties pie mērķiem, ar piemēriem „Gar labo malu” un „Taisni”.",
-   "expectEn": "It explains how to go to the targets, with the examples “along the right edge” and “straight”."
+   "expectEn": "It explains how to go to the targets, with the examples “along the right edge” and “straight”.",
+   "plan": {
+    "w": 2
+   }
   },
   {
    "id": "AP-87",
@@ -14759,7 +15336,10 @@
    "todo": "Apmācībā atver komandas un sameklē „Uz sagatavošanās / izejas līniju soļos marš!”.",
    "todoEn": "In training lessons open the commands and find “To the preparation / exit line, march!”.",
    "expect": "Redzams, ka dalībnieks dodas uz šo līniju, dublējot komandu.",
-   "expectEn": "It says that the participant goes to this line, repeating the command."
+   "expectEn": "It says that the participant goes to this line, repeating the command.",
+   "plan": {
+    "w": 2
+   }
   },
   {
    "id": "AP-88",
@@ -14790,7 +15370,10 @@
      "t": "Vingrinājums izpildīts",
      "en": "Exercise completed"
     }
-   ]
+   ],
+   "plan": {
+    "w": 2
+   }
   },
   {
    "id": "AP-106",
@@ -14818,7 +15401,10 @@
      "t": "Apmācības saraksts atvērts",
      "en": "Lesson list is open"
     }
-   ]
+   ],
+   "plan": {
+    "w": 3
+   }
   },
   {
    "id": "AP-16",
@@ -14846,7 +15432,10 @@
      "t": "Treniņa skats atvērts",
      "en": "Training view is open"
     }
-   ]
+   ],
+   "plan": {
+    "w": 2
+   }
   },
   {
    "id": "AP-24",
@@ -14874,7 +15463,10 @@
      "t": "Treniņa skats atvērts",
      "en": "Training view is open"
     }
-   ]
+   ],
+   "plan": {
+    "w": 1
+   }
   },
   {
    "id": "AP-101",
@@ -14903,7 +15495,10 @@
      "t": "Treniņa skats atvērts",
      "en": "Training view is open"
     }
-   ]
+   ],
+   "plan": {
+    "w": 1
+   }
   },
   {
    "id": "AP-01",
@@ -14930,7 +15525,10 @@
      "t": "Treniņa skats atvērts",
      "en": "Training view is open"
     }
-   ]
+   ],
+   "plan": {
+    "w": 2
+   }
   },
   {
    "id": "AP-02",
@@ -14957,7 +15555,10 @@
      "t": "Treniņa skats atvērts",
      "en": "Training view is open"
     }
-   ]
+   ],
+   "plan": {
+    "w": 2
+   }
   },
   {
    "id": "AP-03",
@@ -14982,7 +15583,10 @@
      "t": "Treniņa skats atvērts",
      "en": "Training view is open"
     }
-   ]
+   ],
+   "plan": {
+    "w": 2
+   }
   },
   {
    "id": "AP-04",
@@ -15006,7 +15610,10 @@
      "t": "Treniņa skats atvērts",
      "en": "Training view is open"
     }
-   ]
+   ],
+   "plan": {
+    "w": 2
+   }
   },
   {
    "id": "AP-06",
@@ -15032,7 +15639,10 @@
      "t": "Tuvināšanas lodziņš atvērts",
      "en": "Zoom box is open"
     }
-   ]
+   ],
+   "plan": {
+    "w": 2
+   }
   },
   {
    "id": "AP-07",
@@ -15059,7 +15669,10 @@
      "t": "Redzami vismaz divi dalībnieku logi",
      "en": "At least two participant windows are shown"
     }
-   ]
+   ],
+   "plan": {
+    "w": 2
+   }
   },
   {
    "id": "AP-09",
@@ -15086,7 +15699,10 @@
      "t": "Tuvināšanas lodziņš atvērts",
      "en": "Zoom box is open"
     }
-   ]
+   ],
+   "plan": {
+    "w": 2
+   }
   },
   {
    "id": "AP-116",
@@ -15113,7 +15729,10 @@
      "t": "Individuālā treniņa panelis atvērts",
      "en": "Individual training panel is open"
     }
-   ]
+   ],
+   "plan": {
+    "w": 1
+   }
   },
   {
    "id": "AP-117",
@@ -15138,7 +15757,10 @@
      "t": "Redzami vismaz divi dalībnieku logi",
      "en": "At least two participant windows are shown"
     }
-   ]
+   ],
+   "plan": {
+    "w": 1
+   }
   },
   {
    "id": "AP-56",
@@ -15163,7 +15785,11 @@
      "t": "Treniņa skats atvērts",
      "en": "Training view is open"
     }
-   ]
+   ],
+   "plan": {
+    "w": 2,
+    "with": "AP-117"
+   }
   },
   {
    "id": "AP-33",
@@ -15190,7 +15816,10 @@
      "t": "Redzami vismaz divi dalībnieku logi",
      "en": "At least two participant windows are shown"
     }
-   ]
+   ],
+   "plan": {
+    "w": 2
+   }
   },
   {
    "id": "AP-34",
@@ -15217,7 +15846,11 @@
      "t": "Redzami vismaz divi dalībnieku logi",
      "en": "At least two participant windows are shown"
     }
-   ]
+   ],
+   "plan": {
+    "w": 2,
+    "with": "AP-33"
+   }
   },
   {
    "id": "AP-35",
@@ -15244,7 +15877,11 @@
      "t": "Redzami vismaz divi dalībnieku logi",
      "en": "At least two participant windows are shown"
     }
-   ]
+   ],
+   "plan": {
+    "w": 3,
+    "with": "AP-33"
+   }
   },
   {
    "id": "AP-36",
@@ -15268,7 +15905,10 @@
      "t": "Treniņa skats atvērts",
      "en": "Training view is open"
     }
-   ]
+   ],
+   "plan": {
+    "w": 3
+   }
   },
   {
    "id": "AP-37",
@@ -15296,7 +15936,11 @@
      "t": "Redzami vismaz divi dalībnieku logi",
      "en": "At least two participant windows are shown"
     }
-   ]
+   ],
+   "plan": {
+    "w": 2,
+    "with": "AP-33"
+   }
   },
   {
    "id": "AP-38",
@@ -15323,7 +15967,11 @@
      "t": "Redzami vismaz divi dalībnieku logi",
      "en": "At least two participant windows are shown"
     }
-   ]
+   ],
+   "plan": {
+    "w": 2,
+    "with": "AP-33"
+   }
   },
   {
    "id": "AP-44",
@@ -15350,7 +15998,11 @@
      "t": "Redzami vismaz divi dalībnieku logi",
      "en": "At least two participant windows are shown"
     }
-   ]
+   ],
+   "plan": {
+    "w": 2,
+    "with": "AP-33"
+   }
   },
   {
    "id": "AP-45",
@@ -15378,7 +16030,11 @@
      "t": "Redzami vismaz divi dalībnieku logi",
      "en": "At least two participant windows are shown"
     }
-   ]
+   ],
+   "plan": {
+    "w": 2,
+    "with": "AP-33"
+   }
   },
   {
    "id": "AP-46",
@@ -15405,7 +16061,11 @@
      "t": "Redzami vismaz divi dalībnieku logi",
      "en": "At least two participant windows are shown"
     }
-   ]
+   ],
+   "plan": {
+    "w": 2,
+    "with": "AP-33"
+   }
   },
   {
    "id": "AP-47",
@@ -15433,7 +16093,11 @@
      "t": "Redzami vismaz divi dalībnieku logi",
      "en": "At least two participant windows are shown"
     }
-   ]
+   ],
+   "plan": {
+    "w": 2,
+    "with": "AP-33"
+   }
   },
   {
    "id": "AP-98",
@@ -15460,7 +16124,10 @@
      "t": "Treniņa skats atvērts",
      "en": "Training view is open"
     }
-   ]
+   ],
+   "plan": {
+    "w": 2
+   }
   },
   {
    "id": "AP-99",
@@ -15487,7 +16154,10 @@
      "t": "Treniņa skats atvērts",
      "en": "Training view is open"
     }
-   ]
+   ],
+   "plan": {
+    "w": 2
+   }
   },
   {
    "id": "AP-100",
@@ -15514,7 +16184,10 @@
      "t": "Treniņa skats atvērts",
      "en": "Training view is open"
     }
-   ]
+   ],
+   "plan": {
+    "w": 2
+   }
   },
   {
    "id": "AP-102",
@@ -15541,7 +16214,10 @@
      "t": "Treniņa skats atvērts",
      "en": "Training view is open"
     }
-   ]
+   ],
+   "plan": {
+    "w": 2
+   }
   },
   {
    "id": "AP-103",
@@ -15568,7 +16244,10 @@
      "t": "Treniņa skats atvērts",
      "en": "Training view is open"
     }
-   ]
+   ],
+   "plan": {
+    "w": 2
+   }
   },
   {
    "id": "AP-104",
@@ -15595,7 +16274,10 @@
      "t": "Treniņa skats atvērts",
      "en": "Training view is open"
     }
-   ]
+   ],
+   "plan": {
+    "w": 2
+   }
   },
   {
    "id": "AP-08",
@@ -15617,7 +16299,10 @@
    "todo": "Pieslēdz telefonu kā kameru un vēro kadru skaitu; tad aizklāj gaismu vai attālinies no Wi-Fi.",
    "todoEn": "Connect a phone as a camera and watch the frame rate; then dim the light or move away from Wi-Fi.",
    "expect": "Skaits ir redzams, un pie zema skaita parādās brīdinājums.",
-   "expectEn": "The rate is shown, and a warning appears when it is low."
+   "expectEn": "The rate is shown, and a warning appears when it is low.",
+   "plan": {
+    "w": 1
+   }
   },
   {
    "id": "AP-23",
@@ -15644,7 +16329,10 @@
      "t": "Treniņa skats atvērts",
      "en": "Training view is open"
     }
-   ]
+   ],
+   "plan": {
+    "w": 2
+   }
   },
   {
    "id": "AP-28",
@@ -15671,7 +16359,10 @@
      "t": "Treniņa skats atvērts",
      "en": "Training view is open"
     }
-   ]
+   ],
+   "plan": {
+    "w": 3
+   }
   },
   {
    "id": "AP-62",
@@ -15691,7 +16382,10 @@
    "todo": "Pieslēgtam telefonam pārslēdz priekšējo un aizmugurējo kameru.",
    "todoEn": "Switch a connected phone between the front and the back camera.",
    "expect": "Attēls datorā nomainās, savienojums paliek.",
-   "expectEn": "The picture on the computer changes and the connection stays."
+   "expectEn": "The picture on the computer changes and the connection stays.",
+   "plan": {
+    "w": 2
+   }
   },
   {
    "id": "AP-85",
@@ -15719,7 +16413,10 @@
      "t": "Redzami vismaz divi dalībnieku logi",
      "en": "At least two participant windows are shown"
     }
-   ]
+   ],
+   "plan": {
+    "w": 2
+   }
   },
   {
    "id": "AP-91",
@@ -15739,7 +16436,10 @@
    "todo": "Pārtrauc telefona savienojumu un spied „Atjaunot savienojumu” telefonā; atkārto datorā.",
    "todoEn": "Break the phone connection and press “Restore the connection” on the phone; repeat on the computer.",
    "expect": "Poga ir abās ierīcēs un savienojums atjaunojas.",
-   "expectEn": "The button is on both devices and the connection returns."
+   "expectEn": "The button is on both devices and the connection returns.",
+   "plan": {
+    "w": 1
+   }
   },
   {
    "id": "AP-105",
@@ -15760,7 +16460,10 @@
    "todo": "Sašaurini datora logu un pieslēdz vairākus telefonus.",
    "todoEn": "Make the computer window narrow and connect several phones.",
    "expect": "Saraksts paliek rāmī un visas pogas ir redzamas.",
-   "expectEn": "The list stays in its frame and all buttons are visible."
+   "expectEn": "The list stays in its frame and all buttons are visible.",
+   "plan": {
+    "w": 1
+   }
   },
   {
    "id": "AP-05",
@@ -15789,7 +16492,10 @@
      "t": "Treniņa skats atvērts",
      "en": "Training view is open"
     }
-   ]
+   ],
+   "plan": {
+    "w": 1
+   }
   },
   {
    "id": "AP-11",
@@ -15819,7 +16525,10 @@
      "t": "Treniņa skats atvērts",
      "en": "Training view is open"
     }
-   ]
+   ],
+   "plan": {
+    "w": 2
+   }
   },
   {
    "id": "AP-17",
@@ -15846,7 +16555,11 @@
      "t": "Treniņa skats atvērts",
      "en": "Training view is open"
     }
-   ]
+   ],
+   "plan": {
+    "w": 2,
+    "with": "AP-26"
+   }
   },
   {
    "id": "AP-18",
@@ -15875,7 +16588,10 @@
      "t": "Treniņa skats atvērts",
      "en": "Training view is open"
     }
-   ]
+   ],
+   "plan": {
+    "w": 2
+   }
   },
   {
    "id": "AP-19",
@@ -15902,7 +16618,10 @@
      "t": "Treniņa skats atvērts",
      "en": "Training view is open"
     }
-   ]
+   ],
+   "plan": {
+    "w": 2
+   }
   },
   {
    "id": "AP-20",
@@ -15930,7 +16649,10 @@
      "t": "Treniņa skats atvērts",
      "en": "Training view is open"
     }
-   ]
+   ],
+   "plan": {
+    "w": 3
+   }
   },
   {
    "id": "AP-22",
@@ -15957,7 +16679,11 @@
      "t": "Treniņa skats atvērts",
      "en": "Training view is open"
     }
-   ]
+   ],
+   "plan": {
+    "w": 2,
+    "with": "AP-26"
+   }
   },
   {
    "id": "AP-26",
@@ -15984,7 +16710,10 @@
      "t": "Treniņa skats atvērts",
      "en": "Training view is open"
     }
-   ]
+   ],
+   "plan": {
+    "w": 2
+   }
   },
   {
    "id": "AP-27",
@@ -16012,7 +16741,11 @@
      "t": "Treniņa skats atvērts",
      "en": "Training view is open"
     }
-   ]
+   ],
+   "plan": {
+    "w": 2,
+    "with": "AP-26"
+   }
   },
   {
    "id": "AP-29",
@@ -16041,7 +16774,10 @@
      "t": "Treniņa skats atvērts",
      "en": "Training view is open"
     }
-   ]
+   ],
+   "plan": {
+    "w": 2
+   }
   },
   {
    "id": "AP-30",
@@ -16068,7 +16804,10 @@
      "t": "Treniņa skats atvērts",
      "en": "Training view is open"
     }
-   ]
+   ],
+   "plan": {
+    "w": 2
+   }
   },
   {
    "id": "AP-31",
@@ -16095,7 +16834,10 @@
      "t": "Redzami vismaz divi dalībnieku logi",
      "en": "At least two participant windows are shown"
     }
-   ]
+   ],
+   "plan": {
+    "w": 2
+   }
   },
   {
    "id": "AP-32",
@@ -16122,7 +16864,10 @@
      "t": "Treniņa skats atvērts",
      "en": "Training view is open"
     }
-   ]
+   ],
+   "plan": {
+    "w": 3
+   }
   },
   {
    "id": "AP-57",
@@ -16152,7 +16897,10 @@
      "t": "Dalījums pa mērķiem redzams",
      "en": "Split by target is shown"
     }
-   ]
+   ],
+   "plan": {
+    "w": 2
+   }
   },
   {
    "id": "AP-58",
@@ -16172,7 +16920,10 @@
    "todo": "Dalībnieks ar telefonu izšauj sēriju pa diviem mērķiem.",
    "todoEn": "A participant with a phone shoots a series at two targets.",
    "expect": "Telefonā redzams dalījums pa mērķiem.",
-   "expectEn": "The phone shows the split by target."
+   "expectEn": "The phone shows the split by target.",
+   "plan": {
+    "w": 2
+   }
   },
   {
    "id": "AP-60",
@@ -16193,7 +16944,10 @@
    "todo": "Pievieno parasto un IR kameru un katrai izvēlies tipu.",
    "todoEn": "Add an ordinary and an IR camera and choose the type of each.",
    "expect": "Katra kamera darbojas ar savu veidu.",
-   "expectEn": "Each camera works with its own type."
+   "expectEn": "Each camera works with its own type.",
+   "plan": {
+    "w": 2
+   }
   },
   {
    "id": "AP-61",
@@ -16221,7 +16975,10 @@
      "t": "Treniņa skats atvērts",
      "en": "Training view is open"
     }
-   ]
+   ],
+   "plan": {
+    "w": 2
+   }
   },
   {
    "id": "AP-83",
@@ -16249,7 +17006,10 @@
      "t": "Treniņa skats atvērts",
      "en": "Training view is open"
     }
-   ]
+   ],
+   "plan": {
+    "w": 2
+   }
   },
   {
    "id": "AP-25",
@@ -16273,7 +17033,11 @@
      "t": "Redzami vismaz divi dalībnieku logi",
      "en": "At least two participant windows are shown"
     }
-   ]
+   ],
+   "plan": {
+    "w": 3,
+    "with": "AP-39"
+   }
   },
   {
    "id": "AP-118",
@@ -16302,7 +17066,10 @@
      "t": "Treniņa skats atvērts",
      "en": "Training view is open"
     }
-   ]
+   ],
+   "plan": {
+    "w": 1
+   }
   },
   {
    "id": "AP-121",
@@ -16328,7 +17095,10 @@
      "t": "Iemesls parādās",
      "en": "The reason appears"
     }
-   ]
+   ],
+   "plan": {
+    "w": 1
+   }
   },
   {
    "id": "AP-84",
@@ -16352,7 +17122,10 @@
      "t": "Pozīciju solis atvērts",
      "en": "Positions step is open"
     }
-   ]
+   ],
+   "plan": {
+    "w": 2
+   }
   },
   {
    "id": "AP-92",
@@ -16380,7 +17153,10 @@
      "t": "Redzami vismaz divi dalībnieku logi",
      "en": "At least two participant windows are shown"
     }
-   ]
+   ],
+   "plan": {
+    "w": 1
+   }
   },
   {
    "id": "AP-93",
@@ -16408,7 +17184,10 @@
      "t": "Redzami vismaz divi dalībnieku logi",
      "en": "At least two participant windows are shown"
     }
-   ]
+   ],
+   "plan": {
+    "w": 1
+   }
   },
   {
    "id": "AP-95",
@@ -16427,7 +17206,10 @@
    "todo": "Izsauc dalībnieku un nogaidi; tad telefonā nospied „Esmu pozīcijā”.",
    "todoEn": "Call a participant and wait; then press “I am in position” on the phone.",
    "expect": "Ziņas par mērķi telefonā parādās tikai pēc nospiešanas.",
-   "expectEn": "Messages about the target appear on the phone only after pressing."
+   "expectEn": "Messages about the target appear on the phone only after pressing.",
+   "plan": {
+    "w": 2
+   }
   },
   {
    "id": "AP-96",
@@ -16455,7 +17237,10 @@
      "t": "Redzami vismaz divi dalībnieku logi",
      "en": "At least two participant windows are shown"
     }
-   ]
+   ],
+   "plan": {
+    "w": 2
+   }
   },
   {
    "id": "AP-94",
@@ -16481,7 +17266,10 @@
      "t": "Paziņojumu logs atvērts",
      "en": "Notification window is open"
     }
-   ]
+   ],
+   "plan": {
+    "w": 3
+   }
   },
   {
    "id": "AP-21",
@@ -16505,7 +17293,10 @@
      "t": "Sānu paneļa rokturis pieejams",
      "en": "Side panel handle is available"
     }
-   ]
+   ],
+   "plan": {
+    "w": 3
+   }
   },
   {
    "id": "AP-39",
@@ -16529,7 +17320,10 @@
      "t": "Treniņa skats atvērts",
      "en": "Training view is open"
     }
-   ]
+   ],
+   "plan": {
+    "w": 3
+   }
   },
   {
    "id": "AP-40",
@@ -16553,7 +17347,11 @@
      "t": "Treniņa skats atvērts",
      "en": "Training view is open"
     }
-   ]
+   ],
+   "plan": {
+    "w": 3,
+    "with": "AP-39"
+   }
   },
   {
    "id": "AP-41",
@@ -16577,7 +17375,11 @@
      "t": "Iestatījumu panelis atvērts",
      "en": "Settings panel is open"
     }
-   ]
+   ],
+   "plan": {
+    "w": 3,
+    "with": "AP-39"
+   }
   },
   {
    "id": "AP-42",
@@ -16604,7 +17406,10 @@
      "t": "Redzami vismaz divi dalībnieku logi",
      "en": "At least two participant windows are shown"
     }
-   ]
+   ],
+   "plan": {
+    "w": 3
+   }
   },
   {
    "id": "AP-43",
@@ -16631,7 +17436,10 @@
      "t": "Redzami vismaz divi dalībnieku logi",
      "en": "At least two participant windows are shown"
     }
-   ]
+   ],
+   "plan": {
+    "w": 2
+   }
   },
   {
    "id": "AP-48",
@@ -16648,7 +17456,10 @@
    "todo": "Loga joslā un pozīciju sarakstā noņem dalībnieku.",
    "todoEn": "Remove a participant from the window bar and from the position list.",
    "expect": "Programma prasa apstiprinājumu, un pozīcija atbrīvojas.",
-   "expectEn": "The app asks to confirm and the position becomes free."
+   "expectEn": "The app asks to confirm and the position becomes free.",
+   "plan": {
+    "w": 2
+   }
   },
   {
    "id": "AP-49",
@@ -16667,7 +17478,10 @@
    "todo": "Noņem dalībnieku, kuram pieslēgts telefons.",
    "todoEn": "Remove a participant with a connected phone.",
    "expect": "Telefonā redzams tas pats, ko redz visu izpildījušais.",
-   "expectEn": "The phone shows the same as for someone who has finished."
+   "expectEn": "The phone shows the same as for someone who has finished.",
+   "plan": {
+    "w": 2
+   }
   },
   {
    "id": "AP-50",
@@ -16691,7 +17505,11 @@
      "t": "Redzami vismaz divi dalībnieku logi",
      "en": "At least two participant windows are shown"
     }
-   ]
+   ],
+   "plan": {
+    "w": 3,
+    "with": "AP-20"
+   }
   },
   {
    "id": "AP-59",
@@ -16719,7 +17537,10 @@
      "t": "Atvērti vismaz pieci logi",
      "en": "At least five windows are open"
     }
-   ]
+   ],
+   "plan": {
+    "w": 3
+   }
   },
   {
    "id": "AP-119",
@@ -16746,7 +17567,10 @@
      "t": "Treniņa skats atvērts",
      "en": "Training view is open"
     }
-   ]
+   ],
+   "plan": {
+    "w": 1
+   }
   },
   {
    "id": "AP-120",
@@ -16773,7 +17597,10 @@
      "t": "Treniņa skats atvērts",
      "en": "Training view is open"
     }
-   ]
+   ],
+   "plan": {
+    "w": 1
+   }
   },
   {
    "id": "AP-122",
@@ -16797,7 +17624,10 @@
      "t": "Rezultātu ekrāna logs atvērts",
      "en": "Results screen dialog is open"
     }
-   ]
+   ],
+   "plan": {
+    "w": 2
+   }
   },
   {
    "id": "AP-107",
@@ -16821,7 +17651,10 @@
      "t": "Treniņa skats atvērts",
      "en": "Training view is open"
     }
-   ]
+   ],
+   "plan": {
+    "w": 2
+   }
   },
   {
    "id": "AP-12",
@@ -16841,7 +17674,7 @@
    "need": [
     "L"
    ],
-   "t": "Cik logu var salikt ar savām kamerām un telefoniem (robeža 12)",
+   "t": "Vingrinājumi, dueļi un mērķu bibliotēka",
    "en": "Exercises, duels and target library",
    "todo": "Atver „Vingrinājumi”, izmēģini vienu individuālo un vienu divatā, tad apskati mērķu bibliotēku.",
    "todoEn": "Open “Exercises”, try one individual and one two-player task, then look at the target library.",
@@ -16860,7 +17693,10 @@
      "t": "Vingrinājums beidzas ar rezultātu",
      "en": "The exercise ends with a result"
     }
-   ]
+   ],
+   "plan": {
+    "w": 1
+   }
   },
   {
    "id": "AP-63",
@@ -16890,7 +17726,10 @@
      "t": "Redzami vismaz divi dalībnieku logi",
      "en": "At least two participant windows are shown"
     }
-   ]
+   ],
+   "plan": {
+    "w": 1
+   }
   },
   {
    "id": "AP-64",
@@ -16909,7 +17748,11 @@
    "todo": "Pēc vingrinājuma spied „Atpakaļ pie pozīcijām”.",
    "todoEn": "After the exercise press “Back to positions”.",
    "expect": "Sērija ir ieskaitīta, pozīcijas atbrīvojas un aicina nākamos.",
-   "expectEn": "The series is counted, positions become free and the next are called."
+   "expectEn": "The series is counted, positions become free and the next are called.",
+   "plan": {
+    "w": 2,
+    "with": "AP-63"
+   }
   },
   {
    "id": "AP-65",
@@ -16937,7 +17780,10 @@
      "t": "Redzami vismaz divi dalībnieku logi",
      "en": "At least two participant windows are shown"
     }
-   ]
+   ],
+   "plan": {
+    "w": 2
+   }
   },
   {
    "id": "AP-66",
@@ -16966,7 +17812,10 @@
      "t": "Treniņa skats atvērts",
      "en": "Training view is open"
     }
-   ]
+   ],
+   "plan": {
+    "w": 2
+   }
   },
   {
    "id": "AP-67",
@@ -16987,7 +17836,10 @@
    "todo": "Sāc zonu lapas vingrinājumu dalībniekam ar telefonu.",
    "todoEn": "Start a zone sheet exercise for a participant with a phone.",
    "expect": "Telefonā redzama tā pati lapa.",
-   "expectEn": "The phone shows the same sheet."
+   "expectEn": "The phone shows the same sheet.",
+   "plan": {
+    "w": 2
+   }
   },
   {
    "id": "AP-68",
@@ -17006,7 +17858,11 @@
    "todo": "Kārtas laikā atvieno dalībnieka telefonu.",
    "todoEn": "Disconnect a participant phone during a turn.",
    "expect": "Kārta apstājas un ir redzams iemesls.",
-   "expectEn": "The turn stops and the reason is shown."
+   "expectEn": "The turn stops and the reason is shown.",
+   "plan": {
+    "w": 2,
+    "with": "AP-63"
+   }
   },
   {
    "id": "AP-112",
@@ -17030,7 +17886,10 @@
      "t": "Treniņa skats atvērts",
      "en": "Training view is open"
     }
-   ]
+   ],
+   "plan": {
+    "w": 2
+   }
   },
   {
    "id": "AP-13",
@@ -17060,7 +17919,10 @@
      "t": "Lapas priekšskatījums redzams",
      "en": "Sheet preview is shown"
     }
-   ]
+   ],
+   "plan": {
+    "w": 2
+   }
   },
   {
    "id": "AP-127",
@@ -17089,7 +17951,10 @@
      "t": "Studio atvērts",
      "en": "Studio is open"
     }
-   ]
+   ],
+   "plan": {
+    "w": 2
+   }
   },
   {
    "id": "AP-128",
@@ -17113,7 +17978,11 @@
      "t": "Studio atvērts",
      "en": "Studio is open"
     }
-   ]
+   ],
+   "plan": {
+    "w": 2,
+    "with": "AP-160"
+   }
   },
   {
    "id": "AP-51",
@@ -17141,7 +18010,11 @@
      "t": "Treniņa skats atvērts",
      "en": "Training view is open"
     }
-   ]
+   ],
+   "plan": {
+    "w": 2,
+    "with": "AP-145"
+   }
   },
   {
    "id": "AP-52",
@@ -17161,7 +18034,11 @@
    "todo": "Pārvelc vadības lapu loga lodziņā un pārlādē lapu.",
    "todoEn": "Drag the control sheet in the window box and reload the page.",
    "expect": "Lapa ir redzama katrā logā un vieta saglabājas.",
-   "expectEn": "The sheet is shown in every window and its place is kept."
+   "expectEn": "The sheet is shown in every window and its place is kept.",
+   "plan": {
+    "w": 2,
+    "with": "AP-145"
+   }
   },
   {
    "id": "AP-53",
@@ -17188,7 +18065,11 @@
      "t": "Vadības lapu sadaļa atvērta",
      "en": "Control sheet section is open"
     }
-   ]
+   ],
+   "plan": {
+    "w": 2,
+    "with": "AP-145"
+   }
   },
   {
    "id": "AP-54",
@@ -17216,7 +18097,11 @@
      "t": "Redzami vismaz divi dalībnieku logi",
      "en": "At least two participant windows are shown"
     }
-   ]
+   ],
+   "plan": {
+    "w": 2,
+    "with": "AP-145"
+   }
   },
   {
    "id": "AP-55",
@@ -17240,7 +18125,10 @@
      "t": "Studio logs atveras",
      "en": "The Studio window opens"
     }
-   ]
+   ],
+   "plan": {
+    "w": 3
+   }
   },
   {
    "id": "AP-14",
@@ -17268,7 +18156,10 @@
      "t": "Projektora sadaļa atvērta",
      "en": "Projector section is open"
     }
-   ]
+   ],
+   "plan": {
+    "w": 2
+   }
   },
   {
    "id": "AP-125",
@@ -17296,7 +18187,11 @@
      "t": "Vēsture atvērta",
      "en": "History is open"
     }
-   ]
+   ],
+   "plan": {
+    "w": 1,
+    "after": "0.92.0"
+   }
   },
   {
    "id": "AP-126",
@@ -17321,7 +18216,11 @@
      "t": "Grupu sadaļa atvērta",
      "en": "Group section is open"
     }
-   ]
+   ],
+   "plan": {
+    "w": 1,
+    "after": "0.92.0"
+   }
   },
   {
    "id": "AP-124",
@@ -17347,7 +18246,11 @@
      "t": "Datu sadaļa atvērta",
      "en": "Data section is open"
     }
-   ]
+   ],
+   "plan": {
+    "w": 1,
+    "after": "0.92.0"
+   }
   },
   {
    "id": "AP-123",
@@ -17363,7 +18266,10 @@
    "todo": "Iestatījumos atver izstrādātāja režīmu un veic dažas darbības programmā.",
    "todoEn": "Open the developer mode in settings and do a few things in the app.",
    "expect": "Darbības parādās žurnālā.",
-   "expectEn": "The actions appear in the log."
+   "expectEn": "The actions appear in the log.",
+   "plan": {
+    "w": 3
+   }
   },
   {
    "id": "AP-15",
@@ -17383,7 +18289,10 @@
    "todo": "Atver CONTROL telefonā un datorā.",
    "todoEn": "Open CONTROL on phone and computer.",
    "expect": "Logo, izkārtojums un teksti ir kārtībā.",
-   "expectEn": "Logo, layout and texts are right."
+   "expectEn": "Logo, layout and texts are right.",
+   "plan": {
+    "w": 3
+   }
   },
   {
    "id": "AP-129",
@@ -17401,7 +18310,10 @@
    "todo": "CONTROL atver visas astoņas sadaļas un atrodi šeit saglabātu rezultātu.",
    "todoEn": "In CONTROL open all eight sections and find a result you saved here.",
    "expect": "Sadaļas atveras; saglabātais rezultāts un komentārs ir redzams.",
-   "expectEn": "The sections open; the saved result and comment are shown."
+   "expectEn": "The sections open; the saved result and comment are shown.",
+   "plan": {
+    "w": 3
+   }
   },
   {
    "id": "AP-130",
@@ -17417,7 +18329,10 @@
    "todo": "CONTROL nomaini tēmu un teksta izmēru.",
    "todoEn": "In CONTROL change the theme and text size.",
    "expect": "Viss salasāms visās tēmās.",
-   "expectEn": "Everything is readable in every theme."
+   "expectEn": "Everything is readable in every theme.",
+   "plan": {
+    "w": 3
+   }
   },
   {
    "id": "AP-131",
@@ -17433,7 +18348,10 @@
    "todo": "Pievieno attēlu un uzzīmē bultiņu un rāmi.",
    "todoEn": "Add a picture and draw an arrow and a frame.",
    "expect": "Atzīmētais attēls saglabājas un atveras.",
-   "expectEn": "The marked picture is saved and opens."
+   "expectEn": "The marked picture is saved and opens.",
+   "plan": {
+    "w": 3
+   }
   },
   {
    "id": "AP-132",
@@ -17449,7 +18367,10 @@
    "todo": "CONTROL atver „Piezīmes no Claude saziņas” un pārskati atvērtās.",
    "todoEn": "In CONTROL open the notes from the conversation and review the open ones.",
    "expect": "Tavas sarunā teiktās piezīmes ir sarakstā ar pareizu stāvokli.",
-   "expectEn": "What you said in the conversation is listed with the right state."
+   "expectEn": "What you said in the conversation is listed with the right state.",
+   "plan": {
+    "w": 3
+   }
   },
   {
    "id": "AP-133",
@@ -17468,7 +18389,10 @@
    "todo": "Ieslēdz „Aprobācija”, pārvelc paneli uz otru monitoru un pārbaudi vienu soli. Aizver paneli, atver to vēlreiz, tad turpini telefonā.",
    "todoEn": "Turn “Approval” on, drag the panel to a second monitor and check one step. Close the panel, open it again, then continue on the phone.",
    "expect": "Panelis uzreiz seko DRYRAY, DRYRAY ekrāns nemainās; rezultāts un vieta saglabājas abās ierīcēs.",
-   "expectEn": "The panel follows DRYRAY at once and the DRYRAY screen does not change; the result and your place are kept on both devices."
+   "expectEn": "The panel follows DRYRAY at once and the DRYRAY screen does not change; the result and your place are kept on both devices.",
+   "plan": {
+    "w": 3
+   }
   },
   {
    "id": "AP-114",
@@ -17484,7 +18408,10 @@
    "todo": "Atver testa vidi privātā pārlūka logā.",
    "todoEn": "Open the test site in a private browser window.",
    "expect": "Bez frāzes programma nav redzama; ar frāzi atveras.",
-   "expectEn": "Without the phrase the app is not visible; with it the app opens."
+   "expectEn": "Without the phrase the app is not visible; with it the app opens.",
+   "plan": {
+    "w": 3
+   }
   },
   {
    "id": "AP-115",
@@ -17503,7 +18430,11 @@
    "todo": "Atver publisko vidi, atļauj kameru un izšauj sēriju.",
    "todoEn": "Open the public site, allow the camera and shoot a series.",
    "expect": "Darbojas īsta kamera; aprobācijas slēdža tur nav.",
-   "expectEn": "The real camera works; there is no approval switch."
+   "expectEn": "The real camera works; there is no approval switch.",
+   "plan": {
+    "w": 1,
+    "after": "1.0 publicēšanas"
+   }
   },
   {
    "id": "AP-137",
@@ -17522,7 +18453,10 @@
    "expectEn": "The curve shows both series, the record and the latest result; this week’s series and shots are at the top.",
    "need": [
     "L"
-   ]
+   ],
+   "plan": {
+    "w": 2
+   }
   },
   {
    "id": "AP-138",
@@ -17538,7 +18472,11 @@
    "todo": "Studio atver vingrinājuma vai dueļa scenāriju un izvēlies mazāk pozīciju vai mērķu, nekā vajag.",
    "todoEn": "In Studio open an exercise or duel scenario and choose fewer positions or targets than it needs.",
    "expect": "Scenārijs der vadītāja nodarbībai; Studio pasaka, kā ir par maz.",
-   "expectEn": "The scenario fits a leader lesson; Studio says what is missing."
+   "expectEn": "The scenario fits a leader lesson; Studio says what is missing.",
+   "plan": {
+    "w": 2,
+    "with": "AP-160"
+   }
   },
   {
    "id": "AP-139",
@@ -17557,7 +18495,10 @@
    "expectEn": "The first full series counts; the second is practice and the result of the day does not change.",
    "need": [
     "L"
-   ]
+   ],
+   "plan": {
+    "w": 3
+   }
   },
   {
    "id": "AP-140",
@@ -17576,7 +18517,10 @@
    "expectEn": "The texts are correct and clear; the finished lesson stays marked after a reload.",
    "need": [
     "L"
-   ]
+   ],
+   "plan": {
+    "w": 2
+   }
   },
   {
    "id": "AP-141",
@@ -17596,7 +18540,10 @@
    "expectEn": "The PDF has the selected series, targets with hits and a table; nothing is cut off.",
    "need": [
     "T"
-   ]
+   ],
+   "plan": {
+    "w": 2
+   }
   },
   {
    "id": "AP-142",
@@ -17616,7 +18563,11 @@
    "todo": "Izpildi trīs dažādus vingrinājumus un dienas izaicinājumu; rezultātā spied „Atskaņot šāvienus” un „Analizēt”.",
    "todoEn": "Do three different exercises and the daily challenge; in the result press “Replay shots” and “Analyse”.",
    "expect": "Katru reizi redzams grafiskais mērķis ar numurētiem trāpījumiem, atskaņošana, analīze un šāvienu tabula.",
-   "expectEn": "Each time there is a graphic target with numbered hits, replay, analysis and a shot table."
+   "expectEn": "Each time there is a graphic target with numbered hits, replay, analysis and a shot table.",
+   "plan": {
+    "w": 2,
+    "with": "AP-12"
+   }
   },
   {
    "id": "AP-143",
@@ -17636,7 +18587,10 @@
    "todo": "Sarakstā apskati lapas attēlu pie vingrinājuma. Atver „Atmiņa” un kamerai rādi gredzenu lapu, tad pareizo. Pēc tam rādi abas ar dažādiem numuriem un beigās divas ar vienu numuru.",
    "todoEn": "Look at the sheet picture next to an exercise in the list. Open “Memory” and show the camera the ring sheet, then the right one. Then show both with different numbers, and finally two with the same number.",
    "expect": "Ar gredzenu lapu sākt nevar, un logs nosauc redzamo un vajadzīgo lapu; ar pareizo var; no abām programma paņem derīgo; ar vienādiem numuriem brīdina un sākt nevar.",
-   "expectEn": "With the ring sheet you cannot start and the window names both sheets; with the right one you can; of the two the app takes the valid one; with equal numbers it warns and you cannot start."
+   "expectEn": "With the ring sheet you cannot start and the window names both sheets; with the right one you can; of the two the app takes the valid one; with equal numbers it warns and you cannot start.",
+   "plan": {
+    "w": 1
+   }
   },
   {
    "id": "AP-144",
@@ -17656,7 +18610,10 @@
    "todo": "Izpildi „Atmiņu” uz lapas „Figūras un cipari”, tad „Ķīlnieku”.",
    "todoEn": "Do “Memory” on the “Shapes and numbers” sheet, then “Hostage”.",
    "expect": "„Atmiņā” iekrāsota lapa un trīs figūras, kas signāla brīdī pazūd, un jātrāpa tieši tajās; „Ķīlniekā” izcelts uzbrucējs.",
-   "expectEn": "In “Memory” the sheet is tinted and three shapes are lit, disappear at the signal and must be hit; in “Hostage” the attacker is highlighted."
+   "expectEn": "In “Memory” the sheet is tinted and three shapes are lit, disappear at the signal and must be hit; in “Hostage” the attacker is highlighted.",
+   "plan": {
+    "w": 2
+   }
   },
   {
    "id": "AP-145",
@@ -17678,7 +18635,10 @@
    "todo": "1) Iespīdini „SĀKT” ar īsu uzplaiksnījumu piecas reizes, starp reizēm gaidot 3 s. 2) Piecas reizes iededz lāzeru blakus lapai, uzved uz pogas un brīdi paturi. 3) Pamāj lapai priekšā ar roku bez lāzera. 4) Nospied „NOTĪRĪT”, kad sērija nenotiek. 5) „Grupēšanu” sāc vienreiz ar pogu, vienreiz no lapas.",
    "todoEn": "1) Flash the START panel five times, 3 s apart. 2) Five times switch the laser on next to the sheet, move it onto the panel and hold briefly. 3) Wave a hand in front of the sheet without the laser. 4) Press CLEAR while no series is running. 5) Start Grouping once with the button and once from the sheet.",
    "expect": "Kopš 0.82.0 pogai vajag divus trāpījumus 3 s laikā; vienu var izvēlēties treniņa iestatījumos. 1. un 2. katrs spiediens nostrādā vienu reizi; 3. nekas netiek nospiests; 4. rezultāts notīrās; 5. abas reizes ir atskaite 3, 2, 1. Ja spiediens pazūd, komentārā raksti, vai lodziņā bija sarkana maska.",
-   "expectEn": "Since 0.82.0 a panel needs two hits within 3 s; one can be chosen in the training settings. In 1 and 2 every press works once; in 3 nothing is pressed; in 4 the result clears; in 5 both starts count down 3, 2, 1. If a press is lost, note whether the box showed the red mask."
+   "expectEn": "Since 0.82.0 a panel needs two hits within 3 s; one can be chosen in the training settings. In 1 and 2 every press works once; in 3 nothing is pressed; in 4 the result clears; in 5 both starts count down 3, 2, 1. If a press is lost, note whether the box showed the red mask.",
+   "plan": {
+    "w": 1
+   }
   },
   {
    "id": "AP-146",
@@ -17698,7 +18658,10 @@
    "todo": "Iestatījumos spied „Iemācīt savus vārdus” un iemāci „Uguni!” un „Stop!”. Treniņā saki „Uguni!”, tad „Stop!”, tad atkal „Uguni!”. Pamēģini arī ar šāvienu un sarunu troksni.",
    "todoEn": "In Settings press Teach your own words and teach “Fire!” and “Stop!”. In training say “Fire!”, then “Stop!”, then “Fire!” again. Try it with shot and talking noise too.",
    "expect": "„Uguni!” sāk, „Stop!” aptur, atkārtots „Uguni!” turpina; troksnis un citi vārdi sēriju nesāk.",
-   "expectEn": "“Fire!” starts, “Stop!” stops, “Fire!” again continues; noise and other words do not start a series."
+   "expectEn": "“Fire!” starts, “Stop!” stops, “Fire!” again continues; noise and other words do not start a series.",
+   "plan": {
+    "w": 2
+   }
   },
   {
    "id": "AP-147",
@@ -17718,7 +18681,11 @@
    "todo": "Iestatījumos ieslēdz „Balss” un treniņā spied „Sākt”, „Apturēt”, „Turpināt”.",
    "todoEn": "In Settings turn on “Voice” and in training press Start, Stop and Continue.",
    "expect": "Pēc starta pīkstiena skan „Uguni!”, apturot „Stop!”, turpinot „Uguni!”; laiku skaita no pīkstiena.",
-   "expectEn": "After the start beep you hear “Fire!”, when stopping “Stop!”, when continuing “Fire!”; time is counted from the beep."
+   "expectEn": "After the start beep you hear “Fire!”, when stopping “Stop!”, when continuing “Fire!”; time is counted from the beep.",
+   "plan": {
+    "w": 2,
+    "with": "AP-146"
+   }
   },
   {
    "id": "AP-148",
@@ -17734,7 +18701,11 @@
    "todo": "Nodarbībā ar diviem dalībniekiem velc rokturi starp logiem un starp kamerām.",
    "todoEn": "In a lesson with two participants drag the handles between the windows and between the cameras.",
    "expect": "Rokturi ir labi redzami, ar līniju caur vidu, un maina loga izmēru.",
-   "expectEn": "The handles are easy to see, with a line through the middle, and change the window size."
+   "expectEn": "The handles are easy to see, with a line through the middle, and change the window size.",
+   "plan": {
+    "w": 3,
+    "with": "AP-20"
+   }
   },
   {
    "id": "AP-149",
@@ -17753,7 +18724,10 @@
    "todo": "Treniņā 1) atvieno kameru, 2) aizsedz objektīvu ar roku, 3) aizklāj trīs mērķa stūra kodus, 4) noliec divas lapas ar vienu numuru.",
    "todoEn": "In training 1) unplug the camera, 2) cover the lens with your hand, 3) cover three corner codes of the target, 4) put up two sheets with the same number.",
    "expect": "Katru reizi dažu sekunžu laikā logā parādās animēta kartīte ar iemeslu un padomu, un tā pazūd, kad traucējums novērsts (kamerai spied „Atjaunot kameru”).",
-   "expectEn": "Each time an animated card with the reason and advice appears within a few seconds and disappears once the problem is fixed (for the camera press “Reconnect camera”)."
+   "expectEn": "Each time an animated card with the reason and advice appears within a few seconds and disappears once the problem is fixed (for the camera press “Reconnect camera”).",
+   "plan": {
+    "w": 2
+   }
   },
   {
    "id": "AP-150",
@@ -17774,7 +18748,11 @@
    "todo": "1) Atver „Atmiņa” un noliec gredzenu lapu. 2) Aizsedz tai divus stūrus. 3) Noliec pareizo lapu un pirms sākuma aizsedz divus stūrus. 4) Pavērs kameru pret tukšu, gaišu sienu.",
    "todoEn": "1) Open Memory and put up the ring sheet. 2) Cover two of its corners. 3) Put up the right sheet and cover two corners before starting. 4) Point the camera at an empty light wall.",
    "expect": "1. un 2.: animēta kartīte „Nav īstais mērķis” ar atrasto un vajadzīgo lapu, uz lapas figūru nav, sākt nevar. 3.: „Mērķis ir aizsegts”. 4.: „Mērķis nav redzams”, nevis „Kamera ir aizsegta”.",
-   "expectEn": "1 and 2: an animated “Wrong target” card with the found and needed sheet, no shapes on the sheet, you cannot start. 3: “Target is covered”. 4: “Target not visible”, not “Camera is covered”."
+   "expectEn": "1 and 2: an animated “Wrong target” card with the found and needed sheet, no shapes on the sheet, you cannot start. 3: “Target is covered”. 4: “Target not visible”, not “Camera is covered”.",
+   "plan": {
+    "w": 2,
+    "with": "AP-143"
+   }
   },
   {
    "id": "AP-151",
@@ -17794,7 +18772,10 @@
    "todo": "„Precizitātē 5” ieslēdz „Vienai personai vairāki mērķi”, izvēlies 1 un 2, izvēlies „Netvert”, tad „Tvert”. Sāc sēriju un pēc kārtas noņem katru lapu.",
    "todoEn": "In Precision 5 turn on “Several targets for one person”, choose 1 and 2, select “Do not capture”, then “Capture”. Start a series and take each sheet away in turn.",
    "expect": "Abiem mērķiem ir krāsojums, „AUGŠA” un kodi; ar „Netvert” katrs ir pietuvināts savā loga daļā; kartīte nosauc noņemtā mērķa numuru. Attēla pogas ir rindā virs attēla.",
-   "expectEn": "Both targets have the tint, “TOP” and the codes; with “Do not capture” each is enlarged in its own part of the window; the card names the number of the removed target. The picture buttons are in a row above the picture."
+   "expectEn": "Both targets have the tint, “TOP” and the codes; with “Do not capture” each is enlarged in its own part of the window; the card names the number of the removed target. The picture buttons are in a row above the picture.",
+   "plan": {
+    "w": 2
+   }
   },
   {
    "id": "AP-152",
@@ -17813,7 +18794,10 @@
    "todo": "Brīvajā treniņā kamerai rādi mērķus 1 un 2, izmanto 1, tad aizklāj to. Pēc tam noliec lapu, kuras kamerā vēl nav bijis, un beigās atgriez mērķi 1.",
    "todoEn": "In free training show the camera targets 1 and 2, use 1, then cover it. Next put up a sheet the camera has not seen, and finally bring target 1 back.",
    "expect": "Skats atiet no pietuvinājuma; par mērķi 2 pēc 3 s jautā „Izmantot” / „Neizmantot”; jaunu lapu paņem automātiski; iepriekšējo paņem, kad tā atkal redzama.",
-   "expectEn": "The view zooms out; after 3 s it asks “Use” / “Do not use” for target 2; a new sheet is taken automatically; the earlier one is taken when it is visible again."
+   "expectEn": "The view zooms out; after 3 s it asks “Use” / “Do not use” for target 2; a new sheet is taken automatically; the earlier one is taken when it is visible again.",
+   "plan": {
+    "w": 2
+   }
   },
   {
    "id": "AP-153",
@@ -17834,7 +18818,10 @@
    "todo": "Treniņa iestatījumos ieslēdz „Mērķa maiņa sērijas laikā”. „Precizitātē 5” trāpi divas reizes mērķī 1, pagriez kameru uz mērķi 2 un trāpi vēl.",
    "todoEn": "In the training settings turn on “Change target during a series”. In Precision 5 hit target 1 twice, turn the camera to target 2 and hit again.",
    "expect": "Iepriekšējie trāpījumi paliek, jaunos skaita mērķim 2, un rezultātā ir tabula pa mērķiem. Pagriešana pati šāvienus nerada. Ar izslēgtu slēdzi mērķis nemainās.",
-   "expectEn": "Earlier hits stay, new ones count for target 2, and the result has a table by target. Turning creates no shots. With the switch off the target does not change."
+   "expectEn": "Earlier hits stay, new ones count for target 2, and the result has a table by target. Turning creates no shots. With the switch off the target does not change.",
+   "plan": {
+    "w": 2
+   }
   },
   {
    "id": "AP-154",
@@ -17856,7 +18843,11 @@
    "todo": "1) Trāpi „SĀKT” divas reizes 3 s laikā. 2) Desmit reizes pavelc roku lapai priekšā bez lāzera, arī tuvu kamerai. 3) Atver trīs dažādus vingrinājumus un sāc tos no lapas. 4) Aizvelc lapas lodziņu līdz loga augšējai malai. 5) Treniņa iestatījumos izvēlies 1 trāpījumu un atkārto 1. punktu ar vienu trāpījumu.",
    "todoEn": "1) Hit START twice within 3 s. 2) Ten times wave a hand in front of the sheet without the laser, also close to the camera. 3) Open three different exercises and start them from the sheet. 4) Drag the sheet box to the top edge of the window. 5) In the training settings choose 1 hit and repeat step 1 with one hit.",
    "expect": "1.: pēc pirmā trāpījuma „VĒL 1×”, pēc otrā poga nostrādā. 2.: nekas netiek nospiests. 3.: lapa darbojas visos. 4.: lodziņš tur paliek. 5.: nostrādā ar vienu trāpījumu. Ja 2. punktā poga nostrādā, raksti komentārā, cik reižu.",
-   "expectEn": "1: “1 MORE” after the first hit, the panel works after the second. 2: nothing is pressed. 3: the sheet works in all. 4: the box stays there. 5: one hit is enough. If the panel is pressed in 2, note how many times."
+   "expectEn": "1: “1 MORE” after the first hit, the panel works after the second. 2: nothing is pressed. 3: the sheet works in all. 4: the box stays there. 5: one hit is enough. If the panel is pressed in 2, note how many times.",
+   "plan": {
+    "w": 2,
+    "with": "AP-145"
+   }
   },
   {
    "id": "AP-155",
@@ -17876,7 +18867,10 @@
    "todo": "Noliec blakus veco gredzenu lapu un figūru lapu, abas ar numuru 1. Atver „Precizitāti 5”, tad „Atmiņu”, tad aizsedz figūru lapu. Izdrukā divas lapas pa vienai.",
    "todoEn": "Put the old ring sheet and the shapes sheet side by side, both number 1. Open Precision 5, then Memory, then cover the shapes sheet. Print two sheets one at a time.",
    "expect": "„Precizitātē 5” mērķis ir uz gredzeniem, „Atmiņā” uz figūrām; aizsedzot figūras, programma nepāriet uz gredzeniem. Drukāto lapu numuri ir pēc kārtas, un apakšā pa vidu ir piektais kods.",
-   "expectEn": "In Precision 5 the target is on the rings, in Memory on the shapes; when the shapes are covered the app does not move to the rings. Printed sheets have consecutive numbers and a fifth code at the bottom centre."
+   "expectEn": "In Precision 5 the target is on the rings, in Memory on the shapes; when the shapes are covered the app does not move to the rings. Printed sheets have consecutive numbers and a fifth code at the bottom centre.",
+   "plan": {
+    "w": 2
+   }
   },
   {
    "id": "AP-156",
@@ -17896,7 +18890,11 @@
    "todo": "Iestatījumos, „Balss komandas”: 1) spied „Pārbaudīt mikrofonu” un runā no treniņa vietas. 2) Spied „Iemācīt savus vārdus”: pasaki tos pie mikrofona un pēc atskaites no treniņa vietas. 3) Izmēģini no turienes katru vārdu desmit reizes. 4) Treniņā ar vārdiem sāc, apturi un turpini.",
    "todoEn": "In Settings, Voice commands: 1) test the microphone and speak from the training place. 2) Teach your own words at the microphone and, after the countdown, from the training place. 3) Try each word ten times from there. 4) In training start, stop and continue with the words.",
    "expect": "1.: josla pārsniedz svītru. 2.: vārdi var būt jebkurā valodā. 3. un 4.: vārdi nostrādā. Komentārā raksti, cik reižu no desmit katru vārdu nesaprata. Agrāk mācītie vārdi jāiemāca no jauna.",
-   "expectEn": "1: the bar goes past the line. 2: the words can be in any language. 3 and 4: the words work. Note how many of ten were missed for each word. Words taught earlier must be taught again."
+   "expectEn": "1: the bar goes past the line. 2: the words can be in any language. 3 and 4: the words work. Note how many of ten were missed for each word. Words taught earlier must be taught again.",
+   "plan": {
+    "w": 2,
+    "with": "AP-146"
+   }
   },
   {
    "id": "AP-157",
@@ -17916,7 +18914,11 @@
    "todo": "Iestatījumos ieslēdz „Balss”, ieraksti „Uguni!” un „Stop!” savā balsī, noklausies un sāc sēriju ar pogu.",
    "todoEn": "In Settings turn on Voice, record “Fire!” and “Stop!” in your own voice, listen to them and start a series with the button.",
    "expect": "Skan tavs ieraksts, un tas pats sēriju nesāk un neaptur. „Dzēst” atgriež ierīces balsi.",
-   "expectEn": "Your recording is heard and does not start or stop a series by itself. Delete brings the device voice back."
+   "expectEn": "Your recording is heard and does not start or stop a series by itself. Delete brings the device voice back.",
+   "plan": {
+    "w": 2,
+    "with": "AP-146"
+   }
   },
   {
    "id": "AP-158",
@@ -17937,7 +18939,10 @@
    "todo": "Studio, „Scenāriji”, „Jaukts vingrinājums”: 1. daļa „Precizitāte” ar 5 šāvieniem, 2. daļa „Atrodi un trāpi”. Saglabā, izdrukā mērķus (lapām jābūt ar dažādiem numuriem), noliec abas kamerai priekšā un spied „Sākt”. Izšauj abas daļas. Tad redaktorā izvēlies „Pēc kārtas” un atkārto.",
    "todoEn": "Studio, Scenarios, Mixed exercise: part 1 Precision with 5 shots, part 2 Find and hit. Save, print the targets (different numbers), put both in front of the camera and press Start. Shoot both parts. Then choose One after another in the editor and repeat.",
    "expect": "Katrā logā ir sava lapa, norisē redzami punkti katrai daļai un kopā, par figūru dod izvēlētos punktus, nepareiza figūra ir kļūda. Rezultātā un „Mans progress” katrai daļai ir savs mērķis. Pēc kārtas programma pasaka, kura daļa ir tagad.",
-   "expectEn": "Each window has its own sheet, points are shown per part and in total, a shape gives the chosen points, a wrong shape is an error. The result and My progress show a target for each part. One after another: the app says which part is due now."
+   "expectEn": "Each window has its own sheet, points are shown per part and in total, a shape gives the chosen points, a wrong shape is an error. The result and My progress show a target for each part. One after another: the app says which part is due now.",
+   "plan": {
+    "w": 2
+   }
   },
   {
    "id": "AP-159",
@@ -17956,7 +18961,11 @@
    "todo": "Noliec kamerai priekšā mērķi un vadības lapu, tad attālini tos no kameras. Izšauj sēriju un skaties lielo kameras skatu.",
    "todoEn": "Put a target and a control sheet in front of the camera, then move them further away. Shoot a series and look at the large camera view.",
    "expect": "Arī lielajā skatā vadības lapa ir iekrāsota. Kodu cipari, „AUGŠA” un trāpījumu punkti samazinās līdz ar lapu un nenosedz to.",
-   "expectEn": "The control sheet is tinted in the large view too. The code numbers, “TOP” and the hit dots shrink with the sheet and do not cover it."
+   "expectEn": "The control sheet is tinted in the large view too. The code numbers, “TOP” and the hit dots shrink with the sheet and do not cover it.",
+   "plan": {
+    "w": 2,
+    "with": "AP-145"
+   }
   },
   {
    "id": "AP-160",
@@ -17978,7 +18987,10 @@
    "todo": "Studio, „Scenāriji”: atver scenāriju, kas der vadītājam, un spied „Atvērt sagatavošanā”. Izej sagatavošanas posmus, kaut ko nomaini un izšauj sēriju.",
    "todoEn": "Studio, Scenarios: open a scenario that suits a leader and press Open in preparation. Go through the steps, change something and shoot a series.",
    "expect": "Vingrinājums, attālums un pozīcijas jau ir ielikti, visu var mainīt, pats scenārijs paliek, kāds bija. Drošība jāapstiprina kā parasti. Rezultātos un vēsturē redzams scenārija nosaukums.",
-   "expectEn": "Exercise, distance and positions are already set and can be changed; the scenario itself stays as it was. Safety is confirmed as usual. Results and history show the scenario name."
+   "expectEn": "Exercise, distance and positions are already set and can be changed; the scenario itself stays as it was. Safety is confirmed as usual. Results and history show the scenario name.",
+   "plan": {
+    "w": 1
+   }
   },
   {
    "id": "AP-161",
@@ -17998,7 +19010,11 @@
    "todo": "Studio atver savu scenāriju. Vispirms „Izmēģināt bez saglabāšanas” un izšauj sēriju, tad „Atvērt sagatavošanā” un izšauj vēlreiz.",
    "todoEn": "Open your scenario in Studio. First Try without saving and shoot a series, then Open in preparation and shoot again.",
    "expect": "Pēc izmēģinājuma vēsturē jauna ieraksta nav. Otrā sērija ir vēsturē ar scenārija nosaukumu un redzama arī scenārija skatā.",
-   "expectEn": "The trial adds nothing to history. The second series is in history with the scenario name and also in the scenario view."
+   "expectEn": "The trial adds nothing to history. The second series is in history with the scenario name and also in the scenario view.",
+   "plan": {
+    "w": 2,
+    "with": "AP-160"
+   }
   },
   {
    "id": "AP-162",
@@ -18016,7 +19032,10 @@
    "todo": "Nodarbībā ar diviem dalībniekiem no 2. dalībnieka loga atver Studio, cilni „Iestatījumi”, un maini „Tvert ap mērķi”. Tad Studio atver no augšējās joslas vai treniņa iestatījumiem.",
    "todoEn": "In a lesson with two participants open Studio from window 2, Settings tab, and change Capture around the target. Then open Studio from the top bar or the training settings.",
    "expect": "No loga mainās tikai 2. dalībnieks un virsrakstā redzams, kurš logs atvērts. No augšas atveras kopīgie iestatījumi.",
-   "expectEn": "From the window only participant 2 changes and the heading says which window is open. From the top the common settings open."
+   "expectEn": "From the window only participant 2 changes and the heading says which window is open. From the top the common settings open.",
+   "plan": {
+    "w": 2
+   }
   },
   {
    "id": "AP-163",
@@ -18033,7 +19052,10 @@
    "todo": "Studio, „Iestatījumi”: saglabā pašreizējos iestatījumus ar nosaukumu, nomaini dažus slēdžus un spied „Ielikt”.",
    "todoEn": "Studio, Settings: save the current settings under a name, change a few switches and press Apply.",
    "expect": "Iestatījumi atgriežas tādi, kādi bija saglabāti; kalibrācija un mērķu vietas nemainās.",
-   "expectEn": "The settings return to what was saved; calibration and target places do not change."
+   "expectEn": "The settings return to what was saved; calibration and target places do not change.",
+   "plan": {
+    "w": 2
+   }
   },
   {
    "id": "AP-164",
@@ -18054,7 +19076,10 @@
    "todo": "Studio saliec jaukto no divām daļām, spied „Atvērt sagatavošanā” nodarbībai ar diviem dalībniekiem. Izdrukā četras lapas ar dažādiem numuriem, noliec tās un izšauj.",
    "todoEn": "In Studio build a mix of two parts and open it in preparation for a lesson with two participants. Print four sheets with different numbers, place them and shoot.",
    "expect": "Katram dalībniekam savas lapas ir vienā logā, punkti redzami pa daļām un kopā. Par nepareizu lapu programma brīdina.",
-   "expectEn": "Each participant has their own sheets in one window, points are shown per part and in total. The app warns about a wrong sheet."
+   "expectEn": "Each participant has their own sheets in one window, points are shown per part and in total. The app warns about a wrong sheet.",
+   "plan": {
+    "w": 2
+   }
   },
   {
    "id": "AP-165",
@@ -18071,7 +19096,11 @@
    "todo": "Konta lapā spied „Pieteikties”, izvēlies savu Google kontu, tad „Ieslēgt sinhronizāciju”.",
    "todoEn": "On the account page press Sign in, pick your Google account, then Turn sync on.",
    "expect": "Redzi savu vārdu un „Sinhronizēts”.",
-   "expectEn": "Your name and “Synced” are shown."
+   "expectEn": "Your name and “Synced” are shown.",
+   "plan": {
+    "w": 1,
+    "after": "0.92.0"
+   }
   },
   {
    "id": "AP-166",
@@ -18088,7 +19117,11 @@
    "todo": "Datorā izšauj individuālu sēriju, telefonā pieslēdzies ar to pašu kontu un sinhronizē. Tad izdzēs rezultātus vienā ierīcē un sinhronizē abas.",
    "todoEn": "Shoot an individual series on the computer, sign in on the phone with the same account and sync. Then delete the results on one device and sync both.",
    "expect": "Sērija parādās otrā ierīcē; izdzēstais neatgriežas.",
-   "expectEn": "The series appears on the other device; deleted results do not return."
+   "expectEn": "The series appears on the other device; deleted results do not return.",
+   "plan": {
+    "w": 1,
+    "after": "0.92.0"
+   }
   },
   {
    "id": "AP-167",
@@ -18105,7 +19138,11 @@
    "todo": "Ar grupu un dalībniekiem iestati sinhronizācijas paroli, otrā ierīcē ievadi to pašu. Pamēģini arī nepareizu.",
    "todoEn": "With a group and participants, set the sync password and enter it on the other device. Also try a wrong one.",
    "expect": "Dati parādās tikai pēc pareizas paroles; paskaidrots, ka paroli atjaunot nevar.",
-   "expectEn": "Data appears only after the right password; it says the password cannot be recovered."
+   "expectEn": "Data appears only after the right password; it says the password cannot be recovered.",
+   "plan": {
+    "w": 1,
+    "after": "0.92.0"
+   }
   },
   {
    "id": "AP-168",
@@ -18121,7 +19158,10 @@
    "todo": "Atver testa vidi ar internetu, uzgaidi, atslēdz internetu un pārlādē. Skaties arī ielādes tekstu.",
    "todoEn": "Open the test site online, wait, go offline and reload. Also watch the loading text.",
    "expect": "Lapa atveras bez interneta; START_WINDOWS.bat netiek pieminēts.",
-   "expectEn": "The page opens offline; START_WINDOWS.bat is not mentioned."
+   "expectEn": "The page opens offline; START_WINDOWS.bat is not mentioned.",
+   "plan": {
+    "w": 1
+   }
   },
   {
    "id": "AP-169",
@@ -18137,7 +19177,12 @@
    "todo": "Konta lapā atver „Piekļuves statuss” un noteikumus.",
    "todoEn": "On the account page open Access status and the terms.",
    "expect": "Visur rakstīts par diviem izmēģinājumiem.",
-   "expectEn": "Two trials are mentioned everywhere."
+   "expectEn": "Two trials are mentioned everywhere.",
+   "plan": {
+    "w": 1,
+    "with": "AP-188",
+    "after": "0.92.0"
+   }
   },
   {
    "id": "AP-170",
@@ -18153,7 +19198,12 @@
    "todo": "Pēc Cloudflare Secret pievienošanas pieslēdzies ar Google un atver „Mana licence”.",
    "todoEn": "After adding the Cloudflare secrets sign in with Google and open My licence.",
    "expect": "Redzams licences stāvoklis vai atlikušie divi izmēģinājumi, bez kļūdas.",
-   "expectEn": "The licence state or the two remaining trials are shown, with no error."
+   "expectEn": "The licence state or the two remaining trials are shown, with no error.",
+   "plan": {
+    "w": 1,
+    "with": "AP-165",
+    "after": "0.92.0"
+   }
   },
   {
    "id": "AP-171",
@@ -18166,10 +19216,14 @@
    ],
    "t": "DRYRAY ADMIN un jauns kods",
    "en": "DRYRAY ADMIN and a new code",
-   "todo": "Ar īpašnieka kontu atver „Mana licence” → DRYRAY ADMIN un izsniedz kodu.",
-   "todoEn": "With the owner account open My licence → DRYRAY ADMIN and issue a code.",
+   "todo": "Atver https://dryray-admin-test.cadet-latvia.workers.dev, pieslēdzies ar Cloudflare Access un izsniedz kodu.",
+   "todoEn": "Open https://dryray-admin-test.cadet-latvia.workers.dev, sign in with Cloudflare Access and issue a code.",
    "expect": "Kods parādās vienreiz; sarakstā tikai tā beigas.",
-   "expectEn": "The code is shown once; the list shows only its ending."
+   "expectEn": "The code is shown once; the list shows only its ending.",
+   "plan": {
+    "w": 1,
+    "after": "0.92.0"
+   }
   },
   {
    "id": "AP-172",
@@ -18185,7 +19239,12 @@
    "todo": "Ar otru Google kontu ievadi kodu. Šim kontam DRYRAY ADMIN nedrīkst būt redzams.",
    "todoEn": "Enter the code with a second Google account. That account must not see DRYRAY ADMIN.",
    "expect": "Licence ar pareizu termiņu; ADMIN nav.",
-   "expectEn": "A licence with the right end date; no ADMIN."
+   "expectEn": "A licence with the right end date; no ADMIN.",
+   "plan": {
+    "w": 1,
+    "with": "AP-171",
+    "after": "0.92.0"
+   }
   },
   {
    "id": "AP-173",
@@ -18201,7 +19260,11 @@
    "todo": "Izsniedz beta licenci, aktivizē, ieslēdz „Tikai beta testētāji”, tad atsauc.",
    "todoEn": "Issue a beta licence, activate it, turn on Beta testers only, then revoke it.",
    "expect": "Testētājs redzams filtrā; pēc atsaukšanas licence neder.",
-   "expectEn": "The tester shows in the filter; after revoking the licence no longer works."
+   "expectEn": "The tester shows in the filter; after revoking the licence no longer works.",
+   "plan": {
+    "w": 1,
+    "after": "0.92.0"
+   }
   },
   {
    "id": "AP-174",
@@ -18220,7 +19283,10 @@
    "todo": "Studio sadaļā „Scenāriji” spied „Jauna trase”. Saliec trīs stacijas, piemēram, precizitāti, ķīlnieku un figūru secību, ieraksti sodu, saglabā un izdrukā mērķus.",
    "todoEn": "In Studio, under Scenarios, press “New course”. Put together three stations, for example precision, hostage and shape order, set the penalty, save and print the targets.",
    "expect": "Katrai stacijai ir savs uzdevums un savs mērķa numurs. Saglabātajā trasē redzamas stacijas un sods par kļūdu.",
-   "expectEn": "Each station has its own task and target number. The saved course shows the stations and the penalty per error."
+   "expectEn": "Each station has its own task and target number. The saved course shows the stations and the penalty per error.",
+   "plan": {
+    "w": 2
+   }
   },
   {
    "id": "AP-175",
@@ -18241,7 +19307,10 @@
    "todo": "Atver trasi sagatavošanā individuāli. Katrai stacijai izvēlies kameru; vismaz vienai „Pievienot telefonu” un telefonu noliec uz statīva. Spied „Sākt”, izšauj visas stacijas un laiku reizē mēri ar hronometru.",
    "todoEn": "Open the course in preparation for individual training. Choose a camera for each station; for at least one use “Add a phone” and put the phone on a tripod. Press “Start”, shoot all stations and time it with a stopwatch.",
    "expect": "Signāls un teksts pasaka, kad iet uz nākamo staciju. Rezultātā katrai stacijai ir pārejas un šaušanas laiks, un kopējais laiks sakrīt ar hronometru.",
-   "expectEn": "A signal and text tell you when to move on. The result shows moving and shooting time per station, and the total matches the stopwatch."
+   "expectEn": "A signal and text tell you when to move on. The result shows moving and shooting time per station, and the total matches the stopwatch.",
+   "plan": {
+    "w": 1
+   }
   },
   {
    "id": "AP-176",
@@ -18261,7 +19330,10 @@
    "todo": "Tajā pašā trasē tīši iešauj citas stacijas mērķī un vienreiz nepareizā figūrā.",
    "todoEn": "In the same course shoot the target of another station on purpose and hit one wrong shape.",
    "expect": "Rezultātā pie stacijas redzamas kļūdas, un par katru pieskaitīts sods (parasti 5 s).",
-   "expectEn": "The result shows the errors at the station and adds the penalty for each (usually 5 s)."
+   "expectEn": "The result shows the errors at the station and adds the penalty for each (usually 5 s).",
+   "plan": {
+    "w": 2
+   }
   },
   {
    "id": "AP-177",
@@ -18281,7 +19353,10 @@
    "todo": "Trases laikā atvieno kameru vai telefonu tajā stacijā, kurā šauj. Atjauno to un spied „Turpināt”.",
    "todoEn": "During the course disconnect the camera or phone of the station you are shooting at. Restore it and press “Resume”.",
    "expect": "Trase apstājas un laiks stāv, līdz spied „Turpināt”. Ja pazūd citas stacijas kamera, trase turpinās.",
-   "expectEn": "The course pauses and the clock stops until you press “Resume”. If the camera of another station is lost, the course goes on."
+   "expectEn": "The course pauses and the clock stops until you press “Resume”. If the camera of another station is lost, the course goes on.",
+   "plan": {
+    "w": 2
+   }
   },
   {
    "id": "AP-178",
@@ -18301,7 +19376,10 @@
    "todo": "Atver trasi sagatavošanā nodarbībai ar diviem dalībniekiem, katram noliec savas lapas un izšauj.",
    "todoEn": "Open the course in preparation for a lesson with two participants, place the sheets of each one and shoot.",
    "expect": "Katra dalībnieka stacijas ir viņa logā. Vietas sakārtotas pēc laika ar sodu, un rezultāts ir vēsturē ar vārdu.",
-   "expectEn": "The stations of each participant are in their window. Places follow the time with penalty, and the result is in the history with the name."
+   "expectEn": "The stations of each participant are in their window. Places follow the time with penalty, and the result is in the history with the name.",
+   "plan": {
+    "w": 2
+   }
   },
   {
    "id": "AP-179",
@@ -18321,7 +19399,11 @@
    "todo": "Studio atver scenāriju nodarbībai un ieslēdz „Izmēģināt bez saglabāšanas”. Izšauj sēriju un atver vēsturi.",
    "todoEn": "In Studio open a scenario for a lesson and turn on “Try without saving”. Shoot a series and open the history.",
    "expect": "Ekrānā redzams, ka tas ir izmēģinājums, un vēsturē sērijas nav.",
-   "expectEn": "The screen says it is a trial, and the series is not in the history."
+   "expectEn": "The screen says it is a trial, and the series is not in the history.",
+   "plan": {
+    "w": 2,
+    "with": "AP-160"
+   }
   },
   {
    "id": "AP-180",
@@ -18341,7 +19423,10 @@
    "todo": "Izvēlies brīvo treniņu, noliec silueta lapu ar zonām un izšauj dažādās zonās.",
    "todoEn": "Choose free training, place the silhouette sheet with zones and shoot different zones.",
    "expect": "Par katru šāvienu ir tās zonas punkti, arī rezultātā. Gredzenu lapai brīvajā treniņā punktu nav, kā līdz šim.",
-   "expectEn": "Each shot gets the points of its zone, also in the result. The ring sheet has no points in free training, as before."
+   "expectEn": "Each shot gets the points of its zone, also in the result. The ring sheet has no points in free training, as before.",
+   "plan": {
+    "w": 2
+   }
   },
   {
    "id": "AP-181",
@@ -18362,7 +19447,10 @@
    "todo": "Izdrukā Studio dažas lapas ar numuriem starp 13 un 48, loga iestatījumos izvēlies tās un izšauj ar īstu kameru.",
    "todoEn": "In Studio print a few sheets with numbers between 13 and 48, choose them in the window settings and shoot with a real camera.",
    "expect": "Kamera atrod pareizo numuru, un trāpījumi ir pareizajā vietā. Ar īstu kameru tas vēl nav pārbaudīts.",
-   "expectEn": "The camera finds the right number, and hits are in the right place. This has not been checked with a real camera yet."
+   "expectEn": "The camera finds the right number, and hits are in the right place. This has not been checked with a real camera yet.",
+   "plan": {
+    "w": 2
+   }
   },
   {
    "id": "AP-182",
@@ -18379,7 +19467,12 @@
    "todo": "Testa vidē pieslēdzies ar īpašnieka Google kontu un atver „Mana licence”.",
    "todoEn": "On the test site sign in with the owner Google account and open My licence.",
    "expect": "Licences stāvoklis bez kļūdas; redzama poga „DRYRAY ADMIN”.",
-   "expectEn": "The licence state is shown with no error; the DRYRAY ADMIN button is there."
+   "expectEn": "The licence state is shown with no error; the DRYRAY ADMIN button is there.",
+   "plan": {
+    "w": 1,
+    "with": "AP-165",
+    "after": "0.92.0"
+   }
   },
   {
    "id": "AP-183",
@@ -18395,7 +19488,11 @@
    "todo": "DRYRAY ADMIN izsniedz beta kodu. Ar otru Google kontu to ievadi.",
    "todoEn": "Issue a beta code in DRYRAY ADMIN. Enter it with a second Google account.",
    "expect": "Vispirms redzami programmas nosacījumi; licence rodas tikai pēc „Piekrītu un aktivizēju”.",
-   "expectEn": "The programme terms show first; the licence appears only after agreeing."
+   "expectEn": "The programme terms show first; the licence appears only after agreeing.",
+   "plan": {
+    "w": 1,
+    "after": "0.92.0"
+   }
   },
   {
    "id": "AP-184",
@@ -18411,7 +19508,11 @@
    "todo": "ADMIN → Beta testētāji: „Sākt no parauga”, pirmā anketa pēc 0 reizēm, ieslēdz „Aktīva”, saglabā. Testētāja kontā atver „Mana licence” un mēģini sākt treniņu; tad aizpildi anketu.",
    "todoEn": "ADMIN → Beta testers: start from the sample, first survey after 0 uses, tick Active, save. As the tester open My licence and try to start training; then fill in the survey.",
    "expect": "Jaunu treniņu nevar sākt, kamēr anketa nav nosūtīta; pēc tam var.",
-   "expectEn": "A new training cannot start until the survey is sent; after that it can."
+   "expectEn": "A new training cannot start until the survey is sent; after that it can.",
+   "plan": {
+    "w": 1,
+    "after": "0.92.0"
+   }
   },
   {
    "id": "AP-185",
@@ -18427,7 +19528,11 @@
    "todo": "Iesāc nodarbību, tad ADMIN ieslēdz jaunu obligātu anketu. Pēc nodarbības atslēdz internetu un aizpildi anketu, tad pieslēdz.",
    "todoEn": "Start a lesson, then activate a new required survey in ADMIN. After the lesson go offline, fill it in, then reconnect.",
    "expect": "Nodarbība turpinās; atbilde nonāk ADMIN pēc savienojuma atjaunošanas.",
-   "expectEn": "The lesson goes on; the answer reaches ADMIN after reconnecting."
+   "expectEn": "The lesson goes on; the answer reaches ADMIN after reconnecting.",
+   "plan": {
+    "w": 1,
+    "after": "0.92.0"
+   }
   },
   {
    "id": "AP-186",
@@ -18443,7 +19548,12 @@
    "todo": "ADMIN → Beta testētāji: apskati sarakstu un atbildes, lejupielādē CSV; apturi un atsāc beta licenci.",
    "todoEn": "ADMIN → Beta testers: view the list and answers, download the CSV; pause and resume the beta licence.",
    "expect": "Testētājs, vērtējumi un komentāri redzami; CSV atveras; apturēta licence neder.",
-   "expectEn": "The tester, ratings and comments show; the CSV opens; a paused licence does not work."
+   "expectEn": "The tester, ratings and comments show; the CSV opens; a paused licence does not work.",
+   "plan": {
+    "w": 1,
+    "with": "AP-173",
+    "after": "0.92.0"
+   }
   },
   {
    "id": "AP-187",
@@ -18459,7 +19569,12 @@
    "todo": "Atver testa vidi privātā logā, apskati sākuma ekrānu un pieslēdzies ar īpašnieka Google kontu.",
    "todoEn": "Open the test site in a private window, check the start screen and sign in with the owner Google account.",
    "expect": "Pirms pieslēgšanās redzami 2 izmēģinājumi un Google poga; pēc tam konts, „Īpašnieks: pilna piekļuve” un DRYRAY ADMIN.",
-   "expectEn": "Before sign-in: 2 trials and the Google button; after: account, owner full access and DRYRAY ADMIN."
+   "expectEn": "Before sign-in: 2 trials and the Google button; after: account, owner full access and DRYRAY ADMIN.",
+   "plan": {
+    "w": 1,
+    "with": "AP-165",
+    "after": "0.92.0"
+   }
   },
   {
    "id": "AP-188",
@@ -18476,7 +19591,11 @@
    "todo": "Ar citu Google kontu pabeidz divas sērijas, tad mēģini sākt trešo; atkārto citā ierīcē.",
    "todoEn": "With another Google account finish two series, then try a third; repeat on another device.",
    "expect": "Trešo nevar sākt arī citā ierīcē; rezultāti paliek apskatāmi; iesākta sērija netiek pārtraukta.",
-   "expectEn": "The third cannot start, also on another device; results stay visible; a running series is not interrupted."
+   "expectEn": "The third cannot start, also on another device; results stay visible; a running series is not interrupted.",
+   "plan": {
+    "w": 1,
+    "after": "0.92.0"
+   }
   },
   {
    "id": "AP-189",
@@ -18493,7 +19612,11 @@
    "todo": "ADMIN → Lietotāji: izsniedz licenci testētāja kontam; tad tajā kontā sāc treniņu.",
    "todoEn": "ADMIN → Users: grant a licence to the tester; then start training in that account.",
    "expect": "Licence un termiņš redzami kontā; treniņu var sākt.",
-   "expectEn": "Licence and term shown in the account; training starts."
+   "expectEn": "Licence and term shown in the account; training starts.",
+   "plan": {
+    "w": 1,
+    "after": "0.92.0"
+   }
   },
   {
    "id": "AP-190",
@@ -18510,7 +19633,12 @@
    "todo": "ADMIN → Licences: izveido kodu, aktivizē to citā Google kontā; mēģini to pašu kodu vēlreiz.",
    "todoEn": "ADMIN → Licences: create a code, activate it in another Google account; try the same code again.",
    "expect": "Pirmoreiz licence aktivizējas, otrreiz kodu noraida.",
-   "expectEn": "The first activation works, the second is refused."
+   "expectEn": "The first activation works, the second is refused.",
+   "plan": {
+    "w": 1,
+    "with": "AP-171",
+    "after": "0.92.0"
+   }
   },
   {
    "id": "AP-191",
@@ -18526,7 +19654,12 @@
    "todo": "ADMIN aptur testētāja licenci; testētājs pārlādē lapu, pieslēdzas un mēģina sākt treniņu.",
    "todoEn": "Pause the tester licence in ADMIN; the tester reloads, signs in and tries to start.",
    "expect": "Jaunu treniņu nevar sākt; savi dati paliek apskatāmi; pēc atjaunošanas var.",
-   "expectEn": "No new training; own data stays visible; after resuming it starts."
+   "expectEn": "No new training; own data stays visible; after resuming it starts.",
+   "plan": {
+    "w": 1,
+    "with": "AP-173",
+    "after": "0.92.0"
+   }
   },
   {
    "id": "AP-192",
@@ -18542,7 +19675,11 @@
    "todo": "Pieslēdzies ar licencētu kontu, tad atslēdz internetu, pārlādē lapu un sāc treniņu.",
    "todoEn": "Sign in with a licensed account, go offline, reload and start training.",
    "expect": "Treniņu var sākt bez interneta.",
-   "expectEn": "Training starts offline."
+   "expectEn": "Training starts offline.",
+   "plan": {
+    "w": 1,
+    "after": "0.92.0"
+   }
   },
   {
    "id": "AP-193",
@@ -18555,10 +19692,14 @@
    ],
    "t": "DRYRAY ADMIN telefonā un parastam lietotājam",
    "en": "DRYRAY ADMIN on a phone and for a normal user",
-   "todo": "Īpašnieka kontā telefonā izej četras ADMIN sadaļas; parastā kontā pārbaudi, ka ADMIN nav.",
-   "todoEn": "On a phone go through the four ADMIN sections as owner; check a normal account has no ADMIN.",
+   "todo": "Telefonā atver https://dryray-admin-test.cadet-latvia.workers.dev, pieslēdzies un izej visas ADMIN sadaļas; parastā kontā programmā pārbaudi, ka ADMIN nav.",
+   "todoEn": "On a phone open https://dryray-admin-test.cadet-latvia.workers.dev, sign in and go through all ADMIN sections; check a normal account has no ADMIN in the app.",
    "expect": "Sadaļas lasāmas un nav platākas par ekrānu; parastam lietotājam ADMIN nav pieejams.",
-   "expectEn": "Sections are readable and fit; a normal user has no ADMIN."
+   "expectEn": "Sections are readable and fit; a normal user has no ADMIN.",
+   "plan": {
+    "w": 1,
+    "with": "AP-205"
+   }
   },
   {
    "id": "AP-194",
@@ -18574,7 +19715,11 @@
    "todo": "Pieslēdzies ar īpašnieka Google kontu un atver DRYRAY ADMIN, Lietotāji un Licences.",
    "todoEn": "Sign in as owner and open DRYRAY ADMIN, Users and Licences.",
    "expect": "Veco lietotāju, licenču un kodu nav.",
-   "expectEn": "No old users, licences or codes."
+   "expectEn": "No old users, licences or codes.",
+   "plan": {
+    "w": 3,
+    "old": "Vienreizēja pārbaude pēc migrācijas 0005; kopš tam serverī ir jauni dati"
+   }
   },
   {
    "id": "AP-195",
@@ -18590,7 +19735,11 @@
    "todo": "ADMIN sadaļā Licences izsniedz kodu „Dienas no pirmās aktivizācijas” un licenci ar „Fiksēts periods” nākotnē.",
    "todoEn": "In ADMIN, Licences, issue a code counted from activation and a licence with a fixed period in the future.",
    "expect": "Aktivizētajam kodam termiņš skaitās no aktivizēšanas; nākotnes periods vēl neder un lietotājs redz, ka licence gaida sākumu.",
-   "expectEn": "The code counts from activation; the future period is not valid yet and the user sees it is waiting."
+   "expectEn": "The code counts from activation; the future period is not valid yet and the user sees it is waiting.",
+   "plan": {
+    "w": 1,
+    "after": "0.92.0"
+   }
   },
   {
    "id": "AP-196",
@@ -18606,7 +19755,11 @@
    "todo": "Laukā E-pasts ieraksti vēl nereģistrētu Google adresi un izsniedz licenci; tad pieslēdzies ar to.",
    "todoEn": "Type an unregistered Google address in the Email field, issue, then sign in with it.",
    "expect": "Pēc pieslēgšanās licence ir spēkā bez koda.",
-   "expectEn": "The licence is valid after sign-in without a code."
+   "expectEn": "The licence is valid after sign-in without a code.",
+   "plan": {
+    "w": 1,
+    "after": "0.92.0"
+   }
   },
   {
    "id": "AP-197",
@@ -18622,7 +19775,12 @@
    "todo": "ADMIN Licences apakšā nomaini reižu skaitu; lietotāju sarakstā vienam kontam pievieno izmēģinājumus.",
    "todoEn": "Change the number of trials under ADMIN Licences; add trials to one account in Users.",
    "expect": "Jaunam kontam ir jaunais skaits; izvēlētajam kontam atlikums palielinās.",
-   "expectEn": "A new account gets the new number; the chosen account gains trials."
+   "expectEn": "A new account gets the new number; the chosen account gains trials.",
+   "plan": {
+    "w": 1,
+    "with": "AP-188",
+    "after": "0.92.0"
+   }
   },
   {
    "id": "AP-198",
@@ -18638,7 +19796,11 @@
    "todo": "Mēģini atsaukt licenci bez iemesla, tad ar iemeslu.",
    "todoEn": "Try revoking without a reason, then with one.",
    "expect": "Bez iemesla neatsauc; ar iemeslu atsauc un lietotājs redz, ka licence atsaukta.",
-   "expectEn": "No revoke without a reason; with one the user sees it is revoked."
+   "expectEn": "No revoke without a reason; with one the user sees it is revoked.",
+   "plan": {
+    "w": 1,
+    "with": "AP-173"
+   }
   },
   {
    "id": "AP-199",
@@ -18654,7 +19816,12 @@
    "todo": "Izraksties un atver testa vidi datorā un telefonā.",
    "todoEn": "Sign out and open the test site on a computer and a phone.",
    "expect": "Redzi „Sāc ar pieslēgšanos” un augšējo galveni (Konts, Studio, palīdzība, izvēlne); izvēles kartītes parādās tikai pēc pieslēgšanās.",
-   "expectEn": "You see \"Start by signing in\" with the header; the choice cards appear only after sign-in."
+   "expectEn": "You see \"Start by signing in\" with the header; the choice cards appear only after sign-in.",
+   "plan": {
+    "w": 1,
+    "with": "AP-165",
+    "after": "0.92.0"
+   }
   },
   {
    "id": "AP-200",
@@ -18670,7 +19837,12 @@
    "todo": "Iztērē izmēģinājumus ar vienu kontu, tad tajā pašā pārlūkā pieslēdzies ar citu jaunu kontu.",
    "todoEn": "Use up the trials on one account, then sign in with another new account in the same browser.",
    "expect": "Jaunajam kontam izmēģinājumu vairs nav; īpašnieks var piešķirt papildu ADMIN panelī.",
-   "expectEn": "The new account gets no trials; the owner can add some in ADMIN."
+   "expectEn": "The new account gets no trials; the owner can add some in ADMIN.",
+   "plan": {
+    "w": 1,
+    "with": "AP-188",
+    "after": "0.92.0"
+   }
   },
   {
    "id": "AP-201",
@@ -18686,7 +19858,11 @@
    "todo": "Ar licenci izšauj sēriju, tad pieslēdzies ar citu kontu un atver vēsturi.",
    "todoEn": "With a licence shoot a series, then sign in with another account and open history.",
    "expect": "Cita konta rezultāti nav redzami; atgriežoties savā kontā, tie ir.",
-   "expectEn": "The other account does not see them; they return with your account."
+   "expectEn": "The other account does not see them; they return with your account.",
+   "plan": {
+    "w": 1,
+    "after": "0.92.0"
+   }
   },
   {
    "id": "AP-202",
@@ -18702,7 +19878,11 @@
    "todo": "Bez licences izšauj sēriju un atver vēsturi.",
    "todoEn": "Without a licence shoot a series and open history.",
    "expect": "Redzi brīdinājumu, un sērija vēsturē nepaliek.",
-   "expectEn": "A notice is shown and the series is not kept."
+   "expectEn": "A notice is shown and the series is not kept.",
+   "plan": {
+    "w": 1,
+    "after": "0.92.0"
+   }
   },
   {
    "id": "AP-203",
@@ -18718,7 +19898,11 @@
    "todo": "Testa vidē apskati sākuma ekrānu, galveni, treniņu, dalībnieka telefonu un rezultātu logu datorā un telefonā.",
    "todoEn": "In the test site check the start screen, header, training, participant phone and results window.",
    "expect": "Pie logo ir „TESTA VIDE”, augšā centrā vecās zīmes nav; versija ir kājenē.",
-   "expectEn": "\"TEST SITE\" by the logo, no old mark at the top centre; version in the footer."
+   "expectEn": "\"TEST SITE\" by the logo, no old mark at the top centre; version in the footer.",
+   "plan": {
+    "w": 3,
+    "after": "0.92.0"
+   }
   },
   {
    "id": "AP-204",
@@ -18734,7 +19918,11 @@
    "todo": "Privātā logā atver ADMIN adresi, nepieslēdzoties Cloudflare.",
    "todoEn": "Open the ADMIN address in a private window.",
    "expect": "Redzi Cloudflare pieteikšanos (vai paziņojumu, ka nav pieslēgts), nevis paneli.",
-   "expectEn": "You see the Cloudflare login, not the panel."
+   "expectEn": "You see the Cloudflare login, not the panel.",
+   "plan": {
+    "w": 1,
+    "with": "AP-205"
+   }
   },
   {
    "id": "AP-205",
@@ -18750,7 +19938,10 @@
    "todo": "Pieslēdzies ar administratora kontu un autentifikatora kodu.",
    "todoEn": "Sign in with the admin account and authenticator code.",
    "expect": "Atveras ADMIN panelis ar tām pašām sadaļām.",
-   "expectEn": "The ADMIN panel opens."
+   "expectEn": "The ADMIN panel opens.",
+   "plan": {
+    "w": 1
+   }
   },
   {
    "id": "AP-206",
@@ -18766,7 +19957,11 @@
    "todo": "Pēc pirmās ieejas atver programmā ADMIN paneli.",
    "todoEn": "After the first sign-in open the panel in the app.",
    "expect": "Programmā ir tikai saite uz ADMIN adresi.",
-   "expectEn": "The app shows only a link."
+   "expectEn": "The app shows only a link.",
+   "plan": {
+    "w": 1,
+    "with": "AP-205"
+   }
   },
   {
    "id": "AP-207",
@@ -18782,16 +19977,28 @@
    "todo": "Ar parastu kontu pieslēdzies, apskati licenci un sāc treniņu; ar telefonu pievienojies nodarbībai.",
    "todoEn": "Use an ordinary account and join a lesson by phone.",
    "expect": "Viss strādā kā iepriekš.",
-   "expectEn": "Everything works as before."
+   "expectEn": "Everything works as before.",
+   "plan": {
+    "w": 1,
+    "after": "0.92.0"
+   }
   }
  ],
  "branches": [
   {
+   "ref": "claude/project-thread-huyjps",
+   "kind": "waiting",
+   "commit": "1377bec",
+   "date": "2027-01-02",
+   "what": "Gatavības audits pirms 1.0 (W36): tikai dokumenti",
+   "n": "Otrais commit ir audita izmaiņas; Jāņa konts pēc n9j6ui ielikšanas to pārņem ar cherry-pick. Programmas kods nav mainīts"
+  },
+  {
    "ref": "claude/project-thread-n9j6ui",
    "kind": "active",
-   "commit": "43a8f65",
+   "commit": "660f926",
    "what": "Kvalitātes pārbaude pirms 1.0 (W35)",
-   "n": "No r9jpnf 0.91.0; saplūst ar i44km8 bez konfliktiem; testa vidē neliek bez tava „jā”",
+   "n": "L54: Jāņa konts ielej kopā ar 0.92.0; saplūst ar r9jpnf bez konfliktiem (izmēģināts, nav saglabāts)",
    "date": "2027-01-02"
   },
   {
@@ -18879,7 +20086,7 @@
    "ref": "claude/project-thread-v2vjrk",
    "kind": "active",
    "commit": "ecc024b",
-   "date": "2027-01-01",
+   "date": "2027-01-02",
    "what": "DRYRAY CONTROL kods un data.json",
    "n": "vienīgā CONTROL vieta; izvieto atsevišķi no programmas"
   },
@@ -18902,18 +20109,18 @@
   {
    "ref": "main",
    "kind": "active",
-   "commit": "bb6330f",
-   "date": "2026-12-30",
+   "commit": "899f9f1",
+   "date": "2027-01-02",
    "what": "Publiskā programma 0.49.3 un sākumpunkts",
-   "n": "push publicē (izņemot [skip ci]); divi jaunākie commit ir tikai dokumenti"
+   "n": "push publicē (izņemot [skip ci]); pēc 0.49.3 tikai dokumenti un viens logotipa attēls"
   },
   {
    "ref": "claude/project-thread-r9jpnf",
    "kind": "active",
-   "commit": "0b0e2ba",
+   "commit": "e98fb75",
    "date": "2027-01-02",
-   "what": "Vienotā testa versija 0.83.0: jaunākais kods un spēkā esošie dokumenti",
-   "n": "visa gatavā funkcionalitāte vienuviet (konsolidācija 31.12.); pēc 0b0e2ba tikai dokumenti; jaunu darbu sāk no šejienes un atgriež šeit; push pārraksta testa vidi",
+   "what": "Vienotā testa versija: testa vidē 0.91.0 (46ed6c0); zara galā jau 0.92.0 kods, kas nav izvietots",
+   "n": "jaunu darbu sāk no šejienes un atgriež šeit; push bez [skip ci] izvietotu 0.92.0",
    "pr": "34 atvērts (melnraksts)"
   },
   {
@@ -19394,7 +20601,7 @@
   }
  ],
  "integration": {
-  "status": "Visa izvietotā funkcionalitāte ir vienā versijā 0.91.0 (zars r9jpnf, 46ed6c0), un tā ir testa vidē; pārbaudes ar imitāciju. Zaros gaida 0.92.0 (i44km8) un kvalitātes labojumi (n9j6ui)",
+  "status": "Visa izvietotā funkcionalitāte ir vienā versijā 0.91.0 (zars r9jpnf, 46ed6c0), un tā ir testa vidē; pārbaudes ar imitāciju. 0.92.0 kods jau ir r9jpnf galā, bet nav izvietots; kvalitātes labojumi (n9j6ui) gaida ielikšanu kopā ar to (L54)",
   "order": [
    "Izdarīts: dokumentācija, aprobācijas režīms un CONTROL iekļauti testa versijā; pilnās pārbaudes izturētas; izvietots testa vidē",
    "Tagad: tava praktiskā aprobācija testa vidē ar slēdzi «Aprobācija»",
