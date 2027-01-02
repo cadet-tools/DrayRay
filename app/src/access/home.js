@@ -2,6 +2,7 @@
 import { authProvider, currentUser, onAuth, wishSignIn } from '../account/auth.js';
 import { el } from '../dom.js';
 import { h, link } from '../shell/dom.js';
+import { offerPlans } from '../entry/plans.js';
 import { getLang, put, putRaw } from '../i18n.js';
 import { licenceReady, licenceState, onLicence, trialOffer } from './licence.js';
 
@@ -70,7 +71,12 @@ function paintTrials() {
 }
 
 export function initAccessHome() {
-  el('startGoogle').addEventListener('click', () => { wishSignIn(); location.hash = '#/pieteikties'; });
+  el('startGoogle').addEventListener('click', () => { wishSignIn(); offerPlans(); location.hash = '#/pieteikties'; });
+  el('entryMore').addEventListener('click', () => {
+    const about = el('entryAbout');
+    about.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    about.focus({ preventScroll: true });
+  });
   onLicence(paintTrials);
   paintTrials();
   onAuth(paint);

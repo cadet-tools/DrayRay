@@ -10,6 +10,7 @@
   <link rel="preload" as="image" href="./assets/dryray-logo.png">
   <link rel="stylesheet" href="./css/app.css">
   <link rel="stylesheet" href="./css/shell.css">
+  <link rel="stylesheet" href="./css/entry.css">
   <link rel="stylesheet" href="./css/flow.css">
   <link rel="stylesheet" href="./css/studio.css">
   <link rel="stylesheet" href="./css/help.css">
@@ -137,6 +138,7 @@
 <!-- ============ SĀKUMS UN SAGATAVOŠANA ============ -->
 <div id="setup" class="setup hidden">
   <main class="pane-view whoscreen" data-view="who" aria-labelledby="whoTitle">
+    <div class="who-first">
     <img class="who-logo" src="./assets/dryray-logo.png" alt="DRYRAY" width="1600" height="344">
     <h1 id="whoTitle" tabindex="-1" data-i18n="who.title"></h1>
     <!-- Nepieslēgtam: pēc apstiprinātā maketa (docs/dizaina-atsauces/). Redzams, kad body.entry. -->
@@ -165,6 +167,24 @@
       <button type="button" data-lang-set="en" lang="en">EN</button>
     </div>
     <p class="who-code"><a class="btn-link" href="#/kods" data-i18n="who.code"></a></p>
+    <button type="button" class="entry-more who-entry" id="entryMore"><span data-i18n="entry.more"></span><svg class="entry-arrow" viewBox="0 0 48 44" aria-hidden="true"><path d="M8 4l16 14L40 4"/><path d="M8 20l16 14 16-14"/></svg></button>
+    </div>
+    <div class="entry-about who-entry" id="entryAbout" tabindex="-1">
+      <section class="entry-pitch"><h2><span data-i18n="entry.title"></span><em data-i18n="entry.titleRed"></em></h2><p data-i18n="entry.lead"></p></section>
+      <section><h2 data-i18n="entry.steps"></h2><div class="entry-grid">
+        <article class="entry-card"><svg class="ai" viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="14" width="52" height="38" rx="4"/><path d="M22 14l4-6h12l4 6"/><circle cx="32" cy="33" r="11"/><circle class="f" cx="32" cy="33" r="3"/><path class="r scan" d="M12 20h40"/></svg><h3 data-i18n="entry.setup"></h3><p data-i18n="entry.setupText"></p></article>
+        <article class="entry-card"><svg class="ai" viewBox="0 0 64 64" aria-hidden="true"><circle cx="46" cy="32" r="15"/><circle cx="46" cy="32" r="7"/><path class="r beam" d="M2 32h32"/><circle class="f hit" cx="46" cy="32" r="4"/></svg><h3 data-i18n="entry.shoot"></h3><p data-i18n="entry.shootText"></p></article>
+        <article class="entry-card"><svg class="ai" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 8v48h50"/><g class="bars"><rect class="f" x="16" y="38" width="9" height="14"/><rect class="f" x="30" y="28" width="9" height="24"/><rect class="f" x="44" y="16" width="9" height="36"/></g></svg><h3 data-i18n="entry.better"></h3><p data-i18n="entry.betterText"></p></article>
+      </div></section>
+      <section><h2 data-i18n="entry.who"></h2><div class="entry-grid">
+        <article class="entry-card red"><svg class="ai" viewBox="0 0 64 64" aria-hidden="true"><g class="bob"><circle cx="32" cy="18" r="10"/><path d="M12 56c2-16 10-22 20-22s18 6 20 22"/></g><circle class="f hit" cx="32" cy="47" r="4"/></svg><h3 data-i18n="entry.solo"></h3><p data-i18n="entry.soloText"></p></article>
+        <article class="entry-card red"><svg class="ai" viewBox="0 0 64 64" aria-hidden="true"><g class="bob"><circle cx="32" cy="18" r="8"/><path d="M20 48c1-11 6-16 12-16s11 5 12 16"/></g><g class="bob b2"><circle cx="12" cy="26" r="6"/><path d="M3 52c1-9 4-13 9-13 3 0 5 1 7 3"/></g><g class="bob b3"><circle cx="52" cy="26" r="6"/><path d="M61 52c-1-9-4-13-9-13-3 0-5 1-7 3"/></g></svg><h3 data-i18n="entry.group"></h3><p data-i18n="entry.groupText"></p></article>
+      </div></section>
+      <section><h2 data-i18n="entry.safe"></h2><div class="entry-grid">
+        <article class="entry-card"><svg class="ai" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6l22 8v16c0 14-9 23-22 28C19 53 10 44 10 30V14z"/><path class="g draw" d="M21 31l8 8 15-16"/></svg><h3 data-i18n="entry.safety"></h3><p data-i18n="entry.safetyText"></p></article>
+        <article class="entry-card"><svg class="ai" viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="28" width="40" height="28" rx="4"/><path class="bob" d="M21 28v-8a11 11 0 0122 0v8"/><circle class="f hit" cx="32" cy="42" r="5"/></svg><h3 data-i18n="entry.privacy"></h3><p data-i18n="entry.privacyText"></p></article>
+      </div></section>
+    </div>
   </main>
   <main class="pane-view homewrap" data-view="solo">
   <nav class="ring" id="homeSolo" data-i18n-attr="aria-label:home.nav">

@@ -68,6 +68,7 @@ import { initStats } from './access/stats.js';
 import { initSurveys } from './access/survey.js';
 import { admit, initGate, needSignIn, watchEntry } from './access/gate.js';
 import { initAccessHome } from './access/home.js';
+import { setFx } from './entry/fx.js';
 import { GOOGLE_CLIENT_ID } from './account/config.js';
 import { googleProvider } from './account/google.js';
 import { anyIrCamera } from './cameraTypes.js';
@@ -246,6 +247,8 @@ function setAppbar() {
   put(el('whoTitle'), el('whoTitle').dataset.i18n);
   // Bez pieteikšanās nav ne izvēlnes, ne ceļveža, ne Studio.
   document.body.classList.toggle('locked', needSignIn());
+  // Interaktīvais fons ir tikai sākumā, pieteikšanās un abonementu lapā; treniņā un iestatīšanā tā nav.
+  setFx(isWho || (screen === 'info' && ['pieteikties', 'abonementi'].includes(route)));
   const key = isWho ? null : screen === 'info' ? (ACCOUNT_ROUTES.includes(route) ? 'nav.konts' : `nav.${route}`)
     : screen !== 'setup' ? null : TITLES[route];
   if (key) put(el('pageTitle'), key); else putRaw(el('pageTitle'), screen === 'setup' ? 'DRYRAY' : '');
@@ -265,7 +268,7 @@ const role = () => (phone ? 'solo' : saved.role);
 
 // Bez pieteikšanās atveras tikai pieteikšanās, licences iegūšana, privātums, noteikumi un uzaicinājums ar kodu.
 // Adresi nemaina: kad pieteikšanās vai apliecība apstiprinās, atveras prasītā lapa.
-const OPEN_ROUTES = ['', 'kas', 'pieteikties', 'konts', 'licence', 'konts-beta', 'konts-dati', 'konts-privatums', 'piekluve', 'privatums', 'noteikumi'];
+const OPEN_ROUTES = ['', 'kas', 'pieteikties', 'konts', 'licence', 'konts-beta', 'konts-dati', 'konts-privatums', 'piekluve', 'abonementi', 'privatums', 'noteikumi'];
 const locked = (route) => needSignIn() && !(route === 'savienot' ? invited() : OPEN_ROUTES.includes(route));
 
 function viewFor(route) {

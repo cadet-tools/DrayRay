@@ -10,6 +10,8 @@ Lapa ir projekta vadības centrs: paralēlie darbi, rinda uz testa vidi, aprobā
 
 **DRYRAY CONTROL 1.6.1** ([control/README.md](../control/README.md)): izvietots 31.12. plkst. 02:44, aprobācijas glabātuve `cadet-tools/dryray-aprobacija` pieslēgta. Jāņa atzīmes pirms darba nolasa no turienes (`aprobacija/<versija>.json`; `checks` un komentāri bez vērtējuma `notes`) un izvērtēto atzīmē ar `seen`.
 
+**0.94.0 (02.01.2027. naktī, L61):** sākumlapas info bloks, interaktīvais fons ar „šāvienu”, abonementu plānu lapa (cenas XX.XX EUR, apmaksas nav) un Google poga dizainā. Īpašnieks atļāvis testa vidi. Pārbaudīts tikai imitēti. Gaida: aprobācija; sava Google poga bez Google rāmja prasa pāradresācijas adresi Google konsolē. Īpašnieka ierobežojums: vingrinājumu, nodarbību, rezultātu, dalībnieka telefona un atskaņošanas ekrānus tagad būvē Outland konts.
+
 **Stāvoklis 02.01.2027. vakarā.** Testa vidē liek vienoto 0.92.0: Jāņa konta sākuma un „Mans konts” saskarne, Outland kvalitātes labojumi (B-15 līdz B-20) un datu nodalīšana pa kontiem (B-21 līdz B-23). Īpašnieks to atļāvis 02.01.: izvietot tikai pēc sekmīgas pilnas regresijas.
 
 **Divi Claude konti strādā paralēli** (īpašnieka lēmums 01.01.2027.): [kas ko dara, kas jau izdarīts, kopīgie faili un integrācija](nodosana/PARALELA_IZSTRADE.md).

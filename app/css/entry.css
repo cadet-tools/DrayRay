@@ -1,0 +1,100 @@
+/* Sākuma ekrāna info bloks, abonementu kartītes, Google poga un interaktīvais fons (0.94.0). */
+.who-first{display:flex;flex-direction:column;align-items:center;gap:24px;width:100%}
+body.entry .whoscreen{justify-content:flex-start}
+body.entry .who-first{justify-content:center;min-height:calc(100vh - var(--bar-h) - 2 * var(--pad));min-height:calc(100svh - var(--bar-h) - 2 * var(--pad))}
+.entry-more{display:flex;flex-direction:column;align-items:center;gap:4px;--edge:transparent;--fill:transparent;margin-top:auto;font-weight:600;color:var(--muted)}
+.entry-arrow{width:48px;height:44px;fill:none;stroke:var(--brand);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.entry-arrow path{animation:entry-fall 1.4s ease-in-out infinite}
+.entry-arrow path+path{animation-delay:.22s}
+@keyframes entry-fall{0%,100%{opacity:.25;transform:translateY(-3px)}50%{opacity:1;transform:translateY(5px)}}
+
+.entry-about{display:flex;flex-direction:column;gap:56px;width:100%;max-width:1060px;padding:32px 0;scroll-margin-top:var(--bar-h)}
+body:not(.entry) .entry-about{display:none}
+.entry-about:focus{outline:none}
+.entry-about h2{font-size:clamp(21px,2.6vw,28px);margin-bottom:18px}
+.entry-pitch h2{font-size:clamp(28px,5vw,48px)}
+.entry-pitch em{display:block;font-style:normal;color:var(--brand)}
+.entry-pitch p{max-width:640px;margin:0 auto;font-size:17px;color:var(--muted)}
+.entry-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));column-gap:16px}
+/* Ikona, virsraksts un teksts visās rindas kartītēs vienā augstumā. */
+.entry-grid>.entry-card{grid-row:span 3;grid-template-rows:subgrid;row-gap:10px;justify-items:start;text-align:left;margin-bottom:16px}
+.entry-card{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr);align-content:start;min-width:0;padding:22px 20px;overflow-wrap:anywhere;
+  --shape:polygon(14px 0,calc(100% - 14px) 0,100% 14px,100% calc(100% - 14px),calc(100% - 14px) 100%,14px 100%,0 calc(100% - 14px),0 14px)}
+.entry-card::before,.entry-card::after{content:"";position:absolute;inset:0;z-index:-2;background:var(--line-2);clip-path:var(--shape)}
+.entry-card::after{inset:2px;z-index:-1;background:var(--surface)}
+.entry-card.red::before,.entry-card.plan-flag::before,.entry-card.plan-try::before{background:var(--brand)}
+.entry-card :is(h2,h3,p,ul){margin:0}
+.entry-card :is(h2,h3){font:500 18px/1.3 var(--display);letter-spacing:.04em;text-transform:uppercase}
+.entry-grid p{color:var(--muted)}
+
+.ai{width:64px;height:64px;fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.ai .r{stroke:var(--brand)}
+.ai .f{fill:var(--brand);stroke:none}
+.ai .g{stroke:var(--go)}
+.ai .scan{animation:ai-scan 2.4s ease-in-out infinite}
+@keyframes ai-scan{0%,100%{transform:translateY(0)}50%{transform:translateY(24px)}}
+.ai .beam{stroke-dasharray:6 6;animation:ai-beam .6s linear infinite}
+@keyframes ai-beam{to{stroke-dashoffset:-12}}
+.ai .hit{transform-box:fill-box;transform-origin:center;animation:ai-hit 1.6s ease-out infinite}
+@keyframes ai-hit{0%{transform:scale(.3);opacity:0}25%{transform:scale(1.25);opacity:1}60%,100%{transform:scale(1);opacity:1}}
+.ai .bars rect{transform-box:fill-box;transform-origin:bottom;animation:ai-grow 2.6s ease-out infinite}
+.ai .bars rect:nth-child(2){animation-delay:.2s}
+.ai .bars rect:nth-child(3){animation-delay:.4s}
+@keyframes ai-grow{0%{transform:scaleY(.15)}35%,85%{transform:scaleY(1)}100%{transform:scaleY(.15)}}
+.ai .draw{stroke-dasharray:60;animation:ai-draw 2.8s ease-in-out infinite}
+@keyframes ai-draw{0%{stroke-dashoffset:60}40%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:60}}
+.ai .bob{animation:ai-bob 2.4s ease-in-out infinite}
+.ai .b2{animation-delay:.3s}
+.ai .b3{animation-delay:.6s}
+@keyframes ai-bob{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-4px)}}
+
+/* Abonementi. */
+#info[data-route=abonementi] #infoBody>*{align-self:center;width:min(100%,1000px)}
+.plan-tabs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.plan-tabs button{min-width:170px;min-height:46px}
+.plan-tabs button[aria-pressed=true]{--edge:var(--brand);--fill:var(--brand);color:#fff}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));column-gap:18px}
+.plans>.plan{grid-row:span 10;grid-template-rows:subgrid;row-gap:6px;justify-items:center;text-align:center;margin-bottom:18px}
+.plan-mark{min-height:18px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--bad)}
+.plan-ic{width:44px;height:44px;fill:none;stroke:var(--ink);stroke-width:1.6}
+.plan-price{font:600 32px/1.2 var(--display)}
+.plan-price small{display:block;font:400 13px var(--text);color:var(--muted)}
+.plan ul{display:grid;grid-row:span 5;grid-template-rows:subgrid;justify-self:stretch;padding:0;margin-block:8px!important;list-style:none;text-align:left}
+.plan li::before{content:"✓";margin-right:8px;font-weight:700;color:var(--go)}
+.plan button{justify-self:stretch;align-self:end;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;min-height:48px}
+.plan-try{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px}
+.plan-try p{color:var(--muted)}
+.plan-note{text-align:center}
+@media (max-width:600px){.plan-try{grid-template-columns:minmax(0,1fr)}}
+
+/* Google poga: tāda pati kā sākuma ekrānā. Pēc klikšķa Google pogu ieliek tajā pašā sarkanajā rāmī. */
+button.gbtn{--cut:12px;--edge:var(--brand);--w:2px;--fill:#131314;display:flex;align-items:center;justify-content:center;gap:12px;min-height:56px;width:min(100%,340px);font-size:17px;font-weight:600}
+button.gbtn .who-g{width:24px;height:24px}
+.gframe{display:flex;justify-content:center}
+.gframe:not(:empty){padding:12px 16px;border:2px solid var(--brand);color-scheme:light}
+
+/* Interaktīvais fons. */
+#fxHurt,#fxCells{position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;pointer-events:none}
+#fxHurt{opacity:0;transition:opacity .25s;background:radial-gradient(ellipse at center,rgba(150,0,0,.35) 0%,rgba(190,0,0,.6) 55%,rgba(255,20,0,.9) 100%)}
+body.fx{background:transparent;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+body:not(.fx) :is(#fxHurt,#fxCells,#fxSound){display:none}
+.appbar #fxSound{min-width:44px;min-height:44px}
+#fxDown{position:fixed;inset:0;z-index:40;pointer-events:none;display:grid;place-items:center;visibility:hidden;font:600 clamp(40px,9vw,96px)/1 var(--display);letter-spacing:.12em;color:#fff;text-shadow:0 0 30px var(--brand),0 4px 0 #000}
+body.fx #fxDown.on{visibility:visible;animation:fx-down 2.2s ease-out forwards}
+@keyframes fx-down{0%{opacity:0;transform:scale(1.6)}12%,75%{opacity:1;transform:scale(1)}100%{opacity:0}}
+body.fx :is(#setup,#info).shot{animation:fx-shot .28s linear}
+@keyframes fx-shot{15%{transform:translate(-5px,6px)}35%{transform:translate(5px,-4px)}55%{transform:translate(-3px,-2px)}75%{transform:translate(2px,2px)}}
+
+/* Tēmēklis peles kursora vietā; virs pogām sarkans. */
+@media (pointer:fine){
+  body.fx,body.fx *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' fill='none'%3E%3Cg stroke='%23000' stroke-width='4' opacity='.55'%3E%3Ccircle cx='16' cy='16' r='9'/%3E%3Cpath d='M16 1v9M16 22v9M1 16h9M22 16h9'/%3E%3C/g%3E%3Cg stroke='%23fff' stroke-width='2'%3E%3Ccircle cx='16' cy='16' r='9'/%3E%3Cpath d='M16 1v9M16 22v9M1 16h9M22 16h9'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='2.2' fill='%23ff2a20'/%3E%3C/svg%3E") 16 16,crosshair}
+  body.fx :is(a,button:not(:disabled)),body.fx :is(a,button:not(:disabled)) *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' fill='none'%3E%3Cg stroke='%23000' stroke-width='4' opacity='.55'%3E%3Ccircle cx='16' cy='16' r='9'/%3E%3Cpath d='M16 1v9M16 22v9M1 16h9M22 16h9'/%3E%3C/g%3E%3Cg stroke='%23ff2a20' stroke-width='2'%3E%3Ccircle cx='16' cy='16' r='9'/%3E%3Cpath d='M16 1v9M16 22v9M1 16h9M22 16h9'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='2.2' fill='%23ff2a20'/%3E%3C/svg%3E") 16 16,pointer}
+}
+@media (prefers-reduced-motion:reduce){.entry-arrow path,.ai *,body.fx #fxDown.on,body.fx :is(#setup,#info).shot{animation:none!important}}
+
+/* Ritjosla dizaina krāsās; tikai sākuma, pieslēgšanās un abonementu lapā. */
+html:has(body.fx)::-webkit-scrollbar{width:12px}
+html:has(body.fx)::-webkit-scrollbar-track{background:var(--bg);border-left:1px solid var(--line)}
+html:has(body.fx)::-webkit-scrollbar-thumb{background:var(--brand);border:3px solid var(--bg);border-left-width:4px;background-clip:padding-box}
+html:has(body.fx)::-webkit-scrollbar-thumb:hover{background-color:var(--bad)}
+@supports not selector(::-webkit-scrollbar){html:has(body.fx){scrollbar-color:var(--brand) var(--bg);scrollbar-width:thin}}

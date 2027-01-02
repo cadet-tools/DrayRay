@@ -2,6 +2,16 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
+## [0.94.0] – 2027-01-02 (testa vidē)
+
+Pēc īpašnieka apstiprinātā maketa (L61). Pārbaudīts tikai imitēti.
+
+- Sākuma ekrāns nepieslēgtam: pirmajā ekrānā tikai pieslēgšanās, animēta bultiņa uz info bloku par DRYRAY ar animētām ikonām.
+- Sākuma, pieslēgšanās un abonementu lapā: šūnu fons ar sabiezējumu pie kursora, tēmēklis peles kursora vietā, klikšķis brīvā vietā ir „šāviens” ar skaņu; pēc septiņiem pēc kārtas „Enemy down” (skaņu var izslēgt; „mazāk kustību” iestatījumā ekrāns nekustas).
+- Jauna lapa „Abonementu plāni” (individuāliem un organizācijām, cenas XX.XX EUR, pogas „Izstrādē”); pēc pieslēgšanās no sākuma ekrāna to parāda, ja licences nav.
+- Google poga sākuma ekrāna stilā; Google paša poga pēc klikšķa ir tumša, bez konta vārda un e-pasta.
+- Ritjosla dizaina krāsās, skaņas slēdzis augšējā joslā; viss tikai sākuma, pieslēgšanās un abonementu lapā, treniņa un nodarbības ekrāni nav mainīti.
+
 ## [0.93.0] – 2027-01-02 (testa vidē)
 
 - B-26: kur ir licences kontrole (testa vidē), bez pieslēgšanās nav pieejama ne izvēlne, ne ceļvedis, ne kāda sadaļa pēc adreses, ne mērķu drukas, projektora un izstrādātāja lapas. Paliek pieslēgšanās, pievienošanās nodarbībai ar kodu vai QR, „Kā iegūt licenci”, privātuma politika un noteikumi. Tā ir saskarnes slēdzene; datus un tiesības sargā serveris.

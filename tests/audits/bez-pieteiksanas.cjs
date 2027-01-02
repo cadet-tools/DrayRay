@@ -48,6 +48,16 @@ const config = fs.readFileSync(path.join(__dirname, '../../app/src/access/config
       await p.waitForURL((u) => u.pathname.endsWith('/index.html'), { timeout: 10000 }).catch(() => {});
       ok(`${width}: ${page} ar tiešu adresi neatveras`, p.url().endsWith('/index.html'), p.url());
     }
+    // Info bloks ir tikai teksts; interaktīvais fons ir sākuma, pieslēgšanās un abonementu lapā, citur nav.
+    await p.goto(base); await p.waitForSelector('body.entry.fx');
+    ok(`${width}: info blokā nav saišu uz slēgtām lapām`, await p.evaluate(() => !document.querySelector('#entryAbout a, #entryAbout button')));
+    await p.click('#entryMore'); await p.waitForFunction(() => document.querySelector('#entryAbout').getBoundingClientRect().top < innerHeight / 2);
+    await p.evaluate(() => { location.hash = '#/abonementi'; }); await p.waitForSelector('#info[data-route="abonementi"] .plan');
+    ok(`${width}: abonementi bez pieslēgšanās: 3 plāni, pogas izslēgtas`, await p.evaluate(() => document.querySelectorAll('.plan button:disabled').length === 3 && document.body.classList.contains('fx')));
+    await p.click('[data-tab="org"]');
+    ok(`${width}: organizāciju plāni`, await shown('[data-plan="club"]') && await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+    await p.evaluate(() => { location.hash = '#/privatums'; }); await p.waitForSelector('#info[data-route="privatums"]', { state: 'visible' });
+    ok(`${width}: privātuma lapā fona nav`, !(await shown('#fxCells, #fxSound')));
     ok(`${width}: bez lapas kļūdām`, !errs.length, errs);
     await c.close();
   }

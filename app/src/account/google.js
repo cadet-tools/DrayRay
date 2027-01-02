@@ -45,7 +45,7 @@ export function googleProvider(clientId, { onChange, onError }) {
           try { user = readIdToken(credential, clientId); idToken = credential; onChange(); } catch (error) { onError(error); }
         }
       });
-      window.google.accounts.id.renderButton(box, { type: 'standard', size: 'large', theme: 'outline' });
+      window.google.accounts.id.renderButton(box, { type: 'standard', size: 'medium', theme: 'filled_black', locale: document.documentElement.lang || 'lv' });
     },
     // Īslaicīgs piekļuves marķieris tikai programmas mapei Drive. Jāizsauc no klikšķa.
     async driveToken(email = '') {

@@ -1,5 +1,6 @@
 // Konta saskarne: Google pieteikšanās, profils, privātuma iestatījumi un piekļuves statuss.
 // Paroļu un reģistrācijas formu nav: programma paroles nesaņem.
+import { plansView } from '../entry/plans.js';
 import { holdSignedIn, ownerKey, useOwner } from '../data/accounts.js';
 import { authChanged, authProvider, currentUser, takeSignInWish } from './auth.js';
 import { h, link, blocks } from '../shell/dom.js';
@@ -85,6 +86,9 @@ function localData() {
     t('h2', 'acc.localData'), t('p', syncEnabled() ? 'acc.localDataSync' : 'acc.localDataHint'), count, h('div', { class: 'row' }, save, wipe)];
 }
 
+// Google „G” kopē no sākuma ekrāna kartītes, lai zīme ir viena.
+const googleMark = () => document.querySelector('#startGoogle .who-g').cloneNode(true);
+
 const signInPage = () => [...VIEWS.pieteikties(), h('div', { class: 'row signin-links' }, action('nav.kontsPrivatums', '#/konts-privatums', 'text-link'), action('start.licence', '#/piekluve', 'text-link')),
   // Pēc lapas pārlādes Google neatceras pieteikšanos: ieslēgtu sinhronizāciju atjauno ar vienu klikšķi.
   ...(syncEnabled() ? [h('section', { class: 'account-card signin-card', id: 'cardDrive' }, ...driveSection())] : [])];
@@ -92,12 +96,14 @@ const account = (page) => () => (currentUser() ? page() : signInPage());
 
 export const VIEWS = {
   ...LICENCE_VIEWS,
+  abonementi: plansView,
   pieteikties() {
     if (currentUser()) return [t('p', 'acc.signedInAlready'), action('nav.konts', '#/konts')];
     const provider = authProvider();
     const status = h('p', { class: 'status', role: 'status' });
-    const box = h('div', { id: 'googleButton' });
-    const button = t('button', 'acc.google', { type: 'button', id: 'signIn', class: 'go', disabled: !provider });
+    const box = h('div', { id: 'googleButton', class: 'gframe' });
+    const button = t('button', 'acc.google', { type: 'button', id: 'signIn', class: 'gbtn', disabled: !provider });
+    button.prepend(googleMark());
     button.addEventListener('click', async () => {
       button.disabled = true;
       setStatus(status, null);
@@ -132,6 +138,6 @@ export const VIEWS = {
   piekluve() {
     const badge = h('p', { class: 'access-now', id: 'accessNow' });
     put(badge, currentUser() ? 'acc.statusUser' : 'acc.statusGuest');
-    return [badge, ...blocks(ACCESS[getLang()])];
+    return [badge, h('div', { class: 'row' }, action('nav.abonementi', '#/abonementi')), ...blocks(ACCESS[getLang()])];
   }
 };

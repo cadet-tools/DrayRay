@@ -13,7 +13,7 @@ const NAV = {
   instructor: ['celvedis', '', 'nodarbiba', 'vingrinajumi', 'dalibnieki', 'rezultati', 'aprikojums', 'drosiba', 'apmaciba', 'studio', ...PROGRAM]
 };
 const MENU = ['', 'kas', 'vingrinajumi', 'iestatijumi'];
-const PAGES = ['demo', 'celvedis', 'instrukcija', 'par', 'atbalsts', 'privatums', 'noteikumi', 'pieteikties', 'konts', 'konts-privatums', 'piekluve'];
+const PAGES = ['demo', 'celvedis', 'instrukcija', 'par', 'atbalsts', 'privatums', 'noteikumi', 'pieteikties', 'konts', 'konts-privatums', 'piekluve', 'abonementi'];
 
 async function open(b, route = '', { vp = { width: 1366, height: 768 }, motion, watch } = {}) {
   const c = await L.ctx(b, vp);
