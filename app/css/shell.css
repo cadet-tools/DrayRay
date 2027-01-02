@@ -219,3 +219,8 @@ html.phone #roleLink,html.phone [data-role=instructor]{display:none}
 #usageList .usage th,#usageList .usage td{display:table-cell;padding:6px 8px;text-align:right}
 #usageList .usage th:first-child,#usageList .usage td:first-child{text-align:left;font-weight:400}
 #usageList .usage td::before{content:none}
+#adminBody .check{display:flex;gap:10px;align-items:center;min-height:44px}
+#adminBody .check input{width:20px;height:20px;flex:none;accent-color:var(--go)}
+.beta-stats{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;max-width:520px;margin:0}
+.beta-stats dd{margin:0;text-align:right;font-weight:600}
+#testerNote.hidden{display:none}

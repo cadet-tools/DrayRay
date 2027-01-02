@@ -59,7 +59,7 @@ const normalCode = (code) => String(code || '').toUpperCase().replace(/[^A-Z0-9]
 
 // Spēkā esošā licence: neatsaukta, nebeigusies; vadītāja licence der arī individuāli, tāpēc tā ir pirmā.
 const active = (db, sub, now) => db.prepare(
-  "SELECT role, until FROM licences WHERE sub = ?1 AND revoked = 0 AND (until IS NULL OR until > ?2) ORDER BY role = 'leader' DESC, until IS NULL DESC, until DESC LIMIT 1"
+  "SELECT role, until, billing FROM licences WHERE sub = ?1 AND revoked = 0 AND (until IS NULL OR until > ?2) ORDER BY role = 'leader' DESC, until IS NULL DESC, until DESC LIMIT 1"
 ).bind(sub, now).first();
 
 // Parakstīta apliecība darbam bez interneta: līdz 30 dienām un ne ilgāk par licenci.
@@ -73,12 +73,13 @@ async function certificate(env, sub, licence, now) {
 
 async function account(env, user, now) {
   const db = env.DB;
-  const row = await db.prepare('SELECT blocked FROM users WHERE sub = ?1').bind(user.sub).first();
+  const row = await db.prepare('SELECT blocked, beta FROM users WHERE sub = ?1').bind(user.sub).first();
   const blocked = !!row?.blocked;
   const licence = blocked ? null : await active(db, user.sub, now);
   const used = (await db.prepare('SELECT COUNT(*) AS n FROM trials WHERE sub = ?1').bind(user.sub).first()).n;
   return {
-    licence: licence ? { role: licence.role, until: licence.until } : null,
+    licence: licence ? { role: licence.role, until: licence.until, beta: licence.billing === 'beta' } : null,
+    beta: !!row?.beta,
     trialsLeft: blocked ? 0 : Math.max(0, TRIALS - used),
     blocked,
     owner: isOwner(user, env),
@@ -110,13 +111,17 @@ const ACTIONS = {
     const done = await db.prepare('UPDATE licences SET sub = ?1, used = ?2, until = CASE WHEN days = 0 THEN NULL ELSE ?2 + days * ?3 END WHERE code_hash = ?4 AND sub IS NULL AND revoked = 0')
       .bind(user.sub, now, DAY, await digest(normalCode(body.code))).run();
     if (!done.meta.changes) throw fail('code');
+    // Beta licences kods piešķir arī beta testētāja statusu.
+    await db.prepare("UPDATE users SET beta = 1 WHERE sub = ?1 AND EXISTS (SELECT 1 FROM licences WHERE code_hash = ?2 AND billing = 'beta')").bind(user.sub, await digest(normalCode(body.code))).run();
     return account(env, user, now);
   },
 
   async create({ env, body, now }) {
     const role = body.role === 'personal' ? 'personal' : 'leader';
-    const billing = ['paid', 'free', 'discount'].includes(body.billing) ? body.billing : 'paid';
+    const billing = ['paid', 'free', 'discount', 'beta'].includes(body.billing) ? body.billing : 'paid';
     const int = (v, max) => Math.min(max, Math.max(0, Math.round(Number(v) || 0)));
+    // Beta licence ir bezmaksas un vienmēr ar termiņu.
+    if (billing === 'beta' && !int(body.days, 3660)) throw fail('term');
     const code = newCode();
     await env.DB.prepare('INSERT INTO licences (code_hash, code_hint, role, billing, discount, days, created, note) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8)')
       .bind(await digest(normalCode(code)), code.slice(-4), role, billing, billing === 'discount' ? int(body.discount, 100) : 0, int(body.days, 3660), now, String(body.note || '').slice(0, 200)).run();
@@ -126,19 +131,20 @@ const ACTIONS = {
 
   async list({ env, body }) {
     const { results } = await env.DB.prepare(
-      "SELECT l.id, l.code_hint AS hint, l.role, l.billing, l.discount, l.days, l.created, l.used, l.until, l.paid, l.revoked, l.note, u.email FROM licences l LEFT JOIN users u ON u.sub = l.sub WHERE ?1 = '%%' OR u.email LIKE ?1 ESCAPE '\\' OR l.note LIKE ?1 ESCAPE '\\' OR l.code_hint LIKE ?1 ESCAPE '\\' ORDER BY l.id DESC LIMIT 200"
-    ).bind(like(body.q)).all();
+      "SELECT * FROM (SELECT l.id, l.code_hint AS hint, l.role, l.billing, l.discount, l.days, l.created, l.used, l.until, l.paid, l.revoked, l.note, u.email FROM licences l LEFT JOIN users u ON u.sub = l.sub WHERE ?1 = '%%' OR u.email LIKE ?1 ESCAPE '\\' OR l.note LIKE ?1 ESCAPE '\\' OR l.code_hint LIKE ?1 ESCAPE '\\') WHERE ?2 = 0 OR billing = 'beta' ORDER BY id DESC LIMIT 200"
+    ).bind(like(body.q), body.beta ? 1 : 0).all();
     return { licences: results };
   },
 
   async change({ env, body, now }) {
     const db = env.DB, id = Number(body.id);
-    const row = await db.prepare('SELECT used, until, days FROM licences WHERE id = ?1').bind(id).first();
+    const row = await db.prepare('SELECT used, until, days, billing FROM licences WHERE id = ?1').bind(id).first();
     if (!row) throw fail('request');
     if (body.what === 'paid' || body.what === 'revoke') {
       await db.prepare(`UPDATE licences SET ${body.what === 'paid' ? 'paid' : 'revoked'} = ?1 WHERE id = ?2`).bind(body.value ? 1 : 0, id).run();
     } else if (body.what === 'extend') {
       const days = Math.min(3660, Math.max(0, Math.round(Number(body.value) || 0)));
+      if (row.billing === 'beta' && !days) throw fail('term');
       // Aktivizētai pagarina termiņu (beigušos skaita no šodienas); neaktivizētai maina dienas. 0: bez termiņa.
       if (!row.used) await db.prepare('UPDATE licences SET days = ?1 WHERE id = ?2').bind(days && row.days ? row.days + days : 0, id).run();
       else await db.prepare('UPDATE licences SET until = ?1 WHERE id = ?2').bind(days && row.until !== null ? Math.max(now, row.until) + days * DAY : null, id).run();
@@ -149,8 +155,8 @@ const ACTIONS = {
 
   async users({ env, body }) {
     const { results } = await env.DB.prepare(
-      "SELECT u.sub AS id, u.email, u.created, u.seen, u.blocked, (SELECT COUNT(*) FROM trials t WHERE t.sub = u.sub) AS trials, (SELECT COUNT(*) FROM licences l WHERE l.sub = u.sub AND l.revoked = 0) AS licences FROM users u WHERE u.email LIKE ?1 ESCAPE '\\' ORDER BY u.seen DESC LIMIT 200"
-    ).bind(like(body.q)).all();
+      "SELECT u.sub AS id, u.email, u.created, u.seen, u.blocked, u.beta, (SELECT COUNT(*) FROM trials t WHERE t.sub = u.sub) AS trials, (SELECT COUNT(*) FROM licences l WHERE l.sub = u.sub AND l.revoked = 0) AS licences FROM users u WHERE u.email LIKE ?1 ESCAPE '\\' AND (?2 = 0 OR u.beta = 1) ORDER BY u.seen DESC LIMIT 200"
+    ).bind(like(body.q), body.beta ? 1 : 0).all();
     const total = (await env.DB.prepare('SELECT COUNT(*) AS n FROM users').first()).n;
     return { users: results, total };
   },
@@ -161,13 +167,32 @@ const ACTIONS = {
     return {};
   },
 
+  // Beta testētāja statuss atsevišķi no licences: to noņemot, licenci neatsauc.
+  async beta({ env, body, now }) {
+    await env.DB.prepare('UPDATE users SET beta = ?1 WHERE sub = ?2').bind(body.value ? 1 : 0, String(body.id)).run();
+    await audit(env.DB, now, body.value ? 'beta' : 'unbeta', body.id);
+    return {};
+  },
+
+  async betaStats({ env, now }) {
+    const testers = await env.DB.prepare('SELECT COUNT(*) AS total, COALESCE(SUM(seen > ?1), 0) AS week, COALESCE(SUM(seen > ?2), 0) AS month FROM users WHERE beta = 1').bind(now - 7 * DAY, now - 30 * DAY).first();
+    const licences = await env.DB.prepare(`SELECT
+      COALESCE(SUM(revoked = 0 AND used IS NOT NULL AND until > ?1), 0) AS active,
+      COALESCE(SUM(revoked = 0 AND used IS NOT NULL AND until > ?1 AND until <= ?2), 0) AS ending,
+      COALESCE(SUM(revoked = 0 AND used IS NOT NULL AND until <= ?1), 0) AS expired,
+      COALESCE(SUM(revoked = 1), 0) AS revoked,
+      COALESCE(SUM(revoked = 0 AND used IS NULL), 0) AS unused
+      FROM licences WHERE billing = 'beta'`).bind(now, now + 30 * DAY).first();
+    return { testers, licences };
+  },
+
   async usage({ env, now }) {
     const from = new Date(now - 29 * DAY).toISOString().slice(0, 10);
     const { results } = await env.DB.prepare('SELECT day, feature, version, count FROM usage_daily WHERE day >= ?1 ORDER BY day DESC, feature, version').bind(from).all();
     return { usage: results };
   }
 };
-const OWNER_ONLY = new Set(['create', 'list', 'change', 'users', 'block', 'usage']);
+const OWNER_ONLY = new Set(['create', 'list', 'change', 'users', 'block', 'usage', 'beta', 'betaStats']);
 
 // Skaitītājs bez konta: pieņem tikai zināmas funkcijas un versijas numuru.
 async function stat(env, body, now) {

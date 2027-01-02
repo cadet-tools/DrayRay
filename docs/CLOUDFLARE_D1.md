@@ -29,6 +29,14 @@ Migrācijas: `server/migrations/`. Jaunu izmaiņu pievieno ar nākamo numuru; iz
 
 Kodu rāda tikai vienreiz, izsniedzot; vēlāk redzamas tā pēdējās 4 zīmes.
 
+## Beta testētāji (L43)
+
+Trīs neatkarīgas lietas: **beta statuss** (`users.beta`) ir tikai atzīme; **administratora tiesības** dod tikai `OWNER_EMAIL`; **testa vides piekļuvi** dod tikai frāze. Neviena nedod otru.
+
+- Beta licence ir tās pašas `licences` rinda ar apmaksas veidu `beta`: bezmaksas un vienmēr ar termiņu (noklusējums 90 dienas). Izsniedz ar kodu, pagarina un atsauc kā citas.
+- Aktivizējot beta kodu, lietotājs saņem statusu. Statusu var arī ielikt vai noņemt ar roku; tas licenci neatsauc.
+- ADMIN: filtrs „Tikai beta testētāji” un skaitļi: testētāji, aktīvi 7 un 30 dienās (pēc pēdējās saziņas ar serveri), spēkā esošas, 30 dienās beidzamas, beigušās un atsauktās licences, neaktivizēti kodi. Anonīmos lietojuma skaitītājus ar testētājiem nesaista.
+
 ## Statistika
 
 - Glabā dienas skaitītājus: kura funkcija, cik reižu, kurā versijā. Saraksts ir slēgts (piemēram, individuāla sērija, vadītāja nodarbība, Studio, balss komandas); brīvu tekstu nepieņem.

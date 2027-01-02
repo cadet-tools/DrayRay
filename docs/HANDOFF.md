@@ -44,7 +44,7 @@ Lapa ir projekta vadības centrs: paralēlie darbi, rinda uz testa vidi, aprobā
 
 **01.01.2027.:** J1 (Google un Drive sinhronizācija), J3 (2 izmēģinājumi, ielādes teksts, atvēršana bez interneta) un J2 (vadītāja dati) ar dalībnieku datu šifrēšanu ar atsevišķu paroli (L41) ir testa vidē kā 0.84.0 (pēc Studio 0.83.0). Zars `claude/project-thread-i44km8`. Pārbaudīts tikai ar imitētu Google; ar īstu kontu un īstu ierīci bez interneta nav. [Google klients](GOOGLE_KLIENTS.md); publiskajai videi pirms publicēšanas Google konsolē „Publish app”.
 
-**J4:** uzbūvēts uz [Cloudflare D1](CLOUDFLARE_D1.md) (L40, L42): `server/`, ADMIN panelis, darbplūsmas soļi. Nav izvietots; gaida nākamo testa versiju un īpašnieka secrets.
+**J4:** uzbūvēts uz [Cloudflare D1](CLOUDFLARE_D1.md) (L40, L42): `server/`, ADMIN panelis, darbplūsmas soļi. Ar beta testētājiem (L43). Nav izvietots; testa vidē apstiprināts kā nākamā versija pēc 0.84.0, tad īpašnieka secrets.
 
 **Nākamais:** J4 uz D1, tad J5–J8 ([plāns](nodosana/PARALELA_IZSTRADE.md#3-plāns-pa-soļiem)). Pirms darba izlasi [jau izdarīto](nodosana/PARALELA_IZSTRADE.md#2-jau-izdarīts-neuzdot-un-nebūvēt-vēlreiz).
 

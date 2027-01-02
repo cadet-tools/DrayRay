@@ -12,6 +12,8 @@
 
 **Panelim no īpašnieka 01.01. uzdevuma:** kods ir vienreizējs un piesaistīts kontam; termiņš; maksas, bezmaksas un atlaides licence; pagarināšana un atsaukšana; maksājumu atzīmē ar roku; pārbauda serverī; nodarbības dalībniekiem licenci nevajag.
 
+**Beta testētāji (L43, 02.01.):** atsevišķs statuss un terminēta bezmaksas licence; nodalīts no administratora tiesībām un testa vides piekļuves ([apraksts](../CLOUDFLARE_D1.md#beta-testētāji-l43)). Uzbūvēts zarā, nav izvietots.
+
 **Katram vadītājam sava licence** (L35); organizāciju vietas 1., 4. un 6. punktā ir pēc 1.0 (10-06).
 
 **Vēl jāatbild:** licenču veidi, termiņi un cenas (L1). **Centrālā datubāze ir Cloudflare D1** (L40, 02.01.2027.; atbild Jāņa konts); 1. un 5. punktā minētais Apps Script ar Google tabulu vairs nav spēkā.

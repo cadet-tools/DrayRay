@@ -9,7 +9,7 @@ import { call, licenceReady, refresh } from './licence.js';
 const t = (tag, key, attrs = {}, params) => { const n = h(tag, attrs); put(n, key, params); return n; };
 const action = (key, href) => { const a = link(href, { class: 'btn-link' }); put(a, key); return a; };
 const day = (ms) => new Date(Number(ms)).toLocaleDateString(getLang() === 'lv' ? 'lv-LV' : 'en-GB');
-const KNOWN = ['signIn', 'offline', 'code', 'wait', 'forbidden'];
+const KNOWN = ['signIn', 'offline', 'code', 'wait', 'forbidden', 'term'];
 const fail = (status, error) => setStatus(status, `lic.err.${KNOWN.includes(error.code) ? error.code : 'server'}`, 'bad');
 
 // Lapas, kam vajag serveri un pieteikšanos.
@@ -23,9 +23,12 @@ function mine() {
   const status = h('p', { class: 'status', role: 'status', id: 'licenceStatus' });
   const info = h('p', { class: 'access-now', id: 'licenceInfo' });
   const owner = h('div', { class: 'row' });
+  const tester = t('p', 'lic.tester', { class: 'note hidden', id: 'testerNote' });
   const show = (state) => {
-    if (state.licence) put(info, state.licence.until === null ? `lic.${state.licence.role}` : `lic.${state.licence.role}Until`, { date: state.licence.until === null ? '' : day(state.licence.until) });
+    if (state.licence?.beta) put(info, 'lic.betaUntil', { date: day(state.licence.until) });
+    else if (state.licence) put(info, state.licence.until === null ? `lic.${state.licence.role}` : `lic.${state.licence.role}Until`, { date: state.licence.until === null ? '' : day(state.licence.until) });
     else put(info, 'lic.trials', { n: state.trialsLeft });
+    tester.classList.toggle('hidden', !state.beta);
     owner.replaceChildren(...(state.owner ? [action('nav.panelis', '#/panelis')] : []));
   };
   const input = h('input', { id: 'licenceCode', type: 'text', maxlength: 24, autocomplete: 'off', spellcheck: 'false' });
@@ -39,7 +42,7 @@ function mine() {
     try { show(await refresh('redeem', { code: input.value })); input.value = ''; setStatus(status, 'lic.redeemed', 'ok'); } catch (error) { fail(status, error); }
   });
   refresh().then(show, (error) => fail(status, error));
-  return [info, form, status, owner, t('p', 'lic.order', { class: 'note' }, { email: EMAIL })];
+  return [info, tester, form, status, owner, t('p', 'lic.order', { class: 'note' }, { email: EMAIL })];
 }
 
 function panel() {
@@ -49,7 +52,7 @@ function panel() {
   const select = (id, keys) => h('select', { id }, ...keys.map(([value, key]) => t('option', key, { value })));
   const number = (id, value, max) => h('input', { id, type: 'number', min: 0, max, value });
   const role = select('newRole', [['leader', 'lic.roleLeader'], ['personal', 'lic.rolePersonal']]);
-  const billing = select('newBilling', [['paid', 'lic.paid'], ['free', 'lic.free'], ['discount', 'lic.discount']]);
+  const billing = select('newBilling', [['paid', 'lic.paid'], ['free', 'lic.free'], ['discount', 'lic.discount'], ['beta', 'lic.beta']]);
   const discount = number('newDiscount', 0, 100), days = number('newDays', 365, 3660);
   const note = h('input', { id: 'newNote', type: 'text', maxlength: 200 });
   const button = (key, run, cls) => { const b = t('button', key, { type: 'button', class: cls }); b.addEventListener('click', run); return b; };
@@ -80,8 +83,10 @@ function panel() {
     t('span', 'adm.seen', {}, { date: day(u.seen) }),
     t('span', 'adm.licences', {}, { n: u.licences }),
     t('span', 'adm.trials', {}, { n: u.trials }),
-    u.blocked ? t('span', 'adm.isBlocked') : null
+    u.blocked ? t('span', 'adm.isBlocked') : null,
+    u.beta ? t('span', 'adm.isBeta') : null
   ], '', [
+    button(u.beta ? 'adm.unbeta' : 'adm.makeBeta', () => change('beta', { id: u.id, value: !u.beta })),
     button(u.blocked ? 'adm.unblock' : 'adm.block', async () => {
       if (u.blocked || await confirmAction({ title: 'dlg.blockTitle', text: 'dlg.blockText', ok: 'adm.block' })) await change('block', { id: u.id, value: !u.blocked });
     }, u.blocked ? null : 'danger')
@@ -90,6 +95,14 @@ function panel() {
 
   const search = h('input', { id: 'adminSearch', type: 'search', maxlength: 100, autocomplete: 'off' });
   search.addEventListener('change', () => { load(); });
+  const onlyBeta = h('input', { id: 'onlyBeta', type: 'checkbox' });
+  onlyBeta.addEventListener('change', () => { load(); });
+  const betaStats = h('dl', { class: 'beta-stats', id: 'betaStats' });
+  // Beta licencei termiņš ir obligāts: piedāvā 90 dienas.
+  billing.addEventListener('change', () => { if (billing.value === 'beta') days.value = 90; });
+  const figures = (s) => [['adm.testers', s.testers.total], ['adm.week', s.testers.week], ['adm.month', s.testers.month], ['adm.active', s.licences.active],
+    ['adm.ending', s.licences.ending], ['adm.expired', s.licences.expired], ['adm.revokedCount', s.licences.revoked], ['adm.unusedCount', s.licences.unused]]
+    .flatMap(([key, n]) => { const value = h('dd'); putRaw(value, String(n)); return [t('dt', key), value]; });
   const total = h('p', { class: 'access-now', id: 'userTotal' });
   const usage = h('div', { id: 'usageList' });
   const users = h('div', { id: 'userList' });
@@ -108,7 +121,9 @@ function panel() {
   };
   async function load() {
     try {
-      const [{ licences }, people, stats] = await Promise.all([call('list', { q: search.value }), call('users', { q: search.value }), call('usage')]);
+      const filter = { q: search.value, beta: onlyBeta.checked };
+      const [{ licences }, people, stats, beta] = await Promise.all([call('list', filter), call('users', filter), call('usage'), call('betaStats')]);
+      betaStats.replaceChildren(...figures(beta));
       body.classList.remove('hidden');
       list.replaceChildren(...(licences.length ? licences.map(licenceRow) : [empty()]));
       users.replaceChildren(...(people.users.length ? people.users.map(userRow) : [empty()]));
@@ -131,6 +146,8 @@ function panel() {
   const body = h('div', { class: 'hidden', id: 'adminBody' },
     t('h2', 'adm.newCode'), form,
     t('h2', 'adm.find'), field('adminSearch', 'adm.search', search),
+    h('label', { class: 'check' }, onlyBeta, t('span', 'adm.onlyBeta')),
+    t('h2', 'adm.betaTitle'), betaStats,
     t('h2', 'adm.codes'), list,
     t('h2', 'adm.users'), total, users,
     t('h2', 'adm.usage'), usage);

@@ -92,6 +92,26 @@ async function logic() {
   const users = await s.as('owner', 'users', { q: 'two' });
   ok('lietotāju reģistrs un meklēšana', users.total === 3 && users.users.length === 1 && users.users[0].email === 'two@example.com', users);
   ok('īpašnieka darbības ir žurnālā', s.db.prepare('SELECT COUNT(*) AS n FROM audit').get().n === 5);
+
+  ok('beta licencei vajag termiņu', (await s.as('owner', 'create', { role: 'leader', billing: 'beta', days: 0 })).error === 'term');
+  const beta = await s.as('owner', 'create', { role: 'leader', billing: 'beta', days: 90 });
+  await s.as('two', 'me');
+  s.db.prepare('DELETE FROM attempts').run();
+  const got = await s.as('two', 'redeem', { code: beta.code });
+  ok('beta kods dod statusu un terminētu bezmaksas licenci, ne admin tiesības', got.beta && got.licence.beta && got.licence.until === s.now() + 90 * 86400000 && !got.owner && (await s.as('two', 'list')).error === 'forbidden', got);
+  const only = (await s.as('owner', 'list', { beta: true })).licences, testers = (await s.as('owner', 'users', { beta: true })).users;
+  ok('filtrē beta licences un testētājus', only.length === 1 && only[0].billing === 'beta' && testers.length === 1 && testers[0].id === '102', [only, testers]);
+  ok('beta licenci nevar padarīt beztermiņa', (await s.as('owner', 'change', { id: only[0].id, what: 'extend', value: 0 })).error === 'term');
+  await s.as('owner', 'change', { id: only[0].id, what: 'extend', value: 30 });
+  ok('beta licenci pagarina', (await s.as('two', 'me')).licence.until === s.now() + 120 * 86400000);
+  let stats = await s.as('owner', 'betaStats');
+  ok('beta statistika', stats.testers.total === 1 && stats.testers.week === 1 && stats.licences.active === 1 && stats.licences.revoked === 0 && stats.licences.unused === 0, stats);
+  await s.as('owner', 'change', { id: only[0].id, what: 'revoke', value: true });
+  stats = await s.as('owner', 'betaStats');
+  const left = await s.as('two', 'me');
+  ok('atsaukta beta licence neder, statuss paliek atsevišķi', left.licence === null && left.beta && stats.licences.active === 0 && stats.licences.revoked === 1, [left, stats]);
+  await s.as('owner', 'beta', { id: '102', value: false });
+  ok('statusu var noņemt', !(await s.as('two', 'me')).beta && (await s.as('one', 'beta', { id: '101', value: true })).error === 'forbidden');
 }
 
 async function browser() {
@@ -154,6 +174,10 @@ async function browser() {
   await owner.p.waitForSelector('#userList .licence-row');
   ok('panelī redz lietotājus un lietojumu', (await owner.p.textContent('#userList')).includes('one@example.com') && (await owner.p.$$('#usageList tbody tr')).length === 1);
   await shot(owner.p, 'admin-1366.png');
+  await owner.p.check('#onlyBeta');
+  await owner.p.waitForFunction(() => !document.querySelector('#userList .licence-row'));
+  ok('filtrs „Tikai beta testētāji” paslēpj pārējos', !(await owner.p.$('#licenceList .licence-row')));
+  await owner.p.uncheck('#onlyBeta'); await owner.p.waitForSelector('#userList .licence-row');
   await owner.p.setViewportSize({ width: 390, height: 844 });
   ok('telefonā panelis nav platāks par ekrānu', await narrow(owner.p));
   await shot(owner.p, 'admin-390.png');
