@@ -1,14 +1,14 @@
 # DRYRAY progress un plāns
 
-Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2027-01-02T07:53:05Z.
+Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2027-01-02T08:30:50Z.
 
-Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.86.0 (Trases ar stacijām un Studio jauninājumi; gaida tavu pārbaudi). Izvietošanā: nekas.
+Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.87.0 (licences ar īsto testa serveri, DRYRAY ADMIN, beta testētāju anketas; gaida tavu pārbaudi ar īstu Google kontu). Izvietošanā: nekas.
 
 ## Progress pēc prasību skaita
 
-- Uzbūvēts: 125/145 (86%), kods vai darbs ir gatavs
-- Automātiski pārbaudīts: 116/135 (86%), ar imitētu kameru
-- Testa vidē: 103/126 (82%), ir vai ir bijis testa vidē
+- Uzbūvēts: 126/145 (87%), kods vai darbs ir gatavs
+- Automātiski pārbaudīts: 117/135 (87%), ar imitētu kameru
+- Testa vidē: 104/126 (83%), ir vai ir bijis testa vidē
 - Praktiski aprobēts: 9/133 (7%), Jānis, ar īstām ierīcēm
 - Publicēts: 32/132 (24%), programma izvietota publiskajā vidē
 
@@ -63,7 +63,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 
 ## Gaida uz testa vidi
 
-- 0.87.0 · Beta testētāju anketas un ADMIN sadaļa „Beta testētāji” · Gaida pārbaudes · Programmas nosacījumi, anketas ar veidotāju, testētāju saraksts, kopsavilkums, CSV, licences apturēšana un pārveidošana · Claude (Jāņa konts) · zars claude/project-thread-i44km8 · https://github.com/cadet-tools/DrayRay/pull/34 · pārbaudes: Lokāli mērķētās grupas izturētas (imitācija); GitHub palaiž pilno komplektu · kārta 12 · atkarīgs no 0.86.0 · Tavs vārds 02.01.: kartītē „Jā, liec” par beta anketām testa vidē · mainīts 2027-01-02T07:53:05Z
+Pašlaik nekas.
 
 ## Izvietotie no rindas
 
@@ -84,6 +84,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 - 0.84.0 · Google sinhronizācija, dalībnieku datu parole, darbs bez interneta, 2 izmēģinājumi · Pieteikšanās ar Google un sinhronizācija ar tavu Drive; dalībnieku dati šifrēti ar atsevišķu paroli; lapa atveras bez interneta; ielādes teksts labots
 - 0.86.0 · Trases ar stacijām un Studio jauninājumi · Trases (06-03); izmēģināšana bez saglabāšanas nodarbībā; zonu punkti brīvajā treniņā (07-08); kodi 13.–48. (07-07)
 - 0.85.0 · Licences (Cloudflare D1), DRYRAY ADMIN, beta testētāji · API Worker testa videi, aktivizācijas kodi, lietotāju reģistrs, beta statuss un licence, lietojuma statistika
+- 0.87.0 · Beta testētāju anketas un ADMIN sadaļa „Beta testētāji” · Programmas nosacījumi, anketas ar veidotāju, testētāju saraksts, kopsavilkums, CSV, licences apturēšana un pārveidošana
 
 ## Paralēlie darbi
 
@@ -91,7 +92,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 - W33 · Trases ar stacijām · 06-03 pēc Studio pabeigšanas · posms 06 · Claude (Outland konts) · zars claude/project-thread-p5tgyi · https://github.com/cadet-tools/DrayRay/pull/34 · versija 0.86.0 · sākts 2027-01-01T22:32:00Z · pēdējā darbība 2027-01-02T04:11:49Z · Gaida Jāņa aprobāciju · Gaida tavu pārbaudi (AP-174 līdz AP-181); savienojums bez interneta gaida 03-14 · jāturpina no: docs/uzdevumi/06_trases.md zarā r9jpnf
 - W32 · Darba plāns abiem kontiem · Kurš konts ko dara un kādā secībā; atbildes L35–L39 · posms K · Claude (Outland konts) · zars claude/project-thread-r9jpnf · versija – · sākts 2027-01-01 · pēdējā darbība 2027-01-01T19:53:58Z · Uzbūvēts · Gaida tavu apskati · jāturpina no: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-r9jpnf/docs/nodosana/PARALELA_IZSTRADE.md 3. sadaļa
 - W31 · Dokumentācija abiem Claude kontiem · Lai otrs konts var pārņemt un neatkārto izdarīto · posms K · Claude (Outland konts) · zars claude/project-thread-7r5tql · versija – · sākts 2027-01-01 · pēdējā darbība 2027-01-01T19:00:31Z · Uzbūvēts · Gaida tavu apskati · jāturpina no: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-r9jpnf/docs/nodosana/PARALELA_IZSTRADE.md
-- W30 · Licences un īpašnieka panelis · 10. posms · posms 10 · Claude (Jāņa konts) · zars claude/project-thread-i44km8 · versija 0.85.0 · sākts  · pēdējā darbība 2027-01-02T03:26:22Z · Izstrādē · 0.85.0 testa vidē; vajag īpašnieka Secret OWNER_EMAIL un LICENCE_PRIVATE_KEY un publisko atslēgu. Beta anketas uzbūvētas zarā i44km8 (imitēti), testa vidē vajag īpašnieka „jā” · jāturpina no: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-i44km8/docs/BETA_PROGRAMMA.md
+- W30 · Licences un īpašnieka panelis · 10. posms · posms 10 · Claude (Jāņa konts) · zars claude/project-thread-i44km8 · versija 0.87.0 · sākts  · pēdējā darbība 2027-01-02T08:30:50Z · Izstrādē · 0.87.0 testa vidē ar licenču serveri un beta anketām; gaida īpašnieka aprobāciju ar īstu Google kontu (AP-170–173, AP-182–186) · jāturpina no: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-i44km8/docs/BETA_PROGRAMMA.md
 - W29 · Google pieslēgšanās, konti un Drive · 04. posms · posms 04 · Claude (Jāņa konts) · zars claude/project-thread-i44km8 · versija 0.84.0 · sākts 2027-01-01T20:47:14Z · pēdējā darbība 2027-01-02T00:38:31Z · Gaida Jāņa aprobāciju · Testa vidē 0.84.0; gaida tavu pārbaudi ar īstu Google kontu (AP-165–AP-169) · jāturpina no: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-i44km8/docs/HANDOFF.md
 - W28 · DRYRAY Studio pabeigšana · 07. posms un konfigurāciju pārvaldība abos režīmos · posms 07 · Claude (Outland konts) · zars claude/project-thread-u4vne5 · https://github.com/cadet-tools/DrayRay/pull/34 · versija 0.86.0 · sākts 2027-01-01T19:57:00Z · pēdējā darbība 2027-01-02T04:11:49Z · Gaida Jāņa aprobāciju · Gaida tavu pārbaudi (0.83.0 un 0.86.0 soļi) · jāturpina no: docs/uzdevumi/07_studio.md zarā r9jpnf, saraksts „Nav”
 - W20 · 13 posmu plāna turpināšana · Izstrāde paralēli tavai aprobācijai · posms 09 · Claude · zars claude/project-thread-wquo68 · https://github.com/cadet-tools/DrayRay/pull/34 · versija 0.82.0 · sākts 2026-12-31 · pēdējā darbība 2026-12-31T15:02:32Z · Gaida Jāņa aprobāciju · Gaida tavu pārbaudi · jāturpina no: docs/HANDOFF.md zarā r9jpnf
@@ -126,8 +127,21 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 
 - Aprobē testa versiju 0.86.0 testa vidē ar slēdzi „Aprobācija”. Jaunie soļi ir AP-174 līdz AP-181; lapām ar numuriem 13–48 vajag īstu kameru. Gaida arī 0.82.0–0.85.0 soļi
 - Fiziskie testi: notiek; vēl jāpārbauda ar global shutter kameru un IR lāzeru (arī projektors).
-- Kad vari, izveido Google OAuth klientu (04-03); bez tā pieteikšanos un Drive nevar pārbaudīt pa īstam.
-- Licences (0.85.0): Cloudflare → dryray-api-test pievieno Secret OWNER_EMAIL un LICENCE_PRIVATE_KEY un atsūti publisko atslēgu.
+- Aprobē 0.87.0 ar īstu Google kontu: licences un beta anketas (AP-170–173, AP-182–186).
+
+## Aprobācija 0.87.0 (izvietota 2027-01-02T08:30:50Z)
+
+- Iekļauts: Beta testētāju anketas un ADMIN sadaļa „Beta testētāji”; programmā licenču publiskā atslēga. Viss no 0.86.0 paliek
+- Atkārtotās pārbaudes: AP-170 līdz AP-173 (0.85.0) pārbauda šajā versijā
+- Kā pārbaudīt: Vajag īpašnieka Google kontu un vēl vienu Google kontu testētājam. Ja Google pieteikšanos atsaka, Google Cloud konsolē OAuth piekrišanas ekrānā pievieno abus pie „Test users”. Ar īstu Google vēl nav pārbaudīts.
+- Jāņa gala apstiprinājums: nav
+- Aprobācijas tabula: nav
+- Īsta Google pieteikšanās un „Mana licence” · Nav pārbaudīts
+- Beta nosacījumi pirms aktivizēšanas · Nav pārbaudīts
+- Anketas izveide un obligātā anketa · Nav pārbaudīts
+- Iesāktu nodarbību neaptur; anketa bez interneta · Nav pārbaudīts
+- Beta testētāju saraksts, kopsavilkums un CSV · Nav pārbaudīts
+- Prasības: 10-01, 10-03, 10-04
 
 ## Aprobācija 0.86.0 (izvietota 2027-01-02T04:11:49Z)
 
@@ -1024,7 +1038,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 - 10-01 [Gaida Jāņa aprobāciju] Licenču serveris: divi izmēģinājumi kontam, licenču kodi, pārbaude serverī; izmēģinājumu dati saglabājas · Claude (Jāņa konts) · 12-23 · Agrāk trīs izmēģinājumi un organizāciju vietas; tagad divi (L30). Organizāciju vietas ir atsevišķi: 10-06 · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
 - 10-02 [Atlikts] Cenas un licences veids (tavs lēmums) · Claude · 12-23 · Vajag līdz 1.0 (L16, 30.12.); lēmums pagaidām atlikts (L1) · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - 10-03 [Gaida Jāņa aprobāciju] Īpašnieka panelis: licenču kodi, atlaides un bezmaksas licences; licences izsniedz manuāli · Claude (Jāņa konts) · 2027-01-01 · L31, 01.01.; pēc 10-01. Termiņš, pagarināšana, atsaukšana un maksājuma atzīme pēc 01.01. uzdevuma · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
-- 10-04 [Plānots] Licences apliecība darbam bez interneta uz 30 dienām · Claude (Jāņa konts) · 2027-01-01 · L32, 01.01.; kopā ar 10-01 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- 10-04 [Gaida Jāņa aprobāciju] Licences apliecība darbam bez interneta uz 30 dienām · Claude (Jāņa konts) · 2027-01-01 · L32, 01.01.; kopā ar 10-01 · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
 - 10-05 [Gaida Jāņa aprobāciju] Programmas tekstos un noteikumos divi izmēģinājumi, nevis trīs (LV un EN) · Claude (Jāņa konts) · 2027-01-01 · Divi izmēģinājumi kodā un tekstos (zarā i44km8); nav testa vidē · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
 - 10-06 [Atlikts] Organizāciju vietas: viena licence vairākiem vadītājiem · 2027-01-01 · Pēc 1.0: šobrīd katram vadītājam sava licence (L35, 01.01.) · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - 10-07 [Atlikts] Automatizēta licenču pārdošana · 2027-01-01 · Nākamajās versijās (L31, 01.01.) · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
@@ -1427,3 +1441,4 @@ Pašlaik nekas.
 - 12-24: Savienojums starp ierīcēm, telefons kā kamera, vēsture un analīze (0.22.0–0.28.0).
 - 12-23: 0.18.0–0.21.x: platforma, atsevišķs dzinējs, jaunā DRYRAY saskarne, Cloudflare vides, posmu plāns 01–13.
 - 12-22: Projekts pārņemts: audits, versija 0.13.0–0.17.0.
+- 2027-01-02: 0.87.0 testa vidē: beta testētāju anketas, ADMIN sadaļa „Beta testētāji”, licenču serveris ar īpašnieka Secret.

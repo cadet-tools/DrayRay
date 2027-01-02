@@ -1,11 +1,11 @@
 {
- "updated": "2027-01-02T07:53:05Z",
+ "updated": "2027-01-02T08:30:50Z",
  "versions": {
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
   "publicUrl": "https://dryray.cadet-latvia.workers.dev",
-  "test": "0.86.0",
-  "testNote": "Trases ar stacijām un Studio jauninājumi; gaida tavu pārbaudi",
+  "test": "0.87.0",
+  "testNote": "licences ar īsto testa serveri, DRYRAY ADMIN, beta testētāju anketas; gaida tavu pārbaudi ar īstu Google kontu",
   "testUrl": "https://dryray-tests.cadet-latvia.workers.dev",
   "deploying": []
  },
@@ -16,8 +16,7 @@
  "ask": [
   "Aprobē testa versiju 0.86.0 testa vidē ar slēdzi „Aprobācija”. Jaunie soļi ir AP-174 līdz AP-181; lapām ar numuriem 13–48 vajag īstu kameru. Gaida arī 0.82.0–0.85.0 soļi",
   "Fiziskie testi: notiek; vēl jāpārbauda ar global shutter kameru un IR lāzeru (arī projektors).",
-  "Kad vari, izveido Google OAuth klientu (04-03); bez tā pieteikšanos un Drive nevar pārbaudīt pa īstam.",
-  "Licences (0.85.0): Cloudflare → dryray-api-test pievieno Secret OWNER_EMAIL un LICENCE_PRIVATE_KEY un atsūti publisko atslēgu."
+  "Aprobē 0.87.0 ar īstu Google kontu: licences un beta anketas (AP-170–173, AP-182–186)."
  ],
  "next": [
   "Tava praktiskā aprobācija vienotajā testa versijā",
@@ -2925,8 +2924,12 @@
      "id": "10-04",
      "t": "Licences apliecība darbam bez interneta uz 30 dienām",
      "d": "2027-01-01",
-     "st": "planned",
-     "facts": {},
+     "st": "approval",
+     "facts": {
+      "built": true,
+      "auto": true,
+      "test": true
+     },
      "na": [],
      "agent": "Claude (Jāņa konts)",
      "n": "L32, 01.01.; kopā ar 10-01",
@@ -2934,9 +2937,13 @@
       [
        "2027-01-01T19:00:31Z",
        "planned"
+      ],
+      [
+       "2027-01-02T08:30:50Z",
+       "approval"
       ]
      ],
-     "s": "todo"
+     "s": "test"
     },
     {
      "id": "10-05",
@@ -4628,15 +4635,17 @@
   [
    "12-22",
    "Projekts pārņemts: audits, versija 0.13.0–0.17.0."
+  ],
+  [
+   "2027-01-02",
+   "0.87.0 testa vidē: beta testētāju anketas, ADMIN sadaļa „Beta testētāji”, licenču serveris ar īpašnieka Secret."
   ]
  ],
  "decide": [
   "Atlikts: Cenas, licences veids, juridiskā persona un rekvizīti",
   "Vai pamatkursa astoņu nodarbību teksti der?"
  ],
- "queue": [
-  "0.87.0 Beta testētāju anketas un ADMIN sadaļa „Beta testētāji”: gaida pārbaudes"
- ],
+ "queue": [],
  "deploy": [
   {
    "id": "D1",
@@ -4918,12 +4927,13 @@
    "agent": "Claude (Jāņa konts)",
    "branch": "claude/project-thread-i44km8",
    "pr": "https://github.com/cadet-tools/DrayRay/pull/34",
-   "checks": "Lokāli mērķētās grupas izturētas (imitācija); GitHub palaiž pilno komplektu",
+   "checks": "GitHub pilnais komplekts izturēts (imitācija); testa vides un testa API dzīvā pārbaude izturēta ar migrāciju 0002, būve 8aecb49",
    "order": 12,
    "depends": "0.86.0",
    "why": "Tavs vārds 02.01.: kartītē „Jā, liec” par beta anketām testa vidē",
-   "state": "checks",
-   "changed": "2027-01-02T07:53:05Z"
+   "state": "ready",
+   "changed": "2027-01-02T08:30:50Z",
+   "done": true
   }
  ],
  "work": [
@@ -5020,11 +5030,11 @@
    "agent": "Claude (Jāņa konts)",
    "branch": "claude/project-thread-i44km8",
    "pr": "",
-   "ver": "0.85.0",
+   "ver": "0.87.0",
    "started": "",
-   "last": "2027-01-02T03:26:22Z",
+   "last": "2027-01-02T08:30:50Z",
    "status": "doing",
-   "blockers": "0.85.0 testa vidē; vajag īpašnieka Secret OWNER_EMAIL un LICENCE_PRIVATE_KEY un publisko atslēgu. Beta anketas uzbūvētas zarā i44km8 (imitēti), testa vidē vajag īpašnieka „jā”",
+   "blockers": "0.87.0 testa vidē ar licenču serveri un beta anketām; gaida īpašnieka aprobāciju ar īstu Google kontu (AP-170–173, AP-182–186)",
    "resume": "https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-i44km8/docs/BETA_PROGRAMMA.md",
    "items": [
     "10-01",
@@ -6022,6 +6032,64 @@
   }
  ],
  "approvals": [
+  {
+   "id": "A23",
+   "ver": "0.87.0",
+   "deployed": "2027-01-02T08:30:50Z",
+   "items": [
+    "10-01",
+    "10-03",
+    "10-04"
+   ],
+   "fixes": "Beta testētāju anketas un ADMIN sadaļa „Beta testētāji”; programmā licenču publiskā atslēga. Viss no 0.86.0 paliek",
+   "retests": "AP-170 līdz AP-173 (0.85.0) pārbauda šajā versijā",
+   "how": "Vajag īpašnieka Google kontu un vēl vienu Google kontu testētājam. Ja Google pieteikšanos atsaka, Google Cloud konsolē OAuth piekrišanas ekrānā pievieno abus pie „Test users”. Ar īstu Google vēl nav pārbaudīts.",
+   "decision": "",
+   "bugs": [],
+   "links": [
+    [
+     "Testa vide",
+     "https://dryray-tests.cadet-latvia.workers.dev"
+    ],
+    [
+     "Beta programma",
+     "https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-r9jpnf/docs/BETA_PROGRAMMA.md"
+    ]
+   ],
+   "checks": [
+    {
+     "id": "AP-182",
+     "t": "Īsta Google pieteikšanās un „Mana licence”",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-183",
+     "t": "Beta nosacījumi pirms aktivizēšanas",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-184",
+     "t": "Anketas izveide un obligātā anketa",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-185",
+     "t": "Iesāktu nodarbību neaptur; anketa bez interneta",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-186",
+     "t": "Beta testētāju saraksts, kopsavilkums un CSV",
+     "result": "none",
+     "note": ""
+    }
+   ],
+   "table": ""
+  },
   {
    "id": "A22",
    "ver": "0.86.0",
@@ -10934,7 +11002,8 @@
   "2027-01-02T03:26:22Z#5ccecc",
   "2027-01-02T03:26:22Z#307544",
   "2027-01-02T03:26:22Z#dce6b9",
-  "2027-01-02T07:53:05Z#aa217a"
+  "2027-01-02T07:53:05Z#aa217a",
+  "2027-01-02T08:30:50Z#f97908"
  ],
  "notes": [
   {
@@ -17377,6 +17446,87 @@
    "todoEn": "In Studio print a few sheets with numbers between 13 and 48, choose them in the window settings and shoot with a real camera.",
    "expect": "Kamera atrod pareizo numuru, un trāpījumi ir pareizajā vietā. Ar īstu kameru tas vēl nav pārbaudīts.",
    "expectEn": "The camera finds the right number, and hits are in the right place. This has not been checked with a real camera yet."
+  },
+  {
+   "id": "AP-182",
+   "m": "pamats",
+   "at": [
+    "konts"
+   ],
+   "req": [
+    "10-01",
+    "10-04"
+   ],
+   "t": "Īsta Google pieteikšanās un „Mana licence”",
+   "en": "Real Google sign-in and My licence",
+   "todo": "Testa vidē pieslēdzies ar īpašnieka Google kontu un atver „Mana licence”.",
+   "todoEn": "On the test site sign in with the owner Google account and open My licence.",
+   "expect": "Licences stāvoklis bez kļūdas; redzama poga „DRYRAY ADMIN”.",
+   "expectEn": "The licence state is shown with no error; the DRYRAY ADMIN button is there."
+  },
+  {
+   "id": "AP-183",
+   "m": "pamats",
+   "at": [
+    "konts"
+   ],
+   "req": [
+    "10-03"
+   ],
+   "t": "Beta nosacījumi pirms aktivizēšanas",
+   "en": "Beta terms before activation",
+   "todo": "DRYRAY ADMIN izsniedz beta kodu. Ar otru Google kontu to ievadi.",
+   "todoEn": "Issue a beta code in DRYRAY ADMIN. Enter it with a second Google account.",
+   "expect": "Vispirms redzami programmas nosacījumi; licence rodas tikai pēc „Piekrītu un aktivizēju”.",
+   "expectEn": "The programme terms show first; the licence appears only after agreeing."
+  },
+  {
+   "id": "AP-184",
+   "m": "pamats",
+   "at": [
+    "konts"
+   ],
+   "req": [
+    "10-03"
+   ],
+   "t": "Anketas izveide un obligātā anketa",
+   "en": "Survey builder and required survey",
+   "todo": "ADMIN → Beta testētāji: „Sākt no parauga”, pirmā anketa pēc 0 reizēm, ieslēdz „Aktīva”, saglabā. Testētāja kontā atver „Mana licence” un mēģini sākt treniņu; tad aizpildi anketu.",
+   "todoEn": "ADMIN → Beta testers: start from the sample, first survey after 0 uses, tick Active, save. As the tester open My licence and try to start training; then fill in the survey.",
+   "expect": "Jaunu treniņu nevar sākt, kamēr anketa nav nosūtīta; pēc tam var.",
+   "expectEn": "A new training cannot start until the survey is sent; after that it can."
+  },
+  {
+   "id": "AP-185",
+   "m": "pamats",
+   "at": [
+    "konts"
+   ],
+   "req": [
+    "10-03"
+   ],
+   "t": "Iesāktu nodarbību neaptur; anketa bez interneta",
+   "en": "A running lesson is not stopped; survey offline",
+   "todo": "Iesāc nodarbību, tad ADMIN ieslēdz jaunu obligātu anketu. Pēc nodarbības atslēdz internetu un aizpildi anketu, tad pieslēdz.",
+   "todoEn": "Start a lesson, then activate a new required survey in ADMIN. After the lesson go offline, fill it in, then reconnect.",
+   "expect": "Nodarbība turpinās; atbilde nonāk ADMIN pēc savienojuma atjaunošanas.",
+   "expectEn": "The lesson goes on; the answer reaches ADMIN after reconnecting."
+  },
+  {
+   "id": "AP-186",
+   "m": "pamats",
+   "at": [
+    "konts"
+   ],
+   "req": [
+    "10-03"
+   ],
+   "t": "Beta testētāju saraksts, kopsavilkums un CSV",
+   "en": "Beta tester list, summary and CSV",
+   "todo": "ADMIN → Beta testētāji: apskati sarakstu un atbildes, lejupielādē CSV; apturi un atsāc beta licenci.",
+   "todoEn": "ADMIN → Beta testers: view the list and answers, download the CSV; pause and resume the beta licence.",
+   "expect": "Testētājs, vērtējumi un komentāri redzami; CSV atveras; apturēta licence neder.",
+   "expectEn": "The tester, ratings and comments show; the CSV opens; a paused licence does not work."
   }
  ],
  "branches": [
