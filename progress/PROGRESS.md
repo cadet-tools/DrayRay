@@ -1,6 +1,6 @@
 # DRYRAY progress un plāns
 
-Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2027-01-02T11:28:27Z.
+Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2027-01-02T11:38:30Z.
 
 Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.88.0 (konts, licences un DRYRAY ADMIN, licences kontrole ieslēgta; gaida tavu pārbaudi ar īstu Google kontu). Izvietošanā: nekas.
 
@@ -18,7 +18,6 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 
 - L1 · Cenas, licences veids, juridiskā persona un rekvizīti · prioritāte zema · nebloķē · apzināti atlikts · Vajag pirms pārdošanas (10. un 12. posms) · Licenču veidi un termiņi vajadzīgi pirms 10. posma pabeigšanas; cenas un juridiskā persona pirms pārdošanas
 - L24 · Vai pamatkursa astoņu nodarbību teksti der? · prioritāte vidēja · nebloķē · Plāns prasa tekstus atzīmēt kā melnrakstu, līdz tu tos apstiprini · Līdz tam kursā redzama norāde „Melnraksts”; izstrādi neaptur
-- L48 · Vai DRYRAY esošajiem lietotājiem vajag pārejas periodu, kad licences kontroli ieslēgs publiski? · prioritāte vidēja · nebloķē · Standarta S14: DRYRAY pārejas nosacījumi nav apstiprināti. Publiskajā vidē kontrole nav ieslēgta · Publicēšana (12. posms)
 
 ## Lēmumu vēsture
 
@@ -62,11 +61,12 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 - L40 · 2027-01-02 · Kur glabāt centrālos produkta datus (konti, licences)? · atbilde: Cloudflare D1; atbild Jāņa konts
 - L43 · 2027-01-02 · Vai būvēt punktus pa zonām brīvajā treniņā un mērķu kodus 13.–48.? · atbilde: Abus
 - L47 · 2027-01-02 · CADET.LV Accounts & Licensing Standard V1.0 · atbilde: Apstiprināts ar jaunākajiem lēmumiem; docs/CADET-ACCOUNTS-LICENSING-STANDARD.md
+- L48 · 2027-01-02 · Vai DRYRAY esošajiem lietotājiem vajag pārejas periodu, kad licences kontroli ieslēgs publiski? · atbilde: Pārejas perioda nav; testa dati dzēsti, sāk no nulles (Jānis)
 - L49 · 2027-01-02 · CADET.LV Accounts & Licensing Standard V1.1 · atbilde: Saglabāts docs/CADET-ACCOUNTS-LICENSING-STANDARD.md (SHA-256 7ba8a9d96c34b3179a3e9d1949fc0304cbb054a58171eceb5b695a327f0fad26)
 
 ## Gaida uz testa vidi
 
-- 0.89.0 · Viena pilna licence un regulējami izmēģinājumi · Gaida pārbaudes · Viena licence ar trīs termiņa veidiem, piešķiršana pēc e-pasta, izmēģinājumu noteikumi ADMIN panelī (migrācija 0004) · Claude (Jāņa konts) · zars claude/project-thread-i44km8 · https://github.com/cadet-tools/DrayRay/pull/34 · pārbaudes: Saistītās pārbaudes izturētas (imitācija); gaida GitHub pilno komplektu · kārta 13 · atkarīgs no 0.87.0 · Jānis atļāva 02.01. · mainīts 2027-01-02T11:28:27Z
+- 0.89.0 · Viena pilna licence un regulējami izmēģinājumi · Gaida pārbaudes · Viena licence ar trīs termiņa veidiem, piešķiršana pēc e-pasta, izmēģinājumu noteikumi ADMIN panelī (migrācija 0004); testa servera vecie dati dzēsti (migrācija 0005, L48) · Claude (Jāņa konts) · zars claude/project-thread-i44km8 · https://github.com/cadet-tools/DrayRay/pull/34 · pārbaudes: Saistītās pārbaudes izturētas (imitācija); gaida GitHub pilno komplektu · kārta 13 · atkarīgs no 0.87.0 · Jānis atļāva 02.01. · mainīts 2027-01-02T11:38:30Z
 
 ## Izvietotie no rindas
 
@@ -1479,3 +1479,4 @@ Pašlaik nekas.
 - 2027-01-02: Jānis: gaidīt CADET.LV standarta 1.1 redakciju; no standarta atkarīgā izstrāde apturēta.
 - 2027-01-02: 0.88.0 testa vidē (konts, licences, DRYRAY ADMIN); saglabāts CADET.LV standarts V1.1 (L49).
 - 2027-01-02: Uzbūvēta viena pilna licence un trīs termiņa veidi (zarā, nav testa vidē).
+- 2027-01-02: L48: pārejas perioda nav; testa servera dati tiks dzēsti ar 0.89.0.
