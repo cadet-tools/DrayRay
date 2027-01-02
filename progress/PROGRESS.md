@@ -1,14 +1,14 @@
 # DRYRAY progress un plāns
 
-Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2027-01-02T17:34:09Z.
+Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2027-01-02T18:23:08Z.
 
-Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.92.0 (0.92.0 jaunais sākuma ekrāns un „Mans konts”; gaida tavu pārbaudi (AP-208–AP-220)). Izvietošanā: nekas.
+Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.93.0 (0.93.0 jaunais ADMIN un „bez pieslēgšanās viss slēgts”; gaida tavu pārbaudi (AP-221–AP-225)). Izvietošanā: nekas.
 
 ## Progress pēc prasību skaita
 
-- Uzbūvēts: 130/153 (85%), kods vai darbs ir gatavs
-- Automātiski pārbaudīts: 121/143 (85%), ar imitētu kameru
-- Testa vidē: 108/134 (81%), ir vai ir bijis testa vidē
+- Uzbūvēts: 131/153 (86%), kods vai darbs ir gatavs
+- Automātiski pārbaudīts: 122/143 (85%), ar imitētu kameru
+- Testa vidē: 109/134 (81%), ir vai ir bijis testa vidē
 - Praktiski aprobēts: 9/141 (6%), Jānis, ar īstām ierīcēm
 - Publicēts: 32/140 (23%), programma izvietota publiskajā vidē
 
@@ -80,7 +80,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 
 ## Gaida uz testa vidi
 
-- 0.93.0 · Jaunais DRYRAY ADMIN un „bez pieslēgšanās viss slēgts” (B-26) · Notiek izvietošana · Septiņas sadaļas, pārskats ar īstiem datiem, darbību žurnāls, ADMIN sesijas ar anulēšanu (migrācija 0007). Rezerves kopiju vēl nav · Claude (Jāņa konts) · zars claude/project-thread-i44km8 · pārbaudes: Mērķētās pārbaudes ar imitāciju izturētas; GitHub pilnais komplekts notiek (17bc2c9) · kārta 17 · atkarīgs no 0.92.0 · L57, L58; Jāņa „Jā, liec” un „Likt iekšā ar ADMIN” 02.01. · mainīts 2027-01-02T17:34:09Z
+Pašlaik nekas.
 
 ## Izvietotie no rindas
 
@@ -107,6 +107,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 - 0.90.0 · Sākuma ekrāns ar pieslēgšanos, izmēģinājumu aizsardzība, vides žetons · Viss sākas ar pieslēgšanos un augšējo galveni; izmēģinājumus skaita arī pārlūka ierīcei; vēsture piesaistīta kontam un bez licences netiek glabāta; vides žetons pie logotipa
 - 0.91.0 · DRYRAY ADMIN savā adresē aiz Cloudflare Access · Atsevišķs Worker dryray-admin-test; serveris pārbauda Access identitāti un īpašnieka tiesības; parastie lietotāji neskarti
 - 0.92.0 · BOOT, sākuma ekrāns un „Mans konts” pēc apstiprinātajiem maketiem · Divas sākuma kartītes; „Mans konts” ar piecām sadaļām; licences, izmēģinājumu, beta, bezsaistes un Drive stāvokļi; BOOT bez žetona. Vēl nav demonstrācija (S11) un atsevišķa vides beta piekļuve (S12)
+- 0.93.0 · Jaunais DRYRAY ADMIN un „bez pieslēgšanās viss slēgts” (B-26) · Septiņas sadaļas, pārskats ar īstiem datiem, darbību žurnāls, ADMIN sesijas ar anulēšanu (migrācija 0007). Rezerves kopiju vēl nav
 
 ## Paralēlie darbi
 
@@ -153,6 +154,20 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 - Aprobē 0.92.0: 176 soļi pārbaudāmi tagad, no tiem 43 ir 1. prioritāte. Darbība, rezultāts un aprīkojums: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-huyjps/docs/nodosana/APROBACIJAS_PLANS.md#aprobācijas-secība
 - Fiziskie testi: notiek; vēl jāpārbauda ar global shutter kameru un IR lāzeru (arī projektors).
 - Apstiprini vai labo jauno DRYRAY ADMIN maketu (būve tikai pēc apstiprinājuma).
+
+## Aprobācija 0.93.0 (izvietota 2027-01-02T18:08:00Z)
+
+- Iekļauts: Jaunais DRYRAY ADMIN; bez pieslēgšanās viss slēgts (B-26)
+- Atkārtotās pārbaudes: AP-204 līdz AP-207 (ADMIN piekļuve) pārbauda šajā versijā
+- Kā pārbaudīt: Bez pieslēgšanās punktus pārbauda privātā logā. ADMIN vajag Access un autentifikatoru.
+- Jāņa gala apstiprinājums: nav
+- Aprobācijas tabula: nav
+- Bez pieslēgšanās nav izvēlnes, „?” un Studio pogas · Nav pārbaudīts
+- Bez pieslēgšanās tiešās adreses neatver sadaļas un mērķu druku · Nav pārbaudīts
+- Dalībnieks bez konta pievienojas nodarbībai ar kodu vai QR · Nav pārbaudīts
+- Jaunais ADMIN: septiņas sadaļas datorā un telefonā, LV un EN · Nav pārbaudīts
+- ADMIN sesijas, darbību žurnāls un „Iziet” · Nav pārbaudīts
+- Prasības: 10-09, 10-12
 
 ## Aprobācija 0.92.0 (izvietota 2027-01-02T17:12:00Z)
 
@@ -991,12 +1006,11 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 - B-23 · Telefonā vadītāja adreses rāda sākumu, bet lapas nosaukums ir cits · «Telefonā vadītāja adreses rāda sākumu, bet lapas nosaukums ir cits» (Atrasts kvalitātes pārbaudē pēc tava uzdevuma 02.01.; formulējums aģenta, ne tavs) · konstatēta 2027-01-02 0.91.0 · prioritāte nav noteikta · Claude (Jāņa konts) · Gaida Jāņa aprobāciju · labota 0.92.0 · aprobācija: Nav pārbaudīts · https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-n9j6ui/docs/HANDOFF.md
 - B-24 · Lietotājs nevar izdzēst savu kontu un tā datus no licenču servera · «Lietotājs nevar izdzēst savu kontu un tā datus no licenču servera» (Atrasts gatavības auditā pēc tava uzdevuma 02.01.; formulējums aģenta, ne tavs) · konstatēta 2027-01-02 0.91.0 · prioritāte nav noteikta · Claude (Jāņa konts) · Plānots · aprobācija: Nav pārbaudīts · https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-huyjps/docs/HANDOFF.md
 - B-25 · Privātuma politikas sākums saka „neglabā tavus datus savā serverī”, bet licenču serveris glabā kontu · «Privātuma politikas sākums saka „neglabā tavus datus savā serverī”, bet licenču serveris glabā kontu» (Atrasts gatavības auditā pēc tava uzdevuma 02.01.; formulējums aģenta, ne tavs) · konstatēta 2027-01-02 0.91.0 · prioritāte nav noteikta · Claude (Jāņa konts) · Plānots · aprobācija: Nav pārbaudīts · https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-huyjps/docs/HANDOFF.md
-- B-26 · Bez pieslēgšanās var atvērt sadaļas, piemēram, lasīt materiālus Apmācībā · «CAURUMU KA VAR AIZIET KAUTKUR BEZ LOGIN UN PIEMĒRAM LASĪT MATERIĀLUS APMĀCĪBĀ» (Tu, 02.01.2027. 19:26; uzdots Jāņa kontam) · konstatēta 2027-01-02 0.92.0 · prioritāte nav noteikta · Claude (Jāņa konts) · Uzbūvēts · aprobācija: Nav pārbaudīts
+- B-26 · Bez pieslēgšanās var atvērt sadaļas, piemēram, lasīt materiālus Apmācībā · «CAURUMU KA VAR AIZIET KAUTKUR BEZ LOGIN UN PIEMĒRAM LASĪT MATERIĀLUS APMĀCĪBĀ» (Tu, 02.01.2027. 19:26; uzdots Jāņa kontam) · konstatēta 2027-01-02 0.92.0 · prioritāte nav noteikta · Claude (Jāņa konts) · Gaida Jāņa aprobāciju · labota 0.93.0 · aprobācija: Nav pārbaudīts
 
 ## Tagad notiek
 
-- 0.92.0 ir testa vidē un gaida tavu pārbaudi (AP-208–AP-220). Publiskā vide 0.49.3 nav mainīta.
-- Jāņa konts: liek testa vidē 0.93.0 (jaunais ADMIN).
+- 0.93.0 ir testa vidē un gaida tavu pārbaudi (AP-221–AP-225, arī AP-208–AP-220). Publiskā vide 0.49.3 nav mainīta.
 
 ## Nākamais
 
@@ -1169,7 +1183,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 - 10-09 [Gaida Jāņa aprobāciju] Vienots konta ceļš sākuma ekrānā, ieslēgta licences kontrole testa vidē un DRYRAY ADMIN četrās sadaļās · Claude (Jāņa konts) · 2027-01-02 · L46, 02.01. 0.88.0 testa vidē; pārbaudīts tikai imitēti; gaida tavu pārbaudi · Standarts S01, S04, S05, S13, S17, S18 · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
 - 10-10 [Gaida Jāņa aprobāciju] Viena pilna licence; piešķiršana arī pēc e-pasta pirms reģistrācijas; fiksēts, no aktivizācijas skaitīts un beztermiņa termiņš; brīdinājumi 30, 7 un 1 dienu iepriekš; pēctermiņa nav · Claude (Jāņa konts) · 0.89.0 · 2027-01-02 · 0.89.0 testa vidē; pārbaudīts tikai imitēti · Standarts S08, S09, S10, S14 · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
 - 10-11 [Gaida Jāņa aprobāciju] Izmēģinājumu skaits un termiņš regulējams ADMIN, papildu izmēģinājumi lietotājam · Claude (Jāņa konts) · 0.89.0 · 2027-01-02 · 0.89.0 testa vidē; pārbaudīts tikai imitēti · Standarts S11 · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
-- 10-12 [Izstrādē] ADMIN savā adresē ar Cloudflare Access un divpakāpju apstiprinājumu; darbību žurnāls, sesijas · Claude (Jāņa konts) · 0.91.0 · 2027-01-02 · Daļēji: savā adresē testa vidē kopš 0.91.0, Access un īpašnieka pārbaude serverī; CI pārbaude izturēta, tava pirmā ieeja pierakstīta HANDOFF, soļi AP-204 līdz AP-207 nav atzīmēti. Nav: žurnāla skats, sesijas, pieprasījumu limits · Standarts S06, S07 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- 10-12 [Gaida Jāņa aprobāciju] ADMIN savā adresē ar Cloudflare Access un divpakāpju apstiprinājumu; darbību žurnāls, sesijas · Claude (Jāņa konts) · 0.93.0 · 2027-01-02 · Testa vidē 0.93.0: jaunais panelis, darbību žurnāls, sesijas (AP-204–AP-207, AP-224, AP-225). Nav: pieprasījumu limits, īpašnieks pēc pastāvīgā ID, rezerves kopijas · Standarts S06, S07 · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
 - 10-13 [Plānots] D1 ikdienas rezerves kopijas atsevišķi, atjaunošanas pārbaude un statuss ADMIN · Claude (Jāņa konts) · 2027-01-02 · Audits: docs/uzdevumi/10_licences.md (zars i44km8) · Standarts S16 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - 10-14 [Plānots] Demonstrācija bez konta ar izdomātiem datiem · Claude (Jāņa konts) · 2027-01-02 · Audits: docs/uzdevumi/10_licences.md (zars i44km8) · Standarts S11 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - 10-15 [Plānots] Beta testētāji testa vidē pieslēdzas ar Google, ne kopīgo frāzi · Claude (Jāņa konts) · 2027-01-02 · Audits: docs/uzdevumi/10_licences.md (zars i44km8) · Standarts S12 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
@@ -1252,6 +1266,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 
 ## Versiju vēsture
 
+- 0.93.0 · 2027-01-02 · Jaunais DRYRAY ADMIN pēc maketa; bez pieslēgšanās viss slēgts (B-26) · Claude (Jāņa konts) · commit 17bc2c9 · https://github.com/cadet-tools/DrayRay/pull/34 · pārbaudes: Pilnais komplekts GitHub izturēts (imitācija) · Testa vidē · aprobācija: Nav pārbaudīts · nav publicēta
 - 0.92.0 · 2027-01-02 · BOOT, sākuma ekrāns, „Mans konts”; dati nodalīti pa kontiem; kvalitātes labojumi B-15 līdz B-23 · Claude (Jāņa un Outland konts) · commit 38d605a · https://github.com/cadet-tools/DrayRay/pull/34 · pārbaudes: Pilnais komplekts GitHub izturēts (imitācija) · Testa vidē · aprobācija: Nav pārbaudīts · nav publicēta
 - 0.91.0 · 2027-01-02 · DRYRAY ADMIN savā adresē aiz Cloudflare Access · Claude (Jāņa konts) · commit 46ed6c0 · https://github.com/cadet-tools/DrayRay/pull/34 · pārbaudes: Pilnais komplekts GitHub izturēts (imitācija) · Testa vidē · aprobācija: Nav pārbaudīts · nav publicēta
 - 0.90.0 · 2027-01-02 · Pieslēgšanās pirmā, izmēģinājumi arī ierīcei, vēsture pieder kontam, vides žetons · Claude (Jāņa konts) · commit 17112e1 · https://github.com/cadet-tools/DrayRay/pull/34 · pārbaudes: Pilnais komplekts GitHub izturēts (imitācija) · Bija testa vidē; iekļauta 0.91.0 · aprobācija: Nav pārbaudīts · nav publicēta
@@ -1607,3 +1622,4 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 - 2027-01-02: Kvalitātes pārbaude pirms 1.0 pabeigta: dalībnieku dati, ekrāni, dokumentācija. Seši defekti salaboti zarā n9j6ui, trīs nodoti Jāņa kontam; testa vide nav mainīta.
 - 2027-01-02: 0.93.0 uzbūvēta atsevišķā zarā: jaunais DRYRAY ADMIN pēc maketa. Pārbaudīta tikai imitēti, testa vidē nav.
 - 2027-01-02: 0.92.0 ielikta testa vidē (38d605a); pilnās pārbaudes GitHub izturētas ar imitāciju.
+- 2027-01-02: 0.93.0 ielikta testa vidē (17bc2c9): jaunais DRYRAY ADMIN un B-26 labojums; pilnās pārbaudes GitHub izturētas ar imitāciju.

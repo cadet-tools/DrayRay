@@ -1,17 +1,16 @@
 {
- "updated": "2027-01-02T17:34:09Z",
+ "updated": "2027-01-02T18:23:08Z",
  "versions": {
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
   "publicUrl": "https://dryray.cadet-latvia.workers.dev",
-  "test": "0.92.0",
-  "testNote": "0.92.0 jaunais sākuma ekrāns un „Mans konts”; gaida tavu pārbaudi (AP-208–AP-220)",
+  "test": "0.93.0",
+  "testNote": "0.93.0 jaunais ADMIN un „bez pieslēgšanās viss slēgts”; gaida tavu pārbaudi (AP-221–AP-225)",
   "testUrl": "https://dryray-tests.cadet-latvia.workers.dev",
   "deploying": []
  },
  "now": [
-  "0.92.0 ir testa vidē un gaida tavu pārbaudi (AP-208–AP-220). Publiskā vide 0.49.3 nav mainīta.",
-  "Jāņa konts: liek testa vidē 0.93.0 (jaunais ADMIN)."
+  "0.93.0 ir testa vidē un gaida tavu pārbaudi (AP-221–AP-225, arī AP-208–AP-220). Publiskā vide 0.49.3 nav mainīta."
  ],
  "ask": [
   "Aprobē 0.92.0: 176 soļi pārbaudāmi tagad, no tiem 43 ir 1. prioritāte. Darbība, rezultāts un aprīkojums: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-huyjps/docs/nodosana/APROBACIJAS_PLANS.md#aprobācijas-secība",
@@ -3232,11 +3231,15 @@
      "id": "10-12",
      "t": "ADMIN savā adresē ar Cloudflare Access un divpakāpju apstiprinājumu; darbību žurnāls, sesijas",
      "d": "2027-01-02",
-     "st": "doing",
-     "facts": {},
+     "st": "approval",
+     "facts": {
+      "built": true,
+      "auto": true,
+      "test": true
+     },
      "na": [],
      "agent": "Claude (Jāņa konts)",
-     "n": "Daļēji: savā adresē testa vidē kopš 0.91.0, Access un īpašnieka pārbaude serverī; CI pārbaude izturēta, tava pirmā ieeja pierakstīta HANDOFF, soļi AP-204 līdz AP-207 nav atzīmēti. Nav: žurnāla skats, sesijas, pieprasījumu limits · Standarts S06, S07",
+     "n": "Testa vidē 0.93.0: jaunais panelis, darbību žurnāls, sesijas (AP-204–AP-207, AP-224, AP-225). Nav: pieprasījumu limits, īpašnieks pēc pastāvīgā ID, rezerves kopijas · Standarts S06, S07",
      "history": [
       [
        "2027-01-02T10:30:33Z",
@@ -3245,17 +3248,21 @@
       [
        "2027-01-02T16:34:26Z",
        "doing"
+      ],
+      [
+       "2027-01-02T18:23:08Z",
+       "approval"
       ]
      ],
-     "s": "doing",
+     "s": "test",
      "plan": {
       "p": "P0",
       "who": "Jāņa konts",
       "size": "M",
-      "dep": "Adrese un MFA darbojas. Trūkst nelabojama žurnāla skata, sesiju saraksta, pieprasījumu limita; īpašnieku atpazīst pēc e-pasta, ne pastāvīgā ID (S05, S06). Gaida tavu „jā” ADMIN maketam",
+      "dep": "Gaida tavu pārbaudi; trūkst pieprasījumu limita un pastāvīgā ID īpašniekam (S05, S06)",
       "seq": 3
      },
-     "ver": "0.91.0"
+     "ver": "0.93.0"
     },
     {
      "id": "10-13",
@@ -5132,15 +5139,17 @@
   [
    "2027-01-02",
    "0.92.0 ielikta testa vidē (38d605a); pilnās pārbaudes GitHub izturētas ar imitāciju."
+  ],
+  [
+   "2027-01-02",
+   "0.93.0 ielikta testa vidē (17bc2c9): jaunais DRYRAY ADMIN un B-26 labojums; pilnās pārbaudes GitHub izturētas ar imitāciju."
   ]
  ],
  "decide": [
   "Atlikts: Cenas, licences veids, juridiskā persona un rekvizīti",
   "Vai pamatkursa astoņu nodarbību teksti der?"
  ],
- "queue": [
-  "0.93.0 Jaunais DRYRAY ADMIN un „bez pieslēgšanās viss slēgts” (B-26): notiek izvietošana"
- ],
+ "queue": [],
  "deploy": [
   {
    "id": "D1",
@@ -5525,13 +5534,13 @@
    "agent": "Claude (Jāņa konts)",
    "branch": "claude/project-thread-i44km8",
    "pr": "",
-   "checks": "Mērķētās pārbaudes ar imitāciju izturētas; GitHub pilnais komplekts notiek (17bc2c9)",
+   "checks": "GitHub pilnais komplekts izturēts (17bc2c9), migrācija 0007 izpildīta, dzīvās pārbaudes CI izturētas; imitācija",
    "order": 17,
    "depends": "0.92.0",
    "why": "L57, L58; Jāņa „Jā, liec” un „Likt iekšā ar ADMIN” 02.01.",
-   "state": "deploying",
-   "changed": "2027-01-02T17:34:09Z",
-   "done": false,
+   "state": "ready",
+   "changed": "2027-01-02T18:23:08Z",
+   "done": true,
    "plan": {
     "p": "P1",
     "who": "Jāņa konts",
@@ -6886,6 +6895,66 @@
   }
  ],
  "approvals": [
+  {
+   "id": "A29",
+   "ver": "0.93.0",
+   "deployed": "2027-01-02T18:08:00Z",
+   "items": [
+    "10-09",
+    "10-12"
+   ],
+   "fixes": "Jaunais DRYRAY ADMIN; bez pieslēgšanās viss slēgts (B-26)",
+   "retests": "AP-204 līdz AP-207 (ADMIN piekļuve) pārbauda šajā versijā",
+   "how": "Bez pieslēgšanās punktus pārbauda privātā logā. ADMIN vajag Access un autentifikatoru.",
+   "decision": "",
+   "bugs": [],
+   "links": [
+    [
+     "Testa vide",
+     "https://dryray-tests.cadet-latvia.workers.dev"
+    ],
+    [
+     "ADMIN",
+     "https://dryray-admin-test.cadet-latvia.workers.dev"
+    ],
+    [
+     "PR 34",
+     "https://github.com/cadet-tools/DrayRay/pull/34"
+    ]
+   ],
+   "checks": [
+    {
+     "id": "AP-221",
+     "t": "Bez pieslēgšanās nav izvēlnes, „?” un Studio pogas",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-222",
+     "t": "Bez pieslēgšanās tiešās adreses neatver sadaļas un mērķu druku",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-223",
+     "t": "Dalībnieks bez konta pievienojas nodarbībai ar kodu vai QR",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-224",
+     "t": "Jaunais ADMIN: septiņas sadaļas datorā un telefonā, LV un EN",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-225",
+     "t": "ADMIN sesijas, darbību žurnāls un „Iziet”",
+     "result": "none",
+     "note": ""
+    }
+   ]
+  },
   {
    "id": "A28",
    "ver": "0.92.0",
@@ -10831,25 +10900,28 @@
    "foundIn": "0.92.0",
    "prio": "nav noteikta",
    "agent": "Claude (Jāņa konts)",
-   "st": "built",
-   "fixedIn": "",
+   "st": "approval",
+   "fixedIn": "0.93.0",
    "approbation": "Nav pārbaudīts",
    "link": "",
    "history": [
     "02.01.: tu uzdevi Jāņa kontam labot",
     "02.01.: atkārtots dzīvajā 0.92.0 lapā bez pieslēgšanās: no izvēlnes vai pēc adreses atveras Apmācība, Studio, Mērķu bibliotēka, Mans progress un Rezultāti; Vingrinājumi, Treniņš, Dalībnieki, Palīdzība un Iestatījumi rāda pieslēgšanos",
-    "02.01.: labots (17bc2c9), pārbaudīts imitēti; tavs „Likt iekšā ar ADMIN”; iet GitHub pārbaudes uz testa vidi kā 0.93.0"
+    "02.01.: labots (17bc2c9), pārbaudīts imitēti; tavs „Likt iekšā ar ADMIN”; iet GitHub pārbaudes uz testa vidi kā 0.93.0",
+    "02.01.: testa vidē 0.93.0; aprobācijas soļi AP-221 līdz AP-223"
    ],
    "items": [
     "10-09"
    ],
-   "checks": [],
+   "checks": [
+    "AP-221",
+    "AP-222",
+    "AP-223"
+   ],
    "fix": [
     "17bc2c9"
    ],
-   "missing": [
-    "aprobācijas solis"
-   ],
+   "missing": [],
    "plan": {
     "p": "P0",
     "who": "Jāņa konts",
@@ -10952,6 +11024,18 @@
   }
  ],
  "releases": [
+  {
+   "v": "0.93.0",
+   "date": "2027-01-02",
+   "summary": "Jaunais DRYRAY ADMIN pēc maketa; bez pieslēgšanās viss slēgts (B-26)",
+   "agent": "Claude (Jāņa konts)",
+   "commit": "17bc2c9",
+   "pr": "https://github.com/cadet-tools/DrayRay/pull/34",
+   "checks": "Pilnais komplekts GitHub izturēts (imitācija)",
+   "env": "Testa vidē",
+   "approbation": "Nav pārbaudīts",
+   "published": false
+  },
   {
    "v": "0.92.0",
    "date": "2027-01-02",
@@ -12714,7 +12798,8 @@
   "2027-01-02T17:24:08Z#1ad9d3",
   "2027-01-02T17:24:08Z#4c27a4",
   "2027-01-02T17:27:57Z#91b07a",
-  "2027-01-02T17:34:09Z#11ca75"
+  "2027-01-02T17:34:09Z#11ca75",
+  "2027-01-02T18:23:08Z#f7d9df"
  ],
  "notes": [
   {
@@ -20628,6 +20713,106 @@
    "plan": {
     "w": 1,
     "with": "AP-126"
+   }
+  },
+  {
+   "id": "AP-221",
+   "m": "pamats",
+   "at": [
+    "konts"
+   ],
+   "req": [
+    "10-09"
+   ],
+   "t": "Bez pieslēgšanās nav izvēlnes, „?” un Studio pogas",
+   "en": "Signed out there is no menu, guide or Studio",
+   "todo": "Atver testa vidi, nepieslēdzoties, datorā un telefonā.",
+   "todoEn": "Open the test environment without signing in, on a computer and a phone.",
+   "expect": "Redzi tikai pieslēgšanos, pievienošanos ar kodu un „Kā iegūt licenci”.",
+   "expectEn": "Only sign-in, join by code and how to get a licence.",
+   "plan": {
+    "w": 1,
+    "wait": "0.93.0"
+   }
+  },
+  {
+   "id": "AP-222",
+   "m": "pamats",
+   "at": [
+    "konts"
+   ],
+   "req": [
+    "10-09"
+   ],
+   "t": "Bez pieslēgšanās tiešās adreses neatver sadaļas un mērķu druku",
+   "en": "Signed out, direct addresses open nothing",
+   "todo": "Nepieslēdzoties atver adreses ar #/apmaciba, #/studio, #/merki, #/progress, #/rezultati un targets/generator.html.",
+   "todoEn": "Without signing in open #/apmaciba, #/studio, #/merki, #/progress, #/rezultati and targets/generator.html.",
+   "expect": "Visur atveras sākuma ekrāns.",
+   "expectEn": "Each one shows the start screen.",
+   "plan": {
+    "w": 1,
+    "wait": "0.93.0"
+   }
+  },
+  {
+   "id": "AP-223",
+   "m": "pamats",
+   "at": [
+    "konts"
+   ],
+   "req": [
+    "10-09"
+   ],
+   "t": "Dalībnieks bez konta pievienojas nodarbībai ar kodu vai QR",
+   "en": "A participant joins without an account",
+   "todo": "Vadītājs atver nodarbību; otrā telefonā bez pieslēgšanās noskenē QR vai ievada kodu.",
+   "todoEn": "The leader opens a lesson; another phone joins without signing in.",
+   "expect": "Dalībnieks pievienojas un redz savu ekrānu.",
+   "expectEn": "The participant joins.",
+   "plan": {
+    "w": 1,
+    "wait": "0.93.0"
+   }
+  },
+  {
+   "id": "AP-224",
+   "m": "pamats",
+   "at": [
+    "konts"
+   ],
+   "req": [
+    "10-12"
+   ],
+   "t": "Jaunais ADMIN: septiņas sadaļas datorā un telefonā, LV un EN",
+   "en": "New ADMIN: seven sections, LV and EN",
+   "todo": "Pieslēdzies ADMIN adresē un izej visas sadaļas.",
+   "todoEn": "Sign in to ADMIN and open every section.",
+   "expect": "Izskats atbilst maketam; skaitļi atbilst testa datiem.",
+   "expectEn": "Matches the mock-up; numbers match test data.",
+   "plan": {
+    "w": 1,
+    "wait": "0.93.0"
+   }
+  },
+  {
+   "id": "AP-225",
+   "m": "pamats",
+   "at": [
+    "konts"
+   ],
+   "req": [
+    "10-12"
+   ],
+   "t": "ADMIN sesijas, darbību žurnāls un „Iziet”",
+   "en": "ADMIN sessions, action log and sign-out",
+   "todo": "Sadaļā „Sistēma un audits” apskati sesijas un žurnālu, tad spied „Iziet”.",
+   "todoEn": "View sessions and the log, then sign out.",
+   "expect": "Sesija un darbības ir redzamas; pēc iziešanas panelis prasa pieslēgties no jauna.",
+   "expectEn": "The session and actions are listed; after sign-out the panel asks to sign in again.",
+   "plan": {
+    "w": 1,
+    "wait": "0.93.0"
    }
   }
  ],
