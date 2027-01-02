@@ -16,7 +16,9 @@
  "ask": [
   "Aprobē testa versiju 0.86.0 testa vidē ar slēdzi „Aprobācija”. Jaunie soļi ir AP-174 līdz AP-181; lapām ar numuriem 13–48 vajag īstu kameru. Gaida arī 0.82.0–0.85.0 soļi",
   "Fiziskie testi: notiek; vēl jāpārbauda ar global shutter kameru un IR lāzeru (arī projektors).",
-  "Aprobē 0.90.0 ar īstu Google kontu: sākuma ekrāns, izmēģinājumi, vēsture, vides žetons (AP-199–AP-203; arī AP-187–198)."
+  "Aprobē 0.90.0 ar īstu Google kontu: sākuma ekrāns, izmēģinājumi, vēsture, vides žetons (AP-199–AP-203; arī AP-187–198).",
+  "Apstiprini vai labo jauno DRYRAY ADMIN maketu (būve tikai pēc apstiprinājuma).",
+  "Vai likt 0.92.0 (jaunais sākuma ekrāns un „Mans konts”) testa vidē?"
  ],
  "next": [
   "Tava praktiskā aprobācija vienotajā testa versijā",
@@ -4861,6 +4863,10 @@
   [
    "2027-01-02",
    "0.92.0 uzbūvēta zarā (commit 882fa88): BOOT, sākuma ekrāns un „Mans konts” pēc maketiem; 20 konstatēto defektu stāvoklis docs/uzdevumi/10_licences.md. Nav testa vidē."
+  ],
+  [
+   "2027-01-02",
+   "Jānis piesaistīja DRYRAY ADMIN Cloudflare Access un MFA un praktiski pieslēdzās. Uzdevums ADMIN pabeigšanai (drošība, septiņas sadaļas, jauns dizains) pieņemts; makets nosūtīts apstiprināšanai, būve pēc apstiprinājuma."
   ]
  ],
  "decide": [
@@ -4868,7 +4874,7 @@
   "Vai pamatkursa astoņu nodarbību teksti der?"
  ],
  "queue": [
-  "0.92.0 BOOT, sākuma ekrāns un „Mans konts” pēc apstiprinātajiem maketiem: gaida pārbaudes"
+  "0.92.0 BOOT, sākuma ekrāns un „Mans konts” pēc apstiprinātajiem maketiem: gatavs izvietošanai"
  ],
  "deploy": [
   {
@@ -5231,12 +5237,12 @@
    "agent": "Claude (Jāņa konts)",
    "branch": "claude/project-thread-i44km8",
    "pr": "https://github.com/cadet-tools/DrayRay/pull/34",
-   "checks": "Konta, sinhronizācijas, licenču un platformas testi izturēti imitēti; pilnais komplekts vēl iet; testa vidē nav",
+   "checks": "Pilnais komplekts datorā: 196 no 198 grupām uzreiz, 2 (pieteiksanas, mekle kodi) izturētas atkārtojot; imitācija. Testa vidē nav",
    "order": 16,
    "depends": "0.91.0",
    "why": "Jāņa uzdevums 02.01. (L53); testa vidē tikai ar Jāņa atļauju",
-   "state": "checks",
-   "changed": "2027-01-02T15:12:00Z",
+   "state": "ready",
+   "changed": "2027-01-02T15:55:00Z",
    "done": false
   }
  ],
@@ -11615,7 +11621,9 @@
   "2027-01-02T13:02:35Z#b272e4",
   "2027-01-02T13:02:35Z#bad09f",
   "2027-01-02T13:02:35Z#fe853c",
-  "2027-01-02T15:50:00Z#e1eb5c"
+  "2027-01-02T15:50:00Z#e1eb5c",
+  "2027-01-02T15:50:00Z#bf2c02",
+  "2027-01-02T15:50:00Z#bafd32"
  ],
  "notes": [
   {

@@ -67,7 +67,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 
 ## Gaida uz testa vidi
 
-- 0.92.0 · BOOT, sākuma ekrāns un „Mans konts” pēc apstiprinātajiem maketiem · Gaida pārbaudes · Divas sākuma kartītes; „Mans konts” ar piecām sadaļām; licences, izmēģinājumu, beta, bezsaistes un Drive stāvokļi; BOOT bez žetona. Vēl nav demonstrācija (S11) un atsevišķa vides beta piekļuve (S12) · Claude (Jāņa konts) · zars claude/project-thread-i44km8 · https://github.com/cadet-tools/DrayRay/pull/34 · pārbaudes: Konta, sinhronizācijas, licenču un platformas testi izturēti imitēti; pilnais komplekts vēl iet; testa vidē nav · kārta 16 · atkarīgs no 0.91.0 · Jāņa uzdevums 02.01. (L53); testa vidē tikai ar Jāņa atļauju · mainīts 2027-01-02T15:12:00Z
+- 0.92.0 · BOOT, sākuma ekrāns un „Mans konts” pēc apstiprinātajiem maketiem · Gatavs izvietošanai · Divas sākuma kartītes; „Mans konts” ar piecām sadaļām; licences, izmēģinājumu, beta, bezsaistes un Drive stāvokļi; BOOT bez žetona. Vēl nav demonstrācija (S11) un atsevišķa vides beta piekļuve (S12) · Claude (Jāņa konts) · zars claude/project-thread-i44km8 · https://github.com/cadet-tools/DrayRay/pull/34 · pārbaudes: Pilnais komplekts datorā: 196 no 198 grupām uzreiz, 2 (pieteiksanas, mekle kodi) izturētas atkārtojot; imitācija. Testa vidē nav · kārta 16 · atkarīgs no 0.91.0 · Jāņa uzdevums 02.01. (L53); testa vidē tikai ar Jāņa atļauju · mainīts 2027-01-02T15:55:00Z
 
 ## Izvietotie no rindas
 
@@ -137,6 +137,8 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 - Aprobē testa versiju 0.86.0 testa vidē ar slēdzi „Aprobācija”. Jaunie soļi ir AP-174 līdz AP-181; lapām ar numuriem 13–48 vajag īstu kameru. Gaida arī 0.82.0–0.85.0 soļi
 - Fiziskie testi: notiek; vēl jāpārbauda ar global shutter kameru un IR lāzeru (arī projektors).
 - Aprobē 0.90.0 ar īstu Google kontu: sākuma ekrāns, izmēģinājumi, vēsture, vides žetons (AP-199–AP-203; arī AP-187–198).
+- Apstiprini vai labo jauno DRYRAY ADMIN maketu (būve tikai pēc apstiprinājuma).
+- Vai likt 0.92.0 (jaunais sākuma ekrāns un „Mans konts”) testa vidē?
 
 ## Aprobācija 0.91.0 (izvietota 2027-01-02T15:00:00Z)
 
@@ -1533,3 +1535,4 @@ Pašlaik nekas.
 - 2027-01-02: 0.90.0 testa vidē (pārbaudīts ar imitāciju): pieslēgšanās sākumā, izmēģinājumi arī pārlūkam, vēsture kontam, vides žetons; publiskā vide 0.49.3 nemainīta
 - 2027-01-02: 0.91.0 testa vidē: DRYRAY ADMIN savā adresē aiz Cloudflare Access (jāpiesaista politika CADET ADMIN MFA un ACCESS_AUD). Saņemti apstiprinātie sākuma un „Mans konts” maketi; saskarnes darbs (0.92.0) iesākts.
 - 2027-01-02: 0.92.0 uzbūvēta zarā (commit 882fa88): BOOT, sākuma ekrāns un „Mans konts” pēc maketiem; 20 konstatēto defektu stāvoklis docs/uzdevumi/10_licences.md. Nav testa vidē.
+- 2027-01-02: Jānis piesaistīja DRYRAY ADMIN Cloudflare Access un MFA un praktiski pieslēdzās. Uzdevums ADMIN pabeigšanai (drošība, septiņas sadaļas, jauns dizains) pieņemts; makets nosūtīts apstiprināšanai, būve pēc apstiprinājuma.
