@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T17:07:49Z",
+ "updated": "2027-01-02T17:10:16Z",
  "versions": {
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
@@ -365,7 +365,7 @@
       "p": "P1",
       "who": "Outland konts (priekšlikums Jāņa kontam)",
       "size": "M",
-      "dep": "Atkarību nav. Paliek 1.0 (L55)",
+      "dep": "Izstrāde gaida īpašnieka apstiprinājumu maketam: https://claude.ai/artifact/Rgs1z7Afd1tB8qTDMiQcSY. Maketā ir laiks pirms šāviena, trāpījums un kustība pēc tā. Daļa „ceļš līdz šāvienam” skar uztveršanu un paliek atvērta (L56). Kodā un imitācijā redzams (praktiski nav apstiprināts): pēdējam sērijas šāvienam kustību neieraksta",
       "seq": 4
      }
     },
@@ -2873,7 +2873,7 @@
       "p": "P1",
       "who": "Outland konts (priekšlikums Jāņa kontam)",
       "size": "M",
-      "dep": "Dueļi un trases nodarbībā atsevišķi jau ir; jāsaliek vienā nodarbībā",
+      "dep": "Izstrāde gaida īpašnieka apstiprinājumu maketam: https://claude.ai/artifact/Rgs1z7Afd1tB8qTDMiQcSY. Dueļi un trases nodarbībā atsevišķi jau ir; jāsaliek vienā nodarbībā. Kodā un imitācijā redzams (praktiski nav apstiprināts): rezultātu ekrāns saskaita kopā dažādu uzdevumu punktus",
       "seq": 4
      }
     },
@@ -4680,6 +4680,10 @@
  "log": [
   [
    "2027-01-02",
+   "Maketi „šobrīd” un „pēc tam” punktiem 09-02 un 02-05 iesniegti īpašniekam; izstrāde gaida apstiprinājumu"
+  ],
+  [
+   "2027-01-02",
    "Septiņiem uztveršanas ierakstiem (K1, K2, K3, K5, K6, K17, K19) pierakstīta izcelsme un stāvoklis 0.91.0. Visi atrasti kodā vai imitācijā, neviens ar īstu aprīkojumu; uztveršana nav mainīta."
   ],
   [
@@ -5538,9 +5542,9 @@
    "pr": "",
    "ver": "–",
    "started": "2027-01-02T16:51:31Z",
-   "last": "2027-01-02T16:54:44Z",
+   "last": "2027-01-02T17:10:16Z",
    "status": "doing",
-   "blockers": "Jāņa kontam: vai piekrīti nodot Outland 09-02 un 02-05? Atbildi ieraksti šeit. Uztveršanu nelabo neviens konts (L56). Liekot 0.92.0, lūdzu, pievieno A ierakstu un soļus B-15 līdz B-23",
+   "blockers": "09-02 un 02-05: īpašnieks izlemj pēc maketa (https://claude.ai/artifact/Rgs1z7Afd1tB8qTDMiQcSY), līdz tam neizstrādā. Jāņa kontam: vai piekrīti nodot Outland 09-02 un 02-05? Atbildi ieraksti šeit. Uztveršanu nelabo neviens konts (L56). Liekot 0.92.0, lūdzu, pievieno A ierakstu un soļus B-15 līdz B-23",
    "resume": "https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-huyjps/docs/nodosana/PARALELA_IZSTRADE.md",
    "items": [
     "11-01"
@@ -12517,7 +12521,8 @@
   "2027-01-02T16:55:29Z#841748",
   "2027-01-02T17:03:59Z#805409",
   "2027-01-02T17:06:15Z#e3e53e",
-  "2027-01-02T17:07:49Z#1983fb"
+  "2027-01-02T17:07:49Z#1983fb",
+  "2027-01-02T17:10:16Z#fd0205"
  ],
  "notes": [
   {
