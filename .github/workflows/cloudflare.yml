@@ -66,13 +66,6 @@ jobs:
           node -e 'require("fs").writeFileSync(process.argv[1], JSON.stringify({ TEST_PHRASE: process.env.TEST_PHRASE, APROBACIJA_TOKEN: process.env.APROBACIJA_TOKEN || undefined, OWNER_PHRASE: process.env.OWNER_PHRASE || undefined }), { mode: 0o600 })' "$RUNNER_TEMP/secrets.json"
           npx --yes "$WRANGLER" deploy --config cloudflare/wrangler.test.json --secrets-file "$RUNNER_TEMP/secrets.json" | tee "$RUNNER_TEMP/deploy.log"
           echo "SITE=$(grep -oE 'https://dryray-tests\.[a-z0-9-]+\.workers\.dev' "$RUNNER_TEMP/deploy.log" | head -1)" >> "$GITHUB_ENV"
-      - name: Pārbaude tiešsaistē
-        if: steps.ready.outputs.yes
-        run: |
-          echo "Testa vide: $SITE" >> "$GITHUB_STEP_SUMMARY"
-          node cloudflare/smoke.cjs "$SITE" "$GITHUB_SHA"
-        env:
-          CHROME: /usr/bin/google-chrome
       # DRYRAY API testa videi (docs/CLOUDFLARE_D1.md): vispirms D1 migrācijas no server/migrations, tad Worker.
       # Publiskajai videi servera un datubāzes vēl nav.
       - name: API datubāze un serveris
@@ -86,6 +79,14 @@ jobs:
       - name: API pārbaude tiešsaistē
         if: steps.ready.outputs.yes
         run: node server/smoke.cjs https://dryray-api-test.cadet-latvia.workers.dev/api "$SITE"
+      # Programmu pārbauda pēc API izvietošanas: atverot lapu, tā to jau sauc.
+      - name: Pārbaude tiešsaistē
+        if: steps.ready.outputs.yes
+        run: |
+          echo "Testa vide: $SITE" >> "$GITHUB_STEP_SUMMARY"
+          node cloudflare/smoke.cjs "$SITE" "$GITHUB_SHA"
+        env:
+          CHROME: /usr/bin/google-chrome
 
   publiska:
     name: Publiskā vide
