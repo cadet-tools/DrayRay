@@ -31,7 +31,7 @@ function openScanner() {
   const stage = h('div', { class: 'qr-stage' }, video, h('div', { class: 'qr-frame', 'aria-hidden': 'true' }, h('i', { class: 'qr-beam' })));
   const retry = button('scan.retry', () => start(), 'go qr-retry');
   const dlg = h('dialog', { class: 'qr-preview', 'aria-labelledby': 'scanTitle' },
-    h('header', {}, h('img', { src: './assets/dryray-logo.png', alt: 'DRYRAY', id: 'scanTitle' }), button('common.close', () => dlg.close())),
+    h('header', {}, h('img', { src: './assets/dryray-logo.png', alt: 'DRYRAY', id: 'scanTitle' }), h('span', { class: 'env-badge' }), button('common.close', () => dlg.close())),
     stage, h('div', { class: 'qr-foot' }, note, retry, text('scan.private', 'small')));
   const canvas = document.createElement('canvas');
   const ctx = canvas.getContext('2d', { willReadFrequently: true });

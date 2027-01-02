@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="./css/drills.css">
   <link rel="stylesheet" href="./css/projector.css">
   <link rel="stylesheet" href="./css/tour.css">
+  <link rel="stylesheet" href="./css/env.css">
   <script>
     window.Module = {
       onRuntimeInitialized(){ window.dispatchEvent(new Event('opencv-ready')); }
@@ -79,7 +80,7 @@
 
 <!-- BOOT: oriģinālais logotips, apmēram 3 s. Rāda tikai, atverot sākuma adresi. -->
 <div id="intro" class="intro hidden">
-  <img src="./assets/dryray-logo.png" alt="DRYRAY" width="1600" height="344">
+  <span class="env-logo"><span class="env-badge"></span><img src="./assets/dryray-logo.png" alt="DRYRAY" width="1600" height="344"></span>
   <div class="intro-line" aria-hidden="true"><i></i></div>
 </div>
 
@@ -87,6 +88,7 @@
   <a class="brand" href="#/" data-route="" data-i18n-attr="aria-label:nav.homeLogo;title:nav.homeLogo">
     <img class="brand-full" src="./assets/dryray-logo.png" alt="DRYRAY" width="1600" height="344">
     <img class="brand-mark" src="./assets/dr-mark.png" alt="DRYRAY" width="900" height="717">
+    <span class="env-badge"></span>
   </a>
   <h1 class="appbar-title" id="pageTitle" tabindex="-1"></h1>
   <div class="appbar-end">
@@ -137,7 +139,7 @@
 <!-- ============ SĀKUMS UN SAGATAVOŠANA ============ -->
 <div id="setup" class="setup hidden">
   <main class="pane-view whoscreen" data-view="who" aria-labelledby="whoTitle">
-    <img src="./assets/dryray-logo.png" alt="DRYRAY" width="1600" height="344">
+    <span class="env-logo"><span class="env-badge"></span><img src="./assets/dryray-logo.png" alt="DRYRAY" width="1600" height="344"></span>
     <h1 id="whoTitle" tabindex="-1" data-i18n="who.title"></h1>
     <div class="who-cards">
       <button type="button" data-role="solo"><svg class="ic" aria-hidden="true"><use href="#ic-user"/></svg><b data-i18n="who.solo"></b><span data-i18n="who.soloSub"></span></button>
@@ -537,7 +539,7 @@
 <div id="app" class="hidden" data-view="group">
   <div class="topbar topbar--app" role="region" aria-labelledby="appTitle">
     <div class="apphead">
-      <a class="brand" href="#/" data-route="" data-i18n-attr="aria-label:nav.homeLogo;title:nav.homeLogo"><img class="brand-full" src="./assets/dryray-logo.png" alt="DRYRAY" width="1600" height="344"><img class="brand-mark" src="./assets/dr-mark.png" alt="DRYRAY" width="900" height="717"></a>
+      <a class="brand" href="#/" data-route="" data-i18n-attr="aria-label:nav.homeLogo;title:nav.homeLogo"><img class="brand-full" src="./assets/dryray-logo.png" alt="DRYRAY" width="1600" height="344"><img class="brand-mark" src="./assets/dr-mark.png" alt="DRYRAY" width="900" height="717"><span class="env-badge"></span></a>
       <div class="app-title"><h1 id="appTitle" tabindex="-1"></h1><small id="scenarioNote" class="hidden"></small></div>
       <div class="choices feed-choice" id="feedHead" role="group" data-i18n-attr="aria-label:feed.label"><button type="button" data-feed="camera" data-i18n="feed.camera"></button><button type="button" data-feed="graphic" data-i18n="feed.graphic"></button></div>
     </div>
