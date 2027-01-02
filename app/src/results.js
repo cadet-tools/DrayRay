@@ -3,6 +3,7 @@
 // Ieraksts nemainās; dzēstajam paliek atzīme `deleted`, lai sinhronizācija to neatgriež.
 import { DELETED_MAX } from './data/model.js';
 import { loadPrivacy } from './data/profile.js';
+import { historyKept, historyOwner, ownRecord } from './access/history.js';
 
 const KEY = 'dryray_results_v1';
 // Sērijas, ko pārlūks neļāva ierakstīt (piemēram, krātuve pilna): paliek atmiņā līdz lapas aizvēršanai,
@@ -33,7 +34,15 @@ function read() {
   return { ...data, list: [...data.list, ...pending.filter((r) => !known.has(r.eventId))] };
 }
 
-export const listResults = () => read().list;
+export const listResults = () => read().list.filter((r) => ownRecord(r));
+
+// Ierakstus bez konta (no laika pirms kontiem) vienreiz piesaista pirmajam, kas pieslēdzas. Neko nedzēš.
+export function claimResults(owner) {
+  const data = read();
+  if (!owner || !data.list.some((r) => !r.owner && !r.self)) return;
+  data.list = data.list.map((r) => (r.owner || r.self ? r : { ...r, owner }));
+  write(data);
+}
 
 const write = (data) => {
   try { localStorage.setItem(KEY, JSON.stringify(data)); pending = []; } catch (_) { return false; }
@@ -65,8 +74,9 @@ export function mergeResults(incoming, deleted) {
 
 export function clearResults(now = Date.now()) {
   const data = read();
-  data.deleted = [...data.deleted, ...data.list.map((r) => ({ id: r.eventId, time: now }))].slice(-DELETED_MAX);
-  data.list = [];
+  const mine = data.list.filter((r) => ownRecord(r));
+  data.deleted = [...data.deleted, ...mine.map((r) => ({ id: r.eventId, time: now }))].slice(-DELETED_MAX);
+  data.list = data.list.filter((r) => !ownRecord(r));
   pending = [];
   try { localStorage.removeItem('dryray_scoreboard_v1'); } catch (_) { /* privātais režīms */ } // flow/scoreboard.js
   return write(data);
@@ -84,7 +94,9 @@ const keptShot = (s, paths) => ({ u: s.u, v: s.v, score: s.score, time: s.time, 
 
 export function addResult({ exercise, participant, group = false, distance = null, set = '', name = '', groupName = '', event = '', eventName = '', self = '', scenarioId = '', scenarioRev = 0, scenarioName = '', task = '', mix = null, shots, paths = false }, now = Date.now()) {
   const data = read();
+  const owner = historyOwner();
   const record = {
+    ...(owner && !self ? { owner } : {}),
     eventId: newId(),
     deviceId: data.deviceId,
     time: now,
@@ -107,7 +119,8 @@ export function addResult({ exercise, participant, group = false, distance = nul
     shots: shots.map((s) => keptShot(s, paths))
   };
   globalThis.dispatchEvent?.(new Event('dryray:series')); // access/stats.js
-  if (!loadPrivacy().keepResults) return record;
+  // Bez licences vēsturi neglabā: rezultātu rāda, bet nepatur. Dalībnieka nodarbībai licences nevajag.
+  if (!loadPrivacy().keepResults || (!self && !historyKept())) return record;
   data.list = [...data.list, record];
   if (write(data)) return record;
   pending.push(record);

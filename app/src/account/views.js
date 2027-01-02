@@ -74,7 +74,10 @@ function localData() {
   });
   const save = t('button', 'acc.dataExport', { type: 'button', id: 'dataExport' });
   save.addEventListener('click', () => {
-    download('dryray-mani-dati.json', JSON.stringify(Object.fromEntries(localKeys().map((k) => [k, k === 'dryray_sync_v1' ? withoutKeys(localStorage.getItem(k)) : localStorage.getItem(k)])), null, 2));
+    // Eksportā ir tikai sava konta rezultāti; katrā ierakstā ir konta numurs.
+    const mine = (k) => (k === 'dryray_results_v1' ? JSON.stringify({ ...JSON.parse(localStorage.getItem(k)), list: listResults() })
+      : k === 'dryray_sync_v1' ? withoutKeys(localStorage.getItem(k)) : localStorage.getItem(k));
+    download('dryray-mani-dati.json', JSON.stringify(Object.fromEntries(localKeys().filter((k) => k !== 'dryray_results_v1_bojats').map((k) => [k, mine(k)])), null, 2));
   });
   const wipe = t('button', 'acc.dataDelete', { type: 'button', id: 'dataDelete', class: 'danger' });
   wipe.addEventListener('click', async () => {

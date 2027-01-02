@@ -8,6 +8,7 @@ import { getLang, num, t } from '../i18n.js';
 import { loadPrivacy } from '../data/profile.js';
 import { download } from '../edu/library.js';
 import { clearResults, listResults, unsavedCount } from '../results.js';
+import { historyKept } from '../access/history.js';
 import { groupStats } from '../scoring.js';
 import { h, link } from '../shell/dom.js';
 import { barChart, lineChart, progressChart } from './charts.js';
@@ -303,6 +304,7 @@ export function historyView(instructor = false) {
     const scope = stored.filter((r) => (instructor ? r.group : !lesson(r)));
     const parts = [h('p', { class: 'note' }, t('hist.local')), h('p', { class: 'hint' }, t('hist.unverified'))];
     if (!loadPrivacy().keepResults) parts.push(h('p', { class: 'status warn' }, t('hist.off'), ' ', link('#/konts-privatums', {}, t('nav.kontsPrivatums'))));
+    if (!historyKept()) parts.push(h('p', { class: 'status warn', id: 'histNoLicence' }, t('hist.noLicence'), ' ', link('#/konts', {}, t('nav.konts'))));
     if (unsavedCount()) parts.push(h('p', { class: 'status warn' }, t('hist.unsaved', { n: unsavedCount() })));
     if (!scope.length) parts.push(h('p', { class: 'hist-empty' }, t('hist.empty')));
     else {

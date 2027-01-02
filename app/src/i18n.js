@@ -1284,6 +1284,7 @@ const TEXTS = {
   'hist.open': ['Vēsture', 'History'],
   'hist.local': ['Sērijas glabājas tikai šajā ierīcē un pārlūkā; dalībnieka vārds tikai nodarbībās, kur to ievadīja.', 'Series are kept only in this browser on this device; a participant name only for lessons where it was entered.'],
   'hist.unverified': ['Brīvā trenēšanās bez punktiem netiek saglabāta.', 'Free practice without points is not saved.'],
+  'hist.noLicence': ['Bez licences vēsturi neglabā: rezultātu redzi tikai uzreiz pēc sērijas.', 'Without a licence no history is kept: you see a result only right after the series.'],
   'hist.off': ['Rezultātu saglabāšana ir izslēgta.', 'Saving results is turned off.'],
   'hist.empty': ['Vēl nav nevienas saglabātas sērijas. Pabeidz treniņu, un tas parādīsies šeit.', 'No saved series yet. Finish a training series and it will appear here.'],
   'hist.best': ['Labākie rezultāti', 'Best results'],

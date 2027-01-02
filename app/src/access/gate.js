@@ -2,7 +2,9 @@
 // var apskatīt un eksportēt vienmēr. Izmēģinājumu skaita serveris; tas ir izmantots, kad pabeigta pirmā sērija.
 import { currentUser, onAuth } from '../account/auth.js';
 import { toast } from '../ui.js';
-import { enforced, hasCertificate, mayStart, onLicence, useTrialOnServer } from './licence.js';
+import { certificateClaims, enforced, licenceState, mayStart, onLicence, useTrialOnServer } from './licence.js';
+import { setHistoryRule } from './history.js';
+import { claimResults } from '../results.js';
 import { gateNewSession } from './survey.js';
 
 const PASS = 'dryray_pass_v1'; // atļautā nodarbība
@@ -25,11 +27,26 @@ const approver = () => fetch('./aprobacija/es', { cache: 'no-store' }).then((r) 
 // Viss sākas ar pieteikšanos: bez tās sākuma ekrānā nav vides izvēles. Izņēmumi: derīga apliecība šajā pārlūkā
 // un aprobācijas režīma īpašnieks. Kur licences kontroles nav, ekrāns ir kā agrāk.
 let pass = false;
+let certificate = null; // derīgas apliecības saturs šajā pārlūkā
+let approved = false;
 export const needSignIn = () => enforced() && !currentUser() && !pass;
+// Vēsture pieder kontam; glabā to tikai ar spēkā esošu licenci (bez interneta ar apliecību).
+setHistoryRule({
+  owner: () => (!enforced() || approved ? undefined : currentUser()?.sub ?? certificate?.sub ?? null),
+  keep: () => {
+    if (!enforced() || approved) return true;
+    const state = licenceState();
+    if (state) return !!(state.licence || state.owner);
+    return !!certificate && (!currentUser() || currentUser().sub === certificate.sub);
+  }
+});
 export function watchEntry(changed) {
   let shown = needSignIn();
   const check = async () => {
-    pass = enforced() && !currentUser() && (await hasCertificate() || await approver());
+    certificate = enforced() ? await certificateClaims() : null;
+    approved = enforced() && !currentUser() && await approver();
+    pass = !!certificate || approved;
+    if (enforced() && !approved) claimResults(currentUser()?.sub ?? certificate?.sub);
     if (needSignIn() !== shown) { shown = !shown; changed(); }
   };
   onAuth(check);

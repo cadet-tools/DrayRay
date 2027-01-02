@@ -279,6 +279,37 @@ async function trialRules() {
   ok('tukšu papildinājumu nepieņem; maiņas ir žurnālā', (await s.as('owner', 'trialGrant', { id: uid(s, 'one') })).error === 'trialValue' && s.db.prepare("SELECT COUNT(*) AS n FROM audit WHERE action LIKE 'trial%'").get().n === 4);
 }
 
+// Viena ierīce: jauns konts tajā pašā pārlūkā jaunus izmēģinājumus nedabū; īpašnieks var piešķirt.
+async function devices() {
+  const s = await server(), device = 'a'.repeat(32);
+  await s.as('one', 'trial', { eventId: 'event-001', device }); await s.as('one', 'trial', { eventId: 'event-002', device });
+  const twin = await s.as('two', 'me', { device });
+  ok('jauns konts tajā pašā ierīcē izmēģinājumus nedabū un neko nepieraksta', twin.trialsLeft === 0 && (await s.as('two', 'trial', { eventId: 'event-003', device })).trialsLeft === 0 && s.db.prepare('SELECT COUNT(*) AS n FROM trials').get().n === 2, twin);
+  ok('citā ierīcē kontam ir savi', (await s.as('two', 'me', { device: 'b'.repeat(32) })).trialsLeft === 2);
+  await s.as('owner', 'trialGrant', { id: uid(s, 'two'), uses: 1 });
+  ok('īpašnieks var piešķirt papildu reizi', (await s.as('two', 'me', { device })).trialsLeft === 1 && (await s.as('two', 'trial', { eventId: 'event-004', device })).trialsLeft === 0);
+}
+
+// Vēsture pieder kontam; bez licences to neglabā; dalībnieka ieraksti paliek.
+async function historyRules(open) {
+  const { p } = await open('one', { width: 390, height: 844 });
+  const got = await p.evaluate(async () => {
+    const rules = await import('/src/access/history.js'), results = await import('/src/results.js');
+    const series = (extra = {}) => results.addResult({ exercise: 'basic', participant: 0, shots: [{ u: 0, v: 0, score: 10, time: 1 }], ...extra });
+    let owner = 'A', keep = true;
+    rules.setHistoryRule({ owner: () => owner, keep: () => keep });
+    localStorage.removeItem('dryray_results_v1');
+    series(); keep = false; series(); series({ self: 'Jānis Ozols' }); keep = true;
+    const a = results.listResults().length;
+    owner = 'B'; const b = results.listResults().length; series(); results.clearResults();
+    owner = 'A'; const back = results.listResults().length;
+    owner = null; const nobody = results.listResults().length;
+    return { a, b, back, nobody };
+  });
+  // A: sava sērija un dalībnieka ieraksts (bez licences šautā nav). B: tikai dalībnieka ieraksts.
+  ok('vēsture pieder kontam, bez licences netiek glabāta; dzēšana neskar citu kontu', got.a === 2 && got.b === 1 && got.back === 1 && got.nobody === 0, got);
+}
+
 // Beta programma: veidotājs, nosacījumi, bloķēšana tikai jaunai sesijai, atbilde bez interneta, kopsavilkums un CSV.
 async function betaFlow(s, admin, open, { go, narrow, shot, setDown }) {
   await admin.setViewportSize({ width: 1366, height: 768 });
@@ -481,6 +512,7 @@ async function browser() {
   ok('un pievieno izmēģinājumu vienam lietotājam', (await s.as('one', 'me')).trialsLeft === 4 && await narrow(owner.p));
   await shot(owner.p, 'admin-trials-390.png');
   await s.as('owner', 'trialSettings', { limit: 2, days: 0 });
+  await historyRules(open);
   await betaFlow(s, owner.p, open, { go, narrow, shot, setDown: (v) => { down = v; } });
   await accessFlow(s, owner.p, open, { go, narrow, shot, setDown: (v) => { down = v; } });
   ok('lapas kļūdu nav', !errs.length, errs);
@@ -489,7 +521,7 @@ async function browser() {
 
 (async () => {
   await logic();
-  await identities(); await termModels(); await trialRules();
+  await identities(); await termModels(); await trialRules(); await devices();
   await surveys();
   await browser();
   process.exit(bad ? 1 : 0);

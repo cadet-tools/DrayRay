@@ -27,13 +27,25 @@ export function forgetLicence() {
 }
 export const licenceReady = () => !!url;
 
+// Nejauša ierīces atzīme: izmēģinājumus skaita arī ierīcei. Atslēga nesākas ar „dryray”, tāpēc datu dzēšana to neaiztiek.
+export function deviceId() {
+  try {
+    let id = localStorage.getItem('dr_device');
+    if (!/^[0-9a-f]{32}$/.test(id || '')) {
+      id = Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, '0')).join('');
+      localStorage.setItem('dr_device', id);
+    }
+    return id;
+  } catch (_) { return ''; }
+}
+
 export async function call(action, extra = {}) {
   const token = authProvider()?.idToken?.();
   if (!token) throw Object.assign(new Error('licence: signIn'), { code: 'signIn' });
   let reply;
   try {
     // text/plain: bez CORS priekšpieprasījuma.
-    const response = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ a: action, token, ...extra }), signal: AbortSignal.timeout(8000) });
+    const response = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ a: action, token, device: deviceId(), ...extra }), signal: AbortSignal.timeout(8000) });
     reply = await response.json();
   } catch (_) {
     throw Object.assign(new Error('licence: network'), { code: 'offline' });
@@ -58,8 +70,8 @@ const stored = () => {
   try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (_) { return null; }
 };
 
-// Šajā pārlūkā ir derīga apliecība (licencēts darbs bez pieteikšanās un bez interneta).
-export const hasCertificate = async () => !!(await readCertificate(stored()));
+// Šajā pārlūkā derīgas apliecības saturs vai null (licencēts darbs bez pieteikšanās un bez interneta).
+export const certificateClaims = () => readCertificate(stored());
 
 // Saņem stāvokli no servera un atjauno apliecību. Atsauktas licences apliecību izmet.
 export async function refresh(action = 'me', extra = {}) {

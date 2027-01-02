@@ -6,6 +6,8 @@ Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](
 
 - Testa vidē viss sākas ar pieslēgšanos: bez tās sākuma ekrānā nav izvēles „Individuāli / Vadītājs” (izņemot derīgu apliecību šajā pārlūkā un aprobācijas režīma īpašnieku). Pievienošanās nodarbībai paliek bez konta.
 - Sākuma ekrānā ir tā pati galvene kā pārējā programmā: konts, Studio, ceļvedis un izvēlne.
+- Izmēģinājumus skaita arī ierīcei (nejauša atzīme pārlūkā, migrācija 0006): jauns konts tajā pašā pārlūkā jaunus nedod; īpašnieks var piešķirt papildu. Cita ierīce vai notīrīts pārlūks to apiet.
+- Treniņu vēsture pieder kontam: citam kontam to nerāda, eksportā un Drive kopijā ir tikai sava; bez licences jaunu vēsturi neglabā. Dalībnieku un grupu saraksti kontam vēl nav piesaistīti. Pārbaudīts tikai imitēti.
 
 ## [0.89.0] – 2027-01-02 (testa vidē)
 
