@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T10:30:33Z",
+ "updated": "2027-01-02T10:33:13Z",
  "versions": {
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
@@ -16,8 +16,7 @@
  "ask": [
   "Aprobē testa versiju 0.86.0 testa vidē ar slēdzi „Aprobācija”. Jaunie soļi ir AP-174 līdz AP-181; lapām ar numuriem 13–48 vajag īstu kameru. Gaida arī 0.82.0–0.85.0 soļi",
   "Fiziskie testi: notiek; vēl jāpārbauda ar global shutter kameru un IR lāzeru (arī projektors).",
-  "Aprobē 0.87.0 ar īstu Google kontu: licences un beta anketas (AP-170–173, AP-182–186).",
-  "Vajag CADET.LV Accounts & Licensing Standard V1.0 tekstu (S01–S18)"
+  "Aprobē 0.87.0 ar īstu Google kontu: licences un beta anketas (AP-170–173, AP-182–186)."
  ],
  "next": [
   "Tava praktiskā aprobācija vienotajā testa versijā",
@@ -1199,7 +1198,7 @@
      "s": "test",
      "t": "Google pieslēgšanās klients tavā kontā",
      "d": "12-23",
-     "n": "Klientu tu izveidoji 01.01.; Client ID ielikts programmā (zars i44km8). Ar īstu Google kontu vēl nav pārbaudīts. Pirms publicēšanas Google konsolē „Publish app”",
+     "n": "Klientu tu izveidoji 01.01.; Client ID ielikts programmā (zars i44km8). Ar īstu Google kontu vēl nav pārbaudīts. Pirms publicēšanas Google konsolē „Publish app” · Standarts S04",
      "id": "04-03",
      "st": "approval",
      "facts": {
@@ -1249,7 +1248,7 @@
        "approval"
       ]
      ],
-     "n": "Uzbūvēts zarā i44km8, pārbaudīts tikai ar imitētu Google; nav testa vidē"
+     "n": "Uzbūvēts zarā i44km8, pārbaudīts tikai ar imitētu Google; nav testa vidē · Standarts S04"
     },
     {
      "s": "test",
@@ -2877,7 +2876,7 @@
        "approval"
       ]
      ],
-     "n": "Agrāk trīs izmēģinājumi un organizāciju vietas; tagad divi (L30). Organizāciju vietas ir atsevišķi: 10-06",
+     "n": "Agrāk trīs izmēģinājumi un organizāciju vietas; tagad divi (L30). Organizāciju vietas ir atsevišķi: 10-06 · Standarts S02",
      "orig": "Licenču serveris, izmēģinājumi, organizāciju vietas, kodi"
     },
     {
@@ -2908,7 +2907,7 @@
      },
      "na": [],
      "agent": "Claude (Jāņa konts)",
-     "n": "L31, 01.01.; pēc 10-01. Termiņš, pagarināšana, atsaukšana un maksājuma atzīme pēc 01.01. uzdevuma",
+     "n": "L31, 01.01.; pēc 10-01. Termiņš, pagarināšana, atsaukšana un maksājuma atzīme pēc 01.01. uzdevuma · Standarts S05, S06, S08, S12",
      "history": [
       [
        "2027-01-01T19:00:31Z",
@@ -2933,7 +2932,7 @@
      },
      "na": [],
      "agent": "Claude (Jāņa konts)",
-     "n": "L32, 01.01.; kopā ar 10-01",
+     "n": "L32, 01.01.; kopā ar 10-01 · Standarts S15",
      "history": [
       [
        "2027-01-01T19:00:31Z",
@@ -2958,7 +2957,7 @@
      },
      "na": [],
      "agent": "Claude (Jāņa konts)",
-     "n": "Divi izmēģinājumi kodā un tekstos (zarā i44km8); nav testa vidē",
+     "n": "Divi izmēģinājumi kodā un tekstos (zarā i44km8); nav testa vidē · Standarts S11",
      "history": [
       [
        "2027-01-01T19:00:31Z",
@@ -3024,7 +3023,7 @@
      },
      "na": [],
      "agent": "Claude (Jāņa konts)",
-     "n": "L45, 02.01. 0.88.0 zarā i44km8 (migrācija 0003); pārbaudīts tikai imitēti; nav testa vidē",
+     "n": "L45, 02.01. 0.88.0 zarā i44km8 (migrācija 0003); pārbaudīts tikai imitēti; nav testa vidē · Standarts S03",
      "history": [
       [
        "2027-01-02T10:06:23Z",
@@ -3044,7 +3043,7 @@
      },
      "na": [],
      "agent": "Claude (Jāņa konts)",
-     "n": "L46, 02.01. 0.88.0 zarā i44km8; pārbaudīts tikai imitēti; gaida tavu apstiprinājumu testa videi",
+     "n": "L46, 02.01. 0.88.0 zarā i44km8; pārbaudīts tikai imitēti; gaida tavu apstiprinājumu testa videi · Standarts S01, S04, S05, S13, S17, S18",
      "history": [
       [
        "2027-01-02T10:06:23Z",
@@ -3061,7 +3060,7 @@
      "facts": {},
      "na": [],
      "agent": "Claude (Jāņa konts)",
-     "n": "Audits: docs/uzdevumi/10_licences.md (zars i44km8)",
+     "n": "Audits: docs/uzdevumi/10_licences.md (zars i44km8) · Standarts S08, S09, S10, S14",
      "history": [
       [
        "2027-01-02T10:30:33Z",
@@ -3078,7 +3077,7 @@
      "facts": {},
      "na": [],
      "agent": "Claude (Jāņa konts)",
-     "n": "Audits: docs/uzdevumi/10_licences.md (zars i44km8)",
+     "n": "Audits: docs/uzdevumi/10_licences.md (zars i44km8) · Standarts S11",
      "history": [
       [
        "2027-01-02T10:30:33Z",
@@ -3095,7 +3094,7 @@
      "facts": {},
      "na": [],
      "agent": "Claude (Jāņa konts)",
-     "n": "Audits: docs/uzdevumi/10_licences.md (zars i44km8)",
+     "n": "Audits: docs/uzdevumi/10_licences.md (zars i44km8) · Standarts S06, S07",
      "history": [
       [
        "2027-01-02T10:30:33Z",
@@ -3112,7 +3111,7 @@
      "facts": {},
      "na": [],
      "agent": "Claude (Jāņa konts)",
-     "n": "Audits: docs/uzdevumi/10_licences.md (zars i44km8)",
+     "n": "Audits: docs/uzdevumi/10_licences.md (zars i44km8) · Standarts S16",
      "history": [
       [
        "2027-01-02T10:30:33Z",
@@ -3129,7 +3128,7 @@
      "facts": {},
      "na": [],
      "agent": "Claude (Jāņa konts)",
-     "n": "Audits: docs/uzdevumi/10_licences.md (zars i44km8)",
+     "n": "Audits: docs/uzdevumi/10_licences.md (zars i44km8) · Standarts S11",
      "history": [
       [
        "2027-01-02T10:30:33Z",
@@ -3146,7 +3145,7 @@
      "facts": {},
      "na": [],
      "agent": "Claude (Jāņa konts)",
-     "n": "Audits: docs/uzdevumi/10_licences.md (zars i44km8)",
+     "n": "Audits: docs/uzdevumi/10_licences.md (zars i44km8) · Standarts S12",
      "history": [
       [
        "2027-01-02T10:30:33Z",
@@ -4790,11 +4789,16 @@
   [
    "2027-01-02",
    "Saņemts konsolidētais kontu un licenču uzdevums; 14 dienu pēctermiņš atcelts; sākts audits."
+  ],
+  [
+   "2027-01-02",
+   "Saglabāts CADET.LV Accounts & Licensing Standard V1.0 (L47) ar atbilstību S01–S18."
   ]
  ],
  "decide": [
   "Atlikts: Cenas, licences veids, juridiskā persona un rekvizīti",
-  "Vai pamatkursa astoņu nodarbību teksti der?"
+  "Vai pamatkursa astoņu nodarbību teksti der?",
+  "Vai DRYRAY esošajiem lietotājiem vajag pārejas periodu, kad licences kontroli ieslēgs publiski?"
  ],
  "queue": [
   "0.88.0 Konta, licenču un ADMIN integrācija: gaida pārbaudes"
@@ -6205,6 +6209,28 @@
    "later": false,
    "answer": "Abus",
    "date": "2027-01-02"
+  },
+  {
+   "id": "L47",
+   "q": "CADET.LV Accounts & Licensing Standard V1.0",
+   "why": "Vienoti kontu un licenču noteikumi abiem produktiem",
+   "prio": "augsta",
+   "impact": "10. posms; DRYRAY ir viena pilna licence, pēctermiņa nav",
+   "blocking": false,
+   "later": false,
+   "answer": "Apstiprināts ar jaunākajiem lēmumiem; docs/CADET-ACCOUNTS-LICENSING-STANDARD.md",
+   "date": "2027-01-02"
+  },
+  {
+   "id": "L48",
+   "q": "Vai DRYRAY esošajiem lietotājiem vajag pārejas periodu, kad licences kontroli ieslēgs publiski?",
+   "why": "Standarta S14: DRYRAY pārejas nosacījumi nav apstiprināti. Publiskajā vidē kontrole nav ieslēgta",
+   "prio": "vidēja",
+   "impact": "Publicēšana (12. posms)",
+   "blocking": false,
+   "later": false,
+   "answer": "",
+   "date": ""
   }
  ],
  "approvals": [
@@ -11182,7 +11208,8 @@
   "2027-01-02T08:30:50Z#f97908",
   "2027-01-02T10:06:23Z#b5d66b",
   "2027-01-02T10:08:29Z#c8d687",
-  "2027-01-02T10:30:33Z#80fce9"
+  "2027-01-02T10:30:33Z#80fce9",
+  "2027-01-02T10:33:13Z#e597d9"
  ],
  "notes": [
   {
@@ -13399,7 +13426,7 @@
    "g": "Licences",
    "t": "Konsolidētais uzdevums pēc CADET.LV Accounts & Licensing Standard V1.0 (S01–S18); 14 dienu licences pēctermiņš atcelts",
    "st": "open",
-   "e": "Audits sākts; standarta teksts vēl nav pieejams"
+   "e": "Standarts saglabāts DrayRay zarā i44km8, atbilstība docs/uzdevumi/10_licences.md"
   }
  ],
  "modules": [
