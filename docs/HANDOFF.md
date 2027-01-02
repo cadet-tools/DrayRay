@@ -18,7 +18,7 @@ Lapa ir projekta vadības centrs: paralēlie darbi, rinda uz testa vidi, aprobā
 |---|---|
 | `main` un publiskā vide | 0.49.3 (programma `dc7840d`) |
 | Testa vide | **0.87.0**, zars `claude/project-thread-r9jpnf` programma `8aecb49`, izvietota 02.01. un pārbaudīta tiešsaistē ([darbs](https://github.com/cadet-tools/DrayRay/actions/runs/53269017548)), [PR 34](https://github.com/cadet-tools/DrayRay/pull/34) (melnraksts); testa API `dryray-api-test` ar D1 `dryray-test` |
-| Ceļā uz testa vidi | nekas |
+| Ceļā uz testa vidi | 0.88.0 (Jāņa konts, zars `claude/project-thread-i44km8`): gaida īpašnieka apstiprinājumu |
 | CONTROL | 1.6.1, zars `claude/project-thread-v2vjrk` |
 | Aprobācija | jaunākie soļi AP-182 līdz AP-186 (0.87.0), AP-174 līdz AP-181 (0.86.0), AP-170 līdz AP-173 (0.85.0), AP-165 līdz AP-169 (0.84.0), AP-160 līdz AP-164 (0.83.0), AP-150 līdz AP-159 (0.82.0); pilnu sarakstu, arī atkārtojamos, rāda CONTROL. Agrāk „nedarbojas” un izlabots: AP-76 (pārbauda ar AP-134 līdz AP-136) |
 | Īpašnieka novērojumi 01.01. | balss komandas strādā „diezgan labi kopumā”, darbojas sarkanais lāzers un netveršanas zona; tie ir novērojumi, ne soļu apstiprinājumi ([STATUSS](nodosana/STATUSS.md)) |
@@ -45,7 +45,9 @@ Lapa ir projekta vadības centrs: paralēlie darbi, rinda uz testa vidi, aprobā
 
 **01.01.2027.:** J1 (Google un Drive sinhronizācija), J3 (2 izmēģinājumi, ielādes teksts, atvēršana bez interneta) un J2 (vadītāja dati) ar dalībnieku datu šifrēšanu ar atsevišķu paroli (L41) ir testa vidē kā 0.84.0 (pēc Studio 0.83.0). Zars `claude/project-thread-i44km8`. Pārbaudīts tikai ar imitētu Google; ar īstu kontu un īstu ierīci bez interneta nav. [Google klients](GOOGLE_KLIENTS.md); publiskajai videi pirms publicēšanas Google konsolē „Publish app”.
 
-**J4:** testa vidē (0.85.0, 0.87.0) uz [Cloudflare D1](CLOUDFLARE_D1.md) (L40, L42–L44). Īpašnieks 02.01. pievienoja Worker secret `OWNER_EMAIL` un `LICENCE_PRIVATE_KEY`; publiskā atslēga ir testa būvē. Gaida aprobāciju ar īstu Google kontu (AP-170–173, AP-182–186). Atklāts: `mayStart` un izmēģinājumu pieraksts nav pieslēgti (`ENFORCE = false`); publiskajai videi servera nav.
+**J4:** testa vidē (0.85.0, 0.87.0) uz [Cloudflare D1](CLOUDFLARE_D1.md) (L40, L42–L44). Īpašnieks 02.01. pievienoja Worker secret `OWNER_EMAIL` un `LICENCE_PRIVATE_KEY`; publiskā atslēga ir testa būvē. Gaida aprobāciju ar īstu Google kontu (AP-170–173, AP-182–186). Publiskajai videi servera nav.
+
+**0.88.0 (L45, L46), pārņemšanas punkts:** zarā `claude/project-thread-i44km8` uzbūvēts iekšējais lietotāja ID (`server/migrations/0003_identity.sql`), ieslēgta piekļuves kontrole testa būvē, konta bloks sākuma ekrānā un DRYRAY ADMIN sadaļas ([apraksts](CLOUDFLARE_D1.md#lietotājs-un-identitātes-l45)). Tests: `node tests/audits/visi.cjs licences-serveris`. Atlicis: īpašnieka apstiprinājums; tad pēc [kārtības](nodosana/PARALELA_IZSTRADE.md#7-zari-integrācija-un-testa-vide) CONTROL D19, push uz `r9jpnf`, dzīvā pārbaude, CONTROL A24 ar soļiem no AP-187.
 
 **Beta programma (L44, 1.0):** testa vidē ar 0.87.0 (anketas, veidotājs, sadaļa „Beta testētāji”), pārbaudīta tikai imitēti; gaida īpašnieka aprobāciju. [Stāvoklis](BETA_PROGRAMMA.md).
 

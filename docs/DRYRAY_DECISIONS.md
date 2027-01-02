@@ -161,6 +161,13 @@ Jāņa lēmumi; CONTROL L28–L34. Aizstāj agrākos, kur tie atšķiras; pārē
 | L43 | „Papildini esošo J4 licenču sistēmu ar atsevišķu beta testētāja statusu un terminētu bezmaksas licenci. […] Beta testētāja statusu nodali no administratora tiesībām un testa vides piekļuves.” | ADMIN: izsniegšana, pagarināšana, atsaukšana, filtrs, statistika ([apraksts](CLOUDFLARE_D1.md#beta-testētāji-l43)) |
 | L44 | „Papildini esošo DRYRAY J4 licenču sistēmas un ADMIN paneļa izstrādes uzdevumu ar beta testētāju pārvaldību un obligāto atgriezeniskās saites sistēmu. Iekļaut DRYRAY 1.0 apjomā.” | beta licences, obligātās anketas, anketu veidotājs, ADMIN sadaļa; [pilnā prasība](BETA_PROGRAMMA.md) |
 
+### 02.01.2027.: lietotāja ID, piekļuves kontrole un ADMIN
+
+| Nr. | Īpašnieka vārdi | Ko tas nozīmē |
+|---|---|---|
+| L45 | „licences, izmēģinājumi, beta statuss un lietotāju uzskaite būtu piesaistīti neatkarīgam DRYRAY iekšējam lietotāja ID, nevis tieši Google identifikatoram vai e-pastam […] nepieļaujot automātisku kontu apvienošanu tikai pēc e-pasta sakritības” | 1.0 tikai Google; datu modelis atļauj vēlāk pievienot citus veidus ([apraksts](CLOUDFLARE_D1.md#lietotājs-un-identitātes-l45)). Citus veidus tagad nebūvē |
+| L46 | „DRYRAY — pabeigt Google kontu, licenču sistēmas un ADMIN integrāciju pēc 0.87.0 […] Piekļuves kontroli aktivizē pēc sekmīgām pārbaudēm, saglabājot īpašnieka iespēju veikt aprobāciju” | viens konta ceļš no sākuma ekrāna, 2 izmēģinājumi, licences, ADMIN pēc RouteMaster koncepcijas; testa vidē tikai ar atsevišķu apstiprinājumu ([kontrole](CLOUDFLARE_D1.md#piekļuves-kontrole-l46)) |
+
 ## Neatrisinātie jautājumi
 
 Visi ir vienā vietā: [neatrisināto jautājumu saraksts](DRYRAY_NEATRISINATIE.md).

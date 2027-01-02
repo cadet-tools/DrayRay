@@ -2,7 +2,7 @@
 
 Īpašnieka lēmumi L40 un L42 (01.01.2027.): licences, lietotāju reģistrs un produkta statistika ir Cloudflare D1 esošajā 5 USD plānā. Google tabulu un Supabase nelieto. Lietotāja treniņu un dalībnieku dati paliek viņa Google Drive. Telefona savienojuma starpnieks (Apps Script) nemainās.
 
-**Stāvoklis 02.01.2027.:** testa vides serveris `dryray-api-test` un D1 izvietoti (migrācijas `0001`, `0002`), programma un DRYRAY ADMIN testa vidē 0.87.0. Īpašnieka secrets pievienoti. Serveris tiešsaistē atbild un raksta datubāzē; ar īstu Google kontu vēl nav pārbaudīts. Publiskajai videi servera nav.
+**Stāvoklis 02.01.2027.:** testa vidē 0.87.0 (migrācijas `0001`, `0002`). Versijā 0.88.0 (zarā, gaida īpašnieka apstiprinājumu testa videi): iekšējais lietotāja ID (migrācija `0003`), ieslēgta piekļuves kontrole testa būvē, konta ceļš sākuma ekrānā un DRYRAY ADMIN četrās sadaļās. Pārbaudīts tikai ar imitētu Google un imitētu serveri. Publiskajai videi servera nav.
 
 ## Uzbūve
 
@@ -10,7 +10,7 @@
 |---|---|
 | Worker | `dryray-api-test` un vēlāk `dryray-api`, mape `server/`; atsevišķs no programmas Worker, lai testa versijas izvietošana neskar publiskās licences |
 | D1 | `dryray-test` un vēlāk `dryray`; tabulu izmaiņas ar numurētām migrācijām |
-| Identitāte | Google ID marķieris; Worker pats pārbauda parakstu (Google atslēgas), `aud`, `iss`, termiņu |
+| Identitāte | iekšējais DRYRAY lietotāja ID; Google ir viens identitātes devējs (skat. „Lietotājs un identitātes”). Worker pats pārbauda Google ID marķiera parakstu, `aud`, `iss`, termiņu |
 | ADMIN | programmas lapa `#/panelis`; tiesības nosaka Worker pēc `OWNER_EMAIL`, ne programma |
 | Apliecība | RSA-SHA256, līdz 30 dienām un ne ilgāk par licenci; privātā atslēga ir tikai Worker secret |
 
@@ -20,7 +20,8 @@ Migrācijas: `server/migrations/`. Jaunu izmaiņu pievieno ar nākamo numuru; iz
 
 | Tabula | Saturs |
 |---|---|
-| `users` | Google konta numurs, e-pasts, pirmā un pēdējā reize, bloķēts |
+| `users` | iekšējais ID (`u_…`), e-pasts, pirmā un pēdējā reize, bloķēts, beta statuss |
+| `identities` | identitātes devējs (`google`), tā konta numurs, iekšējais ID, e-pasts; migrācija `0003` |
 | `licences` | aktivizācijas koda jaucējvērtība un pēdējās 4 zīmes, konts (pēc aktivizēšanas), loma, apmaksa, atlaide, dienas, termiņš, apmaksāts, atsaukts, piezīme |
 | `trials` | konts, `eventId` (2 uz kontu) |
 | `usage_daily` | diena, funkcija, versija, skaits |
@@ -33,6 +34,24 @@ Migrācijas: `server/migrations/`. Jaunu izmaiņu pievieno ar nākamo numuru; iz
 Migrācija `0002` pievieno arī `licences.paused` un `users.terms` (beta nosacījumu pieņemšanas laiks).
 
 Kodu rāda tikai vienreiz, izsniedzot; vēlāk redzamas tā pēdējās 4 zīmes.
+
+## Lietotājs un identitātes (L45)
+
+- Licences, izmēģinājumi, beta statuss, anketas, žurnāls un statistika ir piesaistīti iekšējam ID (`users.id`, kolonnas `user_id`), ne Google numuram un ne e-pastam.
+- `identities(provider, subject)` saista pieteikšanās veidu ar lietotāju. 1.0 ir tikai `google`.
+- Vēlāk cits veids (piemēram, e-pasts ar apstiprinājumu) pievieno jaunu `identities` rindu **esošam** lietotājam, un to drīkst darīt tikai pats lietotājs, būdams pieteicies ar jau piesaistītu veidu un pierādījis jauno. Kontus pēc e-pasta sakritības automātiski neapvieno: jauna identitāte bez piesaistes ir jauns lietotājs. Šī piesaistīšana vēl nav būvēta.
+- Īpašnieka tiesības dod tikai pārbaudīts Google e-pasts, kas sakrīt ar Worker secret `OWNER_EMAIL`.
+- Google Drive sinhronizācija ir atsevišķs pakalpojums ar savu piekrišanu un nav atkarīga no šīm tabulām.
+- Migrācija `0003` pārceļ esošos ierakstus uz iekšējo ID, neko nedzēšot. Izvietojot serveri un datubāzi, vecais Worker dažas sekundes starp migrāciju un izvietošanu atbild ar kļūdu.
+
+## Piekļuves kontrole (L46)
+
+- Ieslēgta tikai testa būvē (`LICENCE_ENFORCE`, ieliek `cloudflare/build-test.cjs`); publiskajā būvē izslēgta.
+- Aptur tikai **jauna** treniņa vai nodarbības sākšanu (`app/src/access/gate.js`). Iesāktu neaptur; rezultātus var apskatīt un eksportēt vienmēr; dalībniekam licenci nevajag.
+- Bez licences ir 2 izmēģinājumi kontam. Izmēģinājums ir izmantots, kad pabeigta pirmā sērija; visa nodarbība ir viens. Skaita serveris pēc notikuma ID, tāpēc atkārtota nosūtīšana neskaita divreiz, un cita ierīce vai pārlūks skaitu neatjauno. Bez interneta pabeigtais gaida rindā un tiek atskaitīts no atlikuma.
+- Izmēģinājumam vajag pieslēgšanos un serveri. Pēc lapas pārlādes jāpieslēdzas vēlreiz, jo Google marķieri neglabā.
+- Licencētam bez interneta pietiek ar parakstītu apliecību (līdz 30 dienām, ne ilgāk par licenci). Izrakstoties to izdzēš.
+- Īpašniekam ierobežojumu nav. Testa vidē īpašnieks aprobācijas režīmā (testa vides ieeja) var sākt arī bez Google pieteikšanās, lai pieteikšanās kļūda neapturētu aprobāciju.
 
 ## Beta testētāji (L43)
 
@@ -52,7 +71,14 @@ Anketas un pārējā beta programma: [BETA_PROGRAMMA.md](BETA_PROGRAMMA.md).
 
 ## ADMIN panelis
 
-Lietotāji (meklēšana, licences stāvoklis, bloķēšana), licences (pagarināt, atsaukt, atzīmēt apmaksātu), aktivizācijas kodi (izveidot, sarakstā neizmantotie), statistika pa dienām un funkcijām.
+`#/panelis`, redzams tikai īpašniekam (sākuma ekrānā un izvēlnē). Sadaļas:
+
+- **Pārskats:** lietotāji (kopā, aktīvi 7 un 30 dienās, bloķēti), licences (spēkā, beigušās, apturētas, neaktivizēti kodi), izmēģinājumi, beta testētāji.
+- **Lietotāji:** meklēšana un filtri (statuss, beta), atlikušie izmēģinājumi, pirmā un pēdējā reize, bloķēšana, licences izsniegšana tieši lietotājam.
+- **Licences:** kodu izveide (maksas, bezmaksas, atlaide, beta), termiņš, apmaksas atzīme, pagarināšana, apturēšana, atjaunošana, atsaukšana, piezīme.
+- **Statistika un sistēma:** programmas un API versija, datubāzes stāvoklis, funkciju lietojums.
+
+Automātisku maksājumu 1.0 nav.
 
 ## Testa un publiskā vide
 
@@ -62,8 +88,9 @@ Izvietošana: „Testa vide” darbs `cloudflare.yml` pēc programmas izpilda mi
 
 ## Vēl nav
 
-- Pārbaude pirms sākšanas (`mayStart`) un izmēģinājuma pieraksts pēc sērijas nav pieslēgti; `ENFORCE = false`.
-- Apliecību darbam bez interneta neizsniedz, kamēr Worker nav `LICENCE_PRIVATE_KEY`. Testa vides publiskā atslēga ir būvē (`cloudflare/build-test.cjs`, no 0.87.0).
+- Pārbaude ar īstiem Google kontiem un īstām ierīcēm.
+- Citi pieteikšanās veidi un to piesaistīšana (pēc 1.0).
+- Publiskās vides Worker, datubāze un atslēgas.
 
 ## Īpašnieka soļi
 

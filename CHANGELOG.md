@@ -2,6 +2,13 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
+## [0.88.0] – 2027-01-02 (testa vidē)
+
+- Sākuma ekrānā redzami 2 bezmaksas izmēģinājumi, Google pieslēgšanās un licences stāvoklis; konta lapā licence un koda aktivizēšana (L46).
+- Testa vidē ieslēgta piekļuves kontrole: bez izmēģinājuma vai licences nevar sākt jaunu treniņu vai nodarbību; iesāktu neaptur, rezultāti paliek pieejami.
+- DRYRAY ADMIN: Pārskats, Lietotāji, Licences, Statistika un sistēma; licenci var izsniegt tieši no lietotāju saraksta.
+- Licences, izmēģinājumi un beta statuss piesaistīti iekšējam DRYRAY lietotāja ID (migrācija 0003, L45). Pārbaudīts tikai imitēti.
+
 ## [0.87.0] – 2027-01-02 (testa vidē)
 
 - Beta testētāju programma (L44, 10. posms): programmas nosacījumi pirms beta licences aktivizēšanas; atgriezeniskās saites anketas (#/anketa), kas gaida arī bez interneta; neaizpildīta obligātā anketa liedz sākt tikai jaunu sesiju.

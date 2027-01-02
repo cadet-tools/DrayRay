@@ -767,3 +767,10 @@ B, C un D ir tikai priekšlikumi; tie neaizstāj un nepārkārto apstiprinātos 
 
 CONTROL paliek neatkarīga, privāta izstrādes, aprobācijas un kvalitātes vide. Idejām tur vajag: identifikatoru, nosaukumu, aprakstu, prioritāti, datumu, konkurenta piemēru, statusu, saistītās prasības, posmu, atkarības un apstiprinājumu; ko sistēma neprot parādīt, paliek šajā tabulā. Jaunu CONTROL funkciju un progresa aprēķinu pārbūvi nedara bez Jāņa. Neveido jaunus programmas moduļus, nemaina dizainu, testa un publisko versiju, paralēlos darbus un citu aģentu progresa datus; arhivēto izglītības sadaļu neatjauno; šī uzdevuma dēļ pilno testu komplektu nepalaiž.
 
+### 02.01.2027. · konts, licences un ADMIN
+
+| Prasība | Stāvoklis |
+|---|---|
+| L45: licences, izmēģinājumi, beta un lietotāju uzskaite pie iekšējā DRYRAY ID; vēlāk vairāki pieteikšanās veidi bez apvienošanas pēc e-pasta | 0.88.0 zarā (migrācija 0003), pārbaudīts imitēti |
+| L46: sākuma ekrāns ar izmēģinājumiem, Google pieslēgšanos un skaidrojumu; konta lapa ar licenci un Drive; ieslēgta piekļuves kontrole; DRYRAY ADMIN četras sadaļas un licence tieši no lietotāju saraksta | 0.88.0 zarā, pārbaudīts imitēti; testa vidē gaida īpašnieka apstiprinājumu |
+| Citi pieteikšanās veidi un to piesaistīšana | pēc 1.0, nav sākts |
