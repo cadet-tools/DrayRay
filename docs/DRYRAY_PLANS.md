@@ -774,4 +774,4 @@ CONTROL paliek neatkarīga, privāta izstrādes, aprobācijas un kvalitātes vid
 | L45: licences, izmēģinājumi, beta un lietotāju uzskaite pie iekšējā DRYRAY ID; vēlāk vairāki pieteikšanās veidi bez apvienošanas pēc e-pasta | 0.88.0 zarā (migrācija 0003), pārbaudīts imitēti |
 | L46: sākuma ekrāns ar izmēģinājumiem, Google pieslēgšanos un skaidrojumu; konta lapa ar licenci un Drive; ieslēgta piekļuves kontrole; DRYRAY ADMIN četras sadaļas un licence tieši no lietotāju saraksta | 0.88.0 zarā, pārbaudīts imitēti; testa vidē gaida īpašnieka apstiprinājumu |
 | Citi pieteikšanās veidi un to piesaistīšana | pēc 1.0, nav sākts |
-| L47: CADET.LV Accounts & Licensing Standard V1.0, S01–S18, viena pilna licence, bez pēctermiņa | dokuments saglabāts; [atbilstība](uzdevumi/10_licences.md#cadetlv-standarts-v10-atbilstība) |
+| L49: CADET.LV Accounts & Licensing Standard V1.1 (aizstāj L47 V1.0), S01–S18, viena pilna licence, bez pēctermiņa | dokuments saglabāts; [atbilstība](uzdevumi/10_licences.md#cadetlv-standarts-atbilstība) |
