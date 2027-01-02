@@ -14,7 +14,7 @@ import { initScoreboard, recordSeries, replaceSeries } from './flow/scoreboard.j
 import { watchRounds } from './flow/rounds.js';
 import { DrillView, drillOptions, passMarkFor } from './drills/view.js';
 import { drill as drillById } from './drills/catalog.js';
-import { mixDrill } from './drills/mix.js';
+import { isCourse, mixDrill } from './drills/mix.js';
 import { onOpenScenario, onStudioContext } from './studio/start.js';
 import { prepBanner } from './studio/prepBanner.js';
 import { linkFits, linkOf, stamp } from './scenarios/link.js';
@@ -139,10 +139,15 @@ function persist() {
 
 // Sagatavošanā redzams, no kura Studio scenārija ieliktas izvēles.
 const lessonScenario = () => (ownRole === 'instructor' && linkFits(saved.setup.scenario, state) ? saved.setup.scenario : null);
+// Nodarbības izmēģinājums: rezultātus nesaglabā, kamēr izvēlēts tas pats scenārijs. Pieteiktiem dalībniekiem saglabā vienmēr.
+// Atzīmi neglabā: pēc lapas pārlādes rezultātus atkal saglabā, lai nekas nepazūd nemanot.
+let lessonTrial = false;
+const isLessonTrial = () => lessonTrial && !currentLesson() && !!lessonScenario();
 function showPrepScenario() {
   if (document.body.dataset.view !== 'prep') return;
   const link = saved.setup.scenario || null;
-  prepBanner(el('prepScenario'), { link, fits: linkFits(link, state),
+  prepBanner(el('prepScenario'), { link, fits: linkFits(link, state), trial: isLessonTrial(), canTry: !currentLesson(),
+    onTrial(on) { audio.click(); lessonTrial = on; showPrepScenario(); },
     onRestore() {
       audio.click();
       menu.setExercise(link);
@@ -154,6 +159,7 @@ function showPrepScenario() {
       // Jauktais bez sava scenārija nepastāv: tad paliek parasta precizitātes sērija.
       if (link.mix && state.exercise === link.exercise) { state.exercise = 'p5'; state.shotCount = exercise('p5').shots; }
       delete saved.setup.scenario;
+      lessonTrial = false;
       menu.sync();
       renderPrepCards();
     } });
@@ -179,6 +185,8 @@ const panel = new SettingsPanel({
     state.exercise = byShots(n);
     menu.sync();
     if (!session) return;
+    // Derīgās lapas mainās līdzi: sērijai ar punktiem vajag gredzenus, brīvajā treniņā der jebkura lapa.
+    session.setup.sheets = sheetsFor(state.exercise);
     // Cits šāvienu skaits vairs nav izaicinājums, kursa vingrinājums vai scenārijs; uz Studio atgriezties un izmēģināt var tāpat.
     soloTask = soloTask?.route === 'studio' ? { ...soloTask, ex: state.exercise, shots: n, scenario: null } : null;
     showScenarioNote();
@@ -369,7 +377,7 @@ async function startDrill(drill, assign = null) {
 function lessonResult(shooter, shots) {
   const lane = currentLesson() ? loadQueue()?.lanes[shooter.index - 1] : null;
   if (lane?.stage === 'ready' && shooter.name === laneNames()[shooter.index - 1]) queueActions.seriesDone(lane.id);
-  if (shots.length) recordSeries(shooter.index, shooter.name, shots);
+  if (shots.length && !isLessonTrial()) recordSeries(shooter.index, shooter.name, shots);
 }
 
 // Individuālais treniņš: vispirms drošība, tad starts. „Vēlreiz” to neatkārto.
@@ -401,11 +409,13 @@ onStartTask(startTask);
 async function openScenario(scenario, { mode = 'solo', trial = false } = {}) {
   if (launching) return;
   if (mode === 'leader') {
+    if (trial && currentLesson()) { toast('sc.trialLesson', 'warn'); return; }
     if (currentLesson() && !(await confirmAction({ title: 'sc.lessonTitle', text: 'sc.lessonText', ok: 'sc.lessonOk' }))) return;
     audio.click();
     saved.role = 'instructor';
     useRole('instructor');
     saved.setup.scenario = linkOf(scenario) || undefined;
+    lessonTrial = trial;
     if (scenario.mix) saved.setup.exercise = undefined; // mērķus iedala no jauna, arī ja sastāvs mainīts
     menu.applyScenario(scenario);
     showDistance();
@@ -455,7 +465,7 @@ function applyProfile(v) {
 function showScenarioNote() {
   const note = el('scenarioNote');
   const link = session?.setup.lesson ? lessonScenario() : soloTask?.scenario;
-  const key = soloTask?.trial ? 'sc.trialNote' : link && link.name !== el('appTitle').textContent ? 'sc.note' : '';
+  const key = (session?.setup.lesson ? isLessonTrial() : soloTask?.trial) ? 'sc.trialNote' : link && link.name !== el('appTitle').textContent ? 'sc.note' : '';
   note.classList.toggle('hidden', !key);
   if (key) put(note, key, { name: link?.name || '' });
 }
@@ -508,6 +518,14 @@ const renderCameraPicks = cameraPicks({
     if (session) panel.showSettings(session.settings);
     renderPosts();
   }
+});
+// Pieteikšanās atver nodarbību, un tās rezultātus saglabā: izmēģinājums beidzas.
+el('regDlg').addEventListener('close', () => {
+  if (!lessonTrial || !currentLesson()) return;
+  lessonTrial = false;
+  toast('sc.trialEnded', 'ok');
+  showPrepScenario();
+  showScenarioNote();
 });
 initFeed({ saved, store });
 initSideWidth();
@@ -592,7 +610,8 @@ async function launch(isSolo, friends = 0, task = null, assign = null) {
   const scored = ex.scored;
   // Scenārijs, kuram pieder rezultāts. Nodarbībā to pārbauda brīdī, kad sērija beidzas: vingrinājumu varēja nomainīt.
   const link = () => (assign ? (soloTask === assign ? assign.scenario : null) : !isSolo && !friends ? lessonScenario() : null);
-  const trial = !!assign?.trial;
+  // Nodarbībā to pārbauda sērijas beigās: pa to laiku varēja pieteikties dalībnieki vai mainīties vingrinājums.
+  const trial = () => (assign ? !!assign.trial : !isSolo && !friends && isLessonTrial());
   const shotCount = task ? Infinity : assign?.shots ? assign.shots : isSolo || friends ? shotsFor(ex, state.shotCount) : state.shotCount;
   const common = {
     deviceIds, cameraLabels, shotCount, detectionMode, cameraProfile, sheets: task?.drill.sheets ? [...new Set(task.drill.sheets.flat())] : sheetsFor(ex.id), windowSheets: (!task?.lesson && task?.drill.sheets) || null, ownSheets: (task?.lesson && task.drill.sheets) || null, openPhone: RELAY_URL ? openPhoneDialog : null,
@@ -609,7 +628,7 @@ async function launch(isSolo, friends = 0, task = null, assign = null) {
       shooter.distance = state.distance || null;
       // Izaicinājumu un kursa sēriju ieskaita tikai pilnu.
       const whole = isSolo && soloTask === assign && assign && shooter.shots.length >= shotCount ? assign : null;
-      const kept = scored && !trial && shooter.shots.length ? addResult({ exercise: ex.id, participant: isSolo ? 0 : shooter.index, group: !isSolo, distance: shooter.distance, shots: shooter.shots, task: whole?.tag() || '',
+      const kept = scored && !trial() && shooter.shots.length ? addResult({ exercise: ex.id, participant: isSolo ? 0 : shooter.index, group: !isSolo, distance: shooter.distance, shots: shooter.shots, task: whole?.tag() || '',
         ...stamp(link()),
         set: isSolo ? '' : current.setId,
         // Logā var jau būt nākamais dalībnieks (names): rezultāts pieder tam, kas šāva.
@@ -617,25 +636,28 @@ async function launch(isSolo, friends = 0, task = null, assign = null) {
       shooter.resultId = kept?.eventId || null;
       if (kept?.unsaved) toast('toast.historyFull', 'warn');
       whole?.done(kept);
-      if (scored && !trial && !isSolo && shooter.shots.length) recordSeries(shooter.index, shooter.name, shooter.shots);
+      if (scored && !trial() && !isSolo && shooter.shots.length) recordSeries(shooter.index, shooter.name, shooter.shots);
     },
     // Vadītājs labojis beigtu sēriju: tāpat jālabo vēsture un rezultātu ekrāns.
     onCorrect(shooter, before) {
       if (shooter.resultId) shooter.resultId = replaceResult(shooter.resultId, shooter.shots);
-      if (scored && !isSolo) replaceSeries(shooter.index, before, shooter.shots);
+      if (scored && !trial() && !isSolo) replaceSeries(shooter.index, before, shooter.shots);
     }
   };
   const current = new Session(isSolo
     // Individuālajam treniņam loga tveršanas izvēles glabā atsevišķi no nodarbības.
     ? { ...common, solo: true, shooterCount: 1, cameraCount: 1, names: [''], ...soloAreas(),
         onWindow: (i, key, value) => { const list = AREA_LISTS[key]; if (!list) return; ((saved.solo ||= {})[list] ||= [])[i] = value; store(); } }
-    : friends ? { ...common, shooterCount: friends, cameraCount: 1, names: [] }
+    : friends ? { ...common, shooterCount: friends, cameraCount: 1, names: [],
+        // Trasē katrai stacijai sava kamera; izvēli atceras nākamajai reizei.
+        ...(isCourse(task?.drill) ? { windowCameras: (saved.solo?.stationCameras || []).slice(0, friends), onCameraPick: (i, id) => { ((saved.solo ||= {}).stationCameras ||= [])[i] = id; store(); } } : {}) }
       : { ...common, lesson: true, shooterCount: state.shooterCount, cameraCount: state.cameraCount, names: names.slice(), blockedBy: (s) => laneBlock(s.index - 1),
         windowCameras: (state.windowCameras || []).slice(), windowTargets: state.windowTargets, windowModes: state.windowModes,
         windowAround: state.windowAround, windowRelease: state.windowRelease, windowControl: state.windowControl, windowView: state.windowView, windowZones: state.windowZones, windowMasks: state.windowMasks, windowMasksOn: state.windowMasksOn, windowExtra: state.windowExtra, windowPerTarget: state.windowPerTarget, windowZoom: state.windowZoom, windowLaser: state.windowLaser, windowPosts: state.windowPosts,
         // Loga mērķa, noteikšanas un kameras izvēli saglabā nākamajai reizei.
         onWindow: (i, key, value) => { const list = { target: 'windowTargets', mode: 'windowModes', ...AREA_LISTS }[key]; (state[list] ||= [])[i] = value; persist(); },
-        onCameraPick: (i, id) => { (state.windowCameras ||= [])[i] = id; persist(); } });
+        onCameraPick: (i, id) => { (state.windowCameras ||= [])[i] = id; persist(); },
+        onPosts: (i, list) => { (state.windowPosts ||= [])[i] = list; persist(); } });
   session = current;
   showScenarioNote();
   // Publiskā demonstrācija pēc šī zina, cik mērķu zīmēt imitētajā attēlā.
@@ -685,11 +707,14 @@ const seriesRuns = (shooter) => shooter.isCountdown || (shooter.isActive && !sho
 // Vai jebkura vadības lapa vada visus: vingrinājumā un tad, ja šauj viens. Citādi lapai ir savs dalībnieks (control/scope.js).
 const controlShared = (s) => !!drillView.run || s.setup.solo || s.shooters.length === 1;
 
+// Pārrāvuma dēļ apturētu trasi „Sākt” turpina, tāpēc tad tā nav aizņemta.
+const drillBusy = () => drillView.busy && !drillView.held;
+
 // Ko lapas pirmā poga tagad darīs: 'start', 'stop' vai 'wait' (sākt vēl nevar). Rāda dalībnieka loga lodziņš.
 function controlState(s, sheet) {
   const scope = controlShared(s) ? 'all' : controlScope(sheet);
   if (scope !== 'all') return s.shooters[scope - 1] && seriesRuns(s.shooters[scope - 1]) ? 'stop' : 'start';
-  if (drillView.run ? drillView.busy : s.isBusy) return 'stop';
+  if (drillView.run ? drillBusy() : s.isBusy) return 'stop';
   if (drillView.run && !drillView.canStart) return 'wait';
   return s.setup.solo && !el('soloSafe').checked ? 'wait' : 'start';
 }
@@ -711,7 +736,7 @@ function controlAction(zone, sheet = 0) {
   if (scope !== 'all') { controlOne(s.shooters[scope - 1], zone, scope); return; }
   const drillRun = drillView.run;
   const solo1 = s.setup.solo;
-  const busy = drillRun ? drillView.busy : s.isBusy;
+  const busy = drillRun ? drillBusy() : s.isBusy;
   if (zone === 'clear') {
     if (busy) { toast('control.busy', 'warn'); return; }
     if (drillRun) drillRun.stop(); else s.restartAll();
@@ -743,7 +768,7 @@ function voiceCommand(word) {
   const s = session, drillRun = drillView.run;
   if (!s?.shooters.length) return false;
   if (word === 'stop') {
-    if (drillRun) { if (!drillView.busy) return false; drillRun.stop(); return true; }
+    if (drillRun) { if (!drillBusy()) return false; drillRun.stop(); return true; }
     if (!s.shooters.some((sh) => sh.isCountdown || (sh.isActive && !sh.halted))) return false; // apturētu sēriju nepabeidz
     if (s.setup.solo) el('trainStop').click(); else s.stopAll();
     return true;
@@ -751,7 +776,7 @@ function voiceCommand(word) {
   // Dzirdēts, bet sākt nevar: pasaka, lai neizskatās, ka vārds nav uztverts.
   const cannot = () => { toast('listen.cannot', 'warn'); return false; };
   if (dialogOpen()) return cannot();
-  if (drillRun) return !drillView.busy && (!!drillView.start() || cannot());
+  if (drillRun) return !drillBusy() && (!!drillView.start() || cannot());
   if (s.shooters.some((sh) => sh.isLive || sh.isCountdown)) return false;
   if (s.shooters.some((sh) => sh.isPaused)) { s.togglePauseAll(); return s.shooters.some((sh) => sh.isLive); }
   if (s.setup.solo && !el('soloSafe').checked) { toast('control.notReady', 'warn'); return false; }

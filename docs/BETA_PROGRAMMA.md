@@ -4,7 +4,7 @@
 
 ## Prasības un stāvoklis
 
-Viss zemāk ir uzbūvēts un pārbaudīts **tikai imitēti** (`tests/audits/licences-serveris.cjs`: SQLite atmiņā, imitēts Google). Testa vidē vēl nav; ar īstu Cloudflare un Google nav pārbaudīts; īpašnieks nav aprobējis.
+Viss zemāk ir uzbūvēts un pārbaudīts **tikai imitēti** (`tests/audits/licences-serveris.cjs`: SQLite atmiņā, imitēts Google). Testa vidē ar 0.87.0; ar īstu Cloudflare un Google nav pārbaudīts; īpašnieks nav aprobējis.
 
 1. **Beta licences:** atsevišķs statuss bez administratora tiesībām; pilna funkcionalitāte bez maksas uz noteiktu termiņu; ADMIN izsniedz, pagarina, aptur, atsāk, atsauc un pārveido par maksas, bezmaksas vai atlaides licenci (lietotāja dati paliek).
 2. **Obligātās anketas:** pirmā pēc noteiktām lietošanas reizēm, nākamā pēc dienām vai reizēm, termiņš, obligātums, ierobežojums, individuāls atbrīvojums. Maksas lietotājiem brīvprātīgas.
@@ -23,4 +23,4 @@ Viss zemāk ir uzbūvēts un pārbaudīts **tikai imitēti** (`tests/audits/lice
 
 ## Turpināšanas punkts
 
-Zars `claude/project-thread-i44km8`. Atlicis: pilnais testu komplekts; testa vidē tikai ar īpašnieka „jā” (versiju saskaņo ar Studio darbu); tad aprobācijas soļi CONTROL un pārbaude ar īstu Cloudflare un Google.
+Atlicis: īpašnieka Cloudflare Secret `OWNER_EMAIL` un `LICENCE_PRIVATE_KEY`, publiskā atslēga programmā, aprobācija (CONTROL) un pārbaude ar īstu Cloudflare un Google.

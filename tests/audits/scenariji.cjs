@@ -266,6 +266,58 @@ const G = {
     ok('turpina bez scenārija', !(await saved(p)).setup.scenario && (await saved(p)).setup.exercise === 'p5' && await p.$('#prepScenario.hidden'));
     noErrors(p);
   },
+  // Izmēģināšana nodarbībā: neko neraksta vēsturē un tablo; slēdzis sagatavošanā; pieteikšanās to beidz.
+  async izmeginasana(b) {
+    const p = await open(b, { role: 'instructor', scenarios: [S('Otrdienas grupa', { id: 's-otrdiena' })] });
+    const series = () => p.evaluate(async () => (await import('/src/flow/scoreboard.js')).standings().length);
+    const shoot = async () => {
+      await p.evaluate(([u, pos]) => window.__sim.load(u, pos), [L.sheets.slice(0, 2), PLACES.slice(0, 2)]);
+      await L.start(p);
+      await p.waitForFunction(() => !document.querySelector('#startAllBtn').disabled && document.querySelectorAll('.shooter').length === 2, null, { timeout: 40000 });
+      const head = await note(p);
+      const phase = (word) => p.waitForFunction((w) => [...document.querySelectorAll('.shooter .phase')].every((e) => e.textContent.startsWith(w)), word, { timeout: 20000 });
+      await phase('Gatavs'); // pirms mērķi atrasti, programma sākt neļauj
+      await p.click('#startAllBtn');
+      await phase('Šauj');
+      await p.waitForTimeout(500);
+      for (let i = 0; i < 5; i++) { await shot(p, 0); await shot(p, 1); }
+      // Noslogotā datorā īss uzplaiksnījums var pazust: nepabeigtu sēriju pabeidz ar vēl vienu šāvienu.
+      const open = () => p.$$eval('.shooter', (l) => l.map((e, k) => (/Pabeigts/.test(e.querySelector('.phase').textContent) ? -1 : k)).filter((k) => k >= 0));
+      await p.waitForTimeout(2500);
+      for (let i = 0, left = await open(); i < 3 && left.length; i++, left = await open()) { for (const k of left) await shot(p, k); await p.waitForTimeout(1500); }
+      return head;
+    };
+    await card(p, 'Otrdienas grupa');
+    await p.click('[data-key=sc-try]');
+    await p.waitForSelector('#prepScenario:not(.hidden)');
+    ok('sagatavošanā redzams izmēģinājums', (await text(p, '#prepScenario')).includes('rezultātus nesaglabās'));
+    ok('ietilpst platumā', await fits(p));
+    await p.screenshot({ path: 'shots/scenarijs-izmeginasana-nodarbiba.png' });
+    await p.waitForFunction(() => window.cv?.Mat, null, { timeout: 40000 });
+    ok('treniņa virsrakstā izmēģinājums', (await shoot()).includes('Izmēģinājums'));
+    const shots = await p.$$eval('.shooter', (n) => n.map((e) => e.querySelector('.s-total').textContent === '50'));
+    ok('sērijas izšautas', shots.length === 2 && shots.every(Boolean), shots);
+    ok('vēsturē un tablo nekā nav', !(await results(p)).length && !(await series()));
+    // Otrreiz ar saglabāšanu: poga sagatavošanā.
+    await p.click('#backBtn');
+    await p.evaluate(() => { location.hash = '#/nodarbiba'; });
+    await p.click('[data-key=prep-trial]');
+    ok('izmēģinājumu izslēdz', (await text(p, '#prepScenario')).includes('Sagatavots no'));
+    ok('virsrakstā scenārijs', (await shoot()).includes('Scenārijs: Otrdienas'));
+    ok('tagad saglabā vēsturē un tablo', (await results(p)).length === 2 && (await series()) === 2);
+    await p.click('#backBtn');
+    // Pieteikšanās atver nodarbību: tās rezultātus saglabā vienmēr.
+    await p.evaluate(() => { location.hash = '#/nodarbiba'; });
+    await p.click('[data-key=prep-trial]');
+    await p.evaluate(async () => { (await import('/src/flow/lesson.js')).openLesson(); document.querySelector('#regDlg').showModal(); document.querySelector('#regDlg').close(); });
+    await p.waitForFunction(() => document.querySelector('#prepScenario').textContent.includes('Sagatavots no'));
+    ok('pēc pieteikšanās izmēģināt nevar', !(await p.$('[data-key=prep-trial]')));
+    await p.evaluate(() => { location.hash = '#/studio'; });
+    await card(p, 'Otrdienas grupa');
+    await p.click('[data-key=sc-try]');
+    ok('Studio pasaka, kāpēc nevar', (await text(p, '#toasts')).includes('Nodarbība jau notiek') && !!(await p.$('.studio')));
+    noErrors(p);
+  },
   // Režīmi: noklusējums pēc vides, otrs ar savu pogu; telefonā vadītāja nav; virs treniņa sākt nevar; angliski.
   async rezimi(b) {
     const list = [S('Abi', { id: 's-abi' }), S('Solo', { id: 's-solo', modes: 'solo' }), S('Grupai', { id: 's-grupai', modes: 'leader' })];
@@ -275,7 +327,7 @@ const G = {
     await card(p, 'Solo');
     ok('tikai individuālajam otras pogas nav', !(await p.$('[data-key=sc-use2]')));
     await card(p, 'Grupai');
-    ok('tikai vadītāja scenāriju izmēģināt individuāli nevar', !(await p.$('[data-key=sc-try]')) && (await p.textContent('.studio')).includes('nodarbības sagatavošana'));
+    ok('vadītāja scenāriju izmēģina nodarbībā', !!(await p.$('[data-key=sc-try]')) && (await p.textContent('.studio')).includes('nodarbības sagatavošana'));
     await p.click('[data-key=sc-use]');
     await p.waitForSelector('#prepScenario:not(.hidden)');
     ok('pārslēdz uz vadītāja vidi', (await saved(p)).role === 'instructor');

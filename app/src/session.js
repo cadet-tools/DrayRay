@@ -474,8 +474,10 @@ export class Session {
   // logs to paņem. Ja redzamais pieder logam, kura kamera to neredz, abi mērķus samaina. Jau noteiktu
   // (kalibrētu) mērķi neaiztiek.
   _claimTargets(now = performance.now()) {
-    const ids = (i) => Object.values(BASE_TARGETS[i].ids);
-    const sees = (s, i, need) => s.camera.ready && ids(i).filter((id) => s.camera.markers.some((m) => m.id === id)).length >= need;
+    // Kameras redzamie kodi vienreiz kadrā: mērķu ir daudz, un šo izsauc katrā kadrā.
+    const codes = new Map();
+    const seen = (c) => { if (!codes.has(c)) codes.set(c, new Set(c.markers.map((m) => m.id))); return codes.get(c); };
+    const sees = (s, i, need) => s.camera.ready && Object.values(BASE_TARGETS[i].ids).filter((id) => seen(s.camera).has(id)).length >= need;
     const unfound = (s) => s.mode === 'auto' && !s.H && !s.isActive;
     const free = (s) => unfound(s) && s.camera.ready;
     for (const s of this.shooters) {

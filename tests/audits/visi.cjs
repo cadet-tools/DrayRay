@@ -38,13 +38,13 @@ const JOBS = [
   { cmd: `ekrans.cjs ${PORT}` },
   { cmd: `merki.cjs ${PORT}` },
   { cmd: `studio.cjs ${PORT}` },
-  ...group('scenariji.cjs', ['individuali', 'vingrinajums', 'vaditajs', 'rezimi', 'iestatijumi', 'datori', 'jauktais']),
+  ...group('scenariji.cjs', ['individuali', 'vingrinajums', 'vaditajs', 'izmeginasana', 'rezimi', 'iestatijumi', 'datori', 'jauktais']),
   // Abas uz GitHub ilgst 140–160 s (180 s ir par maz rezervei); pārbaudes tās pašas.
   { cmd: `kameras.cjs ${PORT}`, limit: 300000 },
   { cmd: `kameras.cjs ${PORT} nodarbiba` },
   { cmd: `labojumi.cjs ${PORT}` },
   ...group('bridinajumi.cjs', ['kartites', 'nepareizs', 'vairaki', 'atskirt', 'kameras']),
-  ...group('mekle.cjs', ['mekle', 'jauta', 'serija', 'divi', 'dala', 'numurs']),
+  ...group('mekle.cjs', ['mekle', 'jauta', 'serija', 'divi', 'dala', 'numurs', 'zonas', 'kodi']),
   { cmd: `rezultati.cjs ${PORT}` },
   { cmd: `progress.cjs ${PORT}` },
   { cmd: `parskats.cjs ${PORT}` },
@@ -69,6 +69,7 @@ const JOBS = [
   { cmd: `projektors.cjs ${PORT}` },
   // Uztveršanas etalons: tie paši kadri, tie paši notikumi.
   { cmd: `dzinejs.cjs ${PORT}` },
+  ...group('trase.cjs', ['redaktors', 'stacijas', 'parravums', 'vaditajs']),
   ...group('lapas.cjs', ['katalogs', 'druka', 'biblioteka', 'vadiba']),
   // Uztveršanas pamats: imitēti punkti zināmās vietās. K1–K6 šeit netiek vērtētas.
   { cmd: `suite.cjs app ${PORT} score`, expect: '[[10,9,8,5,0]]' }

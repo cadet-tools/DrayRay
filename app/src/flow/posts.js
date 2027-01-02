@@ -1,7 +1,7 @@
 // Dalībnieka papildu kameras individuālajā treniņā: katrai savs mērķis, priekšskats un stāvoklis.
 // Uztveršanu un šāvienus dara Session/Shooter; šeit tikai izvēle un attēls.
 import { TARGET_CONFIG } from '../config.js';
-import { PERSON_TARGETS } from '../engine/extraTarget.js';
+import { MAX_SETS } from '../targets/codes.js';
 import { el } from '../dom.js';
 import { put, t } from '../i18n.js';
 import { audio } from '../audio.js';
@@ -20,7 +20,7 @@ export function postPicks({ getSession, onChange }) {
   // Saglabā tikai to, ko var atjaunot: mērķi, ierīci un tās nosaukumu (identifikators telefonā mainās).
   const save = (shooter) => onChange(shooter.posts.map((x) => ({ target: x.index, deviceId: x.camera.requestedDeviceId, label: x.camera.label || '' })));
   const freeDevices = (session) => devices.filter((d) => !session.cameras.some((c) => c.requestedDeviceId === d.deviceId || c.deviceId === d.deviceId));
-  const freeTargets = (shooter) => Array.from({ length: PERSON_TARGETS }, (_, i) => i).filter((i) => !shooter.holds(i) && !shooter.targetOwner?.(i));
+  const freeTargets = (shooter) => Array.from({ length: MAX_SETS }, (_, i) => i).filter((i) => !shooter.holds(i) && !shooter.targetOwner?.(i));
 
   // Darbības pa vienai: divi ātri spiedieni nedrīkst atvērt vienu kameru divreiz.
   const act = (fn) => {

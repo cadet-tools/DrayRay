@@ -2,6 +2,7 @@
 // Katru daļu vērtē tās pašas noteikums (rules/), skaitot tikai tās lapas šāvienus; daļu punktus saskaita kopā.
 //   order 'together': visas lapas reizē, laiks visām no signāla.
 //   order 'turns': daļas pēc kārtas; nākamā sākas, kad iepriekšējā pabeigta vai beidzies tās laiks. Vienādai lapai viens mērķis.
+//   order 'course': trase (trase.js): tas pats pēc kārtas, bet katra daļa ir stacija ar savu mērķi, mēra pārejas un kļūdām ir sods.
 import { TARGET_CONFIG } from '../config.js';
 import { EXERCISES } from '../exercises.js';
 import { sheetById } from '../targets/catalog.js';
@@ -10,10 +11,13 @@ import { zoneMax } from '../targets/zoneHit.js';
 import { drill } from './catalog.js';
 import { finished, plan, result } from './rules.js';
 import { RULES } from './rules/index.js';
+import { COURSE, PENALTY, STATIONS, courseTotals, stationRow } from './trase.js';
 
 export const MIX_ID = 'mix';
 export const PARTS = { min: 2, max: 4 };
-export const ORDERS = ['together', 'turns'];
+export const ORDERS = ['together', 'turns', COURSE];
+export const isCourse = (mix) => mix?.order === COURSE;
+export const maxParts = (order) => (order === COURSE ? STATIONS : PARTS.max);
 export const POINTS = [1, 2, 5, 10, 20];
 export const LIMIT = 600; // daļas laika limits, sekundes
 
@@ -46,11 +50,12 @@ export function cleanPart(raw) {
     points: isTask(id) ? (POINTS.includes(raw.points) ? raw.points : 10) : null };
 }
 export function cleanMix(raw) {
-  const parts = (Array.isArray(raw?.parts) ? raw.parts : []).slice(0, PARTS.max).map(cleanPart).filter(Boolean);
-  return { order: ORDERS.includes(raw?.order) ? raw.order : ORDERS[0], start: raw?.start === 'nejauss' ? 'nejauss' : 'signals', parts };
+  const order = ORDERS.includes(raw?.order) ? raw.order : ORDERS[0];
+  const parts = (Array.isArray(raw?.parts) ? raw.parts : []).slice(0, maxParts(order)).map(cleanPart).filter(Boolean);
+  return { order, start: raw?.start === 'nejauss' ? 'nejauss' : 'signals', parts, ...(order === COURSE ? { penalty: int(raw.penalty, 0, PENALTY.max, PENALTY.usual) } : {}) };
 }
 
-// Kurā mērķī (no 0) ir katra daļa. Pēc kārtas viena lapa der vairākām daļām; reizē katrai daļai sava.
+// Kurā mērķī (no 0) ir katra daļa. Pēc kārtas viena lapa der vairākām daļām; reizē un trasē katrai daļai sava.
 export function windowsOf(mix) {
   const list = [];
   const at = mix.parts.map((p) => {
@@ -82,7 +87,7 @@ export function mixDrill(mix, name) {
       drill: { ...d, shots: p.shots ?? d.shots, timeLimit: p.seconds, pass: null } };
   });
   const memory = parts.some((p) => p.drill.rule === 'atmina');
-  return { id: MIX_ID, name: { lv: name, en: name }, rule: MIX_ID, order: mix.order, parts, sheets, memory, shots: null, timeLimit: null, shotTime: null,
+  return { id: MIX_ID, name: { lv: name, en: name }, rule: MIX_ID, order: mix.order, penalty: mix.penalty || 0, parts, sheets, memory, shots: null, timeLimit: null, shotTime: null,
     start: memory ? 'nejauss' : mix.start, sequence: null, pass: null, targets: { count: sheets.length, kind: 'aplis' } };
 }
 
@@ -99,16 +104,19 @@ export function maxOf(part, partPlan, fired = 0) {
 const since = (s, from) => s.t > from || (!from && s.t === 0);
 
 // Viena daļa: pa vienam šāvienam, līdz uzdevums izpildīts. Beidzas ar pēdējo šāvienu vai laika limitu.
-function runPart(part, shots, ctx, from, now) {
+function runPart(part, shots, ctx, from, now, course) {
   const d = part.drill, until = d.timeLimit === null ? Infinity : from + d.timeLimit;
-  const list = shots.filter((s) => s.target === part.window + 1 && since(s, from) && s.t <= until).map((s) => ({ ...s, t: s.t - from }));
+  const own = shots.filter((s) => s.target === part.window + 1 && since(s, from) && s.t <= until);
+  // Trasē uzdevuma laiks sākas ar pirmo šāvienu stacijā: pirms tam ir pāreja.
+  const zero = course && own.length ? own[0].t : from;
+  const list = own.map((s) => ({ ...s, t: s.t - zero }));
   let r = result(d, [], ctx), used = [], kept = [], done = false;
   for (const s of list) {
     used.push(s);
     const next = result(d, used, ctx);
     // Uzdevumā punkti ir par izpildītu vietu, atņemšanā par derīgi atņemto, citur par trāpījumu.
     const score = part.points ? (next.progress > r.progress ? part.points : 0) : d.rule === 'atpakal' ? r.left - next.left : next.shots[next.shots.length - 1].score;
-    kept.push({ ...s, score, t: s.t + from });
+    kept.push({ ...s, score, t: s.t + zero });
     r = next;
     done = finished(d, r);
     if (done) break;
@@ -121,15 +129,16 @@ const mix = {
   plan: (d, targets, random) => ({ parts: d.parts.map((p) => plan(p.drill, 1, random)) }),
   // ctx.now: sekundes kopš signāla; bez tā kārta jau beigusies.
   evaluate(out, list, d, ctx) {
-    const now = ctx.now ?? Infinity, turns = d.order === 'turns';
+    const now = ctx.now ?? Infinity, course = d.order === COURSE, turns = course || d.order === 'turns';
     let from = 0;
     out.parts = d.parts.map((part, i) => {
       const own = { ...ctx, ...ctx.parts[i] };
-      const x = from === null ? { result: result(part.drill, [], own), shots: [], end: null, state: 'wait' } : runPart(part, list, own, from, now);
+      const x = from === null ? { result: result(part.drill, [], own), shots: [], end: null, state: 'wait' } : runPart(part, list, own, from, now, course);
       // Pēc kārtas: šāvieni citās lapās, kamēr notiek šī daļa.
       const stray = turns && from !== null ? list.filter((s) => s.target !== part.window + 1 && since(s, from) && s.t <= (x.end ?? now)).length : 0;
       const row = { ...x, from: from ?? 0, stray, score: x.shots.reduce((sum, s) => sum + s.score, 0), max: maxOf(part, own, x.shots.length),
         seconds: from === null || !x.shots.length ? null : (x.end ?? x.shots[x.shots.length - 1].t) - from };
+      if (course) Object.assign(row, stationRow(part, row, own));
       if (turns) from = x.end;
       return row;
     });
@@ -140,6 +149,7 @@ const mix = {
     out.over = out.parts.every((p) => p.end !== null);
     out.done = out.parts.every((p) => p.state === 'done');
     out.time = out.shots.length ? out.shots[out.shots.length - 1].t : null;
+    if (course) courseTotals(out, d);
     out.active = turns ? out.parts.findIndex((p) => p.state === 'now') : -1;
   },
   finished: (d, r) => r.over,

@@ -2,6 +2,20 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
+## [0.87.0] – 2027-01-02 (testa vidē)
+
+- Beta testētāju programma (L44, 10. posms): programmas nosacījumi pirms beta licences aktivizēšanas; atgriezeniskās saites anketas (#/anketa), kas gaida arī bez interneta; neaizpildīta obligātā anketa liedz sākt tikai jaunu sesiju.
+- DRYRAY ADMIN: sadaļa „Beta testētāji” ar anketu veidotāju, testētāju sarakstu, atbildēm, kopsavilkumu, filtriem un CSV; licenci var apturēt un beta licenci pārveidot.
+- Datubāzes migrācija 0002; privātuma politika un noteikumi papildināti. Pārbaudīts tikai imitēti.
+
+## [0.86.0] – 2027-01-02 (testa vidē)
+
+- Trases ar stacijām (06-03): Studio „Jauna trase” saliek 2–8 stacijas, katrai savs uzdevums, mērķis un kamera vai telefons. Rezultātā pārejas un šaušanas laiks katrā stacijā, kļūdas un kopējais laiks ar sodu (parasti 5 s par kļūdu). Darbojas individuāli un vadītāja nodarbībā.
+- Ja trases vidū pazūd tās stacijas kamera, kurā šauj, pulkstenis apstājas un pēc atjaunošanas trasi var turpināt.
+- Scenāriju bez saglabāšanas var izmēģināt arī vadītāja nodarbībā: to ieslēdz Studio vai sagatavošanas skatā, un vēsturē un tablo nekas netiek ierakstīts. Nodarbībai ar pieteiktiem dalībniekiem rezultātus saglabā vienmēr.
+- Brīvajā treniņā lapai ar zonām rāda punktus pēc tās zonām, arī rezultātā (07-08). Gredzenu lapai brīvajā treniņā punktu nav, tāpat kā līdz šim; brīvo treniņu nesaglabā.
+- Kamera atpazīst lapas ar visiem numuriem 1–48 (07-07). Vienam cilvēkam reizē ir līdz 12 mērķiem; izvēlē 13–48 atver atsevišķa poga. Pārbaudīts tikai ar imitētu kameru.
+
 ## [0.85.0] – 2027-01-02 (testa vidē)
 
 - Licences (10-01, 10-03, 10-04), tikai testa videi: DRYRAY API uz Cloudflare Workers un D1 (lietotāju reģistrs, aktivizācijas kodi, 30 dienu apliecība, dienas lietojuma skaitītāji) un īpašnieka panelis DRYRAY ADMIN. Beta testētāja statuss un terminēta bezmaksas licence ar filtru un statistiku. Sākšanu vēl nebloķē. Privātuma politika papildināta.

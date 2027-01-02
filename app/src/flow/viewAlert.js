@@ -2,11 +2,10 @@
 // Tikai rāda. Uztveršanu, kalibrāciju un sērijas gaitu nemaina.
 import { opencvState } from '../aruco-opencv.js';
 import { isPhoneCamera } from '../camera.js';
-import { PERSON_TARGETS } from '../engine/extraTarget.js';
 import { applyHomography } from '../homography.js';
 import { put, putRaw } from '../i18n.js';
 import { sheetById } from '../targets/catalog.js';
-import { targetSet } from '../targets/codes.js';
+import { MAX_SETS, targetSet } from '../targets/codes.js';
 import { SAME } from '../targets/fits.js';
 import { sheetImage } from '../targets/picture.js';
 import { sheetNames } from '../targets/sheetWatch.js';
@@ -79,7 +78,7 @@ const idList = ({ topLeft, topRight, bottomRight, bottomLeft }) => [topLeft, top
 function targetAlert(camera, ids, n, title, wait) {
   const seen = seenCodes(camera, ids), count = seen.filter(Boolean).length;
   // Kadrā ir cita numura lapa: „parādi visu lapu” te maldinātu.
-  const other = count ? 0 : Array.from({ length: PERSON_TARGETS }, (_, i) => i + 1).find((k) => k !== n && seenCodes(camera, Object.values(targetSet(k))).every(Boolean));
+  const other = count ? 0 : Array.from({ length: MAX_SETS }, (_, i) => i + 1).find((k) => k !== n && seenCodes(camera, Object.values(targetSet(k))).every(Boolean));
   return { art: 'target', title, hint: other ? 'alert.otherHint' : 'alert.targetHint', params: other ? { n, other } : { n: count }, code: 'SCAN_TGT_03', small: true, seen, wait };
 }
 

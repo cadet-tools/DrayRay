@@ -24,9 +24,10 @@ export function watchGroup(getSession) {
     for (const shooter of session.shooters) {
       let view = views.get(shooter);
       // Zonu lapas vingrinājumā arī grafiskais mērķis ir tā lapa.
-      if (!view || view.sheet !== shooter.sheet) {
+      const sheet = shooter.sheetFor();
+      if (!view || view.sheet !== sheet) {
         view?.svg.remove();
-        view = { svg: targetSvg(TARGET_CONFIG, '', shooter.sheet), sheet: shooter.sheet, n: -1 };
+        view = { svg: targetSvg(TARGET_CONFIG, '', sheet), sheet, n: -1 };
         view.svg.classList.add('live-target', 'hidden');
         shooter.root.querySelector('.view-target').append(view.svg);
         views.set(shooter, view);

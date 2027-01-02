@@ -14,7 +14,7 @@ Trīs staciju trase (imitētas ierīces) strādā tiešsaistē, bez interneta un
 
 ## Stāvoklis 02.01.2027.
 
-**Uzbūvēts** zarā `claude/project-thread-p5tgyi`, pārbaudīts tikai ar imitāciju. **Testa vidē nav**: versijai vajag īpašnieka „jā”.
+**Testa vidē ar 0.86.0**, pārbaudīts tikai ar imitāciju; gaida īpašnieka pārbaudi.
 
 | Darbs | Stāvoklis |
 |---|---|
@@ -33,11 +33,11 @@ Trīs staciju trase (imitētas ierīces) strādā tiešsaistē, bez interneta un
 
 **Kods:** `app/src/drills/trase.js` (aprēķins), `traseView.js` (ekrāni un ieraksts), `stationPicks.js` (kameru izvēle), `run.js` (pauze `hold`), `app/src/studio/mix.js`. Dati: [kopīgie dati](../nodosana/PARALELA_IZSTRADE.md#6-kopīgie-dati). `shooter.js` mainīts tikai loga virsraksts un gaidīšanas teksts; uztveršana nav aiztikta.
 
-**Pilnais komplekts** uz `93f7ca9` (0.84.0 un trases): 194 no 194 grupām, 3604 pārbaudes, imitācija (02.01.2027.).
+**Pilnais komplekts** kopā ar Studio jauninājumiem un 0.85.0 (`2b255d0`): 198 no 198 grupām, 3681 pārbaude, imitācija (02.01.2027.).
 
 **Testi:** `tests/audits/trase.cjs` (`redaktors`, `stacijas`, `parravums`, `vaditajs`) un aprēķins `drilli-logika.mjs`.
 
-**Aprobācijas soļi** (CONTROL ieraksta, kad versija ir testa vidē):
+**Aprobācijas soļi** (CONTROL AP-174 līdz AP-178):
 1. Studio izveido trasi ar trim stacijām, saglabā un izdrukā lapas.
 2. Individuāli: katrai stacijai sava kamera, vismaz viena no tām telefons uz statīva; izšauj un salīdzina laiku ar hronometru.
 3. Tīši kļūdies (cits mērķis, cita stacija): sods pieskaitīts.

@@ -6,7 +6,7 @@ import { sheetById } from '../targets/catalog.js';
 import { zoneInfo } from '../targets/zoneHit.js';
 import { scoreOf } from '../scoring.js';
 import { zoneAt } from '../targets/zoneHit.js';
-import { ownTargets, sheetIdOf } from './mix.js';
+import { isCourse, ownTargets, sheetIdOf } from './mix.js';
 import { finished, firstWins, knockoutLoser, plan, reactionStandings, reactionWinner, result, ruleOf, winner } from './rules.js';
 
 export const DELAY = [2000, 5000]; // nejaušais signāls, ms
@@ -30,7 +30,7 @@ export class DrillRun {
     this.lesson = lesson;
     this.targets = lesson ? drill.targets.count : Math.max(...this.players.map((p) => p.shooters.length));
     this.minPlayers = drill.duel ? 2 : 1;
-    this.phase = 'ready'; // ready | count | wait | go | between | done
+    this.phase = 'ready'; // ready | count | wait | go | hold | between | done
     this.round = 1;
     this.plan = {};
     this.note = null;     // { key, params } paziņojums dalībniekiem
@@ -50,6 +50,7 @@ export class DrillRun {
   missingTargets(s) { return this.lesson && this.targets > 1 && s.extras.length + 1 < this.targets; }
 
   start() {
+    if (this.phase === 'hold') return this._resume();
     if (this.running) return false;
     if (this.phase === 'done') this._resetMatch();
     if (!this.isReady) { this._set('ready', { key: 'drill.needTarget' }); return false; }
@@ -92,6 +93,9 @@ export class DrillRun {
     this.session.stopAnnounced = true;
     this.session.setId = Date.now().toString(36);
     this.forfeit = new Set();
+    this.asleep = new Map();
+    this.skews = new Map();
+    this.heldMs = 0;
     this.plan = plan(this.drill, this.targets, this.random);
     const playing = this.alive.map((i) => this.players[i]);
     this.players.forEach((p) => { p.shots = []; p.result = null; });
@@ -146,8 +150,52 @@ export class DrillRun {
 
   // Kamera pazuda vai lapa paslēpta: kārtu sāk no jauna ar „Sākt”.
   _interrupted() {
+    if (isCourse(this.drill) && this.phase === 'go') return this._courseGap();
     if (!this.playing.some((s) => s.isPaused || s.camera.error)) return false;
     this._fail('drill.interrupted');
+    return true;
+  }
+
+  // ---------- Trase: pārrāvums kādā stacijā ----------
+  // Logi, kuros tagad jāšauj: individuāli tās stacijas logs, kura notiek; nodarbībā dalībnieka logs.
+  get needed() {
+    return this.players.flatMap((p) => (this.lesson ? p.shooters : [p.shooters[this.drill.parts[p.result ? p.result.active : 0]?.window]])).filter((s) => s && this.playing.includes(s) && !s.isDone);
+  }
+  get canGo() { return this.phase === 'hold' ? this.needed.every(ready) : this.isReady; }
+
+  // Pazudusi kamera aptur trasi tikai tad, ja tajā stacijā tagad jāšauj. Citā stacijā logs gaida un pats atsākas.
+  _courseGap() {
+    const broken = (s) => s.isPaused || !!s.camera.error;
+    this._sleepers();
+    if (this.needed.some(broken)) { this._hold(); return true; }
+    this.playing.filter((s) => s.isPaused && ready(s)).forEach((s) => this._wake(s));
+    return false;
+  }
+  // Loga pulkstenis pauzē stāv, trases pulkstenis iet: starpību pieskaita loga nākamajam šāvienam.
+  _sleepers() { this.playing.filter((s) => s.isPaused && !this.asleep.has(s)).forEach((s) => this.asleep.set(s, { at: s._pausedAt, held: this.heldMs })); }
+  _wake(s) {
+    const { at, held } = this.asleep.get(s), ms = performance.now() - at - (this.heldMs - held);
+    s.resume();
+    if (s.isPaused) return;
+    this.asleep.delete(s);
+    this.skews.set(s, [...(this.skews.get(s) || []), { n: s.shots.length, s: ms / 1000 }]);
+  }
+  _hold() {
+    this.heldAt = performance.now();
+    this.playing.forEach((s) => s.pause());
+    this._sleepers();
+    this.audio.wrong?.();
+    this._set('hold', { key: 'trase.hold' });
+  }
+  // „Turpināt”: pauzes laiku trasei nepieskaita.
+  _resume() {
+    if (!this.canGo) { this.onChange(); return false; }
+    const ms = performance.now() - this.heldAt;
+    this.signalAt += ms;
+    this.heldMs += ms;
+    this.playing.filter((s) => s.isPaused && ready(s)).forEach((s) => this._wake(s));
+    this.audio.countBeep(true);
+    this._set('go');
     return true;
   }
 
@@ -159,8 +207,9 @@ export class DrillRun {
       // Nodarbībā dalībnieka mērķus numurē pēc kārtas: 1, 2, 3, lai kādi mērķi būtu pozīcijā.
       const own = this.lesson && this.targets > 1 ? [s.targetIndex, ...s.extras.map((e) => e.index)].sort((a, b) => a - b) : null;
       const mixed = this.lesson && this.drill.parts ? ownTargets(s) : null;
-      for (const x of s.shots) {
-        at += x.time || 0;
+      const skews = this.skews.get(s) || [];
+      for (const [k, x] of s.shots.entries()) {
+        at += (x.time || 0) + skews.reduce((sum, w) => sum + (w.n === k ? w.s : 0), 0);
         if (mixed) { list.push(this._mixedShot(s, x, mixed, at)); continue; }
         // Jauktajā vingrinājumā katram logam sava lapa; mērķi numurē pēc logiem.
         const sheet = this.drill.parts ? s.sheet : this.drill.sheet && sheetById(this.drill.sheet);

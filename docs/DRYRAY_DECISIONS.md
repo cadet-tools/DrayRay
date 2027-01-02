@@ -144,6 +144,7 @@ Jāņa lēmumi; CONTROL L28–L34. Aizstāj agrākos, kur tie atšķiras; pārē
 |---|---|---|
 | L40 | „Centrālajai produkta datubāzei esam izvēlējušies Cloudflare D1, par kuru atbildēs Jāņa konts.” | konti, licences un citi centrālie dati ir Cloudflare D1; 10. posma plānā aizstāj Apps Script licenču serveri ar Google tabulu. Lietotāja treniņu dati paliek viņa Google Drive (L37); telefona savienojuma starpnieks nemainās |
 | 0.83.0 | „Atļauju izvietot jauno Studio versiju esošajā DRYRAY testa vidē pēc sekmīgām pārbaudēm.” | atļauja šai versijai; zonu punkti brīvajā treniņā (07-08) un kodi 13.–48. (07-07) tajā nav un gaida atsevišķu „jā” |
+| L43 | Izvēlēts „Abus” uz jautājuma „Vai būvēt punktus pa zonām brīvajā treniņā un mērķu kodus 13.–48.?” | 07-08 un 07-07 būvē; kodus pārbauda ar īstu kameru; testa vidē tikai ar atsevišķu „jā” |
 
 ### 01.01.2027. 22:31: testa vide, dalībnieku datu parole, D1
 

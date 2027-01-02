@@ -17,6 +17,7 @@ import { isDaily } from '../challenge/daily.js';
 import { valueText } from './valueText.js';
 import { curveOf, measureOf, mixKey, weekStats } from './progress.js';
 import { recordParts, sheetFor } from '../drills/mixView.js';
+import { secondsText, stationText } from '../drills/traseView.js';
 import { printReport } from './report.js';
 import { compareView } from './rounds.js';
 import { hasTargets, targetTable } from './targetSplit.js';
@@ -44,13 +45,16 @@ const person = (r) => r.name || t('hist.participant', { n: r.participant });
 const lesson = (r) => !!(r.name || r.groupName);
 
 // Jauktais: katrai daļai savs mērķis ar tās trāpījumiem un punktiem.
-const mixTargets = (r) => h('div', { class: 'hist-mix' }, ...recordParts(r).map((p) => {
+const mixTargets = (r) => h('div', { class: 'hist-mix' }, ...recordParts(r).map((p, i) => {
+  const station = r.mix.course?.stations[i];
   const svg = targetSvg(TARGET_CONFIG, p.name, sheetFor(drill(p.ex))).zoomable();
   svg.setShots(p.list, { traces: true, connect: true });
-  return h('figure', {}, svg, h('figcaption', {}, h('b', {}, p.name), ` ${p.list.reduce((n, s) => n + s.score, 0)} / ${p.max}`));
+  return h('figure', {}, svg, h('figcaption', {}, h('b', {}, p.name), ` ${p.list.reduce((n, s) => n + s.score, 0)} / ${p.max}`, station ? h('span', { class: 'hist-station' }, stationText(station)) : null));
 }));
+// Trases iznākums ir laiks kopā ar sodu.
+const courseTime = (r) => (r.mix?.course ? `${t('trase.final')} ${secondsText(r.mix.course.final)}` : '');
 
-const title = (r) => [name(r), isDaily(r) ? t('home.daily') : '', r.scenarioName && !r.mix ? t('sc.note', { name: r.scenarioName }) : '', r.groupName, r.group ? person(r) : '', r.distance ? `${r.distance} m` : ''].filter(Boolean).join(' · ');
+const title = (r) => [name(r), courseTime(r), isDaily(r) ? t('home.daily') : '', r.scenarioName && !r.mix ? t('sc.note', { name: r.scenarioName }) : '', r.groupName, r.group ? person(r) : '', r.distance ? `${r.distance} m` : ''].filter(Boolean).join(' · ');
 
 // Viena sērija atsevišķā skatā: mērķis vidū, tabula, atskaņošana, iepriekšējā, nākamā un krustiņš.
 function openViewer(list, start, all) {

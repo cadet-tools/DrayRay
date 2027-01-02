@@ -22,6 +22,7 @@ export class SoloView {
     this.train = targetSvg(TARGET_CONFIG);
     this.result = targetSvg(TARGET_CONFIG).zoomable();
     this.traces = true;
+    this.sheet = null;
     el('trainTarget').append(this.train);
     el('trainAlert').innerHTML = `<div class="va-card">${ALERT_BODY}</div>`;
     this.alert = viewAlert(el('trainAlert'));
@@ -65,6 +66,16 @@ export class SoloView {
     this.update();
   }
 
+  // Brīvajā treniņā ar zonu lapu rāda tās zīmējumu un punktus; rezultātu tāpat nesaglabā.
+  _useSheet(sheet) {
+    if (sheet === this.sheet) return;
+    this.sheet = sheet;
+    const train = targetSvg(TARGET_CONFIG, '', sheet), result = targetSvg(TARGET_CONFIG, '', sheet).zoomable();
+    this.train.replaceWith(train);
+    this.result.replaceWith(result);
+    Object.assign(this, { train, result });
+  }
+
   close() { this.exercise = null; this.view = ''; }
 
   _setView(view) {
@@ -78,6 +89,7 @@ export class SoloView {
     const shooter = session?.shooters[0];
     const scored = this.exercise.scored;
     if (!shooter) { this._setView('start'); el('soloStart').disabled = true; put(el('soloStart'), 'solo.waitCamera'); return; }
+    this._useSheet(scored ? null : shooter.sheetFor());
     const { state, shots } = shooter;
     const running = shooter.isActive;
     // Sērija bez neviena šāviena pēc pārtraukšanas ir atpakaļ pie starta.
@@ -104,7 +116,7 @@ export class SoloView {
 
     // Rezultātā kameras stāvoklis neko nemaina; pārzīmēšana pārtrauktu atskaņošanu.
     const live = view === 'result' ? [] : [state, shooter.prepShots.length, shooter.shotCount, shooter.countLabel, shooter.cameras.map((c) => c.error).join(), shooter.anyProblem];
-    const key = [view, shots.length, ...live, this.traces, document.documentElement.lang].join('|');
+    const key = [view, this.sheet?.id, shots.length, ...live, this.traces, document.documentElement.lang].join('|');
     if (key === this.key) return;
     this.key = key;
     if (view === 'start') this._renderTest(shooter);
@@ -136,10 +148,11 @@ export class SoloView {
     const of = Number.isFinite(shotCount);
     if (of) put(el('trainShot'), 'solo.shotOf', { n: Math.min(shots.length + 1, shotCount), of: shotCount });
     else put(el('trainShot'), 'solo.shotN', { n: shots.length + 1 });
-    put(el('trainLabel'), scored ? 'score.points' : 'solo.hits');
+    const points = scored || !!this.sheet;
+    put(el('trainLabel'), points ? 'score.points' : 'solo.hits');
     const total = shots.reduce((s, x) => s + x.score, 0);
-    putRaw(el('trainTotal'), String(scored ? total : shots.length));
-    el('trainLastBox').classList.toggle('hidden', !scored);
+    putRaw(el('trainTotal'), String(points ? total : shots.length));
+    el('trainLastBox').classList.toggle('hidden', !points);
     putRaw(el('trainLast'), shots.length ? String(shots[shots.length - 1].score) : '—');
     this.train.setShots(shots);
     el('trainChips').replaceChildren(...Array.from({ length: of ? shotCount : 0 }, (_, i) => {
@@ -167,15 +180,16 @@ export class SoloView {
   _renderResult(shooter, scored) {
     const { shots } = shooter;
     const total = shots.reduce((s, x) => s + x.score, 0);
-    put(el('resultLabel'), scored ? 'solo.yourResult' : 'solo.hits');
-    putRaw(el('resultTotal'), String(scored ? total : shots.length));
-    el('resultOf').classList.toggle('hidden', !scored);
-    if (scored) put(el('resultOf'), 'solo.of', { n: shots.length * TARGET_CONFIG.rings });
+    const points = scored || !!this.sheet;
+    put(el('resultLabel'), points ? 'solo.yourResult' : 'solo.hits');
+    putRaw(el('resultTotal'), String(points ? total : shots.length));
+    el('resultOf').classList.toggle('hidden', !points);
+    if (points) put(el('resultOf'), 'solo.of', { n: shooter.maxPoints(shots) });
     put(el('resultTime'), 'score.timeTotal', { s: num(shots.reduce((s, x) => s + (x.time || 0), 0), 2) });
     el('resultDistance').classList.toggle('hidden', !shooter.distance);
     if (shooter.distance) putRaw(el('resultDistance'), `${t('dist.label')}: ${shooter.distance} m`);
     el('resultFree').classList.toggle('hidden', scored);
-    el('resultPointsHead').classList.toggle('hidden', !scored);
+    el('resultPointsHead').classList.toggle('hidden', !points);
     const highlight = this._highlight = (i) => {
       this.result.highlight(i);
       [...el('resultRows').children].forEach((row, n) => row.classList.toggle('hi', n === i));
@@ -184,7 +198,7 @@ export class SoloView {
     el('resultTargetHead').classList.toggle('hidden', !many);
     el('resultRows').replaceChildren(...shots.map((shot, i) => {
       const row = document.createElement('tr');
-      const cells = [`${i + 1}.`, ...(many ? [String(shot.target)] : []), ...(scored ? [String(shot.score)] : []), `${num(shot.time || 0, 2)} s`];
+      const cells = [`${i + 1}.`, ...(many ? [String(shot.target)] : []), ...(points ? [String(shot.score)] : []), `${num(shot.time || 0, 2)} s`];
       row.append(...cells.map((c) => { const td = document.createElement('td'); td.textContent = c; return td; }));
       hoverOrTap(row, i, highlight);
       return row;
@@ -200,7 +214,7 @@ export class SoloView {
     el('resultSplit').replaceChildren(...(split ? [targetTable(shots)] : []));
     // Pārzīmē tikai jaunai sērijai, lai aizvērts bloks neatveras pats.
     const series = shots.map((x) => `${x.u},${x.v}`).join();
-    if (series !== this.analysed) { this.analysed = series; el('resultAnalysis').replaceChildren(...[analysisButton(shots)].filter(Boolean)); }
+    if (series !== this.analysed) { this.analysed = series; el('resultAnalysis').replaceChildren(...[this.sheet ? null : analysisButton(shots)].filter(Boolean)); }
     el('resultTraces').setAttribute('aria-pressed', String(this.traces));
     put(el('resultTraces'), 'solo.traces', { state: t(this.traces ? 'win.on' : 'win.off').toLowerCase() });
   }
