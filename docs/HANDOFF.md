@@ -10,18 +10,17 @@ Lapa ir projekta vadības centrs: paralēlie darbi, rinda uz testa vidi, aprobā
 
 **DRYRAY CONTROL 1.6.1** ([control/README.md](../control/README.md)): izvietots 31.12. plkst. 02:44, aprobācijas glabātuve `cadet-tools/dryray-aprobacija` pieslēgta. Jāņa atzīmes pirms darba nolasa no turienes (`aprobacija/<versija>.json`; `checks` un komentāri bez vērtējuma `notes`) un izvērtēto atzīmē ar `seen`.
 
-**Stāvoklis 02.01.2027.** 0.83.0 (Studio) ir testa vidē un pārbaudīta tiešsaistē.
+**Stāvoklis 02.01.2027.** Testa vidē ir 0.86.0: trases un Studio jauninājumi (Outland konts) un Jāņa konta 0.84.0 un 0.85.0.
 
 **Divi Claude konti strādā paralēli** (īpašnieka lēmums 01.01.2027.): [kas ko dara, kas jau izdarīts, kopīgie faili un integrācija](nodosana/PARALELA_IZSTRADE.md).
 
 | Kas | Vērtība |
 |---|---|
 | `main` un publiskā vide | 0.49.3 (programma `dc7840d`) |
-| Testa vide | **0.83.0**, zars `claude/project-thread-r9jpnf`, programma `0b0e2ba`, izvietota 02.01. ([darbs](https://github.com/cadet-tools/DrayRay/actions/runs/53209914035)), [PR 34](https://github.com/cadet-tools/DrayRay/pull/34) (melnraksts). Iepriekšējā: 0.82.0, `23d1d23` |
-| Pēc 0.83.0 | `r9jpnf` ir tikai dokumenti; Jāņa konta zars `i44km8` (Google, Drive, licences, darbs bez interneta) vēl nav ieliets |
+| Testa vide | **0.86.0**, zars `claude/project-thread-r9jpnf` (būves commit un GitHub darbs: CONTROL „Versijas”), [PR 34](https://github.com/cadet-tools/DrayRay/pull/34) (melnraksts). Iepriekšējās: 0.85.0 `65b0b5a`, 0.84.0 `8a11446`, 0.83.0 `0b0e2ba` |
 | Ceļā uz testa vidi | nekas |
 | CONTROL | 1.6.1, zars `claude/project-thread-v2vjrk` |
-| Aprobācija | 157 soļi, 4 apstiprināti agrākās versijās; jaunākie AP-160 līdz AP-164 (0.83.0) un AP-150 līdz AP-159 (0.82.0), jāatkārto AP-55, AP-121, AP-128, AP-138, AP-158, AP-143 un AP-145 līdz AP-149 (pilnu sarakstu rāda CONTROL); agrāk „nedarbojas” un izlabots: AP-76 (pārbauda ar AP-134 līdz AP-136) |
+| Aprobācija | jaunākie soļi ir 0.86.0 un 0.85.0 sarakstos CONTROL, pirms tam AP-165 līdz AP-169 (0.84.0), AP-160 līdz AP-164 (0.83.0), AP-150 līdz AP-159 (0.82.0); pilnu sarakstu, arī atkārtojamos, rāda CONTROL. Agrāk „nedarbojas” un izlabots: AP-76 (pārbauda ar AP-134 līdz AP-136) |
 | Īpašnieka novērojumi 01.01. | balss komandas strādā „diezgan labi kopumā”, darbojas sarkanais lāzers un netveršanas zona; tie ir novērojumi, ne soļu apstiprinājumi ([STATUSS](nodosana/STATUSS.md)) |
 | 1.0 | [apjoms](nodosana/PLANS_1_0.md), mērķis: ap 2027. gada janvāra vidu, neizlaižot pārbaudes |
 | Gaida īpašnieku | [atklātie jautājumi](DRYRAY_NEATRISINATIE.md#jautājumi-īpašniekam-01012027) un aprobācija |
@@ -29,16 +28,15 @@ Lapa ir projekta vadības centrs: paralēlie darbi, rinda uz testa vidi, aprobā
 
 ## Pārbaužu stāvoklis
 
+- 0.86.0 (ar 0.85.0) pilnais komplekts lokāli: 198 no 198 grupām, 3681 pārbaude (imitācija). Izvietošanu GitHub atļauj tikai pēc tāda paša komplekta.
 - 0.83.0 (`0b0e2ba`) pilnais komplekts GitHub izturēts: 188 no 188 grupām, 3501 pārbaude (imitācija) ([darbs](https://github.com/cadet-tools/DrayRay/actions/runs/53209914035)).
 - Viss ir pārbaudīts ar imitāciju. Ar īstu aprīkojumu nav pārbaudīts: global shutter ar IR lāzeru, vairākas īstas kameras, projektors, jaunās drukātās lapas, vadības lapas ar divu trāpījumu pogu.
 
 ## Outland konts
 
-**Pēdējais pabeigtais:** 0.83.0 testa vidē (02.01., īpašnieka vārds „Atļauju izvietot jauno Studio versiju esošajā DRYRAY testa vidē pēc sekmīgām pārbaudēm”): Studio soļi O1–O4. Pārbaudīts tikai ar imitāciju. Kas uzbūvēts, kas nav un aprobācijas soļi: [07. posms](uzdevumi/07_studio.md). Nesaglabāta darba nav.
+**Pēdējais pabeigtais: 0.86.0** (02.01.; īpašnieka „Atļauju pēc sekmīgām pārbaudēm izvietot pabeigtos darbus vienotajā testa vidē”): trases O5 (06-03, [06. posms](uzdevumi/06_trases.md)), izmēģināšana bez saglabāšanas vadītāja nodarbībā, zonu punkti brīvajā treniņā (07-08) un kodi 13.–48. (07-07) ([07. posms](uzdevumi/07_studio.md)). Zari `p5tgyi` un `u4vne5` ir ielieti `r9jpnf`. Pārbaudīts tikai ar imitāciju; lapām 13–48 vajag īstu kameru.
 
-**Jāņa kontam:** ielej `r9jpnf` savā zarā `i44km8`; izmēģinājuma apvienojumā sadūrās tikai `CHANGELOG.md` un `docs/DRYRAY_PLANS.md`. Studio datu saskarne J2 ir gatava: [kopīgie dati](nodosana/PARALELA_IZSTRADE.md#6-kopīgie-dati). Centrālā datubāze ir Cloudflare D1 (L40), nevis Google tabula.
-
-**Kopā vienā versijā 0.86.0** (zars `claude/project-thread-p5tgyi`; īpašnieka „Jā, kopā ar Studio jauninājumiem” 02.01. 02:36; liek pēc Jāņa konta 0.85.0 ar licencēm un ADMIN, lai numuri un kārtība sakristu): trases O5 (06-03, [06. posms](uzdevumi/06_trases.md)), izmēģināšana bez saglabāšanas vadītāja nodarbībā, zonu punkti brīvajā treniņā (07-08) un kodi 13.–48. (07-07) ([07. posms](uzdevumi/07_studio.md)).
+**Jāņa kontam:** telefonu pievienot trases stacijai bez interneta var tikai pēc 03-14 (J5). Studio datu saskarne J2: [kopīgie dati](nodosana/PARALELA_IZSTRADE.md#6-kopīgie-dati). L43 CONTROL datos ir zonu punkti un kodi; beta testētāju lēmumam dokumentos vajag citu numuru.
 
 **Nākamais:** Studio atlikušais ([saraksts „Nav”](uzdevumi/07_studio.md)).
 
@@ -60,7 +58,7 @@ Lapa ir projekta vadības centrs: paralēlie darbi, rinda uz testa vidi, aprobā
 - Ceļveža „Jaunums” atzīme nav uzbūvēta.
 - Mērķa atpazīšanas slieksni un paziņojumu „Mērķis nav redzams” nemaina. Kopīgo iestatījumu „Ja blakus mērķi neredz” bez īpašnieka „jā” nebūvē.
 - Pirms 0.82.0 mācītie balss vārdi jāiemāca no jauna; vecās mērķu lapas der.
-- Nākamie brīvie numuri CONTROL: AP-165, L44 (L41–L43 ir dokumentos); pārējos skaties datos pēc `git fetch`.
+- Nākamie brīvie numuri: skaties CONTROL datos pēc `git fetch` (L41–L44 aizņemti dokumentos) (L41–L43 ir dokumentos); pārējos skaties datos pēc `git fetch`.
 
 ## Ja izvietošanu aptur aprobācijas aizsardzība
 

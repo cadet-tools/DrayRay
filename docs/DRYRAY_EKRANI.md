@@ -120,7 +120,7 @@ tastatūra, fiziskas ierīces, drukāšana uz papīra vai reāls otrais monitors
 | T15 | Analīze ar pierādījumiem uz mērķa | `analysis/view.js` |
 | T16 | Zvaniņš un paziņojumu saraksts; dalībnieka pievienošanās un iziešanas paziņojums | `flow/notify.js` |
 | T17 | Nodarbības beigšana (ikona galvenē un apstiprinājums) | |
-| T18 | Trase: staciju kameras, norise, apturēta pārrāvuma dēļ, rezultāts pa stacijām, nodarbības vietas pēc laika (zarā `p5tgyi`) | `drills/traseView.js`, `stationPicks.js` |
+| T18 | Trase: staciju kameras, norise, apturēta pārrāvuma dēļ, rezultāts pa stacijām, nodarbības vietas pēc laika | `drills/traseView.js`, `stationPicks.js` |
 
 ## 4. Atsevišķi logi
 

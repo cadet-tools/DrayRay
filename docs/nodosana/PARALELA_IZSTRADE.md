@@ -19,7 +19,7 @@ Pārējos darbus sadala Jāņa konts: dara pats vai, ierakstot to CONTROL darba 
 
 ## 2. Jau izdarīts: neuzdot un nebūvēt vēlreiz
 
-Viss zemāk ir zarā `claude/project-thread-r9jpnf` un testa vidē 0.83.0, pārbaudīts tikai ar imitāciju; īpašnieka praktiskā aprobācija vēl notiek. Pilns saraksts: [funkciju reģistrs](FUNKCIJU_REGISTRS.md) un [CHANGELOG](../../CHANGELOG.md).
+Viss zemāk ir zarā `claude/project-thread-r9jpnf` un testa vidē 0.86.0, pārbaudīts tikai ar imitāciju; īpašnieka praktiskā aprobācija vēl notiek. Pilns saraksts: [funkciju reģistrs](FUNKCIJU_REGISTRS.md) un [CHANGELOG](../../CHANGELOG.md).
 
 | Darbs | Versija | Kur kodā |
 |---|---|---|
@@ -39,8 +39,8 @@ Viss zemāk ir zarā `claude/project-thread-r9jpnf` un testa vidē 0.83.0, pārb
 Uzmanību, daļēji gatavs (pabeidz, nevis būvē no jauna):
 
 - **07-01** (savi uzdevumi): izveide, saglabāšana, eksports un imports ir; trūkst scenārija atvēršanas sagatavošanā un izmēģināšanas.
-- **07-07** (5.–48. kodu komplekts): 1.–8. atpazīst kā pozīciju mērķus un līdz 12. kā personas papildu mērķus; 13.–48. uzbūvēti zarā `u4vne5` (02.01.), testa vidē nav.
-- **07-08** (zonu punkti): zonu lapu vingrinājumos darbojas (`targets/zoneHit.js`); brīvajā treniņā uzbūvēts zarā `u4vne5` (02.01.), testa vidē nav.
+- **07-07** (5.–48. kodu komplekts): 1.–8. atpazīst kā pozīciju mērķus un līdz 12. kā personas papildu mērķus; 13.–48. testa vidē ar 0.86.0; ar īstu kameru nav pārbaudīti.
+- **07-08** (zonu punkti): zonu lapu vingrinājumos darbojas (`targets/zoneHit.js`); brīvajā treniņā testa vidē ar 0.86.0.
 - **07-09** (Studio no loga): loga skats ir, bet tajā ir tikai vadības lapas.
 - **Rezultātu sasaiste (ST11):** lauki `scenarioId` un `scenarioRev` ir; tos aizpilda tikai jauktie vingrinājumi.
 
@@ -69,7 +69,7 @@ Secību ieteica aģents pēc atkarībām; īpašnieks var mainīt. Abi sāk tika
 | O2 | Dzēšanas atzīmes scenārijiem un profilu datu formāts (ST13, ST01) | –. Dara agri, jo to gaida J2 |
 | O3 | Izmēģināšana bez saglabāšanas (07-01), jauktie vingrinājumi vadītāja nodarbībā, Studio no loga (07-09), zonu punkti brīvajā treniņā (07-08), kodi 13.–48. (07-07) | 07-07 un 07-08 skar uztveršanu vai punktus: īpašnieka „jā” un pilnais komplekts |
 | O4 | Aprīkojuma pārskats, ST16 kritēriji 6, 7, 11, 13, 14; Studio versija testa vidē | O1–O3; īpašnieka „jā” versijai |
-| O5 | [Trases](../uzdevumi/06_trases.md) (06-03) un trašu veidošana Studio. **Uzbūvēts** zarā `p5tgyi`, testa vidē nav | īpašnieka „jā” versijai; kameru darba 06-02 aprobācija; trasei bez interneta J5 |
+| O5 | [Trases](../uzdevumi/06_trases.md) (06-03) un trašu veidošana Studio. **Testa vidē ar 0.86.0** | kameru darba 06-02 aprobācija; trasei bez interneta J5 |
 
 ## 4. Atkarības
 
@@ -110,7 +110,7 @@ Visbiežāk konfliktē `CHANGELOG.md`, `i18n.js`, `app.js`, `index.html` un `con
 - **Nodarbības saite uz scenāriju** (`setup.scenario`, `scenarios/link.js`): `{ id, rev, name, exercise, shots, mix? }`, momentuzņēmums. Jauktajam sastāvs ir saitē, tāpēc `setup.exercise: 'mix'` der tikai kopā ar to.
 - **Rezultāts** (`dryray-results`, `results.js`): `scenarioId`, `scenarioRev` un `scenarioName` ir saite uz scenāriju (kopš O1 visiem vingrinājumiem; pirms tam tikai jauktajiem). Vecu ierakstu nepārrēķina.
 - **Pārlūka krātuve:** esošās atslēgas `dryray_…` nepārdēvē. Jaunai atslēgai prefikss `dryray_` un versija beigās, lai „Mani dati” to atrod, lejupielādē un izdzēš. Pieteikšanās žetonus krātuvē neglabā, kā līdz šim.
-- **Trase** (zarā `p5tgyi`): scenārija `mix` ar `order: 'course'`, `penalty` (0–60 s) un 2–8 daļām `parts`. Vecāka versija šādu kārtību nepazīst. Rezultātā `mix.course`: `{ time, penalty, errors, final, stations: [{ move, shoot, errors }] }`, laiki sekundēs. Staciju kameras `solo.stationCameras` ir tikai šīs ierīces iestatījums; Drive to neliek.
+- **Trase** (kopš 0.86.0): scenārija `mix` ar `order: 'course'`, `penalty` (0–60 s) un 2–8 daļām `parts`. Vecāka versija šādu kārtību nepazīst. Rezultātā `mix.course`: `{ time, penalty, errors, final, stations: [{ move, shoot, errors }] }`, laiki sekundēs. Staciju kameras `solo.stationCameras` ir tikai šīs ierīces iestatījums; Drive to neliek.
 - **Izmēģinājumi:** skaita serverī pēc `eventId`; vienu sēriju divreiz neskaita.
 
 Formāta maiņu vispirms pieraksta šeit un CONTROL, tad maina kodu. Vecos datus lasa arī jaunā versija.
