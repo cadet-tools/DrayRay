@@ -54,7 +54,7 @@ export async function userSurveys(db, sub, kind, now) {
       : uses >= s.first_uses;
     if (!due) continue;
     const required = kind === 'beta' && !!s.required && !exempt.includes(0) && !exempt.includes(s.family);
-    out.push({ id: s.id, family: s.family, version: s.version, title: s.title, questions: JSON.parse(s.questions), required, deadline: s.deadline, blocking: required && !!s.blocks && !(s.deadline && now < s.deadline) });
+    out.push({ id: s.id, family: s.family, version: s.version, title: s.title, questions: JSON.parse(s.questions), required, blocks: !!s.blocks, deadline: s.deadline, blocking: required && !!s.blocks && !(s.deadline && now < s.deadline) });
   }
   return out;
 }
@@ -80,7 +80,26 @@ export const SURVEY_ACTIONS = {
   }
 };
 
+// Licences stāvoklis vienam vārdam: derīga beta, cita derīga, apturēta, atsaukta, beigusies vai nav.
+const STATUS = (col, now) => `COALESCE((SELECT CASE WHEN l.revoked = 1 THEN 'revoked' WHEN l.paused = 1 THEN 'paused' WHEN l.until IS NOT NULL AND l.until <= ${Math.round(now)} THEN 'expired' WHEN l.billing = 'beta' THEN 'beta' ELSE 'other' END
+  FROM licences l WHERE l.sub = ${col} ORDER BY l.revoked, l.paused, l.until IS NOT NULL AND l.until <= ${Math.round(now)}, l.used DESC LIMIT 1), 'none')`;
+
 export const SURVEY_OWNER_ACTIONS = {
+  // Beta testētāju saraksts: licence, pēdējā aktivitāte, aizpildītās un neaizpildītās anketas.
+  async testers({ env, now }) {
+    const { results } = await env.DB.prepare(`SELECT u.sub AS id, u.email, u.seen, u.blocked, ${STATUS('u.sub', now)} AS status,
+      (SELECT l.until FROM licences l WHERE l.sub = u.sub AND l.billing = 'beta' ORDER BY l.used DESC LIMIT 1) AS until,
+      (SELECT COUNT(*) FROM responses r WHERE r.sub = u.sub) AS answered,
+      (SELECT COUNT(*) FROM exemptions e WHERE e.sub = u.sub AND (e.until IS NULL OR e.until > ${Math.round(now)})) AS exempt
+      FROM users u WHERE u.beta = 1 ORDER BY u.seen DESC LIMIT 200`).all();
+    const testers = [];
+    for (const u of results) {
+      const kind = u.status === 'beta' ? 'beta' : u.status === 'other' ? 'paid' : 'none';
+      testers.push({ ...u, pending: u.blocked ? [] : (await userSurveys(env.DB, u.id, kind, now)).map((s) => s.title) });
+    }
+    return { testers };
+  },
+
   async surveys({ env }) {
     const { results } = await env.DB.prepare('SELECT s.*, (SELECT COUNT(*) FROM responses r WHERE r.survey = s.id) AS answers FROM surveys s ORDER BY family, version DESC').all();
     return { surveys: results.map((s) => ({ ...s, questions: JSON.parse(s.questions) })) };
@@ -120,9 +139,10 @@ export const SURVEY_OWNER_ACTIONS = {
   },
 
   // Atbildes ar filtriem; CSV veido panelis. Nodarbību dalībnieku datu šeit nav.
-  async responses({ env, body }) {
+  async responses({ env, body, now }) {
+    await purge(env.DB, now);
     const { results } = await env.DB.prepare(
-      `SELECT r.id, r.at, r.version AS app, r.answers, s.family, s.version, s.title, s.questions, u.email FROM responses r JOIN surveys s ON s.id = r.survey LEFT JOIN users u ON u.sub = r.sub
+      `SELECT r.id, r.at, r.version AS app, r.answers, s.family, s.version, s.title, s.questions, u.email, ${STATUS('r.sub', now)} AS status FROM responses r JOIN surveys s ON s.id = r.survey LEFT JOIN users u ON u.sub = r.sub
        WHERE (?1 = 0 OR r.family = ?1) AND r.at >= ?2 AND r.at <= ?3 ORDER BY r.at DESC LIMIT 2000`
     ).bind(int(body.family, 1e9), int(body.from, 1e15), int(body.to, 1e15) || 1e15).all();
     return { responses: results.map((r) => ({ ...r, answers: JSON.parse(r.answers), questions: JSON.parse(r.questions) })) };

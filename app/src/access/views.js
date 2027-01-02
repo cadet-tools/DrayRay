@@ -5,11 +5,14 @@ import { h, link } from '../shell/dom.js';
 import { getLang, put, putRaw } from '../i18n.js';
 import { confirmAction, setStatus } from '../ui.js';
 import { call, licenceReady, refresh } from './licence.js';
+import { pending } from './survey.js';
+import { surveyPage } from './surveyView.js';
+import { betaAdmin } from './betaAdmin.js';
 
 const t = (tag, key, attrs = {}, params) => { const n = h(tag, attrs); put(n, key, params); return n; };
 const action = (key, href) => { const a = link(href, { class: 'btn-link' }); put(a, key); return a; };
 const day = (ms) => new Date(Number(ms)).toLocaleDateString(getLang() === 'lv' ? 'lv-LV' : 'en-GB');
-const KNOWN = ['signIn', 'offline', 'code', 'wait', 'forbidden', 'term'];
+const KNOWN = ['signIn', 'offline', 'code', 'wait', 'forbidden', 'term', 'terms'];
 const fail = (status, error) => setStatus(status, `lic.err.${KNOWN.includes(error.code) ? error.code : 'server'}`, 'bad');
 
 // Lapas, kam vajag serveri un pieteikšanos.
@@ -23,26 +26,40 @@ function mine() {
   const status = h('p', { class: 'status', role: 'status', id: 'licenceStatus' });
   const info = h('p', { class: 'access-now', id: 'licenceInfo' });
   const owner = h('div', { class: 'row' });
+  const surveys = h('div', { class: 'row' });
   const tester = t('p', 'lic.tester', { class: 'note hidden', id: 'testerNote' });
   const show = (state) => {
     if (state.licence?.beta) put(info, 'lic.betaUntil', { date: day(state.licence.until) });
     else if (state.licence) put(info, state.licence.until === null ? `lic.${state.licence.role}` : `lic.${state.licence.role}Until`, { date: state.licence.until === null ? '' : day(state.licence.until) });
     else put(info, 'lic.trials', { n: state.trialsLeft });
     tester.classList.toggle('hidden', !state.beta);
+    surveys.replaceChildren(...(pending().length ? [action('nav.anketa', '#/anketa')] : []));
     owner.replaceChildren(...(state.owner ? [action('nav.panelis', '#/panelis')] : []));
   };
   const input = h('input', { id: 'licenceCode', type: 'text', maxlength: 24, autocomplete: 'off', spellcheck: 'false' });
   const form = h('form', { class: 'account-form', id: 'redeemForm' },
     h('div', { class: 'field-row' }, t('label', 'lic.code', { for: 'licenceCode' }), input),
     t('button', 'lic.redeem', { type: 'submit', class: 'go' }));
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    if (!input.value.trim()) return;
+  // Beta kodu aktivizē tikai pēc programmas nosacījumu pieņemšanas.
+  const terms = h('div', { id: 'betaTerms' });
+  const redeem = async (accept) => {
     setStatus(status, null);
-    try { show(await refresh('redeem', { code: input.value })); input.value = ''; setStatus(status, 'lic.redeemed', 'ok'); } catch (error) { fail(status, error); }
+    try {
+      show(await refresh('redeem', { code: input.value, ...(accept ? { accept: true } : {}) }));
+      input.value = ''; terms.replaceChildren(); setStatus(status, 'lic.redeemed', 'ok');
+    } catch (error) {
+      if (error.code !== 'terms') { fail(status, error); return; }
+      const ok = t('button', 'beta.accept', { type: 'button', class: 'go', id: 'betaAccept' });
+      ok.addEventListener('click', () => redeem(true));
+      terms.replaceChildren(t('h2', 'beta.termsTitle'), ...['beta.terms1', 'beta.terms2', 'beta.terms3'].map((k) => t('p', k)), h('div', { class: 'row' }, ok));
+    }
+  };
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (input.value.trim()) redeem(false);
   });
   refresh().then(show, (error) => fail(status, error));
-  return [info, tester, form, status, owner, t('p', 'lic.order', { class: 'note' }, { email: EMAIL })];
+  return [info, tester, surveys, form, status, terms, owner, t('p', 'lic.order', { class: 'note' }, { email: EMAIL })];
 }
 
 function panel() {
@@ -62,7 +79,7 @@ function panel() {
   const item = (title, facts, note, buttons, id) => {
     const head = h('b'); putRaw(head, title);
     const comment = h('small'); putRaw(comment, note || '');
-    return h('section', { class: 'licence-row', 'data-id': id }, head, h('p', { class: 'licence-facts' }, ...facts.filter(Boolean)), comment, h('div', { class: 'row' }, ...buttons));
+    return h('section', { class: 'licence-row', 'data-id': id }, head, h('p', { class: 'licence-facts' }, ...facts.filter(Boolean)), comment, h('div', { class: 'row' }, ...buttons.filter(Boolean)));
   };
   const licenceRow = (r) => item(`DR-…-${r.hint}${r.email ? ` · ${r.email}` : ''}`, [
     t('span', r.role === 'leader' ? 'lic.roleLeader' : 'lic.rolePersonal'),
@@ -70,10 +87,17 @@ function panel() {
     r.billing === 'discount' ? t('span', 'lic.percent', {}, { n: r.discount }) : null,
     !r.used ? t('span', 'lic.unused') : r.until === null ? t('span', 'lic.forever') : t('span', 'lic.until', {}, { date: day(r.until) }),
     r.paid ? t('span', 'lic.isPaid') : null,
+    r.paused ? t('span', 'lic.isPaused') : null,
     r.revoked ? t('span', 'lic.isRevoked') : null
   ], r.note, [
     button(r.paid ? 'lic.unmarkPaid' : 'lic.markPaid', () => change('change', { what: 'paid', id: r.id, value: !r.paid })),
     button('lic.extend', () => change('change', { what: 'extend', id: r.id, value: Number(days.value) })),
+    button(r.paused ? 'lic.resume' : 'lic.pause', () => change('change', { what: 'pause', id: r.id, value: !r.paused })),
+    // Pārveido pēc augšā izvēlētās apmaksas, atlaides un termiņa.
+    r.billing === 'beta' ? button('lic.convert', async () => {
+      if (billing.value === 'beta') { setStatus(status, 'lic.convertPick', 'warn'); return; }
+      if (await confirmAction({ title: 'dlg.convertTitle', text: 'dlg.convertText', ok: 'lic.convert', okClass: 'go' })) await change('change', { what: 'convert', id: r.id, value: billing.value, days: Number(days.value), discount: Number(discount.value) });
+    }) : null,
     button(r.revoked ? 'lic.restore' : 'lic.revoke', async () => {
       if (r.revoked || await confirmAction({ title: 'dlg.revokeTitle', text: 'dlg.revokeText', ok: 'lic.revoke' })) await change('change', { what: 'revoke', id: r.id, value: !r.revoked });
     }, r.revoked ? null : 'danger')
@@ -147,7 +171,7 @@ function panel() {
     t('h2', 'adm.newCode'), form,
     t('h2', 'adm.find'), field('adminSearch', 'adm.search', search),
     h('label', { class: 'check' }, onlyBeta, t('span', 'adm.onlyBeta')),
-    t('h2', 'adm.betaTitle'), betaStats,
+    t('h2', 'adm.betaTitle'), betaStats, h('div', { class: 'row' }, action('nav.beta', '#/beta')),
     t('h2', 'adm.codes'), list,
     t('h2', 'adm.users'), total, users,
     t('h2', 'adm.usage'), usage);
@@ -155,4 +179,11 @@ function panel() {
   return [status, body];
 }
 
-export const LICENCE_VIEWS = { licence: guard(mine), panelis: guard(panel) };
+// ADMIN sadaļa „Beta testētāji”.
+function testers() {
+  const status = h('p', { class: 'status', role: 'status', id: 'panelStatus' });
+  const back = h('div', { class: 'row' }, action('nav.panelis', '#/panelis'));
+  return [status, h('div', { id: 'adminBody' }, back, ...betaAdmin(status, fail))];
+}
+
+export const LICENCE_VIEWS = { licence: guard(mine), panelis: guard(panel), beta: guard(testers), anketa: surveyPage };

@@ -134,6 +134,8 @@ async function surveys() {
   me = await s.as('one', 'me');
   const got = (await s.as('owner', 'responses', {})).responses;
   ok('pēc aizpildīšanas piekļuve atjaunojas; atkārtota sūtīšana nedubulto', !me.surveyBlock && got.length === 1 && JSON.stringify(got[0].answers) === '{"ease":4,"bug":"Nav","parts":["Treniņu"]}', got);
+  const [tester] = (await s.as('owner', 'testers')).testers;
+  ok('īpašnieks redz testētāju sarakstu ar licenci un anketām', tester.status === 'beta' && tester.answered === 1 && !tester.pending.length && got[0].status === 'beta' && tester.until > s.now(), tester);
   ok('citu atbildes lietotājs neredz', (await s.as('one', 'responses', {})).error === 'forbidden' && (await s.as('two', 'surveys')).error === 'forbidden' && !JSON.stringify(await s.as('one', 'me')).includes('Nav'));
   s.later(15);
   ok('pēc noteiktām dienām prasa nākamo', (await s.as('one', 'me')).surveyBlock);
@@ -159,6 +161,67 @@ async function surveys() {
   await s.as('owner', 'retention', { days: 1 });
   s.later(2);
   ok('glabāšanas termiņš izdzēš vecās atbildes', !(await s.as('owner', 'responses', {})).responses.length || (await s.as('owner', 'me'), !(await s.as('owner', 'responses', {})).responses.length));
+}
+
+// Beta programma: veidotājs, nosacījumi, bloķēšana tikai jaunai sesijai, atbilde bez interneta, kopsavilkums un CSV.
+async function betaFlow(s, admin, open, { go, narrow, shot, setDown }) {
+  await admin.setViewportSize({ width: 1366, height: 768 });
+  await admin.click('#adminBody a[data-route=beta]');
+  await admin.waitForSelector('#svSample');
+  await admin.click('#svSample');
+  await admin.fill('#svFirst', '0'); await admin.check('#svActive');
+  await admin.click('#svQuestions fieldset:nth-child(2) button:first-child'); // augstāk
+  await admin.click('#svAdd');
+  await admin.selectOption('#svType7', 'many'); await admin.fill('#svText7', 'Ko lieto?'); await admin.fill('#svOptions7', 'Treniņu\nNodarbību');
+  await shot(admin, 'survey-editor-1366.png');
+  await admin.click('#svSave');
+  await admin.waitForSelector('#surveyList .licence-row');
+  const saved = (await s.as('owner', 'surveys')).surveys[0];
+  ok('veidotājā sāk no parauga, pārkārto, pievieno un saglabā', saved.active && saved.questions.length === 8 && saved.questions[0].id === 'stable' && saved.questions[7].options.length === 2, saved);
+
+  const beta = await s.as('owner', 'create', { role: 'leader', billing: 'beta', days: 30 });
+  s.db.prepare('DELETE FROM attempts').run();
+  const { p } = await open('two', { width: 390, height: 844 });
+  await p.waitForSelector('#redeemForm');
+  await p.fill('#licenceCode', beta.code); await p.click('#redeemForm button');
+  await p.waitForSelector('#betaAccept');
+  ok('beta nosacījumus rāda pirms aktivizēšanas', (await s.as('two', 'me')).licence === null && /anketas/.test(await p.textContent('#betaTerms')));
+  await shot(p, 'terms-390.png');
+  await p.click('#betaAccept');
+  await p.waitForSelector('#licenceStatus.ok');
+  await p.evaluate(async () => (await import('/src/access/survey.js')).initSurveys());
+  const gate = (ongoing) => p.evaluate(async (o) => (await import('/src/access/survey.js')).gateNewSession(o), ongoing);
+  ok('iesāktu nodarbību neaptur', !(await gate(true)));
+  ok('jaunu sesiju aptur un atver anketu', (await gate(false)) && (await p.waitForSelector('#info[data-route=anketa] form.survey', { timeout: 5000 }).then(() => true)));
+  await shot(p, 'survey-390.png');
+  ok('telefonā anketa nav platāka par ekrānu', await narrow(p));
+  await p.click('form.survey button[type=submit]');
+  ok('bez obligātajām atbildēm nenosūta', !!(await p.textContent('form.survey .status.bad')));
+  setDown(true);
+  for (const id of ['ease', 'stable', 'clear', 'useful']) await p.check(`[data-q=${id}] input[value="4"]`);
+  await p.check('[data-q=hadBug] input[value="no"]');
+  await p.fill('[data-q=ideas] textarea', '=1+1 "ideja"');
+  await p.click('form.survey button[type=submit]');
+  await p.waitForSelector('#surveyStatus.ok');
+  ok('bez servera atbilde paliek rindā un sesiju vairs neaptur', !(await gate(false)) && (await p.evaluate(() => JSON.parse(localStorage.getItem('dryray_survey_queue_v1')).length)) === 1);
+  setDown(false);
+  await p.evaluate(async () => (await import('/src/access/survey.js')).flush());
+  await p.waitForFunction(() => localStorage.getItem('dryray_survey_queue_v1') === '[]');
+  ok('atjaunojoties savienojumam, atbilde nonāk serverī', (await s.as('owner', 'responses', {})).responses.some((r) => r.email === 'two@example.com'));
+
+  await go(admin, 'licence'); await go(admin, 'beta');
+  await admin.waitForSelector('#surveySummary .licence-row');
+  ok('panelī redz testētājus, vidējos vērtējumus un komentārus', (await admin.textContent('#testerList')).includes('two@example.com') && /4\.0/.test(await admin.textContent('#surveySummary')) && (await admin.textContent('#surveySummary')).includes('ideja'));
+  const [file] = await Promise.all([admin.waitForEvent('download'), admin.click('#csvExport')]);
+  const csv = fs.readFileSync(await file.path(), 'utf8');
+  ok('CSV eksports; formulu neizpilda', csv.includes('two@example.com') && csv.includes(`'=1+1 ""ideja""`), csv);
+  await admin.selectOption('#fStatus', 'revoked');
+  ok('filtrs pēc licences statusa', !(await admin.$('#surveySummary .licence-row')));
+  await admin.selectOption('#fStatus', '');
+  await shot(admin, 'beta-admin-1366.png');
+  await admin.setViewportSize({ width: 390, height: 844 });
+  ok('telefonā beta sadaļa nav platāka par ekrānu', await narrow(admin));
+  await shot(admin, 'beta-admin-390.png');
 }
 
 async function browser() {
@@ -231,6 +294,7 @@ async function browser() {
   await owner.p.click('#licenceList button.danger'); await owner.p.click('#confirmOk');
   await owner.p.waitForFunction(() => /atsaukta/.test(document.getElementById('licenceList')?.textContent || ''));
   ok('īpašnieks atsauc licenci', (await s.as('one', 'me')).licence === null);
+  await betaFlow(s, owner.p, open, { go, narrow, shot, setDown: (v) => { down = v; } });
   ok('lapas kļūdu nav', !errs.length, errs);
   await b.close();
 }

@@ -2,6 +2,7 @@
 // pārlūkā glabāto apliecību pārbauda ar parakstu, lai to nevar pierakstīt ar roku.
 import { authProvider, currentUser } from '../account/auth.js';
 import { LICENCE_PUBLIC_KEY, LICENCE_URL } from './config.js';
+import { remember } from './survey.js';
 import { FREE_TRIALS, ENFORCE, access } from './entitlements.js';
 
 const KEY = 'dryray_licence_v1';
@@ -47,6 +48,7 @@ const stored = () => {
 export async function refresh(action = 'me', extra = {}) {
   const reply = await call(action, extra);
   known = { sub: currentUser()?.sub, ...reply };
+  if (known.sub) remember(known.sub, reply.surveys);
   try {
     if (reply.certificate) localStorage.setItem(KEY, JSON.stringify(reply.certificate));
     else localStorage.removeItem(KEY);

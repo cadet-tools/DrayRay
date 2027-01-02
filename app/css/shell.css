@@ -224,3 +224,17 @@ html.phone #roleLink,html.phone [data-role=instructor]{display:none}
 .beta-stats{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;max-width:520px;margin:0}
 .beta-stats dd{margin:0;text-align:right;font-weight:600}
 #testerNote.hidden{display:none}
+
+/* Beta anketas un to veidotājs */
+.survey{display:grid;gap:12px;max-width:640px;margin-bottom:28px}
+.survey-q{border:1px solid var(--line-2);border-radius:var(--radius,10px);padding:10px 14px;margin:0;min-width:0;display:grid;gap:8px}
+.survey-q legend{padding:0 6px;font-weight:600;overflow-wrap:anywhere}
+.survey-q .check,.survey .check{display:flex;gap:10px;align-items:center;min-height:44px;overflow-wrap:anywhere}
+.survey-q input[type=radio],.survey-q input[type=checkbox]{width:20px;height:20px;flex:none;accent-color:var(--go)}
+.survey-q textarea,.survey-q input[type=text]{width:100%;max-width:100%;box-sizing:border-box}
+.scale{display:flex;flex-wrap:wrap;gap:6px 22px}
+#surveyEditor{display:grid;gap:12px}
+#surveyEditor:empty{display:none}
+#betaTerms{display:grid;gap:10px;justify-items:start}
+#betaTerms:empty{display:none}
+#betaTerms p{margin:0}

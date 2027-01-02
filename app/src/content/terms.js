@@ -16,6 +16,8 @@ export default {
     ['p', 'Ja pieslēdzies ar Google un ieslēdz sinhronizāciju, dati glabājas tavā Google Drive, un uz tiem attiecas arī Google noteikumi un tavas krātuves brīvā vieta. Par konta drošību atbildi pats; sinhronizācija neaizstāj rezerves kopiju.'],
     ['h2', 'Publiskā versija'],
     ['p', 'Publiskajā adresē darbojas izstrādes versija ar īstu kameru. Šobrīd to var lietot bez reģistrācijas un maksas. Tā vēl tiek pārbaudīta, tāpēc trāpījumu uztveršanā un punktos iespējamas kļūdas.'],
+    ['h2', 'Beta programma'],
+    ['p', 'Beta licence dod pilnu funkcionalitāti bez maksas uz īpašnieka noteiktu termiņu, un to var apturēt vai atsaukt. Beta statuss nedod administratora tiesības vai piekļuvi izstrādes videi. Obligāto atgriezeniskās saites anketu aizpildīšana ir programmas nosacījums: kamēr tāda nav aizpildīta, var būt liegts sākt jaunu sesiju. Iesākta nodarbība netiek pārtraukta, saglabātie dati paliek pieejami.'],
     ['h2', 'Licences un atbildība'],
     ['p', 'Komerciālās licences, cenas, atbildības noteikumi un piemērojamie tiesību akti tiks noteikti pirms produkta pārdošanas.']
   ],
@@ -33,6 +35,8 @@ export default {
     ['p', 'If you sign in with Google and turn sync on, the data is kept in your Google Drive, where Google’s terms and your free storage also apply. You are responsible for the security of your account; sync is not a backup.'],
     ['h2', 'Public version'],
     ['p', 'The public address runs a development version with a real camera. For now it can be used without registration or payment. It is still being tested, so hit detection and scoring may contain errors.'],
+    ['h2', 'Beta programme'],
+    ['p', 'A beta licence gives full functionality free of charge for a term set by the owner, who can pause or revoke it. Beta status gives no administrator rights or access to the development environment. Filling in required feedback surveys is a condition of the programme: until one is filled in, starting a new session may be blocked. A running lesson is not interrupted and saved data stays available.'],
     ['h2', 'Licences and liability'],
     ['p', 'Commercial licences, prices, liability terms and governing law will be defined before the product is sold.']
   ]
