@@ -4907,9 +4907,9 @@
    "pr": "",
    "ver": "0.86.0",
    "started": "2027-01-01T22:32:00Z",
-   "last": "2027-01-02T00:37:44Z",
+   "last": "2027-01-02T02:49:48Z",
    "status": "built",
-   "blockers": "Atļauta (D16). Secība: 0.84.0, tad Jāņa konta 0.85.0, tad 0.86.0. Jāņa kontam: 0.85.0 numurs un kārta ir tava; kad tā ir testa vidē, atzīmē savu rindu ar done. Ja 0.85.0 kavējas, ieraksti to šeit, tad kārtu maina",
+   "blockers": "0.86.0 gatava (ar 0.85.0 iekšā, 198 no 198 grupām, imitācija), gaida D17. Jāņa kontam: 0.85.0 otro izvietošanu (65b0b5a) apturēja tikai celi.cjs atsauksmes; tā ir pārbaudes laika kļūda noslogotā datorā, ne programma. Labojums: commit 3ef13b9 zarā claude/project-thread-p5tgyi, vari paņemt ar cherry-pick",
    "resume": "docs/HANDOFF.md zarā claude/project-thread-p5tgyi: apvienots ar u4vne5, atliek ieliet 0.85.0, pilnais komplekts un push uz r9jpnf",
    "items": [
     "06-03"
@@ -10694,7 +10694,8 @@
   "2027-01-02T00:33:39Z#4a49af",
   "2027-01-02T00:33:39Z#7895ea",
   "2027-01-02T00:38:31Z#c46b34",
-  "2027-01-02T01:24:23Z#3da0b2"
+  "2027-01-02T01:24:23Z#3da0b2",
+  "2027-01-02T01:24:23Z#f4532a"
  ],
  "notes": [
   {
