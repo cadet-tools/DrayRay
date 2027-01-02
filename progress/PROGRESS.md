@@ -2,7 +2,7 @@
 
 Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2027-01-02T13:02:35Z.
 
-Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.89.0 (viena pilna licence, izmēģinājumi regulējami ADMIN, testa servera dati dzēsti; gaida tavu pārbaudi ar īstu Google kontu). Izvietošanā: nekas.
+Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.90.0 (viss sākas ar pieslēgšanos, izmēģinājumus skaita arī pārlūkam, vēsture piesaistīta kontam, vides žetons pie logo; gaida tavu pārbaudi). Izvietošanā: nekas.
 
 ## Progress pēc prasību skaita
 
@@ -67,7 +67,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 
 ## Gaida uz testa vidi
 
-- 0.90.0 · Sākuma ekrāns ar pieslēgšanos, izmēģinājumu aizsardzība, vides žetons · Gaida pārbaudes · Viss sākas ar pieslēgšanos un augšējo galveni; izmēģinājumus skaita arī pārlūka ierīcei; vēsture piesaistīta kontam un bez licences netiek glabāta; vides žetons pie logotipa · Claude (Jāņa konts) · zars claude/project-thread-i44km8 · https://github.com/cadet-tools/DrayRay/pull/34 · pārbaudes: saistītās testu grupas izturētas (imitācija); GitHub pilnais komplekts notiek, būve 1159cf1 · kārta 14 · atkarīgs no 0.89.0 · Jānis atļāva 02.01. · mainīts 2027-01-02T13:02:35Z
+Pašlaik nekas.
 
 ## Izvietotie no rindas
 
@@ -91,6 +91,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 - 0.87.0 · Beta testētāju anketas un ADMIN sadaļa „Beta testētāji” · Programmas nosacījumi, anketas ar veidotāju, testētāju saraksts, kopsavilkums, CSV, licences apturēšana un pārveidošana
 - 0.88.0 · Konta, licenču un ADMIN integrācija · Iekšējais lietotāja ID (migrācija 0003), licences kontrole testa vidē, konta ceļš sākuma ekrānā, DRYRAY ADMIN četrās sadaļās
 - 0.89.0 · Viena pilna licence un regulējami izmēģinājumi · Viena licence ar trīs termiņa veidiem, piešķiršana pēc e-pasta, izmēģinājumu noteikumi ADMIN panelī (migrācija 0004); testa servera vecie dati dzēsti (migrācija 0005, L48)
+- 0.90.0 · Sākuma ekrāns ar pieslēgšanos, izmēģinājumu aizsardzība, vides žetons · Viss sākas ar pieslēgšanos un augšējo galveni; izmēģinājumus skaita arī pārlūka ierīcei; vēsture piesaistīta kontam un bez licences netiek glabāta; vides žetons pie logotipa
 
 ## Paralēlie darbi
 
@@ -133,7 +134,21 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 
 - Aprobē testa versiju 0.86.0 testa vidē ar slēdzi „Aprobācija”. Jaunie soļi ir AP-174 līdz AP-181; lapām ar numuriem 13–48 vajag īstu kameru. Gaida arī 0.82.0–0.85.0 soļi
 - Fiziskie testi: notiek; vēl jāpārbauda ar global shutter kameru un IR lāzeru (arī projektors).
-- Aprobē 0.89.0 ar īstu Google kontu: konts, licences, izmēģinājumi un ADMIN (AP-194–AP-198; arī AP-187–193).
+- Aprobē 0.90.0 ar īstu Google kontu: sākuma ekrāns, izmēģinājumi, vēsture, vides žetons (AP-199–AP-203; arī AP-187–198).
+
+## Aprobācija 0.90.0 (izvietota 2027-01-02T14:01:55Z)
+
+- Iekļauts: Sākuma ekrāns sākas ar pieslēgšanos, izmēģinājumus skaita arī pārlūkam, vēsture piesaistīta kontam un bez licences netiek glabāta, vides žetons pie logo
+- Atkārtotās pārbaudes: AP-194 līdz AP-198 (0.89.0) un AP-187 līdz AP-193 (0.88.0) pārbauda šajā versijā
+- Kā pārbaudīt: Vajag īpašnieka Google kontu un vēl vienu vai divus citus.
+- Jāņa gala apstiprinājums: nav
+- Aprobācijas tabula: nav
+- Viss sākas ar pieslēgšanos · Nav pārbaudīts
+- Jauns konts tajā pašā pārlūkā · Nav pārbaudīts
+- Vēsture ir tikai savam kontam · Nav pārbaudīts
+- Bez licences vēsturi neglabā · Nav pārbaudīts
+- Vides žetons pie logo · Nav pārbaudīts
+- Prasības: 10-09, 10-10, 10-11
 
 ## Aprobācija 0.89.0 (izvietota 2027-01-02T12:20:45Z)
 
@@ -1499,3 +1514,4 @@ Pašlaik nekas.
 - 2027-01-02: L48: pārejas perioda nav; testa servera dati tiks dzēsti ar 0.89.0.
 - 2027-01-02: 0.89.0 testa vidē: viena pilna licence, izmēģinājumi ADMIN, testa dati dzēsti.
 - 2027-01-02: CADET.LV standarts V1.2 (L51) aizstāj V1.1; saglabāts DrayRay zarā i44km8, SHA-256 82634c1ea8a8915377e8628102191b80d0f05b829202b9d9c10cee2edc4cf85a; DRYRAY uzvedība nemainās
+- 2027-01-02: 0.90.0 testa vidē (pārbaudīts ar imitāciju): pieslēgšanās sākumā, izmēģinājumi arī pārlūkam, vēsture kontam, vides žetons; publiskā vide 0.49.3 nemainīta

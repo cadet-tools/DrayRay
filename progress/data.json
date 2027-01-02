@@ -4,8 +4,8 @@
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
   "publicUrl": "https://dryray.cadet-latvia.workers.dev",
-  "test": "0.89.0",
-  "testNote": "viena pilna licence, izmēģinājumi regulējami ADMIN, testa servera dati dzēsti; gaida tavu pārbaudi ar īstu Google kontu",
+  "test": "0.90.0",
+  "testNote": "viss sākas ar pieslēgšanos, izmēģinājumus skaita arī pārlūkam, vēsture piesaistīta kontam, vides žetons pie logo; gaida tavu pārbaudi",
   "testUrl": "https://dryray-tests.cadet-latvia.workers.dev",
   "deploying": []
  },
@@ -16,7 +16,7 @@
  "ask": [
   "Aprobē testa versiju 0.86.0 testa vidē ar slēdzi „Aprobācija”. Jaunie soļi ir AP-174 līdz AP-181; lapām ar numuriem 13–48 vajag īstu kameru. Gaida arī 0.82.0–0.85.0 soļi",
   "Fiziskie testi: notiek; vēl jāpārbauda ar global shutter kameru un IR lāzeru (arī projektors).",
-  "Aprobē 0.89.0 ar īstu Google kontu: konts, licences, izmēģinājumi un ADMIN (AP-194–AP-198; arī AP-187–193)."
+  "Aprobē 0.90.0 ar īstu Google kontu: sākuma ekrāns, izmēģinājumi, vēsture, vides žetons (AP-199–AP-203; arī AP-187–198)."
  ],
  "next": [
   "Tava praktiskā aprobācija vienotajā testa versijā",
@@ -4849,15 +4849,17 @@
   [
    "2027-01-02",
    "CADET.LV standarts V1.2 (L51) aizstāj V1.1; saglabāts DrayRay zarā i44km8, SHA-256 82634c1ea8a8915377e8628102191b80d0f05b829202b9d9c10cee2edc4cf85a; DRYRAY uzvedība nemainās"
+  ],
+  [
+   "2027-01-02",
+   "0.90.0 testa vidē (pārbaudīts ar imitāciju): pieslēgšanās sākumā, izmēģinājumi arī pārlūkam, vēsture kontam, vides žetons; publiskā vide 0.49.3 nemainīta"
   ]
  ],
  "decide": [
   "Atlikts: Cenas, licences veids, juridiskā persona un rekvizīti",
   "Vai pamatkursa astoņu nodarbību teksti der?"
  ],
- "queue": [
-  "0.90.0 Sākuma ekrāns ar pieslēgšanos, izmēģinājumu aizsardzība, vides žetons: gaida pārbaudes"
- ],
+ "queue": [],
  "deploy": [
   {
    "id": "D1",
@@ -5187,13 +5189,13 @@
    "agent": "Claude (Jāņa konts)",
    "branch": "claude/project-thread-i44km8",
    "pr": "https://github.com/cadet-tools/DrayRay/pull/34",
-   "checks": "saistītās testu grupas izturētas (imitācija); GitHub pilnais komplekts notiek, būve 1159cf1",
+   "checks": "GitHub pilnais komplekts izturēts; testa vides un API dzīvā pārbaude izturēta, migrācija 0006 izpildīta, būve 1bcf7d5 (17112e1); imitācija, ne īsts Google un ne apskats ar testa frāzi",
    "order": 14,
    "depends": "0.89.0",
-   "why": "Jānis atļāva 02.01.",
-   "state": "checks",
-   "changed": "2027-01-02T13:02:35Z",
-   "done": false
+   "why": "Jānis atļāva 02.01.; izvietots",
+   "state": "ready",
+   "changed": "2027-01-02T14:07:35Z",
+   "done": true
   }
  ],
  "work": [
@@ -6344,6 +6346,59 @@
   }
  ],
  "approvals": [
+  {
+   "id": "A26",
+   "ver": "0.90.0",
+   "deployed": "2027-01-02T14:01:55Z",
+   "items": [
+    "10-09",
+    "10-10",
+    "10-11"
+   ],
+   "fixes": "Sākuma ekrāns sākas ar pieslēgšanos, izmēģinājumus skaita arī pārlūkam, vēsture piesaistīta kontam un bez licences netiek glabāta, vides žetons pie logo",
+   "retests": "AP-194 līdz AP-198 (0.89.0) un AP-187 līdz AP-193 (0.88.0) pārbauda šajā versijā",
+   "how": "Vajag īpašnieka Google kontu un vēl vienu vai divus citus.",
+   "decision": "",
+   "bugs": [],
+   "links": [
+    [
+     "Testa vide",
+     "https://dryray-tests.cadet-latvia.workers.dev"
+    ]
+   ],
+   "checks": [
+    {
+     "id": "AP-199",
+     "t": "Viss sākas ar pieslēgšanos",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-200",
+     "t": "Jauns konts tajā pašā pārlūkā",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-201",
+     "t": "Vēsture ir tikai savam kontam",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-202",
+     "t": "Bez licences vēsturi neglabā",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-203",
+     "t": "Vides žetons pie logo",
+     "result": "none",
+     "note": ""
+    }
+   ]
+  },
   {
    "id": "A25",
    "ver": "0.89.0",
@@ -11447,7 +11502,8 @@
   "2027-01-02T11:38:30Z#900349",
   "2027-01-02T12:20:45Z#95635d",
   "2027-01-02T13:02:35Z#5f2466",
-  "2027-01-02T13:02:35Z#63eba0"
+  "2027-01-02T13:02:35Z#63eba0",
+  "2027-01-02T13:02:35Z#b272e4"
  ],
  "notes": [
   {
@@ -18198,6 +18254,86 @@
    "todoEn": "Try revoking without a reason, then with one.",
    "expect": "Bez iemesla neatsauc; ar iemeslu atsauc un lietotājs redz, ka licence atsaukta.",
    "expectEn": "No revoke without a reason; with one the user sees it is revoked."
+  },
+  {
+   "id": "AP-199",
+   "m": "pamats",
+   "at": [
+    "konts"
+   ],
+   "req": [
+    "10-09"
+   ],
+   "t": "Viss sākas ar pieslēgšanos",
+   "en": "Sign-in comes first",
+   "todo": "Izraksties un atver testa vidi datorā un telefonā.",
+   "todoEn": "Sign out and open the test site on a computer and a phone.",
+   "expect": "Redzi „Sāc ar pieslēgšanos” un augšējo galveni (Konts, Studio, palīdzība, izvēlne); izvēles kartītes parādās tikai pēc pieslēgšanās.",
+   "expectEn": "You see \"Start by signing in\" with the header; the choice cards appear only after sign-in."
+  },
+  {
+   "id": "AP-200",
+   "m": "pamats",
+   "at": [
+    "konts"
+   ],
+   "req": [
+    "10-11"
+   ],
+   "t": "Jauns konts tajā pašā pārlūkā",
+   "en": "A new account in the same browser",
+   "todo": "Iztērē izmēģinājumus ar vienu kontu, tad tajā pašā pārlūkā pieslēdzies ar citu jaunu kontu.",
+   "todoEn": "Use up the trials on one account, then sign in with another new account in the same browser.",
+   "expect": "Jaunajam kontam izmēģinājumu vairs nav; īpašnieks var piešķirt papildu ADMIN panelī.",
+   "expectEn": "The new account gets no trials; the owner can add some in ADMIN."
+  },
+  {
+   "id": "AP-201",
+   "m": "pamats",
+   "at": [
+    "konts"
+   ],
+   "req": [
+    "10-09"
+   ],
+   "t": "Vēsture ir tikai savam kontam",
+   "en": "History belongs to one account",
+   "todo": "Ar licenci izšauj sēriju, tad pieslēdzies ar citu kontu un atver vēsturi.",
+   "todoEn": "With a licence shoot a series, then sign in with another account and open history.",
+   "expect": "Cita konta rezultāti nav redzami; atgriežoties savā kontā, tie ir.",
+   "expectEn": "The other account does not see them; they return with your account."
+  },
+  {
+   "id": "AP-202",
+   "m": "pamats",
+   "at": [
+    "konts"
+   ],
+   "req": [
+    "10-10"
+   ],
+   "t": "Bez licences vēsturi neglabā",
+   "en": "No history without a licence",
+   "todo": "Bez licences izšauj sēriju un atver vēsturi.",
+   "todoEn": "Without a licence shoot a series and open history.",
+   "expect": "Redzi brīdinājumu, un sērija vēsturē nepaliek.",
+   "expectEn": "A notice is shown and the series is not kept."
+  },
+  {
+   "id": "AP-203",
+   "m": "pamats",
+   "at": [
+    "konts"
+   ],
+   "req": [
+    "10-09"
+   ],
+   "t": "Vides žetons pie logo",
+   "en": "Environment badge by the logo",
+   "todo": "Testa vidē apskati sākuma ekrānu, galveni, treniņu, dalībnieka telefonu un rezultātu logu datorā un telefonā.",
+   "todoEn": "In the test site check the start screen, header, training, participant phone and results window.",
+   "expect": "Pie logo ir „TESTA VIDE”, augšā centrā vecās zīmes nav; versija ir kājenē.",
+   "expectEn": "\"TEST SITE\" by the logo, no old mark at the top centre; version in the footer."
   }
  ],
  "branches": [
