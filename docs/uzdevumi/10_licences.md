@@ -58,3 +58,19 @@ Spēkā esošais [standarts V1.2](../CADET-ACCOUNTS-LICENSING-STANDARD.md) (L51,
 | 16 D1 kopijas | 10-13 | numurētas migrācijas | dienas kopijas atsevišķi, atjaunošanas pārbaude; krātuves izmaksas jāpārbauda |
 | 17 pārbaudes | 10-09 | imitēti testi `licences-serveris`, `konta`, `drive` | īsti Google konti |
 | 18 dokuments | 10-09 | standarts abos repozitorijos | atsauce RouteMaster `AGENTS.md` jāieliek tā izstrādātājam |
+
+## Vienotā sākuma, konta un licenču saskarne (L53, 0.92.0)
+
+Zars `claude/project-thread-i44km8`, commit `882fa88`, Claude (Jāņa konts). Pārbaudīts tikai imitēti; testa vidē vēl nav; Jāņa aprobācijas nav. [Maketi](../dizaina-atsauces/README.md).
+
+| Defekts | S | Prasība | Stāvoklis |
+|---|---|---|---|
+| 1 Žetons BOOT ekrānā, 2 ielādes josla ārpus BOOT | S13 | 10-09 | Novērsts |
+| 3 Izkārtojums, 4 pievienošanās kā sīka saite, 6, 7 maldinoši teksti | S03, S13 | 10-09 | Novērsts |
+| 5 Neskaidra pieslēgšanās, 8 tukša konta lapa, 9 dublēti ceļi | S03–S05 | 10-09 | Novērsts; Google pogu viņu logā joprojām nospiež vēlreiz |
+| 10 Izkaisīti iestatījumi, 11 licences iegūšana, 12 termiņš, 13 izmēģinājumu atlikums | S08–S11, S14 | 10-10, 10-11 | Novērsts |
+| 14 Beta statuss un anketas | S12 | 10-15 | Daļēji: statuss, anketas un iesniegto datumi ir; atsevišķa testa un publiskās vides piekļuve nav uzbūvēta |
+| 15 Bezsaiste, 16 Google Drive | S04, S15 | 10-09 | Novērsts |
+| 17–20 Dizaina konsekvence un hierarhija | S13 | 10-09 | Novērsts; gaida Jāņa vērtējumu |
+
+Vēl nav: demonstrācija bez konta (S11, 10-14; poga rādīta izslēgta ar „Izstrādē”); atsevišķa vides beta piekļuve (S12); apliecības vides un produkta lauki un atslēgu maiņa (S15).
