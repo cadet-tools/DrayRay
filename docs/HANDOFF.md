@@ -37,7 +37,7 @@ Lapa ir projekta vadības centrs: paralēlie darbi, rinda uz testa vidi, aprobā
 
 ## Outland konts
 
-**Kvalitātes pārbaude pirms 1.0 (W35, 02.01.), zars `claude/project-thread-n9j6ui`, NAV testa vidē.** No `r9jpnf` 0.91.0; versijas numurs nav mainīts. Saplūst bez konfliktiem ar `i44km8` 0.92.0 (izmēģināts, nav saglabāts).
+**Kvalitātes pārbaude pirms 1.0 (W35, 02.01.), zars `claude/project-thread-n9j6ui`, NAV testa vidē.** Īpašnieks 02.01. atļāva (L54): Jāņa konts to ielej 0.92.0, izpilda pilno komplektu un izvieto kopā. No `r9jpnf` 0.91.0; versijas numurs nav mainīts. Saplūst bez konfliktiem ar `i44km8` 0.92.0 (izmēģināts, nav saglabāts).
 
 Salabots (CONTROL B-15 līdz B-20), pārbaudīts tikai ar imitāciju:
 
