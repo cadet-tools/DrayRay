@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T16:03:34Z",
+ "updated": "2027-01-02T16:07:27Z",
  "versions": {
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
@@ -18,8 +18,7 @@
   "Fiziskie testi: notiek; vēl jāpārbauda ar global shutter kameru un IR lāzeru (arī projektors).",
   "Aprobē 0.90.0 ar īstu Google kontu: sākuma ekrāns, izmēģinājumi, vēsture, vides žetons (AP-199–AP-203; arī AP-187–198).",
   "Apstiprini vai labo jauno DRYRAY ADMIN maketu (būve tikai pēc apstiprinājuma).",
-  "Vai likt 0.92.0 (jaunais sākuma ekrāns un „Mans konts”) testa vidē?",
-  "Vai likt kvalitātes labojumus (B-15 līdz B-20) testa vidē kopā ar 0.92.0?"
+  "Vai likt 0.92.0 (jaunais sākuma ekrāns un „Mans konts”) testa vidē?"
  ],
  "next": [
   "Tava praktiskā aprobācija vienotajā testa versijā",
@@ -5244,10 +5243,10 @@
    "pr": "https://github.com/cadet-tools/DrayRay/pull/34",
    "checks": "Pilnais komplekts datorā: 196 no 198 grupām uzreiz, 2 (pieteiksanas, mekle kodi) izturētas atkārtojot; imitācija. Testa vidē nav",
    "order": 16,
-   "depends": "0.91.0",
+   "depends": "0.91.0; kopā ar zaru n9j6ui (W35, L54)",
    "why": "Jāņa uzdevums 02.01. (L53); testa vidē tikai ar Jāņa atļauju",
    "state": "ready",
-   "changed": "2027-01-02T15:55:00Z",
+   "changed": "2027-01-02T16:07:27Z",
    "done": false
   }
  ],
@@ -5262,10 +5261,10 @@
    "pr": "",
    "ver": "–",
    "started": "2027-01-02T15:50:00Z",
-   "last": "2027-01-02T16:03:34Z",
+   "last": "2027-01-02T16:07:27Z",
    "status": "built",
    "blockers": "Jāņa kontam: B-21, B-22, B-23; 10-12 statuss un S01–S18 tabula 10_licences.md ir novecojuši",
-   "resume": "Pabeigts zarā n9j6ui (docs/HANDOFF.md, Outland konts). Pirms testa vides: tavs „jā”, apvienot ar 0.92.0, pilnais komplekts, aprobācijas soļi B-15 līdz B-19",
+   "resume": "L54: Jāņa konts ielej zaru n9j6ui savā 0.92.0, izpilda pilno komplektu un izvieto kopā. CHANGELOG teksts un aprobācijas soļi: docs/HANDOFF.md zarā n9j6ui",
    "items": [
     "11-01"
    ]
@@ -6413,6 +6412,17 @@
    "blocking": false,
    "later": false,
    "answer": "Rezultāti piesaistīti konta ID un citam kontam neredzami; Drive kopija un eksports tikai tajā pašā kontā; bez licences vēsturi neglabā; pārlūkā ierīces atzīme, izmēģinājumus skaita arī ierīcei. Uzbūve zarā i44km8, vēl nav testa vidē",
+   "date": "2027-01-02"
+  },
+  {
+   "id": "L54",
+   "q": "Vai likt kvalitātes labojumus (B-15 līdz B-20) testa vidē?",
+   "why": "Kvalitātes pārbaude pirms 1.0 (W35)",
+   "prio": "augsta",
+   "impact": "testa vide",
+   "blocking": false,
+   "later": false,
+   "answer": "Jā, kopā ar 0.92.0: Jāņa konts abus darbus apvieno, izpilda pilno pārbaužu komplektu un izvieto vienā versijā (izvēlēts lēmuma kartītē 02.01. 18:07)",
    "date": "2027-01-02"
   }
  ],
@@ -11877,7 +11887,8 @@
   "2027-01-02T15:50:00Z#e1eb5c",
   "2027-01-02T15:50:00Z#bf2c02",
   "2027-01-02T15:50:00Z#bafd32",
-  "2027-01-02T16:03:34Z#161ec7"
+  "2027-01-02T16:03:34Z#161ec7",
+  "2027-01-02T16:07:27Z#0a1a9f"
  ],
  "notes": [
   {

@@ -1,6 +1,6 @@
 # DRYRAY progress un plāns
 
-Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2027-01-02T16:03:34Z.
+Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2027-01-02T16:07:27Z.
 
 Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.91.0 (0.91.0 ADMIN savā adresē aiz Cloudflare Access; gaida tavu Access piesaisti un pārbaudi). Izvietošanā: nekas.
 
@@ -64,10 +64,11 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 - L48 · 2027-01-02 · Vai DRYRAY esošajiem lietotājiem vajag pārejas periodu, kad licences kontroli ieslēgs publiski? · atbilde: Pārejas perioda nav; testa dati dzēsti, sāk no nulles (Jānis)
 - L49 · 2027-01-02 · CADET.LV Accounts & Licensing Standard V1.1 · atbilde: Saglabāts docs/CADET-ACCOUNTS-LICENSING-STANDARD.md (SHA-256 7ba8a9d96c34b3179a3e9d1949fc0304cbb054a58171eceb5b695a327f0fad26)
 - L50 · 2027-01-02 · Kā neļaut atkārtot izmēģinājumus ar jauniem kontiem un jaukt vēsturi starp kontiem? · atbilde: Rezultāti piesaistīti konta ID un citam kontam neredzami; Drive kopija un eksports tikai tajā pašā kontā; bez licences vēsturi neglabā; pārlūkā ierīces atzīme, izmēģinājumus skaita arī ierīcei. Uzbūve zarā i44km8, vēl nav testa vidē
+- L54 · 2027-01-02 · Vai likt kvalitātes labojumus (B-15 līdz B-20) testa vidē? · atbilde: Jā, kopā ar 0.92.0: Jāņa konts abus darbus apvieno, izpilda pilno pārbaužu komplektu un izvieto vienā versijā (izvēlēts lēmuma kartītē 02.01. 18:07)
 
 ## Gaida uz testa vidi
 
-- 0.92.0 · BOOT, sākuma ekrāns un „Mans konts” pēc apstiprinātajiem maketiem · Gatavs izvietošanai · Divas sākuma kartītes; „Mans konts” ar piecām sadaļām; licences, izmēģinājumu, beta, bezsaistes un Drive stāvokļi; BOOT bez žetona. Vēl nav demonstrācija (S11) un atsevišķa vides beta piekļuve (S12) · Claude (Jāņa konts) · zars claude/project-thread-i44km8 · https://github.com/cadet-tools/DrayRay/pull/34 · pārbaudes: Pilnais komplekts datorā: 196 no 198 grupām uzreiz, 2 (pieteiksanas, mekle kodi) izturētas atkārtojot; imitācija. Testa vidē nav · kārta 16 · atkarīgs no 0.91.0 · Jāņa uzdevums 02.01. (L53); testa vidē tikai ar Jāņa atļauju · mainīts 2027-01-02T15:55:00Z
+- 0.92.0 · BOOT, sākuma ekrāns un „Mans konts” pēc apstiprinātajiem maketiem · Gatavs izvietošanai · Divas sākuma kartītes; „Mans konts” ar piecām sadaļām; licences, izmēģinājumu, beta, bezsaistes un Drive stāvokļi; BOOT bez žetona. Vēl nav demonstrācija (S11) un atsevišķa vides beta piekļuve (S12) · Claude (Jāņa konts) · zars claude/project-thread-i44km8 · https://github.com/cadet-tools/DrayRay/pull/34 · pārbaudes: Pilnais komplekts datorā: 196 no 198 grupām uzreiz, 2 (pieteiksanas, mekle kodi) izturētas atkārtojot; imitācija. Testa vidē nav · kārta 16 · atkarīgs no 0.91.0; kopā ar zaru n9j6ui (W35, L54) · Jāņa uzdevums 02.01. (L53); testa vidē tikai ar Jāņa atļauju · mainīts 2027-01-02T16:07:27Z
 
 ## Izvietotie no rindas
 
@@ -96,7 +97,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 
 ## Paralēlie darbi
 
-- W35 · Kvalitātes pārbaude pirms 1.0 · Dalībnieku dati, administratīvie ekrāni, dokumentācija un atlikušās aprobācijas saraksts · posms 11 · Claude (Outland konts) · zars claude/project-thread-n9j6ui · versija – · sākts 2027-01-02T15:50:00Z · pēdējā darbība 2027-01-02T16:03:34Z · Uzbūvēts · Jāņa kontam: B-21, B-22, B-23; 10-12 statuss un S01–S18 tabula 10_licences.md ir novecojuši · jāturpina no: Pabeigts zarā n9j6ui (docs/HANDOFF.md, Outland konts). Pirms testa vides: tavs „jā”, apvienot ar 0.92.0, pilnais komplekts, aprobācijas soļi B-15 līdz B-19
+- W35 · Kvalitātes pārbaude pirms 1.0 · Dalībnieku dati, administratīvie ekrāni, dokumentācija un atlikušās aprobācijas saraksts · posms 11 · Claude (Outland konts) · zars claude/project-thread-n9j6ui · versija – · sākts 2027-01-02T15:50:00Z · pēdējā darbība 2027-01-02T16:07:27Z · Uzbūvēts · Jāņa kontam: B-21, B-22, B-23; 10-12 statuss un S01–S18 tabula 10_licences.md ir novecojuši · jāturpina no: L54: Jāņa konts ielej zaru n9j6ui savā 0.92.0, izpilda pilno komplektu un izvieto kopā. CHANGELOG teksts un aprobācijas soļi: docs/HANDOFF.md zarā n9j6ui
 - W34 · Pārējie 1.0 darbi · Darbs bez interneta, trāpījumi telefonā, uztveršanas kļūdas, nodarbības, publicēšana · posms 11 · Claude (Jāņa konts) · zars  · versija – · sākts  · pēdējā darbība 2027-01-01T19:53:58Z · Plānots · Gaida tavu uzdevumu; uztveršanas izmaiņām vajag tavu „jā” un pārbaudi ar īstu aprīkojumu · jāturpina no: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-r9jpnf/docs/nodosana/PARALELA_IZSTRADE.md 3. sadaļa
 - W33 · Trases ar stacijām · 06-03 pēc Studio pabeigšanas · posms 06 · Claude (Outland konts) · zars claude/project-thread-p5tgyi · https://github.com/cadet-tools/DrayRay/pull/34 · versija 0.86.0 · sākts 2027-01-01T22:32:00Z · pēdējā darbība 2027-01-02T04:11:49Z · Gaida Jāņa aprobāciju · Gaida tavu pārbaudi (AP-174 līdz AP-181); savienojums bez interneta gaida 03-14 · jāturpina no: docs/uzdevumi/06_trases.md zarā r9jpnf
 - W32 · Darba plāns abiem kontiem · Kurš konts ko dara un kādā secībā; atbildes L35–L39 · posms K · Claude (Outland konts) · zars claude/project-thread-r9jpnf · versija – · sākts 2027-01-01 · pēdējā darbība 2027-01-01T19:53:58Z · Uzbūvēts · Gaida tavu apskati · jāturpina no: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-r9jpnf/docs/nodosana/PARALELA_IZSTRADE.md 3. sadaļa
@@ -139,7 +140,6 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 - Aprobē 0.90.0 ar īstu Google kontu: sākuma ekrāns, izmēģinājumi, vēsture, vides žetons (AP-199–AP-203; arī AP-187–198).
 - Apstiprini vai labo jauno DRYRAY ADMIN maketu (būve tikai pēc apstiprinājuma).
 - Vai likt 0.92.0 (jaunais sākuma ekrāns un „Mans konts”) testa vidē?
-- Vai likt kvalitātes labojumus (B-15 līdz B-20) testa vidē kopā ar 0.92.0?
 
 ## Aprobācija 0.91.0 (izvietota 2027-01-02T15:00:00Z)
 
