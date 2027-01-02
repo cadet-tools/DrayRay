@@ -79,8 +79,8 @@ Secību ieteica aģents pēc atkarībām; īpašnieks var mainīt. **Izdarīts u
 
 | | Jāņa konts | Outland konts |
 |---|---|---|
-| Vispirms | ADMIN pabeigšana (10-12), apliecības atslēgas (10-04), D1 kopijas (10-13), konta dzēšana (B-24), privātuma teksts (B-25) | aprobācijā atrastie defekti; **gaida Jāņa konta piekrišanu:** nodarbība ar visiem uzdevumu veidiem (09-02) |
-| Pēc tam | demonstrācija (10-14), beta piekļuve (10-15), savienojums bez interneta (03-14), „Saglabāt sev” (09-04, 04-06) | **gaida Jāņa konta piekrišanu:** šāviena animācija (02-05; „ceļš līdz šāvienam” skar uztveršanu un nav piešķirts, L56) |
+| Vispirms | ADMIN pabeigšana (10-12), apliecības atslēgas (10-04), D1 kopijas (10-13), konta dzēšana (B-24), privātuma teksts (B-25) | 0.92.0 aprobācijas uzturēšana; defekti, ko īpašnieks tajā atrod |
+| Pēc tam | demonstrācija (10-14), beta piekļuve (10-15), savienojums bez interneta (03-14), „Saglabāt sev” (09-04, 04-06) | – |
 | Visu laiku | defekti, ko aprobācijā atrod kontā, licencēs, ADMIN, savienojumā | defekti, ko aprobācijā atrod treniņā, vingrinājumos, Studio, trasēs, drukā |
 | Beigās | publiskais serveris (10-01), teksti (12-03), publicēšana | pilnās aprobācijas uzturēšana CONTROL |
 | Tikai šī konta faili | `server/`, `cloudflare/`, `app/src/account/`, `access/`, `sync/`, `data/`, `content/`, `connect/` | `app/src/studio/`, `scenarios/`, `drills/`, `targets/`, `control/`, apmācība |
@@ -88,7 +88,7 @@ Secību ieteica aģents pēc atkarībām; īpašnieks var mainīt. **Izdarīts u
 
 Uztveršana (`engine/`, `shooter.js`, `camera.js`, `laser*.js`, `autoCalib.js`; 11-03 līdz 11-08, K19, T-13, B-02) nav piešķirta nevienam: bez īpašnieka atsevišķa „jā” to nemaina (L56).
 
-`flow/lesson.js` vajag abiem (09-02 un 09-04, 03-14): vispirms Outland 09-02, tad Jāņa konts. Testa vidē liek pa vienam [7. sadaļas](#7-zari-integrācija-un-testa-vide) kārtībā; katrai versijai īpašnieka „jā”.
+Nodarbība ar visiem uzdevumu veidiem (09-02) un šāviena animācija (02-05) nav piešķirta: abus izlemj īpašnieks ([prasību salīdzinājums](https://claude.ai/artifact/Rgs1z7Afd1tB8qTDMiQcSY)); 02-05 trūkstošajai daļai vajag izmaiņas uztveršanā. Testa vidē liek pa vienam [7. sadaļas](#7-zari-integrācija-un-testa-vide) kārtībā; katrai versijai īpašnieka „jā”.
 
 ## 4. Atkarības
 

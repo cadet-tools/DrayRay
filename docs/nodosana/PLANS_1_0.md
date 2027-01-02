@@ -48,7 +48,7 @@ Soli pabeidz, kad izpildīts tā nosacījums; neatkarīgus darbus drīkst sākt 
 
 | Solis | Darbi | Pabeigts, kad | Īpašnieks tajā laikā |
 |---|---|---|---|
-| 1. Vienota bāze testa vidē | D23 (0.92.0), B-25 | Pilnais pārbaužu komplekts izturēts, 0.92.0 ar Outland labojumiem ir testa vidē | Soļi, ko var pārbaudīt jau tagad; ADMIN makets |
+| 1. Vienota bāze testa vidē | B-25 | Pilnais pārbaužu komplekts izturēts, 0.92.0 ar Outland labojumiem ir testa vidē | Soļi, ko var pārbaudīt jau tagad; ADMIN makets |
 | 2. Uztveršanas pārbaude ar īstu aprīkojumu | D24 (0.93.0), 11-03, 11-04, 11-05, 11-06, 11-07, 11-08, K19 | Par katru no septiņiem ierakstiem zināms, vai tas praktiski pastāv; labo tikai ar atsevišķu „jā” | Lāzera soļi un IR aprīkojums; lēmums par katru ierakstu |
 | 3. Konts, ADMIN un datu drošība | 10-04, 10-12, 10-13, B-24 | Kopija atjaunota izmēģinājumā; kontu var izdzēst no servera; ADMIN pabeigts | Google, licenču un ADMIN soļi; datu pārzinis (L1) |
 | 4. Trūkstošās funkcijas | 02-05, T-13, 03-14, 04-06, 09-02, 09-04, 10-14, 10-15, B-02 | Visas 1.0 prasības uzbūvētas un testa vidē; jaunas funkcijas vairs nepievieno | T-13 risinājuma izvēle |
@@ -58,11 +58,10 @@ Soli pabeidz, kad izpildīts tā nosacījums; neatkarīgus darbus drīkst sākt 
 
 Uztveršanu nemaina bez īpašnieka atsevišķa „jā” (L56).
 
-### P0: kritiski šķēršļi publicēšanai (11)
+### P0: kritiski šķēršļi publicēšanai (10)
 
 | ID | Darbs | Atbildīgais | Statuss | Apjoms | Atkarības un piezīmes |
 |---|---|---|---|---|---|
-| D23 (0.92.0) | BOOT, sākuma ekrāns un „Mans konts” pēc apstiprinātajiem maketiem | Jāņa konts | gatavs izvietošanai | S | Vienotā 0.92.0 ar Outland labojumiem un B-21 līdz B-23 ir r9jpnf (38d605a); GitHub pilnais komplekts notiek, izvieto tikai pēc tā |
 | 04-03 | Google pieslēgšanās klients tavā kontā | īpašnieks | gaida aprobāciju | S | Google konsolē „Publish app”, kad gatava publiskā vide un 12-03 teksti |
 | 10-01 | Licenču serveris: divi izmēģinājumi kontam, licenču kodi, pārbaude serverī; izmēģinājumu dati saglabājas | Jāņa konts | gaida aprobāciju | L | Publiskā vide (S02): savs API Worker, D1, atslēgas un ADMIN ar Access. Pēc 10-04, 10-12, 10-13 un B-24 |
 | 10-04 | Licences apliecība darbam bez interneta uz 30 dienām | Jāņa konts | gaida aprobāciju | M | S15: apliecībā nav produkta, vides un atslēgas numura, nav atslēgu maiņas. Jāizdara pirms pirmās publiskās apliecības |
@@ -79,12 +78,12 @@ Uztveršanu nemaina bez īpašnieka atsevišķa „jā” (L56).
 | ID | Darbs | Atbildīgais | Statuss | Apjoms | Atkarības un piezīmes |
 |---|---|---|---|---|---|
 | D24 (0.93.0) | Jaunais DRYRAY ADMIN pēc apstiprinātā maketa | Jāņa konts | gatavs izvietošanai | M | Apstiprināts; liek pēc 0.92.0 testa vidē |
-| 02-05 | Pilna šāviena cikla animācija (ceļš līdz šāvienam) | Outland konts (priekšlikums Jāņa kontam) | plānots | M | Izstrāde gaida īpašnieka apstiprinājumu maketam: https://claude.ai/artifact/Rgs1z7Afd1tB8qTDMiQcSY. Maketā ir laiks pirms šāviena, trāpījums un kustība pēc tā. Daļa „ceļš līdz šāvienam” skar uztveršanu un paliek atvērta (L56). Kodā un imitācijā redzams (praktiski nav apstiprināts): pēdējam sērijas šāvienam kustību neieraksta |
+| 02-05 | Pilna šāviena cikla animācija (ceļš līdz šāvienam) | īpašnieks (izlemj) | plānots | M | Trūkst ceļa līdz šāvienam; tam vajag izmaiņas uztveršanā, kas nav atļautas (L56). Piedāvātais makets prasību neizpilda. Neizstrādā bez īpašnieka „jā”. Salīdzinājums: https://claude.ai/artifact/Rgs1z7Afd1tB8qTDMiQcSY |
 | T-13 | Telefons īsi glabā trāpījumus, līdz dators apstiprina | nav piešķirts: gaida tavu „jā” | plānots | M | Kopā ar B-02. Risinājumu vispirms izskaidro tev. Paliek 1.0 (L55) |
 | 03-14 | Darbs bez interneta (03.f), QR abos virzienos | Jāņa konts | plānots | L | L36. Zars mwjxn4-03f konfliktē ar tagadējo kodu, jāpārnes. Paliek 1.0 (L55) |
 | 04-06 | Vēsturi saglabāt Google kontā (arī dalībniekam) | Jāņa konts | daļēji | S | Savi rezultāti jau sinhronizējas; atlikusī dalībnieka daļa ir 09-04 |
 | 06-02 | Vairākas kameras individuālajā un vadītāja režīmā, vingrinājumi pa kamerām | īpašnieks | daļēji | – | Daļas uzbūvētas; atliek pārbaude ar vairākām īstām kamerām (soļi AP-11 līdz AP-32) |
-| 09-02 | Nodarbība ar visiem uzdevumu veidiem, dueļiem un trasēm | Outland konts (priekšlikums Jāņa kontam) | plānots | M | Izstrāde gaida īpašnieka apstiprinājumu maketam: https://claude.ai/artifact/Rgs1z7Afd1tB8qTDMiQcSY. Dueļi un trases nodarbībā atsevišķi jau ir; jāsaliek vienā nodarbībā. Kodā un imitācijā redzams (praktiski nav apstiprināts): rezultātu ekrāns saskaita kopā dažādu uzdevumu punktus |
+| 09-02 | Nodarbība ar visiem uzdevumu veidiem, dueļiem un trasēm | īpašnieks (izlemj) | plānots | M | Prasība: virsraksts un docs/uzdevumi/09_vaditajs.md 2. darbs. Visi nosauktie veidi nodarbībā strādā pa vienam (kods un imitācija). Vai vajag vairākus uzdevumus pēc kārtas, prasība nenosaka. Neizstrādā bez īpašnieka „jā”. Salīdzinājums: https://claude.ai/artifact/Rgs1z7Afd1tB8qTDMiQcSY |
 | 09-04 | Dalībnieka QR uz savu pārskatu ar «Saglabāt sev» | Jāņa konts | plānots | M | Kopā ar 04-06 dalībnieka daļu. Paliek 1.0 (L55) |
 | 10-02 | Cenas un licences veids (tavs lēmums) | īpašnieks | atlikts | – | L1: cenas. Vajag pirms pārdošanas, ne pirms bezmaksas publicēšanas |
 | 10-14 | Demonstrācija bez konta ar izdomātiem datiem | Jāņa konts | plānots | M | S11. Demonstrācija bez konta. Pēc 0.92.0 (tas pats sākuma ekrāns) |

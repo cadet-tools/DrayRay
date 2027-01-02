@@ -78,13 +78,13 @@ Zars `claude/project-thread-huyjps`, tikai dokumenti; programmas kods, citi zari
 | S17 | Tikai imitācija | Īsti Google konti |
 | S18 | Fails identisks (SHA-256 sakrīt) | – |
 
-**Integrācija (02.01. 18:55):** Jāņa konts sešus kvalitātes labojumus (B-15 līdz B-20) jau ir ielicis `r9jpnf` kopā ar 0.92.0 un pats novērsis B-21 līdz B-23 (`38d605a`). GitHub pilnais komplekts uz šī commit notiek; izvietošana tikai, ja tas izturēts. `huyjps` ir ieliets `r9jpnf` `38d605a`, tāpēc šos dokumentus var atgriezt bez konfliktiem. Kamēr 0.92.0 izvieto, `r9jpnf` no Outland neko neraksta.
+**Integrācija (02.01. 18:55):** Jāņa konts sešus kvalitātes labojumus (B-15 līdz B-20) jau ir ielicis `r9jpnf` kopā ar 0.92.0 un pats novērsis B-21 līdz B-23 (`38d605a`). GitHub pilnais komplekts izturēts, 0.92.0 ir testa vidē (būve `93dae43`), dzīvās lapas pārbaude izturēta; skati aiz Google pieslēgšanās dzīvajā lapā nav apskatīti. `huyjps` ir ieliets `r9jpnf` `38d605a`, tāpēc šos dokumentus var atgriezt bez konfliktiem. Kamēr Jāņa konts liek 0.93.0, `r9jpnf` no Outland neko neraksta.
 
-**Aprobācija (02.01.):** [secība](nodosana/APROBACIJAS_PLANS.md#aprobācijas-secība): grupa A pārbaudāma tagad, pārējie pēc 0.92.0 vai citiem darbiem; katram darbība, rezultāts un aprīkojums. Ja īpašnieks saglabā atzīmi panelī „Aprobācija” un sesija nav pabeigta, izvietošana 30 minūtes apstājas.
+**Aprobācija (02.01.):** [secība](nodosana/APROBACIJAS_PLANS.md#aprobācijas-secība): grupa A pārbaudāma tagad, 11 soļi pēc 0.93.0 (ADMIN), pārējie pēc citiem darbiem; katram darbība, rezultāts un aprīkojums. Ja īpašnieks saglabā atzīmi panelī „Aprobācija” un sesija nav pabeigta, izvietošana 30 minūtes apstājas.
 
-**Darbu sadalījums:** [priekšlikums pēc 0.92.0](nodosana/PARALELA_IZSTRADE.md#sadalījums-pēc-0920-priekšlikums-02012027). Uztveršanu nelabo neviens konts bez īpašnieka atsevišķa „jā” (L56): septiņi ieraksti (11-03 līdz 11-08, K19) praktiski nav apstiprināti. Gaida Jāņa konta piekrišanu 09-02 un 02-05 nodošanai.
+**Darbu sadalījums:** [priekšlikums pēc 0.92.0](nodosana/PARALELA_IZSTRADE.md#sadalījums-pēc-0920-priekšlikums-02012027). Uztveršanu nelabo neviens konts bez īpašnieka atsevišķa „jā” (L56): septiņi ieraksti (11-03 līdz 11-08, K19) praktiski nav apstiprināti. Arī 09-02 un 02-05 nav piešķirti; tos izlemj īpašnieks.
 
-**Jāņa kontam:** jauni defekti B-24 un B-25. L43 un L54 dokumentos un CONTROL nozīmē dažādus lēmumus (L43: beta statuss / zonu punkti un kodi; L54: vides žetoni / kvalitātes labojumi). Liekot 0.92.0, CONTROL vajag versijas aprobācijas ierakstu un soļus B-15 līdz B-23; AP-203 noveco.
+**Jāņa kontam:** jauni defekti B-24 un B-25. L43 un L54 dokumentos un CONTROL nozīmē dažādus lēmumus (L43: beta statuss / zonu punkti un kodi; L54: vides žetoni / kvalitātes labojumi). Liekot 0.93.0, CONTROL jānoņem `plan.wait` „0.93.0” 11 soļiem.
 
 **L55 (02.01.):** 1.0 apjoms paliek pilns, arī 03-14, T-13, 02-05 un 09-04; pārskata termiņu, ne funkcionalitāti. [Darbu secība](nodosana/PLANS_1_0.md#darbu-secība) ir septiņos soļos; datumu nosaka pēc 3. soļa.
 
