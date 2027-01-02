@@ -78,13 +78,15 @@ async function browser() {
   ok('pēc pieteikšanās redz Google vārdu un e-pastu', (await p.textContent('#infoBody dl')).includes('tests@example.com'));
   ok('augšējā joslā „Google konts”', (await p.textContent('#roleSub')) === 'Google konts');
   ok('marķieri un e-pastu neglabā', await p.evaluate(() => !/tests@example|1234567890/.test(JSON.stringify({ ...localStorage, ...sessionStorage }) + document.cookie)));
-  await p.click('#signOut');
-  await p.waitForSelector('#infoBody a[data-route=pieteikties]');
-  ok('iziet no konta', !(await p.$('#infoBody dl')));
-
+  // Profila lauks ir tikai pieteiktam: saglabā pirms izrakstīšanās.
+  await go('konts-dati');
   await p.fill('#profileName', '  Anna   B  '); await p.click('#profileForm button');
-  await p.reload(); await p.waitForSelector('#profileName');
   ok('profila segvārds saglabājas sakārtots', (await p.inputValue('#profileName')) === 'Anna B');
+  await go('konts');
+  await p.click('#signOut');
+  await p.waitForSelector('#info', { state: 'hidden' });
+  await go('konts');
+  ok('iziet no konta: ne datu, ne profila anketas', !(await p.$('#infoBody dl')) && !(await p.$('#profileForm')));
 
   const add = () => p.evaluate(async () => (await import('/src/results.js')).addResult({ exercise: 'p3', participant: 0, shots: [{ u: 0.5, v: 0.5, score: 10, time: 1 }] }));
   const count = () => p.evaluate(async () => (await import('/src/results.js')).listResults().length);

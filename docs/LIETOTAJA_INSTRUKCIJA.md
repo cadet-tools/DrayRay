@@ -74,7 +74,7 @@ Programma punktus pagaidām skaita pēc 10 gredzeniem ap lapas centru, tāpēc p
 
 ![Kas trenējas](ekranuznemumi/0.20_kas.jpg)
 
-**Individuāli** ir treniņš vienam. **Vadītājs** ir grupas nodarbība 1–4 dalībniekiem. Izvēli vēlāk maina ar **Izvēlne → Mainīt vidi**. Konts nav vajadzīgs. Sadaļā **Izvēlne → Profils un konts** var ierakstīt segvārdu; **Privātuma iestatījumos** var izslēgt rezultātu glabāšanu, tos izdzēst un lejupielādēt savus datus. Pieslēgšanās ar Google vēl nav ieslēgta.
+**Individuāli** ir treniņš vienam. **Vadītājs** ir grupas nodarbība 1–4 dalībniekiem. Izvēli vēlāk maina ar **Izvēlne → Mainīt vidi**. Testa vidē sāk ar **Pieslēgties ar Google**; nodarbībai var pievienoties bez konta. Sadaļā **Izvēlne → Mans konts** ir licence, izmēģinājumi, beta programma, Google Drive un profils; **Privātums** ļauj izslēgt rezultātu glabāšanu, tos izdzēst un lejupielādēt savus datus. Publiskajā versijā konts vēl nav vajadzīgs.
 
 Sadaļas ar žetonu **Izstrādē** vēl nestrādā; atverot tās, programma to pasaka.
 

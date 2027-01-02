@@ -80,7 +80,7 @@ The app currently scores by the 10 rings around the centre of the sheet, so resu
 
 ![Who is training](ekranuznemumi/0.20_kas.jpg)
 
-**On your own** is training for one person. **Leader** is a group lesson for one to four participants. You can change it later with **Menu → Change mode**. No account is needed. Under **Menu → Profile and account** you can enter a nickname; in **Privacy settings** you can stop keeping results, delete them and download your data. Signing in with Google is not switched on yet.
+**On your own** is training for one person. **Leader** is a group lesson for one to four participants. You can change it later with **Menu → Change mode**. In the test site you start with **Sign in with Google**; you can join a lesson without an account. **Menu → My account** holds your licence, trials, the beta programme, Google Drive and profile; under **Privacy** you can stop keeping results, delete them and download your data. The public version needs no account yet.
 
 Sections marked **In development** do not work yet; the app says so when you open them.
 

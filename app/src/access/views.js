@@ -3,13 +3,14 @@ import { EMAIL } from '../content/info.js';
 import { currentUser } from '../account/auth.js';
 import { h, link } from '../shell/dom.js';
 import { put } from '../i18n.js';
+import { icon } from '../dom.js';
 import { setStatus } from '../ui.js';
 import { licenceReady, licenceState, refresh } from './licence.js';
 import { fail } from './fail.js';
 import { pending } from './survey.js';
 import { surveyPage } from './surveyView.js';
 import { betaAdmin } from './betaAdmin.js';
-import { day, licenceLine } from './home.js';
+import { day, licenceLine, licenceStatus } from './home.js';
 import { adminPanel } from './admin.js';
 
 const t = (tag, key, attrs = {}, params) => { const n = h(tag, attrs); put(n, key, params); return n; };
@@ -30,20 +31,34 @@ const guard = (page) => () => {
 
 function mine() {
   const status = h('p', { class: 'status', role: 'status', id: 'licenceStatus' });
-  const info = h('p', { class: 'access-now', id: 'licenceInfo' });
+  const name = h('p', { class: 'licence-state', id: 'licenceState' });
+  const info = h('p', { id: 'licenceInfo' });
   const owner = h('div', { class: 'row' });
   const surveys = h('div', { class: 'row' });
   const tester = t('p', 'lic.tester', { class: 'note hidden', id: 'testerNote' });
-  const show = (state) => {
-    licenceLine(info, state);
-    tester.classList.toggle('hidden', !state.beta);
-    surveys.replaceChildren(...(pending().length ? [action('nav.anketa', '#/anketa')] : []));
-    owner.replaceChildren(...(state.owner ? [state.adminUrl ? adminLink(state.adminUrl) : action('nav.panelis', '#/panelis')] : []));
-  };
   const input = h('input', { id: 'licenceCode', type: 'text', maxlength: 24, autocomplete: 'off', spellcheck: 'false' });
   const form = h('form', { class: 'account-form', id: 'redeemForm' },
     h('div', { class: 'field-row' }, t('label', 'lic.code', { for: 'licenceCode' }), input),
     t('button', 'lic.redeem', { type: 'submit', class: 'go' }));
+  // Kods un ceļš uz licenci nav vajadzīgs, ja licence jau ir bez termiņa.
+  const get = h('div', { class: 'licence-get' }, form,
+    t('p', 'lic.order', { class: 'hint' }, { email: EMAIL }), h('div', { class: 'row' }, action('start.licence', '#/piekluve')));
+  const label = (state) => {
+    const [key, tone] = licenceStatus(state);
+    const mark = h('span', { class: 'glyph', 'aria-hidden': 'true' });
+    mark.innerHTML = icon(tone === 'ok' ? 'check' : tone === 'bad' ? 'close' : 'warn');
+    name.replaceChildren(mark, t('span', key));
+    name.dataset.tone = tone;
+  };
+  const show = (state) => {
+    label(state);
+    licenceLine(info, state);
+    info.classList.remove('hidden');
+    get.classList.toggle('hidden', !!(state.owner || (state.licence && state.licence.until == null)));
+    tester.classList.toggle('hidden', !state.beta);
+    surveys.replaceChildren(...(pending().length ? [action('nav.anketa', '#/anketa')] : []));
+    owner.replaceChildren(...(state.owner ? [state.adminUrl ? adminLink(state.adminUrl) : action('nav.panelis', '#/panelis')] : []));
+  };
   // Beta kodu aktivizē tikai pēc programmas nosacījumu pieņemšanas.
   const terms = h('div', { id: 'betaTerms' });
   const redeem = async (accept) => {
@@ -55,15 +70,17 @@ function mine() {
       if (error.code !== 'terms') { fail(status, error); return; }
       const ok = t('button', 'beta.accept', { type: 'button', class: 'go', id: 'betaAccept' });
       ok.addEventListener('click', () => redeem(true));
-      terms.replaceChildren(t('h2', 'beta.termsTitle'), ...['beta.terms1', 'beta.terms2', 'beta.terms3'].map((k) => t('p', k)), h('div', { class: 'row' }, ok));
+      terms.replaceChildren(t('h3', 'beta.termsTitle'), ...['beta.terms1', 'beta.terms2', 'beta.terms3'].map((k) => t('p', k)), h('div', { class: 'row' }, ok));
     }
   };
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     if (input.value.trim()) redeem(false);
   });
+  // Pēdējo zināmo stāvokli rāda uzreiz; bez tā, kamēr serveris atbild, statuss ir „jāpārbauda”.
+  if (licenceState()) show(licenceState()); else { label(null); info.classList.add('hidden'); }
   refresh().then(show, (error) => fail(status, error));
-  return [info, tester, surveys, form, status, terms, owner, t('p', 'lic.order', { class: 'note' }, { email: EMAIL })];
+  return [name, info, tester, surveys, status, terms, get, owner];
 }
 
 // ADMIN sadaļa „Beta testētāji”.
@@ -74,6 +91,9 @@ function testers() {
 }
 
 // Konta lapā tas pats licences bloks.
-export const licenceBlock = () => { const h2 = t('h2', 'nav.licence'); return [h2, ...mine()]; };
+export const licenceBlock = () => {
+  const h2 = t('h2', 'nav.licence');
+  return licenceReady() ? [h2, ...mine()] : [h2, h('p', {}, t('span', 'common.wip', { class: 'wip' })), t('p', 'lic.notReady', { class: 'note' })];
+};
 
-export const LICENCE_VIEWS = { licence: guard(mine), panelis: guard(moved(() => adminPanel(fail))), beta: guard(moved(testers)), anketa: surveyPage };
+export const LICENCE_VIEWS = { panelis: guard(moved(() => adminPanel(fail))), beta: guard(moved(testers)), anketa: surveyPage };

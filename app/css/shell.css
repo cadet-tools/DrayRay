@@ -11,7 +11,7 @@ button.plain:hover:not(:disabled),.sidenav button:hover:not(:disabled),.appbar .
 /* ---------- Augšējā josla ---------- */
 .appbar{position:sticky;top:0;z-index:30;min-height:calc(var(--bar-h) + env(safe-area-inset-top,0px));display:flex;align-items:center;justify-content:space-between;gap:8px;
   padding:env(safe-area-inset-top,0px) max(var(--pad),env(safe-area-inset-right)) 0 max(var(--pad),env(safe-area-inset-left));background:var(--bg);border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;min-height:44px;min-width:44px;flex:none}
+.brand{display:flex;align-items:center;min-height:44px;min-width:44px;flex:none;text-decoration:none}
 .brand img{display:block;width:auto}
 .brand-full{height:calc(var(--bar-h) - 18px)}
 .brand .brand-mark{display:none;height:calc(var(--bar-h) - 22px)}
@@ -73,6 +73,60 @@ html.phone .foot{min-height:44px}
 .licence-row{display:grid;gap:6px;padding:12px 0;border-top:1px solid var(--line-2);overflow-wrap:anywhere}
 .licence-facts{display:flex;flex-wrap:wrap;gap:4px 14px;color:var(--muted)}
 #createForm select{min-height:var(--btn-h);padding:0 12px;background:var(--bg);border:1px solid var(--line-2);font:inherit;color:inherit}
+/* „Mans konts” pēc maketa: sānu navigācija, augšā konts, zem tā pārskata kartītes. Telefonā viss vienā kolonnā. */
+#info[data-account="1"]>main{width:min(100%,1240px)}
+#info[data-account="1"] #infoHeading{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.account-layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:20px;align-items:start}
+.account-main{display:grid;gap:16px;min-width:0}
+#infoBody>:is(.account-layout,.account-card){align-self:stretch}
+#infoBody>.signin-card{align-self:center;justify-items:center;width:min(100%,520px);margin-top:24px;padding:28px 24px;text-align:center}
+.signin-card .row{justify-content:center}
+#infoBody>.signin-links{align-self:center;justify-content:center}
+.hub-g{width:30px;height:30px;flex:none}
+.account-card{position:relative;isolation:isolate;display:grid;gap:12px;align-content:start;min-width:0;padding:18px 20px;overflow-wrap:anywhere}
+.account-card::before,.account-card::after{content:"";position:absolute;inset:0;z-index:-2;background:var(--line-2);clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 14px,100% calc(100% - 14px),calc(100% - 14px) 100%,14px 100%,0 calc(100% - 14px),0 14px)}
+.account-card::after{inset:1px;z-index:-1;background:var(--surface)}
+.account-card :is(h2,h3,p,dl,dd){margin:0}
+.account-card h2{font-size:20px}
+.account-card .row{gap:8px 12px}
+.account-nav{gap:0;padding:12px 1px}
+.account-nav a{display:flex;align-items:center;gap:14px;min-height:56px;padding:8px 18px;border-left:4px solid transparent;border-bottom:1px solid var(--line);text-decoration:none;font-weight:600;font-size:15px}
+.account-nav a:last-child{border-bottom:0}
+.account-nav a:hover{background:var(--surface-2)}
+.account-nav a[aria-current]{border-left-color:var(--brand);background:var(--surface-2)}
+.glyph{display:inline-flex;flex:none}
+.glyph .ic{width:22px;height:22px}
+.hub-who{grid-template-columns:auto auto minmax(0,1fr) auto;align-items:center;column-gap:18px}
+.glyph.avatar{width:56px;height:56px;align-items:center;justify-content:center;border-radius:50%;background:var(--surface-2)}
+.glyph.avatar .ic{width:30px;height:30px}
+.hub-name{font-size:20px;font-weight:700}
+.hub-who .row{justify-content:flex-end}
+.hub-top,.hub-bottom{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.hub-bottom{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.hub-fact b{margin-left:4px}
+.hub-warn,.hub-ok,.account-card p:has(>.glyph){display:flex;align-items:center;gap:10px}
+.hub-warn{color:var(--warn)}
+.hub-ok>.glyph{color:var(--go)}
+.hub-big{display:flex;align-items:baseline;gap:14px}
+.hub-big b{font:600 40px/1.1 var(--display)}
+.account-card .accent:not(:disabled){--edge:var(--brand)}
+.licence-state{font:500 22px/1.25 var(--display);text-transform:uppercase}
+.licence-state[data-tone=ok]{color:var(--go)}
+.licence-state[data-tone=warn]{color:var(--warn)}
+.licence-state[data-tone=bad]{color:var(--bad)}
+.licence-get{display:grid;gap:10px}
+.licence-get.hidden,#licenceInfo.hidden{display:none}
+@media (max-width:860px){
+  .account-layout{grid-template-columns:minmax(0,1fr);gap:12px}
+  .account-nav{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));padding:4px}
+  .account-nav a{min-height:48px;padding:6px 10px;gap:10px;border-bottom:0}
+}
+@media (max-width:620px){
+  .hub-top{grid-template-columns:minmax(0,1fr)}
+  .hub-who{grid-template-columns:auto auto minmax(0,1fr)}
+  .hub-g{width:24px;height:24px}
+  .hub-who .row{grid-column:1/-1;justify-content:flex-start}
+}
 #driveSync{display:grid;gap:12px}
 #driveSync:empty{display:none}
 .account-form button{min-height:48px}

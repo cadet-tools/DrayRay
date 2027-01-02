@@ -61,7 +61,7 @@
   <symbol id="ic-aimdown" viewBox="0 0 24 24"><path d="M3 12h11M10 8l4 4-4 4"/><circle cx="19" cy="12" r="3"/></symbol>
   <symbol id="ic-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></symbol>
   <symbol id="ic-exit" viewBox="0 0 24 24"><path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h9"/></symbol>
-  <symbol id="ic-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="ic-guide" viewBox="0 0 24 24"><path d="M6 21V4h12l-3 4 3 4H6"/></symbol><symbol id="ic-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="ic-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="ic-guide" viewBox="0 0 24 24"><path d="M6 21V4h12l-3 4 3 4H6"/></symbol><symbol id="ic-warn" viewBox="0 0 24 24"><path d="M12 3 22 20H2zM12 10v5M12 17.500v.5"/></symbol><symbol id="ic-grid" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></symbol><symbol id="ic-card" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 10h18M7 15h4"/></symbol><symbol id="ic-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4 20h16L14 9V3M7.500 15h9"/></symbol><symbol id="ic-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
 </svg>
 
 <!-- Redzams tikai tad, ja programma neielādējas (piemēram, fails atvērts ar dubultklikšķi). -->
@@ -80,7 +80,7 @@
 
 <!-- BOOT: oriģinālais logotips, apmēram 3 s. Rāda tikai, atverot sākuma adresi. -->
 <div id="intro" class="intro hidden">
-  <span class="env-logo"><span class="env-badge"></span><img src="./assets/dryray-logo.png" alt="DRYRAY" width="1600" height="344"></span>
+  <img src="./assets/dryray-logo.png" alt="DRYRAY" width="1600" height="344">
   <div class="intro-line" aria-hidden="true"><i></i></div>
 </div>
 
@@ -139,9 +139,24 @@
 <!-- ============ SĀKUMS UN SAGATAVOŠANA ============ -->
 <div id="setup" class="setup hidden">
   <main class="pane-view whoscreen" data-view="who" aria-labelledby="whoTitle">
-    <span class="env-logo"><span class="env-badge"></span><img src="./assets/dryray-logo.png" alt="DRYRAY" width="1600" height="344"></span>
+    <img class="who-logo" src="./assets/dryray-logo.png" alt="DRYRAY" width="1600" height="344">
     <h1 id="whoTitle" tabindex="-1" data-i18n="who.title"></h1>
-    <div class="who-cards">
+    <!-- Nepieslēgtam: pēc apstiprinātā maketa (docs/dizaina-atsauces/). Redzams, kad body.entry. -->
+    <div class="who-cards who-entry">
+      <button type="button" id="startGoogle">
+        <svg class="who-g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.540 0 6.710 1.220 9.210 3.600l6.850-6.850C35.900 2.380 30.470 0 24 0 14.620 0 6.510 5.380 2.560 13.220l7.980 6.190C12.430 13.720 17.740 9.500 24 9.500z"/><path fill="#4285F4" d="M46.980 24.550c0-1.570-.150-3.090-.380-4.550H24v9.020h12.940c-.580 2.960-2.260 5.480-4.780 7.180l7.730 6c4.510-4.180 7.090-10.360 7.090-17.650z"/><path fill="#FBBC05" d="M10.530 28.590c-.480-1.450-.760-2.990-.760-4.590s.270-3.140.760-4.590l-7.980-6.190C.920 16.460 0 20.120 0 24c0 3.880.920 7.540 2.560 10.780l7.970-6.190z"/><path fill="#34A853" d="M24 48c6.480 0 11.930-2.130 15.890-5.810l-7.730-6c-2.150 1.450-4.920 2.300-8.160 2.300-6.260 0-11.570-4.220-13.470-9.910l-7.980 6.190C6.510 42.620 14.620 48 24 48z"/></svg>
+        <b data-i18n="start.google"></b><span id="startTrials"></span>
+      </button>
+      <a class="btn-link" id="startJoin" href="#/kods">
+        <svg class="who-qr" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M2 2h9v9H2zm2.500 2.500v4h4v-4zM13 2h9v9h-9zm2.500 2.500v4h4v-4zM2 13h9v9H2zm2.500 2.500v4h4v-4zM13 13h3v3h-3zm6 0h3v3h-3zm-3 3h3v3h-3zm-3 3h3v3h-3zm6 0h3v3h-3z"/></svg>
+        <b data-i18n="who.code"></b><span data-i18n="start.noAccount"></span>
+      </a>
+    </div>
+    <div class="who-second who-entry">
+      <button type="button" id="startDemo" disabled><span data-i18n="start.demo"></span><span class="wip" data-i18n="common.wip"></span></button>
+      <a class="btn-link" href="#/piekluve" data-route="piekluve" data-i18n="start.licence"></a>
+    </div>
+    <div class="who-cards who-roles">
       <button type="button" data-role="solo"><svg class="ic" aria-hidden="true"><use href="#ic-user"/></svg><b data-i18n="who.solo"></b><span data-i18n="who.soloSub"></span></button>
       <button type="button" data-role="instructor"><svg class="ic" aria-hidden="true"><use href="#ic-people"/></svg><b data-i18n="who.instructor"></b><span data-i18n="who.instructorSub"></span></button>
     </div>
@@ -151,7 +166,7 @@
       <button type="button" data-lang-set="lv" lang="lv">LV</button>
       <button type="button" data-lang-set="en" lang="en">EN</button>
     </div>
-    <p class="who-code"><a href="#/kods" data-i18n="who.code"></a></p>
+    <p class="who-code"><a class="btn-link" href="#/kods" data-i18n="who.code"></a></p>
   </main>
   <main class="pane-view homewrap" data-view="solo">
   <nav class="ring" id="homeSolo" data-i18n-attr="aria-label:home.nav">

@@ -40,7 +40,7 @@ function content() {
   status.dataset.state = state;
   if (TONE[state]) status.classList.add(TONE[state]);
   if (state === 'ok') put(status, 'drive.ok', { time: new Date(lastSync()).toLocaleTimeString(getLang() === 'lv' ? 'lv-LV' : 'en-GB', { hour: '2-digit', minute: '2-digit' }) });
-  else if (state !== 'off') put(status, `drive.${state}`);
+  else put(status, state === 'off' ? 'drive.notConnected' : `drive.${state}`);
   const button = (key, id, run, attrs = {}) => {
     const b = t('button', key, { type: 'button', id, ...attrs });
     b.disabled = state === 'busy';

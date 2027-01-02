@@ -61,6 +61,7 @@ import { currentLesson, laneNames, loadQueue, queueActions, watchLesson, loadLes
 import { laneBlock, watchLanes } from './flow/lanes.js';
 import { startNotices } from './flow/notify.js';
 import { authChanged, currentUser, onAuth, setAuthProvider } from './account/auth.js';
+import { ACCOUNT_ROUTES } from './account/hub.js';
 import { enforced } from './access/licence.js';
 import { initSync, onSync, syncState } from './sync/sync.js';
 import { initStats } from './access/stats.js';
@@ -239,10 +240,11 @@ function setAppbar() {
   account.title = t(isWho ? 'menu.account' : 'menu.switch');
   account.dataset.i18nAttr = `title:${isWho ? 'menu.account' : 'menu.switch'}`;
   if (isWho) put(el('roleName'), 'bar.account');
+  // Nepieslēgtam sākuma ekrānā ir divas kartītes (pieslēgšanās un pievienošanās), nevis vides izvēle.
+  document.body.classList.toggle('entry', isWho && needSignIn());
   el('whoTitle').dataset.i18n = needSignIn() ? 'who.signInTitle' : 'who.title';
   put(el('whoTitle'), el('whoTitle').dataset.i18n);
-  document.querySelector('#setup .who-cards').classList.toggle('hidden', needSignIn());
-  const key = screen === 'info' ? `nav.${route === 'konts-privatums' ? 'kontsPrivatums' : route}`
+  const key = screen === 'info' ? (ACCOUNT_ROUTES.includes(route) ? 'nav.konts' : `nav.${route}`)
     : screen !== 'setup' ? null : TITLES[route];
   if (key) put(el('pageTitle'), key); else putRaw(el('pageTitle'), screen === 'setup' ? 'DRYRAY' : '');
   el('pageTitle').classList.toggle('sr-only', !key);

@@ -382,8 +382,15 @@ async function accessFlow(s, admin, open, { go, narrow, shot, setDown }) {
   const admit = () => run(async () => (await import('/src/access/gate.js')).admit(null));
   const series = () => run(async () => { dispatchEvent(new Event('dryray:series')); await (await import('/src/access/gate.js')).flushTrials(); });
   await go(p, 'konts');
-  await p.waitForFunction(() => /2/.test(document.getElementById('licenceInfo')?.textContent || ''));
-  ok('konta lapā ir e-pasts, izmēģinājumi, koda lauks un izrakstīšanās', !!(await p.$('#redeemForm')) && !!(await p.$('#signOut')) && (await p.textContent('#infoBody')).includes('two@example.com'));
+  await p.waitForFunction(() => /2 \/ 2/.test(document.getElementById('cardTrials')?.textContent || ''));
+  ok('pārskatā ir e-pasts, izmēģinājumu atlikums un izrakstīšanās; statuss „Izmēģinājums”', !!(await p.$('#signOut')) && (await p.textContent('#cardAccount')).includes('two@example.com') && /Izmēģinājums/.test(await p.textContent('#cardLicence')));
+  ok('bez licences bezsaistes piekļuve nav pieejama', /Nav pieejama/.test(await p.textContent('#cardOffline')));
+  ok('telefonā pārskats nav platāks par ekrānu', await narrow(p));
+  await go(p, 'licence');
+  await p.waitForFunction(() => /2/.test(document.getElementById('licenceInfo')?.textContent || '') && document.getElementById('cardTrialDetails')?.querySelector('dl'));
+  ok('licences sadaļā ir koda lauks, limits un izmantotie', !!(await p.$('#redeemForm')) && (await p.$$eval('#cardTrialDetails dd', (l) => l.map((x) => x.textContent).join())) === '2,0,2');
+  await go(p, 'konts-beta'); ok('beta sadaļa bez statusa to pasaka', /nav piešķirts/.test(await p.textContent('#cardBeta')));
+  await go(p, 'konts');
   await shot(p, 'account-390.png');
   ok('pirmais izmēģinājums', (await admit()) === true);
   await series(); await series();

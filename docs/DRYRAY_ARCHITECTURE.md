@@ -118,7 +118,7 @@ Ieviesta versijā 0.14.0 un aprakstīta atsevišķi: [DRYRAY dizaina koncepcija]
 ## 9. Konts, dati un licences (posma 04 pamati, 0.21.0)
 
 ```text
-account/google.js → account/auth.js → saskarne („Profils un konts”)
+account/google.js → account/auth.js → saskarne („Mans konts”: account/views.js, account/hub.js)
 results.js, data/profile.js, course/progress.js → sync/local.js → data/model.js (merge) → sync/sync.js → sync/drive.js (Google Drive)
 access/entitlements.js (noteikumi; programma vēl neizmanto) → vēlāk: Cloudflare Workers + D1 (posms 10, CLOUDFLARE_D1.md)
 ```

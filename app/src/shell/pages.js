@@ -2,6 +2,7 @@
 import { el } from '../dom.js';
 import { put } from '../i18n.js';
 import { blocks } from './dom.js';
+import { ACCOUNT_ROUTES } from '../account/hub.js';
 import { VIEWS } from '../account/views.js';
 import { getLang } from '../i18n.js';
 import GUIDE from '../content/guide.js';
@@ -43,8 +44,10 @@ const APP_PAGES = { apmaciba: coursePage, izaicinajums: () => challengeView(star
 export const PAGE_ROUTES = [...Object.keys(TEXT_PAGES), ...Object.keys(VIEWS), ...Object.keys(APP_PAGES)];
 
 export function renderPage(route) {
-  put(el('infoHeading'), `nav.${route === 'konts-privatums' ? 'kontsPrivatums' : route}`);
+  put(el('infoHeading'), ACCOUNT_ROUTES.includes(route) ? 'nav.konts' : `nav.${route}`);
   const body = TEXT_PAGES[route] ? blocks(TEXT_PAGES[route]()[getLang()]) : (APP_PAGES[route] || VIEWS[route])().filter(Boolean);
   el('infoBody').replaceChildren(...body);
   el('info').dataset.route = route;
+  // Konta sadaļām galvenē ir pilnais logotips (maketā).
+  el('info').dataset.account = ACCOUNT_ROUTES.includes(route) && el('infoBody').querySelector('.account-layout') ? '1' : '';
 }

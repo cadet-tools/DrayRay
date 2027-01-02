@@ -2,6 +2,14 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
+## [0.92.0] – 2027-01-02 (sagatavota, vēl nav testa vidē)
+
+- BOOT ekrānā ir tikai logotips un sarkanā josla (vides žetona vairs nav).
+- Sākuma ekrāns pēc apstiprinātā maketa: „Pieslēgties ar Google” (izmēģinājumu skaits no ADMIN iestatījumiem) un „Pievienoties nodarbībai, Bez konta” kā divas vienādas kartītes; zem tām „Demonstrācija” (Izstrādē) un „Kā iegūt licenci”; galvenē vides žetons, ceļvedis un izvēlne.
+- „Mans konts” pēc maketa: sānu navigācija (Pārskats, Licence un izmēģinājumi, Beta programma, Dati un sinhronizācija, Privātums); licences statuss, termiņš un brīdinājumi, licenču vēsture, izmēģinājumu limits un atlikums, bezsaistes apliecības statuss, Google Drive. Nepieslēgtam tās vietā ir pieslēgšanās; izrakstīšanās atgriež sākumā.
+- Testa serveris paša konta atbildē pievieno izmēģinājumu limitu, licenču vēsturi, iesniegtās anketas un atbrīvojumus (bez kodiem un piezīmēm, bez jaunas datu glabāšanas).
+- Pārbaudīts tikai imitēti.
+
 ## [0.91.0] – 2027-01-02 (testa vidē)
 
 - Testa vidē DRYRAY ADMIN ir savā adresē `dryray-admin-test.cadet-latvia.workers.dev` (Worker `dryray-admin-test`) aiz Cloudflare Access: serveris pārbauda Access parakstu un to, ka identitāte ir īpašnieks (standarts S06, S07). Kamēr Access nav piesaistīts, adrese ir slēgta un ADMIN darbojas programmā kā līdz šim.

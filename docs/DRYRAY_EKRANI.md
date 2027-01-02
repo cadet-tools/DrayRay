@@ -173,7 +173,7 @@ Soļi pēc kārtas: četri drošības likumi (1–4), tests, pozīcijas stāvus,
 | R01 | „Mans progress”: tukšs, ar datiem, filtri, grafiki | `#/progress` |
 | R02 | Vadītāja rezultāti: dalībnieki, labākie, visi | `#/rezultati` |
 | R03 | Sērijas skatītājs, salīdzinājums, atskaņošana, dzēšanas apstiprinājums | `flow/history.js` |
-| K01 | Pieteikties, konts, profils | `#/pieteikties`, `#/konts` |
+| K01 | Pieteikšanās un „Mans konts”: pārskats, licence un izmēģinājumi, beta, dati un sinhronizācija | `#/pieteikties`, `#/konts`, `#/licence`, `#/konts-beta`, `#/konts-dati` |
 | K02 | Privātuma iestatījumi (dati, dzēšana) | `#/konts-privatums` |
 | K03 | Piekļuves līmeņi | `#/piekluve` |
 | X01–X07 | Instrukcija, atbalsts, par rīku, privātuma politika, noteikumi, demonstrācija, savienošana | `#/instrukcija`, `#/atbalsts`, `#/par`, `#/privatums`, `#/noteikumi`, `#/demo`, `#/savienot` |

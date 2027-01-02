@@ -777,3 +777,4 @@ CONTROL paliek neatkarīga, privāta izstrādes, aprobācijas un kvalitātes vid
 | L49: CADET.LV Accounts & Licensing Standard V1.1 (aizstāj L47 V1.0), S01–S18, viena pilna licence, bez pēctermiņa | dokuments saglabāts; [atbilstība](uzdevumi/10_licences.md#cadetlv-standarts-atbilstība) |
 | L51: standarts V1.2 aizstāj V1.1, viena redakcija abiem produktiem | dokuments saglabāts; DRYRAY uzvedība nemainās |
 | L52: ADMIN atsevišķā Worker `dryray-admin-test` aiz Cloudflare Access (CADET ADMIN MFA) | 0.91.0 testa vidē; pārbaudīts tikai imitēti; gaida Access piesaisti un Jāņa pārbaudi |
+| L53: vienota BOOT, sākuma, konta un licenču saskarne pēc apstiprinātajiem maketiem (10-09) | 0.92.0 uzbūvēta, pārbaudīta tikai imitēti; nav testa vidē; vēl nav demonstrācija (10-14) un atsevišķa vides beta piekļuve (S12) |

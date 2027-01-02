@@ -126,6 +126,22 @@ async function certificate(env, user, licence, now) {
   return { payload, signature: base64url(await crypto.subtle.sign('RSASSA-PKCS1-v1_5', key, encoder.encode(payload))) };
 }
 
+// „Mans konts” pārskats: paša konta licences, izmēģinājumi, iesniegtās anketas un atbrīvojumi. Kodu un piezīmes nerāda.
+async function overview(db, id, row, used, now) {
+  const rules = await trialRules(db);
+  const limit = row?.trial_limit == null ? rules.limit : Math.max(row.trial_limit, rules.limit);
+  const all = async (sql) => (await db.prepare(sql).bind(id).all()).results;
+  const licences = await all('SELECT billing, term, days, created, activated, starts, until, revoked, paused FROM licences WHERE user_id = ?1 ORDER BY used DESC, id DESC LIMIT 20');
+  const answered = await all('SELECT s.title, s.version, r.at FROM responses r JOIN surveys s ON s.id = r.survey WHERE r.user_id = ?1 ORDER BY r.at DESC LIMIT 20');
+  const exempt = (await db.prepare('SELECT family, until FROM exemptions WHERE user_id = ?1 AND (until IS NULL OR until > ?2)').bind(id, now).all()).results;
+  return {
+    trials: { limit, extra: row?.trial_extra || 0, used },
+    licences: licences.map((l) => ({ ...l, revoked: !!l.revoked, paused: !!l.paused })),
+    answered,
+    exempt
+  };
+}
+
 // Ierīces atzīme no pārlūka; citādu neņem vērā.
 const deviceOf = (body) => (/^[0-9a-f]{32}$/.test(body?.device || '') ? body.device : null);
 // Izmēģinājumi, ko šajā ierīcē jau izmantojuši visi konti kopā, arī skaitās: jauns konts jaunus nedod.
@@ -154,6 +170,7 @@ async function account(env, user, now, device = null) {
     surveyBlock: surveys.some((s) => s.blocking),
     trialsLeft: blocked ? 0 : trialsLeft(row, used, await trialRules(db), now),
     trialEnds: row?.trial_ends ?? null,
+    ...(await overview(db, user.id, row, used, now)),
     blocked,
     owner,
     adminUrl: owner && env.ADMIN_URL && (await separated(db)) ? env.ADMIN_URL : null,

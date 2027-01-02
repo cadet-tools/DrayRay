@@ -1,5 +1,5 @@
 // Piekļuves bloks sākuma ekrānā („Kurš trenējas”): ko var izmēģināt, kā pieslēgties un kāda ir licence.
-import { authProvider, currentUser, onAuth } from '../account/auth.js';
+import { authProvider, currentUser, onAuth, wishSignIn } from '../account/auth.js';
 import { el } from '../dom.js';
 import { h, link } from '../shell/dom.js';
 import { getLang, put, putRaw } from '../i18n.js';
@@ -11,6 +11,21 @@ export const day = (ms) => new Date(Number(ms)).toLocaleDateString(getLang() ===
 
 const DAY = 86400000;
 const WARN_DAYS = 30; // no šī brīža rāda, cik dienu atlicis (standarts: 30, 7 un 1)
+
+// Licences statuss vienā vārdā (standarts V1.2) un tā tonis: zaļš tikai derīgai licencei.
+export function licenceStatus(state) {
+  if (!state) return ['st.check', 'warn'];
+  if (state.blocked) return ['st.blocked', 'bad'];
+  if (state.owner) return ['st.forever', 'ok'];
+  if (state.licence) {
+    const { until } = state.licence;
+    // Termiņa tuvošanos rāda atsevišķs brīdinājums; statuss paliek „aktīva”.
+    return [until === null || until === undefined ? 'st.forever' : 'st.active', 'ok'];
+  }
+  if (state.state === 'pending') return ['st.pending', 'warn'];
+  if (['paused', 'revoked', 'expired'].includes(state.state)) return [`st.${state.state}`, 'bad'];
+  return state.trialsLeft ? ['st.trial', 'warn'] : ['st.none', 'bad'];
+}
 
 // Licences stāvoklis vienā rindā.
 export function licenceLine(node, state) {
@@ -41,18 +56,23 @@ function paint() {
     if (licenceReady()) parts.push(licenceLine(h('p', { id: 'whoLicence' }), licenceState()));
     parts.push(h('div', { class: 'row' }, go('nav.konts', '#/konts'), licenceState()?.owner ? go('nav.panelis', '#/panelis') : null));
   } else {
-    if (licenceReady()) {
-      // Skaitu nosaka īpašnieks; līdz serveris atbild, rāda apstiprināto noklusējumu.
-      const offer = t('p', 'who.trials', { id: 'whoTrials' }, { n: 2 });
-      trialOffer().then((r) => { if (r) put(offer, 'who.trials', { n: r.limit }); });
-      parts.push(offer, t('p', 'who.afterTrials'));
-    }
-    parts.push(h('div', { class: 'row' }, go('acc.google', '#/pieteikties', 'btn-link go'), licenceReady() ? go('who.how', '#/piekluve', 'text-link') : null));
+    // Kur licences kontroles nav, pieslēgšanās nav obligāta: pietiek ar saiti zem vides izvēles.
+    parts.push(h('div', { class: 'row' }, go('acc.google', '#/pieteikties')));
   }
   box.replaceChildren(...parts);
 }
 
+// Izmēģinājumu skaitu nosaka īpašnieks ADMIN; kamēr serveris nav atbildējis, skaitli nerāda.
+function paintTrials() {
+  const node = el('startTrials');
+  put(node, 'start.trialsUnknown');
+  if (licenceReady()) trialOffer().then((r) => { if (r) put(node, r.limit ? 'start.trials' : 'start.noTrials', { n: r.limit }); });
+}
+
 export function initAccessHome() {
+  el('startGoogle').addEventListener('click', () => { wishSignIn(); location.hash = '#/pieteikties'; });
+  onLicence(paintTrials);
+  paintTrials();
   onAuth(paint);
   onLicence(paint);
   paint();

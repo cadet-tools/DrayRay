@@ -178,6 +178,7 @@ Jāņa lēmumi; CONTROL L28–L34. Aizstāj agrākos, kur tie atšķiras; pārē
 | L50 | „tā daram […] varbūt to ieraksta pašā pārlūkā ka bija izmantots izmēģinājums” | Vēsture piesaistīta kontam; Drive kopija un eksports tikai savā kontā; bez licences vēsturi neglabā; izmēģinājumus skaita arī ierīcei |
 | L51 | „1.2 paņem lai vienoti” | [Standarts V1.2](CADET-ACCOUNTS-LICENSING-STANDARD.md) saglabāts nemainītā veidā un aizstāj V1.1 (L49); abiem produktiem viena redakcija. DRYRAY uzvedību nemaina | 02.01.2027. |
 | L52 | „Pabeigt ADMIN nodalīšanu atsevišķā Worker `dryray-admin-test` ar neatkarīgu adresi […] Nodrošināt servera pusē Cloudflare Access identitātes un administratora tiesību pārbaudi […] Darbus veikt tikai testa vidē”; „Izmanto esošo politiku CADET ADMIN MFA” | 0.91.0: ADMIN savā adresē, Access un īpašnieka pārbaude serverī; vecais ceļš aizveras pēc pirmās ieejas | 02.01.2027. |
+| L53 | „DRYRAY saskarnei jābūt profesionālai, konsekventai un intuitīvi saprotamai bez liekiem paskaidrojumiem, ievērojot īpašnieka apstiprinātos maketus un V1.2 standartu.” BOOT, sākuma ekrāns un „Mans konts” ar sānu navigāciju pēc maketiem; tie aizstāj agrāko konta lapu (02.01.2027.) | Īpašnieka 0.90.0 aprobācijā konstatētie defekti; [maketi](dizaina-atsauces/README.md) | 10. posms |
 
 ## Neatrisinātie jautājumi
 
@@ -206,4 +207,3 @@ Jānis nolēma: Codex veic pilnu saskarnes un dizaina auditu un sakārtošanu be
 | 2026-12-25 | Uz drukas lapām logo ir pelēktoņos, bez sarkanā | Imitētā pārbaudē sarkanais logo tika uztverts kā lāzera punkts un bloķēja šāvienus | Izstrāde |
 | 2026-12-25 | Mērķu komplekts izmanto tos pašus četrus kodu komplektus visiem mērķu veidiem; vadības lapai savs (170–200) | Atpazīšana nemainās | Izstrāde |
 | 2026-12-25 | Mantis paraugs ir tikai ideja: zīmējumi, nosaukumi un zīmols ir DRYRAY pašu; PDF repozitorijā neliek | Cita uzņēmuma materiāls | Izstrāde |
-

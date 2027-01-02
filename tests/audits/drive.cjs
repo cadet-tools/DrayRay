@@ -59,8 +59,8 @@ async function device(browser, who, viewport = { width: 1366, height: 768 }) {
   const p = await c.newPage();
   p.errors = [];
   p.on('pageerror', (e) => p.errors.push(e.message));
-  await p.goto(`${base}#/konts`);
-  await p.waitForSelector('#profileName');
+  await p.goto(`${base}#/konts-dati`);
+  await p.waitForSelector('#info[data-route=konts-dati]');
   await provide(p, who);
   return { c, p };
 }
@@ -78,7 +78,7 @@ async function provide(p, who) {
 }
 
 const go = async (p, route) => { await p.evaluate((r) => { location.hash = `#/${r}`; }, route); await p.waitForSelector(`#info[data-route="${route}"]`, { state: 'visible' }); };
-const signIn = async (p) => { await go(p, 'pieteikties'); await p.click('#signIn'); await p.click('#fakeGoogle'); await go(p, 'konts'); };
+const signIn = async (p) => { await go(p, 'pieteikties'); await p.click('#signIn'); await p.click('#fakeGoogle'); await go(p, 'konts-dati'); };
 const state = (p, want) => p.waitForSelector(`#driveStatus[data-state="${want}"]`, { timeout: 10000 });
 const add = (p, score, extra = {}) => p.evaluate(async ({ score, extra }) => (await import('/src/results.js')).addResult({ exercise: 'p3', participant: 0, shots: [{ u: 0.5, v: 0.5, score, time: 1 }], ...extra }).eventId, { score, extra });
 const totals = (p) => p.evaluate(async () => (await import('/src/results.js')).listResults().filter((r) => !r.group).map((r) => r.total).sort((a, b) => a - b).join());
@@ -158,7 +158,7 @@ async function lessons() {
   await go(p, 'konts-privatums'); await p.click('#resultsDelete');
   ok('dzēšot brīdina par citām ierīcēm', /ierīcēs/.test(await p.textContent('dialog[open]')));
   await p.click('#confirmOk');
-  await go(p, 'konts'); await sync(p); await sync(q);
+  await go(p, 'konts-dati'); await sync(p); await sync(q);
   ok('dzēstais pazūd arī otrā ierīcē un neatgriežas', (await totals(q)) === '' && (await totals(p)) === '', [await totals(p), await totals(q)]);
 
   two.c.down = true;
@@ -171,13 +171,13 @@ async function lessons() {
   await state(q, 'ok');
   ok('atjaunojoties internetam sinhronizē pati', remoteText('a').includes('"total":3'));
 
-  await p.reload(); await p.waitForSelector('#profileName'); await provide(p, 'a');
+  await p.reload(); await p.waitForSelector('#info[data-route=konts-dati]'); await provide(p, 'a');
   await p.waitForSelector('#driveNow'); await state(p, 'login');
   ok('pēc pārlādes redz „Jāpieslēdzas”', (await p.textContent('#navRoleSub')) === 'Jāpieslēdzas');
   await p.click('#driveNow'); await state(p, 'ok');
   ok('ar vienu klikšķi pieslēdzas un saņem jauno', (await totals(p)) === '3');
 
-  await p.reload(); await p.waitForSelector('#profileName'); await provide(p, 'b');
+  await p.reload(); await p.waitForSelector('#info[data-route=konts-dati]'); await provide(p, 'b');
   await p.click('#driveNow'); await state(p, 'account');
   ok('cita konta Drive neko neieraksta', stores.b.size === 0);
 
@@ -195,7 +195,7 @@ async function lessons() {
     await go(d, 'konts-privatums');
     const [file] = await Promise.all([d.waitForEvent('download'), d.click('#dataExport')]);
     const text = require('fs').readFileSync(await file.path(), 'utf8');
-    await go(d, 'konts');
+    await go(d, 'konts-dati');
     return text;
   };
   ok('atcerētā atslēga lejupielādētajos datos nenonāk', (await q.evaluate(() => !!JSON.parse(localStorage.getItem('dryray_sync_v1')).keys)) && !(await exported(q)).includes('keys'));
