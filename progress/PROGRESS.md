@@ -6,8 +6,8 @@ Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vid
 
 ## Progress pēc prasību skaita
 
-- Uzbūvēts: 122/145 (84%), kods vai darbs ir gatavs
-- Automātiski pārbaudīts: 110/135 (81%), ar imitētu kameru
+- Uzbūvēts: 123/145 (85%), kods vai darbs ir gatavs
+- Automātiski pārbaudīts: 111/135 (82%), ar imitētu kameru
 - Testa vidē: 93/126 (74%), ir vai ir bijis testa vidē
 - Praktiski aprobēts: 9/133 (7%), Jānis, ar īstām ierīcēm
 - Publicēts: 32/132 (24%), programma izvietota publiskajā vidē
@@ -85,7 +85,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 ## Paralēlie darbi
 
 - W34 · Pārējie 1.0 darbi · Darbs bez interneta, trāpījumi telefonā, uztveršanas kļūdas, nodarbības, publicēšana · posms 11 · Claude (Jāņa konts) · zars  · versija – · sākts  · pēdējā darbība 2027-01-01T19:53:58Z · Plānots · Gaida tavu uzdevumu; uztveršanas izmaiņām vajag tavu „jā” un pārbaudi ar īstu aprīkojumu · jāturpina no: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-r9jpnf/docs/nodosana/PARALELA_IZSTRADE.md 3. sadaļa
-- W33 · Trases · 06-03 pēc Studio pabeigšanas · posms 06 · Claude (Outland konts) · zars  · versija – · sākts  · pēdējā darbība 2027-01-01T19:53:58Z · Plānots · Pēc W28; kameru darbs 06-02 gaida tavu aprobāciju · jāturpina no: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-r9jpnf/docs/nodosana/PARALELA_IZSTRADE.md 3. sadaļa
+- W33 · Trases ar stacijām · 06-03 pēc Studio pabeigšanas · posms 06 · Claude (Outland konts) · zars claude/project-thread-p5tgyi · versija – · sākts 2027-01-01T22:32:00Z · pēdējā darbība 2027-01-02T00:07:48Z · Uzbūvēts · Vajag tavu „jā” likšanai testa vidē. Telefona pievienošana bez interneta gaida 03-14 (Jāņa konts) · jāturpina no: docs/uzdevumi/06_trases.md zarā claude/project-thread-p5tgyi; aprobācijas soļi tur sagatavoti, CONTROL ieraksta pēc izvietošanas
 - W32 · Darba plāns abiem kontiem · Kurš konts ko dara un kādā secībā; atbildes L35–L39 · posms K · Claude (Outland konts) · zars claude/project-thread-r9jpnf · versija – · sākts 2027-01-01 · pēdējā darbība 2027-01-01T19:53:58Z · Uzbūvēts · Gaida tavu apskati · jāturpina no: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-r9jpnf/docs/nodosana/PARALELA_IZSTRADE.md 3. sadaļa
 - W31 · Dokumentācija abiem Claude kontiem · Lai otrs konts var pārņemt un neatkārto izdarīto · posms K · Claude (Outland konts) · zars claude/project-thread-7r5tql · versija – · sākts 2027-01-01 · pēdējā darbība 2027-01-01T19:00:31Z · Uzbūvēts · Gaida tavu apskati · jāturpina no: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-r9jpnf/docs/nodosana/PARALELA_IZSTRADE.md
 - W30 · Licences un īpašnieka panelis · 10. posms · posms 10 · Claude (Jāņa konts) · zars  · versija – · sākts  · pēdējā darbība 2027-01-01T19:53:58Z · Plānots · Pēc W29, jo serveris pārbauda Google identitāti; licenču veidi un termiņi gaida L1. Jāņa kontam: centrālā datubāze ir Cloudflare D1 (L40), nevis Google tabula; licences/Code.gs zarā i44km8 jāpārskata · jāturpina no: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-r9jpnf/docs/nodosana/PARALELA_IZSTRADE.md 3. sadaļa
@@ -910,7 +910,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 
 - 06-01 [Gaida Jāņa aprobāciju] Vairākas kameras: plāns apstiprināts un uzbūvēts · Claude · 0.64.0 · 12-28 · 0.56.0–0.64.0, testa vidē · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
 - 06-02 [Izstrādē] Vairākas kameras individuālajā un vadītāja režīmā, vingrinājumi pa kamerām · Claude · 12-28 · Uzbūvēts pa daļām un ir testa vidē: 06-01, 06-04, 06-14, 05-06. Atliek pārbaude ar īstām kamerām; trases ir 06-03 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
-- 06-03 [Plānots] Trases ar stacijām, laiks starp tām, «šaut / nešaut» un secība · Claude (Outland konts) · 12-23 · Pēc Studio (L38, 01.01.) · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- 06-03 [Uzbūvēts] Trases ar stacijām, laiks starp tām, «šaut / nešaut» un secība · Claude (Outland konts) · 12-23 · Uzbūvēts zarā p5tgyi: 2–8 stacijas ar savu uzdevumu un kameru, pārejas laiks, sods par kļūdu, pārrāvums vidū, individuāli un nodarbībā. Pilnais komplekts izturēts (imitācija). Testa vidē nav. Telefonu pievienot bez interneta vēl nevar (03-14) · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - 06-04 [Gaida Jāņa aprobāciju] Vairākām kamerām der gan telefoni, gan USB kameras · Claude · 0.64.0 · 12-28 · USB kameras un telefoni, testa vidē; ar īstu aprīkojumu vēl jāpārbauda · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
 - 06-05 [Plānots] IP kameras (ieplānot, vēlāk) · Claude · 12-28 · Pēc 1.0 (L18, 30.12.) · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - 06-06 [Gaida Jāņa aprobāciju] Līdz 12 mērķiem katrai personai, ar atšķirīgiem stūru kodiem · Claude · 0.62.0 · 12-28 · Testa vidē 0.61.0; pārbaudīts tikai ar imitāciju · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
@@ -1187,6 +1187,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 ## Zari: Aktīvie izstrādes zari
 
 - claude/project-thread-u4vne5 · 330cade · 2027-01-01 · Studio O1–O4 (07. posms) · 0.83.0 ir r9jpnf un testa vidē; pēc tam uzbūvēta izmēģināšana nodarbībā, gaida nākamo testa versiju
+- claude/project-thread-p5tgyi · 48f4fc0 · 2027-01-02 · Trases ar stacijām (06-03) · Uz 0.84.0 pamata; gaida īpašnieka „jā” nākamajai testa versijai, tad ieliet r9jpnf
 - claude/project-thread-v2vjrk · ecc024b · 2027-01-01 · DRYRAY CONTROL kods un data.json · vienīgā CONTROL vieta; izvieto atsevišķi no programmas
 - main · bb6330f · 2026-12-30 · Publiskā programma 0.49.3 un sākumpunkts · push publicē (izņemot [skip ci]); divi jaunākie commit ir tikai dokumenti
 - claude/project-thread-r9jpnf · 0b0e2ba · 2027-01-02 · Vienotā testa versija 0.83.0: jaunākais kods un spēkā esošie dokumenti · PR 34 atvērts (melnraksts) · visa gatavā funkcionalitāte vienuviet (konsolidācija 31.12.); pēc 0b0e2ba tikai dokumenti; jaunu darbu sāk no šejienes un atgriež šeit; push pārraksta testa vidi
@@ -1283,6 +1284,7 @@ Pašlaik nekas.
 
 ## Kas noticis
 
+- 2027-01-02: Trases ar stacijām uzbūvētas zarā p5tgyi, pilnais komplekts izturēts (imitācija); testa vide nav mainīta
 - 2027-01-02: Zonu punkti brīvajā treniņā un mērķu kodi 13.–48. uzbūvēti zarā u4vne5; testa vide nav mainīta
 - 2027-01-02: Studio: izmēģināšana bez saglabāšanas nodarbībā uzbūvēta zarā u4vne5; testa vide nav mainīta
 - 2027-01-02: 0.83.0 ir testa vidē: Studio scenāriji nodarbībā, iestatījumu profili, jauktie vadītājam; pārbaudīts ar imitāciju un tiešsaistē

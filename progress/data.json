@@ -1582,20 +1582,27 @@
      ]
     },
     {
-     "s": "todo",
+     "s": "built",
      "t": "Trases ar stacijām, laiks starp tām, «šaut / nešaut» un secība",
      "d": "12-23",
      "id": "06-03",
-     "st": "planned",
-     "facts": {},
+     "st": "built",
+     "facts": {
+      "built": true,
+      "auto": true
+     },
      "agent": "Claude (Outland konts)",
      "history": [
       [
        "2026-12-28T14:40:44Z",
        "planned"
+      ],
+      [
+       "2027-01-01T23:22:41Z",
+       "built"
       ]
      ],
-     "n": "Pēc Studio (L38, 01.01.)"
+     "n": "Uzbūvēts zarā p5tgyi: 2–8 stacijas ar savu uzdevumu un kameru, pārejas laiks, sods par kļūdu, pārrāvums vidū, individuāli un nodarbībā. Pilnais komplekts izturēts (imitācija). Testa vidē nav. Telefonu pievienot bez interneta vēl nevar (03-14)"
     },
     {
      "s": "test",
@@ -4209,6 +4216,10 @@
  "log": [
   [
    "2027-01-02",
+   "Trases ar stacijām uzbūvētas zarā p5tgyi, pilnais komplekts izturēts (imitācija); testa vide nav mainīta"
+  ],
+  [
+   "2027-01-02",
    "Zonu punkti brīvajā treniņā un mērķu kodi 13.–48. uzbūvēti zarā u4vne5; testa vide nav mainīta"
   ],
   [
@@ -4826,18 +4837,18 @@
   },
   {
    "id": "W33",
-   "name": "Trases",
+   "name": "Trases ar stacijām",
    "goal": "06-03 pēc Studio pabeigšanas",
    "phase": "06",
    "agent": "Claude (Outland konts)",
-   "branch": "",
+   "branch": "claude/project-thread-p5tgyi",
    "pr": "",
    "ver": "–",
-   "started": "",
-   "last": "2027-01-01T19:53:58Z",
-   "status": "planned",
-   "blockers": "Pēc W28; kameru darbs 06-02 gaida tavu aprobāciju",
-   "resume": "https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-r9jpnf/docs/nodosana/PARALELA_IZSTRADE.md 3. sadaļa",
+   "started": "2027-01-01T22:32:00Z",
+   "last": "2027-01-02T00:07:48Z",
+   "status": "built",
+   "blockers": "Vajag tavu „jā” likšanai testa vidē. Telefona pievienošana bez interneta gaida 03-14 (Jāņa konts)",
+   "resume": "docs/uzdevumi/06_trases.md zarā claude/project-thread-p5tgyi; aprobācijas soļi tur sagatavoti, CONTROL ieraksta pēc izvietošanas",
    "items": [
     "06-03"
    ]
@@ -10555,7 +10566,8 @@
   "2027-01-01T23:19:18Z#98dc84",
   "2027-01-01T23:22:28Z#88ea87",
   "2027-01-01T23:22:41Z#31c6a6",
-  "2027-01-01T23:22:41Z#c0a69f"
+  "2027-01-01T23:22:41Z#c0a69f",
+  "2027-01-01T23:22:41Z#69af42"
  ],
  "notes": [
   {
@@ -16684,6 +16696,14 @@
    "what": "Studio O1–O4 (07. posms)",
    "n": "0.83.0 ir r9jpnf un testa vidē; pēc tam uzbūvēta izmēģināšana nodarbībā, gaida nākamo testa versiju",
    "date": "2027-01-01"
+  },
+  {
+   "ref": "claude/project-thread-p5tgyi",
+   "kind": "active",
+   "commit": "48f4fc0",
+   "what": "Trases ar stacijām (06-03)",
+   "n": "Uz 0.84.0 pamata; gaida īpašnieka „jā” nākamajai testa versijai, tad ieliet r9jpnf",
+   "date": "2027-01-02"
   },
   {
    "ref": "claude/project-thread-zsey8e",
