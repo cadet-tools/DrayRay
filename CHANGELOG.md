@@ -10,6 +10,10 @@ Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](
 - Brīvajā treniņā lapai ar zonām rāda punktus pēc tās zonām, arī rezultātā (07-08). Gredzenu lapai brīvajā treniņā punktu nav, tāpat kā līdz šim; brīvo treniņu nesaglabā.
 - Kamera atpazīst lapas ar visiem numuriem 1–48 (07-07). Vienam cilvēkam reizē ir līdz 12 mērķiem; izvēlē 13–48 atver atsevišķa poga. Pārbaudīts tikai ar imitētu kameru.
 
+## [0.85.0] – 2027-01-02 (testa vidē)
+
+- Licences (10-01, 10-03, 10-04), tikai testa videi: DRYRAY API uz Cloudflare Workers un D1 (lietotāju reģistrs, aktivizācijas kodi, 30 dienu apliecība, dienas lietojuma skaitītāji) un īpašnieka panelis DRYRAY ADMIN. Beta testētāja statuss un terminēta bezmaksas licence ar filtru un statistiku. Sākšanu vēl nebloķē. Privātuma politika papildināta.
+
 ## [0.84.0] – 2027-01-02 (testa vidē)
 
 - Sinhronizācija ar Google Drive (04-04, 04-06): profila segvārds, individuālie rezultāti un to dzēšana, vingrinājums, šāvienu skaits un pamatkursa progress starp viena lietotāja ierīcēm. Stāvoklis redzams konta lapā. Vadītāja grupas, dalībnieki ar vārdiem un nodarbību rezultāti sinhronizējas arī, ar dzēšanu (04-08), bet tikai šifrēti ar atsevišķu vismaz 12 zīmju paroli; paroli atjaunot nevar. Ielikts īpašnieka Google klienta ID: poga „Pieteikties ar Google” ir ieslēgta. Pārbaudīts tikai ar imitētu Google.

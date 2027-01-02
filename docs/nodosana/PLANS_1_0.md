@@ -12,6 +12,7 @@ Jaunākie; kur atšķiras no 30.12., spēkā ir šie.
 - **L31.** Licences izsniedz manuāli; īpašnieka panelī kodi, atlaides un bezmaksas licences. Automatizēta pārdošana pēc 1.0.
 - **L32.** Bezsaistes licences apliecība uz 30 dienām ir 1.0.
 - **L33.** Arduino un citu ārējo mērķu integrācija pēc 1.0; 13. posms vairs nav 1.0 daļa.
+- **L44.** (02.01.) Beta testētāju programma ar obligātām anketām, anketu veidotāju un statistiku ir 1.0 ([prasība](../BETA_PROGRAMMA.md)).
 - **L35.** Katram vadītājam sava licence; viena licence vairākiem vadītājiem pēc 1.0.
 - **L36.** Bez interneta strādā viss treniņš, arī mērķa atrašana un lāzera uztveršana.
 - **L37.** Nodarbību dati ar dalībnieku vārdiem sinhronizējas vadītāja Google Drive starp viņa ierīcēm; pēc 1.0 veidu pārskatīs.

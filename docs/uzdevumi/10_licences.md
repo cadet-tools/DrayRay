@@ -1,6 +1,6 @@
 # 10. Licences un maksa
 
-**Atbild:** Jāņa Claude konts ([dalījums un sākumpunkts](../nodosana/PARALELA_IZSTRADE.md)). Nav būvēts uz D1. Balstās uz 04. posma Google identitāti. **Spēkā esošais serveris un plāns: [Cloudflare D1](../CLOUDFLARE_D1.md)** (L40, L42).
+**Atbild:** Jāņa Claude konts ([dalījums un sākumpunkts](../nodosana/PARALELA_IZSTRADE.md)). Uzbūvēts uz D1 zarā (02.01.), nav izvietots. Balstās uz 04. posma Google identitāti. **Spēkā esošais serveris un plāns: [Cloudflare D1](../CLOUDFLARE_D1.md)** (L40, L42).
 
 **Jāņa lēmumi 01.01.2027. (aizstāj zemāk rakstīto, kur atšķiras):**
 
@@ -11,6 +11,10 @@
 - automatizēta licenču pārdošana ir pēc 1.0.
 
 **Panelim no īpašnieka 01.01. uzdevuma:** kods ir vienreizējs un piesaistīts kontam; termiņš; maksas, bezmaksas un atlaides licence; pagarināšana un atsaukšana; maksājumu atzīmē ar roku; pārbauda serverī; nodarbības dalībniekiem licenci nevajag.
+
+**Beta testētāji (L43, 02.01.):** atsevišķs statuss un terminēta bezmaksas licence; nodalīts no administratora tiesībām un testa vides piekļuves ([apraksts](../CLOUDFLARE_D1.md#beta-testētāji-l43)). Uzbūvēts zarā, nav izvietots.
+
+**Beta programma un anketas (L44, 1.0):** [prasība, stāvoklis un turpināšanas punkts](../BETA_PROGRAMMA.md).
 
 **Katram vadītājam sava licence** (L35); organizāciju vietas 1., 4. un 6. punktā ir pēc 1.0 (10-06).
 

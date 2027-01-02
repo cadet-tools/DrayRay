@@ -16,7 +16,7 @@ Testa vide ir viena: tajā ir pēdējais izvietotais PR vai `main`. Augšā cent
 
 Ja atvērti vairāki PR, testa vide rāda to, kura „Testa vide” darbs beidzies pēdējais. Kura versija tur ir, rāda zīme augšā centrā.
 
-Plānots atsevišķs servera Worker ar D1 datubāzi (licences, lietotāji, statistika): [CLOUDFLARE_D1.md](CLOUDFLARE_D1.md).
+Testa videi ir atsevišķs servera Worker `dryray-api-test` ar D1 datubāzi `dryray-test` (licences, lietotāji, statistika): [CLOUDFLARE_D1.md](CLOUDFLARE_D1.md). Izvietošanas atslēgai vajag arī **Account · D1 · Edit**.
 
 ## Kas un kad publicē
 

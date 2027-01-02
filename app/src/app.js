@@ -62,6 +62,7 @@ import { laneBlock, watchLanes } from './flow/lanes.js';
 import { startNotices } from './flow/notify.js';
 import { authChanged, onAuth, setAuthProvider } from './account/auth.js';
 import { initSync, onSync, syncState } from './sync/sync.js';
+import { initStats } from './access/stats.js';
 import { GOOGLE_CLIENT_ID } from './account/config.js';
 import { googleProvider } from './account/google.js';
 import { anyIrCamera } from './cameraTypes.js';
@@ -1039,6 +1040,7 @@ const redraw = () => {
 onLang(redraw);
 onAuth(() => { renderNav(); redraw(); });
 // Sinhronizējas tikai individuālā treniņa vingrinājums un šāvienu skaits (data/model.js SYNCED_SETTINGS).
+initStats();
 initSync({
   get: () => Object.fromEntries(['exercise', 'shotCount'].filter((k) => saved.solo?.[k] !== undefined).map((k) => [k, saved.solo[k]])),
   set(values) {

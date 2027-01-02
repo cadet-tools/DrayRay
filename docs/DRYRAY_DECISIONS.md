@@ -154,6 +154,13 @@ Jāņa lēmumi; CONTROL L28–L34. Aizstāj agrākos, kur tie atšķiras; pārē
 | L41 | „Dalībnieku personas datu sinhronizācijai paredzi šifrēšanu ar atsevišķu paroli, līdzīgi kā RouteMaster. Paskaidro lietotājam paroles atjaunošanas ierobežojumus.” | grupas, dalībnieki un nodarbību rezultāti Drive tikai šifrēti; papildina L37 |
 | L42 | „licenču serverim, lietotāju reģistram un produkta statistikai izmantosim Cloudflare Workers + D1 esošā 5 USD abonementa ietvaros, nevis Google izklājlapu vai Supabase” | [plāns](CLOUDFLARE_D1.md); Google Drive paliek lietotāja personīgajiem datiem |
 
+### 02.01.2027.: beta testētāji
+
+| Nr. | Īpašnieka vārdi | Ko tas nozīmē |
+|---|---|---|
+| L43 | „Papildini esošo J4 licenču sistēmu ar atsevišķu beta testētāja statusu un terminētu bezmaksas licenci. […] Beta testētāja statusu nodali no administratora tiesībām un testa vides piekļuves.” | ADMIN: izsniegšana, pagarināšana, atsaukšana, filtrs, statistika ([apraksts](CLOUDFLARE_D1.md#beta-testētāji-l43)) |
+| L44 | „Papildini esošo DRYRAY J4 licenču sistēmas un ADMIN paneļa izstrādes uzdevumu ar beta testētāju pārvaldību un obligāto atgriezeniskās saites sistēmu. Iekļaut DRYRAY 1.0 apjomā.” | beta licences, obligātās anketas, anketu veidotājs, ADMIN sadaļa; [pilnā prasība](BETA_PROGRAMMA.md) |
+
 ## Neatrisinātie jautājumi
 
 Visi ir vienā vietā: [neatrisināto jautājumu saraksts](DRYRAY_NEATRISINATIE.md).

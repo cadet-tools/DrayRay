@@ -10,7 +10,7 @@ Autors: Jānis Eglis. © 2025–2026 Jānis Eglis. Visas tiesības aizsargātas.
 
 **Pārņem darbu (cilvēks vai AI): sāc ar [docs/SAKT_SEIT.md](docs/SAKT_SEIT.md).** Stāvoklis: [docs/HANDOFF.md](docs/HANDOFF.md). Noteikumi aģentiem: [AGENTS.md](AGENTS.md). Divu kontu darba dalījums: [PARALELA_IZSTRADE](docs/nodosana/PARALELA_IZSTRADE.md).
 
-**Stāvoklis (2027-01-01):** publiskajā vidē ir 0.49.3 (īsta kamera); testa vidē aprobāciju gaida 0.86.0 (ar 0.84.0 Google sinhronizāciju un 0.83.0 Studio). Kur ir katrs modulis, rāda [plāns](docs/DRYRAY_PLANS.md#zari-un-pr). Lāzera treniņā trāpījumu reģistrācijas kļūdas K1, K2, K3, K5, K6, K17 un K19 vēl nav labotas, un **fiziskā simulatora gatavība nav apstiprināta**: testi notiek ar imitētu kameru un pārlūka emulāciju. Viss atliktais ir [neatrisināto jautājumu sarakstā](docs/DRYRAY_NEATRISINATIE.md).
+**Stāvoklis (2027-01-01):** publiskajā vidē ir 0.49.3 (īsta kamera); testa vidē aprobāciju gaida 0.86.0 (ar 0.85.0 licencēm, 0.84.0 Google sinhronizāciju un 0.83.0 Studio). Kur ir katrs modulis, rāda [plāns](docs/DRYRAY_PLANS.md#zari-un-pr). Lāzera treniņā trāpījumu reģistrācijas kļūdas K1, K2, K3, K5, K6, K17 un K19 vēl nav labotas, un **fiziskā simulatora gatavība nav apstiprināta**: testi notiek ar imitētu kameru un pārlūka emulāciju. Viss atliktais ir [neatrisināto jautājumu sarakstā](docs/DRYRAY_NEATRISINATIE.md).
 
 ![Individuālā sākumlapa](docs/ekranuznemumi/0.20_sakums_individuali.jpg)
 
