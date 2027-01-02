@@ -248,6 +248,30 @@ async function termModels() {
   ok('anulētu neizmantotu kodu aktivizēt nevar', (await s.as('two', 'redeem', { code: spare.code })).error === 'code');
 }
 
+// Regulējami izmēģinājumi (S11): noteikumus maina īpašnieks, sāktos nesaīsina.
+async function trialRules() {
+  const s = await server(), DAY = 86400000;
+  const use = async (who, n) => (await s.as(who, 'trial', { eventId: `event-${n}` }));
+  const offer = await s.send({ a: 'offer' });
+  ok('noklusējums ir divas reizes, redzams arī bez pieteikšanās', offer.limit === 2 && offer.days === 0, offer);
+  ok('noteikumus maina tikai īpašnieks, tikai ar veseliem skaitļiem', (await s.as('one', 'trialSettings', { limit: 9, days: 0 })).error === 'forbidden' && (await s.as('owner', 'trialSettings', { limit: -1, days: 0 })).error === 'trialValue' && (await s.as('owner', 'trialSettings', { limit: 3 })).error === 'trialValue');
+  await s.as('owner', 'trialSettings', { limit: 3, days: 10 });
+  const first = await use('one', 1);
+  ok('jaunie noteikumi: trīs reizes desmit dienās', first.trialsLeft === 2 && first.trialEnds === s.now() + 10 * DAY, first);
+  await s.as('owner', 'trialSettings', { limit: 1, days: 1 });
+  s.later(5);
+  ok('sāktu izmēģinājumu maiņa nesaīsina', (await s.as('one', 'me')).trialsLeft === 2);
+  ok('jaunam lietotājam der jaunie', (await s.as('two', 'me')).trialsLeft === 1);
+  s.later(6);
+  ok('pēc termiņa izmēģinājumu vairs nav un neko nepieraksta', (await use('one', 2)).trialsLeft === 0 && s.db.prepare('SELECT COUNT(*) AS n FROM trials').get().n === 1);
+  await s.as('owner', 'trialGrant', { id: uid(s, 'one'), days: 5 });
+  ok('īpašnieks pagarina', (await s.as('one', 'me')).trialsLeft === 2);
+  await use('one', 2); await use('one', 3);
+  await s.as('owner', 'trialGrant', { id: uid(s, 'one'), uses: 1 });
+  ok('un pievieno reizi; atkārtots notikums neskaitās', (await use('one', 3)).trialsLeft === 1 && (await use('one', 4)).trialsLeft === 0 && s.db.prepare('SELECT COUNT(*) AS n FROM trials').get().n === 4);
+  ok('tukšu papildinājumu nepieņem; maiņas ir žurnālā', (await s.as('owner', 'trialGrant', { id: uid(s, 'one') })).error === 'trialValue' && s.db.prepare("SELECT COUNT(*) AS n FROM audit WHERE action LIKE 'trial%'").get().n === 4);
+}
+
 // Beta programma: veidotājs, nosacījumi, bloķēšana tikai jaunai sesijai, atbilde bez interneta, kopsavilkums un CSV.
 async function betaFlow(s, admin, open, { go, narrow, shot, setDown }) {
   await admin.setViewportSize({ width: 1366, height: 768 });
@@ -439,6 +463,17 @@ async function browser() {
   await owner.p.waitForFunction(() => /new@example\.com/.test(document.getElementById('licenceList')?.textContent || ''));
   ok('pēc e-pasta piešķirtā redzama kā gaidoša, telefonā nav platāks', /gaida pieslēgšanos/.test(await owner.p.textContent('#licenceList')) && await narrow(owner.p));
   await shot(owner.p, 'admin-licences-390.png');
+  await owner.p.setViewportSize({ width: 390, height: 844 });
+  await owner.p.fill('#trialLimit', '3'); await owner.p.click('#trialForm button');
+  await owner.p.waitForSelector('#panelStatus.ok');
+  ok('panelī maina izmēģinājumu skaitu', (await s.send({ a: 'offer' })).limit === 3);
+  await owner.p.click('[data-tab=users]');
+  await owner.p.click(`#userList [data-id="${uid(s, 'one')}"] .trial-grant`);
+  await owner.p.click('#trialGrantForm button[type=submit]');
+  await owner.p.waitForSelector('#panelStatus.ok');
+  ok('un pievieno izmēģinājumu vienam lietotājam', (await s.as('one', 'me')).trialsLeft === 4 && await narrow(owner.p));
+  await shot(owner.p, 'admin-trials-390.png');
+  await s.as('owner', 'trialSettings', { limit: 2, days: 0 });
   await betaFlow(s, owner.p, open, { go, narrow, shot, setDown: (v) => { down = v; } });
   await accessFlow(s, owner.p, open, { go, narrow, shot, setDown: (v) => { down = v; } });
   ok('lapas kļūdu nav', !errs.length, errs);
@@ -447,7 +482,7 @@ async function browser() {
 
 (async () => {
   await logic();
-  await identities(); await termModels();
+  await identities(); await termModels(); await trialRules();
   await surveys();
   await browser();
   process.exit(bad ? 1 : 0);

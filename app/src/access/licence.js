@@ -70,6 +70,15 @@ export async function refresh(action = 'me', extra = {}) {
   changed();
   return known;
 }
+// Publiskie izmēģinājumu noteikumi (bez pieteikšanās); ja serveris neatbild, null.
+let offered = null;
+export function trialOffer() {
+  if (offered?.url !== url) {
+    offered = { url, reply: fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ a: 'offer' }), signal: AbortSignal.timeout(8000) })
+      .then((r) => r.json()).then((r) => (r.ok ? r : null), () => null) };
+  }
+  return offered.reply;
+}
 export const useTrialOnServer = (eventId) => refresh('trial', { eventId });
 
 // Vai drīkst sākt treniņu vai nodarbību. queued: pabeigti, bet vēl nenosūtīti izmēģinājumi.

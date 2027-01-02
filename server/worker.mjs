@@ -5,7 +5,7 @@ import { SURVEY_ACTIONS, SURVEY_OWNER_ACTIONS, STATUS, purge, userSurveys } from
 
 const DAY = 86400000;
 const CERTIFICATE_DAYS = 30;
-const TRIALS = 2;
+const TRIALS = 2; // apstiprinātais noklusējums; īpašnieks to maina ADMIN (S11)
 const TRIES = 10; // koda mēģinājumi stundā vienam kontam
 const BODY_MAX = 32768; // anketas un atbildes
 const CERTS = 'https://www.googleapis.com/oauth2/v3/certs';
@@ -103,6 +103,19 @@ async function claim(db, user, now) {
   if (done.meta.changes) await db.prepare("UPDATE users SET beta = 1 WHERE id = ?1 AND EXISTS (SELECT 1 FROM licences WHERE user_id = ?1 AND billing = 'beta' AND revoked = 0)").bind(user.id).run();
 }
 
+// Izmēģinājumu noteikumi: reižu skaits un, ja iestatīts, dienas no pirmās reizes (0: bez termiņa).
+async function trialRules(db) {
+  const { results } = await db.prepare("SELECT key, value FROM settings WHERE key IN ('trials', 'trialDays')").all();
+  const value = Object.fromEntries(results.map((r) => [r.key, Number(r.value)]));
+  return { limit: value.trials ?? TRIALS, days: value.trialDays ?? 0 };
+}
+// Sāktam izmēģinājumam limits nesamazinās un termiņš paliek tāds, kāds bija pirmajā reizē.
+function trialsLeft(row, used, rules, now) {
+  if (row?.trial_ends && row.trial_ends <= now) return 0;
+  const limit = row?.trial_limit == null ? rules.limit : Math.max(row.trial_limit, rules.limit);
+  return Math.max(0, limit + (row?.trial_extra || 0) - used);
+}
+
 // Parakstīta apliecība darbam bez interneta: līdz 30 dienām un ne ilgāk par licenci.
 // user: iekšējais ID; sub: identitāte, ar kuru pieteicās (pārlūks to salīdzina ar pieteikto).
 async function certificate(env, user, licence, now) {
@@ -115,7 +128,7 @@ async function certificate(env, user, licence, now) {
 
 async function account(env, user, now) {
   const db = env.DB;
-  const row = await db.prepare('SELECT blocked, beta FROM users WHERE id = ?1').bind(user.id).first();
+  const row = await db.prepare('SELECT blocked, beta, trial_limit, trial_ends, trial_extra FROM users WHERE id = ?1').bind(user.id).first();
   const owner = isOwner(user, env);
   const blocked = !!row?.blocked && !owner;
   if (!blocked) await claim(db, user, now);
@@ -130,7 +143,8 @@ async function account(env, user, now) {
     beta: !!row?.beta,
     surveys,
     surveyBlock: surveys.some((s) => s.blocking),
-    trialsLeft: blocked ? 0 : Math.max(0, TRIALS - used),
+    trialsLeft: blocked ? 0 : trialsLeft(row, used, await trialRules(db), now),
+    trialEnds: row?.trial_ends ?? null,
     blocked,
     owner,
     // Īpašniekam licences ierobežojumu nav, arī bez interneta.
@@ -177,8 +191,16 @@ const ACTIONS = {
   async trial({ env, user, body, now }) {
     const event = String(body.eventId || '');
     if (!/^[\w-]{4,64}$/.test(event)) throw fail('request');
-    // Vairāk par diviem vienam kontam neraksta.
-    await env.DB.prepare('INSERT OR IGNORE INTO trials (user_id, event, at) SELECT ?1, ?2, ?3 WHERE (SELECT COUNT(*) FROM trials WHERE user_id = ?1) < ?4').bind(user.id, event, now, TRIALS).run();
+    const db = env.DB;
+    const rules = await trialRules(db);
+    const row = await db.prepare('SELECT trial_limit, trial_ends, trial_extra FROM users WHERE id = ?1').bind(user.id).first();
+    const used = (await db.prepare('SELECT COUNT(*) AS n FROM trials WHERE user_id = ?1').bind(user.id).first()).n;
+    const left = trialsLeft(row, used, rules, now);
+    if (left > 0) {
+      // Vairāk par atļauto vienam kontam neraksta; tas pats notikums divreiz neskaitās.
+      const done = await db.prepare('INSERT OR IGNORE INTO trials (user_id, event, at) SELECT ?1, ?2, ?3 WHERE (SELECT COUNT(*) FROM trials WHERE user_id = ?1) < ?4').bind(user.id, event, now, used + left).run();
+      if (done.meta.changes && row.trial_limit === null) await db.prepare('UPDATE users SET trial_limit = ?2, trial_ends = ?3 WHERE id = ?1').bind(user.id, rules.limit, rules.days ? now + rules.days * DAY : null).run();
+    }
     return account(env, user, now);
   },
 
@@ -265,16 +287,42 @@ const ACTIONS = {
     return {};
   },
 
+  // Bez vērtībām tikai nolasa. Maiņa neskar jau sāktu izmēģinājumu termiņu un nesamazina to limitu.
+  async trialSettings({ env, body, now }) {
+    const db = env.DB;
+    if (body.limit !== undefined || body.days !== undefined) {
+      const limit = Number(body.limit), days = Number(body.days);
+      if (!(Number.isInteger(limit) && limit >= 0 && limit <= 1000 && Number.isInteger(days) && days >= 0 && days <= 3660)) throw fail('trialValue');
+      const before = await trialRules(db);
+      for (const [key, value] of [['trials', limit], ['trialDays', days]]) await db.prepare('INSERT OR REPLACE INTO settings (key, value) VALUES (?1, ?2)').bind(key, String(value)).run();
+      await audit(db, now, 'trialSettings', `${before.limit}/${before.days} -> ${limit}/${days}`);
+    }
+    return trialRules(db);
+  },
+
+  // Vienam lietotājam: papildu reizes un/vai pagarinātas dienas (beigušos skaita no šodienas).
+  async trialGrant({ env, body, now }) {
+    const db = env.DB, id = String(body.id), uses = Number(body.uses || 0), days = Number(body.days || 0);
+    if (!(Number.isInteger(uses) && uses >= 0 && uses <= 1000 && Number.isInteger(days) && days >= 0 && days <= 3660 && uses + days > 0)) throw fail('trialValue');
+    const row = await db.prepare('SELECT trial_ends FROM users WHERE id = ?1').bind(id).first();
+    if (!row) throw fail('request');
+    await db.prepare('UPDATE users SET trial_extra = trial_extra + ?2, trial_ends = ?3 WHERE id = ?1')
+      .bind(id, uses, row.trial_ends === null ? null : days ? Math.max(now, row.trial_ends) + days * DAY : row.trial_ends).run();
+    await audit(db, now, 'trialGrant', `${id}:+${uses}:+${days}d`);
+    return {};
+  },
+
   // Lietotāju reģistrs ar licences stāvokli, atlikušajiem izmēģinājumiem un pirmo un pēdējo aktivitāti.
   async users({ env, body, now }) {
     const status = ['beta', 'other', 'pending', 'paused', 'expired', 'revoked', 'none'].includes(body.status) ? body.status : '';
     const { results } = await env.DB.prepare(
-      `SELECT * FROM (SELECT u.id, u.email, u.created, u.seen, u.blocked, u.beta, ${STATUS('u.id', now)} AS status,
+      `SELECT * FROM (SELECT u.id, u.email, u.created, u.seen, u.blocked, u.beta, u.trial_limit, u.trial_ends, u.trial_extra, ${STATUS('u.id', now)} AS status,
         (SELECT COUNT(*) FROM trials t WHERE t.user_id = u.id) AS trials, (SELECT COUNT(*) FROM licences l WHERE l.user_id = u.id AND l.revoked = 0) AS licences
         FROM users u WHERE u.email LIKE ?1 ESCAPE '\\' AND (?2 = 0 OR u.beta = 1)) WHERE ?3 = '' OR status = ?3 ORDER BY seen DESC LIMIT 200`
     ).bind(like(body.q), body.beta ? 1 : 0, status).all();
     const total = (await env.DB.prepare('SELECT COUNT(*) AS n FROM users').first()).n;
-    return { users: results.map((u) => ({ ...u, trialsLeft: Math.max(0, TRIALS - u.trials) })), total };
+    const rules = await trialRules(env.DB);
+    return { users: results.map((u) => ({ ...u, trialsLeft: trialsLeft(u, u.trials, rules, now) })), total };
   },
 
   // Pārskats un sistēmas stāvoklis. Atbilde pati apliecina, ka datubāze atbild.
@@ -287,7 +335,9 @@ const ACTIONS = {
       COALESCE(SUM(revoked = 0 AND paused = 1), 0) AS paused,
       COALESCE(SUM(revoked = 0 AND used IS NULL), 0) AS unused
       FROM licences`).bind(now).first();
-    const trials = await db.prepare('SELECT COUNT(*) AS used, COUNT(DISTINCT user_id) AS users, (SELECT COUNT(*) FROM (SELECT user_id FROM trials GROUP BY user_id HAVING COUNT(*) >= ?1)) AS spent FROM trials').bind(TRIALS).first();
+    const rules = await trialRules(db);
+    const { results } = await db.prepare('SELECT u.trial_limit, u.trial_ends, u.trial_extra, COUNT(*) AS n FROM trials t JOIN users u ON u.id = t.user_id GROUP BY u.id').all();
+    const trials = { used: results.reduce((sum, u) => sum + u.n, 0), users: results.length, spent: results.filter((u) => !trialsLeft(u, u.n, rules, now)).length };
     return { users, licences, trials, api: API_VERSION, database: 'ok' };
   },
 
@@ -322,7 +372,10 @@ const ACTIONS = {
     return { usage: results };
   }
 };
-const OWNER_ONLY = new Set(['create', 'grant', 'overview', 'list', 'change', 'users', 'block', 'usage', 'beta', 'betaStats']);
+const OWNER_ONLY = new Set(['create', 'grant', 'overview', 'list', 'change', 'users', 'block', 'usage', 'beta', 'betaStats', 'trialSettings', 'trialGrant']);
+
+// Publiski izmēģinājumu noteikumi, ko rāda pirms pieteikšanās.
+const offer = async (env) => trialRules(env.DB);
 
 // Skaitītājs bez konta: pieņem tikai zināmas funkcijas un versijas numuru.
 async function stat(env, body, now) {
@@ -346,6 +399,7 @@ export async function handle(request, env, { fetcher = (...a) => fetch(...a), no
     let body;
     try { body = text.length <= BODY_MAX ? JSON.parse(text) : null; } catch (_) { body = null; }
     if (!body || typeof body !== 'object') throw fail('request');
+    if (body.a === 'offer') return reply({ ok: true, ...(await offer(env)) });
     if (body.a === 'stat') return reply({ ok: true, ...(await stat(env, body, now)) });
     const all = { ...ACTIONS, ...SURVEY_ACTIONS, ...SURVEY_OWNER_ACTIONS };
     const action = Object.hasOwn(all, body.a) ? all[body.a] : null;

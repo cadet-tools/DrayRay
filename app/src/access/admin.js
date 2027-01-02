@@ -108,6 +108,27 @@ export function adminPanel(fail) {
     ], r.id);
   };
 
+  // Izmēģinājumu noteikumi (visiem) un papildu izmēģinājumi (vienam lietotājam).
+  const trialLimit = number('trialLimit', '', 1000), trialDays = number('trialDays', '', 3660);
+  const rules = h('form', { class: 'account-form', id: 'trialForm' }, field('trialLimit', 'adm.trialLimit', trialLimit), field('trialDays', 'adm.trialDays', trialDays), t('button', 'adm.save', { type: 'submit' }));
+  rules.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (trialLimit.value === '' || trialDays.value === '') { setStatus(status, 'lic.err.trialValue', 'warn'); return; }
+    await change('trialSettings', { limit: Number(trialLimit.value), days: Number(trialDays.value) });
+  });
+  function trialGrant(u) {
+    const uses = number('extraUses', 1, 1000), days = number('extraDays', 0, 3660);
+    const box = h('form', { class: 'account-form', id: 'trialGrantForm' }, raw('h2', u.email || u.id), field('extraUses', 'adm.extraUses', uses),
+      u.trial_ends ? field('extraDays', 'adm.extraDays', days) : null,
+      h('div', { class: 'row' }, t('button', 'adm.trialGrant', { type: 'submit', class: 'go' }), button('common.cancel', () => grantBox.replaceChildren())));
+    box.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (await change('trialGrant', { id: u.id, uses: Number(uses.value), days: u.trial_ends ? Number(days.value) : 0 })) grantBox.replaceChildren();
+    });
+    grantBox.replaceChildren(box);
+    grantBox.scrollIntoView({ block: 'nearest' });
+  }
+
   // Lietotāji
   const grantBox = h('div', { id: 'grantBox' });
   function grantForm(u) {
@@ -124,6 +145,7 @@ export function adminPanel(fail) {
   const userRow = (u) => item(u.email || u.id, [
     t('span', `adm.st.${u.status}`),
     t('span', 'adm.trialsLeft', {}, { n: u.trialsLeft }),
+    u.trial_ends ? t('span', 'adm.trialEnds', {}, { date: day(u.trial_ends) }) : null,
     t('span', 'adm.since', {}, { date: day(u.created) }),
     t('span', 'adm.seen', {}, { date: day(u.seen) }),
     t('span', 'adm.licences', {}, { n: u.licences }),
@@ -131,6 +153,7 @@ export function adminPanel(fail) {
     u.beta ? t('span', 'adm.isBeta') : null
   ], [], [
     button('adm.grant', () => grantForm(u), null, { class: 'grant' }),
+    button('adm.trialGrant', () => trialGrant(u), null, { class: 'trial-grant' }),
     button(u.beta ? 'adm.unbeta' : 'adm.makeBeta', () => change('beta', { id: u.id, value: !u.beta })),
     button(u.blocked ? 'adm.unblock' : 'adm.block', async () => {
       if (u.blocked || await confirmAction({ title: 'dlg.blockTitle', text: 'dlg.blockText', ok: 'adm.block' })) await change('block', { id: u.id, value: !u.blocked });
@@ -165,7 +188,7 @@ export function adminPanel(fail) {
   const sections = {
     overview: [overview, h('div', { class: 'row' }, link('#/beta', { class: 'btn-link', 'data-route': 'beta', id: 'betaLink' }))],
     users: [statusField, grantBox, total, users],
-    licences: [t('h2', 'adm.newCode'), form, t('h2', 'adm.codes'), list],
+    licences: [t('h2', 'adm.newCode'), form, t('h2', 'adm.codes'), list, t('h2', 'adm.trialRules'), rules],
     system: [system, t('h2', 'adm.usage'), usage]
   };
   put(sections.overview[1].firstChild, 'nav.beta');
@@ -181,7 +204,8 @@ export function adminPanel(fail) {
   async function load() {
     try {
       const query = { q: search.value, beta: onlyBeta.checked };
-      const [{ licences }, people, stats, all, beta] = await Promise.all([call('list', query), call('users', { ...query, status: byStatus.value }), call('usage'), call('overview'), call('betaStats')]);
+      const [{ licences }, people, stats, all, beta, trial] = await Promise.all([call('list', query), call('users', { ...query, status: byStatus.value }), call('usage'), call('overview'), call('betaStats'), call('trialSettings')]);
+      trialLimit.value = trial.limit; trialDays.value = trial.days;
       body.classList.remove('hidden');
       list.replaceChildren(...(licences.length ? licences.map(licenceRow) : [empty()]));
       users.replaceChildren(...(people.users.length ? people.users.map(userRow) : [empty()]));

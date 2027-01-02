@@ -3,7 +3,7 @@ import { authProvider, currentUser, onAuth } from '../account/auth.js';
 import { el } from '../dom.js';
 import { h, link } from '../shell/dom.js';
 import { getLang, put, putRaw } from '../i18n.js';
-import { licenceReady, licenceState, onLicence } from './licence.js';
+import { licenceReady, licenceState, onLicence, trialOffer } from './licence.js';
 
 const t = (tag, key, attrs = {}, params) => { const n = h(tag, attrs); put(n, key, params); return n; };
 const go = (key, href, cls = 'btn-link') => { const a = link(href, { class: cls, 'data-route': href.slice(2) }); put(a, key); return a; };
@@ -24,6 +24,7 @@ export function licenceLine(node, state) {
   else if (state.licence?.beta) put(node, 'lic.betaUntil', { date: day(until) });
   else if (state.licence) put(node, until === null ? 'lic.full' : 'lic.fullUntil', { date: until === null ? '' : day(until) });
   else if (['pending', 'paused', 'revoked', 'expired'].includes(state.state)) put(node, `lic.state.${state.state}`, { n: state.trialsLeft });
+  else if (state.trialEnds && state.trialsLeft) put(node, 'lic.trialsUntil', { n: state.trialsLeft, date: day(state.trialEnds) });
   else put(node, 'lic.trials', { n: state.trialsLeft });
   return node;
 }
@@ -40,7 +41,12 @@ function paint() {
     if (licenceReady()) parts.push(licenceLine(h('p', { id: 'whoLicence' }), licenceState()));
     parts.push(h('div', { class: 'row' }, go('nav.konts', '#/konts'), licenceState()?.owner ? go('nav.panelis', '#/panelis') : null));
   } else {
-    if (licenceReady()) parts.push(t('p', 'who.trials'), t('p', 'who.afterTrials'));
+    if (licenceReady()) {
+      // Skaitu nosaka īpašnieks; līdz serveris atbild, rāda apstiprināto noklusējumu.
+      const offer = t('p', 'who.trials', { id: 'whoTrials' }, { n: 2 });
+      trialOffer().then((r) => { if (r) put(offer, 'who.trials', { n: r.limit }); });
+      parts.push(offer, t('p', 'who.afterTrials'));
+    }
     parts.push(h('div', { class: 'row' }, go('acc.google', '#/pieteikties', 'btn-link go'), licenceReady() ? go('who.how', '#/piekluve', 'text-link') : null));
   }
   box.replaceChildren(...parts);

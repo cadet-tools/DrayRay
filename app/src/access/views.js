@@ -13,7 +13,7 @@ import { adminPanel } from './admin.js';
 
 const t = (tag, key, attrs = {}, params) => { const n = h(tag, attrs); put(n, key, params); return n; };
 const action = (key, href) => { const a = link(href, { class: 'btn-link' }); put(a, key); return a; };
-const KNOWN = ['signIn', 'offline', 'code', 'wait', 'forbidden', 'term', 'terms', 'email', 'reason'];
+const KNOWN = ['signIn', 'offline', 'code', 'wait', 'forbidden', 'term', 'terms', 'email', 'reason', 'trialValue'];
 const fail = (status, error) => setStatus(status, `lic.err.${KNOWN.includes(error.code) ? error.code : 'server'}`, 'bad');
 
 // Lapas, kam vajag serveri un pieteikšanos.
