@@ -34,7 +34,7 @@ body:is([data-screen=library],[data-screen=editor],[data-view=edu]) .appbar-lang
 
 /* ---------- Kas trenējas? ---------- */
 .whoscreen{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;text-align:center}
-.whoscreen>img{width:min(520px,80vw);height:auto}
+.whoscreen>.env-logo>img{width:min(520px,80vw);height:auto}
 .whoscreen h1{font-size:30px}
 .whoscreen h1:focus{outline:none}
 .who-cards{display:grid;grid-template-columns:repeat(2,minmax(0,280px));gap:16px}
@@ -356,7 +356,7 @@ div.ex-card.selected{border:3px solid var(--ink)}
   #app[data-view=group] .global-controls button{padding-inline:4px}
   #app[data-view=group] #stopAllBtn{grid-column:auto;order:0;font-size:15px}
   .whoscreen{gap:12px}
-  .whoscreen>img{width:min(520px,62vw)}
+  .whoscreen>.env-logo>img{width:min(520px,62vw)}
   .who-cards button{min-height:96px;gap:4px;padding:10px}
   .prep-steps button{min-height:44px;padding:4px 10px}
   .stage-actions:has(>#resultAgain){position:sticky;bottom:0;z-index:2;padding:8px 0;background:var(--bg)}

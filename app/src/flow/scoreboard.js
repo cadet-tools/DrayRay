@@ -179,7 +179,7 @@ function draw() {
   const logo = d('img', 'rs-logo');
   logo.src = 'assets/dryray-logo.png';
   logo.alt = 'DRYRAY';
-  const head = d('header', '', logo,
+  const head = d('header', '', logo, d('span', 'env-badge'),
     d('div', 'rs-title', d('h1', '', [t('res.title'), v.group].filter(Boolean).join(' · ')), d('p', '', calls.length ? t('res.call') : v.sub)),
     d('b', 'rs-clock', clock));
   const foot = d('footer', '', d('span', '', 'CADET.LV · DRYRAY'));
