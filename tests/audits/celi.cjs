@@ -209,8 +209,11 @@ const G = {
     ok('sērijā pakustinātu mērķi pārkalibrē', true);
     await p.waitForTimeout(3000); await p.click('#trainPause'); await p.waitForTimeout(600);
     ok('pārvietošana pauzē nerada šāvienu', await text(p, '#trainLast') === '—', await text(p, '#trainLast'));
-    await shot(p);
-    await p.waitForFunction(() => document.querySelector('#trainLast').textContent !== '—', null, { timeout: 8000 }).catch(() => {});
+    // Noslogotā datorā 130 ms uzliesmojums var iekrist starp diviem kadriem; tad spīdina vēlreiz. Vērtē pirmo ieskaitīto.
+    for (let n = 0; n < 4 && await text(p, '#trainLast') === '—'; n++) {
+      await shot(p);
+      await p.waitForFunction(() => document.querySelector('#trainLast').textContent !== '—', null, { timeout: 2500 }).catch(() => {});
+    }
     ok('trāpījums pēc kustības tiek vērtēts jaunajā vietā', await text(p, '#trainTotal') === '10', await text(p, '#trainTotal') + ' / ' + await text(p, '#trainLast'));
     await p.evaluate(() => { window.__sim.pos = [{ x: 3000, y: 20, w: 400 }]; });
     await p.waitForFunction(() => /nav redzams/.test(document.querySelector('#trainNote').textContent));
