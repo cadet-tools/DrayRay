@@ -1,6 +1,6 @@
 # DRYRAY progress un plāns
 
-Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2027-01-02T10:33:13Z.
+Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2027-01-02T10:37:29Z.
 
 Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.87.0 (licences ar īsto testa serveri, DRYRAY ADMIN, beta testētāju anketas; gaida tavu pārbaudi ar īstu Google kontu). Izvietošanā: nekas.
 
@@ -1458,3 +1458,4 @@ Pašlaik nekas.
 - 2027-01-02: 0.88.0 sagatavota zarā i44km8: iekšējais lietotāja ID, licences kontrole testa būvē, konta ceļš sākuma ekrānā, DRYRAY ADMIN sadaļas (imitācija); gaida apstiprinājumu.
 - 2027-01-02: Saņemts konsolidētais kontu un licenču uzdevums; 14 dienu pēctermiņš atcelts; sākts audits.
 - 2027-01-02: Saglabāts CADET.LV Accounts & Licensing Standard V1.0 (L47) ar atbilstību S01–S18.
+- 2027-01-02: Jānis: gaidīt CADET.LV standarta 1.1 redakciju; no standarta atkarīgā izstrāde apturēta.
