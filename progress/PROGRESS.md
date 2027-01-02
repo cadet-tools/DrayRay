@@ -1,6 +1,6 @@
 # DRYRAY progress un plāns
 
-Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2027-01-02T17:03:59Z.
+Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2027-01-02T17:06:15Z.
 
 Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.91.0 (0.91.0 ADMIN savā adresē aiz Cloudflare Access; gaida tavu pārbaudi (AP-204–AP-207)). Izvietošanā: nekas.
 
@@ -75,10 +75,12 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 - L53 · 2027-01-02 · BOOT, sākuma ekrāns un „Mans konts” · atbilde: Pēc apstiprinātajiem maketiem (docs/dizaina-atsauces) un V1.2; aizstāj agrāko konta lapu
 - L55 · 2027-01-02 · Vai 1.0 apjomu samazināt, pārceļot četrus darbus uz laiku pēc 1.0? · atbilde: Atstāt pilnu apjomu (kartīte 02.01. 18:46). Tavi vārdi 02.01.: „Saglabāt visu iepriekš apstiprināto DRYRAY 1.0 apjomu. Prasības nesamazināt. Ja nepieciešams, pārskatīt publicēšanas termiņu, nevis produkta funkcionalitāti.”
 - L56 · 2027-01-02 · Vai drīkst labot uztveršanas defektus (11-03 līdz 11-08, K19)? · atbilde: Nē, kamēr nav atsevišķa „jā”. Tavi vārdi: „Es praktiskajā aprobācijā neesmu konstatējis minētos uztveršanas defektus. […] Bez mana atsevišķa apstiprinājuma uztveršanas sistēmu nemaini. Neatzīmē teorētiski identificētu problēmu kā praktiski apstiprinātu defektu.”
+- L57 · 2027-01-02 · Apstiprināt jauno DRYRAY ADMIN maketu būvēšanai? · atbilde: Apstiprinu, būvē. Testa vidē tikai ar atsevišķu „jā”
 
 ## Gaida uz testa vidi
 
 - 0.92.0 · BOOT, sākuma ekrāns un „Mans konts” pēc apstiprinātajiem maketiem · Gatavs izvietošanai · Divas sākuma kartītes; „Mans konts” ar piecām sadaļām; licences, izmēģinājumu, beta, bezsaistes un Drive stāvokļi; BOOT bez žetona. Vēl nav demonstrācija (S11) un atsevišķa vides beta piekļuve (S12) · Claude (Jāņa konts) · zars claude/project-thread-i44km8 · https://github.com/cadet-tools/DrayRay/pull/34 · pārbaudes: Pilnais komplekts datorā: 196 no 198 grupām uzreiz, 2 (pieteiksanas, mekle kodi) izturētas atkārtojot; imitācija. Testa vidē nav · kārta 16 · atkarīgs no 0.91.0; kopā ar zaru n9j6ui (W35, L54) · Jāņa uzdevums 02.01. (L53); testa vidē tikai ar Jāņa atļauju · mainīts 2027-01-02T16:07:27Z
+- 0.93.0 · Jaunais DRYRAY ADMIN pēc apstiprinātā maketa · Gatavs izvietošanai · Septiņas sadaļas, pārskats ar īstiem datiem, darbību žurnāls, ADMIN sesijas ar anulēšanu (migrācija 0007). Rezerves kopiju vēl nav · Claude (Jāņa konts) · zars claude/project-thread-i44km8 · pārbaudes: Mērķētās pārbaudes ar imitāciju (licences-serveris 149, valodas); pilnais komplekts vēl nav. Testa vidē nav · kārta 17 · atkarīgs no 0.92.0 · L57; testa vidē tikai ar Jāņa atsevišķu „jā” · mainīts 2027-01-02T17:06:15Z
 
 ## Izvietotie no rindas
 
@@ -1576,3 +1578,4 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 - 2027-01-02: 0.92.0 uzbūvēta zarā (commit 882fa88): BOOT, sākuma ekrāns un „Mans konts” pēc maketiem; 20 konstatēto defektu stāvoklis docs/uzdevumi/10_licences.md. Nav testa vidē.
 - 2027-01-02: Jānis piesaistīja DRYRAY ADMIN Cloudflare Access un MFA un praktiski pieslēdzās. Uzdevums ADMIN pabeigšanai (drošība, septiņas sadaļas, jauns dizains) pieņemts; makets nosūtīts apstiprināšanai, būve pēc apstiprinājuma.
 - 2027-01-02: Kvalitātes pārbaude pirms 1.0 pabeigta: dalībnieku dati, ekrāni, dokumentācija. Seši defekti salaboti zarā n9j6ui, trīs nodoti Jāņa kontam; testa vide nav mainīta.
+- 2027-01-02: 0.93.0 uzbūvēta atsevišķā zarā: jaunais DRYRAY ADMIN pēc maketa. Pārbaudīta tikai imitēti, testa vidē nav.

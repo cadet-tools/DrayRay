@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T17:03:59Z",
+ "updated": "2027-01-02T17:06:15Z",
  "versions": {
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
@@ -5113,6 +5113,10 @@
   [
    "2027-01-02",
    "Kvalitātes pārbaude pirms 1.0 pabeigta: dalībnieku dati, ekrāni, dokumentācija. Seši defekti salaboti zarā n9j6ui, trīs nodoti Jāņa kontam; testa vide nav mainīta."
+  ],
+  [
+   "2027-01-02",
+   "0.93.0 uzbūvēta atsevišķā zarā: jaunais DRYRAY ADMIN pēc maketa. Pārbaudīta tikai imitēti, testa vidē nav."
   ]
  ],
  "decide": [
@@ -5120,7 +5124,8 @@
   "Vai pamatkursa astoņu nodarbību teksti der?"
  ],
  "queue": [
-  "0.92.0 BOOT, sākuma ekrāns un „Mans konts” pēc apstiprinātajiem maketiem: gatavs izvietošanai"
+  "0.92.0 BOOT, sākuma ekrāns un „Mans konts” pēc apstiprinātajiem maketiem: gatavs izvietošanai",
+  "0.93.0 Jaunais DRYRAY ADMIN pēc apstiprinātā maketa: gatavs izvietošanai"
  ],
  "deploy": [
   {
@@ -5496,6 +5501,29 @@
     "size": "S",
     "dep": "Vienotā 0.92.0 ar Outland labojumiem un B-21 līdz B-23 ir r9jpnf (38d605a); GitHub pilnais komplekts notiek, izvieto tikai pēc tā",
     "seq": 1
+   }
+  },
+  {
+   "id": "D24",
+   "ver": "0.93.0",
+   "name": "Jaunais DRYRAY ADMIN pēc apstiprinātā maketa",
+   "summary": "Septiņas sadaļas, pārskats ar īstiem datiem, darbību žurnāls, ADMIN sesijas ar anulēšanu (migrācija 0007). Rezerves kopiju vēl nav",
+   "agent": "Claude (Jāņa konts)",
+   "branch": "claude/project-thread-i44km8",
+   "pr": "",
+   "checks": "Mērķētās pārbaudes ar imitāciju (licences-serveris 149, valodas); pilnais komplekts vēl nav. Testa vidē nav",
+   "order": 17,
+   "depends": "0.92.0",
+   "why": "L57; testa vidē tikai ar Jāņa atsevišķu „jā”",
+   "state": "ready",
+   "changed": "2027-01-02T17:06:15Z",
+   "done": false,
+   "plan": {
+    "p": "P1",
+    "who": "Jāņa konts",
+    "size": "M",
+    "dep": "Gaida Jāņa „jā” un 0.92.0 testa vidē",
+    "seq": 2
    }
   }
  ],
@@ -6818,6 +6846,17 @@
    "blocking": false,
    "later": false,
    "answer": "Nē, kamēr nav atsevišķa „jā”. Tavi vārdi: „Es praktiskajā aprobācijā neesmu konstatējis minētos uztveršanas defektus. […] Bez mana atsevišķa apstiprinājuma uztveršanas sistēmu nemaini. Neatzīmē teorētiski identificētu problēmu kā praktiski apstiprinātu defektu.”",
+   "date": "2027-01-02"
+  },
+  {
+   "id": "L57",
+   "q": "Apstiprināt jauno DRYRAY ADMIN maketu būvēšanai?",
+   "why": "",
+   "prio": "augsta",
+   "impact": "0.93.0, ADMIN",
+   "blocking": false,
+   "later": false,
+   "answer": "Apstiprinu, būvē. Testa vidē tikai ar atsevišķu „jā”",
    "date": "2027-01-02"
   }
  ],
@@ -12476,7 +12515,8 @@
   "2027-01-02T16:47:39Z#22b69c",
   "2027-01-02T16:54:44Z#e6c3a4",
   "2027-01-02T16:55:29Z#841748",
-  "2027-01-02T17:03:59Z#805409"
+  "2027-01-02T17:03:59Z#805409",
+  "2027-01-02T17:06:15Z#e3e53e"
  ],
  "notes": [
   {
