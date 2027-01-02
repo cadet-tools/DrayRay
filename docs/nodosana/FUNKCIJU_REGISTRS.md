@@ -1,6 +1,6 @@
 # Funkcionalitātes un prasību reģistrs
 
-Ģenerēts ar [registri.py](registri.py) no CONTROL datiem (`progress/data.json`, 2027-01-02T17:27:57Z) un [CHANGELOG](../../CHANGELOG.md). Identifikatori ir tie paši, kas CONTROL panelī. Jāņa sākotnējie formulējumi un papildinājumu vēsture: [prasību reģistrs](../DRYRAY_PLANS.md#jāņa-prasību-reģistrs) un [uzdevumi](../uzdevumi/).
+Ģenerēts ar [registri.py](registri.py) no CONTROL datiem (`progress/data.json`, 2027-01-02T18:49:14Z) un [CHANGELOG](../../CHANGELOG.md). Identifikatori ir tie paši, kas CONTROL panelī. Jāņa sākotnējie formulējumi un papildinājumu vēsture: [prasību reģistrs](../DRYRAY_PLANS.md#jāņa-prasību-reģistrs) un [uzdevumi](../uzdevumi/).
 
 Kolonnas: U uzbūvēts, A automātiski pārbaudīts (imitācija), T testa vidē, Ap Jāņa praktiski apstiprināts, P publicēts.
 
@@ -95,6 +95,7 @@ Kolonnas: U uzbūvēts, A automātiski pārbaudīts (imitācija), T testa vidē,
 | 04-06 | Vēsturi saglabāt Google kontā (arī dalībniekam) | izstrādē | – | – | – | – | – | – | – | – | Savi individuālie rezultāti sinhronizējas (testa vidē kopš 0.84.0, imitācija). Dalībnieka „Saglabāt sev” ir 09-04 un vēl nav |
 | 04-07 | Cita veida kontu reģistrācija, ne tikai Google | atlikts | – | – | – | – | – | – | – | – | Nākamajās versijās (L28, 01.01.) |
 | 04-08 | Vadītāja nodarbību dati ar dalībnieku vārdiem sinhronizējas starp viņa ierīcēm caur Google Drive | gaida aprobāciju | – | r9jpnf | jā | jā | jā | – | – | B-20, B-21, B-22 | Testa vidē kopš 0.84.0 ar atsevišķu paroli (L41), pārbaudīts tikai ar imitētu Google |
+| 04-09 | Sākuma lapa pirms pieslēgšanās: informācija par rīku, Google poga dizainā, interaktīvs šūnu fons, abonementu kartītes individuāli un organizācijai (makets, gaida lēmumu) | waiting | – | – | – | – | – | – | – | – | – |
 
 ## 05. Vingrinājumi, dueļi, mērķi, projektors
 
@@ -191,7 +192,7 @@ Kolonnas: U uzbūvēts, A automātiski pārbaudīts (imitācija), T testa vidē,
 | 10-09 | Vienots konta ceļš sākuma ekrānā, ieslēgta licences kontrole testa vidē un DRYRAY ADMIN četrās sadaļās | gaida aprobāciju | – | r9jpnf | jā | jā | jā | – | – | B-26 | L46, 02.01. 0.88.0 testa vidē; pārbaudīts tikai imitēti; gaida tavu pārbaudi · Standarts S01, S04, S05, S13, S17, S18 |
 | 10-10 | Viena pilna licence; piešķiršana arī pēc e-pasta pirms reģistrācijas; fiksēts, no aktivizācijas skaitīts un beztermiņa termiņš; brīdinājumi 30, 7 un 1 dienu iepriekš; pēctermiņa nav | gaida aprobāciju | 0.89.0 | r9jpnf | jā | jā | jā | – | – | – | 0.89.0 testa vidē; pārbaudīts tikai imitēti · Standarts S08, S09, S10, S14 |
 | 10-11 | Izmēģinājumu skaits un termiņš regulējams ADMIN, papildu izmēģinājumi lietotājam | gaida aprobāciju | 0.89.0 | r9jpnf | jā | jā | jā | – | – | – | 0.89.0 testa vidē; pārbaudīts tikai imitēti · Standarts S11 |
-| 10-12 | ADMIN savā adresē ar Cloudflare Access un divpakāpju apstiprinājumu; darbību žurnāls, sesijas | izstrādē | 0.91.0 | – | – | – | – | – | – | – | Daļēji: savā adresē testa vidē kopš 0.91.0, Access un īpašnieka pārbaude serverī; CI pārbaude izturēta, tava pirmā ieeja pierakstīta HANDOFF, soļi AP-204 līdz AP-207 nav atzīmēti. Nav: žurnāla skats, sesijas, pieprasījumu limits · Standarts S06, S07 |
+| 10-12 | ADMIN savā adresē ar Cloudflare Access un divpakāpju apstiprinājumu; darbību žurnāls, sesijas | gaida aprobāciju | 0.93.0 | r9jpnf | jā | jā | jā | – | – | – | Testa vidē 0.93.0: jaunais panelis, darbību žurnāls, sesijas (AP-204–AP-207, AP-224, AP-225). Nav: pieprasījumu limits, īpašnieks pēc pastāvīgā ID, rezerves kopijas · Standarts S06, S07 |
 | 10-13 | D1 ikdienas rezerves kopijas atsevišķi, atjaunošanas pārbaude un statuss ADMIN | plānots | – | – | – | – | – | – | – | – | Audits: docs/uzdevumi/10_licences.md (zars i44km8) · Standarts S16 |
 | 10-14 | Demonstrācija bez konta ar izdomātiem datiem | plānots | – | – | – | – | – | – | – | – | Audits: docs/uzdevumi/10_licences.md (zars i44km8) · Standarts S11 |
 | 10-15 | Beta testētāji testa vidē pieslēdzas ar Google, ne kopīgo frāzi | plānots | – | – | – | – | – | – | – | – | Audits: docs/uzdevumi/10_licences.md (zars i44km8) · Standarts S12 |
@@ -290,6 +291,10 @@ Katrs CHANGELOG ieraksts ar identifikatoru, no pirmās versijas. Ietver arī lab
 
 | ID | Versija | Ieraksts |
 |---|---|---|
+| V0.93.0-01 | 0.93.0 | B-26: kur ir licences kontrole (testa vidē), bez pieslēgšanās nav pieejama ne izvēlne, ne ceļvedis, ne kāda sadaļa pēc adreses, ne mērķu drukas, projektora un izstrādātāja lapas. Paliek pieslēgšanās, pievienošanās nodarbībai ar kodu vai QR, „Kā iegūt licenci”, privātuma politika un noteikumi. Tā ir saskarnes slēdzene; datus un tiesības sargā serveris. |
+| V0.93.0-02 | 0.93.0 | DRYRAY ADMIN savā adresē pārbūvēts pēc apstiprinātā maketa (L57): galvene ar versiju, valodu un konta izvēlni, sānu navigācija (Pārskats, Lietotāji, Licences, Izmēģinājumi, Beta testētāji, Statistika, Sistēma un audits), kartītes, tabulas, telefonā bloki. Ielādējot nerāda nulles; servera kļūdā ir paziņojums un „Mēģināt vēlreiz”. |
+| V0.93.0-03 | 0.93.0 | Jauns: licences, kas drīz beidzas, licenču stāvokļi, anketu iesniegumi, darbību žurnāls, ADMIN sesijas ar anulēšanu; „Iziet” anulē sesiju serverī (migrācija `0007`). |
+| V0.93.0-04 | 0.93.0 | Publiskās vides kolonna un rezerves kopiju statuss godīgi rāda, ka to vēl nav. Pārbaudīts tikai imitēti. |
 | V0.92.0-01 | 0.92.0 | Vienā pārlūkā vairākiem kontiem katram ir savi dalībnieki, grupas, profils, kursa progress, nodarbība, rezultāti, scenāriji un sinhronizācijas izvēle; izrakstoties konta datus nerāda, atkal pieslēdzoties tie ir vietā. Eksports un „Izdzēst datus” skar tikai savu kontu (B-21). Tā ir nodalīšana programmā, ne šifrēšana. |
 | V0.92.0-02 | 0.92.0 | Iestatījumu un privātuma lapas teksts atbilst sinhronizācijai (B-22); telefonā vadītāja adreses pārvēršas par sākumu ar atbilstošu nosaukumu (B-23). |
 | V0.92.0-03 | 0.92.0 | Saglabājot grupu ar esošu nosaukumu, prasa apstiprinājumu; pārdēvēta vai noņemta anketas lauka dati nepazūd; vadītāja iesāktais teksts nepazūd, kad piesakās cits; „Dzēst vēsturi” dzēš tikai redzamās sērijas; pārlūka „Atpakaļ” aizver atvērtu logu; teksti par datu glabāšanu atbilst sinhronizācijai; atjaunota palīdzība un instrukcijas (B-15 līdz B-20, Outland konts). |

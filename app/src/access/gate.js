@@ -7,6 +7,7 @@ import { setHistoryRule } from './history.js';
 import { claimResults } from '../results.js';
 import { holdSignedIn, signedInElsewhere, useOwner } from '../data/accounts.js';
 import { gateNewSession } from './survey.js';
+import { approver } from './pageGuard.js';
 
 const PASS = 'dryray_pass_v1'; // atļautā nodarbība
 const QUEUE = 'dryray_trials_v1'; // vēl nenosūtītie izmēģinājumi
@@ -21,11 +22,7 @@ let admitted = null; // { trial: eventId | null, at }
 
 export const queuedTrials = (sub) => read(QUEUE, []).filter((x) => x.sub === sub).length;
 
-// Testa vidē īpašnieks, kas ienācis aprobācijas režīmā (to pārbauda testa vides serveris), drīkst pārbaudīt programmu
-// arī bez Google pieteikšanās. Pieteiktam kontam noteikumi ir parastie. Publiskajā vidē šādas adreses nav.
-const approver = () => fetch('./aprobacija/es', { cache: 'no-store' }).then((r) => r.json()).then((r) => r.owner === true, () => false);
-
-// Viss sākas ar pieteikšanos: bez tās sākuma ekrānā nav vides izvēles. Izņēmumi: derīga apliecība šajā pārlūkā
+// Viss sākas ar pieteikšanos: bez tās programma nav lietojama. Izņēmumi: derīga apliecība šajā pārlūkā
 // un aprobācijas režīma īpašnieks. Kur licences kontroles nav, ekrāns ir kā agrāk.
 let pass = false;
 let certificate = null; // derīgas apliecības saturs šajā pārlūkā

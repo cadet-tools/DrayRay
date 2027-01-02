@@ -240,7 +240,7 @@ KITS = [('Dators un viena kamera, bez mērķa', lambda n: not n), ('Izdrukāti m
         ('Telefoni', lambda n: 'T' in n and 'K' not in n), ('Vairākas kameras', lambda n: 'K' in n), ('IR', lambda n: 'I' in n and 'K' not in n)]
 ready = [x for x in todo if not pl(x).get('wait')]
 short += ['### Aprobācijas secība', '', 'Pr. ir prioritāte: 1 bez šī nepublicē, 2 vajag pilnai 1.0 aprobācijai, 3 ērtības un iekšējie rīki. Atzīmi katram solim liek CONTROL vai testa vides panelī „Aprobācija”, kā līdz šim.', '',
-          '#### A. Var pārbaudīt tagad (%d)' % len(ready), '', 'Testa vidē ir 0.92.0; gaidāmā 0.93.0 maina tikai ADMIN (salīdzināti faili), tāpēc atkārtot nevajadzēs, ja vien pārbaudē neatrod kļūdu. Treniņam un iestatījumiem vispirms jāpieslēdzas ar Google.', '']
+          '#### A. Var pārbaudīt tagad (%d)' % len(ready), '', 'Testa vidē ir 0.93.0. Soli atkārto tikai tad, ja pārbaudē atrod kļūdu vai vēlāka versija maina tieši šo daļu. Treniņam un iestatījumiem vispirms jāpieslēdzas ar Google.', '']
 for k, (name, f) in enumerate(KITS, 1):
     l = [x for x in ready if f(set(x.get('need') or []))]
     if l:

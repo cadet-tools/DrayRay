@@ -2,7 +2,7 @@
 
 Īpašnieka lēmumi L40 un L42 (01.01.2027.): licences, lietotāju reģistrs un produkta statistika ir Cloudflare D1 esošajā 5 USD plānā. Google tabulu un Supabase nelieto. Lietotāja treniņu un dalībnieku dati paliek viņa Google Drive. Telefona savienojuma starpnieks (Apps Script) nemainās.
 
-**Stāvoklis 02.01.2027.:** testa vidē 0.88.0 (migrācijas `0001`–`0003`): iekšējais lietotāja ID (migrācija `0003`), ieslēgta piekļuves kontrole testa būvē, konta ceļš sākuma ekrānā un DRYRAY ADMIN četrās sadaļās. Pārbaudīts tikai ar imitētu Google un imitētu serveri. Publiskajai videi servera nav.
+**Stāvoklis 02.01.2027.:** testa vidē 0.93.0 (migrācijas `0001`–`0007`): iekšējais lietotāja ID (migrācija `0003`), ieslēgta piekļuves kontrole testa būvē, konta ceļš sākuma ekrānā un DRYRAY ADMIN septiņās sadaļās savā adresē. Pārbaudīts tikai ar imitētu Google un imitētu serveri. Publiskajai videi servera nav.
 
 ## Uzbūve
 
@@ -103,7 +103,9 @@ Automātisku maksājumu 1.0 nav.
 - Worker `dryray-admin-test` (`cloudflare/admin.mjs`, `cloudflare/wrangler.admin.json`): https://dryray-admin-test.cadet-latvia.workers.dev. Lapu, failus un `/api` dod tikai pēc `Cf-Access-Jwt-Assertion` pārbaudes (paraksts, izdevējs, AUD, termiņš); bez `ACCESS_AUD` viss slēgts. Priekšskatījuma adrešu nav.
 - API sasniedz caur servisa saiti uz `dryray-api-test` ieejas punktu `AdminEntry` (`server/index.mjs`), kas no interneta nav sasniedzams. Tur vēlreiz pārbauda, ka Access identitāte ir `OWNER_EMAIL`.
 - Pirmā sekmīgā ieeja ieraksta `settings.adminSeparate = 1`: kopš tā brīža publiskais API īpašnieka darbības noraida (`adminMoved`). Līdz tam ADMIN programmā darbojas kā līdz šim.
-- Sesiju ilgums un MFA: Access politika CADET ADMIN MFA (8 h). Iziešana: poga „Iziet” (`/cdn-cgi/access/logout`). Citas sesijas anulē Cloudflare Zero Trust panelī.
+- Sesiju ilgums un MFA: Access politika CADET ADMIN MFA (8 h). Katru Access apliecību serveris pieraksta kā sesiju (tabula `admin_sessions`, glabā tikai jaucējvērtību; migrācija `0007`). Sesiju var anulēt sadaļā „Sistēma un audits”; „Iziet” vispirms anulē savu sesiju, tad `/cdn-cgi/access/logout`. Anulētu vai beigušos apliecību serveris noraida.
+- Sadaļas (0.93.0, L57): Pārskats, Lietotāji, Licences, Izmēģinājumi, Beta testētāji, Statistika, Sistēma un audits (`app/src/admin/`). Rezerves kopiju un atjaunošanas pārbaudes vēl nav (S16).
+- Publiskajai ADMIN videi vajag atsevišķu Worker, Access lietotni ar savu AUD, D1 datubāzi un atslēgu pāri; neko no testa vides nepārnes. Ieviest tikai ar īpašnieka vārdu.
 
 **Īpašnieka soļi (vienreiz):**
 

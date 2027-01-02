@@ -2,6 +2,8 @@
 import { createRound, tick } from './game.js';
 import { drawScene, drawCalibration, drawVerify, fitStage } from './scene.js';
 import { CHANNEL } from './channel.js';
+import { guardPage } from '../access/pageGuard.js';
+await guardPage();
 
 const BOOT_MS = 3000; // tāpat kā programmas sākumā (shell/shell.js)
 

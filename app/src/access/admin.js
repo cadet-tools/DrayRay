@@ -18,7 +18,7 @@ const TABS = ['overview', 'users', 'licences', 'system'];
 let tab = 'overview'; // paliek, atgriežoties panelī
 
 // Licences parametri: gan jaunam kodam, gan izsniegšanai lietotājam. Licence ir viena un pilna; jāizvēlas tikai termiņš.
-function terms(prefix) {
+export function terms(prefix) {
   const term = select(`${prefix}Term`, [['activation', 'lic.termActivation'], ['fixed', 'lic.termFixed'], ['forever', 'lic.termForever']]);
   const billing = select(`${prefix}Billing`, [['paid', 'lic.paid'], ['free', 'lic.free'], ['discount', 'lic.discount'], ['beta', 'lic.beta']]);
   const discount = number(`${prefix}Discount`, 0, 100), days = number(`${prefix}Days`, 365, 3660);

@@ -88,7 +88,7 @@ Secību ieteica aģents pēc atkarībām; īpašnieks var mainīt. **Izdarīts u
 
 Uztveršana (`engine/`, `shooter.js`, `camera.js`, `laser*.js`, `autoCalib.js`; 11-03 līdz 11-08, K19, T-13, B-02) nav piešķirta nevienam: bez īpašnieka atsevišķa „jā” to nemaina (L56).
 
-Nodarbība ar visiem uzdevumu veidiem (09-02) un šāviena animācija (02-05) nav piešķirta: abus izlemj īpašnieks ([prasību salīdzinājums](https://claude.ai/artifact/Rgs1z7Afd1tB8qTDMiQcSY)); 02-05 trūkstošajai daļai vajag izmaiņas uztveršanā. Testa vidē liek pa vienam [7. sadaļas](#7-zari-integrācija-un-testa-vide) kārtībā; katrai versijai īpašnieka „jā”.
+Nodarbība ar visiem uzdevumu veidiem (09-02) un šāviena animācija (02-05) vēl nav piešķirta. Saturu īpašnieks noteica 02.01. (L59, L60), izstrādes sākšanu vēl ne ([maketi](https://claude.ai/artifact/Rgs1z7Afd1tB8qTDMiQcSY)); uztveršanu tās nemaina. Testa vidē liek pa vienam [7. sadaļas](#7-zari-integrācija-un-testa-vide) kārtībā; katrai versijai īpašnieka „jā”.
 
 ## 4. Atkarības
 

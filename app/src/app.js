@@ -50,7 +50,7 @@ import { PREP_ROUTES, currentRoute, initShell, isPage, markRoute, playIntro, ren
 import { onStartTask, renderPage } from './shell/pages.js';
 import { initTour } from './tour/tour.js';
 import { initGuideButton } from './tour/view.js';
-import { onConnectChange, onPhoneCamera, openPhoneDialog, takeCode } from './flow/connect.js';
+import { invited, onConnectChange, onPhoneCamera, openPhoneDialog, takeCode } from './flow/connect.js';
 import { participantActive } from './flow/participant.js';
 import { isPhoneCamera, listVideoInputs } from './camera.js';
 import { RELAY_URL } from './connect/config.js';
@@ -244,7 +244,9 @@ function setAppbar() {
   document.body.classList.toggle('entry', isWho && needSignIn());
   el('whoTitle').dataset.i18n = needSignIn() ? 'who.signInTitle' : 'who.title';
   put(el('whoTitle'), el('whoTitle').dataset.i18n);
-  const key = screen === 'info' ? (ACCOUNT_ROUTES.includes(route) ? 'nav.konts' : `nav.${route}`)
+  // Bez pieteikšanās nav ne izvēlnes, ne ceļveža, ne Studio.
+  document.body.classList.toggle('locked', needSignIn());
+  const key = isWho ? null : screen === 'info' ? (ACCOUNT_ROUTES.includes(route) ? 'nav.konts' : `nav.${route}`)
     : screen !== 'setup' ? null : TITLES[route];
   if (key) put(el('pageTitle'), key); else putRaw(el('pageTitle'), screen === 'setup' ? 'DRYRAY' : '');
   el('pageTitle').classList.toggle('sr-only', !key);
@@ -260,6 +262,11 @@ const phone = window.matchMedia('(pointer:coarse) and (max-width:600px), (pointe
 document.documentElement.classList.toggle('phone', phone);
 // Telefonā nav ko izvēlēties: tur vienmēr individuālā vide, tāpēc jautājumu „Kas trenējas?” nerāda.
 const role = () => (phone ? 'solo' : saved.role);
+
+// Bez pieteikšanās atveras tikai pieteikšanās, licences iegūšana, privātums, noteikumi un uzaicinājums ar kodu.
+// Adresi nemaina: kad pieteikšanās vai apliecība apstiprinās, atveras prasītā lapa.
+const OPEN_ROUTES = ['', 'kas', 'pieteikties', 'konts', 'licence', 'konts-beta', 'konts-dati', 'konts-privatums', 'piekluve', 'privatums', 'noteikumi'];
+const locked = (route) => needSignIn() && !(route === 'savienot' ? invited() : OPEN_ROUTES.includes(route));
 
 function viewFor(route) {
   if (route === 'izglitiba') return 'edu';
@@ -320,7 +327,7 @@ function render(focus = true) {
   if (participantActive() && !['savienot', 'privatums'].includes(currentRoute())) history.replaceState(history.state, '', urlFor('savienot'));
   // Telefonā vadītāja lapu nav: adresei un nosaukumam jāatbilst redzamajam sākumam (B-23).
   if (phone && ['nodarbiba', 'dalibnieki'].includes(currentRoute())) history.replaceState(history.state, '', urlFor(''));
-  const route = currentRoute();
+  const route = locked(currentRoute()) ? '' : currentRoute();
   markRoute(route);
   renderNav(role() || 'solo');
   markRoute(route);
@@ -1069,7 +1076,7 @@ initStats();
 initSurveys();
 initGate(currentLesson);
 initAccessHome();
-watchEntry(() => { if (screen === 'setup') render(false); });
+watchEntry(() => { if (screen === 'setup' || screen === 'info') render(false); });
 // Cits konts: vārdi un grupa no iepriekšējā nepaliek atmiņā, un ekrānu pārzīmē.
 addEventListener('dryray:owner', () => {
   const now = loadSaved(), kept = now.setup;

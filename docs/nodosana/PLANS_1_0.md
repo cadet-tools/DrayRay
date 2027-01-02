@@ -49,7 +49,7 @@ Soli pabeidz, kad izpildīts tā nosacījums; neatkarīgus darbus drīkst sākt 
 | Solis | Darbi | Pabeigts, kad | Īpašnieks tajā laikā |
 |---|---|---|---|
 | 1. Vienota bāze testa vidē | B-25, B-26 | Pilnais pārbaužu komplekts izturēts, 0.92.0 ar Outland labojumiem ir testa vidē | Soļi, ko var pārbaudīt jau tagad; ADMIN makets |
-| 2. Uztveršanas pārbaude ar īstu aprīkojumu | D24 (0.93.0), 11-03, 11-04, 11-05, 11-06, 11-07, 11-08, K19 | Par katru no septiņiem ierakstiem zināms, vai tas praktiski pastāv; labo tikai ar atsevišķu „jā” | Lāzera soļi un IR aprīkojums; lēmums par katru ierakstu |
+| 2. Uztveršanas pārbaude ar īstu aprīkojumu | 11-03, 11-04, 11-05, 11-06, 11-07, 11-08, K19 | Par katru no septiņiem ierakstiem zināms, vai tas praktiski pastāv; labo tikai ar atsevišķu „jā” | Lāzera soļi un IR aprīkojums; lēmums par katru ierakstu |
 | 3. Konts, ADMIN un datu drošība | 10-04, 10-12, 10-13, B-24 | Kopija atjaunota izmēģinājumā; kontu var izdzēst no servera; ADMIN pabeigts | Google, licenču un ADMIN soļi; datu pārzinis (L1) |
 | 4. Trūkstošās funkcijas | 02-05, T-13, 03-14, 04-06, 09-02, 09-04, 10-14, 10-15, B-02 | Visas 1.0 prasības uzbūvētas un testa vidē; jaunas funkcijas vairs nepievieno | T-13 risinājuma izvēle |
 | 5. Pilnā praktiskā aprobācija | 06-02, 11-01 | 1. un 2. prioritātes soļi atzīmēti „strādā” vai defekti izlaboti un pārbaudīti vēlreiz | Lāzers un mērķi, telefoni, vairākas kameras |
@@ -65,26 +65,25 @@ Uztveršanu nemaina bez īpašnieka atsevišķa „jā” (L56).
 | 04-03 | Google pieslēgšanās klients tavā kontā | īpašnieks | gaida aprobāciju | S | Google konsolē „Publish app”, kad gatava publiskā vide un 12-03 teksti |
 | 10-01 | Licenču serveris: divi izmēģinājumi kontam, licenču kodi, pārbaude serverī; izmēģinājumu dati saglabājas | Jāņa konts | gaida aprobāciju | L | Publiskā vide (S02): savs API Worker, D1, atslēgas un ADMIN ar Access. Pēc 10-04, 10-12, 10-13 un B-24 |
 | 10-04 | Licences apliecība darbam bez interneta uz 30 dienām | Jāņa konts | gaida aprobāciju | M | S15: apliecībā nav produkta, vides un atslēgas numura, nav atslēgu maiņas. Jāizdara pirms pirmās publiskās apliecības |
-| 10-12 | ADMIN savā adresē ar Cloudflare Access un divpakāpju apstiprinājumu; darbību žurnāls, sesijas | Jāņa konts | daļēji | M | Adrese un MFA darbojas. Trūkst nelabojama žurnāla skata, sesiju saraksta, pieprasījumu limita; īpašnieku atpazīst pēc e-pasta, ne pastāvīgā ID (S05, S06). Gaida tavu „jā” ADMIN maketam |
+| 10-12 | ADMIN savā adresē ar Cloudflare Access un divpakāpju apstiprinājumu; darbību žurnāls, sesijas | Jāņa konts | gaida aprobāciju | M | Gaida tavu pārbaudi; trūkst pieprasījumu limita un pastāvīgā ID īpašniekam (S05, S06) |
 | 10-13 | D1 ikdienas rezerves kopijas atsevišķi, atjaunošanas pārbaude un statuss ADMIN | Jāņa konts | plānots | M | S16: nav nevienas automātiskas kopijas un atjaunošanas pārbaudes. Pirms publiskās D1 |
 | 11-01 | Praktiskā sistēmas un drošības pārbaude ar īstu aprīkojumu | īpašnieks (pārbauda), abi konti (labo) | daļēji | L | Praktiskā aprobācija pa prioritātēm: APROBACIJAS_PLANS.md. Publicēšanai vajag visu 1. prioritāti; 1.0 pilnai aprobācijai arī 2. |
 | 12-02 | Juridiskā persona, rekvizīti un juridiskā pārbaude | īpašnieks | atlikts | – | L1: kas ir datu pārzinis un ar kādiem rekvizītiem. Publicēšanai ar kontiem vajag pārzini; pārdošanai arī juridisku pārbaudi |
 | 12-03 | Sākumlapa, privātuma politika, pārdošanas noteikumi | Jāņa konts (teksti), īpašnieks (apstiprina) | plānots | M | Privātuma politika un noteikumi ir melnraksti. Pēc 12-02 un B-24, B-25 |
 | B-24 | Lietotājs nevar izdzēst savu kontu un tā datus no licenču servera | Jāņa konts | atvērts | M | Dzēšana serverī un poga „Mans konts”. Pēc 0.92.0 |
 | B-25 | Privātuma politikas sākums saka „neglabā tavus datus savā serverī”, bet licenču serveris glabā kontu | Jāņa konts | atvērts | S | Teksts; kopā ar 12-03 |
-| B-26 | Bez pieslēgšanās var atvērt sadaļas, piemēram, lasīt materiālus Apmācībā | Jāņa konts | atvērts | S | Uzdots 02.01. Dalībniekam bez konta pievienošanās nodarbībai jāpaliek iespējamai |
+| B-26 | Bez pieslēgšanās var atvērt sadaļas, piemēram, lasīt materiālus Apmācībā | Jāņa konts | salabots, gaida pārbaudi | S | Uzdots 02.01. Dalībniekam bez konta pievienošanās nodarbībai jāpaliek iespējamai |
 
-### P1: obligāti pirms 1.0 (20)
+### P1: obligāti pirms 1.0 (19)
 
 | ID | Darbs | Atbildīgais | Statuss | Apjoms | Atkarības un piezīmes |
 |---|---|---|---|---|---|
-| D24 (0.93.0) | Jaunais DRYRAY ADMIN pēc apstiprinātā maketa | Jāņa konts | gatavs izvietošanai | M | Apstiprināts; liek pēc 0.92.0 testa vidē |
-| 02-05 | Pilna šāviena cikla animācija (ceļš līdz šāvienam) | īpašnieks (izlemj) | plānots | M | Trūkst ceļa līdz šāvienam; tam vajag izmaiņas uztveršanā, kas nav atļautas (L56). Piedāvātais makets prasību neizpilda. Neizstrādā bez īpašnieka „jā”. Salīdzinājums: https://claude.ai/artifact/Rgs1z7Afd1tB8qTDMiQcSY |
+| 02-05 | Pilna šāviena cikla animācija (ceļš līdz šāvienam) | īpašnieks (izlemj) | plānots | M | Saturu noteica L59: „Šāviena brīdis” un „Šāviena laika josla”; ceļš līdz šāvienam pēc 1.0. Uztveršanu nemaina. Izstrādes sākšana vēl nav apstiprināta. Maketi: https://claude.ai/artifact/Rgs1z7Afd1tB8qTDMiQcSY |
 | T-13 | Telefons īsi glabā trāpījumus, līdz dators apstiprina | nav piešķirts: gaida tavu „jā” | plānots | M | Kopā ar B-02. Risinājumu vispirms izskaidro tev. Paliek 1.0 (L55) |
 | 03-14 | Darbs bez interneta (03.f), QR abos virzienos | Jāņa konts | plānots | L | L36. Zars mwjxn4-03f konfliktē ar tagadējo kodu, jāpārnes. Paliek 1.0 (L55) |
 | 04-06 | Vēsturi saglabāt Google kontā (arī dalībniekam) | Jāņa konts | daļēji | S | Savi rezultāti jau sinhronizējas; atlikusī dalībnieka daļa ir 09-04 |
 | 06-02 | Vairākas kameras individuālajā un vadītāja režīmā, vingrinājumi pa kamerām | īpašnieks | daļēji | – | Daļas uzbūvētas; atliek pārbaude ar vairākām īstām kamerām (soļi AP-11 līdz AP-32) |
-| 09-02 | Nodarbība ar visiem uzdevumu veidiem, dueļiem un trasēm | īpašnieks (izlemj) | plānots | M | Prasība: virsraksts un docs/uzdevumi/09_vaditajs.md 2. darbs. Visi nosauktie veidi nodarbībā strādā pa vienam (kods un imitācija). Vai vajag vairākus uzdevumus pēc kārtas, prasība nenosaka. Neizstrādā bez īpašnieka „jā”. Salīdzinājums: https://claude.ai/artifact/Rgs1z7Afd1tB8qTDMiQcSY |
+| 09-02 | Nodarbība ar visiem uzdevumu veidiem, dueļiem un trasēm | īpašnieks (izlemj) | plānots | M | Saturu noteica L60: „Vingrinājums” un „Uzdevums” atsevišķi, katrs savā tempā, vietas arī dueļos. Izstrādes sākšana vēl nav apstiprināta. Maketi: https://claude.ai/artifact/Rgs1z7Afd1tB8qTDMiQcSY |
 | 09-04 | Dalībnieka QR uz savu pārskatu ar «Saglabāt sev» | Jāņa konts | plānots | M | Kopā ar 04-06 dalībnieka daļu. Paliek 1.0 (L55) |
 | 10-02 | Cenas un licences veids (tavs lēmums) | īpašnieks | atlikts | – | L1: cenas. Vajag pirms pārdošanas, ne pirms bezmaksas publicēšanas |
 | 10-14 | Demonstrācija bez konta ar izdomātiem datiem | Jāņa konts | plānots | M | S11. Demonstrācija bez konta. Pēc 0.92.0 (tas pats sākuma ekrāns) |
@@ -121,7 +120,7 @@ Uztveršanu nemaina bez īpašnieka atsevišķa „jā” (L56).
 
 Idejas NA01–NA27 un PZ-278 arī ir pēc 1.0; to izstrāde nav apstiprināta.
 
-## Līdz 1.0: vēl jāizdara vai jāaprobē (110)
+## Līdz 1.0: vēl jāizdara vai jāaprobē (111)
 
 | ID | Posms | Prasība | Statuss |
 |---|---|---|---|
@@ -146,6 +145,7 @@ Idejas NA01–NA27 un PZ-278 arī ir pēc 1.0; to izstrāde nav apstiprināta.
 | 04-05 | 04 | Progresa līkne, datu lejupielāde un dzēšana | gaida aprobāciju |
 | 04-06 | 04 | Vēsturi saglabāt Google kontā (arī dalībniekam) | izstrādē |
 | 04-08 | 04 | Vadītāja nodarbību dati ar dalībnieku vārdiem sinhronizējas starp viņa ierīcēm caur Google Drive | gaida aprobāciju |
+| 04-09 | 04 | Sākuma lapa pirms pieslēgšanās: informācija par rīku, Google poga dizainā, interaktīvs šūnu fons, abonementu kartītes individuāli un organizācijai (makets, gaida lēmumu) | waiting |
 | 05-01 | 05 | Individuālie veidi un seši dueļi | gaida aprobāciju |
 | 05-02 | 05 | Taktiskie vingrinājumi ar laiku un signālu | gaida aprobāciju |
 | 05-03 | 05 | Jauni mērķi: silueti, ķīlnieks, galva, figūras ar cipariem, punkti 1–10, sektoru disks, vadības lapa | gaida aprobāciju |
@@ -205,7 +205,7 @@ Idejas NA01–NA27 un PZ-278 arī ir pēc 1.0; to izstrāde nav apstiprināta.
 | 10-09 | 10 | Vienots konta ceļš sākuma ekrānā, ieslēgta licences kontrole testa vidē un DRYRAY ADMIN četrās sadaļās | gaida aprobāciju |
 | 10-10 | 10 | Viena pilna licence; piešķiršana arī pēc e-pasta pirms reģistrācijas; fiksēts, no aktivizācijas skaitīts un beztermiņa termiņš; brīdinājumi 30, 7 un 1 dienu iepriekš; pēctermiņa nav | gaida aprobāciju |
 | 10-11 | 10 | Izmēģinājumu skaits un termiņš regulējams ADMIN, papildu izmēģinājumi lietotājam | gaida aprobāciju |
-| 10-12 | 10 | ADMIN savā adresē ar Cloudflare Access un divpakāpju apstiprinājumu; darbību žurnāls, sesijas | izstrādē |
+| 10-12 | 10 | ADMIN savā adresē ar Cloudflare Access un divpakāpju apstiprinājumu; darbību žurnāls, sesijas | gaida aprobāciju |
 | 10-13 | 10 | D1 ikdienas rezerves kopijas atsevišķi, atjaunošanas pārbaude un statuss ADMIN | plānots |
 | 10-14 | 10 | Demonstrācija bez konta ar izdomātiem datiem | plānots |
 | 10-15 | 10 | Beta testētāji testa vidē pieslēdzas ar Google, ne kopīgo frāzi | plānots |

@@ -133,6 +133,8 @@ const video = h('video', { class: 'conn-video', autoplay: true, playsinline: tru
 video.muted = true;
 
 const isGuest = () => !!code || document.documentElement.classList.contains('phone');
+// Kāds šo lapu atvēra ar nodarbības, tāfeles vai kameras kodu: tā ir pieejama arī bez konta.
+export const invited = () => code !== null || step !== 'idle' || hasParticipant() || hasBoard();
 const set = (next, problem = '') => { step = next; error = problem; changed(); };
 
 export function takeCode() {

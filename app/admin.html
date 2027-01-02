@@ -9,25 +9,35 @@
   <link rel="stylesheet" href="./css/app.css">
   <link rel="stylesheet" href="./css/shell.css">
   <link rel="stylesheet" href="./css/flow.css">
+  <link rel="stylesheet" href="./css/admin.css">
 </head>
 <!-- DRYRAY ADMIN savā adresē (cloudflare/admin.mjs). Programmas lapā šo failu neliek. -->
 <body class="admin-site">
-<header class="appbar">
-  <a class="brand" href="#/panelis">
+<header class="appbar a-bar-top">
+  <a class="brand" href="#/parskats">
     <img class="brand-full" src="./assets/dryray-logo.png" alt="DRYRAY" width="1600" height="344">
     <img class="brand-mark" src="./assets/dr-mark.png" alt="DRYRAY" width="900" height="717">
   </a>
-  <h1 class="appbar-title">ADMIN</h1>
+  <p class="a-product">ADMIN</p>
   <div class="appbar-end">
+    <small id="adminVersion"></small>
     <div class="lang appbar-lang" role="group" data-i18n-attr="aria-label:lang.label">
       <button type="button" data-lang-set="lv" lang="lv">LV</button>
       <button type="button" data-lang-set="en" lang="en">EN</button>
     </div>
-    <small id="adminWho"></small>
-    <a class="btn-link" href="/cdn-cgi/access/logout" data-i18n="adm.signOut"></a>
+    <details class="a-account">
+      <summary><span id="adminWho"></span></summary>
+      <div class="a-menu">
+        <a class="btn-link" href="#/sistema" data-i18n="adm.sessionsTitle"></a>
+        <button type="button" id="adminOut" data-i18n="adm.signOut"></button>
+      </div>
+    </details>
   </div>
 </header>
-<div class="page"><main id="adminMain"></main></div>
+<div class="a-shell">
+  <nav id="adminNav" class="a-nav" data-i18n-attr="aria-label:adm.nav"></nav>
+  <main id="adminMain"></main>
+</div>
 <div id="toasts" class="toasts" role="status" popover="manual"></div>
 <dialog id="confirmDlg" class="dialog" aria-labelledby="confirmTitle" aria-describedby="confirmText">
   <form method="dialog">
