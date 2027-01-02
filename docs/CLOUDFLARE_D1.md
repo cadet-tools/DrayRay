@@ -2,7 +2,7 @@
 
 Īpašnieka lēmumi L40 un L42 (01.01.2027.): licences, lietotāju reģistrs un produkta statistika ir Cloudflare D1 esošajā 5 USD plānā. Google tabulu un Supabase nelieto. Lietotāja treniņu un dalībnieku dati paliek viņa Google Drive. Telefona savienojuma starpnieks (Apps Script) nemainās.
 
-**Stāvoklis 02.01.2027.:** testa vidē 0.88.0 (migrācijas `0001`–`0003`): iekšējais lietotāja ID (migrācija `0003`), ieslēgta piekļuves kontrole testa būvē, konta ceļš sākuma ekrānā un DRYRAY ADMIN četrās sadaļās. Pārbaudīts tikai ar imitētu Google un imitētu serveri. Publiskajai videi servera nav.
+**Stāvoklis 02.01.2027.:** testa vidē 0.93.0 (migrācijas `0001`–`0007`): iekšējais lietotāja ID (migrācija `0003`), ieslēgta piekļuves kontrole testa būvē, konta ceļš sākuma ekrānā un DRYRAY ADMIN septiņās sadaļās savā adresē. Pārbaudīts tikai ar imitētu Google un imitētu serveri. Publiskajai videi servera nav.
 
 ## Uzbūve
 
