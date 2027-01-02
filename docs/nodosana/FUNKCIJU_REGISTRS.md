@@ -1,6 +1,6 @@
 # Funkcionalitātes un prasību reģistrs
 
-Ģenerēts ar [registri.py](registri.py) no CONTROL datiem (`progress/data.json`, 2027-01-02T15:50:00Z) un [CHANGELOG](../../CHANGELOG.md). Identifikatori ir tie paši, kas CONTROL panelī. Jāņa sākotnējie formulējumi un papildinājumu vēsture: [prasību reģistrs](../DRYRAY_PLANS.md#jāņa-prasību-reģistrs) un [uzdevumi](../uzdevumi/).
+Ģenerēts ar [registri.py](registri.py) no CONTROL datiem (`progress/data.json`, 2027-01-02T16:03:34Z) un [CHANGELOG](../../CHANGELOG.md). Identifikatori ir tie paši, kas CONTROL panelī. Jāņa sākotnējie formulējumi un papildinājumu vēsture: [prasību reģistrs](../DRYRAY_PLANS.md#jāņa-prasību-reģistrs) un [uzdevumi](../uzdevumi/).
 
 Kolonnas: U uzbūvēts, A automātiski pārbaudīts (imitācija), T testa vidē, Ap Jāņa praktiski apstiprināts, P publicēts.
 
@@ -27,7 +27,7 @@ Kolonnas: U uzbūvēts, A automātiski pārbaudīts (imitācija), T testa vidē,
 
 | ID | Prasība | Statuss | Versija | Zars | U | A | T | Ap | P | Defekti | Turpmāk / piezīme |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 02-01 | Jaunā saskarne, DRYRAY nosaukums, drošības animācijas (0.20.0–0.20.1) | publicēts | 0.20.0 | main | jā | jā | jā | – | jā | B-14 | – |
+| 02-01 | Jaunā saskarne, DRYRAY nosaukums, drošības animācijas (0.20.0–0.20.1) | publicēts | 0.20.0 | main | jā | jā | jā | – | jā | B-14, B-19, B-23 | – |
 | 02-02 | Kameras skats treniņā, izvēle «Kamera / Grafiskais», BOOT, telefona labojumi (0.21.1–0.21.3) | publicēts | 0.21.1 | main | jā | jā | jā | – | jā | – | – |
 | 02-03 | Jauna kājene, informācija par rīku, privātuma politika | publicēts | – | main | jā | jā | jā | – | jā | – | – |
 | 02-04 | Codex dizaina audits un sakārtošana (0.46.x) | publicēts | 0.46.0 | main | jā | jā | jā | – | jā | B-03 | – |
@@ -70,7 +70,7 @@ Kolonnas: U uzbūvēts, A automātiski pārbaudīts (imitācija), T testa vidē,
 | 03-01 | Telefons kā datora kamera, arī mobilajos datos; vairāki telefoni (0.27.0) | Jānis apstiprināja | 0.27.0 | main | jā | jā | jā | jā | jā | B-01, B-02 | – |
 | 03-02 | Dalībnieka telefons ar savu mērķi (0.28.0) | Jānis apstiprināja | 0.28.0 | main | jā | jā | jā | jā | jā | – | Apstiprināji 27.12.: «funkcija arī darbojas» |
 | 03-03 | QR skeneris un savienojumi ar īstām ierīcēm (0.47.0) | Jānis apstiprināja | 0.47.0 | main | jā | jā | jā | jā | jā | – | – |
-| 03-04 | Pieteikšanās anketa sūta datus vadītājam | Jānis apstiprināja | – | main | jā | jā | jā | jā | jā | – | Apstiprināta tikai anketa |
+| 03-04 | Pieteikšanās anketa sūta datus vadītājam | Jānis apstiprināja | – | main | jā | jā | jā | jā | jā | B-16, B-17 | Apstiprināta tikai anketa |
 | 03-05 | Nodarbības gaita: rinda, izloze, «Esmu pozīcijā», «UGUNI», paziņojumu zvaniņš, vēsture telefonā | publicēts | – | main | jā | jā | jā | – | jā | – | Publicēta; visa gaita ar īstām ierīcēm nav apstiprināta |
 | 03-06 | 34 aprobācijas punkti (25.12.) un 29 punkti (26.12.) | publicēts | – | main | jā | jā | jā | – | jā | – | Izlaboti un publicēti; atsevišķi katru neesi apstiprinājis |
 | 03-07 | Apmācība pirms pozīcijas un kļūdu analīze | Jānis apstiprināja | – | main | jā | jā | jā | jā | jā | – | Apstiprināji Codex apmācības sadaļu; kļūdu analīzi atsevišķi nē |
@@ -88,13 +88,13 @@ Kolonnas: U uzbūvēts, A automātiski pārbaudīts (imitācija), T testa vidē,
 | ID | Prasība | Statuss | Versija | Zars | U | A | T | Ap | P | Defekti | Turpmāk / piezīme |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 04-01 | Konta, datu un privātuma pamati (0.21.0) | publicēts | 0.21.0 | main | jā | jā | jā | – | jā | – | – |
-| 04-02 | Sēriju vēsture ierīcē, grafiki, analīze, grupas, CSV eksports, bez limita (0.22.0–0.24.1) | publicēts | 0.22.0 | main | jā | jā | jā | – | jā | – | – |
+| 04-02 | Sēriju vēsture ierīcē, grafiki, analīze, grupas, CSV eksports, bez limita (0.22.0–0.24.1) | publicēts | 0.22.0 | main | jā | jā | jā | – | jā | B-15, B-18 | – |
 | 04-03 | Google pieslēgšanās klients tavā kontā | gaida aprobāciju | – | r9jpnf | jā | jā | jā | – | – | – | Klientu tu izveidoji 01.01.; Client ID ielikts programmā (zars i44km8). Ar īstu Google kontu vēl nav pārbaudīts. Pirms publicēšanas Google konsolē „Publish app” · Standarts S04 |
 | 04-04 | Pieslēgšanās ar Google un sinhronizācija ar Drive | gaida aprobāciju | – | r9jpnf | jā | jā | jā | – | – | – | Uzbūvēts zarā i44km8, pārbaudīts tikai ar imitētu Google; nav testa vidē · Standarts S04 |
 | 04-05 | Progresa līkne, datu lejupielāde un dzēšana | gaida aprobāciju | 0.75.0 | r9jpnf | jā | jā | jā | – | – | – | Līkne ar rekordu un nedēļas pēc kārtas; datu lejupielāde un dzēšana jau bija. Testa vidē kopš 0.77.0 |
 | 04-06 | Vēsturi saglabāt Google kontā (arī dalībniekam) | izstrādē | – | – | – | – | – | – | – | – | Savi individuālie rezultāti sinhronizējas (zarā i44km8, imitācija). Dalībnieka „Saglabāt sev” ir 09-04 un vēl nav |
 | 04-07 | Cita veida kontu reģistrācija, ne tikai Google | atlikts | – | – | – | – | – | – | – | – | Nākamajās versijās (L28, 01.01.) |
-| 04-08 | Vadītāja nodarbību dati ar dalībnieku vārdiem sinhronizējas starp viņa ierīcēm caur Google Drive | gaida aprobāciju | – | r9jpnf | jā | jā | jā | – | – | – | Uzbūvēts zarā i44km8 bez atsevišķas paroles (jautājums tev), pārbaudīts ar imitētu Google; nav testa vidē |
+| 04-08 | Vadītāja nodarbību dati ar dalībnieku vārdiem sinhronizējas starp viņa ierīcēm caur Google Drive | gaida aprobāciju | – | r9jpnf | jā | jā | jā | – | – | B-20, B-21, B-22 | Uzbūvēts zarā i44km8 bez atsevišķas paroles (jautājums tev), pārbaudīts ar imitētu Google; nav testa vidē |
 
 ## 05. Vingrinājumi, dueļi, mērķi, projektors
 
