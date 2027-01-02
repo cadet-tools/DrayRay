@@ -25,9 +25,9 @@ Soļi, kuriem CONTROL reģistrā vēl nav tava „strādā”: **196 no 200**. P
 
 Pr. ir prioritāte: 1 bez šī nepublicē, 2 vajag pilnai 1.0 aprobācijai, 3 ērtības un iekšējie rīki. Atzīmi katram solim liek CONTROL vai testa vides panelī „Aprobācija”, kā līdz šim.
 
-#### A. Var pārbaudīt tagad (96)
+#### A. Var pārbaudīt tagad (119)
 
-Šo daļu kodu 0.92.0 un atvērtie defekti nemaina (salīdzināti faili `46ed6c0` un `38d605a`), tāpēc atkārtot nevajadzēs, ja vien pārbaudē neatrod kļūdu.
+Šo daļu kodu 0.92.0 nemaina (salīdzināti faili `46ed6c0` un `38d605a`), tāpēc atkārtot nevajadzēs, ja vien pārbaudē neatrod kļūdu.
 
 **A1. Dators un viena kamera, bez mērķa (39)**
 
@@ -101,18 +101,37 @@ Pr. ir prioritāte: 1 bez šī nepublicē, 2 vajag pilnai 1.0 aprobācijai, 3 ē
 | AP-42 | 3 | **Mērķi no cita loga var pārlikt uz savu: logi samainās, un atrastam mērķim redzams, kurā logā tas ir.** Savā logā izvēlies mērķi, kas ir citā logā. | Logi samainās; pie atrasta mērķa redzams, kurā logā tas ir. | dators ar kameru, izdrukāti mērķi |
 | AP-59 | 3 | **5–8 pozīcijas ar izdrukātiem mērķiem Nr. 5–8 un īstu kameru; paskaties, vai dators tiek līdzi.** Izvēlies 5–8 pozīcijas, izdrukā mērķus Nr. 5–8 un parādi īstai kamerai. | Visi mērķi tiek atrasti un dators tiek līdzi. | dators ar kameru, izdrukāti mērķi, mērķi Nr. 5–8 |
 
-**A3. Lāzers (8)**
+**A3. Lāzers (27)**
 
 | AP | Pr. | Darbība | Sagaidāmais rezultāts | Vajag |
 |---|---|---|---|---|
+| AP-05 | 1 | **Vienai personai vairāki mērķi.** Vienam dalībniekam izvēlies divus mērķus un šauj abos. | Trāpījumi pierakstās pie pareizā mērķa. | dators ar kameru, izdrukāti mērķi, lāzers |
 | AP-12 | 1 | **Vingrinājumi, dueļi un mērķu bibliotēka.** Atver „Vingrinājumi”, izmēģini vienu individuālo un vienu divatā, tad apskati mērķu bibliotēku. | Noteikumi saprotami, uzdevums sākas un beidzas ar rezultātu. | dators ar kameru, lāzers, mērķa lapa |
 | AP-142 (kopā ar AP-12) | 2 | **Pilns rezultāts pēc katra vingrinājuma.** Izpildi trīs dažādus vingrinājumus un dienas izaicinājumu; rezultātā spied „Atskaņot šāvienus” un „Analizēt”. | Katru reizi redzams grafiskais mērķis ar numurētiem trāpījumiem, atskaņošana, analīze un šāvienu tabula. | dators ar kameru, lāzers, mērķa lapa |
+| AP-24 | 1 | **Viena kamera strādā kā 0.61.1 (tveršana, punkti, tuvināšana).** Ar vienu kameru izšauj sēriju un izmēģini tuvināšanu. | Tveršana, punkti un tuvināšana darbojas kā iepriekš. | dators ar kameru, lāzers, mērķa lapa |
 | AP-93 | 1 | **Diviem dalībniekiem nekad nav viens mērķis un vieni rezultāti.** Maini kameras, mērķus un pozīcijas, tad izšauj katrā mērķī. | Neviens mērķis nav diviem dalībniekiem; šāvienu ieskaita tikai vienam. | dators ar kameru, izdrukāti mērķi, lāzers |
+| AP-101 | 1 | **Auto kalibrācija ar īstu aprīkojumu.** Palaid auto kalibrāciju pie ierastā un pie gaišāka apgaismojuma, tad izšauj piecus šāvienus. | Kalibrācija izdodas un visus piecus šāvienus uztver. | dators ar kameru, lāzers, mērķa lapa |
+| AP-116 | 1 | **Tveršana ap mērķi individuālajā treniņā.** Individuālajā treniņā ieslēdz tveršanu ap mērķi, pievieno izslēgtu laukumu un šauj. | Trāpījumi ap mērķi redzami; izslēgtajā laukumā tos neskaita. | dators ar kameru, lāzers, mērķa lapa |
 | AP-119 | 1 | **Trāpījuma neieskaitīšana un sērijas atskaņošana.** Pēc sērijas neieskaiti vienu trāpījumu un atskaņo sēriju. | Punktu summa mainās, un atskaņojums rāda šāvienus pēc kārtas. | dators ar kameru, lāzers, mērķa lapa |
+| AP-120 | 1 | **„Turpināt” pozīcijā un milimetri analīzē.** Pēc sērijas ļauj dalībniekam turpināt un atver analīzi. | Dalībnieks turpina bez rindas; analīzē attālumi ir milimetros. | dators ar kameru, lāzers, mērķa lapa |
+| AP-145 | 1 | **Vadības lapa ar īstu lāzeru.** 1) Iespīdini „SĀKT” ar īsu uzplaiksnījumu piecas reizes, starp reizēm gaidot 3 s. 2) Piecas reizes iededz lāzeru blakus lapai, uzved uz pogas un brīdi paturi. 3) Pamāj lapai priekšā ar roku bez lāzera. 4) Nospied „NOTĪRĪT”, kad sērija nenotiek. 5) „Grupēšanu” sāc vienreiz ar pogu, vienreiz no lapas. | Kopš 0.82.0 pogai vajag divus trāpījumus 3 s laikā; vienu var izvēlēties treniņa iestatījumos. 1. un 2. katrs spiediens nostrādā vienu reizi; 3. nekas netiek nospiests; 4. rezultāts notīrās; 5. abas reizes ir atskaite 3, 2, 1. Ja spiediens pazūd, komentārā raksti, vai lodziņā bija sarkana maska. | dators ar kameru, izdrukāti mērķi, lāzers |
+| AP-51 (kopā ar AP-145) | 2 | **Ar ieslēgtu „Tvert ap” šāviens pa vadības lapu dalībniekam neskaitās; laukā ap lapu redzams izgriezums.** Ar ieslēgtu „Tvert ap” šauj pa vadības lapu. | Dalībniekam šāvienu neskaita; laukā ap lapu redzams izgriezums. | dators ar kameru, izdrukāti mērķi, lāzers |
+| AP-54 (kopā ar AP-145) | 2 | **Atsevišķā lapa sāk, aptur un notīra tikai sava dalībnieka sēriju, universālā visiem.** Šauj pa viena dalībnieka lapu, tad pa universālo. | Atsevišķā lapa vada tikai savu sēriju, universālā visas. | dators ar kameru, izdrukāti mērķi, lāzers |
+| AP-154 (kopā ar AP-145) | 2 | **Vadības lapa: divi vai viens trāpījums un visi vingrinājumi.** 1) Trāpi „SĀKT” divas reizes 3 s laikā. 2) Desmit reizes pavelc roku lapai priekšā bez lāzera, arī tuvu kamerai. 3) Atver trīs dažādus vingrinājumus un sāc tos no lapas. 4) Aizvelc lapas lodziņu līdz loga augšējai malai. 5) Treniņa iestatījumos izvēlies 1 trāpījumu un atkārto 1. punktu ar vienu trāpījumu. | 1.: pēc pirmā trāpījuma „VĒL 1×”, pēc otrā poga nostrādā. 2.: nekas netiek nospiests. 3.: lapa darbojas visos. 4.: lodziņš tur paliek. 5.: nostrādā ar vienu trāpījumu. Ja 2. punktā poga nostrādā, raksti komentārā, cik reižu. | dators ar kameru, izdrukāti mērķi, lāzers |
+| AP-07 | 2 | **Katram sava lāzera krāsa.** Diviem dalībniekiem izvēlies atšķirīgas lāzera krāsas un šauj ar abiem. | Katram ieskaita tikai viņa krāsu. | dators ar kameru, lāzers, mērķa lapa |
+| AP-09 | 2 | **Kameras skata spoguļošana.** Tuvināšanas lodziņā ieslēdz „Spoguļattēls”. | Kameras skats apgriežas, trāpījumi paliek pareizās vietās. | dators ar kameru, lāzers, mērķa lapa |
+| AP-37 | 2 | **Paplašinātajā daļā trāpījumu skaita vienu reizi.** Kad lauks paplašināts, šauj aizsegtā mērķa pusē. | Trāpījumu ieskaita vienu reizi. | dators ar kameru, lāzers, izdrukāti mērķi |
+| AP-45 | 2 | **Aizsedz abus mērķus: pēc atskaites abi lauki ir pilni, trāpījumus neskaita.** Aizsedz abus mērķus un nogaidi atskaiti. | Abi lauki ir pilni un trāpījumus neskaita. | dators ar kameru, izdrukāti mērķi, lāzers |
+| AP-47 | 2 | **Parāda vienu mērķi: tas skaita uzreiz.** Atsedz vienu mērķi un uzreiz šauj tajā. | Trāpījumu ieskaita uzreiz. | dators ar kameru, izdrukāti mērķi, lāzers |
 | AP-65 | 2 | **Duelis starp diviem dalībniekiem pozīcijās.** Nodarbībā izvēlies dueli diviem dalībniekiem. | Duelis sākas abiem reizē un parāda uzvarētāju. | dators ar kameru, lāzers, mērķa lapa |
 | AP-66 | 2 | **Vingrinājums ar 3 mērķiem (katra logā jāizvēlas 3 mērķi).** Katrā logā izvēlies 3 mērķus un sāc vingrinājumu, kam tie vajadzīgi. | Visi trīs mērķi tiek izmantoti un uzskaitīti pareizi. | dators ar kameru, izdrukāti mērķi, lāzers, vismaz trīs mērķi |
+| AP-144 | 2 | **„Atmiņa” un „Ķīlnieks”: iekrāsotās vietas.** Izpildi „Atmiņu” uz lapas „Figūras un cipari”, tad „Ķīlnieku”. | „Atmiņā” iekrāsota lapa un trīs figūras, kas signāla brīdī pazūd, un jātrāpa tieši tajās; „Ķīlniekā” izcelts uzbrucējs. | dators ar kameru, izdrukāti mērķi, lāzers |
+| AP-153 | 2 | **Mērķa maiņa sērijas laikā.** Treniņa iestatījumos ieslēdz „Mērķa maiņa sērijas laikā”. „Precizitātē 5” trāpi divas reizes mērķī 1, pagriez kameru uz mērķi 2 un trāpi vēl. | Iepriekšējie trāpījumi paliek, jaunos skaita mērķim 2, un rezultātā ir tabula pa mērķiem. Pagriešana pati šāvienus nerada. Ar izslēgtu slēdzi mērķis nemainās. | dators ar kameru, izdrukāti mērķi, lāzers |
 | AP-164 | 2 | **Jauktais vingrinājums nodarbībā.** Studio saliec jaukto no divām daļām, spied „Atvērt sagatavošanā” nodarbībai ar diviem dalībniekiem. Izdrukā četras lapas ar dažādiem numuriem, noliec tās un izšauj. | Katram dalībniekam savas lapas ir vienā logā, punkti redzami pa daļām un kopā. Par nepareizu lapu programma brīdina. | dators ar kameru, izdrukāti mērķi, lāzers |
+| AP-176 | 2 | **Trases kļūdas un sods.** Tajā pašā trasē tīši iešauj citas stacijas mērķī un vienreiz nepareizā figūrā. | Rezultātā pie stacijas redzamas kļūdas, un par katru pieskaitīts sods (parasti 5 s). | dators ar kameru, izdrukāti mērķi, lāzers |
 | AP-177 | 2 | **Kamera pazūd trases vidū.** Trases laikā atvieno kameru vai telefonu tajā stacijā, kurā šauj. Atjauno to un spied „Turpināt”. | Trase apstājas un laiks stāv, līdz spied „Turpināt”. Ja pazūd citas stacijas kamera, trase turpinās. | dators ar kameru, izdrukāti mērķi, lāzers |
+| AP-180 | 2 | **Punkti pa zonām brīvajā treniņā.** Izvēlies brīvo treniņu, noliec silueta lapu ar zonām un izšauj dažādās zonās. | Par katru šāvienu ir tās zonas punkti, arī rezultātā. Gredzenu lapai brīvajā treniņā punktu nav, kā līdz šim. | dators ar kameru, izdrukāti mērķi, lāzers |
+| AP-181 | 2 | **Lapas ar numuriem 13–48.** Izdrukā Studio dažas lapas ar numuriem starp 13 un 48, loga iestatījumos izvēlies tās un izšauj ar īstu kameru. | Kamera atrod pareizo numuru, un trāpījumi ir pareizajā vietā. Ar īstu kameru tas vēl nav pārbaudīts. | dators ar kameru, izdrukāti mērķi, lāzers |
 
 **A4. Telefoni (15)**
 
@@ -134,23 +153,38 @@ Pr. ir prioritāte: 1 bez šī nepublicē, 2 vajag pilnai 1.0 aprobācijai, 3 ē
 | AP-106 | 3 | **Pamācības izskats.** Izej apmācību datorā un telefonā. | Attēli, paraksti un pogas nepārklājas un nav apgriezti. | dators ar kameru, telefons |
 | AP-133 | 3 | **Aprobācijas režīms.** Ieslēdz „Aprobācija”, pārvelc paneli uz otru monitoru un pārbaudi vienu soli. Aizver paneli, atver to vēlreiz, tad turpini telefonā. | Panelis uzreiz seko DRYRAY, DRYRAY ekrāns nemainās; rezultāts un vieta saglabājas abās ierīcēs. | dators ar kameru, telefons |
 
-**A5. Vairākas kameras (11)**
+**A5. Vairākas kameras (15)**
 
 | AP | Pr. | Darbība | Sagaidāmais rezultāts | Vajag |
 |---|---|---|---|---|
+| AP-11 | 2 | **Vairākas kameras vienai personai, līdz 12 mērķiem.** Pievieno otru kameru (USB vai telefonu) ar savu mērķi un šauj abos. | Šāvieni no abām krājas vienā sērijā. | dators ar kameru, otra kamera, izdrukāti mērķi, lāzers |
+| AP-18 | 2 | **Kamera aiz stūra: viena sērija uz abiem mērķiem, trāpījumi pie pareizā mērķa.** Otru kameru noliec citā vietā un izšauj vienu sēriju pa abiem mērķiem. | Sērija ir viena, trāpījumi ir pie pareizā mērķa. | dators ar kameru, otra kamera, izdrukāti mērķi, lāzers |
 | AP-19 | 2 | **Lielais laukums sadalās pa kamerām; „Uz lielo laukumu” un „Rādīt visas”.** Ar divām kamerām spied „Uz lielo laukumu” un „Rādīt visas”. | Vispirms viena kamera ir lielajā laukumā, tad atkal redzamas visas. | dators ar kameru, otra kamera |
 | AP-26 | 2 | **„+ Pievienot kameru” dalībnieka logā pievieno USB kameru ar savu mērķi.** Vadītāja nodarbībā dalībnieka logā spied „+ Pievienot kameru”. | USB kamera pievienojas ar savu mērķi. | dators ar kameru, otra kamera |
 | AP-17 (kopā ar AP-26) | 2 | **Otras kameras pievienošana ar „+ Pievienot kameru” un citu mērķi.** Logā spied „+ Pievienot kameru” un izvēlies citu mērķi. | Otrā kamera parādās ar izvēlēto mērķi. | dators ar kameru, otra kamera |
 | AP-22 (kopā ar AP-26) | 2 | **„Noņemt” un kameras maiņa nepalaiž liekas vai melnas rindas.** Noņem vienu kameru un nomaini otru. | Nepaliek liekas vai melnas rindas. | dators ar kameru, otra kamera |
 | AP-27 (kopā ar AP-26) | 2 | **To pašu var panelī „Mērķis un kamera” → „Vēl kameras”, arī nomainīt mērķi un noņemt.** Loga panelī „Mērķis un kamera” atver „Vēl kameras”, nomaini mērķi un kameru noņem. | Visas trīs darbības izdodas. | dators ar kameru, otra kamera |
+| AP-29 | 2 | **Šāvieni no visām dalībnieka kamerām krājas vienā sērijā, tabulā redz mērķi.** Izšauj sēriju pa visām dalībnieka kamerām un atver tabulu. | Sērija ir viena; tabulā redzams mērķis. | dators ar kameru, otra kamera, lāzers, mērķa lapa |
 | AP-30 | 2 | **Pieskaroties mazajam attēlam, to parāda visā logā; vēlreiz atpakaļ.** Pieskaries mazajam kameras attēlam, tad vēlreiz. | Tas aizpilda logu un pēc tam atgriežas. | dators ar kameru, otra kamera |
 | AP-31 | 2 | **„Sākt visiem” ar vairākiem dalībniekiem, kamēr vienam ir vairākas kameras.** Ar diviem dalībniekiem, no kuriem vienam ir divas kameras, spied „Sākt visiem”. | Sērija sākas visiem reizē. | dators ar kameru, otra kamera |
+| AP-60 | 2 | **Vienā treniņā divas dažāda veida kameras.** Pievieno parasto un IR kameru un katrai izvēlies tipu. | Katra kamera darbojas ar savu veidu. | dators ar kameru, otra kamera, IR kamera un IR lāzers |
 | AP-61 | 2 | **Papildu kamera ar diviem mērķiem.** Papildu kamerai izvēlies divus mērķus. | Abi mērķi tiek atrasti un uzskaitīti. | dators ar kameru, otra kamera, izdrukāti mērķi |
 | AP-83 | 2 | **Cik logu var salikt ar savām kamerām un telefoniem (robeža 12).** Pievieno visas pieejamās kameras un telefonus. | Programma paliek lietojama; pieraksti, cik izdevās. | dators ar kameru, otra kamera, telefons |
 | AP-20 | 3 | **Rokturi starp logiem datorā; dubultklikšķis atjauno vienādus.** Datorā velc rokturi starp logiem, tad veic dubultklikšķi. | Izmērs mainās; dubultklikšķis atjauno vienādus. | dators ar kameru, otra kamera |
 | AP-32 | 3 | **Pēc lapas pārlādes papildu kameras pievienojas pašas.** Pārlādē lapu un atgriezies treniņā. | Papildu kameras pievienojas pašas. | dators ar kameru, otra kamera |
 
-#### B. Pēc 0.92.0 ielikšanas: tā maina sākuma ekrānu, kontu, dalībniekus, vēsturi un datu glabāšanu (57)
+#### B. Vai teorētiski atrastās uztveršanas problēmas vispār pastāv: var pārbaudīt tagad; neko nelabo bez īpašnieka „jā” (6)
+
+| AP | Pr. | Darbība | Sagaidāmais rezultāts | Vajag |
+|---|---|---|---|---|
+| AP-98 | 2 | **Nekustīgs gaišs laukums nebloķē trāpījumus.** Atstāj kameras skatā nekustīgu gaišu laukumu un šauj mērķī. | Trāpījumus uztver. | dators ar kameru, lāzers, mērķa lapa |
+| AP-99 | 2 | **IR profils ieskaita punktus bez manuālas ekspozīcijas.** Izvēlies IR kameru, manuālo ekspozīciju neiestati un šauj ar IR lāzeri. | Punktus ieskaita. | dators ar kameru, IR kamera un IR lāzers |
+| AP-100 | 2 | **Punkta vieta sakrīt ar trāpījumu.** Šauj mērķa centrā un pie četrām malām. | Punkts ekrānā ir tur, kur trāpīts. | dators ar kameru, lāzers, mērķa lapa |
+| AP-102 | 2 | **Lielu gaišu laukumu neieskaita kā trāpījumu.** Uzspīdini mērķim lielu gaismas laukumu. | Trāpījumu neieskaita. | dators ar kameru, lāzers, mērķa lapa |
+| AP-103 | 2 | **Krāsu filtrs ietekmē uztveršanu.** Izvēlies lāzera krāsu un šauj ar citas krāsas lāzeri, tad ar izvēlēto. | Ieskaita tikai izvēlēto krāsu. | dators ar kameru, lāzers, mērķa lapa |
+| AP-104 | 2 | **Lāzers pauzes laikā nekļūst par fona troksni.** Pauzē turi lāzeru uz mērķa, turpini sēriju un šauj tajā pašā vietā. | Trāpījumu uztver. | dators ar kameru, lāzers, mērķa lapa |
+
+#### C. Pēc 0.92.0 ielikšanas: tā maina sākuma ekrānu, kontu, dalībniekus, vēsturi un datu glabāšanu (57)
 
 | AP | Pr. | Darbība | Sagaidāmais rezultāts | Vajag |
 |---|---|---|---|---|
@@ -211,40 +245,6 @@ Pr. ir prioritāte: 1 bez šī nepublicē, 2 vajag pilnai 1.0 aprobācijai, 3 ē
 | AP-163 | 2 | **Iestatījumu profils.** Studio, „Iestatījumi”: saglabā pašreizējos iestatījumus ar nosaukumu, nomaini dažus slēdžus un spied „Ielikt”. | Iestatījumi atgriežas tādi, kādi bija saglabāti; kalibrācija un mērķu vietas nemainās. | dators ar kameru |
 | AP-178 | 2 | **Trase vadītāja nodarbībā.** Atver trasi sagatavošanā nodarbībai ar diviem dalībniekiem, katram noliec savas lapas un izšauj. | Katra dalībnieka stacijas ir viņa logā. Vietas sakārtotas pēc laika ar sodu, un rezultāts ir vēsturē ar vārdu. | dators ar kameru, izdrukāti mērķi, lāzers |
 | AP-139 | 3 | **Dienas izaicinājums.** Sākumā atver „Dienas izaicinājums”, izšauj sēriju un tad vēl vienu. | Ieskaitīta ir pirmā pilnā sērija; otrā ir treniņš, un dienas rezultāts nemainās. | dators ar kameru, lāzers, mērķa lapa |
-
-#### C. Pēc uztveršanas defektu labošanas (11-03 līdz 11-08, K19): pārbauda, vai trāpījumu uztver un vai vieta ir pareiza (29)
-
-| AP | Pr. | Darbība | Sagaidāmais rezultāts | Vajag |
-|---|---|---|---|---|
-| AP-05 | 1 | **Vienai personai vairāki mērķi.** Vienam dalībniekam izvēlies divus mērķus un šauj abos. | Trāpījumi pierakstās pie pareizā mērķa. | dators ar kameru, izdrukāti mērķi, lāzers |
-| AP-24 | 1 | **Viena kamera strādā kā 0.61.1 (tveršana, punkti, tuvināšana).** Ar vienu kameru izšauj sēriju un izmēģini tuvināšanu. | Tveršana, punkti un tuvināšana darbojas kā iepriekš. | dators ar kameru, lāzers, mērķa lapa |
-| AP-101 | 1 | **Auto kalibrācija ar īstu aprīkojumu.** Palaid auto kalibrāciju pie ierastā un pie gaišāka apgaismojuma, tad izšauj piecus šāvienus. | Kalibrācija izdodas un visus piecus šāvienus uztver. | dators ar kameru, lāzers, mērķa lapa |
-| AP-116 | 1 | **Tveršana ap mērķi individuālajā treniņā.** Individuālajā treniņā ieslēdz tveršanu ap mērķi, pievieno izslēgtu laukumu un šauj. | Trāpījumi ap mērķi redzami; izslēgtajā laukumā tos neskaita. | dators ar kameru, lāzers, mērķa lapa |
-| AP-120 | 1 | **„Turpināt” pozīcijā un milimetri analīzē.** Pēc sērijas ļauj dalībniekam turpināt un atver analīzi. | Dalībnieks turpina bez rindas; analīzē attālumi ir milimetros. | dators ar kameru, lāzers, mērķa lapa |
-| AP-145 | 1 | **Vadības lapa ar īstu lāzeru.** 1) Iespīdini „SĀKT” ar īsu uzplaiksnījumu piecas reizes, starp reizēm gaidot 3 s. 2) Piecas reizes iededz lāzeru blakus lapai, uzved uz pogas un brīdi paturi. 3) Pamāj lapai priekšā ar roku bez lāzera. 4) Nospied „NOTĪRĪT”, kad sērija nenotiek. 5) „Grupēšanu” sāc vienreiz ar pogu, vienreiz no lapas. | Kopš 0.82.0 pogai vajag divus trāpījumus 3 s laikā; vienu var izvēlēties treniņa iestatījumos. 1. un 2. katrs spiediens nostrādā vienu reizi; 3. nekas netiek nospiests; 4. rezultāts notīrās; 5. abas reizes ir atskaite 3, 2, 1. Ja spiediens pazūd, komentārā raksti, vai lodziņā bija sarkana maska. | dators ar kameru, izdrukāti mērķi, lāzers |
-| AP-51 (kopā ar AP-145) | 2 | **Ar ieslēgtu „Tvert ap” šāviens pa vadības lapu dalībniekam neskaitās; laukā ap lapu redzams izgriezums.** Ar ieslēgtu „Tvert ap” šauj pa vadības lapu. | Dalībniekam šāvienu neskaita; laukā ap lapu redzams izgriezums. | dators ar kameru, izdrukāti mērķi, lāzers |
-| AP-54 (kopā ar AP-145) | 2 | **Atsevišķā lapa sāk, aptur un notīra tikai sava dalībnieka sēriju, universālā visiem.** Šauj pa viena dalībnieka lapu, tad pa universālo. | Atsevišķā lapa vada tikai savu sēriju, universālā visas. | dators ar kameru, izdrukāti mērķi, lāzers |
-| AP-154 (kopā ar AP-145) | 2 | **Vadības lapa: divi vai viens trāpījums un visi vingrinājumi.** 1) Trāpi „SĀKT” divas reizes 3 s laikā. 2) Desmit reizes pavelc roku lapai priekšā bez lāzera, arī tuvu kamerai. 3) Atver trīs dažādus vingrinājumus un sāc tos no lapas. 4) Aizvelc lapas lodziņu līdz loga augšējai malai. 5) Treniņa iestatījumos izvēlies 1 trāpījumu un atkārto 1. punktu ar vienu trāpījumu. | 1.: pēc pirmā trāpījuma „VĒL 1×”, pēc otrā poga nostrādā. 2.: nekas netiek nospiests. 3.: lapa darbojas visos. 4.: lodziņš tur paliek. 5.: nostrādā ar vienu trāpījumu. Ja 2. punktā poga nostrādā, raksti komentārā, cik reižu. | dators ar kameru, izdrukāti mērķi, lāzers |
-| AP-07 | 2 | **Katram sava lāzera krāsa.** Diviem dalībniekiem izvēlies atšķirīgas lāzera krāsas un šauj ar abiem. | Katram ieskaita tikai viņa krāsu. | dators ar kameru, lāzers, mērķa lapa |
-| AP-09 | 2 | **Kameras skata spoguļošana.** Tuvināšanas lodziņā ieslēdz „Spoguļattēls”. | Kameras skats apgriežas, trāpījumi paliek pareizās vietās. | dators ar kameru, lāzers, mērķa lapa |
-| AP-11 | 2 | **Vairākas kameras vienai personai, līdz 12 mērķiem.** Pievieno otru kameru (USB vai telefonu) ar savu mērķi un šauj abos. | Šāvieni no abām krājas vienā sērijā. | dators ar kameru, otra kamera, izdrukāti mērķi, lāzers |
-| AP-18 | 2 | **Kamera aiz stūra: viena sērija uz abiem mērķiem, trāpījumi pie pareizā mērķa.** Otru kameru noliec citā vietā un izšauj vienu sēriju pa abiem mērķiem. | Sērija ir viena, trāpījumi ir pie pareizā mērķa. | dators ar kameru, otra kamera, izdrukāti mērķi, lāzers |
-| AP-29 | 2 | **Šāvieni no visām dalībnieka kamerām krājas vienā sērijā, tabulā redz mērķi.** Izšauj sēriju pa visām dalībnieka kamerām un atver tabulu. | Sērija ir viena; tabulā redzams mērķis. | dators ar kameru, otra kamera, lāzers, mērķa lapa |
-| AP-37 | 2 | **Paplašinātajā daļā trāpījumu skaita vienu reizi.** Kad lauks paplašināts, šauj aizsegtā mērķa pusē. | Trāpījumu ieskaita vienu reizi. | dators ar kameru, lāzers, izdrukāti mērķi |
-| AP-45 | 2 | **Aizsedz abus mērķus: pēc atskaites abi lauki ir pilni, trāpījumus neskaita.** Aizsedz abus mērķus un nogaidi atskaiti. | Abi lauki ir pilni un trāpījumus neskaita. | dators ar kameru, izdrukāti mērķi, lāzers |
-| AP-47 | 2 | **Parāda vienu mērķi: tas skaita uzreiz.** Atsedz vienu mērķi un uzreiz šauj tajā. | Trāpījumu ieskaita uzreiz. | dators ar kameru, izdrukāti mērķi, lāzers |
-| AP-60 | 2 | **Vienā treniņā divas dažāda veida kameras.** Pievieno parasto un IR kameru un katrai izvēlies tipu. | Katra kamera darbojas ar savu veidu. | dators ar kameru, otra kamera, IR kamera un IR lāzers |
-| AP-98 | 2 | **Nekustīgs gaišs laukums nebloķē trāpījumus.** Atstāj kameras skatā nekustīgu gaišu laukumu un šauj mērķī. | Trāpījumus uztver. | dators ar kameru, lāzers, mērķa lapa |
-| AP-99 | 2 | **IR profils ieskaita punktus bez manuālas ekspozīcijas.** Izvēlies IR kameru, manuālo ekspozīciju neiestati un šauj ar IR lāzeri. | Punktus ieskaita. | dators ar kameru, IR kamera un IR lāzers |
-| AP-100 | 2 | **Punkta vieta sakrīt ar trāpījumu.** Šauj mērķa centrā un pie četrām malām. | Punkts ekrānā ir tur, kur trāpīts. | dators ar kameru, lāzers, mērķa lapa |
-| AP-102 | 2 | **Lielu gaišu laukumu neieskaita kā trāpījumu.** Uzspīdini mērķim lielu gaismas laukumu. | Trāpījumu neieskaita. | dators ar kameru, lāzers, mērķa lapa |
-| AP-103 | 2 | **Krāsu filtrs ietekmē uztveršanu.** Izvēlies lāzera krāsu un šauj ar citas krāsas lāzeri, tad ar izvēlēto. | Ieskaita tikai izvēlēto krāsu. | dators ar kameru, lāzers, mērķa lapa |
-| AP-104 | 2 | **Lāzers pauzes laikā nekļūst par fona troksni.** Pauzē turi lāzeru uz mērķa, turpini sēriju un šauj tajā pašā vietā. | Trāpījumu uztver. | dators ar kameru, lāzers, mērķa lapa |
-| AP-144 | 2 | **„Atmiņa” un „Ķīlnieks”: iekrāsotās vietas.** Izpildi „Atmiņu” uz lapas „Figūras un cipari”, tad „Ķīlnieku”. | „Atmiņā” iekrāsota lapa un trīs figūras, kas signāla brīdī pazūd, un jātrāpa tieši tajās; „Ķīlniekā” izcelts uzbrucējs. | dators ar kameru, izdrukāti mērķi, lāzers |
-| AP-153 | 2 | **Mērķa maiņa sērijas laikā.** Treniņa iestatījumos ieslēdz „Mērķa maiņa sērijas laikā”. „Precizitātē 5” trāpi divas reizes mērķī 1, pagriez kameru uz mērķi 2 un trāpi vēl. | Iepriekšējie trāpījumi paliek, jaunos skaita mērķim 2, un rezultātā ir tabula pa mērķiem. Pagriešana pati šāvienus nerada. Ar izslēgtu slēdzi mērķis nemainās. | dators ar kameru, izdrukāti mērķi, lāzers |
-| AP-176 | 2 | **Trases kļūdas un sods.** Tajā pašā trasē tīši iešauj citas stacijas mērķī un vienreiz nepareizā figūrā. | Rezultātā pie stacijas redzamas kļūdas, un par katru pieskaitīts sods (parasti 5 s). | dators ar kameru, izdrukāti mērķi, lāzers |
-| AP-180 | 2 | **Punkti pa zonām brīvajā treniņā.** Izvēlies brīvo treniņu, noliec silueta lapu ar zonām un izšauj dažādās zonās. | Par katru šāvienu ir tās zonas punkti, arī rezultātā. Gredzenu lapai brīvajā treniņā punktu nav, kā līdz šim. | dators ar kameru, izdrukāti mērķi, lāzers |
-| AP-181 | 2 | **Lapas ar numuriem 13–48.** Izdrukā Studio dažas lapas ar numuriem starp 13 un 48, loga iestatījumos izvēlies tās un izšauj ar īstu kameru. | Kamera atrod pareizo numuru, un trāpījumi ir pareizajā vietā. Ar īstu kameru tas vēl nav pārbaudīts. | dators ar kameru, izdrukāti mērķi, lāzers |
 
 #### D. Pēc ADMIN pabeigšanas (10-12): jaunais dizains, sesijas un žurnāls (7)
 

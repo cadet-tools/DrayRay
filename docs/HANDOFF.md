@@ -80,9 +80,9 @@ Zars `claude/project-thread-huyjps`, tikai dokumenti; programmas kods, citi zari
 
 **Integrācija (02.01. 18:55):** Jāņa konts sešus kvalitātes labojumus (B-15 līdz B-20) jau ir ielicis `r9jpnf` kopā ar 0.92.0 un pats novērsis B-21 līdz B-23 (`38d605a`). GitHub pilnais komplekts uz šī commit notiek; izvietošana tikai, ja tas izturēts. `huyjps` ir ieliets `r9jpnf` `38d605a`, tāpēc šos dokumentus var atgriezt bez konfliktiem. Kamēr 0.92.0 izvieto, `r9jpnf` no Outland neko neraksta.
 
-**Aprobācija (02.01.):** [secība](nodosana/APROBACIJAS_PLANS.md#aprobācijas-secība): 96 soļi pārbaudāmi tagad, pārējie pēc 0.92.0 vai citiem darbiem; katram darbība, rezultāts un aprīkojums. Ja īpašnieks saglabā atzīmi panelī „Aprobācija” un sesija nav pabeigta, izvietošana 30 minūtes apstājas.
+**Aprobācija (02.01.):** [secība](nodosana/APROBACIJAS_PLANS.md#aprobācijas-secība): grupa A pārbaudāma tagad, pārējie pēc 0.92.0 vai citiem darbiem; katram darbība, rezultāts un aprīkojums. Ja īpašnieks saglabā atzīmi panelī „Aprobācija” un sesija nav pabeigta, izvietošana 30 minūtes apstājas.
 
-**Darbu sadalījums:** [priekšlikums pēc 0.92.0](nodosana/PARALELA_IZSTRADE.md#sadalījums-pēc-0920-priekšlikums-02012027). Gaida īpašnieka „jā” uztveršanai un Jāņa konta piekrišanu 09-02 un 02-05 nodošanai.
+**Darbu sadalījums:** [priekšlikums pēc 0.92.0](nodosana/PARALELA_IZSTRADE.md#sadalījums-pēc-0920-priekšlikums-02012027). Uztveršanu nelabo neviens konts bez īpašnieka atsevišķa „jā” (L56): septiņi ieraksti (11-03 līdz 11-08, K19) praktiski nav apstiprināti. Gaida Jāņa konta piekrišanu 09-02 un 02-05 nodošanai.
 
 **Jāņa kontam:** jauni defekti B-24 un B-25. L43 un L54 dokumentos un CONTROL nozīmē dažādus lēmumus (L43: beta statuss / zonu punkti un kodi; L54: vides žetoni / kvalitātes labojumi). Liekot 0.92.0, CONTROL vajag versijas aprobācijas ierakstu un soļus B-15 līdz B-23; AP-203 noveco.
 

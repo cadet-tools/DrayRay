@@ -141,7 +141,7 @@ if d.get('closing'):
     out += ['### Darbu secība', '', 'Soli pabeidz, kad izpildīts tā nosacījums; neatkarīgus darbus drīkst sākt agrāk. Publicēšanas datumu nosaka pēc 3. soļa, kad zināms aprobācijas temps; datuma dēļ apjomu nesamazina (L55).', '',
             '| Solis | Darbi | Pabeigts, kad | Īpašnieks tajā laikā |', '|---|---|---|---|']
     out += ['| %d. %s | %s | %s | %s |' % (c['n'], c['name'], ', '.join(i for a, i, _, _ in rows if a.get('seq') == c['n']), cell(c['gate']), cell(c['owner'])) for c in d['closing']]
-    out += ['', 'Uztveršanu labo pirms lāzera aprobācijas, lai lāzera soļi nebūtu jāpārbauda divreiz.', '']
+    out += ['', 'Uztveršanu nemaina bez īpašnieka atsevišķa „jā” (L56).', '']
 for k, title in PR.items():
     l = [x for x in rows if x[0]['p'] == k]
     out += ['### %s (%d)' % (title, len(l)), '', '| ID | Darbs | Atbildīgais | Statuss | Apjoms | Atkarības un piezīmes |', '|---|---|---|---|---|---|']
@@ -240,7 +240,7 @@ KITS = [('Dators un viena kamera, bez mērķa', lambda n: not n), ('Izdrukāti m
         ('Telefoni', lambda n: 'T' in n and 'K' not in n), ('Vairākas kameras', lambda n: 'K' in n), ('IR', lambda n: 'I' in n and 'K' not in n)]
 ready = [x for x in todo if not pl(x).get('wait')]
 short += ['### Aprobācijas secība', '', 'Pr. ir prioritāte: 1 bez šī nepublicē, 2 vajag pilnai 1.0 aprobācijai, 3 ērtības un iekšējie rīki. Atzīmi katram solim liek CONTROL vai testa vides panelī „Aprobācija”, kā līdz šim.', '',
-          '#### A. Var pārbaudīt tagad (%d)' % len(ready), '', 'Šo daļu kodu 0.92.0 un atvērtie defekti nemaina (salīdzināti faili `46ed6c0` un `38d605a`), tāpēc atkārtot nevajadzēs, ja vien pārbaudē neatrod kļūdu.', '']
+          '#### A. Var pārbaudīt tagad (%d)' % len(ready), '', 'Šo daļu kodu 0.92.0 nemaina (salīdzināti faili `46ed6c0` un `38d605a`), tāpēc atkārtot nevajadzēs, ja vien pārbaudē neatrod kļūdu.', '']
 for k, (name, f) in enumerate(KITS, 1):
     l = [x for x in ready if f(set(x.get('need') or []))]
     if l:
