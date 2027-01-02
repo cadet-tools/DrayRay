@@ -1,11 +1,11 @@
 {
- "updated": "2027-01-02T01:24:23Z",
+ "updated": "2027-01-02T03:26:22Z",
  "versions": {
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
   "publicUrl": "https://dryray.cadet-latvia.workers.dev",
-  "test": "0.84.0",
-  "testNote": "Google sinhronizācija, dalībnieku datu parole, atvēršana bez interneta, Studio no 0.83.0; gaida tavu pārbaudi",
+  "test": "0.85.0",
+  "testNote": "licenču serveris (Cloudflare D1), DRYRAY ADMIN, beta testētāju licences; vajag tavus divus Cloudflare Secret; gaida tavu pārbaudi",
   "testUrl": "https://dryray-tests.cadet-latvia.workers.dev",
   "deploying": []
  },
@@ -16,7 +16,8 @@
  "ask": [
   "Aprobē testa versiju 0.82.0 testa vidē ar slēdzi „Aprobācija”: 152 pārbaudes soļi. Jaunie ir AP-150 līdz AP-159; atkārto AP-143, AP-145 līdz AP-149",
   "Fiziskie testi: notiek; vēl jāpārbauda ar global shutter kameru un IR lāzeru (arī projektors).",
-  "Kad vari, izveido Google OAuth klientu (04-03); bez tā pieteikšanos un Drive nevar pārbaudīt pa īstam."
+  "Kad vari, izveido Google OAuth klientu (04-03); bez tā pieteikšanos un Drive nevar pārbaudīt pa īstam.",
+  "Licences (0.85.0): Cloudflare → dryray-api-test pievieno Secret OWNER_EMAIL un LICENCE_PRIVATE_KEY un atsūti publisko atslēgu."
  ],
  "next": [
   "Tava praktiskā aprobācija vienotajā testa versijā",
@@ -2835,17 +2836,25 @@
    "goal": "2 bezmaksas izmēģinājumi, tad licence; licences izsniedz manuāli īpašnieka panelī.",
    "items": [
     {
-     "s": "todo",
+     "s": "test",
      "t": "Licenču serveris: divi izmēģinājumi kontam, licenču kodi, pārbaude serverī; izmēģinājumu dati saglabājas",
      "d": "12-23",
      "id": "10-01",
-     "st": "planned",
-     "facts": {},
+     "st": "approval",
+     "facts": {
+      "built": true,
+      "auto": true,
+      "test": true
+     },
      "agent": "Claude (Jāņa konts)",
      "history": [
       [
        "2026-12-28T14:40:44Z",
        "planned"
+      ],
+      [
+       "2027-01-02T03:26:22Z",
+       "approval"
       ]
      ],
      "n": "Agrāk trīs izmēģinājumi un organizāciju vietas; tagad divi (L30). Organizāciju vietas ir atsevišķi: 10-06",
@@ -2871,8 +2880,12 @@
      "id": "10-03",
      "t": "Īpašnieka panelis: licenču kodi, atlaides un bezmaksas licences; licences izsniedz manuāli",
      "d": "2027-01-01",
-     "st": "planned",
-     "facts": {},
+     "st": "approval",
+     "facts": {
+      "built": true,
+      "auto": true,
+      "test": true
+     },
      "na": [],
      "agent": "Claude (Jāņa konts)",
      "n": "L31, 01.01.; pēc 10-01. Termiņš, pagarināšana, atsaukšana un maksājuma atzīme pēc 01.01. uzdevuma",
@@ -2880,9 +2893,13 @@
       [
        "2027-01-01T19:00:31Z",
        "planned"
+      ],
+      [
+       "2027-01-02T03:26:22Z",
+       "approval"
       ]
      ],
-     "s": "todo"
+     "s": "test"
     },
     {
      "id": "10-04",
@@ -4242,6 +4259,10 @@
  "log": [
   [
    "2027-01-02",
+   "0.85.0 testa vidē: licences (D1), DRYRAY ADMIN, beta testētāji. Beta anketas uzbūvētas zarā, nav testa vidē."
+  ],
+  [
+   "2027-01-02",
    "Atļauta nākamā testa versija 0.86.0 (trases un Studio jauninājumi); liek pēc Jāņa konta 0.85.0"
   ],
   [
@@ -4590,8 +4611,7 @@
   "Vai pamatkursa astoņu nodarbību teksti der?"
  ],
  "queue": [
-  "0.86.0 Trases ar stacijām un Studio jauninājumi: gaida pārbaudes",
-  "0.85.0 Licences (Cloudflare D1), DRYRAY ADMIN, beta testētāji: gaida pārbaudes"
+  "0.86.0 Trases ar stacijām un Studio jauninājumi: gaida pārbaudes"
  ],
  "deploy": [
   {
@@ -4857,12 +4877,13 @@
    "agent": "Claude (Jāņa konts)",
    "branch": "claude/project-thread-i44km8",
    "pr": "https://github.com/cadet-tools/DrayRay/pull/34",
-   "checks": "Lokāli 190 no 191 grupām; viena mērķa meklēšanas grupa slodzē neizturēta, atsevišķi 3 reizes izturēta (imitācija); GitHub palaiž pilno komplektu",
+   "checks": "GitHub pilnais komplekts izturēts (2. mēģinājumā, viena uztveršanas pārbaude pirmoreiz kļūdījās); testa vides un testa API dzīvā pārbaude izturēta, būve 65b0b5a (imitācija, ne īsts Google)",
    "order": 9,
    "depends": "0.84.0",
    "why": "Tavs vārds 02.01.: kartītē „Jā, liec” par J4 testa vidē",
-   "state": "checks",
-   "changed": "2027-01-02T01:24:00Z"
+   "state": "ready",
+   "changed": "2027-01-02T03:26:22Z",
+   "done": true
   }
  ],
  "work": [
@@ -4959,11 +4980,11 @@
    "agent": "Claude (Jāņa konts)",
    "branch": "claude/project-thread-i44km8",
    "pr": "",
-   "ver": "–",
+   "ver": "0.85.0",
    "started": "",
-   "last": "2027-01-02T00:33:39Z",
+   "last": "2027-01-02T03:26:22Z",
    "status": "doing",
-   "blockers": "Uzbūvēts zarā (D1, ADMIN, beta testētāji L43), nav izvietots; gaida 0.84.0, tad 0.85.0 (apstiprināts). Pēc tam īpašnieka secrets OWNER_EMAIL un LICENCE_PRIVATE_KEY",
+   "blockers": "0.85.0 testa vidē; vajag īpašnieka Secret OWNER_EMAIL un LICENCE_PRIVATE_KEY un publisko atslēgu. Beta anketas uzbūvētas zarā i44km8 (imitēti), testa vidē vajag īpašnieka „jā”",
    "resume": "https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-i44km8/docs/BETA_PROGRAMMA.md",
    "items": [
     "10-01",
@@ -5961,6 +5982,57 @@
   }
  ],
  "approvals": [
+  {
+   "id": "A21",
+   "ver": "0.85.0",
+   "deployed": "2027-01-02T03:26:22Z",
+   "items": [
+    "10-01",
+    "10-03"
+   ],
+   "fixes": "Licenču serveris testa videi, DRYRAY ADMIN, aktivizācijas kodi, beta testētāju statuss un licence, lietojuma skaitītāji",
+   "retests": "",
+   "how": "Vispirms Cloudflare → Workers & Pages → dryray-api-test → Settings → Variables and Secrets: pievieno Secret OWNER_EMAIL un LICENCE_PRIVATE_KEY (atslēgu izveido ar server/atslega.html). Pārbaudīts tikai imitēti.",
+   "decision": "",
+   "bugs": [],
+   "links": [
+    [
+     "Testa vide",
+     "https://dryray-tests.cadet-latvia.workers.dev"
+    ],
+    [
+     "Instrukcija",
+     "https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-r9jpnf/docs/CLOUDFLARE_D1.md"
+    ]
+   ],
+   "checks": [
+    {
+     "id": "AP-170",
+     "t": "Mana licence",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-171",
+     "t": "DRYRAY ADMIN un jauns kods",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-172",
+     "t": "Koda aktivizēšana ar citu kontu",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-173",
+     "t": "Beta licence, atsaukšana un filtrs",
+     "result": "none",
+     "note": ""
+    }
+   ],
+   "table": ""
+  },
   {
    "id": "A20",
    "ver": "0.84.0",
@@ -10696,7 +10768,8 @@
   "2027-01-02T00:38:31Z#c46b34",
   "2027-01-02T01:24:23Z#3da0b2",
   "2027-01-02T01:24:23Z#f4532a",
-  "2027-01-02T01:24:23Z#10cf2c"
+  "2027-01-02T01:24:23Z#10cf2c",
+  "2027-01-02T03:26:22Z#5ccecc"
  ],
  "notes": [
   {
@@ -16914,6 +16987,70 @@
    "todoEn": "On the account page open Access status and the terms.",
    "expect": "Visur rakstīts par diviem izmēģinājumiem.",
    "expectEn": "Two trials are mentioned everywhere."
+  },
+  {
+   "id": "AP-170",
+   "m": "pamats",
+   "at": [
+    "konts"
+   ],
+   "req": [
+    "10-01"
+   ],
+   "t": "Mana licence",
+   "en": "My licence",
+   "todo": "Pēc Cloudflare Secret pievienošanas pieslēdzies ar Google un atver „Mana licence”.",
+   "todoEn": "After adding the Cloudflare secrets sign in with Google and open My licence.",
+   "expect": "Redzams licences stāvoklis vai atlikušie divi izmēģinājumi, bez kļūdas.",
+   "expectEn": "The licence state or the two remaining trials are shown, with no error."
+  },
+  {
+   "id": "AP-171",
+   "m": "pamats",
+   "at": [
+    "konts"
+   ],
+   "req": [
+    "10-03"
+   ],
+   "t": "DRYRAY ADMIN un jauns kods",
+   "en": "DRYRAY ADMIN and a new code",
+   "todo": "Ar īpašnieka kontu atver „Mana licence” → DRYRAY ADMIN un izsniedz kodu.",
+   "todoEn": "With the owner account open My licence → DRYRAY ADMIN and issue a code.",
+   "expect": "Kods parādās vienreiz; sarakstā tikai tā beigas.",
+   "expectEn": "The code is shown once; the list shows only its ending."
+  },
+  {
+   "id": "AP-172",
+   "m": "pamats",
+   "at": [
+    "konts"
+   ],
+   "req": [
+    "10-03"
+   ],
+   "t": "Koda aktivizēšana ar citu kontu",
+   "en": "Activating the code with another account",
+   "todo": "Ar otru Google kontu ievadi kodu. Šim kontam DRYRAY ADMIN nedrīkst būt redzams.",
+   "todoEn": "Enter the code with a second Google account. That account must not see DRYRAY ADMIN.",
+   "expect": "Licence ar pareizu termiņu; ADMIN nav.",
+   "expectEn": "A licence with the right end date; no ADMIN."
+  },
+  {
+   "id": "AP-173",
+   "m": "pamats",
+   "at": [
+    "konts"
+   ],
+   "req": [
+    "10-03"
+   ],
+   "t": "Beta licence, atsaukšana un filtrs",
+   "en": "Beta licence, revoke and filter",
+   "todo": "Izsniedz beta licenci, aktivizē, ieslēdz „Tikai beta testētāji”, tad atsauc.",
+   "todoEn": "Issue a beta licence, activate it, turn on Beta testers only, then revoke it.",
+   "expect": "Testētājs redzams filtrā; pēc atsaukšanas licence neder.",
+   "expectEn": "The tester shows in the filter; after revoking the licence no longer works."
   }
  ],
  "branches": [
