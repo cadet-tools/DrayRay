@@ -64,6 +64,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 ## Gaida uz testa vidi
 
 - 0.84.0 · Google sinhronizācija, dalībnieku datu parole, darbs bez interneta, 2 izmēģinājumi · Gaida pārbaudes · Pieteikšanās ar Google un sinhronizācija ar tavu Drive; dalībnieku dati šifrēti ar atsevišķu paroli; lapa atveras bez interneta; ielādes teksts labots · Claude (Jāņa konts) · zars claude/project-thread-i44km8 · https://github.com/cadet-tools/DrayRay/pull/34 · pārbaudes: Lokāli 190 no 190 grupām, 3548 pārbaudes (imitācija) · kārta 9 · atkarīgs no 0.83.0 · Tavs vārds 01.01. 22:31: „Atļauju pēc sekmīgām pārbaudēm izvietot J1, J2 un J3 funkcionalitāti esošajā DRYRAY testa vidē.” · mainīts 2027-01-01T23:22:28Z
+- 0.86.0 · Trases ar stacijām un Studio jauninājumi · Gatavs izvietošanai · Trases (06-03); izmēģināšana bez saglabāšanas nodarbībā; zonu punkti brīvajā treniņā (07-08); kodi 13.–48. (07-07) · Claude (Outland konts) · zars claude/project-thread-p5tgyi · https://github.com/cadet-tools/DrayRay/pull/34 · pārbaudes: Katra daļa atsevišķi: pilnais komplekts izturēts (imitācija); apvienoto kodu pārbauda · kārta 11 · atkarīgs no 0.85.0 (Jāņa konts: licences un ADMIN) · Tavs vārds 02.01. 02:37: „Atļauju pēc sekmīgām pārbaudēm izvietot pabeigtos darbus vienotajā testa vidē”; 0.85.0 atstāta Jāņa kontam · mainīts 2027-01-02T00:37:44Z
 
 ## Izvietotie no rindas
 
@@ -85,7 +86,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 ## Paralēlie darbi
 
 - W34 · Pārējie 1.0 darbi · Darbs bez interneta, trāpījumi telefonā, uztveršanas kļūdas, nodarbības, publicēšana · posms 11 · Claude (Jāņa konts) · zars  · versija – · sākts  · pēdējā darbība 2027-01-01T19:53:58Z · Plānots · Gaida tavu uzdevumu; uztveršanas izmaiņām vajag tavu „jā” un pārbaudi ar īstu aprīkojumu · jāturpina no: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-r9jpnf/docs/nodosana/PARALELA_IZSTRADE.md 3. sadaļa
-- W33 · Trases ar stacijām · 06-03 pēc Studio pabeigšanas · posms 06 · Claude (Outland konts) · zars claude/project-thread-p5tgyi · versija – · sākts 2027-01-01T22:32:00Z · pēdējā darbība 2027-01-02T00:07:48Z · Uzbūvēts · Vajag tavu „jā” likšanai testa vidē. Telefona pievienošana bez interneta gaida 03-14 (Jāņa konts) · jāturpina no: docs/uzdevumi/06_trases.md zarā claude/project-thread-p5tgyi; aprobācijas soļi tur sagatavoti, CONTROL ieraksta pēc izvietošanas
+- W33 · Trases ar stacijām · 06-03 pēc Studio pabeigšanas · posms 06 · Claude (Outland konts) · zars claude/project-thread-p5tgyi · versija 0.86.0 · sākts 2027-01-01T22:32:00Z · pēdējā darbība 2027-01-02T00:37:44Z · Uzbūvēts · Atļauta (D16). Secība: 0.84.0, tad Jāņa konta 0.85.0, tad 0.86.0. Jāņa kontam: 0.85.0 numurs un kārta ir tava; kad tā ir testa vidē, atzīmē savu rindu ar done. Ja 0.85.0 kavējas, ieraksti to šeit, tad kārtu maina · jāturpina no: docs/HANDOFF.md zarā claude/project-thread-p5tgyi: apvienots ar u4vne5, atliek ieliet 0.85.0, pilnais komplekts un push uz r9jpnf
 - W32 · Darba plāns abiem kontiem · Kurš konts ko dara un kādā secībā; atbildes L35–L39 · posms K · Claude (Outland konts) · zars claude/project-thread-r9jpnf · versija – · sākts 2027-01-01 · pēdējā darbība 2027-01-01T19:53:58Z · Uzbūvēts · Gaida tavu apskati · jāturpina no: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-r9jpnf/docs/nodosana/PARALELA_IZSTRADE.md 3. sadaļa
 - W31 · Dokumentācija abiem Claude kontiem · Lai otrs konts var pārņemt un neatkārto izdarīto · posms K · Claude (Outland konts) · zars claude/project-thread-7r5tql · versija – · sākts 2027-01-01 · pēdējā darbība 2027-01-01T19:00:31Z · Uzbūvēts · Gaida tavu apskati · jāturpina no: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-r9jpnf/docs/nodosana/PARALELA_IZSTRADE.md
 - W30 · Licences un īpašnieka panelis · 10. posms · posms 10 · Claude (Jāņa konts) · zars claude/project-thread-i44km8 · versija – · sākts  · pēdējā darbība 2027-01-02T00:33:39Z · Izstrādē · Uzbūvēts zarā (D1, ADMIN, beta testētāji L43), nav izvietots; gaida 0.84.0, tad 0.85.0 (apstiprināts). Pēc tam īpašnieka secrets OWNER_EMAIL un LICENCE_PRIVATE_KEY · jāturpina no: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-i44km8/docs/BETA_PROGRAMMA.md
@@ -1286,6 +1287,7 @@ Pašlaik nekas.
 
 ## Kas noticis
 
+- 2027-01-02: Atļauta nākamā testa versija 0.86.0 (trases un Studio jauninājumi); liek pēc Jāņa konta 0.85.0
 - 2027-01-02: Trases ar stacijām uzbūvētas zarā p5tgyi, pilnais komplekts izturēts (imitācija); testa vide nav mainīta
 - 2027-01-02: Zonu punkti brīvajā treniņā un mērķu kodi 13.–48. uzbūvēti zarā u4vne5; testa vide nav mainīta
 - 2027-01-02: Studio: izmēģināšana bez saglabāšanas nodarbībā uzbūvēta zarā u4vne5; testa vide nav mainīta

@@ -4216,6 +4216,10 @@
  "log": [
   [
    "2027-01-02",
+   "Atļauta nākamā testa versija 0.86.0 (trases un Studio jauninājumi); liek pēc Jāņa konta 0.85.0"
+  ],
+  [
+   "2027-01-02",
    "Trases ar stacijām uzbūvētas zarā p5tgyi, pilnais komplekts izturēts (imitācija); testa vide nav mainīta"
   ],
   [
@@ -4560,7 +4564,8 @@
   "Vai pamatkursa astoņu nodarbību teksti der?"
  ],
  "queue": [
-  "0.84.0 Google sinhronizācija, dalībnieku datu parole, darbs bez interneta, 2 izmēģinājumi: gaida pārbaudes"
+  "0.84.0 Google sinhronizācija, dalībnieku datu parole, darbs bez interneta, 2 izmēģinājumi: gaida pārbaudes",
+  "0.86.0 Trases ar stacijām un Studio jauninājumi: gatavs izvietošanai"
  ],
  "deploy": [
   {
@@ -4801,6 +4806,21 @@
    "why": "Tavs vārds 01.01. 22:31: „Atļauju pēc sekmīgām pārbaudēm izvietot J1, J2 un J3 funkcionalitāti esošajā DRYRAY testa vidē.”",
    "state": "checks",
    "changed": "2027-01-01T23:22:28Z"
+  },
+  {
+   "id": "D16",
+   "ver": "0.86.0",
+   "name": "Trases ar stacijām un Studio jauninājumi",
+   "summary": "Trases (06-03); izmēģināšana bez saglabāšanas nodarbībā; zonu punkti brīvajā treniņā (07-08); kodi 13.–48. (07-07)",
+   "agent": "Claude (Outland konts)",
+   "branch": "claude/project-thread-p5tgyi",
+   "pr": "https://github.com/cadet-tools/DrayRay/pull/34",
+   "checks": "Katra daļa atsevišķi: pilnais komplekts izturēts (imitācija); apvienoto kodu pārbauda",
+   "order": 11,
+   "depends": "0.85.0 (Jāņa konts: licences un ADMIN)",
+   "why": "Tavs vārds 02.01. 02:37: „Atļauju pēc sekmīgām pārbaudēm izvietot pabeigtos darbus vienotajā testa vidē”; 0.85.0 atstāta Jāņa kontam",
+   "state": "ready",
+   "changed": "2027-01-02T00:37:44Z"
   }
  ],
  "work": [
@@ -4843,12 +4863,12 @@
    "agent": "Claude (Outland konts)",
    "branch": "claude/project-thread-p5tgyi",
    "pr": "",
-   "ver": "–",
+   "ver": "0.86.0",
    "started": "2027-01-01T22:32:00Z",
-   "last": "2027-01-02T00:07:48Z",
+   "last": "2027-01-02T00:37:44Z",
    "status": "built",
-   "blockers": "Vajag tavu „jā” likšanai testa vidē. Telefona pievienošana bez interneta gaida 03-14 (Jāņa konts)",
-   "resume": "docs/uzdevumi/06_trases.md zarā claude/project-thread-p5tgyi; aprobācijas soļi tur sagatavoti, CONTROL ieraksta pēc izvietošanas",
+   "blockers": "Atļauta (D16). Secība: 0.84.0, tad Jāņa konta 0.85.0, tad 0.86.0. Jāņa kontam: 0.85.0 numurs un kārta ir tava; kad tā ir testa vidē, atzīmē savu rindu ar done. Ja 0.85.0 kavējas, ieraksti to šeit, tad kārtu maina",
+   "resume": "docs/HANDOFF.md zarā claude/project-thread-p5tgyi: apvienots ar u4vne5, atliek ieliet 0.85.0, pilnais komplekts un push uz r9jpnf",
    "items": [
     "06-03"
    ]
@@ -10569,7 +10589,8 @@
   "2027-01-01T23:22:41Z#c0a69f",
   "2027-01-01T23:22:41Z#69af42",
   "2027-01-02T00:31:32Z#2c0d84",
-  "2027-01-02T00:33:39Z#4a49af"
+  "2027-01-02T00:33:39Z#4a49af",
+  "2027-01-02T00:33:39Z#7895ea"
  ],
  "notes": [
   {
