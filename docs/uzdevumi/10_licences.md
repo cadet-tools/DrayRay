@@ -36,7 +36,7 @@ Testi: divi izmēģinājumi, trešais bloķēts, vecie rezultāti redzami; kods,
 
 ## CADET.LV standarts: atbilstība
 
-Spēkā esošais [standarts V1.1](../CADET-ACCOUNTS-LICENSING-STANDARD.md) (L49, 02.01.; aizstāj V1.0). Tas aizstāj šajā failā agrāk rakstīto par individuālo un vadītāja licenci (DRYRAY ir **viena pilna licence**, S08) un pēctermiņu (**nav**). Atbildīgais: Jāņa konts. Stāvoklis: 0.88.0 testa vidē, pārbaudīts tikai ar imitāciju; nav aprobēts ar īstiem Google kontiem un nav publicēts. S08, S09 un daļa no S10, S14 (viena licence, termiņi, e-pasta piešķiršana, stāvokļi, brīdinājums) un S11 izmēģinājumu regulēšana ir 0.89.0 (pārbaudīts tikai imitēti); zemāk tabulā aprakstīts 0.88.0 stāvoklis.
+Spēkā esošais [standarts V1.2](../CADET-ACCOUNTS-LICENSING-STANDARD.md) (L51, 02.01.; aizstāj V1.1). V1.2 maina RouteMaster nosacījumus (pārejas periods atcelts, vadītāja videi vajag kontu un tiesības); DRYRAY prasības nemainās. Tas aizstāj šajā failā agrāk rakstīto par individuālo un vadītāja licenci (DRYRAY ir **viena pilna licence**, S08) un pēctermiņu (**nav**). Atbildīgais: Jāņa konts. Stāvoklis: 0.88.0 testa vidē, pārbaudīts tikai ar imitāciju; nav aprobēts ar īstiem Google kontiem un nav publicēts. S08, S09 un daļa no S10, S14 (viena licence, termiņi, e-pasta piešķiršana, stāvokļi, brīdinājums) un S11 izmēģinājumu regulēšana ir 0.89.0 (pārbaudīts tikai imitēti); zemāk tabulā aprakstīts 0.88.0 stāvoklis.
 
 | S | CONTROL | Ir | Trūkst vai risks |
 |---|---|---|---|
@@ -53,7 +53,7 @@ Spēkā esošais [standarts V1.1](../CADET-ACCOUNTS-LICENSING-STANDARD.md) (L49,
 | 11 demo un izmēģinājumi | 10-05, 10-11, 10-14 | 2 izmēģinājumi serverī pēc notikuma ID | demonstrācija bez konta; skaits, ilgums un papildu izmēģinājumi ADMIN ar auditu |
 | 12 beta | 10-03, 10-15 | statuss atsevišķi, anketas pilnas | testa un publiskās vides beta piekļuve katra atsevišķi ar savu termiņu, testa vide ar Google, pēc e-pasta, vides ID apliecībās |
 | 13 dalībnieki | 10-09 | licenci nevajag | regresija pēc izmaiņām |
-| 14 beigas un dati | 10-10 | pēctermiņa nav, dati paliek | brīdinājumi 30, 7, 1; 14 dienu beta datu eksporta periods; pārejas perioda nav (L48, Jānis 02.01.); testa dati dzēsti ar migrāciju 0005 |
+| 14 beigas un dati | 10-10 | pēctermiņa nav, dati paliek | brīdinājumi 30, 7, 1; 14 dienu beta datu eksporta periods; pārejas perioda nav (L48, Jānis 02.01.; atbilst V1.2); testa dati dzēsti ar migrāciju 0005 |
 | 15 apliecības | 10-04 | paraksts, 30 dienas, ne ilgāk par licenci | produkta un vides ID, atslēgas numurs un nomaiņa; veco apliecību pāreja pirms publiskas ieslēgšanas |
 | 16 D1 kopijas | 10-13 | numurētas migrācijas | dienas kopijas atsevišķi, atjaunošanas pārbaude; krātuves izmaksas jāpārbauda |
 | 17 pārbaudes | 10-09 | imitēti testi `licences-serveris`, `konta`, `drive` | īsti Google konti |

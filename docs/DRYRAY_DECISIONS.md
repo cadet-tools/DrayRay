@@ -176,6 +176,7 @@ Jāņa lēmumi; CONTROL L28–L34. Aizstāj agrākos, kur tie atšķiras; pārē
 | L48 | „visu pārejas posmu likvidējam lai sāktu no jauna arī es jo tie visi dati bijuši testa un nav citi lietotāji bijuši […] lai ir reāls tests nevis veci dati” | DRYRAY pārejas perioda nav; testa servera kontu un licenču dati dzēsti (migrācija 0005). Publiskā vide nemainīta; standarts nav labots |
 | L49 | „Pievienoju galīgo CADET.LV Accounts & Licensing Standard V1.1 dokumentu. […] Saglabā to nemainītā veidā” | [V1.1](CADET-ACCOUNTS-LICENSING-STANDARD.md) aizstāj V1.0; testa un publiskās vides beta piekļuve neatkarīga, aktivizācijas kodi abos produktos |
 | L50 | „tā daram […] varbūt to ieraksta pašā pārlūkā ka bija izmantots izmēģinājums” | Vēsture piesaistīta kontam; Drive kopija un eksports tikai savā kontā; bez licences vēsturi neglabā; izmēģinājumus skaita arī ierīcei |
+| L51 | „1.2 paņem lai vienoti” | [Standarts V1.2](CADET-ACCOUNTS-LICENSING-STANDARD.md) saglabāts nemainītā veidā un aizstāj V1.1 (L49); abiem produktiem viena redakcija. DRYRAY uzvedību nemaina | 02.01.2027. |
 
 ## Neatrisinātie jautājumi
 
