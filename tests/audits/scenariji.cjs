@@ -275,11 +275,14 @@ const G = {
       await L.start(p);
       await p.waitForFunction(() => !document.querySelector('#startAllBtn').disabled && document.querySelectorAll('.shooter').length === 2, null, { timeout: 40000 });
       const head = await note(p);
+      const phase = (word) => p.waitForFunction((w) => [...document.querySelectorAll('.shooter .phase')].every((e) => e.textContent.startsWith(w)), word, { timeout: 20000 });
+      await phase('Gatavs'); // pirms mērķi atrasti, programma sākt neļauj
       await p.click('#startAllBtn');
-      await p.waitForTimeout(5000);
+      await phase('Šauj');
+      await p.waitForTimeout(500);
       for (let i = 0; i < 5; i++) { await shot(p, 0); await shot(p, 1); }
       // Noslogotā datorā īss uzplaiksnījums var pazust: nepabeigtu sēriju pabeidz ar vēl vienu šāvienu.
-      const open = () => p.$$eval('.shooter', (l) => l.map((e, k) => (e.textContent.includes('50') ? -1 : k)).filter((k) => k >= 0));
+      const open = () => p.$$eval('.shooter', (l) => l.map((e, k) => (/Pabeigts/.test(e.querySelector('.phase').textContent) ? -1 : k)).filter((k) => k >= 0));
       await p.waitForTimeout(2500);
       for (let i = 0, left = await open(); i < 3 && left.length; i++, left = await open()) { for (const k of left) await shot(p, k); await p.waitForTimeout(1500); }
       return head;
@@ -292,7 +295,7 @@ const G = {
     await p.screenshot({ path: 'shots/scenarijs-izmeginasana-nodarbiba.png' });
     await p.waitForFunction(() => window.cv?.Mat, null, { timeout: 40000 });
     ok('treniņa virsrakstā izmēģinājums', (await shoot()).includes('Izmēģinājums'));
-    const shots = await p.$$eval('.shooter', (n) => n.map((e) => e.textContent.includes('50')));
+    const shots = await p.$$eval('.shooter', (n) => n.map((e) => e.querySelector('.s-total').textContent === '50'));
     ok('sērijas izšautas', shots.length === 2 && shots.every(Boolean), shots);
     ok('vēsturē un tablo nekā nav', !(await results(p)).length && !(await series()));
     // Otrreiz ar saglabāšanu: poga sagatavošanā.
