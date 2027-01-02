@@ -3,7 +3,7 @@
 // Konta Google numuru šeit neglabā: atslēgās ir tikai tā īsais SHA-256.
 const OWNER = 'dryray_owner_v1'; // kuram kontam pieder tas, kas šobrīd ir programmas atslēgās; '' = vēl nevienam
 const PERSONAL = ['results', 'people', 'groups', 'profile', 'privacy', 'course', 'lesson', 'queue', 'phones', 'numbers', 'scoreboard',
-  'scenarios', 'scenario_draft', 'profiles', 'library', 'sync', 'voice_clips'].map((n) => `dryray_${n}_v1`).concat('dryray_voice_v2');
+  'scenarios', 'scenario_draft', 'profiles', 'tasks', 'plan_run', 'library', 'sync', 'voice_clips'].map((n) => `dryray_${n}_v1`).concat('dryray_voice_v2');
 const KEYS = PERSONAL.flatMap((k) => [k, `${k}_bojats`]);
 const SETTINGS = 'dryray_settings_v1'; // kamera un izvēles paliek ierīcei; vārdi un grupa pieder kontam
 const NAMES = `dryray_names_v1`;

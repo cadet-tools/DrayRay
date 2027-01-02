@@ -34,6 +34,7 @@ import { cameraPicks } from './flow/cameraPick.js';
 import { postPicks } from './flow/posts.js';
 import { windowCams } from './flow/windowCams.js';
 import { Home, exerciseName } from './flow/home.js';
+import { planPrep } from './plan/prep.js';
 import { dailyShort } from './challenge/view.js';
 import { courseShort } from './course/basic.js';
 import { SettingsPanel } from './panel.js';
@@ -129,7 +130,7 @@ function persist() {
   saved.setup = {
     exercise: solo_ ? kept.exercise : ex, distance: solo_ ? kept.distance : distance, shotCount: solo_ ? kept.shotCount : shotCount,
     windowTargets: state.windowTargets, windowModes: state.windowModes,
-    windowAround: state.windowAround, windowRelease: state.windowRelease, windowControl: state.windowControl, windowView: state.windowView, windowZones: state.windowZones, windowMasks: state.windowMasks, windowMasksOn: state.windowMasksOn, windowExtra: state.windowExtra, windowPerTarget: state.windowPerTarget, windowZoom: state.windowZoom, windowLaser: state.windowLaser, windowPosts: state.windowPosts,
+    windowAround: state.windowAround, windowRelease: state.windowRelease, windowControl: state.windowControl, windowView: state.windowView, windowZones: state.windowZones, windowMasks: state.windowMasks, windowMasksOn: state.windowMasksOn, windowExtra: state.windowExtra, windowPerTarget: state.windowPerTarget, windowZoom: state.windowZoom, windowLaser: state.windowLaser, windowPosts: state.windowPosts, plan: state.plan,
     groupName, shooterCount, cameraCount, detectionMode, cameraProfile, scenario: kept.scenario,
     // Telefona kamera pastāv tikai savienojuma laikā, tāpēc to nesaglabā.
     deviceIds: Array.from(deviceIds, (id) => (isPhoneCamera(id) ? null : id || null)),
@@ -142,14 +143,15 @@ function persist() {
 }
 
 // Sagatavošanā redzams, no kura Studio scenārija ieliktas izvēles.
-const lessonScenario = () => (ownRole === 'instructor' && linkFits(saved.setup.scenario, state) ? saved.setup.scenario : null);
+const planOn = () => ownRole === 'instructor' && !!state.plan?.on;
+const lessonScenario = () => (ownRole === 'instructor' && !planOn() && linkFits(saved.setup.scenario, state) ? saved.setup.scenario : null);
 // Nodarbības izmēģinājums: rezultātus nesaglabā, kamēr izvēlēts tas pats scenārijs. Pieteiktiem dalībniekiem saglabā vienmēr.
 // Atzīmi neglabā: pēc lapas pārlādes rezultātus atkal saglabā, lai nekas nepazūd nemanot.
 let lessonTrial = false;
 const isLessonTrial = () => lessonTrial && !currentLesson() && !!lessonScenario();
 function showPrepScenario() {
   if (document.body.dataset.view !== 'prep') return;
-  const link = saved.setup.scenario || null;
+  const link = (!planOn() && saved.setup.scenario) || null;
   prepBanner(el('prepScenario'), { link, fits: linkFits(link, state), trial: isLessonTrial(), canTry: !currentLesson(),
     onTrial(on) { audio.click(); lessonTrial = on; showPrepScenario(); },
     onRestore() {
@@ -174,6 +176,8 @@ const menu = new Menu(state, persist, {
   onSafetyChange: () => renderHome()
 });
 const home = new Home({ state, onPick: (ex, n) => pickExercise(ex, n) });
+// Nodarbības uzdevums (vairāki vingrinājumi pēc kārtas): izvēle un saraksts sagatavošanas pirmajā solī.
+const plans = planPrep({ state, saved, store, cards: (list, onPick) => home.cards(list, { instructor: true, onPick }), onChange: () => { menu.sync(); renderHome(); } });
 // Kalibrēšanas vērtības der līdz lapas pārlādēšanai; nākamajā treniņā kalibrē no jauna.
 const calibration = calibPrompt({ getSession: () => session, onDone: (s) => panel.showSettings(s.settings) });
 const panel = new SettingsPanel({
@@ -317,6 +321,7 @@ function showSetup(route) {
 const showDistance = () => document.querySelectorAll('.distance-select').forEach((s) => { s.value = String(state.distance || ''); });
 
 function renderPrepCards() {
+  plans.draw();
   el('prepExList').replaceChildren(...home.cards('all', { selected: state.exercise, instructor: true }).filter((li) => !li.querySelector('[data-ex=custom]')));
 }
 
@@ -443,6 +448,7 @@ async function openScenario(scenario, { mode = 'solo', trial = false } = {}) {
     useRole('instructor');
     saved.setup.scenario = linkOf(scenario) || undefined;
     lessonTrial = trial;
+    if (state.plan) state.plan.on = false; // scenārijs ir viens vingrinājums
     if (scenario.mix) saved.setup.exercise = undefined; // mērķus iedala no jauna, arī ja sastāvs mainīts
     menu.applyScenario(scenario);
     showDistance();

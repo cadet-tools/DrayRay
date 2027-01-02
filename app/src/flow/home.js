@@ -27,7 +27,7 @@ export class Home {
     const s = this.state;
     const ex = exercise(s.exercise);
     putRaw(el('trainSub'), exerciseName(ex, s.shotCount));
-    putRaw(el('instrExercise'), exerciseName(ex, s.shotCount));
+    putRaw(el('instrExercise'), s.plan?.on ? t('plan.short', { n: s.plan.steps.length }) : exerciseName(ex, s.shotCount));
     put(el('safetySub'), safetyDone ? 'home.confirmed' : 'home.toConfirm');
     el('safetyHex').classList.toggle('pending', !safetyDone);
     put(el('instrPeople'), 'home.positions', { n: s.shooterCount });
@@ -35,14 +35,15 @@ export class Home {
   }
 
   // Vingrinājumu kartītes; lieto gan sadaļā „Vingrinājumi”, gan nodarbības 1. solī.
-  cards(list, { selected, instructor }) {
+  // onPick: cits saņēmējs (uzdevuma pievienošanas logs, plan/prep.js).
+  cards(list, { selected, instructor, onPick = this.onPick }) {
     this.instructor = instructor;
     return EXERCISES
       .filter((ex) => (list === 'all' || ex.group === list) && !(instructor && ex.id === 'free'))
-      .map((ex) => this._card(ex, selected));
+      .map((ex) => this._card(ex, selected, onPick));
   }
 
-  _card(ex, selected) {
+  _card(ex, selected, onPick) {
     const n = ex.id === 'custom' ? this.state.shotCount : ex.shots;
     const head = h('span', { class: 'ex-icon' });
     head.innerHTML = icon(ex.icon);
@@ -61,17 +62,17 @@ export class Home {
       const apply = () => {
         audio.click();
         const value = readShotCount(input, error);
-        if (value) this.onPick(ex, value);
+        if (value) onPick(ex, value);
       };
       use.addEventListener('click', apply);
       input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); apply(); } });
       card = h('div', { class: 'ex-card', 'data-ex': ex.id }, ...parts, h('div', { class: 'custom-row' }, input, use), error);
     } else {
       card = h('button', { type: 'button', class: 'ex-card', 'data-ex': ex.id }, ...parts);
-      card.addEventListener('click', () => { audio.click(); this.onPick(ex); });
+      card.addEventListener('click', () => { audio.click(); onPick(ex); });
     }
     if (selected === ex.id) card.classList.add('selected');
-    return h('li', {}, card);
+    return h('li', { 'data-duo': d?.duel ? '1' : null }, card);
   }
 
   renderExercises(instructor = this.instructor) {

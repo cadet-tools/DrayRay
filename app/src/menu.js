@@ -198,7 +198,7 @@ export class Menu {
       b.dataset.step = step;
       if (step === this.step) { b.className = 'on'; b.setAttribute('aria-current', 'step'); }
       const no = document.createElement('span'); no.className = 'step-no'; no.textContent = i + 1;
-      const name = document.createElement('b'); name.textContent = t(`prep.${step}`);
+      const name = document.createElement('b'); name.textContent = this._stepName(step);
       const small = document.createElement('small'); small.textContent = sub[step];
       if (step === 'safety' && !this.safetyDone) small.className = 'pending';
       b.append(no, name, small);
@@ -209,7 +209,7 @@ export class Menu {
       const b = document.createElement('button');
       b.type = 'button';
       b.dataset.goto = step;
-      const name = document.createElement('span'); name.textContent = t(`prep.${step}`);
+      const name = document.createElement('span'); name.textContent = this._stepName(step);
       const value = document.createElement('b'); value.textContent = sub[step];
       if (step === 'safety' && !this.safetyDone) value.className = 'pending';
       b.append(name, value);
@@ -219,7 +219,10 @@ export class Menu {
     }));
   }
 
+  _stepName(step) { return t(step === 'exercise' && this.state.plan?.on ? 'plan.task' : `prep.${step}`); }
+
   _exerciseName() {
+    if (this.state.plan?.on) return t('plan.count', { n: this.state.plan.steps.length });
     const ex = exercise(this.state.exercise);
     return t(`ex.${ex.id}`, { n: this.state.shotCount });
   }
@@ -253,6 +256,8 @@ export class Menu {
     el('prepBack').classList.toggle('hidden', !this.wizard || !i);
     el('nextBtn').classList.toggle('hidden', !this.wizard || !next);
     if (next) put(el('nextLabel'), 'setup.next', { name: t(`prep.${next}`) });
+    // Tukšu uzdevumu sākt nevar.
+    el('nextBtn').disabled = this.step === 'exercise' && !!s.plan?.on && !s.plan.steps.length;
     el('launchBtn').classList.toggle('hidden', !this.wizard || !!next);
     el('launchBtn').disabled = !this.safetyDone;
     // Neaktīvai pogai blakus brīdinājuma poga: kas vēl jāizdara, un ved uz to.

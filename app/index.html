@@ -252,16 +252,18 @@
       <h2 id="detailTitle"></h2>
 
       <div class="pane" data-pane="exercise">
+        <div class="plan-pick" id="planPick" role="group" data-i18n-attr="aria-label:prep.qExercise"><button type="button" data-v="one"><b data-i18n="plan.one"></b><small data-i18n="plan.oneSub"></small></button><button type="button" data-v="task"><b data-i18n="plan.task"></b><small data-i18n="plan.taskSub"></small></button></div>
+        <div class="plan-view hidden" id="planView"></div>
         <ul class="ex-cards" id="prepExList"></ul>
         <label class="field distance-field"><span data-i18n="dist.label"></span><select class="distance-select"><option value="" data-i18n="dist.none"></option></select></label>
-        <h3 data-i18n="shots.count"></h3>
-        <div class="choices" id="setupShotPresets" role="group" data-i18n-attr="aria-label:shots.count"><button type="button" data-n="3">3</button><button type="button" data-n="5">5</button><button type="button" data-n="10">10</button></div>
-        <div class="custom-row">
+        <h3 class="one-only" data-i18n="shots.count"></h3>
+        <div class="choices one-only" id="setupShotPresets" role="group" data-i18n-attr="aria-label:shots.count"><button type="button" data-n="3">3</button><button type="button" data-n="5">5</button><button type="button" data-n="10">10</button></div>
+        <div class="custom-row one-only">
           <input type="number" id="setupShotCustom" min="1" max="100" inputmode="numeric" aria-describedby="setupShotError" data-i18n-attr="placeholder:common.otherCount;aria-label:common.otherCount">
           <button id="setupShotCustomBtn" type="button" data-i18n="common.set"></button>
         </div>
         <p class="field-error hidden" id="setupShotError" role="alert" data-i18n="shots.invalid"></p>
-        <p class="hint" data-i18n="shots.hint"></p>
+        <p class="hint one-only" data-i18n="shots.hint"></p>
       </div>
 
       <div class="pane" data-pane="shooters">

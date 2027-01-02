@@ -11,6 +11,7 @@ import { TASK_IDS } from './edu/tasks.js';
 import { OWN_MAX } from './edu/questions.js';
 import { DISTANCES, EXERCISES } from './exercises.js';
 import { cleanLink } from './scenarios/link.js';
+import { cleanPlan } from './plan/model.js';
 
 const EXERCISE_IDS = EXERCISES.filter((x) => !x.wip).map((x) => x.id);
 
@@ -95,6 +96,7 @@ export function cleanSaved(raw) {
       cameraLabels: Array.isArray(s.cameraLabels)
         ? s.cameraLabels.slice(0, 4).map((d) => (typeof d === 'string' ? d.slice(0, 120) : ''))
         : undefined,
+      plan: cleanPlan(s.plan), // nodarbības uzdevums: vairāki vingrinājumi pēc kārtas
       scenario, // Studio scenārijs, no kura sagatavota nodarbība
       names: Array.isArray(s.names) ? s.names.slice(0, MAX_POSITIONS).map(cleanName) : undefined,
       // Katra loga kamera, mērķis un noteikšana.
