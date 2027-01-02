@@ -1,6 +1,6 @@
 # DRYRAY progress un plāns
 
-Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2027-01-02T11:13:51Z.
+Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2027-01-02T11:28:27Z.
 
 Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.88.0 (konts, licences un DRYRAY ADMIN, licences kontrole ieslēgta; gaida tavu pārbaudi ar īstu Google kontu). Izvietošanā: nekas.
 
@@ -66,7 +66,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 
 ## Gaida uz testa vidi
 
-Pašlaik nekas.
+- 0.89.0 · Viena pilna licence un regulējami izmēģinājumi · Gaida pārbaudes · Viena licence ar trīs termiņa veidiem, piešķiršana pēc e-pasta, izmēģinājumu noteikumi ADMIN panelī (migrācija 0004) · Claude (Jāņa konts) · zars claude/project-thread-i44km8 · https://github.com/cadet-tools/DrayRay/pull/34 · pārbaudes: Saistītās pārbaudes izturētas (imitācija); gaida GitHub pilno komplektu · kārta 13 · atkarīgs no 0.87.0 · Jānis atļāva 02.01. · mainīts 2027-01-02T11:28:27Z
 
 ## Izvietotie no rindas
 
