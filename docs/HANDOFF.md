@@ -48,7 +48,7 @@ Lapa ir projekta vadības centrs: paralēlie darbi, rinda uz testa vidi, aprobā
 
 **J4:** uzbūvēts uz [Cloudflare D1](CLOUDFLARE_D1.md) (L40, L42): `server/`, ADMIN panelis, darbplūsmas soļi. Ar beta testētājiem (L43). Nav izvietots; testa vidē apstiprināts kā nākamā versija pēc 0.84.0, tad īpašnieka secrets.
 
-**Beta programma (L44, 1.0):** [BETA_PROGRAMMA.md](BETA_PROGRAMMA.md) ar stāvokli un turpināšanas punktu.
+**Beta programma (L44, 1.0):** anketas, veidotājs un sadaļa „Beta testētāji” uzbūvēti zarā `claude/project-thread-i44km8` un pārbaudīti tikai imitēti; testa vidē vēl nav (vajag īpašnieka „jā”; serveri un programmu izvieto kopā). [Stāvoklis un turpināšanas punkts](BETA_PROGRAMMA.md).
 
 **Nākamais:** J4 uz D1, tad J5–J8 ([plāns](nodosana/PARALELA_IZSTRADE.md#3-plāns-pa-soļiem)). Pirms darba izlasi [jau izdarīto](nodosana/PARALELA_IZSTRADE.md#2-jau-izdarīts-neuzdot-un-nebūvēt-vēlreiz).
 

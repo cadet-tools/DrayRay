@@ -26,6 +26,11 @@ Migrācijas: `server/migrations/`. Jaunu izmaiņu pievieno ar nākamo numuru; iz
 | `usage_daily` | diena, funkcija, versija, skaits |
 | `attempts` | koda mēģinājumi (10 stundā kontam) |
 | `audit` | īpašnieka darbības |
+| `uses` | lietošanas reizes anketu kārtībai (konts, notikums, laiks); migrācija `0002` |
+| `surveys`, `responses` | anketas ar versijām un atbildes; migrācija `0002` |
+| `exemptions`, `settings` | individuālie atbrīvojumi; atbilžu glabāšanas termiņš |
+
+Migrācija `0002` pievieno arī `licences.paused` un `users.terms` (beta nosacījumu pieņemšanas laiks). Tā vēl nav izvietota.
 
 Kodu rāda tikai vienreiz, izsniedzot; vēlāk redzamas tā pēdējās 4 zīmes.
 

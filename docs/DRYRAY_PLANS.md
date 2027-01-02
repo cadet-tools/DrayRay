@@ -116,7 +116,7 @@ Posmi 01–09 ir pirmās pārdodamās versijas saturs; 10–12 to padara pārdod
 | Dalībnieku personas datu sinhronizācija šifrēta ar atsevišķu paroli; lietotājam paskaidrot atjaunošanas ierobežojumus (01.01. 22:31) | 04-08, uzbūvēts zarā (L41) |
 | Licenču serveris, lietotāju reģistrs un produkta statistika: Cloudflare Workers + D1 esošajā 5 USD plānā, ne Google tabula vai Supabase; īpašnieka ADMIN panelis, licences, aktivizācijas kodi, lietotāju uzskaite, funkciju lietojums | [D1](CLOUDFLARE_D1.md) (L40, L42); uzbūvēts zarā, nav izvietots |
 | Beta testētāja statuss un terminēta bezmaksas licence; ADMIN izsniegšana, pagarināšana, atsaukšana, filtrs, statistika; nodalīts no administratora tiesībām un testa vides piekļuves (02.01.) | [L43](CLOUDFLARE_D1.md#beta-testētāji-l43), uzbūvēts zarā, nav izvietots |
-| Beta testētāju pārvaldība un obligātās anketas ar veidotāju, statistiku un CSV; 1.0 apjomā (02.01.) | [L44](BETA_PROGRAMMA.md), daļēji uzbūvēts (statuss, licence); anketas nav sāktas |
+| Beta testētāju pārvaldība un obligātās anketas ar veidotāju, statistiku un CSV; 1.0 apjomā (02.01.) | [L44](BETA_PROGRAMMA.md), uzbūvēts zarā i44km8, pārbaudīts imitēti; nav testa vidē |
 | Arī Outland konts drīkst likt versijas testa vidē | spēkā ([kārtība](nodosana/PARALELA_IZSTRADE.md#7-zari-integrācija-un-testa-vide)) |
 | „sagatavo man plānu ko darīs jāņa konts un ko tu tagad” | izdarīts 01.01. ([plāns pa soļiem](nodosana/PARALELA_IZSTRADE.md#3-plāns-pa-soļiem)) |
 

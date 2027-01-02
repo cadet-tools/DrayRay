@@ -4,55 +4,23 @@
 
 ## Prasības un stāvoklis
 
-Stāvoklis: ✅ uzbūvēts (pārbaudīts tikai imitēti), ⬜ nav sākts.
+Viss zemāk ir uzbūvēts un pārbaudīts **tikai imitēti** (`tests/audits/licences-serveris.cjs`: SQLite atmiņā, imitēts Google). Testa vidē vēl nav; ar īstu Cloudflare un Google nav pārbaudīts; īpašnieks nav aprobējis.
 
-### 1. Beta licences
+1. **Beta licences:** atsevišķs statuss bez administratora tiesībām; pilna funkcionalitāte bez maksas uz noteiktu termiņu; ADMIN izsniedz, pagarina, aptur, atsāk, atsauc un pārveido par maksas, bezmaksas vai atlaides licenci (lietotāja dati paliek).
+2. **Obligātās anketas:** pirmā pēc noteiktām lietošanas reizēm, nākamā pēc dienām vai reizēm, termiņš, obligātums, ierobežojums, individuāls atbrīvojums. Maksas lietotājiem brīvprātīgas.
+3. **Veidotājs:** vairākas anketas; 5 jautājumu veidi; pievienot, labot, dzēst, pārkārtot; mērķauditorija; ieslēgt, izslēgt, kopēt; atbildētai anketai labojot rodas jauna versija; paraugs LV un EN.
+4. **Sadaļa „Beta testētāji”** (`#/beta`, no DRYRAY ADMIN): saraksts ar licences stāvokli, termiņu, pēdējo aktivitāti, aizpildītām un neaizpildītām anketām; vidējie vērtējumi pa mēnešiem; komentāri; filtri pēc datumiem, anketas, licences stāvokļa; CSV; glabāšanas termiņš un dzēšana.
+5. **Drošība:** nosacījumi redzami pirms aktivizēšanas; viss pārbaudīts serverī; citu atbildes lietotājs neredz; ADMIN darbības auditā; privātuma politika un noteikumi papildināti.
 
-| Prasība | |
-|---|---|
-| Atsevišķs beta testētāja statuss; nedod administratora tiesības vai testa vides piekļuvi | ✅ |
-| Pilna funkcionalitāte bez maksas uz īpašnieka noteiktu termiņu, piesaistīta Google kontam | ✅ |
-| ADMIN: izsniegt, pagarināt, atsaukt | ✅ |
-| ADMIN: apturēt (uz laiku, atjaunojams) | ⬜ atsevišķi no atsaukšanas |
-| Pārveidot par maksas, bezmaksas vai atlaides licenci, nezaudējot datus | ⬜ |
+## Kā strādā
 
-### 2. Obligātās anketas
-
-⬜ Beta testētājiem anketas ir programmas nosacījums; maksas lietotājiem pēc noklusējuma brīvprātīgas. ADMIN īpašnieks nosaka: pēc cik lietošanas reizēm pirmā; pēc cik dienām vai reizēm nākamā; konkrētu termiņu; vai obligāta; vai neaizpildīta ierobežo lietošanu; individuālus izņēmumus.
-
-⬜ Neaizpildīta obligātā anketa liedz sākt **jaunu** sesiju; iesāktu nodarbību nepārtrauc; saglabātie dati paliek pieejami.
-
-⬜ Bez interneta atbildes saglabā ierīcē un nosūta pēc savienojuma atjaunošanas. Servera nepieejamība nedrīkst nepamatoti bloķēt.
-
-### 3. Anketu veidotājs ADMIN panelī
-
-⬜ Vairākas anketas bez pirmkoda izmaiņām: jautājumus pievienot, labot, dzēst, pārkārtot; veidi: brīvs teksts, viena atbilde, vairākas atbildes, vērtējuma skala, jā/nē; obligātie jautājumi; mērķauditorija; aktivizēt un deaktivizēt; kopēt; versijas un iepriekš iesniegtās atbildes saglabājas.
-
-⬜ Sākotnējais paraugs: lietošanas ērtums, stabilitāte, funkciju saprotamība, lietderība, konstatētās problēmas, uzlabojumu priekšlikumi.
-
-### 4. ADMIN sadaļa „Beta testētāji” un statistika
-
-Daļēji (✅ skaits, filtrs, aktivitāte, licenču stāvokļu skaiti). ⬜ Saraksts ar licences stāvokli un termiņu vienuviet; aizpildītās un neaizpildītās anketas; vērtējumu kopsavilkumi un dinamika; komentāri un priekšlikumi; aizpildīšanas statistika; filtri pēc perioda, anketas, licences stāvokļa; CSV eksports. Dati D1. Nodarbību dalībnieku personas datus un privātos rezultātus neievāc.
-
-### 5. Drošība un privātums
-
-| Prasība | |
-|---|---|
-| Programmas nosacījumi un anketu obligātums redzami **pirms** licences aktivizēšanas | ⬜ |
-| Licenču, anketu un piekļuves nosacījumus pārbauda serveris | ✅ licences; ⬜ anketas |
-| Lietotājs neredz citu atbildes | ⬜ |
-| ADMIN darbības audita žurnālā | ✅ esošās; ⬜ anketu darbības |
-| Anketu datu glabāšanas termiņš un dzēšana | ⬜ |
-| Privātuma politika un lietošanas noteikumi | ⬜ anketām (licencēm un statusam ✅ politikā) |
-
-## Serveris (uzbūvēts, nav izvietots)
-
-Migrācija `server/migrations/0002_beta_surveys.sql`, loģika `server/surveys.mjs`, testi `licences-serveris.cjs`. Gatavs serverī: reižu skaitīšana (`use`), obligātas un brīvprātīgas anketas, termiņš, atkārtošana, izņēmumi, versijas, kopija, atbildes ar filtriem, dzēšana, glabāšanas termiņš, licences apturēšana un pārveidošana, beta kodu aktivizē tikai ar `accept`. **Programmā un ADMIN vēl nekas no tā nav**, tāpēc 0.85.0 klients beta kodu aktivizēt nevarēs, ja serverī būs šī versija: klientu un serveri izvieto kopā.
-
-## Pārbaudes (pirms nodošanas)
-
-Beta licences aktivizēšana un termiņa beigas; obligātas un brīvprātīgas anketas; aizpildīšana un piekļuves atjaunošana; iesāktas sesijas nepārtraukšana; bezsaiste; administratora tiesības; anketu versiju un iepriekšējo atbilžu saglabāšana; pāreja no beta uz maksas licenci. Saglabā apstiprināto dizainu, esošo funkcionalitāti un aprobācijas vēsturi; saskaņo ar Studio darbu.
+- Lietošanas reize: sākta nodarbība vai pabeigta sērija pēc vismaz 30 minūšu pārtraukuma (`app/src/access/survey.js`).
+- Ierobežo tikai jaunas sesijas sākšanu (treniņš, vingrinājums, jauna nodarbība); iesāktu nodarbību un saglabātos datus neaiztiek.
+- Servera atbildi atceras ierīcē; vecāka par 30 dienām neko neierobežo. Nekad neapciemojis serveri lietotājs netiek bloķēts.
+- Bez interneta vai pieteikšanās atbildes un reizes gaida rindā ierīcē; aizpildīta anketa uzreiz vairs neierobežo.
+- Servera daļa: migrācija `server/migrations/0002_beta_surveys.sql`, `server/surveys.mjs`.
+- **Klientu un serveri izvieto kopā:** 0.85.0 programma pret jauno serveri beta kodu aktivizēt nevar.
 
 ## Turpināšanas punkts
 
-Zars `claude/project-thread-i44km8`. Kārtība: (1) 0.84.0 testa vidē; (2) 0.85.0 = J4 licences un beta statuss (`server/`, migrācija `0001`); (3) migrācija `0002`: anketas, versijas, atbildes, izņēmumi, licences apturēšana; serveris un testi `licences-serveris.cjs`; (4) programma: nosacījumi pirms aktivizēšanas, anketa, ierobežojums jaunai sesijai (`mayStart`, sākšanas ceļš kopā ar Studio), bezsaistes rinda; (5) ADMIN veidotājs, sadaļa „Beta testētāji”, CSV; (6) privātums, noteikumi, CONTROL aprobācijas soļi.
+Zars `claude/project-thread-i44km8`. Atlicis: pilnais testu komplekts; testa vidē tikai ar īpašnieka „jā” (versiju saskaņo ar Studio darbu); tad aprobācijas soļi CONTROL un pārbaude ar īstu Cloudflare un Google.
