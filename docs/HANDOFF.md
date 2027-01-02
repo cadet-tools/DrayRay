@@ -10,17 +10,17 @@ Lapa ir projekta vadības centrs: paralēlie darbi, rinda uz testa vidi, aprobā
 
 **DRYRAY CONTROL 1.6.1** ([control/README.md](../control/README.md)): izvietots 31.12. plkst. 02:44, aprobācijas glabātuve `cadet-tools/dryray-aprobacija` pieslēgta. Jāņa atzīmes pirms darba nolasa no turienes (`aprobacija/<versija>.json`; `checks` un komentāri bez vērtējuma `notes`) un izvērtēto atzīmē ar `seen`.
 
-**Stāvoklis 02.01.2027.** Testa vidē ir 0.87.0: Jāņa konta licences un beta testētāju anketas, ar Outland 0.86.0 (trases, Studio).
+**Stāvoklis 02.01.2027.** Testa vidē ir 0.88.0: Jāņa konta konti, licences, ADMIN un beta anketas, ar Outland 0.86.0 (trases, Studio).
 
 **Divi Claude konti strādā paralēli** (īpašnieka lēmums 01.01.2027.): [kas ko dara, kas jau izdarīts, kopīgie faili un integrācija](nodosana/PARALELA_IZSTRADE.md).
 
 | Kas | Vērtība |
 |---|---|
 | `main` un publiskā vide | 0.49.3 (programma `dc7840d`) |
-| Testa vide | **0.87.0**, zars `claude/project-thread-r9jpnf` programma `8aecb49`, izvietota 02.01. un pārbaudīta tiešsaistē ([darbs](https://github.com/cadet-tools/DrayRay/actions/runs/53269017548)), [PR 34](https://github.com/cadet-tools/DrayRay/pull/34) (melnraksts); testa API `dryray-api-test` ar D1 `dryray-test` |
-| Ceļā uz testa vidi | 0.88.0 (Jāņa konts): apstiprināta 02.01., iet GitHub pārbaudes (CONTROL D19) |
+| Testa vide | **0.88.0**, zars `claude/project-thread-r9jpnf` programma `b4065ad`, izvietota 02.01. un pārbaudīta ar darbplūsmas dzīvo pārbaudi ([darbs](https://github.com/cadet-tools/DrayRay/actions/runs/53282613934)), [PR 34](https://github.com/cadet-tools/DrayRay/pull/34) (melnraksts); testa API `dryray-api-test` ar D1 `dryray-test` (migrācija `0003`) |
+| Ceļā uz testa vidi | nekas |
 | CONTROL | 1.6.1, zars `claude/project-thread-v2vjrk` |
-| Aprobācija | jaunākie soļi AP-182 līdz AP-186 (0.87.0), AP-174 līdz AP-181 (0.86.0), AP-170 līdz AP-173 (0.85.0), AP-165 līdz AP-169 (0.84.0), AP-160 līdz AP-164 (0.83.0), AP-150 līdz AP-159 (0.82.0); pilnu sarakstu, arī atkārtojamos, rāda CONTROL. Agrāk „nedarbojas” un izlabots: AP-76 (pārbauda ar AP-134 līdz AP-136) |
+| Aprobācija | jaunākie soļi AP-187 līdz AP-193 (0.88.0), AP-182 līdz AP-186 (0.87.0), AP-174 līdz AP-181 (0.86.0), AP-170 līdz AP-173 (0.85.0), AP-165 līdz AP-169 (0.84.0), AP-160 līdz AP-164 (0.83.0), AP-150 līdz AP-159 (0.82.0); pilnu sarakstu, arī atkārtojamos, rāda CONTROL. Agrāk „nedarbojas” un izlabots: AP-76 (pārbauda ar AP-134 līdz AP-136) |
 | Īpašnieka novērojumi 01.01. | balss komandas strādā „diezgan labi kopumā”, darbojas sarkanais lāzers un netveršanas zona; tie ir novērojumi, ne soļu apstiprinājumi ([STATUSS](nodosana/STATUSS.md)) |
 | 1.0 | [apjoms](nodosana/PLANS_1_0.md), mērķis: ap 2027. gada janvāra vidu, neizlaižot pārbaudes |
 | Gaida īpašnieku | [atklātie jautājumi](DRYRAY_NEATRISINATIE.md#jautājumi-īpašniekam-01012027) un aprobācija |
@@ -28,6 +28,7 @@ Lapa ir projekta vadības centrs: paralēlie darbi, rinda uz testa vidi, aprobā
 
 ## Pārbaužu stāvoklis
 
+- 0.88.0 (`b4065ad`) pilnais komplekts GitHub izturēts; testa lapas un API dzīvā pārbaude izturēta (darbplūsmā; no pavediena pārlūkā ar frāzi nav apskatīta). Ar īstu Google kontu nav pārbaudīts.
 - 0.87.0 (`8aecb49`) pilnais komplekts GitHub izturēts; testa API un lapas pārbaude tiešsaistē izturēta. Ar īstu Google kontu licences un anketas nav pārbaudītas.
 - 0.86.0 (ar 0.85.0) (`a27090c`) pilnais komplekts GitHub un lokāli: 198 no 198 grupām, 3681 pārbaude (imitācija).
 - 0.83.0 (`0b0e2ba`) pilnais komplekts GitHub izturēts: 188 no 188 grupām, 3501 pārbaude (imitācija) ([darbs](https://github.com/cadet-tools/DrayRay/actions/runs/53209914035)).
@@ -49,7 +50,7 @@ Lapa ir projekta vadības centrs: paralēlie darbi, rinda uz testa vidi, aprobā
 
 **Nākamais pēc 0.88.0 (L49):** [CADET.LV standarts V1.1](CADET-ACCOUNTS-LICENSING-STANDARD.md), atbilstība pa S01–S18 un trūkumi ir [10. posma uzdevumā](uzdevumi/10_licences.md#cadetlv-standarts-atbilstība). Secība: viena pilna licence un termiņi, piekļuves stāvokļi un apliecības, ADMIN adrese un Access, beta piekļuve, demonstrācija un rezerves kopijas.
 
-**0.88.0 (L45, L46), pārņemšanas punkts:** zarā `claude/project-thread-i44km8` uzbūvēts iekšējais lietotāja ID (`server/migrations/0003_identity.sql`), ieslēgta piekļuves kontrole testa būvē, konta bloks sākuma ekrānā un DRYRAY ADMIN sadaļas ([apraksts](CLOUDFLARE_D1.md#lietotājs-un-identitātes-l45)). Tests: `node tests/audits/visi.cjs licences-serveris`. Atlicis: īpašnieka apstiprinājums; tad pēc [kārtības](nodosana/PARALELA_IZSTRADE.md#7-zari-integrācija-un-testa-vide) CONTROL D19, push uz `r9jpnf`, dzīvā pārbaude, CONTROL A24 ar soļiem no AP-187.
+**0.88.0 (L45, L46), pārņemšanas punkts:** zarā `claude/project-thread-i44km8` uzbūvēts iekšējais lietotāja ID (`server/migrations/0003_identity.sql`), ieslēgta piekļuves kontrole testa būvē, konta bloks sākuma ekrānā un DRYRAY ADMIN sadaļas ([apraksts](CLOUDFLARE_D1.md#lietotājs-un-identitātes-l45)). Tests: `node tests/audits/visi.cjs licences-serveris`. 0.88.0 ir testa vidē (CONTROL D19, A24), gaida aprobāciju.
 
 **Beta programma (L44, 1.0):** testa vidē ar 0.87.0 (anketas, veidotājs, sadaļa „Beta testētāji”), pārbaudīta tikai imitēti; gaida īpašnieka aprobāciju. [Stāvoklis](BETA_PROGRAMMA.md).
 

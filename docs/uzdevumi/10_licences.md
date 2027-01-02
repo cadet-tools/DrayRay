@@ -1,6 +1,6 @@
 # 10. Licences un maksa
 
-**Atbild:** Jāņa Claude konts ([dalījums un sākumpunkts](../nodosana/PARALELA_IZSTRADE.md)). Testa vidē 0.87.0; 0.88.0 (iekšējais ID, ieslēgta kontrole, konta ceļš, ADMIN sadaļas, L45 un L46) zarā, gaida apstiprinājumu. Balstās uz 04. posma Google identitāti. **Spēkā esošais serveris un plāns: [Cloudflare D1](../CLOUDFLARE_D1.md)** (L40, L42).
+**Atbild:** Jāņa Claude konts ([dalījums un sākumpunkts](../nodosana/PARALELA_IZSTRADE.md)). Testa vidē 0.88.0 (iekšējais ID, ieslēgta kontrole, konta ceļš, ADMIN sadaļas, L45 un L46), gaida aprobāciju. Balstās uz 04. posma Google identitāti. **Spēkā esošais serveris un plāns: [Cloudflare D1](../CLOUDFLARE_D1.md)** (L40, L42).
 
 **Jāņa lēmumi 01.01.2027. (aizstāj zemāk rakstīto, kur atšķiras):**
 
@@ -36,7 +36,7 @@ Testi: divi izmēģinājumi, trešais bloķēts, vecie rezultāti redzami; kods,
 
 ## CADET.LV standarts: atbilstība
 
-Spēkā esošais [standarts V1.1](../CADET-ACCOUNTS-LICENSING-STANDARD.md) (L49, 02.01.; aizstāj V1.0). Tas aizstāj šajā failā agrāk rakstīto par individuālo un vadītāja licenci (DRYRAY ir **viena pilna licence**, S08) un pēctermiņu (**nav**). Atbildīgais: Jāņa konts. Stāvoklis: 0.88.0, zars `claude/project-thread-i44km8`, pārbaudīts tikai ar imitāciju; nav aprobēts ar īstiem Google kontiem un nav publicēts.
+Spēkā esošais [standarts V1.1](../CADET-ACCOUNTS-LICENSING-STANDARD.md) (L49, 02.01.; aizstāj V1.0). Tas aizstāj šajā failā agrāk rakstīto par individuālo un vadītāja licenci (DRYRAY ir **viena pilna licence**, S08) un pēctermiņu (**nav**). Atbildīgais: Jāņa konts. Stāvoklis: 0.88.0 testa vidē, pārbaudīts tikai ar imitāciju; nav aprobēts ar īstiem Google kontiem un nav publicēts.
 
 | S | CONTROL | Ir | Trūkst vai risks |
 |---|---|---|---|
