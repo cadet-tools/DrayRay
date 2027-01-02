@@ -13,23 +13,33 @@ const button = (key, run, cls, attrs = {}) => { const b = t('button', key, { typ
 const field = (id, key, node) => h('div', { class: 'field-row' }, t('label', key, { for: id }), node);
 const select = (id, pairs) => h('select', { id }, ...pairs.map(([value, key]) => t('option', key, { value })));
 const number = (id, value, max) => h('input', { id, type: 'number', min: 0, max, value });
-const STATUSES = ['beta', 'other', 'paused', 'expired', 'revoked', 'none'];
+const STATUSES = ['beta', 'other', 'pending', 'paused', 'expired', 'revoked', 'none'];
 const TABS = ['overview', 'users', 'licences', 'system'];
 let tab = 'overview'; // paliek, atgriežoties panelī
 
-// Licences parametri: gan jaunam kodam, gan izsniegšanai lietotājam.
+// Licences parametri: gan jaunam kodam, gan izsniegšanai lietotājam. Licence ir viena un pilna; jāizvēlas tikai termiņš.
 function terms(prefix) {
-  const role = select(`${prefix}Role`, [['leader', 'lic.roleLeader'], ['personal', 'lic.rolePersonal']]);
+  const term = select(`${prefix}Term`, [['activation', 'lic.termActivation'], ['fixed', 'lic.termFixed'], ['forever', 'lic.termForever']]);
   const billing = select(`${prefix}Billing`, [['paid', 'lic.paid'], ['free', 'lic.free'], ['discount', 'lic.discount'], ['beta', 'lic.beta']]);
   const discount = number(`${prefix}Discount`, 0, 100), days = number(`${prefix}Days`, 365, 3660);
+  const starts = h('input', { id: `${prefix}Starts`, type: 'date' }), ends = h('input', { id: `${prefix}Ends`, type: 'date' });
   const note = h('input', { id: `${prefix}Note`, type: 'text', maxlength: 200 });
+  const daysRow = field(`${prefix}Days`, 'lic.days', days), startsRow = field(`${prefix}Starts`, 'lic.starts', starts), endsRow = field(`${prefix}Ends`, 'lic.ends', ends);
+  const show = () => {
+    daysRow.classList.toggle('hidden', term.value !== 'activation');
+    for (const row of [startsRow, endsRow]) row.classList.toggle('hidden', term.value !== 'fixed');
+  };
+  term.addEventListener('change', show);
   // Beta licencei termiņš ir obligāts: piedāvā 90 dienas.
-  billing.addEventListener('change', () => { if (billing.value === 'beta') days.value = 90; });
+  billing.addEventListener('change', () => { if (billing.value === 'beta') { days.value = 90; if (term.value === 'forever') term.value = 'activation'; show(); } });
+  show();
+  // Datumi ir pilnas dienas šī datora laikā: no sākuma dienas 00:00 līdz beigu dienas beigām.
+  const at = (input, time) => (input.value ? Date.parse(`${input.value}T${time}`) : 0);
+  const value = () => ({ term: term.value, billing: billing.value, discount: Number(discount.value), days: Number(days.value), starts: at(starts, '00:00:00'), ends: at(ends, '23:59:59'), note: note.value });
   return {
-    days, billing, discount,
-    fields: [field(`${prefix}Role`, 'lic.role', role), field(`${prefix}Billing`, 'lic.billing', billing), field(`${prefix}Discount`, 'lic.discountField', discount),
-      field(`${prefix}Days`, 'lic.days', days), field(`${prefix}Note`, 'lic.note', note)],
-    value: () => ({ role: role.value, billing: billing.value, discount: Number(discount.value), days: Number(days.value), note: note.value })
+    days, billing, value,
+    fields: [field(`${prefix}Billing`, 'lic.billing', billing), field(`${prefix}Discount`, 'lic.discountField', discount),
+      field(`${prefix}Term`, 'lic.term', term), daysRow, startsRow, endsRow, field(`${prefix}Note`, 'lic.note', note)]
   };
 }
 
@@ -43,36 +53,57 @@ export function adminPanel(fail) {
 
   // Licences un kodi
   const create = terms('new');
-  const form = h('form', { class: 'account-form', id: 'createForm' }, ...create.fields, t('button', 'lic.create', { type: 'submit', class: 'go' }));
+  const email = h('input', { id: 'newEmail', type: 'email', maxlength: 254, autocomplete: 'off' });
+  const form = h('form', { class: 'account-form', id: 'createForm' }, field('newEmail', 'lic.email', email), ...create.fields, t('button', 'lic.create', { type: 'submit', class: 'go' }));
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     try {
-      const { code } = await call('create', create.value());
-      setStatus(status, 'lic.created', 'ok', { code });
+      // Ar e-pastu licence gaida šīs adreses īpašnieka pieslēgšanos; bez e-pasta rodas kods.
+      const { code } = await call('create', { ...create.value(), email: email.value.trim() });
+      if (code) setStatus(status, 'lic.created', 'ok', { code });
+      else { setStatus(status, 'lic.reserved', 'ok', { email: email.value.trim() }); email.value = ''; }
       await load();
     } catch (error) { fail(status, error); }
   });
+  const fact = (key, date) => t('span', key, {}, { date: day(date) });
+  // Termiņš: izsniegšanas, plānotā sākuma, aktivizācijas un beigu datums ir atsevišķi.
+  const termFacts = (r) => [
+    fact('lic.issued', r.created),
+    r.term === 'fixed' ? fact('lic.from', r.starts) : null,
+    r.term === 'activation' && !r.activated ? t('span', 'lic.afterFirst', {}, { n: r.days }) : null,
+    r.activated ? fact('lic.activated', r.activated) : null,
+    r.term === 'forever' ? t('span', 'lic.forever') : r.until === null ? null : fact('lic.until', r.until)
+  ];
   const licenceRow = (r) => {
     const note = h('input', { type: 'text', maxlength: 200, value: r.note, class: 'licence-note', 'aria-label': 'note' });
-    return item(`DR-…-${r.hint}${r.email ? ` · ${r.email}` : ''}`, [
-      t('span', r.role === 'leader' ? 'lic.roleLeader' : 'lic.rolePersonal'),
+    const reason = h('input', { type: 'text', maxlength: 200, class: 'licence-reason' });
+    const who = r.email || r.reserved;
+    return item(`DR-…-${r.hint}${who ? ` · ${who}` : ''}`, [
       t('span', `lic.${r.billing}`),
       r.billing === 'discount' ? t('span', 'lic.percent', {}, { n: r.discount }) : null,
-      !r.used ? t('span', 'lic.unused') : r.until === null ? t('span', 'lic.forever') : t('span', 'lic.until', {}, { date: day(r.until) }),
+      r.used ? null : t('span', r.reserved ? 'lic.waiting' : 'lic.unused'),
+      ...termFacts(r),
       r.paid ? t('span', 'lic.isPaid') : null,
       r.paused ? t('span', 'lic.isPaused') : null,
-      r.revoked ? t('span', 'lic.isRevoked') : null
-    ], [h('div', { class: 'row' }, note, button('adm.saveNote', () => change('change', { what: 'note', id: r.id, value: note.value })))], [
+      r.revoked ? t('span', 'lic.isRevoked') : null,
+      r.revoked && r.reason ? raw('span', r.reason) : null
+    ], [h('div', { class: 'row' }, note, button('adm.saveNote', () => change('change', { what: 'note', id: r.id, value: note.value }))),
+      r.revoked ? null : h('label', { class: 'field-row' }, t('span', 'lic.reason'), reason)], [
       button(r.paid ? 'lic.unmarkPaid' : 'lic.markPaid', () => change('change', { what: 'paid', id: r.id, value: !r.paid })),
-      button('lic.extend', () => change('change', { what: 'extend', id: r.id, value: Number(create.days.value) })),
+      r.term === 'forever' ? null : button('lic.extend', () => change('change', { what: 'extend', id: r.id, value: Number(create.days.value) })),
+      r.term === 'forever' || r.billing === 'beta' ? null : button('lic.makeForever', async () => {
+        if (await confirmAction({ title: 'dlg.foreverTitle', text: 'dlg.foreverText', ok: 'lic.makeForever', okClass: 'go' })) await change('change', { what: 'forever', id: r.id });
+      }),
       button(r.paused ? 'lic.resume' : 'lic.pause', () => change('change', { what: 'pause', id: r.id, value: !r.paused })),
       // Pārveido pēc augšā izvēlētās apmaksas, atlaides un termiņa.
       r.billing === 'beta' ? button('lic.convert', async () => {
         if (create.billing.value === 'beta') { setStatus(status, 'lic.convertPick', 'warn'); return; }
-        if (await confirmAction({ title: 'dlg.convertTitle', text: 'dlg.convertText', ok: 'lic.convert', okClass: 'go' })) await change('change', { what: 'convert', id: r.id, value: create.billing.value, days: Number(create.days.value), discount: Number(create.discount.value) });
+        const { note: _, ...next } = create.value();
+        if (await confirmAction({ title: 'dlg.convertTitle', text: 'dlg.convertText', ok: 'lic.convert', okClass: 'go' })) await change('change', { ...next, what: 'convert', id: r.id, value: next.billing });
       }) : null,
       button(r.revoked ? 'lic.restore' : 'lic.revoke', async () => {
-        if (r.revoked || await confirmAction({ title: 'dlg.revokeTitle', text: 'dlg.revokeText', ok: 'lic.revoke' })) await change('change', { what: 'revoke', id: r.id, value: !r.revoked });
+        if (!r.revoked && !reason.value.trim()) { setStatus(status, 'lic.err.reason', 'warn'); reason.focus(); return; }
+        if (r.revoked || await confirmAction({ title: 'dlg.revokeTitle', text: 'dlg.revokeText', ok: 'lic.revoke' })) await change('change', { what: 'revoke', id: r.id, value: !r.revoked, reason: reason.value });
       }, r.revoked ? null : 'danger')
     ], r.id);
   };

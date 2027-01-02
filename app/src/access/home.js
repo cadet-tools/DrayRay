@@ -9,13 +9,21 @@ const t = (tag, key, attrs = {}, params) => { const n = h(tag, attrs); put(n, ke
 const go = (key, href, cls = 'btn-link') => { const a = link(href, { class: cls, 'data-route': href.slice(2) }); put(a, key); return a; };
 export const day = (ms) => new Date(Number(ms)).toLocaleDateString(getLang() === 'lv' ? 'lv-LV' : 'en-GB');
 
+const DAY = 86400000;
+const WARN_DAYS = 30; // no šī brīža rāda, cik dienu atlicis (standarts: 30, 7 un 1)
+
 // Licences stāvoklis vienā rindā.
 export function licenceLine(node, state) {
+  const until = state?.licence?.until ?? null;
+  const left = until === null ? Infinity : Math.ceil((until - Date.now()) / DAY);
+  node.classList.toggle('ending', !state?.owner && left <= WARN_DAYS);
   if (!state) put(node, 'lic.unknown');
   else if (state.owner) put(node, 'lic.owner');
   else if (state.blocked) put(node, 'lic.blocked');
-  else if (state.licence?.beta) put(node, 'lic.betaUntil', { date: day(state.licence.until) });
-  else if (state.licence) put(node, state.licence.until === null ? `lic.${state.licence.role}` : `lic.${state.licence.role}Until`, { date: state.licence.until === null ? '' : day(state.licence.until) });
+  else if (state.licence && left <= WARN_DAYS) put(node, 'lic.ending', { n: Math.max(1, left), date: day(until) });
+  else if (state.licence?.beta) put(node, 'lic.betaUntil', { date: day(until) });
+  else if (state.licence) put(node, until === null ? 'lic.full' : 'lic.fullUntil', { date: until === null ? '' : day(until) });
+  else if (['pending', 'paused', 'revoked', 'expired'].includes(state.state)) put(node, `lic.state.${state.state}`, { n: state.trialsLeft });
   else put(node, 'lic.trials', { n: state.trialsLeft });
   return node;
 }

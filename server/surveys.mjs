@@ -80,9 +80,14 @@ export const SURVEY_ACTIONS = {
   }
 };
 
-// Licences stāvoklis vienam vārdam: derīga beta, cita derīga, apturēta, atsaukta, beigusies vai nav.
-export const STATUS = (col, now) => `COALESCE((SELECT CASE WHEN l.revoked = 1 THEN 'revoked' WHEN l.paused = 1 THEN 'paused' WHEN l.until IS NOT NULL AND l.until <= ${Math.round(now)} THEN 'expired' WHEN l.billing = 'beta' THEN 'beta' ELSE 'other' END
-  FROM licences l WHERE l.user_id = ${col} ORDER BY l.revoked, l.paused, l.until IS NOT NULL AND l.until <= ${Math.round(now)}, l.used DESC LIMIT 1), 'none')`;
+// Licences stāvoklis vienam vārdam: derīga beta, cita derīga, gaida sākumu, apturēta, atsaukta, beigusies vai nav.
+export const STATUS = (col, now) => {
+  const at = Math.round(now);
+  const over = `(l.until IS NOT NULL AND l.until <= ${at})`;
+  const waits = `((l.term = 'fixed' AND l.starts > ${at}) OR (l.term = 'activation' AND l.activated IS NULL))`;
+  return `COALESCE((SELECT CASE WHEN l.revoked = 1 THEN 'revoked' WHEN l.paused = 1 THEN 'paused' WHEN ${over} THEN 'expired' WHEN ${waits} THEN 'pending' WHEN l.billing = 'beta' THEN 'beta' ELSE 'other' END
+  FROM licences l WHERE l.user_id = ${col} ORDER BY l.revoked, l.paused, ${over}, ${waits}, l.used DESC LIMIT 1), 'none')`;
+};
 
 export const SURVEY_OWNER_ACTIONS = {
   // Beta testētāju saraksts: licence, pēdējā aktivitāte, aizpildītās un neaizpildītās anketas.

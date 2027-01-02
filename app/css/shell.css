@@ -92,6 +92,7 @@ html.phone .foot{min-height:44px}
 #infoBody .info-cards h2{margin:0;font-size:1.25em}
 .info-cards ul{margin:0}
 .access-now{align-self:stretch;padding:12px 16px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--go);font-weight:600}
+.access-now.ending,#whoLicence.ending{border-left:4px solid var(--warn);padding-left:12px}
 
 /* Uzdevuma pilnekrānā (tāfele) paliek tikai uzdevums. */
 :root:fullscreen body[data-screen=edu]{--bar-h:0px}

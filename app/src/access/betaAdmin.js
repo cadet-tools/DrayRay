@@ -21,7 +21,7 @@ export const sampleSurvey = () => ({
   audience: 'beta', required: true, blocks: true, first_uses: 3, repeat_days: 14, repeat_uses: 0, deadline: null, active: false, title: text('srv.q.title'),
   questions: SAMPLE.map(([id, type, required]) => ({ id, type, required, text: text(`srv.q.${id}`) }))
 });
-const STATUSES = ['beta', 'other', 'paused', 'expired', 'revoked', 'none'];
+const STATUSES = ['beta', 'other', 'pending', 'paused', 'expired', 'revoked', 'none'];
 
 // Kopsavilkums pa anketām un jautājumiem: vidējais un tā dinamika pa mēnešiem, izvēļu skaiti, komentāri.
 export function summarize(responses) {

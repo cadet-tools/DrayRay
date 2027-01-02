@@ -6,8 +6,7 @@ export default {
     ['table', [['Piekļuve', 'Kam paredzēta'],
       ['Publiskā izstrādes versija', 'Ar īstu kameru; šobrīd bez reģistrācijas un maksas, kamēr licences nav ieviestas'],
       ['2 bezmaksas izmēģinājumi', 'Treniņš vai nodarbība pēc pieslēgšanās'],
-      ['Personīgā licence', 'Individuāliem treniņiem'],
-      ['Vadītāja licence', 'Grupas nodarbībām'],
+      ['Licence', 'Viena pilna licence: individuālie treniņi un grupas nodarbības'],
       ['Organizācijas vieta', 'Klubi un skolas ar oficiālajiem e-pastiem'],
       ['Grupas dalībnieks', 'Piedalās vadītāja nodarbībā bez maksas']]]
   ],
@@ -17,8 +16,7 @@ export default {
     ['table', [['Access', 'Meant for'],
       ['Public development version', 'With a real camera; for now without registration or payment, until licences are introduced'],
       ['2 free trials', 'A training or a lesson after signing in'],
-      ['Personal licence', 'Individual training'],
-      ['Leader licence', 'Group lessons'],
+      ['Licence', 'One full licence: individual training and group lessons'],
       ['Organisation seat', 'Clubs and schools with official email addresses'],
       ['Group participant', "Takes part in a leader's lesson free of charge"]]]
   ]

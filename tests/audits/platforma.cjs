@@ -140,7 +140,7 @@ const G = {
     const links = () => p.$$eval('#infoBody a[data-route]', (l) => l.map((a) => a.dataset.route).join());
     ok('bez konta: saite uz pieteikšanos', !(await p.$('#infoBody dl')) && await links() === 'pieteikties,konts-privatums,piekluve', await links());
     await p.click('#infoBody a[data-route=piekluve]'); await page(p, 'piekluve');
-    ok('piekļuves statuss bez konta', /bez konta/.test(await text(p, '#accessNow')) && await p.$$eval('#infoBody tbody tr', (l) => l.length) === 6);
+    ok('piekļuves statuss bez konta', /bez konta/.test(await text(p, '#accessNow')) && await p.$$eval('#infoBody tbody tr', (l) => l.length) === 5);
     await p.evaluate(() => { location.hash = '#/konts'; }); await page(p, 'konts');
 
     // Pieteikta lietotāja skatu pārbauda ar testa sniedzēju. Programmā ir Google sniedzējs, bet neviens nav pieteicies.
