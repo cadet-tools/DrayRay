@@ -171,6 +171,39 @@ for i in items:
         i['id'], cell(i['t']), cell(i['pt']), cell(i.get('ver') or ('vēl nav uzbūvēts' if not built else '')), device(i),
         'jā' if i.get('facts', {}).get('auto') else '–', istat(i), 'jā, pašreizējā versijā' if ok else '–', cell(bugs_for(i)),
         cell(((i.get('d') or '') + ' ' + (ev or '')) if ok else '')))
+# Atlikusī 1.0 aprobācija: unikāli soļi bez īpašnieka „strādā”, sadalīti pēc tā, kas pārbaudei vajadzīgs (data.steps[].need).
+NEED = {'L': 'lāzers', 'P': 'izdrukāti mērķi', 'T': 'telefons', 'K': 'vairākas kameras', 'I': 'IR aprīkojums', 'J': 'projektors'}
+byid = {i['id']: i for i in work}
+open_bugs = {r for b in d['bugs'] if b['st'] == 'planned' for r in b.get('items', []) if r != '11-01'}
+left = [x for x in d['steps'] if checks.get(x['id'], {}).get('result') != 'ok']
+blocked = [x for x in left if open_bugs & set(x['req'])]
+def grp(x):
+    n = x.get('need') or []
+    if all(r.startswith(('04-', '10-')) and r not in ('04-01', '04-02', '04-05') for r in x['req']): return 1
+    if 'I' in n or 'J' in n: return 5
+    if 'K' in n: return 4
+    if 'T' in n: return 3
+    return 2 if n else 0
+GR = ['Pietiek ar datoru, pārlūku un vienu kameru', 'Google konti, Drive, licences, ADMIN (īsts Google konts, dažiem soļiem divi)', 'Lāzers un izdrukāti mērķi',
+      'Telefoni un dalībnieki', 'Vairākas kameras', 'IR aprīkojums vai projektors']
+def rng(ids):
+    return ', '.join(sorted(ids, key=lambda s: int(s.split('-')[1])))
+def autoc(l):
+    return sum(all(byid.get(r, {}).get('facts', {}).get('auto') for r in x['req']) for x in l)
+short = ['', '## Īsais saraksts: atlikusī 1.0 aprobācija', '',
+         'Soļi, kuriem CONTROL reģistrā vēl nav tava „strādā”: **%d no %d**. Panelī saglabātās atzīmes ir noteicošās; vienkāršāk iet pa grupām, katrai sagatavojot vajadzīgo vienu reizi.' % (len(left), len(d['steps'])), '',
+         '**Automātiski pārbaudīts** nozīmē: programma ar imitētu kameru, lāzeru, telefonu vai Google dara gaidīto. **Praktiskā pārbaude** katram solim vajadzīga tik un tā; automātiskā to neaizstāj.', '',
+         '| Kas vajadzīgs pārbaudei | Soļi | No tiem automātiski pārbaudīti | AP numuri |', '|---|---|---|---|']
+for g, title in enumerate(GR):
+    l = [x for x in left if grp(x) == g and x not in blocked]
+    short.append('| %s | %d | %d | %s |' % (title, len(l), autoc(l), rng([x['id'] for x in l])))
+short += ['| Vēl nepārbaudi: gaida uztveršanas labojumus (11. posms) | %d | – | %s |' % (len(blocked), rng([x['id'] for x in blocked])), '',
+          '**Ieteicamā secība:** 1) dators un pārlūks; 2) Google un licences; 3) lāzers un mērķi; 4) telefoni; 5) vairākas kameras; 6) IR un projektors.', '',
+          '**Vēl nav uzbūvēts, tāpēc soļu nav** (arī tas vajadzīgs līdz 1.0):', '']
+short += ['- %s %s%s' % (i['id'], cell(i['t']), ' (uzbūvēts pa daļām)' if i['st'] == 'doing' else '') for i in need if not i.get('facts', {}).get('built') and 'built' not in i.get('na', [])
+          and not any(i['id'] in x['req'] for x in d['steps']) and i['id'] not in ('11-01', 'K-08')]
+k = out.index('## A. Pa prasībām un moduļiem')
+out[k:k] = short[1:] + ['']
 out += ['', '## B. Konkrētie testa versiju soļi (CONTROL `approvals[]`)', '',
         '| ID | Pārbaude un kritērijs | Versijas | Rezultāts | Piezīme |', '|---|---|---|---|---|']
 for k in sorted(checks, key=lambda s: int(s.split('-')[1])):

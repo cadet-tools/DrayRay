@@ -12,7 +12,6 @@ Jaunākie; kur atšķiras no 30.12., spēkā ir šie.
 - **L31.** Licences izsniedz manuāli; īpašnieka panelī kodi, atlaides un bezmaksas licences. Automatizēta pārdošana pēc 1.0.
 - **L32.** Bezsaistes licences apliecība uz 30 dienām ir 1.0.
 - **L33.** Arduino un citu ārējo mērķu integrācija pēc 1.0; 13. posms vairs nav 1.0 daļa.
-- **L44.** (02.01.) Beta testētāju programma ar obligātām anketām, anketu veidotāju un statistiku ir 1.0 ([prasība](../BETA_PROGRAMMA.md)).
 - **L35.** Katram vadītājam sava licence; viena licence vairākiem vadītājiem pēc 1.0.
 - **L36.** Bez interneta strādā viss treniņš, arī mērķa atrašana un lāzera uztveršana.
 - **L37.** Nodarbību dati ar dalībnieku vārdiem sinhronizējas vadītāja Google Drive starp viņa ierīcēm; pēc 1.0 veidu pārskatīs.
@@ -39,7 +38,7 @@ L36 (01.01.2027.): bez interneta jāstrādā visam treniņam. Savienojumu bez in
 
 Testa un publiskajā vidē mērķa atrašanas bibliotēka jau ir vietnes pašas fails; trūkst lapas atvēršanas bez interneta ([izvērtējums](../DRYRAY_BEZSAISTE.md)).
 
-## Līdz 1.0: vēl jāizdara vai jāaprobē (102)
+## Līdz 1.0: vēl jāizdara vai jāaprobē (110)
 
 | ID | Posms | Prasība | Statuss |
 |---|---|---|---|
@@ -58,12 +57,12 @@ Testa un publiskajā vidē mērķa atrašanas bibliotēka jau ir vietnes pašas 
 | T-15 | T | 10 sekunžu atskaite tveršanas laukumam | gaida aprobāciju |
 | T-16 | T | Tuvināšanas poga loga augšējā pogu rindā, nevis kameras attēla vidū | gaida aprobāciju |
 | 03-14 | 03 | Darbs bez interneta (03.f), QR abos virzienos | plānots: pēc tiešsaistes funkcijām; vieta plānā augstāk |
-| 03-15 | 03 | Lapa atveras bez interneta, un tajā strādā mērķa atrašana un lāzera uztveršana | passed |
-| 04-03 | 04 | Google pieslēgšanās klients tavā kontā | uzbūvēts |
-| 04-04 | 04 | Pieslēgšanās ar Google un sinhronizācija ar Drive | passed |
+| 03-15 | 03 | Lapa atveras bez interneta, un tajā strādā mērķa atrašana un lāzera uztveršana | gaida aprobāciju |
+| 04-03 | 04 | Google pieslēgšanās klients tavā kontā | gaida aprobāciju |
+| 04-04 | 04 | Pieslēgšanās ar Google un sinhronizācija ar Drive | gaida aprobāciju |
 | 04-05 | 04 | Progresa līkne, datu lejupielāde un dzēšana | gaida aprobāciju |
 | 04-06 | 04 | Vēsturi saglabāt Google kontā (arī dalībniekam) | izstrādē |
-| 04-08 | 04 | Vadītāja nodarbību dati ar dalībnieku vārdiem sinhronizējas starp viņa ierīcēm caur Google Drive | passed |
+| 04-08 | 04 | Vadītāja nodarbību dati ar dalībnieku vārdiem sinhronizējas starp viņa ierīcēm caur Google Drive | gaida aprobāciju |
 | 05-01 | 05 | Individuālie veidi un seši dueļi | gaida aprobāciju |
 | 05-02 | 05 | Taktiskie vingrinājumi ar laiku un signālu | gaida aprobāciju |
 | 05-03 | 05 | Jauni mērķi: silueti, ķīlnieks, galva, figūras ar cipariem, punkti 1–10, sektoru disks, vadības lapa | gaida aprobāciju |
@@ -72,7 +71,7 @@ Testa un publiskajā vidē mērķa atrašanas bibliotēka jau ir vietnes pašas 
 | 05-06 | 05 | Vingrinājumi vadītāja nodarbībā | gaida aprobāciju |
 | 06-01 | 06 | Vairākas kameras: plāns apstiprināts un uzbūvēts | gaida aprobāciju |
 | 06-02 | 06 | Vairākas kameras individuālajā un vadītāja režīmā, vingrinājumi pa kamerām | izstrādē |
-| 06-03 | 06 | Trases ar stacijām, laiks starp tām, «šaut / nešaut» un secība | plānots |
+| 06-03 | 06 | Trases ar stacijām, laiks starp tām, «šaut / nešaut» un secība | gaida aprobāciju |
 | 06-04 | 06 | Vairākām kamerām der gan telefoni, gan USB kameras | gaida aprobāciju |
 | 06-06 | 06 | Līdz 12 mērķiem katrai personai, ar atšķirīgiem stūru kodiem | gaida aprobāciju |
 | 06-07 | 06 | Poga, kas izvēlēto kameru izliek lielajā logā; lielais laukums sadalās pa kamerām un vienā logā var redzēt abus mērķus | gaida aprobāciju |
@@ -102,8 +101,8 @@ Testa un publiskajā vidē mērķa atrašanas bibliotēka jau ir vietnes pašas 
 | 07-04 | 07 | Studio ir sava ieeja rīkā | gaida aprobāciju |
 | 07-05 | 07 | Poga «drukāt visu bibliotēku» | gaida aprobāciju |
 | 07-06 | 07 | Drukājot visu komplektu, var izvēlēties, cik mērķus ar atšķirīgiem kodiem drukāt (ne obligāti 12 no katra) | gaida aprobāciju |
-| 07-07 | 07 | Uztveršana 5.–48. stūru kodu komplektam | plānots |
-| 07-08 | 07 | Punkti pēc mērķa zonām | plānots |
+| 07-07 | 07 | Uztveršana 5.–48. stūru kodu komplektam | gaida aprobāciju |
+| 07-08 | 07 | Punkti pēc mērķa zonām | gaida aprobāciju |
 | 07-09 | 07 | Studio no loga atver tā loga iestatīšanu, no augšējā paneļa kopējo; vizualizācijas un skaidrojumi | gaida aprobāciju |
 | 07-10 | 07 | Ceļvedis lietotājam, līdzīgs RouteMaster. Apstiprināts: divos soļos pēc lielo izmaiņu apvienošanas; vispirms sākuma ekrāns un «Pirmā iepazīšanās», pēc tavas pārbaudes pārējais. Ikona izvēlnē, sadaļas ceļvedis no sadaļas, kopējais progress, ritināšana telefonā, jaunumu atzīme | gaida aprobāciju |
 | 07-11 | 07 | Studio ST01–ST16, 1. solis: scenāriju bibliotēka, priekšskatījums, imports un eksports (zars claude/project-thread-pm6k14, docs/uzdevumi/07_studio.md) | gaida aprobāciju |
@@ -114,11 +113,19 @@ Testa un publiskajā vidē mērķa atrašanas bibliotēka jau ir vietnes pašas 
 | 09-02 | 09 | Nodarbība ar visiem uzdevumu veidiem, dueļiem un trasēm | plānots |
 | 09-03 | 09 | Rezultātu tabula PDF un CSV | gaida aprobāciju |
 | 09-04 | 09 | Dalībnieka QR uz savu pārskatu ar «Saglabāt sev» | plānots |
-| 10-01 | 10 | Licenču serveris: divi izmēģinājumi kontam, licenču kodi, pārbaude serverī; izmēģinājumu dati saglabājas | plānots |
+| 10-01 | 10 | Licenču serveris: divi izmēģinājumi kontam, licenču kodi, pārbaude serverī; izmēģinājumu dati saglabājas | gaida aprobāciju |
 | 10-02 | 10 | Cenas un licences veids (tavs lēmums) | atlikts (CONTROL L1), bet vajadzīgs līdz 1.0 |
-| 10-03 | 10 | Īpašnieka panelis: licenču kodi, atlaides un bezmaksas licences; licences izsniedz manuāli | plānots |
-| 10-04 | 10 | Licences apliecība darbam bez interneta uz 30 dienām | plānots |
-| 10-05 | 10 | Programmas tekstos un noteikumos divi izmēģinājumi, nevis trīs (LV un EN) | passed |
+| 10-03 | 10 | Īpašnieka panelis: licenču kodi, atlaides un bezmaksas licences; licences izsniedz manuāli | gaida aprobāciju |
+| 10-04 | 10 | Licences apliecība darbam bez interneta uz 30 dienām | gaida aprobāciju |
+| 10-05 | 10 | Programmas tekstos un noteikumos divi izmēģinājumi, nevis trīs (LV un EN) | gaida aprobāciju |
+| 10-08 | 10 | Licences, izmēģinājumi, beta un lietotāji pie iekšējā DRYRAY ID; vēlāk vairāki pieteikšanās veidi bez apvienošanas pēc e-pasta | gaida aprobāciju |
+| 10-09 | 10 | Vienots konta ceļš sākuma ekrānā, ieslēgta licences kontrole testa vidē un DRYRAY ADMIN četrās sadaļās | gaida aprobāciju |
+| 10-10 | 10 | Viena pilna licence; piešķiršana arī pēc e-pasta pirms reģistrācijas; fiksēts, no aktivizācijas skaitīts un beztermiņa termiņš; brīdinājumi 30, 7 un 1 dienu iepriekš; pēctermiņa nav | gaida aprobāciju |
+| 10-11 | 10 | Izmēģinājumu skaits un termiņš regulējams ADMIN, papildu izmēģinājumi lietotājam | gaida aprobāciju |
+| 10-12 | 10 | ADMIN savā adresē ar Cloudflare Access un divpakāpju apstiprinājumu; darbību žurnāls, sesijas | plānots |
+| 10-13 | 10 | D1 ikdienas rezerves kopijas atsevišķi, atjaunošanas pārbaude un statuss ADMIN | plānots |
+| 10-14 | 10 | Demonstrācija bez konta ar izdomātiem datiem | plānots |
+| 10-15 | 10 | Beta testētāji testa vidē pieslēdzas ar Google, ne kopīgo frāzi | plānots |
 | 11-01 | 11 | Praktiskā sistēmas un drošības pārbaude ar īstu aprīkojumu | izstrādē |
 | 11-03 | 11 | K1: nekustīgs gaišs laukums bloķē trāpījumus | plānots |
 | 11-04 | 11 | K2: IR profils bez manuālas ekspozīcijas neieskaita | plānots |

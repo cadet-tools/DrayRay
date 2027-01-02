@@ -340,8 +340,9 @@ const G = {
     await p.reload(); await p.waitForSelector('.hist-item');
     ok('vēsture saglabājas pēc pārlādēšanas', (await p.$$('.hist-item')).length === 1);
     await p.click('#histClear');
+    await p.waitForSelector('#confirmDlg[open]');
     ok('dzēšana prasa apstiprinājumu', (await p.$$('.hist-item')).length === 1);
-    await p.click('#histClear');
+    await p.click('#confirmOk');
     await p.waitForSelector('.hist-empty');
     noErrors(p);
 

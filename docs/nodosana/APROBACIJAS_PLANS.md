@@ -1,10 +1,44 @@
 # Aprobācijas plāns
 
-Ģenerēts ar [registri.py](registri.py). Testa versija: **0.83.0**. Aprobāciju atzīmē tikai [DRYRAY CONTROL](https://dryray-control.cadet-latvia.workers.dev); šis ir pilnais saraksts, no kā veidot punktus, un pamats P16–P25 režīmam.
+Ģenerēts ar [registri.py](registri.py). Testa versija: **0.91.0**. Aprobāciju atzīmē tikai [DRYRAY CONTROL](https://dryray-control.cadet-latvia.workers.dev); šis ir pilnais saraksts, no kā veidot punktus, un pamats P16–P25 režīmam.
 
 Statusi: Nav pārbaudīts, Aprobācija uzsākta, Aprobēts, Aprobēts ar piezīmēm, Neizturēja pārbaudi, Gaida labojumu, Gaida atkārtotu aprobāciju, Bloķēts, Nav attiecināms (ar pamatojumu). Automātiska pārbaude nav aprobācija. Agrāks apstiprinājums neattiecas automātiski uz jaunu versiju: ja iespēja mainīta, statusu maina uz „Gaida atkārtotu aprobāciju” un veco ierakstu patur; nesaistīts labojums aprobāciju neanulē.
 
 **Kopējais pieņemšanas kritērijs** katram punktam: ar īstu ierīci darbība notiek, kā aprakstīts prasībā, latviski un angliski, bez dizaina defektiem datorā (1366×768) un telefonā (390×844). Šaurāks kritērijs, ja tāds ir, rakstīts posma uzdevumā.
+
+## Īsais saraksts: atlikusī 1.0 aprobācija
+
+Soļi, kuriem CONTROL reģistrā vēl nav tava „strādā”: **196 no 200**. Panelī saglabātās atzīmes ir noteicošās; vienkāršāk iet pa grupām, katrai sagatavojot vajadzīgo vienu reizi.
+
+**Automātiski pārbaudīts** nozīmē: programma ar imitētu kameru, lāzeru, telefonu vai Google dara gaidīto. **Praktiskā pārbaude** katram solim vajadzīga tik un tā; automātiskā to neaizstāj.
+
+| Kas vajadzīgs pārbaudei | Soļi | No tiem automātiski pārbaudīti | AP numuri |
+|---|---|---|---|
+| Pietiek ar datoru, pārlūku un vienu kameru | 49 | 49 | AP-03, AP-04, AP-06, AP-21, AP-25, AP-36, AP-39, AP-40, AP-41, AP-48, AP-50, AP-55, AP-56, AP-76, AP-77, AP-78, AP-80, AP-81, AP-82, AP-84, AP-86, AP-87, AP-88, AP-94, AP-107, AP-108, AP-109, AP-112, AP-113, AP-114, AP-117, AP-121, AP-122, AP-123, AP-124, AP-126, AP-128, AP-129, AP-130, AP-131, AP-132, AP-134, AP-135, AP-136, AP-138, AP-148, AP-162, AP-163, AP-168 |
+| Google konti, Drive, licences, ADMIN (īsts Google konts, dažiem soļiem divi) | 33 | 29 | AP-165, AP-166, AP-169, AP-170, AP-171, AP-172, AP-173, AP-182, AP-183, AP-184, AP-185, AP-186, AP-187, AP-188, AP-189, AP-190, AP-191, AP-192, AP-193, AP-194, AP-195, AP-196, AP-197, AP-198, AP-199, AP-200, AP-201, AP-202, AP-203, AP-204, AP-205, AP-206, AP-207 |
+| Lāzers un izdrukāti mērķi | 67 | 67 | AP-05, AP-07, AP-09, AP-12, AP-13, AP-24, AP-33, AP-34, AP-35, AP-37, AP-38, AP-42, AP-43, AP-44, AP-45, AP-46, AP-47, AP-51, AP-52, AP-53, AP-54, AP-57, AP-59, AP-63, AP-64, AP-65, AP-66, AP-92, AP-93, AP-96, AP-101, AP-115, AP-116, AP-119, AP-120, AP-125, AP-127, AP-137, AP-139, AP-140, AP-142, AP-143, AP-144, AP-145, AP-146, AP-147, AP-149, AP-150, AP-151, AP-152, AP-153, AP-154, AP-155, AP-156, AP-157, AP-158, AP-159, AP-160, AP-161, AP-164, AP-174, AP-176, AP-177, AP-178, AP-179, AP-180, AP-181 |
+| Telefoni un dalībnieki | 23 | 22 | AP-08, AP-10, AP-15, AP-23, AP-28, AP-49, AP-58, AP-62, AP-67, AP-68, AP-79, AP-85, AP-89, AP-90, AP-91, AP-95, AP-97, AP-105, AP-106, AP-118, AP-133, AP-141, AP-175 |
+| Vairākas kameras | 14 | 14 | AP-11, AP-17, AP-18, AP-19, AP-20, AP-22, AP-26, AP-27, AP-29, AP-30, AP-31, AP-32, AP-61, AP-83 |
+| IR aprīkojums vai projektors | 1 | 1 | AP-60 |
+| Vēl nepārbaudi: gaida uztveršanas labojumus (11. posms) | 9 | – | AP-98, AP-99, AP-100, AP-102, AP-103, AP-104, AP-110, AP-111, AP-167 |
+
+**Ieteicamā secība:** 1) dators un pārlūks; 2) Google un licences; 3) lāzers un mērķi; 4) telefoni; 5) vairākas kameras; 6) IR un projektors.
+
+**Vēl nav uzbūvēts, tāpēc soļu nav** (arī tas vajadzīgs līdz 1.0):
+
+- 02-05 Pilna šāviena cikla animācija (ceļš līdz šāvienam)
+- 03-14 Darbs bez interneta (03.f), QR abos virzienos
+- 04-06 Vēsturi saglabāt Google kontā (arī dalībniekam) (uzbūvēts pa daļām)
+- 06-02 Vairākas kameras individuālajā un vadītāja režīmā, vingrinājumi pa kamerām (uzbūvēts pa daļām)
+- 09-02 Nodarbība ar visiem uzdevumu veidiem, dueļiem un trasēm
+- 09-04 Dalībnieka QR uz savu pārskatu ar «Saglabāt sev»
+- 10-02 Cenas un licences veids (tavs lēmums)
+- 10-13 D1 ikdienas rezerves kopijas atsevišķi, atjaunošanas pārbaude un statuss ADMIN
+- 10-14 Demonstrācija bez konta ar izdomātiem datiem
+- 10-15 Beta testētāji testa vidē pieslēdzas ar Google, ne kopīgo frāzi
+- 12-01 Privāts repozitorijs un domēns dryray.lv (pieejamība jāpārbauda)
+- 12-02 Juridiskā persona, rekvizīti un juridiskā pārbaude
+- 12-03 Sākumlapa, privātuma politika, pārdošanas noteikumi
 
 ## A. Pa prasībām un moduļiem
 
@@ -18,7 +52,7 @@ Punkta ID ir `APR-` + prasības ID. Komentārs, pierādījumi un datums tukši, 
 | APR-00-06 | Produkta platforma (0.18.0) | Pārņemšana un pamats | 0.18.0 | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | – | – |
 | APR-00-07 | Spoguļošana: kameras attēls apgriezts pa kreisi un pa labi | Pārņemšana un pamats | 0.55.1 | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | – | – |
 | APR-01-01 | Uztveršanas dzinējs atdalīts, uzvedība nemainīta (0.19.0) | Dzinēja atdalīšana | 0.19.0 | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | – | – |
-| APR-02-01 | Jaunā saskarne, DRYRAY nosaukums, drošības animācijas (0.20.0–0.20.1) | Lietotāja ceļš, DRYRAY nosaukums, drošība | 0.20.0 | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | B-14 | – |
+| APR-02-01 | Jaunā saskarne, DRYRAY nosaukums, drošības animācijas (0.20.0–0.20.1) | Lietotāja ceļš, DRYRAY nosaukums, drošība | 0.20.0 | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | B-14, B-19, B-23 | – |
 | APR-02-02 | Kameras skats treniņā, izvēle «Kamera / Grafiskais», BOOT, telefona labojumi (0.21.1–0.21.3) | Lietotāja ceļš, DRYRAY nosaukums, drošība | 0.21.1 | iPhone un Android + dators | jā | Nav pārbaudīts | – | – | – |
 | APR-02-03 | Jauna kājene, informācija par rīku, privātuma politika | Lietotāja ceļš, DRYRAY nosaukums, drošība | – | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | – | – |
 | APR-02-04 | Codex dizaina audits un sakārtošana (0.46.x) | Lietotāja ceļš, DRYRAY nosaukums, drošība | 0.46.0 | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | B-03 | – |
@@ -46,7 +80,7 @@ Punkta ID ir `APR-` + prasības ID. Komentārs, pierādījumi un datums tukši, 
 | APR-03-01 | Telefons kā datora kamera, arī mobilajos datos; vairāki telefoni (0.27.0) | Savienojums, dalībnieku telefoni un nodarbības gaita | 0.27.0 | iPhone un Android + dators | jā | Aprobēts | jā, pašreizējā versijā | B-01, B-02 | 12-24 |
 | APR-03-02 | Dalībnieka telefons ar savu mērķi (0.28.0) | Savienojums, dalībnieku telefoni un nodarbības gaita | 0.28.0 | iPhone un Android + dators | jā | Aprobēts | jā, pašreizējā versijā | – | 12-24 Apstiprināji 27.12.: «funkcija arī darbojas» |
 | APR-03-03 | QR skeneris un savienojumi ar īstām ierīcēm (0.47.0) | Savienojums, dalībnieku telefoni un nodarbības gaita | 0.47.0 | dators un telefons, Chrome un Safari | jā | Aprobēts | jā, pašreizējā versijā | – | 12-27 |
-| APR-03-04 | Pieteikšanās anketa sūta datus vadītājam | Savienojums, dalībnieku telefoni un nodarbības gaita | – | dators un telefons, Chrome un Safari | jā | Aprobēts | jā, pašreizējā versijā | – | 12-27 Apstiprināta tikai anketa |
+| APR-03-04 | Pieteikšanās anketa sūta datus vadītājam | Savienojums, dalībnieku telefoni un nodarbības gaita | – | dators un telefons, Chrome un Safari | jā | Aprobēts | jā, pašreizējā versijā | B-16, B-17 | 12-27 Apstiprināta tikai anketa |
 | APR-03-05 | Nodarbības gaita: rinda, izloze, «Esmu pozīcijā», «UGUNI», paziņojumu zvaniņš, vēsture telefonā | Savienojums, dalībnieku telefoni un nodarbības gaita | – | iPhone un Android + dators | jā | Nav pārbaudīts | – | – | – |
 | APR-03-06 | 34 aprobācijas punkti (25.12.) un 29 punkti (26.12.) | Savienojums, dalībnieku telefoni un nodarbības gaita | – | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | – | – |
 | APR-03-07 | Apmācība pirms pozīcijas un kļūdu analīze | Savienojums, dalībnieku telefoni un nodarbības gaita | – | dators un telefons, Chrome un Safari | jā | Aprobēts | jā, pašreizējā versijā | – | 12-25 Apstiprināji Codex apmācības sadaļu; kļūdu analīzi atsevišķi nē |
@@ -59,12 +93,12 @@ Punkta ID ir `APR-` + prasības ID. Komentārs, pierādījumi un datums tukši, 
 | APR-03-14 | Darbs bez interneta (03.f), QR abos virzienos | Savienojums, dalībnieku telefoni un nodarbības gaita | vēl nav uzbūvēts | dators un telefons, Chrome un Safari | – | Nav pārbaudīts | – | – | – |
 | APR-03-15 | Lapa atveras bez interneta, un tajā strādā mērķa atrašana un lāzera uztveršana | Savienojums, dalībnieku telefoni un nodarbības gaita | – | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | – | – |
 | APR-04-01 | Konta, datu un privātuma pamati (0.21.0) | Google konts un sinhronizācija | 0.21.0 | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | – | – |
-| APR-04-02 | Sēriju vēsture ierīcē, grafiki, analīze, grupas, CSV eksports, bez limita (0.22.0–0.24.1) | Google konts un sinhronizācija | 0.22.0 | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | – | – |
-| APR-04-03 | Google pieslēgšanās klients tavā kontā | Google konts un sinhronizācija | – | dators un telefons, Chrome un Safari | – | Nav pārbaudīts | – | – | – |
+| APR-04-02 | Sēriju vēsture ierīcē, grafiki, analīze, grupas, CSV eksports, bez limita (0.22.0–0.24.1) | Google konts un sinhronizācija | 0.22.0 | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | B-15, B-18 | – |
+| APR-04-03 | Google pieslēgšanās klients tavā kontā | Google konts un sinhronizācija | – | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | – | – |
 | APR-04-04 | Pieslēgšanās ar Google un sinhronizācija ar Drive | Google konts un sinhronizācija | – | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | – | – |
 | APR-04-05 | Progresa līkne, datu lejupielāde un dzēšana | Google konts un sinhronizācija | 0.75.0 | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | – | – |
 | APR-04-06 | Vēsturi saglabāt Google kontā (arī dalībniekam) | Google konts un sinhronizācija | vēl nav uzbūvēts | dators un telefons, Chrome un Safari | – | Nav pārbaudīts | – | – | – |
-| APR-04-08 | Vadītāja nodarbību dati ar dalībnieku vārdiem sinhronizējas starp viņa ierīcēm caur Google Drive | Google konts un sinhronizācija | – | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | – | – |
+| APR-04-08 | Vadītāja nodarbību dati ar dalībnieku vārdiem sinhronizējas starp viņa ierīcēm caur Google Drive | Google konts un sinhronizācija | – | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | B-20, B-21, B-22 | – |
 | APR-05-01 | Individuālie veidi un seši dueļi | Vingrinājumi, dueļi, mērķi, projektors | 0.57.0 | dators, web kamera (Logi C270), sarkans lāzers | jā | Nav pārbaudīts | – | – | – |
 | APR-05-02 | Taktiskie vingrinājumi ar laiku un signālu | Vingrinājumi, dueļi, mērķi, projektors | 0.57.0 | dators, web kamera (Logi C270), sarkans lāzers | jā | Nav pārbaudīts | – | – | – |
 | APR-05-03 | Jauni mērķi: silueti, ķīlnieks, galva, figūras ar cipariem, punkti 1–10, sektoru disks, vadības lapa | Vingrinājumi, dueļi, mērķi, projektors | 0.57.0 | dators, web kamera (Logi C270), sarkans lāzers | jā | Nav pārbaudīts | – | – | – |
@@ -75,7 +109,7 @@ Punkta ID ir `APR-` + prasības ID. Komentārs, pierādījumi un datums tukši, 
 | APR-05-08 | Citas projektora spēles: krītoši un kustīgi mērķi, ātrums, izsekošana, virtuāla šautuve | Vingrinājumi, dueļi, mērķi, projektors | vēl nav uzbūvēts | projektors, sarkans lāzers | – | Nav pārbaudīts | – | – | – |
 | APR-06-01 | Vairākas kameras: plāns apstiprināts un uzbūvēts | Trases un taktiskie uzdevumi | 0.64.0 | dators, web kamera (Logi C270), sarkans lāzers | jā | Nav pārbaudīts | – | – | – |
 | APR-06-02 | Vairākas kameras individuālajā un vadītāja režīmā, vingrinājumi pa kamerām | Trases un taktiskie uzdevumi | vēl nav uzbūvēts | dators, web kamera (Logi C270), sarkans lāzers | – | Nav pārbaudīts | – | – | – |
-| APR-06-03 | Trases ar stacijām, laiks starp tām, «šaut / nešaut» un secība | Trases un taktiskie uzdevumi | vēl nav uzbūvēts | dators, web kamera (Logi C270), sarkans lāzers | – | Nav pārbaudīts | – | – | – |
+| APR-06-03 | Trases ar stacijām, laiks starp tām, «šaut / nešaut» un secība | Trases un taktiskie uzdevumi | 0.86.0 | dators, web kamera (Logi C270), sarkans lāzers | jā | Nav pārbaudīts | – | – | – |
 | APR-06-04 | Vairākām kamerām der gan telefoni, gan USB kameras | Trases un taktiskie uzdevumi | 0.64.0 | iPhone un Android + dators | jā | Nav pārbaudīts | – | – | – |
 | APR-06-05 | IP kameras (ieplānot, vēlāk) | Trases un taktiskie uzdevumi | vēl nav uzbūvēts | dators, web kamera (Logi C270), sarkans lāzers | – | Nav pārbaudīts | – | – | – |
 | APR-06-06 | Līdz 12 mērķiem katrai personai, ar atšķirīgiem stūru kodiem | Trases un taktiskie uzdevumi | 0.62.0 | dators, web kamera (Logi C270), sarkans lāzers | jā | Nav pārbaudīts | – | – | – |
@@ -100,14 +134,14 @@ Punkta ID ir `APR-` + prasības ID. Komentārs, pierādījumi un datums tukši, 
 | APR-06-26 | Vadības lapa iekrāsota arī lielajā kameras skatā; kodu cipari, „AUGŠA” un trāpījumu punkti pielāgojas lapas izmēram kadrā | Trases un taktiskie uzdevumi | 0.82.0 | dators, web kamera (Logi C270), sarkans lāzers | jā | Nav pārbaudīts | – | – | – |
 | APR-06-27 | Pazudis mērķis: skats atiet un meklē citu lapu, par brīvu lapu jautā „Izmantot”; mērķa maiņa sērijas laikā ar slēdzi; „Netvert” pietuvina katru mērķi | Trases un taktiskie uzdevumi | 0.81.1 | dators, web kamera (Logi C270), sarkans lāzers | jā | Nav pārbaudīts | – | – | – |
 | APR-06-28 | Lapas veida kods (piektais kods) un nākamais drukas numurs; no divām lapām ar vienu numuru programma ņem derīgo | Trases un taktiskie uzdevumi | 0.81.1 | dators + papīra druka | jā | Nav pārbaudīts | – | – | – |
-| APR-07-01 | Veidot, izmēģināt, saglabāt, eksportēt un importēt savus uzdevumus | DRYRAY Studio | 0.83.0 | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | – | – |
+| APR-07-01 | Veidot, izmēģināt, saglabāt, eksportēt un importēt savus uzdevumus | DRYRAY Studio | 0.86.0 | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | – | – |
 | APR-07-02 | Studio sāk būvēt jau tagad, paralēli pārējam | DRYRAY Studio | 0.60.0 | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | – | – |
 | APR-07-03 | Pirmais Studio rīks: izvēlies mērķi un skaitu, sagatavo drukāšanai ar dažādiem stūru kodiem (nevis vienkārši «drukāt visu») | DRYRAY Studio | 0.60.0 | dators + papīra druka | jā | Nav pārbaudīts | – | – | – |
 | APR-07-04 | Studio ir sava ieeja rīkā | DRYRAY Studio | 0.60.0 | global shutter + IR lāzers | jā | Nav pārbaudīts | – | – | – |
 | APR-07-05 | Poga «drukāt visu bibliotēku» | DRYRAY Studio | 0.60.0 | dators + papīra druka | jā | Nav pārbaudīts | – | – | – |
 | APR-07-06 | Drukājot visu komplektu, var izvēlēties, cik mērķus ar atšķirīgiem kodiem drukāt (ne obligāti 12 no katra) | DRYRAY Studio | 0.60.0 | dators + papīra druka | jā | Nav pārbaudīts | – | – | – |
-| APR-07-07 | Uztveršana 5.–48. stūru kodu komplektam | DRYRAY Studio | vēl nav uzbūvēts | dators un telefons, Chrome un Safari | – | Nav pārbaudīts | – | – | – |
-| APR-07-08 | Punkti pēc mērķa zonām | DRYRAY Studio | vēl nav uzbūvēts | dators un telefons, Chrome un Safari | – | Nav pārbaudīts | – | – | – |
+| APR-07-07 | Uztveršana 5.–48. stūru kodu komplektam | DRYRAY Studio | 0.86.0 | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | – | – |
+| APR-07-08 | Punkti pēc mērķa zonām | DRYRAY Studio | 0.86.0 | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | – | – |
 | APR-07-09 | Studio no loga atver tā loga iestatīšanu, no augšējā paneļa kopējo; vizualizācijas un skaidrojumi | DRYRAY Studio | 0.83.0 | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | – | – |
 | APR-07-10 | Ceļvedis lietotājam, līdzīgs RouteMaster. Apstiprināts: divos soļos pēc lielo izmaiņu apvienošanas; vispirms sākuma ekrāns un «Pirmā iepazīšanās», pēc tavas pārbaudes pārējais. Ikona izvēlnē, sadaļas ceļvedis no sadaļas, kopējais progress, ritināšana telefonā, jaunumu atzīme | DRYRAY Studio | 0.74.0 | iPhone un Android + dators | jā | Nav pārbaudīts | – | B-06, B-07, B-08, B-09 | – |
 | APR-07-11 | Studio ST01–ST16, 1. solis: scenāriju bibliotēka, priekšskatījums, imports un eksports (zars claude/project-thread-pm6k14, docs/uzdevumi/07_studio.md) | DRYRAY Studio | 0.71.0 | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | – | – |
@@ -119,10 +153,18 @@ Punkta ID ir `APR-` + prasības ID. Komentārs, pierādījumi un datums tukši, 
 | APR-09-02 | Nodarbība ar visiem uzdevumu veidiem, dueļiem un trasēm | Vadītāja vide | vēl nav uzbūvēts | dators un telefons, Chrome un Safari | – | Nav pārbaudīts | – | – | – |
 | APR-09-03 | Rezultātu tabula PDF un CSV | Vadītāja vide | 0.77.0 | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | – | – |
 | APR-09-04 | Dalībnieka QR uz savu pārskatu ar «Saglabāt sev» | Vadītāja vide | vēl nav uzbūvēts | dators un telefons, Chrome un Safari | – | Nav pārbaudīts | – | – | – |
-| APR-10-01 | Licenču serveris: divi izmēģinājumi kontam, licenču kodi, pārbaude serverī; izmēģinājumu dati saglabājas | Licences un maksa | vēl nav uzbūvēts | dators un telefons, Chrome un Safari | – | Nav pārbaudīts | – | – | – |
-| APR-10-03 | Īpašnieka panelis: licenču kodi, atlaides un bezmaksas licences; licences izsniedz manuāli | Licences un maksa | vēl nav uzbūvēts | dators un telefons, Chrome un Safari | – | Nav pārbaudīts | – | – | – |
-| APR-10-04 | Licences apliecība darbam bez interneta uz 30 dienām | Licences un maksa | vēl nav uzbūvēts | dators un telefons, Chrome un Safari | – | Nav pārbaudīts | – | – | – |
+| APR-10-01 | Licenču serveris: divi izmēģinājumi kontam, licenču kodi, pārbaude serverī; izmēģinājumu dati saglabājas | Licences un maksa | – | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | – | – |
+| APR-10-03 | Īpašnieka panelis: licenču kodi, atlaides un bezmaksas licences; licences izsniedz manuāli | Licences un maksa | – | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | – | – |
+| APR-10-04 | Licences apliecība darbam bez interneta uz 30 dienām | Licences un maksa | – | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | – | – |
 | APR-10-05 | Programmas tekstos un noteikumos divi izmēģinājumi, nevis trīs (LV un EN) | Licences un maksa | – | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | – | – |
+| APR-10-08 | Licences, izmēģinājumi, beta un lietotāji pie iekšējā DRYRAY ID; vēlāk vairāki pieteikšanās veidi bez apvienošanas pēc e-pasta | Licences un maksa | – | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | – | – |
+| APR-10-09 | Vienots konta ceļš sākuma ekrānā, ieslēgta licences kontrole testa vidē un DRYRAY ADMIN četrās sadaļās | Licences un maksa | – | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | – | – |
+| APR-10-10 | Viena pilna licence; piešķiršana arī pēc e-pasta pirms reģistrācijas; fiksēts, no aktivizācijas skaitīts un beztermiņa termiņš; brīdinājumi 30, 7 un 1 dienu iepriekš; pēctermiņa nav | Licences un maksa | 0.89.0 | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | – | – |
+| APR-10-11 | Izmēģinājumu skaits un termiņš regulējams ADMIN, papildu izmēģinājumi lietotājam | Licences un maksa | 0.89.0 | dators un telefons, Chrome un Safari | jā | Nav pārbaudīts | – | – | – |
+| APR-10-12 | ADMIN savā adresē ar Cloudflare Access un divpakāpju apstiprinājumu; darbību žurnāls, sesijas | Licences un maksa | vēl nav uzbūvēts | dators un telefons, Chrome un Safari | – | Nav pārbaudīts | – | – | – |
+| APR-10-13 | D1 ikdienas rezerves kopijas atsevišķi, atjaunošanas pārbaude un statuss ADMIN | Licences un maksa | vēl nav uzbūvēts | dators un telefons, Chrome un Safari | – | Nav pārbaudīts | – | – | – |
+| APR-10-14 | Demonstrācija bez konta ar izdomātiem datiem | Licences un maksa | vēl nav uzbūvēts | dators un telefons, Chrome un Safari | – | Nav pārbaudīts | – | – | – |
+| APR-10-15 | Beta testētāji testa vidē pieslēdzas ar Google, ne kopīgo frāzi | Licences un maksa | vēl nav uzbūvēts | dators un telefons, Chrome un Safari | – | Nav pārbaudīts | – | – | – |
 | APR-11-01 | Praktiskā sistēmas un drošības pārbaude ar īstu aprīkojumu | Testēšana ar īstu aprīkojumu un dzinēja kļūdas | vēl nav uzbūvēts | dators, web kamera (Logi C270), sarkans lāzers | – | Nav pārbaudīts | – | K19 | – |
 | APR-11-02 | K4: auto kalibrācijas fona vērtība izlabota, jāpārbauda ar aprīkojumu | Testēšana ar īstu aprīkojumu un dzinēja kļūdas | 0.21.4 | dators, web kamera (Logi C270), sarkans lāzers | jā | Nav pārbaudīts | – | K4 | – |
 | APR-11-03 | K1: nekustīgs gaišs laukums bloķē trāpījumus | Testēšana ar īstu aprīkojumu un dzinēja kļūdas | vēl nav uzbūvēts | dators, web kamera (Logi C270), sarkans lāzers | – | Nav pārbaudīts | – | K1 | – |
@@ -277,7 +319,7 @@ Punkta ID ir `APR-` + prasības ID. Komentārs, pierādījumi un datums tukši, 
 | AP-125 | Sēriju vēsture, grafiki un CSV | 0.74.0, 0.77.0 | Nav pārbaudīts | Atkārtot: sadaļa mainīta 0.75.0–0.77.0 |
 | AP-126 | Dalībnieku grupas un salīdzinājums | 0.74.0 | Nav pārbaudīts | Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija |
 | AP-127 | Visas mērķu bibliotēkas druka | 0.74.0 | Nav pārbaudīts | Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija |
-| AP-128 | Studio scenāriju bibliotēka | 0.74.0, 0.77.0, 0.83.0 | Nav pārbaudīts | Atkārtot: sadaļa mainīta 0.83.0 |
+| AP-128 | Studio scenāriju bibliotēka | 0.74.0, 0.77.0, 0.83.0, 0.86.0 | Nav pārbaudīts | Atkārtot: sadaļa mainīta 0.86.0 |
 | AP-129 | CONTROL sadaļas un atzīmes | 0.74.0 | Nav pārbaudīts | Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija |
 | AP-130 | CONTROL tēma un teksta izmērs | 0.74.0 | Nav pārbaudīts | Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija |
 | AP-131 | Kļūdas atzīmēšana uz attēla | 0.74.0 | Nav pārbaudīts | Jauns solis: uzbūvēta prasība, kurai aprobācijas soļa nebija |
@@ -307,13 +349,56 @@ Punkta ID ir `APR-` + prasības ID. Komentārs, pierādījumi un datums tukši, 
 | AP-155 | Lapas ar vienu numuru un jaunais lapas kods | 0.82.0 | Nav pārbaudīts | – |
 | AP-156 | Balss: savi vārdi un skaņas stiprums no treniņa vietas | 0.82.0 | Nav pārbaudīts | – |
 | AP-157 | Balss: programma runā tavā balsī | 0.82.0 | Nav pārbaudīts | – |
-| AP-158 | Jaukts vingrinājums Studio | 0.82.0, 0.83.0 | Nav pārbaudīts | Atkārtot: sadaļa mainīta 0.83.0 |
+| AP-158 | Jaukts vingrinājums Studio | 0.82.0, 0.83.0, 0.86.0 | Nav pārbaudīts | Atkārtot: sadaļa mainīta 0.86.0 |
 | AP-159 | Vadības lapa un trāpījumu punkti lielajā skatā | 0.82.0 | Nav pārbaudīts | – |
 | AP-160 | Studio scenārijs nodarbībā | 0.83.0 | Nav pārbaudīts | – |
-| AP-161 | Scenārijs individuāli un izmēģināšana bez saglabāšanas | 0.83.0 | Nav pārbaudīts | – |
+| AP-161 | Scenārijs individuāli un izmēģināšana bez saglabāšanas | 0.83.0, 0.86.0 | Nav pārbaudīts | Atkārtot: sadaļa mainīta 0.86.0 |
 | AP-162 | Studio no dalībnieka loga maina tikai šo logu | 0.83.0 | Nav pārbaudīts | – |
 | AP-163 | Iestatījumu profils | 0.83.0 | Nav pārbaudīts | – |
-| AP-164 | Jauktais vingrinājums nodarbībā | 0.83.0 | Nav pārbaudīts | – |
+| AP-164 | Jauktais vingrinājums nodarbībā | 0.83.0, 0.86.0 | Nav pārbaudīts | Atkārtot: sadaļa mainīta 0.86.0 |
+| AP-165 | Pieteikšanās ar Google | 0.84.0 | Nav pārbaudīts | – |
+| AP-166 | Sinhronizācija divās ierīcēs | 0.84.0 | Nav pārbaudīts | – |
+| AP-167 | Dalībnieku datu parole | 0.84.0 | Nav pārbaudīts | – |
+| AP-168 | Atvēršana bez interneta | 0.84.0 | Nav pārbaudīts | – |
+| AP-169 | Divi bezmaksas izmēģinājumi | 0.84.0 | Nav pārbaudīts | – |
+| AP-170 | Mana licence | 0.85.0 | Nav pārbaudīts | – |
+| AP-171 | DRYRAY ADMIN un jauns kods | 0.85.0 | Nav pārbaudīts | – |
+| AP-172 | Koda aktivizēšana ar citu kontu | 0.85.0 | Nav pārbaudīts | – |
+| AP-173 | Beta licence, atsaukšana un filtrs | 0.85.0 | Nav pārbaudīts | – |
+| AP-174 | Trases izveide Studio | 0.86.0 | Nav pārbaudīts | – |
+| AP-175 | Trase ar trim stacijām | 0.86.0 | Nav pārbaudīts | – |
+| AP-176 | Trases kļūdas un sods | 0.86.0 | Nav pārbaudīts | – |
+| AP-177 | Kamera pazūd trases vidū | 0.86.0 | Nav pārbaudīts | – |
+| AP-178 | Trase vadītāja nodarbībā | 0.86.0 | Nav pārbaudīts | – |
+| AP-179 | Izmēģināšana bez saglabāšanas nodarbībā | 0.86.0 | Nav pārbaudīts | – |
+| AP-180 | Punkti pa zonām brīvajā treniņā | 0.86.0 | Nav pārbaudīts | – |
+| AP-181 | Lapas ar numuriem 13–48 | 0.86.0 | Nav pārbaudīts | – |
+| AP-182 | Īsta Google pieteikšanās un „Mana licence” | 0.87.0 | Nav pārbaudīts | – |
+| AP-183 | Beta nosacījumi pirms aktivizēšanas | 0.87.0 | Nav pārbaudīts | – |
+| AP-184 | Anketas izveide un obligātā anketa | 0.87.0 | Nav pārbaudīts | – |
+| AP-185 | Iesāktu nodarbību neaptur; anketa bez interneta | 0.87.0 | Nav pārbaudīts | – |
+| AP-186 | Beta testētāju saraksts, kopsavilkums un CSV | 0.87.0 | Nav pārbaudīts | – |
+| AP-187 | Sākuma ekrāns un pieslēgšanās ar Google | 0.88.0 | Nav pārbaudīts | – |
+| AP-188 | Divi izmēģinājumi, trešais neatļauts | 0.88.0 | Nav pārbaudīts | – |
+| AP-189 | Licence no lietotāju saraksta | 0.88.0 | Nav pārbaudīts | – |
+| AP-190 | Aktivizācijas kods citā kontā | 0.88.0 | Nav pārbaudīts | – |
+| AP-191 | Apturēta licence | 0.88.0 | Nav pārbaudīts | – |
+| AP-192 | Licencēts darbs bez interneta | 0.88.0 | Nav pārbaudīts | – |
+| AP-193 | DRYRAY ADMIN telefonā un parastam lietotājam | 0.88.0 | Nav pārbaudīts | – |
+| AP-194 | Sākšana no nulles | 0.89.0 | Nav pārbaudīts | – |
+| AP-195 | Licences termiņu veidi | 0.89.0 | Nav pārbaudīts | – |
+| AP-196 | Licence pēc e-pasta pirms reģistrācijas | 0.89.0 | Nav pārbaudīts | – |
+| AP-197 | Izmēģinājumu noteikumi | 0.89.0 | Nav pārbaudīts | – |
+| AP-198 | Atsaukšana ar iemeslu | 0.89.0 | Nav pārbaudīts | – |
+| AP-199 | Viss sākas ar pieslēgšanos | 0.90.0 | Nav pārbaudīts | – |
+| AP-200 | Jauns konts tajā pašā pārlūkā | 0.90.0 | Nav pārbaudīts | – |
+| AP-201 | Vēsture ir tikai savam kontam | 0.90.0 | Nav pārbaudīts | – |
+| AP-202 | Bez licences vēsturi neglabā | 0.90.0 | Nav pārbaudīts | – |
+| AP-203 | Vides žetons pie logo | 0.90.0 | Nav pārbaudīts | – |
+| AP-204 | ADMIN bez Access nav pieejams | 0.91.0 | Nav pārbaudīts | – |
+| AP-205 | Ieeja ADMIN ar Access un autentifikatoru | 0.91.0 | Nav pārbaudīts | – |
+| AP-206 | Vecais ADMIN programmā pāriet uz jauno adresi | 0.91.0 | Nav pārbaudīts | – |
+| AP-207 | Parastos lietotājus tas neskar | 0.91.0 | Nav pārbaudīts | – |
 
 ## C. Agrākās aprobāciju kārtas (vēsture, neko nedzēst)
 
@@ -368,4 +453,13 @@ Defekts nav slēgts tikai tāpēc, ka labots: vajag atkārtotu pārbaudi un Jā�
 | B-12 | Vingrinājums pieņem jebkuru mērķa lapu; „Atmiņa” uz mērķa neko neiekrāso | 0.77.0 | 0.81.0 | tehniski novērsts, gaida atkārtotu pārbaudi | 05-04, 05-05, 05-06 | AP-143, AP-144 | ca97540 | – |
 | B-11 | Vadības lapas pogas slikti uztver lāzeru | 0.77.0 | 0.81.0 | tehniski novērsts, gaida atkārtotu pārbaudi | 06-19 | AP-54, AP-145 | e0be42d, 1a4fe21 | – |
 | K19 | Viltus trāpījumu filtrs nesalīdzina ar stūra koda vietu | 0.81.0 | – | atvērts | 11-01 | – | – | aprobācijas solis, labojums (plānots 11. posmā) |
-| B-14 | Kamēr lapa ielādējas, redzams nepareizs teksts par START_WINDOWS.bat | 0.82.0 | – | built | 02-01 | – | – | aprobācijas solis, labojums |
+| B-14 | Kamēr lapa ielādējas, redzams nepareizs teksts par START_WINDOWS.bat | 0.82.0 | 0.84.0 | tehniski novērsts, gaida atkārtotu pārbaudi | 02-01 | AP-168 | 95895d4 | – |
+| B-15 | Saglabājot grupu ar jau esošu nosaukumu, cita grupa pazūd bez jautājuma | 0.91.0 | – | built | 04-02 | – | 6367108 | aprobācijas solis (pievieno, kad nonāk testa vidē) |
+| B-16 | Pārdēvējot vai noņemot anketas lauku, dalībnieku ierakstītais pazūd no saraksta un eksporta | 0.91.0 | – | built | 03-04 | – | 6367108 | aprobācijas solis (pievieno, kad nonāk testa vidē) |
+| B-17 | Vadītāja iesāktais dalībnieka teksts pazūd, kad tikmēr piesakās cits | 0.91.0 | – | built | 03-04 | – | 6367108 | aprobācijas solis (pievieno, kad nonāk testa vidē) |
+| B-18 | Dzēst vēsturi Rezultātos izdzēš arī vadītāja paša treniņus | 0.91.0 | – | built | 04-02 | – | 6367108 | aprobācijas solis (pievieno, kad nonāk testa vidē) |
+| B-19 | Atvērts logs paliek virsū citai lapai pēc pārlūka „Atpakaļ” | 0.91.0 | – | built | 02-01 | – | 6367108 | aprobācijas solis (pievieno, kad nonāk testa vidē) |
+| B-20 | Teksti saka, ka dati ir tikai šajā pārlūkā, lai gan ir sinhronizācija | 0.91.0 | – | built | 04-08 | – | 6367108 | aprobācijas solis (pievieno, kad nonāk testa vidē) |
+| B-21 | Dalībnieki, grupas, profils un kursa progress nav piesaistīti kontam | 0.91.0 | – | atvērts | 04-08 | – | – | aprobācijas solis, labojums |
+| B-22 | Iestatījumos un privātuma iestatījumos teksts „tikai šajā pārlūkā” neatbilst sinhronizācijai | 0.91.0 | – | atvērts | 04-08 | – | – | aprobācijas solis, labojums |
+| B-23 | Telefonā vadītāja adreses rāda sākumu, bet lapas nosaukums ir cits | 0.91.0 | – | atvērts | 02-01 | – | – | aprobācijas solis, labojums |

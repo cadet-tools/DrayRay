@@ -1,39 +1,12 @@
 # DRYRAY user guide
 
-## V0.46.3 verification
-
-M11. Open the trigger image. Tap to zoom, pinch out and pan. Close with ×. Both edges of the header and the slider must be visible and the navigation must stay in place. Repeat after rotating the phone.
-
-M12. Browse all ten examples, especially 1, 3, 5 and 6. Check that the image area stays the same size and the caption remains readable below the outer ring. Repeat in both languages.
-
-## V0.46.2 verification
-
-Open [the test site](https://dryray-tests.cadet-latvia.workers.dev), check version 0.46.3 and select Training. Repeat in English and Latvian on desktop and phone, including landscape. Check image edges, DR marks and control visibility. Tap an image for full screen, tap again for 2× zoom, pan and close with ×. Select answers using the letter or label. On portrait phones, C is centred below A and B.
-
-- [ ] M01. Compare all four safety rules with their numbers, headings and images.
-- [ ] M02. Try all seven markers and matching list buttons in each of the three positions. Rotate the phone and check alignment.
-- [ ] M03. Check the principles heading and select A, C and B. A and C give distinct explanations. Only B is correct. No answer is shown initially.
-- [ ] M04. Browse both ways through both eyes, right eye and left eye. The caption and lower diagram must match each card.
-- [ ] M05. After breathing, select each of the three finger cards and check the image, label and feedback. On portrait phones the answer button must match the image height.
-- [ ] M06. Check the new heading and text. Move the slider and verify that blue 1 and orange 2 light up in sequence without distorting the image.
-- [ ] M07. Browse all 14 commands. Check the top-left counter and centred command.
-- [ ] M08. Browse all ten examples, check captions 3 and 6 in full and go back one card. There are no quiz answers here.
-- [ ] M09. Check the large animated tick and its static reduced-motion state. Complete the participant course after viewing all cards.
-- [ ] M10. From Home and after participation ends, open the QR preview. Verify the full logo, close button and absence of a heading. Scanning is pending.
-
-Repeat the previous checks. D03 notifications must clear settings, D04 the menu close icon stays visible, D05 rule numbers sit beside titles, D06 see M01/M05, D07 see M07, D10 each step starts at the top, D11 see M06, D12 phone camera settings are reachable, D13 check full print previews and A4 at 100%, D14 check chart markers, D15 join below language selection, D16 preview animation and M10, D18 layouts for 1–4 positions, D24 QR after completion and M10, D25 manual entry with keyboard open. Report the ID, device, language and screenshot.
-
-For version 0.23.1. [Latviski](LIETOTAJA_INSTRUKCIJA.md)
-
-**0.46.1 preview.** On a phone, choose “Join a lesson” below the language buttons and enter the code. “Scan QR code” is marked “In development” and opens a preview only. It does not activate the camera. Use the close button to dismiss the camera settings dialog.
-
-**0.46.0 design preview.** In a short window, scroll the content above the bottom action bar. In a narrow window, the Leader’s registration form settings stack vertically.
+Checked against the interface on 2027-01-02 (test version 0.91.0; the footer shows yours). [Latviski](LIETOTAJA_INSTRUKCIJA.md)
 
 > On the first start the app asks who is training. A short guide is also in the app: **Menu → Help**.
 
 The main part of DRYRAY is training. The education section is kept, but it is not in the menu:
 
-- **Training:** a camera finds a printed target and the laser spot on it, and the app counts the points. One to four participants can train at the same time.
+- **Training:** a camera finds a printed target and the laser spot on it, and the app counts the points. One to four participants can train at the same time, and a leader lesson has 1–8 positions.
 - **Education:** six learning tasks for a whiteboard, tablet or computer. You only need the app and a browser. See [Education mode](#education-mode).
 
 > Training mode has been tested with a simulated camera, but not yet with real equipment. Do not use the points for competitions yet.
@@ -54,12 +27,14 @@ The main part of DRYRAY is training. The education section is kept, but it is no
 
 ## What you need for training
 
-- A computer with Chrome or Edge and [Node.js](https://nodejs.org/).
+- A computer with Chrome or Edge. [Node.js](https://nodejs.org/) is needed only when you run the app from a folder on your computer.
 - A webcam and a visible laser, or an IR camera and an IR laser.
 - A printer and A4 paper.
-- Internet for automatic target detection. Without it, [manual detection](#without-internet) works.
+- Internet for opening the app the first time, connecting phones and the Google account. See [Without internet](#without-internet).
 
 ## 1. Start the app
+
+Online, simply open the address of the app. To run it from a folder on your computer:
 
 1. On Windows, open the `app` folder and double-click `START_WINDOWS.bat`. Elsewhere, run `npm start` in that folder.
 2. Open `http://localhost:8000` in the browser.
@@ -67,12 +42,14 @@ The main part of DRYRAY is training. The education section is kept, but it is no
 
 ## 2. Print the targets
 
-1. Open **Menu → Target library**. Choose how many sheets a set has (1–4) and press **Print** under the target you need. **Set for an exercise** suggests a target for the chosen exercise.
+1. Open **Menu → Target library**. Choose how many sheets a set has (1–8) and press **Print** under the target you need. **Set for an exercise** suggests a target for the chosen exercise.
 2. Choose A4 and **100% scale**, without fitting to the page.
 3. Each participant needs their own sheet: “Target 1” for participant 1, “Target 2” for participant 2.
 4. Attach the sheet so that it is flat. All four corner codes must be visible.
 
-The app currently scores by the 10 rings around the centre of the sheet, so results are exact for the ring target and the silhouette with rings. The zones of the other targets are not scored yet.
+Other quantities and numbers 1–48 are prepared in **DRYRAY Studio**, tab **Targets**; **Control sheets** have their own tab.
+
+The ring target and the silhouette with rings are scored by 10 rings, zone sheets by the zone that was hit. Sheets numbered 13–48 and zone points have not been tested with a real camera yet.
 
 **Control sheet.** Print it and put it in camera view, away from the targets. Hit a panel **twice** within 3 seconds; after the first hit the box shows “1 MORE” and a signal sounds. Change the number under **Settings → Control sheet panel**: 2 (default) or 1; with 1 a hand can press a panel by accident more easily. **START / STOP** starts or stops a series; **CLEAR** clears the result (only while no series is running). The training window shows the sheet in a small box: the green panel starts, the red one stops, the yellow one clears. Above the box you see which sheet it is and what it controls: “Sheet 2 · Participant 2” or “Universal · All”. Red areas in the box show where the laser may not be detected right now. Drag the box to any edge of the window, drag a corner to resize it, double click to reset it. The sheet works in every exercise; during an exercise, or when one person shoots, a control sheet with any number works. A grey panel means that you cannot start yet. Both two short flashes and a laser that stays lit while held work: switch it on twice, or move it off the panel and back. If the laser is switched on next to a panel, move it onto the panel and hold it there briefly. After the action the next hit counts after 2.5 seconds. Sheets you have already printed still work. It needs automatic target detection. In individual training, safety has to be confirmed first.
 
@@ -102,7 +79,7 @@ If the app says the target is lost or has moved, show all four codes to the came
 
 ### Exercises and duels
 
-Under **Exercises** in the individual environment there are also grouping, test series, timed series, speed, precision and speed, on signal, shoot / no-shoot and sequence. Under **Duel** there are six duels for 2–4 players.
+Under **Exercises** in the individual environment there are also grouping, test series, timed series, speed, precision and speed, on signal, shoot / no-shoot and sequence. Under **Duel** there are ten duels for 2–4 players.
 
 1. Choose a type and, if asked, the number of players or targets. Each target needs its own printed sheet, all in view of one camera.
 2. Confirm safety and press **Start**. After the 3, 2, 1 countdown a longer beep sounds; with a random signal there is no countdown, so wait for the beep. Starting from the control sheet works the same way.
@@ -130,11 +107,11 @@ There are also called spot (after the signal, hit the part that is named), memor
 On the leader home screen press **Start a lesson**. There are six short steps:
 
 1. **Exercise:** the task and the number of shots.
-2. **Participants:** number of positions, series, rounds and queue order.
+2. **Positions:** number of positions, series, rounds and queue order.
 3. **Equipment:** automatic or manual target detection, camera type and number, assignment of targets and cameras.
 4. **Form:** group, extra named fields, sign-up on phones and data retention.
 5. **Safety:** after the animation confirm all four points.
-6. **Summary:** your choices in one place, QR sign-up, the queue and names for positions without phones.
+6. **Participants:** your choices in one place, QR sign-up, the list, the queue, groups and names for positions without phones.
 
 Leader and individual training settings are kept separately. A lesson can be started without participants; add them later (QR code or by hand).
 
@@ -161,11 +138,11 @@ If a series is still running, the app asks before it deletes the results.
 **Good to know**
 
 - The app window must stay visible during a series. If you hide it, the series pauses by itself.
-- The individual home screen shows the sessions and shots of this week. All scored series are under **My progress** (for leaders **Results**): open a series to see the target and the points and time of each shot. **Export CSV** saves the selected series to a file (opens in Excel). **Save as PDF** opens the print window: choose “Save as PDF” or a printer. The report has a summary, the best targets and a table of the selected series; leaders also get the participants compared. History is never deleted automatically. It is kept only on this device and can be deleted there. At the top are the series and shots of this week and the weeks in a row, then the **progress curve** of the chosen exercise with its record; with no choice it shows the latest exercise with at least two series. Duels and shared practice are not counted in the curve.
+- The individual home screen shows the sessions and shots of this week. All scored series are under **My progress** (for leaders **Results**): open a series to see the target and the points and time of each shot. **Export CSV** saves the selected series to a file (opens in Excel). **Save as PDF** opens the print window: choose “Save as PDF” or a printer. The report has a summary, the best targets and a table of the selected series; leaders also get the participants compared. History is never deleted automatically. It is kept on this device and, with sync on, in your Google Drive. The button below the list deletes only the series listed at that moment: without a filter all series of this section, with a filter (for example one participant) only the selected ones. In the leader’s **Results** it does not touch your own individual training. At the top are the series and shots of this week and the weeks in a row, then the **progress curve** of the chosen exercise with its record; with no choice it shows the latest exercise with at least two series. Duels and shared practice are not counted in the curve.
 - **Daily challenge** (top cell of the home screen) gives one task every day. The first full series of the day counts and is compared with your own earlier attempts at the same task; after that you can train as much as you like.
 - **Basic course** has eight lessons. In each one read the explanation (or see it with pictures), tick the self-check and shoot the exercise. Progress is kept in this browser. The lesson texts are still a draft and scoring against a pass mark is not switched on.
 - History has charts (score over time, group size, series per day and time of day, points spread), filters and shot replay.
-- Leaders can save groups under **Participants** (one name per line) and rotate shooters with “Fill windows with next”; **Results** compares them.
+- Leaders can save groups under **Participants** (one name per line; if a group with that name exists, the app asks before replacing it) and rotate shooters with “Fill windows with next”; **Results** compares them.
 - The **Distance** choice on the start screen only records the distance with the result.
 - When several people train, a **Results table** (on a phone the “Table” button) shows after the series with the winner and the fastest hit.
 
@@ -192,6 +169,10 @@ Choices are saved in this browser. **Restore camera defaults** undoes the camera
 The sliders button in a camera window changes the target and detection method for that participant only. Manual detection can be turned on there in individual training too.
 
 ## Without internet
+
+Once the online app has been opened in this browser, it also opens without internet and automatic target detection works. Connecting phones, participant sign-up and the Google account need internet. This has not been tested with a real offline device yet.
+
+If target recognition does not load, mark the target by hand:
 
 1. In the window settings, **Target and camera**, switch **Detection** to **Manual**.
 2. In the camera image, click the **outer corners** of the four corner codes, exactly at the edge of the black square: top left, top right, bottom right, bottom left. The more precise, the more accurate the points.
@@ -314,7 +295,7 @@ Known problems are in the [open issues list](DRYRAY_NEATRISINATIE.md) (in Latvia
 
 ## Privacy
 
-The camera image is processed only in the browser. It is not recorded or sent anywhere. Names, settings and the teacher’s questions are stored only in this browser; clear the site data to delete them. Education results are not saved.
+The camera image is processed only in the browser. It is not recorded or sent anywhere. Names, settings, training points with times and the teacher’s questions are stored in this browser. If you sign in with Google and switch on sync, your results and settings are also kept in your Google Drive, and groups and participant data are encrypted there with your password. What exactly and for how long: **Menu → About DRYRAY → Privacy policy**. Education results are not saved.
 
 ## Contact
 
@@ -332,14 +313,14 @@ Author: Jānis Eglis. © 2025–2026 Jānis Eglis. All rights reserved. Third-pa
 
 ## A lesson with participant phones
 
-1. In the “Participants” step press “Open sign-up” and show the QR code.
+1. In step 6, “Participants”, press “Open sign-up” and show the QR code.
 2. Participants scan it, enter first and last name and press “Sign up”. The list shows who is connected.
 3. “Fill windows with next” assigns positions; each phone shows its position, and the target and results during a series.
 4. “End the lesson” closes the lesson on all phones.
 
-**Lesson flow:** pick the exercise (shots per series) in step 1; in step 2 pick positions, series and turns and show the QR code. Admit participants from the list or the bell. They read the safety rules on their phones. Press **Draw and call**: phones show the place in line, “You are next” and the position to go to. If “allow in position” is switched on in the settings, press **Allow** after “I am in position”. Start with **Start all** or each window separately. After the last series the phone says “Leave the position” and the next person is called. **Skip** or **Remove** a no-show; reorder the queue with the arrows. For a participant without a phone use **Add a participant**, then **Free the position**.
+**Lesson flow:** pick the exercise (shots per series) in step 1; in step 2 pick positions, series and turns, and in step 6 show the QR code. Admit participants from the list or the bell. They read the safety rules on their phones. Press **Draw and call**: phones show the place in line, “You are next” and the position to go to. If “allow in position” is switched on in the settings, press **Allow** after “I am in position”. Start with **Start all** or each window separately. After the last series the phone says “Leave the position” and the next person is called. **Skip** or **Remove** a no-show; reorder the queue with the arrows. For a participant without a phone use **Add a participant**, then **Free the position**.
 
-Keep the leader's page open during the lesson. Under “Lesson settings” presence and leader approval are on and can be switched off, as can other features; you can change the form fields (“Class / course” by default), set a storage period and save a profile. You can also add participants by hand, edit, delete and download the list. Data is stored only in the leader's browser.
+Keep the leader's page open during the lesson. Under “Lesson settings” presence and leader approval are on and can be switched off, as can other features; you can change the form fields (“Class / course” by default), set a storage period and save a profile. You can also add participants by hand, edit, delete and download the list. If you rename a form field, the values stay; if you remove a field, values already entered remain in the list and the CSV until deleted. Data is stored in the leader's browser and, if sync is on, encrypted in the leader's Google Drive.
 
 - **Camera does not work:** under the QR code there is the address `…/#/kods` and a 6-character code. The participant opens the address and types the code (it lasts about 10 minutes; the screen always shows the valid one).
 - **Second screen:** “Open in a new window” opens the QR code in its own window that can be moved to a monitor or projector.

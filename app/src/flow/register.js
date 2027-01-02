@@ -6,7 +6,7 @@ import { download } from '../edu/library.js';
 import { csvCell } from './history.js';
 import { RELAY_URL } from '../connect/config.js';
 import { newSecret } from '../connect/pairing.js';
-import { FIELDS_MAX, KEEP_DAYS, LABEL_MAX, OPTIONS, PROFILE_MAX, VALUE_MAX, cleanFields, cleanPerson, expired, fullName, loadPeople, savePeople } from '../data/people.js';
+import { FIELDS_MAX, KEEP_DAYS, LABEL_MAX, OPTIONS, PROFILE_MAX, VALUE_MAX, cleanFields, cleanPerson, expired, fieldsOf, fullName, loadPeople, renameField, savePeople } from '../data/people.js';
 import { numberOf } from './scoreboard.js';
 import { placeOf } from './queue.js';
 import { askContinue, dropButton } from './lanes.js';
@@ -118,7 +118,8 @@ export function showLessonQr() {
 }
 
 function exportCsv() {
-  const { fields, list } = loadPeople();
+  const { fields: asked, list } = loadPeople();
+  const fields = fieldsOf(asked, list);
   const rows = [[t('reg.name'), t('reg.surname'), ...fields, t('reg.added')], ...list.map((p) => [p.name, p.surname, ...fields.map((f) => p.values[f] || ''), new Date(p.time).toISOString().slice(0, 10)])];
   download(`dryray-dalibnieki-${new Date().toISOString().slice(0, 10)}.csv`, `\uFEFF${rows.map((r) => r.map(csvCell).join(';')).join('\r\n')}\r\n`, 'text/csv;charset=utf-8');
 }
@@ -140,8 +141,26 @@ const field = (key, input) => {
 const textInput = (value, max, attrs = {}) => {
   const i = h('input', { type: 'text', maxlength: max, autocomplete: 'off', ...attrs });
   i.value = value;
+  i.dataset.start = i.value;
   return i;
 };
+// Atceras nesaglabāto tekstu laukos un atjauno to pēc pārzīmēšanas, ja atvērta tā pati forma.
+function keepTyping(box) {
+  const find = () => [...box.querySelectorAll('input[type=text]')];
+  const form = () => box.querySelector('[data-typing]')?.dataset.typing;
+  const before = find().map((i) => ({ value: i.value, start: i.dataset.start, focus: i === document.activeElement, at: [i.selectionStart, i.selectionEnd] }));
+  const id = form();
+  return () => {
+    const now = find();
+    if (now.length !== before.length || form() !== id) return;
+    now.forEach((i, n) => {
+      const old = before[n];
+      if (old.value !== old.start && i.dataset.start === old.start) i.value = old.value;
+      if (old.focus) { i.focus({ preventScroll: true }); i.setSelectionRange(...old.at); }
+    });
+  };
+}
+
 const chip = (key, cls) => text(key, 'span', { class: `reg-chip ${cls}` });
 
 const STAGE = { called: ['reg.stCalled', 'wait'], waiting: ['reg.stWaiting', 'wait'], ready: ['reg.stReady', 'ok'], leave: ['reg.stLeave', 'wait'] };
@@ -198,9 +217,10 @@ export function registrationPanel({ onNames, shiftSize, onChange = () => {} }) {
 
   let adding = false;   // atvērta tukša jauna lauka rinda
   const extraFields = (fields) => {
-    const set = (list) => {
+    const set = (list, from, to) => {
       const d = loadPeople();
       d.fields = cleanFields(list);
+      if (from && to && !fields.includes(to)) renameField(d.list, from, to);
       d.fieldsSet = true;
       savePeople(d);
       drawn = '';
@@ -210,7 +230,7 @@ export function registrationPanel({ onNames, shiftSize, onChange = () => {} }) {
       const input = textInput(name, LABEL_MAX, { class: 'reg-field-name' });
       putAttr(input, 'aria-label', 'reg.fieldName', { n: i + 1 });
       putAttr(input, 'placeholder', 'reg.fieldName', { n: i + 1 });
-      input.addEventListener('change', () => { adding = false; set(Object.assign([...fields], { [i]: input.value })); });
+      input.addEventListener('change', () => { adding = false; set(Object.assign([...fields], { [i]: input.value }), fields[i], cleanFields([input.value])[0]); });
       const remove = h('button', { type: 'button', class: 'icon reg-field-del' }, '×');
       putAttr(remove, 'aria-label', 'reg.fieldRemove');
       putAttr(remove, 'title', 'reg.fieldRemove');
@@ -225,7 +245,7 @@ export function registrationPanel({ onNames, shiftSize, onChange = () => {} }) {
   };
   const box = () => el('regBox');
 
-  const render = () => {
+  const render = (background = false) => {
     const box = el('regBox');
     const data = loadPeople();
     const lesson = currentLesson();
@@ -274,16 +294,17 @@ export function registrationPanel({ onNames, shiftSize, onChange = () => {} }) {
     // Labošana un pievienošana ar roku.
     const editor = (p) => {
       const name = textInput(p.name, VALUE_MAX, { class: 'reg-first' }), surname = textInput(p.surname, VALUE_MAX, { class: 'reg-last' });
-      const extra = data.fields.map((f) => [f, textInput(p.values[f] || '', VALUE_MAX)]);
+      const own = fieldsOf(data.fields, [p]);
+      const extra = own.map((f) => [f, textInput(p.values[f] || '', VALUE_MAX)]);
       const error = text('reg.needName', 'p', { class: 'field-error hidden', role: 'alert' });
       const save = button('reg.save', () => {
-        const person = cleanPerson({ ...p, name: name.value, surname: surname.value, values: Object.fromEntries(extra.map(([f, i]) => [f, i.value])) }, data.fields);
+        const person = cleanPerson({ ...p, name: name.value, surname: surname.value, values: Object.fromEntries(extra.map(([f, i]) => [f, i.value])) }, own);
         if (!person) { error.classList.remove('hidden'); return; }
         editing = null;
         change((d) => { const i = d.list.findIndex((x) => x.id === p.id); if (i < 0) d.list.push({ ...person, approved: true, present: true, manual: true }); else d.list[i] = { ...d.list[i], ...person }; });
         syncQueue(); render();
       }, 'go');
-      return h('li', { class: 'reg-edit' }, field('reg.name', name), field('reg.surname', surname), ...extra.map(([f, i]) => field(f, i)), error,
+      return h('li', { class: 'reg-edit', 'data-typing': editing }, field('reg.name', name), field('reg.surname', surname), ...extra.map(([f, i]) => field(f, i)), error,
         h('div', { class: 'group-row' }, save, button('common.cancel', () => { editing = null; render(); })));
     };
 
@@ -315,7 +336,7 @@ export function registrationPanel({ onNames, shiftSize, onChange = () => {} }) {
     const current_ = data.list.filter((p) => !p.past), earlier = data.list.filter((p) => p.past);
     const row = (p) => {
       if (editing === p.id) return editor(p);
-      const details = data.fields.map((f) => p.values[f]).filter(Boolean).join(' · ');
+      const details = fieldsOf(data.fields, [p]).map((f) => p.values[f]).filter(Boolean).join(' · ');
       const chips = [
         expired(p, data.keepDays) ? chip('reg.expired', 'reg-old') : null,
         lesson && !p.past && !p.left && isGone(p.id) ? chip('reg.gone', 'wait') : lesson && isConnected(p.id) ? chip('reg.online', 'ok') : null,
@@ -403,14 +424,17 @@ export function registrationPanel({ onNames, shiftSize, onChange = () => {} }) {
       group_('reg.grpKeep', field('reg.keep', keep), text('reg.keepHint', 'p', { class: 'hint' }),
         data.profiles.length ? field('reg.profile', profile) : null, field('reg.profileName', profileName),
         h('div', { class: 'group-row' }, saveProfile, current ? sure('reg.profileDelete', () => change((d) => { d.profiles = d.profiles.filter((p) => p.name !== current.name); })) : null))));
+    // Pārzīmējot fonā (piesakās cits dalībnieks), vadītāja iesāktais teksts un kursors paliek.
+    const back = background ? [keepTyping(box), keepTyping(formBox)] : [];
     box.className = 'reg-box';
     box.replaceChildren(...parts);
     turnBox.replaceChildren(...turns);
     formBox.replaceChildren(...formParts);
+    back.forEach((put_) => put_());
   };
 
-  onLessonChange(() => { render(); drawQr(); fillScreen(); });
-  setInterval(() => { if (['regBox', 'regForm', 'regTurns'].some((id) => el(id).offsetParent)) render(); }, 1000);
+  onLessonChange(() => { render(true); drawQr(); fillScreen(); });
+  setInterval(() => { if (['regBox', 'regForm', 'regTurns'].some((id) => el(id).offsetParent)) render(true); }, 1000);
   el('regClose').addEventListener('click', () => el('regDlg').close());
   el('regDlg').addEventListener('close', () => { el('regBody').replaceChildren(); });
   return {

@@ -12,7 +12,7 @@ Viens posms ir viens PR. Katrs beidzas ar versiju, ko Jānis var izmēģināt. V
 
 ## Secība un statuss
 
-**Stāvoklis 02.01.2027.** Publiskajā vidē un `main` ir **0.49.3** (īsta kamera). Testa vidē ir **0.86.0** (kopš 02.01.; PR 34, nav apvienots; gaida Jāņa aprobāciju). Tālāk paralēli strādā divi Claude konti: Jāņa konts 04. un 10. posmu un pārējos 1.0 darbus, Outland konts 07. posmu un pēc tam trases ([plāns, dalījums un jau izdarītais](nodosana/PARALELA_IZSTRADE.md)). 1.0 mērķis: ap janvāra vidu, neizlaižot pārbaudes ([apjoms](nodosana/PLANS_1_0.md)).
+**Stāvoklis 02.01.2027.** Publiskajā vidē un `main` ir **0.49.3** (īsta kamera). Testa vidē ir **0.91.0** (kopš 02.01.; PR 34, nav apvienots; gaida Jāņa aprobāciju). Tālāk paralēli strādā divi Claude konti: Jāņa konts 04. un 10. posmu un pārējos 1.0 darbus, Outland konts 07. posmu un pēc tam trases ([plāns, dalījums un jau izdarītais](nodosana/PARALELA_IZSTRADE.md)). 1.0 mērķis: ap janvāra vidu, neizlaižot pārbaudes ([apjoms](nodosana/PLANS_1_0.md)).
 
 Rindas ir izpildes secībā, ne numuru secībā; posmu numurus un uzdevumu failus nepārdēvē.
 
@@ -105,15 +105,15 @@ Posmi 01–09 ir pirmās pārdodamās versijas saturs; 10–12 to padara pārdod
 | Arduino un citu ārējo mērķu integrācija pēc 1.0 | 13-01 atlikts (L33) |
 | Cita veida reģistrācija un automatizēta licenču pārdošana nākamajās versijās | 04-07, 10-07 atlikti (L28, L31) |
 | 1.0 iespējami drīz, ap janvāra vidu, neizlaižot vajadzīgās pārbaudes | spēkā |
-| „tas notiek kad neielādē un tur ir nepareizs info” (ekrānuzņēmums: START_WINDOWS.bat teksts tiešsaistē) | reģistrēts B-14, nav labots |
+| „tas notiek kad neielādē un tur ir nepareizs info” (ekrānuzņēmums: START_WINDOWS.bat teksts tiešsaistē) | B-14, labots, testa vidē ar 0.84.0, gaida aprobāciju (AP-168) |
 | Neatrisinātos jautājumus uzrādīt atsevišķi | [L1, L24](DRYRAY_NEATRISINATIE.md#jautājumi-īpašniekam-01012027); L35–L39 [atbildēti](DRYRAY_DECISIONS.md#01012027-vakarā-atbildes-l35l39) |
-| Katram vadītājam šobrīd sava licence | 10-01, nesākts (L35); 10-06 pēc 1.0 |
-| Visam jāstrādā bez interneta, arī lāzera uztveršanai | 03-15 un 03-14, nesākti (L36) |
-| Nodarbību dati sinhronizējas starp ierīcēm caur Google Drive, kā RouteMaster; veidu pēc 1.0 pārskatīs | 04-08 uzbūvēts zarā 01.01., šifrēts ar atsevišķu paroli (L37, L41) |
+| Katram vadītājam šobrīd sava licence | 10-01, testa vidē kopš 0.85.0 (L35); 10-06 pēc 1.0 |
+| Visam jāstrādā bez interneta, arī lāzera uztveršanai | 03-15 testa vidē ar 0.84.0; 03-14 nesākts (L36) |
+| Nodarbību dati sinhronizējas starp ierīcēm caur Google Drive, kā RouteMaster; veidu pēc 1.0 pārskatīs | 04-08 testa vidē ar 0.84.0, šifrēts ar atsevišķu paroli (L37, L41) |
 | „vajag lai google pēctam darbojas arī uz publisko versiju” (01.01.) | 04-03: tas pats klients ar publisko adresi; darbosies ar nākamo publicēšanu, pirms tās Google konsolē „Publish app” |
 | Trases Outland kontam pēc Studio, pārējo sadala Jāņa konts; Studio drīkst mainīt sagatavošanas skatu | spēkā (L38, L39) |
-| Centrālā produkta datubāze ir Cloudflare D1, atbild Jāņa konts | spēkā (L40, 02.01.2027.); plāns [D1](CLOUDFLARE_D1.md), nav būvēts |
-| Dalībnieku personas datu sinhronizācija šifrēta ar atsevišķu paroli; lietotājam paskaidrot atjaunošanas ierobežojumus (01.01. 22:31) | 04-08, uzbūvēts zarā (L41) |
+| Centrālā produkta datubāze ir Cloudflare D1, atbild Jāņa konts | spēkā (L40, 02.01.2027.); [D1](CLOUDFLARE_D1.md), testa vidē kopš 0.85.0 |
+| Dalībnieku personas datu sinhronizācija šifrēta ar atsevišķu paroli; lietotājam paskaidrot atjaunošanas ierobežojumus (01.01. 22:31) | 04-08, testa vidē ar 0.84.0 (L41) |
 | Licenču serveris, lietotāju reģistrs un produkta statistika: Cloudflare Workers + D1 esošajā 5 USD plānā, ne Google tabula vai Supabase; īpašnieka ADMIN panelis, licences, aktivizācijas kodi, lietotāju uzskaite, funkciju lietojums | [D1](CLOUDFLARE_D1.md) (L40, L42); testa vidē ar 0.85.0 |
 | Beta testētāja statuss un terminēta bezmaksas licence; ADMIN izsniegšana, pagarināšana, atsaukšana, filtrs, statistika; nodalīts no administratora tiesībām un testa vides piekļuves (02.01.) | [L43](CLOUDFLARE_D1.md#beta-testētāji-l43), testa vidē ar 0.85.0 |
 | Beta testētāju pārvaldība un obligātās anketas ar veidotāju, statistiku un CSV; 1.0 apjomā (02.01.) | [L44](BETA_PROGRAMMA.md), testa vidē ar 0.87.0; pārbaudīts imitēti |
@@ -766,6 +766,16 @@ B, C un D ir tikai priekšlikumi; tie neaizstāj un nepārkārto apstiprinātos 
 ### DRYRAY CONTROL un robežas
 
 CONTROL paliek neatkarīga, privāta izstrādes, aprobācijas un kvalitātes vide. Idejām tur vajag: identifikatoru, nosaukumu, aprakstu, prioritāti, datumu, konkurenta piemēru, statusu, saistītās prasības, posmu, atkarības un apstiprinājumu; ko sistēma neprot parādīt, paliek šajā tabulā. Jaunu CONTROL funkciju un progresa aprēķinu pārbūvi nedara bez Jāņa. Neveido jaunus programmas moduļus, nemaina dizainu, testa un publisko versiju, paralēlos darbus un citu aģentu progresa datus; arhivēto izglītības sadaļu neatjauno; šī uzdevuma dēļ pilno testu komplektu nepalaiž.
+
+### 02.01.2027. · neatkarīga kvalitātes pārbaude pirms 1.0
+
+| Prasība | Stāvoklis |
+|---|---|
+| Pārbaudīt dalībnieku reģistrāciju, grupas, papildlaukus, labošanu, dzēšanu, eksportu, personas datus un nodalīšanu starp lietotājiem | izdarīts; B-15 līdz B-18 un B-20 salaboti zarā `n9j6ui`, nav testa vidē; nodalīšana pa kontiem nodota Jāņa kontam (B-21) |
+| Administratīvo ekrānu audits: izkārtojums, LV un EN, dialogi, paziņojumi, navigācija, tukšie stāvokļi, pieejamība; dizainu nemaina | izdarīts ar imitāciju; B-19 salabots; B-22, B-23 nodoti Jāņa kontam |
+| Dokumentācija, palīdzība un lietotāja instrukcijas pēc faktiskās saskarnes; prasību saites ar CONTROL | izdarīts |
+| Pārskatāms atlikušās 1.0 aprobācijas saraksts, automātiski pārbaudīto nošķirot no īpašnieka praktiskās pārbaudes | [īsais saraksts](nodosana/APROBACIJAS_PLANS.md#īsais-saraksts-atlikusī-10-aprobācija), ģenerē no CONTROL datiem |
+| BOOT, sākuma, konta, licences un ADMIN ekrānus un licenču kodu neaiztikt; testa vidē neliek bez saskaņošanas; jaunu standartu vai otru CONTROL neveidot | ievērots |
 
 ### 02.01.2027. · konts, licences un ADMIN
 

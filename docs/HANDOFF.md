@@ -10,17 +10,17 @@ Lapa ir projekta vadības centrs: paralēlie darbi, rinda uz testa vidi, aprobā
 
 **DRYRAY CONTROL 1.6.1** ([control/README.md](../control/README.md)): izvietots 31.12. plkst. 02:44, aprobācijas glabātuve `cadet-tools/dryray-aprobacija` pieslēgta. Jāņa atzīmes pirms darba nolasa no turienes (`aprobacija/<versija>.json`; `checks` un komentāri bez vērtējuma `notes`) un izvērtēto atzīmē ar `seen`.
 
-**Stāvoklis 02.01.2027.** Testa vidē ir 0.88.0: Jāņa konta konti, licences, ADMIN un beta anketas, ar Outland 0.86.0 (trases, Studio).
+**Stāvoklis 02.01.2027. vakarā.** Testa vidē ir 0.91.0 (konti, licences, beta anketas, ADMIN savā adresē; ar Outland 0.86.0 trasēm un Studio). Jāņa kontam gatava 0.92.0, Outland kontam kvalitātes labojumi; abi gaida īpašnieka „jā” testa videi.
 
 **Divi Claude konti strādā paralēli** (īpašnieka lēmums 01.01.2027.): [kas ko dara, kas jau izdarīts, kopīgie faili un integrācija](nodosana/PARALELA_IZSTRADE.md).
 
 | Kas | Vērtība |
 |---|---|
 | `main` un publiskā vide | 0.49.3 (programma `dc7840d`) |
-| Testa vide | **0.88.0**, zars `claude/project-thread-r9jpnf` programma `b4065ad`, izvietota 02.01. un pārbaudīta ar darbplūsmas dzīvo pārbaudi ([darbs](https://github.com/cadet-tools/DrayRay/actions/runs/53282613934)), [PR 34](https://github.com/cadet-tools/DrayRay/pull/34) (melnraksts); testa API `dryray-api-test` ar D1 `dryray-test` (migrācija `0003`) |
-| Ceļā uz testa vidi | nekas |
+| Testa vide | **0.91.0**, zars `claude/project-thread-r9jpnf` programma `46ed6c0`, izvietota 02.01., [PR 34](https://github.com/cadet-tools/DrayRay/pull/34) (melnraksts); testa API `dryray-api-test` ar D1 `dryray-test` (migrācija `0006`); ADMIN `dryray-admin-test` |
+| Gaida īpašnieka „jā” testa videi | 0.92.0 (`i44km8`, Jāņa konts); kvalitātes labojumi (`n9j6ui`, Outland konts), numuru dod, liekot testa vidē |
 | CONTROL | 1.6.1, zars `claude/project-thread-v2vjrk` |
-| Aprobācija | jaunākie soļi AP-187 līdz AP-193 (0.88.0), AP-182 līdz AP-186 (0.87.0), AP-174 līdz AP-181 (0.86.0), AP-170 līdz AP-173 (0.85.0), AP-165 līdz AP-169 (0.84.0), AP-160 līdz AP-164 (0.83.0), AP-150 līdz AP-159 (0.82.0); pilnu sarakstu, arī atkārtojamos, rāda CONTROL. Agrāk „nedarbojas” un izlabots: AP-76 (pārbauda ar AP-134 līdz AP-136) |
+| Aprobācija | [īsais saraksts pa grupām](nodosana/APROBACIJAS_PLANS.md#īsais-saraksts-atlikusī-10-aprobācija); atzīmes un jaunākie soļi (līdz AP-207) ir CONTROL. Agrāk „nedarbojas” un izlabots: AP-76 (pārbauda ar AP-134 līdz AP-136) |
 | Īpašnieka novērojumi 01.01. | balss komandas strādā „diezgan labi kopumā”, darbojas sarkanais lāzers un netveršanas zona; tie ir novērojumi, ne soļu apstiprinājumi ([STATUSS](nodosana/STATUSS.md)) |
 | 1.0 | [apjoms](nodosana/PLANS_1_0.md), mērķis: ap 2027. gada janvāra vidu, neizlaižot pārbaudes |
 | Gaida īpašnieku | [atklātie jautājumi](DRYRAY_NEATRISINATIE.md#jautājumi-īpašniekam-01012027) un aprobācija |
@@ -28,6 +28,7 @@ Lapa ir projekta vadības centrs: paralēlie darbi, rinda uz testa vidi, aprobā
 
 ## Pārbaužu stāvoklis
 
+- 0.91.0 (`46ed6c0`) pilnais komplekts GitHub izturēts (imitācija).
 - 0.88.0 (`b4065ad`) pilnais komplekts GitHub izturēts; testa lapas un API dzīvā pārbaude izturēta (darbplūsmā; no pavediena pārlūkā ar frāzi nav apskatīta). Ar īstu Google kontu nav pārbaudīts.
 - 0.87.0 (`8aecb49`) pilnais komplekts GitHub izturēts; testa API un lapas pārbaude tiešsaistē izturēta. Ar īstu Google kontu licences un anketas nav pārbaudītas.
 - 0.86.0 (ar 0.85.0) (`a27090c`) pilnais komplekts GitHub un lokāli: 198 no 198 grupām, 3681 pārbaude (imitācija).
@@ -36,11 +37,30 @@ Lapa ir projekta vadības centrs: paralēlie darbi, rinda uz testa vidi, aprobā
 
 ## Outland konts
 
-**Pēdējais pabeigtais: 0.86.0** (02.01.; īpašnieka „Atļauju pēc sekmīgām pārbaudēm izvietot pabeigtos darbus vienotajā testa vidē”): trases O5 (06-03, [06. posms](uzdevumi/06_trases.md)), izmēģināšana bez saglabāšanas vadītāja nodarbībā, zonu punkti brīvajā treniņā (07-08) un kodi 13.–48. (07-07) ([07. posms](uzdevumi/07_studio.md)). Zari `p5tgyi` un `u4vne5` ir ielieti `r9jpnf`. Pārbaudīts tikai ar imitāciju; lapām 13–48 vajag īstu kameru.
+**Kvalitātes pārbaude pirms 1.0 (W35, 02.01.), zars `claude/project-thread-n9j6ui`, NAV testa vidē.** Īpašnieks 02.01. atļāva (L54): Jāņa konts to ielej 0.92.0, izpilda pilno komplektu un izvieto kopā. No `r9jpnf` 0.91.0; versijas numurs nav mainīts. Saplūst bez konfliktiem ar `i44km8` 0.92.0 (izmēģināts, nav saglabāts).
+
+Salabots (CONTROL B-15 līdz B-20), pārbaudīts tikai ar imitāciju:
+
+- B-15: grupa ar jau esošu nosaukumu citu grupu vairs neaizstāj bez jautājuma; vārdus sarakstā nedublē.
+- B-16: pārdēvējot anketas lauku, dalībnieku ierakstītais paliek; noņemta lauka dati redzami sarakstā, labojot un CSV.
+- B-17: vadītāja iesāktais teksts nepazūd, kad tikmēr piesakās cits.
+- B-18: „Dzēst vēsturi” dzēš tikai sarakstā redzamās sērijas. Agrāk vadītāja „Rezultātos” tā izdzēsa arī paša individuālos treniņus, un viena dalībnieka rezultātus atsevišķi izdzēst nevarēja.
+- B-19: pārlūka „Atpakaļ” aizver atvērtu logu (drošība, apstiprinājums, ceļvedis, QR). Treniņa ekrānā uzvedība nav mainīta.
+- B-20: četri teksti vairs nesaka, ka dati ir tikai šajā pārlūkā, ja ir sinhronizācija.
+
+Palīdzība programmā un abas lietotāja instrukcijas salīdzinātas ar saskarni un atjaunotas. Jauna pārbaude `dalibnieku-dati.cjs`; 24 skartās grupas izturētas. **Pilnais komplekts uz šī zara nav laists**: tas jāizpilda pirms testa vides, jo mainīta datu dzēšana. Ekrāni (LV un EN, 320–1366 px, pilni un tukši dati, 488 skati): nekas neiziet ārpus ekrāna, teksts nav nogriezts, kontrasta kļūdu nav.
+
+Liekot testa vidē: CHANGELOG ierakstam var ņemt šo sarakstu; CONTROL jāpievieno aprobācijas soļi B-15 līdz B-19 un atkārtošanai AP-125 un AP-126.
+
+Zināmi ierobežojumi: pārdēvējot dalībnieku, jau saglabāto sēriju vārds nemainās; ja lauku pārdēvē nodarbības laikā, telefons ar veco anketu var atsūtīt vērtību ar veco nosaukumu; ekrāna lasītājam lieks marķējums attēlā „Apmācība” (neliels).
+
+**Pēdējā izvietotā: 0.86.0** (02.01.; īpašnieka „Atļauju pēc sekmīgām pārbaudēm izvietot pabeigtos darbus vienotajā testa vidē”): trases O5 (06-03, [06. posms](uzdevumi/06_trases.md)), izmēģināšana bez saglabāšanas vadītāja nodarbībā, zonu punkti brīvajā treniņā (07-08) un kodi 13.–48. (07-07) ([07. posms](uzdevumi/07_studio.md)). Zari `p5tgyi` un `u4vne5` ir ielieti `r9jpnf`. Pārbaudīts tikai ar imitāciju; lapām 13–48 vajag īstu kameru.
 
 **Jāņa kontam:** telefonu pievienot trases stacijai bez interneta var tikai pēc 03-14 (J5). Studio datu saskarne J2: [kopīgie dati](nodosana/PARALELA_IZSTRADE.md#6-kopīgie-dati). L43 CONTROL datos ir zonu punkti un kodi; beta testētāju lēmumam dokumentos vajag citu numuru.
 
-**Nākamais:** Studio atlikušais ([saraksts „Nav”](uzdevumi/07_studio.md)).
+**Jāņa kontam no kvalitātes pārbaudes** (CONTROL B-21 līdz B-23, Outland kontā nav labots): dalībnieki, grupas, profils un kursa progress nav piesaistīti kontam (standarts S04, S14; no koda, zināms arī CHANGELOG 0.90.0); teksts `acc.localDataHint` saka „tikai šajā pārlūkā” arī ar sinhronizāciju; telefonā `#/dalibnieki` un `#/nodarbiba` rāda sākumu, bet lapas nosaukums ir cits. `uzdevumi/10_licences.md` S01–S18 tabula vēl apraksta 0.88.0, un CONTROL 10-12 vēl ir „plānots”, lai gan ADMIN adrese darbojas.
+
+**Nākamais:** pēc īpašnieka „jā” kvalitātes labojumi testa vidē kopā ar 0.92.0 vai pēc tās; tad Studio atlikušais ([saraksts „Nav”](uzdevumi/07_studio.md)).
 
 ## Jāņa konts
 
