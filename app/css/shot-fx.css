@@ -1,0 +1,8 @@
+/* Vingrinājumu efekti (fx/shot.js, fx/cells.js). Vēl nav iekļauts index.html. */
+.fx-cells{position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;pointer-events:none}
+.dt-shot circle.fx-ring{fill:none;stroke:#e10600;stroke-width:5;transform-box:fill-box;transform-origin:center;pointer-events:none;animation:fx-ring .7s ease-out forwards}
+@keyframes fx-ring{to{transform:scale(3.4);opacity:0}}
+/* Vingrinājumu kartīšu ikona uzzīmējas no jauna; --d nobīda kartītes citu no citas. */
+.ic.fx-ico{stroke-dasharray:80;animation:fx-ico 2.6s ease-in-out var(--d,0s) infinite}
+@keyframes fx-ico{0%{stroke-dashoffset:80;color:var(--brand)}35%{stroke-dashoffset:0;color:var(--brand)}60%,100%{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.fx-ico,.dt-shot circle.fx-ring{animation:none!important}.dt-shot circle.fx-ring{display:none}}
