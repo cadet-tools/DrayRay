@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T13:02:35Z",
+ "updated": "2027-01-02T15:50:00Z",
  "versions": {
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
@@ -5241,6 +5241,24 @@
   }
  ],
  "work": [
+  {
+   "id": "W35",
+   "name": "Kvalitātes pārbaude pirms 1.0",
+   "goal": "Dalībnieku dati, administratīvie ekrāni, dokumentācija un atlikušās aprobācijas saraksts",
+   "phase": "11",
+   "agent": "Claude (Outland konts)",
+   "branch": "claude/project-thread-n9j6ui",
+   "pr": "",
+   "ver": "–",
+   "started": "2027-01-02T15:50:00Z",
+   "last": "2027-01-02T15:50:00Z",
+   "status": "doing",
+   "blockers": "",
+   "resume": "docs/HANDOFF.md zarā n9j6ui. Neaiztiek: access/, account/, sync/, server/, BOOT, sākuma ekrāns, „Mans konts”, ADMIN (Jāņa konts, 0.92.0). Testa vidē neko neliek",
+   "items": [
+    "11-01"
+   ]
+  },
   {
    "id": "W34",
    "name": "Pārējie 1.0 darbi",
@@ -11596,7 +11614,8 @@
   "2027-01-02T13:02:35Z#63eba0",
   "2027-01-02T13:02:35Z#b272e4",
   "2027-01-02T13:02:35Z#bad09f",
-  "2027-01-02T13:02:35Z#fe853c"
+  "2027-01-02T13:02:35Z#fe853c",
+  "2027-01-02T15:50:00Z#e1eb5c"
  ],
  "notes": [
   {
@@ -18494,6 +18513,14 @@
   }
  ],
  "branches": [
+  {
+   "ref": "claude/project-thread-n9j6ui",
+   "kind": "active",
+   "commit": "46ed6c0",
+   "what": "Kvalitātes pārbaude pirms 1.0 (W35)",
+   "n": "No r9jpnf 0.91.0; testa vidē neliek bez saskaņošanas",
+   "date": "2027-01-02"
+  },
   {
    "ref": "claude/project-thread-u4vne5",
    "kind": "integrated",
