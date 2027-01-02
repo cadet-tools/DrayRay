@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T16:55:29Z",
+ "updated": "2027-01-02T17:03:59Z",
  "versions": {
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
@@ -4678,6 +4678,10 @@
   }
  ],
  "log": [
+  [
+   "2027-01-02",
+   "Septiņiem uztveršanas ierakstiem (K1, K2, K3, K5, K6, K17, K19) pierakstīta izcelsme un stāvoklis 0.91.0. Visi atrasti kodā vai imitācijā, neviens ar īstu aprīkojumu; uztveršana nav mainīta."
+  ],
   [
    "2027-01-02",
    "L56: uztveršanu nelabo bez atsevišķa „jā”; septiņi ieraksti nav praktiski apstiprināti. Lāzera soļus vairs neattur: tagad pārbaudāmi 119 soļi"
@@ -9637,7 +9641,7 @@
    "orig": "Nekustīgs gaišs laukums bloķē trāpījumus",
    "source": "Audita formulējums, ne tavs",
    "found": "2026-12-22",
-   "foundIn": "0.13.0",
+   "foundIn": "0.12.0",
    "prio": "augstākā",
    "agent": "Claude",
    "st": "planned",
@@ -9646,7 +9650,9 @@
    "link": "https://github.com/cadet-tools/DrayRay/blob/main/docs/DRYRAY_NEATRISINATIE.md",
    "history": [
     "30.12. sasaiste: prasība 11-03; aprobācijas punkts –; commit –; trūkst: konkrēts AP solis; labojums (plānots 11. posmā)",
-    "30.12.: aprobācijas solis AP-98"
+    "30.12.: aprobācijas solis AP-98",
+    "02.01.: pierādījums tikai imitācijā. 0.91.0 ar lāzera krāsu „Sarkans” (noklusējums kopš 0.21.5) neatkārtojas; ar krāsu „Jebkura” atkārtojas: 3 no 4 izkārtojumiem vismaz viens no diviem mērķiem neieskaita nevienu no 4 šāvieniem; IR profilā 1 no 4. Ar īstu aprīkojumu nav apstiprināts; uztveršana nav mainīta",
+    "02.01.: versija precizēta pēc audita: atrasts D3 (0.12.0) pirms 0.13.0 izmaiņām, ne 0.13.0"
    ],
    "items": [
     "11-03"
@@ -9665,7 +9671,7 @@
    "orig": "IR profils bez manuālas ekspozīcijas neieskaita punktus",
    "source": "Audita formulējums, ne tavs",
    "found": "2026-12-22",
-   "foundIn": "0.13.0",
+   "foundIn": "0.12.0",
    "prio": "augstākā",
    "agent": "Claude",
    "st": "planned",
@@ -9674,7 +9680,9 @@
    "link": "https://github.com/cadet-tools/DrayRay/blob/main/docs/DRYRAY_NEATRISINATIE.md",
    "history": [
     "30.12. sasaiste: prasība 11-04; aprobācijas punkts –; commit –; trūkst: konkrēts AP solis; labojums (plānots 11. posmā)",
-    "30.12.: aprobācijas solis AP-99"
+    "30.12.: aprobācijas solis AP-99",
+    "02.01.: pierādījums tikai imitācijā. 0.91.0 atkārtojas: IR profils ar noklusējuma ekspozīciju 80 %, kamera bez manuālas ekspozīcijas: 0 no 3; ar 100 %: 3 no 3. Ar īstu aprīkojumu nav apstiprināts; uztveršana nav mainīta",
+    "02.01.: versija precizēta pēc audita: atrasts D3 (0.12.0) pirms 0.13.0 izmaiņām, ne 0.13.0"
    ],
    "items": [
     "11-04"
@@ -9693,7 +9701,7 @@
    "orig": "Punkta vieta nobīdās uz augšu un pa kreisi",
    "source": "Audita formulējums, ne tavs",
    "found": "2026-12-22",
-   "foundIn": "0.13.0",
+   "foundIn": "0.12.0",
    "prio": "būtiska",
    "agent": "Claude",
    "st": "planned",
@@ -9702,7 +9710,9 @@
    "link": "https://github.com/cadet-tools/DrayRay/blob/main/docs/DRYRAY_NEATRISINATIE.md",
    "history": [
     "30.12. sasaiste: prasība 11-05; aprobācijas punkts –; commit –; trūkst: konkrēts AP solis; labojums (plānots 11. posmā)",
-    "30.12.: aprobācijas solis AP-100"
+    "30.12.: aprobācijas solis AP-100",
+    "02.01.: pierādījums tikai imitācijā. 0.91.0 atkārtojas, arī sarkanam punktam: novirze uz augšu 0,4 / 1,8 / 3,2 / 6,0 mm punkta rādiusam 3 / 6 / 10 / 14 px. Ar īstu aprīkojumu nav apstiprināts; uztveršana nav mainīta",
+    "02.01.: versija precizēta pēc audita: atrasts D3 (0.12.0) pirms 0.13.0 izmaiņām, ne 0.13.0"
    ],
    "items": [
     "11-05"
@@ -9750,7 +9760,7 @@
    "orig": "Liels gaišs laukums tiek ieskaitīts",
    "source": "Audita formulējums, ne tavs",
    "found": "2026-12-22",
-   "foundIn": "0.13.0",
+   "foundIn": "0.12.0",
    "prio": "būtiska",
    "agent": "Claude",
    "st": "planned",
@@ -9759,7 +9769,9 @@
    "link": "https://github.com/cadet-tools/DrayRay/blob/main/docs/DRYRAY_NEATRISINATIE.md",
    "history": [
     "30.12. sasaiste: prasība 11-06; aprobācijas punkts –; commit –; trūkst: konkrēts AP solis; labojums (plānots 11. posmā)",
-    "30.12.: aprobācijas solis AP-102"
+    "30.12.: aprobācijas solis AP-102",
+    "02.01.: pierādījums tikai imitācijā. 0.91.0 atkārtojas: pēkšņi parādījies 47×47 mm laukums ieskaitīts kā 8 punkti. Ar īstu aprīkojumu nav apstiprināts; uztveršana nav mainīta",
+    "02.01.: versija precizēta pēc audita: atrasts D3 (0.12.0) pirms 0.13.0 izmaiņām, ne 0.13.0"
    ],
    "items": [
     "11-06"
@@ -9778,7 +9790,7 @@
    "orig": "Krāsu filtrs neietekmē galveno detektoru",
    "source": "Audita formulējums, ne tavs",
    "found": "2026-12-22",
-   "foundIn": "0.13.0",
+   "foundIn": "0.12.0",
    "prio": "būtiska",
    "agent": "Claude",
    "st": "planned",
@@ -9787,7 +9799,9 @@
    "link": "https://github.com/cadet-tools/DrayRay/blob/main/docs/DRYRAY_NEATRISINATIE.md",
    "history": [
     "30.12. sasaiste: prasība 11-07; aprobācijas punkts –; commit –; trūkst: konkrēts AP solis; labojums (plānots 11. posmā)",
-    "30.12.: aprobācijas solis AP-103"
+    "30.12.: aprobācijas solis AP-103",
+    "02.01.: pierādījums tikai imitācijā. 0.91.0 atkārtojas: ar izvēli „Sarkans” zaļš punkts ieskaitīts. Ar īstu aprīkojumu nav apstiprināts; uztveršana nav mainīta",
+    "02.01.: versija precizēta pēc audita: atrasts D3 (0.12.0) pirms 0.13.0 izmaiņām, ne 0.13.0"
    ],
    "items": [
     "11-07"
@@ -9816,7 +9830,8 @@
    "history": [
     "30.12. sasaiste: prasība 11-08; aprobācijas punkts –; commit –; trūkst: konkrēts AP solis; labojums (plānots 11. posmā)",
     "30.12.: aprobācijas solis AP-104",
-    "31.12.: tavi vārdi: „ta tas ir ieviests lai nebūtu viltus šāvienu un maska rāda kur nevar trāpīt”. Piesardzība pēc kustības un maska ir aizsardzība ar nolūku: 11. posmā to saglabā; dzinējs nav mainīts"
+    "31.12.: tavi vārdi: „ta tas ir ieviests lai nebūtu viltus šāvienu un maska rāda kur nevar trāpīt”. Piesardzība pēc kustības un maska ir aizsardzība ar nolūku: 11. posmā to saglabā; dzinējs nav mainīts",
+    "02.01.: pierādījums tikai imitācijā. 0.91.0 atkārtojas tikai baltam punktam uz baltā papīra, ja lāzers iedegas tieši pirms „Turpināt” (10 šāvieni ap 6 s neieskaitīti); sarkanam punktam web kamerā ar izvēli „Sarkans” neatkārtojas (10 no 10). Ar īstu aprīkojumu nav apstiprināts; uztveršana nav mainīta"
    ],
    "items": [
     "11-08"
@@ -10262,7 +10277,8 @@
    "approbation": "Nav pārbaudīts",
    "link": "https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-r9jpnf/docs/DRYRAY_NEATRISINATIE.md",
    "history": [
-    "31.12.: atrasts, pārskatot kodu; kameras kustības sākumā iespējams viltus šāviens. Nav labots, jo maina uztveršanu (11. posms)"
+    "31.12.: atrasts, pārskatot kodu; kameras kustības sākumā iespējams viltus šāviens. Nav labots, jo maina uztveršanu (11. posms)",
+    "02.01.: atrasts pirmkodā. 0.91.0 atkārtojas imitācijā: gaisma uz paša stūra koda ieskaitīta kā 0 punktu šāviens (2 no 2); ja redzami tikai divi kodi, lapas nobīdi nepamana. Tas pats kods ir arī publiskajā 0.49.3. Ar īstu aprīkojumu nav apstiprināts; uztveršana nav mainīta"
    ],
    "items": [
     "11-01"
@@ -12459,7 +12475,8 @@
   "2027-01-02T16:47:39Z#c4a340",
   "2027-01-02T16:47:39Z#22b69c",
   "2027-01-02T16:54:44Z#e6c3a4",
-  "2027-01-02T16:55:29Z#841748"
+  "2027-01-02T16:55:29Z#841748",
+  "2027-01-02T17:03:59Z#805409"
  ],
  "notes": [
   {
