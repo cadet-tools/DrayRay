@@ -1,6 +1,6 @@
 // Vairākas kameras vienam dalībniekam vadītāja nodarbībā. Sarakstu maina loga iestatījumos („Mērķis un kamera”);
 // papildu kameru attēli ir tajā pašā dalībnieka logā zem galvenās kameras. Uztveršanu dara Session/Shooter.
-import { PERSON_TARGETS } from '../engine/extraTarget.js';
+import { MAX_SETS } from '../targets/codes.js';
 import { put, t } from '../i18n.js';
 import { audio } from '../audio.js';
 import { listVideoInputs } from '../camera.js';
@@ -23,7 +23,7 @@ export function windowCams({ getSession, onChange }) {
   // Tikai vadītāja treniņš: individuālajam ir savs sānu panelis, dueļiem un vingrinājumiem papildu kameru nav.
   const current = () => { const s = getSession(); return s && !s.setup.solo && s.setup.blockedBy ? s : null; };
   const freeDevices = (session) => devices.filter((d) => !session.cameras.some((c) => c.requestedDeviceId === d.deviceId || c.deviceId === d.deviceId));
-  const freeTargets = (shooter) => Array.from({ length: PERSON_TARGETS }, (_, i) => i).filter((i) => !shooter.holds(i) && !shooter.targetOwner?.(i));
+  const freeTargets = (shooter) => Array.from({ length: MAX_SETS }, (_, i) => i).filter((i) => !shooter.holds(i) && !shooter.targetOwner?.(i));
   const save = (shooter) => onChange(shooter.index - 1, shooter.posts.map((x) => ({ target: x.index, deviceId: x.camera.requestedDeviceId, label: x.camera.label || '' })));
 
   async function scan() {

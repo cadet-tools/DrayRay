@@ -3,6 +3,7 @@
 // un kameras novietojuma, tāpēc katrā treniņā jānosaka no jauna.
 
 import { MAX_POSITIONS } from './config.js';
+import { MAX_SETS } from './targets/codes.js';
 import { cleanZoom } from './zoom.js';
 import { cleanLaser } from './laserKind.js';
 import { MASKS_MAX } from './engine/zones.js';
@@ -48,10 +49,10 @@ function cleanAreas(s) {
     windowZoom: cleanList(s.windowZoom, cleanZoom),
     windowControl: cleanList(s.windowControl, (v) => { const x = num(obj(v).x, 0, 1), y = num(obj(v).y, 0, 1); const w = num(obj(v).w, 40, 2000); return x === undefined || y === undefined ? undefined : { x, y, ...(w ? { w } : {}) }; }),
     windowLaser: cleanList(s.windowLaser, cleanLaser),
-    windowExtra: cleanList(s.windowExtra, (v) => (Array.isArray(v) ? v.slice(0, 11).filter((x) => int(x, 0, 11) !== undefined) : undefined)),
+    windowExtra: cleanList(s.windowExtra, (v) => (Array.isArray(v) ? v.filter((x) => int(x, 0, MAX_SETS - 1) !== undefined).slice(0, 11) : undefined)),
     // Papildu kameras: mērķis, ierīces identifikators un nosaukums (flow/posts.js).
     windowPosts: cleanList(s.windowPosts, (v) => (Array.isArray(v) ? v.slice(0, 11)
-      .filter((x) => x && int(x.target, 0, 11) !== undefined && typeof x.deviceId === 'string' && x.deviceId.length <= 200)
+      .filter((x) => x && int(x.target, 0, MAX_SETS - 1) !== undefined && typeof x.deviceId === 'string' && x.deviceId.length <= 200)
       .map((x) => ({ target: x.target, deviceId: x.deviceId, label: typeof x.label === 'string' ? x.label.slice(0, 120) : '' })) : undefined)),
     windowMasks: cleanList(s.windowMasks, (v) => (Array.isArray(v) ? v.slice(0, MASKS_MAX).map(cleanShape).filter(Boolean) : undefined))
   });
@@ -98,7 +99,7 @@ export function cleanSaved(raw) {
       names: Array.isArray(s.names) ? s.names.slice(0, MAX_POSITIONS).map(cleanName) : undefined,
       // Katra loga kamera, mērķis un noteikšana.
       windowCameras: Array.isArray(s.windowCameras) ? s.windowCameras.slice(0, MAX_POSITIONS).map((d) => (typeof d === 'string' ? d : null)) : undefined,
-      windowTargets: cleanList(s.windowTargets, (v) => int(v, 0, MAX_POSITIONS - 1)),
+      windowTargets: cleanList(s.windowTargets, (v) => int(v, 0, MAX_SETS - 1)),
       windowModes: cleanList(s.windowModes, (v) => one(v, ['auto', 'manual'])),
       ...cleanAreas(s)
     }),
@@ -107,7 +108,7 @@ export function cleanSaved(raw) {
       exercise: one(obj(r.solo).exercise, EXERCISE_IDS),
       shotCount: int(obj(r.solo).shotCount, 1, 100),
       distance: one(obj(r.solo).distance, DISTANCES),
-      target: int(obj(r.solo).target, 0, MAX_POSITIONS - 1),
+      target: int(obj(r.solo).target, 0, MAX_SETS - 1),
       mode: one(obj(r.solo).mode, ['auto', 'manual']),
       stationCameras: cleanList(obj(r.solo).stationCameras, (v) => (typeof v === 'string' ? v.slice(0, 300) : undefined)), // trases stacijām
       ...cleanAreas(obj(r.solo))

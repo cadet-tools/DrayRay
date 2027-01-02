@@ -12,7 +12,7 @@ import { t } from '../i18n.js';
 import { confirmAction, toast } from '../ui.js';
 import { currentLesson } from '../flow/lesson.js';
 import { BASE_TARGETS } from './codes.js';
-import { sheetAt, MIN_MATCH, wrongSheet } from './sheetCheck.js';
+import { sheetAt, MIN_MATCH, wrongSheet, zoneSheetAt } from './sheetCheck.js';
 import { wantedFor } from './fits.js';
 import { sheetNames } from './sheetWatch.js';
 
@@ -154,6 +154,8 @@ export function watchLost({ getSession, busy }) {
         const next = s.settings.turning && now - st.lostAt >= LOST_MS ? turned(s, st, wanted, now) : -1;
         if (next < 0 || !s.turnTo(next)) continue;
         st.index = next;
+        // Brīvajā treniņā otrā lapa var būt cita: punktus skaita pēc tās zonām.
+        if (!session.setup.sheets) s.knowSheet(next, zoneSheetAt(s.camera, s.Hinv));
         toast('sheet.next.turned', 'ok', { n: next + 1, who: who(session, s) });
         continue;
       }

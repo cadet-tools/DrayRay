@@ -7,9 +7,9 @@ import { markChoice } from '../dom.js';
 import { SHEETS, sheetById } from '../targets/catalog.js';
 import { sheetsFor } from '../targets/fits.js';
 import { sheetHtml } from '../targets/sheet.js';
-import { BASE_TARGETS } from '../targets/codes.js';
+import { MAX_POSITIONS } from '../config.js';
 
-const SETS = BASE_TARGETS.length;
+const SETS = MAX_POSITIONS;
 // Izvēles paliek, kamēr programma atvērta.
 const chosen = { copies: 4, exercise: 'p5', sheet: null };
 

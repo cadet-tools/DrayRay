@@ -39,8 +39,8 @@ Viss zemāk ir zarā `claude/project-thread-r9jpnf` un testa vidē 0.83.0, pārb
 Uzmanību, daļēji gatavs (pabeidz, nevis būvē no jauna):
 
 - **07-01** (savi uzdevumi): izveide, saglabāšana, eksports un imports ir; trūkst scenārija atvēršanas sagatavošanā un izmēģināšanas.
-- **07-07** (5.–48. kodu komplekts): 1.–8. atpazīst kā pozīciju mērķus un līdz 12. kā personas papildu mērķus; trūkst 13.–48.
-- **07-08** (zonu punkti): zonu lapu vingrinājumos darbojas (`targets/zoneHit.js`); brīvajā treniņā skaita gredzenus. Studio uzraksts, ka zonas vēl neskaita, ir novecojis.
+- **07-07** (5.–48. kodu komplekts): 1.–8. atpazīst kā pozīciju mērķus un līdz 12. kā personas papildu mērķus; 13.–48. uzbūvēti zarā `u4vne5` (02.01.), testa vidē nav.
+- **07-08** (zonu punkti): zonu lapu vingrinājumos darbojas (`targets/zoneHit.js`); brīvajā treniņā uzbūvēts zarā `u4vne5` (02.01.), testa vidē nav.
 - **07-09** (Studio no loga): loga skats ir, bet tajā ir tikai vadības lapas.
 - **Rezultātu sasaiste (ST11):** lauki `scenarioId` un `scenarioRev` ir; tos aizpilda tikai jauktie vingrinājumi.
 

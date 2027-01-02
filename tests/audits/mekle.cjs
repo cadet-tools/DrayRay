@@ -1,5 +1,5 @@
 // Kas notiek, kad mērķis pazūd: skats atiet, cits mērķis, jautājums un mērķa maiņa sērijas laikā. IMITĒTA kamera.
-// Lietojums: node mekle.cjs <ports> <mekle|jauta|serija|divi|dala|numurs>
+// Lietojums: node mekle.cjs <ports> <mekle|jauta|serija|divi|dala|numurs|zonas|kodi>
 const L = require('./lib.cjs');
 const [port, grp] = process.argv.slice(2);
 let bad = 0;
@@ -50,14 +50,16 @@ const close = (p) => is(p, () => window.__s.viewSrc.x1 - window.__s.viewSrc.x0 <
 const asked = (p, ms = 9000) => is(p, () => document.querySelector('#confirmDlg').open, null, ms);
 const text = (p, s) => p.$eval(s, (e) => e.textContent.trim());
 const noErrors = (p) => ok('nav JS kļūdu', !p.errs.length, p.errs);
-const shapesSheet = async (p, n) => {
+const shapesSheet = (p, n) => printedSheet(p, 'shapes', n, n - 1);
+// Lapa no īstās drukas lapas: kuru no izdrukas ņem, saka at.
+const printedSheet = async (p, id, n, at = 0) => {
   const q = await p.context().newPage();
   await q.setViewportSize({ width: 1000, height: 1300 });
-  await q.goto(`${URL}targets/generator.html?t=shapes&n=${n}`);
+  await q.goto(`${URL}targets/generator.html?${typeof id === 'string' ? `t=${id}&n=${n}` : `s=${id.id}:1&from=${n}`}`);
   await q.waitForSelector('.sheet image');
   await q.addStyleTag({ content: '.bar{display:none}' });
   await q.waitForTimeout(400);
-  const all = await q.$$('.sheet'), png = await all[n - 1].screenshot();
+  const all = await q.$$('.sheet'), png = await all[at].screenshot();
   await q.close(); await p.bringToFront();
   return `data:image/png;base64,${png.toString('base64')}`;
 };
@@ -226,6 +228,70 @@ const G = {
     await p.screenshot({ path: 'shots/mekle-numurs.png' });
     await load(p, [L.sheets[1], shapes], [left, top]);
     ok('derīgo lapu paņem pats', await usesNow(p, 1) && await is(p, () => !window.__s.wrongSheet && !window.__s.twinTarget), await state(p));
+    noErrors(p);
+  },
+  // Brīvajā treniņā zonu lapai skaita zonas, gredzenu lapai punktus kā līdz šim nerāda; rezultātu nesaglabā.
+  async zonas(b) {
+    await Promise.all([['dators', { width: 1366, height: 768 }, 'lv'], ['telefons', { width: 390, height: 844 }, 'en']].map(async ([name, vp, lang]) => {
+      const p = await page(b, { vp, lang });
+      const zones = await printedSheet(p, 'silhouette-zones', 1), sheet = () => p.evaluate(() => window.__s.sheetFor()?.id || '');
+      const saved = () => p.evaluate(() => Object.keys(localStorage).filter((k) => /result|history/i.test(k)).map((k) => localStorage.getItem(k)).join());
+      await load(p, [zones, L.sheets[1]], [A, OUT]);
+      await training(p, 'free');
+      ok(`${name}: zonu lapa atpazīta`, await usesNow(p, 1) && await is(p, () => window.__s.sheetFor()?.id === 'silhouette-zones'), [await sheet(), await state(p)]);
+      const before = await saved();
+      await p.click('#soloStart'); await is(p, () => window.__s.isActive && window.__s.state === 'active', null, 20000); await p.waitForTimeout(900);
+      await p.evaluate(() => window.__sim.shot(0, 105, 150)); await p.evaluate(() => window.__sim.shot(0, 20, 60));
+      const got = await p.evaluate(async () => { const { zoneAt } = await import('/src/targets/zoneHit.js'), sh = window.__s.sheetFor(); return window.__s.shots.map((x) => [x.score, zoneAt(sh, x.u, x.v)?.score || 0]); });
+      ok(`${name}: punkti pēc zonām`, got.length === 2 && got[0][0] > 0 && got[1][0] === 0 && got.every(([x, y]) => x === y), got);
+      await p.screenshot({ path: `shots/mekle-zonas-${name}-treniņš.png` });
+      await p.evaluate(() => { window.__s.stopEarly(); window.__s.finishHalted(); });
+      ok(`${name}: rezultātā summa un lielākais iespējamais`, await is(p, () => window.__s.isDone), await state(p));
+      await p.waitForTimeout(600);
+      const shown = await p.evaluate(() => ({ text: document.querySelector('#resultOf')?.innerText || '', max: window.__s.maxPoints(window.__s.shots) }));
+      ok(`${name}: punkti redzami rezultātā`, shown.text.includes(String(shown.max)), shown);
+      ok(`${name}: brīvo treniņu nesaglabā`, await saved() === before);
+      await p.screenshot({ path: `shots/mekle-zonas-${name}-rezultāts.png` });
+      // Cita lapa: gredzenu mērķim zonas vairs neskaita.
+      await training(p, 'free');
+      await place(p, [OUT, A]);
+      ok(`${name}: gredzenu lapai zonu nav`, await usesNow(p, 2) && await is(p, () => !window.__s.sheetFor()), [await sheet(), await state(p)]);
+      // No brīvā treniņa uz precizitātes sēriju: zonu lapa vairs neder.
+      await place(p, [A, OUT]);
+      await usesNow(p, 1); await is(p, () => !!window.__s.sheetFor());
+      // Brīvajā treniņā izvēlas 5 šāvienus: tā jau ir precizitātes sērija.
+      await p.evaluate(() => document.querySelector('#shotPresets [data-n="5"]').click());
+      ok(`${name}: mainot uz 5 šāvieniem, vajag gredzenu lapu`, await is(p, () => !window.__s.sheetFor() && window.__s.wrongSheet === 'silhouette-zones'), await state(p));
+      await training(p, 'p5');
+      ok(`${name}: precizitātes sērijā zonas neskaita un lapa neder`, await is(p, () => !window.__s.sheetFor() && window.__s.wrongSheet === 'silhouette-zones'), await state(p));
+      noErrors(p); await p.context().close();
+    }));
+  },
+  // 13.–48. koda lapas: kamera atrod, šāvienu ieskaita, izvēlē tās atver pēc pieprasījuma.
+  async kodi(b) {
+    const p = await page(b), list = await Promise.all([13, 30, 48].map((n) => printedSheet(p, { id: 'rings' }, n)));
+    await load(p, [list[0], list[1]], [A, OUT]);
+    await training(p, 'p5');
+    ok('13. mērķi paņem pats', await usesNow(p, 13), await state(p));
+    await load(p, [list[2]], [A]);
+    ok('48. mērķi paņem pats', await usesNow(p, 48), await state(p));
+    await p.evaluate(() => window.__s._toggleArm()); await p.waitForTimeout(900);
+    await p.evaluate(() => window.__sim.shot(0, 105, 148.5));
+    ok('trāpījums 48. mērķī', JSON.stringify(await p.evaluate(() => window.__s.prepShots.map((x) => x.score))) === '[10]', await p.evaluate(() => window.__s.prepShots));
+    await p.evaluate(() => window.__s._toggleArm());
+    await load(p, [list[2], list[1]], [A, B]);
+    const box = await p.evaluateHandle(() => [...document.querySelectorAll('.multi-box')].find((x) => x.offsetParent) || document.querySelector('.multi-box'));
+    await box.evaluate((x) => x.querySelector('.multi-check input').click());
+    const count = () => box.evaluate((x) => [...x.querySelectorAll('[data-t]')].filter((y) => !y.classList.contains('hidden')).length);
+    ok('izvēlē sākumā 1–12 un lietotais', await count() === 13, await count());
+    await box.evaluate((x) => x.querySelector('.multi-more').click());
+    ok('pēc pieprasījuma visi 48', await count() === 48, await count());
+    await p.evaluate(() => [...document.querySelectorAll('.multi-box')].forEach((x) => x.querySelector('.multi-more').scrollIntoView({ block: 'end' })));
+    await p.screenshot({ path: 'shots/mekle-kodi.png' });
+    await box.evaluate((x) => x.querySelector('[data-t="29"]').click());
+    ok('30. kā otrs mērķis tiek atrasts', await is(p, () => window.__s.extras.length === 1 && window.__s.extras[0].index === 29 && !!window.__s.extras[0].Hinv), await state(p));
+    ok('vairāk par 12 mērķiem nevar', await p.evaluate(() => { window.__s.setExtras(Array.from({ length: 48 }, (_, i) => i)); const n = window.__s.extras.length; window.__s.setExtras([29]); return n; }) === 11);
+    await p.reload(); await p.waitForSelector('#intro', { state: 'detached' });
     noErrors(p);
   },
   // Divi dalībnieki vienā kamerā: cita dalībnieka mērķi neņem un nepiedāvā.

@@ -7,7 +7,6 @@ import * as store from '../scenarios/store.js';
 import { h } from '../shell/dom.js';
 import { loadSaved } from '../storage.js';
 import { sheetById } from '../targets/catalog.js';
-import { BASE_TARGETS } from '../targets/codes.js';
 import { PER_TARGET, PRINTABLE, nextNumber, orderQuery } from '../targets/order.js';
 import { sheetHtml } from '../targets/sheet.js';
 import { MIX_ID } from '../drills/mix.js';
@@ -19,7 +18,7 @@ import { scenarioResults } from './results.js';
 
 // Nākamais numurs, ja visas lapas ietilpst 1–8, citādi no sākuma.
 // Jauktajam numuri vienmēr no 1: pēc tiem programma zina, kura lapa kurai daļai un dalībniekam.
-const startFor = (rows, mix) => { if (mix) return 1; const n = nextNumber(); return n - 1 + rows.reduce((sum, r) => sum + r.n, 0) <= BASE_TARGETS.length ? n : 1; };
+const startFor = (rows, mix) => { if (mix) return 1; const n = nextNumber(); return n - 1 + rows.reduce((sum, r) => sum + r.n, 0) <= store.MAX_POSITIONS ? n : 1; };
 
 const MODE_KEYS = { both: 'sc.mode.both', solo: 'sc.mode.solo', leader: 'sc.mode.leader' };
 const CAT_KEYS = { training: 'sc.cat.training', lesson: 'sc.cat.lesson', competition: 'sc.cat.competition', check: 'sc.cat.check', other: 'sc.cat.other' };
@@ -201,10 +200,12 @@ function details(redraw, dialog) {
   const phone = document.documentElement.classList.contains('phone');
   const now = currentRole() === 'instructor' ? 'leader' : 'solo';
   const fits = [now, now === 'solo' ? 'leader' : 'solo'].filter((mode) => !store.obstacles(s, mode).length && !(phone && mode === 'leader'));
+  // Izmēģina tajā pašā vidē. Gatavajam nodarbībā saites nav (scenarios/link.js), tāpēc to izmēģina individuāli.
+  const tryIn = fits.find((mode) => mode === 'solo' || !isReady);
   const openers = dialog ? [] : [
     fits[0] ? button('sc.use', () => openScenario(s, { mode: fits[0] }), { class: 'go', 'data-key': 'sc-use' }) : tx('button', 'sc.use', { type: 'button', disabled: true, 'data-key': 'sc-use' }),
     fits[1] ? button(OPEN_KEYS[fits[1]], () => openScenario(s, { mode: fits[1] }), { 'data-key': 'sc-use2' }) : null,
-    fits.includes('solo') ? button('sc.try', () => openScenario(s, { mode: 'solo', trial: true }), { 'data-key': 'sc-try' }) : null];
+    tryIn ? button('sc.try', () => openScenario(s, { mode: tryIn, trial: true }), { 'data-key': 'sc-try' }) : null];
   const where = fits[0] ? (fits[0] === 'solo' ? 'sc.opensSolo' : 'sc.opensLeader') : null;
   const copy = () => edit(store.copyOf(s, t('sc.copyName', { name: s.name })), true, redraw);
   return [

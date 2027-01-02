@@ -115,6 +115,7 @@ Posmi 01–09 ir pirmās pārdodamās versijas saturs; 10–12 to padara pārdod
 | Centrālā produkta datubāze ir Cloudflare D1, atbild Jāņa konts | spēkā (L40, 02.01.2027.); plāns [D1](CLOUDFLARE_D1.md), nav būvēts |
 | Dalībnieku personas datu sinhronizācija šifrēta ar atsevišķu paroli; lietotājam paskaidrot atjaunošanas ierobežojumus (01.01. 22:31) | 04-08, uzbūvēts zarā (L41) |
 | Licenču serveris, lietotāju reģistrs un produkta statistika: Cloudflare Workers + D1 esošajā 5 USD plānā, ne Google tabula vai Supabase; īpašnieka ADMIN panelis, licences, aktivizācijas kodi, lietotāju uzskaite, funkciju lietojums | [D1 plāns](CLOUDFLARE_D1.md) (L40, L42); gaida Cloudflare soļus |
+| Punkti pa zonām brīvajā treniņā un mērķu kodi 13.–48. (02.01. 01:38, abi) | 07-08, 07-07, uzbūvēts zarā `u4vne5` (L43); kodi jāpārbauda ar īstu kameru |
 | Arī Outland konts drīkst likt versijas testa vidē | spēkā ([kārtība](nodosana/PARALELA_IZSTRADE.md#7-zari-integrācija-un-testa-vide)) |
 | „sagatavo man plānu ko darīs jāņa konts un ko tu tagad” | izdarīts 01.01. ([plāns pa soļiem](nodosana/PARALELA_IZSTRADE.md#3-plāns-pa-soļiem)) |
 
