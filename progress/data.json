@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T03:26:22Z",
+ "updated": "2027-01-02T07:53:05Z",
  "versions": {
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
@@ -4634,7 +4634,9 @@
   "Atlikts: Cenas, licences veids, juridiskā persona un rekvizīti",
   "Vai pamatkursa astoņu nodarbību teksti der?"
  ],
- "queue": [],
+ "queue": [
+  "0.87.0 Beta testētāju anketas un ADMIN sadaļa „Beta testētāji”: gaida pārbaudes"
+ ],
  "deploy": [
   {
    "id": "D1",
@@ -4907,6 +4909,21 @@
    "state": "ready",
    "changed": "2027-01-02T03:26:22Z",
    "done": true
+  },
+  {
+   "id": "D18",
+   "ver": "0.87.0",
+   "name": "Beta testētāju anketas un ADMIN sadaļa „Beta testētāji”",
+   "summary": "Programmas nosacījumi, anketas ar veidotāju, testētāju saraksts, kopsavilkums, CSV, licences apturēšana un pārveidošana",
+   "agent": "Claude (Jāņa konts)",
+   "branch": "claude/project-thread-i44km8",
+   "pr": "https://github.com/cadet-tools/DrayRay/pull/34",
+   "checks": "Lokāli mērķētās grupas izturētas (imitācija); GitHub palaiž pilno komplektu",
+   "order": 12,
+   "depends": "0.86.0",
+   "why": "Tavs vārds 02.01.: kartītē „Jā, liec” par beta anketām testa vidē",
+   "state": "checks",
+   "changed": "2027-01-02T07:53:05Z"
   }
  ],
  "work": [
@@ -10916,7 +10933,8 @@
   "2027-01-02T01:24:23Z#10cf2c",
   "2027-01-02T03:26:22Z#5ccecc",
   "2027-01-02T03:26:22Z#307544",
-  "2027-01-02T03:26:22Z#dce6b9"
+  "2027-01-02T03:26:22Z#dce6b9",
+  "2027-01-02T07:53:05Z#aa217a"
  ],
  "notes": [
   {
