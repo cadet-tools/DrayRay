@@ -153,6 +153,7 @@ class Lane {
     const p = summary.players[0], shots = splitShots(run.drill, p.all), s = this.shooter;
     // Vairāku kārtu vingrinājumā logā paliek visi šāvieni, ne tikai pēdējās kārtas.
     if (run.drill.rounds) { s.shots = p.all.map((x, i) => ({ ...shots[i], trace: x.trace || [] })); s._resultKey = ''; }
+    else if (!p.all.length && s.shots.length) { s.shots = []; s._resultKey = ''; } // atkārtoti par agru: nekas nav ieskaitīts
     this.say.classList.add('hidden');
     this.plan.keep(this, shots, outcome(summary, p), { exercise: run.drill.id, ...(run.drill.parts ? { mix: mixRecord(run, p) } : {}) });
     s._refreshScore();
@@ -292,6 +293,8 @@ export class PlanRun {
         next: () => { const go = this._after(); return !go.length ? null : go.every((x) => x === go[0]) ? t('plan.next', { n: go[0] + 1, name: stepName(this.steps[go[0]]) }) : t('plan.nextEach'); },
         note: () => { const go = this._after(); const list = [...new Set(go)].filter((i) => !sameSheets(step, this.steps[i])).map((i) => sheetText(this.sheets[i])); return list.length ? t('plan.changeFirst', { list: list.join(' · ') }) : ''; },
         go: () => this.leave(true), back: () => this.leave(false) } });
+    // Kamēr visi ir šajā vingrinājumā, augšā ir tā nosaukums.
+    this.deps.title?.(this.lanes.some((l) => l.who && !l.shared) ? '' : stepName(step));
     this.session.refreshStatus();
   }
   _shared() { return this.lanes.filter((l) => this.shared?.lanes.includes(l.shooter)); }
@@ -313,6 +316,7 @@ export class PlanRun {
     const lanes = this._shared();
     this.view.close();
     this.shared = null;
+    this.deps.title?.('');
     lanes.forEach((l) => { l.parked = true; });
     if (go) {
       if (this.pace === 'all') { if (lanes[0]) this.next(lanes[0]); }
@@ -349,8 +353,9 @@ export class PlanRun {
   // „Sākt visiem”: katrs sāk savu vingrinājumu. true: parastās sērijas lai sāk session.startAll.
   startAll() {
     if (this.shared && !this.view.busy && this._shared().length === this.present.length) { this.view.start(); return false; }
-    if (this._starting) return true;
     const idle = this.present.filter((l) => !l.active && !l.shared && !l.shooter.halted);
+    // Kāda loga lapa vēl jāpārbauda: visi sāks kopā, tiklīdz tas izdarīts (tick).
+    if (idle.some((l) => !l.parked && !l.sheetsReady)) { this.want = true; toast('plan.wait', 'ok'); return false; }
     if (this.pace === 'all' && idle.some((l) => l.parked)) { const l = idle.find((x) => x.parked && !this.pick(x)?.wait); if (l) this.next(l); return false; }
     for (const l of idle) {
       if (!l.parked) continue;
@@ -364,7 +369,7 @@ export class PlanRun {
     ready.filter((l) => drillOf(l.step) && l.shooter.isReady).forEach((l) => l.startDrill());
     return ready.some((l) => !drillOf(l.step)) || this.present.some((l) => l.shooter.halted);
   }
-  stopAll() { this.lanes.forEach((l) => { if (l.running) l.stop(); }); }
+  stopAll() { this.want = false; this.lanes.forEach((l) => { l.want = false; }); this.lanes.forEach((l) => { if (l.running) l.stop(); }); }
 
   // Vingrinājums un nākamais pēc dalībnieka: rezultātu ekrānam.
   stepOf(who) {
@@ -397,6 +402,7 @@ export class PlanRun {
       if (lane.want && lane.sheetsReady) { lane.want = false; s.startSolo(); }
       lane.draw();
     }
+    if (this.want && !this.present.some((l) => !l.parked && !l.active && !l.sheetsReady)) { this.want = false; this.session.startAll(); }
     // Duelis paliek bez dalībniekiem: joslu aizver, lai logi atkal brīvi.
     if (this.shared && !this.view.run) this.shared = null;
   }

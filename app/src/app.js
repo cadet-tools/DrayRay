@@ -631,8 +631,7 @@ async function launch(isSolo, friends = 0, task = null, assign = null) {
     solo.open(ex, true);
     showSoloTexts();
   } else {
-    if (plan?.name) putRaw(el('appTitle'), plan.name);
-    else if (plan) put(el('appTitle'), 'plan.task');
+    if (plan) planTitle(plan);
     else if (task?.mixed) putRaw(el('appTitle'), task.mixed.name);
     else if (task) put(el('appTitle'), `ex.${ex.id}`);
     else putRaw(el('appTitle'), exerciseName(ex, friends ? shotsFor(ex, state.shotCount) : state.shotCount));
@@ -733,12 +732,14 @@ function startPlan(current, plan, trial) {
   const person = (s) => { const q = currentLesson() && loadQueue(); return q ? q.lanes[s.index - 1]?.id || null : s.name ? `n:${s.name}` : `p:${s.index}`; };
   el('app').dataset.plan = plan.pace;
   planRun = new PlanRun({ session: current, view: drillView, audio, plan, deps: {
+    title: (name) => planTitle(plan, name),
     laneOf: person, others: () => (currentLesson() && loadQueue()?.queue) || [], trial, distance: () => state.distance || null, groupName: () => state.groupName || '',
     lessonKey: () => (currentLesson() ? String(currentLesson().started) : null), record: recordSeries,
     seriesDone(shooter) { const lane = currentLesson() ? loadQueue()?.lanes[shooter.index - 1] : null; if (lane?.stage === 'ready' && shooter.name === laneNames()[shooter.index - 1]) queueActions.seriesDone(lane.id); }
   } });
   current.refreshStatus();
 }
+function planTitle(plan, name = '') { if (name || plan.name) putRaw(el('appTitle'), name || plan.name); else put(el('appTitle'), 'plan.task'); }
 function closePlan() {
   planRun?.dispose();
   planRun = null;
