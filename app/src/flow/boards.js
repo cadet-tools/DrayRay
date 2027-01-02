@@ -4,7 +4,7 @@ import { aimedShots } from '../analysis/aim.js';
 import { analysisButton, closeAnalysis } from '../analysis/view.js';
 import { h } from '../shell/dom.js';
 import { el } from '../dom.js';
-import { num, put, putRaw } from '../i18n.js';
+import { num, put, putRaw, t } from '../i18n.js';
 import { TARGET_CONFIG } from '../config.js';
 import { ICE_SERVERS, RELAY_URL } from '../connect/config.js';
 import { createRelay } from '../connect/relay.js';
@@ -62,10 +62,12 @@ export function boardOf(shooter, scored = () => true, ex = '') {
   const drill = shooter.drillBoard?.();
   const all = drill ? drill.shots : shooter.shots;
   const shots = all.slice(-BOARD_MAX);
+  const task = shooter.lead?.info() || undefined; // nodarbības uzdevums (plan/run.js)
   return {
     targetId: TARGET,
     state: drill?.running && stateOf(shooter) === 'stopped' ? 'running' : stateOf(shooter),
-    ex,
+    ex: task?.ex || ex,
+    task,
     n: shooter.index,
     name: (shooter.name || '').slice(0, 60),
     scored: !!scored(),
@@ -293,6 +295,8 @@ const stat = (key, value, cls = '') => {
   return h('div', { class: `stat ${cls}`.trim() }, label, h('b', {}, value));
 };
 
+const taskName = (x) => x.name || t(`ex.${x.ex}`, { n: x.shots });
+
 // Tāds pats rezultātu pārskats kā vadītājam, tikai par pašu dalībnieku.
 // live: savienojums ir; action, note un sub (augšā pie laika) pielāgo tas, kurš rāda (dalībnieka QR vai nodarbība).
 // lost: [teksta atslēga, sekundes]: vadītāja dators mērķi neredz; laiks stāv un uz mērķa ir paziņojums.
@@ -304,12 +308,13 @@ export function boardScreen(board, since, { live, action, note = null, sub = nul
   ticking = live && !lost && board?.state === 'running' ? { since } : null;
   const seconds = lost && board?.state === 'running' ? lost[1] : board && !live && board.state === 'running' ? board.elapsed : clock(board, since);
   const over = board?.state === 'stopped';
-  const bar = h('div', { class: 'board-bar' }, head, sub, board ? h('b', { class: 'board-time' }, `${num(seconds, 1)} s`) : null);
+  const task = board?.task;
+  const bar = h('div', { class: 'board-bar' }, head, task ? h('b', { class: 'board-task' }, `${task.n}/${task.of} ${taskName(task)}`) : sub, board ? h('b', { class: 'board-time' }, `${num(seconds, 1)} s`) : null);
   const nodes = [bar];
   if (board) {
     const title = h('h1');
     if (board.name) putRaw(title, board.name); else put(title, 'person.n', { n: board.n });
-    nodes.push(h('div', { class: 'board-head' }, title));
+    nodes.push(h('div', { class: 'board-head' }, title, task?.next ? h('span', { class: 'board-next' }, t('plan.nextShort', { name: taskName(task.next) })) : null));
     const first = board.count - board.shots.length + 1;
     const shots = board.shots.map(([u, v, score, time], i) => ({ u, v, score, time, target: board.targets?.[i] || 0, trace: (board.traces[i] || []).map(([tu, tv, t]) => ({ u: tu, v: tv, t: t || 0 })) }));
     // Vingrinājumam ar savu drukas lapu telefons zīmē to pašu lapu.

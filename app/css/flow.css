@@ -1910,3 +1910,8 @@ dialog.lesson-zoom[open]{box-sizing:border-box;position:fixed;inset:0;margin:0;w
   .plan-opts .choices{flex:1}
   .plan-opts .hint{flex:1 0 100%}
 }
+/* Uzdevums telefonā: vingrinājums starp statusu un laiku, nākamais vārda rindā. Zemāk nekas nepārvietojas. */
+.board-task{flex:1;min-width:0;text-align:center;font:600 18px/1.1 var(--display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.board-bar:has(.board-task) :is(.conn-status,.board-time){flex:none}
+.board-next{flex:0 1 auto;min-width:0;max-width:55%;color:var(--muted);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.board-head:has(.board-next) h1{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

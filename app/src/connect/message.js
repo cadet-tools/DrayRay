@@ -20,6 +20,10 @@ const step = (x) => Array.isArray(x) && (x.length === 2 || (x.length === 3 && wi
 const trace = (x) => Array.isArray(x) && x.length <= TRACE_SENT && x.every(step);
 const shot = (x) => Array.isArray(x) && x.length === 4 && within(-10, 10)(x[0]) && within(-10, 12)(x[1]) && within(0, 10)(x[2]) && within(0, 1e6)(x[3]);
 
+// Nodarbības uzdevumā: kurš vingrinājums tagad un kurš pēc tā (nosaukumu telefons liek savā valodā).
+const planStep = (x) => !!x && typeof x === 'object' && typeof x.ex === 'string' && x.ex.length <= 20 && Number.isInteger(x.shots) && within(0, 999)(x.shots) && typeof x.name === 'string' && x.name.length <= 60;
+const planAt = (x) => planStep(x) && Number.isInteger(x.n) && Number.isInteger(x.of) && within(1, 20)(x.n) && within(1, 20)(x.of) && (x.next === null || planStep(x.next));
+
 export const LESSON_STEPS = ['waiting', 'presence', 'approval', 'safety', 'approved', 'queued', 'next', 'goto', 'inpos', 'seated', 'leave', 'complete', 'rejected', 'excluded', 'finished'];
 
 export const STATION_STATES = ['searching', 'ready', 'running', 'paused', 'stopped', 'error'];
@@ -56,7 +60,8 @@ export const TYPES = {
     // Mērķa numurs katram šāvienam (0: nav norādīts). Atsevišķs lauks, lai vecāks telefons ziņu joprojām saprot.
     targets: (v) => v === undefined || (Array.isArray(v) && v.length <= BOARD_MAX && v.every((n) => Number.isInteger(n) && n >= 0 && n <= 12)),
     // lines: vai vadītājs rāda kustības līnijas arī nekustīgā mērķī.
-    lines: (v) => v === undefined || typeof v === 'boolean'
+    lines: (v) => v === undefined || typeof v === 'boolean',
+    task: (v) => v === undefined || planAt(v)
   } },
   command: { reliable: true, fields: { targetId: isId, action: oneOf('start', 'pause', 'resume', 'stop') } },
   ack: { reliable: false, fields: { ack: eventId } }

@@ -191,7 +191,7 @@ class Lane {
     const { steps } = this.plan, step = this.step;
     if (!this.who || !step) return null;
     const done = this.plan.doneOf(this.who), next = steps.find((x, i) => i !== this.at && !done.includes(x.k) && (i > this.at || !steps.slice(this.at + 1).some((y) => !done.includes(y.k))));
-    const short = (x) => ({ ex: x.ex, shots: Number.isFinite(shotsOf(x)) && shotsOf(x) ? shotsOf(x) : 0, name: x.link?.name || '' });
+    const short = (x) => ({ ex: x.ex, shots: Number.isFinite(shotsOf(x)) && shotsOf(x) ? shotsOf(x) : 0, name: (x.link ? stepName(x) : '').slice(0, 60) });
     return { n: this.at + 1, of: steps.length, ...short(step), next: next ? short(next) : null };
   }
 
