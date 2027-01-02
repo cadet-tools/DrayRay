@@ -2,7 +2,7 @@
 
 Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2027-01-02T13:02:35Z.
 
-Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.90.0 (viss sākas ar pieslēgšanos, izmēģinājumus skaita arī pārlūkam, vēsture piesaistīta kontam, vides žetons pie logo; gaida tavu pārbaudi). Izvietošanā: nekas.
+Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.91.0 (0.91.0 ADMIN savā adresē aiz Cloudflare Access; gaida tavu Access piesaisti un pārbaudi). Izvietošanā: nekas.
 
 ## Progress pēc prasību skaita
 
@@ -92,6 +92,7 @@ Pašlaik nekas.
 - 0.88.0 · Konta, licenču un ADMIN integrācija · Iekšējais lietotāja ID (migrācija 0003), licences kontrole testa vidē, konta ceļš sākuma ekrānā, DRYRAY ADMIN četrās sadaļās
 - 0.89.0 · Viena pilna licence un regulējami izmēģinājumi · Viena licence ar trīs termiņa veidiem, piešķiršana pēc e-pasta, izmēģinājumu noteikumi ADMIN panelī (migrācija 0004); testa servera vecie dati dzēsti (migrācija 0005, L48)
 - 0.90.0 · Sākuma ekrāns ar pieslēgšanos, izmēģinājumu aizsardzība, vides žetons · Viss sākas ar pieslēgšanos un augšējo galveni; izmēģinājumus skaita arī pārlūka ierīcei; vēsture piesaistīta kontam un bez licences netiek glabāta; vides žetons pie logotipa
+- 0.91.0 · DRYRAY ADMIN savā adresē aiz Cloudflare Access · Atsevišķs Worker dryray-admin-test; serveris pārbauda Access identitāti un īpašnieka tiesības; parastie lietotāji neskarti
 
 ## Paralēlie darbi
 
@@ -135,6 +136,19 @@ Pašlaik nekas.
 - Aprobē testa versiju 0.86.0 testa vidē ar slēdzi „Aprobācija”. Jaunie soļi ir AP-174 līdz AP-181; lapām ar numuriem 13–48 vajag īstu kameru. Gaida arī 0.82.0–0.85.0 soļi
 - Fiziskie testi: notiek; vēl jāpārbauda ar global shutter kameru un IR lāzeru (arī projektors).
 - Aprobē 0.90.0 ar īstu Google kontu: sākuma ekrāns, izmēģinājumi, vēsture, vides žetons (AP-199–AP-203; arī AP-187–198).
+
+## Aprobācija 0.91.0 (izvietota 2027-01-02T15:00:00Z)
+
+- Iekļauts: ADMIN atsevišķā adresē https://dryray-admin-test.cadet-latvia.workers.dev
+- Atkārtotās pārbaudes: AP-199 līdz AP-203 (0.90.0) pārbauda šajā versijā
+- Kā pārbaudīt: Vispirms piesaisti Access politiku CADET ADMIN MFA un pievieno ACCESS_AUD (docs/CLOUDFLARE_D1.md).
+- Jāņa gala apstiprinājums: nav
+- Aprobācijas tabula: nav
+- ADMIN bez Access nav pieejams · Nav pārbaudīts
+- Ieeja ADMIN ar Access un autentifikatoru · Nav pārbaudīts
+- Vecais ADMIN programmā pāriet uz jauno adresi · Nav pārbaudīts
+- Parastos lietotājus tas neskar · Nav pārbaudīts
+- Prasības: 10-12
 
 ## Aprobācija 0.90.0 (izvietota 2027-01-02T14:01:55Z)
 
@@ -1515,3 +1529,4 @@ Pašlaik nekas.
 - 2027-01-02: 0.89.0 testa vidē: viena pilna licence, izmēģinājumi ADMIN, testa dati dzēsti.
 - 2027-01-02: CADET.LV standarts V1.2 (L51) aizstāj V1.1; saglabāts DrayRay zarā i44km8, SHA-256 82634c1ea8a8915377e8628102191b80d0f05b829202b9d9c10cee2edc4cf85a; DRYRAY uzvedība nemainās
 - 2027-01-02: 0.90.0 testa vidē (pārbaudīts ar imitāciju): pieslēgšanās sākumā, izmēģinājumi arī pārlūkam, vēsture kontam, vides žetons; publiskā vide 0.49.3 nemainīta
+- 2027-01-02: 0.91.0 testa vidē: DRYRAY ADMIN savā adresē aiz Cloudflare Access (jāpiesaista politika CADET ADMIN MFA un ACCESS_AUD). Saņemti apstiprinātie sākuma un „Mans konts” maketi; saskarnes darbs (0.92.0) iesākts.

@@ -4,8 +4,8 @@
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
   "publicUrl": "https://dryray.cadet-latvia.workers.dev",
-  "test": "0.90.0",
-  "testNote": "viss sākas ar pieslēgšanos, izmēģinājumus skaita arī pārlūkam, vēsture piesaistīta kontam, vides žetons pie logo; gaida tavu pārbaudi",
+  "test": "0.91.0",
+  "testNote": "0.91.0 ADMIN savā adresē aiz Cloudflare Access; gaida tavu Access piesaisti un pārbaudi",
   "testUrl": "https://dryray-tests.cadet-latvia.workers.dev",
   "deploying": []
  },
@@ -4853,6 +4853,10 @@
   [
    "2027-01-02",
    "0.90.0 testa vidē (pārbaudīts ar imitāciju): pieslēgšanās sākumā, izmēģinājumi arī pārlūkam, vēsture kontam, vides žetons; publiskā vide 0.49.3 nemainīta"
+  ],
+  [
+   "2027-01-02",
+   "0.91.0 testa vidē: DRYRAY ADMIN savā adresē aiz Cloudflare Access (jāpiesaista politika CADET ADMIN MFA un ACCESS_AUD). Saņemti apstiprinātie sākuma un „Mans konts” maketi; saskarnes darbs (0.92.0) iesākts."
   ]
  ],
  "decide": [
@@ -5195,6 +5199,22 @@
    "why": "Jānis atļāva 02.01.; izvietots",
    "state": "ready",
    "changed": "2027-01-02T14:07:35Z",
+   "done": true
+  },
+  {
+   "id": "D22",
+   "ver": "0.91.0",
+   "name": "DRYRAY ADMIN savā adresē aiz Cloudflare Access",
+   "summary": "Atsevišķs Worker dryray-admin-test; serveris pārbauda Access identitāti un īpašnieka tiesības; parastie lietotāji neskarti",
+   "agent": "Claude (Jāņa konts)",
+   "branch": "claude/project-thread-i44km8",
+   "pr": "https://github.com/cadet-tools/DrayRay/pull/34",
+   "checks": "GitHub pilnais komplekts izturēts (46ed6c0); izvietošana un „ADMIN adrese” izdevās; bez Access adrese atbild 503. Access pieteikšanās ar MFA vēl nav pārbaudīta",
+   "order": 15,
+   "depends": "0.90.0",
+   "why": "Jānis uzdeva 02.01.; izvietots testa vidē",
+   "state": "ready",
+   "changed": "2027-01-02T15:08:00Z",
    "done": true
   }
  ],
@@ -6346,6 +6366,55 @@
   }
  ],
  "approvals": [
+  {
+   "id": "A27",
+   "ver": "0.91.0",
+   "deployed": "2027-01-02T15:00:00Z",
+   "items": [
+    "10-12"
+   ],
+   "fixes": "ADMIN atsevišķā adresē https://dryray-admin-test.cadet-latvia.workers.dev",
+   "retests": "AP-199 līdz AP-203 (0.90.0) pārbauda šajā versijā",
+   "how": "Vispirms piesaisti Access politiku CADET ADMIN MFA un pievieno ACCESS_AUD (docs/CLOUDFLARE_D1.md).",
+   "decision": "",
+   "bugs": [],
+   "links": [
+    [
+     "ADMIN",
+     "https://dryray-admin-test.cadet-latvia.workers.dev"
+    ],
+    [
+     "Testa vide",
+     "https://dryray-tests.cadet-latvia.workers.dev"
+    ]
+   ],
+   "checks": [
+    {
+     "id": "AP-204",
+     "t": "ADMIN bez Access nav pieejams",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-205",
+     "t": "Ieeja ADMIN ar Access un autentifikatoru",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-206",
+     "t": "Vecais ADMIN programmā pāriet uz jauno adresi",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-207",
+     "t": "Parastos lietotājus tas neskar",
+     "result": "none",
+     "note": ""
+    }
+   ]
+  },
   {
    "id": "A26",
    "ver": "0.90.0",
@@ -11503,7 +11572,8 @@
   "2027-01-02T12:20:45Z#95635d",
   "2027-01-02T13:02:35Z#5f2466",
   "2027-01-02T13:02:35Z#63eba0",
-  "2027-01-02T13:02:35Z#b272e4"
+  "2027-01-02T13:02:35Z#b272e4",
+  "2027-01-02T13:02:35Z#bad09f"
  ],
  "notes": [
   {
@@ -18334,6 +18404,70 @@
    "todoEn": "In the test site check the start screen, header, training, participant phone and results window.",
    "expect": "Pie logo ir „TESTA VIDE”, augšā centrā vecās zīmes nav; versija ir kājenē.",
    "expectEn": "\"TEST SITE\" by the logo, no old mark at the top centre; version in the footer."
+  },
+  {
+   "id": "AP-204",
+   "m": "pamats",
+   "at": [
+    "konts"
+   ],
+   "req": [
+    "10-12"
+   ],
+   "t": "ADMIN bez Access nav pieejams",
+   "en": "ADMIN is closed without Access",
+   "todo": "Privātā logā atver ADMIN adresi, nepieslēdzoties Cloudflare.",
+   "todoEn": "Open the ADMIN address in a private window.",
+   "expect": "Redzi Cloudflare pieteikšanos (vai paziņojumu, ka nav pieslēgts), nevis paneli.",
+   "expectEn": "You see the Cloudflare login, not the panel."
+  },
+  {
+   "id": "AP-205",
+   "m": "pamats",
+   "at": [
+    "konts"
+   ],
+   "req": [
+    "10-12"
+   ],
+   "t": "Ieeja ADMIN ar Access un autentifikatoru",
+   "en": "Sign in with Access and authenticator",
+   "todo": "Pieslēdzies ar administratora kontu un autentifikatora kodu.",
+   "todoEn": "Sign in with the admin account and authenticator code.",
+   "expect": "Atveras ADMIN panelis ar tām pašām sadaļām.",
+   "expectEn": "The ADMIN panel opens."
+  },
+  {
+   "id": "AP-206",
+   "m": "pamats",
+   "at": [
+    "konts"
+   ],
+   "req": [
+    "10-12"
+   ],
+   "t": "Vecais ADMIN programmā pāriet uz jauno adresi",
+   "en": "The old in-app ADMIN moves",
+   "todo": "Pēc pirmās ieejas atver programmā ADMIN paneli.",
+   "todoEn": "After the first sign-in open the panel in the app.",
+   "expect": "Programmā ir tikai saite uz ADMIN adresi.",
+   "expectEn": "The app shows only a link."
+  },
+  {
+   "id": "AP-207",
+   "m": "pamats",
+   "at": [
+    "konts"
+   ],
+   "req": [
+    "10-12"
+   ],
+   "t": "Parastos lietotājus tas neskar",
+   "en": "Users are not affected",
+   "todo": "Ar parastu kontu pieslēdzies, apskati licenci un sāc treniņu; ar telefonu pievienojies nodarbībai.",
+   "todoEn": "Use an ordinary account and join a lesson by phone.",
+   "expect": "Viss strādā kā iepriekš.",
+   "expectEn": "Everything works as before."
   }
  ],
  "branches": [
