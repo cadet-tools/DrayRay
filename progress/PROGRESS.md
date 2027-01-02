@@ -1,6 +1,6 @@
 # DRYRAY progress un plāns
 
-Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2027-01-02T10:06:23Z.
+Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2027-01-02T10:08:29Z.
 
 Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.87.0 (licences ar īsto testa serveri, DRYRAY ADMIN, beta testētāju anketas; gaida tavu pārbaudi ar īstu Google kontu). Izvietošanā: nekas.
 
@@ -63,7 +63,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 
 ## Gaida uz testa vidi
 
-Pašlaik nekas.
+- 0.88.0 · Konta, licenču un ADMIN integrācija · Gaida pārbaudes · Iekšējais lietotāja ID (migrācija 0003), licences kontrole testa vidē, konta ceļš sākuma ekrānā, DRYRAY ADMIN četrās sadaļās · Claude (Jāņa konts) · zars claude/project-thread-i44km8 · https://github.com/cadet-tools/DrayRay/pull/34 · pārbaudes: Skartās grupas un vizuālā pārbaude lokāli (imitācija); pilnais komplekts GitHub iet · kārta 13 · atkarīgs no 0.87.0 · Tavs vārds 02.01.: kartītē „Jā, liec” par 0.88.0 testa vidē · mainīts 2027-01-02T10:08:29Z
 
 ## Izvietotie no rindas
 
@@ -128,7 +128,6 @@ Pašlaik nekas.
 - Aprobē testa versiju 0.86.0 testa vidē ar slēdzi „Aprobācija”. Jaunie soļi ir AP-174 līdz AP-181; lapām ar numuriem 13–48 vajag īstu kameru. Gaida arī 0.82.0–0.85.0 soļi
 - Fiziskie testi: notiek; vēl jāpārbauda ar global shutter kameru un IR lāzeru (arī projektors).
 - Aprobē 0.87.0 ar īstu Google kontu: licences un beta anketas (AP-170–173, AP-182–186).
-- Apstiprini 0.88.0 testa videi (konts, licences, ADMIN); tajā jauna treniņa sākšanai vajadzēs izmēģinājumu vai licenci
 
 ## Aprobācija 0.87.0 (izvietota 2027-01-02T08:30:50Z)
 
