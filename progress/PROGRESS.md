@@ -1,13 +1,13 @@
 # DRYRAY progress un plāns
 
-Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2027-01-02T10:52:59Z.
+Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2027-01-02T11:13:51Z.
 
 Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.88.0 (konts, licences un DRYRAY ADMIN, licences kontrole ieslēgta; gaida tavu pārbaudi ar īstu Google kontu). Izvietošanā: nekas.
 
 ## Progress pēc prasību skaita
 
-- Uzbūvēts: 128/153 (84%), kods vai darbs ir gatavs
-- Automātiski pārbaudīts: 119/143 (83%), ar imitētu kameru
+- Uzbūvēts: 129/153 (84%), kods vai darbs ir gatavs
+- Automātiski pārbaudīts: 120/143 (84%), ar imitētu kameru
 - Testa vidē: 106/134 (79%), ir vai ir bijis testa vidē
 - Praktiski aprobēts: 9/141 (6%), Jānis, ar īstām ierīcēm
 - Publicēts: 32/140 (23%), programma izvietota publiskajā vidē
@@ -1067,7 +1067,7 @@ Pašlaik nekas.
 - 10-07 [Atlikts] Automatizēta licenču pārdošana · 2027-01-01 · Nākamajās versijās (L31, 01.01.) · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - 10-08 [Gaida Jāņa aprobāciju] Licences, izmēģinājumi, beta un lietotāji pie iekšējā DRYRAY ID; vēlāk vairāki pieteikšanās veidi bez apvienošanas pēc e-pasta · Claude (Jāņa konts) · 2027-01-02 · L45, 02.01. 0.88.0 testa vidē (migrācija 0003); pārbaudīts tikai imitēti · Standarts S03 · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
 - 10-09 [Gaida Jāņa aprobāciju] Vienots konta ceļš sākuma ekrānā, ieslēgta licences kontrole testa vidē un DRYRAY ADMIN četrās sadaļās · Claude (Jāņa konts) · 2027-01-02 · L46, 02.01. 0.88.0 testa vidē; pārbaudīts tikai imitēti; gaida tavu pārbaudi · Standarts S01, S04, S05, S13, S17, S18 · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: jā; Praktiski aprobēts: nē; Publicēts: nē
-- 10-10 [Plānots] Viena pilna licence; piešķiršana arī pēc e-pasta pirms reģistrācijas; fiksēts, no aktivizācijas skaitīts un beztermiņa termiņš; brīdinājumi 30, 7 un 1 dienu iepriekš; pēctermiņa nav · Claude (Jāņa konts) · 2027-01-02 · Audits: docs/uzdevumi/10_licences.md (zars i44km8) · Standarts S08, S09, S10, S14 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- 10-10 [Uzbūvēts] Viena pilna licence; piešķiršana arī pēc e-pasta pirms reģistrācijas; fiksēts, no aktivizācijas skaitīts un beztermiņa termiņš; brīdinājumi 30, 7 un 1 dienu iepriekš; pēctermiņa nav · Claude (Jāņa konts) · 2027-01-02 · Uzbūvēts zarā i44km8 (migrācija 0004), pārbaudīts tikai imitēti; nav testa vidē · Standarts S08, S09, S10, S14 · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - 10-11 [Plānots] Izmēģinājumu skaits un termiņš regulējams ADMIN, papildu izmēģinājumi lietotājam · Claude (Jāņa konts) · 2027-01-02 · Audits: docs/uzdevumi/10_licences.md (zars i44km8) · Standarts S11 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - 10-12 [Plānots] ADMIN savā adresē ar Cloudflare Access un divpakāpju apstiprinājumu; darbību žurnāls, sesijas · Claude (Jāņa konts) · 2027-01-02 · Audits: docs/uzdevumi/10_licences.md (zars i44km8) · Standarts S06, S07 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - 10-13 [Plānots] D1 ikdienas rezerves kopijas atsevišķi, atjaunošanas pārbaude un statuss ADMIN · Claude (Jāņa konts) · 2027-01-02 · Audits: docs/uzdevumi/10_licences.md (zars i44km8) · Standarts S16 · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
@@ -1478,3 +1478,4 @@ Pašlaik nekas.
 - 2027-01-02: Saglabāts CADET.LV Accounts & Licensing Standard V1.0 (L47) ar atbilstību S01–S18.
 - 2027-01-02: Jānis: gaidīt CADET.LV standarta 1.1 redakciju; no standarta atkarīgā izstrāde apturēta.
 - 2027-01-02: 0.88.0 testa vidē (konts, licences, DRYRAY ADMIN); saglabāts CADET.LV standarts V1.1 (L49).
+- 2027-01-02: Uzbūvēta viena pilna licence un trīs termiņa veidi (zarā, nav testa vidē).
