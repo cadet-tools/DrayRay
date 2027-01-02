@@ -40,7 +40,7 @@ Lapas atvēršana bez interneta (03-15) testa vidē ir kopš 0.84.0.
 
 ## Noslēguma plāns P0–P3
 
-Avots: CONTROL lauks `plan`. Apjoms: S viena vieta, M vairāki moduļi ar testiem, L serveris un programma ar savu izvietošanu; „–” nozīmē lēmumu vai pārbaudi, ne izstrādi. Ieteikto apjoma samazinājumu izlemj īpašnieks (L55).
+Avots: CONTROL lauks `plan`. Apjoms: S viena vieta, M vairāki moduļi ar testiem, L serveris un programma ar savu izvietošanu; „–” nozīmē lēmumu vai pārbaudi, ne izstrādi. Apjoms paliek pilns (L55, 02.01.).
 
 ### P0: kritiski šķēršļi publicēšanai (13)
 
@@ -64,13 +64,13 @@ Avots: CONTROL lauks `plan`. Apjoms: S viena vieta, M vairāki moduļi ar testie
 
 | ID | Darbs | Atbildīgais | Statuss | Apjoms | Atkarības un piezīmes |
 |---|---|---|---|---|---|
-| 02-05 | Pilna šāviena cikla animācija (ceļš līdz šāvienam) | Jāņa konts | plānots | M | Atkarību nav. L55 iesaka pēc 1.0 |
-| T-13 | Telefons īsi glabā trāpījumus, līdz dators apstiprina | Jāņa konts | plānots | M | Kopā ar B-02. Risinājumu vispirms izskaidro tev. L55 iesaka pēc 1.0 |
-| 03-14 | Darbs bez interneta (03.f), QR abos virzienos | Jāņa konts | plānots | L | L36. Zars mwjxn4-03f konfliktē ar tagadējo kodu, jāpārnes. L55 iesaka pēc 1.0 |
+| 02-05 | Pilna šāviena cikla animācija (ceļš līdz šāvienam) | Jāņa konts | plānots | M | Atkarību nav. Paliek 1.0 (L55) |
+| T-13 | Telefons īsi glabā trāpījumus, līdz dators apstiprina | Jāņa konts | plānots | M | Kopā ar B-02. Risinājumu vispirms izskaidro tev. Paliek 1.0 (L55) |
+| 03-14 | Darbs bez interneta (03.f), QR abos virzienos | Jāņa konts | plānots | L | L36. Zars mwjxn4-03f konfliktē ar tagadējo kodu, jāpārnes. Paliek 1.0 (L55) |
 | 04-06 | Vēsturi saglabāt Google kontā (arī dalībniekam) | Jāņa konts | daļēji | S | Savi rezultāti jau sinhronizējas; atlikusī dalībnieka daļa ir 09-04 |
 | 06-02 | Vairākas kameras individuālajā un vadītāja režīmā, vingrinājumi pa kamerām | īpašnieks | daļēji | – | Daļas uzbūvētas; atliek pārbaude ar vairākām īstām kamerām (soļi AP-11 līdz AP-32) |
 | 09-02 | Nodarbība ar visiem uzdevumu veidiem, dueļiem un trasēm | Jāņa konts | plānots | M | Dueļi un trases nodarbībā atsevišķi jau ir; jāsaliek vienā nodarbībā |
-| 09-04 | Dalībnieka QR uz savu pārskatu ar «Saglabāt sev» | Jāņa konts | plānots | M | Kopā ar 04-06 dalībnieka daļu. L55 iesaka pēc 1.0 |
+| 09-04 | Dalībnieka QR uz savu pārskatu ar «Saglabāt sev» | Jāņa konts | plānots | M | Kopā ar 04-06 dalībnieka daļu. Paliek 1.0 (L55) |
 | 10-02 | Cenas un licences veids (tavs lēmums) | īpašnieks | atlikts | – | L1: cenas. Vajag pirms pārdošanas, ne pirms bezmaksas publicēšanas |
 | 10-14 | Demonstrācija bez konta ar izdomātiem datiem | Jāņa konts | plānots | M | S11. Demonstrācija bez konta. Pēc 0.92.0 (tas pats sākuma ekrāns) |
 | 10-15 | Beta testētāji testa vidē pieslēdzas ar Google, ne kopīgo frāzi | Jāņa konts | plānots | M | S12. Beta piekļuve katrai videi atsevišķi. Kopā ar publisko serveri (10-01) |

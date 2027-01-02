@@ -136,7 +136,7 @@ rows = [(q['plan'], '%s (%s)' % (q['id'], q['ver']), q['name'], 'gatavs izvieto�
 rows += [(i['plan'], i['id'], i['t'], 'daļēji' if i['st'] == 'doing' else ST.get(i['st'], i['st'])) for i in work if i.get('plan')]
 rows += [(b['plan'], b['id'], b['title'], BP.get(b['st'], b['st'])) for b in d['bugs'] if b.get('plan')]
 rows += [(n['plan'], n['id'], n['t'], 'daļēji') for n in d['notes'] if n.get('plan')]
-out += ['## Noslēguma plāns P0–P3', '', 'Avots: CONTROL lauks `plan`. Apjoms: S viena vieta, M vairāki moduļi ar testiem, L serveris un programma ar savu izvietošanu; „–” nozīmē lēmumu vai pārbaudi, ne izstrādi. Ieteikto apjoma samazinājumu izlemj īpašnieks (L55).', '']
+out += ['## Noslēguma plāns P0–P3', '', 'Avots: CONTROL lauks `plan`. Apjoms: S viena vieta, M vairāki moduļi ar testiem, L serveris un programma ar savu izvietošanu; „–” nozīmē lēmumu vai pārbaudi, ne izstrādi. Apjoms paliek pilns (L55, 02.01.).', '']
 for k, title in PR.items():
     l = [x for x in rows if x[0]['p'] == k]
     out += ['### %s (%d)' % (title, len(l)), '', '| ID | Darbs | Atbildīgais | Statuss | Apjoms | Atkarības un piezīmes |', '|---|---|---|---|---|---|']

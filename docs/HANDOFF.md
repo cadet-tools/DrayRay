@@ -80,9 +80,11 @@ Zars `claude/project-thread-huyjps`, tikai dokumenti; programmas kods, citi zari
 
 **Integrācija:** `r9jpnf` galā jau ir 0.92.0 kods, bet testa vidē ir 0.91.0; GitHub pilnais komplekts uz `e98fb75` tika atcelts, nevis izturēts. Push uz `r9jpnf` bez `[skip ci]` to izvietotu. Izmēģinājuma apvienojums `r9jpnf` + `n9j6ui` (tikai lokāli) ir bez konfliktiem; uz tā izturētas pārbaudes `licences-serveris` (139), `konta`, `drive`, `dalibnieku-dati`, `versija`, `bezinterneta`. Pilnais komplekts nav laists.
 
-**Jāņa kontam:** pēc `n9j6ui` ielikšanas pārņem šo commit ar `git cherry-pick`, tad vēlreiz palaid `registri.py` ar jaunāko data.json. Jauni defekti B-24 un B-25. L43 dokumentos un CONTROL nozīmē divus dažādus lēmumus (beta statuss; zonu punkti un kodi).
+**Jāņa kontam:** pēc `n9j6ui` ielikšanas pārņem šo commit ar `git cherry-pick`, (abus audita commit pēc sākumstāvokļa commit), tad vēlreiz palaid `registri.py` ar jaunāko data.json. Jauni defekti B-24 un B-25. L43 dokumentos un CONTROL nozīmē divus dažādus lēmumus (beta statuss; zonu punkti un kodi).
 
-**Gaida īpašnieku:** L55 (1.0 apjoms), L1, ADMIN makets, aprobācija.
+**L55 (02.01.):** 1.0 apjoms paliek pilns, arī 03-14, T-13, 02-05 un 09-04; janvāra vidus tad nav reāls.
+
+**Gaida īpašnieku:** L1, ADMIN makets, aprobācija.
 
 **Kvalitātes pārbaude pirms 1.0 (W35, 02.01.), zars `claude/project-thread-n9j6ui`, NAV testa vidē.** Īpašnieks 02.01. atļāva (L54): Jāņa konts to ielej 0.92.0, izpilda pilno komplektu un izvieto kopā. No `r9jpnf` 0.91.0; versijas numurs nav mainīts. Saplūst bez konfliktiem ar `i44km8` 0.92.0 (izmēģināts, nav saglabāts).
 

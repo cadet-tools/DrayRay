@@ -118,7 +118,7 @@ Posmi 01–09 ir pirmās pārdodamās versijas saturs; 10–12 to padara pārdod
 | Beta testētāja statuss un terminēta bezmaksas licence; ADMIN izsniegšana, pagarināšana, atsaukšana, filtrs, statistika; nodalīts no administratora tiesībām un testa vides piekļuves (02.01.) | [L43](CLOUDFLARE_D1.md#beta-testētāji-l43), testa vidē ar 0.85.0 |
 | Beta testētāju pārvaldība un obligātās anketas ar veidotāju, statistiku un CSV; 1.0 apjomā (02.01.) | [L44](BETA_PROGRAMMA.md), testa vidē ar 0.87.0; pārbaudīts imitēti |
 | Punkti pa zonām brīvajā treniņā un mērķu kodi 13.–48. (02.01. 01:38, abi) | 07-08, 07-07, testa vidē ar 0.86.0 (L43); kodi jāpārbauda ar īstu kameru |
-| „DRYRAY — pilns gatavības audits pirms 1.0 publicēšanas […] Mērķis ir pabeigt esošo produktu, nevis nepārtraukti paplašināt tā apjomu.” (02.01. 18:25) | izdarīts ([rezultāts](HANDOFF.md#gatavības-audits-pirms-10-w36-02012027-vakarā), [plāns P0–P3](nodosana/PLANS_1_0.md#noslēguma-plāns-p0p3)); gaida L55 |
+| „DRYRAY — pilns gatavības audits pirms 1.0 publicēšanas […] Mērķis ir pabeigt esošo produktu, nevis nepārtraukti paplašināt tā apjomu.” (02.01. 18:25) | izdarīts ([rezultāts](HANDOFF.md#gatavības-audits-pirms-10-w36-02012027-vakarā), [plāns P0–P3](nodosana/PLANS_1_0.md#noslēguma-plāns-p0p3)); 1.0 apjoms paliek pilns (L55) |
 | Arī Outland konts drīkst likt versijas testa vidē | spēkā ([kārtība](nodosana/PARALELA_IZSTRADE.md#7-zari-integrācija-un-testa-vide)) |
 | „sagatavo man plānu ko darīs jāņa konts un ko tu tagad” | izdarīts 01.01. ([plāns pa soļiem](nodosana/PARALELA_IZSTRADE.md#3-plāns-pa-soļiem)) |
 
