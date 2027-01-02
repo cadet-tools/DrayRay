@@ -1,8 +1,8 @@
 # DRYRAY progress un plāns
 
-Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2027-01-02T17:10:16Z.
+Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2027-01-02T17:22:30Z.
 
-Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.91.0 (0.91.0 ADMIN savā adresē aiz Cloudflare Access; gaida tavu pārbaudi (AP-204–AP-207)). Izvietošanā: nekas.
+Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.92.0 (0.92.0 jaunais sākuma ekrāns un „Mans konts”; gaida tavu pārbaudi (AP-208–AP-220)). Izvietošanā: nekas.
 
 ## Progress pēc prasību skaita
 
@@ -79,7 +79,6 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 
 ## Gaida uz testa vidi
 
-- 0.92.0 · BOOT, sākuma ekrāns un „Mans konts” pēc apstiprinātajiem maketiem · Gatavs izvietošanai · Divas sākuma kartītes; „Mans konts” ar piecām sadaļām; licences, izmēģinājumu, beta, bezsaistes un Drive stāvokļi; BOOT bez žetona. Vēl nav demonstrācija (S11) un atsevišķa vides beta piekļuve (S12) · Claude (Jāņa konts) · zars claude/project-thread-i44km8 · https://github.com/cadet-tools/DrayRay/pull/34 · pārbaudes: Pilnais komplekts datorā: 196 no 198 grupām uzreiz, 2 (pieteiksanas, mekle kodi) izturētas atkārtojot; imitācija. Testa vidē nav · kārta 16 · atkarīgs no 0.91.0; kopā ar zaru n9j6ui (W35, L54) · Jāņa uzdevums 02.01. (L53); testa vidē tikai ar Jāņa atļauju · mainīts 2027-01-02T16:07:27Z
 - 0.93.0 · Jaunais DRYRAY ADMIN pēc apstiprinātā maketa · Gatavs izvietošanai · Septiņas sadaļas, pārskats ar īstiem datiem, darbību žurnāls, ADMIN sesijas ar anulēšanu (migrācija 0007). Rezerves kopiju vēl nav · Claude (Jāņa konts) · zars claude/project-thread-i44km8 · pārbaudes: Mērķētās pārbaudes ar imitāciju (licences-serveris 149, valodas); pilnais komplekts vēl nav. Testa vidē nav · kārta 17 · atkarīgs no 0.92.0 · L57; Jāņa „Jā, liec” 02.01. (kartīte): testa vidē pēc 0.92.0, ja pilnās pārbaudes izturētas · mainīts 2027-01-02T17:07:49Z
 
 ## Izvietotie no rindas
@@ -106,6 +105,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 - 0.89.0 · Viena pilna licence un regulējami izmēģinājumi · Viena licence ar trīs termiņa veidiem, piešķiršana pēc e-pasta, izmēģinājumu noteikumi ADMIN panelī (migrācija 0004); testa servera vecie dati dzēsti (migrācija 0005, L48)
 - 0.90.0 · Sākuma ekrāns ar pieslēgšanos, izmēģinājumu aizsardzība, vides žetons · Viss sākas ar pieslēgšanos un augšējo galveni; izmēģinājumus skaita arī pārlūka ierīcei; vēsture piesaistīta kontam un bez licences netiek glabāta; vides žetons pie logotipa
 - 0.91.0 · DRYRAY ADMIN savā adresē aiz Cloudflare Access · Atsevišķs Worker dryray-admin-test; serveris pārbauda Access identitāti un īpašnieka tiesības; parastie lietotāji neskarti
+- 0.92.0 · BOOT, sākuma ekrāns un „Mans konts” pēc apstiprinātajiem maketiem · Divas sākuma kartītes; „Mans konts” ar piecām sadaļām; licences, izmēģinājumu, beta, bezsaistes un Drive stāvokļi; BOOT bez žetona. Vēl nav demonstrācija (S11) un atsevišķa vides beta piekļuve (S12)
 
 ## Paralēlie darbi
 
@@ -153,6 +153,28 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 - Fiziskie testi: notiek; vēl jāpārbauda ar global shutter kameru un IR lāzeru (arī projektors).
 - Aprobē 0.90.0 ar īstu Google kontu: sākuma ekrāns, izmēģinājumi, vēsture, vides žetons (AP-199–AP-203; arī AP-187–198).
 - Apstiprini vai labo jauno DRYRAY ADMIN maketu (būve tikai pēc apstiprinājuma).
+
+## Aprobācija 0.92.0 (izvietota 2027-01-02T17:12:00Z)
+
+- Iekļauts: Jauns BOOT, sākuma ekrāns un „Mans konts”; dati nodalīti pa kontiem (B-21); B-15 līdz B-23
+- Atkārtotās pārbaudes: AP-125, AP-126 (AP-219, AP-220)
+- Kā pārbaudīt: Atver testa vidi datorā un telefonā. AP-210 vajag divus Google kontus.
+- Jāņa gala apstiprinājums: nav
+- Aprobācijas tabula: nav
+- BOOT un sākuma ekrāns: divas kartītes, augšā „TESTA VIDE · 0.92.0”, pie logotipa žetona nav · Nav pārbaudīts
+- „Mans konts”: piecas sadaļas datorā un telefonā; licences žetons rāda tikai tavu licenci · Nav pārbaudīts
+- Divi konti vienā pārlūkā: otrs neredz pirmā dalībniekus, grupas, profilu un vēsturi; pirmajam atgriežoties, dati ir atpakaļ · Nav pārbaudīts
+- Iestatījumu un privātuma teksti atbilst ieslēgtai sinhronizācijai · Nav pārbaudīts
+- Telefonā vadītāja adrese atver sākumu ar pareizu cilnes nosaukumu · Nav pārbaudīts
+- Grupu ar jau esošu nosaukumu nepārraksta bez jautājuma · Nav pārbaudīts
+- Pārdēvējot vai noņemot anketas lauku, ierakstītais nepazūd · Nav pārbaudīts
+- Vadītāja iesāktais dalībnieka teksts nepazūd, kad piesakās cits · Nav pārbaudīts
+- Vēstures dzēšana neizdzēš vadītāja paša treniņus · Nav pārbaudīts
+- Atvērts logs neaizsedz citu lapu pēc „Atpakaļ” · Nav pārbaudīts
+- Vēstures, grupu un anketas teksti atbilst sinhronizācijai · Nav pārbaudīts
+- Atkārtoti AP-125: sēriju vēsture, grafiki un CSV · Nav pārbaudīts
+- Atkārtoti AP-126: dalībnieku grupas un salīdzinājums · Nav pārbaudīts
+- Prasības: 02-01, 03-04, 04-02, 04-08
 
 ## Aprobācija 0.91.0 (izvietota 2027-01-02T15:00:00Z)
 
@@ -958,22 +980,22 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 - B-11 · Vadības lapas pogas slikti uztver lāzeru · «pārbaudīt kapēc vadības lapu loti slikti uztver tieši lazera trapijumu pa lapas pogām man vairākas reizes jāspīdina lai paņemtu start stop» (Tavi vārdi (projekta saruna, 31.12.)) · konstatēta 2026-12-31 0.77.0 · prioritāte nav noteikta · Claude · Gaida Jāņa aprobāciju · labota 0.81.0 · aprobācija: Nav pārbaudīts · https://dryray-control.cadet-latvia.workers.dev/#defekti
 - K19 · Viltus trāpījumu filtrs nesalīdzina ar stūra koda vietu · «Viltus trāpījumu filtrs nesalīdzina ar koda vietu» (Koda pārbaudes formulējums, ne tavs) · konstatēta 2026-12-31 0.81.0 · prioritāte nav noteikta · Claude · Plānots · aprobācija: Nav pārbaudīts · https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-r9jpnf/docs/DRYRAY_NEATRISINATIE.md
 - B-14 · Kamēr lapa ielādējas, redzams nepareizs teksts par START_WINDOWS.bat · «tas notiek kad neielādē un tur ir nepareizs info» (Tavi vārdi un ekrānuzņēmums (projekta saruna, 01.01.)) · konstatēta 2027-01-01 0.82.0 · prioritāte nav noteikta · Claude (Jāņa konts) · Gaida Jāņa aprobāciju · labota 0.84.0 · aprobācija: Nav pārbaudīts · https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-r9jpnf/app/index.html
-- B-15 · Saglabājot grupu ar jau esošu nosaukumu, cita grupa pazūd bez jautājuma · «Saglabājot grupu ar jau esošu nosaukumu, cita grupa pazūd bez jautājuma» (Atrasts kvalitātes pārbaudē pēc tava uzdevuma 02.01.; formulējums aģenta, ne tavs) · konstatēta 2027-01-02 0.91.0 · prioritāte nav noteikta · Claude (Outland konts) · Uzbūvēts · aprobācija: Nav pārbaudīts · https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-n9j6ui/docs/HANDOFF.md
-- B-16 · Pārdēvējot vai noņemot anketas lauku, dalībnieku ierakstītais pazūd no saraksta un eksporta · «Pārdēvējot vai noņemot anketas lauku, dalībnieku ierakstītais pazūd no saraksta un eksporta» (Atrasts kvalitātes pārbaudē pēc tava uzdevuma 02.01.; formulējums aģenta, ne tavs) · konstatēta 2027-01-02 0.91.0 · prioritāte nav noteikta · Claude (Outland konts) · Uzbūvēts · aprobācija: Nav pārbaudīts · https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-n9j6ui/docs/HANDOFF.md
-- B-17 · Vadītāja iesāktais dalībnieka teksts pazūd, kad tikmēr piesakās cits · «Vadītāja iesāktais dalībnieka teksts pazūd, kad tikmēr piesakās cits» (Atrasts kvalitātes pārbaudē pēc tava uzdevuma 02.01.; formulējums aģenta, ne tavs) · konstatēta 2027-01-02 0.91.0 · prioritāte nav noteikta · Claude (Outland konts) · Uzbūvēts · aprobācija: Nav pārbaudīts · https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-n9j6ui/docs/HANDOFF.md
-- B-18 · Dzēst vēsturi Rezultātos izdzēš arī vadītāja paša treniņus · «Dzēst vēsturi Rezultātos izdzēš arī vadītāja paša treniņus» (Atrasts kvalitātes pārbaudē pēc tava uzdevuma 02.01.; formulējums aģenta, ne tavs) · konstatēta 2027-01-02 0.91.0 · prioritāte nav noteikta · Claude (Outland konts) · Uzbūvēts · aprobācija: Nav pārbaudīts · https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-n9j6ui/docs/HANDOFF.md
-- B-19 · Atvērts logs paliek virsū citai lapai pēc pārlūka „Atpakaļ” · «Atvērts logs paliek virsū citai lapai pēc pārlūka „Atpakaļ”» (Atrasts kvalitātes pārbaudē pēc tava uzdevuma 02.01.; formulējums aģenta, ne tavs) · konstatēta 2027-01-02 0.91.0 · prioritāte nav noteikta · Claude (Outland konts) · Uzbūvēts · aprobācija: Nav pārbaudīts · https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-n9j6ui/docs/HANDOFF.md
-- B-20 · Teksti saka, ka dati ir tikai šajā pārlūkā, lai gan ir sinhronizācija · «Teksti saka, ka dati ir tikai šajā pārlūkā, lai gan ir sinhronizācija» (Atrasts kvalitātes pārbaudē pēc tava uzdevuma 02.01.; formulējums aģenta, ne tavs) · konstatēta 2027-01-02 0.91.0 · prioritāte nav noteikta · Claude (Outland konts) · Uzbūvēts · aprobācija: Nav pārbaudīts · https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-n9j6ui/docs/HANDOFF.md
-- B-21 · Dalībnieki, grupas, profils un kursa progress nav piesaistīti kontam · «Dalībnieki, grupas, profils un kursa progress nav piesaistīti kontam» (Atrasts kvalitātes pārbaudē pēc tava uzdevuma 02.01.; formulējums aģenta, ne tavs) · konstatēta 2027-01-02 0.91.0 · prioritāte nav noteikta · Claude (Jāņa konts) · Plānots · aprobācija: Nav pārbaudīts · https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-n9j6ui/docs/HANDOFF.md
-- B-22 · Iestatījumos un privātuma iestatījumos teksts „tikai šajā pārlūkā” neatbilst sinhronizācijai · «Iestatījumos un privātuma iestatījumos teksts „tikai šajā pārlūkā” neatbilst sinhronizācijai» (Atrasts kvalitātes pārbaudē pēc tava uzdevuma 02.01.; formulējums aģenta, ne tavs) · konstatēta 2027-01-02 0.91.0 · prioritāte nav noteikta · Claude (Jāņa konts) · Plānots · aprobācija: Nav pārbaudīts · https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-n9j6ui/docs/HANDOFF.md
-- B-23 · Telefonā vadītāja adreses rāda sākumu, bet lapas nosaukums ir cits · «Telefonā vadītāja adreses rāda sākumu, bet lapas nosaukums ir cits» (Atrasts kvalitātes pārbaudē pēc tava uzdevuma 02.01.; formulējums aģenta, ne tavs) · konstatēta 2027-01-02 0.91.0 · prioritāte nav noteikta · Claude (Jāņa konts) · Plānots · aprobācija: Nav pārbaudīts · https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-n9j6ui/docs/HANDOFF.md
+- B-15 · Saglabājot grupu ar jau esošu nosaukumu, cita grupa pazūd bez jautājuma · «Saglabājot grupu ar jau esošu nosaukumu, cita grupa pazūd bez jautājuma» (Atrasts kvalitātes pārbaudē pēc tava uzdevuma 02.01.; formulējums aģenta, ne tavs) · konstatēta 2027-01-02 0.91.0 · prioritāte nav noteikta · Claude (Outland konts) · Gaida Jāņa aprobāciju · labota 0.92.0 · aprobācija: Nav pārbaudīts · https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-n9j6ui/docs/HANDOFF.md
+- B-16 · Pārdēvējot vai noņemot anketas lauku, dalībnieku ierakstītais pazūd no saraksta un eksporta · «Pārdēvējot vai noņemot anketas lauku, dalībnieku ierakstītais pazūd no saraksta un eksporta» (Atrasts kvalitātes pārbaudē pēc tava uzdevuma 02.01.; formulējums aģenta, ne tavs) · konstatēta 2027-01-02 0.91.0 · prioritāte nav noteikta · Claude (Outland konts) · Gaida Jāņa aprobāciju · labota 0.92.0 · aprobācija: Nav pārbaudīts · https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-n9j6ui/docs/HANDOFF.md
+- B-17 · Vadītāja iesāktais dalībnieka teksts pazūd, kad tikmēr piesakās cits · «Vadītāja iesāktais dalībnieka teksts pazūd, kad tikmēr piesakās cits» (Atrasts kvalitātes pārbaudē pēc tava uzdevuma 02.01.; formulējums aģenta, ne tavs) · konstatēta 2027-01-02 0.91.0 · prioritāte nav noteikta · Claude (Outland konts) · Gaida Jāņa aprobāciju · labota 0.92.0 · aprobācija: Nav pārbaudīts · https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-n9j6ui/docs/HANDOFF.md
+- B-18 · Dzēst vēsturi Rezultātos izdzēš arī vadītāja paša treniņus · «Dzēst vēsturi Rezultātos izdzēš arī vadītāja paša treniņus» (Atrasts kvalitātes pārbaudē pēc tava uzdevuma 02.01.; formulējums aģenta, ne tavs) · konstatēta 2027-01-02 0.91.0 · prioritāte nav noteikta · Claude (Outland konts) · Gaida Jāņa aprobāciju · labota 0.92.0 · aprobācija: Nav pārbaudīts · https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-n9j6ui/docs/HANDOFF.md
+- B-19 · Atvērts logs paliek virsū citai lapai pēc pārlūka „Atpakaļ” · «Atvērts logs paliek virsū citai lapai pēc pārlūka „Atpakaļ”» (Atrasts kvalitātes pārbaudē pēc tava uzdevuma 02.01.; formulējums aģenta, ne tavs) · konstatēta 2027-01-02 0.91.0 · prioritāte nav noteikta · Claude (Outland konts) · Gaida Jāņa aprobāciju · labota 0.92.0 · aprobācija: Nav pārbaudīts · https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-n9j6ui/docs/HANDOFF.md
+- B-20 · Teksti saka, ka dati ir tikai šajā pārlūkā, lai gan ir sinhronizācija · «Teksti saka, ka dati ir tikai šajā pārlūkā, lai gan ir sinhronizācija» (Atrasts kvalitātes pārbaudē pēc tava uzdevuma 02.01.; formulējums aģenta, ne tavs) · konstatēta 2027-01-02 0.91.0 · prioritāte nav noteikta · Claude (Outland konts) · Gaida Jāņa aprobāciju · labota 0.92.0 · aprobācija: Nav pārbaudīts · https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-n9j6ui/docs/HANDOFF.md
+- B-21 · Dalībnieki, grupas, profils un kursa progress nav piesaistīti kontam · «Dalībnieki, grupas, profils un kursa progress nav piesaistīti kontam» (Atrasts kvalitātes pārbaudē pēc tava uzdevuma 02.01.; formulējums aģenta, ne tavs) · konstatēta 2027-01-02 0.91.0 · prioritāte nav noteikta · Claude (Jāņa konts) · Gaida Jāņa aprobāciju · labota 0.92.0 · aprobācija: Nav pārbaudīts · https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-n9j6ui/docs/HANDOFF.md
+- B-22 · Iestatījumos un privātuma iestatījumos teksts „tikai šajā pārlūkā” neatbilst sinhronizācijai · «Iestatījumos un privātuma iestatījumos teksts „tikai šajā pārlūkā” neatbilst sinhronizācijai» (Atrasts kvalitātes pārbaudē pēc tava uzdevuma 02.01.; formulējums aģenta, ne tavs) · konstatēta 2027-01-02 0.91.0 · prioritāte nav noteikta · Claude (Jāņa konts) · Gaida Jāņa aprobāciju · labota 0.92.0 · aprobācija: Nav pārbaudīts · https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-n9j6ui/docs/HANDOFF.md
+- B-23 · Telefonā vadītāja adreses rāda sākumu, bet lapas nosaukums ir cits · «Telefonā vadītāja adreses rāda sākumu, bet lapas nosaukums ir cits» (Atrasts kvalitātes pārbaudē pēc tava uzdevuma 02.01.; formulējums aģenta, ne tavs) · konstatēta 2027-01-02 0.91.0 · prioritāte nav noteikta · Claude (Jāņa konts) · Gaida Jāņa aprobāciju · labota 0.92.0 · aprobācija: Nav pārbaudīts · https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-n9j6ui/docs/HANDOFF.md
 - B-24 · Lietotājs nevar izdzēst savu kontu un tā datus no licenču servera · «Lietotājs nevar izdzēst savu kontu un tā datus no licenču servera» (Atrasts gatavības auditā pēc tava uzdevuma 02.01.; formulējums aģenta, ne tavs) · konstatēta 2027-01-02 0.91.0 · prioritāte nav noteikta · Claude (Jāņa konts) · Plānots · aprobācija: Nav pārbaudīts · https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-huyjps/docs/HANDOFF.md
 - B-25 · Privātuma politikas sākums saka „neglabā tavus datus savā serverī”, bet licenču serveris glabā kontu · «Privātuma politikas sākums saka „neglabā tavus datus savā serverī”, bet licenču serveris glabā kontu» (Atrasts gatavības auditā pēc tava uzdevuma 02.01.; formulējums aģenta, ne tavs) · konstatēta 2027-01-02 0.91.0 · prioritāte nav noteikta · Claude (Jāņa konts) · Plānots · aprobācija: Nav pārbaudīts · https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-huyjps/docs/HANDOFF.md
 
 ## Tagad notiek
 
-- 0.91.0 ir testa vidē un gaida tavu pārbaudi. Gatavības audits pirms 1.0 pabeigts: plāns P0–P3 un aprobācijas prioritātes ierakstītas.
-- Jāņa konts: 0.92.0 (BOOT, sākums, „Mans konts”) gatava zarā; ADMIN pabeigšana.
+- 0.92.0 ir testa vidē un gaida tavu pārbaudi (AP-208–AP-220). Publiskā vide 0.49.3 nav mainīta.
+- Jāņa konts: liek testa vidē 0.93.0 (jaunais ADMIN).
 
 ## Nākamais
 
@@ -1229,6 +1251,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 
 ## Versiju vēsture
 
+- 0.92.0 · 2027-01-02 · BOOT, sākuma ekrāns, „Mans konts”; dati nodalīti pa kontiem; kvalitātes labojumi B-15 līdz B-23 · Claude (Jāņa un Outland konts) · commit 38d605a · https://github.com/cadet-tools/DrayRay/pull/34 · pārbaudes: Pilnais komplekts GitHub izturēts (imitācija) · Testa vidē · aprobācija: Nav pārbaudīts · nav publicēta
 - 0.91.0 · 2027-01-02 · DRYRAY ADMIN savā adresē aiz Cloudflare Access · Claude (Jāņa konts) · commit 46ed6c0 · https://github.com/cadet-tools/DrayRay/pull/34 · pārbaudes: Pilnais komplekts GitHub izturēts (imitācija) · Testa vidē · aprobācija: Nav pārbaudīts · nav publicēta
 - 0.90.0 · 2027-01-02 · Pieslēgšanās pirmā, izmēģinājumi arī ierīcei, vēsture pieder kontam, vides žetons · Claude (Jāņa konts) · commit 17112e1 · https://github.com/cadet-tools/DrayRay/pull/34 · pārbaudes: Pilnais komplekts GitHub izturēts (imitācija) · Bija testa vidē; iekļauta 0.91.0 · aprobācija: Nav pārbaudīts · nav publicēta
 - 0.89.0 · 2027-01-02 · Viena pilna licence, trīs termiņa veidi, regulējami izmēģinājumi · Claude (Jāņa konts) · commit 357dfe0 · https://github.com/cadet-tools/DrayRay/pull/34 · pārbaudes: Sīkāk: CHANGELOG.md un docs/HANDOFF.md zarā r9jpnf · Bija testa vidē; iekļauta 0.91.0 · aprobācija: Nav pārbaudīts · nav publicēta
@@ -1580,3 +1603,4 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 - 2027-01-02: Jānis piesaistīja DRYRAY ADMIN Cloudflare Access un MFA un praktiski pieslēdzās. Uzdevums ADMIN pabeigšanai (drošība, septiņas sadaļas, jauns dizains) pieņemts; makets nosūtīts apstiprināšanai, būve pēc apstiprinājuma.
 - 2027-01-02: Kvalitātes pārbaude pirms 1.0 pabeigta: dalībnieku dati, ekrāni, dokumentācija. Seši defekti salaboti zarā n9j6ui, trīs nodoti Jāņa kontam; testa vide nav mainīta.
 - 2027-01-02: 0.93.0 uzbūvēta atsevišķā zarā: jaunais DRYRAY ADMIN pēc maketa. Pārbaudīta tikai imitēti, testa vidē nav.
+- 2027-01-02: 0.92.0 ielikta testa vidē (38d605a); pilnās pārbaudes GitHub izturētas ar imitāciju.

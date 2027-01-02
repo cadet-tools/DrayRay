@@ -5132,7 +5132,6 @@
   "Vai pamatkursa astoņu nodarbību teksti der?"
  ],
  "queue": [
-  "0.92.0 BOOT, sākuma ekrāns un „Mans konts” pēc apstiprinātajiem maketiem: gatavs izvietošanai",
   "0.93.0 Jaunais DRYRAY ADMIN pēc apstiprinātā maketa: gatavs izvietošanai"
  ],
  "deploy": [
@@ -12656,7 +12655,8 @@
   "2027-01-02T17:03:59Z#805409",
   "2027-01-02T17:06:15Z#e3e53e",
   "2027-01-02T17:07:49Z#1983fb",
-  "2027-01-02T17:10:16Z#fd0205"
+  "2027-01-02T17:10:16Z#fd0205",
+  "2027-01-02T17:22:30Z#4027ed"
  ],
  "notes": [
   {
@@ -20325,6 +20325,287 @@
     "w": 1,
     "wait": "0.92.0",
     "gear": "parasts Google konts un telefons"
+   }
+  },
+  {
+   "id": "AP-208",
+   "m": "pamats",
+   "at": [
+    "konts"
+   ],
+   "req": [
+    "10-08"
+   ],
+   "t": "BOOT un sākuma ekrāns: divas kartītes, augšā „TESTA VIDE · 0.92.0”, pie logotipa žetona nav",
+   "en": "Open the test environment on a computer and a phone.",
+   "todo": "Atver testa vidi datorā un telefonā.",
+   "todoEn": "Open the test environment on a computer and a phone.",
+   "expect": "Divas sākuma kartītes, augšā testa vides zīme ar versiju, pie logotipa žetona nav.",
+   "expectEn": "Two start cards, the test marker on top, no badge by the logo.",
+   "plan": {
+    "w": 1,
+    "wait": "0.92.0"
+   }
+  },
+  {
+   "id": "AP-209",
+   "m": "pamats",
+   "at": [
+    "konts"
+   ],
+   "req": [
+    "10-08"
+   ],
+   "t": "„Mans konts”: piecas sadaļas datorā un telefonā; licences žetons rāda tikai tavu licenci",
+   "en": "Sign in and open My account, view all five sections.",
+   "todo": "Pieslēdzies un atver „Mans konts”, apskati visas piecas sadaļas.",
+   "todoEn": "Sign in and open My account, view all five sections.",
+   "expect": "Sadaļas ir sakārtotas; licences žetons rāda tikai tavu licenci.",
+   "expectEn": "Sections are tidy; the licence badge shows only your licence.",
+   "plan": {
+    "w": 1,
+    "wait": "0.92.0"
+   }
+  },
+  {
+   "id": "AP-210",
+   "m": "pamats",
+   "at": [
+    "konts"
+   ],
+   "req": [
+    "04-08"
+   ],
+   "t": "Divi konti vienā pārlūkā: otrs neredz pirmā dalībniekus, grupas, profilu un vēsturi; pirmajam atgriežoties, dati ir atpakaļ",
+   "en": "Create a group with one account, switch to another, then back.",
+   "todo": "Pieslēdzies ar vienu kontu un izveido grupu, iziet, pieslēdzies ar otru, tad atkal ar pirmo.",
+   "todoEn": "Create a group with one account, switch to another, then back.",
+   "expect": "Otrs konts pirmā datus neredz; pirmajam tie ir atpakaļ.",
+   "expectEn": "The second account sees nothing of the first; the first gets its data back.",
+   "plan": {
+    "w": 1,
+    "wait": "0.92.0"
+   }
+  },
+  {
+   "id": "AP-211",
+   "m": "pamats",
+   "at": [
+    "konts"
+   ],
+   "req": [
+    "04-08"
+   ],
+   "t": "Iestatījumu un privātuma teksti atbilst ieslēgtai sinhronizācijai",
+   "en": "Turn sync on and read the settings and privacy texts.",
+   "todo": "Ieslēdz sinhronizāciju un izlasi iestatījumu un privātuma tekstus.",
+   "todoEn": "Turn sync on and read the settings and privacy texts.",
+   "expect": "Teksti neapgalvo, ka dati ir tikai šajā pārlūkā.",
+   "expectEn": "Texts do not claim data stays only in this browser.",
+   "plan": {
+    "w": 1,
+    "wait": "0.92.0"
+   }
+  },
+  {
+   "id": "AP-212",
+   "m": "pamats",
+   "at": [
+    "konts"
+   ],
+   "req": [
+    "02-01"
+   ],
+   "t": "Telefonā vadītāja adrese atver sākumu ar pareizu cilnes nosaukumu",
+   "en": "On a phone open the address with #/dalibnieki.",
+   "todo": "Telefonā atver adresi ar #/dalibnieki.",
+   "todoEn": "On a phone open the address with #/dalibnieki.",
+   "expect": "Atveras sākums ar atbilstošu cilnes nosaukumu.",
+   "expectEn": "The start screen opens with a matching tab title.",
+   "plan": {
+    "w": 1,
+    "wait": "0.92.0"
+   }
+  },
+  {
+   "id": "AP-213",
+   "m": "pamats",
+   "at": [
+    "dalibnieki"
+   ],
+   "req": [
+    "04-02"
+   ],
+   "t": "Grupu ar jau esošu nosaukumu nepārraksta bez jautājuma",
+   "en": "Save a group under an existing name.",
+   "todo": "Saglabā grupu ar jau esošu nosaukumu.",
+   "todoEn": "Save a group under an existing name.",
+   "expect": "Programma pajautā, pirms pārraksta.",
+   "expectEn": "The app asks before overwriting.",
+   "plan": {
+    "w": 1,
+    "wait": "0.92.0"
+   }
+  },
+  {
+   "id": "AP-214",
+   "m": "pamats",
+   "at": [
+    "dalibnieki"
+   ],
+   "req": [
+    "03-04"
+   ],
+   "t": "Pārdēvējot vai noņemot anketas lauku, ierakstītais nepazūd",
+   "en": "Fill a participant field, then rename or remove the field.",
+   "todo": "Ieraksti dalībniekam anketas lauku, tad pārdēvē vai noņem lauku.",
+   "todoEn": "Fill a participant field, then rename or remove the field.",
+   "expect": "Ierakstītais nepazūd.",
+   "expectEn": "The entered value is kept.",
+   "plan": {
+    "w": 1,
+    "wait": "0.92.0"
+   }
+  },
+  {
+   "id": "AP-215",
+   "m": "pamats",
+   "at": [
+    "dalibnieki"
+   ],
+   "req": [
+    "03-04"
+   ],
+   "t": "Vadītāja iesāktais dalībnieka teksts nepazūd, kad piesakās cits",
+   "en": "Type participant data while another one joins by phone.",
+   "todo": "Sāc rakstīt dalībnieka datus, kamēr ar telefonu piesakās cits.",
+   "todoEn": "Type participant data while another one joins by phone.",
+   "expect": "Iesāktais teksts paliek.",
+   "expectEn": "The typed text stays.",
+   "plan": {
+    "w": 1,
+    "wait": "0.92.0"
+   }
+  },
+  {
+   "id": "AP-216",
+   "m": "rezultati",
+   "at": [
+    "rezultati"
+   ],
+   "req": [
+    "04-02"
+   ],
+   "t": "Vēstures dzēšana neizdzēš vadītāja paša treniņus",
+   "en": "Delete participant history in Results.",
+   "todo": "Rezultātos dzēs dalībnieku vēsturi.",
+   "todoEn": "Delete participant history in Results.",
+   "expect": "Vadītāja paša treniņi paliek.",
+   "expectEn": "The leader’s own training stays.",
+   "plan": {
+    "w": 1,
+    "wait": "0.92.0"
+   }
+  },
+  {
+   "id": "AP-217",
+   "m": "pamats",
+   "at": [
+    "konts"
+   ],
+   "req": [
+    "02-01"
+   ],
+   "t": "Atvērts logs neaizsedz citu lapu pēc „Atpakaļ”",
+   "en": "Open a dialog and press the browser Back button.",
+   "todo": "Atver logu (piemēram, QR) un spied pārlūka „Atpakaļ”.",
+   "todoEn": "Open a dialog and press the browser Back button.",
+   "expect": "Logs aizveras.",
+   "expectEn": "The dialog closes.",
+   "plan": {
+    "w": 1,
+    "wait": "0.92.0"
+   }
+  },
+  {
+   "id": "AP-218",
+   "m": "rezultati",
+   "at": [
+    "rezultati"
+   ],
+   "req": [
+    "04-08"
+   ],
+   "t": "Vēstures, grupu un anketas teksti atbilst sinhronizācijai",
+   "en": "With sync on, read the history, group and form texts.",
+   "todo": "Ar ieslēgtu sinhronizāciju izlasi vēstures, grupu un anketas tekstus.",
+   "todoEn": "With sync on, read the history, group and form texts.",
+   "expect": "Teksti atbilst sinhronizācijai.",
+   "expectEn": "Texts match sync.",
+   "plan": {
+    "w": 1,
+    "wait": "0.92.0"
+   }
+  },
+  {
+   "id": "AP-219",
+   "m": "rezultati",
+   "at": [
+    "progress",
+    "rezultati"
+   ],
+   "req": [
+    "04-02"
+   ],
+   "need": [
+    "L"
+   ],
+   "t": "Atkārtoti AP-125: sēriju vēsture, grafiki un CSV",
+   "en": "Repeat AP-125: Series history, charts and CSV",
+   "todo": "Izšauj divas sērijas, atver vēsturi, apskati grafiku un eksportē CSV.",
+   "todoEn": "Shoot two series, open the history, look at the chart and export the CSV.",
+   "expect": "Abas sērijas ir vēsturē ar pareiziem punktiem; CSV atveras izklājlapā.",
+   "expectEn": "Both series are in the history with correct points; the CSV opens in a spreadsheet.",
+   "tech": [
+    {
+     "k": "see",
+     "css": ".history",
+     "t": "Vēsture atvērta",
+     "en": "History is open"
+    }
+   ],
+   "plan": {
+    "w": 1,
+    "wait": "0.92.0"
+   }
+  },
+  {
+   "id": "AP-220",
+   "m": "rezultati",
+   "at": [
+    "dalibnieki",
+    "rezultati"
+   ],
+   "req": [
+    "09-01"
+   ],
+   "t": "Atkārtoti AP-126: dalībnieku grupas un salīdzinājums",
+   "en": "Repeat AP-126: Participant groups and comparison",
+   "todo": "Sadaļā „Dalībnieki” izveido grupu, pievieno dalībniekus un atver rezultātus.",
+   "todoEn": "In “Participants” create a group, add participants and open the results.",
+   "expect": "Grupa saglabājas un rezultātus var salīdzināt.",
+   "expectEn": "The group is kept and results can be compared.",
+   "tech": [
+    {
+     "k": "see",
+     "css": "#groupBox",
+     "t": "Grupu sadaļa atvērta",
+     "en": "Group section is open"
+    }
+   ],
+   "plan": {
+    "w": 1,
+    "wait": "0.92.0"
    }
   }
  ],
