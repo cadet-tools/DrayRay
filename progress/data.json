@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T16:54:44Z",
+ "updated": "2027-01-02T16:55:29Z",
  "versions": {
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
@@ -14,15 +14,14 @@
   "Jāņa konts: 0.92.0 (BOOT, sākums, „Mans konts”) gatava zarā; ADMIN pabeigšana."
  ],
  "ask": [
-  "Aprobē 96 soļus, kurus 0.92.0 nemaina, grupās: dators (39), izdrukāti mērķi (23), lāzers (8), telefoni (15), vairākas kameras (11). Darbība, rezultāts un aprīkojums: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-huyjps/docs/nodosana/APROBACIJAS_PLANS.md#aprobācijas-secība",
-  "Vai Outland konts drīkst labot uztveršanas defektus (11-03 līdz 11-08, K19) un T-13?",
+  "Aprobē 119 soļus, kurus 0.92.0 nemaina: dators (39), izdrukāti mērķi (23), lāzers (27), telefoni (15), vairākas kameras (15). Darbība, rezultāts un aprīkojums: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-huyjps/docs/nodosana/APROBACIJAS_PLANS.md#aprobācijas-secība",
   "Fiziskie testi: notiek; vēl jāpārbauda ar global shutter kameru un IR lāzeru (arī projektors).",
   "Aprobē 0.90.0 ar īstu Google kontu: sākuma ekrāns, izmēģinājumi, vēsture, vides žetons (AP-199–AP-203; arī AP-187–198).",
   "Apstiprini vai labo jauno DRYRAY ADMIN maketu (būve tikai pēc apstiprinājuma)."
  ],
  "next": [
   "1. Vienota bāze testa vidē",
-  "2. Uztveršanas defekti",
+  "2. Uztveršanas pārbaude ar īstu aprīkojumu",
   "3. Konts, ADMIN un datu drošība",
   "4. Trūkstošās funkcijas",
   "5. Pilnā praktiskā aprobācija",
@@ -749,7 +748,7 @@
      ],
      "plan": {
       "p": "P1",
-      "who": "Outland konts (gaida tavu „jā”)",
+      "who": "nav piešķirts: gaida tavu „jā”",
       "size": "M",
       "dep": "Kopā ar B-02. Risinājumu vispirms izskaidro tev. Paliek 1.0 (L55)",
       "seq": 4
@@ -3404,9 +3403,9 @@
      ],
      "plan": {
       "p": "P1",
-      "who": "Outland konts (gaida tavu „jā”)",
+      "who": "īpašnieks (pārbauda un izlemj)",
       "size": "M",
-      "dep": "K1. Vajag tavu „jā” uztveršanas izmaiņai un īstu lāzeru",
+      "dep": "Praktiski nav apstiprināts (L56). Vispirms saraksts ar izcelsmi un pārbaude ar īstu aprīkojumu; labo tikai ar tavu „jā”",
       "seq": 2
      }
     },
@@ -3426,9 +3425,9 @@
      ],
      "plan": {
       "p": "P1",
-      "who": "Outland konts (gaida tavu „jā”)",
+      "who": "īpašnieks (pārbauda un izlemj)",
       "size": "M",
-      "dep": "K2. Vajag tavu „jā”, global shutter kameru un IR lāzeru",
+      "dep": "Praktiski nav apstiprināts (L56). Vispirms saraksts ar izcelsmi un pārbaude ar īstu aprīkojumu; labo tikai ar tavu „jā”",
       "seq": 2
      }
     },
@@ -3448,9 +3447,9 @@
      ],
      "plan": {
       "p": "P1",
-      "who": "Outland konts (gaida tavu „jā”)",
+      "who": "īpašnieks (pārbauda un izlemj)",
       "size": "M",
-      "dep": "K3. Vajag tavu „jā” un īstu lāzeru",
+      "dep": "Praktiski nav apstiprināts (L56). Vispirms saraksts ar izcelsmi un pārbaude ar īstu aprīkojumu; labo tikai ar tavu „jā”",
       "seq": 2
      }
     },
@@ -3470,9 +3469,9 @@
      ],
      "plan": {
       "p": "P1",
-      "who": "Outland konts (gaida tavu „jā”)",
+      "who": "īpašnieks (pārbauda un izlemj)",
       "size": "M",
-      "dep": "K5. Kopā ar 11-03",
+      "dep": "Praktiski nav apstiprināts (L56). Vispirms saraksts ar izcelsmi un pārbaude ar īstu aprīkojumu; labo tikai ar tavu „jā”",
       "seq": 2
      }
     },
@@ -3492,9 +3491,9 @@
      ],
      "plan": {
       "p": "P1",
-      "who": "Outland konts (gaida tavu „jā”)",
+      "who": "īpašnieks (pārbauda un izlemj)",
       "size": "S",
-      "dep": "K6. Kopā ar 11-03",
+      "dep": "Praktiski nav apstiprināts (L56). Vispirms saraksts ar izcelsmi un pārbaude ar īstu aprīkojumu; labo tikai ar tavu „jā”",
       "seq": 2
      }
     },
@@ -3515,9 +3514,9 @@
      "n": "Piesardzība pēc kustības un sarkanā maska ir ar nolūku pret viltus šāvieniem (īpašnieks 31.12.): saglabāt. Vērtē tikai to, ka par troksni iemācās pašu lāzeru",
      "plan": {
       "p": "P1",
-      "who": "Outland konts (gaida tavu „jā”)",
+      "who": "īpašnieks (pārbauda un izlemj)",
       "size": "M",
-      "dep": "K17. Aizsardzību pret viltus šāvieniem saglabā",
+      "dep": "Praktiski nav apstiprināts (L56). Vispirms saraksts ar izcelsmi un pārbaude ar īstu aprīkojumu; labo tikai ar tavu „jā”",
       "seq": 2
      }
     }
@@ -4681,6 +4680,10 @@
  "log": [
   [
    "2027-01-02",
+   "L56: uztveršanu nelabo bez atsevišķa „jā”; septiņi ieraksti nav praktiski apstiprināti. Lāzera soļus vairs neattur: tagad pārbaudāmi 119 soļi"
+  ],
+  [
+   "2027-01-02",
    "Aprobācijas secība: 96 soļi pārbaudāmi tagad, 57 pēc 0.92.0, 41 pēc citiem darbiem. Seši kvalitātes labojumi un B-21 līdz B-23 ir vienotajā 0.92.0 (38d605a), pilnais komplekts notiek"
   ],
   [
@@ -5505,7 +5508,7 @@
    "started": "2027-01-02T16:51:31Z",
    "last": "2027-01-02T16:54:44Z",
    "status": "doing",
-   "blockers": "Jāņa kontam: vai piekrīti nodot Outland 09-02 un 02-05? Atbildi ieraksti šeit. Īpašniekam: „jā” uztveršanas defektiem un T-13. Liekot 0.92.0, lūdzu, pievieno A ierakstu un soļus B-15 līdz B-23",
+   "blockers": "Jāņa kontam: vai piekrīti nodot Outland 09-02 un 02-05? Atbildi ieraksti šeit. Uztveršanu nelabo neviens konts (L56). Liekot 0.92.0, lūdzu, pievieno A ierakstu un soļus B-15 līdz B-23",
    "resume": "https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-huyjps/docs/nodosana/PARALELA_IZSTRADE.md",
    "items": [
     "11-01"
@@ -6800,6 +6803,17 @@
    "blocking": false,
    "later": false,
    "answer": "Atstāt pilnu apjomu (kartīte 02.01. 18:46). Tavi vārdi 02.01.: „Saglabāt visu iepriekš apstiprināto DRYRAY 1.0 apjomu. Prasības nesamazināt. Ja nepieciešams, pārskatīt publicēšanas termiņu, nevis produkta funkcionalitāti.”",
+   "date": "2027-01-02"
+  },
+  {
+   "id": "L56",
+   "q": "Vai drīkst labot uztveršanas defektus (11-03 līdz 11-08, K19)?",
+   "why": "Gatavības audita plānā tie bija pirms lāzera aprobācijas",
+   "prio": "augsta",
+   "impact": "11. posms, aprobācijas secība, darbu sadalījums",
+   "blocking": false,
+   "later": false,
+   "answer": "Nē, kamēr nav atsevišķa „jā”. Tavi vārdi: „Es praktiskajā aprobācijā neesmu konstatējis minētos uztveršanas defektus. […] Bez mana atsevišķa apstiprinājuma uztveršanas sistēmu nemaini. Neatzīmē teorētiski identificētu problēmu kā praktiski apstiprinātu defektu.”",
    "date": "2027-01-02"
   }
  ],
@@ -9875,7 +9889,7 @@
    ],
    "plan": {
     "p": "P1",
-    "who": "Outland konts (gaida tavu „jā”)",
+    "who": "nav piešķirts: gaida tavu „jā”",
     "size": "M",
     "dep": "Brīdinājums (T-12) ir; atlikušais ir T-13",
     "seq": 4
@@ -10261,9 +10275,9 @@
    ],
    "plan": {
     "p": "P1",
-    "who": "Outland konts (gaida tavu „jā”)",
+    "who": "īpašnieks (pārbauda un izlemj)",
     "size": "S",
-    "dep": "Kopā ar 11-03",
+    "dep": "Praktiski nav apstiprināts (L56). Vispirms saraksts ar izcelsmi un pārbaude ar īstu aprīkojumu; labo tikai ar tavu „jā”",
     "seq": 2
    }
   },
@@ -12444,7 +12458,8 @@
   "2027-01-02T16:46:49Z#976d5b",
   "2027-01-02T16:47:39Z#c4a340",
   "2027-01-02T16:47:39Z#22b69c",
-  "2027-01-02T16:54:44Z#e6c3a4"
+  "2027-01-02T16:54:44Z#e6c3a4",
+  "2027-01-02T16:55:29Z#841748"
  ],
  "notes": [
   {
@@ -15519,8 +15534,7 @@
     }
    ],
    "plan": {
-    "w": 1,
-    "wait": "11"
+    "w": 1
    }
   },
   {
@@ -15552,8 +15566,7 @@
     }
    ],
    "plan": {
-    "w": 1,
-    "wait": "11"
+    "w": 1
    }
   },
   {
@@ -15727,8 +15740,7 @@
     }
    ],
    "plan": {
-    "w": 2,
-    "wait": "11"
+    "w": 2
    }
   },
   {
@@ -15758,8 +15770,7 @@
     }
    ],
    "plan": {
-    "w": 2,
-    "wait": "11"
+    "w": 2
    }
   },
   {
@@ -15789,8 +15800,7 @@
     }
    ],
    "plan": {
-    "w": 1,
-    "wait": "11"
+    "w": 1
    }
   },
   {
@@ -15998,7 +16008,7 @@
    ],
    "plan": {
     "w": 2,
-    "wait": "11"
+    "with": "AP-33"
    }
   },
   {
@@ -16092,7 +16102,7 @@
    ],
    "plan": {
     "w": 2,
-    "wait": "11"
+    "with": "AP-33"
    }
   },
   {
@@ -16155,7 +16165,7 @@
    ],
    "plan": {
     "w": 2,
-    "wait": "11"
+    "with": "AP-33"
    }
   },
   {
@@ -16561,8 +16571,7 @@
     }
    ],
    "plan": {
-    "w": 1,
-    "wait": "11"
+    "w": 1
    }
   },
   {
@@ -16595,8 +16604,7 @@
     }
    ],
    "plan": {
-    "w": 2,
-    "wait": "11"
+    "w": 2
    }
   },
   {
@@ -16659,8 +16667,7 @@
     }
    ],
    "plan": {
-    "w": 2,
-    "wait": "11"
+    "w": 2
    }
   },
   {
@@ -16846,8 +16853,7 @@
     }
    ],
    "plan": {
-    "w": 2,
-    "wait": "11"
+    "w": 2
    }
   },
   {
@@ -17018,8 +17024,7 @@
    "expect": "Katra kamera darbojas ar savu veidu.",
    "expectEn": "Each camera works with its own type.",
    "plan": {
-    "w": 2,
-    "wait": "11"
+    "w": 2
    }
   },
   {
@@ -17674,8 +17679,7 @@
     }
    ],
    "plan": {
-    "w": 1,
-    "wait": "11"
+    "w": 1
    }
   },
   {
@@ -18100,8 +18104,7 @@
    ],
    "plan": {
     "w": 2,
-    "with": "AP-145",
-    "wait": "11"
+    "with": "AP-145"
    }
   },
   {
@@ -18124,7 +18127,8 @@
    "expect": "Lapa ir redzama katrā logā un vieta saglabājas.",
    "expectEn": "The sheet is shown in every window and its place is kept.",
    "plan": {
-    "w": 2
+    "w": 2,
+    "with": "AP-145"
    }
   },
   {
@@ -18155,7 +18159,8 @@
    ],
    "plan": {
     "w": 2,
-    "gear": "printeris"
+    "gear": "printeris",
+    "with": "AP-145"
    }
   },
   {
@@ -18187,8 +18192,7 @@
    ],
    "plan": {
     "w": 2,
-    "with": "AP-145",
-    "wait": "11"
+    "with": "AP-145"
    }
   },
   {
@@ -18704,8 +18708,7 @@
    "expect": "„Atmiņā” iekrāsota lapa un trīs figūras, kas signāla brīdī pazūd, un jātrāpa tieši tajās; „Ķīlniekā” izcelts uzbrucējs.",
    "expectEn": "In “Memory” the sheet is tinted and three shapes are lit, disappear at the signal and must be hit; in “Hostage” the attacker is highlighted.",
    "plan": {
-    "w": 2,
-    "wait": "11"
+    "w": 2
    }
   },
   {
@@ -18730,8 +18733,7 @@
    "expect": "Kopš 0.82.0 pogai vajag divus trāpījumus 3 s laikā; vienu var izvēlēties treniņa iestatījumos. 1. un 2. katrs spiediens nostrādā vienu reizi; 3. nekas netiek nospiests; 4. rezultāts notīrās; 5. abas reizes ir atskaite 3, 2, 1. Ja spiediens pazūd, komentārā raksti, vai lodziņā bija sarkana maska.",
    "expectEn": "Since 0.82.0 a panel needs two hits within 3 s; one can be chosen in the training settings. In 1 and 2 every press works once; in 3 nothing is pressed; in 4 the result clears; in 5 both starts count down 3, 2, 1. If a press is lost, note whether the box showed the red mask.",
    "plan": {
-    "w": 1,
-    "wait": "11"
+    "w": 1
    }
   },
   {
@@ -18918,8 +18920,7 @@
    "expect": "Iepriekšējie trāpījumi paliek, jaunos skaita mērķim 2, un rezultātā ir tabula pa mērķiem. Pagriešana pati šāvienus nerada. Ar izslēgtu slēdzi mērķis nemainās.",
    "expectEn": "Earlier hits stay, new ones count for target 2, and the result has a table by target. Turning creates no shots. With the switch off the target does not change.",
    "plan": {
-    "w": 2,
-    "wait": "11"
+    "w": 2
    }
   },
   {
@@ -18945,8 +18946,7 @@
    "expectEn": "1: “1 MORE” after the first hit, the panel works after the second. 2: nothing is pressed. 3: the sheet works in all. 4: the box stays there. 5: one hit is enough. If the panel is pressed in 2, note how many times.",
    "plan": {
     "w": 2,
-    "with": "AP-145",
-    "wait": "11"
+    "with": "AP-145"
    }
   },
   {
@@ -19069,7 +19069,8 @@
    "expect": "Arī lielajā skatā vadības lapa ir iekrāsota. Kodu cipari, „AUGŠA” un trāpījumu punkti samazinās līdz ar lapu un nenosedz to.",
    "expectEn": "The control sheet is tinted in the large view too. The code numbers, “TOP” and the hit dots shrink with the sheet and do not cover it.",
    "plan": {
-    "w": 2
+    "w": 2,
+    "with": "AP-145"
    }
   },
   {
@@ -19449,8 +19450,7 @@
    "expect": "Rezultātā pie stacijas redzamas kļūdas, un par katru pieskaitīts sods (parasti 5 s).",
    "expectEn": "The result shows the errors at the station and adds the penalty for each (usually 5 s).",
    "plan": {
-    "w": 2,
-    "wait": "11"
+    "w": 2
    }
   },
   {
@@ -19545,8 +19545,7 @@
    "expect": "Par katru šāvienu ir tās zonas punkti, arī rezultātā. Gredzenu lapai brīvajā treniņā punktu nav, kā līdz šim.",
    "expectEn": "Each shot gets the points of its zone, also in the result. The ring sheet has no points in free training, as before.",
    "plan": {
-    "w": 2,
-    "wait": "11"
+    "w": 2
    }
   },
   {
@@ -19570,8 +19569,7 @@
    "expect": "Kamera atrod pareizo numuru, un trāpījumi ir pareizajā vietā. Ar īstu kameru tas vēl nav pārbaudīts.",
    "expectEn": "The camera finds the right number, and hits are in the right place. This has not been checked with a real camera yet.",
    "plan": {
-    "w": 2,
-    "wait": "11"
+    "w": 2
    }
   },
   {
@@ -20137,7 +20135,7 @@
   {
    "ref": "claude/project-thread-huyjps",
    "kind": "waiting",
-   "commit": "52094c8",
+   "commit": "99272a2",
    "date": "2027-01-02",
    "what": "Gatavības audits, aprobācijas secība un darbu sadalījums (W36, W37): tikai dokumenti",
    "n": "Ieliets r9jpnf 38d605a; pēc 0.92.0 izvietošanas dokumentus var atgriezt r9jpnf ar parastu ieliešanu. Programmas kods nav mainīts"
@@ -20795,13 +20793,13 @@
    "n": 1,
    "name": "Vienota bāze testa vidē",
    "gate": "Pilnais pārbaužu komplekts izturēts, 0.92.0 ar Outland labojumiem ir testa vidē",
-   "owner": "96 soļi, ko var pārbaudīt jau tagad; ADMIN makets"
+   "owner": "Soļi, ko var pārbaudīt jau tagad; ADMIN makets"
   },
   {
    "n": 2,
-   "name": "Uztveršanas defekti",
-   "gate": "Labojumi pārbaudīti ar īstu lāzeri, arī IR; pēc tam uztveršanu vairs nemaina",
-   "owner": "„Jā” katrai uztveršanas izmaiņai; īsts lāzers, global shutter kamera un IR lāzers"
+   "name": "Uztveršanas pārbaude ar īstu aprīkojumu",
+   "gate": "Par katru no septiņiem ierakstiem zināms, vai tas praktiski pastāv; labo tikai ar atsevišķu „jā”",
+   "owner": "Lāzera soļi un IR aprīkojums; lēmums par katru ierakstu"
   },
   {
    "n": 3,
@@ -20835,7 +20833,7 @@
   }
  ],
  "waits": {
-  "11": "Pēc uztveršanas defektu labošanas (11-03 līdz 11-08, K19): pārbauda, vai trāpījumu uztver un vai vieta ir pareiza",
+  "11": "Vai teorētiski atrastās uztveršanas problēmas vispār pastāv: var pārbaudīt tagad; neko nelabo bez īpašnieka „jā”",
   "0.92.0": "Pēc 0.92.0 ielikšanas: tā maina sākuma ekrānu, kontu, dalībniekus, vēsturi un datu glabāšanu",
   "10-12": "Pēc ADMIN pabeigšanas (10-12): jaunais dizains, sesijas un žurnāls",
   "10-04": "Pēc apliecības atslēgu maiņas (10-04)",
