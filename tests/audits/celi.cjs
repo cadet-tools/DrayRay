@@ -225,6 +225,7 @@ const G = {
     // Zīme uz punkta: ja rezultātu pārzīmē (tas pārtrauc atskaņošanu), tā pazūd.
     await p.$eval('#resultTarget .dt-shot', (d) => { d.dataset.keep = '1'; });
     await p.click('#resultReplay');
+    await p.locator('.rp-mode button').first().click(); // „Šāviena brīdis”: agrākā atskaņošana
     await p.waitForSelector('#resultTarget .dt-laser', { state: 'attached' });
     await p.evaluate(() => { window.__sim.pos = [{ x: 3000, y: 20, w: 400 }]; });
     await p.waitForTimeout(2500);
@@ -378,6 +379,7 @@ const G = {
     ok('atskaņojot gredzeni vēl nav redzami', await shownRings() === 0);
     await p.waitForFunction(() => !document.querySelector('#resultTarget svg').classList.contains('playing'));
     ok('pēc atskaņošanas visi gredzeni', await shownRings() === 2);
+    await p.click('#resultView .rp-close'); // atskaņotāju aizver, un pārējās pogas ir atpakaļ
     await p.click('#resultView a[data-route=progress]');
     await p.waitForSelector('.hist-item');
     ok('analīzes rādītāji un grafiki', (await p.$$('.hist-tile')).length >= 5 && (await p.$$('.chart svg')).length >= 4);
