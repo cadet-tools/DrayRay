@@ -1498,3 +1498,4 @@ Pašlaik nekas.
 - 2027-01-02: Uzbūvēta viena pilna licence un trīs termiņa veidi (zarā, nav testa vidē).
 - 2027-01-02: L48: pārejas perioda nav; testa servera dati tiks dzēsti ar 0.89.0.
 - 2027-01-02: 0.89.0 testa vidē: viena pilna licence, izmēģinājumi ADMIN, testa dati dzēsti.
+- 2027-01-02: CADET.LV standarts V1.2 (L51) aizstāj V1.1; saglabāts DrayRay zarā i44km8, SHA-256 82634c1ea8a8915377e8628102191b80d0f05b829202b9d9c10cee2edc4cf85a; DRYRAY uzvedība nemainās

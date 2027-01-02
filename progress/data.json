@@ -4845,6 +4845,10 @@
   [
    "2027-01-02",
    "0.89.0 testa vidē: viena pilna licence, izmēģinājumi ADMIN, testa dati dzēsti."
+  ],
+  [
+   "2027-01-02",
+   "CADET.LV standarts V1.2 (L51) aizstāj V1.1; saglabāts DrayRay zarā i44km8, SHA-256 82634c1ea8a8915377e8628102191b80d0f05b829202b9d9c10cee2edc4cf85a; DRYRAY uzvedība nemainās"
   ]
  ],
  "decide": [
@@ -11442,7 +11446,8 @@
   "2027-01-02T11:28:27Z#a024fc",
   "2027-01-02T11:38:30Z#900349",
   "2027-01-02T12:20:45Z#95635d",
-  "2027-01-02T13:02:35Z#5f2466"
+  "2027-01-02T13:02:35Z#5f2466",
+  "2027-01-02T13:02:35Z#63eba0"
  ],
  "notes": [
   {
