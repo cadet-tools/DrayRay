@@ -1,16 +1,16 @@
 # DRYRAY progress un plāns
 
-Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2027-01-02T10:08:29Z.
+Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2027-01-02T10:30:33Z.
 
 Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.87.0 (licences ar īsto testa serveri, DRYRAY ADMIN, beta testētāju anketas; gaida tavu pārbaudi ar īstu Google kontu). Izvietošanā: nekas.
 
 ## Progress pēc prasību skaita
 
-- Uzbūvēts: 128/147 (87%), kods vai darbs ir gatavs
-- Automātiski pārbaudīts: 119/137 (87%), ar imitētu kameru
-- Testa vidē: 104/128 (81%), ir vai ir bijis testa vidē
-- Praktiski aprobēts: 9/135 (7%), Jānis, ar īstām ierīcēm
-- Publicēts: 32/134 (24%), programma izvietota publiskajā vidē
+- Uzbūvēts: 128/153 (84%), kods vai darbs ir gatavs
+- Automātiski pārbaudīts: 119/143 (83%), ar imitētu kameru
+- Testa vidē: 104/134 (78%), ir vai ir bijis testa vidē
+- Praktiski aprobēts: 9/141 (6%), Jānis, ar īstām ierīcēm
+- Publicēts: 32/140 (23%), programma izvietota publiskajā vidē
 
 Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. Tas nav darba stundu vai termiņa mērs.
 
@@ -128,6 +128,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 - Aprobē testa versiju 0.86.0 testa vidē ar slēdzi „Aprobācija”. Jaunie soļi ir AP-174 līdz AP-181; lapām ar numuriem 13–48 vajag īstu kameru. Gaida arī 0.82.0–0.85.0 soļi
 - Fiziskie testi: notiek; vēl jāpārbauda ar global shutter kameru un IR lāzeru (arī projektors).
 - Aprobē 0.87.0 ar īstu Google kontu: licences un beta anketas (AP-170–173, AP-182–186).
+- Vajag CADET.LV Accounts & Licensing Standard V1.0 tekstu (S01–S18)
 
 ## Aprobācija 0.87.0 (izvietota 2027-01-02T08:30:50Z)
 
@@ -835,6 +836,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 - PZ-274 · 01-02 · Licences · Beta testētāju programma 1.0: obligātās anketas ar ADMIN veidotāju, ierobežo tikai jaunu sesiju, bezsaistes nosūtīšana, statistika un CSV, nosacījumi pirms aktivizēšanas, beta licences apturēšana un pārveidošana (L44) · vēl nav izdarīts · Prasība un turpināšanas punkts docs/BETA_PROGRAMMA.md zarā i44km8; anketas nav sāktas
 - PZ-275 · 01-02 · Licences · Lietotāju uzskaite pie iekšējā DRYRAY ID, ne Google; vēlāk citi pieteikšanās veidi bez automātiskas apvienošanas pēc e-pasta (L45) · vēl nav izdarīts · 0.88.0 zarā i44km8, nav testa vidē
 - PZ-276 · 01-02 · Licences · Vienots Google konta, 2 izmēģinājumu, licences un ADMIN ceļš; kontrole ieslēgta pēc pārbaudēm (L46) · vēl nav izdarīts · 0.88.0 zarā i44km8, nav testa vidē
+- PZ-277 · 01-02 · Licences · Konsolidētais uzdevums pēc CADET.LV Accounts & Licensing Standard V1.0 (S01–S18); 14 dienu licences pēctermiņš atcelts · vēl nav izdarīts · Audits sākts; standarta teksts vēl nav pieejams
 
 ## Kļūdas
 
@@ -1046,6 +1048,12 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 - 10-07 [Atlikts] Automatizēta licenču pārdošana · 2027-01-01 · Nākamajās versijās (L31, 01.01.) · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - 10-08 [Uzbūvēts] Licences, izmēģinājumi, beta un lietotāji pie iekšējā DRYRAY ID; vēlāk vairāki pieteikšanās veidi bez apvienošanas pēc e-pasta · Claude (Jāņa konts) · 2027-01-02 · L45, 02.01. 0.88.0 zarā i44km8 (migrācija 0003); pārbaudīts tikai imitēti; nav testa vidē · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 - 10-09 [Uzbūvēts] Vienots konta ceļš sākuma ekrānā, ieslēgta licences kontrole testa vidē un DRYRAY ADMIN četrās sadaļās · Claude (Jāņa konts) · 2027-01-02 · L46, 02.01. 0.88.0 zarā i44km8; pārbaudīts tikai imitēti; gaida tavu apstiprinājumu testa videi · Uzbūvēts: jā; Automātiski pārbaudīts: jā; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- 10-10 [Plānots] Viena pilna licence; piešķiršana arī pēc e-pasta pirms reģistrācijas; fiksēts, no aktivizācijas skaitīts un beztermiņa termiņš; brīdinājumi 30, 7 un 1 dienu iepriekš; pēctermiņa nav · Claude (Jāņa konts) · 2027-01-02 · Audits: docs/uzdevumi/10_licences.md (zars i44km8) · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- 10-11 [Plānots] Izmēģinājumu skaits un termiņš regulējams ADMIN, papildu izmēģinājumi lietotājam · Claude (Jāņa konts) · 2027-01-02 · Audits: docs/uzdevumi/10_licences.md (zars i44km8) · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- 10-12 [Plānots] ADMIN savā adresē ar Cloudflare Access un divpakāpju apstiprinājumu; darbību žurnāls, sesijas · Claude (Jāņa konts) · 2027-01-02 · Audits: docs/uzdevumi/10_licences.md (zars i44km8) · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- 10-13 [Plānots] D1 ikdienas rezerves kopijas atsevišķi, atjaunošanas pārbaude un statuss ADMIN · Claude (Jāņa konts) · 2027-01-02 · Audits: docs/uzdevumi/10_licences.md (zars i44km8) · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- 10-14 [Plānots] Demonstrācija bez konta ar izdomātiem datiem · Claude (Jāņa konts) · 2027-01-02 · Audits: docs/uzdevumi/10_licences.md (zars i44km8) · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
+- 10-15 [Plānots] Beta testētāji testa vidē pieslēdzas ar Google, ne kopīgo frāzi · Claude (Jāņa konts) · 2027-01-02 · Audits: docs/uzdevumi/10_licences.md (zars i44km8) · Uzbūvēts: nē; Automātiski pārbaudīts: nē; Testa vidē: nē; Praktiski aprobēts: nē; Publicēts: nē
 
 ## 11 · Testēšana ar īstu aprīkojumu un dzinēja kļūdas
 
@@ -1447,3 +1455,4 @@ Pašlaik nekas.
 - 12-22: Projekts pārņemts: audits, versija 0.13.0–0.17.0.
 - 2027-01-02: 0.87.0 testa vidē: beta testētāju anketas, ADMIN sadaļa „Beta testētāji”, licenču serveris ar īpašnieka Secret.
 - 2027-01-02: 0.88.0 sagatavota zarā i44km8: iekšējais lietotāja ID, licences kontrole testa būvē, konta ceļš sākuma ekrānā, DRYRAY ADMIN sadaļas (imitācija); gaida apstiprinājumu.
+- 2027-01-02: Saņemts konsolidētais kontu un licenču uzdevums; 14 dienu pēctermiņš atcelts; sākts audits.
