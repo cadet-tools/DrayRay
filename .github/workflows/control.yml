@@ -1,0 +1,53 @@
+# DRYRAY CONTROL izvietošana (control/README.md). Atsevišķa no programmas: pamatprogrammas testus nepalaiž
+# un testa vai publisko vidi neaiztiek. Datu (data.json) maiņai izvietošana nav vajadzīga.
+name: Control
+
+on:
+  push:
+    branches: [claude/project-thread-v2vjrk, main]
+    paths: ['control/**', 'progress/**', '!progress/data.json', '!progress/PROGRESS.md', 'cloudflare/worker.mjs', 'cloudflare/login.mjs', '.github/workflows/control.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  panelis:
+    name: Vadības panelis
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    concurrency:
+      group: cloudflare-control
+      cancel-in-progress: false
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      TEST_PHRASE: ${{ secrets.TEST_PHRASE }}
+      APROBACIJA_TOKEN: ${{ secrets.APROBACIJA_GITHUB_TOKEN }}
+      OWNER_PHRASE: ${{ secrets.APROBACIJA_PHRASE }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - name: Paneļa pārbaudes
+        run: node progress/check.cjs && node progress/test.cjs && node control/test.mjs
+      - name: Izvietošana
+        run: |
+          set -o pipefail
+          export CLOUDFLARE_ACCOUNT_ID="$(printf %s "$CLOUDFLARE_ACCOUNT_ID" | tr -d '[:space:]')" CLOUDFLARE_API_TOKEN="$(printf %s "$CLOUDFLARE_API_TOKEN" | tr -d '[:space:]')"
+          node -e 'const fs=require("fs");fs.writeFileSync("progress/build.json", JSON.stringify({ version: require("./control/version.json").version, build: process.env.GITHUB_SHA.slice(0,7) + "." + process.env.GITHUB_RUN_NUMBER, deployed: new Date().toISOString() }))'
+          node -e 'require("fs").writeFileSync(process.argv[1], JSON.stringify({ TEST_PHRASE: process.env.TEST_PHRASE, APROBACIJA_TOKEN: process.env.APROBACIJA_TOKEN || undefined, OWNER_PHRASE: process.env.OWNER_PHRASE || undefined }), { mode: 0o600 })' "$RUNNER_TEMP/secrets.json"
+          npx --yes wrangler@4.177.0 deploy --config control/wrangler.json --secrets-file "$RUNNER_TEMP/secrets.json" | tee "$RUNNER_TEMP/deploy.log"
+          echo "SITE=$(grep -oE 'https://dryray-control\.[a-z0-9-]+\.workers\.dev' "$RUNNER_TEMP/deploy.log" | head -1)" >> "$GITHUB_ENV"
+      - name: Pārbaude tiešsaistē
+        run: |
+          echo "DRYRAY CONTROL: $SITE" >> "$GITHUB_STEP_SUMMARY"
+          npm install --no-save --ignore-scripts playwright@1
+          sleep 15
+          node control/smoke.cjs "$SITE"
+        env:
+          CHROME: /usr/bin/google-chrome
+          WRANGLER_SEND_METRICS: 'false'

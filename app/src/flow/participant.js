@@ -384,7 +384,7 @@ function troubleScreen(kind, ...actions) {
 
 // Pabeigtu sēriju saglabā šīs ierīces vēsturē (tās pašas „Rezultāti” kā individuālajā vidē). Vienu reizi.
 // Divām sērijām var sakrist visi skaitļi, tāpēc salīdzina tikai ar tikko saglabāto un to aizmirst, kad sākas jauna.
-const seriesShots = (msg) => msg.shots.map(([u, v, score, time], i) => ({ u, v, score, time,
+const seriesShots = (msg) => msg.shots.map(([u, v, score, time], i) => ({ u, v, score, time, target: msg.targets?.[i] || 0,
   trace: (msg.traces[i] || []).map(([tu, tv, t]) => ({ u: tu, v: tv, t: t || 0 })) }));
 function keepSeries(msg) {
   if (msg.state !== 'stopped') { if (me.last) { delete me.last; delete me.record; keep(); } return; }

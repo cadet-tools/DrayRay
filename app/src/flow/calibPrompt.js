@@ -16,7 +16,7 @@ export function calibPrompt({ getSession, onDone }) {
   let closer = 0;
 
   const ready = (s) => s.cameras.length && !s.isBusy
-    && s.cameras.every((c) => c.ready && s.shooters.some((x) => x.camera === c && x.H && !x.targetProblem))
+    && s.cameras.every((c) => c.ready && (s.shooters.some((x) => x.camera === c && x.H && !x.targetProblem) || s.shooters.some((x) => x.posts.some((q) => q.camera === c && q.H))))
     && !s.shooters.some((x) => x.isArmed);
 
   const stage = (name) => {

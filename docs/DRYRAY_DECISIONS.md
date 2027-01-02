@@ -12,6 +12,16 @@ Divas acu attēlu virknes pārslēdz kopā. Trīs kļūdu jautājumu vietā vien
 
 | Datums | Lēmums | Pamatojums | Kas pieņēma |
 |---|---|---|---|
+| 2026-12-30 | DRYRAY darbiem ir atsevišķa mākoņvide „DRYRAY”; to lieto visi jaunie darba pavedieni, iesāktos nepārtrauc; slepenās vērtības dokumentos neliek | [Mākoņvide](SAKT_SEIT.md#mākoņvide) | Jānis |
+| 2026-12-30 | Aprobācija notiek esošajā testa vidē: slēdzis „Aprobācija” augšējā joslā datorā, planšetē un telefonā, sakļaujams panelis, lietošana un aprobācija vienlaikus; viena datu uzskaite ar CONTROL privātajā repozitorijā; testa frāze viena nedod tiesības mainīt rezultātus; publiskajā vidē slēdža nav; jaunas vides neveido | CONTROL L20, K-19 | Jānis |
+| 2026-12-30 | Pēc P16–P25 galvenā prioritāte ir visu gatavo zaru konsolidācija vienā testa versijā; vēsturiskos zarus nedzēst; jaunam zaram vajag mērķi un integrācijas plānu | CONTROL L21, K-20; [zaru karte](nodosana/ZARI.md) | Jānis |
+| 2026-12-30 | Izstrāde turpinās paralēli aprobācijai neatkarīgajās daļās; rezultāti paliek saistīti ar pārbaudīto versiju; atkārto tikai skartās pārbaudes; aktīvu sesiju nepārtrauc bez brīdinājuma | CONTROL L22 | Jānis |
+| 2026-12-30 | Uz esošo publisko vidi stabilas versijas virza pakāpeniski, pēc Jāņa apstiprinājuma un pilnām pārbaudēm | CONTROL L23 | Jānis |
+| 2026-12-30 | DRYRAY 1.0 ir viss sākotnējais 13 posmu plāns ar vajadzīgajām praktiskajām pārbaudēm; NA17–NA23, citas projektora spēles un IP kameras pēc 1.0; darbs bez interneta līdz 1.0, pēc tiešsaistes funkcijām | [1.0 plāns](nodosana/PLANS_1_0.md); CONTROL L16–L18 | Jānis |
+| 2026-12-30 | Neatkarīgas rezerves kopijas glabā Jāņa datorā vai ārējā diskā; maksas pakalpojumus neveido | [Kārtība](SAKT_SEIT.md#rezerves-kopijas); CONTROL L19 | Jānis |
+| 2026-12-29 | Saglabāt DRYRAY nosaukumu, logotipu un saukli „Taktiskā treniņu sistēma”; drīkst pievienot jaunus moduļus un apakšsistēmas ar saviem nosaukumiem | Esošā un plānotā attīstība saukli atbilst | Jānis |
+| 2026-12-29 | NA12 (nodarbību audio un video) neatcelt, pārcelt uz P4; izstrādi nesākt. Spēkā paliek: video netiek ierakstīts un glabāts serverī | Atgriezties tikai, ja praktiskā vajadzība to pamato; pirms tam privātuma un datu aizsardzības izvērtējums, īpaši ar nepilngadīgajiem | Jānis |
+| 2026-12-29 | Konkurentu izpētes idejas NA01–NA22 tikai dokumentē; izstrādei vajag atsevišķu apstiprinājumu | [Priekšlikumu saraksts](DRYRAY_PLANS.md#nākotnes-attīstības-priekšlikumi-na01na27) | Jānis |
 | 2026-12-26 | Audita izmaiņas, ekrānuzņēmumus un atjaunināto AGENTS.md atļauts publicēt tikai codex/dizaina-audits zarā. | Viena kopēja testa vide. PR, izvietošana un dizaina aprobācija ir atsevišķi lēmumi. | Jānis |
 | 2026-12-22 | Repozitorijs pagaidām ir publisks | Private tiks izvērtēts pirms komercializācijas | Jānis |
 | 2026-12-22 | GitHub Pages un publiska izvietošana netiek ieslēgta (**atcelts**, skat. tabulas beigas) | Projekta pamatnoteikums | Jānis |
@@ -56,7 +66,7 @@ Divas acu attēlu virknes pārslēdz kopā. Trīs kļūdu jautājumu vietā vien
 | 2026-12-23 | Repozitoriju pagaidām neprivatizē; fizisko pārbaudi neuzskata par veiksmīgu | Praktiskā pārbaude testa vidē atrada nepilnības | Jānis |
 | 2026-12-23 | Melnam attēlam atgriež automātisko ekspozīciju tikai web kamerai un tikai, kad attēls ir melns un sērija nenotiek | Parastā web kameras uzvedība nemainās; melnā attēlā uztveršana tāpat nestrādā | Izstrāde |
 | 2026-12-23 | Pieslēgšanās tikai ar Google; e-pasta un paroles formas noņemtas | [Produkts](DRYRAY_PRODUKTS.md) 6. sadaļa un 04. posms; programma paroles nesaņem | Izstrāde, pēc produkta apraksta |
-| 2026-12-23 | Grupas rezultātus un dalībnieku vārdus nesinhronizē | 09. posma noteikums | Izstrāde |
+| 2026-12-23 | Grupas rezultātus un dalībnieku vārdus nesinhronizē (**aizstāts 01.01.2027., L37**) | 09. posma noteikums | Izstrāde |
 | 2026-12-23 | Individuālajā treniņā var trenēties ar draugu (2–4, viena kamera); tas atver grupas skatu | Jāņa praktiskā pārbaude | Jānis, risinājums: izstrāde |
 | 2026-12-23 | Pazudušu vai pakustinātu mērķi tikai parāda; kalibrāciju nemaina | Pārrēķins maina uztveršanu un gaida lēmumu | Izstrāde |
 | 2026-12-23 | „Atskaņot šāvienus” arī grupas rezultātā; BOOT bez „Izlaist” pogas, bet pieskāriens un taustiņi to joprojām izlaiž | Jāņa prasība | Jānis |
@@ -84,6 +94,9 @@ Divas acu attēlu virknes pārslēdz kopā. Trīs kļūdu jautājumu vietā vien
 | 2026-12-24 | Cloudflare kontam ir maksas plāns | Jāņa lēmums | Jānis |
 | 2026-12-24 | Rezultātu vēsturei nav skaita ierobežojuma un automātiskas dzēšanas; CSV eksports; pilnu krātuvi pasaka lietotājam | L3; bez klusas vēstures zaudēšanas | Izstrāde |
 | 2026-12-24 | Identisku kodu (vienāds git koks) pēc apvienošanas otrreiz nepārbauda; pārbaužu apjoms nemainās | Jāņa lēmums par dublēšanu | Izstrāde |
+| 2026-12-25 | Priekšlaicīgs šāviens: pirmais sāk kārtu no jauna; atkārtotu tā paša dalībnieka neieskaita, un kārtu viņš zaudē | 05. posma uzdevuma teksts pieļauj arī citu lasījumu; maināms | Izstrāde |
+| 2026-12-25 | Dueļos signāls ir nejaušs (2–5 s); secības duelī secība ir sava mērķa četrās zonās | Katram dalībniekam ir viens mērķis, mērķu ir tikai četri | Izstrāde |
+| 2026-12-25 | Ieskaites noklusējuma slieksnis 70 no 100 (var izvēlēties 50–90); sērija ar laiku 5 šāvieni 15 s | Uzdevumā skaitļi nav doti; maināmi katalogā | Izstrāde |
 | 2026-12-25 | Neatkarīgus darbus dara paralēli atsevišķos zaros; testa vidē versijas pa vienai; 03. posms pirmais; repozitorija privatizēšana atlikta; maksas pakalpojumus bez piekrišanas neslēdz | Jāņa lēmums | Jānis |
 | 2026-12-25 | Nodarbības rinda: programma izlozē; „UGUNI” vienlaikus, iespējams arī manuāls starts; piegājienus uzreiz vai ar atgriešanos rindā un apstiprinājumu pozīcijā nosaka vadītājs; neieradušos pārceļ vai izslēdz ar skaidrojumu | Jāņa atbildes | Jānis |
 | 2026-12-25 | Dalībnieka vēsturi tagad glabā ierīcē, Google kontā vēlāk (04. posms) | Vajag Jāņa Google klientu | Jānis |
@@ -91,6 +104,84 @@ Divas acu attēlu virknes pārslēdz kopā. Trīs kļūdu jautājumu vietā vien
 | 2026-12-25 | Programmā nerāda autora vārdu (CADET.LV · DRYRAY, cadet.latvia@gmail.com); par izstrādi ir viens paziņojums; informācijas lapas atjauno līdz ar faktiem | Jāņa prasība | Jānis |
 | 2026-12-26 | 0.44.0 aprobācija nav izturēta. Labojumi 0.45.0 tikai testa vidē; PR 32 neapvieno bez atsevišķa apstiprinājuma. Laika skaitītāju neatjauno. |
 | 2026-12-25 | 03. posma aprobācijas labojumi (0.44.0) tikai testa vidē; apvienošana un publiskā vide tikai pēc Jāņa atsevišķa apstiprinājuma | Atkārtota aprobācija | Jānis |
+| 2026-12-25 | Trāpījumu uztveršanai ap mērķi ir slēdzis „tvert / netvert”; tverot rāda visu kameras redzamo laukumu | Jāņa prasība | Jānis |
+| 2026-12-25 | Slēdzis pēc noklusējuma izslēgts; mērķa zonā uztveršana nemainās, ārpus tās atsevišķa, stingrāka uztveršana | Strādājošās kombinācijas nedrīkst kļūt sliktākas | Izstrāde |
+| 2026-12-25 | Pirmais projektora mērķis ir duelis ar pagriežamām plāksnēm atsevišķā logā; jāparedz arī glancēts monitors | Jāņa uzdevums | Jānis |
+| 2026-12-25 | Projektora mērķim ir savs sarkanuma detektors; divatā šāvējs tiek noteikts pēc ekrāna puses | Aina kustas; kamera divus lāzerus neatšķir | Izstrāde |
+| 2026-12-25 | Projektoru kalibrē ar sākuma ekrānu, bez stūra kodiem | Jāņa prasība | Jānis |
+
+## 01.01.2027: 1.0 apjoms, konti, licences un divi izstrādes konti
+
+Jāņa lēmumi; CONTROL L28–L34. Aizstāj agrākos, kur tie atšķiras; pārējās apstiprinātās prasības paliek spēkā.
+
+| Lēmums | Ko maina |
+|---|---|
+| Reģistrācija un autentifikācija tikai ar Google kontu | agrāk plānā arī organizācijas ar oficiālo e-pastu un sešu ciparu kodu; tas ir pēc 1.0 |
+| Lietotāja dati glabājas viņa Google Drive | apstiprina 04. posma plānu |
+| Divi bezmaksas izmēģinājumi | agrāk trīs |
+| Izmēģinājumos iegūtie dati saglabājas arī pēc izmēģinājumu beigām | apstiprina un paplašina „vecos rezultātus var apskatīt” |
+| Licences izsniedz manuāli; īpašnieka panelī licenču kodi, atlaides un bezmaksas licences | jauns: īpašnieka panelis |
+| Bezsaistes licences apliecība uz 30 dienām | paliek 1.0 |
+| Arduino un citu ārējo mērķu integrācija pēc 1.0 | groza L16 un L17: 13. posms vairs nav 1.0 daļa |
+| Cita veida kontu reģistrācija un automatizēta licenču pārdošana nākamajās versijās | pēc 1.0 |
+| Divi Claude konti: Jāņa konts 04. un 10. posms un integrācija, Outland konts 07. posms | [darba kārtība](nodosana/PARALELA_IZSTRADE.md) |
+| 1.0 mērķis ap janvāra vidu, neizlaižot pārbaudes | termiņš |
+
+### 01.01.2027. vakarā: atbildes L35–L39
+
+| Nr. | Jāņa vārdi | Ko tas nozīmē |
+|---|---|---|
+| L35 | „katram savu licensi izdot šobrīd” | katram vadītājam sava licence; viena licence vairākiem vadītājiem (10-06) pēc 1.0 |
+| L36 | „jā un principā visam jāstrādā bez interneta piemēram rāzera uztveršanai utt” | 1.0 versijā bez interneta strādā viss treniņš: lapas atvēršana, mērķa atrašana, lāzera uztveršana, rezultāti ([kas trūkst](DRYRAY_BEZSAISTE.md)). Secība no L18 paliek: savienojums bez interneta pēc tiešsaistes funkcijām |
+| L37 | „slēgsim klāt google drive sinhronizāciju starp ierīcēm kā tas ir routemaster”; „šis sinhronizācijas veids būs 1.0 versijai tālāk domās ko darīt pareizāk” | arī nodarbību dati ar dalībnieku vārdiem sinhronizējas vadītāja Google Drive, starp viņa ierīcēm. Aizstāj 09. posma noteikumu, ka grupu dati paliek tikai ierīcē. Pēc 1.0 Jānis veidu pārskatīs |
+| L38 | „apstiprinu” | trases Outland kontam pēc Studio; pārējos nesadalītos darbus sadala Jāņa konts |
+| L39 | „drīgst jo vēl neaprobēju” | Studio drīkst mainīt sagatavošanas skatu |
+| L34 papildinājums | „tu arī vari likt testa vidē kā līdz šim” | testa vidē versijas liek abi konti, katrai ar Jāņa „jā” ([kārtība](nodosana/PARALELA_IZSTRADE.md#7-zari-integrācija-un-testa-vide)) |
+
+### 02.01.2027.: Studio testa vidē un centrālā datubāze
+
+| Nr. | Jāņa vārdi | Ko tas nozīmē |
+|---|---|---|
+| L40 | „Centrālajai produkta datubāzei esam izvēlējušies Cloudflare D1, par kuru atbildēs Jāņa konts.” | konti, licences un citi centrālie dati ir Cloudflare D1; 10. posma plānā aizstāj Apps Script licenču serveri ar Google tabulu. Lietotāja treniņu dati paliek viņa Google Drive (L37); telefona savienojuma starpnieks nemainās |
+| 0.83.0 | „Atļauju izvietot jauno Studio versiju esošajā DRYRAY testa vidē pēc sekmīgām pārbaudēm.” | atļauja šai versijai; zonu punkti brīvajā treniņā (07-08) un kodi 13.–48. (07-07) tajā nav un gaida atsevišķu „jā” |
+| L43 | Izvēlēts „Abus” uz jautājuma „Vai būvēt punktus pa zonām brīvajā treniņā un mērķu kodus 13.–48.?” | 07-08 un 07-07 būvē; kodus pārbauda ar īstu kameru; testa vidē tikai ar atsevišķu „jā” |
+
+### 01.01.2027. 22:31: testa vide, dalībnieku datu parole, D1
+
+| Nr. | Īpašnieka vārdi | Ko tas nozīmē |
+|---|---|---|
+| J1–J3 testa vidē | „Atļauju pēc sekmīgām pārbaudēm izvietot J1, J2 un J3 funkcionalitāti esošajā DRYRAY testa vidē.” | viena kopīga testa versija ar Outland paveikto; publisko nemaina |
+| L41 | „Dalībnieku personas datu sinhronizācijai paredzi šifrēšanu ar atsevišķu paroli, līdzīgi kā RouteMaster. Paskaidro lietotājam paroles atjaunošanas ierobežojumus.” | grupas, dalībnieki un nodarbību rezultāti Drive tikai šifrēti; papildina L37 |
+| L42 | „licenču serverim, lietotāju reģistram un produkta statistikai izmantosim Cloudflare Workers + D1 esošā 5 USD abonementa ietvaros, nevis Google izklājlapu vai Supabase” | [plāns](CLOUDFLARE_D1.md); Google Drive paliek lietotāja personīgajiem datiem |
+
+### 02.01.2027.: beta testētāji
+
+| Nr. | Īpašnieka vārdi | Ko tas nozīmē |
+|---|---|---|
+| L43 | „Papildini esošo J4 licenču sistēmu ar atsevišķu beta testētāja statusu un terminētu bezmaksas licenci. […] Beta testētāja statusu nodali no administratora tiesībām un testa vides piekļuves.” | ADMIN: izsniegšana, pagarināšana, atsaukšana, filtrs, statistika ([apraksts](CLOUDFLARE_D1.md#beta-testētāji-l43)) |
+| L44 | „Papildini esošo DRYRAY J4 licenču sistēmas un ADMIN paneļa izstrādes uzdevumu ar beta testētāju pārvaldību un obligāto atgriezeniskās saites sistēmu. Iekļaut DRYRAY 1.0 apjomā.” | beta licences, obligātās anketas, anketu veidotājs, ADMIN sadaļa; [pilnā prasība](BETA_PROGRAMMA.md) |
+
+### 02.01.2027.: lietotāja ID, piekļuves kontrole un ADMIN
+
+| Nr. | Īpašnieka vārdi | Ko tas nozīmē |
+|---|---|---|
+| L45 | „licences, izmēģinājumi, beta statuss un lietotāju uzskaite būtu piesaistīti neatkarīgam DRYRAY iekšējam lietotāja ID, nevis tieši Google identifikatoram vai e-pastam […] nepieļaujot automātisku kontu apvienošanu tikai pēc e-pasta sakritības” | 1.0 tikai Google; datu modelis atļauj vēlāk pievienot citus veidus ([apraksts](CLOUDFLARE_D1.md#lietotājs-un-identitātes-l45)). Citus veidus tagad nebūvē |
+| L46 | „DRYRAY — pabeigt Google kontu, licenču sistēmas un ADMIN integrāciju pēc 0.87.0 […] Piekļuves kontroli aktivizē pēc sekmīgām pārbaudēm, saglabājot īpašnieka iespēju veikt aprobāciju” | viens konta ceļš no sākuma ekrāna, 2 izmēģinājumi, licences, ADMIN pēc RouteMaster koncepcijas; testa vidē tikai ar atsevišķu apstiprinājumu ([kontrole](CLOUDFLARE_D1.md#piekļuves-kontrole-l46)) |
+
+### 02.01.2027.: CADET.LV standarts
+
+| Nr. | Īpašnieka vārdi | Ko tas nozīmē |
+|---|---|---|
+| L47 | „Aktualizē standartu atbilstoši maniem jaunākajiem apstiprinātajiem lēmumiem, tostarp vienai pilnai licencei un 14 dienu licences pēctermiņa atcelšanai.” | spēkā [standarts V1.0](CADET-ACCOUNTS-LICENSING-STANDARD.md); DRYRAY individuālā un vadītāja licence (L35) kļūst par vienu pilnu licenci katram kontam; pēctermiņa nav |
+| L48 | „visu pārejas posmu likvidējam lai sāktu no jauna arī es jo tie visi dati bijuši testa un nav citi lietotāji bijuši […] lai ir reāls tests nevis veci dati” | DRYRAY pārejas perioda nav; testa servera kontu un licenču dati dzēsti (migrācija 0005). Publiskā vide nemainīta; standarts nav labots |
+| L49 | „Pievienoju galīgo CADET.LV Accounts & Licensing Standard V1.1 dokumentu. […] Saglabā to nemainītā veidā” | [V1.1](CADET-ACCOUNTS-LICENSING-STANDARD.md) aizstāj V1.0; testa un publiskās vides beta piekļuve neatkarīga, aktivizācijas kodi abos produktos |
+| L50 | „tā daram […] varbūt to ieraksta pašā pārlūkā ka bija izmantots izmēģinājums” | Vēsture piesaistīta kontam; Drive kopija un eksports tikai savā kontā; bez licences vēsturi neglabā; izmēģinājumus skaita arī ierīcei |
+| L51 | „1.2 paņem lai vienoti” | [Standarts V1.2](CADET-ACCOUNTS-LICENSING-STANDARD.md) saglabāts nemainītā veidā un aizstāj V1.1 (L49); abiem produktiem viena redakcija. DRYRAY uzvedību nemaina | 02.01.2027. |
+| L52 | „Pabeigt ADMIN nodalīšanu atsevišķā Worker `dryray-admin-test` ar neatkarīgu adresi […] Nodrošināt servera pusē Cloudflare Access identitātes un administratora tiesību pārbaudi […] Darbus veikt tikai testa vidē”; „Izmanto esošo politiku CADET ADMIN MFA” | 0.91.0: ADMIN savā adresē, Access un īpašnieka pārbaude serverī; vecais ceļš aizveras pēc pirmās ieejas | 02.01.2027. |
+| L53 | „DRYRAY saskarnei jābūt profesionālai, konsekventai un intuitīvi saprotamai bez liekiem paskaidrojumiem, ievērojot īpašnieka apstiprinātos maketus un V1.2 standartu.” BOOT, sākuma ekrāns un „Mans konts” ar sānu navigāciju pēc maketiem; tie aizstāj agrāko konta lapu (02.01.2027.) | Īpašnieka 0.90.0 aprobācijā konstatētie defekti; [maketi](dizaina-atsauces/README.md) | 10. posms |
+| L54 | „Tajā vietā nevajag žetonus. Žetoni ir tikai, lai lietotājs saprastu savu licenci, tas nav visur jābāž. Testa vide uzliec atpakaļ augšā, tas ir neatkarīgs” (02.01.2027.). Aizstāj 0.90.0 vides žetonu pie logotipa (A variantu) | Vides zīme ir tikai testa videi, augšā centrā; publiskajā vidē tās nav |
+| L57 | Jaunais DRYRAY ADMIN makets apstiprināts būvēšanai („Apstiprinu, būvē”, 02.01.2027.). Testa vidē tikai ar atsevišķu īpašnieka „jā” | Septiņas sadaļas; vides zīme augšā saskaņā ar L54, nevis žetons pie logotipa |
+| L58 | „Kādā sakarā var piekļūt kaut kam bez login?” un „Likt iekšā ar ADMIN” (02.01.2027.): bez pieslēgšanās viss slēgts; testa vidē kopā ar ADMIN | Atvērts tikai: pieslēgšanās, pievienošanās nodarbībai, licences iegūšana, privātums un noteikumi (B-26) |
 
 ## Neatrisinātie jautājumi
 
@@ -116,3 +207,6 @@ Jānis nolēma: Codex veic pilnu saskarnes un dizaina auditu un sakārtošanu be
 - Mērķa numurs ir unikāls visā treniņā, nevis katrai kamerai atsevišķi.
 - QR lasītājs ir jsQR (iekļauts programmā), jo iPhone pārlūkā nav iebūvēta lasītāja. Pieņem tikai šīs pašas adreses DRYRAY kodus.
 - Mēlītes uzdevumam vajag divus labus šāvienus pēc kārtas, atlaižot tikai līdz 2. fāzes sākumam.
+| 2026-12-25 | Uz drukas lapām logo ir pelēktoņos, bez sarkanā | Imitētā pārbaudē sarkanais logo tika uztverts kā lāzera punkts un bloķēja šāvienus | Izstrāde |
+| 2026-12-25 | Mērķu komplekts izmanto tos pašus četrus kodu komplektus visiem mērķu veidiem; vadības lapai savs (170–200) | Atpazīšana nemainās | Izstrāde |
+| 2026-12-25 | Mantis paraugs ir tikai ideja: zīmējumi, nosaukumi un zīmols ir DRYRAY pašu; PDF repozitorijā neliek | Cita uzņēmuma materiāls | Izstrāde |

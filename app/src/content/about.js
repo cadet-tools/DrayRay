@@ -17,7 +17,8 @@ export default {
     ['table', [['Ārējais resurss', 'Licence', 'Kur lieto'],
       ['OpenCV.js (OpenCV)', 'Apache-2.0', 'Mērķa stūru kodu atpazīšana'],
       ['Inter (The Inter Project Authors)', 'SIL OFL 1.1', 'Teksta fonts'],
-      ['Oswald (The Oswald Project Authors)', 'SIL OFL 1.1', 'Virsrakstu fonts']]]
+      ['Oswald (The Oswald Project Authors)', 'SIL OFL 1.1', 'Virsrakstu fonts'],
+      ['Piper balss en_US-joe (Open Home Foundation)', 'CC0', 'Ieraksts „Enemy down”']]]
   ],
   en: [
     ['p', 'DRYRAY (DR) is a laser shooting training system in the browser. Shoot a training laser at a target: the camera finds the hit, the app counts the points and shows the result.'],
@@ -34,6 +35,7 @@ export default {
     ['table', [['Third-party asset', 'Licence', 'Used for'],
       ['OpenCV.js (OpenCV)', 'Apache-2.0', 'Recognising the target corner codes'],
       ['Inter (The Inter Project Authors)', 'SIL OFL 1.1', 'Text font'],
-      ['Oswald (The Oswald Project Authors)', 'SIL OFL 1.1', 'Heading font']]]
+      ['Oswald (The Oswald Project Authors)', 'SIL OFL 1.1', 'Heading font'],
+      ['Piper voice en_US-joe (Open Home Foundation)', 'CC0', 'The “Enemy down” recording']]]
   ]
 };

@@ -1,3 +1,5 @@
+import { sheetNeed } from './targets/fits.js';
+import { wrongInView } from './flow/viewAlert.js';
 import { TARGET_CONFIG, CAMERA_PROFILES } from './config.js';
 import { el } from './dom.js';
 import { confirmAction, setStatus, toast } from './ui.js';
@@ -9,6 +11,9 @@ import { audio } from './audio.js';
 import { runAutoCalibration } from './autoCalib.js';
 import { applyHomography } from './homography.js';
 import { assignCameraSlots, assignTargets, usedCameraCount } from './assign.js';
+import { ControlWatch } from './control/controlSheet.js';
+import { BASE_TARGETS } from './targets/codes.js';
+import { cameraType, setCameraType, typedSettings } from './cameraTypes.js';
 
 const CLAIM_MS = 1500; // cik ilgi gaida savu mērķi, pirms paņem citu brīvu
 
@@ -27,6 +32,10 @@ export class Session {
       refractory: TARGET_CONFIG.refractoryMs,
       brightMask: false,
       maskThreshold: TARGET_CONFIG.brightMaskThreshold,
+      turning: false, // sērijas laikā kameru drīkst pagriezt uz citu mērķi (targets/retarget.js)
+      controlHits: 2, // cik trāpījumu vajag vadības lapas pogai (1 vai 2)
+      captureAround: false, // ieskaitīt arī trāpījumus ap mērķi un rādīt visu kameras attēlu
+      masks: true, // ievērot izslēgtos laukumus, kur trāpījumus neskaita
       showGuides: true, // ArUco kodu cipari un dzeltenā robeža ap marķieriem
       detectionMode: setup.detectionMode,
       shotCount: setup.shotCount,
@@ -64,6 +73,7 @@ export class Session {
     this.shooters = [];
     this.frameCount = 0;
     this.stopAnnounced = false;
+    this.control = setup.onControl ? new ControlWatch((camera) => typedSettings(this.settings, () => camera.profile), { hits: () => this.settings.controlHits, onAction: setup.onControl, onFirst: setup.onControlFirst, onFound: () => toast('control.found', 'ok') }) : null;
     this.groupCountdownToken = 0;
     this._running = false;
     this._closed = false;
@@ -85,6 +95,22 @@ export class Session {
     // Logos agrāk izvēlētās kameras, ja tās joprojām ir pievienotas.
     const known = new Set((await listVideoInputs()).map((d) => d.deviceId));
     for (const [i, id] of (this.setup.windowCameras || []).entries()) if (id && known.has(id) && this.shooters[i]) await this.setShooterCamera(this.shooters[i], id);
+    this.shooters.forEach((s, i) => {
+      s.aroundOwn = this.setup.windowAround?.[i] ?? null;
+      s.viewOwn = this.setup.windowView?.[i] ?? null;
+      s.zoneLimit = this.setup.windowZones?.[i] ?? null;
+      s.release = this.setup.windowRelease?.[i] ?? null;
+      s.controlPos = this.setup.windowControl?.[i] ?? null;
+      s.masks = this.setup.windowMasks?.[i] ?? [];
+      s.perTarget = this.setup.windowPerTarget?.[i] === true;
+      if (this.setup.windowExtra?.[i]?.length) s.setExtras(this.setup.windowExtra[i]);
+      if (this.setup.solo) s.addMultiBox(el('soloMulti'));
+      s.masksOwn = this.setup.windowMasksOn?.[i] ?? null;
+      s.onZoom = () => this._sizeWindows();
+      if (this.setup.windowLaser?.[i]) s.setLaser(this.setup.windowLaser[i]);
+      if (this.setup.windowZoom?.[i]) s.setZoom(this.setup.windowZoom[i]);
+      s.refreshAround();
+    });
     this._running = true;
     requestAnimationFrame(() => this._loop());
     this._updateOcvStatus();
@@ -101,7 +127,7 @@ export class Session {
       let cam = byDevice.get(key);
       if (!cam) {
         cam = new CameraController(TARGET_CONFIG);
-        cam.profile = this.cameraProfile;          // 'webcam' | 'ir'
+        cam.profile = cameraType(devId, this.cameraProfile); // 'webcam' | 'ir'
         cam.irChannel = this.settings.irChannel;   // auto|green|min|max
         cam.onChange = () => this._onCameraChange();
         byDevice.set(key, cam);
@@ -124,40 +150,92 @@ export class Session {
     const old = shooter.camera;
     if (this._closed || shooter.isActive || !deviceId) return false;
     if (old.deviceId === deviceId && old.running) return true;
+    // Kamera, kas jau skatījās uz papildu mērķi, kļūst par loga kameru: mērķis paliek tajā pašā attēlā.
     if (shooter.isArmed) shooter.restart();
-    let cam = this.cameras.find((c) => c !== old && c.deviceId === deviceId);
-    if (!cam) {
-      cam = new CameraController(TARGET_CONFIG);
-      cam.profile = this.cameraProfile;
-      cam.irChannel = this.settings.irChannel;
-      cam.onChange = () => this._onCameraChange();
-      this.cameras.push(cam);
-      setStatus(el('appStatus'), 'status.reconnecting');
-      const ok = await cam.start(deviceId);
-      if (this._closed) { cam.stop(); return false; }
-      if (ok) {
-        await this._lockIrExposure(cam);
-        this.setCameraExposure(this.settings.cameraExposure);
-      }
-    }
+    const cam = this.cameras.find((c) => c !== old && c.deviceId === deviceId) || await this._openCamera(deviceId);
+    if (!cam) return false;
+    shooter.posts.filter((x) => x.camera === cam).forEach((x) => { x.camera = null; });
+    // Robežas ir iezīmētas vecās kameras attēlā.
+    if (shooter.camera !== cam && shooter.zoneLimit) shooter._setZoneLimit(null);
+    if (shooter.camera !== cam && shooter.masks?.length) shooter._setMasks([]);
     shooter.camera = cam;
     shooter._recalibrate();
     shooter._updateSub();
     if (!this.shooters.some((s) => s.camera === old)) {
-      old.stop();
-      this.cameras.splice(this.cameras.indexOf(old), 1);
       this.cameraBySlot = this.cameraBySlot.map((c) => (c === old ? cam : c));
     }
+    this._dropCamera(old);
     this._onCameraChange();
     return cam.running;
+  }
+
+  // Jauna kamera sesijā; null, ja sesija pa to laiku aizvērta.
+  async _openCamera(deviceId) {
+    const cam = new CameraController(TARGET_CONFIG);
+    cam.profile = cameraType(deviceId, this.cameraProfile);
+    cam.irChannel = this.settings.irChannel;
+    cam.onChange = () => this._onCameraChange();
+    this.cameras.push(cam);
+    setStatus(el('appStatus'), 'status.reconnecting');
+    const ok = await cam.start(deviceId);
+    if (this._closed) { cam.stop(); return null; }
+    if (ok) {
+      await this._lockIrExposure(cam);
+      this.setCameraExposure(this.settings.cameraExposure);
+    }
+    return cam;
+  }
+
+  // Izslēdz kameru, ko vairs neviens nelieto.
+  _dropCamera(cam) {
+    if (this.shooters.some((s) => s.cameras.includes(cam)) || !this.cameras.includes(cam)) return;
+    cam.stop();
+    this.cameras.splice(this.cameras.indexOf(cam), 1);
+  }
+
+  // Vēl viena kamera dalībniekam ar savu mērķi. Atgriež false, ja neizdevās; kameru, kas neieslēdzas, nepievieno.
+  async addPost(shooter, index, deviceId) {
+    if (this._closed || shooter.isActive || !deviceId) return false;
+    // Šī dalībnieka kamerai pievieno vēl vienu mērķi: kameru otrreiz neatver.
+    const own = shooter.posts.find((x) => x.camera.requestedDeviceId === deviceId || x.camera.deviceId === deviceId)?.camera;
+    if (own) {
+      if (!shooter.setPost(index, own)) return false;
+      shooter.render();
+      this.refreshStatus();
+      return true;
+    }
+    if (this.cameras.some((c) => c.requestedDeviceId === deviceId || c.deviceId === deviceId)) return false;
+    const cam = await this._openCamera(deviceId);
+    if (!cam) return false;
+    const ok = cam.running && shooter.setPost(index, cam);
+    if (ok) shooter.render(); else this._dropCamera(cam);
+    this.refreshStatus();
+    return ok;
+  }
+
+  removePost(shooter, index) {
+    const post = shooter.posts.find((x) => x.index === index);
+    if (!post || !shooter.setPost(index, null)) return false;
+    this._dropCamera(post.camera);
+    this.refreshStatus();
+    return true;
+  }
+
+  // Cits mērķis tai pašai papildu kamerai.
+  retargetPost(shooter, from, to) {
+    const post = shooter.posts.find((x) => x.index === from);
+    if (!post || !shooter.setPost(to, post.camera)) return false;
+    shooter.setPost(from, null);
+    return true;
   }
 
   // IR režīmā cieti fiksē ekspozīciju zemā līmenī, lai fons nelec (auto-AGC
   // izraisītu viltus šāvienus). Fiksācija jau notiek start() iekšienē, bet šeit
   // to pielietojam ar profila ekspozīcijas līmeni.
   async _lockIrExposure(cam) {
-    if (this.cameraProfile !== 'ir' || !this.settings.forceExposureLock) return;
-    await cam.lockCameraControls(this.settings.exposureLevel);
+    const settings = typedSettings(this.settings, () => cam.profile);
+    if (cam.profile !== 'ir' || !settings.forceExposureLock) return;
+    await cam.lockCameraControls(settings.exposureLevel);
   }
 
   _onCameraChange() {
@@ -195,8 +273,10 @@ export class Session {
   // Cita kamera tajā pašā vietā. Notiekošā sērijā nemaina; mērķi jānosaka no jauna.
   async switchCamera(cam, deviceId) {
     if (this._closed || this.isBusy || cam.retrying) return false;
-    const mine = this.shooters.filter((s) => s.camera === cam);
+    const mine = this.shooters.filter((s) => s.cameras.includes(cam));
     mine.forEach((s) => { if (s.isArmed) s.restart(); });
+    // Divas kontroles vienai ierīcei nedrīkst: papildu kamera ar šo ierīci atbrīvojas.
+    this.shooters.forEach((s) => s.posts.filter((x) => x.camera !== cam && x.camera.deviceId === deviceId).forEach((x) => this.removePost(s, x.index)));
     cam.retrying = true;
     setStatus(el('appStatus'), 'status.reconnecting');
     try {
@@ -226,16 +306,21 @@ export class Session {
     const count = (key) => list.filter((s) => s[key]).length;
     const bad = this.cameras.find((c) => c.error);
     if (bad) return [bad.retrying ? 'status.reconnecting' : bad.error, bad.retrying ? '' : 'bad'];
+    if (this.cameras.some((c) => c.frozen)) return ['cam.frozen', 'bad'];
     if (this.cameras.some((c) => c.dark)) return ['cam.black', 'bad'];
-    const problem = list.find((s) => s.targetProblem);
-    if (problem) return [problem.targetProblem === 'moved' ? 'status.targetMoved' : 'status.targetLost', 'bad'];
+    if (this.cameras.some((c) => c.covered)) return ['cam.covered', 'bad'];
+    if (list.some(wrongInView)) return ['sheet.need', 'bad'];
+    const problem = list.find((s) => s.anyProblem);
+    if (problem) return [problem.anyProblem === 'moved' ? 'status.targetMoved' : 'status.targetLost', 'bad'];
+    const wrong = list.find((s) => s.wrongSheet && !s.isActive);
+    if (wrong) return [sheetNeed(wrong.wrongSheet), 'bad'];
     if (count('isPaused')) return ['status.paused', 'warn'];
     const done = count('isDone');
     if (count('isLive')) return done ? ['status.liveDone', 'live', { n: done, of }] : ['status.live', 'live'];
     if (count('isActive')) return ['status.countdown', 'live'];
     if (count('isArmed')) return ['status.test', ''];
     if (done) return ['status.done', 'ok'];
-    if (this.cameraProfile === 'ir' && this.cameras.some((c) => !c.manualLocked)) return ['status.irExposure', 'warn'];
+    if (this.cameras.some((c) => c.profile === 'ir' && !c.manualLocked)) return ['status.irExposure', 'warn'];
     const ready = count('isReady');
     // Kamēr atpazīšana nav ielādēta, „mērķis nav atrasts” būtu maldinošs.
     const cv = opencvState();
@@ -272,23 +357,46 @@ export class Session {
     el('pauseAllBtn').disabled = !live && !paused;
     el('stopAllBtn').disabled = !this.isBusy;
     el('restartAllBtn').disabled = !this.shooters.length;
-    el('startAllBtn').disabled = this.shooters.every((s) => (s.isActive && !s.halted) || (!s.isActive && !!s.blockedBy()));
+    el('startAllBtn').disabled = this.shooters.every((s) => (s.isActive && !s.halted) || (!s.isActive && (!!s.blockedBy() || !!s.wrongSheet)));
+  }
+
+  // „Loga lielums”: rindai un kolonnai, kurā logs atrodas, dod lielāku daļu no režģa.
+  _sizeWindows() {
+    const grid = el('shooterGrid');
+    const sizes = this.shooters.map((s) => (s.zoom.keep ? 1 : s.zoom.size));
+    const key = sizes.join();
+    if (key === this._sizes) return;
+    this._sizes = key;
+    grid.style.gridTemplateColumns = grid.style.gridTemplateRows = grid.style.gridAutoRows = '';
+    if (sizes.every((v) => v === 1)) return;
+    const style = getComputedStyle(grid);
+    const cols = style.gridTemplateColumns.split(' ').length;
+    const rows = Math.ceil(sizes.length / cols);
+    const weight = (test) => Math.max(1, ...sizes.filter((_, i) => test(i)));
+    if (cols > 1) grid.style.gridTemplateColumns = Array.from({ length: cols }, (_, c) => `minmax(0,${weight((i) => i % cols === c)}fr)`).join(' ');
+    if (rows > 1) {
+      // Vienā kolonnā ar ritināšanu logs kļūst augstāks, nevis atņem vietu citiem.
+      const base = parseFloat(style.gridTemplateRows) || 320;
+      grid.style.gridTemplateRows = Array.from({ length: rows }, (_, r) => `${Math.round(base * weight((i) => Math.floor(i / cols) === r))}px`).join(' ');
+    }
   }
 
   _createShooters() {
     const grid = el('shooterGrid');
     grid.innerHTML = '';
+    grid.style.gridTemplateColumns = grid.style.gridTemplateRows = '';
+    this._sizes = '';
     grid.dataset.count = String(this.setup.shooterCount);
     el('app').dataset.count = String(this.setup.shooterCount);
 
     const slots = assignCameraSlots(this.setup.shooterCount, this.setup.cameraCount);
     const cams = slots.map((slot) => this.cameraBySlot[slot]);
-    const targets = assignTargets(this.setup.shooterCount, TARGET_CONFIG.targets.length, this.setup.windowTargets);
+    const targets = assignTargets(this.setup.shooterCount, BASE_TARGETS.length, this.setup.windowTargets);
 
     for (let i = 0; i < this.setup.shooterCount; i++) {
       const camera = cams[i];
       // Katram šāvējam savs mērķis visā treniņā, arī ar vairākām kamerām. Vadītājs var mainīt uz brīvu.
-      const target = TARGET_CONFIG.targets[targets[i]];
+      const target = BASE_TARGETS[targets[i]];
 
       const shooter = new Shooter({
         index: i + 1,
@@ -298,14 +406,23 @@ export class Session {
         settings: this.settings, // koplietots objekts globālajai sinhronizācijai
         audio,
         onFinish: (sh) => this._onShooterFinish(sh),
+        // Viena loga pogu izsauc balsī tikai, ja šauj viens: pārējiem dalībniekiem tā nav komanda.
+        onCommand: (command) => { if (this.shooters.length === 1) audio.say(command); },
         onCorrect: (sh, before) => this.setup.onCorrect?.(sh, before),
         onState: () => this.refreshStatus(),
-        onRetryCamera: (cam) => this.retryCamera(cam)
+        onRetryCamera: (cam) => this.retryCamera(cam),
+        neighbours: () => this.shooters
       });
       if (this.setup.blockedBy) shooter.blockedBy = () => this.setup.blockedBy(shooter);
       shooter.onWindowChoice = (key, value) => { this.setup.onWindow?.(i, key, value); this._markTargets(); };
-      shooter.targetOwner = (index) => this.shooters.find((s) => s !== shooter && s.targetIndex === index) || null;
+      shooter.targetOwner = (index) => this.shooters.find((s) => s !== shooter && s.holds(index)) || null;
+      for (const type of ['pointerdown', 'focus']) shooter.targetSelect.addEventListener(type, () => this._markTargets());
       shooter.sharesArea = () => this._sharesArea(shooter);
+      // Ja lapa vada visus (viens dalībnieks vai vingrinājums), der jebkura vadības lapa, ne tikai šī dalībnieka.
+      shooter.controlAreas = (camera, participant) => this.control?.areas(camera, participant) || [];
+      shooter.controlSheets = (camera) => this.control?.sheets(camera, this.setup.controlShared?.() ? 0 : i + 1) || [];
+      shooter.controlTarget = (sheet) => this.setup.controlTarget?.(sheet) || 'all';
+      shooter.controlState = (sheet) => this.setup.controlState?.(sheet) || 'start';
       const mode = this.setup.windowModes?.[i];
       if (mode && mode !== shooter.mode) shooter.toggleMode();
       shooter.cameraChoice = {
@@ -315,7 +432,9 @@ export class Session {
           if (ok) this.setup.onCameraPick?.(i, deviceId);
           return ok;
         },
-        addPhone: this.setup.openPhone
+        addPhone: this.setup.openPhone,
+        type: this.cameraProfile,
+        setType: (deviceId, type) => this.changeCameraType(deviceId, type)
       };
       this.shooters.push(shooter);
       grid.appendChild(shooter.root);
@@ -323,13 +442,17 @@ export class Session {
     this._markTargets();
   }
 
-  // Aizņemtu mērķi citā logā izvēlēties nevar.
+  // Mērķis nav rezervēts: to var pārlikt uz citu logu (logi samainās). Ciet tikai, kamēr tā logā notiek
+  // sērija vai tas tur ir papildu mērķis. Pie atrasta mērķa redzams, kurā logā tas ir.
   _markTargets() {
     for (const s of this.shooters) {
       [...s.targetSelect.options].forEach((o) => {
-        const taken = !!s.targetOwner(Number(o.value));
-        o.disabled = taken;
-        put(o, taken ? 'target.taken' : 'target.n', { n: Number(o.value) + 1 });
+        const index = Number(o.value), owner = s.targetOwner(index);
+        const other = owner && owner.targetIndex === index ? owner : null;
+        o.disabled = !!owner && (!other || other.isActive);
+        if (o.disabled) put(o, 'target.taken', { n: index + 1 });
+        else if (other?.H) put(o, 'target.inWindow', { n: index + 1, w: other.index });
+        else put(o, 'target.n', { n: index + 1 });
       });
       s.targetSelect.value = String(s.targetIndex);
     }
@@ -351,17 +474,20 @@ export class Session {
   // logs to paņem. Ja redzamais pieder logam, kura kamera to neredz, abi mērķus samaina. Jau noteiktu
   // (kalibrētu) mērķi neaiztiek.
   _claimTargets(now = performance.now()) {
-    const ids = (i) => Object.values(TARGET_CONFIG.targets[i].ids);
-    const sees = (s, i, need) => s.camera.ready && ids(i).filter((id) => s.camera.markers.some((m) => m.id === id)).length >= need;
-    const free = (s) => s.mode === 'auto' && !s.H && !s.isActive && s.camera.ready;
+    // Kameras redzamie kodi vienreiz kadrā: mērķu ir daudz, un šo izsauc katrā kadrā.
+    const codes = new Map();
+    const seen = (c) => { if (!codes.has(c)) codes.set(c, new Set(c.markers.map((m) => m.id))); return codes.get(c); };
+    const sees = (s, i, need) => s.camera.ready && Object.values(BASE_TARGETS[i].ids).filter((id) => seen(s.camera).has(id)).length >= need;
+    const unfound = (s) => s.mode === 'auto' && !s.H && !s.isActive;
+    const free = (s) => unfound(s) && s.camera.ready;
     for (const s of this.shooters) {
       if (!free(s) || sees(s, s.targetIndex, 2)) { s.searchSince = null; continue; }
       s.searchSince ??= now;
       if (now - s.searchSince < CLAIM_MS) continue;
-      const next = TARGET_CONFIG.targets.findIndex((_, i) => {
+      const next = BASE_TARGETS.findIndex((_, i) => {
         if (i === s.targetIndex || !sees(s, i, 4)) return false;
         const owner = s.targetOwner(i);
-        return !owner || (free(owner) && !sees(owner, i, 2));
+        return !s.extras.some((x) => x.index === i) && (!owner || (owner.targetIndex === i && unfound(owner) && !sees(owner, i, 2)));
       });
       if (next < 0) continue;
       const owner = s.targetOwner(next);
@@ -377,7 +503,10 @@ export class Session {
     const anyActive = this.shooters.some((s) => s.isActive);
     if (!anyActive && !this.stopAnnounced) {
       this.stopAnnounced = true;
-      setTimeout(() => audio.stopAll(), 600);
+      setTimeout(() => {
+        audio.stopAll();
+        setTimeout(() => { if (!this._closed && !this.shooters.some((s) => s.isActive)) audio.say('done'); }, 1100); // pēc signāla
+      }, 600);
     }
   }
 
@@ -400,27 +529,59 @@ export class Session {
   setRefractory(v) { this.settings.refractory = v; }
   setMaskThreshold(v) { this.settings.maskThreshold = v; }
   setBrightMask(on) { this.settings.brightMask = on; }
+  setCaptureAround(on) {
+    this.settings.captureAround = on;
+    // Kopējais slēdzis attiecas uz visiem: dalībnieku atsevišķās izvēles atceļ.
+    this.shooters.forEach((s) => { s.aroundOwn = null; s.onWindowChoice?.('around', null); s._resetView(); s.refreshAround(); });
+  }
+  setControlHits(n) { this.settings.controlHits = n; }
+  setTurning(on) { this.settings.turning = on; }
+  setMasks(on) {
+    this.settings.masks = on;
+    this.shooters.forEach((s) => { s.masksOwn = null; s.onWindowChoice?.('masksOn', null); });
+    this.shooters.forEach((s) => s.refreshMasks());
+  }
   setShowGuides(on) { this.settings.showGuides = on; this.shooters.forEach((s) => s.render()); }
 
+  // Slīdnis regulē sagatavošanā izvēlētā veida kameras; otra veida kamerai paliek tās noklusējums.
   setCameraExposure(percent) {
     this.settings.cameraExposure = percent;
-    if (this.cameraProfile === 'ir') {
+    this.cameras.forEach((c) => this._expose(c));
+    this.shooters.forEach((s) => s.render());
+  }
+
+  _expose(c) {
+    const percent = typedSettings(this.settings, () => c.profile).cameraExposure;
+    if ((c.profile || this.cameraProfile) === 'ir') {
       // IR režīmā slīdnis vada ĪSTO sensora ekspozīciju ZEMĀ diapazonā, lai gaišais
       // (IR-bagātais) fons nepiesātinās un lāzeram paliek "vieta" virs fona. Mazāks % =
       // tumšāks = vairāk vietas detektēšanai. Papildus neliela programmatūras paretināšana.
       const frac = Math.max(0, Math.min(1, (percent - 50) / 130)) * 0.30; // 50%→0, 180%→0.30
-      this.cameras.forEach((c) => {
-        if (c.supportsRealExposure) c.setRealExposureFraction(frac);
-        c.setExposureGain(Math.min(1, percent / 100));
-      });
+      if (c.supportsRealExposure) c.setRealExposureFraction(frac);
+      c.setExposureGain(Math.min(1, percent / 100));
     } else {
-      const gain = Math.max(0.5, Math.min(1.8, percent / 100));
-      this.cameras.forEach((c) => {
-        c.setExposureGain(gain);
-        c.setExposureScale?.(percent / 100);
-      });
+      c.setExposureGain(Math.max(0.5, Math.min(1.8, percent / 100)));
+      c.setExposureScale?.(percent / 100);
     }
-    this.shooters.forEach((s) => s.render());
+  }
+
+  // Kameras veida maiņa: kameru ieslēdz no jauna ar tā veida fiksāciju un mērķi nosaka vēlreiz.
+  async changeCameraType(deviceId, type) {
+    setCameraType(deviceId, type);
+    if (type === 'ir') toast('safety.ir', 'warn');
+    for (const cam of this.cameras) {
+      if (this._closed || (cam.requestedDeviceId !== deviceId && cam.deviceId !== deviceId)) continue;
+      const next = cameraType(deviceId, this.cameraProfile);
+      if (cam.profile === next || this.shooters.some((s) => s.isActive && s.cameras.includes(cam))) continue;
+      cam.profile = next;
+      cam._stopStream();
+      cam.running = false;
+      await cam.start(deviceId);
+      if (this._closed) return;
+      await this._lockIrExposure(cam);
+      this._expose(cam);
+    }
+    this._onCameraChange();
   }
 
   setGlareAreaLimit(percent) {
@@ -440,7 +601,7 @@ export class Session {
   }
 
   // Fiksētu ekspozīciju bez maināma ekspozīcijas laika slīdnis mainīt nevar.
-  get exposureFixed() { return this.cameraProfile !== 'ir' && this.cameras.some((c) => c.manualLocked && !c.supportsRealExposure); }
+  get exposureFixed() { return this.cameras.some((c) => c.profile !== 'ir' && c.manualLocked && !c.supportsRealExposure); }
 
   async autoCalibrateCamera(onStatus) {
     const mark = (on) => this.shooters.forEach((s) => { s.autoCalibrating = on; s.render(); });
@@ -497,8 +658,8 @@ export class Session {
   // Aptur visus, kas šauj; ja visi jau pauzē, turpina.
   togglePauseAll() {
     const live = this.shooters.filter((s) => s.isLive);
-    if (live.length) live.forEach((s) => s.pause());
-    else this.shooters.filter((s) => s.isPaused).forEach((s) => s.resume());
+    if (live.length) { live.forEach((s) => s.pause()); audio.say('pause'); }
+    else { this.shooters.filter((s) => s.isPaused).forEach((s) => s.resume()); if (this.shooters.some((s) => s.isLive)) audio.say('fire'); }
   }
 
   // Neredzamā cilnē pārlūks aptur kadru apstrādi, un šāvieni pazustu nemanot.
@@ -520,6 +681,7 @@ export class Session {
     // Pirmais spiediens aptur visus, otrs pabeidz jau apturētos.
     const running = this.shooters.filter((s) => s.isCountdown || (s.isActive && !s.halted));
     (running.length ? running : this.shooters.filter((s) => s.halted)).forEach((s) => s.stopEarly());
+    if (running.length) audio.say('stop');
     if (running.some((s) => s.halted)) toast('toast.stopped', 'warn');
   }
 
@@ -575,7 +737,8 @@ export class Session {
       if (cam.checkDark() && cam.dark && !this.isBusy) {
         cam.releaseExposure().then((done) => { if (done && !this._closed) this.setCameraExposure(this.settings.cameraExposure); });
       }
-      const needsAruco = this.shooters.some((s) => s.camera === cam && s.mode === 'auto');
+      cam.checkView();
+      const needsAruco = this.shooters.some((s) => s.mode === 'auto' && s.cameras.includes(cam));
       if (needsAruco) {
         const motion = cam.motionLevel || 0;
         const interval = motion >= 0.02
@@ -589,9 +752,10 @@ export class Session {
 
     this._claimTargets();
     for (const s of this.shooters) s.update();
+    if (this.control) for (const cam of this.cameras) this.control.update(cam);
 
     // Mērķis atrasts vai pazudis: statusu atjauno tikai tad, ja kāds stāvoklis mainījies.
-    const states = this.shooters.map((s) => s.state + s.mode + s.camera.dark + s.targetProblem).join() + opencvState();
+    const states = this.shooters.map((s) => s.state + s.mode + s.camera.dark + s.camera.covered + s.camera.frozen + s.anyProblem + s.targetsFound).join() + opencvState();
     if (states !== this._shownStates) { this._shownStates = states; this.refreshStatus(); }
   }
 }

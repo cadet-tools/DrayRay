@@ -63,7 +63,7 @@ jobs:
     needs: apjoms
     if: needs.apjoms.outputs.atra != 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
     defaults:
       run:
         working-directory: tests/audits

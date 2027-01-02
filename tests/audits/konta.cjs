@@ -24,7 +24,7 @@ async function modules() {
   ok('secība nemaina rezultātu, atkārtota apvienošana neko nemaina', JSON.stringify(M.merge(b, a)) === JSON.stringify(m) && JSON.stringify(M.merge(m, m)) === JSON.stringify(m));
   const del = M.merge(m, doc({ deleted: [{ id: 'b', time: 7 }] }));
   ok('dzēstā sērija neatgriežas', M.merge(del, a).results.map((r) => r.eventId).join() === 'a,c', M.merge(del, a).results);
-  ok('grupas un neatzīmētus ierakstus nesinhronizē', [rec('g', 1, { group: true }), rec('o', 1, { group: undefined }), rec('s', 1)].filter(M.syncable).map((r) => r.eventId).join() === 's');
+  ok('sinhronizē individuālos un nodarbību ierakstus, neatzīmētus ne', [rec('g', 1, { group: true }), rec('o', 1, { group: undefined }), rec('s', 1)].filter(M.syncable).map((r) => r.eventId).join() === 'g,s');
   ok('bojātu vai svešu dokumentu neņem vērā', M.merge({ format: 'cits', results: [rec('z', 1)] }, null).results.length === 0 && M.merge(a, 'x').results.length === 2);
 
   const E = await load('access/entitlements.js');
@@ -33,9 +33,9 @@ async function modules() {
   ok('ar maksu: bez pieslēgšanās nesāk', E.access({}, on).reason === 'signIn');
   let trials = [];
   for (const id of ['1', '2', '2', '3']) trials = E.useTrial(trials, id);
-  ok('viens eventId neskaitās divreiz', trials.length === 3);
+  ok('viens eventId neskaitās divreiz', trials.length === 3 && E.FREE_TRIALS === 2);
   const used = E.access({ user: { sub: '1' }, trials }, on);
-  ok('pēc trim izmēģinājumiem nesāk, bet rezultātus redz', !used.canStart && used.canViewResults && used.reason === 'trialsUsed', used);
+  ok('pēc diviem izmēģinājumiem nesāk, bet rezultātus redz', !used.canStart && used.canViewResults && used.reason === 'trialsUsed', used);
   ok('derīga licence ļauj, beigusies neļauj', E.access({ user: {}, trials, license: { until: 2000 } }, on).canStart && !E.access({ user: {}, trials, license: { until: 500 } }, on).canStart);
 
   const G = await load('account/google.js');
@@ -59,7 +59,10 @@ async function browser() {
   const go = async (route) => { await p.evaluate((r) => { location.hash = `#/${r}`; }, route); await p.waitForSelector(`#info[data-route="${route}"]`, { state: 'visible' }); };
   await p.goto(`${base}#/pieteikties`);
   await p.waitForSelector('#signIn');
-  ok('bez klienta ID poga ir izslēgta, ar žetonu „Izstrādē”', await p.isDisabled('#signIn') && await p.isVisible('#infoBody .wip'));
+  ok('poga ir ieslēgta un pirms nospiešanas Google neielādē', await p.isEnabled('#signIn') && !outside.some((u) => u.includes('google')), outside);
+  await p.evaluate(async () => (await import('/src/account/auth.js')).setAuthProvider(null));
+  await p.waitForSelector('#signIn:disabled');
+  ok('bez klienta ID poga ir izslēgta, ar žetonu „Izstrādē”', await p.isVisible('#infoBody .wip'));
   ok('paroles lauku nav', !(await p.$('#infoBody input[type=password]')));
 
   await p.evaluate(async () => {
@@ -75,13 +78,15 @@ async function browser() {
   ok('pēc pieteikšanās redz Google vārdu un e-pastu', (await p.textContent('#infoBody dl')).includes('tests@example.com'));
   ok('augšējā joslā „Google konts”', (await p.textContent('#roleSub')) === 'Google konts');
   ok('marķieri un e-pastu neglabā', await p.evaluate(() => !/tests@example|1234567890/.test(JSON.stringify({ ...localStorage, ...sessionStorage }) + document.cookie)));
-  await p.click('#signOut');
-  await p.waitForSelector('#infoBody a[data-route=pieteikties]');
-  ok('iziet no konta', !(await p.$('#infoBody dl')));
-
+  // Profila lauks ir tikai pieteiktam: saglabā pirms izrakstīšanās.
+  await go('konts-dati');
   await p.fill('#profileName', '  Anna   B  '); await p.click('#profileForm button');
-  await p.reload(); await p.waitForSelector('#profileName');
   ok('profila segvārds saglabājas sakārtots', (await p.inputValue('#profileName')) === 'Anna B');
+  await go('konts');
+  await p.click('#signOut');
+  await p.waitForSelector('#info', { state: 'hidden' });
+  await go('konts');
+  ok('iziet no konta: ne datu, ne profila anketas', !(await p.$('#infoBody dl')) && !(await p.$('#profileForm')));
 
   const add = () => p.evaluate(async () => (await import('/src/results.js')).addResult({ exercise: 'p3', participant: 0, shots: [{ u: 0.5, v: 0.5, score: 10, time: 1 }] }));
   const count = () => p.evaluate(async () => (await import('/src/results.js')).listResults().length);

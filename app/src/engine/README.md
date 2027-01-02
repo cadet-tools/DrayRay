@@ -5,7 +5,8 @@ Kadrs → „trāpījums: kur un kad”. Viens `HitEngine` katram dalībniekam u
 | Fails | Kas tajā ir |
 |---|---|
 | `hitEngine.js` | Trāpījumu noteikšana, sliekšņi, fona atsauce |
-| `geometry.js` | Mērķa zona kamerā un kameras punkts mērķa koordinātēs |
+| `geometry.js` | Mērķa zona kamerā, kameras punkts mērķa koordinātēs, kadra dalīšana starp mērķiem |
+| `aroundEngine.js` | Trāpījumi ārpus mērķa zonas, kad ieslēgts „Tvert ap mērķi” |
 
 Pikseļu funkcijas paliek `../laser.js`, homogrāfija `../homography.js`.
 
@@ -18,7 +19,7 @@ Pikseļu funkcijas paliek `../laser.js`, homogrāfija `../homography.js`.
 | `geometry` | `{ H, Hinv, aspect }`: homogrāfija kamera → mērķis, tās inversā un mērķa augstums pret platumu |
 | `now` | Laiks milisekundēs (`performance.now()`) |
 
-Lietotie iestatījumi: `cameraProfile` (`webcam` vai `ir`), `threshold`, `refractory`, `colorMode`, `deltaMargin`, `glareAreaLimit`, `glareContrastMin`, `spotSizeMax`, `irMinPeak`, `irConfirmFrames`, `irConfirmRadius`, `irConfirmGapMs`.
+Lietotie iestatījumi: `cameraProfile` (`webcam` vai `ir`), `threshold`, `refractory`, `colorMode`, `deltaMargin`, `glareAreaLimit`, `glareContrastMin`, `spotSizeMax`, `irMinPeak`, `irConfirmFrames`, `irConfirmRadius`, `irConfirmGapMs`, `noiseCap` (tikai vadības lapai: iemācītā trokšņa griesti; dalībniekiem nav uzstādīts, uzvedība nemainās).
 
 ## Metodes
 
@@ -27,6 +28,7 @@ Lietotie iestatījumi: `cameraProfile` (`webcam` vai `ir`), `threshold`, `refrac
 | `process(frame, geometry, now, tracing)` | Šaušanas kadrs. Atdod notikumu vai `null`. `tracing`: vai jāseko punktam pēc trāpījuma |
 | `observe(frame, geometry)` | Kadrs ārpus šaušanas: mācās fonu un mēra gaismu. `frame` var būt `null` |
 | `captureBackground(frame, geometry, force)` | Atjauno fona atsauci; ar `force` ņem šo kadru par jaunu atsauci |
+| `changeAt(frame, geometry)` | Lielākās izmaiņas vieta kadrā (vadības lapas pogām); stāvokli nemaina |
 | `resetBackground(noise)` | Aizmirst fonu; lieto auto kalibrācija |
 
 Web kamerai ar sarkano lāzeru (`settings.redBoost`, noklusējumā ieslēgts) pēc spilgtuma starpības un pirms absolūtā detektora meklē arī sarkanuma pieaugumu (`R − (G+B)/2`): vismaz 28 virs fona, ne vairāk kā 9 šūnās no 1600 un bez aptumšošanās. Atcelšanai: `redBoost: false`.
@@ -39,7 +41,7 @@ Web kamerai ar sarkano lāzeru (`settings.redBoost`, noklusējumā ieslēgts) p�
 
 `{ type: 'hit' | 'trace', u, v }`. Laiks ir `now`, ko izsaucējs iedeva.
 
-- `u`, `v` ir mērķa koordinātēs: `u` no 0 līdz 1 pa platumu, `v` no 0 līdz `aspect` pa augstumu; centrs ir `0.5`, `aspect / 2`. Punkts drīkst būt līdz 0,08 ārpus robežas.
+- `u`, `v` ir mērķa koordinātēs: `u` no 0 līdz 1 pa platumu, `v` no 0 līdz `aspect` pa augstumu; centrs ir `0.5`, `aspect / 2`. Punkts drīkst būt līdz 0,08 ārpus robežas; ar `geometry.margin` (režīms „Tvert ap mērķi”) arī daudz tālāk.
 - `hit`: jauns šāviens. `trace`: tas pats punkts kustas.
 
 ## Diagnostika

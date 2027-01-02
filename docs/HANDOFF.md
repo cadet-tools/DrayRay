@@ -1,178 +1,109 @@
-# DRYRAY darba nodošana (2026-12-26)
+# DRYRAY darba nodošana
+
+**Jauns aģents vai izstrādātājs sāk šeit: [SAKT_SEIT.md](SAKT_SEIT.md).** Šis fails rāda tikai pašreizējo stāvokli.
 
 **Viss, kas notiek ar DRYRAY: [PROGRESS.md](https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-v2vjrk/progress/PROGRESS.md)** (teksta versija).
 
 **Kas šobrīd notiek ar DRYRAY** (plāns pa posmiem, progress, idejas, gaidāmie lēmumi), mašīnlasāmi: [progress/data.json](https://raw.githubusercontent.com/cadet-tools/DrayRay/claude/project-thread-v2vjrk/progress/data.json). Lasīšanas un atjaunošanas kārtība: [progress/README.md](https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-v2vjrk/progress/README.md). Cilvēkam to rāda testa vides lapa `#/izstrades-progress-un-plans`. Kamēr lapa nav `main`, abi faili ir zarā `claude/project-thread-v2vjrk`.
 
-**Stāvoklis 28.12.2026., ap 15:45** (šī sadaļa ir noteicošā; viss zem tās ir vēsture):
+Lapa ir projekta vadības centrs: paralēlie darbi, rinda uz testa vidi, aprobācija, kļūdu reģistrs, versiju vēsture, atjaunošanas punkti un gaidāmie lēmumi. Pirms darba pārņemšanas tur redzams, kurš aģents ko dara un kurā zarā; apstājoties (arī limita dēļ) pieraksta, no kuras vietas turpināt.
+
+**DRYRAY CONTROL 1.6.1** ([control/README.md](../control/README.md)): izvietots 31.12. plkst. 02:44, aprobācijas glabātuve `cadet-tools/dryray-aprobacija` pieslēgta. Jāņa atzīmes pirms darba nolasa no turienes (`aprobacija/<versija>.json`; `checks` un komentāri bez vērtējuma `notes`) un izvērtēto atzīmē ar `seen`.
+
+**0.94.0 (02.01.2027. naktī, L61):** sākumlapas info bloks, interaktīvais fons ar „šāvienu”, abonementu plānu lapa (cenas XX.XX EUR, apmaksas nav) un Google poga dizainā. Īpašnieks atļāvis testa vidi. Pārbaudīts tikai imitēti. Gaida: aprobācija; sava Google poga bez Google rāmja prasa pāradresācijas adresi Google konsolē. Īpašnieka ierobežojums: vingrinājumu, nodarbību, rezultātu, dalībnieka telefona un atskaņošanas ekrānus tagad būvē Outland konts.
+
+**Stāvoklis 02.01.2027. vakarā.** Testa vidē liek vienoto 0.92.0: Jāņa konta sākuma un „Mans konts” saskarne, Outland kvalitātes labojumi (B-15 līdz B-20) un datu nodalīšana pa kontiem (B-21 līdz B-23). Īpašnieks to atļāvis 02.01.: izvietot tikai pēc sekmīgas pilnas regresijas.
+
+**Divi Claude konti strādā paralēli** (īpašnieka lēmums 01.01.2027.): [kas ko dara, kas jau izdarīts, kopīgie faili un integrācija](nodosana/PARALELA_IZSTRADE.md).
 
 | Kas | Vērtība |
 |---|---|
-| `main` un publiskā vide | 0.49.3: 0.49.2 funkcijas ar īstu kameru (Jānis 28.12.) |
-| Testa vide | 0.52.0, zars `claude/project-thread-r9jpnf`, [PR 34](https://github.com/cadet-tools/DrayRay/pull/34), nav apvienots, gaida Jāņa aprobāciju |
-| Gatavs, testa vidē vēl nav | 0.55.0 (tuvināšana logā, sava lāzera krāsa, telefona kadru rādītājs); gaida Jāņa „jā” |
-| Codex audits | pabeigts; agrākā koda iesaldēšana Claude vairs nav spēkā; Codex dizainu saglabā |
-| Nākamie zari | `b66q7r-taktiskie`, tad `rw393s`, pa vienam pēc aprobācijas |
-| Pēc tam | darbs bez interneta (`mwjxn4-03f`); vairākas kameras vienai personai (vispirms plāns Jānim) |
-| Paralēli | Studio: mērķu sagatavošanas rīks (līdz 12 mērķiem, dažādi stūru kodi); progresa un plāna lapa (zars `claude/project-thread-v2vjrk`, `progress/`) |
-| Atjaunošanas punkti | `atjaunosana-v0.28.0`, `atjaunosana-v0.49.2` |
+| `main` un publiskā vide | 0.49.3 (programma `dc7840d`) |
+| Testa vide | **0.91.0**, zars `claude/project-thread-r9jpnf` programma `46ed6c0`, izvietota 02.01., [PR 34](https://github.com/cadet-tools/DrayRay/pull/34) (melnraksts); testa API `dryray-api-test` ar D1 `dryray-test` (migrācija `0006`); ADMIN `dryray-admin-test` |
+| Testa videi (atļauts) | 0.92.0 vienotā (`r9jpnf`, abu kontu darbs) |
+| CONTROL | 1.6.1, zars `claude/project-thread-v2vjrk` |
+| Aprobācija | [īsais saraksts pa grupām](nodosana/APROBACIJAS_PLANS.md#īsais-saraksts-atlikusī-10-aprobācija); atzīmes un jaunākie soļi (līdz AP-207) ir CONTROL. Agrāk „nedarbojas” un izlabots: AP-76 (pārbauda ar AP-134 līdz AP-136) |
+| Īpašnieka novērojumi 01.01. | balss komandas strādā „diezgan labi kopumā”, darbojas sarkanais lāzers un netveršanas zona; tie ir novērojumi, ne soļu apstiprinājumi ([STATUSS](nodosana/STATUSS.md)) |
+| 1.0 | [apjoms](nodosana/PLANS_1_0.md), mērķis: ap 2027. gada janvāra vidu, neizlaižot pārbaudes |
+| Gaida īpašnieku | [atklātie jautājumi](DRYRAY_NEATRISINATIE.md#jautājumi-īpašniekam-01012027) un aprobācija |
+| Atjaunošanas punkti | [SAKT_SEIT 8.](SAKT_SEIT.md#8-iepriekšējas-versijas-atjaunošana) |
 
-Visi zari un PR: [plāns](DRYRAY_PLANS.md#zari-un-pr). Noteikumi: [AGENTS.md](../AGENTS.md).
+## Pārbaužu stāvoklis
 
-## V0.46.3 aprobācija
+- 0.91.0 (`46ed6c0`) pilnais komplekts GitHub izturēts (imitācija).
+- 0.88.0 (`b4065ad`) pilnais komplekts GitHub izturēts; testa lapas un API dzīvā pārbaude izturēta (darbplūsmā; no pavediena pārlūkā ar frāzi nav apskatīta). Ar īstu Google kontu nav pārbaudīts.
+- 0.87.0 (`8aecb49`) pilnais komplekts GitHub izturēts; testa API un lapas pārbaude tiešsaistē izturēta. Ar īstu Google kontu licences un anketas nav pārbaudītas.
+- 0.86.0 (ar 0.85.0) (`a27090c`) pilnais komplekts GitHub un lokāli: 198 no 198 grupām, 3681 pārbaude (imitācija).
+- 0.83.0 (`0b0e2ba`) pilnais komplekts GitHub izturēts: 188 no 188 grupām, 3501 pārbaude (imitācija) ([darbs](https://github.com/cadet-tools/DrayRay/actions/runs/53209914035)).
+- Viss ir pārbaudīts ar imitāciju. Ar īstu aprīkojumu nav pārbaudīts: global shutter ar IR lāzeru, vairākas īstas kameras, projektors, jaunās drukātās lapas, vadības lapas ar divu trāpījumu pogu.
 
-[10 ekrānuzņēmumi](ekranuznemumi/audits/v0.46.3/). Chrome imitācijā pārbaudīti 390×844, 320×568, 844×390 un 1366×768 abās valodās. Attēlu laukums nemainās, oriģinālos riņķu diametri atšķiras.
+## Outland konts
 
-PR #33 tikai testa vidē. [M11 un M12 pārbaudes](DRYRAY_TEST_PLAN.md#v0463-aprobācija) jāatkārto iPhone. Iepriekšējā versija 74de2f6. Visi 14 funkcionālie uzdevumi paliek atvērti.
+**Kvalitātes pārbaude pirms 1.0 (W35, 02.01.):** zars `claude/project-thread-n9j6ui` ieliets 0.92.0 (L54). No `r9jpnf` 0.91.0.
 
-## V0.46.2 · Apmācība
+Salabots (CONTROL B-15 līdz B-20), pārbaudīts tikai ar imitāciju:
 
-[34 ekrānuzņēmumi](ekranuznemumi/audits/v0.46.2/) · [30 mācību attēli](../app/assets/course/) · [14 atvērtie funkcionālie uzdevumi](DRYRAY_NEATRISINATIE.md#v0460-aprobācija--14-claude-funkcionālie-uzdevumi)
+- B-15: grupa ar jau esošu nosaukumu citu grupu vairs neaizstāj bez jautājuma; vārdus sarakstā nedublē.
+- B-16: pārdēvējot anketas lauku, dalībnieku ierakstītais paliek; noņemta lauka dati redzami sarakstā, labojot un CSV.
+- B-17: vadītāja iesāktais teksts nepazūd, kad tikmēr piesakās cits.
+- B-18: „Dzēst vēsturi” dzēš tikai sarakstā redzamās sērijas. Agrāk vadītāja „Rezultātos” tā izdzēsa arī paša individuālos treniņus, un viena dalībnieka rezultātus atsevišķi izdzēst nevarēja.
+- B-19: pārlūka „Atpakaļ” aizver atvērtu logu (drošība, apstiprinājums, ceļvedis, QR). Treniņa ekrānā uzvedība nav mainīta.
+- B-20: četri teksti vairs nesaka, ka dati ir tikai šajā pārlūkā, ja ir sinhronizācija.
 
-PR #33, zars codex/dizaina-audits. V0.46.1 atjaunojama pie 75e996911c74d46914e69b96267463760f233d6f. Tikai testa vide. [Kopīgā aprobācija LV un EN](DRYRAY_TEST_PLAN.md#v0462-aprobācija) aptver M01–M10 un iepriekšējos 15 punktus. D11 vecā animācija aizstāta pēc Jāņa norādes. [Atliktie darbi](DRYRAY_NEATRISINATIE.md) saglabāti. Pēc testa izvietošanas gaidīt Jāņa lēmumu. Aģentu sadalījums ir tikai šim posmam.
+Palīdzība programmā un abas lietotāja instrukcijas salīdzinātas ar saskarni un atjaunotas. Jauna pārbaude `dalibnieku-dati.cjs`; 24 skartās grupas izturētas. **Pilnais komplekts uz šī zara nav laists**: tas jāizpilda pirms testa vides, jo mainīta datu dzēšana. Ekrāni (LV un EN, 320–1366 px, pilni un tukši dati, 488 skati): nekas neiziet ārpus ekrāna, teksts nav nogriezts, kontrasta kļūdu nav.
 
-Nodošana no Claude uz Codex **pilnam saskarnes un dizaina auditam un sakārtošanai**. Noteikumi visiem: [AGENTS.md](../AGENTS.md).
+Liekot testa vidē: CHANGELOG ierakstam var ņemt šo sarakstu; CONTROL jāpievieno aprobācijas soļi B-15 līdz B-19 un atkārtošanai AP-125 un AP-126.
 
-## Iepriekšējais statuss — V0.46.1
+Zināmi ierobežojumi: pārdēvējot dalībnieku, jau saglabāto sēriju vārds nemainās; ja lauku pārdēvē nodarbības laikā, telefons ar veco anketu var atsūtīt vērtību ar veco nosaukumu; ekrāna lasītājam lieks marķējums attēlā „Apmācība” (neliels).
 
-Testa vidē izvietota V0.46.1 (būve `613c416`; darba zara dokumentācijas pamats `75e9969`, PR #33 melnraksts). Jānis 26.12.2026. paziņoja: „aprobāciju neturpinu jo jau pamācībā ir dizaina defekti”. **Aprobācija apturēta; dizains nav apstiprināts.** Konkrētie jaunie defekti vēl jāsaņem. Claude izstrādi neatsāk bez Jāņa lēmuma. Pilns [14 funkcionālo uzdevumu saraksts ar sākotnējiem formulējumiem](DRYRAY_NEATRISINATIE.md#v0460-aprobācija--14-claude-funkcionālie-uzdevumi); saglabāti arī visi 15 D, 34 un 29 iepriekšējie punkti. Sadalījums Codex/Claude ir tikai šim posmam. Turpmāk aģentu un kārtību izvēlas Jānis. Šajā ierakstā mainīta tikai dokumentācija, ne programma, versija, izpildes kārtība vai vide.
+**Pēdējā izvietotā: 0.86.0** (02.01.; īpašnieka „Atļauju pēc sekmīgām pārbaudēm izvietot pabeigtos darbus vienotajā testa vidē”): trases O5 (06-03, [06. posms](uzdevumi/06_trases.md)), izmēģināšana bez saglabāšanas vadītāja nodarbībā, zonu punkti brīvajā treniņā (07-08) un kodi 13.–48. (07-07) ([07. posms](uzdevumi/07_studio.md)). Zari `p5tgyi` un `u4vne5` ir ielieti `r9jpnf`. Pārbaudīts tikai ar imitāciju; lapām 13–48 vajag īstu kameru.
 
-## 1. Precīzais stāvoklis pirms audita (rezultāts 7. sadaļā)
+**Jāņa kontam:** telefonu pievienot trases stacijai bez interneta var tikai pēc 03-14 (J5). Studio datu saskarne J2: [kopīgie dati](nodosana/PARALELA_IZSTRADE.md#6-kopīgie-dati). L43 CONTROL datos ir zonu punkti un kodi; beta testētāju lēmumam dokumentos vajag citu numuru.
 
-| Kas | Vērtība |
-|---|---|
-| Versija | **0.45.0** |
-| Programmas zars | `claude/project-thread-pu8wpf`, commit `759bc007f2ce55b1d74749fb71467926da07967a` |
-| PR | [#32](https://github.com/cadet-tools/DrayRay/pull/32) → `main`, atvērts, **nav apvienots** |
-| Atjaunošanas punkts 0.45.0 | zars `atjaunosana-v0.45.0` (= `759bc00`) |
-| Iepriekšējais atjaunošanas punkts | 0.44.0, commit `f67118e` |
-| Nodošanas zars (kods + šī dokumentācija) | `claude/project-thread-ti74ua`; no `759bc00` atšķiras tikai dokumenti |
-| `main` | `d6b5bc4` (programma 0.28.0) |
-| Testa vide | 0.45.0, https://dryray-tests.cadet-latvia.workers.dev (vajag frāzi, kas ir Jānim) |
-| Publiskā vide | 0.28.0, https://dryray.cadet-latvia.workers.dev |
-| GitHub pārbaudes uz `759bc00` | testi, demonstrācija, testa vide, īstais starpnieks: izturētas |
+**B-21 līdz B-23** no kvalitātes pārbaudes novērsti 0.92.0 (Jāņa konts). CONTROL 10-12 statuss jāatjauno kopā ar ADMIN pārbūvi.
 
-Vižu stāvoklis noteikts pēc GitHub izvietošanas žurnāliem, lapas neatverot. 0.45.0 **Jānis vēl nav aprobējis**; viss pārbaudīts ar imitētu kameru un starpnieku, ne ar īstiem telefoniem, tīklu un lāzeru.
+**Nākamais:** Studio atlikušais ([saraksts „Nav”](uzdevumi/07_studio.md)).
 
-## 2. Ko dara Codex
+## Jāņa konts
 
-1. Sāk no `claude/project-thread-ti74ua` jaunākā commit jaunā zarā, piemēram, `codex/dizaina-audits`.
-2. Izlasa [AGENTS.md](../AGENTS.md), [dizaina dokumentu](DRYRAY_DIZAINS.md), [ekrānu sarakstu](DRYRAY_EKRANI.md) un abas aprobācijas: [25.12.](uzdevumi/03_aprobacija_2026-12-25.md), [26.12.](uzdevumi/03_aprobacija_2026-12-26.md).
-3. Iziet ekrānu sarakstu, pieraksta atradumus un sakārto **tikai saskarni un dizainu**.
-4. Jaunu funkcionalitāti neizstrādā. Nemaina uztveršanu (`app/src/engine`, `laser.js`, `autoCalib.js`, `aruco-opencv.js`), savienojuma protokolu (`app/src/connect`), datu formātus un nodarbības gaitu.
-5. Funkcionālu kļūdu pieraksta [neatrisinātajos](DRYRAY_NEATRISINATIE.md), nevis labo.
-6. Testus neizdzēš un neatvieglo. Ja dizaina maiņa maina testa atlasītāju, testu pielāgo un to norāda.
-7. Beigās atjauno dizaina dokumentu, ekrānu sarakstu, `CHANGELOG.md` un šī faila 7. sadaļu; versiju palielina (nākamā brīvā virs 0.45.0, skat. brīdinājumu 6. sadaļā).
-8. Neapvieno PR #32, neko neliek `main`, nemaina publisko vidi. Pirms PR vai testa vides pārrakstīšanas saņem Jāņa piekrišanu.
+**01.01.2027.:** J1 (Google un Drive sinhronizācija), J3 (2 izmēģinājumi, ielādes teksts, atvēršana bez interneta) un J2 (vadītāja dati) ar dalībnieku datu šifrēšanu ar atsevišķu paroli (L41) ir testa vidē kā 0.84.0 (pēc Studio 0.83.0). Zars `claude/project-thread-i44km8`. Pārbaudīts tikai ar imitētu Google; ar īstu kontu un īstu ierīci bez interneta nav. [Google klients](GOOGLE_KLIENTS.md); publiskajai videi pirms publicēšanas Google konsolē „Publish app”.
 
-## 3. Pārbaudes
+**J4:** testa vidē (0.85.0, 0.87.0) uz [Cloudflare D1](CLOUDFLARE_D1.md) (L40, L42–L44). Īpašnieks 02.01. pievienoja Worker secret `OWNER_EMAIL` un `LICENCE_PRIVATE_KEY`; publiskā atslēga ir testa būvē. Gaida aprobāciju ar īstu Google kontu (AP-170–173, AP-182–186). Publiskajai videi servera nav.
 
-```bash
-cd tests/audits && npm ci          # vajag Node 22 un Chrome/Chromium
-CHROME=/ceļš/uz/chrome npm test    # viss komplekts, imitēta kamera, ap 15 min
-node visi.cjs saskarne             # viena grupa
-node demo.cjs                      # demonstrācijas pārbaude (nav npm test sastāvā; CI darbs „sagatavo”)
-cd ../.. && grep -v ' [ *]\?app/' MANIFEST.sha256 | sha256sum -c --quiet   # vēsturiskie faili neskarti
-```
+**Nākamais pēc 0.88.0 (L49):** [CADET.LV standarts V1.2](CADET-ACCOUNTS-LICENSING-STANDARD.md) (L51; SHA-256 `82634c1ea8a8915377e8628102191b80d0f05b829202b9d9c10cee2edc4cf85a`, RouteMaster kopijai jābūt tādai pašai), atbilstība pa S01–S18 un trūkumi ir [10. posma uzdevumā](uzdevumi/10_licences.md#cadetlv-standarts-atbilstība). Secība: viena pilna licence un termiņi, piekļuves stāvokļi un apliecības, ADMIN adrese un Access, beta piekļuve, demonstrācija un rezerves kopijas.
 
-Pārbaudes ar ekrānuzņēmumiem raksta `tests/audits/shots/`. Zaļi testi nepierāda, ka dizains ir kārtībā: katrs mainītais ekrāns jāapskata. Vietējā testa vide: [Cloudflare vides](DRYRAY_CLOUDFLARE.md), sadaļa „Lokāli”.
+**ADMIN pēc Access piesaistes (02.01.):** Jānis Cloudflare Access ar MFA piesaistīja un praktiski pieslēdzās; `ACCESS_AUD` ir viņa Worker iestatījumos, repozitorijā to neraksta (`keep_vars`, lai izvietošana to nenodzēš). Nākamais uzdevums: ADMIN dizaina un drošības pabeigšana (septiņas sadaļas, ADMIN sesijas, audita žurnāls, rezerves kopiju statuss). Dizainu būvē tikai pēc Jāņa apstiprināta maketa (nosūtīts 02.01.). RouteMaster ADMIN kods nebija atrodams. Standarta kopija RouteMaster zarā `claude/project-thread-91jgl6` ir identiska.
 
-## 4. Testa un publiskā vide
+**0.93.0, jaunais ADMIN (L57), zars `claude/project-thread-i44km8`, testa vidē kopš 02.01. 20:08 (17bc2c9), gaida aprobāciju AP-221 līdz AP-225:** `app/src/admin/`, sesijas un darbību žurnāls, migrācija `0007`. Tajā pašā versijā B-26 (L58): bez pieslēgšanās viss slēgts (`app/src/app.js` `locked`, `app/src/access/pageGuard.js`). Īpašnieks apstiprināja (kartīte 02.01.); izvieto tikai pēc izturētām pārbaudēm. Vēl nav: rezerves kopijas (S16), publiskās vides beta piekļuve (S12).
 
-[Cloudflare vides](DRYRAY_CLOUDFLARE.md), sadaļa „Kas un kad publicē”. Īsi: jebkurš PR pārraksta vienīgo testa vidi, ko Jānis testē; jebkas `main` publicē publisko; tehniskas bloķēšanas nav.
+**0.92.0 (L53, L54), testa vidē kopš 02.01. 19:12, abu kontu darbs vienā versijā:** bez vides žetoniem pie logotipa, testa zīme augšā; sākuma ekrāns un „Mans konts” pēc [apstiprinātajiem maketiem](dizaina-atsauces/README.md) (`app/src/account/hub.js`); katra konta dati vienā pārlūkā nodalīti (`app/src/data/accounts.js`, pārbaude `konti-dati.cjs`). Vēl nav: demonstrācija bez konta (S11, 10-14), atsevišķa testa un publiskās vides beta piekļuve (S12); [V1.2 pārskats](uzdevumi/10_licences.md#v12-atbilstības-pārskats-0920-02012027).
 
-## 5. Prasības un to statusi
+**0.91.0, testa vidē (L52): ADMIN atsevišķā adresē** https://dryray-admin-test.cadet-latvia.workers.dev aiz Cloudflare Access ([kārtība un īpašnieka soļi](CLOUDFLARE_D1.md#admin-savā-adresē-s06-s07)). Gaida Jāni: piesaistīt politiku CADET ADMIN MFA un pievienot `ACCESS_AUD`. Pēc pirmās ieejas publiskais API īpašnieka darbības noraida. Vēl nav: sesiju saraksts ADMIN lapā, nelabojams žurnāla skats, kopiju statuss (S06, S16).
 
-| Kas | Kur | Kopsavilkums |
-|---|---|---|
-| 34 punkti (A01–A22, B01–B12), 0.43.0 aprobācija | [25.12. reģistrs](uzdevumi/03_aprobacija_2026-12-25.md), jaunākie statusi [26.12. reģistrā](uzdevumi/03_aprobacija_2026-12-26.md#iepriekšējie-34-punkti-2512) | gaida aprobāciju; **B06 un B09 nav laboti** |
-| 29 punkti, 0.44.0 aprobācija (nav izturēta) | [26.12. reģistrs](uzdevumi/03_aprobacija_2026-12-26.md), ar sākotnējiem formulējumiem | visi 29 „gaida aprobāciju” |
-| Visas vēlākās un agrākās prasības | [prasību reģistrs](DRYRAY_PLANS.md#jāņa-prasību-reģistrs) | |
-| Atliktais un zināmās kļūdas | [neatrisinātie](DRYRAY_NEATRISINATIE.md) | K1–K6, K17 |
+**0.90.0, testa vidē ar Jāņa atļauju 02.01. (L50, ar vides žetonu):** pieteikšanās pirmā sākuma ekrānā, galvene arī tur, ierīces atzīme izmēģinājumiem (migrācija `0006`), vēsture piesaistīta kontam (`app/src/access/history.js`). Ideja vēlākam (PZ-278): maksājumu kartes nospiedums pret atkārtotiem izmēģinājumiem. Izvietots 02.01. 16:01 (Rīga), būve `1bcf7d5` (`17112e1`), GitHub pilnais komplekts un dzīvā pārbaude izturēti (imitācija); publiskā vide nemainīta. Gaida Jāņa aprobāciju: CONTROL A26, AP-199–AP-203. Atjaunošanas punkts pirms migrācijas: `00000012-00000000-00005154-360713c4232abf1c759f125f528930d1`.
 
-## 6. Nepabeigtie darbi
+**0.89.0, pārņemšanas punkts:** viena pilna licence, trīs termiņa veidi un regulējami izmēģinājumi ([apraksts](CLOUDFLARE_D1.md#licence-un-termiņi-s08-s09-s11-migrācija-0004)); testa vidē ar Jāņa atļauju 02.01. Izturēts imitēti: `licences`, `valodas`, `konta`, `platforma`, `aprobacijas-rezims`, `saskarne`. Tālāk: apliecības lauki un atslēgu maiņa (S15), ADMIN adrese un Access (S06, S07).
 
-**B06 – kļūdaini reģistrēta trāpījuma pārvaldība.** Nav labots: nav aprakstīts, kā vadītājam jālabo kļūdains trāpījums. Vajag Jāņa aprakstu.
+**0.88.0 (L45, L46), pārņemšanas punkts:** zarā `claude/project-thread-i44km8` uzbūvēts iekšējais lietotāja ID (`server/migrations/0003_identity.sql`), ieslēgta piekļuves kontrole testa būvē, konta bloks sākuma ekrānā un DRYRAY ADMIN sadaļas ([apraksts](CLOUDFLARE_D1.md#lietotājs-un-identitātes-l45)). Tests: `node tests/audits/visi.cjs licences-serveris`. 0.88.0 ir testa vidē (CONTROL D19, A24), gaida aprobāciju.
 
-**B09 – dalībnieka atskaņošana atšķiras no vadītāja.** Nav labots: vajag piemēru, kas tieši atšķiras.
+**Beta programma (L44, 1.0):** testa vidē ar 0.87.0 (anketas, veidotājs, sadaļa „Beta testētāji”), pārbaudīta tikai imitēti; gaida īpašnieka aprobāciju. [Stāvoklis](BETA_PROGRAMMA.md).
 
-**Gaida Jāni:** 0.45.0 aprobācija ar īstām ierīcēm ([8 soļi](uzdevumi/03_aprobacija_2026-12-26.md#kas-jāpārbauda-atkārtotā-aprobācijā-ar-īstām-ierīcēm)); lēmums, vai, apvienojot PR #32, publicēt publisko; fiziskie testi; 25.12. žurnāli un CSV nav saņemti.
+**Nākamais:** J4 uz D1, tad J5–J8 ([plāns](nodosana/PARALELA_IZSTRADE.md#3-plāns-pa-soļiem)). Pirms darba izlasi [jau izdarīto](nodosana/PARALELA_IZSTRADE.md#2-jau-izdarīts-neuzdot-un-nebūvēt-vēlreiz).
 
-**Neapvienotie moduļi** (nav 0.45.0, Codex tos neskar; [zaru tabula](DRYRAY_PLANS.md#zari-un-pr)):
+## Nepabeigts un spēkā no agrākajiem pavedieniem
 
-| Darbs | Zars (`claude/project-thread-…`) | PR |
-|---|---|---|
-| Limita noteikums dokumentos | `2h2h62` | 31 |
-| Trāpījumi ap mērķi | `my8vgu` | 28 |
-| Vingrinājumi, dueļi, mērķu bibliotēka | `b66q7r-taktiskie` (ietver PR 29 un `daaeic`) | 29 (daļa) |
-| Projektora mērķis | `rw393s` | – |
-| Darbs bez interneta, nepabeigts | `mwjxn4-03f` | – |
+- **B-13:** vadības lapas poga nostrādā ar diviem trāpījumiem (Iestatījumos var izvēlēties vienu). Imitācijā roka, kas māj četras reizes, to vēl nospiež 4 no 144 reizēm. Jāpārbauda ar īstu kameru.
+- **T-13:** trāpījumu īsa glabāšana telefonā nav sākta; risinājumu vispirms izskaidro īpašniekam.
+- **Darbs bez interneta:** 1.0 obligāts (L36). Lapas atvēršana (03-15) uzbūvēta; pārējais (03-14, zars `mwjxn4-03f`) nav pārnests.
+- Ceļveža „Jaunums” atzīme nav uzbūvēta.
+- Mērķa atpazīšanas slieksni un paziņojumu „Mērķis nav redzams” nemaina. Kopīgo iestatījumu „Ja blakus mērķi neredz” bez īpašnieka „jā” nebūvē.
+- Pirms 0.82.0 mācītie balss vārdi jāiemāca no jauna; vecās mērķu lapas der.
+- Nākamie brīvie numuri: skaties CONTROL datos pēc `git fetch` (L41–L44 aizņemti dokumentos).
 
-PR 25, 26, 27 saturs jau ir PR 32 zarā. Zarus nedzēš. **Brīdinājums:** šajos zaros atkārtojas versiju numuri, un pēc dizaina maiņām tur būs saskarnes konflikti; dizaina labojumiem konfliktā ir priekšroka.
+## Ja izvietošanu aptur aprobācijas aizsardzība
 
-Vēlāk: 03.f, posmi 04–13 ([plāns](DRYRAY_PLANS.md)).
+Panelī kaut kas saglabāts pēdējās 30 minūtēs. Neapiet; pēc 30 minūtēm `gh api -X POST repos/cadet-tools/drayray/actions/runs/<id>/rerun-failed-jobs`. Jaunu testa versiju izvieto tikai ar īpašnieka vārdu.
 
-## 7. Codex rezultāts
+## Vēsture
 
-### Praktiskās aprobācijas labojumi · 0.46.1
-
-Darba zars `codex/dizaina-audits`. Vietējais programmas un testa ieraksts `4a8ed27ddd5281438bfbec0ad20efb8085d6c3cd`. Pamats ir izvietotās V0.46.0 darba zara ieraksts `27f38f2c5c2ae69ed265c6dedd2553eda4da5076` un atbilstošā PR #33 testa būve `c580cb9`. [PR #33](https://github.com/cadet-tools/DrayRay/pull/33) ir melnraksts pret nodošanas zaru. Jānis atļāvis izvietot 0.46.1 tikai testa vidē ar PR #33. Atjaunošanas zars `atjaunosana-v0.46.0` saglabāts pie `27f38f2`. Izvietojumu pārbauda pēc [PR #33 pārbaudēm](https://github.com/cadet-tools/DrayRay/pull/33/checks) un testa vides versijas. Nākamais solis ir [15 punktu aprobācija](DRYRAY_TEST_PLAN.md#v0461-aprobācija). Šis darba sadalījums ir spēkā tikai šajā posmā. Turpmāk aģentu izvēlas Jānis.
-
-[15 punktu statuss](DRYRAY_PLANS.md#jāņa-prasību-reģistrs) · [ekrāni](DRYRAY_EKRANI.md) · [vizuālās pārbaudes](DRYRAY_TEST_PLAN.md#vizuālā-regresija) · [neatrisinātais](DRYRAY_NEATRISINATIE.md).
-
-Izmaiņas ir failos `app/css/flow.css`, `index.html`, `src/shooter.js`, `src/course/{course,art}.js`, `src/flow/{charts,participant,scanner}.js`, `src/i18n.js`, `targets/generator.html`, versijas failos un `tests/audits/dizaina-aprobacija.cjs`. Kameru izvēle, mērījumi, rezultāti, savienojums, reģistrācija, apmācības teksti un secība saglabāti. QR makets neapstrādā attēlus un datus, privātuma tekstu izmaiņas nav vajadzīgas.
-
-Vietējā V0.46.0 sākuma izpildē 1432 izturētas pārbaudes, 7 no 85 grupām ar kļūdām. V0.46.1 versijas un tulkojumu pārbaudes izturētas. Vizuālajā matricā 382 attēli 11 logu izmēros abās valodās, visas četras drukas lapas precīzi sakrita ar V0.46.0. Windows resursu trūkuma dēļ lokālā pilnā regresija apturēta. Papildu pārbaudei izveidots `codex/v0461-testi` ar tikai šim zaram paredzētu darbplūsmu. To nepārnest darba zarā.
-
-[Mākoņa pārbaudē](https://github.com/cadet-tools/DrayRay/actions/runs/51993604030) ierakstam `c6a1d469212b32410d7632ac81b6e79e1bef677c` izturētas 1578 pārbaudes visās 85 grupās, vizuālā matrica un 8 aprobācijas kombinācijas (390×844, 1366×768, 320×568, 844×390 latviski un angliski). No `4a8ed27` atšķiras tikai pārbaudes darbplūsma. [99 kandidāta attēli](ekranuznemumi/audits/v0.46.1/) gaida Jāņa aprobāciju. Izmantota ierīču imitācija. Fiziskās ierīces un izdruka nav pārbaudītas.
-
-### V0.46.0 sākotnējais audits
-
-**0.46.0 · `codex/dizaina-audits`**. Programmas gala ieraksts [ba4b715106fe8f47c5087d9bed1282b630b7839f](https://github.com/cadet-tools/DrayRay/commit/ba4b715106fe8f47c5087d9bed1282b630b7839f). Nākamie ieraksti pievieno tikai attēlus un dokumentāciju. Pamats ir 0.45.0 nodošanas zars `83667622`. Pēc Jāņa atļaujas V0.46.0 izvietota tikai [testa vidē](https://dryray-tests.cadet-latvia.workers.dev) ar PR #33. GitHub izpildē 1578 pārbaudes izturētas, tiešsaistē pārbaudīts `c580cb9`. PR #32 un publiskā vide nav mainīti.
-
-### Ko apskatīt
-
-- [Skatu saraksts, sākuma atradumi un pārklājums](DRYRAY_EKRANI.md), [kopīgie stili un lietošana](DRYRAY_DIZAINS.md), [atkārtošana](DRYRAY_TEST_PLAN.md#vizuālā-regresija).
-- [Pirms](ekranuznemumi/audits/pirms), [starpposma attēli un plūsmu kopsavilkumi](ekranuznemumi/audits/kandidats), [0.46.0 atlase](ekranuznemumi/audits/v0.46.0). Salīdzini vienādus failu nosaukumus. Dinamiskie skati ar imitācijas datiem ir JPG pārskatos. Attēli vēl nav apstiprināti etaloni.
-- `app/css/` failos `app.css`, `dev.css`, `flow.css`, `scoreboard.css`, `shell.css` apvienoti vadīklu un atstarpju stili, sakārtoti soļu numuri, anketas, galvenes, kājenes, filtri un īso logu rezultāti. Pēc atbildes izglītības uzdevumā punktus vairs neaizsedz pogu josla. Citi programmas labojumi ir tikai numurs failos `app/src/version.js`, `app/package.json` un `app/package-lock.json`. Dati, savienojums, uztveršana, teksti un nodarbības gaita saglabāti. Satura un privātuma izmaiņas nebija vajadzīgas.
-- `tests/audits/` pievienots `vizualais.cjs`, pielāgoti `lib.cjs`, `visi.cjs` un `valodas.cjs` Windows un ierobežotas atmiņas datoram. Atjaunināti AGENTS.md, README, izmaiņu žurnāls, abas instrukcijas, arhitektūra, lēmumi, dizains, ekrāni, plāns, neatrisinātie jautājumi, testu plāns, versijas un šī nodošana. Pilno sarakstu darba zarā dod `git diff --name-only 83667622 HEAD`.
-
-### Vietējie rezultāti
-
-- Windows, Chrome, Node 26.13.1. Pirms izmaiņām paralēlais tests apstājās atmiņas trūkuma dēļ. Secīgi 1160 pārbaudes izturētas, 28 no 85 grupām kļūdas. Daļā imitēto kameras testu atrasti tikai trīs marķieri. Diagnostikai lietots `AUDIT_CPU=1` un `AUDIT_SERIAL=1`. Sākotnējā demonstrācijā 375×553 bija nogriezta rezultātu rinda.
-- Pēc galvenajiem CSS labojumiem `npm test` izturētas 1526 pārbaudes, 78 no 85 grupām. Septiņas grupas pārsniedza laiku un visas izturēja atkārtojumu ar tiem pašiem limitiem. Punkti 10, 9, 8, 5, 0. Demonstrācijā 183 pārbaudes izturētas, arī īsā logā. Pēc pēdējā izglītības skata CSS labojuma atkārtotas 13 saistītās grupas, 184 pārbaudes izturētas. Pēc versijas maiņas izpildītas versijas un vizuālās pārbaudes. Pilna funkcionālā kopa vienā reizē bez kļūdām nav apstiprināta.
-- 0.46.0 vizuālajā izpildē 382 attēli, 11 logu izmēri katrā valodā. Izkārtojuma automātiskās pārbaudes izturētas. Pārbaudīta arī vietējās testa būves zīme, drukas skats un samazināts redzamais laukums. Ne katra pāreja ir apskatīta visos izmēros.
-- [Attēlu ieraksts 6ae57feb89899f23eb620bb9931b8de849871efb](https://github.com/cadet-tools/DrayRay/commit/6ae57feb89899f23eb620bb9931b8de849871efb) saglabā 85 PNG. Precīzi salīdzina 77, atsevišķi apskata divus sākuma pārejas, divus testa zīmes un četrus drukas attēlus. Pirmajā atkārtojumā 76/77. Dalībnieku numuru malās atšķīrās 10 pikseļi. Atkārtoti iegūti abi varianti, elementi nav pārvietoti. Pēdējās pilnās izpildes atlasītie PNG pret pirmo 0.46.0 kopu sakrita 77/77, pret otro 76/77. Precīzais tests šo atšķirību turpina uzrādīt. Skatīt testu plānu.
-- [Atlikušais](DRYRAY_NEATRISINATIE.md) ietver B06, B09 un P10 pretrunīgos dalības statusus D5. Saglabāti abu aprobāciju reģistri. Visas 247 vēsturisko failu kontrolsummas ārpus app sakrīt. Reāla kamera, telefona ekrāntastatūra, otrais monitors, pārlūka mērogošana un izdruka uz papīra vēl jāpārbauda. Kameras, dalībnieki un starpnieks imitēti. Jaunākie privātie Claude maketi nebija pieejami.
-
-### Nākamais solis
-
-Tikai ar jaunu Jāņa atļauju papildināt PR #33 un atjaunināt testa vidi un salīdzināt izvietoto versiju un commit ar darba zaru. Pēc praktiskas apskates reģistrēt Jāņa lēmumu, tikai tad fiksēt dizaina etalonu un atjaunošanas punktu. Agrāku zaru konfliktus reģistrēt un risināt, saglabājot apstiprināto izskatu un funkcijas.
-
- **Jāņa apstiprinātais commit:** _vēl nav_.
-
-## 8. Kur turpina Claude
-
-Šajā aprobācijā Claude izstrāde vēl nav atsākta. D11 tagad pārbauda ar M06. F11 saglabāts izvērtēšanai. D15/D16/D24 integrācija gaida Jāņa lēmumu. Mākoņa pārbaudes zaru izstrādei neizmanto.
-
-**Turpināšanas punkts:** jaunākais commit, ko Jānis apstiprinājis pēc Codex darba (7. sadaļa). Ne `759bc00` un ne vecie zari. Visus Codex dizaina labojumus saglabā un ievēro atjaunoto [dizaina dokumentu](DRYRAY_DIZAINS.md). Līdz apstiprinājumam Claude programmu nemaina.
-
-Pēc tam, secībā:
-
-1. Jāņa 0.45.0 un Codex versijas aprobācijas piezīmes; B06, B09.
-2. Ar Jāņa atļauju apvieno PR 32 un Codex darbu (publicēšanu izlemj Jānis).
-3. 03.f no `mwjxn4-03f`.
-4. Neapvienotos moduļus pa vienam, katram nākamo brīvo versiju: trāpījumi ap mērķi, vingrinājumi un mērķi, projektors.
-5. 04. posms (Google konts; vajag Jāņa OAuth klientu) un tālāk pēc [plāna](DRYRAY_PLANS.md).
-
-Claude projekta iekšējie dokumenti (tikai Jāņa claude.ai kontā, Codex tos neredz): [0.45.0 atskaite](https://claude.ai/artifact/PDoEAthTVD27smxHN2hbE6), [stāvokļa audits](https://claude.ai/artifact/1XFAWFZ2BCfnqZEgXrBUcL), [inventarizācija](https://claude.ai/artifact/UKGR287Nb3p3vFCK5z5N6g). Būtiskais no tiem ir šajā repozitorijā.
-
-## 9. Claude turpinājums (27.12.2026., 0.47.0)
-
-Zars `claude/project-thread-r9jpnf` no `ae790f5` (V0.46.3; atjaunošanas zars `atjaunosana-v0.46.3`). Codex dizains saglabāts. Izdarīts: F01, F02, F08, F09, F11, F15–F17, F19–F24, elpošanas poga. Jānis 27.12. atļāva izvietot testa vidē ar PR #33 (zars `codex/dizaina-audits` pārcelts uz priekšu). PR neapvieno. Nākamo darbu izvēlas Jānis no [tabulas](https://claude.ai/artifact/8D3Vu9kaVmHsVWoQUGjbKd).
-
-0.48.0 (telefonu logs, B06, B09) ir tikai zarā `claude/project-thread-r9jpnf`; testa vidē to liek pēc jaunas Jāņa atļaujas.
-
-0.49.0 („Turpināt” pozīcijā, pogas telefonā, milimetri) ir testa vidē (PR #33). Pārbaužu apjoms (28.12.2026.): sīks labojums ar `[sikums]` commit ziņā nonāk testa vidē bez pilnā komplekta; nopietnām izmaiņām un publiskajai videi pilnais komplekts ([AGENTS.md](../AGENTS.md)). 0.49.1 ir testa vidē. 0.49.2 (brīdinājuma poga pie neaktīvas „Uz treniņu”) ir publicēta.
-
-Jāņa tālākais plāns (publicēšana pēc 0.48.0 aprobācijas, tad zari pa vienam): [prasību reģistrs](DRYRAY_PLANS.md#jāņa-prasību-reģistrs).
+Sīkāk par 0.50.0–0.82.0 (mērījumi, pavedienu nodošanas, lapu kodi): [arhīvs](arhivs/HANDOFF_vesture_lidz_0.82.md). Agrāk (Codex audits, 0.45.0–0.49.2): [arhīvs](arhivs/HANDOFF_vesture_lidz_0.49.md). Versijas: [CHANGELOG](../CHANGELOG.md). Zari un PR: [karte](nodosana/ZARI.md).

@@ -4,13 +4,16 @@ import { el, markChoice, onChoice } from './dom.js';
 import { setStatus, toast } from './ui.js';
 import { put } from './i18n.js';
 import { audio } from './audio.js';
+import { initVoice } from './voice.js';
 import { bindShotInput, clearShotError } from './menu.js';
 
 const TABS = ['series', 'camera', 'sound', 'advanced'];
 
 export class SettingsPanel {
   // getSession: aktīvā sesija vai null; saved/save: pārlūkā saglabātās izvēles.
-  constructor({ getSession, saved, save, onShotCount, onCalibrated }) {
+  constructor({ getSession, saved, save, onShotCount, onCalibrated, onAroundAll, onMasksAll }) {
+    this.onAroundAll = onAroundAll;
+    this.onMasksAll = onMasksAll;
     this.onCalibrated = onCalibrated;
     this.getSession = getSession;
     this.saved = saved;
@@ -104,6 +107,61 @@ export class SettingsPanel {
       this._saveUi('guides', on);
       this.getSession()?.setShowGuides(on);
     });
+
+    // „Tvert ap mērķi”: tas pats slēdzis iestatījumos un treniņa sākumā.
+    const switches = ['aroundSet', 'aroundSolo'];
+    const showAround = (on) => switches.forEach((id) => markChoice(el(id), 'around', on ? 'on' : 'off'));
+    showAround(this.saved.ui.around ?? false);
+    switches.forEach((id) => onChoice(id, 'around', (value) => {
+      audio.click();
+      const on = value === 'on';
+      showAround(on);
+      this._saveUi('around', on);
+      this.onAroundAll?.();
+      this.getSession()?.setCaptureAround(on);
+    }));
+
+    // Izslēgtie laukumi: kopējais slēdzis; katra dalībnieka logā ir savs.
+    const maskSwitches = ['masksSet', 'masksSolo'];
+    const showMasks = (on) => maskSwitches.forEach((id) => markChoice(el(id), 'masks', on ? 'on' : 'off'));
+    showMasks(this.saved.ui.masks ?? true);
+    maskSwitches.forEach((id) => onChoice(id, 'masks', (value) => {
+      audio.click();
+      const on = value === 'on';
+      showMasks(on);
+      this._saveUi('masks', on);
+      this.onMasksAll?.();
+      this.getSession()?.setMasks(on);
+    }));
+
+    // Mērķa maiņa sērijas laikā: sākumā izslēgta, viens slēdzis visiem.
+    const turnSwitches = ['turnSet', 'turnSolo'];
+    const showTurn = (on) => turnSwitches.forEach((id) => markChoice(el(id), 'turn', on ? 'on' : 'off'));
+    showTurn(this.saved.ui.turning ?? false);
+    turnSwitches.forEach((id) => onChoice(id, 'turn', (value) => {
+      audio.click();
+      const on = value === 'on';
+      showTurn(on);
+      this._saveUi('turning', on);
+      this.getSession()?.setTurning(on);
+    }));
+
+    // Vadības lapas poga: 2 trāpījumi (sākumā) vai 1. Druka un Studio skaitu nolasa no saglabātā (control/scope.js).
+    const hitSwitches = ['ctlHitsSet', 'ctlHitsSolo'];
+    const showHits = (n) => hitSwitches.forEach((id) => markChoice(el(id), 'hits', String(n)));
+    showHits(this.saved.ui.controlHits ?? 2);
+    hitSwitches.forEach((id) => onChoice(id, 'hits', (value) => {
+      audio.click();
+      showHits(value);
+      this._saveUi('controlHits', Number(value));
+      this.getSession()?.setControlHits(Number(value));
+    }));
+    // Studio iestatījumu profils nomaina visus kopīgos slēdžus reizē.
+    this.showCommon = () => {
+      const { ui } = this.saved;
+      show(ui.guides ?? true); showAround(ui.around ?? false); showMasks(ui.masks ?? true); showTurn(ui.turning ?? false); showHits(ui.controlHits ?? 2);
+    };
+    el('soloMaskAdd').addEventListener('click', () => { audio.click(); this.getSession()?.shooters[0]?.addMask(); });
   }
 
   showShotCount(n) {
@@ -135,6 +193,7 @@ export class SettingsPanel {
       this._setRange('volume', 'volV', this.saved.ui.volume);
       audio.setVolume(this.saved.ui.volume / 100);
     }
+    initVoice({ saved: this.saved.ui, save: (key, value) => this._saveUi(key, value), click: () => audio.click(), say: (command) => audio.say(command) });
     this._bindRange('volume', 'volV', (v) => { audio.setVolume(v / 100); this._saveUi('volume', v); });
   }
 
@@ -227,6 +286,10 @@ export class SettingsPanel {
     if (p.glareContrast != null) s.glareContrastMin = p.glareContrast;
     if (p.spotSize != null) s.spotSizeMax = p.spotSize / 100;
     s.showGuides = this.saved.ui.guides ?? true;
+    s.captureAround = this.saved.ui.around ?? false;
+    s.masks = this.saved.ui.masks ?? true;
+    s.controlHits = this.saved.ui.controlHits ?? 2;
+    s.turning = this.saved.ui.turning ?? false;
     setStatus(el('autoCalibStatus'), 'cal.intro');
   }
 

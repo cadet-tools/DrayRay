@@ -2,7 +2,19 @@
 
 ## Aktīvā versija
 
-**0.49.2**, publicēta 28.12.2026. (`main`, publiskā un testa vide). Iepriekšējā publiskā: 0.28.0 (`atjaunosana-v0.28.0`).
+Testa vidē: **0.91.0**. Publiskajā vidē un `main`: **0.49.3** (02.01.2027.). Šis fails ar 0.52.0 vairs netiek papildināts; visas versijas ir [CHANGELOG](../CHANGELOG.md).
+
+## 0.52.0
+
+**0.52.0** Vairāki mērķi vienai personai; individuālā treniņa izslēgtie laukumi un izvēļu saglabāšana.
+
+## 0.51.0
+
+**0.51.0** Tveršanas zona ar brīvi velkamiem stūriem, izslēgtie laukumi, loga slēdži un skata poga.
+
+## 0.50.0
+
+**0.50.0** Zars „trāpījumi ap mērķi” (slēdzis „Tvert ap mērķi”) uz 0.49.2 pamata.
 
 ## 0.49.2
 
@@ -106,6 +118,8 @@ Precizējumi:
 - **IR profils (780 nm, ELP OV9281) parādās jau V3**, nevis V5. V5 pievieno IR kanāla izvēli.
 - **D2 un D3 atšķiras ne tikai ar `shooter.js`**, bet arī ar `app.css` un `index.html`; tur ir pats izvēlnes labojums.
 - **V2 pabeigšanas laiks nav pilnīgi skaidrs.** CSS un HTML pēdējoreiz saglabāti 10. jūnijā 12:58, lai gan ceturtā saruna minēta ap 16:33. `laser.js` datums 11. jūnijā 00:01 ir vēlāks par V5, bet saturs ir tas pats.
+
+**0.32.0 (2026-12-25):** trāpījumi ap mērķi (slēdzis „Tvert ap mērķi”). Atsevišķā zarā paralēli 03. posma 0.29.0–0.31.1.
 
 ## Numerācijas kārtība
 

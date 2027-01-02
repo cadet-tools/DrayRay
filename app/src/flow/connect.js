@@ -3,7 +3,8 @@
 // Savienojums saglabājas, pārejot uz citām lapām. Video neieraksta. Trāpījumus no telefona vēl neskaita.
 import { h } from '../shell/dom.js';
 import { put, putAttr, t } from '../i18n.js';
-import { PHONE_CAMERA, namePhoneCamera, setPhoneCamera } from '../camera.js';
+import { PHONE_CAMERA, namePhoneCamera, setPhoneCamera, setPhoneFps } from '../camera.js';
+import { FPS_LOW, fpsMeter } from '../connect/fps.js';
 import { ICE_SERVERS, RELAY_URL } from '../connect/config.js';
 import { createRelay } from '../connect/relay.js';
 import { guestPair, hostPair, newSecret } from '../connect/pairing.js';
@@ -19,6 +20,7 @@ const ERRORS = { gone: 'conn.errCode', used: 'conn.errCode', 'bad-code': 'conn.e
 let code = null; // noskenētais noslēpums; no adreses to uzreiz izņem
 let step = 'idle', error = '', url = '', approve = null;
 let link = null, stream = null, lock = null, abort = null, run = 0;
+let facing = 'environment', cameraCount = 1, flipping = false, peerConnection = null;
 // Telefonā: melns ekrāns taupa bateriju (OLED). Kamera un savienojums turpina strādāt.
 const DIM_MS = 60000;
 let dim = false, dimTimer = null;
@@ -59,6 +61,7 @@ function rename(p, name) {
 function removePhone(p, problem) {
   if (phones.get(p.id) !== p) return;
   phones.delete(p.id);
+  clearInterval(p.fpsTimer);
   p.link.close();
   p.video.srcObject = null;
   setPhoneCamera(p.id, null);
@@ -66,6 +69,27 @@ function removePhone(p, problem) {
   if (step === 'idle' || step === 'lost') set(problem);
   else changed();
 }
+// Reizi sekundē nolasa, cik kadru atnācis. pc.getStats strādā arī tad, ja attēls nekur nav redzams.
+function watchFps(p, pc) {
+  const meter = fpsMeter();
+  p.fpsTimer = setInterval(async () => {
+    let frames = null;
+    try { (await pc.getStats()).forEach((r) => { if (r.type === 'inbound-rtp' && r.kind === 'video') frames = r.framesDecoded || 0; }); }
+    catch (_) { return; /* savienojums tiek aizvērts */ }
+    if (frames === null || phones.get(p.id) !== p) return;
+    const fps = meter(frames, performance.now());
+    setPhoneFps(p.id, fps);
+    showFps(p, fps);
+  }, 1000);
+}
+function showFps(p, fps) {
+  const low = fps !== null && fps < FPS_LOW;
+  p.fps.classList.toggle('hidden', fps === null);
+  p.fps.classList.toggle('low', low);
+  if (fps !== null) put(p.fps.firstElementChild, low ? 'conn.fpsLow' : 'conn.fps', { n: fps });
+  p.fps.lastElementChild.classList.toggle('hidden', !low);
+}
+
 function addPhone(session, id) {
   let number = 1;
   while (phones.has(number === 1 ? PHONE_CAMERA : `${PHONE_CAMERA}-${number}`)) number += 1;
@@ -73,6 +97,7 @@ function addPhone(session, id) {
   p.video = h('video', { class: 'conn-video', autoplay: true, playsinline: true, muted: true });
   p.video.muted = true;
   p.video.srcObject = new MediaStream([session.videoTrack]);
+  p.fps = h('p', { class: 'conn-fps hidden', role: 'status' }, h('span'), text('conn.fpsHint', 'small', { class: 'hidden' }));
   p.link = createLink({ sessionId: session.sessionId, deviceId: id, peer: session.peer, transport: session.transport,
     onMessage: (msg) => {
       if (msg.type === 'status' && msg.state === 'stopped') removePhone(p, p.leaving ? 'idle' : 'lost');
@@ -86,6 +111,7 @@ function addPhone(session, id) {
   session.onClose(() => removePhone(p, p.leaving ? 'idle' : 'lost'));
   phones.set(p.id, p);
   setPhoneCamera(p.id, session.videoTrack, labelOf(p));
+  watchFps(p, session.pc);
   set('idle');
   phoneChanged(p.id, true, labelOf(p));
 }
@@ -107,6 +133,8 @@ const video = h('video', { class: 'conn-video', autoplay: true, playsinline: tru
 video.muted = true;
 
 const isGuest = () => !!code || document.documentElement.classList.contains('phone');
+// Kāds šo lapu atvēra ar nodarbības, tāfeles vai kameras kodu: tā ir pieejama arī bez konta.
+export const invited = () => code !== null || step !== 'idle' || hasParticipant() || hasBoard();
 const set = (next, problem = '') => { step = next; error = problem; changed(); };
 
 export function takeCode() {
@@ -141,6 +169,7 @@ function stop(next = 'idle', problem = '') {
 }
 
 function connected(session, id, mine) {
+  peerConnection = session.pc || null;
   link = createLink({ sessionId: session.sessionId, deviceId: id, peer: session.peer, transport: session.transport,
     onMessage: (msg) => { if (mine === run && msg.type === 'status' && msg.state === 'stopped') stop('lost'); } });
   session.onClose(() => { if (mine === run) stop(leaving ? 'idle' : 'lost'); });
@@ -172,6 +201,30 @@ async function start() {
   }
 }
 
+// Telefona kamera: aizmugurējā vai priekšējā (ko telefons pats piedāvā). Veida izvēles telefonam nav.
+const openCamera = () => navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: facing, width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 60 } } });
+
+async function flip(pc) {
+  const sender = pc.getSenders().find((x) => x.track?.kind === 'video');
+  if (!sender || flipping) return;
+  flipping = true;
+  const mine = run;
+  // iPhone otru kameru atver tikai pēc pirmās aizvēršanas.
+  stream?.getTracks().forEach((t) => t.stop());
+  facing = facing === 'user' ? 'environment' : 'user';
+  let camera = await openCamera().catch(() => null);
+  if (!camera) { facing = facing === 'user' ? 'environment' : 'user'; camera = await openCamera().catch(() => null); }
+  flipping = false;
+  if (mine !== run) { camera?.getTracks().forEach((t) => t.stop()); return; }
+  if (!camera) { stop('error', 'camera'); return; }
+  stream = camera;
+  const [track] = camera.getVideoTracks();
+  track.contentHint = 'detail';
+  await sender.replaceTrack(track);
+  video.srcObject = camera;
+  set(step);
+}
+
 async function join() {
   const secret = code;
   release();
@@ -181,10 +234,11 @@ async function join() {
   document.documentElement.requestFullscreen?.().catch(() => {});
   try {
     let camera;
-    try { camera = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: 'environment', width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 60 } } }); }
+    try { camera = await openCamera(); }
     catch (_) { throw Object.assign(new Error('camera'), { code: 'camera' }); }
     if (mine !== run) { camera.getTracks().forEach((t) => t.stop()); return; }
     stream = camera;
+    cameraCount = (await navigator.mediaDevices.enumerateDevices()).filter((d) => d.kind === 'videoinput').length;
     camera.getVideoTracks()[0].contentHint = 'detail'; // mazs punkts ir svarīgāks par plūstošu kustību
     video.srcObject = camera;
     keepOn();
@@ -230,6 +284,7 @@ function phoneStage() {
     live ? status('conn.live', 'ok') : status(step === 'waitApprove' ? 'conn.waitApprove' : 'conn.connecting'),
     h('div', { class: 'conn-actions' },
       live ? button('conn.save', () => setDim(true)) : null,
+      live && peerConnection && cameraCount > 1 ? button(facing === 'user' ? 'conn.camBack' : 'conn.camFront', () => flip(peerConnection)) : null,
       live ? button('conn.stop', disconnect, 'danger') : button('common.cancel', () => stop())));
 }
 
@@ -266,7 +321,7 @@ function computerNodes(failed, page) {
     input.placeholder = labelOf({ ...p, name: '' });
     putAttr(input, 'aria-label', 'conn.nameLabel');
     input.addEventListener('change', () => rename(p, input.value));
-    return h('li', {}, p.video, h('label', { class: 'field' }, text('conn.nameLabel', 'span'), input),
+    return h('li', {}, p.video, p.fps, h('label', { class: 'field' }, text('conn.nameLabel', 'span'), input),
       button('conn.stop', () => {
         p.leaving = true; // otras puses aizvēršana pēc tam nav pārtrūkums
         p.link.send('status', { targetId: 'm1', state: 'stopped' });

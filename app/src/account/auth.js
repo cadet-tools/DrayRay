@@ -8,6 +8,11 @@
 let provider = null;
 const listeners = new Set();
 
+// Sākuma ekrāna Google kartīte: pieteikšanās lapa pati turpina, lai poga nav jāspiež otrreiz.
+let wished = false;
+export const wishSignIn = () => { wished = true; };
+export const takeSignInWish = () => { const was = wished; wished = false; return was; };
+
 export const authProvider = () => provider;
 export const currentUser = () => provider?.user() ?? null;
 export const onAuth = (fn) => { listeners.add(fn); };

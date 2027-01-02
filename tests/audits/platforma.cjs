@@ -7,13 +7,13 @@ let bad = 0;
 const ok = (name, pass, info = '') => { if (!pass) bad++; console.log(`${pass ? 'OK  ' : 'KĻŪDA'} ${grp} | ${name}${pass ? '' : ' | ' + (typeof info === 'string' ? info : JSON.stringify(info))}`); };
 const base = `http://127.0.0.1:${port}/`;
 // Sānu izvēlnes adreses katrā vidē (maketi 14 un 19).
-const PROGRAM = ['savienot', 'kas', 'konts', 'iestatijumi', 'atbalsts', 'par'];
+const PROGRAM = ['merki', 'savienot', 'kas', 'projektors', 'konts', 'iestatijumi', 'atbalsts', 'par'];
 const NAV = {
-  solo: ['', 'vingrinajumi', 'pamatkurss', 'progress', 'apmaciba', 'duelis', 'aprikojums', ...PROGRAM],
-  instructor: ['', 'nodarbiba', 'vingrinajumi', 'dalibnieki', 'rezultati', 'aprikojums', 'drosiba', 'apmaciba', ...PROGRAM]
+  solo: ['celvedis', '', 'vingrinajumi', 'pamatkurss', 'progress', 'apmaciba', 'duelis', 'studio', 'aprikojums', ...PROGRAM],
+  instructor: ['celvedis', '', 'nodarbiba', 'vingrinajumi', 'dalibnieki', 'rezultati', 'aprikojums', 'drosiba', 'apmaciba', 'studio', ...PROGRAM]
 };
 const MENU = ['', 'kas', 'vingrinajumi', 'iestatijumi'];
-const PAGES = ['demo', 'instrukcija', 'par', 'atbalsts', 'privatums', 'noteikumi', 'pieteikties', 'konts', 'konts-privatums', 'piekluve'];
+const PAGES = ['demo', 'celvedis', 'instrukcija', 'par', 'atbalsts', 'privatums', 'noteikumi', 'pieteikties', 'konts', 'konts-privatums', 'piekluve', 'abonementi'];
 
 async function open(b, route = '', { vp = { width: 1366, height: 768 }, motion, watch } = {}) {
   const c = await L.ctx(b, vp);
@@ -138,22 +138,26 @@ const G = {
     const p = await atHome(b);
     await viaMenu(p, 'konts'); await page(p, 'konts');
     const links = () => p.$$eval('#infoBody a[data-route]', (l) => l.map((a) => a.dataset.route).join());
-    ok('bez konta: saite uz pieteikšanos', !(await p.$('#infoBody dl')) && await links() === 'pieteikties,konts-privatums,piekluve', await links());
+    ok('bez konta: pieslēgšanās, nevis tukša konta lapa', !!(await p.$('#signIn')) && !(await p.$('#profileForm')) && !(await p.$('#infoBody dl')) && await links() === 'noteikumi,privatums,konts-privatums,piekluve', await links());
     await p.click('#infoBody a[data-route=piekluve]'); await page(p, 'piekluve');
-    ok('piekļuves statuss bez konta', /bez konta/.test(await text(p, '#accessNow')) && await p.$$eval('#infoBody tbody tr', (l) => l.length) === 6);
+    ok('piekļuves statuss bez konta', /bez konta/.test(await text(p, '#accessNow')) && await p.$$eval('#infoBody tbody tr', (l) => l.length) === 5);
     await p.evaluate(() => { location.hash = '#/konts'; }); await page(p, 'konts');
 
-    // Pieteikta lietotāja skatu pārbauda ar testa sniedzēju. Programmā sniedzēja nav.
-    ok('programmā nav pieteikšanās sniedzēja', await p.evaluate(async () => (await import('/src/account/auth.js')).authProvider() === null));
+    // Pieteikta lietotāja skatu pārbauda ar testa sniedzēju. Programmā ir Google sniedzējs, bet neviens nav pieteicies.
+    ok('programmā ir Google sniedzējs, neviens nav pieteicies', await p.evaluate(async () => { const a = (await import('/src/account/auth.js')); return !!a.authProvider()?.driveToken && a.currentUser() === null; }));
     await p.evaluate(async () => {
       let user = { name: '<b>Testa lietotājs</b>', email: 'tests@example.com' };
       (await import('/src/account/auth.js')).setAuthProvider({ user: () => user, signOut: async () => { user = null; } });
     });
-    ok('pieteikts: konta iestatījumi, vārds kā teksts', (await p.$$eval('#infoBody dd', (l) => l.map((x) => x.textContent))).join() === '<b>Testa lietotājs</b>,tests@example.com' && !(await p.$('#infoBody dd b')));
-    ok('pieteikts: saites uz datiem un piekļuvi', await links() === 'konts-privatums,piekluve', await links());
+    const cards = () => p.$$eval('.account-card:not(.account-nav)', (l) => l.map((x) => x.id).join());
+    await p.waitForSelector('#cardAccount');
+    ok('pieteikts: pārskata bloki', await cards() === 'cardAccount,cardLicence,cardBeta,cardTrials,cardOffline,cardDrive', await cards());
+    ok('pieteikts: vārds un e-pasts kā teksts', (await p.$$eval('#cardAccount dd', (l) => l.map((x) => x.textContent))).join() === '<b>Testa lietotājs</b>,tests@example.com' && !(await p.$('#infoBody dd b')));
+    const sections = await p.$$eval('.account-nav a', (l) => l.map((a) => a.dataset.route).join());
+    ok('sānu izvēlnē piecas sadaļas', sections === 'konts,licence,konts-beta,konts-dati,konts-privatums', sections);
     await p.click('#signOut');
-    await p.waitForSelector('#infoBody a[data-route=pieteikties]');
-    ok('izejot atkal nav konta datu', !(await p.$('#infoBody dl')));
+    await p.waitForSelector('#info', { state: 'hidden' });
+    ok('pēc izrakstīšanās sākuma ekrāns', await p.evaluate(() => ['', '#/'].includes(location.hash)));
 
     // Vietējo datu lejupielāde un dzēšana.
     await p.evaluate(() => { location.hash = '#/konts-privatums'; localStorage.setItem('cits_projekts', '1'); }); await page(p, 'konts-privatums');
@@ -186,7 +190,7 @@ const G = {
     const broken = [];
     for (const r of PAGES) {
       await p.evaluate((x) => { location.hash = `#/${x}`; }, r); await page(p, r);
-      for (const href of await p.$$eval('#infoBody a[data-route]', (l) => l.map((a) => a.dataset.route))) if (href && ![...PAGES, ...MENU].includes(href)) broken.push(`${r} → ${href}`);
+      for (const href of await p.$$eval('#infoBody a[data-route]', (l) => l.map((a) => a.dataset.route))) if (href && ![...PAGES, ...MENU, ...NAV.solo, ...NAV.instructor].includes(href)) broken.push(`${r} → ${href}`);
     }
     ok('saturā nav nederīgu iekšējo saišu', !broken.length, broken);
     noErrors(p);
@@ -196,16 +200,16 @@ const G = {
     const p = await atHome(b);
     await p.focus('.brand');
     const seen = ['brand'];
-    for (let i = 0; i < 3; i++) { await p.keyboard.press('Tab'); seen.push(await p.evaluate(() => { const e = document.activeElement; return e.id || e.dataset.route; })); }
-    ok('Tab secība augšējā joslā un sākumlapā', seen.join() === 'brand,roleLink,menuBtn,safetyHex', seen);
+    for (let i = 0; i < 5; i++) { await p.keyboard.press('Tab'); seen.push(await p.evaluate(() => { const e = document.activeElement; return e.id || e.dataset.route; })); }
+    ok('Tab secība augšējā joslā un sākumlapā', seen.join() === 'brand,roleLink,studioLink,guideBtn,menuBtn,safetyHex', seen);
     await p.focus('#menuBtn'); await p.keyboard.press('Enter');
     for (let i = 0; i < 16; i++) await p.keyboard.press('Tab');
     ok('atvērta izvēlne neizlaiž fokusu aiz sevis', await p.evaluate(() => document.getElementById('navDlg').contains(document.activeElement) || document.activeElement === document.body));
     await p.focus('#navDlg a[data-route=par]'); await p.keyboard.press('Enter'); await page(p, 'par');
     ok('sadaļu var atvērt ar tastatūru, fokuss uz virsrakstu', await active(p) === 'infoHeading');
     await p.focus('#backHome'); await p.keyboard.press('Enter'); await p.focus('#menuBtn'); await p.keyboard.press('Enter'); await p.focus('#navDlg a[data-route=konts]'); await p.keyboard.press('Enter'); await page(p, 'konts');
-    await p.focus('#infoBody a[data-route=pieteikties]'); await p.keyboard.press('Enter'); await page(p, 'pieteikties');
-    ok('pieteikšanos var atvērt ar tastatūru', true);
+    await p.focus('#signIn');
+    ok('pieteikšanās poga ir sasniedzama ar tastatūru', await active(p) === 'signIn');
     const ring = await p.evaluate(() => { document.querySelector('#backHome').focus(); const s = getComputedStyle(document.activeElement); return `${s.outlineStyle} ${s.getPropertyValue('--w').trim()} ${s.getPropertyValue('--edge').trim()}`; });
     ok('fokuss ir redzams: mala pa pogas formu, bez taisnstūra', ring === 'none 3px #fff', ring);
     noErrors(p);

@@ -1,12 +1,15 @@
-// Sākumlapu dzīvie paraksti, vingrinājumu kartītes un sadaļas „Izstrādē” (maketi 08, 09, 15, 32).
+// Sākumlapu dzīvie paraksti un vingrinājumu kartītes (maketi 08, 09, 15).
 import { el, icon, markChoice, onChoice } from '../dom.js';
 import { put, putRaw, t } from '../i18n.js';
 import { audio } from '../audio.js';
 import { EXERCISES, exercise } from '../exercises.js';
 import { readShotCount } from '../menu.js';
 import { h } from '../shell/dom.js';
-
-export const WIP_ROUTES = ['izaicinajums', 'pamatkurss', 'duelis'];
+import { drill } from '../drills/catalog.js';
+import { sheetById } from '../targets/catalog.js';
+import { sheetsFor } from '../targets/fits.js';
+import { sheetImage } from '../targets/picture.js';
+import { sheetNames } from '../targets/sheetWatch.js';
 
 export const exerciseName = (ex, shots) => t(`ex.${ex.id}`, { n: shots });
 
@@ -18,7 +21,9 @@ export class Home {
     onChoice('exFilter', 'f', (f) => { audio.click(); this.filter = f; this.renderExercises(); });
   }
 
-  render({ safetyDone }) {
+  render({ safetyDone, daily, course }) {
+    putRaw(el('dailySub'), daily);
+    putRaw(el('courseSub'), course);
     const s = this.state;
     const ex = exercise(s.exercise);
     putRaw(el('trainSub'), exerciseName(ex, s.shotCount));
@@ -31,6 +36,7 @@ export class Home {
 
   // Vingrinājumu kartītes; lieto gan sadaļā „Vingrinājumi”, gan nodarbības 1. solī.
   cards(list, { selected, instructor }) {
+    this.instructor = instructor;
     return EXERCISES
       .filter((ex) => (list === 'all' || ex.group === list) && !(instructor && ex.id === 'free'))
       .map((ex) => this._card(ex, selected));
@@ -40,10 +46,13 @@ export class Home {
     const n = ex.id === 'custom' ? this.state.shotCount : ex.shots;
     const head = h('span', { class: 'ex-icon' });
     head.innerHTML = icon(ex.icon);
-    const parts = [head,
-      ex.wip ? h('span', { class: 'wip' }, t('common.wip')) : null,
+    // Kādu lapu vajag: attēls un nosaukums; brīvajam treniņam der jebkura.
+    const sheets = sheetsFor(ex.id), d = drill(ex.id), count = (d?.targets.count || 1) * (d?.duel ? 2 : 1);
+    const picture = sheets && h('img', { class: 'ex-sheet', src: sheetImage(sheetById(sheets[0])).src, alt: '' });
+    const parts = [h('span', { class: 'ex-top' }, head, picture),
       h('b', {}, ex.id === 'custom' ? t('ex.customTitle') : t(`ex.${ex.id}`, { n })),
-      h('span', { class: 'ex-about' }, t(`ex.${ex.id}About`, { n }))];
+      h('span', { class: 'ex-about' }, t(`ex.${ex.id}About`, { n })),
+      h('span', { class: 'ex-needs' }, sheets ? t('drill.sheetName', { name: `${count > 1 ? `${count} × ` : ''}${sheetNames(sheets)}` }) : t('sheet.any'))];
     let card;
     if (ex.id === 'custom') {
       const input = h('input', { type: 'number', min: 1, max: 100, inputmode: 'numeric', 'aria-label': t('common.otherCount'), placeholder: '1–100' });
@@ -58,7 +67,7 @@ export class Home {
       input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); apply(); } });
       card = h('div', { class: 'ex-card', 'data-ex': ex.id }, ...parts, h('div', { class: 'custom-row' }, input, use), error);
     } else {
-      card = h('button', { type: 'button', class: 'ex-card', 'data-ex': ex.id, disabled: !!ex.wip }, ...parts);
+      card = h('button', { type: 'button', class: 'ex-card', 'data-ex': ex.id }, ...parts);
       card.addEventListener('click', () => { audio.click(); this.onPick(ex); });
     }
     if (selected === ex.id) card.classList.add('selected');
@@ -69,10 +78,5 @@ export class Home {
     this.instructor = instructor;
     markChoice(el('exFilter'), 'f', this.filter);
     el('exList').replaceChildren(...this.cards(this.filter, { instructor }));
-  }
-
-  renderWip(route) {
-    put(el('wipTitle'), `wip.${route}`);
-    put(el('wipText'), `wip.${route}Text`);
   }
 }

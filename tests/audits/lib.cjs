@@ -47,7 +47,7 @@ const start = (p) => p.evaluate(() => {
   // Nodarbībā obligāts vārds un uzvārds: tukšos laukus aizpilda.
   document.querySelectorAll('#nameInputs input').forEach((input, i) => {
     if (input.value.trim().includes(' ')) return;
-    input.value = `User ${'ABCD'[i]}`;
+    input.value = `User ${'ABCDEFGH'[i]}`;
     input.dispatchEvent(new Event('input', { bubbles: true }));
   });
   const checks = document.querySelector('#safetyChecks');

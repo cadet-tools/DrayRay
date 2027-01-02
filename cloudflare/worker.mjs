@@ -2,7 +2,7 @@
 import { loginPage } from './login.mjs';
 
 const COOKIE = 'dryray_test', DAYS = 30, TRIES = 10, WINDOW = 10 * 60e3, encoder = new TextEncoder();
-const headers = (extra = {}) => ({ 'cache-control': 'no-store', 'x-robots-tag': 'noindex, nofollow', 'referrer-policy': 'same-origin', ...extra });
+export const headers = (extra = {}) => ({ 'cache-control': 'no-store', 'x-robots-tag': 'noindex, nofollow', 'referrer-policy': 'same-origin', ...extra });
 const hmac = secret => crypto.subtle.importKey('raw', encoder.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign', 'verify']);
 const hex = buffer => [...new Uint8Array(buffer)].map(b => b.toString(16).padStart(2, '0')).join('');
 const unhex = text => new Uint8Array(text.match(/../g).map(pair => parseInt(pair, 16)));
@@ -20,13 +20,13 @@ export class LoginGate {
     }
 }
 
-async function ticket(phrase) {
+export async function ticket(phrase) {
     const until = String(Date.now() + DAYS * 864e5);
     return until + '.' + hex(await crypto.subtle.sign('HMAC', await hmac(phrase), encoder.encode(until)));
 }
 // Parakstīts ar pašu frāzi: jauna frāze izraksta visas ierīces.
-async function allowed(request, phrase) {
-    const [, until, signature] = (request.headers.get('cookie') || '').match(new RegExp('(?:^|;\\s*)' + COOKIE + '=(\\d+)\\.([a-f0-9]{64})(?:;|$)')) || [];
+export async function allowed(request, phrase, cookie = COOKIE) {
+    const [, until, signature] = (request.headers.get('cookie') || '').match(new RegExp('(?:^|;\\s*)' + cookie + '=(\\d+)\\.([a-f0-9]{64})(?:;|$)')) || [];
     return !!until && Number(until) > Date.now() && crypto.subtle.verify('HMAC', await hmac(phrase), unhex(signature), encoder.encode(until));
 }
 // Salīdzina tā, lai pēc laika nevar noteikt, cik liela frāzes daļa bija pareiza.
@@ -35,19 +35,20 @@ async function same(a, b) {
     return crypto.subtle.verify('HMAC', key, await crypto.subtle.sign('HMAC', key, encoder.encode(a)), encoder.encode(b));
 }
 
-async function login(request, env) {
+// Tā pati ieeja testa videi un (ar citu frāzi un sīkdatni) īpašnieka tiesībām aprobācijā (control/aprobacija.mjs).
+export async function login(request, env, phrase = env.TEST_PHRASE, cookie = COOKIE, path = '/', room = 'test') {
     if (request.method !== 'POST') return new Response('Method not allowed', { status: 405, headers: headers() });
     const who = request.headers.get('cf-connecting-ip') || 'local';
-    const gate = env.GATE.get(env.GATE.idFromName('test'));
+    const gate = env.GATE.get(env.GATE.idFromName(room));
     const blocked = async failed => (await (await gate.fetch('https://gate/', { method: 'POST', body: JSON.stringify({ who, failed }) })).json()).blocked;
     if (await blocked(false)) return Response.json({ error: 'wait' }, { status: 429, headers: headers() });
     const body = await request.json().catch(() => null);
-    if (!await same(String(body?.phrase ?? '').trim(), env.TEST_PHRASE.trim())) {
+    if (!await same(String(body?.phrase ?? '').trim(), phrase.trim())) {
         await blocked(true);
         return Response.json({ error: 'wrong' }, { status: 403, headers: headers() });
     }
     return new Response(null, { status: 204, headers: headers({
-        'set-cookie': `${COOKIE}=${await ticket(env.TEST_PHRASE)}; Path=/; Max-Age=${DAYS * 86400}; HttpOnly; Secure; SameSite=Lax` }) });
+        'set-cookie': `${cookie}=${await ticket(phrase)}; Path=${path}; Max-Age=${DAYS * 86400}; HttpOnly; Secure; SameSite=Lax` }) });
 }
 
 export default {

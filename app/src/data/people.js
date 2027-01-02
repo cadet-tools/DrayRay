@@ -1,4 +1,5 @@
-// Ar QR pieteikušies dalībnieki (posms 03.e, lēmumi L3 un L4). Glabā tikai vadītāja pārlūkā.
+// Ar QR pieteikušies dalībnieki (posms 03.e, lēmumi L3 un L4). Glabā vadītāja pārlūkā; ar ieslēgtu sinhronizāciju
+// arī viņa paša Google Drive (sync/, lēmums L37).
 // Neko nedzēš pati: beidzoties vadītāja noteiktajam termiņam, ierakstu tikai atzīmē.
 import { cleanName } from '../storage.js';
 import { t } from '../i18n.js';
@@ -13,6 +14,18 @@ const clip = (v, max) => (typeof v === 'string' ? v.replace(/\s+/g, ' ').trim().
 const letters = (v) => /\p{L}/u.test(v);
 
 export const cleanFields = (list) => [...new Set((Array.isArray(list) ? list : []).map((v) => clip(v, LABEL_MAX)).filter(Boolean))].slice(0, FIELDS_MAX);
+
+// Lauki, kas jārāda un jāeksportē: pašreizējie un tie, kuros dalībniekam jau ir dati (lauks noņemts vai cits profils).
+export const fieldsOf = (fields, people) => [...new Set([...fields, ...people.flatMap((p) => Object.keys(p.values).filter((k) => p.values[k]))])];
+
+// Anketas lauka jauns nosaukums: dalībnieku ierakstītais paliek.
+export function renameField(list, from, to) {
+  for (const p of list) {
+    if (!p.values[from]) continue;
+    if (!p.values[to]) p.values[to] = p.values[from];
+    delete p.values[from];
+  }
+}
 
 // Anketa no telefona vai labojums. null, ja trūkst vārda vai uzvārda.
 export function cleanPerson(raw, fields) {
@@ -54,7 +67,9 @@ export function loadPeople() {
 export const fullName = (p) => cleanName(`${p.name} ${p.surname}`);
 
 export function savePeople(data) {
-  try { localStorage.setItem(KEY, JSON.stringify(data)); return true; } catch (_) { return false; }
+  try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (_) { return false; }
+  globalThis.dispatchEvent?.(new Event('dryray:data')); // sync/sync.js
+  return true;
 }
 
 // Tas pats telefons, sūtot vēlreiz, savu ierakstu aizstāj.

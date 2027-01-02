@@ -1,5 +1,7 @@
 import { getFrameData, applyExposureToImageData } from './laser.js';
 import { t } from './i18n.js';
+import { kindOf, targetSet } from './targets/codes.js';
+import { Twins } from './targets/twins.js';
 
 // Bez drošas adreses (localhost vai HTTPS) pārlūks kameru vispār nepiedāvā.
 export const cameraSupported = () => !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
@@ -9,9 +11,14 @@ export const cameraSupported = () => !!(navigator.mediaDevices && navigator.medi
 export const PHONE_CAMERA = 'phone';
 export const isPhoneCamera = (id) => typeof id === 'string' && /^phone(-\d+)?$/.test(id);
 const phones = new Map(); // id → { track, label, users: kameru vadības, kas to lieto }
+// Datora saņemtie kadri sekundē no katra telefona; null vai nav: vēl nav izmērīts.
+const phoneRates = new Map();
+export const setPhoneFps = (id, fps) => { if (fps === null) phoneRates.delete(id); else phoneRates.set(id, fps); };
+export const phoneFps = (id) => phoneRates.get(id) ?? null;
 
 export function setPhoneCamera(id, track, label = '') {
   const old = phones.get(id);
+  phoneRates.delete(id);
   if (track) phones.set(id, { track, label, users: new Set() }); else phones.delete(id);
   // Celiņa aizvēršana attālinātā savienojumā „ended” neizsauc, tāpēc paziņo paši.
   old?.users.forEach((cam) => cam._onTrackEnded(cam.track));
@@ -65,8 +72,46 @@ export function cameraErrorKey(error) {
   }
 }
 
+// Kāpēc attēlā nekas nav saskatāms: 'hand' (sarkanīgs, kā roka uz objektīva), 'dim' (tumšs) vai '' (kaut ko redz).
+// Gaišs vienkrāsains attēls ir siena vai griesti, nevis aizsegta kamera, tāpēc arī ''.
+// Salīdzina 32 × 18 laukumu vidējo gaišumu, tāpēc kameras troksnis netraucē.
+export function blindKind({ data, width, height }) {
+  const cols = 32, rows = 18, cells = [];
+  let red = 0, green = 0, blue = 0;
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    let sum = 0;
+    for (let k = 0; k < 36; k++) {
+      const x = Math.floor((c + (k % 6 + 0.5) / 6) * width / cols), y = Math.floor((r + (Math.floor(k / 6) + 0.5) / 6) * height / rows);
+      const i = (y * width + x) * 4;
+      sum += data[i] + data[i + 1] + data[i + 2];
+      red += data[i]; green += data[i + 1]; blue += data[i + 2];
+    }
+    cells.push(sum / 108);
+  }
+  let edges = 0;
+  for (let i = 0; i < cells.length; i++) {
+    if ((i + 1) % cols && Math.abs(cells[i] - cells[i + 1]) > 10) edges++;
+    if (i + cols < cells.length && Math.abs(cells[i] - cells[i + cols]) > 10) edges++;
+  }
+  if (edges > 6) return '';
+  const n = cells.length * 36, light = (red + green + blue) / 3 / n;
+  if (light > 12 && red > 1.6 * Math.max(green, blue)) return 'hand';
+  return light < 80 ? 'dim' : '';
+}
+
 // Viena fiziska kamera. Vienu CameraController var koplietot vairāki šāvēji
 // (kad 1 kamera detektē vairākus mērķus).
+// Kodi, kas vienā kadrā redzami divās vietās: kamerai priekšā ir divas lapas ar vienu numuru.
+// Salīdzina nenogludinātos marķierus; tuvāk par vienu marķieri tas ir tas pats, atrasts divreiz.
+export function doubledIds(markers) {
+  const out = new Set();
+  markers.forEach((a, i) => markers.slice(i + 1).forEach((b) => {
+    const side = Math.max(...a.corners.map((c) => Math.hypot(c.x - a.center.x, c.y - a.center.y))) * 1.5;
+    if (a.id === b.id && Math.hypot(a.center.x - b.center.x, a.center.y - b.center.y) > side) out.add(a.id);
+  }));
+  return out;
+}
+
 export class CameraController {
   constructor(config) {
     this.config = config;
@@ -104,10 +149,13 @@ export class CameraController {
     this.baseExposure = null;     // fiksētā ekspozīcija (0..1 no diapazona), pret kuru darbojas slīdnis
     this.exposureScale = 1;
     this._markerSmooth = new Map();
+    this.kinds = [];              // redzamie lapu veida kodi (targets/codes.js KIND_IDS)
+    this.twins = new Twins();
     this.markersFrame = 0;
     this.motionLevel = 0;
     this.dark = false;            // attēls ir melns (kamera aizsegta, aizņemta vai par īsa ekspozīcija)
     this._darkSince = null;
+    this._resetView();
     this._released = false;       // ekspozīcija jau atgriezta uz automātisko
     this._frameNo = 0;
   }
@@ -273,6 +321,7 @@ export class CameraController {
     this.manualLocked = false;
     this.dark = false;
     this._darkSince = null;
+    this._resetView();
     this._released = false;
     const constraints = {
       video: { width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 60 } }
@@ -424,6 +473,37 @@ export class CameraController {
     return true;
   }
 
+  _resetView() {
+    this.covered = '';            // attēlā nekas nav saskatāms: 'hand' | 'dim' (blindKind)
+    this.frozen = false;          // kamera ir ieslēgta, bet jauni kadri nenāk
+    this._flatSince = null;
+    this._frames = null;
+    this._frameAt = null;
+    this._viewAt = null;
+  }
+
+  // Tikai paziņojumam logā: vai kamera ir aizsegta vai apstājusies. Uztveršanu tā nemaina.
+  // Atgriež true, ja stāvoklis tikko mainījies.
+  checkView(now = performance.now()) {
+    if (!this.frameData || (this._viewAt != null && now - this._viewAt < 250)) return false;
+    // Pēc paslēptas cilnes skaita no jauna.
+    if (this._viewAt == null || now - this._viewAt > 1500) { this._frameAt = this._frames = null; this._flatSince = null; }
+    this._viewAt = now;
+    const frames = this.video.getVideoPlaybackQuality?.().totalVideoFrames;
+    // Skaitītājam vismaz reizi jāpakustas, citādi pārlūks to nedod.
+    if (this._frames != null && frames !== this._frames) this._frameAt = now;
+    this._frames = frames ?? null;
+    const frozen = this._frameAt != null && now - this._frameAt >= 3000;
+    // IR kamerai ar filtru gandrīz tukšs attēls ir normāls.
+    const blind = this.profile !== 'ir' && !this.markers.length ? blindKind(this.frameData) : '';
+    if (blind) this._flatSince ??= now; else this._flatSince = null;
+    const covered = this._flatSince != null && now - this._flatSince >= 2000 ? blind : '';
+    if (frozen === this.frozen && covered === this.covered) return false;
+    this.frozen = frozen;
+    this.covered = covered;
+    return true;
+  }
+
   // Ja attēls ir melns un ekspozīciju fiksējām mēs (vai cita programma), atgriež automātisko.
   // Tikai web kamerai: IR kamerai ar filtru tumšs attēls ir normāls.
   async releaseExposure() {
@@ -458,7 +538,13 @@ export class CameraController {
     }
     const imageData = this._readFrame(this.arucoCtx, this.arucoCanvas);
     this.arucoCtx.putImageData(imageData, 0, 0);
-    return reader.detect(this.arucoCanvas, 1 / aw, 1 / ah);
+    const res = reader.detect(this.arucoCanvas, 1 / aw, 1 / ah);
+    // Lapu veida kodi atsevišķi: mērķa vietu tie nenosaka, un vienāds var būt uz vairākām lapām.
+    this.kinds = res.markers.filter((m) => kindOf(m.id));
+    const corners = res.markers.filter((m) => !kindOf(m.id));
+    const { markers, changed } = this.twins.pick(corners, this, doubledIds(corners), performance.now());
+    for (const n of changed) for (const id of Object.values(targetSet(n))) this._markerSmooth.delete(id);
+    return { ...res, markers };
   }
 
   // Palaiž ArUco detektēšanu augstākā izšķirtspējā, atjauno this.markers.
@@ -467,6 +553,7 @@ export class CameraController {
     this._reader = reader;
     const res = this._detect(reader);
     if (res.ready) {
+      this.doubled = doubledIds(res.markers);
       const motion = this._markerMotion(res.markers);
       this.motionLevel = this.motionLevel
         ? this.motionLevel * 0.55 + motion * 0.45

@@ -2,6 +2,16 @@
 
 Izvērtēts 2026-12-22 versijai 0.15.0, papildināts versijai 0.17.0. Tabulas rindas pārbauda `tests/audits/stabilitate.cjs … bezsaiste` ar atslēgtu internetu un imitētu kameru.
 
+> Izvērtējums ir no 0.17.0. Kopš tā: sēriju vēsture ierīcē ir (0.22.0), izglītības sadaļa ir arhīvā. 01.01.2027.: licences apliecība bez interneta uz 30 dienām ir 1.0; Jāņa atbilde uz L36: „jā un principā visam jāstrādā bez interneta”.
+
+## Stāvoklis 01.01.2027. (pārbaudīts kodā; noteicošais, zemāk ir vēsture)
+
+- **Testa un publiskajā vidē OpenCV.js jau ir vietnes pašas fails** ar fiksētu versiju 4.12.0 (`cloudflare/build-test.cjs`, kopš 23.12.2026.). Tāpēc jau atvērtā treniņa lapā mērķa atrašana un lāzera uztveršana internetu neprasa. Jāņa mēģinājumi ar īstu kameru šajās vidēs notika ar šo kopiju.
+- **Trūkst (03-15):** lapu nevar atvērt vai pārlādēt bez interneta, jo nav service worker. Gatavs sākums ir zarā `claude/project-thread-mwjxn4-03f`, commit `34b9fab` (`cloudflare/offline.cjs`); jāpārnes uz jauno kodu.
+- **Trūkst (03-15):** datorā palaistā versija (`npm start`) OpenCV.js vēl ņem no `docs.opencv.org`; jālieto tā pati 4.12.0 kopija.
+- **Trūkst (03-14):** datora un telefona savienojums bez interneta (QR abos virzienos).
+- Internetu vajag tikai: pirmajai atvēršanai, pieteikšanās un Drive sinhronizācijai, licences saņemšanai (pēc tam apliecība 30 dienas).
+
 ## Īsā atbilde
 
 **Izglītības režīms** bez interneta strādā pilnībā: tas neko neielādē no ārpuses.

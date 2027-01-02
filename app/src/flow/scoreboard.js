@@ -18,6 +18,7 @@ const read = (key) => { try { return JSON.parse(localStorage.getItem(key) || 'nu
 const write = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch (_) { /* krātuve pilna: paliek atmiņā */ } };
 
 let memory = []; // sērijas, ja rezultātu glabāšana privātuma iestatījumos izslēgta
+addEventListener('dryray:owner', () => { memory = []; });
 // Jauna nodarbība sāk jaunu tablo; bez nodarbības glabā līdz „Notīrīt”.
 let lessonKey = () => 'free';
 

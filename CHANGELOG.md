@@ -2,6 +2,416 @@
 
 Numerācijas kārtība un vēsturisko versiju numuri: [docs/DRYRAY_VERSIJAS.md](docs/DRYRAY_VERSIJAS.md). Iekavās ir [audita](docs/DRYRAY_AUDIT.md) punkti.
 
+## [0.94.0] – 2027-01-02 (testa vidē)
+
+Pēc īpašnieka apstiprinātā maketa (L61). Pārbaudīts tikai imitēti.
+
+- Sākuma ekrāns nepieslēgtam: pirmajā ekrānā tikai pieslēgšanās, animēta bultiņa uz info bloku par DRYRAY ar animētām ikonām.
+- Sākuma, pieslēgšanās un abonementu lapā: šūnu fons ar sabiezējumu pie kursora, tēmēklis peles kursora vietā, klikšķis brīvā vietā ir „šāviens” ar skaņu; pēc septiņiem pēc kārtas „Enemy down” (skaņu var izslēgt; „mazāk kustību” iestatījumā ekrāns nekustas).
+- Jauna lapa „Abonementu plāni” (individuāliem un organizācijām, cenas XX.XX EUR, pogas „Izstrādē”); pēc pieslēgšanās no sākuma ekrāna to parāda, ja licences nav.
+- Google poga sākuma ekrāna stilā; Google paša poga pēc klikšķa ir tumša, bez konta vārda un e-pasta.
+- Ritjosla dizaina krāsās, skaņas slēdzis augšējā joslā; viss tikai sākuma, pieslēgšanās un abonementu lapā, treniņa un nodarbības ekrāni nav mainīti.
+
+## [0.93.0] – 2027-01-02 (testa vidē)
+
+- B-26: kur ir licences kontrole (testa vidē), bez pieslēgšanās nav pieejama ne izvēlne, ne ceļvedis, ne kāda sadaļa pēc adreses, ne mērķu drukas, projektora un izstrādātāja lapas. Paliek pieslēgšanās, pievienošanās nodarbībai ar kodu vai QR, „Kā iegūt licenci”, privātuma politika un noteikumi. Tā ir saskarnes slēdzene; datus un tiesības sargā serveris.
+- DRYRAY ADMIN savā adresē pārbūvēts pēc apstiprinātā maketa (L57): galvene ar versiju, valodu un konta izvēlni, sānu navigācija (Pārskats, Lietotāji, Licences, Izmēģinājumi, Beta testētāji, Statistika, Sistēma un audits), kartītes, tabulas, telefonā bloki. Ielādējot nerāda nulles; servera kļūdā ir paziņojums un „Mēģināt vēlreiz”.
+- Jauns: licences, kas drīz beidzas, licenču stāvokļi, anketu iesniegumi, darbību žurnāls, ADMIN sesijas ar anulēšanu; „Iziet” anulē sesiju serverī (migrācija `0007`).
+- Publiskās vides kolonna un rezerves kopiju statuss godīgi rāda, ka to vēl nav. Pārbaudīts tikai imitēti.
+
+## [0.92.0] – 2027-01-02 (testa vidē)
+
+- Vienā pārlūkā vairākiem kontiem katram ir savi dalībnieki, grupas, profils, kursa progress, nodarbība, rezultāti, scenāriji un sinhronizācijas izvēle; izrakstoties konta datus nerāda, atkal pieslēdzoties tie ir vietā. Eksports un „Izdzēst datus” skar tikai savu kontu (B-21). Tā ir nodalīšana programmā, ne šifrēšana.
+- Iestatījumu un privātuma lapas teksts atbilst sinhronizācijai (B-22); telefonā vadītāja adreses pārvēršas par sākumu ar atbilstošu nosaukumu (B-23).
+- Saglabājot grupu ar esošu nosaukumu, prasa apstiprinājumu; pārdēvēta vai noņemta anketas lauka dati nepazūd; vadītāja iesāktais teksts nepazūd, kad piesakās cits; „Dzēst vēsturi” dzēš tikai redzamās sērijas; pārlūka „Atpakaļ” aizver atvērtu logu; teksti par datu glabāšanu atbilst sinhronizācijai; atjaunota palīdzība un instrukcijas (B-15 līdz B-20, Outland konts).
+- Vides žetonu pie logotipa vairs nav nekur; testa vidē atgriezta agrākā mazā zīme augšā centrā „TESTA VIDE · versija” (arī ADMIN adresē), publiskajā vidē zīmes nav (L54).
+- Sākuma ekrāns pēc apstiprinātā maketa: „Pieslēgties ar Google” (izmēģinājumu skaits no ADMIN iestatījumiem) un „Pievienoties nodarbībai, Bez konta” kā divas vienādas kartītes; zem tām „Demonstrācija” (Izstrādē) un „Kā iegūt licenci”; galvenē ceļvedis un izvēlne.
+- „Mans konts” pēc maketa: sānu navigācija (Pārskats, Licence un izmēģinājumi, Beta programma, Dati un sinhronizācija, Privātums); licences statuss, termiņš un brīdinājumi, licenču vēsture, izmēģinājumu limits un atlikums, bezsaistes apliecības statuss, Google Drive. Nepieslēgtam tās vietā ir pieslēgšanās; izrakstīšanās atgriež sākumā.
+- Testa serveris paša konta atbildē pievieno izmēģinājumu limitu, licenču vēsturi, iesniegtās anketas un atbrīvojumus (bez kodiem un piezīmēm, bez jaunas datu glabāšanas).
+- Pārbaudīts tikai imitēti.
+
+## [0.91.0] – 2027-01-02 (testa vidē)
+
+- Testa vidē DRYRAY ADMIN ir savā adresē `dryray-admin-test.cadet-latvia.workers.dev` (Worker `dryray-admin-test`) aiz Cloudflare Access: serveris pārbauda Access parakstu un to, ka identitāte ir īpašnieks (standarts S06, S07). Kamēr Access nav piesaistīts, adrese ir slēgta un ADMIN darbojas programmā kā līdz šim.
+- Pēc pirmās sekmīgās ieejas jaunajā adresē publiskais API īpašnieka darbības vairs nepieņem; programmā paliek saite uz ADMIN. Lietotājiem, beta testētājiem un dalībniekiem nekas nemainās. Pārbaudīts tikai imitēti.
+
+## [0.90.0] – 2027-01-02 (testa vidē)
+
+- Pie logotipa ir vides žetons (publiskā, testa vai lokālā vide).
+- Testa vidē viss sākas ar pieslēgšanos: bez tās sākuma ekrānā nav izvēles „Individuāli / Vadītājs” (izņemot derīgu apliecību šajā pārlūkā un aprobācijas režīma īpašnieku). Pievienošanās nodarbībai paliek bez konta.
+- Sākuma ekrānā ir tā pati galvene kā pārējā programmā: konts, Studio, ceļvedis un izvēlne.
+- Izmēģinājumus skaita arī ierīcei (nejauša atzīme pārlūkā, migrācija 0006): jauns konts tajā pašā pārlūkā jaunus nedod; īpašnieks var piešķirt papildu. Cita ierīce vai notīrīts pārlūks to apiet.
+- Treniņu vēsture pieder kontam: citam kontam to nerāda, eksportā un Drive kopijā ir tikai sava; bez licences jaunu vēsturi neglabā. Dalībnieku un grupu saraksti kontam vēl nav piesaistīti. Pārbaudīts tikai imitēti.
+
+## [0.89.0] – 2027-01-02 (testa vidē)
+
+- Viena pilna DRYRAY licence (standarts V1.1, S08): atsevišķas personīgās un vadītāja licences vairs neveido; esošās licences, termiņi un vēsture saglabāti (migrācija 0004).
+- Trīs termiņa veidi (S09): dienas no pirmās aktivizācijas, fiksēts periods, bez termiņa. Beztermiņa jāizvēlas nepārprotami.
+- Licenci var piešķirt pēc e-pasta pirms pirmās pieslēgšanās; atsaukšanai vajag iemeslu; neizmantotu kodu var anulēt.
+- Lietotājs redz, vai licence gaida sākumu, ir apturēta, atsaukta vai beigusies, un no 30 dienām pirms beigām atlikušo laiku.
+- Izmēģinājumus regulē ADMIN (S11): reižu skaits, dienas no pirmās reizes un papildu izmēģinājumi vienam lietotājam; sāktos maiņa nesaīsina. Pārbaudīts tikai imitēti.
+- Testa servera vecie dati dzēsti, lai pārbaude sāktos no nulles (migrācija 0005, L48); pārejas perioda nav. Pirms migrācijām darbplūsma pieraksta D1 atjaunošanas punktu.
+
+## [0.88.0] – 2027-01-02 (testa vidē)
+
+- Sākuma ekrānā redzami 2 bezmaksas izmēģinājumi, Google pieslēgšanās un licences stāvoklis; konta lapā licence un koda aktivizēšana (L46).
+- Testa vidē ieslēgta piekļuves kontrole: bez izmēģinājuma vai licences nevar sākt jaunu treniņu vai nodarbību; iesāktu neaptur, rezultāti paliek pieejami.
+- DRYRAY ADMIN: Pārskats, Lietotāji, Licences, Statistika un sistēma; licenci var izsniegt tieši no lietotāju saraksta.
+- Licences, izmēģinājumi un beta statuss piesaistīti iekšējam DRYRAY lietotāja ID (migrācija 0003, L45). Pārbaudīts tikai imitēti.
+
+## [0.87.0] – 2027-01-02 (testa vidē)
+
+- Beta testētāju programma (L44, 10. posms): programmas nosacījumi pirms beta licences aktivizēšanas; atgriezeniskās saites anketas (#/anketa), kas gaida arī bez interneta; neaizpildīta obligātā anketa liedz sākt tikai jaunu sesiju.
+- DRYRAY ADMIN: sadaļa „Beta testētāji” ar anketu veidotāju, testētāju sarakstu, atbildēm, kopsavilkumu, filtriem un CSV; licenci var apturēt un beta licenci pārveidot.
+- Datubāzes migrācija 0002; privātuma politika un noteikumi papildināti. Pārbaudīts tikai imitēti.
+
+## [0.86.0] – 2027-01-02 (testa vidē)
+
+- Trases ar stacijām (06-03): Studio „Jauna trase” saliek 2–8 stacijas, katrai savs uzdevums, mērķis un kamera vai telefons. Rezultātā pārejas un šaušanas laiks katrā stacijā, kļūdas un kopējais laiks ar sodu (parasti 5 s par kļūdu). Darbojas individuāli un vadītāja nodarbībā.
+- Ja trases vidū pazūd tās stacijas kamera, kurā šauj, pulkstenis apstājas un pēc atjaunošanas trasi var turpināt.
+- Scenāriju bez saglabāšanas var izmēģināt arī vadītāja nodarbībā: to ieslēdz Studio vai sagatavošanas skatā, un vēsturē un tablo nekas netiek ierakstīts. Nodarbībai ar pieteiktiem dalībniekiem rezultātus saglabā vienmēr.
+- Brīvajā treniņā lapai ar zonām rāda punktus pēc tās zonām, arī rezultātā (07-08). Gredzenu lapai brīvajā treniņā punktu nav, tāpat kā līdz šim; brīvo treniņu nesaglabā.
+- Kamera atpazīst lapas ar visiem numuriem 1–48 (07-07). Vienam cilvēkam reizē ir līdz 12 mērķiem; izvēlē 13–48 atver atsevišķa poga. Pārbaudīts tikai ar imitētu kameru.
+
+## [0.85.0] – 2027-01-02 (testa vidē)
+
+- Licences (10-01, 10-03, 10-04), tikai testa videi: DRYRAY API uz Cloudflare Workers un D1 (lietotāju reģistrs, aktivizācijas kodi, 30 dienu apliecība, dienas lietojuma skaitītāji) un īpašnieka panelis DRYRAY ADMIN. Beta testētāja statuss un terminēta bezmaksas licence ar filtru un statistiku. Sākšanu vēl nebloķē. Privātuma politika papildināta.
+
+## [0.84.0] – 2027-01-02 (testa vidē)
+
+- Sinhronizācija ar Google Drive (04-04, 04-06): profila segvārds, individuālie rezultāti un to dzēšana, vingrinājums, šāvienu skaits un pamatkursa progress starp viena lietotāja ierīcēm. Stāvoklis redzams konta lapā. Vadītāja grupas, dalībnieki ar vārdiem un nodarbību rezultāti sinhronizējas arī, ar dzēšanu (04-08), bet tikai šifrēti ar atsevišķu vismaz 12 zīmju paroli; paroli atjaunot nevar. Ielikts īpašnieka Google klienta ID: poga „Pieteikties ar Google” ir ieslēgta. Pārbaudīts tikai ar imitētu Google.
+- Privātuma politika un noteikumi papildināti.
+- Testa un publiskās vides lapa pēc pirmās ielādes atveras bez interneta (03-15), ar mērķa atpazīšanas bibliotēku. Ar internetu vienmēr ielādē jaunāko versiju. Pārbaudīts tikai ar imitāciju.
+- Ielādes laikā vairs nerāda tekstu par START_WINDOWS.bat (B-14).
+- Bezmaksas izmēģinājumi ir divi, nevis trīs (10-05).
+
+## [0.83.0] – 2027-01-02 (testa vidē)
+
+- Studio scenāriju var atvērt sagatavošanā: vadītāja nodarbībai vai individuāli. Vingrinājums, attālums, pozīcijas un noteikšana jau ir ielikti, un pirms sākuma visu var mainīt.
+- „Izmēģināt bez saglabāšanas”: individuāli izšauj scenāriju, neko neierakstot vēsturē.
+- Rezultātos, vēsturē un CSV redzams scenārijs; vēsturi var filtrēt pēc tā, un scenārija skatā ir ar to šautās sērijas.
+- Studio jauna cilne „Iestatījumi”: no dalībnieka loga tā maina tikai šo logu, citur kopīgos iestatījumus. Tur ir arī aprīkojuma pārskats un skaidrojums, kurš iestatījums ko nosaka.
+- Iestatījumu profili: saglabā iestatījumus ar nosaukumu un ieliek ar vienu pogu.
+- Jauktos vingrinājumus var šaut vadītāja nodarbībā: programma katram dalībniekam iedala mērķus, punktus skaita katrai daļai un kopā.
+- Šaurākā ekrānā Studio atver arī no treniņa iestatījumiem.
+- Izdzēsts scenārijs vai profils atstāj atzīmi, lai tas neatgrieztos, kad būs sinhronizācija ar Google Drive.
+- Labots novecojis Studio teksts par punktiem pēc zonām.
+
+## [0.82.0] – 2026-12-31 (testa vidē)
+
+- Mērķa maiņa sērijas laikā: lēnā datorā, pagriežot kameru, vairs nerodas viltus trāpījums; pirms ieskaitīšanas lapas vietu izmēra no jauna. Citur uztveršana nav mainīta.
+- Jauktā vingrinājuma rezultātu tabula ietilpst telefonā.
+- Balss komandas atpazīst arī klusāk un no tālākas vietas. Mērīts ar īstu cilvēku ierakstiem un imitētu attālumu; ar īpašnieka mikrofonu vēl nav pārbaudīts. Agrāk mācītie vārdi jāiemāca no jauna.
+- Sākšanai un apturēšanai der savs vārds jebkurā valodā; katru var mācīt atsevišķi. Mācot daļu paraugu ņem no treniņa vietas, ar skaņas signālu par katru.
+- Skaņas stipruma josla, vērtējums (par klusu, laba, par skaļu, apkārt skaļi) un mikrofona izvēle. Mikrofonu var pārbaudīt arī bez mācīšanas.
+- Izmēģinot programma pasaka, ja vārdu nesaprata, un to var pievienot paraugiem.
+- Piecas komandas, ko saka programma, var ierakstīt savā balsī; ieraksti paliek šajā pārlūkā.
+- „Stop, stop!” un „Stop!” uzreiz pēc citas runas aptur. Ja „sākt” ir dzirdēts, bet sākt nevar, programma to pasaka.
+- Vadības lapa ir iekrāsota arī lielajā kameras skatā: zils laukums, stūru kodi un pogas krāsās, tāpat kā mazajā lodziņā. Agrāk lielajā skatā tā bija tikai aptumšota ar raustītu līniju un izskatījās neatrasta.
+- Kodu cipari, uzraksts „AUGŠA”, trāpījumu punkti ar numuriem, kustības līnija un līniju biezums pielāgojas lapas izmēram kameras attēlā; maza lapa vairs nav aizsegta.
+- Studio var pats salikt jauktu vingrinājumu no 2–4 daļām, piemēram, gredzenus un figūras. Katrai daļai izvēlas vingrinājumu, šāvienu skaitu vai punktus par pareizu trāpījumu un laika limitu.
+- Kārtība: „Visi reizē” vai „Pēc kārtas”. Pēc kārtas vienu lapu var lietot vairākām daļām.
+- Punktus skaita katrai daļai atsevišķi un kopā. Rezultātā un vēsturē katrai daļai ir savs mērķis ar trāpījumiem.
+- Katram logam ir savas daļas lapa. Ja lapas noliktas otrādi, logi samainās paši; „Sākt” ir pieejams, kad katrā logā atpazīta vajadzīgā lapa.
+- Pagaidām tikai individuālajā vidē. Dueļus, kārtu vingrinājumus un tos, kam pašiem vajag vairākus mērķus, jauktajā likt nevar.
+
+## [0.81.1] – 2026-12-31 (iekļauts 0.82.0)
+
+Mērķa meklēšana (zars `claude/project-thread-tdnnrq`):
+
+- Kad mērķis pazūd, skats atiet no pietuvinājuma un meklē visā attēlā. Iepriekšējo mērķi un kamerā vēl nebijušu lapu pieņem automātiski; par citu brīvu lapu pēc 3 s jautā „Izmantot” / „Neizmantot”. Cita dalībnieka lapu paņemt nevar.
+- Iestatījumos jauns slēdzis ar skaidrojumu (sākumā izslēgts): sērijas laikā kameru drīkst pagriezt uz citu mērķi. Iepriekšējie trāpījumi paliek, jaunos skaita otrajam mērķim, un rezultātā ir tabula pa mērķiem.
+- „Netvert”: ja vienai kamerai ir vairāki mērķi, katru rāda pietuvinātu savā loga daļā. Ar „Tvert” attēls ir kā līdz šim.
+- Ja kamerā ir vingrinājumam derīga lapa, programma to paņem, nevis paliek pie nederīgās. Ja divām lapām ir viens numurs, to pasaka un piedāvā drukāt ar citu numuru.
+
+Lapu kodi (zars `claude/project-thread-phb69s`):
+
+- Ja kamerā ir divas lapas ar vienu numuru, programma ņem vingrinājumam derīgo. Sākt neļauj tikai tad, ja der abas vai nav skaidrs, kura.
+- Jaunām mērķu lapām apakšā pa vidu ir piektais kods, kas pasaka lapas veidu. Stūru kodi nav mainīti: agrāk drukātās lapas der, tām veidu nosaka pēc zīmējuma. Vadības lapām veida koda nav.
+- Drukājot programma piedāvā nākamo numuru (1–8), nevis vienmēr 1. Drukas lapā numuru var izvēlēties pats.
+
+Brīdinājumu kartītes parādās tikai savā situācijā un tajā attēlā, uz kuru tās attiecas.
+
+- Tukša, gaiša siena vairs nav „Kamera ir aizsegta”, bet „Mērķis nav redzams”. „Kamera ir aizsegta” ir tikai sarkanīgam attēlam bez malām (roka); ja attēls ir vienkārši tumšs, kartīte saka „Kamera aizsegta vai ir tumšs”, un melnam attēlam „Kameras attēls ir melns”.
+- Kamēr kamera redz kaut vienu mērķa kodu, to par aizsegtu nesauc, arī ja attēls ir ļoti tumšs (IR kamera).
+- Papildu kamerām kartīte ir to pašu attēlā, arī ar atjaunošanu. Agrāk tur bija tikai paraksts.
+- Ja kadrā ir cita numura lapa, padoms nosauc abus numurus.
+- Aizņemtai kamerai savs zīmējums, telefona kamerai savs padoms. Rezultātu skatā kartīšu nav.
+- Nepareizai lapai ir animēta kartīte „Nav īstais mērķis” un atsevišķs lodziņš: „Atrasts” ar dzīvu kameras attēlu un „Vajag” ar vingrinājuma lapu. Kartītē ir poga „Drukāt vajadzīgo lapu”. Šaurā joslā rakstītā paziņojuma vairs nav.
+- Uz nepareizas lapas mērķa krāsojumu, „AUGŠA” un figūras vairs nezīmē: ap to ir tikai sarkani stūri. Ja nepareizajai lapai aizsedz stūrus, tā paliek nepareiza, līdz kamera redz veselu derīgu lapu (agrāk pēc brīža rādīja „Gatavs” un figūras).
+- Pirms sērijas kamerai jāredz vismaz trīs no četriem stūra kodiem. Ja divi ir aizsegti, kartīte saka „Mērķis ir aizsegts” un sākt nevar. Sērijas laikā kā līdz šim pietiek ar diviem, lai roka sēriju neaptur.
+- Vadības lapas poga nostrādā, kad lāzers tajā trāpa divas reizes 3 sekunžu laikā, lai roka lapas priekšā to nenospiestu (B-13). Pēc pirmā trāpījuma lodziņā ir „VĒL 1×”, paziņojums un skaņa. Der divi īsi uzplaiksnījumi, divreiz iedegts lāzers vai degošs lāzers, ko aizved prom un atgriež. Uz jaunām lapām rakstīts „TRĀPI 2×”; jau izdrukātās der arī turpmāk.
+- Iestatījumos (un treniņa sākumā) izvēle „Vadības lapas poga”: 2 trāpījumi (sākumā) vai 1. Lodziņš, paziņojumi, Studio un jaunas izdrukas atbilst izvēlei.
+- Vadības lapa der visos vingrinājumos. Vingrinājumā vai tad, ja šauj viens, der jebkura vadības lapa, arī ar cita dalībnieka numuru; agrāk tādas lapas lodziņu nerādīja un brīvajā treniņā un sērijās to nepieņēma.
+- Ja vingrinājumu sākt nevar (nav mērķa vai lapa ir nepareiza), vadības lapa pasaka iemeslu un poga lodziņā ir pelēka. Agrāk tā rakstīja „sākt”, bet nekas nesākās.
+- Vadības lapas lodziņu var aizvilkt līdz visām loga malām, arī līdz pašai augšai.
+- Ja vienai personai ir vairāki mērķi, katram ir pilns zīmējums: krāsojums, „AUGŠA”, gredzeni vai figūras, stūra kodi un nosaukums. Agrāk pilnu zīmējumu rādīja tikai laukā „Mērķis” izvēlētajam.
+- Ja jebkurš no šiem mērķiem pakustas, pazūd vai ir aizsegts, kartīte nosauc tā numuru. Kad pakustināts papildu mērķis nostājas, programma pārņem jauno vietu, kā jau galvenajam mērķim (agrāk trāpījumus rēķināja pēc vecās vietas).
+- Viena dalībnieka skatā attēla pogas (telefons, mērķis, tuvināt, iestatīt, pilnekrāns) ir rindā virs attēla kā vadītāja logos, nevis kolonnā uz tā. Panelis „Mērķis un kamera” vairs nav aizsegts.
+- Rezultātā ļoti zems mērķa attēls (četri logi un atvērti iestatījumi mazā ekrānā) vairs nerada paziņojumu „Negaidīta kļūda”.
+- Izmēra rokturiem starp logiem, kameru attēliem un pie sānu paneļa līnija ir visā robežas garumā, ne tikai rokturī (06-23).
+
+## [0.81.0] – 2026-12-31 (bija testa vidē)
+
+Iekļauj arī 0.77.1–0.80.1; tie atsevišķi testa vidē nav bijuši.
+
+- Vadības lapas lodziņā rakstīts, kura lapa tā ir un ko tā vada: „Lapa 2 · Dalībnieks 2” vai „Universālā · Visi”. Ja kamera redz vēl kādu šī dalībnieka lapu, zem lodziņa tā nosaukta (piemēram, „Arī: Universālā · Visi”).
+- Vadības lapas lodziņā ir tā pati sarkanā maska kā mērķiem, bet pēc lapas pašas sliekšņa: redzams, kur lāzeru tobrīd var neuztvert. Ja kamera lapas kodus neredz, sarkans ir viss laukums.
+- Drukātajai vadības lapai liels uzraksts „LAPA 2” vai „VISI”. Jau izdrukātās lapas der arī turpmāk.
+- Vingrinājumu sarakstā katrai kartītei ir vajadzīgās lapas attēls, nosaukums un skaits.
+- „Atmiņa”: arī skatā „Grafiskais” visa lapa ir zilgani iekrāsota kā kameras attēlā, un iegaumējamās figūras izceltas atsevišķi.
+- „Ķīlnieks” un „Ķīlnieka duelis”: pēc signāla iekrāsots uzbrucējs; ķīlnieks paliek neiekrāsots.
+- Ja kamera redz divas lapas ar vienu numuru, programma to pasaka un neļauj sākt. Agrāk tā mērķi uzzīmēja starp abām lapām.
+- Brīdinājumi dalībnieka logā ir animētas kartītes ar iemeslu un nākamo soli: „Kamera nav atrasta” (arī atvienota, aizņemta vai neatļauta), „Kamera ir aizsegta”, „Kamera nesūta attēlu”, „Mērķis nav atrasts” un „Mērķi ir vienādi” ar pogu „Drukāt ar citu numuru”. Mērķa kartītē redzams, kurus stūra kodus kamera redz.
+- Aizsegtu kameru programma pamana arī tad, ja attēls nav melns (roka uz objektīva), un pasaka, ja kamera pārstāj sūtīt jaunus kadrus. Uztveršana nav mainīta.
+- Pazudušam mērķim vecā vieta ir pulsējoši stūri, nevis raustīta līnija ar uzrakstu pāri attēlam.
+- Vingrinājumi Grupēšana, Ieskaite, Bez kļūdas, Silueta zonas un Apļi uz silueta tagad sākas ar starta atskaiti 3, 2, 1 tāpat kā pārējās sērijas; agrāk tie sākās uzreiz. Starts no vadības lapas un ar pogu ir vienāds. Vingrinājumos ar nejaušu signālu paliek „Gaidi signālu”.
+
+## [0.80.0] – 2026-12-31 (iekļauts 0.81.0)
+
+Iekļauj arī 0.77.1, 0.78.0 un 0.79.0.
+
+- Balss komandas (K-10): programma balsī saka „Sagatavoties”, „Uguni” (sākot un turpinot), „Stop”, „Pauze” un „Šaušana pabeigta”, latviski vai angliski. Sākumā izslēgtas; ieslēdz „Iestatījumos” vai treniņa iestatījumu cilnē „Skaņa”.
+- Klausīšanās: tu saki „Uguni!”, un programma sāk vai turpina apturētu sēriju; saki „Stop!”, un tā aptur. Pogu darbība nav mainīta; nepareiza lapa vai neapstiprināta drošība neļauj sākt arī balsī. Sākumā izslēgta; katru vārdu trīs reizes pasaka programmai priekšā.
+- Balsi atpazīst pašā ierīcē: skaņu neieraksta un nesūta, glabājas tikai vārdu izrunas pazīmes. Pārbaudīts ar mākslīgu balsi, ne ar cilvēka balsi un šautuves troksni.
+- Laiku joprojām skaita no pīkstiena; „Uguni” skan uzreiz pēc tā un laikus neietekmē.
+- Automātiski izmanto tikai ierīcē esošu balsi. Ja latviešu balss nav, programma to pasaka un skan signāli; sarakstā var izvēlēties citu, arī tiešsaistes balsi.
+- Vairāku dalībnieku nodarbībā balsī izsauc tikai kopējās komandas, nevis viena loga pogas.
+
+## [0.79.0] – 2026-12-31 (iekļauts 0.80.0)
+
+Iekļauj arī 0.78.0 un 0.77.1.
+
+- Katram vingrinājumam ir savas derīgās mērķa lapas (B-12). Stūra kodi pasaka tikai mērķa numuru, tāpēc programma tagad salīdzina kameras attēlu ar visu desmit lapu zīmējumiem. Ja priekšā ir cita lapa, logs nosauc redzamo un vajadzīgo, piedāvā to izdrukāt, un sēriju sākt nevar. Neskaidrā attēlā programma neaiztur. Attiecas uz visiem vingrinājumiem, dueļiem un precizitātes sērijām, arī nodarbībā; brīvajā treniņā der jebkura lapa.
+- Ja tā pati kamera redz arī derīgu lapu ar citu numuru, individuāli un ar draugiem logs pāriet uz to pats. Nodarbībā mērķus piešķir vadītājs.
+- „Atmiņa” ir uz lapas „Figūras un cipari”: pēc „Sākt” iekrāsojas trīs figūras, signāla brīdī tās pazūd, un jātrāpa tieši tajās jebkurā secībā. Trāpītā kļūst zaļa. Agrāk tā bija četru gredzenu mērķa pušu secība, ko rādīja tikai tekstā.
+- Vingrinājumos ar nosauktu vietu vai secību (nosauktā vieta, pulkstenis, secība, šaut / nešaut, galva, 2 krūtīs un 1 galvā, apļi, sektori, figūru secība un dueļi) vajadzīgā vieta pēc signāla iekrāsojas uz mērķa kameras un grafiskajā skatā. „Atrodi un trāpi” neiekrāso, jo meklēšana ir pats uzdevums.
+- Līdz signālam loga statuss ir „Gaidi signālu”, nevis „Šauj!”.
+- Uztveršana un punktu skaitīšana nav mainīta. Lapu atpazīšana pārbaudīta ar imitāciju un vienu īsta attēla ekrānuzņēmumu, ne ar īstu kameru.
+
+## [0.78.0] – 2026-12-31 (iekļauts 0.80.0)
+
+- Pēc katra vingrinājuma, dueļa un spēles rezultātā ir grafiskais mērķis ar numurētiem trāpījumiem, „Atskaņot šāvienus”, analīze (precizitāte, ātrākais un vidējais trāpījums, izkliede), poga „Analizēt” un visu šāvienu tabula. Agrāk 39 vingrinājumiem ar savu norisi (arī dienas izaicinājumā un pamatkursā) bija tikai skaitļi (B-10). Vairākiem dalībniekiem katram savs mērķis.
+- Zonu lapām un secībām kļūdu analīze mēra nobīdi no vietas, kurā bija jātrāpa, nevis no lapas centra; tāpat vēsturē un dalībnieka telefonā. Kur katrs šāviens ir uz citu vietu (mērķa puses, diska sektori), programma pasaka, ka kopīgas grupas analīzes nav.
+- Brīvajā treniņā arī ir „Analizēt”.
+- Projektora mērķis: pēc spēles skatuve ar katra šāviena vietu, atskaņošana, garām šāvieni un vidējais laiks starp trāpījumiem.
+- Uztveršana, punkti un saglabātie dati nav mainīti.
+
+## [0.77.1] – 2026-12-31 (iekļauts 0.80.0)
+
+- Vadības lapa: lāzera spiedieni pa pogām vairs nepazūd (B-11). Poga nostrādā arī tad, ja lāzers iedegts blakus un uz pogas uzvests, ja kādu lapas kodu brīdi nenolasa un ja punkts ir blāvāks par balto papīru blakus. Paliekošs gaismas laukums lapu bloķē ne ilgāk par 3 sekundēm, un kameras ekspozīcijas maiņa lapu vairs nepadara nejutīgu.
+- Pogai, uz kuru lāzeru uzved, punkts jāpatur ap ceturtdaļsekundi, tāpēc ceļā pāri „NOTĪRĪT” nekas netiek nospiests. Turēts lāzers pogu nospiež vienu reizi.
+- Vadības lapas lodziņš: sākumā divreiz lielāks, stūru rokturi izmēra maiņai; vietu un izmēru programma atceras, dubultklikšķis atjauno. Lapai zils uztveres laukums un stūru kodi kā mērķiem (kodus slēdz kopējais slēdzis).
+- Lodziņā poga ir zaļa, kad ar to var sākt, un sarkana, kad ar to var apturēt; „NOTĪRĪT” ir dzeltens, sērijas laikā blāvāks. Nospiestā poga uz brīdi iemirdzas.
+- Rokturi starp dalībnieku logiem, kameru logiem un pie sānu paneļa ir vienādi un vienmēr labi redzami: gaiši, ar līniju caur vidu, zem kursora zaļi; skārienekrānā lielāki. Četru logu skatā abi rokturi vairs nesakrīt vienā punktā.
+- Mērķu trāpījumu uztveršana un punkti nemainās. Pārbaudīts tikai ar imitāciju.
+
+## [0.77.0] – 2026-12-31 (bija testa vidē)
+
+- „Rezultāti” un „Mans progress”: poga „Saglabāt PDF”. Atveras pārlūka drukas logs, kur pārskatu saglabā kā PDF vai izdrukā (09-03).
+- Pārskatā ir atlasītās sērijas: kopsavilkums, vadītājam dalībnieku salīdzinājums, labākās sērijas mērķis ar trāpījumiem, punktiem un izklidi, un visu sēriju tabula. Izvēlētos filtrus nosauc pārskata augšā.
+- Pārskatu veido ierīcē; neko nesūta un jaunus datus neglabā.
+
+## [0.76.0] – 2026-12-31 (testa vidē ar 0.77.0)
+
+- „Dienas izaicinājums”: uzdevumu nosaka datums no saraksta ar sešiem vingrinājumiem. Dienā ieskaita pirmo pilno sēriju, nākamās ir treniņš. Lapā ir šodienas rezultāts, salīdzinājums ar iepriekšējo reizi tajā pašā uzdevumā un agrākie mēģinājumi.
+- „Pamatkurss”: astoņas nodarbības (drošība, stāja, satvēriens, tēmēšana, elpošana, mēlīte, sērija, ieskaite) ar skaidrojumu, paškontroli un vingrinājumu. Nodarbības nav bloķētas; progress saglabājas šajā pārlūkā un ir redzams sākumā un sadaļā „Mans progress”.
+- Nodarbību teksti ir melnraksts, līdz Jānis tos apstiprina. Vērtēšana ar punktu slieksni ir sagatavota, bet izslēgta līdz 11. posma fiziskajām pārbaudēm.
+- Sākuma šūnām „Dienas izaicinājums” un „Pamatkurss” vairs nav žetona „Izstrādē”.
+
+## [0.75.0] – 2026-12-31 (testa vidē ar 0.77.0)
+
+- „Mans progress”: viena vingrinājuma progresa līkne ar rekordu un pēdējo rezultātu. Punktu vingrinājumiem punkti, grupēšanai izkliede milimetros, „Ātrums” un „Uz signālu” laiks sekundēs. Vingrinājumu izvēlas filtrā; bez izvēles rāda pēdējo, kuram ir vismaz divas sērijas.
+- Augšā sērijas un šāvieni šonedēļ un nedēļas pēc kārtas, kurās trenēts.
+- Līknē ir tikai paša sērijas, ne dueļi un kopējie treniņi. Vingrinājumiem, kuru iznākums nav viens skaitlis, līknes nav, un to pasaka.
+- Rēķina no jau saglabātajām sērijām; jaunus datus neglabā un nesūta.
+- Studio: gatavie vingrinājumu un dueļu scenāriji der arī vadītāja nodarbībai (tā tie darbojas kopš 0.72.0). Duelim nodarbībā vajag vismaz divas pozīcijas, un Studio pasaka, ja scenārijam ir par maz mērķu. Agrāk saglabāto scenāriju režīms nemainās.
+
+## [0.74.1] – 2026-12-31
+
+- Ceļvedis „Novadi nodarbību”: drošības logs un drošības lauki ir divi soļi; tālāk var tikt tikai tad, kad atzīmēti visi lauki, un kartīte rāda, cik vēl palicis (B-07).
+- Solī „Dalībnieki” atsevišķi izskaidrota pieteikšanās ar QR kodu, vārdi, grupas, rezultātu ekrāns un „Uz treniņu” (B-08). Papildināti arī šāvienu skaita un aprīkojuma soļi.
+- Ceļveža sadaļā kartītes ir blīvi divās kolonnās bez tukšiem robiem (B-09).
+- Pārskatīti visi 13 scenāriji: „Sagatavo kameru” papildināts ar kameras izvēli, „Valoda, skaņa un ekrāns” ar valodu.
+
+## Aprobācijas panelis, 31.12.2026. (testa vidē; CONTROL 1.6.1)
+
+- Komentārs pie soļa un iesākts problēmas ziņojums saglabājas pats arī bez vērtējuma, ir redzams citā ierīcē un CONTROL sadaļā „Tavi komentāri”. Soli tas neapstiprina.
+
+## Testa vide, 30.12.2026. (programmas versija nemainās)
+
+- Testa vides augšējā joslā slēdzis „Aprobācija”: atsevišķā pārlūka logā atveras panelis ar soļiem, rezultātu, komentāriem, attēliem, problēmu ziņošanu un progresu. Programma un publiskā vide nav mainīta. Apraksts: [aprobācijas režīms](docs/makets/aprobacijas-rezims/README.md).
+
+## [0.74.0] – 2026-12-29
+
+- Ceļvedis pārbūvēts, lai darbotos interaktīvi: gredzens ap īsto pogu un maza kartīte, kas programmu neaizsedz; pogas spiež pats lietotājs, un ceļvedis iet līdzi. Slaidu logs ir aizstāts.
+- 13 scenāriji visās 7 tēmās ar „Vadi mani” (telefonā bez vadītāja scenārijiem), lauks „Ko gribi izdarīt?”, „?” poga augšējā joslā, progress un iesāktais solis saglabājas šajā pārlūkā.
+
+## [0.73.0] – 2026-12-29
+
+- Jauns „Ceļvedis” (izvēlnē pirmais): 7 tēmas, kopējais un tēmas progress šajā pārlūkā. „Pirmā iepazīšanās” atver 5 vietas programmā un izceļ elementu; var turpināt, atkārtot un aizvērt. Pārējo tēmu soļi ir izstrādē.
+
+## [0.72.0] – 2026-12-29
+
+- Vadītāja nodarbībā ir pieejami visi vingrinājumi, dueļi un spēles. Dalībnieki ir tie, kas ir pozīcijās; pēc vingrinājuma sērija rindā ir ieskaitīta, rezultāts ar vārdu saglabājas vēsturē un nonāk rezultātu tablo.
+- Vingrinājumiem ar vairākiem mērķiem katra dalībnieka logā izvēlas vajadzīgo mērķu skaitu.
+- Dalībnieka telefons zonu lapas vingrinājumā rāda to pašu lapu un pareizos augstākos punktus; kārtu vingrinājumā sēriju saglabā, kad beidzies viss vingrinājums.
+
+## [0.71.0] – 2026-12-29
+
+- Vienlaicīgas dalībnieku pozīcijas 1–8 (līdz šim 1–4). Mērķiem Nr. 5–8 drukā savas lapas; logiem 5–8 ir savas krāsas; vairāk par četriem logiem ritina.
+- Kameras veidu (parastā web kamera vai global shutter ar IR lāzeru) izvēlas katrai kamerai atsevišķi, un veidus var kombinēt. Iestatījumu slīdņi un auto kalibrācija darbojas uz sagatavošanā izvēlētā veida kamerām.
+- Papildu kamera var skatīties uz vairākiem mērķiem.
+- Telefonā, kas darbojas kā kamera, var pārslēgt aizmugurējo un priekšējo kameru.
+- Studio: scenāriji abiem režīmiem (gatavie un savi), priekšskatījums, saglabāšana šajā pārlūkā, melnraksts, imports un eksports (`dryray-scenario`).
+
+## [0.70.0] – 2026-12-29
+
+- Mērķa numurs saglabājas rezultātos: saglabājot, labojot, pārlādējot, pārsūtot dalībnieka telefonam un eksportējot. Vingrinājumos tas vairs nepazūd.
+- Vēsturē un dalībnieka telefonā ir kopsumma un dalījums pa mērķiem, mērķa filtrs un katra šāviena mērķis. Vecākām sērijām dalījumu neizdomā, to pasaka.
+- CSV beigās ir kolonna „Mērķis”.
+- Vadītāja nodarbībā atkal atjaunojas loga lāzera krāsa.
+
+## [0.69.0] – 2026-12-29
+
+- Vadības lapa katra dalībnieka logā redzama atsevišķā pārbīdāmā lodziņā.
+- Vadības lapas var būt vairākas: universālā un atsevišķas dalībniekiem, katrai savi kodi; Studio izvēlas darbības apgabalu un izdrukā tās. Loga iestatījumos ir poga „Vadības lapas”.
+
+## [0.67.1] – 2026-12-29
+
+- Trāpījums pa redzamu vadības lapu dalībniekam vairs neskaitās; tveršanas lauks to apiet.
+
+## [0.67.0] – 2026-12-29
+
+- Vadītājs var noņemt dalībnieku, kas tālāk nepiedalās: poga „Noņemt, tālāk nepiedalās” uz loga joslas un pozīciju sarakstā, ar apstiprinājumu. Dalībnieka telefons rāda to pašu, ko visu izpildījušam.
+- Datorā starp dalībnieku logiem ir rokturi platuma un augstuma maiņai; dubultklikšķis atjauno vienādus.
+
+## [0.66.2] – 2026-12-29
+
+- Kamēr logā tver ap mērķi, augšā ir poga „Netvert ap”, kas to izslēdz šim logam.
+
+## [0.66.1] – 2026-12-29
+
+- Atskaite un lauka paplašināšanās sākas ar to pašu nosacījumu, kā paziņojums „Mērķis nav redzams”: redz mazāk par diviem stūru kodiem. Līdz šim atskaitei pietika ar vienu redzamu kodu.
+- Ja neredz nevienu mērķi, pēc atskaites visi lauki atgriežas uz pilno attēlu; trāpījumus tad neskaita, kamēr kāds mērķis atkal redzams.
+
+## [0.66.0] – 2026-12-29
+
+- Vadītāja dalībnieka logā, kad pogas ir savā rindā, tās aizņem visu platumu un zem ikonas ir nosaukums.
+- „Mērķis un kamera”: mērķu pogas 1–12 ir četras rindā, nevis visas vienā.
+- Iestatījumu sānu panelis un loga panelis „Mērķis un kamera” ir platāks.
+- Mērķis vairs nav rezervēts: arī logs bez savas kameras to neaiztur, un vadītājs mērķi var pārlikt uz citu logu (logi samainās).
+
+## [0.65.0] – 2026-12-28
+
+- Ja vienā kamerā ir vairāki dalībnieki un blakus mērķi vairs neredz, pēc 10 sekunžu atskaites tveršanas lauks paņem arī tā daļu; kad mērķi atkal redz, pēc atskaites sadalījums atgriežas. Atskaite un skaidrojums ir lauka vidū.
+- Katra loga iestatījumos: „Ja blakus mērķi neredz” (paplašināt vai nemainīt) un atskaites sekundes (3–60).
+
+## [0.64.0] – 2026-12-28
+
+Pārbaudīts tikai ar imitētām kamerām.
+
+- Vadītāja nodarbībā katram dalībniekam var pievienot vēl kameras, katrai savu mērķi: dalībnieka loga iestatījumos („Mērķis un kamera”, „Vēl kameras”) vai ar pogu „+ Pievienot kameru” logā. Šāvieni no visām krājas viņa sērijā; tabulā redz, kurā mērķī trāpīts.
+- Papildu kameru attēli ir dalībnieka logā zem galvenās; pieskaroties attēlu parāda visā logā. Nākamajā reizē kameras pievienojas pašas.
+- Ar 4 dalībniekiem papildu mērķi sākas no 5. (lapas sagatavo Studio). Rokturu starp kamerām dalībnieka logā nav; tveršana ap mērķi un izslēgtie laukumi uz papildu kamerām neattiecas.
+- Versija 0.63.0 atstāta tveršanas lauka atskaitei.
+
+## [0.62.1] – 2026-12-28
+
+- Labots: vadītāja skatā šauros logos dalībnieka vārds bija apgriezts („MAN…”). Tagad vārds ir savā rindā un loga pogas zem tā.
+
+## [0.62.0] – 2026-12-28
+
+- Individuālajā treniņā ar vairākām kamerām lielais laukums sadalās tik daļās, cik kameru; katru var parādīt pa visu laukumu un atgriezties pie visām.
+- Uz lielā laukuma poga „+ Pievienot kameru”; logu var būt līdz 12 (katram vajag savu kameru).
+- Starp kameru logiem ir rokturi to platuma un augstuma maiņai; dubultklikšķis atjauno vienādus.
+- Sānu paneļa platumu var mainīt ar rokturi (dators); dubultklikšķis atjauno.
+- Labots: ja papildu kameru izvēlējās par loga kameru, sānu panelī palika tās vecā rinda ar melnu priekšskatu.
+- Labots (no 0.61.1): šaurā logā ar 4 dalībniekiem loga pogas pārgāja divās rindās un mērķa attēls kļuva sīks.
+
+## [0.61.1] – 2026-12-28
+
+- Lupas (tuvināšanas) poga pārcelta no kameras attēla uz loga pogu rindu blakus kamerai un iestatījumiem.
+
+## [0.61.0] – 2026-12-28
+
+Testa vides apkopojums pēc Jāņa prasības; nav publicēts. Vienā versijā apvienots 0.55.1–0.60.0, arī projektora mērķis (0.59.0).
+
+- Tuvināšanas lodziņā „Nemainīt loga izmēru, mainīt skatu”: „Loga lielums” tad palielina skatu logā, un to pārbīda ar peli.
+- Izslēgtos laukumus un tveršanas zonu var mainīt un noņemt arī testa režīmā.
+- Lupas poga vairs neaizsedz zonas stūra rokturi; tveršanas laukam rāmis redzams arī vienam dalībniekam.
+
+## [0.60.0] – 2026-12-28
+
+Nav publicēta un nav testa vidē. Pārbaudīts tikai ar imitētu kameru; neviena lapa nav izdrukāta uz papīra.
+
+- DRYRAY Studio (poga augšējā joslā un izvēlnē): mērķu sagatavošana. Izvēlas mērķi (9 lapas) un daudzumu, vairākus mērķus vienā drukā, sākuma numuru; priekšskatījums un druka. Viena mērķa līdz 12 gabaliem; poga „Drukāt visu bibliotēku” ar izvēli, cik no katra.
+- Katrai lapai savs stūru kodu komplekts, līdz 48; lielākā drukā numuri pēc 48. sākas no 1. 1.–4. komplekts nemainās. Programma kamerā joprojām atpazīst 1.–4.
+- Punktus pēc zonām programma vēl neskaita; tas lapā atzīmēts „Izstrādē”.
+
+## [0.59.0] – 2026-12-28
+
+Nav publicēta. Pārbaudīts tikai ar imitētu kameru.
+
+### Pievienots
+
+- „Projektora mērķis” (Izstrādē): duelis ar pagriežamām plāksnēm 1 vai 2 šāvējiem atsevišķā logā projektoram vai monitoram. Kalibrēšana bez kodiem: sākuma ekrāns parāda piecus apļus, ko kamera atrod pati; rezerves ceļš ir četri krusti, ko atzīmē ar roku. Ekspozīciju un punkta jutību iestata pati; pēc tam piecu šāvienu lāzera pārbaude parāda nobīdi. Projektora logā ir BOOT un logotips (kalibrējot ūdenszīme, spēlē stūrī). Skaita sarkanā lāzera punktus. Papīra mērķu uztveršana nav mainīta. Pārbaudīts tikai ar imitētu kameru.
+
+## [0.58.0] – 2026-12-28
+
+- Pie izvēlēm visā programmā „?” ar īsu skaidrojumu (datorā arī uzvirzot peli). Garās paskaidrojuma rindas, ko tas aizstāj, ekrānā vairs nestāv. Uztveršana un punkti nemainās. Versiju numuri 0.56–0.57 rezervēti paralēliem darbiem.
+
+## [0.57.0] – 2026-12-28
+
+Testa vidē vēl nav. Pārbaudīts tikai ar imitētu kameru.
+
+- Vingrinājumi, dueļi, mērķu bibliotēka un vadības lapa (zari 0.32.0–0.37.0, skat. zemāk) pārnesti uz 0.55.0 dizainu un trāpījumu tveršanu.
+
+## [0.56.0] – 2026-12-28
+
+- Individuālajā treniņā vienam dalībniekam var pievienot vēl kameras (USB vai telefons), katrai savu mērķi, piemēram, aiz stūra. Šāvieni no visām krājas vienā sērijā ar vienu laiku; rezultātā redz, kurā mērķī trāpīts. Vienai personai līdz 12 mērķiem (5.–12. lapas druku nodrošina Studio). Pagaidām bez tveršanas ap mērķi un izslēgtajiem laukumiem papildu kamerās.
+
+## [0.55.1] – 2026-12-28
+
+- Tuvināšanas lodziņā „Spoguļattēls”: apgriež kameras skatu pa kreisi un pa labi. Trāpījumu uztveršana nemainās.
+
+## [0.55.0] – 2026-12-28
+
+Nav publicēta. Pārbaudīts tikai ar imitētu kameru.
+
+- Telefona kamerai datorā redz saņemto kadru skaitu; ja to ir par maz, parādās brīdinājums, jo īss zibsnis var pazust.
+
+## [0.54.0] – 2026-12-28
+
+- Katram dalībniekam loga iestatījumos sava lāzera krāsa; noklusējumā tā, kas iestatījumos. Ar dažādām krāsām katram savi izslēgtie laukumi. IR kamerai izvēles nav.
+
+## [0.53.0] – 2026-12-28
+
+- Katrā logā tuvināšanas poga: kameras tuvinājums, attēls pa visu logu un loga lielums pārvietojamā lodziņā; „Atcelt” atjauno iepriekšējo.
+- Logā var tuvināt ar peles ritenīti un pārbīdīt velkot. Trāpījumu uztveršana nemainās.
+
+## [0.52.0] – 2026-12-28
+
+Nav publicēta. Pārbaudīts tikai ar imitētu kameru.
+
+- Ķeksis „Vienai personai vairāki mērķi” mērķa loga iestatījumos un individuālā treniņa sānu panelī; atlasa lapas 1–4, ko lietot. Tām jābūt vienas kameras attēlā, noteikšana automātiska. Izvēlas, vai sērija ir viena visiem mērķiem vai katrā mērķī sava (individuāli lietotājs, nodarbībā vadītājs); katram šāvienam paliek mērķa numurs.
+- Individuālajā treniņā izslēgto laukumu slēdzis un poga sānu panelī; tur tveršanas, skata, zonas un laukumu izvēles saglabājas.
+
+## [0.51.0] – 2026-12-28
+
+Nav publicēta. Pārbaudīts tikai ar imitētu kameru.
+
+- „Tvert ap mērķi” slēdzis arī katra mērķa loga iestatījumos; kopējais paliek un, pārslēdzot, attiecas uz visiem.
+- Tveršanas zonu veido četri brīvi velkami stūri; tā nepārsniedz dalībnieka kadra daļu, un mērķis tajā paliek vienmēr.
+- Izslēgtie laukumi (līdz 6 logā): sarkani svītroti, velkami aiz stūriem vai vidus; tajos trāpījumus neskaita, arī uz mērķa. Slēdzis katrā logā un kopējais.
+- Mērķa loga augšā poga pietuvinātam mērķim vai pilnam kameras skatam; uztveršanu tā nemaina. Bez tveršanas tā sākumā ir pelēka un piedāvā ieslēgt, turpināt bez funkcijas vai atcelt.
+
+## [0.50.0] – 2026-12-28
+
+Testa vidē, gaida Jāņa aprobāciju; nav publicēta. Pārbaudīts tikai ar imitētu kameru.
+
+- Zars „trāpījumi ap mērķi” (sākotnēji 0.32.0, skat. zemāk) pievienots 0.49.2: slēdzis „Tvert ap mērķi”, pēc noklusējuma izslēgts.
+
 ## [0.49.3] – 2026-12-28
 
 Publiskā vide darbojas ar īstu kameru (Jāņa lēmums 28.12.2026.). Funkcijas tās pašas, kas 0.49.2.
@@ -198,6 +608,46 @@ Pēc Jāņa pārbaudes ar īstu telefonu (0.33.0). Numuri 0.34.0–0.36.0 aizņe
 - Pēc sērijas rezultātu lapa ritinās un mērķis ir mazāks; vēstures mērķis ir vidū, pogas vienā režģī.
 - Pārbaudīts tikai ar imitētu kameru, starpnieku un telefoniem.
 
+## [0.37.0] – 2026-12-25
+
+### Pievienots
+
+- Vingrinājumi uz zonu lapām: silueta zonas, apļi uz silueta, kvalifikācija, desmit apļi, 2 krūtīs un 1 galvā, galva pēc signāla, ķīlnieks, ķīlnieka galva, atrodi un trāpi, figūru secība, nejaušie apļi, ap disku, 301 un trīs dueļi. Izvēles logs pasaka, kura lapa jāizdrukā.
+- Punktus dod lapas zonas; kameras skats, grafiskais mērķis, rezultāts un vēsture rāda to pašu lapu.
+- Pārbaudīts ar imitētu kameru un drukas lapu attēliem; ar izdrukātām lapām un īstu lāzeru nav.
+
+### Zināms
+
+- Telefonā, kas spoguļo datora rezultātu, zonu lapas vietā vēl redzams gredzenu mērķis (punkti ir pareizi).
+
+## [0.36.0] – 2026-12-25
+
+### Pievienots
+
+- Mērķu bibliotēka (**Izvēlne → Mērķu bibliotēka**): gredzenu mērķis, pieci silueti (tostarp ķīlnieks), desmit apļi, sektoru mērķis, figūras un cipari un vadības lapa. Visi ar DRYRAY logo, komplektā 1–4 lapas ar saviem stūra kodiem, ar ieteikumu vingrinājumam.
+- Vadības lapa: ar lāzeru sāk, aptur un notīra treniņu (`app/src/control/`). Pārbaudīta tikai ar imitētu kameru.
+- Mērķu zīmējumi un vērtēšanas zonas kā dati (`app/src/targets/`); pārbaude `tests/audits/lapas.cjs`.
+
+### Mainīts
+
+- Drukas lapa: izvēlas mērķi un lapu skaitu; jauns izkārtojums ar logo. Kodi un gredzeni ir tajās pašās vietās.
+- Uz lapām logo ir pelēktoņos: web kameras režīmā sarkanu laukumu uz lapas uztver kā lāzera punktu.
+
+### Zināms
+
+- Siluetu, sektoru un figūru zonu punktus šajā versijā programma vēl neskaita (skaita no 0.37.0).
+
+## [0.35.0] – 2026-12-25
+
+### Pievienots
+
+- Taktiskie: nosauktā vieta, atmiņa, laika norma, seši ātri, šāviena pulkstenis. Precizitāte: bez kļūdas. Spēles: pulkstenis, 101 un 101 duelis. Filtrs „Spēles”.
+- Pārbaudīts ar imitētu kameru; ar īstu lāzeru nav.
+
+### Mainīts
+
+- Vingrinājumi un noteikumi sadalīti atsevišķos failos, lai jaunus var pievienot bez konfliktiem.
+
 ## [0.33.1] – 2026-12-25
 
 ### Mainīts
@@ -216,6 +666,36 @@ Pēc Jāņa pārbaudes ar īstu telefonu (0.33.0). Numuri 0.34.0–0.36.0 aizņe
 - Dalībnieka vēsture telefonā ar grafikiem un CSV; Google konts „Izstrādē”.
 - Dalībnieka telefonā sākuma animācija, kustīgas ikonas un pārejas.
 - Ar īstiem telefoniem nav pārbaudīts.
+
+## [0.32.0] – 2026-12-25
+
+0.29.0–0.31.1 ir atsevišķos 03. posma PR.
+
+### Pievienots
+
+- Slēdzis **„Tvert ap mērķi” (Tvert / Netvert)** treniņa sākumā un iestatījumos (Sērija). Ieslēgts: ieskaita garāmšāvienus visā kameras redzamajā laukumā (0 punktu), kameras skats rāda visu kadru, digitālais mērķis attālinās, lai tālus trāpījumus redzētu. Pēc noklusējuma izslēgts.
+- Vairāki mērķi vienā kamerā: ārējo laukumu dala pa vidu; trāpījumu pie dalījuma līnijas atzīmē ar „?”.
+- Pārbaude `tests/audits/apkart.cjs`.
+
+### Mainīts
+
+- Uztveršana mērķa zonā nemainās. Ārpus tās strādā atsevišķa uztveršana, kas skaita tikai nelielu jaunu punktu (web kamerai ar sarkano lāzeru tikai sarkanu). Ar īstu lāzeru un kameru nav pārbaudīts.
+
+## [0.32.0] – 2026-12-25
+
+Šie ieraksti (0.32.0–0.37.0) veidoti atsevišķos zaros pirms 0.53.0.
+
+### Pievienots
+
+- Posms 05: vingrinājumi kā dati (`app/src/drills/`) individuālajā vidē: grupēšana, ieskaite, sērija ar laiku, ātrums, precizitāte un ātrums, uz signālu, šaut / nešaut, secība.
+- Seši dueļi 2–4 dalībniekiem pie vienas kameras: precizitātes, ātruma, jauktais, reakcijas, secības, izslēgšanas. Kopīgs nejaušs signāls, priekšlaicīga šāviena pārbaude, uzvarētāja ekrāns.
+- Vingrinājumu filtrs „Taktiskie”; „Duelis” sākumlapā un izvēlnē vairs nav „Izstrādē”.
+- Pārbaudes `tests/audits/drilli-logika.mjs` un `drilli.cjs` (imitēta kamera).
+
+### Mainīts
+
+- Dalībnieka logā neierobežotu šāvienu skaitu rāda ar „∞”, nevis „Infinity”.
+- Precizitātes sērijas, punktu skaitīšana un uztveršana nav mainītas. Vadītāja nodarbībā jaunie veidi vēl ir „Izstrādē”. Ar īstu lāzeru nekas nav pārbaudīts.
 
 ## [0.31.2] – 2026-12-25
 

@@ -1,11 +1,11 @@
-// Dalībnieku grupas vadītājam. Glabā tikai šajā pārlūkā; nekur nesūta un nesinhronizē.
+// Dalībnieku grupas vadītājam. Glabā šajā pārlūkā; ar ieslēgtu sinhronizāciju arī viņa Google Drive (sync/).
 import { el } from '../dom.js';
 import { t } from '../i18n.js';
 import { cleanName, isFullName } from '../storage.js';
 import { h } from '../shell/dom.js';
+import { confirmAction } from '../ui.js';
 
 const KEY = 'dryray_groups_v1';
-const POSITIONS = 4;
 
 export function listGroups() {
   try {
@@ -14,10 +14,12 @@ export function listGroups() {
   } catch (_) { return []; }
 }
 
-const write = (list) => {
-  try { localStorage.setItem(KEY, JSON.stringify(list)); return true; } catch (_) { return false; }
+export const writeGroups = (list) => {
+  try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (_) { return false; }
+  globalThis.dispatchEvent?.(new Event('dryray:data')); // sync/sync.js
+  return true;
 };
-const names = (text) => text.split('\n').map(cleanName).filter(Boolean);
+const names = (text) => [...new Set(text.split('\n').map(cleanName).filter(Boolean))];
 
 // state.groupName: izvēlētā grupa; to pieraksta pie nodarbības rezultātiem.
 export function groupPanel({ state, onNames }) {
@@ -44,14 +46,17 @@ export function groupPanel({ state, onNames }) {
       b.addEventListener('click', () => fn(b));
       return b;
     };
-    const save = (list) => {
+    const save = async (list) => {
       const title = cleanName(name.value);
       if (!title) { status.textContent = t('grp.needName'); return; }
       const short = list.find((n) => !isFullName(n));
       if (short) { status.textContent = t('grp.needFull', { name: short }); return; }
+      // Citu grupu ar šādu nosaukumu bez jautājuma nepārraksta.
+      if (title !== current?.name && listGroups().some((g) => g.name === title)
+        && !(await confirmAction({ title: 'grp.replaceTitle', text: 'grp.replaceText', ok: 'grp.replaceOk', params: { name: title } }))) return;
       const rest = listGroups().filter((g) => g.name !== title && g.name !== current?.name);
       state.groupName = title;
-      write([...rest, { name: title, members: list }]);
+      writeGroups([...rest, { name: title, members: list }]);
       draw(t('grp.saved'));
     };
 
@@ -66,7 +71,7 @@ export function groupPanel({ state, onNames }) {
       const g = listGroups().find((x) => x.name === state.groupName);
       if (!g?.members.length) return;
       if (next >= g.members.length) next = 0;
-      const shift = g.members.slice(next, next + POSITIONS);
+      const shift = g.members.slice(next, next + Math.max(4, state.shooterCount)); // maiņā vismaz četri, kā līdz šim
       next += shift.length;
       onNames(shift);
     }
@@ -82,7 +87,7 @@ export function groupPanel({ state, onNames }) {
         ...(current ? [button('groupFill', 'grp.fill', fill),
           button('groupDelete', 'grp.delete', (b) => {
             if (!b.dataset.sure) { b.dataset.sure = '1'; b.textContent = t('grp.deleteSure'); return; }
-            write(listGroups().filter((g) => g.name !== current.name));
+            writeGroups(listGroups().filter((g) => g.name !== current.name));
             state.groupName = '';
             draw();
           }, 'danger')] : [])),

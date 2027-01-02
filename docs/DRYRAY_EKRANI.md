@@ -59,6 +59,13 @@ attēls visos izmēros. Piemēram, kameras kļūdu, pieslēgšanās un gaidīša
 izspēlē ar imitāciju noteiktos izmēros. Nav praktiski apstiprināta īsta telefona
 tastatūra, fiziskas ierīces, drukāšana uz papīra vai reāls otrais monitors.
 
+## Projektora mērķis (0.59.0)
+
+| ID | Skats | Adrese vai ceļš |
+|---|---|---|
+| PR1 | Sagatavošana: logs, kalibrēšana, spēle, rezultātu tabula | `#/projektors` (tikai datorā izvēlnē) |
+| PR2 | Projektora logs: BOOT, kalibrēšanas ekrāni, lāzera pārbaude, spēle, uzvarētājs | `projector.html` |
+
 ## 1. Kopējie elementi
 
 | ID | Elements | Kur kodā |
@@ -90,7 +97,7 @@ tastatūra, fiziskas ierīces, drukāšana uz papīra vai reāls otrais monitors
 | S12 | Aprīkojums: auto un manuāli, web un IR, 1–4 kameras, nav atļaujas, nav kameras | `#/aprikojums` |
 | S13 | Drošība (apstiprinājumi) | `#/drosiba` |
 | S14 | Iestatījumi | `#/iestatijumi` |
-| S15 | Lapas „Izstrādē” | `#/izaicinajums`, `#/pamatkurss`, `#/duelis` |
+| S15 | Dienas izaicinājums un pamatkurss (kopš 0.76.0; līdz tam lapas „Izstrādē”), duelis | `#/izaicinajums`, `#/pamatkurss`, `#/duelis` |
 
 ## 3. Treniņš
 
@@ -113,6 +120,7 @@ tastatūra, fiziskas ierīces, drukāšana uz papīra vai reāls otrais monitors
 | T15 | Analīze ar pierādījumiem uz mērķa | `analysis/view.js` |
 | T16 | Zvaniņš un paziņojumu saraksts; dalībnieka pievienošanās un iziešanas paziņojums | `flow/notify.js` |
 | T17 | Nodarbības beigšana (ikona galvenē un apstiprinājums) | |
+| T18 | Trase: staciju kameras, norise, apturēta pārrāvuma dēļ, rezultāts pa stacijām, nodarbības vietas pēc laika | `drills/traseView.js`, `stationPicks.js` |
 
 ## 4. Atsevišķi logi
 
@@ -165,7 +173,7 @@ Soļi pēc kārtas: četri drošības likumi (1–4), tests, pozīcijas stāvus,
 | R01 | „Mans progress”: tukšs, ar datiem, filtri, grafiki | `#/progress` |
 | R02 | Vadītāja rezultāti: dalībnieki, labākie, visi | `#/rezultati` |
 | R03 | Sērijas skatītājs, salīdzinājums, atskaņošana, dzēšanas apstiprinājums | `flow/history.js` |
-| K01 | Pieteikties, konts, profils | `#/pieteikties`, `#/konts` |
+| K01 | Pieteikšanās un „Mans konts”: pārskats, licence un izmēģinājumi, beta, dati un sinhronizācija | `#/pieteikties`, `#/konts`, `#/licence`, `#/konts-beta`, `#/konts-dati` |
 | K02 | Privātuma iestatījumi (dati, dzēšana) | `#/konts-privatums` |
 | K03 | Piekļuves līmeņi | `#/piekluve` |
 | X01–X07 | Instrukcija, atbalsts, par rīku, privātuma politika, noteikumi, demonstrācija, savienošana | `#/instrukcija`, `#/atbalsts`, `#/par`, `#/privatums`, `#/noteikumi`, `#/demo`, `#/savienot` |

@@ -25,20 +25,55 @@ const JOBS = [
   ...group('faze2.cjs', ['pauze', 'kamera', 'saglabat', 'valoda', 'izkartojums']),
   ...group('celi.cjs', ['individuali', 'kludas', 'atradumi', 'atsauksmes', 'uztversana', 'telefons', 'sarkanais', 'gulus', 'vesture', 'analize', 'krajums', 'vaditajs', 'sakumlapas']),
   { cmd: `konta.cjs ${PORT}` },
+  { cmd: `bez-pieteiksanas.cjs ${PORT}` },
+  { cmd: `konti-dati.cjs ${PORT}` },
+  { cmd: `drive.cjs ${PORT}` },
+  { cmd: `licences-serveris.cjs ${PORT}` },
+  { cmd: `bezinterneta.cjs` },
   { cmd: `savienojums.cjs ${PORT}` },
   { cmd: `starpnieks.cjs ${PORT}` },
-  { cmd: `telefons.cjs ${PORT}` },
+  // Divas pārlūka sesijas ar video plūsmu: noslogotā datorā 130 ms uzplaiksnījums pazūd (B-04), tāpēc skrien viena pati.
+  { cmd: `telefons.cjs ${PORT}`, solo: true },
   { cmd: `dalibnieks.cjs ${PORT}` },
   // Divas valodas ar pilnu nodarbības gaitu un sērijām: ap 4 min.
   { cmd: `pieteiksanas.cjs ${PORT}`, limit: 420000 },
   { cmd: `ekrans.cjs ${PORT}` },
   { cmd: `merki.cjs ${PORT}` },
+  { cmd: `studio.cjs ${PORT}` },
+  ...group('scenariji.cjs', ['individuali', 'vingrinajums', 'vaditajs', 'izmeginasana', 'rezimi', 'iestatijumi', 'datori', 'jauktais']),
+  // Abas uz GitHub ilgst 140–160 s (180 s ir par maz rezervei); pārbaudes tās pašas.
+  { cmd: `kameras.cjs ${PORT}`, limit: 300000 },
+  { cmd: `kameras.cjs ${PORT} nodarbiba` },
   { cmd: `labojumi.cjs ${PORT}` },
+  ...group('bridinajumi.cjs', ['kartites', 'nepareizs', 'vairaki', 'atskirt', 'kameras']),
+  ...group('mekle.cjs', ['mekle', 'jauta', 'serija', 'divi', 'dala', 'numurs', 'zonas', 'kodi']),
+  { cmd: `rezultati.cjs ${PORT}` },
+  { cmd: `dalibnieku-dati.cjs ${PORT}` },
+  { cmd: `progress.cjs ${PORT}` },
+  { cmd: `parskats.cjs ${PORT}` },
+  { cmd: `balss.cjs ${PORT} iestatijumi` },
+  { cmd: `balss.cjs ${PORT} serija` },
+  { cmd: `balss.cjs ${PORT} dalibnieki` },
+  { cmd: `balss.cjs ${PORT} signals` },
+  ...group('klausisanas.cjs', ['macisana', 'savaBalss', 'serija', 'dalibnieki', 'signals']),
+  ...group('izaicinajumi.cjs', ['logika', 'diena', 'vingrinajums', 'kurss', 'skati']),
+  { cmd: `pozicijas.cjs ${PORT}` },
   { cmd: `skeneris.cjs ${PORT}` },
   { cmd: `apmaciba.cjs ${PORT}`, limit: 420000 },
   { cmd: `aprobacija.cjs ${PORT}`, limit: 420000 },
+  { cmd: `apkart.cjs ${PORT}`, limit: 300000 },
+  { cmd: `paligs.cjs ${PORT}` },
+  { cmd: `celvedis.cjs ${PORT}`, limit: 600000 }, // katru scenāriju iziet pa solim trīs skatos
+  { cmd: 'drilli-logika.mjs' },
+  { cmd: 'vadibas-lapa.mjs' },
+  ...group('drilli.cjs', ['parskats', 'grupesana', 'ieskaite', 'laiks', 'atrums', 'signals', 'izvele', 'seciba', 'precizitate', 'priekslaicigs', 'atrums2', 'reakcija', 'secibaduelis', 'izslegsana', 'neizskirts', 'vieta', 'laiksignals', 'serija', 'duelis101', 'zonas', 'kvalifikacija', 'apli', 'siluetuduelis', 'kilnieks', 'kilniekaduelis', 'galva', 'figuras', 'atmina', 'nepareizaLapa', 'jauktais', 'jauktaisKartas', 'viensNumurs', 'drukasNumurs', 'apluseciba', 'sektori', 'duelis301', 'lapas', 'telefons', 'vaditajs', 'nodarbibasDuelis', 'nodarbibasKartas', 'nodarbibasMerki', 'valodas']),
+  // Aprobācijas režīms testa vides būvē ar īsto serveri un imitētu GitHub.
+  ...group('aprobacijas-rezims.cjs', ['gaita', 'bezsaiste', 'kludas', 'skati', 'publiska', 'logi', 'komentari']),
+  { cmd: `projektors.cjs ${PORT}` },
   // Uztveršanas etalons: tie paši kadri, tie paši notikumi.
   { cmd: `dzinejs.cjs ${PORT}` },
+  ...group('trase.cjs', ['redaktors', 'stacijas', 'parravums', 'vaditajs']),
+  ...group('lapas.cjs', ['katalogs', 'druka', 'biblioteka', 'vadiba']),
   // Uztveršanas pamats: imitēti punkti zināmās vietās. K1–K6 šeit netiek vērtētas.
   { cmd: `suite.cjs app ${PORT} score`, expect: '[[10,9,8,5,0]]' }
 ];
@@ -77,9 +112,9 @@ const portOpen = () => new Promise((resolve) => {
     const gen = await run('gen.cjs');
     if (gen.code) throw new Error(`Mērķu attēli nav sagatavoti:\n${gen.out}`);
 
-    const queue = jobs.slice();
-    const worker = async () => {
-      for (let job; (job = queue.shift());) {
+    const queue = jobs.filter((j) => !j.solo), alone = jobs.filter((j) => j.solo);
+    const worker = async (list) => {
+      for (let job; (job = list.shift());) {
         const r = await run(job.cmd, job.limit);
         const okCount = (r.out.match(/^OK/gm) || []).length;
         const pass = !r.code && !/^KĻŪDA/m.test(r.out) && (job.expect ? r.out.includes(job.expect) : okCount > 0);
@@ -91,7 +126,8 @@ const portOpen = () => new Promise((resolve) => {
       }
     };
     const workers = process.env.AUDIT_SERIAL === '1' ? 1 : Math.max(1, Math.min(3, os.cpus().length - 1));
-    await Promise.all(Array.from({ length: workers }, worker));
+    await Promise.all(Array.from({ length: workers }, () => worker(queue)));
+    await worker(alone);
   } catch (e) {
     failed++;
     console.log(e.message);

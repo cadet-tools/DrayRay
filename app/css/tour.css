@@ -1,0 +1,46 @@
+/* Ceļvedis: lapa, mazais logs un vadīšana pa pogām. */
+#info[data-route=celvedis] #infoBody>*{width:100%}
+.tour-ask label{display:block;font-weight:700;margin-bottom:6px}
+.tour-ask .hint{margin-top:4px}
+.tour-answer{margin-top:8px}
+.tour-examples{display:flex;flex-wrap:wrap;gap:6px}
+.tour-total{display:flex;align-items:center;gap:14px}
+.tour-total>b{font:600 34px/1 var(--display)}
+.tour-total>div{flex:1;min-width:0}
+.tour-total p{color:var(--muted);font-size:.9em}
+.tour-total progress,.tour-card progress{display:block;width:100%;height:4px;margin-top:8px;border:0;appearance:none;background:var(--line)}
+.tour-total progress::-webkit-progress-bar,.tour-card progress::-webkit-progress-bar{background:var(--line)}
+.tour-total progress::-webkit-progress-value,.tour-card progress::-webkit-progress-value{background:var(--go)}
+.tour-total progress::-moz-progress-bar,.tour-card progress::-moz-progress-bar{background:var(--go)}
+.tour-blocks{columns:2 22em;column-gap:12px;margin-bottom:-12px}
+.tour-block{break-inside:avoid;margin:0 0 12px;border:1px solid var(--line);background:var(--surface);padding:10px 12px}
+#infoBody .tour-block h2{margin:0;font-size:1.15em}
+#infoBody .tour-list,.tour-list{margin:6px 0 0;padding:0;list-style:none}
+#infoBody .tour-list li,.tour-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0;padding:8px 0;border-top:1px solid var(--line)}
+.tour-row>div{flex:1;min-width:0}
+.tour-row b{display:block}
+.tour-row small{display:block;color:var(--muted);font-size:max(14px,.85em)}
+.tour-row button{flex:none;min-width:104px}
+@media (max-width:420px){.tour-row{flex-wrap:wrap}.tour-row>div{flex-basis:100%}}
+.tour-dlg{width:min(560px,calc(100vw - 20px));max-height:min(86vh,calc(100% - 20px));overflow:auto}
+.tour-dlg h3{margin-top:12px}
+
+/* Slānis pār programmu: klikšķi iet cauri, izņemot pašu kartīti. */
+div.tour{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:none;overflow:visible;pointer-events:none;color:var(--ink);text-align:left}
+.tour-ring{position:fixed;border:3px solid var(--brand);box-shadow:0 0 0 2px #fff,0 0 0 9px rgba(225,6,0,.3);animation:tour-pulse 1.6s ease-in-out infinite}
+.tour-ring[hidden]{display:none}
+@keyframes tour-pulse{50%{box-shadow:0 0 0 2px #fff,0 0 0 16px rgba(225,6,0,.12)}}
+@media (prefers-reduced-motion:reduce){.tour-ring{animation:none}}
+.tour-card{position:fixed;width:min(360px,calc(100vw - 16px));max-height:calc(100% - 16px);overflow:auto;padding:12px 14px;background:var(--surface);border:1px solid var(--line-2);border-top:4px solid var(--brand);box-shadow:0 14px 44px rgba(0,0,0,.55);pointer-events:auto;font-size:15px;line-height:1.45}
+.tour-card p{margin:6px 0 0}
+.tour-head{display:flex;align-items:center;gap:6px}
+.tour-head small{flex:1;min-width:0;color:var(--muted);font-size:14px}
+.tour-head .icon{font-size:24px}
+.tour-card .tour-do{font-weight:700;font-size:17px}
+.tour-note{color:var(--warn);font-weight:600}
+.tour-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:12px}
+/* Izvēlnes iekšā pogām citādi pazūd fons un mala. */
+.sidenav .tour-card button:not(.plain,.icon){--fill:var(--surface-2);--edge:var(--line-2)}
+.sidenav .tour-card button.go:not(:disabled){--fill:var(--go);--edge:var(--go);color:var(--go-ink)}
+.tour-card.tucked{width:auto;padding:0;border:0;background:none;box-shadow:none}
+#guideBtn{font:700 20px/1 var(--display)}
