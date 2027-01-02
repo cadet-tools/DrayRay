@@ -1,5 +1,38 @@
 # Neatrisinātie jautājumi
 
+## Jautājumi īpašniekam (01.01.2027.)
+
+Uz šiem jautājumiem dokumentos atbildes nav. Atbildes ieraksta CONTROL lēmumos ar to pašu numuru.
+
+| Nr. | Jautājums | Ieteikums | Ko tas aptur |
+|---|---|---|---|
+| L1 | Cenas, licenču veidi un termiņi, juridiskā persona | kodu un atlaižu sistēmu var būvēt bez cenām; veidi un termiņi vajadzīgi pirms paneļa pabeigšanas | 10. un 12. posma pabeigšanu |
+| L24 | Vai pamatkursa astoņu nodarbību teksti der? | apskatīt testa vidē | tikai norādi „Melnraksts” |
+
+L35–L39 atbildēti 01.01.2027. vakarā: [lēmumi](DRYRAY_DECISIONS.md#01012027-vakarā-atbildes-l35l39).
+
+**Vajag īpašnieka darbību, ne lēmumu:** praktiskā aprobācija CONTROL ([īsais saraksts](nodosana/APROBACIJAS_PLANS.md#īsais-saraksts-atlikusī-10-aprobācija)); pirms publicēšanas Google konsolē „Publish app”; pārbaudes ar IR aprīkojumu. Pirms pārdošanas: domēns dryray.lv, repozitorija privātums, juridiskā pārbaude, arī par bērnu kontiem.
+
+## Atvērtais 02.01.2027.
+
+Šī sadaļa ir noteicošā; zemāk esošās atzīmes „zarā” un „testa vidē” par vecākām versijām ir vēsturiskas.
+
+- Testa vidē 0.91.0 gaida Jāņa aprobāciju ([CONTROL](https://dryray-control.cadet-latvia.workers.dev)).
+- Vadības lapas pogas slikti uztvēra īstu lāzeru (Jānis 31.12., 0.77.0; B-11): labojums testa vidē ar 0.81.0, pārbaudīts tikai ar imitāciju.
+- Rokas aizsardzība vadības lapai nedarbojas līdz galam (Jānis 31.12., 0.81.0, īsta kamera; B-13, labojums testa vidē ar 0.82.0). „Roka nospiež pogas.” Imitācijā viens pirksts, kas gaišāks par pelēko pogu, to nospiež apmēram pusē mēģinājumu; visa roka nenospiež. Iespējamais cēlonis: `DOT_CELLS` (`controlSheet.js`) skatās tikai izmaiņas laukumu, bet pirksta gals (2–6 šūnas) ir tikpat mazs kā lāzera punkts (1–17), tāpēc ar mazāku robežu vien nepietiek. Visa roka tuvu kamerai (Jāņa gadījums) imitācijā nospieda 11 no 288 reizēm, kad vismaz divi kodi palika redzami, un 0 no 288, kad roka šķērsoja visu lapu: lēmumu pieņem pirmajā kadrā, kad redzama tikai rokas mala (9–37 šūnas); vajag citu pazīmi, piemēram, krāsu vai formu. Ar īstu kameru nav apstiprināts. Aizsardzību atstāj, kā ir; testēs vairāk, un uztveršanu maina tikai ar Jāņa vārdu. **Jāņa lēmums 31.12.:** poga nostrādā ar diviem lāzera trāpījumiem, un to parāda lietotājam. Testa vidē ar 0.82.0, pārbaudīts ar imitāciju; atliek pārbaude ar īstu kameru. Mērījumi: [HANDOFF arhīvs](arhivs/HANDOFF_vesture_lidz_0.82.md).
+- Brīdinājumu kartītes 0.81.0: vienkrāsainu attēlu bez malām (tukša siena) sauc par aizsegtu kameru; labojums testa vidē ar 0.82.0, gaida aprobāciju.
+- Balss klausīšanās (0.82.0) mērīta ar īstu cilvēku angļu vārdu ierakstiem un imitētu attālumu, pārlūkā pārbaudīta ar mākslīgu balsi; vajag pārbaudi ar cilvēku, īstu mikrofonu un šautuves troksni. Skaļā fonā vārdu var nesadzirdēt; ļoti līdzīgu vārdu („Uguns”) var sajaukt.
+- Ielādes teksts par START_WINDOWS.bat tiešsaistē (B-14): labots, testa vidē ar 0.84.0, gaida aprobāciju (AP-168).
+- Dalībnieki, grupas, profils un kursa progress nav piesaistīti kontam: kopīgā datorā otrs konts tos redz (B-21, Jāņa konts). Rezultātu vēsture ir piesaistīta kopš 0.90.0.
+- Pirms publicēšanas pilnais pārbaužu komplekts GitHub jāiztur uz precīzā publicējamā commit; 0.91.0 (`46ed6c0`) to izturēja ([stāvoklis](HANDOFF.md#pārbaužu-stāvoklis)).
+- K19: viltus trāpījumu filtrs nesalīdzina ar stūra koda vietu; labo 11. posmā.
+- Ceļvedis: 0.74.1 labojumi testa vidē gaida aprobāciju; „Jaunums” atzīme un 2. soļa pārskatīšana vēl nav.
+- 0.72.0 vingrinājumi nodarbībā: dalībnieka telefona vēsturē ir šāvieni bez vingrinājuma noteikumu iznākuma (uzvarētājs, ieskaitīts); rezultātu tablo skaita punktus arī vingrinājumos, kur vērtē laiku; vingrinājuma laikā šāvienus nevar labot.
+- Ierobežojumi 0.71.0: kopīgo kameru skaits sagatavošanā ir 1–4 (vēl kameras pievieno dalībnieka logā); iestatījumu slīdņi un auto kalibrācija darbojas tikai uz galvenā veida kamerām; duelīšu vārdus vēsturē nesaglabā; rezultātu tablo ir bez dalījuma pa mērķiem.
+- Nepabeigts: [F01–F10](uzdevumi/14_rezimi_un_8_pozicijas.md), [Studio ST01–ST16](uzdevumi/07_studio.md), trāpījumu saglabāšana telefonā, savienojums bez interneta (03.f); lapa un mērķa atrašana bez interneta ir testa vidē kopš 0.84.0.
+- Ar īstu aprīkojumu nav pārbaudīts: global shutter kamera ar IR lāzeru, vairākas īstas kameras, projektors, drukātās lapas un vadības lapas.
+- 8 pozīcijām jānoskaidro kameru koplietošanas un datora noslodzes faktiskie ierobežojumi.
+
 **Stāvoklis 28.12.2026.:** 0.47.0–0.49.2 ir publicēts (0.49.2). Zemāk esošās atzīmes „zarā”, „testa vidē” un „gaida aprobāciju” par šīm versijām ir vēsturiskas. Publicēšana nav fiziska pārbaude.
 
 ## V0.49.0 · piezīmes pēc 0.48.0 (2026-12-28)
@@ -159,6 +192,21 @@ Jānis datorā un telefonā saskarni atzina par pieņemamu. Tā **nav** fiziskā
 - Vēsture ir tikai vienā ierīcē (CSV eksports ir; importa un sinhronizācijas nav). Ietilpību ierobežo pārlūka krātuve (parasti tūkstošiem sēriju). Brīvā trenēšanās netiek saglabāta.
 - Dalībnieku vārdi pārlūkā nav šifrēti; termiņa iestatījums, eksports un atbildības teksts lietošanas noteikumos vēl jāizveido (L3, L4).
 
+## Zonu lapu vingrinājumi (0.37.0)
+
+- Ar izdrukātām lapām un īstu lāzeru nav pārbaudīts (arī mazās zonas: sektoru dubultā un trīskāršā josla).
+- Kura lapa ir kameras skatā, programma atpazīst kopš 0.79.0 (B-12); pārbaudīts ar imitāciju un vienu ekrānuzņēmumu, ne ar īstu kameru, IR kameru vai stipri slīpu lapu. Ja attēls ir neskaidrs, sākt ļauj.
+- Telefona rezultātu spogulis rāda gredzenu mērķi arī zonu lapas sērijai.
+
+## Vingrinājumi un dueļi (0.32.0)
+
+- Ar īstu lāzeru nav pārbaudīts neviens jaunais veids. Dzinējs pirmās 200 ms pēc sērijas sākuma šāvienu neskaita.
+- Vadītāja nodarbībā vingrinājumi ir no 0.72.0 (pārbaudīti ar imitāciju); ar vairākām kamerām vienam dalībniekam tie nav pārbaudīti.
+- Ieskaites slieksnis, laika limiti un priekšlaicīga šāviena noteikums ir izstrādes izvēles ([lēmumi](DRYRAY_DECISIONS.md)); gaida Jāņa vērtējumu praksē.
+## Projektora mērķis (0.34.0)
+
+Ar īstu aprīkojumu nav pārbaudīts. Jānoskaidro: vai sarkanais punkts ir redzams projicētā un monitora attēlā; vai DLP projektora krāsu mirgošana netraucē; cik lielai jābūt telpas gaismai. Vēl nav: rezultātu saglabāšana vēsturē, rezultāti dalībnieka telefonā, citi mērķu veidi.
+
 ## Fiziskais aprīkojums
 
 Uz šiem jautājumiem var atbildēt tikai Jānis vai pārbaude ar īstu aprīkojumu.
@@ -183,7 +231,7 @@ Fiziskie testi F1–F14 ([testu plāns](DRYRAY_TEST_PLAN.md)) **vēl nav veikti*
 
 **Uztveršana uz gaiša fona (0.21.6, izmēģinājums).** Cēlonis (no koda, ar telefonu nav apstiprināts): spilgtumam uz papīra maz rezerves, un iPhone neļauj fiksēt ekspozīciju; programmatūras ekspozīcijas slīdnis telefonā rezervi vēl samazina. Jāpārbauda ar īstu lāzeru: vai pelēkajā un baltajā uztver, un vai nerodas viltus šāvieni. Atcelšana: slēdzis vai `redBoost: false`.
 
-**Trāpījumi ap mērķi (2026-12-24, gaida Jāņa lēmumu par kārtu):** [plāns](DRYRAY_PLANS.md). Atklāts: blakus mērķiem lāzeri nav atšķirami, tāpēc tālu garāmšāvienu nevar droši piešķirt šāvējam.
+**Trāpījumi ap mērķi (0.32.0, [plāns](DRYRAY_PLANS.md)).** Ar īstu lāzeru un kameru nav pārbaudīts. Zināmie ierobežojumi: web kamerai sarkanā režīmā ārpus mērķa jāredz sarkanums (punkts, kas kamerā izskatās tīri balts, tur netiek ieskaitīts); liela kustība vai mirgojošas gaismas var dot viltus šāvienus vai paaugstināt slieksni; neizmantots mērķis vai cita šāvēja mērķis, kas vēl nav noteikts, savu pusi nedala.
 
 | Nr. | Kas | Piezīme |
 |---|---|---|
@@ -206,7 +254,10 @@ Atrastas ar imitētu kameru. Sīkāk [auditā](DRYRAY_AUDIT.md), labo [posmā 11
 | ~~K4~~ | Auto kalibrācija lietoja nepareizu fona vērtību. **Labots 0.21.4**, jāpārbauda ar īstu kameru | – |
 | K5 | Liels gaišs laukums tiek ieskaitīts | Viltus šāviens; „Gaišā zona” un „Lielākais punkts” to nenovērš |
 | K6 | Krāsu filtrs neietekmē galveno detektoru | Ar izvēli „Sarkans” ieskaita arī zaļu punktu |
+| K19 | Viltus trāpījumu filtrs nesalīdzina ar koda vietu: `shooter.js` `_falseHit` lasa `.u/.v`, bet `markerModelCorners` dod `{x, y}` (atrasts 31.12.2026., nav labots, jo maina uztveršanu) | Pārbaudes „redzama tikai daļa kodu” un „gaisma uz paša koda” nekad nenostrādā; kameras kustības sākumā iespējams viltus šāviens |
 | K17 | Lāzers mērķī pauzes laikā vai pirms sērijas tiek iemācīts kā fona troksnis (atrasts 0.19.0 pārbaudē, bija arī 0.18.0) | Pēc „Turpināt” dažas sekundes var neieskaitīt šāvienus uz gaišā papīra |
+
+**K17: aizsardzību saglabā (īpašnieks 31.12.2026.).** Piesardzība pēc kustības vai gaismas maiņas ir ieviesta ar nolūku, „lai nebūtu viltus šāvienu un maska rāda kur nevar trāpīt”. 11. posmā to nenoņem un sliekšņa griestus bez viņa vārda neliek; vērtē tikai gadījumu, kad par troksni iemācās pašu lāzeru.
 
 K1 atkārtojās arī 0.15.0 ekrānuzņēmumu gatavošanā: divi mērķi, katrs ap 30% no kadra platuma, un neviens no pieciem imitētajiem šāvieniem netika ieskaitīts. Tas pats skats ar nedaudz mazākiem mērķiem strādā. Publiskajā demonstrācijā K1 un K2 apiet ar maigāku imitēto attēlu un imitētu ekspozīcijas vadību; programmā tie nav laboti.
 
@@ -219,7 +270,7 @@ Lai saskarne nemaldinātu, K5 un K6 izvēles ir cilnē „Papildu” ar piezīmi
 | L1 | Vai Jāņa datora mapē ir kaut kas, kā nav arhīvā? |
 | L2 | Atbildēts: atvērtā licence pagaidām nav, visas tiesības aizsargātas. Pirms pārdošanas vajag komerciālos lietošanas noteikumus ([licences](DRYRAY_LICENCES.md)) |
 | L3 | Atbildēts: tekstā nosaukums ir DRYRAY (DR), logotipu rakstība paliek nemainīta |
-| L4 | Vai vajag balss komandas, spoguļošanu un kustīgos mērķus? ([izvērtējums](DRYRAY_FUNKCIJAS.md)) |
+| L4 | Atbildēts: balss komandas ieviestas 0.80.0, spoguļošana 0.55.1; kustīgie mērķi pēc 1.0 ([izvērtējums](DRYRAY_FUNKCIJAS.md)). Latviešu balss ir atkarīga no ierīces |
 | L5 | Vai OpenCV.js iekļaut projektā, lai automātiskā noteikšana strādā bez interneta? Ieteikums: jā, pēc salīdzinājuma ar īstu kameru ([izvērtējums](DRYRAY_BEZSAISTE.md)) |
 | L6 | Logotipu autors apstiprināts: Jānis Eglis. Atlicis: SVG Repo bultiņas un Doppio One fonta licence; programmā tos nelieto ([licences](DRYRAY_LICENCES.md)) |
 | L7 | Izglītības režīms: vecums, ierīces, rezultātu glabāšana ([jautājumi I-1 līdz I-3](DRYRAY_IZGLITIBA.md)). Zīmols atbildēts |
@@ -238,3 +289,11 @@ Lai saskarne nemaldinātu, K5 un K6 izvēles ir cilnē „Papildu” ar piezīmi
 - D5 atkārtoti redzams. P10 pēc nodarbības pabeigšanas līdzās “Nodarbība pabeigta” paliek “Dalība — Pieteikta”. [Imitētas nodarbības attēli](ekranuznemumi/audits/kandidats/dalibnieks.jpg). Jāpārbauda statusa nozīme, to nedrīkst maskēt ar CSS. Loģika un teksts nav mainīti.
 - Sākuma komplektā ar Windows Chrome imitētā kamera atsevišķos scenārijos atrada trīs no četriem kodiem. Ar AUDIT_CPU=1 punktu tests izturēts. Tas neapstiprina fiziskās kameras darbību.
 - B06 un B09 paliek atlikti. Neviena 25.12. vai 26.12. prasība ar vizuālu labojumu nav apstiprināta.
+
+## Mērķu bibliotēka (0.36.0)
+
+- Siluetu, sektoru, desmit apļu un figūru zonu punktus programma vēl neskaita; dati ir `app/src/targets/catalog.js`.
+- Drukātas lapas un vadības lapa ar īstu kameru un lāzeru nav pārbaudītas.
+- Imitētā pārbaudē kods 20 (1. mērķa augšējais labais) dažos izmēros nenolasās vienā kadrā; tāpat bija ar līdzšinējo lapu.
+- `app/tools/generate_target.py` un `app/targets/*.png` rāda veco lapas izskatu.
+

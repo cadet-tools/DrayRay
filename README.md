@@ -1,18 +1,16 @@
 # DRYRAY
 
-**Pārņem darbu vai esi šeit pirmo reizi? Sāc ar [docs/SAKT_SEIT.md](docs/SAKT_SEIT.md).** Šī zara pārējie dokumenti ir no 0.49.x.
-
-Pārlūkā darbināms lāzera šaušanas treniņu simulators: kamera atrod mērķi un lāzera punktu, programma skaita punktus. Vienlaikus 1–4 dalībnieki.
+Pārlūkā darbināms lāzera šaušanas treniņu simulators: kamera atrod mērķi un lāzera punktu, programma skaita punktus. Vienlaikus 1–4 dalībnieki (testa versijā 1–8).
 
 **[Atvērt DRYRAY](https://dryray.cadet-latvia.workers.dev/)** pārlūkā vai telefonā. Publiskā izstrādes versija strādā ar īstu kameru; treniņam vajag treniņu lāzeru un drukātu mērķi.
 
 Autors: Jānis Eglis. © 2025–2026 Jānis Eglis. Visas tiesības aizsargātas. Atvērtā pirmkoda licences nav ([autortiesības](AUTORTIESIBAS.md)); ārējās bibliotēkas un resursi saglabā to attiecīgās licences ([saraksts](docs/DRYRAY_LICENCES.md)).
 
-**Aktīvā versija: 0.49.3 (publiskā vide ar īstu kameru)**, mape [`app/`](app/). Tā balstās uz D3, ko Jānis 2026-12-22 apstiprināja par pamatversiju. Izstrāde notiek tikai šajā mapē; `legacy/` ir nemainīts atsauces materiāls.
+**Aktīvā versija: 0.92.0 (jaunais sākuma ekrāns un „Mans konts”)**, mape [`app/`](app/). Tā balstās uz D3, ko Jānis 2026-12-22 apstiprināja par pamatversiju. Izstrāde notiek tikai šajā mapē; `legacy/` ir nemainīts atsauces materiāls.
 
-**Darba nodošana:** [docs/HANDOFF.md](docs/HANDOFF.md). Noteikumi aģentiem: [AGENTS.md](AGENTS.md).
+**Pārņem darbu (cilvēks vai AI): sāc ar [docs/SAKT_SEIT.md](docs/SAKT_SEIT.md).** Stāvoklis: [docs/HANDOFF.md](docs/HANDOFF.md). Noteikumi aģentiem: [AGENTS.md](AGENTS.md). Divu kontu darba dalījums: [PARALELA_IZSTRADE](docs/nodosana/PARALELA_IZSTRADE.md).
 
-**Stāvoklis (2026-12-28):** publiskajā vidē ir 0.49.3 (īsta kamera); testa vidē aprobāciju gaida 0.52.0. Kur ir katrs modulis, rāda [plāns](docs/DRYRAY_PLANS.md#zari-un-pr). Lāzera treniņā trāpījumu reģistrācijas kļūdas K1–K6 vēl nav labotas, un **fiziskā simulatora gatavība nav apstiprināta**: testi notiek ar imitētu kameru un pārlūka emulāciju. Viss atliktais ir [neatrisināto jautājumu sarakstā](docs/DRYRAY_NEATRISINATIE.md).
+**Stāvoklis (2027-01-02):** publiskajā vidē ir 0.49.3 (īsta kamera); testa vidē aprobāciju gaida 0.91.0 (ar 0.90.0 pieslēgšanos un izmēģinājumu aizsardzību, 0.89.0 vienu licenci, 0.88.0 kontiem un ADMIN, 0.87.0 beta anketām, 0.86.0 trasēm, 0.85.0 licencēm, 0.84.0 Google sinhronizāciju un 0.83.0 Studio). Kur ir katrs modulis, rāda [plāns](docs/DRYRAY_PLANS.md#zari-un-pr). Lāzera treniņā trāpījumu reģistrācijas kļūdas K1, K2, K3, K5, K6, K17 un K19 vēl nav labotas, un **fiziskā simulatora gatavība nav apstiprināta**: testi notiek ar imitētu kameru un pārlūka emulāciju. Viss atliktais ir [neatrisināto jautājumu sarakstā](docs/DRYRAY_NEATRISINATIE.md).
 
 ![Individuālā sākumlapa](docs/ekranuznemumi/0.20_sakums_individuali.jpg)
 

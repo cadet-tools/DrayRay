@@ -214,36 +214,41 @@ short = ['', '## Īsais saraksts: atlikusī 1.0 aprobācija', '',
          '**Automātiski pārbaudīts** nozīmē: programma ar imitētu kameru, lāzeru, telefonu vai Google dara gaidīto. **Praktiskā pārbaude** katram solim vajadzīga tik un tā; automātiskā to neaizstāj.', '',
          '| Kas vajadzīgs pārbaudei | Soļi | No tiem automātiski pārbaudīti | AP numuri |', '|---|---|---|---|']
 for g, title in enumerate(GR):
-    l = [x for x in left if grp(x) == g and x not in blocked]
+    l = [x for x in left if grp(x) == g]
     short.append('| %s | %d | %d | %s |' % (title, len(l), autoc(l), rng([x['id'] for x in l])))
-short += ['| Vēl nepārbaudi: gaida uztveršanas labojumus (11. posms) | %d | – | %s |' % (len(blocked), rng([x['id'] for x in blocked])), '']
-# Prioritātes: lauks plan {w, with, after, old} CONTROL datos.
+short += ['']
+# Secība: lauks plan {w, with, wait, gear, old} un waits CONTROL datos.
 pl = lambda x: x.get('plan') or {'w': 2}
 wait = [x for x in left if pl(x).get('old')]
-ready = [x for x in left if x not in blocked and x not in wait]
-W = {1: '1. prioritāte: bez šī nepublicē', 2: '2. prioritāte: pirms 1.0 pilnas aprobācijas', 3: '3. prioritāte: ērtības un iekšējie rīki, publicēšanu netur'}
-short += ['### Prioritātes', '', 'Lāzera soļus ieteicams pārbaudīt vienreiz, pēc uztveršanas labojumiem ([secība](PLANS_1_0.md#darbu-secība)). Tie paši soļi pēc svarīguma. Iekavās aiz soļa ir tie, kurus pārbauda tajā pašā reizē; katram atzīmi liek atsevišķi. '
-          '**Pēc 0.92.0** nozīmē: šos ekrānus nākamā versija maina, tāpēc tagad tos pārbaudīt nav vērts.', '']
-for w, title in W.items():
-    l = [x for x in ready if pl(x)['w'] == w]
-    short += ['**%s (%d soļi)**' % (title, len(l)), '', '| Kas vajadzīgs | Tagad | Pēc 0.92.0 ielikšanas |', '|---|---|---|']
-    seen = {x['id'] for x in l}
-    def show(part):
-        res = []
-        for x in sorted(part, key=lambda x: int(x['id'].split('-')[1])):
-            if pl(x).get('with') in seen:
-                continue
-            k = [y['id'] for y in l if pl(y).get('with') == x['id']]
-            note = ' (publicējot)' if 'public' in str(pl(x).get('after')) else ''
-            res.append('%s %s%s%s' % (x['id'], cell(x['t']), note, ' (+ %s)' % rng(k) if k else ''))
-        return '; '.join(res) or '–'
-    for g, name in enumerate(GR):
-        m = [x for x in l if grp(x) == g]
-        # Kopīgu reizi rāda pie tās galvenā soļa.
-        now = [x for x in m if not pl(x).get('after')]
-        if m and (show(m) != '–'):
-            short.append('| %s | %s | %s |' % (name, show(now), show([x for x in m if pl(x).get('after')])))
-    short.append('')
+todo = [x for x in left if x not in wait]
+GEAR = {'L': 'lāzers', 'P': 'izdrukāti mērķi', 'T': 'telefons', 'K': 'otra kamera', 'I': 'IR kamera un IR lāzers', 'J': 'projektors'}
+def gear(x):
+    n = x.get('need') or []
+    sheet = ['mērķa lapa'] if 'L' in n and 'P' not in n and 'K-21' not in x['req'] and 'K-10' not in x['req'] else []
+    return ', '.join(['dators ar kameru'] + [GEAR[k] for k in n] + sheet + ([pl(x)['gear']] if pl(x).get('gear') else []))
+def table(l):
+    # Vispirms 1. prioritāte; blakus paliek soļi, kurus pārbauda vienā reizē.
+    byw = sorted(l, key=lambda x: (pl(x)['w'], int(x['id'].split('-')[1])))
+    have = {x['id'] for x in l}
+    res = []
+    for x in byw:
+        if pl(x).get('with') not in have:
+            res += [x] + [y for y in byw if pl(y).get('with') == x['id']]
+    return ['| AP | Pr. | Darbība | Sagaidāmais rezultāts | Vajag |', '|---|---|---|---|---|'] + [
+        '| %s%s | %d | **%s.** %s | %s | %s |' % (x['id'], ' (kopā ar %s)' % pl(x)['with'] if pl(x).get('with') in have else '', pl(x)['w'], cell(x['t']).rstrip('.'), cell(x['todo']), cell(x['expect']), gear(x)) for x in res]
+KITS = [('Dators un viena kamera, bez mērķa', lambda n: not n), ('Izdrukāti mērķi, bez lāzera', lambda n: n == {'P'}), ('Lāzers', lambda n: 'L' in n and not n & {'T', 'K', 'I'}),
+        ('Telefoni', lambda n: 'T' in n and 'K' not in n), ('Vairākas kameras', lambda n: 'K' in n), ('IR', lambda n: 'I' in n and 'K' not in n)]
+ready = [x for x in todo if not pl(x).get('wait')]
+short += ['### Aprobācijas secība', '', 'Pr. ir prioritāte: 1 bez šī nepublicē, 2 vajag pilnai 1.0 aprobācijai, 3 ērtības un iekšējie rīki. Atzīmi katram solim liek CONTROL vai testa vides panelī „Aprobācija”, kā līdz šim.', '',
+          '#### A. Var pārbaudīt tagad (%d)' % len(ready), '', 'Šo daļu kodu 0.92.0 un atvērtie defekti nemaina (salīdzināti faili `46ed6c0` un `38d605a`), tāpēc atkārtot nevajadzēs, ja vien pārbaudē neatrod kļūdu.', '']
+for k, (name, f) in enumerate(KITS, 1):
+    l = [x for x in ready if f(set(x.get('need') or []))]
+    if l:
+        short += ['**A%d. %s (%d)**' % (k, name, len(l)), ''] + table(l) + ['']
+for k, (w, why) in enumerate((d.get('waits') or {}).items()):
+    l = [x for x in todo if pl(x).get('wait') == w]
+    if l:
+        short += ['#### %s. %s (%d)' % ('BCDEFGHIJ'[k], why, len(l)), ''] + table(l) + ['']
 short += ['**Novecojuši:** ' + ('; '.join('%s %s (%s)' % (x['id'], cell(x['t']), pl(x)['old']) for x in wait) or 'nav') + '. Rezultāts nav mainīts; par „nav attiecināms” izlemj īpašnieks.', '',
           '**Vēl nav uzbūvēts, tāpēc soļu nav** (arī tas vajadzīgs līdz 1.0):', '']
 short += ['- %s %s%s' % (i['id'], cell(i['t']), ' (uzbūvēts pa daļām)' if i['st'] == 'doing' else '') for i in need if not i.get('facts', {}).get('built') and 'built' not in i.get('na', [])

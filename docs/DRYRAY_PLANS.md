@@ -120,6 +120,7 @@ Posmi 01–09 ir pirmās pārdodamās versijas saturs; 10–12 to padara pārdod
 | Beta testētāju pārvaldība un obligātās anketas ar veidotāju, statistiku un CSV; 1.0 apjomā (02.01.) | [L44](BETA_PROGRAMMA.md), testa vidē ar 0.87.0; pārbaudīts imitēti |
 | Punkti pa zonām brīvajā treniņā un mērķu kodi 13.–48. (02.01. 01:38, abi) | 07-08, 07-07, testa vidē ar 0.86.0 (L43); kodi jāpārbauda ar īstu kameru |
 | „DRYRAY — pilns gatavības audits pirms 1.0 publicēšanas […] Mērķis ir pabeigt esošo produktu, nevis nepārtraukti paplašināt tā apjomu.” (02.01. 18:25) | izdarīts ([rezultāts](HANDOFF.md#gatavības-audits-pirms-10-w36-02012027-vakarā), [plāns P0–P3](nodosana/PLANS_1_0.md#noslēguma-plāns-p0p3)); 1.0 apjoms paliek pilns (L55) |
+| „Prioritāte ir praktiskā aprobācija un jau konstatēto defektu novēršana, kamēr abiem izstrādes kontiem ir pieejams limits. […] Neveido jaunu aprobācijas sistēmu. Izmanto esošo CONTROL un nedublē prasības.” (02.01. 18:51) | [secība](nodosana/APROBACIJAS_PLANS.md#aprobācijas-secība) sagatavota; [sadalījums](nodosana/PARALELA_IZSTRADE.md#sadalījums-pēc-0920-priekšlikums-02012027) ir priekšlikums |
 | Arī Outland konts drīkst likt versijas testa vidē | spēkā ([kārtība](nodosana/PARALELA_IZSTRADE.md#7-zari-integrācija-un-testa-vide)) |
 | „sagatavo man plānu ko darīs jāņa konts un ko tu tagad” | izdarīts 01.01. ([plāns pa soļiem](nodosana/PARALELA_IZSTRADE.md#3-plāns-pa-soļiem)) |
 
@@ -789,3 +790,5 @@ CONTROL paliek neatkarīga, privāta izstrādes, aprobācijas un kvalitātes vid
 | L49: CADET.LV Accounts & Licensing Standard V1.1 (aizstāj L47 V1.0), S01–S18, viena pilna licence, bez pēctermiņa | dokuments saglabāts; [atbilstība](uzdevumi/10_licences.md#cadetlv-standarts-atbilstība) |
 | L51: standarts V1.2 aizstāj V1.1, viena redakcija abiem produktiem | dokuments saglabāts; DRYRAY uzvedība nemainās |
 | L52: ADMIN atsevišķā Worker `dryray-admin-test` aiz Cloudflare Access (CADET ADMIN MFA) | 0.91.0 testa vidē; pārbaudīts tikai imitēti; gaida Access piesaisti un Jāņa pārbaudi |
+| L53: vienota BOOT, sākuma, konta un licenču saskarne pēc apstiprinātajiem maketiem (10-09) | 0.92.0 uzbūvēta, pārbaudīta tikai imitēti; nav testa vidē; vēl nav demonstrācija (10-14) un atsevišķa vides beta piekļuve (S12) |
+| L54: bez žetoniem pie logotipa; testa vides zīme augšā centrā; žetoni tikai lietotāja licences statusam | 0.92.0 |

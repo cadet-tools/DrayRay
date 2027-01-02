@@ -10,7 +10,7 @@ Lapa ir projekta vadības centrs: paralēlie darbi, rinda uz testa vidi, aprobā
 
 **DRYRAY CONTROL 1.6.1** ([control/README.md](../control/README.md)): izvietots 31.12. plkst. 02:44, aprobācijas glabātuve `cadet-tools/dryray-aprobacija` pieslēgta. Jāņa atzīmes pirms darba nolasa no turienes (`aprobacija/<versija>.json`; `checks` un komentāri bez vērtējuma `notes`) un izvērtēto atzīmē ar `seen`.
 
-**Stāvoklis 02.01.2027. vakarā.** Testa vidē ir 0.91.0 (konti, licences, beta anketas, ADMIN savā adresē; ar Outland 0.86.0 trasēm un Studio). Jāņa kontam gatava 0.92.0, Outland kontam kvalitātes labojumi; abi gaida īpašnieka „jā” testa videi.
+**Stāvoklis 02.01.2027. vakarā.** Testa vidē liek vienoto 0.92.0: Jāņa konta sākuma un „Mans konts” saskarne, Outland kvalitātes labojumi (B-15 līdz B-20) un datu nodalīšana pa kontiem (B-21 līdz B-23). Īpašnieks to atļāvis 02.01.: izvietot tikai pēc sekmīgas pilnas regresijas.
 
 **Divi Claude konti strādā paralēli** (īpašnieka lēmums 01.01.2027.): [kas ko dara, kas jau izdarīts, kopīgie faili un integrācija](nodosana/PARALELA_IZSTRADE.md).
 
@@ -18,7 +18,7 @@ Lapa ir projekta vadības centrs: paralēlie darbi, rinda uz testa vidi, aprobā
 |---|---|
 | `main` un publiskā vide | 0.49.3 (programma `dc7840d`) |
 | Testa vide | **0.91.0**, zars `claude/project-thread-r9jpnf` programma `46ed6c0`, izvietota 02.01., [PR 34](https://github.com/cadet-tools/DrayRay/pull/34) (melnraksts); testa API `dryray-api-test` ar D1 `dryray-test` (migrācija `0006`); ADMIN `dryray-admin-test` |
-| Gaida īpašnieka „jā” testa videi | 0.92.0 (`i44km8`, Jāņa konts); kvalitātes labojumi (`n9j6ui`, Outland konts), numuru dod, liekot testa vidē |
+| Testa videi (atļauts) | 0.92.0 vienotā (`r9jpnf`, abu kontu darbs) |
 | CONTROL | 1.6.1, zars `claude/project-thread-v2vjrk` |
 | Aprobācija | [īsais saraksts pa grupām](nodosana/APROBACIJAS_PLANS.md#īsais-saraksts-atlikusī-10-aprobācija); atzīmes un jaunākie soļi (līdz AP-207) ir CONTROL. Agrāk „nedarbojas” un izlabots: AP-76 (pārbauda ar AP-134 līdz AP-136) |
 | Īpašnieka novērojumi 01.01. | balss komandas strādā „diezgan labi kopumā”, darbojas sarkanais lāzers un netveršanas zona; tie ir novērojumi, ne soļu apstiprinājumi ([STATUSS](nodosana/STATUSS.md)) |
@@ -39,7 +39,7 @@ Lapa ir projekta vadības centrs: paralēlie darbi, rinda uz testa vidi, aprobā
 
 ### Gatavības audits pirms 1.0 (W36, 02.01.2027. vakarā)
 
-Zars `claude/project-thread-huyjps`, tikai dokumenti; programmas kods, citi zari un vides nav mainītas. Neatkarīgi pārbaudīts: abu kontu zari un kods (0.91.0 un 0.92.0), CONTROL, standarts V1.2, publiskā un testa vide. Darbu saraksts ir [noslēguma plāns P0–P3](nodosana/PLANS_1_0.md#noslēguma-plāns-p0p3), aprobācija: [prioritātes](nodosana/APROBACIJAS_PLANS.md#prioritātes). Abus ģenerē no CONTROL laukiem `plan`; šeit tos nedublē.
+Zars `claude/project-thread-huyjps`, tikai dokumenti; programmas kods, citi zari un vides nav mainītas. Neatkarīgi pārbaudīts: abu kontu zari un kods (0.91.0 un 0.92.0), CONTROL, standarts V1.2, publiskā un testa vide. Darbu saraksts ir [noslēguma plāns P0–P3](nodosana/PLANS_1_0.md#noslēguma-plāns-p0p3), aprobācija: [secība](nodosana/APROBACIJAS_PLANS.md#aprobācijas-secība). Abus ģenerē no CONTROL laukiem `plan`; šeit tos nedublē.
 
 **Izstrādes progress nav publicēšanas gatavība.**
 
@@ -63,7 +63,7 @@ Zars `claude/project-thread-huyjps`, tikai dokumenti; programmas kods, citi zari
 | S01 | Izpildīts | – |
 | S02 | Tikai testa vidē | Publiskais Worker, D1, atslēgas, ADMIN (10-01) |
 | S03 | Izpildīts, imitācija | Īsts Google konts |
-| S04 | Daļēji | Dalībnieki, grupas, profils un kurss nav kontam (B-21) |
+| S04 | Izpildīts 0.92.0 (B-21), imitācija | Īsts Google konts |
 | S05 | Daļēji | Īpašnieku atpazīst pēc verificēta e-pasta, ne pastāvīgā ID (10-12) |
 | S06 | Daļēji | Žurnāla skats, nelabojams žurnāls, sesijas, kopiju statuss; mēģinājumu limits tikai kodiem (10-12, 10-13) |
 | S07 | Uzbūvēts testa vidē | AP-204 līdz AP-207 nav atzīmēti |
@@ -72,21 +72,25 @@ Zars `claude/project-thread-huyjps`, tikai dokumenti; programmas kods, citi zari
 | S11 | Daļēji | Demonstrācija bez konta (10-14) |
 | S12 | Daļēji | Testa un publiskās vides beta piekļuve atsevišķi (10-15) |
 | S13 | Izpildīts, imitācija | Regresija pēc 0.92.0 |
-| S14 | Gandrīz | Beta 14 dienu eksporta periods nav parādīts atsevišķi; B-21 |
+| S14 | Gandrīz | Beta 14 dienu eksporta periods nav parādīts atsevišķi |
 | S15 | Daļēji | Produkta, vides un atslēgas numurs apliecībā, atslēgu maiņa (10-04) |
 | S16 | Nav | Dienas kopijas, atjaunošanas pārbaude, statuss (10-13); ir tikai D1 atjaunošanas punkts pirms migrācijām |
 | S17 | Tikai imitācija | Īsti Google konti |
-| S18 | Fails identisks (SHA-256 sakrīt) | 10. posma S tabula jāatjauno uz 0.92.0 |
+| S18 | Fails identisks (SHA-256 sakrīt) | – |
 
-**Integrācija:** `r9jpnf` galā jau ir 0.92.0 kods, bet testa vidē ir 0.91.0; GitHub pilnais komplekts uz `e98fb75` tika atcelts, nevis izturēts. Push uz `r9jpnf` bez `[skip ci]` to izvietotu. Izmēģinājuma apvienojums `r9jpnf` + `n9j6ui` (tikai lokāli) ir bez konfliktiem; uz tā izturētas pārbaudes `licences-serveris` (139), `konta`, `drive`, `dalibnieku-dati`, `versija`, `bezinterneta`. Pilnais komplekts nav laists.
+**Integrācija (02.01. 18:55):** Jāņa konts sešus kvalitātes labojumus (B-15 līdz B-20) jau ir ielicis `r9jpnf` kopā ar 0.92.0 un pats novērsis B-21 līdz B-23 (`38d605a`). GitHub pilnais komplekts uz šī commit notiek; izvietošana tikai, ja tas izturēts. `huyjps` ir ieliets `r9jpnf` `38d605a`, tāpēc šos dokumentus var atgriezt bez konfliktiem. Kamēr 0.92.0 izvieto, `r9jpnf` no Outland neko neraksta.
 
-**Jāņa kontam:** pēc `n9j6ui` ielikšanas pārņem šo commit ar `git cherry-pick`, (abus audita commit pēc sākumstāvokļa commit), tad vēlreiz palaid `registri.py` ar jaunāko data.json. Jauni defekti B-24 un B-25. L43 dokumentos un CONTROL nozīmē divus dažādus lēmumus (beta statuss; zonu punkti un kodi).
+**Aprobācija (02.01.):** [secība](nodosana/APROBACIJAS_PLANS.md#aprobācijas-secība): 96 soļi pārbaudāmi tagad, pārējie pēc 0.92.0 vai citiem darbiem; katram darbība, rezultāts un aprīkojums. Ja īpašnieks saglabā atzīmi panelī „Aprobācija” un sesija nav pabeigta, izvietošana 30 minūtes apstājas.
+
+**Darbu sadalījums:** [priekšlikums pēc 0.92.0](nodosana/PARALELA_IZSTRADE.md#sadalījums-pēc-0920-priekšlikums-02012027). Gaida īpašnieka „jā” uztveršanai un Jāņa konta piekrišanu 09-02 un 02-05 nodošanai.
+
+**Jāņa kontam:** jauni defekti B-24 un B-25. L43 un L54 dokumentos un CONTROL nozīmē dažādus lēmumus (L43: beta statuss / zonu punkti un kodi; L54: vides žetoni / kvalitātes labojumi). Liekot 0.92.0, CONTROL vajag versijas aprobācijas ierakstu un soļus B-15 līdz B-23; AP-203 noveco.
 
 **L55 (02.01.):** 1.0 apjoms paliek pilns, arī 03-14, T-13, 02-05 un 09-04; pārskata termiņu, ne funkcionalitāti. [Darbu secība](nodosana/PLANS_1_0.md#darbu-secība) ir septiņos soļos; datumu nosaka pēc 3. soļa.
 
 **Gaida īpašnieku:** L1, ADMIN makets, aprobācija.
 
-**Kvalitātes pārbaude pirms 1.0 (W35, 02.01.), zars `claude/project-thread-n9j6ui`, NAV testa vidē.** Īpašnieks 02.01. atļāva (L54): Jāņa konts to ielej 0.92.0, izpilda pilno komplektu un izvieto kopā. No `r9jpnf` 0.91.0; versijas numurs nav mainīts. Saplūst bez konfliktiem ar `i44km8` 0.92.0 (izmēģināts, nav saglabāts).
+**Kvalitātes pārbaude pirms 1.0 (W35, 02.01.):** zars `claude/project-thread-n9j6ui` ieliets 0.92.0 (L54). No `r9jpnf` 0.91.0.
 
 Salabots (CONTROL B-15 līdz B-20), pārbaudīts tikai ar imitāciju:
 
@@ -107,9 +111,9 @@ Zināmi ierobežojumi: pārdēvējot dalībnieku, jau saglabāto sēriju vārds 
 
 **Jāņa kontam:** telefonu pievienot trases stacijai bez interneta var tikai pēc 03-14 (J5). Studio datu saskarne J2: [kopīgie dati](nodosana/PARALELA_IZSTRADE.md#6-kopīgie-dati). L43 CONTROL datos ir zonu punkti un kodi; beta testētāju lēmumam dokumentos vajag citu numuru.
 
-**Jāņa kontam no kvalitātes pārbaudes** (CONTROL B-21 līdz B-23, Outland kontā nav labots): dalībnieki, grupas, profils un kursa progress nav piesaistīti kontam (standarts S04, S14; no koda, zināms arī CHANGELOG 0.90.0); teksts `acc.localDataHint` saka „tikai šajā pārlūkā” arī ar sinhronizāciju; telefonā `#/dalibnieki` un `#/nodarbiba` rāda sākumu, bet lapas nosaukums ir cits. `uzdevumi/10_licences.md` S01–S18 tabula vēl apraksta 0.88.0, un CONTROL 10-12 vēl ir „plānots”, lai gan ADMIN adrese darbojas.
+**B-21 līdz B-23** no kvalitātes pārbaudes novērsti 0.92.0 (Jāņa konts). CONTROL 10-12 statuss jāatjauno kopā ar ADMIN pārbūvi.
 
-**Nākamais:** pēc īpašnieka „jā” kvalitātes labojumi testa vidē kopā ar 0.92.0 vai pēc tās; tad Studio atlikušais ([saraksts „Nav”](uzdevumi/07_studio.md)).
+**Nākamais:** Studio atlikušais ([saraksts „Nav”](uzdevumi/07_studio.md)).
 
 ## Jāņa konts
 
@@ -118,6 +122,10 @@ Zināmi ierobežojumi: pārdēvējot dalībnieku, jau saglabāto sēriju vārds 
 **J4:** testa vidē (0.85.0, 0.87.0) uz [Cloudflare D1](CLOUDFLARE_D1.md) (L40, L42–L44). Īpašnieks 02.01. pievienoja Worker secret `OWNER_EMAIL` un `LICENCE_PRIVATE_KEY`; publiskā atslēga ir testa būvē. Gaida aprobāciju ar īstu Google kontu (AP-170–173, AP-182–186). Publiskajai videi servera nav.
 
 **Nākamais pēc 0.88.0 (L49):** [CADET.LV standarts V1.2](CADET-ACCOUNTS-LICENSING-STANDARD.md) (L51; SHA-256 `82634c1ea8a8915377e8628102191b80d0f05b829202b9d9c10cee2edc4cf85a`, RouteMaster kopijai jābūt tādai pašai), atbilstība pa S01–S18 un trūkumi ir [10. posma uzdevumā](uzdevumi/10_licences.md#cadetlv-standarts-atbilstība). Secība: viena pilna licence un termiņi, piekļuves stāvokļi un apliecības, ADMIN adrese un Access, beta piekļuve, demonstrācija un rezerves kopijas.
+
+**ADMIN pēc Access piesaistes (02.01.):** Jānis Cloudflare Access ar MFA piesaistīja un praktiski pieslēdzās; `ACCESS_AUD` ir viņa Worker iestatījumos, repozitorijā to neraksta (`keep_vars`, lai izvietošana to nenodzēš). Nākamais uzdevums: ADMIN dizaina un drošības pabeigšana (septiņas sadaļas, ADMIN sesijas, audita žurnāls, rezerves kopiju statuss). Dizainu būvē tikai pēc Jāņa apstiprināta maketa (nosūtīts 02.01.). RouteMaster ADMIN kods nebija atrodams. Standarta kopija RouteMaster zarā `claude/project-thread-91jgl6` ir identiska.
+
+**0.92.0 (L53, L54), abu kontu darbs vienā versijā:** bez vides žetoniem pie logotipa, testa zīme augšā; sākuma ekrāns un „Mans konts” pēc [apstiprinātajiem maketiem](dizaina-atsauces/README.md) (`app/src/account/hub.js`); katra konta dati vienā pārlūkā nodalīti (`app/src/data/accounts.js`, pārbaude `konti-dati.cjs`). Vēl nav: demonstrācija bez konta (S11, 10-14), atsevišķa testa un publiskās vides beta piekļuve (S12); [V1.2 pārskats](uzdevumi/10_licences.md#v12-atbilstības-pārskats-0920-02012027).
 
 **0.91.0, testa vidē (L52): ADMIN atsevišķā adresē** https://dryray-admin-test.cadet-latvia.workers.dev aiz Cloudflare Access ([kārtība un īpašnieka soļi](CLOUDFLARE_D1.md#admin-savā-adresē-s06-s07)). Gaida Jāni: piesaistīt politiku CADET ADMIN MFA un pievienot `ACCESS_AUD`. Pēc pirmās ieejas publiskais API īpašnieka darbības noraida. Vēl nav: sesiju saraksts ADMIN lapā, nelabojams žurnāla skats, kopiju statuss (S06, S16).
 

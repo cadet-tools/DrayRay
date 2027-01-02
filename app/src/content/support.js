@@ -28,7 +28,7 @@ export default {
       ['“Camera access is blocked”', 'Allow the camera in the browser address bar, then press **Reconnect camera**.'],
       ['“The camera is in use”', 'Close Zoom, Teams or another program that uses the camera.'],
       ['“Target not found”', 'Show the whole sheet, remove glare, move the camera closer.'],
-      ['“Looking for target: codes 3/4”', 'One corner code is covered or outside the frame.'],
+      ['“Finding target: codes 3/4”', 'One corner code is covered or outside the frame.'],
       ['“Target recognition did not load”', 'Check the internet and press **Try again**, or use manual detection.'],
       ['Shots are not counted', 'Lower the exposure, run auto calibration, darken the room.'],
       ['Extra shots appear', 'Remove glare and moving lights, raise the brightness threshold.']]],

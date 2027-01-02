@@ -9,7 +9,7 @@
 | Pamats | Dators, web kamera, sarkanais lāzers, drukāti mērķi |
 | Ieteicams | Speciāla kamera (global shutter) un IR lāzers |
 | Trasei | Telefoni kā papildu stacijas ar sarkano lāzeru |
-| Vēlāk | Arduino un citi sensoru mērķi |
+| Pēc 1.0 (Jāņa lēmums 01.01.2027.) | Arduino un citi sensoru mērķi |
 
 Sākumā pārdod programmu; aprīkojumu izvērtēs vēlāk.
 
@@ -55,6 +55,8 @@ Dueli var rīkot pie vienas kameras ar vairākiem mērķiem, ar vairākām kamer
 Vēl: **DRYRAY Studio** (savi treniņi, trases un pasākumi, arī ar draugiem), dienas izaicinājums, pamatkurss, progress un rekordi.
 
 ### Vadītāja
+
+Vienlaicīgās pozīcijas: 1–8 (Jāņa lēmums 29.12.2026.; testa vidē kopš 0.71.0).
 
 Viss tas pats grupai, un: dalībnieki un grupas, nodarbības, trases, rezultātu tabula, PDF un CSV. Dalībniekam kontu neprasa. Pēc nodarbības viņš noskenē savu QR, redz pārskatu un, ja viņam ir konts, saglabā sev.
 
@@ -105,16 +107,22 @@ Sīkāk [05. uzdevumā](uzdevumi/05_vingrinajumi_duelji.md), stāvoklis [prasīb
 | Wi-Fi bez interneta | QR abos virzienos, tiešs savienojums |
 | Savienojums pazudis | Rezultāti gaida ierīcē un aiziet vēlāk vai pāriet ar QR |
 
-- Google Drive (`drive.appdata`): progress visās ierīcēs.
+- Google Drive (`drive.appdata`): progress visās ierīcēs; vadītājam arī nodarbību dati ar dalībnieku vārdiem, viņa paša Drive (L37, 01.01.2027.).
+- Viss treniņš, arī mērķa atrašana un lāzera uztveršana, strādā bez interneta (L36).
 - Apps Script: sākuma serveris (savienošana, licences, izmēģinājumi). Cits serveris, kad ar to nepietiek.
 - Video neieraksta un serverī neglabā. Telefona kā kameras tiešraide iet tieši starp lietotāja ierīcēm (Jānis, 2026-12-24).
 
 ## 6. Konti un maksa
 
-- Privātie pieslēdzas ar Google; organizācijas ar oficiālajiem e-pastiem.
-- Vadītāja vidi atver organizācijas vieta vai paša pirkta vadītāja licence.
-- Viss ir maksas. **3 bezmaksas izmēģinājumi**: viens pabeigts treniņš individuāli vai viena nodarbība organizācijai. Izmēģinājumam jāpieslēdzas.
-- Pēc izmēģinājumiem vecos rezultātus var apskatīt, jaunus treniņus sākt nevar.
+Jāņa lēmumi 01.01.2027. (CONTROL L28–L32) aizstāj agrākos par reģistrāciju un trim izmēģinājumiem.
+
+- Reģistrācija un pieslēgšanās 1.0 versijā tikai ar Google kontu. Cita veida reģistrācija (arī ar organizācijas e-pastu) ir nākamajās versijās.
+- Lietotāja dati glabājas viņa paša Google Drive.
+- Vadītāja vidi atver vadītāja licence; katram vadītājam ir sava (L35). Viena licence vairākiem vadītājiem ir pēc 1.0.
+- Licences izsniedz manuāli. Īpašnieka panelī var izsniegt licenču kodus, atlaides un bezmaksas licences. Automatizēta pārdošana ir nākamajās versijās.
+- Darbam bez interneta ir licences apliecība uz 30 dienām.
+- Viss ir maksas. **2 bezmaksas izmēģinājumi** kontam: viens izmēģinājums ir pabeigts treniņš vai nodarbība. Izmēģinājumam jāpieslēdzas.
+- Izmēģinājumos iegūtie dati saglabājas arī pēc to beigām: rezultātus var apskatīt, jaunus treniņus sākt nevar.
 - Grupas dalībnieki nemaksā.
 - Izstrādes laikā viss ir atvērts bez maksas un bez pieslēgšanās.
 - Dalībniekiem vecuma ierobežojuma nav. Bērna kontam līdz 13 gadiem vajag vecāku piekrišanu, ja datus apstrādā uz piekrišanas pamata (Latvijas prasība; pirms pārdošanas pārbauda jurists).
@@ -130,3 +138,14 @@ Sīkāk [05. uzdevumā](uzdevumi/05_vingrinajumi_duelji.md), stāvoklis [prasīb
 ## 7. Publicēšana
 
 Izstrādes laikā repozitorijs ir publisks. Pirms pārdošanas to padara privātu, programmu liek, piemēram, Cloudflare ar domēnu dryray.lv (pieejamība nav pārbaudīta).
+
+## 8. Zīmols un ilgtermiņa virzieni (Jāņa lēmums, 29.12.2026.)
+
+Paliek **DRYRAY** nosaukums, esošais logotips un sauklis **„Taktiskā treniņu sistēma”**. Tas neierobežo attīstību: nākotnē drīkst pievienot moduļus, sadaļas un apakšsistēmas ar saviem nosaukumiem un pilnveidot struktūru.
+
+Virzieni: individuālais režīms; vadītāja režīms; DRYRAY Studio; rezultāti un progress; konts un sinhronizācija; organizāciju pārvaldība; apmācības saturs un apguve; interaktīvais ceļvedis. Ierīces: dažādu veidu, bez nepamatotas piesaistes vienam ražotājam.
+
+DRYRAY var attīstīties kā neatkarīga, modulāra programmatūras platforma, kas nav obligāti piesaistīta viena ražotāja aparatūrai. Partneri var nodrošināt savas ierīces un atļautus datu avotus, bet programmatūras, nodarbību, ierīču un rezultātu pārvaldība paliek DRYRAY. Tas nav apstiprināts tehnisks risinājums.
+
+Tas nav apstiprinājums jauniem moduļiem, pārdēvēšanai vai sākuma ekrāna pārbūvei. Idejas: [plāna priekšlikumi NA01–NA27](DRYRAY_PLANS.md#nākotnes-attīstības-priekšlikumi-na01na27).
+

@@ -28,19 +28,34 @@ export function toast(key, kind = '', params) {
   setTimeout(() => node.remove(), kind === 'warn' || kind === 'bad' ? 6000 : 3500);
 }
 
+// „Atpakaļ” pārlūkā: logs pieder iepriekšējai lapai, tāpēc to aizver tāpat kā ar Escape. Darba ekrānos (treniņš,
+// izglītība) par logiem lemj paši ekrāni. Šis klausītājs ir pirms app.js, kas pēc tam var atvērt jaunās lapas logu.
+window.addEventListener('popstate', () => {
+  if (!document.querySelector('#setup:not(.hidden), #info:not(.hidden)')) return;
+  for (const dlg of document.querySelectorAll('dialog[open]')) {
+    dlg.dispatchEvent(new Event('cancel', { cancelable: true }));
+    if (dlg.open) dlg.close();
+  }
+});
+
 export const dialogOpen = () => !!document.querySelector('dialog[open]');
 
 // Jautā tikai pirms darbības, kas izdzēš notiekošas sērijas rezultātus.
-export function confirmAction({ title, text, ok, params }) {
+// alt: trešā izvēle starp „Atcelt” un apstiprināšanu; tad atbilde ir 'alt'. okClass: ja darbība neko nedzēš.
+export function confirmAction({ title, text, ok, alt, cancel = 'common.cancel', okClass = 'danger', params }) {
   const dlg = el('confirmDlg');
   if (dlg.open) return Promise.resolve(false);
   put(el('confirmTitle'), title, params);
   put(el('confirmText'), text, params);
   put(el('confirmOk'), ok);
+  el('confirmOk').className = okClass;
+  put(el('confirmCancel'), cancel);
+  el('confirmAlt').classList.toggle('hidden', !alt);
+  if (alt) put(el('confirmAlt'), alt);
   dlg.returnValue = '';
   dlg.showModal();
   el('confirmCancel').focus();
   return new Promise((resolve) => {
-    dlg.addEventListener('close', () => resolve(dlg.returnValue === 'ok'), { once: true });
+    dlg.addEventListener('close', () => resolve(dlg.returnValue === 'alt' ? 'alt' : dlg.returnValue === 'ok'), { once: true });
   });
 }

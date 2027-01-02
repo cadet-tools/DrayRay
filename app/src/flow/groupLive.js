@@ -23,8 +23,11 @@ export function watchGroup(getSession) {
     if (!session || session.setup.solo) return;
     for (const shooter of session.shooters) {
       let view = views.get(shooter);
-      if (!view) {
-        view = { svg: targetSvg(TARGET_CONFIG, ''), n: -1 };
+      // Zonu lapas vingrinājumā arī grafiskais mērķis ir tā lapa.
+      const sheet = shooter.sheetFor();
+      if (!view || view.sheet !== sheet) {
+        view?.svg.remove();
+        view = { svg: targetSvg(TARGET_CONFIG, '', sheet), sheet, n: -1 };
         view.svg.classList.add('live-target', 'hidden');
         shooter.root.querySelector('.view-target').append(view.svg);
         views.set(shooter, view);
@@ -36,6 +39,7 @@ export function watchGroup(getSession) {
       shooter.replayBtn.classList.toggle('hidden', !done);
       shooter.armBtn.classList.toggle('replay-slot', done); // tests rezultātā nav pieejams
       view.svg.classList.toggle('hidden', !live && !shooter.replaying);
+      if (!live && view.marks?.length) { view.marks = null; view.svg.setMarks([]); }
       if (shooter.replaying) {
         if (!view.playing) replay(shooter, view);
         continue;
@@ -43,6 +47,8 @@ export function watchGroup(getSession) {
       if (view.playing) { view.playing = false; view.svg.setShots([]); shooter._setHighlight(-1); view.n = -1; }
       if (!live) { view.n = -1; continue; }
       view.svg.setBanner(shooter.countLabel === 'fire' ? t('phase.fire') : '');
+      view.svg.classList.toggle('tinted', !!shooter.tintSheet);
+      if (view.marks !== shooter.marks) { view.marks = shooter.marks; view.svg.setMarks(shooter.marks.filter((m) => !m.target || m.target === shooter.targetIndex + 1)); }
       if (view.n !== shooter.shots.length) { view.n = shooter.shots.length; view.svg.setShots(shooter.shots); }
     }
   };

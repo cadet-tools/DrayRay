@@ -16,6 +16,8 @@ Testa vide ir viena: tajā ir pēdējais izvietotais PR vai `main`. Augšā cent
 
 Ja atvērti vairāki PR, testa vide rāda to, kura „Testa vide” darbs beidzies pēdējais. Kura versija tur ir, rāda zīme augšā centrā.
 
+Testa videi ir atsevišķs servera Worker `dryray-api-test` ar D1 datubāzi `dryray-test` (licences, lietotāji, statistika): [CLOUDFLARE_D1.md](CLOUDFLARE_D1.md). Izvietošanas atslēgai vajag arī **Account · D1 · Edit**.
+
 ## Kas un kad publicē
 
 | Darbība | Testa vide | Publiskā vide |
@@ -44,6 +46,8 @@ Repozitorija [Settings → Secrets and variables → Actions](https://github.com
 | `CLOUDFLARE_API_TOKEN` | Custom token ar vienu atļauju **Account · Workers Scripts · Edit** |
 | `CLOUDFLARE_ACCOUNT_ID` | CADET konta ID |
 | `TEST_PHRASE` | testa vides frāze, vismaz 12 zīmes |
+| `APROBACIJA_GITHUB_TOKEN` | fine-grained atslēga tikai `cadet-tools/dryray-aprobacija`, Contents: read and write; testa videi un CONTROL |
+| `APROBACIJA_PHRASE` | īpašnieka frāze aprobācijas saglabāšanai, vismaz 12 zīmes, **ne** tā pati, kas `TEST_PHRASE`. Bez tās aprobācija ir tikai lasāma CONTROL. GitHub vērtību nolasa, kad darbplūsmu ieliek rindā: pēc nomaiņas jāizvieto vēlreiz gan testa vide, gan CONTROL (`control.yml` ar roku) |
 
 Bez tiem darbplūsma neko neizvieto un beidzas bez kļūdas. Atslēgas pirmkodā un dokumentos neliek.
 

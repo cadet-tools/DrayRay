@@ -1,5 +1,6 @@
 // Skaņas dzinējs. Visas skaņas tiek sintezētas ar Web Audio API —
-// bez ārējiem failiem un bez runas; tikai pīkstieni un signāli.
+// bez ārējiem failiem. Balss komandas pēc izvēles pievieno voice.js.
+import { quiet, speak } from './voice.js';
 
 export class AudioEngine {
   constructor() {
@@ -23,6 +24,7 @@ export class AudioEngine {
 
   setMuted(muted) {
     this.muted = muted;
+    if (muted) quiet();
     if (this.master) this.master.gain.value = muted ? 0 : this.volume;
   }
 
@@ -84,6 +86,13 @@ export class AudioEngine {
     this._tone({ freq: 880, type: 'sine', dur: 0.04, gain: 0.1, when: 0.01 });
   }
 
+  // Vadības lapa: pirmais trāpījums uztverts, vajag otru. Divi augoši toņi, lai nesajauktu ar atskaiti.
+  first() {
+    this.resume();
+    this._tone({ freq: 620, type: 'triangle', dur: 0.1, gain: 0.3 });
+    this._tone({ freq: 930, type: 'triangle', dur: 0.14, gain: 0.3, when: 0.12 });
+  }
+
   // Reālistiskāks šāviens: zems "thump" + augšējais "crack".
   shot() {
     this.resume();
@@ -92,8 +101,16 @@ export class AudioEngine {
     this._tone({ freq: 160, type: 'square', dur: 0.06, gain: 0.2 });
   }
 
+  // Balss komanda (ready, fire, stop, pause, done), ja lietotājs tās ieslēdzis.
+  say(command) { clearTimeout(this._fire); if (!this.muted) speak(command, this.volume, this); }
+
   countBeep(isFinal = false) {
     this.resume();
+    if (isFinal) { // laiku skaita no signāla; „Uguni!” tikai pēc tā, lai balss signālu neaizsedz un neaizkavē
+      quiet();
+      clearTimeout(this._fire);
+      this._fire = setTimeout(() => this.say('fire'), 450);
+    }
     if (isFinal) {
       this._tone({ freq: 880, type: 'square', dur: 0.45, gain: 0.35 });
     } else {
@@ -107,6 +124,7 @@ export class AudioEngine {
     this.resume();
     return new Promise((resolve) => {
       let n = from;
+      if (from > 0) this.say('ready');
       const step = () => {
         if (isCancelled && isCancelled()) { resolve(); return; }
         if (n > 0) {

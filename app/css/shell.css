@@ -11,7 +11,7 @@ button.plain:hover:not(:disabled),.sidenav button:hover:not(:disabled),.appbar .
 /* ---------- Augšējā josla ---------- */
 .appbar{position:sticky;top:0;z-index:30;min-height:calc(var(--bar-h) + env(safe-area-inset-top,0px));display:flex;align-items:center;justify-content:space-between;gap:8px;
   padding:env(safe-area-inset-top,0px) max(var(--pad),env(safe-area-inset-right)) 0 max(var(--pad),env(safe-area-inset-left));background:var(--bg);border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;min-height:44px;min-width:44px;flex:none}
+.brand{display:flex;align-items:center;min-height:44px;min-width:44px;flex:none;text-decoration:none}
 .brand img{display:block;width:auto}
 .brand-full{height:calc(var(--bar-h) - 18px)}
 .brand .brand-mark{display:none;height:calc(var(--bar-h) - 22px)}
@@ -70,6 +70,65 @@ html.phone .foot{min-height:44px}
 #infoBody th{color:var(--muted);font-size:14px;font-weight:600}
 .row{display:flex;flex-wrap:wrap;gap:8px 18px}
 .account-form{display:grid;gap:14px;width:min(100%,420px)}
+.licence-row{display:grid;gap:6px;padding:12px 0;border-top:1px solid var(--line-2);overflow-wrap:anywhere}
+.licence-facts{display:flex;flex-wrap:wrap;gap:4px 14px;color:var(--muted)}
+#createForm select{min-height:var(--btn-h);padding:0 12px;background:var(--bg);border:1px solid var(--line-2);font:inherit;color:inherit}
+/* „Mans konts” pēc maketa: sānu navigācija, augšā konts, zem tā pārskata kartītes. Telefonā viss vienā kolonnā. */
+#info[data-account="1"]>main{width:min(100%,1240px)}
+#info[data-account="1"] #infoHeading{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.account-layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:20px;align-items:start}
+.account-main{display:grid;gap:16px;min-width:0}
+#infoBody>:is(.account-layout,.account-card){align-self:stretch}
+#infoBody>.signin-card{align-self:center;justify-items:center;width:min(100%,520px);margin-top:24px;padding:28px 24px;text-align:center}
+.signin-card .row{justify-content:center}
+#infoBody>.signin-links{align-self:center;justify-content:center}
+.hub-g{width:30px;height:30px;flex:none}
+.account-card{position:relative;isolation:isolate;display:grid;gap:12px;align-content:start;min-width:0;padding:18px 20px;overflow-wrap:anywhere}
+.account-card::before,.account-card::after{content:"";position:absolute;inset:0;z-index:-2;background:var(--line-2);clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 14px,100% calc(100% - 14px),calc(100% - 14px) 100%,14px 100%,0 calc(100% - 14px),0 14px)}
+.account-card::after{inset:1px;z-index:-1;background:var(--surface)}
+.account-card :is(h2,h3,p,dl,dd){margin:0}
+.account-card h2{font-size:20px}
+.account-card .row{gap:8px 12px}
+.account-nav{gap:0;padding:12px 1px}
+.account-nav a{display:flex;align-items:center;gap:14px;min-height:56px;padding:8px 18px;border-left:4px solid transparent;border-bottom:1px solid var(--line);text-decoration:none;font-weight:600;font-size:15px}
+.account-nav a:last-child{border-bottom:0}
+.account-nav a:hover{background:var(--surface-2)}
+.account-nav a[aria-current]{border-left-color:var(--brand);background:var(--surface-2)}
+.glyph{display:inline-flex;flex:none}
+.glyph .ic{width:22px;height:22px}
+.hub-who{grid-template-columns:auto auto minmax(0,1fr) auto;align-items:center;column-gap:18px}
+.glyph.avatar{width:56px;height:56px;align-items:center;justify-content:center;border-radius:50%;background:var(--surface-2)}
+.glyph.avatar .ic{width:30px;height:30px}
+.hub-name{font-size:20px;font-weight:700}
+.hub-who .row{justify-content:flex-end}
+.hub-top,.hub-bottom{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.hub-bottom{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.hub-fact b{margin-left:4px}
+.hub-warn,.hub-ok,.account-card p:has(>.glyph){display:flex;align-items:center;gap:10px}
+.hub-warn{color:var(--warn)}
+.hub-ok>.glyph{color:var(--go)}
+.hub-big{display:flex;align-items:baseline;gap:14px}
+.hub-big b{font:600 40px/1.1 var(--display)}
+.account-card .accent:not(:disabled){--edge:var(--brand)}
+.licence-state{font:500 22px/1.25 var(--display);text-transform:uppercase}
+.licence-state[data-tone=ok]{color:var(--go)}
+.licence-state[data-tone=warn]{color:var(--warn)}
+.licence-state[data-tone=bad]{color:var(--bad)}
+.licence-get{display:grid;gap:10px}
+.licence-get.hidden,#licenceInfo.hidden{display:none}
+@media (max-width:860px){
+  .account-layout{grid-template-columns:minmax(0,1fr);gap:12px}
+  .account-nav{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));padding:4px}
+  .account-nav a{min-height:48px;padding:6px 10px;gap:10px;border-bottom:0}
+}
+@media (max-width:620px){
+  .hub-top{grid-template-columns:minmax(0,1fr)}
+  .hub-who{grid-template-columns:auto auto minmax(0,1fr)}
+  .hub-g{width:24px;height:24px}
+  .hub-who .row{grid-column:1/-1;justify-content:flex-start}
+}
+#driveSync{display:grid;gap:12px}
+#driveSync:empty{display:none}
 .account-form button{min-height:48px}
 .field-row{display:grid;gap:6px}
 .field-row label{font-weight:600}
@@ -87,6 +146,7 @@ html.phone .foot{min-height:44px}
 #infoBody .info-cards h2{margin:0;font-size:1.25em}
 .info-cards ul{margin:0}
 .access-now{align-self:stretch;padding:12px 16px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--go);font-weight:600}
+.access-now.ending,#whoLicence.ending{border-left:4px solid var(--warn);padding-left:12px}
 
 /* Uzdevuma pilnekrānā (tāfele) paliek tikai uzdevums. */
 :root:fullscreen body[data-screen=edu]{--bar-h:0px}
@@ -165,3 +225,90 @@ html.phone .foot{min-height:44px}
 
 /* Telefonā vide ir viena (individuālā), tāpēc tās maiņu nerāda. */
 html.phone #roleLink,html.phone [data-role=instructor]{display:none}
+
+/* ---------- DRYRAY Studio ---------- */
+#studioLink{display:none}
+.appbar[data-mode=home] #studioLink{display:inline-flex}
+#info[data-route=studio]>main{width:min(100% - 24px,860px)}
+.studio{align-self:stretch;display:flex;flex-direction:column;gap:var(--space-4,24px)}
+#infoBody .studio h2{margin:0 0 12px}
+.studio .note{margin:0}
+.studio-panel{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:var(--panel-pad);background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--brand)}
+#infoBody .studio ul{list-style:none;padding:0;margin:0}
+#infoBody .studio li{margin:0}
+#infoBody .studio-rows{align-self:stretch;display:flex;flex-direction:column;gap:8px}
+#infoBody .studio-rows li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px}
+.studio select,.studio input{min-height:var(--btn-h);min-width:0;padding:0 10px;background:var(--bg);border:1px solid var(--line-2);border-radius:0;font:inherit;color:inherit}
+.studio-count{display:flex;gap:4px}
+.studio-count input{width:4em;text-align:center;appearance:textfield;-moz-appearance:textfield}
+.studio-count input::-webkit-inner-spin-button{display:none}
+.studio-count button,.studio-drop{min-width:var(--btn-h)}
+.studio-from label{flex:none}
+.studio-from{display:flex;align-items:center;gap:12px;font-weight:600}
+.studio-from input{width:5em}
+.studio-sum{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
+#infoBody .studio-panel>.note{align-self:stretch}
+#infoBody .studio-preview{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.studio-preview li{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--muted);overflow-wrap:anywhere}
+.studio-sheet{position:relative;aspect-ratio:210/297;overflow:hidden;background:#c0c0c0}
+.studio-sheet>svg{display:block}
+#infoBody .studio-soon{display:flex;flex-wrap:wrap;gap:8px}
+.studio-soon li{display:flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--line)}
+@media (max-width:520px){
+  #infoBody .studio-rows li{grid-template-columns:minmax(0,1fr) auto}
+  .studio-rows select{grid-column:1/-1}
+  .studio-panel>.go,.studio-panel>[data-key=printAll]{align-self:stretch}
+}
+#driveSync h3{margin-top:12px}
+#driveSync .check{display:flex;gap:10px;align-items:center;min-height:44px}
+#driveSync .check input{width:20px;height:20px;flex:none;accent-color:var(--go)}
+#adminBody{display:grid;gap:12px}
+#adminBody.hidden{display:none}
+#adminBody h2{margin-top:20px}
+.usage{border-collapse:collapse;width:100%;max-width:520px}
+.usage th,.usage td{padding:6px 8px;border-bottom:1px solid var(--line,#2a3032);text-align:right}
+.usage th:first-child,.usage td:first-child{text-align:left}
+/* Lietojuma tabula arī telefonā paliek tabula (app.css šaurā ekrānā tabulas saliek kartītēs). */
+#usageList .usage thead{display:table-header-group;position:static;width:auto;height:auto;overflow:visible;clip-path:none}
+#usageList .usage tr{display:table-row;border:0;padding:0}
+#usageList .usage th,#usageList .usage td{display:table-cell;padding:6px 8px;text-align:right}
+#usageList .usage th:first-child,#usageList .usage td:first-child{text-align:left;font-weight:400}
+#usageList .usage td::before{content:none}
+#adminBody .check{display:flex;gap:10px;align-items:center;min-height:44px}
+#adminBody .check input{width:20px;height:20px;flex:none;accent-color:var(--go)}
+.beta-stats{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;max-width:520px;margin:0}
+.beta-stats dd{margin:0;text-align:right;font-weight:600}
+#testerNote.hidden{display:none}
+
+/* Beta anketas un to veidotājs */
+.survey{display:grid;gap:12px;max-width:640px;margin-bottom:28px}
+.survey-q{border:1px solid var(--line-2);border-radius:var(--radius,10px);padding:10px 14px;margin:0;min-width:0;display:grid;gap:8px}
+.survey-q legend{padding:0 6px;font-weight:600;overflow-wrap:anywhere}
+.survey-q .check,.survey .check{display:flex;gap:10px;align-items:center;min-height:44px;overflow-wrap:anywhere}
+.survey-q input[type=radio],.survey-q input[type=checkbox]{width:20px;height:20px;flex:none;accent-color:var(--go)}
+.survey-q textarea,.survey-q input[type=text]{width:100%;max-width:100%;box-sizing:border-box}
+.scale{display:flex;flex-wrap:wrap;gap:6px 22px}
+#surveyEditor{display:grid;gap:12px}
+#surveyEditor:empty{display:none}
+#betaTerms{display:grid;gap:10px;justify-items:start}
+#betaTerms:empty{display:none}
+#betaTerms p{margin:0}
+
+/* Piekļuves bloks sākuma ekrānā un ADMIN cilnes */
+.who-account{display:grid;gap:8px;justify-items:center;text-align:center;max-width:34rem}
+.who-account p{margin:0}
+.who-account .row{justify-content:center;align-items:center}
+.admin-tabs [aria-selected="true"]{border-color:var(--go);box-shadow:inset 0 -3px 0 var(--go)}
+.admin-pane{display:grid;gap:12px}
+.admin-pane.hidden,#adminFilter.hidden{display:none}
+.licence-note{flex:1 1 220px;min-width:0}
+.who-account .btn-link.go{--fill:var(--go);--edge:var(--go);color:var(--go-ink)}
+
+/* ADMIN savā adresē (app/admin.html): ritinās saturs, josla paliek. */
+body.admin-site{overflow:auto}
+.admin-site .page>main{width:min(100%,1000px);gap:14px}
+.admin-site .appbar-lang{display:flex}
+.admin-site #adminWho{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+@media (max-width:600px){.admin-site #adminWho{display:none}}
+.admin-site .appbar-title,.admin-site .appbar-end .btn-link{white-space:nowrap}
+@media (max-width:600px){.admin-site .brand-full{display:none}.admin-site .brand .brand-mark{display:block}}

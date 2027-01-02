@@ -1,13 +1,14 @@
 // Kopējā apvalka vadība: adreses (#/lapa), sānu izvēlne, profila izvēlne un BOOT animācija.
-import { el } from '../dom.js';
+import { el, icon } from '../dom.js';
 import { put } from '../i18n.js';
 import { h, link } from './dom.js';
-import { currentUser } from '../account/auth.js';
+import { authProvider, currentUser } from '../account/auth.js';
+import { licenceState, onLicence } from '../access/licence.js';
+import { syncState } from '../sync/sync.js';
 import { PAGE_ROUTES } from './pages.js';
-import { WIP_ROUTES } from '../flow/home.js';
 
 export const PREP_ROUTES = { dalibnieki: 'list', aprikojums: 'equip', drosiba: 'safety' };
-const SETUP_ROUTES = ['', 'kas', 'vingrinajumi', 'nodarbiba', ...Object.keys(PREP_ROUTES), 'iestatijumi', 'izglitiba', ...WIP_ROUTES];
+const SETUP_ROUTES = ['', 'kas', 'vingrinajumi', 'duelis', 'nodarbiba', ...Object.keys(PREP_ROUTES), 'iestatijumi', 'izglitiba'];
 export const isPage = (route) => PAGE_ROUTES.includes(route);
 
 // Nezināma adrese atver sākumu.
@@ -38,15 +39,18 @@ function initNav() {
 // ---------- Izvēlnes saturs atkarībā no vides (maketi 14 un 19) ----------
 // [adrese, nosaukuma atslēga, apraksta atslēga, „Izstrādē”]
 const MENU = {
-  solo: ['menu.groupTraining', [['', 'nav.home'], ['vingrinajumi', 'home.exercises'], ['pamatkurss', 'home.course', '', true], ['progress', 'home.progress'], ['apmaciba', 'home.training'], ['duelis', 'home.duel', '', true]]],
+  solo: ['menu.groupTraining', [['', 'nav.home'], ['vingrinajumi', 'home.exercises'], ['pamatkurss', 'home.course'], ['progress', 'home.progress'], ['apmaciba', 'home.training'], ['duelis', 'home.duel']]],
   instructor: ['menu.groupLessons', [['', 'nav.home'], ['nodarbiba', 'menu.prepare'], ['vingrinajumi', 'home.exercises'], ['dalibnieki', 'home.participants'], ['rezultati', 'home.results'], ['aprikojums', 'home.equipment'], ['drosiba', 'home.safety'], ['apmaciba', 'home.training']]]
 };
 const onPhone = () => document.documentElement.classList.contains('phone');
 const program = (role) => [
   ...(role === 'solo' ? [['aprikojums', 'home.equipment', 'menu.equipmentSub']] : []),
+  ['merki', 'nav.merki', 'menu.libSub'],
   onPhone() ? ['savienot', 'menu.connectPc', 'menu.connectPcSub'] : ['savienot', 'menu.connectPhone', 'menu.connectPhoneSub'],
   ...(document.documentElement.classList.contains('phone') ? [] : [['kas', 'menu.switch', 'menu.switchSub']]),
-  ['konts', 'menu.account', 'menu.accountSub', true],
+  ...(onPhone() ? [] : [['projektors', 'nav.projektors', 'menu.projectorSub', true]]),
+  ['konts', 'menu.account', 'menu.accountSub', !authProvider()],
+  ...(licenceState()?.owner ? [['panelis', 'nav.panelis', 'menu.adminSub']] : []),
   ['iestatijumi', 'nav.iestatijumi', 'menu.settingsSub'],
   ['atbalsts', 'nav.atbalsts', 'menu.helpSub'],
   ['par', 'nav.par', 'menu.aboutSub']
@@ -65,8 +69,12 @@ export function renderNav(next = role) {
   };
   const group = (key, list) => { const title = h('h3'); put(title, key); return [title, h('ul', {}, ...list.map(item))]; };
   const [key, list] = MENU[role];
-  const account = currentUser() ? 'menu.signedIn' : 'menu.noAccount';
-  el('navList').replaceChildren(...group(key, list), ...group('menu.groupProgram', program(role)));
+  const account = syncState() === 'login' ? 'menu.syncLogin' : currentUser() ? 'menu.signedIn' : 'menu.noAccount';
+  // Ceļvedis ir pirmais abās vidēs, ar savu ikonu.
+  const tour = item(['celvedis', 'nav.celvedis', 'menu.guideSub']);
+  tour.firstChild.insertAdjacentHTML('afterbegin', icon('guide'));
+  tour.firstChild.classList.add('nav-guide');
+  el('navList').replaceChildren(h('ul', {}, tour), ...group(key, list), ...group('menu.groupStudio', [['studio', 'menu.targets', 'menu.targetsSub']]), ...group('menu.groupProgram', program(role)));
   for (const [id, k] of [['roleName', 'who.' + role], ['navRole', 'who.' + role], ['roleSub', account], ['navRoleSub', account]]) put(el(id), k);
 }
 
@@ -74,6 +82,7 @@ export function renderNav(next = role) {
 export function initShell(go) {
   initNav();
   renderNav();
+  onLicence(() => renderNav());
   document.addEventListener('click', (e) => {
     const a = e.target.closest?.('a[data-route]');
     if (!a || e.button || e.ctrlKey || e.metaKey || e.shiftKey) return;

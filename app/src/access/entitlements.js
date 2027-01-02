@@ -1,8 +1,8 @@
 // Licencēšanas pamats (posms 10): noteikumi no docs/DRYRAY_PRODUKTS.md 6. sadaļas kā tīras funkcijas.
-// Programma tos vēl NEIZMANTO un neko neierobežo. Pārlūkā tos var apiet, tāpēc īstā pārbaude
-// (identitāte, izmēģinājumu skaits, licences paraksts) notiks serverī.
-export const ENFORCE = false; // vienīgais slēdzis: izstrādē viss atvērts bez maksas
-export const FREE_TRIALS = 3;
+// Ierobežo tikai būve ar serveri (config.js). Identitāti, izmēģinājumu skaitu un licenci nosaka serveris.
+import { LICENCE_ENFORCE } from './config.js';
+export const ENFORCE = LICENCE_ENFORCE; // vienīgais slēdzis: izstrādē viss atvērts bez maksas
+export const FREE_TRIALS = 2;
 
 // license: { until } | null (until: ms vai null bez termiņa); trials: pabeigto sēriju vai nodarbību eventId.
 export function access({ user = null, license = null, trials = [] } = {}, { enforce = ENFORCE, now = Date.now() } = {}) {

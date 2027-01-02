@@ -1,0 +1,26 @@
+/* Sadaļa „Projektora mērķis”: soļi kā kartītes, mērogs un atstarpes no app.css. */
+.proj{display:grid;gap:var(--gap);width:100%;min-width:0}
+#info[data-route=projektors] #infoBody>.proj{width:100%}
+#info[data-route=projektors] #infoBody .proj p{max-width:none}
+.proj section{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-2);min-width:0;padding:var(--panel-pad);background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--brand)}
+#infoBody .proj h2{margin:0;font-size:var(--title-size)}
+.proj-row{display:flex;flex-wrap:wrap;gap:var(--space-2)}
+.proj-row>button{--edge:var(--line-2)}
+.proj-row>button.go{--edge:var(--go)}
+.proj-row>button.go:disabled{--edge:var(--line)}
+.proj-row>input{flex:1 1 180px;width:auto}
+.proj-row>[hidden],.proj-row>button[hidden],.proj-field[hidden]{display:none}
+.proj-field{display:grid;gap:var(--space-1);max-width:420px}
+.proj-preview{width:100%;max-width:640px;height:auto;background:var(--bg);border:1px solid var(--line);cursor:crosshair}
+.proj-result{display:grid;gap:var(--space-2);min-width:0;overflow-x:auto}
+.proj-result:empty{display:none}
+.proj-stage{display:block;width:100%;max-width:640px;height:auto;border:1px solid var(--line)}
+.ps-back{fill:#12263a}
+.ps-post{fill:#3d4a52}
+.ps-plate{fill:none;stroke:#1f7896;stroke-width:12}
+.ps-plate.p1{stroke:#3f8a4a}
+.ps-shot circle{fill:#35c6e8;stroke:#061014;stroke-width:4}
+.ps-shot.p1 circle{fill:#86dc8e}
+.ps-shot.miss circle{fill:#ff8c69;stroke-dasharray:8 6}
+.ps-shot.hi circle{fill:#ff3b30;stroke:#fff}
+.ps-shot text{font:700 28px var(--text);fill:#061014;text-anchor:middle;dominant-baseline:central}

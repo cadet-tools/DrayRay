@@ -10,7 +10,7 @@ import { createLink } from '../connect/link.js';
 import { boardOf } from './boards.js';
 import { numberOf } from './scoreboard.js';
 import { cleanName } from '../storage.js';
-import { addToQueue, allowPosition, clearQueue, extendPosition, inPosition, leavePosition, loadQueue, placeOf, refusePosition, rejoinQueue, placeManual, removeFromQueue, reorder, retune, seriesDone, skipPosition, startQueue } from './queue.js';
+import { addToQueue, allowPosition, clearQueue, dropFromQueue, extendPosition, inPosition, leavePosition, loadQueue, placeOf, refusePosition, rejoinQueue, placeManual, removeFromQueue, reorder, retune, seriesDone, skipPosition, startQueue } from './queue.js';
 import { deviceId } from './connectUi.js';
 
 const KEY = 'dryray_lesson_v1';
@@ -28,6 +28,15 @@ const saveLesson = (l) => { try { localStorage.setItem(KEY, JSON.stringify(l)); 
 
 let lesson = loadLesson();
 const links = new Map(); // dalībnieka id → { link, sentAt, sent, since, seen }
+// Cits konts šajā pārlūkā: iepriekšējā nodarbība un tās savienojumi tam nepieder (data/accounts.js).
+addEventListener('dryray:owner', () => {
+  for (const c of links.values()) c.link.close();
+  links.clear();
+  everLinked.clear();
+  lost.clear();
+  lesson = loadLesson();
+  changed();
+});
 // Telefoni, kas šajā nodarbībā bijuši savienoti: tikai tiem pazudis savienojums ir ziņojams.
 const everLinked = new Set();
 const PING_MS = 3000, SILENT_MS = 12000;
@@ -64,6 +73,7 @@ export function openLesson() {
     lost.clear();
     clearQueue();
     listen(lesson);
+    globalThis.dispatchEvent?.(new Event('dryray:lesson')); // access/stats.js
   }
   changed();
   return lesson;
@@ -209,6 +219,8 @@ export const queueActions = {
   seriesDone: (id) => { seriesDone(id, noPhone); changed(); },
   leave: (id) => { leavePosition(id, noPhone); changed(); },
   skip: (id) => { skipPosition(id, noPhone); changed(); },
+  // Tālāk nepiedalās: atbrīvo pozīciju un rindā vairs neliek; ieraksts un rezultāti paliek.
+  drop: (id) => { dropFromQueue(id, noPhone); changed(); },
   more: (id, n) => { extendPosition(id, n, noPhone); changed(); },
   move: (id, by) => { reorder(id, by, noPhone); changed(); }
 };

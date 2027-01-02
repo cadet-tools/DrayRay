@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="lv">
+<!-- P16 makets: aprobācijas panelis ap īsto programmu (iframe). Tikai izskats; neko nesaglabā un nesūta. -->
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Makets: aprobācijas režīms</title>
+<link rel="stylesheet" href="../css/app.css"><link rel="stylesheet" href="./makets.css"></head>
+<body>
+<header class="ap-top">
+  <button type="button" class="ap-switch" role="switch" aria-checked="true"><i></i><span>Aprobācija</span></button>
+  <div class="ap-total"><progress></progress><span class="ap-total-text"></span></div>
+  <span class="ap-ver">Testa versija <b>0.74.0</b></span>
+  <span class="ap-save" data-s="ok">✓ Saglabāts</span>
+  <button type="button" class="ap-over">Pārskats</button>
+</header>
+<div class="ap-main">
+  <iframe class="ap-app" title="DRYRAY" allow="camera;microphone;fullscreen"></iframe>
+  <aside class="ap-panel" aria-label="Aprobācijas panelis"></aside>
+  <main class="ap-page" hidden></main>
+</div>
+<script type="module" src="./makets.js"></script>
+</body></html>

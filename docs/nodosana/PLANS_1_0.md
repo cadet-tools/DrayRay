@@ -48,9 +48,9 @@ Soli pabeidz, kad izpildīts tā nosacījums; neatkarīgus darbus drīkst sākt 
 
 | Solis | Darbi | Pabeigts, kad | Īpašnieks tajā laikā |
 |---|---|---|---|
-| 1. Vienota bāze testa vidē | D23 (0.92.0), B-22, B-25 | Pilnais pārbaužu komplekts izturēts, 0.92.0 ar Outland labojumiem ir testa vidē | Soļi bez lāzera: drošības logs, valodas, atvēršana bez interneta; ADMIN makets |
+| 1. Vienota bāze testa vidē | D23 (0.92.0), B-25 | Pilnais pārbaužu komplekts izturēts, 0.92.0 ar Outland labojumiem ir testa vidē | 96 soļi, ko var pārbaudīt jau tagad; ADMIN makets |
 | 2. Uztveršanas defekti | 11-03, 11-04, 11-05, 11-06, 11-07, 11-08, K19 | Labojumi pārbaudīti ar īstu lāzeri, arī IR; pēc tam uztveršanu vairs nemaina | „Jā” katrai uztveršanas izmaiņai; īsts lāzers, global shutter kamera un IR lāzers |
-| 3. Konts, ADMIN un datu drošība | 10-04, 10-12, 10-13, B-21, B-24 | Kopija atjaunota izmēģinājumā; kontu var izdzēst; otrs konts neredz svešus datus | Google, licenču un ADMIN soļi; datu pārzinis (L1) |
+| 3. Konts, ADMIN un datu drošība | 10-04, 10-12, 10-13, B-24 | Kopija atjaunota izmēģinājumā; kontu var izdzēst no servera; ADMIN pabeigts | Google, licenču un ADMIN soļi; datu pārzinis (L1) |
 | 4. Trūkstošās funkcijas | 02-05, T-13, 03-14, 04-06, 09-02, 09-04, 10-14, 10-15, B-02 | Visas 1.0 prasības uzbūvētas un testa vidē; jaunas funkcijas vairs nepievieno | T-13 risinājuma izvēle |
 | 5. Pilnā praktiskā aprobācija | 06-02, 11-01 | 1. un 2. prioritātes soļi atzīmēti „strādā” vai defekti izlaboti un pārbaudīti vēlreiz | Lāzers un mērķi, telefoni, vairākas kameras |
 | 6. Publiskā vide un juridiskie teksti | 10-01, 10-02, 12-01, 12-02, 12-03 | Publiskais serveris un ADMIN pārbaudīti, kopijas darbojas, teksti apstiprināti | Politikas un noteikumu apstiprinājums; cenas; repozitorijs un domēns |
@@ -58,11 +58,11 @@ Soli pabeidz, kad izpildīts tā nosacījums; neatkarīgus darbus drīkst sākt 
 
 Uztveršanu labo pirms lāzera aprobācijas, lai lāzera soļi nebūtu jāpārbauda divreiz.
 
-### P0: kritiski šķēršļi publicēšanai (13)
+### P0: kritiski šķēršļi publicēšanai (11)
 
 | ID | Darbs | Atbildīgais | Statuss | Apjoms | Atkarības un piezīmes |
 |---|---|---|---|---|---|
-| D23 (0.92.0) | BOOT, sākuma ekrāns un „Mans konts” pēc apstiprinātajiem maketiem | Jāņa konts | gatavs izvietošanai | S | Gatavs: 0.92.0 kopā ar n9j6ui (L54). Vajag pilno pārbaužu komplektu; GitHub komplekts uz e98fb75 tika atcelts, nevis izturēts |
+| D23 (0.92.0) | BOOT, sākuma ekrāns un „Mans konts” pēc apstiprinātajiem maketiem | Jāņa konts | gatavs izvietošanai | S | Vienotā 0.92.0 ar Outland labojumiem un B-21 līdz B-23 ir r9jpnf (38d605a); GitHub pilnais komplekts notiek, izvieto tikai pēc tā |
 | 04-03 | Google pieslēgšanās klients tavā kontā | īpašnieks | gaida aprobāciju | S | Google konsolē „Publish app”, kad gatava publiskā vide un 12-03 teksti |
 | 10-01 | Licenču serveris: divi izmēģinājumi kontam, licenču kodi, pārbaude serverī; izmēģinājumu dati saglabājas | Jāņa konts | gaida aprobāciju | L | Publiskā vide (S02): savs API Worker, D1, atslēgas un ADMIN ar Access. Pēc 10-04, 10-12, 10-13 un B-24 |
 | 10-04 | Licences apliecība darbam bez interneta uz 30 dienām | Jāņa konts | gaida aprobāciju | M | S15: apliecībā nav produkta, vides un atslēgas numura, nav atslēgu maiņas. Jāizdara pirms pirmās publiskās apliecības |
@@ -71,8 +71,6 @@ Uztveršanu labo pirms lāzera aprobācijas, lai lāzera soļi nebūtu jāpārba
 | 11-01 | Praktiskā sistēmas un drošības pārbaude ar īstu aprīkojumu | īpašnieks (pārbauda), abi konti (labo) | daļēji | L | Praktiskā aprobācija pa prioritātēm: APROBACIJAS_PLANS.md. Publicēšanai vajag visu 1. prioritāti; 1.0 pilnai aprobācijai arī 2. |
 | 12-02 | Juridiskā persona, rekvizīti un juridiskā pārbaude | īpašnieks | atlikts | – | L1: kas ir datu pārzinis un ar kādiem rekvizītiem. Publicēšanai ar kontiem vajag pārzini; pārdošanai arī juridisku pārbaudi |
 | 12-03 | Sākumlapa, privātuma politika, pārdošanas noteikumi | Jāņa konts (teksti), īpašnieks (apstiprina) | plānots | M | Privātuma politika un noteikumi ir melnraksti. Pēc 12-02 un B-24, B-25 |
-| B-21 | Dalībnieki, grupas, profils un kursa progress nav piesaistīti kontam | Jāņa konts | atvērts | M | S04, S14. Ierīcē ar diviem kontiem otrs lietotājs redz pirmā dalībniekus. Pēc 0.92.0 |
-| B-22 | Iestatījumos un privātuma iestatījumos teksts „tikai šajā pārlūkā” neatbilst sinhronizācijai | Jāņa konts | atvērts | S | Kopā ar B-25 |
 | B-24 | Lietotājs nevar izdzēst savu kontu un tā datus no licenču servera | Jāņa konts | atvērts | M | Dzēšana serverī un poga „Mans konts”. Pēc 0.92.0 |
 | B-25 | Privātuma politikas sākums saka „neglabā tavus datus savā serverī”, bet licenču serveris glabā kontu | Jāņa konts | atvērts | S | Teksts; kopā ar 12-03 |
 
@@ -80,32 +78,31 @@ Uztveršanu labo pirms lāzera aprobācijas, lai lāzera soļi nebūtu jāpārba
 
 | ID | Darbs | Atbildīgais | Statuss | Apjoms | Atkarības un piezīmes |
 |---|---|---|---|---|---|
-| 02-05 | Pilna šāviena cikla animācija (ceļš līdz šāvienam) | Jāņa konts | plānots | M | Atkarību nav. Paliek 1.0 (L55) |
-| T-13 | Telefons īsi glabā trāpījumus, līdz dators apstiprina | Jāņa konts | plānots | M | Kopā ar B-02. Risinājumu vispirms izskaidro tev. Paliek 1.0 (L55) |
+| 02-05 | Pilna šāviena cikla animācija (ceļš līdz šāvienam) | Outland konts (priekšlikums Jāņa kontam) | plānots | M | Atkarību nav. Paliek 1.0 (L55) |
+| T-13 | Telefons īsi glabā trāpījumus, līdz dators apstiprina | Outland konts (gaida tavu „jā”) | plānots | M | Kopā ar B-02. Risinājumu vispirms izskaidro tev. Paliek 1.0 (L55) |
 | 03-14 | Darbs bez interneta (03.f), QR abos virzienos | Jāņa konts | plānots | L | L36. Zars mwjxn4-03f konfliktē ar tagadējo kodu, jāpārnes. Paliek 1.0 (L55) |
 | 04-06 | Vēsturi saglabāt Google kontā (arī dalībniekam) | Jāņa konts | daļēji | S | Savi rezultāti jau sinhronizējas; atlikusī dalībnieka daļa ir 09-04 |
 | 06-02 | Vairākas kameras individuālajā un vadītāja režīmā, vingrinājumi pa kamerām | īpašnieks | daļēji | – | Daļas uzbūvētas; atliek pārbaude ar vairākām īstām kamerām (soļi AP-11 līdz AP-32) |
-| 09-02 | Nodarbība ar visiem uzdevumu veidiem, dueļiem un trasēm | Jāņa konts | plānots | M | Dueļi un trases nodarbībā atsevišķi jau ir; jāsaliek vienā nodarbībā |
+| 09-02 | Nodarbība ar visiem uzdevumu veidiem, dueļiem un trasēm | Outland konts (priekšlikums Jāņa kontam) | plānots | M | Dueļi un trases nodarbībā atsevišķi jau ir; jāsaliek vienā nodarbībā |
 | 09-04 | Dalībnieka QR uz savu pārskatu ar «Saglabāt sev» | Jāņa konts | plānots | M | Kopā ar 04-06 dalībnieka daļu. Paliek 1.0 (L55) |
 | 10-02 | Cenas un licences veids (tavs lēmums) | īpašnieks | atlikts | – | L1: cenas. Vajag pirms pārdošanas, ne pirms bezmaksas publicēšanas |
 | 10-14 | Demonstrācija bez konta ar izdomātiem datiem | Jāņa konts | plānots | M | S11. Demonstrācija bez konta. Pēc 0.92.0 (tas pats sākuma ekrāns) |
 | 10-15 | Beta testētāji testa vidē pieslēdzas ar Google, ne kopīgo frāzi | Jāņa konts | plānots | M | S12. Beta piekļuve katrai videi atsevišķi. Kopā ar publisko serveri (10-01) |
-| 11-03 | K1: nekustīgs gaišs laukums bloķē trāpījumus | Jāņa konts | plānots | M | K1. Vajag tavu „jā” uztveršanas izmaiņai un īstu lāzeru |
-| 11-04 | K2: IR profils bez manuālas ekspozīcijas neieskaita | Jāņa konts | plānots | M | K2. Vajag tavu „jā”, global shutter kameru un IR lāzeru |
-| 11-05 | K3: trāpījuma vieta nobīdīta | Jāņa konts | plānots | M | K3. Vajag tavu „jā” un īstu lāzeru |
-| 11-06 | K5: liels gaišs laukums tiek ieskaitīts | Jāņa konts | plānots | M | K5. Kopā ar 11-03 |
-| 11-07 | K6: krāsu filtrs neietekmē galveno detektoru | Jāņa konts | plānots | S | K6. Kopā ar 11-03 |
-| 11-08 | K17: lāzers pauzes laikā tiek iemācīts kā troksnis | Jāņa konts | plānots | M | K17. Aizsardzību pret viltus šāvieniem saglabā |
+| 11-03 | K1: nekustīgs gaišs laukums bloķē trāpījumus | Outland konts (gaida tavu „jā”) | plānots | M | K1. Vajag tavu „jā” uztveršanas izmaiņai un īstu lāzeru |
+| 11-04 | K2: IR profils bez manuālas ekspozīcijas neieskaita | Outland konts (gaida tavu „jā”) | plānots | M | K2. Vajag tavu „jā”, global shutter kameru un IR lāzeru |
+| 11-05 | K3: trāpījuma vieta nobīdīta | Outland konts (gaida tavu „jā”) | plānots | M | K3. Vajag tavu „jā” un īstu lāzeru |
+| 11-06 | K5: liels gaišs laukums tiek ieskaitīts | Outland konts (gaida tavu „jā”) | plānots | M | K5. Kopā ar 11-03 |
+| 11-07 | K6: krāsu filtrs neietekmē galveno detektoru | Outland konts (gaida tavu „jā”) | plānots | S | K6. Kopā ar 11-03 |
+| 11-08 | K17: lāzers pauzes laikā tiek iemācīts kā troksnis | Outland konts (gaida tavu „jā”) | plānots | M | K17. Aizsardzību pret viltus šāvieniem saglabā |
 | 12-01 | Privāts repozitorijs un domēns dryray.lv (pieejamība jāpārbauda) | īpašnieks, Jāņa konts | plānots | S | Kods tagad ir publiskā repozitorijā. Privātu vajag pirms pārdošanas; domēna pieejamība nav pārbaudīta |
-| B-02 | Telefons kā kamera pazaudē šāvienus pie maza kadru skaita | Jāņa konts | daļēji | M | Brīdinājums (T-12) ir; atlikušais ir T-13 |
-| K19 | Viltus trāpījumu filtrs nesalīdzina ar stūra koda vietu | Jāņa konts | atvērts | S | Kopā ar 11-03 |
+| B-02 | Telefons kā kamera pazaudē šāvienus pie maza kadru skaita | Outland konts (gaida tavu „jā”) | daļēji | M | Brīdinājums (T-12) ir; atlikušais ir T-13 |
+| K19 | Viltus trāpījumu filtrs nesalīdzina ar stūra koda vietu | Outland konts (gaida tavu „jā”) | atvērts | S | Kopā ar 11-03 |
 
-### P2: neobligāti uzlabojumi (3)
+### P2: neobligāti uzlabojumi (2)
 
 | ID | Darbs | Atbildīgais | Statuss | Apjoms | Atkarības un piezīmes |
 |---|---|---|---|---|---|
 | B-04 | Automātiskā telefona šāvienu skaita pārbaude ir nestabila | Jāņa konts | atvērts | S | Nestabila automātiskā pārbaude, lietotāju neskar |
-| B-23 | Telefonā vadītāja adreses rāda sākumu, bet lapas nosaukums ir cits | Jāņa konts | atvērts | S | Atkarību nav |
 | PZ-216 | Studio papildinājums ST01–ST16: scenāriju un konfigurāciju vide | Outland konts | daļēji | M | Atlikušais no saraksta „Nav” docs/uzdevumi/07_studio.md. 07. posma prasības ir uzbūvētas; 1.0 tas netur |
 
 ### P3: pēc 1.0 (6)

@@ -72,25 +72,39 @@ export function askContinue(id, name) {
 
 const NOTE = { called: 'lane.called', waiting: 'lane.waiting', leave: 'lane.leave', gone: 'lane.gone', free: 'queue.free' };
 
+// Noņemšanu apstiprina ar otru spiedienu.
+export function dropButton(id) {
+  const b = button('lane.drop', () => {
+    if (b.dataset.sure) { queueActions.drop(id); return; }
+    b.dataset.sure = '1';
+    b.classList.add('danger');
+    put(b, 'lane.dropSure');
+  });
+  return b;
+}
+
 // Josla uz mērķa: brīva, aicināts, gaida atļauju, pozīcijā, atstāj pozīciju vai atvienojies.
 function draw(shooter, block, name, size) {
   const node = shooter.root.querySelector('.lane-note');
   const inPlace = !block && !!name && shooter.state === 'ready';
   const show = !!block || inPlace;
-  const key = show ? [block?.kind || 'in', name, document.documentElement.lang].join('|') : '';
+  const id = inPlace ? loadQueue()?.lanes[shooter.index - 1]?.id : null;
+  const key = show ? [block?.kind || 'in', id, name, document.documentElement.lang].join('|') : '';
   if (node.dataset.key === key) return;
   node.dataset.key = key;
   node.className = `lane-note${show ? '' : ' hidden'} ${block?.kind || 'in'}`;
   if (!show) { node.replaceChildren(); return; }
   const title = h('b');
   const parts = [title];
-  if (!block) put(title, 'lane.in', { name });
-  else {
+  if (!block) {
+    put(title, 'lane.in', { name });
+    if (id) parts.push(dropButton(id));
+  } else {
     put(title, NOTE[block.kind]);
     if (name && block.kind !== 'free') { const who = h('span'); putRaw(who, name); parts.push(who); }
     if (block.kind === 'free') parts.push(button('lane.add', () => askManual(shooter.index - 1, size)));
     if (block.kind === 'waiting' || block.kind === 'called') parts.push(button(block.kind === 'waiting' ? 'reg.allow' : 'reg.inPlace', () => queueActions.allow(block.lane.id), 'go'));
-    if (block.kind === 'leave') parts.push(button('lane.more', () => askContinue(block.lane.id, name)), button('reg.free', () => queueActions.leave(block.lane.id), 'go'));
+    if (block.kind === 'leave') parts.push(button('lane.more', () => askContinue(block.lane.id, name)), button('reg.free', () => queueActions.leave(block.lane.id), 'go'), dropButton(block.lane.id));
     // Atvienojies: vadītājs var negaidīt un aicināt nākamo (atvienotais nostājas rindas beigās).
     if (block.kind === 'gone') parts.push(button('reg.skip', () => queueActions.skip(block.lane.id)));
   }

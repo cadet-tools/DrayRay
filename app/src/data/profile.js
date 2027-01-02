@@ -12,7 +12,11 @@ const write = (key, value) => {
 };
 
 export const loadProfile = () => ({ name: cleanProfileName(read(PROFILE_KEY).name), updatedAt: read(PROFILE_KEY).updatedAt || 0 });
-export const saveProfile = (name, now = Date.now()) => write(PROFILE_KEY, { name: cleanProfileName(name), updatedAt: now });
+export const saveProfile = (name, now = Date.now()) => {
+  const saved = write(PROFILE_KEY, { name: cleanProfileName(name), updatedAt: now });
+  if (saved) globalThis.dispatchEvent?.(new Event('dryray:data')); // sync/sync.js
+  return saved;
+};
 
 // keepResults: vai pabeigtās sērijas saglabāt (noklusējums: jā, kā līdz šim).
 export const loadPrivacy = () => ({ keepResults: read(PRIVACY_KEY).keepResults !== false });
