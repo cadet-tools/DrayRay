@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T12:20:45Z",
+ "updated": "2027-01-02T13:02:35Z",
  "versions": {
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
@@ -4851,7 +4851,9 @@
   "Atlikts: Cenas, licences veids, juridiskā persona un rekvizīti",
   "Vai pamatkursa astoņu nodarbību teksti der?"
  ],
- "queue": [],
+ "queue": [
+  "0.90.0 Sākuma ekrāns ar pieslēgšanos, izmēģinājumu aizsardzība, vides žetons: gaida pārbaudes"
+ ],
  "deploy": [
   {
    "id": "D1",
@@ -5172,6 +5174,22 @@
    "state": "ready",
    "changed": "2027-01-02T12:20:45Z",
    "done": true
+  },
+  {
+   "id": "D21",
+   "ver": "0.90.0",
+   "name": "Sākuma ekrāns ar pieslēgšanos, izmēģinājumu aizsardzība, vides žetons",
+   "summary": "Viss sākas ar pieslēgšanos un augšējo galveni; izmēģinājumus skaita arī pārlūka ierīcei; vēsture piesaistīta kontam un bez licences netiek glabāta; vides žetons pie logotipa",
+   "agent": "Claude (Jāņa konts)",
+   "branch": "claude/project-thread-i44km8",
+   "pr": "https://github.com/cadet-tools/DrayRay/pull/34",
+   "checks": "saistītās testu grupas izturētas (imitācija); GitHub pilnais komplekts notiek, būve 1159cf1",
+   "order": 14,
+   "depends": "0.89.0",
+   "why": "Jānis atļāva 02.01.",
+   "state": "checks",
+   "changed": "2027-01-02T13:02:35Z",
+   "done": false
   }
  ],
  "work": [
@@ -11423,7 +11441,8 @@
   "2027-01-02T11:13:51Z#bae9eb",
   "2027-01-02T11:28:27Z#a024fc",
   "2027-01-02T11:38:30Z#900349",
-  "2027-01-02T12:20:45Z#95635d"
+  "2027-01-02T12:20:45Z#95635d",
+  "2027-01-02T13:02:35Z#5f2466"
  ],
  "notes": [
   {
