@@ -2,7 +2,8 @@
 import { el, icon } from '../dom.js';
 import { put } from '../i18n.js';
 import { h, link } from './dom.js';
-import { currentUser } from '../account/auth.js';
+import { authProvider, currentUser } from '../account/auth.js';
+import { licenceState, onLicence } from '../access/licence.js';
 import { syncState } from '../sync/sync.js';
 import { PAGE_ROUTES } from './pages.js';
 
@@ -48,7 +49,8 @@ const program = (role) => [
   onPhone() ? ['savienot', 'menu.connectPc', 'menu.connectPcSub'] : ['savienot', 'menu.connectPhone', 'menu.connectPhoneSub'],
   ...(document.documentElement.classList.contains('phone') ? [] : [['kas', 'menu.switch', 'menu.switchSub']]),
   ...(onPhone() ? [] : [['projektors', 'nav.projektors', 'menu.projectorSub', true]]),
-  ['konts', 'menu.account', 'menu.accountSub', true],
+  ['konts', 'menu.account', 'menu.accountSub', !authProvider()],
+  ...(licenceState()?.owner ? [['panelis', 'nav.panelis', 'menu.adminSub']] : []),
   ['iestatijumi', 'nav.iestatijumi', 'menu.settingsSub'],
   ['atbalsts', 'nav.atbalsts', 'menu.helpSub'],
   ['par', 'nav.par', 'menu.aboutSub']
@@ -80,6 +82,7 @@ export function renderNav(next = role) {
 export function initShell(go) {
   initNav();
   renderNav();
+  onLicence(() => renderNav());
   document.addEventListener('click', (e) => {
     const a = e.target.closest?.('a[data-route]');
     if (!a || e.button || e.ctrlKey || e.metaKey || e.shiftKey) return;

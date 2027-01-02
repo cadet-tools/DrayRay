@@ -11,23 +11,23 @@ import { clearResults, listResults } from '../results.js';
 import { driveSection } from '../sync/view.js';
 import { forgetToken, syncEnabled } from '../sync/sync.js';
 import ACCESS from '../content/access.js';
-import { licenceReady } from '../access/licence.js';
-import { LICENCE_VIEWS } from '../access/views.js';
+import { forgetLicence, licenceReady } from '../access/licence.js';
+import { LICENCE_VIEWS, licenceBlock } from '../access/views.js';
 
 const t = (tag, key, attrs = {}) => { const n = h(tag, attrs); put(n, key); return n; };
 const action = (key, href, cls = 'btn-link') => { const a = link(href, { class: cls }); put(a, key); return a; };
-const links = () => h('div', { class: 'row' }, action('nav.kontsPrivatums', '#/konts-privatums'), action('nav.piekluve', '#/piekluve'),
-  licenceReady() ? action('nav.licence', '#/licence') : null);
+const links = () => h('div', { class: 'row' }, action('nav.kontsPrivatums', '#/konts-privatums'), action('nav.piekluve', '#/piekluve'));
 
 export async function signOut() {
   forgetToken();
+  forgetLicence();
   await authProvider()?.signOut();
   authChanged();
 }
 
 function account() {
   const user = currentUser();
-  if (!user) return [t('p', 'acc.needSignIn', { class: 'note' }), h('div', { class: 'row' }, action('nav.pieteikties', '#/pieteikties'))];
+  if (!user) return [...(licenceReady() ? [t('p', 'who.trials'), t('p', 'who.afterTrials')] : []), t('p', 'acc.needSignIn', { class: 'note' }), h('div', { class: 'row' }, action('nav.pieteikties', '#/pieteikties'))];
   const name = h('dd'); putRaw(name, user.name || '—');
   const email = h('dd'); putRaw(email, user.email || '—');
   const out = t('button', 'nav.signOut', { type: 'button', id: 'signOut' });
@@ -114,7 +114,7 @@ export const VIEWS = {
       h('div', { class: 'row' }, action('nav.noteikumi', '#/noteikumi', 'text-link'), action('nav.privatums', '#/privatums', 'text-link'))];
   },
   konts() {
-    return [...account(), ...driveSection(), ...profile(), links()];
+    return [...account(), ...(licenceReady() && currentUser() ? licenceBlock() : []), ...driveSection(), ...profile(), links()];
   },
   'konts-privatums'() {
     return [...localData(), t('h2', 'acc.accountData'), t('p', 'acc.noServerData'), action('nav.privatums', '#/privatums', 'text-link')];

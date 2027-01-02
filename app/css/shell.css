@@ -238,3 +238,13 @@ html.phone #roleLink,html.phone [data-role=instructor]{display:none}
 #betaTerms{display:grid;gap:10px;justify-items:start}
 #betaTerms:empty{display:none}
 #betaTerms p{margin:0}
+
+/* Piekļuves bloks sākuma ekrānā un ADMIN cilnes */
+.who-account{display:grid;gap:8px;justify-items:center;text-align:center;max-width:34rem}
+.who-account p{margin:0}
+.who-account .row{justify-content:center;align-items:center}
+.admin-tabs [aria-selected="true"]{border-color:var(--go);box-shadow:inset 0 -3px 0 var(--go)}
+.admin-pane{display:grid;gap:12px}
+.admin-pane.hidden,#adminFilter.hidden{display:none}
+.licence-note{flex:1 1 220px;min-width:0}
+.who-account .btn-link.go{--fill:var(--go);--edge:var(--go);color:var(--go-ink)}

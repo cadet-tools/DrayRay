@@ -15,6 +15,7 @@ const google = crypto.generateKeyPairSync('rsa', { modulusLength: 2048 });
 const stranger = crypto.generateKeyPairSync('rsa', { modulusLength: 2048 });
 const CLIENT = 'test-client';
 const USERS = { owner: { sub: '900', email: 'owner@example.com' }, one: { sub: '101', email: 'one@example.com' }, two: { sub: '102', email: 'two@example.com' } };
+const uid = (s, who) => s.db.prepare('SELECT user_id FROM identities WHERE subject = ?').get(USERS[who].sub)?.user_id;
 const part = (v) => Buffer.from(JSON.stringify(v)).toString('base64url');
 const jwt = (who, extra = {}, key = google.privateKey) => {
   const body = `${part({ alg: 'RS256', kid: 'k1' })}.${part({ iss: 'https://accounts.google.com', aud: CLIENT, exp: 4102444800, email_verified: true, ...USERS[who], ...extra })}`;
@@ -22,9 +23,9 @@ const jwt = (who, extra = {}, key = google.privateKey) => {
 };
 
 // D1 saskarnes daļa, ko lieto serveris, virs node:sqlite.
-function d1() {
+function d1(only) {
   const db = new DatabaseSync(':memory:');
-  for (const f of fs.readdirSync(path.join(root, 'server/migrations')).sort()) db.exec(fs.readFileSync(path.join(root, 'server/migrations', f), 'utf8'));
+  for (const f of only || fs.readdirSync(path.join(root, 'server/migrations')).sort()) db.exec(fs.readFileSync(path.join(root, 'server/migrations', f), 'utf8'));
   const prepare = (sql) => {
     const make = (args) => ({
       bind: (...next) => make(next),
@@ -37,9 +38,9 @@ function d1() {
   return { db, prepare };
 }
 
-async function server() {
+async function server(existing) {
   const { handle } = await import(pathToFileURL(path.join(root, 'server/worker.mjs')).href);
-  const store = d1();
+  const store = existing || d1();
   const env = { DB: store, GOOGLE_CLIENT_ID: CLIENT, OWNER_EMAIL: 'Owner@example.com', LICENCE_PRIVATE_KEY: pair.privateKey.toString('base64'), ALLOWED_ORIGINS: 'https://app.test' };
   let now = Date.now();
   const fetcher = async () => new Response(JSON.stringify({ keys: [{ ...google.publicKey.export({ format: 'jwk' }), kid: 'k1', alg: 'RS256' }] }));
@@ -68,7 +69,7 @@ async function logic() {
   ok('cits konts to pašu kodu izmantot nevar', (await s.as('two', 'redeem', { code })).error === 'code');
   const cert = mine.certificate, body = JSON.parse(cert.payload);
   ok('apliecība parakstīta, 30 dienas un ne ilgāk par licenci', crypto.verify('sha256', Buffer.from(cert.payload), { key: pair.publicKey, format: 'der', type: 'spki' }, Buffer.from(cert.signature, 'base64url'))
-    && body.sub === '101' && body.until - body.issued === 30 * 86400000, body);
+    && body.sub === '101' && body.user === uid(s, 'one') && body.until - body.issued === 30 * 86400000, body);
   s.later(20);
   ok('tuvu beigām apliecība beidzas reizē ar licenci', JSON.parse((await s.as('one', 'me')).certificate.payload).until === mine.licence.until);
   s.later(21);
@@ -80,7 +81,7 @@ async function logic() {
   await s.as('owner', 'change', { id: row.id, what: 'revoke', value: true });
   ok('atsaukta neder', (await s.as('one', 'me')).licence === null);
   await s.as('owner', 'change', { id: row.id, what: 'revoke', value: false });
-  await s.as('owner', 'block', { id: '101', value: true });
+  await s.as('owner', 'block', { id: uid(s, 'one'), value: true });
   const blocked = await s.as('one', 'me');
   ok('bloķētam lietotājam licences nav un kodu aktivizēt nevar', blocked.blocked && blocked.licence === null && (await s.as('one', 'redeem', { code: 'DR-AAAA' })).error === 'forbidden');
   for (let i = 0; i < 10; i++) await s.as('two', 'redeem', { code: 'DR-AAAA-AAAA-AAAA' });
@@ -100,7 +101,7 @@ async function logic() {
   const got = await s.as('two', 'redeem', { code: beta.code, accept: true });
   ok('beta kods dod statusu un terminētu bezmaksas licenci, ne admin tiesības', got.beta && got.licence.beta && got.licence.until === s.now() + 90 * 86400000 && !got.owner && (await s.as('two', 'list')).error === 'forbidden', got);
   const only = (await s.as('owner', 'list', { beta: true })).licences, testers = (await s.as('owner', 'users', { beta: true })).users;
-  ok('filtrē beta licences un testētājus', only.length === 1 && only[0].billing === 'beta' && testers.length === 1 && testers[0].id === '102', [only, testers]);
+  ok('filtrē beta licences un testētājus', only.length === 1 && only[0].billing === 'beta' && testers.length === 1 && testers[0].id === uid(s, 'two'), [only, testers]);
   ok('beta licenci nevar padarīt beztermiņa', (await s.as('owner', 'change', { id: only[0].id, what: 'extend', value: 0 })).error === 'term');
   await s.as('owner', 'change', { id: only[0].id, what: 'extend', value: 30 });
   ok('beta licenci pagarina', (await s.as('two', 'me')).licence.until === s.now() + 120 * 86400000);
@@ -110,8 +111,37 @@ async function logic() {
   stats = await s.as('owner', 'betaStats');
   const left = await s.as('two', 'me');
   ok('atsaukta beta licence neder, statuss paliek atsevišķi', left.licence === null && left.beta && stats.licences.active === 0 && stats.licences.revoked === 1, [left, stats]);
-  await s.as('owner', 'beta', { id: '102', value: false });
-  ok('statusu var noņemt', !(await s.as('two', 'me')).beta && (await s.as('one', 'beta', { id: '101', value: true })).error === 'forbidden');
+  await s.as('owner', 'beta', { id: uid(s, 'two'), value: false });
+  ok('statusu var noņemt', !(await s.as('two', 'me')).beta && (await s.as('one', 'beta', { id: uid(s, 'one'), value: true })).error === 'forbidden');
+}
+
+// Iekšējais ID: migrācija saglabā datus; cita identitāte ar to pašu e-pastu ir cits lietotājs; izsniegšana lietotājam.
+async function identities() {
+  const old = d1(['0001_init.sql', '0002_beta_surveys.sql']);
+  old.db.exec(`INSERT INTO users (sub, email, created, seen, beta) VALUES ('101', 'one@example.com', 1, 2, 1);
+    INSERT INTO licences (code_hash, code_hint, sub, role, billing, days, created, used, until) VALUES ('h', 'ABCD', '101', 'leader', 'beta', 90, 1, 1, 9999999999999);
+    INSERT INTO trials VALUES ('101', 'event-001', 1); INSERT INTO uses VALUES ('101', 'use-0001', 1);
+    INSERT INTO surveys (family, version, title, questions, audience, created) VALUES (1, 1, 'A', '[]', 'beta', 1);
+    INSERT INTO responses (client, survey, family, sub, answers, uses, version, at) VALUES ('101:client-0001', 1, 1, '101', '{}', 1, '0.87.0', 1);
+    INSERT INTO exemptions VALUES ('101', 0, NULL); INSERT INTO audit (at, action, target) VALUES (1, 'block', '101');`);
+  old.db.exec(fs.readFileSync(path.join(root, 'server/migrations/0003_identity.sql'), 'utf8'));
+  const s = await server(old);
+  const me = await s.as('one', 'me'), id = uid(s, 'one');
+  const owned = ['licences', 'trials', 'uses', 'responses', 'exemptions'].map((t) => old.db.prepare(`SELECT user_id FROM ${t}`).get().user_id);
+  ok('migrācija: dati pāriet uz iekšējo ID un licence paliek', /^u_[0-9a-f]{32}$/.test(id) && owned.every((x) => x === id) && me.licence.beta && me.beta && me.trialsLeft === 1
+    && old.db.prepare('SELECT client FROM responses').get().client === `${id}:client-0001` && old.db.prepare("SELECT target FROM audit WHERE action = 'block'").get().target === id, [id, owned, me]);
+  const twin = await s.send({ a: 'me', token: jwt('one', { sub: '555' }) });
+  ok('cita identitāte ar to pašu e-pastu licenci nedabū un netiek apvienota', twin.licence === null && twin.trialsLeft === 2 && old.db.prepare('SELECT COUNT(*) AS n FROM users').get().n === 2, twin);
+  await s.as('two', 'me');
+  ok('licenci lietotājam izsniedz tikai īpašnieks', (await s.as('two', 'grant', { id: uid(s, 'two'), role: 'leader', billing: 'free', days: 30 })).error === 'forbidden' && (await s.as('owner', 'grant', { id: 'u_nav', days: 30 })).error === 'request');
+  await s.as('owner', 'grant', { id: uid(s, 'two'), role: 'leader', billing: 'free', days: 30 });
+  ok('izsniegtā licence uzreiz der', (await s.as('two', 'me')).licence?.until === s.now() + 30 * 86400000);
+  const { users } = await s.as('owner', 'users', { status: 'other' });
+  ok('lietotāju sarakstā stāvoklis, izmēģinājumi un filtrs', users.length === 1 && users[0].email === 'two@example.com' && users[0].trialsLeft === 2, users);
+  const all = await s.as('owner', 'overview');
+  ok('pārskats un datubāzes stāvoklis', all.database === 'ok' && all.api === 2 && all.users.total === 4 && all.licences.active === 2 && all.trials.used === 1 && (await s.as('one', 'overview')).error === 'forbidden', all);
+  const mine = await s.as('owner', 'me');
+  ok('īpašniekam apliecība bez licences', mine.owner && mine.licence === null && JSON.parse(mine.certificate.payload).until === s.now() + 30 * 86400000, mine);
 }
 
 async function surveys() {
@@ -139,10 +169,10 @@ async function surveys() {
   ok('citu atbildes lietotājs neredz', (await s.as('one', 'responses', {})).error === 'forbidden' && (await s.as('two', 'surveys')).error === 'forbidden' && !JSON.stringify(await s.as('one', 'me')).includes('Nav'));
   s.later(15);
   ok('pēc noteiktām dienām prasa nākamo', (await s.as('one', 'me')).surveyBlock);
-  await s.as('owner', 'exempt', { id: '101' });
+  await s.as('owner', 'exempt', { id: uid(s, 'one') });
   me = await s.as('one', 'me');
   ok('individuāls izņēmums: anketa brīvprātīga', !me.surveyBlock && me.surveys.length === 1 && !me.surveys[0].required);
-  await s.as('owner', 'exempt', { id: '101', value: false });
+  await s.as('owner', 'exempt', { id: uid(s, 'one'), value: false });
   const next = await s.as('owner', 'saveSurvey', { ...survey, id, questions: [{ id: 'ease', type: 'scale', text: 'Vai ērti?', required: true }], deadline: s.now() + 86400000 });
   const list = (await s.as('owner', 'surveys')).surveys;
   ok('atbildēta anketa saglabā veco versiju un atbildes', next.id !== id && list.length === 2 && list.filter((x) => x.active).length === 1 && list.find((x) => x.id === id).answers === 1 && (await s.as('owner', 'responses', {})).responses[0].questions[0].text === 'Lietošanas ērtums', list);
@@ -166,7 +196,8 @@ async function surveys() {
 // Beta programma: veidotājs, nosacījumi, bloķēšana tikai jaunai sesijai, atbilde bez interneta, kopsavilkums un CSV.
 async function betaFlow(s, admin, open, { go, narrow, shot, setDown }) {
   await admin.setViewportSize({ width: 1366, height: 768 });
-  await admin.click('#adminBody a[data-route=beta]');
+  await admin.click('[data-tab=overview]');
+  await admin.click('#betaLink');
   await admin.waitForSelector('#svSample');
   await admin.click('#svSample');
   await admin.fill('#svFirst', '0'); await admin.check('#svActive');
@@ -224,6 +255,52 @@ async function betaFlow(s, admin, open, { go, narrow, shot, setDown }) {
   await shot(admin, 'beta-admin-390.png');
 }
 
+// Lietotāja ceļš ar ieslēgtu piekļuves kontroli: sākuma ekrāns, divi izmēģinājumi, aizliegums, licence, bez interneta.
+async function accessFlow(s, admin, open, { go, narrow, shot, setDown }) {
+  const { p } = await open('two', { width: 390, height: 844 });
+  await s.as('owner', 'beta', { id: uid(s, 'two'), value: false });
+  s.db.exec('UPDATE surveys SET active = 0; DELETE FROM licences; DELETE FROM trials');
+  const run = (code) => p.evaluate(code);
+  await run(async () => { const a = await import('/src/access/licence.js'); const c = await import('/src/access/config.js'); a.configureLicence('https://api.test/api', window.__key, { enforce: true }); });
+  const admit = () => run(async () => (await import('/src/access/gate.js')).admit(null));
+  const series = () => run(async () => { dispatchEvent(new Event('dryray:series')); await (await import('/src/access/gate.js')).flushTrials(); });
+  await go(p, 'konts');
+  await p.waitForFunction(() => /2/.test(document.getElementById('licenceInfo')?.textContent || ''));
+  ok('konta lapā ir e-pasts, izmēģinājumi, koda lauks un izrakstīšanās', !!(await p.$('#redeemForm')) && !!(await p.$('#signOut')) && (await p.textContent('#infoBody')).includes('two@example.com'));
+  await shot(p, 'account-390.png');
+  ok('pirmais izmēģinājums', (await admit()) === true);
+  await series(); await series();
+  ok('viena treniņa sērijas ir viens izmēģinājums', s.db.prepare('SELECT COUNT(*) AS n FROM trials').get().n === 1);
+  ok('otrais izmēģinājums', (await admit()) === true);
+  setDown(true); await series(); setDown(false);
+  await run(async () => (await import('/src/access/gate.js')).flushTrials());
+  ok('bez servera pabeigto pieraksta vēlāk un vienreiz', s.db.prepare('SELECT COUNT(*) AS n FROM trials').get().n === 2);
+  ok('pēc diviem izmēģinājumiem jaunu sākt nevar', (await admit()) === false && (await p.evaluate(() => location.hash)) === '#/konts');
+  ok('iesāktu neaptur', (await run(async () => (await import('/src/access/gate.js')).admit({}))) === true);
+  await s.as('owner', 'grant', { id: uid(s, 'two'), role: 'leader', billing: 'paid', days: 10 });
+  ok('ar licenci var sākt', (await admit()) === true);
+  setDown(true);
+  ok('bez servera licencētam der apliecība', (await admit()) === true);
+  s.db.exec('UPDATE licences SET paused = 1');
+  setDown(false);
+  ok('apturēta licence neder un apliecību izmet', (await admit()) === false && !(await p.evaluate(() => localStorage.getItem('dryray_licence_v1'))));
+  await run(() => { location.hash = '#/progress'; });
+  await p.waitForSelector('#info[data-route=progress]');
+  ok('savus rezultātus var apskatīt arī bez licences', true);
+  await admin.setViewportSize({ width: 768, height: 1024 });
+  await go(admin, 'licence'); await go(admin, 'panelis');
+  await admin.click('[data-tab=users]');
+  await admin.waitForSelector('#userList .grant');
+  await admin.click(`#userList [data-id="${uid(s, 'two')}"] .grant`);
+  await admin.click('#grantForm button[type=submit]');
+  await admin.waitForSelector('#panelStatus.ok');
+  ok('licenci izsniedz no lietotāju saraksta', !!(await s.as('two', 'me')).licence);
+  ok('planšetē panelis nav platāks par ekrānu', await narrow(admin));
+  await shot(admin, 'users-768.png');
+  await admin.click('[data-tab=overview]');
+  await shot(admin, 'overview-768.png');
+}
+
 async function browser() {
   const s = await server();
   const b = await L.launch();
@@ -242,6 +319,7 @@ async function browser() {
     await p.waitForSelector('#info[data-route=licence]');
     const dormant = await p.isVisible('#infoBody .wip') && !(await p.$('#redeemForm'));
     await p.evaluate(async ({ who, token, key }) => {
+      window.__key = key;
       (await import('/src/access/licence.js')).configureLicence('https://api.test/api', key);
       (await import('/src/account/auth.js')).setAuthProvider({ user: () => ({ ...who, name: 'T' }), idToken: () => token, signOut: async () => {} });
     }, { who: USERS[who], token: jwt(who), key: publicKey });
@@ -253,12 +331,13 @@ async function browser() {
 
   const owner = await open('owner', { width: 1366, height: 768 });
   ok('bez servera adreses licenču daļa ir „Izstrādē”', owner.dormant);
-  await owner.p.waitForSelector('a[data-route=panelis]'); await go(owner.p, 'panelis');
+  await owner.p.waitForSelector('#infoBody a[data-route=panelis]'); await go(owner.p, 'panelis');
   await owner.p.waitForSelector('#adminBody:not(.hidden)');
+  await owner.p.click('[data-tab=licences]');
   await owner.p.selectOption('#newRole', 'personal'); await owner.p.fill('#newNote', '<b>Anna</b>'); await owner.p.click('#createForm button[type=submit]');
   await owner.p.waitForSelector('#licenceList .licence-row');
   const code = (await owner.p.textContent('#panelStatus')).match(/DR(-[A-Z2-9]{4}){3}/)?.[0];
-  ok('īpašnieks izsniedz kodu; sarakstā tikai tā beigas; piezīme ir teksts', !!code && (await owner.p.textContent('#licenceList .licence-row b')).endsWith(code.slice(-4)) && (await owner.p.textContent('#licenceList small')) === '<b>Anna</b>');
+  ok('īpašnieks izsniedz kodu; sarakstā tikai tā beigas; piezīme ir teksts', !!code && (await owner.p.textContent('#licenceList .licence-row b')).endsWith(code.slice(-4)) && (await owner.p.inputValue('#licenceList .licence-note')) === '<b>Anna</b>');
 
   const user = await open('one', { width: 390, height: 844 });
   await user.p.waitForFunction(() => /2/.test(document.getElementById('licenceInfo')?.textContent || ''));
@@ -281,8 +360,9 @@ async function browser() {
 
   await s.send({ a: 'stat', feature: 'series', version: '1.2.3' });
   await go(owner.p, 'licence'); await go(owner.p, 'panelis');
+  await owner.p.click('[data-tab=users]');
   await owner.p.waitForSelector('#userList .licence-row');
-  ok('panelī redz lietotājus un lietojumu', (await owner.p.textContent('#userList')).includes('one@example.com') && (await owner.p.$$('#usageList tbody tr')).length === 1);
+  ok('panelī redz lietotājus un lietojumu', (await owner.p.textContent('#userList')).includes('one@example.com') && (await owner.p.$$('#usageList tbody tr')).length === 1 && (await owner.p.textContent('#dbStatus')).includes('atbild'));
   await shot(owner.p, 'admin-1366.png');
   await owner.p.check('#onlyBeta');
   await owner.p.waitForFunction(() => !document.querySelector('#userList .licence-row'));
@@ -291,16 +371,19 @@ async function browser() {
   await owner.p.setViewportSize({ width: 390, height: 844 });
   ok('telefonā panelis nav platāks par ekrānu', await narrow(owner.p));
   await shot(owner.p, 'admin-390.png');
+  await owner.p.click('[data-tab=licences]');
   await owner.p.click('#licenceList button.danger'); await owner.p.click('#confirmOk');
   await owner.p.waitForFunction(() => /atsaukta/.test(document.getElementById('licenceList')?.textContent || ''));
   ok('īpašnieks atsauc licenci', (await s.as('one', 'me')).licence === null);
   await betaFlow(s, owner.p, open, { go, narrow, shot, setDown: (v) => { down = v; } });
+  await accessFlow(s, owner.p, open, { go, narrow, shot, setDown: (v) => { down = v; } });
   ok('lapas kļūdu nav', !errs.length, errs);
   await b.close();
 }
 
 (async () => {
   await logic();
+  await identities();
   await surveys();
   await browser();
   process.exit(bad ? 1 : 0);

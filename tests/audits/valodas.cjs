@@ -21,11 +21,11 @@ const ok = (name, list) => { if (list.length) bad++; console.log(`${list.length 
 
   const files = ['index.html', 'dev.html', 'targets/generator.html', ...fs.readdirSync(path.join(app, 'src'), { recursive: true }).filter((f) => f.endsWith('.js') && f !== 'i18n.js').map((f) => `src/${f.split(path.sep).join('/')}`)];
   const code = files.map(read).join('\n');
-  const isKey = /['":`]((?:app|own|cap|mix|lang|common|person|target|camera|setup|cell|shooters|shots|mode|cams|bar|all|one|status|cam|phase|win|score|legend|light|set|cal|aruco|toast|dlg|print|edu|task|about|level|shape|lib|cat|ed|nav|foot|boot|acc|who|menu|home|ex|prep|equip|safety|solo|feed|calib|dist|hist|rounds|grp|conn|reg|me|rot|queue|note|an|course|res|dm|lane|zoom|scan|tip|studio|drill|control|proj|prog|day|crs|rep|voice|listen|sc|tour|sheet|alert|drive|lic|adm|beta|srv|trase)\.[a-zA-Z0-9.]+)(?=['";`])/g;
+  const isKey = /['":`]((?:app|own|cap|mix|lang|common|person|target|camera|setup|cell|shooters|shots|mode|cams|bar|all|one|status|cam|phase|win|score|legend|light|set|cal|aruco|toast|dlg|print|edu|task|about|level|shape|lib|cat|ed|nav|foot|boot|acc|who|menu|home|ex|prep|equip|safety|solo|feed|calib|dist|hist|rounds|grp|conn|reg|me|rot|queue|note|an|course|res|dm|lane|zoom|scan|tip|studio|drill|control|proj|prog|day|crs|rep|voice|listen|sc|tour|sheet|alert|drive|lic|adm|beta|srv|trase|gate)\.[a-zA-Z0-9.]+)(?=['";`])/g;
   const used = new Set([...code.matchAll(isKey)].map((m) => m[1]));
   ok('visas lietotās atslēgas ir vārdnīcā', [...used].filter((k) => !T[k]));
   // Saliktas atslēgas: `cell.${solis}`, `${all|one}.poga`.
-  const dynamic = /^(dm\.(level|src|flag|shape|size)|an|course|cell|all|one|edu\.cell|task|about|level|shape|cat|lib|nav|who|ex|prep|drill\.(zone|shade|shape)|tour\.ex\d|drive|lic|adm|beta|srv)\./;
+  const dynamic = /^(dm\.(level|src|flag|shape|size)|an|course|cell|all|one|edu\.cell|task|about|level|shape|cat|lib|nav|who|ex|prep|drill\.(zone|shade|shape)|tour\.ex\d|drive|lic|adm|beta|srv|gate)\./;
   ok('vārdnīcā nav lieku atslēgu', keys.filter((k) => !used.has(k) && !dynamic.test(k)));
 
   // Teksti kodā ārpus vārdnīcas (komentāri neskaitās).

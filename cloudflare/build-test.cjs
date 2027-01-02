@@ -39,6 +39,8 @@ for (const page of publiska ? [] : ['index.html', 'results.html']) edit(page, '<
 if (!publiska) edit('src/access/config.js', "LICENCE_URL = ''", "LICENCE_URL = 'https://dryray-api-test.cadet-latvia.workers.dev/api'");
 if (!publiska) edit('src/access/config.js', "LICENCE_PUBLIC_KEY = ''", "LICENCE_PUBLIC_KEY = 'MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA1GdHyhBYiw/iNjuCLj1FLIrwaO8zJxpnA7B/4vDkg0P+Hl3jyFbBSKu0PANZT+M+zq35r3a/vPtIZXKQX3ZjtS1m1QZNNIw6e+icvF0GuAABb4m0xOKScqLVIOyZQHfPAr+bIDx2K84L1xUpTv4iQaSG/qwxe/wcfd2SGbfu1ejj6GFdRF2qslQOT85ON7x4+gaogztoawCbJ+bDaJV/7hDWisTDYSpS3JZFPEQMS0XOrWXF0XUbhlIJyZD720yUNVE4kg1WbFuDJE+SAMWSRT+7FfcJ0O3vZRQt4Ln83oLhHZGYPtiX/LaZLiE7qw+kNvKpnm5TnyFhoZfL/iwhuwIDAQAB'");
 
+if (!publiska) edit('src/access/config.js', 'LICENCE_ENFORCE = false', 'LICENCE_ENFORCE = true');
+
 // Darbam bez interneta (03-15): visi programmas faili pārlūka kešā. Progresa lapa un aprobācija bez interneta nav vajadzīgas.
 const files = ['index.html', 'projector.html', 'results.html', 'css', 'src', 'assets', 'targets', 'vendor'].flatMap(function list(item) {
   const full = path.join(out, item);

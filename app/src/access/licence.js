@@ -6,11 +6,25 @@ import { remember } from './survey.js';
 import { FREE_TRIALS, ENFORCE, access } from './entitlements.js';
 
 const KEY = 'dryray_licence_v1';
-let url = LICENCE_URL, publicKey = LICENCE_PUBLIC_KEY;
+let url = LICENCE_URL, publicKey = LICENCE_PUBLIC_KEY, enforce = ENFORCE;
 let known = null; // pēdējā servera atbilde šim kontam
 
 // Pārbaudēm ar imitētu serveri.
-export function configureLicence(next, key) { url = next; publicKey = key; known = null; }
+export function configureLicence(next, key, options = {}) { url = next; publicKey = key; known = null; enforce = options.enforce ?? enforce; changed(); }
+export const enforced = () => enforce && !!url;
+
+// Pēdējā zināmā servera atbilde pieteiktajam kontam; ekrāni to rāda bez jauna pieprasījuma.
+export const licenceState = () => (known && known.sub === currentUser()?.sub ? known : null);
+const listeners = new Set();
+export const onLicence = (fn) => { listeners.add(fn); };
+const changed = () => listeners.forEach((fn) => fn());
+
+// Izrakstoties apliecību izmet: kopīgā datorā nākamais ar to nesāk.
+export function forgetLicence() {
+  known = null;
+  try { localStorage.removeItem(KEY); } catch (_) { /* nav krātuves */ }
+  changed();
+}
 export const licenceReady = () => !!url;
 
 export async function call(action, extra = {}) {
@@ -19,7 +33,7 @@ export async function call(action, extra = {}) {
   let reply;
   try {
     // text/plain: bez CORS priekšpieprasījuma.
-    const response = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ a: action, token, ...extra }) });
+    const response = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ a: action, token, ...extra }), signal: AbortSignal.timeout(8000) });
     reply = await response.json();
   } catch (_) {
     throw Object.assign(new Error('licence: network'), { code: 'offline' });
@@ -53,20 +67,29 @@ export async function refresh(action = 'me', extra = {}) {
     if (reply.certificate) localStorage.setItem(KEY, JSON.stringify(reply.certificate));
     else localStorage.removeItem(KEY);
   } catch (_) { /* krātuve pilna: bez apliecības bez interneta */ }
+  changed();
   return known;
 }
+export const useTrialOnServer = (eventId) => refresh('trial', { eventId });
 
-// Vai drīkst sākt treniņu vai nodarbību. Bez interneta pietiek ar derīgu apliecību.
-export async function mayStart({ enforce = ENFORCE } = {}) {
-  if (!enforce) return access({}, { enforce });
+// Vai drīkst sākt treniņu vai nodarbību. queued: pabeigti, bet vēl nenosūtīti izmēģinājumi.
+// Bez servera licencētam pietiek ar derīgu apliecību.
+export async function mayStart({ enforce: on = enforce, queued = 0 } = {}) {
+  if (!on) return access({}, { enforce: on });
   const user = currentUser();
-  let server = null;
-  if (user) { try { server = await refresh(); } catch (_) { server = known?.sub === user.sub ? known : null; } }
+  let server = null, reached = false;
+  if (user) {
+    try { server = await refresh(); reached = true; } catch (_) { server = licenceState(); }
+  }
+  const answer = (canStart, reason, trialsLeft = 0) => ({ canStart, canViewResults: true, reason, trialsLeft });
+  if (server?.owner) return answer(true, 'owner');
+  if (server?.blocked) return answer(false, 'blocked');
   if (server) {
-    const trials = Array.from({ length: Math.max(0, FREE_TRIALS - server.trialsLeft) }, (_, i) => i);
-    return access({ user, license: server.licence, trials }, { enforce });
+    const left = Math.max(0, server.trialsLeft - queued);
+    const result = access({ user, license: server.licence, trials: Array.from({ length: Math.max(0, FREE_TRIALS - left) }, (_, i) => i) }, { enforce: on });
+    if (result.canStart || reached) return result;
   }
   const certificate = await readCertificate(stored());
-  if (certificate && (!user || user.sub === certificate.sub)) return access({ user: { sub: certificate.sub }, license: { until: certificate.until } }, { enforce });
-  return access({ user: null }, { enforce });
+  if (certificate && (!user || user.sub === certificate.sub)) return access({ user: { sub: certificate.sub }, license: { until: certificate.until } }, { enforce: on });
+  return user ? answer(false, 'offline') : access({ user: null }, { enforce: on });
 }

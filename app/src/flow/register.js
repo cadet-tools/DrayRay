@@ -13,7 +13,7 @@ import { askContinue, dropButton } from './lanes.js';
 import { approve, currentLesson, draw, eligible, endLesson, forget, isConnected, isGone, laneNames, loadQueue, retuneQueue, onLessonChange, newLesson, openLesson, formData, queueActions, reject, syncQueue } from './lesson.js';
 import { MAX_SERIES } from './queue.js';
 import { confirmAction } from '../ui.js';
-import { gateNewSession } from '../access/survey.js';
+import { admit } from '../access/gate.js';
 import { showCode } from '../connect/shortcode.js';
 import { button, qr, status, text, summary } from './connectUi.js';
 
@@ -101,8 +101,8 @@ function copyButton(url) {
   return b;
 }
 
-function showQr() {
-  if (gateNewSession(currentLesson())) return;
+async function showQr() {
+  if (!(await admit())) return;
   const dlg = el('regDlg'), body = el('regBody');
   body.dataset.url = '';
   dlg.showModal();

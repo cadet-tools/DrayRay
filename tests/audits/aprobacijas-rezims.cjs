@@ -304,11 +304,17 @@ const TESTS = {
 const norm = (d) => spawnSync('diff', ['-rq', '--exclude=config.js', path.join(d, 'src'), path.join(pub, 'src')], { encoding: 'utf8' }).stdout.trim();
     ok(!norm(path.join(dir, 'site')), 'programmas kods testa un publiskajā būvē ir viens un tas pats');
     const config = (d) => fs.readFileSync(path.join(d, 'src/access/config.js'), 'utf8');
-    ok(!/https?:/.test(config(pub)) && /dryray-api-test\./.test(config(path.join(dir, 'site'))) && /LICENCE_PUBLIC_KEY = ''/.test(config(pub)) && /LICENCE_PUBLIC_KEY = 'MII/.test(config(path.join(dir, 'site'))) && !/dryray-api/.test(fs.readFileSync(path.join(pub, 'sw.js'), 'utf8')), 'licenču serveris ir tikai testa būvē');
+    ok(!/https?:/.test(config(pub)) && /dryray-api-test\./.test(config(path.join(dir, 'site'))) && /LICENCE_PUBLIC_KEY = ''/.test(config(pub)) && /LICENCE_PUBLIC_KEY = 'MII/.test(config(path.join(dir, 'site'))) && /LICENCE_ENFORCE = false/.test(config(pub)) && /LICENCE_ENFORCE = true/.test(built) && !/dryray-api/.test(fs.readFileSync(path.join(pub, 'sw.js'), 'utf8')), 'licenču serveris ir tikai testa būvē');
   }
 };
+let built = '';
 (async () => {
   execFileSync('node', [path.join(root, 'cloudflare/build-test.cjs'), path.join(dir, 'site')]);
+  // Šīs pārbaudes ir par aprobācijas režīmu, un tajās sāk treniņu bez Google konta: piekļuves kontroli šeit izslēdz.
+  // To pašu pārbauda licences-serveris.cjs; ka testa būvē tā ir ieslēgta, redz grupā „publiska”.
+  const configFile = path.join(dir, 'site/src/access/config.js');
+  built = fs.readFileSync(configFile, 'utf8');
+  fs.writeFileSync(configFile, built.replace('LICENCE_ENFORCE = true', 'LICENCE_ENFORCE = false'));
   const srv = spawn('node', [path.join(__dirname, 'aprobacijas-serveris.mjs'), port, path.join(dir, 'site')], { stdio: ['ignore', 'pipe', 'inherit'] });
   await new Promise((r) => srv.stdout.once('data', r));
   const b = await launch();

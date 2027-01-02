@@ -72,7 +72,7 @@ export function betaAdmin(status, fail) {
       u.exempt ? t('span', 'adm.isExempt') : null),
     h('div', { class: 'row' }, button(u.exempt ? 'adm.unexempt' : 'adm.exempt', () => run('exempt', { id: u.id, value: !u.exempt })),
       button('adm.deleteAnswers', async () => {
-        if (await confirmAction({ title: 'dlg.answersTitle', text: 'dlg.answersText', ok: 'dlg.wipeOk' })) await run('removeResponses', { sub: u.id });
+        if (await confirmAction({ title: 'dlg.answersTitle', text: 'dlg.answersText', ok: 'dlg.wipeOk' })) await run('removeResponses', { user: u.id });
       }, 'danger')));
 
   // Anketas redaktors. Jautājumus tur masīvā, lai tos var pārkārtot.

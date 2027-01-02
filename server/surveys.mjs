@@ -40,15 +40,15 @@ const fits = (audience, kind) => audience === 'all' || audience === kind;
 
 // Lietotāja anketas. kind: 'beta' (beta licence), 'paid' (cita licence) vai 'none'.
 // pending: jāaizpilda; blocking: liedz sākt jaunu sesiju. Maksas lietotājam anketa vienmēr ir brīvprātīga.
-export async function userSurveys(db, sub, kind, now) {
+export async function userSurveys(db, user, kind, now) {
   if (kind === 'none') return [];
-  const uses = (await db.prepare('SELECT COUNT(*) AS n FROM uses WHERE sub = ?1').bind(sub).first()).n;
+  const uses = (await db.prepare('SELECT COUNT(*) AS n FROM uses WHERE user_id = ?1').bind(user).first()).n;
   const { results } = await db.prepare('SELECT * FROM surveys WHERE active = 1 ORDER BY family').all();
-  const exempt = (await db.prepare('SELECT family FROM exemptions WHERE sub = ?1 AND (until IS NULL OR until > ?2)').bind(sub, now).all()).results.map((r) => r.family);
+  const exempt = (await db.prepare('SELECT family FROM exemptions WHERE user_id = ?1 AND (until IS NULL OR until > ?2)').bind(user, now).all()).results.map((r) => r.family);
   const out = [];
   for (const s of results) {
     if (!fits(s.audience, kind)) continue;
-    const last = await db.prepare('SELECT at, uses FROM responses WHERE family = ?1 AND sub = ?2 ORDER BY at DESC LIMIT 1').bind(s.family, sub).first();
+    const last = await db.prepare('SELECT at, uses FROM responses WHERE family = ?1 AND user_id = ?2 ORDER BY at DESC LIMIT 1').bind(s.family, user).first();
     const due = last
       ? (s.repeat_days > 0 && now - last.at >= s.repeat_days * DAY) || (s.repeat_uses > 0 && uses - last.uses >= s.repeat_uses)
       : uses >= s.first_uses;
@@ -63,7 +63,7 @@ export const SURVEY_ACTIONS = {
   // Lietošanas reize (pabeigta sērija vai nodarbība); ar to pašu numuru divreiz neskaita.
   async use({ env, user, body, now }) {
     if (!/^[\w-]{4,64}$/.test(body.eventId || '')) throw fail('request');
-    await env.DB.prepare('INSERT OR IGNORE INTO uses (sub, event, at) VALUES (?1, ?2, ?3)').bind(user.sub, body.eventId, now).run();
+    await env.DB.prepare('INSERT OR IGNORE INTO uses (user_id, event, at) VALUES (?1, ?2, ?3)').bind(user.id, body.eventId, now).run();
     return {};
   },
 
@@ -73,24 +73,24 @@ export const SURVEY_ACTIONS = {
     const s = await env.DB.prepare('SELECT * FROM surveys WHERE id = ?1').bind(Number(body.survey)).first();
     if (!s) throw fail('request');
     const answers = cleanAnswers(JSON.parse(s.questions), body.answers);
-    const uses = (await env.DB.prepare('SELECT COUNT(*) AS n FROM uses WHERE sub = ?1').bind(user.sub).first()).n;
-    await env.DB.prepare('INSERT OR IGNORE INTO responses (client, survey, family, sub, answers, uses, version, at) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8)')
-      .bind(`${user.sub}:${body.client}`, s.id, s.family, user.sub, JSON.stringify(answers), uses, str(body.version, 20), now).run();
+    const uses = (await env.DB.prepare('SELECT COUNT(*) AS n FROM uses WHERE user_id = ?1').bind(user.id).first()).n;
+    await env.DB.prepare('INSERT OR IGNORE INTO responses (client, survey, family, user_id, answers, uses, version, at) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8)')
+      .bind(`${user.id}:${body.client}`, s.id, s.family, user.id, JSON.stringify(answers), uses, str(body.version, 20), now).run();
     return {};
   }
 };
 
 // Licences stāvoklis vienam vārdam: derīga beta, cita derīga, apturēta, atsaukta, beigusies vai nav.
-const STATUS = (col, now) => `COALESCE((SELECT CASE WHEN l.revoked = 1 THEN 'revoked' WHEN l.paused = 1 THEN 'paused' WHEN l.until IS NOT NULL AND l.until <= ${Math.round(now)} THEN 'expired' WHEN l.billing = 'beta' THEN 'beta' ELSE 'other' END
-  FROM licences l WHERE l.sub = ${col} ORDER BY l.revoked, l.paused, l.until IS NOT NULL AND l.until <= ${Math.round(now)}, l.used DESC LIMIT 1), 'none')`;
+export const STATUS = (col, now) => `COALESCE((SELECT CASE WHEN l.revoked = 1 THEN 'revoked' WHEN l.paused = 1 THEN 'paused' WHEN l.until IS NOT NULL AND l.until <= ${Math.round(now)} THEN 'expired' WHEN l.billing = 'beta' THEN 'beta' ELSE 'other' END
+  FROM licences l WHERE l.user_id = ${col} ORDER BY l.revoked, l.paused, l.until IS NOT NULL AND l.until <= ${Math.round(now)}, l.used DESC LIMIT 1), 'none')`;
 
 export const SURVEY_OWNER_ACTIONS = {
   // Beta testētāju saraksts: licence, pēdējā aktivitāte, aizpildītās un neaizpildītās anketas.
   async testers({ env, now }) {
-    const { results } = await env.DB.prepare(`SELECT u.sub AS id, u.email, u.seen, u.blocked, ${STATUS('u.sub', now)} AS status,
-      (SELECT l.until FROM licences l WHERE l.sub = u.sub AND l.billing = 'beta' ORDER BY l.used DESC LIMIT 1) AS until,
-      (SELECT COUNT(*) FROM responses r WHERE r.sub = u.sub) AS answered,
-      (SELECT COUNT(*) FROM exemptions e WHERE e.sub = u.sub AND (e.until IS NULL OR e.until > ${Math.round(now)})) AS exempt
+    const { results } = await env.DB.prepare(`SELECT u.id, u.email, u.seen, u.blocked, ${STATUS('u.id', now)} AS status,
+      (SELECT l.until FROM licences l WHERE l.user_id = u.id AND l.billing = 'beta' ORDER BY l.used DESC LIMIT 1) AS until,
+      (SELECT COUNT(*) FROM responses r WHERE r.user_id = u.id) AS answered,
+      (SELECT COUNT(*) FROM exemptions e WHERE e.user_id = u.id AND (e.until IS NULL OR e.until > ${Math.round(now)})) AS exempt
       FROM users u WHERE u.beta = 1 ORDER BY u.seen DESC LIMIT 200`).all();
     const testers = [];
     for (const u of results) {
@@ -133,8 +133,8 @@ export const SURVEY_OWNER_ACTIONS = {
 
   async exempt({ env, body }) {
     const family = int(body.family, 1e9);
-    if (body.value === false) await env.DB.prepare('DELETE FROM exemptions WHERE sub = ?1 AND family = ?2').bind(String(body.id), family).run();
-    else await env.DB.prepare('INSERT OR REPLACE INTO exemptions (sub, family, until) VALUES (?1, ?2, ?3)').bind(String(body.id), family, Number(body.until) > 0 ? Number(body.until) : null).run();
+    if (body.value === false) await env.DB.prepare('DELETE FROM exemptions WHERE user_id = ?1 AND family = ?2').bind(String(body.id), family).run();
+    else await env.DB.prepare('INSERT OR REPLACE INTO exemptions (user_id, family, until) VALUES (?1, ?2, ?3)').bind(String(body.id), family, Number(body.until) > 0 ? Number(body.until) : null).run();
     return {};
   },
 
@@ -142,7 +142,7 @@ export const SURVEY_OWNER_ACTIONS = {
   async responses({ env, body, now }) {
     await purge(env.DB, now);
     const { results } = await env.DB.prepare(
-      `SELECT r.id, r.at, r.version AS app, r.answers, s.family, s.version, s.title, s.questions, u.email, ${STATUS('r.sub', now)} AS status FROM responses r JOIN surveys s ON s.id = r.survey LEFT JOIN users u ON u.sub = r.sub
+      `SELECT r.id, r.at, r.version AS app, r.answers, s.family, s.version, s.title, s.questions, u.email, ${STATUS('r.user_id', now)} AS status FROM responses r JOIN surveys s ON s.id = r.survey LEFT JOIN users u ON u.id = r.user_id
        WHERE (?1 = 0 OR r.family = ?1) AND r.at >= ?2 AND r.at <= ?3 ORDER BY r.at DESC LIMIT 2000`
     ).bind(int(body.family, 1e9), int(body.from, 1e15), int(body.to, 1e15) || 1e15).all();
     return { responses: results.map((r) => ({ ...r, answers: JSON.parse(r.answers), questions: JSON.parse(r.questions) })) };
@@ -151,7 +151,7 @@ export const SURVEY_OWNER_ACTIONS = {
   // Dzēš vienu lietotāju, vienu atbildi vai vecākas par norādīto dienu skaitu.
   async removeResponses({ env, body, now }) {
     if (body.id) await env.DB.prepare('DELETE FROM responses WHERE id = ?1').bind(Number(body.id)).run();
-    else if (body.sub) await env.DB.prepare('DELETE FROM responses WHERE sub = ?1').bind(String(body.sub)).run();
+    else if (body.user) await env.DB.prepare('DELETE FROM responses WHERE user_id = ?1').bind(String(body.user)).run();
     else if (int(body.olderDays, 3660)) await env.DB.prepare('DELETE FROM responses WHERE at < ?1').bind(now - int(body.olderDays, 3660) * DAY).run();
     else throw fail('request');
     return {};

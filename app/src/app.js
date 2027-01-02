@@ -63,7 +63,9 @@ import { startNotices } from './flow/notify.js';
 import { authChanged, onAuth, setAuthProvider } from './account/auth.js';
 import { initSync, onSync, syncState } from './sync/sync.js';
 import { initStats } from './access/stats.js';
-import { gateNewSession, initSurveys } from './access/survey.js';
+import { initSurveys } from './access/survey.js';
+import { admit, initGate } from './access/gate.js';
+import { initAccessHome } from './access/home.js';
 import { GOOGLE_CLIENT_ID } from './account/config.js';
 import { googleProvider } from './account/google.js';
 import { anyIrCamera } from './cameraTypes.js';
@@ -360,10 +362,11 @@ async function pickExercise(ex, custom) {
 
 // Posma 05 vingrinājumi un dueļi: izvēles, drošība, tad logi pie vienas kameras un sava norises josla.
 async function startDrill(drill, assign = null) {
-  if (launching || gateNewSession(session || currentLesson())) return;
+  if (launching) return;
   launching = true;
   audio.resume();
   try {
+    if (!(await admit(session))) return;
     const options = await drillOptions(drill, assign?.players ? { ...saved.drills, players: assign.players } : saved.drills);
     if (!options) return;
     saved.drills = { ...saved.drills, ...options, names: drill.duel ? options.names : saved.drills?.names };
@@ -382,10 +385,11 @@ function lessonResult(shooter, shots) {
 
 // Individuālais treniņš: vispirms drošība, tad starts. „Vēlreiz” to neatkārto.
 async function startSolo(assign = null) {
-  if (launching || gateNewSession(session || currentLesson())) return;
+  if (launching) return;
   launching = true;
   audio.resume();
   try {
+    if (!(await admit(session))) return;
     if (!(await showSafety({ ir: anyIrCamera(state.cameraProfile) }))) return;
     await launch(true, 0, null, assign);
   } finally { launching = false; }
@@ -436,10 +440,10 @@ async function openScenario(scenario, { mode = 'solo', trial = false } = {}) {
 }
 
 async function startMix(scenario, assign) {
-  if (gateNewSession(session || currentLesson())) return;
   launching = true;
   audio.resume();
   try {
+    if (!(await admit(session))) return;
     if (!(await showSafety({ ir: anyIrCamera(state.cameraProfile) }))) return;
     const drill = mixDrill(scenario.mix, scenario.name);
     await launch(false, drill.sheets.length, { drill, options: { names: [], minScore: null }, mixed: scenario }, assign);
@@ -685,10 +689,13 @@ async function launch(isSolo, friends = 0, task = null, assign = null) {
 lessonHandles();
 
 el('launchBtn').addEventListener('click', async () => {
-  if (launching || !menu.safetyDone || gateNewSession(session || currentLesson())) return;
-  menu.registration.ensureDraw();
+  if (launching || !menu.safetyDone) return;
   launching = true;
-  try { await launch(false); } finally { launching = false; }
+  try {
+    if (!(await admit(session))) return;
+    menu.registration.ensureDraw();
+    await launch(false);
+  } finally { launching = false; }
 });
 
 onChoice('soloTogether', 'n', async (n) => {
@@ -1044,6 +1051,8 @@ onAuth(() => { renderNav(); redraw(); });
 // Sinhronizējas tikai individuālā treniņa vingrinājums un šāvienu skaits (data/model.js SYNCED_SETTINGS).
 initStats();
 initSurveys();
+initGate(currentLesson);
+initAccessHome();
 initSync({
   get: () => Object.fromEntries(['exercise', 'shotCount'].filter((k) => saved.solo?.[k] !== undefined).map((k) => [k, saved.solo[k]])),
   set(values) {
