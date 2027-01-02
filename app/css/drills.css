@@ -107,3 +107,35 @@
 .trase-picks button{min-height:var(--btn-h)}
 .trase-sum{margin:0;font-variant-numeric:tabular-nums}
 .hist-station{display:block;color:var(--muted)}
+/* Uzdevums (09-02): josliņa ar vingrinājumiem dalībnieka logā un dueļa joslā. Papildu joslu nav, mērķis paliek tikpat liels. */
+.stp{display:inline-flex;gap:4px;align-items:center;white-space:nowrap}
+.stp i{display:grid;place-items:center;width:22px;height:22px;font:600 13px/1 var(--text);color:var(--muted);background:var(--surface-2);border:1px solid var(--line-2)}
+.stp .done{color:var(--go)}
+.stp .now{color:var(--bg);background:var(--ink);border-color:var(--ink)}
+.stp .nx{color:var(--ink);border-color:var(--go)}
+.stp-n{display:inline-flex;gap:8px;align-items:center;font-weight:600}
+.who.tasked{display:flex;flex-wrap:wrap;column-gap:6px;align-items:center}
+.who.tasked::before{content:'';flex:0 0 100%;order:3}
+.who.tasked .name{flex:1 1 0;order:1;min-width:0}
+.who.tasked .stp{order:2}
+.who.tasked .phase{flex:0 0 auto;order:4;max-width:100%}
+.task-at{flex:1 1 0;order:5;min-width:0;font-size:14px;line-height:1.35;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.task-at::before{content:'· ';color:var(--muted)}
+.task-at.warn{color:var(--warn)}
+.task-say{position:absolute;z-index:3;top:8px;left:50%;transform:translateX(-50%);max-width:calc(100% - 16px);margin:0;padding:6px 14px;background:color-mix(in srgb,var(--bg) 88%,transparent);border:1px solid var(--go);font:500 20px/1.25 var(--display);text-align:center}
+#app[data-plan] :is(#rounds,#roundsBtn,#settingsPanel .custom-row,#shotPresets){display:none}
+.drill-bar.cp{grid-template-columns:auto minmax(0,1fr) auto;padding:8px 14px;gap:4px 16px}
+.cp .drill-about{grid-column:1/3;grid-row:1}
+.cp .drill-strip{grid-column:3;grid-row:1;justify-self:end}
+.cp .drill-message{grid-column:1;grid-row:2}
+.cp .drill-board{grid-column:2;grid-row:2}
+.cp .drill-actions{grid-column:3;grid-row:2}
+.drill-bar:not(.cp) .drill-strip{display:none}
+.step-head{display:flex;justify-content:space-between;align-items:center;gap:16px;min-width:0}
+.step-note{margin:0;color:var(--warn);font-weight:600}
+.stage-box{display:grid;gap:10px}
+/* Duelis divos logos, kamēr citi šauj savu: pārējiem pogas paliek. */
+#app[data-plan][data-drill][data-aside] .global-controls{display:flex}
+#app[data-plan][data-drill][data-aside] .shooter:not(.in-duel) .shooter-controls{display:grid}
+#app[data-plan][data-drill][data-aside] .shooter:not(.in-duel) :is(.phone-link,.shot-edit:not(.hidden)){display:inline-flex}
+@media (max-width:680px){.drill-bar.cp{grid-template-columns:minmax(0,1fr) auto}.cp .drill-message{grid-column:1;grid-row:1}.cp .drill-strip{grid-column:2}.cp .drill-board{grid-column:1/-1;grid-row:2}.cp .drill-actions{grid-column:1/-1;grid-row:3}}

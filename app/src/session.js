@@ -346,7 +346,7 @@ export class Session {
   // Vienam dalībniekam pogas nesauc „visiem”.
   _updateGlobalButtons() {
     const g = this.setup.shooterCount > 1 ? 'all' : 'one';
-    const live = this.shooters.some((s) => s.isLive);
+    const live = this.shooters.some((s) => s.isLive && !s.lead?.running);
     const paused = this.shooters.some((s) => s.isPaused);
     put(el('startAllBtn'), `${g}.start`);
     // Kad viss apturēts, tā pati poga sēriju pabeidz.
@@ -355,9 +355,9 @@ export class Session {
     put(el('restartAllBtn'), `${g}.restart`);
     put(el('pauseAllBtn'), !live && paused ? `${g}.resume` : `${g}.pause`);
     el('pauseAllBtn').disabled = !live && !paused;
-    el('stopAllBtn').disabled = !this.isBusy;
+    el('stopAllBtn').disabled = !this.isBusy && !this.shooters.some((s) => s.lead?.running);
     el('restartAllBtn').disabled = !this.shooters.length;
-    el('startAllBtn').disabled = this.shooters.every((s) => (s.isActive && !s.halted) || (!s.isActive && (!!s.blockedBy() || !!s.wrongSheet)));
+    el('startAllBtn').disabled = this.shooters.every((s) => (s.lead ? s.lead.noStart : (s.isActive && !s.halted) || (!s.isActive && (!!s.blockedBy() || !!s.wrongSheet))));
   }
 
   // „Loga lielums”: rindai un kolonnai, kurā logs atrodas, dod lielāku daļu no režģa.
@@ -634,6 +634,7 @@ export class Session {
 
   startAll() {
     if (!this.shooters.length) return; // kameras vēl ieslēdzas
+    if (this.setup.startAll && !this.setup.startAll()) return; // nodarbības uzdevums (plan/run.js)
     this.stopAnnounced = false;
     if (!this.shooters.some((s) => s.isActive && !s.halted)) this.setId = Date.now().toString(36);
     const ready = this.shooters.filter((s) => s.armForGroupCountdown());
@@ -647,7 +648,7 @@ export class Session {
     const token = ++this.groupCountdownToken;
     const total = this.shooters.length;
     this.refreshStatus();
-    if (ready.length < total) toast('toast.partStart', 'warn', { n: ready.length, of: total });
+    if (ready.length < total && !this.setup.startAll) toast('toast.partStart', 'warn', { n: ready.length, of: total });
     audio.countdown(this.settings.countdownFrom, {
       isCancelled: () => this._closed || token !== this.groupCountdownToken || !ready.some((s) => s.isCountdown),
       onTick: (num) => { if (token === this.groupCountdownToken) ready.forEach((s) => s.showCountdown(num)); },
@@ -657,7 +658,8 @@ export class Session {
 
   // Aptur visus, kas šauj; ja visi jau pauzē, turpina.
   togglePauseAll() {
-    const live = this.shooters.filter((s) => s.isLive);
+    // Vingrinājumu, ko vada signāls, pauzēt nevar.
+    const live = this.shooters.filter((s) => s.isLive && !s.lead?.running);
     if (live.length) { live.forEach((s) => s.pause()); audio.say('pause'); }
     else { this.shooters.filter((s) => s.isPaused).forEach((s) => s.resume()); if (this.shooters.some((s) => s.isLive)) audio.say('fire'); }
   }
@@ -677,6 +679,7 @@ export class Session {
 
   stopAll() {
     this.groupCountdownToken += 1;
+    this.setup.stopAll?.();
     if (!this.isBusy) return;
     // Pirmais spiediens aptur visus, otrs pabeidz jau apturētos.
     const running = this.shooters.filter((s) => s.isCountdown || (s.isActive && !s.halted));

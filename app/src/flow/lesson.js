@@ -192,12 +192,12 @@ export function eligible() {
 }
 export function draw(size) {
   const { series, passes, stay } = loadPeople();
-  startQueue(eligible().map((p) => p.id), size, { series, passes, stay }, noPhone);
+  startQueue(eligible().map((p) => p.id), size, tune({ series, passes, stay }), noPhone);
   changed();
 }
 export function retuneQueue() {
   const { series, passes, stay } = loadPeople();
-  retune({ series, passes, stay }, eligible().map((p) => p.id), noPhone);
+  retune(tune({ series, passes, stay }), eligible().map((p) => p.id), noPhone);
   changed();
 }
 export function syncQueue() { addToQueue(eligible().map((p) => p.id), noPhone); }
@@ -209,10 +209,13 @@ export function addManual(entry, lane, size) {
   data.list.push({ ...clean, approved: true, present: true, manual: true });
   savePeople(data);
   const { series, passes, stay } = data;
-  placeManual(clean.id, lane, size, { series, passes, stay }, noPhone);
+  placeManual(clean.id, lane, size, tune({ series, passes, stay }), noPhone);
   changed();
   return true;
 }
+// Uzdevumā pozīcijā šauj vairākus vingrinājumus, tāpēc sēriju un piegājienu skaitu nosaka uzdevuma garums (plan/model.js).
+let tune = (x) => x;
+export const setTune = (fn) => { tune = fn; };
 export const queueActions = {
   allow: (id) => { allowPosition(id, noPhone); changed(); },
   refuse: (id) => { refusePosition(id, noPhone); changed(); },

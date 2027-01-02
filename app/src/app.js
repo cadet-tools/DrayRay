@@ -35,6 +35,8 @@ import { postPicks } from './flow/posts.js';
 import { windowCams } from './flow/windowCams.js';
 import { Home, exerciseName } from './flow/home.js';
 import { planPrep } from './plan/prep.js';
+import { PlanRun } from './plan/run.js';
+import { countText, queueFor } from './plan/model.js';
 import { dailyShort } from './challenge/view.js';
 import { courseShort } from './course/basic.js';
 import { SettingsPanel } from './panel.js';
@@ -58,7 +60,7 @@ import { RELAY_URL } from './connect/config.js';
 import { closeProjector } from './projector/control.js';
 import { watchBoards } from './flow/boards.js';
 import { showLessonQr } from './flow/register.js';
-import { currentLesson, laneNames, loadQueue, queueActions, watchLesson, loadLesson } from './flow/lesson.js';
+import { currentLesson, laneNames, loadQueue, queueActions, retuneQueue, setTune, watchLesson, loadLesson } from './flow/lesson.js';
 import { laneBlock, watchLanes } from './flow/lanes.js';
 import { startNotices } from './flow/notify.js';
 import { authChanged, currentUser, onAuth, setAuthProvider } from './account/auth.js';
@@ -177,7 +179,9 @@ const menu = new Menu(state, persist, {
 });
 const home = new Home({ state, onPick: (ex, n) => pickExercise(ex, n) });
 // Nodarbības uzdevums (vairāki vingrinājumi pēc kārtas): izvēle un saraksts sagatavošanas pirmajā solī.
-const plans = planPrep({ state, saved, store, cards: (list, onPick) => home.cards(list, { instructor: true, onPick }), onChange: () => { menu.sync(); renderHome(); } });
+const plans = planPrep({ state, saved, store, cards: (list, onPick) => home.cards(list, { instructor: true, onPick }), onChange: () => { if (currentLesson() && loadQueue()) retuneQueue(); menu.sync(); renderHome(); } });
+setTune((turns) => (state.plan?.on && state.plan.steps.length ? queueFor(turns, state.plan.steps.length) : turns));
+let planRun = null; // notiekošais uzdevums (plan/run.js)
 // Kalibrēšanas vērtības der līdz lapas pārlādēšanai; nākamajā treniņā kalibrē no jauna.
 const calibration = calibPrompt({ getSession: () => session, onDone: (s) => panel.showSettings(s.settings) });
 const panel = new SettingsPanel({
@@ -532,8 +536,10 @@ const solo = new SoloView({
   }
 });
 watchGroup(() => session);
-watchSheets({ getSession: () => session, busy: () => drillView.busy });
-watchLost({ getSession: () => session, busy: () => drillView.busy });
+// Uzdevumā aizņemts ir tikai tas logs, kurā notiek vingrinājums.
+const drillRuns = (shooter) => (planRun ? (shooter ? planRun.includes(shooter) : planRun.busy) : drillView.busy);
+watchSheets({ getSession: () => session, busy: drillRuns });
+watchLost({ getSession: () => session, busy: drillRuns });
 const renderPosts = postPicks({
   getSession: () => session,
   onChange(list) { ((saved.solo ||= {}).windowPosts ||= [])[0] = list; store(); }
@@ -612,7 +618,9 @@ async function launch(isSolo, friends = 0, task = null, assign = null) {
   soloTask = assign;
   drillView.close();
   // Vingrinājums vadītāja nodarbībā: tie paši logi un rinda, tikai norisi vada vingrinājums.
-  if (!task && !isSolo && !friends && ex.drill) {
+  closePlan();
+  const plan = !task && !isSolo && !friends && planOn() ? structuredClone(state.plan) : null;
+  if (!task && !isSolo && !friends && !plan && ex.drill) {
     const mixed = lessonScenario()?.mix ? lessonScenario() : null;
     const drill = mixed ? mixDrill(mixed.mix, mixed.name) : drillById(ex.id);
     task = { ...(mixed ? { mixed } : {}), drill, options: { names: [], minScore: passMarkFor(drill, saved.drills?.minScore) }, lesson: { groupName: () => state.groupName || '', onResult: lessonResult } };
@@ -623,7 +631,9 @@ async function launch(isSolo, friends = 0, task = null, assign = null) {
     solo.open(ex, true);
     showSoloTexts();
   } else {
-    if (task?.mixed) putRaw(el('appTitle'), task.mixed.name);
+    if (plan?.name) putRaw(el('appTitle'), plan.name);
+    else if (plan) put(el('appTitle'), 'plan.task');
+    else if (task?.mixed) putRaw(el('appTitle'), task.mixed.name);
     else if (task) put(el('appTitle'), `ex.${ex.id}`);
     else putRaw(el('appTitle'), exerciseName(ex, friends ? shotsFor(ex, state.shotCount) : state.shotCount));
     showBack();
@@ -640,12 +650,12 @@ async function launch(isSolo, friends = 0, task = null, assign = null) {
 
   const { cameraProfile, names, deviceIds, cameraLabels } = state;
   const detectionMode = assign?.detection || state.detectionMode;
-  const scored = ex.scored;
+  const scored = plan ? true : ex.scored;
   // Scenārijs, kuram pieder rezultāts. Nodarbībā to pārbauda brīdī, kad sērija beidzas: vingrinājumu varēja nomainīt.
   const link = () => (assign ? (soloTask === assign ? assign.scenario : null) : !isSolo && !friends ? lessonScenario() : null);
   // Nodarbībā to pārbauda sērijas beigās: pa to laiku varēja pieteikties dalībnieki vai mainīties vingrinājums.
   const trial = () => (assign ? !!assign.trial : !isSolo && !friends && isLessonTrial());
-  const shotCount = task ? Infinity : assign?.shots ? assign.shots : isSolo || friends ? shotsFor(ex, state.shotCount) : state.shotCount;
+  const shotCount = plan ? 5 : task ? Infinity : assign?.shots ? assign.shots : isSolo || friends ? shotsFor(ex, state.shotCount) : state.shotCount;
   const common = {
     deviceIds, cameraLabels, shotCount, detectionMode, cameraProfile, sheets: task?.drill.sheets ? [...new Set(task.drill.sheets.flat())] : sheetsFor(ex.id), windowSheets: (!task?.lesson && task?.drill.sheets) || null, ownSheets: (task?.lesson && task.drill.sheets) || null, openPhone: RELAY_URL ? openPhoneDialog : null,
     controlTarget: (sheet) => (controlShared(current) ? 'all' : controlScope(sheet)),
@@ -654,6 +664,7 @@ async function launch(isSolo, friends = 0, task = null, assign = null) {
     onControl: (zone, sheet) => { if (session === current) controlAction(zone, sheet); },
     onControlFirst: (zone, sheet) => { if (session === current) controlFirst(zone, sheet); },
     onFinish(shooter) {
+      if (plan) { planRun?.finish(shooter); return; }
       if (task) return; // vingrinājuma rezultātu saglabā drills/view.js
       // Pabeigta sērija pozīcijā, kurā dalībnieks šauj.
       const lane = !isSolo && !friends && currentLesson() ? loadQueue()?.lanes[shooter.index - 1] : null;
@@ -684,9 +695,10 @@ async function launch(isSolo, friends = 0, task = null, assign = null) {
     : friends ? { ...common, shooterCount: friends, cameraCount: 1, names: [],
         // Trasē katrai stacijai sava kamera; izvēli atceras nākamajai reizei.
         ...(isCourse(task?.drill) ? { windowCameras: (saved.solo?.stationCameras || []).slice(0, friends), onCameraPick: (i, id) => { ((saved.solo ||= {}).stationCameras ||= [])[i] = id; store(); } } : {}) }
-      : { ...common, lesson: true, shooterCount: state.shooterCount, cameraCount: state.cameraCount, names: names.slice(), blockedBy: (s) => laneBlock(s.index - 1),
+      : { ...common, lesson: true,
+        ...(plan ? { sheetsFor: (s) => planRun?.sheetsFor(s), laneNumbers: (s) => planRun?.numbers(s), startAll: () => (planRun ? planRun.startAll() : false), stopAll: () => planRun?.stopAll() } : {}), shooterCount: state.shooterCount, cameraCount: state.cameraCount, names: names.slice(), blockedBy: (s) => laneBlock(s.index - 1),
         windowCameras: (state.windowCameras || []).slice(), windowTargets: state.windowTargets, windowModes: state.windowModes,
-        windowAround: state.windowAround, windowRelease: state.windowRelease, windowControl: state.windowControl, windowView: state.windowView, windowZones: state.windowZones, windowMasks: state.windowMasks, windowMasksOn: state.windowMasksOn, windowExtra: state.windowExtra, windowPerTarget: state.windowPerTarget, windowZoom: state.windowZoom, windowLaser: state.windowLaser, windowPosts: state.windowPosts,
+        windowAround: state.windowAround, windowRelease: state.windowRelease, windowControl: state.windowControl, windowView: state.windowView, windowZones: state.windowZones, windowMasks: state.windowMasks, windowMasksOn: state.windowMasksOn, windowExtra: plan ? [] : state.windowExtra, windowPerTarget: plan ? [] : state.windowPerTarget, windowZoom: state.windowZoom, windowLaser: state.windowLaser, windowPosts: state.windowPosts,
         // Loga mērķa, noteikšanas un kameras izvēli saglabā nākamajai reizei.
         onWindow: (i, key, value) => { const list = { target: 'windowTargets', mode: 'windowModes', ...AREA_LISTS }[key]; (state[list] ||= [])[i] = value; persist(); },
         onCameraPick: (i, id) => { (state.windowCameras ||= [])[i] = id; persist(); },
@@ -708,6 +720,7 @@ async function launch(isSolo, friends = 0, task = null, assign = null) {
     if (session !== current) return;
     renderCameraPicks();
     renderPosts();
+    if (plan) startPlan(current, plan, trial);
     if (task) drillView.open({ ...task, session: current, history: { distance: () => state.distance || null }, task: assign, scenario: link(), trial });
   } catch (e) {
     console.error(e);
@@ -715,10 +728,28 @@ async function launch(isSolo, friends = 0, task = null, assign = null) {
   }
 }
 
+// Nodarbības uzdevums: katrs logs iet pa vingrinājumiem; rezultāti un rinda kā parastā sērijā.
+function startPlan(current, plan, trial) {
+  const person = (s) => { const q = currentLesson() && loadQueue(); return q ? q.lanes[s.index - 1]?.id || null : s.name ? `n:${s.name}` : `p:${s.index}`; };
+  el('app').dataset.plan = plan.pace;
+  planRun = new PlanRun({ session: current, view: drillView, audio, plan, deps: {
+    laneOf: person, others: () => (currentLesson() && loadQueue()?.queue) || [], trial, distance: () => state.distance || null, groupName: () => state.groupName || '',
+    lessonKey: () => (currentLesson() ? String(currentLesson().started) : null), record: recordSeries,
+    seriesDone(shooter) { const lane = currentLesson() ? loadQueue()?.lanes[shooter.index - 1] : null; if (lane?.stage === 'ready' && shooter.name === laneNames()[shooter.index - 1]) queueActions.seriesDone(lane.id); }
+  } });
+  current.refreshStatus();
+}
+function closePlan() {
+  planRun?.dispose();
+  planRun = null;
+  delete el('app').dataset.plan;
+}
+
 lessonHandles();
 
 el('launchBtn').addEventListener('click', async () => {
   if (launching || !menu.safetyDone) return;
+  if (planOn() && !state.plan.steps.length) { toast('plan.empty', 'warn'); goStep('exercise'); return; }
   launching = true;
   try {
     if (!(await admit(session))) return;
@@ -731,6 +762,7 @@ onChoice('soloTogether', 'n', async (n) => {
   if (launching || !session?.setup.solo || session.isBusy || !el('soloSafe').checked) return;
   launching = true;
   try {
+    closePlan();
     session.teardown();
     session = null;
     solo.close();
@@ -738,10 +770,13 @@ onChoice('soloTogether', 'n', async (n) => {
   } finally { launching = false; }
 });
 
-const seriesRuns = (shooter) => shooter.isCountdown || (shooter.isActive && !shooter.halted);
+const seriesRuns = (shooter) => !!shooter.lead?.running || shooter.isCountdown || (shooter.isActive && !shooter.halted);
+
+// Uzdevumā duelis var notikt divos logos, kamēr pārējie šauj savu: tad kopīgās joslas pogas ir tikai dueļa dalībniekiem.
+const drillShared = () => !!drillView.run && !drillView.step?.aside();
 
 // Vai jebkura vadības lapa vada visus: vingrinājumā un tad, ja šauj viens. Citādi lapai ir savs dalībnieks (control/scope.js).
-const controlShared = (s) => !!drillView.run || s.setup.solo || s.shooters.length === 1;
+const controlShared = (s) => drillShared() || s.setup.solo || s.shooters.length === 1;
 
 // Pārrāvuma dēļ apturētu trasi „Sākt” turpina, tāpēc tad tā nav aizņemta.
 const drillBusy = () => drillView.busy && !drillView.held;
@@ -750,8 +785,8 @@ const drillBusy = () => drillView.busy && !drillView.held;
 function controlState(s, sheet) {
   const scope = controlShared(s) ? 'all' : controlScope(sheet);
   if (scope !== 'all') return s.shooters[scope - 1] && seriesRuns(s.shooters[scope - 1]) ? 'stop' : 'start';
-  if (drillView.run ? drillBusy() : s.isBusy) return 'stop';
-  if (drillView.run && !drillView.canStart) return 'wait';
+  if (drillShared() ? drillBusy() : s.isBusy || planRun?.busy) return 'stop';
+  if (drillShared() && !drillView.canStart) return 'wait';
   return s.setup.solo && !el('soloSafe').checked ? 'wait' : 'start';
 }
 
@@ -770,9 +805,9 @@ function controlAction(zone, sheet = 0) {
   if (!s?.shooters.length) return;
   const scope = controlShared(s) ? 'all' : controlScope(sheet);
   if (scope !== 'all') { controlOne(s.shooters[scope - 1], zone, scope); return; }
-  const drillRun = drillView.run;
+  const drillRun = drillShared() ? drillView.run : null;
   const solo1 = s.setup.solo;
-  const busy = drillRun ? drillBusy() : s.isBusy;
+  const busy = drillRun ? drillBusy() : s.isBusy || !!planRun?.busy;
   if (zone === 'clear') {
     if (busy) { toast('control.busy', 'warn'); return; }
     if (drillRun) drillRun.stop(); else s.restartAll();
@@ -795,17 +830,17 @@ function controlAction(zone, sheet = 0) {
     return;
   }
   toast('control.start', 'ok');
-  if (s.shooters.every((sh) => sh.isDone)) s.shooters.forEach((sh) => sh.restart());
+  if (!planRun && s.shooters.every((sh) => sh.isDone)) s.shooters.forEach((sh) => sh.restart());
   s.startAll();
 }
 
 // Balsī teiktas komandas (listen/mic.js): „Uguni!” sāk vai turpina, „Stop!” aptur; tie paši priekšnoteikumi kā pogām.
 function voiceCommand(word) {
-  const s = session, drillRun = drillView.run;
+  const s = session, drillRun = drillShared() ? drillView.run : null;
   if (!s?.shooters.length) return false;
   if (word === 'stop') {
     if (drillRun) { if (!drillBusy()) return false; drillRun.stop(); return true; }
-    if (!s.shooters.some((sh) => sh.isCountdown || (sh.isActive && !sh.halted))) return false; // apturētu sēriju nepabeidz
+    if (!planRun?.busy && !s.shooters.some((sh) => sh.isCountdown || (sh.isActive && !sh.halted))) return false; // apturētu sēriju nepabeidz
     if (s.setup.solo) el('trainStop').click(); else s.stopAll();
     return true;
   }
@@ -816,9 +851,9 @@ function voiceCommand(word) {
   if (s.shooters.some((sh) => sh.isLive || sh.isCountdown)) return false;
   if (s.shooters.some((sh) => sh.isPaused)) { s.togglePauseAll(); return s.shooters.some((sh) => sh.isLive); }
   if (s.setup.solo && !el('soloSafe').checked) { toast('control.notReady', 'warn'); return false; }
-  if (s.shooters.every((sh) => sh.isDone)) s.shooters.forEach((sh) => sh.restart());
+  if (!planRun && s.shooters.every((sh) => sh.isDone)) s.shooters.forEach((sh) => sh.restart());
   s.startAll();
-  return s.isBusy || cannot();
+  return s.isBusy || !!planRun?.busy || !!planRun?.shared || cannot();
 }
 
 // Lapa, kas darbina tikai vienu dalībnieku: pārējo sērijas neaiztiek.
@@ -832,7 +867,7 @@ function controlOne(shooter, zone, n) {
     return;
   }
   if (busy) {
-    shooter.stopEarly();
+    if (shooter.lead?.running) shooter.lead.stop(); else shooter.stopEarly();
     toast('control.stopOne', 'warn', { n });
     return;
   }
@@ -842,8 +877,9 @@ function controlOne(shooter, zone, n) {
 
 // Atgriež izvēlnē. false, ja lietotājs izvēlas palikt notiekošā sērijā.
 async function leave() {
-  if ((session?.isBusy || drillView.busy) && !(await confirmAction({ title: 'dlg.leaveTitle', text: 'dlg.leaveText', ok: 'dlg.leaveOk' }))) return false;
+  if ((session?.isBusy || drillView.busy || planRun?.busy) && !(await confirmAction({ title: 'dlg.leaveTitle', text: 'dlg.leaveText', ok: 'dlg.leaveOk' }))) return false;
   launchNo += 1;
+  closePlan();
   drillView.close();
   if (session) { session.teardown(); session = null; }
   solo.close();
@@ -936,7 +972,7 @@ el('backBtn').addEventListener('click', () => {
 });
 
 const WORK = {
-  app: { state: 'training', busy: () => session?.isBusy || drillView.busy, leave },
+  app: { state: 'training', busy: () => session?.isBusy || drillView.busy || planRun?.busy, leave },
   edu: { state: 'edu', busy: () => edu.busy, leave: leaveEdu },
   editor: { state: 'editor', busy: () => editor.busy, leave: leaveEditor },
   library: { state: 'library', busy: () => false, leave: leaveLibrary }
@@ -998,19 +1034,20 @@ window.addEventListener('unhandledrejection', (e) => reportError(e.reason));
 // ---------- Kopējā vadība ----------
 const onClick = (id, fn) => el(id).addEventListener('click', () => { audio.click(); if (session) fn(session); });
 onClick('startAllBtn', (s) => s.startAll());
-watchRounds({ getSession: () => session, isScored: () => exercise(state.exercise).scored });
-watchBoards({ getSession: () => session, isScored: () => exercise(state.exercise).scored, openLessonQr: showLessonQr });
+const isScored = () => !!planRun || exercise(state.exercise).scored;
+watchRounds({ getSession: () => (planRun ? null : session), isScored });
+watchBoards({ getSession: () => session, isScored, openLessonQr: showLessonQr });
 // Pozīciju rinda: logos tie, kas tagad ir pozīcijās; brīvas un nepieejamas pozīcijas redzamas uz mērķa.
 watchLanes({ getSession: () => session, state, ensureDraw: () => menu.registration.ensureDraw() });
 startNotices();
 initScoreboard(() => ({
   shooters: session && !session.setup.solo ? session.shooters : [],
   exercise: exerciseName(exercise(state.exercise), shotsFor(exercise(state.exercise), state.shotCount)),
-  groupName: state.groupName, distance: state.distance
+  groupName: state.groupName, distance: state.distance, plan: planRun?.board || null
 }), () => String(loadLesson()?.open ? loadLesson().started : 'free'));
 watchLesson({
   getExercise: () => exercise(state.exercise).id,
-  isScored: () => exercise(state.exercise).scored,
+  isScored,
   getSeats: () => {
     const shooters = session && !session.setup.solo ? session.shooters : [];
     const names = shooters.length ? shooters.map((s) => s.name) : state.names.slice(0, state.shooterCount).map((n) => n || '');
@@ -1041,7 +1078,7 @@ for (const id of ['printTargetsBtnSetup', 'printTargetsBtn']) {
 document.addEventListener('keydown', (e) => {
   if (!session || dialogOpen()) return;
   // Vingrinājumā sērijas vada tā josla, nevis kopējie taustiņi.
-  if (el('app').dataset.drill) {
+  if (el('app').dataset.drill && drillShared()) {
     if ((e.code === 'Space' || e.code === 'Enter') && !e.repeat && !e.target.closest?.('button, a, input, select')) { e.preventDefault(); drillView.start(); }
     return;
   }

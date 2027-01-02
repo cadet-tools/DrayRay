@@ -9,6 +9,7 @@ import { drill } from '../drills/catalog.js';
 import { sheetById } from '../targets/catalog.js';
 import { sheetsFor } from '../targets/fits.js';
 import { sheetImage } from '../targets/picture.js';
+import { countText } from '../plan/model.js';
 import { sheetNames } from '../targets/sheetWatch.js';
 
 export const exerciseName = (ex, shots) => t(`ex.${ex.id}`, { n: shots });
@@ -27,7 +28,7 @@ export class Home {
     const s = this.state;
     const ex = exercise(s.exercise);
     putRaw(el('trainSub'), exerciseName(ex, s.shotCount));
-    putRaw(el('instrExercise'), s.plan?.on ? t('plan.short', { n: s.plan.steps.length }) : exerciseName(ex, s.shotCount));
+    putRaw(el('instrExercise'), s.plan?.on ? `${t('plan.task')}: ${countText(s.plan.steps.length)}` : exerciseName(ex, s.shotCount));
     put(el('safetySub'), safetyDone ? 'home.confirmed' : 'home.toConfirm');
     el('safetyHex').classList.toggle('pending', !safetyDone);
     put(el('instrPeople'), 'home.positions', { n: s.shooterCount });

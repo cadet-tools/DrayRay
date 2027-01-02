@@ -14,6 +14,7 @@ import { byShots, exercise } from './exercises.js';
 import { groupPanel } from './flow/groups.js';
 import { registrationPanel } from './flow/register.js';
 import { loadPeople } from './data/people.js';
+import { countText } from './plan/model.js';
 import { BASE_TARGETS } from './targets/codes.js';
 import { MIX_ID, laneTargets, windowsOf } from './drills/mix.js';
 import { fillType, setCameraType, typeSelect } from './cameraTypes.js';
@@ -222,7 +223,7 @@ export class Menu {
   _stepName(step) { return t(step === 'exercise' && this.state.plan?.on ? 'plan.task' : `prep.${step}`); }
 
   _exerciseName() {
-    if (this.state.plan?.on) return t('plan.count', { n: this.state.plan.steps.length });
+    if (this.state.plan?.on) return countText(this.state.plan.steps.length);
     const ex = exercise(this.state.exercise);
     return t(`ex.${ex.id}`, { n: this.state.shotCount });
   }

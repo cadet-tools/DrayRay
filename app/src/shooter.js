@@ -1709,6 +1709,7 @@ export class Shooter {
   // ---------- Stāvokļi ----------
   _onStartClick() {
     this.audio.click();
+    if (this.lead?.running) { this.lead.stop(); return; }
     if (this.state === STATE.LIVE || this.state === STATE.COUNTDOWN) {
       this.stopEarly();
       this.onCommand?.('stop');
@@ -1718,15 +1719,17 @@ export class Shooter {
   }
 
   _updateStartBtn() {
-    const active = this.isActive && !this.halted;
+    // lead: nodarbības uzdevums (plan/run.js) nosaka, ko loga poga sāk, un vai tagad drīkst.
+    const active = (this.isActive && !this.halted) || !!this.lead?.running;
+    const lead = active || this.halted ? null : this.lead?.button();
     this._renderFix();
-    put(this.startBtn, active ? 'win.stop' : 'win.start');
+    put(this.startBtn, active ? 'win.stop' : lead?.key || 'win.start', lead?.params);
     this.startBtn.classList.toggle('go', !active);
     this.startBtn.classList.toggle('danger', active);
-    this.startBtn.disabled = !active && !this.halted && (!!this.blockedBy() || !!this.wrongSheet);
+    this.startBtn.disabled = !active && !this.halted && (!!this.blockedBy() || (lead ? !!lead.off || (!lead.next && !!this.wrongSheet) : !!this.wrongSheet));
     this.finishBtn.classList.toggle('hidden', !this.halted);
     // Sērijas laikā testa vietā ir pauze; mērķi un noteikšanu tad mainīt nevar.
-    const pausable = this.isLive || this.isPaused;
+    const pausable = (this.isLive || this.isPaused) && !this.lead?.running;
     this.pauseBtn.classList.toggle('hidden', !pausable);
     this.armBtn.classList.toggle('hidden', pausable);
     this.armBtn.disabled = this.state !== STATE.READY && this.state !== STATE.ARMED;
@@ -1919,6 +1922,11 @@ export class Shooter {
   }
 
   startSolo() {
+    if (this.lead) {
+      // Apturēto sēriju vispirms pabeidz; uz nākamo vingrinājumu ved „Tālāk”.
+      if (this.halted) { this.finishHalted(); return; }
+      if (!this.isActive && this.lead.start()) return;
+    }
     if (!this._camerasReady) { toast('toast.cameraFirst', 'warn', { name: this._label }); return; }
     if (!this.H) { toast('toast.notCalibrated', 'warn', { name: this._label }); return; }
     // Pēc „Pārtraukt” „Sākt” saglabā apturēto sēriju un sāk jaunu.
@@ -1965,6 +1973,7 @@ export class Shooter {
   // Sagatavošana kopējai (sinhronai) atskaitei — sesija vada audio.
   armForGroupCountdown() {
     if (this.halted) this.finishHalted();
+    if (this.lead && !this.lead.canArm) return false;
     if (!this._camerasReady || this.blockedBy() || this.wrongSheet) return false;
     if (this.state === STATE.DONE) this._resetSession();
     this._clearPrepShots(); // arī pēc „Beigt testu”: testa atzīmes sērijā neiet līdzi
@@ -2033,7 +2042,7 @@ export class Shooter {
     this._shotHitAreas = [];
     this._pausedAt = null;
     this._resultKey = '';
-    this.shotCount = this.settings.shotCount;
+    this.shotCount = this.lead?.shots ?? this.settings.shotCount;
     this.catalogEl.classList.add('hidden');
     this.stripEl.classList.remove('hidden');
     this.catalogBody.innerHTML = '';
@@ -2047,6 +2056,7 @@ export class Shooter {
   }
 
   restart() {
+    this.lead?.onRestart();
     this._clearPrepShots();
     if (this.state === STATE.ARMED) {
       this.state = this.H ? STATE.READY : STATE.IDLE;

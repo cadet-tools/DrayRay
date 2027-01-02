@@ -8,7 +8,7 @@ import { toast } from '../ui.js';
 import { sheetById } from './catalog.js';
 import { currentLesson } from '../flow/lesson.js';
 import { BASE_TARGETS, targetSet } from './codes.js';
-import { SAME, wantedAt, wantedFor } from './fits.js';
+import { SAME, sheetSetup, wantedAt, wantedFor } from './fits.js';
 import { orderQuery } from './order.js';
 import { sheetAt, wrongSheet, zoneSheetAt } from './sheetCheck.js';
 
@@ -21,11 +21,11 @@ export const sheetNames = (ids) => ids.map((id) => sheetById(id).name[document.d
 const twice = (camera, index) => camera.ready && Object.values(targetSet(index + 1)).some((id) => camera.doubled?.has(id));
 
 // Derīgas lapas numurs tajā pašā kamerā vai -1. swap: jauktajā vingrinājumā drīkst ņemt arī cita loga mērķi, ja tam šī
-// lapa neder; tad logi samainās.
-function fitting(s, wanted, swap) {
+// lapa neder; tad logi samainās. only: numuri, no kuriem drīkst ņemt (uzdevumā dalībnieka paša mērķi).
+function fitting(s, wanted, swap, only) {
   return BASE_TARGETS.findIndex((x, i) => {
     const owner = s.targetOwner?.(i);
-    if (i === s.targetIndex || (owner && !(swap && owner.wrongSheet && owner.wrongSheet !== SAME)) || twice(s.camera, i)) return false;
+    if (i === s.targetIndex || (only && !only.includes(i)) || (owner && !(swap && owner.wrongSheet && owner.wrongSheet !== SAME)) || twice(s.camera, i)) return false;
     const cal = calibrationFromMarkers(s.camera.markers, x.ids, TARGET_CONFIG);
     const list = cal && sheetAt(s.camera, cal.Hinv);
     return !!list && wanted.includes(list[0].id) && !wrongSheet(list, wanted);
@@ -53,7 +53,7 @@ function verdict(s, { camera, Hinv, index }, wanted) {
 const clear = (s) => { s.wrongSheet = ''; s.wrongIndex = null; s.twinTarget = null; s.twinPrint = ''; };
 
 // wantedOf(numurs): derīgās lapas šim loga mērķim; jauktajā vingrinājumā nodarbībā katram savas.
-function check(s, wanted, fixed, swap, wantedOf = () => wanted) {
+function check(s, wanted, fixed, swap, wantedOf = () => wanted, only = null) {
   // Visi šī dalībnieka mērķi, arī papildu un citās kamerās.
   const views = [{ camera: s.camera, Hinv: s.Hinv, index: s.targetIndex }, ...s.extras.map((x) => ({ camera: x.camera || s.camera, Hinv: x.Hinv, index: x.index }))];
   const same = s.mode === 'auto' && views.find(({ camera, index }) => twice(camera, index));
@@ -82,7 +82,7 @@ function check(s, wanted, fixed, swap, wantedOf = () => wanted) {
     }
   }
   if (s.wrongSheet && s.wrongSheet !== SAME && !same && !fixed && s.mode === 'auto' && !s.extras.length) {
-    const next = fitting(s, wanted, swap);
+    const next = fitting(s, wanted, swap, only);
     if (next < 0) {
       // Derīgā lapa var būt kadrā, bet tās numurs ir vēl uz kādas lapas: kuru ņemt, nav zināms. To pasaka, nevis klusē.
       const n = BASE_TARGETS.findIndex((_, i) => i !== s.targetIndex && !s.targetOwner?.(i) && twice(s.camera, i));
@@ -116,7 +116,7 @@ function learn(s) {
   }
 }
 
-// getSession: aktīvā sesija; session.setup.sheets — derīgās lapas (fits.js) vai null. busy: vai notiek vingrinājums.
+// getSession: aktīvā sesija; session.setup.sheets — derīgās lapas (fits.js) vai null. busy(logs): vai logā notiek vingrinājums.
 export function watchSheets({ getSession, busy }) {
   setInterval(() => {
     const session = getSession();
@@ -124,13 +124,15 @@ export function watchSheets({ getSession, busy }) {
     const { windowSheets, blockedBy } = session.setup;
     // Nodarbībā mērķus pozīcijām piešķir vadītājs, tāpēc tos nemaina.
     for (const s of session.shooters) {
-      const wanted = wantedFor(session.setup, s), mixed = !!session.setup.ownSheets;
-      if (!busy() && !s.isActive && !s.isArmed) check(s, wanted, !!blockedBy && !!currentLesson(), !!windowSheets, (index) => wantedAt(session.setup, s, index));
-      if (!busy() && !s.isActive && !s.isDone) { if (session.setup.sheets) s.forgetSheets(); else learn(s); }
+      const wanted = wantedFor(session.setup, s), own = sheetSetup(session.setup, s), mixed = !!own.ownSheets, only = session.setup.laneNumbers?.(s) || null;
+      if (!busy(s) && !s.isActive && !s.isArmed) check(s, wanted, !only && !!blockedBy && !!currentLesson(), !!windowSheets, (index) => wantedAt(session.setup, s, index), only);
+      if (!busy(s) && !s.isActive && !s.isDone) { if (own.sheets) s.forgetSheets(); else learn(s); }
       // Pēc pārbaudes: brīdinājumam vajag to lapu, kas pienākas nederīgajam mērķim.
       const at = s.wrongIndex ?? s.targetIndex, need = mixed ? wantedAt(session.setup, s, at) : wanted;
       s.sheetWanted = need;
-      s.cameras.forEach((c) => c.twins?.setWanted(session.setup.sheets));
+      // Viena kamera var skatīties uz vairākiem dalībniekiem, kas uzdevumā ir katrs savā vingrinājumā.
+      const near = session.setup.sheetsFor ? [...new Set(session.shooters.filter((x) => x.cameras.some((c) => s.cameras.includes(c))).flatMap((x) => sheetSetup(session.setup, x).sheets || []))] : session.setup.sheets;
+      s.cameras.forEach((c) => c.twins?.setWanted(near));
       s.sheetPrint = !wanted ? '' : mixed ? `targets/generator.html?${orderQuery([{ id: need[0], n: 1 }], at + 1)}&print=1` : windowSheets ? `targets/generator.html?${orderQuery([{ id: wanted[0], n: 1 }], s.targetIndex + 1)}&print=1`
         : `targets/generator.html?t=${wanted[0]}&n=${session.shooters.length}&print=1`;
     }

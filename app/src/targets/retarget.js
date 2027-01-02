@@ -149,7 +149,7 @@ export function watchLost({ getSession, busy }) {
       const st = stateOf(s);
       look(s, st, now);
       // Vairākus mērķus vienam cilvēkam izvēlas pats cilvēks, tāpēc tos nemaina.
-      if (asking || lesson || s.extras.length || st.lostAt === null || busy()) continue;
+      if (asking || lesson || s.extras.length || st.lostAt === null || busy(s)) continue;
       if (s.isLive || s.isPaused) {
         const next = s.settings.turning && now - st.lostAt >= LOST_MS ? turned(s, st, wanted, now) : -1;
         if (next < 0 || !s.turnTo(next)) continue;

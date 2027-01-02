@@ -18,12 +18,16 @@ export function sheetsFor(id) {
   return d && (d.rule === 'atrums' || d.rule === 'jaukts' || d.id === 'timed') ? RINGS.slice().reverse() : RINGS;
 }
 
+// Uzdevumā (plan/run.js) katrs logs ir savā vingrinājumā, tāpēc tam ir savas lapas: setup.sheetsFor(logs) -> { sheets, ownSheets }.
+export const sheetSetup = (setup, shooter) => setup.sheetsFor?.(shooter) || setup;
+
 // Derīgās lapas šim logam: jauktajā vingrinājumā katram logam savas (setup.windowSheets), citur visiem vienas.
-export const wantedFor = (setup, shooter) => setup.windowSheets?.[shooter.index - 1] || setup.sheets;
+export const wantedFor = (setup, shooter) => setup.windowSheets?.[shooter.index - 1] || sheetSetup(setup, shooter).sheets;
 
 // Nodarbībā jauktā vingrinājuma lapas ir vienā logā (setup.ownSheets): zemākajam dalībnieka mērķa numuram pirmā lapa utt.
 export function wantedAt(setup, shooter, index) {
-  if (!setup.ownSheets) return wantedFor(setup, shooter);
+  const { ownSheets, sheets } = sheetSetup(setup, shooter);
+  if (!ownSheets) return wantedFor(setup, shooter);
   const own = [shooter.targetIndex, ...shooter.extras.map((x) => x.index)].sort((a, b) => a - b);
-  return setup.ownSheets[own.indexOf(index)] || setup.sheets;
+  return ownSheets[own.indexOf(index)] || sheets;
 }

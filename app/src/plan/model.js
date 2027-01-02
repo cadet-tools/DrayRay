@@ -60,6 +60,7 @@ export const shotsOf = (step) => step.shots ?? exercise(step.ex).shots;
 export const isDuel = (step) => !!drill(step.ex)?.duel;
 export const kindOf = (step) => (step.ex === MIX_ID ? (isCourse(step.link.mix) ? 'course' : 'mix') : isDuel(step) ? 'duel' : 'one');
 
+export const countText = (n) => t(n === 1 ? 'plan.countOne' : 'plan.count', { n });
 export const stepName = (step) => (step.ex === MIX_ID ? step.link.name || t(`plan.kind.${kindOf(step)}`) : t(`ex.${step.ex}`, { n: shotsOf(step) }));
 
 // Lapas katram dalībnieka mērķim pēc kārtas; vienā vietā var derēt vairākas.
@@ -67,13 +68,20 @@ export function sheetsOf(step) {
   if (step.ex === MIX_ID) return windowsOf(step.link.mix).sheets;
   return Array.from({ length: drill(step.ex)?.targets.count || 1 }, () => sheetsFor(step.ex));
 }
-export const sameSheets = (a, b) => JSON.stringify(sheetsOf(a)) === JSON.stringify(sheetsOf(b));
+const sets = (step) => JSON.stringify(sheetsOf(step).map((ids) => [...ids].sort()));
+// Vai no viena vingrinājuma uz nākamo lapas nav jāmaina: derīgas ir tās pašas.
+export const sameSheets = (a, b) => sets(a) === sets(b);
+// Kuru lapu katrā vietā iesaka: to pašu, kas jau karājas no iepriekšējā vingrinājuma, ja tā der; citādi pirmo derīgo.
+export function pickSheets(list) {
+  let last = [];
+  return list.map((step) => { last = sheetsOf(step).map((ids, w) => (ids.includes(last[w]) ? last[w] : ids[0])); return last; });
+}
 
 const lang = () => (document.documentElement.lang === 'en' ? 'en' : 'lv');
-// Kādas lapas vajag, vārdos: „3 × Gredzenu mērķis, Ģeometriskās figūras”. Pirmā no derīgajām ir ieteicamā.
-export function sheetText(step) {
+// Lapas vārdos: „3 × Gredzenu mērķis, Ģeometriskās figūras”.
+export function sheetText(ids) {
   const count = new Map();
-  for (const [id] of sheetsOf(step)) count.set(id, (count.get(id) || 0) + 1);
+  for (const id of ids) count.set(id, (count.get(id) || 0) + 1);
   return [...count].map(([id, n]) => `${n > 1 ? `${n} × ` : ''}${sheetById(id).name[lang()]}`).join(', ');
 }
 

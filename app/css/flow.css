@@ -1882,7 +1882,8 @@ dialog.lesson-zoom[open]{box-sizing:border-box;position:fixed;inset:0;margin:0;w
 .plan-opts{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
 .plan-opts>span{color:var(--muted)}
 .plan-opts .choices{flex:0 1 340px}
-.plan-view .hint{margin:0}
+.plan-view .hint{margin:0;max-width:none}
+.plan-opts .hint{flex:1 1 300px}
 .plan-dlg{display:flex;flex-direction:column;gap:14px;width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto}
 .plan-dlg>*{flex:none;margin:0}
 .plan-dlg.plan-cards{width:min(1080px,calc(100vw - 24px))}
@@ -1907,4 +1908,5 @@ dialog.lesson-zoom[open]{box-sizing:border-box;position:fixed;inset:0;margin:0;w
   .plan-what small{font-size:13px}
   .plan-opts>span{flex:1 0 100%}
   .plan-opts .choices{flex:1}
+  .plan-opts .hint{flex:1 0 100%}
 }

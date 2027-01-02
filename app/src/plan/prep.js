@@ -8,7 +8,7 @@ import { drill as drillById } from '../drills/catalog.js';
 import { drillOptions } from '../drills/view.js';
 import { isMix, isTrase, library } from '../scenarios/store.js';
 import { linkOf } from '../scenarios/link.js';
-import { STEPS_MAX, TASK_NAME, TEMPOS, aboutStep, cleanStep, kindOf, sheetText, stepName, tasks } from './model.js';
+import { STEPS_MAX, TASK_NAME, TEMPOS, aboutStep, cleanStep, countText, kindOf, pickSheets, sheetText, stepName, tasks } from './model.js';
 
 const tx = (tag, key, params, attrs = {}) => { const n = h(tag, attrs); put(n, key, params); return n; };
 const tapped = (node, fn) => { node.addEventListener('click', () => { audio.click(); fn(); }); return node; };
@@ -54,7 +54,7 @@ export function planPrep({ state, saved, store, cards, onChange }) {
     const found = library.list().filter((s) => isMix(s) && isTrase(s) === course && linkOf(s)?.mix.parts.length > 1);
     const rows = found.map((s) => {
       const step = cleanStep({ ex: s.exercise, link: linkOf(s) });
-      return h('li', {}, tapped(h('button', { type: 'button' }, h('b', {}, stepName(step)), h('small', {}, `${aboutStep(step)} · ${sheetText(step)}`)), () => { close(); add(step); }));
+      return h('li', {}, tapped(h('button', { type: 'button' }, h('b', {}, stepName(step)), h('small', {}, `${aboutStep(step)} · ${sheetText(pickSheets([step])[0])}`)), () => { close(); add(step); }));
     });
     const { close } = dialog(course ? 'plan.addCourseTitle' : 'plan.addMixTitle', '', rows.length ? h('ul', { class: 'plan-pickrows' }, ...rows) : tx('p', course ? 'plan.noCourse' : 'plan.noMix'),
       tapped(tx('a', 'plan.openStudio', null, { class: 'btn-link', href: '#/studio', 'data-route': 'studio' }), () => close()));
@@ -77,7 +77,7 @@ export function planPrep({ state, saved, store, cards, onChange }) {
     };
     const drawList = () => {
       const all = tasks.list();
-      list.replaceChildren(...all.map((x) => h('li', {}, h('div', {}, h('b', {}, x.name), h('small', {}, t('plan.count', { n: x.steps.length }))),
+      list.replaceChildren(...all.map((x) => h('li', {}, h('div', {}, h('b', {}, x.name), h('small', {}, countText(x.steps.length))),
         tapped(tx('button', 'plan.open', null, { type: 'button' }), () => { change((p) => { p.name = x.name; p.pace = x.pace; p.steps = structuredClone(x.steps); }); close(); }),
         (() => {
           const b = tx('button', 'plan.delete', null, { type: 'button' });
@@ -94,7 +94,7 @@ export function planPrep({ state, saved, store, cards, onChange }) {
     drawList();
   }
 
-  function row(step, i, n) {
+  function row(step, i, n, sheets) {
     const move = (by) => change(({ steps }) => { [steps[i], steps[i + by]] = [steps[i + by], steps[i]]; });
     const tool = (sign, key, off, fn) => {
       const b = tapped(h('button', { type: 'button', disabled: off || null }, sign), fn);
@@ -103,7 +103,7 @@ export function planPrep({ state, saved, store, cards, onChange }) {
       return b;
     };
     return h('li', { 'data-k': step.k }, h('i', {}, String(i + 1)),
-      h('div', { class: 'plan-what' }, h('b', {}, stepName(step)), h('small', {}, `${aboutStep(step)} · ${sheetText(step)}`)),
+      h('div', { class: 'plan-what' }, h('b', {}, stepName(step)), h('small', {}, `${aboutStep(step)} · ${sheetText(sheets)}`)),
       tx('em', `plan.kind.${kindOf(step)}`),
       h('div', { class: 'plan-tools' }, tool('↑', 'plan.up', !i, () => move(-1)), tool('↓', 'plan.down', i === n - 1, () => move(1)), tool('✕', 'plan.remove', false, () => change(({ steps }) => { steps.splice(i, 1); }))));
   }
@@ -115,7 +115,7 @@ export function planPrep({ state, saved, store, cards, onChange }) {
   const adders = [['plan.addOne', () => addExercise(false)], ['plan.addDuel', () => addExercise(true)], ['plan.addMix', () => addScenario(false)], ['plan.addCourse', () => addScenario(true)]].map(([key, fn]) => tapped(tx('button', key, null, { type: 'button' }), fn));
   const save = tapped(tx('button', 'plan.save', null, { type: 'button', id: 'planSave' }), saveDialog);
   el('planView').replaceChildren(list, empty, h('div', { class: 'plan-add' }, ...adders, save),
-    h('div', { class: 'plan-opts' }, tx('span', 'plan.pace'), pace), tx('p', 'plan.full', { n: STEPS_MAX }, { class: 'hint', id: 'planFull' }), h('p', { class: 'hint', id: 'planHint' }));
+    h('div', { class: 'plan-opts' }, tx('span', 'plan.pace'), pace, h('p', { class: 'hint', id: 'planHint' })), tx('p', 'plan.full', { n: STEPS_MAX }, { class: 'hint', id: 'planFull' }));
 
   for (const b of el('planPick').querySelectorAll('button')) tapped(b, () => change((p) => { p.on = b.dataset.v === 'task'; }));
 
@@ -125,7 +125,8 @@ export function planPrep({ state, saved, store, cards, onChange }) {
     el('planPick').parentNode.classList.toggle('planned', p.on);
     el('planView').classList.toggle('hidden', !p.on);
     if (!p.on) return;
-    list.replaceChildren(...p.steps.map((s, i) => row(s, i, n)));
+    const sheets = pickSheets(p.steps);
+    list.replaceChildren(...p.steps.map((s, i) => row(s, i, n, sheets[i])));
     empty.classList.toggle('hidden', n > 0);
     adders.forEach((b) => { b.disabled = n >= STEPS_MAX; });
     el('planFull').classList.toggle('hidden', n < STEPS_MAX);
