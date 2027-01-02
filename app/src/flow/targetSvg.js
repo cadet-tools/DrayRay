@@ -3,6 +3,7 @@ import { put } from '../i18n.js';
 import { isFar } from '../scoring.js';
 import { artMarkup, outline } from '../targets/picture.js';
 
+const FLASH = 0.45; // cik sekundes laika joslā mirdz trāpījuma brīdis
 const NS = 'http://www.w3.org/2000/svg';
 const node = (tag, attrs, text) => {
   const n = document.createElementNS(NS, tag);
@@ -73,7 +74,15 @@ export function targetSvg(config, label, sheet = null) {
   // Rezultātā papildus: kustības līnijas, līnija starp trāpījumiem un izcelšana, uzvedot.
   let scores = [];
   let run = 0; // atskaņošanas kārtas numurs; jauns zīmējums to pārtrauc
-  const stop = () => { run += 1; svg.querySelector('.dt-laser')?.remove(); svg.classList.remove('playing', 'focus'); };
+  const stop = () => {
+    run += 1;
+    svg.querySelector('.dt-laser')?.remove();
+    svg.querySelector('.dt-flash')?.remove();
+    lines.querySelector('.dt-seen')?.remove();
+    [...dots.children, ...lines.children, ...zones.children].forEach((n) => { n.style.display = ''; n.classList.remove('dt-old'); });
+    svg.classList.remove('playing', 'focus');
+  };
+  svg.stop = () => { stop(); svg.highlight(-1); };
   let shown = { shots: [], options: {} };
   svg.setShots = (shots, { traces = false, connect = false, onHover } = {}) => {
     stop();
@@ -147,6 +156,27 @@ export function targetSvg(config, label, sheet = null) {
       requestAnimationFrame(frame);
     };
     step(0);
+  };
+  // Viens laika joslas brīdis (flow/replay.js): iepriekšējie šāvieni blāvi, pēdējam kustība līdz `since` sekundei.
+  // last: jau izšautā šāviena kārta vai -1; following: vai vēl rāda kustību pēc tā.
+  svg.showMoment = (shots, last, since, following) => {
+    svg.classList.add('playing');
+    const hide = (n, off) => { n.style.display = off ? 'none' : ''; };
+    const index = (n) => Number(n.dataset.i);
+    [...dots.children].forEach((n) => { const i = index(n); hide(n, i > last); n.classList.toggle('dt-old', i < last || !following); n.classList.toggle('hi', following && i === last); });
+    [...lines.children].filter((n) => !n.classList.contains('dt-seen')).forEach((n) => { const i = index(n); hide(n, !(i < last || (i === last && !following))); n.classList.add('dt-old'); n.classList.remove('hi'); });
+    [...zones.children].forEach((n) => { hide(n, !following || Number(n.dataset.score) !== shots[last].score); n.classList.remove('hi'); });
+    const put1 = (cls, make, on, attrs) => {
+      let n = svg.querySelector(`.${cls}`);
+      if (!on) { n?.remove(); return; }
+      if (!n) n = make();
+      for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+    };
+    const shot = shots[last], seen = following ? (shot.trace?.length ? shot.trace : [shot]).filter((p, i) => !i || p.t <= since) : [];
+    const end = seen.length ? at(seen[seen.length - 1]) : [0, 0], hitAt = following ? at(shot) : [0, 0];
+    put1('dt-seen', () => lines.appendChild(node('polyline', { class: 'dt-trace hi dt-seen' })), seen.length > 1, { points: path(seen) });
+    put1('dt-laser', () => svg.appendChild(node('circle', { class: 'dt-laser' })), seen.length > 1, { r: 26 * half / 500, cx: end[0], cy: end[1] });
+    put1('dt-flash', () => svg.appendChild(node('circle', { class: 'dt-flash' })), following && since < FLASH, { r: (24 + since * 150) * half / 500, cx: hitAt[0], cy: hitAt[1], opacity: Math.max(0, 1 - since / FLASH) });
   };
   svg.highlight = (i) => {
     svg.classList.toggle('focus', i >= 0);

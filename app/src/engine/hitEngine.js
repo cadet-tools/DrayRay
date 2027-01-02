@@ -278,6 +278,12 @@ export class HitEngine {
     return { ...spot, cells: cur.maxGrid.reduce((n, v, i) => n + (v - this._bgGrid.maxGrid[i] >= spot.delta / 2 ? 1 : 0), 0) };
   }
 
+  // Nemainīga kopija ar šī brīža fonu, no kuras pēc sērijas nolasa punkta kustību (changeAt). Pats dzinējs turpina kā parasti.
+  still() {
+    const bg = this._bgGrid;
+    return bg && Object.assign(Object.create(this), { _bgGrid: { ...bg, maxGrid: bg.maxGrid.slice() }, _bgNoise: this._bgNoise, lastLaser: null });
+  }
+
   _detectAbsolute(frame, geometry, relaxed) {
     const base = this.threshold(frame.gain);
     const thr = relaxed ? Math.max(65, base - 35) : base;

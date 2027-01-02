@@ -11,6 +11,7 @@ import { createRelay } from '../connect/relay.js';
 import { guestPair, hostPair, newSecret } from '../connect/pairing.js';
 import { createLink } from '../connect/link.js';
 import { BOARD_MAX, TRACE_SENT } from '../connect/message.js';
+import { replayPanel } from './replay.js';
 import { targetSvg } from './targetSvg.js';
 import { drill as drillById } from '../drills/catalog.js';
 import { sheetById } from '../targets/catalog.js';
@@ -77,7 +78,8 @@ export function boardOf(shooter, scored = () => true, ex = '') {
     shots: shots.map((x) => [round(x.u, 1000), round(x.v, 1000), x.score, round(x.time || 0, 100)]),
     targets: shots.some((x) => x.target) ? shots.map((x) => x.target || 0) : [],
     // Rezultātā kustība vajadzīga atskaņošanai; nekustīgas līnijas rāda tikai, ja tās ieslēgtas vadītāja ekrānā.
-    traces: shooter.state === 'done' && !drill?.running ? shots.map((x) => thin(x.trace)) : [],
+    // Pēdējā šāviena kustību nosūta vienreiz, kad tā uztverta līdz galam.
+    traces: shooter.state === 'done' && !drill?.running ? shots.map((x, i) => thin(shooter.tracingLast && i === shots.length - 1 ? x.trace.slice(0, 1) : x.trace)) : [],
     lines: !!shooter.showTraces
   };
 }
@@ -358,7 +360,12 @@ export function boardScreen(board, since, { live, action, note = null, sub = nul
       const again = h('button', { type: 'button', class: 'board-replay' });
       put(again, 'solo.replay');
       const rowsNow = () => [...again.closest('.p-body').querySelectorAll('.board-rows tbody tr')];
-      again.addEventListener('click', () => svg.play(shots, (i) => rowsNow().forEach((r, n) => r.classList.toggle('hi', n === i))));
+      again.addEventListener('click', () => {
+        const box = again.closest('.board-review'), body = again.closest('.p-body');
+        const panel = replayPanel(svg, shots, { points: board.scored, onShot: (i) => rowsNow().forEach((r, n) => r.classList.toggle('hi', n === i)), onClose: () => { body.classList.remove('replaying'); again.focus({ preventScroll: true }); } });
+        body.classList.add('replaying');
+        box.before(panel.node);
+      });
       review.push(again);
     }
     // Pēc sērijas zem tabulas var atvērt kļūdu analīzi; bez tās turpina kā parasti.

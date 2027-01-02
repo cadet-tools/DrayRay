@@ -114,6 +114,7 @@ const G = {
     ok('atskaņošana sākas un iezīmē rindu', await p.$eval('#drillResult .dtarget', (e) => e.classList.contains('playing')) && (await p.$$('#drillResult .drill-shots tr.hi')).length === 1);
     await p.waitForFunction(() => !document.querySelector('#drillResult .dtarget.playing'), null, { timeout: 15000 });
     ok('pēc atskaņošanas redzami visi šāvieni', (await p.$$eval('#drillResult .dt-shot', (l) => l.filter((x) => x.style.display !== 'none').length)) === 5);
+    await p.click('#drillResult .rp-close');
     await p.click('#drillResult button.analyse');
     await p.screenshot({ path: 'shots/parskats-analize.png' });
     ok('atveras kļūdu analīze', await p.isVisible('.an-dlg[open] .an-target') && !(await p.$('.an-dlg [data-i18n="an.aimed"]')));

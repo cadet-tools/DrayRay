@@ -4,14 +4,14 @@ import { openStudio } from './studio/dialog.js';
 import { TARGET_CONFIG } from './config.js';
 import { applyHomography, invert3x3, targetHomographyFromCorners } from './homography.js';
 import { calibrationFromMarkers, drawDetectedMarkers, opencvState, markerModelCorners } from './aruco-opencv.js';
-import { drawDetectionMask } from './laser.js';
+import { analyzeSpotAt, drawDetectionMask } from './laser.js';
 import { AGAIN_MS, CONTROL_ZONES } from './control/controlSheet.js';
 import { HitEngine } from './engine/hitEngine.js';
 import { AroundEngine } from './engine/aroundEngine.js';
 import { ExtraTarget, PERSON_TARGETS } from './engine/extraTarget.js';
 import { BASE_TARGETS, MAX_SETS, controlSet } from './targets/codes.js';
 import { MASKS_MAX, blank, corners, inside, maskSpans, within } from './engine/zones.js';
-import { AROUND_MARGIN, nearSplit, targetRegion, unitRectInCamera, zoneFor } from './engine/geometry.js';
+import { AROUND_MARGIN, nearSplit, targetRegion, toTarget, unitRectInCamera, zoneFor } from './engine/geometry.js';
 import { scoreOf, groupStats, seriesSummary } from './scoring.js';
 import { analysisButton } from './analysis/view.js';
 import { drawDigitalTarget, drawShotTraces } from './digitalTarget.js';
@@ -29,6 +29,7 @@ import { ALERT_BODY, alertOf, viewAlert, wrongInView } from './flow/viewAlert.js
 const TRACE_MIN_DIST = 0.0006;
 const TRACE_MAX_POINTS = 500;
 const TRACE_CAPTURE_MS = 1200;
+const TRACE_MAX_CELLS = 9; // lielāka izmaiņa ir roka vai gaisma, ne lāzera punkts
 function adaptiveHAlpha(jump) {
   if (jump >= 0.10) return 1;
   if (jump >= 0.04) return 0.68;
@@ -924,6 +925,7 @@ export class Shooter {
     const firing = this.state === STATE.LIVE || this.state === STATE.ARMED;
     if (frame && !this._moveTo && !resting && firing && !this._away) this._processLaserFrame(frame);
     else {
+      this._traceAfterLast(frame);
       this.engine.observe(frame, this._geometry);
       this.extras.forEach((x) => (x.camera && firing) || x.engine.observe(x.H ? (x.camera ? this._frameOf(x.camera) : frame) : null, { H: x.H, Hinv: x.Hinv, aspect: this._aspect }));
       if (frame && this.captureAround) this.around.captureBackground(frame, this._geometry);
@@ -1679,9 +1681,23 @@ export class Shooter {
     dlg.showModal();
   }
 
+  // Pēc sērijas pēdējā šāviena kustību tikai nolasa (dzinēja changeAt neko nemaina un šāvienus neskaita),
+  // lai atskaņošanā arī pēdējam šāvienam ir ceļš pēc trāpījuma.
+  _traceAfterLast(frame, now = performance.now()) {
+    if (this.state !== STATE.DONE || !frame || !this._stillEngine || now > this._traceWindowUntil || this._away) return;
+    if ((this._traceTarget ?? null) !== (this._ownTag ?? null)) return;
+    const spot = this._stillEngine.changeAt(frame, this._geometry);
+    if (!spot?.cells || spot.cells > TRACE_MAX_CELLS) return;
+    const at = analyzeSpotAt(frame.image, frame.width, frame.height, spot.px, spot.py, 'any');
+    const p = toTarget(this._geometry, at.x, at.y);
+    if (p) this._appendTrace(p.x, p.y, now);
+  }
+
+  get tracingLast() { return this.state === STATE.DONE && performance.now() <= this._traceWindowUntil; }
+
   _appendTrace(u, v, now = performance.now()) {
     const list = this.state === STATE.ARMED ? this.prepShots : this.shots;
-    if ((this.state !== STATE.LIVE && this.state !== STATE.ARMED) || !list.length) return;
+    if (![STATE.LIVE, STATE.ARMED, STATE.DONE].includes(this.state) || !list.length) return;
     const shot = list[list.length - 1];
     if (!shot.trace) shot.trace = [{ u: shot.u, v: shot.v, t: 0 }];
     const last = shot.trace[shot.trace.length - 1];
@@ -1988,6 +2004,7 @@ export class Shooter {
   _finish() {
     this.halted = false;
     this.state = STATE.DONE;
+    this._stillEngine = this.engine.still();
     this.countLabel = null;
     this._pausedAt = null;
     this._resultKey = '';

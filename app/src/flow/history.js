@@ -24,6 +24,7 @@ import { secondsText, stationText } from '../drills/traseView.js';
 import { printReport } from './report.js';
 import { compareView } from './rounds.js';
 import { hasTargets, targetTable } from './targetSplit.js';
+import { replayPanel } from './replay.js';
 import { targetSvg } from './targetSvg.js';
 import { drill } from '../drills/catalog.js';
 import { sheetById } from '../targets/catalog.js';
@@ -70,8 +71,9 @@ function openViewer(list, start, all) {
   const next = h('button', { type: 'button', class: 'hist-next' }, t('hist.next'));
   const where = h('span', { class: 'hist-where' });
   const replay = h('button', { type: 'button', class: 'hist-replay' }, t('solo.replay'));
-  const dlg = h('dialog', { class: 'hist-view' }, h('div', { class: 'hist-bar' }, heading, close), body, h('div', { class: 'hist-nav' }, replay, prev, where, next));
-  let play = null;
+  const nav = h('div', { class: 'hist-nav' }, replay, prev, where, next);
+  const dlg = h('dialog', { class: 'hist-view' }, h('div', { class: 'hist-bar' }, heading, close), body, nav);
+  let play = null, panel = null;
 
   const show = () => {
     const r = list[at];
@@ -91,7 +93,15 @@ function openViewer(list, start, all) {
       return row;
     }));
     shots();
-    play = () => { chosen = -1; shots(); svg.play(r.shots, highlight); };
+    panel?.close();
+    play = () => {
+      chosen = -1;
+      shots();
+      panel = replayPanel(svg, r.shots, { onShot: highlight, onClose: () => { panel = null; replay.hidden = false; dlg.classList.remove('replaying'); } });
+      dlg.classList.add('replaying');
+      replay.hidden = true;
+      nav.before(panel.node);
+    };
     dlg.dataset.id = r.eventId;
     heading.replaceChildren(h('span', { class: 'hist-when' }, when(r.time)), h('span', { class: 'hist-name' }, title(r)), h('b', {}, points(r)));
     const table = h('table', { class: 'result-table' }, h('thead', {}, h('tr', {}, ...['score.shot', ...(many ? ['hist.target'] : []), 'score.points', 'score.time'].map((k) => h('th', { scope: 'col' }, t(k))))), h('tbody', {}, ...rows));

@@ -9,6 +9,7 @@ import { audio } from '../audio.js';
 import { hasTargets, targetTable } from './targetSplit.js';
 import { analysisButton } from '../analysis/view.js';
 import { hoverOrTap, targetSvg } from './targetSvg.js';
+import { replayPanel } from './replay.js';
 import { ALERT_BODY, alertOf, viewAlert } from './viewAlert.js';
 
 export class SoloView {
@@ -47,7 +48,7 @@ export class SoloView {
     on('trainRetry', (s, sh) => s.retryCamera(sh.cameras.find((c) => c.error) || sh.camera));
     on('trainRestart', (s, sh) => sh._requestRestart());
     on('resultTraces', () => { this.traces = !this.traces; this.key = ''; });
-    on('resultReplay', (s, sh) => this.result.play(sh.shots, (i) => this._highlight?.(i)));
+    on('resultReplay', (s, sh) => this._openReplay(sh));
     on('resultAgain', (s, sh) => {
       // Tas pats uzdevums: drošības animāciju neatkārto.
       sh.restart();
@@ -76,10 +77,25 @@ export class SoloView {
     Object.assign(this, { train, result });
   }
 
-  close() { this.exercise = null; this.view = ''; }
+  close() { this.exercise = null; this.view = ''; this.replay?.close(); }
+
+  // Atskaņošanas laikā paliek mērķis, rezultāts un tabula; pārējās pogas atgriežas, kad to aizver.
+  _openReplay(shooter) {
+    this.replay?.close();
+    const shots = shooter.shots;
+    if (!shots.length) return;
+    this.replay = replayPanel(this.result, shots, {
+      points: this.exercise.scored || !!this.sheet,
+      onShot: (i) => this._highlight?.(i),
+      onClose: () => { this.replay = null; el('resultView').classList.remove('replaying'); el('resultReplay').focus({ preventScroll: true }); }
+    });
+    el('resultView').classList.add('replaying');
+    el('resultView').querySelector('.stage-actions').before(this.replay.node);
+  }
 
   _setView(view) {
     if (view === this.view) return;
+    if (view !== 'result') this.replay?.close();
     this.view = view;
     this.onView(view);
   }
@@ -115,9 +131,11 @@ export class SoloView {
     this.alert(warning && { ...warning, small: true });
 
     // Rezultātā kameras stāvoklis neko nemaina; pārzīmēšana pārtrauktu atskaņošanu.
-    const live = view === 'result' ? [] : [state, shooter.prepShots.length, shooter.shotCount, shooter.countLabel, shooter.cameras.map((c) => c.error).join(), shooter.anyProblem];
+    // Pēdējā šāviena kustība pienāk vēl mirkli pēc sērijas beigām.
+    const live = view === 'result' ? [shooter.tracingLast] : [state, shooter.prepShots.length, shooter.shotCount, shooter.countLabel, shooter.cameras.map((c) => c.error).join(), shooter.anyProblem];
     const key = [view, this.sheet?.id, shots.length, ...live, this.traces, document.documentElement.lang].join('|');
     if (key === this.key) return;
+    this.replay?.close();
     this.key = key;
     if (view === 'start') this._renderTest(shooter);
     if (view === 'train') this._renderTrain(shooter, scored);

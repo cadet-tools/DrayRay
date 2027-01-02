@@ -28,6 +28,7 @@ Lietotie iestatījumi: `cameraProfile` (`webcam` vai `ir`), `threshold`, `refrac
 | `process(frame, geometry, now, tracing)` | Šaušanas kadrs. Atdod notikumu vai `null`. `tracing`: vai jāseko punktam pēc trāpījuma |
 | `observe(frame, geometry)` | Kadrs ārpus šaušanas: mācās fonu un mēra gaismu. `frame` var būt `null` |
 | `captureBackground(frame, geometry, force)` | Atjauno fona atsauci; ar `force` ņem šo kadru par jaunu atsauci |
+| `still()` | Nemainīga kopija ar šī brīža fonu: ar `changeAt` nolasa pēdējā šāviena kustību pēc sērijas; dzinēja stāvokli nemaina |
 | `changeAt(frame, geometry)` | Lielākās izmaiņas vieta kadrā (vadības lapas pogām); stāvokli nemaina |
 | `resetBackground(noise)` | Aizmirst fonu; lieto auto kalibrācija |
 

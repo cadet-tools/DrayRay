@@ -6,6 +6,7 @@ import { analyseGroup, MIN_SHOTS } from '../analysis/group.js';
 import { audio } from '../audio.js';
 import { TARGET_CONFIG } from '../config.js';
 import { hasTargets, targetTable } from '../flow/targetSplit.js';
+import { replayPanel } from '../flow/replay.js';
 import { hoverOrTap, targetSvg } from '../flow/targetSvg.js';
 import { num, t } from '../i18n.js';
 import { groupStats } from '../scoring.js';
@@ -34,7 +35,15 @@ export function reviewView({ drill, plan, shots, name = '', remember = true }) {
   svg.setShots(shots, { traces: true, connect: true, onHover: both });
 
   const replay = h('button', { type: 'button', class: 'drill-replay' }, t('solo.replay'));
-  replay.addEventListener('click', () => { audio.click(); svg.play(shots, highlight); });
+  const tools = h('div', { class: 'drill-tools' });
+  let info = null;
+  replay.addEventListener('click', () => {
+    audio.click();
+    const panel = replayPanel(svg, shots, { onShot: highlight, onClose: () => { info.classList.remove('replaying'); tools.hidden = false; replay.focus({ preventScroll: true }); } });
+    info.classList.add('replaying');
+    tools.hidden = true;
+    tools.before(panel.node);
+  });
 
   const aimed = aimedShots(drill, shots, plan);
   const group = aimed && shots.length > 1 ? analyseGroup(aimed.shots, TARGET_CONFIG) : null;
@@ -49,8 +58,10 @@ export function reviewView({ drill, plan, shots, name = '', remember = true }) {
     group ? fact('drill.groupSize', `${num(groupStats(aimed.shots, TARGET_CONFIG.calibrationWidthCm).mm, 0)} mm`) : null);
   const table = h('table', { class: 'result-table drill-shots' },
     h('thead', {}, h('tr', {}, ...['score.shot', ...(many ? ['hist.target'] : []), 'score.points', 'score.time'].map((k) => h('th', { scope: 'col' }, t(k))))), h('tbody', {}, ...rows));
-  return [title, target, h('div', { class: 'drill-info' },
-    h('div', { class: 'drill-tools' }, replay, analyse),
+  tools.append(...[replay, analyse].filter(Boolean));
+  info = h('div', { class: 'drill-info' },
+    tools,
     h('h4', {}, t('drill.analysis')), facts, why ? h('p', { class: 'hint' }, why) : null,
-    table, many ? targetTable(shots) : null)].filter(Boolean);
+    table, many ? targetTable(shots) : null);
+  return [title, target, info].filter(Boolean);
 }
