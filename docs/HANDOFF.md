@@ -18,7 +18,7 @@ Lapa ir projekta vadības centrs: paralēlie darbi, rinda uz testa vidi, aprobā
 |---|---|
 | `main` un publiskā vide | 0.49.3 (programma `dc7840d`) |
 | Testa vide | **0.87.0**, zars `claude/project-thread-r9jpnf` programma `8aecb49`, izvietota 02.01. un pārbaudīta tiešsaistē ([darbs](https://github.com/cadet-tools/DrayRay/actions/runs/53269017548)), [PR 34](https://github.com/cadet-tools/DrayRay/pull/34) (melnraksts); testa API `dryray-api-test` ar D1 `dryray-test` |
-| Ceļā uz testa vidi | 0.88.0 (Jāņa konts, zars `claude/project-thread-i44km8`): gaida īpašnieka apstiprinājumu |
+| Ceļā uz testa vidi | 0.88.0 (Jāņa konts): apstiprināta 02.01., iet GitHub pārbaudes (CONTROL D19) |
 | CONTROL | 1.6.1, zars `claude/project-thread-v2vjrk` |
 | Aprobācija | jaunākie soļi AP-182 līdz AP-186 (0.87.0), AP-174 līdz AP-181 (0.86.0), AP-170 līdz AP-173 (0.85.0), AP-165 līdz AP-169 (0.84.0), AP-160 līdz AP-164 (0.83.0), AP-150 līdz AP-159 (0.82.0); pilnu sarakstu, arī atkārtojamos, rāda CONTROL. Agrāk „nedarbojas” un izlabots: AP-76 (pārbauda ar AP-134 līdz AP-136) |
 | Īpašnieka novērojumi 01.01. | balss komandas strādā „diezgan labi kopumā”, darbojas sarkanais lāzers un netveršanas zona; tie ir novērojumi, ne soļu apstiprinājumi ([STATUSS](nodosana/STATUSS.md)) |
