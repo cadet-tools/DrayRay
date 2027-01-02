@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T17:27:57Z",
+ "updated": "2027-01-02T17:34:09Z",
  "versions": {
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
@@ -5139,7 +5139,7 @@
   "Vai pamatkursa astoņu nodarbību teksti der?"
  ],
  "queue": [
-  "0.93.0 Jaunais DRYRAY ADMIN pēc apstiprinātā maketa: gatavs izvietošanai"
+  "0.93.0 Jaunais DRYRAY ADMIN un „bez pieslēgšanās viss slēgts” (B-26): notiek izvietošana"
  ],
  "deploy": [
   {
@@ -5520,17 +5520,17 @@
   {
    "id": "D24",
    "ver": "0.93.0",
-   "name": "Jaunais DRYRAY ADMIN pēc apstiprinātā maketa",
+   "name": "Jaunais DRYRAY ADMIN un „bez pieslēgšanās viss slēgts” (B-26)",
    "summary": "Septiņas sadaļas, pārskats ar īstiem datiem, darbību žurnāls, ADMIN sesijas ar anulēšanu (migrācija 0007). Rezerves kopiju vēl nav",
    "agent": "Claude (Jāņa konts)",
    "branch": "claude/project-thread-i44km8",
    "pr": "",
-   "checks": "Mērķētās pārbaudes ar imitāciju (licences-serveris 149, valodas); pilnais komplekts vēl nav. Testa vidē nav",
+   "checks": "Mērķētās pārbaudes ar imitāciju izturētas; GitHub pilnais komplekts notiek (17bc2c9)",
    "order": 17,
    "depends": "0.92.0",
-   "why": "L57; Jāņa „Jā, liec” 02.01. (kartīte): testa vidē pēc 0.92.0, ja pilnās pārbaudes izturētas",
-   "state": "ready",
-   "changed": "2027-01-02T17:07:49Z",
+   "why": "L57, L58; Jāņa „Jā, liec” un „Likt iekšā ar ADMIN” 02.01.",
+   "state": "deploying",
+   "changed": "2027-01-02T17:34:09Z",
    "done": false,
    "plan": {
     "p": "P1",
@@ -6871,6 +6871,17 @@
    "blocking": false,
    "later": false,
    "answer": "Apstiprinu, būvē. Testa vidē tikai ar atsevišķu „jā”",
+   "date": "2027-01-02"
+  },
+  {
+   "id": "L58",
+   "q": "Vai likt testa vidē aizslēgšanu bez pieslēgšanās?",
+   "why": "",
+   "prio": "augsta",
+   "impact": "0.93.0, B-26",
+   "blocking": false,
+   "later": false,
+   "answer": "„Likt iekšā ar ADMIN”",
    "date": "2027-01-02"
   }
  ],
@@ -10820,22 +10831,24 @@
    "foundIn": "0.92.0",
    "prio": "nav noteikta",
    "agent": "Claude (Jāņa konts)",
-   "st": "planned",
+   "st": "built",
    "fixedIn": "",
    "approbation": "Nav pārbaudīts",
    "link": "",
    "history": [
     "02.01.: tu uzdevi Jāņa kontam labot",
-    "02.01.: atkārtots dzīvajā 0.92.0 lapā bez pieslēgšanās: no izvēlnes vai pēc adreses atveras Apmācība, Studio, Mērķu bibliotēka, Mans progress un Rezultāti; Vingrinājumi, Treniņš, Dalībnieki, Palīdzība un Iestatījumi rāda pieslēgšanos"
+    "02.01.: atkārtots dzīvajā 0.92.0 lapā bez pieslēgšanās: no izvēlnes vai pēc adreses atveras Apmācība, Studio, Mērķu bibliotēka, Mans progress un Rezultāti; Vingrinājumi, Treniņš, Dalībnieki, Palīdzība un Iestatījumi rāda pieslēgšanos",
+    "02.01.: labots (17bc2c9), pārbaudīts imitēti; tavs „Likt iekšā ar ADMIN”; iet GitHub pārbaudes uz testa vidi kā 0.93.0"
    ],
    "items": [
     "10-09"
    ],
    "checks": [],
-   "fix": [],
+   "fix": [
+    "17bc2c9"
+   ],
    "missing": [
-    "aprobācijas solis",
-    "labojums"
+    "aprobācijas solis"
    ],
    "plan": {
     "p": "P0",
@@ -12700,7 +12713,8 @@
   "2027-01-02T17:22:30Z#4027ed",
   "2027-01-02T17:24:08Z#1ad9d3",
   "2027-01-02T17:24:08Z#4c27a4",
-  "2027-01-02T17:27:57Z#91b07a"
+  "2027-01-02T17:27:57Z#91b07a",
+  "2027-01-02T17:34:09Z#11ca75"
  ],
  "notes": [
   {

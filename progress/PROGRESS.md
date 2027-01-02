@@ -1,6 +1,6 @@
 # DRYRAY progress un plāns
 
-Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2027-01-02T17:27:57Z.
+Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2027-01-02T17:34:09Z.
 
 Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.92.0 (0.92.0 jaunais sākuma ekrāns un „Mans konts”; gaida tavu pārbaudi (AP-208–AP-220)). Izvietošanā: nekas.
 
@@ -76,10 +76,11 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 - L55 · 2027-01-02 · Vai 1.0 apjomu samazināt, pārceļot četrus darbus uz laiku pēc 1.0? · atbilde: Atstāt pilnu apjomu (kartīte 02.01. 18:46). Tavi vārdi 02.01.: „Saglabāt visu iepriekš apstiprināto DRYRAY 1.0 apjomu. Prasības nesamazināt. Ja nepieciešams, pārskatīt publicēšanas termiņu, nevis produkta funkcionalitāti.”
 - L56 · 2027-01-02 · Vai drīkst labot uztveršanas defektus (11-03 līdz 11-08, K19)? · atbilde: Nē, kamēr nav atsevišķa „jā”. Tavi vārdi: „Es praktiskajā aprobācijā neesmu konstatējis minētos uztveršanas defektus. […] Bez mana atsevišķa apstiprinājuma uztveršanas sistēmu nemaini. Neatzīmē teorētiski identificētu problēmu kā praktiski apstiprinātu defektu.”
 - L57 · 2027-01-02 · Apstiprināt jauno DRYRAY ADMIN maketu būvēšanai? · atbilde: Apstiprinu, būvē. Testa vidē tikai ar atsevišķu „jā”
+- L58 · 2027-01-02 · Vai likt testa vidē aizslēgšanu bez pieslēgšanās? · atbilde: „Likt iekšā ar ADMIN”
 
 ## Gaida uz testa vidi
 
-- 0.93.0 · Jaunais DRYRAY ADMIN pēc apstiprinātā maketa · Gatavs izvietošanai · Septiņas sadaļas, pārskats ar īstiem datiem, darbību žurnāls, ADMIN sesijas ar anulēšanu (migrācija 0007). Rezerves kopiju vēl nav · Claude (Jāņa konts) · zars claude/project-thread-i44km8 · pārbaudes: Mērķētās pārbaudes ar imitāciju (licences-serveris 149, valodas); pilnais komplekts vēl nav. Testa vidē nav · kārta 17 · atkarīgs no 0.92.0 · L57; Jāņa „Jā, liec” 02.01. (kartīte): testa vidē pēc 0.92.0, ja pilnās pārbaudes izturētas · mainīts 2027-01-02T17:07:49Z
+- 0.93.0 · Jaunais DRYRAY ADMIN un „bez pieslēgšanās viss slēgts” (B-26) · Notiek izvietošana · Septiņas sadaļas, pārskats ar īstiem datiem, darbību žurnāls, ADMIN sesijas ar anulēšanu (migrācija 0007). Rezerves kopiju vēl nav · Claude (Jāņa konts) · zars claude/project-thread-i44km8 · pārbaudes: Mērķētās pārbaudes ar imitāciju izturētas; GitHub pilnais komplekts notiek (17bc2c9) · kārta 17 · atkarīgs no 0.92.0 · L57, L58; Jāņa „Jā, liec” un „Likt iekšā ar ADMIN” 02.01. · mainīts 2027-01-02T17:34:09Z
 
 ## Izvietotie no rindas
 
@@ -990,7 +991,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 - B-23 · Telefonā vadītāja adreses rāda sākumu, bet lapas nosaukums ir cits · «Telefonā vadītāja adreses rāda sākumu, bet lapas nosaukums ir cits» (Atrasts kvalitātes pārbaudē pēc tava uzdevuma 02.01.; formulējums aģenta, ne tavs) · konstatēta 2027-01-02 0.91.0 · prioritāte nav noteikta · Claude (Jāņa konts) · Gaida Jāņa aprobāciju · labota 0.92.0 · aprobācija: Nav pārbaudīts · https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-n9j6ui/docs/HANDOFF.md
 - B-24 · Lietotājs nevar izdzēst savu kontu un tā datus no licenču servera · «Lietotājs nevar izdzēst savu kontu un tā datus no licenču servera» (Atrasts gatavības auditā pēc tava uzdevuma 02.01.; formulējums aģenta, ne tavs) · konstatēta 2027-01-02 0.91.0 · prioritāte nav noteikta · Claude (Jāņa konts) · Plānots · aprobācija: Nav pārbaudīts · https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-huyjps/docs/HANDOFF.md
 - B-25 · Privātuma politikas sākums saka „neglabā tavus datus savā serverī”, bet licenču serveris glabā kontu · «Privātuma politikas sākums saka „neglabā tavus datus savā serverī”, bet licenču serveris glabā kontu» (Atrasts gatavības auditā pēc tava uzdevuma 02.01.; formulējums aģenta, ne tavs) · konstatēta 2027-01-02 0.91.0 · prioritāte nav noteikta · Claude (Jāņa konts) · Plānots · aprobācija: Nav pārbaudīts · https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-huyjps/docs/HANDOFF.md
-- B-26 · Bez pieslēgšanās var atvērt sadaļas, piemēram, lasīt materiālus Apmācībā · «CAURUMU KA VAR AIZIET KAUTKUR BEZ LOGIN UN PIEMĒRAM LASĪT MATERIĀLUS APMĀCĪBĀ» (Tu, 02.01.2027. 19:26; uzdots Jāņa kontam) · konstatēta 2027-01-02 0.92.0 · prioritāte nav noteikta · Claude (Jāņa konts) · Plānots · aprobācija: Nav pārbaudīts
+- B-26 · Bez pieslēgšanās var atvērt sadaļas, piemēram, lasīt materiālus Apmācībā · «CAURUMU KA VAR AIZIET KAUTKUR BEZ LOGIN UN PIEMĒRAM LASĪT MATERIĀLUS APMĀCĪBĀ» (Tu, 02.01.2027. 19:26; uzdots Jāņa kontam) · konstatēta 2027-01-02 0.92.0 · prioritāte nav noteikta · Claude (Jāņa konts) · Uzbūvēts · aprobācija: Nav pārbaudīts
 
 ## Tagad notiek
 
