@@ -1,6 +1,6 @@
 # Funkcionalitātes un prasību reģistrs
 
-Ģenerēts ar [registri.py](registri.py) no CONTROL datiem (`progress/data.json`, 2027-01-02T16:55:29Z) un [CHANGELOG](../../CHANGELOG.md). Identifikatori ir tie paši, kas CONTROL panelī. Jāņa sākotnējie formulējumi un papildinājumu vēsture: [prasību reģistrs](../DRYRAY_PLANS.md#jāņa-prasību-reģistrs) un [uzdevumi](../uzdevumi/).
+Ģenerēts ar [registri.py](registri.py) no CONTROL datiem (`progress/data.json`, 2027-01-02T17:10:16Z) un [CHANGELOG](../../CHANGELOG.md). Identifikatori ir tie paši, kas CONTROL panelī. Jāņa sākotnējie formulējumi un papildinājumu vēsture: [prasību reģistrs](../DRYRAY_PLANS.md#jāņa-prasību-reģistrs) un [uzdevumi](../uzdevumi/).
 
 Kolonnas: U uzbūvēts, A automātiski pārbaudīts (imitācija), T testa vidē, Ap Jāņa praktiski apstiprināts, P publicēts.
 

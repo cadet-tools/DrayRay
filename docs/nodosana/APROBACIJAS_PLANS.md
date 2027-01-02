@@ -693,12 +693,12 @@ Defekts nav slēgts tikai tāpēc, ka labots: vajag atkārtotu pārbaudi un Jā�
 | F22 | Dalībnieka statuss pirms pozīcijas apstiprināšanas | 0.46.0 | 0.47.0 | tehniski novērsts, gaida atkārtotu pārbaudi | 03-08 | AP-95 | bf41f31 | – |
 | F23 | Manuālās izvēles konflikts | 0.46.0 | 0.47.0 | tehniski novērsts, gaida atkārtotu pārbaudi | 03-08 | AP-96 | 8714f5d | – |
 | F24 | QR skeneris pēc dalības beigām | 0.46.0 | 0.47.0 | tehniski novērsts, gaida atkārtotu pārbaudi | 03-08 | AP-97 | 8714f5d | – |
-| K1 | Nekustīgs gaišs laukums bloķē trāpījumus | 0.13.0 | – | atvērts | 11-03 | AP-98 | – | labojums (plānots 11. posmā) |
-| K2 | IR profils bez manuālas ekspozīcijas neieskaita punktus | 0.13.0 | – | atvērts | 11-04 | AP-99 | – | labojums (plānots 11. posmā) |
-| K3 | Punkta vieta nobīdās uz augšu un pa kreisi | 0.13.0 | – | atvērts | 11-05 | AP-100 | – | labojums (plānots 11. posmā) |
+| K1 | Nekustīgs gaišs laukums bloķē trāpījumus | 0.12.0 | – | atvērts | 11-03 | AP-98 | – | labojums (plānots 11. posmā) |
+| K2 | IR profils bez manuālas ekspozīcijas neieskaita punktus | 0.12.0 | – | atvērts | 11-04 | AP-99 | – | labojums (plānots 11. posmā) |
+| K3 | Punkta vieta nobīdās uz augšu un pa kreisi | 0.12.0 | – | atvērts | 11-05 | AP-100 | – | labojums (plānots 11. posmā) |
 | K4 | Auto kalibrācija lietoja nepareizu fona vērtību | 0.13.0 | 0.21.4 | tehniski novērsts, gaida atkārtotu pārbaudi | 11-02 | AP-101 | 06e2986, be3d204 | – |
-| K5 | Liels gaišs laukums tiek ieskaitīts | 0.13.0 | – | atvērts | 11-06 | AP-102 | – | labojums (plānots 11. posmā) |
-| K6 | Krāsu filtrs neietekmē galveno detektoru | 0.13.0 | – | atvērts | 11-07 | AP-103 | – | labojums (plānots 11. posmā) |
+| K5 | Liels gaišs laukums tiek ieskaitīts | 0.12.0 | – | atvērts | 11-06 | AP-102 | – | labojums (plānots 11. posmā) |
+| K6 | Krāsu filtrs neietekmē galveno detektoru | 0.12.0 | – | atvērts | 11-07 | AP-103 | – | labojums (plānots 11. posmā) |
 | K17 | Lāzers pauzes laikā tiek iemācīts kā fona troksnis | 0.19.0 | – | atvērts | 11-08 | AP-104 | – | labojums (plānots 11. posmā) |
 | B-01 | Vairāku telefonu logs iziet ārpus rāmja | 0.47.0 | 0.48.0 | tehniski novērsts, gaida atkārtotu pārbaudi | 03-01 | AP-105 | d5cd0b4 | – |
 | B-02 | Telefons kā kamera pazaudē šāvienus pie maza kadru skaita | 0.49.2 | – | labojums izstrādē | 03-01, T-12, T-13 | AP-08 | 77a5312 | labojums: 77a5312 un AP-08 ir tikai brīdinājums; T-13 nav sākts |

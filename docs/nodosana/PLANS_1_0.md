@@ -49,7 +49,7 @@ Soli pabeidz, kad izpildīts tā nosacījums; neatkarīgus darbus drīkst sākt 
 | Solis | Darbi | Pabeigts, kad | Īpašnieks tajā laikā |
 |---|---|---|---|
 | 1. Vienota bāze testa vidē | D23 (0.92.0), B-25 | Pilnais pārbaužu komplekts izturēts, 0.92.0 ar Outland labojumiem ir testa vidē | Soļi, ko var pārbaudīt jau tagad; ADMIN makets |
-| 2. Uztveršanas pārbaude ar īstu aprīkojumu | 11-03, 11-04, 11-05, 11-06, 11-07, 11-08, K19 | Par katru no septiņiem ierakstiem zināms, vai tas praktiski pastāv; labo tikai ar atsevišķu „jā” | Lāzera soļi un IR aprīkojums; lēmums par katru ierakstu |
+| 2. Uztveršanas pārbaude ar īstu aprīkojumu | D24 (0.93.0), 11-03, 11-04, 11-05, 11-06, 11-07, 11-08, K19 | Par katru no septiņiem ierakstiem zināms, vai tas praktiski pastāv; labo tikai ar atsevišķu „jā” | Lāzera soļi un IR aprīkojums; lēmums par katru ierakstu |
 | 3. Konts, ADMIN un datu drošība | 10-04, 10-12, 10-13, B-24 | Kopija atjaunota izmēģinājumā; kontu var izdzēst no servera; ADMIN pabeigts | Google, licenču un ADMIN soļi; datu pārzinis (L1) |
 | 4. Trūkstošās funkcijas | 02-05, T-13, 03-14, 04-06, 09-02, 09-04, 10-14, 10-15, B-02 | Visas 1.0 prasības uzbūvētas un testa vidē; jaunas funkcijas vairs nepievieno | T-13 risinājuma izvēle |
 | 5. Pilnā praktiskā aprobācija | 06-02, 11-01 | 1. un 2. prioritātes soļi atzīmēti „strādā” vai defekti izlaboti un pārbaudīti vēlreiz | Lāzers un mērķi, telefoni, vairākas kameras |
@@ -74,16 +74,17 @@ Uztveršanu nemaina bez īpašnieka atsevišķa „jā” (L56).
 | B-24 | Lietotājs nevar izdzēst savu kontu un tā datus no licenču servera | Jāņa konts | atvērts | M | Dzēšana serverī un poga „Mans konts”. Pēc 0.92.0 |
 | B-25 | Privātuma politikas sākums saka „neglabā tavus datus savā serverī”, bet licenču serveris glabā kontu | Jāņa konts | atvērts | S | Teksts; kopā ar 12-03 |
 
-### P1: obligāti pirms 1.0 (19)
+### P1: obligāti pirms 1.0 (20)
 
 | ID | Darbs | Atbildīgais | Statuss | Apjoms | Atkarības un piezīmes |
 |---|---|---|---|---|---|
-| 02-05 | Pilna šāviena cikla animācija (ceļš līdz šāvienam) | Outland konts (priekšlikums Jāņa kontam) | plānots | M | Atkarību nav. Paliek 1.0 (L55) |
+| D24 (0.93.0) | Jaunais DRYRAY ADMIN pēc apstiprinātā maketa | Jāņa konts | gatavs izvietošanai | M | Apstiprināts; liek pēc 0.92.0 testa vidē |
+| 02-05 | Pilna šāviena cikla animācija (ceļš līdz šāvienam) | Outland konts (priekšlikums Jāņa kontam) | plānots | M | Izstrāde gaida īpašnieka apstiprinājumu maketam: https://claude.ai/artifact/Rgs1z7Afd1tB8qTDMiQcSY. Maketā ir laiks pirms šāviena, trāpījums un kustība pēc tā. Daļa „ceļš līdz šāvienam” skar uztveršanu un paliek atvērta (L56). Kodā un imitācijā redzams (praktiski nav apstiprināts): pēdējam sērijas šāvienam kustību neieraksta |
 | T-13 | Telefons īsi glabā trāpījumus, līdz dators apstiprina | nav piešķirts: gaida tavu „jā” | plānots | M | Kopā ar B-02. Risinājumu vispirms izskaidro tev. Paliek 1.0 (L55) |
 | 03-14 | Darbs bez interneta (03.f), QR abos virzienos | Jāņa konts | plānots | L | L36. Zars mwjxn4-03f konfliktē ar tagadējo kodu, jāpārnes. Paliek 1.0 (L55) |
 | 04-06 | Vēsturi saglabāt Google kontā (arī dalībniekam) | Jāņa konts | daļēji | S | Savi rezultāti jau sinhronizējas; atlikusī dalībnieka daļa ir 09-04 |
 | 06-02 | Vairākas kameras individuālajā un vadītāja režīmā, vingrinājumi pa kamerām | īpašnieks | daļēji | – | Daļas uzbūvētas; atliek pārbaude ar vairākām īstām kamerām (soļi AP-11 līdz AP-32) |
-| 09-02 | Nodarbība ar visiem uzdevumu veidiem, dueļiem un trasēm | Outland konts (priekšlikums Jāņa kontam) | plānots | M | Dueļi un trases nodarbībā atsevišķi jau ir; jāsaliek vienā nodarbībā |
+| 09-02 | Nodarbība ar visiem uzdevumu veidiem, dueļiem un trasēm | Outland konts (priekšlikums Jāņa kontam) | plānots | M | Izstrāde gaida īpašnieka apstiprinājumu maketam: https://claude.ai/artifact/Rgs1z7Afd1tB8qTDMiQcSY. Dueļi un trases nodarbībā atsevišķi jau ir; jāsaliek vienā nodarbībā. Kodā un imitācijā redzams (praktiski nav apstiprināts): rezultātu ekrāns saskaita kopā dažādu uzdevumu punktus |
 | 09-04 | Dalībnieka QR uz savu pārskatu ar «Saglabāt sev» | Jāņa konts | plānots | M | Kopā ar 04-06 dalībnieka daļu. Paliek 1.0 (L55) |
 | 10-02 | Cenas un licences veids (tavs lēmums) | īpašnieks | atlikts | – | L1: cenas. Vajag pirms pārdošanas, ne pirms bezmaksas publicēšanas |
 | 10-14 | Demonstrācija bez konta ar izdomātiem datiem | Jāņa konts | plānots | M | S11. Demonstrācija bez konta. Pēc 0.92.0 (tas pats sākuma ekrāns) |
