@@ -24,7 +24,7 @@ Soļi, kuriem CONTROL reģistrā vēl nav tava „strādā”: **196 no 200**. P
 
 ### Prioritātes
 
-Tie paši soļi pēc svarīguma. Iekavās aiz soļa ir tie, kurus pārbauda tajā pašā reizē; katram atzīmi liek atsevišķi. **Pēc 0.92.0** nozīmē: šos ekrānus nākamā versija maina, tāpēc tagad tos pārbaudīt nav vērts.
+Lāzera soļus ieteicams pārbaudīt vienreiz, pēc uztveršanas labojumiem ([secība](PLANS_1_0.md#darbu-secība)). Tie paši soļi pēc svarīguma. Iekavās aiz soļa ir tie, kurus pārbauda tajā pašā reizē; katram atzīmi liek atsevišķi. **Pēc 0.92.0** nozīmē: šos ekrānus nākamā versija maina, tāpēc tagad tos pārbaudīt nav vērts.
 
 **1. prioritāte: bez šī nepublicē (62 soļi)**
 

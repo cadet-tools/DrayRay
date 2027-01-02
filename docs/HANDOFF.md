@@ -22,7 +22,7 @@ Lapa ir projekta vadības centrs: paralēlie darbi, rinda uz testa vidi, aprobā
 | CONTROL | 1.6.1, zars `claude/project-thread-v2vjrk` |
 | Aprobācija | [īsais saraksts pa grupām](nodosana/APROBACIJAS_PLANS.md#īsais-saraksts-atlikusī-10-aprobācija); atzīmes un jaunākie soļi (līdz AP-207) ir CONTROL. Agrāk „nedarbojas” un izlabots: AP-76 (pārbauda ar AP-134 līdz AP-136) |
 | Īpašnieka novērojumi 01.01. | balss komandas strādā „diezgan labi kopumā”, darbojas sarkanais lāzers un netveršanas zona; tie ir novērojumi, ne soļu apstiprinājumi ([STATUSS](nodosana/STATUSS.md)) |
-| 1.0 | [apjoms](nodosana/PLANS_1_0.md), mērķis: ap 2027. gada janvāra vidu, neizlaižot pārbaudes |
+| 1.0 | [apjoms](nodosana/PLANS_1_0.md), pilns; janvāra vidus vairs nav mērķis (L55) |
 | Gaida īpašnieku | [atklātie jautājumi](DRYRAY_NEATRISINATIE.md#jautājumi-īpašniekam-01012027) un aprobācija |
 | Atjaunošanas punkti | [SAKT_SEIT 8.](SAKT_SEIT.md#8-iepriekšējas-versijas-atjaunošana) |
 
@@ -82,7 +82,7 @@ Zars `claude/project-thread-huyjps`, tikai dokumenti; programmas kods, citi zari
 
 **Jāņa kontam:** pēc `n9j6ui` ielikšanas pārņem šo commit ar `git cherry-pick`, (abus audita commit pēc sākumstāvokļa commit), tad vēlreiz palaid `registri.py` ar jaunāko data.json. Jauni defekti B-24 un B-25. L43 dokumentos un CONTROL nozīmē divus dažādus lēmumus (beta statuss; zonu punkti un kodi).
 
-**L55 (02.01.):** 1.0 apjoms paliek pilns, arī 03-14, T-13, 02-05 un 09-04; janvāra vidus tad nav reāls.
+**L55 (02.01.):** 1.0 apjoms paliek pilns, arī 03-14, T-13, 02-05 un 09-04; pārskata termiņu, ne funkcionalitāti. [Darbu secība](nodosana/PLANS_1_0.md#darbu-secība) ir septiņos soļos; datumu nosaka pēc 3. soļa.
 
 **Gaida īpašnieku:** L1, ADMIN makets, aprobācija.
 

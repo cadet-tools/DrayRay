@@ -1,6 +1,6 @@
 # Sākotnējais 13 posmu plāns un DRYRAY 1.0
 
-Jāņa virziens: **līdz 1.0 jāizpilda sākotnējais 13 posmu plāns** (30.12.2026.), **izņemot 13. posmu** (01.01.2027.). Mērķis: ap 2027. gada janvāra vidu, neizlaižot pārbaudes. Plāns: [DRYRAY_PLANS](../DRYRAY_PLANS.md) un [uzdevumi 01–13](../uzdevumi/); sākotnējā redakcija [arhīvā](../arhivs/DRYRAY_PLANS_sakotnejais.md). Papildinājumi, kas pieskaitīti posmiem: [F01–F10](../uzdevumi/14_rezimi_un_8_pozicijas.md) un 8 pozīcijas (06, 09), [ST01–ST16](../uzdevumi/07_studio_ST_uzdevums.md) (07), ceļvedis (07-10), sadaļas T (uztveršana), CF (vides), K (caurviju prasības). Apjomu Jānis noteica 30.12.2026. (CONTROL L16–L18) un 01.01.2027. (L28–L33, L35–L37); prasību sadalījumu pa rindām pēc šiem lēmumiem veica aģents.
+Jāņa virziens: **līdz 1.0 jāizpilda sākotnējais 13 posmu plāns** (30.12.2026.), **izņemot 13. posmu** (01.01.2027.). Agrākais mērķis ap 2027. gada janvāra vidu vairs nav spēkā: pārskata termiņu, ne apjomu (L55). Plāns: [DRYRAY_PLANS](../DRYRAY_PLANS.md) un [uzdevumi 01–13](../uzdevumi/); sākotnējā redakcija [arhīvā](../arhivs/DRYRAY_PLANS_sakotnejais.md). Papildinājumi, kas pieskaitīti posmiem: [F01–F10](../uzdevumi/14_rezimi_un_8_pozicijas.md) un 8 pozīcijas (06, 09), [ST01–ST16](../uzdevumi/07_studio_ST_uzdevums.md) (07), ceļvedis (07-10), sadaļas T (uztveršana), CF (vides), K (caurviju prasības). Apjomu Jānis noteica 30.12.2026. (CONTROL L16–L18) un 01.01.2027. (L28–L33, L35–L37); prasību sadalījumu pa rindām pēc šiem lēmumiem veica aģents.
 
 ## Īpašnieka lēmumi par apjomu (01.01.2027.)
 
@@ -41,6 +41,22 @@ Lapas atvēršana bez interneta (03-15) testa vidē ir kopš 0.84.0.
 ## Noslēguma plāns P0–P3
 
 Avots: CONTROL lauks `plan`. Apjoms: S viena vieta, M vairāki moduļi ar testiem, L serveris un programma ar savu izvietošanu; „–” nozīmē lēmumu vai pārbaudi, ne izstrādi. Apjoms paliek pilns (L55, 02.01.).
+
+### Darbu secība
+
+Soli pabeidz, kad izpildīts tā nosacījums; neatkarīgus darbus drīkst sākt agrāk. Publicēšanas datumu nosaka pēc 3. soļa, kad zināms aprobācijas temps; datuma dēļ apjomu nesamazina (L55).
+
+| Solis | Darbi | Pabeigts, kad | Īpašnieks tajā laikā |
+|---|---|---|---|
+| 1. Vienota bāze testa vidē | D23 (0.92.0), B-22, B-25 | Pilnais pārbaužu komplekts izturēts, 0.92.0 ar Outland labojumiem ir testa vidē | Soļi bez lāzera: drošības logs, valodas, atvēršana bez interneta; ADMIN makets |
+| 2. Uztveršanas defekti | 11-03, 11-04, 11-05, 11-06, 11-07, 11-08, K19 | Labojumi pārbaudīti ar īstu lāzeri, arī IR; pēc tam uztveršanu vairs nemaina | „Jā” katrai uztveršanas izmaiņai; īsts lāzers, global shutter kamera un IR lāzers |
+| 3. Konts, ADMIN un datu drošība | 10-04, 10-12, 10-13, B-21, B-24 | Kopija atjaunota izmēģinājumā; kontu var izdzēst; otrs konts neredz svešus datus | Google, licenču un ADMIN soļi; datu pārzinis (L1) |
+| 4. Trūkstošās funkcijas | 02-05, T-13, 03-14, 04-06, 09-02, 09-04, 10-14, 10-15, B-02 | Visas 1.0 prasības uzbūvētas un testa vidē; jaunas funkcijas vairs nepievieno | T-13 risinājuma izvēle |
+| 5. Pilnā praktiskā aprobācija | 06-02, 11-01 | 1. un 2. prioritātes soļi atzīmēti „strādā” vai defekti izlaboti un pārbaudīti vēlreiz | Lāzers un mērķi, telefoni, vairākas kameras |
+| 6. Publiskā vide un juridiskie teksti | 10-01, 10-02, 12-01, 12-02, 12-03 | Publiskais serveris un ADMIN pārbaudīti, kopijas darbojas, teksti apstiprināti | Politikas un noteikumu apstiprinājums; cenas; repozitorijs un domēns |
+| 7. Publicēšana | 04-03 | Jauna abu repozitoriju kopija un atjaunošanas punkts, pilnais komplekts, tavs „jā” | Google „Publish app” un „jā” publicēšanai |
+
+Uztveršanu labo pirms lāzera aprobācijas, lai lāzera soļi nebūtu jāpārbauda divreiz.
 
 ### P0: kritiski šķēršļi publicēšanai (13)
 

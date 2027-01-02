@@ -101,7 +101,7 @@ for i in work:
     else:
         need.append(i)
 out = ['# Sākotnējais 13 posmu plāns un DRYRAY 1.0', '',
-       'Jāņa virziens: **līdz 1.0 jāizpilda sākotnējais 13 posmu plāns** (30.12.2026.), **izņemot 13. posmu** (01.01.2027.). Mērķis: ap 2027. gada janvāra vidu, neizlaižot pārbaudes. Plāns: [DRYRAY_PLANS](../DRYRAY_PLANS.md) un [uzdevumi 01–13](../uzdevumi/); sākotnējā redakcija [arhīvā](../arhivs/DRYRAY_PLANS_sakotnejais.md). '
+       'Jāņa virziens: **līdz 1.0 jāizpilda sākotnējais 13 posmu plāns** (30.12.2026.), **izņemot 13. posmu** (01.01.2027.). Agrākais mērķis ap 2027. gada janvāra vidu vairs nav spēkā: pārskata termiņu, ne apjomu (L55). Plāns: [DRYRAY_PLANS](../DRYRAY_PLANS.md) un [uzdevumi 01–13](../uzdevumi/); sākotnējā redakcija [arhīvā](../arhivs/DRYRAY_PLANS_sakotnejais.md). '
        'Papildinājumi, kas pieskaitīti posmiem: [F01–F10](../uzdevumi/14_rezimi_un_8_pozicijas.md) un 8 pozīcijas (06, 09), [ST01–ST16](../uzdevumi/07_studio_ST_uzdevums.md) (07), ceļvedis (07-10), sadaļas T (uztveršana), CF (vides), K (caurviju prasības). '
        'Apjomu Jānis noteica 30.12.2026. (CONTROL L16–L18) un 01.01.2027. (L28–L33, L35–L37); prasību sadalījumu pa rindām pēc šiem lēmumiem veica aģents.', '',
        '## Īpašnieka lēmumi par apjomu (01.01.2027.)', '',
@@ -137,6 +137,11 @@ rows += [(i['plan'], i['id'], i['t'], 'daļēji' if i['st'] == 'doing' else ST.g
 rows += [(b['plan'], b['id'], b['title'], BP.get(b['st'], b['st'])) for b in d['bugs'] if b.get('plan')]
 rows += [(n['plan'], n['id'], n['t'], 'daļēji') for n in d['notes'] if n.get('plan')]
 out += ['## Noslēguma plāns P0–P3', '', 'Avots: CONTROL lauks `plan`. Apjoms: S viena vieta, M vairāki moduļi ar testiem, L serveris un programma ar savu izvietošanu; „–” nozīmē lēmumu vai pārbaudi, ne izstrādi. Apjoms paliek pilns (L55, 02.01.).', '']
+if d.get('closing'):
+    out += ['### Darbu secība', '', 'Soli pabeidz, kad izpildīts tā nosacījums; neatkarīgus darbus drīkst sākt agrāk. Publicēšanas datumu nosaka pēc 3. soļa, kad zināms aprobācijas temps; datuma dēļ apjomu nesamazina (L55).', '',
+            '| Solis | Darbi | Pabeigts, kad | Īpašnieks tajā laikā |', '|---|---|---|---|']
+    out += ['| %d. %s | %s | %s | %s |' % (c['n'], c['name'], ', '.join(i for a, i, _, _ in rows if a.get('seq') == c['n']), cell(c['gate']), cell(c['owner'])) for c in d['closing']]
+    out += ['', 'Uztveršanu labo pirms lāzera aprobācijas, lai lāzera soļi nebūtu jāpārbauda divreiz.', '']
 for k, title in PR.items():
     l = [x for x in rows if x[0]['p'] == k]
     out += ['### %s (%d)' % (title, len(l)), '', '| ID | Darbs | Atbildīgais | Statuss | Apjoms | Atkarības un piezīmes |', '|---|---|---|---|---|---|']
@@ -217,7 +222,7 @@ pl = lambda x: x.get('plan') or {'w': 2}
 wait = [x for x in left if pl(x).get('old')]
 ready = [x for x in left if x not in blocked and x not in wait]
 W = {1: '1. prioritāte: bez šī nepublicē', 2: '2. prioritāte: pirms 1.0 pilnas aprobācijas', 3: '3. prioritāte: ērtības un iekšējie rīki, publicēšanu netur'}
-short += ['### Prioritātes', '', 'Tie paši soļi pēc svarīguma. Iekavās aiz soļa ir tie, kurus pārbauda tajā pašā reizē; katram atzīmi liek atsevišķi. '
+short += ['### Prioritātes', '', 'Lāzera soļus ieteicams pārbaudīt vienreiz, pēc uztveršanas labojumiem ([secība](PLANS_1_0.md#darbu-secība)). Tie paši soļi pēc svarīguma. Iekavās aiz soļa ir tie, kurus pārbauda tajā pašā reizē; katram atzīmi liek atsevišķi. '
           '**Pēc 0.92.0** nozīmē: šos ekrānus nākamā versija maina, tāpēc tagad tos pārbaudīt nav vērts.', '']
 for w, title in W.items():
     l = [x for x in ready if pl(x)['w'] == w]
