@@ -1,6 +1,6 @@
 # DRYRAY progress un plāns
 
-Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2027-01-02T00:38:31Z.
+Veidots no data.json ar `node progress/check.cjs`; nelabot ar roku. Atjaunots 2027-01-02T01:24:23Z.
 
 Publiskā vide: 0.49.3 (īsta kamera; pārbaudīta tikai ar imitētu). Testa vide: 0.84.0 (Google sinhronizācija, dalībnieku datu parole, atvēršana bez interneta, Studio no 0.83.0; gaida tavu pārbaudi). Izvietošanā: nekas.
 
@@ -64,6 +64,7 @@ Atliktās un atceltās prasības, kā arī neattiecināmās, netiek skaitītas. 
 ## Gaida uz testa vidi
 
 - 0.86.0 · Trases ar stacijām un Studio jauninājumi · Gatavs izvietošanai · Trases (06-03); izmēģināšana bez saglabāšanas nodarbībā; zonu punkti brīvajā treniņā (07-08); kodi 13.–48. (07-07) · Claude (Outland konts) · zars claude/project-thread-p5tgyi · https://github.com/cadet-tools/DrayRay/pull/34 · pārbaudes: Katra daļa atsevišķi: pilnais komplekts izturēts (imitācija); apvienoto kodu pārbauda · kārta 11 · atkarīgs no 0.85.0 (Jāņa konts: licences un ADMIN) · Tavs vārds 02.01. 02:37: „Atļauju pēc sekmīgām pārbaudēm izvietot pabeigtos darbus vienotajā testa vidē”; 0.85.0 atstāta Jāņa kontam · mainīts 2027-01-02T00:37:44Z
+- 0.85.0 · Licences (Cloudflare D1), DRYRAY ADMIN, beta testētāji · Gaida pārbaudes · API Worker testa videi, aktivizācijas kodi, lietotāju reģistrs, beta statuss un licence, lietojuma statistika · Claude (Jāņa konts) · zars claude/project-thread-i44km8 · https://github.com/cadet-tools/DrayRay/pull/34 · pārbaudes: Lokāli 190 no 191 grupām; viena mērķa meklēšanas grupa slodzē neizturēta, atsevišķi 3 reizes izturēta (imitācija); GitHub palaiž pilno komplektu · kārta 9 · atkarīgs no 0.84.0 · Tavs vārds 02.01.: kartītē „Jā, liec” par J4 testa vidē · mainīts 2027-01-02T01:24:00Z
 
 ## Izvietotie no rindas
 
