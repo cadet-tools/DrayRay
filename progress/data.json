@@ -4857,13 +4857,19 @@
   [
    "2027-01-02",
    "0.91.0 testa vidē: DRYRAY ADMIN savā adresē aiz Cloudflare Access (jāpiesaista politika CADET ADMIN MFA un ACCESS_AUD). Saņemti apstiprinātie sākuma un „Mans konts” maketi; saskarnes darbs (0.92.0) iesākts."
+  ],
+  [
+   "2027-01-02",
+   "0.92.0 uzbūvēta zarā (commit 882fa88): BOOT, sākuma ekrāns un „Mans konts” pēc maketiem; 20 konstatēto defektu stāvoklis docs/uzdevumi/10_licences.md. Nav testa vidē."
   ]
  ],
  "decide": [
   "Atlikts: Cenas, licences veids, juridiskā persona un rekvizīti",
   "Vai pamatkursa astoņu nodarbību teksti der?"
  ],
- "queue": [],
+ "queue": [
+  "0.92.0 BOOT, sākuma ekrāns un „Mans konts” pēc apstiprinātajiem maketiem: gaida pārbaudes"
+ ],
  "deploy": [
   {
    "id": "D1",
@@ -5216,6 +5222,22 @@
    "state": "ready",
    "changed": "2027-01-02T15:08:00Z",
    "done": true
+  },
+  {
+   "id": "D23",
+   "ver": "0.92.0",
+   "name": "BOOT, sākuma ekrāns un „Mans konts” pēc apstiprinātajiem maketiem",
+   "summary": "Divas sākuma kartītes; „Mans konts” ar piecām sadaļām; licences, izmēģinājumu, beta, bezsaistes un Drive stāvokļi; BOOT bez žetona. Vēl nav demonstrācija (S11) un atsevišķa vides beta piekļuve (S12)",
+   "agent": "Claude (Jāņa konts)",
+   "branch": "claude/project-thread-i44km8",
+   "pr": "https://github.com/cadet-tools/DrayRay/pull/34",
+   "checks": "Konta, sinhronizācijas, licenču un platformas testi izturēti imitēti; pilnais komplekts vēl iet; testa vidē nav",
+   "order": 16,
+   "depends": "0.91.0",
+   "why": "Jāņa uzdevums 02.01. (L53); testa vidē tikai ar Jāņa atļauju",
+   "state": "checks",
+   "changed": "2027-01-02T15:12:00Z",
+   "done": false
   }
  ],
  "work": [
@@ -11573,7 +11595,8 @@
   "2027-01-02T13:02:35Z#5f2466",
   "2027-01-02T13:02:35Z#63eba0",
   "2027-01-02T13:02:35Z#b272e4",
-  "2027-01-02T13:02:35Z#bad09f"
+  "2027-01-02T13:02:35Z#bad09f",
+  "2027-01-02T13:02:35Z#fe853c"
  ],
  "notes": [
   {
