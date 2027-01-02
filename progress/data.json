@@ -1,17 +1,17 @@
 {
- "updated": "2027-01-02T17:10:16Z",
+ "updated": "2027-01-02T17:22:30Z",
  "versions": {
   "public": "0.49.3",
   "publicNote": "īsta kamera; pārbaudīta tikai ar imitētu",
   "publicUrl": "https://dryray.cadet-latvia.workers.dev",
-  "test": "0.91.0",
-  "testNote": "0.91.0 ADMIN savā adresē aiz Cloudflare Access; gaida tavu pārbaudi (AP-204–AP-207)",
+  "test": "0.92.0",
+  "testNote": "0.92.0 jaunais sākuma ekrāns un „Mans konts”; gaida tavu pārbaudi (AP-208–AP-220)",
   "testUrl": "https://dryray-tests.cadet-latvia.workers.dev",
   "deploying": []
  },
  "now": [
-  "0.91.0 ir testa vidē un gaida tavu pārbaudi. Gatavības audits pirms 1.0 pabeigts: plāns P0–P3 un aprobācijas prioritātes ierakstītas.",
-  "Jāņa konts: 0.92.0 (BOOT, sākums, „Mans konts”) gatava zarā; ADMIN pabeigšana."
+  "0.92.0 ir testa vidē un gaida tavu pārbaudi (AP-208–AP-220). Publiskā vide 0.49.3 nav mainīta.",
+  "Jāņa konts: liek testa vidē 0.93.0 (jaunais ADMIN)."
  ],
  "ask": [
   "Aprobē 119 soļus, kurus 0.92.0 nemaina: dators (39), izdrukāti mērķi (23), lāzers (27), telefoni (15), vairākas kameras (15). Darbība, rezultāts un aprīkojums: https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-huyjps/docs/nodosana/APROBACIJAS_PLANS.md#aprobācijas-secība",
@@ -5121,6 +5121,10 @@
   [
    "2027-01-02",
    "0.93.0 uzbūvēta atsevišķā zarā: jaunais DRYRAY ADMIN pēc maketa. Pārbaudīta tikai imitēti, testa vidē nav."
+  ],
+  [
+   "2027-01-02",
+   "0.92.0 ielikta testa vidē (38d605a); pilnās pārbaudes GitHub izturētas ar imitāciju."
   ]
  ],
  "decide": [
@@ -5492,13 +5496,13 @@
    "agent": "Claude (Jāņa konts)",
    "branch": "claude/project-thread-i44km8",
    "pr": "https://github.com/cadet-tools/DrayRay/pull/34",
-   "checks": "Pilnais komplekts datorā: 196 no 198 grupām uzreiz, 2 (pieteiksanas, mekle kodi) izturētas atkārtojot; imitācija. Testa vidē nav",
+   "checks": "GitHub pilnais komplekts izturēts (38d605a); testa vides, API un ADMIN dzīvā pārbaude CI izturēta; imitācija, ne īsts Google",
    "order": 16,
    "depends": "0.91.0; kopā ar zaru n9j6ui (W35, L54)",
-   "why": "Jāņa uzdevums 02.01. (L53); testa vidē tikai ar Jāņa atļauju",
+   "why": "Jāņa „Jā, liec” 02.01.; izvietots testa vidē",
    "state": "ready",
-   "changed": "2027-01-02T16:07:27Z",
-   "done": false,
+   "changed": "2027-01-02T17:22:30Z",
+   "done": true,
    "plan": {
     "p": "P0",
     "who": "Jāņa konts",
@@ -6865,6 +6869,112 @@
   }
  ],
  "approvals": [
+  {
+   "id": "A28",
+   "ver": "0.92.0",
+   "deployed": "2027-01-02T17:12:00Z",
+   "items": [
+    "02-01",
+    "03-04",
+    "04-02",
+    "04-08"
+   ],
+   "fixes": "Jauns BOOT, sākuma ekrāns un „Mans konts”; dati nodalīti pa kontiem (B-21); B-15 līdz B-23",
+   "retests": "AP-125, AP-126 (AP-219, AP-220)",
+   "how": "Atver testa vidi datorā un telefonā. AP-210 vajag divus Google kontus.",
+   "decision": "",
+   "bugs": [],
+   "links": [
+    [
+     "Testa vide",
+     "https://dryray-tests.cadet-latvia.workers.dev"
+    ],
+    [
+     "PR 34",
+     "https://github.com/cadet-tools/DrayRay/pull/34"
+    ]
+   ],
+   "checks": [
+    {
+     "id": "AP-208",
+     "t": "BOOT un sākuma ekrāns: divas kartītes, augšā „TESTA VIDE · 0.92.0”, pie logotipa žetona nav",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-209",
+     "t": "„Mans konts”: piecas sadaļas datorā un telefonā; licences žetons rāda tikai tavu licenci",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-210",
+     "t": "Divi konti vienā pārlūkā: otrs neredz pirmā dalībniekus, grupas, profilu un vēsturi; pirmajam atgriežoties, dati ir atpakaļ",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-211",
+     "t": "Iestatījumu un privātuma teksti atbilst ieslēgtai sinhronizācijai",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-212",
+     "t": "Telefonā vadītāja adrese atver sākumu ar pareizu cilnes nosaukumu",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-213",
+     "t": "Grupu ar jau esošu nosaukumu nepārraksta bez jautājuma",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-214",
+     "t": "Pārdēvējot vai noņemot anketas lauku, ierakstītais nepazūd",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-215",
+     "t": "Vadītāja iesāktais dalībnieka teksts nepazūd, kad piesakās cits",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-216",
+     "t": "Vēstures dzēšana neizdzēš vadītāja paša treniņus",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-217",
+     "t": "Atvērts logs neaizsedz citu lapu pēc „Atpakaļ”",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-218",
+     "t": "Vēstures, grupu un anketas teksti atbilst sinhronizācijai",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-219",
+     "t": "Atkārtoti AP-125: sēriju vēsture, grafiki un CSV",
+     "result": "none",
+     "note": ""
+    },
+    {
+     "id": "AP-220",
+     "t": "Atkārtoti AP-126: dalībnieku grupas un salīdzinājums",
+     "result": "none",
+     "note": ""
+    }
+   ]
+  },
   {
    "id": "A27",
    "ver": "0.91.0",
@@ -10379,24 +10489,25 @@
    "foundIn": "0.91.0",
    "prio": "nav noteikta",
    "agent": "Claude (Outland konts)",
-   "st": "built",
-   "fixedIn": "",
+   "st": "approval",
+   "fixedIn": "0.92.0",
    "approbation": "Nav pārbaudīts",
    "link": "https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-n9j6ui/docs/HANDOFF.md",
    "history": [
     "02.01.: atkārtots: esošās grupas dalībnieku saraksts tika aizstāts bez brīdinājuma",
-    "02.01.: labots zarā n9j6ui, skartās pārbaudes izturētas ar imitāciju; nav testa vidē"
+    "02.01.: labots zarā n9j6ui, skartās pārbaudes izturētas ar imitāciju; nav testa vidē",
+    "02.01.: testa vidē 0.92.0; imitētas pārbaudes izturētas; aprobācijas solis AP-213"
    ],
    "items": [
     "04-02"
    ],
-   "checks": [],
+   "checks": [
+    "AP-213"
+   ],
    "fix": [
     "6367108"
    ],
-   "missing": [
-    "aprobācijas solis (pievieno, kad nonāk testa vidē)"
-   ]
+   "missing": []
   },
   {
    "id": "B-16",
@@ -10407,24 +10518,25 @@
    "foundIn": "0.91.0",
    "prio": "nav noteikta",
    "agent": "Claude (Outland konts)",
-   "st": "built",
-   "fixedIn": "",
+   "st": "approval",
+   "fixedIn": "0.92.0",
    "approbation": "Nav pārbaudīts",
    "link": "https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-n9j6ui/docs/HANDOFF.md",
    "history": [
     "02.01.: atkārtots: vērtības paliek neredzamas, un labojot pazūd pavisam",
-    "02.01.: labots zarā n9j6ui, skartās pārbaudes izturētas ar imitāciju; nav testa vidē"
+    "02.01.: labots zarā n9j6ui, skartās pārbaudes izturētas ar imitāciju; nav testa vidē",
+    "02.01.: testa vidē 0.92.0; imitētas pārbaudes izturētas; aprobācijas solis AP-214"
    ],
    "items": [
     "03-04"
    ],
-   "checks": [],
+   "checks": [
+    "AP-214"
+   ],
    "fix": [
     "6367108"
    ],
-   "missing": [
-    "aprobācijas solis (pievieno, kad nonāk testa vidē)"
-   ]
+   "missing": []
   },
   {
    "id": "B-17",
@@ -10435,24 +10547,25 @@
    "foundIn": "0.91.0",
    "prio": "nav noteikta",
    "agent": "Claude (Outland konts)",
-   "st": "built",
-   "fixedIn": "",
+   "st": "approval",
+   "fixedIn": "0.92.0",
    "approbation": "Nav pārbaudīts",
    "link": "https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-n9j6ui/docs/HANDOFF.md",
    "history": [
     "02.01.: atkārtots ar imitētu pieteikšanos",
-    "02.01.: labots zarā n9j6ui, skartās pārbaudes izturētas ar imitāciju; nav testa vidē"
+    "02.01.: labots zarā n9j6ui, skartās pārbaudes izturētas ar imitāciju; nav testa vidē",
+    "02.01.: testa vidē 0.92.0; imitētas pārbaudes izturētas; aprobācijas solis AP-215"
    ],
    "items": [
     "03-04"
    ],
-   "checks": [],
+   "checks": [
+    "AP-215"
+   ],
    "fix": [
     "6367108"
    ],
-   "missing": [
-    "aprobācijas solis (pievieno, kad nonāk testa vidē)"
-   ]
+   "missing": []
   },
   {
    "id": "B-18",
@@ -10463,24 +10576,25 @@
    "foundIn": "0.91.0",
    "prio": "nav noteikta",
    "agent": "Claude (Outland konts)",
-   "st": "built",
-   "fixedIn": "",
+   "st": "approval",
+   "fixedIn": "0.92.0",
    "approbation": "Nav pārbaudīts",
    "link": "https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-n9j6ui/docs/HANDOFF.md",
    "history": [
     "02.01.: atkārtots: izdzēstas 18 no 18 sērijām; viena dalībnieka rezultātus atsevišķi izdzēst nevarēja",
-    "02.01.: labots zarā n9j6ui, skartās pārbaudes izturētas ar imitāciju; nav testa vidē"
+    "02.01.: labots zarā n9j6ui, skartās pārbaudes izturētas ar imitāciju; nav testa vidē",
+    "02.01.: testa vidē 0.92.0; imitētas pārbaudes izturētas; aprobācijas solis AP-216"
    ],
    "items": [
     "04-02"
    ],
-   "checks": [],
+   "checks": [
+    "AP-216"
+   ],
    "fix": [
     "6367108"
    ],
-   "missing": [
-    "aprobācijas solis (pievieno, kad nonāk testa vidē)"
-   ]
+   "missing": []
   },
   {
    "id": "B-19",
@@ -10491,24 +10605,25 @@
    "foundIn": "0.91.0",
    "prio": "nav noteikta",
    "agent": "Claude (Outland konts)",
-   "st": "built",
-   "fixedIn": "",
+   "st": "approval",
+   "fixedIn": "0.92.0",
    "approbation": "Nav pārbaudīts",
    "link": "https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-n9j6ui/docs/HANDOFF.md",
    "history": [
     "02.01.: atkārtots: drošības, datu dzēšanas, ceļveža un QR logs",
-    "02.01.: labots zarā n9j6ui, skartās pārbaudes izturētas ar imitāciju; nav testa vidē"
+    "02.01.: labots zarā n9j6ui, skartās pārbaudes izturētas ar imitāciju; nav testa vidē",
+    "02.01.: testa vidē 0.92.0; imitētas pārbaudes izturētas; aprobācijas solis AP-217"
    ],
    "items": [
     "02-01"
    ],
-   "checks": [],
+   "checks": [
+    "AP-217"
+   ],
    "fix": [
     "6367108"
    ],
-   "missing": [
-    "aprobācijas solis (pievieno, kad nonāk testa vidē)"
-   ]
+   "missing": []
   },
   {
    "id": "B-20",
@@ -10519,24 +10634,25 @@
    "foundIn": "0.91.0",
    "prio": "nav noteikta",
    "agent": "Claude (Outland konts)",
-   "st": "built",
-   "fixedIn": "",
+   "st": "approval",
+   "fixedIn": "0.92.0",
    "approbation": "Nav pārbaudīts",
    "link": "https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-n9j6ui/docs/HANDOFF.md",
    "history": [
     "02.01.: četri teksti vēsturē, grupās un anketā",
-    "02.01.: labots zarā n9j6ui, skartās pārbaudes izturētas ar imitāciju; nav testa vidē"
+    "02.01.: labots zarā n9j6ui, skartās pārbaudes izturētas ar imitāciju; nav testa vidē",
+    "02.01.: testa vidē 0.92.0; imitētas pārbaudes izturētas; aprobācijas solis AP-218"
    ],
    "items": [
     "04-08"
    ],
-   "checks": [],
+   "checks": [
+    "AP-218"
+   ],
    "fix": [
     "6367108"
    ],
-   "missing": [
-    "aprobācijas solis (pievieno, kad nonāk testa vidē)"
-   ]
+   "missing": []
   },
   {
    "id": "B-21",
@@ -10547,22 +10663,24 @@
    "foundIn": "0.91.0",
    "prio": "nav noteikta",
    "agent": "Claude (Jāņa konts)",
-   "st": "planned",
-   "fixedIn": "",
+   "st": "approval",
+   "fixedIn": "0.92.0",
    "approbation": "Nav pārbaudīts",
    "link": "https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-n9j6ui/docs/HANDOFF.md",
    "history": [
-    "02.01.: atrasts, lasot kodu (S04, S14), nav palaists: kopīgā ierīcē otrs konts redz un var lejupielādēt pirmā konta dalībniekus; nesinhronizētā ierīcē tie var nonākt otra konta Drive. CHANGELOG 0.90.0 to jau min kā neizdarītu"
+    "02.01.: atrasts, lasot kodu (S04, S14), nav palaists: kopīgā ierīcē otrs konts redz un var lejupielādēt pirmā konta dalībniekus; nesinhronizētā ierīcē tie var nonākt otra konta Drive. CHANGELOG 0.90.0 to jau min kā neizdarītu",
+    "02.01.: testa vidē 0.92.0; imitētas pārbaudes izturētas; aprobācijas solis AP-210"
    ],
    "items": [
     "04-08"
    ],
-   "checks": [],
-   "fix": [],
-   "missing": [
-    "aprobācijas solis",
-    "labojums"
-   ]
+   "checks": [
+    "AP-210"
+   ],
+   "fix": [
+    "38d605a"
+   ],
+   "missing": []
   },
   {
    "id": "B-22",
@@ -10573,22 +10691,24 @@
    "foundIn": "0.91.0",
    "prio": "nav noteikta",
    "agent": "Claude (Jāņa konts)",
-   "st": "planned",
-   "fixedIn": "",
+   "st": "approval",
+   "fixedIn": "0.92.0",
    "approbation": "Nav pārbaudīts",
    "link": "https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-n9j6ui/docs/HANDOFF.md",
    "history": [
-    "02.01.: teksts acc.localDataHint (Iestatījumi, konta privātuma lapa); ir arī 0.92.0 zarā"
+    "02.01.: teksts acc.localDataHint (Iestatījumi, konta privātuma lapa); ir arī 0.92.0 zarā",
+    "02.01.: testa vidē 0.92.0; imitētas pārbaudes izturētas; aprobācijas solis AP-211"
    ],
    "items": [
     "04-08"
    ],
-   "checks": [],
-   "fix": [],
-   "missing": [
-    "aprobācijas solis",
-    "labojums"
-   ]
+   "checks": [
+    "AP-211"
+   ],
+   "fix": [
+    "38d605a"
+   ],
+   "missing": []
   },
   {
    "id": "B-23",
@@ -10599,22 +10719,24 @@
    "foundIn": "0.91.0",
    "prio": "nav noteikta",
    "agent": "Claude (Jāņa konts)",
-   "st": "planned",
-   "fixedIn": "",
+   "st": "approval",
+   "fixedIn": "0.92.0",
    "approbation": "Nav pārbaudīts",
    "link": "https://github.com/cadet-tools/DrayRay/blob/claude/project-thread-n9j6ui/docs/HANDOFF.md",
    "history": [
-    "02.01.: #/dalibnieki un #/nodarbiba telefonā; skar ekrāna lasītāju un cilnes nosaukumu; neliels"
+    "02.01.: #/dalibnieki un #/nodarbiba telefonā; skar ekrāna lasītāju un cilnes nosaukumu; neliels",
+    "02.01.: testa vidē 0.92.0; imitētas pārbaudes izturētas; aprobācijas solis AP-212"
    ],
    "items": [
     "02-01"
    ],
-   "checks": [],
-   "fix": [],
-   "missing": [
-    "aprobācijas solis",
-    "labojums"
-   ]
+   "checks": [
+    "AP-212"
+   ],
+   "fix": [
+    "38d605a"
+   ],
+   "missing": []
   },
   {
    "id": "B-24",
@@ -10777,6 +10899,18 @@
   }
  ],
  "releases": [
+  {
+   "v": "0.92.0",
+   "date": "2027-01-02",
+   "summary": "BOOT, sākuma ekrāns, „Mans konts”; dati nodalīti pa kontiem; kvalitātes labojumi B-15 līdz B-23",
+   "agent": "Claude (Jāņa un Outland konts)",
+   "commit": "38d605a",
+   "pr": "https://github.com/cadet-tools/DrayRay/pull/34",
+   "checks": "Pilnais komplekts GitHub izturēts (imitācija)",
+   "env": "Testa vidē",
+   "approbation": "Nav pārbaudīts",
+   "published": false
+  },
   {
    "v": "0.91.0",
    "date": "2027-01-02",
