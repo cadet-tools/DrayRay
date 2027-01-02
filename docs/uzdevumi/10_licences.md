@@ -42,7 +42,7 @@ Testi: divi izmēģinājumi, trešais bloķēts, vecie rezultāti redzami; kods,
 |---|---|---|
 | 6 identitāte | iekšējais ID, migrācija 0003 | atjaunošanas punkts pirms migrācijas (D1 Time Travel) dokumentēts un pārbaudīts |
 | 7 sākuma ekrāns | Google, izmēģinājumi, licence, izrakstīšanās, Drive | saite uz demonstrāciju, konta maiņa, noteikumi no servera |
-| 8 demonstrācija | saturs `content/demo.js` | jāpārbauda pilnīga datu nodalīšana un pieejamība bez konta |
+| 8 demonstrācija | nav: publiskā imitētā demonstrācija noņemta, `demo/build.cjs` ir tikai testiem | demonstrācija bez konta ar izdomātiem datiem, nodalīta no lietotāja datiem |
 | 9 izmēģinājumi | 2, skaita serverī pēc notikuma ID | skaits un termiņš ADMIN, papildu izmēģinājumi lietotājam |
 | 10 viena licence | maksas, bezmaksas, atlaide, beta | personal/leader apvienot vienā pilnā, vēsturi saglabājot |
 | 11 izsniegšana | lietotājam un ar kodu | pēc e-pasta pirms reģistrācijas |
