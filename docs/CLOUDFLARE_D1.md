@@ -37,6 +37,8 @@ Trīs neatkarīgas lietas: **beta statuss** (`users.beta`) ir tikai atzīme; **a
 - Aktivizējot beta kodu, lietotājs saņem statusu. Statusu var arī ielikt vai noņemt ar roku; tas licenci neatsauc.
 - ADMIN: filtrs „Tikai beta testētāji” un skaitļi: testētāji, aktīvi 7 un 30 dienās (pēc pēdējās saziņas ar serveri), spēkā esošas, 30 dienās beidzamas, beigušās un atsauktās licences, neaktivizēti kodi. Anonīmos lietojuma skaitītājus ar testētājiem nesaista.
 
+Anketas un pārējā beta programma: [BETA_PROGRAMMA.md](BETA_PROGRAMMA.md).
+
 ## Statistika
 
 - Glabā dienas skaitītājus: kura funkcija, cik reižu, kurā versijā. Saraksts ir slēgts (piemēram, individuāla sērija, vadītāja nodarbība, Studio, balss komandas); brīvu tekstu nepieņem.

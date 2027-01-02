@@ -158,6 +158,7 @@ Jāņa lēmumi; CONTROL L28–L34. Aizstāj agrākos, kur tie atšķiras; pārē
 | Nr. | Īpašnieka vārdi | Ko tas nozīmē |
 |---|---|---|
 | L43 | „Papildini esošo J4 licenču sistēmu ar atsevišķu beta testētāja statusu un terminētu bezmaksas licenci. […] Beta testētāja statusu nodali no administratora tiesībām un testa vides piekļuves.” | ADMIN: izsniegšana, pagarināšana, atsaukšana, filtrs, statistika ([apraksts](CLOUDFLARE_D1.md#beta-testētāji-l43)) |
+| L44 | „Papildini esošo DRYRAY J4 licenču sistēmas un ADMIN paneļa izstrādes uzdevumu ar beta testētāju pārvaldību un obligāto atgriezeniskās saites sistēmu. Iekļaut DRYRAY 1.0 apjomā.” | beta licences, obligātās anketas, anketu veidotājs, ADMIN sadaļa; [pilnā prasība](BETA_PROGRAMMA.md) |
 
 ## Neatrisinātie jautājumi
 
